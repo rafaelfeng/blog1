@@ -365,11 +365,11 @@ async function main() {
   fs.writeFileSync(path.join(DIST, 'assets', 'teachers.json'), JSON.stringify(wrapped));
   fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 
-  write('index.html', tpl.homePage({ site, books }));
   write('login.html', tpl.loginPage({ site }));
 
+  for (const book of books) await publishPdfs(book, ck);
+  write('index.html', tpl.homePage({ site, books }));
   for (const book of books) {
-    await publishPdfs(book, ck);
     write(`${book.slug}/index.html`, tpl.bookPage({ site, book }));
     const chapters = chaptersOf(book);
 
