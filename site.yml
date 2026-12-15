@@ -3,6 +3,8 @@ title: Bank Soal Olimpiade
 tagline: Latihan soal olimpiade per bab, dengan petunjuk bertahap untuk siswa dan solusi lengkap untuk guru.
 # Shown in the footer and on printed pages.
 organization: Rafael Feng
+# Author shown on the front page and in the footer.
+author: Rafael Feng
 # true: visitors cannot select text or right-click inside problems and solutions.
 # Printing (and "Save as PDF") still works.
 protect_content: true
@@ -14,3 +16,10 @@ github:
   repo: rafaelfeng/blog1
   branch: master
   book: osn-sma            # folder under content/
+
+# Front page, written like the book cover (src/assets/img/sampul.jpg).
+cover:
+  title: Kompilasi Modul Pelatihan
+  subtitle: Persiapan OSN Matematika SMA
+  series: "Seri #1"
+  year: 2026

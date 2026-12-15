@@ -16,7 +16,7 @@ function typeMark(p) {
   return '';
 }
 
-function layout({ site, rel, title, body, bodyClass = '', print = false, book = null }) {
+function layout({ site, rel, title, body, bodyClass = '', print = false, book = null, wide = false }) {
   return `<!DOCTYPE html>
 <html lang="id">
 <head>
@@ -32,7 +32,7 @@ ${print ? `<link rel="stylesheet" href="${rel}assets/css/print-page.css">` : ''}
 <body class="${bodyClass}${site.protect_content ? ' protect' : ''}" data-root="${rel}" data-site-name="${e(site.organization || site.title)}"${book ? ` data-book="${e(book.slug)}"` : ''}>
 ${print ? '' : header(site, rel, book)}
 ${print ? '' : '<div class="print-blocked">Halaman ini tidak dicetak langsung. Gunakan tombol “Cetak / PDF” di situs: halamannya dibuat sebagai gambar dengan tanda air.</div>'}
-<main class="${print ? 'print-main' : 'container'}">
+<main class="${print ? 'print-main' : wide ? 'wide' : 'container'}">
 ${body}
 </main>
 ${print ? '' : footer(site)}
@@ -59,7 +59,10 @@ function header(site, rel, book) {
 }
 
 function footer(site) {
-  return `<footer class="footer"><div class="container">© ${new Date().getFullYear()} ${e(site.organization || site.title)} · Soal, petunjuk, dan solusi hanya untuk keperluan pelatihan.</div></footer>`;
+  return `<footer class="footer"><div class="container footer-inner">
+    <div><strong>${e(site.title)}</strong><br>© ${new Date().getFullYear()} ${e(site.author || site.organization || site.title)}. Soal, petunjuk, dan solusi hanya untuk keperluan pelatihan.</div>
+    <nav class="footer-links"><a href="{{ROOT}}index.html">Beranda</a><a href="{{ROOT}}login.html">Masuk guru</a></nav>
+  </div></footer>`;
 }
 
 function levelCounts(problems) {
@@ -71,34 +74,101 @@ function levelCounts(problems) {
 // ---------------------------------------------------------------------------
 
 function homePage({ site, books }) {
-  const cards = books
-    .map((b) => {
-      const all = b.parts.flatMap((p) => p.chapters);
-      const total = all.reduce((s, c) => s + c.problems.length, 0);
-      return `<a class="book-card" href="${b.slug}/index.html">
-        <span class="book-level">${e(b.level || '')}</span>
-        <h2>${e(b.title)}</h2>
-        <p>${e(b.description || '')}</p>
-        <span class="book-meta">${all.length} bab · ${total.toLocaleString('id-ID')} soal</span>
-      </a>`;
-    })
-    .join('\n');
-  return layout({
-    site,
-    rel: '',
-    title: site.title,
-    bodyClass: 'home',
-    body: `<section class="hero">
-      <h1>${e(site.title)}</h1>
-      <p>${e(site.tagline || '')}</p>
-    </section>
-    <section class="book-grid">${cards}</section>
-    <section class="how">
-      <div><span class="how-num">1</span><h3>Pilih bab</h3><p>Soal disusun per bab, dengan nomor yang sama seperti di buku.</p></div>
-      <div><span class="how-num">2</span><h3>Coba dulu, lalu buka petunjuk</h3><p>Petunjuk dibuka satu per satu. Petunjuk kedua biasanya lebih kuat.</p></div>
-      <div><span class="how-num">3</span><h3>Solusi untuk guru</h3><p>Jawaban dan penyelesaian lengkap terbuka setelah guru masuk, dan bisa dicetak ke PDF.</p></div>
-    </section>`,
-  });
+  const book = books[0];
+  if (!book) return layout({ site, rel: '', title: site.title, bodyClass: 'home', body: '<p>Belum ada buku.</p>' });
+  const chapters = book.parts.flatMap((p) => p.chapters);
+  const totalSoal = chapters.reduce((s, c) => s + c.problems.length, 0);
+  const count = (re) => chapters.reduce((s, c) => s + ((c.materiHtml || '').match(re) || []).length, 0);
+  const totalContoh = count(/class="thm thm-soal"/g);
+  const totalTeorema = count(/class="thm thm-(theorem|lemma|definition|sifat|properti|akibat)"/g);
+  const levels = [1, 2, 3].map((l) => chapters.reduce((s, c) => s + c.problems.filter((p) => p.level === l).length, 0));
+  const first = chapters[0];
+  const pdf = book.pdf || {};
+  // a sample problem with a picture, medium level, for the showcase
+  const sample = chapters.flatMap((c) => c.problems.map((p) => ({ c, p })))
+    .find(({ p }) => p.level === 2 && /<svg/.test(p.statementHtml) && p.source) ||
+    { c: first, p: first.problems[0] };
+  const fmt = (n) => n.toLocaleString('id-ID');
+  const author = site.author || site.organization || '';
+  const cover = Object.fromEntries(Object.entries({ title: book.title, subtitle: '', ...(site.cover || {}) }).map(([k, v]) => [k, String(v)]));
+
+  const parts = book.parts.map((part, pi) => `<div class="fp-part">
+      <div class="fp-part-head"><span class="fp-part-no">Bagian ${pi + 1}</span><h3>${e(part.title)}</h3></div>
+      <ol class="fp-chapters">${part.chapters.map((c) => `<li><a href="${book.slug}/${c.slug}/${c.materiHtml ? 'materi' : 'index'}.html"><span class="fp-ch-no">${c.number}</span><span class="fp-ch-title">${e(c.title)}</span><span class="fp-ch-n">${c.problems.length}</span></a></li>`).join('')}</ol>
+    </div>`).join('');
+
+  const features = [
+    ['§', 'Materi lengkap', `Teori, ${fmt(totalTeorema)} teorema dan definisi, serta ${fmt(totalContoh)} contoh soal dengan penyelesaian, langsung dari buku.`],
+    ['★', 'Latihan bertingkat', `${fmt(totalSoal)} soal dari OSK, OSP, OSN dan kompetisi internasional, ditandai Dasar, Menengah, dan Lanjut.`],
+    ['?', 'Petunjuk bertahap', 'Petunjuk dibuka satu per satu, dari dorongan kecil sampai langkah kunci, sehingga siswa tetap berpikir sendiri.'],
+    ['✓', 'Solusi untuk guru', 'Jawaban dan penyelesaian lengkap hanya terbuka bagi akun guru, terenkripsi di situs.'],
+    ['↧', 'Cetak dan PDF', 'Lembar latihan per bab dicetak dengan tata letak buku, bertanda air dan bernomor unik.'],
+    ['↻', 'Terus diperbarui', 'Situs dan PDF dibangun ulang dari sumber LaTeX setiap kali buku diperbarui.'],
+  ].map(([icon, t, d]) => `<div class="fp-feature"><span class="fp-icon" aria-hidden="true">${icon}</span><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+  const body = `
+  <section class="fp-hero">
+    <div class="fp-hero-band">
+      <div class="container fp-hero-inner">
+        <div class="fp-hero-text">
+          <h1>${e(cover.title)}</h1>
+          <p class="fp-subtitle">${e(cover.subtitle)}</p>
+          <p class="fp-byline"><strong>${e(author)}</strong><span>${e(cover.series || '')}</span><span>${e(cover.year || '')}</span></p>
+          <p class="fp-lead">Materi per bab, contoh soal, ${fmt(totalSoal)} latihan bertingkat dengan petunjuk, dan solusi untuk guru. Semua dalam satu tempat.</p>
+          <div class="fp-cta">
+            <a class="btn fp-btn-primary" href="${book.slug}/index.html">Mulai latihan</a>
+            ${first.materiHtml ? `<a class="btn fp-btn-light" href="${book.slug}/${first.slug}/materi.html">Baca Bab 1</a>` : ''}
+            ${pdf.siswa ? `<a class="fp-link" href="${book.slug}/${pdf.siswa}" download>Unduh PDF edisi siswa ›</a>` : ''}
+          </div>
+        </div>
+        <img class="fp-cover" src="assets/img/sampul.jpg" alt="Sampul buku ${e(cover.title)}, ${e(cover.subtitle)}" width="594" height="844">
+      </div>
+    </div>
+  </section>
+
+  <section class="fp-stats">
+    <div class="container fp-stats-inner">
+      <div><strong>${book.parts.length}</strong><span>bagian</span></div>
+      <div><strong>${chapters.length}</strong><span>bab</span></div>
+      <div><strong>${fmt(totalContoh)}</strong><span>contoh soal</span></div>
+      <div><strong>${fmt(totalSoal)}</strong><span>soal latihan</span></div>
+      <div class="fp-levels"><span>${stars(1)} ${fmt(levels[0])}</span><span>${stars(2)} ${fmt(levels[1])}</span><span>${stars(3)} ${fmt(levels[2])}</span></div>
+    </div>
+  </section>
+
+  <section class="container fp-section">
+    <div class="fp-section-head"><h2>Isi buku</h2><p>Empat bidang olimpiade, ${chapters.length} bab. Angka di kanan adalah banyak soal latihan.</p></div>
+    <div class="fp-parts">${parts}</div>
+  </section>
+
+  <section class="fp-band">
+    <div class="container fp-section">
+      <div class="fp-section-head"><h2>Dirancang untuk berlatih</h2><p>Satu sumber untuk siswa yang belajar mandiri dan guru yang membina tim.</p></div>
+      <div class="fp-features">${features}</div>
+    </div>
+  </section>
+
+  <section class="container fp-section fp-showcase">
+    <div class="fp-section-head"><h2>Contoh soal</h2><p>Setiap soal punya halaman sendiri dengan petunjuk dan, untuk guru, penyelesaian.</p></div>
+    <article class="fp-sample">
+      <div class="fp-sample-head"><span class="soal-num"><span class="num">${e(sample.p.number)}</span></span>${stars(sample.p.level)}<span class="fp-sample-ch">Bab ${sample.c.number} · ${e(sample.c.title)}</span></div>
+      <div class="fp-sample-body">${withSource(sample.p).replace(/\{\{ROOT\}\}/g, '')}</div>
+      <a class="btn btn-ghost" href="${book.slug}/${sample.c.slug}/${sample.p.slug}/index.html">Coba soal ini ›</a>
+    </article>
+    <ol class="fp-steps">
+      <li><span>1</span><div><h3>Baca materinya</h3><p>Pelajari teori dan contoh di tab Materi setiap bab.</p></div></li>
+      <li><span>2</span><div><h3>Kerjakan latihannya</h3><p>Mulai dari ${stars(1)} lalu naik ke ${stars(3)}. Tandai soal yang sudah selesai.</p></div></li>
+      <li><span>3</span><div><h3>Buka petunjuk bila buntu</h3><p>Satu petunjuk dulu, coba lagi, baru buka berikutnya.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="fp-closing">
+    <div class="container fp-closing-inner">
+      <div><h2>Untuk guru dan pembina</h2><p>Masuk sebagai guru untuk membuka semua penyelesaian, mencetak lembar soal dengan solusi, dan mengunduh edisi guru.</p></div>
+      <div class="fp-cta"><a class="btn fp-btn-light" href="login.html">Masuk guru</a><a class="fp-link fp-link-light" href="${book.slug}/index.html">Lihat daftar bab ›</a></div>
+    </div>
+  </section>`;
+  return layout({ site, rel: '', title: site.title, bodyClass: 'home front', body, wide: true, book });
 }
 
 function bookPage({ site, book }) {
