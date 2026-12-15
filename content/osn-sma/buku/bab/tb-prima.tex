@@ -1,0 +1,402 @@
+% !TEX root = ../buku-guru.tex
+\chapter{Bilangan Prima dan Fungsi Aritmetika}\label{babprima}
+\isibab
+\section{Pengantar}
+Bilangan prima adalah bahan penyusun semua bilangan asli: menurut Teorema Dasar Aritmetika, setiap bilangan asli lebih dari $1$ dapat difaktorkan menjadi hasil kali prima secara tunggal. Dari faktorisasi ini diperoleh rumus banyak pembagi, jumlah pembagi, dan fungsi phi Euler. Bab ini membahas teknik-teknik soal bilangan prima, lalu ketiga fungsi aritmetika itu.
+
+\begin{definition}
+    Bilangan asli $p>1$ disebut \emph{prima} jika pembagi positifnya hanya $1$ dan $p$. Bilangan asli $n>1$ yang tidak prima disebut \emph{komposit}. Bilangan $1$ bukan prima dan bukan komposit.
+\end{definition}
+
+\section{Teorema Dasar Aritmetika}
+\begin{lemma}[Lemma Euclid]\label{lemmaeuclid}
+    Jika $p$ prima dan $p\mid ab$, maka $p\mid a$ atau $p\mid b$.
+\end{lemma}
+\begin{proof}
+    Jika $p\nmid a$, maka $\text{FPB}(p,a)=1$, sehingga menurut Bézout's Identity ada bilangan bulat $x,y$ dengan $px+ay=1$. Kalikan dengan $b$: $pbx+aby=b$. Kedua suku di ruas kiri habis dibagi $p$, jadi $p\mid b$.
+\end{proof}
+\begin{theorem}[Teorema Dasar Aritmetika]
+    Setiap bilangan asli $n>1$ dapat ditulis sebagai $n=p_1^{a_1}p_2^{a_2}\cdots p_k^{a_k}$ dengan $p_1<p_2<\cdots<p_k$ prima dan $a_i$ bilangan asli, dan penulisan ini tunggal.
+\end{theorem}
+\begin{proof}
+    \emph{Keberadaan}: jika $n$ prima, selesai; jika tidak, $n=ab$ dengan $1<a,b<n$, dan gunakan induksi kuat pada $a$ dan $b$. \emph{Ketunggalan}: jika $p_1\cdots p_r=q_1\cdots q_s$, maka $p_1$ membagi ruas kanan, sehingga menurut Lemma \ref{lemmaeuclid} $p_1$ membagi salah satu $q_j$, yaitu $p_1=q_j$. Coret keduanya dan ulangi.
+\end{proof}
+\begin{theorem}[Euclid]
+    Banyaknya bilangan prima tak hingga.
+\end{theorem}
+\begin{proof}
+    Andaikan hanya ada $p_1,\ldots,p_k$. Bilangan $N=p_1p_2\cdots p_k+1$ lebih dari $1$, jadi mempunyai faktor prima $p$. Faktor ini salah satu $p_i$, tetapi $p_i\nmid N$ karena sisanya $1$. Kontradiksi.
+\end{proof}
+\begin{sifat}[Uji prima]
+    Jika $n>1$ tidak habis dibagi oleh semua prima $p\le\sqrt n$, maka $n$ prima. (Jika $n=ab$ dengan $1<a\le b$, maka $a\le\sqrt n$.)
+\end{sifat}
+
+\section{Teknik Soal Prima}
+\begin{strategi}
+    \begin{enumerate}
+        \item \textbf{Paritas.} Satu-satunya prima genap adalah $2$. Jika jumlah dua prima ganjil, salah satunya $2$.
+        \item \textbf{Modulo kecil.} Setiap prima $p>3$ berbentuk $6k\pm1$, sehingga $p^2\equiv1\pmod{24}$ dan $p^2\equiv1\pmod3$. Di antara $p$, $p+2$, $p+4$ selalu ada yang habis dibagi $3$.
+        \item \textbf{Faktorkan.} Jika suatu ekspresi dapat difaktorkan menjadi $A\cdot B$ dan harus prima, maka salah satu faktor bernilai $\pm1$.
+    \end{enumerate}
+\end{strategi}
+\begin{soal}[KTOM Agustus 2015]
+    Bilangan prima $p,q,r$ memenuhi $p+q=r$ dan $p\le100$. Tentukan nilai $p$ terbesar yang mungkin.
+\end{soal}
+\contohS{Karena $r=p+q\ge4$, $r$ adalah prima ganjil, jadi $p+q$ ganjil dan salah satu dari $p,q$ adalah $2$. Jika $p=2$, nilainya kecil. Jadi, $q=2$ dan $p$, $p+2$ keduanya prima (prima kembar). Periksa dari atas: $97+2=99$, $89+2=91=7\cdot13$, $83+2=85$, $79+2=81$, $73+2=75$, $71+2=73$ prima. Jadi, $p=71$.}
+\begin{soal}
+    Tentukan semua bilangan asli $n$ sehingga $n^4+4$ prima.
+\end{soal}
+\contohS{Identitas Sophie Germain: $n^4+4=(n^2+2)^2-(2n)^2=(n^2-2n+2)(n^2+2n+2)$. Faktor kedua lebih dari $1$, jadi faktor pertama harus $1$: $n^2-2n+2=(n-1)^2+1=1$, yaitu $n=1$. Memang $1+4=5$ prima. Jawabannya $n=1$.}
+\begin{soal}[KTOM Juli 2015]
+    Bilangan asli $k$ disebut \emph{keras} jika tidak ada bilangan asli $a,b$ dengan $a+b+ab=k$. Ada berapa bilangan keras di $\{1,2,\ldots,100\}$?
+\end{soal}
+\contohS{$a+b+ab=k\iff(a+1)(b+1)=k+1$ dengan $a+1,b+1\ge2$. Jadi, $k$ tidak keras tepat ketika $k+1$ komposit, dan $k$ keras tepat ketika $k+1$ prima. Banyaknya prima di $\{2,\ldots,101\}$ adalah $26$.}
+
+%%TAMBAHAN-v3-contoh
+\begin{soal}[LMNAS 32]
+    Bilangan prima $p,q$ dan bilangan bulat $n$ memenuhi $pq=n^3-3n+2$. Tentukan jumlah $p+q+n$ atas semua solusi $(p,q,n)$.
+\end{soal}
+\contohS{Faktorkan: $n^3-3n+2=(n-1)^2(n+2)$. Karena $pq>0$, kita punya $n\ne1$, sehingga $(n-1)^2>0$ dan akibatnya $n+2>0$. Hasil kali dua prima mempunyai tepat dua faktor prima (dihitung dengan pengulangan). Faktor $(n-1)^2$ adalah kuadrat, jadi ia menyumbang $0$ faktor prima jika $(n-1)^2=1$, dan paling sedikit $2$ faktor prima jika $(n-1)^2>1$.
+\begin{itemize}
+    \item Jika $(n-1)^2=1$, maka $n=0$ atau $n=2$. Untuk $n=0$, $pq=2$, mustahil. Untuk $n=2$, $pq=4$, jadi $p=q=2$.
+    \item Jika $(n-1)^2>1$, faktor ini sudah menyumbang dua faktor prima, jadi $(n-1)^2=r^2$ untuk suatu prima $r$, dan bilangan positif $n+2$ tidak boleh mempunyai faktor prima, yaitu $n+2=1$. Jadi, $n=-1$ dan $(n-1)^2=4$, sehingga $p=q=2$. (Misalnya $n=3$ tidak memenuhi: $(n-1)^2=4$, tetapi $n+2=5$ menambah faktor prima ketiga.)
+\end{itemize}
+Solusinya $(2,2,2)$ dan $(2,2,-1)$, dan jumlahnya $6+3=9$.}
+
+\section{Banyak Pembagi, Jumlah Pembagi, dan Fungsi Phi}\label{babfungsiaritmetika}
+Setelah kita tahu bahwa setiap bilangan mempunyai faktorisasi prima yang tunggal, banyak pertanyaan tentang pembagi dapat dijawab hanya dari pangkat-pangkat prima dalam faktorisasi itu. Bab ini membahas tiga fungsi yang paling sering muncul: $\tau(n)$ (banyak pembagi positif), $\sigma(n)$ (jumlah pembagi positif), dan $\varphi(n)$ (banyak bilangan $1\le k\le n$ yang relatif prima dengan $n$).
+
+Di seluruh bab ini, misalkan $n=p_1^{a_1}p_2^{a_2}\cdots p_k^{a_k}$ adalah faktorisasi prima dari $n$.
+
+\subsection{Banyak dan Jumlah Pembagi}
+\begin{theorem}
+    \[\tau(n)=(a_1+1)(a_2+1)\cdots(a_k+1),\qquad\sigma(n)=\prod_{i=1}^k\left(1+p_i+p_i^2+\cdots+p_i^{a_i}\right)=\prod_{i=1}^k\frac{p_i^{a_i+1}-1}{p_i-1}.\]
+\end{theorem}
+\begin{proof}
+    Setiap pembagi positif $d$ dari $n$ berbentuk $p_1^{b_1}\cdots p_k^{b_k}$ dengan $0\le b_i\le a_i$, dan setiap pilihan $(b_1,\ldots,b_k)$ memberi pembagi berbeda (Teorema Dasar Aritmetika). Ada $a_i+1$ pilihan untuk setiap $b_i$, sehingga $\tau(n)=\prod(a_i+1)$. Untuk $\sigma$, jabarkan hasil kali $\prod(1+p_i+\cdots+p_i^{a_i})$: setiap suku hasil penjabaran adalah tepat satu pembagi $n$.
+\end{proof}
+\begin{soal}
+    Tentukan $\tau(720)$ dan $\sigma(360)$.
+\end{soal}
+\contohS{$720=2^4\cdot3^2\cdot5$, jadi $\tau(720)=5\cdot3\cdot2=30$. $360=2^3\cdot3^2\cdot5$, jadi $\sigma(360)=(1+2+4+8)(1+3+9)(1+5)=15\cdot13\cdot6=1170$.}
+\begin{sifat}
+    $\tau(n)$ ganjil jika dan hanya jika $n$ kuadrat sempurna.
+\end{sifat}
+\begin{proof}
+    Pembagi-pembagi $n$ dapat dipasangkan $d\leftrightarrow\frac nd$. Pasangan ini selalu berisi dua pembagi berbeda, kecuali jika $d=\frac nd$, yaitu $d=\sqrt n$. (Atau: $\prod(a_i+1)$ ganjil tepat ketika semua $a_i$ genap.)
+\end{proof}
+\begin{soal}[Masalah loker]
+    Ada $100$ loker tertutup bernomor $1$ sampai $100$. Siswa ke-$k$ ($k=1,\ldots,100$) mengubah keadaan (membuka yang tertutup, menutup yang terbuka) setiap loker yang nomornya kelipatan $k$. Berapa loker yang terbuka di akhir?
+\end{soal}
+\contohS{Loker $n$ diubah keadaannya sebanyak $\tau(n)$ kali, dan terbuka di akhir tepat ketika $\tau(n)$ ganjil, yaitu $n$ kuadrat sempurna. Ada $10$ kuadrat sempurna di $\{1,\ldots,100\}$.}
+\begin{soal}[KTOM November 2015]
+    Tentukan banyaknya bilangan kuadrat sempurna yang habis membagi $1!\cdot2!\cdot3!\cdots9!$.
+\end{soal}
+\contohS{Hitung pangkat setiap prima pada $N=1!\cdot2!\cdots9!$. Bilangan $k$ muncul pada $k!,(k+1)!,\ldots,9!$, yaitu $10-k$ kali. Jadi, $N=\prod_{k=2}^{9}k^{10-k}=2^8\cdot3^7\cdot4^6\cdot5^5\cdot6^4\cdot7^3\cdot8^2\cdot9$. Pangkat $2$: $8+12+4+6=30$. Pangkat $3$: $7+4+2=13$. Pangkat $5$: $5$. Pangkat $7$: $3$. Pembagi kuadrat berbentuk $2^{2a}3^{2b}5^{2c}7^{2d}$ dengan $0\le2a\le30$ ($16$ pilihan), $0\le2b\le13$ ($7$ pilihan), $0\le2c\le5$ ($3$ pilihan), $0\le2d\le3$ ($2$ pilihan). Jawabannya $16\cdot7\cdot3\cdot2=672$.}
+
+\subsection{Fungsi Phi Euler}
+\begin{theorem}
+    \[\varphi(n)=n\left(1-\frac1{p_1}\right)\left(1-\frac1{p_2}\right)\cdots\left(1-\frac1{p_k}\right).\]
+\end{theorem}
+Teorema ini dapat dibuktikan dengan Principle of Inclusion-Exclusion (lihat Subbab~\ref{babinklusieksklusi}): dari $n$ bilangan, buang kelipatan $p_i$, tambahkan kembali kelipatan $p_ip_j$, dan seterusnya. Fungsi $\varphi$ muncul pada Euler's Theorem di Bab~\ref{babmodular}.
+\begin{soal}
+    Tentukan $\varphi(100)$ dan $\varphi(2015)$.
+\end{soal}
+\contohS{$\varphi(100)=100\cdot\frac12\cdot\frac45=40$. Karena $2015=5\cdot13\cdot31$, $\varphi(2015)=4\cdot12\cdot30=1440$.}
+
+%%TAMBAHAN-v3b
+\begin{soal}
+    Tentukan bilangan asli terkecil yang mempunyai tepat $12$ pembagi positif.
+\end{soal}
+\contohS{Jika $n=p_1^{a_1}\cdots p_k^{a_k}$, banyak pembaginya $(a_1+1)\cdots(a_k+1)=12$. Faktorisasi $12$ sebagai hasil kali bilangan lebih dari $1$ adalah $12$, $6\cdot2$, $4\cdot3$, dan $3\cdot2\cdot2$. Agar $n$ sekecil mungkin, pangkat terbesar diberikan kepada prima terkecil:
+\[2^{11}=2048,\quad2^5\cdot3=96,\quad2^3\cdot3^2=72,\quad2^2\cdot3\cdot5=60.\]
+Yang terkecil adalah $60$.}
+
+\section{Latihan Soal}
+\begin{latihan}
+
+
+\item[1] Tentukan semua bilangan prima $p$ sehingga $2p+1$ dan $4p+1$ juga prima.
+    \petunjuk{Lihat ketiga bilangan $p$, $2p+1$, $4p+1$ modulo $3$.}
+    \sol{Kita periksa sisa modulo $3$. Jika $p\equiv1\pmod3$, maka $3\mid2p+1$. Jika $p\equiv2\pmod3$, maka $3\mid4p+1$. Dalam kedua kasus bilangan itu lebih dari $3$, jadi bukan prima. Tinggal $p=3$, dan memang $7$ serta $13$ prima.}
+    \kunci{$p=3$.}
+\item[1] Tentukan semua bilangan asli $n$ sehingga $n^2+2n-3$ prima.
+    \petunjuk{Faktorkan.}
+    \sol{Faktorkan: $n^2+2n-3=(n-1)(n+3)$. Karena $n+3\ge4$, bilangan ini prima hanya jika faktor yang lebih kecil, $n-1$, sama dengan $1$. Jadi, $n=2$, dan nilainya $5$ memang prima.}
+    \kunci{$n=2$.}
+\item[1] Tentukan jumlah semua faktor prima dari $1001$.
+    \petunjuk{$1001=7\cdot143$.}
+    \sol{Kita punya $1001=7\cdot11\cdot13$, jadi jumlah faktor primanya $7+11+13=31$.}
+    \kunci{$31$.}
+\item[1] Tentukan semua prima $p$ sehingga $p$, $p+10$, dan $p+20$ semuanya prima.
+    \petunjuk{Lihat modulo $3$.}
+    \sol{$p$, $p+10\equiv p+1$, $p+20\equiv p+2\pmod3$ mencakup semua sisa modulo $3$, jadi salah satunya habis dibagi $3$ dan harus sama dengan $3$. Hanya $p=3$ yang mungkin, dan $3,13,23$ memang prima.}
+    \kunci{$p=3$.}
+\item[1] Tentukan bilangan asli terkecil $n$ sehingga $n^2-n+41$ komposit.
+    \petunjuk{Coba $n=41$.}
+    \sol{Untuk $n=41$, nilainya $41^2-41+41=41^2$, yang komposit. Untuk $n=1,2,\dots,40$, nilai $n^2-n+41$ semuanya prima; ini fakta terkenal dari Euler yang dapat diperiksa langsung. Jadi, $n$ terkecil adalah $41$.}
+    \kunci{$41$.}
+\item[1] Ada berapa bilangan asli $n\le100$ yang mempunyai tepat $3$ pembagi positif?
+    \petunjuk{Bilangan dengan tepat $3$ pembagi adalah kuadrat bilangan prima.}
+    \sol{Jika $n=p_1^{a_1}\cdots p_k^{a_k}$, banyak pembaginya $(a_1+1)\cdots(a_k+1)$. Hasil kali ini sama dengan $3$ hanya jika $n=p^2$ untuk suatu prima $p$. Syarat $p^2\le100$ berarti $p\in\{2,3,5,7\}$, jadi ada $4$ bilangan.}
+    \kunci{$4$.}
+    %%TAMBAHAN-v3-latihan
+\item[1] Ada berapa bilangan prima yang kurang dari $100$?
+    \petunjuk{Gunakan saringan Eratosthenes: coret kelipatan $2,3,5,7$.}
+    \sol{$25$ bilangan: $2,\allowbreak 3,\allowbreak 5,\allowbreak 7,\allowbreak 11,\allowbreak 13,\allowbreak 17,\allowbreak 19,\allowbreak 23,\allowbreak 29,\allowbreak 31,\allowbreak 37,\allowbreak 41,\allowbreak 43,\allowbreak 47,\allowbreak 53,\allowbreak 59,\allowbreak 61,\allowbreak 67,\allowbreak 71,\allowbreak 73,\allowbreak 79,\allowbreak 83,\allowbreak 89,\allowbreak 97$.}
+    \kunci{$25$.}
+\item[1] Tentukan faktor prima terbesar dari $2^{12}-1$.
+    \petunjuk{$2^{12}-1=(2^6-1)(2^6+1)$.}
+    \sol{Dengan selisih kuadrat, $2^{12}-1=(2^6-1)(2^6+1)=63\cdot65=3^2\cdot5\cdot7\cdot13$. Faktor prima terbesarnya $13$.}
+    \kunci{$13$.}
+\item[1] Tentukan semua bilangan asli $n$ sehingga $n^4+n^2+1$ prima.
+    \petunjuk{$n^4+n^2+1=(n^2+1)^2-n^2$.}
+    \sol{Dengan selisih kuadrat, $n^4+n^2+1=(n^2+1)^2-n^2=(n^2-n+1)(n^2+n+1)$. Faktor kedua lebih besar dari $1$. Jadi, bilangan ini prima hanya jika faktor pertama sama dengan $1$, yaitu $n(n-1)=0$, sehingga $n=1$. Memang $1+1+1=3$ prima. Untuk $n\ge2$, faktor pertama paling sedikit $3$, jadi bilangannya komposit.}
+    \kunci{$n=1$.}
+\item[1] Tentukan $\sigma(12)$ dan semua bilangan asli $n\le30$ dengan $\sigma(n)=2n$.
+    \petunjuk{Bilangan dengan $\sigma(n)=2n$ disebut bilangan sempurna.}
+    \sol{Fungsi $\sigma$ multiplikatif, jadi $\sigma(12)=\sigma(4)\sigma(3)=(1+2+4)(1+3)=28$. Bilangan dengan $\sigma(n)=2n$ disebut bilangan sempurna. Dengan memeriksa $n\le30$, hanya $6$ dan $28$ yang memenuhi.}
+    \kunci{$\sigma(12)=28$; $n\in\{6,28\}$.}
+\item[1] Tentukan banyaknya pembagi positif dari $2^{10}\cdot3^5$ yang merupakan kelipatan $6$.
+    \petunjuk{Pembagi kelipatan $6$ berbentuk $6m$ dengan $m\mid2^9\cdot3^4$.}
+    \sol{Pembagi kelipatan $6$ berbentuk $6d$ dengan $d$ pembagi dari $\frac{2^{10}\cdot3^5}6=2^9\cdot3^4$. Banyaknya $\tau(2^9\cdot3^4)=10\cdot5=50$.}
+    \kunci{$50$.}
+\item[1] Ada berapa pembagi positif dari $10^{10}$ yang bukan kuadrat sempurna?
+    \petunjuk{Hitung semua pembagi, lalu kurangi pembagi yang kuadrat.}
+    \sol{Karena $10^{10}=2^{10}5^{10}$, banyak pembaginya $11\cdot11=121$. Pembagi kuadrat sempurna mempunyai pangkat genap $0,2,\dots,10$ untuk setiap prima, jadi banyaknya $6\cdot6=36$. Pembagi yang bukan kuadrat sempurna ada $121-36=85$.}
+    \kunci{$85$.}
+\item[1] Tentukan hasil kali semua pembagi positif dari $100$.
+    \petunjuk{Pasangkan $d$ dengan $\frac{100}d$.}
+    \sol{Pasangkan setiap pembagi $d$ dengan $\frac{100}d$; hasil kali setiap pasangan $100$. Karena $\tau(100)=9$, hasil kali semua pembagi adalah $100^{9/2}=10^9$. Pembagi $10$ berpasangan dengan dirinya sendiri, dan rumus ini tetap benar karena $10=100^{1/2}$.}
+    \kunci{$10^9$.}
+\item[1] Tentukan jumlah semua pembagi positif ganjil dari $720$.
+    \petunjuk{Pembagi ganjil dari $720$ adalah pembagi dari $45$.}
+    \sol{Karena $720=2^4\cdot45$, pembagi ganjil $720$ tepat pembagi dari $45=3^2\cdot5$. Jumlahnya $\sigma(45)=(1+3+9)(1+5)=78$.}
+    \kunci{$78$.}
+    %%TAMBAHAN-v3-latihan
+\item[1] Tentukan $\sigma(2015)$.
+    \petunjuk{$2015=5\cdot13\cdot31$.}
+    \sol{Kita punya $2015=5\cdot13\cdot31$. Karena $\sigma$ multiplikatif, $\sigma(2015)=6\cdot14\cdot32=2688$.}
+    \kunci{$2688$.}
+\item[1] \textbf{(KTOM Juli 2021)} Misalkan $A$ hasil kali $2021$ bilangan prima pertama. Ada berapa angka $0$ di akhir $A$?
+    \petunjuk{Banyak angka nol di akhir sama dengan pangkat $10$ terbesar yang membagi $A$.}
+    \sol{Banyak angka nol di akhir $A$ sama dengan $\min(v_2(A),v_5(A))$. Setiap prima muncul tepat sekali di $A$, jadi $v_2(A)=v_5(A)=1$. Jadi, $A$ berakhir dengan tepat satu angka $0$.}
+    \kunci{$1$.}
+\item[1] \textbf{(OSK 2025)} Tentukan bilangan asli terkecil $n$ sehingga $n!$ habis dibagi $1430$.
+    \petunjuk{Faktorkan $1430$ atas faktor prima.}
+    \sol{Karena $1430=2\cdot5\cdot11\cdot13$, bilangan $n!$ harus memuat faktor prima $13$, sehingga $n\ge13$. Sebaliknya, $13!$ memuat faktor $2$, $5$, $11$, dan $13$, yang semuanya berbeda, jadi $1430\mid13!$. Jawabannya $n=13$.}
+    \kunci{$13$}
+\item[1] \textbf{(Purple Comet MS 2022)} Tentukan banyaknya pembagi positif $20^{22}$ yang merupakan bilangan kuadrat sempurna.
+    \petunjuk{$20^{22}=2^{44}\cdot5^{22}$. Pembagi kuadrat mempunyai pangkat genap.}
+    \sol{Pembagi $2^a5^b$ dari $20^{22}=2^{44}5^{22}$ kuadrat sempurna jika $a$ dan $b$ genap: $a\in\{0,2,\ldots,44\}$ ($23$ pilihan) dan $b\in\{0,2,\ldots,22\}$ ($12$ pilihan). Banyaknya $23\cdot12=276$.}
+    \kunci{$276$}
+\item[1] \textbf{(Purple Comet MS 2021)} Bilangan $100!$ dalam basis sepuluh diakhiri $24$ angka nol. Ada berapa angka nol di akhir $100!$ jika ditulis dalam basis $24$?
+    \petunjuk{$24=2^3\cdot3$. Hitung pangkat $2$ dan $3$ pada $100!$ dengan rumus Legendre.}
+    \sol{Banyaknya nol di akhir dalam basis $24$ adalah pangkat terbesar $24^k$ yang membagi $100!$. Menurut Legendre, pangkat $2$ pada $100!$ adalah $50+25+12+6+3+1=97$ dan pangkat $3$ adalah $33+11+3+1=48$. Karena $24^k=2^{3k}3^k$, syaratnya $3k\le97$ dan $k\le48$, jadi $k=32$.}
+    \kunci{$32$}
+\item[1] \textbf{(Olimpiade.org)} Tentukan semua bilangan prima $p$ sehingga $4p^2+1$ dan $6p^2+1$ juga prima.
+    \petunjuk{Lihat sisa $p^2$ modulo $5$.}
+    \sol{Jawabannya hanya $p=5$.
+
+    Untuk $p=5$, kedua bilangan adalah $101$ dan $151$, keduanya prima. Jika $p\ne5$, maka $p^2\equiv1$ atau $4\pmod5$. Jika $p^2\equiv1$, maka $4p^2+1\equiv0\pmod5$; jika $p^2\equiv4$, maka $6p^2+1\equiv25\equiv0\pmod5$. Dalam kedua kasus bilangan itu kelipatan $5$ yang lebih dari $5$, jadi bukan prima.}
+    \kunci{$p=5$}
+\item[1u] Buktikan bahwa untuk setiap prima $p>3$, $24\mid p^2-1$.
+    \petunjuk{$p^2-1=(p-1)(p+1)$. Di antara $p-1,p,p+1$ ada kelipatan $3$; dan $p-1$, $p+1$ adalah dua bilangan genap berurutan.}
+    \sol{Karena $p$ tidak habis dibagi $3$, salah satu dari $p-1$, $p+1$ habis dibagi $3$. Karena $p$ ganjil, $p-1$ dan $p+1$ dua bilangan genap berurutan, salah satunya kelipatan $4$, sehingga hasil kalinya kelipatan $8$. Jadi, $24\mid p^2-1$.}
+\item[2] \textbf{(KTOM September 2015)} Tentukan banyaknya pasangan terurut bilangan asli $(a,b)$ sehingga $ab=15^{15}$.
+    \petunjuk{Setiap pasangan ditentukan oleh $a$, yang merupakan pembagi $15^{15}$.}
+    \sol{Setiap pasangan $(a,b)$ ditentukan oleh $a$, yang boleh berupa pembagi positif apa saja dari $15^{15}=3^{15}5^{15}$. Jadi, banyak pasangan sama dengan $\tau(15^{15})=16\cdot16=256$.}
+    \kunci{$256$.}
+\item[2] \textbf{(KTOM Juli 2015)} Tentukan jumlah semua bilangan asli $n$ yang memenuhi $n-\varphi(n)=15$.
+    \petunjuk{$n-\varphi(n)$ adalah banyak bilangan $1\le k\le n$ yang \emph{tidak} relatif prima dengan $n$. Untuk $n=p$ prima nilainya $1$, dan untuk $n=pq$ nilainya $p+q-1$.}
+    \petunjuk{Jika $n$ mempunyai faktor prima $p$, maka $n-\varphi(n)\ge\frac np$. Gunakan ini untuk membatasi $n$.}
+    \sol{Jika $n=p^a$ (satu faktor prima), $n-\varphi(n)=p^{a-1}=15$, mustahil. Jika $n=p^aq^b$ dengan $p<q$ prima, maka $n-\varphi(n)=n\left(1-\left(1-\tfrac1p\right)\left(1-\tfrac1q\right)\right)=p^{a-1}q^{b-1}(p+q-1)=15$. Faktor $p+q-1\ge4$, jadi $p+q-1\in\{5,15\}$. Kasus $p+q=6$ tidak memberi dua prima berbeda. Kasus $p+q=16$ dengan $a=b=1$ memberi $(p,q)=(3,13)$ atau $(5,11)$, yaitu $n=39$ atau $n=55$. Jika $n$ mempunyai tiga faktor prima berbeda $p<q<r$, maka banyak kelipatan $p$ di $1..n$ saja sudah $\frac np\ge qr\ge15$, ditambah minimal satu kelipatan $q$ yang bukan kelipatan $p$, sehingga $n-\varphi(n)>15$. Jadi, jumlahnya $39+55=94$.}
+    \kunci{$94$.}
+\item[2] \textbf{(KTOM September 2015)} Untuk setiap bilangan asli $n$, misalkan $t(n)$ pembagi ganjil terbesar dari $n$. Tentukan tiga digit terakhir dari $t(1)+t(2)+\cdots+t(128)$.
+    \petunjuk{Pisahkan bilangan ganjil dan genap: $t(2m)=t(m)$.}
+    \petunjuk{Jika $S(N)=\sum_{k=1}^{2^N}t(k)$, maka $S(N)=4^{N-1}+S(N-1)$.}
+    \sol{Bilangan ganjil di $1..2^N$ jumlahnya $(2^{N-1})^2=4^{N-1}$, dan bilangan genap $2m$ dengan $m\le2^{N-1}$ menyumbang $S(N-1)$. Dengan $S(0)=1$: $S(N)=1+\sum_{j=0}^{N-1}4^j=1+\frac{4^N-1}{3}$. Untuk $N=7$: $1+\frac{16383}{3}=5462$. Tiga digit terakhirnya $462$.}
+    \kunci{$462$.}
+\item[2] Ada berapa pasangan terurut bilangan asli $(a,b)$ dengan $\text{KPK}(a,b)=72$?
+    \petunjuk{Untuk setiap prima $p$ dengan $p^k\parallel72$, pangkat $p$ pada $a$ dan $b$ adalah pasangan dari $\{0,\ldots,k\}$ yang maksimumnya $k$: ada $2k+1$ pasangan.}
+    \sol{Tulis $a=2^{e}3^{f}$ dan $b=2^{g}3^{h}$. Syarat $\KPK(a,b)=72=2^3\cdot3^2$ berarti $\max(e,g)=3$ dan $\max(f,h)=2$. Pasangan $(e,g)$ dengan maksimum $3$ ada $4^2-3^2=7$, dan pasangan $(f,h)$ dengan maksimum $2$ ada $3^2-2^2=5$. Jadi, ada $7\cdot5=35$ pasangan.}
+    \kunci{$35$.}
+\item[2] Ada berapa bilangan asli $n\le100$ dengan $\sigma(n)$ ganjil?
+    \petunjuk{$1+p+\cdots+p^a$ ganjil untuk $p$ ganjil tepat ketika $a$ genap; faktor $2$ boleh berpangkat berapa saja.}
+    \sol{$\sigma(n)$ ganjil tepat ketika $n$ kuadrat sempurna atau dua kali kuadrat sempurna. Di $1..100$: $10$ kuadrat dan $7$ bilangan berbentuk $2m^2$ ($2,8,18,32,50,72,98$), jadi $17$.}
+    \kunci{$17$.}
+\item[2] \textbf{(KTOM Agustus 2020)} Tentukan banyak bilangan kubik positif yang membagi $1!\cdot2!\cdot3!\cdots10!$.
+    \petunjuk{Hasil kalinya sama dengan $\prod_{k=1}^{10}k^{11-k}$. Hitung pangkat setiap prima. Pembagi kubik $2^{3a}3^{3b}\cdots$ dihitung per prima.}
+    \sol{Bilangan $k$ muncul di $k!,(k+1)!,\dots,10!$, yaitu sebanyak $11-k$ kali, jadi hasil kalinya $N=\prod_{k=1}^{10}k^{11-k}$. Pangkat setiap prima di $N$ adalah
+    \begin{itemize}
+    \item untuk $2$: $9$ (dari $2$), $14$ (dari $4$), $5$ (dari $6$), $9$ (dari $8$), dan $1$ (dari $10$), totalnya $38$;
+    \item untuk $3$: $8$ (dari $3$), $5$ (dari $6$), dan $4$ (dari $9$), totalnya $17$;
+    \item untuk $5$: $6$ (dari $5$) dan $1$ (dari $10$), totalnya $7$;
+    \item untuk $7$: $4$.
+    \end{itemize}
+    Pembagi kubik berbentuk $2^{3a}3^{3b}5^{3c}7^{3d}$ dengan $3a\le38$, $3b\le17$, $3c\le7$, dan $3d\le4$. Banyak pilihan untuk $a,b,c,d$ berturut-turut $13$, $6$, $3$, dan $2$. Jadi, banyak pembagi kubik adalah $13\cdot6\cdot3\cdot2=468$.}
+    \kunci{$468$.}
+\item[2] \textbf{(KTOM September 2020)} Tentukan banyak bilangan asli $n\le100$ yang memenuhi
+    \[\sum_{k=1}^{n}\left(\left\lfloor\frac nk\right\rfloor-\left\lfloor\frac{n-1}k\right\rfloor\right)=2.\]
+    \petunjuk{Selisih $\lfloor\frac nk\rfloor-\lfloor\frac{n-1}k\rfloor$ bernilai $1$ jika $k\mid n$ dan $0$ jika tidak.}
+    \sol{Banyak kelipatan $k$ di antara $1,\dots,n$ adalah $\lfloor\frac nk\rfloor$, dan di antara $1,\dots,n-1$ adalah $\lfloor\frac{n-1}k\rfloor$. Selisihnya bernilai $1$ jika $n$ kelipatan $k$, dan $0$ jika tidak. Jadi, jumlah di soal sama dengan $\tau(n)$, banyak pembagi positif $n$.
+
+    Syarat $\tau(n)=2$ berarti $n$ prima. Ada $25$ bilangan prima yang tidak lebih dari $100$.}
+    \kunci{$25$.}
+\item[2] \textbf{(KTOM September 2021)} Tentukan bilangan asli $n$ terbesar sehingga terdapat bilangan prima $p_1,p_2,\dots,p_n$ (tidak harus berbeda) yang memenuhi: $p_1+p_2+\dots+p_i$ prima untuk setiap $i=1,2,\dots,n$.
+    \petunjuk{Setelah suatu jumlah parsial ganjil, setiap suku berikutnya harus $2$. Di antara tiga bilangan ganjil berselisih $2$, salah satunya kelipatan $3$.}
+    \sol{\textit{Rencana.} Kita tunjukkan bahwa barisan $2,3,2$ (jumlah parsialnya $2,5,7$) memenuhi untuk $n=3$, lalu membuktikan bahwa $n=4$ tidak mungkin.
+
+    Misalkan $s_i=p_1+\dots+p_i$. Jika $s_i$ prima ganjil dan $p_{i+1}$ ganjil, maka $s_{i+1}$ genap dan lebih dari $2$, jadi bukan prima. Akibatnya, setelah jumlah parsial pertama yang ganjil, semua suku berikutnya sama dengan $2$.
+
+    Andaikan $n\ge4$. Jumlah parsial $s_2$ selalu ganjil: jika $s_1=2$, maka $p_2$ ganjil karena $2+2=4$ bukan prima; jika $s_1$ ganjil, maka $p_2=2$ dan $s_2$ ganjil. Jadi, $s_2$, $s_3=s_2+2$, dan $s_4=s_2+4$ adalah tiga prima ganjil. Ketiga bilangan ini memiliki sisa berbeda modulo $3$, sehingga salah satunya habis dibagi $3$ dan harus sama dengan $3$. Karena $s_2\ge5$ (sebab $s_2\ge2+3$ atau $s_2\ge3+2$), tidak ada yang sama dengan $3$, kontradiksi.
+
+    Jadi, $n$ terbesar adalah $3$, misalnya dengan $p_1=2$, $p_2=3$, $p_3=2$.}
+    \kunci{$n=3$.}
+\item[2] \textbf{(OSK 2024)} Misalkan $k$ bilangan asli terkecil yang merupakan kelipatan $2024$ dan mempunyai tepat $28$ faktor positif. Tentukan sisa pembagian $k$ oleh $100$.
+    \petunjuk{$2024=2^3\cdot11\cdot23$. Bagaimana $28$ dapat ditulis sebagai hasil kali faktor-faktor yang masing-masing minimal $2$?}
+    \sol{Karena $2024=2^3\cdot11\cdot23$, bilangan $k$ berbentuk $2^\alpha\,11^\beta\,23^\gamma\cdot m$ dengan $\alpha\ge3$, $\beta,\gamma\ge1$, dan $m$ tidak memuat faktor $2$, $11$, $23$. Banyaknya faktor positif $k$ adalah $(\alpha+1)(\beta+1)(\gamma+1)\,d(m)=28$, dengan $\alpha+1\ge4$ dan $\beta+1,\gamma+1\ge2$.
+
+    Hasil kali tiga faktor $(\alpha+1)(\beta+1)(\gamma+1)$ membagi $28=2^2\cdot7$ dan paling sedikit $4\cdot2\cdot2=16$, jadi hasil kali itu $28$ dan $d(m)=1$, yaitu $m=1$. Satu-satunya cara menulis $28$ sebagai hasil kali tiga faktor yang masing-masing minimal $2$ adalah $2\cdot2\cdot7$, dan faktor $7$ harus jatuh ke $\alpha+1$ (karena $\alpha+1\ge4$). Jadi, $\alpha=6$, $\beta=\gamma=1$, dan $k=2^6\cdot11\cdot23=16192$. Sisa pembagiannya oleh $100$ adalah $92$.}
+    \kunci{$92$.}
+\item[2] \textbf{(OSP 2022)} Tentukan banyaknya pasangan bilangan bulat $(m,n)$ yang memenuhi $m^n=17^{324}$.
+    \petunjuk{Pasti $n\ge1$ dan $|m|$ adalah pangkat dari $17$. Kasus $m<0$ hanya mungkin bila $n$ genap.}
+    \sol{Jika $n\le0$, maka $m^n$ bernilai $1$ atau bukan bilangan bulat, padahal $17^{324}>1$. Jadi, $n\ge1$. Karena $17$ prima, $|m|=17^j$ untuk suatu $j\ge1$, dan $17^{jn}=17^{324}$ memberi $jn=324$. Jadi, $n$ adalah faktor positif dari $324=2^2\cdot3^4$, dan ada $3\cdot5=15$ pilihan.
+    \begin{itemize}
+        \item Untuk setiap $n$ seperti itu, $m=17^{324/n}$ memenuhi. Ini memberi $15$ pasangan.
+        \item $m=-17^{324/n}$ memenuhi tepat ketika $n$ genap. Faktor genap dari $324$ ada $2\cdot5=10$.
+    \end{itemize}
+    Jadi, banyaknya pasangan adalah $15+10=25$.
+
+    \textit{Catatan.} Mudah keliru menghitung kasus $m<0$ hanya untuk $|m|=17^j$ dengan $j$ ganjil. Padahal yang diperlukan adalah $n$ genap. Contohnya $(m,n)=(-289,162)$ juga memenuhi.}
+    \kunci{$25$.}
+\item[2] \textbf{(KTOM Agustus 2020)} Untuk setiap bilangan asli $n$, misalkan $\sigma(n)$ jumlah semua pembagi positif $n$. Hitung $\displaystyle\sum_{k=1}^{250}(-1)^{\sigma(k)}k$.
+    \petunjuk{$\sigma$ multiplikatif. Tentukan kapan $\sigma(p^a)$ ganjil, lalu simpulkan bahwa $\sigma(k)$ ganjil tepat ketika $k$ kuadrat sempurna atau dua kali kuadrat sempurna.}
+    \sol{\textit{Rencana.} Kita tentukan kapan $\sigma(k)$ ganjil, lalu menghitung jumlahnya sebagai jumlah semua $k$ dikurangi dua kali jumlah $k$ dengan $\sigma(k)$ ganjil.
+
+    Fungsi $\sigma$ multiplikatif, jadi $\sigma(k)$ ganjil tepat ketika $\sigma(p^a)$ ganjil untuk setiap $p^a$ yang membagi habis $k$ secara tepat. Untuk $p=2$, $\sigma(2^a)=2^{a+1}-1$ selalu ganjil. Untuk $p$ ganjil, $\sigma(p^a)=1+p+\dots+p^a$ adalah jumlah $a+1$ bilangan ganjil, sehingga ganjil tepat ketika $a$ genap. Jadi, $\sigma(k)$ ganjil tepat ketika bagian ganjil $k$ adalah kuadrat sempurna, yaitu ketika $k$ berbentuk $m^2$ atau $2m^2$.
+
+    Kuadrat sempurna yang tidak lebih dari $250$ adalah $1^2,\dots,15^2$, dengan jumlah $1240$. Bilangan berbentuk $2m^2$ yang tidak lebih dari $250$ adalah untuk $m=1,\dots,11$, dengan jumlah $2\cdot506=1012$. Jadi, jumlah $k$ dengan $\sigma(k)$ ganjil adalah $2252$. Karena $1+2+\dots+250=31375$, jumlah yang dicari adalah
+    \[31375-2\cdot2252=26871.\]}
+    \kunci{$26871$.}
+\item[2] \textbf{(KTOM September 2020)} Tentukan jumlah semua bilangan asli $n$ yang memenuhi $\varphi(n)=\lfloor\sqrt n\rfloor$.
+    \petunjuk{Bandingkan $\varphi(n)$ dengan $\sqrt n$ melalui hasil kali $\prod p^{a/2-1}(p-1)$ atas faktorisasi prima $n$. Faktor-faktornya hampir selalu paling sedikit $1$.}
+    \sol{\textit{Rencana.} Kita buktikan bahwa $\varphi(n)\ge\sqrt n$ kecuali untuk $n=2$ dan $n=6$. Karena syarat soal memaksa $\varphi(n)\le\sqrt n$, hanya tersisa sedikit kasus.
+
+    Untuk $n=\prod p^a$, tulis
+    \[R(n)=\frac{\varphi(n)}{\sqrt n}=\prod_{p^a\,\|\,n}p^{a/2-1}(p-1).\]
+    Faktor untuk $p=2$ adalah $2^{a/2-1}$, yang bernilai $\frac1{\sqrt2}$ jika $a=1$, $1$ jika $a=2$, dan lebih dari $1$ jika $a\ge3$. Faktor untuk $p=3$ adalah $\frac2{\sqrt3}>1$ jika $a=1$ dan paling sedikit $2$ jika $a\ge2$. Faktor untuk $p\ge5$ paling sedikit $\frac{p-1}{\sqrt p}\ge\frac4{\sqrt5}>\sqrt2$. Jadi, semua faktor paling sedikit $1$, kecuali faktor $\frac1{\sqrt2}$ ketika $2\,\|\,n$.
+
+    Misalkan $2\,\|\,n$ dan $m=\frac n2$, yang ganjil. Jika $m$ memuat prima $p\ge5$ atau $9\mid m$, maka $R(m)\ge\sqrt2$ dan $R(n)\ge1$. Selain itu, $m=1$ atau $m=3$, yang memberi $n=2$ atau $n=6$ dengan $R(n)<1$. Jadi, $R(n)\ge1$ untuk setiap $n\notin\{2,6\}$.
+
+    Sekarang, $\varphi(n)=\lfloor\sqrt n\rfloor\le\sqrt n$ berarti $R(n)\le1$.
+    \begin{itemize}
+    \item Jika $R(n)<1$, maka $n\in\{2,6\}$. Keduanya memenuhi, karena $\varphi(2)=1=\lfloor\sqrt2\rfloor$ dan $\varphi(6)=2=\lfloor\sqrt6\rfloor$.
+    \item Jika $R(n)=1$, maka setiap faktor sama dengan $1$, yang hanya terjadi untuk $2^2$. Jadi, $n=1$ atau $n=4$, dan keduanya memenuhi karena $\varphi(1)=1$ dan $\varphi(4)=2$.
+    \end{itemize}
+    Solusinya $n\in\{1,2,4,6\}$, dengan jumlah $13$.}
+    \kunci{$13$.}
+\item[2] \textbf{(NIMO 2017)} Tentukan banyaknya bilangan bulat $n$ dengan $1\le n\le100$ sehingga $n-\varphi(n)$ bilangan prima. Di sini $\varphi(n)$ menyatakan banyaknya bilangan asli $k\le n$ yang relatif prima dengan $n$.
+    \petunjuk{Untuk $n\ge3$, $\varphi(n)$ genap. Apa akibatnya untuk $n$ genap?}
+    \petunjuk{Bagi kasus: $n=p^a$, $n$ memuat $p^2$ dan faktor lain, dan $n$ bebas kuadrat. Untuk $n=pq$, $n-\varphi(n)=p+q-1$.}
+    \sol{Untuk $n=1$ dan $n=2$, $n-\varphi(n)=0$ dan $1$, bukan prima. Untuk $n\ge3$, $\varphi(n)$ genap.
+
+    \textit{$n$ genap.} Maka $n-\varphi(n)$ genap, jadi harus sama dengan $2$. Karena $n-\varphi(n)\ge\frac n2$ (semua bilangan genap $\le n$ tidak relatif prima dengan $n$), maka $n\le4$, dan memang $n=4$ memenuhi.
+
+    \textit{$n$ ganjil.} Jika $n=p^a$, maka $n-\varphi(n)=p^{a-1}$, yang prima tepat saat $a=2$: $n=9,25,49$. Jika $n=p^2m$ dengan $a\ge2$ dan $m>1$ relatif prima dengan $p$, maka $n-\varphi(n)=p\bigl(pm-(p-1)\varphi(m)\bigr)$ dengan faktor kedua lebih dari $1$, jadi bukan prima. Jika $n$ bebas kuadrat dan ganjil, $n\le100$ hanya dapat berbentuk $p$ atau $pq$ (karena $3\cdot5\cdot7>100$). Untuk $n=p$, $n-\varphi(n)=1$. Untuk $n=pq$ dengan $3\le p<q$, $n-\varphi(n)=pq-(p-1)(q-1)=p+q-1$. Memeriksa semua $pq\le100$ yang ganjil memberi $p+q-1$ prima untuk
+    \[15,\ 33,\ 35,\ 51,\ 65,\ 77,\ 87,\ 91,\ 95,\]
+    sedangkan $21,39,55,57,69,85,93$ memberi bilangan komposit.
+
+    Jadi, banyaknya $1+3+9=13$.}
+    \kunci{$13$}
+\item[2] \textbf{(NIMO 2016)} Tentukan bilangan asli terbesar $n$ sehingga $2^n$ habis membagi
+    \[\operatorname{KPK}\left(1^1,2^2,3^3,\ldots,2016^{2016}\right).\]
+    \petunjuk{Pangkat $2$ pada KPK adalah nilai terbesar dari $k\cdot\nu_2(k)$ untuk $1\le k\le2016$, dengan $\nu_2(k)$ pangkat $2$ pada $k$.}
+    \sol{Pangkat $2$ pada $k^k$ adalah $k\,\nu_2(k)$, dan pangkat $2$ pada KPK adalah yang terbesar di antaranya. Tulis $k=2^e m$ dengan $m$ ganjil. Untuk $e$ tetap, $k\,\nu_2(k)=e\,k$ terbesar saat $k$ adalah kelipatan ganjil terbesar dari $2^e$ yang $\le2016$. Kandidatnya: $e=10$, $k=1024$, nilai $10240$; $e=9$, $k=3\cdot512=1536$, nilai $13824$; $e=8$, $k=7\cdot256=1792$, nilai $14336$; $e=7$, $k=15\cdot128=1920$, nilai $13440$; dan untuk $e\le6$ nilainya paling besar $6\cdot2016<14336$. Jadi, $n=14336$.}
+    \kunci{$14336$}
+\item[2] \textbf{(NIMO 2014)} Untuk bilangan asli $m$, misalkan $\eta(m)$ adalah hasil kali semua pembagi positif $m$. Jika $\eta(\eta(\eta(10)))=10^n$, tentukan $n$.
+    \petunjuk{Pasangkan pembagi $d$ dengan $\frac md$: $\eta(m)=m^{\tau(m)/2}$, dengan $\tau(m)$ banyaknya pembagi $m$.}
+    \sol{Pembagi-pembagi $m$ dapat dipasangkan sebagai $d$ dan $\frac md$, dengan hasil kali $m$, jadi $\eta(m)=m^{\tau(m)/2}$. Maka $\eta(10)=10^{4/2}=10^2$, lalu $\eta(10^2)=(10^2)^{9/2}=10^9$, dan $\eta(10^9)=(10^9)^{100/2}=10^{450}$, karena $\tau(10^9)=10\cdot10=100$. Jadi, $n=450$.}
+    \kunci{$450$}
+\item[2] \textbf{(Purple Comet MS 2021)} Tentukan bilangan prima terbesar $p$ sehingga $p^3$ habis membagi $\dfrac{122!}{121}+123!$.
+    \petunjuk{Faktorkan $122!$ keluar: bilangan itu sama dengan $\frac{122!}{121}\left(1+121\cdot123\right)$.}
+    \sol{Bilangan itu sama dengan $\frac{122!}{121}\left(1+121\cdot123\right)=\frac{122!}{121}\cdot14884$, dan $14884=4\cdot61^2$. Pangkat $61$ pada $\frac{122!}{121}$ adalah $2$ (dari $61$ dan $122$), jadi pangkat $61$ pada bilangan itu $4\ge3$. Setiap prima $p>61$ hanya muncul sekali di $122!$ (karena $2p>122$) dan tidak membagi $14884$. Jadi, $p=61$.}
+    \kunci{$61$}
+\item[2] \textbf{(Olimpiade.org)} Bilangan $2^{22}+1$ mempunyai faktor yang lebih dari $1000$. Tentukan faktor terkecil bilangan itu yang lebih dari $100$.
+    \petunjuk{$2^{22}+1=4\cdot(2^5)^4+1$. Gunakan identitas Sophie Germain.}
+    \sol{Jawabannya $397$.
+
+    Dengan $m=2^5=32$, $2^{22}+1=4m^4+1=(2m^2+2m+1)(2m^2-2m+1)=2113\cdot1985$, dan $1985=5\cdot397$. Bilangan $397$ prima (tidak habis dibagi prima sampai $19$, dan $20^2>397$), begitu pula $2113$ (tidak habis dibagi prima sampai $43$, dan $47^2>2113$). Jadi, $2^{22}+1=5\cdot397\cdot2113$, dan faktor-faktornya adalah $1,5,397,1985,2113,\ldots$. Faktor terkecil yang lebih dari $100$ adalah $397$.}
+    \kunci{$397$}
+\item[2u] Buktikan bahwa ada tak hingga banyaknya prima berbentuk $4k+3$.
+    \petunjuk{Tiru bukti Euclid dengan $N=4p_1p_2\cdots p_k-1$.}
+    \petunjuk{Hasil kali bilangan-bilangan berbentuk $4k+1$ juga berbentuk $4k+1$.}
+    \sol{Andaikan hanya ada $p_1,\ldots,p_k$ berbentuk $4k+3$. Bilangan $N=4p_1\cdots p_k-1\equiv3\pmod4$ ganjil, jadi semua faktor primanya ganjil. Jika semuanya berbentuk $4k+1$, $N\equiv1\pmod4$; kontradiksi. Jadi, ada faktor prima $q\equiv3\pmod4$, padahal $q\ne p_i$ karena $p_i\mid N+1$. Kontradiksi.}
+\item[2u] Tentukan semua bilangan prima $p$ sehingga $2^p+p^2$ juga prima.
+    \petunjuk{Lihat modulo $3$ untuk $p>3$.}
+    \sol{Untuk $p=2$: $8$, bukan prima. Untuk $p=3$: $17$, prima. Untuk $p>3$: $p$ ganjil sehingga $2^p\equiv2\pmod3$, dan $p^2\equiv1\pmod3$; jumlahnya habis dibagi $3$ dan lebih dari $3$. Jadi, $p=3$.}
+    \kunci{$p=3$.}
+\item[2u] Buktikan bahwa $\displaystyle\sum_{d\mid n}\varphi(d)=n$, dan periksa untuk $n=12$.
+    \petunjuk{Kelompokkan bilangan $1,\ldots,n$ menurut nilai $\text{FPB}(k,n)$.}
+    \sol{Banyak $k\le n$ dengan $\text{FPB}(k,n)=\frac nd$ adalah banyak $j\le d$ dengan $\text{FPB}(j,d)=1$, yaitu $\varphi(d)$ (tulis $k=\frac nd\,j$). Menjumlahkan atas semua $d\mid n$ menghitung setiap $k$ tepat sekali. Untuk $n=12$: $1+1+2+2+2+4=12$.}
+\item[2u] Buktikan bahwa $\varphi(n)=\frac n2$ jika dan hanya jika $n$ perpangkatan $2$.
+    \petunjuk{$\frac{\varphi(n)}n=\prod\left(1-\frac1p\right)$ atas prima $p\mid n$.}
+    \sol{Jika $n=2^a$, $\varphi(n)=2^{a-1}$. Sebaliknya, jika $\prod(1-\frac1p)=\frac12$, maka $2\mid n$ (kalau tidak, penyebutnya ganjil), sehingga faktor $(1-\frac12)$ sudah memberi $\frac12$ dan tidak boleh ada prima lain.}
+\item[2u] \textbf{(Olimpiade.org)} Tentukan semua bilangan asli $n$ sehingga $n^4-4n^3+15n^2-30n+27$ bilangan prima.
+    \petunjuk{Faktorkan menjadi dua polinom kuadrat dengan koefisien utama $1$ dan suku tetap $3$ dan $9$.}
+    \sol{Jawabannya hanya $n=2$.
+
+    Bentuk itu dapat difaktorkan:
+    \[n^4-4n^3+15n^2-30n+27=(n^2-3n+3)(n^2-n+9).\]
+    Faktor kedua $n^2-n+9\ge9$ untuk bilangan asli $n$. Agar hasil kalinya prima, faktor pertama harus $1$: $n^2-3n+2=0$, jadi $n=1$ atau $n=2$. Untuk $n=1$ nilainya $1\cdot9=9$ (bukan prima), dan untuk $n=2$ nilainya $1\cdot11=11$ (prima).}
+    \kunci{$n=2$}
+\item[2u] \textbf{(Olimpiade.org)} Tentukan semua bilangan asli $n$ sehingga $n^8+2^{2^n+2}$ bilangan prima.
+    \petunjuk{Untuk $n\ge2$, bilangan $2^n$ habis dibagi $4$. Tulis suku kedua sebagai $4m^4$.}
+    \petunjuk{Identitas Sophie Germain: $a^4+4b^4=(a^2+2b^2+2ab)(a^2+2b^2-2ab)$.}
+    \sol{Jawabannya hanya $n=1$, karena $1+2^4=17$ prima.
+
+    Untuk $n\ge2$, $2^n=4k$ dengan $k=2^{n-2}$, jadi $2^{2^n+2}=4\bigl(2^k\bigr)^4=4m^4$ dengan $m=2^k\ge2$. Dengan $a=n^2$, identitas Sophie Germain memberi
+    \[n^8+4m^4=(n^4+2m^2+2n^2m)\bigl((n^2-m)^2+m^2\bigr).\]
+    Faktor kedua paling kecil $m^2\ge4$ dan faktor pertama lebih besar lagi, jadi bilangan itu komposit.}
+    \kunci{$n=1$}
+\item[2u] \textbf{(Olimpiade.org)} Bilangan asli $a,b,c,d$ memenuhi $ac=bd$. Buktikan bahwa $a^2+b^2+c^2+d^2$ bukan bilangan prima.
+    \petunjuk{Misalkan $x=\FPB(a,b)$, lalu tulis $a=xy$ dan $b=xz$. Tunjukkan $c=zw$ dan $d=yw$ untuk suatu bilangan asli $w$.}
+    \sol{Misalkan $x=\FPB(a,b)$, $a=xy$, dan $b=xz$ dengan $\FPB(y,z)=1$. Dari $ac=bd$ diperoleh $yc=zd$. Karena $z\mid yc$ dan $\FPB(y,z)=1$, berlaku $z\mid c$; tulis $c=zw$, maka $d=yw$. Sekarang
+    \[a^2+b^2+c^2+d^2=x^2y^2+x^2z^2+z^2w^2+y^2w^2=(x^2+w^2)(y^2+z^2).\]
+    Kedua faktor paling kecil $2$, jadi bilangan itu komposit. \qed}
+\item[2u] \textbf{(OSP 2010)} Diketahui $k$ adalah bilangan asli terbesar sehingga dapat ditemukan bilangan asli $n$, bilangan prima (tidak harus berbeda) $q_1,q_2,\ldots,q_k$, dan bilangan prima berbeda $p_1,p_2,\ldots,p_k$ yang memenuhi
+    \[\frac1{p_1}+\frac1{p_2}+\cdots+\frac1{p_k}=\frac{7+nq_1q_2\cdots q_k}{2010}.\]
+    Tentukan banyaknya $n$ yang memenuhi.\labelsoal{uraian:osp2010}
+    \petunjuk{Samakan penyebut ruas kiri menjadi $p_1p_2\cdots p_k$. Mengapa setiap $p_i$ harus membagi $2010$?}
+    \petunjuk{$2010=2\cdot3\cdot5\cdot67$, jadi $k\le4$. Periksa $k=4$.}
+    \kunci{$8$ (dengan $k=4$)}
+    \sol{Jawabannya $8$.
+
+    Misalkan $P=p_1p_2\cdots p_k$ dan $N=\sum_{i=1}^k\frac P{p_i}$, sehingga ruas kiri sama dengan $\frac NP$ dan persamaan menjadi $2010N=(7+nq_1\cdots q_k)P$. Untuk setiap $i$, semua suku $N$ kecuali $\frac P{p_i}$ habis dibagi $p_i$, sedangkan $\frac P{p_i}$ tidak (karena $p_i$ berbeda). Jadi, $p_i\nmid N$. Karena $p_i\mid P$ membagi ruas kanan, maka $p_i\mid2010N$, sehingga $p_i\mid2010=2\cdot3\cdot5\cdot67$. Karena $p_i$ berbeda, $k\le4$.
+
+    Untuk $k=4$, haruslah $\{p_1,p_2,p_3,p_4\}=\{2,3,5,67\}$, dan
+    \[\frac12+\frac13+\frac15+\frac1{67}=\frac{1005+670+402+30}{2010}=\frac{2107}{2010}.\]
+    Persamaan menjadi $nq_1q_2q_3q_4=2100=2^2\cdot3\cdot5^2\cdot7$, dan ini dapat dipenuhi (misalnya $n=35$, $q_i=2,2,3,5$). Jadi, $k=4$.
+
+    Sekarang $q_1q_2q_3q_4$ adalah hasil kali empat faktor prima dari $2100$ (dihitung dengan kelipatannya), sehingga $n$ adalah hasil kali dua faktor prima sisanya. Faktor prima $2100$ dengan kelipatan adalah $2,2,3,5,5,7$, dan pasangan dua faktor yang dapat menjadi $n$ menghasilkan
+    \[n\in\{2\cdot2,\ 5\cdot5,\ 2\cdot3,\ 2\cdot5,\ 2\cdot7,\ 3\cdot5,\ 3\cdot7,\ 5\cdot7\}=\{4,25,6,10,14,15,21,35\}.\]
+    Jadi, banyaknya $n$ yang memenuhi adalah $8$.}
+\item[3] \textbf{(Olimpiade.org)} Bilangan asli $n$ mempunyai tepat $16$ faktor positif $1=d_1<d_2<\cdots<d_{16}=n$, dengan $d_6=18$ dan $d_9-d_8=17$. Tentukan semua $n$ yang mungkin.
+    \petunjuk{Faktor-faktor $18$ semuanya faktor $n$. Karena $d_6=18$, faktor $n$ yang kurang dari $18$ hanyalah $1,2,3,6,9$.}
+    \petunjuk{Pasangkan $d_8d_9=n$. Tentukan bentuk $n$ dari banyak faktornya.}
+    \sol{Jawabannya $n=1998$ dan $n=3834$.
+
+    Semua faktor $18$, yaitu $1,2,3,6,9,18$, adalah faktor $n$, dan karena $d_6=18$, tidak ada faktor lain di bawah $18$. Jadi, $4\nmid n$, $27$ boleh, dan prima $5,7,11,13,17$ tidak membagi $n$. Maka $n=2\cdot3^a\cdot m$ dengan $a\ge2$ dan semua faktor prima $m$ paling kecil $19$. Banyak faktornya $2(a+1)\tau(m)=16$.
+    \begin{itemize}
+        \item Jika $m=1$, maka $a=7$ dan $n=2\cdot3^7$. Faktor-faktornya $1,2,3,6,9,18,27,54,81,\ldots$, sehingga $d_9-d_8=81-54\ne17$.
+        \item Jika $\tau(m)=2$, maka $a+1=4$, jadi $n=54p$ dengan $p\ge19$ prima. (Kasus $\tau(m)\ge4$ memaksa $a+1\le2$, tidak mungkin.)
+    \end{itemize}
+    Faktor $54p$ adalah $1,2,3,6,9,18,27,54$ dan $p,2p,\ldots,54p$. Bandingkan letak $p$:
+    \begin{itemize}
+        \item $p<27$ ($p=19,23$): $d_7=p$, $d_8=27$, $d_9=\min(2p,54)$, selisihnya $11$ atau $19$. Gagal.
+        \item $27<p<54$: $d_8=p$ dan $d_9=54$, jadi $p=37$ dan $n=1998$.
+        \item $p>54$: $d_8=54$ dan $d_9=p$, jadi $p=71$ dan $n=3834$.
+    \end{itemize}
+    Kedua bilangan itu memang memenuhi semua syarat.}
+    \kunci{$n=1998$ atau $n=3834$}
+\end{latihan}

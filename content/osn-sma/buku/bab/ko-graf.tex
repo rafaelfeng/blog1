@@ -1,0 +1,171 @@
+% !TEX root = ../buku-guru.tex
+\chapter{Pengantar Teori Graf}\label{babgraf}
+\isibab
+\section{Pengantar}
+Banyak soal tentang orang yang saling berkenalan, kota yang dihubungkan jalan, atau tim yang bertanding dapat dimodelkan dengan \emph{graf}: titik-titik (\emph{simpul}) yang sebagian dihubungkan garis (\emph{sisi}). Model ini membuang informasi yang tidak penting dan menyisakan struktur yang dapat dianalisis. Bab ini memperkenalkan istilah dasar dan beberapa teorema yang sering muncul di OSK--OSP.
+
+\begin{definition}
+    Sebuah \emph{graf} $G$ terdiri atas himpunan simpul $V$ dan himpunan sisi $E$, di mana setiap sisi menghubungkan dua simpul berbeda (dalam bab ini tidak ada sisi ganda). \emph{Derajat} simpul $v$, ditulis $\deg v$, adalah banyak sisi yang bersentuhan dengan $v$. Graf \emph{lengkap} $K_n$ adalah graf $n$ simpul yang setiap pasang simpulnya terhubung; banyak sisinya $\binom n2$.
+\end{definition}
+\begin{center}
+\begin{tikzpicture}[scale=1,every node/.style={circle,draw=gbA,fill=gbA!15,thick,minimum size=0.6cm,inner sep=0pt,font=\small}]
+  \node (a) at (0,0){$3$}; \node (b) at (2,0.6){$3$}; \node (c) at (1,2){$2$}; \node (d) at (3.4,2){$1$}; \node (e) at (-1.2,1.6){$1$};
+  \draw[thick] (a)--(b) (a)--(c) (b)--(c) (b)--(d) (a)--(e);
+  \begin{scope}[xshift=6.5cm]
+    \foreach \i in {1,...,5}{\node (k\i) at (90+72*\i:1.3){};}
+    \foreach \i in {1,...,5}{\foreach \j in {\i,...,5}{\ifnum\i<\j\draw[gbB] (k\i)--(k\j);\fi}}
+  \end{scope}
+\end{tikzpicture}
+
+\small Kiri: graf dengan derajat setiap simpul tertulis di dalamnya (jumlah $10=2\cdot5$ sisi). Kanan: $K_5$.
+\end{center}
+
+\section{Handshaking Lemma}
+\begin{theorem}[Handshaking Lemma]
+    Pada setiap graf, $\sum_{v\in V}\deg v=2|E|$. Akibatnya, banyak simpul berderajat ganjil selalu genap.
+\end{theorem}
+\begin{proof}
+    Setiap sisi menyumbang $1$ pada derajat masing-masing dari kedua ujungnya, jadi dihitung tepat dua kali. Karena jumlah derajat genap, banyak suku ganjil di dalamnya harus genap.
+\end{proof}
+\begin{soal}
+    Mungkinkah di suatu kelompok $9$ orang, setiap orang mengenal tepat $5$ orang lain?
+\end{soal}
+\contohS{Jumlah derajatnya $9\cdot5=45$, ganjil, sedangkan menurut Handshaking Lemma harus genap. Tidak mungkin.}
+
+\section{Lintasan Euler}
+\begin{definition}
+    \emph{Lintasan Euler} adalah lintasan yang melalui setiap sisi tepat sekali. Jika lintasan itu kembali ke simpul awal, disebut \emph{sirkuit Euler}. Graf \emph{terhubung} jika setiap dua simpul dapat dihubungkan oleh suatu lintasan.
+\end{definition}
+\begin{theorem}[Euler]
+    Graf terhubung mempunyai sirkuit Euler jika dan hanya jika semua simpulnya berderajat genap, dan mempunyai lintasan Euler (tidak tertutup) jika dan hanya jika tepat dua simpulnya berderajat ganjil; lintasan itu harus dimulai di salah satu simpul ganjil dan berakhir di simpul ganjil lainnya.
+\end{theorem}
+\begin{soal}
+    Dapatkah gambar ``rumah'' di bawah digambar tanpa mengangkat pensil dan tanpa melewati garis yang sama dua kali?
+\end{soal}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \coordinate (A) at (0,0); \coordinate (B) at (2,0); \coordinate (C) at (2,2); \coordinate (D) at (0,2); \coordinate (E) at (1,3.1);
+  \draw[thick,gbA] (A)--(B)--(C)--(D)--cycle (A)--(C) (B)--(D) (D)--(E)--(C);
+  \foreach \p/\d/\pos in {A/3/below left,B/3/below right,C/4/right,D/4/left,E/2/above}{\fill (\p) circle (2pt) node[\pos,font=\scriptsize]{$\p$ ($\d$)};}
+\end{tikzpicture}
+\end{center}
+\contohS{Derajatnya: $A$ dan $B$ berderajat $3$; $C$, $D$ berderajat $4$; $E$ berderajat $2$. (Titik potong diagonal di tengah tidak dihitung sebagai simpul; jika dihitung, derajatnya $4$ dan tidak mengubah apa pun.) Tepat dua simpul ganjil, jadi gambar dapat dibuat dalam satu goresan, dimulai di $A$ dan berakhir di $B$ (atau sebaliknya). Contoh: $A\to B\to C\to E\to D\to C\to A\to D\to B$.}
+
+\section{Pohon dan Rumus Euler}
+\begin{theorem}
+    \begin{enumerate}
+        \item Graf terhubung tanpa siklus (disebut \emph{pohon}) dengan $n$ simpul mempunyai tepat $n-1$ sisi.
+        \item (Rumus Euler) Jika graf terhubung digambar di bidang tanpa sisi berpotongan, dengan $V$ simpul, $E$ sisi, dan $F$ daerah (termasuk daerah luar), maka $V-E+F=2$. Rumus yang sama berlaku untuk titik sudut, rusuk, dan sisi polihedron konveks.
+    \end{enumerate}
+\end{theorem}
+
+\begin{soal}
+    Sebuah polihedron konveks mempunyai $12$ sisi yang semuanya segilima. Berapa banyak titik sudut dan rusuknya?
+\end{soal}
+\contohS{Setiap rusuk dimiliki tepat dua sisi, sehingga $E=\frac{12\cdot5}2=30$. Rumus Euler $V-E+F=2$ memberi $V=2+30-12=20$. (Ini adalah dodekahedron.)}
+\begin{soal}
+    Di suatu negara ada $10$ kota yang dihubungkan $9$ jalan dua arah, dan dari setiap kota dapat dicapai setiap kota lain. Buktikan bahwa ada kota yang hanya terhubung dengan satu jalan.
+\end{soal}
+\contohS{Graf kota-jalan terhubung dengan $10$ simpul dan $9$ sisi. Jumlah derajatnya $2\cdot9=18$. Karena graf terhubung (dan lebih dari satu simpul), setiap simpul berderajat paling sedikit $1$. Jika semua simpul berderajat paling sedikit $2$, jumlah derajatnya paling sedikit $20>18$, mustahil. Jadi, ada simpul berderajat $1$.}
+
+\section{Ramsey's Theorem Kecil}
+\begin{theorem}
+    Jika setiap sisi $K_6$ diwarnai merah atau biru, pasti ada segitiga yang ketiga sisinya berwarna sama. Dengan kata lain, di antara $6$ orang selalu ada $3$ orang yang saling kenal atau $3$ orang yang saling tidak kenal.
+\end{theorem}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \coordinate (v) at (0,0);
+  \foreach \i in {1,...,5}{\coordinate (u\i) at (110-35*\i:2);}
+  \foreach \i in {1,2,3}{\draw[very thick,gbSorot] (v)--(u\i);}
+  \foreach \i in {4,5}{\draw[thick,gbB,dashed] (v)--(u\i);}
+  \draw[thick,grafit!60,dotted] (u1)--(u2)--(u3)--(u1);
+  \fill (v) circle (2pt) node[left]{$v$};
+  \foreach \i in {1,...,5}{\fill (u\i) circle (2pt) node[right,font=\scriptsize]{$u_\i$};}
+\end{tikzpicture}
+\end{center}
+\begin{proof}
+    Ambil satu simpul $v$. Dari lima sisinya, menurut Pigeonhole Principle, paling sedikit tiga berwarna sama, misalnya $vu_1$, $vu_2$, $vu_3$ merah. Jika salah satu sisi $u_1u_2$, $u_2u_3$, $u_3u_1$ merah, sisi itu bersama $v$ membentuk segitiga merah. Jika tidak, ketiganya biru dan $u_1u_2u_3$ segitiga biru.
+\end{proof}
+Hasil ini tajam: $K_5$ dapat diwarnai tanpa segitiga sewarna (warnai sisi-sisi segilima merah dan diagonal-diagonalnya biru).
+
+\section{Latihan Soal}
+\begin{latihan}
+
+\item[1] Delapan tim bertanding dalam kompetisi setengah kompetisi (setiap dua tim bertemu sekali). Ada berapa pertandingan?
+    \petunjuk{Banyak sisi $K_8$.}
+    \sol{Setiap pertandingan ditentukan oleh pasangan dua tim, dan setiap pasangan bertanding tepat sekali. Jadi, banyak pertandingan $\binom82=28$.}
+    \kunci{$28$.}
+\item[1] Mungkinkah ada graf dengan $7$ simpul yang masing-masing berderajat $3$?
+    \petunjuk{Handshaking Lemma.}
+    \sol{Menurut Handshaking Lemma, jumlah derajat semua simpul sama dengan dua kali banyak sisi, jadi selalu genap. Tujuh simpul berderajat $3$ memberi jumlah derajat $21$, yang ganjil. Jadi, graf seperti itu tidak mungkin ada.}
+    \kunci{Tidak mungkin.}
+\item[1] Apakah rangka sebuah kubus (titik sudut dan rusuk) mempunyai sirkuit Euler? Lintasan Euler?
+    \petunjuk{Setiap titik sudut kubus berderajat $3$.}
+    \sol{Delapan simpul berderajat ganjil, jadi tidak ada sirkuit Euler maupun lintasan Euler.}
+    \kunci{Tidak keduanya.}
+\item[1] Sebuah graf mempunyai $10$ simpul yang masing-masing berderajat $3$. Ada berapa sisinya?
+    \petunjuk{Handshaking Lemma.}
+    \sol{Menurut Handshaking Lemma, jumlah derajat sama dengan dua kali banyak sisi. Jumlah derajatnya $10\cdot3=30$, jadi banyak sisinya $15$.}
+    \kunci{$15$.}
+\item[1] Apakah $K_5$ mempunyai sirkuit Euler? Bagaimana dengan $K_6$?
+    \petunjuk{Derajat setiap simpul $K_n$ adalah $n-1$.}
+    \sol{Setiap simpul $K_5$ berderajat $4$ (genap), jadi ada sirkuit Euler. Setiap simpul $K_6$ berderajat $5$; enam simpul berderajat ganjil, jadi tidak ada sirkuit maupun lintasan Euler.}
+    \kunci{$K_5$ ya, $K_6$ tidak.}
+\item[1u] Buktikan bahwa di setiap pesta, banyak orang yang berjabat tangan sebanyak ganjil kali adalah genap.
+    \petunjuk{Handshaking Lemma.}
+    \sol{Modelkan orang sebagai simpul dan jabat tangan sebagai sisi. Menurut Handshaking Lemma, jumlah semua derajat genap. Simpul berderajat genap menyumbang bilangan genap, jadi jumlah derajat simpul-simpul berderajat ganjil juga genap. Jumlah sejumlah bilangan ganjil genap hanya jika banyaknya genap. Jadi, banyak orang yang berjabat tangan ganjil kali adalah genap.}
+\item[2] Sebuah pohon mempunyai tiga simpul berderajat $3$, dua simpul berderajat $2$, dan sisanya berderajat $1$. Ada berapa simpul berderajat $1$?
+    \petunjuk{Jika ada $L$ daun, banyak simpul $5+L$ dan banyak sisi $4+L$. Gunakan Handshaking Lemma.}
+    \sol{Misalkan ada $L$ simpul berderajat $1$. Maka pohon itu mempunyai $5+L$ simpul, sehingga banyak sisinya $4+L$. Menurut Handshaking Lemma, jumlah derajatnya $3\cdot3+2\cdot2+L=2(4+L)$, yaitu $13+L=8+2L$. Jadi, $L=5$.}
+    \kunci{$5$.}
+\item[2] Sebuah polihedron konveks mempunyai $12$ sisi yang semuanya segilima, dan setiap titik sudutnya bertemu tepat $3$ sisi. Tentukan banyak rusuk dan titik sudutnya.
+    \petunjuk{Setiap rusuk dimiliki dua sisi, dan setiap titik sudut dimiliki tiga sisi.}
+    \sol{Setiap rusuk menjadi batas tepat dua sisi, jadi $2E=12\cdot5$ dan $E=30$. Setiap titik sudut menjadi pertemuan tepat tiga sisi, dan setiap sisi mempunyai $5$ titik sudut, jadi $3V=12\cdot5$ dan $V=20$. Hasil ini sesuai dengan rumus Euler $V-E+F=20-30+12=2$.}
+    \kunci{$30$ rusuk, $20$ titik sudut.}
+\item[2] Tentukan banyak sisi maksimum pada graf $6$ simpul yang tidak memuat segitiga.
+    \petunjuk{Graf bipartit lengkap $K_{3,3}$ tidak memuat segitiga. Untuk batas atas, jika $uv$ sisi, maka $\deg u+\deg v\le6$.}
+    \sol{$K_{3,3}$ mempunyai $9$ sisi tanpa segitiga. Batas atas: jika $uv$ sisi, tetangga $u$ dan $v$ tidak beririsan (kalau tidak ada segitiga), jadi $\deg u+\deg v\le6$. Menjumlahkan atas semua sisi: $\sum_{uv\in E}(\deg u+\deg v)=\sum_v(\deg v)^2\le6|E|$. Dengan ketaksamaan QM-AM, $\sum(\deg v)^2\ge\frac{(2|E|)^2}6$, sehingga $\frac{4|E|^2}6\le6|E|$, yaitu $|E|\le9$.}
+    \kunci{$9$.}
+\item[2] Ada $n$ kota, dan setiap dua kota dihubungkan oleh jalan dua arah. Paling sedikit berapa jalan yang harus ditutup agar dari setiap kota masih dapat dicapai setiap kota lain, tetapi tidak ada rute melingkar? (Nyatakan dalam $n$.)
+    \petunjuk{Graf yang tersisa harus berupa pohon.}
+    \sol{Jalan yang tersisa harus menghubungkan semua kota tanpa rute melingkar, jadi membentuk pohon pada $n$ simpul, yang mempunyai tepat $n-1$ sisi. Mula-mula ada $\binom n2$ jalan, sehingga paling sedikit $\binom n2-(n-1)=\frac{(n-1)(n-2)}2$ jalan harus ditutup. Banyak ini cukup, misalnya dengan menyisakan semua jalan dari satu kota ke kota-kota lain.}
+    \kunci{$\frac{(n-1)(n-2)}2$.}
+\item[2] \textbf{(Olimpiade.org)} Di suatu pesta, setiap orang mengenal tepat $22$ orang lain. Jika $X$ dan $Y$ saling mengenal, mereka tidak mempunyai kenalan bersama. Jika $X$ dan $Y$ tidak saling mengenal, mereka mempunyai tepat $6$ kenalan bersama. Berapa banyak orang di pesta itu?
+    \petunjuk{Tetapkan satu orang $X$. Hitung banyak pasangan kenalan antara teman $X$ dan bukan-teman $X$ dengan dua cara.}
+    \sol{Ada $100$ orang.
+
+    Misalkan ada $n$ orang. Tetapkan $X$; misalkan $T$ himpunan $22$ kenalan $X$ dan $U$ himpunan $n-23$ orang lain selain $X$. Hitung banyak pasangan $(Y,Z)$ dengan $Y\in T$, $Z\in U$, dan $Y$ kenal $Z$.
+    \begin{itemize}
+        \item Setiap $Y\in T$ mengenal $X$ dan $21$ orang lain. Tak satu pun dari $21$ orang itu di $T$, sebab $X$ dan $Y$ tidak punya kenalan bersama. Jadi, ada $22\cdot21=462$ pasangan.
+        \item Setiap $Z\in U$ tidak kenal $X$, jadi mempunyai tepat $6$ kenalan bersama dengan $X$, yaitu $6$ kenalan di $T$. Jadi, ada $6(n-23)$ pasangan.
+    \end{itemize}
+    Dari $6(n-23)=462$ diperoleh $n=100$.}
+    \kunci{$100$}
+\item[2u] Buktikan bahwa graf yang simpulnya dapat dibagi menjadi dua kelompok sehingga setiap sisi menghubungkan dua kelompok yang berbeda (graf \emph{bipartit}) tidak mempunyai siklus dengan panjang ganjil.
+    \petunjuk{Telusuri siklus; setiap sisi berpindah kelompok.}
+    \sol{Menelusuri siklus dari simpul awal, setiap sisi berpindah kelompok. Untuk kembali ke kelompok semula diperlukan banyak perpindahan genap, jadi panjang siklus genap.}
+\item[2u] Buktikan bahwa jika setiap simpul graf berderajat paling sedikit $2$, maka graf itu memuat siklus.
+    \petunjuk{Ambil lintasan terpanjang dan lihat tetangga-tetangga ujungnya.}
+    \sol{Ambil lintasan terpanjang $v_1v_2\ldots v_k$. Simpul $v_1$ mempunyai tetangga selain $v_2$. Tetangga itu harus berada di lintasan (kalau tidak, lintasan dapat diperpanjang), misalnya $v_j$ dengan $j\ge3$. Maka $v_1v_2\ldots v_jv_1$ adalah siklus.}
+    %%TAMBAHAN-v3-latihan
+\item[2u] Buktikan bahwa setiap pohon dengan paling sedikit $2$ simpul mempunyai paling sedikit $2$ daun (simpul berderajat $1$).
+    \petunjuk{Lihat lintasan terpanjang di pohon itu. Atau gunakan jumlah derajat $2(n-1)$.}
+    \sol{Jumlah derajat pohon dengan $n$ simpul adalah $2(n-1)=2n-2$. Pohon terhubung, jadi setiap simpul berderajat paling sedikit $1$. Jika paling banyak satu simpul berderajat $1$, jumlah derajatnya paling sedikit $1+2(n-1)=2n-1>2n-2$. Kontradiksi.}
+\item[2u] Mungkinkah ada graf sederhana dengan $6$ simpul yang derajatnya $1,2,3,4,5,5$?
+    \petunjuk{Apa arti dua simpul berderajat $5$ pada graf dengan $6$ simpul?}
+    \sol{Simpul berderajat $5$ terhubung ke semua simpul lain. Ada dua simpul seperti itu, jadi setiap simpul lain berderajat paling sedikit $2$. Ini bertentangan dengan adanya simpul berderajat $1$. Tidak mungkin, walaupun jumlah derajatnya genap.}
+    \kunci{Tidak mungkin.}
+\item[3] \textbf{(Olimpiade.org)} Apakah bilangan $1$ sampai $8$ dapat dituliskan pada kedelapan titik sudut sebuah kubus sehingga jumlah dua bilangan di ujung setiap rusuk semuanya berbeda?
+    \petunjuk{Jumlah kedua belas jumlah rusuk adalah $3\cdot36=108$, dan nilainya di antara $3$ dan $15$. Nilai mana yang tidak muncul?}
+    \petunjuk{Titik sudut kubus terbagi dua kelompok berisi empat titik, dan setiap rusuk menghubungkan kedua kelompok. Di mana letak $1,2,3,4$ dan $5,6,7,8$?}
+    \sol{Tidak mungkin.
+
+    Andaikan mungkin. Setiap bilangan berada pada tiga rusuk, jadi kedua belas jumlah rusuk berjumlah $3\cdot36=108$. Nilainya berbeda di antara $3$ dan $15$; ketiga belas nilai ini berjumlah $117$, jadi tepat nilai $9$ yang tidak muncul, dan $3,4,5,6,7,8,10,\ldots,15$ semuanya muncul.
+
+    Warnai titik sudut kubus dengan dua warna sehingga setiap rusuk menghubungkan dua warna berbeda; setiap warna berisi empat titik, dan dua titik sewarna tidak pernah bertetangga. Jumlah $3$ hanya $1+2$ dan jumlah $4$ hanya $1+3$, jadi $2$ dan $3$ bertetangga dengan $1$, sehingga $2,3$ sewarna dan tidak bertetangga. Akibatnya jumlah $5$ bukan $2+3$, melainkan $1+4$. Jadi, ketiga tetangga $1$ adalah $2,3,4$. Dengan cara yang sama, dari $15=7+8$, $14=6+8$, dan $13=5+8$ (karena $6,7$ sewarna), ketiga tetangga $8$ adalah $5,6,7$.
+
+    Jika $1$ dan $8$ sewarna, keenam titik $2,\ldots,7$ berwarna lain, padahal satu warna hanya berisi empat titik. Jadi, kelompok warnanya $\{1,5,6,7\}$ dan $\{2,3,4,8\}$.
+
+    Sekarang jumlah $6$ harus muncul. Kemungkinannya $1+5$ dan $2+4$. Tetapi $1$ hanya bertetangga dengan $2,3,4$, dan $2,4$ sewarna. Kontradiksi.}
+    \kunci{Tidak mungkin.}
+\end{latihan}

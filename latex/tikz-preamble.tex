@@ -1,0 +1,68 @@
+% Preamble used to compile every TikZ picture on the website (latex + dvisvgm).
+% It mirrors the TikZ part of the book's gaya.tex: palette v7, the figure color
+% names (grafit, gbA, gbB, gbSorot, gbAksen, gbIsi), the GeoGebra color names and
+% the combinatorics helpers (\ubinbaris, \domV, \domH, \cakram, \tiang, \papancatur).
+% If you add a TikZ helper to gaya.tex, add it here too.
+\usepackage{amsmath,amssymb,mathtools,cancel}
+\usepackage[scaled]{helvet}            % Arial-like sans serif, like the book
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[helvet]{sfmath}            % sans-serif math labels, like the book's Arial math
+\usepackage{xcolor}
+\usetikzlibrary{calc, angles, positioning, intersections, quotes,
+    decorations.markings, decorations.pathreplacing, patterns, arrows,
+    trees, graphs, through, shadows, fadings, arrows.meta, shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tkz-euclide}
+
+% Palet v7
+\definecolor{navy}{HTML}{23324A}
+\definecolor{slate}{HTML}{626970}
+\definecolor{manila}{HTML}{E9E2D2}
+\definecolor{oxblood}{HTML}{6B2C2F}
+\definecolor{zaitun}{HTML}{53603F}
+\definecolor{oker}{HTML}{A77B3F}
+\definecolor{grafit}{HTML}{3B3B38}
+\colorlet{tinta}{navy}
+\colorlet{cor2}{navy}
+\colorlet{cor1}{slate}
+\colorlet{aksen}{oxblood}
+\colorlet{kertas}{manila!70}
+\colorlet{gbA}{zaitun}
+\colorlet{gbB}{navy}
+\colorlet{gbSorot}{oxblood}
+\colorlet{gbAksen}{oker}
+\colorlet{gbIsi}{manila}
+\colorlet{qqwuqq}{gbA}  \colorlet{qqqqff}{gbB}  \colorlet{ududff}{gbB}
+\colorlet{xdxdff}{gbB}  \colorlet{uuuuuu}{grafit} \colorlet{ffxfqq}{gbAksen}
+
+\colorlet{sgBiru}{navy}
+\colorlet{sgTeal}{zaitun}
+\colorlet{sgOranye}{oker}
+\colorlet{sgMerah}{oxblood}
+\colorlet{sgMuda}{manila!40}
+\tikzset{every picture/.append style={color=grafit}}
+\colorlet{ubinA}{sgTeal!30}
+\colorlet{ubinB}{sgOranye!35}
+\colorlet{ubinC}{sgBiru!25}
+\colorlet{sisa}{grafit!12}
+\newcommand{\ubinbaris}[3][0]{%
+  \gdef\curx{#1}%
+  \foreach \L in {#3}{%
+    \ifcase\L\or\def\warna{ubinA}\or\def\warna{ubinB}\or\def\warna{ubinC}\fi
+    \filldraw[fill=\warna,draw=black,thick] (\curx,#2) rectangle ++(\L,1);
+    \pgfmathsetmacro{\nx}{\curx+\L}\xdef\curx{\nx}%
+  }}
+\newcommand{\domV}[1]{\filldraw[fill=ubinA,draw=black,thick] (#1,0) rectangle ++(1,2);}
+\newcommand{\domH}[1]{\filldraw[fill=ubinB,draw=black,thick] (#1,0) rectangle ++(2,1);
+                      \filldraw[fill=ubinB,draw=black,thick] (#1,1) rectangle ++(2,1);}
+\newcommand{\cakram}[4]{\filldraw[fill=#4,draw=black,rounded corners=2pt] ($(#1,#2*0.38)+(-#3/2,0.06)$) rectangle ++(#3,0.34);}
+\newcommand{\tiang}[2]{\draw[line width=2pt,black!60] (#1,0) to (#1,#2);}
+\newcommand{\papancatur}[2]{%
+  \foreach \i in {1,...,#1}{\foreach \j in {1,...,#2}{%
+    \pgfmathtruncatemacro{\pcpar}{mod(\i+\j,2)}%
+    \ifnum\pcpar=0 \fill[black!55] (\i-1,\j-1) rectangle ++(1,1);\else\fill[white] (\i-1,\j-1) rectangle ++(1,1);\fi}}%
+  \draw[thick] (0,0) rectangle (#1,#2);}
+\newcommand{\bissectrice}[4]{\tkzDefLine[bisector](#1,#2,#3)\tkzGetPoint{#4}}
+\newcommand{\FPB}{\operatorname{FPB}}
+\newcommand{\KPK}{\operatorname{KPK}}

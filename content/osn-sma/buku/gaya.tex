@@ -1,0 +1,519 @@
+% !TEX root = buku-guru.tex
+% ===========================================================================
+%  gaya.tex — preamble bersama untuk Edisi Guru dan Edisi Siswa
+%  Kompilasi dengan LuaLaTeX (dibutuhkan untuk sistem petunjuk/solusi).
+% ===========================================================================
+ 
+% ---------------------------------------------------------------------------
+%  Saklar edisi: \gurutrue (edisi guru, dengan solusi) / \gurufalse (siswa)
+% ---------------------------------------------------------------------------
+% Nomor versi buku (tercetak di kaki halaman dan di kata pengantar)
+\newcommand{\versibuku}{0.3}
+% Banyak soal latihan dan bab, dihitung otomatis dari bab/*.tex oleh osn-soal.lua
+% (\jumlahlatihan = semua, \jumlahlatihan[1..3] = per tingkat;
+%  \jumlahuraian = banyak soal Menengah bertanda uraian, \item[2u]).
+\newcommand{\jumlahlatihan}[1][0]{\directlua{osn.cetakjumlah(#1)}}
+\newcommand{\jumlahuraian}{\directlua{osn.cetakuraian()}}
+\newcommand{\jumlahbab}{\directlua{osn.cetakbab()}}
+ 
+\newif\ifguru
+\ifdefined\edisiguru \gurutrue \else \gurufalse \fi
+ 
+% ---------------------------------------------------------------------------
+%  Huruf dan matematika
+%  SAKLAR HURUF: \hurufarialtrue  = Arial untuk teks, judul, dan matematika
+%                \hurufarialfalse = gaya lama (Palatino + newpxmath, judul Fira Sans)
+% ---------------------------------------------------------------------------
+\newif\ifhurufarial
+\hurufarialtrue
+\usepackage{fontspec}
+\usepackage{amsmath,mathtools}
+\ifhurufarial
+  % Arial tidak punya tabel matematika OpenType. Karena itu:
+  %  - huruf Latin, Yunani, angka, dan tanda + - = < > , . : ; diambil dari Arial
+  %    (tegak, miring, tebal, tebal miring);
+  %  - simbol lain (sigma besar, integral, panah, akar, kurung yang membesar,
+  %    \angle, \parallel, \mathbb) dari Fira Math, huruf matematika sans-serif;
+  %  - \mathcal dan beberapa simbol yang tidak ada di Fira Math (segitiga,
+  %    \setminus, \bigcup, bintang) dari STIX Two Math.
+  % Jika Arial tidak terpasang, dipakai Liberation Sans atau Arimo (metrik sama
+  % dengan Arial), lalu TeX Gyre Heros (mirip Helvetica, tanpa huruf Yunani).
+  \usepackage[math-style=TeX,bold-style=TeX]{unicode-math}
+  \def\hurufyunani{Greek,greek,}% kosong jika huruf cadangan tidak punya huruf Yunani
+  \IfFontExistsTF{Arial}{\def\hurufutama{Arial}}{%
+    \IfFontExistsTF{Liberation Sans}{\def\hurufutama{Liberation Sans}}{%
+      \IfFontExistsTF{Arimo}{\def\hurufutama{Arimo}}{%
+        \def\hurufutama{TeX Gyre Heros}\def\hurufyunani{}}}}
+  \setmainfont{\hurufutama}
+  \setmathfont{Fira Math}
+  \setmathfont{STIX Two Math}[range={cal,bfcal,"2216,"22C2,"22C3,"25B3,"25BD,"2605,"2606}]
+  % (\osnjangkau mengembangkan nama huruf dan daftar jangkauan sebelum dipakai)
+  \newcommand{\osnjangkau}[2]{\edef\osntmp{\noexpand\setmathfont{#1}[range={#2}]}\osntmp}
+  \osnjangkau{\hurufutama}{up/{Latin,latin,\hurufyunani num},"21,"2B,"2C,"2E,"2F,%
+    "3A,"3B,"3C,"3D,"3E,"3F,"B1,"D7,"F7,"2212,"2248,"2260,"2261,"2264,"2265}
+  \osnjangkau{\hurufutama\space Italic}{it/{Latin,latin,\hurufyunani}}
+  \osnjangkau{\hurufutama\space Bold}{bfup/{Latin,latin,\hurufyunani num}}
+  \osnjangkau{\hurufutama\space Bold Italic}{bfit/{Latin,latin,\hurufyunani}}
+  \setmathfont{Fira Math}[range={}]
+  % Nama amssymb yang tidak dikenal unicode-math
+  \AtBeginDocument{\providecommand\square{\mdlgwhtsquare}%
+    \providecommand\blacksquare{\mdlgblksquare}}
+\else
+  \usepackage{newpxtext}
+  \usepackage{newpxmath}
+  % Angka, tanda kurung, dan nama operator (sin, log, \mathrm) di dalam matematika
+  % dikunci ke TeX Gyre Pagella X (Type 1, angka lurus). Tanpa baris ini, newpx
+  % versi baru (misalnya MacTeX 2025) dapat jatuh ke Latin Modern untuk angka di
+  % dalam rumus, sehingga angka di rumus tampak berbeda dari angka di teks.
+  \DeclareSymbolFont{operators}{OT1}{zpltlf}{m}{n}
+  \SetSymbolFont{operators}{bold}{OT1}{zpltlf}{b}{n}
+\fi
+\usepackage{newunicodechar}
+\newunicodechar{∩}{\ensuremath{\cap}}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{≡}{\ensuremath{\equiv}}
+\let\openbox\relax
+\usepackage{amsthm}
+ 
+% ---------------------------------------------------------------------------
+%  Warna (palet Kompilasi Modul)
+% ---------------------------------------------------------------------------
+\usepackage{xcolor}
+% Palet v7 (Brian, 4 Des 2026)
+\definecolor{navy}{HTML}{23324A}     % Library Navy: judul, tanda bab
+\definecolor{slate}{HTML}{626970}    % Slate Gray: garis, teks sekunder, keterangan
+\definecolor{manila}{HTML}{E9E2D2}   % Manila Stone: latar kotak teorema/definisi
+\definecolor{oxblood}{HTML}{6B2C2F}  % Oxblood: aksen utama, nomor bab, istilah penting
+\definecolor{zaitun}{HTML}{53603F}   % Olive Drab: aksen gambar, konstruksi geometri
+\definecolor{oker}{HTML}{A77B3F}     % Muted Ochre: kasus kesamaan, peringatan, sorotan
+\definecolor{grafit}{HTML}{3B3B38}   % Graphite: garis gambar, sumbu, panah
+\colorlet{tinta}{navy}
+\colorlet{cor2}{navy}
+\colorlet{cor1}{slate}
+\colorlet{vlightgray}{slate}
+\colorlet{superlightred}{slate}
+\colorlet{peringatan}{oker}
+% ---------------------------------------------------------------------------
+%  Skema warna gambar (TikZ) yang baku untuk SEMUA bab (versi 0.0).
+%  Di bab/*.tex pakailah hanya nama-nama berikut:
+%    grafit   garis utama, sumbu, panah, label      (Graphite #3B3B38, bawaan)
+%    gbA      konstruksi / garis bantu pertama      (Olive Drab #53603F)
+%    gbB      konstruksi kedua, sudut kedua         (Library Navy #23324A)
+%    gbSorot  unsur yang ditekankan                 (Oxblood #6B2C2F)
+%    gbAksen  kasus kesamaan, peringatan (jarang)   (Muted Ochre #A77B3F)
+%    gbIsi    isian daerah                          (Manila Stone #E9E2D2)
+%  Gunakan versi pudar seperti gbA!15 untuk isian. Jangan pakai black, gray,
+%  red, blue, dan sebagainya secara langsung.
+% ---------------------------------------------------------------------------
+\colorlet{gbA}{zaitun}
+\colorlet{gbB}{navy}
+\colorlet{gbSorot}{oxblood}
+\colorlet{gbAksen}{oker}
+\colorlet{gbIsi}{manila}
+% Nama warna ekspor GeoGebra dipetakan ke skema di atas
+\colorlet{qqwuqq}{gbA}  \colorlet{qqqqff}{gbB}  \colorlet{ududff}{gbB}
+\colorlet{xdxdff}{gbB}  \colorlet{uuuuuu}{grafit} \colorlet{ffxfqq}{gbAksen}
+ 
+% ---------------------------------------------------------------------------
+%  TikZ & gambar
+% ---------------------------------------------------------------------------
+\usepackage{tikz}
+\usetikzlibrary{calc, angles, positioning, intersections, quotes,
+    decorations.markings, decorations.pathreplacing, patterns, arrows,
+    trees, graphs, through, shadows, fadings, arrows.meta, shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tkz-euclide}
+\usepackage{graphicx}
+\graphicspath{{gambar/}}
+\usepackage{wrapfig,float,subcaption,caption}
+\captionsetup{labelfont=bf, format=hang, labelsep=period}
+ 
+% ---------------------------------------------------------------------------
+%  Bantuan TikZ untuk Kombinatorik (diadaptasi dari slide Rekursi, Star Generation)
+% ---------------------------------------------------------------------------
+\colorlet{sgBiru}{navy}
+\colorlet{sgTeal}{zaitun}
+\colorlet{sgOranye}{oker}
+\colorlet{sgMerah}{oxblood}
+\colorlet{sgMuda}{manila!40}
+\tikzset{every picture/.append style={color=grafit}}
+\colorlet{ubinA}{sgTeal!30}
+\colorlet{ubinB}{sgOranye!35}
+\colorlet{ubinC}{sgBiru!25}
+\colorlet{sisa}{grafit!12}
+% Satu baris ubin 1 x n: \ubinbaris[x awal]{y}{panjang ubin dipisah koma}
+\newcommand{\ubinbaris}[3][0]{%
+  \gdef\curx{#1}%
+  \foreach \L in {#3}{%
+    \ifcase\L\or\def\warna{ubinA}\or\def\warna{ubinB}\or\def\warna{ubinC}\fi
+    \filldraw[fill=\warna,draw=black,thick] (\curx,#2) rectangle ++(\L,1);
+    \pgfmathsetmacro{\nx}{\curx+\L}\xdef\curx{\nx}%
+  }}
+% Domino 2 x n: \domV{x} satu domino tegak, \domH{x} dua domino mendatar
+\newcommand{\domV}[1]{\filldraw[fill=ubinA,draw=black,thick] (#1,0) rectangle ++(1,2);}
+\newcommand{\domH}[1]{\filldraw[fill=ubinB,draw=black,thick] (#1,0) rectangle ++(2,1);
+                      \filldraw[fill=ubinB,draw=black,thick] (#1,1) rectangle ++(2,1);}
+% Cakram Hanoi: \cakram{x pusat}{tingkat}{lebar}{warna}; tiang: \tiang{x}{tinggi}
+\newcommand{\cakram}[4]{\filldraw[fill=#4,draw=black,rounded corners=2pt] ($(#1,#2*0.38)+(-#3/2,0.06)$) rectangle ++(#3,0.34);}
+\newcommand{\tiang}[2]{\draw[line width=2pt,black!60] (#1,0) to (#1,#2);}
+% Papan catur n x m berwarna: \papancatur{n}{m}
+\newcommand{\papancatur}[2]{%
+  \foreach \i in {1,...,#1}{\foreach \j in {1,...,#2}{%
+    \pgfmathtruncatemacro{\pcpar}{mod(\i+\j,2)}%
+    \ifnum\pcpar=0 \fill[black!55] (\i-1,\j-1) rectangle ++(1,1);\else\fill[white] (\i-1,\j-1) rectangle ++(1,1);\fi}}%
+  \draw[thick] (0,0) rectangle (#1,#2);}
+ 
+ 
+% ---------------------------------------------------------------------------
+%  Halaman, huruf, dan spasi (versi 4)
+%  Huruf: Arial untuk teks, judul, dan matematika (lihat SAKLAR HURUF di atas;
+%  gaya lama: Palatino + newpxmath, judul Fira Sans). Spasi antarparagraf menggantikan inden, seperti buku
+%  soal olimpiade modern.
+% ---------------------------------------------------------------------------
+\usepackage[top=2.6cm,bottom=2.5cm,inner=2.5cm,outer=2.2cm,headsep=0.9cm,footskip=1.1cm]{geometry}
+\setlength{\headheight}{15pt}
+\usepackage[bahasai]{babel}
+\usepackage{setspace,multicol,enumitem,cancel,booktabs,array}
+\linespread{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em plus 0.2em minus 0.1em}
+\setlist{itemsep=0.25em, topsep=0.4em, parsep=0.2em}
+\usepackage{pdfpages}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{fontawesome5}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+% Indeks di akhir buku. Entri dibuat otomatis dari judul teorema, lemma,
+% definisi, sifat, dan akibat (lihat gaya osnteorema). makeindex dijalankan
+% oleh latexmk (TeXShop: lualatexmk) atau oleh build.sh.
+\usepackage{imakeidx}
+\makeindex[title=Indeks, intoc, columns=2, options={-s osn-indeks.ist}]
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=cor2, urlcolor=cor2, citecolor=cor2,
+  pdfauthor={Tim Penyusun}, pdftitle={Kompilasi Modul Pelatihan OSN Matematika SMA (versi 0.1)}}
+\usepackage{etoc}
+ 
+% Fira Sans dimuat menurut NAMA FILE (paket fira di TeX Live/MiKTeX/Overleaf),
+% bukan menurut nama keluarga, agar tidak tertukar dengan Fira Sans versi lain
+% yang mungkin terpasang di komputer (metrik berbeda -> nomor halaman bergeser).
+\defaultfontfeatures[FiraSans]{Extension=.otf, UprightFont=*-Regular,
+  BoldFont=*-Bold, ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic,
+  Scale=MatchUppercase}
+\ifhurufarial
+  % Judul, kepala halaman, dan label teorema juga memakai Arial.
+  \newfontfamily\judulfont{\hurufutama}
+  \setsansfont{\hurufutama}
+\else
+  \newfontfamily\judulfont{FiraSans}
+  \setsansfont{FiraSans}
+\fi
+\colorlet{aksen}{oxblood}   % contoh, bintang, istilah penting
+\colorlet{kertas}{manila!70}  % latar kotak: Manila Stone, tidak terlalu krem
+ 
+% ---------------------------------------------------------------------------
+%  Judul bagian, bab, subbab
+% ---------------------------------------------------------------------------
+\titleformat{\part}[display]
+  {\centering\judulfont}
+  {\large\color{cor2}\addfontfeature{LetterSpace=12}BAGIAN \thepart}
+  {1.2em}
+  {\fontsize{38}{44}\selectfont\bfseries\color{tinta}}
+  [\vspace{1.2em}{\color{cor1}\rule{0.35\linewidth}{2pt}}]
+ 
+\titleformat{\chapter}[display]
+  {\judulfont\color{tinta}}
+  {\color{cor2}\large\addfontfeature{LetterSpace=10}BAB\hfill
+   {\fontsize{64}{64}\selectfont\color{oxblood}\bfseries\thechapter}}
+  {-1.6em}
+  {\fontsize{26}{31}\selectfont\bfseries\raggedright}
+  [\vspace{0.6em}{\color{cor1}\titlerule[1.6pt]}]
+\titleformat{name=\chapter,numberless}[display]
+  {\judulfont\color{tinta}}
+  {}
+  {0pt}
+  {\fontsize{26}{31}\selectfont\bfseries\raggedright}
+  [\vspace{0.6em}{\color{cor1}\titlerule[1.6pt]}]
+\titlespacing*{\chapter}{0pt}{0pt}{1.6em}
+ 
+\titleformat{\section}
+  {\judulfont\Large\bfseries\color{tinta}}
+  {\colorbox{cor2}{\makebox[1.2em][c]{\color{white}\normalsize\thesection}}}
+  {0.6em}{}
+\titleformat{name=\section,numberless}
+  {\judulfont\Large\bfseries\color{tinta}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.8em plus 0.4em minus 0.2em}{0.7em plus 0.1em}
+ 
+\titleformat{\subsection}
+  {\judulfont\large\bfseries\color{cor2}}
+  {\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{1.3em plus 0.3em minus 0.2em}{0.5em}
+\titleformat{\subsubsection}
+  {\judulfont\normalsize\bfseries\color{tinta}}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{1em plus 0.2em}{0.3em}
+ 
+% Daftar isi di awal setiap bab
+\newcommand{\isibab}{%
+  \begin{tcolorbox}[enhanced, frame hidden, colback=kertas, arc=3pt,
+      left=10pt, right=10pt, top=6pt, bottom=6pt, before skip=0pt, after skip=1.2em]
+  {\judulfont\small\bfseries\color{cor2}\addfontfeature{LetterSpace=6}ISI BAB INI}\par\smallskip
+  \etocsetstyle{section}{}{}%
+    {\noindent{\judulfont\small\makebox[1.8em][l]{\color{cor2}\etocnumber}\etocname
+     \leaders\hbox to 0.6em{\hss.\hss}\hfill\etocpage}\par}{}%
+  \etocsetstyle{subsection}{}{}{}{}%
+  \etocsettocstyle{}{}%
+  \etocsetnexttocdepth{section}%
+  \localtableofcontents
+  \end{tcolorbox}}
+ 
+% ---------------------------------------------------------------------------
+%  Lingkungan teorema
+%  Satu penomoran bersama (Definisi 1.1, Teorema 1.2, ...) seperti EGMO;
+%  Contoh punya penomoran sendiri.
+% ---------------------------------------------------------------------------
+\newtheoremstyle{osnteorema}{0pt}{0pt}{\normalfont}{}
+  {\judulfont\bfseries\color{cor2}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{\normalfont\judulfont\color{tinta}\ (#3)\index{#3 (#1)}}}
+\newtheoremstyle{osncontoh}{0pt}{0pt}{\normalfont}{}
+  {\judulfont\bfseries\color{aksen}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{\normalfont\judulfont\color{tinta}\ (#3)}}
+\newtheoremstyle{osncatatan}{0pt}{0pt}{\normalfont}{}
+  {\judulfont\bfseries\color{cor2}}{.}{0.5em}{}
+ 
+\theoremstyle{osnteorema}
+\newtheorem{theorem}{Teorema}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definisi}
+\newtheorem{sifat}[theorem]{Sifat}
+\newtheorem{properti}[theorem]{Sifat}
+\newtheorem{akibat}[theorem]{Akibat}
+\theoremstyle{osncontoh}
+\newtheorem{soal}{Contoh}[chapter]
+\theoremstyle{osncatatan}
+\newtheorem*{catatan}{\faInfoCircle\ Catatan}
+\newtheorem*{strategi}{\faLightbulb[regular]\ Strategi}
+ 
+\tcbset{osnkotak/.style={enhanced, breakable, colback=kertas, colframe=cor1,
+    boxrule=0.7pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+    before skip=1em, after skip=1em},
+  osngaris/.style={enhanced, breakable, frame hidden, colback=white,
+    borderline west={2.5pt}{0pt}{#1}, left=10pt, right=0pt, top=2pt, bottom=2pt,
+    before skip=1em, after skip=0.6em}}
+\tcolorboxenvironment{theorem}{osnkotak}
+\tcolorboxenvironment{lemma}{osnkotak}
+\tcolorboxenvironment{akibat}{osnkotak}
+\tcolorboxenvironment{definition}{osnkotak, colback=white}
+\tcolorboxenvironment{sifat}{osnkotak, colback=white}
+\tcolorboxenvironment{properti}{osnkotak, colback=white}
+\tcolorboxenvironment{soal}{osngaris=aksen}
+\tcolorboxenvironment{catatan}{enhanced, breakable, frame hidden, colback=kertas, arc=3pt,
+    left=10pt, right=10pt, top=5pt, bottom=5pt, before skip=0.9em, after skip=0.9em}
+\tcolorboxenvironment{strategi}{enhanced, breakable, frame hidden, colback=oker!9, arc=3pt,
+    left=10pt, right=10pt, top=5pt, bottom=5pt, before skip=0.9em, after skip=0.9em}
+ 
+\renewcommand\qedsymbol{\color{cor1}$\blacksquare$}
+\renewcommand{\proofname}{Bukti}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par
+  \pushQED{\qed}\normalfont\topsep6\p@\@plus6\p@\relax
+  \trivlist\item[\hskip\labelsep{\judulfont\bfseries\color{cor2}#1.}]\ignorespaces
+}{\popQED\endtrivlist\@endpefalse}
+\makeatother
+ 
+% ---------------------------------------------------------------------------
+%  Header & footer
+% ---------------------------------------------------------------------------
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}\gdef\osnjudulbab{#1}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\judulfont\small{\color{cor2}\bfseries\thepage}\quad\nouppercase{\leftmark}}
+\fancyhead[RO]{\judulfont\small\nouppercase{\rightmark}\quad{\color{cor2}\bfseries\thepage}}
+\renewcommand{\headrule}{{\color{cor1!60}\hrule height 0.5pt}}
+\fancyfoot[C]{\judulfont\scriptsize\color{cor2!80}\addfontfeature{LetterSpace=8}\ifguru EDISI GURU\else EDISI SISWA\fi\ \textperiodcentered\ VERSI \versibuku}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\judulfont\small\color{cor2}\thepage}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+ 
+% ---------------------------------------------------------------------------
+%  Perintah umum dari modul lama
+% ---------------------------------------------------------------------------
+\newlength\longest
+\newcommand{\pbox}[1]{\boxed{\phantom{#1}}}
+\newcommand{\q}[1]{``#1''}
+\newcommand{\klaim}{\par\noindent\textbf{Klaim.}\ }
+\newcommand{\koment}[1]{}
+\newcommand{\bukti}{\noindent\textit{Bukti.}\ }
+\newcommand\hspecial[1]{{%
+    \unskip\nobreak\hfil\penalty50
+    \hskip2em\hbox{}\nobreak\hfil#1%
+    \parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand\osnbaris[1]{\ifvmode{\noindent\hfill#1\par}\else\hspecial{#1}\fi}
+\newcommand{\sumber}[1]{\hspecial{\small\textit{(Sumber: #1)}}}
+\newcommand\susah{\hfill($\star$)}
+% makro lama tkz-euclide (sudah dihapus di versi 4)
+\newcommand{\bissectrice}[4]{\tkzDefLine[bisector](#1,#2,#3)\tkzGetPoint{#4}}
+\newcommand{\FPB}{\operatorname{FPB}}
+\newcommand{\KPK}{\operatorname{KPK}}
+ 
+% Penyelesaian contoh soal (tampil di KEDUA edisi, seperti contoh di EGMO)
+\newcommand{\contohS}[1]{%
+  \par\noindent{\judulfont\bfseries\color{cor2}Penyelesaian.}\ #1%
+  \osnbaris{\color{cor1}$\square$}\par\medskip}
+ 
+% Penanda bagian yang perlu diperiksa penulis (hanya terlihat di edisi guru)
+\newcommand{\perludicek}[1]{\ifguru{\color{peringatan}\small\textsf{[Perlu dicek: #1]}}\fi}
+ 
+% ---------------------------------------------------------------------------
+%  SISTEM LATIHAN SOAL — gaya EGMO (versi 4)
+%
+%  \begin{latihan}
+%    \item[2] Pernyataan soal ...          (angka = tingkat: 1 Dasar, 2 Menengah, 3 Lanjut)
+%    \item[2u] Pernyataan soal ...         (Menengah, jenis URAIAN: jawaban harus
+%                                           dibuktikan lengkap seperti soal uraian OSP;
+%                                           tanpa huruf u = jenis ISIAN, cukup jawaban)
+%      \labelsoal{kunci-label}              (opsional: agar soal dapat dirujuk \ref{...})
+%      \petunjuk{Petunjuk pertama (paling ringan).}
+%      \petunjuk{Petunjuk kedua (opsional, lebih kuat).}
+%      \kunci{Jawaban akhir singkat (untuk soal berjawaban).}
+%      \sol{Penyelesaian lengkap (hanya dicetak di edisi guru).}
+%      \altsol{Penyelesaian alternatif (opsional).}
+%  \end{latihan}
+%
+%  Di akhir setiap soal tercetak "Petunjuk: 123, 456" dan (edisi guru)
+%  "Solusi: hlm. N". Petunjuk dikumpulkan di bab Petunjuk (dibagi per tingkat),
+%  solusi dikumpulkan di bab Solusi (edisi guru saja).
+% ---------------------------------------------------------------------------
+\directlua{dofile(kpse.find_file("osn-soal.lua") or "osn-soal.lua")}
+\providecommand{\osntotalhint}{0}
+\AtBeginDocument{\directlua{osn.siapkan("\osntotalhint")}}
+\makeatletter
+\AtEndDocument{\immediate\write\@auxout{\gdef\string\osntotalhint{\directlua{tex.write(osn.totalstring())}}}}
+\makeatother
+ 
+\newcounter{osnsoal}[chapter]
+\def\osnjudulbab{}
+\def\osntingkat{1}
+\def\osnjenis{}
+% Pisahkan argumen \item[..]: "2u" -> tingkat 2, jenis u; "2" -> tingkat 2, jenis kosong
+\def\osnpisahtingkat#1#2\relax{\gdef\osntingkat{#1}\gdef\osnjenis{#2}}
+% Tanda soal uraian (pena) di bawah bintang; \osntandauraian dipakai juga di tabel
+\newcommand{\osntandauraian}{{\color{aksen}\scriptsize\faPenNib}}
+\newcommand{\osnjenisbintang}[2]{\osnbintang{#1}\if\relax\detokenize{#2}\relax\else\ \osntandauraian\fi}
+% Label untuk merujuk suatu soal latihan, misalnya \ref{osp2009} -> 2.41
+\makeatletter
+\newcommand{\labelsoal}[1]{\protected@edef\@currentlabel{\thechapter.\theosnsoal}\label{#1}}
+\makeatother
+ 
+% Bintang tingkat kesulitan: \osnbintang{2} -> ★★☆
+\newcommand{\osnbintang}[1]{{\color{aksen}\scriptsize
+  \ifnum#1>0 \faStar\else\faStar[regular]\fi
+  \ifnum#1>1 \faStar\else\faStar[regular]\fi
+  \ifnum#1>2 \faStar\else\faStar[regular]\fi}}
+\newcommand{\osnnamatingkat}[1]{\ifcase#1\or Dasar\or Menengah\or Lanjut\fi}
+ 
+\newcommand{\petunjuk}[1]{\directlua{osn.petunjuk("\luaescapestring{\unexpanded{#1}}")}\ignorespaces}
+\newcommand{\sol}[1]{\directlua{osn.solusi("sol","\luaescapestring{\unexpanded{#1}}")}\ignorespaces}
+\let\solusi\sol
+\newcommand{\altsol}[1]{\directlua{osn.solusi("alt","\luaescapestring{\unexpanded{#1}}")}\ignorespaces}
+\newcommand{\kunci}[1]{\directlua{osn.solusi("kunci","\luaescapestring{\unexpanded{#1}}")}\ignorespaces}
+ 
+\newcommand{\osnbuka}{%
+  \label{soal:\thechapter.\theosnsoal}%
+  \directlua{osn.mulai("\thechapter.\theosnsoal","\thechapter.\theosnsoal",
+     "\thechapter","\luaescapestring{\unexpanded\expandafter{\osnjudulbab}}","\osntingkat","\osnjenis")}}
+\newcommand{\osntutup}{\directlua{osn.tutup()}}
+ 
+% Baris penanda di akhir soal
+\newcommand{\osnpenanda}[3]{%
+  \def\osntmp{#1}%
+  \osnbaris{\judulfont\footnotesize\color{cor2}%
+    \ifx\osntmp\empty\else\faLifeRing[regular]\ Petunjuk: #1\fi
+    \ifguru
+      \ifnum#2=1 \ifx\osntmp\empty\else\quad\fi
+        \hyperref[sol:#3]{\faCheckCircle[regular]\ Solusi: hlm.~\pageref*{sol:#3}}%
+      \else \ifx\osntmp\empty\else\quad\fi{\color{peringatan}Solusi belum ada}\fi
+    \fi}}
+ 
+\makeatletter
+\def\osnnamaenv{latihan}
+\newenvironment{latihan}{%
+  \list{}{\leftmargin=3.4em \labelwidth=3.2em \labelsep=0.2em
+          \itemsep=1.1em plus 3pt \parsep=0.35em \topsep=0.8em}%
+  \let\osnitemasli\item
+  \def\item{%
+    \ifx\@currenvir\osnnamaenv
+      \expandafter\osnitemlatihan
+    \else
+      \expandafter\osnitemasli
+    \fi}%
+  \def\osnitemlatihan{\@ifnextchar[\osnitemlatihan@a{\osnitemlatihan@a[1]}}%
+  \def\osnitemlatihan@a[##1]{\osntutup\refstepcounter{osnsoal}\osnpisahtingkat##1\relax
+     \osnitemasli[{\makebox[3.2em][l]{\rlap{\raisebox{-1.2em}[0pt][0pt]{\osnbintang{\osntingkat}}}%
+       \ifx\osnjenis\empty\else\rlap{\raisebox{-2.3em}[0pt][0pt]{\osntandauraian}}\fi
+       \judulfont\bfseries\color{cor2}\thechapter.\theosnsoal}}]\osnbuka}%
+}{%
+  \osntutup\endlist}
+\makeatother
+ 
+% ---------------------------------------------------------------------------
+%  Bab Petunjuk dan Bab Solusi (dicetak dari Lua)
+% ---------------------------------------------------------------------------
+\newcommand{\osnbagianpetunjuk}[3]{%
+  \section*{\osnbintang{#1}\quad Soal Tingkat \osnnamatingkat{#1}
+    \hfill{\normalsize\mdseries\color{cor2}nomor #2\textendash #3}}%
+  \addcontentsline{toc}{section}{Petunjuk Soal Tingkat \osnnamatingkat{#1}}}
+% Nomor petunjuk di bawah soal dapat diklik (menuju petunjuknya), dan nomor
+% di bab Petunjuk dapat diklik untuk kembali ke soalnya.
+\newcommand{\osnnomorpetunjuk}[1]{\hyperlink{osnpet.#1}{#1}}
+\newcommand{\osnbutirpetunjuk}[3]{%
+  \par\noindent\hangindent=2.8em\hangafter=1
+  \makebox[2.8em][l]{\raisebox{\ht\strutbox}[0pt][0pt]{\hypertarget{osnpet.#1}{}}%
+    \hyperref[soal:#2]{\judulfont\bfseries\color{cor2}#1}}#3\par\smallskip}
+ 
+\newcommand{\osnbabsolusi}[2]{%
+  \section*{Bab #1\quad #2}%
+  \addcontentsline{toc}{section}{Bab #1\quad #2}}
+\usepackage{varwidth}
+\setlength{\emergencystretch}{2em}
+\newcommand{\osnmulaisolusi}[5]{%
+  \par\bigskip\noindent
+  {\phantomsection\label{sol:#1}\judulfont\bfseries\color{cor2}Soal #2}\ \osnjenisbintang{#4}{#5}%
+  \hfill{\judulfont\footnotesize\hyperref[soal:#1]{soal di hlm.~\pageref*{soal:#1}}}\par\nopagebreak
+  \vspace{0.2em}\nopagebreak
+  \ifnum#3=0 \noindent{\color{peringatan}\small\textsf{Solusi belum ditulis.}}\par\fi}
+% (#5 = jenis soal: kosong = isian, u = uraian)
+\newcommand{\osnbagiansolusi}[2]{%
+  \def\osntmp{#1}\def\osnkunci{kunci}\def\osnalt{alt}%
+  \ifx\osntmp\osnkunci
+    \par\noindent\begin{tcolorbox}[enhanced, frame hidden, colback=cor1!10, arc=2pt,
+       left=6pt, right=6pt, top=2pt, bottom=2pt, before skip=0.2em, after skip=0.4em, varwidth upper]
+     {\judulfont\bfseries\color{cor2}Jawaban:}\ #2\end{tcolorbox}\par
+  \else\ifx\osntmp\osnalt
+    \par\noindent{\judulfont\bfseries\color{cor2}Penyelesaian alternatif.}\ #2\par
+  \else
+    \par\noindent{\judulfont\bfseries\color{cor2}Penyelesaian.}\ #2\par
+  \fi\fi}
+\newcommand{\osnakhirsolusi}{\par\smallskip{\color{cor1!40}\hrule}\par}
+ 
+\newcommand{\cetakpetunjuk}{%
+  \chapter*{Petunjuk}\addcontentsline{toc}{chapter}{Petunjuk}
+  \markboth{Petunjuk}{Petunjuk}
+  Petunjuk dibagi menjadi tiga bagian menurut tingkat kesulitan soal:
+  \osnbintang{1}~Dasar (setara OSK), \osnbintang{2}~Menengah (setara OSP), dan
+  \osnbintang{3}~Lanjut (setara OSN). Tingkat setiap soal ditandai bintang di bawah
+  nomornya; soal Menengah yang bertanda \osntandauraian\ adalah soal uraian (setara
+  uraian OSP), yang jawabannya harus dibuktikan lengkap. Di dalam setiap bagian, nomor petunjuk diacak, sehingga saat membaca
+  petunjuk suatu soal Anda tidak ikut membaca petunjuk soal lain.
+  Jika suatu soal mempunyai dua petunjuk, bacalah yang pertama disebut lebih dahulu;
+  petunjuk kedua biasanya lebih kuat.
+  \par\medskip
+  \directlua{osn.cetakpetunjuk()}}
+ 
+\newcommand{\cetaksolusi}{%
+  \chapter*{Solusi Latihan Soal}\addcontentsline{toc}{chapter}{Solusi Latihan Soal}
+  \markboth{Solusi Latihan Soal}{Solusi Latihan Soal}
+  Bagian ini hanya ada di Edisi Guru. Setiap solusi ditulis dengan format yang sama:
+  \textbf{Jawaban} (untuk soal yang meminta nilai), lalu \textbf{Penyelesaian}, dan jika
+  ada, \textbf{Penyelesaian alternatif}.
+  \par
+  \directlua{osn.cetaksolusi()}}
+ 

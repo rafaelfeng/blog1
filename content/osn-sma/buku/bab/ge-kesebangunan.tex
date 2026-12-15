@@ -1,0 +1,1184 @@
+% !TEX root = ../buku-guru.tex
+\chapter{Kesebangunan dan Kekongruenan}\label{babkesebangunan}
+\isibab
+\section{Pengantar}
+	Kesebangunan adalah alat utama untuk menghitung panjang di geometri olimpiade. Konsepnya sudah dikenal sejak SMP; bab ini menyusunnya kembali secara rapi dan menunjukkan cara memakainya pada soal kompetisi.
+	
+	Kesebangunan merupakan hubungan di mana ukuran dua buah bangun tidak harus sama, namun besar sudut yang bersesuaian haruslah sama. Contoh objek atau benda yang sebangun adalah miniatur bangunan dengan bangunan yang sebenarnya. Yang artinya sebangun tidak hanya pada bangun 2 dimensi (bangun datar) melainkan bisa juga bangun 3 dimensi dikatakan sebangun.
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[height=2.755cm]{sebangun1.png}
+		\caption{Ilustrasi objek yang sebangun.}
+		\label{bebek}
+	\end{figure}
+	
+	Ketiga benda di atas dikatakan sebangun karena memiliki bentuk yang sama. Gambar paling kiri pada Gambar \ref{bebek} jika diperbesar menjadi gambar tengah dan jika diperkecil menjadi gambar paling kanan. Akibatnya, bentuk dari kedua gambar sama persis atau sebangun. Dengan memperbesar atau memperkecil suatu benda, akan selalu mendapatkan benda lain yang sebangun dengan benda semula. Begitu pula sebaliknya, dua bangun yang sebangun pasti diperoleh dengan cara memperbesar atau memperkecil suatu benda yang sama.
+	
+	Sedangkan kongruen adalah keadaan di mana dua bangun memiliki ukuran yang sama dan dikatakan sebangun. Kata kongruen dapat diartikan dengan “menempati bingkainya dengan tepat” atau “dapat menutup rapat”. Dua bangun yang kongruen memiliki bentuk maupun ukuran yang sama persis. Pada bangun yang kongruen, perbandingan dari sisi-sisi yang bersesuaian selalu sama dengan satu. Sudut yang bersesuaian juga pasti sama besar.
+	\begin{figure}[h]
+		\centering
+		\includegraphics[height=3.cm]{kongruen1.png}
+		\caption{Ilustrasi objek yang kongruen.}
+	\end{figure}
+	
+	Dari pengertian itu dapat diketahui bahwa semua bangun yang kongruen sudah pasti sebangun, namun bangun yang sebangun belum tentu kongruen. Coba tentukan benda di sekitarmu yang sebangun dan kongruen.
+
+\section{Kesebangunan \& Luas}
+	Dari pembahasan sebelumnya telah kita ketahui bahwa ada beberapa syarat agar kedua bangun dikatakan sebangun, yaitu :
+	\begin{enumerate}
+		\item Panjang sisi-sisi yang bersesuaian dari kedua bangun itu memiliki perbandingan senilai.
+		\item Sudut-sudut yang bersesuaian dari kedua bangun itu sama besar. 
+	\end{enumerate}
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[scale=0.9]
+			\draw  (2.,2) circle (2cm);
+			\draw  (2.,2) circle (1cm);
+			\draw  (2.,2) circle (1.5cm);
+			\draw [fill=grafit] (2,2) circle (5/3pt);
+		\end{tikzpicture}
+		\caption{Tiga lingkaran yang sebangun.}
+	\end{figure}
+	Ada beberapa fakta menarik tentang bangun yang sebangun :
+	\begin{enumerate}
+		\item Semua lingkaran sebangun.
+		\item Semua segi beraturan dengan banyak sisi yang sama adalah sebangun.
+	\end{enumerate}
+	
+	Syarat-syarat di atas juga berlaku untuk segitiga-segitiga yang sebangun. Pertanyaannya adalah, apakah kita perlu memeriksa seluruh sisi dan sudutnya untuk mengetahui apakah dua segitiga sebangun atau tidak? Ternyata tidak. Ayo pelajari bagaimana memeriksa apakah dua segitiga sebangun atau tidak hanya dengan mengecek tiga elemennya.
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[line cap=round,line join=round,x=1cm,y=1cm]
+			\draw [shift={(-5,1)}, ,color=gbA,fill=gbA,fill opacity=0.] (0,0) -- (0:0.37022030410408174) arc (0:71.56505117707799:0.37022030410408174) -- cycle;
+			\draw [shift={(-4,4)}, ,color=gbA,fill=gbA,fill opacity=0.] (0,0) -- (-108.43494882292202:0.37022030410408174) arc (-108.43494882292202:-45:0.37022030410408174) -- cycle;
+			
+			\draw [shift={(-1,1)}, ,color=gbA,fill=gbA,fill opacity=0.] (0,0) -- (135:0.37022030410408174) arc (135:180:0.37022030410408174) -- cycle;
+			\draw [ ] (-5,1)-- (-4,4);
+			\draw [ ] (-4,4)-- (-1,1);
+			\draw [ ] (-1,1)-- (-5,1);
+			\draw [shift={(-4,4)},color=gbA] (-108.43494882292202:0.37022030410408174) arc (-108.43494882292202:-45:0.37022030410408174);
+			\draw [shift={(-4,4)},color=gbA] (-108.43494882292202:0.24989870527025515) arc (-108.43494882292202:-45:0.24989870527025515);
+			\draw [shift={(-1,1)}, ,color=gbA] (135:0.37022030410408174) arc (135:180:0.37022030410408174);
+			\draw [shift={(-1,1)}, ,color=gbA] (135:0.24989870527025515) arc (135:180:0.24989870527025515);
+			\draw [shift={(-1,1)}, ,color=gbA] (135:0.12957710643642856) arc (135:180:0.12957710643642856);
+			\draw [fill=grafit] (-5,1) circle (1.5pt);
+			\draw[color=grafit] (-5.184051081489627,1.3) node {$A$};
+			\draw [fill=grafit] (-4,4) circle (1.5pt);
+			\draw[color=grafit] (-3.8327469715097275,4.3) node {$B$};
+			\draw [fill=grafit] (-1,1) circle (1.5pt);
+			\draw[color=grafit] (-0.8,1.3) node {$C$};
+		\end{tikzpicture}
+		\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1cm,y=1cm,scale=3/4]
+			\draw [shift={(5,1)}, ,color=gbA,fill=gbA,fill opacity=0.] (0,0) -- (108.43494882292201:0.37022030410408174) arc (108.43494882292201:180:0.37022030410408174) -- cycle;
+			\draw [shift={(4,4)}, ,color=gbA,fill=gbA,fill opacity=0.] (0,0) -- (-135:0.37022030410408174) arc (-135:-71.56505117707802:0.37022030410408174) -- cycle;
+			\draw [shift={(1,1)}, ,color=gbA,fill=gbA,fill opacity=0.] (0,0) -- (0:0.37022030410408174) arc (0:45:0.37022030410408174) -- cycle;
+			\draw [ ] (5,1)-- (4,4);
+			\draw [ ] (4,4)-- (1,1);
+			\draw [ ] (1,1)-- (5,1);
+			\draw [shift={(4,4)},color=gbA] (-135:0.37022030410408174) arc (-135:-71.56505117707802:0.37022030410408174);
+			\draw [shift={(4,4)}, ,color=gbA] (-135:0.24989870527025515) arc (-135:-71.56505117707802:0.24989870527025515);
+			\draw [shift={(1,1)}, ,color=gbA] (0:0.37022030410408174) arc (0:45:0.37022030410408174);
+			\draw [shift={(1,1)}, ,color=gbA] (0:0.24989870527025515) arc (0:45:0.24989870527025515);
+			\draw [shift={(1,1)}, ,color=gbA] (0:0.12957710643642856) arc (0:45:0.12957710643642856);
+			\draw [fill=grafit] (5,1) circle (2pt);
+			\draw[color=grafit] (5.25616149424548,1.4) node {$A'$};
+			\draw [fill=grafit] (4,4) circle (2pt);
+			\draw[color=grafit] (4.25656667316446,4.4) node {$B'$};
+			\draw [fill=grafit] (1,1) circle (2pt);
+			\draw[color=grafit] (0.9,1.4) node {$C'$};
+		\end{tikzpicture}
+		\caption{Mengecek kesebangunan antara 2 segitiga.}
+		\label{sebangun}
+	\end{figure}
+	Terdapat 3 cara untuk mengecek kesebangunan 2 segitiga.
+	\begin{enumerate}
+		\item (sudut-sudut-sudut) Jika dua segitiga yang bersesuaian sudutnya sama, maka sudut yang ketiga juga pasti sama, sehingga segitiga-segitiga itu sebangun.
+		\item (sisi-sisi-sisi) Dua segitiga adalah sebangun jika semua sisi yang bersesuaian memiliki perbandingan yang sama (berskala sama).
+		\item (sisi-sudut-sisi) Jika dua sisi segitiga yang bersesuaian memiliki perbandingan yang sama dan sudut yang bersesuaian antara kedua sisinya sama, segitiga-segitiga itu sebangun.
+	\end{enumerate}
+	
+	\begin{akibat}Jika dua segitiga sebangun (misalkan $\triangle ABC$ dengan $\triangle A'B'C'$ sebangun).
+	\begin{enumerate}[label=\alph*.]
+		\item Jika sisi-sisinya memiliki perbandingan yang sama, maka berlaku,
+		\[\frac{AB}{A'B'}=\dfrac{BC}{B'C'}=\dfrac{CA}{C'A'}.\]
+		\item Dua sisi memiliki perbandingan yang sama serta sudut yang mengapit kedua sisi itu juga sama.
+		\[\frac{AB}{A'B'}=\dfrac{BC}{B'C'}\ \text{dan}\ \angle ABC=\angle A'B'C'.\]
+	\end{enumerate}
+    \end{akibat}
+	\begin{soal}
+		Diberikan 6 segitiga dengan diketahui panjang sisinya adalah sebagai berikut :
+		\begin{center}
+			\begin{tabular}{l|ccc}
+				&Sisi 1&Sisi 2&Sisi 3\\\hline
+				Segitiga 1&2&4&5\\
+				Segitiga 2&3&6&7.5\\
+				Segitiga 3&4&8&9\\
+				Segitiga 4&5&10&12.5\\
+				Segitiga 5&6&12&16\\
+				Segitiga 6&7&13&17.5
+			\end{tabular}
+		\end{center}
+  
+		Tentukan segitiga yang sebangun.
+	\end{soal}
+	%kecil
+	\contohS{Segitiga yang saling sebangun adalah segitiga 1, segitiga 2, dan segitiga 4.}
+	
+	\begin{soal}
+		Garis $AB$ dan $CD$ sejajar dan berjarak 4 satuan. Misalkan $AD$ memotong $BC$ di titik $P$ di antara kedua garis. Jika $AB = 4$ dan $CD = 12$, berapa jauh $P$ dari garis $CD$ ?
+	\end{soal}
+	%kecil
+	\contohS{Karena $\angle CPD =\angle APB$ dan $AB\parallel CD$, maka $\triangle APB\sim \triangle CPD$, akibatnya,
+		\[\dfrac{PF}{EP}=\dfrac{CD}{AB}=3.\]
+		\begin{minipage}{.575\textwidth}\noindent Kemudian karena $EF=4$ diperoleh,
+			\[\begin{array}{rll}
+				EP+PF&=&4\\
+				\dfrac{1}{3}PF+PF&=&4\\
+				PF&=&3.
+			\end{array}\]
+			\noindent Jadi, jarak $P$ dari garis $CD$ adalah 3 satuan.
+		\end{minipage}
+		\begin{minipage}{.5\textwidth}\centering
+			\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm,rotate=270]
+				\draw (1.,1.)-- (1.,3.);
+				\draw (3.,-1.)-- (3.,5.);
+				\draw (3.,-1.)-- (1.,3.);
+				\draw (1.,1.)-- (3.,5.);
+				\draw (1.,2.)-- (3.,2.);
+				\draw [fill=grafit] (1.,1.) circle (1.5pt);
+				\draw[color=grafit] (0.72,1.) node {$A$};
+				\draw [fill=grafit] (1.,3.) circle (1.5pt);
+				\draw[color=grafit] (0.72,3.) node {$B$};
+				\draw [fill=grafit] (3.,-1.) circle (1.5pt);
+				\draw[color=grafit] (3.275,-0.8) node {$C$};
+				\draw [fill=grafit] (3.,5.) circle (1.5pt);
+				\draw[color=grafit] (3.275,5.) node {$D$};
+				\draw [fill=grafit] (1.,2.) circle (1.5pt);
+				\draw[color=grafit] (0.72,2.) node {$E$};
+				\draw [fill=grafit] (3.,2.) circle (1.5pt);
+				\draw[color=grafit] (3.275,2.) node {$F$};
+				\draw [fill=grafit] (1.5,2.) circle (1.5pt);
+				\draw[color=grafit] (1.6186844627115917,2.2910168622573193) node {$P$};
+			\end{tikzpicture}
+\end{minipage}
+	}
+	\begin{akibat}
+ Garis yang sejajar menandakan besar sudut yang sama. Dua sudut dari tiga sudut segitiga besarnya sama menandakan saling sebangun. Ilustrasinya $\triangle PQR \sim \triangle PST$ dan $\triangle JKL\sim \triangle MNL$.
+		\begin{center}
+			\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm]
+				\draw [shift={(1.7989579195703074,3.5227957707192976)}, ] (0,0) -- (0.10936585231218239:0.2604112281031264) arc (0.10936585231218239:72.04547118936134:0.2604112281031264) -- cycle;
+				\draw [shift={(3.1331164716325564,3.525342407934382)}, ] (0,0) -- (133.69898454565998:0.2604112281031264) arc (133.69898454565998:180.10936585231218:0.2604112281031264) -- cycle;
+				\draw [shift={(1.124499030191917,1.441405652498613)}, ] (0,0) -- (0.:0.2604112281031264) arc (0.:72.04547118936134:0.2604112281031264) -- cycle;
+				\draw [shift={(5.124499030191918,1.441405652498613)}, ] (0,0) -- (133.69898454565995:0.2604112281031264) arc (133.69898454565995:180.:0.2604112281031264) -- cycle;
+				\draw [shift={(5.3906168421546905,3.312493473723751)}, ] (0,0) -- (-63.43494882292201:0.2604112281031264) arc (-63.43494882292201:-30.21719627208233:0.2604112281031264) -- cycle;
+				\draw [shift={(9.182287859672186,1.1041644912412494)}, ] (0,0) -- (116.56505117707798:0.2604112281031264) arc (116.56505117707798:149.7828037279177:0.2604112281031264) -- cycle;
+				\draw [shift={(6.3906168421546905,1.3124934737237508)}, ] (0,0) -- (78.20652046961612:0.2604112281031264) arc (78.20652046961612:116.56505117707799:0.2604112281031264) -- cycle;
+				\draw [shift={(7.182287859672189,5.104164491241249)}, ] (0,0) -- (-101.79347953038392:0.2604112281031264) arc (-101.79347953038392:-63.434948822922046:0.2604112281031264) -- cycle;
+				\draw [ ] (2.1374251923528758,4.567310785652266)-- (1.124499030191917,1.441405652498613);
+				\draw [ ] (1.124499030191917,1.441405652498613)-- (5.124499030191918,1.441405652498613);
+				\draw [ ] (3.2221532407305897,1.441405652498613) -- (3.1244990301919175,1.3242205998522065);
+				\draw [ ] (3.2221532407305897,1.441405652498613) -- (3.1244990301919175,1.5585907051450196);
+				\draw [ ] (5.124499030191918,1.441405652498613)-- (2.1374251923528758,4.567310785652266);
+				\draw [ ] (5.3906168421546905,3.312493473723751)-- (6.3906168421546905,1.3124934737237508);
+				\draw [ ] (5.9342891327654,2.2251488925023315) -- (5.785803344688988,2.260086724990899);
+				\draw [ ] (5.9342891327654,2.2251488925023315) -- (5.995430339620393,2.3649002224566016);
+				\draw [ ] (6.3906168421546905,1.3124934737237508)-- (7.182287859672189,5.104164491241249);
+				\draw [ ] (7.182287859672189,5.104164491241249)-- (9.182287859672186,1.1041644912412494);
+				\draw [ ] (8.225960150282898,3.0168199100198305) -- (8.077474362206486,3.051757742508398);
+				\draw [ ] (8.225960150282898,3.0168199100198305) -- (8.28710135713789,3.1565712399741006);
+				\draw [ ] (9.182287859672186,1.1041644912412494)-- (5.3906168421546905,3.312493473723751);
+				\draw [ ] (1.7989579195703074,3.5227957707192976)-- (3.1331164716325564,3.525342407934382);
+				\draw [ ] (2.5636912282388273,3.5242554910055106) -- (2.4662608776158366,3.4068842501619656);
+				\draw [ ] (2.5636912282388273,3.5242554910055106) -- (2.4658135135870265,3.6412539284917145);
+				\draw [shift={(3.1331164716325564,3.525342407934382)}, ] (133.69898454565998:0.2604112281031264) arc (133.69898454565998:180.10936585231218:0.2604112281031264);
+				\draw[ ] (2.9384907982877104,3.6083405302650102) -- (2.8486635644362437,3.6466473559560697);
+				\draw [shift={(5.124499030191918,1.441405652498613)}, ] (133.69898454565995:0.2604112281031264) arc (133.69898454565995:180.:0.2604112281031264);
+				\draw[ ] (4.9299526586425175,1.5245894871800396) -- (4.840162025619717,1.562982026263775);
+				\draw [shift={(6.3906168421546905,1.3124934737237508)}, ] (78.20652046961612:0.2604112281031264) arc (78.20652046961612:116.56505117707799:0.2604112281031264);
+				\draw[ ] (6.3634177931539915,1.5223221008669554) -- (6.350864385922899,1.6191660826253573);
+				\draw [shift={(7.182287859672189,5.104164491241249)}, ] (-101.79347953038392:0.2604112281031264) arc (-101.79347953038392:-63.434948822922046:0.2604112281031264);
+				\draw[ ] (7.209486908672887,4.8943358640980446) -- (7.22204031590398,4.797491882339642);
+				\draw [fill=grafit] (2.1374251923528758,4.567310785652266) circle ( 1.5pt);
+				\draw[color=grafit] (2.225532499336093,4.814550434381269) node {$P$};
+				\draw [fill=grafit] (1.124499030191917,1.441405652498613) circle ( 1.5pt);
+				\draw[color=grafit] (1.01,1.6765951357386042) node {$S$};
+				\draw [fill=grafit] (5.124499030191918,1.441405652498613) circle ( 1.5pt);
+				\draw[color=grafit] (5.220261622522046,1.6765951357386042) node {$T$};
+				\draw [fill=grafit] (5.3906168421546905,3.312493473723751) circle ( 1.5pt);
+				\draw[color=grafit] (5.480672850625172,3.6) node {$J$};
+				\draw [fill=grafit] (6.3906168421546905,1.3124934737237508) circle ( 1.5pt);
+				\draw[color=grafit] (6.483256078822209,1.01) node {$K$};
+				\draw [fill=grafit] (7.182287859672189,5.104164491241249) circle ( 1.5pt);
+				\draw[color=grafit] (7.2775103245367445,5.348393451992677) node {$N$};
+				\draw [fill=grafit] (9.182287859672186,1.1041644912412494) circle ( 1.5pt);
+				\draw[color=grafit] (9.269656219525661,1.4) node {$M$};
+				\draw [fill=grafit] (1.7989579195703074,3.5227957707192976) circle ( 1.5pt);
+				\draw[color=grafit] (1.62,3.75988496056361) node {$Q$};
+				\draw [fill=grafit] (3.1331164716325564,3.525342407934382) circle ( 1.5pt);
+				\draw[color=grafit] (3.2281157275331296,3.75988496056361) node {$R$};
+				\draw [fill=grafit] (6.654507181327189,2.5763838128962497) circle (1.5pt);
+				\draw[color=grafit] (6.7,2.796363416582045) node {$L$};
+			\end{tikzpicture}
+		\end{center}
+\end{akibat}
+	\begin{soal}Diberikan segmen $AB$ dan segmen $AC$. Misalkan titik $M$ dan $N$ berturut-turut adalah titik tengah $AB$ dan titik tengah $AC$. Buktikan bahwa $MN \parallel BC$ dan panjang $MN =\dfrac{BC}{2}$.
+		\begin{center}
+			\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm,scale=0.8]
+				\draw [  ,dash pattern=on 2pt off 2pt] (1.,1.)-- (8.,1.);
+				\draw [  ,dash pattern=on 2pt off 2pt] (2.,2.5)-- (5.5,2.5);
+				\draw [  ] (3.,4.)-- (2.,2.5);
+				\draw [  ] (2.588555241969438,3.190963172020374) -- (2.411444758030562,3.309036827979625);
+				\draw [  ] (2.,2.5)-- (1.,1.);
+				\draw [  ] (1.5885552419694384,1.6909631720203748) -- (1.411444758030562,1.8090368279796258);
+				\draw [  ] (3.,4.)-- (5.5,2.5);
+				\draw [  ] (4.266731569282196,3.364078881469518) -- (4.157215843071459,3.181552671118289);
+				\draw [  ] (4.34278415692854,3.3184473288817107) -- (4.233268430717804,3.1359211185304816);
+				\draw [  ] (5.5,2.5)-- (8.,1.);
+				\draw [  ] (6.766731569282195,1.8640788814695184) -- (6.657215843071458,1.6815526711182895);
+				\draw [  ] (6.8427841569285395,1.8184473288817111) -- (6.733268430717803,1.6359211185304823);
+				\draw [fill=grafit] (3.,4.) circle (1.5pt);
+				\draw[color=grafit] (3.132727272727274,4.3) node {$A$};
+				\draw [fill=grafit] (1.,1.025) circle (2pt);
+				\draw[color=grafit] (1.128292682926831,1.3) node {$B$};
+				\draw [fill=grafit] (8.,1.025) circle (2pt);
+				\draw[color=grafit] (8.11720620842572,1.3) node {$C$};
+				\draw [fill=grafit] (2.,2.5) circle (2pt);
+				\draw[color=grafit] (2.1216407982261654,2.785) node {$M$};
+				\draw [fill=grafit] (5.5,2.5) circle (2pt);
+				\draw[color=grafit] (5.61609756097561,2.785) node {$N$};
+			\end{tikzpicture}
+		\end{center}
+	\end{soal}
+	\contohS{Perhatikan bahwa $\dfrac{AM}{MB}=\dfrac{AN}{NC}=\dfrac{1}{2}$ dan $\angle MAN=\angle BAC$ yang artinya $\triangle MAN\sim \triangle BAC$. Selanjutnya tinjau sisi-sisi yang bersesuaian, $AM$ dengan $AM$, maka dapat diperoleh bahwa $MN$ bersesuaian dengan $BC$ yang artinya $MN\parallel BC$. Darisini juga bisa diperoleh,
+		\[\dfrac{AM}{MB}=\dfrac{AN}{NC}=\dfrac{MN}{BC}=\dfrac{1}{2}.\]
+		
+		Terbukti.		\hfill{$\square$}}
+	\begin{theorem}[Perbandingan Luas Dua Segitiga yang Sebangun]		\label{perbandinganluas}
+		Jika dua segitiga sebangun, maka perbandingan luas segitiga sama dengan perbandingan kuadrat sisi-sisi yang bersesuaian.
+		Dengan kata lain untuk $\triangle ABC\sim \triangle A'B'C'$ seperti pada Gambar \ref{sebangun} berlaku,
+		\[\dfrac{[ABC]}{[A'B'C']} = \dfrac{AB^{2}}{A'B'^{2}} 
+		= \dfrac{ AC ^{2}}{A'C'^{2}} 
+		= \dfrac{ BC ^{2}}{B'C'^{2}} 
+		= \dfrac{t_{1}^{2}}{t_{2}^{2}}.
+		\]
+		
+		Berlaku hal yang sama untuk perbandingan luas dari bangun-bangun lainnya. Untuk buktinya dapat dilihat pada Teorema \ref{perbandinganluas1}.
+	\end{theorem}
+	\begin{soal}
+		Diberikan segitiga siku-siku $ABC$ dengan $\angle ACB=90^\circ$. Diketahui bahwa luas $\triangle EBD$ adalah sepertiga dari luas $\triangle ABC$ di mana titik $D$ dan $E$ secara berurutan berada di segmen $AB$ dan $BC$. Segmen $DE$ tegak lurus dengan segmen $AB$. Jika diketahui $AB=5, BC=4$, dan $CA=3$, tentukan panjang $BD$.		
+	\end{soal}		
+	%kecil
+	\contohS{Gunakan Teorema \ref{perbandinganluas}. Perbandingan luas $\triangle EBD$ dan $\triangle ABC$ adalah $1 : 3$, artinya perbandingan sisi-sisinya adalah $1 : \sqrt{3}$. Kemudian karena $BD$ berbanding dengan $BC$ yang artinya panjang $BD$ adalah $\dfrac{4}{\sqrt3}=\dfrac{4\sqrt3}{3}$.
+		\vspace{-0.1cm}
+		\begin{center}
+			\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm,scale=0.75]
+				\draw (1.,2.)-- (7.130135453162561,1.9983932748390631);
+				\draw (7.130135453162561,1.9983932748390631)-- (3.210200840645114,4.944834192194895);
+				\draw (3.210200840645114,4.944834192194895)-- (1.,2.);
+				\draw (4.301071135968296,4.124875394054624)-- (4.300513973614994,1.9991349263183582);
+				\draw [fill=grafit] (1.,2.) circle (2pt);
+				\draw[color=grafit] (1.0852225811917011,2.3) node {$A$};
+				\draw [fill=grafit] (7.130135453162561,1.9983932748390631) circle (2pt);
+				\draw[color=grafit] (7.220146016521754,2.3) node {$B$};
+				\draw [fill=grafit] (3.210200840645114,4.944834192194895) circle (2pt);
+				\draw[color=grafit] (3.2903456633685675,5.26666) node {$C$};
+				\draw [fill=grafit] (4.300513973614994,1.9991349263183582) circle (2pt);
+				\draw[color=grafit] (4.386747642774942,2.3) node {$D$};
+				\draw [fill=grafit] (4.301071135968296,4.124875394054624) circle (2pt);
+				\draw[color=grafit] (4.386747642774942,4.425) node {$E$};
+			\end{tikzpicture}
+			\vspace{-0.5cm}
+		\end{center}
+	}
+	
+	\begin{soal} Diberikan persegi $ABCD$ dengan panjang sisi 6. Jika pada segmen $AB$ terdapat titik $E$ dan $F$ sehingga membagi sisinya menjadi 3 bagian sama panjang ($E$ lebih dekat ke $A$ ketimbang $B$), pada segmen $BC$ terdapat titik $G$ sehingga membagi sisinya menjadi 2 bagian sama panjang, pada segmen $CD$ terdapat titik $H$ dan $I$ sehingga membagi sisinya menjadi 3 bagian sama panjang ($H$ lebih dekat ke $C$ ketimbang $D$), serta pada segmen $DA$ terdapat titik $J$ sehingga membagi sisinya menjadi 2 bagian sama panjang. Kemudian ditarik diagonal $AC$ dan memotong $HF$ di $K$. Tentukan luas dari $\triangle IAK$.
+	\end{soal}
+	%kecil
+	\contohS{Perhatikan bahwa $\triangle AKF\sim \triangle ACB$ sehingga,
+		\[\dfrac{AK}{AC}=\dfrac{AF}{AB}\Longleftrightarrow \dfrac{AK}{AC}=\dfrac{2}{3}.\]
+		
+  Kemudian karena $\dfrac{IC}{DC}=\dfrac{2}{3}$ akibatnya $\dfrac{[AIC]}{[ADC]}=\dfrac{2}{3}$. Maka $[IAK]$ adalah
+		\[\dfrac{2}{3}\times\dfrac{2}{3}\times[ADC]=\dfrac{4}{9}\times18=8.\]
+		
+  Jadi, $[IAK]$ adalah 18.
+		\begin{center}
+			\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm,scale=2/3]
+				\fill[line width=2.pt,fill=gbA,fill opacity=0.10000000149011612] (1.,1.) -- (3.,7.) -- (5.,5.) -- cycle;
+				\draw [  ] (1.,1.)-- (7.,1.);
+				\draw [  ] (7.,1.)-- (7.,7.);
+				\draw [  ] (7.,7.)-- (1.,7.);
+				\draw [  ] (1.,7.)-- (1.,1.);
+				\draw [  ] (1.,4.)-- (7.,4.);
+				\draw [  ] (5.,1.)-- (5.,7.);
+				\draw [  ] (3.,7.)-- (3.,1.);
+				\draw [  ] (1.,1.)-- (7.,7.);
+				\draw [  ] (1.,1.)-- (3.,7.);
+				\draw [  ] (3.,7.)-- (5.,5.);
+				\draw [  ] (5.,5.)-- (1.,1.);
+				\draw [fill=grafit] (1.,1.) circle (2.25pt);
+				\draw[color=grafit] (1.14,1.37) node {$A$};
+				\draw [fill=grafit] (7.,1.) circle (2.25pt);
+				\draw[color=grafit] (7.14,1.37) node {$B$};
+				\draw [fill=grafit] (7.,7.) circle (2.25pt);
+				\draw[color=grafit] (7.14,7.37) node {$C$};
+				\draw [fill=grafit] (1.,7.) circle (2.25pt);
+				\draw[color=grafit] (1.14,7.37) node {$D$};
+				\draw [fill=grafit] (3.,1.) circle (2.25pt);
+				\draw[color=grafit] (3.14,1.37) node {$E$};
+				\draw [fill=grafit] (5.,1.) circle (2.25pt);
+				\draw[color=grafit] (5.14,1.37) node {$F$};
+				\draw [fill=grafit] (7.,4.) circle  (2.25pt);
+				\draw[color=grafit] (7.14,4.37) node {$G$};
+				\draw [fill=grafit] (5.,7.) circle (2.25pt);
+				\draw[color=grafit] (5.14,7.37) node {$H$};
+				\draw [fill=grafit] (3.,7.) circle (2.25pt);
+				\draw[color=grafit] (3.14,7.37) node {$I$};
+				\draw [fill=grafit] (1.,4.) circle (2.25pt);
+				\draw[color=grafit] (1.14,4.37) node {$J$};
+				\draw [fill=grafit] (5.,5.) circle (2.25pt);
+				\draw[color=grafit] (5.14,5.33) node {$K$};
+			\end{tikzpicture}
+		\end{center}
+	}
+	\begin{theorem}[Kesebangunan Segitiga Siku-Siku] \label{kesebangunansikusiku}	
+		Jika diberikan $\triangle ABC$ adalah segitiga siku-siku di $\angle B$. Kemudian dari titik $B$ ditarik garis siku-siku ke $AC$, misalkan di titik $D$. Maka berlaku,
+		\begin{align*}
+			BA^2&=AD\times AC\\
+			BC^2&=CD\times CA\\
+			BD^2&=CD\times DA.
+		\end{align*}
+  \begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1cm,y=1cm,scale=0.75]
+			\draw[ ] (1.1948997871222775,0) -- (1.1948997871222775,0.19489978712227743) -- (1,0.19489978712227743) -- (1,0) -- cycle; 
+			\draw[ ] (2.764080170302178,1.3230601277266334) -- (2.8810200425755443,1.1671402980288115) -- (3.0369398722733663,1.284080170302178) -- (2.92,1.44) -- cycle; 
+			\draw [ ] (1,4)-- (1,0);
+			\draw [ ] (1,0)-- (4,0);
+			\draw [ ] (4,0)-- (1,4);
+			\draw [ ] (1,0)-- (2.92,1.44);
+			\draw [fill=grafit] (1,4) circle (2pt);
+			\draw[color=grafit] (0.9,4.3595) node {$A$};
+			\draw [fill=grafit] (1,0) circle (2pt);
+			\draw[color=grafit] (0.9,0.3195) node {$B$};
+			\draw [fill=grafit] (4,0) circle (2pt);
+			\draw[color=grafit] (4.119138237578959,0.3195) node {$C$};
+			\draw [fill=grafit] (2.92,1.44) circle (1.5pt);
+			\draw[color=grafit] (3.044181540796338,1.7457) node {$D$};
+		\end{tikzpicture}
+		\caption{Ilustrasi Teorema Kesebangunan Segitiga Siku-Siku.}
+	\end{figure}
+	\end{theorem}
+	\begin{proof}
+        Perhatikan bahwa $\angle BCD=\angle BCA$ dan $\angle BDC=\angle ABC$ sehingga $\angle CBD=\angle CAB$ yang artinya $\triangle ABC\sim \triangle BDC$. Analog untuk $\triangle ABC\sim \triangle ADB$.
+	
+        Maka,
+	\[\begin{array}{lll}
+            \dfrac{BC}{CA}=\dfrac{CD}{BC}&\Longleftrightarrow&BC^2=CD\times CA.
+	\end{array}\]	
+	
+ Analog untuk yang lainnya.
+	\end{proof}
+	
+	Sebagai penerapannya, kerjakan contoh soal di bawah ini.
+	
+	\begin{soal}
+		Diberikan persegi panjang $ABCD$ dengan panjang sisi $AB=12$ dan $BC=5$. Jika pada diagonal $BD$ terdapat titik $E$ dan $F$ sehingga berturut-turut $AE\perp BD$ dan $CF\perp BD$. Tentukan panjang dari $BF$ dan $EF$.
+	\end{soal}
+	%sedang
+	\contohS{Berdasarkan Teorema Pythagoras diperoleh $BD=\sqrt{AD^2+AB^2}=13$. Kemudian dengan menggunakan Teorema \ref{kesebangunansikusiku} diperoleh,
+		\[AD^2=DE\times DB\Longleftrightarrow DE=\dfrac{5^2}{13}=\dfrac{25}{13}.\]
+		Analog untuk $BF=\dfrac{25}{13}$. Maka akibatnya $EF=BD-(DE+BF)=13-2\times\dfrac{25}{13}=\dfrac{119}{13}$.
+	}
+	\begin{theorem}[Trapezium Sisi Sejajar]\label{trapeziumsebangun}
+		Jika terdapat 4 titik yaitu titik $A, B, C$ dan $D$ di mana segmen $AD$ sejajar dengan segmen $BC$. Kemudian di antara segmen $AB$ dan $CD$ terdapat titik $E$ dan $F$ sehingga $EF$ juga sejajar dengan $BC$. Maka berlaku,
+		\begin{eqnarray}
+			\dfrac{AE}{EB}&=&\dfrac{DF}{FC}\label{trapeziumsebangun1}\\
+			EF=\dfrac{AD\times FC+BC\times DF}{DC}&=&\dfrac{AD\times BE+BC\times AE}{AB}\label{trapeziumsebangun2}
+		\end{eqnarray}
+  \begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm,scale=0.75]
+			\draw [  ] (3.,3.)-- (5.,3.);
+			\draw [  ] (4.104351155561926,3.) -- (4.,2.874778613325688);
+			\draw [  ] (4.104351155561926,3.) -- (4.,3.1252213866743115);
+			\draw [  ] (3.,3.)-- (2.,0.);
+			\draw [  ] (2.,0.)-- (8.,0.);
+			\draw [  ] (5.133037694013304,0.) -- (5.,-0.15964523281596454);
+			\draw [  ] (5.133037694013304,0.) -- (5.,0.15964523281596454);
+			\draw [  ] (8.,0.)-- (5.,3.);
+			\draw [  ] (5.,3.)-- (3.,3.);
+			\draw [  ] (2.5066518847006654,1.5199556541019956)-- (6.480044345898005,1.5199556541019958);
+			\draw [  ] (4.62638580931264,1.5199556541019958) -- (4.4933481152993355,1.3603104212860313);
+			\draw [  ] (4.62638580931264,1.5199556541019958) -- (4.4933481152993355,1.6796008869179604);
+			\draw [fill=grafit] (3.,3.) circle (1.5pt);
+			\draw[color=grafit] (3.1327272727272732,3.32) node {$A$};
+			\draw [fill=grafit] (2.,0.) circle (1.5pt);
+			\draw[color=grafit] (2.121640798226165,0.32) node {$B$};
+			\draw [fill=grafit] (8.,0.) circle (1.5pt);
+			\draw[color=grafit] (8.11720620842572,0.32) node {$C$};
+			\draw [fill=grafit] (5.,3.) circle (1.5pt);
+			\draw[color=grafit] (5.119423503325942,3.32) node {$D$};
+			\draw [fill=grafit] (2.5066518847006654,1.5199556541019956) circle (1.5pt);
+			\draw[color=grafit] (2.636053215077606,1.82) node {$E$};
+			\draw [fill=grafit] (6.480044345898005,1.5199556541019958) circle (1.5pt);
+			\draw[color=grafit] (6.6094456762749445,1.82) node {$F$};
+		\end{tikzpicture}
+		\caption{Ilustrasi Trapezium Sisi Sejajar.}
+	\end{figure}
+	\end{theorem}
+	\begin{proof}
+        Kita buktikan persamaan \ref{trapeziumsebangun1}.
+		\begin{center}
+			\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm,scale=0.75]
+				\draw [  ] (3.,3.)-- (5.,3.);
+				\draw [  ] (4.104351155561926,3.) -- (4.,2.874778613325688);
+				\draw [  ] (4.104351155561926,3.) -- (4.,3.1252213866743115);
+				\draw [  ] (3.,3.)-- (2.,0.);
+				\draw [  ] (2.,0.)-- (8.,0.);
+				\draw [  ] (5.133037694013304,0.) -- (5.,-0.15964523281596454);
+				\draw [  ] (5.133037694013304,0.) -- (5.,0.15964523281596454);
+				\draw [  ] (8.,0.)-- (5.,3.);
+				\draw [  ] (5.,3.)-- (3.,3.);
+				\draw [  ] (2.5066518847006654,1.5199556541019956)-- (6.480044345898005,1.5199556541019958);
+				\draw [  ] (4.62638580931264,1.5199556541019958) -- (4.4933481152993355,1.3603104212860313);
+				\draw [  ] (4.62638580931264,1.5199556541019958) -- (4.4933481152993355,1.6796008869179604);
+				\draw [  ,dash pattern=on 4pt off 4pt] (3.5,4.5)-- (3.,3.);
+				\draw [  ,dash pattern=on 4pt off 4pt] (3.5,4.5)-- (5.,3.);
+				\draw [fill=grafit] (3.5,4.5) circle (1.5pt);
+				\draw[color=grafit] (3.5984157387747437,4.82) node {$G$};
+				\draw [fill=grafit] (3.,3.) circle (2pt);
+				\draw[color=grafit] (3.1327272727272732,3.32) node {$A$};
+				\draw [fill=grafit] (2.,0.) circle (2pt);
+				\draw[color=grafit] (2.121640798226165,0.32) node {$B$};
+				\draw [fill=grafit] (8.,0.) circle (2pt);
+				\draw[color=grafit] (8.11720620842572,0.32) node {$C$};
+				\draw [fill=grafit] (5.,3.) circle (2pt);
+				\draw[color=grafit] (5.119423503325942,3.32) node {$D$};
+				\draw [fill=grafit] (2.5066518847006654,1.5199556541019956) circle (2pt);
+				\draw[color=grafit] (2.636053215077606,1.82) node {$E$};
+				\draw [fill=grafit] (6.480044345898005,1.5199556541019958) circle (2pt);
+				\draw[color=grafit] (6.6094456762749445,1.82) node {$F$};
+			\end{tikzpicture}
+			%\captionof{figure}{}
+		\end{center}	
+		
+	Perhatikan bahwa	$\triangle GAD\sim\triangle GEF\sim\triangle GBC$ akibatnya,
+		\[\begin{array}{lll}
+				\dfrac{GA}{GE}=\dfrac{GD}{GF}&\Longleftrightarrow&GA\times(GD+DF)=GD\times(GA+AE)\\
+				&\Longleftrightarrow&GA\times DF=GD\times AE\\
+				&\Longleftrightarrow&\dfrac{GA}{GD}=\dfrac{AE}{DF}
+			\end{array}
+		\]
+		dan
+		\[
+			\begin{array}{lll}
+				\dfrac{GA}{GB}=\dfrac{GD}{GC}&\Longleftrightarrow&GA\times(GD+DC)=GD\times(GA+AB)\\
+				&\Longleftrightarrow&GA\times DC=GD\times AB\\
+				&\Longleftrightarrow&GA\times (DF+FC)=GD\times (AE+EB)\\
+				&\Longleftrightarrow&GA\times FC=GD\times EB\\
+				&\Longleftrightarrow&\dfrac{GA}{GD}=\dfrac{EB}{FC}.
+			\end{array}
+\]		
+
+		Maka,
+		\[\dfrac{GA}{GD}=\dfrac{AE}{DF}=\dfrac{EB}{FC}\Longleftrightarrow \dfrac{AE}{EB}=\dfrac{DF}{FC}.\]
+	
+    Selanjutnya, akan kita buktikan persamaan \ref{trapeziumsebangun2}.
+		\begin{center}
+			\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm,scale=0.75]
+				\draw [  ] (3.,3.)-- (5.,3.);
+				\draw [  ] (4.104351155561926,3.) -- (4.,2.874778613325688);
+				\draw [  ] (4.104351155561926,3.) -- (4.,3.1252213866743115);
+				\draw [  ] (3.,3.)-- (2.,0.);
+				\draw [  ] (2.,0.)-- (8.,0.);
+				\draw [  ] (5.133037694013304,0.) -- (5.,-0.15964523281596454);
+				\draw [  ] (5.133037694013304,0.) -- (5.,0.15964523281596454);
+				\draw [  ] (8.,0.)-- (5.,3.);
+				\draw [  ] (5.,3.)-- (3.,3.);
+				\draw [  ] (2.5066518847006654,1.5199556541019956)-- (6.480044345898005,1.5199556541019958);
+				\draw [  ] (4.62638580931264,1.5199556541019958) -- (4.4933481152993355,1.3603104212860313);
+				\draw [  ] (4.62638580931264,1.5199556541019958) -- (4.4933481152993355,1.6796008869179604);
+				\draw [ dash pattern= on 2pt off 2pt ] (5,3) -- (4.,0);
+				\draw [fill=grafit] (3.,3.) circle (2pt);
+				\draw[color=grafit] (3.1327272727272732,3.32) node {$A$};
+				\draw [fill=grafit] (2.,0.) circle (2pt);
+				\draw[color=grafit] (2.121640798226165,0.32) node {$B$};
+				\draw [fill=grafit] (8.,0.) circle (2pt);
+				\draw[color=grafit] (4.121640798226165,0.32) node {$G$};
+				\draw [fill=grafit] (4.,0.) circle (2pt);
+				\draw[color=grafit] (8.11720620842572,0.32) node {$C$};
+				\draw [fill=grafit] (5.,3.) circle (2pt);
+				\draw[color=grafit] (5.119423503325942,3.32) node {$D$};
+				\draw [fill=grafit] (2.5066518847006654,1.5199556541019956) circle (2pt);
+				\draw[color=grafit] (2.636053215077606,1.82) node {$E$};
+				\draw [fill=grafit] (4.5066518847006654,1.5199556541019956) circle (2pt);
+				\draw[color=grafit] (4.636053215077606,1.82) node {$H$};
+				\draw [fill=grafit] (6.480044345898005,1.5199556541019958) circle (2pt);
+				\draw[color=grafit] (6.6094456762749445,1.82) node {$F$};
+			\end{tikzpicture}
+			
+			%\captionof{figure}{}
+		\end{center}
+		
+		Perhatikan bahwa $\triangle DEF\sim\triangle DGC$ maka,
+		\[\begin{array}{rll}
+			\dfrac{HF}{GC}&=&\dfrac{DF}{DC}\\
+			HF&=&GC\times\dfrac{DF}{DC}.
+		\end{array}\]
+		
+		Ingat bahwa $EF=EH+HF$, $GC=BC-BG$, dan $DC=DF+FC$, sehingga dapat diperoleh,
+		\[\def\arraystretch{1.82}\begin{array}{rll}
+			EF&=&EH+HF\\
+			&=&EH+GC\times\dfrac{DF}{DC}\\
+			&=&\dfrac{EH\times DC+GC\times DF}{DC}\\
+			&=&\dfrac{EH\times DC+(BC-BG)\times DF}{DC}\\
+			&=&\dfrac{AD\times (DF+FC)+BC\times DF-BG\times DF}{DC}\\
+			&=&\dfrac{AD\times DF+AD\times FC+BC\times DF-BG\times DF}{DC}\\
+			&=&\dfrac{AD\times FC+BC\times DF}{DC}.
+		\end{array}\]
+        
+        Terbukti.
+ \end{proof}
+	\section{Kekongruenan}
+	Dari pengantar, tentu kita telah mengetahui syarat dua bangun datar yang kongruen, yaitu:
+	\begin{enumerate}
+		\item Sisi-sisi yang bersesuaian sama panjang.
+		\item Sudut-sudut yang bersesuaian sama besar.
+	\end{enumerate}
+	
+	Syarat-syarat di atas juga berlaku untuk segitiga-segitiga yang kongruen. Pertanyaannya adalah, apakah kita perlu memeriksa seluruh sisi dan sudutnya untuk mengetahui apakah dua segitiga kongruen atau tidak? Ternyata tidak. Ayo pelajari bagaimana memeriksa apakah dua segitiga kongruen atau tidak hanya dengan mengecek tiga elemennya.
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1cm,y=1cm]
+			\draw [shift={(-5,1)}, ,color=gbA,fill=gbA,fill opacity=0.] (0,0) -- (0:0.37022030410408174) arc (0:71.56505117707799:0.37022030410408174) -- cycle;
+			\draw [shift={(5,1)}, ,color=gbA,fill=gbA,fill opacity=0.] (0,0) -- (108.43494882292201:0.37022030410408174) arc (108.43494882292201:180:0.37022030410408174) -- cycle;
+			\draw [shift={(-4,4)}, ,color=gbA,fill=gbA,fill opacity=0.] (0,0) -- (-108.43494882292202:0.37022030410408174) arc (-108.43494882292202:-45:0.37022030410408174) -- cycle;
+			\draw [shift={(4,4)}, ,color=gbA,fill=gbA,fill opacity=0.] (0,0) -- (-135:0.37022030410408174) arc (-135:-71.56505117707802:0.37022030410408174) -- cycle;
+			\draw [shift={(-1,1)}, ,color=gbA,fill=gbA,fill opacity=0.] (0,0) -- (135:0.37022030410408174) arc (135:180:0.37022030410408174) -- cycle;
+			\draw [shift={(1,1)}, ,color=qqwuqq,fill=qqwuqq,fill opacity=0.] (0,0) -- (0:0.37022030410408174) arc (0:45:0.37022030410408174) -- cycle;
+			\draw [ ] (-5,1)-- (-4,4);
+			\draw [ ] (-4.605366545730818,2.53512218191027) -- (-4.394633454269182,2.4648778180897315);
+			\draw [ ] (-4,4)-- (-1,1);
+			\draw [ ] (-2.4869107356217497,2.643981908160712) -- (-2.6439819081607183,2.4869107356217572);
+			\draw [ ] (-2.4214644137305155,2.5785355862694783) -- (-2.578535586269484,2.4214644137305235);
+			\draw [ ] (-2.3560180918392817,2.513089264378244) -- (-2.5130892643782503,2.3560180918392892);
+			\draw [ ] (-1,1)-- (-5,1);
+			\draw [ ] (-2.95372246198699,0.8889339087687803) -- (-2.95372246198699,1.111066091231219);
+			\draw [ ] (-3.0462775380130105,0.8889339087687803) -- (-3.0462775380130105,1.111066091231219);
+			\draw [ ] (5,1)-- (4,4);
+			\draw [ ] (4.394633454269183,2.4648778180897306) -- (4.60536654573082,2.535122181910269);
+			\draw [ ] (4,4)-- (1,1);
+			\draw [ ] (2.6439819081607188,2.4869107356217564) -- (2.48691073562175,2.643981908160711);
+			\draw [ ] (2.578535586269485,2.421464413730522) -- (2.4214644137305164,2.578535586269477);
+			\draw [ ] (2.5130892643782508,2.3560180918392883) -- (2.356018091839282,2.513089264378243);
+			\draw [ ] (1,1)-- (5,1);
+			\draw [ ] (2.95372246198699,1.111066091231219) -- (2.95372246198699,0.8889339087687803);
+			\draw [ ] (3.0462775380130105,1.111066091231219) -- (3.0462775380130105,0.8889339087687803);
+			\draw [shift={(-4,4)}, ,color=gbA] (-108.43494882292202:0.37022030410408174) arc (-108.43494882292202:-45:0.37022030410408174);
+			\draw [shift={(-4,4)}, ,color=gbA] (-108.43494882292202:0.24989870527025515) arc (-108.43494882292202:-45:0.24989870527025515);
+			\draw [shift={(4,4)}, ,color=gbA] (-135:0.37022030410408174) arc (-135:-71.56505117707802:0.37022030410408174);
+			\draw [shift={(4,4)}, ,color=gbA] (-135:0.24989870527025515) arc (-135:-71.56505117707802:0.24989870527025515);
+			\draw [shift={(-1,1)}, ,color=gbA] (135:0.37022030410408174) arc (135:180:0.37022030410408174);
+			\draw [shift={(-1,1)}, ,color=gbA] (135:0.24989870527025515) arc (135:180:0.24989870527025515);
+			\draw [shift={(-1,1)}, ,color=gbA] (135:0.12957710643642856) arc (135:180:0.12957710643642856);
+			\draw [shift={(1,1)}, ,color=gbA] (0:0.37022030410408174) arc (0:45:0.37022030410408174);
+			\draw [shift={(1,1)}, ,color=gbA] (0:0.24989870527025515) arc (0:45:0.24989870527025515);
+			\draw [shift={(1,1)}, ,color=gbA] (0:0.12957710643642856) arc (0:45:0.12957710643642856);
+			\draw [dash pattern=on 2pt off 2pt] (0,5)-- (0,0);
+			\draw[color=grafit] (-0.20458799128972513,5) node {$y$};
+			\draw [fill=grafit] (-5,1) circle (1.5pt);
+			\draw[color=grafit] (-5.184051081489627,1.3) node {$A$};
+			\draw [fill=grafit] (-4,4) circle (1.5pt);
+			\draw[color=grafit] (-3.8327469715097275,4.3) node {$B$};
+			\draw [fill=grafit] (-1,1) circle (1.5pt);
+			\draw[color=grafit] (-0.8,1.3) node {$C$};
+			\draw [fill=grafit] (5,1) circle (1.5pt);
+			\draw[color=grafit] (5.25616149424548,1.3) node {$A'$};
+			\draw [fill=grafit] (4,4) circle (1.5pt);
+			\draw[color=grafit] (4.25656667316446,4.3) node {$B'$};
+			\draw [fill=grafit] (1,1) circle (1.5pt);
+			\draw[color=grafit] (0.9,1.3) node {$C'$};
+		\end{tikzpicture}
+		\caption{Mengecek kekongruenan antara 2 segitiga.}
+		\label{kongruen1}
+	\end{figure}
+	\begin{enumerate}
+		\item (sisi-sudut-sisi) Perhatikanlah dua sisi dan sudut yang diapitnya, yaitu $AC=A'C'$ dan $AB=A'B'$. Serta $\angle CAB$ diapit sisi $AC$ dan $AB$, sedangkan sudut $\angle C'A'B'$ diapit sisi $A'C'$ dan $A'B'$. Jika $\triangle ABC$ dilipat pada sumbu $y$, maka akan membuktikan bahwa  $\triangle AB'C'$ kongruen $\triangle A'B'C'$ sebab keduanya saling menutup rapat satu sama lain.
+		\item (sudut-sisi-sudut) Perhatikanlah sebuah sisi dan dua sudut yang berada pada sisi itu, yaitu $BC=B'C'$, $\angle ACB=\angle A'C'B'$ dan	$\angle ABC=\angle A'B'C'$. Jika $\triangle ABC$ dilipat pada sumbu $y$, maka $\angle CAB$ akan membuktikan bahwa  $\triangle AB'C'$ kongruen $\triangle A'B'C'$ sebab keduanya saling menutup rapat satu sama lain.
+		\item (sisi-sisi-sisi) Perhatikanlah ketiga sisi segitiga itu, yaitu $AB=A'B'$, $AC=A'C'$ dan	$BC=B'C'$. Jika $\triangle ABC$ dilipat pada sumbu $y$, maka $\angle CAB$ akan membuktikan bahwa  $\triangle ABC$ kongruen $\triangle A'B'C'$ sebab keduanya saling menutup rapat satu sama lain.
+	\end{enumerate}
+	
+	Jika pada dua segitiga berlaku seperti di atas, maka dua segitiga itu akan kongruen. Sekarang dari {Gambar \ref{kongruen1}}, coba cari bukti lain yang menyatakan kedua segitiga itu kongruen.
+
+  Dari uraian itu, dapat dikatakan dua buah segitiga kongruen jika mempunyai:
+		\begin{enumerate}
+			\item Dua sisi dan sudut yang diapitnya sama (sisi-sudut-sisi).
+			\item Sebuah sisi dan dua sudut yang berada pada sisi itu sama (sudut-sisi-sudut).
+			\item Yang paling pasti jika ketiga sisi yang bersesuaian sama besar (sisi-sisi-sisi).
+		\end{enumerate}
+	\begin{soal}Jika diketahui bahwa $ABCD$ merupakan jajargenjang dengan titik potong diagonal adalah titik $P$. Buktikan bahwa $\triangle ADP$ kongruen $\triangle BCP$ dan $\triangle ABP$ kongruen $\triangle CDP$.
+	\end{soal}
+	%kecil
+	\contohS{Perhatikan bahwa $\angle APD=\angle CPB$, $AP=PC$ dan $DP=PB$ sehingga $\triangle ADP\cong\triangle CPB$. Analog untuk membuktikan $\triangle ABP\cong\triangle CDP$.
+		\begin{center}
+			\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1cm,y=1cm,scale=0.8]
+				\draw [shift={(3.5,2.5)}, ,color=gbA,fill=gbA,fill opacity=0.] (0,0) -- (-149.03624346792648:0.192786026316722) arc (-149.03624346792648:-45:0.192786026316722) -- cycle;
+				\draw [shift={(3.5,2.5)}, ,color=gbA,fill=gbA,fill opacity=0.] (0,0) -- (-45:0.2409825328959025) arc (-45:30.96375653207353:0.2409825328959025) -- cycle;
+				\draw [shift={(3.5,2.5)}, ,color=gbA,fill=gbA,fill opacity=0.] (0,0) -- (30.96375653207352:0.192786026316722) arc (30.96375653207352:135:0.192786026316722) -- cycle;
+				\draw [shift={(3.5,2.5)}, ,color=gbA,fill=gbA,fill opacity=0.] (0,0) -- (135:0.2409825328959025) arc (135:210.96375653207352:0.2409825328959025) -- cycle;
+				\draw [ ] (1,1)-- (5,1);
+				\draw [ ] (5,1)-- (6,4);
+				\draw [ ] (6,4)-- (2,4);
+				\draw [ ] (2,4)-- (1,1);
+				\draw [ ] (2,4)-- (3.5,2.5);
+				\draw [ ] (2.7738560536421497,3.3079361302737857) -- (2.6920638697262103,3.226143946357854);
+				\draw [ ] (2.8079361302737893,3.2738560536421466) -- (2.7261439463578503,3.1920638697262147);
+				\draw [ ] (3.5,2.5)-- (5,1);
+				\draw [ ] (4.27385605364215,1.8079361302737855) -- (4.192063869726211,1.7261439463578536);
+				\draw [ ] (4.30793613027379,1.7738560536421464) -- (4.22614394635785,1.6920638697262143);
+				\draw [ ] (3.5,2.5)-- (6,4);
+				\draw [ ] (4.720243722326291,3.299593796122844) -- (4.779756277673709,3.2004062038771566);
+				\draw [ ] (3.5,2.5)-- (1,1);
+				\draw [ ] (2.279756277673709,1.7004062038771564) -- (2.2202437223262907,1.7995937961228434);
+				\draw [shift={(3.5,2.5)}, ,color=gbA] (-149.03624346792648:0.192786026316722) arc (-149.03624346792648:-45:0.192786026316722);
+				\draw [shift={(3.5,2.5)}, ,color=gbA] (-149.03624346792648:0.13013056776378734) arc (-149.03624346792648:-45:0.13013056776378734);
+				\draw [shift={(3.5,2.5)}, ,color=gbA] (30.96375653207352:0.192786026316722) arc (30.96375653207352:135:0.192786026316722);
+				\draw [shift={(3.5,2.5)}, ,color=gbA] (30.96375653207352:0.13013056776378734) arc (30.96375653207352:135:0.13013056776378734);
+				\draw [fill=grafit] (1,1) circle (1.5pt);
+				\draw[color=grafit] (1.,1.3) node {$A$};
+				\draw [fill=grafit] (5,1) circle (1.5pt);
+				\draw[color=grafit] (5.18,1.3) node {$B$};
+				\draw [fill=grafit] (6,4) circle (1.5pt);
+				\draw[color=grafit] (6.0873918190482,4.3) node {$C$};
+				\draw [fill=grafit] (2,4) circle (1.5pt);
+				\draw[color=grafit] (2.087081772976219,4.3) node {$D$};
+				\draw [fill=grafit] (3.5,2.5) circle (1.5pt);
+				\draw[color=grafit] (3.590812778246651,2.85) node {$P$};
+			\end{tikzpicture}
+	\end{center}\qed\qedhere}
+	\begin{soal}
+		Diberikan suatu segiempat konveks $ABCD$, yaitu segiempat yang besar sudut dalamnya masing-masing kurang dari $180^\circ$. Diagonalnya berpotongan di titik $P$. Titik $P$ adalah titik tengah dari diagonal $AC$ dan $BD$. Buktikan bahwa $ABCD$ jajargenjang.
+	\end{soal}
+	%kecil
+	\contohS{Dari contoh soal sebelumnya, diperoleh fakta bahwa $\triangle ADP\cong \triangle PBC$ sehingga $\angle ADP=\angle ACB$ dan $\angle DAP=\angle PCB$. Analog, diperoleh $\angle PAB=\angle PCD$ dan $\angle PBA=\angle PDC$. Akibatnya adalah $\angle DAB=\angle BCD$ dan $\angle ABC=\angle CDA$. Maka terbukti bahwa $ABCD$ adalah jajargenjang karena memenuhi kriteria memiliki dua pasang sudut yang berhadap sama besar. \qed\qedhere}
+	\begin{soal}
+		Pada segitiga sama kaki $ABC$ dengan $BA$ dan $BC$ memiliki panjang yang sama. Kemudian titik $M$ dan $N$ adalah titik pada $AC$ (titik $M$ diapit titik $A$ dan $N$ serta titik $N$ diapit titik $M$ dan $C$) sehingga $MA$ sama panjang dengan $MB$ dan $NB$ sama panjang dengan $NC$. Tunjukkan bahwa $\triangle AMB$ dan $\triangle CNB$ kongruen.
+	\end{soal}
+	%kecil
+	\contohS{Misalkan saja $\angle BAC=\angle BCA=x$. Kemudian perhatikan bahwa $\angle BMH=\angle BHM$ karena $\triangle BMH$ segitiga sama kaki, sehingga dapat dimisalkan $\angle AMB=\angle CHB=y$. Darisini diperoleh $\angle ABM=\angle HBC=180^\circ-c-y$, karena $BM=BH$ akibatnya $\triangle AMB\cong\triangle CNB$. \qed\qedhere}
+	\begin{soal}
+		$ABCD$ adalah jajargenjang kemudian pada segmen $BC$ dibuat persegi $BCEF$ ke arah luar. Tunjukkan bahwa $\triangle ABF$ dan $\triangle DCE$ saling kongruen.
+	\end{soal}
+	%kecil
+	\contohS{Tanpa mengurangi keumuman, misalkan $\angle ABC\ge\angle BCD$ sehingga $\angle ABC\ge90^\circ$ dan $\angle DCE\le90^\circ$. Kemudian misalkan $\angle ABC=a$ dan $\angle BCD=180^\circ-a$. Maka diperoleh $\angle ABF=360^\circ-(90^\circ+a)=270^\circ-a$ dan $\angle DCE=90^\circ+180^\circ-a=270^\circ-a$. Jadi, karena $\angle ABF-\angle DCE$, $AB=CD$ dan $BF=CE$ diperoleh $\triangle ABF\cong\triangle DCE$. \qed\qedhere}
+	\begin{soal}
+		$ABCD$ adalah sebuah persegi. Bila titik $C'$ adalah sebuah titik di segmen $BA$ dan $B'$ sebuah titik di segmen $AD$ sehingga $BB'$ dan $CC'$ berpotongan tegak lurus di titik $O$. Buktikan bahwa $\triangle AB'B$ dan $\triangle BC'C$ kongruen.
+	\end{soal}
+	%kecil
+	\contohS{Misalkan $\angle ABB'=a$ maka $\angle OC'B=\angle CC'B=180^\circ-(90^\circ+a)=90^\circ-a$ (karena $\triangle OC'B$ segitiga siku-siku). Kemudian bisa diperoleh $\angle AB'B=180^\circ-(90^\circ+a)=90^\circ-a$ dan $\angle CC'B=180^\circ-((90^\circ-a)+90^\circ)=a$. Maka karena $\angle ABB'=\angle C'CB$, $\angle AB'B=\angle CC'B$, dan $AB=BC$, dapat diperoleh bahwa $\triangle AB'B\cong\triangle BC'C$. \qed\qedhere
+    }
+    
+	
+
+\section{Latihan Soal}
+\begin{latihan}
+
+
+
+
+
+\item[1] Diketahui $\triangle DEF$ dan $\triangle PQR$ sebangun, panjang $DE=9\ \text{cm}$, $EF=12\ \text{cm}$, $DF=6\ \text{cm}$, $PQ=15\ \text{cm}$, $PR=10\ \text{cm}$, dan $QR=20\ \text{cm}$. Perbandingan sisi-sisi pada kedua segitiga itu adalah \dots
+		\petunjuk{Pasangkan sisi terpendek dengan sisi terpendek, dan seterusnya.}
+		\sol{Pada kesebangunan $\triangle DEF\sim\triangle PQR$, sisi-sisi yang bersesuaian adalah $DE$ dengan $PQ$, $EF$ dengan $QR$, dan $DF$ dengan $PR$. Rasionya $\frac{PQ}{DE}=\frac{15}9=\frac53$ dan $\frac{PR}{DF}=\frac{10}6=\frac53$, jadi semua sisi $\triangle PQR$ adalah $\frac53$ kali sisi yang bersesuaian pada $\triangle DEF$. Perbandingannya $5:3$.}
+    \kunci{$5:3$}
+\item[1] Diberikan trapesium $ABCD$ di mana panjang sisi $AB=800$ dan $CD=540$. Kemudian pada sisi $AD$ dan $BC$ secara berurutan terdapat titik $E$ dan $F$ sehingga $EF$ sejajar dengan sisi alas dan sisi atas trapesium itu. Jika $DE:DA=2:5$, panjang dari $EF$ adalah \dots
+		\petunjuk{Gunakan teorema trapesium: $EF=\frac{DE\cdot AB+EA\cdot DC}{DA}$.}
+		\sol{Karena $DE:DA=2:5$, titik $E$ membagi $DA$ dengan $DE:EA=2:3$. Ruas $EF$ sejajar kedua alas, sehingga panjangnya berubah secara linear dari $CD=540$ (di $D$) ke $AB=800$ (di $A$). Menurut Teorema \ref{trapeziumsebangun},
+    \[EF=\frac{DE\cdot AB+EA\cdot DC}{DE+EA}=\frac{2\cdot800+3\cdot540}{5}=\frac{3220}5=644.\]
+    Jadi, panjang $EF$ adalah $644$.}
+    \kunci{$644$}
+\item[1] Pada $\triangle ABC,$ titik $E$ berada di segmen ${AB}$ dengan $AE=1$ dan $EB=2.$ Titik $D$ berada di segmen ${AC}$ sehingga segmen ${DE} \parallel {BC}$ dan titik $F$ berada di segmen ${BC}$ sehingga ${EF} \parallel {AC}.$ Berapa rasio dari luas $CDEF$ ke luas $\triangle ABC?$
+		\petunjuk{$\triangle ADE\sim\triangle ABC$ dengan rasio $1:3$, dan $\triangle EBF\sim\triangle ABC$ dengan rasio $2:3$.}
+		\sol{Karena $DE\parallel BC$, $\triangle ADE\sim\triangle ACB$ dengan rasio $\frac{AE}{AB}=\frac13$, sehingga $[ADE]=\frac19[ABC]$. Karena $EF\parallel AC$, $\triangle BEF\sim\triangle BAC$ dengan rasio $\frac{BE}{BA}=\frac23$, sehingga $[BEF]=\frac49[ABC]$. Segiempat $CDEF$ adalah sisa segitiga setelah kedua segitiga itu dibuang, jadi
+    \[[CDEF]=\left(1-\frac19-\frac49\right)[ABC]=\frac49[ABC].\]
+    Jadi, rasionya $\frac49$.}
+    \kunci{$\frac49$}
+\item[1] \textbf{(AMC 12 2000)} Dari sisi miring segitiga siku-siku dipilih 1 titik, kemudian dari titik itu ditarik 2 garis sejajar. Satu garis sejajar dengan alas segitiga, dan satunya lagi sejajar dengan dengan tinggi segitiga sehingga segitiga terbagi menjadi persegi, dan dua segitiga siku-siku yang lebih kecil. Luas salah satu dari dua segitiga siku-siku kecil adalah $m$ kali luas persegi. Perbandingan luas segitiga siku-siku kecil lainnya dengan luas persegi (dalam $m$) adalah \dots
+		\petunjuk{Misalkan sisi persegi $x$. Kedua segitiga kecil sebangun, dan hasil kali kedua kaki 'luarnya' sama dengan $x^2$.}
+		\sol{Misalkan saja panjang sisi persegi adalah $x$.
+			\begin{center}
+				\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm]
+					\draw (1.,1.)-- (3.,1.);
+					\draw (1.,1.)-- (3.,1.);
+					\draw (1.,1.)-- (3.,1.);
+					\draw (3.,1.)-- (3.,3.);
+					\draw (3.,3.)-- (1.,3.);
+					\draw (1.,3.)-- (1.,1.);
+					\draw (7.,1.)-- (1.,4.);
+					\draw (7.,1.)-- (3.,1.);
+					\draw (1.,4.)-- (1.,3.);
+					\draw[color=grafit] (0.75,2) node {$x$};
+					\draw[color=grafit] (2,2.75) node {$x$};
+					\draw[color=grafit] (5,0.7) node {$2mx$};
+					\draw [fill=grafit] (1.,1.) circle (1.5pt);
+					\draw[color=grafit] (1.14,1.23) node {$C$};
+					\draw [fill=grafit] (3.,1.) circle (1.5pt);
+					\draw[color=grafit] (3.14,1.23) node {$F$};
+					\draw [fill=grafit] (3.,3.) circle (1.5pt);
+					\draw[color=grafit] (3.14,3.23) node {$D$};
+					\draw [fill=grafit] (1.,3.) circle (1.5pt);
+					\draw[color=grafit] (1.14,3.23) node {$E$};
+					\draw [fill=grafit] (7.,1.) circle (1.5pt);
+					\draw[color=grafit] (7.14,1.23) node {$B$};
+					\draw [fill=grafit] (1.,4.) circle (1.5pt);
+					\draw[color=grafit] (1.14,4.23) node {$A$};
+				\end{tikzpicture}
+				
+				%\captionof{figure}{}
+			\end{center}
+			Maka karena $\triangle BFD\sim\triangle BCA$ yang artinya,
+			\[\begin{array}{lll}\arraycolsep=1.4pt\def\arraystretch{2}
+				\dfrac{BF}{BC}=\dfrac{DF}{AC}&\Longleftrightarrow& \dfrac{2mx}{2mx+x}=\dfrac{x}{x+AE}\\
+				&\Longleftrightarrow&AE=\dfrac{(2mx+x)x}{2mx}-x=\dfrac{x}{2m}.
+			\end{array}\]
+			Maka luas segitiga siku-siku lainnya adalah $\dfrac{x\cdot\frac{x}{2m}}{2}=\dfrac{x^2}{4m}$. Jadi, perbandingan luasnya dengan persegi adalah $\dfrac{\frac{x^2}{4m}}{x^2}=\dfrac{1}{4m}$.
+		}
+    \kunci{$\frac{1}{4m}$}
+\item[1] \textbf{(KMNR SMP 2019)} Diberikan persegi $ABCD$ dengan panjang sisi 6. Titik $E$ terletak pada $CD$ sehingga panjang $CE = 2$. Titik $F$ adalah perpotongan garis $BD$ dan garis $AE$. Jarak titik $F$ dengan garis $BC$ adalah \dots
+		\petunjuk{Karena $DE\parallel AB$, $\triangle FDE\sim\triangle FBA$ dengan rasio $4:6$.}
+    \kunci{$\frac{18}{5}$}
+    \sol{Karena $DE\parallel AB$, $\triangle FDE\sim\triangle FBA$ dengan rasio $DE:BA=4:6$. Jadi, $DF:FB=2:3$, yaitu $DF=\frac25DB$. Jarak suatu titik pada $DB$ ke garis $AD$ berubah secara linear dari $0$ (di $D$) ke $6$ (di $B$), sehingga jarak $F$ ke $AD$ adalah $\frac25\cdot6=\frac{12}5$. Karena $AD$ dan $BC$ sejajar dan berjarak $6$, jarak $F$ ke $BC$ adalah $6-\frac{12}5=\frac{18}5$.}
+\item[1] \textbf{(OSK 2018)} Misalkan $ABCD$ adalah trapesium siku-siku dengan $AB$ sejajar $DC$ dan $AB$ tegak lurus $AD$. Misalkan juga $P$ adalah titik potong diagonal $AC$ dan $BD$. Jika perbandingan luas segitiga $APD$ dan luas trapesium $ABCD$ adalah $\dfrac{4}{25}$, maka nilai $\dfrac{AB}{CD}$ adalah . . .
+		\petunjuk{$\triangle APB\sim\triangle CPD$ dengan rasio $k=\frac{AB}{CD}$.}
+\petunjuk{Jika $[CPD]=1$, maka $[APD]=[BPC]=k$ dan $[APB]=k^2$.}
+    \kunci{$4$ atau $\frac14$}
+    \sol{Misalkan $k=\frac{AB}{CD}$. Karena $\triangle APB\sim\triangle CPD$ dengan rasio $k$, jika $[CPD]=1$ maka $[APB]=k^2$ dan $[APD]=[BPC]=k$, sehingga $[ABCD]=(k+1)^2$. Dari $\frac{k}{(k+1)^2}=\frac4{25}$ diperoleh $4k^2-17k+4=0$, yaitu $k=4$ atau $k=\frac14$. Jadi, $\frac{AB}{CD}=4$ (jika $AB$ alas yang lebih panjang) atau $\frac14$.}
+\item[1] \textbf{(AMC 10B 2016)} Persegi panjang $ABCD$ memiliki $AB=5$ dan $BC=4$. Titik $E$ terletak di segmen ${AB}$ sehingga $EB=1$, titik $G$ terletak di segmen ${BC}$ sehingga $CG=1$, dan titik $F$ terletak di segmen ${CD}$ sehingga $DF=2$. Segmen ${AG}$ dan ${AC}$ berpotongan dengan ${EF}$ masing-masing di titik $Q$ dan $P$. Tentukan $\dfrac{PQ}{EF}$.
+		\petunjuk{Perpanjang $AG$ hingga memotong garis $CD$ di $H$.}
+\petunjuk{$\triangle AEQ\sim\triangle HFQ$ dan $\triangle AEP\sim\triangle CFP$.}
+		\sol{Perhatikan gambar di bawah ini.
+			\begin{center}
+				\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm,scale=0.75]
+					\draw [] (1.,5.)-- (6.,5.);
+					\draw [] (6.,5.)-- (6.,1.);
+					\draw [] (6.,1.)-- (1.,1.);
+					\draw [] (1.,1.)-- (1.,5.);
+					\draw [] (1.,5.)-- (6.,2.);
+					\draw [] (6.,1.)-- (1.,5.);
+					\draw [] (3.,1.)-- (5.,5.);
+					\draw [] (6.,2.)-- (7.666666666666668,1.);
+					\draw [] (7.666666666666668,1.)-- (6.,1.);
+					\draw [fill=grafit] (1.,5.) circle (2.pt);
+					\draw[color=grafit] (1.1309363943430624,5.358983425213348) node {$A$};
+					\draw [fill=grafit] (6.,5.) circle (2.pt);
+					\draw[color=grafit] (6.136204222244149,5.358983425213348) node {$B$};
+					\draw [fill=grafit] (6.,1.) circle (2.pt);
+					\draw[color=grafit] (6.136204222244149,1.3433503009276864) node {$C$};
+					\draw [fill=grafit] (1.,1.) circle (2.pt);
+					\draw[color=grafit] (1.1309363943430624,1.3433503009276864) node {$D$};
+					\draw [fill=grafit] (5.,5.) circle (2pt);
+					\draw[color=grafit] (5.127538082020736,5.358983425213348) node {$E$};
+					\draw [fill=grafit] (3.,1.) circle (2.pt);
+					\draw[color=grafit] (3.1292372381818994,1.3433503009276864) node {$F$};
+					\draw [fill=grafit] (6.,2.) circle (2.pt);
+					\draw[color=grafit] (6.136204222244149,2.3520164411510995) node {$G$};
+					\draw [fill=grafit] (4.076923076923077,3.1538461538461537) circle (2.0pt);
+					\draw[color=grafit] (4.214029124837268,3.474871201022446) node {$Q$};
+					\draw [fill=grafit] (3.857142857142857,2.7142857142857144) circle (2.0pt);
+					\draw[color=grafit] (3.9856518855414005,2.4) node {$P$};
+					\draw [fill=grafit] (7.666666666666668,1.) circle (2.0pt);
+					\draw[color=grafit] (7.791939207139185,1.3052874277117086) node {$H$};
+				\end{tikzpicture}
+			\end{center}
+			Perpanjang $AG$ dan $CD$ hingga berpotongan di titik $H$. Misalkan panjang ${HC}$ adalah $x$ diperoleh,
+			\[\triangle{HCG}\sim\triangle{HDA}\implies \dfrac{{HC}}{{CG}}=\dfrac{{HD}}{{AD}}\implies \dfrac{x}{1}=\dfrac{x+5}{4}\implies x=\dfrac{5}{3}.\]
+			Selanjutnya perhatikan bahwa $\triangle{AEQ}\sim\triangle{HFQ}$ dan $\triangle{AEP}\sim\triangle{CFP}$. Maka,
+			\[\dfrac{AE}{HF}=\dfrac{EQ}{QF}\implies \dfrac{AE}{HF} = \dfrac{4}{3+\frac{5}{3}} = \dfrac{12}{14}=\dfrac{6}{7}\implies \dfrac{EQ}{EF}=\dfrac{6}{13}\]
+			dan
+			\[\dfrac{AE}{CF}=\dfrac{EP}{FP} \implies \dfrac{4}{3}=\dfrac{EP}{FP}\implies \dfrac{FP}{EF} = \dfrac{3}{7}.\]
+			Jadi,
+			\[\dfrac{PQ}{EF} = 1-\left(\dfrac{6}{13}+\dfrac{3}{7}\right) = 1-\left(\dfrac{81}{91}\right) = \dfrac{10}{91}.\]}
+    \kunci{$\frac{10}{91}$}
+\item[1] \textbf{(KTOM Oktober 2020)} Pada segitiga sama sisi $ABC$, titik $D$ dan $E$ terletak pada ruas $AB$ dan $AC$ sehingga $DE\parallel BC$. Diketahui $AB-AD=10$ dan selisih luas segitiga $ABC$ dan segitiga $ADE$ adalah $150$. Tentukan nilai $\left(\frac{AB+AD}{AB-AD}\right)^2$.
+    \petunjuk{Segitiga $ADE$ juga sama sisi. Tulis selisih luasnya sebagai $\frac{\sqrt3}4(AB^2-AD^2)$ lalu faktorkan.}
+    \sol{Karena $DE\parallel BC$, segitiga $ADE$ sebangun dengan $ABC$, jadi $ADE$ juga sama sisi dengan sisi $AD$. Selisih luasnya adalah
+    \[\frac{\sqrt3}{4}\left(AB^2-AD^2\right)=\frac{\sqrt3}{4}(AB+AD)(AB-AD)=150.\]
+    Dengan $AB-AD=10$ diperoleh $AB+AD=\frac{600}{10\sqrt3}=20\sqrt3$. Jadi,
+    \[\left(\frac{AB+AD}{AB-AD}\right)^2=\left(\frac{20\sqrt3}{10}\right)^2=12.\]}
+    \kunci{$12$.}
+\item[1] \textbf{(OSK 2024)} Diagonal-diagonal segi empat $ABCD$ berpotongan di $E$, dan luas segitiga $AED$ sama dengan luas segitiga $BEC$. Jika $AB=50$, $AE=45$, dan $AC=108$, tentukan $CD$.
+    \petunjuk{Tambahkan $[ABE]$ pada kedua luas yang sama. Apa artinya $[ABD]=[ABC]$?}
+    \sol{Tambahkan $[ABE]$ pada kedua ruas $[AED]=[BEC]$: diperoleh $[ABD]=[ABC]$. Kedua segitiga ini mempunyai alas $AB$ yang sama, jadi tinggi dari $D$ dan dari $C$ ke garis $AB$ sama, dan $D$, $C$ berada pada sisi yang sama dari $AB$. Akibatnya $CD\parallel AB$.
+
+    Karena $AB\parallel CD$, segitiga $EAB$ dan $ECD$ sebangun (sudut bertolak belakang di $E$ dan sudut dalam berseberangan). Dengan $CE=AC-AE=63$,
+    \[\frac{CD}{AB}=\frac{CE}{AE}=\frac{63}{45}=\frac75,\]
+    sehingga $CD=\frac75\cdot50=70$.}
+    \kunci{$70$.}
+\item[1] \textbf{(OSK 2023)} Trapesium $ABCD$ mempunyai $AB\parallel CD$, $AB=13$, $CD=18$, dan $\angle ADC$, $\angle BCD$ keduanya lancip. Titik $P$ dan $Q$ pada sisi $CD$ memenuhi $AD=AP$ dan $BC=BQ$, dengan urutan $D,P,Q,C$. Tentukan $PQ$.
+    \petunjuk{Kaki garis tinggi dari $A$ adalah titik tengah $DP$, dan kaki garis tinggi dari $B$ adalah titik tengah $QC$.}
+    \sol{Misalkan $H$ dan $K$ kaki garis tinggi dari $A$ dan $B$ ke $CD$. Karena kedua sudut alas lancip, $H$ dan $K$ terletak pada sisi $CD$, dan $HK=AB=13$. Tulis $DH=u$ dan $KC=v$, sehingga $u+13+v=18$, yaitu $u+v=5$. Segitiga $ADP$ sama kaki dengan $AD=AP$, jadi garis tingginya $AH$ juga garis berat, dan $DP=2u$. Dengan cara yang sama, $QC=2v$. Jadi,
+    \[PQ=CD-DP-QC=18-2(u+v)=8.\]}
+    \kunci{$8$.}
+\item[1] \textbf{(NIMO 2017)} Trapesium sama kaki $ABCD$ dengan $AB\parallel CD$ dan $AD=BC$ mempunyai titik potong diagonal $P$. Jika luas $\triangle ABP$ adalah $50$ dan luas $\triangle CDP$ adalah $72$, tentukan luas trapesium $ABCD$.
+    \petunjuk{Tunjukkan $[ADP]=[BCP]$ dan $[ADP]\cdot[BCP]=[ABP]\cdot[CDP]$.}
+    \sol{Segitiga $ABD$ dan $ABC$ mempunyai alas $AB$ dan tinggi yang sama, jadi luasnya sama. Kurangkan $[ABP]$ dari keduanya: $[ADP]=[BCP]$. Selain itu, $\frac{[ADP]}{[ABP]}=\frac{DP}{PB}=\frac{[CDP]}{[CBP]}$, karena pasangan segitiga itu mempunyai tinggi yang sama dari $A$ dan dari $C$. Maka $[ADP]\cdot[BCP]=[ABP]\cdot[CDP]=3600$, sehingga $[ADP]=[BCP]=60$. Luas trapesium adalah $50+72+60+60=242$.}
+    \kunci{$242$}
+\item[1] \textbf{(NIMO 2016)} Pada segiempat $ABCD$, $AB\parallel CD$ dan $BC\perp AB$. Garis $AC$ dan $BD$ berpotongan di $E$. Jika $AB=20$, $BC=2016$, dan $CD=16$, tentukan luas $\triangle BCE$.
+    \petunjuk{$\triangle ABE\sim\triangle CDE$, jadi $AE:EC=20:16$.}
+    \sol{Karena $AB\parallel CD$, $\triangle ABE\sim\triangle CDE$ dengan perbandingan $AB:CD=5:4$, sehingga $CE:CA=4:9$. Segitiga $BCE$ dan $BCA$ mempunyai tinggi yang sama dari $B$ ke garis $AC$, jadi
+    \[[BCE]=\frac49[ABC]=\frac49\cdot\frac12\cdot20\cdot2016=8960.\]}
+    \kunci{$8960$}
+\item[1] \textbf{(Olimpiade.org)} Segitiga sama kaki $ABC$ dengan $AB=AC$ mempunyai keliling $32$ cm. Jika panjang garis tinggi dari $A$ adalah $8$ cm, tentukan panjang $AC$.
+    \petunjuk{Garis tinggi dari $A$ membagi $BC$ menjadi dua bagian sama panjang.}
+    \sol{Jawabannya $AC=10$ cm.
+
+    Misalkan $AC=x$ dan $BC=2y$. Kelilingnya $2x+2y=32$, jadi $x+y=16$. Garis tinggi dari $A$ jatuh di titik tengah $BC$, jadi $x^2=y^2+64$, atau $(x-y)(x+y)=64$. Maka $x-y=4$, dan bersama $x+y=16$ diperoleh $x=10$.}
+    \kunci{$10$ cm}
+\item[1] \textbf{(Olimpiade.org)} Kawat sepanjang $45$ cm dipotong menjadi dua bagian, lalu masing-masing bagian dibentuk menjadi segitiga sama sisi. Jumlah luas lingkaran luar kedua segitiga adalah $39\pi$ cm$^2$. Tentukan panjang sisi masing-masing segitiga.
+    \petunjuk{Jari-jari lingkaran luar segitiga sama sisi bersisi $s$ adalah $\frac s{\sqrt3}$.}
+    \sol{Panjang sisinya $6$ cm dan $9$ cm.
+
+    Misalkan panjang sisinya $s$ dan $t$. Maka $3s+3t=45$, jadi $s+t=15$. Jari-jari lingkaran luar segitiga sama sisi bersisi $s$ adalah $\frac s{\sqrt3}$, jadi $\frac{\pi s^2}3+\frac{\pi t^2}3=39\pi$ dan $s^2+t^2=117$. Maka $2st=225-117=108$, $st=54$, dan $s,t$ akar dari $u^2-15u+54=0$, yaitu $6$ dan $9$.}
+    \kunci{$6$ cm dan $9$ cm}
+\item[1u] \textbf{(Olimpiade.org)} Sebuah segitiga siku-siku mempunyai panjang kaki $a$ dan $b$ serta sisi miring $c$. Jika $d$ panjang diameter lingkaran dalamnya, buktikan bahwa $d=a+b-c$.
+    \petunjuk{Dari titik sudut siku-siku, panjang kedua garis singgung ke lingkaran dalam sama dengan jari-jarinya.}
+    \sol{Misalkan jari-jari lingkaran dalam $r$, dan panjang garis singgung dari kedua titik sudut lancip $x$ dan $y$. Kedua titik singgung pada kaki dan titik sudut siku-siku bersama pusat lingkaran membentuk persegi bersisi $r$, jadi garis singgung dari titik sudut siku-siku panjangnya $r$. Maka $a=r+x$, $b=r+y$, dan $c=x+y$, sehingga $a+b-c=2r=d$. \qed}
+\item[1u] \textbf{(Olimpiade.org)} Segitiga $ABC$ siku-siku di $C$. Sebuah garis memotong $AC$ di $P$ dan $BC$ di $Q$. Buktikan bahwa $AQ^2+BP^2=AB^2+PQ^2$.
+    \petunjuk{Gunakan Teorema Pythagoras pada empat segitiga siku-siku dengan titik sudut siku-siku $C$.}
+    \sol{Keempat segitiga $ACQ$, $BCP$, $ACB$, dan $PCQ$ siku-siku di $C$. Menurut Teorema Pythagoras,
+    \[AQ^2+BP^2=(AC^2+CQ^2)+(BC^2+CP^2)=(AC^2+BC^2)+(CP^2+CQ^2)=AB^2+PQ^2.\ \qed\]}
+\item[2] Diketahui $AB : BC : BF : CF : FE = 5 : 4 : 2 : 3 : 5$ dan luas $BCF$ adalah $12$. Tentukan luas $BDF$ : luas $FDE$ : luas $ABC$.	
+        \begin{center}
+            \begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm]
+\draw [ ] (-0.006425021433851152,0.0010976961917088246)-- (4.,0.);
+\draw [ ] (2.0479194920497155,5.348387472677956E-4) -- (1.9967706780647703,-0.060809555224114575);
+\draw [ ] (2.0479194920497155,5.348387472677956E-4) -- (1.9968043005013785,0.06190725141582377);
+\draw [ ] (4.,0.)-- (2.1030603971143815,2.5305269712101994);
+\draw [ ] (2.1030603971143815,2.5305269712101994)-- (-0.006425021433851152,0.0010976961917088246);
+\draw [ ] (1.236607451673407,1.4741301501064918)-- (4.,0.);
+\draw [ ] (2.8864668028688563,1.4809477507312665)-- (-0.006425021433851152,0.0010976961917088246);
+\draw [ ] (1.236607451673407,1.4741301501064918)-- (2.8864668028688563,1.4809477507312665);
+\draw [ ] (2.112668695414442,1.477750237890546) -- (2.0617906722371315,1.4161810686469074);
+\draw [ ] (2.112668695414442,1.477750237890546) -- (2.0612835823051316,1.5388968321908514);
+\draw [fill=grafit] (2.1030603971143815,2.5305269712101994) circle ( 1.5 pt);
+\draw[color=grafit] (2.1501659353932014,2.8) node {$A$};
+\draw [fill=grafit] (1.236607451673407,1.4741301501064918) circle ( 1.5 pt);
+\draw[color=grafit] (1.2843306560468288,1.78) node {$B$};
+\draw [fill=grafit] (2.8864668028688563,1.4809477507312665) circle ( 1.5 pt);
+\draw[color=grafit] (2.9341900072422784,1.78) node {$C$};
+\draw [fill=grafit] (-0.006425021433851152,0.0010976961917088246) circle ( 1.5 pt);
+\draw[color=grafit] (0.043527342337854553,0.2555) node {$D$};
+\draw [fill=grafit] (4.,0.) circle ( 1.5 pt);
+\draw[color=grafit] (4.045458909080536,0.2555) node {$E$};
+\draw [fill=grafit] (2.0377230939292734,1.046775475980864) circle (1.5pt);
+\draw[color=grafit] (2.08880752977023,1.273) node {$F$};
+\end{tikzpicture}
+        \end{center}
+		\petunjuk{Luas segitiga yang tingginya sama sebanding dengan panjang alasnya.}
+    \kunci{$30:75:28$}
+    \sol{Pada gambar, $BC\parallel DE$, sehingga $\triangle FBC\sim\triangle FED$ dengan rasio $BF:FE=2:5$; maka $FD=\frac52CF$. Segitiga $BDF$ dan $BCF$ setinggi dari $B$, jadi $[BDF]=\frac52\cdot12=30$. Juga $[FDE]=\left(\frac52\right)^2\cdot12=75$ dan $[CEF]=[BDF]=30$. Trapesium $BCED$ berluas $12+30+75+30=147$. Karena $\triangle ABC\sim\triangle ADE$ dengan rasio $BC:DE=2:5$, $[BCED]=\left(\frac{25}{4}-1\right)[ABC]$, sehingga $[ABC]=147\cdot\frac{4}{21}=28$. Jadi, perbandingannya $30:75:28$.}
+\item[2] \textbf{(AMC 10A 2018)} Semua segitiga pada gambar di bawah sebangun dengan segitiga sama kaki $ABC$, di mana $AB=AC$. Setiap $7$ segitiga terkecil memiliki luas $2$ dan $\triangle ABC$ memiliki luas $80$. Tentukan luas dari trapesium $DBCE$.
+		\begin{center}
+			\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm,scale=0.1]
+				\draw(0,0)--(60,0)--(50,10)--(30,30)--(10,10)--(0,0); 
+				\draw(10,10)--(50,10); 
+				\draw (-4.05,-5.05) node[anchor=south west] {$B$};
+				\draw (64.05,-5.05) node[anchor=south east] {$C$};
+				\draw (49.4,9.) node[anchor=south west] {$E$};
+				\draw (5.916,9) node[anchor=south west] {$D$};
+				\draw (29,29.55) node[anchor=south west] {$A$};
+				\draw(10,10)--(15,15)--(20,10)--(25,15)--(30,10)--(35,15)--(40,10)--(45,15)--(50,10);
+				\draw(15,15)--(45,15);
+				\draw[fill=grafit] (0,0) circle (15pt);
+				\draw[fill=grafit] (60,0) circle (15pt);
+				\draw[fill=grafit] (50,10) circle (15pt);
+				\draw[fill=grafit] (10,10) circle (15pt);
+				\draw[fill=grafit] (30,30) circle (15pt);
+			\end{tikzpicture}
+		\end{center}
+		\petunjuk{Perbandingan luas segitiga sebangun sama dengan kuadrat perbandingan sisinya.}
+\petunjuk{Tentukan dahulu luas $\triangle ADE$.}
+		\sol{Misalkan luas segitiga $ADE$ adalah $x$. Kemudian karena semua segitiga saling sebangun, maka ke $7$ segitiga sama kaki kecil dan segitiga sama kaki $ADE$ memiliki perbandingan sisi $3:4$ (yang artinya perbandingan luasnya adalah $9:16$). Diperoleh,
+			\[x=2\cdot7+\dfrac{9}{16}x\Longleftrightarrow x=32.\]
+			Jadi, luas dari trapesium $DBCE=80-x=48$.
+		}
+    \kunci{$48$}
+\item[2] Titik $A, B, C, D, E,$ dan $F$ terletak pada suatu garis lurus dengan posisi berurutan, sehingga $AB=BC=CD=DE=EF=1$. Titik $G$ tidak sejajar $AF$. Titik $H$ terletak pada segmen $GD$ dan titik $J$ terletak pada segmen ${GF}$. Segmen garis ${HC}, {JE},$ dan ${AG}$ adalah sejajar. Tentukan $30\times \dfrac{HC}{JE}$.
+		\petunjuk{$\triangle HCD\sim\triangle GAD$ dan $\triangle JEF\sim\triangle GAF$.}
+		\sol{Perhatikan gambar di bawah ini.
+			\begin{center}
+				\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm]
+					\draw (-0.12613936872693962,4.623276900103435)-- (1.,1.);
+					\draw (1.,1.)-- (6.,1.);
+					\draw (6.,1.)-- (-0.12613936872693962,4.623276900103435);
+					\draw (-0.12613936872693962,4.623276900103435)-- (2.,1.);
+					\draw (-0.12613936872693962,4.623276900103435)-- (3.,1.);
+					\draw (-0.12613936872693962,4.623276900103435)-- (4.,1.);
+					\draw (-0.12613936872693962,4.623276900103435)-- (5.,1.);
+					\draw (2.6246202104243532,2.2077589667011446)-- (3.,1.);
+					\draw (4.774772126254612,1.7246553800206874)-- (5.,1.);
+					\draw [fill=grafit] (1.,1.) circle (1.5pt);
+					\draw[color=grafit] (1.1307472953547995,1.28) node {$A$};
+					\draw [fill=grafit] (2.,1.) circle (1.5pt);
+					\draw[color=grafit] (2.1288631756550043,1.28) node {$B$};
+					\draw [fill=grafit] (3.,1.) circle (1.5pt);
+					\draw[color=grafit] (3.126979055955209,1.28) node {$C$};
+					\draw [fill=grafit] (4.,1.) circle (1.5pt);
+					\draw[color=grafit] (4.1250949362554135,1.28) node {$D$};
+					\draw [fill=grafit] (5.,1.) circle (1.5pt);
+					\draw[color=grafit] (5.123210816555618,1.28) node {$E$};
+					\draw [fill=grafit] (6.,1.) circle (1.5pt);
+					\draw[color=grafit] (6.121326696855823,1.28) node {$F$};
+					\draw [fill=grafit] (-0.12613936872693962,4.623276900103435) circle (1.5pt);
+					\draw[color=grafit] (0.0032460231638276674,4.86) node {$G$};
+					\draw [fill=grafit] (2.6246202104243532,2.2077589667011446) circle (1.5pt);
+					\draw[color=grafit] (2.757306507695874,2.44) node {$H$};
+					\draw [fill=grafit] (4.774772126254612,1.7246553800206874) circle (1.5pt);
+					\draw[color=grafit] (4.901407287600017,1.96) node {$J$};
+				\end{tikzpicture}
+				%\captionof{figure}{}
+			\end{center}
+			Karena segmen ${AG}$ dan ${CH}$ sejajar, maka $\triangle GAD$ dan $\triangle HCD$ sebangun. Diperoleh $\dfrac{CH}{AG} = \dfrac{CD}{AD} = \dfrac{1}{3}$. Karena segmen ${AG}$ dan ${JE}$ sejajar, maka $\triangle GAF$ dan $\triangle JEF$ sebangun. Diperoleh $\dfrac{EJ}{AG} = \dfrac{EF}{AF} = \dfrac{1}{5}$. Maka $\dfrac{CH}{EJ} = \left(\dfrac{CH}{AG}\right)\div\left(\dfrac{EJ}{AG}\right) = \left(\dfrac{1}{3}\right)\div\left(\dfrac{1}{5}\right) = {\dfrac{5}{3}}$. Jadi, $30\times\dfrac{HC}{JE}=30\times\dfrac{5}{3}=50$.
+		}
+    \kunci{$50$}
+\item[2] Pada segitiga $ABC$ secara berurutan terdapat titik $D, E, F$ pada segmen $BC$, sehingga $BD = DE = EF = FC$. Terdapat pula titik $G$ dan $H$ yang terletak secara berurutan pada segmen $AC$, sehingga $AG = GH = HC$. Jika segmen $AD$ dan $AE$ memotong segmen $BG$ di titik $M$ dan $N$, sehingga luas segitiga $AMN$ adalah $7$. Tentukan luas segitiga $ABC$.
+		\petunjuk{Tentukan perbandingan $BM:MN:NG$ dengan kesebangunan (tarik garis sejajar) atau Menelaus.}
+\petunjuk{Lalu gunakan perbandingan luas segitiga yang tingginya sama.}
+    \kunci{$84$}
+    \sol{Perbandingan luas tidak berubah oleh transformasi afin, jadi ambil $B=(0,0)$, $C=(4,0)$, $A=(0,3)$. Maka $D=(1,0)$, $E=(2,0)$, $G=\left(\frac43,2\right)$, dan titik pada $BG$ berbentuk $t\left(\frac43,2\right)$. Garis $AD$ ($3x+y=3$) memberi $t=\frac12$, dan garis $AE$ ($3x+2y=6$) memberi $t=\frac34$. Jadi, $MN=\frac14BG$. Karena $[ABG]=\frac13[ABC]$ dan $\triangle AMN$, $\triangle ABG$ setinggi dari $A$, $[AMN]=\frac14\cdot\frac13[ABC]=\frac{1}{12}[ABC]$. Jadi, $[ABC]=84$.}
+\item[2] Luas jajargenjang $ABCD$ adalah 120. Titik $M$ adalah titik tengah $AB$ dan $N$ adalah titik tengah $BC$. Garis $DM$ dan $DN$ memotong diagonal $AC$ berturut-turut di titik $P$ dan $Q$. Tentukan luas $BQPM$.
+		\petunjuk{Tentukan letak $P$ dan $Q$ pada diagonal $AC$ dengan kesebangunan; keduanya membagi $AC$ menjadi tiga bagian sama.}
+\petunjuk{Hitung luas segitiga-segitiga yang menyusun $BQPM$.}
+    \kunci{$30$}
+    \sol{Karena $AM\parallel DC$ dan $AM=\frac12DC$, $\triangle APM\sim\triangle CPD$ dengan rasio $1:2$, sehingga $AP=\frac13AC$. Serupa, $CQ=\frac13AC$, jadi $AQ=\frac23AC$. Dengan $[ABC]=60$: $[ABQ]=\frac23\cdot60=40$ dan $[AMP]=\frac{AM}{AB}\cdot\frac{AP}{AC}\cdot[ABC]=\frac12\cdot\frac13\cdot60=10$. Segiempat $BQPM$ adalah $\triangle ABQ$ dikurangi $\triangle AMP$. Jadi, luasnya $40-10=30$.}
+\item[2] Setiap sisi persegi $ABCD$ memiliki panjang $1$ satuan. Titik $P$ dan $Q$ berada pada $AB$ dan $DA$ masing-masing. Tentukan $\angle PCQ$ jika keliling segitiga $APQ$ adalah $2$ satuan.
+    \begin{center}
+        \begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm, scale=1.5]
+\draw [ ] (1.,1.)-- (3.,1.);
+\draw [ ] (3.,1.)-- (3.,3.);
+\draw [ ] (3.,3.)-- (1.,3.);
+\draw [ ] (1.,3.)-- (1.,1.);
+\draw [ ] (2.392161211795993,1.)-- (3.,3.);
+\draw [ ] (3.,3.)-- (1.,2.);
+\draw [ ] (1.,2.)-- (2.392161211795993,1.);
+\draw [fill=grafit] (1.,1.) circle (1.pt);
+\draw[color=grafit] (1.0639666890063633,1.177356266534714) node {$A$};
+\draw [fill=grafit] (3.,1.) circle (1.pt);
+\draw[color=grafit] (3.06602460938779,1.177356266534714) node {$B$};
+\draw [fill=grafit] (3.,3.) circle (1.pt);
+\draw[color=grafit] (3.06602460938779,3.1794141869161443) node {$C$};
+\draw [fill=grafit] (1.,3.) circle (1.pt);
+\draw[color=grafit] (1.0639666890063633,3.1794141869161443) node {$D$};
+\draw [fill=grafit] (2.392161211795993,1.) circle (1.pt);
+\draw[color=grafit] (2.4,1.177356266534714) node {$P$};
+\draw [fill=grafit] (1.,2.) circle (1.pt);
+\draw[color=grafit] (1.0639666890063633,2.1832682948239204) node {$Q$};
+\end{tikzpicture}
+
+    \end{center}
+		\petunjuk{Putar $\triangle CDQ$ terhadap $C$ sejauh $90^\circ$ sehingga $CD$ berimpit dengan $CB$.}
+\petunjuk{Keliling $2$ berarti $PQ=BP+DQ$; tunjukkan ada dua segitiga yang kongruen.}
+    \kunci{$45^\circ$}
+    \sol{Dari $AP+AQ+PQ=2=AB+AD=AP+PB+AQ+QD$ diperoleh $PQ=PB+QD$. Putar $\triangle CDQ$ terhadap $C$ sejauh $90^\circ$ sehingga $D$ ke $B$ dan $Q$ ke $Q'$ pada perpanjangan $AB$; maka $BQ'=DQ$, $CQ'=CQ$, dan $\angle QCQ'=90^\circ$. Sekarang $PQ'=PB+BQ'=PB+DQ=PQ$, sehingga $\triangle CPQ\cong\triangle CPQ'$ (sisi-sisi-sisi). Maka $\angle PCQ=\angle PCQ'=\frac12\cdot90^\circ=45^\circ$.}
+\item[2] \textbf{(KTOM September 2020)} Diberikan persegi $KTOM$. Titik $I$ dan $J$ berturut-turut adalah titik tengah $TO$ dan $MO$. Garis $KJ$ memotong $MI$ di $N$, dan garis $KI$ memotong $TJ$ di $W$. Jika $\frac{[KNW]}{[KTOM]}=\frac pq$ dalam bentuk paling sederhana, tentukan $1000p+q$.
+    \petunjuk{Pasang koordinat $K=(0,0)$, $T=(1,0)$, $O=(1,1)$, $M=(0,1)$. Pada persegi, koordinat adalah pilihan yang wajar.}
+    \sol{Persegi memberi sistem koordinat yang alami, jadi kita hitung titik potongnya langsung. Ambil sisi persegi $1$, dengan $K=(0,0)$, $T=(1,0)$, $O=(1,1)$, dan $M=(0,1)$. Maka $I=\left(1,\tfrac12\right)$ dan $J=\left(\tfrac12,1\right)$.
+
+    Titik pada garis $KJ$ berbentuk $\left(\tfrac t2,t\right)$, dan titik pada garis $MI$ berbentuk $\left(s,1-\tfrac s2\right)$. Menyamakan keduanya memberi $s=\tfrac t2$ dan $t=1-\tfrac t4$, sehingga $t=\tfrac45$ dan $N=\left(\tfrac25,\tfrac45\right)$. Karena gambar simetris terhadap garis $KO$, titik $W$ adalah cermin $N$, yaitu $W=\left(\tfrac45,\tfrac25\right)$.
+
+    Dengan rumus luas segitiga yang salah satu titik sudutnya di titik asal,
+    \[[KNW]=\frac12\left|\frac25\cdot\frac25-\frac45\cdot\frac45\right|=\frac12\cdot\frac{12}{25}=\frac6{25}.\]
+    Karena $[KTOM]=1$, perbandingannya $\frac6{25}$. Jadi, $1000p+q=6025$.}
+    \kunci{$6025$.}
+\item[2] \textbf{(KTOM Juli 2021)} Diberikan persegi $ABCD$ dengan $AB=60$. Titik $E$, $F$, $G$, $H$ berturut-turut terletak pada ruas $AB$, $BC$, $CD$, $DA$ sehingga $AE=BE$, $BF=2CF$, $CG=3DG$, dan $DH=4AH$. Garis $BH$ dan $DE$ berpotongan di $I$, sedangkan $BG$ dan $DF$ berpotongan di $J$. Tentukan luas segiempat $BIDJ$.
+    \petunjuk{Pasang koordinat dengan $A$ di titik asal. Luas $BIDJ$ sama dengan $[BID]+[BJD]$.}
+    \sol{Kita pasang koordinat $A=(0,0)$, $B=(60,0)$, $C=(60,60)$, $D=(0,60)$. Dari syarat soal, $E=(30,0)$, $F=(60,40)$, $G=(15,60)$, dan $H=(0,12)$.
+
+    Garis $BH$ adalah $y=12-\frac x5$, dan garis $DE$ adalah $y=60-2x$. Keduanya berpotongan di $I=\left(\frac{80}3,\frac{20}3\right)$. Garis $BG$ adalah $y=80-\frac{4x}3$, dan garis $DF$ adalah $y=60-\frac x3$. Keduanya berpotongan di $J=\left(20,\frac{160}3\right)$.
+
+    Diagonal $BD$ membagi segiempat $BIDJ$ menjadi segitiga $BID$ dan $BJD$. Jarak titik $(x,y)$ ke garis $BD\colon x+y=60$ adalah $\frac{|x+y-60|}{\sqrt2}$, dan $BD=60\sqrt2$. Jadi,
+    \[[BID]=\frac12\cdot60\sqrt2\cdot\frac{60-\frac{100}3}{\sqrt2}=800,\qquad [BJD]=\frac12\cdot60\sqrt2\cdot\frac{20+\frac{160}3-60}{\sqrt2}=400.\]
+    Luas segiempat $BIDJ$ adalah $800+400=1200$.}
+    \kunci{$1200$.}
+\item[2] \textbf{(OSP 2022)} Trapesium $ABCD$ mempunyai $AB\parallel CD$, $AB=6$, $CD=7$, dan $AD+BC=10$. Titik $P$ pada $AD$ dan $Q$ pada $BC$ memenuhi $PQ\parallel AB$, dan keliling trapesium $ABQP$ sama dengan keliling trapesium $PQCD$. Tentukan $20\,PQ$.
+    \petunjuk{Garis sejajar membagi kedua kaki dengan perbandingan yang sama: $AP=x\,AD$ dan $BQ=x\,BC$. Panjang $PQ$ lalu $6+x(7-6)$.}
+    \sol{Misalkan $AD=a$ dan $BC=b$, dengan $a+b=10$. Karena $PQ\parallel AB\parallel CD$, garis $PQ$ membagi kedua kaki dengan perbandingan yang sama: $AP=xa$ dan $BQ=xb$ untuk suatu $0<x<1$. Panjang $PQ$ berubah secara linear dari $AB$ ke $CD$, jadi $PQ=6+x(7-6)=6+x$. (Ini dapat dilihat dengan menarik garis melalui $A$ yang sejajar $BC$ dan memakai kesebangunan.)
+
+    Keliling yang sama memberi
+    \[6+PQ+x(a+b)=7+PQ+(1-x)(a+b),\]
+    yaitu $6+10x=7+10-10x$, sehingga $x=\frac{11}{20}$. Jadi, $PQ=6+\frac{11}{20}$ dan $20\,PQ=131$.}
+    \kunci{$131$.}
+\item[2] \textbf{(Olimpiade.org)} Pada segitiga $ABC$, titik $A'$ adalah pencerminan $A$ terhadap $B$, titik $B'$ pencerminan $B$ terhadap $C$, dan $C'$ pencerminan $C$ terhadap $A$. Tentukan perbandingan luas segitiga $A'B'C'$ dan $ABC$.
+    \petunjuk{Segitiga $A'B'C'$ terbagi menjadi segitiga $ABC$ dan tiga segitiga $A'BB'$, $B'CC'$, $C'AA'$.}
+    \petunjuk{Pada segitiga $A'BB'$, $BA'=BA$, $BB'=2BC$, dan sudut di $B$ adalah pelurus $\angle ABC$.}
+    \sol{Perbandingannya $7:1$.
+
+    Titik $B$ terletak pada ruas $AA'$, $C$ pada $BB'$, dan $A$ pada $CC'$, sehingga segitiga $A'B'C'$ terbagi menjadi $ABC$ dan tiga segitiga $A'BB'$, $B'CC'$, $C'AA'$. Pada segitiga $A'BB'$, $BA'=AB$, $BB'=2BC$, dan $\sin\angle A'BB'=\sin(180^\circ-\angle B)=\sin B$. Jadi
+    \[[A'BB']=\tfrac12\cdot AB\cdot2BC\cdot\sin B=2[ABC].\]
+    Dengan cara yang sama, dua segitiga lainnya juga berluas $2[ABC]$. Jadi, $[A'B'C']=(1+2+2+2)[ABC]=7[ABC]$.}
+    \kunci{$7:1$}
+\item[2] \textbf{(Olimpiade.org)} Diberikan persegi $ABCD$ bersisi $1$. Titik $P$ dan $Q$ berturut-turut terletak pada sisi $AB$ dan $AD$ sehingga keliling segitiga $APQ$ sama dengan $2$. Tentukan besar $\angle PCQ$.
+    \petunjuk{Putar segitiga $CDQ$ sejauh $90^\circ$ terhadap $C$ sehingga $D$ jatuh di $B$.}
+    \sol{Jawabannya $\angle PCQ=45^\circ$.
+
+    Putar segitiga $CDQ$ sejauh $90^\circ$ terhadap $C$ sehingga $D$ menjadi $B$, dan misalkan $Q$ menjadi $Q'$. Titik $Q'$ terletak pada perpanjangan $AB$ melewati $B$, dengan $BQ'=DQ$ dan $CQ'=CQ$. Dari keliling,
+    \[AP+AQ+PQ=2=(AP+PB)+(AQ+QD),\]
+    sehingga $PQ=PB+QD=PB+BQ'=PQ'$. Segitiga $CPQ$ dan $CPQ'$ kongruen (sisi-sisi-sisi), jadi $\angle PCQ=\angle PCQ'$. Kedua sudut ini berjumlah $\angle QCQ'=90^\circ$, jadi masing-masing $45^\circ$.}
+    \kunci{$45^\circ$}
+\item[2] \textbf{(Olimpiade.org)} Titik $P$ terletak di dalam segitiga sama sisi $ABC$ dengan $PA=3$, $PB=4$, dan $PC=5$. Tentukan luas segitiga $ABC$.
+    \petunjuk{Putar titik $P$ sejauh $60^\circ$ terhadap $B$ sehingga $A$ berpindah ke $C$.}
+    \petunjuk{Segitiga $PP'C$ bersisi $4$, $3$, $5$.}
+    \sol{Luasnya $9+\dfrac{25\sqrt3}4$.
+
+    Putar sejauh $60^\circ$ terhadap $B$ sehingga $A$ menjadi $C$, dan misalkan $P$ menjadi $P'$. Maka $BP'=BP=4$ dan $\angle PBP'=60^\circ$, jadi segitiga $BPP'$ sama sisi dan $PP'=4$. Juga $CP'=AP=3$. Segitiga $PP'C$ bersisi $4,3,5$, jadi siku-siku di $P'$. Maka $\angle BP'C=60^\circ+90^\circ=150^\circ$, dan dengan Law of Cosines,
+    \[BC^2=4^2+3^2-2\cdot4\cdot3\cos150^\circ=25+12\sqrt3.\]
+    Luas segitiga sama sisi adalah $\frac{\sqrt3}4BC^2=\frac{25\sqrt3}4+9$.}
+    \kunci{$9+\dfrac{25\sqrt3}4$}
+\item[2u] Buktikan bahwa segiempat yang dibentuk dengan menghubungkan titik tengah dari setiap sisi segiempat konveks sembarang selalu berbentuk jajargenjang.
+		\petunjuk{Tarik diagonal $AC$ dan $BD$, lalu gunakan Midline Theorem (Teorema~\ref{garistengah}).}
+		\sol{Perhatikan gambar di bawah ini.
+			\begin{center}
+				\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm,scale=0.75]
+					\draw (3.,5.)-- (2.,1.);
+					\draw (2.,1.)-- (8.,0.);
+					\draw (8.,0.)-- (9.68,4.22);
+					\draw (9.68,4.22)-- (3.,5.);
+					\draw (2.5,3.)-- (5.,0.5);
+					\draw (5.,0.5)-- (8.84,2.11);
+					\draw (8.84,2.11)-- (6.34,4.61);
+					\draw (6.34,4.61)-- (2.5,3.);
+					\draw [dash pattern=on 2pt off 2pt] (3.,5.)-- (8.,0.);
+					\draw [dash pattern=on 2pt off 2pt] (2.,1.)-- (9.68,4.22);
+					\draw [fill=grafit] (3.,5.) circle (2pt);
+					\draw[color=grafit] (3.14,5.3) node {$A$};
+					\draw [fill=grafit] (2.,1.) circle (2pt);
+					\draw[color=grafit] (2.14,1.3) node {$B$};
+					\draw [fill=grafit] (8.,0.) circle (2pt);
+					\draw[color=grafit] (8.14,0.3) node {$C$};
+					\draw [fill=grafit] (9.68,4.22) circle (2pt);
+					\draw[color=grafit] (9.82,4.52) node {$D$};
+					\draw [fill=grafit] (2.5,3.) circle (2pt);
+					\draw[color=grafit] (2.64,3.3) node {$E$};
+					\draw [fill=grafit] (5.,0.5) circle (2pt);
+					\draw[color=grafit] (5.14,0.76) node {$F$};
+					\draw [fill=grafit] (8.84,2.11) circle (2pt);
+					\draw[color=grafit] (8.98,2.43) node {$G$};
+					\draw [fill=grafit] (6.34,4.61) circle (2pt);
+					\draw[color=grafit] (6.48,4.9) node {$H$};
+				\end{tikzpicture}
+				
+				%\captionof{figure}{}
+			\end{center}
+			Karena $\dfrac{DH}{DA}=\dfrac{DG}{DC}=\dfrac{1}{2}$ yang artinya $HG\parallel AC$ sehingga $\dfrac{HG}{AC}=\dfrac12$. Dengan cara yang sama, $EF\parallel AC$ dan $\dfrac{EF}{AC}=\dfrac12$ sehingga $HG\parallel EF$ dan $HG=EF$. Analog, $EH\parallel FG$ dan $EH=FG$. 
+			
+			Jadi, $EFGH$ jajargenjang, terbukti.\hfill{$\square$}
+		}
+\item[2u] Diberikan segiempat $ABCD$ dengan $AB = AD$, $\angle BAD = 60^\circ$, dan $\angle BCD = 120^\circ$. Buktikan bahwa $BC + DC = AC$.
+		\petunjuk{$\triangle ABD$ sama sisi dan $ABCD$ siklis. Gunakan Ptolemy, atau putar $\triangle ABC$ terhadap $A$ sejauh $60^\circ$.}
+    \sol{Karena $\angle BAD+\angle BCD=180^\circ$, segiempat $ABCD$ siklis, dan $\triangle ABD$ sama sisi (sama kaki dengan sudut puncak $60^\circ$); misalkan sisinya $s$. Menurut Ptolemy, $AC\cdot BD=AB\cdot CD+AD\cdot BC$, yaitu $AC\cdot s=s(CD+BC)$. Jadi, $AC=BC+DC$.}
+\item[2u] Persegi $ABCD$ dengan $E$ sebagai titik tengah $AD$, $BD$, dan $CE$ berpotongan di titik $F$. Buktikan bahwa $AF \perp BE$.
+		\petunjuk{Gunakan koordinat dengan $A$ di titik asal, atau tentukan $F$ dari $\triangle FED\sim\triangle FCB$.}
+    \sol{Kita kejar sudut. Diagonal $BD$ adalah sumbu simetri persegi yang menukar $A$ dan $C$, dan $F$ terletak pada $BD$, jadi $\angle BAF=\angle BCF=\angle BCE$. Karena $AD\parallel BC$, $\angle BCE=\angle CED$. Segitiga $ABE$ dan $DCE$ kongruen ($AB=DC$, $AE=DE$, dan keduanya siku-siku), sehingga $\angle CED=\angle AEB$. Jadi, $\angle BAF=\angle AEB$.
+
+    Misalkan $AF$ memotong $BE$ di $X$. Pada segitiga $AXE$, $\angle XAE=90^\circ-\angle BAF=90^\circ-\angle AEB$, sehingga
+    \[\angle AXE=180^\circ-(90^\circ-\angle AEB)-\angle AEB=90^\circ.\]
+    Jadi, $AF\perp BE$.}
+\item[2u] Persegi $ABDE$ dan $BCFG$ digambar di luar segitiga $ABC$. Buktikan bahwa segitiga $ABC$ sama kaki jika $DG$ sejajar dengan $AC$.
+
+    Coba cek, apakah pernyataan berlaku dua arah?
+		\petunjuk{Tunjukkan $[BDG]=[ABC]$ karena sudut di $B$ saling berpelurus.}
+\petunjuk{$DG\parallel AC$ berarti jarak $D$ dan $G$ ke garis $AC$ sama.}
+    \sol{Ambil $B$ sebagai titik asal, $\vec a=\vec{BA}$, $\vec c=\vec{BC}$, dan misalkan $\rho$ rotasi $90^\circ$ ke arah yang membuat persegi berada di luar. Maka $\vec{BD}=\rho^{-1}(\vec a)=-\rho(\vec a)$ dan $\vec{BG}=\rho(\vec c)$, sehingga $\vec{DG}=\rho(\vec a+\vec c)$, yaitu $DG\perp(\vec a+\vec c)$. Jadi, $DG\parallel AC$ jika dan hanya jika $(\vec a+\vec c)\perp(\vec c-\vec a)$, yaitu $|\vec c|^2=|\vec a|^2$, atau $BA=BC$. Pernyataan ini berlaku dua arah: $DG\parallel AC$ jika dan hanya jika $AB=BC$.}
+\item[2u] Diberikan segitiga $ABC$ sebagai segitiga siku-siku sama kaki dengan $AC = BC$ dan $\angle ACB = 90^\circ$. Titik $D$ terletak pada $AC$ dan $E$ terletak pada perpanjangan $BD$ sehingga $AE \perp BE$. Jika $AE = \dfrac{1}{2} BD$, buktikan bahwa $BD$ adalah garis bagi $\angle ABC$.
+		\petunjuk{Perpanjang $AE$ dan $BC$ hingga berpotongan di $F$. Tunjukkan $\triangle ACF\cong\triangle BCD$.}
+    \sol{Perpanjang $AE$ dan $BC$ hingga berpotongan di $F$. Segitiga $ACF$ dan $BCD$ siku-siku di $C$, $AC=BC$, dan $\angle CAF=90^\circ-\angle AFB=\angle CBD$ (dari segitiga siku-siku $BEF$). Jadi, keduanya kongruen dan $AF=BD=2AE$, sehingga $E$ titik tengah $AF$. Pada $\triangle ABF$, $BE$ garis tinggi sekaligus garis berat, sehingga $\triangle ABF$ sama kaki dan $BE$ juga garis bagi $\angle ABF=\angle ABC$. Jadi, $BD$ garis bagi $\angle ABC$.}
+\item[2u] Pada segitiga $ABC$, titik $D$ adalah titik tengah $BC$, dan titik $E$ dan $F$ berada pada $AB$ dan $AC$ masing-masing sehingga $\angle EDF = 90^\circ$. Buktikan bahwa $BE + CF > EF$.
+		\petunjuk{Cerminkan $F$ terhadap $D$ menjadi $F'$. Maka $BF'=CF$ dan $EF'=EF$.}
+\petunjuk{Gunakan ketaksamaan segitiga pada $\triangle BEF'$.}
+    \sol{Cerminkan $F$ terhadap $D$ menjadi $F'$. Karena $D$ titik tengah $BC$ dan $FF'$, $\triangle DCF\cong\triangle DBF'$, sehingga $BF'=CF$. Karena $DE\perp FF'$ dan $D$ titik tengah $FF'$, $E$ terletak pada garis sumbu $FF'$, sehingga $EF'=EF$. Pada $\triangle BEF'$ (tidak degenerasi selama $E$ dan $F$ bukan titik sudut), $BE+BF'>EF'$. Jadi, $BE+CF>EF$.}
+\item[2u] Terdapat segitiga $ABC$ dengan titik $D$ dan titik $F$ secara berurutan terdapat di $AB$ dan $BC$. Dari titik $D$ dan $F$ ditarik garis sejajar dengan $BC$ dan $AB$ secara berurutan sehingga saling berpotongan di titik $E$. Kemudian, anggap garis yang ditarik dari titik $D$ dan titik $F$ secara berurutan memotong segmen $AC$ di titik $G$ dan $H$. Buktikan bahwa,
+		\[t_{\triangle ADG}+t_{\triangle GEH}+t_{\triangle HFC}=t_{\triangle ABC}.\]
+		{Catatan:} Didefinisikan $t_{\triangle XYZ}$ sebagai tinggi segitiga $XYZ$ yang ditarik dari titik $Y$.
+		\petunjuk{Semua segitiga kecil sebangun dengan $\triangle ABC$. Nyatakan perbandingan tingginya sebagai perbandingan alasnya pada $AC$.}
+		\sol{Perhatikan bahwa $\triangle ABC\sim\triangle ADG\sim\triangle EHG\sim\triangle HFC$	karena sisi-sisinya saling sejajar. Akibatnya,
+			
+			\begin{minipage}{.45\textwidth}
+				\[\triangle ABC\sim\triangle ADG\Longleftrightarrow \dfrac{DD_1}{BB_1}=\dfrac{AG}{AC}.\]
+				\[\triangle ABC\sim\triangle EHG\Longleftrightarrow \dfrac{EE_1}{BB_1}=\dfrac{HG}{AC}.\]
+				\[\triangle ABC\sim\triangle HFC\Longleftrightarrow \dfrac{FF_1}{BB_1}=\dfrac{HC}{AC}.\]
+				Jumlahkan semua persamaan di atas,
+				\[\begin{array}{rll}
+					\dfrac{DD_1}{BB_1}+\dfrac{EE_1}{BB_1}+\dfrac{FF_1}{BB_1}&=&\dfrac{AC}{AC}=1.\\
+					DD_1+EE_1+FF_1&=&BB_1.
+				\end{array}\]
+			\end{minipage}
+			\begin{minipage}{.55\textwidth}
+				\begin{center}\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm,scale=0.8]
+						\draw  (2.,7.)-- (1.,1.);
+						\draw  (1.,1.)-- (9.,1.);
+						\draw (9.,1.)-- (2.,7.);
+						\draw (1.5438935468078983,4.263361280847389)-- (7.5636636916110325,4.263361280847389);
+						\draw (7.5636636916110325,4.263361280847389)-- (7.019770144803133,1.);
+						\draw [dash pattern=on 2pt off 2pt] (1.5438935468078983,4.263361280847389)-- (3.089289529388197,6.0663232605244035);
+						\draw [dash pattern=on 2pt off 2pt] (1.,1.)-- (4.3882352941176475,4.952941176470588);
+						\draw [dash pattern=on 2pt off 2pt] (7.5636636916110325,4.263361280847389)-- (6.5595099658041205,3.091848600739325);
+						\draw [dash pattern=on 2pt off 2pt] (7.019770144803133,1.)-- (7.858455730533571,1.9784665166855107);
+						\draw [fill=grafit] (2.,7.) circle (1.875pt);
+						\draw[color=grafit] (2.086160339664859,7.3) node {$A$};
+						\draw [fill=grafit] (1.,1.) circle (1.875pt);
+						\draw[color=grafit] (1.0833935561282448,1.3) node {$B$};
+						\draw [fill=grafit] (9.,1.) circle (1.875pt);
+						\draw[color=grafit] (9.081364769396178,1.3) node {$C$};
+						\draw [fill=grafit] (1.5438935468078983,4.263361280847389) circle (1.875pt);
+						\draw[color=grafit] (1.6270622941902644,4.54) node {$D$};
+						\draw [fill=grafit] (7.5636636916110325,4.263361280847389) circle (1.875pt);
+						\draw[color=grafit] (7.643662995409949,4.54) node {$E$};
+						\draw [fill=grafit] (7.019770144803133,1.) circle (1.875pt);
+						\draw[color=grafit] (7.099994257347929,1.3) node {$F$};
+						\draw [fill=grafit] (5.192745172344713,4.263361280847389) circle (1.875pt);
+						\draw[color=grafit] (5.275683602962041,4.54) node {$G$};
+						\draw [fill=grafit] (7.267298876702742,2.4851723913976493) circle (1.875pt);
+						\draw[color=grafit] (7.353706335110205,2.8) node {$H$};
+						\draw [fill=grafit] (3.089289529388197,6.0663232605244035) circle (1.875pt);
+						\draw[color=grafit] (3.203701634570122,6.325) node {$D_1$};
+						\draw [fill=grafit] (4.3882352941176475,4.952941176470588) circle (1.875pt);
+						\draw[color=grafit] (4.508506605918969,5.2) node {$B_1$};
+						\draw [fill=grafit] (6.5595099658041205,3.091848600739325) circle (1.875pt);
+						\draw[color=grafit] (6.671100030654558,3.4) node {$E_1$};
+						\draw [fill=grafit] (7.858455730533571,1.9784665166855107) circle (1.875pt);
+						\draw[color=grafit] (7.9759050020034055,2.225) node {$F_1$};
+					\end{tikzpicture}
+					
+					%\captionof{figure}{}
+				\end{center}
+			\end{minipage}
+			
+			Jadi, terbukti bahwa $t_{\triangle ADG}+t_{\triangle EGH}+t_{\triangle HFC}=t_{\triangle ABC}$.\hfill{$\square$	}
+		}
+\item[2u] \textbf{(Olimpiade.org)} Pada segitiga $ABC$, titik $P$ pada $AB$, $Q$ pada $CA$, serta $R$ dan $S$ pada $BC$ sehingga $PQRS$ persegi. Titik $H$ pada $BC$ sehingga $AH$ garis tinggi. Buktikan bahwa
+    \begin{enumerate}[label=(\alph*)]
+        \item $\dfrac1{AH}+\dfrac1{BC}=\dfrac1{PQ}$;
+        \item luas segitiga $ABC$ dua kali luas persegi $PQRS$ jika dan hanya jika $AH=BC$.
+    \end{enumerate}
+    \petunjuk{$PQ\parallel BC$, jadi segitiga $APQ$ sebangun dengan $ABC$. Bandingkan garis tinggi kedua segitiga.}
+    \sol{Misalkan $h=AH$, $a=BC$, dan $x=PQ$.
+
+    (a) Karena $PQ\parallel BC$, $\triangle APQ\sim\triangle ABC$. Garis tinggi segitiga $APQ$ dari $A$ adalah $h-x$ (jarak $PQ$ ke $BC$ sama dengan sisi persegi). Jadi, $\frac xa=\frac{h-x}h$, yaitu $xh=ah-ax$, atau $x(a+h)=ah$. Bagi dengan $ahx$: $\frac1h+\frac1a=\frac1x$.
+
+    (b) Dari (a), $x=\frac{ah}{a+h}$. Syarat $\frac12ah=2x^2$ setara dengan $(a+h)^2=4ah$, yaitu $(a-h)^2=0$, atau $a=h$. \qed}
+\item[2u] \textbf{(OSP 2007)} Misalkan $ABCD$ sebuah segiempat dengan $AB=BC=CD=DA$.\labelsoal{uraian:osp2007}
+    \begin{enumerate}[label=(\alph*)]
+      \item Buktikan bahwa titik $A$ berada di luar segitiga $BCD$.
+      \item Buktikan bahwa setiap pasangan sisi berhadapan pada $ABCD$ sejajar.
+    \end{enumerate}
+    \petunjuk{Titik $A$ dan $C$ sama-sama berjarak $s=AB$ dari $B$ dan dari $D$. Ada berapa titik seperti itu, dan di mana letaknya terhadap garis $BD$?}
+    \petunjuk{Untuk bagian (b), gunakan kekongruenan SSS pada segitiga $ABD$ dan $CDB$, lalu sudut dalam berseberangan.}
+    \sol{Misalkan $s=AB=BC=CD=DA$. Titik $A$ dan $C$ sama-sama terletak pada lingkaran berpusat $B$ berjari-jari $s$ dan pada lingkaran berpusat $D$ berjari-jari $s$. Dua lingkaran berbeda berpotongan di paling banyak dua titik, dan kedua titik potong itu saling simetris terhadap garis pusat $BD$. Jika salah satu titik potong terletak pada garis $BD$, titik potongnya hanya satu, sehingga $A=C$; ini mustahil karena $A$ dan $C$ titik sudut berbeda. Jadi, $A$ dan $C$ adalah kedua titik potong itu, dan keduanya terletak pada sisi yang berlainan dari garis $BD$.
+
+    (a) Segitiga $BCD$ terletak seluruhnya pada setengah bidang tertutup yang dibatasi garis $BD$ dan memuat $C$. Titik $A$ berada di setengah bidang terbuka yang lain. Oleh karena itu, $A$ berada di luar segitiga $BCD$.
+
+    (b) Segitiga $ABD$ dan $CDB$ kongruen (SSS), karena $AB=CD$, $AD=CB$, dan $BD=DB$. Akibatnya, $\angle ABD=\angle CDB$. Karena $A$ dan $C$ berada pada sisi yang berlainan dari garis $BD$, kedua sudut ini adalah sudut dalam berseberangan terhadap garis $AB$ dan $CD$ yang dipotong oleh $BD$. Jadi, $AB\parallel CD$. Dengan cara yang sama, $\angle ADB=\angle CBD$ memberikan $AD\parallel BC$. \qed}
+\end{latihan}

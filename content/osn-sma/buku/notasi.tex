@@ -1,0 +1,73 @@
+% !TEX root = buku-guru.tex
+\chapter*{Daftar Notasi}\addcontentsline{toc}{chapter}{Daftar Notasi}
+\markboth{Daftar Notasi}{Daftar Notasi}
+Daftar berikut memuat notasi yang dipakai di seluruh buku. Notasi yang hanya muncul di satu bab dijelaskan langsung di bab tersebut.
+
+\newcommand{\notasibaris}[2]{#1 & #2\\}
+\newcommand{\notasitabel}[2]{%
+\section*{#1}
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.69\linewidth}@{}}
+\toprule
+\textbf{Notasi} & \textbf{Arti}\\\midrule
+#2
+\bottomrule
+\end{tabular}}
+
+{\setstretch{1.1}
+\notasitabel{Himpunan dan Logika}{%
+\notasibaris{$\mathbb{N}$}{himpunan bilangan asli $\{1,2,3,\dots\}$; bilangan $0$ \emph{tidak} termasuk}
+\notasibaris{$\mathbb{N}\cup\{0\}$}{himpunan bilangan cacah $\{0,1,2,\dots\}$}
+\notasibaris{$\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$}{himpunan bilangan bulat, rasional, dan real}
+\notasibaris{$\mathbb{R}^+$}{himpunan bilangan real positif}
+\notasibaris{$|A|$}{banyak anggota himpunan berhingga $A$}
+\notasibaris{$\overline{A}$}{komplemen himpunan $A$ (di bab peluang dan pencacahan)}
+\notasibaris{$A\cup B$, $A\cap B$, $A\setminus B$}{gabungan, irisan, dan selisih himpunan}
+\notasibaris{$\implies$, $\iff$}{``mengakibatkan'' dan ``jika dan hanya jika''}
+\notasibaris{$\blacksquare$}{akhir suatu bukti}
+}
+
+\notasitabel{Aljabar}{%
+\notasibaris{$|x|$}{nilai mutlak $x$}
+\notasibaris{$\lfloor x\rfloor$}{fungsi lantai: bilangan bulat terbesar yang tidak lebih dari $x$}
+\notasibaris{$\lceil x\rceil$}{fungsi atap: bilangan bulat terkecil yang tidak kurang dari $x$}
+\notasibaris{$\{x\}$}{bagian pecahan $x-\lfloor x\rfloor$ (bila tidak dapat tertukar dengan himpunan)}
+\notasibaris{$\displaystyle\sum_{k=1}^n a_k$, $\displaystyle\prod_{k=1}^n a_k$}{jumlah $a_1+\dots+a_n$ dan hasil kali $a_1a_2\cdots a_n$}
+\notasibaris{$\deg P$}{derajat polinom $P$}
+\notasibaris{$f\colon A\to B$}{fungsi dengan daerah asal $A$ dan daerah kawan $B$}
+\notasibaris{$f^{-1}$, $f\circ g$}{fungsi invers dan komposisi $(f\circ g)(x)=f(g(x))$}
+}
+
+\notasitabel{Teori Bilangan}{%
+\notasibaris{$a\mid b$, $a\nmid b$}{$a$ membagi $b$, dan $a$ tidak membagi $b$}
+\notasibaris{$a\equiv b\pmod m$}{$a$ dan $b$ kongruen modulo $m$, yaitu $m\mid a-b$}
+\notasibaris{$\FPB(a,b)$, $\KPK(a,b)$}{faktor persekutuan terbesar dan kelipatan persekutuan terkecil (dalam literatur Inggris: $\gcd$ dan $\operatorname{lcm}$)}
+\notasibaris{$\tau(n)$, $\sigma(n)$}{banyak pembagi positif $n$ dan jumlah pembagi positif $n$}
+\notasibaris{$\varphi(n)$}{fungsi phi Euler: banyak bilangan $1\le k\le n$ yang relatif prima dengan $n$}
+\notasibaris{$\nu_p(n)$}{pangkat tertinggi prima $p$ yang membagi $n$}
+\notasibaris{$\operatorname{ord}_m(a)$}{orde $a$ modulo $m$: bilangan asli terkecil $k$ dengan $a^k\equiv1\pmod m$}
+\notasibaris{$\overline{a_ka_{k-1}\cdots a_0}$}{bilangan dengan digit $a_k,\dots,a_0$ (basis sepuluh, kecuali disebut lain)}
+\notasibaris{$n!$}{faktorial $1\cdot2\cdots n$, dengan $0!=1$}
+}
+
+\notasitabel{Geometri}{%
+\notasibaris{$AB$}{ruas garis $AB$ atau panjangnya, sesuai konteks}
+\notasibaris{$\angle ABC$}{sudut dengan titik sudut $B$, atau besarnya}
+\notasibaris{$\triangle ABC$}{segitiga $ABC$}
+\notasibaris{$[ABC]$, $[ABCD]$}{luas segitiga $ABC$ dan luas segi empat $ABCD$}
+\notasibaris{$\sim$, $\cong$}{sebangun dan kongruen}
+\notasibaris{$\parallel$, $\perp$}{sejajar dan tegak lurus}
+\notasibaris{$a$, $b$, $c$}{panjang sisi di hadapan titik $A$, $B$, $C$}
+\notasibaris{$s$}{setengah keliling segitiga, $s=\frac{a+b+c}{2}$}
+\notasibaris{$R$, $r$}{jari-jari lingkaran luar dan lingkaran dalam}
+\notasibaris{$O$, $I$, $H$, $G$}{pusat lingkaran luar, pusat lingkaran dalam, titik tinggi, dan titik berat}
+\notasibaris{$\operatorname{Pow}(P)$}{kuasa titik $P$ terhadap suatu lingkaran}
+}
+
+\notasitabel{Kombinatorik dan Peluang}{%
+\notasibaris{$\binom nk$}{banyak cara memilih $k$ objek dari $n$ objek berbeda, $\frac{n!}{k!\,(n-k)!}$}
+\notasibaris{$P(n,k)$}{banyak susunan $k$ objek dari $n$ objek berbeda, $\frac{n!}{(n-k)!}$}
+\notasibaris{$P(A)$}{peluang kejadian $A$}
+\notasibaris{$E[X]$}{nilai harapan peubah acak $X$}
+\notasibaris{$\deg v$}{derajat titik $v$ pada graf}
+}
+\par}

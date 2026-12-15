@@ -1,0 +1,16 @@
+# Site-wide settings.
+title: Bank Soal Olimpiade
+tagline: Latihan soal olimpiade per bab, dengan petunjuk bertahap untuk siswa dan solusi lengkap untuk guru.
+# Shown in the footer and on printed pages.
+organization: Star Generation
+# true: visitors cannot select text or right-click inside problems and solutions.
+# Printing (and "Save as PDF") still works.
+protect_content: true
+
+# Web editor (/editor/): where the book source lives on GitHub.
+# The editor saves every change as a commit there, and GitHub Actions rebuilds
+# the site and the PDFs.
+github:
+  repo: rafaelfeng/blog1
+  branch: master
+  book: osn-sma            # folder under content/

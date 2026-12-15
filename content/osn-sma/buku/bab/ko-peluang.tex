@@ -1,0 +1,199 @@
+% !TEX root = ../buku-guru.tex
+\chapter{Peluang dan Nilai Harapan}\label{babpeluang}
+\isibab
+\section{Pengantar}
+Pada tingkat OSK--OSP, hampir semua soal peluang sebenarnya adalah soal pencacahan: jika semua hasil sama mungkin, peluang suatu kejadian adalah banyak hasil yang diinginkan dibagi banyak semua hasil. Bab ini juga membahas peluang bersyarat, diagram pohon, peluang geometris, dan nilai harapan, termasuk sifat kelinearannya yang sangat kuat.
+
+\section{Peluang Klasik}
+\begin{definition}
+    Jika ruang sampel $S$ terdiri atas hasil-hasil yang sama mungkin, peluang kejadian $A\subseteq S$ adalah $P(A)=\dfrac{|A|}{|S|}$.
+\end{definition}
+\begin{sifat}
+    \begin{enumerate}
+        \item $P(A^c)=1-P(A)$ (komplemen);
+        \item $P(A\cup B)=P(A)+P(B)-P(A\cap B)$;
+        \item $A$ dan $B$ saling bebas jika $P(A\cap B)=P(A)P(B)$;
+        \item (Peluang bersyarat) $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$.
+    \end{enumerate}
+\end{sifat}
+\begin{catatan}
+    Pastikan hasil-hasil di ruang sampel memang \emph{sama mungkin}. Misalnya, jumlah dua dadu bernilai $2,3,\ldots,12$, tetapi kesebelas nilai ini tidak sama mungkin; ruang sampel yang benar adalah $36$ pasangan terurut.
+\end{catatan}
+
+\begin{soal}[KTOM November 2015]
+    Sebuah kotak berisi $2$ apel, $3$ mangga, $3$ jambu, dan $4$ melon. Dipilih $4$ buah secara acak. Peluang ada dua buah terpilih yang sejenis adalah $\frac mn$ dengan $m,n$ relatif prima. Hitung $m+n$.
+\end{soal}
+\contohS{Komplemennya: keempat buah berbeda jenis, yaitu satu dari setiap jenis, sebanyak $2\cdot3\cdot3\cdot4=72$ cara, dari $\binom{12}4=495$ cara. Peluangnya $1-\frac{72}{495}=1-\frac8{55}=\frac{47}{55}$, jadi $m+n=102$.}
+
+\begin{soal}[KTOM Desember 2015]
+    Tiga benteng diletakkan secara acak pada tiga kotak berbeda dari papan catur $5\times5$. Peluang ketiganya berada di baris dan kolom yang berbeda-beda adalah $\frac mn$ (relatif prima). Hitung $m+n$.
+\end{soal}
+\contohS{Pilih $3$ baris ($\binom53$), $3$ kolom ($\binom53$), lalu pasangkan baris dengan kolom ($3!$): $10\cdot10\cdot6=600$ cara. Semua penempatan: $\binom{25}3=2300$. Peluangnya $\frac{600}{2300}=\frac6{23}$, jadi $m+n=29$.}
+
+\section{Diagram Pohon}
+\begin{soal}
+    Kantong I berisi $2$ bola merah dan $3$ biru; kantong II berisi $4$ merah dan $1$ biru. Sebuah kantong dipilih secara acak, lalu satu bola diambil. Berapa peluang bola itu merah? Jika ternyata merah, berapa peluang bola itu berasal dari kantong I?
+\end{soal}
+\begin{center}
+\begin{tikzpicture}[level distance=2.6cm,level 1/.style={sibling distance=3.4cm},level 2/.style={sibling distance=1.5cm},grow=right,
+    every node/.style={font=\small},edge from parent/.style={draw,thick,gbA}]
+  \node[circle,fill=gbA!20,inner sep=2pt]{}
+    child{node{II}
+      child{node{biru: $\frac12\cdot\frac15$} edge from parent node[below,font=\scriptsize]{$\frac15$}}
+      child{node[gbB]{merah: $\frac12\cdot\frac45$} edge from parent node[above,font=\scriptsize]{$\frac45$}}
+      edge from parent node[below,font=\scriptsize]{$\frac12$}}
+    child{node{I}
+      child{node{biru: $\frac12\cdot\frac35$} edge from parent node[below,font=\scriptsize]{$\frac35$}}
+      child{node[gbB]{merah: $\frac12\cdot\frac25$} edge from parent node[above,font=\scriptsize]{$\frac25$}}
+      edge from parent node[above,font=\scriptsize]{$\frac12$}};
+\end{tikzpicture}
+\end{center}
+\contohS{$P(\text{merah})=\frac12\cdot\frac25+\frac12\cdot\frac45=\frac35$. Peluang bersyarat: $P(\text{I}\mid\text{merah})=\dfrac{\frac12\cdot\frac25}{\frac35}=\frac13$.}
+
+\section{Peluang Geometris}
+Jika hasil percobaan adalah titik acak (seragam) di suatu daerah, peluangnya adalah perbandingan luas.
+\begin{soal}
+    Andi dan Budi berjanji bertemu antara pukul $10.00$ dan $11.00$. Masing-masing datang pada waktu acak dalam rentang itu dan menunggu $15$ menit, lalu pergi. Berapa peluang mereka bertemu?
+\end{soal}
+\begin{center}
+\begin{tikzpicture}[scale=0.055]
+  \fill[gbB!25] (0,0)--(15,0)--(60,45)--(60,60)--(45,60)--(0,15)--cycle;
+  \draw[thick] (0,0) rectangle (60,60);
+  \draw[gbB,thick] (15,0)--(60,45) (0,15)--(45,60);
+  \node[below] at (30,-5){\small$x$ (Andi)}; \node[left] at (0,30){\small$y$ (Budi)};
+  \node[below,font=\scriptsize] at (0,0){$0$}; \node[below,font=\scriptsize] at (15,0){$15$}; \node[below,font=\scriptsize] at (60,0){$60$};
+  \node[font=\scriptsize] at (30,30){$|x-y|\le15$};
+\end{tikzpicture}
+\end{center}
+\contohS{Misalkan waktu kedatangan $x,y\in[0,60]$ (menit). Mereka bertemu tepat ketika $|x-y|\le15$. Daerah yang tidak memenuhi adalah dua segitiga dengan sisi tegak $45$, total luas $45^2=2025$ dari $3600$. Peluangnya $1-\frac{2025}{3600}=\frac7{16}$.}
+
+\section{Nilai Harapan}
+\begin{definition}
+    Jika variabel acak $X$ bernilai $x_1,\ldots,x_k$ dengan peluang $p_1,\ldots,p_k$, nilai harapannya $E[X]=\sum x_ip_i$.
+\end{definition}
+\begin{theorem}[Kelinearan Nilai Harapan]
+    Untuk variabel acak $X,Y$ apa pun (tidak perlu saling bebas), $E[X+Y]=E[X]+E[Y]$.
+\end{theorem}
+\begin{strategi}
+    Untuk menghitung nilai harapan suatu ``banyaknya'', tulis sebagai jumlah \emph{variabel indikator} (bernilai $1$ jika suatu kejadian terjadi dan $0$ jika tidak), lalu jumlahkan peluang setiap kejadian.
+\end{strategi}
+\begin{soal}
+    Sebuah permutasi acak dari $1,2,\ldots,n$ dipilih. Tentukan nilai harapan banyak titik tetapnya (yaitu $i$ dengan $a_i=i$).
+\end{soal}
+\contohS{Misalkan $X_i=1$ jika $a_i=i$ dan $0$ jika tidak. Maka $E[X_i]=P(a_i=i)=\frac1n$, sehingga $E[X_1+\cdots+X_n]=n\cdot\frac1n=1$, berapa pun $n$.}
+
+%%TAMBAHAN-v3-contoh
+\begin{soal}[LMNAS 32]
+    Sebuah SMA memiliki $2021$ siswa yang akan memilih ketua OSIS dari dua kandidat, Jean dan Barbara (keduanya juga siswa dan memilih dirinya sendiri). Albert, pendukung Barbara, juga memilih Barbara. Selanjutnya $2018$ siswa sisanya memilih satu per satu secara acak, dengan peluang sebanding dengan banyak suara yang sudah diperoleh masing-masing kandidat. Misalnya, pemilih pertama memilih Barbara dengan peluang $\frac23$ dan Jean dengan peluang $\frac13$. Tentukan peluang Barbara menang.
+\end{soal}
+\contohS{Misalkan $n=2018$ dan $k$ banyak suara tambahan untuk Barbara. Satu urutan tertentu yang memberi Barbara $k$ suara dan Jean $n-k$ suara mempunyai peluang
+\[\frac{2\cdot3\cdots(k+1)\cdot1\cdot2\cdots(n-k)}{3\cdot4\cdots(n+2)}=\frac{2(k+1)!\,(n-k)!}{(n+2)!},\]
+karena pembilangnya hanya bergantung pada \emph{banyak} suara, bukan urutannya. Dikalikan dengan $\binom nk$ urutan, peluangnya
+\[P(k)=\frac{2(k+1)}{(n+1)(n+2)}.\]
+Barbara menang jika totalnya $2+k\ge1011$, yaitu $k\ge1009$. Maka
+\[P=\sum_{k=1009}^{2018}\frac{2(k+1)}{2019\cdot2020}=1-\frac{1009\cdot1010}{2019\cdot2020}=\frac{3029}{4038}.\]}
+
+\section{Latihan Soal}
+\begin{latihan}
+
+
+
+
+\item[1] Dua dadu dilempar. Berapa peluang jumlahnya $7$?
+    \petunjuk{Ruang sampelnya $36$ pasangan terurut.}
+    \sol{Ada $36$ pasangan hasil yang sama peluangnya. Pasangan dengan jumlah $7$ adalah $(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$, sebanyak $6$. Jadi, peluangnya $\frac6{36}=\frac16$.}
+    \kunci{$\frac16$.}
+\item[1] Tiga koin dilempar. Berapa peluang muncul paling sedikit satu angka?
+    \petunjuk{Komplemen.}
+    \sol{Komplemen kejadian ini adalah ketiga koin menunjukkan gambar, dengan peluang $\left(\frac12\right)^3=\frac18$. Jadi, peluang muncul paling sedikit satu angka adalah $1-\frac18=\frac78$.}
+    \kunci{$\frac78$.}
+\item[1] Sebuah dadu dilempar $4$ kali. Berapa peluang muncul paling sedikit satu mata $6$?
+    \petunjuk{Komplemen: tidak ada mata $6$.}
+    \sol{Komplemennya adalah tidak ada mata $6$ sama sekali. Setiap lemparan tidak menghasilkan $6$ dengan peluang $\frac56$, dan lemparan-lemparan saling bebas, jadi peluang komplemennya $\left(\frac56\right)^4=\frac{625}{1296}$. Peluang yang dicari $1-\frac{625}{1296}=\frac{671}{1296}$.}
+    \kunci{$\frac{671}{1296}$.}
+\item[1] Satu kartu diambil dari $52$ kartu remi. Berapa peluang kartu itu hati atau king?
+    \petunjuk{$P(A\cup B)=P(A)+P(B)-P(A\cap B)$.}
+    \sol{Ada $13$ kartu hati dan $4$ king, dan king hati terhitung di keduanya. Menurut inclusion-exclusion, ada $13+4-1=16$ kartu yang memenuhi, sehingga peluangnya $\frac{16}{52}=\frac4{13}$.}
+    \kunci{$\frac4{13}$.}
+\item[1] Sebuah kantong berisi $3$ bola merah dan $2$ biru. Dua bola diambil sekaligus. Berapa peluang keduanya merah?
+    \petunjuk{$\binom32$ dari $\binom52$.}
+    \sol{Ada $\binom52=10$ cara mengambil dua bola, dan $\binom32=3$ di antaranya mengambil dua bola merah. Jadi, peluangnya $\frac3{10}$.}
+    \kunci{$\frac3{10}$.}
+\item[1] Sebuah keluarga mempunyai dua anak, dan diketahui paling sedikit satu di antaranya laki-laki. Berapa peluang keduanya laki-laki?
+    \petunjuk{Ruang sampel yang tersisa: LL, LP, PL.}
+    \sol{Ruang sampel dua anak (urut lahir) adalah LL, LP, PL, PP dengan peluang sama. Informasi ``paling sedikit satu laki-laki'' menyisakan LL, LP, PL. Di antara ketiganya hanya LL yang keduanya laki-laki, jadi peluangnya $\frac13$.}
+    \kunci{$\frac13$.}
+\item[1] Sebuah bilangan dipilih acak dari $\{1,2,\ldots,100\}$. Berapa peluang bilangan itu habis dibagi $2$ atau $3$?
+    \petunjuk{Inclusion-Exclusion.}
+    \sol{Ada $50$ kelipatan $2$, $33$ kelipatan $3$, dan $16$ kelipatan $6$ di antara $1$ sampai $100$. Menurut inclusion-exclusion, ada $50+33-16=67$ bilangan yang habis dibagi $2$ atau $3$, sehingga peluangnya $\frac{67}{100}$.}
+    \kunci{$\frac{67}{100}$.}
+\item[1] Titik dipilih secara acak di dalam persegi bersisi $2$. Berapa peluang jaraknya ke pusat persegi kurang dari $1$?
+    \petunjuk{Perbandingan luas lingkaran dalam dengan luas persegi.}
+    \sol{Titik-titik yang berjarak kurang dari $1$ dari pusat membentuk lingkaran berjari-jari $1$, yang seluruhnya di dalam persegi karena jarak pusat ke setiap sisi juga $1$. Peluangnya adalah perbandingan luas, yaitu $\frac{\pi\cdot1^2}{2^2}=\frac\pi4$.}
+    \kunci{$\frac\pi4$.}
+\item[1] Dua dadu dilempar. Tentukan nilai harapan jumlah mata dadunya.
+    \petunjuk{Kelinearan nilai harapan; nilai harapan satu dadu $\frac72$.}
+    \sol{Nilai harapan satu dadu adalah $\frac{1+2+\cdots+6}6=\frac72$. Menurut kelinearan nilai harapan, nilai harapan jumlah kedua dadu adalah $\frac72+\frac72=7$.}
+    \kunci{$7$.}
+\item[1] Dua dadu dilempar. Berapa peluang hasil kali mata dadunya genap?
+    \petunjuk{Komplemennya: kedua mata dadu ganjil.}
+    \sol{Hasil kali ganjil tepat ketika kedua mata ganjil, dengan peluang $\frac12\cdot\frac12=\frac14$. Jadi, peluang hasil kalinya genap adalah $1-\frac14=\frac34$.}
+    \kunci{$\frac34$.}
+\item[1] Tiga orang dipilih secara acak. Berapa peluang ketiganya lahir pada hari (Senin sampai Minggu) yang berbeda-beda?
+    \petunjuk{Pilih hari orang pertama, kedua, ketiga berturut-turut.}
+    \sol{Ada $7^3$ kemungkinan hari lahir yang sama peluangnya. Agar ketiganya berbeda, orang pertama bebas ($7$ pilihan), orang kedua $6$ pilihan, dan orang ketiga $5$ pilihan. Jadi, peluangnya $\frac{7\cdot6\cdot5}{7^3}=\frac{30}{49}$.}
+    \kunci{$\frac{30}{49}$.}
+\item[1] Dua dadu dilempar. Berapa peluang jumlah matanya bilangan prima?
+    \petunjuk{Jumlah prima yang mungkin: $2,3,5,7,11$.}
+    \sol{Jumlah prima yang mungkin adalah $2,3,5,7,11$. Banyak pasangan dengan jumlah itu berturut-turut $1,2,4,6,2$, sehingga totalnya $15$ dari $36$ pasangan. Jadi, peluangnya $\frac{15}{36}=\frac5{12}$.}
+    \kunci{$\frac5{12}$.}
+\item[1] \textbf{(KTOM Oktober 2020)} Pak Barra mengurutkan secara acak empat soal: aljabar, teori bilangan, geometri, dan kombinatorika. Misalkan $p$ peluang soal kombinatorika bernomor lebih tinggi dari soal geometri tetapi lebih rendah dari soal aljabar. Tentukan $\lfloor1000p\rfloor$.
+    \petunjuk{Perhatikan hanya urutan relatif tiga soal itu. Keenam urutan sama peluangnya.}
+    \sol{Urutan relatif soal geometri, kombinatorika, dan aljabar adalah salah satu dari $3!=6$ urutan yang sama peluangnya, dan tepat satu di antaranya adalah geometri, lalu kombinatorika, lalu aljabar. Jadi, $p=\frac16$ dan $\lfloor1000p\rfloor=166$.}
+    \kunci{$166$.}
+\item[1] \textbf{(Purple Comet MS 2026)} Sebuah bilangan empat angka dipilih secara acak. Peluang bahwa tepat dua angkanya adalah bilangan prima dapat ditulis $\frac mn$ dengan $m,n$ relatif prima. Tentukan $m+n$.
+    \petunjuk{Angka prima: $2,3,5,7$. Pisahkan kasus angka pertama prima dan angka pertama bukan prima (ingat angka pertama bukan $0$).}
+    \sol{Angka prima ada $4$, yaitu $2,3,5,7$, dan angka bukan prima ada $6$, yaitu $0,1,4,6,8,9$. Ada $9000$ bilangan empat angka.
+    \begin{itemize}
+        \item Angka pertama prima ($4$ pilihan): tepat satu dari tiga angka lainnya prima. Ada $3\cdot4\cdot6^2=432$ cara, jadi totalnya $4\cdot432=1728$.
+        \item Angka pertama bukan prima dan bukan $0$ ($5$ pilihan): tepat dua dari tiga angka lainnya prima. Ada $3\cdot4^2\cdot6=288$ cara, jadi totalnya $5\cdot288=1440$.
+    \end{itemize}
+    Peluangnya $\frac{1728+1440}{9000}=\frac{3168}{9000}=\frac{44}{125}$, jadi $m+n=169$.}
+    \kunci{$169$.}
+\item[1] \textbf{(Purple Comet MS 2026)} Kubus bersisi $10$ tersusun dari $1000$ kubus satuan yang semua sisinya putih. Seluruh permukaan luar kubus besar dicat hijau. Lalu setiap kubus satuan digulirkan secara terpisah sehingga salah satu sisinya menghadap ke atas secara acak. Tentukan nilai harapan banyaknya sisi hijau yang menghadap ke atas.
+    \petunjuk{Gunakan linearitas nilai harapan: setiap kubus satuan dengan $g$ sisi hijau menyumbang $\frac g6$.}
+    \sol{Kubus satuan dengan $g$ sisi hijau menampilkan sisi hijau dengan peluang $\frac g6$. Menurut linearitas nilai harapan, nilai harapan totalnya $\frac16$ kali banyaknya semua sisi hijau. Permukaan kubus besar terdiri atas $6\cdot100=600$ sisi satuan, semuanya hijau. Jadi, nilai harapannya $\frac{600}6=100$.}
+    \kunci{$100$}
+\item[1] \textbf{(NIMO 2016)} Tiga dadu adil masing-masing bermata $\{1,2,3,4,5,6\}$, $\{1,2,3,4,5,6\}$, dan $\{1,2,3,7,8,9\}$. Ketiganya dilempar. Peluang paling sedikit dua dadu menunjukkan angka yang sama adalah $\frac mn$ dengan $m,n$ bilangan asli yang relatif prima. Tentukan $100m+n$.
+    \petunjuk{Hitung komplemennya: ketiga angka berbeda. Bedakan apakah dadu ketiga menunjukkan $1,2,3$ atau $7,8,9$.}
+    \sol{Hitung banyaknya hasil dengan ketiga angka berbeda. Dua dadu pertama berbeda dalam $6\cdot5=30$ cara. Jika dadu ketiga menunjukkan $7$, $8$, atau $9$, ketiganya pasti berbeda: $3\cdot30=90$ cara. Jika dadu ketiga menunjukkan $t\in\{1,2,3\}$, dua dadu pertama harus berbeda dan keduanya bukan $t$: $5\cdot4=20$ cara, jadi $3\cdot20=60$. Totalnya $150$ dari $216$. Peluang yang dicari $\frac{216-150}{216}=\frac{11}{36}$, dan $100m+n=1136$.}
+    \kunci{$1136$}
+\item[2] Sepuluh orang duduk melingkar secara acak; lima di antaranya laki-laki. Tentukan nilai harapan banyak pasangan tetangga (bersebelahan) yang terdiri atas satu laki-laki dan satu perempuan.
+    \petunjuk{Ada $10$ pasangan tetangga. Hitung peluang satu pasangan tetangga tertentu berbeda jenis kelamin.}
+    \sol{Untuk satu pasangan kursi bersebelahan, peluang isinya berbeda jenis kelamin adalah $\frac{5\cdot5\cdot2}{10\cdot9}=\frac59$. Dengan kelinearan, nilai harapannya $10\cdot\frac59=\frac{50}9$.}
+    \kunci{$\frac{50}9$.}
+    %%TAMBAHAN-v3-latihan
+\item[2] Sebuah dadu dilempar berulang kali sampai muncul mata $6$. Tentukan nilai harapan banyak lemparan.
+    \petunjuk{Misalkan $E$ nilai harapannya. Setelah lemparan pertama, dengan peluang $\frac56$ kita kembali ke keadaan awal.}
+    \sol{Misalkan $E$ nilai harapan banyak lemparan. Lemparan pertama selalu dihitung. Dengan peluang $\frac16$ hasilnya $6$ dan proses berhenti; dengan peluang $\frac56$ kita berada pada keadaan yang sama seperti semula. Jadi, $E=1+\frac56E$, sehingga $E=6$.}
+    \kunci{$6$.}
+\item[2] Sebatang tongkat dipatahkan di dua titik yang dipilih secara acak (bebas dan seragam). Berapa peluang ketiga potongan dapat membentuk segitiga?
+    \petunjuk{Panjang tongkat $1$, titik patah $x$ dan $y$. Ketiga potongan membentuk segitiga tepat ketika setiap potongan kurang dari $\frac12$. Gambar daerahnya di persegi satuan.}
+    \sol{Untuk $x<y$, syaratnya $x<\frac12$, $y-x<\frac12$, $y>\frac12$: segitiga dengan luas $\frac18$ di dalam segitiga $x<y$ yang luasnya $\frac12$. Hal yang sama untuk $x>y$. Peluangnya $\frac{1/8}{1/2}=\frac14$.}
+    \kunci{$\frac14$.}
+\item[2] \textbf{(Purple Comet MS 2026)} Lima piring merah, lima piring putih, dan lima piring biru disusun melingkar secara acak. Peluang bahwa tidak ada dua piring merah yang bersebelahan dapat ditulis $\frac mn$ dengan $m,n$ relatif prima. Tentukan $m+n$.
+    \petunjuk{Hanya posisi piring merah yang penting: pilih $5$ dari $15$ posisi pada lingkaran. Untuk menghitung pilihan tanpa dua posisi bersebelahan, pisahkan kasus posisi $1$ merah atau tidak.}
+    \sol{Hanya posisi kelima piring merah yang penting, dan setiap himpunan $5$ posisi dari $15$ posisi pada lingkaran sama mungkinnya. Ada $\binom{15}5=3003$ himpunan seperti itu.
+
+    Kita hitung himpunan $5$ posisi tanpa dua posisi bersebelahan. Pada garis dengan $N$ posisi, banyaknya cara memilih $r$ posisi tanpa dua yang bersebelahan adalah $\binom{N-r+1}r$.
+    \begin{itemize}
+        \item Jika posisi $1$ merah, posisi $2$ dan $15$ tidak merah, dan $4$ posisi merah lainnya dipilih dari posisi $3$ sampai $14$ (sebuah garis dengan $12$ posisi): $\binom94=126$ cara.
+        \item Jika posisi $1$ tidak merah, kelima posisi dipilih dari posisi $2$ sampai $15$ (sebuah garis dengan $14$ posisi): $\binom{10}5=252$ cara.
+    \end{itemize}
+    Jadi, ada $378$ himpunan yang baik, dan peluangnya $\frac{378}{3003}=\frac{18}{143}$. Jawabannya $m+n=161$.}
+    \kunci{$161$.}
+\item[2] \textbf{(Purple Comet HS 2021)} Paula melempar tiga dadu standar. Peluang bahwa ketiga angka yang muncul adalah panjang sisi suatu segitiga (dengan luas positif) adalah $\frac mn$ dengan $m,n$ bilangan asli yang relatif prima. Tentukan $m+n$.
+    \petunjuk{Hitung komplemennya: salah satu angka paling sedikit jumlah dua angka lainnya.}
+    \sol{Ketiganya gagal membentuk segitiga jika salah satu angka, misalnya $z$, memenuhi $z\ge x+y$. Untuk posisi $z$ tertentu, banyaknya pasangan $(x,y)$ dengan $x+y\le z$ adalah $1,3,6,10,15$ untuk $z=2,\ldots,6$, total $35$. Dua angka tidak dapat sekaligus memenuhi sifat ini (misalnya $z\ge x+y$ dan $x\ge y+z$ memberi $y\le0$), jadi banyaknya hasil gagal $3\cdot35=105$. Peluangnya $\frac{216-105}{216}=\frac{111}{216}=\frac{37}{72}$, dan $m+n=109$.}
+    \kunci{$109$}
+\end{latihan}

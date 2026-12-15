@@ -1,0 +1,669 @@
+% !TEX root = ../buku-guru.tex
+\chapter{Persamaan Kuadrat dan Polinom}\label{babkuadrat}
+\isibab
+\section{Pengantar}
+Persamaan kuadrat adalah polinom berderajat dua, dan hampir semua alat untuk polinom umum sudah terlihat pada kasus kuadrat: rumus akar, diskriminan, dan hubungan akar dengan koefisien (Vieta's Formulas). Bab ini dimulai dari persamaan kuadrat, lalu memperluasnya ke polinom berderajat tinggi: teorema sisa, teorema faktor, dan Vieta umum.
+
+\section{Rumus Akar dan Diskriminan}
+\begin{theorem}
+    Akar-akar persamaan $ax^2+bx+c=0$ dengan $a\ne0$ adalah
+    \[x_{1,2}=\frac{-b\pm\sqrt D}{2a},\qquad D=b^2-4ac.\]
+    Persamaan ini mempunyai dua akar real berbeda jika $D>0$, satu akar real (kembar) jika $D=0$, dan tidak mempunyai akar real jika $D<0$.
+\end{theorem}
+\begin{proof}
+    Lengkapkan kuadrat: $ax^2+bx+c=a\left(x+\frac{b}{2a}\right)^2-\frac{D}{4a}$. Jadi, persamaannya setara dengan $\left(x+\frac b{2a}\right)^2=\frac{D}{4a^2}$.
+\end{proof}
+\begin{soal}
+    Tentukan semua $k$ sehingga $x^2-kx+k+3=0$ mempunyai akar kembar.
+\end{soal}
+\contohS{Syaratnya $D=k^2-4(k+3)=0$, yaitu $k^2-4k-12=(k-6)(k+2)=0$. Jadi, $k=6$ atau $k=-2$.}
+
+\section{Vieta's Formulas}
+\begin{theorem}[Vieta]
+    Jika $x_1,x_2$ akar-akar $ax^2+bx+c=0$, maka $x_1+x_2=-\dfrac ba$ dan $x_1x_2=\dfrac ca$.
+\end{theorem}
+\begin{proof}
+    $ax^2+bx+c=a(x-x_1)(x-x_2)=ax^2-a(x_1+x_2)x+ax_1x_2$. Bandingkan koefisiennya.
+\end{proof}
+Versi untuk polinom berderajat lebih tinggi dibahas pada Subbab~\ref{babpolinom}. Dengan Vieta, setiap ekspresi simetris dari akar-akar dapat dihitung tanpa mencari akarnya.
+\begin{soal}
+    Misalkan $\alpha,\beta$ akar-akar $x^2-5x+3=0$. Tentukan $\alpha^2+\beta^2$ dan susunlah persamaan kuadrat yang akar-akarnya $\alpha+\frac1\beta$ dan $\beta+\frac1\alpha$.
+\end{soal}
+\contohS{Dari Vieta, $\alpha+\beta=5$ dan $\alpha\beta=3$, sehingga $\alpha^2+\beta^2=25-6=19$. Untuk akar-akar baru:
+\[\left(\alpha+\tfrac1\beta\right)+\left(\beta+\tfrac1\alpha\right)=(\alpha+\beta)+\frac{\alpha+\beta}{\alpha\beta}=5+\frac53=\frac{20}3,\]
+\[\left(\alpha+\tfrac1\beta\right)\left(\beta+\tfrac1\alpha\right)=\alpha\beta+2+\frac1{\alpha\beta}=3+2+\frac13=\frac{16}3.\]
+Persamaannya $x^2-\frac{20}3x+\frac{16}3=0$, atau $3x^2-20x+16=0$.}
+\begin{soal}[KTOM Agustus 2015]
+    Jika $a$ adalah bilangan real terbesar yang memenuhi $x^2+\dfrac1x=2$, tentukan $a^2+a+1$.
+\end{soal}
+\contohS{Kalikan dengan $x$: $x^3-2x+1=0$. Karena $x=1$ adalah akar, $x^3-2x+1=(x-1)(x^2+x-1)$. Akar-akar $x^2+x-1=0$ adalah $\frac{-1\pm\sqrt5}{2}$, keduanya lebih kecil dari $1$. Jadi, $a=1$ dan $a^2+a+1=3$.}
+
+\section{Nilai Ekstrem Fungsi Kuadrat}
+\begin{sifat}
+    Fungsi $f(x)=ax^2+bx+c$ mencapai nilai ekstremnya di $x=-\frac{b}{2a}$, dengan nilai $-\frac{D}{4a}$. Nilai itu minimum jika $a>0$ dan maksimum jika $a<0$.
+\end{sifat}
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \draw[->] (-1,0)--(5,0) node[right]{$x$};
+  \draw[->] (0,-1)--(0,4.5) node[above]{$y$};
+  \draw[very thick,gbB,domain=-0.3:4.3,samples=60] plot (\x,{0.6*(\x-2)^2+0.8});
+  \draw[dashed] (2,0)--(2,0.8);
+  \fill[gbAksen] (2,0.8) circle (2.5pt);
+  \node[below,font=\scriptsize] at (2,0) {$-\frac{b}{2a}$};
+  \node[right,font=\scriptsize] at (2.1,0.8) {minimum $-\frac{D}{4a}$};
+  \node[font=\scriptsize] at (4.3,4.3) {$a>0$};
+\end{tikzpicture}
+\end{center}
+\begin{soal}
+    Tentukan nilai maksimum $-2x^2+8x+1$.
+\end{soal}
+\contohS{$-2x^2+8x+1=-2(x-2)^2+9\le9$, dengan kesamaan di $x=2$. Nilai maksimumnya $9$.}
+
+\section{Polinom Berderajat Tinggi}\label{babpolinom}
+Polinom menghubungkan aljabar dengan teori bilangan: akar, koefisien, dan sisa pembagian polinom saling terkait melalui Vieta's Formulas, teorema sisa, dan teorema faktor. Bab ini merangkum sifat-sifat dasar polinom dan teknik yang paling sering dipakai pada soal OSK dan OSP.
+
+\subsection{Definisi dan Sifat Dasar}
+\begin{itemize}
+    \item Pangkat-pangkat di dalam polinomial harus berupa bilangan bulat non-negatif.\\
+    Contoh:
+    \begin{itemize}
+        \item $P(x) = 2x^2 + 5x + 2$ adalah polinomial.
+        \item $P(x) = 2x^3 + 3x^{\frac{1}{2}} + 1$ bukanlah polinomial.
+    \end{itemize}
+    \item \textbf{Teorema Fundamental Aljabar:} Polinomial berderajat $n$ memiliki sebanyak $n$ akar kompleks (tidak harus berbeda).
+    \begin{itemize}
+        \item Setiap polinomial derajat ganjil selalu memiliki setidaknya sebuah akar real.
+    \end{itemize}
+    \item Polinomial nol memiliki sebanyak tak hingga akar.
+    \item Polinomial monik adalah polinomial yang memiliki koefisien pangkat tertinggi $1$, atau $a_n = 1$.
+    \item Setiap polinomial $P(x)$ dapat difaktorkan menjadi:
+\begin{equation*}
+P(x) = a_n (x - x_1)(x - x_2) \cdots (x - x_n),
+\end{equation*}
+dengan bilangan $x_1, x_2, \dots, x_n$ adalah akar-akar dari polinomial $P(x)$. Di antara akar-akar ini bisa jadi ada yang sama.
+\item Jika diketahui $P(a) = 0$ untuk suatu bilangan $a$, maka $P(x)=(x - a)Q(x)$ dengan $Q(x)$ juga merupakan polinomial.
+\end{itemize}
+\subsection{Pembagian, Teorema Sisa, dan Vieta Derajat Tinggi}
+\begin{enumerate}
+    \item Untuk setiap polinomial $P(x)$ dan $Q(x)$, hubungan dari derajat keduanya adalah \begin{itemize}
+    \item $\deg(PQ) = \deg(P) + \deg(Q)$
+    \item $\deg(aP + bQ) \leq \max\{\deg(P), \deg(Q)\}$
+\end{itemize}
+\item {\bf Algoritma Pembagian Polinomial: }Diberikan polinomial $P(x)$ dan $Q(x)$ dengan $Q(x)$ bukan polinomial nol, maka terdapat secara unik polinomial $R(x)$ dan $S(x)$ sehingga
+\begin{equation*}
+P(x) = R(x) \cdot Q(x) + S(x),
+\end{equation*}
+dengan $\deg(S) < \deg(Q)$. Polinomial $R(x)$ disebut sebagai hasil bagi dan $S(x)$ disebut sebagai sisa pembagian. Secara khusus, jika $S(x)$ adalah polinomial nol, maka $Q(x)$ disebut sebagai faktor dari $P(x)$.
+\item {\bf Teorema Sisa Pembagian:} Jika polinomial $P(x)$ dibagi oleh $x - a$, maka sisa pembagiannya adalah $P(a)$.
+\item {\bf Teorema Faktor:} Jika $P(a) = 0$, maka $x - a$ adalah faktor dari $P(x)$.
+\item {\bf Pembagian Polinomial dengan Koefisien Bilangan Bulat:} Apabila $P(x)$ merupakan sebuah polinomial dengan koefisien bilangan bulat, maka $x - a$ selalu habis membagi $P(x) - P(a)$ atau dapat dinyatakan dalam bentuk
+\[a - b \mid P(a) - P(b).\]
+\item {\bf Vieta's Formulas: } Diberikan polinomial
+\begin{equation*}
+P(x) = a_n x^n + a_{n-1} x^{n-1} + \cdots + a_0,
+\end{equation*}
+polinomial dengan koefisien kompleks ($a_n \neq 0$), dan misalkan $x_1, x_2, \dots, x_n$ adalah akar-akar dari $P(x)$. Maka:
+\begin{itemize}
+    \item Jumlah seluruh akar: \[x_1 + x_2 + \cdots + x_n = -\frac{a_{n-1}}{a_n}.\]
+    \item Hasil kali seluruh akar: \[x_1 x_2 \cdots x_n = (-1)^n \frac{a_0}{a_n}.\]
+    \item Secara umum, untuk $1 \leq k \leq n$, jumlah seluruh perkalian sebanyak $k$ akar-akar dari polinomial adalah:
+    \begin{equation*}
+    (-1)^k \frac{a_{n-k}}{a_n}.
+    \end{equation*}
+\end{itemize}
+\end{enumerate}
+\begin{soal}
+    Polinom $P(x)$ bersisa $3$ jika dibagi $x-1$ dan bersisa $5$ jika dibagi $x-2$. Tentukan sisanya jika $P(x)$ dibagi $(x-1)(x-2)$.
+\end{soal}
+\contohS{Pembagi berderajat $2$, jadi sisanya berderajat paling tinggi $1$: $P(x)=(x-1)(x-2)H(x)+ax+b$. Teorema sisa memberi $P(1)=a+b=3$ dan $P(2)=2a+b=5$, sehingga $a=2$ dan $b=1$. Sisanya $2x+1$.}
+\begin{soal}
+    Misalkan $a$, $b$, $c$ akar-akar $x^3-3x^2+x+5=0$. Tentukan $a^2+b^2+c^2$ dan $a^3+b^3+c^3$.
+\end{soal}
+\contohS{Menurut Vieta, $a+b+c=3$, $ab+bc+ca=1$, dan $abc=-5$. Maka $a^2+b^2+c^2=(a+b+c)^2-2(ab+bc+ca)=9-2=7$. Karena setiap akar memenuhi $t^3=3t^2-t-5$, jumlahkan untuk ketiga akar:
+\[a^3+b^3+c^3=3(a^2+b^2+c^2)-(a+b+c)-15=21-3-15=3.\]}
+\begin{soal}
+    Buktikan bahwa tidak ada polinom $P$ berkoefisien bulat yang memenuhi $P(1)=2$ dan $P(3)=5$.
+\end{soal}
+\contohS{Untuk polinom berkoefisien bulat, $3-1\mid P(3)-P(1)$, yaitu $2\mid3$. Ini salah, jadi polinom seperti itu tidak ada.}
+\begin{catatan}
+    Sifat $a-b\mid P(a)-P(b)$ berasal dari $a^k-b^k=(a-b)(a^{k-1}+a^{k-2}b+\dots+b^{k-1})$ untuk setiap suku $a_kx^k$. Sifat ini adalah jembatan utama antara polinom dan teori bilangan.
+\end{catatan}
+\subsection{Teknik Menyelesaikan Persamaan Polinom}
+Berikut diberikan beberapa metode dasar dalam menyelesaikan persamaan yang melibatkan suku banyak.
+\begin{enumerate}
+    \item Mencari beberapa nilai tertentu, selanjutnya direduksi derajatnya.
+    \item Membandingkan koefisien antara ruas kiri dan ruas kanan persamaan atau antara suku banyak dicari
+disesuaikan dengan persamaan.
+\end{enumerate}
+\begin{soal}
+    Tentukan semua suku banyak tak nol $P(x)$ yang memenuhi persamaan
+\[
+16P(x^2) = P(2x)^2.
+\]
+\end{soal}
+\contohS{
+
+\textbf{Cara 1:} Diambil substitusi $x = 0$. Diperoleh $P(0) = 0$ atau $16$.
+\begin{itemize}
+    \item [\textbf{1:}] {$P(0) = 0$}. 
+    
+    Diperoleh $P(x) = xQ(x)$ untuk suatu suku banyak $Q$. Disubstitusi ke persamaan diperoleh
+    \[
+    16x^2Q(x^2) = 4x^2Q(2x)^2.
+    \]
+    Dengan demikian diperoleh 
+    \[
+    4Q(x^2) = Q(2x)^2.
+    \]
+    Dengan memisalkan $4Q(x) = R(x)$ diperoleh 
+    \[
+    16R(x^2) = R(2x)^2.
+    \]
+    Jadi, $P(x) = \dfrac{1}{4}xR(x)$, dengan $R$ memenuhi kondisi sama seperti $P$.
+    
+    \item [\textbf{2:}] {$P(0) = 16$}. 
+    
+    Diperoleh $P(x) = xQ(x) + 16$ untuk suatu suku banyak $Q$. Disubstitusi ke persamaan diperoleh
+    \[
+    4xQ(x^2) = xQ(2x)^2 + 16Q(2x).
+    \]
+    Akibatnya $Q(0) = 0$. Misalkan $Q(x) = xQ_1(x)$ untuk suatu suku banyak $Q_1$. Disubstitusi ke persamaan sebelumnya diperoleh
+    \[
+    x^2Q_1(x^2) = x^2Q_1(2x)^2 + 8Q_1(2x).
+    \]
+    Akibatnya $Q_1(0) = 0$, atau dengan kata lain $x$ membagi $Q_1$. Dengan demikian $Q(x) = x^2Q_2(x)$ untuk suatu suku banyak $Q_2$. 
+    
+    Lebih lanjut, misalkan $n$ bilangan asli terbesar sehingga $Q(x) = x^nR(x)$ dengan $R(0) \neq 0$. Disubstitusikan ke persamaan $Q$ diperoleh
+    \[
+    4x^{n+1}R(x^2) = 2^{2n}x^{n+1}R(2x)^2 + 2^{n+4}R(2x),
+    \]
+    yang mengakibatkan $R(0) = 0$. Suatu kontradiksi. Jadi, $Q = 0$ dan $P(x) = 16$.
+\end{itemize}
+
+Dengan demikian, dapat diperoleh bahwa
+\[
+P(x) = 16\left(\frac{1}{4}x\right)^n
+\]
+untuk suatu $n \in \mathbb{N} \cup \{0\}$.
+
+\textbf{Cara 2:} Sebelumnya ditunjukkan klaim berikut:
+
+\textbf{Klaim.} Jika $P(x)^2$ merupakan suku banyak dalam $x^2$, maka salah satu di antara $P(x)$ atau $P(x)/x$ juga suku banyak dalam $x^2$.
+
+\textbf{Bukti.} Misalkan $P(x) = a_nx^n + a_{n-1}x^{n-1} + \dots + a_0$, $a_n \neq 0$. Diperoleh pada $P(x^2)$, koefisien $x^{2n-1}$ adalah $2a_na_{n-1}$, sehingga diperoleh $a_{n-1} = 0$. Selanjutnya, koefisien $x^{2n-3}$ sama dengan $2a_na_{n-3}$, sehingga diperoleh $a_{n-3} = 0$ dan seterusnya. Dengan melanjutkan proses ini diperoleh $a_{n-2k-1} = 0$ untuk setiap $k$. Dengan demikian
+\[
+P(x) = a_nx^n + a_{n-2}x^{n-2} + \dots.
+\]
+
+Terbukti.
+
+Karena $P(x)^2 = 16P\left(\dfrac{x^2}{4}\right)$ suku banyak dalam $x^2$, diperoleh $P(x) = Q(x^2)$ atau $P(x) = xQ(x^2)$.
+
+\begin{itemize}
+    \item [\textbf{1:}] $16Q(x^4) = Q(4x^2)^2$ sehingga, dengan $y=x^2$, diperoleh $16Q(y^2) = Q(4y)^2$.
+    \item [\textbf{2:}] Analog diperoleh $4Q(y^2) = Q(4y)^2$.
+\end{itemize}
+
+Pada masing-masing kasus, dimisalkan $Q(x) = R(x^2)$ atau $Q(x) = xR(x^2)$. Dengan demikian diperoleh
+\[
+P(x) = x^iR(x^{4})
+\]
+untuk suatu $i \in \{0, 1, 2, 3\}$. Dengan mengulangi langkah ini diperoleh 
+\[
+P(x) = x^iS(x^{2^k})
+\]
+untuk setiap $k \in \mathbb{N}$ dan suatu $i \in \{0, 1, 2, \dots, 2^k\}$. Dengan mengambil $k$ dengan $2^k > \deg P$ diperoleh $S$ harus konstan. Dengan demikian
+\[
+P(x) = cx^i
+\]
+untuk suatu $c \in \mathbb{R}$. Dapat ditunjukkan solusi umumnya
+\[
+P(x) = 16\left(\frac{1}{4}x\right)^n
+\]
+untuk suatu $n \in \mathbb{N} \cup \{0\}$.
+}
+
+\section{Latihan Soal}
+\begin{latihan}
+
+
+
+
+
+\item[1] Misalkan $\alpha,\beta$ akar-akar $x^2+3x-5=0$. Tentukan $\alpha^3+\beta^3$.
+    \petunjuk{$\alpha^3+\beta^3=(\alpha+\beta)^3-3\alpha\beta(\alpha+\beta)$.}
+    \sol{Menurut Vieta's Formulas, $\alpha+\beta=-3$ dan $\alpha\beta=-5$. Maka
+    \[\alpha^3+\beta^3=(\alpha+\beta)^3-3\alpha\beta(\alpha+\beta)=-27-3(-5)(-3)=-72.\]}
+    \kunci{$-72$.}
+\item[1] Persamaan $x^2+ax+1=0$ dan $x^2+x+a=0$ mempunyai akar persekutuan, dan $a\ne1$. Tentukan $a$.
+    \petunjuk{Kurangkan kedua persamaan untuk mendapatkan akar persekutuannya.}
+    \sol{Misalkan $r$ akar persekutuan. Mengurangkan kedua persamaan di $x=r$ memberi $(a-1)r+(1-a)=0$, yaitu $(a-1)(r-1)=0$. Karena $a\ne1$, kita peroleh $r=1$. Substitusi ke persamaan kedua: $1+1+a=0$, jadi $a=-2$.}
+    \kunci{$-2$.}
+\item[1] Tentukan nilai minimum $x^2-6x+13$.
+    \petunjuk{Lengkapkan kuadrat.}
+    \sol{Dengan melengkapkan kuadrat, $x^2-6x+13=(x-3)^2+4\ge4$, dan nilai $4$ tercapai di $x=3$. Jadi, nilai minimumnya $4$.}
+    \kunci{$4$.}
+\item[1] Salah satu akar $x^2-9x+c=0$ dua kali akar yang lain. Tentukan $c$.
+    \petunjuk{Misalkan akar-akarnya $r$ dan $2r$; gunakan Vieta.}
+    \sol{Misalkan akar-akarnya $r$ dan $2r$. Menurut Vieta's Formulas, $r+2r=9$, jadi $r=3$, dan $c=r\cdot2r=18$.}
+    \kunci{$18$.}
+\item[1] Ada berapa bilangan bulat $k$ sehingga $x^2+kx+4=0$ tidak mempunyai akar real?
+    \petunjuk{Syaratnya $D<0$.}
+    \sol{Persamaan tidak mempunyai akar real tepat ketika diskriminannya negatif: $k^2-16<0$, yaitu $-4<k<4$. Ada $7$ bilangan bulat di selang ini.}
+    \kunci{$7$.}
+\item[1] Misalkan $\alpha,\beta$ akar-akar $x^2-x-1=0$. Tentukan $\alpha^5+\beta^5$.
+    \petunjuk{Misalkan $s_n=\alpha^n+\beta^n$. Karena $\alpha^2=\alpha+1$, berlaku $s_{n+2}=s_{n+1}+s_n$.}
+    \sol{Misalkan $s_n=\alpha^n+\beta^n$. Setiap akar memenuhi $x^2=x+1$, jadi $x^{n}=x^{n-1}+x^{n-2}$. Menjumlahkan untuk kedua akar memberi $s_n=s_{n-1}+s_{n-2}$. Mulai dari $s_0=2$ dan $s_1=\alpha+\beta=1$, kita peroleh $s_2=3$, $s_3=4$, $s_4=7$, dan $s_5=11$.}
+    \kunci{$11$.}
+\item[1] Selisih kedua akar $x^2-px+12=0$ adalah $1$. Tentukan semua nilai $p$.
+    \petunjuk{$(x_1-x_2)^2=(x_1+x_2)^2-4x_1x_2$.}
+    \sol{Misalkan akar-akarnya $r$ dan $s$. Kuadrat selisihnya adalah $(r-s)^2=(r+s)^2-4rs=p^2-48$. Jadi, $p^2-48=1$, sehingga $p=\pm7$.}
+    \kunci{$p=\pm7$.}
+    %%TAMBAHAN-v3-latihan
+\item[1] Akar-akar $x^2-5x+3=0$ adalah $a$ dan $b$. Tentukan $a^2+b^2$, $\dfrac1a+\dfrac1b$, dan $a^3+b^3$.
+    \petunjuk{$a+b=5$ dan $ab=3$.}
+    \sol{Menurut Vieta's Formulas, $a+b=5$ dan $ab=3$. Maka $a^2+b^2=(a+b)^2-2ab=19$, $\frac1a+\frac1b=\frac{a+b}{ab}=\frac53$, dan $a^3+b^3=(a+b)^3-3ab(a+b)=125-45=80$.}
+    \kunci{$19$, $\frac53$, $80$.}
+\item[1] Tentukan semua $m$ sehingga $x^2+(m-2)x+m+1=0$ mempunyai akar kembar.
+    \petunjuk{Diskriminan nol.}
+    \sol{Akar kembar terjadi tepat ketika diskriminannya nol: $(m-2)^2-4(m+1)=m^2-8m=0$. Jadi, $m=0$ atau $m=8$.}
+    \kunci{$m\in\{0,8\}$.}
+\item[1] Tentukan persamaan kuadrat yang akar-akarnya $2$ lebih besar dari akar-akar $x^2-3x+1=0$.
+    \petunjuk{Jika $y=x+2$, maka $x=y-2$ memenuhi persamaan semula.}
+    \sol{Jika $x$ akar persamaan semula, maka $y=x+2$ akar persamaan baru, jadi $x=y-2$. Substitusi memberi $(y-2)^2-3(y-2)+1=y^2-7y+11$. Persamaan yang dicari adalah $x^2-7x+11=0$.}
+    \kunci{$x^2-7x+11=0$.}
+\item[1] \textbf{(OSN-K 2022)} Jika sisa pembagian $x^{2021} + x^{1011} + x^{506} + x^{258} + x^{127}$ oleh $x^2 - 1$ adalah $Ax + B$, maka nilai $4A + 5B$ adalah $\dots$.
+		\petunjuk{Sisa pembagian oleh $x^2-1$ ditentukan oleh nilai polinom di $x=1$ dan $x=-1$.}
+    \kunci{$22$}
+    \sol{Tulis $f(x)=(x^2-1)Q(x)+Ax+B$. Di $x=1$: $f(1)=5=A+B$. Di $x=-1$: pangkat $2021$, $1011$, $127$ ganjil dan $506$, $258$ genap, sehingga $f(-1)=-1-1+1+1-1=-1=-A+B$. Maka $B=2$ dan $A=3$. Jadi, $4A+5B=12+10=22$.}
+\item[1] \textbf{(KTOM Juli 2021)} Untuk berapa banyak bilangan bulat $n$ persamaan $x^2-nx+10=0$ tidak mempunyai akar real?
+    \petunjuk{Syaratnya diskriminan negatif.}
+    \sol{Persamaan kuadrat tidak mempunyai akar real tepat ketika diskriminannya negatif, yaitu $n^2-40<0$. Untuk bilangan bulat, ini berarti $|n|\le6$, karena $6^2=36<40<49=7^2$. Jadi, ada $13$ nilai $n$, yaitu $-6,-5,\dots,6$.}
+    \kunci{$13$.}
+\item[1] \textbf{(OSK 2023)} Fungsi kuadrat $f(x)=ax^2+bx+c$ memenuhi $f(4)=16$ dan $f(7)=49$, dengan $a\ne1$. Tentukan $\dfrac{c-b}{a-1}$.
+    \petunjuk{Polinom $f(x)-x^2$ bernilai nol di $x=4$ dan $x=7$.}
+    \sol{Polinom $g(x)=f(x)-x^2=(a-1)x^2+bx+c$ berderajat dua (karena $a\ne1$) dan mempunyai akar $4$ dan $7$. Jadi, $g(x)=(a-1)(x-4)(x-7)=(a-1)(x^2-11x+28)$. Bandingkan koefisien: $b=-11(a-1)$ dan $c=28(a-1)$. Jadi,
+    \[\frac{c-b}{a-1}=28+11=39.\]}
+    \kunci{$39$.}
+\item[1] Tentukan $m$ sehingga jumlah kuadrat akar-akar $x^2-(m+1)x+m=0$ minimum, dan tentukan nilai minimum itu.
+    \petunjuk{Jumlah kuadrat akar-akarnya adalah fungsi kuadrat dalam $m$.}
+    \sol{Jumlah kuadratnya $(m+1)^2-2m=m^2+1$, minimum $1$ saat $m=0$. (Akarnya selalu real karena $D=(m-1)^2\ge0$.)}
+    \kunci{$m=0$, nilai minimum $1$.}
+\item[1] \textbf{(Purple Comet MS 2026)} Tentukan banyaknya bilangan bulat $x$ yang memenuhi $x^2+5x-204<0$.
+    \petunjuk{Faktorkan: $x^2+5x-204=(x+17)(x-12)$.}
+    \sol{Karena $x^2+5x-204=(x+17)(x-12)$, ketaksamaan berlaku tepat untuk $-17<x<12$. Bilangan bulatnya adalah $-16,-15,\ldots,11$, sebanyak $28$.}
+    \kunci{$28$}
+\item[1] \textbf{(OSK 2025)} Suatu polinom $P(x)$ memenuhi $P(5b+1)=55b+4$ untuk setiap bilangan asli $b$. Tentukan $P(3)$.
+    \petunjuk{Polinom $Q(x)=P(x)-(11x-7)$ bernilai nol di tak hingga banyak titik.}
+    \sol{Untuk $x=5b+1$ berlaku $55b+4=11(x-1)+4=11x-7$. Jadi, polinom $Q(x)=P(x)-(11x-7)$ bernilai nol di $x=6,11,16,\ldots$, yaitu di tak hingga banyak titik. Polinom tak nol hanya mempunyai berhingga banyak akar, jadi $Q\equiv0$ dan $P(x)=11x-7$. Maka $P(3)=26$.}
+    \kunci{$26$}
+\item[1] \textbf{(OSK 2025)} Tentukan banyaknya bilangan bulat $m$ sehingga persamaan kuadrat $x^2+mx+37=m$ tidak mempunyai akar real.
+    \petunjuk{Syaratnya diskriminan negatif: $m^2-4(37-m)<0$.}
+    \sol{Persamaannya $x^2+mx+(37-m)=0$. Tidak ada akar real jika dan hanya jika $m^2-4(37-m)<0$, yaitu $(m+2)^2<152$. Karena $12^2=144<152<169=13^2$, syaratnya $-12\le m+2\le12$, yaitu $-14\le m\le10$. Banyaknya $25$.}
+    \kunci{$25$}
+\item[1] \textbf{(Olimpiade.org)} Sebuah polinom $p(x)$ bersisa $a$, $b$, dan $c$ jika berturut-turut dibagi $x-a$, $x-b$, dan $x-c$, dengan $a,b,c$ berbeda. Tentukan sisa pembagian $p(x)$ oleh $(x-a)(x-b)(x-c)$.
+    \petunjuk{Sisanya $r(x)$ berderajat paling tinggi $2$, dan $r(a)=a$, $r(b)=b$, $r(c)=c$.}
+    \sol{Sisanya adalah $x$.
+
+    Tulis $p(x)=(x-a)(x-b)(x-c)h(x)+r(x)$ dengan $\deg r\le2$. Menurut teorema sisa, $r(a)=p(a)=a$, $r(b)=b$, dan $r(c)=c$. Jadi, polinom $r(x)-x$, yang derajatnya paling tinggi $2$, mempunyai tiga akar berbeda $a,b,c$. Polinom seperti itu haruslah polinom nol, jadi $r(x)=x$.}
+    \kunci{$x$}
+\item[1] \textbf{(Olimpiade.org)} Misalkan $a,b,c$ akar-akar $P(x)=1+x+x^2+x^3$. Tentukan nilai $a^{2007}+b^{2003}+c^{1999}$.
+    \petunjuk{Faktorkan $P(x)=(1+x)(1+x^2)$.}
+    \petunjuk{Ketiga pangkat bersisa $3$ jika dibagi $4$.}
+    \sol{Jawabannya $-1$.
+
+    Karena $P(x)=(1+x)(1+x^2)$, akar-akarnya $-1$, $i$, dan $-i$ dalam suatu urutan. Masing-masing akar $r$ memenuhi $r^4=1$, dan $2007$, $2003$, $1999$ semuanya bersisa $3$ jika dibagi $4$. Jadi, apa pun urutannya, jumlah yang ditanyakan sama dengan
+    \[(-1)^3+i^3+(-i)^3=-1-i+i=-1.\]}
+    \kunci{$-1$}
+\item[1] \textbf{(Olimpiade.org)} Polinom $1-x+x^2-x^3+\cdots+x^{16}-x^{17}$ dapat ditulis sebagai $a_0+a_1y+a_2y^2+\cdots+a_{17}y^{17}$ dengan $y=x+1$. Tentukan $a_2$.
+    \petunjuk{Polinom itu sama dengan $\frac{1-x^{18}}{1+x}$.}
+    \sol{Jawabannya $a_2=816$.
+
+    Deret geometri memberi $1-x+x^2-\cdots-x^{17}=\frac{1-x^{18}}{1+x}=\frac{1-(y-1)^{18}}y$. Koefisien $y^2$ dari bentuk ini sama dengan koefisien $y^3$ dari $-(y-1)^{18}$, yaitu $-\binom{18}3(-1)^{15}=\binom{18}3=816$.}
+    \kunci{$816$}
+\item[2] \textbf{(AIME 1983)} Tentukan hasil kali akar-akar real dari $x^2+18x+30=2\sqrt{x^2+18x+45}$.
+    \petunjuk{Misalkan $y=\sqrt{x^2+18x+45}\ge0$. Persamaan menjadi persamaan kuadrat dalam $y$.}
+    \sol{Misalkan $y=\sqrt{x^2+18x+45}$, jadi $y\ge0$ dan $x^2+18x+30=y^2-15$. Persamaan menjadi $y^2-15=2y$, yaitu $(y-5)(y+3)=0$. Karena $y\ge0$, $y=5$.
+
+    Jadi, $x^2+18x+45=25$, yaitu $x^2+18x+20=0$. Diskriminannya $324-80>0$, jadi kedua akarnya real, dan keduanya memenuhi persamaan semula karena untuk keduanya $y=5$. Menurut Vieta's Formulas, hasil kalinya $20$.}
+    \kunci{$20$.}
+\item[2] Diketahui polinomial $P(x)$ jika dibagi dengan $x^2 - 49$ bersisa $2bx - a + 1$ dan jika dibagi dengan $2x^2 - 7x - 9$ bersisa $ax - b$. Jika $P\left(\dfrac{9}{2}\right) + P(7) = 2$ dan $2P(-1) = P(-7)$. Maka selisih dari $a$ dan $b$ dapat dinyatakan dengan $\frac{p}{q}$, di mana $p$ dan $q$ bilangan asli yang saling relatif prima. Tentukan nilai $q - p$.
+		\petunjuk{Gunakan teorema sisa di akar-akar pembagi: $x=\pm7$, $x=-1$, dan $x=\frac92$.}
+    \kunci{$9$}
+    \sol{Karena $x^2-49=(x-7)(x+7)$ dan $2x^2-7x-9=(2x-9)(x+1)$, teorema sisa memberikan $P(7)=14b-a+1$, $P(-7)=-14b-a+1$, $P\left(\frac92\right)=\frac{9a}{2}-b$, dan $P(-1)=-a-b$. Dari $P\left(\frac92\right)+P(7)=2$ diperoleh $7a+26b=2$, dan dari $2P(-1)=P(-7)$ diperoleh $a=12b-1$. Maka $110b=9$, sehingga $b=\frac{9}{110}$ dan $a=-\frac{2}{110}$. Selisihnya $|a-b|=\frac{11}{110}=\frac1{10}$, jadi $p=1$, $q=10$, dan $q-p=9$.}
+\item[2] Tentukan jumlah semua bilangan real $x$ yang memenuhi $\left(x^2-5x+5\right)^{x^2-9x+20}=1$.
+    \petunjuk{Ada tiga kemungkinan: pangkatnya $0$ (dengan basis tak nol), basisnya $1$, atau basisnya $-1$ dengan pangkat genap.}
+    \sol{Pangkat $0$: $x^2-9x+20=0$, $x\in\{4,5\}$ (basis di titik itu $1$ dan $5$, tak nol). Basis $1$: $x^2-5x+4=0$, $x\in\{1,4\}$. Basis $-1$: $x^2-5x+6=0$, $x\in\{2,3\}$; pangkatnya $6$ dan $2$, keduanya genap. Himpunan solusinya $\{1,2,3,4,5\}$ dengan jumlah $15$.}
+    \kunci{$15$.}
+\item[2] \textbf{(KTOM Juli 2015)} Misalkan $r,s,t$ akar-akar $p(x)=x^3-x-127$. Tentukan nilai \[\left(r+\frac1s\right)\left(s+\frac1t\right)\left(t+\frac1r\right).\]
+    \petunjuk{Jabarkan hasil kalinya menjadi $rst+(r+s+t)+\left(\frac1r+\frac1s+\frac1t\right)+\frac1{rst}$.}
+    \sol{Menurut Vieta's Formulas, $r+s+t=0$, $rs+st+tr=-1$, dan $rst=127$. Jabarkan hasil kalinya: $\left(r+\frac1s\right)\left(s+\frac1t\right)=rs+\frac rt+1+\frac1{st}$, lalu kalikan dengan $t+\frac1r$ dan kelompokkan:
+    \[\left(r+\frac1s\right)\left(s+\frac1t\right)\left(t+\frac1r\right)=rst+(r+s+t)+\left(\frac1r+\frac1s+\frac1t\right)+\frac1{rst}.\]
+    Karena $\frac1r+\frac1s+\frac1t=\frac{rs+st+tr}{rst}=-\frac1{127}$, nilainya $127+0-\frac1{127}+\frac1{127}=127$.}
+    \kunci{$127$.}
+\item[2] Akar-akar $x^2-2015x+1=0$ adalah $a$ dan $b$. Tentukan $\sqrt a+\sqrt b$.
+    \petunjuk{Kedua akar positif. Kuadratkan $\sqrt a+\sqrt b$.}
+    \sol{Menurut Vieta's Formulas, $a+b=2015$ dan $ab=1$. Karena hasil kali dan jumlahnya positif, kedua akar positif, sehingga $\sqrt a$ dan $\sqrt b$ terdefinisi. Maka $(\sqrt a+\sqrt b)^2=a+b+2\sqrt{ab}=2015+2=2017$, dan karena $\sqrt a+\sqrt b>0$, nilainya $\sqrt{2017}$.}
+    \kunci{$\sqrt{2017}$.}
+\item[2] \textbf{(KSN-K 2021)} Bilangan asli $n$ dikatakan \emph{menarik} apabila terdapat polinomial dengan koefisien bilangan bulat $P(x)$ yang memenuhi $P(7) = 2021$ dan $P(n) = 2045$. Banyak bilangan prima yang \emph{menarik} adalah $\dots$.
+		\petunjuk{$n-7$ membagi $P(n)-P(7)=24$.}
+\petunjuk{Sebaliknya, untuk setiap $n$ dengan $n-7\mid24$ ada polinom linear yang memenuhi.}
+    \kunci{$6$}
+    \sol{Untuk polinom berkoefisien bulat, $n-7\mid P(n)-P(7)=24$. Sebaliknya, jika $n-7\mid24$, polinom $P(x)=2021+\frac{24}{n-7}(x-7)$ berkoefisien bulat dan memenuhi syarat. Jadi, $n$ menarik jika dan hanya jika $n-7\in\{\pm1,\pm2,\pm3,\pm4,\pm6,\pm8,\pm12,\pm24\}$. Bilangan prima di antaranya: $n=3,5,11,13,19,31$. Jadi, ada $6$ bilangan prima yang menarik.}
+\item[2] Diberikan sebuah polinomial berderajat $5$ yang memenuhi $P(1) = 10$, $P(2) = 20$, $P(3) = 30$, $P(4) = 40$, $P(5) = 50$, dan $P(0) = -12$. Tentukan nilai $P(6)$.
+		\petunjuk{Polinom $Q(x)=P(x)-10x$ punya akar $1,2,3,4,5$.}
+\petunjuk{Tulis $Q(x)=c(x-1)(x-2)\cdots(x-5)$, lalu gunakan $P(0)=-12$.}
+    \kunci{$72$}
+    \sol{Polinom $Q(x)=P(x)-10x$ berderajat $5$ dan berakar $1,2,3,4,5$, sehingga $Q(x)=c(x-1)(x-2)(x-3)(x-4)(x-5)$. Dari $Q(0)=-12=-120c$ diperoleh $c=\frac1{10}$. Maka $P(6)=60+\frac{1}{10}\cdot5!=60+12=72$.}
+\item[2] Misalkan $P(x)$ polinomial kuadrat dengan koefisien bilangan bulat sehingga $P(2019) = 9012$. Nilai terkecil dari $P(19)$ yang mungkin jika $P(19)$ bilangan asli adalah $\dots$.
+		\petunjuk{$2019-19=2000$ membagi $P(2019)-P(19)$.}
+\petunjuk{Dari petunjuk sebelumnya, $P(19)\equiv9012\pmod{2000}$.}
+    \kunci{$1012$}
+    \sol{Untuk polinom berkoefisien bulat, $2019-19=2000\mid P(2019)-P(19)$, sehingga $P(19)\equiv9012\equiv1012\pmod{2000}$. Bilangan asli terkecil dengan sisa ini adalah $1012$, dan nilai ini tercapai oleh $P(x)=(x-2019)(x-15)+9012$, karena $P(19)=(-2000)(4)+9012=1012$. Jadi, nilai terkecilnya $1012$.}
+\item[2] $P(x)$ adalah polinomial tak nol sehingga $(x - 1)P(x + 1) = (x + 2)P(x)$ untuk setiap real $x$, dan $\left[P(2)\right]^2 = P(3)$. Maka $P\left(\dfrac{7}{2}\right) = \dfrac{m}{n}$, di mana $m$ dan $n$ adalah bilangan asli yang saling relatif prima. Tentukan nilai $m + n$.
+		\petunjuk{Substitusi $x=1$, $x=-2$, dan $x=0$ untuk menemukan akar-akar $P$.}
+\petunjuk{Tunjukkan $P(x)=c\,x(x-1)(x+1)$, lalu gunakan $P(2)^2=P(3)$.}
+    \kunci{$109$}
+    \sol{Substitusi $x=1$ memberi $P(1)=0$; $x=-2$ memberi $P(-1)=0$; lalu $x=0$ memberi $-P(1)=2P(0)$, sehingga $P(0)=0$. Tulis $P(x)=x(x-1)(x+1)Q(x)$. Substitusi ke persamaan dan coret faktor bersama: $Q(x+1)=Q(x)$, sehingga $Q$ konstan, katakanlah $c\ne0$. Dari $P(2)^2=P(3)$: $(6c)^2=24c$, sehingga $c=\frac23$. Maka $P\left(\frac72\right)=\frac23\cdot\frac72\cdot\frac52\cdot\frac92=\frac{105}{4}$. Jadi, $m+n=109$.}
+\item[2] Misalkan $a$ adalah bilangan real sehingga polinomial $p(x) = x^4 + 4x + a$ habis dibagi oleh $(x - c)^2$ untuk suatu bilangan real $c$. Tentukan nilai $a$.
+		\petunjuk{$c$ adalah akar ganda, sehingga $p(c)=0$ dan $p'(c)=0$ (atau bandingkan koefisien).}
+    \kunci{$3$}
+    \sol{Jika $(x-c)^2\mid p(x)$, maka $c$ akar ganda, sehingga $p(c)=0$ dan $p'(c)=0$. Dari $p'(c)=4c^3+4=0$ diperoleh $c=-1$. Maka $p(-1)=1-4+a=0$, sehingga $a=3$. (Memang $x^4+4x+3=(x+1)^2(x^2-2x+3)$.)}
+\item[2] Misalkan $P(x)$ suatu polinom berderajat 4 yang memiliki nilai maksimum 2018 di $x = 0$ dan $x = 2$. Jika $P(1) = 2017$, tentukan nilai $P(3)$.
+		\petunjuk{Polinom $2018-P(x)$ tak negatif dan bernilai nol di $x=0$ dan $x=2$, jadi keduanya akar ganda.}
+\petunjuk{Dari petunjuk sebelumnya, $P(x)=2018-c\,x^2(x-2)^2$.}
+    \kunci{$2009$}
+    \sol{Polinom $Q(x)=2018-P(x)$ berderajat $4$, tak negatif, dan bernilai nol di $x=0$ dan $x=2$. Akar yang tidak ganda akan membuat $Q$ berganti tanda, jadi keduanya akar ganda, sehingga $Q(x)=c\,x^2(x-2)^2$. Dari $P(1)=2017$ diperoleh $c=1$. Jadi, $P(3)=2018-9\cdot1=2009$.}
+\item[2] Tentukan bilangan asli $n$ terkecil di mana $n > 2022$ sehingga $x^2 - x + 1$ adalah faktor dari $x^n + x - 1$.
+		\petunjuk{Akar $\omega$ dari $x^2-x+1$ memenuhi $\omega^3=-1$, sehingga $\omega^6=1$.}
+\petunjuk{Syaratnya menjadi $\omega^n=1-\omega=-\omega^2=\omega^5$.}
+    \kunci{$2027$}
+    \sol{Misalkan $\omega$ akar $x^2-x+1$. Karena $x^3+1=(x+1)(x^2-x+1)$, $\omega^3=-1$ dan $\omega^6=1$, dengan $\omega$ akar primitif keenam dari satu. Syaratnya $\omega^n=1-\omega=-\omega^2=\omega^5$ (berlaku juga untuk akar konjugatnya), yaitu $n\equiv5\pmod6$. Karena $2022\equiv0\pmod6$, bilangan terkecil yang lebih dari $2022$ adalah $2027$.}
+\item[2] Misalkan $s_k = x_1^k + x_2^k + x_3^k$ di mana $x_1$, $x_2$, dan $x_3$ adalah akar-akar dari $x^3 - 5x^2 + 8x - 13 = 0$. Misalkan $a$, $b$, dan $c$ adalah bilangan real dan $s_{k+1} = as_k + bs_{k-1} + cs_{k-2}$ untuk setiap bilangan asli $k \geq 2$. Tentukan nilai $a + b + c$.
+		\petunjuk{Setiap akar memenuhi $x^3=5x^2-8x+13$. Kalikan dengan $x^{k-2}$ lalu jumlahkan untuk ketiga akar.}
+    \kunci{$10$}
+    \sol{Setiap akar memenuhi $x_i^3=5x_i^2-8x_i+13$. Kalikan dengan $x_i^{k-2}$ dan jumlahkan untuk $i=1,2,3$: $s_{k+1}=5s_k-8s_{k-1}+13s_{k-2}$. Jadi, $a+b+c=5-8+13=10$.}
+\item[2] Misalkan $P(x)$ suatu polinom sehingga $P(x) + 8x = P(x - 2) + 6x^2$. Jika $P(1) = 1$, tentukan nilai $P(2)$.
+		\petunjuk{$P(x)-P(x-2)=6x^2-8x$ berderajat $2$, jadi $P$ berderajat $3$.}
+\petunjuk{Misalkan $P(x)=ax^3+bx^2+cx+d$ dan bandingkan koefisien.}
+    \kunci{$9$}
+    \sol{Karena $P(x)-P(x-2)=6x^2-8x$ berderajat $2$, $P$ berderajat $3$. Tulis $P(x)=ax^3+bx^2+cx+d$. Maka $P(x)-P(x-2)=6ax^2+(4b-12a)x+(8a-4b+2c)$. Bandingkan koefisien: $a=1$, $b=1$, $c=-2$. Dari $P(1)=1$ diperoleh $d=1$. Jadi, $P(2)=8+4-4+1=9$.}
+\item[2] Diketahui $a$, $b$, $c$ akar-akar dari persamaan $x^3 - 5x^2 - 9x + 10 = 0$. Jika suku banyak $P(x) = Ax^3 + Bx^2 + Cx - 2015$ memenuhi $P(a) = b + c$, $P(b) = a + c$, $P(c) = a + b$, tentukan nilai $A + B + C$.
+		\petunjuk{Karena $a+b+c=5$, polinom $P(x)+x-5$ bernilai nol di $a$, $b$, dan $c$.}
+\petunjuk{Dari petunjuk sebelumnya, $P(x)+x-5=A(x^3-5x^2-9x+10)$. Bandingkan suku konstan.}
+    \kunci{$2625$}
+    \sol{Karena $a+b+c=5$, syaratnya menjadi $P(t)=5-t$ untuk $t=a,b,c$. Polinom $P(x)+x-5$ berderajat $3$ (koefisien utamanya $A$) dan berakar $a,b,c$, sehingga $P(x)+x-5=A(x^3-5x^2-9x+10)$. Bandingkan suku konstan: $-2015-5=10A$, jadi $A=-202$. Bandingkan koefisien $x^2$: $B=-5A=1010$; bandingkan koefisien $x$: $C+1=-9A=1818$, jadi $C=1817$. Jadi, $A+B+C=-202+1010+1817=2625$.}
+\item[2] Misalkan $a$, $b$, dan $c$ adalah akar-akar dari $x^3 - (p+1)x^2 + px + 12 = 0$ di mana $p$ bilangan real. Jika $(a - 2)^3 + (b - 2)^3 + (c - 2)^3 = -18$, tentukan nilai $3p$.
+		\petunjuk{Bilangan $a-2$, $b-2$, $c-2$ adalah akar dari polinom $Q(y)=P(y+2)$.}
+\petunjuk{Gunakan identitas $u^3+v^3+w^3-3uvw=(u+v+w)(\dots)$ atau rumus Newton.}
+    \kunci{$15$}
+    \sol{Menurut Vieta, $a+b+c=p+1$, $ab+bc+ca=p$, $abc=-12$. Maka $\sum a^2=(p+1)^2-2p=p^2+1$ dan $\sum a^3=(p+1)^3-3p(p+1)-36$. Jabarkan:
+\[\sum(a-2)^3=\sum a^3-6\sum a^2+12\sum a-24=p^3-6p^2+12p-53.\]
+Dari $p^3-6p^2+12p-53=-18$ diperoleh $(p-2)^3=27$, sehingga $p=5$. Jadi, $3p=15$.}
+\item[2] Misalkan $x_1$, $x_2$, $x_3$, dan $x_4$ adalah akar-akar dari $x^4 - x^3 - x^2 - 1 = 0$. Tentukan nilai
+    \[
+    P(x_1) + P(x_2) + P(x_3) + P(x_4)
+    \]
+    di mana $P(x) = x^6 - x^5 - x^3 - x^2 - x$.
+		\petunjuk{Bagi $P(x)$ dengan $x^4-x^3-x^2-1$. Sisanya adalah $x^4-x^3-x$, dan di akar-akarnya bernilai $x^2-x+1$.}
+\petunjuk{Gunakan Vieta untuk menghitung $\sum x_i$ dan $\sum x_i^2$.}
+    \kunci{$6$}
+    \sol{Pembagian $P(x)$ oleh $f(x)=x^4-x^3-x^2-1$ menghasilkan $P(x)=(x^2+1)f(x)+(x^2-x+1)$. Karena $f(x_i)=0$, maka $P(x_i)=x_i^2-x_i+1$. Menurut Vieta, $\sum x_i=1$ dan $\sum_{i<j}x_ix_j=-1$, sehingga $\sum x_i^2=1+2=3$. Jadi, $\sum P(x_i)=3-1+4=6$.}
+\item[2] \textbf{(KTOM Agustus 2020)} Misalkan $A$ jumlah semua bilangan real $r$ sehingga $x^3+3x^2-r$ dapat ditulis sebagai $(x-a)^2(x-b)$ untuk suatu bilangan real $a$ dan $b$. Tentukan $\lfloor A\rfloor$.
+    \petunjuk{Akar ganda $a$ juga akar turunan $3x^2+6x$.}
+    \sol{Jika $p(x)=x^3+3x^2-r$ mempunyai akar ganda $a$, maka $a$ juga akar $p'(x)=3x^2+6x$, jadi $a=0$ atau $a=-2$.
+
+    Untuk $a=0$, $p(0)=0$ memberi $r=0$, dan memang $x^3+3x^2=x^2(x+3)$. Untuk $a=-2$, $p(-2)=0$ memberi $r=4$, dan memang $x^3+3x^2-4=(x+2)^2(x-1)$. Jadi, $A=0+4=4$ dan $\lfloor A\rfloor=4$.}
+    \kunci{$4$.}
+\item[2] \textbf{(KTOM Oktober 2020)} Bilangan real $a$, $b$ adalah akar-akar $x^2+px+q=0$, sedangkan $p$, $q$ adalah akar-akar $x^2+ax+b=0$. Misalkan $S=a+b+p+q$ dan $X$ jumlah semua nilai $S$ yang mungkin. Tentukan $|X|$.
+    \petunjuk{Tuliskan keempat persamaan Vieta. Tunjukkan bahwa $S=q$ dan $S=b$.}
+    \sol{Vieta's Formulas memberi $a+b=-p$, $ab=q$, $p+q=-a$, dan $pq=b$. Dari persamaan pertama, $S=(a+b)+p+q=q$. Dari persamaan ketiga, $S=a+b+(p+q)=b$. Jadi, $b=q$.
+
+    Substitusi $q=b$ ke $ab=q$ dan $pq=b$ memberi $b(a-1)=0$ dan $b(p-1)=0$.
+    \begin{itemize}
+    \item Jika $b=0$, maka $q=0$ dan $S=0$. Ini memang mungkin, misalnya $a=-1$, $b=0$, $p=1$, $q=0$.
+    \item Jika $b\ne0$, maka $a=p=1$. Dari $a+b=-p$ diperoleh $b=-2=q$, dan $p+q=-1=-a$ terpenuhi. Di sini $S=-2$.
+    \end{itemize}
+    Nilai $S$ yang mungkin adalah $0$ dan $-2$, sehingga $X=-2$ dan $|X|=2$.}
+    \kunci{$2$.}
+\item[2] \textbf{(OSK 2023)} $P(x)$ adalah polinom berkoefisien bulat dengan $P(r_1)=P(r_2)=220$, di mana $r_1$ dan $r_2$ akar-akar $x^2+x-25=0$. Tentukan sisa pembagian $P(1)$ oleh $23$.
+    \petunjuk{$x^2+x-25$ membagi $P(x)-220$, dan hasil baginya berkoefisien bulat karena pembaginya monik.}
+    \sol{Akar $r_1$ dan $r_2$ berbeda. Bagi $P(x)-220$ dengan $x^2+x-25$. Karena pembagi ini monik dan berkoefisien bulat, hasil bagi $Q(x)$ dan sisa $R(x)=\alpha x+\beta$ juga berkoefisien bulat:
+    \[P(x)-220=(x^2+x-25)Q(x)+\alpha x+\beta.\]
+    Substitusi $x=r_1$ dan $x=r_2$ memberi $\alpha r_1+\beta=\alpha r_2+\beta=0$, dan karena $r_1\ne r_2$, $\alpha=\beta=0$. Jadi, $P(1)=220+(1+1-25)Q(1)=220-23Q(1)$, dan $P(1)\equiv220\equiv13\pmod{23}$.}
+    \kunci{$13$.}
+\item[2] \textbf{(Purple Comet MS 2026)} Bilangan bulat $m$ dan $n$ membuat polinom $10x^2+mx+n$ mempunyai akar-akar rasional $x_1,x_2$ yang memenuhi $(x_1+1)(x_2+1)=1$. Tentukan nilai terbesar $m+n$.
+    \petunjuk{Vieta's Formulas mengubah syaratnya menjadi $m=n$. Lalu diskriminan $m^2-40m$ harus kuadrat sempurna.}
+    \sol{Syaratnya $x_1x_2+x_1+x_2=0$. Menurut Vieta's Formulas, $\frac n{10}-\frac m{10}=0$, jadi $m=n$. Akar-akarnya rasional tepat ketika diskriminan $m^2-40m$ kuadrat sempurna, misalnya $k^2$ dengan $k\ge0$. Maka
+    \[(m-20)^2-k^2=400,\quad\text{yaitu}\quad(m-20-k)(m-20+k)=400.\]
+    Kedua faktor berjumlah $2(m-20)$, jadi berparitas sama, dan karena hasil kalinya genap, keduanya genap. Agar $m$ terbesar, jumlah kedua faktor harus terbesar: pasangan $(2,200)$ memberi $m-20=101$, yaitu $m=121$. Periksa: $121^2-40\cdot121=121\cdot81=99^2$. Jadi, $m+n=242$.}
+    \kunci{$242$.}
+\item[2] \textbf{(KTOM Agustus 2020)} Tentukan bilangan asli terkecil $n$ sehingga polinom
+    \[P_n(x)=x^{2n}+3\left(x^{2n-1}+x^{2n-2}+\dots+x+1\right)\]
+    mempunyai setidaknya satu akar real.
+    \petunjuk{Kalikan dengan $x-1$: akar real $P_n$ adalah akar $x^{2n}(x+2)=3$ selain $x=1$. Untuk $-2<x<0$, batasi $|x|^{2n}(2-|x|)$ dengan AM-GM.}
+    \sol{\textit{Rencana.} Kita ubah $P_n(x)=0$ menjadi persamaan yang lebih sederhana, lalu mencari nilai maksimum ruas kirinya.
+
+    Untuk $x\ne1$, deret geometri memberi $(x-1)P_n(x)=x^{2n}(x-1)+3(x^{2n}-1)=x^{2n}(x+2)-3$. Karena $P_n(1)=6n+1\ne0$, akar real $P_n$ tepat sama dengan solusi $x\ne1$ dari $g(x)=x^{2n}(x+2)=3$.
+
+    Untuk $x\ge0$, semua suku $P_n(x)$ positif, jadi tidak ada akar. Untuk $x\le-2$, $g(x)\le0<3$. Tinggal selang $-2<x<0$. Tulis $u=-x\in(0,2)$, sehingga $g=u^{2n}(2-u)$. Menurut AM-GM pada $2n$ salinan $\frac u{2n}$ dan satu salinan $2-u$, yang jumlahnya $2$,
+    \[\left(\frac u{2n}\right)^{2n}(2-u)\le\left(\frac2{2n+1}\right)^{2n+1},\quad\text{sehingga}\quad g\le(2n)^{2n}\left(\frac2{2n+1}\right)^{2n+1},\]
+    dengan kesamaan ketika $u=\frac{4n}{2n+1}$.
+
+    Untuk $n=1$ batas ini $\frac{32}{27}<3$, dan untuk $n=2$ batas ini $\frac{8192}{3125}<3$. Jadi, $P_1$ dan $P_2$ tidak mempunyai akar real. Untuk $n=3$, nilai maksimumnya $6^6\left(\frac27\right)^7=\frac{5971968}{823543}>7>3$, dicapai di $x=-\frac{12}7$. Karena $g(0)=0<3$ dan $g$ kontinu, ada $x\in\left(-\frac{12}{7},0\right)$ dengan $g(x)=3$, yang merupakan akar $P_3$. Jadi, $n$ terkecil adalah $3$.}
+    \kunci{$n=3$.}
+\item[2] \textbf{(NIMO 2016)} Polinom kuadrat monik $f$ grafiknya menyinggung garis $y=-5x+6$ dan garis $y=x-1$. Jumlah koefisien $f$ adalah $\frac pq$ dengan $p,q$ bilangan asli yang relatif prima. Tentukan $100p+q$.
+    \petunjuk{Untuk $f(x)=x^2+bx+c$, menyinggung garis $y=mx+k$ berarti $x^2+(b-m)x+(c-k)=0$ mempunyai diskriminan nol.}
+    \sol{Misalkan $f(x)=x^2+bx+c$. Menyinggung kedua garis berarti
+    \[(b+5)^2=4(c-6)\qquad\text{dan}\qquad(b-1)^2=4(c+1).\]
+    Kurangkan: $(b+5)^2-(b-1)^2=-28$, yaitu $12b+24=-28$, sehingga $b=-\frac{13}3$. Lalu $4(c+1)=\frac{256}9$, jadi $c=\frac{55}9$. Jumlah koefisiennya $f(1)=1-\frac{39}9+\frac{55}9=\frac{25}9$. Jadi, $100p+q=2509$.}
+    \kunci{$2509$}
+\item[2] \textbf{(NIMO 2016)} Polinom pangkat tiga $P$ memenuhi $P(11)=11$, $P(12)=12$, $P(13)=14$, dan $P(14)=15$. Tentukan $P(15)$.
+    \petunjuk{Polinom $Q(x)=P(x)-x$ mempunyai akar $11$ dan $12$. Tulis $Q(x)=(x-11)(x-12)(\alpha x+\beta)$.}
+    \sol{Polinom $Q(x)=P(x)-x$ berderajat tiga dan bernilai nol di $11$ dan $12$, jadi $Q(x)=(x-11)(x-12)(\alpha x+\beta)$. Dari $Q(13)=1$ dan $Q(14)=1$ diperoleh $2(13\alpha+\beta)=1$ dan $6(14\alpha+\beta)=1$. Maka $\alpha=\frac16-\frac12=-\frac13$ dan $\beta=\frac12+\frac{13}3=\frac{29}6$. Akibatnya $Q(15)=4\cdot3\cdot\left(-5+\frac{29}6\right)=-2$, dan $P(15)=15-2=13$.}
+    \kunci{$13$}
+\item[2] \textbf{(Purple Comet HS 2021)} Bilangan real tak nol $a$ dan $b$ membuat akar-akar $x^2+ax+b$ adalah $3a$ dan $3b$. Jika $a-b=\frac mn$ dengan $m,n$ bilangan asli yang relatif prima, tentukan $m+n$.
+    \petunjuk{Gunakan Vieta: $3a+3b=-a$ dan $9ab=b$.}
+    \sol{Menurut Vieta, $3a+3b=-a$ dan $3a\cdot3b=b$. Karena $b\ne0$, persamaan kedua memberi $a=\frac19$, lalu persamaan pertama memberi $b=-\frac43a=-\frac4{27}$. Maka $a-b=\frac3{27}+\frac4{27}=\frac7{27}$, dan $m+n=34$.}
+    \kunci{$34$}
+\item[2] \textbf{(Olimpiade.org)} Misalkan $t_1,t_2,t_3$ akar-akar $x^3+ax^2+bx+c=0$. Tentukan persamaan kubik yang akar-akarnya $t_1^3$, $t_2^3$, dan $t_3^3$.
+    \petunjuk{Dari Vieta, $t_1+t_2+t_3=-a$, $t_1t_2+t_2t_3+t_3t_1=b$, $t_1t_2t_3=-c$.}
+    \petunjuk{Pakai $u^3+v^3+w^3=(u+v+w)^3-3(u+v+w)(uv+vw+wu)+3uvw$, baik untuk $u=t_1$ maupun untuk $u=t_1t_2$.}
+    \sol{Persamaannya $x^3+(a^3-3ab+3c)x^2+(b^3-3abc+3c^2)x+c^3=0$.
+
+    Dengan Vieta, $e_1=t_1+t_2+t_3=-a$, $e_2=t_1t_2+t_2t_3+t_3t_1=b$, dan $e_3=t_1t_2t_3=-c$. Gunakan identitas $u^3+v^3+w^3=(u+v+w)^3-3(u+v+w)(uv+vw+wu)+3uvw$.
+    \begin{itemize}
+        \item Jumlah akar baru: $t_1^3+t_2^3+t_3^3=e_1^3-3e_1e_2+3e_3=-a^3+3ab-3c$.
+        \item Jumlah hasil kali dua akar baru: terapkan identitas pada $u=t_1t_2$, $v=t_2t_3$, $w=t_3t_1$. Di sini $u+v+w=e_2$, $uv+vw+wu=e_1e_3$, dan $uvw=e_3^2$, jadi hasilnya $e_2^3-3e_1e_2e_3+3e_3^2=b^3-3abc+3c^2$.
+        \item Hasil kali akar baru: $e_3^3=-c^3$.
+    \end{itemize}
+    Dengan Vieta lagi, persamaannya $x^3-(-a^3+3ab-3c)x^2+(b^3-3abc+3c^2)x-(-c^3)=0$.}
+    \kunci{$x^3+(a^3-3ab+3c)x^2+(b^3-3abc+3c^2)x+c^3=0$}
+\item[2] \textbf{(Olimpiade.org)} Polinom $f(x)$ berderajat $8$ memenuhi $f(m)=\frac1m$ untuk $m=1,2,\ldots,9$. Tentukan $f(10)$.
+    \petunjuk{Polinom $g(x)=xf(x)-1$ berderajat $9$ dan mempunyai akar $1,2,\ldots,9$.}
+    \sol{Jawabannya $f(10)=\frac15$.
+
+    Polinom $g(x)=xf(x)-1$ berderajat $9$ dan bernilai nol di $x=1,2,\ldots,9$, jadi $g(x)=k(x-1)(x-2)\cdots(x-9)$ untuk suatu konstanta $k$. Substitusi $x=0$ memberi $-1=k\cdot(-1)^9\,9!$, jadi $k=\frac1{9!}$. Maka $10f(10)-1=g(10)=\frac{9!}{9!}=1$, sehingga $f(10)=\frac2{10}=\frac15$.}
+    \kunci{$\frac15$}
+\item[2] \textbf{(Olimpiade.org)} Diberikan $P(x)=x^4+ax^3+bx^2+cx+d$ dengan $P(1)=827$, $P(2)=1654$, dan $P(3)=2481$. Tentukan nilai $\frac14\bigl(P(9)+P(-5)\bigr)$.
+    \petunjuk{Perhatikan bahwa $P(k)=827k$ untuk $k=1,2,3$.}
+    \sol{Jawabannya $2003$.
+
+    Polinom $P(x)-827x$ monik berderajat $4$ dan mempunyai akar $1,2,3$, jadi $P(x)=827x+(x-1)(x-2)(x-3)(x-r)$ untuk suatu $r$. Maka
+    \[P(9)+P(-5)=827\cdot4+8\cdot7\cdot6\,(9-r)+(-6)(-7)(-8)(-5-r)=3308+336(9-r)+336(5+r).\]
+    Suku yang memuat $r$ saling menghapus, dan hasilnya $3308+336\cdot14=8012$. Jadi, nilai yang ditanyakan $\frac{8012}4=2003$.}
+    \kunci{$2003$}
+\item[2] \textbf{(Olimpiade.org)} Misalkan $a,b,c$ akar-akar $x^3-9x^2+11x-1=0$ dan $s=\sqrt a+\sqrt b+\sqrt c$. Tentukan nilai $s^4-18s^2-8s$.
+    \petunjuk{Ketiga akar positif. Hitung $s^2$ dalam $t=\sqrt{ab}+\sqrt{bc}+\sqrt{ca}$, lalu hitung $t^2$ dalam $s$.}
+    \sol{Jawabannya $-37$.
+
+    Polinomnya negatif di $x\le0$ (semua sukunya bertanda sama), jadi ketiga akar positif dan akar kuadratnya real. Dari Vieta, $a+b+c=9$, $ab+bc+ca=11$, $abc=1$. Misalkan $t=\sqrt{ab}+\sqrt{bc}+\sqrt{ca}$. Maka
+    \[s^2=(a+b+c)+2t=9+2t,\qquad t^2=(ab+bc+ca)+2\sqrt{abc}\,(\sqrt a+\sqrt b+\sqrt c)=11+2s.\]
+    Jadi, $(s^2-9)^2=4t^2=44+8s$, yaitu $s^4-18s^2+81=44+8s$, sehingga $s^4-18s^2-8s=-37$.}
+    \kunci{$-37$}
+\item[2u] Tentukan semua suku banyak $P(x)$ dengan koefisien real sehingga 
+    \[
+    P(x + 1) = P(x) + 2x + 1.
+    \]
+		\petunjuk{Misalkan $Q(x)=P(x)-x^2$ dan tunjukkan $Q(x+1)=Q(x)$.}
+\petunjuk{Polinom yang periodik pasti konstan.}
+    \kunci{$P(x)=x^2+c$, dengan $c$ konstanta real}
+    \sol{Misalkan $Q(x)=P(x)-x^2$. Maka $Q(x+1)=P(x)+2x+1-(x+1)^2=Q(x)$. Polinom $Q(x)-Q(0)$ berakar di $0,1,2,\ldots$ (tak hingga banyak), sehingga $Q$ konstan. Jadi, $P(x)=x^2+c$, dan setiap $c$ memenuhi.}
+\item[2u] Tentukan semua suku banyak $P(x)$ dengan koefisien real yang memenuhi
+    \[
+    (x + 1)P(x) = (x - 10)P(x + 1).
+    \]
+		\petunjuk{Substitusi $x=10$, lalu $x=9,8,\dots,0$ untuk menemukan banyak akar.}
+\petunjuk{Tunjukkan $P(x)=c\,x(x-1)(x-2)\cdots(x-10)$.}
+    \kunci{$P(x)=c\,x(x-1)(x-2)\cdots(x-10)$, dengan $c$ konstanta real}
+    \sol{Substitusi $x=-1$ memberi $P(0)=0$. Untuk $x=k$ dengan $k=0,1,\ldots,9$: $(k+1)P(k)=(k-10)P(k+1)$, sehingga $P(k)=0$ mengakibatkan $P(k+1)=0$. Jadi, $0,1,\ldots,10$ semuanya akar, dan $P(x)=x(x-1)\cdots(x-10)Q(x)$. Substitusi kembali dan coret faktor $(x+1)x(x-1)\cdots(x-10)$: $Q(x)=Q(x+1)$, sehingga $Q$ konstan. Jadi, $P(x)=c\,x(x-1)\cdots(x-10)$, dan bentuk ini memenuhi.}
+\item[2u] Tentukan semua suku banyak $P(x)$ dengan koefisien real yang memenuhi
+    \[
+    xP(x - 20) = (x - 24)P(x).
+    \]
+		\petunjuk{Substitusi $x=0$, lalu $x=20$, $x=40$, dan seterusnya.}
+\petunjuk{Tunjukkan $P$ punya tak hingga banyak akar.}
+    \kunci{$P\equiv0$}
+    \sol{Substitusi $x=0$ memberi $P(0)=0$. Misalkan $P(a)=0$ dengan $a\ne4$. Substitusi $x=a+20$: $(a+20)P(a)=(a-4)P(a+20)$, sehingga $P(a+20)=0$. Mulai dari $a=0$, diperoleh $P(20)=P(40)=P(60)=\cdots=0$, yaitu tak hingga banyak akar. Jadi, $P\equiv0$.}
+\item[2u] Tentukan semua suku banyak $P(x)$ dengan koefisien real yang memenuhi
+    \[
+    P(P(x)) = P(x)^{2024}.
+    \]
+		\petunjuk{Jika $P$ tidak konstan, $P$ mengambil tak hingga banyak nilai $y$, dan setiap nilai itu memenuhi $P(y)=y^{2024}$.}
+    \kunci{$P\equiv0$, $P\equiv1$, atau $P(x)=x^{2024}$}
+    \sol{Jika $P\equiv c$ konstan, maka $c=c^{2024}$, sehingga $c=0$ atau $c=1$. Jika $P$ tidak konstan, $P$ mengambil tak hingga banyak nilai $y$, dan setiap nilai itu memenuhi $P(y)=y^{2024}$. Jadi, polinom $P(y)-y^{2024}$ berakar tak hingga banyak, sehingga $P(x)=x^{2024}$. Ketiga jawaban memenuhi.}
+\item[2u] Tentukan semua suku banyak $P(x)$ dengan koefisien real sehingga terdapat bilangan asli $n$ dengan sifat
+    \[
+    P\left(x + \frac{1}{n}\right) + P\left(x - \frac{1}{n}\right) = 2P(x).
+    \]
+		\petunjuk{Jika $\deg P=d\ge2$, bandingkan koefisien $x^{d-2}$ pada kedua ruas.}
+    \kunci{$P(x)=ax+b$ (semua polinom berderajat paling tinggi $1$)}
+    \sol{Misalkan $h=\frac1n$ dan $\deg P=d\ge2$ dengan koefisien utama $a$. Dengan menjabarkan, $P(x+h)+P(x-h)-2P(x)$ mempunyai suku pangkat tertinggi $2\binom d2h^2a\,x^{d-2}=d(d-1)h^2a\,x^{d-2}\ne0$ (suku pangkat ganjil dari $h$ saling menghapus). Jadi, $d\le1$. Sebaliknya, setiap $P(x)=ax+b$ jelas memenuhi.}
+\item[2u] \textbf{(Olimpiade.org)} Untuk bilangan real $a$ dan $b$, tentukan semua akar real persamaan
+    \[x^3-3\Bigl(\frac{a+b}2\Bigr)x^2+3\Bigl(\frac{a^2+b^2}2\Bigr)x-\frac{a^3+b^3}2=0.\]
+    \petunjuk{Kalikan dengan $2$ dan bandingkan dengan $(x-a)^3+(x-b)^3$.}
+    \sol{Akar realnya hanya $x=\frac{a+b}2$.
+
+    Setelah dikalikan $2$, ruas kiri menjadi $2x^3-3(a+b)x^2+3(a^2+b^2)x-(a^3+b^3)$, yang tepat sama dengan $(x-a)^3+(x-b)^3$. Jadi, persamaannya $(x-a)^3=(b-x)^3$. Untuk bilangan real, pangkat tiga bersifat satu-satu, sehingga $x-a=b-x$ dan $x=\frac{a+b}2$.}
+    \kunci{$x=\frac{a+b}2$}
+\item[2u] \textbf{(Olimpiade.org)} Misalkan $P(x)=x^8-4x^7+7x^6+Q(x)$, dengan $Q$ polinom berderajat kurang dari $6$. Diketahui $P(x)$ dapat difaktorkan menjadi delapan faktor linear $x-x_i$ dengan setiap $x_i>0$. Tentukan semua kemungkinan suku konstan $Q(x)$.
+    \petunjuk{Dari Vieta, $\sum x_i=4$ dan $\sum_{i<j}x_ix_j=7$. Hitung $\sum x_i^2$.}
+    \petunjuk{Gunakan Cauchy-Schwarz: $\bigl(\sum x_i\bigr)^2\le8\sum x_i^2$.}
+    \sol{Suku konstannya pasti $\frac1{256}$.
+
+    Menurut Vieta, $\sum x_i=4$ dan $\sum_{i<j}x_ix_j=7$, jadi $\sum x_i^2=4^2-2\cdot7=2$. Menurut Cauchy-Schwarz (atau QM-AM), $16=\bigl(\sum x_i\bigr)^2\le8\sum x_i^2=16$. Kesamaan terjadi, jadi semua $x_i$ sama, yaitu $x_i=\frac12$. Maka $P(x)=\bigl(x-\frac12\bigr)^8$, yang memang berawal $x^8-4x^7+7x^6$. Suku konstan $Q$ sama dengan suku konstan $P$, yaitu $\bigl(\frac12\bigr)^8=\frac1{256}$.}
+    \kunci{$\frac1{256}$}
+\item[2u] \textbf{(Olimpiade.org)} Tentukan semua bilangan bulat $a$ sehingga $x^2-x-1$ adalah faktor dari $ax^{17}+bx^{16}+1$ untuk suatu bilangan bulat $b$.\labelsoal{contoh:menengah-a}
+    \petunjuk{Jika $\phi$ akar $x^2-x-1$, maka $\phi^n=F_n\phi+F_{n-1}$ dengan $F_n$ barisan Fibonacci.}
+    \petunjuk{Karena $\phi$ irasional, koefisien $\phi$ dan suku tetapnya masing-masing harus nol.}
+    \sol{Jawabannya $a=987$ (dengan $b=-1597$).
+
+    Misalkan $\phi$ akar $x^2-x-1$. Dari $\phi^2=\phi+1$ dan induksi, $\phi^n=F_n\phi+F_{n-1}$, dengan $F_1=F_2=1$. Maka
+    \[a\phi^{17}+b\phi^{16}+1=(aF_{17}+bF_{16})\phi+(aF_{16}+bF_{15}+1).\]
+    Karena $\phi$ irasional sedangkan kedua koefisien bulat, keduanya harus nol (sebaliknya jika keduanya nol, kedua akar $x^2-x-1$ menjadi akar polinom itu). Dengan $F_{15}=610$, $F_{16}=987$, dan $F_{17}=1597$:
+    \[1597a+987b=0,\qquad 987a+610b=-1.\]
+    Karena $\FPB(1597,987)=1$, persamaan pertama memberi $a=987t$ dan $b=-1597t$. Substitusi ke persamaan kedua: $t(987^2-610\cdot1597)=-1$, yaitu $t(974169-974170)=-1$, jadi $t=1$.}
+    \kunci{$a=987$}
+\item[3] Tentukan semua suku banyak $P(x)$ dengan koefisien real yang memenuhi
+    \[
+    P(x^2 - y^2) = P(x - y)P(x + y).
+    \]
+		\petunjuk{Misalkan $u=x-y$ dan $v=x+y$. Persamaannya menjadi $P(uv)=P(u)P(v)$ untuk semua $u,v$.}
+\petunjuk{Tunjukkan bahwa $P$ hanya memiliki satu suku.}
+    \kunci{$P\equiv0$, $P\equiv1$, atau $P(x)=x^n$ ($n$ bilangan asli)}
+    \sol{Dengan $u=x-y$ dan $v=x+y$ (yang dapat bernilai real apa saja), persamaan menjadi $P(uv)=P(u)P(v)$. Dari $u=v=0$, $P(0)\in\{0,1\}$. Jika $P(0)=1$, ambil $u=0$: $1=P(v)$, jadi $P\equiv1$. Jika $P(0)=0$ dan $P\not\equiv0$, tulis $P(x)=x^nQ(x)$ dengan $n\ge1$ dan $Q(0)\ne0$. Maka $Q(uv)=Q(u)Q(v)$ dan $Q(0)=1$, sehingga dengan cara yang sama $Q\equiv1$. Jadi, $P\equiv0$, $P\equiv1$, atau $P(x)=x^n$, dan semuanya memenuhi.}
+\item[3] Tentukan semua suku banyak $P(x)$ dengan koefisien real yang memenuhi
+    \[
+    P(x)P(2x^2 - 1) = P(x^2)P(2x - 1).
+    \]
+		\petunjuk{Periksa dahulu suku banyak konstan. Lalu substitusi $x=1$: apa yang terjadi pada kedua ruas jika $P(1)=0$? Faktor apa yang tampaknya istimewa?}
+\petunjuk{Tulis $P(x)=(x-1)^nQ(x)$ dengan $Q(1)\ne0$. Tunjukkan $Q$ memenuhi persamaan yang sama, lalu selidiki $R(x)=\frac{Q(x)}{Q(2x-1)}$ untuk menunjukkan $Q$ konstan.}
+    \kunci{$P\equiv0$ atau $P(x)=c(x-1)^n$ ($c\ne0$, $n\ge0$)}
+    \sol{Bentuk $P(x)=c(x-1)^n$ memenuhi karena kedua ruas sama dengan $c^2\,2^n(x-1)^{2n}(x+1)^n$. Sebaliknya, misalkan $P\not\equiv0$ dan tulis $P(x)=(x-1)^nQ(x)$ dengan $Q(1)\ne0$. Faktor $(x-1)^n$ saling menghapus, sehingga $Q$ memenuhi persamaan yang sama. Fungsi rasional $R(x)=\frac{Q(x)}{Q(2x-1)}$ memenuhi $R(x)=R(x^2)$. Jika $z\ne0$ adalah nol atau kutub $R$, maka semua akar pangkat $2^k$ dari $z$ juga nol atau kutub, sehingga ada tak hingga banyak, mustahil. Jadi, $R(x)=dx^m$, dan $R(x)=R(x^2)$ memaksa $m=0$. Maka $Q(x)=d\,Q(2x-1)$. Substitusi $x=1$: $Q(1)=d\,Q(1)$, jadi $d=1$. Bandingkan koefisien utama: $1=2^{\deg Q}$, sehingga $Q$ konstan.}
+\item[3] Tentukan semua suku banyak $P(x)$ dengan koefisien real yang memenuhi
+    \[
+    P(x^2 + 1) = P(x)^2 + 1\quad\text{dan}\quad P(0)=0.
+    \]
+		\petunjuk{Ruas kiri adalah fungsi genap dari $x$, jadi $P(-x)=\pm P(x)$.}
+\petunjuk{Jika $P(0)=0$, barisan $0,1,2,5,26,\dots$ semuanya titik tetap $P$.}
+    \kunci{$P(x)=x$}
+    \sol{Definisikan $a_0=0$ dan $a_{k+1}=a_k^2+1$, sehingga $a_k$: $0,1,2,5,26,\ldots$ naik tegas. Dengan induksi, $P(a_k)=a_k$: benar untuk $k=0$, dan jika $P(a_k)=a_k$ maka $P(a_{k+1})=P(a_k^2+1)=P(a_k)^2+1=a_k^2+1=a_{k+1}$. Polinom $P(x)-x$ berakar tak hingga banyak, jadi $P(x)=x$. (Tanpa syarat $P(0)=0$, polinom $x^2+1$, $(x^2+1)^2+1$, dan seterusnya juga memenuhi.)}
+\item[3] Tentukan semua suku banyak $P(x)$ dengan koefisien real yang memenuhi
+    \[
+    P(x)P(x+1) = P(x^2+x+1).
+    \]
+    \petunjuk{Jika $r$ akar $P$, substitusi $x=r$ dan $x=r-1$ menunjukkan bahwa $r^2+r+1$ dan $r^2-r+1$ juga akar.}
+    \petunjuk{Ambil akar $r$ dengan $|r|$ terbesar, lalu perhatikan $2r=(r^2+r+1)-(r^2-r+1)$.}
+    \kunci{$P\equiv0$ atau $P(x)=(x^2+1)^n$ ($n\ge0$)}
+    \sol{Misalkan $P$ tidak konstan dan $r$ akar $P$ dengan $|r|$ terbesar. Substitusi $x=r$ memberi $P(r^2+r+1)=0$, dan $x=r-1$ memberi $P(r^2-r+1)=0$. Maka $|r^2\pm r+1|\le|r|$, sehingga $2|r|=|(r^2+r+1)-(r^2-r+1)|\le2|r|$. Kesamaan harus terjadi, sehingga $r^2+r+1=-(r^2-r+1)$, yaitu $r^2=-1$. Jadi, semua akar $P$ adalah $\pm i$, dan karena koefisiennya real, $P(x)=c(x^2+1)^n$. Bandingkan koefisien utama: $c^2=c$, jadi $c=1$. Polinom $x^2+1$ memenuhi karena $(x^2+1)(x^2+2x+2)=(x^2+x+1)^2+1$, sehingga $(x^2+1)^n$ juga memenuhi. Untuk $P$ konstan, $c^2=c$ memberi $P\equiv0$ atau $P\equiv1$.}
+\item[3] Tentukan semua suku banyak $P(x)$ dengan koefisien real yang memenuhi
+    \[
+    P(x)P(x + 1) = P(x^2).
+    \]
+		\petunjuk{Jika $r$ akar $P$, maka $r^2$ juga akar; substitusi $x=r-1$ menunjukkan $(r-1)^2$ juga akar.}
+\petunjuk{Tunjukkan bahwa akar-akarnya hanya mungkin $0$ dan $1$.}
+    \kunci{$P\equiv0$ atau $P(x)=x^n(x-1)^n$ ($n\ge0$)}
+    \sol{Misalkan $P\not\equiv0$ dan $r$ akar $P$. Dari $x=r$, $r^2$ juga akar, sehingga $r,r^2,r^4,\ldots$ semuanya akar; agar hanya berhingga, $|r|\in\{0,1\}$. Dari $x=r-1$, $P((r-1)^2)=0$, jadi $(r-1)^2$ akar, sehingga dengan alasan yang sama $|r-1|\in\{0,1\}$. Jika $|r|=|r-1|=1$, maka $r=\frac12\pm\frac{\sqrt3}{2}i$, tetapi $r^2$ juga akar dengan $|r^2-1|=\sqrt3$, kontradiksi. Jadi, akarnya hanya $0$ atau $1$, dan $P(x)=c\,x^a(x-1)^b$. Substitusi: $c^2x^{a+b}(x-1)^b(x+1)^a=c\,x^{2a}(x-1)^b(x+1)^b$, sehingga $c=1$ dan $a=b$. Jadi, $P(x)=x^n(x-1)^n$, dan bentuk ini memenuhi.}
+\item[3] Tentukan semua suku banyak $P(x)$ dengan koefisien real yang memenuhi
+    \[
+    P(x)^2 + P\left(\frac{1}{x}\right)^2 = P(x^2)P\left(\frac{1}{x^2}\right).
+    \]
+		\petunjuk{Bandingkan suku dengan pangkat tertinggi dan terendah setelah dikalikan dengan pangkat $x$ yang sesuai.}
+    \kunci{$P\equiv0$}
+    \sol{Jika $P\equiv c$, maka $2c^2=c^2$, jadi $c=0$. Misalkan $P(x)=a_dx^d+\cdots+a_mx^m$ dengan $d\ge1$, $a_d\ne0$, dan $a_m$ koefisien tak nol terendah. Pangkat tertinggi di ruas kiri adalah $x^{2d}$, sedangkan di ruas kanan $x^{2d-2m}$; jadi $m=0$ dan, membandingkan koefisiennya, $a_d^2=a_da_0$, yaitu $a_d=a_0$. Bandingkan suku konstan: $2a_0^2=\sum_k a_k^2\ge a_0^2+a_d^2=2a_0^2$, sehingga semua koefisien lain nol dan $P(x)=a(x^d+1)$. Substitusi menunjukkan bahwa ruas kiri dikurangi ruas kanan sama dengan $2a^2(x^d+x^{-d})\ne0$, kontradiksi. Jadi, hanya $P\equiv0$.}
+\item[3] Tentukan semua suku banyak $P(x)$ dengan koefisien real yang memenuhi
+    \[
+    P(x)^2 - 2 = 2P(2x^2 - 1).
+    \]
+		\petunjuk{Bandingkan koefisien utama: jika $\deg P=d$ dan koefisien utamanya $a$, maka $a^2=2a\cdot2^d$.}
+\petunjuk{Coba juga substitusi titik tetap $x=1$ dan $x=-\frac12$.}
+    \kunci{$P\equiv1+\sqrt3$ atau $P\equiv1-\sqrt3$}
+    \sol{Konstanta $c$ memenuhi jika $c^2-2=2c$, yaitu $c=1\pm\sqrt3$. Misalkan $P$ tidak konstan. Ruas kanan hanya memuat pangkat genap dari $x$, sehingga $P(x)^2=P(-x)^2$, yaitu $P$ fungsi genap atau ganjil. Jika $P$ ganjil, $P(0)=0$; substitusi $x=0$ memberi $-2=2P(-1)=-2P(1)$, jadi $P(1)=1$, padahal $x=1$ memberi $P(1)^2-2=2P(1)$, kontradiksi. Jika $P$ genap, $P(x)=R(2x^2-1)$ untuk suatu polinom $R$ berderajat $\frac12\deg P$; dengan $y=2x^2-1$ diperoleh $R(y)^2-2=2R(2y^2-1)$ untuk tak hingga banyak $y$, sehingga $R$ memenuhi persamaan yang sama. Mengulangi langkah ini, kita sampai pada solusi tak konstan berderajat ganjil, yang mustahil karena polinom berderajat ganjil tidak genap dan kasus ganjil sudah gugur. Jadi, hanya kedua konstanta itu.}
+\item[3] \textbf{(OSP 2023)} Tentukan semua bilangan real tak rasional $\alpha$ sehingga $\alpha^3-15\alpha$ dan $\alpha^4-56\alpha$ keduanya bilangan rasional.
+    \petunjuk{Misalkan $\alpha^3-15\alpha=p$ dan $\alpha^4-56\alpha=q$, dengan $p,q$ rasional. Kalikan persamaan pertama dengan $\alpha$ dan kurangkan dari yang kedua untuk memperoleh persamaan kuadrat dalam $\alpha$.}
+    \petunjuk{Jika $\alpha$ akar dua polinom berkoefisien rasional dan tak rasional, maka polinom minimalnya (berderajat $2$) membagi keduanya. Bandingkan koefisien.}
+    \sol{Misalkan $p=\alpha^3-15\alpha$ dan $q=\alpha^4-56\alpha$, keduanya rasional. Maka $q-\alpha p=15\alpha^2-56\alpha+p\alpha$, sehingga
+    \[15\alpha^2+(p-56)\alpha-q=0.\]
+    Ini persamaan kuadrat berkoefisien rasional dengan koefisien utama tak nol, jadi $\alpha$ akar polinom $g(x)=x^2+ux+v$ dengan $u=\frac{p-56}{15}$ dan $v=-\frac q{15}$ rasional. Karena $\alpha$ tak rasional, $g$ tidak dapat difaktorkan atas bilangan rasional, dan $g$ adalah polinom berderajat terkecil dengan akar $\alpha$.
+
+    Sekarang $\alpha$ juga akar $x^3-15x-p$. Bagi dengan $g$: $x^3-15x-p=(x-u)g(x)+(u^2-v-15)x+(uv-p)$. Sisa ini berderajat paling tinggi $1$, berkoefisien rasional, dan bernilai nol di $\alpha$ yang tak rasional, jadi sisanya nol:
+    \[u^2-v=15,\qquad uv=p.\]
+    Dari definisi $u$ diperoleh $p=15u+56$, sehingga $uv=15u+56$. Dengan $v=u^2-15$, persamaan ini menjadi $u^3-15u=15u+56$, yaitu
+    \[u^3-30u-56=0\iff(u+4)(u^2-4u-14)=0.\]
+    Faktor kuadratnya tidak mempunyai akar rasional (diskriminannya $72$), jadi $u=-4$ dan $v=1$. Maka $g(x)=x^2-4x+1$ dan $\alpha=2\pm\sqrt3$.
+
+    Periksa: untuk $\alpha=2\pm\sqrt3$ berlaku $\alpha^2=4\alpha-1$, jadi $\alpha^3=4\alpha^2-\alpha=15\alpha-4$ dan $\alpha^4=15\alpha^2-4\alpha=56\alpha-15$. Maka $\alpha^3-15\alpha=-4$ dan $\alpha^4-56\alpha=-15$, keduanya rasional.}
+    \kunci{$\alpha=2+\sqrt3$ atau $\alpha=2-\sqrt3$}
+\item[3] \textbf{(Purple Comet HS 2021)} Misalkan $z_1,z_2,\ldots,z_{2021}$ adalah akar-akar polinom $z^{2021}+z-1$. Hitung
+    \[\frac{z_1^3}{z_1+1}+\frac{z_2^3}{z_2+1}+\cdots+\frac{z_{2021}^3}{z_{2021}+1}.\]
+    \petunjuk{Tulis $\frac{z^3}{z+1}=z^2-z+1-\frac1{z+1}$.}
+    \petunjuk{Untuk $\sum\frac1{z_i+1}$, tinjau polinom dengan akar $w_i=z_i+1$, yaitu $(w-1)^{2021}+w-2$, dan gunakan Vieta untuk $\sum\frac1{w_i}$.}
+    \sol{Pembagian memberi $\frac{z^3}{z+1}=z^2-z+1-\frac1{z+1}$. Pada $z^{2021}+z-1$, koefisien $z^{2020}$ dan $z^{2019}$ nol, jadi menurut Vieta $\sum z_i=0$ dan $\sum z_i^2=\left(\sum z_i\right)^2-2\sum_{i<j}z_iz_j=0$.
+
+    Bilangan $w_i=z_i+1$ adalah akar $g(w)=(w-1)^{2021}+(w-1)-1=(w-1)^{2021}+w-2$. Suku konstan $g$ adalah $-1-2=-3$ dan koefisien $w$ adalah $2021+1=2022$. Untuk polinom $\sum c_kw^k$, $\sum\frac1{w_i}=-\frac{c_1}{c_0}$, jadi $\sum\frac1{z_i+1}=-\frac{2022}{-3}=674$. Maka nilai yang dicari
+    \[0-0+2021-674=1347.\]}
+    \kunci{$1347$}
+\item[3] \textbf{(Olimpiade.org)} Tentukan polinom $p(x)$ berkoefisien real yang memenuhi $p(1)=210$ dan
+    \[(x+10)\,p(2x)=(8x-32)\,p(x+6)\]
+    untuk semua bilangan real $x$.
+    \petunjuk{Substitusikan $x=-10$, $x=4$, lalu $x=2$ untuk menemukan akar-akar $p$.}
+    \petunjuk{Bandingkan koefisien pangkat tertinggi untuk menentukan derajat $p$.}
+    \sol{Jawabannya $p(x)=2(x+4)(x-4)(x-8)$.
+
+    Substitusi $x=-10$ memberi $0=-112\,p(-4)$, jadi $p(-4)=0$. Substitusi $x=4$ memberi $14\,p(8)=0$, jadi $p(8)=0$. Substitusi $x=2$ memberi $12\,p(4)=-16\,p(8)=0$, jadi $p(4)=0$.
+
+    Polinom $p$ tidak nol karena $p(1)=210$. Jika derajatnya $n$ dengan koefisien utama $k$, koefisien $x^{n+1}$ di ruas kiri $2^nk$ dan di ruas kanan $8k$. Jadi, $2^n=8$ dan $n=3$. Karena itu $p(x)=k(x+4)(x-4)(x-8)$, dan $p(1)=k\cdot5\cdot(-3)\cdot(-7)=105k=210$ memberi $k=2$.
+
+    Terakhir, periksa bahwa $p$ ini memenuhi: ruas kiri $(x+10)\cdot2(2x+4)(2x-4)(2x-8)=16(x+10)(x+2)(x-2)(x-4)$, dan ruas kanan $8(x-4)\cdot2(x+10)(x+2)(x-2)$, sama.}
+    \kunci{$p(x)=2(x+4)(x-4)(x-8)$}
+\item[3] \textbf{(Olimpiade.org)} Misalkan $a_1,a_2,\ldots,a_n$ bilangan bulat yang berbeda. Buktikan bahwa polinom
+    \[(x-a_1)(x-a_2)\cdots(x-a_n)-1\]
+    tidak dapat ditulis sebagai hasil kali dua polinom berkoefisien bulat yang masing-masing berderajat paling sedikit $1$.
+    \petunjuk{Andaikan $P=QR$. Di setiap $x=a_i$, nilai $Q(a_i)R(a_i)=-1$, jadi $Q(a_i)=-R(a_i)=\pm1$.}
+    \petunjuk{Polinom $Q+R$ berderajat kurang dari $n$ tetapi mempunyai $n$ akar.}
+    \sol{Misalkan $P(x)=(x-a_1)\cdots(x-a_n)-1$ dan andaikan $P=QR$ dengan $Q,R$ berkoefisien bulat dan berderajat paling sedikit $1$. Maka $\deg Q,\deg R<n$.
+
+    Untuk setiap $i$, $Q(a_i)R(a_i)=P(a_i)=-1$. Kedua faktor bulat, jadi salah satunya $1$ dan yang lain $-1$. Akibatnya $Q(a_i)+R(a_i)=0$ untuk setiap $i$. Polinom $Q+R$ berderajat kurang dari $n$ tetapi mempunyai $n$ akar berbeda $a_1,\ldots,a_n$, jadi $Q+R$ polinom nol dan $R=-Q$.
+
+    Maka $P=-Q^2$. Koefisien utama $P$ adalah $1$, sedangkan koefisien utama $-Q^2$ negatif. Kontradiksi. \qed}
+\end{latihan}

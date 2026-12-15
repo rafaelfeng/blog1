@@ -1,0 +1,8 @@
+% Gaya indeks: huruf awal sebagai judul kelompok, warna dan huruf mengikuti buku.
+headings_flag 1
+heading_prefix "\n\\indexspace\\pagebreak[2]{\\judulfont\\bfseries\\color{cor2}"
+heading_suffix "}\\par\\nopagebreak\n"
+symhead_positive "Simbol"
+numhead_positive "Angka"
+delim_0 "\\dotfill "
+delim_1 "\\dotfill "

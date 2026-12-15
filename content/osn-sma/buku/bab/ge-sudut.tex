@@ -1,0 +1,465 @@
+% !TEX root = ../buku-guru.tex
+\chapter{Sudut, Segitiga, dan Luas}\label{babsudut}
+\isibab
+\section{Pengantar}
+Dua keterampilan paling dasar di geometri olimpiade adalah \emph{mengejar sudut} (menentukan sudut dari fakta-fakta sederhana) dan menghitung luas. Keduanya muncul di hampir setiap soal geometri OSK, dan tetap menjadi langkah pertama pada soal OSP dan OSN. Bab ini membahas fakta-fakta dasar sudut dan segitiga, teknik mengejar sudut, rumus-rumus luas segitiga, dan perbandingan luas.
+
+\section{Fakta Dasar}
+\begin{theorem}\label{faktasudut}
+    \begin{enumerate}
+        \item Sudut-sudut pada garis lurus berjumlah $180^\circ$; sudut bertolak belakang sama besar.
+        \item Jika dua garis sejajar dipotong garis ketiga, sudut sehadap dan sudut dalam berseberangan sama besar.
+        \item Jumlah sudut dalam segitiga adalah $180^\circ$. Akibatnya, sudut luar segitiga sama dengan jumlah dua sudut dalam yang tidak bersisian dengannya.
+        \item Pada segitiga, sisi yang sama panjang berhadapan dengan sudut yang sama besar, dan sebaliknya. Sisi yang lebih panjang berhadapan dengan sudut yang lebih besar.
+        \item Jumlah sudut dalam segi-$n$ adalah $(n-2)\cdot180^\circ$; untuk segi-$n$ konveks, jumlah sudut luarnya (satu di setiap titik sudut) adalah $360^\circ$.
+    \end{enumerate}
+\end{theorem}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (1.4,2.2);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \coordinate (D) at (5.5,0); \draw[thick,dashed] (B)--(D);
+  \pic[draw,gbB,"$\alpha$",angle radius=0.55cm,angle eccentricity=1.4] {angle=B--A--C};
+  \pic[draw,gbB,"$\gamma$",angle radius=0.45cm,angle eccentricity=1.45] {angle=A--C--B};
+  \pic[draw,gbAksen,thick,"$\alpha+\gamma$",angle radius=0.6cm,angle eccentricity=1.9] {angle=D--B--C};
+  \node[below left] at (A) {$A$}; \node[below] at (B) {$B$}; \node[above] at (C) {$C$};
+\end{tikzpicture}
+\end{center}
+\begin{theorem}[Ketaksamaan segitiga]
+    Tiga bilangan positif $a\le b\le c$ adalah panjang sisi-sisi suatu segitiga jika dan hanya jika $a+b>c$.
+\end{theorem}
+
+\section{Mengejar Sudut}
+\begin{strategi}
+    \begin{enumerate}
+        \item Gambar besar dan cukup akurat. Gambar yang salah sering menyesatkan.
+        \item Beri nama sudut yang belum diketahui dengan variabel (misalnya $x$), lalu nyatakan sudut lain dalam $x$.
+        \item Cari segitiga sama kaki tersembunyi: setiap kali dua ruas sama panjang, dua sudut sama besar.
+        \item Tuliskan persamaan dari jumlah sudut segitiga atau garis lurus.
+    \end{enumerate}
+\end{strategi}
+\begin{soal}
+    Pada segitiga $ABC$ dengan $AB=AC$, titik $D$ terletak pada sisi $AC$ sehingga $AD=BD=BC$. Tentukan $\angle BAC$.
+\end{soal}
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (A) at (0,3.08); \coordinate (B) at (-1,0); \coordinate (C) at (1,0);
+  \coordinate (D) at ($(A)!0.618!(C)$);
+  \draw[thick] (A)--(B)--(C)--cycle; \draw[thick] (B)--(D);
+  \pic[draw,gbB,"$x$",angle radius=0.7cm,angle eccentricity=1.3] {angle=B--A--C};
+  \pic[draw,gbB,"$x$",angle radius=0.6cm,angle eccentricity=1.35] {angle=D--B--A};
+  \pic[draw,gbAksen,"$2x$",angle radius=0.45cm,angle eccentricity=1.6] {angle=B--D--C};
+  \pic[draw,gbAksen,"$2x$",angle radius=0.45cm,angle eccentricity=1.6] {angle=D--C--B};
+  \node[above] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[below right] at (C) {$C$}; \node[right] at (D) {$D$};
+\end{tikzpicture}
+\end{center}
+\contohS{Misalkan $\angle BAC=x$. Karena $AD=BD$, $\angle ABD=x$, sehingga sudut luar $\angle BDC=2x$. Karena $BD=BC$, $\angle BCD=\angle BDC=2x$. Karena $AB=AC$, $\angle ABC=\angle ACB=2x$. Jumlah sudut segitiga $ABC$: $x+2x+2x=180^\circ$, jadi $x=36^\circ$.}
+\begin{soal}
+    Tentukan jumlah sudut-sudut pada kelima ujung bintang segi lima (pentagram) sembarang.
+\end{soal}
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+  \foreach \i/\n in {0/A,1/B,2/C,3/D,4/E}{\coordinate (\n) at ({90+72*\i}:1.4);}
+  \draw[thick] (A)--(C)--(E)--(B)--(D)--cycle;
+  \foreach \n/\p in {A/above,B/left,C/below left,D/below right,E/right}{\node[\p] at (\n) {$\n$};}
+  \coordinate (P) at (intersection of A--C and B--E);
+  \coordinate (Q) at (intersection of A--D and B--E);
+\end{tikzpicture}
+\end{center}
+\contohS{Lihat segitiga yang dibentuk sisi $AC$, $AD$ dan ruas $BE$. Menurut sudut luar, sudut di perpotongan $BE$ dengan $AC$ sama dengan $\angle B+\angle D$ (jumlah sudut di ujung $B$ dan $D$), dan sudut di perpotongan $BE$ dengan $AD$ sama dengan $\angle C+\angle E$. Bersama $\angle A$, ketiganya adalah sudut-sudut sebuah segitiga, sehingga jumlah kelima sudut ujung adalah $180^\circ$.}
+\begin{soal}[KTOM Juli 2015]
+    Panjang sisi-sisi suatu segitiga adalah bilangan asli; dua di antaranya $5$ dan $10$, dan sisi ketiga $s$. Tentukan jumlah semua nilai $s$ yang mungkin.
+\end{soal}
+\contohS{Ketaksamaan segitiga: $10-5<s<10+5$, jadi $s\in\{6,7,\ldots,14\}$. Jumlahnya $\frac{9(6+14)}2=90$.}
+
+%%TAMBAHAN-v3-contoh
+\begin{soal}
+    Pada segitiga $ABC$ dengan $AB=AC$, titik $D$ terletak pada sisi $BC$ dan titik $E$ pada sisi $AC$ sehingga $AD=AE$. Jika $\angle BAD=30^\circ$, tentukan $\angle EDC$.
+\end{soal}
+\begin{center}
+\begin{tikzpicture}[scale=2.6]
+  \coordinate (A) at (0,1.1918); \coordinate (B) at (-1,0); \coordinate (C) at (1,0);
+  \coordinate (D) at (-0.2101,0); \coordinate (E) at (0.7779,0.2647);
+  \draw[thick] (A)--(B)--(C)--cycle; \draw[thick] (A)--(D)--(E);
+  \pic[draw,gbB,"$30^\circ$",angle radius=0.45cm,angle eccentricity=1.6,font=\scriptsize] {angle=B--A--D};
+  \pic[draw,gbAksen,"$x$",angle radius=0.3cm,angle eccentricity=1.5,font=\footnotesize] {angle=C--D--E};
+  \node[above] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[below right] at (C) {$C$};
+  \node[below] at (D) {$D$}; \node[right] at (E) {$E$};
+\end{tikzpicture}
+\end{center}
+\contohS{Misalkan $\angle ABC=\angle ACB=\beta$, sehingga $\angle BAC=180^\circ-2\beta$ dan $\angle DAE=150^\circ-2\beta$. Karena $AD=AE$,
+\[\angle AED=\frac{180^\circ-(150^\circ-2\beta)}2=15^\circ+\beta.\]
+Sudut $\angle AED$ adalah sudut luar segitiga $EDC$, jadi $\angle AED=\angle EDC+\angle ECD=\angle EDC+\beta$. Maka $\angle EDC=15^\circ$, tidak bergantung pada $\beta$. Perhatikan bahwa jawabannya selalu setengah dari $\angle BAD$.}
+
+\section{Luas Bangun Datar}\label{babluas}
+Luas adalah salah satu alat paling serbaguna di geometri olimpiade. Selain untuk menjawab soal ``tentukan luas'', luas sering dipakai sebagai jembatan: kita menghitung luas yang sama dengan dua cara, lalu menyamakan hasilnya untuk memperoleh panjang yang dicari. Bab ini mengumpulkan rumus-rumus luas segitiga dan teknik \emph{perbandingan luas}, yang juga menjadi dasar Ceva's Theorem dan Menelaus' Theorem pada bab selanjutnya.
+
+Di seluruh bab ini, $[XYZ]$ menyatakan luas segitiga $XYZ$, dan $[\mathcal P]$ menyatakan luas bangun $\mathcal P$.
+
+\subsection{Rumus-Rumus Luas Segitiga}
+\begin{theorem}
+    Pada segitiga $ABC$ dengan $a=BC$, $b=CA$, $c=AB$, tinggi $h_a$ dari $A$, keliling setengah $s=\frac{a+b+c}2$, jari-jari lingkaran dalam $r$, dan jari-jari lingkaran luar $R$:
+    \[[ABC]=\frac12ah_a=\frac12ab\sin C=\sqrt{s(s-a)(s-b)(s-c)}=rs=\frac{abc}{4R}.\]
+    Rumus ketiga dikenal sebagai \emph{Rumus Heron}.
+\end{theorem}
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (B) at (0,0); \coordinate (C) at (6,0); \coordinate (A) at (2,3.2); \coordinate (H) at (2,0);
+  \fill[gbA!12] (A)--(B)--(C)--cycle;
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[dashed,gbB,thick] (A)--(H) node[midway,right]{$h_a$};
+  \draw (H)++(0.25,0)--++(0,0.25)--++(-0.25,0);
+  \pic[draw,"$C$",angle radius=0.7cm,angle eccentricity=1.4] {angle=A--C--B};
+  \node[above] at (A){$A$}; \node[below left] at (B){$B$}; \node[below right] at (C){$C$};
+  \node[below] at (3.5,0){$a$}; \node[above right] at (4,1.6){$b$}; \node[above left] at (1,1.6){$c$};
+\end{tikzpicture}
+\end{center}
+\begin{proof}[Sketsa bukti]
+    $h_a=b\sin C$ memberi rumus kedua. Untuk $rs$, bagi segitiga menjadi tiga segitiga $IBC$, $ICA$, $IAB$ dengan $I$ pusat lingkaran dalam; masing-masing bertinggi $r$. Untuk $\frac{abc}{4R}$, gunakan $c=2R\sin C$ (aturan sinus). Rumus Heron diperoleh dari $\cos C=\frac{a^2+b^2-c^2}{2ab}$ dan $\sin^2C=1-\cos^2C$.
+\end{proof}
+
+\begin{soal}
+    Tentukan luas segitiga dengan sisi $13$, $14$, dan $15$, serta jari-jari lingkaran dalam dan lingkaran luarnya.
+\end{soal}
+\contohS{$s=21$, sehingga $[ABC]=\sqrt{21\cdot8\cdot7\cdot6}=\sqrt{7056}=84$. Maka $r=\frac{84}{21}=4$ dan $R=\frac{13\cdot14\cdot15}{4\cdot84}=\frac{65}8$. Segitiga $13$--$14$--$15$ sangat sering muncul karena tingginya ke sisi $14$ adalah $12$: segitiga ini gabungan segitiga $5$--$12$--$13$ dan $9$--$12$--$15$.}
+
+\subsection{Perbandingan Luas}
+\begin{lemma}\label{lemmarasioluas}
+    \begin{enumerate}
+        \item Dua segitiga dengan tinggi sama mempunyai perbandingan luas sama dengan perbandingan alasnya. Khususnya, jika $D$ pada $BC$, maka $\dfrac{[ABD]}{[ADC]}=\dfrac{BD}{DC}$.
+        \item Dua segitiga dengan alas sama mempunyai perbandingan luas sama dengan perbandingan tingginya.
+        \item Jika dua segitiga sebangun dengan rasio $k$, perbandingan luasnya $k^2$.
+    \end{enumerate}
+\end{lemma}
+\begin{strategi}
+    Untuk soal perbandingan luas: beri nama luas daerah-daerah kecil dengan variabel, lalu tulis persamaan dari Lemma~\ref{lemmarasioluas} untuk setiap pasangan segitiga yang ``berbagi tinggi''.
+\end{strategi}
+
+\begin{soal}[KTOM Agustus 2015]
+    Diberikan persegi $ABCD$. Titik $E$ dan $F$ berturut-turut titik tengah $AD$ dan $AB$, dan $G$ titik potong $CE$ dan $DF$. Diketahui $[DEG]=1$. Hitung luas persegi $ABCD$.
+\end{soal}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \coordinate (A) at (0,4); \coordinate (B) at (4,4); \coordinate (C) at (4,0); \coordinate (D) at (0,0);
+  \coordinate (E) at (0,2); \coordinate (F) at (2,4); \coordinate (G) at (0.8,1.6);
+  \fill[gbB!30] (D)--(E)--(G)--cycle;
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[thick,gbA] (C)--(E); \draw[thick,gbA] (D)--(F);
+  \draw ($(G)!0.25cm!(E)$) -- ($($(G)!0.25cm!(E)$)!0.25cm!90:(E)$) -- ($(G)!0.25cm!(D)$);
+  \node[above left] at (A){$A$}; \node[above right] at (B){$B$}; \node[below right] at (C){$C$}; \node[below left] at (D){$D$};
+  \node[left] at (E){$E$}; \node[above] at (F){$F$}; \node[right] at (G){$G$};
+\end{tikzpicture}
+\end{center}
+\contohS{Segitiga $DAF$ dan $CDE$ kongruen (dua sisi tegak sama: $DA=CD$, $AF=DE$), sehingga $\angle ADF=\angle DCE$. Maka $\angle GDC+\angle DCG=\angle ADF+\angle GDC=90^\circ$, jadi $\angle DGC=90^\circ$. Segitiga $DEG$ dan $CED$ sebangun (sudut di $E$ bersama, dan keduanya siku-siku di $G$ dan $D$), dengan rasio $\frac{DE}{CE}=\frac1{\sqrt5}$. Jadi, $[DEG]=\frac15[CED]=\frac15\cdot\frac14[ABCD]$, sehingga luas persegi $20\cdot[DEG]=20$.}
+
+\begin{soal}[KTOM Desember 2015]
+    Segiempat konveks $ABCD$ memenuhi $AB=3$, $BC=4$, $CD=13$, $AD=12$, dan $\angle ABC=90^\circ$. Berapakah luasnya?
+\end{soal}
+\begin{center}
+\begin{tikzpicture}[scale=0.32]
+  \coordinate (B) at (0,0); \coordinate (A) at (0,3); \coordinate (C) at (4,0); \coordinate (D) at (7.2,12.6);
+  \fill[gbA!12] (A)--(B)--(C)--(D)--cycle;
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[dashed,gbB,thick] (A)--(C);
+  \draw (0,0.7)--(0.7,0.7)--(0.7,0);
+  \node[left] at (A){$A$}; \node[below left] at (B){$B$}; \node[below right] at (C){$C$}; \node[above] at (D){$D$};
+  \node[left,font=\small] at (0,1.5){$3$}; \node[below,font=\small] at (2,0){$4$};
+  \node[right,font=\small] at (5.6,6.3){$13$}; \node[above left,font=\small] at (3.6,7.8){$12$};
+\end{tikzpicture}
+\end{center}
+\contohS{Dari Pythagoras, $AC=5$. Karena $5^2+12^2=13^2$, segitiga $ACD$ siku-siku di $A$ (kebalikan Teorema Pythagoras). Luasnya $\frac12\cdot3\cdot4+\frac12\cdot5\cdot12=6+30=36$.}
+
+\begin{soal}[Modifikasi AIME 1985]
+    Tiga garis dari titik sudut segitiga $ABC$ melalui satu titik dalam $P$ (yaitu $AD$, $BE$, $CF$ dengan $D,E,F$ pada $BC,CA,AB$) membagi segitiga menjadi enam segitiga kecil. Diketahui $[PAF]=84$, $[PBD]=40$, $[PDC]=30$, dan $[PCE]=35$. Tentukan $[ABC]$.
+\end{soal}
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  \coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (2.2,4.5);
+  \coordinate (P) at (2.978,2); \coordinate (D) at (3.829,2.571); \coordinate (E) at (1.467,3); \coordinate (F) at (3.6,0);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[gbA] (A)--(D); \draw[gbA] (B)--(E); \draw[gbA] (C)--(F);
+  \node[below left] at (A){$A$}; \node[below right] at (B){$B$}; \node[above] at (C){$C$};
+  \node[right] at (D){$D$}; \node[left] at (E){$E$}; \node[below] at (F){$F$};
+  \fill (P) circle (1.5pt); \node[above] at (P){$P$};
+  \node[font=\scriptsize] at (2.19,0.67){$84$}; \node[font=\scriptsize] at (4.19,0.67){$x$};
+  \node[font=\scriptsize] at (4.27,1.52){$40$}; \node[font=\scriptsize] at (3,3.02){$30$};
+  \node[font=\scriptsize] at (2.21,3.17){$35$}; \node[font=\scriptsize] at (1.48,1.67){$y$};
+\end{tikzpicture}
+\end{center}
+\contohS{Misalkan $[PFB]=x$ dan $[PEA]=y$. Segitiga $ABD$ dan $ADC$ berbagi tinggi dari $A$, begitu juga $PBD$ dan $PDC$ (tinggi dari $P$), sehingga
+\[\frac{84+x+40}{30+35+y}=\frac{BD}{DC}=\frac{40}{30}.\]
+Dengan cara yang sama pada sisi $AB$: $\frac{84+y+35}{x+40+30}=\frac{AF}{FB}=\frac{84}{x}$. Persamaan pertama memberi $3x=4y-112$, dan persamaan kedua memberi $x(119+y)=84(x+70)$. Substitusi $y=\frac{3x+112}4$ menghasilkan $x^2+84x-7840=0$, yaitu $(x-56)(x+140)=0$, jadi $x=56$ dan $y=70$. Luasnya $84+56+40+30+35+70=315$.}
+
+%%TAMBAHAN-v3-contoh
+\begin{soal}[LMNAS 32]
+    Diberikan persegi $ABCD$ dengan panjang sisi $8$. Titik $W$, $X$, $Y$, $Z$ berturut-turut terletak pada sisi $AB$, $BC$, $CD$, $DA$ sehingga $WXYZ$ persegi. Garis $AC$ memotong $WZ$ dan $YX$ berturut-turut di $P$ dan $Q$. Jika $PQ=6$, tentukan luas persegi $WXYZ$.
+\end{soal}
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+  \coordinate (A) at (0,0); \coordinate (B) at (8,0); \coordinate (C) at (8,8); \coordinate (D) at (0,8);
+  \coordinate (W) at (2.2,0); \coordinate (X) at (8,2.2); \coordinate (Y) at (5.8,8); \coordinate (Z) at (0,5.8);
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[thick,gbA,fill=gbA!10] (W)--(X)--(Y)--(Z)--cycle;
+  \draw[gbB] (A)--(C);
+  \coordinate (P) at (intersection of A--C and W--Z); \coordinate (Q) at (intersection of A--C and X--Y);
+  \fill (P) circle (2pt) (Q) circle (2pt);
+  \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above right] at (C) {$C$}; \node[above left] at (D) {$D$};
+  \node[below] at (W) {$W$}; \node[right] at (X) {$X$}; \node[above] at (Y) {$Y$}; \node[left] at (Z) {$Z$};
+  \node[above left,font=\small] at (P) {$P$}; \node[below right,font=\small] at (Q) {$Q$};
+\end{tikzpicture}
+\end{center}
+\contohS{Keempat segitiga siku-siku di pojok kongruen, jadi $AW=BX=CY=DZ=t$. Pasang koordinat $A=(0,0)$, $C=(8,8)$, sehingga $W=(t,0)$ dan $Z=(0,8-t)$. Garis $WZ$ adalah $\frac xt+\frac y{8-t}=1$, dan garis $AC$ adalah $y=x$, jadi $P=\left(\frac{t(8-t)}8,\frac{t(8-t)}8\right)$. Karena simetri terhadap pusat persegi, $Q=\left(8-\frac{t(8-t)}8,8-\frac{t(8-t)}8\right)$. Maka
+\[PQ=\sqrt2\left(8-\frac{t(8-t)}4\right)=6\iff t(8-t)=32-12\sqrt2.\]
+Luas $WXYZ$ adalah $WX^2=t^2+(8-t)^2=64-2t(8-t)=24\sqrt2$.}
+
+\section{Latihan Soal}
+\begin{latihan}
+
+
+
+
+
+\item[1] Tentukan besar sudut dalam segi-$12$ beraturan.
+    \petunjuk{Jumlah sudut dalam segi-$n$ adalah $(n-2)\cdot180^\circ$.}
+    \sol{Jumlah sudut dalam segi-$n$ adalah $(n-2)\cdot180^\circ$. Untuk $n=12$ jumlahnya $10\cdot180^\circ=1800^\circ$, dan pada segi-$12$ beraturan kedua belas sudutnya sama. Jadi, setiap sudut dalam besarnya $\frac{1800^\circ}{12}=150^\circ$.}
+    \kunci{$150^\circ$.}
+\item[1] Jumlah sudut dalam suatu segi banyak adalah $1800^\circ$. Ada berapa sisinya?
+    \petunjuk{$(n-2)\cdot180=1800$.}
+    \sol{Jumlah sudut dalam segi-$n$ adalah $(n-2)\cdot180^\circ$. Dari $(n-2)\cdot180^\circ=1800^\circ$ diperoleh $n-2=10$, jadi segi banyak itu mempunyai $12$ sisi.}
+    \kunci{$12$.}
+\item[1] Sudut-sudut suatu segitiga berbanding $2:3:4$. Tentukan sudut terbesarnya.
+    \petunjuk{Tulis sudutnya $2k,3k,4k$.}
+    \sol{Misalkan sudut-sudutnya $2k$, $3k$, dan $4k$. Jumlahnya $9k=180^\circ$, sehingga $k=20^\circ$. Sudut terbesarnya $4k=80^\circ$.}
+    \kunci{$80^\circ$.}
+\item[1] Ada berapa segitiga (tidak kongruen) dengan panjang sisi bilangan asli dan keliling $12$?
+    \petunjuk{Misalkan $a\le b\le c$. Ketaksamaan segitiga memberi $c<6$.}
+    \sol{Misalkan sisinya $a\le b\le c$ dengan $a+b+c=12$. Ketaksamaan segitiga $a+b>c$ berarti $12-c>c$, yaitu $c\le5$, sedangkan $c\ge\frac{12}3=4$ karena $c$ sisi terpanjang. Untuk $c=5$, $a+b=7$ dengan $a\le b\le5$ memberi $(2,5,5)$ dan $(3,4,5)$. Untuk $c=4$, satu-satunya kemungkinan $(4,4,4)$. Jadi, ada $3$ segitiga.}
+    \kunci{$3$.}
+\item[1] Dua garis sejajar $\ell_1$ dan $\ell_2$. Titik $P$ terletak di antara keduanya. Ruas dari $P$ ke $\ell_1$ membentuk sudut $30^\circ$ dengan $\ell_1$, dan ruas dari $P$ ke $\ell_2$ membentuk sudut $50^\circ$ dengan $\ell_2$, seperti pada gambar. Tentukan sudut di $P$.
+    \begin{center}
+    \begin{tikzpicture}[scale=0.8]
+      \draw[thick] (0,2)--(6,2) node[right]{$\ell_1$}; \draw[thick] (0,0)--(6,0) node[right]{$\ell_2$};
+      \coordinate (X) at (2.114,2); \coordinate (Y) at (2.493,0); \coordinate (P) at (3.5,1.2);
+      \coordinate (R1) at (6,2); \coordinate (R2) at (6,0);
+      \draw[thick] (X)--(P)--(Y);
+      \pic[draw,"\scriptsize$30^\circ$",angle radius=0.6cm,angle eccentricity=1.6] {angle=P--X--R1};
+      \pic[draw,"\scriptsize$50^\circ$",angle radius=0.5cm,angle eccentricity=1.7] {angle=R2--Y--P};
+      \fill (P) circle (1.5pt) node[right]{$P$};
+    \end{tikzpicture}
+    \end{center}
+    \petunjuk{Tarik garis melalui $P$ yang sejajar $\ell_1$.}
+    \sol{Garis sejajar melalui $P$ membagi sudut di $P$ menjadi dua sudut dalam berseberangan: $30^\circ$ dan $50^\circ$. Jadi, $80^\circ$.}
+    \kunci{$80^\circ$.}
+\item[1] Pada segienam beraturan $ABCDEF$, tentukan $\angle CAD$.
+    \petunjuk{Segienam beraturan terbagi menjadi enam segitiga sama sisi dari pusatnya; $AD$ adalah diameter lingkaran luarnya.}
+    \sol{$\angle ABC=120^\circ$ dan $BA=BC$, jadi $\angle BAC=30^\circ$. $\angle BAD=60^\circ$ (karena $AD$ sejajar $BC$ dan $\angle ABC=120^\circ$). Jadi, $\angle CAD=60^\circ-30^\circ=30^\circ$.}
+    \kunci{$30^\circ$.}
+\item[1] Tentukan sudut terkecil antara jarum jam dan jarum menit pada pukul $3.40$.
+    \petunjuk{Jarum menit bergerak $6^\circ$ per menit; jarum jam $0{,}5^\circ$ per menit.}
+    \sol{Jarum menit di $40\cdot6^\circ=240^\circ$; jarum jam di $3\cdot30^\circ+40\cdot0{,}5^\circ=110^\circ$. Selisihnya $130^\circ$.}
+    \kunci{$130^\circ$.}
+\item[1] Setiap sudut luar suatu segi banyak beraturan besarnya $24^\circ$. Ada berapa sisinya?
+    \petunjuk{Jumlah sudut luar segi banyak konveks adalah $360^\circ$.}
+    \sol{Jumlah semua sudut luar segi banyak konveks adalah $360^\circ$, dan pada segi banyak beraturan semua sudut luarnya sama. Jadi, banyak sisinya $\frac{360^\circ}{24^\circ}=15$.}
+    \kunci{$15$.}
+\item[1] Sudut-sudut suatu segitiga membentuk barisan aritmetika dan sudut terkecilnya $30^\circ$. Tentukan sudut terbesarnya.
+    \petunjuk{Tulis sudutnya $\alpha-d$, $\alpha$, $\alpha+d$.}
+    \sol{Misalkan sudut-sudutnya $\alpha-d$, $\alpha$, dan $\alpha+d$. Jumlahnya $3\alpha=180^\circ$, jadi suku tengahnya $\alpha=60^\circ$. Karena sudut terkecil $30^\circ$, $d=30^\circ$, dan sudut terbesarnya $90^\circ$.}
+    \kunci{$90^\circ$.}
+\item[1] Pada segitiga $ABC$, garis bagi sudut $B$ dan sudut $C$ berpotongan di $I$. Jika $\angle BIC=130^\circ$, tentukan $\angle A$.
+    \petunjuk{Pada segitiga $BIC$, $\angle IBC+\angle ICB=\frac12(\angle B+\angle C)$.}
+    \sol{$\angle BIC=180^\circ-\frac12(180^\circ-\angle A)=90^\circ+\frac12\angle A$. Jadi, $\frac12\angle A=40^\circ$ dan $\angle A=80^\circ$.}
+    \kunci{$80^\circ$.}
+\item[1] Luas segitiga $ABC$ adalah $60$. Titik $D$ pada $BC$ dengan $BD:DC=1:2$, dan $E$ titik tengah $AD$. Tentukan $[BED]$.
+    \petunjuk{Gunakan Lemma~\ref{lemmarasioluas} dua kali.}
+    \sol{$[ABD]=\frac13\cdot60=20$, dan karena $E$ titik tengah $AD$, $[BED]=\frac12[ABD]=10$.}
+    \kunci{$10$.}
+\item[1] Tentukan luas segitiga dengan sisi $5$, $5$, dan $6$, serta jari-jari lingkaran dalamnya.
+    \petunjuk{Tinggi ke alas $6$ membagi segitiga menjadi dua segitiga $3$--$4$--$5$.}
+    \sol{Segitiga itu sama kaki dengan alas $6$. Garis tinggi ke alas membagi alas menjadi dua ruas sepanjang $3$, sehingga tingginya $\sqrt{25-9}=4$ dan luasnya $\frac12\cdot6\cdot4=12$. Setengah kelilingnya $s=8$, dan dari $[ABC]=rs$ diperoleh $r=\frac{12}8=\frac32$.}
+    \kunci{Luas $12$, $r=\frac32$.}
+\item[1] Segitiga siku-siku mempunyai sisi tegak $6$ dan $8$. Tentukan panjang garis tinggi ke sisi miring.
+    \petunjuk{Hitung luas dengan dua cara.}
+    \sol{Sisi miringnya $\sqrt{36+64}=10$. Luas segitiga dapat dihitung dengan dua cara: $\frac12\cdot6\cdot8=24$ dan $\frac12\cdot10\cdot h$, dengan $h$ garis tinggi ke sisi miring. Jadi, $5h=24$ dan $h=\frac{24}5$.}
+    \kunci{$\frac{24}5$.}
+\item[1] Titik $G$ adalah titik berat segitiga $ABC$ yang luasnya $54$. Tentukan $[AGB]$.
+    \petunjuk{Tiga garis berat membagi segitiga menjadi enam segitiga kecil yang luasnya sama.}
+    \sol{Misalkan $M$ titik tengah $BC$. $[ABM]=[ACM]$ dan $[GBM]=[GCM]$, sehingga $[AGB]=[AGC]$; dengan cara yang sama ketiganya sama. Jadi, $[AGB]=\frac{54}3=18$.}
+    \kunci{$18$.}
+\item[1] Tentukan luas segienam beraturan dengan panjang sisi $2$.
+    \petunjuk{Segienam beraturan terdiri atas enam segitiga sama sisi.}
+    \sol{Ruas-ruas dari pusat ke keenam titik sudut membagi segienam beraturan menjadi enam segitiga sama sisi bersisi $2$. Luas masing-masing $\frac{\sqrt3}4\cdot2^2=\sqrt3$, jadi luas segienam itu $6\sqrt3$.}
+    \kunci{$6\sqrt3$.}
+\item[1] Layang-layang mempunyai diagonal $6$ dan $10$. Tentukan luasnya.
+    \petunjuk{Diagonal layang-layang saling tegak lurus.}
+    \sol{Luas segiempat dengan diagonal tegak lurus adalah $\frac12d_1d_2=\frac12\cdot6\cdot10=30$.}
+    \kunci{$30$.}
+\item[1] Belah ketupat bersisi $5$ dan salah satu diagonalnya $6$. Tentukan luasnya.
+    \petunjuk{Diagonal belah ketupat saling membagi dua sama panjang dan tegak lurus.}
+    \sol{Setengah diagonal lainnya $\sqrt{25-9}=4$, jadi diagonal lainnya $8$ dan luasnya $\frac12\cdot6\cdot8=24$.}
+    \kunci{$24$.}
+\item[1] Tentukan luas segitiga dengan sisi $7$, $8$, dan $9$.
+    \petunjuk{Rumus Heron dengan $s=12$.}
+    \sol{Kita pakai Heron's Formula. Setengah kelilingnya $s=\frac{7+8+9}2=12$, sehingga luasnya
+    \[\sqrt{s(s-a)(s-b)(s-c)}=\sqrt{12\cdot5\cdot4\cdot3}=\sqrt{720}=12\sqrt5.\]}
+    \kunci{$12\sqrt5$.}
+\item[1] Tentukan luas segitiga dengan titik sudut $(0,0)$, $(4,1)$, dan $(1,5)$.
+    \petunjuk{Untuk titik sudut $(0,0)$, $(a,b)$, $(c,d)$, luasnya $\frac12|ad-bc|$.}
+    \sol{Karena satu titik sudutnya di titik asal, luas segitiga dengan titik sudut $(0,0)$, $(x_1,y_1)$, dan $(x_2,y_2)$ adalah $\frac12|x_1y_2-x_2y_1|$. Jadi, luasnya $\frac12|4\cdot5-1\cdot1|=\frac{19}2$.}
+    \kunci{$\frac{19}2$.}
+\item[1] Dua sisi segitiga panjangnya $6$ dan $8$. Tentukan luas terbesar yang mungkin, dan kapan tercapai.
+    \petunjuk{$[ABC]=\frac12ab\sin C$.}
+    \sol{Misalkan $C$ sudut di antara kedua sisi itu. Luasnya $\frac12\cdot6\cdot8\sin C=24\sin C\le24$, karena $\sin C\le1$. Kesamaan terjadi tepat ketika $\sin C=1$, yaitu ketika kedua sisi saling tegak lurus. Jadi, luas terbesarnya $24$.}
+    \kunci{$24$.}
+\item[1] Titik $D$ dan $F$ terletak pada sisi $BC$ segitiga $ABC$ sehingga $CF=FD=DB$, dan $E$ titik tengah $AC$. Jika luas segitiga $DEF$ adalah $100$, tentukan luas segitiga $ABC$.
+    \petunjuk{Alas $DF$ adalah sepertiga $BC$, dan tinggi $E$ ke $BC$ adalah setengah tinggi $A$ ke $BC$.}
+    \sol{Alas $DF=\frac13BC$, dan karena $E$ titik tengah $AC$, jarak $E$ ke $BC$ setengah jarak $A$ ke $BC$. Jadi, $[DEF]=\frac13\cdot\frac12[ABC]=\frac16[ABC]$, sehingga $[ABC]=600$.}
+    \kunci{$600$.}
+\item[1] Pada segitiga $ABC$, titik $D$ pada $BC$ dan $E$ pada $CA$, dan ruas $AD$ serta $BE$ berpotongan di $F$. Luas segitiga $AFE$, $AFB$, dan $BFD$ berturut-turut $8$, $10$, dan $5$. Tentukan luas segiempat $DCEF$.
+    \petunjuk{Tarik $CF$ dan misalkan $u=[CFD]$, $v=[CFE]$. Tulis $\frac{AF}{FD}$ dan $\frac{BF}{FE}$ masing-masing dengan dua cara.}
+    \sol{Tarik $CF$, dan misalkan $u=[CFD]$, $v=[CFE]$. Segitiga dengan puncak sama dan alas segaris berbanding seperti alasnya:
+    \[\frac{AF}{FD}=\frac{[AFB]}{[BFD]}=\frac{10}5=2=\frac{[AFC]}{[DFC]}=\frac{8+v}{u},\qquad \frac{BF}{FE}=\frac{[AFB]}{[AFE]}=\frac{10}8=\frac{[BFC]}{[EFC]}=\frac{5+u}{v}.\]
+    Dari $8+v=2u$ dan $4(5+u)=5v$ diperoleh $u=10$ dan $v=12$. Luas $DCEF=u+v=22$.}
+    \kunci{$22$.}
+\item[1] \textbf{(KTOM Agustus 2020)} Sebuah segienam beraturan mempunyai luas $24\sqrt3$. Tentukan keliling segienam itu.
+    \petunjuk{Segienam beraturan dengan sisi $s$ terbagi menjadi enam segitiga sama sisi bersisi $s$.}
+    \sol{Misalkan panjang sisi segienam itu $s$. Dengan menarik ruas dari pusat ke keenam titik sudut, segienam terbagi menjadi enam segitiga sama sisi bersisi $s$. Jadi, luasnya
+    \[6\cdot\frac{\sqrt3}{4}s^2=\frac{3\sqrt3}{2}s^2.\]
+    Dari $\frac{3\sqrt3}{2}s^2=24\sqrt3$ diperoleh $s^2=16$, sehingga $s=4$. Keliling segienam itu adalah $6s=24$.}
+    \kunci{$24$.}
+\item[1] \textbf{(KTOM Juli 2021)} Besar setiap sudut dalam sebuah segi-$n$ beraturan adalah $171^\circ$. Tentukan $n$.
+    \petunjuk{Kerjakan dengan sudut luar. Jumlah semua sudut luar segi-$n$ konveks adalah $360^\circ$.}
+    \sol{Sudut luar di setiap titik sudut adalah $180^\circ-171^\circ=9^\circ$. Jumlah semua sudut luar sebuah segi-$n$ konveks adalah $360^\circ$, dan pada segi-$n$ beraturan semua sudut luarnya sama. Jadi, $9n=360$, sehingga $n=40$.}
+    \kunci{$n=40$.}
+\item[1] \textbf{(OSK 2024)} Sebuah persegi dibagi oleh satu ruas garis yang sejajar salah satu sisinya menjadi dua persegi panjang. Jumlah keliling kedua persegi panjang itu $60$. Tentukan luas persegi.
+    \petunjuk{Jumlahkan kedua keliling. Ruas pembagi terhitung dua kali.}
+    \sol{Misalkan sisi persegi $s$ dan ruas pembagi memotong satu sisi menjadi $x$ dan $s-x$. Kedua persegi panjang berukuran $s\times x$ dan $s\times(s-x)$, sehingga jumlah kelilingnya
+    \[2(s+x)+2\bigl(s+(s-x)\bigr)=6s.\]
+    Dari $6s=60$ diperoleh $s=10$. Jadi, luas persegi adalah $100$.}
+    \kunci{$100$.}
+\item[1u] Pada segitiga siku-siku $ABC$ dengan $\angle A=90^\circ$, $M$ titik tengah $BC$. Buktikan bahwa $MA=MB=MC$.
+    \petunjuk{Lengkapi menjadi persegi panjang $ABDC$; diagonal persegi panjang sama panjang dan saling membagi dua.}
+    \sol{Misalkan $D$ sehingga $ABDC$ persegi panjang. Diagonal $AD$ dan $BC$ sama panjang dan berpotongan di titik tengah keduanya, yaitu $M$. Maka $MA=\frac12AD=\frac12BC=MB=MC$.}
+\item[1u] Titik $P$ terletak di dalam persegi panjang $ABCD$ dengan $AB=8$ dan $BC=6$. Buktikan bahwa $[PAB]+[PCD]=24$.
+    \petunjuk{Jumlah tinggi dari $P$ ke $AB$ dan ke $CD$ sama dengan $BC$.}
+    \sol{Jika $h_1,h_2$ jarak $P$ ke $AB$ dan $CD$, maka $h_1+h_2=6$ dan $[PAB]+[PCD]=\frac12\cdot8(h_1+h_2)=24$.}
+\item[2] \textbf{(KTOM Oktober 2015)} Titik $E$ terletak di dalam belah ketupat $ABCD$ sehingga $AE=EB$, $\angle EAB=12^\circ$, dan $\angle DAE=72^\circ$. Tentukan $\angle CDE$.
+    \petunjuk{$\angle DAB=84^\circ$ dan $AB=2\,AE\cos12^\circ$ (tarik garis tinggi dari $E$ ke $AB$). Misalkan $\angle ADE=x$.}
+    \petunjuk{Aturan sinus pada segitiga $ADE$ (lihat Bab~\ref{babtrigonometri}): $\dfrac{AD}{AE}=\dfrac{\sin\angle AED}{\sin x}$.}
+    \sol{Karena $AE=EB$, kaki garis tinggi dari $E$ adalah titik tengah $AB$, sehingga $AB=2AE\cos12^\circ$, dan $AD=AB$. Misalkan $\angle ADE=x$; maka $\angle AED=108^\circ-x$. Aturan sinus pada segitiga $ADE$ memberi $\dfrac{\sin(108^\circ-x)}{\sin x}=\dfrac{AD}{AE}=2\cos12^\circ$. Untuk $x=30^\circ$ ruas kiri bernilai $\dfrac{\sin78^\circ}{1/2}=2\cos12^\circ$, cocok. Ruas kiri turun tegas saat $x$ naik di $(0^\circ,108^\circ)$, jadi $x=30^\circ$ satu-satunya. Karena $\angle ADC=180^\circ-84^\circ=96^\circ$, diperoleh $\angle CDE=96^\circ-30^\circ=66^\circ$.}
+    \kunci{$66^\circ$.}
+\item[2] \textbf{(KTOM November 2015)} Segiempat konveks $ABCD$ memenuhi $\angle ABD=40^\circ$, $\angle DBC=70^\circ$, $\angle BDA=80^\circ$, dan $\angle BDC=50^\circ$. Tentukan $\angle CAD$.
+    \petunjuk{Hitung $\angle BAD$, $\angle BCD$, dan $\angle ADC$. Misalkan $\angle CAD=y$, maka $\angle ACD=50^\circ-y$.}
+    \petunjuk{Aturan sinus pada segitiga $ABD$, $CBD$, dan $ACD$ memberi $\dfrac{\sin y}{\sin(50^\circ-y)}=\dfrac{CD}{AD}=\dfrac{\sin70^\circ}{\sin40^\circ}$.}
+    \sol{Pada segitiga $ABD$: $\angle BAD=60^\circ$, dan aturan sinus memberi $AD=\dfrac{BD\sin40^\circ}{\sin60^\circ}$. Pada segitiga $BCD$: $\angle BCD=60^\circ$ dan $CD=\dfrac{BD\sin70^\circ}{\sin60^\circ}$. Pada segitiga $ACD$, $\angle ADC=80^\circ+50^\circ=130^\circ$; misalkan $\angle CAD=y$ sehingga $\angle ACD=50^\circ-y$. Aturan sinus: $\dfrac{\sin y}{\sin(50^\circ-y)}=\dfrac{CD}{AD}=\dfrac{\sin70^\circ}{\sin40^\circ}$. Untuk $y=30^\circ$: $\sin30^\circ\sin40^\circ=\tfrac12\cdot2\sin20^\circ\cos20^\circ=\sin20^\circ\sin70^\circ$, cocok. Ruas kiri naik tegas pada $(0^\circ,50^\circ)$, jadi $\angle CAD=30^\circ$.}
+    \kunci{$30^\circ$.}
+    %%TAMBAHAN-v3-latihan
+\item[2] \textbf{(KTOM Desember 2015)} Diberikan persegi $ABCD$ dengan sisi $100$. Titik $E$ pada sisi $BC$ sehingga luas segitiga $ABE$ adalah $\frac14$ luas trapesium $AECD$. Tentukan panjang $BE$.
+    \petunjuk{$[ABE]+[AECD]=10000$ dan $[ABE]=50\cdot BE$.}
+    \sol{Luas persegi $100^2=10000$ terbagi menjadi segitiga $ABE$ dan trapesium $AECD$. Karena $[ABE]=\frac14[AECD]$, segitiga itu adalah $\frac15$ dari luas persegi, yaitu $2000$. Di sisi lain $[ABE]=\frac12\cdot AB\cdot BE=50\,BE$. Jadi, $BE=40$.}
+    \kunci{$40$.}
+\item[2] \textbf{(KTOM Juni 2015)} Segiempat $PQRS$ memenuhi $\angle PSR=90^\circ$, $\angle PRQ=90^\circ$, $PS=12$, $SR=9$, dan $PQ=25$. Tentukan luas segiempat $PQRS$.
+    \petunjuk{Hitung $PR$ dari segitiga $PSR$, lalu $RQ$ dari segitiga $PRQ$.}
+    \sol{Diagonal $PR$ membagi segiempat menjadi dua segitiga siku-siku. Pada segitiga $PSR$, $PR=\sqrt{12^2+9^2}=15$, dan pada segitiga $PRQ$, $RQ=\sqrt{25^2-15^2}=20$. Jadi, luas segiempat itu $[PSR]+[PRQ]=\frac12\cdot12\cdot9+\frac12\cdot15\cdot20=54+150=204$.}
+    \kunci{$204$.}
+\item[2] Pada trapesium $ABCD$ dengan $AB\parallel CD$, diagonal $AC$ dan $BD$ berpotongan di $O$. Diketahui $[AOB]=9$ dan $[COD]=4$. Tentukan luas trapesium.
+    \petunjuk{Segitiga $AOB$ dan $COD$ sebangun; tentukan rasionya.}
+    \petunjuk{$[AOD]=[BOC]$, dan $[AOD]^2=[AOB]\cdot[COD]$.}
+    \sol{Kesebangunan $AOB\sim COD$ dengan rasio luas $9:4$ memberi $AO:OC=3:2$. Segitiga $AOD$ dan $COD$ berbagi tinggi dari $D$, jadi $[AOD]:[COD]=AO:OC=3:2$ dan $[AOD]=6$; dengan cara yang sama $[BOC]=6$. Luas trapesium $9+4+6+6=25$.}
+    \kunci{$25$.}
+    %%TAMBAHAN-v3-latihan
+\item[2] \textbf{(AIME 1984)} Titik $P$ terletak di dalam segitiga $ABC$. Tiga garis melalui $P$ yang masing-masing sejajar sisi segitiga membentuk tiga segitiga kecil (dengan puncak di $P$) yang luasnya $4$, $9$, dan $49$. Tentukan luas segitiga $ABC$.
+    \petunjuk{Ketiga segitiga kecil sebangun dengan $ABC$. Jika sisinya yang sejajar $BC$ berturut-turut $x$, $y$, $z$, tunjukkan bahwa $x+y+z=BC$.}
+    \sol{Misalkan $K=[ABC]$. Ketiga segitiga kecil sebangun dengan $ABC$, sehingga sisi-sisinya yang sejajar $BC$ berturut-turut $BC\sqrt{\frac4K}$, $BC\sqrt{\frac9K}$, dan $BC\sqrt{\frac{49}K}$. Setiap ruas pada $BC$ yang dipotong oleh garis-garis sejajar itu adalah sisi jajargenjang yang sisi seberangnya adalah sisi salah satu segitiga kecil, sehingga ketiga panjang tadi berjumlah tepat $BC$:
+    \[\sqrt{\tfrac4K}+\sqrt{\tfrac9K}+\sqrt{\tfrac{49}K}=1.\]
+    Jadi, $\sqrt K=2+3+7=12$ dan $K=144$.}
+    \kunci{$144$.}
+\item[2] \textbf{(KTOM November 2015)} Diberikan persegi $ABCD$ dengan sisi $10$ dan segitiga sama kaki $ABK$ dengan $AK=BK$, di mana $K$ dan persegi berada di sisi yang sama dari $AB$. Luas daerah bersama segitiga $ABK$ dan persegi $ABCD$ adalah $80$. Tentukan jarak titik $K$ ke sisi $AB$.
+    \begin{center}
+    \begin{tikzpicture}[scale=0.14]
+      \fill[gbB!25] (0,0)--(10,0)--(8,10)--(2,10)--cycle;
+      \draw[thick] (0,0)--(10,0)--(10,10)--(0,10)--cycle;
+      \draw[thick,gbA] (0,0)--(5,25)--(10,0);
+      \node[below left]{\scriptsize$A$}; \node[below right] at (10,0){\scriptsize$B$}; \node[above] at (5,25){\scriptsize$K$};
+    \end{tikzpicture}
+    \end{center}
+    \petunjuk{Jika tinggi $h\le10$, seluruh segitiga di dalam persegi dan luasnya $5h\le50$. Jadi, $h>10$ dan daerah bersama adalah trapesium.}
+    \petunjuk{Sisi atas trapesium sejajar $AB$ dan panjangnya $10\cdot\frac{h-10}{h}$ (kesebangunan dengan segitiga $ABK$).}
+    \sol{Daerah bersama adalah segitiga $ABK$ dikurangi segitiga kecil di atas sisi $CD$ yang sebangun dengan rasio $\frac{h-10}h$. Luasnya $5h-5h\left(\frac{h-10}h\right)^2=\frac{5(20h-100)}{h}=100-\frac{500}h$. Dari $100-\frac{500}h=80$, $h=25$.}
+    \kunci{$25$.}
+\item[2] \textbf{(Purple Comet MS 2026)} Persegi $S$ bersisi $16$ diputar terhadap pusatnya sehingga diperoleh persegi $S'$. Gabungan daerah kedua persegi itu luasnya $288$, dan irisannya berupa segi delapan. Tentukan keliling segi delapan itu.
+    \petunjuk{Luas irisan $=2\cdot256-288$. Setiap pojok $S$ yang terpotong adalah segitiga siku-siku dengan keliling $16$.}
+    \sol{Luas irisan adalah $256+256-288=224$, jadi keempat pojok $S$ di luar segi delapan luasnya $256-224=32$, atau $8$ untuk setiap pojok (keempatnya kongruen karena simetri putar). Pojok itu segitiga siku-siku dengan kaki $p$, $q$ dan sisi miring $h$, dan $h$ adalah salah satu sisi segi delapan.
+
+    Sisi-sisi segi delapan bergantian terletak pada $S$ dan pada $S'$. Ada pencerminan yang menukar $S$ dan $S'$, jadi semua sisi segi delapan sama panjang, yaitu $h$. Setiap sisi $S$ terbagi menjadi kaki $p$ dari satu pojok, satu sisi segi delapan sepanjang $h$, dan kaki $q$ dari pojok berikutnya. Jadi, $p+h+q=16$, dan dari luas, $pq=16$. Dengan Pythagoras,
+    \[h^2=p^2+q^2=(p+q)^2-2pq=(16-h)^2-32,\]
+    sehingga $0=256-32h-32$ dan $h=7$. Kelilingnya $8\cdot7=56$.}
+    \kunci{$56$.}
+\item[2] \textbf{(Olimpiade.org)} Pada segitiga sama sisi $ABC$, titik $D$, $E$, $F$ berturut-turut terletak pada sisi $BC$, $CA$, $AB$ sehingga $FA=9$, $AE=EC=6$, dan $CD=4$. Tentukan besar $\angle DEF$.
+    \petunjuk{Panjang sisi segitiga $12$. Bandingkan segitiga $FAE$ dan $ECD$.}
+    \sol{Jawabannya $\angle DEF=60^\circ$.
+
+    Karena $AE=EC=6$, sisi segitiga $12$. Pada segitiga $FAE$ dan $ECD$, sudut $\angle A=\angle C=60^\circ$ dan $\frac{AF}{AE}=\frac96=\frac32=\frac64=\frac{CE}{CD}$. Jadi, $\triangle FAE\sim\triangle ECD$ (sisi-sudut-sisi), dengan $F\leftrightarrow E$, $A\leftrightarrow C$, $E\leftrightarrow D$. Akibatnya $\angle AEF=\angle CDE$. Maka
+    \[\angle DEF=180^\circ-\angle AEF-\angle CED=180^\circ-\angle CDE-\angle CED=\angle DCE=60^\circ.\]}
+    \kunci{$60^\circ$}
+\item[2] \textbf{(Olimpiade.org)} Pada segitiga sama kaki $PQR$ dengan $PQ=PR$, garis bagi sudut $Q$ memotong $PR$ di $S$. Diketahui $QR=QS+PS$. Tentukan besar $\angle P$.
+    \petunjuk{Ambil titik $T$ pada $QR$ dengan $QT=QS$. Maka $TR=PS$.}
+    \petunjuk{Dengan Angle Bisector Theorem, $\frac{RT}{RS}=\frac{PS}{RS}=\frac{PQ}{QR}=\frac{RP}{RQ}$. Bandingkan segitiga $RTS$ dan $RPQ$.}
+    \sol{Jawabannya $\angle P=100^\circ$.
+
+    Misalkan $\angle Q=\angle R=2x$, jadi $\angle P=180^\circ-4x$. Ambil $T$ pada $QR$ dengan $QT=QS$; maka $TR=QR-QS=PS$. Segitiga $QST$ sama kaki dengan sudut puncak $\angle SQT=x$, jadi $\angle QTS=90^\circ-\frac x2$.
+
+    Menurut Angle Bisector Theorem, $\frac{PS}{SR}=\frac{QP}{QR}$, sehingga $\frac{RT}{RS}=\frac{PS}{RS}=\frac{PQ}{QR}=\frac{RP}{RQ}$. Segitiga $RTS$ dan $RPQ$ mempunyai sudut $R$ yang sama dan sisi pengapitnya sebanding, jadi $\triangle RTS\sim\triangle RPQ$ dengan $T\leftrightarrow P$. Maka $\angle RTS=\angle P=180^\circ-4x$, sehingga $\angle QTS=4x$. Dari $4x=90^\circ-\frac x2$ diperoleh $x=20^\circ$ dan $\angle P=100^\circ$.}
+    \kunci{$100^\circ$}
+\item[2] \textbf{(Olimpiade.org)} Titik $M$ terletak pada sisi $AB$ segitiga $ABC$ dengan $BM=2AM$. Diketahui $\angle ACM=15^\circ$ dan $\angle BMC=60^\circ$. Tentukan besar setiap sudut segitiga $ABC$.
+    \petunjuk{Misalkan $H$ kaki garis tegak lurus dari $B$ ke garis $MC$. Karena $\angle BMH=60^\circ$, berlaku $MH=\frac12BM=AM$.}
+    \sol{Jawabannya $\angle A=45^\circ$, $\angle B=75^\circ$, dan $\angle C=60^\circ$.
+
+    Karena $\angle AMC=120^\circ$, pada segitiga $AMC$ diperoleh $\angle A=180^\circ-120^\circ-15^\circ=45^\circ$.
+
+    Misalkan $H$ kaki garis tegak lurus dari $B$ ke $MC$. Pada segitiga siku-siku $BHM$, $\angle BMH=60^\circ$, jadi $MH=\frac12BM=AM$ dan $\angle HBM=30^\circ$. Segitiga $AMH$ sama kaki dengan $\angle AMH=120^\circ$, jadi $\angle MAH=\angle MHA=30^\circ$.
+    \begin{itemize}
+        \item $\angle HAB=30^\circ=\angle HBA$, jadi $HA=HB$.
+        \item $\angle HAC=45^\circ-30^\circ=15^\circ=\angle HCA$, jadi $HA=HC$.
+    \end{itemize}
+    Maka $HB=HC$ dan $\angle BHC=90^\circ$, sehingga $\angle HCB=45^\circ$. Jadi, $\angle C=15^\circ+45^\circ=60^\circ$ dan $\angle B=75^\circ$.}
+    \kunci{$\angle A=45^\circ$, $\angle B=75^\circ$, $\angle C=60^\circ$}
+\item[2] \textbf{(Olimpiade.org)} Pada segitiga $ABC$ dengan $\angle B=90^\circ$, titik $D$ pada $AB$ dan $E$ pada $BC$ dipilih sehingga $AD=BC$ dan $DB=EC$. Garis $AE$ dan $CD$ berpotongan di $M$. Tentukan besar $\angle AMD$.
+    \petunjuk{Gunakan koordinat $B=(0,0)$, $A=(0,c)$, $C=(a,0)$.}
+    \sol{Jawabannya $\angle AMD=45^\circ$.
+
+    Letakkan $B=(0,0)$, $A=(0,c)$, $C=(a,0)$, dengan $a<c\le2a$ agar $D$ dan $E$ terletak pada sisinya. Maka $D=(0,c-a)$ dan $E=(2a-c,0)$. Titik $M$ terletak pada ruas $AE$ dan ruas $CD$, jadi $\overrightarrow{MA}$ searah $\mathbf u=\overrightarrow{EA}=(c-2a,c)$ dan $\overrightarrow{MD}$ searah $\mathbf v=\overrightarrow{CD}=(-a,c-a)$. Hitung
+    \[\mathbf u\cdot\mathbf v=a(2a-c)+c(c-a)=2a^2-2ac+c^2=a^2+(a-c)^2>0,\]
+    dan besar determinannya $|(c-2a)(c-a)+ac|=|2a^2-2ac+c^2|$, sama dengan hasil kali titiknya. Jadi, $\cos\angle AMD=\sin\angle AMD>0$, dan $\angle AMD=45^\circ$.}
+    \kunci{$45^\circ$}
+\item[2] \textbf{(Olimpiade.org)} Pada segitiga $ABC$, $D$ titik tengah $BC$ dan $E$ titik pada $AC$ sehingga $BE=2AD$. Garis $BE$ dan $AD$ berpotongan di $F$. Jika $\angle FAE=60^\circ$, tentukan $\angle FEA$.
+    \petunjuk{Perpanjang $AD$ sampai $G$ dengan $DG=AD$. Maka $ABGC$ jajargenjang dan $AG=BE$.}
+    \sol{Jawabannya $\angle FEA=60^\circ$.
+
+    Perpanjang $AD$ sampai $G$ dengan $DG=AD$. Karena $D$ juga titik tengah $BC$, segi empat $ABGC$ jajargenjang, jadi $BG\parallel AC$ dan $AG=2AD=BE$. Segi empat $ABGE$ mempunyai $BG\parallel AE$ dan diagonal $AG=BE$, jadi ia trapesium sama kaki (atau persegi panjang). Pada trapesium sama kaki, kedua diagonal membentuk segitiga sama kaki dengan alas yang sejajar, sehingga $\angle FEA=\angle FAE=60^\circ$.}
+    \kunci{$60^\circ$}
+\item[2u] Pada segitiga $ABC$, $\angle B=2\angle C$. Garis bagi sudut $B$ memotong $AC$ di $D$. Buktikan bahwa $BD=DC$ dan bahwa segitiga $ABD$ sebangun dengan segitiga $ACB$.
+    \petunjuk{$\angle DBC=\frac12\angle B=\angle C$.}
+    \sol{Karena $\angle DBC=\angle DCB$, segitiga $DBC$ sama kaki dengan $BD=DC$. Segitiga $ABD$ dan $ACB$ mempunyai $\angle A$ bersama dan $\angle ABD=\angle C$, jadi keduanya sebangun (sudut-sudut).}
+\item[2u] \textbf{(OSP 2023)} Misalkan $ABCD$ suatu persegi dengan panjang sisi $43$, serta titik $X$ dan $Y$ berturut-turut terletak pada sisi $AD$ dan $BC$ sehingga perbandingan luas $ABYX$ dan luas $CDXY$ adalah $20:23$. Tentukan panjang maksimum $XY$ yang mungkin.\labelsoal{uraian:osp2023}
+    \petunjuk{Misalkan $AX=x$ dan $BY=y$. Luas trapesium $ABYX$ memberikan $x+y$.}
+    \petunjuk{$XY^2=43^2+(x-y)^2$. Seberapa besar $|x-y|$ dapat dibuat?}
+    \kunci{$\sqrt{3449}$}
+    \sol{Jawabannya $\sqrt{3449}$.
+
+    Misalkan $AX=x$ dan $BY=y$ dengan $0\le x,y\le43$. Segiempat $ABYX$ adalah trapesium dengan sisi sejajar $AX$ dan $BY$ serta tinggi $AB=43$, sehingga luasnya $\frac{43(x+y)}2$. Luas persegi $43^2$ terbagi dengan perbandingan $20:23$, jadi luas $ABYX$ adalah $\frac{20}{43}\cdot43^2=20\cdot43$. Akibatnya $x+y=40$.
+
+    Proyeksi $X$ dan $Y$ pada garis $AB$ adalah $A$ dan $B$, sehingga menurut Pythagoras
+    \[XY^2=AB^2+(x-y)^2=43^2+(x-y)^2.\]
+    Dari $x+y=40$ dan $x,y\ge0$ diperoleh $|x-y|\le x+y=40$, sehingga $XY^2\le1849+1600=3449$. Kesamaan terjadi untuk $x=40$, $y=0$ (yaitu $Y=B$) atau $x=0$, $y=40$, dan keduanya memenuhi $x,y\le43$.
+
+    Jadi, panjang maksimum $XY$ adalah $\sqrt{3449}$.}
+\item[3] \textbf{(Olimpiade.org)} Pada segitiga $ABC$ dengan $AB=AC$ dan $\angle A=20^\circ$, titik $P$ pada sisi $AC$ memenuhi $AP=BC$. Tentukan besar $\angle PBC$.
+    \petunjuk{Ambil $AB=1$, sehingga $BC=2\sin10^\circ$. Misalkan $\angle ABP=x$ dan gunakan Law of Sines pada segitiga $ABP$.}
+    \sol{Jawabannya $\angle PBC=70^\circ$.
+
+    Ambil $AB=AC=1$, sehingga $BC=2\sin10^\circ$ dan $AP=2\sin10^\circ$. Misalkan $\angle ABP=x$, maka $\angle APB=160^\circ-x$. Law of Sines pada segitiga $ABP$:
+    \[\frac{AP}{\sin x}=\frac{AB}{\sin(160^\circ-x)},\qquad\text{yaitu}\qquad 2\sin10^\circ\sin(20^\circ+x)=\sin x.\]
+    Untuk $x=10^\circ$, ruas kiri $2\sin10^\circ\cdot\frac12=\sin10^\circ$, jadi memenuhi. Penyelesaiannya tunggal: jabarkan $\sin(20^\circ+x)$ dan bagi dengan $\sin x$, diperoleh $\cot x=\frac{1-2\sin10^\circ\cos20^\circ}{2\sin10^\circ\sin20^\circ}$, sebuah konstanta, dan $\cot x$ satu-satu pada $(0^\circ,80^\circ)$. Jadi, $\angle ABP=10^\circ$ dan $\angle PBC=80^\circ-10^\circ=70^\circ$.}
+    \kunci{$70^\circ$}
+\end{latihan}

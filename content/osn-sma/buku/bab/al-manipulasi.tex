@@ -1,0 +1,565 @@
+% !TEX root = ../buku-guru.tex
+\chapter{Manipulasi Aljabar}\label{babmanipulasialjabar}
+\isibab
+\section{Pengantar}
+	Manipulasi aljabar adalah keterampilan paling dasar di olimpiade matematika: hampir setiap soal aljabar, dan banyak soal teori bilangan, diselesaikan dengan mengubah bentuk suatu ekspresi. Bab ini berfokus pada pemfaktoran, mulai dari bentuk kuadrat, identitas-identitas penting, sampai trik pemfaktoran Simon (SFFT) untuk persamaan bulat.
+	
+	Mari kita mulai dari pemfaktoran bentuk kuadrat. Di kompetisi, bentuk kuadrat sebaiknya bisa kita faktorkan dengan cepat, tanpa lama menebak-nebak. Ada tiga cara yang lazim: mencoba pasangan faktor bulat (cepat jika berhasil, tetapi sering buntu), memakai rumus ABC, dan melengkapi kuadrat. Dua cara terakhir selalu berhasil, jadi keduanya kita bahas di sini.
+	\subsection{Rumus ABC}
+	\begin{theorem}[Rumus ABC]\label{abc}
+		Jika diberikan persamaan kuadrat $ax^2+bx+c=0$ dengan $a\ne0$, maka akar-akar persamaannya adalah
+		\begin{equation}
+			x_{1,2}=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}.
+		\end{equation}
+	\end{theorem}
+	
+	\begin{proof}Misalkan persamaan kuadrat $ax^2+bx+c=0$. Perhatikan bahwa,
+		\[\begin{array}{rll}
+			ax^2+bx+c & =& 0\\
+			x^2 + \dfrac{b}{a}x+\dfrac{c}{a} & =& 0   \\
+			x^2 + \dfrac{b}{a}x & =& - \dfrac{c}{a}  \\
+		\end{array}\]
+		
+		Selanjutnya, perhatikan bahwa untuk sembarang bilangan $k$ berlaku $x^2+kx=\left(x+\dfrac{k}{2}\right)^2 - \left(\dfrac{k}{2}\right)^2$. Langkah ini disebut melengkapi kuadrat sempurna dan akan dibahas pada subbab berikutnya. Dengan $k=\dfrac ba$ diperoleh
+		\[\begin{array}{rll}
+			\displaystyle\left(x + \frac{b}{2a}\right)^2 - \left(\frac{b}{2a}\right)^2 & =& \displaystyle- \frac{c}{a}   \\
+			\displaystyle\left(x + \frac{b}{2a}\right)^2  & =& \displaystyle\frac{b^2}{4a^2} - \frac{c}{a}   \\
+			\displaystyle\left(x + \frac{b}{2a}\right)^2  & =& \displaystyle\frac{b^2-4ac}{4a^2}    \\
+			\displaystyle x + \frac{b}{2a}  & =&\displaystyle \pm \sqrt{ \frac{b^2-4ac}{4a^2} }    \\
+			x_{1,2}   & = &\displaystyle- \frac{b}{2a} \pm  \frac{ \sqrt{b^2-4ac}}{2a}     \\
+			& =&\displaystyle  \frac{-b \pm  \sqrt{b^2-4ac} }{2a}.
+		\end{array}\]
+		Langkah menarik akar pada baris keempat hanya sah jika $b^2-4ac\ge0$. Jika $D=b^2-4ac<0$, ruas kanan baris ketiga negatif sedangkan ruas kirinya kuadrat bilangan real, sehingga persamaan tidak mempunyai akar real.
+	\end{proof}
+	
+	Misal, jika diberikan $ax^2+bx+c$, dapat langsung dianggap bahwa $ax^2+bx+c=0$, kemudian mencari pembuat nolnya seperti Teorema \ref{abc}. Selanjutnya dapat disubstitusikan kembali menjadi,
+	\[ax^2+bx+c=a\left(x-\dfrac{-b+\sqrt{b^2-4ac}}{2a}\right)\left(x-\dfrac{-b-\sqrt{b^2-4ac}}{2a}\right).\]
+	\begin{soal}
+		Tentukan pemfaktoran dari,
+		\begin{enumerate}[label=\alph*.]
+		    \item $x^2-7x+10$.\hspace{1cm}
+      \item $x^2-166x+3753$.\hspace{1cm}
+      \item $-5x^2 - 3x +2$.\hspace{1cm}
+      \item $6x^2+x-15$.\hspace{1cm}
+	\item $10 x^2 + 31 x + 15$.
+		\end{enumerate} 
+	\end{soal}
+	\contohS{a. $(x-2)(x-5).$\hspace{0.5cm}b. $(x-27)(x-139).$\hspace{0.5cm}c. $-(5 x - 2) (x + 1).$\\\hspace{0.5cm}d. $(2 x - 3) (3 x + 5).$\hspace{0.5cm}e. $(5 x + 3) (2 x + 5).$}
+	\subsection{Melengkapi Kuadrat Sempurna}
+	\begin{theorem}[Kuadrat Sempurna - Melengkapi Persegi]
+		\label{kuadratsempurna}
+		Metode yang digunakan untuk mengubah (konversi) bentuk persamaan kuadrat $ax^2 + bx + c$ (dengan $a\ne0$) ke bentuk kuadrat sempurna $a\left(x + \dfrac{b}{2a}\right)^2+\left(c-\dfrac{b^2}{4a}\right)$. 
+	\end{theorem}
+    
+        Ilustrasi geometri dapat dilihat pada Gambar \ref{kuadratsempurna-gambar}.
+	\begin{figure}[h]\centering
+		\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm,scale=0.9]
+			\fill[line width=2.pt,color=qqqqff,fill=qqqqff,fill opacity=0.5] (1.,2.) -- (4.,2.) -- (4.,5.) -- (1.,5.) -- cycle;
+			\fill[line width=2.pt,color=qqwuqq,fill=qqwuqq,fill opacity=0.5] (5.,2.) -- (4.,2.) -- (4.,1.) -- (5.,1.) -- cycle;
+			\fill[line width=2.pt,color=ffxfqq,fill=ffxfqq,fill opacity=0.5] (1.,1.) -- (4.,1.) -- (4.,2.) -- (1.,2.) -- cycle;
+			\fill[line width=2.pt,color=ffxfqq,fill=ffxfqq,fill opacity=0.5] (4.,2.) -- (5.,2.) -- (5.,5.) -- (4.,5.) -- cycle;
+			\draw [line width=2.pt,color=grafit] (1.,2.)-- (4.,2.);
+			\draw [line width=2.pt,color=grafit] (4.,2.)-- (4.,5.);
+			\draw [line width=2.pt,color=grafit] (4.,5.)-- (1.,5.);
+			\draw [line width=2.pt,color=grafit] (1.,5.)-- (1.,2.);
+			\draw [line width=2.pt,color=grafit] (5.,2.)-- (4.,2.);
+			\draw [line width=2.pt,color=grafit] (4.,2.)-- (4.,1.);
+			\draw [line width=2.pt,color=grafit] (4.,1.)-- (5.,1.);
+			\draw [line width=2.pt,color=grafit] (5.,1.)-- (5.,2.);
+			\draw [line width=2.pt,color=grafit] (1.,1.)-- (4.,1.);
+			\draw [line width=2.pt,color=grafit] (4.,1.)-- (4.,2.);
+			\draw [line width=2.pt,color=grafit] (4.,2.)-- (1.,2.);
+			\draw [line width=2.pt,color=grafit] (1.,2.)-- (1.,1.);
+			\draw [line width=2.pt,color=grafit] (4.,2.)-- (5.,2.);
+			\draw [line width=2.pt,color=grafit] (5.,2.)-- (5.,5.);
+			\draw [line width=2.pt,color=grafit] (5.,5.)-- (4.,5.);
+			\draw [line width=2.pt,color=grafit] (4.,5.)-- (4.,2.);
+			\draw[color=grafit] (0.5,3.5) node {$x$};
+			\draw[color=grafit] (0.5,1.5) node {$\dfrac{b}{2a}$};
+			\draw[color=grafit] (2.5,5.5) node {$x$};
+			\draw[color=grafit] (4.5,5.75) node {$\dfrac{b}{2a}$};
+			\draw[color=grafit] (6,3) node {$-$};
+			\fill[line width=2.pt,fill=qqwuqq,fill opacity=0.5] (7.,2.5) -- (8.,2.5) -- (8.,3.5) -- (7.,3.5) -- cycle;
+			\draw [line width=2.pt] (7.,2.5)-- (8.,2.5);
+			\draw [line width=2.pt] (8.,2.5)-- (8.,3.5);
+			\draw [line width=2.pt] (8.,3.5)-- (7.,3.5);
+			\draw [line width=2.pt] (7.,3.5)-- (7.,2.5);
+			\draw[color=grafit] (9,3) node {$+$};
+			\draw[color=grafit] (10,3) node {$\dfrac{c}{a}$};
+		\end{tikzpicture}
+		\caption{Ilustrasi Teorema \ref{kuadratsempurna} - Melengkapi Kuadrat Sempurna}
+		\label{kuadratsempurna-gambar}
+	\end{figure}
+ 
+	\begin{proof}Perhatikan bahwa,
+		\begin{align*}
+			a\left(x + \dfrac{b}{2a}\right)^2+\left(c-\dfrac{b^2}{4a}\right) &= a\left(x^2 + 2x\cdot\dfrac{b}{2a}+\dfrac{b^2}{4a^2}\right) + c - \dfrac{b^2}{4a} \\
+			&= ax^2 + bx + \dfrac{b^2}{4a} + c - \dfrac{b^2}{4a} \\
+			&=ax^2+bx+c.
+		\end{align*}
+		
+		Terbukti.
+	\end{proof}
+
+    Berikut adalah langkah-langkah melengkapi kuadrat sempurna.
+    \begin{enumerate}
+	\item Keluarkan $A$ dari bentuk $Ax^2 + Bx + C$
+	menjadi 
+	\[A\left(x^2 + \dfrac{B}{A}x + \dfrac{C}{A}\right).\]
+	\item Bentuk yang di dalam tanda kurung kita ubah dengan menambah dan mengurangkannya dengan $\left(\dfrac{B}{2A}\right)^2$ menjadi
+	\[\begin{array}{rll}
+		A\left(x^2 + \dfrac{B}{A}x + \dfrac{C}{A}\right)&=&A\left(x^2 + \dfrac{B}{A}x +\left(\dfrac{B}{2A}\right)^2-\left(\dfrac{B}{2A}\right)^2 + \dfrac{C}{A}\right)\\
+		&=&A\left(\left(x+\dfrac{B}{2A}\right)^2-\dfrac{B^2-4AC}{4A^2}\right)\\
+		&=&A\left(x+\dfrac{B}{2A}\right)^2-\dfrac{B^2-4AC}{4A}.
+	\end{array}\]
+\end{enumerate}
+	\begin{soal}
+		Tentukan faktor-faktor dari $x^2+6x+5$ dengan menggunakan Teorema \ref{kuadratsempurna}.
+	\end{soal}	
+	\contohS{$\displaystyle x^2+6x+5=\left(x+3\right)^2-4=\left(\left(x+3\right)-2\right)\left(\left(x+3\right)+2\right)=(x+1)(x+5)$.}
+
+	\section{Identitas Pemfaktoran yang Umum}
+	\subsection{Identitas Aljabar Penting}
+	Berikut identitas yang paling sering dipakai. Semuanya dapat diperiksa dengan menjabarkan ruas kanan, dan sebaiknya dihafal karena muncul di hampir setiap bab aljabar. Banyak di antaranya \emph{simetris}, artinya tidak berubah jika variabel-variabelnya ditukar (misalnya nomor \ref{10} dan \ref{13}); bentuk simetris ini sangat berguna untuk soal yang melibatkan akar-akar suatu polinom (Bab~\ref{babkuadrat}).
+	\begin{enumerate}
+		\item $(a+b)^2=a^2+2ab+b^2$.
+		\item $(a-b)^2=a^2-2ab+b^2$.
+		\item $a^2-b^2=(a+b)(a-b).$
+		\item $(a+b)^3=a^3+3ab(a+b)+b^3.$
+		\item $(a-b)^3=a^3-3a^2b+3ab^2-b^3.$
+		\item $a^n+b^n=(a+b)(a^{n-1}-a^{n-2}b+a^{n-3}b^2-a^{n-4}b^3+\dots+b^{n-1})$, untuk $n\ge 3$ bilangan ganjil.
+		\item $a^n-b^n=(a-b)(a^{n-1}+a^{n-2}b+a^{n-3}b^2+a^{n-4}b^3+\dots+b^{n-1})$, untuk $n\ge 2$ bilangan asli.\label{anbn}
+		\item $(a+b+c)^2=a^2+b^2+c^2+2ab+2bc+2ca$.
+		\item $(a_1+a_2+\dots+a_n)^2=a^2_1+a^2_2+\dots+a^2_n+2(a_1a_2+a_1a_3+\dots+a_1a_n+a_2a_3+a_2a_4+\dots+a_2a_n+\dots+a_{n-1}a_n)$ yang dapat kita tuliskan dengan,
+		\[(a_1+a_2+\dots+a_n)^2=\sum^n_{i=1} a^2_i+2\left(a_1\sum^n_{i=2} a_i+a_2\sum^n_{i=3} a_i+\dots+a_{n-1}\sum^n_{i=n} a_i\right).\]
+		\item $a^3+b^3+c^3-3abc=(a+b+c)(a^2+b^2+c^2-ab-bc-ca)$.\label{10}
+		\item Jika $a+b+c=0$, maka $a^3+b^3+c^3=3abc.$ \label{a3b3c3}
+		\item $abc=(a+b+c)(ab+bc+ca)-(a+b)(b+c)(a+c)$.
+		\item Misalkan $A_n=a^n+b^n+c^n$. Maka,\label{13}
+		\[A_n=(a+b+c)A_{n-1}-(ab+bc+ca)A_{n-2}+abcA_{n-3}, \quad n\ge 3.\]
+		\item \emph{Binomial Theorem.} Dengan $\displaystyle {a\choose b}=\frac{a!}{b!(a-b)!}$ dan bilangan asli $n$, maka
+		\[(a+b)^n={n\choose 0}a^n+{n\choose 1}a^{n-1}b+{n\choose 2}a^{n-2}b^2+\dots+{n\choose {n-1}}ab^{n-1}+{n\choose n}b^n.\]
+		\item $(a + 1)(b + 1)(c + 1) = abc + ab + bc + ca + a + b + c + 1.$	
+		\item $\displaystyle a^2+b^2+c^2-ab-bc-ca=\frac{(a-b)^2+(b-c)^2+(c-a)^2}{2}.$
+		\item $\sqrt{(a+b)\pm2\sqrt{ab}}=\sqrt{a}\pm\sqrt{b}$ dengan $a>b\ge0$.
+		\item Dengan $a, b, c$ berbeda berlaku,
+		\[\frac{a^4}{(a-b)(a-c)}+\frac{b^4}{(b-a)(b-c)}+\frac{c^4}{(c-a)(c-b)}=\frac{(a+b)^2+(b+c)^2+(a+c)^2}{2}.\]
+	\end{enumerate}
+	
+	Dengan memanfaatkan identitas di atas, coba kerjakan contoh soal berikut ini.
+	\begin{soal}[HKIMO 2003] Misalkan $x=\sqrt[3]{4}+\sqrt[3]{2}+1$. Tentukan nilai \[\displaystyle\left(1+\frac1x\right)^3.\]
+	\end{soal}
+	\contohS{Misalkan $a=\sqrt[3]{2}$ sehingga $x=a^2+a+1$. Bentuk $a^2+a+1$ adalah salah satu faktor dari $a^3-1$ (identitas nomor \ref{anbn} dengan $n=3$), dan $a^3=2$ adalah bilangan bulat. Jadi, wajar jika kita mengalikan $x$ dengan faktor pasangannya, $a-1$. Akibatnya $(a-1)x=(a-1)(a^2+a+1)=a^3-1\Longleftrightarrow x=\dfrac{a^3-1}{a-1}=\dfrac{2-1}{\sqrt[3]{2}-1}=\dfrac{1}{\sqrt[3]{2}-1}$. Maka,
+		\[\left(1+\frac1x\right)^3=\left(1+(\sqrt[3]{2}-1)\right)^3=2.\]\vspace{-0.3cm}}
+	\begin{soal}\label{a+b+c=0}
+		Jika $a, b, c\in\mathbb{R}$ sehingga $a+b+c=0$, buktikan bahwa $abc=\dfrac{a^3+b^3+c^3}{3}$.
+	\end{soal}
+	\contohS{	
+		Perhatikan bahwa kita punya,
+		\[a^3+b^3+c^3-3abc=(a+b+c)(a^2+b^2+c^2-ab-bc-ca).\]
+	
+  Substitusikan $a+b+c=0$ sehingga,
+		\[a^3+b^3+c^3-3abc=0\Longleftrightarrow abc=\dfrac{a^3+b^3+c^3}{3}.\]
+
+  Terbukti.}
+	\begin{soal}
+		Bilangan real $x, y, z$ memenuhi $x + y + z = 3$, $x^2 + y^2 + z^2 = 9$, dan $x^3 + y^3 + z^3 = 15$. Hitung nilai $xyz$.
+	\end{soal}
+	\contohS{Perhatikan bahwa $(x + y + z)^2 = 9 = x^2 + y^2 + z^2$ maka
+		$2(xy + yz + zx) = 0\Longleftrightarrow xy + yz + zx = 0$. Selanjutnya dengan identitas nomor \ref{10} diperoleh,
+		\[\begin{array}{lrll}
+			&x^3 + y^3 + z^3 - 3xyz &=& (x + y + z)(x^2 + y^2 + z^2 - xy - yz - zx)\\
+			\Longleftrightarrow&15-3xyz&=&3(9-0)\\
+			\Longleftrightarrow&xyz&=&-4.	
+		\end{array}\]
+		Data soal memang mungkin terjadi: $(x,y,z)=(2,2,-1)$ memenuhi ketiga persamaan. (Pada soal sejenis, periksalah hal ini. Misalnya, tidak ada bilangan real yang memenuhi $x+y+z=x^3+y^3+z^3=7$ dan $x^2+y^2+z^2=49$, walaupun perhitungan yang sama tetap menghasilkan suatu ``nilai'' $xyz$.)
+	}\vspace{-0.3cm}
+	\begin{soal}[OSP SMP 2023] Misalkan $a, b$ dan $c$ adalah bilangan real yang memenuhi sistem persamaan berikut. 
+		\[\begin{cases}
+			a+b+c=6,\\
+			a^2+b^2+c^2=20,\\
+			a^3+b^3+c^3=72.
+		\end{cases}\]
+
+  Nilai dari $a^4+b^4+c^4$ adalah \dots
+	\end{soal}
+	\contohS{Misalkan $A_n=a^n+b^n+c^n$ sehingga dengan identitas nomor \ref{13} diperoleh $A_4=(a+b+c)A_3-(ab+bc+ca)A_2+abcA_1$. Maka perlu dicari $ab+bc+ca$ dan $abc$. Perhatikan bahwa,
+		\begin{itemize}
+			\item $ab+bc+ca=\dfrac{(a+b+c)^2-(a^2+b^2+c^2)}{2}=8$.
+			\item $a^3+b^3+c^3-3abc=(a+b+c)(a^2+b^2+c^2-ab-bc-ca)=6\cdot 12=72\implies abc=0$.
+		\end{itemize}
+		
+		Jadi, $A_4=6\cdot72-8\cdot20+0=272$.}
+	\vspace{-0.2cm}
+	\subsection{Pemfaktoran Khusus}
+	Beberapa pemfaktoran berikut lebih jarang terlihat, tetapi sangat ampuh ketika muncul:
+	\begin{enumerate}[resume]
+		\item \emph{Sophie Germain.} $a^4+4b^4=(a^2-2ab+2b^2)(a^2+2ab+2b^2)$.
+		\item \emph{Pemanfaatan Selisih Kuadrat.} $a^4+a^2b^2+b^4=(a^2+ab+b^2)(a^2-ab+b^2)$.
+		
+		Biasanya bentuk dengan $b = 1$ sering digunakan, yakni $a^4+a^2+1= (a^2+a+1)(a^2-a+1)$.
+		\item $(a^2+b^2)(c^2+d^2)=(ac+bd)^2+(ad-bc)^2=(ac-bd)^2+(ad+bc)^2$.
+		\item $(a + b)^2(a-b)=a^3-b^3+a^2b-ab^2=a^3-b^3+ab(a-b)$.
+		\item $(a+b)(a-b)^2=a^3-a^2b-ab^2+b^3=a^3+b^3-ab(a+b)$.
+	\end{enumerate}
+	\begin{soal}[AIME 1987] Jika,
+		\[S=\frac{(10^4+324)(22^4+324)(34^4+324)(46^4+324)(58^4+324)}{(4^4+324)(16^4+324)(28^4+324)(40^4+324)(52^4+324)}.\]
+		
+  Tentukan nilai $S$.
+	\end{soal}
+	\contohS{Dengan Identitas Sophie Germain diperoleh,
+		\begin{align*} x^4 + 324 &= x^4 + 4\cdot 3^4 \\ &= \left(x^2 + 2 \cdot 3^2 - 2\cdot 3\cdot x\right)\left(x^2 + 2 \cdot 3^2 + 2\cdot 3\cdot x\right) \\ &= (x(x-6) + 18)(x(x+6)+18). \end{align*}
+		
+		Maka diperoleh,
+		\[\def\arraystretch{2}\begin{array}{ll}S&=\displaystyle\dfrac{(10(4)+18)(10(16)+18)(22(16)+18)(22(28)+18)\cdots(58(52)+18)(58(64)+18)}{(4(-2)+18)(4(10)+18)(16(10)+18)(16(22)+18)\cdots(52(46)+18)(52(58)+18)}\\
+			&=\displaystyle\frac{58(64)+18}{4(-2)+18}\\
+			& = 373.
+		\end{array}\]
+	}
+	\begin{soal}
+		Bilangan $A$ dan $B$ keduanya dapat dinyatakan jumlah dari dua bilangan kuadrat sempurna.	Buktikan bahwa $A\times B$ juga dapat dinyatakan jumlah dari dua bilangan kuadrat sempurna.
+	\end{soal}
+	\contohS{Misalkan $A=a^2+b^2$ dan $B=c^2+d^2$ dengan $a, b, c, d$ bilangan bulat. Maka,
+		\[\begin{array}{lll}
+			A\times B&=&(a^2+b^2)(c^2+d^2)\\
+			&=&a^2c^2+a^2d^2+b^2c^2+b^2d^2\\
+			&=&(a^2c^2+b^2d^2+2abcd)+(a^2d^2+b^2c^2-2abcd)\\
+			&=&(ac+bd)^2+(ad-bc)^2.
+		\end{array}\]
+		
+		Terbukti dapat dinyatakan sebagai jumlah dari dua bilangan kuadrat sempurna. 
+	}
+	\section{Trik Pemfaktoran}
+	\subsection{Pemfaktoran Bentuk Kuadrat dengan 2 Variabel}
+	Trik ini berlaku untuk bentuk kuadrat homogen dua variabel $Ax^2 + Bxy + Cy^2$. Triknya adalah memisalkan $y = 1$, memfaktorkan $Ax^2+Bx+C$ sebagai bentuk kuadrat satu variabel, lalu mengembalikan $y$ pada setiap suku yang tidak memuat $x$. Sebagai contoh, kita akan memfaktorkan $x^2+2xy-3y^2$. Dengan $y = 1$, kita perlu memfaktorkan $x^2 + 2x-3=(x + 3)(x -1)$. Sekarang, pada setiap suku di dalam kurung yang tidak memuat $x$, ubah $1$ menjadi $y$. Jadi,
+	\begin{equation}x^2 + 2x - 3 = (x + 3)(x - 1) \quad\longrightarrow\quad x^2 + 2xy - 3y^2 = (x + 3y)(x -y).\end{equation}
+	\subsection{\textit{Simon's Favourite Factoring Trick} (SFFT)}\label{sfft}
+	Biasanya soal-soal yang dapat menggunakan trik ini adalah soal-soal persamaan diophantine, yaitu soal yang meminta Anda untuk mencari solusi-solusi bulat dari suatu ekspresi. Trik yang dimaksud adalah sebagai berikut:
+	\begin{equation}
+		mn + xm + yn = p \Longleftrightarrow (m + y)(n + x) = p + xy.
+	\end{equation}
+    \begin{soal}
+        Tentukan $(x,y)$ bilangan asli sehingga
+\[\dfrac2x+\dfrac3y=\dfrac14.\]
+    \end{soal}
+    \contohS{Kalikan kedua ruas dengan $4xy$ sehingga diperoleh
+    \[8y+12x=xy.\]
+    
+    Pindahkan semua suku ke satu ruas: $xy-12x-8y=0$. Dengan SFFT diperoleh
+    \[(x-8)(y-12)=96.\]
+    Jika kedua faktor negatif, maka $x-8\ge-7$ dan $y-12\ge-11$ sehingga hasil kalinya paling besar $77<96$, mustahil. Jadi, $x-8$ dan $y-12$ adalah pasangan faktor positif dari $96=2^5\cdot3$, yang banyaknya $12$. Solusinya adalah
+    \[\begin{aligned}(x,y)\in\{&(9,108), (10,60), (11,44), (12,36), (14,28), (16,24),\\ &(20,20), (24,18), (32,16), (40,15), (56,14), (104,13)\}.\end{aligned}\]
+    }
+	\begin{soal}[AIME 1987] Tentukan nilai $3x^2 y^2$ bila $x$ dan $y$ adalah bilangan bulat sehingga $y^2 + 3x^2 y^2 = 30x^2 + 517$.
+	\end{soal}
+	\contohS{Ruas kiri memuat $3x^2y^2+y^2=(3x^2+1)y^2$, jadi kita ingin faktor $3x^2+1$ muncul juga dari suku $-30x^2$. Karena $-30x^2=-10(3x^2+1)+10$, kurangi kedua ruas dengan $30x^2+10$:
+		\[3x^2y^2+y^2-30x^2-10=507\Longleftrightarrow(3x^2+1)(y^2-10)=507=3 \times 13^2.\]
+		
+		Faktor $3x^2+1$ positif dan tidak habis dibagi $3$, sehingga ia adalah pembagi positif dari $13^2$, yaitu $1$, $13$, atau $169$.
+		\begin{itemize}
+			\item Jika $3x^2+1=1$, maka $x=0$ dan $y^2-10=507$, yaitu $y^2=517$, bukan kuadrat sempurna.
+			\item Jika $3x^2+1=13$, maka $x^2=4$ dan $y^2-10=39$, yaitu $y^2=49$.
+			\item Jika $3x^2+1=169$, maka $x^2=56$, bukan kuadrat sempurna.
+		\end{itemize}
+		Jadi, $x^2=4$ dan $y^2=49$, sehingga $3x^2y^2=3\cdot4\cdot49={588}$.}
+	\begin{soal}
+		Suatu persegi panjang dikatakan $ciamik$ bila panjang dan lebarnya (panjang $>$ lebar) adalah bilangan asli serta luasnya sama dengan kelilingnya. Tentukan panjang dan lebar semua persegi panjang yang $ciamik$.
+	\end{soal}
+	\contohS{Misalkan $a$ adalah panjang dan $b$ adalah lebar persegi panjang. Karena kelilingnya sama dengan luasnya, maka $2(a + b) = ab$, yang setara dengan \[ab - 2a - 2b = 0.\] 
+		
+		Tambahkan 4 ke kedua sisi persamaan sehingga,
+		\[\begin{array}{lrll}
+			&ab - 2a - 2b + 4 &=& 4\\
+			\Longleftrightarrow&a(b-2) - 2(b-2) &=& 4.
+		\end{array}
+		\]
+		
+		Maka $(a-2)(b-2) = 4$. Karena $a$ dan $b$ bilangan asli, $a-2$ dan $b-2$ adalah bilangan bulat yang paling kecil $-1$, dengan $a-2>b-2$. Karena hasil kalinya $4>0$, keduanya tidak nol dan bertanda sama.
+		\begin{itemize}
+			\item Jika keduanya negatif, maka $a-2=b-2=-1$, padahal $a-2>b-2$. Mustahil. (Lagi pula hasil kalinya hanya $1\ne4$.)
+			\item Jika keduanya positif, maka $(a-2,b-2)$ adalah pasangan faktor positif dari $4$ dengan faktor pertama lebih besar, yaitu $(4,1)$. Pasangan $(2,2)$ tidak memenuhi $a>b$.
+		\end{itemize}
+		Jadi, $(a,b)=(6,3)$. Sebaliknya, persegi panjang $6\times3$ memang ciamik, karena luasnya $18$ dan kelilingnya $2(6+3)=18$. Jadi, satu-satunya persegi panjang ciamik berukuran panjang $6$ dan lebar $3$.}
+	
+
+\section{Latihan Soal}
+\begin{latihan}
+
+
+
+
+
+\item[1] Jika $p=\dfrac{1}{\sqrt{14}-\sqrt{13}}$ dan $q=\dfrac{1}{\sqrt{14}+\sqrt{13}}$, tentukan $p^2+pq+q^2$.
+		\petunjuk{Rasionalkan penyebutnya: $p=\sqrt{14}+\sqrt{13}$ dan $q=\sqrt{14}-\sqrt{13}$.}
+\petunjuk{Gunakan $p^2+pq+q^2=(p+q)^2-pq$ dan perhatikan bahwa $pq=1$.}
+    \kunci{$55$}
+    \sol{Dengan merasionalkan, $p=\sqrt{14}+\sqrt{13}$ dan $q=\sqrt{14}-\sqrt{13}$, sehingga $p+q=2\sqrt{14}$ dan $pq=1$. Jadi, $p^2+pq+q^2=(p+q)^2-pq=56-1=55$.}
+\item[1] Jika $a^2=7b+1945$ dan $b^2=7a+1945$ dengan $a,b$ adalah bilangan real berbeda, tentukan $ab$.
+		\petunjuk{Kurangkan kedua persamaan lalu faktorkan selisih kuadrat. Karena $a\ne b$, diperoleh $a+b=-7$.}
+\petunjuk{Jumlahkan kedua persamaan dan gunakan $a^2+b^2=(a+b)^2-2ab$.}
+    \kunci{$-1896$}
+    \sol{Kurangkan kedua persamaan: $a^2-b^2=7(b-a)$, yaitu $(a-b)(a+b+7)=0$. Karena $a\ne b$, $a+b=-7$. Jumlahkan kedua persamaan: $a^2+b^2=7(a+b)+3890=3841$. Jadi, $ab=\frac{(a+b)^2-(a^2+b^2)}{2}=\frac{49-3841}{2}=-1896$.}
+\item[1] Hitung $\sqrt{52+6\sqrt{43}}-\sqrt{52-6\sqrt{43}}$.
+		\petunjuk{Cari $m$ dan $n$ dengan $(\sqrt m+\sqrt n)^2=52+6\sqrt{43}$, yaitu $m+n=52$ dan $mn=9\cdot 43$.}
+		\sol{Kita cari bentuk $(\sqrt a\pm\sqrt b)^2=a+b\pm2\sqrt{ab}$ dengan $a+b=52$ dan $ab=9\cdot43$. Pilihan $a=43$ dan $b=9$ cocok, sehingga
+    \[52+6\sqrt{43}=\left(\sqrt{43}+3\right)^2\qquad\text{dan}\qquad 52-6\sqrt{43}=\left(\sqrt{43}-3\right)^2.\]
+    Karena $\sqrt{43}>3$, kedua akar kuadratnya adalah $\sqrt{43}+3$ dan $\sqrt{43}-3$. Selisihnya adalah $6$.}
+    \kunci{$6$}
+\item[1] Faktorkan persamaan berikut hingga bentuk paling sederhana
+		\begin{enumerate}[label=\alph*.]
+			\item $x^5-y^5$.
+			\item $x^6 - y^6$.
+			\item $27x^3 + 64y^3.$
+			\item $x^4 + 4y^4 + 4z^4 - 4x^2y^2 - 4x^2z^2 +8y^2z^2.$
+		\end{enumerate}
+		\petunjuk{Gunakan identitas $a^n-b^n$ dan $a^3+b^3$. Untuk bagian terakhir, coba tulis sebagai kuadrat sempurna $(x^2-\cdots)^2$.}
+		\sol{Setiap bagian memakai satu rumus pemfaktoran baku.
+    \begin{enumerate}[label=\alph*.]
+    \item Rumus $x^n-y^n=(x-y)(x^{n-1}+x^{n-2}y+\dots+y^{n-1})$ dengan $n=5$ memberi $x^5-y^5=(x-y)(x^4+x^3y+x^2y^2+xy^3+y^4)$.
+    \item Sebagai selisih kuadrat, $x^6-y^6=(x^3-y^3)(x^3+y^3)$. Faktorkan lagi selisih dan jumlah kubik: $(x-y)(x^2+xy+y^2)(x+y)(x^2-xy+y^2)$.
+    \item Sebagai jumlah kubik, $27x^3+64y^3=(3x)^3+(4y)^3=(3x+4y)(9x^2-12xy+16y^2)$.
+    \item Bentuk ini adalah kuadrat dari trinomial: $(x^2-2y^2-2z^2)^2=x^4+4y^4+4z^4-4x^2y^2-4x^2z^2+8y^2z^2$.
+    \end{enumerate}}
+    \kunci{(a) $(x-y)(x^4+x^3y+x^2y^2+xy^3+y^4)$; (b) $(x-y)(x+y)(x^2+xy+y^2)(x^2-xy+y^2)$; (c) $(3x+4y)(9x^2-12xy+16y^2)$; (d) $(x^2-2y^2-2z^2)^2$.}
+\item[1] Tentukan banyak bilangan bulat $x$ sehingga $x^4 + 4$ adalah bilangan prima.
+		\petunjuk{Sophie Germain: $x^4+4=(x^2-2x+2)(x^2+2x+2)$. Agar hasilnya prima, salah satu faktor harus bernilai $1$.}
+    \kunci{$2$}
+    \sol{Menurut identitas Sophie Germain, $x^4+4=(x^2-2x+2)(x^2+2x+2)=\left[(x-1)^2+1\right]\left[(x+1)^2+1\right]$, dan kedua faktor $\ge1$. Agar hasilnya prima, salah satu faktor harus $1$, yaitu $x=1$ atau $x=-1$; keduanya memberi $5$, yang prima. Jadi, ada $2$ bilangan bulat $x$.}
+\item[1] Jika $x, y$ bilangan bulat yang memenuhi $xy=40$ dan $2x+3y=31$, maka nilai $2022x+2023y$ adalah \dots
+		\petunjuk{Substitusikan $y=\frac{40}{x}$ ke persamaan kedua, lalu faktorkan persamaan kuadrat yang muncul.}
+		\sol{Dari $xy=40$ kita punya $y=\frac{40}x$. Substitusi ke persamaan kedua dan kalikan dengan $x$ menghasilkan $2x^2-31x+120=0$, yang terfaktor menjadi $(2x-15)(x-8)=0$. Karena $x$ bulat, $x=8$, sehingga $y=5$. Jadi, $2022x+2023y=16176+10115=26291$.}
+    \kunci{$26291$}
+\item[1] \textbf{(OSK 2024)} Bilangan real positif $x>y$ memenuhi $\dfrac{x^2+y^2}{xy}=\dfrac{545}{272}$. Tentukan $\dfrac{x+y}{x-y}$.
+    \petunjuk{Hitung $\frac{(x+y)^2}{xy}$ dan $\frac{(x-y)^2}{xy}$ dengan menambah dan mengurangi $2$.}
+    \sol{Dari soal, $\dfrac{(x+y)^2}{xy}=\dfrac{x^2+y^2}{xy}+2=\dfrac{1089}{272}$ dan $\dfrac{(x-y)^2}{xy}=\dfrac{x^2+y^2}{xy}-2=\dfrac1{272}$. Bagi yang pertama dengan yang kedua:
+    \[\left(\frac{x+y}{x-y}\right)^2=1089=33^2.\]
+    Karena $x>y>0$, hasil bagi itu positif, jadi $\dfrac{x+y}{x-y}=33$.}
+    \kunci{$33$.}
+\item[1] \textbf{(Purple Comet HS 2021)} Dari $100$ konstanta $a_1,a_2,\ldots,a_{100}$, sebanyak $39$ bernilai $-1$ dan $61$ bernilai $+1$. Tentukan jumlah semua hasil kali $a_ia_j$ dengan $1\le i<j\le100$.
+    \petunjuk{Gunakan $\left(\sum a_i\right)^2=\sum a_i^2+2\sum_{i<j}a_ia_j$.}
+    \sol{Karena $\sum a_i=61-39=22$ dan $\sum a_i^2=100$, maka $\sum_{i<j}a_ia_j=\frac{22^2-100}2=192$.}
+    \kunci{$192$}
+\item[1] \textbf{(Purple Comet HS 2022)} Bilangan real positif $a$ memenuhi $4a^2+\dfrac1{a^2}=117$. Tentukan $8a^3+\dfrac1{a^3}$.
+    \petunjuk{Hitung dulu $\left(2a+\frac1a\right)^2$.}
+    \sol{Misalkan $u=2a+\frac1a>0$. Maka $u^2=4a^2+4+\frac1{a^2}=121$, jadi $u=11$. Karena $u^3=8a^3+\frac1{a^3}+3\cdot2a\cdot\frac1a\cdot u=8a^3+\frac1{a^3}+6u$, diperoleh $8a^3+\frac1{a^3}=1331-66=1265$.}
+    \kunci{$1265$}
+\item[1u] Jika $a, b, c\in\mathbb{R}$ dan $a, b, c\ne0$ sehingga $a+b+c=0$. Buktikan bahwa $\dfrac{a^2}{bc}+\dfrac{b^2}{ac}+\dfrac{c^2}{ab}=3$.
+		\petunjuk{Ingat Contoh di bab ini: jika $a+b+c=0$ maka $a^3+b^3+c^3=3abc$.}
+		\sol{Menurut Contoh~\ref{a+b+c=0}, syarat $a+b+c=0$ mengakibatkan $a^3+b^3+c^3=3abc$. Karena $a,b,c\ne0$, kita boleh membagi kedua ruas dengan $abc$, dan hasilnya adalah
+    \[\frac{a^2}{bc}+\frac{b^2}{ca}+\frac{c^2}{ab}=3.\]}
+\item[1u] \textbf{(Olimpiade.org)} Buktikan bahwa
+    \[\frac1{2007}=\frac1{2007\cdot2008}+\frac1{2008\cdot2009}+\frac1{2009\cdot2010}+\frac1{2010}.\]
+    \petunjuk{Pecah setiap suku dengan $\frac1{n(n+1)}=\frac1n-\frac1{n+1}$.}
+    \sol{Dengan $\frac1{n(n+1)}=\frac1n-\frac1{n+1}$, jumlah tiga suku pertama di ruas kanan menjadi
+    \[\Bigl(\frac1{2007}-\frac1{2008}\Bigr)+\Bigl(\frac1{2008}-\frac1{2009}\Bigr)+\Bigl(\frac1{2009}-\frac1{2010}\Bigr)=\frac1{2007}-\frac1{2010}.\]
+    Ditambah $\frac1{2010}$, hasilnya tepat $\frac1{2007}$. \qed}
+\item[1u] \textbf{(Olimpiade.org)} Bilangan real $a,b,c$ memenuhi $a+b$, $b+c$, $c+a$ tak nol dan
+    \[\frac a{b+c}+\frac b{c+a}+\frac c{a+b}=1.\]
+    Buktikan bahwa $\dfrac{a^2}{b+c}+\dfrac{b^2}{c+a}+\dfrac{c^2}{a+b}=0$.
+    \petunjuk{Kalikan persamaan yang diketahui dengan $a+b+c$.}
+    \sol{Kalikan kedua ruas persamaan dengan $a+b+c$. Untuk suku pertama, $\frac{a(a+b+c)}{b+c}=\frac{a^2}{b+c}+a$, dan begitu pula suku lainnya. Jadi,
+    \[\frac{a^2}{b+c}+\frac{b^2}{c+a}+\frac{c^2}{a+b}+(a+b+c)=a+b+c,\]
+    sehingga jumlah yang ditanyakan sama dengan $0$. \qed}
+\item[2] \textbf{(KTOM Oktober 2020)} Bilangan real $a,b,c,d,e$ memenuhi $a+b+c+d+e=2021$. Jika $M$ dan $m$ berturut-turut nilai terbesar dan terkecil yang mungkin dari $\lfloor a\rfloor+\lfloor b\rfloor+\lfloor c\rfloor+\lfloor d\rfloor+\lfloor e\rfloor$, tentukan $M+m$.
+    \petunjuk{Untuk setiap $t$ berlaku $t-1<\lfloor t\rfloor\le t$. Jumlahkan, lalu periksa bahwa kedua ujung tercapai.}
+    \sol{Misalkan $S$ jumlah kelima nilai lantai. Untuk setiap bilangan real $t$ berlaku $t-1<\lfloor t\rfloor\le t$. Menjumlahkan kelima ketaksamaan memberi $2016<S\le2021$, jadi $2017\le S\le2021$.
+
+    Kedua ujung tercapai. Pilihan $a=2021$ dan $b=c=d=e=0$ memberi $S=2021$. Pilihan $a=b=c=d=0{,}8$ dan $e=2017{,}8$ memberi $S=2017$. Jadi, $M=2021$, $m=2017$, dan $M+m=4038$.}
+    \kunci{$4038$.}
+\item[2] \textbf{(Mock AIME 5 2005/2006)} Tentukan pembagi prima terbesar dari $25^2+72^2$.
+		\petunjuk{Tulis $25^2+72^2=5^4+4\cdot 6^4$, lalu gunakan identitas Sophie Germain.}
+		\sol{Perhatikan bahwa $25^2+72^2=5^4+4\cdot6^4$ sehingga dengan Identitas Sophie Germain diperoleh,
+			\[5^4+4\cdot6^4=(5^2+2\cdot 6^2+2\cdot 5\cdot 6)(5^2+2\cdot 6^2-2\cdot 5\cdot 6)=157\cdot 37.\]
+			Perhatikan bahwa 157 adalah bilangan prima sehingga jawabannya adalah 157.}
+    \kunci{$157$}
+\item[2] \textbf{(Dempo Cup 2023)} Tentukan banyak $m$ real sehingga \[(m+1)(m+2)(m+3)(m+6)+m^2=4.\]
+		\petunjuk{Pasangkan $(m+1)(m+6)$ dan $(m+2)(m+3)$. Keduanya memuat bentuk $m^2+6m+6$.}
+		\sol{Kelompokkan faktor menjadi $(m+1)(m+6)=m^2+7m+6$ dan $(m+2)(m+3)=m^2+5m+6$. Dengan $t=m^2+6m+6$, keduanya adalah $t+m$ dan $t-m$, sehingga ruas kiri menjadi $(t+m)(t-m)+m^2=t^2$. Persamaan menjadi $t^2=4$, yaitu $m^2+6m+6=2$ atau $m^2+6m+6=-2$.
+
+    Persamaan pertama, $m^2+6m+4=0$, memberi $m=-3\pm\sqrt5$. Persamaan kedua, $m^2+6m+8=0$, memberi $m=-2$ atau $m=-4$. Keempat nilai ini berbeda, jadi ada $4$ nilai $m$.}
+    \kunci{$4$}
+\item[2] \textbf{(AIME I 2013)} Akar real dari $8x^3 - 3x^2 - 3x - 1 = 0$ dapat dinyatakan dalam bentuk $\dfrac{\sqrt[3]a + \sqrt[3]b + 1}{c}$, di mana $a$, $b$, dan $c$ adalah bilangan asli. Tentukan $a+b+c$.
+		\petunjuk{Tambahkan $x^3$ ke kedua ruas dari $8x^3=3x^2+3x+1$ untuk memperoleh kubus sempurna.}
+\petunjuk{Dari $9x^3=(x+1)^3$ diperoleh $x=\frac{1}{\sqrt[3]9-1}$. Rasionalkan dengan identitas $a^3-b^3$.}
+		\sol{Tulis persamaan sebagai $8x^3=3x^2+3x+1$. Menambahkan $x^3$ ke kedua ruas memberi $9x^3=(x+1)^3$. Karena fungsi pangkat tiga satu-satu, $\sqrt[3]9\,x=x+1$, sehingga
+    \[x=\frac1{\sqrt[3]9-1}=\frac{\sqrt[3]{81}+\sqrt[3]9+1}{(\sqrt[3]9)^3-1}=\frac{\sqrt[3]{81}+\sqrt[3]9+1}{8}.\]
+    Langkah terakhir memakai $u^3-1=(u-1)(u^2+u+1)$ dengan $u=\sqrt[3]9$. Jadi, $a+b+c=81+9+8=98$.}
+    \kunci{$98$}
+\item[2] Tentukan banyak solusi pasangan $(x, y, z)$ yang memenuhi pasangan berikut ini.
+		\[\begin{cases}
+			x+2y+4z=12.\\
+			xy+4yz+2zx=22.\\
+			xyz=6.
+		\end{cases}\]
+		\petunjuk{Perhatikan tiga bilangan $x$, $2y$, dan $4z$. Hitung jumlahnya, jumlah hasil kali dua-dua, dan hasil kali ketiganya.}
+\petunjuk{Ketiganya adalah akar dari $t^3-12t^2+44t-48=0$.}
+		\sol{\textit{Rencana.} Kita hilangkan $x$ dan $z$ untuk memperoleh persamaan dalam $y$ saja.
+
+    Dari persamaan pertama, $x+4z=12-2y$. Dari persamaan ketiga, $xz=\frac6y$. Persamaan kedua dapat ditulis $y(x+4z)+2xz=22$, sehingga
+    \[y(12-2y)+\frac{12}y=22.\]
+    Kalikan dengan $y$ dan sederhanakan: $y^3-6y^2+11y-6=0$, yaitu $(y-1)(y-2)(y-3)=0$.
+
+    Untuk setiap $y$, nilai $x$ dan $4z$ adalah dua akar persamaan kuadrat dengan jumlah $12-2y$ dan hasil kali $4xz=\frac{24}y$.
+    \begin{itemize}
+    \item $y=1$: akar-akar $t^2-10t+24=0$ adalah $4$ dan $6$, memberi $(x,z)=(4,\frac32)$ atau $(6,1)$.
+    \item $y=2$: akar-akar $t^2-8t+12=0$ adalah $2$ dan $6$, memberi $(x,z)=(2,\frac32)$ atau $(6,\frac12)$.
+    \item $y=3$: akar-akar $t^2-6t+8=0$ adalah $2$ dan $4$, memberi $(x,z)=(2,1)$ atau $(4,\frac12)$.
+    \end{itemize}
+    Jadi, ada $6$ tripel $(x,y,z)$.}
+    \kunci{$6$}
+\item[2] \labelsoal{lat:ktom-sep2020-x8}\textbf{(KTOM September 2020)} Bilangan real $x$ dan $y$ memenuhi $\dfrac{x^2+y^2}{x^2-y^2}+\dfrac{x^2-y^2}{x^2+y^2}=3$. Jika $\dfrac{x^8+y^8}{x^8-y^8}+\dfrac{x^8-y^8}{x^8+y^8}=\dfrac ab$ dalam bentuk paling sederhana, tentukan $a+b$.
+    \petunjuk{Untuk $u=x^2$, $v=y^2$, ruas kiri sama dengan $\frac{2(u^2+v^2)}{u^2-v^2}$. Nyatakan semuanya dalam $q=\frac{u^2}{v^2}$.}
+    \sol{Misalkan $u=x^2$ dan $v=y^2$. Dengan menyamakan penyebut,
+    \[\frac{u+v}{u-v}+\frac{u-v}{u+v}=\frac{2(u^2+v^2)}{u^2-v^2}.\]
+    Jadi, syarat soal menjadi $\frac{u^2+v^2}{u^2-v^2}=\frac32$. Dengan $q=\frac{u^2}{v^2}$, ini berarti $\frac{q+1}{q-1}=\frac32$, sehingga $q=5$.
+
+    Sekarang terapkan rumus yang sama pada $u^4$ dan $v^4$. Misalkan $s=\frac{u^4+v^4}{u^4-v^4}=\frac{q^2+1}{q^2-1}=\frac{26}{24}=\frac{13}{12}$. Nilai yang dicari adalah $s+\frac1s=\frac{13}{12}+\frac{12}{13}=\frac{313}{156}$. Karena $313$ prima, pecahan ini sudah sederhana, dan $a+b=469$.}
+    \kunci{$469$.}
+\item[2] \textbf{(KTOM November 2020)} Pada tabel $2020\times2020$, petak di baris ke-$i$ dan kolom ke-$j$ berisi bilangan $ij$. Petak dengan $i$ dan $j$ berparitas sama diwarnai hitam, dan sisanya putih. Misalkan $H$ jumlah bilangan di petak hitam dan $P$ jumlah bilangan di petak putih. Tentukan $|H-P|$.
+    \petunjuk{Misalkan $G$ jumlah indeks ganjil dan $E$ jumlah indeks genap dari $1$ sampai $2020$. Tunjukkan bahwa $H-P=(G-E)^2$.}
+    \sol{Misalkan $G=1+3+\dots+2019$ dan $E=2+4+\dots+2020$. Petak hitam adalah petak dengan $i,j$ keduanya ganjil atau keduanya genap, jadi $H=G\cdot G+E\cdot E$. Petak putih memiliki satu indeks ganjil dan satu genap, jadi $P=2GE$. Akibatnya
+    \[H-P=G^2-2GE+E^2=(G-E)^2.\]
+    Setiap bilangan genap $2k$ lebih besar satu dari pasangannya $2k-1$, dan ada $1010$ pasangan, sehingga $E-G=1010$. Jadi, $|H-P|=1010^2=1020100$.}
+    \kunci{$1020100$.}
+\item[2] \textbf{(NIMO 2014)} Misalkan $a$, $b$, $c$ adalah bilangan real positif sehingga,
+		\begin{align*}
+			(a+b)(a+c) &= bc + 2 \\
+			(b+c)(b+a) &= ca + 5 \\
+			(c+a)(c+b) &= ab + 9
+		\end{align*}
+		Jika $abc = \dfrac{m}{n}$ di mana $m$ dan $n$ bilangan asli serta saling prima, tentukan $100m+n$.
+		\petunjuk{Jumlahkan ketiga persamaan. Perhatikan $(a+b)(a+c)-bc=a(a+b+c)$.}
+\petunjuk{Dari bentuk $a(a+b+c)=2$ dan seterusnya, misalkan $s=a+b+c$.}
+		\sol{Jabarkan setiap persamaan: $(a+b)(a+c)=a^2+ab+ac+bc$, sehingga persamaan pertama menjadi $a^2+ab+ac=2$, yaitu $a(a+b+c)=2$. Dengan cara yang sama, $b(a+b+c)=5$ dan $c(a+b+c)=9$.
+
+    Menjumlahkan ketiganya memberi $(a+b+c)^2=16$, dan karena semua bilangan positif, $a+b+c=4$. Jadi, $a=\frac12$, $b=\frac54$, $c=\frac94$, dan
+    \[abc=\frac{1\cdot5\cdot9}{2\cdot4\cdot4}=\frac{45}{32}.\]
+    Jadi, $100m+n=4532$.}
+		
+		\altsol{Bongkar semua persamaan yang ada sehingga diperoleh $a(a+b+c) = 2$, $b(a+b+c) = 5$, dan $c(a+b+c) = 9$. Misalkan $k = \dfrac{1}{a + b + c}$ akibatnya $a = 2k, b = 5k, c = 9k$, maka $k = \dfrac{1}{16k}$ artinya $k = \frac{1}{4}$. Jadi, $abc = 90k^3 = \dfrac{45}{32}$ sehingga $100m+n=4532$.
+		}
+    \kunci{$4532$}
+\item[2] \textbf{(NIMO 2017)} Bilangan asli $a$, $b$, $c$ memenuhi
+    \[\frac ab+\frac bc+\frac ca-\frac{524}{abc}=\frac ba+\frac cb+\frac ac-\frac{518}{abc}=1.\]
+    Tentukan $a^2+b^2+c^2$.
+    \petunjuk{Kalikan dengan $abc$. Kurangkan kedua persamaan dan faktorkan selisihnya menjadi $(a-b)(b-c)(c-a)$.}
+    \petunjuk{Jumlahkan kedua persamaan: hasilnya memuat $(a+b+c)(ab+bc+ca)$.}
+    \sol{Setelah dikalikan $abc$, kedua persamaan menjadi
+    \[a^2c+b^2a+c^2b=abc+524,\qquad b^2c+c^2a+a^2b=abc+518.\]
+    Selisihnya $(a^2c+b^2a+c^2b)-(b^2c+c^2a+a^2b)=(a-b)(b-c)(c-a)=6$. Jumlahnya
+    \[(a+b+c)(ab+bc+ca)-3abc=2abc+1042,\quad\text{yaitu}\quad (a+b+c)(ab+bc+ca)=5abc+1042.\]
+    Bilangan $|a-b|$, $|b-c|$, $|c-a|$ adalah tiga bilangan asli dengan hasil kali $6$, dan yang terbesar sama dengan jumlah dua lainnya. Satu-satunya kemungkinan adalah $1$, $2$, $3$. Jadi, sebagai himpunan, $\{a,b,c\}=\{m,m+1,m+3\}$ atau $\{m,m+2,m+3\}$ untuk suatu bilangan asli $m$. Ruas kiri dan kanan persamaan jumlah tidak bergantung pada urutan, jadi kita substitusikan kedua bentuk itu.
+    \begin{itemize}
+        \item Untuk $\{m,m+1,m+3\}$ diperoleh $2m^3+8m^2+13m-515=0$, yang dipenuhi $m=5$ (dan ruas kiri naik dalam $m$, jadi hanya $m=5$).
+        \item Untuk $\{m,m+2,m+3\}$ diperoleh $2m^3+10m^2+19m-506=0$. Nilainya $-142$ untuk $m=4$ dan $89$ untuk $m=5$, jadi tidak ada akar asli.
+    \end{itemize}
+    Jadi, $\{a,b,c\}=\{5,6,8\}$. Urutan $(a,b,c)=(5,6,8)$ memang memenuhi: $a^2c+b^2a+c^2b=200+180+384=764=240+524$ dan $b^2c+c^2a+a^2b=288+320+150=758=240+518$. Maka $a^2+b^2+c^2=25+36+64=125$.}
+    \kunci{$125$}
+\item[2] \textbf{(NIMO 2016)} Bilangan real positif $a$, $b$, $c$, $d$ memenuhi
+    \[a^2+b^2+c^2+d^2=762,\quad ab+cd=260,\quad ac+bd=365,\quad ad+bc=244.\]
+    Tentukan $abcd$.
+    \petunjuk{Hitung $(a+b+c+d)^2$, $(a+b-c-d)^2$, $(a-b+c-d)^2$, dan $(a-b-c+d)^2$ dari data.}
+    \sol{Dari data,
+    \[\begin{aligned}
+    (a+b+c+d)^2&=762+2(260+365+244)=2500,\\
+    (a+b-c-d)^2&=762+2(260-365-244)=64,\\
+    (a-b+c-d)^2&=762+2(365-260-244)=484,\\
+    (a-b-c+d)^2&=762+2(244-260-365)=0.
+    \end{aligned}\]
+    Jadi, $a+b+c+d=50$, $a+b-c-d=\pm8$, $a-b+c-d=\pm22$, dan $a-b-c+d=0$. Dengan tanda positif, menjumlahkan dan mengurangkan keempat persamaan memberi $(a,b,c,d)=(20,9,16,5)$. Pilihan tanda lain hanya menukar peran variabel (misalnya $a\leftrightarrow d$, $b\leftrightarrow c$), sehingga hasil kalinya tetap. Periksa: $ab+cd=180+80=260$, $ac+bd=320+45=365$, dan $ad+bc=100+144=244$. Jadi, $abcd=20\cdot9\cdot16\cdot5=14400$.}
+    \kunci{$14400$}
+\item[2] \textbf{(Purple Comet HS 2022)} Bilangan real positif $a$ dan $b$ memenuhi
+    \[\frac ab\left(\frac ab+2\right)+\frac ba\left(\frac ba+2\right)=2022.\]
+    Tentukan bilangan asli $n$ sehingga $\sqrt{\dfrac ab}+\sqrt{\dfrac ba}=\sqrt n$.
+    \petunjuk{Misalkan $u=\frac ab+\frac ba$. Ubah persamaan menjadi persamaan kuadrat dalam $u$.}
+    \sol{Misalkan $t=\frac ab$ dan $u=t+\frac1t$. Ruas kiri sama dengan $t^2+\frac1{t^2}+2u=u^2-2+2u$, jadi $u^2+2u-2024=0$, yaitu $(u-44)(u+46)=0$. Karena $u>0$, $u=44$. Maka $\left(\sqrt t+\frac1{\sqrt t}\right)^2=u+2=46$, sehingga $n=46$.}
+    \kunci{$46$}
+\item[2] \textbf{(Purple Comet HS 2021)} Bilangan real $a$, $b$, $c$ memenuhi $a^3+abc=26$, $b^3+abc=78$, dan $c^3-abc=104$. Tentukan $a^3+b^3+c^3$.
+    \petunjuk{Misalkan $k=abc$. Kalikan ketiga persamaan setelah $a^3$, $b^3$, $c^3$ dinyatakan dalam $k$.}
+    \sol{Misalkan $k=abc$. Maka $a^3=26-k$, $b^3=78-k$, $c^3=104+k$, dan hasil kalinya $k^3=(26-k)(78-k)(104+k)$. Koefisien $k^2$ di ruas kanan adalah $-26-78+104=0$. Penjabaran lengkapnya:
+    \[(26-k)(78-k)=2028-104k+k^2,\qquad(2028-104k+k^2)(104+k)=k^3-8788k+210912.\]
+    Persamaannya menjadi $8788k=210912$, yaitu $k=24$. Maka $a^3+b^3+c^3=208-k=184$. Memang $a^3=2$, $b^3=54$, $c^3=128$ memberi $abc=\sqrt[3]{2\cdot54\cdot128}=24$.}
+    \kunci{$184$}
+\item[2] \textbf{(Purple Comet HS 2024)} Misalkan $a=\dfrac{1+\sqrt5}2$. Kebalikan dari
+    \[a^8-\left(a+\frac1a\right)\left(a^2+\frac1{a^2}\right)\left(a^4+\frac1{a^4}\right)\]
+    dapat ditulis $\frac{r+s\sqrt5}t$ dengan $r,s,t$ bilangan asli yang relatif prima. Tentukan $r+s+t$.
+    \petunjuk{Kalikan hasil kali itu dengan $a-\frac1a$, lalu pakai $a-\frac1a=1$.}
+    \sol{Karena $a^2=a+1$, maka $a-\frac1a=1$. Dengan selisih kuadrat berulang,
+    \[\left(a-\tfrac1a\right)\left(a+\tfrac1a\right)\left(a^2+\tfrac1{a^2}\right)\left(a^4+\tfrac1{a^4}\right)=a^8-\frac1{a^8},\]
+    jadi hasil kali itu sama dengan $a^8-a^{-8}$, dan ekspresinya sama dengan $a^{-8}$. Kebalikannya $a^8$. Dari $a^2=a+1$: $a^4=3a+2$ dan $a^8=(3a+2)^2=9a^2+12a+4=21a+13=\frac{47+21\sqrt5}2$. Jadi, $r+s+t=47+21+2=70$.}
+    \kunci{$70$}
+\item[2] \textbf{(Olimpiade.org)} Bilangan real $x,y$ memenuhi
+    \[\frac{x^2+y^2}{x^2-y^2}+\frac{x^2-y^2}{x^2+y^2}=k.\]
+    Nyatakan $\dfrac{x^8+y^8}{x^8-y^8}+\dfrac{x^8-y^8}{x^8+y^8}$ dalam $k$.
+    \petunjuk{Untuk $t\ne0$, berlaku $t+\frac1t=\frac{(\ldots)^2+(\ldots)^2}{\ldots}$. Misalkan $u=x^2$, $v=y^2$, lalu sederhanakan $k$.}
+    \petunjuk{Tunjukkan $\frac{u^2+v^2}{u^2-v^2}=\frac k2$.}
+    \sol{Jawabannya $\dfrac{(k^2+4)^2+16k^2}{4k(k^2+4)}$.
+
+    Misalkan $u=x^2$ dan $v=y^2$. Dengan menyamakan penyebut,
+    \[k=\frac{(u+v)^2+(u-v)^2}{u^2-v^2}=\frac{2(u^2+v^2)}{u^2-v^2},\qquad\text{jadi}\qquad t:=\frac{u^2+v^2}{u^2-v^2}=\frac k2.\]
+    (Khususnya $k\ne0$, karena $u^2+v^2>0$.) Dengan perhitungan yang sama, tetapi untuk $u^2$ dan $v^2$,
+    \[s:=\frac{u^4+v^4}{u^4-v^4}=\frac{(u^2+v^2)^2+(u^2-v^2)^2}{2(u^2+v^2)(u^2-v^2)}=\frac12\Bigl(t+\frac1t\Bigr)=\frac12\Bigl(\frac k2+\frac2k\Bigr)=\frac{k^2+4}{4k}.\]
+    Bentuk yang ditanyakan adalah $s+\frac1s$, yaitu
+    \[\frac{k^2+4}{4k}+\frac{4k}{k^2+4}=\frac{(k^2+4)^2+16k^2}{4k(k^2+4)}.\]
+    Sebagai pemeriksaan, untuk $k=3$ diperoleh $\frac{169+144}{12\cdot13}=\frac{313}{156}$, sama dengan jawaban Latihan \ref{lat:ktom-sep2020-x8}.}
+    \kunci{$\dfrac{(k^2+4)^2+16k^2}{4k(k^2+4)}$}
+\item[2] \textbf{(Olimpiade.org)} Bilangan real $a,b,c$ tak nol dan berbeda memenuhi $a+b+c=0$. Tentukan nilai
+    \[\Bigl(\frac{a-b}c+\frac{b-c}a+\frac{c-a}b\Bigr)\Bigl(\frac a{b-c}+\frac b{c-a}+\frac c{a-b}\Bigr).\]
+    \petunjuk{Kalikan faktor pertama dengan $\frac a{b-c}$. Suku yang muncul adalah $1$ ditambah dua pecahan.}
+    \petunjuk{Sederhanakan $\frac{c-a}b+\frac{a-b}c$ dengan $b+c=-a$, lalu ingat bahwa $a^3+b^3+c^3=3abc$ bila $a+b+c=0$.}
+    \sol{Jawabannya $9$.
+
+    Misalkan $X=\frac{a-b}c+\frac{b-c}a+\frac{c-a}b$. Kita hitung $X\cdot\frac a{b-c}$. Suku $\frac{b-c}a\cdot\frac a{b-c}=1$. Untuk dua suku lain,
+    \[\frac{c-a}b+\frac{a-b}c=\frac{c^2-ac+ab-b^2}{bc}=\frac{(c-b)(c+b)-a(c-b)}{bc}=\frac{(c-b)(b+c-a)}{bc}=\frac{(c-b)(-2a)}{bc},\]
+    karena $b+c=-a$. Dikalikan $\frac a{b-c}$ menjadi $\frac{2a^2}{bc}=\frac{2a^3}{abc}$. Jadi, $X\cdot\frac a{b-c}=1+\frac{2a^3}{abc}$, dan dengan cara yang sama untuk dua suku lainnya,
+    \[X\Bigl(\frac a{b-c}+\frac b{c-a}+\frac c{a-b}\Bigr)=3+\frac{2(a^3+b^3+c^3)}{abc}=3+\frac{2\cdot3abc}{abc}=9,\]
+    karena $a^3+b^3+c^3=3abc$ ketika $a+b+c=0$.}
+    \kunci{$9$}
+\item[2u] \textbf{(Kürschák 1978)} Buktikan bahwa untuk setiap bilangan asli $n>1$, \(n^4+4^n\) bukan bilangan prima.
+		\petunjuk{Jika $n$ genap, bilangannya genap dan lebih dari $2$. Jika $n$ ganjil, tulis $n=2k+1$ sehingga $4^n=4\cdot(2^k)^4$.}
+\petunjuk{Gunakan identitas Sophie Germain dengan $a=n$ dan $b=2^k$, lalu periksa bahwa kedua faktor lebih dari $1$.}
+		\sol{Jika $n$ genap, $n^4+4^n$ genap dan lebih besar dari $2$, jadi bukan prima.
+
+    Jika $n$ ganjil, tulis $n=2k+1$ dengan $k\ge1$. Maka $4^n=4\cdot4^{2k}=4\left(2^k\right)^4$, dan identitas Sophie Germain $a^4+4b^4=\left((a+b)^2+b^2\right)\left((a-b)^2+b^2\right)$ dengan $a=n$, $b=2^k$ memberi
+    \[n^4+4^n=\left((n+2^k)^2+4^k\right)\left((n-2^k)^2+4^k\right).\]
+    Kedua faktor paling sedikit $4^k\ge4$, jadi $n^4+4^n$ bukan prima. Dalam kedua kasus, $n^4+4^n$ bukan prima.}
+\item[2u] \textbf{(Modifikasi BMO 2005)} Diberikan bilangan asli $n$. Jika persamaan
+		\[\frac 1x +\frac 1y = \frac 1n\]
+		mempunyai tepat $2029$ solusi pasangan bilangan asli $(x, y)$, buktikan bahwa $n$ kuadrat sempurna.
+    \petunjuk{Kalikan dengan $nxy$ lalu gunakan SFFT: $(x-n)(y-n)=n^2$.}
+\petunjuk{Banyak pasangan sama dengan banyak faktor positif dari $n^2$, dan $2029$ adalah bilangan prima.}
+		\sol{\textit{Rencana.} Kita tunjukkan bahwa banyak solusi sama dengan banyak pembagi positif $n^2$, lalu memakai fakta bahwa $2029$ prima.
+
+    Persamaan setara dengan $xy-nx-ny=0$, yaitu $(x-n)(y-n)=n^2$. Karena $\frac1x<\frac1n$, kita punya $x>n$, dan dengan cara yang sama $y>n$. Jadi, $x-n$ dan $y-n$ adalah pasangan bilangan asli dengan hasil kali $n^2$. Sebaliknya, setiap pembagi positif $d$ dari $n^2$ memberi solusi $x=n+d$, $y=n+\frac{n^2}d$. Akibatnya, banyak solusi sama dengan $\tau(n^2)$.
+
+    Misalkan $n=p_1^{q_1}\cdots p_k^{q_k}$. Maka $\tau(n^2)=(2q_1+1)\cdots(2q_k+1)=2029$. Karena $2029$ prima, hanya ada satu faktor, jadi $k=1$ dan $2q_1+1=2029$, yaitu $q_1=1014$. Jadi, $n=p_1^{1014}=\left(p_1^{507}\right)^2$ adalah kuadrat sempurna.}
+\item[2u] \textbf{(Olimpiade.org)} Bilangan real $a,b,c,d$ memenuhi $(a+b)^2+a^2+b^2=(c+d)^2+c^2+d^2$. Buktikan bahwa
+    \[(a+b)^4+a^4+b^4=(c+d)^4+c^4+d^4.\]
+    \petunjuk{Tulis kedua ruas dalam $p=a^2+ab+b^2$.}
+    \petunjuk{Hitung $(a+b)^4+a^4+b^4$ lalu bandingkan dengan $p^2$.}
+    \sol{Misalkan $p=a^2+ab+b^2$ dan $q=c^2+cd+d^2$. Syarat soal berbunyi $2p=2q$, jadi $p=q$. Sekarang
+    \[(a+b)^4+a^4+b^4=2a^4+4a^3b+6a^2b^2+4ab^3+2b^4=2(a^2+ab+b^2)^2=2p^2,\]
+    karena $(a^2+ab+b^2)^2=a^4+2a^3b+3a^2b^2+2ab^3+b^4$. Dengan cara yang sama ruas kanan sama dengan $2q^2$. Karena $p=q$, kedua ruas sama. \qed}
+\item[2u] \textbf{(Olimpiade.org)} Buktikan bahwa
+    \[\sqrt5+\sqrt{22+2\sqrt5}=\sqrt{11+2\sqrt{29}}+\sqrt{16-2\sqrt{29}+2\sqrt{55-10\sqrt{29}}}.\]
+    \petunjuk{Kuadratkan ruas kanan. Perhatikan bahwa $55-10\sqrt{29}=5(11-2\sqrt{29})$.}
+    \petunjuk{Kedua ruas positif, jadi cukup buktikan kuadratnya sama.}
+    \sol{Kedua ruas positif, jadi cukup dibuktikan kuadratnya sama. Kuadrat ruas kiri adalah $27+2\sqrt5\sqrt{22+2\sqrt5}$.
+
+    Untuk ruas kanan, misalkan $u=\sqrt{11+2\sqrt{29}}$ dan $w=\sqrt{11-2\sqrt{29}}$ (bilangan di dalam akar positif karena $4\cdot29<121$). Maka $uw=\sqrt{121-116}=\sqrt5$ dan $\sqrt{55-10\sqrt{29}}=\sqrt5\,w$. Suku kedua ruas kanan menjadi
+    \[\sqrt{16-2\sqrt{29}+2\sqrt5\,w}=\sqrt{5+w^2+2\sqrt5\,w}=\sqrt5+w.\]
+    Jadi, ruas kanan sama dengan $u+w+\sqrt5$, dan kita perlu $u+w=\sqrt{22+2\sqrt5}$. Ini benar, karena $(u+w)^2=u^2+w^2+2uw=22+2\sqrt5$. Karena itu ruas kanan sama dengan $\sqrt5+\sqrt{22+2\sqrt5}$. \qed}
+\item[2u] \textbf{(Olimpiade.org)} Untuk $0<x<1$, didefinisikan
+    \[f(x)=\frac{\sqrt{1+\sqrt{1-x^2}}\,\bigl((1+x)\sqrt{1+x}-(1-x)\sqrt{1-x}\bigr)}{x\bigl(2+\sqrt{1-x^2}\bigr)}.\]
+    Buktikan bahwa $f$ fungsi konstan, dan tentukan nilainya.
+    \petunjuk{Misalkan $p=\sqrt{1+x}$ dan $q=\sqrt{1-x}$. Maka $p^2+q^2=2$, $p^2-q^2=2x$, dan $pq=\sqrt{1-x^2}$.}
+    \petunjuk{Pembilang memuat $p^3-q^3=(p-q)(p^2+pq+q^2)$, dan $2+pq=p^2+pq+q^2$.}
+    \sol{Nilainya selalu $\sqrt2$.
+
+    Misalkan $p=\sqrt{1+x}$ dan $q=\sqrt{1-x}$, sehingga $p^2+q^2=2$, $p^2-q^2=2x$, dan $pq=\sqrt{1-x^2}$. Bagian dalam kurung adalah $p^3-q^3=(p-q)(p^2+pq+q^2)=(p-q)(2+pq)$, sehingga faktor $2+\sqrt{1-x^2}$ habis terbagi dan
+    \[f(x)=\frac{\sqrt{1+pq}\,(p-q)}{x}.\]
+    Selanjutnya $(p+q)^2=2+2pq$, jadi $\sqrt{1+pq}=\frac{p+q}{\sqrt2}$. Maka
+    \[f(x)=\frac{(p+q)(p-q)}{\sqrt2\,x}=\frac{p^2-q^2}{\sqrt2\,x}=\frac{2x}{\sqrt2\,x}=\sqrt2.\]
+    Jadi, $f$ konstan.}
+    \kunci{$f(x)=\sqrt2$}
+\end{latihan}
