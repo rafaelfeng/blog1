@@ -1,13 +1,18 @@
-# project
-_site
-.sass-cache
-.vagrant
-
-# general
-.DS_Store
-Thumbs.db
-ehthumbs.db
-
-Gemfile.lock
-
-beautiful-jekyll-theme-*.gem
+node_modules/
+dist/
+teachers.local.json
+.tikz-build/
+pdf-in/
+# LaTeX output from building the book locally (the teacher edition must not be committed)
+content/*/buku/build/
+content/*/buku/buku-*.pdf
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.out
+*.idx
+*.ind
+*.ilg

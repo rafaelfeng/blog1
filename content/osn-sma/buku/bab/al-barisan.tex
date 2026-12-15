@@ -1,0 +1,682 @@
+% !TEX root = ../buku-guru.tex
+\chapter{Barisan, Deret, dan Induksi Matematika}\label{babbarisan}
+\isibab
+\section{Pengantar}
+Barisan dan deret muncul di semua tahap olimpiade, dari menghitung jumlah deret teleskopik di OSK sampai membuktikan sifat barisan rekursif di OSN. Alat bukti yang paling alami untuk pernyataan tentang barisan adalah induksi matematika. Bab ini membahas prinsip teleskop, formula jumlah Abel, barisan rekursif linear orde dua, lalu induksi biasa dan induksi kuat.
+
+\section{Prinsip Teleskop}
+\begin{theorem}[Teleskoping]
+    Misalkan $a_1,a_2,\ldots,a_n,a_{n+1}, a_{n+2}$ suatu barisan bilangan real, berlaku
+    \begin{enumerate}[label=(\roman*).]
+        \item $\displaystyle\sum_{k=1}^n \big({a_{k+1}-a_k}\big)=a_{n+1}-a_1.$
+        \item $\displaystyle\sum_{k=1}^n \big(a_{k+2}-a_{k}\big) = a_{n+2}+a_{n+1}-a_2-a_1.$
+    \end{enumerate}
+\end{theorem}    
+\begin{proof} \begin{enumerate}[label=(\roman*).]
+\item Perhatikan bahwa  
+        \begin{align*}
+        \text{Ruas kiri} &=(\cancel{a_2}-a_1)+(\cancel{a_3}-\cancel{a_2})+(\cancel{a_4}-\cancel{a_3})+\cdots + (a_{n+1}-\cancel{a_n})\\
+        &= a_{n+1} - a_1.
+        \end{align*}
+        \item Diserahkan kepada pembaca.
+\end{enumerate}
+\end{proof}        
+    
+\begin{soal}
+    Buktikan bahwa
+    \[
+    \sum_{k=1}^n k=\frac{n(n+1)}2.
+    \]
+\end{soal}    
+    \contohS{Perhatikan bahwa $2k+1=(k+1)^2-k^2$. Dengan demikian, kita peroleh
+        \[
+        \sum_{k=1}^n (2k+1)=\sum_{k=1}^n \bigg((k+1)^2-k^2\bigg)=(n+1)^2-1=n^2+2n.
+        \]
+        
+        Dengan demikian
+        \[
+        \sum_{k=1}^nk=\frac{n^2+n}{2}=\frac{n(n+1)}{2}.
+        \]
+    }    
+    \begin{soal}
+        Buktikan bahwa
+    \[
+    \sum_{k=1}^n \frac 1{k^2}<2.
+    \]
+    \end{soal}
+    \contohS{Perhatikan bahwa $\dfrac{1}{k(k+1)}=\dfrac{1}{k}-\dfrac 1{k+1}$, sehingga
+        \[
+        \sum_{k=1}^n \frac{1}{k(k+1)}=\sum_{k=1}^n \bigg( \frac 1k-\frac{1}{k+1} \bigg) = 1-\frac{1}{n+1}.
+        \]
+        
+        Sebagai akibatnya, untuk setiap bilangan asli $n$ berlaku
+        \[
+        \sum_{k=1}^n \frac{1}{k^2}=1+\sum_{k=2}^n \frac{1}{k^2}<1+\sum_{k=1}^{n-1} \frac{1}{k(k+1)}=2-\frac 1n<2.
+        \]
+    {\bf Catatan:} Euler membuktikan bahwa $\displaystyle \sum_{k=1}^\infty \frac{1}{k^2} = \frac{\pi^2}6\approx 1,\!645.$}
+    
+
+\section{Formula Jumlah Abel}
+\begin{theorem}[Abel]
+    Misalkan $a_1,a_2,\ldots, a_n$ dan $b_1,b_2,\ldots, b_n$ dua barisan bilangan real. Untuk $k=1,2,\ldots,n$, definisikan $S_k=b_1+b_2+\cdots+b_k$, berlaku
+    \[
+    \sum_{k=1}^n a_kb_k=a_nS_n+\sum_{k=1}^{n-1}\big(a_k-a_{k+1}\big)S_k.
+    \]
+\end{theorem}
+    \begin{proof}
+        Definisikan $S_0=0$, lalu tulis $b_k=S_k-S_{k-1}$ untuk $k=1,2,\ldots,n$. Dengan demikian,
+        \begin{align*}
+        \sum_{k=1}^n a_kb_k 
+        &= \sum_{k=1}^n a_k\big( S_k-S_{k-1}\big)\\
+        &=\sum_{k=1}^n a_kS_k-\sum_{k=1}^n a_kS_{k-1}\\
+        &= a_nS_n + \sum_{k=1}^{n-1} a_kS_k - \sum_{k=1}^{n-1}a_{k+1}S_k \\
+        &= a_nS_n + \sum_{k=1}^{n-1}\big(a_k-a_{k+1}\big)S_k.
+        \end{align*}
+    \end{proof}
+    \begin{soal}
+        Buktikan bahwa
+    \[
+    \sum_{k=1}^n ka^{k-1} = \frac{na^n}{a-1} - \frac{a^n-1}{(a-1)^2}
+    \]
+    untuk setiap bilangan real $a\ne1$.
+    \end{soal}
+    \contohS{Gunakan formula jumlah Abel dengan $a_k=k$ dan $b_k=a^{k-1}$. Maka
+    \[\displaystyle S_k=1+a+a^2+\cdots + a^{k-1}=\frac{a^{k}-1}{a-1},\]
+    dan $a_k-a_{k+1}=-1$. Jadi,
+    \[\sum_{k=1}^n ka^{k-1}=nS_n-\sum_{k=1}^{n-1}S_k=\frac{n(a^n-1)}{a-1}-\frac{1}{a-1}\sum_{k=1}^{n-1}\left(a^k-1\right).\]
+    Karena $\sum_{k=1}^{n-1}a^k=\frac{a^n-a}{a-1}$, suku terakhir sama dengan $\frac{1}{a-1}\left(\frac{a^n-a}{a-1}-(n-1)\right)$. Maka
+    \[\sum_{k=1}^n ka^{k-1}=\frac{n(a^n-1)}{a-1}+\frac{n-1}{a-1}-\frac{a^n-a}{(a-1)^2}=\frac{na^n-1}{a-1}-\frac{a^n-a}{(a-1)^2}.\]
+    Terakhir, $\frac{na^n-1}{a-1}=\frac{na^n}{a-1}-\frac{a-1}{(a-1)^2}$, sehingga ruas kanan sama dengan $\frac{na^n}{a-1}-\frac{a^n-1}{(a-1)^2}$. Terbukti.}
+    \begin{soal}
+    Misalkan $a_1,a_2,\ldots,a_n$ dan $b_1,b_2,\ldots, b_n$ dua barisan bilangan real sehingga $a_1\ge a_2 \ge \cdots \ge a_n$ dan 
+    \begin{align*}
+    b_1 &\ge 0\\
+    b_1 + b_2 &\ge 0\\
+    \vdots\\
+    b_1+b_2 + \cdots + b_{n-1} &\ge 0 \\
+    a_n\big( b_1 + b_2 + \cdots + b_n \big) &\ge 0.
+    \end{align*}
+
+    Buktikan bahwa
+    \[
+    a_1b_1 + a_2b_2 + \cdots + a_nb_n \ge 0.
+    \]
+    \end{soal}
+    \contohS{Misalkan $S_k=b_1+b_2+\cdots+b_k$. Menurut formula jumlah Abel,
+    \[\sum_{k=1}^n a_kb_k=a_nS_n+\sum_{k=1}^{n-1}\big(a_k-a_{k+1}\big)S_k.\]
+    Suku pertama $a_nS_n\ge0$ menurut syarat terakhir. Untuk $1\le k\le n-1$, kita punya $a_k-a_{k+1}\ge0$ karena barisan $a$ tidak naik, dan $S_k\ge0$ menurut syarat. Jadi, setiap suku di ruas kanan tidak negatif, sehingga $a_1b_1+\cdots+a_nb_n\ge0$.}
+
+\section{Barisan Rekursif Linear Orde 2}
+Pada bagian ini kita mempelajari barisan yang setiap sukunya ditentukan oleh dua suku sebelumnya secara linear, yaitu
+\[a_{n+2}=pa_{n+1}+qa_n\]
+dengan $p,q$ konstanta. Persamaan kuadrat $x^2=px+q$ disebut \emph{persamaan karakteristik} dari rekursi itu. Pembahasan versi kombinatoriknya ada di Bab~\ref{babrekursi}.
+\begin{theorem}\label{rekursiorde2a}
+    Misalkan $r_1,r_2$ adalah akar-akar persamaan $x^2=px+q$, sehingga menurut Vieta's Formulas $p=r_1+r_2$ dan $q=-r_1r_2$. Misalkan pula $C_1,C_2$ sembarang konstanta.
+    \begin{enumerate}[label=(\alph*)]
+        \item Jika $r_1\ne r_2$ dan $b_n=C_1r_1^n+C_2r_2^n$, maka $b_{n+2}=pb_{n+1}+qb_n$ untuk setiap bilangan bulat $n\ge0$.
+        \item Jika $r_1=r_2$ dan $b_n=(C_1+C_2n)r_1^n$, maka $b_{n+2}=pb_{n+1}+qb_n$ untuk setiap bilangan bulat $n\ge0$; dalam kasus ini $p=2r_1$ dan $q=-r_1^2$.
+    \end{enumerate}
+\end{theorem}
+\begin{theorem}\label{rekursiorde2b}
+    Misalkan $r_1,r_2$ adalah akar-akar persamaan $x^2=px+q$ dengan $q\ne0$, dan $(a_n)$ barisan yang memenuhi $a_{n+2}=pa_{n+1}+qa_n$ untuk setiap bilangan asli $n$.
+    \begin{enumerate}[label=(\alph*)]
+        \item Jika $r_1\ne r_2$, maka terdapat konstanta $C_1,C_2$ sehingga $a_n=C_1r_1^n+C_2r_2^n$ untuk setiap bilangan asli $n$.
+        \item Jika $r_1=r_2$, maka terdapat konstanta $C_1,C_2$ sehingga $a_n=(C_1+C_2n)r_1^n$ untuk setiap bilangan asli $n$.
+    \end{enumerate}
+\end{theorem}
+\begin{catatan}
+    Konstanta $C_1,C_2$ ditentukan dari dua suku awal, misalnya $a_1$ dan $a_2$. Teorema \ref{rekursiorde2b} pada dasarnya mengatakan bahwa barisan rekursif orde 2 ditentukan sepenuhnya oleh dua suku awalnya, dan bentuk pada Teorema \ref{rekursiorde2a} cukup fleksibel untuk mencocokkan dua suku awal apa pun.
+\end{catatan}
+\begin{soal}
+    Misalkan $a$ suatu bilangan real tak nol sehingga $a+\frac1a$ bulat. Buktikan bahwa $a^n+\frac1{a^n}$ juga bulat untuk setiap bilangan asli $n$.
+\end{soal}
+\contohS{Definisikan $b_n=a^n+\left(\frac1a\right)^n$. Bilangan $a$ dan $\frac1a$ adalah akar-akar dari $x^2=px+q$ dengan $p=a+\frac1a$ dan $q=-a\cdot\frac1a=-1$. Menurut Teorema \ref{rekursiorde2a} (dengan $C_1=C_2=1$; jika $a=\frac1a$ hasilnya tetap benar karena $b_n=2a^n$ dengan $a=\pm1$), barisan ini memenuhi
+\[b_{n+2}=pb_{n+1}-b_n.\]
+Karena $b_0=2$ dan $b_1=p$ bulat, dan $p$ bulat, dengan induksi kuat diperoleh $b_n$ bulat untuk semua $n$.}
+
+\section{Induksi Matematika}\label{babinduksi}
+Induksi matematika adalah cara membuktikan bahwa suatu pernyataan $P(n)$ benar untuk \emph{semua} bilangan asli $n$, dengan hanya memeriksa dua hal. Teknik ini dipakai di semua bidang olimpiade: rumus jumlah di aljabar, keterbagian di teori bilangan, ketaksamaan, dan konstruksi di kombinatorik. Soal pembuktian di OSP dan OSN sering dapat diselesaikan dengan induksi jika kasus kecilnya dihitung lebih dulu. Bab ini mengikuti urutan pembahasan induksi dalam buku-buku strategi pemecahan masalah: induksi biasa, induksi kuat, lalu induksi pada soal kombinatorik.
+
+\subsection{Prinsip Induksi}
+\begin{theorem}[Prinsip Induksi Matematika]\label{induksibiasa}
+    Misalkan $P(n)$ pernyataan tentang bilangan asli $n\ge n_0$. Jika
+    \begin{enumerate}
+        \item (\emph{basis}) $P(n_0)$ benar, dan
+        \item (\emph{langkah induksi}) untuk setiap $k\ge n_0$, jika $P(k)$ benar maka $P(k+1)$ benar,
+    \end{enumerate}
+    maka $P(n)$ benar untuk semua $n\ge n_0$.
+\end{theorem}
+Anggapan ``$P(k)$ benar'' pada langkah kedua disebut \emph{hipotesis induksi}. Inti setiap bukti induksi adalah menemukan hubungan antara $P(k+1)$ dan $P(k)$: ruas yang memuat $k+1$ ditulis ulang sehingga memuat ruas yang memuat $k$.
+
+\begin{soal}
+    Buktikan bahwa $1^3+2^3+\cdots+n^3=\left(\dfrac{n(n+1)}2\right)^2$ untuk setiap bilangan asli $n$.
+\end{soal}
+\contohS{Basis $n=1$: $1=1^2$. Misalkan rumus benar untuk $n=k$. Maka
+\[1^3+\cdots+k^3+(k+1)^3=\frac{k^2(k+1)^2}4+(k+1)^3=\frac{(k+1)^2\left(k^2+4k+4\right)}4=\left(\frac{(k+1)(k+2)}2\right)^2,\]
+yaitu rumus untuk $n=k+1$. Menurut prinsip induksi, rumus benar untuk semua $n$.}
+
+\begin{soal}
+    Buktikan bahwa $3^{2n+1}+2^{n+2}$ habis dibagi $7$ untuk setiap bilangan bulat $n\ge0$.
+\end{soal}
+\contohS{Basis $n=0$: $3+4=7$. Misalkan $7\mid3^{2k+1}+2^{k+2}$. Untuk $n=k+1$,
+\[3^{2k+3}+2^{k+3}=9\cdot3^{2k+1}+2\cdot2^{k+2}=9\left(3^{2k+1}+2^{k+2}\right)-7\cdot2^{k+2}.\]
+Kedua suku di ruas kanan habis dibagi $7$, jadi pernyataan benar untuk $n=k+1$.}
+\begin{catatan}
+    Pada soal keterbagian, tulis suku untuk $k+1$ sebagai kelipatan suku untuk $k$ ditambah sesuatu yang jelas habis dibagi. Soal yang sama juga dapat diselesaikan dengan kongruensi: $3^{2n+1}=3\cdot9^n\equiv3\cdot2^n$ dan $2^{n+2}=4\cdot2^n$, jumlahnya $7\cdot2^n\equiv0\pmod7$.
+\end{catatan}
+
+\begin{soal}
+    Buktikan bahwa $2^n>n^2$ untuk setiap bilangan asli $n\ge5$.
+\end{soal}
+\contohS{Basis $n=5$: $32>25$. Misalkan $2^k>k^2$ untuk suatu $k\ge5$. Maka $2^{k+1}=2\cdot2^k>2k^2$. Cukup ditunjukkan $2k^2\ge(k+1)^2$, yaitu $k^2\ge2k+1$, atau $(k-1)^2\ge2$, yang benar untuk $k\ge3$. Jadi, $2^{k+1}>(k+1)^2$.}
+\begin{strategi}
+    Untuk ketaksamaan, langkah induksi biasanya berbentuk rantai: ruas kiri untuk $k+1$ $>$ (sesuatu dari hipotesis induksi) $\ge$ ruas kanan untuk $k+1$. Ketaksamaan kedua sering hanya benar untuk $k$ cukup besar, dan itulah alasan basisnya tidak selalu $n=1$.
+\end{strategi}
+
+\subsection{Induksi Kuat}
+\begin{theorem}[Induksi Kuat]\label{induksikuat}
+    Misalkan $P(n_0)$ benar, dan untuk setiap $k\ge n_0$, jika $P(n_0),P(n_0+1),\ldots,P(k)$ \emph{semuanya} benar maka $P(k+1)$ benar. Maka $P(n)$ benar untuk semua $n\ge n_0$.
+\end{theorem}
+Induksi kuat dipakai ketika $P(k+1)$ bergantung pada kasus yang lebih jauh dari $P(k)$, misalnya pada barisan rekursif atau pada pemfaktoran.
+
+\begin{soal}
+    Buktikan bahwa setiap bilangan asli $n\ge2$ dapat ditulis sebagai hasil kali bilangan-bilangan prima.
+\end{soal}
+\contohS{Basis $n=2$ prima. Misalkan semua bilangan $2,3,\ldots,k$ dapat ditulis sebagai hasil kali prima. Jika $k+1$ prima, selesai. Jika tidak, $k+1=ab$ dengan $2\le a,b\le k$. Menurut hipotesis induksi, $a$ dan $b$ masing-masing hasil kali prima, jadi $k+1=ab$ juga.}
+
+\begin{soal}
+    Buktikan bahwa setiap bilangan asli $n\ge12$ dapat ditulis sebagai $4a+5b$ dengan $a,b$ bilangan bulat tak negatif.
+\end{soal}
+\contohS{Periksa empat basis: $12=4\cdot3$, $13=4\cdot2+5$, $14=4+5\cdot2$, $15=5\cdot3$. Untuk $n\ge16$, bilangan $n-4\ge12$ sudah dapat ditulis sebagai $4a+5b$ menurut hipotesis induksi kuat, sehingga $n=4(a+1)+5b$.}
+\begin{catatan}
+    Jika langkah induksi mundur sejauh $m$ (di sini $n\to n-4$), maka diperlukan $m$ basis berurutan.
+\end{catatan}
+
+\subsection{Induksi pada Soal Kombinatorik}
+Pada soal kombinatorik, langkah induksi biasanya berupa \emph{pemecahan}: objek berukuran $k+1$ dipecah menjadi beberapa objek berukuran $k$ (atau lebih kecil) yang sudah diketahui sifatnya.
+
+\begin{soal}
+    Satu kotak sembarang dihapus dari papan $2^n\times2^n$. Buktikan bahwa sisa papan dapat ditutup oleh tromino berbentuk L (tiga kotak membentuk huruf L) tanpa tumpang tindih.
+\end{soal}
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+  \fill[grafit!70] (0,3) rectangle (1,4);
+  \fill[gbAksen!55] (1,1) rectangle (3,2); \fill[gbAksen!55] (2,2) rectangle (3,3);
+  \draw[grafit!60] (0,0) grid (4,4);
+  \draw[very thick,gbA] (0,0) rectangle (4,4);
+  \draw[very thick,gbA,dashed] (2,0)--(2,4) (0,2)--(4,2);
+  \node[font=\scriptsize,align=left,right] at (4.4,2) {kotak abu-abu: dihapus\\tromino oranye: di tengah papan,\\satu kotak di setiap kuadran lain};
+\end{tikzpicture}
+\end{center}
+\contohS{Basis $n=1$: papan $2\times2$ tanpa satu kotak adalah satu tromino L. Misalkan pernyataan benar untuk papan $2^k\times2^k$. Bagi papan $2^{k+1}\times2^{k+1}$ menjadi empat kuadran $2^k\times2^k$. Kotak yang dihapus berada di salah satu kuadran. Letakkan satu tromino di tengah papan sehingga menutupi tepat satu kotak pojok dari masing-masing tiga kuadran lainnya (lihat gambar). Sekarang setiap kuadran adalah papan $2^k\times2^k$ dengan tepat satu kotak yang sudah ditutup atau dihapus, sehingga menurut hipotesis induksi dapat ditutup dengan tromino.}
+
+\begin{catatan}
+    Hati-hati dengan langkah induksi yang tidak berlaku untuk semua $k$. ``Bukti'' terkenal bahwa ``semua kuda berwarna sama'' gagal tepat di langkah dari $1$ ke $2$: dua kelompok berukuran $k$ yang dipakai tidak beririsan ketika $k=1$.
+\end{catatan}
+
+\section{Latihan Soal}
+\begin{latihan}\item[1] \textbf{(OSK 2024)} Bilangan asli $a$ dan $b$ relatif prima, dan
+    \[\frac{1+2+3+\dots+104}{3+4+5+\dots+106}=\frac ab.\]
+    Tentukan $a+b$.
+    \petunjuk{Gunakan $1+2+\dots+n=\frac{n(n+1)}2$, lalu faktorkan pembilang dan penyebut.}
+    \sol{Pembilangnya $\frac{104\cdot105}2=5460$. Penyebutnya $\frac{106\cdot107}2-1-2=5671-3=5668$. Faktorisasinya $5460=2^2\cdot3\cdot5\cdot7\cdot13$ dan $5668=2^2\cdot13\cdot109$, jadi
+    \[\frac{5460}{5668}=\frac{3\cdot5\cdot7}{109}=\frac{105}{109}.\]
+    Jadi, $a+b=214$.}
+    \kunci{$214$.}
+\item[1] \textbf{(OSK 2024)} Barisan geometri $u_1,u_2,u_3,\dots$ memenuhi $u_1>u_2$, $u_2=8$, dan $u_5+u_7=\frac{17}{4}u_6$. Tentukan $u_1$.
+    \petunjuk{Nyatakan $u_5$, $u_6$, $u_7$ dengan $u_5$ dan rasio $r$.}
+    \sol{Misalkan rasionya $r$. Maka $u_6=u_5r$ dan $u_7=u_5r^2$, dan $u_5\ne0$ karena $u_2\ne0$. Syarat soal menjadi $u_5(1+r^2)=\frac{17}4u_5r$, yaitu $4r^2-17r+4=0$, atau $(4r-1)(r-4)=0$. Jadi, $r=4$ atau $r=\frac14$. Dari $u_1=\frac{u_2}{r}=\frac8r$: jika $r=4$, maka $u_1=2<u_2$, tidak memenuhi. Jika $r=\frac14$, maka $u_1=32>u_2$. Jadi, $u_1=32$.}
+    \kunci{$32$.}
+\item[1] \textbf{(CTMC 2026)} Barisan geometri $t_1,t_2,\dots,t_n$ dengan $n$ suku memenuhi $t_1t_n=3$, dan hasil kali semua sukunya $6561$. Tentukan $n$.
+    \petunjuk{Pasangkan suku pertama dengan suku terakhir, suku kedua dengan suku kedua dari belakang, dan seterusnya.}
+    \sol{Untuk barisan geometri dengan rasio $r$, $t_kt_{n+1-k}=t_1r^{k-1}\cdot t_1r^{n-k}=t_1^2r^{n-1}=t_1t_n=3$. Misalkan $P$ hasil kali semua suku. Dengan menulis $P$ dua kali, sekali dari depan dan sekali dari belakang, lalu memasangkan suku-sukunya,
+    \[P^2=\prod_{k=1}^n t_kt_{n+1-k}=3^n.\]
+    Karena $P=6561=3^8$, diperoleh $3^{16}=3^n$, sehingga $n=16$.}
+    \kunci{$16$.}
+\item[1] \textbf{(NIMO 2017)} Barisan bilangan bulat $(a_n)$ memenuhi $a_1=2016$ dan $\dfrac{a_{n-1}+a_n}{2}=n^2-n+1$ untuk setiap $n\ge2$. Tentukan $a_{100}$.
+    \petunjuk{Tulis $a_n=2(n^2-n+1)-a_{n-1}$ dan pasangkan suku-suku bertanda selang-seling.}
+    \petunjuk{Perhatikan bahwa $(n^2-n+1)-\bigl((n-1)^2-(n-1)+1\bigr)=2n-2$.}
+    \sol{Dari syarat, $a_n+a_{n-1}=2(n^2-n+1)$. Kurangkan syarat untuk $n$ dan untuk $n-1$ (dengan $n\ge3$):
+    \[a_n-a_{n-2}=2\bigl[(n^2-n+1)-((n-1)^2-(n-1)+1)\bigr]=4(n-1).\]
+    Suku $a_{100}$ berindeks genap, jadi kita mulai dari $a_2=2\cdot3-2016=-2010$. Maka
+    \[a_{100}=a_2+\sum_{j=2}^{50}4(2j-1)=-2010+4\sum_{j=2}^{50}(2j-1)=-2010+4(50^2-1)=-2010+9996=7986.\]}
+    \kunci{$7986$}
+\item[1] \textbf{(NIMO 2016)} Barisan $a_1,a_2,a_3,\ldots$ adalah barisan aritmetika dengan $a_1+a_2+\cdots+a_{49}=1421$. Tentukan $a_1+a_4+a_7+\cdots+a_{49}$.
+    \petunjuk{Jumlah $49$ suku pertama sama dengan $49a_{25}$.}
+    \sol{Pada barisan aritmetika, rata-rata $a_1,\dots,a_{49}$ sama dengan suku tengahnya, jadi $49a_{25}=1421$ dan $a_{25}=29$. Suku-suku $a_1,a_4,\ldots,a_{49}$ juga membentuk barisan aritmetika dengan $17$ suku, dan suku tengahnya (suku ke-$9$) adalah $a_{25}$. Jadi, jumlahnya $17\cdot29=493$.}
+    \kunci{$493$}
+\item[1] \textbf{(NIMO 2015)} Terdapat tepat satu barisan aritmetika naik $a_1,a_2,\ldots,a_{100}$ dari bilangan asli sehingga
+    \[a_1+a_4+a_9+\cdots+a_{100}=1000,\]
+    dengan penjumlahan atas semua suku $a_{i^2}$ untuk $1\le i\le10$. Tentukan $a_{50}$.
+    \petunjuk{Tulis $a_n=a+(n-1)d$ dan hitung $\sum_{i=1}^{10}(i^2-1)=375$.}
+    \sol{Misalkan $a_n=a+(n-1)d$ dengan $a,d$ bilangan asli. Maka
+    \[\sum_{i=1}^{10}a_{i^2}=10a+d\sum_{i=1}^{10}(i^2-1)=10a+375d=1000,\]
+    yaitu $2a+75d=200$. Jadi, $d$ genap dan $75d<200$, sehingga $d=2$ dan $a=25$. Maka $a_{50}=25+49\cdot2=123$.}
+    \kunci{$123$}
+\item[1] \textbf{(OSP 2023)} Barisan aritmetika tak konstan $a_1,a_2,\ldots$ dan $b_1,b_2,\ldots$ memenuhi $a_{228}=b_{15}$ dan $a_8=b_5$. Tentukan $\dfrac{b_4-b_3}{a_2-a_1}$.
+    \petunjuk{Misalkan beda kedua barisan $r$ dan $s$. Kurangkan kedua persamaan.}
+    \sol{Misalkan $a_n=a_1+(n-1)r$ dan $b_n=b_1+(n-1)s$ dengan $r,s\ne0$. Kedua syarat menjadi $a_1+227r=b_1+14s$ dan $a_1+7r=b_1+4s$. Selisihnya $220r=10s$, sehingga $\frac{b_4-b_3}{a_2-a_1}=\frac sr=22$.}
+    \kunci{$22$}
+\item[1] \textbf{(Purple Comet MS 2023)} Tentukan bilangan asli $n$ sehingga
+    \[1+2+3+\cdots+n=(n+1)+(n+2)+\cdots+(n+35).\]
+    \petunjuk{Ruas kanan sama dengan $35n+\frac{35\cdot36}2$.}
+    \sol{Persamaannya $\frac{n(n+1)}2=35n+630$, yaitu $n^2-69n-1260=0$, atau $(n-84)(n+15)=0$. Jadi, $n=84$.}
+    \kunci{$84$}
+\item[1] \textbf{(Olimpiade.org)} Untuk $0<x<\frac\pi2$, tentukan jumlah deret tak hingga
+    \[\cos x+\cos x\sin x+\cos x\sin^2x+\cos x\sin^3x+\cdots.\]
+    \petunjuk{Ini deret geometri dengan rasio $\sin x$.}
+    \sol{Jumlahnya $\dfrac{\cos x}{1-\sin x}$, yang juga sama dengan $\dfrac{1+\sin x}{\cos x}$.
+
+    Deret ini geometri dengan suku pertama $\cos x$ dan rasio $\sin x$. Pada selang $0<x<\frac\pi2$ berlaku $0<\sin x<1$, jadi deretnya konvergen dengan jumlah $\frac{\cos x}{1-\sin x}$. Kalikan pembilang dan penyebut dengan $1+\sin x$ untuk memperoleh bentuk kedua, karena $1-\sin^2x=\cos^2x$.}
+    \kunci{$\dfrac{\cos x}{1-\sin x}=\dfrac{1+\sin x}{\cos x}$}
+
+
+
+
+
+
+
+
+\item[1u] Buktikan bahwa 
+    \begin{enumerate}
+        \item $\displaystyle \sum_{k=1}^n (3k^2+3k+1)=(n+1)^3-1.$
+        \item $\displaystyle \sum_{k=1}^n k^2= \dfrac{n(n+1)(2n+1)}{6}$
+    \end{enumerate}
+		\petunjuk{Gunakan $3k^2+3k+1=(k+1)^3-k^3$ dan prinsip teleskop.}
+\petunjuk{Untuk bagian kedua, jumlahkan identitas bagian pertama lalu gunakan rumus $\sum k$.}
+    \sol{(a) Karena $3k^2+3k+1=(k+1)^3-k^3$, jumlahnya teleskopik: $\sum_{k=1}^n\left[(k+1)^3-k^3\right]=(n+1)^3-1$.
+(b) Dari (a), $3\sum k^2+3\cdot\frac{n(n+1)}{2}+n=(n+1)^3-1$. Maka $3\sum k^2=(n+1)^3-(n+1)-\frac{3n(n+1)}{2}=(n+1)\left(n^2+\frac n2\right)=\frac{n(n+1)(2n+1)}{2}$. Jadi, $\sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}{6}$.}
+\item[1u] Buktikan bahwa
+        \begin{enumerate}
+            \item $\displaystyle \sum_{k=1}^n \frac{1}{\sqrt k + \sqrt {k+1}}=\sqrt{n+1}-1$.
+            \item $\displaystyle 2\sqrt{n+1}-2<\sum_{k=1}^n \frac{1}{\sqrt k}<2\sqrt{n}-1$ untuk $n\ge2$.
+        \end{enumerate}
+		\petunjuk{Rasionalkan: $\frac{1}{\sqrt k+\sqrt{k+1}}=\sqrt{k+1}-\sqrt k$.}
+\petunjuk{Untuk bagian kedua: $\frac{2}{\sqrt k+\sqrt{k+1}}<\frac1{\sqrt k}<\frac{2}{\sqrt{k-1}+\sqrt k}$.}
+    \sol{(a) Dengan merasionalkan, $\frac{1}{\sqrt k+\sqrt{k+1}}=\sqrt{k+1}-\sqrt k$, sehingga jumlahnya teleskopik dan sama dengan $\sqrt{n+1}-1$.
+(b) Karena $\sqrt k<\frac{\sqrt k+\sqrt{k+1}}{2}$, berlaku $\frac{1}{\sqrt k}>\frac{2}{\sqrt k+\sqrt{k+1}}=2\left(\sqrt{k+1}-\sqrt k\right)$; jumlahkan untuk $k=1,\ldots,n$: $\sum\frac1{\sqrt k}>2\sqrt{n+1}-2$. Untuk $k\ge2$, $\frac{1}{\sqrt k}<\frac{2}{\sqrt{k-1}+\sqrt k}=2\left(\sqrt k-\sqrt{k-1}\right)$; jumlahkan untuk $k=2,\ldots,n$ dan tambahkan suku $k=1$: $\sum\frac1{\sqrt k}<1+2(\sqrt n-1)=2\sqrt n-1$.}
+\item[1u] Buktikan dengan induksi bahwa $1\cdot2+2\cdot3+\cdots+n(n+1)=\dfrac{n(n+1)(n+2)}3$.
+    \petunjuk{Pada langkah induksi, tunjukkan $\frac{k(k+1)(k+2)}3+(k+1)(k+2)=\frac{(k+1)(k+2)(k+3)}3$.}
+    \sol{Kita pakai induksi pada $n$. Untuk $n=1$, kedua ruas sama dengan $2$. Misalkan rumus benar untuk $n=k$. Maka
+    \[1\cdot2+\dots+k(k+1)+(k+1)(k+2)=\frac{k(k+1)(k+2)}3+(k+1)(k+2)=\frac{(k+1)(k+2)(k+3)}3,\]
+    yang merupakan rumus untuk $n=k+1$. Jadi, rumus benar untuk setiap bilangan asli $n$.}
+\item[1u] Buktikan bahwa $1+3+5+\cdots+(2n-1)=n^2$.
+    \petunjuk{$k^2+(2k+1)=(k+1)^2$.}
+    \sol{Basis $n=1$ jelas. Jika jumlah $k$ bilangan ganjil pertama adalah $k^2$, menambah bilangan ganjil ke-$(k+1)$, yaitu $2k+1$, memberi $k^2+2k+1=(k+1)^2$.}
+\item[1u] Buktikan bahwa $6\mid n^3+5n$ untuk setiap bilangan asli $n$.
+    \petunjuk{$(k+1)^3+5(k+1)=(k^3+5k)+3k(k+1)+6$.}
+    \sol{Kita pakai induksi pada $n$. Untuk $n=1$, $n^3+5n=6$, yang habis dibagi $6$. Misalkan $6\mid k^3+5k$. Selisih suku berikutnya dengan suku ini adalah
+    \[(k+1)^3+5(k+1)-(k^3+5k)=3k^2+3k+6=3k(k+1)+6.\]
+    Karena $k(k+1)$ hasil kali dua bilangan berurutan, ia genap, sehingga $3k(k+1)$ habis dibagi $6$. Jadi, selisihnya habis dibagi $6$, dan $6\mid(k+1)^3+5(k+1)$. Menurut induksi, pernyataan benar untuk setiap $n$.}
+\item[1u] Buktikan bahwa $9\mid4^n+15n-1$ untuk setiap bilangan asli $n$.
+    \petunjuk{$4^{k+1}+15(k+1)-1=4\left(4^k+15k-1\right)-45k+18$.}
+    \sol{Kita pakai induksi pada $n$. Untuk $n=1$, $4+15-1=18$, yang habis dibagi $9$. Misalkan $9\mid4^k+15k-1$. Untuk $n=k+1$ kita tulis bentuknya dalam bentuk yang memuat hipotesis:
+    \[4^{k+1}+15(k+1)-1=4\left(4^k+15k-1\right)-45k+18.\]
+    Suku pertama habis dibagi $9$ menurut hipotesis, dan $45k$ serta $18$ juga habis dibagi $9$. Jadi, $9\mid4^{k+1}+15(k+1)-1$, dan menurut induksi pernyataan benar untuk setiap $n$.}
+\item[1u] Buktikan bahwa $n!>2^n$ untuk setiap $n\ge4$.
+    \petunjuk{$(k+1)!=(k+1)\cdot k!$ dan $k+1>2$.}
+    \sol{Kita pakai induksi mulai dari $n=4$. Untuk $n=4$, $4!=24>16=2^4$. Misalkan $k!>2^k$ untuk suatu $k\ge4$. Maka $(k+1)!=(k+1)\cdot k!>(k+1)\cdot2^k\ge2\cdot2^k=2^{k+1}$, karena $k+1\ge5>2$. Jadi, $n!>2^n$ untuk setiap $n\ge4$.}
+\item[1u] Barisan Fibonacci didefinisikan dengan $F_1=F_2=1$ dan $F_{n+2}=F_{n+1}+F_n$. Buktikan bahwa $F_1+F_2+\cdots+F_n=F_{n+2}-1$.
+    \petunjuk{$F_{k+2}-1+F_{k+1}=F_{k+3}-1$.}
+    \sol{Kita pakai induksi pada $n$. Untuk $n=1$, ruas kiri $F_1=1$ dan ruas kanan $F_3-1=1$. Jika $F_1+\dots+F_k=F_{k+2}-1$, maka menambahkan $F_{k+1}$ memberi $F_{k+2}+F_{k+1}-1=F_{k+3}-1$, yang merupakan rumus untuk $n=k+1$.}
+\item[1u] Buktikan bahwa $F_n<2^n$ untuk setiap bilangan asli $n$, dengan $F_n$ barisan Fibonacci ($F_1=F_2=1$, $F_{n+2}=F_{n+1}+F_n$).
+    \petunjuk{Pakai induksi kuat dengan dua basis.}
+    \sol{Kita pakai induksi kuat. Untuk $n=1$ dan $n=2$, $F_n=1<2^n$. Jika $F_k<2^k$ dan $F_{k+1}<2^{k+1}$, maka
+    \[F_{k+2}=F_{k+1}+F_k<2^{k+1}+2^k<2^{k+1}+2^{k+1}=2^{k+2}.\]
+    Jadi, $F_n<2^n$ untuk setiap $n$.}
+\item[1u] \emph{Ketaksamaan Bernoulli.} Buktikan bahwa $(1+x)^n\ge1+nx$ untuk setiap bilangan real $x>-1$ dan bilangan asli $n$.
+    \petunjuk{Kalikan hipotesis induksi dengan $1+x>0$.}
+    \sol{Basis $n=1$ adalah kesamaan. Jika $(1+x)^k\ge1+kx$, kalikan dengan $1+x>0$: $(1+x)^{k+1}\ge(1+kx)(1+x)=1+(k+1)x+kx^2\ge1+(k+1)x$.}
+\item[1u] Diketahui $a_1=1$ dan $a_{n+1}=\sqrt{2+a_n}$. Buktikan bahwa $a_n<a_{n+1}<2$ untuk setiap $n$.
+    \petunjuk{Jika $a_k<2$, maka $a_{k+1}=\sqrt{2+a_k}<\sqrt4$. Untuk sifat naik, bandingkan $a_{k+1}^2-a_k^2$.}
+    \sol{Basis: $a_2=\sqrt3$, jadi $1<\sqrt3<2$. Jika $a_k<a_{k+1}<2$, maka $a_{k+2}=\sqrt{2+a_{k+1}}>\sqrt{2+a_k}=a_{k+1}$ dan $a_{k+2}<\sqrt{2+2}=2$.}
+\item[1u] \textbf{(Olimpiade.org)} Buktikan bahwa untuk setiap bilangan cacah $n$,
+    \[\sum_{r=0}^n\frac1{(r+1)(r+2)(r+3)}=\frac{(n+1)(n+4)}{4(n+2)(n+3)}.\]
+    \petunjuk{Pecah $\frac1{k(k+1)(k+2)}=\frac12\Bigl(\frac1{k(k+1)}-\frac1{(k+1)(k+2)}\Bigr)$.}
+    \sol{Dengan $k=r+1$, setiap suku ditulis $\frac1{k(k+1)(k+2)}=\frac12\bigl(\frac1{k(k+1)}-\frac1{(k+1)(k+2)}\bigr)$. Jumlah dari $k=1$ sampai $n+1$ menjadi teleskopik:
+    \[\frac12\Bigl(\frac1{1\cdot2}-\frac1{(n+2)(n+3)}\Bigr)=\frac{(n+2)(n+3)-2}{4(n+2)(n+3)}=\frac{n^2+5n+4}{4(n+2)(n+3)}=\frac{(n+1)(n+4)}{4(n+2)(n+3)}.\ \qed\]}
+\item[2] Misalkan $F_n$ adalah suku ke-$n$ dari barisan Fibonacci, yakni $F_1=F_2=1$ dan $F_{n+2}=F_{n}+F_{n+1}$ untuk setiap bilangan asli $n$. Sederhanakan:
+     \begin{enumerate}
+         \item $\displaystyle \sum_{k=1}^n \frac{F_{k+1}}{F_k\cdot F_{k+2}}$;
+         \item $\displaystyle \sum_{k=1}^n \frac{1}{F_k\cdot F_{k+2}}$.
+     \end{enumerate}
+    \petunjuk{Untuk bagian pertama, tulis $F_{k+1}=F_{k+2}-F_k$.}
+    \petunjuk{Untuk bagian kedua, tulis $\frac{1}{F_kF_{k+2}}=\frac{F_{k+1}}{F_kF_{k+1}F_{k+2}}$ dan gunakan $F_{k+1}=F_{k+2}-F_k$.}
+    \kunci{(a) $2-\dfrac1{F_{n+1}}-\dfrac{1}{F_{n+2}}$; (b) $1-\dfrac{1}{F_{n+1}F_{n+2}}$.}
+    \sol{(a) Karena $F_{k+1}=F_{k+2}-F_k$, suku ke-$k$ sama dengan $\frac{1}{F_k}-\frac{1}{F_{k+2}}$. Jumlahnya teleskopik: $\frac1{F_1}+\frac1{F_2}-\frac1{F_{n+1}}-\frac1{F_{n+2}}=2-\frac1{F_{n+1}}-\frac1{F_{n+2}}$.
+(b) $\frac{1}{F_kF_{k+2}}=\frac{F_{k+2}-F_k}{F_kF_{k+1}F_{k+2}}=\frac{1}{F_kF_{k+1}}-\frac{1}{F_{k+1}F_{k+2}}$. Jumlahnya teleskopik: $\frac{1}{F_1F_2}-\frac{1}{F_{n+1}F_{n+2}}=1-\frac{1}{F_{n+1}F_{n+2}}$.}
+\item[2] Hitung 
+        \[
+        \sum_{k=1}^{100} \sqrt{1+\frac1{k^2}+\frac1{(k+1)^2}}.
+        \]
+		\petunjuk{Tunjukkan $1+\frac1{k^2}+\frac1{(k+1)^2}=\left(1+\frac1k-\frac1{k+1}\right)^2$.}
+		\kunci{$101-\dfrac 1{101}.$}
+    \sol{Karena $\frac1{k^2}+\frac1{(k+1)^2}=\frac{2k^2+2k+1}{k^2(k+1)^2}=\frac{2}{k(k+1)}+\frac{1}{k^2(k+1)^2}$, berlaku $1+\frac1{k^2}+\frac1{(k+1)^2}=\left(1+\frac{1}{k(k+1)}\right)^2$. Jadi, suku ke-$k$ sama dengan $1+\frac1k-\frac1{k+1}$, dan jumlahnya $100+1-\frac1{101}=101-\frac1{101}$.}
+\item[2] Misalkan $x_k$ suatu barisan yang didefinisikan dengan $x_1=1/2$ dan $x_{k+1}=x_k^2+x_k$ untuk setiap bilangan asli $k$. Tentukan bilangan bulat terbesar yang kurang dari
+        \[
+        S=\frac{1}{x_1+1}+\frac{1}{x_2+1}+\cdots + \frac{1}{x_{100}+1}
+        \]
+		\petunjuk{Dari $x_{k+1}=x_k(x_k+1)$ diperoleh $\frac1{x_k+1}=\frac1{x_k}-\frac1{x_{k+1}}$.}
+\petunjuk{Dari petunjuk sebelumnya, $S=2-\frac1{x_{101}}$. Perkirakan seberapa besar $x_{101}$.}
+    \kunci{$1$}
+    \sol{Kunci soal ini adalah bentuk rekursi $x_{k+1}=x_k(x_k+1)$. Dengan membalik kedua ruas dan memakai pecahan parsial,
+    \[\frac1{x_{k+1}}=\frac1{x_k(x_k+1)}=\frac1{x_k}-\frac1{x_k+1},\qquad\text{sehingga}\qquad\frac1{x_k+1}=\frac1{x_k}-\frac1{x_{k+1}}.\]
+    Jadi, setiap suku $S$ adalah selisih dua suku berurutan, dan penjumlahannya teleskopik:
+    \[S=\sum_{k=1}^{100}\left(\frac1{x_k}-\frac1{x_{k+1}}\right)=\frac1{x_1}-\frac1{x_{101}}=2-\frac1{x_{101}}.\]
+    Semua $x_k$ positif dan $x_{k+1}-x_k=x_k^2>0$, jadi barisannya naik. Karena $x_2=\frac34$ dan $x_3=\frac{21}{16}>1$, diperoleh $x_{101}>1$, sehingga $0<\frac1{x_{101}}<1$ dan $1<S<2$. Jadi, bilangan bulat terbesar yang kurang dari $S$ adalah $1$.}
+\item[2] Misalkan 
+        \begin{align*}
+        A &=\frac{1}{1 \sqrt{2}} + \frac{1}{2 \sqrt{3}} + \dots + \frac{1}{99 \sqrt{100}} \\
+        B &= \frac{1}{2 \sqrt{1}} + \frac{1}{3 \sqrt{2}} + \dots + \frac{1}{100 \sqrt{99}} .
+        \end{align*}
+        Tentukan $\lfloor 10(A + B) \rfloor$.
+		\petunjuk{Pasangkan suku ke-$n$ dari $A$ dan dari $B$. Untuk batas bawah, pakai Cauchy-Schwarz bentuk Engel $\frac1a+\frac1b\ge\frac4{a+b}$.}
+    \petunjuk{Untuk batas atas, hitung selisih $t_n-4\left(\frac1{\sqrt n}-\frac1{\sqrt{n+1}}\right)$ secara eksak; hasilnya kecil dan juga teleskopik.}
+    \kunci{$36$}
+    \sol{\textit{Rencana.} Kita pasangkan suku-suku $A$ dan $B$, lalu menjepit setiap pasangan di antara dua bentuk teleskopik.
+
+    Misalkan $t_n=\frac1{n\sqrt{n+1}}+\frac1{(n+1)\sqrt n}$ untuk $n=1,\dots,99$, sehingga $A+B=\sum t_n$. Kita akan sering memakai
+    \[\frac1{\sqrt n}-\frac1{\sqrt{n+1}}=\frac{\sqrt{n+1}-\sqrt n}{\sqrt{n(n+1)}}=\frac1{\sqrt{n(n+1)}\,\left(\sqrt n+\sqrt{n+1}\right)}.\]
+
+    \textbf{Batas bawah.} Menurut Cauchy-Schwarz bentuk Engel, $\frac1a+\frac1b\ge\frac4{a+b}$ untuk $a,b>0$, dengan kesamaan hanya jika $a=b$. Dengan $a=n\sqrt{n+1}$ dan $b=(n+1)\sqrt n$, kita punya $a\ne b$ dan $a+b=\sqrt{n(n+1)}\left(\sqrt n+\sqrt{n+1}\right)$. Jadi,
+    \[t_n>\frac4{\sqrt{n(n+1)}\left(\sqrt n+\sqrt{n+1}\right)}=4\left(\frac1{\sqrt n}-\frac1{\sqrt{n+1}}\right).\]
+    Menjumlahkan untuk $n=1,\dots,99$ memberi $A+B>4\left(1-\frac1{10}\right)=3{,}6$.
+
+    \textbf{Batas atas.} Tulis $p=\sqrt n$ dan $q=\sqrt{n+1}$, sehingga $q^2-p^2=1$. Dengan menyamakan penyebut,
+    \[t_n-4\left(\frac1p-\frac1q\right)=\frac{p+q-4pq(q-p)}{p^2q^2}=\frac{(q-p)^3}{p^2q^2}.\]
+    Kesamaan terakhir diperiksa dengan menulis $p+q=(q-p)(q+p)^2$ dan $(q+p)^2-4pq=(q-p)^2$. Karena $q-p=\frac1{p+q}$ dan $\frac1{p^2q^2}=\frac1n-\frac1{n+1}$,
+    \[t_n=4\left(\frac1{\sqrt n}-\frac1{\sqrt{n+1}}\right)+\left(\frac1n-\frac1{n+1}\right)\cdot\frac1{\left(\sqrt n+\sqrt{n+1}\right)^3}.\]
+    Untuk $n\ge1$, $\left(\sqrt n+\sqrt{n+1}\right)^3\ge\left(1+\sqrt2\right)^3=7+5\sqrt2>10$. Menjumlahkan untuk $n=1,\dots,99$ memberi
+    \[A+B<4\left(1-\frac1{10}\right)+\frac1{10}\left(1-\frac1{100}\right)=3{,}699.\]
+
+    Jadi, $36<10(A+B)<36{,}99$, dan $\lfloor10(A+B)\rfloor=36$.}
+\item[2] Hitung jumlah 
+        \[
+        \sum_{k=1}^n k^2a^{k-1}.
+        \]
+		\petunjuk{Gunakan formula jumlah Abel dengan $a_k=k^2$ dan $b_k=a^{k-1}$, lalu pakai hasil contoh $\sum ka^{k-1}$.}
+    \kunci{Untuk $a\ne1$: $\dfrac{1+a-(n+1)^2a^n+(2n^2+2n-1)a^{n+1}-n^2a^{n+2}}{(1-a)^3}$; untuk $a=1$: $\dfrac{n(n+1)(2n+1)}{6}$.}
+    \sol{Untuk $a=1$, jumlahnya $\sum k^2=\frac{n(n+1)(2n+1)}{6}$. Untuk $a\ne1$, misalkan $S$ jumlah yang dicari. Maka
+\[(1-a)S=\sum_{k=1}^n\left(k^2-(k-1)^2\right)a^{k-1}-n^2a^n=2\sum_{k=1}^nka^{k-1}-\sum_{k=1}^na^{k-1}-n^2a^n.\]
+Gunakan $\sum_{k=1}^nka^{k-1}=\frac{1-(n+1)a^n+na^{n+1}}{(1-a)^2}$ (dari contoh) dan $\sum a^{k-1}=\frac{1-a^n}{1-a}$. Setelah disederhanakan,
+\[S=\frac{1+a-(n+1)^2a^n+(2n^2+2n-1)a^{n+1}-n^2a^{n+2}}{(1-a)^3}.\]}
+\item[2] Tentukan formula eksplisit dari barisan Fibonacci $F_n$, yaitu $F_1=F_2=1$ dan $F_{n+2}=F_{n+1}+F_n$ untuk setiap bilangan asli $n$.
+    \petunjuk{Cari akar-akar persamaan $x^2=x+1$, sebut $\varphi_1$ dan $\varphi_2$. Maka $F_n=C_1\varphi_1^n+C_2\varphi_2^n$.}
+    \petunjuk{Lebih mudah memakai $F_0=0$ untuk menentukan $C_1$ dan $C_2$.}
+    \sol{Akar-akar $x^2=x+1$ adalah $\varphi_1=\frac{1+\sqrt5}{2}$ dan $\varphi_2=\frac{1-\sqrt5}{2}$. Dengan $F_0=0$ diperoleh $C_1+C_2=0$, dan $F_1=1$ memberi $C_1(\varphi_1-\varphi_2)=1$, yaitu $C_1=\frac1{\sqrt5}$. Jadi
+    \[F_n=\frac1{\sqrt5}\left[\left(\frac{1+\sqrt5}{2}\right)^n-\left(\frac{1-\sqrt5}{2}\right)^n\right]\]
+    (rumus Binet).}
+    \kunci{$F_n=\dfrac{1}{\sqrt5}\left[\left(\dfrac{1+\sqrt5}{2}\right)^n-\left(\dfrac{1-\sqrt5}{2}\right)^n\right]$}
+\item[2] \textbf{(KTOM Agustus 2020)} Misalkan $S_n$ jumlah $n$ bilangan asli pertama. Jika
+    \[\frac{S_2}{S_2-1}\cdot\frac{S_3}{S_3-1}\cdots\frac{S_{2020}}{S_{2020}-1}=\frac ab\]
+    dalam bentuk paling sederhana, tentukan $a+b$.
+    \petunjuk{$S_k-1=\frac{(k-1)(k+2)}2$. Pisahkan setiap faktor menjadi dua pecahan yang masing-masing berbentuk teleskopik.}
+    \sol{Karena $S_k=\frac{k(k+1)}2$, kita punya $S_k-1=\frac{k^2+k-2}2=\frac{(k-1)(k+2)}2$. Jadi,
+    \[\frac{S_k}{S_k-1}=\frac{k}{k-1}\cdot\frac{k+1}{k+2}.\]
+    Hasil kali faktor pertama untuk $k=2,\dots,2020$ menyusut menjadi $\frac{2020}1$, dan hasil kali faktor kedua menyusut menjadi $\frac{3}{2022}$. Hasil kali seluruhnya adalah
+    \[2020\cdot\frac3{2022}=\frac{1010}{337}.\]
+    Karena $337$ prima dan tidak membagi $1010$, pecahan ini sudah sederhana, sehingga $a+b=1347$.}
+    \kunci{$1347$.}
+\item[2] \textbf{(KTOM Februari 2021)} Tentukan bilangan asli $n\ge3$ yang memenuhi
+    \[\sum_{i=1}^{n}(i-4)(i-3)(i-2)(i-1)i=26(n-2)(n-1)n(n+1).\]
+    \petunjuk{$(i-4)(i-3)(i-2)(i-1)i=120\binom i5$. Pakai Hockey Stick Identity $\sum_{i\le n}\binom i5=\binom{n+1}6$.}
+    \sol{Setiap suku sama dengan $120\binom i5$, termasuk untuk $i\le4$ ketika keduanya nol. Menurut Hockey Stick Identity,
+    \[\sum_{i=1}^n120\binom i5=120\binom{n+1}6=\frac{(n+1)n(n-1)(n-2)(n-3)(n-4)}{6}.\]
+    Persamaan soal menjadi $\frac{(n+1)n(n-1)(n-2)(n-3)(n-4)}6=26(n-2)(n-1)n(n+1)$. Karena $n\ge3$, faktor $(n+1)n(n-1)(n-2)$ tidak nol dan boleh dibagi. Tersisa $(n-3)(n-4)=156$, yaitu $n^2-7n-144=0$ atau $(n-16)(n+9)=0$. Karena $n$ bilangan asli, $n=16$.}
+    \kunci{$n=16$.}
+\item[2] \textbf{(OSK 2023)} Barisan $a_1,a_2,a_3,\dots$ memenuhi $a_1=3$, $a_2=4$, dan
+    \[a_{n+2}-a_{n+1}+a_n=\frac{n+2}6\]
+    untuk setiap bilangan asli $n$. Tentukan $a_{2023}$.
+    \petunjuk{Jumlahkan persamaan untuk $n$ dan untuk $n+1$. Hasilnya menghubungkan $a_{n+3}$ dengan $a_n$.}
+    \sol{Tuliskan persamaan untuk $n$ dan untuk $n+1$:
+    \[a_{n+2}-a_{n+1}+a_n=\frac{n+2}6,\qquad a_{n+3}-a_{n+2}+a_{n+1}=\frac{n+3}6.\]
+    Jika keduanya dijumlahkan, $a_{n+2}$ dan $a_{n+1}$ saling menghapus, sehingga $a_{n+3}+a_n=\frac{2n+5}6$. Ganti $n$ dengan $n+3$ untuk memperoleh $a_{n+6}+a_{n+3}=\frac{2n+11}6$. Kurangkan kedua persamaan terakhir:
+    \[a_{n+6}-a_n=1.\]
+    Jadi, setiap kali indeks bertambah $6$, nilainya bertambah $1$. Karena $2023=1+6\cdot337$, diperoleh $a_{2023}=a_1+337=340$.}
+    \kunci{$340$.}
+\item[2] \textbf{(NIMO 2016)} Untuk bilangan real $x$ dan $y\ne0$, definisikan $x\mathbin{\nabla}y=x-\frac1y$. Bentuk
+    \[2\mathbin{\nabla}\Bigl(2\mathbin{\nabla}\bigl(2\mathbin{\nabla}\cdots\bigl(2\mathbin{\nabla}(2\mathbin{\nabla}2)\bigr)\cdots\bigr)\Bigr)\]
+    dengan $2016$ operasi $\nabla$ bernilai $\frac mn$, dengan $m,n$ bilangan asli yang relatif prima. Tentukan $100m+n$.
+    \petunjuk{Definisikan $x_0=2$ dan $x_{k}=2-\frac1{x_{k-1}}$. Hitung beberapa suku pertama.}
+    \sol{Misalkan $x_0=2$ dan $x_k=2-\frac1{x_{k-1}}$; yang ditanyakan adalah $x_{2016}$. Kita peroleh $x_1=\frac32$, $x_2=\frac43$, $x_3=\frac54$, dan dugaan $x_k=\frac{k+2}{k+1}$. Dugaan ini benar menurut induksi, karena jika $x_{k-1}=\frac{k+1}{k}$, maka $x_k=2-\frac{k}{k+1}=\frac{k+2}{k+1}$. Jadi, $x_{2016}=\frac{2018}{2017}$, dan $100m+n=201800+2017=203817$.}
+    \kunci{$203817$}
+\item[2] \textbf{(Purple Comet MS 2022)} Nilai
+    \[\left(1-\frac1{2^2-1}\right)\left(1-\frac1{2^3-1}\right)\left(1-\frac1{2^4-1}\right)\cdots\left(1-\frac1{2^{29}-1}\right)\]
+    dapat ditulis $\frac mn$ dengan $m,n$ bilangan asli yang relatif prima. Tentukan $2m-n$.
+    \petunjuk{$1-\frac1{2^k-1}=\frac{2\left(2^{k-1}-1\right)}{2^k-1}$. Hasil kalinya teleskopik.}
+    \sol{Setiap faktor dapat ditulis $\frac{2^k-2}{2^k-1}=\frac{2\left(2^{k-1}-1\right)}{2^k-1}$. Untuk $k=2,\ldots,29$, penyebut faktor ke-$k$ saling meniadakan dengan pembilang faktor ke-$(k+1)$, sehingga hasil kalinya $\frac{2^{28}\left(2^1-1\right)}{2^{29}-1}=\frac{2^{28}}{2^{29}-1}$. Pecahan ini sudah sederhana, karena penyebutnya ganjil. Jadi, $2m-n=2^{29}-\left(2^{29}-1\right)=1$.}
+    \kunci{$1$}
+\item[2] \textbf{(Purple Comet HS 2021)} Hasil kali
+    \[\left(\frac1{2^3-1}+\frac12\right)\left(\frac1{3^3-1}+\frac12\right)\cdots\left(\frac1{100^3-1}+\frac12\right)\]
+    dapat ditulis $\frac r{s\cdot2^t}$ dengan $r,s,t$ bilangan asli, $r$ dan $s$ ganjil serta relatif prima. Tentukan $r+s+t$.
+    \petunjuk{$\frac1{n^3-1}+\frac12=\frac{n^3+1}{2(n^3-1)}$. Faktorkan $n^3\pm1$ dan perhatikan $(n+1)^2-(n+1)+1=n^2+n+1$.}
+    \sol{Setiap faktor sama dengan $\frac{n^3+1}{2(n^3-1)}=\frac12\cdot\frac{n+1}{n-1}\cdot\frac{n^2-n+1}{n^2+n+1}$. Untuk $n=2,\ldots,100$:
+    \[\prod\frac{n+1}{n-1}=\frac{100\cdot101}{1\cdot2}=5050,\qquad\prod\frac{n^2-n+1}{n^2+n+1}=\frac{2^2-2+1}{100^2+100+1}=\frac3{10101},\]
+    karena $n^2+n+1=(n+1)^2-(n+1)+1$ membuat hasil kali kedua teleskopik. Jadi, hasil kalinya
+    \[\frac1{2^{99}}\cdot5050\cdot\frac3{10101}=\frac{5050}{3367\cdot2^{99}}=\frac{2525}{3367\cdot2^{98}}.\]
+    Bilangan $2525=5^2\cdot101$ dan $3367=7\cdot13\cdot37$ ganjil dan relatif prima, jadi $r+s+t=2525+3367+98=5990$.}
+    \kunci{$5990$}
+\item[2] \textbf{(Purple Comet HS 2021)} Dua deret geometri tak hingga mempunyai jumlah yang sama. Suku pertama deret pertama $1$ dan suku pertama deret kedua $4$, sedangkan suku kelima kedua deret sama. Jumlah masing-masing deret dapat ditulis $m+\sqrt n$ dengan $m,n$ bilangan asli. Tentukan $m+n$.
+    \petunjuk{Misalkan rasionya $r$ dan $q$. Maka $r^4=4q^4$, jadi $r=\pm\sqrt2\,q$. Gunakan $\frac1{1-r}=\frac4{1-q}$.}
+    \sol{Misalkan rasionya $r$ dan $q$ dengan $|r|,|q|<1$. Syarat suku kelima: $r^4=4q^4$, jadi $r=\pm\sqrt2\,q$. Syarat jumlah: $1-q=4(1-r)$.
+    \begin{itemize}
+        \item Jika $r=\sqrt2\,q$: $q\left(4\sqrt2-1\right)=3$, sehingga $r=\frac{3\sqrt2}{4\sqrt2-1}=\frac{24+3\sqrt2}{31}$ dan jumlahnya $\frac1{1-r}=\frac{31}{7-3\sqrt2}=7+3\sqrt2=7+\sqrt{18}$.
+        \item Jika $r=-\sqrt2\,q$: dengan cara yang sama jumlahnya $7-3\sqrt2$, yang tidak berbentuk $m+\sqrt n$.
+    \end{itemize}
+    Jadi, jumlahnya $7+\sqrt{18}$ dan $m+n=25$.}
+    \kunci{$25$}
+\item[2] \textbf{(Purple Comet HS 2022)} Untuk bilangan asli $k$, misalkan $a_k=\dfrac k{4k^4+1}$. Tentukan bilangan asli terkecil $n$ sehingga
+    \[a_1+a_2+\cdots+a_n>\frac{505{,}45}{2022}.\]
+    \petunjuk{Faktorkan $4k^4+1=(2k^2-2k+1)(2k^2+2k+1)$ (identitas Sophie Germain).}
+    \sol{Karena $4k^4+1=(2k^2+1)^2-(2k)^2=(2k^2-2k+1)(2k^2+2k+1)$ dan selisih kedua faktor adalah $4k$,
+    \[a_k=\frac14\left(\frac1{2k^2-2k+1}-\frac1{2k^2+2k+1}\right).\]
+    Karena $2(k+1)^2-2(k+1)+1=2k^2+2k+1$, jumlahnya teleskopik: $a_1+\cdots+a_n=\frac14\left(1-\frac1{2n^2+2n+1}\right)$. Syaratnya
+    \[1-\frac1{2n^2+2n+1}>\frac{2021{,}8}{2022}\iff2n^2+2n+1>10110\iff n(n+1)>5054{,}5.\]
+    Karena $70\cdot71=4970$ dan $71\cdot72=5112$, jawabannya $n=71$.}
+    \kunci{$71$}
+\item[2] \textbf{(Purple Comet HS 2024)} Hasil kali
+    \[\prod_{k=1}^{100}\left(1-\frac{4(2k-1)}{2k^2+2k+1}\right)\]
+    dapat ditulis $\frac mn$ dengan $m,n$ bilangan asli yang relatif prima. Tentukan $m+n$.
+    \petunjuk{Misalkan $f(k)=2k^2+2k+1$. Tunjukkan bahwa pembilang setiap faktor sama dengan $f(k-2)$.}
+    \sol{Misalkan $f(k)=2k^2+2k+1$. Faktor ke-$k$ sama dengan $\frac{2k^2-6k+5}{f(k)}$, dan $f(k-2)=2k^2-6k+5$. Jadi, hasil kalinya
+    \[\prod_{k=1}^{100}\frac{f(k-2)}{f(k)}=\frac{f(-1)f(0)}{f(99)f(100)}=\frac{1\cdot1}{19801\cdot20201}=\frac1{400000001}.\]
+    Maka $m+n=400000002$.}
+    \kunci{$400000002$}
+\item[2] \textbf{(Olimpiade.org)} Suatu barisan aritmetika mempunyai jumlah $100$ suku pertama $-1$, sedangkan jumlah suku ke-$2$, ke-$4$, \ldots, ke-$100$ sama dengan $1$. Tentukan jumlah kuadrat $100$ suku pertama barisan itu.
+    \petunjuk{Bandingkan jumlah suku bernomor ganjil dan bernomor genap untuk mendapatkan beda $d$.}
+    \sol{Jawabannya $\dfrac{14999}{50}$.
+
+    Jumlah $50$ suku bernomor ganjil adalah $-1-1=-2$. Setiap suku genap lebih besar $d$ dari suku ganjil sebelumnya, jadi $50d=1-(-2)=3$ dan $d=\frac3{50}$. Dari $100a_1+4950d=-1$ diperoleh $a_1=\frac{-1-297}{100}=-\frac{149}{50}$.
+
+    Dengan $a_k=a_1+(k-1)d$, $\sum_{j=0}^{99}j=4950$, dan $\sum_{j=0}^{99}j^2=328350$,
+    \[\sum_{k=1}^{100}a_k^2=100a_1^2+2a_1d\cdot4950+d^2\cdot328350=\frac{2220100-4425300+2955150}{2500}=\frac{749950}{2500}=\frac{14999}{50}.\]}
+    \kunci{$\dfrac{14999}{50}$}
+\item[2] \textbf{(Olimpiade.org)} Barisan $f$ memenuhi $f(1)=1$ dan
+    \[f(x)=\frac{x+1}{x-1}\bigl(f(1)+f(2)+\cdots+f(x-1)\bigr)\]
+    untuk setiap bilangan asli $x\ge2$. Tentukan $f(1998)$.
+    \petunjuk{Hitung beberapa suku pertama dan jumlahnya $S(n)=f(1)+\cdots+f(n)$.}
+    \petunjuk{Tebak $S(n)=n\cdot2^{n-1}$, lalu buktikan dengan induksi.}
+    \sol{Jawabannya $f(1998)=1999\cdot2^{1996}$.
+
+    Misalkan $S(n)=f(1)+\cdots+f(n)$. Beberapa nilai pertama: $f(2)=3$, $S(2)=4$, $f(3)=8$, $S(3)=12$, $f(4)=20$, $S(4)=32$. Kita buktikan $S(n)=n\cdot2^{n-1}$ dengan induksi. Untuk $n=1$ benar. Jika $S(n-1)=(n-1)2^{n-2}$, maka
+    \[f(n)=\frac{n+1}{n-1}(n-1)2^{n-2}=(n+1)2^{n-2},\qquad S(n)=(n-1)2^{n-2}+(n+1)2^{n-2}=n\cdot2^{n-1}.\]
+    Jadi, $f(n)=(n+1)2^{n-2}$ untuk $n\ge2$, dan $f(1998)=1999\cdot2^{1996}$.}
+    \kunci{$1999\cdot2^{1996}$}
+\item[2] \textbf{(Olimpiade.org)} Tentukan rumus untuk $S_n=1^4+2^4+3^4+\cdots+n^4$.
+    \petunjuk{Jumlahkan $(k+1)^5-k^5=5k^4+10k^3+10k^2+5k+1$ dari $k=1$ sampai $n$.}
+    \sol{Rumusnya $S_n=\dfrac{n(n+1)(2n+1)(3n^2+3n-1)}{30}$.
+
+    Jumlahkan identitas $(k+1)^5-k^5=5k^4+10k^3+10k^2+5k+1$ untuk $k=1,\ldots,n$. Ruas kiri teleskopik menjadi $(n+1)^5-1$, jadi
+    \[5S_n=(n+1)^5-1-10\Bigl(\frac{n(n+1)}2\Bigr)^2-10\cdot\frac{n(n+1)(2n+1)}6-5\cdot\frac{n(n+1)}2-n.\]
+    Semua suku di ruas kanan habis dibagi $n+1$ (karena $(n+1)^5-1-n=(n+1)\bigl((n+1)^4-1\bigr)$). Setelah disederhanakan,
+    \[5S_n=\frac{n(n+1)(6n^3+9n^2+n-1)}6=\frac{n(n+1)(2n+1)(3n^2+3n-1)}6.\]
+    Periksa dengan $n=1$: $\frac{1\cdot2\cdot3\cdot5}{30}=1$, dan $n=2$: $\frac{2\cdot3\cdot5\cdot17}{30}=17=1+16$.}
+    \kunci{$\dfrac{n(n+1)(2n+1)(3n^2+3n-1)}{30}$}
+\item[2u] Untuk sebarang bilangan real tak negatif $x_1,x_2,\ldots,x_n$, buktikan bahwa
+        \[
+        \frac{\sqrt{x_1}}{1+x_1} + \frac{\sqrt{x_2}}{1+x_1 + x_2} + \cdots +
+        \frac{\sqrt{x_n}}{1 + x_1 + \cdots + x_n} < \sqrt{n}.
+        \]
+		\petunjuk{Misalkan $s_k=1+x_1+\dots+x_k$, sehingga $x_k=s_k-s_{k-1}$.}
+\petunjuk{Cauchy-Schwarz lalu $\frac{x_k}{s_k^2}\le\frac{x_k}{s_{k-1}s_k}=\frac1{s_{k-1}}-\frac1{s_k}$.}
+    \sol{\textit{Rencana.} Ruas kanan $\sqrt n$ mengingatkan pada Cauchy-Schwarz untuk $n$ suku. Setelah itu, sisa jumlahnya kita jepit dengan bentuk teleskopik.
+
+    Misalkan $s_0=1$ dan $s_k=1+x_1+\cdots+x_k$ untuk $k\ge1$. Maka $x_k=s_k-s_{k-1}$ dan $s_k\ge s_{k-1}\ge1$. Ruas kiri sama dengan $\sum_{k=1}^n\frac{\sqrt{x_k}}{s_k}$. Menurut Cauchy-Schwarz,
+    \[\left(\sum_{k=1}^n1\cdot\frac{\sqrt{x_k}}{s_k}\right)^2\le n\sum_{k=1}^n\frac{x_k}{s_k^2}.\]
+    Karena $s_k\ge s_{k-1}$, berlaku $s_k^2\ge s_{k-1}s_k$, sehingga
+    \[\frac{x_k}{s_k^2}\le\frac{s_k-s_{k-1}}{s_{k-1}s_k}=\frac1{s_{k-1}}-\frac1{s_k}.\]
+    Penjumlahan untuk $k=1,\ldots,n$ teleskopik: $\sum_{k=1}^n\frac{x_k}{s_k^2}\le\frac1{s_0}-\frac1{s_n}=1-\frac1{s_n}<1$. Akibatnya kuadrat ruas kiri kurang dari $n$, sehingga ruas kiri kurang dari $\sqrt n$.}
+\item[2u] Misalkan $a,b,c,d$ bilangan-bilangan real tak negatif sehingga 
+        \begin{itemize}
+            \item $a\le 1$,
+            \item $a+b\le5$,
+            \item $a+b+c\le 14$,
+            \item $a+b+c+d\le 30.$
+        \end{itemize}
+        Buktikan bahwa 
+        \[
+        \sqrt a + \sqrt b + \sqrt c + \sqrt d \le 10.
+        \]
+		\petunjuk{AM-GM: $\sqrt a\le\frac{a+1}{2}$, $\sqrt b\le\frac{b/2+2}{2}$, $\sqrt c\le\frac{c/3+3}{2}$, $\sqrt d\le\frac{d/4+4}{2}$.}
+\petunjuk{Tunjukkan $a+\frac b2+\frac c3+\frac d4\le10$ dengan formula jumlah Abel.}
+    \sol{Menurut AM-GM, $\sqrt a\le\frac{a+1}{2}$, $\sqrt b=\sqrt{\frac b2\cdot2}\le\frac{\frac b2+2}{2}$, $\sqrt c\le\frac{\frac c3+3}{2}$, dan $\sqrt d\le\frac{\frac d4+4}{2}$. Jumlahkan: $\sum\sqrt a\le\frac{T+10}{2}$ dengan $T=a+\frac b2+\frac c3+\frac d4$. Dengan $s_1=a$, $s_2=a+b$, $s_3=a+b+c$, $s_4=a+b+c+d$ (formula jumlah Abel),
+\[T=\tfrac12s_1+\tfrac16s_2+\tfrac1{12}s_3+\tfrac14s_4\le\tfrac12+\tfrac56+\tfrac{14}{12}+\tfrac{30}{4}=10.\]
+Jadi, $\sqrt a+\sqrt b+\sqrt c+\sqrt d\le10$, dengan kesamaan saat $(a,b,c,d)=(1,4,9,16)$.}
+\item[2u] Buktikan Teorema \ref{rekursiorde2a} dan Teorema \ref{rekursiorde2b}.
+    \petunjuk{Untuk Teorema \ref{rekursiorde2a}, cukup tunjukkan bahwa $r_1^n$ dan $r_2^n$ (atau $nr_1^n$ pada kasus akar kembar) masing-masing memenuhi rekursi, lalu gunakan sifat linear.}
+    \petunjuk{Untuk Teorema \ref{rekursiorde2b}, pilih $C_1,C_2$ sehingga rumus cocok untuk $n=1$ dan $n=2$ (sistem persamaan linear ini punya solusi karena $r_1\ne r_2$ dan $q\ne0$), lalu gunakan induksi kuat.}
+    \sol{Teorema \ref{rekursiorde2a}(a): karena $r_i^2=pr_i+q$, maka $r_i^{n+2}=pr_i^{n+1}+qr_i^n$ untuk $i=1,2$. Kalikan dengan $C_i$ lalu jumlahkan. (b): jika $r_1=r_2=r$, maka $p=2r$, $q=-r^2$, dan
+    \[p(n+1)r^{n+1}+q\,nr^n=2(n+1)r^{n+2}-nr^{n+2}=(n+2)r^{n+2},\]
+    jadi $nr^n$ juga memenuhi rekursi; begitu pula $r^n$.
+
+    Teorema \ref{rekursiorde2b}: karena $q\ne0$, kedua akar tak nol. Pada kasus $r_1\ne r_2$, sistem $C_1r_1+C_2r_2=a_1$, $C_1r_1^2+C_2r_2^2=a_2$ mempunyai determinan $r_1r_2(r_2-r_1)\ne0$, jadi ada solusi $C_1,C_2$. Pada kasus akar kembar, sistem $(C_1+C_2)r=a_1$, $(C_1+2C_2)r^2=a_2$ juga selalu punya solusi. Barisan $b_n$ dari Teorema \ref{rekursiorde2a} dengan konstanta itu memenuhi rekursi yang sama dan $b_1=a_1$, $b_2=a_2$, sehingga dengan induksi kuat $a_n=b_n$ untuk semua $n$.}
+\item[2u] Misalkan $(x_n)$ barisan bilangan real yang memenuhi $x_{n+2}=\sqrt2\,x_{n+1}-x_n$ untuk setiap bilangan asli $n$. Buktikan bahwa $(x_n)$ periodik, yaitu terdapat bilangan asli $T$ sehingga $x_{n+T}=x_n$ untuk setiap $n$.
+    \petunjuk{Akar-akar $x^2-\sqrt2\,x+1=0$ adalah $\cos\frac\pi4\pm i\sin\frac\pi4$.}
+    \petunjuk{Gunakan rumus De Moivre: $(\cos\alpha+i\sin\alpha)^n=\cos n\alpha+i\sin n\alpha$. Berapa nilai $r^8$?}
+    \sol{Kita tunjukkan bahwa $x_{n+4}=-x_n$. Dengan memakai rekurensi dua kali,
+    \[x_{n+3}=\sqrt2\,x_{n+2}-x_{n+1}=\sqrt2\left(\sqrt2\,x_{n+1}-x_n\right)-x_{n+1}=x_{n+1}-\sqrt2\,x_n.\]
+    Sekali lagi,
+    \[x_{n+4}=\sqrt2\,x_{n+3}-x_{n+2}=\left(\sqrt2\,x_{n+1}-2x_n\right)-\left(\sqrt2\,x_{n+1}-x_n\right)=-x_n.\]
+    Akibatnya $x_{n+8}=-x_{n+4}=x_n$ untuk setiap $n$, jadi barisan ini periodik dengan $T=8$.}
+    \altsol{Tanpa bilangan kompleks: hitung langsung $x_{n+2}=\sqrt2x_{n+1}-x_n$, lalu $x_{n+3}=\sqrt2x_{n+2}-x_{n+1}=x_{n+1}-\sqrt2x_n$, dan $x_{n+4}=\sqrt2x_{n+3}-x_{n+2}=-x_n$. Maka $x_{n+8}=x_n$.}
+\item[2u] Bidang dibagi oleh $n$ garis menjadi beberapa daerah. Buktikan bahwa daerah-daerah itu dapat diwarnai hitam dan putih sehingga dua daerah yang berbatasan pada suatu ruas garis selalu berbeda warna.
+    \petunjuk{Tambahkan garis ke-$(k+1)$, lalu tukar semua warna di salah satu sisinya.}
+    \sol{Untuk $n=1$, warnai kedua setengah bidang berbeda. Misalkan pewarnaan untuk $k$ garis sudah ada. Tambahkan garis ke-$(k+1)$ dan tukar warna semua daerah di satu sisi garis itu. Dua daerah yang berbatasan pada garis baru tadinya satu daerah (berwarna sama), sekarang berbeda warna. Dua daerah yang berbatasan pada garis lama berada di sisi yang sama dari garis baru, jadi keduanya tetap berbeda warna (keduanya ditukar atau keduanya tidak).}
+\item[2u] Dalam suatu turnamen, setiap dua pemain bertanding tepat sekali dan tidak ada hasil seri. Buktikan bahwa semua pemain dapat diurutkan $P_1,P_2,\ldots,P_n$ sehingga $P_i$ mengalahkan $P_{i+1}$ untuk setiap $i$.
+    \petunjuk{Urutkan $n$ pemain pertama dengan hipotesis induksi, lalu sisipkan pemain ke-$(n+1)$.}
+    \sol{Untuk $n=1$ jelas. Misalkan $P_1,\ldots,P_k$ sudah terurut, dan $Q$ pemain baru. Jika $Q$ mengalahkan $P_1$, letakkan $Q$ di depan. Jika tidak, ambil $i$ terbesar sehingga $P_i$ mengalahkan $Q$. Jika $i=k$, letakkan $Q$ di belakang. Jika $i<k$, maka $Q$ mengalahkan $P_{i+1}$, dan $Q$ disisipkan di antara $P_i$ dan $P_{i+1}$.}
+\item[2u] Buktikan bahwa $\dfrac1{1^2}+\dfrac1{2^2}+\cdots+\dfrac1{n^2}\le2-\dfrac1n$.
+    \petunjuk{Membuktikan pernyataan yang lebih kuat ini justru lebih mudah daripada membuktikan ``$<2$''. Pada langkah induksi, cukup tunjukkan $2-\frac1k+\frac1{(k+1)^2}\le2-\frac1{k+1}$.}
+    \sol{Basis $n=1$: $1\le1$. Ketaksamaan yang perlu ditunjukkan setara dengan $\frac1{(k+1)^2}\le\frac1k-\frac1{k+1}=\frac1{k(k+1)}$, yang benar karena $k(k+1)\le(k+1)^2$.}
+\item[2u] \textbf{(Pelatnas IMO 2024)} Barisan Fibonacci didefinisikan dengan $F_1=F_2=1$ dan $F_{n+2}=F_{n+1}+F_n$. Buktikan bahwa untuk setiap bilangan asli $n$ berlaku
+    \[F_n^2+F_{n+1}^2=F_{2n+1}.\]
+    \petunjuk{Induksi langsung pada $n$ tersendat karena $F_{2n+3}$ tidak dapat ditulis hanya dengan $F_{2n+1}$. Buktikan rumus yang lebih umum $F_{m+n}=F_mF_{n+1}+F_{m-1}F_n$.}
+    \petunjuk{Tetapkan $m$ dan lakukan induksi pada $n$. Jika rumus benar untuk $n$ dan $n+1$, jumlahkan keduanya.}
+    \sol{Kita definisikan juga $F_0=0$, sehingga $F_2=F_1+F_0$ tetap berlaku. Induksi langsung pada $n$ sulit, karena langkah dari $F_{2n+1}$ ke $F_{2n+3}$ melompati dua suku. Karena itu kita buktikan pernyataan yang lebih umum: untuk setiap bilangan asli $m$ dan $n$,
+    \[F_{m+n}=F_mF_{n+1}+F_{m-1}F_n.\qquad(*)\]
+    Tetapkan $m\ge1$ dan lakukan induksi pada $n$. Untuk $n=1$, ruas kanan $(*)$ adalah $F_m\cdot1+F_{m-1}\cdot1=F_{m+1}$, sesuai. Untuk $n=2$, ruas kanan adalah $F_m\cdot2+F_{m-1}\cdot1=F_m+(F_m+F_{m-1})=F_m+F_{m+1}=F_{m+2}$, juga sesuai.
+
+    Misalkan $(*)$ benar untuk $n$ dan $n+1$. Dengan menjumlahkan kedua kesamaan itu diperoleh
+    \[F_{m+n}+F_{m+n+1}=F_m(F_{n+1}+F_{n+2})+F_{m-1}(F_n+F_{n+1}),\]
+    yaitu $F_{m+n+2}=F_mF_{n+3}+F_{m-1}F_{n+2}$. Ini adalah $(*)$ untuk $n+2$. Jadi, $(*)$ benar untuk semua bilangan asli $n$.
+
+    Terakhir, ambil $m=n+1$ pada $(*)$:
+    \[F_{2n+1}=F_{n+1}F_{n+1}+F_nF_n=F_n^2+F_{n+1}^2.\]
+    Jadi, $F_n^2+F_{n+1}^2=F_{2n+1}$ untuk setiap bilangan asli $n$.}
+\item[2u] Misalkan $a_1,a_2,\ldots, a_n$ adalah bilangan-bilangan real sehingga 
+        \[
+        a_1+a_2+\ldots + a_k \le k
+        \]
+        untuk $k=1,2,\ldots,n$. Buktikan bahwa
+        \[
+        \frac{a_1}{1} + \frac{a_2}2 + \cdots + \frac{a_n}n\le \frac 11 + \frac 12 + \cdots + \frac 1n.\]
+		\petunjuk{Gunakan formula jumlah Abel dengan bobot $\frac1k$ yang turun.}
+		\sol{\textit{Rencana.} Kita tulis setiap $a_k$ sebagai selisih jumlah parsial, lalu mengelompokkan ulang penjumlahan (penjumlahan Abel) agar syarat $S_k\le k$ dapat dipakai.
+
+    Misalkan $S_0=0$ dan $S_k=a_1+\dots+a_k$, sehingga $a_k=S_k-S_{k-1}$. Mengelompokkan menurut $S_k$,
+    \[\sum_{k=1}^n\frac{a_k}k=\sum_{k=1}^n\frac{S_k-S_{k-1}}k=\frac{S_n}n+\sum_{k=1}^{n-1}S_k\left(\frac1k-\frac1{k+1}\right).\]
+    Setiap koefisien $\frac1k-\frac1{k+1}$ positif dan $S_k\le k$, jadi ruas kanan paling besar
+    \[\frac nn+\sum_{k=1}^{n-1}k\cdot\frac1{k(k+1)}=1+\frac12+\dots+\frac1n.\]
+    Ini adalah ketaksamaan yang diminta.}
+\item[2u] Misalkan $c_1=c_2=1$ dan $c_{n+2}=\dfrac{c_{n+1}^2+2}{c_n}$ untuk setiap $n\ge1$. Buktikan bahwa $c_n$ adalah bilangan asli untuk setiap $n\ge1$.
+    \petunjuk{Hitung beberapa suku pertama: $1,1,3,11,41,\ldots$ Coba tebak rekursi linear $c_{n+2}=kc_{n+1}-c_n$.}
+    \petunjuk{Tunjukkan bahwa $c_{n+2}c_n-c_{n+1}^2=2$ mengakibatkan $\frac{c_{n+2}+c_n}{c_{n+1}}$ konstan.}
+    \sol{Dari definisi, $c_{n+2}c_n-c_{n+1}^2=2$ untuk semua $n$. Kurangkan dua persamaan berurutan:
+    \[c_{n+2}c_n-c_{n+1}^2=c_{n+3}c_{n+1}-c_{n+2}^2\iff c_{n+2}(c_{n+2}+c_n)=c_{n+1}(c_{n+3}+c_{n+1}),\]
+    sehingga $\frac{c_{n+2}+c_n}{c_{n+1}}=\frac{c_{n+3}+c_{n+1}}{c_{n+2}}$ (dari definisinya, jelas dengan induksi bahwa semua $c_n$ positif). Jadi, nilai ini konstan, yaitu $\frac{c_3+c_1}{c_2}=\frac{3+1}{1}=4$. Diperoleh $c_{n+2}=4c_{n+1}-c_n$, dan karena $c_1=c_2=1$, dengan induksi semua $c_n$ bulat. Karena semua $c_n$ juga positif, semuanya bilangan asli.}
+\item[2u] \textbf{(OSP 2021)} Suta menuliskan $2021$ bilangan asli pertama di papan tulis, setiap bilangan tepat sekali. Ia melingkari beberapa bilangan di antaranya, lalu menjumlahkan seluruh bilangan yang dilingkari dan mendapatkan $K$. Ia juga menjumlahkan seluruh bilangan yang tidak dilingkari dan mendapatkan $L$. Tunjukkan bahwa Suta dapat memilih bilangan yang ia lingkari sehingga $K-L=2021$.\labelsoal{uraian:osp2021}
+    \petunjuk{$K+L$ sudah diketahui. Berapakah $K$ yang diperlukan?}
+    \petunjuk{Pasangkan $j$ dengan $2021-j$.}
+    \sol{Jumlah semua bilangan adalah $K+L=\frac{2021\cdot2022}2=2021\cdot1011$. Jadi, $K-L=2021$ setara dengan $K=\frac{2021\cdot1012}2=2021\cdot506$. Cukup ditunjukkan suatu himpunan bilangan yang jumlahnya $2021\cdot506$.
+
+    Untuk $j=1,2,\ldots,1010$, bilangan $j$ dan $2021-j$ berbeda dan jumlahnya $2021$. Lingkari bilangan $2021$ serta $505$ pasangan pertama, yaitu
+    \[1,2,\ldots,505\qquad\text{dan}\qquad1516,1517,\ldots,2020.\]
+    Semua bilangan ini berbeda, dan jumlahnya $2021+505\cdot2021=2021\cdot506$. Jadi, $K=2021\cdot506$, $L=2021\cdot1011-2021\cdot506=2021\cdot505$, dan $K-L=2021$. \qed}
+\item[3] Misalkan $a_1,a_2,\ldots,a_n$, dan $b_1\ge b_2 \ge \cdots \ge b_n \ge 0$ bilangan-bilangan real sehingga 
+        \[
+        a_1 + a_2 + \cdots + a_k \ge b_1 + b_2 + \cdots + b_k
+        \]
+        untuk $k=1,2,\ldots, n$. Buktikan bahwa
+        \[
+        a_1^2 + a_2^2 + \cdots + a_n^2 \ge b_1^2 + b_2^2 + \cdots + b_n^2.
+        \]
+		\petunjuk{Gunakan Abel untuk membuktikan $\sum b_k^2\le\sum a_kb_k$.}
+\petunjuk{Lalu Cauchy-Schwarz: $\sum a_kb_k\le\sqrt{\sum a_k^2}\sqrt{\sum b_k^2}$.}
+		\sol{\textit{Rencana.} Kita buktikan $\sum b_k^2\le\sum a_kb_k$ dengan penjumlahan Abel, lalu memakai Cauchy-Schwarz.
+
+    Misalkan $S_k=b_1+\dots+b_k$, $T_k=a_1+\dots+a_k$, $S_0=T_0=0$, dan $b_{n+1}=0$. Dengan menulis $a_k=T_k-T_{k-1}$ dan mengelompokkan menurut $T_k$,
+    \[\sum_{k=1}^na_kb_k=\sum_{k=1}^nT_k\left(b_k-b_{k+1}\right).\]
+    Rumus yang sama dengan $b_k$ menggantikan $a_k$ memberi $\sum b_k^2=\sum S_k(b_k-b_{k+1})$. Karena $b_k-b_{k+1}\ge0$ dan $T_k\ge S_k$, kita peroleh
+    \[\sum_{k=1}^nb_k^2\le\sum_{k=1}^na_kb_k\le\sqrt{\sum_{k=1}^na_k^2}\,\sqrt{\sum_{k=1}^nb_k^2},\]
+    dengan langkah terakhir dari ketaksamaan Cauchy-Schwarz. Jika semua $b_k=0$, ketaksamaan soal jelas benar. Jika tidak, bagi dengan $\sqrt{\sum b_k^2}>0$ dan kuadratkan, sehingga $\sum b_k^2\le\sum a_k^2$.}
+\item[3] \emph{Ketaksamaan Karamata.} Misalkan $f$ fungsi konveks pada suatu interval $I$, dan $x_1\ge x_2\ge\cdots\ge x_n$, $y_1\ge y_2\ge\cdots\ge y_n$ bilangan-bilangan di $I$ sehingga
+        \[x_1+\cdots+x_k\ge y_1+\cdots+y_k\quad(k=1,2,\ldots,n-1)\quad\text{dan}\quad x_1+\cdots+x_n=y_1+\cdots+y_n.\]
+        Buktikan bahwa $f(x_1)+f(x_2)+\cdots+f(x_n)\ge f(y_1)+f(y_2)+\cdots+f(y_n)$.
+        (Ingat: $f$ konveks pada $I$ jika $f(ta+(1-t)b)\le tf(a)+(1-t)f(b)$ untuk semua $a,b\in I$ dan $t\in[0,1]$. Akibatnya, kemiringan $\frac{f(u)-f(v)}{u-v}$ tidak turun ketika $u$ atau $v$ membesar.)
+		\petunjuk{Definisikan $c_i=\frac{f(x_i)-f(y_i)}{x_i-y_i}$. Karena $f$ konveks, barisan $c_i$ turun.}
+\petunjuk{Tulis $\sum(f(x_i)-f(y_i))=\sum c_i(x_i-y_i)$ lalu gunakan formula jumlah Abel.}
+    \sol{Untuk $x_i\ne y_i$ definisikan $c_i=\frac{f(x_i)-f(y_i)}{x_i-y_i}$; untuk $x_i=y_i$ ambil $c_i$ kemiringan kanan $f$ di $x_i$. Karena $x_i\ge x_{i+1}$, $y_i\ge y_{i+1}$, dan kemiringan fungsi konveks tidak turun ketika titik-titiknya membesar, $c_1\ge c_2\ge\cdots\ge c_n$. Misalkan $X_k=x_1+\cdots+x_k$ dan $Y_k=y_1+\cdots+y_k$ ($X_0=Y_0=0$). Dengan formula jumlah Abel,
+\[\sum_{i=1}^n\left(f(x_i)-f(y_i)\right)=\sum_{i=1}^nc_i(x_i-y_i)=\sum_{i=1}^{n-1}(X_i-Y_i)(c_i-c_{i+1})+c_n(X_n-Y_n).\]
+Setiap suku $(X_i-Y_i)(c_i-c_{i+1})\ge0$ dan $X_n=Y_n$, jadi jumlahnya tak negatif.}
+\item[3] Tentukan semua fungsi $f\colon\mathbb{R}^+\to\mathbb{R}^+$ yang memenuhi $f(f(x))+f(x)=2x$ untuk setiap $x\in\mathbb{R}^+$.
+    \petunjuk{Tetapkan $x$, lalu definisikan $a_0=x$ dan $a_{n+1}=f(a_n)$. Barisan ini memenuhi rekursi linear orde 2.}
+    \petunjuk{Rekursi $a_{n+2}=-a_{n+1}+2a_n$ mempunyai akar karakteristik $1$ dan $-2$. Apa yang terjadi pada $C_2(-2)^n$ jika $C_2\ne0$, mengingat semua $a_n$ positif?}
+    \sol{Untuk $x>0$ tetap, definisikan $a_0=x$, $a_{n+1}=f(a_n)$. Semua $a_n$ positif dan $a_{n+2}=2a_n-a_{n+1}$. Akar karakteristiknya $1$ dan $-2$, sehingga $a_n=C_1+C_2(-2)^n$. Jika $C_2\ne0$, maka untuk $n$ besar dengan tanda $(-2)^n$ berlawanan dengan $C_2$, $a_n$ menjadi negatif; kontradiksi. Jadi, $C_2=0$, $a_n$ konstan, dan $f(x)=a_1=a_0=x$. Fungsi $f(x)=x$ jelas memenuhi.}
+    \kunci{$f(x)=x$.}
+\item[3] \textbf{(Pelatnas IMO 2024)} Buktikan bahwa untuk setiap bilangan asli $n$ berlaku
+    \[S_n=\frac1{n+1}+\frac1{n+2}+\cdots+\frac1{2n}<\frac{25}{36}.\]
+    \petunjuk{Hitung $S_n-S_{n-1}$. Selisih ini positif, jadi $S_n$ naik dan induksi langsung ``$S_n<\frac{25}{36}$'' tidak dapat berjalan.}
+    \petunjuk{Perkuat pernyataannya menjadi $S_n\le\frac{25}{36}-\frac1{4n+1}$ untuk $n\ge2$. Periksa bahwa kesamaan terjadi pada $n=2$.}
+    \sol{\textit{Rencana.} Barisan $S_n$ naik, sehingga hipotesis $S_{n-1}<\frac{25}{36}$ tidak cukup untuk menyimpulkan $S_n<\frac{25}{36}$. Kita perkuat pernyataannya dengan suku koreksi yang mengecil.
+
+    Pertama, hitung selisih dua suku berurutan. Pada $S_n$ suku $\frac1n$ hilang, sedangkan $\frac1{2n-1}$ dan $\frac1{2n}$ muncul. Jadi,
+    \[S_n-S_{n-1}=\frac1{2n-1}+\frac1{2n}-\frac1n=\frac1{2n-1}-\frac1{2n}=\frac1{2n(2n-1)}.\]
+    Kita buktikan dengan induksi bahwa untuk setiap $n\ge2$,
+    \[S_n\le\frac{25}{36}-\frac1{4n+1}.\]
+    Untuk $n=2$, $S_2=\frac13+\frac14=\frac7{12}$ dan $\frac{25}{36}-\frac19=\frac{21}{36}=\frac7{12}$, jadi kesamaan berlaku. Misalkan pernyataan benar untuk $n-1\ge2$. Maka
+    \[S_n=S_{n-1}+\frac1{2n(2n-1)}\le\frac{25}{36}-\frac1{4n-3}+\frac1{2n(2n-1)}.\]
+    Cukup ditunjukkan $\frac1{2n(2n-1)}\le\frac1{4n-3}-\frac1{4n+1}=\frac4{(4n-3)(4n+1)}$, yaitu $(4n-3)(4n+1)\le8n(2n-1)$. Ruas kiri sama dengan $16n^2-8n-3$ dan ruas kanan $16n^2-8n$, sehingga ketaksamaan ini benar. Langkah induksi selesai.
+
+    Jadi, untuk $n\ge2$ berlaku $S_n\le\frac{25}{36}-\frac1{4n+1}<\frac{25}{36}$, dan untuk $n=1$ berlaku $S_1=\frac12<\frac{25}{36}$. Dengan demikian, $S_n<\frac{25}{36}$ untuk setiap bilangan asli $n$.
+
+    \textit{Catatan.} Bilangan $\frac{25}{36}\approx0{,}6944$ hanya sedikit di atas $\ln2\approx0{,}6931$, yaitu limit $S_n$. Ini menjelaskan mengapa suku koreksi diperlukan: batas atas yang diminta hampir setajam mungkin. Pilihan suku koreksi $\frac1{4n+1}$ datang dari perkiraan $S_{n}-S_{n-1}=\frac1{2n(2n-1)}\approx\frac1{4n^2}\approx\frac1{4n-3}-\frac1{4n+1}$.}
+\item[3] \textbf{(ISL 2006 A2)} Barisan bilangan real $a_0,a_1,a_2,\ldots$ didefinisikan dengan $a_0=-1$ dan
+    \[\sum_{k=0}^{n}\frac{a_{n-k}}{k+1}=\frac{a_n}1+\frac{a_{n-1}}2+\cdots+\frac{a_0}{n+1}=0\quad\text{untuk setiap bilangan asli }n.\]
+    Buktikan bahwa $a_n>0$ untuk setiap bilangan asli $n$.
+    \petunjuk{Tuliskan syarat untuk $n$ dan untuk $n+1$, lalu kurangkan. Gunakan $\frac1{i+1}-\frac1{i+2}=\frac1{(i+1)(i+2)}$.}
+    \petunjuk{Diperoleh $a_{n+1}=\sum_{i=0}^{n}\frac{a_{n-i}}{(i+1)(i+2)}$, dengan suku terakhir negatif. Untuk $i\le n-1$ berlaku $i+2\le n+1$; gunakan ini untuk membandingkan dengan syarat untuk $n$.}
+    \petunjuk{Syarat untuk $n$ memberi $\sum_{i=0}^{n-1}\frac{a_{n-i}}{i+1}=\frac1{n+1}$. Bandingkan dengan $\frac1{n+1}-\frac1{n+2}$.}
+    \sol{Kita gunakan induksi kuat. Untuk $n=1$, syaratnya $a_1+\frac{a_0}2=0$, sehingga $a_1=\frac12>0$.
+
+    Misalkan $n\ge1$ dan $a_1,a_2,\ldots,a_n$ semuanya positif. Syarat untuk $n$ dan untuk $n+1$ adalah
+    \[\sum_{i=0}^{n}\frac{a_{n-i}}{i+1}=0\qquad\text{dan}\qquad a_{n+1}+\sum_{i=0}^{n}\frac{a_{n-i}}{i+2}=0.\]
+    (Pada syarat kedua, suku $\frac{a_{n+1-k}}{k+1}$ dengan $k=i+1$ ditulis ulang sebagai $\frac{a_{n-i}}{i+2}$.) Dengan mengurangkan syarat kedua dari syarat pertama diperoleh
+    \[a_{n+1}=\sum_{i=0}^{n}a_{n-i}\left(\frac1{i+1}-\frac1{i+2}\right)=\sum_{i=0}^{n}\frac{a_{n-i}}{(i+1)(i+2)}.\]
+    Semua suku dengan $i\le n-1$ positif menurut hipotesis induksi, tetapi suku terakhir $\frac{a_0}{(n+1)(n+2)}$ negatif. Kita harus menunjukkan bahwa suku-suku positif lebih besar.
+
+    Untuk $0\le i\le n-1$ berlaku $i+2\le n+1$, sehingga $\frac{a_{n-i}}{(i+1)(i+2)}\ge\frac{a_{n-i}}{(i+1)(n+1)}$ karena $a_{n-i}>0$. Jadi,
+    \[a_{n+1}\ge\frac1{n+1}\sum_{i=0}^{n-1}\frac{a_{n-i}}{i+1}+\frac{a_0}{(n+1)(n+2)}.\]
+    Menurut syarat untuk $n$, $\sum_{i=0}^{n-1}\frac{a_{n-i}}{i+1}=-\frac{a_0}{n+1}=\frac1{n+1}$. Akibatnya
+    \[a_{n+1}\ge\frac1{n+1}\left(\frac1{n+1}-\frac1{n+2}\right)=\frac1{(n+1)^2(n+2)}>0.\]
+    Langkah induksi selesai. Jadi, $a_n>0$ untuk setiap bilangan asli $n$.}
+\end{latihan}

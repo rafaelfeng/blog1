@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Editor Buku · Bank Soal Olimpiade</title>
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/book">Editor Buku</a>
+  <span id="repo" class="muted"></span>
+  <span id="busy" class="busy" hidden>Menyimpan…</span>
+  <span class="grow"></span>
+  <a class="btn btn-ghost" href="../index.html" target="_blank" rel="noopener">Lihat situs</a>
+  <span id="who" class="muted"></span>
+  <button id="logout" class="btn btn-ghost" hidden>Keluar</button>
+</header>
+<div class="layout">
+  <aside id="side"></aside>
+  <main id="main"></main>
+</div>
+<!-- Libraries shared with the site build -->
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/js/tex.js"></script>
+<script src="../assets/js/osnparse.js"></script>
+<!-- Editor core, then panels. To add a tool: write panels/<name>.js that calls
+     Editor.registerPanel({...}) and add one <script> line below. -->
+<script src="core.js"></script>
+<script src="panels/structure.js"></script>
+<script src="panels/latihan.js"></script>
+<script src="panels/contoh.js"></script>
+<script src="panels/source.js"></script>
+</body>
+</html>

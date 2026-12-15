@@ -1,0 +1,270 @@
+/* Colors: palette v7 from the book's gaya.tex. Font: Arial, like the book. */
+:root {
+  --c-navy: #23324A;      /* Library Navy: titles, numbers (cor2, tinta, gbB) */
+  --c-slate: #626970;     /* Slate Gray: lines, secondary text (cor1) */
+  --c-manila: #E9E2D2;    /* Manila Stone: box backgrounds (gbIsi) */
+  --c-oxblood: #6B2C2F;   /* Oxblood: main accent, chapter number, stars (aksen, gbSorot) */
+  --c-zaitun: #53603F;    /* Olive Drab: figures (gbA) */
+  --c-oker: #A77B3F;      /* Muted Ochre: warnings, highlights (gbAksen, peringatan) */
+  --c-grafit: #3B3B38;    /* Graphite: figure lines */
+  --c-tinta: var(--c-navy);
+  --c-cor2: var(--c-navy);
+  --c-cor1: var(--c-slate);
+  --c-aksen: var(--c-oxblood);
+  --c-gbA: var(--c-zaitun);
+  --c-gbB: var(--c-navy);
+  --c-gbSorot: var(--c-oxblood);
+  --c-gbAksen: var(--c-oker);
+  --c-gbIsi: var(--c-manila);
+  --c-peringatan: var(--c-oker);
+
+  --kertas: #F0EBE0;        /* manila!70 */
+  --kertas-soft: #F6F3EC;
+  --line: #d6d8da;          /* slate, light */
+  --bg: #FBFAF7;
+  --font: Arial, "Liberation Sans", Arimo, "Helvetica Neue", Helvetica, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font); font-size: 17px; line-height: 1.6; color: #1f2430; background: var(--bg); }
+a { color: var(--c-navy); }
+a:hover { color: var(--c-oxblood); }
+h1, h2, h3 { line-height: 1.25; color: var(--c-navy); }
+[hidden] { display: none !important; }
+.container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* Content protection (selection / right click) */
+body.protect .protectable, body.protect .solution-content, body.protect .soal-body, body.protect .pp-list {
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+
+/* ---------- Top bar ---------- */
+.topbar { background: var(--c-navy); color: #fff; border-bottom: 4px solid var(--c-oxblood); }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; min-height: 58px; gap: 16px; }
+.brand { color: #fff; font-weight: 700; font-size: 1.1rem; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.brand:hover { color: #fff; }
+.brand-mark { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 4px; background: var(--c-manila); color: var(--c-oxblood); font-weight: 700; }
+.topnav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.topnav a { color: #fff; text-decoration: none; font-weight: 700; font-size: .95rem; }
+.topnav a:hover { color: var(--c-manila); text-decoration: underline; }
+.teacher-badge { background: var(--c-manila); color: var(--c-oxblood); padding: 3px 10px; border-radius: 3px; font-weight: 700; font-size: .85rem; letter-spacing: .04em; }
+.linklike { background: none; border: 0; padding: 0 0 0 6px; font: inherit; color: var(--c-navy); text-decoration: underline; cursor: pointer; }
+.footer { margin-top: 64px; padding: 22px 0; color: var(--c-slate); font-size: .85rem; border-top: 1px solid var(--line); letter-spacing: .02em; }
+
+/* ---------- Buttons ---------- */
+.btn { display: inline-block; border: 0; border-radius: 3px; padding: 8px 16px; background: var(--c-navy); color: #fff; font: inherit; font-weight: 700; font-size: .95rem; text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--c-oxblood); color: #fff; }
+.btn-ghost { background: transparent; color: var(--c-navy); border: 1.5px solid var(--c-navy); }
+.btn-ghost:hover { background: var(--c-navy); color: #fff; }
+.btn-hint { background: var(--c-zaitun); }
+.btn-teacher { background: var(--c-oxblood); }
+.btn-teacher:hover { background: var(--c-navy); }
+.pdf-downloads { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 18px; padding: 12px 16px; background: var(--c-manila); border-left: 4px solid var(--c-oxblood); }
+.pdf-label { font-weight: 700; color: var(--c-navy); margin-right: auto; }
+.btn:disabled { opacity: .5; cursor: default; }
+
+/* ---------- Stars, type marks ---------- */
+.stars { color: var(--c-oxblood); letter-spacing: 1px; font-size: .9em; white-space: nowrap; }
+.stars .off { opacity: .45; }
+.jenis { font-size: .78rem; font-weight: 700; padding: 1px 7px; border-radius: 3px; white-space: nowrap; }
+.jenis.uraian { color: var(--c-oxblood); background: #f4e9e9; }
+.jenis.isian { color: var(--c-slate); background: #eef0f1; }
+.pen { color: var(--c-oxblood); font-size: .85em; }
+
+/* ---------- Home ---------- */
+.hero { padding: 52px 0 18px; }
+.hero h1 { font-size: 2.3rem; margin: 0 0 6px; }
+.hero p { color: var(--c-slate); font-size: 1.1rem; margin: 0; max-width: 680px; }
+.book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; margin: 26px 0 40px; }
+.book-card { display: block; background: #fff; border: 1px solid var(--line); border-left: 6px solid var(--c-oxblood); padding: 20px 22px; text-decoration: none; color: inherit; }
+.book-card:hover { background: var(--kertas-soft); color: inherit; }
+.book-card h2 { margin: 4px 0 6px; }
+.book-card p { color: var(--c-slate); margin: 0 0 10px; }
+.book-level { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c-oxblood); }
+.book-meta { font-size: .9rem; font-weight: 700; color: var(--c-navy); }
+.how { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.how > div { background: var(--kertas); border-radius: 3px; padding: 18px; }
+.how h3 { margin: 8px 0 4px; font-size: 1.05rem; }
+.how p { margin: 0; color: #3d434b; }
+.how-num { display: inline-grid; place-items: center; width: 26px; height: 26px; background: var(--c-navy); color: #fff; font-weight: 700; font-size: .9rem; }
+
+/* ---------- Book page ---------- */
+.book-banner { margin: 28px 0 18px; padding: 24px 26px; background: var(--c-navy); color: #fff; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; border-bottom: 5px solid var(--c-oxblood); }
+.book-banner h1 { color: #fff; margin: 4px 0; font-size: 1.9rem; }
+.book-banner p { margin: 0; color: #dfe3ea; }
+.book-banner .book-level { color: var(--c-manila); }
+.book-stats { font-size: .95rem; color: var(--c-manila); }
+.book-stats strong { font-size: 2rem; color: #fff; display: block; line-height: 1; }
+.search-panel { position: relative; margin: 0 0 12px; }
+.filter-search { width: 100%; font: inherit; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 3px; background: #fff; }
+.filter-search:focus { outline: 2px solid var(--c-navy); outline-offset: 0; }
+.search-results { list-style: none; margin: 6px 0 0; padding: 0; background: #fff; border: 1px solid var(--line); max-height: 460px; overflow: auto; }
+.search-results li a { display: block; padding: 8px 12px; text-decoration: none; color: inherit; border-bottom: 1px solid #eee; }
+.search-results li a:hover { background: var(--kertas-soft); }
+.search-results .sr-num { font-weight: 700; color: var(--c-navy); margin-right: 8px; }
+.search-results .sr-text { color: #3d434b; font-size: .92rem; }
+.search-results .sr-meta { color: var(--c-slate); font-size: .8rem; display: block; }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: .85rem; color: var(--c-slate); margin: 6px 0 26px; }
+.part { margin-bottom: 30px; }
+.part-title { display: flex; align-items: baseline; gap: 14px; font-size: 1.5rem; border-bottom: 2px solid var(--c-slate); padding-bottom: 6px; margin: 0 0 14px; }
+.part-label { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--c-oxblood); }
+.chapter-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.chapter-card { display: grid; grid-template-columns: 52px 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; background: #fff; border: 1px solid var(--line); padding: 10px 14px; text-decoration: none; color: inherit; }
+.chapter-card:hover { background: var(--kertas-soft); color: inherit; }
+.chapter-card-num { grid-row: 1 / 3; font-size: 2rem; font-weight: 700; color: var(--c-oxblood); text-align: right; }
+.chapter-card-title { font-weight: 700; color: var(--c-navy); }
+.chapter-card-meta { font-size: .82rem; color: var(--c-slate); display: flex; gap: 10px; flex-wrap: wrap; }
+.lvl-count { white-space: nowrap; }
+
+/* ---------- Chapter header (like \chapter in gaya.tex) ---------- */
+.crumbs { margin: 18px 0 8px; font-size: .88rem; color: var(--c-slate); }
+.crumbs a { text-decoration: none; }
+.bab-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1.6pt solid var(--c-slate); padding-bottom: 8px; margin: 12px 0 22px; gap: 16px; }
+.bab-label { display: block; font-size: .95rem; letter-spacing: .3em; color: var(--c-navy); }
+.bab-head h1 { margin: 2px 0 0; font-size: 2rem; }
+.bab-num { font-size: 4.2rem; line-height: .9; font-weight: 700; color: var(--c-oxblood); }
+.section-title { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; margin: 0; }
+.section-num { display: inline-grid; place-items: center; min-width: 1.6em; padding: 1px 5px; background: var(--c-navy); color: #fff; font-size: .8rem; }
+.chapter-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.filters { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: .9rem; font-weight: 700; color: var(--c-navy); }
+.filters select { font: inherit; font-weight: 400; padding: 5px 8px; border: 1px solid var(--line); border-radius: 3px; background: #fff; margin-left: 4px; }
+.progress-note { font-size: .9rem; color: var(--c-zaitun); font-weight: 700; margin: 4px 0 8px; min-height: 1em; }
+
+/* ---------- Latihan list (EGMO style) ---------- */
+.soal-list { list-style: none; margin: 0; padding: 0; }
+.soal-item { display: grid; grid-template-columns: 4.2em 1fr; gap: 6px; padding: 14px 0; border-bottom: 1px solid #ebe7de; scroll-margin-top: 12px; }
+.soal-num { display: flex; flex-direction: column; gap: 2px; }
+.soal-num .num { font-weight: 700; color: var(--c-navy); }
+.soal-num .stars { font-size: .72rem; }
+.solved-mark { color: var(--c-zaitun); font-weight: 700; font-size: .85rem; visibility: hidden; }
+.soal-item.solved .solved-mark { visibility: visible; }
+.soal-body > :first-child { margin-top: 0; }
+.soal-body p { margin: .35em 0; }
+.soal-source { color: #1f2430; }
+.soal-links { display: flex; justify-content: flex-end; gap: 16px; font-size: .85rem; font-weight: 700; margin-top: 4px; }
+.soal-links a { text-decoration: none; color: var(--c-navy); }
+.soal-links a:hover { color: var(--c-oxblood); }
+.empty { padding: 16px 0; color: var(--c-slate); }
+
+/* ---------- Problem page ---------- */
+.problem { max-width: 820px; margin: 0 auto; }
+.running-head { display: flex; justify-content: space-between; font-size: .85rem; color: #3d434b; border-bottom: .5pt solid #b9bcbf; padding: 4px 0; margin-top: 8px; }
+.running-head span:last-child { font-weight: 700; color: var(--c-navy); }
+.problem-head h1 { margin: 22px 0 4px; font-size: 1.6rem; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.problem-head h1 .stars { font-size: 1.1rem; }
+.problem-source { color: var(--c-slate); font-weight: 700; }
+.soal-statement { margin: 16px 0; padding: 4px 0 4px 16px; border-left: 2.5pt solid var(--c-oxblood); }
+.soal-statement > :first-child { margin-top: 0; }
+.soal-statement > :last-child { margin-bottom: 0; }
+
+.center { text-align: center; }
+.math-display { overflow-x: auto; overflow-y: hidden; margin: 8px 0; }
+.tikz-figure, .img-figure, .tex-figure { margin: 12px auto; text-align: center; }
+.tikz-figure svg { max-width: 100%; height: auto; }
+.img-figure img { max-width: 100%; }
+figcaption { font-size: .88rem; color: #3d434b; margin-top: 4px; }
+.tikz-missing, .img-missing, .tex-error { color: var(--c-oxblood); font-weight: 700; }
+.sumber { font-style: italic; font-size: .9em; }
+ol.list-alpha { list-style-type: lower-alpha; }
+ol.list-Alpha { list-style-type: upper-alpha; }
+ol.list-roman { list-style-type: lower-roman; }
+ol.list-paren { list-style: none; counter-reset: li; padding-left: 2em; }
+ol.list-paren > li { counter-increment: li; position: relative; }
+ol.list-paren.list-alpha > li::before { content: "(" counter(li, lower-alpha) ")"; position: absolute; left: -2em; }
+ol.list-paren.list-roman > li::before { content: "(" counter(li, lower-roman) ")"; position: absolute; left: -2em; }
+ol.list-paren.list-Alpha > li::before { content: "(" counter(li, upper-alpha) ")"; position: absolute; left: -2em; }
+li.has-label { list-style: none; }
+li.has-label > .li-label { font-weight: 700; margin-left: -1.6em; display: inline-block; min-width: 1.6em; }
+.tex-table { border-collapse: collapse; margin: 10px auto; }
+.tex-table td { border: 1px solid var(--line); padding: 4px 10px; }
+
+.choices { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+.choice { width: 100%; text-align: left; font: inherit; color: inherit; background: #fff; border: 1.5px solid var(--line); border-radius: 3px; padding: 8px 12px; cursor: pointer; }
+.choice:hover { border-color: var(--c-navy); background: var(--kertas-soft); }
+.choice-letter { font-weight: 700; color: var(--c-navy); margin-right: 4px; }
+.choice.is-right { border-color: var(--c-zaitun); background: #eef1e8; }
+.choice.is-wrong { border-color: var(--c-oxblood); background: #f4e9e9; }
+.check { margin: 12px 0; }
+.check-form { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
+.check-form label { font-weight: 700; display: flex; flex-direction: column; font-size: .95rem; }
+.check-form input { font: inherit; padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 3px; min-width: 200px; }
+.check-result { font-weight: 700; margin: 8px 0 0; min-height: 1.6em; }
+.check-result.ok { color: var(--c-zaitun); }
+.check-result.no { color: var(--c-oxblood); }
+
+.hints { margin-top: 28px; }
+.hints-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.hints-head h2, .solusi-title { margin: 0; font-size: 1.3rem; }
+.hints-note { color: var(--c-slate); font-size: .9rem; margin: 4px 0 8px; }
+.hint-item { margin-top: 8px; animation: fadein .25s ease; }
+@keyframes fadein { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.petunjuk { background: var(--kertas); border-radius: 3px; padding: 8px 12px; }
+.petunjuk-label { font-weight: 700; color: var(--c-navy); }
+.petunjuk > p:first-of-type { display: inline; }
+
+/* guidance boxes (native problem files) and Catatan / Strategi */
+.gbox { border-radius: 3px; padding: 8px 12px; margin: 10px 0; background: var(--kertas); }
+.gbox > p:first-of-type { display: inline; }
+.gbox-label { font-weight: 700; color: var(--c-navy); }
+.gbox-coach, .gbox-strategi { background: #f6efe4; }
+.gbox-coach .gbox-label, .gbox-strategi .gbox-label { color: var(--c-oker); }
+
+/* ---------- Solutions (like \osnbagiansolusi) ---------- */
+.solution-area { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 18px; }
+.solution-locked { background: var(--kertas); border-radius: 3px; padding: 14px 16px; margin-top: 10px; }
+.solution-locked p { margin: 0 0 10px; }
+.solution-content { margin-top: 10px; }
+.kunci { display: inline-block; background: #eceeef; border-radius: 2px; padding: 3px 9px; margin: 4px 0 10px; }
+.kunci-label, .pen-label, .proof-label { font-weight: 700; color: var(--c-navy); }
+.penyelesaian { margin: 8px 0; }
+.penyelesaian > p:first-of-type { display: inline; }
+.penyelesaian.alt { border-top: 1px dashed var(--line); padding-top: 8px; }
+.proof .qed { float: right; color: var(--c-slate); }
+.proof > p:first-of-type { display: inline; }
+
+/* native step boxes, in the book's palette */
+.step { margin: 18px 0 14px; break-inside: avoid; }
+.step-title { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; margin: 0 0 -12px 14px; padding: 3px 12px 3px 4px; border-radius: 2px; color: #fff; font-size: 1rem; background: var(--c-navy); }
+.step-body { border: 1px solid var(--c-slate); border-radius: 3px; padding: 20px 14px 10px; background: #fff; }
+.step-num { display: inline-grid; place-items: center; width: 22px; height: 22px; background: rgba(255, 255, 255, .2); font-size: .85rem; }
+.step-2 .step-title { background: var(--c-zaitun); }
+.step-3 .step-title { background: var(--c-oxblood); }
+.step-body > :first-child { margin-top: 0; }
+.answer-box { background: var(--c-navy); color: #fff; font-weight: 700; font-size: 1.15rem; border-radius: 3px; padding: 10px 16px; margin: 16px 0 6px; text-align: center; }
+.answer-value { color: var(--c-manila); font-size: 1.4rem; margin: 0 8px; }
+
+.problem-actions { margin: 24px 0 8px; display: flex; gap: 10px; }
+.prevnext { display: flex; justify-content: space-between; gap: 16px; margin: 22px 0; padding-top: 14px; border-top: 1px solid var(--line); }
+.prevnext a { text-decoration: none; font-weight: 700; }
+
+/* ---------- Login ---------- */
+.login-card { max-width: 440px; margin: 56px auto; background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--c-oxblood); padding: 26px; }
+.login-card h1 { margin-top: 0; }
+.login-card label { display: block; font-weight: 700; margin: 12px 0; color: var(--c-navy); }
+.login-card input { display: block; width: 100%; font: inherit; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 3px; margin-top: 4px; }
+.login-msg { min-height: 1.5em; font-weight: 700; }
+.login-msg.no { color: var(--c-oxblood); }
+.login-msg.ok { color: var(--c-zaitun); }
+.login-note { color: var(--c-slate); font-size: .9rem; }
+
+@media (max-width: 720px) {
+  .hero h1 { font-size: 1.7rem; }
+  .bab-num { font-size: 3rem; }
+  .bab-head h1 { font-size: 1.5rem; }
+  .soal-item { grid-template-columns: 3.4em 1fr; }
+}
+
+@media print {
+  .topbar, .footer, .crumbs, .problem-actions, .prevnext, .check, .hints-head button, .solution-locked, .soal-links, .filters, .search-panel { display: none !important; }
+  .hint-item { display: block !important; }
+}
+.btn.is-done { background: var(--c-zaitun); border-color: var(--c-zaitun); color: #fff; }
+
+/* Math in Arial, like the book (gaya.tex: Arial for letters and digits, a math font
+   for the symbols Arial does not have). KaTeX keeps its own fonts for big operators,
+   delimiters, \mathbb and \mathcal. */
+.katex { font-family: Arial, "Liberation Sans", Arimo, KaTeX_Main, sans-serif; font-size: 1.05em; }
+.katex .mathnormal, .katex .mathit { font-family: Arial, "Liberation Sans", Arimo, KaTeX_Math, sans-serif; font-style: italic; }
+.katex .mathrm, .katex .textrm, .katex .mathsf { font-family: Arial, "Liberation Sans", Arimo, KaTeX_Main, sans-serif; }
+.katex .mathbf { font-family: Arial, "Liberation Sans", Arimo, KaTeX_Main, sans-serif; font-weight: 700; }

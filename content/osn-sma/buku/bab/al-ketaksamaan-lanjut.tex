@@ -1,0 +1,448 @@
+% !TEX root = ../buku-guru.tex
+\chapter{Ketaksamaan Cauchy-Schwarz}\label{babketaksamaanlanjut}
+\isibab
+\section{Pengantar}
+Bab ini melanjutkan Bab~\ref{babketaksamaan} dengan satu alat yang sangat serbaguna, yaitu ketaksamaan Cauchy-Schwarz, beserta bentuk Engel-nya (Titu's Lemma). Bentuk Engel khususnya sangat efektif untuk ketaksamaan yang memuat pecahan, dan merupakan alat standar untuk soal uraian ketaksamaan di OSP dan OSN.
+
+\section{Cauchy-Schwarz dan Cauchy-Schwarz Engel}
+	Bagian ini membahas ketaksamaan Cauchy-Schwarz (CS) dan bentuk turunannya, Cauchy-Schwarz Engel (Cauchy-Schwarz bentuk Engel) atau sering disebut \emph{Titu's Lemma}.
+	\subsection{Ketaksamaan Cauchy-Schwarz}
+	\begin{theorem}[Ketaksamaan {Cauchy-Schwarz}]\label{cs}
+		Jika $a_1,a_2,\dots,a_n,$ $b_1,b_2,\dots,b_n$ bilangan real, maka
+		\[\left (a_1^2+a_2^2+\cdots + a_n^2 \right )\left (b_1^2+b_2^2 + \cdots + b_n^2 \right ) \ge (a_1b_1+a_2b_2+\cdots + a_nb_n)^2.\]
+		
+		Kesamaan terjadi ketika
+		\[\frac{a_1}{b_1} = \frac{a_2}{b_2} = \cdots = \frac{a_n}{b_n} = k\in \mathbb{R}.\]
+	\end{theorem}
+	\begin{proof}Tinjau fungsi $f$ di mana
+		\[f(x) = \sum_{i=1}^n (a_ix - b_i)^2\]
+		untuk suatu bilangan real $a_i,b_i,$ dan $x$ untuk setiap $i=1,2,\cdots,n$. Karena $(a_ix-b_i)^2 \ge 0$, maka 
+		\[f(x) = \sum_{i=1}^n (a_ix - b_i)^2 \ge 0.\]
+		
+		Perhatikan bahwa
+		\begin{equation}
+			\displaystyle	\begin{array}{rll}
+				f(x) &= &\displaystyle\sum_{i=1}^n (a_ix-b_i)^2 \\
+				&=& \displaystyle\sum_{i=1}^n \left (a_i^2x^2 - 2a_ib_i x + b_i^2 \right )\\
+				& =& \displaystyle\left (\sum_{i=1}^n a_i^2 \right )x^2 + \left (\sum_{i=1}^n (-2a_ib_i) \right )x + \left (\sum_{i=1}^n b_i^2 \right ).
+			\end{array}
+		\end{equation}
+		
+		Karena $f(x)\ge 0$, maka diskriminan dari $f(x)$ haruslah $\Delta \le 0$. Maka
+		\[\left (\sum_{i=1}^n(-2a_ib_i)\right )^2 - 4\left (\sum_{i=1}^n a_i^2 \right )\left (\sum_{i=1}^nb_i^2 \right )\le 0 \Longleftrightarrow \left (\sum_{i=1}^na_ib_i\right )^2 \le \left (\sum_{i=1}^n a_i^2 \right )\left (\sum_{i=1}^nb_i^2 \right ).\]
+		
+		Kasus semua $a_i=0$ jelas (kedua ruas nol), jadi bukti di atas mengandaikan $\sum a_i^2>0$ sehingga $f$ benar-benar fungsi kuadrat. Kesamaan terjadi jika dan hanya jika $\Delta=0$, yaitu jika ada $x$ dengan $f(x)=0$. Ini berarti $a_ix-b_i=0$ untuk setiap $i$, atau setara dengan
+		\[\frac{b_1}{a_1} = \frac{b_2}{a_2} = \cdots = \frac{b_n}{a_n} \Longleftrightarrow \frac{a_1}{b_1} = \frac{a_2}{b_2} = \cdots = \frac{a_n}{b_n} \]
+		(dengan perjanjian bahwa jika suatu penyebut nol, pembilang pasangannya juga nol). Ini membuktikan teorema itu.\end{proof}
+	\koment{Meninjau $f(x)\ge 0$ untuk setiap $x\in \mathbb{R}$ dapat menggunakan grafik sebagai ilustrasi. Grafik $y=f(x)$ berbentuk parabola ditinjau dari persamaan
+		\[  \left (\sum_{i=1}^n a_i^2 \right )x^2 + \left (\sum_{i=1}^n (-2a_ib_i) \right )x + \left (\sum_{i=1}^n b_i^2 \right ) = tx^2 + (-2p)x + q\]
+		di mana $t>0$, sehingga bentuk parabolanya adalah terbuka ke atas. Agar $f(x)\ge 0$ untuk setiap $x\in \mathbb{R}$, tidak mungkin grafik $y=f(x)$ memotong tepat di dua titik.
+	}
+	\begin{soal}
+		Jika $a$ dan $b$ bilangan real sehingga $2a+b=1$, tentukan nilai minimum dari $a^2+b^2$.
+	\end{soal}
+	\contohS{Untuk mendapatkan nilai minimum $a^2+b^2$, artinya kita perlu mendapatkan
+		\[a^2 + b^2 \ge \text{sesuatu}.\]
+		
+		Dari sini akan mendapatkan suatu intuisi hal apa yang perlu dilakukan. Kita perlu menghubungkan bentuk $a^2 + b^2$ dengan $2a+b$ yang merupakan tetapan dari pengerjaan soal ini. Maka dari Teorema \ref{cs},
+		\[\left (a^2+b^2 \right )\left (2^2 + 1^2 \right ) \ge (a \cdot 2 + b \cdot 1)^2 = (2a+b)^2 = 1 \Longleftrightarrow a^2+b^2 \ge  \frac{1}{5}\]
+		sebagai jawabannya. Mengecek kesamaan perlu dilakukan untuk mengetahui apakah kesamaan dapat tercapai, yaitu ketika $a^2+b^2 = \dfrac{1}{5}$. Dari Teorema \ref{cs}, kesamaan terjadi ketika
+		\[\frac{a}{2} = \frac{b}{1} = k \Longleftrightarrow a =2k \quad \text{dan}\quad b=k.\]
+		
+		Substitusikan pada $2a+b=1$,
+		\[1 = 2a+b = 2(2k) + k = 4k +k = 5k \Longleftrightarrow k = \frac{1}{5}.\]
+		
+		Kita simpulkan kesamaan terjadi ketika $\displaystyle (a,b)=\left (\frac{2}{5},\frac{1}{5} \right )$ dan mudah dicek bahwa ini memenuhi. }
+  
+	\begin{soal}[OSK 2023]
+		Tentukan nilai maksimum dari $a+2b+3c$ jika $a^2+b^2+c^2 =4$ dengan $a,b,c\in \mathbb{R}$.
+	\end{soal}
+	\contohS{Untuk mendapatkan nilai maksimum $a+2b+3c$, artinya kita perlu mendapatkan nilai $A$ sehingga
+		\[ {A} \ge a+2b+3c.\]
+		
+		Kita perlu menghubungkan bentuk $a+2b+3c$ dengan $a^2+b^2+c^2$. Dari Teorema \ref{cs}, maka
+		\[\left (a^2+b^2+c^2 \right )\left (1^2 + 2^2 +3^2 \right )\ge (a\cdot 1 + b\cdot 2 + c\cdot 3 )^2 = (a+2b+3c)^2 \]
+		yang memberikan $56 \ge (a+2b+3c)^2$. Maka kita peroleh
+		\[2\sqrt{14} \ge a+2b+3c  \ge -2\sqrt{14}.\]
+		
+		Nilai maksimum dari $a+2b+3c$ adalah ${2\sqrt{14}}$. Kita cek apakah hal ini mungkin dengan mengecek kesamaan. Kesamaan terjadi ketika
+		\[\frac{a}{1} = \frac{b}{2} = \frac{c}{3} = k \Longleftrightarrow a=k,\quad b=2k,\quad \text{dan}\quad c=3k.\]
+		
+		Maka
+		\[4 = a^2+b^2 + c^2  = k^2 + 4k^2 + 9k^2 = 14k^2 \Longleftrightarrow k = \pm \frac{2}{\sqrt{14}}=\pm \frac{\sqrt{14}}{7}.\]
+		
+		Mudah dicek bahwa $\displaystyle(a,b,c) = \left (\frac{\sqrt{14}}{7} , \frac{2\sqrt{14}}{7},\frac{3\sqrt{14}}{7}\right )$ memenuhi kesamaan (membuat nilai $a+2b+3c$ bernilai maksimum).}
+	\begin{soal}[Trivial Inequality]
+		Jika $a$ dan $b$ bilangan real, buktikan bahwa
+		\[2\left (a^2+b^2 \right ) \ge (a+b)^2 .\]
+	\end{soal}
+	\contohS{Coba Anda pikirkan bagaimana menghubungkan bentuk $a^2+b^2$ dengan $a+b$. Dengan intuisi bahwa $a+b=a\cdot 1 + b\cdot 1$, dengan Teorema \ref{cs}, 
+		\[\left (a^2+b^2 \right )\left (1^2+1^2 \right ) \ge (a\cdot 1 + b\cdot 1)^2 \Longleftrightarrow 2\left(a^2+b^2 \right )\ge (a+b)^2\]
+		seperti yang diinginkan. Kesamaan terjadi ketika
+		\[\frac{a}{1} = \frac{b}{1}=k \Longleftrightarrow  a=b.\]
+		\qed\qedhere
+	}
+	\begin{soal}[Wildan B.W]
+		Diberikan $a_1,a_2,a_3,\cdots, a_n$ merupakan permutasi dari $1,2,3,\cdots ,n$ untuk setiap bilangan asli $n$. Buktikan bahwa
+		\[a_1^4+a_2^4 + a_3^4 + \cdots + a_n^4 \ge n\left (\frac{n+1}{2} \right )^4.\]
+	\end{soal}
+	\contohS{Untuk mempermudah, misalkan $a_i^2= b_i$ untuk setiap $i=1,2,3,\cdots, n$. Maka kita ingin membuktikan 
+		\[b_1^2 + b_2^2 + b_3^2 + \cdots + b_n^2 \ge n\left (\frac{n+1}{2} \right )^4\]
+		di mana $b_1,b_2,b_3,\cdots,b_n$ merupakan permutasi dari $1^2,2^2,3^2,\cdots, n^2$. Dari Teorema \ref{cs}, maka
+		\[\left (b_1^2+b_2^2 + \cdots + b_n^2 \right )\left (1^2+1^2+\cdots + 1^2 \right )\ge (b_1\cdot 1+b_2\cdot 1+b_3\cdot 1+\cdots +b_n\cdot 1)^2.\]
+		
+		Bentuk itu ekuivalen dengan
+		\[b_1^2+b_2^2+b_3^2+\cdots + b_n^2 \ge \frac{(b_1+b_2+b_3+\cdots + b_n)^2}{n}.\]
+		
+		Sekarang, tujuan kita adalah membuktikan
+		\[\frac{(b_1+b_2+b_3+\cdots + b_n)^2}{n} \ge n\left (\frac{n+1}{2} \right )^4 =\frac{n(n+1)^4}{16}.\tag{$*$}\]
+		
+		Karena $b_1,b_2,b_3,\cdots, b_n$ merupakan permutasi dari $1^2,2^2,3^2,\cdots, n^2$, maka
+		\[b_1+b_2+b_3+\cdots + b_n = 1^2+2^2+3^2+\cdots + n^2 = \frac{n(n+1)(2n+1)}{6}\]
+		sehingga
+		\[\frac{(b_1+b_2+\cdots + b_n)^2}{n} = \frac{\frac{n^2(n+1)^2(2n+1)^2}{36}}{n} = \frac{n(n+1)^2(2n+1)^2}{36}.\]
+		
+		Maka dari bentuk $(*)$, kita perlu membuktikan bahwa
+		\[\frac{n(n+1)^2 (2n+1)^2}{36} \ge \frac{n(n+1)^4}{16} \Longleftrightarrow 4(2n+1)^2 \ge 9(n+1)^2.\]
+		
+		Kita bongkar pertidaksamaan itu, maka
+		\[16n^2 + 16n + 4 \ge 9n^2 + 18n +9 \Longleftrightarrow 7n^2 - 2n -5 \ge 0.\]
+		
+		Salah satu metode untuk membuktikan ketaksamaan itu adalah dengan induksi. Akan kita tunjukkan $7n^2 \ge 2n+5$ untuk setiap bilangan asli $n$. Untuk $n=1$, maka 
+		\[7 \cdot 1^2 - 2 \cdot 1 - 5 = 7-2-5 = 0 .\]
+		Benar. Andaikan $7k^2\ge 2k+5$ untuk suatu bilangan asli $k$. Untuk $n=k+1$,
+		\[7(k+1)^2 = 7k^2 + 14k + 7 \ge 2k + 5 + 14k+7 = 16k+12 >2k + 7 = 2(k+1)+5.\]
+		yang berarti menurut induksi terbukti bahwa $7n^2\ge 2n+5$. Sehingga kita telah membuktikan ketaksamaan soal benar. Selain menggunakan induksi, kita dapat membuktikannya melalui
+		\[F(x) = 7x^2 - 2x - 5\]
+		di mana $x$ bilangan asli. Maka akan kita buktikan bahwa $F(x)\ge 0$ untuk setiap bilangan asli $x$. Perhatikan bahwa $F'(x) = 14x - 2 \ge 14 \cdot 1 - 2 =12$ yang berarti $F'(x)>0$. Artinya, $F(x)$ adalah fungsi naik. Sedangkan, perhatikan bahwa $F(1)=0$. Karena $F(x)$ fungsi naik, maka $F(a)>F(1) = 0$ untuk setiap $a>1$. Demikian kita telah membuktikan bahwa $F(x)\ge 0$ untuk setiap bilangan asli $x$.}
+	
+	\altsol{Cara di atas cukup panjang. Berikut cara yang lebih sederhana. Kita telah membuktikan bahwa
+		\[b_1^2+b_2^2+b_3^2+\cdots + b_n^2\ge \frac{(b_1+b_2+b_3+\cdots + b_n)^2}{n}\tag{$**$}\]
+		
+		Sedangkan,
+		\[b_1+b_2+b_3+\cdots +b_n= a_1^2+a_2^2+a_3^2+\cdots +a_n^2\tag{$***$}\]
+		
+		Gunakan Teorema \ref{cs} lagi pada $(***)$, maka kita punya
+		\[a_1^2+a_2^2+a_3^2+\cdots + a_n^2 \ge \frac{(a_1+a_2+a_3+\cdots + a_n)^2}{n}.\]
+		
+		Karena $a_1,a_2,a_3,\cdots, a_n$ merupakan permutasi dari $1,2,3,\cdots,n$, maka
+		\[a_1+a_2+a_3+\cdots + a_n = 1+2+3+\cdots + n=\frac{n(n+1)}{2},\]
+		
+		sehingga dari $(*)$ kita punya
+		\[a_1^2 + a_2^2 +a_3^2+\cdots + a_n^2 \ge \frac{\left (\frac{n(n+1)}{2}\right )^2}{n} = \frac{n^2(n+1)^2}{4n}=\frac{n(n+1)^2}{4}.\]
+		
+		Dari $(**)$ dan $(***)$,
+		\[b_1^2+b_2^2+\cdots +b_n^2 \ge \frac{(b_1+b_2+\cdots +b_n)^2}{n}\ge \frac{\left (\frac{n(n+1)^2}{4} \right )}{n}=\frac{n^2(n+1)^4}{16n}=\frac{n(n+1)^4}{16}\]
+		yang telah membuktikan soal itu. Jika ditinjau kesamaannya, kesamaan hanya terjadi jika $n=1$, sedangkan untuk $n>1$ tidak akan terjadi kesamaan.\hfill$\square$}
+	\subsection{Bentuk Engel}
+	\begin{theorem}[Ketaksamaan Cauchy-Schwarz Engel] \label{cs-e}
+	Jika $a_1,a_2,a_3,\cdots,a_n$ adalah bilangan real dan $b_1,b_2,b_3,\cdots,b_n$ bilangan real positif, maka
+		\[\frac{a_1^2}{b_1} + \frac{a_2^2}{b_2} + \frac{a_3^2}{b_3} + \cdots + \frac{a_n^2}{b_n} \ge \frac{(a_1+a_2+a_3+\cdots + a_n)^2}{b_1+b_2+b_3+\cdots + b_n}.\]
+		
+  Kesamaan terjadi ketika
+		\[\frac{a_1}{b_1} = \frac{a_2}{b_2} = \cdots = \frac{a_n}{b_n}=k\in \mathbb{R}.\]
+	\end{theorem}
+	\begin{proof}
+		Dari Teorema \ref{cs}, kita punya
+		\[\left (t_1^2 +t_2^2 + \cdots + t_n^2\right )\left (u_1^2+u_2^2+\cdots + u_n^2\right )\ge \left (t_1u_1 + t_2u_2+\cdots + t_nu_n\right )^2.\]
+		
+		Substitusi
+		\[t_i = \frac{a_i}{\sqrt{b_i}} \quad \text{dan} \quad u_i =\sqrt{b_i}\]
+		
+		dengan $a_i\in \mathbb{R}$ dan $b_i\in \mathbb{R}^+$ untuk setiap $i=1,2,3,\cdots,n$. Maka 
+		\[\left (\frac{a_1^2}{b_1} + \frac{a_2^2}{b_2} + \cdots + \frac{a_n^2}{b_n} \right )\left (b_1+b_2+\cdots +b_n\right ) \ge (a_1+a_2+\cdots +a_n)^2.\]
+		
+		Kemudian, karena $b_1+b_2+\cdots +b_n$ tidak mungkin negatif, maka membagi kedua ruas dengan $b_1+b_2+\cdots + b_n$ tidak merubah tanda ketaksamaan. Maka 
+		\[\frac{a_1^2}{b_1} + \frac{a_2^2}{b_2} + \frac{a_3^2}{b_3} + \cdots + \frac{a_n^2}{b_n} \ge \frac{(a_1+a_2+a_3+\cdots + a_n)^2}{b_1+b_2+b_3+\cdots + b_n}.\]
+		
+		Kesamaan terjadi ketika
+		\[\frac{t_i}{u_i} = \frac{\frac{a_i}{\sqrt{b_i}}}{\sqrt{b_i}}=\frac{a_i}{b_i}.\]
+		
+		Dengan kata lain, kesamaan terjadi ketika
+		\[\frac{a_1}{b_1} = \frac{a_2}{b_2} = \cdots = \frac{a_n}{b_n}=k\in \mathbb{R}.\]
+	\end{proof}
+	\begin{soal}
+		Tentukan nilai minimum dari $a^2+b^2+c^2$ jika $a+b+c=1$ di mana $a,b,c$ bilangan real.
+	\end{soal}
+	\contohS{Untuk mendapatkan nilai minimum dari $a^2+b^2+c^2$, maka kita perlu mendapatkan
+		\[a^2 + b^2 + c^2 \ge \text{sesuatu}.\]
+        
+		Hal ini akan memberikan intuisi bagaimana menggunakan Teorema \ref{cs-e}. Kita punya 
+		\[\frac{a^2}{1} + \frac{b^2}{1} + \frac{c^2}{1} \ge \frac{(a+b+c)^2}{1+1+1}=\frac{1}{3}\]
+		yang ekuivalen dengan $\displaystyle a^2+b^2+c^2 \ge \frac{1}{3}$ yang berarti nilai minimumnya adalah ${\dfrac{1}{3}}$. Tinjau apakah ini mungkin. Kesamaan terjadi ketika 
+		\[\frac{a}{1} = \frac{b}{1} = \frac{c}{1} \Longleftrightarrow a=b=c.\]
+		
+		Karena $a+b+c=1$, maka kesamaan terjadi ketika $\displaystyle (a,b,c)= \left (\frac{1}{3},\frac{1}{3},\frac{1}{3} \right )$ dan mudah dicek bahwa hal itu memenuhi.}
+	\begin{soal}
+		Tentukan nilai maksimum dari $a+3b+5c$ di mana $a^2 + b^2 + 5c^2 =15$ dan $a,b,c$ bilangan real.
+	\end{soal}
+	\contohS{Untuk mendapatkan nilai maksimum, kita perlu mendapatkan
+		\[\text{sesuatu}\ge a+3b+5c.\]
+		
+		Kita paksa bentuk $a^2+b^2+5c^2$ untuk mendapatkan $a+3b+5c$. Perhatikan bahwa
+		\[a^2+b^2+5c^2 = \frac{a^2}{1} + \frac{9b^2}{9} + \frac{25c^2}{5} = \frac{a^2}{1} + \frac{(3b)^2}{9} + \frac{(5c)^2}{5}.\]
+		
+		Dari Teorema \ref{cs-e}, maka
+		\[15=\frac{a^2}{1} + \frac{(3b)^2}{9} + \frac{(5c)^2}{5} \ge \frac{(a+3b+5c)^2}{1+9+5} =\frac{(a+3b+5c)^2}{15}.\]
+		
+		Maka kita peroleh $15^2 \ge (a+3b+5c)^2$ yang berarti $15\ge a+3b+5c\ge -15$. Demikian nilai maksimum dari $a+3b+5c $ adalah ${15}$. Tinjau kesamaannya, terjadi ketika
+		\[\frac{a}{1} = \frac{3b}{9} = \frac{5c}{5} = k \Longleftrightarrow a=k,\quad b=3k,\quad c=k.\]
+		
+		Substitusikan, 
+		\[15=a^2+b^2+5c^2 = k^2 + 9k^2 + 5k^2 = 15k^2 \Longleftrightarrow k = \pm 1.\]
+		
+		Perhatikan bahwa $(a,b,c) = (1,3,1)$ memenuhi kesamaan (tercapainya nilai maksimum).}
+	\begin{soal}[AM $\ge$ HM]
+		Jika $a_1,a_2,a_3,\cdots,a_n$ bilangan real positf, buktikan bahwa
+		\[\frac{a_1+a_2+a_3+\cdots + a_n}{n} \ge \frac{n}{\frac{1}{a_1} + \frac{1}{a_2} + \frac{1}{a_3} +\cdots + \frac{1}{a_n}}.\]
+	\end{soal}
+	\contohS{Perhatikan bahwa
+		\[a_1+a_2+a_3+\cdots +a_n\quad \text{dan}\quad \frac{1}{a_1} + \frac{1}{a_2} + \frac{1}{a_3} +\cdots + \frac{1}{a_n}\]
+		masing-masing berupa bilangan real positif. Sehingga jika kita mengalikan silang pada bentuk pertidaksamaan pada soal tidak akan menjadi masalah karena tidak merubah tanda ketaksamaan. Perhatikan bahwa ketaksamaan itu ekuivalen dengan
+		\[\frac{1}{a_1} + \frac{1}{a_2} + \frac{1}{a_3} + \cdots + \frac{1}{a_n} \ge \frac{n^2}{a_1+a_2+a_3+\cdots + a_n}.\]
+		
+		Akan kita buktikan ketaksamaan di atas. Dari Teorema \ref{cs-e}, maka
+		\[\frac{1^2}{a_1} + \frac{1^2}{a_2} + \frac{1^2}{a_3}+\cdots + \frac{1^2}{a_n} \ge \frac{(1+1+1+\cdots+1)^2}{a_1+a_2+a_3+\cdots +a_n}.\]
+		yang ekuivalen dengan
+		\[\frac{1}{a_1} + \frac{1}{a_2} + \frac{1}{a_3} + \cdots + \frac{1}{a_n} \ge \frac{n^2}{a_1+a_2+a_3+\cdots + a_n}\]
+		yang membuktikan pertidaksamaan itu. Kesamaan terjadi jika 
+		\[\frac{1}{a_1} = \frac{1}{a_2} = \frac{1}{a_3} = \cdots = \frac{1}{a_n} =k \Longleftrightarrow a_1=a_2=a_3=\cdots = a_n.\]
+		\qed\qedhere}
+        \begin{soal}
+            Buktikan bahwa untuk setiap $a, b, c\in\mathbb{R}^+$ berlaku
+            \[\dfrac{a^3}{a^2+ab+b^2}+\dfrac{b^3}{b^2+bc+c^2}+\dfrac{c^3}{c^2+ca+a^2}\ge\dfrac{a^2+b^2+c^2}{a+b+c}.\]
+        \end{soal}
+        \contohS{Perhatikan ruas kiri ekuivalen dengan
+        \[X=\dfrac{a^4}{a^3+a^2b+ab^2}+\dfrac{b^4}{b^3+b^2c+bc^2}+\dfrac{c^4}{c^3+c^2a+ca^2}.\]
+
+        Maka dengan Teorema \ref{cs-e} bisa diperoleh,
+        \[\def\arraystretch{2}\begin{array}{rll}
+        X&\ge&\dfrac{(a^2+b^2+c^2)^2}{a^3+a^2b + ab^2 + b^3 + b^2c + bc^2 + c^3 + c^2a + ca^2}\\
+        &=&\dfrac{(a^2+b^2+c^2)^2}{(a+b+c)(a^2+b^2+c^2)}\\
+        &=&\dfrac{a^2+b^2+c^2}{a+b+c}.\end{array}\]
+        }
+	\begin{soal}[APMO 1991]
+		Jika $a_1,a_2,a_3,\cdots,a_n,b_1,b_2,b_3,\cdots,b_n$ bilangan real positif dan $a_1+a_2+a_3+\cdots + a_n= b_1+b_2+b_3+\cdots + b_n$, buktikan bahwa
+		\[\frac{a_1^2}{a_1 + b_1} + \frac{a_2^2}{a_2+b_2} + \frac{a_3^2}{a_3+b_3}+\cdots + \frac{a_n^2}{a_n+b_n} \ge \frac{a_1+a_2+a_3+\cdots+a_n}{2}.\]
+	\end{soal}
+	\contohS{Dari Teorema \ref{cs-e}, maka
+		\[\frac{a_1^2}{a_1 + b_1} + \frac{a_2^2}{a_2+b_2} + \frac{a_3^2}{a_3+b_3}+\cdots + \frac{a_n^2}{a_n+b_n} \ge \frac{(a_1+a_2+a_3+\cdots + a_n)^2}{a_1+b_1+a_2+b_2+a_3+b_3+\cdots +a_n+b_n}\]
+		yang ekuivalen dengan
+		\[\sum_{i=1}^n\frac{a_i^2}{a_i+b_i} \ge \frac{(a_1+a_2+a_3+\cdots + a_n)^2}{2(a_1+a_2+a_3+\cdots + a_n)}=\frac{a_1+a_2+a_3+\cdots + a_n}{2}\]
+		yang membuktikan soal itu. Kesamaan terjadi ketika
+		\[\frac{a_1}{a_1+b_1} = \frac{a_2}{a_2+b_2} = \frac{a_3}{a_3+b_3} =\cdots = \frac{a_n}{a_n+b_n}.\]
+		
+		Dengan sedikit trik aljabar $\displaystyle \frac{x_1}{y_1} = \frac{x_2}{y_2} = \frac{x_1+x_2}{y_1+y_2}$, sehingga
+		\[\frac{a_1}{a_1+b_1} = \frac{a_2}{a_2+b_2} = \frac{a_3}{a_3+b_3} =\cdots = \frac{a_n}{a_n+b_n}=\frac{a_1+a_2+\cdots +a_n}{a_1+b_1+a_2+b_2+\cdots + a_n+b_n} = \frac{1}{2}.\]
+		
+		Maka kita peroleh 
+		\[\frac{a_i}{a_i + b_i} = \frac{1}{2} \Longleftrightarrow 2a_i = a_i + b_i \Longleftrightarrow a_i = b_i\]
+		untuk setiap $i=1,2,3,\cdots,n$.}
+	
+
+\section{Latihan Soal}
+\begin{latihan}
+
+
+\item[1] Jika $a$ dan $b$ bilangan real sehingga $a+3b= 4$, tentukan nilai minimum dari $a^2+b^2$.
+		\petunjuk{Cauchy-Schwarz: $(a^2+b^2)(1^2+3^2)\ge(a+3b)^2$.}
+    \kunci{$\frac85$}
+    \sol{Menurut Cauchy-Schwarz, $(a^2+b^2)(1^2+3^2)\ge(a+3b)^2=16$, sehingga $a^2+b^2\ge\frac{16}{10}=\frac85$. Kesamaan terjadi saat $b=3a$, yaitu $a=\frac25$, $b=\frac65$. Jadi, nilai minimumnya $\frac85$.}
+\item[1] Tentukan nilai minimum dari $a^2 + 5b^2$ jika $a+b =6$ di mana $a$ dan $b$ bilangan real.
+		\petunjuk{Bentuk Engel: $\frac{a^2}{1}+\frac{b^2}{1/5}\ge\frac{(a+b)^2}{1+\frac15}$.}
+    \kunci{$30$}
+    \sol{Menurut bentuk Engel, $\frac{a^2}{1}+\frac{b^2}{1/5}\ge\frac{(a+b)^2}{1+\frac15}=\frac{36}{6/5}=30$. Kesamaan terjadi saat $\frac a1=\frac{b}{1/5}$, yaitu $a=5$, $b=1$. Jadi, nilai minimumnya $30$.}
+\item[1] Tentukan nilai maksimum dari $a + 2b$ jika $a^2+3b^2 =9$ di mana $a$ dan $b$ bilangan real.
+		\petunjuk{Tulis $a+2b=a\cdot1+\sqrt3\,b\cdot\frac{2}{\sqrt3}$, lalu Cauchy-Schwarz.}
+    \kunci{$\sqrt{21}$}
+    \sol{Tulis $a+2b=a\cdot1+\sqrt3\,b\cdot\frac{2}{\sqrt3}$. Menurut Cauchy-Schwarz, $(a+2b)^2\le(a^2+3b^2)\left(1+\frac43\right)=9\cdot\frac73=21$. Kesamaan terjadi saat $a=\frac{3b}{2}>0$, yaitu $b^2=\frac{12}{7}$. Jadi, nilai maksimumnya $\sqrt{21}$.}
+\item[1u] Jika $x$ bilangan real, buktikan bahwa
+		\[ \sin^4 (x) + \cos^4 (x) \ge \frac{1}{2}.\]
+		\petunjuk{Gunakan $\sin^2x+\cos^2x=1$ dan QM-AM pada $\sin^2x$ dan $\cos^2x$.}
+    \sol{Menurut QM-AM, $\sin^4x+\cos^4x\ge\frac{(\sin^2x+\cos^2x)^2}{2}=\frac12$. Kesamaan terjadi saat $\sin^2x=\cos^2x=\frac12$.}
+\item[1u] Jika $a,b,c$ bilangan real positif, buktikan bahwa
+		\[\frac{a^2+b^2}{a+b} + \frac{b^2+c^2}{b+c} + \frac{a^2+c^2}{a+c} \ge a+b+c.\]
+		\petunjuk{Gunakan $a^2+b^2\ge\frac{(a+b)^2}{2}$ pada setiap pembilang.}
+    \sol{Karena $a^2+b^2\ge\frac{(a+b)^2}{2}$, maka $\frac{a^2+b^2}{a+b}\ge\frac{a+b}{2}$. Jumlahkan ketiga bentuk serupa: ruas kiri $\ge\frac{(a+b)+(b+c)+(c+a)}{2}=a+b+c$.}
+\item[2] Tentukan nilai minimum dari $x^7+y^7+z^7$ jika $x+y+z=1$ di mana $x,y,$ dan $z$ bilangan real positif.
+		\petunjuk{Gunakan ketaksamaan rataan pangkat: $\left(\frac{x^7+y^7+z^7}{3}\right)^{1/7}\ge\frac{x+y+z}{3}$.}
+    \kunci{$\frac{1}{729}$}
+    \sol{Menurut ketaksamaan rataan pangkat, $\left(\frac{x^7+y^7+z^7}{3}\right)^{1/7}\ge\frac{x+y+z}{3}=\frac13$, sehingga $x^7+y^7+z^7\ge3\cdot\frac{1}{3^7}=\frac1{729}$. Kesamaan terjadi saat $x=y=z=\frac13$. Jadi, nilai minimumnya $\frac{1}{729}$.}
+\item[2] \textbf{(OSP 2022)} Misalkan $a, b, c$ adalah bilangan asli sehingga $a + 2b + 3c = 73$. Nilai minimum dari $a^2 + b^2 + c^2$ adalah \dots
+		\petunjuk{Cauchy-Schwarz memberi $a^2+b^2+c^2\ge\frac{73^2}{14}$, dengan kesamaan saat $a:b:c=1:2:3$.}
+\petunjuk{Cari bilangan asli di sekitar titik kesamaan yang memenuhi $a+2b+3c=73$.}
+    \kunci{$381$}
+    \sol{Menurut Cauchy-Schwarz, $(a^2+b^2+c^2)(1+4+9)\ge(a+2b+3c)^2=5329$, sehingga $a^2+b^2+c^2\ge\frac{5329}{14}>380$. Karena nilainya bulat, $a^2+b^2+c^2\ge381$. Nilai $381$ tercapai oleh $(a,b,c)=(5,10,16)$, sebab $5+20+48=73$ dan $25+100+256=381$. Jadi, nilai minimumnya $381$.}
+\item[2] Diberikan $a,b,c$ bilangan real positif dan $a+b+c=9$. Tentukan nilai maksimum dari
+		\[\sqrt{a+2b}+\sqrt{b+2c}+\sqrt{c+2a}.\]
+		\petunjuk{Cauchy-Schwarz: $\left(\sum\sqrt{a+2b}\right)^2\le3\sum(a+2b)$.}
+    \kunci{$9$}
+    \sol{Menurut Cauchy-Schwarz,
+\[\left(\sqrt{a+2b}+\sqrt{b+2c}+\sqrt{c+2a}\right)^2\le3\left[(a+2b)+(b+2c)+(c+2a)\right]=9(a+b+c)=81.\] Jadi, jumlahnya paling besar $9$, dan nilai ini tercapai saat $a=b=c=3$.}
+\item[2] \textbf{(OSK 2023)} Tentukan nilai minimum
+    \[\frac{(x+y)^2}{\sqrt{x^2-9}+\sqrt{y^2-16}}\]
+    untuk bilangan real $x>3$ dan $y>4$.
+    \petunjuk{Tulis $u=\sqrt{x^2-9}$ dan $v=\sqrt{y^2-16}$. Cauchy-Schwarz memberi $xy=\sqrt{u^2+9}\sqrt{v^2+16}\ge uv+12$. Lalu pakai AM-GM.}
+    \sol{Misalkan $u=\sqrt{x^2-9}>0$ dan $v=\sqrt{y^2-16}>0$, sehingga $x^2=u^2+9$ dan $y^2=v^2+16$. Menurut Cauchy-Schwarz,
+    \[xy=\sqrt{(u^2+3^2)(v^2+4^2)}\ge uv+12.\]
+    Jadi,
+    \[(x+y)^2=x^2+y^2+2xy\ge u^2+9+v^2+16+2uv+24=(u+v)^2+49.\]
+    Menurut AM-GM, $(u+v)^2+49\ge2\cdot7(u+v)=14(u+v)$. Jadi, $\dfrac{(x+y)^2}{u+v}\ge14$.
+
+    Kesamaan pada Cauchy-Schwarz memerlukan $\frac u3=\frac v4$, dan kesamaan pada AM-GM memerlukan $u+v=7$. Keduanya terpenuhi oleh $u=3$, $v=4$, yaitu $x=3\sqrt2$ dan $y=4\sqrt2$. Jadi, nilai minimumnya $14$.}
+    \kunci{$14$.}
+\item[2u] Bilangan real $a,b,c,d$ memenuhi $a+ 2b + 3c + 4d = 10$. Buktikan bahwa
+		\[a^2 + b^2 + c^2 + d^2 \ge \frac{10}{3},\]
+		dan jika $a,b,c,d$ positif, buktikan pula bahwa
+		\[\frac{1}{a} + \frac{2}{b} + \frac{3}{c} + \frac{4}{d} \ge 10.\]
+		\petunjuk{Cauchy-Schwarz: $(a^2+b^2+c^2+d^2)(1+4+9+16)\ge(a+2b+3c+4d)^2$.}
+\petunjuk{Untuk bagian kedua (dengan $a,b,c,d>0$), tulis $\frac2b=\frac{2^2}{2b}$ dan seterusnya, lalu gunakan bentuk Engel.}
+    \sol{Menurut Cauchy-Schwarz, $(a^2+b^2+c^2+d^2)(1+4+9+16)\ge(a+2b+3c+4d)^2=100$, sehingga $a^2+b^2+c^2+d^2\ge\frac{100}{30}=\frac{10}{3}$. Untuk bagian kedua (dengan $a,b,c,d$ positif), menurut bentuk Engel,
+\[\frac{1}{a}+\frac{2^2}{2b}+\frac{3^2}{3c}+\frac{4^2}{4d}\ge\frac{(1+2+3+4)^2}{a+2b+3c+4d}=\frac{100}{10}=10.\]
+Kesamaan pada ketaksamaan pertama terjadi jika dan hanya jika $a:b:c:d=1:2:3:4$, yaitu $(a,b,c,d)=\bigl(\frac13,\frac23,1,\frac43\bigr)$. Kesamaan pada ketaksamaan kedua terjadi jika dan hanya jika $\frac1a=\frac2{2b}=\frac3{3c}=\frac4{4d}$, yaitu $a=b=c=d=1$.
+
+Perhatikan bahwa syarat positif memang diperlukan untuk bagian kedua: untuk $(a,b,c,d)=(-1,1,1,2)$ berlaku $a+2b+3c+4d=10$, tetapi $\frac1a+\frac2b+\frac3c+\frac4d=-1+2+3+2=6<10$.}
+\item[2u] \emph{QM-AM.} Jika $a_1,a_2,a_3,\cdots, a_n$ bilangan real positif, buktikan bahwa
+		\[\sqrt{\frac{a_1^2+a_2^2+a_3^2+\cdots + a_n^2}{n}} \ge \frac{a_1+a_2+a_3+\cdots + a_n}{n}.\]
+		\petunjuk{Cauchy-Schwarz dengan barisan $(a_1,\dots,a_n)$ dan $(1,\dots,1)$.}
+    \sol{Menurut Cauchy-Schwarz, $(a_1^2+\cdots+a_n^2)(1^2+\cdots+1^2)\ge(a_1+\cdots+a_n)^2$. Bagi dengan $n^2$ lalu tarik akar kuadrat: $\sqrt{\frac{a_1^2+\cdots+a_n^2}{n}}\ge\frac{a_1+\cdots+a_n}{n}$. Kesamaan terjadi saat semua $a_i$ sama.}
+\item[2u] Jika $x,y,z$ bilangan real positif, buktikan bahwa
+		\[\frac{2}{x+y}+\frac{2}{y+z}+\frac{2}{z+x}\ge \frac{9}{x+y+z}.\]
+		\petunjuk{Tulis $\frac{2}{x+y}=\frac{2^2}{2(x+y)}$ lalu gunakan bentuk Engel.}
+    \sol{Menurut bentuk Engel, $\frac{2^2}{2(x+y)}+\frac{2^2}{2(y+z)}+\frac{2^2}{2(z+x)}\ge\frac{(2+2+2)^2}{4(x+y+z)}=\frac{9}{x+y+z}$. Kesamaan terjadi saat $x=y=z$.}
+\item[2u] \emph{Ketaksamaan Nesbitt.} 
+		Jika $a,b,$ dan $c$ bilangan real positif, buktikan bahwa
+		\[\frac{a}{b+c} + \frac{b}{c+a} + \frac{c}{a+b}\ge \frac{3}{2}.\]
+		\petunjuk{Tulis $\frac{a}{b+c}=\frac{a^2}{a(b+c)}$ lalu gunakan bentuk Engel.}
+\petunjuk{Pada akhirnya cukup dibuktikan $(a+b+c)^2\ge3(ab+bc+ca)$.}
+    \sol{Menurut bentuk Engel, $\sum\frac{a^2}{a(b+c)}\ge\frac{(a+b+c)^2}{2(ab+bc+ca)}$. Karena $(a+b+c)^2\ge3(ab+bc+ca)$ (setara dengan $\frac12\sum(a-b)^2\ge0$), ruas kanan paling sedikit $\frac32$. Kesamaan terjadi saat $a=b=c$.}
+\item[2u] Misalkan $P_1, P_2, P_3, \ldots, P_n$ permutasi dari $2, 4, 6, \cdots, 2n$ dan $Q_1, Q_2, Q_3, \ldots, Q_n$ permutasi dari $1, 3, 5, \ldots, 2n-1$ untuk setiap bilangan asli $n$. Buktikan bahwa
+		\[\frac{P_1^2}{P_1+Q_1} +\frac{P_2^2}{P_2+Q_2} + \frac{P_3^2}{P_3+Q_3} + \cdots + \frac{P_n^2}{P_n+Q_n} \ge \frac{n(n+1)^2}{2n+1}.\]
+		\petunjuk{Bentuk Engel: $\sum\frac{P_i^2}{P_i+Q_i}\ge\frac{(\sum P_i)^2}{\sum P_i+\sum Q_i}$. Kedua jumlah tidak bergantung pada urutan permutasi.}
+    \sol{Menurut bentuk Engel, $\sum\frac{P_i^2}{P_i+Q_i}\ge\frac{(\sum P_i)^2}{\sum P_i+\sum Q_i}$. Jumlah tidak bergantung pada urutan: $\sum P_i=2+4+\cdots+2n=n(n+1)$ dan $\sum Q_i=1+3+\cdots+(2n-1)=n^2$. Maka ruas kiri $\ge\frac{n^2(n+1)^2}{n(n+1)+n^2}=\frac{n(n+1)^2}{2n+1}$.}
+\item[2u] 
+		Jika $a,b,c$ bilangan real positif, buktikan bahwa
+		\[\frac{a^2}{b^2} + \frac{b^2}{c^2} + \frac{c^2}{a^2} \ge \frac{b}{a} + \frac{c}{b} + \frac{a}{c}.\]
+		\petunjuk{Misalkan $x=\frac ab$, $y=\frac bc$, $z=\frac ca$, sehingga $xyz=1$.}
+\petunjuk{Ruas kanan sama dengan $\frac1x+\frac1y+\frac1z=xy+yz+zx$.}
+    \sol{Misalkan $x=\frac ab$, $y=\frac bc$, $z=\frac ca$, sehingga $xyz=1$. Ruas kanan sama dengan $\frac1x+\frac1y+\frac1z=\frac{yz+zx+xy}{xyz}=xy+yz+zx$. Ketaksamaan menjadi $x^2+y^2+z^2\ge xy+yz+zx$, yang benar karena selisihnya $\frac12\sum(x-y)^2\ge0$.}
+\item[2u] Jika $w,x,y,z$ bilangan real positif, buktikan bahwa
+		\[\frac{w^8}{x^8} + \frac{x^8}{y^8} + \frac{y^8}{z^8} + \frac{z^8}{w^8} \ge \frac{w}{x} + \frac{x}{y} + \frac{y}{z} + \frac{z}{w}.\]
+		\petunjuk{Misalkan $p=\frac wx$, $q=\frac xy$, $r=\frac yz$, $s=\frac zw$ sehingga $pqrs=1$.}
+\petunjuk{Gunakan $\sum p^8\ge\frac{(\sum p)^8}{4^7}$ dan $\sum p\ge4$.}
+    \sol{Misalkan $p=\frac wx$, $q=\frac xy$, $r=\frac yz$, $s=\frac zw$, sehingga $pqrs=1$, dan misalkan $m=\frac{p+q+r+s}{4}$. Menurut AM-GM, $m\ge\sqrt[4]{pqrs}=1$. Menurut ketaksamaan rataan pangkat, $\frac{p^8+q^8+r^8+s^8}{4}\ge m^8\ge m$ (karena $m\ge1$). Jadi, $p^8+q^8+r^8+s^8\ge4m=p+q+r+s$.}
+\item[2u] Jika $a,b,c$ bilangan real positif, buktikan bahwa
+		\[\frac{1}{\left (\frac{b}{a} \right )^2 + \frac{2c}{a}} + \frac{1}{\left (\frac{c}{b} \right )^2 + \frac{2a}{b}} + \frac{1}{\left (\frac{a}{c} \right )^2 + \frac{2b}{c}}\ge 1.\]
+		\petunjuk{Sederhanakan dahulu: $\frac{1}{(b/a)^2+2c/a}=\frac{a^2}{b^2+2ca}$.}
+\petunjuk{Bentuk Engel: jumlahnya paling kecil $\frac{(a+b+c)^2}{a^2+b^2+c^2+2(ab+bc+ca)}$.}
+    \sol{Kalikan pembilang dan penyebut dengan $a^2$: suku pertama sama dengan $\frac{a^2}{b^2+2ca}$. Menurut bentuk Engel, ruas kiri $\ge\frac{(a+b+c)^2}{(b^2+2ca)+(c^2+2ab)+(a^2+2bc)}=\frac{(a+b+c)^2}{(a+b+c)^2}=1$.}
+\item[2u] 
+		Jika $a,b,$ dan $c$ bilangan real positif dan $a+b+c=3$, buktikan bahwa
+		\[\frac{a+b}{9-c^2} +\frac{b+c}{9-a^2} + \frac{c+a}{9-b^2} \ge \frac{3}{4}.\]
+		\petunjuk{Karena $a+b=3-c$, suku pertama sama dengan $\frac{1}{3+c}$.}
+    \sol{Karena $a+b=3-c$ dan $9-c^2=(3-c)(3+c)$ dengan $0<c<3$, suku pertama sama dengan $\frac{1}{3+c}$. Maka ruas kiri $=\frac1{3+a}+\frac1{3+b}+\frac1{3+c}\ge\frac{9}{9+a+b+c}=\frac{9}{12}=\frac34$ menurut AM-HM.}
+\item[2u] \textbf{(OSN 2008)} Buktikan bahwa untuk $x$ dan $y$ bilangan real positif, berlaku
+		\[\frac{1}{\left (1+\sqrt{x} \right )^2}+\frac{1}{\left (1+\sqrt{y} \right )^2}\ge \frac{2}{x+y+2}.\]
+		\petunjuk{Buktikan dahulu $(1+\sqrt x)^2\le2(1+x)$, lalu gunakan AM-HM.}
+    \sol{Karena $(1-\sqrt x)^2\ge0$, berlaku $(1+\sqrt x)^2\le2(1+x)$, sehingga $\frac{1}{(1+\sqrt x)^2}\ge\frac{1}{2(1+x)}$. Maka ruas kiri $\ge\frac12\left(\frac1{1+x}+\frac1{1+y}\right)\ge\frac12\cdot\frac{4}{x+y+2}=\frac{2}{x+y+2}$ menurut AM-HM. Kesamaan terjadi saat $x=y=1$.}
+\item[2u] \textbf{(Romania)} Jika $a,b,x,y,z$ bilangan real positif, buktikan bahwa
+		\[\frac{x}{ay+bz} + \frac{y}{az+bx} + \frac{z}{ax+by} \ge \frac{3}{a+b} .\]
+		\petunjuk{Tulis $\frac{x}{ay+bz}=\frac{x^2}{x(ay+bz)}$ lalu gunakan bentuk Engel.}
+\petunjuk{Jumlah penyebutnya adalah $(a+b)(xy+yz+zx)$.}
+    \sol{Menurut bentuk Engel, $\sum\frac{x^2}{x(ay+bz)}\ge\frac{(x+y+z)^2}{\sum x(ay+bz)}=\frac{(x+y+z)^2}{(a+b)(xy+yz+zx)}$. Karena $(x+y+z)^2\ge3(xy+yz+zx)$, ruas kiri $\ge\frac{3}{a+b}$.}
+\item[2u] \textbf{(Romania)} 
+		Jika $x,y,z$ bilangan real positif, buktikan bahwa
+		\[\frac{x}{x+2y+3z} + \frac{y}{y+2z+3x} + \frac{z}{z+2x+3y}\ge \frac{1}{2}.\]
+		\petunjuk{Tulis suku pertama sebagai $\frac{x^2}{x^2+2xy+3xz}$, lalu bentuk Engel.}
+\petunjuk{Jumlah penyebutnya adalah $x^2+y^2+z^2+5(xy+yz+zx)$.}
+    \sol{Menurut bentuk Engel, $\sum\frac{x^2}{x^2+2xy+3xz}\ge\frac{(x+y+z)^2}{x^2+y^2+z^2+5(xy+yz+zx)}$. Cukup dibuktikan $2(x+y+z)^2\ge x^2+y^2+z^2+5(xy+yz+zx)$, yaitu $x^2+y^2+z^2\ge xy+yz+zx$, yang benar.}
+\item[2u] Jika $x,y,z$ bilangan real positif, buktikan bahwa
+		\[\frac{x^2}{(x+y)(y+z)} + \frac{y^2}{(y+z)(z+x)} + \frac{z^2}{(z+x)(x+y)} \ge \frac{3}{4}.\]
+		\petunjuk{Bentuk Engel memberi batas bawah $\frac{(x+y+z)^2}{\sum(x+y)(y+z)}$.}
+\petunjuk{Hitung $\sum(x+y)(y+z)=(x+y+z)^2+(xy+yz+zx)$.}
+    \sol{Menurut bentuk Engel, ruas kiri $\ge\frac{(x+y+z)^2}{\sum(x+y)(y+z)}$. Karena $(x+y)(y+z)=y^2+(xy+yz+zx)$, penyebutnya $=(x^2+y^2+z^2)+3(xy+yz+zx)=(x+y+z)^2+(xy+yz+zx)$. Dengan $S=x+y+z$ dan $Q=xy+yz+zx\le\frac{S^2}{3}$, batas bawahnya $\frac{S^2}{S^2+Q}\ge\frac{S^2}{S^2+S^2/3}=\frac34$.}
+\item[2u] \textbf{(USAMO)} Diberikan $a,b,c,d,e$ bilangan real positif. Buktikan bahwa
+		\[\frac{a}{b+c} + \frac{b}{c+d} + \frac{c}{d+e} + \frac{d}{e+a} + \frac{e}{a+b} \ge \frac{5}{2}.\]
+		\petunjuk{Tulis $\frac{a}{b+c}=\frac{a^2}{ab+ac}$ lalu gunakan bentuk Engel.}
+\petunjuk{Jumlah semua penyebut sama dengan jumlah kesepuluh hasil kali dua-dua dari $a,b,c,d,e$.}
+    \sol{Menurut bentuk Engel, ruas kiri $\ge\frac{(a+b+c+d+e)^2}{(ab+ac)+(bc+bd)+(cd+ce)+(de+da)+(ea+eb)}=\frac{S^2}{P}$, dengan $S=a+\cdots+e$ dan $P$ jumlah kesepuluh hasil kali dua-dua. Karena $S^2=\sum a^2+2P$, cukup dibuktikan $2\sum a^2\ge P$. Ini benar karena jumlah $(x-y)^2$ atas kesepuluh pasangan adalah $4\sum a^2-2P\ge0$.}
+\item[2u] \textbf{(Olimpiade.org)} Buktikan bahwa untuk setiap bilangan real positif $a,b,c$,
+    \[\frac a{10b+11c}+\frac b{10c+11a}+\frac c{10a+11b}\ge\frac17.\]
+    \petunjuk{Tulis $\frac a{10b+11c}=\frac{a^2}{10ab+11ac}$ dan gunakan Cauchy-Schwarz bentuk Engel (Titu's Lemma).}
+    \sol{Dengan Titu's Lemma,
+    \[\sum\frac a{10b+11c}=\sum\frac{a^2}{10ab+11ac}\ge\frac{(a+b+c)^2}{21(ab+bc+ca)},\]
+    karena jumlah penyebutnya $10(ab+bc+ca)+11(ac+ba+cb)=21(ab+bc+ca)$. Terakhir, $(a+b+c)^2\ge3(ab+bc+ca)$, jadi ruas kanan paling kecil $\frac3{21}=\frac17$. Kesamaan terjadi untuk $a=b=c$. \qed}
+\item[2u] \textbf{(Olimpiade.org)} Bilangan positif $a,b,c,A,B,C$ memenuhi $a+A=b+B=c+C=k$. Buktikan bahwa
+    \[aB+bC+cA<k^2.\]
+    \petunjuk{Jabarkan $k^3=(a+A)(b+B)(c+C)$.}
+    \sol{Jabarkan $k^3=(a+A)(b+B)(c+C)$ menjadi delapan suku. Di sisi lain,
+    \[k(aB+bC+cA)=aB(c+C)+bC(a+A)+cA(b+B),\]
+    yang memuat tepat enam dari delapan suku itu, semuanya kecuali $abc$ dan $ABC$. Jadi
+    \[k(aB+bC+cA)=k^3-abc-ABC<k^3,\]
+    dan pembagian dengan $k>0$ memberi $aB+bC+cA<k^2$. \qed}
+\item[2u] \textbf{(Olimpiade.org)} Bilangan real positif $a,b,c$ memenuhi $abc=1$. Buktikan bahwa
+    \[\frac a{(b+1)(c+1)}+\frac b{(c+1)(a+1)}+\frac c{(a+1)(b+1)}\ge\frac34.\]
+    \petunjuk{Samakan penyebut: kalikan kedua ruas dengan $(a+1)(b+1)(c+1)$.}
+    \petunjuk{Dengan $abc=1$, berlaku $a^2+b^2+c^2\ge3$ dan $a+b+c\ge3$ (AM-GM).}
+    \sol{Kalikan kedua ruas dengan $4(a+1)(b+1)(c+1)$. Ruas kiri menjadi $4\bigl(a(a+1)+b(b+1)+c(c+1)\bigr)$, dan karena $abc=1$,
+    \[(a+1)(b+1)(c+1)=abc+(ab+bc+ca)+(a+b+c)+1=(ab+bc+ca)+(a+b+c)+2.\]
+    Jadi, ketaksamaannya setara dengan
+    \[4(a^2+b^2+c^2)+(a+b+c)\ge3(ab+bc+ca)+6.\]
+    Ini benar karena tiga fakta: $a^2+b^2+c^2\ge ab+bc+ca$, lalu $a^2+b^2+c^2\ge3\sqrt[3]{a^2b^2c^2}=3$, dan $a+b+c\ge3\sqrt[3]{abc}=3$. Tulis ruas kiri sebagai $3(a^2+b^2+c^2)+(a^2+b^2+c^2)+(a+b+c)$, maka ruas kiri paling kecil $3(ab+bc+ca)+3+3$. Kesamaan terjadi untuk $a=b=c=1$. \qed}
+\item[2u] \textbf{(Olimpiade.org)} Bilangan real positif $a,b,c$ memenuhi $abc\le1$. Buktikan bahwa
+    \[\frac ab+\frac bc+\frac ca\ge a+b+c.\]
+    \petunjuk{Terapkan AM-GM pada $\frac ab+\frac ab+\frac bc$.}
+    \sol{Menurut AM-GM,
+    \[\frac ab+\frac ab+\frac bc\ge3\sqrt[3]{\frac{a^2}{bc}}=3\sqrt[3]{\frac{a^3}{abc}}=\frac{3a}{\sqrt[3]{abc}}\ge3a,\]
+    karena $abc\le1$. Dengan cara yang sama $\frac bc+\frac bc+\frac ca\ge3b$ dan $\frac ca+\frac ca+\frac ab\ge3c$. Jumlah ketiga ruas kiri adalah $3\bigl(\frac ab+\frac bc+\frac ca\bigr)$, jadi ketaksamaannya terbukti. \qed}
+\item[2u] \textbf{(Olimpiade.org)} Bilangan real positif $a,b,c,d$ memenuhi $a+b+c+d=1$. Buktikan bahwa
+    \[6(a^3+b^3+c^3+d^3)\ge a^2+b^2+c^2+d^2+\frac18.\]
+    \petunjuk{Cari garis singgung: tentukan $m,n$ sehingga $6x^3-x^2\ge mx+n$ untuk $0<x<1$, dengan kesamaan di $x=\frac14$.}
+    \sol{Kesamaan terjadi saat $a=b=c=d=\frac14$, jadi kita cari batas bawah linear untuk $6x^3-x^2$ yang menyinggung di $x=\frac14$. Nilainya di sana $\frac1{32}$ dan turunannya $18x^2-2x=\frac58$. Garis singgungnya $\frac{5x-1}8$, dan memang
+    \[6x^3-x^2-\frac{5x-1}8=\Bigl(x-\frac14\Bigr)^2(6x+2)\ge0\]
+    untuk $x>0$. Jumlahkan untuk $x=a,b,c,d$:
+    \[6\sum a^3-\sum a^2\ge\frac{5(a+b+c+d)-4}8=\frac18.\ \qed\]}
+\item[3] \textbf{(IMO 1995)} 
+		Jika $a,b,c$ bilangan real positif dan $abc=1$, buktikan bahwa
+		\[\frac{1}{a^3(b+c)} + \frac{1}{b^3(c+a)} + \frac{1}{c^3(a+b)} \ge \frac{3}{2}.\]
+		\petunjuk{Substitusi $x=\frac1a$, $y=\frac1b$, $z=\frac1c$ sehingga $xyz=1$ dan suku pertama menjadi $\frac{x^2}{y+z}$.}
+\petunjuk{Gunakan bentuk Engel, lalu AM-GM: $x+y+z\ge3$.}
+    \sol{Misalkan $x=\frac1a$, $y=\frac1b$, $z=\frac1c$, sehingga $xyz=1$. Maka $\frac{1}{a^3(b+c)}=\frac{x^3}{\frac1y+\frac1z}=\frac{x^3yz}{y+z}=\frac{x^2}{y+z}$. Menurut bentuk Engel, $\sum\frac{x^2}{y+z}\ge\frac{(x+y+z)^2}{2(x+y+z)}=\frac{x+y+z}{2}\ge\frac{3\sqrt[3]{xyz}}{2}=\frac32$.}
+\item[3] Diketahui persamaan 
+		\[x^4+ax^3+2x^2+bx+1=0\]
+		memiliki akar real. Buktikan bahwa $a^2+b^2\ge 8$.
+		\petunjuk{Misalkan $t$ akar real (jelas $t\ne0$). Tulis $-(at^3+bt)=(t^2+1)^2$.}
+\petunjuk{Cauchy-Schwarz: $(at^3+bt)^2\le(a^2+b^2)(t^6+t^2)$, lalu buktikan $(t^2+1)^4\ge8t^2(t^4+1)$.}
+    \sol{Misalkan $t$ akar real; $t\ne0$ karena $0$ bukan akar. Persamaan dapat ditulis $(t^2+1)^2=-(at^3+bt)$. Menurut Cauchy-Schwarz, $(t^2+1)^4=(at^3+bt)^2\le(a^2+b^2)(t^6+t^2)$, sehingga $a^2+b^2\ge\frac{(t^2+1)^4}{t^2(t^4+1)}$. Dengan $u=t^2>0$, menurut AM-GM $(u+1)^4=\left[(u^2+1)+2u\right]^2\ge4(u^2+1)(2u)=8u(u^2+1)$. Jadi, $a^2+b^2\ge8$.}
+\item[3] Diberikan $a,b,c$ bilangan real positif yang memenuhi $ab+bc+ca=\dfrac{1}{3}$. Buktikan bahwa
+		\[\frac{a}{a^2-bc+1} + \frac{b}{b^2-ca+1} + \frac{c}{c^2-ab+1} \ge \frac{1}{a+b+c}.\]
+		\petunjuk{Tulis $\frac{a}{a^2-bc+1}=\frac{a^2}{a^3-abc+a}$, lalu gunakan bentuk Engel.}
+\petunjuk{Gunakan identitas $a^3+b^3+c^3-3abc$ dan $1=3(ab+bc+ca)$.}
+    \sol{Perhatikan bahwa $a^2-bc+1=a^2-bc+3(ab+bc+ca)>0$. Menurut bentuk Engel,
+\[\sum\frac{a^2}{a^3-abc+a}\ge\frac{(a+b+c)^2}{a^3+b^3+c^3-3abc+(a+b+c)}.\]
+Dengan $S=a+b+c$: $a^3+b^3+c^3-3abc=S\left(a^2+b^2+c^2-\tfrac13\right)$ dan $1=3(ab+bc+ca)$, sehingga penyebutnya $S\left(a^2+b^2+c^2+2(ab+bc+ca)\right)=S^3$. Maka ruas kiri $\ge\frac{S^2}{S^3}=\frac1{a+b+c}$.}
+\item[3] Diberikan bilangan real $x,y,z\geq  0 $ dengan $x+y+z=4.$ Buktikan bahwa, 
+		\[\sqrt{2x+1}+2\sqrt{3y+1}+\sqrt{4z+1}\leq  \sqrt{\dfrac{183}{2}}.\]
+		\petunjuk{Cauchy-Schwarz berbobot: $\left(\sum\alpha_i\sqrt{u_i}\right)^2\le\left(\sum\frac{\alpha_i^2}{\lambda_i}\right)\left(\sum\lambda_iu_i\right)$.}
+\petunjuk{Pilih $\lambda_i$ sehingga $\sum\lambda_iu_i$ hanya memuat $x+y+z$, yaitu $\lambda=\left(\frac k2,\frac k3,\frac k4\right)$.}
+    \sol{Menurut Cauchy-Schwarz, untuk $\lambda_i>0$ berlaku $\left(\sum\alpha_i\sqrt{u_i}\right)^2\le\left(\sum\frac{\alpha_i^2}{\lambda_i}\right)\left(\sum\lambda_iu_i\right)$. Ambil $(\alpha_i)=(1,2,1)$, $(u_i)=(2x+1,3y+1,4z+1)$, dan $(\lambda_i)=\left(\frac12,\frac13,\frac14\right)$. Maka $\sum\lambda_iu_i=(x+y+z)+\frac12+\frac13+\frac14=4+\frac{13}{12}=\frac{61}{12}$ dan $\sum\frac{\alpha_i^2}{\lambda_i}=2+12+4=18$. Jadi, kuadrat ruas kiri paling besar $18\cdot\frac{61}{12}=\frac{183}{2}$.}
+\item[3] \textbf{(ISL 2016)} Buktikan untuk setiap bilangan real $x, y, z$ berlaku
+		\[(x^2+3)(y^2+3)(z^2+3)\ge(xyz+x+y+z+4)^2.\]
+		\petunjuk{Cauchy-Schwarz: $(z^2+3)\left(A^2+\frac{B^2}{3}\right)\ge(zA+B)^2$ dengan $A=xy+1$ dan $B=x+y+4$.}
+\petunjuk{Tinggal dibuktikan $(xy+1)^2+\frac{(x+y+4)^2}{3}\le(x^2+3)(y^2+3)$; selisihnya adalah jumlah kuadrat.}
+    \sol{Misalkan $A=xy+1$ dan $B=x+y+4$, sehingga $zA+B=xyz+x+y+z+4$. Menurut Cauchy-Schwarz, $(z^2+3)\left(A^2+\frac{B^2}{3}\right)\ge(zA+B)^2$. Cukup dibuktikan $(x^2+3)(y^2+3)\ge(xy+1)^2+\frac{(x+y+4)^2}{3}$. Setelah dikalikan $3$ dan dijabarkan, selisih kedua ruas adalah
+\[8(x^2+y^2-xy-x-y+1)=4\left[(x-y)^2+(x-1)^2+(y-1)^2\right]\ge0.\]
+Kesamaan terjadi saat $x=y=z=1$.}
+\item[3] Misalkan $x, y, z$ adalah bilangan real sehingga $x+y+z=1399$. Tentukan nilai terbesar dari
+		\[\lfloor x\rfloor y + \lfloor y\rfloor z + \lfloor z\rfloor x.\]
+		\petunjuk{Selesaikan dahulu versi tanpa fungsi lantai: $xy+yz+zx\le\frac{(x+y+z)^2}{3}$.}
+\petunjuk{Tulis $x=a+\alpha$ dengan $a=\lfloor x\rfloor$ dan $0\le\alpha<1$, dan seterusnya.}
+    \kunci{$652400$}
+    \sol{Tulis $x=a+\alpha$, $y=b+\beta$, $z=c+\gamma$ dengan $a,b,c$ bulat dan $\alpha,\beta,\gamma\in[0,1)$. Karena $a+b+c$ bulat, $s=\alpha+\beta+\gamma\in\{0,1,2\}$ dan $p=a+b+c=1399-s$. Ekspresinya $E=ab+bc+ca+a\beta+b\gamma+c\alpha$.
+
+Jika $s=0$, maka $x,y,z$ bulat dan $E=xy+yz+zx=\frac{1399^2-(x^2+y^2+z^2)}{2}$, maksimum saat $x,y,z$ sedekat mungkin: $(466,466,467)$, sehingga $E=652400$.
+
+Jika $s\ge1$, misalkan $M=\max(a,b,c)\ge\frac p3>0$. Maka $a\beta+b\gamma+c\alpha\le Ms$ dan $a^2+b^2+c^2\ge M^2+\frac{(p-M)^2}{2}$, sehingga $E\le\frac{p^2-M^2-\frac12(p-M)^2}{2}+sM$. Fungsi kuadrat dalam $M$ ini paling besar $\frac{p^2+ps+s^2}{3}$, yaitu kurang dari $651935$ untuk $s=1$ dan $651470$ untuk $s=2$; keduanya kurang dari $652400$.
+
+Jadi, nilai terbesarnya $652400$, misalnya untuk $(x,y,z)=(466,466,467)$.}
+\end{latihan}

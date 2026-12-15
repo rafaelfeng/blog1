@@ -1,0 +1,602 @@
+// Converts the small LaTeX dialect used by the book (wmi-style.sty) into HTML.
+//
+// Math is rendered on the server with KaTeX (HTML output only, no MathML
+// annotation), and TikZ pictures are compiled to SVG, so the generated pages
+// never contain the original LaTeX source.
+
+// Works in Node (build) and in the browser (editor preview, where katex is a global).
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('katex'));
+  else root.OSNTex = factory(root.katex);
+})(typeof self !== 'undefined' ? self : this, function (katex) {
+'use strict';
+
+// ---------------------------------------------------------------------------
+// Small helpers
+// ---------------------------------------------------------------------------
+
+function escapeHtml(s) {
+  return s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// Remove % comments (but keep \%).
+function stripComments(src) {
+  return src
+    .split('\n')
+    .map((line) => {
+      for (let i = 0; i < line.length; i++) {
+        if (line[i] === '%' && (i === 0 || line[i - 1] !== '\\')) return line.slice(0, i);
+      }
+      return line;
+    })
+    .join('\n');
+}
+
+// Read a balanced {...} group starting at src[i] === '{'. Returns [content, endIndex].
+function readGroup(src, i, open = '{', close = '}') {
+  if (src[i] !== open) return null;
+  let depth = 0;
+  for (let j = i; j < src.length; j++) {
+    const c = src[j];
+    if (c === '\\') { j++; continue; }
+    if (c === open) depth++;
+    else if (c === close) {
+      depth--;
+      if (depth === 0) return [src.slice(i + 1, j), j + 1];
+    }
+  }
+  throw new Error(`Unbalanced ${open}${close} near: ${src.slice(i, i + 60)}`);
+}
+
+function skipSpaces(src, i) {
+  while (i < src.length && /[ \t]/.test(src[i])) i++;
+  return i;
+}
+
+// Read up to n brace arguments (and an optional [..] first) after a command.
+function readArgs(src, i, n, allowOptional = true) {
+  let opt = null;
+  let j = skipSpaces(src, i);
+  if (allowOptional && src[j] === '[') {
+    const g = readGroup(src, j, '[', ']');
+    opt = g[0];
+    j = g[1];
+  }
+  const args = [];
+  for (let k = 0; k < n; k++) {
+    j = src.slice(j).search(/\S/) + j; // skip whitespace incl. newlines
+    if (src[j] !== '{') break;
+    const g = readGroup(src, j);
+    args.push(g[0]);
+    j = g[1];
+  }
+  return { opt, args, end: j };
+}
+
+// Find the matching \end{name} for an environment that starts at bodyStart.
+function findEnvEnd(src, name, bodyStart) {
+  const re = new RegExp(`\\\\(begin|end)\\{${name.replace(/\*/g, '\\*')}\\}`, 'g');
+  re.lastIndex = bodyStart;
+  let depth = 1;
+  let m;
+  while ((m = re.exec(src))) {
+    if (m[1] === 'begin') depth++;
+    else if (--depth === 0) return { bodyEnd: m.index, end: m.index + m[0].length };
+  }
+  throw new Error(`Missing \\end{${name}}`);
+}
+
+// ---------------------------------------------------------------------------
+// Math
+// ---------------------------------------------------------------------------
+
+const KATEX_MACROS = {
+  '\\N': '\\mathbb{N}',
+  '\\Z': '\\mathbb{Z}',
+  '\\Q': '\\mathbb{Q}',
+  '\\R': '\\mathbb{R}',
+  '\\C': '\\mathbb{C}',
+  // macros from the book's gaya.tex
+  '\\FPB': '\\operatorname{FPB}',
+  '\\KPK': '\\operatorname{KPK}',
+  '\\pbox': '\\boxed{\\phantom{#1}}',
+  '\\qed': '',
+  '\\qedhere': '',
+  '\\allowbreak': '',
+  '\\nobreak': '',
+};
+
+// Clean up LaTeX that KaTeX does not understand.
+function prepareMath(tex) {
+  return tex
+    .replace(/\\arraycolsep\s*=\s*[\d.]+\s*(pt|em|ex|mm|cm)/g, '')
+    .replace(/\\(label|index)\{[^}]*\}/g, '')
+    .replace(/\\nonumber|\\notag/g, '')
+    .replace(/\\(scriptsize|footnotesize|small|normalsize|tiny)\b/g, '');
+}
+
+function renderMath(tex, display, ctx) {
+  try {
+    return katex.renderToString(prepareMath(tex), {
+      displayMode: display,
+      output: 'html', // no MathML <annotation> => the TeX source is not shipped
+      throwOnError: true,
+      strict: 'ignore',
+      trust: false,
+      macros: { ...KATEX_MACROS },
+    });
+  } catch (e) {
+    ctx.warn(`KaTeX: ${e.message}`);
+    return `<span class="tex-error">[math error]</span>`;
+  }
+}
+
+const DISPLAY_ENVS = {
+  'align*': 'aligned',
+  align: 'aligned',
+  'equation*': null,
+  equation: null,
+  'gather*': 'gathered',
+  gather: 'gathered',
+  'multline*': null,
+  'eqnarray*': 'aligned',
+};
+
+// ---------------------------------------------------------------------------
+// Text-level rendering
+// ---------------------------------------------------------------------------
+
+const SIMPLE_SYMBOLS = {
+  '\\ldots': '…',
+  '\\dots': '…',
+  '\\textbullet': '•',
+  '\\quad': ' ',
+  '\\qquad': '  ',
+  '\\,': ' ',
+  '\\;': ' ',
+  '\\ ': ' ',
+  '\\%': '%',
+  '\\&': '&amp;',
+  '\\$': '$',
+  '\\#': '#',
+  '\\_': '_',
+  '\\{': '{',
+  '\\}': '}',
+  '\\LaTeX': 'LaTeX',
+  '\\TeX': 'TeX',
+  '\\bigstar': '★',
+};
+
+// Commands whose arguments we drop completely (layout-only in the PDF book).
+const DROP_WITH_ARGS = {
+  vspace: 1, 'vspace*': 1, hspace: 1, 'hspace*': 1, setlength: 2, label: 1,
+  pagetop: 3, color: 1, usetikzlibrary: 1, usepackage: 1, documentclass: 1,
+  index: 1, labelsoal: 1, koment: 1, perludicek: 1, pageref: 1, 'pageref*': 1,
+  rule: 2, cline: 1, captionsetup: 1, pgfplotsset: 1, arraycolsep: 0,
+};
+const DROP_NO_ARGS = new Set([
+  'gap', 'noindent', 'centering', 'medskip', 'smallskip', 'bigskip', 'newpage',
+  'clearpage', 'solvebanner', 'solutiontag', 'par', 'hfill', 'small', 'large',
+  'Large', 'normalsize', 'footnotesize', 'bfseries', 'itshape', 'relax',
+  'maketitle', 'item', 'scriptsize', 'tiny', 'it', 'bf', 'rm', 'sf', 'allowbreak',
+  'nobreak', 'raggedright', 'raggedleft', 'linebreak', 'pagebreak', 'protect', 'qed',
+  'qedhere', 'isibab', 'susah', 'mdseries', 'upshape', 'em', 'hline', 'toprule',
+  'midrule', 'bottomrule', 'phantomsection', 'smallbreak', 'medbreak', 'bigbreak',
+]);
+
+const STEP_ENVS = { stepone: 1, steptwo: 2, stepthree: 3, stepfour: 4, stepfive: 5 };
+
+const BOX_ENVS = {
+  hintbox: ['hint', 'Hint'],
+  coachbox: ['coach', 'Tips from Coach'],
+  keypointbox: ['keypoint', 'Key Point'],
+};
+
+function renderInline(src, ctx) {
+  let out = '';
+  let i = 0;
+  while (i < src.length) {
+    const c = src[i];
+
+    // Display math \[ ... \] and $$ ... $$
+    if (src.startsWith('\\[', i)) {
+      const end = src.indexOf('\\]', i + 2);
+      if (end < 0) throw new Error('Unclosed \\[');
+      out += `<div class="math-display">${renderMath(src.slice(i + 2, end), true, ctx)}</div>`;
+      i = end + 2;
+      continue;
+    }
+    if (src.startsWith('$$', i)) {
+      const end = src.indexOf('$$', i + 2);
+      if (end < 0) throw new Error('Unclosed $$');
+      out += `<div class="math-display">${renderMath(src.slice(i + 2, end), true, ctx)}</div>`;
+      i = end + 2;
+      continue;
+    }
+    // Inline math $...$ and \( ... \)
+    if (c === '$') {
+      let j = i + 1;
+      while (j < src.length && !(src[j] === '$' && src[j - 1] !== '\\')) j++;
+      if (j >= src.length) throw new Error('Unclosed $');
+      out += renderMath(src.slice(i + 1, j), false, ctx);
+      i = j + 1;
+      continue;
+    }
+    if (src.startsWith('\\(', i)) {
+      const end = src.indexOf('\\)', i + 2);
+      out += renderMath(src.slice(i + 2, end), false, ctx);
+      i = end + 2;
+      continue;
+    }
+
+    if (c === '\\') {
+      // \\ line break (optionally \\[4pt])
+      if (src[i + 1] === '\\') {
+        i += 2;
+        if (src[i] === '[') i = readGroup(src, i, '[', ']')[1];
+        out += '<br>';
+        continue;
+      }
+      // Two-char symbols such as \, \% \&
+      const two = src.slice(i, i + 2);
+      if (SIMPLE_SYMBOLS[two] !== undefined && !/[a-zA-Z]/.test(src[i + 1])) {
+        out += SIMPLE_SYMBOLS[two];
+        i += 2;
+        continue;
+      }
+      const m = /^\\([a-zA-Z]+\*?)/.exec(src.slice(i));
+      if (!m) { out += escapeHtml(src[i + 1] || ''); i += 2; continue; }
+      const name = m[1];
+      let j = i + m[0].length;
+
+      if (name === 'begin') {
+        const g = readGroup(src, j);
+        const env = g[0];
+        const { bodyEnd, end } = findEnvEnd(src, env, g[1]);
+        out += renderEnv(env, src.slice(g[1], bodyEnd), ctx);
+        i = end;
+        continue;
+      }
+      if (SIMPLE_SYMBOLS['\\' + name] !== undefined) {
+        out += SIMPLE_SYMBOLS['\\' + name];
+        i = j;
+        if (src[i] === '{' && src[i + 1] === '}') i += 2; // \ldots{}
+        else if (/[a-zA-Z]/.test(name) && src[i] === ' ') i++;
+        continue;
+      }
+      if (DROP_NO_ARGS.has(name)) { i = j; continue; }
+      if (/^fa[A-Z]/.test(name)) { i = readArgs(src, j, 0).end; continue; }
+      if (DROP_WITH_ARGS[name] !== undefined) {
+        i = readArgs(src, j, DROP_WITH_ARGS[name]).end;
+        continue;
+      }
+
+      switch (name) {
+        case 'textbf': case 'emph': case 'textit': case 'underline': case 'texttt':
+        case 'textsc': case 'textsf': case 'textrm': case 'mbox': case 'text': {
+          const a = readArgs(src, j, 1, false);
+          const tag = { textbf: 'strong', emph: 'em', textit: 'em', underline: 'u', texttt: 'code' }[name] || 'span';
+          out += `<${tag}>${renderInline(a.args[0], ctx)}</${tag}>`;
+          i = a.end;
+          continue;
+        }
+        case 'textcolor': {
+          const a = readArgs(src, j, 2, false);
+          out += `<span style="color:${cssColor(a.args[0])}">${renderInline(a.args[1], ctx)}</span>`;
+          i = a.end;
+          continue;
+        }
+        case 'url': case 'href': {
+          const a = readArgs(src, j, name === 'href' ? 2 : 1, false);
+          const url = a.args[0];
+          const label = name === 'href' ? renderInline(a.args[1], ctx) : escapeHtml(url);
+          if (/^https?:\/\//.test(url)) out += `<a href="${escapeHtml(url)}" rel="noopener">${label}</a>`;
+          else out += label;
+          i = a.end;
+          continue;
+        }
+        case 'multicolumn': {
+          const a = readArgs(src, j, 3, false);
+          out += renderInline(a.args[2] || '', ctx);
+          i = a.end;
+          continue;
+        }
+        case 'H': case 'v': case 'u': case 'c': case 'r': {
+          // accents such as Erd\H{o}s
+          const a = readArgs(src, j, 1, false);
+          const mark = { H: '\u030B', v: '\u030C', u: '\u0306', c: '\u0327', r: '\u030A' }[name];
+          out += escapeHtml(((a.args[0] || '') + mark).normalize('NFC'));
+          i = a.end;
+          continue;
+        }
+        case 'q': {
+          const a = readArgs(src, j, 1, false);
+          out += `“${renderInline(a.args[0], ctx)}”`;
+          i = a.end;
+          continue;
+        }
+        case 'sumber': {
+          const a = readArgs(src, j, 1, false);
+          out += ` <span class="sumber">(Sumber: ${renderInline(a.args[0], ctx)})</span>`;
+          i = a.end;
+          continue;
+        }
+        case 'ref': case 'eqref': {
+          const a = readArgs(src, j, 1, false);
+          const r = ctx.ref ? ctx.ref(a.args[0].trim()) : null;
+          out += r || '??';
+          if (!r) ctx.warn(`\\ref{${a.args[0]}}: label not found`);
+          i = a.end;
+          continue;
+        }
+        case 'label': {
+          i = readArgs(src, j, 1, false).end;
+          continue;
+        }
+        case 'caption': case 'subcaption': {
+          const a = readArgs(src, j, 1);
+          out += `<figcaption>${renderInline(a.args[0], ctx)}</figcaption>`;
+          i = a.end;
+          continue;
+        }
+        case 'def': case 'gdef': case 'xdef': case 'edef': {
+          // \def\name#1{...}: keep it for TikZ pictures that come later, show nothing
+          const mm = /^\\[a-zA-Z]+(#\d)*/.exec(src.slice(j).trimStart());
+          let k = j + (src.slice(j).length - src.slice(j).trimStart().length) + (mm ? mm[0].length : 0);
+          k = skipSpaces(src, k);
+          if (src[k] === '{') {
+            const g = readGroup(src, k);
+            if (ctx.addTikzPrefix) ctx.addTikzPrefix(src.slice(i, g[1]));
+            k = g[1];
+          }
+          i = k;
+          continue;
+        }
+        case 'colorlet': case 'definecolor': case 'tikzset': case 'pgfmathsetmacro': {
+          const n = { colorlet: 2, definecolor: 3, tikzset: 1, pgfmathsetmacro: 2 }[name];
+          const a = readArgs(src, j, n, false);
+          if (ctx.addTikzPrefix) ctx.addTikzPrefix(src.slice(i, a.end));
+          i = a.end;
+          continue;
+        }
+        case 'renewcommand': case 'newcommand': {
+          // e.g. \renewcommand{\arraystretch}{1.4}: layout only
+          const a = readArgs(src, j, 2);
+          i = a.end;
+          continue;
+        }
+        case 'hint': case 'coach': case 'keypoint': {
+          const a = readArgs(src, j, 1, false);
+          out += guidanceBox(name, renderBlocks(a.args[0], ctx));
+          i = a.end;
+          continue;
+        }
+        case 'answer': {
+          const a = readArgs(src, j, 2, false);
+          const choice = a.args[0].trim();
+          const value = a.args[1].trim();
+          out += `<div class="answer-box"><span class="star">★</span> Jadi, jawabannya …
+            <span class="answer-value">${choice ? `(${escapeHtml(choice)}) ` : ''}${value ? renderMath(value, false, ctx) : ''}</span>
+            <span class="star">★</span></div>`;
+          i = a.end;
+          continue;
+        }
+        case 'steptitle': {
+          const a = readArgs(src, j, 2, false);
+          out += stepTitle(a.args[0], renderInline(a.args[1], ctx));
+          i = a.end;
+          continue;
+        }
+        case 'qnum': {
+          i = readArgs(src, j, 1, false).end; // number is shown by the page itself
+          continue;
+        }
+        case 'choices': {
+          // \choices{A}{B}{C}{D}{E}  (any number of arguments)
+          const items = [];
+          let k = j;
+          for (;;) {
+            const t = src.slice(k).search(/\S/);
+            if (t < 0 || src[k + t] !== '{') break;
+            const g = readGroup(src, k + t);
+            items.push(g[0]);
+            k = g[1];
+          }
+          out += renderChoices(items, ctx);
+          i = k;
+          continue;
+        }
+        case 'includegraphics': {
+          const a = readArgs(src, j, 1);
+          out += ctx.image(a.args[0].trim(), a.opt);
+          i = a.end;
+          continue;
+        }
+        case 'tikz': {
+          // inline \tikz ... ; is not supported: ask authors to use the environment
+          ctx.warn('\\tikz shorthand is not supported, use \\begin{tikzpicture}');
+          i = j;
+          continue;
+        }
+        default: {
+          ctx.warn(`Unknown command \\${name} (rendered as its argument text)`);
+          const a = readArgs(src, j, 1, false);
+          if (a.args.length) out += renderInline(a.args[0], ctx);
+          i = a.end;
+          continue;
+        }
+      }
+    }
+
+    // Typographic niceties
+    if (src.startsWith('---', i)) { out += '—'; i += 3; continue; }
+    if (src.startsWith('--', i)) { out += '–'; i += 2; continue; }
+    if (src.startsWith('``', i)) { out += '“'; i += 2; continue; }
+    if (src.startsWith("''", i)) { out += '”'; i += 2; continue; }
+    if (c === '`') { out += '‘'; i++; continue; }
+    if (c === '~') { out += '&nbsp;'; i++; continue; }
+    if (c === '{' || c === '}') { i++; continue; }
+
+    out += escapeHtml(c);
+    i++;
+  }
+  return out;
+}
+
+function cssColor(name) {
+  const n = name.trim().replace(/!.*/, '');
+  if (/^(wmi[a-z]+|navy|slate|manila|oxblood|zaitun|oker|grafit|gbA|gbB|gbSorot|gbAksen|gbIsi|aksen|tinta|cor1|cor2|peringatan)$/.test(n)) return `var(--c-${n})`;
+  if (/^[a-zA-Z]+$/.test(n)) return n;
+  return 'inherit';
+}
+
+function stepTitle(n, titleHtml) {
+  return `<span class="step-num">${escapeHtml(String(n).trim())}</span><span class="step-title-text">${titleHtml}</span>`;
+}
+
+function guidanceBox(kind, innerHtml) {
+  const label = { hint: 'Petunjuk', coach: 'Tips dari Pelatih', keypoint: 'Poin Penting' }[kind];
+  return `<div class="gbox gbox-${kind}"><span class="gbox-label">${label}:</span> ${innerHtml}</div>`;
+}
+
+function renderChoices(items, ctx) {
+  const letters = 'ABCDEFGH';
+  const lis = items
+    .map((it, k) => `<li><button type="button" class="choice" data-choice="${letters[k]}"><span class="choice-letter">(${letters[k]})</span> <span class="choice-text">${renderInline(it.trim(), ctx)}</span></button></li>`)
+    .join('');
+  return `<ol class="choices">${lis}</ol>`;
+}
+
+// ---------------------------------------------------------------------------
+// Environments
+// ---------------------------------------------------------------------------
+
+function renderEnv(env, body, ctx) {
+  if (env in DISPLAY_ENVS) {
+    const wrap = DISPLAY_ENVS[env];
+    const tex = wrap ? `\\begin{${wrap}}${body}\\end{${wrap}}` : body;
+    return `<div class="math-display">${renderMath(tex, true, ctx)}</div>`;
+  }
+  if (env === 'tikzpicture' || env === 'tikzcd') {
+    return ctx.tikz(`${ctx.tikzPrefix ? ctx.tikzPrefix() : ''}\\begin{${env}}${body}\\end{${env}}`);
+  }
+  if (env === 'itemize' || env === 'enumerate') {
+    const tag = env === 'itemize' ? 'ul' : 'ol';
+    // optional [label=(\alph*)] right after \begin{enumerate}
+    let b = body;
+    let cls = '';
+    if (/^\s*\[/.test(b)) {
+      const g = readGroup(b, b.indexOf('['), '[', ']');
+      const opt = g[0];
+      if (/\\alph/.test(opt)) cls = 'list-alpha';
+      else if (/\\Alph/.test(opt)) cls = 'list-Alpha';
+      else if (/\\roman/.test(opt)) cls = 'list-roman';
+      if (cls && /\(\\/.test(opt)) cls += ' list-paren';
+      b = b.slice(g[1]);
+    }
+    const items = splitItems(b);
+    return `<${tag}${cls ? ` class="${cls}"` : ''}>${items.map((it) => (it.label !== null ? `<li class="has-label"><span class="li-label">${renderInline(it.label, ctx)}</span> ${renderBlocks(it.text, ctx)}</li>` : `<li>${renderBlocks(it.text, ctx)}</li>`)).join('')}</${tag}>`;
+  }
+  if (env === 'proof') {
+    let b = body;
+    let title = 'Bukti';
+    if (/^\s*\[/.test(b)) { const g = readGroup(b, b.indexOf('['), '[', ']'); title = renderInline(g[0], ctx); b = b.slice(g[1]); }
+    return `<div class="proof"><span class="proof-label">${title}.</span> ${renderBlocks(b, ctx)}<span class="qed">∎</span></div>`;
+  }
+  if (env === 'figure' || env === 'subfigure' || env === 'wrapfigure') {
+    let b = body;
+    if (/^\s*\[/.test(b)) b = b.slice(readGroup(b, b.indexOf('['), '[', ']')[1]);
+    if (env !== 'figure') b = b.slice(readArgs(b, 0, env === 'wrapfigure' ? 2 : 1, false).end);
+    return `<figure class="tex-figure">${renderBlocks(b, ctx)}</figure>`;
+  }
+  if (env === 'catatan' || env === 'strategi') {
+    const label = env === 'catatan' ? 'Catatan' : 'Strategi';
+    return `<div class="gbox gbox-${env}"><span class="gbox-label">${label}.</span> ${renderBlocks(body, ctx)}</div>`;
+  }
+  if (env === 'center') return `<div class="center">${renderBlocks(body, ctx)}</div>`;
+  if (env === 'minipage') {
+    // \begin{minipage}[t]{0.9\textwidth}  -> drop the width argument
+    const a = readArgs(body, 0, 1);
+    return renderBlocks(body.slice(a.end), ctx);
+  }
+  if (env === 'questionbox' || env === 'multicols' || env === 'flushleft' || env === 'quote' || env === 'flushright' || env === 'small' || env === 'varwidth') {
+    let b = body;
+    if (env === 'multicols' || env === 'varwidth') b = b.slice(readArgs(b, 0, 1).end);
+    return renderBlocks(b, ctx);
+  }
+  if (STEP_ENVS[env]) {
+    const a = readArgs(body, 0, 1, false);
+    let title = a.args[0] || '';
+    const titleHtml = /\\steptitle/.test(title)
+      ? renderInline(title, ctx)
+      : stepTitle(STEP_ENVS[env], renderInline(title, ctx));
+    return `<section class="step step-${STEP_ENVS[env]}"><h3 class="step-title">${titleHtml}</h3><div class="step-body">${renderBlocks(body.slice(a.end), ctx)}</div></section>`;
+  }
+  if (BOX_ENVS[env]) {
+    const [kind] = BOX_ENVS[env];
+    return guidanceBox(kind, renderBlocks(body, ctx));
+  }
+  if (env === 'answerbox') return `<div class="answer-box">${renderBlocks(body, ctx)}</div>`;
+  if (env === 'tabular') {
+    const a = readArgs(body, 0, 1, false);
+    const rows = body.slice(a.end).split(/\\\\/).map((r) => r.replace(/\\hline/g, '').trim()).filter(Boolean);
+    return `<table class="tex-table">${rows.map((r) => `<tr>${r.split('&').map((c) => `<td>${renderInline(c.trim(), ctx)}</td>`).join('')}</tr>`).join('')}</table>`;
+  }
+  ctx.warn(`Unknown environment ${env} (rendered as plain content)`);
+  return renderBlocks(body, ctx);
+}
+
+function splitItems(body) {
+  // split on top-level \item (not inside nested lists)
+  const items = [];
+  let depth = 0;
+  let cur = null;
+  const re = /\\begin\{(itemize|enumerate)\}|\\end\{(itemize|enumerate)\}|\\item\b(\s*\[[^\]]*\])?/g;
+  let label = null;
+  let last = 0;
+  let m;
+  while ((m = re.exec(body))) {
+    if (m[1]) depth++;
+    else if (m[2]) depth--;
+    else if (depth === 0) {
+      if (cur !== null) items.push({ text: cur + body.slice(last, m.index), label });
+      cur = '';
+      label = m[3] ? m[3].trim().slice(1, -1) : null;
+      last = m.index + m[0].length;
+    }
+  }
+  if (cur !== null) items.push({ text: cur + body.slice(last), label });
+  return items;
+}
+
+// ---------------------------------------------------------------------------
+// Blocks (paragraphs)
+// ---------------------------------------------------------------------------
+
+const BLOCK_START = /^\s*(<div|<section|<ol|<ul|<table|<figure|<h\d)/;
+
+function renderBlocks(src, ctx) {
+  const html = renderInline(src.trim(), ctx);
+  // Split into paragraphs on blank lines, but keep block elements unwrapped.
+  return html
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter((p) => p && p !== '<br>')
+    .map((p) => (BLOCK_START.test(p) && !/<\/(div|section|ol|ul|table|figure)>\s*[^<\s]/.test(p) ? p : `<p>${p}</p>`))
+    .join('\n');
+}
+
+return {
+  stripComments,
+  readGroup,
+  findEnvEnd,
+  renderBlocks,
+  renderInline,
+  renderMath,
+  escapeHtml,
+};
+});

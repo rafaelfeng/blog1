@@ -1,0 +1,281 @@
+// Book editor: core.
+//
+// The editor is a set of PANELS on top of three shared services:
+//   Store   - reads and writes files in the GitHub repository (one commit per save)
+//   Book    - the book's outline (inti.tex) and chapter files, cached
+//   Preview - renders LaTeX the same way as the website (OSNTex + KaTeX)
+//
+// Add a new tool by creating src/editor/panels/<name>.js that calls
+//   Editor.registerPanel({ id, label, scope: 'book' | 'chapter', order, render(el, ctx) })
+// and adding a <script> tag for it in index.html. Nothing else needs to change.
+(function () {
+  'use strict';
+
+  var CONFIG = null;           // from editor-config.json (written by the build from site.yml)
+  var TOKEN_KEY = 'pb.editor.token';
+  var panels = [];
+
+  // ---------------------------------------------------------------- tiny DOM helper
+  // h('button.btn', { onclick: f }, 'Simpan')
+  function h(tag, attrs) {
+    var m = /^(\w+)((?:[.#][\w-]+)*)$/.exec(tag);
+    var el = document.createElement(m[1]);
+    (m[2].match(/[.#][\w-]+/g) || []).forEach(function (t) {
+      if (t[0] === '.') el.classList.add(t.slice(1)); else el.id = t.slice(1);
+    });
+    var kids = Array.prototype.slice.call(arguments, 2);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v === undefined || v === null || v === false) return;
+      if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), v);
+      else if (k === 'value') el.value = v;
+      else if (k === 'checked') el.checked = !!v;
+      else el.setAttribute(k, v === true ? '' : v);
+    });
+    kids.flat(Infinity).forEach(function (c) {
+      if (c === null || c === undefined || c === false) return;
+      el.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c);
+    });
+    return el;
+  }
+
+  function toast(msg, kind) {
+    var t = h('div.toast' + (kind ? '.' + kind : ''), null, msg);
+    document.body.appendChild(t);
+    setTimeout(function () { t.classList.add('out'); }, kind === 'error' ? 7000 : 3500);
+    setTimeout(function () { t.remove(); }, kind === 'error' ? 7600 : 4100);
+  }
+
+  // ---------------------------------------------------------------- Store (GitHub)
+  function b64encode(str) { return btoa(unescape(encodeURIComponent(str))); }
+  function b64decode(b64) { return decodeURIComponent(escape(atob(b64.replace(/\n/g, '')))); }
+
+  var Store = {
+    token: function () { return localStorage.getItem(TOKEN_KEY) || ''; },
+    setToken: function (t) { if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); },
+    api: function (path, opts) {
+      opts = opts || {};
+      return fetch('https://api.github.com/repos/' + CONFIG.repo + path, {
+        method: opts.method || 'GET',
+        headers: {
+          Authorization: 'Bearer ' + Store.token(),
+          Accept: 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28',
+        },
+        body: opts.body ? JSON.stringify(opts.body) : undefined,
+        cache: 'no-store',
+      }).then(function (r) {
+        if (r.status === 204) return null;
+        return r.json().then(function (j) {
+          if (!r.ok) { var err = new Error(j.message || ('GitHub ' + r.status)); err.status = r.status; throw err; }
+          return j;
+        });
+      });
+    },
+    // { text, sha }
+    read: function (path) {
+      return Store.api('/contents/' + encodeURI(path) + '?ref=' + encodeURIComponent(CONFIG.branch)).then(function (j) {
+        return { text: b64decode(j.content), sha: j.sha };
+      });
+    },
+    list: function (path) {
+      return Store.api('/contents/' + encodeURI(path) + '?ref=' + encodeURIComponent(CONFIG.branch));
+    },
+    // sha = the version the edit started from (null for a new file). GitHub refuses
+    // the save if someone else changed the file meanwhile.
+    write: function (path, text, sha, message) {
+      return Store.api('/contents/' + encodeURI(path), {
+        method: 'PUT',
+        body: { message: message, content: b64encode(text), branch: CONFIG.branch, sha: sha || undefined },
+      }).then(function (j) { return { sha: j.content.sha, commit: j.commit }; });
+    },
+    whoami: function () {
+      return fetch('https://api.github.com/user', { headers: { Authorization: 'Bearer ' + Store.token() } }).then(function (r) {
+        if (!r.ok) throw new Error('Token tidak valid');
+        return r.json();
+      });
+    },
+  };
+
+  // ---------------------------------------------------------------- Book (cached files)
+  var cache = {};   // path -> { text, sha }
+  var Book = {
+    root: function () { return 'content/' + CONFIG.book + '/' + (CONFIG.source || 'buku') + '/'; },
+    path: function (rel) { return Book.root() + rel; },
+    file: function (rel, fresh) {
+      var p = Book.path(rel);
+      if (cache[p] && !fresh) return Promise.resolve(cache[p]);
+      return Store.read(p).then(function (f) { cache[p] = f; return f; });
+    },
+    // save with conflict check; returns the new { text, sha }
+    save: function (rel, text, message) {
+      var p = Book.path(rel);
+      var old = cache[p];
+      if (old && old.text === text) { toast('Tidak ada perubahan.'); return Promise.resolve(old); }
+      setBusy('Menyimpan ' + rel + '…');
+      return Store.write(p, text, old && old.sha, message).then(function (res) {
+        cache[p] = { text: text, sha: res.sha };
+        setBusy(null);
+        toast('Tersimpan. Situs dan PDF dibangun ulang otomatis dalam beberapa menit.', 'ok');
+        Editor.emit('saved', { path: rel, commit: res.commit });
+        return cache[p];
+      }, function (e) {
+        setBusy(null);
+        if (e.status === 409 || /does not match/.test(e.message)) {
+          toast('Berkas ini baru saja diubah orang lain. Muat ulang halaman, lalu ulangi perubahan Anda.', 'error');
+        } else toast('Gagal menyimpan: ' + e.message, 'error');
+        throw e;
+      });
+    },
+    outline: function (fresh) {
+      return Book.file('inti.tex', fresh).then(function (f) { return OSNParse.parseOutline(f.text); });
+    },
+    chapter: function (slug, fresh) { return Book.file('bab/' + slug + '.tex', fresh); },
+    forget: function (rel) { delete cache[Book.path(rel)]; },
+  };
+
+  // ---------------------------------------------------------------- Preview
+  var Preview = {
+    // render a LaTeX fragment to HTML like the site does (TikZ shows a placeholder)
+    html: function (src) {
+      var ctx = {
+        warn: function () {},
+        tikz: function () { return '<div class="tikz-ph">Gambar TikZ: tampil di situs setelah dibangun ulang</div>'; },
+        image: function (f) { return '<div class="tikz-ph">Gambar: ' + OSNTex.escapeHtml(f) + '</div>'; },
+        ref: function (k) { return '<span class="ref-ph">[' + OSNTex.escapeHtml(k) + ']</span>'; },
+      };
+      try { return OSNTex.renderBlocks(OSNTex.stripComments(src || ''), ctx); }
+      catch (e) { return '<p class="preview-error">' + OSNTex.escapeHtml(e.message) + '</p>'; }
+    },
+    // a textarea with a live preview under it
+    field: function (label, value, opts) {
+      opts = opts || {};
+      var pv = h('div.preview');
+      var ta = h('textarea.tex', { rows: opts.rows || 4, spellcheck: 'false', placeholder: opts.placeholder || '' });
+      ta.value = value || '';
+      var upd = function () { pv.innerHTML = Preview.html(ta.value); };
+      ta.addEventListener('input', debounce(upd, 250));
+      upd();
+      var wrap = h('label.field', null, h('span.field-label', null, label), ta, opts.noPreview ? null : pv);
+      wrap.getValue = function () { return ta.value; };
+      return wrap;
+    },
+  };
+
+  function debounce(f, ms) { var t; return function () { clearTimeout(t); t = setTimeout(f, ms); }; }
+
+  // ---------------------------------------------------------------- busy indicator
+  function setBusy(msg) {
+    var b = document.getElementById('busy');
+    if (!b) return;
+    b.textContent = msg || '';
+    b.hidden = !msg;
+  }
+
+  // ---------------------------------------------------------------- events
+  var listeners = {};
+
+  // ---------------------------------------------------------------- shell + routing
+  // #/book/<panelId>            book-wide tools (structure, files)
+  // #/bab/<slug>/<panelId>      chapter tools (latihan, contoh, source)
+  var Editor = {
+    h: h, append: function (el) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) el.appendChild(arguments[i]); return el; }, toast: toast, Store: Store, Book: Book, Preview: Preview, debounce: debounce, setBusy: setBusy,
+    config: function () { return CONFIG; },
+    registerPanel: function (p) { panels.push(p); panels.sort(function (a, b) { return (a.order || 0) - (b.order || 0); }); },
+    on: function (ev, f) { (listeners[ev] = listeners[ev] || []).push(f); },
+    emit: function (ev, data) { (listeners[ev] || []).forEach(function (f) { f(data); }); },
+    go: function (hash) { location.hash = hash; },
+    refresh: function () { route(); },
+  };
+  window.Editor = Editor;
+
+  function parseHash() {
+    var parts = location.hash.replace(/^#\/?/, '').split('/');
+    if (parts[0] === 'bab' && parts[1]) return { scope: 'chapter', slug: parts[1], panel: parts[2] };
+    return { scope: 'book', panel: parts[1] };
+  }
+
+  function route() {
+    var r = parseHash();
+    var main = document.getElementById('main');
+    Book.outline().then(function (outline) {
+      renderSidebar(outline, r);
+      var list = panels.filter(function (p) { return p.scope === r.scope; });
+      var panel = list.filter(function (p) { return p.id === r.panel; })[0] || list[0];
+      var tabs = h('nav.tabs', null, list.map(function (p) {
+        return h('a' + (p === panel ? '.active' : ''), { href: r.scope === 'chapter' ? '#/bab/' + r.slug + '/' + p.id : '#/book/' + p.id }, p.label);
+      }));
+      main.innerHTML = '';
+      main.appendChild(tabs);
+      var body = h('div.panel');
+      main.appendChild(body);
+      var ctx = { outline: outline, slug: r.slug, route: r };
+      Promise.resolve(panel.render(body, ctx)).catch(function (e) {
+        body.appendChild(h('p.preview-error', null, 'Gagal memuat: ' + e.message));
+      });
+    }, function (e) {
+      main.innerHTML = '';
+      main.appendChild(h('p.preview-error', null, 'Tidak bisa membaca inti.tex dari GitHub: ' + e.message));
+    });
+  }
+
+  function renderSidebar(outline, r) {
+    var side = document.getElementById('side');
+    side.innerHTML = '';
+    side.appendChild(h('a.side-book' + (r.scope === 'book' ? '.active' : ''), { href: '#/book' }, 'Struktur buku'));
+    var n = 0;
+    outline.parts.forEach(function (p, pi) {
+      side.appendChild(h('div.side-part', null, 'Bagian ' + (pi + 1) + (p.title ? ': ' + p.title : '')));
+      p.babs.forEach(function (slug) {
+        n++;
+        side.appendChild(h('a.side-bab' + (r.slug === slug ? '.active' : ''), { href: '#/bab/' + slug + (r.panel && r.scope === 'chapter' ? '/' + r.panel : '') },
+          h('span.side-num', null, String(n)), slug));
+      });
+    });
+  }
+
+  // ---------------------------------------------------------------- start
+  function showLogin(msg) {
+    var main = document.getElementById('main');
+    document.getElementById('side').innerHTML = '';
+    main.innerHTML = '';
+    var input = h('input', { type: 'password', placeholder: 'github_pat_…', autocomplete: 'off' });
+    main.appendChild(h('section.login', null,
+      h('h1', null, 'Editor Buku'),
+      h('p', null, 'Editor ini menyimpan perubahan langsung ke repositori GitHub ', h('code', null, CONFIG.repo),
+        ' (cabang ', h('code', null, CONFIG.branch), '). Setelah disimpan, situs dan PDF buku dibangun ulang otomatis.'),
+      h('p', null, 'Masukkan GitHub personal access token (fine-grained) dengan izin ', h('strong', null, 'Contents: Read and write'),
+        ' untuk repositori itu. Token hanya disimpan di browser ini.'),
+      msg ? h('p.preview-error', null, msg) : null,
+      h('form', { onsubmit: function (e) {
+        e.preventDefault();
+        Store.setToken(input.value.trim());
+        start();
+      } }, input, h('button.btn', { type: 'submit' }, 'Masuk')),
+      h('p.muted', null, h('a', { href: 'https://github.com/settings/personal-access-tokens/new', target: '_blank', rel: 'noopener' }, 'Buat token baru di GitHub ›'))));
+  }
+
+  function start() {
+    if (!Store.token()) return showLogin();
+    Store.whoami().then(function (u) {
+      document.getElementById('who').textContent = u.login;
+      document.getElementById('logout').hidden = false;
+      window.addEventListener('hashchange', route);
+      route();
+    }, function () { Store.setToken(''); showLogin('Token tidak diterima GitHub. Coba lagi.'); });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.getElementById('logout').addEventListener('click', function () { Store.setToken(''); location.reload(); });
+    fetch('config.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (c) {
+      CONFIG = c;
+      document.getElementById('repo').textContent = c.repo + ' · ' + c.branch;
+      start();
+    });
+  });
+
+  // leave-page guard for unsaved edits
+  window.addEventListener('beforeunload', function (e) {
+    if (document.querySelector('.dirty')) { e.preventDefault(); e.returnValue = ''; }
+  });
+})();

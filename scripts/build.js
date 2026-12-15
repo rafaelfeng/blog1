@@ -1,0 +1,417 @@
+#!/usr/bin/env node
+// Builds the static site from content/ into dist/.
+//
+//   node scripts/build.js            build
+//   node scripts/build.js --check    only parse every problem and report errors
+//
+// Teacher accounts come from the TEACHERS environment variable (JSON object of
+// username -> password) or from teachers.local.json (git-ignored).
+
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const yaml = require('js-yaml');
+
+const tex = require('./lib/tex');
+const tikz = require('./lib/tikz');
+const tpl = require('./lib/templates');
+const cry = require('./lib/crypto');
+const loadOsnBook = require('./lib/osnbook');
+
+const ROOT = path.resolve(__dirname, '..');
+const CONTENT = path.join(ROOT, 'content');
+const SRC = path.join(ROOT, 'src');
+const DIST = path.join(ROOT, 'dist');
+const CHECK_ONLY = process.argv.includes('--check');
+
+let warnings = 0;
+let errors = 0;
+
+function log(level, where, msg) {
+  if (level === 'error') errors++;
+  else warnings++;
+  console.log(`${level === 'error' ? '✖' : '⚠'} ${where}: ${msg}`);
+}
+
+// ---------------------------------------------------------------------------
+// Reading content
+// ---------------------------------------------------------------------------
+
+function slugify(s) {
+  return String(s).toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-');
+}
+
+// Front matter lives in the first comment lines:
+// % ---
+// % title: ...
+// % ---
+function readFrontMatter(raw, where) {
+  const lines = raw.split('\n');
+  if (!/^%\s*---\s*$/.test(lines[0] || '')) return { meta: {}, body: raw };
+  const end = lines.findIndex((l, k) => k > 0 && /^%\s*---\s*$/.test(l));
+  if (end < 0) {
+    log('error', where, 'front matter starts with "% ---" but never ends');
+    return { meta: {}, body: raw };
+  }
+  const yml = lines.slice(1, end).map((l) => l.replace(/^%\s?/, '')).join('\n');
+  let meta = {};
+  try {
+    meta = yaml.load(yml) || {};
+  } catch (e) {
+    log('error', where, `front matter: ${e.message}`);
+  }
+  return { meta, body: lines.slice(end + 1).join('\n') };
+}
+
+function extractEnv(src, name) {
+  const re = new RegExp(`\\\\begin\\{${name}\\}`);
+  const m = re.exec(src);
+  if (!m) return null;
+  const { bodyEnd } = tex.findEnvEnd(src, name, m.index + m[0].length);
+  return src.slice(m.index + m[0].length, bodyEnd);
+}
+
+function extractCommands(src, name) {
+  const out = [];
+  const re = new RegExp(`\\\\${name}\\s*\\{`, 'g');
+  let m;
+  while ((m = re.exec(src))) {
+    const g = tex.readGroup(src, m.index + m[0].length - 1);
+    out.push(g[0]);
+    re.lastIndex = g[1];
+  }
+  return out;
+}
+
+function makeCtx(where, assetDir) {
+  return {
+    warn: (msg) => log('warn', where, msg),
+    tikz: (code) => tikz.render(code, (msg) => log('warn', where, msg)),
+    image: (file, opt) => {
+      const src = path.join(assetDir, file);
+      const candidates = [src, `${src}.svg`, `${src}.png`, `${src}.jpg`];
+      const found = candidates.find((f) => fs.existsSync(f));
+      if (!found) {
+        log('warn', where, `image not found: ${file} (prefer TikZ for figures)`);
+        return '<figure class="img-missing">[image missing]</figure>';
+      }
+      const rel = path.relative(CONTENT, found).split(path.sep).join('/');
+      const width = /width\s*=\s*([\d.]+)\s*\\(line|text)width/.exec(opt || '');
+      const style = width ? ` style="width:${Math.round(parseFloat(width[1]) * 100)}%"` : '';
+      imagesToCopy.add(rel);
+      return `<figure class="img-figure"><img src="{{ROOT}}content-assets/${rel}" alt=""${style}></figure>`;
+    },
+  };
+}
+const imagesToCopy = new Set();
+
+function normalizeAnswer(a) {
+  return String(a).trim().replace(/\s+/g, '').replace(/^\((.*)\)$/, '$1').toUpperCase();
+}
+
+async function loadProblem(file, chapterDir) {
+  const where = path.relative(ROOT, file);
+  const raw = fs.readFileSync(file, 'utf8');
+  const { meta, body } = readFrontMatter(raw, where);
+  const src = tex.stripComments(body);
+  const ctx = makeCtx(where, chapterDir);
+
+  const statement = extractEnv(src, 'problem');
+  if (statement === null) {
+    log('error', where, 'missing \\begin{problem} ... \\end{problem}');
+    return null;
+  }
+  const hintsSrc = extractEnv(src, 'hints');
+  const solutionSrc = extractEnv(src, 'solution');
+
+  const base = path.basename(file, '.tex');
+  const id = String(meta.id || base);
+  let statementHtml;
+  let hintsHtml = [];
+  let solutionHtml = '';
+  try {
+    statementHtml = tex.renderBlocks(statement, ctx);
+    if (hintsSrc) hintsHtml = extractCommands(hintsSrc, 'hint').map((h) => tex.renderBlocks(h, ctx));
+    if (solutionSrc) solutionHtml = tex.renderBlocks(solutionSrc, ctx);
+    else log('warn', where, 'no \\begin{solution} yet');
+  } catch (e) {
+    log('error', where, e.message);
+    return null;
+  }
+
+  // answer: C   or   answer: [99/100, 0.99]  (several accepted forms)
+  const answers = meta.answer === undefined || meta.answer === null ? [] : [].concat(meta.answer).map(normalizeAnswer);
+
+  return {
+    id,
+    slug: slugify(meta.slug || base),
+    file: where,
+    order: meta.order ?? null,
+    source: meta.source ? String(meta.source) : (meta.title ? String(meta.title) : ''),
+    level: Math.min(3, Math.max(1, Number(meta.level || meta.difficulty) || 1)),
+    uraian: meta.type === 'uraian' ? true : meta.type === 'isian' ? false : null,
+    statementHtml,
+    hintsHtml,
+    solutionHtml,
+    hasChoices: /class="choices"/.test(statementHtml),
+    answers: answers.map((a) => `${id}|${a}`),
+  };
+}
+
+// Native format: content/<book>/book.yml lists chapters, one .tex file per problem.
+async function loadNativeBook(bookDir, meta) {
+  const part = { title: '', chapters: [] };
+  let num = 0;
+  for (const ch of meta.chapters || []) {
+    num++;
+    const chSlug = slugify(ch.slug || ch.title);
+    const chDir = path.join(bookDir, ch.slug || chSlug);
+    const chapter = { slug: chSlug, title: ch.title || chSlug, number: num, description: ch.description || '', problems: [] };
+    if (fs.existsSync(chDir)) {
+      for (const f of fs.readdirSync(chDir).filter((x) => x.endsWith('.tex')).sort()) {
+        const p = await loadProblem(path.join(chDir, f), chDir);
+        if (p) chapter.problems.push(p);
+      }
+    } else {
+      log('warn', path.relative(ROOT, bookDir), `chapter folder ${ch.slug || chSlug}/ does not exist yet`);
+    }
+    chapter.problems.sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9) || a.file.localeCompare(b.file));
+    chapter.problems.forEach((p, k) => { p.number = `${num}.${k + 1}`; });
+    part.chapters.push(chapter);
+  }
+  return [part];
+}
+
+// Book format: the LaTeX source of the OSN book (inti.tex + bab/*.tex).
+function loadOsnFormat(bookDir, meta, bookSlug) {
+  const { parts, problems } = loadOsnBook({ bookDir, meta, makeCtx, log });
+  const byChapter = new Map();
+  for (const p of problems) {
+    if (!byChapter.has(p.chapter)) byChapter.set(p.chapter, []);
+    const id = `${p.chapter.slug}-${p.n}`;
+    byChapter.get(p.chapter).push({
+      id,
+      slug: `soal-${p.number.replace('.', '-')}`,
+      number: p.number,
+      source: p.source,
+      level: p.level,
+      uraian: p.uraian,
+      statementHtml: p.statementHtml.replace(/\{\{BOOK\}\}/g, bookSlug),
+      hintsHtml: p.hintsHtml.map((h) => h.replace(/\{\{BOOK\}\}/g, bookSlug)),
+      solutionHtml: p.solutionHtml.replace(/\{\{BOOK\}\}/g, bookSlug),
+      hasChoices: false,
+      answers: [],
+    });
+  }
+  for (const part of parts) for (const c of part.chapters) c.problems = byChapter.get(c) || [];
+  return parts;
+}
+
+async function loadBooks(ck) {
+  const books = [];
+  for (const dir of fs.readdirSync(CONTENT).sort()) {
+    const bookDir = path.join(CONTENT, dir);
+    const bookYml = path.join(bookDir, 'book.yml');
+    if (!fs.existsSync(bookYml)) continue;
+    const meta = yaml.load(fs.readFileSync(bookYml, 'utf8')) || {};
+    const slug = slugify(dir);
+    const parts = meta.format === 'osn-buku' ? loadOsnFormat(bookDir, meta, slug) : await loadNativeBook(bookDir, meta);
+    let version = meta.version ? String(meta.version) : '';
+    if (!version && meta.format === 'osn-buku') {
+      const gaya = path.join(bookDir, meta.source || 'buku', 'gaya.tex');
+      const m = fs.existsSync(gaya) && /\\newcommand\{\\versibuku\}\{([^}]*)\}/.exec(fs.readFileSync(gaya, 'utf8'));
+      if (m) version = m[1];
+    }
+    const book = { dir, source: meta.source || '', slug, title: meta.title || dir, level: meta.level || '', description: meta.description || '', order: meta.order ?? 999, version, parts };
+
+    // encrypt solutions, hash answers; ids must be unique inside a book
+    const seen = new Map();
+    for (const part of parts) for (const c of part.chapters) {
+      c.part = part.title;
+      for (const p of c.problems) {
+        p.chapter = c;
+        if (seen.has(p.id)) log('error', p.file || p.id, `duplicate id "${p.id}"`);
+        seen.set(p.id, true);
+        p.solutionEnc = p.solutionHtml ? await cry.encryptText(ck, p.solutionHtml, p.id) : {};
+        delete p.solutionHtml;
+        p.answerHash = p.answers.length ? (await Promise.all(p.answers.map((a) => cry.sha256Hex(a)))).join(',') : null;
+      }
+    }
+    books.push(book);
+  }
+  books.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+  return books;
+}
+
+// ---------------------------------------------------------------------------
+// Book PDFs (built by LuaLaTeX in CI, see .github/workflows/deploy.yml)
+// ---------------------------------------------------------------------------
+
+// Looks for buku-siswa.pdf / buku-guru.pdf in $BOOK_PDF_DIR, else in the book source folder
+// (where `sh build.sh` leaves them). The student edition is published as is; the teacher
+// edition is encrypted with the same key as the solutions.
+async function publishPdfs(book, ck) {
+  book.pdf = {};
+  if (!book.source) return;
+  const dirs = [process.env.BOOK_PDF_DIR && path.join(process.env.BOOK_PDF_DIR, book.dir), process.env.BOOK_PDF_DIR, path.join(CONTENT, book.dir, book.source)].filter(Boolean);
+  const find = (name) => dirs.map((d) => path.join(d, name)).find((f) => fs.existsSync(f));
+  const out = path.join(DIST, book.slug, 'pdf');
+  const siswa = find('buku-siswa.pdf');
+  const guru = find('buku-guru.pdf');
+  if (siswa || guru) fs.mkdirSync(out, { recursive: true });
+  if (siswa) { fs.copyFileSync(siswa, path.join(out, 'buku-siswa.pdf')); book.pdf.siswa = 'pdf/buku-siswa.pdf'; }
+  if (guru) {
+    fs.writeFileSync(path.join(out, 'buku-guru.pdf.enc'), await cry.encryptBytes(ck, fs.readFileSync(guru), `pdf:${book.slug}`));
+    book.pdf.guru = 'pdf/buku-guru.pdf.enc';
+  }
+  if (!siswa && !guru) log('warn', book.slug, 'no book PDFs found (run sh build.sh in the book folder, or let CI build them)');
+}
+
+// ---------------------------------------------------------------------------
+// Teachers
+// ---------------------------------------------------------------------------
+
+function readTeachers() {
+  if (process.env.TEACHERS) {
+    try {
+      return JSON.parse(process.env.TEACHERS);
+    } catch (e) {
+      throw new Error(`TEACHERS is not valid JSON: ${e.message}`);
+    }
+  }
+  const local = path.join(ROOT, 'teachers.local.json');
+  if (fs.existsSync(local)) return JSON.parse(fs.readFileSync(local, 'utf8'));
+  return null;
+}
+
+// ---------------------------------------------------------------------------
+// Writing
+// ---------------------------------------------------------------------------
+
+function write(rel, html) {
+  const file = path.join(DIST, rel);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const depth = rel.split('/').length - 1;
+  fs.writeFileSync(file, html.replace(/\{\{ROOT\}\}/g, '../'.repeat(depth)));
+}
+
+function copyDir(from, to) {
+  fs.mkdirSync(to, { recursive: true });
+  for (const f of fs.readdirSync(from, { withFileTypes: true })) {
+    const a = path.join(from, f.name);
+    const b = path.join(to, f.name);
+    if (f.isDirectory()) copyDir(a, b);
+    else fs.copyFileSync(a, b);
+  }
+}
+
+async function main() {
+  const site = yaml.load(fs.readFileSync(path.join(ROOT, 'site.yml'), 'utf8'));
+  const ck = await cry.makeContentKey(process.env.CONTENT_KEY);
+  const books = await loadBooks(ck);
+  const chaptersOf = (b) => b.parts.flatMap((p) => p.chapters);
+  const count = books.reduce((s, b) => s + chaptersOf(b).reduce((t, c) => t + c.problems.length, 0), 0);
+
+  if (CHECK_ONLY) {
+    console.log(`Checked ${count} problems: ${errors} errors, ${warnings} warnings.`);
+    process.exit(errors ? 1 : 0);
+  }
+
+  const teachers = readTeachers();
+  if (!teachers || !Object.keys(teachers).length) {
+    if (process.env.CI) throw new Error('No teacher accounts: set the TEACHERS secret (see README).');
+    log('warn', 'teachers', 'no TEACHERS env or teachers.local.json: nobody will be able to open solutions');
+  }
+
+  fs.rmSync(DIST, { recursive: true, force: true });
+  copyDir(path.join(SRC, 'assets'), path.join(DIST, 'assets'));
+  const katexDist = path.join(path.dirname(require.resolve('katex/package.json')), 'dist');
+  fs.mkdirSync(path.join(DIST, 'assets', 'katex'), { recursive: true });
+  fs.copyFileSync(path.join(katexDist, 'katex.min.css'), path.join(DIST, 'assets', 'katex', 'katex.min.css'));
+  copyDir(path.join(katexDist, 'fonts'), path.join(DIST, 'assets', 'katex', 'fonts'));
+  fs.copyFileSync(path.join(katexDist, 'katex.min.js'), path.join(DIST, 'assets', 'katex', 'katex.min.js'));
+  // Web editor (static; talks to GitHub from the browser). Shares the converter and parser with the build.
+  copyDir(path.join(SRC, 'editor'), path.join(DIST, 'editor'));
+  for (const f of ['tex.js', 'osnparse.js']) fs.copyFileSync(path.join(__dirname, 'lib', f), path.join(DIST, 'assets', 'js', f));
+  {
+    const gh = site.github || {};
+    const bk = books.find((b) => b.dir === gh.book) || books.find((b) => b.source) || {};
+    const cfg = { repo: gh.repo || '', branch: gh.branch || 'main', contentDir: 'content', book: bk.dir || gh.book || '', source: bk.source || 'buku', site: '../' };
+    fs.writeFileSync(path.join(DIST, 'editor', 'config.json'), JSON.stringify(cfg, null, 2));
+  }
+  for (const rel of imagesToCopy) {
+    const to = path.join(DIST, 'content-assets', rel);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    fs.copyFileSync(path.join(CONTENT, rel), to);
+  }
+
+  const wrapped = [];
+  for (const [u, pw] of Object.entries(teachers || {})) {
+    if (String(pw).length < 10) log('warn', 'teachers', `password for "${u}" is shorter than 10 characters`);
+    wrapped.push(await cry.wrapForTeacher(ck, u, String(pw)));
+  }
+  fs.writeFileSync(path.join(DIST, 'assets', 'teachers.json'), JSON.stringify(wrapped));
+  fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
+
+  write('index.html', tpl.homePage({ site, books }));
+  write('login.html', tpl.loginPage({ site }));
+
+  for (const book of books) {
+    await publishPdfs(book, ck);
+    write(`${book.slug}/index.html`, tpl.bookPage({ site, book }));
+    const chapters = chaptersOf(book);
+
+    // search index: plain text of each statement (no LaTeX source)
+    const index = [];
+    chapters.forEach((c, ci) => {
+      write(`${book.slug}/${c.slug}/index.html`, tpl.chapterPage({ site, book, chapter: c, prev: chapters[ci - 1], next: chapters[ci + 1] }));
+      write(
+        `${book.slug}/print/${c.slug}.html`,
+        tpl.printPage({ site, book, rel: '../../', heading: c.title, chapterNumber: c.number, items: c.problems, backHref: `../${c.slug}/index.html` }),
+      );
+      c.problems.forEach((p, k) => {
+        const link = (x) => x && { href: `../${x.slug}/index.html`, label: x.number };
+        write(`${book.slug}/${c.slug}/${p.slug}/index.html`, tpl.problemPage({ site, book, chapter: c, problem: p, prev: link(c.problems[k - 1]), next: link(c.problems[k + 1]) }));
+        write(
+          `${book.slug}/${c.slug}/${p.slug}/print.html`,
+          tpl.printPage({ site, book, rel: '../../../', heading: `Soal ${p.number}`, chapterNumber: null, items: [p], backHref: 'index.html' }),
+        );
+        index.push({
+          n: p.number, l: p.level, u: p.uraian ? 1 : 0, c: c.title, s: p.source,
+          h: `${c.slug}/${p.slug}/index.html`,
+          t: plainText(p.statementHtml).slice(0, 400),
+        });
+      });
+    });
+    fs.writeFileSync(path.join(DIST, book.slug, 'search.json'), JSON.stringify(index));
+  }
+
+  // remove cached pictures that no problem uses any more
+  if (fs.existsSync(tikz.CACHE_DIR)) {
+    const used = tikz.usedHashes();
+    for (const f of fs.readdirSync(tikz.CACHE_DIR)) {
+      if (f.endsWith('.svg') && !used.has(f.replace(/\.svg$/, ''))) fs.rmSync(path.join(tikz.CACHE_DIR, f));
+    }
+  }
+
+  console.log(`Built ${books.length} books, ${count} problems, ${wrapped.length} teacher accounts → dist/  (${errors} errors, ${warnings} warnings)`);
+  if (errors) process.exit(1);
+}
+
+// Visible text of rendered HTML (KaTeX's visual glyphs, never the TeX source)
+function plainText(html) {
+  return html
+    .replace(/<svg[\s\S]*?<\/svg>/g, ' ')
+    .replace(/<span class="katex-html" aria-hidden="true">/g, '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+    .replace(/[​⁡]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+main().catch((e) => {
+  console.error(e.stack || e.message);
+  process.exit(1);
+});

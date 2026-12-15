@@ -1,0 +1,92 @@
+name: Build and deploy
+
+# Runs on every push to master, including every save from the web editor.
+# Two jobs: "book" compiles both PDF editions with LuaLaTeX, "site" builds the
+# problem bank and publishes everything to GitHub Pages.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# A newer save cancels a build that is still running.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LuaLaTeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            texlive-luatex texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-pictures texlive-science texlive-fonts-recommended texlive-fonts-extra \
+            texlive-lang-other fonts-liberation
+      - name: Compile buku-guru.pdf and buku-siswa.pdf
+        working-directory: content/osn-sma/buku
+        run: sh build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: book-pdf
+          path: |
+            content/osn-sma/buku/buku-guru.pdf
+            content/osn-sma/buku/buku-siswa.pdf
+          retention-days: 3
+      - name: Show the end of the LaTeX log if something failed
+        if: failure()
+        run: tail -60 content/osn-sma/buku/build/*/buku-*.log || true
+
+  site:
+    needs: book
+    # still publish the website if the PDF build fails (the PDFs are then left out)
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install LaTeX (for TikZ figures)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-pictures texlive-science texlive-fonts-recommended dvisvgm ghostscript
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: book-pdf
+          path: pdf-in/osn-sma
+      - run: npm ci
+      - name: Build site
+        env:
+          # JSON like {"guru1":"a-long-password","guru2":"another-long-password"}
+          TEACHERS: ${{ secrets.TEACHERS }}
+          # optional: keeps teachers logged in across deploys (32 random bytes, base64)
+          CONTENT_KEY: ${{ secrets.CONTENT_KEY }}
+          BOOK_PDF_DIR: pdf-in
+        run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: site
+    if: ${{ !cancelled() && needs.site.result == 'success' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

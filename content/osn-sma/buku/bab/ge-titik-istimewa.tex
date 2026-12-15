@@ -1,0 +1,500 @@
+% !TEX root = ../buku-guru.tex
+\chapter{Titik Istimewa dan Lingkaran Singgung Segitiga}\label{babtitikistimewa}
+\isibab
+\section{Pengantar}
+Setiap segitiga mempunyai titik-titik istimewa: titik berat, titik pusat lingkaran luar, titik pusat lingkaran dalam, dan titik tinggi. Bab ini membahas sifat-sifat keempat titik itu, lalu lingkaran dalam dan tiga lingkaran singgung luar segitiga. Panjang garis singgung ke lingkaran-lingkaran ini dapat dinyatakan dengan setengah keliling $s$, dan pusat-pusatnya terhubung oleh Lemma \emph{Incenter-Excenter} yang sangat sering muncul di OSP dan OSN.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (A) at (1.2,3.6); \coordinate (B) at (0,0); \coordinate (C) at (5,0);
+  \coordinate (G) at (2.067,1.2); \coordinate (O) at (2.5,1.167); \coordinate (H) at (1.2,1.267);
+  \draw[gbA!50] (O) circle (2.759);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[grafit!60,dashed] (A)--(1.2,0); \draw[grafit!60,dashed] (B)--($(A)!(B)!(C)$); \draw[grafit!60,dashed] (C)--($(A)!(C)!(B)$);
+  \draw[thick,gbAksen] ($(H)!-0.6!(O)$) node[left,font=\scriptsize,fill=white,inner sep=1pt]{garis Euler}--($(O)!-0.3!(H)$);
+  \foreach \p/\n/\pos in {O/O/above right,G/G/below,H/H/left}{\fill (\p) circle (1.6pt) node[\pos,font=\small]{$\n$};}
+  \node[above] at (A){$A$}; \node[below left] at (B){$B$}; \node[below right] at (C){$C$};
+  \begin{scope}[xshift=7.2cm]
+  \coordinate (A) at (1.2,3.6); \coordinate (B) at (0,0); \coordinate (C) at (5,0); \coordinate (I) at (1.78,1.283);
+  \draw[gbB!70,thick] (I) circle (1.283);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[grafit!60,dashed] (A)--(I); \draw[grafit!60,dashed] (B)--(I); \draw[grafit!60,dashed] (C)--(I);
+  \fill (I) circle (1.6pt) node[right,font=\small]{$I$};
+  \node[above] at (A){$A$}; \node[below left] at (B){$B$}; \node[below right] at (C){$C$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\section{Empat Titik Istimewa}
+\begin{theorem}
+    Pada segitiga $ABC$:
+    \begin{enumerate}
+        \item \textbf{Titik berat} $G$: ketiga garis berat berpotongan di $G$, dan $G$ membagi setiap garis berat dengan perbandingan $2:1$ dari titik sudut.
+        \item \textbf{Titik pusat lingkaran luar} $O$: ketiga garis sumbu sisi berpotongan di $O$, dan $OA=OB=OC=R$. Jika $\angle A$ lancip, $\angle BOC=2\angle A$.
+        \item \textbf{Titik pusat lingkaran dalam} $I$: ketiga garis bagi sudut berpotongan di $I$, dan $\angle BIC=90^\circ+\frac12\angle A$.
+        \item \textbf{Titik tinggi} $H$: ketiga garis tinggi berpotongan di $H$. Jika segitiga lancip, $\angle BHC=180^\circ-\angle A$.
+    \end{enumerate}
+\end{theorem}
+\begin{proof}[Bukti rumus sudut]
+    Untuk $I$: $\angle IBC+\angle ICB=\frac12(\angle B+\angle C)=90^\circ-\frac12\angle A$, sehingga $\angle BIC=90^\circ+\frac12\angle A$. Untuk $H$: misalkan $E,F$ kaki garis tinggi dari $B$ dan $C$. Segiempat $AFHE$ mempunyai dua sudut siku-siku di $E$ dan $F$, sehingga $\angle EHF=180^\circ-\angle A$, dan $\angle BHC=\angle EHF$ (sudut bertolak belakang). Untuk $O$: ini adalah teorema sudut pusat (lihat Bab~\ref{bablingkaran}).
+\end{proof}
+\begin{theorem}[Garis Bagi]
+    Jika garis bagi $\angle A$ memotong $BC$ di $D$, maka $\dfrac{BD}{DC}=\dfrac{AB}{AC}$.
+\end{theorem}
+\begin{proof}
+    Segitiga $ABD$ dan $ACD$ mempunyai tinggi sama dari $A$, sehingga $\frac{[ABD]}{[ACD]}=\frac{BD}{DC}$. Di sisi lain, $D$ berjarak sama ke $AB$ dan $AC$, sehingga $\frac{[ABD]}{[ACD]}=\frac{AB}{AC}$.
+\end{proof}
+\begin{catatan}
+    Titik $O$, $G$, $H$ selalu segaris (\emph{garis Euler}, Teorema~\ref{gariseuler}). Selain itu, jarak $OI$ memenuhi \emph{rumus Euler} $OI^2=R(R-2r)$, sehingga $R\ge2r$.
+\end{catatan}
+
+\begin{soal}[KTOM Juli 2015]
+    Diberikan segitiga lancip $ABC$ dengan titik pusat lingkaran dalam $I$ dan $\angle BIC=110^\circ$. Tentukan $\angle BAC$.
+\end{soal}
+\contohS{$90^\circ+\frac12\angle A=110^\circ$, jadi $\angle A=40^\circ$.}
+
+\begin{soal}[KTOM November 2015]
+    Pada segitiga $ABC$, $\angle ABC=45^\circ$. Titik $D$ pada sisi $BC$ sehingga $CD=2BD$ dan $\angle DAB=15^\circ$. Tentukan $\angle ACB$.
+\end{soal}
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+  \coordinate (B) at (0,0); \coordinate (D) at (1,0); \coordinate (C) at (3,0); \coordinate (A) at (2.366,2.366); \coordinate (E) at (1.5,0.866);
+  \draw[thick] (A)--(B)--(C)--cycle; \draw[thick] (A)--(D);
+  \draw[gbB,thick] (C)--(E); \draw[gbB,dashed] (B)--(E);
+  \draw ($(E)!0.15cm!(C)$)--($($(E)!0.15cm!(C)$)!0.15cm!90:(C)$)--($(E)!0.15cm!(A)$);
+  \pic[draw,"\tiny$45^\circ$",angle radius=0.45cm,angle eccentricity=1.6] {angle=D--B--A};
+  \pic[draw,"\tiny$60^\circ$",angle radius=0.3cm,angle eccentricity=1.8] {angle=C--D--A};
+  \node[below left] at (B){$B$}; \node[below] at (D){$D$}; \node[below right] at (C){$C$}; \node[above] at (A){$A$}; \node[above left] at (E){$E$};
+\end{tikzpicture}
+\end{center}
+\contohS{$\angle ADC=45^\circ+15^\circ=60^\circ$ (sudut luar segitiga $ABD$). Misalkan $E$ kaki garis tegak lurus dari $C$ ke $AD$. Pada segitiga siku-siku $CDE$ dengan $\angle CDE=60^\circ$, $DE=\frac12CD=BD$. Jadi, segitiga $BDE$ sama kaki dengan $\angle BDE=120^\circ$, sehingga $\angle DBE=\angle DEB=30^\circ$. Akibatnya:
+\begin{itemize}
+    \item $\angle EBA=45^\circ-30^\circ=15^\circ=\angle EAB$, jadi $EA=EB$;
+    \item $\angle ECB=90^\circ-60^\circ=30^\circ=\angle EBC$, jadi $EB=EC$.
+\end{itemize}
+Maka $EA=EC$ dan $\angle AEC=90^\circ$, sehingga $\angle ECA=45^\circ$. Jadi, $\angle ACB=30^\circ+45^\circ=75^\circ$.}
+
+%%TAMBAHAN-v3-contoh
+\begin{soal}
+    Segitiga siku-siku mempunyai sisi $6$, $8$, dan $10$. Tentukan jarak antara titik pusat lingkaran luar $O$ dan titik pusat lingkaran dalam $I$.
+\end{soal}
+\contohS{\textbf{Cara 1 (koordinat).} Letakkan sudut siku-siku di $C=(0,0)$, dengan $A=(8,0)$ dan $B=(0,6)$. Titik $O$ adalah titik tengah sisi miring, yaitu $(4,3)$. Jari-jari lingkaran dalam segitiga siku-siku adalah $r=\frac{6+8-10}2=2$, dan $I$ berjarak $2$ dari kedua sisi tegak, jadi $I=(2,2)$. Maka $OI=\sqrt{2^2+1^2}=\sqrt5$.
+
+\textbf{Cara 2 (rumus Euler).} $OI^2=R^2-2Rr=25-20=5$, jadi $OI=\sqrt5$.}
+
+\section{Euler Line dan Nine-Point Circle}
+Cara paling ringkas untuk membuktikan hubungan antara $O$, $G$, dan $H$ adalah dengan vektor yang berpangkal di pusat lingkaran luar.
+\begin{theorem}[Euler Line]\label{gariseuler}
+    Letakkan $O$ sebagai titik asal dan tuliskan titik sudut sebagai vektor $\vec A$, $\vec B$, $\vec C$ (masing-masing panjangnya $R$). Maka
+    \[\vec H=\vec A+\vec B+\vec C,\qquad \vec G=\tfrac13\left(\vec A+\vec B+\vec C\right).\]
+    Akibatnya $O$, $G$, $H$ segaris dengan $OG:GH=1:2$, dan $AH=2\,OM_a$ dengan $M_a$ titik tengah $BC$.
+\end{theorem}
+\begin{proof}
+    Misalkan $\vec X=\vec A+\vec B+\vec C$. Maka $(\vec X-\vec A)\cdot(\vec B-\vec C)=(\vec B+\vec C)\cdot(\vec B-\vec C)=|\vec B|^2-|\vec C|^2=0$, sehingga $X$ terletak pada garis tinggi dari $A$. Dengan cara yang sama $X$ terletak pada dua garis tinggi lainnya, jadi $X=H$. Rumus $\vec G$ sudah dikenal. Terakhir, $\vec H-\vec A=\vec B+\vec C=2\vec M_a$.
+\end{proof}
+\begin{akibat}
+    $OH^2=9R^2-(a^2+b^2+c^2)$.
+\end{akibat}
+\begin{proof}
+    $OH^2=|\vec A+\vec B+\vec C|^2=3R^2+2(\vec A\cdot\vec B+\vec B\cdot\vec C+\vec C\cdot\vec A)$. Dari $c^2=|\vec A-\vec B|^2=2R^2-2\vec A\cdot\vec B$ diperoleh $2\vec A\cdot\vec B=2R^2-c^2$, dan serupa untuk dua pasangan lainnya. Substitusi memberi $9R^2-(a^2+b^2+c^2)$.
+\end{proof}
+\begin{theorem}[Nine-Point Circle]\label{sembilantitik}
+    Tiga titik tengah sisi, tiga kaki garis tinggi, dan tiga titik tengah $AH$, $BH$, $CH$ terletak pada satu lingkaran. Pusatnya $N$ adalah titik tengah $OH$, dan jari-jarinya $\frac R2$.
+\end{theorem}
+\begin{proof}
+    Dengan $O$ sebagai titik asal, $\vec N=\frac12(\vec A+\vec B+\vec C)$. Titik tengah $BC$ adalah $\vec M_a=\frac12(\vec B+\vec C)$, sehingga $|\vec N-\vec M_a|=\frac12|\vec A|=\frac R2$. Titik tengah $AH$ adalah $\vec P_a=\vec A+\frac12(\vec B+\vec C)$, sehingga $|\vec P_a-\vec N|=\frac12|\vec A|=\frac R2$. Jadi, keenam titik tengah itu berjarak $\frac R2$ dari $N$, dan $P_aM_a$ adalah diameter. Kaki garis tinggi $D$ dari $A$ memenuhi $\angle P_aDM_a=90^\circ$ (karena $P_a$ pada garis $AD$ dan $M_a$ pada $BC$), sehingga $D$ juga pada lingkaran berdiameter $P_aM_a$ (Teorema Thales).
+\end{proof}
+\begin{soal}
+    Segitiga $ABC$ mempunyai $AB=13$, $BC=14$, dan $CA=15$. Tentukan jarak antara pusat lingkaran luar $O$ dan titik tinggi $H$.
+\end{soal}
+\contohS{Luas segitiga $13$-$14$-$15$ adalah $84$, sehingga $R=\frac{abc}{4\cdot84}=\frac{2730}{336}=\frac{65}8$. Menurut akibat di atas,
+\[OH^2=9\cdot\frac{4225}{64}-(169+196+225)=\frac{38025-37760}{64}=\frac{265}{64}.\]
+Jadi, $OH=\frac{\sqrt{265}}8$.}
+\begin{soal}
+    Pada segitiga lancip $ABC$, $H$ titik tinggi dan $M$ titik tengah $BC$. Buktikan bahwa cermin $H$ terhadap $M$ terletak pada lingkaran luar segitiga $ABC$ dan adalah titik diametral dari $A$.
+\end{soal}
+\contohS{Dengan $O$ sebagai titik asal, cermin $H$ terhadap $M$ adalah $2\vec M-\vec H=(\vec B+\vec C)-(\vec A+\vec B+\vec C)=-\vec A$. Titik $-\vec A$ berjarak $R$ dari $O$ dan berseberangan dengan $A$, jadi titik itu adalah ujung lain diameter yang melalui $A$.}
+
+\section{Lingkaran Dalam dan Lingkaran Singgung Luar}\label{babincircle}
+Setiap segitiga mempunyai satu lingkaran dalam dan tiga lingkaran singgung luar. Panjang garis singgung dari titik sudut ke lingkaran-lingkaran ini dapat dinyatakan dengan setengah keliling $s$, dan pusat-pusatnya terhubung oleh Lemma \emph{Incenter-Excenter} yang sangat sering muncul di OSP dan OSN.
+\begin{definition}
+    Lingkaran dalam (\emph{incircle}) segitiga $ABC$ adalah lingkaran yang menyinggung ketiga sisi $\triangle ABC$.
+\end{definition} 
+\begin{definition}
+    Lingkaran singgung luar $A$ (\emph{$A$-excircle}) adalah lingkaran yang menyinggung perpanjangan $AB$, perpanjangan $AC$, dan ruas $BC$.
+\end{definition}
+\begin{definition}
+    $(ABC)$ menyatakan lingkaran luar dari $\triangle ABC$.
+\end{definition}
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.26]
+\coordinate[label=left:$B$] (A) at (0,0);
+\coordinate (A2) at (-3,0);
+\coordinate (A1) at (-4,-5);
+\coordinate [label=above:$A$](B) at (4,5);
+\coordinate (B1) at (8,10);
+\coordinate (B2) at (1,10);
+\coordinate[label=right:$C$] (C) at (7,0);
+\coordinate (C1) at (10,0);
+\coordinate (C2) at (10, -5);
+\draw (A)--(B)--(C)--(A);
+\draw (A1)--(B1) (B2)--(C2) (C1)--(A2);
+\bissectrice {B}{A}{C}{A5}
+\bissectrice {A}{B}{C}{B5}
+\bissectrice {A}{C}{B}{C5}
+\bissectrice {A1}{A}{C}{A3}
+\bissectrice {A2}{A}{B}{A4}
+\bissectrice {A}{C}{C2}{C3}
+\bissectrice {C1}{C}{B}{C4}
+\bissectrice {B1}{B}{C}{B3}
+\bissectrice {B2}{B}{A}{B4}
+\coordinate[label=0:$I_A$] (Oa) at (intersection 1 of A--A3 and C--C3);
+\node [draw=grafit] at (Oa) [circle through={($(A)!(Oa)!(C)$)}]{};
+\coordinate[label=-135:$I_C$] (Ob) at (intersection 1 of A--A4 and B4--B);
+\node [draw=grafit] at (Ob) [circle through={($(A)!(Ob)!(B)$)}]{};
+\coordinate[label=45:$I_B$] (Oc) at (intersection 1 of B3--B and C--C4);
+\node [draw=grafit] at (Oc) [circle through={($(B)!(Oc)!(C)$)}]{};
+\draw (Oa)--node[label=0:]{}($(A)!(Oa)!(C)$) (Ob)--node[label=45:]{}($(A)!(Ob)!(B)$) (Oc)--node[label=90:]{}($(B)!(Oc)!(C)$);
+\coordinate (O) at (intersection 1 of A5--A and B5--B);
+\draw (O)-- node[label=above:$I$]{}($(A)!(O)!(C)$);
+\node [draw=grafit] at (O) [circle through={($(A)!(O)!(C)$)}]{};
+\end{tikzpicture}
+    \caption{Lingkaran dalam dan ketiga lingkaran singgung luar.}
+    \label{fig:enter-label}
+\end{figure}
+\begin{enumerate}
+    \item Lingkaran berpusat $I$ adalah lingkaran dalam segitiga $ABC$.
+    \item Lingkaran berpusat $I_A$, $I_B$, dan $I_C$ berturut-turut adalah lingkaran singgung luar $A$, $B$, dan $C$.
+\end{enumerate}
+
+\subsection{Sifat Lingkaran Dalam}
+\begin{theorem}[Lingkaran dalam]
+    Lingkaran dalam yang berpusat di $I$ dari $\triangle ABC$ menyinggung $BC, CA,$ dan $AB$ berturut-turut di titik $D, E,$ dan $F$. Misalkan $r, a, b, c$ berturut-turut adalah panjang jari-jari lingkaran dalam $\triangle ABC,$ $BC, CA,$ dan $AB$. Maka:
+\begin{enumerate}[label=(\roman*).]
+    \item $r =\dfrac{[ABC]}{s}$ di mana $2s = a + b + c$.
+    \item $AE = AF = s - a, BD = BF = s - b,$ dan $CD = CF = s - c$.
+    \item $\angle BIC = 90^\circ +\dfrac{\angle BAC}{2}.$
+\end{enumerate}
+\begin{figure}[H]
+\begin{center}
+    \begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm]
+\draw  (2.,5.)-- (1.,1.);
+\draw (1.,1.)-- (6.,1.);
+\draw (6.,1.)-- (2.,5.);
+\draw (2.7331256880626404,2.3531836465727274) circle (1.3531836465727274cm);
+\draw [->,] (0.2,1.12) -- (1.4,5.32);
+\draw [->,] (1.4,5.32) -- (0.2,1.12);
+\draw [->,] (2.54,5.52) -- (6.62,1.58);
+\draw [->,] (6.62,1.58) -- (2.54,5.52);
+\draw [->,] (0.98,0.422) -- (5.98,0.422);
+\draw [->,] (5.98,0.422) -- (0.98,0.422);
+\draw [fill=grafit] (2.,5.) circle (1.5pt);
+\draw[color=grafit] (2.14,5.37) node {$A$};
+\draw [fill=grafit] (1.,1.) circle (1.5pt);
+\draw[color=grafit] (1.14,1.37) node {$B$};
+\draw [fill=grafit] (6.,1.) circle (1.5pt);
+\draw[color=grafit] (6.14,1.37) node {$C$};
+\draw [fill=grafit] (2.7331256880626404,2.3531836465727274) circle (1.5pt);
+\draw[color=grafit] (2.88,2.69) node {$I$};
+\draw [fill=grafit] (2.733125688062641,1.) circle (1.5pt);
+\draw[color=grafit] (2.88,1.33) node {$D$};
+\draw [fill=grafit] (3.6899710207449568,3.3100289792550432) circle (1.5pt);
+\draw[color=grafit] (3.82,3.65) node {$E$};
+\draw [fill=grafit] (1.420344722020797,2.6813788880831884) circle (1.5pt);
+\draw[color=grafit] (1.56,3.01) node {$F$};
+\draw[color=grafit] (3.5,0.131) node {$a$};
+\draw[color=grafit] (0.35,3.2) node {$c$};
+\draw[color=grafit] (5.,3.7) node {$b$};
+\draw [dash pattern=on 2pt off 2pt] (1.420344722020797,2.6813788880831884)-- (2.7331256880626404,2.3531836465727274);
+\draw [dash pattern=on 2pt off 2pt] (2.7331256880626404,2.3531836465727274)-- (2.733125688062641,1.);
+\draw [dash pattern=on 2pt off 2pt] (2.7331256880626404,2.3531836465727274)-- (3.6899710207449568,3.3100289792550432);
+\end{tikzpicture}
+\end{center}
+\caption{Sifat lingkaran dalam.}
+\end{figure}
+\end{theorem}
+\begin{proof}
+    \begin{enumerate}[label=(\roman*).]
+        \item Perhatikan bahwa 
+        \[\def\arraystretch{1.9}\begin{array}{rll}
+            [ABC] &=& [ABI] + [BCI] + [CAI]\\
+            &=&\dfrac{ra}{2}+\dfrac{rb}{2}+\dfrac{rc}{2}\\
+            &=&\dfrac{r(a+b+c)}{2}\\
+            \Longleftrightarrow r&=&\dfrac{2[ABC]}{a+b+c}\\
+            &=&\dfrac{[ABC]}{s}.
+        \end{array}\]
+        \item Perhatikan bahwa 
+        \[\begin{array}{rll}
+             AE&=&\sqrt{AI^2-IE^2}\\
+             &=&\sqrt{AI^2-r^2}\\
+             &=&\sqrt{AI^2-IF^2}\\
+             &=&AF.
+        \end{array}\]
+        Analog, $BD=BF$ dan $CD=CE$. Misalkan panjang $AE = AF = x, BD = BF = y,$ dan $CD = CF = z$. Kita peroleh sistem persamaan $x + y = c, y + z = a,$ dan $z + x = b$. Maka \[\begin{array}{rll}
+             x+2y+z&=&c+a\\
+             \Longleftrightarrow (x+y+z)+y&=&c+a\\
+             \Longleftrightarrow y&=&c+a-s\\
+             &=&(2s-b)-s\\
+             &=&s-b.
+        \end{array}\]
+        Analog untuk yang lainnya.
+        \item Perhatikan bahwa
+        \[\begin{array}{rll}
+             \angle BIC&=&\angle BID+\angle DIC\\
+             &=&(90^\circ-\angle IBD)+(90^\circ-\angle DCI)\\
+             &=&180^\circ-\dfrac{\angle ABC+\angle ACB}{2}\\
+             &=&180^\circ-\dfrac{180^\circ-\angle BAC}{2}\\
+             &=&90^\circ+\dfrac{\angle BAC}{2}.
+        \end{array}\]
+    \end{enumerate}
+\end{proof}
+\subsection{Sifat Lingkaran Singgung Luar}
+\begin{theorem}[Lingkaran singgung luar]
+    Lingkaran singgung luar $A$ dari $\triangle ABC$ menyinggung perpanjangan $AB$, $BC$, dan perpanjangan $AC$ berturut-turut di titik $X$, $Y$, dan $Z$. Misalkan $BC = a$, $CA = b$, dan $AB = c$, selain itu misalkan pula $r$ dan $r_A$ berturut-turut menyatakan jari-jari lingkaran dalam dan jari-jari lingkaran singgung luar $A$ dari $\triangle ABC$. Maka:
+\begin{itemize}
+    \item [(i).] $BI_A$ dan $CI_A$ berturut-turut adalah garis bagi luar $\angle B$ dan $\angle C$.
+    \item [(ii).] $AX = AZ = s$.
+    \item [(iii).] $AB + BY = AC + CY$.
+    \item [(iv).] $r_A = \dfrac{s}{s-a} r$.
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm,]
+\draw  (4.,4.) circle (2.cm);
+\draw  (4.,2.)-- (0.,2.);
+\draw (0.,2.)-- (2.4,5.2);
+\draw  (1.7394957983193275,4.319327731092438)-- (2.62,2.);
+\draw  (2.4,5.2)-- (4.,4.);
+\draw  (4.,4.)-- (4.,2.);
+\draw  (2.1302079804891267,3.2901564934625025)-- (4.,4.);
+\draw [fill=grafit] (4.,4.) circle (1.5pt);
+\draw[color=grafit] (4.19,4.42) node {$I_{A}$};
+\draw [fill=grafit] (4.,2.) circle (1.5pt);
+\draw[color=grafit] (4.14,2.37) node {$X$};
+\draw [fill=grafit] (0.,2.) circle (1.5pt);
+\draw[color=grafit] (0.14,2.37) node {$A$};
+\draw [fill=grafit] (2.4,5.2) circle (1.5pt);
+\draw[color=grafit] (2.54,5.53) node {$Z$};
+\draw [fill=grafit] (2.62,2.) circle (1.5pt);
+\draw[color=grafit] (2.76,2.37) node {$C$};
+\draw [fill=grafit] (1.7394957983193275,4.319327731092438) circle (1.5pt);
+\draw[color=grafit] (1.88,4.65) node {$B$};
+\draw [fill=grafit] (2.1302079804891267,3.2901564934625025) circle (1.5pt);
+\draw[color=grafit] (2.28,3.63) node {$Y$};
+\draw  (1.7394957983193275,4.319327731092438)-- (4.,4.);
+\draw  (4.,4.)-- (2.62,2.);
+\end{tikzpicture}
+    \caption{Lingkaran singgung luar $A$.}
+\end{figure}
+Catatan: $s=$ setengah keliling segitiga.
+\end{theorem}
+\begin{proof}
+    \begin{enumerate}[label=(\roman*).]
+        \item Perhatikan bahwa $I_AY=I_AX$, $\angle I_AYC=\angle I_AXC$, dan $I_AC$ berhimpit. Maka $\triangle I_AYC\cong \triangle I_AXC$, sehingga $\angle I_ACY=\angle I_ACX$. Analog untuk yang lainnya.
+        \item Perhatikan bahwa $BY=BZ$ dan $CY=CX$, sehingga $AX+AZ=(AB+BZ)+(AC+CX)=(AB+BY)+(AC+CY)=AB+AC+BC=2s.$ Ingat bahwa $AX=AZ$, sehingga $AX=AZ=s.$
+        \item Lihat (ii).
+        \item Perhatikan bahwa $[ABC]=rs$ dan
+        \[\begin{array}{rll}
+             [I_AZAX]&=&\dfrac{r_A\cdot AZ}{2}+\dfrac{r_A\cdot AX}{2} \\
+             & =  &r_A\cdot s.\end{array}\]
+        
+        Maka,
+        \[\def\arraystretch{1.8}\begin{array}{rll}
+             [ABC]+[ZBCXI_A]&=&r_A\cdot s\\
+             \Longleftrightarrow rs+\left(\dfrac{BZ\cdot I_AZ}{2}+\dfrac{BC\cdot I_AY}{2}+\dfrac{CX\cdot I_AX}{2}\right)&=&r_A\cdot s\\
+             \Longleftrightarrow rs+\left(BC\cdot r_A\right)&=&r_A\cdot s\\
+             \Longleftrightarrow rs&=&r_A(s-BC)\\
+             \Longleftrightarrow r_A&=&\dfrac{rs}{s-BC}\\
+             &=&\dfrac{rs}{s-a}.
+        \end{array}\]
+    \end{enumerate}
+\end{proof}
+\subsection{Lemma Pusat Lingkaran Dalam dan Singgung Luar}
+\begin{theorem}[Lemma \emph{Incenter-Excenter}]
+Diberikan $\triangle ABC$ dengan titik pusat lingkaran dalam $I$. Garis $AI$ memotong $(ABC)$ lagi di titik $D$, dan $I_A$ adalah pencerminan $I$ terhadap $D$. Maka
+\begin{enumerate}[label=(\roman*).]
+    \item $D$ titik pusat $(BIC)$.
+    \item $I_A$ adalah titik pusat lingkaran singgung luar $A$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+    Misalkan $\angle A = 2\alpha, \angle B = 2\beta,$ dan $\angle C = 2\gamma$. Perhatikan bahwa $\angle BAD=\angle DAC=\alpha\Longleftrightarrow \angle DBC=\angle DCB=\alpha$, sehingga $DB=DC$. Di lain sisi, $\angle BID=180^\circ-\angle BIA=180^\circ-(180^\circ-\alpha-\beta)=\alpha+\beta=\angle IBC+\angle CBD=\angle IBD$, sehingga $DB=DI$. Maka $DB=DI=DC$ yang artinya $D$ pusat $(BIC).$
+    \begin{center}
+        \begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm,scale=1.5]
+\draw [] (1.28,0.8842622950819681) circle (1.5557377049180334cm);
+\draw [,dotted] (2.7554098360655748,1.3777049180327876) circle (1.391494105342493cm);
+\draw [] (0.,0.)-- (1.7704918032786892,2.3606557377049193);
+\draw [] (1.7704918032786892,2.3606557377049193)-- (2.56,0.);
+\draw [] (2.56,0.)-- (0.,0.);
+\draw [] (0.,0.)-- (4.,2.);
+\draw [fill=grafit] (0.,0.) circle (1.pt);
+\draw[color=grafit] (0.14,0.253) node {$A$};
+\draw [fill=grafit] (4.,2.) circle (1.pt);
+\draw[color=grafit] (4.19,2.283) node {$I_A$};
+\draw [fill=grafit] (2.56,0.) circle (1.pt);
+\draw[color=grafit] (2.7,0.253) node {$C$};
+\draw [fill=grafit] (1.7704918032786892,2.3606557377049193) circle (1.pt);
+\draw[color=grafit] (1.92,2.576) node {$B$};
+\draw [fill=grafit] (1.5108196721311478,0.755409836065574) circle (1.pt);
+\draw[color=grafit] (1.66,1.0) node {$I$};
+\draw [fill=grafit] (2.7554098360655748,1.3777049180327876) circle (1.pt);
+\draw[color=grafit] (2.9,1.61) node {$D$};
+\end{tikzpicture}
+    \end{center}
+\end{proof}
+
+\section{Latihan Soal}
+\begin{latihan}
+
+\item[1] Pada segitiga $ABC$, $AB=6$, $AC=9$, $BC=10$. Garis bagi $\angle A$ memotong $BC$ di $D$. Tentukan $BD$.
+    \petunjuk{Angle Bisector Theorem.}
+    \sol{Menurut Angle Bisector Theorem, $BD:DC=AB:AC=6:9=2:3$. Karena $BD+DC=10$, diperoleh $BD=\frac25\cdot10=4$.}
+    \kunci{$4$.}
+\item[1] Panjang garis berat dari $A$ adalah $12$. Tentukan jarak $A$ ke titik berat.
+    \petunjuk{Perbandingan $2:1$.}
+    \sol{Titik berat membagi setiap garis berat dengan perbandingan $2:1$ dari titik sudut. Jadi, jarak $A$ ke titik berat adalah $\frac23\cdot12=8$.}
+    \kunci{$8$.}
+\item[1] Tentukan jari-jari lingkaran dalam segitiga siku-siku dengan sisi tegak $5$ dan $12$.
+    \petunjuk{Pada segitiga siku-siku, $r=\frac{a+b-c}2$; atau gunakan $[ABC]=rs$.}
+    \sol{Sisi miringnya $\sqrt{25+144}=13$. Luasnya $\frac12\cdot5\cdot12=30$ dan setengah kelilingnya $s=15$, sehingga $r=\frac{30}{15}=2$. (Pada segitiga siku-siku berlaku juga $r=\frac{a+b-c}2=\frac{5+12-13}2=2$.)}
+    \kunci{$2$.}
+\item[1] Segitiga sama sisi bersisi $6$. Tentukan jarak titik pusatnya ke setiap sisi, dan jari-jari lingkaran luarnya.
+    \petunjuk{Pada segitiga sama sisi, keempat titik istimewa berimpit dan membagi tinggi $2:1$.}
+    \sol{Pada segitiga sama sisi, semua titik istimewa berimpit di titik berat, yang membagi garis tinggi $3\sqrt3$ dengan perbandingan $2:1$. Jarak titik pusat ke setiap sisi adalah $r=\frac13\cdot3\sqrt3=\sqrt3$, dan jari-jari lingkaran luarnya $R=\frac23\cdot3\sqrt3=2\sqrt3$.}
+    \kunci{$r=\sqrt3$, $R=2\sqrt3$.}
+\item[1] Pada segitiga $ABC$, $AB=AC$ dan $\angle A=40^\circ$. Tentukan $\angle BIC$ dan $\angle BOC$.
+    \petunjuk{Rumus sudut tidak bergantung pada bentuk segitiga selama segitiganya lancip.}
+    \sol{Rumus $\angle BIC=90^\circ+\frac12\angle A$ memberi $\angle BIC=90^\circ+20^\circ=110^\circ$. Sudut pusat $\angle BOC=2\angle A=80^\circ$.}
+    \kunci{$110^\circ$ dan $80^\circ$.}
+\item[1] Pada segitiga $ABC$, $\angle A=70^\circ$ dan $\angle B=60^\circ$. Tentukan $\angle BIC$, $\angle BOC$, dan $\angle BHC$.
+    \petunjuk{Segitiganya lancip. Pakai rumus pada Teorema di awal bab.}
+    \sol{Dengan $\angle A=70^\circ$: $\angle BIC=90^\circ+\frac12\angle A=125^\circ$, $\angle BOC=2\angle A=140^\circ$, dan $\angle BHC=180^\circ-\angle A=110^\circ$. Segitiga ini lancip ($\angle C=50^\circ$), jadi ketiga rumus berlaku.}
+    \kunci{$125^\circ$, $140^\circ$, $110^\circ$.}
+\item[1] Segitiga $ABC$ mempunyai $AB=AC=5$ dan $BC=6$. Tentukan $r$ dan $R$.
+    \petunjuk{$[ABC]=rs=\frac{abc}{4R}$.}
+    \sol{Garis tinggi ke alas membagi alas menjadi dua ruas sepanjang $3$, sehingga tingginya $\sqrt{25-9}=4$ dan luasnya $12$. Dengan setengah keliling $s=8$, $r=\frac{12}8=\frac32$. Dari $[ABC]=\frac{abc}{4R}$ diperoleh $R=\frac{5\cdot5\cdot6}{4\cdot12}=\frac{25}8$.}
+    \kunci{$r=\frac32$, $R=\frac{25}8$.}
+\item[1] \textbf{(KSN-K 2021)} Diberikan segitiga ABC dengan panjang $AB = 6, BC = 7$, dan $CA = 8$. Jika $I$ adalah titik potong ketiga garis bagi segitiga $ABC$, tentukan $AI^2$.
+		\petunjuk{Gunakan $AI^2=\frac{bc(s-a)}{s}$, atau $AI=\frac{r}{\sin\frac A2}$.}
+    \kunci{$16$}
+    \sol{Dengan $a=7$, $b=8$, $c=6$, $s=\frac{21}{2}$. Rumus $AI^2=\frac{bc(s-a)}{s}$ (dari $AI=\frac{s-a}{\cos\frac A2}$ dan $\cos^2\frac A2=\frac{s(s-a)}{bc}$) memberi $AI^2=\frac{48\cdot\frac72}{\frac{21}{2}}=16$.}
+\item[1u] Buktikan bahwa pada segitiga siku-siku, titik tinggi berimpit dengan titik sudut siku-siku dan titik pusat lingkaran luar adalah titik tengah sisi miring.
+    \petunjuk{Kedua sisi tegak sudah adalah garis tinggi. Gunakan sudut keliling $90^\circ$.}
+    \sol{Jika $\angle C=90^\circ$, maka $CA\perp CB$, jadi $CA$ dan $CB$ masing-masing garis tinggi dari $B$ dan dari $A$, dan keduanya bertemu di $C$. Sudut keliling $\angle ACB=90^\circ$ menghadap diameter, jadi $AB$ diameter lingkaran luar dan pusatnya titik tengah $AB$.}
+\item[2] Tentukan jarak $OI$ pada segitiga dengan sisi $13$, $14$, $15$.
+    \petunjuk{Dari Subbab~\ref{babluas}, $r=4$ dan $R=\frac{65}8$. Gunakan rumus Euler.}
+    \sol{Kita pakai Euler's Theorem untuk jarak $OI$: $OI^2=R(R-2r)$. Segitiga $13$-$14$-$15$ mempunyai luas $84$ dan $s=21$, sehingga $r=\frac{84}{21}=4$ dan $R=\frac{13\cdot14\cdot15}{4\cdot84}=\frac{65}8$. Jadi, $OI^2=\frac{65}8\left(\frac{65}8-8\right)=\frac{65}{64}$ dan $OI=\frac{\sqrt{65}}8$.}
+    \kunci{$\frac{\sqrt{65}}8$.}
+\item[2] Pada segitiga siku-siku dengan sisi $6$, $8$, $10$, tentukan $OH$ dan $OG$.
+    \petunjuk{Titik tinggi segitiga siku-siku adalah titik sudut siku-sikunya.}
+    \sol{Segitiga ini siku-siku; misalkan sudut siku-sikunya di $C$ dan $M$ titik tengah sisi miring $AB$. Titik tinggi berimpit dengan $C$, dan pusat lingkaran luar adalah $M$, seperti pada latihan tentang segitiga siku-siku di atas. Jadi, $OH=MC$, yaitu garis berat ke sisi miring, yang panjangnya setengah sisi miring: $OH=5$. Titik berat $G$ terletak pada garis berat $CM$ dengan $GM=\frac13CM$, sehingga $OG=\frac53$. Ini sesuai dengan sifat garis Euler, $OG=\frac13OH$.}
+    \kunci{$OH=5$, $OG=\frac53$.}
+\item[2] Pada segitiga $ABC$, $AB=4$, $AC=5$, $BC=6$. Garis bagi dari $A$ memotong $BC$ di $D$. Tentukan $AI:ID$.
+    \petunjuk{Pakai Angle Bisector Theorem dua kali: pada segitiga $ABC$ lalu pada segitiga $ABD$.}
+    \sol{$BD=\frac4{9}\cdot6=\frac83$. Di segitiga $ABD$, $BI$ membagi $\angle B$, jadi $\frac{AI}{ID}=\frac{AB}{BD}=\frac{4}{8/3}=\frac32$. Secara umum $\frac{AI}{ID}=\frac{b+c}a$.}
+    \kunci{$3:2$.}
+\item[2] Diberikan segitiga $ABC$ dengan panjang sisi $5, 6,$ dan $7$. Titik-titik $D, E, F$ berturut-turut adalah titik singgung lingkaran dalam segitiga $ABC$ dengan ketiga sisinya. Tentukan luas segitiga $DEF$.
+		\petunjuk{Kurangkan luas tiga segitiga di pojok, atau gunakan $[DEF]=\frac{r^2}{2}(\sin A+\sin B+\sin C)$.}
+    \kunci{$\frac{48\sqrt6}{35}$}
+    \sol{$s=9$ dan luasnya $L=\sqrt{9\cdot4\cdot3\cdot2}=6\sqrt6$, sehingga $r=\frac{L}{s}=\frac{2\sqrt6}{3}$ dan $R=\frac{abc}{4L}=\frac{35}{4\sqrt6}$. Karena $\angle EIF=180^\circ-A$ dan seterusnya, $[DEF]=\frac{r^2}{2}(\sin A+\sin B+\sin C)=\frac{r^2}{2}\cdot\frac{a+b+c}{2R}=\frac{r^2s}{2R}$. Jadi, $[DEF]=\frac{\frac83\cdot9}{2\cdot\frac{35}{4\sqrt6}}=\frac{48\sqrt6}{35}$.}
+\item[2] \textbf{(MaQC 2021)} Diberikan segitiga $ABC$ dengan $\angle BAC = 50^\circ$ dan $\angle ACB = 70^\circ.$ Garis bagi $\angle BAC$ memotong lingkaran luar di titik $M$, serta $I$ merupakan perpotongan garis-garis bagi segitiga dari $ABC$. Titik $N$ adalah titik tengah $BI$, tentukan besar dari $\angle IMN$.
+		\petunjuk{Lemma \emph{Incenter-Excenter}: $MI=MB$.}
+\petunjuk{$N$ titik tengah $BI$, sehingga $MN\perp BI$.}
+    \kunci{$35^\circ$}
+    \sol{Maka $\angle ABC=60^\circ$. Titik $M$ titik tengah busur $BC$ yang tidak memuat $A$, sehingga menurut Lemma \emph{Incenter-Excenter} $MB=MI$. Karena $N$ titik tengah $BI$, $MN$ membagi dua $\angle BMI$. Sudut $\angle BMI=\angle BMA=\angle BCA=70^\circ$ (menghadap busur $AB$ yang sama). Jadi, $\angle IMN=35^\circ$.}
+\item[2] Panjang jari-jari lingkaran singgung luar $A$, $B$, dan $C$ dari segitiga $ABC$ berturut-turut adalah $2, 3$, dan $6.$ Tentukan panjang jari-jari lingkaran dalam segitiga $ABC$.
+		\petunjuk{Gunakan $\frac1r=\frac1{r_a}+\frac1{r_b}+\frac1{r_c}$.}
+    \kunci{$1$}
+    \sol{Karena $r_a=\frac{L}{s-a}$ dan seterusnya, $\frac1{r_a}+\frac1{r_b}+\frac1{r_c}=\frac{(s-a)+(s-b)+(s-c)}{L}=\frac{s}{L}=\frac1r$. Jadi, $\frac1r=\frac12+\frac13+\frac16=1$, dan $r=1$.}
+\item[2] Diberikan $I$ titik pusat lingkaran dalam dari segitiga $ABC$. Garis bagi $\angle ACB$ memotong $AB$ dan lingkaran luar $ABC$ berturut-turut di titik $L$ dan $D$. Jika $LI = 2$ dan $LD = 3$, tentukan panjang $IC$.
+		\petunjuk{Lemma \emph{Incenter-Excenter}: $DI=DA=DB$.}
+\petunjuk{$\triangle DAL\sim\triangle DCA$, sehingga $DA^2=DL\cdot DC$.}
+    \kunci{$\frac{10}{3}$}
+    \sol{Urutan titik pada garis bagi adalah $C,I,L,D$, sehingga $DI=5$. Menurut Lemma \emph{Incenter-Excenter}, $DA=DI=5$. Karena $\angle DAL=\angle DAB=\angle DCB=\angle DCA$ dan $\angle D$ bersama, $\triangle DAL\sim\triangle DCA$, sehingga $DA^2=DL\cdot DC$. Maka $DC=\frac{25}{3}$. Jadi, $IC=DC-DI=\frac{25}{3}-5=\frac{10}{3}$.}
+\item[2] \textbf{(CHMMC 2012)} Pada segitiga $ABC$, garis bagi $\angle A$ memotong garis sumbu $BC$ di titik $D$. Garis bagi $\angle B$ memotong garis sumbu $AC$ di titik $E$. Misalkan $F$ perpotongan kedua garis sumbu $BC$ dan $AC$. Jika $\angle A>\angle B>\angle C$, $\angle ADF = 5^\circ$, $\angle BEF = 10^\circ$, dan $AC = 3$, tentukan panjang $DF$.
+		\petunjuk{Garis bagi $\angle A$ dan garis sumbu $BC$ berpotongan pada lingkaran luar, di titik tengah busur $BC$.}
+\petunjuk{Dari petunjuk sebelumnya, $D$ dan $E$ pada lingkaran luar dan $F$ pusatnya; nyatakan sudut-sudutnya dalam $A,B,C$.}
+    \kunci{$\sqrt3$}
+    \sol{Garis bagi $\angle A$ dan garis sumbu $BC$ berpotongan di titik tengah busur $BC$, jadi $D$ pada lingkaran luar; serupa untuk $E$, dan $F=O$ pusat lingkaran luar, sehingga $DF=R$. Segitiga $AOD$ sama kaki, dan $\angle OAD$ adalah sudut antara $AO$ dan garis bagi, yaitu $\frac{B-C}{2}$. Jadi, $B-C=10^\circ$; serupa, $\angle BEF=\frac{A-C}{2}$ memberi $A-C=20^\circ$. Dengan $A+B+C=180^\circ$ diperoleh $C=50^\circ$, $B=60^\circ$, $A=70^\circ$. Jadi, $DF=R=\frac{AC}{2\sin B}=\frac{3}{\sqrt3}=\sqrt3$.}
+\item[2] \textbf{(HMMT 2011)} Diberikan segiempat tali busur $ABCD$ dan panjang $BC = CD = 2$. Misalkan $I$ titik pusat lingkaran dalam segitiga $ABD$. Jika panjang $AI = 2$, tentukan panjang minimum dari $BD$.
+		\petunjuk{Karena $BC=CD$, $AC$ membagi $\angle BAD$.}
+\petunjuk{Nyatakan $BD$ dalam sudut, lalu tentukan nilai minimumnya.}
+    \kunci{$2\sqrt3$}
+    \sol{Karena $BC=CD$, titik $C$ titik tengah busur $BD$, sehingga $C$ terletak pada garis bagi $\angle BAD$ dan menurut Lemma \emph{Incenter-Excenter} $CI=CB=2$. Maka $AC=AI+IC=4$. Misalkan $\angle BAC=\angle CAD=\theta$. Menurut aturan sinus, $2=BC=2R\sin\theta$ dan $BD=2R\sin2\theta=4\cos\theta$. Karena $AC=4\le2R=\frac{2}{\sin\theta}$, $\sin\theta\le\frac12$, sehingga $\cos\theta\ge\frac{\sqrt3}{2}$ dan $BD\ge2\sqrt3$. Kesamaan terjadi saat $AC$ diameter ($\theta=30^\circ$). Jadi, nilai minimumnya $2\sqrt3$.}
+\item[2] \textbf{(HMMT 2013)} Diberikan segitiga $ABC$ yang memenuhi $2BC = AB + AC$ serta memiliki titik pusat lingkaran dalam $I$ dan lingkaran luar $\omega$. Misalkan $D$ adalah perpotongan $AI$ dan $\omega$ di mana $A \ne D$. Tentukan $\dfrac{AI}{ID}$.
+		\petunjuk{Gunakan Ptolemy pada $ABDC$ dan $DB=DC=DI$.}
+\petunjuk{Dari petunjuk sebelumnya, diperoleh $AD\cdot BC=DB(AB+AC)=2DB\cdot BC$.}
+    \kunci{$1$}
+    \sol{Titik $D$ titik tengah busur $BC$, sehingga $DB=DC=DI$ (Lemma \emph{Incenter-Excenter}). Ptolemy pada $ABDC$: $AD\cdot BC=AB\cdot DC+AC\cdot DB=DB(AB+AC)=2DB\cdot BC$. Maka $AD=2DB=2DI$, sehingga $AI=AD-DI=DI$. Jadi, $\frac{AI}{ID}=1$.}
+\item[2] \textbf{(OMO 2014)} Pada segitiga $ABC$, diketahui panjang $AB = 3, AC = 5,$ dan $BC = 7.$ Misalkan $E$ refleksi $A$ terhadap $BC$, dan garis $BE$ berpotongan dengan lingkaran luar $ABC$ sekali lagi di titik $D$. Jika I titik pusat lingkaran dalam segitiga $ABD$, tentukan $\cos \angle AEI$.
+		\petunjuk{Aturan cosinus memberi $\angle BAC=120^\circ$.}
+\petunjuk{Tentukan letak $D$ memanfaatkan pencerminan terhadap $BC$, lalu gunakan sifat titik pusat lingkaran dalam.}
+    \kunci{$\frac{3\sqrt{21}}{14}$}
+    \sol{Karena $E$ pencerminan $A$ terhadap $BC$, $\angle CBD=\angle CBE=\angle ABC$, jadi $BC$ membagi dua $\angle ABD$ dan $C$ titik tengah busur $AD$. Menurut Lemma \emph{Incenter-Excenter}, $I$ terletak pada $BC$ dengan $CI=CA=5$, sehingga $BI=2$. Dengan $B=(0,0)$ dan $C=(7,0)$: $A=\left(\frac{33}{14},\frac{15\sqrt3}{14}\right)$, $E=\left(\frac{33}{14},-\frac{15\sqrt3}{14}\right)$, $I=(2,0)$. Maka $\vec{EA}=\left(0,\frac{15\sqrt3}{7}\right)$ dan $\vec{EI}=\left(-\frac5{14},\frac{15\sqrt3}{14}\right)$ dengan $|\vec{EI}|=\frac{10\sqrt7}{14}$. Jadi, $\cos\angle AEI=\frac{15\sqrt3/14}{10\sqrt7/14}=\frac{3\sqrt{21}}{14}$.}
+\item[2] \textbf{(KTOM Agustus 2015)} Misalkan $I$ adalah titik pusat lingkaran dalam segitiga $ABC$ dan $O$ adalah titik pusat lingkaran singgung luar $B$. Jika $BI = 12, OI = 18$, dan $BC = 15$, hitung panjang $AB$.
+		\petunjuk{$B$, $I$, dan $O$ segaris (garis bagi $\angle B$), dan $A,C,I,O$ terletak pada lingkaran berdiameter $IO$.}
+\petunjuk{Tunjukkan $\triangle BAI\sim\triangle BOC$, sehingga $BA\cdot BC=BI\cdot BO$.}
+    \kunci{$24$}
+    \sol{Titik $B$, $I$, $O$ segaris pada garis bagi $\angle B$, dengan $BO=BI+IO=30$. Garis bagi dalam dan luar di $A$ saling tegak lurus, sehingga $\angle IAO=90^\circ$; serupa $\angle ICO=90^\circ$. Jadi, $A$ dan $C$ terletak pada lingkaran berdiameter $IO$. Lingkaran ini simetris terhadap garis $BO$, sehingga pencerminan $C'$ dari $C$ terhadap $BO$ terletak pada lingkaran dan pada garis $BA$, dengan $BC'=BC$. Power of a Point di $B$: $BA\cdot BC'=BI\cdot BO$, yaitu $15\,BA=12\cdot30$. Jadi, $AB=24$.}
+\item[2] \textbf{(KTOM September 2020)} Pada segitiga $ABC$ dengan $AB=13$, $BC=14$, dan $CA=15$, titik $I$ adalah pusat lingkaran dalam. Garis melalui $I$ yang sejajar $BC$ memotong $AB$ dan $CA$ di $D$ dan $E$. Jika $\frac{[ADE]}{[BCED]}=\frac mn$ dalam bentuk paling sederhana, tentukan $m+n$.
+    \petunjuk{Jarak $I$ ke $BC$ adalah $r$. Segitiga $ADE$ sebangun dengan $ABC$ dengan rasio $\frac{h_a-r}{h_a}$.}
+    \sol{Luas segitiga $ABC$ adalah $84$ dan setengah kelilingnya $21$, jadi $r=\frac{84}{21}=4$ dan tinggi dari $A$ adalah $h_a=\frac{2\cdot84}{14}=12$.
+
+    Karena $DE\parallel BC$, segitiga $ADE$ sebangun dengan $ABC$. Jarak $A$ ke $DE$ adalah $h_a-r=8$, sehingga rasio kesebangunannya $\frac8{12}=\frac23$ dan $[ADE]=\frac49[ABC]$. Akibatnya $[BCED]=\frac59[ABC]$, dan
+    \[\frac{[ADE]}{[BCED]}=\frac45.\]
+    Jadi, $m+n=9$.}
+    \kunci{$9$.}
+\item[2] \textbf{(NIMO 2016)} Segitiga siku-siku $ABC$ mempunyai hipotenusa $AB=26$ dan jari-jari lingkaran dalam $5$. Nilai terbesar $BC$ yang mungkin dapat ditulis $m+\sqrt n$ dengan $m,n$ bilangan asli. Tentukan $100m+n$.
+    \petunjuk{Pada segitiga siku-siku dengan kaki $a,b$ dan hipotenusa $c$, jari-jari lingkaran dalam adalah $\frac{a+b-c}2$.}
+    \sol{Misalkan kakinya $a$ dan $b$. Jari-jari lingkaran dalam segitiga siku-siku adalah $\frac{a+b-26}2=5$, jadi $a+b=36$. Bersama $a^2+b^2=676$ diperoleh $ab=\frac{36^2-676}2=310$. Maka $a$ dan $b$ adalah akar $t^2-36t+310=0$, yaitu $18\pm\sqrt{14}$. Jadi, $BC$ terbesar adalah $18+\sqrt{14}$ dan $100m+n=1814$.}
+    \kunci{$1814$}
+\item[2u] Buktikan bahwa pada segitiga lancip $ABC$ dengan titik tinggi $H$, cerminan $H$ terhadap $BC$ terletak pada lingkaran luar segitiga $ABC$.
+    \petunjuk{Misalkan $H'$ cerminan itu. Maka $\angle BH'C=\angle BHC=180^\circ-\angle A$.}
+    \sol{Cerminan mempertahankan sudut, sehingga $\angle BH'C=\angle BHC=180^\circ-\angle BAC$. Karena $H'$ dan $A$ berada pada sisi berlawanan dari $BC$, segiempat $ABH'C$ mempunyai sudut berhadapan berjumlah $180^\circ$, jadi siklis.}
+\item[2u] Jika lingkaran dalam dan lingkaran singgung luar $A$ dari segitiga $ABC$ menyinggung $BC$ berturut-turut di titik $P$ dan $Q$, buktikan panjang $BP = CQ$.
+		\petunjuk{$BP=s-b$. Hitung $CQ$ dengan rumus panjang garis singgung lingkaran singgung luar.}
+    \sol{Untuk lingkaran dalam, $BP=s-b$. Misalkan lingkaran singgung luar $A$ menyinggung perpanjangan $AB$, perpanjangan $AC$, dan $BC$ di $X$, $Y$, $Q$. Panjang garis singgung dari satu titik sama: $AX=AY$, $BX=BQ$, $CY=CQ$. Maka $AX+AY=(AB+BQ)+(AC+CQ)=a+b+c=2s$, sehingga $AY=s$ dan $CQ=CY=AY-AC=s-b$. Jadi, $BP=CQ$.}
+\item[2u] Segitiga $ABC$ mempunyai $\angle A=60^\circ$. Buktikan bahwa $B$, $C$, $O$, $I$, $H$ terletak pada satu lingkaran (dengan asumsi segitiga lancip).
+    \petunjuk{Hitung $\angle BOC$, $\angle BIC$, dan $\angle BHC$.}
+    \sol{$\angle BOC=120^\circ$, $\angle BIC=90^\circ+30^\circ=120^\circ$, dan $\angle BHC=180^\circ-60^\circ=120^\circ$. Ketiga titik $O,I,H$ berada di sisi yang sama dari $BC$ dengan $A$ dan melihat $BC$ dengan sudut sama, sehingga semuanya pada satu busur lingkaran melalui $B$ dan $C$.}
+\item[2u] Buktikan bahwa jika titik berat dan titik pusat lingkaran dalam suatu segitiga berimpit, maka segitiga itu sama sisi.
+    \petunjuk{Jika $G=I$, garis berat dari $A$ juga garis bagi $\angle A$.}
+    \sol{Garis berat dari $A$ melalui $G=I$, jadi juga merupakan garis bagi sudut $A$, dan memotong $BC$ di titik tengahnya $M$. Angle Bisector Theorem memberi $\frac{AB}{AC}=\frac{BM}{MC}=1$, jadi $AB=AC$. Dengan cara yang sama $BA=BC$, sehingga segitiga sama sisi.}
+    %%TAMBAHAN-v3-latihan
+\item[2u] \textbf{(Olimpiade.org)} Segitiga lancip $ABC$ mempunyai titik tinggi $H$ dan titik pusat lingkaran dalam $I$. Buktikan bahwa $A$, $B$, $H$, $I$ terletak pada satu lingkaran jika dan hanya jika $\angle ACB=60^\circ$.
+    \petunjuk{Hitung $\angle AHB$ dan $\angle AIB$ dalam $\angle C$.}
+    \sol{Pada segitiga lancip, $H$ dan $I$ terletak di dalam segitiga, jadi sepihak terhadap $AB$. Keempat titik itu konsiklik jika dan hanya jika $\angle AHB=\angle AIB$. Diketahui $\angle AHB=180^\circ-\angle C$ dan $\angle AIB=90^\circ+\frac12\angle C$. Keduanya sama jika dan hanya jika $90^\circ=\frac32\angle C$, yaitu $\angle C=60^\circ$. \qed}
+\item[3] \textbf{(IMO 1992)} Pada bidang, diberikan lingkaran $\omega$, garis $\ell$ yang menyinggung $\omega$, dan titik $M$ pada $\ell$. Tentukan tempat kedudukan semua titik $P$ yang memenuhi sifat berikut: terdapat dua titik $Q, R$ pada $\ell$ sehingga $M$ adalah titik tengah $QR$ dan $\omega$ adalah lingkaran dalam segitiga $PQR$.
+		\petunjuk{Titik singgung lingkaran dalam dan lingkaran singgung luar pada $QR$ simetris terhadap titik tengah $M$.}
+\petunjuk{Gunakan homoteti berpusat di $P$ yang memetakan lingkaran dalam ke lingkaran singgung luar.}
+    \kunci{Sinar terbuka dari $T^*$ menjauhi $\ell$ pada garis $ST^*$ (lihat penyelesaian).}
+    \sol{Misalkan $\omega$ menyinggung $\ell$ di $T$, $T^*$ titik pada $\omega$ yang diametral dengan $T$, dan $S$ pencerminan $T$ terhadap $M$. Jika $\omega$ lingkaran dalam $\triangle PQR$, lingkaran singgung luar di hadapan $P$ menyinggung $QR$ di titik yang simetris dengan $T$ terhadap titik tengah $QR$, yaitu di $S$. Homoteti berpusat $P$ yang memetakan lingkaran dalam ke lingkaran singgung luar itu memetakan $T^*$ (titik dengan garis singgung sejajar $QR$ yang lebih dekat ke $P$) ke $S$. Jadi, $P$, $T^*$, $S$ segaris dan $P$ terletak pada perpanjangan $ST^*$ melewati $T^*$. Sebaliknya, untuk setiap $P$ pada sinar itu (selain $T^*$), kedua garis singgung dari $P$ ke $\omega$ memotong $\ell$ di $Q$, $R$, dan lingkaran singgung luarnya menyinggung $\ell$ di $S$, sehingga titik tengah $QR$ adalah titik tengah $TS$, yaitu $M$. Jadi, tempat kedudukannya adalah sinar terbuka dari $T^*$ pada garis $ST^*$, menjauhi $\ell$.}
+\item[3] \textbf{(USAMO 1999)} Misalkan $ABCD$ trapesium sama kaki dengan $AB \parallel CD$. Lingkaran dalam $\omega$ dari segitiga $BCD$ menyinggung $CD$ di $E$. Misalkan $F$ titik pada garis bagi (dalam) $\angle DAC$ sehingga $EF \perp CD$. Lingkaran luar segitiga $ACF$ memotong garis $CD$ di $C$ dan $G$. Buktikan bahwa segitiga $AFG$ sama kaki.
+		\petunjuk{Tunjukkan $F$ adalah pusat lingkaran singgung yang tepat dari $\triangle ACD$.}
+\petunjuk{$\triangle BCD$ dan $\triangle ADC$ kongruen (pencerminan).}
+    \sol{Karena trapesium sama kaki, $BD=AC$ dan $BC=AD$. Titik singgung $E$ memenuhi $DE=\frac{DB+DC-BC}{2}=\frac{AC+CD-AD}{2}$, dan ini tepat panjang dari $D$ ke titik singgung lingkaran singgung luar di hadapan $A$ dari $\triangle ACD$ pada $CD$. Pusat lingkaran singgung luar itu terletak pada garis bagi dalam $\angle DAC$ dan pada garis tegak lurus $CD$ di titik singgungnya; jadi pusat itu adalah $F$. Akibatnya $CF$ garis bagi luar $\angle ACD$.
+
+    Letak $G$ pada garis $CD$ (di dalam segmen $CD$ atau pada perpanjangannya) tidak diketahui, jadi kita memakai \emph{sudut berarah}: $\measuredangle(\ell,m)$ menyatakan besar rotasi berlawanan arah jarum jam yang membawa garis $\ell$ ke garis $m$, dihitung modulo $180^\circ$. Dengan notasi ini, empat titik $A,C,F,G$ terletak pada satu lingkaran jika dan hanya jika $\measuredangle(CF,CG)=\measuredangle(AF,AG)$, apa pun urutan keempat titik itu pada lingkaran. Karena $A,C,F,G$ konsiklik dan $G$ pada garis $CD$,
+    \[\measuredangle(AF,AG)=\measuredangle(CF,CG)=\measuredangle(CF,CD),\qquad \measuredangle(GA,GF)=\measuredangle(CA,CF).\]
+    Garis bagi luar $CF$ adalah sumbu simetri pasangan garis $CA$ dan $CD$, sehingga $\measuredangle(CA,CF)=\measuredangle(CF,CD)$. Jadi, $\measuredangle(AF,AG)=\measuredangle(GA,GF)$. Untuk segitiga $AFG$ ini berarti sudut dalam di $A$ dan di $G$ sama besar atau berjumlah $180^\circ$; kemungkinan kedua mustahil dalam segitiga. Jadi, $\angle FAG=\angle FGA$, sehingga $FA=FG$ dan $\triangle AFG$ sama kaki. \qed}
+\item[3] \textbf{(ISL 2005)} Pada segitiga $ABC$ yang memenuhi $AB + BC = 3AC$, lingkaran dalamnya berpusat di $I$ dan menyinggung sisi $AB$ dan $BC$ berturut-turut di $D$ dan $E$. Misalkan $K$ dan $L$ berturut-turut adalah pencerminan $D$ dan $E$ terhadap $I$. Buktikan bahwa segiempat $ACKL$ adalah segiempat tali busur.
+		\petunjuk{$AB+BC=3AC$ setara dengan $s=2b$. Hitung $AD$ dan $CE$.}
+\petunjuk{Cari titik pada lingkaran dalam yang membuat sudut $\angle AKC$ dan $\angle ALC$ mudah dihitung.}
+    \sol{Dengan $a=BC$, $b=CA$, $c=AB$, syaratnya $a+c=3b$, yaitu $s=2b$ dan $s-b=b=\frac s2$. Dari $r^2s=(s-a)(s-b)(s-c)$ diperoleh $(s-a)(s-c)=2r^2$. Pada segitiga siku-siku $ADK$ ($DK$ diameter, $DK\perp AB$): $\tan\angle DAK=\frac{2r}{s-a}=\frac{s-c}{r}=\cot\frac C2$, sehingga $\angle DAK=90^\circ-\frac C2$ dan $\angle AKI=\angle AKD=\frac C2=\angle ACI$. Karena $\angle DAK>\frac A2=\angle DAI$, titik $K$ dan $C$ sepihak terhadap $AI$, sehingga $A,I,K,C$ siklis. Dengan cara yang sama ($\tan\angle ECL=\frac{2r}{s-c}=\cot\frac A2$), $\angle CLI=\frac A2=\angle CAI$, sehingga $L$ juga pada lingkaran $AIC$. Jadi, $A,C,K,L$ terletak pada satu lingkaran.}
+\item[3] \textbf{(Tournament of Towns 2003)} Segitiga $ABC$ mempunyai titik tinggi $H$, titik pusat lingkaran dalam $I$, dan titik pusat lingkaran luar $O$. Misalkan $K$ adalah titik singgung lingkaran dalam dengan $BC$. Jika $IO$ sejajar $BC$, buktikan bahwa $AO$ sejajar $HK$.
+		\petunjuk{$IO\parallel BC$ berarti jarak $O$ ke $BC$ sama dengan $r$, yaitu $R\cos A=r$.}
+\petunjuk{Gunakan $AH=2R\cos A=2r$.}
+    \sol{Jarak $O$ ke $BC$ sama dengan $R\cos A$, dan karena $IO\parallel BC$, jarak itu sama dengan $r$; jadi $\cos A>0$ dan $AH=2R\cos A=2r$. Misalkan $K'$ titik pada lingkaran dalam yang diametral dengan $K$. Vektor $\vec{AH}$ dan $\vec{K'K}$ sama-sama tegak lurus $BC$, mengarah ke $BC$, dan panjangnya $2r$; jadi $AHKK'$ jajargenjang dan $HK\parallel AK'$. Homoteti berpusat $A$ yang memetakan lingkaran dalam ke lingkaran singgung luar $A$ memetakan $K'$ ke titik singgung $T$ lingkaran singgung luar pada $BC$, sehingga $A,K',T$ segaris. Karena $BK=s-b$ dan $BT=s-c$, titik tengah $K'T$ berada di atas titik tengah $BC$ dan berjarak $r$ dari $BC$, yaitu tepat $O$. Jadi, $O$ terletak pada garis $AK'$, sehingga $AO\parallel HK$.}
+\item[3] \textbf{(Olimpiade.org)} Pada segitiga $ABC$ dengan $AB>AC$, garis bagi dari $B$ memotong $AC$ di $P$, garis bagi dari $C$ memotong $AB$ di $Q$, dan keduanya berpotongan di $I$. Jika $IP=IQ$, tentukan besar $\angle A$.
+    \petunjuk{Law of Sines pada segitiga $AIP$ dan $AIQ$ memberi $\sin\angle API=\sin\angle AQI$.}
+    \petunjuk{Jika kedua sudut sama, segitiga sama kaki. Jika berpelurus, $APIQ$ tali busur.}
+    \sol{Jawabannya $\angle A=60^\circ$.
+
+    Garis $AI$ membagi dua sudut $A$. Law of Sines pada segitiga $AIP$ dan $AIQ$:
+    \[\frac{IP}{\sin\frac A2}=\frac{AI}{\sin\angle API},\qquad\frac{IQ}{\sin\frac A2}=\frac{AI}{\sin\angle AQI}.\]
+    Karena $IP=IQ$, $\sin\angle API=\sin\angle AQI$, jadi kedua sudut sama atau berpelurus.
+
+    Sudut luar memberi $\angle API=\angle C+\frac B2$ dan $\angle AQI=\angle B+\frac C2$. Jika keduanya sama, maka $\frac C2=\frac B2$ dan $AB=AC$, bertentangan dengan $AB>AC$. Jadi, keduanya berpelurus, sehingga $APIQ$ segi empat tali busur dan $\angle PIQ=180^\circ-\angle A$. Padahal $\angle PIQ=\angle BIC=90^\circ+\frac A2$. Dari $180^\circ-\angle A=90^\circ+\frac A2$ diperoleh $\angle A=60^\circ$.}
+    \kunci{$60^\circ$}
+\end{latihan}

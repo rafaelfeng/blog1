@@ -1,0 +1,711 @@
+% !TEX root = ../buku-guru.tex
+\chapter{Ketaksamaan Dasar: Kuadrat dan Rataan}\label{babketaksamaan}
+\isibab
+\section{Pengantar}
+Ketaksamaan adalah topik aljabar yang paling sering muncul di OSP dan OSN. Bab ini membahas alat-alat dasarnya: kuadrat tidak pernah negatif, ketaksamaan antar rataan (QM-AM-GM-HM), dan pengayaannya. Ketaksamaan Cauchy-Schwarz dibahas pada bab berikutnya, sedangkan Rearrangement dan teknik substitusi pada bab sesudahnya.
+
+\section{Ketaksamaan Trivial}
+
+Semua ketaksamaan di bab ini berawal dari satu fakta sederhana: untuk setiap bilangan real $x$, berlaku $x^2\ge0$. Dari fakta ini diturunkan banyak ketaksamaan yang berguna di olimpiade.
+\subsection{Kuadrat Tidak Pernah Negatif}
+\begin{sifat}
+	Karena $x$ adalah bilangan real, maka berlaku
+	\begin{enumerate}
+		\item $x^2\ge0$,
+		\item nilai terkecil/minimum dari $x^2$ adalah 0, dan
+		\item $x^2$ mencapai minimum hanya saat $x = 0$.
+	\end{enumerate}
+\end{sifat}
+\begin{proof}Kita bagi tiga kasus, yaitu jika $x > 0, x = 0,$ atau $x < 0$. 
+	\begin{itemize}
+		\item Jika $x > 0$, maka $x^2 = x \cdot x > 0$ karena bilangan
+		positif dikali dengan bilangan positif juga akan menghasilkan bilangan positif. 
+		\item Jika $x = 0$, maka $x^2 = 0$. 
+		\item Jika $x < 0$, substitusi $x = -y$ untuk $y > 0$. Maka $x^2 = (-y)^2 = (-1)^2\cdot y^2 =y^2> 0$. 
+	\end{itemize}
+	
+	Maka terbukti bahwa untuk sembarang bilangan real $x$ kita punya $x^2 \ge 0$. Kesamaan terjadi jika dan hanya jika $x = 0$.\end{proof}
+\begin{soal}
+	Untuk setiap bilangan real positif $x$, buktikan bahwa $x +\dfrac1x \ge 2$.
+\end{soal}
+\contohS{Dengan mengalikan kedua ruas dengan x tidak akan mengubah tanda ketaksamaan karena $x > 0$. Maka
+	\[\begin{array}{rll}
+		x+\dfrac1x&\ge&2\\
+		\Longleftrightarrow x^2+1&\ge&2x\\
+		\Longleftrightarrow x^2-2x+1&\ge&0\\
+		\Longleftrightarrow (x-1)^2&\ge&0.
+	\end{array}\]
+	yang jelas benar menurut ketaksamaan trivial. Kesamaan terjadi jika dan hanya jika $x = 1$. 
+}
+\begin{soal}
+	Untuk sembarang bilangan real $x, y,$ dan $z$, buktikan bahwa $x^2 + y^2 + z^2 \ge xy + yz + zx$.
+\end{soal}
+\contohS{Kita akan memindahkan semuanya ke ruas kiri, yaitu
+	\[\begin{array}{rll}
+		x^2+y^2+z^2&\ge&xy+yz+zx\\
+		\Longleftrightarrow (x^2+y^2+z^2)-(xy+yz+zx)&\ge&0\\
+		\Longleftrightarrow (2x^2+2y^2+2z^2)-(2xy+2yz+2zx)&\ge&0\\
+		\Longleftrightarrow (x-y)^2+(y-z)^2+(z-x)^2&\ge&0.
+	\end{array}\]
+	
+	Dari ketaksamaan trivial, berlaku $(x -y)^2 \ge 0, (y-z)^2 \ge 0$, dan $(z-x)^2 \ge 0$. Jumlahkan semuanya dan kita peroleh seperti yang diminta. Kesamaan terjadi jika dan hanya jika $x=y=z$.
+}
+\begin{sifat}
+	Lebih lanjut, sifat sebelumnya dapat kita perumum. Jika $x$ suatu variabel bernilai real serta $a, b,$ dan $c$ suatu konstanta real, maka berlaku
+	\begin{enumerate}
+		\item Untuk $a > 0, a(x - b)^2 + c \ge c$. Nilai $a(x - b)^2 + c = c$ hanya saat $x = b$.
+		\item Untuk $a < 0, a(x - b)^2 + c \le c$. Nilai $a(x - b)^2 + c = c$ hanya saat $x = b$.
+	\end{enumerate} 
+\end{sifat}
+\begin{proof}Karena $x \in\mathbb{R}$ dan $b\in\mathbb{R}$ akibatnya $x-b\in\mathbb{R}$. Karena $x-b \in\mathbb{R}$, maka $(x-b)^2 \ge 0$. 
+	\begin{itemize}
+		\item Saat $a > 0$, berlaku $a(x - b)^2 \ge 0\Longleftrightarrow a(x - b)^2 + c\ge c$. Kesamaan terjadi hanya saat $a(x - b)^2 = 0\Longleftrightarrow (x-b)^2 = 0\Longleftrightarrow x = b$. 
+		\item Saat $a < 0$, berlaku $a(x - b)^2 \le 0\Longleftrightarrow a(x - b)^2 + c\le c$. Kesamaan terjadi hanya saat $a(x - b)^2 = 0\Longleftrightarrow (x-b)^2 = 0\Longleftrightarrow x = b$.
+	\end{itemize}
+	
+	Terbukti.
+\end{proof}
+
+Bentuk di atas terasa tidak asing? Ya, bentuk diperoleh dari polinom kuadrat. Misalkan $Ax^2 + Bx + C$ suatu polinom kuadrat dengan $A \ne 0$. Bilangan-bilangan $A, B,$ dan $C$ disebut koefisien. Langkah untuk mengubah polinom itu menjadi bentuk $a(x - b)^2 + c$ disebut proses {\bf melengkapkan kuadrat sempurna}, yang telah dibahas pada Teorema \ref{kuadratsempurna} pada Bab~\ref{babmanipulasialjabar}
+\begin{sifat}
+	Maka dapat diperoleh untuk polinom kuadrat $Ax^2 + Bx + C$ dengan $A \ne 0$.
+	\begin{enumerate}
+		\item Jika $A > 0$, maka  $Ax^2+Bx+C \ge -\dfrac{B^2-4AC}{4A}$. Polinom akan mencapai minimum hanya saat $x = -\dfrac{B}{2A}$, dengan nilai minimum $-\dfrac{B^2-4AC}{4A}$.
+		\item Jika $A < 0$, maka  $Ax^2+Bx+C \le -\dfrac{B^2-4AC}{4A}$. Polinom akan mencapai maksimum hanya saat $x = -\dfrac{B}{2A}$, dengan nilai maksimum $-\dfrac{B^2-4AC}{4A}$.
+	\end{enumerate}
+\end{sifat} 
+\begin{soal}
+	Jika $x, y$ adalah bilangan positif dengan $x + y = 2a$, buktikan bahwa nilai terbesar dari $xy$ tercapai ketika $x=y=a$.
+\end{soal}
+\contohS{Jika $x + y = 2a$, maka $y = 2a - x$. Akibatnya,
+	\[xy = x(2a - x) = -x^2 + 2ax =-(x - a)^2 + a^2\]
+	sehingga nilai maksimumnya adalah $a^2$, yang akan tercapai ketika $x = a$. Jadi, maksimum akan tercapai ketika $x=y= a$.}
+\begin{soal}
+	Jika $x, y$ adalah bilangan positif dengan $xy=a^2$ di mana $a\in\mathbb{R}$, buktikan bahwa nilai terkecil dari $x+y$ tercapai ketika $x=y=a$.
+\end{soal}
+\contohS{Jika $xy = a^2$, maka $y = \dfrac{a^2}{x}$. Akibatnya,
+	\[x+y = x+\dfrac{a^2}{x} = \left(\sqrt{x}-\dfrac{a}{\sqrt{x}}\right)^2+2a\]
+	sehingga nilai minimumnya adalah $2a$, yang akan tercapai ketika $x = a$. Jadi, minimum akan tercapai ketika $x=y= a$.}
+
+\section{Ketaksamaan Antar Rataan}
+\subsection{Empat Rataan dan Urutannya}
+\begin{definition}[Rataan Kuadrat/{\it Quadratic Mean} (QM)] Jika diberikan bilangan {real positif} $x_1, x_2, \ldots, x_n$.  Maka nilai rataan kuadrat bilangan-bilangan itu dinyatakan oleh,
+	\[{\text{QM} =\sqrt{\dfrac{\sum_{i=1}^{n} x^2_i}{n}}= \sqrt{\dfrac{x^2_1+x^2_2+\cdots+x^2_n}{n}}}.\]
+\end{definition}
+\begin{definition}[Rataan Aritmetika/{\it Arithmetic Mean} (AM)]
+	Jika diberikan bilangan {real positif} $x_1, x_2, \cdots, x_n$.  Maka nilai rataan aritmetika bilangan-bilangan itu dinyatakan oleh,
+	\[{\text{AM} =\dfrac{\sum_{i=1}^{n} x_i}{n}= \dfrac{x_1+x_2+\cdots+x_n}{n}}.\]
+\end{definition}
+\begin{definition}[Rataan Geometri/{\it Geometric Mean} (GM)] Jika diberikan bilangan real positif $x_1, x_2, \ldots, x_n$.  Maka nilai rataan geometri bilangan-bilangan itu dinyatakan oleh,
+	\[{\text{GM} ={\sqrt[{n}]{\prod_{i=1}^{n}x_{i}}}= \sqrt[n]{x_1 \cdot x_2 \cdots x_n}}.\]
+\end{definition}
+\begin{definition}[Rataan Harmonik/{\it Harmonic Mean} (HM)] Jika diberikan bilangan {real positif} $x_1, x_2, \ldots, x_n$.  Maka nilai rataan harmonik bilangan-bilangan itu dinyatakan oleh,
+	\[{\text{HM}= \dfrac{n}{\sum_{i=1}^{n}\frac{1}{x_{i}}}= \dfrac{n}{\frac{1}{x_1}+\frac{1}{x_2}+\cdots+\frac{1}{x_n}}}.\]
+\end{definition}
+\begin{theorem}[Ketaksamaan Antar Rataan]
+Hubungan antar rataan, jika diberikan bilangan {real positif} $x_1, x_2, \ldots, x_n$ adalah
+	{\[\begin{array}{ccccccc}
+			\text{HM}&\le&\text{GM}&\le&\text{AM}&\le&\text{QM}\\
+			\dfrac{n}{\sum_{i=1}^{n}\frac{1}{x_{i}}}&\le&\displaystyle{\sqrt[{n}]{\prod_{i=1}^{n}x_{i}}}&\le&\dfrac{\sum_{i=1}^{n} x_i}{n}&\le&\sqrt{\dfrac{\sum_{i=1}^{n} x^2_i}{n}}
+		\end{array}\]}
+\end{theorem}
+\begin{proof}Pertama, akan kita buktikan QM $\ge$ AM dengan induksi. Untuk $n = 1$ jelas terpenuhi. Sekarang tinjau untuk $n \ge 2$, untuk $n = 2$, maka
+	\[\def\arraystretch{2}\begin{array}{rlll}
+		&\sqrt{\dfrac{x_1^2+x^2_2}{2}}&\ge&\dfrac{x_1+x_2}{2}\\
+		\Longleftrightarrow&\dfrac{x^2_1+x^2_2}{2}&\ge&\dfrac{x_1^2+2x_1x_2+x_2^2}{4}\\
+		\Longleftrightarrow&2x^2_1+2x^2_2&\ge&x_1^2+2x_1x_2+x^2_2\\
+		\Longleftrightarrow&(x_1-x_2)^2&\ge&0
+	\end{array}\]
+	yang jelas benar menurut ketaksamaan trivial. Maka $n = 2$ benar. Andaikan untuk suatu $n = k$, maka
+	\[\sqrt{\dfrac{x_1^2+x_2^2+\ldots+x_k^2}{k}}\ge\dfrac{x_1+x_2+\ldots+x_k}{k}\Longleftrightarrow x_1^2+x_2^2+\ldots+x_k^2\ge \dfrac{(x_1+x_2+\ldots+x_k)^2}{k}.\]
+	
+	Sekarang tinjau untuk $n = k + 1$. Maka kita ingin membuktikan
+	\[\sqrt{\dfrac{x_1^2+x_2^2+\ldots+x_k^2+x_{k+1}^2}{k+1}}\ge\dfrac{x_1+x_2+\ldots+x_k+x_{k+1}}{k+1}.\]
+	
+	Dari hipotesis induksi, kita punya
+	\[\begin{array}{rll}
+ \sqrt{\dfrac{x_1^2+x_2^2+\ldots+x_k^2+x_{k+1}^2}{k+1}}&=&\sqrt{\dfrac{(x_1^2+x_2^2+\ldots+x_k^2)+x_{k+1}^2}{k+1}}\\
+ &\ge&\sqrt{\dfrac{\frac{(x_1+x_2+\ldots+x_k)^2}{k}+x_{k+1}^2}{k+1}}.\end{array}\]
+	
+	Maka sekarang akan kita buktikan bahwa
+	\[\sqrt{\dfrac{\frac{(x_1+x_2+\ldots+x_k)^2}{k}+x_{k+1}^2}{k+1}}\ge\dfrac{x_1+x_2+\ldots+x_k+x_{k+1}}{k+1}.\]
+	
+	Misalkan saja $x_1+x_2+\ldots+x_k=y_k$ sehingga
+	\[\def\arraystretch{2}\begin{array}{rrll}
+		&\sqrt{\dfrac{\frac{y_k^2}{k}+x^2_{k+1}}{k+1}}&\ge&\dfrac{y_k+x_{k+1}}{k+1}\\
+		\Longleftrightarrow&\dfrac{y^2_k}{k}+x^2_{k+1}&\ge&\dfrac{y^2_k+2y_kx_{k+1}+x^2_{k+1}}{k+1}\\
+		\Longleftrightarrow&(k+1)(y^2_k+kx^2_{k+1})&\ge&k(y_k^2+2y_kx_{k+1}+x^2_{k+1})\\
+		\Longleftrightarrow&k^2x^2_{k+1}-2y_kx_{k+1}+y^2_k&\ge&0\\
+		\Longleftrightarrow&(kx_{k+1}-y_k)^2&\ge&0
+	\end{array}\]
+	yang jelas benar menurut ketaksamaan trivial. Maka untuk $n = k + 1$ juga benar. Akibatnya, menurut induksi terbukti berlaku QM $\ge$ AM. Kesamaan terjadi jika dan hanya jika $y_k = kx_{k+1}$ untuk setiap $k \in\mathbb{N}$ sehingga bisa kita peroleh $x_1 = x_2 = \ldots = x_n$.
+	
+	Kedua, untuk AM $\ge$ GM kita gunakan induksi \emph{maju-mundur} (cara Cauchy). Untuk $n=2$, maka
+	\[\def\arraystretch{2}\begin{array}{rlll}
+		&\dfrac{x_1+x_2}{2}&\ge&\sqrt{x_1x_2}\\
+		\Longleftrightarrow&x_1-2\sqrt{x_1x_2}+x_2&\ge&0\\
+		\Longleftrightarrow&\left(\sqrt{x_1}-\sqrt{x_2}\right)^2&\ge&0
+	\end{array}\]
+	yang jelas benar menurut ketaksamaan trivial, dengan kesamaan jika dan hanya jika $x_1=x_2$.
+
+	\emph{Langkah maju.} Andaikan AM $\ge$ GM benar untuk $n=k$. Untuk $2k$ bilangan, misalkan $A$ dan $B$ berturut-turut rataan aritmetika dari $x_1,\ldots,x_k$ dan dari $x_{k+1},\ldots,x_{2k}$. Menurut hipotesis induksi, $A\ge\sqrt[k]{x_1\cdots x_k}$ dan $B\ge\sqrt[k]{x_{k+1}\cdots x_{2k}}$. Maka, dengan kasus $n=2$,
+	\[\dfrac{x_1+x_2+\cdots+x_{2k}}{2k}=\dfrac{A+B}{2}\ge\sqrt{AB}\ge\sqrt{\sqrt[k]{x_1\cdots x_k}\cdot\sqrt[k]{x_{k+1}\cdots x_{2k}}}=\sqrt[2k]{x_1x_2\cdots x_{2k}}.\]
+	Jadi, AM $\ge$ GM benar untuk $n=2k$. Mulai dari $n=2$, kita peroleh AM $\ge$ GM untuk $n=2,4,8,16,\ldots$, yaitu semua pangkat dari $2$.
+
+	\emph{Langkah mundur.} Andaikan AM $\ge$ GM benar untuk $n=k+1$. Untuk $k$ bilangan $x_1,\ldots,x_k$, misalkan $A=\dfrac{x_1+\cdots+x_k}{k}$, lalu terapkan hipotesis pada $k+1$ bilangan $x_1,\ldots,x_k,A$:
+	\[\begin{array}{rll}
+		&\dfrac{x_1+\cdots+x_k+A}{k+1}&\ge\sqrt[k+1]{x_1\cdots x_k\cdot A}\\
+		\Longleftrightarrow&A&\ge\sqrt[k+1]{x_1\cdots x_k\cdot A}\\
+		\Longleftrightarrow&A^{k+1}&\ge x_1\cdots x_k\cdot A\\
+		\Longleftrightarrow&A^{k}&\ge x_1\cdots x_k,
+	\end{array}\]
+	karena $x_1+\cdots+x_k+A=kA+A$ dan $A>0$. Jadi, AM $\ge$ GM benar untuk $n=k$. Setiap bilangan asli $n$ lebih kecil dari suatu pangkat $2$, jadi dari pangkat $2$ itu kita bisa turun satu per satu sampai $n$. Akibatnya, AM $\ge$ GM berlaku untuk setiap bilangan asli $n$. Dengan menelusuri kasus kesamaan pada setiap langkah, kesamaan terjadi jika dan hanya jika $x_1=x_2=\ldots=x_n$.
+	
+	Ketiga, untuk GM $\ge$ HM dapat dibuktikan dengan menggunakan AM-GM. Ubah $x_i\to \dfrac{1}{x_i}$ sehingga menurut AM-GM diperoleh,
+	\[\begin{array}{rrll}
+		&\displaystyle \frac{1}{\sqrt[n]{x_1x_2\cdots x_n}}=\sqrt[n]{\frac{1}{x_1}\cdot\frac{1}{x_2}\cdots \frac{1}{x_n}}& \le& \displaystyle\frac{\frac{1}{x_1}+\frac{1}{x_2} + \cdots + \frac{1}{x_n}}{n}\\
+		\Longleftrightarrow &\displaystyle\sqrt[n]{x_1x_2\cdots x_n}& \ge& \displaystyle\frac{n}{\frac{1}{x_1} +\frac{1}{x_2}+ \cdots + \frac{1}{x_n}}. \end {array}\]
+	Langkah terakhir diperoleh dengan membalik kedua ruas, yang boleh dilakukan karena keduanya positif.
+	\end{proof}
+	
+	Selanjutnya, kita dapat mengilustrasikan pembuktian QM-AM-GM-HM untuk $n=2$ secara geometris. Misalkan $x = BD, y = DC$, kemudian buat setengah lingkaran dengan diameter $BC =x + y$. Misalkan $O$ adalah pusat dari setengah lingkaran itu. Kemudian, titik $A$ adalah titik pada setengah lingkaran sehingga $AD\perp BC$ dan titik $E$ pada setengah lingkaran sehingga $EO\perp BC$. Terakhir, titik $F$ adalah kaki garis tegak lurus dari $D$ ke $AO$. 
+	\begin{center}
+		\begin{figure}[h]\centering
+			\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm,scale=1.1]
+				\draw (2.4196291322186614,1.) -- (2.4196291322186614,1.1411694694595675) -- (2.278459662759094,1.1411694694595675) -- (2.278459662759094,1.) -- cycle; 
+				\draw (3.139384783249565,1.643933643459539) -- (3.016214581107066,1.574955962926835) -- (3.08519226163977,1.4517857607843363) -- (3.2083624637822687,1.5207634413170403) -- cycle; 
+				\draw [shift={(3.5,1.)}]  plot[domain=0.:3.141592653589793,variable=\t]({1.*2.5*cos(\t r)+0.*2.5*sin(\t r)},{0.*2.5*cos(\t r)+1.*2.5*sin(\t r)});
+				\draw  (2.278459662759094,3.181247167217272)-- (1.,1.);
+				\draw (1.,1.)-- (6.,1.);
+				\draw (6.,1.)-- (2.278459662759094,3.181247167217272);
+				\draw (2.278459662759094,3.181247167217272)-- (2.278459662759094,1.);
+				\draw (2.278459662759094,1.)-- (3.5,3.5);
+				\draw (3.5,3.5)-- (3.5,1.);
+				\draw [dotted] (2.278459662759094,1.)-- (3.2083624637822687,1.5207634413170403);
+				\draw[dotted] (3.2083624637822687,1.5207634413170403)-- (3.5,1.);
+				\draw  (2.278459662759094,3.181247167217272)-- (3.2083624637822687,1.5207634413170403);
+				\draw [<->] (1.,0.5) -- (2.278459662759094,0.5);
+				\draw [<->,] (2.278459662759094,0.5) -- (6.,0.5);
+				\draw[color=grafit] (1.0708131513397485,0.8) node {$B$};
+				\draw[color=grafit] (6.071889797823257,0.8) node {$C$};
+				\draw[color=grafit] (2.3,3.45) node {$A$};
+				\draw[color=grafit] (2.3485333324772517,0.8) node {$D$};
+				\draw[color=grafit] (3.566360380123934,0.8) node {$O$};
+				\draw[color=grafit] (3.566360380123934,3.7) node {$E$};
+				\draw[color=grafit] (3.27,1.725) node {$F$};
+				\draw[color=grafit] (1.625,0.3) node {$x$};
+				\draw[color=grafit] (4,0.3) node {$y$};
+			\end{tikzpicture}
+			\caption{Ilustrasi Geometri QM-AM-GM-HM.}
+		\end{figure}
+	\end{center}
+	\begin{proof}
+	Pada segitiga $ADO$ yang siku-siku di $D$, ruas $DF$ adalah garis tinggi ke sisi miring $AO$. Maka $\triangle AFD\sim\triangle ADO$ (sudut di $A$ sama, dan $\angle AFD=\angle ADO=90^\circ$), sehingga $\dfrac{AF}{AD}=\dfrac{AD}{AO}$. Perhatikan pula bahwa $AO=OE=\dfrac{x+y}2$ adalah jari-jari. Jadi,
+	\[AF=\dfrac{AD^2}{AO}=\dfrac{xy}{\frac{x+y}{2}}=\dfrac{2xy}{x+y}=\frac{2}{\frac{1}{x}+\frac{1}{y}}.\]
+	
+	Kemudian, karena $AD\perp BC$ dan $\angle BAC=90^\circ$ maka 
+ \[AD=\sqrt{BD\cdot DC}=\sqrt{xy}.\]
+ 
+	Selanjutnya, 
+ \[OE=\dfrac{x+y}{2}\]
+    dan \[DE=\sqrt{DO^2+OE^2}=\sqrt{\left(\dfrac{y-x}{2}\right)^2+\left(\dfrac{x+y}{2}\right)^2}=\sqrt{\dfrac{x^2+y^2}{2}}.\]
+    
+	Terakhir, $AF\le AD$ karena $AD$ sisi miring $\triangle AFD$, $AD\le AO=OE$ karena $AO$ sisi miring $\triangle ADO$, dan $OE\le DE$ karena $DE$ sisi miring $\triangle DOE$. Maka 
+	\[AF\le AD\le OE\le DE\Longleftrightarrow \dfrac{2}{\frac1x+\frac1y}\le\sqrt{xy}\le\dfrac{x+y}{2}\le\sqrt{\dfrac{x^2+y^2}{2}}.\]	\end{proof}
+\subsection{Teknik Memakai AM-GM}
+\begin{strategi}
+    Tiga pertanyaan sebelum memakai AM-GM:
+    \begin{enumerate}
+        \item \textbf{Kapan kesamaan terjadi?} Tebak dulu nilai variabel saat ekstrem tercapai (biasanya semua sama). Bagian yang dipasangkan dalam AM-GM harus sama besar pada titik itu.
+        \item \textbf{Apa yang harus konstan?} Untuk mencari minimum jumlah, buat hasil kalinya konstan; untuk mencari maksimum hasil kali, buat jumlahnya konstan.
+        \item \textbf{Perlukah suku dipecah?} Jika derajat tidak cocok, pecah suku menjadi beberapa bagian yang sama, misalnya $y=\frac y2+\frac y2$, agar hasil kalinya konstan.
+    \end{enumerate}
+\end{strategi}
+	\begin{soal}
+		Tentukan nilai terkecil dari $x+\dfrac{1}{x^2}$ untuk $x$ bilangan real positif.
+	\end{soal}
+	\contohS{Coba dulu AM-GM langsung pada dua suku:
+		\[x+\dfrac1{x^2}\ge2\sqrt{x\cdot\dfrac1{x^2}}=\dfrac{2}{\sqrt x}.\]
+		Ketaksamaan ini benar, tetapi tidak berguna, karena ruas kanannya masih bergantung pada $x$: hasil kali $x\cdot\frac1{x^2}$ tidak konstan. Derajat $x$ adalah $1$ dan derajat $\frac1{x^2}$ adalah $-2$, jadi suku $x$ kita pecah menjadi dua bagian sama besar, sehingga hasil kalinya konstan. Dari AM-GM diperoleh
+		\[x+\dfrac1{x^2}=\dfrac x2+\dfrac x2+\dfrac1{x^2}\ge3\sqrt[3]{\dfrac x2\cdot\dfrac x2\cdot\dfrac1{x^2}}=\dfrac{3}{\sqrt[3]4}\]
+		dengan kesamaan terjadi jika dan hanya jika $\dfrac x2=\dfrac1{x^2}$, yaitu $x=\sqrt[3]2$. Jadi, nilai terkecilnya adalah $\dfrac3{\sqrt[3]4}$.
+	}
+	\begin{soal}
+		Tentukan nilai terkecil dari
+		\[2^x+3^x+4^x+5^x+2023+2^{-x}+3^{-x}+4^{-x}+5^{-x}\]
+		untuk $x\in\mathbb{R}$.
+	\end{soal}
+	\contohS{Dari AM-GM, kita dapatkan
+		\[\begin{array}{rll}
+			{2^x+3^x+4^x+5^x+5^{-x}+4^{-x}+3^{-x}+2^{-x}} &\ge& {8 \sqrt[8]{1} = 8} \\
+			\Longleftrightarrow {2^x+3^x+4^x+5^x}+{2023}+{5^{-x}+4^{-x}+3^{-x}+2^{-x}} &\ge& {2023} + {8} = {2031}. \end{array}\]
+		
+		Jadi, nilai terkecilnya adalah 2031 dengan kesamaan terjadi ketika $x=0.$
+	}
+	\begin{soal}
+		Tentukan semua empat-tupel bilangan real positif $(w, x, y, z)$ yang memenuhi
+		\[w+x+y+z+1=\sqrt{w}+\sqrt{x}+\sqrt{y}+\sqrt{z}.\]
+	\end{soal}
+	\contohS{Dengan AM-GM diperoleh
+		\[\dfrac{w+\frac{1}{4}}{2}\ge\sqrt{\dfrac14w}\Longleftrightarrow w+\dfrac14\ge\sqrt{w}.\]
+		
+		Analog untuk yang lainnya. Jumlahkan keempat ketaksamaan, maka
+		\[w+x+y+z+1\ge\sqrt{w}+\sqrt{x}+\sqrt{y}+\sqrt{z}\]
+		dengan kesamaan terjadi ketika $w=x=y=z=\dfrac14$.
+
+		Jadi, ruas kiri selalu lebih besar atau sama dengan ruas kanan, dan persamaan hanya dipenuhi oleh $(w,x,y,z)=\left(\frac14,\frac14,\frac14,\frac14\right)$.
+	}
+	\begin{soal}
+		Jika $a, b,$ dan $c$ bilangan real positif sehingga $a + b + c = 1$, tentukan nilai maksimum dari $\sqrt{a} + \sqrt{b} + \sqrt{c}$.
+	\end{soal}
+	\contohS{Dengan QM-AM diperoleh
+		\[\sqrt{\dfrac{a+b+c}{3}}\ge\dfrac{\sqrt{a}+\sqrt{b}+\sqrt{c}}{3}\Longleftrightarrow \sqrt{3}\ge\sqrt{a}+\sqrt{b}+\sqrt{c}.\]
+		
+		Maka nilai maksimumnya adalah $\sqrt3$ dengan kesamaan ketika $a=b=c=\dfrac13$.
+	}
+	\begin{soal}
+		Jika $x$ dan $y$ adalah bilangan real positif sehingga $xy^2 = 12$, buktikan bahwa $x + y \ge 3\sqrt[3]{3}$.
+	\end{soal}
+	\contohS{Berbeda dengan soal-soal sebelumnya, untuk soal ini diperlukan trik/teknik khusus. Perhatikan bahwa yang kita ketahui adalah $xy^2=12$, derajat dari $x$ dan $y$ berbeda, sehingga kita dapat memanipulasi $x+y$ menjadi $x+\dfrac{y}{2}+\dfrac{y}{2}$. Dari AM-GM diperoleh
+		\[x+y=x+\frac{y}{2}+\frac{y}{2}\ge3\sqrt[3]{x\cdot\frac{y}{2}\cdot\frac{y}{2}}=3\sqrt[3]{\frac{xy^2}{4}}=3\sqrt[3]{3}\]
+		dengan kesamaan tercapai ketika $x=\sqrt[3]{3}$ dan $y=2\sqrt[3]{3}$.
+	}
+	\begin{soal}
+		Buktikan bahwa $n!\le\left(\dfrac{n+1}{2}\right)^n$.
+	\end{soal}
+	\contohS{Ruas kanan memuat $\frac{n+1}2$, yaitu rataan aritmetika dari $k$ dan $n+1-k$ untuk setiap $k$. Jadi, wajar jika kita memasangkan faktor $k$ dengan $n+1-k$, karena jumlah setiap pasangan selalu $n+1$. Dari ketaksamaan AM-GM bisa diperoleh
+		\[\begin{aligned} 1 \cdot n & \leq \left(\dfrac{1+n}{2}\right)^2, &&  \\ 2 \cdot (n-1) & \leq \left(\dfrac{1+n}{2}\right)^2, &&  \\ \hspace{8pt} & \vdots &&  \\ n \cdot 1 & \leq \left(\dfrac{1+n}{2}\right)^2. &&  \end{aligned}\]
+		
+		Kemudian, kalikan semua ketaksamaan di atas dengan tetap mempertahankan arah ketaksamaannya.
+		\[\begin{aligned} (1 \cdot n)(2 \cdot (n-1)) \cdots ((n-1) \cdot 2)(n \cdot 1) & \leq \underbrace{\left(\dfrac{1+n}{2}\right)^2\left(\dfrac{1+n}{2}\right)^2\cdots\left(\dfrac{1+n}{2}\right)^2}_{\text{sebanyak}~n} \\\Longleftrightarrow (1 \cdot 2 \cdot 3 \cdots n)(n(n-1)(n-2)\cdots 1) & \leq \left(\dfrac{1+n}{2}\right)^{2n} \\\Longleftrightarrow n! \cdot n! & \leq \left(\dfrac{1+n}{2}\right)^{2n}  \\ \Longleftrightarrow n! & \leq \left(\dfrac{1+n}{2}\right)^n. \end{aligned}\]
+		\qed\qedhere
+	}
+	
+
+\section{Latihan Soal}
+\begin{latihan}
+
+
+
+
+
+
+\item[1] Tentukan nilai minimum dari nilai ekspresi berikut untuk $x$ real.
+	\begin{enumerate}
+		\item $x^2 + 2$.
+		\item $x^2 + 4x + 4$.
+		\item $x^2 - 2x - 5$.
+		\item $2x^2 - 3x + 6$.
+            \item $6x^2+15x-20$.
+	\end{enumerate}
+		\petunjuk{Lengkapkan kuadrat: $ax^2+bx+c=a\left(x+\frac{b}{2a}\right)^2-\frac{b^2-4ac}{4a}$.}
+    \kunci{(a) $2$; (b) $0$; (c) $-6$; (d) $\frac{39}{8}$; (e) $-\frac{235}{8}$.}
+    \sol{Lengkapkan kuadrat setiap ekspresi.
+(a) $x^2+2\ge2$, kesamaan saat $x=0$.
+(b) $x^2+4x+4=(x+2)^2\ge0$, kesamaan saat $x=-2$.
+(c) $x^2-2x-5=(x-1)^2-6\ge-6$, kesamaan saat $x=1$.
+(d) $2x^2-3x+6=2\left(x-\frac34\right)^2+\frac{39}{8}\ge\frac{39}{8}$, kesamaan saat $x=\frac34$.
+(e) $6x^2+15x-20=6\left(x+\frac54\right)^2-\frac{235}{8}\ge-\frac{235}{8}$, kesamaan saat $x=-\frac54$.}
+\item[1] \textbf{(HKMO 2008)} Tentukan nilai minimum dari $(x + 5)^2 + (x - 10)^2$.
+		\petunjuk{Jabarkan menjadi polinom kuadrat dalam $x$, lalu lengkapkan kuadrat.}
+    \kunci{$\frac{225}{2}$}
+    \sol{$(x+5)^2+(x-10)^2=2x^2-10x+125=2\left(x-\frac52\right)^2+\frac{225}{2}$. Jadi, nilai minimumnya $\frac{225}{2}$, dicapai saat $x=\frac52$.}
+\item[1] \textbf{(HKMO 2000)} Jika $x + y = 4$, berapakah nilai minimum dari $3x^2 + y^2$?
+		\petunjuk{Substitusikan $y=4-x$, lalu lengkapkan kuadrat.}
+    \kunci{$12$}
+    \sol{Dengan $y=4-x$, diperoleh $3x^2+(4-x)^2=4x^2-8x+16=4(x-1)^2+12\ge12$. Jadi, nilai minimumnya $12$, dicapai saat $x=1$, $y=3$.}
+\item[1] Jika $x + y = 8$, berapakah nilai maksimum dari $2xy$?
+		\petunjuk{Substitusikan $y=8-x$, atau gunakan $xy\le\left(\frac{x+y}{2}\right)^2$.}
+    \kunci{$32$}
+    \sol{Dengan $y=8-x$, diperoleh $2xy=2x(8-x)=32-2(x-4)^2\le32$. Jadi, nilai maksimumnya $32$, dicapai saat $x=y=4$.}
+\item[1] Jika $xy = 1$ dan $x$ positif, nilai minimum dari $x + y - 1$ adalah \dots
+		\petunjuk{Tulis $x+y=x+\frac1x$ dan gunakan $x+\frac1x\ge2$.}
+    \kunci{$1$}
+    \sol{Karena $y=\frac1x$, maka $x+y-1=x+\frac1x-1\ge2-1=1$ menurut AM-GM, dengan kesamaan saat $x=1$. Jadi, nilai minimumnya $1$.}
+\item[1] Jika $x$ dan $y$ bilangan real sehingga $(x - 1)^2 + y^2 = 4$, berapa nilai maksimum dari $2x + y^2$?
+		\petunjuk{Substitusikan $y^2=4-(x-1)^2$. Jangan lupa syarat $y^2\ge0$, yaitu $-1\le x\le3$.}
+    \kunci{$7$}
+    \sol{Dari $y^2=4-(x-1)^2\ge0$ diperoleh $-1\le x\le3$. Maka $2x+y^2=2x+4-(x-1)^2=7-(x-2)^2\le7$. Nilai $x=2$ berada pada selang itu (dengan $y^2=3$). Jadi, nilai maksimumnya $7$.}
+\item[1] \textbf{(AMC 12A 2021)} Tentukan nilai terkecil yang mungkin dari $(xy-1)^2+(x+y)^2$ untuk bilangan real $x$ dan $y$.
+		\petunjuk{Jabarkan dan faktorkan: $(xy-1)^2+(x+y)^2=(x^2+1)(y^2+1)$.}
+    \kunci{$1$}
+    \sol{$(xy-1)^2+(x+y)^2=x^2y^2+x^2+y^2+1=(x^2+1)(y^2+1)\ge1\cdot1=1$, dengan kesamaan saat $x=y=0$. Jadi, nilai terkecilnya $1$.}
+\item[1] Jika jumlah dua bilangan asli adalah 2024, maka nilai terkecil dari jumlah kebalikan bilangan-bilangan itu adalah \dots
+		\petunjuk{Jika $a+b=2024$ maka $\frac1a+\frac1b=\frac{2024}{ab}$. Kapan $ab$ paling besar?}
+    \kunci{$\frac{1}{506}$}
+    \sol{Misalkan $a+b=2024$. Maka $\frac1a+\frac1b=\frac{2024}{ab}$. Karena $ab\le\left(\frac{a+b}{2}\right)^2=1012^2$, diperoleh $\frac1a+\frac1b\ge\frac{2024}{1012^2}=\frac{1}{506}$, dengan kesamaan saat $a=b=1012$. Jadi, nilai terkecilnya $\frac1{506}$.}
+\item[1] \textbf{(Purple Comet MS 2026)} Tentukan nilai maksimum $a(1-a)+b(3-b)+c(5-c)+d(7-d)$ untuk bilangan real $a,b,c,d$.
+    \petunjuk{Setiap suku dapat dimaksimumkan sendiri-sendiri. $t(k-t)\le\frac{k^2}4$.}
+    \sol{Untuk setiap $k$, berlaku $t(k-t)=\frac{k^2}4-\left(t-\frac k2\right)^2\le\frac{k^2}4$, dengan kesamaan saat $t=\frac k2$. Keempat suku tidak saling bergantung, jadi maksimumnya
+    \[\frac14+\frac94+\frac{25}4+\frac{49}4=\frac{84}4=21,\]
+    yang tercapai saat $(a,b,c,d)=\left(\frac12,\frac32,\frac52,\frac72\right)$.}
+    \kunci{$21$.}
+\item[1] \textbf{(Purple Comet MS 2022)} Nilai maksimum dari
+    \[x+y+z-\left(\frac{x^2}5+\frac{y^2}6+\frac{z^2}7\right)\]
+    untuk bilangan real $x,y,z$ adalah $\frac mn$ dengan $m,n$ bilangan asli yang relatif prima. Tentukan $m+n$.
+    \petunjuk{Maksimumkan setiap suku $x-\frac{x^2}5$ secara terpisah dengan melengkapkan kuadrat.}
+    \sol{Untuk $c>0$, $x-\frac{x^2}c=\frac c4-\frac1c\left(x-\frac c2\right)^2\le\frac c4$. Jadi, ekspresinya paling besar $\frac54+\frac64+\frac74=\frac92$, tercapai di $(x,y,z)=\left(\frac52,3,\frac72\right)$. Jawabannya $11$.}
+    \kunci{$11$}
+\item[1] \textbf{(Purple Comet MS 2024)} Bilangan real terkecil $r$ sehingga $2x+3y+4z\le3x^2+4y^2+12z^2+r$ untuk semua bilangan real $x,y,z$ adalah $\frac mn$ dengan $m,n$ bilangan asli yang relatif prima. Tentukan $m+n$.
+    \petunjuk{$r$ terkecil adalah nilai maksimum $(2x-3x^2)+(3y-4y^2)+(4z-12z^2)$.}
+    \sol{Nilai $r$ terkecil sama dengan maksimum $(2x-3x^2)+(3y-4y^2)+(4z-12z^2)$. Untuk $a,c>0$, $ax-cx^2\le\frac{a^2}{4c}$. Jadi, maksimumnya $\frac4{12}+\frac9{16}+\frac{16}{48}=\frac{59}{48}$, dan $m+n=107$.}
+    \kunci{$107$}
+\item[1u] Jika $x, y > 0$, buktikan bahwa $\dfrac{x}{y}+\dfrac{y}{x}\ge2$ dengan kesamaan terjadi ketika $x=y$.
+		\petunjuk{Kalikan kedua ruas dengan $xy>0$, lalu pindahkan semua suku ke satu ruas.}
+    \sol{Karena $xy>0$, ketaksamaan setara dengan $x^2+y^2\ge2xy$, yaitu $(x-y)^2\ge0$, yang selalu benar. Kesamaan terjadi jika dan hanya jika $x-y=0$, yaitu $x=y$.}
+\item[1u] Buktikan bahwa $x^2+y^4\geq 2x+4y^2-5$ untuk setiap $x, y\in\mathbb{R}$.
+		\petunjuk{Tunjukkan bahwa selisih kedua ruas sama dengan $(x-1)^2+(y^2-2)^2$.}
+    \sol{Selisih kedua ruas adalah $x^2-2x+1+y^4-4y^2+4=(x-1)^2+(y^2-2)^2\ge0$. Jadi, ketaksamaan terbukti, dengan kesamaan saat $x=1$ dan $y^2=2$.}
+\item[1u] Buktikan bahwa untuk setiap $x$ bilangan real berlaku
+	\[\dfrac{4x^2+12x+10}{9x^2-42x+50}>0.\]
+		\petunjuk{Lengkapkan kuadrat pembilang dan penyebut secara terpisah.}
+    \sol{Pembilang $4x^2+12x+10=(2x+3)^2+1\ge1>0$ dan penyebut $9x^2-42x+50=(3x-7)^2+1\ge1>0$. Hasil bagi dua bilangan positif adalah positif. Jadi, pecahan itu positif untuk setiap $x$ real.}
+\item[1u] Buktikan bahwa \( ( 1 + a^2 ) ( 1 + b^2 ) \geq 4 a b \) untuk setiap bilangan real positif \( a, b \).
+		\petunjuk{Gunakan $1+a^2\ge2a$ dan $1+b^2\ge2b$, lalu kalikan.}
+    \sol{Menurut AM-GM, $1+a^2\ge2a>0$ dan $1+b^2\ge2b>0$. Dengan mengalikan keduanya, $(1+a^2)(1+b^2)\ge4ab$. Kesamaan terjadi saat $a=b=1$.}
+\item[1u] Buktikan untuk setiap $x$ bilangan real positif berlaku
+		\[x^3+2\ge3x.\]
+		\petunjuk{AM-GM pada tiga bilangan $x^3$, $1$, dan $1$.}
+    \sol{Menurut AM-GM pada $x^3$, $1$, $1$: $x^3+1+1\ge3\sqrt[3]{x^3\cdot1\cdot1}=3x$. Kesamaan terjadi saat $x=1$.}
+\item[1u] \textbf{(Olimpiade.org)} Buktikan bahwa untuk setiap bilangan real positif $a,b,c$,
+    \[\frac a{bc}+\frac b{ca}+\frac c{ab}\ge\frac2a+\frac2b-\frac2c.\]
+    \petunjuk{Kalikan kedua ruas dengan $abc$.}
+    \sol{Kalikan kedua ruas dengan $abc>0$. Ketaksamaannya menjadi $a^2+b^2+c^2\ge2bc+2ca-2ab$, yaitu
+    \[a^2+b^2+c^2+2ab-2bc-2ca=(a+b-c)^2\ge0,\]
+    yang jelas benar. Kesamaan terjadi jika $c=a+b$. \qed}
+\item[2] \textbf{(AIME 1983)} Tentukan nilai minimum dari $\dfrac{9x^2\sin^2x+4}{x\sin x}$ untuk $0<x<\pi$.
+    \petunjuk{Misalkan $t=x\sin x>0$. Ekspresinya menjadi $9t+\frac4t$. Jangan lupa memeriksa bahwa nilai $t$ yang dibutuhkan benar-benar tercapai.}
+    \sol{Untuk $0<x<\pi$, bilangan $t=x\sin x$ positif, dan ekspresinya sama dengan $9t+\frac4t$. Menurut AM-GM, $9t+\frac4t\ge2\sqrt{36}=12$, dengan kesamaan tepat ketika $9t=\frac4t$, yaitu $t=\frac23$.
+
+    Kita periksa bahwa $x\sin x=\frac23$ mempunyai solusi di $(0,\pi)$. Fungsi $x\sin x$ kontinu, bernilai mendekati $0$ ketika $x\to0$, dan bernilai $\frac\pi2>\frac23$ di $x=\frac\pi2$. Menurut teorema nilai antara, ada $x\in\left(0,\frac\pi2\right)$ dengan $x\sin x=\frac23$. Jadi, nilai minimumnya $12$.}
+    \kunci{$12$.}
+\item[2] \textbf{(AIME 1992)} Segitiga $ABC$ mempunyai panjang segmen $AB=9$ dan perbandingan panjang segmen $BC : AC=40 : 41$. Tentukan luas maksimum dari segitiga $ABC$.
+		\petunjuk{Misalkan $BC=40k$ dan $AC=41k$. Hitung luas dengan rumus Heron.}
+\petunjuk{Luas kuadrat menjadi polinom kuadrat dalam $k^2$; tentukan maksimumnya.}
+    \kunci{$820$}
+    \sol{Misalkan $BC=40k$ dan $AC=41k$. Menurut rumus Heron dalam bentuk $16L^2=(a+b+c)(-a+b+c)(a-b+c)(a+b-c)$,
+\[16L^2=(81k+9)(81k-9)(9+k)(9-k)=81\,(81k^2-1)(81-k^2).\]
+Dengan $t=k^2$, $(81t-1)(81-t)=81\left(t-\frac1{81}\right)(81-t)\le81\left(\frac{81-\frac1{81}}{2}\right)^2=\frac{3280^2}{81}$ menurut AM-GM. Maka $16L^2\le3280^2$, sehingga $L\le820$. Kesamaan tercapai saat $k^2=\frac12\left(81+\frac1{81}\right)$. Jadi, luas maksimumnya $820$.}
+\item[2] \textbf{(brilliant.org)} Tentukan \(d\), sehingga terdapat bilangan real \(a,\) \(b,\) \(c,\) dan \(d\) yang memenuhi
+	\[a^2+b^2+c^2+1 = d + \sqrt{a+b+c-d}.\]
+		\petunjuk{Misalkan $t=\sqrt{a+b+c-d}\ge0$, sehingga $d=a+b+c-t^2$.}
+\petunjuk{Pindahkan semua suku ke satu ruas dan lengkapkan kuadrat untuk $a$, $b$, $c$, dan $t$.}
+    \kunci{$d=\frac54$}
+    \sol{Misalkan $t=\sqrt{a+b+c-d}\ge0$, sehingga $d=a+b+c-t^2$. Persamaan menjadi $a^2+b^2+c^2+1=a+b+c-t^2+t$, atau
+\[\left(a-\tfrac12\right)^2+\left(b-\tfrac12\right)^2+\left(c-\tfrac12\right)^2+\left(t-\tfrac12\right)^2=0.\]
+Maka $a=b=c=t=\frac12$ dan $d=\frac32-\frac14=\frac54$.}
+\item[2] \textbf{(LMNAS SMP)} Tentukan \(d\), sehingga terdapat bilangan real \(a,\) \(b,\) \(c,\) dan \(d\) yang memenuhi
+	\[a^2+b^2+c^2+138=d+20\sqrt{4a+6b+10c-d}.\]
+		\petunjuk{Misalkan $t=\sqrt{4a+6b+10c-d}\ge0$, sehingga $d=4a+6b+10c-t^2$. Pindahkan semua suku ke satu ruas.}
+\petunjuk{Hasilnya $(a-2)^2+(b-3)^2+(c-5)^2+(t-10)^2=0$.}
+    \kunci{$d=-24$}
+    \sol{Misalkan $t=\sqrt{4a+6b+10c-d}\ge0$, sehingga $d=4a+6b+10c-t^2$. Persamaan menjadi $a^2+b^2+c^2+138=4a+6b+10c-t^2+20t$, atau
+\[(a-2)^2+(b-3)^2+(c-5)^2+(t-10)^2=0.\]
+Maka $a=2$, $b=3$, $c=5$, $t=10$, sehingga $d=8+18+50-100=-24$.}
+\item[2] Jika $a, b, c$ bilangan real positif, tentukan nilai maksimum dari \[\dfrac{abc}{(a+b)(b+c)(c+a)}.\]
+		\petunjuk{Gunakan $a+b\ge2\sqrt{ab}$ untuk ketiga faktor pada penyebut.}
+    \kunci{$\frac18$}
+    \sol{Menurut AM-GM, $(a+b)(b+c)(c+a)\ge2\sqrt{ab}\cdot2\sqrt{bc}\cdot2\sqrt{ca}=8abc$. Maka $\frac{abc}{(a+b)(b+c)(c+a)}\le\frac18$, dengan kesamaan saat $a=b=c$. Jadi, nilai maksimumnya $\frac18$.}
+\item[2] Jika $a, b,$ dan $c$ bilangan real positif sehingga $a + b + c = 2019$, tentukan nilai maksimum dari $\sqrt{a + 2} + \sqrt{b + 2} + \sqrt{c + 2}.$
+		\petunjuk{Gunakan QM-AM (atau Cauchy-Schwarz) pada $\sqrt{a+2}$, $\sqrt{b+2}$, $\sqrt{c+2}$. Kesamaan terjadi saat $a=b=c$.}
+    \kunci{$45\sqrt3$}
+    \sol{Menurut QM-AM, $\frac{\sqrt{a+2}+\sqrt{b+2}+\sqrt{c+2}}{3}\le\sqrt{\frac{(a+2)+(b+2)+(c+2)}{3}}=\sqrt{\frac{2025}{3}}=\sqrt{675}=15\sqrt3$. Maka jumlahnya paling besar $45\sqrt3$, dengan kesamaan saat $a=b=c=673$. Jadi, nilai maksimumnya $45\sqrt3$.}
+\item[2] Jika $x$ bilangan real positif, tentukan nilai minimum dari $x^3 + \dfrac{1}{x}$.
+		\petunjuk{Pecah $\frac1x$ menjadi tiga suku $\frac1{3x}$, lalu gunakan AM-GM empat suku.}
+    \kunci{$\frac{4}{\sqrt[4]{27}}$}
+    \sol{Menurut AM-GM empat suku,
+\[x^3+\frac1{3x}+\frac1{3x}+\frac1{3x}\ge4\sqrt[4]{x^3\cdot\frac{1}{27x^3}}=\frac{4}{\sqrt[4]{27}}.\]
+Kesamaan terjadi saat $x^3=\frac1{3x}$, yaitu $x=\frac{1}{\sqrt[4]3}$. Jadi, nilai minimumnya $\frac{4}{\sqrt[4]{27}}$.}
+\item[2] \textbf{(BMO 2020)} Jika \(x,y,z\) bilangan real positif sehingga \(xyz=32\), tentukan nilai minimum dari
+		\[x^2+4xy+4y^2+2z^2.\]
+		\petunjuk{Pecah menjadi enam suku $x^2+2xy+2xy+4y^2+z^2+z^2$ yang hasil kalinya konstan.}
+\petunjuk{Kesamaan terjadi saat $x=2y=z$.}
+    \kunci{$96$}
+    \sol{Tulis ekspresi sebagai $x^2+2xy+2xy+4y^2+z^2+z^2$. Menurut AM-GM enam suku,
+\[x^2+2xy+2xy+4y^2+z^2+z^2\ge6\sqrt[6]{16x^4y^4z^4}=6\sqrt[6]{16\cdot32^4}=6\sqrt[6]{2^{24}}=96.\]
+Kesamaan terjadi saat $x^2=2xy=4y^2=z^2$, yaitu $x=z=2y$; bersama $xyz=32$ diperoleh $x=z=4$, $y=2$. Jadi, nilai minimumnya $96$.}
+\item[2] Misalkan $x, y, z$ bilangan real positif sehingga $xy^2z^3=7$, tentukan nilai minimum dari $x^6+2y^6+3z^6$.
+		\petunjuk{Tulis $2y^6=y^6+y^6$ dan $3z^6=z^6+z^6+z^6$, lalu gunakan AM-GM enam suku.}
+    \kunci{$42$}
+    \sol{Menurut AM-GM enam suku, $x^6+y^6+y^6+z^6+z^6+z^6\ge6\sqrt[6]{x^6y^{12}z^{18}}=6xy^2z^3=42$. Kesamaan terjadi saat $x=y=z=\sqrt[6]7$. Jadi, nilai minimumnya $42$.}
+\item[2] \textbf{(MaQC 11)} Jika $x, y, z$ bilangan real positif sehingga
+		$x + y + z = 8$. Tentukan nilai maksimum dari ekspresi
+		\[\dfrac{8x^2}{x^4+48}+\dfrac{8y^3}{y^4+256}+\dfrac{3z^2}{z^3+16}.\]
+		\petunjuk{Tebak kasus kesamaan, lalu tunjukkan bahwa setiap suku paling besar $\frac x4$, $\frac y4$, dan $\frac z4$.}
+\petunjuk{Contohnya $x^4+48=x^4+16+16+16\ge32x$ menurut AM-GM.}
+    \kunci{$2$}
+    \sol{Menurut AM-GM, $x^4+48=x^4+16+16+16\ge4\sqrt[4]{16^3x^4}=32x$, sehingga $\frac{8x^2}{x^4+48}\le\frac x4$. Juga $y^4+256\ge32y^2$, sehingga $\frac{8y^3}{y^4+256}\le\frac y4$; dan $z^3+16=z^3+8+8\ge12z$, sehingga $\frac{3z^2}{z^3+16}\le\frac z4$. Jumlahnya paling besar $\frac{x+y+z}{4}=2$, dengan kesamaan saat $x=2$, $y=4$, $z=2$ (jumlahnya memang $8$). Jadi, nilai maksimumnya $2$.}
+\item[2] \textbf{(OSK 2024)} Bilangan real positif $a,b,c$ memenuhi
+    \[a+b+c=\frac{32}a+\frac{32}b+\frac{32}c=24.\]
+    Tentukan nilai terbesar yang mungkin dari $\dfrac{a^2+32}a$.
+    \petunjuk{Dengan $s=b+c=24-a$, pakai $(b+c)\left(\frac1b+\frac1c\right)\ge4$. Hasilnya adalah ketaksamaan kuadrat dalam $a$.}
+    \sol{Dari syarat soal, $b+c=24-a$ dan $\frac1b+\frac1c=\frac{24}{32}-\frac1a=\frac{3a-4}{4a}$. Menurut AM-HM (atau Cauchy-Schwarz), $(b+c)\left(\frac1b+\frac1c\right)\ge4$, sehingga
+    \[(24-a)\cdot\frac{3a-4}{4a}\ge4\quad\Longleftrightarrow\quad(24-a)(3a-4)\ge16a\quad\Longleftrightarrow\quad a^2-20a+32\le0.\]
+    Ketaksamaan terakhir dapat ditulis $a^2+32\le20a$, jadi $\dfrac{a^2+32}a\le20$.
+
+    Kesamaan memerlukan $b=c$ dan $a^2-20a+32=0$, misalnya $a=10+2\sqrt{17}$ dan $b=c=\frac{24-a}2=7-\sqrt{17}>0$. Dapat diperiksa bahwa $\frac{32}a+\frac{64}b=24$ untuk nilai-nilai ini (keduanya mengikuti dari kesamaan pada AM-HM). Jadi, nilai terbesarnya $20$.}
+    \kunci{$20$.}
+\item[2] \textbf{(OSP 2022)} Bilangan real $x$ dan $y$ memenuhi $5x^2+4xy+11y^2=3$. Tanpa kalkulus, tentukan nilai maksimum $xy-2x+5y$.
+    \petunjuk{Misalkan $k=xy-2x+5y$. Ganti \emph{setengah} dari suku $4xy$ pada syarat dengan $2(k+2x-5y)$, lalu lengkapkan kuadrat di sekitar titik $\left(-\frac12,\frac12\right)$.}
+    \sol{Misalkan $k=xy-2x+5y$, sehingga $xy=k+2x-5y$. Tulis $4xy=2xy+2xy$ dan ganti salah satunya:
+    \[3=5x^2+2xy+2(k+2x-5y)+11y^2,\quad\text{sehingga}\quad \frac{13}2-2k=5x^2+2xy+11y^2+4x-10y+\frac72.\]
+    Substitusikan $u=x+\frac12$ dan $v=y-\frac12$. Dengan menguraikan, ruas kanan menjadi
+    \[5u^2+2uv+11v^2=4u^2+(u+v)^2+10v^2\ge0.\]
+    Jadi, $k\le\frac{13}4$, dengan kesamaan tepat saat $u=v=0$, yaitu $x=-\frac12$ dan $y=\frac12$. Titik ini memenuhi syarat, karena $\frac54-1+\frac{11}4=3$. Nilai maksimumnya $\frac{13}4$.}
+    \kunci{$\frac{13}4$.}
+\item[2] \textbf{(OSP 2023)} Bilangan real positif $a$ dan $b$ memenuhi
+    \[\frac1a+\frac1b\le2\sqrt{\frac25}\qquad\text{dan}\qquad(a-b)^2=\frac4{25}(ab)^3.\]
+    Tentukan nilai maksimum $a^2+b^2$.
+    \petunjuk{Misalkan $s=a+b$ dan $p=ab$. Tulis kedua syarat dalam $s$ dan $p$, lalu eliminasi $s$.}
+    \sol{Misalkan $s=a+b$ dan $p=ab$. Syarat pertama menjadi $\frac sp\le2\sqrt{\frac25}$, yaitu $s^2\le\frac85p^2$. Syarat kedua menjadi $s^2-4p=\frac4{25}p^3$. Gabungkan keduanya:
+    \[4p+\frac4{25}p^3\le\frac85p^2\iff\frac4{25}p\,(p^2-10p+25)\le0\iff\frac4{25}p\,(p-5)^2\le0.\]
+    Karena $p>0$, haruslah $p=5$, lalu $s^2=20+20=40$. Jadi, $a^2+b^2=s^2-2p=30$, dan nilai ini tercapai karena $a,b$ adalah akar $x^2-\sqrt{40}\,x+5=0$, yang keduanya positif. Satu-satunya nilai yang mungkin, sekaligus nilai maksimumnya, adalah $30$.}
+    \kunci{$30$}
+\item[2] \textbf{(OSK 2025)} Bilangan real positif $x$, $y$, $z$ memenuhi
+    \[\frac1{1+x+y}+\frac1{1+y+z}+\frac1{1+z+x}=\frac14.\]
+    Nilai minimum $3x+5y+6z$ dapat ditulis $A\sqrt2+B$ dengan $A,B$ bilangan asli. Tentukan $A+B$.
+    \petunjuk{Tulis $3x+5y+6z$ sebagai kombinasi $\alpha(1+x+y)+\beta(1+y+z)+\gamma(1+z+x)$ dikurangi konstanta.}
+    \petunjuk{Gunakan Cauchy-Schwarz: $\left(\sum w_iu_i\right)\left(\sum\frac1{u_i}\right)\ge\left(\sum\sqrt{w_i}\right)^2$.}
+    \sol{Misalkan $u_1=1+x+y$, $u_2=1+y+z$, dan $u_3=1+z+x$. Dengan mencocokkan koefisien, $3x+5y+6z=u_1+4u_2+2u_3-7$. Menurut Cauchy-Schwarz,
+    \[(u_1+4u_2+2u_3)\left(\frac1{u_1}+\frac1{u_2}+\frac1{u_3}\right)\ge\bigl(1+2+\sqrt2\bigr)^2=11+6\sqrt2.\]
+    Karena faktor kedua sama dengan $\frac14$, maka $u_1+4u_2+2u_3\ge44+24\sqrt2$, dan $3x+5y+6z\ge37+24\sqrt2$.
+
+    Kesamaan terjadi jika $u_1:u_2:u_3=1:\frac12:\frac1{\sqrt2}$, yaitu $u_1=c$, $u_2=\frac c2$, $u_3=\frac c{\sqrt2}$ dengan $c=4(3+\sqrt2)$. Maka $x+y=u_1-1\approx16{,}66$, $y+z\approx7{,}83$, dan $z+x\approx11{,}49$, yang memberi $x\approx10{,}16$, $y\approx6{,}50$, dan $z\approx1{,}33$, semuanya positif. Jadi, nilai minimumnya $24\sqrt2+37$ dan $A+B=61$.}
+    \kunci{$61$}
+\item[2] \textbf{(Purple Comet MS 2022)} Jika $a_1,a_2,\ldots,a_{99}$ adalah permutasi dari $1,2,\ldots,99$, tentukan nilai maksimum
+    \[|a_1-1|+|a_2-2|+\cdots+|a_{99}-99|.\]
+    \petunjuk{Setiap $|a_i-i|$ adalah salah satu bilangannya dikurangi yang lain. Jadi, jumlahnya berbentuk penjumlahan $198$ bilangan $1,1,2,2,\ldots,99,99$ dengan $99$ tanda plus dan $99$ tanda minus.}
+    \sol{Setiap suku $|a_i-i|$ sama dengan $\max(a_i,i)-\min(a_i,i)$. Jadi, jumlahnya berbentuk penjumlahan multiset $\{1,1,2,2,\ldots,99,99\}$ dengan tepat $99$ tanda plus dan $99$ tanda minus. Nilainya paling besar jika tanda plus diberikan kepada $99$ bilangan terbesar, yaitu $51,\ldots,99$ (masing-masing dua kali) dan satu $50$. Maka
+    \[\text{jumlah}\le2(51+\cdots+99)+50-50-2(1+\cdots+49)=2(3675-1225)=4900.\]
+    Nilai ini tercapai untuk $a_i=100-i$, karena $\sum|100-2i|=2(98+96+\cdots+2)=4900$.}
+    \kunci{$4900$}
+\item[2] \textbf{(Olimpiade.org)} Bilangan real positif $x,y,z$ memenuhi $xy+2(x+y)z=12$. Tentukan nilai maksimum $xyz$.
+    \petunjuk{Pandang $xy$, $2xz$, dan $2yz$ sebagai tiga suku, lalu gunakan AM-GM.}
+    \sol{Nilai maksimumnya $4$.
+
+    Syaratnya $xy+2xz+2yz=12$. Menurut AM-GM untuk tiga suku itu,
+    \[12=xy+2xz+2yz\ge3\sqrt[3]{4x^2y^2z^2},\]
+    jadi $4x^2y^2z^2\le64$ dan $xyz\le4$. Kesamaan terjadi jika $xy=2xz=2yz=4$, yaitu $x=y=2$ dan $z=1$.}
+    \kunci{$4$}
+\item[2] \textbf{(Olimpiade.org)} Bilangan real $a$ dan $b$ memenuhi $a\sqrt{1-b^2}+b\sqrt{1-a^2}=1$. Tentukan nilai $a^2+b^2$.
+    \petunjuk{Pandang vektor satuan $\bigl(a,\sqrt{1-a^2}\bigr)$ dan $\bigl(\sqrt{1-b^2},b\bigr)$, lalu gunakan Cauchy-Schwarz.}
+    \sol{Jawabannya $a^2+b^2=1$.
+
+    Agar akar terdefinisi, $|a|,|b|\le1$. Vektor $\mathbf u=\bigl(a,\sqrt{1-a^2}\bigr)$ dan $\mathbf v=\bigl(\sqrt{1-b^2},b\bigr)$ sama-sama panjangnya $1$, dan ruas kiri persamaan adalah $\mathbf u\cdot\mathbf v$. Menurut Cauchy-Schwarz, $\mathbf u\cdot\mathbf v\le|\mathbf u||\mathbf v|=1$, dengan kesamaan hanya jika $\mathbf u=\mathbf v$ (dua vektor satuan yang searah). Jadi, $a=\sqrt{1-b^2}$, dan $a^2+b^2=1$.}
+    \kunci{$1$}
+\item[2u] Buktikan bahwa untuk setiap $x, y, z$ bilangan real positif berlaku
+		\[x^4+y^4+z^2\ge\sqrt{8}xyz.\]
+		\petunjuk{Gunakan $x^4+y^4\ge2x^2y^2$, lalu $2x^2y^2+z^2\ge2\sqrt2\,xyz$.}
+    \sol{Menurut AM-GM, $x^4+y^4\ge2x^2y^2$, dan $2x^2y^2+z^2\ge2\sqrt{2x^2y^2z^2}=2\sqrt2\,xyz=\sqrt8\,xyz$. Jadi, $x^4+y^4+z^2\ge\sqrt8\,xyz$.}
+\item[2u] Jika $a, b, c$ bilangan real positif, buktikan bahwa
+		\[a^3+b^3+c^3 \geq a^2b + b^2c + c^2a.\]
+		\petunjuk{AM-GM: $a^3+a^3+b^3\ge3a^2b$, lalu jumlahkan secara siklis.}
+    \sol{Menurut AM-GM, $a^3+a^3+b^3\ge3a^2b$, $b^3+b^3+c^3\ge3b^2c$, dan $c^3+c^3+a^3\ge3c^2a$. Jumlahkan lalu bagi $3$: $a^3+b^3+c^3\ge a^2b+b^2c+c^2a$.}
+\item[2u] \textbf{(Olimpiade.org)} Bilangan real $x,y,z$ terletak pada selang $[-2,1]$ dan $x+y+z=0$. Buktikan bahwa $x^2+y^2+z^2\le6$.
+    \petunjuk{Untuk $t\in[-2,1]$ berlaku $(t+2)(t-1)\le0$.}
+    \sol{Untuk $t\in[-2,1]$, faktor $t+2\ge0$ dan $t-1\le0$, jadi $(t+2)(t-1)\le0$, yaitu $t^2\le2-t$. Terapkan pada $x$, $y$, $z$ lalu jumlahkan:
+    \[x^2+y^2+z^2\le6-(x+y+z)=6.\]
+    Kesamaan terjadi, misalnya, untuk $(x,y,z)=(-2,1,1)$. \qed}
+\item[2u] Jika $x, y,$ dan $z$ bilangan real positif, buktikan bahwa $x^3 + y^3 + z^3 \ge 3xyz$ dan cari kapan kesamaan terjadi.
+		\petunjuk{Gunakan $x^3+y^3+z^3-3xyz=\frac12(x+y+z)\left[(x-y)^2+(y-z)^2+(z-x)^2\right]$.}
+    \sol{Berlaku $x^3+y^3+z^3-3xyz=\frac12(x+y+z)\left[(x-y)^2+(y-z)^2+(z-x)^2\right]$. Karena $x+y+z>0$ dan jumlah kuadrat tak negatif, ruas kanan $\ge0$. Kesamaan terjadi jika dan hanya jika $x=y=z$.}
+\item[2u] Tentukan semua solusi bilangan bulat $x,y,z$ dari persamaan $x^2+5y^2+10z^2=4xy+6yz+2z-1$.
+		\petunjuk{Pindahkan semua suku ke ruas kiri dan tulis sebagai jumlah kuadrat: $(x-2y)^2+(y-3z)^2+(z-1)^2=0$.}
+    \kunci{$(x,y,z)=(6,3,1)$}
+    \sol{Persamaan setara dengan $x^2+5y^2+10z^2-4xy-6yz-2z+1=0$, yaitu $(x-2y)^2+(y-3z)^2+(z-1)^2=0$. Maka $z=1$, $y=3z=3$, dan $x=2y=6$. Jadi, satu-satunya solusi adalah $(6,3,1)$.}
+\item[2u] Buktikan bahwa jika hasil perkalian \(n\) bilangan real positif adalah \(1\), jumlah dari bilangan-bilangan itu setidaknya adalah \(n\). Buktikan \emph{tanpa} memakai AM-GM, lalu tunjukkan bahwa AM-GM dapat diturunkan dari pernyataan ini.
+		\petunjuk{Induksi pada $n$. Jika tidak semua bilangan sama dengan $1$, ada bilangan $\ge1$ dan bilangan $\le1$. Apa yang dikatakan $(x_n-1)(1-x_{n+1})\ge0$?}
+		\petunjuk{Gabungkan $x_n$ dan $x_{n+1}$ menjadi satu bilangan $x_nx_{n+1}$, lalu pakai hipotesis induksi untuk $n$ bilangan. Untuk AM-GM, terapkan pernyataan ini pada $\frac{x_i}{G}$ dengan $G$ rataan geometrinya.}
+    \sol{Kita buktikan dengan induksi pada $n$. Untuk $n=1$, satu-satunya bilangan adalah $1$, dan pernyataan jelas benar.
+
+    Andaikan pernyataan benar untuk $n$ bilangan, dan misalkan $x_1,\ldots,x_{n+1}$ positif dengan hasil kali $1$. Jika semuanya sama dengan $1$, jumlahnya $n+1$. Jika tidak, ada bilangan yang lebih dari $1$ dan ada yang kurang dari $1$ (jika semuanya $\ge1$ dengan salah satu $>1$, hasil kalinya $>1$; serupa jika semuanya $\le1$). Urutkan sehingga $x_n>1>x_{n+1}$. Maka $(x_n-1)(1-x_{n+1})>0$, yaitu
+    \[x_n+x_{n+1}>1+x_nx_{n+1}.\]
+    Bilangan $x_1,\ldots,x_{n-1},x_nx_{n+1}$ adalah $n$ bilangan positif dengan hasil kali $1$, jadi menurut hipotesis induksi $x_1+\cdots+x_{n-1}+x_nx_{n+1}\ge n$. Akibatnya
+    \[x_1+\cdots+x_{n+1}>\bigl(n-x_nx_{n+1}\bigr)+\bigl(1+x_nx_{n+1}\bigr)=n+1.\]
+    Jadi, pernyataan benar untuk $n+1$ bilangan, dengan kesamaan hanya jika semua bilangan sama dengan $1$, dan menurut induksi benar untuk setiap $n$.
+
+    Sekarang ambil sembarang bilangan positif $a_1,\ldots,a_n$ dan misalkan $G=\sqrt[n]{a_1\cdots a_n}$. Bilangan $\frac{a_1}G,\ldots,\frac{a_n}G$ positif dengan hasil kali $1$, sehingga jumlahnya paling sedikit $n$, yaitu $\frac{a_1+\cdots+a_n}{n}\ge G$. Ini tepat AM-GM, dan kesamaan terjadi jika dan hanya jika semua $\frac{a_i}G=1$, yaitu $a_1=\cdots=a_n$.}
+\item[2u] Buktikan untuk setiap bilangan real positif \(x,y,z\) berlaku
+		\[\left(x^2y+y^2z+z^2x\right)\left(xy^2+yz^2+zx^2\right)\ge 9x^2y^2z^2.\]
+		\petunjuk{Terapkan AM-GM tiga suku pada masing-masing faktor.}
+    \sol{Menurut AM-GM, $x^2y+y^2z+z^2x\ge3\sqrt[3]{x^3y^3z^3}=3xyz$ dan $xy^2+yz^2+zx^2\ge3xyz$. Kedua faktor positif, sehingga hasil kalinya paling sedikit $9x^2y^2z^2$. Kesamaan terjadi saat $x=y=z$.}
+\item[2u] Tentukan semua solusi real positif yang memenuhi \( a^3 + b^3 + 1 = 3 ab \).
+		\petunjuk{Menurut AM-GM, $a^3+b^3+1\ge3ab$. Kapan kesamaan terjadi?}
+    \kunci{$a=b=1$}
+    \sol{Menurut AM-GM pada $a^3$, $b^3$, $1$: $a^3+b^3+1\ge3\sqrt[3]{a^3b^3}=3ab$, dengan kesamaan jika dan hanya jika $a^3=b^3=1$. Persamaan meminta kesamaan, jadi satu-satunya solusi adalah $a=b=1$.}
+\item[2u] Jika $a, b$ bilangan real positif dan memenuhi $a+b=1$. Buktikan bahwa 
+		\[\left(\dfrac{a^2+1}{a}\right)^2+\left(\dfrac{b^2+1}{b}\right)^2 \geq \dfrac{25}{2}.\]
+		\petunjuk{Gunakan $u^2+v^2\ge\frac{(u+v)^2}{2}$ untuk $u=a+\frac1a$ dan $v=b+\frac1b$.}
+\petunjuk{Lalu gunakan $\frac1a+\frac1b\ge\frac{4}{a+b}=4$.}
+    \sol{Misalkan $u=a+\frac1a$ dan $v=b+\frac1b$. Menurut QM-AM, $u^2+v^2\ge\frac{(u+v)^2}{2}$. Selanjutnya $u+v=(a+b)+\frac1a+\frac1b\ge1+\frac{4}{a+b}=5$ (AM-HM). Maka $u^2+v^2\ge\frac{25}{2}$, dengan kesamaan saat $a=b=\frac12$.}
+\item[2u] Jika \(x,y,z\in\mathbb{R}^+\), buktikan bahwa \(x^2+y^2+z^2\ge x\sqrt{y^2+z^2}+y\sqrt{x^2+z^2}\).
+		\petunjuk{AM-GM: $x\sqrt{y^2+z^2}\le\frac{x^2+y^2+z^2}{2}$.}
+    \sol{Menurut AM-GM, $x\sqrt{y^2+z^2}\le\frac{x^2+(y^2+z^2)}{2}$ dan $y\sqrt{x^2+z^2}\le\frac{y^2+(x^2+z^2)}{2}$. Jumlahkan: ruas kanan paling besar $\frac{2x^2+2y^2+2z^2}{2}=x^2+y^2+z^2$.}
+\item[2u] Jika $a, b$ bilangan real positif, buktikan bahwa
+		\[\left(\dfrac{a+nb}{n+1}\right)^{n+1} \geq ab^n\]
+		untuk setiap $n$ bilangan asli.
+		\petunjuk{Gunakan AM-GM pada $n+1$ bilangan: satu buah $a$ dan $n$ buah $b$.}
+    \sol{Menurut AM-GM pada $n+1$ bilangan $a,b,\ldots,b$ (ada $n$ buah $b$): $\frac{a+nb}{n+1}\ge\sqrt[n+1]{ab^n}$. Pangkatkan $n+1$ kedua ruas (keduanya positif). Kesamaan terjadi saat $a=b$.}
+\item[2u] Jika $x, y, z$ bilangan real positif dengan $x + y + z = 1$, buktikan bahwa
+		\[\left(\dfrac{1}{x}-1\right)\left(\dfrac{1}{y}-1\right)\left(\dfrac{1}{z}-1\right)\ge8.\]
+		\petunjuk{Tulis $\frac1x-1=\frac{y+z}{x}$, lalu gunakan $y+z\ge2\sqrt{yz}$.}
+    \sol{Karena $x+y+z=1$, $\frac1x-1=\frac{y+z}{x}\ge\frac{2\sqrt{yz}}{x}$, dan serupa untuk dua faktor lain. Hasil kalinya paling sedikit $\frac{8\sqrt{yz\cdot zx\cdot xy}}{xyz}=8$. Kesamaan terjadi saat $x=y=z=\frac13$.}
+\item[2u] Jika $a,b,c$ bilangan real positif, buktikan bahwa
+		\[\dfrac{a^3}{b^2}+\dfrac{b^3}{c^2}+\dfrac{c^3}{a^2}\ge a+b+c.\]
+		\petunjuk{AM-GM: $\frac{a^3}{b^2}+b+b\ge3a$.}
+    \sol{Menurut AM-GM, $\frac{a^3}{b^2}+b+b\ge3\sqrt[3]{a^3}=3a$, dan serupa $\frac{b^3}{c^2}+2c\ge3b$, $\frac{c^3}{a^2}+2a\ge3c$. Jumlahkan: ruas kiri ditambah $2(a+b+c)$ paling sedikit $3(a+b+c)$. Jadi, ruas kiri $\ge a+b+c$.}
+\item[2u] \textbf{(KTOM Oktober 2020)} Panjang sisi-sisi sebuah segitiga adalah $a$, $b$, dan $c$. Buktikan bahwa
+    \[(a+b)(b+c)(c+a)\ge8(a+b-c)(b+c-a)(c+a-b).\]
+    \petunjuk{Ravi Substitution: titik singgung lingkaran dalam membagi sisi-sisinya sehingga $a=y+z$, $b=z+x$, $c=x+y$ dengan $x,y,z>0$. Lalu pakai AM-GM empat suku pada setiap faktor di ruas kiri.}
+    \sol{Lingkaran dalam menyinggung ketiga sisi, dan kedua garis singgung dari satu titik sudut sama panjang. Misalkan panjang garis singgung dari $A$, $B$, $C$ berturut-turut $x$, $y$, $z$. Maka $x,y,z>0$ dan $a=y+z$, $b=z+x$, $c=x+y$. Ini disebut Ravi Substitution.
+
+    Dengan substitusi ini, $a+b-c=2z$, $b+c-a=2x$, dan $c+a-b=2y$, sehingga ruas kanan sama dengan $64xyz$. Di ruas kiri, $a+b=x+y+2z$. Menurut AM-GM pada empat bilangan $x$, $y$, $z$, $z$,
+    \[a+b=x+y+z+z\ge4\sqrt[4]{xyz^2}.\]
+    Dengan cara yang sama, $b+c\ge4\sqrt[4]{x^2yz}$ dan $c+a\ge4\sqrt[4]{xy^2z}$. Mengalikan ketiganya memberi
+    \[(a+b)(b+c)(c+a)\ge64\sqrt[4]{x^4y^4z^4}=64xyz,\]
+    yang merupakan ketaksamaan yang diminta. Kesamaan terjadi ketika $x=y=z$, yaitu ketika segitiga sama sisi.}
+    \kunci{Terbukti; kesamaan untuk segitiga sama sisi.}
+\item[2u] Jika $x, y, z$ bilangan real positif sehingga
+		\[\dfrac{1}{1+x}+\dfrac{1}{1+y}+\dfrac{1}{1+z}=1.\]
+		Buktikan bahwa $xyz\ge8$.
+		\petunjuk{Misalkan $a=\frac1{1+x}$, $b=\frac1{1+y}$, $c=\frac1{1+z}$, sehingga $a+b+c=1$ dan $x=\frac{b+c}{a}$.}
+\petunjuk{Dengan AM-GM, $b+c\ge2\sqrt{bc}$, sehingga $x\ge\frac{2\sqrt{bc}}{a}$. Kalikan ketiga ketaksamaan serupa.}
+    \sol{Misalkan $a=\frac1{1+x}$, $b=\frac1{1+y}$, $c=\frac1{1+z}$, sehingga $a+b+c=1$ dan $x=\frac{1-a}{a}=\frac{b+c}{a}\ge\frac{2\sqrt{bc}}{a}$. Serupa, $y\ge\frac{2\sqrt{ca}}{b}$ dan $z\ge\frac{2\sqrt{ab}}{c}$. Kalikan: $xyz\ge\frac{8abc}{abc}=8$.}
+\item[2u] Jika $a, b, c$ bilangan real positif, buktikan bahwa
+		\[\frac{a}{\sqrt{(a+b)(a+c)}} + \frac{b}{\sqrt{(b+c)(b+a)}} + \frac{c}{\sqrt{(c+a)(c+b)}} \le \frac{3}{2}.\]
+		\petunjuk{AM-GM: $\frac{a}{\sqrt{(a+b)(a+c)}}\le\frac12\left(\frac{a}{a+b}+\frac{a}{a+c}\right)$.}
+    \sol{Menurut AM-GM, $\frac{a}{\sqrt{(a+b)(a+c)}}=\sqrt{\frac{a}{a+b}\cdot\frac{a}{a+c}}\le\frac12\left(\frac{a}{a+b}+\frac{a}{a+c}\right)$. Jumlahkan ketiga bentuk serupa dan kelompokkan pasangan berpenyebut sama: $\frac{a}{a+b}+\frac{b}{a+b}=1$, dan seterusnya. Ruas kiri paling besar $\frac12\cdot3=\frac32$.}
+\item[2u] \emph{$\mathit{AM}+\mathit{GM}<\mathit{QM}+\mathit{HM}$.} Misalkan $a$ dan $b$ adalah dua bilangan real positif yang berbeda dan misalkan $AM, GM, QM,$ dan $HM$ berturut-turut menyatakan rata-rata aritmetik, rata-rata geometrik, rata-rata kuadratik, dan rata-rata harmonik dari bilangan $a$ dan $b$. Gambar di bawah ini menunjukkan keempat rataan itu sebagai panjang ruas garis: $PM=a$, $RM = b$, lingkaran berdiameter $PR$ berpusat di $A$, $AQ\perp PM$, $MG$ menyinggung lingkaran di $G$, dan $GH\perp PM$.
+		\begin{center}
+			\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm]
+				\draw  (3.,3.) circle (3.cm);
+				\draw  (3.,3.)-- (5.25,4.984313483298443);
+				\draw  (3.,6.)-- (7.,3.);
+				\draw  (3.,6.)-- (4.488235112473832,4.3125);
+				\draw  (0.,3.)-- (7.,3.);
+				\draw  (5.25,4.984313483298443)-- (5.25,3.);
+				\draw  (5.25,4.984313483298443)-- (7.,3.);
+				\draw  (3.,6.)-- (3.,3.);
+				\draw(4.355594475584093,4.462900345264915) -- (4.205194130319177,4.330259708375176) -- (4.337834767208916,4.179859363110261) -- (4.488235112473832,4.3125) -- cycle; 
+				\draw(3.2005337936865534,3.) -- (3.2005337936865534,3.2005337936865534) -- (3.,3.2005337936865534) -- (3.,3.) -- cycle; 
+				\draw (5.450533793686554,3.) -- (5.450533793686554,3.2005337936865534) -- (5.25,3.2005337936865534) -- (5.25,3.) -- cycle;
+				\draw(5.099599654735085,4.851672846408705) -- (5.232240291624824,4.701272501143789) -- (5.382640636889739,4.8339131380335285) -- (5.25,4.984313483298443) -- cycle; 
+				\draw [fill=grafit] (3.,3.) circle ( 1.5pt);
+				\draw[color=grafit] (2.9,3.3) node {$A$};
+				\draw [fill=grafit] (6.,3.) circle ( 1.5pt);
+				\draw[color=grafit] (6.097590535544372,3.3) node {$R$};
+				\draw [fill=grafit] (0.,3.) circle ( 1.5pt);
+				\draw[color=grafit] (0.09950106827382768,3.3) node {$P$};
+				\draw [fill=grafit] (7.,3.) circle ( 1.5pt);
+				\draw[color=grafit] (7.104362053691437,3.3) node {$M$};
+				\draw [fill=grafit] (5.25,4.984313483298443) circle ( 1.5pt);
+				\draw[color=grafit] (5.346056867068393,5.3) node {$G$};
+				\draw [fill=grafit] (3.,6.) circle ( 1.5pt);
+				\draw[color=grafit] (3.105635742177741,6.3) node {$Q$};
+				\draw [fill=grafit] (5.25,3.) circle ( 1.5pt);
+				\draw[color=grafit] (5.05,3.3) node {$H$};
+				\draw [fill=grafit] (4.488235112473832,4.3125) circle ( 1.5pt);
+				\draw[color=grafit] (4.594523198592415,4.6) node {$T$};
+				\draw [fill=grafit] (4.838328670751647,4.621253496936265) circle ( 1.5pt);
+				\draw[color=grafit] (4.934840331487197,4.9) node {$S$};					
+			\end{tikzpicture}
+		\end{center}	
+		Buktikan bahwa 
+		\[AM+GM<QM+HM.\]
+		\petunjuk{Tunjukkan $AM-HM=\frac{(a-b)^2}{2(a+b)}$ dan $QM-GM=\frac{(a-b)^2}{2(QM+GM)}$.}
+\petunjuk{Cukup dibuktikan $QM+GM<a+b$. Kuadratkan.}
+    \sol{Pertama, kita baca gambarnya. Jari-jari lingkaran adalah $AQ=AG=\frac{a-b}2$, dan $A$ titik tengah $PR$, sehingga panjang ruas $AM$ sama dengan $\frac{a+b}2=AM$. Segitiga $AGM$ siku-siku di $G$ (garis singgung tegak lurus jari-jari), jadi menurut Pythagoras panjang ruas $MG$ adalah $\sqrt{\left(\frac{a+b}2\right)^2-\left(\frac{a-b}2\right)^2}=\sqrt{ab}=GM$. Segitiga $AQM$ siku-siku di $A$, jadi panjang ruas $QM$ adalah $\sqrt{\left(\frac{a-b}2\right)^2+\left(\frac{a+b}2\right)^2}=\sqrt{\frac{a^2+b^2}2}=QM$. Terakhir, $\triangle MHG\sim\triangle MGA$ (sudut di $M$ sama, dan keduanya siku-siku), sehingga panjang ruas $MH$ adalah $\frac{MG^2}{MA}=\frac{ab}{(a+b)/2}=HM$. Gambar ini juga langsung memperlihatkan $HM<GM<AM<QM$ (kaki segitiga siku-siku lebih pendek dari sisi miringnya), tetapi untuk ketaksamaan soal kita perlu menghitung.
+
+    Ketaksamaan yang diminta setara dengan $AM-HM<QM-GM$. Hitung $AM-HM=\frac{a+b}{2}-\frac{2ab}{a+b}=\frac{(a-b)^2}{2(a+b)}$ dan $QM-GM=\frac{QM^2-GM^2}{QM+GM}=\frac{(a-b)^2}{2(QM+GM)}$. Karena $a\ne b$, cukup dibuktikan $QM+GM<a+b$. Menurut QM-AM, $(QM+GM)^2\le2\left(QM^2+GM^2\right)=a^2+b^2+2ab=(a+b)^2$, dengan kesamaan hanya jika $QM=GM$, yaitu $a=b$. Karena $a\ne b$, ketaksamaannya ketat, sehingga $AM+GM<QM+HM$.}
+\item[2u] \textbf{(Olimpiade.org)} Bilangan real $x,y,z,w$ memenuhi $x+y+z+w=0$ dan $x^2+y^2+z^2+w^2=1$. Buktikan bahwa
+    \[-1\le xy+yz+zw+wx\le0.\]
+    \petunjuk{Faktorkan $xy+yz+zw+wx=(x+z)(y+w)$.}
+    \sol{Bentuknya sama dengan $(x+z)(y+w)$. Karena $y+w=-(x+z)$, nilainya $-(x+z)^2\le0$.
+
+    Untuk batas bawah, $(x+z)^2\le2(x^2+z^2)$ dan $(y+w)^2\le2(y^2+w^2)$. Kedua ruas kiri sama, jadi
+    \[2(x+z)^2\le2(x^2+y^2+z^2+w^2)=2,\]
+    sehingga $(x+z)^2\le1$ dan bentuknya paling kecil $-1$. Kesamaan kiri terjadi misalnya untuk $x=z=\frac12$, $y=w=-\frac12$, dan kesamaan kanan untuk $x=-z=\frac1{\sqrt2}$, $y=w=0$. \qed}
+\item[2u] \textbf{(Olimpiade.org)} Misalkan $0<a\le x,y\le b$. Buktikan bahwa
+    \[\frac{x^2+y^2}{xy}\le\frac{a^2+b^2}{ab}.\]
+    \petunjuk{Ruas kiri sama dengan $t+\frac1t$ dengan $t=\frac xy$. Di mana letak $t$?}
+    \sol{Tanpa mengurangi keumuman $x\ge y$, dan misalkan $t=\frac xy$. Maka $1\le t\le\frac ba$, dan ruas kiri sama dengan $t+\frac1t$. Fungsi $h(t)=t+\frac1t$ naik pada $t\ge1$, karena untuk $1\le s<t$ berlaku $h(t)-h(s)=(t-s)\bigl(1-\frac1{st}\bigr)\ge0$. Jadi, $h(t)\le h\bigl(\frac ba\bigr)=\frac ba+\frac ab=\frac{a^2+b^2}{ab}$. \qed}
+\item[2u] \textbf{(Olimpiade.org)} Bilangan real positif $a_1,a_2,\ldots,a_n$ memenuhi $a_1a_2\cdots a_n=1$. Buktikan bahwa
+    \[(n-1+a_1)(n-1+a_2)\cdots(n-1+a_n)\ge n^n.\]
+    \petunjuk{Tulis $n-1+a_i=1+1+\cdots+1+a_i$ ($n-1$ buah angka $1$), lalu gunakan AM-GM.}
+    \sol{Menurut AM-GM untuk $n$ bilangan $1,1,\ldots,1,a_i$,
+    \[n-1+a_i\ge n\sqrt[n]{a_i}.\]
+    Kalikan untuk $i=1,\ldots,n$: hasil kalinya paling kecil $n^n\sqrt[n]{a_1a_2\cdots a_n}=n^n$. Kesamaan terjadi jika semua $a_i=1$. \qed}
+\item[3] Jika $x, y, z$ bilangan real positif sehingga \[\displaystyle\frac{1}{x+1}+\frac{1}{y+1}+\frac{1}{z+1} \leq 1.\] Tentukan nilai minimum dari $(x^2+1)(y^2+1)(z^2+1)$.
+		\petunjuk{Tebak kasus kesamaan: $x=y=z=2$.}
+\petunjuk{Cauchy-Schwarz: $(x^2+1)(4+1)\ge(2x+1)^2$. Lalu buktikan $(2x+1)(2y+1)(2z+1)\ge125$ dengan substitusi $a=\frac{1}{x+1}$.}
+    \kunci{$125$}
+    \sol{Menurut Cauchy-Schwarz, $(x^2+1)(4+1)\ge(2x+1)^2$, sehingga $(x^2+1)(y^2+1)(z^2+1)\ge\frac{\left[(2x+1)(2y+1)(2z+1)\right]^2}{125}$. Misalkan $a=\frac1{x+1}$, $b=\frac1{y+1}$, $c=\frac1{z+1}$, sehingga $a+b+c\le1$ dan $2x+1=\frac{2-a}{a}$. Karena $2-a\ge2(a+b+c)-a=a+2b+2c\ge5\sqrt[5]{ab^2c^2}$ (AM-GM), hasil kali ketiga bentuk serupa memberikan $(2-a)(2-b)(2-c)\ge125abc$, yaitu $(2x+1)(2y+1)(2z+1)\ge125$. Maka hasil kali yang ditanyakan $\ge\frac{125^2}{125}=125$, dengan kesamaan saat $x=y=z=2$. Jadi, nilai minimumnya $125$.}
+\item[3] Buktikan bahwa
+		\[1-\dfrac{1}{2023}\left(\dfrac12+\dfrac13+\ldots+\dfrac{1}{2024}\right)\ge\dfrac{1}{\sqrt[2023]{2024}}.\]
+		\petunjuk{Tunjukkan bahwa ruas kiri adalah rata-rata dari $\frac12,\frac23,\dots,\frac{2023}{2024}$.}
+\petunjuk{Gunakan AM-GM; hasil kali bilangan-bilangan itu teleskopik.}
+    \sol{Ruas kiri sama dengan $\frac{1}{2023}\sum_{k=2}^{2024}\left(1-\frac1k\right)=\frac{1}{2023}\left(\frac12+\frac23+\cdots+\frac{2023}{2024}\right)$. Menurut AM-GM, rata-rata ini paling sedikit $\sqrt[2023]{\frac12\cdot\frac23\cdots\frac{2023}{2024}}=\sqrt[2023]{\frac1{2024}}$, karena hasil kalinya teleskopik.}
+\item[3] Jika $a, b, c$ bilangan real positif dan memenuhi $a+b+c\le6$. Buktikan bahwa
+		\[\dfrac{a+2}{a(a+4)}+\dfrac{b+2}{b(b+4)}+\dfrac{c+2}{c(c+4)} \geq 1.\]
+		\petunjuk{Tulis $\frac{a+2}{a(a+4)}=\frac12\left(\frac1a+\frac1{a+4}\right)$.}
+\petunjuk{Gunakan AM-HM pada $\frac1a+\frac1b+\frac1c$ dan pada $\frac1{a+4}+\frac1{b+4}+\frac1{c+4}$.}
+    \sol{Karena $\frac{a+2}{a(a+4)}=\frac12\left(\frac1a+\frac1{a+4}\right)$, ruas kiri sama dengan $\frac12\left(\sum\frac1a+\sum\frac1{a+4}\right)$. Menurut AM-HM, $\sum\frac1a\ge\frac{9}{a+b+c}\ge\frac96$ dan $\sum\frac1{a+4}\ge\frac{9}{a+b+c+12}\ge\frac{9}{18}$. Maka ruas kiri $\ge\frac12\left(\frac32+\frac12\right)=1$.}
+\item[3] Diberikan $a, b, c$ bilangan real positif. Buktikan bahwa berlaku
+		\[\dfrac{a}{a+\sqrt{(a+b)(a+c)}}+\dfrac{b}{b+\sqrt{(b+c)(b+a)}}+\dfrac{c}{c+\sqrt{(c+a)(c+b)}}\le1.\]
+		\petunjuk{Buktikan dengan Cauchy-Schwarz bahwa $\sqrt{(a+b)(a+c)}\ge\sqrt{ab}+\sqrt{ac}$.}
+\petunjuk{Akibatnya $\frac{a}{a+\sqrt{(a+b)(a+c)}}\le\frac{\sqrt a}{\sqrt a+\sqrt b+\sqrt c}$.}
+    \sol{Menurut Cauchy-Schwarz, $(a+b)(c+a)\ge\left(\sqrt{ac}+\sqrt{ab}\right)^2$, sehingga $a+\sqrt{(a+b)(a+c)}\ge a+\sqrt{ab}+\sqrt{ac}=\sqrt a\left(\sqrt a+\sqrt b+\sqrt c\right)$. Maka $\frac{a}{a+\sqrt{(a+b)(a+c)}}\le\frac{\sqrt a}{\sqrt a+\sqrt b+\sqrt c}$. Jumlahkan ketiga bentuk serupa: ruas kiri paling besar $1$.}
+\item[3] Misalkan $a$, $b$, $c$ dan $d$ bilangan real positif sehingga $a$+$b$+$c$+$d$ = $4$. Buktikan bahwa
+		\[\frac{4}{abcd} \geq \frac{a}{b} + \frac {b}{c} + \frac {c}{d} + \frac {d}{a}.\]
+		\petunjuk{Kalikan kedua ruas dengan $abcd$. Cukup dibuktikan $a^2cd+ab^2d+abc^2+bcd^2\le4$.}
+\petunjuk{Tunjukkan bahwa ruas kiri itu sama dengan $(ab+cd)(ac+bd)-ac(a-c)(b-d)$ dan juga sama dengan $(ad+bc)(ac+bd)+bd(a-c)(b-d)$.}
+    \sol{Kalikan dengan $abcd$: cukup dibuktikan $E=a^2cd+ab^2d+abc^2+bcd^2\le4$. Penjabaran langsung memberikan
+\[E=(ab+cd)(ac+bd)-ac(a-c)(b-d)=(ad+bc)(ac+bd)+bd(a-c)(b-d).\]
+Jika $(a-c)(b-d)\ge0$, maka $E\le(ab+cd)(ac+bd)\le\left(\frac{ab+cd+ac+bd}{2}\right)^2=\left(\frac{(a+d)(b+c)}{2}\right)^2\le\left(\frac{(a+b+c+d)^2}{8}\right)^2=4$. Jika $(a-c)(b-d)<0$, maka $E\le(ad+bc)(ac+bd)\le\left(\frac{(a+b)(c+d)}{2}\right)^2\le4$ dengan cara yang sama. Jadi, $E\le4$, dengan kesamaan saat $a=b=c=d=1$.}
+\item[3] \textbf{(Kanada 2021)} Diberikan suatu bilangan bulat $n\geq 2$ dan misalkan saja $a_1, a_2,\dots,a_n$ bilangan real positif sehingga
+		\[a_1+a_2+\cdots+a_n=2^n-1.\]
+		Tentukan nilai minimum dari
+		\[\frac{a_1}{1}+\frac{a_2}{1+a_1}+\frac{a_3}{1+a_1+a_2}+\cdots+\frac{a_n}{1+a_1+a_2+\cdots+a_{n-1}}.\]
+		\petunjuk{Misalkan $x_k=1+a_1+\dots+a_k$ dengan $x_0=1$. Suku ke-$k$ sama dengan $\frac{x_k}{x_{k-1}}-1$.}
+\petunjuk{Gunakan AM-GM pada $\frac{x_1}{x_0},\dots,\frac{x_n}{x_{n-1}}$, yang hasil kalinya $2^n$.}
+    \kunci{$n$}
+    \sol{Misalkan $x_0=1$ dan $x_k=1+a_1+\cdots+a_k$, sehingga $x_n=2^n$. Suku ke-$k$ sama dengan $\frac{a_k}{x_{k-1}}=\frac{x_k}{x_{k-1}}-1$. Menurut AM-GM,
+\[\sum_{k=1}^{n}\frac{x_k}{x_{k-1}}\ge n\sqrt[n]{\frac{x_n}{x_0}}=n\sqrt[n]{2^n}=2n,\]
+sehingga jumlahnya paling sedikit $2n-n=n$. Kesamaan terjadi saat semua rasio sama dengan $2$, yaitu $a_k=2^{k-1}$. Jadi, nilai minimumnya $n$.}
+\item[3] \textbf{(KTOM Juli 2023)} Bilangan real positif $a,b,c,m,n$ memenuhi $a^2+b^2+c^2=3$ dan $2n\ge m$. Buktikan bahwa
+    \[m(a+b+c)+n\left(\frac1a+\frac1b+\frac1c\right)\ge3(m+n).\]
+    \petunjuk{Tangent Line Trick: cari $t$ sehingga $mx+\frac nx-(m+n)\ge t(x^2-1)$ untuk $0<x\le\sqrt3$. Turunan di $x=1$ memberi $t=\frac{m-n}2$.}
+    \sol{\textit{Rencana.} Kita buktikan ketaksamaan satu variabel untuk setiap $x\in\{a,b,c\}$, lalu menjumlahkannya. Suku tambahan $t(x^2-1)$ akan hilang karena $a^2+b^2+c^2=3$.
+
+    Misalkan $t=\frac{m-n}2$ dan, untuk $x>0$,
+    \[h(x)=mx+\frac nx-(m+n)-t(x^2-1).\]
+    Dengan mengalikan dengan $2x$ dan memfaktorkan (periksa dengan menjabarkan ruas kanan),
+    \[2x\,h(x)=(x-1)^2\bigl(2n-(m-n)x\bigr).\]
+    Kita tunjukkan bahwa $2n-(m-n)x\ge0$ untuk $0<x\le\sqrt3$. Jika $m\le n$, ini jelas. Jika $m>n$, maka karena $x\le\sqrt3<2$,
+    \[2n-(m-n)x>2n-2(m-n)=2(2n-m)\ge0.\]
+    Jadi, $h(x)\ge0$ untuk setiap $x\in(0,\sqrt3]$. Setiap bilangan $a$, $b$, $c$ terletak di selang ini karena kuadratnya paling besar $3$.
+
+    Menjumlahkan $h(a)+h(b)+h(c)\ge0$ memberi
+    \[m(a+b+c)+n\left(\frac1a+\frac1b+\frac1c\right)-3(m+n)\ge t\left(a^2+b^2+c^2-3\right)=0,\]
+    yang merupakan ketaksamaan yang diminta. Kesamaan terjadi ketika $a=b=c=1$.}
+    \kunci{Terbukti; kesamaan ketika $a=b=c=1$.}
+\item[3] \textbf{(Pelatnas IMO 2024)} Misalkan $n\ge2$ dan $r_1,r_2,\ldots,r_n$ bilangan real dengan $r_i\ge1$ untuk setiap $i$. Buktikan bahwa
+    \[\frac1{r_1+1}+\frac1{r_2+1}+\cdots+\frac1{r_n+1}\ge\frac{n}{\sqrt[n]{r_1r_2\cdots r_n}+1}.\]
+    \petunjuk{Buktikan dahulu kasus $n=2$: untuk $ab\ge1$, $\frac1{1+a}+\frac1{1+b}\ge\frac2{1+\sqrt{ab}}$. Faktorkan selisih kedua ruas.}
+    \petunjuk{Lanjutkan ke $n=4,8,16,\ldots$ dengan memasangkan suku-suku. Untuk $n$ sembarang, tambahkan beberapa bilangan yang sama dengan rata-rata geometri $g$ sampai banyaknya menjadi pangkat dua.}
+    \sol{\textit{Rencana.} Kita pakai induksi ala Cauchy (cara yang sama dapat membuktikan AM-GM): kasus dua bilangan, lalu $n=2^k$, lalu $n$ sembarang.
+
+    \textit{Langkah 1 ($n=2$).} Misalkan $a,b>0$ dengan $ab\ge1$ dan $t=\sqrt{ab}$. Setelah menyamakan penyebut, selisih kedua ruas adalah
+    \[\frac1{1+a}+\frac1{1+b}-\frac2{1+t}=\frac{(2+a+b)(1+t)-2(1+a+b+t^2)}{(1+a)(1+b)(1+t)}.\]
+    Pembilangnya sama dengan $(a+b)(t-1)-2t(t-1)=(t-1)(a+b-2\sqrt{ab})=(t-1)(\sqrt a-\sqrt b)^2$, yang tidak negatif karena $t\ge1$. Jadi, kasus $n=2$ benar, dan berlaku untuk semua $a,b$ dengan $ab\ge1$, khususnya jika $a,b\ge1$.
+
+    \textit{Langkah 2 ($n=2^k$).} Kita induksi pada $k$. Misalkan pernyataan benar untuk $m=2^{k}$ bilangan, dan diberikan $2m$ bilangan $r_i\ge1$. Bagi menjadi dua kelompok berisi $m$ bilangan dengan rata-rata geometri $g_1$ dan $g_2$; keduanya paling sedikit $1$. Menurut hipotesis induksi dan langkah 1,
+    \[\sum_{i=1}^{2m}\frac1{r_i+1}\ge\frac m{g_1+1}+\frac m{g_2+1}\ge\frac{2m}{\sqrt{g_1g_2}+1},\]
+    dan $\sqrt{g_1g_2}$ adalah rata-rata geometri dari ke-$2m$ bilangan itu.
+
+    \textit{Langkah 3 ($n$ sembarang).} Pilih $N=2^k\ge n$ dan misalkan $g=\sqrt[n]{r_1\cdots r_n}\ge1$. Tambahkan $r_{n+1}=\cdots=r_N=g$. Rata-rata geometri dari $N$ bilangan ini tetap $g$, karena hasil kalinya $g^n\cdot g^{N-n}=g^N$. Menurut langkah 2,
+    \[\sum_{i=1}^{n}\frac1{r_i+1}+\frac{N-n}{g+1}\ge\frac{N}{g+1},\]
+    sehingga $\sum_{i=1}^{n}\frac1{r_i+1}\ge\frac n{g+1}$. Terbukti.
+
+    \textit{Catatan.} Syarat $r_i\ge1$ diperlukan. Untuk $0<r_i\le1$ ketaksamaannya justru berbalik arah; misalnya $r_1=0{,}01$ dan $r_2=1$ memberi ruas kiri sekitar $1{,}49$ dan ruas kanan sekitar $1{,}82$. Ini terlihat juga dari langkah 1, karena faktor $t-1$ menjadi negatif.}
+\end{latihan}

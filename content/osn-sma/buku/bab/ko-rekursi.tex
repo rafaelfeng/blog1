@@ -1,0 +1,574 @@
+% !TEX root = ../buku-guru.tex
+\chapter{Rekursi}\label{babrekursi}
+\isibab
+\section{Pengantar}
+% Sumber: slide "Pertemuan 18 Rekursi" (Rafael Feng, Star Generation, Desember 2026).
+\begin{definition}
+    Suatu barisan $a_1,a_2,a_3,\ldots$ disebut \emph{rekursif} apabila setiap sukunya ditentukan oleh suku-suku sebelumnya. Barisan rekursif terdiri atas dua bagian:
+    \begin{enumerate}
+        \item \emph{aturan rekursi}, yaitu rumus suku ke-$n$ dari suku-suku sebelumnya;
+        \item \emph{kasus dasar}, yaitu beberapa suku awal yang diketahui.
+    \end{enumerate}
+\end{definition}
+Contoh paling terkenal adalah barisan Fibonacci: $F_1=F_2=1$ dan $F_n=F_{n-1}+F_{n-2}$ untuk $n\ge3$, sehingga barisannya $1,1,2,3,5,8,13,21,34,\ldots$.
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,
+  kot/.style={draw=gbB,thick,fill=sgMuda,minimum width=0.9cm,minimum height=0.6cm,font=\small}]
+  \foreach \v [count=\i] in {1,1,2,3,5,8,13,21,34}{
+    \node[kot] (f\i) at (\i,0) {$\v$};
+    \node[font=\scriptsize,color=gbB] at (\i,-0.55) {$F_{\i}$};
+  }
+  \draw[->,gbAksen,very thick] (f6.north) to[bend left=50] (f7.north);
+  \draw[->,gbA,very thick] (f5.north) to[bend left=50] (f7.north west);
+  \node[font=\scriptsize,gbAksen] at (6.2,1.05) {$F_7=F_6+F_5=8+5$};
+\end{tikzpicture}
+\end{center}
+ Barisan aritmetika dan geometri juga dapat ditulis secara rekursif:
+\begin{center}
+\begin{tabular}{lll}
+    \toprule
+    & Rekursi & Rumus eksplisit\\
+    \midrule
+    Aritmetika & $a_n=a_{n-1}+b$ & $a_n=a_1+(n-1)b$\\
+    Geometri & $a_n=r\cdot a_{n-1}$ & $a_n=a_1r^{n-1}$\\
+    \bottomrule
+\end{tabular}
+\end{center}
+Pada bab ini, rekursi dipakai sebagai alat \emph{mencacah}: alih-alih menghitung objek berukuran $n$ secara langsung, kita menyatakan banyaknya dalam banyak objek yang lebih kecil. Sudut pandang aljabarnya (rumus eksplisit) dibahas di Bab~\ref{babbarisan}.
+
+\begin{center}
+\begin{tikzpicture}[node distance=0.3cm,
+  lang/.style={draw=gbB,thick,fill=sgMuda,rounded corners,text width=1.9cm,align=center,minimum height=1.3cm,font=\scriptsize}]
+  \node[lang] (a) {Hitung kasus kecil: $n=1,2,3,4$};
+  \node[lang,right=of a] (b) {Lihat elemen \textbf{terakhir}};
+  \node[lang,right=of b] (c) {Bagi menjadi kasus yang terpisah};
+  \node[lang,right=of c] (d) {Setiap kasus menjadi masalah yang lebih kecil};
+  \node[lang,right=of d,fill=gbAksen!15,draw=gbAksen] (e) {Jumlahkan, lalu cocokkan dengan kasus kecil};
+  \foreach \p/\q in {a/b,b/c,c/d,d/e}{\draw[->,thick,gbB] (\p) to (\q);}
+\end{tikzpicture}
+\end{center}
+\begin{strategi}[Menyusun rekursi]
+    \begin{enumerate}
+        \item Hitung kasus kecil: $n=1,2,3,4$.
+        \item Lihat elemen \emph{terakhir} (ubin terakhir, langkah terakhir, huruf terakhir).
+        \item Bagi menjadi kasus yang terpisah menurut elemen terakhir itu.
+        \item Setiap kasus menjadi masalah yang lebih kecil. Jumlahkan, lalu cocokkan dengan kasus kecil.
+    \end{enumerate}
+    Kasus harus \emph{saling lepas} (tidak ada objek yang terhitung dua kali) dan \emph{lengkap} (tidak ada objek yang terlewat). Usahakan rekursi tetap sederhana; jika rumit, pecah menjadi dua barisan atau lihat elemen lain. Kasus dasar sama pentingnya dengan aturan rekursi.
+\end{strategi}
+
+\section{Ubin, Domino, Koin, dan Tangga}
+\begin{soal}[Ubin $1\times1$ dan $1\times2$]
+    Diberikan ubin berukuran $1\times1$ dan $1\times2$ sebanyak yang diperlukan. Misalkan $f(n)$ banyak cara menutupi papan $1\times n$ dengan ubin itu. Tentukan $f(15)$.
+\end{soal}
+Dengan mencoba, $f(1)=1$, $f(2)=2$, $f(3)=3$, $f(4)=5$, dan $f(5)=8$.
+\begin{center}
+\begin{tikzpicture}[x=0.38cm,y=0.38cm]
+  \node[left,font=\small] at (-0.3,0.5) {$n=1$};
+  \ubinbaris{0}{1}
+  \node[left,font=\small] at (-0.3,-1.5) {$n=2$};
+  \ubinbaris{-2}{1,1} \ubinbaris[3]{-2}{2}
+  \node[left,font=\small] at (-0.3,-3.5) {$n=3$};
+  \ubinbaris{-4}{1,1,1} \ubinbaris[4]{-4}{1,2} \ubinbaris[8]{-4}{2,1}
+\end{tikzpicture}\qquad\qquad
+\begin{tikzpicture}[x=0.42cm,y=0.42cm]
+  \node[font=\small] at (5.75,1.8) {$n=5$: ada $8$ cara};
+  \ubinbaris{0}{1,1,1,1,1}     \ubinbaris[6.5]{0}{2,1,1,1}
+  \ubinbaris{-1.6}{1,2,1,1}    \ubinbaris[6.5]{-1.6}{1,1,2,1}
+  \ubinbaris{-3.2}{1,1,1,2}    \ubinbaris[6.5]{-3.2}{2,2,1}
+  \ubinbaris{-4.8}{2,1,2}      \ubinbaris[6.5]{-4.8}{1,2,2}
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}
+    Untuk setiap bilangan bulat $n\ge3$ berlaku $f(n)=f(n-1)+f(n-2)$.
+\end{theorem}
+\begin{proof}
+    Perhatikan ubin yang menutupi kotak terakhir (kotak ke-$n$).
+\begin{center}
+\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+  \filldraw[fill=sisa,draw=grafit,thick] (0,0) rectangle (9,1);
+  \node[font=\scriptsize] at (4.5,0.5) {$1\times(n-1)$: $f(n-1)$ cara};
+  \filldraw[fill=ubinA,draw=grafit,thick] (9,0) rectangle (10,1);
+  \node[right,font=\small] at (10.4,0.5) {ubin terakhir $1\times1$};
+  \filldraw[fill=sisa,draw=grafit,thick] (0,-2) rectangle (8,-1);
+  \node[font=\scriptsize] at (4,-1.5) {$1\times(n-2)$: $f(n-2)$ cara};
+  \filldraw[fill=ubinB,draw=grafit,thick] (8,-2) rectangle (10,-1);
+  \node[right,font=\small] at (10.4,-1.5) {ubin terakhir $1\times2$};
+\end{tikzpicture}
+\end{center}
+    Jika ubin itu berukuran $1\times1$, sisanya adalah papan $1\times(n-1)$ yang dapat ditutup dengan $f(n-1)$ cara. Jika ubin itu berukuran $1\times2$, sisanya adalah papan $1\times(n-2)$ yang dapat ditutup dengan $f(n-2)$ cara. Kedua kasus saling lepas dan lengkap.
+\end{proof}
+\contohS{Dengan $f(1)=1$, $f(2)=2$ dan rekursi di atas diperoleh
+\[1,\ 2,\ 3,\ 5,\ 8,\ 13,\ 21,\ 34,\ 55,\ 89,\ 144,\ 233,\ 377,\ 610,\ 987.\]
+Jadi, papan $1\times15$ dapat ditutup dengan $987$ cara. Perhatikan bahwa $f(n)=F_{n+1}$, yaitu barisan Fibonacci yang digeser.}
+
+\begin{soal}[Domino pada papan $2\times n$]
+    Misalkan $f(n)$ banyak cara menutupi papan berukuran $2\times n$ ($2$ baris, $n$ kolom) dengan domino $1\times2$. Tentukan $f(10)$.
+\end{soal}
+
+\begin{center}
+\begin{tikzpicture}[x=0.45cm,y=0.45cm]
+  \node[font=\small] at (0.5,-0.8) {$n=1$};
+  \domV{0}
+  \begin{scope}[xshift=1.6cm]
+    \node[font=\small] at (2.25,-0.8) {$n=2$};
+    \domV{0}\domV{1}
+    \domH{2.5}
+  \end{scope}
+  \begin{scope}[xshift=5cm]
+    \node[font=\small] at (5.5,-0.8) {$n=3$};
+    \domV{0}\domV{1}\domV{2}
+    \domV{4}\domH{5}
+    \domH{8.5}\domV{10.5}
+  \end{scope}
+  \begin{scope}[xshift=11.5cm]
+    \filldraw[fill=sisa,draw=grafit,thick] (0,0) rectangle (5,2);
+    \node[font=\scriptsize] at (2.5,1) {$f(n-1)$};
+    \domV{5}
+    \filldraw[fill=sisa,draw=grafit,thick] (0,-3.4) rectangle (4,-1.4);
+    \node[font=\scriptsize] at (2,-2.4) {$f(n-2)$};
+    \begin{scope}[yshift=-1.53cm]\domH{4}\end{scope}
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\contohS{Dengan mencoba, $f(1)=1$, $f(2)=2$, $f(3)=3$ (gambar kiri); polanya sama dengan contoh sebelumnya. Lihat kotak kiri atas pada kolom terakhir (gambar kanan).
+\begin{itemize}
+    \item Jika ditutup domino tegak, kolom terakhir penuh, dan sisanya papan $2\times(n-1)$: $f(n-1)$ cara.
+    \item Jika ditutup domino mendatar, kotak di bawahnya juga harus ditutup domino mendatar. Sisanya papan $2\times(n-2)$: $f(n-2)$ cara.
+\end{itemize}
+Jadi, $f(n)=f(n-1)+f(n-2)$, lagi-lagi $f(n)=F_{n+1}$, dan $f(10)=89$.}
+
+\begin{soal}[Koin tanpa dua G berurutan]
+    Sebuah koin dilempar $n$ kali, dan hasilnya ditulis sebagai barisan huruf U (angka) dan G (gambar). Misalkan $f(n)$ banyak hasil yang tidak memuat dua G berurutan. Tentukan $f(15)$.
+\end{soal}
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=0.4cm,
+  nd/.style={circle,draw=gbB,thick,fill=white,inner sep=1.5pt,font=\scriptsize},
+  bad/.style={circle,draw=gbSorot,thick,fill=gbSorot!10,inner sep=1.5pt,font=\scriptsize}]
+  \node[nd] (r) at (0,0) {};
+  \node[nd] (u) at (1,1.9) {U}; \node[nd] (g) at (1,-1.9) {G};
+  \node[nd] (uu) at (2,2.9) {U}; \node[nd] (ug) at (2,0.9) {G};
+  \node[nd] (gu) at (2,-1.1) {U}; \node[bad] (gg) at (2,-2.9) {G};
+  \node[nd] (uuu) at (3,3.4) {U}; \node[nd] (uug) at (3,2.4) {G};
+  \node[nd] (ugu) at (3,1.4) {U}; \node[bad] (ugg) at (3,0.4) {G};
+  \node[nd] (guu) at (3,-0.6) {U}; \node[nd] (gug) at (3,-1.6) {G};
+  \foreach \p/\q in {r/u,r/g,u/uu,u/ug,g/gu,uu/uuu,uu/uug,ug/ugu,gu/guu,gu/gug}{\draw[thick,gbB] (\p) to (\q);}
+  \foreach \p/\q in {g/gg,ug/ugg}{\draw[thick,gbSorot,densely dotted] (\p) to (\q);}
+  \foreach \n/\s in {uuu/UUU,uug/UUG,ugu/UGU,guu/GUU,gug/GUG}{\node[right,font=\scriptsize] at (\n.east) {\texttt{\s}};}
+  \node[right,font=\scriptsize,gbSorot] at (gg.east) {dilarang};
+  \node[right,font=\scriptsize,gbSorot] at (ugg.east) {dilarang};
+\end{tikzpicture}
+\end{center}
+\contohS{Untuk $n=2$ hasilnya UU, UG, GU, jadi $f(2)=3$; dan $f(1)=2$. Untuk $n=3$ ada $5$ hasil (diagram pohon di atas). Jika lemparan terakhir U, lemparan sebelumnya bebas: $f(n-1)$ cara. Jika lemparan terakhir G, lemparan sebelumnya harus U: $f(n-2)$ cara. Jadi, $f(n)=f(n-1)+f(n-2)$ dengan $f(1)=2$, $f(2)=3$, sehingga $f(n)=F_{n+2}$ dan $f(15)=F_{17}=1597$.}
+
+\begin{soal}[Ubin $1\times1$, $1\times2$, dan $1\times3$]
+    Misalkan $f(n)$ banyak cara menutupi papan $1\times n$ dengan ubin $1\times1$, $1\times2$, dan $1\times3$, dan $g(n)$ banyak cara yang sama tetapi tidak ada dua ubin $1\times3$ yang berdampingan. Tentukan rekursi untuk $f$ dan $g$.
+\end{soal}
+
+\begin{center}
+\begin{tikzpicture}[x=0.36cm,y=0.36cm]
+  \node[font=\small] at (4.75,1.8) {papan $1\times4$: $7$ cara};
+  \ubinbaris{0}{1,1,1,1}    \ubinbaris[5.5]{0}{2,1,1}
+  \ubinbaris{-1.6}{1,2,1}   \ubinbaris[5.5]{-1.6}{1,1,2}
+  \ubinbaris{-3.2}{2,2}     \ubinbaris[5.5]{-3.2}{3,1}
+  \ubinbaris{-4.8}{1,3}
+\end{tikzpicture}\qquad\qquad
+\begin{tikzpicture}[x=0.38cm,y=0.38cm]
+  \filldraw[fill=sisa,draw=grafit] (0,0) rectangle (8,1); \ubinbaris[8]{0}{1}
+  \node[right,font=\scriptsize] at (9.3,0.5) {$g(n-1)$};
+  \filldraw[fill=sisa,draw=grafit] (0,-1.6) rectangle (7,-0.6); \ubinbaris[7]{-1.6}{2}
+  \node[right,font=\scriptsize] at (9.3,-1.1) {$g(n-2)$};
+  \filldraw[fill=sisa,draw=grafit] (0,-3.2) rectangle (5,-2.2); \ubinbaris[5]{-3.2}{1,3}
+  \node[right,font=\scriptsize] at (9.3,-2.7) {$g(n-4)$};
+  \filldraw[fill=sisa,draw=grafit] (0,-4.8) rectangle (4,-3.8); \ubinbaris[4]{-4.8}{2,3}
+  \node[right,font=\scriptsize] at (9.3,-4.3) {$g(n-5)$};
+\end{tikzpicture}
+\end{center}
+\contohS{Melihat ubin terakhir, $f(n)=f(n-1)+f(n-2)+f(n-3)$ untuk $n\ge4$, dengan $f(1)=1$, $f(2)=2$, $f(3)=4$. Barisannya
+\[1,2,4,7,13,24,44,81,149,274,504,927,1705,3136,5768.\]
+Untuk $g$: jika ubin terakhir $1\times1$ atau $1\times2$, sisanya bebas: $g(n-1)$ dan $g(n-2)$ cara. Jika ubin terakhir $1\times3$, ubin tepat sebelumnya bukan $1\times3$, jadi $1\times1$ atau $1\times2$; sisanya $g(n-4)$ atau $g(n-5)$ cara. (Untuk $n\ge6$ selalu ada ubin sebelum ubin terakhir.) Jadi
+\[g(n)=g(n-1)+g(n-2)+g(n-4)+g(n-5)\quad(n\ge6),\]
+dengan $g(1),\ldots,g(5)=1,2,4,7,13$. Misalnya $g(6)=13+7+2+1=23$.}
+
+\begin{soal}[Menaiki tangga]
+    Feng menaiki tangga; setiap langkah naik $1$ atau $2$ anak tangga. Ada berapa cara Feng menaiki $10$ anak tangga jika (a) tidak ada dua langkah $1$ berurutan; (b) tidak ada dua langkah $2$ berurutan?
+\end{soal}
+
+\begin{center}
+\begin{tikzpicture}[x=0.66cm,y=0.38cm]
+  \draw[thick,fill=sisa] (0,0) to (1,0) to (1,1) to (2,1) to (2,2) to (3,2) to (3,3) to (4,3) to (4,4) to (5,4) to (5,0) to cycle;
+  \foreach \i in {1,...,4}{\node[font=\scriptsize] at (\i+0.5,\i-0.5) {\i};}
+  \fill[gbB] (0.5,0.25) circle (3pt);
+  \draw[->,very thick,gbAksen] (0.5,0.35) to[bend left=60] node[above left,font=\scriptsize]{$+1$} (1.5,1.25);
+  \draw[->,very thick,gbA] (1.5,1.35) to[bend left=50] node[above left,font=\scriptsize]{$+2$} (3.5,3.25);
+  \draw[->,very thick,gbAksen] (3.5,3.35) to[bend left=60] node[above left,font=\scriptsize]{$+1$} (4.5,4.25);
+  \node[font=\scriptsize,below] at (2.5,-0.1) {cara $1+2+1$ untuk $4$ anak tangga};
+\end{tikzpicture}
+\end{center}
+\contohS{Tanpa syarat tambahan, banyak caranya memenuhi rekursi Fibonacci yang sama seperti ubin $1\times1$ dan $1\times2$: langkah $1$ dan $2$ berperan seperti ubin.
+
+(a) Misalkan $p(n)$ banyak caranya. Jika langkah terakhir $2$, sisanya bebas: $p(n-2)$. Jika langkah terakhir $1$, langkah sebelumnya harus $2$: $p(n-3)$. Jadi, $p(n)=p(n-2)+p(n-3)$ dengan $p(1)=1$, $p(2)=1$, $p(3)=2$:
+\[1,1,2,2,3,4,5,7,9,12.\]
+Jawabannya $12$.
+
+(b) Misalkan $q(n)$ banyak caranya. Jika langkah terakhir $1$: $q(n-1)$. Jika langkah terakhir $2$, langkah sebelumnya harus $1$: $q(n-3)$. Jadi, $q(n)=q(n-1)+q(n-3)$:
+\[1,2,3,4,6,9,13,19,28,41.\]
+Jawabannya $41$.}
+
+\section{Garis pada Bidang dan Menara Hanoi}
+\begin{soal}[Garis membagi bidang]
+    Pada bidang digambar $n$ garis sehingga tidak ada dua garis yang sejajar dan tidak ada tiga garis yang melalui satu titik. Misalkan $f(n)$ banyak daerah yang terbentuk. Tentukan $f(n)$.
+\end{soal}
+Dengan menggambar, $f(1)=2$, $f(2)=4$, $f(3)=7$, $f(4)=11$, $f(5)=16$.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \foreach \sx/\k/\lab in {0/1/2,4/2/4,8/3/7}{
+    \begin{scope}[xshift=\sx cm]
+      \draw[grafit!40] (0,0) rectangle (3,3);
+      \begin{scope}
+        \clip (0,0) rectangle (3,3);
+        \coordinate (P) at (0.8,0.8); \coordinate (Q) at (2.3,1.0); \coordinate (R) at (1.4,2.3);
+        \draw[very thick,gbB] ($(P)!-3!(Q)$) to ($(Q)!-3!(P)$);
+        \ifnum\k>1 \draw[very thick,gbA] ($(Q)!-3!(R)$) to ($(R)!-3!(Q)$); \fi
+        \ifnum\k>2 \draw[very thick,gbAksen] ($(R)!-3!(P)$) to ($(P)!-3!(R)$); \fi
+      \end{scope}
+      \node[below,font=\small] at (1.5,-0.1) {$\k$ garis: $\lab$ daerah};
+    \end{scope}
+  }
+  \begin{scope}[xshift=12cm]
+    \draw[grafit!40] (0,0) rectangle (3.4,3);
+    \begin{scope}
+      \clip (0,0) rectangle (3.4,3);
+      \coordinate (P) at (0.8,0.8); \coordinate (Q) at (2.3,1.0); \coordinate (R) at (1.4,2.3);
+      \draw[thick,grafit!45,name path=l1] ($(P)!-3!(Q)$) to ($(Q)!-3!(P)$);
+      \draw[thick,grafit!45,name path=l2] ($(Q)!-3!(R)$) to ($(R)!-3!(Q)$);
+      \draw[thick,grafit!45,name path=l3] ($(R)!-3!(P)$) to ($(P)!-3!(R)$);
+      \draw[very thick,gbSorot,name path=l4] (0,2.55) to (3.4,0.25);
+      \fill[gbSorot,name intersections={of=l4 and l1}] (intersection-1) circle (2.2pt);
+      \fill[gbSorot,name intersections={of=l4 and l2}] (intersection-1) circle (2.2pt);
+      \fill[gbSorot,name intersections={of=l4 and l3}] (intersection-1) circle (2.2pt);
+    \end{scope}
+    \node[below,font=\scriptsize,align=center] at (1.7,-0.05) {garis ke-$4$ terpotong\\menjadi $4$ bagian};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}
+    $f(n)=f(n-1)+n$ untuk setiap $n\ge2$, sehingga $f(n)=1+\dfrac{n(n+1)}{2}$.
+\end{theorem}
+\begin{proof}
+    Garis ke-$n$ memotong $n-1$ garis lainnya di $n-1$ titik yang berbeda. Titik-titik ini membagi garis ke-$n$ menjadi $n$ bagian, dan setiap bagian membelah satu daerah lama menjadi dua. Jadi, banyak daerah bertambah tepat $n$. Dengan teleskop, $f(n)=f(1)+2+3+\cdots+n=1+\frac{n(n+1)}{2}$.
+\end{proof}
+
+\begin{soal}[Menara Hanoi]
+    Terdapat tiga tiang dan $n$ cakram berbeda ukuran yang tersusun di tiang pertama (yang kecil di atas). Setiap langkah memindahkan satu cakram teratas ke tiang lain, dan cakram besar tidak boleh berada di atas cakram kecil. Misalkan $f(n)$ banyak langkah minimum untuk memindahkan semua cakram ke tiang ketiga. Tentukan $f(10)$.
+\end{soal}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \fill[grafit!25] (-1.4,-0.15) rectangle (8.4,0);
+  \foreach \x/\nm in {0/I,3.5/II,7/III}{\tiang{\x}{2}\node[below,font=\scriptsize] at (\x,-0.15) {Tiang \nm};}
+  \cakram{0}{0}{2.2}{gbB!60}
+  \cakram{0}{1}{1.6}{gbA!60}
+  \cakram{0}{2}{1.0}{gbAksen!70}
+  \node[font=\scriptsize,grafit!50] at (7,0.6) {tujuan};
+\end{tikzpicture}
+
+\medskip
+\begin{tikzpicture}[scale=0.34]
+  \foreach \sx/\step in {0/1,9.5/2,19/3,28.5/4}{
+  \begin{scope}[xshift=\sx cm]
+    \fill[grafit!25] (-0.9,-0.12) rectangle (6.9,0);
+    \foreach \x in {0,3,6}{\tiang{\x}{2.2}}
+    \node[font=\scriptsize,below] at (3,-0.2) {Tahap \step};
+  \end{scope}}
+  \cakram{0}{0}{1.8}{gbB!60}
+  \filldraw[fill=sisa,draw=grafit,rounded corners=2pt] (-0.6,0.44) rectangle (0.6,1.9); \node[font=\tiny] at (0,1.15) {$n\!-\!1$};
+  \begin{scope}[xshift=9.5cm]
+    \cakram{0}{0}{1.8}{gbB!60}
+    \filldraw[fill=sisa,draw=grafit,rounded corners=2pt] (2.4,0.06) rectangle (3.6,1.5); \node[font=\tiny] at (3,0.8) {$n\!-\!1$};
+  \end{scope}
+  \begin{scope}[xshift=19cm]
+    \cakram{6}{0}{1.8}{gbB!60}
+    \filldraw[fill=sisa,draw=grafit,rounded corners=2pt] (2.4,0.06) rectangle (3.6,1.5); \node[font=\tiny] at (3,0.8) {$n\!-\!1$};
+  \end{scope}
+  \begin{scope}[xshift=28.5cm]
+    \cakram{6}{0}{1.8}{gbB!60}
+    \filldraw[fill=sisa,draw=grafit,rounded corners=2pt] (5.4,0.44) rectangle (6.6,1.9); \node[font=\tiny] at (6,1.15) {$n\!-\!1$};
+  \end{scope}
+  \draw[->,thick,gbAksen] (7.1,1) to node[above,font=\tiny]{$f(n\!-\!1)$} (8.9,1);
+  \draw[->,thick,gbAksen] (16.6,1) to node[above,font=\tiny]{$1$} (18.4,1);
+  \draw[->,thick,gbAksen] (26.1,1) to node[above,font=\tiny]{$f(n\!-\!1)$} (27.9,1);
+\end{tikzpicture}
+\end{center}
+\begin{theorem}
+    $f(n)=2f(n-1)+1$ untuk $n\ge2$, dan $f(n)=2^n-1$.
+\end{theorem}
+\begin{proof}
+    Strategi berikut memakai $2f(n-1)+1$ langkah: pindahkan $n-1$ cakram teratas ke tiang kedua, pindahkan cakram terbesar ke tiang ketiga, lalu pindahkan $n-1$ cakram itu ke tiang ketiga. Sebaliknya, cakram terbesar harus dipindah minimal sekali; saat itu $n-1$ cakram lain harus berada di tiang yang tersisa, sehingga dibutuhkan minimal $f(n-1)$ langkah sebelumnya dan $f(n-1)$ langkah sesudahnya. Jadi, $f(n)=2f(n-1)+1$. Karena $f(n)+1=2\big(f(n-1)+1\big)$, barisan $f(n)+1$ adalah barisan geometri dengan $f(1)+1=2$, sehingga $f(n)=2^n-1$.
+\end{proof}
+Jadi, $f(10)=1023$.
+
+\section{Teknik Menyelesaikan Rekursi}
+\begin{enumerate}
+    \item \textbf{Hitung suku demi suku.} Cara paling aman untuk $n$ kecil (misalnya $n\le20$).
+    \item \textbf{Teleskop.} Jika $a_n-a_{n-1}=h(n)$, maka $a_n=a_1+h(2)+h(3)+\cdots+h(n)$.
+    \item \textbf{Geser konstanta.} Jika $a_n=pa_{n-1}+q$ dengan $p\ne1$, pilih $c=\frac{q}{p-1}$; maka $a_n+c=p(a_{n-1}+c)$ adalah barisan geometri.
+    \item \textbf{Ubah bentuk.} Ambil kebalikan, kuadrat, atau logaritma agar rekursi menjadi aritmetika atau geometri.
+    \item \textbf{Cari periode.} Hitung beberapa suku; banyak rekursi kembali berulang.
+\end{enumerate}
+\begin{theorem}[Rekursi linear orde dua]
+    Misalkan $a_n=pa_{n-1}+qa_{n-2}$ dan persamaan $x^2=px+q$ mempunyai dua akar berbeda $r$ dan $s$. Maka terdapat konstanta $A$ dan $B$ sehingga $a_n=Ar^n+Bs^n$ untuk setiap $n$.
+\end{theorem}
+Bukti dan kasus akar kembar ada di Bab~\ref{babbarisan}.
+\begin{soal}
+    Diketahui $a_0=1$, $a_1=4$, dan $a_n=5a_{n-1}-6a_{n-2}$. Tentukan $a_n$.
+\end{soal}
+\contohS{Persamaan $x^2=5x-6$ mempunyai akar $2$ dan $3$, jadi $a_n=A\cdot2^n+B\cdot3^n$. Dari $a_0=A+B=1$ dan $a_1=2A+3B=4$ diperoleh $A=-1$, $B=2$. Jadi, $a_n=2\cdot3^n-2^n$.}
+\begin{theorem}[Rumus Binet]
+    \[F_n=\frac1{\sqrt5}\left[\left(\frac{1+\sqrt5}{2}\right)^n-\left(\frac{1-\sqrt5}{2}\right)^n\right].\]
+\end{theorem}
+\begin{catatan}
+    Soal pada umumnya dapat diselesaikan lebih cepat dengan menghitung suku demi suku daripada memakai rumus ini. Rumus Binet berguna untuk melihat bahwa $F_n$ tumbuh kira-kira $1{,}618$ kali lipat setiap langkah.
+\end{catatan}
+\begin{soal}
+    Barisan $a_1=1$, $a_2=\frac37$, dan $a_n=\dfrac{a_{n-2}a_{n-1}}{2a_{n-2}-a_{n-1}}$ untuk $n\ge3$. Jika $a_{2019}=\frac pq$ dengan $p,q$ relatif prima, tentukan $p+q$.
+\end{soal}
+\contohS{Ambil kebalikan dan misalkan $b_n=\frac1{a_n}$:
+\[b_n=\frac{2a_{n-2}-a_{n-1}}{a_{n-2}a_{n-1}}=\frac2{a_{n-1}}-\frac1{a_{n-2}}=2b_{n-1}-b_{n-2}.\]
+Jadi, $b_n-b_{n-1}=b_{n-1}-b_{n-2}$: barisan $b_n$ adalah barisan aritmetika dengan $b_1=1$ dan beda $\frac73-1=\frac43$. Maka $b_n=1+\frac43(n-1)=\frac{4n-1}{3}$, sehingga $a_{2019}=\frac{3}{8075}$ dan $p+q=8078$.}
+
+\section{Contoh-Contoh Lain}
+\begin{soal}[Barisan 0 dan 1]
+    Ada berapa barisan $0$ dan $1$ dengan panjang $19$ yang diawali $0$, diakhiri $0$, tidak memuat dua $0$ berurutan, dan tidak memuat tiga $1$ berurutan?
+\end{soal}
+
+\begin{center}
+\begin{tikzpicture}[x=0.5cm,y=0.5cm,
+  b0/.style={draw=grafit,fill=gbB!25,minimum size=0.5cm,inner sep=0pt,font=\small},
+  b1/.style={draw=grafit,fill=gbAksen!30,minimum size=0.5cm,inner sep=0pt,font=\small}]
+  \foreach \c [count=\i] in {0,1,0,1,1,0,1,0,1,1,0}{
+    \ifnum\c=0 \node[b0] at (\i,0) {0}; \else \node[b1] at (\i,0) {1}; \fi}
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror},thick] (1.6,-0.6) to node[below=3pt,font=\scriptsize]{$+2$} (3.4,-0.6);
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror},thick] (3.6,-0.6) to node[below=3pt,font=\scriptsize]{$+3$} (6.4,-0.6);
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror},thick] (6.6,-0.6) to node[below=3pt,font=\scriptsize]{$+2$} (8.4,-0.6);
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror},thick] (8.6,-0.6) to node[below=3pt,font=\scriptsize]{$+3$} (11.4,-0.6);
+\end{tikzpicture}
+\end{center}
+\contohS{Setelah setiap $0$ (kecuali yang terakhir) pasti muncul blok $10$ atau $110$, seperti pada gambar. Misalkan $f(n)$ banyak barisan yang memenuhi dengan panjang $n$. Blok terakhir adalah $10$ atau $110$, sehingga $f(n)=f(n-2)+f(n-3)$ dengan $f(1)=1$, $f(2)=0$, $f(3)=1$:
+\[1,0,1,1,1,2,2,3,4,5,7,9,12,16,21,28,37,49,65.\]
+Jawabannya $65$.}
+
+\begin{soal}[Himpunan renggang]
+    Suatu himpunan bilangan bulat disebut \emph{renggang} jika memuat paling banyak satu dari setiap tiga bilangan bulat berurutan. Ada berapa himpunan bagian renggang dari $\{1,2,\ldots,12\}$ (termasuk himpunan kosong)?
+\end{soal}
+
+\begin{center}
+\begin{tikzpicture}[x=0.75cm]
+  \draw[thick,grafit!50] (0.5,0) to (12.5,0);
+  \foreach \i in {1,...,12}{\draw (\i,0.1) to (\i,-0.1); \node[below,font=\scriptsize] at (\i,-0.1) {\i};}
+  \foreach \i in {1,4,8,11}{\fill[gbAksen] (\i,0) circle (4pt);}
+  \node[above,font=\scriptsize] at (6.5,0.15) {$\{1,4,8,11\}$ renggang};
+\end{tikzpicture}
+\end{center}
+\contohS{Misalkan $a_n$ banyak himpunan renggang dari $\{1,\ldots,n\}$. Jika $n$ tidak dipilih: $a_{n-1}$ cara. Jika $n$ dipilih, $n-1$ dan $n-2$ tidak boleh dipilih: $a_{n-3}$ cara. Jadi, $a_n=a_{n-1}+a_{n-3}$ dengan $a_1=2$, $a_2=3$, $a_3=4$:
+\[2,3,4,6,9,13,19,28,41,60,88,129.\]
+Jawabannya $129$.}
+
+\begin{soal}[Menara kubus]
+    Tersedia $8$ kubus dengan panjang rusuk $1,2,\ldots,8$. Menara disusun memakai semua kubus dengan aturan: kubus yang tepat di atas kubus berusuk $k$ harus berusuk paling besar $k+2$. Misalkan $T$ banyak menara. Tentukan sisa $T$ dibagi $1000$.
+\end{soal}
+
+\begin{center}
+\begin{tikzpicture}[x=0.13cm,y=0.13cm]
+  \def\yy{0}
+  \foreach \s in {7,5,6,4,2,3,1}{
+    \filldraw[fill=gbA!20,draw=grafit] (-\s/2,\yy) rectangle (\s/2,\yy+\s);
+    \node[font=\tiny] at (0,\yy+\s/2) {\s};
+    \pgfmathsetmacro{\ny}{\yy+\s}\xdef\yy{\ny}}
+  \draw[->,very thick,gbSorot] (8,0) to (4.5,0);
+  \draw[->,very thick,gbSorot] (8,7) to (4.5,7);
+  \draw[->,very thick,gbSorot] (8,18) to (4.5,18);
+  \node[right,font=\scriptsize,gbSorot,align=left] at (8.5,9) {tempat yang mungkin\\untuk kubus $8$};
+\end{tikzpicture}
+\end{center}
+\contohS{Misalkan $T_n$ banyak menara dengan kubus $1,\ldots,n$. Dari menara $n-1$ kubus, kubus $n$ hanya dapat disisipkan di paling bawah, tepat di atas kubus $n-1$, atau tepat di atas kubus $n-2$ (kubus tepat di bawahnya harus berusuk paling kecil $n-2$). Kubus di atas kubus $n$ tetap sah karena rusuknya paling besar $n-1\le n+2$. Sebaliknya, membuang kubus $n$ dari menara sah selalu menghasilkan menara sah. Jadi, $T_n=3T_{n-1}$ untuk $n\ge3$, dengan $T_2=2$, sehingga $T_8=2\cdot3^6=1458$. Sisanya $458$.}
+
+\begin{soal}[Memakai dua barisan]
+    Barisan huruf A dan B disebut \emph{baik} jika setiap rangkaian A berurutan panjangnya genap dan setiap rangkaian B berurutan panjangnya ganjil (contoh: AA, B, AABAA). Ada berapa barisan baik dengan panjang $14$?
+\end{soal}
+\contohS{Misalkan $a_n$ banyak barisan baik dengan panjang $n$ yang berakhir A, dan $b_n$ yang berakhir B.
+\begin{itemize}
+    \item Berakhir A: dua huruf terakhir pasti AA, dan sisanya barisan baik apa saja dengan panjang $n-2$: $a_n=a_{n-2}+b_{n-2}$.
+    \item Berakhir B: huruf B ditambahkan pada barisan yang berakhir A, atau BB ditambahkan pada barisan yang berakhir B: $b_n=a_{n-1}+b_{n-2}$.
+\end{itemize}
+\begin{center}\small
+\begin{tabular}{c|cccccccccccccc}
+    $n$ & 1&2&3&4&5&6&7&8&9&10&11&12&13&14\\\hline
+    $a_n$ & 0&1&1&1&3&2&6&6&11&16&22&37&49&80\\
+    $b_n$ & 1&0&2&1&3&4&5&10&11&21&27&43&64&92
+\end{tabular}
+\end{center}
+Jawabannya $a_{14}+b_{14}=172$.}
+
+\section{(Lanjutan) Ubin Berwarna}
+\begin{soal}[Ubin berwarna]
+    Papan $7\times1$ ditutupi sepenuhnya, tanpa tumpang tindih, oleh ubin $m\times1$ dengan $m$ bebas; setiap ubin harus berada seluruhnya di dalam papan. Setiap ubin diberi salah satu dari tiga warna: merah, biru, atau hijau. Misalkan $N$ banyak tiling sehingga ketiga warna digunakan minimal satu kali. Tentukan $N$.
+\end{soal}
+
+\begin{center}
+\begin{tikzpicture}[x=0.7cm,y=0.7cm]
+  \foreach \x/\l/\c in {0/1/gbSorot!55,1/2/zaitun!50!grafit!45,3/1/zaitun!50!grafit!45,4/2/navy!45,6/1/zaitun!50!grafit!45}{
+    \filldraw[fill=\c,draw=grafit,very thick] (\x,0) rectangle ++(\l,1);}
+  \node[below,font=\scriptsize] at (3.5,-0.05) {merah, hijau, hijau, biru, hijau: salah satu tiling yang sah};
+  \begin{scope}[yshift=-1.8cm]
+  \foreach \x/\l/\c in {0/1/gbSorot!55,1/2/zaitun!50!grafit!45,3/1/zaitun!50!grafit!45,4/1/navy!45,5/1/navy!45,6/1/zaitun!50!grafit!45}{
+    \filldraw[fill=\c,draw=grafit,very thick] (\x,0) rectangle ++(\l,1);}
+  \node[below,font=\scriptsize] at (3.5,-0.05) {ubin biru $2\times1$ diganti dua ubin $1\times1$: tiling yang \textbf{berbeda}};
+  \end{scope}
+  \begin{scope}[xshift=7cm,yshift=-0.9cm]
+  \foreach \x in {0,...,6}{\draw[thick,fill=grafit!5] (\x,0) rectangle ++(1,1);}
+  \foreach \x in {1,3,4,6}{\draw[line width=2.5pt,gbSorot] (\x,-0.3) to (\x,1.3);}
+  \node[below,font=\scriptsize] at (3.5,-0.35) {potongan di garis $1,3,4,6$: $k=5$ ubin};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\contohS{\textbf{Cara 1 (pilih potongan, lalu warnai).} Papan $7\times1$ mempunyai $6$ garis batas di antara kotak. Tiling dengan $k$ ubin sama dengan memilih $k-1$ garis batas sebagai potongan: $\binom{6}{k-1}$ cara. Dengan Principle of Inclusion-Exclusion, banyak pewarnaan $k$ ubin dengan ketiga warna muncul adalah $3^k-3\cdot2^k+3$. Maka
+\[N=\sum_{k=3}^{7}\binom{6}{k-1}\left(3^k-3\cdot2^k+3\right)=15\cdot6+20\cdot36+15\cdot150+6\cdot540+1\cdot1806=8106.\]
+
+\textbf{Cara 2 (rekursi).} Misalkan $T_j(n)$ banyak tiling berwarna papan $1\times n$ jika tersedia $j$ warna (tidak harus semua dipakai), dengan $T_j(0)=1$. Ubin terakhir mempunyai panjang $m$ dan $j$ pilihan warna, sehingga
+\[T_j(n)=j\big(T_j(n-1)+T_j(n-2)+\cdots+T_j(0)\big).\]
+Kurangkan dengan rumus yang sama untuk $n-1$: $T_j(n)-T_j(n-1)=jT_j(n-1)$, jadi $T_j(n)=(j+1)T_j(n-1)$ untuk $n\ge2$ dan $T_j(n)=j(j+1)^{n-1}$. Dengan inclusion-exclusion pada warna yang dipakai,
+\[N=T_3(7)-3T_2(7)+3T_1(7)=3\cdot4^6-3\cdot2\cdot3^6+3\cdot2^6=12288-4374+192=8106.\]}
+
+\section{Latihan Soal}
+\begin{latihan}
+
+
+
+
+\item[1] Ada $7$ bingkai foto berjajar. Setiap bingkai diisi foto pantai atau foto taman, dan tidak boleh ada dua foto taman bersebelahan. Ada berapa cara?
+    \petunjuk{Lihat bingkai terakhir. Jika berisi foto taman, bingkai sebelumnya pasti berisi foto pantai.}
+    \sol{Misalkan $f(n)$ banyak caranya untuk $n$ bingkai. Seperti contoh koin, $f(n)=f(n-1)+f(n-2)$ dengan $f(1)=2$, $f(2)=3$: $2,3,5,8,13,21,34$. Jawabannya $34$.}
+    \kunci{$34$.}
+\item[1] Ada berapa cara menaiki $12$ anak tangga jika setiap langkah naik $1$, $2$, atau $3$ anak tangga?
+    \petunjuk{Rekursinya sama dengan ubin $1\times1$, $1\times2$, $1\times3$.}
+    \sol{Misalkan $f(n)$ banyak cara menaiki $n$ anak tangga. Langkah terakhir naik $1$, $2$, atau $3$ anak tangga, dan sebelumnya kita berada di anak tangga ke-$(n-1)$, $(n-2)$, atau $(n-3)$. Jadi, $f(n)=f(n-1)+f(n-2)+f(n-3)$ dengan $f(1)=1$, $f(2)=2$, dan $f(3)=4$. Barisannya $1,2,4,7,13,24,44,81,149,274,504,927$, sehingga $f(12)=927$.}
+    \kunci{$927$.}
+\item[1] Ada berapa barisan $0$ dan $1$ dengan panjang $10$ yang tidak memuat dua $0$ berurutan?
+    \petunjuk{Ini sama dengan soal koin tanpa dua G berurutan.}
+    \sol{Misalkan $f(n)$ banyak barisan seperti itu dengan panjang $n$. Jika suku terakhir $1$, sisanya barisan sah dengan panjang $n-1$. Jika suku terakhir $0$, suku sebelumnya harus $1$, dan sisanya barisan sah dengan panjang $n-2$. Jadi, $f(n)=f(n-1)+f(n-2)$ dengan $f(1)=2$ dan $f(2)=3$, sehingga $f(n)=F_{n+2}$. Jadi, $f(10)=F_{12}=144$.}
+    \kunci{$144$.}
+\item[1] Ada berapa himpunan bagian dari $\{1,2,\ldots,10\}$ (termasuk himpunan kosong) yang tidak memuat dua bilangan berurutan?
+    \petunjuk{Pisahkan kasus menurut apakah $10$ dipilih atau tidak.}
+    \sol{Misalkan $a_n$ banyak himpunan bagian seperti itu dari $\{1,\ldots,n\}$. Jika $n$ tidak dipilih, sisanya himpunan bagian sah dari $\{1,\ldots,n-1\}$. Jika $n$ dipilih, $n-1$ tidak boleh dipilih, dan sisanya himpunan bagian sah dari $\{1,\ldots,n-2\}$. Jadi, $a_n=a_{n-1}+a_{n-2}$ dengan $a_1=2$ dan $a_2=3$, sehingga $a_n=F_{n+2}$ dan $a_{10}=144$.}
+    \kunci{$144$.}
+\item[1] Diketahui $a_1=3$ dan $a_n=3a_{n-1}-4$ untuk $n\ge2$. Tentukan $a_{10}$.
+    \petunjuk{Geser konstanta: cari $c$ sehingga $a_n+c=3(a_{n-1}+c)$.}
+    \sol{Kita cari konstanta $c$ sehingga $a_n-c=3(a_{n-1}-c)$, yaitu $a_n=3a_{n-1}-2c$. Dari $-2c=-4$ diperoleh $c=2$. Jadi, barisan $a_n-2$ adalah barisan geometri dengan rasio $3$ dan suku pertama $a_1-2=1$, sehingga $a_n-2=3^{n-1}$. Maka $a_{10}=3^9+2=19685$.}
+    \kunci{$19685$.}
+\item[2] Ada berapa cara menutupi papan $3\times8$ dengan $12$ domino $1\times2$?
+    \petunjuk{Misalkan $a_n$ banyak tiling papan $3\times n$ dan $b_n$ banyak tiling papan $3\times n$ yang satu kotak pojoknya sudah terisi. Untuk $n$ ganjil, $a_n=0$.}
+    \petunjuk{Rekursinya $a_n=a_{n-2}+2b_{n-1}$ dan $b_n=a_{n-1}+b_{n-2}$. Dari sini dapat diturunkan $a_n=4a_{n-2}-a_{n-4}$.}
+    \sol{Misalkan $a_n$ banyak tiling papan $3\times n$, dan $b_n$ banyak tiling papan $3\times n$ yang satu kotak pojok kirinya sudah terisi. Tinjau kolom paling kiri papan $3\times n$. Kolom itu dapat ditutup oleh tiga domino mendatar (sisanya papan $3\times(n-2)$), atau oleh satu domino tegak di dua kotak atas dan satu domino mendatar di kotak bawah, atau sebaliknya; kedua kasus terakhir menyisakan papan $3\times(n-1)$ dengan satu pojok terisi. Jadi, $a_n=a_{n-2}+2b_{n-1}$. Dengan cara yang sama, pada papan dengan pojok terisi, dua kotak sisa di kolom pertama ditutup oleh satu domino tegak (sisa $a_{n-1}$) atau dua domino mendatar (sisa $b_{n-2}$), sehingga $b_n=a_{n-1}+b_{n-2}$.
+
+    Dari rekursi pertama, $2b_{n-1}=a_n-a_{n-2}$ dan $2b_{n-3}=a_{n-2}-a_{n-4}$. Substitusi ke $2b_{n-1}=2a_{n-2}+2b_{n-3}$ memberi $a_n=4a_{n-2}-a_{n-4}$. Dengan $a_0=1$ dan $a_2=3$ diperoleh $a_4=11$, $a_6=41$, dan $a_8=4\cdot41-11=153$.}
+    \kunci{$153$.}
+\item[2] Ada berapa cara menutupi papan $2\times8$ dengan domino $1\times2$ dan persegi $2\times2$?
+    \petunjuk{Lihat kolom terakhir. Ada tiga kemungkinan: satu domino tegak, dua domino mendatar, atau satu persegi $2\times2$.}
+    \sol{Misalkan $f(n)$ banyak tiling papan $2\times n$. Kolom paling kiri ditutup oleh satu domino tegak (sisa papan $2\times(n-1)$), atau oleh dua domino mendatar atau satu persegi $2\times2$ (keduanya menyisakan papan $2\times(n-2)$). Jadi, $f(n)=f(n-1)+2f(n-2)$ dengan $f(1)=1$ dan $f(2)=3$. Barisannya $1,3,5,11,21,43,85,171$, sehingga $f(8)=171$.}
+    \kunci{$171$.}
+\item[2] Ada berapa cara menulis $10$ sebagai jumlah bilangan ganjil positif jika urutan diperhatikan? (Misalnya $1+3+5+1$ dan $3+1+5+1$ berbeda.)
+    \petunjuk{Misalkan $c_n$ banyak caranya. Jika suku terakhir $1$, sisanya $c_{n-1}$ cara. Jika suku terakhir paling sedikit $3$, kurangi suku terakhir dengan $2$.}
+    \sol{Misalkan $c_n$ banyak cara menulis $n$ sebagai jumlah terurut bilangan ganjil positif. Jika suku terakhir $1$, sisanya adalah penulisan $n-1$, sebanyak $c_{n-1}$. Jika suku terakhir paling sedikit $3$, kurangi suku itu dengan $2$; hasilnya penulisan $n-2$, dan proses ini dapat dibalik. Jadi, $c_n=c_{n-1}+c_{n-2}$ dengan $c_1=1$ dan $c_2=1$, sehingga $c_n=F_n$ dan $c_{10}=55$.}
+    \kunci{$55$.}
+\item[2] Pada bidang digambar $6$ lingkaran sehingga setiap dua lingkaran berpotongan di dua titik dan tidak ada tiga lingkaran yang melalui satu titik. Ada berapa daerah yang terbentuk (termasuk daerah di luar semua lingkaran)?
+    \petunjuk{Lingkaran ke-$n$ dipotong $n-1$ lingkaran lain di $2(n-1)$ titik. Berapa busur yang terbentuk?}
+    \sol{Lingkaran ke-$n$ terbagi menjadi $2(n-1)$ busur (untuk $n\ge2$), dan setiap busur membelah satu daerah. Jadi, $f(n)=f(n-1)+2(n-1)$ dengan $f(1)=2$, sehingga $f(n)=n^2-n+2$ dan $f(6)=32$.}
+    \kunci{$32$.}
+\item[2] \textbf{(LMNAS 32)} Fadlan mempunyai $8$ minggu untuk bersiap. Setiap minggu ia mempelajari tepat satu dari Aljabar, Teori Bilangan, Kombinatorik, dan Geometri. Ia tidak mau belajar Geometri dua minggu berturut-turut. Ada berapa cara Fadlan menyusun jadwalnya?
+    \petunjuk{Misalkan $a_n$ banyak jadwal $n$ minggu. Bagi kasus menurut minggu terakhir: bukan Geometri, atau Geometri (sehingga minggu sebelumnya bukan Geometri).}
+    \sol{Misalkan $a_n$ banyak jadwal $n$ minggu yang sah. Jika minggu terakhir bukan Geometri ($3$ pilihan), sisanya jadwal sah $n-1$ minggu. Jika minggu terakhir Geometri, minggu sebelumnya bukan Geometri ($3$ pilihan), dan sisanya jadwal sah $n-2$ minggu. Jadi, $a_n=3a_{n-1}+3a_{n-2}$ dengan $a_0=1$ dan $a_1=4$. Barisannya $1,\allowbreak 4,\allowbreak 15,\allowbreak 57,\allowbreak 216,\allowbreak 819,\allowbreak 3105,\allowbreak 11772,\allowbreak 44631$, sehingga $a_8=44631$.}
+    \kunci{$44631$.}
+\item[2] \textbf{(KTOM Desember 2015)} Cheryl akan menaiki $12$ anak tangga. Setiap langkah ia naik $1$, $2$, atau $3$ anak tangga, tetapi ia tidak boleh naik $1$ anak tangga pada dua langkah berturut-turut. Ada berapa cara?
+    \petunjuk{Pisahkan $b_n$ (cara yang langkah terakhirnya $1$) dan $c_n$ (cara yang langkah terakhirnya $2$ atau $3$, termasuk $c_0=1$).}
+    \sol{Misalkan $t_n$ banyak cara menaiki $n$ anak tangga, $b_n$ banyak cara yang langkah terakhirnya $1$, dan $c_n$ banyak cara yang langkah terakhirnya $2$ atau $3$; untuk $n=0$ kita tetapkan $t_0=c_0=1$ dan $b_0=0$ (belum melangkah). Sebelum langkah terakhir sebesar $1$, langkah sebelumnya tidak boleh $1$, jadi $b_n=c_{n-1}$. Sebelum langkah terakhir sebesar $2$ atau $3$ tidak ada larangan, jadi $c_n=t_{n-2}+t_{n-3}$. Dengan $t_n=b_n+c_n$, tabelnya memberi
+    \[t_1,t_2,\ldots,t_{12}=1,1,3,4,6,11,17,27,45,72,116,189.\]
+    Jadi, ada $189$ cara.}
+    \kunci{$189$.}
+\item[2] \textbf{(KTOM Oktober 2020)} Seekor semut berada di titik $A$ kubus $ABCD.EFGH$ dan berjalan di sepanjang rusuk. Ada berapa lintasan lima langkah yang berakhir di titik $G$?
+    \petunjuk{Kelompokkan titik sudut menurut jaraknya dari $A$ ($0$, $1$, $2$, atau $3$ rusuk). Tulis rekurensi untuk banyak lintasan yang berakhir di setiap kelompok.}
+    \sol{Kelompokkan titik sudut menurut jaraknya dari $A$. Ada $1$, $3$, $3$, dan $1$ titik berjarak $0$, $1$, $2$, dan $3$, dan $G$ adalah satu-satunya titik berjarak $3$. Misalkan $a_k$, $b_k$, $c_k$, $d_k$ banyak lintasan $k$ langkah yang berakhir di kelompok berjarak $0$, $1$, $2$, $3$.
+
+    Dari titik berjarak $0$ ketiga rusuk menuju jarak $1$. Dari titik berjarak $1$ satu rusuk menuju jarak $0$ dan dua menuju jarak $2$. Dari titik berjarak $2$ dua rusuk menuju jarak $1$ dan satu menuju jarak $3$. Dari titik berjarak $3$ ketiga rusuk menuju jarak $2$. Jadi,
+    \[a_{k+1}=b_k,\quad b_{k+1}=3a_k+2c_k,\quad c_{k+1}=2b_k+3d_k,\quad d_{k+1}=c_k.\]
+    Mulai dari $(a_0,b_0,c_0,d_0)=(1,0,0,0)$, kita peroleh berturut-turut $(0,3,0,0)$, $(3,0,6,0)$, $(0,21,0,6)$, $(21,0,60,0)$, dan $(0,183,0,60)$. Jadi, ada $d_5=60$ lintasan.}
+    \kunci{$60$.}
+\item[2] \textbf{(OSK 2024)} Ada berapa barisan $a_1,a_2,\dots,a_6$ dengan $a_i\in\{1,2,3,4\}$ sehingga tidak ada dua suku berurutan yang jumlahnya $4$?
+    \petunjuk{Pasangan berurutan yang dilarang hanya $(1,3)$, $(3,1)$, dan $(2,2)$. Hitung barisan menurut suku terakhirnya.}
+    \sol{Pasangan berurutan yang dilarang adalah $(1,3)$, $(3,1)$, dan $(2,2)$. Jadi, setelah $1$ tidak boleh $3$, setelah $3$ tidak boleh $1$, setelah $2$ tidak boleh $2$, dan setelah $4$ boleh apa saja. Dengan kata lain, angka $1$, $2$, $3$ masing-masing dilarang setelah tepat satu angka, dan angka $4$ tidak pernah dilarang.
+
+    Misalkan $T_n$ banyaknya barisan sah dengan panjang $n$, dan $x_n$ banyaknya yang berakhir dengan $1$. Karena simetri di atas, banyaknya yang berakhir dengan $2$ dan dengan $3$ juga $x_n$, dan yang berakhir dengan $4$ ada $T_{n-1}$. Barisan sah dengan panjang $n+1$ yang berakhir dengan $1$ adalah barisan sah dengan panjang $n$ yang tidak berakhir dengan $3$, ditambah angka $1$. Jadi,
+    \[x_{n+1}=T_n-x_n,\qquad T_{n+1}=3x_{n+1}+T_n.\]
+    Mulai dari $x_1=1$ dan $T_1=4$:
+    \begin{center}
+    \begin{tabular}{c|cccccc}
+    $n$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$\\\hline
+    $x_n$ & $1$ & $3$ & $10$ & $33$ & $109$ & $360$\\
+    $T_n$ & $4$ & $13$ & $43$ & $142$ & $469$ & $1549$
+    \end{tabular}
+    \end{center}
+    Jadi, ada $1549$ barisan.}
+    \kunci{$1549$.}
+\item[2] \textbf{(CTMC 2026)} Ada berapa kata dengan panjang $18$ yang hanya terdiri atas huruf $A$ dan $B$, sehingga tidak pernah ada $4$ huruf $A$ berurutan, tidak pernah ada $2$ huruf $B$ berurutan, dan di antara setiap dua huruf $B$ terdapat paling sedikit dua huruf $A$? Contohnya \texttt{BAABAAABAABAABAABA}.
+    \petunjuk{Jika ada $k$ huruf $B$, setiap celah di antara dua $B$ berisi $2$ atau $3$ huruf $A$, dan kedua ujung berisi $0$ sampai $3$ huruf $A$. Tentukan $k$ yang mungkin.}
+    \sol{Misalkan kata itu memuat $k$ huruf $B$. Kata tanpa $B$ jelas gagal, jadi $k\ge1$, dan kata itu berbentuk
+    \[A^{e_0}\,B\,A^{g_1}\,B\cdots B\,A^{g_{k-1}}\,B\,A^{e_k},\qquad g_i\in\{2,3\},\quad e_0,e_k\in\{0,1,2,3\},\]
+    dengan $k+\sum g_i+e_0+e_k=18$. Panjangnya paling sedikit $k+2(k-1)=3k-2$ dan paling banyak $k+3(k-1)+6=4k+3$. Syarat $3k-2\le18\le4k+3$ memberi $k\in\{4,5,6\}$. Misalkan $j$ banyaknya celah yang berisi $3$ huruf $A$, dan $s=e_0+e_k$. Banyaknya pasangan $(e_0,e_k)$ dengan jumlah $s=0,1,\dots,6$ adalah $1,2,3,4,3,2,1$.
+    \begin{itemize}
+        \item $k=4$: $4+6+j+s=18$, jadi $s=8-j$ dengan $s\le6$. Untuk $j=2$: $\binom32\cdot1=3$. Untuk $j=3$: $\binom33\cdot2=2$. Totalnya $5$.
+        \item $k=5$: $s=5-j$. Untuk $j=0,1,2,3,4$: $1\cdot2+4\cdot3+6\cdot4+4\cdot3+1\cdot2=52$.
+        \item $k=6$: $s=2-j$. Untuk $j=0,1,2$: $1\cdot3+5\cdot2+10\cdot1=23$.
+    \end{itemize}
+    Jadi, banyaknya kata adalah $5+52+23=80$.}
+    \kunci{$80$.}
+\item[2] Pada Menara Hanoi dengan $4$ cakram, cakram hanya boleh dipindah ke tiang yang bersebelahan (tiang I dan III tidak bersebelahan). Tentukan banyak langkah minimum untuk memindahkan semua cakram dari tiang I ke tiang III.
+    \petunjuk{Cakram terbesar harus melewati tiang II. Kapan saja $n-1$ cakram lain harus berada di tiang III, lalu di tiang I?}
+    \petunjuk{Rekursinya $f(n)=3f(n-1)+2$, sehingga $f(n)+1=3\big(f(n-1)+1\big)$.}
+    \sol{Untuk memindahkan cakram terbesar dari I ke II, $n-1$ cakram lain harus di III; lalu untuk memindahkannya dari II ke III, cakram lain harus di I; terakhir semua dipindah ke III. Jadi, $f(n)=3f(n-1)+2$ dengan $f(1)=2$, sehingga $f(n)=3^n-1$ dan $f(4)=80$.}
+    \kunci{$80$.}
+\item[2] Papan $1\times6$ ditutupi ubin $m\times1$ dengan $m$ bebas, dan setiap ubin diberi warna hitam atau putih. Ada berapa tiling berwarna sehingga kedua warna digunakan?
+    \petunjuk{Gunakan rumus $T_j(n)=j(j+1)^{n-1}$ dari contoh ubin berwarna.}
+    \sol{Banyak tiling berwarna dengan dua warna (tidak harus keduanya dipakai) adalah $T_2(6)=2\cdot3^5=486$. Yang hanya memakai satu warna ada $2T_1(6)=2\cdot2^5=64$. Jadi, jawabannya $486-64=422$.}
+    \kunci{$422$.}
+    %%TAMBAHAN-v3-latihan
+\item[2] \textbf{(NIMO 2015)} Tentukan banyaknya himpunan bagian $S$ dari $\{0,1,\ldots,14\}$ sehingga untuk setiap $n=0,1,\ldots,6$, $n\in S$ atau kedua bilangan $2n+1$ dan $2n+2$ anggota $S$.
+    \petunjuk{Gambarlah pohon biner: $n$ mempunyai anak $2n+1$ dan $2n+2$. Bilangan $7$ sampai $14$ adalah daun.}
+    \petunjuk{Untuk subpohon setinggi $h$, misalkan $I_h$ banyaknya pilihan dengan akar di $S$ dan $T_h$ banyaknya semua pilihan. Maka $I_h=T_{h-1}^2$ dan $T_h=I_h+I_{h-1}^2$.}
+    \sol{Hubungkan $n$ dengan $2n+1$ dan $2n+2$; diperoleh pohon biner penuh berakar $0$ dengan tinggi $3$ dan daun $7,\ldots,14$. Syaratnya: setiap simpul dalam berada di $S$, atau kedua anaknya berada di $S$. Untuk subpohon setinggi $h$, misalkan $I_h$ banyaknya pilihan sah dengan akar di $S$ dan $T_h$ banyaknya semua pilihan sah. Jika akar di $S$, kedua subpohon anak bebas (asal sah); jika tidak, kedua anak harus di $S$. Jadi,
+    \[I_h=T_{h-1}^2,\qquad T_h=T_{h-1}^2+I_{h-1}^2.\]
+    Untuk daun, $I_0=1$ dan $T_0=2$. Maka $(I_1,T_1)=(4,5)$, $(I_2,T_2)=(25,41)$, dan $(I_3,T_3)=(1681,2306)$. Jawabannya $2306$.}
+    \kunci{$2306$}
+\item[2] \textbf{(OSK 2025)} Sebuah tabel terdiri atas $2$ baris dan $29$ kolom. Setiap petak dicat hitam atau putih dengan aturan:
+    \begin{enumerate}[label=(\roman*)]
+        \item dua kolom bersebelahan tidak mempunyai banyak petak hitam yang sama;
+        \item dua persegi $2\times2$ yang bertumpuk pada satu kolom tidak mempunyai banyak petak hitam yang sama.
+    \end{enumerate}
+    Tentukan banyaknya cara mewarnai tabel.
+    \petunjuk{Misalkan $c_i\in\{0,1,2\}$ banyak petak hitam pada kolom ke-$i$. Aturan (ii) berarti $c_i\ne c_{i+2}$.}
+    \sol{Misalkan $c_i\in\{0,1,2\}$ banyaknya petak hitam di kolom ke-$i$. Persegi $2\times2$ pada kolom $i,i+1$ dan pada kolom $i+1,i+2$ memuat $c_i+c_{i+1}$ dan $c_{i+1}+c_{i+2}$ petak hitam, jadi aturan (ii) setara dengan $c_i\ne c_{i+2}$. Bersama aturan (i), setiap tiga kolom berurutan mempunyai nilai $0,1,2$ dalam suatu urutan, sehingga barisan $(c_i)$ periodik dengan periode $3$ dan ditentukan oleh permutasi $(c_1,c_2,c_3)$: ada $6$ barisan.
+
+    Kolom dengan $c_i=0$ atau $2$ hanya dapat diwarnai satu cara, sedangkan kolom dengan $c_i=1$ dua cara. Di antara $29$ kolom, posisi yang kongruen $1$ dan $2$ modulo $3$ masing-masing ada $10$, dan yang kongruen $0$ ada $9$. Untuk setiap pilihan posisi nilai $1$ ada $2$ permutasi, jadi totalnya
+    \[2\left(2^{10}+2^{10}+2^9\right)=5120.\]}
+    \kunci{$5120$}
+\item[3] \textbf{(Olimpiade.org)} Seorang siswa berjalan di lorong yang berisi deretan loker tertutup bernomor $1$ sampai $1024$. Ia membuka loker nomor $1$, lalu bergantian melewati satu loker tertutup dan membuka loker tertutup berikutnya. Setelah sampai di ujung, ia berbalik dan membuka loker tertutup pertama yang ia temui, lalu kembali bergantian melewati dan membuka loker yang masih tertutup. Ia terus bolak-balik seperti itu sampai semua loker terbuka. Loker nomor berapa yang terakhir dibuka?
+    \petunjuk{Setelah satu kali jalan, yang masih tertutup adalah loker bernomor genap, dan prosesnya berulang dari arah berlawanan dengan separuh loker.}
+    \petunjuk{Misalkan $f(n)$ posisi (dihitung dari ujung awal) loker yang terakhir dibuka jika ada $n$ loker. Tunjukkan $f(n)=n+2-2f\bigl(\frac n2\bigr)$.}
+    \sol{Jawabannya loker nomor $342$.
+
+    Untuk $n$ loker ($n$ pangkat $2$), misalkan $f(n)$ adalah posisi loker yang terakhir dibuka, dihitung dari ujung tempat siswa mulai. Setelah perjalanan pertama, semua loker bernomor ganjil terbuka, dan yang tertutup adalah $2,4,\ldots,n$. Sisanya adalah proses yang sama dengan $\frac n2$ loker, tetapi dimulai dari ujung kanan: loker ke-$i$ dari kanan adalah nomor $n+2-2i$. Jadi
+    \[f(n)=n+2-2f\Bigl(\frac n2\Bigr),\qquad f(1)=1.\]
+    Berturut-turut $f(2)=2$, $f(4)=2$, $f(8)=6$, $f(16)=6$, $f(32)=22$, $f(64)=22$, $f(128)=86$, $f(256)=86$, $f(512)=342$, dan $f(1024)=1026-684=342$.}
+    \kunci{$342$}
+\end{latihan}
