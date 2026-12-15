@@ -296,3 +296,10 @@ li.has-label > .li-label { font-weight: 700; margin-left: -1.6em; display: inlin
 .contoh-sol > p:first-of-type { display: inline; }
 .pbox { display: inline-block; min-width: 1.6em; height: 1.4em; border: 1px solid var(--c-grafit); vertical-align: middle; color: transparent; }
 .materi-next { margin: 28px 0 8px; }
+
+/* Pages are printed only through the print pages (as images with a watermark). */
+.print-blocked { display: none; }
+@media print {
+  body:not(.print-view) > *:not(.print-blocked) { display: none !important; }
+  body:not(.print-view) .print-blocked { display: block; margin: 4cm 2cm; font: 14pt Arial, sans-serif; color: #23324A; text-align: center; }
+}

@@ -18,6 +18,13 @@ of truth:
   LaTeX, so the book builds exactly as before. Every save is a commit (full history in git) and
   rebuilds the site and both PDFs.
 
+**Printing.** The "Cetak / PDF" pages cut the problems (and hints, and for teachers the
+solutions) into A4 pages and turn every page into an image with a watermark: the name typed in
+the toolbar (teachers: their login), the date and time, and a print ID that is new for every
+print. The printed PDF contains no text that can be selected or copied. Printing any other
+page with Ctrl+P only prints a note pointing to these buttons. (Screenshots and photos are of
+course still possible; the watermark is what identifies a leaked copy.)
+
 Math is rendered to HTML with KaTeX and TikZ is compiled to SVG at build time, so the pages
 contain no LaTeX. Solutions and the teacher PDF are encrypted (AES-256-GCM) and open only
 after a teacher logs in. Colors follow palette v7 of `gaya.tex`, in Arial.
@@ -132,6 +139,7 @@ still build the site. A changed figure shows a placeholder until LaTeX builds it
 | `src/editor/` | The web editor: `core.js` (GitHub, routing), `visual.js` (visual fields), `figures.js` (figure tool), `panels/` |
 | `.github/workflows/deploy.yml` | PDF build + site build + Pages deploy on every push to `master` |
 
+Print pages are drawn with [html-to-image](https://github.com/bubkoo/html-to-image) (MIT).
 The editor's formula input is [MathLive](https://cortexjs.io/mathlive/) (MIT license), copied
 from `node_modules` at build time.
 

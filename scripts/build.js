@@ -337,6 +337,9 @@ async function main() {
   // Web editor (static; talks to GitHub from the browser). Shares the converter and parser with the build.
   copyDir(path.join(SRC, 'editor'), path.join(DIST, 'editor'));
   for (const f of ['tex.js', 'osnparse.js']) fs.copyFileSync(path.join(__dirname, 'lib', f), path.join(DIST, 'assets', 'js', f));
+  // html-to-image (MIT): print pages are drawn as images
+  fs.mkdirSync(path.join(DIST, 'assets', 'vendor'), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, 'node_modules', 'html-to-image', 'dist', 'html-to-image.js'), path.join(DIST, 'assets', 'vendor', 'html-to-image.js'));
   // MathLive: visual formula input in the editor (MIT license)
   const mlDir = path.join(ROOT, 'node_modules', 'mathlive');
   fs.mkdirSync(path.join(DIST, 'assets', 'mathlive'), { recursive: true });
