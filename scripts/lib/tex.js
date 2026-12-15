@@ -1,4 +1,4 @@
-// Converts the small LaTeX dialect used by the book (wmi-style.sty) into HTML.
+// Converts the LaTeX dialect used by the book (gaya.tex) into HTML.
 //
 // Math is rendered on the server with KaTeX (HTML output only, no MathML
 // annotation), and TikZ pictures are compiled to SVG, so the generated pages
@@ -24,16 +24,26 @@ function escapeHtml(s) {
 }
 
 // Remove % comments (but keep \%).
+// A line that is only a comment disappears completely, as in TeX (it must not
+// become a blank line, which would be a paragraph break, e.g. inside a TikZ path).
 function stripComments(src) {
-  return src
-    .split('\n')
-    .map((line) => {
-      for (let i = 0; i < line.length; i++) {
-        if (line[i] === '%' && (i === 0 || line[i - 1] !== '\\')) return line.slice(0, i);
-      }
-      return line;
-    })
-    .join('\n');
+  const out = [];
+  for (const line of src.split('\n')) {
+    let cut = -1;
+    for (let i = 0; i < line.length; i++) {
+      if (line[i] === '%' && (i === 0 || line[i - 1] !== '\\')) { cut = i; break; }
+    }
+    if (cut < 0) out.push(line);
+    else if (line.slice(0, cut).trim()) out.push(line.slice(0, cut));
+    // else: the whole line is a comment, drop it
+  }
+  return out.join('\n');
+}
+
+// The editor finds the compiled picture of a tikzpicture by this key (sha256 of it),
+// computed the same way from the raw source in the browser.
+function figureKeySource(code) {
+  return stripComments(code).replace(/\s+/g, ' ').trim();
 }
 
 // Read a balanced {...} group starting at src[i] === '{'. Returns [content, endIndex].
@@ -95,6 +105,9 @@ function findEnvEnd(src, name, bodyStart) {
 // ---------------------------------------------------------------------------
 
 const KATEX_MACROS = {
+  // Arial has a real ≠ glyph; KaTeX's overlaid slash looks broken in Arial.
+  '\\neq': '\\mathrel{\\char"2260}',
+  '\\ne': '\\mathrel{\\char"2260}',
   '\\N': '\\mathbb{N}',
   '\\Z': '\\mathbb{Z}',
   '\\Q': '\\mathbb{Q}',
@@ -144,6 +157,7 @@ const DISPLAY_ENVS = {
   gather: 'gathered',
   'multline*': null,
   'eqnarray*': 'aligned',
+  eqnarray: 'aligned',
 };
 
 // ---------------------------------------------------------------------------
@@ -281,6 +295,37 @@ function renderInline(src, ctx) {
           const a = readArgs(src, j, 1, false);
           const tag = { textbf: 'strong', emph: 'em', textit: 'em', underline: 'u', texttt: 'code' }[name] || 'span';
           out += `<${tag}>${renderInline(a.args[0], ctx)}</${tag}>`;
+          i = a.end;
+          continue;
+        }
+        case 'section': case 'subsection': case 'subsubsection': case 'chapter': {
+          const star = src[j] === '*';
+          const a = readArgs(src, star ? j + 1 : j, 1, true);
+          const c = ctx.counters;
+          let num = '';
+          if (c && !star && name === 'section') { c.sec++; c.sub = 0; num = `${c.chap}.${c.sec}`; }
+          if (c && !star && name === 'subsection') { c.sub++; num = `${c.chap}.${c.sec}.${c.sub}`; }
+          const tag = { chapter: 'h1', section: 'h2', subsection: 'h3', subsubsection: 'h4' }[name];
+          const id = num ? ` id="s${num.replace(/\./g, '-')}"` : '';
+          out += `\n\n<${tag} class="mat-${name}"${id}>${num ? `<span class="mat-num">${num}</span> ` : ''}${renderInline(a.args[0], ctx)}</${tag}>\n\n`;
+          i = a.end;
+          continue;
+        }
+        case 'pbox': {
+          const a = readArgs(src, j, 1, false);
+          out += `<span class="pbox">${escapeHtml(a.args[0] || '')}</span>`;
+          i = a.end;
+          continue;
+        }
+        case 'thetheorem': case 'theakibat': case 'thesifat': case 'thelemma': case 'thedefinition': {
+          out += ctx.counters ? `${ctx.counters.chap}.${ctx.counters.thm}` : '';
+          i = j;
+          continue;
+        }
+        case 'contohS': case 'altsol': {
+          const a = readArgs(src, j, 1, false);
+          const label = name === 'altsol' ? 'Penyelesaian alternatif.' : 'Penyelesaian.';
+          out += `\n\n<div class="contoh-sol"><span class="pen-label">${label}</span> ${renderBlocks(a.args[0], ctx)}</div>\n\n`;
           i = a.end;
           continue;
         }
@@ -449,7 +494,7 @@ function renderInline(src, ctx) {
 
 function cssColor(name) {
   const n = name.trim().replace(/!.*/, '');
-  if (/^(wmi[a-z]+|navy|slate|manila|oxblood|zaitun|oker|grafit|gbA|gbB|gbSorot|gbAksen|gbIsi|aksen|tinta|cor1|cor2|peringatan)$/.test(n)) return `var(--c-${n})`;
+  if (/^(navy|slate|manila|oxblood|zaitun|oker|grafit|gbA|gbB|gbSorot|gbAksen|gbIsi|aksen|tinta|cor1|cor2|peringatan)$/.test(n)) return `var(--c-${n})`;
   if (/^[a-zA-Z]+$/.test(n)) return n;
   return 'inherit';
 }
@@ -475,6 +520,8 @@ function renderChoices(items, ctx) {
 // Environments
 // ---------------------------------------------------------------------------
 
+const THM_ENVS = { theorem: 'Teorema', lemma: 'Lemma', definition: 'Definisi', sifat: 'Sifat', properti: 'Sifat', akibat: 'Akibat', soal: 'Contoh' };
+
 function renderEnv(env, body, ctx) {
   if (env in DISPLAY_ENVS) {
     const wrap = DISPLAY_ENVS[env];
@@ -482,7 +529,8 @@ function renderEnv(env, body, ctx) {
     return `<div class="math-display">${renderMath(tex, true, ctx)}</div>`;
   }
   if (env === 'tikzpicture' || env === 'tikzcd') {
-    return ctx.tikz(`${ctx.tikzPrefix ? ctx.tikzPrefix() : ''}\\begin{${env}}${body}\\end{${env}}`);
+    const code = `\\begin{${env}}${body}\\end{${env}}`;
+    return ctx.tikz(`${ctx.tikzPrefix ? ctx.tikzPrefix() : ''}${code}`, ctx.noIndex ? null : figureKeySource(code));
   }
   if (env === 'itemize' || env === 'enumerate') {
     const tag = env === 'itemize' ? 'ul' : 'ol';
@@ -500,6 +548,17 @@ function renderEnv(env, body, ctx) {
     }
     const items = splitItems(b);
     return `<${tag}${cls ? ` class="${cls}"` : ''}>${items.map((it) => (it.label !== null ? `<li class="has-label"><span class="li-label">${renderInline(it.label, ctx)}</span> ${renderBlocks(it.text, ctx)}</li>` : `<li>${renderBlocks(it.text, ctx)}</li>`)).join('')}</${tag}>`;
+  }
+  if (THM_ENVS[env]) {
+    // \begin{theorem}[Rumus ABC] ... : numbered per chapter like the book (shared counter)
+    let b = body;
+    let note = '';
+    if (/^\s*\[/.test(b)) { const g = readGroup(b, b.indexOf('['), '[', ']'); note = g[0]; b = b.slice(g[1]); }
+    const c = ctx.counters;
+    let num = '';
+    if (c) num = env === 'soal' ? `${c.chap}.${++c.contoh}` : `${c.chap}.${++c.thm}`;
+    const label = `${THM_ENVS[env]}${num ? ' ' + num : ''}`;
+    return `<div class="thm thm-${env}"><span class="thm-label">${label}</span>${note ? ` <span class="thm-note">(${renderInline(note, ctx)})</span>` : ''}<span class="thm-dot">.</span> ${renderBlocks(b, ctx)}</div>`;
   }
   if (env === 'proof') {
     let b = body;
@@ -592,6 +651,7 @@ function renderBlocks(src, ctx) {
 
 return {
   stripComments,
+  figureKeySource,
   readGroup,
   findEnvEnd,
   renderBlocks,

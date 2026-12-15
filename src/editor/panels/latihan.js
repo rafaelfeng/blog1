@@ -47,7 +47,15 @@
               h('span.n', null, num + '.' + (k + 1)),
               h('span.st', null, stars(it.level) + (it.uraian ? ' ✒' : '')),
               h('span.tx', null, (it.source ? '(' + it.source + ') ' : '') + it.statement.replace(/\s+/g, ' ').slice(0, 90)),
-              h('span.flags', null, (it.hints.length ? 'P' + it.hints.length : 'P0') + (it.sols.length ? ' · S' : ' · tanpa solusi'))));
+              h('span.flags', null, (it.hints.length ? 'P' + it.hints.length : 'P0') + (it.sols.length ? ' · S' : ' · tanpa solusi')),
+              h('span.drag', { 'data-drag': '', title: 'Seret untuk memindahkan' }, '⠿')));
+          });
+          // drag and drop: renumbers the problems
+          E.sortable(listEl, 'li', function (from, to) {
+            var items = lat.items.slice();
+            var it = items.splice(from, 1)[0];
+            items.splice(to, 0, it);
+            persist(items, 'Editor: pindahkan soal ' + num + '.' + (from + 1) + ' ke ' + num + '.' + (to + 1), to);
           });
         }
         drawList(-1);
@@ -90,6 +98,10 @@
               h('button.btn', { onclick: function () {
                 var data = collect();
                 if (!data.statement.trim()) { E.toast('Soal masih kosong.', 'error'); return; }
+                if (!isNew && FIELDS.every(function (f) { return JSON.stringify(data[f.key]) === JSON.stringify(f.type === 'tex-list' ? (item[f.key] || []).filter(function (v) { return v.trim(); }) : f.type === 'text' ? (item[f.key] || '').trim() : item[f.key]); })) {
+                  E.toast('Tidak ada perubahan.'); return;
+                }
+                if (!isNew) data.order = item.order;
                 var items = lat.items.slice();
                 if (isNew) items.push(data); else items[k] = data;
                 persist(items, 'Editor: ' + (isNew ? 'tambah' : 'ubah') + ' soal ' + num + '.' + n, isNew ? items.length - 1 : k);

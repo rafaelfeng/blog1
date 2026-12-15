@@ -268,3 +268,31 @@ li.has-label > .li-label { font-weight: 700; margin-left: -1.6em; display: inlin
 .katex .mathnormal, .katex .mathit { font-family: Arial, "Liberation Sans", Arimo, KaTeX_Math, sans-serif; font-style: italic; }
 .katex .mathrm, .katex .textrm, .katex .mathsf { font-family: Arial, "Liberation Sans", Arimo, KaTeX_Main, sans-serif; }
 .katex .mathbf { font-family: Arial, "Liberation Sans", Arimo, KaTeX_Main, sans-serif; font-weight: 700; }
+
+/* ---------- Bab tabs and chapter materials (Materi) ---------- */
+.bab-tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--c-navy); margin: -8px 0 18px; }
+.bab-tabs a { padding: 8px 18px; text-decoration: none; font-weight: 700; color: var(--c-slate); border-radius: 3px 3px 0 0; }
+.bab-tabs a.active { background: var(--c-navy); color: #fff; }
+.bab-tabs .count { font-weight: 400; font-size: .8em; opacity: .8; }
+.materi-toc { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--c-oxblood); padding: 10px 16px; margin: 0 0 22px; }
+.materi-toc-label { font-weight: 700; color: var(--c-oxblood); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; }
+.materi-toc ol { list-style: none; margin: 6px 0 0; padding: 0; columns: 2 260px; }
+.materi-toc li { margin: 3px 0; break-inside: avoid; }
+.materi-toc a { text-decoration: none; }
+.materi { max-width: 46rem; line-height: 1.65; }
+.materi h2.mat-section { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; margin: 2em 0 .6em; scroll-margin-top: 80px; }
+.materi h2 .mat-num, .materi-toc .mat-num { display: inline-grid; place-items: center; min-width: 2.2em; padding: 1px 5px; background: var(--c-navy); color: #fff; font-size: .75rem; }
+.materi h3.mat-subsection { font-size: 1.1rem; color: var(--c-navy); margin: 1.6em 0 .4em; }
+.materi h3 .mat-num { color: var(--c-oxblood); margin-right: 4px; }
+.thm { background: var(--c-manila); border-left: 3px solid var(--c-navy); padding: 10px 14px; margin: 14px 0; border-radius: 2px; }
+.thm > p:first-of-type { display: inline; }
+.thm-label { font-weight: 700; color: var(--c-navy); }
+.thm-note { color: var(--c-grafit); }
+.thm-dot { font-weight: 700; color: var(--c-navy); margin-right: 4px; }
+.thm-definition { border-left-color: var(--c-zaitun); }
+.thm-soal { background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--c-oxblood); }
+.thm-soal .thm-label, .thm-soal .thm-dot { color: var(--c-oxblood); }
+.contoh-sol { margin: -6px 0 18px; padding: 8px 14px; border-left: 3px solid var(--line); }
+.contoh-sol > p:first-of-type { display: inline; }
+.pbox { display: inline-block; min-width: 1.6em; height: 1.4em; border: 1px solid var(--c-grafit); vertical-align: middle; color: transparent; }
+.materi-next { margin: 28px 0 8px; }

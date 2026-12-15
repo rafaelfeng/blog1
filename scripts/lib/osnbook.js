@@ -109,7 +109,7 @@ module.exports = function loadOsnBook({ bookDir, meta, makeCtx, render, log }) {
   for (const ch of chapters) {
     const where = path.relative(process.cwd(), ch.file);
     const lat = osnparse.parseLatihan(ch.src);
-    const chapter = { slug: ch.bab, title: ch.title, number: ch.number, description: '', problems: [] };
+    const chapter = { slug: ch.bab, title: ch.title, number: ch.number, description: '', problems: [], materiSrc: materiOf(ch.src, lat), where };
     if (lat) {
       lat.items.forEach((it, k) => {
         const n = k + 1;
@@ -145,6 +145,7 @@ module.exports = function loadOsnBook({ bookDir, meta, makeCtx, render, log }) {
     try {
       const statementHtml = tex.renderBlocks(p.statement, ctx);
       const hintsHtml = p.hints.map((h) => tex.renderBlocks(h, ctx));
+      ctx.noIndex = true; // pictures in solutions stay out of the public editor preview index
       let solutionHtml = '';
       for (const k of p.kunci) solutionHtml += `<div class="kunci"><span class="kunci-label">Jawaban:</span> ${tex.renderInline(k.trim(), ctx)}</div>`;
       for (const s of p.sols) solutionHtml += `<div class="penyelesaian"><span class="pen-label">Penyelesaian.</span> ${tex.renderBlocks(s, ctx)}</div>`;
@@ -155,6 +156,34 @@ module.exports = function loadOsnBook({ bookDir, meta, makeCtx, render, log }) {
       log('error', p.where, e.message);
     }
   }
+  // Chapter materials: everything between \chapter{...} and the "Latihan" section.
+  for (const part of parts) for (const c of part.chapters) {
+    const ctx = makeCtx(`${c.where} (materi)`, path.join(srcDir, 'gambar'));
+    ctx.ref = refFor;
+    ctx.counters = { chap: c.number, sec: 0, sub: 0, thm: 0, contoh: 0 };
+    let prefix = '';
+    ctx.addTikzPrefix = (code) => { prefix += code + '\n'; };
+    ctx.tikzPrefix = () => prefix;
+    try {
+      c.materiHtml = c.materiSrc.trim() ? tex.renderBlocks(c.materiSrc, ctx) : '';
+      c.sections = [...c.materiHtml.matchAll(/<h2 class="mat-section" id="([^"]+)"><span class="mat-num">([^<]+)<\/span> (.*?)<\/h2>/g)].map((m) => ({ id: m[1], num: m[2], titleHtml: m[3] }));
+    } catch (e) {
+      log('error', `${c.where} (materi)`, e.message);
+      c.materiHtml = '';
+      c.sections = [];
+    }
+    delete c.materiSrc;
+  }
   return { parts, problems };
 };
+
+function materiOf(src, lat) {
+  const ch = /\\chapter\*?(?:\[[^\]]*\])?\{[^}]*\}(\\label\{[^}]*\})?/.exec(src);
+  const from = ch ? ch.index + ch[0].length : 0;
+  let to = lat ? src.lastIndexOf('\\begin{latihan}', lat.start) : src.length;
+  const before = src.slice(from, to);
+  const sec = [...before.matchAll(/\\section\*?\{[^}]*Latihan[^}]*\}/g)].pop();
+  if (sec) to = from + sec.index;
+  return src.slice(from, to);
+}
 

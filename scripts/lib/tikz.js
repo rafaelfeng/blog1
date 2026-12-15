@@ -83,11 +83,18 @@ function usedHashes() {
 }
 const used = new Set();
 
-function render(code, warn) {
+// figure key (see tex.js figureKeySource) -> cached svg hash, for the editor's previews
+const figIndex = new Map();
+function figureIndex() {
+  return figIndex;
+}
+
+function render(code, warn, keySource) {
   const { hash, svg } = compile(code.trim(), warn);
   used.add(hash);
+  if (keySource && svg) figIndex.set(crypto.createHash('sha256').update(keySource).digest('hex').slice(0, 16), hash);
   if (!svg) return `<figure class="tikz-figure tikz-missing">[diagram not compiled]</figure>`;
   return `<figure class="tikz-figure">${inlineSvg(svg, hash)}</figure>`;
 }
 
-module.exports = { render, usedHashes, latexAvailable, CACHE_DIR };
+module.exports = { render, usedHashes, figureIndex, latexAvailable, CACHE_DIR };

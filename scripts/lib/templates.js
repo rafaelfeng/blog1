@@ -184,6 +184,7 @@ function chapterPage({ site, book, chapter, prev, next }) {
       <div class="bab-head-text"><span class="bab-label">BAB</span><h1>${e(chapter.title)}</h1></div>
       <span class="bab-num">${chapter.number}</span>
     </header>
+    ${babTabs(chapter, 'latihan')}
     <div class="chapter-tools">
       <h2 class="section-title"><span class="section-num">${chapter.number}</span>Latihan Soal</h2>
       <div class="filters">
@@ -197,6 +198,40 @@ function chapterPage({ site, book, chapter, prev, next }) {
     <nav class="prevnext">
       ${prev ? `<a href="../${prev.slug}/index.html">‹ Bab ${prev.number} ${e(prev.title)}</a>` : '<span></span>'}
       ${next ? `<a href="../${next.slug}/index.html">Bab ${next.number} ${e(next.title)} ›</a>` : '<span></span>'}
+    </nav>`,
+  });
+}
+
+function babTabs(chapter, active) {
+  if (!chapter.materiHtml) return '';
+  return `<nav class="bab-tabs">
+      <a href="materi.html"${active === 'materi' ? ' class="active" aria-current="page"' : ''}>Materi</a>
+      <a href="index.html"${active === 'latihan' ? ' class="active" aria-current="page"' : ''}>Latihan Soal <span class="count">${chapter.problems.length}</span></a>
+    </nav>`;
+}
+
+// Chapter materials: theory, theorems, worked examples, figures (everything before the latihan).
+function materiPage({ site, book, chapter, prev, next }) {
+  const rel = '../../';
+  const toc = (chapter.sections || []).map((s) => `<li><a href="#${s.id}"><span class="mat-num">${e(s.num)}</span> ${s.titleHtml}</a></li>`).join('');
+  return layout({
+    site,
+    rel,
+    book,
+    title: `Materi Bab ${chapter.number} ${chapter.title}`,
+    bodyClass: 'chapter-page materi-page',
+    body: `<nav class="crumbs"><a href="${rel}index.html">Buku</a> › <a href="../index.html">${e(book.title)}</a>${chapter.part ? ` › ${e(chapter.part)}` : ''}</nav>
+    <header class="bab-head">
+      <div class="bab-head-text"><span class="bab-label">BAB</span><h1>${e(chapter.title)}</h1></div>
+      <span class="bab-num">${chapter.number}</span>
+    </header>
+    ${babTabs(chapter, 'materi')}
+    ${toc ? `<nav class="materi-toc"><span class="materi-toc-label">Isi bab</span><ol>${toc}</ol></nav>` : ''}
+    <article class="materi">${chapter.materiHtml}</article>
+    <p class="materi-next"><a class="btn" href="index.html">Lanjut ke Latihan Soal (${chapter.problems.length}) ›</a></p>
+    <nav class="prevnext">
+      ${prev ? `<a href="../${prev.slug}/materi.html">‹ Bab ${prev.number} ${e(prev.title)}</a>` : '<span></span>'}
+      ${next ? `<a href="../${next.slug}/materi.html">Bab ${next.number} ${e(next.title)} ›</a>` : '<span></span>'}
     </nav>`,
   });
 }
@@ -326,4 +361,5 @@ function loginPage({ site }) {
   });
 }
 
-module.exports = { homePage, bookPage, chapterPage, problemPage, printPage, loginPage };
+module.exports = {
+  materiPage, homePage, bookPage, chapterPage, problemPage, printPage, loginPage };
