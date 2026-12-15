@@ -18,6 +18,7 @@ const tikz = require('./lib/tikz');
 const tpl = require('./lib/templates');
 const cry = require('./lib/crypto');
 const loadOsnBook = require('./lib/osnbook');
+const answersLib = require('./lib/answers');
 
 const ROOT = path.resolve(__dirname, '..');
 const CONTENT = path.join(ROOT, 'content');
@@ -106,8 +107,12 @@ function makeCtx(where, assetDir) {
 }
 const imagesToCopy = new Set();
 
+// Short answers are compared in canonical form (scripts/lib/answers.js); letters
+// for multiple choice stay upper case.
 function normalizeAnswer(a) {
-  return String(a).trim().replace(/\s+/g, '').replace(/^\((.*)\)$/, '$1').toUpperCase();
+  const t = String(a).trim();
+  if (/^\(?[A-Ea-e]\)?$/.test(t)) return t.replace(/[()]/g, '').toUpperCase();
+  return answersLib.canon(t);
 }
 
 async function loadProblem(file, chapterDir) {
@@ -201,7 +206,12 @@ function loadOsnFormat(bookDir, meta, bookSlug) {
       hintsHtml: p.hintsHtml.map((h) => h.replace(/\{\{BOOK\}\}/g, bookSlug)),
       solutionHtml: p.solutionHtml.replace(/\{\{BOOK\}\}/g, bookSlug),
       hasChoices: false,
-      answers: [],
+      // short-answer problems with one numeric \kunci get an answer box
+      answers: (() => {
+        if (p.uraian || p.kunci.length !== 1) return [];
+        const c = answersLib.fromKunci(p.kunci[0]);
+        return c ? [`${id}|${c}`] : [];
+      })(),
     });
   }
   for (const part of parts) for (const c of part.chapters) {
@@ -336,7 +346,8 @@ async function main() {
   fs.copyFileSync(path.join(katexDist, 'katex.min.js'), path.join(DIST, 'assets', 'katex', 'katex.min.js'));
   // Web editor (static; talks to GitHub from the browser). Shares the converter and parser with the build.
   copyDir(path.join(SRC, 'editor'), path.join(DIST, 'editor'));
-  for (const f of ['tex.js', 'osnparse.js']) fs.copyFileSync(path.join(__dirname, 'lib', f), path.join(DIST, 'assets', 'js', f));
+  fs.copyFileSync(path.join(ROOT, 'latex', 'tikz-preamble.tex'), path.join(DIST, 'editor', 'tikz-preamble.tex'));
+  for (const f of ['tex.js', 'osnparse.js', 'answers.js']) fs.copyFileSync(path.join(__dirname, 'lib', f), path.join(DIST, 'assets', 'js', f));
   // html-to-image (MIT): print pages are drawn as images
   fs.mkdirSync(path.join(DIST, 'assets', 'vendor'), { recursive: true });
   fs.copyFileSync(path.join(ROOT, 'node_modules', 'html-to-image', 'dist', 'html-to-image.js'), path.join(DIST, 'assets', 'vendor', 'html-to-image.js'));
@@ -371,11 +382,21 @@ async function main() {
   write('index.html', tpl.homePage({ site, books }));
   for (const book of books) {
     write(`${book.slug}/index.html`, tpl.bookPage({ site, book }));
+    write(`${book.slug}/sumber.html`, tpl.sourcePage({ site, book }));
+    write(`${book.slug}/latihan.html`, tpl.practicePage({ site, book }));
     const chapters = chaptersOf(book);
 
     // search index: plain text of each statement (no LaTeX source)
     const index = [];
     chapters.forEach((c, ci) => {
+      // materials: one search entry per section, plus named theorems; their titles are
+      // also the topic keywords of the chapter's problems
+      const topics = [];
+      for (const sec of materiSections(c.materiHtml || '')) {
+        topics.push(sec.title, ...sec.thms.map((t) => t.note));
+        index.push({ m: 1, n: sec.num, c: c.title, s: '', k: c.part, title: sec.title, h: `${c.slug}/materi.html#${sec.id}`, t: sec.text.slice(0, 300) });
+        for (const t of sec.thms) index.push({ m: 2, n: t.label, c: c.title, s: '', k: c.part + ' ' + sec.title, title: t.note, h: `${c.slug}/materi.html#${sec.id}`, t: t.text.slice(0, 300) });
+      }
       write(`${book.slug}/${c.slug}/index.html`, tpl.chapterPage({ site, book, chapter: c, prev: chapters[ci - 1], next: chapters[ci + 1] }));
       if (c.materiHtml) write(`${book.slug}/${c.slug}/materi.html`, tpl.materiPage({ site, book, chapter: c, prev: chapters[ci - 1], next: chapters[ci + 1] }));
       write(
@@ -390,13 +411,18 @@ async function main() {
           tpl.printPage({ site, book, rel: '../../../', heading: `Soal ${p.number}`, chapterNumber: null, items: [p], backHref: 'index.html' }),
         );
         index.push({
-          n: p.number, l: p.level, u: p.uraian ? 1 : 0, c: c.title, s: p.source,
+          n: p.number, l: p.level, u: p.uraian ? 1 : 0, a: p.answerHash ? 1 : 0, c: c.title, s: p.source,
+          k: c.part + ' ' + topics.join(' '),
           h: `${c.slug}/${p.slug}/index.html`,
-          t: plainText(p.statementHtml).slice(0, 400),
+          t: plainText(p.statementHtml).slice(0, 700),
         });
       });
     });
     fs.writeFileSync(path.join(DIST, book.slug, 'search.json'), JSON.stringify(index));
+    // problem list for random sets and mock exams (statements are read from the problem pages)
+    fs.writeFileSync(path.join(DIST, book.slug, 'paket.json'), JSON.stringify(chapters.flatMap((c) => c.problems.map((p) => ({
+      id: p.id, n: p.number, l: p.level, u: p.uraian ? 1 : 0, a: p.answerHash || '', c: c.slug, ct: c.title, s: p.source || '', h: `${c.slug}/${p.slug}/index.html`,
+    })))));
   }
 
   // Editor previews of existing figures (statements, hints and materials only, never solutions)
@@ -425,11 +451,30 @@ async function main() {
 }
 
 // Visible text of rendered HTML (KaTeX's visual glyphs, never the TeX source)
+// Sections of a chapter's materials (h2/h3 with ids), with their text and named theorems.
+function materiSections(html) {
+  const out = [];
+  const re = /<h([23]) class="mat-(?:sub)?section" id="([^"]+)"><span class="mat-num">([^<]*)<\/span>\s*([\s\S]*?)<\/h\1>/g;
+  const heads = [];
+  let m;
+  while ((m = re.exec(html))) heads.push({ id: m[2], num: m[3], title: plainText(m[4]), start: m.index, end: re.lastIndex });
+  heads.forEach((h, i) => {
+    const body = html.slice(h.end, heads[i + 1] ? heads[i + 1].start : html.length);
+    const thms = [];
+    const tre = /<span class="thm-label">([^<]*)<\/span>\s*<span class="thm-note">\(([\s\S]*?)\)<\/span>/g;
+    let t;
+    while ((t = tre.exec(body))) thms.push({ label: t[1], note: plainText(t[2]), text: plainText(body.slice(tre.lastIndex, tre.lastIndex + 3000)).replace(/^\.\s*/, '') });
+    out.push({ id: h.id, num: h.num, title: h.title, text: plainText(body.slice(0, 4000)), thms });
+  });
+  return out;
+}
+
 function plainText(html) {
   return html
     .replace(/<svg[\s\S]*?<\/svg>/g, ' ')
     .replace(/<span class="katex-html" aria-hidden="true">/g, '')
     .replace(/<[^>]+>/g, '')
+    .replace(/<[^>]*$/, '')
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
     .replace(/[​⁡]/g, '')
     .replace(/\s+/g, ' ')

@@ -358,7 +358,11 @@
     var displaySel = h('select', null,
       h('option', { value: 'inline', selected: !chip.classList.contains('vm-display') }, 'Di dalam kalimat'),
       h('option', { value: 'display', selected: chip.classList.contains('vm-display') }, 'Baris sendiri (tengah)'));
-    var body = h('div', null, multi ? h('p.muted', null, 'Rumus beberapa baris: ubah kodenya, pratinjau di bawah.') : mfBox, codeWrap, h('div.vm-math-preview', null, pv),
+    var tableBtn = E.Structures && E.Structures.find(inner, ['table']) ? h('button.vm-tb', { onclick: function (ev) {
+      ev.preventDefault();
+      E.Structures.edit(ta.value, { kinds: ['table'], math: true }).then(function (out) { if (out && !out.code) { ta.value = out; upd(); if (mf) mf.value = out; } });
+    } }, '▦ Ubah sebagai tabel') : null;
+    var body = h('div', null, multi ? h('p.muted', null, 'Rumus beberapa baris: ubah kodenya, pratinjau di bawah.') : mfBox, tableBtn, codeWrap, h('div.vm-math-preview', null, pv),
       multi ? null : h('label.field.inline', null, h('span.field-label', null, 'Letak'), displaySel));
     var original = { inner: inner, open: chip.dataset.open, close: chip.dataset.close, display: chip.classList.contains('vm-display') };
     var dlg = dialog('Rumus', body, [
@@ -397,7 +401,16 @@
     }
   }
 
-  function editRaw(chip, onDone) {
+  function editRaw(chip, onDone, asCode) {
+    // tables and lists open in a visual editor first
+    if (!asCode && E.Structures && E.Structures.find(chip.dataset.tex)) {
+      E.Structures.edit(chip.dataset.tex).then(function (out) {
+        if (out && out.code) return editRaw(chip, onDone, true);
+        if (out == null) return onDone(false);
+        chip.dataset.tex = out; drawRaw(chip); onDone(true);
+      });
+      return;
+    }
     var ta = h('textarea.tex', { rows: Math.min(18, Math.max(4, chip.dataset.tex.split('\n').length + 1)), spellcheck: 'false' });
     ta.value = chip.dataset.tex;
     var pv = h('div.preview');

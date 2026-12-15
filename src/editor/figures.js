@@ -347,29 +347,166 @@
     });
   }
 
-  // existing TikZ without a drawing model: edit as code
+  // existing TikZ without a drawing model: a live, draggable view next to the code
+  // (Editor.TikzLive). Dragging a point rewrites the numbers in the code; editing
+  // the code redraws the view.
   function codeEditor(tex) {
+    var TL = E.TikzLive;
     return new Promise(function (resolve) {
-      var ta = h('textarea.tex', { rows: 16, spellcheck: 'false' });
-      ta.value = tex;
-      var pv = h('div.fig-preview', null, h('p.muted', null, 'Memuat pratinjau…'));
-      preview(tex).then(function (svg) { pv.innerHTML = svg || '<p class="muted">Belum ada pratinjau untuk kode ini. Gambar akan tampil di situs dan PDF setelah dibangun ulang.</p>'; });
-      ta.addEventListener('input', E.debounce(function () {
-        preview(ta.value).then(function (svg) { pv.innerHTML = svg || '<p class="muted">Kode berubah: pratinjau tampil setelah disimpan dan situs dibangun ulang (beberapa menit).</p>'; });
-      }, 400));
-      var dlg = h('dialog.vm-dialog');
-      E.append(dlg, h('div.vm-dialog-inner', null, h('h3', null, 'Gambar (kode TikZ)'),
-        h('p.muted', null, 'Gambar ini ditulis langsung dalam TikZ. Ubah kodenya di sini, atau ganti dengan gambar baru dari alat gambar.'),
-        h('div.fig-code', null, ta, pv),
+      var src = tex, scene = null, view = null, px = 46, mode = 'move', pending = [], drag = null, selected = null;
+      var ta = h('textarea.tex.tl-code', { rows: 22, spellcheck: 'false' });
+      ta.value = src;
+      var canvas = h('div.tl-canvas');
+      var status = h('p.tl-status.muted');
+      var hint = h('p.fig-hint');
+      var snapSel = h('select', null, [h('option', { value: '0.5' }, 'Kisi 0,5'), h('option', { value: '0.1', selected: true }, 'Kisi 0,1'), h('option', { value: '0' }, 'Bebas')]);
+      var labelsCb = h('input', { type: 'checkbox', checked: true });
+      var gridCb = h('input', { type: 'checkbox', checked: true, onchange: function () { draw(); } });
+      var showLabCb = h('input', { type: 'checkbox', onchange: function () { draw(); } });
+      var MODES = [
+        ['move', '✥ Geser', 'Seret titik (bulatan) untuk memindahkannya; kotak kecil mengubah jari-jari lingkaran. Kode di kanan ikut berubah.'],
+        ['pt', '• Titik', 'Klik untuk menambah titik bernama.'],
+        ['seg', '╱ Ruas', 'Klik dua titik (atau dua tempat) untuk menarik ruas garis.'],
+        ['circ', '◯ Lingkaran', 'Klik pusat, lalu titik yang dilalui lingkaran.'],
+        ['text', 'T Teks', 'Klik tempat teks; boleh memakai $...$.'],
+        ['del', '✕ Hapus', 'Klik garis, lingkaran, atau teks untuk menghapus perintahnya dari kode.'],
+      ];
+      var modeBtns = h('div.fig-modes', null, MODES.map(function (m) {
+        return h('button.vm-tb', { 'data-mode': m[0], onclick: function (ev) { ev.preventDefault(); setMode(m[0]); } }, m[1]);
+      }));
+      function setMode(m) {
+        mode = m; pending = [];
+        Array.prototype.forEach.call(modeBtns.children, function (b) { b.classList.toggle('active', b.dataset.mode === m); });
+        hint.textContent = MODES.filter(function (x) { return x[0] === m; })[0][2];
+        draw();
+      }
+      function reparse(fit) {
+        try { scene = TL.parse(src); } catch (err) { scene = null; status.textContent = 'Kode belum bisa dibaca: ' + err.message; return; }
+        if (fit || !view) {
+          var b = TL.bounds(scene);
+          view = { x0: b.x0 - 0.5, y0: b.y0 - 0.5, x1: b.x1 + 0.5, y1: b.y1 + 0.5 };
+          var cw = canvas.clientWidth - 24, ch = Math.max(260, canvas.clientHeight - 24);
+          if (cw > 100) px = Math.max(24, Math.min(120, Math.min(cw / (view.x1 - view.x0 + 1.2), ch / (view.y1 - view.y0 + 1.2))));
+        }
+        var msg = [];
+        if (scene.skipped.length) msg.push('Tidak tampil di pratinjau langsung: ' + scene.skipped.slice(0, 4).map(function (x) { return x.replace(/\s+/g, ' '); }).join('; ') + (scene.skipped.length > 4 ? '; …' : '') + '.');
+        if (scene.partial) msg.push('Sebagian lintasan (plot, fungsi) tidak digambar.');
+        msg.push('Pratinjau ini perkiraan; gambar akhir dibuat LaTeX saat situs dibangun ulang.');
+        status.textContent = msg.join(' ');
+      }
+      function draw() {
+        if (!scene) return;
+        canvas.innerHTML = '';
+        var svg = TL.render(scene, { view: view, px: px, handles: true, grid: gridCb.checked, showLabels: showLabCb.checked, selected: selected });
+        pending.forEach(function (p) { var m = svg._map; var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', (p.x - m.x0) * m.px); c.setAttribute('cy', (m.y1 - p.y) * m.px); c.setAttribute('r', 10); c.setAttribute('class', 'tl-pending'); svg.appendChild(c); });
+        canvas.appendChild(svg);
+        svg.addEventListener('pointerdown', onDown);
+      }
+      function world(ev, svg) {
+        var r = svg.getBoundingClientRect(), m = svg._map, k = r.width / svg.viewBox.baseVal.width;
+        var x = m.x0 + (ev.clientX - r.left) / k / m.px, y = m.y1 - (ev.clientY - r.top) / k / m.px;
+        var sn = ev.shiftKey ? 0 : Number(snapSel.value);
+        return sn ? { x: Math.round(x / sn) * sn, y: Math.round(y / sn) * sn, rx: x, ry: y } : { x: x, y: y, rx: x, ry: y };
+      }
+      function setSrc(t, fit) { src = t; ta.value = t; reparse(fit); draw(); }
+      function nearHandle(u) {
+        var best = null, bd = 0.25 * 46 / px;
+        (scene.handles || []).forEach(function (g) { var d = Math.hypot(g.x - u.rx, g.y - u.ry); if (d < bd && !g.labelOnly) { bd = d; best = g; } });
+        return best;
+      }
+      function nextName() {
+        var A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        for (var k = 0; ; k++) { var n = A[k % 26] + (k >= 26 ? Math.floor(k / 26) : ''); if (!scene.names[n]) return n; }
+      }
+      function ref(p) {
+        if (p.name) return '(' + p.name + ')';
+        var l = TL.worldToLocal(scene, p.x, p.y);
+        return '(' + TL.fmt(l.x) + ',' + TL.fmt(l.y) + ')';
+      }
+      function onDown(ev) {
+        var svg = ev.currentTarget, u = world(ev, svg), t = ev.target;
+        ev.preventDefault();
+        if (mode === 'move') {
+          var hi = t.getAttribute('data-handle'), ri = t.getAttribute('data-radius');
+          if (hi == null && ri == null) return;
+          var base = src, baseScene = scene;
+          drag = hi != null ? { h: baseScene.handles[+hi] } : { r: baseScene.radii[+ri] };
+          selected = hi != null ? +hi : null;
+          var mv = function (e2) {
+            var w = world(e2, canvas.querySelector('svg'));
+            if (drag.h) src = TL.move(base, baseScene, drag.h, w.x, w.y, { labels: labelsCb.checked });
+            else src = TL.setRadius(base, drag.r, Math.max(0.05, Math.hypot(w.rx - drag.r.cx, w.ry - drag.r.cy)));
+            ta.value = src; reparse(false); draw();
+          };
+          var up = function () { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); drag = null; reparse(false); draw(); };
+          document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up);
+          return;
+        }
+        if (mode === 'del') {
+          var si = t.getAttribute('data-stmt') || (t.closest && t.closest('[data-stmt]') && t.closest('[data-stmt]').getAttribute('data-stmt'));
+          if (si == null) return;
+          setSrc(TL.removeStmt(src, scene, +si), false); return;
+        }
+        if (mode === 'text') {
+          var txt = prompt('Teks (boleh memakai $...$):', '');
+          if (txt) { var l = TL.worldToLocal(scene, u.x, u.y); setSrc(TL.insert(src, scene, '\\node at (' + TL.fmt(l.x) + ',' + TL.fmt(l.y) + ') {' + txt + '};'), false); }
+          return;
+        }
+        var hp = nearHandle(u);
+        var p = hp ? { x: hp.x, y: hp.y, name: hp.name } : { x: u.x, y: u.y };
+        if (mode === 'pt') {
+          var n = nextName(), lp = TL.worldToLocal(scene, u.x, u.y);
+          setSrc(TL.insert(src, scene, '\\coordinate (' + n + ') at (' + TL.fmt(lp.x) + ',' + TL.fmt(lp.y) + ');\n' + '\\fill[grafit] (' + n + ') circle (1.5pt) node[above right] {$' + n + '$};'), false);
+          return;
+        }
+        pending.push(p);
+        if (pending.length === 2) {
+          var a = pending[0], c = pending[1];
+          if (mode === 'seg') setSrc(TL.insert(src, scene, '\\draw ' + ref(a) + ' -- ' + ref(c) + ';'), false);
+          if (mode === 'circ') {
+            var la = TL.worldToLocal(scene, a.x, a.y), lc = TL.worldToLocal(scene, c.x, c.y);
+            setSrc(TL.insert(src, scene, '\\draw ' + ref(a) + ' circle (' + TL.fmt(Math.hypot(la.x - lc.x, la.y - lc.y)) + ');'), false);
+          }
+          pending = [];
+        }
+        draw();
+      }
+      ta.addEventListener('input', E.debounce(function () { src = ta.value; reparse(false); draw(); }, 300));
+
+      var built = h('div.fig-preview', null, h('p.muted', null, 'Memuat…'));
+      var builtBox = h('details.tl-built', null, h('summary', null, 'Gambar dari build terakhir (LaTeX)'), built);
+      builtBox.addEventListener('toggle', function () {
+        if (!builtBox.open) return;
+        preview(src).then(function (svg) { built.innerHTML = svg || '<p class="muted">Kode ini berbeda dari build terakhir, atau belum pernah dibangun. Gambar akhirnya tampil setelah disimpan dan situs dibangun ulang.</p>'; });
+      });
+
+      var dlg = h('dialog.vm-dialog.fig-dialog.tl-dialog');
+      E.append(dlg, h('div.vm-dialog-inner', null, h('h3', null, 'Gambar: seret langsung atau ubah kodenya'),
+        modeBtns,
+        h('div.fig-opts', null,
+          h('label.field.inline', null, h('span.field-label', null, 'Menempel'), snapSel),
+          h('label.field.inline', null, labelsCb, h('span', null, 'Nama titik ikut bergeser')),
+          h('label.field.inline', null, gridCb, h('span', null, 'Kisi')),
+          h('label.field.inline', null, showLabCb, h('span', null, 'Pegangan untuk teks')),
+          h('button.vm-tb', { onclick: function (ev) { ev.preventDefault(); px = Math.max(16, px / 1.25); draw(); } }, '－'),
+          h('button.vm-tb', { onclick: function (ev) { ev.preventDefault(); px = Math.min(140, px * 1.25); draw(); } }, '＋'),
+          h('button.vm-tb', { onclick: function (ev) { ev.preventDefault(); reparse(true); draw(); } }, '⤢ Pas'),
+          h('button.vm-tb', { onclick: function (ev) { ev.preventDefault(); setSrc(tex, true); } }, '↺ Kembalikan')),
+        hint,
+        h('div.tl-main', null, canvas, ta),
+        status,
+        builtBox,
         h('div.actions.vm-dialog-actions', null,
           h('button.btn.btn-danger', { onclick: function () { dlg.close(); resolve({ remove: true }); } }, 'Hapus gambar'),
           h('button.btn.btn-ghost', { onclick: function () { dlg.close(); tool(null).then(function (t) { resolve(t ? { tex: t } : null); }); } }, 'Ganti dengan alat gambar'),
           h('span.grow'),
           h('button.btn.btn-ghost', { onclick: function () { dlg.close(); resolve(null); } }, 'Batal'),
-          h('button.btn', { onclick: function () { dlg.close(); resolve({ tex: ta.value }); } }, 'Selesai'))));
+          h('button.btn', { onclick: function () { dlg.close(); resolve(src === tex ? null : { tex: src }); } }, 'Selesai'))));
       document.body.appendChild(dlg);
       dlg.addEventListener('close', function () { dlg.remove(); });
+      dlg.addEventListener('cancel', function () { resolve(null); });
       dlg.showModal();
+      TL.loadPreamble().then(function () { reparse(true); setMode('move'); });
     });
   }
 

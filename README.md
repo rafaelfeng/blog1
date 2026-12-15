@@ -105,6 +105,18 @@ Shared helpers: `Editor.h` (DOM), `Editor.Preview.field` (visual LaTeX field, se
 `scripts/lib/osnparse.js` (`ITEM_CMDS`, `parseItem`, `serializeItem`); new kinds of material
 blocks go in `parseMateri` / `serializeBlock` there, and in `panels/materi.js`.
 
+## Tools for students
+
+- **Search** (book page, and the box on the front page): ranked search over problems, sections and named theorems. English names and abbreviations also work (gcd, pigeonhole, circle, inequality...), and so do `bab 19 segitiga`, a problem number such as `12.4`, or a contest and year such as `OSP 2019`. Filters for type of result, level and problem type.
+- **Answer check**: short-answer (isian) problems whose `\kunci` is one number get an answer box. Answers are compared in exact canonical form, so `3/4`, `0.75` and `\dfrac34` match, and so do `2√3`, `2sqrt(3)` and `\sqrt{12}` (`scripts/lib/answers.js`). Only a hash of the key is published. Small whole-number keys can still be guessed by trying every number, so the check is for practice, not for exams with stakes.
+- **Latihan acak dan simulasi** (`latihan.html`): random sets by chapter and level, or a timed mock exam with only auto-checked problems and a score at the end. The link encodes the set, so a teacher can share the same set with a class.
+- **Indeks sumber** (`sumber.html`): problems grouped by competition, newest year first.
+
+### Drag-to-edit figures, tables and lists
+
+- **Existing TikZ** opens next to a live view (`src/editor/tikzlive.js`, in the spirit of tikzgebra). Drag a point and only its numbers change in the code. Points written several times with the same numbers move together, and so do labels next to them. Dragging a named `\coordinate` moves everything that uses it. Small squares change a circle's radius. You can also add points, segments, circles and text, or delete a command. Editing the code redraws the view at once. The view is an approximation; the final picture is drawn by LaTeX when the site rebuilds. `\foreach`, `\pic {angle=...}`, scopes and shifts are understood; `plot` and custom macros are listed as "not shown".
+- **Tables** (`tabular`, and `array`/matrices/`cases` from the formula dialog) and **lists** (`enumerate`, `itemize`) open in a grid or item editor (`src/editor/structures.js`). You can add or remove rows, columns and items, set column alignment, lines and numbering style, and see a live preview. "Ubah sebagai kode" still opens the LaTeX.
+
 ## Working locally
 
 You need Node.js 20+ and, for new figures, TeX Live with `dvisvgm`.
