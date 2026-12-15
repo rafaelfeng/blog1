@@ -159,13 +159,18 @@
     var hashes = check.getAttribute('data-answer-hash').split(',');
     var pid = check.getAttribute('data-problem-id');
     var result = $('[data-check-result]');
-    var normalize = function (a) { return String(a).trim().replace(/\s+/g, '').replace(/^\((.*)\)$/, '$1').toUpperCase(); };
+    // same canonical form as the build (scripts/lib/answers.js); letters for multiple choice
+    var normalize = function (a) {
+      var t = String(a).trim();
+      if (/^\(?[A-Ea-e]\)?$/.test(t)) return t.replace(/[()]/g, '').toUpperCase();
+      return window.OSNAnswers ? window.OSNAnswers.canon(t) : t.replace(/\s+/g, '');
+    };
     var test = function (answer) {
       return sha256Hex(pid + '|' + normalize(answer)).then(function (h) { return hashes.indexOf(h) >= 0; });
     };
     var show = function (ok) {
       result.className = 'check-result ' + (ok ? 'ok' : 'no');
-      result.textContent = ok ? 'Benar! Bagus sekali.' : 'Belum tepat. Coba lagi, atau buka petunjuk.';
+      result.textContent = ok ? 'Benar! Bagus sekali.' : 'Belum tepat. Periksa lagi bentuk jawabanmu, atau buka petunjuk.';
       if (ok) markSolved(pid);
     };
     if (check.getAttribute('data-mode') === 'choice') {
@@ -223,28 +228,130 @@
     paint();
   }
 
-  // ---------------------------------------------------------------- book page: search all problems
+  // ---------------------------------------------------------------- book page: search problems and materials
+  // Ranked search: every word of the query (or one of its synonyms) must match
+  // somewhere; matches in the problem number, source, chapter title and topic
+  // (section and theorem titles of the chapter) count more than the statement.
   var gs = $('[data-global-search]');
   if (gs) {
-    var data = null, out = $('[data-search-results]');
+    var data = null, out = $('[data-search-results]'), countEl = $('[data-search-count]');
+    var fKind = $('[data-search-kind]'), fLevel = $('[data-search-level]'), fJenis = $('[data-search-jenis]');
     var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-    var run = function () {
-      var q = gs.value.toLowerCase().trim();
-      if (q.length < 2) { out.hidden = true; out.innerHTML = ''; return; }
-      var words = q.split(/\s+/);
-      var hits = data.filter(function (d) {
-        var hay = (d.n + ' ' + d.s + ' ' + d.c + ' ' + d.t).toLowerCase();
-        return words.every(function (w) { return hay.indexOf(w) >= 0; });
-      }).slice(0, 60);
-      out.innerHTML = hits.length ? hits.map(function (d) {
-        return '<li><a href="' + esc(d.h) + '"><span class="sr-num">' + esc(d.n) + '</span><span class="sr-text">' + (d.s ? '<strong>(' + esc(d.s) + ')</strong> ' : '') + esc(d.t.slice(0, 160)) + (d.t.length > 160 ? '…' : '') + '</span><span class="sr-meta">' + esc(d.c) + ' · ' + '★★★'.slice(0, d.l) + (d.u ? ' · uraian' : '') + '</span></a></li>';
-      }).join('') : '<li><a>Tidak ada soal yang cocok.</a></li>';
-      out.hidden = false;
+    var fold = function (t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ''); };
+    // English and short names -> the book's words
+    var SYN = {
+      gcd: ['fpb'], lcm: ['kpk'], fpb: ['gcd'], kpk: ['lcm'], mod: ['modulo', 'kongruen'], modulo: ['kongruen', 'mod'], modular: ['kongruen', 'modulo'],
+      congruence: ['kongruen'], inequality: ['ketaksamaan'], inequalities: ['ketaksamaan'], prime: ['prima'], primes: ['prima'],
+      probability: ['peluang'], expected: ['harapan'], expectation: ['harapan'], graph: ['graf'], graphs: ['graf'], tree: ['pohon'],
+      pigeonhole: ['sarang merpati', 'pigeonhole'], circle: ['lingkaran'], circles: ['lingkaran'], triangle: ['segitiga'], triangles: ['segitiga'],
+      quadrilateral: ['segiempat'], cyclic: ['tali busur', 'konsiklik'], tangent: ['singgung'], angle: ['sudut'], angles: ['sudut'], area: ['luas'],
+      similar: ['sebangun'], similarity: ['kesebangunan', 'sebangun'], congruent: ['kongruen'], incircle: ['lingkaran dalam'], circumcircle: ['lingkaran luar'],
+      sequence: ['barisan'], sequences: ['barisan'], series: ['deret'], sum: ['jumlah'], polynomial: ['polinom', 'suku banyak'], polynomials: ['polinom'],
+      quadratic: ['kuadrat'], function: ['fungsi'], functions: ['fungsi'], functional: ['fungsional'], equation: ['persamaan'], equations: ['persamaan'],
+      system: ['sistem'], absolute: ['mutlak'], exponent: ['eksponen'], log: ['logaritma'], logarithm: ['logaritma'], root: ['akar'], roots: ['akar'],
+      induction: ['induksi'], recurrence: ['rekursi', 'rekurensi'], recursion: ['rekursi'], invariant: ['invarian'], coloring: ['pewarnaan'], colouring: ['pewarnaan'],
+      game: ['permainan'], games: ['permainan'], counting: ['pencacahan', 'cara'], permutation: ['permutasi'], permutations: ['permutasi'],
+      combination: ['kombinasi'], combinations: ['kombinasi'], binomial: ['binomial', 'kombinasi'], divisibility: ['keterbagian', 'habis dibagi'],
+      divisor: ['pembagi', 'faktor'], divisors: ['pembagi', 'faktor'], remainder: ['sisa'], digit: ['digit', 'angka'], digits: ['digit', 'angka'], base: ['basis'],
+      floor: ['lantai', 'floor'], ceiling: ['atap'], diophantine: ['diophantine'], trig: ['trigonometri'], trigonometry: ['trigonometri'],
+      coordinate: ['koordinat'], coordinates: ['koordinat'], centroid: ['titik berat'], orthocenter: ['titik tinggi'], incenter: ['pusat lingkaran dalam'],
+      'am-gm': ['am-gm', 'rataan'], amgm: ['am-gm', 'rataan'], mean: ['rataan'], extremal: ['ekstremal'], algebra: ['aljabar'], geometry: ['geometri'],
+      combinatorics: ['kombinatorik'], 'number': ['bilangan'], theory: ['teori'], proof: ['uraian', 'buktikan'], crt: ['chinese remainder', 'sisa cina'],
+      soal: [], latihan: [], a: [], an: [], of: [], the: [], and: [], dan: [], di: [], yang: [], untuk: [], ke: [], dari: [],
     };
-    gs.addEventListener('input', function () {
+    var tokens = function (q) { return fold(q).split(/[\s,;]+/).filter(Boolean); };
+    var prepared = function (d) {
+      if (!d._f) d._f = { n: fold(d.n), s: fold(d.s), c: fold(d.c), k: fold(d.k), ti: fold(d.title), t: fold(d.t) };
+      return d._f;
+    };
+    var wordRe = function (w) { return new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')); };
+    // score of one query word (with its synonyms) on one entry; 0 = no match
+    var scoreWord = function (f, w) {
+      var alts = [w].concat(SYN[w] || []), best = 0;
+      alts.forEach(function (a, i) {
+        var re = wordRe(a), sc = 0;
+        if (f.n === a || f.n.indexOf(a + ' ') === 0) sc = Math.max(sc, 12);
+        if (re.test(f.s)) sc = Math.max(sc, 8);
+        if (re.test(f.ti)) sc = Math.max(sc, 9);
+        if (re.test(f.c)) sc = Math.max(sc, 7);
+        if (re.test(f.k)) sc = Math.max(sc, 5);
+        if (re.test(f.t)) sc = Math.max(sc, 2 + Math.min(2, f.t.split(a).length - 2));
+        else if (a.length >= 4 && f.t.indexOf(a) >= 0) sc = Math.max(sc, 1);
+        if (i > 0) sc *= 0.9; // synonym
+        best = Math.max(best, sc);
+      });
+      return best;
+    };
+    var run = function () {
+      var q = gs.value.trim();
+      var words = tokens(q).filter(function (w) { return !(SYN[w] && !SYN[w].length); });
+      // "bab 19" means chapter 19
+      var babNo = null;
+      var mBab = /\bbab\s+(\d+)\b/i.exec(q);
+      if (mBab) { babNo = mBab[1]; words = words.filter(function (w) { return w !== 'bab' && w !== babNo; }); }
+      var kind = fKind.value, lv = fLevel.value, jn = fJenis.value;
+      if (!words.length && !babNo && !(lv || jn)) { out.hidden = true; out.innerHTML = ''; countEl.textContent = ''; return; }
+      var hits = [];
+      data.forEach(function (d, idx) {
+        var isM = !!d.m;
+        if (kind === 'soal' && isM) return;
+        if (kind === 'materi' && !isM) return;
+        if ((lv || jn) && isM) return;
+        if (lv && String(d.l) !== lv) return;
+        if (jn === 'isian' && d.u) return;
+        if (jn === 'uraian' && !d.u) return;
+        if (jn === 'auto' && !d.a) return;
+        if (babNo && String(d.n).split(/[ .]/).filter(function (x) { return /^\d+$/.test(x); })[0] !== babNo) return;
+        var f = prepared(d), score = 0;
+        for (var i = 0; i < words.length; i++) {
+          var sc = scoreWord(f, words[i]);
+          if (!sc) return;
+          score += sc;
+        }
+        // the whole phrase in a title or statement
+        var phrase = fold(q);
+        if (words.length > 1 && (f.ti.indexOf(phrase) >= 0 || f.c.indexOf(phrase) >= 0)) score += 10;
+        else if (words.length > 1 && f.t.indexOf(phrase) >= 0) score += 4;
+        if (d.m === 1) score += 1; // a section about the topic first, then its theorems
+        hits.push({ d: d, score: score, idx: idx });
+      });
+      hits.sort(function (a, b) { return b.score - a.score || a.idx - b.idx; });
+      countEl.textContent = hits.length ? hits.length + ' hasil' : '';
+      var mark = function (text) {
+        var t = esc(text);
+        words.forEach(function (w) {
+          [w].concat(SYN[w] || []).forEach(function (a) {
+            if (a.length < 2) return;
+            t = t.replace(new RegExp('(' + a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>');
+          });
+        });
+        return t;
+      };
+      var snippet = function (d) {
+        var t = d.t, f = prepared(d).t, at = -1;
+        words.forEach(function (w) { if (at < 0) at = f.indexOf(w); });
+        var from = at > 60 ? at - 50 : 0;
+        var s = t.slice(from, from + 170);
+        return (from ? '…' : '') + s + (t.length > from + 170 ? '…' : '');
+      };
+      out.innerHTML = hits.length ? hits.slice(0, 80).map(function (h) {
+        var d = h.d;
+        if (d.m) {
+          return '<li class="sr-materi"><a href="' + esc(d.h) + '"><span class="sr-num">' + esc(d.n) + '</span><span class="sr-text"><strong>' + mark(d.title) + '</strong> · ' + mark(snippet(d)) + '</span><span class="sr-meta">Materi · ' + esc(d.c) + '</span></a></li>';
+        }
+        return '<li><a href="' + esc(d.h) + '"><span class="sr-num">' + esc(d.n) + '</span><span class="sr-text">' + (d.s ? '<strong>(' + mark(d.s) + ')</strong> ' : '') + mark(snippet(d)) + '</span><span class="sr-meta">' + esc(d.c) + ' · ' + '★★★'.slice(0, d.l) + (d.u ? ' · uraian' : d.a ? ' · cek jawaban' : '') + '</span></a></li>';
+      }).join('') : '<li><a>Tidak ada yang cocok. Coba kata lain, misalnya nama teorema atau nama kompetisi.</a></li>';
+      out.hidden = false;
+      try { history.replaceState(null, '', q ? '?q=' + encodeURIComponent(q) + '#cari' : location.pathname); } catch (e) {}
+    };
+    var load = function () {
       if (data) return run();
       fetch('search.json').then(function (r) { return r.json(); }).then(function (d) { data = d; run(); });
-    });
+    };
+    gs.addEventListener('input', load);
+    [fKind, fLevel, fJenis].forEach(function (el) { el.addEventListener('change', load); });
+    var q0 = new URLSearchParams(location.search).get('q');
+    if (q0) { gs.value = q0; load(); }
   }
 
   // ---------------------------------------------------------------- print page

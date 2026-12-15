@@ -38,6 +38,7 @@ ${body}
 ${print ? '' : footer(site)}
 ${print ? `<script src="${rel}assets/vendor/html-to-image.js"></script>
 <script src="${rel}assets/js/print-image.js"></script>` : ''}
+<script src="${rel}assets/js/answers.js"></script>
 <script src="${rel}assets/js/app.js"></script>
 </body>
 </html>
@@ -103,7 +104,7 @@ function homePage({ site, books }) {
     ['?', 'Petunjuk bertahap', 'Petunjuk dibuka satu per satu, dari dorongan kecil sampai langkah kunci, sehingga siswa tetap berpikir sendiri.'],
     ['✓', 'Solusi untuk guru', 'Jawaban dan penyelesaian lengkap hanya terbuka bagi akun guru, terenkripsi di situs.'],
     ['↧', 'Cetak dan PDF', 'Lembar latihan per bab dicetak dengan tata letak buku, bertanda air dan bernomor unik.'],
-    ['↻', 'Terus diperbarui', 'Situs dan PDF dibangun ulang dari sumber LaTeX setiap kali buku diperbarui.'],
+    ['⏱', 'Simulasi dan cek jawaban', `Paket soal acak dan simulasi berwaktu. ${fmt(chapters.reduce((s, c) => s + c.problems.filter((p) => p.answerHash).length, 0))} soal isian bisa diperiksa jawabannya langsung.`],
   ].map(([icon, t, d]) => `<div class="fp-feature"><span class="fp-icon" aria-hidden="true">${icon}</span><h3>${t}</h3><p>${d}</p></div>`).join('');
 
   const body = `
@@ -120,6 +121,10 @@ function homePage({ site, books }) {
             ${first.materiHtml ? `<a class="btn fp-btn-light" href="${book.slug}/${first.slug}/materi.html">Baca Bab 1</a>` : ''}
             ${pdf.siswa ? `<a class="fp-link" href="${book.slug}/${pdf.siswa}" download>Unduh PDF edisi siswa ›</a>` : ''}
           </div>
+          <form class="fp-search" action="${book.slug}/index.html" method="get" role="search">
+            <input type="search" name="q" placeholder="Cari topik, teorema, atau soal: power of a point, OSP 2019, modulo…" aria-label="Cari di buku">
+            <button class="btn" type="submit">Cari</button>
+          </form>
         </div>
         <img class="fp-cover" src="assets/img/sampul.jpg" alt="Sampul buku ${e(cover.title)}, ${e(cover.subtitle)}" width="594" height="844">
       </div>
@@ -203,8 +208,15 @@ function bookPage({ site, book }) {
       <div class="book-stats"><strong>${total.toLocaleString('id-ID')}</strong> soal latihan</div>
     </div>
     ${pdfBlock(book)}
-    <div class="search-panel">
-      <input type="search" class="filter-search" placeholder="Cari soal di seluruh buku (misalnya: OSP 2019, segitiga, modulo)" data-global-search>
+    ${toolLinks('../', book, '')}
+    <div class="search-panel" id="cari">
+      <input type="search" class="filter-search" placeholder="Cari topik, teorema, atau soal (misalnya: power of a point, OSP 2019, modulo, 12.4)" data-global-search aria-label="Cari di seluruh buku">
+      <div class="search-filters">
+        <select data-search-kind aria-label="Jenis hasil"><option value="">Soal dan materi</option><option value="soal">Hanya soal</option><option value="materi">Hanya materi</option></select>
+        <select data-search-level aria-label="Tingkat"><option value="">Semua tingkat</option>${[1, 2, 3].map((l) => `<option value="${l}">${LEVEL_NAME[l]}</option>`).join('')}</select>
+        <select data-search-jenis aria-label="Bentuk soal"><option value="">Isian dan uraian</option><option value="isian">Isian</option><option value="auto">Isian dengan cek jawaban</option><option value="uraian">Uraian</option></select>
+        <span class="search-count" data-search-count aria-live="polite"></span>
+      </div>
       <ol class="search-results" data-search-results hidden></ol>
     </div>
     <div class="legend">${[1, 2, 3].map((l) => `<span>${stars(l)} ${LEVEL_NAME[l]} (${LEVEL_HINT[l]})</span>`).join('')}<span><span class="jenis uraian">✒ uraian</span> jawaban harus dibuktikan</span></div>
@@ -317,7 +329,8 @@ function problemPage({ site, book, chapter, problem, prev, next }) {
     .join('');
   const answerUi = p.answerHash
     ? `<div class="check" data-answer-hash="${p.answerHash}" data-problem-id="${e(p.id)}" data-mode="${p.hasChoices ? 'choice' : 'input'}">
-        ${p.hasChoices ? '' : `<form class="check-form" data-check-form><label>Jawabanmu <input type="text" name="answer" autocomplete="off"></label><button class="btn" type="submit">Periksa</button></form>`}
+        ${p.hasChoices ? '' : `<form class="check-form" data-check-form><label>Jawabanmu <input type="text" name="answer" autocomplete="off" spellcheck="false" inputmode="text"></label><button class="btn" type="submit">Periksa</button></form>
+        <p class="check-help">Tulis jawaban eksak, misalnya <code>12</code>, <code>-3/4</code>, <code>2√3</code> atau <code>2sqrt(3)</code>, <code>(1+sqrt5)/2</code>, <code>2^10</code>. Sudut cukup angkanya saja.</p>`}
         <p class="check-result" data-check-result aria-live="polite"></p>
       </div>`
     : '';
@@ -436,5 +449,86 @@ function loginPage({ site }) {
   });
 }
 
+// ---------------------------------------------------------------------------
+// Tools: index of sources, random practice sets and timed mock exams
+// ---------------------------------------------------------------------------
+
+function toolLinks(rel, book, active) {
+  const items = [
+    ['latihan.html', 'Latihan acak dan simulasi', 'latihan'],
+    ['sumber.html', 'Indeks sumber soal', 'sumber'],
+  ];
+  return `<nav class="tool-links">${items.map(([h, t, k]) => `<a href="${rel}${book.slug}/${h}"${k === active ? ' class="active"' : ''}>${t}</a>`).join('')}</nav>`;
+}
+
+// "KTOM Oktober 2020" -> { name: 'KTOM', year: '2020' }
+function splitSource(src) {
+  const m = /^(.*?)\s*\b((?:19|20)\d\d)(?:\s*\/\s*(?:19|20)?\d\d)?\b(.*)$/.exec(src);
+  let name = m ? (m[1] + ' ' + m[3]).trim() : src.trim();
+  const year = m ? m[2] : '';
+  name = name.replace(/\s+/g, ' ').replace(/[,;:\-–]+$/, '').trim();
+  if (/^KTOM\b/.test(name)) name = 'KTOM';
+  if (/^AIME\b/.test(name)) name = 'AIME';
+  if (/^AMC\s*1[02]/.test(name)) name = name.replace(/^(AMC\s*1[02]).*/, '$1');
+  if (/^OSN-?K$|^KSN-?K$/.test(name)) name = 'OSK';
+  if (/^Modifikasi\s+/.test(name)) name = name.replace(/^Modifikasi\s+/, '');
+  return { name: name || src, year };
+}
+
+function sourcePage({ site, book }) {
+  const rel = '../';
+  const groups = new Map();
+  let without = 0;
+  for (const part of book.parts) for (const c of part.chapters) for (const p of c.problems) {
+    if (!p.source) { without++; continue; }
+    const { name, year } = splitSource(p.source);
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push({ p, c, year });
+  }
+  const list = [...groups.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+  const anchor = (n) => 'src-' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const toc = list.map(([n, xs]) => `<a href="#${anchor(n)}">${e(n)} <span>${xs.length}</span></a>`).join('');
+  const body = list.map(([n, xs]) => {
+    xs.sort((a, b) => (b.year || '0').localeCompare(a.year || '0') || a.c.number - b.c.number || a.p.number.localeCompare(b.p.number, undefined, { numeric: true }));
+    const rows = xs.map(({ p, c }) => `<li><a href="${c.slug}/${p.slug}/index.html"><span class="src-num">${e(p.number)}</span><span class="src-name">${e(p.source)}</span><span class="src-ch">${e(c.title)}</span><span class="src-lv">${stars(p.level)}${p.uraian ? ' <span class="jenis uraian">uraian</span>' : ''}</span></a></li>`).join('');
+    return `<section class="src-group" id="${anchor(n)}"><h2>${e(n)} <span class="src-count">${xs.length} soal</span></h2><ol class="src-list">${rows}</ol></section>`;
+  }).join('');
+  return layout({
+    site, rel, book, title: 'Indeks sumber soal', bodyClass: 'tool-page',
+    body: `<nav class="crumbs"><a href="${rel}index.html">Buku</a> › <a href="index.html">${e(book.title)}</a> › Indeks sumber</nav>
+    <h1>Indeks sumber soal</h1>
+    <p class="tool-lead">Soal latihan dikelompokkan menurut kompetisi asalnya, tahun terbaru lebih dulu. ${without} soal tanpa keterangan sumber tidak tercantum di sini.</p>
+    ${toolLinks(rel, book, 'sumber')}
+    <div class="src-toc">${toc}</div>
+    ${body}`,
+  });
+}
+
+function practicePage({ site, book }) {
+  const rel = '../';
+  const parts = book.parts.map((part, pi) => `<fieldset class="pk-part"><legend><label><input type="checkbox" data-pk-part="${pi}" checked> ${e(part.title)}</label></legend>
+    ${part.chapters.map((c) => `<label class="pk-ch"><input type="checkbox" name="ch" value="${e(c.slug)}" data-part="${pi}" checked> ${c.number}. ${e(c.title)}</label>`).join('')}
+  </fieldset>`).join('');
+  return layout({
+    site, rel, book, title: 'Latihan acak dan simulasi', bodyClass: 'tool-page',
+    body: `<nav class="crumbs"><a href="${rel}index.html">Buku</a> › <a href="index.html">${e(book.title)}</a> › Latihan acak</nav>
+    <h1>Latihan acak dan simulasi</h1>
+    <p class="tool-lead">Buat paket soal acak dari bab yang dipilih. <strong>Paket latihan</strong> berisi soal isian dan uraian dengan tautan ke petunjuknya. <strong>Simulasi</strong> hanya memakai soal isian yang jawabannya bisa diperiksa otomatis, dengan batas waktu dan nilai di akhir.</p>
+    ${toolLinks(rel, book, 'latihan')}
+    <form class="pk-form" data-pk-form>
+      <div class="pk-row">
+        <label>Mode <select name="mode"><option value="paket">Paket latihan</option><option value="simulasi">Simulasi (berwaktu, dinilai)</option></select></label>
+        <label>Jumlah soal <select name="n"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></label>
+        <label data-pk-time>Waktu (menit) <select name="t"><option>30</option><option selected>60</option><option>90</option><option>120</option><option>150</option></select></label>
+        <span class="pk-levels">Tingkat ${[1, 2, 3].map((l) => `<label><input type="checkbox" name="l" value="${l}"${l < 3 ? ' checked' : ''}> ${stars(l)} ${LEVEL_NAME[l]}</label>`).join('')}</span>
+      </div>
+      <details class="pk-chapters"><summary>Bab yang dipakai <span data-pk-chcount></span></summary><div class="pk-parts">${parts}</div></details>
+      <div class="pk-row"><button class="btn" type="submit">Buat paket</button><span class="pk-note" data-pk-note></span></div>
+    </form>
+    <section class="pk-out" data-pk-out hidden></section>
+    <script src="${rel}assets/js/latihan.js"></script>`,
+  });
+}
+
 module.exports = {
-  materiPage, homePage, bookPage, chapterPage, problemPage, printPage, loginPage };
+  sourcePage, practicePage, toolLinks, materiPage, homePage, bookPage, chapterPage, problemPage, printPage, loginPage };
