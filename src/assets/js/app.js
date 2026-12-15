@@ -41,7 +41,7 @@
                 base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
             })
             .then(function (kek) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(entry.iv) }, kek, fromB64(entry.key)); })
-            .then(function (ck) { setKeyRaw(toB64(ck)); });
+            .then(function (ck) { setKeyRaw(toB64(ck)); try { sessionStorage.setItem('pb.teacherName', username.trim()); } catch (e) {} });
         });
       });
   }
@@ -107,7 +107,7 @@
   });
 
   $all('[data-logout]').forEach(function (b) {
-    b.addEventListener('click', function () { setKeyRaw(null); location.reload(); });
+    b.addEventListener('click', function () { setKeyRaw(null); try { sessionStorage.removeItem('pb.teacherName'); } catch (e) {} location.reload(); });
   });
   $all('[data-login-return]').forEach(function (a) {
     a.href = a.getAttribute('href') + '?next=' + encodeURIComponent(location.pathname + location.hash);
@@ -257,10 +257,25 @@
       $all('[data-print-solution]').forEach(function (s) { s.hidden = !(withSol && s.querySelector('[data-solution]').innerHTML); });
       $all('[data-edition]').forEach(function (e) { e.textContent = withSol ? 'EDISI GURU' : 'EDISI SISWA'; });
     };
-    [optHints, optSol].forEach(function (el) { el.addEventListener('change', sync); });
-    printBtn.addEventListener('click', function () { window.print(); });
-    revealSolutions().then(sync);
+    // pages are printed as images with a watermark (print-image.js)
+    var nameInp = $('[data-print-name]');
+    var teacherName = '';
+    try { teacherName = sessionStorage.getItem('pb.teacherName') || ''; } catch (e) {}
+    if (nameInp) nameInp.value = isTeacher() ? (teacherName ? 'Guru: ' + teacherName : 'Guru') : '';
+    var rerender = function () { if (window.PBPrint) window.PBPrint.render({ name: nameInp ? nameInp.value : '' }); };
+    var timer = null;
+    [optHints, optSol].forEach(function (el) { el.addEventListener('change', function () { sync(); rerender(); }); });
+    if (nameInp) nameInp.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(rerender, 700); });
+    printBtn.addEventListener('click', function () {
+      clearTimeout(timer);
+      var go = function () { window.print(); };
+      if (!window.PBPrint) return go();
+      printBtn.disabled = true;
+      // a fresh print ID for every print
+      window.PBPrint.render({ name: nameInp ? nameInp.value : '' }).then(function () { printBtn.disabled = false; go(); }, function () { printBtn.disabled = false; });
+    });
     sync();
+    revealSolutions().then(function () { sync(); rerender(); });
   } else {
     revealSolutions();
   }
