@@ -202,3 +202,22 @@ dialog.fig-dialog { width: min(1080px, 96vw); }
 
 /* math in the usual LaTeX (Computer Modern) fonts; text stays Arial */
 .katex { font-size: 1.1em; }
+
+/* live TikZ view (tikzlive.js) */
+dialog.tl-dialog { width: min(1320px, 97vw); }
+.tl-main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+.tl-canvas { border: 1px solid #ccc; background: #fff; overflow: auto; max-height: 62vh; min-height: 280px; touch-action: none; }
+.tl-canvas svg { display: block; user-select: none; }
+.tl-code { width: 100%; min-height: 62vh; font-size: 12.5px; white-space: pre; overflow: auto; }
+.tl-grid line { stroke: #eee; stroke-width: 1; }
+.tl-grid line.axis { stroke: #cfcfcf; }
+.tl-h { fill: rgba(107, 44, 47, .18); stroke: #6B2C2F; stroke-width: 1.5; cursor: grab; }
+.tl-h.named { fill: rgba(35, 50, 74, .22); stroke: #23324A; }
+.tl-h.lab { fill: rgba(0, 0, 0, .06); stroke: #999; stroke-dasharray: 2 2; }
+.tl-h.sel, .tl-h:hover { fill: #6B2C2F; }
+.tl-rh { fill: #fff; stroke: #6B2C2F; stroke-width: 1.5; cursor: ew-resize; }
+.tl-pending { fill: none; stroke: #6B2C2F; stroke-width: 2; }
+.tl-status { font-size: .82rem; margin: 6px 0; }
+.tl-label .katex { font-size: 1em; }
+.tl-built { margin: 4px 0 8px; }
+@media (max-width: 900px) { .tl-main { grid-template-columns: 1fr; } .tl-code { min-height: 200px; } }

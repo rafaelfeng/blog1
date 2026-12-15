@@ -346,6 +346,7 @@ async function main() {
   fs.copyFileSync(path.join(katexDist, 'katex.min.js'), path.join(DIST, 'assets', 'katex', 'katex.min.js'));
   // Web editor (static; talks to GitHub from the browser). Shares the converter and parser with the build.
   copyDir(path.join(SRC, 'editor'), path.join(DIST, 'editor'));
+  fs.copyFileSync(path.join(ROOT, 'latex', 'tikz-preamble.tex'), path.join(DIST, 'editor', 'tikz-preamble.tex'));
   for (const f of ['tex.js', 'osnparse.js', 'answers.js']) fs.copyFileSync(path.join(__dirname, 'lib', f), path.join(DIST, 'assets', 'js', f));
   // html-to-image (MIT): print pages are drawn as images
   fs.mkdirSync(path.join(DIST, 'assets', 'vendor'), { recursive: true });
