@@ -33,6 +33,48 @@
         h('p.muted', null, 'Urutan di sini adalah urutan di buku dan di situs. Nomor bab dan nomor soal ikut berubah. Bab yang dikeluarkan tidak dihapus: berkasnya tetap ada di folder bab/.'),
         list);
 
+      // drag a chapter onto another chapter (before/after it) or onto a part
+      var dragged = null;
+      function clearMarks() { Array.prototype.forEach.call(list.querySelectorAll('.drop-before, .drop-after, .drop-into, .dragging'), function (x) { x.classList.remove('drop-before', 'drop-after', 'drop-into', 'dragging'); }); }
+      function dropZone(box, pi) {
+        Array.prototype.forEach.call(box.querySelectorAll('.outline-bab'), function (row) {
+          var handle = row.querySelector('[data-drag]');
+          handle.setAttribute('draggable', 'true');
+          handle.addEventListener('dragstart', function (e) {
+            dragged = { pi: Number(row.dataset.pi), bi: Number(row.dataset.bi) };
+            row.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+            try { e.dataTransfer.setData('text/plain', ''); } catch (x) {}
+            if (e.dataTransfer.setDragImage) e.dataTransfer.setDragImage(row, 20, 12);
+          });
+          handle.addEventListener('dragend', function () { dragged = null; clearMarks(); });
+          row.addEventListener('dragover', function (e) {
+            if (!dragged) return;
+            e.preventDefault(); e.stopPropagation();
+            var r = row.getBoundingClientRect();
+            clearMarks();
+            row.classList.add(e.clientY > r.top + r.height / 2 ? 'drop-after' : 'drop-before');
+          });
+          row.addEventListener('drop', function (e) {
+            if (!dragged) return;
+            e.preventDefault(); e.stopPropagation();
+            var after = row.classList.contains('drop-after');
+            moveBab(dragged, pi, Number(row.dataset.bi) + (after ? 1 : 0));
+          });
+        });
+        box.addEventListener('dragover', function (e) { if (!dragged) return; e.preventDefault(); clearMarks(); box.classList.add('drop-into'); });
+        box.addEventListener('dragleave', function (e) { if (e.target === box) box.classList.remove('drop-into'); });
+        box.addEventListener('drop', function (e) { if (!dragged) return; e.preventDefault(); moveBab(dragged, pi, parts[pi].babs.length); });
+      }
+      function moveBab(from, toPart, toIndex) {
+        var slug = parts[from.pi].babs[from.bi];
+        parts[from.pi].babs.splice(from.bi, 1);
+        if (from.pi === toPart && toIndex > from.bi) toIndex--;
+        parts[toPart].babs.splice(toIndex, 0, slug);
+        dragged = null;
+        mark();
+      }
+
       function draw() {
         list.innerHTML = '';
         var n = 0;
@@ -51,7 +93,8 @@
               if (to === pi) return;
               p.babs.splice(bi, 1); parts[to].babs.push(slug); mark();
             } }, parts.map(function (q, qi) { return h('option', { value: qi, selected: qi === pi }, 'Bagian ' + (qi + 1)); }));
-            box.appendChild(h('div.outline-bab', null,
+            var row = h('div.outline-bab', { 'data-pi': pi, 'data-bi': bi },
+              h('span.drag', { 'data-drag': '', title: 'Seret ke tempat lain (juga ke bagian lain)' }, '⠿'),
               h('span.bab-n', null, String(n)),
               h('a', { href: '#/bab/' + slug }, titles[slug] || slug),
               h('span.slug', null, 'bab/' + slug + '.tex'),
@@ -61,8 +104,10 @@
               move,
               h('button.icon', { title: 'Keluarkan dari buku (berkas tetap ada)', onclick: function () {
                 if (confirm('Keluarkan bab ' + slug + ' dari buku? Berkasnya tidak dihapus.')) { p.babs.splice(bi, 1); mark(); }
-              } }, '✕')));
+              } }, '✕'));
+            box.appendChild(row);
           });
+          dropZone(box, pi);
           list.appendChild(box);
         });
       }

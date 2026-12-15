@@ -150,8 +150,11 @@ Tulis pengantar bab di sini.
       kunci: all(['kunci']),
       sols: all(['sol', 'solusi']),
       alts: all(['altsol']),
+      // order of the field groups as written, so a rewrite keeps it
+      order: cmds.map((c) => GROUP[c.name]).filter((g, k, a) => a.indexOf(g) === k),
     };
   }
+  const GROUP = { labelsoal: 'label', petunjuk: 'hints', kunci: 'kunci', sol: 'sols', solusi: 'sols', altsol: 'alts' };
 
   // { start, end, items: [ {start, end, ...fields} ] } ; start..end = latihan body
   function parseLatihan(src) {
@@ -175,11 +178,15 @@ Tulis pengantar bab di sini.
     const lines = [];
     const src = it.source ? `\\textbf{(${it.source})} ` : '';
     lines.push(`\\item[${it.level}${it.uraian ? 'u' : ''}] ${src}${(it.statement || '').trim()}`);
-    if (it.label) lines.push(`    \\labelsoal{${it.label}}`);
-    for (const h of it.hints || []) if (h.trim()) lines.push(`    \\petunjuk{${h.trim()}}`);
-    for (const k of it.kunci || []) if (k.trim()) lines.push(`    \\kunci{${k.trim()}}`);
-    for (const s of it.sols || []) if (s.trim()) lines.push(`    \\sol{${s.trim()}}`);
-    for (const a of it.alts || []) if (a.trim()) lines.push(`    \\altsol{${a.trim()}}`);
+    const emit = {
+      label: () => { if (it.label) lines.push(`    \\labelsoal{${it.label}}`); },
+      hints: () => { for (const h of it.hints || []) if (h.trim()) lines.push(`    \\petunjuk{${h.trim()}}`); },
+      kunci: () => { for (const k of it.kunci || []) if (k.trim()) lines.push(`    \\kunci{${k.trim()}}`); },
+      sols: () => { for (const s of it.sols || []) if (s.trim()) lines.push(`    \\sol{${s.trim()}}`); },
+      alts: () => { for (const a of it.alts || []) if (a.trim()) lines.push(`    \\altsol{${a.trim()}}`); },
+    };
+    const order = (it.order || []).concat(['label', 'hints', 'kunci', 'sols', 'alts']).filter((g, k, a) => a.indexOf(g) === k);
+    order.forEach((g) => emit[g]());
     return lines.join('\n') + '\n\n';
   }
 
@@ -225,11 +232,185 @@ Tulis pengantar bab di sini.
     return `\\begin{soal}${c.note ? `[${c.note}]` : ''}\n    ${(c.statement || '').trim()}\n\\end{soal}\n\\contohS{${(c.penyelesaian || '').trim()}}`;
   }
 
+  // ------------------------------------------------------------------ materi (chapter materials)
+  //
+  // The region between \chapter{...} and the "Latihan" section is split into blocks:
+  //   heading  \section / \subsection / \subsubsection  {title, level, label}
+  //   thm      theorem, lemma, definition, sifat, properti, akibat, catatan, strategi  {env, note, body}
+  //   contoh   \begin{soal}[note]...\end{soal} \contohS{...} \altsol{...}  {note, statement, sol, alts}
+  //   proof    \begin{proof}[title] ... \end{proof}  {note, body}
+  //   figure   center / figure environments with a picture  {body = full code}
+  //   text     a paragraph  {body}
+  //   raw      anything else  {body = full code}
+  // Every block keeps `raw` (its exact text, including the comments and spacing in front of it).
+  // writeMateri() writes untouched blocks back byte for byte and serializes only the edited ones.
+
+  const THM_ENVS = ['theorem', 'lemma', 'definition', 'sifat', 'properti', 'akibat'];
+  const BLOCK_ENVS = THM_ENVS.concat(['soal', 'proof', 'center', 'figure', 'catatan', 'strategi', 'enumerate', 'itemize', 'align*', 'align', 'equation', 'equation*', 'tikzpicture', 'tabular', 'minipage', 'multicols']);
+
+  function materiRange(src) {
+    const ch = findAll(src, /\\chapter\*?(?:\[[^\]]*\])?\{/g)[0];
+    let from = 0;
+    if (ch) {
+      from = readGroup(src, ch.index + ch[0].length - 1)[1];
+      const lab = /^[ \t]*\\label\{[^}]*\}/.exec(src.slice(from));
+      if (lab) from += lab[0].length;
+    }
+    const lat = findAll(src, /\\begin\{latihan\}/g)[0];
+    let to = lat ? lat.index : src.length;
+    const secs = findAll(src.slice(0, to), /\\section\*?\{[^}]*Latihan[^}]*\}/g);
+    if (secs.length && secs[secs.length - 1].index >= from) to = secs[secs.length - 1].index;
+    // leave the line break before the Latihan heading outside the region
+    while (to > from && /[ \t]/.test(src[to - 1])) to--;
+    return { from, to };
+  }
+
+  // index just after \end{env} matching the \begin{env} at i
+  function envEnd(text, i, env) {
+    const re = new RegExp('\\\\(begin|end)\\{' + env.replace(/\*/g, '\\*') + '\\}', 'g');
+    re.lastIndex = i;
+    let depth = 0;
+    let m;
+    while ((m = re.exec(text))) {
+      if (isCommented(text, m.index)) continue;
+      depth += m[1] === 'begin' ? 1 : -1;
+      if (depth === 0) return m.index + m[0].length;
+    }
+    throw new Error(`\\begin{${env}} tanpa \\end{${env}}`);
+  }
+
+  function optArg(text, i) {
+    const ws = /^\s*/.exec(text.slice(i))[0].length;
+    if (text[i + ws] !== '[') return ['', i];
+    const g = readGroup(text, i + ws, '[', ']');
+    return [g[0], g[1]];
+  }
+
+  // end of a paragraph starting at i: a blank line or a block start at depth 0
+  function paragraphEnd(text, i) {
+    let depth = 0;
+    let envDepth = 0;
+    for (let j = i; j < text.length; j++) {
+      const c = text[j];
+      if (c === '%') { const nl = text.indexOf('\n', j); if (nl < 0) return text.length; j = nl - 1; continue; }
+      if (c === '\\') {
+        const m = /^\\(begin|end)\{([^}]*)\}/.exec(text.slice(j, j + 40));
+        if (m) {
+          if (depth === 0 && envDepth === 0 && m[1] === 'begin' && j > i && BLOCK_ENVS.indexOf(m[2]) >= 0 && /\n[ \t]*$/.test(text.slice(i, j))) return trimEnd(text, i, j);
+          envDepth += m[1] === 'begin' ? 1 : -1;
+          j += m[0].length - 1;
+          continue;
+        }
+        if (depth === 0 && envDepth === 0 && j > i && /^\\(sub)*section\b/.test(text.slice(j, j + 20)) && /\n[ \t]*$/.test(text.slice(i, j))) return trimEnd(text, i, j);
+        j++;
+        continue;
+      }
+      if (c === '{') depth++;
+      else if (c === '}') depth--;
+      else if (c === '\n' && depth <= 0 && envDepth <= 0 && /^\n[ \t]*\n/.test(text.slice(j, j + 40))) return j;
+    }
+    return text.length;
+  }
+  function trimEnd(text, i, j) {
+    while (j > i && /\s/.test(text[j - 1])) j--;
+    return j;
+  }
+
+  function parseMateri(src) {
+    const { from, to } = materiRange(src);
+    const text = src.slice(0, to);
+    const blocks = [];
+    let i = from;
+    while (i < to) {
+      // leading whitespace and whole-line comments belong to the next block
+      let p = i;
+      for (;;) {
+        const ws = /^\s*/.exec(text.slice(p))[0].length;
+        p += ws;
+        if (text[p] === '%') { const nl = text.indexOf('\n', p); p = nl < 0 ? to : nl; continue; }
+        break;
+      }
+      if (p >= to) break;
+      const lead = text.slice(i, p);
+      let b;
+      let m;
+      if ((m = /^\\(section|subsection|subsubsection)(\*?)/.exec(text.slice(p, p + 20)))) {
+        let k = p + m[0].length;
+        const [short, k2] = optArg(text, k);
+        k = k2 + /^\s*/.exec(text.slice(k2))[0].length;
+        const g = readGroup(text, k);
+        let end = g[1];
+        let label = '';
+        const lab = /^[ \t]*\n?[ \t]*\\label\{([^}]*)\}/.exec(text.slice(end));
+        if (lab) { label = lab[1]; end += lab[0].length; }
+        b = { kind: 'heading', level: m[1], star: !!m[2], short, title: g[0], label, end };
+      } else if ((m = /^\\begin\{([^}]+)\}/.exec(text.slice(p, p + 60)))) {
+        const env = m[1];
+        const end = envEnd(text, p, env);
+        const inner = text.slice(p + m[0].length, end - ('\\end{' + env + '}').length);
+        if (THM_ENVS.indexOf(env) >= 0 || env === 'proof' || env === 'catatan' || env === 'strategi') {
+          const [note, k] = optArg(inner, 0);
+          b = { kind: env === 'proof' ? 'proof' : 'thm', env, note, body: inner.slice(k).trim(), end };
+        } else if (env === 'soal') {
+          const [note, k] = optArg(inner, 0);
+          b = { kind: 'contoh', note, statement: inner.slice(k).trim(), sol: '', alts: [], end };
+          let e = end;
+          for (;;) {
+            const a = /^\s*\\(contohS|altsol)\s*\{/.exec(text.slice(e));
+            if (!a) break;
+            const g = readGroup(text, e + a[0].length - 1);
+            if (a[1] === 'contohS' && !b.sol) b.sol = g[0].trim(); else b.alts.push(g[0].trim());
+            e = g[1];
+          }
+          b.end = e;
+        } else {
+          const code = text.slice(p, end);
+          b = { kind: /tikzpicture|includegraphics/.test(code) && /^(center|figure|tikzpicture)$/.test(env) ? 'figure' : 'raw', env, body: code, end };
+        }
+      } else {
+        const end = paragraphEnd(text, p);
+        const body = text.slice(p, end);
+        b = { kind: /^\\[a-zA-Z]+\s*$/.test(body.trim()) ? 'raw' : 'text', body, end: end };
+      }
+      b.lead = lead;
+      b.start = i;
+      b.raw = text.slice(i, b.end);
+      delete b.end;
+      blocks.push(b);
+      i = b.start + b.raw.length;
+    }
+    return { from, to, blocks, tail: src.slice(i, to) };
+  }
+
+  function serializeBlock(b) {
+    const t = (x) => (x || '').trim();
+    switch (b.kind) {
+      case 'heading':
+        return `\\${b.level || 'section'}${b.star ? '*' : ''}${b.short ? `[${b.short}]` : ''}{${t(b.title)}}${b.label ? `\\label{${b.label}}` : ''}`;
+      case 'thm':
+        return `\\begin{${b.env || 'theorem'}}${b.note ? `[${t(b.note)}]` : ''}\n${t(b.body)}\n\\end{${b.env || 'theorem'}}`;
+      case 'proof':
+        return `\\begin{proof}${b.note ? `[${t(b.note)}]` : ''}\n${t(b.body)}\n\\end{proof}`;
+      case 'contoh':
+        return `\\begin{soal}${b.note ? `[${t(b.note)}]` : ''}\n${t(b.statement)}\n\\end{soal}\n\\contohS{${t(b.sol)}}` +
+          (b.alts || []).filter((a) => t(a)).map((a) => `\n\\altsol{${t(a)}}`).join('');
+      default:
+        return t(b.body);
+    }
+  }
+
+  function writeMateri(src, blocks) {
+    const cur = parseMateri(src);
+    const text = blocks.map((b) => (typeof b.raw === 'string' ? b.raw : (b.lead != null && b.lead !== '' ? b.lead : '\n\n') + serializeBlock(b))).join('');
+    return replaceRange(src, cur.from, cur.to, text + (cur.tail || '\n\n'));
+  }
+
   return {
     isCommented, readGroup, findAll, replaceRange,
     parseOutline, serializeOutline,
     chapterTitle, setChapterTitle, newChapter,
     takeCommands, parseItem, parseLatihan, serializeItem, writeLatihan,
     parseContoh, serializeContoh,
+    THM_ENVS, parseMateri, serializeBlock, writeMateri,
   };
 });

@@ -147,9 +147,10 @@
       try { return OSNTex.renderBlocks(OSNTex.stripComments(src || ''), ctx); }
       catch (e) { return '<p class="preview-error">' + OSNTex.escapeHtml(e.message) + '</p>'; }
     },
-    // a textarea with a live preview under it
+    // a LaTeX field: the visual editor (visual.js) when loaded, else a textarea with a live preview
     field: function (label, value, opts) {
       opts = opts || {};
+      if (Editor.Visual && !opts.raw) return Editor.Visual.field(label, value, opts);
       var pv = h('div.preview');
       var ta = h('textarea.tex', { rows: opts.rows || 4, spellcheck: 'false', placeholder: opts.placeholder || '' });
       ta.value = value || '';
@@ -161,6 +162,45 @@
       return wrap;
     },
   };
+
+  // ---------------------------------------------------------------- drag and drop
+  // sortable(list, '.row', function (from, to) {...}): rows of `list` can be dragged by
+  // their handle ([data-drag]) or anywhere if they have none; `to` is the new index.
+  function sortable(list, selector, onMove) {
+    var dragging = null;
+    function rows() { return Array.prototype.filter.call(list.children, function (c) { return c.matches(selector); }); }
+    function clear() { rows().forEach(function (r) { r.classList.remove('drop-before', 'drop-after', 'dragging'); }); }
+    rows().forEach(function (row) {
+      var handle = row.querySelector('[data-drag]') || row;
+      handle.setAttribute('draggable', 'true');
+      handle.addEventListener('dragstart', function (e) {
+        dragging = row; row.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+        try { e.dataTransfer.setData('text/plain', ''); } catch (x) {}
+        if (handle !== row && e.dataTransfer.setDragImage) e.dataTransfer.setDragImage(row, 20, 20);
+      });
+      handle.addEventListener('dragend', function () { dragging = null; clear(); });
+      row.addEventListener('dragover', function (e) {
+        if (!dragging || dragging === row) return;
+        e.preventDefault();
+        var r = row.getBoundingClientRect();
+        var after = e.clientY > r.top + r.height / 2;
+        clear(); dragging.classList.add('dragging');
+        row.classList.add(after ? 'drop-after' : 'drop-before');
+      });
+      row.addEventListener('drop', function (e) {
+        if (!dragging || dragging === row) return;
+        e.preventDefault();
+        var all = rows();
+        var from = all.indexOf(dragging), at = all.indexOf(row);
+        var after = row.classList.contains('drop-after');
+        var to = at + (after ? 1 : 0);
+        if (to > from) to--;
+        clear(); dragging = null;
+        if (to !== from) onMove(from, to);
+      });
+    });
+  }
 
   function debounce(f, ms) { var t; return function () { clearTimeout(t); t = setTimeout(f, ms); }; }
 
@@ -179,7 +219,7 @@
   // #/book/<panelId>            book-wide tools (structure, files)
   // #/bab/<slug>/<panelId>      chapter tools (latihan, contoh, source)
   var Editor = {
-    h: h, append: function (el) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) el.appendChild(arguments[i]); return el; }, toast: toast, Store: Store, Book: Book, Preview: Preview, debounce: debounce, setBusy: setBusy,
+    h: h, append: function (el) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) el.appendChild(arguments[i]); return el; }, toast: toast, Store: Store, Book: Book, Preview: Preview, debounce: debounce, setBusy: setBusy, sortable: sortable,
     config: function () { return CONFIG; },
     registerPanel: function (p) { panels.push(p); panels.sort(function (a, b) { return (a.order || 0) - (b.order || 0); }); },
     on: function (ev, f) { (listeners[ev] = listeners[ev] || []).push(f); },

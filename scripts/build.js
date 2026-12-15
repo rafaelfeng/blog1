@@ -87,7 +87,7 @@ function extractCommands(src, name) {
 function makeCtx(where, assetDir) {
   return {
     warn: (msg) => log('warn', where, msg),
-    tikz: (code) => tikz.render(code, (msg) => log('warn', where, msg)),
+    tikz: (code, keySource) => tikz.render(code, (msg) => log('warn', where, msg), keySource),
     image: (file, opt) => {
       const src = path.join(assetDir, file);
       const candidates = [src, `${src}.svg`, `${src}.png`, `${src}.jpg`];
@@ -204,7 +204,10 @@ function loadOsnFormat(bookDir, meta, bookSlug) {
       answers: [],
     });
   }
-  for (const part of parts) for (const c of part.chapters) c.problems = byChapter.get(c) || [];
+  for (const part of parts) for (const c of part.chapters) {
+    c.problems = byChapter.get(c) || [];
+    if (c.materiHtml) c.materiHtml = c.materiHtml.replace(/\{\{BOOK\}\}/g, bookSlug);
+  }
   return parts;
 }
 
@@ -334,6 +337,11 @@ async function main() {
   // Web editor (static; talks to GitHub from the browser). Shares the converter and parser with the build.
   copyDir(path.join(SRC, 'editor'), path.join(DIST, 'editor'));
   for (const f of ['tex.js', 'osnparse.js']) fs.copyFileSync(path.join(__dirname, 'lib', f), path.join(DIST, 'assets', 'js', f));
+  // MathLive: visual formula input in the editor (MIT license)
+  const mlDir = path.join(ROOT, 'node_modules', 'mathlive');
+  fs.mkdirSync(path.join(DIST, 'assets', 'mathlive'), { recursive: true });
+  fs.copyFileSync(path.join(mlDir, 'mathlive.min.js'), path.join(DIST, 'assets', 'mathlive', 'mathlive.min.js'));
+  copyDir(path.join(mlDir, 'fonts'), path.join(DIST, 'assets', 'mathlive', 'fonts'));
   {
     const gh = site.github || {};
     const bk = books.find((b) => b.dir === gh.book) || books.find((b) => b.source) || {};
@@ -366,6 +374,7 @@ async function main() {
     const index = [];
     chapters.forEach((c, ci) => {
       write(`${book.slug}/${c.slug}/index.html`, tpl.chapterPage({ site, book, chapter: c, prev: chapters[ci - 1], next: chapters[ci + 1] }));
+      if (c.materiHtml) write(`${book.slug}/${c.slug}/materi.html`, tpl.materiPage({ site, book, chapter: c, prev: chapters[ci - 1], next: chapters[ci + 1] }));
       write(
         `${book.slug}/print/${c.slug}.html`,
         tpl.printPage({ site, book, rel: '../../', heading: c.title, chapterNumber: c.number, items: c.problems, backHref: `../${c.slug}/index.html` }),
@@ -385,6 +394,19 @@ async function main() {
       });
     });
     fs.writeFileSync(path.join(DIST, book.slug, 'search.json'), JSON.stringify(index));
+  }
+
+  // Editor previews of existing figures (statements, hints and materials only, never solutions)
+  {
+    const figDir = path.join(DIST, 'editor', 'fig');
+    fs.mkdirSync(figDir, { recursive: true });
+    const idx = {};
+    for (const [key, hash] of tikz.figureIndex()) {
+      idx[key] = hash;
+      const f = path.join(tikz.CACHE_DIR, `${hash}.svg`);
+      if (fs.existsSync(f)) fs.copyFileSync(f, path.join(figDir, `${hash}.svg`));
+    }
+    fs.writeFileSync(path.join(figDir, 'index.json'), JSON.stringify(idx));
   }
 
   // remove cached pictures that no problem uses any more

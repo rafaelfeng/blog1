@@ -1,17 +1,22 @@
 # Bank Soal Olimpiade
 
+A project by Rafael Feng.
+
 A practice website and web editor built on the book **Kompilasi Modul Pelatihan OSN
 Matematika SMA**. The book's LaTeX source in `content/osn-sma/buku/` is the single source
 of truth:
 
-- The **website** reads every `bab/*.tex` and shows the latihan by chapter, with stars, hints
-  revealed one at a time, and solutions only for teachers. Each chapter and each problem has
-  a print / save-as-PDF page in the look of the book.
+- The **website** reads every `bab/*.tex` and shows the whole book online: for each chapter a
+  **Materi** page (theory, theorems, proofs, worked examples, figures) and the **Latihan Soal**
+  with stars, hints revealed one at a time, and solutions only for teachers. Each chapter and
+  each problem has a print / save-as-PDF page in the look of the book.
 - The **book PDFs** (edisi siswa and edisi guru) are compiled with LuaLaTeX by GitHub Actions
   on every change.
-- The **web editor** (`/editor/`) edits the book source directly on GitHub: problems, hints,
-  answers, solutions, examples, chapter order, and raw LaTeX. Every save is a commit, so the
-  full history is in git, and every save rebuilds the site and both PDFs.
+- The **web editor** (`/editor/`) edits the book on GitHub without writing LaTeX by hand:
+  text is edited like a document, formulas in a formula editor, figures in a drawing tool,
+  and chapters, problems and materials are reordered by drag and drop. It still writes normal
+  LaTeX, so the book builds exactly as before. Every save is a commit (full history in git) and
+  rebuilds the site and both PDFs.
 
 Math is rendered to HTML with KaTeX and TikZ is compiled to SVG at build time, so the pages
 contain no LaTeX. Solutions and the teacher PDF are encrypted (AES-256-GCM) and open only
@@ -46,12 +51,24 @@ Open `https://<user>.github.io/<repo>/editor/`.
 
 | Tab | What it does |
 |---|---|
-| Struktur buku | Reorder chapters and parts, move a chapter to another part, rename or add parts, add a chapter (creates `bab/<slug>.tex` from a skeleton), take a chapter out of the book. Writes `inti.tex`. |
-| Latihan Soal | List of the chapter's problems. Edit level, uraian, source, label, statement, hints, answer, solution and alternative solutions with live preview. Add, delete, move up/down. Only the edited problem's text changes in the file. |
-| Contoh | Edit, add and delete worked examples (`soal` + `\contohS`). |
-| Sumber bab | The whole chapter file as raw LaTeX, for theory, theorems and figures. |
+| Struktur buku | Drag chapters to reorder them or move them to another part, rename or add parts, add a chapter (creates `bab/<slug>.tex` from a skeleton), take a chapter out of the book. Writes `inti.tex`. |
+| Materi | The chapter's theory as blocks: headings, paragraphs, theorems/definitions/properties, proofs, contoh with penyelesaian, strategy and note boxes, figures. Click to edit, drag ⠿ to reorder, + to add. |
+| Latihan Soal | The chapter's problems. Edit level, uraian, source, label, statement, hints, answer, solution and alternative solutions. Add, delete, drag to reorder (numbers follow). |
+| Sumber bab | The whole chapter file as raw LaTeX. |
 | Berkas lain | Raw edit of other book files (`gaya.tex`, `depan.tex`, `lampiran.tex`, ...). |
 | Situs & PDF | Links to the latest PDFs, the commit history and the last builds. |
+
+**Editing text.** Every text field opens in *Visual* mode: type normally, use the toolbar for
+bold, italic, lists, formulas (∑ Rumus), figures (◺ Gambar) and raw LaTeX. Click a formula to
+change it in the formula editor (MathLive: `/` makes a fraction, `^` a power, `sqrt` a root,
+the ⌨ button opens a symbol keyboard). Parts that have no visual editor yet (tables, `\ref`,
+special commands) show as small grey chips: click one to edit its code. Switch a field to
+*LaTeX* at any time; the choice is remembered. Only the fields you change are rewritten.
+
+**Figures.** ◺ Gambar opens a drawing tool for points, segments, circles, polygons and text,
+in the book's colors. It writes TikZ, and keeps the drawing in a `% fig:` comment so it can be
+reopened in the tool later. Existing hand-written TikZ opens as code with the picture from the
+last build as preview.
 
 If someone else saved the same file in the meantime, GitHub refuses the save and the editor
 asks you to reload, so no change is lost silently. To undo a change, revert its commit on GitHub.
@@ -74,10 +91,12 @@ Editor.registerPanel({
 ```
 
 Then add `<script src="panels/my-tool.js"></script>` to `src/editor/index.html`.
-Shared helpers: `Editor.h` (DOM), `Editor.Preview.field` (LaTeX textarea with preview),
+Shared helpers: `Editor.h` (DOM), `Editor.Preview.field` (visual LaTeX field, see `visual.js`),
+`Editor.Figures.edit` (figure tool), `Editor.sortable` (drag and drop),
 `Editor.renderField` (form fields from a schema, see `FIELDS` in `panels/latihan.js`),
 `Editor.toast`, `Editor.Store` (GitHub API). New fields for latihan problems go in
-`scripts/lib/osnparse.js` (`ITEM_CMDS`, `parseItem`, `serializeItem`).
+`scripts/lib/osnparse.js` (`ITEM_CMDS`, `parseItem`, `serializeItem`); new kinds of material
+blocks go in `parseMateri` / `serializeBlock` there, and in `panels/materi.js`.
 
 ## Working locally
 
@@ -104,14 +123,17 @@ still build the site. A changed figure shows a placeholder until LaTeX builds it
 | `content/osn-sma/buku/` | The book source (LuaLaTeX) |
 | `scripts/build.js` | Builds `dist/`: pages, search index, encrypted solutions and PDF |
 | `scripts/lib/osnbook.js` | Reads the book: outline, numbering, labels, latihan, hints, solutions |
-| `scripts/lib/osnparse.js` | Parser and writer for the book format, shared with the editor |
+| `scripts/lib/osnparse.js` | Parser and writer for the book format (outline, latihan, materi), shared with the editor |
 | `scripts/lib/tex.js` | LaTeX → HTML (KaTeX), shared with the editor preview |
 | `scripts/lib/tikz.js` | TikZ → SVG with `latex` + `dvisvgm`; preamble in `latex/tikz-preamble.tex` |
 | `scripts/lib/crypto.js` | Encryption of solutions and the teacher PDF |
 | `scripts/lib/templates.js` | Page templates (Indonesian UI) |
 | `src/assets/` | Site CSS, print CSS and browser JS |
-| `src/editor/` | The web editor |
+| `src/editor/` | The web editor: `core.js` (GitHub, routing), `visual.js` (visual fields), `figures.js` (figure tool), `panels/` |
 | `.github/workflows/deploy.yml` | PDF build + site build + Pages deploy on every push to `master` |
+
+The editor's formula input is [MathLive](https://cortexjs.io/mathlive/) (MIT license), copied
+from `node_modules` at build time.
 
 Security notes: solutions are encrypted with one content key, wrapped for each teacher with
 PBKDF2 (310 000 rounds), so use long passwords. Anyone with a teacher login can read all
