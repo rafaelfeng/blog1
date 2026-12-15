@@ -206,7 +206,7 @@ dialog.fig-dialog { width: min(1080px, 96vw); }
 /* live TikZ view (tikzlive.js) */
 dialog.tl-dialog { width: min(1320px, 97vw); }
 .tl-main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; align-items: start; }
-.tl-canvas { border: 1px solid #ccc; background: #fff; overflow: auto; max-height: 62vh; min-height: 280px; touch-action: none; }
+.tl-canvas { border: 1px solid #ccc; background: #fff; overflow: auto; height: 62vh; touch-action: none; }
 .tl-canvas svg { display: block; user-select: none; }
 .tl-code { width: 100%; min-height: 62vh; font-size: 12.5px; white-space: pre; overflow: auto; }
 .tl-grid line { stroke: #eee; stroke-width: 1; }

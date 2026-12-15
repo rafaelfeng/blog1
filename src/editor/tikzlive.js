@@ -644,7 +644,7 @@
     var defsEl = sv('defs', {}, svg);
     var mk = sv('marker', { id: 'tl-arrow', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 4, markerHeight: 4, orient: 'auto-start-reverse' }, defsEl);
     sv('path', { d: 'M0,0 L10,5 L0,10 z', fill: 'context-stroke' }, mk);
-    var lw = function (w) { return Math.max(0.6, w * px / 28.45 * 1.5); };
+    var lw = function (w) { return Math.max(0.8, w * 2.2); };
     scene.shapes.forEach(function (s) {
       var st = s.style;
       if (s.t === 'text') {

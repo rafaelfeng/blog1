@@ -385,6 +385,8 @@
         if (fit || !view) {
           var b = TL.bounds(scene);
           view = { x0: b.x0 - 0.5, y0: b.y0 - 0.5, x1: b.x1 + 0.5, y1: b.y1 + 0.5 };
+          var cw = canvas.clientWidth - 24, ch = Math.max(260, canvas.clientHeight - 24);
+          if (cw > 100) px = Math.max(24, Math.min(120, Math.min(cw / (view.x1 - view.x0 + 1.2), ch / (view.y1 - view.y0 + 1.2))));
         }
         var msg = [];
         if (scene.skipped.length) msg.push('Tidak tampil di pratinjau langsung: ' + scene.skipped.slice(0, 4).map(function (x) { return x.replace(/\s+/g, ' '); }).join('; ') + (scene.skipped.length > 4 ? '; …' : '') + '.');
