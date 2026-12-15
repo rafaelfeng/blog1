@@ -140,7 +140,17 @@
     html: function (src) {
       var ctx = {
         warn: function () {},
-        tikz: function () { return '<div class="tikz-ph">Gambar TikZ: tampil di situs setelah dibangun ulang</div>'; },
+        tikz: function (code) {
+          // a live sketch of the picture (Editor.TikzLive); LaTeX draws the final one on rebuild
+          var TL = Editor.TikzLive, m = /\\begin\{tikzpicture\}[\s\S]*\\end\{tikzpicture\}/.exec(code || '');
+          if (TL && m) {
+            try {
+              var sc = TL.parse(m[0]);
+              if (sc.shapes.length) return '<div class="tl-preview" title="Sketsa langsung; gambar akhir dibuat LaTeX saat situs dibangun ulang">' + TL.render(sc, { px: 36 }).outerHTML + '</div>';
+            } catch (e) {}
+          }
+          return '<div class="tikz-ph">Gambar TikZ: tampil di situs setelah dibangun ulang</div>';
+        },
         image: function (f) { return '<div class="tikz-ph">Gambar: ' + OSNTex.escapeHtml(f) + '</div>'; },
         ref: function (k) { return '<span class="ref-ph">[' + OSNTex.escapeHtml(k) + ']</span>'; },
       };

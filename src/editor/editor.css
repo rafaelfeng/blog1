@@ -242,3 +242,10 @@ td.al-l .st-cell { text-align: left; } td.al-c .st-cell { text-align: center; } 
 .st-no { font-weight: 700; color: var(--slate); padding-top: .4rem; text-align: right; }
 .st-item { width: 100%; }
 .st-itembtn { display: flex; gap: 2px; }
+.tl-pt { fill: #3B3B38; stroke: #fff; stroke-width: 1.2; cursor: pointer; }
+.tl-pt:hover { fill: #6B2C2F; }
+.tl-pending-obj { fill: none; stroke: #A77B3F; stroke-width: 5; stroke-opacity: .55; pointer-events: none; }
+.tl-pending { pointer-events: none; }
+.tl-warn { color: #6B2C2F; }
+.tl-preview { max-width: 100%; overflow: auto; }
+.tl-preview svg { max-width: 100%; height: auto; }
