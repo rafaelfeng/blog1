@@ -221,3 +221,24 @@ dialog.tl-dialog { width: min(1320px, 97vw); }
 .tl-label .katex { font-size: 1em; }
 .tl-built { margin: 4px 0 8px; }
 @media (max-width: 900px) { .tl-main { grid-template-columns: 1fr; } .tl-code { min-height: 200px; } }
+
+/* tables and lists (structures.js) */
+dialog.st-dialog { width: min(980px, 96vw); }
+.st-grid { overflow: auto; max-height: 48vh; border: 1px solid var(--line); background: #fff; }
+.st-table { border-collapse: collapse; }
+.st-table td { padding: 2px; border: 1px solid #eee; vertical-align: middle; }
+.st-table tr.st-hl td:not(.st-rowctl) { border-top: 2px solid #444; }
+.st-cell { font: 13px ui-monospace, Menlo, Consolas, monospace; width: 9.5em; padding: 4px 6px; border: 1px solid transparent; background: transparent; }
+.st-cell:focus { border-color: var(--navy); background: #fff; outline: none; }
+td.al-l .st-cell { text-align: left; } td.al-c .st-cell { text-align: center; } td.al-r .st-cell { text-align: right; }
+.st-colctl td { background: #f6f6f6; white-space: nowrap; }
+.st-colctl select { font-size: 12px; }
+.st-rowctl { white-space: nowrap; background: #f6f6f6; }
+.st-rowctl .vm-tb.active { background: var(--navy); color: #fff; }
+.st-spec { font: 13px ui-monospace, monospace; width: 16em; }
+.st-preview { border: 1px dashed var(--line); padding: .6rem; background: #fff; overflow: auto; max-height: 30vh; }
+.st-items { display: flex; flex-direction: column; gap: 6px; max-height: 46vh; overflow: auto; }
+.st-itemrow { display: grid; grid-template-columns: 2em 1fr auto; gap: 6px; align-items: start; }
+.st-no { font-weight: 700; color: var(--slate); padding-top: .4rem; text-align: right; }
+.st-item { width: 100%; }
+.st-itembtn { display: flex; gap: 2px; }

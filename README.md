@@ -112,6 +112,11 @@ blocks go in `parseMateri` / `serializeBlock` there, and in `panels/materi.js`.
 - **Latihan acak dan simulasi** (`latihan.html`): random sets by chapter and level, or a timed mock exam with only auto-checked problems and a score at the end. The link encodes the set, so a teacher can share the same set with a class.
 - **Indeks sumber** (`sumber.html`): problems grouped by competition, newest year first.
 
+### Drag-to-edit figures, tables and lists
+
+- **Existing TikZ** opens next to a live view (`src/editor/tikzlive.js`, in the spirit of tikzgebra). Drag a point and only its numbers change in the code. Points written several times with the same numbers move together, and so do labels next to them. Dragging a named `\coordinate` moves everything that uses it. Small squares change a circle's radius. You can also add points, segments, circles and text, or delete a command. Editing the code redraws the view at once. The view is an approximation; the final picture is drawn by LaTeX when the site rebuilds. `\foreach`, `\pic {angle=...}`, scopes and shifts are understood; `plot` and custom macros are listed as "not shown".
+- **Tables** (`tabular`, and `array`/matrices/`cases` from the formula dialog) and **lists** (`enumerate`, `itemize`) open in a grid or item editor (`src/editor/structures.js`). You can add or remove rows, columns and items, set column alignment, lines and numbering style, and see a live preview. "Ubah sebagai kode" still opens the LaTeX.
+
 ## Working locally
 
 You need Node.js 20+ and, for new figures, TeX Live with `dvisvgm`.
