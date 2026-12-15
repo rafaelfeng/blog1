@@ -1,11 +1,8 @@
 /* PDF template: A4 like the book (book class, 11pt, geometry from gaya.tex):
    top 2.6cm, bottom 2.5cm, sides 2.2-2.5cm. Problems, then Petunjuk, then (teachers) Solusi. */
 
-@page {
-  size: A4;
-  margin: 2.6cm 2.3cm 2.5cm 2.3cm;
-  @bottom-center { content: counter(page); font-family: Arial, sans-serif; font-size: 9pt; color: #23324A; }
-}
+/* Printing uses page images (print-image.js); each image is one full A4 page. */
+@page { size: A4; margin: 0; }
 
 body.print-view { background: #dcdad4; font-size: 11pt; line-height: 1.45; }
 .print-main { padding: 0 0 40px; }
@@ -36,7 +33,26 @@ body.print-view { background: #dcdad4; font-size: 11pt; line-height: 1.45; }
 .choice { border: 0; padding: 0; background: none; pointer-events: none; }
 .tikz-figure svg { max-width: 80%; }
 
+/* ---------- page images ---------- */
+.pp-stage { position: absolute; left: -30000px; top: 0; }
+.sheet.pp-page { width: 794px; height: 1123px; padding: 72px 87px 64px; margin: 0; box-shadow: none; display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden; }
+.pp-page .pp-running { margin-bottom: 14pt; flex: none; }
+.pp-page-body { flex: 1; overflow: hidden; min-height: 0; }
+.pp-page-body > ol, .pp-page-body > section { margin: 0; padding: 0; }
+.pp-page-foot { flex: none; display: flex; justify-content: space-between; gap: 12px; border-top: .5pt solid #b9bcbf; padding-top: 4pt; margin-top: 8pt; font-size: 7.5pt; color: #3d434b; }
+.pp-page-no { color: var(--c-navy); font-weight: 700; white-space: nowrap; }
+.pp-images { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.pp-img { width: 794px; max-width: 100%; height: auto; background: #fff; box-shadow: 0 2px 12px rgba(0, 0, 0, .12); user-select: none; -webkit-user-drag: none; }
+.print-status { font-size: 13px; color: var(--c-zaitun); font-weight: 700; }
+.print-toolbar input[type=text] { font: inherit; font-weight: 400; padding: 4px 8px; border: 1px solid #ccc; border-radius: 3px; }
+.print-toolbar button:disabled { opacity: .6; }
+body.print-view:not(.pp-ready) .sheet:not(.pp-page) { opacity: .55; }
+
 @media print {
+  .sheet:not(.pp-page) { display: none !important; }
+  .pp-images { display: block; gap: 0; }
+  .pp-img { display: block; width: 210mm; height: 297mm; max-width: none; box-shadow: none; break-after: page; page-break-after: always; }
+  .pp-img:last-child { break-after: auto; page-break-after: auto; }
   body.print-view { background: #fff; }
   .no-print { display: none !important; }
   .print-main { padding: 0; }

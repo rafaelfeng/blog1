@@ -29,12 +29,15 @@ function layout({ site, rel, title, body, bodyClass = '', print = false, book = 
 ${print ? `<link rel="stylesheet" href="${rel}assets/css/print-page.css">` : ''}
 <link rel="icon" href="${rel}assets/favicon.svg">
 </head>
-<body class="${bodyClass}${site.protect_content ? ' protect' : ''}" data-root="${rel}"${book ? ` data-book="${e(book.slug)}"` : ''}>
+<body class="${bodyClass}${site.protect_content ? ' protect' : ''}" data-root="${rel}" data-site-name="${e(site.organization || site.title)}"${book ? ` data-book="${e(book.slug)}"` : ''}>
 ${print ? '' : header(site, rel, book)}
+${print ? '' : '<div class="print-blocked">Halaman ini tidak dicetak langsung. Gunakan tombol “Cetak / PDF” di situs: halamannya dibuat sebagai gambar dengan tanda air.</div>'}
 <main class="${print ? 'print-main' : 'container'}">
 ${body}
 </main>
 ${print ? '' : footer(site)}
+${print ? `<script src="${rel}assets/vendor/html-to-image.js"></script>
+<script src="${rel}assets/js/print-image.js"></script>` : ''}
 <script src="${rel}assets/js/app.js"></script>
 </body>
 </html>
@@ -317,8 +320,10 @@ function printPage({ site, book, rel, heading, chapterNumber, items, backHref })
       <a href="${backHref}">‹ Kembali</a>
       <label><input type="checkbox" data-opt-hints checked> Sertakan petunjuk</label>
       <label data-opt-solutions-wrap hidden><input type="checkbox" data-opt-solutions checked> Sertakan solusi (edisi guru)</label>
+      <label>Nama pada tanda air <input type="text" data-print-name maxlength="40" placeholder="misalnya nama sekolah"></label>
       <button type="button" class="btn" data-print>Cetak / Simpan PDF</button>
-      <span class="print-tip">Di jendela cetak, pilih “Simpan sebagai PDF”.</span>
+      <span class="print-tip">Setiap halaman dicetak sebagai gambar dengan tanda air dan nomor cetak (ID) yang unik.</span>
+      <span class="print-status" data-print-status hidden></span>
     </div>
     <div class="sheet">
       <div class="pp-running"><span>${e(book.title)}</span><span data-edition>EDISI SISWA</span></div>
