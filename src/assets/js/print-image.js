@@ -11,7 +11,12 @@
   var SCALE = 2;                               // image resolution: 2 x 96 dpi
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function visible(n) { return n && !n.hidden && !(n.closest && n.closest('[hidden]')); }
+  // hidden inside the sheet (options such as hints), not counting the sheet itself:
+  // the sheet is hidden once its images are shown, and is laid out again on every change
+  function visible(n) {
+    for (var x = n; x && !(x.classList && x.classList.contains('sheet')); x = x.parentElement) if (x.hidden) return false;
+    return !!n;
+  }
 
   function printId() {
     var a = new Uint8Array(4); crypto.getRandomValues(a);

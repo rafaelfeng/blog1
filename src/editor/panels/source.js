@@ -30,7 +30,7 @@
     id: 'sumber', label: 'Sumber bab', scope: 'chapter', order: 90,
     render: function (el, ctx) {
       return rawEditor(el, 'bab/' + ctx.slug + '.tex', 'bab/' + ctx.slug + '.tex',
-        'Seluruh isi bab dalam LaTeX: materi, teorema, gambar TikZ, contoh, dan latihan. Pratinjau di sini tidak menggambar TikZ.');
+        'Seluruh isi bab dalam LaTeX: materi, teorema, gambar TikZ, contoh, dan latihan. Pratinjau menggambar sketsa TikZ langsung; gambar akhirnya dibuat LaTeX saat situs dibangun ulang.');
     },
   });
 

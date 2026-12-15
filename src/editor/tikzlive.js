@@ -194,6 +194,37 @@
   // a length in the picture's units -> world length (uses the x scale)
   function lenScale(T) { return Math.sqrt(Math.abs(T.a * T.d - T.b * T.c)); }
 
+  // ------------------------------------------------------------------ geometry
+  function foot(A, B, P) {
+    var dx = B.x - A.x, dy = B.y - A.y, l2 = dx * dx + dy * dy || 1, t = ((P.x - A.x) * dx + (P.y - A.y) * dy) / l2;
+    return { x: A.x + t * dx, y: A.y + t * dy };
+  }
+  function footOn(A, B, P, clamp) {
+    var dx = B.x - A.x, dy = B.y - A.y, l2 = dx * dx + dy * dy || 1, t = ((P.x - A.x) * dx + (P.y - A.y) * dy) / l2;
+    if (clamp) t = Math.max(0, Math.min(1, t));
+    return { x: A.x + t * dx, y: A.y + t * dy };
+  }
+  function interLL(A, B, C, D) {
+    var d = (A.x - B.x) * (C.y - D.y) - (A.y - B.y) * (C.x - D.x);
+    if (Math.abs(d) < 1e-12) return null;
+    var a = A.x * B.y - A.y * B.x, b = C.x * D.y - C.y * D.x;
+    return { x: (a * (C.x - D.x) - (A.x - B.x) * b) / d, y: (a * (C.y - D.y) - (A.y - B.y) * b) / d };
+  }
+  function interLC(A, B, O, r) {
+    var dx = B.x - A.x, dy = B.y - A.y, fx = A.x - O.x, fy = A.y - O.y;
+    var a = dx * dx + dy * dy, b = 2 * (fx * dx + fy * dy), c = fx * fx + fy * fy - r * r, disc = b * b - 4 * a * c;
+    if (disc < 0 || !a) return [];
+    var sq = Math.sqrt(disc), t1 = (-b - sq) / (2 * a), t2 = (-b + sq) / (2 * a);
+    return [{ x: A.x + t1 * dx, y: A.y + t1 * dy }, { x: A.x + t2 * dx, y: A.y + t2 * dy }]; // same order as tkz-euclide
+  }
+  function interCC(O1, r1, O2, r2) {
+    var dx = O2.x - O1.x, dy = O2.y - O1.y, d = Math.hypot(dx, dy);
+    if (!d || d > r1 + r2 || d < Math.abs(r1 - r2)) return [];
+    var a = (r1 * r1 - r2 * r2 + d * d) / (2 * d), hh = Math.sqrt(Math.max(0, r1 * r1 - a * a));
+    var mx = O1.x + a * dx / d, my = O1.y + a * dy / d;
+    return [{ x: mx - hh * dy / d, y: my + hh * dx / d }, { x: mx + hh * dy / d, y: my - hh * dx / d }]; // same order as tkz-euclide
+  }
+
   // ------------------------------------------------------------------ \foreach
   // \foreach \x in {1,2,...,5} {body}   or   \foreach \a/\b in {0/A,1/B} \draw ...;
   function expandList(items) {
@@ -245,6 +276,136 @@
     var stack = [], defs = {}, names = scene.names, styleStack = [null], noLit = false;
     MACROS = {};
 
+    var tkzLast = [];
+    scene.pointStmt = {};
+    function setName(n, p, idx) { names[n] = p; if (idx != null) scene.pointStmt[n] = idx; }
+    function nm2(t) { return String(t).trim(); }
+    function P(n) { var q = names[nm2(n)]; return q ? { x: q.x, y: q.y, nm: nm2(n) } : null; }
+    function pairList(v) { return v.split(',').map(nm2); }
+    function tkz(cmd, opt, args, Tc, idx, synthetic) {
+      var o = parseOpts(opt), st = styleOf(o, 'draw', defs, styleStack[styleStack.length - 1]);
+      var a = args.map(function (x) { return x.v; });
+      var seg = function (A, B) { if (A && B) scene.shapes.push({ t: 'path', sub: { pts: [A, B], closed: false }, style: st, stmt: idx }); };
+      if (cmd === 'tkzDefPoint' && args[0] && args[1]) {
+        var xy = splitTop(a[0], ','), x = num(xy[0]), y = num(xy[1] || '');
+        if (x && y) {
+          var p = apply(Tc, x.cm, y.cm); setName(nm2(a[1]), p, idx);
+          if (!synthetic && !x.expr && !y.expr) addLiteral({ start: args[0].start, end: args[0].end, ux: x.unit, uy: y.unit, T: Tc, owner: idx, name: nm2(a[1]) }, p, 'coord', idx);
+        }
+      } else if (cmd === 'tkzDefPoints' && a[0]) {
+        a[0].split(',').forEach(function (e) { var f = e.split('/'); if (f.length === 3) { var x = num(f[0]), y = num(f[1]); if (x && y) setName(nm2(f[2]), apply(Tc, x.cm, y.cm), idx); } });
+      } else if (cmd === 'tkzDefMidPoint' && a[0]) {
+        var m = pairList(a[0]).map(P); tkzLast = m[0] && m[1] ? [{ x: (m[0].x + m[1].x) / 2, y: (m[0].y + m[1].y) / 2 }] : [];
+      } else if (cmd === 'tkzInterLL' && a[1]) {
+        var l1 = pairList(a[0]).map(P), l2 = pairList(a[1]).map(P);
+        tkzLast = l1.concat(l2).every(Boolean) ? [interLL(l1[0], l1[1], l2[0], l2[1])].filter(Boolean) : [];
+      } else if (cmd === 'tkzInterLC' && a[1]) {
+        var ln = pairList(a[0]).map(P), cc = pairList(a[1]);
+        var O = P(cc[0]), rr = o.R ? (num(cc[1]) || {}).cm * lenScale(Tc) : (P(cc[1]) ? Math.hypot(P(cc[1]).x - O.x, P(cc[1]).y - O.y) : NaN);
+        tkzLast = ln[0] && ln[1] && O && rr ? interLC(ln[0], ln[1], O, rr) : [];
+      } else if (cmd === 'tkzInterCC' && a[1]) {
+        var c1 = pairList(a[0]), c2 = pairList(a[1]), O1 = P(c1[0]), O2 = P(c2[0]), T1 = P(c1[1]), T2 = P(c2[1]);
+        tkzLast = O1 && O2 && T1 && T2 ? interCC(O1, Math.hypot(T1.x - O1.x, T1.y - O1.y), O2, Math.hypot(T2.x - O2.x, T2.y - O2.y)) : [];
+      } else if (cmd === 'tkzDefPointBy' && a[0]) {
+        var pr = /projection\s*=\s*onto\s+([^-\s]+)\s*--\s*([^\s,\]]+)/.exec(opt), X = P(a[0]);
+        tkzLast = pr && X && P(pr[1]) && P(pr[2]) ? [foot(P(pr[1]), P(pr[2]), X)] : [];
+      } else if (cmd === 'tkzGetPoint' && a[0]) {
+        if (tkzLast[0]) setName(nm2(a[0]), tkzLast[0], idx);
+      } else if (cmd === 'tkzGetPoints' && a[1]) {
+        if (tkzLast[0]) setName(nm2(a[0]), tkzLast[0], idx);
+        if (tkzLast[1]) setName(nm2(a[1]), tkzLast[1], idx);
+      } else if (cmd === 'tkzGetFirstPoint' && a[0]) { if (tkzLast[0]) setName(nm2(a[0]), tkzLast[0], idx); }
+      else if (cmd === 'tkzGetSecondPoint' && a[0]) { if (tkzLast[1]) setName(nm2(a[0]), tkzLast[1], idx); }
+      else if ((cmd === 'tkzDrawSegment' || cmd === 'tkzDrawLine') && a[0]) {
+        var sg = pairList(a[0]).map(P); seg(sg[0], sg[1]);
+      } else if (cmd === 'tkzDrawSegments' && a[0]) {
+        a[0].trim().split(/\s+/).forEach(function (pq) { var sg2 = pairList(pq).map(P); seg(sg2[0], sg2[1]); });
+      } else if (cmd === 'tkzDrawPolygon' && a[0]) {
+        var pts = pairList(a[0]).map(P);
+        if (pts.every(Boolean)) scene.shapes.push({ t: 'path', sub: { pts: pts, closed: true }, style: st, stmt: idx });
+      } else if (cmd === 'tkzDrawCircle' && a[0]) {
+        var cc2 = pairList(a[0]), Oc = P(cc2[0]), Tt = P(cc2[1]);
+        if (Oc && Tt) scene.shapes.push({ t: 'path', sub: { circle: { x: Oc.x, y: Oc.y, r: Math.hypot(Tt.x - Oc.x, Tt.y - Oc.y), cn: Oc.nm, tn: Tt.nm } }, style: st, stmt: idx });
+      } else if ((cmd === 'tkzDrawPoint' || cmd === 'tkzDrawPoints') && a[0]) {
+        pairList(a[0]).map(P).forEach(function (q) { if (q) scene.shapes.push({ t: 'path', sub: { circle: { x: q.x, y: q.y, r: 0.05, dot: true } }, style: { stroke: null, fill: st.stroke || '#3B3B38', width: 0, dash: '', opacity: 1, fillOpacity: 1 }, stmt: idx }); });
+      } else if ((cmd === 'tkzLabelPoint' || cmd === 'tkzLabelPoints') && a[0]) {
+        var lo = {}; Object.keys(o).forEach(function (k2) { if (ANCHOR[k2]) lo[k2] = true; });
+        if (!Object.keys(lo).length) lo['below right'] = true;
+        if (cmd === 'tkzLabelPoint') { var q1 = P(pairList(a[0])[0]); if (q1) scene.shapes.push({ t: 'text', x: q1.x, y: q1.y, text: a[1] || '', opts: lo, style: st, stmt: idx }); }
+        else pairList(a[0]).forEach(function (n) { var q2 = P(n); if (q2) scene.shapes.push({ t: 'text', x: q2.x, y: q2.y, text: '$' + n + '$', opts: lo, style: st, stmt: idx }); });
+      } else {
+        scene.skipped.push('\\' + cmd);
+      }
+    }
+
+    // "A", "A.north", "1,2", "30:2" -> world point
+    function pointText(t, Tc) {
+      t = String(t).trim().replace(/^\((.*)\)$/, '$1').trim();
+      var nm = t.split('.')[0].trim();
+      if (names[nm]) return { x: names[nm].x, y: names[nm].y };
+      var m2 = /^([^,:]+):([^,:]+)$/.exec(t);
+      if (m2) { var an = num(m2[1]), r = num(m2[2]); if (an && r) return apply(Tc, r.cm * Math.cos(an.v * Math.PI / 180), r.cm * Math.sin(an.v * Math.PI / 180)); return null; }
+      var parts = splitTop(t, ',');
+      if (parts.length === 2) { var x = num(parts[0]), y = num(parts[1]); if (x && y) return apply(Tc, x.cm, y.cm); }
+      return null;
+    }
+    // TikZ calc: sums of (scaled) coordinates with partway (A)!t!(B), rotated
+    // (A)!t!30:(B), distance (A)!2cm!(B) and projection (A)!(P)!(B) modifiers
+    function calc(expr, Tc) {
+      var s2 = expr.replace(/\s+/g, ' ').trim(), k = 0;
+      var ws = function () { while (s2[k] === ' ') k++; };
+      function coord() {
+        ws();
+        if (s2[k] !== '(') throw 0;
+        var c = matchClose(s2, k); var inner = s2.slice(k + 1, c); k = c + 1;
+        var P = /^\$/.test(inner.trim()) ? calc(inner.trim().replace(/^\$|\$$/g, ''), Tc) : pointText(inner, Tc);
+        if (!P) throw 0;
+        for (;;) {
+          ws();
+          if (s2[k] !== '!') return P;
+          k++; ws();
+          if (s2[k] === '(') {
+            var c1 = matchClose(s2, k); var Q = pointText(s2.slice(k + 1, c1), Tc); k = c1 + 1; ws();
+            if (s2[k] !== '!') throw 0; k++; ws();
+            var c2 = matchClose(s2, k); var B = pointText(s2.slice(k + 1, c2), Tc); k = c2 + 1;
+            if (!Q || !B) throw 0;
+            P = foot(P, B, Q);
+            continue;
+          }
+          var e2 = s2.indexOf('!', k); if (e2 < 0) throw 0;
+          var tv = s2.slice(k, e2).trim(); k = e2 + 1; ws();
+          var ang = 0, ma = /^([-\d.]+)\s*:/.exec(s2.slice(k));
+          if (ma) { ang = parseFloat(ma[1]); k += ma[0].length; ws(); }
+          var c3 = matchClose(s2, k); var B2 = pointText(s2.slice(k + 1, c3), Tc); k = c3 + 1;
+          if (!B2) throw 0;
+          var dx = B2.x - P.x, dy = B2.y - P.y, len = Math.hypot(dx, dy) || 1;
+          var dv = dim(tv), t = dv && dv.unit ? dv.cm * lenScale(Tc) / len : (num(tv) || { v: NaN }).v;
+          if (isNaN(t)) throw 0;
+          var ca = Math.cos(ang * Math.PI / 180), sa = Math.sin(ang * Math.PI / 180);
+          P = { x: P.x + t * (dx * ca - dy * sa), y: P.y + t * (dx * sa + dy * ca) };
+        }
+      }
+      function term() {
+        ws();
+        var f = 1, mf = /^([-\d.]+)\s*\*/.exec(s2.slice(k));
+        if (mf) { f = parseFloat(mf[1]); k += mf[0].length; }
+        var P = coord();
+        return { x: P.x * f, y: P.y * f };
+      }
+      try {
+        ws();
+        var sign = 1;
+        if (s2[k] === '-') { sign = -1; k++; } else if (s2[k] === '+') k++;
+        var T1 = term(), R = { x: sign * T1.x, y: sign * T1.y };
+        for (;;) {
+          ws();
+          if (k >= s2.length) return R;
+          var op = s2[k]; if (op !== '+' && op !== '-') return null; k++;
+          var T2 = term(); R = { x: R.x + (op === '+' ? T2.x : -T2.x), y: R.y + (op === '+' ? T2.y : -T2.y) };
+        }
+      } catch (err) { return null; }
+    }
+
     function readCoord(s, k, cur, Tc, owner) {
       // s[k] is '('; returns { p, end, literal? }
       var close = matchClose(s, k);
@@ -254,19 +415,15 @@
       var res = { end: close + 1, p: null };
       var m;
       if (/^\$[\s\S]*\$$/.test(body)) {
-        var inner = body.slice(1, -1).trim();
-        var mm = /^\(([^()]+)\)\s*!\s*([-\d.]+)\s*!\s*\(([^()]+)\)$/.exec(inner);
-        if (mm && names[mm[1].trim().split('.')[0]] && names[mm[3].trim().split('.')[0]]) {
-          var A = names[mm[1].trim().split('.')[0]], B = names[mm[3].trim().split('.')[0]], t = parseFloat(mm[2]);
-          res.p = { x: A.x + (B.x - A.x) * t, y: A.y + (B.y - A.y) * t };
-          return res;
-        }
-        mm = /^\(([^()]+)\)\s*([+-])\s*\(\s*([^,()]+),([^,()]+)\)$/.exec(inner);
-        if (mm && names[mm[1].trim().split('.')[0]]) {
-          var P = names[mm[1].trim().split('.')[0]], dx = num(mm[3]), dy = num(mm[4]), sg = mm[2] === '-' ? -1 : 1;
-          if (dx && dy) { var o0 = apply(Tc, 0, 0), q = apply(Tc, dx.cm, dy.cm); res.p = { x: P.x + sg * (q.x - o0.x), y: P.y + sg * (q.y - o0.y) }; }
-          return res;
-        }
+        res.p = calc(body.slice(1, -1), Tc);
+        res.dep = true;
+        return res;
+      }
+      var mi = /^intersection\s+of\s+(.+?)\s*--\s*(.+?)\s+and\s+(.+?)\s*--\s*(.+)$/.exec(body);
+      if (mi) {
+        var q = [mi[1], mi[2], mi[3], mi[4]].map(function (x) { return pointText(x, Tc); });
+        if (q.every(Boolean)) res.p = interLL(q[0], q[1], q[2], q[3]);
+        res.dep = true;
         return res;
       }
       if ((m = /^([^,:]+):([^,:]+)$/.exec(body))) {
@@ -323,6 +480,7 @@
           if (rc.literal && p && !rel) addLiteral(rc.literal, p, 'path', stmtIdx), rc.literal.start += off, rc.literal.end += off;
           k = rc.end;
           if (!p) { scene.partial = true; pending = null; continue; }
+          if (rc.name && !rel) p = { x: p.x, y: p.y, nm: rc.name };
           if (rectFrom) { subs.push({ pts: [rectFrom, { x: p.x, y: rectFrom.y }, p, { x: rectFrom.x, y: p.y }], closed: true }); rectFrom = null; sub = []; }
           else if (gridFrom) { subs.push({ grid: [gridFrom, p], step: parseFloat(opts.step) || 1 }); gridFrom = null; sub = []; }
           else if (pending && cur) {
@@ -353,7 +511,7 @@
           }
           if (r && cur) {
             var R = r.cm * lenScale(Tc);
-            subs.push({ circle: { x: cur.x, y: cur.y, r: R } });
+            subs.push({ circle: { x: cur.x, y: cur.y, r: R, cn: cur.nm } });
             if (rspan && R > 0.08) scene.radii.push({ start: rspan.start, end: rspan.end, unit: rspan.unit, cx: cur.x, cy: cur.y, r: R, scale: lenScale(Tc), stmt: stmtIdx });
           }
           continue;
@@ -389,7 +547,7 @@
           }
           var pos = at || cur || apply(Tc, 0, 0);
           if (o4.xshift || o4.yshift) { var xs1 = o4.xshift ? num(o4.xshift) : null, ys1 = o4.yshift ? num(o4.yshift) : null; pos = { x: pos.x + (xs1 ? xs1.cm : 0), y: pos.y + (ys1 ? ys1.cm : 0) }; }
-          if (pos && name) names[name] = { x: pos.x, y: pos.y };
+          if (pos && name) setName(name, { x: pos.x, y: pos.y }, stmtIdx);
           if (pos && word === 'node' && text != null) nodeAt(pos, o4, text);
           if (pos && o4.label) { var lb = /^(?:([a-z ]+):)?([\s\S]*)$/.exec(o4.label); nodeAt(pos, lb[1] ? (function () { var q = {}; q[lb[1].trim()] = true; return q; })() : { above: true }, lb[2]); }
           continue;
@@ -473,6 +631,20 @@
         var mp = /^\\pgfmathsetmacro\s*\{?\\([a-zA-Z]+)\}?\s*\{([^{}]*)\}/.exec(tex.slice(i));
         if (mp) { var vv = num(mp[2]); if (vv) MACROS[mp[1]] = vv.v; i += mp[0].length; continue; }
       }
+      if (/^tkz/.test(cmd)) {
+        // tkz-euclide: read [opt], (args) and {args} that follow
+        var q4 = j, targs = [], topt = '';
+        for (;;) {
+          var q5 = q4; while (q5 < end && /[ \t]/.test(tex[q5])) q5++;
+          var c6 = tex[q5];
+          if (c6 === '[' || c6 === '(' || c6 === '{') { var cz2 = matchClose(tex, q5); if (cz2 < 0) break; var inside = tex.slice(q5 + 1, cz2); if (c6 === '[') topt = inside; else targs.push({ k: c6, v: inside, start: q5 + 1, end: cz2 }); q4 = cz2 + 1; continue; }
+          break;
+        }
+        var tIdx = scene.stmts.length;
+        scene.stmts.push(synthetic ? { start: -1, end: -1, cmd: cmd } : { start: sStart, end: q4, cmd: cmd });
+        tkz(cmd, topt, targs, T, tIdx, synthetic);
+        i = q4; continue;
+      }
       if (cmd === 'pic') {
         // \pic[draw, "label", angle radius=.., angle eccentricity=..] {angle=A--B--C}
         var pe = tex.indexOf(';', i);
@@ -536,10 +708,28 @@
       g.labelOnly = !!(g.kinds.node && !g.kinds.path && !g.kinds.coord);
       // name: \coordinate (A) at ... gives the handle a name
       g.lits.forEach(function (l) {
+        if (l.name) { g.name = l.name; return; }
         var st = scene.stmts[l.stmt];
         if (st && st.cmd === 'coordinate') { var nm = /\(([^()]+)\)\s*at/.exec(tex.slice(st.start, st.end)); if (nm) g.name = nm[1].trim(); }
       });
       return g;
+    });
+    // objects the construction tools can click: segments and circles
+    scene.objects = [];
+    scene.shapes.forEach(function (sh) {
+      if (sh.t !== 'path') return;
+      var sp = sh.sub;
+      if (sp.circle && !sp.dot && sp.circle.r > 0.06) scene.objects.push({ t: 'circle', c: { x: sp.circle.x, y: sp.circle.y, nm: sp.circle.cn }, r: sp.circle.r, tn: sp.circle.tn, stmt: sh.stmt });
+      if (sp.pts && sp.pts.length >= 2 && sp.pts.length <= 12) {
+        for (var k = 0; k + 1 < sp.pts.length; k++) scene.objects.push({ t: 'line', a: sp.pts[k], b: sp.pts[k + 1], stmt: sh.stmt });
+        if (sp.closed) scene.objects.push({ t: 'line', a: sp.pts[sp.pts.length - 1], b: sp.pts[0], stmt: sh.stmt });
+      }
+    });
+    // named points; free ones have a handle at the same place
+    scene.points = Object.keys(names).map(function (n) {
+      var q = names[n];
+      var free = scene.handles.some(function (g) { return g.name === n; });
+      return { name: n, x: q.x, y: q.y, free: free };
     });
     return scene;
   }
@@ -588,7 +778,7 @@
   function insert(tex, scene, code) {
     var at = scene.pic ? scene.pic.end : tex.length;
     var indent = (/\n([ \t]*)\\(draw|node|coordinate|fill)/.exec(tex) || [, '  '])[1];
-    return tex.slice(0, at).replace(/[ \t]*$/, '') + indent + code + '\n' + tex.slice(at).replace(/^/, '');
+    return tex.slice(0, at).replace(/[ \t]*$/, '') + code.split('\n').map(function (l) { return indent + l.replace(/^\s+/, ''); }).join('\n') + '\n' + tex.slice(at);
   }
   function worldToLocal(scene, x, y) {
     // for inserted code: picture-level transform only
@@ -622,7 +812,14 @@
     'above left': [-1, -1], 'above right': [1, -1], 'below left': [-1, 1], 'below right': [1, 1],
     north: [0, 1], south: [0, -1], east: [-1, 0], west: [1, 0], 'north east': [-1, 1], 'north west': [1, 1], 'south east': [-1, -1], 'south west': [1, -1],
   };
+  var labelMemo = {};
   function textHtml(t) {
+    if (Object.prototype.hasOwnProperty.call(labelMemo, t)) return labelMemo[t];
+    var h = textHtml0(t);
+    if (Object.keys(labelMemo).length > 500) labelMemo = {};
+    return (labelMemo[t] = h);
+  }
+  function textHtml0(t) {
     var tex = String(t).replace(/\\\\/g, ' ').replace(/^\s*\\(scriptsize|small|tiny|footnotesize|normalsize)\s*/, '');
     try { if (window.OSNTex) return OSNTex.renderInline(tex, { warn: function () {}, counters: {} }); } catch (e) {}
     return String(tex).replace(/[$\\{}]/g, '');
@@ -673,6 +870,14 @@
       if (st.arrowStart) common['marker-start'] = 'url(#tl-arrow)';
       sv('path', common, svg);
     });
+    if (opts.points && scene.points) {
+      var pg = sv('g', { class: 'tl-points' }, svg);
+      scene.points.forEach(function (p) {
+        if (p.free || !isFinite(p.x) || !isFinite(p.y)) return; // free points already have a handle
+        var el = sv('circle', { cx: X(p.x), cy: Y(p.y), r: 4.5, class: 'tl-pt dep', 'data-point': p.name }, pg);
+        var t = sv('title', {}, el); t.textContent = p.name + ' (' + fmt(p.x) + ', ' + fmt(p.y) + ')';
+      });
+    }
     if (opts.handles) {
       var hg = sv('g', { class: 'tl-handles' }, svg);
       scene.radii.forEach(function (r, k) { sv('rect', { x: X(r.cx + r.r) - 5, y: Y(r.cy) - 5, width: 10, height: 10, class: 'tl-rh', 'data-radius': k }, hg); });
@@ -683,6 +888,13 @@
       });
     }
     return svg;
+  }
+
+  // one construction object (line or circle) as an svg element, for highlighting
+  function objectSvg(o, m) {
+    var X = function (x) { return (x - m.x0) * m.px; }, Y = function (y) { return (m.y1 - y) * m.px; };
+    if (o.t === 'circle') return sv('circle', { cx: X(o.c.x), cy: Y(o.c.y), r: o.r * m.px, fill: 'none' });
+    return sv('line', { x1: X(o.a.x), y1: Y(o.a.y), x2: X(o.b.x), y2: Y(o.b.y) });
   }
 
   // colors defined in latex/tikz-preamble.tex (the build copies it next to the editor)
@@ -703,5 +915,6 @@
   }
 
   window.Editor = window.Editor || {};
-  window.Editor.TikzLive = { loadPreamble: loadPreamble, addColors: addColors, parse: function (t) { var s = parse(t); s._tex = t; return s; }, render: render, move: move, setRadius: setRadius, removeStmt: removeStmt, insert: insert, worldToLocal: worldToLocal, bounds: bounds, fmt: fmt };
+  if (typeof fetch === "function" && typeof document !== "undefined") loadPreamble();
+  window.Editor.TikzLive = { loadPreamble: loadPreamble, addColors: addColors, parse: function (t) { var s = parse(t); s._tex = t; return s; }, render: render, move: move, setRadius: setRadius, removeStmt: removeStmt, insert: insert, worldToLocal: worldToLocal, bounds: bounds, fmt: fmt, objectSvg: objectSvg, footOn: footOn, foot: foot, interLL: interLL, interLC: interLC, interCC: interCC };
 })();
