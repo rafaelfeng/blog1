@@ -1,6 +1,6 @@
 /* Editor styles: palette v7 from the book (gaya.tex). */
 :root {
-  --navy: #23324A; --slate: #626970; --manila: #E9E2D2; --oxblood: #6B2C2F;
+  --navy: #1E1E1E; --slate: #5E5E5E; --manila: #E2E2E2; --oxblood: #3A3A3A;
   --zaitun: #53603F; --oker: #A77B3F; --grafit: #3B3B38;
   --paper: #FBF9F4; --line: #D9D2C1;
 }
@@ -200,8 +200,5 @@ dialog.fig-dialog { width: min(1080px, 96vw); }
 .btn.small { padding: .2rem .6rem; font-size: .82em; }
 @media (max-width: 860px) { .fig-main, .fig-code { grid-template-columns: 1fr; } }
 
-/* math in Arial, like the site and the book */
-.katex { font-family: Arial, "Liberation Sans", Arimo, KaTeX_Main, sans-serif; font-size: 1.05em; }
-.katex .mathnormal, .katex .mathit { font-family: Arial, "Liberation Sans", Arimo, KaTeX_Math, sans-serif; font-style: italic; }
-.katex .mathrm, .katex .textrm, .katex .mathsf { font-family: Arial, "Liberation Sans", Arimo, KaTeX_Main, sans-serif; }
-.katex .mathbf { font-family: Arial, "Liberation Sans", Arimo, KaTeX_Main, sans-serif; font-weight: 700; }
+/* math in the usual LaTeX (Computer Modern) fonts; text stays Arial */
+.katex { font-size: 1.1em; }

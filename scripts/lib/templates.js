@@ -90,6 +90,7 @@ function homePage({ site, books }) {
     { c: first, p: first.problems[0] };
   const fmt = (n) => n.toLocaleString('id-ID');
   const author = site.author || site.organization || '';
+  const cover = Object.fromEntries(Object.entries({ title: book.title, subtitle: '', ...(site.cover || {}) }).map(([k, v]) => [k, String(v)]));
 
   const parts = book.parts.map((part, pi) => `<div class="fp-part">
       <div class="fp-part-head"><span class="fp-part-no">Bagian ${pi + 1}</span><h3>${e(part.title)}</h3></div>
@@ -107,24 +108,20 @@ function homePage({ site, books }) {
 
   const body = `
   <section class="fp-hero">
-    <div class="container fp-hero-inner">
-      <div class="fp-hero-text">
-        <span class="fp-eyebrow">${e(book.level || '')}</span>
-        <h1>${e(book.title)}</h1>
-        <p class="fp-lead">Buku modul pelatihan olimpiade matematika yang lengkap dan bisa dipakai langsung: materi per bab, contoh soal, ${fmt(totalSoal)} latihan bertingkat dengan petunjuk, dan solusi untuk guru.</p>
-        <div class="fp-cta">
-          <a class="btn fp-btn-primary" href="${book.slug}/index.html">Mulai latihan</a>
-          ${first.materiHtml ? `<a class="btn fp-btn-light" href="${book.slug}/${first.slug}/materi.html">Baca Bab 1</a>` : ''}
-          ${pdf.siswa ? `<a class="fp-link" href="${book.slug}/${pdf.siswa}" download>Unduh PDF edisi siswa ›</a>` : ''}
+    <div class="fp-hero-band">
+      <div class="container fp-hero-inner">
+        <div class="fp-hero-text">
+          <h1>${e(cover.title)}</h1>
+          <p class="fp-subtitle">${e(cover.subtitle)}</p>
+          <p class="fp-byline"><strong>${e(author)}</strong><span>${e(cover.series || '')}</span><span>${e(cover.year || '')}</span></p>
+          <p class="fp-lead">Materi per bab, contoh soal, ${fmt(totalSoal)} latihan bertingkat dengan petunjuk, dan solusi untuk guru. Semua dalam satu tempat.</p>
+          <div class="fp-cta">
+            <a class="btn fp-btn-primary" href="${book.slug}/index.html">Mulai latihan</a>
+            ${first.materiHtml ? `<a class="btn fp-btn-light" href="${book.slug}/${first.slug}/materi.html">Baca Bab 1</a>` : ''}
+            ${pdf.siswa ? `<a class="fp-link" href="${book.slug}/${pdf.siswa}" download>Unduh PDF edisi siswa ›</a>` : ''}
+          </div>
         </div>
-      </div>
-      <div class="fp-cover" aria-hidden="true">
-        <div class="fp-cover-band"></div>
-        <span class="fp-cover-kicker">Modul Pelatihan</span>
-        <span class="fp-cover-title">OSN<br>Matematika<br>SMA</span>
-        <span class="fp-cover-rule"></span>
-        <span class="fp-cover-sub">${e(book.parts.map((p) => p.title).join(' · '))}</span>
-        <span class="fp-cover-author">${e(author)}${book.version ? ` · versi ${e(book.version)}` : ''}</span>
+        <img class="fp-cover" src="assets/img/sampul.jpg" alt="Sampul buku ${e(cover.title)}, ${e(cover.subtitle)}" width="594" height="844">
       </div>
     </div>
   </section>
