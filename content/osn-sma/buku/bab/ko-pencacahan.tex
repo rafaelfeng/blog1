@@ -137,7 +137,8 @@ setiap suku hasil diperoleh dengan memilih $1$ atau $x^k$ dari faktor ke-$k$, ya
 Sering kita tidak membutuhkan satu koefisien, tetapi jumlah koefisien yang derajatnya kelipatan $m$. Untuk itu dipakai bilangan kompleks
 \[\omega=\cos\frac{2\pi}m+i\sin\frac{2\pi}m,\]
 yang memenuhi $\omega^m=1$ dan $\omega^j\ne1$ untuk $0<j<m$ (menurut rumus De Moivre). Bilangan ini sering ditulis singkat $\omega=e^{2\pi i/m}$. Bilangan $1,\omega,\omega^2,\ldots,\omega^{m-1}$ adalah semua akar dari $x^m-1=0$, disebut \emph{akar satuan} ke-$m$.
-\begin{theorem}[Filter Akar Satuan]\label{filterakar}
+\begin{theorem}[\textit{Roots of Unity Filter} (Filter Akar Satuan)]
+\label{filterakar}
     Jika $F(x)=\sum_s a_sx^s$ suatu polinom, maka
     \[\sum_{m\mid s}a_s=\frac{F(1)+F(\omega)+F(\omega^2)+\cdots+F(\omega^{m-1})}{m}.\]
 \end{theorem}
