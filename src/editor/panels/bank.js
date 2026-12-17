@@ -66,7 +66,13 @@
 
   // Opens one problem (entry = { id, file } or null for a new one) in container formEl.
   // Used by this tab and by the Masukan tab (review of new drafts).
-  function openBankForm(formEl, entry, onSaved) {
+  // opts.review = { pos, total, next(), prev() }: review mode for Masukan. The source and
+  // classification (already filled from the batch) start folded, and the buttons
+  // "Terbitkan & lanjut" / "Simpan & lanjut" (Ctrl+Enter) save and open the next draft.
+  function openBankForm(formEl, entry, onSaved, opts) {
+    opts = opts || {};
+    var rv = opts.review;
+    if (formEl._keys) { document.removeEventListener('keydown', formEl._keys); formEl._keys = null; }
     formEl.innerHTML = '';
     if (!entry) return showForm(null, { meta: { status: 'draf', sumber: { ditambahkan: new Date().toISOString().slice(0, 10), asal: 'editor' } }, statement: '', hints: [], solution: '' }, null);
     formEl.appendChild(h('p.muted', null, 'Memuat ' + entry.file + '…'));
@@ -156,7 +162,7 @@
             autoNote.appendChild(h('div', null, h('strong', null, 'Tingkat otomatis: '), String(a.tingkat), h('span.muted', null, ' (' + a.alasan.tingkat + ')')));
           }
 
-          function save() {
+          function save(then) {
             var cur = current();
             var errs = BankLib.validate(cur, RULES.tax);
             if (errs.length) { E.toast('Belum bisa disimpan: ' + errs.join('; '), 'error'); return; }
@@ -178,7 +184,8 @@
               idInput.querySelector('input').disabled = true;
               if (onSaved) onSaved(row);
               drawFlags();
-              E.toast('Tersimpan. Situs dibangun ulang otomatis dalam beberapa menit.', 'ok');
+              E.toast('Tersimpan' + (m.status === 'terbit' ? ' dan terbit' : '') + '. Situs diperbarui dalam 1–2 menit.', 'ok');
+              if (typeof then === 'function') then(row);
             }, function (e) {
               E.setBusy(null);
               E.toast(e.status === 409 || /does not match/.test(e.message) ? 'Berkas ini baru saja diubah orang lain. Buka lagi soalnya, lalu ulangi perubahan.' : 'Gagal menyimpan: ' + e.message, 'error');
@@ -207,26 +214,45 @@
             original = h('details.bank-asli-box', { open: true }, h('summary', null, 'Teks asli (sebelum diubah ke gaya kita)'), pre);
             E.Store.read(m.asli).then(function (f) { pre.textContent = f.text; }, function () { pre.textContent = '(tidak bisa dibaca: ' + m.asli + ')'; });
           }
-          function publish() {
+          function publish(then) {
             m.status = 'terbit';
             statusSel.value = 'terbit';
             delete m.periksa;
-            save();
+            save(then);
           }
+          function andNext() { if (rv && rv.next) rv.next(); }
+          var reviewBar = null;
+          if (rv) {
+            reviewBar = h('div.review-bar', null,
+              h('button.btn.btn-ghost', { type: 'button', onclick: function () { if (rv.prev) rv.prev(); }, disabled: !rv.prev }, '◀'),
+              h('span.review-pos', null, 'Draf ' + rv.pos + ' dari ' + rv.total),
+              h('button.btn.btn-ghost', { type: 'button', onclick: andNext, disabled: !rv.next }, 'Lewati ▶'),
+              h('span.review-gap'),
+              h('button.btn.btn-ghost', { type: 'button', onclick: function () { save(andNext); } }, 'Simpan & lanjut'),
+              h('button.btn', { type: 'button', onclick: function () { publish(andNext); }, title: 'Ctrl+Enter' }, 'Terbitkan & lanjut'));
+            formEl._keys = function (ev) {
+              if (!formEl.isConnected) { document.removeEventListener('keydown', formEl._keys); return; }
+              if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') { ev.preventDefault(); publish(andNext); }
+            };
+            document.addEventListener('keydown', formEl._keys);
+          }
+          // in review mode the batch already filled these: fold them away
+          function fold(title, fs) { return rv ? h('details.bank-fold', null, h('summary', null, title), fs) : fs; }
 
           var statusSel = h('select', null, BankLib.STATUS.map(function (x) { return h('option', { value: x }, STATUS_NAMA[x]); }));
           statusSel.value = m.status || 'draf';
           statusSel.addEventListener('change', function () { m.status = statusSel.value; });
 
           E.append(formEl,
+            reviewBar,
             h('div.panel-head', null, h('h3', null, entry ? (s.label || m.id) : 'Soal baru'),
-              h('div.actions', null, h('label', null, 'Status ', statusSel), h('button.btn', { onclick: save }, 'Simpan'),
-                m.status !== 'terbit' ? h('button.btn.btn-ghost', { onclick: publish, title: 'Status jadi Terbit, catatan periksa dihapus, lalu simpan' }, 'Terbitkan') : null)),
+              h('div.actions', null, h('label', null, 'Status ', statusSel), h('button.btn', { onclick: function () { save(); } }, 'Simpan'),
+                m.status !== 'terbit' ? h('button.btn.btn-ghost', { onclick: function () { publish(); }, title: 'Status jadi Terbit, catatan periksa dihapus, lalu simpan' }, 'Terbitkan') : null)),
             entry ? h('p.muted', null, entry.file) : null,
             flagBox,
             original,
             idInput,
-            h('fieldset.bank-fs', null, h('legend', null, 'Sumber (wajib: label, atribusi, lisensi)'),
+            fold('Sumber: ' + (s.label || '–') + ' · ' + (s.atribusi || 'atribusi belum diisi'), h('fieldset.bank-fs', null, h('legend', null, 'Sumber (wajib: label, atribusi, lisensi)'),
               text(s, 'label', 'Label yang tampil (misalnya IMO 2019/1, AIME 2020 I/7)', { req: true }),
               h('div.bank-row', null,
                 text(s, 'kompetisi', 'Kompetisi'), text(s, 'tahun', 'Tahun', { type: 'number' }), text(s, 'babak', 'Babak'), text(s, 'nomor', 'Nomor')),
@@ -235,8 +261,8 @@
               text(s, 'penulis', 'Penulis / pengusul soal'),
               text(s, 'atribusi', 'Atribusi (tampil di bawah soal)', { req: true }),
               text(s, 'lisensi', 'Lisensi atau izin (misalnya: izin tertulis 2026-12-20, CC BY 4.0)', { req: true }),
-              text(s, 'asal', 'Asal (impor, unggahan, diketik)')),
-            h('fieldset.bank-fs', null, h('legend', null, 'Klasifikasi'),
+              text(s, 'asal', 'Asal (impor, unggahan, diketik)'))),
+            fold('Klasifikasi (otomatis; buka untuk mengubah)', h('fieldset.bank-fs', null, h('legend', null, 'Klasifikasi'),
               autoNote,
               h('div.bank-row', null,
                 h('label.field', null, h('span.field-label', null, 'Tingkat (1-10)'), tingkatSel),
@@ -247,17 +273,27 @@
                 h('label.field', null, h('span.field-label', null, 'Tahun'), tahunIn),
                 h('label.field', null, h('span.field-label', null, 'Negara'), negaraIn)),
               h('label.bank-auto-toggle', null, topicAuto, ' Topik otomatis'),
-              topicBoxes),
+              topicBoxes)),
             stmt,
             h('div.field', null, h('span.field-label', null, 'Petunjuk (yang pertama paling ringan)'), hintBox,
               h('button.btn.btn-ghost', { type: 'button', onclick: function () { addHint(''); } }, '+ Petunjuk')),
             jawab,
             sol,
-            h('div.actions', null, h('button.btn', { onclick: save }, 'Simpan')));
+            rv ? h('div.actions', null,
+              h('button.btn.btn-ghost', { onclick: function () { save(andNext); } }, 'Simpan & lanjut'),
+              h('button.btn', { onclick: function () { publish(andNext); } }, 'Terbitkan & lanjut')) :
+              h('div.actions', null, h('button.btn', { onclick: function () { save(); } }, 'Simpan')));
           recalc();
           drawFlags();
         }
   }
 
-  E.Bank = { load: load, open: function (formEl, entry, onSaved) { return load().then(function () { return openBankForm(formEl, entry, onSaved); }); } };
+  E.Bank = {
+    load: load,
+    open: function (formEl, entry, onSaved, opts) { return load().then(function () { return openBankForm(formEl, entry, onSaved, opts); }); },
+    // remember a row changed outside this tab (bulk publish in Masukan)
+    rules: function () { return RULES; },
+    status: function (id) { var r = (INDEX || []).find(function (x) { return x.id === id; }); return r ? r.status : null; },
+    noteStatus: function (id, status) { (INDEX || []).forEach(function (x) { if (x.id === id) x.status = status; }); },
+  };
 })();

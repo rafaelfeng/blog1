@@ -66,7 +66,10 @@ async function buildAccounts({ teachers, buyers, keys, warn }) {
   const seen = new Set();
   for (const [u, pw] of Object.entries(teachers || {})) {
     if (String(pw).length < 10) warn(`password for teacher "${u}" is shorter than 10 characters`);
-    const salt = webcrypto.getRandomValues(new Uint8Array(16));
+    // the same salt in every build (from the name only; never from the password, which a
+    // fast hash would expose), so the key a teacher's browser keeps after login still opens
+    // the account after the next build (akun.js refresh)
+    const salt = new Uint8Array(Buffer.from(await sha256Hex(`salt:${String(u).trim().toLowerCase()}`), 'hex').subarray(0, 16));
     const kek = await deriveKekRaw(String(pw), salt);
     out.push(await wrapEntry(u, b64(salt), ITERATIONS, kek, await payloadFor(1, keys, { u, nama: u, peran: 'guru' })));
     seen.add(String(u).trim().toLowerCase());

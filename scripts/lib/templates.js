@@ -389,8 +389,8 @@ function problemPage({ site, book, chapter, problem, prev, next }) {
       <section class="solution-area" id="solusi">
         <h2 class="solusi-title">Solusi</h2>
         <div class="solution-locked" data-solution-locked>
-          <p><strong>Jawaban dan penyelesaian untuk guru (Kelas 1).</strong> Masuk dengan akun Kelas 1 untuk melihatnya.</p>
-          <a class="btn" href="${rel}login.html" data-login-return>Masuk</a>${site.kelas && site.kelas.aktif ? ` <a class="btn btn-ghost" href="${rel}beli.html?kelas=1">Beli Kelas 1</a>` : ''}
+          <p><strong>Jawaban dan penyelesaian untuk guru (Kelas 1).</strong> <span data-lock-out>Masuk dengan akun Kelas 1 untuk melihatnya.</span><span data-lock-in hidden>Akun Anda Kelas 2: materi, soal, dan petunjuk terbuka; penyelesaian ada di Kelas 1.</span></p>
+          <a class="btn" href="${rel}login.html" data-login-return data-lock-out>Masuk</a>${site.kelas && site.kelas.aktif ? ` <a class="btn btn-ghost" href="${rel}beli.html?kelas=1">Beli Kelas 1</a>` : ''}
         </div>
         <div class="solution-content protectable" data-solution hidden></div>
         <script type="application/json" data-solution-payload>${JSON.stringify({ id: p.id, ...p.solutionEnc })}</script>
@@ -485,9 +485,14 @@ function loginPage({ site }) {
     body: `<section class="login-card">
       <h1>Masuk</h1>
       <p>${jual ? 'Untuk pemilik buku (Kelas 1 dan Kelas 2) dan guru. Setelah masuk, isi buku sesuai kelas Anda terbuka di situs ini.' : 'Jawaban dan penyelesaian terbuka setelah Anda masuk dengan akun guru.'}</p>
+      <div class="login-sudah" data-login-sudah hidden>
+        <p>Anda sudah masuk sebagai <strong data-login-siapa></strong>.</p>
+        <p class="akun-actions"><a class="btn" href="akun.html">Buka akun</a><button type="button" class="btn btn-ghost" data-logout>Keluar</button></p>
+        <p class="muted">Atau masuk dengan akun lain di bawah.</p>
+      </div>
       <form data-login-form>
-        <label>Nama pengguna <input name="username" autocomplete="username" autocapitalize="none" required></label>
-        <label>Kata sandi <input name="password" type="password" autocomplete="current-password" required></label>
+        <label>Nama pengguna <input name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+        <label>Kata sandi <span class="pw-wrap"><input name="password" type="password" autocomplete="current-password" required><button type="button" class="pw-toggle" data-pw-toggle aria-label="Tampilkan kata sandi">Lihat</button></span></label>
         <button class="btn" type="submit">Masuk</button>
         <p class="login-msg" data-login-msg aria-live="polite"></p>
       </form>
@@ -538,81 +543,116 @@ function buyPage({ site, books }) {
   const wa = k.whatsapp;
   const waShown = String((site.jual || {}).whatsapp || wa);
   const rp = (n) => `Rp${fmt(n)}`;
-  const yes = '<span class="beli-yes">✓</span>', no = '<span class="beli-no">–</span>';
-  const rows = [
-    ['Materi semua bab, teorema, dan contoh soal', yes, yes],
-    [`${fmt(totalSoal)} soal latihan bertingkat`, yes, yes],
-    ['Petunjuk bertahap', yes, yes],
-    ['PDF edisi siswa, diberi nama pemilik', yes, yes],
-    ['Cetak lembar latihan per bab', yes, yes],
-    ['Jawaban dan penyelesaian lengkap', no, yes],
-    ['PDF edisi guru (dengan penyelesaian)', no, yes],
-    ['Lembar cetak dengan solusi', no, yes],
-  ];
+  const fitur = {
+    2: ['Materi semua bab, teorema, dan contoh soal', `${fmt(totalSoal)} soal latihan bertingkat`, 'Petunjuk bertahap', 'PDF edisi siswa, diberi nama pemilik', 'Cetak lembar latihan per bab'],
+    1: ['Semua isi Kelas 2', 'Jawaban dan penyelesaian lengkap', 'PDF edisi guru (dengan penyelesaian)', 'Lembar cetak dengan solusi', 'Cocok untuk pembina dan sekolah'],
+  };
+  const card = (n, sub, desc, main) => `<label class="beli-card${main ? ' beli-utama' : ''}" data-kartu="${n}">
+      <input type="radio" name="kelas" value="${n}" form="beli-form" required>
+      ${main ? '<span class="beli-badge">Paling lengkap</span>' : ''}
+      <span class="beli-cek" aria-hidden="true">✓</span>
+      <span class="beli-nama">Kelas ${n} <small>${sub}</small></span>
+      <span class="beli-harga">${rp(k.harga[n])}</span>
+      <span class="beli-sekali">sekali bayar · seumur hidup</span>
+      <span class="beli-desc">${desc}</span>
+      <ul class="beli-fitur">${fitur[n].map((f) => `<li>${f}</li>`).join('')}</ul>
+      <span class="btn beli-pilih-btn">Pilih Kelas ${n}</span>
+    </label>`;
+  const steps = ['Pilih kelas', 'Isi data', 'Transfer', 'Terima akun'];
   const config = { buku: bookName, harga: k.harga, rekening: rek, whatsapp: wa };
   const body = `<nav class="crumbs"><a href="index.html">Beranda</a> › Beli buku</nav>
   <section class="beli-hero">
     <img class="beli-cover" src="assets/img/sampul.jpg" alt="Sampul buku" width="297" height="422">
     <div>
+      <p class="beli-kicker">Buku digital · akses seumur hidup</p>
       <h1>${e(cover.title)}</h1>
       <p class="fp-subtitle">${e(cover.subtitle || '')}</p>
-      <p class="tool-lead">Buku latihan olimpiade matematika SMA karya ${e(site.author || '')}: ${chapters.length} bab materi, ${fmt(totalContoh)} contoh soal dengan penyelesaian, dan ${fmt(totalSoal)} soal latihan dari OSK, OSP, OSN, dan kompetisi internasional, ${fmt(withHints)} di antaranya dengan petunjuk bertahap. Dibaca langsung di situs ini, lengkap dengan fitur latihannya, dan diunduh sebagai PDF.</p>
-      <p>Pembelian sekali, berlaku seumur hidup, termasuk pembaruan buku.${free.length ? ` Coba dulu gratis: ${free.map((c) => `<a href="${book.slug}/${c.slug}/${c.materiHtml ? 'materi' : 'index'}.html">Bab ${c.number} ${e(c.title)}</a>`).join(', ')}.` : ''}</p>
+      <ul class="beli-stat">
+        <li><strong>${chapters.length}</strong> bab materi</li>
+        <li><strong>${fmt(totalContoh)}</strong> contoh soal</li>
+        <li><strong>${fmt(totalSoal)}</strong> soal latihan</li>
+        <li><strong>${fmt(withHints)}</strong> dengan petunjuk</li>
+      </ul>
+      <p class="tool-lead">Karya ${e(site.author || '')}. Soal dari OSK, OSP, OSN, dan kompetisi internasional, dibaca langsung di situs ini dengan fitur latihannya, dan diunduh sebagai PDF bernama Anda. Termasuk semua pembaruan buku.</p>
+      <p class="beli-hero-cta"><a class="btn" href="#pilih">Pilih kelas</a>${free.length ? ` <span>Coba dulu gratis: ${free.map((c) => `<a href="${book.slug}/${c.slug}/${c.materiHtml ? 'materi' : 'index'}.html">Bab ${c.number} ${e(c.title)}</a>`).join(', ')}</span>` : ''}</p>
     </div>
   </section>
 
-  <section class="beli-kelas">
-    <div class="beli-card">
-      <h2>Kelas 2 <span>siswa</span></h2>
-      <p class="beli-harga">${rp(k.harga[2])}</p>
-      <p>Semua materi, soal, dan petunjuk, untuk belajar mandiri.</p>
-      <button class="btn" type="button" data-pilih-kelas="2">Pilih Kelas 2</button>
-    </div>
-    <div class="beli-card beli-utama">
-      <h2>Kelas 1 <span>guru dan pembina</span></h2>
-      <p class="beli-harga">${rp(k.harga[1])}</p>
-      <p>Semua isi Kelas 2, ditambah jawaban dan penyelesaian lengkap.</p>
-      <button class="btn" type="button" data-pilih-kelas="1">Pilih Kelas 1</button>
-    </div>
+  <div class="beli-sudah" data-beli-sudah hidden></div>
+
+  <ol class="beli-langkah" data-langkah>${steps.map((t, i) => `<li${i === 0 ? ' class="aktif"' : ''}><span>${i + 1}</span>${t}</li>`).join('')}</ol>
+
+  <section class="beli-kelas" id="pilih" aria-label="Pilih kelas">
+    ${card(2, 'siswa', 'Untuk belajar mandiri: semua materi, soal, dan petunjuk.', false)}
+    ${card(1, 'guru dan pembina', 'Semua isi Kelas 2, ditambah jawaban dan penyelesaian lengkap.', true)}
   </section>
 
-  <table class="beli-tabel">
-    <thead><tr><th></th><th>Kelas 2</th><th>Kelas 1</th></tr></thead>
-    <tbody>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody>
-  </table>
+  <div class="beli-grid" id="data">
+    <form class="beli-form" id="beli-form" data-beli-form novalidate>
+      <h2>Data pembeli</h2>
+      <p class="muted">Nama, sekolah, dan email dicetak pada setiap halaman PDF Anda. Data hanya dipakai untuk akun ini dan tersimpan di perangkat ini sampai pesanan dikirim.</p>
+      <p class="beli-err" data-err-kelas hidden>Pilih Kelas 1 atau Kelas 2 di atas.</p>
+      <div class="beli-dua">
+        <label>Nama lengkap <input name="nama" required autocomplete="name" placeholder="sesuai yang ingin dicetak"><small class="beli-err" hidden>Isi nama lengkap.</small></label>
+        <label>Saya <select name="peran"><option>Siswa</option><option>Guru / pembina</option><option>Orang tua</option><option>Lainnya</option></select></label>
+      </div>
+      <div class="beli-dua">
+        <label>Email <input name="email" type="email" required autocomplete="email" placeholder="nama@contoh.com"><small class="beli-err" hidden>Email belum benar.</small></label>
+        <label>No. WhatsApp <input name="wa" type="tel" required autocomplete="tel" inputmode="tel" placeholder="08…"><small class="beli-err" hidden>Nomor WhatsApp belum benar (contoh 0812xxxxxxx).</small></label>
+      </div>
+      <div class="beli-dua">
+        <label>Sekolah / lembaga <input name="sekolah" required autocomplete="organization"><small class="beli-err" hidden>Isi sekolah atau lembaga.</small></label>
+        <label>Kota / provinsi <input name="kota" required autocomplete="address-level2"><small class="beli-err" hidden>Isi kota atau provinsi.</small></label>
+      </div>
+      <label>Catatan (tidak wajib) <textarea name="catatan" rows="2" placeholder="misalnya: nama pengguna yang diinginkan"></textarea></label>
+      <button class="btn beli-lanjut" type="submit">Lanjut ke pembayaran</button>
+    </form>
 
-  <section class="beli-cara">
-    <h2>Cara membeli</h2>
-    <ol>
-      <li>Isi formulir di bawah.</li>
-      <li>Transfer sesuai harga kelas ke <strong>${e(rek.bank || '')} ${e(rek.nomor || '')}</strong> a.n. <strong>${e(rek.nama || '')}</strong>.</li>
-      <li>Tekan <em>Kirim lewat WhatsApp</em>: pesan berisi data Anda terbuka untuk nomor ${e(waShown)}. Lampirkan foto bukti transfer, lalu kirim.</li>
-      <li>Setelah pembayaran diperiksa, Anda menerima nama pengguna dan kata sandi lewat WhatsApp (biasanya dalam 1×24 jam).</li>
+    <aside class="beli-ringkas" data-ringkas>
+      <h2>Ringkasan</h2>
+      <p class="beli-r-kelas" data-r-kelas>Belum memilih kelas</p>
+      <p class="beli-r-harga" data-r-harga>–</p>
+      <dl>
+        <dt>Bank</dt><dd>${e(rek.bank || '')}</dd>
+        <dt>No. rekening</dt><dd><strong>${e(rek.nomor || '')}</strong> <button type="button" class="beli-salin" data-salin="${e(rek.nomor || '')}">Salin</button></dd>
+        <dt>Atas nama</dt><dd>${e(rek.nama || '')}</dd>
+      </dl>
+      <p class="muted">Akun dikirim lewat WhatsApp ${e(waShown)} setelah pembayaran diperiksa, biasanya dalam 1×24 jam.</p>
+    </aside>
+  </div>
+
+  <section class="beli-hasil" id="bayar" data-beli-hasil hidden>
+    <h2>Transfer, lalu kirim bukti</h2>
+    <div class="beli-bayar">
+      <div class="beli-bayar-kotak">
+        <span class="muted">Jumlah transfer</span>
+        <strong class="beli-besar" data-beli-harga></strong>
+        <button type="button" class="beli-salin" data-salin-harga>Salin jumlah</button>
+      </div>
+      <div class="beli-bayar-kotak">
+        <span class="muted">${e(rek.bank || '')} a.n. ${e(rek.nama || '')}</span>
+        <strong class="beli-besar">${e(rek.nomor || '')}</strong>
+        <button type="button" class="beli-salin" data-salin="${e(rek.nomor || '')}">Salin nomor rekening</button>
+      </div>
+    </div>
+    <ol class="beli-lalu">
+      <li>Transfer sesuai jumlah di atas.</li>
+      <li>Tekan <strong>Kirim lewat WhatsApp</strong>. Pesan berisi data Anda sudah terisi; lampirkan foto bukti transfer lalu kirim.</li>
+      <li>Setelah diperiksa, nama pengguna dan kata sandi dikirim ke WhatsApp Anda. Masuk di halaman <a href="login.html">Masuk</a>.</li>
     </ol>
+    <p class="beli-aksi"><a class="btn beli-wa" data-beli-wa href="https://wa.me/${e(wa)}" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>
+      <button type="button" class="btn btn-ghost" data-salin-pesan>Salin pesan</button>
+      <button type="button" class="linklike" data-ubah>Ubah data</button></p>
+    <p class="muted">WhatsApp tidak terbuka? Salin pesannya dan kirim ke ${e(waShown)}.</p>
   </section>
 
-  <form class="beli-form" data-beli-form>
-    <h2>Formulir pembelian</h2>
-    <fieldset class="beli-pilih"><legend>Kelas</legend>
-      <label><input type="radio" name="kelas" value="2" required> Kelas 2 (siswa), ${rp(k.harga[2])}</label>
-      <label><input type="radio" name="kelas" value="1"> Kelas 1 (guru), ${rp(k.harga[1])}</label>
-    </fieldset>
-    <label>Nama lengkap <input name="nama" required autocomplete="name"></label>
-    <label>Email <input name="email" type="email" required autocomplete="email"></label>
-    <label>No. WhatsApp <input name="wa" type="tel" required autocomplete="tel" placeholder="08…"></label>
-    <label>Sekolah / lembaga <input name="sekolah" required autocomplete="organization"></label>
-    <label>Kota / provinsi <input name="kota" required></label>
-    <label>Saya <select name="peran"><option>Siswa</option><option>Guru / pembina</option><option>Orang tua</option><option>Lainnya</option></select></label>
-    <label>Catatan (tidak wajib) <textarea name="catatan" rows="2"></textarea></label>
-    <p class="muted">Nama, sekolah, dan email Anda dicetak pada setiap halaman PDF yang Anda unduh. Data hanya dipakai untuk akun ini.</p>
-    <button class="btn" type="submit">Lanjut</button>
-  </form>
-  <section class="beli-hasil" data-beli-hasil hidden>
-    <h2>Transfer dan kirim bukti</h2>
-    <p>Transfer <strong data-beli-harga></strong> ke:</p>
-    <p class="beli-rek"><span>${e(rek.bank || '')}</span> <strong>${e(rek.nomor || '')}</strong> <span>a.n. ${e(rek.nama || '')}</span></p>
-    <p>Lalu kirim data dan bukti transfer lewat WhatsApp. Pesannya sudah terisi; tinggal lampirkan foto bukti transfer.</p>
-    <p><a class="btn" data-beli-wa href="https://wa.me/${e(wa)}" target="_blank" rel="noopener">Kirim lewat WhatsApp</a></p>
+  <section class="beli-faq">
+    <h2>Pertanyaan umum</h2>
+    <details><summary>Berapa lama sampai akun saya aktif?</summary><p>Akun dibuat setelah pembayaran diperiksa, biasanya dalam 1×24 jam. Nama pengguna dan kata sandi dikirim lewat WhatsApp.</p></details>
+    <details><summary>Bisa dipakai di HP dan laptop?</summary><p>Bisa. Masuk dengan akun yang sama di perangkat mana pun; Anda tetap masuk sampai menekan Keluar.</p></details>
+    <details><summary>Apakah pembaruan buku ikut?</summary><p>Ya. Pembelian sekali berlaku seumur hidup, termasuk bab dan soal baru. PDF terbaru selalu bisa diunduh ulang dari halaman Akun.</p></details>
+    <details><summary>Lupa kata sandi?</summary><p>Kirim pesan WhatsApp ke ${e(waShown)}; kami buatkan kata sandi baru.</p></details>
+    <details><summary>Sudah Kelas 2, ingin naik ke Kelas 1?</summary><p>Hubungi kami lewat WhatsApp ${e(waShown)} dengan nama pengguna Anda.</p></details>
   </section>
   <script type="application/json" data-beli-config>${JSON.stringify(config).replace(/</g, '\\u003c')}</script>`;
   return layout({ site, rel: '', title: 'Beli buku', bodyClass: 'tool-page beli-page', body });

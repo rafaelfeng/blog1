@@ -277,3 +277,19 @@ td.al-l .st-cell { text-align: left; } td.al-c .st-cell { text-align: center; } 
 .intake-review { margin-top: 16px; }
 .pembeli-kirim { margin-top: 1rem; padding: .8rem 1rem; background: var(--manila); border-radius: 4px; }
 .pembeli-kirim textarea { width: 100%; font: inherit; }
+
+/* Masukan: drop zone, review queue, bulk publish */
+.intake-drop { display: flex; gap: 10px; align-items: center; justify-content: center; border: 2px dashed #bbb; border-radius: 6px; padding: 18px; margin: 4px 0 10px; cursor: pointer; color: #555; background: #fafafa; text-align: center; }
+.intake-drop strong { font-size: 1.4rem; }
+.intake-drop.over { border-color: #222; background: #f0f0f0; color: #111; }
+.intake-drop input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.intake-batch-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.intake-bulk { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 6px 0; font-size: .9rem; }
+.intake-drafts li { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.review-bar { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; background: #fff; border: 1px solid #222; border-radius: 4px; padding: 8px 10px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+.review-pos { font-weight: 700; }
+.review-gap { flex: 1; }
+.bank-fold { border: 1px solid #ddd; margin: 8px 0; padding: 4px 10px; background: #fafafa; }
+.bank-fold > summary { cursor: pointer; font-size: .9rem; color: #444; padding: 4px 0; }
+.bank-fold .bank-fs { border: 0; padding: 0; }
+.ok-note { color: #2c6e2c; font-size: .85rem; }

@@ -210,7 +210,7 @@
     return out.map(function (s) { return s.trim(); }).filter(Boolean);
   }
   function splitSolution(chunk) {
-    var m = /\n\s*(?:\\(?:textbf|textit|emph|paragraph)\*?\{\s*)?(Solution|Solusi|Penyelesaian|Jawab(?:an)?|Proof|Bukti)\s*[.:]?\s*\}?\s*[.:]?/i.exec('\n' + chunk);
+    var m = /\n\s*(?:\\(?:textbf|textit|emph|paragraph)\*?\{\s*)?(Solution|Solusi|Penyelesaian|Jawab(?:an)?|Proof|Bukti)(?![A-Za-z])\s*[.:]?\s*\}?\s*[.:]?/i.exec('\n' + chunk);
     if (!m) return { statement: chunk.trim(), solution: '' };
     var at = m.index - 1 < 0 ? 0 : m.index - 1;
     return { statement: chunk.slice(0, at).trim(), solution: chunk.slice(at + m[0].length - 1).trim() };
@@ -261,7 +261,8 @@
     if (/\$/.test(line)) {
       var segs = line.split(/(\$[^$]*\$)/), any = false;
       var text = segs.map(function (sg) {
-        if (/^\$[^$]*\$$/.test(sg) || !sg.trim()) return sg;
+        // a formula, blank, or a lone unmatched $ (left as is: wrapping it again never ends)
+        if (/^\$[^$]*\$$/.test(sg) || !sg.trim() || sg.indexOf('$') >= 0) return sg;
         var w = wrapMath(sg, english); any = any || w.wrapped; return w.text;
       }).join('');
       return { text: text, wrapped: any };

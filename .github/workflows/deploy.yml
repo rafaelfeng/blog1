@@ -1,11 +1,15 @@
 name: Build and deploy
 
 # Runs on every push to master, including every save from the web editor.
-# Two jobs: "book" compiles both PDF editions with LuaLaTeX, "site" builds the
-# problem bank and publishes everything to GitHub Pages.
+# Two jobs: "book" compiles both PDF editions with LuaLaTeX (or takes them from the
+# cache when the book did not change), "site" builds the problem bank and publishes
+# everything to GitHub Pages.
 on:
   push:
     branches: [master]
+    # a PDF sent from Masukan is converted first; the "Masukan" workflow starts the deploy
+    # once the drafts are committed, so this upload alone does not need a build
+    paths-ignore: ['content/bank/masuk/**']
   workflow_dispatch:
 
 permissions:
@@ -24,16 +28,34 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      # The PDFs only depend on content/osn-sma/buku/. When nothing there changed since the
+      # last build (e.g. a save in Bank soal, Masukan or Pembeli), reuse the PDFs from the
+      # cache and skip installing and running LuaLaTeX: that was ~9 of the ~11 minutes.
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            content/osn-sma/buku/buku-guru.pdf
+            content/osn-sma/buku/buku-siswa.pdf
+          key: book-pdf-${{ hashFiles('content/osn-sma/buku/**') }}
       - name: Install LuaLaTeX
+        if: steps.cache.outputs.cache-hit != 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends \
             texlive-luatex texlive-latex-base texlive-latex-recommended texlive-latex-extra \
             texlive-pictures texlive-science texlive-fonts-recommended texlive-fonts-extra \
             texlive-lang-other fonts-liberation
+      # both editions at once (separate build folders), instead of one after the other
       - name: Compile buku-guru.pdf and buku-siswa.pdf
+        if: steps.cache.outputs.cache-hit != 'true'
         working-directory: content/osn-sma/buku
-        run: sh build.sh
+        run: |
+          EDISI=guru sh build.sh & g=$!
+          EDISI=siswa sh build.sh & s=$!
+          wait $g; a=$?
+          wait $s; b=$?
+          exit $((a | b))
       - uses: actions/upload-artifact@v4
         with:
           name: book-pdf
@@ -56,12 +78,6 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Install LaTeX (for TikZ figures)
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends \
-            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
-            texlive-pictures texlive-science texlive-fonts-recommended dvisvgm ghostscript
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with:
@@ -77,7 +93,22 @@ jobs:
           # optional, same format: key of the paid book content (Kelas 2); keeps buyers logged in
           CONTENT_KEY_2: ${{ secrets.CONTENT_KEY_2 }}
           BOOK_PDF_DIR: pdf-in
-        run: npm run build
+        run: npm run build 2>&1 | tee build.log
+      # Every TikZ picture is cached in tikz-cache/. Install LaTeX (~1 minute) and build
+      # again only when a new picture is not in the cache yet.
+      - name: Compile new TikZ pictures
+        env:
+          TEACHERS: ${{ secrets.TEACHERS }}
+          CONTENT_KEY: ${{ secrets.CONTENT_KEY }}
+          CONTENT_KEY_2: ${{ secrets.CONTENT_KEY_2 }}
+          BOOK_PDF_DIR: pdf-in
+        run: |
+          grep -q 'not in tikz-cache' build.log || exit 0
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-pictures texlive-science texlive-fonts-recommended dvisvgm ghostscript
+          npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
