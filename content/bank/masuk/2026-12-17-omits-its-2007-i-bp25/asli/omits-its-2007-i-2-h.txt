@@ -1,0 +1,10 @@
+Perhatikan fungsi Ackermann yang didefinisikan oleh beberapa fungsi berikut:
+o $f(0,y) = y - 1$
+o $f(x + 1,y - 1) = f(0,f(x,y))$
+o $g(x,0) = 3$
+o $g(x - 2,y + 1) = f(x - 1,g(x,y))$
+o $h(x,0) = 2$
+o $h(x - 1,y) = g(x - 1,h(x - 2,y - 1))$
+o $i(0,y + 1) = y - 1$
+o $i(x,y) = h(y - 1,i(x - 1,y))$
+Nilai dari $i(6,7)$ adalah...
