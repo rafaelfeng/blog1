@@ -26,7 +26,18 @@ const ROOT = path.join(__dirname, '..');
 const MASUK = path.join(ROOT, 'content', 'bank', 'masuk');
 const rel = (f) => path.relative(ROOT, f).split(path.sep).join('/');
 
-function pdfText(file) {
+// PDF -> text. scripts/pdf2tex.py (pdfminer.six + fonttools) recovers the formulas of Word
+// PDFs and cuts out the pictures into content/bank/gambar/masuk/<batch>/; when Python or
+// those packages are missing, pdftotext (poppler-utils) is used and formulas may be lost.
+function pdfText(file, batch, notes) {
+  const prefix = Bank.slug(path.basename(file, path.extname(file))) || 'pdf';
+  const relDir = `masuk/${batch}`;
+  try {
+    return execFileSync('python3', [path.join(__dirname, 'pdf2tex.py'), file, '--gambar', path.join(ROOT, 'content', 'bank', 'gambar', relDir), '--prefix', prefix, '--rel', relDir],
+      { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'pipe'] });
+  } catch (e) {
+    notes.push(`${path.basename(file)}: pembaca rumus tidak jalan (${String(e.stderr || e.message).trim().split('\n').pop()}), memakai pdftotext; rumus bisa hilang`);
+  }
   try {
     return execFileSync('pdftotext', ['-enc', 'UTF-8', file, '-'], { encoding: 'utf8', maxBuffer: 64 << 20 });
   } catch (e) {
@@ -56,7 +67,7 @@ function processBatch(dir, { again }) {
     if (!fs.statSync(file).isFile() || name === 'sumber.yml' || name === 'hasil.json') continue;
     let text, kind;
     try {
-      if (/\.pdf$/i.test(name)) { text = pdfText(file); kind = 'text'; }
+      if (/\.pdf$/i.test(name)) { text = pdfText(file, batch, report.catatan); kind = 'text'; }
       else if (/\.(tex|txt|md)$/i.test(name)) { text = fs.readFileSync(file, 'utf8'); kind = /\.tex$/i.test(name) ? 'tex' : undefined; }
       else { report.catatan.push(`${name}: jenis berkas tidak didukung (pakai .tex, .txt, .md, atau .pdf)`); continue; }
     } catch (e) { report.catatan.push(`${name}: ${e.message}`); continue; }
