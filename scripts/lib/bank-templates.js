@@ -62,6 +62,7 @@ function attributionBox(s) {
   const rows = [
     ['Sumber', s.url ? `<a href="${e(s.url)}" rel="noopener" target="_blank">${e(s.label)}</a>` : e(s.label)],
     s.penulis && ['Penulis / pengusul', e(s.penulis)],
+    s.diskusi && ['Diskusi', `<a href="${e(s.diskusi)}" rel="noopener" target="_blank">${e(s.diskusi.replace(/^https?:\/\//, '').slice(0, 60))}</a>`],
     ['Atribusi', e(s.atribusi)],
     ['Lisensi / izin', e(s.lisensi)],
   ].filter(Boolean);
@@ -125,6 +126,7 @@ function bankProblemPage({ site, tax, p, book, chapters }) {
         <script type="application/json" data-solution-payload>${JSON.stringify({ id: p.pageId, ...p.solutionEnc })}</script>
       </section>
       ${babLinks.length ? `<p class="bank-babs">Materi terkait di buku: ${babLinks.join(' · ')}</p>` : ''}
+      ${s.diskusi ? `<p class="bank-diskusi"><a class="btn btn-ghost" href="${e(s.diskusi)}" rel="noopener" target="_blank">${/artofproblemsolving\.com/.test(s.diskusi) ? 'Diskusi soal ini di AoPS' : 'Diskusi soal ini'} ›</a></p>` : ''}
       ${attributionBox(s)}
       <div class="problem-actions"><button type="button" class="btn btn-ghost" data-mark-done>Tandai sudah dikerjakan</button></div>
     </article>`;

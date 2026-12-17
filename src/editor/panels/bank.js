@@ -231,6 +231,7 @@
               h('div.bank-row', null,
                 text(s, 'kompetisi', 'Kompetisi'), text(s, 'tahun', 'Tahun', { type: 'number' }), text(s, 'babak', 'Babak'), text(s, 'nomor', 'Nomor')),
               text(s, 'url', 'Tautan ke sumber asli'),
+              text(s, 'diskusi', 'Tautan diskusi (misalnya utas AoPS), tampil di bawah soal'),
               text(s, 'penulis', 'Penulis / pengusul soal'),
               text(s, 'atribusi', 'Atribusi (tampil di bawah soal)', { req: true }),
               text(s, 'lisensi', 'Lisensi atau izin (misalnya: izin tertulis 2026-12-20, CC BY 4.0)', { req: true }),
