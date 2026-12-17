@@ -24,10 +24,18 @@ cover:
   series: "Seri #1"
   year: 2026
 
-# Buku berbayar: Kelas 1 (semua), Kelas 2 (tanpa jawaban dan solusi), Kelas 3 (materi saja).
-# Selama aktif: false situs tetap seperti sekarang. Cara menyiapkan: supabase/README.md.
+# Buku berbayar, diperiksa manual. Kelas 2 (siswa): materi, soal, petunjuk, PDF edisi siswa.
+# Kelas 1 (guru): semuanya, termasuk jawaban, penyelesaian, dan PDF edisi guru.
+# Pembeli mengisi formulir di beli.html dan mengirim bukti transfer lewat WhatsApp; akunnya
+# dibuat di editor (tab Pembeli). aktif: false membuka seluruh buku untuk umum seperti dulu.
 jual:
-  aktif: false
-  supabase_url: ""           # https://<ref>.supabase.co
-  supabase_anon_key: ""      # kunci publik "anon" (boleh tampil di situs)
+  aktif: true
+  harga:
+    1: 200000
+    2: 125000
+  rekening:
+    bank: BCA
+    nomor: "1201091999"
+    nama: Rafael Feng
+  whatsapp: "085959651193"
   gratis: [al-manipulasi]    # bab yang tetap terbuka penuh sebagai contoh

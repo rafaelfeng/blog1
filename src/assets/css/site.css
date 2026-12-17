@@ -510,19 +510,41 @@ main.wide { padding: 0; }
 .bank-attrib dt { color: var(--c-slate); }
 .bank-attrib dd { margin: 0; }
 
-/* Paid classes (Kelas 1, 2, 3) */
+/* Paid classes (Kelas 1, 2): placeholders, account page, order page */
 .kunci-kelas { border: 1px dashed var(--c-slate); background: var(--kertas-soft); padding: 10px 14px; margin: 8px 0; font-size: .92rem; }
 .kunci-kelas p { margin: 0; }
-.akun-form { display: grid; gap: 10px; max-width: 420px; }
-.akun-form label { display: grid; gap: 3px; font-size: .9rem; }
-.akun-form input { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 3px; }
+.akun-dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0 0 10px; }
+.akun-dl dt { color: var(--c-slate); }
+.akun-dl dd { margin: 0; font-weight: 700; }
 .akun-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.akun-msg { color: var(--c-slate); min-height: 1.2em; margin: 0; }
-.akun-kelas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-.akun-card { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 14px 16px; display: flex; flex-direction: column; }
-.akun-card h3 { margin: 0 0 6px; }
-.akun-card p { margin: 0 0 10px; font-size: .92rem; }
-.akun-card .btn { margin-top: auto; }
-.akun-card.owned { border-color: var(--c-navy); }
-.akun-harga { font-weight: 700; font-size: 1.05rem !important; }
-.akun-ok { font-weight: 700; }
+.akun-stale { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--c-navy); color: #fff; padding: 10px 16px; border-radius: 3px; z-index: 50; font-size: .92rem; }
+.akun-stale a { color: #fff; }
+.teacher-badge a { font-weight: 700; }
+.beli-hero { display: grid; grid-template-columns: 200px 1fr; gap: 28px; align-items: start; margin: 10px 0 28px; }
+.beli-cover { width: 100%; height: auto; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+.beli-hero h1 { margin: 0; }
+.beli-kelas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 0 0 20px; }
+.beli-card { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--c-slate); border-radius: 3px; padding: 16px 20px; display: flex; flex-direction: column; }
+.beli-card.beli-utama { border-top-color: var(--c-navy); }
+.beli-card h2 { margin: 0; font-size: 1.3rem; }
+.beli-card h2 span { font-size: .85rem; font-weight: 400; color: var(--c-slate); margin-left: 6px; }
+.beli-harga { font-size: 1.7rem; font-weight: 700; margin: 8px 0 4px; }
+.beli-card .btn { margin-top: auto; align-self: flex-start; }
+.beli-tabel { width: 100%; border-collapse: collapse; background: #fff; margin: 0 0 26px; font-size: .95rem; }
+.beli-tabel th, .beli-tabel td { padding: 7px 12px; border-bottom: 1px solid var(--line); text-align: center; }
+.beli-tabel td:first-child, .beli-tabel th:first-child { text-align: left; }
+.beli-yes { font-weight: 700; }
+.beli-no { color: var(--c-oker); }
+.beli-cara ol { padding-left: 1.3em; }
+.beli-cara li { margin: 4px 0; }
+.beli-form { display: grid; gap: 10px; max-width: 520px; background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 16px 20px; margin: 10px 0 20px; }
+.beli-form h2 { margin: 0; }
+.beli-form label { display: grid; gap: 3px; font-size: .92rem; }
+.beli-form input, .beli-form select, .beli-form textarea { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 3px; }
+.beli-pilih { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; }
+.beli-pilih label { display: flex; gap: 8px; align-items: center; }
+.beli-hasil { max-width: 520px; background: var(--kertas-soft); border-left: 4px solid var(--c-navy); padding: 12px 20px; margin: 0 0 30px; }
+.beli-rek { font-size: 1.2rem; }
+.beli-rek strong { font-size: 1.4rem; letter-spacing: .04em; }
+@media (max-width: 640px) { .beli-hero { grid-template-columns: 1fr; } .beli-cover { max-width: 180px; } }
+

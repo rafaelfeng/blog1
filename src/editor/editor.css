@@ -275,3 +275,5 @@ td.al-l .st-cell { text-align: left; } td.al-c .st-cell { text-align: center; } 
 .intake-drafts li { margin: 3px 0; }
 .intake-review:empty { display: none; }
 .intake-review { margin-top: 16px; }
+.pembeli-kirim { margin-top: 1rem; padding: .8rem 1rem; background: var(--manila); border-radius: 4px; }
+.pembeli-kirim textarea { width: 100%; font: inherit; }

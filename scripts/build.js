@@ -22,13 +22,12 @@ const answersLib = require('./lib/answers');
 const bankTpl = require('./lib/bank-templates');
 const bankTools = require('./bank');
 const kelasLib = require('./lib/kelas');
+const akunLib = require('./lib/akun');
 
 const ROOT = path.resolve(__dirname, '..');
 const CONTENT = path.join(ROOT, 'content');
 const SRC = path.join(ROOT, 'src');
 const DIST = path.join(ROOT, 'dist');
-// paid content (site.yml jual.aktif): uploaded to the private Supabase bucket by CI
-const DIST_KELAS = path.join(ROOT, 'dist-kelas');
 const CHECK_ONLY = process.argv.includes('--check');
 
 let warnings = 0;
@@ -226,9 +225,8 @@ function loadOsnFormat(bookDir, meta, bookSlug) {
   return parts;
 }
 
-async function loadBooks(ck, site) {
+async function loadBooks(ck, k2, site) {
   const books = [];
-  fs.rmSync(DIST_KELAS, { recursive: true, force: true });
   for (const dir of fs.readdirSync(CONTENT).sort()) {
     const bookDir = path.join(CONTENT, dir);
     const bookYml = path.join(bookDir, 'book.yml');
@@ -244,8 +242,9 @@ async function loadBooks(ck, site) {
     }
     const book = { dir, source: meta.source || '', slug, title: meta.title || dir, level: meta.level || '', description: meta.description || '', order: meta.order ?? 999, version, parts };
 
-    // paid classes: move materials, problems and solutions of paid chapters to dist-kelas/
-    book.paid = kelasLib.splitBook(book, site, DIST_KELAS);
+    // paid classes: materials, problems and hints of paid chapters are encrypted with K2
+    book.kelasFiles = await kelasLib.splitBook(book, site, k2, cry.encryptText);
+    book.paid = !!book.kelasFiles;
 
     // encrypt solutions, hash answers; ids must be unique inside a book
     const seen = new Map();
@@ -336,24 +335,24 @@ function writeBank(site, bank, books) {
 // ---------------------------------------------------------------------------
 
 // Looks for buku-siswa.pdf / buku-guru.pdf in $BOOK_PDF_DIR, else in the book source folder
-// (where `sh build.sh` leaves them). The student edition is published as is; the teacher
-// edition is encrypted with the same key as the solutions.
-async function publishPdfs(book, ck) {
+// (where `sh build.sh` leaves them). The student edition is published as is (or, when the
+// book is sold, encrypted with K2); the teacher edition is encrypted with the solution key.
+async function publishPdfs(book, ck, k2) {
   book.pdf = {};
   if (!book.source) return;
   const dirs = [process.env.BOOK_PDF_DIR && path.join(process.env.BOOK_PDF_DIR, book.dir), process.env.BOOK_PDF_DIR, path.join(CONTENT, book.dir, book.source)].filter(Boolean);
   const find = (name) => dirs.map((d) => path.join(d, name)).find((f) => fs.existsSync(f));
   const out = path.join(DIST, book.slug, 'pdf');
   if (book.paid) {
-    // every edition goes to its class folder; nothing is published openly
+    // every edition is encrypted with the key of its class; the browser adds the buyer's watermark
     book.pdfPaid = {};
     for (const [name, k] of Object.entries(kelasLib.PDF_KELAS)) {
       const f = find(name);
       if (!f) continue;
-      const to = path.join(DIST_KELAS, `kelas-${k}`, 'pdf', name);
-      fs.mkdirSync(path.dirname(to), { recursive: true });
-      fs.copyFileSync(f, to);
-      book.pdfPaid[k] = `kelas-${k}/pdf/${name}`;
+      fs.mkdirSync(out, { recursive: true });
+      const aad = `pdf${k}:${book.slug}`;
+      fs.writeFileSync(path.join(out, `${name}.enc`), await cry.encryptBytes(k === 1 ? ck : k2, fs.readFileSync(f), aad));
+      book.pdfPaid[k] = { src: `pdf/${name}.enc`, aad, file: `${book.slug}-${name}` };
     }
     if (!Object.keys(book.pdfPaid).length) log('warn', book.slug, 'no book PDFs found for the paid classes');
     return;
@@ -409,8 +408,10 @@ function copyDir(from, to) {
 
 async function main() {
   const site = yaml.load(fs.readFileSync(path.join(ROOT, 'site.yml'), 'utf8'));
-  const ck = await cry.makeContentKey(process.env.CONTENT_KEY);
-  const books = await loadBooks(ck, site);
+  site.kelas = kelasLib.config(site);
+  const ck = await cry.makeContentKey(process.env.CONTENT_KEY);      // K1: solutions, teacher PDF
+  const k2 = await cry.makeContentKey(process.env.CONTENT_KEY_2);    // K2: paid book content (Kelas 2)
+  const books = await loadBooks(ck, k2, site);
   const bank = await loadBank(ck);
   site.hasBank = !!(bank && bank.published.length);
   const chaptersOf = (b) => b.parts.flatMap((p) => p.chapters);
@@ -462,24 +463,23 @@ async function main() {
     fs.copyFileSync(path.join(CONTENT, rel), to);
   }
 
-  const wrapped = [];
-  for (const [u, pw] of Object.entries(teachers || {})) {
-    if (String(pw).length < 10) log('warn', 'teachers', `password for "${u}" is shorter than 10 characters`);
-    wrapped.push(await cry.wrapForTeacher(ck, u, String(pw)));
-  }
-  fs.writeFileSync(path.join(DIST, 'assets', 'teachers.json'), JSON.stringify(wrapped));
+  // accounts: teachers (TEACHERS secret, Kelas 1) and buyers (content/akun/pembeli.yml)
+  const buyers = akunLib.readBuyers(ROOT);
+  const wrapped = await akunLib.buildAccounts({ teachers, buyers, keys: { k1: ck.raw, k2: k2.raw }, warn: (m) => log('warn', 'akun', m) });
+  fs.writeFileSync(path.join(DIST, 'assets', 'akun.json'), JSON.stringify(wrapped));
   fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 
   write('login.html', tpl.loginPage({ site }));
-  site.kelas = kelasLib.config(site);
-  if (site.kelas.aktif) {
-    // Supabase client (MIT) for accounts and the paid classes
-    fs.copyFileSync(path.join(ROOT, 'node_modules', '@supabase', 'supabase-js', 'dist', 'umd', 'supabase.js'), path.join(DIST, 'assets', 'vendor', 'supabase.js'));
-    write('akun.html', tpl.accountPage({ site, books }));
-    if (!site.kelas.url || !site.kelas.anon) log('warn', 'site.yml', 'jual.aktif is true but jual.supabase_url / supabase_anon_key are empty');
+  // pdf-lib (MIT): stamps the reader's name on downloaded book PDFs
+  fs.copyFileSync(path.join(ROOT, 'node_modules', 'pdf-lib', 'dist', 'pdf-lib.min.js'), path.join(DIST, 'assets', 'vendor', 'pdf-lib.min.js'));
+  for (const book of books) for (const f of book.kelasFiles || []) {
+    fs.mkdirSync(path.dirname(path.join(DIST, f.rel)), { recursive: true });
+    fs.writeFileSync(path.join(DIST, f.rel), f.data);
   }
 
-  for (const book of books) await publishPdfs(book, ck);
+  for (const book of books) await publishPdfs(book, ck, k2);
+  write('akun.html', tpl.accountPage({ site, books }));
+  if (site.kelas.aktif) write('beli.html', tpl.buyPage({ site, books }));
   if (bank) writeBank(site, bank, books);
   write('index.html', tpl.homePage({ site, books }));
   for (const book of books) {
@@ -550,8 +550,8 @@ async function main() {
     }
   }
 
-  if (site.kelas && site.kelas.aktif) console.log(`Paid classes: content in dist-kelas/ (upload with node scripts/upload-kelas.js)`);
-  console.log(`Built ${books.length} books, ${count} problems, ${wrapped.length} teacher accounts → dist/  (${errors} errors, ${warnings} warnings)`);
+  if (site.kelas.aktif) console.log(`Paid classes on: ${books.reduce((n, b) => n + (b.kelasFiles || []).length, 0)} encrypted files, ${buyers.length} buyer accounts.`);
+  console.log(`Built ${books.length} books, ${count} problems, ${wrapped.length} accounts → dist/  (${errors} errors, ${warnings} warnings)`);
   if (errors) process.exit(1);
 }
 

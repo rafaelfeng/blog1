@@ -29,7 +29,7 @@ function layout({ site, rel, title, body, bodyClass = '', print = false, book = 
 ${print ? `<link rel="stylesheet" href="${rel}assets/css/print-page.css">` : ''}
 <link rel="icon" href="${rel}assets/favicon.svg">
 </head>
-<body class="${bodyClass}${site.protect_content ? ' protect' : ''}" data-root="${rel}" data-site-name="${e(site.organization || site.title)}"${book ? ` data-book="${e(book.slug)}"` : ''}${site.kelas && site.kelas.aktif ? ` data-sb-url="${e(site.kelas.url)}" data-sb-key="${e(site.kelas.anon)}"` : ''}>
+<body class="${bodyClass}${site.protect_content ? ' protect' : ''}" data-root="${rel}" data-site-name="${e(site.organization || site.title)}"${book ? ` data-book="${e(book.slug)}"` : ''}>
 ${print ? '' : `<div class="latar" aria-hidden="true"><img src="${rel}assets/img/latar.svg" alt="" decoding="async"></div>`}
 ${print ? '' : header(site, rel, book)}
 ${print ? '' : '<div class="print-blocked">Halaman ini tidak dicetak langsung. Gunakan tombol “Cetak / PDF” di situs: halamannya dibuat sebagai gambar dengan tanda air.</div>'}
@@ -40,9 +40,9 @@ ${print ? '' : footer(site)}
 ${print ? `<script src="${rel}assets/vendor/html-to-image.js"></script>
 <script src="${rel}assets/js/print-image.js"></script>` : ''}
 <script src="${rel}assets/js/answers.js"></script>
+<script src="${rel}assets/js/akun.js"></script>
+<script src="${rel}assets/js/kelas.js"></script>
 <script src="${rel}assets/js/app.js"></script>
-${site.kelas && site.kelas.aktif ? `<script src="${rel}assets/vendor/supabase.js"></script>
-<script src="${rel}assets/js/kelas.js"></script>` : ''}
 </body>
 </html>
 `;
@@ -56,9 +56,9 @@ function header(site, rel, book) {
       ${book ? `<a href="${rel}${book.slug}/index.html">Daftar Bab</a>` : ''}
       <a href="${rel}index.html">Buku</a>
       ${site.hasBank ? `<a href="${rel}bank/index.html">Bank Soal</a>` : ''}
-      ${site.kelas && site.kelas.aktif ? `<a href="${rel}akun.html" data-akun-nav>Akun</a>` : ''}
-      <a class="teacher-link" href="${rel}login.html" data-login-link>Masuk Guru</a>
-      <span class="teacher-badge" hidden data-teacher-badge>Edisi Guru <button type="button" class="linklike" data-logout>Keluar</button></span>
+      ${site.kelas && site.kelas.aktif ? `<a href="${rel}beli.html" data-beli-nav>Beli Buku</a>` : ''}
+      <a class="teacher-link" href="${rel}login.html" data-login-link>Masuk</a>
+      <span class="teacher-badge" hidden data-teacher-badge><a href="${rel}akun.html" data-akun-label>Akun</a> <button type="button" class="linklike" data-logout>Keluar</button></span>
     </nav>
   </div>
 </header>`;
@@ -67,7 +67,7 @@ function header(site, rel, book) {
 function footer(site) {
   return `<footer class="footer"><div class="container footer-inner">
     <div><strong>${e(site.title)}</strong><br>© ${new Date().getFullYear()} ${e(site.author || site.organization || site.title)}. Soal, petunjuk, dan solusi hanya untuk keperluan pelatihan.</div>
-    <nav class="footer-links"><a href="{{ROOT}}index.html">Beranda</a><a href="{{ROOT}}login.html">Masuk guru</a></nav>
+    <nav class="footer-links"><a href="{{ROOT}}index.html">Beranda</a>${site.kelas && site.kelas.aktif ? '<a href="{{ROOT}}beli.html">Beli buku</a>' : ''}<a href="{{ROOT}}akun.html">Akun</a></nav>
   </div></footer>`;
 }
 
@@ -108,7 +108,7 @@ function homePage({ site, books }) {
     ['§', 'Materi lengkap', `Teori, ${fmt(totalTeorema)} teorema dan definisi, serta ${fmt(totalContoh)} contoh soal dengan penyelesaian, langsung dari buku.`],
     ['★', 'Latihan bertingkat', `${fmt(totalSoal)} soal dari OSK, OSP, OSN dan kompetisi internasional, ditandai Dasar, Menengah, dan Lanjut.`],
     ['?', 'Petunjuk bertahap', 'Petunjuk dibuka satu per satu, dari dorongan kecil sampai langkah kunci, sehingga siswa tetap berpikir sendiri.'],
-    ['✓', 'Solusi untuk guru', 'Jawaban dan penyelesaian lengkap hanya terbuka bagi akun guru, terenkripsi di situs.'],
+    ['✓', 'Solusi untuk guru', 'Jawaban dan penyelesaian lengkap hanya terbuka bagi akun Kelas 1 (guru), terenkripsi di situs.'],
     ['↧', 'Cetak dan PDF', 'Lembar latihan per bab dicetak dengan tata letak buku, bertanda air dan bernomor unik.'],
     ['⏱', 'Simulasi dan cek jawaban', `Paket soal acak dan simulasi berwaktu. ${fmt(chapters.reduce((s, c) => s + c.problems.filter((p) => p.answerHash).length, 0))} soal isian bisa diperiksa jawabannya langsung.`],
   ].map(([icon, t, d]) => `<div class="fp-feature"><span class="fp-icon" aria-hidden="true">${icon}</span><h3>${t}</h3><p>${d}</p></div>`).join('');
@@ -176,8 +176,11 @@ function homePage({ site, books }) {
 
   <section class="fp-closing">
     <div class="container fp-closing-inner">
-      <div><h2>Untuk guru dan pembina</h2><p>Masuk sebagai guru untuk membuka semua penyelesaian, mencetak lembar soal dengan solusi, dan mengunduh edisi guru.</p></div>
-      <div class="fp-cta"><a class="btn fp-btn-light" href="login.html">Masuk guru</a><a class="fp-link fp-link-light" href="${book.slug}/index.html">Lihat daftar bab ›</a></div>
+      ${site.kelas && site.kelas.aktif
+    ? `<div><h2>Miliki bukunya</h2><p>Kelas 2 (siswa, Rp${Number(site.kelas.harga[2]).toLocaleString('id-ID')}): semua materi, soal, dan petunjuk. Kelas 1 (guru, Rp${Number(site.kelas.harga[1]).toLocaleString('id-ID')}): ditambah jawaban dan penyelesaian lengkap. Sekali bayar, seumur hidup.</p></div>
+      <div class="fp-cta"><a class="btn fp-btn-light" href="beli.html">Beli buku</a><a class="fp-link fp-link-light" href="login.html">Sudah punya akun? Masuk ›</a></div>`
+    : `<div><h2>Untuk guru dan pembina</h2><p>Masuk sebagai guru untuk membuka semua penyelesaian, mencetak lembar soal dengan solusi, dan mengunduh edisi guru.</p></div>
+      <div class="fp-cta"><a class="btn fp-btn-light" href="login.html">Masuk guru</a><a class="fp-link fp-link-light" href="${book.slug}/index.html">Lihat daftar bab ›</a></div>`}
     </div>
   </section>`;
   return layout({ site, rel: '', title: site.title, bodyClass: 'home front', body, wide: true, book });
@@ -231,21 +234,27 @@ function bookPage({ site, book }) {
   });
 }
 
-function pdfBlock(book) {
+// Book PDFs. Encrypted editions are opened in the browser after login and stamped with
+// the reader's name (src/assets/js/kelas.js).
+function pdfButton(src, kelas, aad, file, label, extra = '') {
+  return `<button class="btn${kelas === 1 ? ' btn-teacher' : ''}" type="button" data-pdf-src="${e(src)}" data-kelas="${kelas}" data-aad="${e(aad)}" data-filename="${e(file)}"${extra}>${label}</button>`;
+}
+function pdfBlock(book, { rel = '' } = {}) {
+  const ver = book.version ? `, versi ${e(book.version)}` : '';
   if (book.pdfPaid && Object.keys(book.pdfPaid).length) {
-    const names = { 1: 'Edisi lengkap (Kelas 1)', 2: 'Edisi siswa (Kelas 2)', 3: 'Edisi materi (Kelas 3)' };
+    const names = { 1: 'Edisi guru (Kelas 1)', 2: 'Edisi siswa (Kelas 2)' };
     return `<div class="pdf-downloads">
-      <span class="pdf-label">Buku (PDF${book.version ? `, versi ${e(book.version)}` : ''})</span>
-      ${Object.entries(book.pdfPaid).map(([k, src]) => `<button class="btn btn-ghost" type="button" data-pdf-src="${e(src)}" data-kelas="${k}">${names[k]}</button>`).join('')}
-      <a class="pdf-label" href="{{ROOT}}akun.html">Beli atau masuk ›</a>
+      <span class="pdf-label">Buku (PDF${ver})</span>
+      ${[2, 1].filter((k) => book.pdfPaid[k]).map((k) => { const x = book.pdfPaid[k]; return pdfButton(`${rel}${x.src}`, k, x.aad, x.file, names[k]); }).join('')}
+      <span class="pdf-label">Diberi nama pemilik saat diunduh.</span>
     </div>`;
   }
   const p = book.pdf || {};
   if (!p.siswa && !p.guru) return '';
   return `<div class="pdf-downloads">
-      <span class="pdf-label">Buku lengkap (PDF${book.version ? `, versi ${e(book.version)}` : ''})</span>
-      ${p.siswa ? `<a class="btn" href="${p.siswa}" download>Unduh Edisi Siswa</a>` : ''}
-      ${p.guru ? `<button class="btn btn-teacher teacher-only" hidden data-guru-pdf="${p.guru}" data-aad="pdf:${e(book.slug)}" data-filename="${e(book.slug)}-buku-guru.pdf">Unduh Edisi Guru</button>` : ''}
+      <span class="pdf-label">Buku lengkap (PDF${ver})</span>
+      ${p.siswa ? `<a class="btn" href="${rel}${p.siswa}" download>Unduh Edisi Siswa</a>` : ''}
+      ${p.guru ? pdfButton(`${rel}${p.guru}`, 1, `pdf:${book.slug}`, `${book.slug}-buku-guru.pdf`, 'Unduh Edisi Guru', ' data-only-allowed hidden') : ''}
     </div>`;
 }
 
@@ -374,18 +383,15 @@ function problemPage({ site, book, chapter, problem, prev, next }) {
         <p class="hints-note">Coba dulu sendiri. Jika buntu, buka petunjuk pertama; petunjuk berikutnya biasanya lebih kuat.</p>
         <div class="protectable">${hints}</div>
       </section>` : ''}
-      ${p.solutionPaid ? `<section class="solution-area" id="solusi">
-        <h2 class="solusi-title">Solusi</h2>
-        <div class="kunci-kelas" data-kelas="1" data-src="${e(p.solutionPaid)}" data-key="${e(p.slug)}"><p><strong>Jawaban dan penyelesaian untuk pemilik Kelas 1.</strong> <a href="${rel}akun.html" data-akun-link>Masuk atau beli</a></p></div>
-      </section>` : `<section class="solution-area" id="solusi">
+      <section class="solution-area" id="solusi">
         <h2 class="solusi-title">Solusi</h2>
         <div class="solution-locked" data-solution-locked>
-          <p><strong>Solusi hanya untuk guru.</strong> Masuk dengan akun guru untuk melihat jawaban dan penyelesaian lengkap.</p>
-          <a class="btn" href="${rel}login.html" data-login-return>Masuk Guru</a>
+          <p><strong>Jawaban dan penyelesaian untuk guru (Kelas 1).</strong> Masuk dengan akun Kelas 1 untuk melihatnya.</p>
+          <a class="btn" href="${rel}login.html" data-login-return>Masuk</a>${site.kelas && site.kelas.aktif ? ` <a class="btn btn-ghost" href="${rel}beli.html?kelas=1">Beli Kelas 1</a>` : ''}
         </div>
         <div class="solution-content protectable" data-solution hidden></div>
         <script type="application/json" data-solution-payload>${JSON.stringify({ id: p.id, ...p.solutionEnc })}</script>
-      </section>`}
+      </section>
       <div class="problem-actions">
         <button type="button" class="btn btn-ghost" data-mark-done>Tandai sudah dikerjakan</button>
         <a class="btn btn-ghost" href="print.html">Cetak / Simpan PDF</a>
@@ -405,14 +411,17 @@ function printPage({ site, book, rel, heading, chapterNumber, items, backHref })
       <div class="soal-num"><span class="num">${e(p.number)}</span>${stars(p.level)}${p.uraian ? '<span class="pen">✒</span>' : ''}</div>
       <div class="soal-body">${withSource(p)}</div>
     </li>`).join('\n');
-  const petunjuk = items.filter((p) => p.hintsHtml.length).map((p) => `<div class="pp-pet">
+  const petunjuk = items.filter((p) => p.hintsHtml.length || p.hintCount).map((p) => (p.hintsHtml.length ? `<div class="pp-pet">
       <span class="pp-pet-num">${e(p.number)}</span>
       <div>${p.hintsHtml.map((h, k) => `<p>${p.hintsHtml.length > 1 ? `<strong>(${k + 1})</strong> ` : ''}${h}</p>`).join('')}</div>
-    </div>`).join('\n');
+    </div>` : `<div class="pp-pet" data-paid-hint-of="${e(p.slug)}" data-src="${e(p.paidSrc)}" hidden>
+      <span class="pp-pet-num">${e(p.number)}</span>
+      <div data-hint-body></div>
+    </div>`)).join('\n');
   const solusi = items.map((p) => `<div class="pp-sol">
       <div class="pp-sol-head"><strong>Soal ${e(p.number)}</strong> ${stars(p.level)}${p.uraian ? ' <span class="pen">✒</span>' : ''}</div>
-      ${p.solutionPaid ? `<div class="kunci-kelas" data-kelas="1" data-src="${e(p.solutionPaid)}" data-key="${e(p.slug)}"></div>` : `<div data-solution></div>
-      <script type="application/json" data-solution-payload>${JSON.stringify({ id: p.id, ...p.solutionEnc })}</script>`}
+      <div data-solution></div>
+      <script type="application/json" data-solution-payload>${JSON.stringify({ id: p.id, ...p.solutionEnc })}</script>
     </div>`).join('\n');
 
   return layout({
@@ -464,21 +473,22 @@ function printPage({ site, book, rel, heading, chapterNumber, items, backHref })
 }
 
 function loginPage({ site }) {
+  const jual = site.kelas && site.kelas.aktif;
   return layout({
     site,
     rel: '',
-    title: 'Masuk Guru',
+    title: 'Masuk',
     bodyClass: 'login-page',
     body: `<section class="login-card">
-      <h1>Masuk Guru</h1>
-      <p>Jawaban dan penyelesaian terbuka setelah Anda masuk. Siswa dapat membuka semua soal dan petunjuk tanpa akun.</p>
+      <h1>Masuk</h1>
+      <p>${jual ? 'Untuk pemilik buku (Kelas 1 dan Kelas 2) dan guru. Setelah masuk, isi buku sesuai kelas Anda terbuka di situs ini.' : 'Jawaban dan penyelesaian terbuka setelah Anda masuk dengan akun guru.'}</p>
       <form data-login-form>
-        <label>Nama pengguna <input name="username" autocomplete="username" required></label>
+        <label>Nama pengguna <input name="username" autocomplete="username" autocapitalize="none" required></label>
         <label>Kata sandi <input name="password" type="password" autocomplete="current-password" required></label>
         <button class="btn" type="submit">Masuk</button>
         <p class="login-msg" data-login-msg aria-live="polite"></p>
       </form>
-      <p class="login-note">Akun dibuat oleh admin situs. Anda tetap masuk di tab ini sampai tab ditutup atau Anda keluar.</p>
+      <p class="login-note">Akun dibuat oleh admin setelah pembayaran diperiksa${jual ? '. Belum punya? <a href="beli.html">Beli buku</a>' : ''}. Anda tetap masuk di perangkat ini sampai Anda keluar; di komputer bersama, jangan lupa keluar.</p>
     </section>`,
   });
 }
@@ -487,37 +497,122 @@ function loginPage({ site }) {
 // Tools: index of sources, random practice sets and timed mock exams
 // ---------------------------------------------------------------------------
 
-// Account page for the paid classes (site.yml jual.aktif): sign in, own class, buy or upgrade.
+// Account page: who is logged in, their class, and the book PDFs with their name.
 function accountPage({ site, books }) {
-  const book = books.find((b) => b.paid) || books[0] || {};
+  const jual = site.kelas && site.kelas.aktif;
+  const pdfs = books.map((b) => pdfBlock(b, { rel: `${b.slug}/` }).replace(/data-pdf-src/g, 'data-only-allowed data-pdf-src')).join('');
   return layout({
     site, rel: '', title: 'Akun', bodyClass: 'tool-page akun-page',
     body: `<nav class="crumbs"><a href="index.html">Beranda</a> › Akun</nav>
-    <h1>Akun dan kelas buku</h1>
-    <div class="akun-status" data-akun-status aria-live="polite"></div>
-    <section class="akun-masuk" data-akun-masuk hidden>
-      <h2>Masuk atau daftar</h2>
-      <form class="akun-form" data-akun-form>
-        <label>Email <input type="email" name="email" autocomplete="email" required></label>
-        <label>Kata sandi <input type="password" name="password" autocomplete="current-password" minlength="8"></label>
-        <div class="akun-actions">
-          <button class="btn" type="submit" name="aksi" value="masuk">Masuk</button>
-          <button class="btn btn-ghost" type="submit" name="aksi" value="daftar">Daftar akun baru</button>
-          <button class="linklike" type="submit" name="aksi" value="tautan">Kirim tautan masuk ke email (tanpa kata sandi)</button>
-        </div>
-        <p class="akun-msg" data-akun-msg aria-live="polite"></p>
-      </form>
+    <h1>Akun</h1>
+    <section data-akun-in hidden>
+      <div class="akun-status" data-akun-status></div>
+      ${pdfs ? `<h2>Unduh buku</h2><p class="muted">Setiap halaman PDF diberi nama, sekolah, email, dan ID akun Anda. Mohon tidak menyebarkannya.</p>${pdfs}` : ''}
+      <p><button type="button" class="btn btn-ghost" data-logout>Keluar</button></p>
     </section>
-    <section class="akun-produk">
-      <h2>Kelas ${e(book.title || 'buku')}</h2>
-      <p class="tool-lead">Pilih isi yang Anda perlukan. Pemilik kelas yang lebih kecil cukup membayar selisihnya untuk naik kelas. Pembayaran lewat Midtrans (QRIS, transfer bank / virtual account, dompet digital, kartu).</p>
-      <div class="akun-kelas" data-akun-produk><p class="muted">Memuat daftar kelas…</p></div>
-    </section>
-    <section class="akun-riwayat" data-akun-riwayat hidden>
-      <h2>Riwayat pembelian</h2>
-      <ol data-akun-pesanan></ol>
+    <section data-akun-out>
+      <p>Anda belum masuk.</p>
+      <p class="akun-actions"><a class="btn" href="login.html">Masuk</a>${jual ? '<a class="btn btn-ghost" href="beli.html">Beli buku</a>' : ''}</p>
     </section>`,
   });
+}
+
+// Promotion and order page (site.yml jual). The order goes by WhatsApp with the transfer proof;
+// the account is made by hand in the editor (tab Pembeli).
+function buyPage({ site, books }) {
+  const k = site.kelas;
+  const book = books.find((b) => b.paid) || books[0];
+  const chapters = book ? book.parts.flatMap((p) => p.chapters) : [];
+  const fmt = (n) => Number(n).toLocaleString('id-ID');
+  const totalSoal = chapters.reduce((s, c) => s + c.problems.length, 0);
+  const count = (re) => chapters.reduce((s, c) => s + ((c.materiFull || c.materiHtml || '').match(re) || []).length, 0);
+  const totalContoh = count(/class="thm thm-soal"/g);
+  const withHints = chapters.reduce((s, c) => s + c.problems.filter((p) => p.hintsHtml.length || p.hintCount).length, 0);
+  const free = chapters.filter((c) => !c.paid);
+  const cover = { title: book ? book.title : '', ...(site.cover || {}) };
+  const bookName = [cover.title, cover.subtitle].filter(Boolean).join(': ');
+  const rek = k.rekening || {};
+  const wa = k.whatsapp;
+  const waShown = String((site.jual || {}).whatsapp || wa);
+  const rp = (n) => `Rp${fmt(n)}`;
+  const yes = '<span class="beli-yes">✓</span>', no = '<span class="beli-no">–</span>';
+  const rows = [
+    ['Materi semua bab, teorema, dan contoh soal', yes, yes],
+    [`${fmt(totalSoal)} soal latihan bertingkat`, yes, yes],
+    ['Petunjuk bertahap', yes, yes],
+    ['PDF edisi siswa, diberi nama pemilik', yes, yes],
+    ['Cetak lembar latihan per bab', yes, yes],
+    ['Jawaban dan penyelesaian lengkap', no, yes],
+    ['PDF edisi guru (dengan penyelesaian)', no, yes],
+    ['Lembar cetak dengan solusi', no, yes],
+  ];
+  const config = { buku: bookName, harga: k.harga, rekening: rek, whatsapp: wa };
+  const body = `<nav class="crumbs"><a href="index.html">Beranda</a> › Beli buku</nav>
+  <section class="beli-hero">
+    <img class="beli-cover" src="assets/img/sampul.jpg" alt="Sampul buku" width="297" height="422">
+    <div>
+      <h1>${e(cover.title)}</h1>
+      <p class="fp-subtitle">${e(cover.subtitle || '')}</p>
+      <p class="tool-lead">Buku latihan olimpiade matematika SMA karya ${e(site.author || '')}: ${chapters.length} bab materi, ${fmt(totalContoh)} contoh soal dengan penyelesaian, dan ${fmt(totalSoal)} soal latihan dari OSK, OSP, OSN, dan kompetisi internasional, ${fmt(withHints)} di antaranya dengan petunjuk bertahap. Dibaca langsung di situs ini, lengkap dengan fitur latihannya, dan diunduh sebagai PDF.</p>
+      <p>Pembelian sekali, berlaku seumur hidup, termasuk pembaruan buku.${free.length ? ` Coba dulu gratis: ${free.map((c) => `<a href="${book.slug}/${c.slug}/${c.materiHtml ? 'materi' : 'index'}.html">Bab ${c.number} ${e(c.title)}</a>`).join(', ')}.` : ''}</p>
+    </div>
+  </section>
+
+  <section class="beli-kelas">
+    <div class="beli-card">
+      <h2>Kelas 2 <span>siswa</span></h2>
+      <p class="beli-harga">${rp(k.harga[2])}</p>
+      <p>Semua materi, soal, dan petunjuk, untuk belajar mandiri.</p>
+      <button class="btn" type="button" data-pilih-kelas="2">Pilih Kelas 2</button>
+    </div>
+    <div class="beli-card beli-utama">
+      <h2>Kelas 1 <span>guru dan pembina</span></h2>
+      <p class="beli-harga">${rp(k.harga[1])}</p>
+      <p>Semua isi Kelas 2, ditambah jawaban dan penyelesaian lengkap.</p>
+      <button class="btn" type="button" data-pilih-kelas="1">Pilih Kelas 1</button>
+    </div>
+  </section>
+
+  <table class="beli-tabel">
+    <thead><tr><th></th><th>Kelas 2</th><th>Kelas 1</th></tr></thead>
+    <tbody>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody>
+  </table>
+
+  <section class="beli-cara">
+    <h2>Cara membeli</h2>
+    <ol>
+      <li>Isi formulir di bawah.</li>
+      <li>Transfer sesuai harga kelas ke <strong>${e(rek.bank || '')} ${e(rek.nomor || '')}</strong> a.n. <strong>${e(rek.nama || '')}</strong>.</li>
+      <li>Tekan <em>Kirim lewat WhatsApp</em>: pesan berisi data Anda terbuka untuk nomor ${e(waShown)}. Lampirkan foto bukti transfer, lalu kirim.</li>
+      <li>Setelah pembayaran diperiksa, Anda menerima nama pengguna dan kata sandi lewat WhatsApp (biasanya dalam 1×24 jam).</li>
+    </ol>
+  </section>
+
+  <form class="beli-form" data-beli-form>
+    <h2>Formulir pembelian</h2>
+    <fieldset class="beli-pilih"><legend>Kelas</legend>
+      <label><input type="radio" name="kelas" value="2" required> Kelas 2 (siswa), ${rp(k.harga[2])}</label>
+      <label><input type="radio" name="kelas" value="1"> Kelas 1 (guru), ${rp(k.harga[1])}</label>
+    </fieldset>
+    <label>Nama lengkap <input name="nama" required autocomplete="name"></label>
+    <label>Email <input name="email" type="email" required autocomplete="email"></label>
+    <label>No. WhatsApp <input name="wa" type="tel" required autocomplete="tel" placeholder="08…"></label>
+    <label>Sekolah / lembaga <input name="sekolah" required autocomplete="organization"></label>
+    <label>Kota / provinsi <input name="kota" required></label>
+    <label>Saya <select name="peran"><option>Siswa</option><option>Guru / pembina</option><option>Orang tua</option><option>Lainnya</option></select></label>
+    <label>Catatan (tidak wajib) <textarea name="catatan" rows="2"></textarea></label>
+    <p class="muted">Nama, sekolah, dan email Anda dicetak pada setiap halaman PDF yang Anda unduh. Data hanya dipakai untuk akun ini.</p>
+    <button class="btn" type="submit">Lanjut</button>
+  </form>
+  <section class="beli-hasil" data-beli-hasil hidden>
+    <h2>Transfer dan kirim bukti</h2>
+    <p>Transfer <strong data-beli-harga></strong> ke:</p>
+    <p class="beli-rek"><span>${e(rek.bank || '')}</span> <strong>${e(rek.nomor || '')}</strong> <span>a.n. ${e(rek.nama || '')}</span></p>
+    <p>Lalu kirim data dan bukti transfer lewat WhatsApp. Pesannya sudah terisi; tinggal lampirkan foto bukti transfer.</p>
+    <p><a class="btn" data-beli-wa href="https://wa.me/${e(wa)}" target="_blank" rel="noopener">Kirim lewat WhatsApp</a></p>
+  </section>
+  <script type="application/json" data-beli-config>${JSON.stringify(config).replace(/</g, '\\u003c')}</script>`;
+  return layout({ site, rel: '', title: 'Beli buku', bodyClass: 'tool-page beli-page', body });
 }
 
 function toolLinks(rel, book, active) {
@@ -598,6 +693,7 @@ function practicePage({ site, book }) {
 }
 
 module.exports = {
+  buyPage,
   accountPage,
   layout, stars, typeMark, LEVEL_NAME, LEVEL_HINT,
   sourcePage, practicePage, toolLinks, materiPage, homePage, bookPage, chapterPage, problemPage, printPage, loginPage };

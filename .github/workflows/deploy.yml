@@ -40,7 +40,6 @@ jobs:
           path: |
             content/osn-sma/buku/buku-guru.pdf
             content/osn-sma/buku/buku-siswa.pdf
-            content/osn-sma/buku/buku-materi.pdf
           retention-days: 3
       - name: Show the end of the LaTeX log if something failed
         if: failure()
@@ -75,13 +74,10 @@ jobs:
           TEACHERS: ${{ secrets.TEACHERS }}
           # optional: keeps teachers logged in across deploys (32 random bytes, base64)
           CONTENT_KEY: ${{ secrets.CONTENT_KEY }}
+          # optional, same format: key of the paid book content (Kelas 2); keeps buyers logged in
+          CONTENT_KEY_2: ${{ secrets.CONTENT_KEY_2 }}
           BOOK_PDF_DIR: pdf-in
         run: npm run build
-      - name: Upload paid classes to Supabase (only when site.yml jual.aktif is true)
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: node scripts/upload-kelas.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

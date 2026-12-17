@@ -1,10 +1,9 @@
-// Browser side: teacher login, decrypting solutions, hints, answer checks,
+// Browser side: solutions for Kelas 1 (login in akun.js), hints, answer checks,
 // filters, progress and the print page options. No libraries needed.
 (function () {
   'use strict';
 
   var ROOT = document.body.getAttribute('data-root') || '';
-  var KEY_STORE = 'pb.teacherKey';
   var SOLVED_STORE = 'pb.solved';
   var enc = new TextEncoder();
   var dec = new TextDecoder();
@@ -12,39 +11,15 @@
   function $(sel, el) { return (el || document).querySelector(sel); }
   function $all(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
   function fromB64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
-  function toB64(u) { var s = ''; u = new Uint8Array(u); for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
   function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
   function sha256Hex(text) { return crypto.subtle.digest('SHA-256', enc.encode(text)).then(hex); }
 
-  // ---------------------------------------------------------------- teacher key
-  function getKeyRaw() { try { return sessionStorage.getItem(KEY_STORE); } catch (e) { return null; } }
-  function setKeyRaw(v) { try { if (v) sessionStorage.setItem(KEY_STORE, v); else sessionStorage.removeItem(KEY_STORE); } catch (e) {} }
-  function isTeacher() { return !!getKeyRaw(); }
-
-  function importContentKey() {
-    var raw = getKeyRaw();
-    if (!raw) return Promise.resolve(null);
-    return crypto.subtle.importKey('raw', fromB64(raw), 'AES-GCM', false, ['decrypt']);
-  }
-
-  function login(username, password) {
-    return fetch(ROOT + 'assets/teachers.json', { cache: 'no-store' })
-      .then(function (r) { return r.json(); })
-      .then(function (list) {
-        return sha256Hex('teacher:' + username.trim().toLowerCase()).then(function (u) {
-          var entry = list.filter(function (t) { return t.u === u; })[0];
-          if (!entry) throw new Error('bad');
-          return crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey'])
-            .then(function (base) {
-              return crypto.subtle.deriveKey(
-                { name: 'PBKDF2', salt: fromB64(entry.salt), iterations: entry.iter, hash: 'SHA-256' },
-                base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-            })
-            .then(function (kek) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(entry.iv) }, kek, fromB64(entry.key)); })
-            .then(function (ck) { setKeyRaw(toB64(ck)); try { sessionStorage.setItem('pb.teacherName', username.trim()); } catch (e) {} });
-        });
-      });
-  }
+  // ---------------------------------------------------------------- account (akun.js)
+  var Akun = window.PBAkun;
+  // Kelas 1 (teachers and Kelas 1 buyers) holds the solution key
+  function isTeacher() { var a = Akun.get(); return !!(a && a.k1); }
+  function importContentKey() { return Akun.key('k1'); }
+  function login(username, password) { return Akun.login(username, password); }
 
   function decryptPayload(key, payload) {
     if (!payload || !payload.ct) return Promise.resolve(null);
@@ -70,44 +45,27 @@
         });
       }));
     }).then(function () { return true; }, function () {
-      // key from an older build: ask the teacher to log in again
-      setKeyRaw(null);
+      // key from an older build: ask to log in again
+      Akun.stale();
       updateTeacherUi();
       return false;
     });
   }
 
   function updateTeacherUi() {
-    var t = isTeacher();
-    $all('[data-login-link]').forEach(function (a) { a.hidden = t; });
-    $all('[data-teacher-badge]').forEach(function (b) { b.hidden = !t; });
+    var t = isTeacher(), a = Akun.get();
+    $all('[data-login-link]').forEach(function (x) { x.hidden = !!a; });
+    $all('[data-teacher-badge]').forEach(function (b) {
+      b.hidden = !a;
+      var n = b.querySelector('[data-akun-label]');
+      if (n && a) n.textContent = Akun.label();
+    });
     $all('[data-opt-solutions-wrap]').forEach(function (w) { w.hidden = !t; });
     $all('.teacher-only').forEach(function (w) { w.hidden = !t; });
   }
 
-  // Teacher edition PDF: fetch the encrypted file, decrypt in the browser, hand it over as a download.
-  $all('[data-guru-pdf]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var label = b.textContent;
-      b.disabled = true; b.textContent = 'Menyiapkan PDF…';
-      Promise.all([importContentKey(), fetch(b.getAttribute('data-guru-pdf')).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })])
-        .then(function (res) {
-          var buf = new Uint8Array(res[1]);
-          return crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12), additionalData: enc.encode(b.getAttribute('data-aad')) }, res[0], buf.slice(12));
-        })
-        .then(function (pdf) {
-          var url = URL.createObjectURL(new Blob([pdf], { type: 'application/pdf' }));
-          var a = document.createElement('a'); a.href = url; a.download = b.getAttribute('data-filename') || 'buku-guru.pdf';
-          document.body.appendChild(a); a.click(); a.remove();
-          setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
-          b.textContent = label;
-        }, function () { b.textContent = 'Gagal. Masuk ulang sebagai guru lalu coba lagi.'; })
-        .then(function () { b.disabled = false; });
-    });
-  });
-
   $all('[data-logout]').forEach(function (b) {
-    b.addEventListener('click', function () { setKeyRaw(null); try { sessionStorage.removeItem('pb.teacherName'); } catch (e) {} location.reload(); });
+    b.addEventListener('click', function () { Akun.logout(); location.reload(); });
   });
   $all('[data-login-return]').forEach(function (a) {
     a.href = a.getAttribute('href') + '?next=' + encodeURIComponent(location.pathname + location.hash);
@@ -128,7 +86,7 @@
         msg.textContent = 'Berhasil masuk.';
         var next = new URLSearchParams(location.search).get('next');
         // only same-site paths
-        location.href = next && next.charAt(0) === '/' && next.charAt(1) !== '/' ? next : ROOT + 'index.html';
+        location.href = next && next.charAt(0) === '/' && next.charAt(1) !== '/' ? next : ROOT + 'akun.html';
       }, function () {
         msg.className = 'login-msg no';
         msg.textContent = 'Nama pengguna atau kata sandi salah.';
@@ -366,9 +324,9 @@
     };
     // pages are printed as images with a watermark (print-image.js)
     var nameInp = $('[data-print-name]');
-    var teacherName = '';
-    try { teacherName = sessionStorage.getItem('pb.teacherName') || ''; } catch (e) {}
-    if (nameInp) nameInp.value = isTeacher() ? (teacherName ? 'Guru: ' + teacherName : 'Guru') : '';
+    var me = Akun.get();
+    // the reader's name and school go into the watermark of every printed page
+    if (nameInp && me) { nameInp.value = [me.nama, me.sekolah].filter(Boolean).join(', ') + ' · ' + me.id; nameInp.readOnly = true; }
     var rerender = function () { if (window.PBPrint) window.PBPrint.render({ name: nameInp ? nameInp.value : '' }); };
     var timer = null;
     [optHints, optSol].forEach(function (el) { el.addEventListener('change', function () { sync(); rerender(); }); });
@@ -382,7 +340,8 @@
       window.PBPrint.render({ name: nameInp ? nameInp.value : '' }).then(function () { printBtn.disabled = false; go(); }, function () { printBtn.disabled = false; });
     });
     sync();
-    revealSolutions().then(function () { sync(); rerender(); });
+    // paid problems are filled in by kelas.js first
+    (window.PBKelas ? window.PBKelas.ready : Promise.resolve()).then(revealSolutions).then(function () { sync(); rerender(); });
   } else {
     revealSolutions();
   }
