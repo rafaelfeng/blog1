@@ -116,6 +116,13 @@ difficulty (1-10), country, competition, year, type and language from the rules 
 problems with `status: terbit` are published. Format, bulk import (`scripts/bank.js`) and
 rules: [`content/bank/README.md`](content/bank/README.md).
 
+**Intake.** The editor's *Masukan* tab takes TeX, PDF or plain text from any competition with
+one source sheet (attribution and license required), splits it into problems, rewrites them in
+the house style (`scripts/lib/intake.js`) and saves them as drafts to review. TeX and text are
+converted in the browser; PDFs by the *Masukan* GitHub Action (`pdftotext`). A reviewer
+compares each draft with its original text and presses *Terbitkan*. Nothing is downloaded from
+other sites.
+
 ## Tools for students
 
 - **Search** (book page, and the box on the front page): ranked search over problems, sections and named theorems. English names and abbreviations also work (gcd, pigeonhole, circle, inequality...), and so do `bab 19 segitiga`, a problem number such as `12.4`, or a contest and year such as `OSP 2019`. Filters for type of result, level and problem type.

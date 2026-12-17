@@ -58,14 +58,22 @@
 
         function openForm(entry) {
           drawList(entry && entry.id);
-          formEl.innerHTML = '';
-          if (!entry) return showForm(null, { meta: { status: 'draf', sumber: { ditambahkan: new Date().toISOString().slice(0, 10), asal: 'editor' } }, statement: '', hints: [], solution: '' }, null);
-          formEl.appendChild(h('p.muted', null, 'Memuat ' + entry.file + '…'));
-          E.Store.read(entry.file).then(function (f) {
-            formEl.innerHTML = '';
-            showForm(entry, BankLib.parseFile(f.text), f.sha);
-          }, function (e) { formEl.innerHTML = ''; formEl.appendChild(h('p.preview-error', null, 'Gagal membaca: ' + e.message)); });
+          openBankForm(formEl, entry, function (row) { drawList(row.id); });
         }
+      });
+    },
+  });
+
+  // Opens one problem (entry = { id, file } or null for a new one) in container formEl.
+  // Used by this tab and by the Masukan tab (review of new drafts).
+  function openBankForm(formEl, entry, onSaved) {
+    formEl.innerHTML = '';
+    if (!entry) return showForm(null, { meta: { status: 'draf', sumber: { ditambahkan: new Date().toISOString().slice(0, 10), asal: 'editor' } }, statement: '', hints: [], solution: '' }, null);
+    formEl.appendChild(h('p.muted', null, 'Memuat ' + entry.file + '…'));
+    return E.Store.read(entry.file).then(function (f) {
+      formEl.innerHTML = '';
+      showForm(entry, BankLib.parseFile(f.text), f.sha);
+    }, function (e) { formEl.innerHTML = ''; formEl.appendChild(h('p.preview-error', null, 'Gagal membaca: ' + e.message)); });
 
         function showForm(entry, p, sha) {
           var m = p.meta, s = m.sumber = m.sumber || {}, k = m.klasifikasi = m.klasifikasi || {};
@@ -168,12 +176,42 @@
               if (at >= 0) INDEX[at] = row; else INDEX.unshift(row);
               entry = row;
               idInput.querySelector('input').disabled = true;
-              drawList(m.id);
+              if (onSaved) onSaved(row);
+              drawFlags();
               E.toast('Tersimpan. Situs dibangun ulang otomatis dalam beberapa menit.', 'ok');
             }, function (e) {
               E.setBusy(null);
               E.toast(e.status === 409 || /does not match/.test(e.message) ? 'Berkas ini baru saja diubah orang lain. Buka lagi soalnya, lalu ulangi perubahan.' : 'Gagal menyimpan: ' + e.message, 'error');
             });
+          }
+
+          // what the reviewer should check (from the intake), and likely duplicates
+          var flagBox = h('div.bank-flags');
+          function drawFlags() {
+            flagBox.innerHTML = '';
+            var list = (m.periksa || []).map(function (f) {
+              var d = /^duplikat:(.+)$/.exec(f);
+              return d ? 'Mungkin sama dengan soal ' + d[1] : (window.Intake && Intake.FLAG_TEXT[f]) || f;
+            });
+            var a = BankLib.classify(current(), RULES.tax, RULES.reg);
+            INDEX.forEach(function (x) {
+              if (x.id !== m.id && a.kompetisi && x.kompetisi === a.kompetisi && x.tahun === a.tahun && a.nomor && x.label && BankLib.parseLabel(x.label, RULES.reg).nomor === a.nomor && (BankLib.parseLabel(x.label, RULES.reg).babak || null) === (a.babak || null)) list.push('Nomor yang sama sudah ada: ' + x.label + ' (' + x.id + ')');
+            });
+            if (!list.length) return;
+            flagBox.appendChild(h('strong', null, 'Perlu diperiksa sebelum terbit:'));
+            flagBox.appendChild(h('ul', null, list.map(function (t) { return h('li', null, t); })));
+          }
+          var original = null;
+          if (m.asli) {
+            var pre = h('pre.bank-asli', null, 'Memuat…');
+            original = h('details.bank-asli-box', { open: true }, h('summary', null, 'Teks asli (sebelum diubah ke gaya kita)'), pre);
+            E.Store.read(m.asli).then(function (f) { pre.textContent = f.text; }, function () { pre.textContent = '(tidak bisa dibaca: ' + m.asli + ')'; });
+          }
+          function publish() {
+            m.status = 'terbit';
+            statusSel.value = 'terbit';
+            delete m.periksa;
+            save();
           }
 
           var statusSel = h('select', null, BankLib.STATUS.map(function (x) { return h('option', { value: x }, STATUS_NAMA[x]); }));
@@ -182,8 +220,11 @@
 
           E.append(formEl,
             h('div.panel-head', null, h('h3', null, entry ? (s.label || m.id) : 'Soal baru'),
-              h('div.actions', null, h('label', null, 'Status ', statusSel), h('button.btn', { onclick: save }, 'Simpan'))),
+              h('div.actions', null, h('label', null, 'Status ', statusSel), h('button.btn', { onclick: save }, 'Simpan'),
+                m.status !== 'terbit' ? h('button.btn.btn-ghost', { onclick: publish, title: 'Status jadi Terbit, catatan periksa dihapus, lalu simpan' }, 'Terbitkan') : null)),
             entry ? h('p.muted', null, entry.file) : null,
+            flagBox,
+            original,
             idInput,
             h('fieldset.bank-fs', null, h('legend', null, 'Sumber (wajib: label, atribusi, lisensi)'),
               text(s, 'label', 'Label yang tampil (misalnya IMO 2019/1, AIME 2020 I/7)', { req: true }),
@@ -213,8 +254,9 @@
             sol,
             h('div.actions', null, h('button.btn', { onclick: save }, 'Simpan')));
           recalc();
+          drawFlags();
         }
-      });
-    },
-  });
+  }
+
+  E.Bank = { load: load, open: function (formEl, entry, onSaved) { return load().then(function () { return openBankForm(formEl, entry, onSaved); }); } };
 })();

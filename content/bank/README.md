@@ -77,4 +77,32 @@ Importer tidak mengunduh apa pun dan tidak peduli dari mana soal berasal, tetapi
 soal tanpa label sumber, atribusi, dan lisensi. Pastikan izin pemakaian soal sudah jelas
 sebelum mengubah statusnya menjadi `terbit`.
 
+## Masukan: TeX, PDF, dan teks biasa
+
+Tab **Masukan** di editor menerima berkas `.tex`, `.pdf`, `.txt`, `.md` atau teks yang
+ditempel, bersama satu lembar sumber untuk seluruh kiriman (kompetisi, tahun, babak, negara,
+tautan, penulis, **atribusi**, **lisensi**). Sistem lalu:
+
+1. memisahkan soal: `\begin{problem}` dan sejenisnya, `\item` di daftar bernomor, judul
+   "Problem N" / "Soal N", atau nomor di awal baris (`1.`, `2)`);
+2. menulis ulang ke gaya kita: makro buatan sendiri diuraikan, `$$..$$` jadi `\[..\]`,
+   `\leq` jadi `\le`, `\R` jadi `\mathbb{R}`; dari teks biasa atau PDF, simbol seperti
+   `≤ √ ∠ ² π` jadi LaTeX dan rumus dibungkus `$...$`; petunjuk ("Hint 1:"), solusi
+   ("Solution", "Penyelesaian") dan jawaban ("Answer:") dipisahkan;
+3. menyimpan setiap soal sebagai draf berstatus **tinjau**, dengan teks aslinya di
+   `masuk/<kiriman>/asli/` dan catatan hal yang perlu diperiksa (rumus dari teks biasa,
+   soal yang menyebut gambar, soal sangat pendek, perintah LaTeX asing, kemungkinan duplikat).
+
+TeX dan teks dikonversi langsung di browser. PDF dikonversi oleh GitHub Action *Masukan*
+(`.github/workflows/intake.yml`, memakai `pdftotext`) dalam beberapa menit. PDF hasil pindai
+(tanpa lapisan teks) dilaporkan, tidak ditebak: ketik ulang atau unggah versi teksnya.
+
+**Tinjau sebelum terbit.** Di daftar kiriman, "Tinjau" membuka soal di samping teks aslinya.
+Perbaiki teks dan klasifikasinya, lalu tekan **Terbitkan**. Dari baris perintah:
+
+```sh
+node scripts/intake.js                  # konversi kiriman baru di content/bank/masuk/
+node scripts/intake.js <kiriman> --ulang  # konversi ulang (mengganti draf yang masih "tinjau")
+```
+
 Soal `contoh-2026-*` hanya contoh format; hapus setelah soal sungguhan masuk.

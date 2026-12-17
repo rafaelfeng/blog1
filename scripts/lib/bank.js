@@ -107,7 +107,7 @@
     }
     return o;
   }
-  var META_ORDER = ['id', 'status', 'sumber', 'klasifikasi', 'jawaban', 'catatan'];
+  var META_ORDER = ['id', 'status', 'sumber', 'klasifikasi', 'jawaban', 'periksa', 'asli', 'catatan'];
   function serializeFile(p) {
     var m = clean(p.meta || {});
     var ordered = {};

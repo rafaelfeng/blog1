@@ -1,0 +1,47 @@
+name: Masukan (intake)
+
+# Converts new uploads in content/bank/masuk/<batch>/ (mainly PDFs, which the browser
+# cannot read) into bank problems with status "tinjau", then rebuilds the site so the
+# editor sees them. Batches the editor already converted (they have hasil.json) are skipped.
+on:
+  push:
+    branches: [master]
+    paths: ['content/bank/masuk/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: intake
+  cancel-in-progress: false
+
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: sudo apt-get install -y -qq --no-install-recommends poppler-utils
+      - run: npm ci
+      - name: Convert new batches
+        run: node scripts/intake.js
+      - name: Commit drafts
+        id: commit
+        run: |
+          git add content/bank
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Masukan: draf baru dari kiriman"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # a push made with GITHUB_TOKEN does not start other workflows, so start the deploy here
+      - name: Rebuild the site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref master
