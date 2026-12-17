@@ -19,6 +19,8 @@ const tpl = require('./lib/templates');
 const cry = require('./lib/crypto');
 const loadOsnBook = require('./lib/osnbook');
 const answersLib = require('./lib/answers');
+const bankTpl = require('./lib/bank-templates');
+const bankTools = require('./bank');
 
 const ROOT = path.resolve(__dirname, '..');
 const CONTENT = path.join(ROOT, 'content');
@@ -258,6 +260,71 @@ async function loadBooks(ck) {
 }
 
 // ---------------------------------------------------------------------------
+// Problem database (content/bank/, see scripts/lib/bank.js)
+// ---------------------------------------------------------------------------
+
+// Every problem of the database with rendered HTML. Only status "terbit" is published;
+// the editor's list (editor/bank/index.json) has all of them, without any text.
+async function loadBank(ck) {
+  if (!fs.existsSync(path.join(CONTENT, 'bank', 'taksonomi.yml'))) return null;
+  const rules = bankTools.loadRules();
+  const all = bankTools.loadAll(rules, (f, msg) => log('error', f, msg));
+  const published = [];
+  for (const p of all) {
+    if (p.status !== 'terbit') continue;
+    const ctx = makeCtx(p.file, path.join(CONTENT, 'bank', 'gambar'));
+    let prefix = '';
+    ctx.addTikzPrefix = (code) => { prefix += code + '\n'; };
+    ctx.tikzPrefix = () => prefix;
+    try {
+      p.statementHtml = tex.renderBlocks(tex.stripComments(p.statement), ctx);
+      p.hintsHtml = p.hints.map((h) => tex.renderBlocks(tex.stripComments(h), ctx));
+      ctx.noIndex = true;
+      let sol = '';
+      if (p.meta.jawaban !== undefined && p.meta.jawaban !== null && String(p.meta.jawaban).trim()) sol += `<div class="kunci"><span class="kunci-label">Jawaban:</span> ${tex.renderInline(/\$/.test(String(p.meta.jawaban)) ? String(p.meta.jawaban).trim() : `$${String(p.meta.jawaban).trim()}$`, ctx)}</div>`;
+      if (p.solution.trim()) sol += `<div class="penyelesaian"><span class="pen-label">Penyelesaian.</span> ${tex.renderBlocks(tex.stripComments(p.solution), ctx)}</div>`;
+      p.pageId = `bank-${p.meta.id}`;
+      p.solutionEnc = sol ? await cry.encryptText(ck, sol, p.pageId) : {};
+      const c = p.meta.jawaban !== undefined && p.klas.jenis !== 'uraian' ? answersLib.fromKunci(/\$/.test(String(p.meta.jawaban)) ? String(p.meta.jawaban) : `$${p.meta.jawaban}$`) : null;
+      p.answerHash = c ? await cry.sha256Hex(`${p.pageId}|${c}`) : null;
+      published.push(p);
+    } catch (e) {
+      log('error', p.file, e.message);
+    }
+  }
+  return { rules, all, published };
+}
+
+function writeBank(site, bank, books) {
+  const { rules, all, published } = bank;
+  const book = books.find((b) => b.source) || null;
+  const chapters = book ? book.parts.flatMap((x) => x.chapters) : [];
+  const items = published.map((p) => {
+    const k = p.klas;
+    return {
+      id: p.meta.id, l: p.meta.sumber.label, b: k.bidang || '', t: k.topik, g: k.tingkat, s: k.bintang,
+      n: k.negara || '', k: k.kompetisi || '', y: k.tahun || '', j: k.jenis || '', bh: k.bahasa || '',
+      a: p.answerHash ? 1 : 0, h: p.hintsHtml.length, x: plainText(p.statementHtml).slice(0, 400),
+    };
+  });
+  write('bank/index.html', bankTpl.bankIndexPage({ site, tax: rules.tax, items }));
+  fs.writeFileSync(path.join(DIST, 'bank', 'data.json'), JSON.stringify(items));
+  for (const p of published) {
+    write(`bank/${p.meta.id}/index.html`, bankTpl.bankProblemPage({ site, tax: rules.tax, p, book, chapters }));
+    // statement alone, loaded by the list page (one folder up)
+    fs.writeFileSync(path.join(DIST, 'bank', p.meta.id, 'soal.html'), p.statementHtml.replace(/\{\{ROOT\}\}/g, '../'));
+  }
+  // for the editor: every problem's place and classification, no text
+  const dir = path.join(DIST, 'editor', 'bank');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify(all.map((p) => ({
+    id: p.meta.id, file: p.file, status: p.status, label: p.meta.sumber.label, topik: p.klas.topik, bidang: p.klas.bidang,
+    tingkat: p.klas.tingkat, kompetisi: p.klas.kompetisi, tahun: p.klas.tahun, negara: p.klas.negara, edited: p.klas.edited,
+  }))));
+  fs.writeFileSync(path.join(dir, 'aturan.json'), JSON.stringify({ tax: rules.tax, reg: rules.reg }));
+}
+
+// ---------------------------------------------------------------------------
 // Book PDFs (built by LuaLaTeX in CI, see .github/workflows/deploy.yml)
 // ---------------------------------------------------------------------------
 
@@ -323,11 +390,13 @@ async function main() {
   const site = yaml.load(fs.readFileSync(path.join(ROOT, 'site.yml'), 'utf8'));
   const ck = await cry.makeContentKey(process.env.CONTENT_KEY);
   const books = await loadBooks(ck);
+  const bank = await loadBank(ck);
+  site.hasBank = !!(bank && bank.published.length);
   const chaptersOf = (b) => b.parts.flatMap((p) => p.chapters);
   const count = books.reduce((s, b) => s + chaptersOf(b).reduce((t, c) => t + c.problems.length, 0), 0);
 
   if (CHECK_ONLY) {
-    console.log(`Checked ${count} problems: ${errors} errors, ${warnings} warnings.`);
+    console.log(`Checked ${count} problems${bank ? ` and ${bank.all.length} database problems` : ''}: ${errors} errors, ${warnings} warnings.`);
     process.exit(errors ? 1 : 0);
   }
 
@@ -348,8 +417,11 @@ async function main() {
   copyDir(path.join(SRC, 'editor'), path.join(DIST, 'editor'));
   fs.copyFileSync(path.join(ROOT, 'latex', 'tikz-preamble.tex'), path.join(DIST, 'editor', 'tikz-preamble.tex'));
   for (const f of ['tex.js', 'osnparse.js', 'answers.js']) fs.copyFileSync(path.join(__dirname, 'lib', f), path.join(DIST, 'assets', 'js', f));
-  // html-to-image (MIT): print pages are drawn as images
+  // problem database: the same classifier in the editor, with js-yaml (MIT) for the file header
+  fs.copyFileSync(path.join(__dirname, 'lib', 'bank.js'), path.join(DIST, 'assets', 'js', 'banklib.js'));
   fs.mkdirSync(path.join(DIST, 'assets', 'vendor'), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, 'node_modules', 'js-yaml', 'dist', 'browser', 'js-yaml.umd.min.js'), path.join(DIST, 'assets', 'vendor', 'js-yaml.min.js'));
+  // html-to-image (MIT): print pages are drawn as images
   fs.copyFileSync(path.join(ROOT, 'node_modules', 'html-to-image', 'dist', 'html-to-image.js'), path.join(DIST, 'assets', 'vendor', 'html-to-image.js'));
   // MathLive: visual formula input in the editor (MIT license)
   const mlDir = path.join(ROOT, 'node_modules', 'mathlive');
@@ -379,6 +451,7 @@ async function main() {
   write('login.html', tpl.loginPage({ site }));
 
   for (const book of books) await publishPdfs(book, ck);
+  if (bank) writeBank(site, bank, books);
   write('index.html', tpl.homePage({ site, books }));
   for (const book of books) {
     write(`${book.slug}/index.html`, tpl.bookPage({ site, book }));

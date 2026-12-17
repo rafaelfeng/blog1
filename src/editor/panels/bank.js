@@ -1,0 +1,220 @@
+// Panel: Bank soal (problem database, content/bank/).
+//
+// The list comes from the last site build (editor/bank/index.json); each problem is
+// read from GitHub when opened, so the form always edits the newest version.
+// Classification: every field shows the automatic value (BankLib.classify, the same
+// rules as the site build). Leaving a field on "otomatis" keeps it automatic; choosing a
+// value stores it under klasifikasi: in the file and the site uses that instead.
+(function () {
+  'use strict';
+  var E = window.Editor, h = E.h;
+  var RULES = null, INDEX = null;
+
+  function load() {
+    if (RULES) return Promise.resolve();
+    return Promise.all([
+      fetch('bank/aturan.json', { cache: 'no-store' }).then(function (r) { return r.json(); }),
+      fetch('bank/index.json', { cache: 'no-store' }).then(function (r) { return r.json(); }),
+    ]).then(function (x) { RULES = x[0]; INDEX = x[1]; });
+  }
+  function topicName(id) { var t = BankLib.topicById(RULES.tax, id); return t ? t.nama : id; }
+  var STATUS_NAMA = { draf: 'Draf', tinjau: 'Perlu ditinjau', terbit: 'Terbit' };
+  var JENIS_NAMA = { isian: 'Isian', uraian: 'Uraian', 'pilihan-ganda': 'Pilihan ganda' };
+  var BAHASA_NAMA = { id: 'Indonesia', en: 'Inggris' };
+
+  E.registerPanel({
+    id: 'bank', label: 'Bank soal', scope: 'book', order: 40,
+    render: function (el) {
+      return load().then(function () {
+        var q = h('input', { type: 'search', placeholder: 'Cari label atau id…' });
+        var fStatus = h('select', null, h('option', { value: '' }, 'Semua status'), BankLib.STATUS.map(function (s) { return h('option', { value: s }, STATUS_NAMA[s]); }));
+        var fBidang = h('select', null, h('option', { value: '' }, 'Semua bidang'), RULES.tax.bidang.map(function (b) { return h('option', { value: b.id }, b.nama); }));
+        var listEl = h('ol.item-list');
+        var formEl = h('div.item-form');
+        el.appendChild(h('div.panel-head', null,
+          h('h2', null, 'Bank soal'),
+          h('div.actions', null, h('button.btn', { onclick: function () { openForm(null); } }, '+ Soal baru'))));
+        el.appendChild(h('p.muted', null, 'Daftar dari build situs terakhir (' + INDEX.length + ' soal). Klasifikasi abu-abu = otomatis; pilih nilai lain untuk menimpanya. Hanya soal berstatus Terbit yang tampil di situs.'));
+        el.appendChild(h('div.bank-tools', null, q, fStatus, fBidang));
+        el.appendChild(h('div.split', null, listEl, formEl));
+        formEl.appendChild(h('p.muted', null, 'Pilih soal di kiri, atau klik "+ Soal baru".'));
+
+        function drawList(activeId) {
+          listEl.innerHTML = '';
+          var s = q.value.trim().toLowerCase();
+          INDEX.filter(function (p) {
+            return (!fStatus.value || p.status === fStatus.value) && (!fBidang.value || p.bidang === fBidang.value) &&
+              (!s || (p.label + ' ' + p.id).toLowerCase().indexOf(s) >= 0);
+          }).slice(0, 300).forEach(function (p) {
+            listEl.appendChild(h('li' + (p.id === activeId ? '.active' : ''), { onclick: function () { openForm(p); } },
+              h('span.n', null, 'T' + p.tingkat),
+              h('span.st', null, STATUS_NAMA[p.status] || p.status),
+              h('span.tx', null, p.label + ' · ' + (p.topik || []).map(topicName).join(', ')),
+              h('span.flags', null, p.edited && p.edited.length ? 'diubah editor: ' + p.edited.join(', ') : 'otomatis')));
+          });
+        }
+        [q, fStatus, fBidang].forEach(function (x) { x.addEventListener('input', function () { drawList(); }); });
+        drawList();
+
+        function openForm(entry) {
+          drawList(entry && entry.id);
+          formEl.innerHTML = '';
+          if (!entry) return showForm(null, { meta: { status: 'draf', sumber: { ditambahkan: new Date().toISOString().slice(0, 10), asal: 'editor' } }, statement: '', hints: [], solution: '' }, null);
+          formEl.appendChild(h('p.muted', null, 'Memuat ' + entry.file + '…'));
+          E.Store.read(entry.file).then(function (f) {
+            formEl.innerHTML = '';
+            showForm(entry, BankLib.parseFile(f.text), f.sha);
+          }, function (e) { formEl.innerHTML = ''; formEl.appendChild(h('p.preview-error', null, 'Gagal membaca: ' + e.message)); });
+        }
+
+        function showForm(entry, p, sha) {
+          var m = p.meta, s = m.sumber = m.sumber || {}, k = m.klasifikasi = m.klasifikasi || {};
+          var inputs = {};
+          function text(obj, key, label, opts) {
+            opts = opts || {};
+            var i = h('input', { type: opts.type || 'text', value: obj[key] == null ? '' : String(obj[key]), placeholder: opts.placeholder || '' });
+            i.addEventListener('input', function () { obj[key] = opts.type === 'number' ? (i.value ? Number(i.value) : undefined) : i.value; recalc(); });
+            inputs[key] = i;
+            return h('label.field', null, h('span.field-label', null, label + (opts.req ? ' *' : '')), i);
+          }
+          var idInput = text(m, 'id', 'Id (huruf kecil, angka, tanda -; misalnya imo-2019-1)', { req: true });
+          if (entry) idInput.querySelector('input').disabled = true;
+
+          // classification controls: each shows the automatic value
+          var autoNote = h('div.bank-auto');
+          var tingkatSel = h('select');
+          var jenisSel = h('select');
+          var bahasaSel = h('select');
+          var negaraIn = h('input', { type: 'text', value: k.negara || '' });
+          var kompIn = h('input', { type: 'text', value: k.kompetisi || '' });
+          var tahunIn = h('input', { type: 'number', value: k.tahun || '' });
+          var topicAuto = h('input', { type: 'checkbox', checked: !(k.topik && k.topik.length) });
+          var topicBoxes = h('div.bank-topic-boxes');
+          RULES.tax.bidang.forEach(function (b) {
+            topicBoxes.appendChild(h('div.bank-topic-group', null, h('strong', null, b.nama),
+              b.topik.map(function (t) {
+                var c = h('input', { type: 'checkbox', value: t.id, checked: (k.topik || []).indexOf(t.id) >= 0 });
+                c.addEventListener('change', function () { topicAuto.checked = false; readTopics(); });
+                return h('label', null, c, ' ' + t.nama);
+              })));
+          });
+          function readTopics() {
+            k.topik = topicAuto.checked ? [] : Array.prototype.map.call(topicBoxes.querySelectorAll('input:checked'), function (c) { return c.value; });
+            recalc();
+          }
+          topicAuto.addEventListener('change', readTopics);
+          function bindSelect(sel, key, options, num) {
+            sel.addEventListener('change', function () { k[key] = sel.value ? (num ? Number(sel.value) : sel.value) : undefined; recalc(); });
+            sel._options = options;
+          }
+          bindSelect(tingkatSel, 'tingkat', null, true);
+          bindSelect(jenisSel, 'jenis');
+          bindSelect(bahasaSel, 'bahasa');
+          [[negaraIn, 'negara'], [kompIn, 'kompetisi'], [tahunIn, 'tahun']].forEach(function (x) {
+            x[0].addEventListener('input', function () { k[x[1]] = x[0].value ? (x[1] === 'tahun' ? Number(x[0].value) : x[0].value) : undefined; recalc(); });
+          });
+          function fillSelect(sel, values, names, autoVal, cur) {
+            sel.innerHTML = '';
+            sel.appendChild(h('option', { value: '' }, 'Otomatis: ' + (autoVal == null ? '–' : (names ? names[autoVal] || autoVal : autoVal))));
+            values.forEach(function (v) { sel.appendChild(h('option', { value: String(v) }, names ? names[v] || v : String(v))); });
+            sel.value = cur == null ? '' : String(cur);
+          }
+
+          var stmt = E.Preview.field('Soal', p.statement || '', { rows: 6 });
+          var hintBox = h('div');
+          var hintFields = [];
+          function addHint(v) { var f = E.Preview.field('Petunjuk ' + (hintFields.length + 1), v || '', { rows: 2 }); hintFields.push(f); hintBox.appendChild(f); }
+          (p.hints || []).forEach(addHint);
+          var sol = E.Preview.field('Penyelesaian (hanya guru)', p.solution || '', { rows: 8 });
+          var jawab = text(m, 'jawaban', 'Jawaban singkat (satu angka atau bentuk eksak; membuat jawaban bisa diperiksa)');
+          stmt.addEventListener('input', E.debounce(recalc, 400));
+          stmt.addEventListener('focusout', recalc);
+
+          function current() {
+            return { meta: m, statement: stmt.getValue(), hints: hintFields.map(function (f) { return f.getValue(); }), solution: sol.getValue() };
+          }
+          function recalc() {
+            var a = BankLib.classify(current(), RULES.tax, RULES.reg);
+            fillSelect(tingkatSel, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], null, a.tingkat, k.tingkat);
+            fillSelect(jenisSel, BankLib.JENIS, JENIS_NAMA, a.jenis, k.jenis);
+            fillSelect(bahasaSel, BankLib.BAHASA, BAHASA_NAMA, a.bahasa, k.bahasa);
+            negaraIn.placeholder = 'Otomatis: ' + (a.negara || '–');
+            kompIn.placeholder = 'Otomatis: ' + (a.kompetisi || '–');
+            tahunIn.placeholder = 'Otomatis: ' + (a.tahun || '–');
+            if (topicAuto.checked) Array.prototype.forEach.call(topicBoxes.querySelectorAll('input'), function (c) { c.checked = a.topik.indexOf(c.value) >= 0; });
+            topicBoxes.classList.toggle('is-auto', topicAuto.checked);
+            autoNote.innerHTML = '';
+            autoNote.appendChild(h('div', null, h('strong', null, 'Topik otomatis: '), a.topik.map(topicName).join(', ') || '–', h('span.muted', null, ' (' + a.alasan.topik + ')')));
+            autoNote.appendChild(h('div', null, h('strong', null, 'Tingkat otomatis: '), String(a.tingkat), h('span.muted', null, ' (' + a.alasan.tingkat + ')')));
+          }
+
+          function save() {
+            var cur = current();
+            var errs = BankLib.validate(cur, RULES.tax);
+            if (errs.length) { E.toast('Belum bisa disimpan: ' + errs.join('; '), 'error'); return; }
+            var a = BankLib.classify(cur, RULES.tax, RULES.reg);
+            if (!s.kompetisi && a.kompetisi) s.kompetisi = a.kompetisi;
+            if (!s.tahun && a.tahun) s.tahun = a.tahun;
+            var path = entry ? entry.file : BankLib.pathFor(m);
+            var isNew = !entry;
+            if (isNew && INDEX.some(function (x) { return x.id === m.id; })) { E.toast('Id "' + m.id + '" sudah dipakai soal lain.', 'error'); return; }
+            E.setBusy('Menyimpan ' + path + '…');
+            E.Store.write(path, BankLib.serializeFile(cur), sha, 'Bank soal: ' + (isNew ? 'tambah ' : 'ubah ') + m.id).then(function (res) {
+              E.setBusy(null);
+              sha = res.sha;
+              var eff = BankLib.effective(cur, RULES.tax, RULES.reg);
+              var row = { id: m.id, file: path, status: m.status || 'draf', label: s.label, topik: eff.topik, bidang: eff.bidang, tingkat: eff.tingkat, kompetisi: eff.kompetisi, tahun: eff.tahun, negara: eff.negara, edited: eff.edited };
+              var at = INDEX.findIndex(function (x) { return x.id === m.id; });
+              if (at >= 0) INDEX[at] = row; else INDEX.unshift(row);
+              entry = row;
+              idInput.querySelector('input').disabled = true;
+              drawList(m.id);
+              E.toast('Tersimpan. Situs dibangun ulang otomatis dalam beberapa menit.', 'ok');
+            }, function (e) {
+              E.setBusy(null);
+              E.toast(e.status === 409 || /does not match/.test(e.message) ? 'Berkas ini baru saja diubah orang lain. Buka lagi soalnya, lalu ulangi perubahan.' : 'Gagal menyimpan: ' + e.message, 'error');
+            });
+          }
+
+          var statusSel = h('select', null, BankLib.STATUS.map(function (x) { return h('option', { value: x }, STATUS_NAMA[x]); }));
+          statusSel.value = m.status || 'draf';
+          statusSel.addEventListener('change', function () { m.status = statusSel.value; });
+
+          E.append(formEl,
+            h('div.panel-head', null, h('h3', null, entry ? (s.label || m.id) : 'Soal baru'),
+              h('div.actions', null, h('label', null, 'Status ', statusSel), h('button.btn', { onclick: save }, 'Simpan'))),
+            entry ? h('p.muted', null, entry.file) : null,
+            idInput,
+            h('fieldset.bank-fs', null, h('legend', null, 'Sumber (wajib: label, atribusi, lisensi)'),
+              text(s, 'label', 'Label yang tampil (misalnya IMO 2019/1, AIME 2020 I/7)', { req: true }),
+              h('div.bank-row', null,
+                text(s, 'kompetisi', 'Kompetisi'), text(s, 'tahun', 'Tahun', { type: 'number' }), text(s, 'babak', 'Babak'), text(s, 'nomor', 'Nomor')),
+              text(s, 'url', 'Tautan ke sumber asli'),
+              text(s, 'penulis', 'Penulis / pengusul soal'),
+              text(s, 'atribusi', 'Atribusi (tampil di bawah soal)', { req: true }),
+              text(s, 'lisensi', 'Lisensi atau izin (misalnya: izin tertulis 2026-12-20, CC BY 4.0)', { req: true }),
+              text(s, 'asal', 'Asal (impor, unggahan, diketik)')),
+            h('fieldset.bank-fs', null, h('legend', null, 'Klasifikasi'),
+              autoNote,
+              h('div.bank-row', null,
+                h('label.field', null, h('span.field-label', null, 'Tingkat (1-10)'), tingkatSel),
+                h('label.field', null, h('span.field-label', null, 'Jenis'), jenisSel),
+                h('label.field', null, h('span.field-label', null, 'Bahasa'), bahasaSel)),
+              h('div.bank-row', null,
+                h('label.field', null, h('span.field-label', null, 'Kompetisi'), kompIn),
+                h('label.field', null, h('span.field-label', null, 'Tahun'), tahunIn),
+                h('label.field', null, h('span.field-label', null, 'Negara'), negaraIn)),
+              h('label.bank-auto-toggle', null, topicAuto, ' Topik otomatis'),
+              topicBoxes),
+            stmt,
+            h('div.field', null, h('span.field-label', null, 'Petunjuk (yang pertama paling ringan)'), hintBox,
+              h('button.btn.btn-ghost', { type: 'button', onclick: function () { addHint(''); } }, '+ Petunjuk')),
+            jawab,
+            sol,
+            h('div.actions', null, h('button.btn', { onclick: save }, 'Simpan')));
+          recalc();
+        }
+      });
+    },
+  });
+})();

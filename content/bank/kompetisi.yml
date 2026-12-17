@@ -1,0 +1,116 @@
+# Daftar kompetisi untuk bank soal. Dipakai untuk klasifikasi bawaan:
+# negara, jenis soal, dan tingkat (skala 1-10, lihat taksonomi.yml).
+#
+#   kode     nama pendek yang tampil dan dipakai di folder soal/<kode>/
+#   alias    cara lain kompetisi ini ditulis di label sumber (dicocokkan di awal label)
+#   negara   negara penyelenggara, atau "Internasional"
+#   jenis    isian, uraian, atau pilihan-ganda (bawaan untuk soal dari kompetisi ini)
+#   tingkat  satu angka untuk semua soal, atau per nomor soal: { 1: 6, 2: 7, "11-15": 5 }
+#            ("*" = nomor lain). Editor tetap bisa mengubah tingkat setiap soal.
+#   kode_bidang  true jika nomor soal memakai huruf bidang (A3, C5, G2, N1 di IMO Shortlist)
+#
+# Urutan penting: alias yang lebih panjang ("IMO Shortlist") harus di atas yang lebih pendek ("IMO").
+
+- kode: ISL
+  nama: IMO Shortlist
+  alias: [IMO Shortlist, ISL, IMO SL]
+  negara: Internasional
+  jenis: uraian
+  kode_bidang: true
+  tingkat: { 1: 5, 2: 6, 3: 6, 4: 7, 5: 7, 6: 8, 7: 8, 8: 9, "*": 9 }
+- kode: IMO
+  nama: International Mathematical Olympiad
+  alias: [IMO]
+  negara: Internasional
+  jenis: uraian
+  tingkat: { 1: 6, 2: 7, 3: 9, 4: 6, 5: 7, 6: 9 }
+- kode: APMO
+  nama: Asian Pacific Mathematics Olympiad
+  alias: [APMO]
+  negara: Internasional
+  jenis: uraian
+  tingkat: { 1: 5, 2: 6, 3: 7, 4: 7, 5: 8 }
+- kode: EGMO
+  nama: European Girls' Mathematical Olympiad
+  alias: [EGMO]
+  negara: Internasional
+  jenis: uraian
+  tingkat: { 1: 5, 2: 6, 3: 8, 4: 5, 5: 6, 6: 8 }
+- kode: JBMO
+  nama: Junior Balkan Mathematical Olympiad
+  alias: [JBMO]
+  negara: Internasional
+  jenis: uraian
+  tingkat: { 1: 4, 2: 5, 3: 5, 4: 6 }
+- kode: BMO
+  nama: Balkan Mathematical Olympiad
+  alias: [Balkan MO, BMO]
+  negara: Internasional
+  jenis: uraian
+  tingkat: { 1: 5, 2: 6, 3: 7, 4: 8 }
+- kode: RMM
+  nama: Romanian Masters of Mathematics
+  alias: [RMM]
+  negara: Internasional
+  jenis: uraian
+  tingkat: 8
+- kode: USAJMO
+  nama: USA Junior Mathematical Olympiad
+  alias: [USAJMO, JMO]
+  negara: Amerika Serikat
+  jenis: uraian
+  tingkat: { 1: 5, 2: 6, 3: 7, 4: 5, 5: 6, 6: 7 }
+- kode: USAMO
+  nama: USA Mathematical Olympiad
+  alias: [USAMO]
+  negara: Amerika Serikat
+  jenis: uraian
+  tingkat: { 1: 6, 2: 7, 3: 8, 4: 6, 5: 7, 6: 8 }
+- kode: AIME
+  nama: American Invitational Mathematics Examination
+  alias: [AIME]
+  negara: Amerika Serikat
+  jenis: isian
+  tingkat: { "1-4": 3, "5-9": 4, "10-13": 5, "14-15": 6 }
+- kode: AMC 12
+  nama: AMC 12
+  alias: [AMC 12A, AMC 12B, AMC 12, AMC12A, AMC12B, AMC12]
+  negara: Amerika Serikat
+  jenis: pilihan-ganda
+  tingkat: { "1-10": 2, "11-20": 3, "21-25": 4 }
+- kode: AMC 10
+  nama: AMC 10
+  alias: [AMC 10A, AMC 10B, AMC 10, AMC10A, AMC10B, AMC10]
+  negara: Amerika Serikat
+  jenis: pilihan-ganda
+  tingkat: { "1-10": 1, "11-20": 2, "21-25": 3 }
+- kode: OSN
+  nama: Olimpiade Sains Nasional
+  alias: [OSN, KSN, ONMIPA]
+  negara: Indonesia
+  jenis: uraian
+  tingkat: { 1: 5, 2: 6, 3: 6, 4: 5, 5: 6, 6: 7, 7: 6, 8: 7 }
+- kode: OSP
+  nama: Olimpiade Sains Provinsi
+  alias: [OSP, KSN-P, KSNP]
+  negara: Indonesia
+  jenis: isian
+  tingkat: 3
+- kode: OSK
+  nama: Olimpiade Sains Kabupaten/Kota
+  alias: [OSK, KSN-K, KSNK, OSN-K]
+  negara: Indonesia
+  jenis: isian
+  tingkat: 2
+- kode: KTOM
+  nama: Kompetisi Tingkat Olimpiade Matematika
+  alias: [KTOM]
+  negara: Indonesia
+  jenis: isian
+  tingkat: 3
+- kode: Contoh
+  nama: Contoh format bank soal
+  alias: [Contoh]
+  negara: Indonesia
+  jenis: isian
+  tingkat: 2

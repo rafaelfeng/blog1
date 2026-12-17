@@ -249,3 +249,16 @@ td.al-l .st-cell { text-align: left; } td.al-c .st-cell { text-align: center; } 
 .tl-warn { color: #3A3A3A; }
 .tl-preview { max-width: 100%; overflow: auto; }
 .tl-preview svg { max-width: 100%; height: auto; }
+
+/* Bank soal panel */
+.bank-tools { display: flex; gap: 8px; margin: 0 0 10px; }
+.bank-tools input { flex: 1; }
+.bank-fs { border: 1px solid #ddd; padding: 8px 12px 10px; margin: 10px 0; }
+.bank-fs legend { font-weight: 700; padding: 0 4px; }
+.bank-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.bank-row > .field { flex: 1 1 120px; }
+.bank-auto { font-size: .85rem; background: #f4f4f4; padding: 6px 8px; margin: 0 0 8px; }
+.bank-topic-boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px 14px; font-size: .85rem; margin-top: 6px; }
+.bank-topic-group label { display: block; }
+.bank-topic-boxes.is-auto { opacity: .55; }
+.bank-auto-toggle { font-size: .9rem; display: block; margin-top: 8px; }

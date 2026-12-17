@@ -53,6 +53,7 @@ function header(site, rel, book) {
     <nav class="topnav">
       ${book ? `<a href="${rel}${book.slug}/index.html">Daftar Bab</a>` : ''}
       <a href="${rel}index.html">Buku</a>
+      ${site.hasBank ? `<a href="${rel}bank/index.html">Bank Soal</a>` : ''}
       <a class="teacher-link" href="${rel}login.html" data-login-link>Masuk Guru</a>
       <span class="teacher-badge" hidden data-teacher-badge>Edisi Guru <button type="button" class="linklike" data-logout>Keluar</button></span>
     </nav>
@@ -545,4 +546,5 @@ function practicePage({ site, book }) {
 }
 
 module.exports = {
+  layout, stars, typeMark, LEVEL_NAME, LEVEL_HINT,
   sourcePage, practicePage, toolLinks, materiPage, homePage, bookPage, chapterPage, problemPage, printPage, loginPage };

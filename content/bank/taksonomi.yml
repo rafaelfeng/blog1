@@ -1,0 +1,159 @@
+# Daftar topik dan skala tingkat untuk bank soal (content/bank/).
+#
+# Klasifikasi otomatis memakai daftar ini: setiap topik punya kata kunci (Inggris dan
+# Indonesia, huruf kecil). Kata kunci yang diawali "\" dicocokkan dengan perintah LaTeX
+# di soal, misalnya "\angle". Kata kunci di "kuat" bernilai 3, di "kata" bernilai 1.
+# Topik dengan nilai tertinggi menjadi tebakan; editor selalu bisa menggantinya.
+#
+# "bab" menghubungkan topik dengan bab buku (untuk tautan "baca materinya").
+# Menambah topik: tambahkan entri baru; id tidak boleh diubah setelah dipakai soal.
+
+tingkat:
+  # skala 1-10 dan bintang yang ditampilkan (★ Dasar, ★★ Menengah, ★★★ Lanjut)
+  1: { nama: "Sangat mudah", bintang: 1, setara: "OSK awal, AMC 10 awal" }
+  2: { nama: "Mudah", bintang: 1, setara: "OSK, AMC 10/12" }
+  3: { nama: "Sedang", bintang: 2, setara: "OSP, AIME awal" }
+  4: { nama: "Cukup sulit", bintang: 2, setara: "OSP akhir, OSN mudah, AIME tengah" }
+  5: { nama: "Sulit", bintang: 3, setara: "OSN, AIME akhir, JBMO" }
+  6: { nama: "Olimpiade nasional sulit", bintang: 3, setara: "OSN akhir, IMO 1/4, USAMO 1/4" }
+  7: { nama: "Olimpiade internasional", bintang: 3, setara: "IMO 2/5, APMO tengah" }
+  8: { nama: "Internasional sulit", bintang: 3, setara: "IMO 3/6 yang lebih mudah, TST" }
+  9: { nama: "Sangat sulit", bintang: 3, setara: "IMO 3/6" }
+  10: { nama: "Paling sulit", bintang: 3, setara: "IMO 3/6 tersulit" }
+
+bidang:
+  - id: al
+    nama: Aljabar
+    topik:
+      - id: al.manipulasi
+        nama: Manipulasi aljabar
+        bab: [al-manipulasi]
+        kata: [factor, faktor, simplify, sederhanakan, expression, bentuk, identity, identitas, "a+b", "x+y"]
+      - id: al.eksponen
+        nama: Eksponen, akar, logaritma
+        bab: [al-eksponen]
+        kuat: ["\\log", logarithm, logaritma, "\\ln"]
+        kata: ["\\sqrt", akar, radical, exponent, eksponen, pangkat]
+      - id: al.persamaan
+        nama: Persamaan dan sistem persamaan
+        bab: [al-persamaan]
+        kuat: [system of equations, sistem persamaan, "\\begin{cases}", nilai mutlak, absolute value]
+        kata: [equation, persamaan, solve, selesaikan, real numbers satisfying, solutions, solusi real, "|x"]
+      - id: al.polinom
+        nama: Persamaan kuadrat dan polinom
+        bab: [al-kuadrat]
+        kuat: [polynomial, polinom, suku banyak, quadratic, kuadrat, roots, akar-akar, vieta, coefficients, koefisien]
+        kata: [degree, derajat, monic, "p(x)", "f(x)=x^"]
+      - id: al.barisan
+        nama: Barisan, deret, induksi
+        bab: [al-barisan]
+        kuat: [sequence, barisan, series, deret, induction, induksi, arithmetic progression, geometric progression, telescop]
+        kata: ["a_n", "a_{n+1}", "\\sum", sum of, jumlah, recurrence, suku ke]
+      - id: al.fungsi
+        nama: Fungsi dan persamaan fungsional
+        bab: [al-fungsi]
+        kuat: [functional equation, persamaan fungsional, "all functions", "semua fungsi", "\\mathbb{r} \\to", "\\to \\mathbb", "f(x+y)", "f(f("]
+        kata: [function, fungsi, "f(x)", "f(n)", injective, surjective, injektif, surjektif]
+      - id: al.ketaksamaan
+        nama: Ketaksamaan
+        bab: [al-ketaksamaan, al-ketaksamaan-lanjut, al-penyusunan-substitusi]
+        kuat: [inequality, ketaksamaan, am-gm, cauchy-schwarz, cauchy, rearrangement, schur, jensen, holder, hölder]
+        kata: ["\\ge", "\\le", "\\geq", "\\leq", minimum, maximum, minimum value, maximum value, nilai minimum, nilai maksimum, positive reals, real positif]
+  - id: ko
+    nama: Kombinatorika
+    topik:
+      - id: ko.pencacahan
+        nama: Pencacahan, permutasi, kombinasi
+        bab: [ko-aturan-dasar, ko-pencacahan, ko-kombinasi]
+        kuat: [how many, berapa banyak, banyaknya, number of ways, banyak cara, arrangements, susunan, permutation, permutasi, combination, kombinasi, "\\binom", inclusion-exclusion, choose, subsets, himpunan bagian]
+        kata: [ways, cara, select, pilih, distinct, berbeda, digits, ordered, terurut, committee, panitia]
+      - id: ko.peluang
+        nama: Peluang dan nilai harapan
+        bab: [ko-peluang]
+        kuat: [probability, peluang, expected value, nilai harapan, expected, random, acak, dice, dadu, coin, koin]
+        kata: [chosen at random, dipilih secara acak, uniformly]
+      - id: ko.rekursi
+        nama: Rekursi
+        bab: [ko-rekursi]
+        kuat: [recursion, rekursi, recurrence, relasi rekurensi]
+        kata: [tiling, ubin, staircase, tangga, "a_{n}"]
+      - id: ko.sarang-merpati
+        nama: Sarang merpati dan prinsip ekstrem
+        bab: [ko-sarang-merpati]
+        kuat: [pigeonhole, sarang merpati, extremal, ekstrem, "there exist two", "terdapat dua", "at least two", "paling sedikit dua"]
+        kata: [prove that there, buktikan bahwa terdapat, among any, di antara sebarang]
+      - id: ko.invarian
+        nama: Invarian, pewarnaan, permainan
+        bab: [ko-invarian]
+        kuat: [invariant, invarian, coloring, colouring, pewarnaan, colored, diwarnai, game, permainan, winning strategy, strategi menang, players, pemain, board, papan, chessboard, papan catur]
+        kata: [moves, langkah, turn, giliran, operation, operasi, repeatedly, berulang, black, white, hitam, putih, grid, petak]
+      - id: ko.graf
+        nama: Teori graf
+        bab: [ko-graf]
+        kuat: [graph, graf, vertices, simpul, edges, sisi graf, tournament, turnamen, friends, berteman, acquainted, kenal, cities, kota, roads, jalan]
+        kata: [connected, terhubung, cycle, siklus, degree, tree, pohon, people, orang, euler, hamilton]
+  - id: ge
+    nama: Geometri
+    topik:
+      - id: ge.sudut
+        nama: Sudut, segitiga, luas
+        bab: [ge-sudut]
+        kuat: ["\\angle", "\\triangle", angle, sudut, area, luas, triangle, segitiga]
+        kata: [segment, ruas garis, side, sisi, lies on, terletak pada, quadrilateral, segiempat, polygon, segi, isosceles, sama kaki, square, persegi, rectangle, persegi panjang, perimeter, keliling]
+      - id: ge.kesebangunan
+        nama: Kesebangunan dan kekongruenan
+        bab: [ge-kesebangunan]
+        kuat: [similar, sebangun, congruent, kongruen, ratio, perbandingan, parallel, sejajar, "\\parallel", "\\sim", "\\cong"]
+        kata: [midpoint, titik tengah, "\\frac{ab}"]
+      - id: ge.lingkaran
+        nama: Lingkaran
+        bab: [ge-lingkaran]
+        kuat: [circle, lingkaran, circumcircle, lingkaran luar, tangent, menyinggung, garis singgung, cyclic, siklis, chord, tali busur, power of a point, kuasa titik, "\\odot", arc, busur, concyclic, satu lingkaran]
+        kata: [radius, jari-jari, diameter, inscribed, circumscribed]
+      - id: ge.ceva-menelaus
+        nama: Ceva dan Menelaus
+        bab: [ge-ceva-menelaus]
+        kuat: [ceva, menelaus, concurrent, konkuren, collinear, segaris, kolinear]
+        kata: [cevian, cevian, lines meet, berpotongan di satu titik]
+      - id: ge.titik-istimewa
+        nama: Titik istimewa segitiga
+        bab: [ge-titik-istimewa]
+        kuat: [incenter, incentre, titik pusat lingkaran dalam, incircle, lingkaran dalam, orthocenter, orthocentre, titik tinggi, circumcenter, circumcentre, centroid, titik berat, excircle, lingkaran singgung luar, euler line, nine-point]
+        kata: [altitude, garis tinggi, median, garis berat, angle bisector, garis bagi, foot of, kaki]
+      - id: ge.trigonometri
+        nama: Trigonometri dan koordinat
+        bab: [ge-trigonometri]
+        kuat: ["\\sin", "\\cos", "\\tan", trigonometr, coordinate, koordinat, "xy-plane", bidang kartesius, parabola, ellipse, elips, hyperbola]
+        kata: [vector, vektor, slope, gradien, lattice point, titik letis]
+  - id: tb
+    nama: Teori Bilangan
+    topik:
+      - id: tb.keterbagian
+        nama: Keterbagian
+        bab: [tb-keterbagian]
+        kuat: [divisible, habis dibagi, divides, membagi, "\\mid", "\\nmid", divisor, pembagi, faktor positif, multiple, kelipatan]
+        kata: [integer, bilangan bulat, positive integers, bilangan asli, natural numbers]
+      - id: tb.fpb-kpk
+        nama: FPB dan KPK
+        bab: [tb-fpb-kpk]
+        kuat: ["\\gcd", "\\operatorname{gcd}", "\\text{fpb}", "\\operatorname{fpb}", "\\text{kpk}", "\\operatorname{lcm}", "\\text{lcm}", gcd, lcm, fpb, kpk, greatest common divisor, faktor persekutuan, relatively prime, relatif prima, coprime]
+      - id: tb.prima
+        nama: Bilangan prima dan fungsi aritmetika
+        bab: [tb-prima]
+        kuat: [prime, prima, "\\phi(", "\\varphi(", "\\tau(", "\\sigma(", "d(n)", number of divisors, banyak pembagi]
+        kata: [composite, komposit, factorization, faktorisasi]
+      - id: tb.modular
+        nama: Kongruensi
+        bab: [tb-modular]
+        kuat: ["\\pmod", "\\bmod", "\\equiv", remainder, sisa, modulo, mod, fermat, wilson, chinese remainder]
+        kata: [divided by, dibagi, last digit, digit terakhir, last two digits, dua digit terakhir]
+      - id: tb.diophantine
+        nama: Persamaan Diophantine
+        bab: [tb-diophantine]
+        kuat: [diophantine, "all pairs", "semua pasangan", "positive integers x", "bilangan bulat x", "find all integers", "tentukan semua bilangan bulat", "integer solutions", "solusi bulat", "perfect square", "kuadrat sempurna"]
+        kata: ["(x, y)", "(x,y)", "(a, b)", "(a,b)", triples, tripel]
+      - id: tb.digit
+        nama: Digit, basis, fungsi lantai
+        bab: [tb-digit]
+        kuat: [digit, base, basis, "\\lfloor", "\\lceil", floor, lantai, decimal, desimal, palindrome, palindrom]
+        kata: [angka, sum of digits, jumlah digit, "\\overline"]

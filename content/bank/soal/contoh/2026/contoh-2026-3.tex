@@ -1,0 +1,24 @@
+% ---
+% id: contoh-2026-3
+% status: terbit
+% sumber:
+%   label: Contoh 2026/3
+%   kompetisi: Contoh
+%   tahun: 2026
+%   atribusi: Contoh format bank soal
+%   lisensi: CC BY 4.0
+%   asal: impor
+%   ditambahkan: '2026-12-17'
+% ---
+\begin{problem}
+Buktikan bahwa di antara sebarang $5$ titik letis pada bidang terdapat dua titik yang titik tengahnya juga titik letis.
+\end{problem}
+
+\begin{hints}
+  \hint{Kelompokkan titik $(x,y)$ menurut paritas $x$ dan $y$.}
+  \hint{Ada berapa kemungkinan pasangan paritas?}
+\end{hints}
+
+\begin{solution}
+Pasangan paritas $(x \bmod 2,\ y \bmod 2)$ hanya ada $4$ kemungkinan. Menurut prinsip sarang merpati, dua dari lima titik, misalnya $(x_1,y_1)$ dan $(x_2,y_2)$, mempunyai paritas yang sama. Maka $x_1+x_2$ dan $y_1+y_2$ genap, sehingga titik tengah $\left(\frac{x_1+x_2}{2}, \frac{y_1+y_2}{2}\right)$ adalah titik letis.
+\end{solution}
