@@ -15,6 +15,7 @@
 //   %   tahun: 2019
 //   %   nomor: 1
 //   %   url: https://...
+//   %   diskusi: https://...         discussion thread (e.g. AoPS), linked under the problem
 //   %   penulis: ...                 author or proposer, when known
 //   %   atribusi: ...                line shown under the problem (required)
 //   %   lisensi: ...                 license or permission (required)
@@ -146,6 +147,7 @@
     if (m.status && STATUS.indexOf(m.status) < 0) errs.push('status harus ' + STATUS.join(', '));
     REQUIRED_SUMBER.forEach(function (f) { if (!String(s[f] || '').trim()) errs.push('sumber.' + f + ' wajib diisi'); });
     if (s.url && !/^https?:\/\/\S+$/.test(s.url)) errs.push('sumber.url harus tautan http(s)');
+    if (s.diskusi && !/^https?:\/\/\S+$/.test(s.diskusi)) errs.push('sumber.diskusi harus tautan http(s)');
     if (p.statement === null || !String(p.statement).trim()) errs.push('soal kosong (\\begin{problem} ... \\end{problem})');
     ['statement', 'solution'].forEach(function (f) { if (p[f] && !balanced(p[f])) errs.push('kurung kurawal tidak seimbang di ' + f); });
     (p.hints || []).forEach(function (h, k) { if (!balanced(h)) errs.push('kurung kurawal tidak seimbang di petunjuk ' + (k + 1)); });

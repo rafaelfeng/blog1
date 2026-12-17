@@ -334,6 +334,9 @@
       // paragraphs: blank line = break; join wrapped lines; fix hyphenation
       var raw = b.lines.join('\n').replace(/-\n(?=[a-z])/g, '').replace(/\n[ \t]*\n/g, '\u0000').replace(/\s*\n\s*/g, ' ').split('\u0000').map(function (p) { return p.trim(); }).filter(Boolean).join('\n\n');
       var hints = [];
+      // a discussion link (e.g. an AoPS thread) inside the problem goes to sumber.diskusi
+      var diskusi = '';
+      raw = raw.replace(/(?:(?:AoPS|Diskusi|Discussion)\s*:\s*)?(https?:\/\/(?:www\.)?artofproblemsolving\.com\/\S+)/gi, function (_, u) { if (!diskusi) diskusi = u.replace(/[).,;]+$/, ''); return ' '; }).trim();
       raw = raw.replace(/(?:^|\s)(?:Hint|Petunjuk)\s*\d*\s*[:.]\s*([\s\S]*?)(?=\s(?:Hint|Petunjuk)\s*\d*\s*[:.]|\n\n|$)/gi, function (_, h) { hints.push(h.trim()); return ' '; }).trim();
       var am = /\s(?:Answer|Jawaban|Jawab)\s*:\s*([^\n]+)$/i.exec(raw);
       var answer = '';
@@ -347,6 +350,7 @@
       };
       var st = conv(sp.statement), so = conv(sp.solution);
       var fin = finish({ nomor: b.nomor, statement: st.text, solution: so.text, hints: hints.map(function (h) { return conv(h).text; }), original: b.lines.join('\n').trim(), rumus: st.wrapped || so.wrapped, tex: !!opts.tex });
+      if (diskusi) fin.diskusi = diskusi;
       if (answer) fin.answer = opts.tex ? answer : wrapMath(unicodeToTex(answer), english).text.replace(/^\$(.*)\$\.?$/, '$1');
       return fin;
     });
@@ -415,7 +419,7 @@
         (opts.existing || []).forEach(function (e) { if (e.statement && similarity(e.statement, p.statement) >= 0.8) flags.push('duplikat:' + e.id); });
         var sumber = {
           label: draftLabel(sheet, p.nomor, k), kompetisi: sheet.kompetisi, tahun: sheet.tahun ? Number(sheet.tahun) : undefined,
-          babak: sheet.babak, nomor: p.nomor || undefined, negara: sheet.negara, url: sheet.url, penulis: sheet.penulis,
+          babak: sheet.babak, nomor: p.nomor || undefined, negara: sheet.negara, url: sheet.url, diskusi: p.diskusi || undefined, penulis: sheet.penulis,
           atribusi: sheet.atribusi, lisensi: sheet.lisensi, asal: 'masuk/' + opts.batch + (res.file ? '/' + res.file : ''), ditambahkan: opts.today,
         };
         drafts.push({
