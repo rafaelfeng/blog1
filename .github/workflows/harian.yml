@@ -1,0 +1,46 @@
+name: Soal harian
+
+# Every day at 09:00 WIB (02:00 UTC) picks the daily problem, and on the first run of a
+# week the weekly one, from the published problems of content/bank/ (scripts/harian.js).
+# The choice is committed to content/bank/harian.yml, then the site is rebuilt.
+# GitHub may start scheduled runs a few minutes late when it is busy.
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: harian
+  cancel-in-progress: false
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Pick today's problem
+        run: node scripts/harian.js
+      - name: Commit the choice
+        id: commit
+        run: |
+          git add content/bank/harian.yml
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Soal harian $(TZ=Asia/Jakarta date +%F)"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # a push made with GITHUB_TOKEN does not start other workflows, so start the deploy here
+      - name: Rebuild the site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref master
