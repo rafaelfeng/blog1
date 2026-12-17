@@ -119,8 +119,8 @@ function bankProblemPage({ site, tax, p, book, chapters }) {
       <section class="solution-area" id="solusi">
         <h2 class="solusi-title">Solusi</h2>
         <div class="solution-locked" data-solution-locked>
-          <p><strong>Solusi hanya untuk guru.</strong> Masuk dengan akun guru untuk melihat jawaban dan penyelesaian.</p>
-          <a class="btn" href="${rel}login.html" data-login-return>Masuk Guru</a>
+          <p><strong>Solusi hanya untuk guru (Kelas 1).</strong> <span data-lock-out>Masuk dengan akun guru untuk melihat jawaban dan penyelesaian.</span><span data-lock-in hidden>Akun Anda belum Kelas 1, jadi penyelesaian belum terbuka.</span></p>
+          <a class="btn" href="${rel}login.html" data-login-return data-lock-out>Masuk Guru</a>
         </div>
         <div class="solution-content protectable" data-solution hidden></div>
         <script type="application/json" data-solution-payload>${JSON.stringify({ id: p.pageId, ...p.solutionEnc })}</script>

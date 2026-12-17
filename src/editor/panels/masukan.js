@@ -10,6 +10,8 @@
   'use strict';
   var E = window.Editor, h = E.h;
   var DIR = 'content/bank/masuk';
+  var SHEET_KEY = 'masukan-sumber';   // the last source sheet, so it is not typed again
+  var FIRST = 6;                      // batches whose report is loaded right away
 
   function readFile(file) {
     return new Promise(function (ok, fail) {
@@ -26,32 +28,48 @@
     render: function (el) {
       return E.Bank.load().then(function () {
         var sheet = {};
+        try { sheet = JSON.parse(localStorage.getItem(SHEET_KEY) || '{}') || {}; } catch (e) { sheet = {}; }
+        function keepSheet() { try { localStorage.setItem(SHEET_KEY, JSON.stringify(sheet)); } catch (e) {} }
         function field(key, label, opts) {
           opts = opts || {};
-          var i = h('input', { type: opts.type || 'text', placeholder: opts.placeholder || '' });
-          i.addEventListener('input', function () { sheet[key] = i.value.trim(); });
+          var i = h('input', { type: opts.type || 'text', placeholder: opts.placeholder || '', value: sheet[key] == null ? '' : String(sheet[key]) });
+          i.addEventListener('input', function () { sheet[key] = i.value.trim(); keepSheet(); });
           return h('label.field', null, h('span.field-label', null, label + (opts.req ? ' *' : '')), i);
         }
         var files = h('input', { type: 'file', multiple: true, accept: '.tex,.txt,.md,.pdf' });
         var paste = h('textarea.tex', { rows: 6, placeholder: 'Atau tempel teks soal di sini (TeX atau teks biasa). Soal dipisah menurut nomornya: "1.", "Problem 2", "Soal 3", \\begin{problem}, \\item…' });
         var bahasa = h('select', null, h('option', { value: '' }, 'Bahasa: otomatis'), h('option', { value: 'id' }, 'Indonesia'), h('option', { value: 'en' }, 'Inggris'));
-        bahasa.addEventListener('change', function () { sheet.bahasa = bahasa.value; });
+        bahasa.value = sheet.bahasa || '';
+        bahasa.addEventListener('change', function () { sheet.bahasa = bahasa.value; keepSheet(); });
+        // drop zone: drag files onto it or click to choose; the preview follows by itself
+        var dropLabel = h('span', null, 'Tarik berkas ke sini atau klik untuk memilih (TeX, PDF, teks)');
+        var drop = h('label.intake-drop', null, files, h('strong', null, '⇪'), dropLabel);
+        ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+        ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function () { drop.classList.remove('over'); }); });
+        drop.addEventListener('drop', function (e) { e.preventDefault(); files.files = e.dataTransfer.files; onFiles(); });
+        function onFiles() {
+          var n = (files.files || []).length;
+          dropLabel.textContent = n ? Array.prototype.map.call(files.files, function (f) { return f.name; }).join(', ') : 'Tarik berkas ke sini atau klik untuk memilih (TeX, PDF, teks)';
+          preview();
+        }
+        files.addEventListener('change', onFiles);
+        paste.addEventListener('input', E.debounce(function () { preview(); }, 600));
         var out = h('div.intake-out');
         var review = h('div.item-form.intake-review');
 
         el.appendChild(h('div.panel-head', null, h('h2', null, 'Masukan soal')));
         el.appendChild(h('p.muted', null, 'Unggah soal dari kompetisi mana pun (TeX, PDF, atau teks). Sistem memisahkan soalnya, menulis ulang ke gaya kita, mengisi klasifikasi otomatis, dan menyimpannya sebagai draf "Perlu ditinjau". Tidak ada yang tampil di situs sebelum Anda menekan Terbitkan.'));
-        el.appendChild(h('fieldset.bank-fs', null, h('legend', null, 'Sumber kiriman ini (berlaku untuk semua soal di dalamnya)'),
+        el.appendChild(h('fieldset.bank-fs', null, h('legend', null, 'Sumber kiriman ini (berlaku untuk semua soal di dalamnya; diingat untuk kiriman berikutnya)'),
           h('div.bank-row', null, field('kompetisi', 'Kompetisi', { placeholder: 'IMO, OSN, AIME…' }), field('tahun', 'Tahun', { type: 'number' }), field('babak', 'Babak', { placeholder: 'I, II, Hari 1…' }), field('negara', 'Negara')),
           field('url', 'Tautan ke sumber asli'),
           field('penulis', 'Penulis / pengusul (bila sama untuk semua)'),
           field('atribusi', 'Atribusi (tampil di bawah setiap soal)', { req: true, placeholder: 'misalnya: IMO 2019, soal dari panitia IMO' }),
           field('lisensi', 'Lisensi atau izin', { req: true, placeholder: 'misalnya: izin tertulis panitia 2026-12-20, CC BY 4.0' }),
           h('label.field', null, h('span.field-label', null, 'Bahasa soal'), bahasa)));
-        el.appendChild(h('fieldset.bank-fs', null, h('legend', null, 'Berkas atau teks'), files, paste,
+        el.appendChild(h('fieldset.bank-fs', null, h('legend', null, 'Berkas atau teks'), drop, paste,
           h('div.actions', null,
-            h('button.btn.btn-ghost', { onclick: preview }, 'Pratinjau'),
-            h('button.btn', { onclick: send }, 'Kirim sebagai draf'))));
+            h('button.btn', { onclick: send }, 'Kirim sebagai draf'),
+            h('span.muted', null, 'Pratinjau muncul otomatis di bawah.'))));
         el.appendChild(out);
         var batchList = h('div.intake-batches');
         el.appendChild(h('h3', null, 'Kiriman'));
@@ -74,6 +92,7 @@
             return r;
           });
         }
+        function onFilesReset() { dropLabel.textContent = 'Tarik berkas ke sini atau klik untuk memilih (TeX, PDF, teks)'; }
         function today() { return new Date().toISOString().slice(0, 10); }
         function batchName() {
           return today() + '-' + (BankLib.slug([sheet.kompetisi, sheet.tahun, sheet.babak].filter(Boolean).join(' ')) || 'kiriman') + '-' + Math.random().toString(36).slice(2, 6);
@@ -82,7 +101,7 @@
         function preview() {
           return gather().then(function (fs) {
             out.innerHTML = '';
-            if (!fs.length) { out.appendChild(h('p.preview-error', null, 'Pilih berkas atau tempel teks dulu.')); return; }
+            if (!fs.length) return;
             if (fs.some(function (f) { return f.pdf; })) out.appendChild(h('p.muted', null, 'PDF dikonversi di server setelah dikirim; pratinjau hanya untuk TeX dan teks.'));
             convertAll(fs).forEach(function (r) {
               out.appendChild(h('h4', null, r.file + ': ' + r.problems.length + ' soal (' + r.notes.join('; ') + ')'));
@@ -107,7 +126,7 @@
             var commit = fs.map(function (f) { return f.pdf ? { path: base + f.name, base64: f.content.split(',')[1] } : { path: base + f.name, text: f.content }; });
             var sheetText = Object.keys(sheet).filter(function (k) { return sheet[k]; }).map(function (k) { return k + ': ' + JSON.stringify(k === 'tahun' ? Number(sheet[k]) : sheet[k]); }).join('\n') + '\n';
             var hasPdf = fs.some(function (f) { return f.pdf; });
-            var n = 0;
+            var n = 0, reviewList = [];
             if (!hasPdf) {
               // convert now; the Action skips batches that already have hasil.json
               var results = convertAll(fs);
@@ -125,6 +144,7 @@
                   report.draf.push({ id: d.meta.id, file: file, label: d.meta.sumber.label, periksa: d.meta.periksa || [] });
                 });
                 n = drafts.length;
+                reviewList = report.draf.slice();
                 commit.push({ path: base + 'hasil.json', text: JSON.stringify(report, null, 2) + '\n' });
                 commit.push({ path: base + 'sumber.yml', text: sheetText });
                 return finish();
@@ -138,38 +158,123 @@
               return E.Store.commitFiles(commit, 'Masukan: ' + batch + (n ? ' (' + n + ' draf)' : '')).then(function () {
                 E.setBusy(null);
                 E.toast(hasPdf ? 'Terkirim. PDF dikonversi otomatis dalam beberapa menit; muat ulang daftar kiriman nanti.' : 'Terkirim: ' + n + ' draf siap ditinjau.', 'ok');
-                files.value = ''; paste.value = ''; out.innerHTML = '';
-                loadBatches();
+                files.value = ''; paste.value = ''; out.innerHTML = ''; onFilesReset();
+                loadBatches(hasPdf ? batch : null);
+                if (!hasPdf && reviewList.length) startReview(reviewList, 0);
               }, function (e) { E.setBusy(null); E.toast('Gagal mengirim: ' + e.message, 'error'); });
             }
           });
         }
 
-        function loadBatches() {
+        // ---- review one draft after another
+        function startReview(list, k) {
+          if (k < 0 || k >= list.length) {
+            review.innerHTML = '';
+            review.appendChild(h('p.ok-note', null, 'Selesai: semua draf kiriman ini sudah dilihat.'));
+            loadBatches();
+            return;
+          }
+          var x = list[k];
+          E.Bank.open(review, { id: x.id, file: x.file }, function (row) { seen[x.id] = row.status; }, {
+            review: {
+              pos: k + 1, total: list.length,
+              next: function () { startReview(list, k + 1); },
+              prev: k > 0 ? function () { startReview(list, k - 1); } : null,
+            },
+          }).then(function () { review.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        }
+
+        // ---- publish many drafts in ONE commit (one site build instead of one per draft)
+        function publishMany(list) {
+          var rules = E.Bank.rules();
+          E.setBusy('Menerbitkan ' + list.length + ' soal…');
+          var bad = [];
+          return Promise.all(list.map(function (x) {
+            return E.Store.read(x.file).then(function (f) {
+              var p = BankLib.parseFile(f.text);
+              p.meta.status = 'terbit';
+              delete p.meta.periksa;
+              var errs = BankLib.validate(p, rules.tax);
+              if (errs.length) { bad.push(x.label + ': ' + errs.join('; ')); return null; }
+              return { path: x.file, text: BankLib.serializeFile(p) };
+            });
+          })).then(function (files) {
+            files = files.filter(Boolean);
+            if (!files.length) throw new Error(bad.join(' · ') || 'tidak ada yang bisa diterbitkan');
+            return E.Store.commitFiles(files, 'Bank soal: terbitkan ' + files.length + ' soal').then(function () {
+              E.setBusy(null);
+              list.forEach(function (x) { if (!bad.some(function (b) { return b.indexOf(x.label + ':') === 0; })) { seen[x.id] = 'terbit'; E.Bank.noteStatus(x.id, 'terbit'); } });
+              E.toast(files.length + ' soal terbit' + (bad.length ? '; dilewati: ' + bad.join(' · ') : '') + '. Situs diperbarui dalam 1–2 menit.', bad.length ? 'error' : 'ok');
+              loadBatches();
+            });
+          }).catch(function (e) { E.setBusy(null); E.toast('Gagal menerbitkan: ' + e.message, 'error'); });
+        }
+
+        // status seen in this editor session (published here) wins over the last site build
+        var seen = {};
+        function statusOf(x) { return seen[x.id] || E.Bank.status(x.id) || 'tinjau'; }
+
+        function drawBatch(box, d, r) {
+          box.innerHTML = '';
+          var open = r.draf.filter(function (x) { return statusOf(x) !== 'terbit'; });
+          var checks = [];
+          var head = h('div.intake-batch-head', null,
+            h('strong', null, d.name),
+            h('span.muted', null, ' · ' + r.draf.length + ' draf, ' + (r.draf.length - open.length) + ' terbit'),
+            h('span.review-gap'),
+            open.length ? h('button.btn', { onclick: function () { startReview(open, 0); } }, 'Tinjau berurutan (' + open.length + ')') : h('span.ok-note', null, 'semua terbit'));
+          box.appendChild(head);
+          if (r.catatan.length) box.appendChild(h('div.muted', null, r.catatan.join(' · ')));
+          if (!r.draf.length) return;
+          var all = h('input', { type: 'checkbox' });
+          var pubBtn = h('button.btn.btn-ghost', { disabled: true, onclick: function () {
+            var sel = checks.filter(function (c) { return c.box.checked; }).map(function (c) { return c.x; });
+            if (sel.length && confirm('Terbitkan ' + sel.length + ' soal sekaligus? Pastikan sudah Anda periksa.')) publishMany(sel);
+          } }, 'Terbitkan yang dipilih');
+          function count() { var n = checks.filter(function (c) { return c.box.checked; }).length; pubBtn.disabled = !n; pubBtn.textContent = n ? 'Terbitkan ' + n + ' yang dipilih' : 'Terbitkan yang dipilih'; }
+          all.addEventListener('change', function () { checks.forEach(function (c) { if (!c.box.disabled) c.box.checked = all.checked; }); count(); });
+          var ready = h('button.btn.btn-ghost', { onclick: function () { checks.forEach(function (c) { if (!c.box.disabled) c.box.checked = !c.x.periksa.length; }); count(); } }, 'Pilih yang tanpa catatan');
+          box.appendChild(h('div.intake-bulk', null, h('label', null, all, ' semua'), ready, pubBtn));
+          box.appendChild(h('ul.intake-drafts', null, r.draf.map(function (x, k) {
+            var st = statusOf(x);
+            var c = h('input', { type: 'checkbox', disabled: st === 'terbit' });
+            c.addEventListener('change', count);
+            checks.push({ box: c, x: x });
+            return h('li', null, c,
+              h('button.btn.btn-ghost', { onclick: function () { startReview(r.draf, k); } }, 'Tinjau'),
+              ' ' + x.label + ' ',
+              st === 'terbit' ? h('span.ok-note', null, 'terbit') : null,
+              x.periksa.length ? h('span.intake-flags', null, x.periksa.map(function (f) { return /^duplikat:/.test(f) ? 'mungkin duplikat' : f; }).join(', ')) : null);
+          })));
+        }
+
+        function loadReport(box, d, wait) {
+          box.innerHTML = '';
+          box.appendChild(h('div', null, h('strong', null, d.name), h('span.muted', null, ' memuat…')));
+          return E.Store.read(d.path + '/hasil.json').then(function (f) { drawBatch(box, d, JSON.parse(f.text)); }, function (e) {
+            box.querySelector('.muted').textContent = e.status === 404 ? ' sedang dikonversi (PDF, biasanya kurang dari 1 menit); daftar ini menyegarkan sendiri' : ' ' + e.message;
+            // a PDF batch: ask again until the Action has written hasil.json (up to ~6 minutes)
+            if (e.status === 404 && wait > 0) setTimeout(function () { if (box.isConnected) loadReport(box, d, wait - 1); }, 15000);
+          });
+        }
+
+        function loadBatches(waitFor) {
           batchList.innerHTML = '';
           batchList.appendChild(h('p.muted', null, 'Memuat…'));
           E.Store.list(DIR).then(function (items) {
             batchList.innerHTML = '';
             var dirs = items.filter(function (x) { return x.type === 'dir'; }).sort(function (a, b) { return b.name.localeCompare(a.name); });
             if (!dirs.length) { batchList.appendChild(h('p.muted', null, 'Belum ada kiriman.')); return; }
-            dirs.slice(0, 30).forEach(function (d) {
-              var box = h('div.intake-batch', null, h('strong', null, d.name), h('span.muted', null, ' memuat…'));
-              batchList.appendChild(box);
-              E.Store.read(d.path + '/hasil.json').then(function (f) {
-                var r = JSON.parse(f.text);
-                box.innerHTML = '';
-                box.appendChild(h('div', null, h('strong', null, d.name), ' · ' + r.draf.length + ' draf'));
-                if (r.catatan.length) box.appendChild(h('div.muted', null, r.catatan.join(' · ')));
-                box.appendChild(h('ul.intake-drafts', null, r.draf.map(function (x) {
-                  return h('li', null,
-                    h('button.btn.btn-ghost', { onclick: function () { E.Bank.open(review, { id: x.id, file: x.file }, function () {}); review.scrollIntoView({ behavior: 'smooth' }); } }, 'Tinjau'),
-                    ' ' + x.label + ' ',
-                    x.periksa.length ? h('span.intake-flags', null, x.periksa.map(function (f) { return /^duplikat:/.test(f) ? 'mungkin duplikat' : f; }).join(', ')) : null);
-                })));
-              }, function (e) {
-                box.querySelector('.muted').textContent = e.status === 404 ? ' menunggu konversi (PDF dikonversi oleh GitHub Actions dalam beberapa menit)' : ' ' + e.message;
-              });
+            var older = h('div');
+            dirs.forEach(function (d, k) {
+              var box = h('div.intake-batch');
+              if (k < FIRST) { batchList.appendChild(box); loadReport(box, d, d.name === waitFor || k === 0 ? 24 : 0); return; }
+              // older batches: their report is read only when opened
+              box.appendChild(h('button.btn.btn-ghost', { onclick: function () { loadReport(box, d, 0); } }, d.name));
+              older.appendChild(box);
             });
+            if (older.children.length) batchList.appendChild(h('details', null, h('summary', null, 'Kiriman lebih lama (' + older.children.length + ')'), older));
+            if (waitFor && !dirs.some(function (d) { return d.name === waitFor; })) setTimeout(function () { loadBatches(waitFor); }, 5000);
           }, function (e) {
             batchList.innerHTML = '';
             batchList.appendChild(h('p.muted', null, e.status === 404 ? 'Belum ada kiriman.' : 'Gagal memuat: ' + e.message));

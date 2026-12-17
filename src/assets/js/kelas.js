@@ -46,9 +46,11 @@
         var html = data;
         if (key) { var x = data[key]; html = field ? x && x[field] : x; }
         fill(el, html == null ? '' : html);
-      }, function () {
-        Akun.stale();
-        if (p) p.textContent = 'Isi tidak bisa dibuka. Masuk lagi lalu muat ulang halaman.';
+      }, function (e) {
+        delete cache[src];
+        // a failed download (offline, a deploy in progress) is not a reason to log out
+        if (e && e.name === 'OperationError') { Akun.stale(); if (p) p.textContent = 'Membuka isi…'; }
+        else if (p) p.textContent = 'Isi belum bisa dimuat (koneksi terputus?). Muat ulang halaman untuk mencoba lagi.';
       }));
     });
     // hints of a problem page (in the same latihan.json as its statement)
@@ -174,46 +176,126 @@
 
   // ---------------------------------------------------------------- order form
   function rupiah(n) { return 'Rp' + Number(n).toLocaleString('id-ID'); }
+  function copyText(t, btn) {
+    var done = function () { if (!btn) return; var o = btn.textContent; btn.textContent = 'Tersalin ✓'; setTimeout(function () { btn.textContent = o; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(done, function () { fallback(); });
+    fallback();
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      ta.remove();
+    }
+  }
   function buyPage() {
     var form = $('[data-beli-form]');
     if (!form) return;
     var cfg = JSON.parse($('[data-beli-config]').textContent);
     var out = $('[data-beli-hasil]');
-    var q = new URLSearchParams(location.search).get('kelas');
-    if (q && form.kelas) $all('input[name="kelas"]', form).forEach(function (r) { r.checked = r.value === q; });
-    $all('[data-pilih-kelas]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var v = b.getAttribute('data-pilih-kelas');
-        $all('input[name="kelas"]', form).forEach(function (r) { r.checked = r.value === v; });
-        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var radios = $all('input[name="kelas"]');
+    var steps = $all('[data-langkah] li');
+    var SAVE = 'pb.beli';
+    var message = '';
+    function step(n) { steps.forEach(function (li, i) { li.className = i < n ? 'selesai' : i === n ? 'aktif' : ''; }); }
+    function kelas() { var r = radios.filter(function (x) { return x.checked; })[0]; return r ? r.value : ''; }
+    function showKelas() {
+      var k = kelas();
+      $all('[data-kartu]').forEach(function (c) { c.classList.toggle('dipilih', c.getAttribute('data-kartu') === k); });
+      $('[data-r-kelas]').textContent = k ? NAMA[k] + (k === '1' ? ' (guru, dengan penyelesaian)' : ' (siswa)') : 'Belum memilih kelas';
+      $('[data-r-harga]').textContent = k ? rupiah(cfg.harga[k]) : '–';
+      if (k) $('[data-err-kelas]').hidden = true;
+      if (out.hidden) step(k ? 1 : 0);
+    }
+    // keep what was typed (a reload or a trip to WhatsApp does not lose it)
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(SAVE) || '{}') || {}; } catch (e) {}
+    ['nama', 'email', 'wa', 'sekolah', 'kota', 'peran', 'catatan'].forEach(function (n) { if (saved[n] && form.elements[n]) form.elements[n].value = saved[n]; });
+    var q = new URLSearchParams(location.search).get('kelas') || saved.kelas;
+    radios.forEach(function (r) { r.checked = r.value === q; });
+    function keep() {
+      var d = { kelas: kelas() };
+      ['nama', 'email', 'wa', 'sekolah', 'kota', 'peran', 'catatan'].forEach(function (n) { d[n] = form.elements[n].value; });
+      try { localStorage.setItem(SAVE, JSON.stringify(d)); } catch (e) {}
+    }
+    form.addEventListener('input', keep);
+    radios.forEach(function (r) {
+      r.addEventListener('change', function () {
+        showKelas(); keep();
+        if (window.innerWidth < 900 || !form.nama.value) $('#data').scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
+    showKelas();
+
+    // signed-in readers: say what they already have
+    var me = Akun.get(), sudah = $('[data-beli-sudah]');
+    if (me && sudah) {
+      sudah.hidden = false;
+      sudah.innerHTML = 'Anda sudah masuk sebagai <strong>' + esc(me.nama || me.u) + '</strong> (' + esc(Akun.label()) + ').' +
+        (me.kelas === 1 ? ' Akun Anda sudah membuka semua isi buku. <a href="' + ROOT + 'akun.html">Buka akun</a>' : ' Ingin naik ke Kelas 1? Pilih Kelas 1 dan tulis nama pengguna Anda di catatan.');
+    }
+
+    function check(input, ok) {
+      var err = input.parentNode.querySelector('.beli-err');
+      input.classList.toggle('salah', !ok);
+      input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      if (err) err.hidden = ok;
+      return ok;
+    }
+    function waDigits(v) { var d = String(v).replace(/\D/g, ''); return d.indexOf('62') === 0 ? '0' + d.slice(2) : d; }
+    var RULE = {
+      nama: function (v) { return v.trim().length >= 3; },
+      email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); },
+      wa: function (v) { return /^08\d{7,12}$/.test(waDigits(v)); },
+      sekolah: function (v) { return v.trim().length >= 2; },
+      kota: function (v) { return v.trim().length >= 2; },
+    };
+    function validate() {
+      var f = form.elements, ok = true, first = null;
+      Object.keys(RULE).forEach(function (n) { if (!check(f[n], RULE[n](f[n].value))) { ok = false; first = first || f[n]; } });
+      if (!kelas()) { ok = false; $('[data-err-kelas]').hidden = false; first = first || $('#pilih'); }
+      if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (first.focus) setTimeout(function () { first.focus({ preventScroll: true }); }, 300); }
+      return ok;
+    }
+    // a field marked wrong is checked again while typing (only that field, without scrolling)
+    Object.keys(RULE).forEach(function (n) {
+      var el = form.elements[n];
+      el.addEventListener('input', function () { if (el.classList.contains('salah')) check(el, RULE[n](el.value)); });
+    });
+
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
+      if (!validate()) return;
       var f = form.elements;
-      var kelas = (form.querySelector('input[name="kelas"]:checked') || {}).value;
-      if (!kelas) { alert('Pilih Kelas 1 atau Kelas 2.'); return; }
-      var harga = cfg.harga[kelas];
+      var k = kelas();
+      var harga = cfg.harga[k];
       var rek = cfg.rekening;
       var lines = [
         'Halo, saya ingin membeli buku "' + cfg.buku + '".',
         '',
-        'Kelas: ' + NAMA[kelas] + ' (' + (kelas === '1' ? 'guru, dengan jawaban dan penyelesaian' : 'siswa, tanpa penyelesaian') + '), ' + rupiah(harga) + ', seumur hidup',
+        'Kelas: ' + NAMA[k] + ' (' + (k === '1' ? 'guru, dengan jawaban dan penyelesaian' : 'siswa, tanpa penyelesaian') + '), ' + rupiah(harga) + ', seumur hidup',
         'Nama lengkap: ' + f.nama.value.trim(),
         'Email: ' + f.email.value.trim(),
-        'No. WhatsApp: ' + f.wa.value.trim(),
+        'No. WhatsApp: ' + waDigits(f.wa.value),
         'Sekolah / lembaga: ' + f.sekolah.value.trim(),
         'Kota / provinsi: ' + f.kota.value.trim(),
         'Saya: ' + f.peran.value,
       ];
+      if (me) lines.push('Akun sekarang: ' + (me.u || '') + ' (' + Akun.label() + ')');
       if (f.catatan.value.trim()) lines.push('Catatan: ' + f.catatan.value.trim());
       lines.push('', 'Sudah transfer ' + rupiah(harga) + ' ke ' + rek.bank + ' ' + rek.nomor + ' a.n. ' + rek.nama + '. Bukti transfer saya lampirkan.');
-      var url = 'https://wa.me/' + cfg.whatsapp + '?text=' + encodeURIComponent(lines.join('\n'));
+      message = lines.join('\n');
       out.hidden = false;
       $('[data-beli-harga]', out).textContent = rupiah(harga);
-      $('[data-beli-wa]', out).href = url;
+      $('[data-salin-harga]', out).setAttribute('data-nilai', String(harga));
+      $('[data-beli-wa]', out).href = 'https://wa.me/' + cfg.whatsapp + '?text=' + encodeURIComponent(message);
+      step(2);
       out.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
+    $('[data-beli-wa]', out).addEventListener('click', function () { step(3); });
+    $('[data-salin-pesan]', out).addEventListener('click', function (ev) { copyText(message, ev.currentTarget); });
+    $('[data-salin-harga]', out).addEventListener('click', function (ev) { copyText(ev.currentTarget.getAttribute('data-nilai') || '', ev.currentTarget); });
+    $('[data-ubah]', out).addEventListener('click', function () { out.hidden = true; showKelas(); $('#data').scrollIntoView({ behavior: 'smooth' }); });
+    $all('[data-salin]').forEach(function (b) { b.addEventListener('click', function () { copyText(b.getAttribute('data-salin'), b); }); });
   }
 
   function updateNav() {

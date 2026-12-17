@@ -45,10 +45,8 @@
         });
       }));
     }).then(function () { return true; }, function () {
-      // key from an older build: ask to log in again
-      Akun.stale();
-      updateTeacherUi();
-      return false;
+      // key from an older build: take the new keys (or log out if the account is gone)
+      return Promise.resolve(Akun.stale()).then(function () { updateTeacherUi(); return false; });
     });
   }
 
@@ -61,6 +59,9 @@
       if (n && a) n.textContent = Akun.label();
     });
     $all('[data-opt-solutions-wrap]').forEach(function (w) { w.hidden = !t; });
+    // a logged-in reader without Kelas 1: no "Masuk" button on the solution lock
+    $all('[data-lock-out]').forEach(function (w) { w.hidden = !!a; });
+    $all('[data-lock-in]').forEach(function (w) { w.hidden = !a; });
     $all('.teacher-only').forEach(function (w) { w.hidden = !t; });
   }
 
@@ -68,28 +69,40 @@
     b.addEventListener('click', function () { Akun.logout(); location.reload(); });
   });
   $all('[data-login-return]').forEach(function (a) {
-    a.href = a.getAttribute('href') + '?next=' + encodeURIComponent(location.pathname + location.hash);
+    a.href = a.getAttribute('href') + '?next=' + encodeURIComponent(location.pathname + location.search + location.hash);
   });
 
   // ---------------------------------------------------------------- login page
   var form = $('[data-login-form]');
   if (form) {
     var msg = $('[data-login-msg]');
+    var me0 = Akun.get(), sudah = $('[data-login-sudah]');
+    if (me0 && sudah) {
+      sudah.hidden = false;
+      $('[data-login-siapa]').textContent = (me0.nama || me0.u || '') + ' (' + Akun.label() + ')';
+    }
+    var pwBtn = $('[data-pw-toggle]');
+    if (pwBtn) pwBtn.addEventListener('click', function () {
+      var show = form.password.type === 'password';
+      form.password.type = show ? 'text' : 'password';
+      pwBtn.textContent = show ? 'Sembunyikan' : 'Lihat';
+      pwBtn.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+    });
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       msg.className = 'login-msg';
       msg.textContent = 'Memeriksa…';
-      var btn = form.querySelector('button');
+      var btn = form.querySelector('button[type=submit]');
       btn.disabled = true;
       login(form.username.value, form.password.value).then(function () {
         msg.className = 'login-msg ok';
         msg.textContent = 'Berhasil masuk.';
         var next = new URLSearchParams(location.search).get('next');
         // only same-site paths
-        location.href = next && next.charAt(0) === '/' && next.charAt(1) !== '/' ? next : ROOT + 'akun.html';
-      }, function () {
+        location.href = next && /^\/(?![\/\\])/.test(next) ? next : ROOT + 'akun.html';
+      }, function (e) {
         msg.className = 'login-msg no';
-        msg.textContent = 'Nama pengguna atau kata sandi salah.';
+        msg.textContent = e && e.net || (e instanceof TypeError) ? 'Tidak bisa menghubungi situs. Periksa koneksi lalu coba lagi.' : 'Nama pengguna atau kata sandi salah. Perhatikan huruf besar-kecil kata sandi.';
         btn.disabled = false;
       });
     });
