@@ -132,13 +132,31 @@ A problem comes back only after every other suitable problem has been used. The 
 `/soal-harian/`, with the archive, and the front page links to it. To choose a problem yourself, add
 or change a line in `content/bank/harian.yml`. Locally: `node scripts/harian.js --cek`.
 
-## Paid book classes
+## Paid book classes (manual verification)
 
-The book is sold in three classes: Kelas 1 (everything), Kelas 2 (no answers or solutions),
-Kelas 3 (materials only), each with its own PDF edition (`buku-guru`, `buku-siswa`, and the new
-`buku-materi`). Accounts, buyers and the paid content live in Supabase, payment goes through
-Midtrans, and the site stays on GitHub Pages. Off until `jual.aktif: true` in `site.yml`.
-Setup and day-to-day use: [`supabase/README.md`](supabase/README.md).
+The book is sold in two lifetime classes (`site.yml` → `jual`): **Kelas 2** (students: materials,
+problems, hints, student PDF) and **Kelas 1** (teachers: everything, plus answers, solutions and
+the teacher PDF). Chapters in `jual.gratis` stay open as samples. The site stays fully static:
+
+1. The buyer fills in the form on `/beli.html`. It opens WhatsApp to the number in `site.yml` with
+   their details filled in; they attach the transfer proof (BCA account in `site.yml`).
+2. You check the transfer, then open the editor, tab **Pembeli**, and add the buyer. The editor
+   makes a password, stores the buyer in `content/akun/pembeli.yml` (salt and a PBKDF2 key, never
+   the password) and gives you a WhatsApp message with the login to send back.
+3. The next build publishes the account. After logging in, the buyer reads the book on the site;
+   downloaded PDFs are stamped on every page with their name, school, email and account ID.
+
+How it is protected: the paid parts are encrypted at build time with two keys (K2 for Kelas 2
+content, K1 for solutions). Each account gets the keys of its class, wrapped with its password
+(`scripts/lib/akun.js`, `src/assets/js/akun.js`). The TEACHERS secret still works and gives Kelas 1.
+Set the optional secrets `CONTENT_KEY` and `CONTENT_KEY_2` (32 random bytes, base64 each:
+`openssl rand -base64 32`) so readers stay logged in across deploys.
+
+Limits: `content/akun/pembeli.yml` holds buyers' personal data, and the book source holds
+everything, so **the repository must be private**. The watermark is added in the reader's
+browser: it discourages sharing but cannot stop a determined person. A buyer who is removed
+(`aktif: false`) cannot log in again, but a browser that is already logged in keeps working
+until the keys change (change `CONTENT_KEY_2` to force everyone to log in again).
 
 ## Tools for students
 

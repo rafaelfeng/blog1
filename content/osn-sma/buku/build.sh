@@ -10,7 +10,7 @@
 #                                      buku-siswa-bab.pdf, dengan nomor bab, soal,
 #                                      petunjuk, dan halaman yang sama dengan
 #                                      buku penuh.
-#  EDISI=guru sh build.sh ...          hanya satu edisi (guru, siswa, atau materi).
+#  EDISI=guru sh build.sh ...          hanya satu edisi (guru, siswa, atau materi; materi tidak dibuat bawaan).
 #
 #  File sementara (aux, log, toc) disimpan di build/guru dan build/siswa,
 #  terpisah per edisi. Buku penuh dikompilasi 3 kali agar daftar isi, nomor
@@ -26,7 +26,7 @@ for b in "$@"; do
   pilih="${pilih:+$pilih,}bab/$b"
 done
 
-for e in ${EDISI:-guru siswa materi}; do
+for e in ${EDISI:-guru siswa}; do
   out="build/$e"
   mkdir -p "$out/bab"
   if [ -z "$pilih" ]; then

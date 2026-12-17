@@ -1,43 +1,30 @@
-// Paid book classes: accounts (Supabase Auth), the buyer's class, and the paid content.
-// Loaded only when site.yml has jual.aktif: true (see scripts/lib/kelas.js).
+// Paid book classes, verified by hand (site.yml -> jual; scripts/lib/kelas.js).
 //
-// Placeholders  <div class="kunci-kelas" data-kelas="2" data-src="kelas-2/bab/latihan.json" data-key="soal-1-1" data-field="statement">
-// are replaced by the content from the private bucket "buku" when the buyer's class allows it.
-// Supabase decides that (storage policy "buku sesuai kelas"); this script only asks.
+// - Placeholders <div class="kunci-kelas" data-kelas="2" data-src="kelas/<buku>/<bab>/latihan.json"
+//   data-key="soal-1-1" data-field="statement"> are filled with the decrypted content when
+//   the logged-in account has the key of that class (akun.js).
+// - Book PDFs ([data-pdf-src]) are decrypted in the browser and every page is stamped
+//   with the reader's name, school, email and account ID (pdf-lib) before the download.
+// - The account page (akun.html) and the order form (beli.html), which opens WhatsApp
+//   with the order filled in; the payment is checked and the account made by hand.
 (function () {
   'use strict';
-  var body = document.body;
-  var ROOT = body.getAttribute('data-root') || '';
-  var URL_ = body.getAttribute('data-sb-url'), KEY = body.getAttribute('data-sb-key');
-  var NAMA = { 1: 'Kelas 1', 2: 'Kelas 2', 3: 'Kelas 3' };
+  var ROOT = document.body.getAttribute('data-root') || '';
+  var Akun = window.PBAkun;
   function $(s, r) { return (r || document).querySelector(s); }
   function $all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function rupiah(n) { return 'Rp' + Number(n).toLocaleString('id-ID'); }
-
-  if (!URL_ || !KEY || !window.supabase) {
-    $all('.kunci-kelas').forEach(function (el) { el.querySelector('p') && (el.querySelector('p').textContent = 'Penjualan kelas belum diatur (site.yml: jual.supabase_url).'); });
-    return;
-  }
-  var sb = window.supabase.createClient(URL_, KEY);
-  var state = { user: null, kelas: null };
-
-  function refreshState() {
-    return sb.auth.getSession().then(function (r) {
-      state.user = r.data.session ? r.data.session.user : null;
-      if (!state.user) { state.kelas = null; return state; }
-      return sb.rpc('kelas_saya').then(function (k) { state.kelas = k.data || null; return state; });
-    });
-  }
+  var NAMA = { 1: 'Kelas 1', 2: 'Kelas 2' };
+  // Kelas 1 may open everything of Kelas 2
+  function allowed(k) { var mine = Akun.kelas(); return !!mine && mine <= k; }
 
   // ---------------------------------------------------------------- paid content
   var cache = {};
   function fetchSrc(src) {
     if (!cache[src]) {
-      cache[src] = sb.storage.from('buku').download(src).then(function (r) {
-        if (r.error) throw r.error;
-        return r.data.text();
-      }).then(function (t) { return /\.json$/.test(src) ? JSON.parse(t) : t; });
+      cache[src] = Promise.all([Akun.key('k2'), fetch(ROOT + src).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })])
+        .then(function (x) { return Akun.decryptText(x[0], x[1]); })
+        .then(function (t) { return /latihan\.json$/.test(src) ? JSON.parse(t) : t; });
     }
     return cache[src];
   }
@@ -46,33 +33,28 @@
     div.innerHTML = String(html || '').replace(/\{\{ROOT\}\}/g, ROOT);
     el.replaceWith.apply(el, Array.prototype.slice.call(div.childNodes));
   }
-  function lockedText(k) {
-    if (!state.user) return 'Masuk atau beli ' + NAMA[k] + ' untuk membuka isi ini.';
-    if (!state.kelas) return 'Akun Anda belum punya kelas. Beli ' + NAMA[k] + (k > 1 ? ' atau kelas yang lebih lengkap' : '') + ' untuk membuka isi ini.';
-    return 'Isi ini untuk ' + NAMA[k] + (k > 1 ? ' ke atas' : '') + '. Anda pemilik ' + NAMA[state.kelas] + '; naik kelas cukup bayar selisihnya.';
-  }
   function fillPlaceholders() {
+    var jobs = [];
     var hintKey = null;
     $all('.kunci-kelas[data-src]').forEach(function (el) {
       var k = Number(el.getAttribute('data-kelas'));
       var src = el.getAttribute('data-src'), key = el.getAttribute('data-key'), field = el.getAttribute('data-field');
       if (field === 'statement' && !hintKey) hintKey = { src: src, key: key };
+      if (!allowed(k)) return;
       var p = el.querySelector('p');
-      if (!state.kelas || state.kelas > k) {
-        if (p) p.innerHTML = '<strong>' + esc(lockedText(k)) + '</strong> <a href="' + ROOT + 'akun.html">' + (state.user ? 'Lihat kelas' : 'Masuk atau beli') + ' ›</a>';
-        return;
-      }
-      fetchSrc(src).then(function (data) {
+      jobs.push(fetchSrc(src).then(function (data) {
         var html = data;
         if (key) { var x = data[key]; html = field ? x && x[field] : x; }
-        if (html === undefined || html === null) html = field ? '' : '<p><em>Belum ada isinya.</em></p>';
-        fill(el, html);
-      }, function () { if (p) p.textContent = 'Isi tidak bisa dimuat. Coba muat ulang halaman.'; });
+        fill(el, html == null ? '' : html);
+      }, function () {
+        Akun.stale();
+        if (p) p.textContent = 'Isi tidak bisa dibuka. Masuk lagi lalu muat ulang halaman.';
+      }));
     });
     // hints of a problem page (in the same latihan.json as its statement)
     var hb = $('[data-paid-hints]');
-    if (hb && hintKey && state.kelas && state.kelas <= 2) {
-      fetchSrc(hintKey.src).then(function (data) {
+    if (hb && hintKey && allowed(2)) {
+      jobs.push(fetchSrc(hintKey.src).then(function (data) {
         var hints = (data[hintKey.key] || {}).hints || [];
         if (!hints.length) return;
         var list = $('[data-paid-hint-list]', hb), btn = $('[data-paid-next-hint]', hb), shown = 0;
@@ -88,125 +70,160 @@
           btn.textContent = shown < hints.length ? 'Buka petunjuk ' + (shown + 1) + ' dari ' + hints.length : 'Semua petunjuk sudah dibuka';
           btn.disabled = shown >= hints.length;
         });
-      });
+      }, function () {}));
     }
-    // PDF editions
-    $all('[data-pdf-src]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var k = Number(b.getAttribute('data-kelas'));
-        if (!state.kelas || state.kelas > k) { location.href = ROOT + 'akun.html'; return; }
-        sb.storage.from('buku').createSignedUrl(b.getAttribute('data-pdf-src'), 120, { download: true }).then(function (r) {
-          if (r.error) { alert('PDF tidak bisa diunduh: ' + r.error.message); return; }
-          location.href = r.data.signedUrl;
+    // print pages: hints of paid problems
+    $all('[data-paid-hint-of]').forEach(function (x) {
+      if (!allowed(2)) return;
+      jobs.push(fetchSrc(x.getAttribute('data-src')).then(function (data) {
+        var hints = (data[x.getAttribute('data-paid-hint-of')] || {}).hints || [];
+        if (!hints.length) return;
+        x.querySelector('[data-hint-body]').innerHTML = hints.map(function (h, k) { return '<p>' + (hints.length > 1 ? '<strong>(' + (k + 1) + ')</strong> ' : '') + h.replace(/\{\{ROOT\}\}/g, ROOT) + '</p>'; }).join('');
+        x.hidden = false;
+      }, function () {}));
+    });
+    return Promise.all(jobs);
+  }
+
+  // ---------------------------------------------------------------- PDF with watermark
+  var pdfLib = null;
+  function loadPdfLib() {
+    if (window.PDFLib) return Promise.resolve(window.PDFLib);
+    if (!pdfLib) pdfLib = new Promise(function (ok, no) {
+      var s = document.createElement('script');
+      s.src = ROOT + 'assets/vendor/pdf-lib.min.js';
+      s.onload = function () { ok(window.PDFLib); };
+      s.onerror = no;
+      document.head.appendChild(s);
+    });
+    return pdfLib;
+  }
+  // the standard PDF font only has Western characters
+  function plain(s) {
+    return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x20-\x7e\u00a0-\u00ff]/g, '?');
+  }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function watermark(bytes, a) {
+    return loadPdfLib().then(function (L) {
+      return L.PDFDocument.load(bytes).then(function (doc) {
+        return doc.embedFont(L.StandardFonts.Helvetica).then(function (font) {
+          var who = plain(a.nama + (a.sekolah ? ', ' + a.sekolah : ''));
+          var line = 'Milik ' + who + (a.email ? ' \u00b7 ' + plain(a.email) : '') + ' \u00b7 ID ' + a.id + ' \u00b7 diunduh ' + today() + ' \u00b7 tidak untuk disebarkan';
+          var big = plain(a.nama) + ' \u00b7 ' + a.id;
+          doc.getPages().forEach(function (pg) {
+            var w = pg.getWidth(), h = pg.getHeight();
+            var size = Math.min(7, 7 * (w - 40) / font.widthOfTextAtSize(line, 7));
+            pg.drawText(line, { x: (w - font.widthOfTextAtSize(line, size)) / 2, y: 10, size: size, font: font, color: L.grayscale(0.4) });
+            var ang = Math.atan2(h, w);
+            var bs = Math.min(44, 0.6 * Math.sqrt(w * w + h * h) / font.widthOfTextAtSize(big, 1));
+            var bw = font.widthOfTextAtSize(big, bs);
+            pg.drawText(big, { x: w / 2 - Math.cos(ang) * bw / 2 + Math.sin(ang) * bs / 3, y: h / 2 - Math.sin(ang) * bw / 2 - Math.cos(ang) * bs / 3, size: bs, font: font, color: L.grayscale(0.5), opacity: 0.07, rotate: L.degrees(ang * 180 / Math.PI) });
+          });
+          doc.setSubject('Milik ' + who + ' (ID ' + a.id + ')');
+          doc.setKeywords(['ID ' + a.id, who]);
+          return doc.save();
         });
       });
     });
   }
-
-  function updateNav() {
-    var a = $('[data-akun-nav]');
-    if (a) a.textContent = state.user ? (state.kelas ? NAMA[state.kelas] : 'Akun') : 'Masuk';
+  function bindPdfButtons() {
+    $all('[data-pdf-src]').forEach(function (b) {
+      var k = Number(b.getAttribute('data-kelas'));
+      var a = Akun.get();
+      if (b.hasAttribute('data-only-allowed')) b.hidden = !allowed(k);
+      b.addEventListener('click', function () {
+        if (!Akun.get()) { location.href = ROOT + 'login.html?next=' + encodeURIComponent(location.pathname); return; }
+        if (!allowed(k)) { location.href = ROOT + 'beli.html?kelas=' + k; return; }
+        a = Akun.get();
+        var label = b.textContent;
+        b.disabled = true; b.textContent = 'Mengunduh…';
+        Promise.all([Akun.key(k === 1 ? 'k1' : 'k2'), fetch(b.getAttribute('data-pdf-src')).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })])
+          .then(function (res) {
+            var buf = new Uint8Array(res[1]);
+            return crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12), additionalData: new TextEncoder().encode(b.getAttribute('data-aad')) }, res[0], buf.slice(12));
+          })
+          .then(function (pdf) { b.textContent = 'Memberi tanda nama…'; return watermark(pdf, a); })
+          .then(function (pdf) {
+            var url = URL.createObjectURL(new Blob([pdf], { type: 'application/pdf' }));
+            var link = document.createElement('a'); link.href = url; link.download = b.getAttribute('data-filename') || 'buku.pdf';
+            document.body.appendChild(link); link.click(); link.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+            b.textContent = label;
+          }, function (e) {
+            if (e && e.name === 'OperationError') Akun.stale();
+            b.textContent = 'Gagal. Masuk lagi lalu coba lagi.';
+          })
+          .then(function () { b.disabled = false; });
+      });
+    });
   }
 
   // ---------------------------------------------------------------- account page
   function accountPage() {
-    var status = $('[data-akun-status]');
-    if (!status) return;
-    var masuk = $('[data-akun-masuk]'), form = $('[data-akun-form]'), msg = $('[data-akun-msg]');
-    var produkEl = $('[data-akun-produk]'), riwayat = $('[data-akun-riwayat]'), pesananEl = $('[data-akun-pesanan]');
-    var params = new URLSearchParams(location.search);
-
-    function drawStatus() {
-      if (!state.user) { status.innerHTML = '<p>Anda belum masuk.</p>'; masuk.hidden = false; riwayat.hidden = true; return; }
-      masuk.hidden = true;
-      status.innerHTML = '<p>Masuk sebagai <strong>' + esc(state.user.email) + '</strong>. ' +
-        (state.kelas ? 'Kelas Anda: <strong>' + NAMA[state.kelas] + '</strong>.' : 'Belum punya kelas.') +
-        ' <button type="button" class="linklike" data-keluar>Keluar</button></p>';
-      $('[data-keluar]', status).addEventListener('click', function () { sb.auth.signOut().then(function () { location.reload(); }); });
-      sb.from('pesanan').select('id, kelas, harga, status, dibuat, redirect_url').order('dibuat', { ascending: false }).then(function (r) {
-        var rows = r.data || [];
-        riwayat.hidden = !rows.length;
-        var label = { menunggu: 'menunggu pembayaran', lunas: 'lunas', gagal: 'gagal', kedaluwarsa: 'kedaluwarsa', dikembalikan: 'dana dikembalikan' };
-        pesananEl.innerHTML = rows.map(function (o) {
-          return '<li>' + new Date(o.dibuat).toLocaleString('id-ID') + ' · ' + NAMA[o.kelas] + ' · ' + rupiah(o.harga) + ' · <strong>' + label[o.status] + '</strong>' +
-            (o.status === 'menunggu' && o.redirect_url ? ' · <a href="' + esc(o.redirect_url) + '">lanjutkan pembayaran</a>' : '') + '</li>';
-        }).join('');
-      });
-    }
-    function drawProducts() {
-      sb.from('produk').select('*').eq('aktif', true).order('kelas').then(function (r) {
-        var list = r.data || [];
-        if (!list.length) { produkEl.innerHTML = '<p class="muted">Belum ada kelas yang dijual.</p>'; return; }
-        var ownedPrice = state.kelas ? (list.filter(function (p) { return p.kelas === state.kelas; })[0] || {}).harga || 0 : 0;
-        produkEl.innerHTML = '';
-        list.forEach(function (p) {
-          var owned = state.kelas && state.kelas <= p.kelas;
-          var price = Math.max(0, p.harga - ownedPrice);
-          var card = document.createElement('div');
-          card.className = 'akun-card' + (owned ? ' owned' : '');
-          card.innerHTML = '<h3>' + esc(p.nama) + '</h3><p>' + esc(p.isi) + '</p><p class="akun-harga">' +
-            (p.harga > 0 ? (state.kelas && !owned && ownedPrice ? '<s>' + rupiah(p.harga) + '</s> ' + rupiah(price) + ' (naik kelas)' : rupiah(p.harga)) : 'Harga belum diatur') + '</p>';
-          var b = document.createElement('button');
-          b.className = 'btn';
-          b.textContent = owned ? (state.kelas === p.kelas ? 'Kelas Anda' : 'Sudah termasuk') : 'Beli';
-          b.disabled = owned || !(p.harga > 0);
-          b.addEventListener('click', function () {
-            if (!state.user) { masuk.scrollIntoView({ behavior: 'smooth' }); msg.textContent = 'Masuk atau daftar dulu, lalu pilih kelasnya.'; return; }
-            b.disabled = true; b.textContent = 'Menyiapkan pembayaran…';
-            sb.functions.invoke('buat-pesanan', { body: { kelas: p.kelas } }).then(function (res) {
-              if (res.error || !res.data || !res.data.redirect_url) {
-                var m = (res.data && res.data.error) || (res.error && res.error.message) || 'gagal';
-                alert('Pembayaran belum bisa dibuat: ' + m);
-                b.disabled = false; b.textContent = 'Beli';
-                return;
-              }
-              location.href = res.data.redirect_url;
-            });
-          });
-          card.appendChild(b);
-          produkEl.appendChild(card);
-        });
-      });
-    }
-    form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var aksi = ev.submitter ? ev.submitter.value : 'masuk';
-      var email = form.email.value.trim(), pw = form.password.value;
-      msg.textContent = '…';
-      var p = aksi === 'tautan'
-        ? sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.href.split('?')[0] } }).then(function (r) { if (!r.error) msg.textContent = 'Tautan masuk sudah dikirim ke ' + email + '.'; return r; })
-        : aksi === 'daftar'
-          ? sb.auth.signUp({ email: email, password: pw, options: { emailRedirectTo: location.href.split('?')[0] } }).then(function (r) { if (!r.error) msg.textContent = r.data.session ? 'Akun dibuat.' : 'Akun dibuat. Buka email Anda untuk konfirmasi, lalu masuk.'; return r; })
-          : sb.auth.signInWithPassword({ email: email, password: pw });
-      p.then(function (r) {
-        if (r.error) { msg.textContent = r.error.message; return; }
-        if (r.data && r.data.session) refreshState().then(render);
-      });
-    });
-    function render() { updateNav(); drawStatus(); drawProducts(); }
-    render();
-    // back from the payment page: wait for the payment notification to arrive
-    var id = params.get('pesanan') || params.get('order_id');
-    if (id && state.user) {
-      var tries = 0;
-      status.insertAdjacentHTML('beforeend', '<p class="akun-wait" data-akun-wait>Memeriksa pembayaran…</p>');
-      (function poll() {
-        sb.from('pesanan').select('status, kelas').eq('id', id).maybeSingle().then(function (r) {
-          var w = $('[data-akun-wait]');
-          var st = r.data && r.data.status;
-          if (st === 'lunas') { refreshState().then(render).then(function () { status.insertAdjacentHTML('beforeend', '<p class="akun-ok">Pembayaran diterima. ' + NAMA[r.data.kelas] + ' sudah aktif.</p>'); }); return; }
-          if (st && st !== 'menunggu') { if (w) w.textContent = 'Pembayaran ' + st + '.'; return; }
-          if (++tries > 40) { if (w) w.textContent = 'Pembayaran belum tercatat. Jika sudah membayar, muat ulang halaman ini beberapa menit lagi.'; return; }
-          setTimeout(poll, 3000);
-        });
-      })();
-    }
+    var box = $('[data-akun-status]');
+    if (!box) return;
+    var a = Akun.get();
+    $all('[data-akun-in]').forEach(function (x) { x.hidden = !a; });
+    $all('[data-akun-out]').forEach(function (x) { x.hidden = !!a; });
+    if (!a) return;
+    var rows = [['Nama', a.nama], ['Sekolah', a.sekolah], ['Email', a.email], ['Nama pengguna', a.u], ['Kelas', a.peran === 'guru' ? 'Guru (Kelas 1)' : NAMA[a.kelas]], ['ID tanda air', a.id]]
+      .filter(function (r) { return r[1]; });
+    box.innerHTML = '<dl class="akun-dl">' + rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
+      '<p class="muted">' + (a.kelas === 1 ? 'Anda dapat membuka materi, soal, petunjuk, jawaban, dan penyelesaian.' : 'Anda dapat membuka materi, soal, dan petunjuk. Jawaban dan penyelesaian ada di Kelas 1.') + '</p>';
   }
 
-  refreshState().then(function () {
-    updateNav();
-    fillPlaceholders();
-    accountPage();
-  });
-  sb.auth.onAuthStateChange(function (ev) { if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT') refreshState().then(updateNav); });
+  // ---------------------------------------------------------------- order form
+  function rupiah(n) { return 'Rp' + Number(n).toLocaleString('id-ID'); }
+  function buyPage() {
+    var form = $('[data-beli-form]');
+    if (!form) return;
+    var cfg = JSON.parse($('[data-beli-config]').textContent);
+    var out = $('[data-beli-hasil]');
+    var q = new URLSearchParams(location.search).get('kelas');
+    if (q && form.kelas) $all('input[name="kelas"]', form).forEach(function (r) { r.checked = r.value === q; });
+    $all('[data-pilih-kelas]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-pilih-kelas');
+        $all('input[name="kelas"]', form).forEach(function (r) { r.checked = r.value === v; });
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var f = form.elements;
+      var kelas = (form.querySelector('input[name="kelas"]:checked') || {}).value;
+      if (!kelas) { alert('Pilih Kelas 1 atau Kelas 2.'); return; }
+      var harga = cfg.harga[kelas];
+      var rek = cfg.rekening;
+      var lines = [
+        'Halo, saya ingin membeli buku "' + cfg.buku + '".',
+        '',
+        'Kelas: ' + NAMA[kelas] + ' (' + (kelas === '1' ? 'guru, dengan jawaban dan penyelesaian' : 'siswa, tanpa penyelesaian') + '), ' + rupiah(harga) + ', seumur hidup',
+        'Nama lengkap: ' + f.nama.value.trim(),
+        'Email: ' + f.email.value.trim(),
+        'No. WhatsApp: ' + f.wa.value.trim(),
+        'Sekolah / lembaga: ' + f.sekolah.value.trim(),
+        'Kota / provinsi: ' + f.kota.value.trim(),
+        'Saya: ' + f.peran.value,
+      ];
+      if (f.catatan.value.trim()) lines.push('Catatan: ' + f.catatan.value.trim());
+      lines.push('', 'Sudah transfer ' + rupiah(harga) + ' ke ' + rek.bank + ' ' + rek.nomor + ' a.n. ' + rek.nama + '. Bukti transfer saya lampirkan.');
+      var url = 'https://wa.me/' + cfg.whatsapp + '?text=' + encodeURIComponent(lines.join('\n'));
+      out.hidden = false;
+      $('[data-beli-harga]', out).textContent = rupiah(harga);
+      $('[data-beli-wa]', out).href = url;
+      out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  function updateNav() {
+    var a = Akun.get();
+    $all('[data-beli-nav]').forEach(function (x) { x.hidden = !!(a && a.kelas === 1); });
+  }
+
+  updateNav();
+  accountPage();
+  buyPage();
+  bindPdfButtons();
+  window.PBKelas = { ready: fillPlaceholders() };
 })();
