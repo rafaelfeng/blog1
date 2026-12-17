@@ -89,6 +89,24 @@
         body: { message: message, content: b64encode(text), branch: CONFIG.branch, sha: sha || undefined },
       }).then(function (j) { return { sha: j.content.sha, commit: j.commit }; });
     },
+    // several files in ONE commit (Git Data API). files: [{ path, text } or { path, base64 }]
+    commitFiles: function (files, message) {
+      var ref = '/git/ref/heads/' + encodeURIComponent(CONFIG.branch);
+      var head;
+      return Store.api(ref).then(function (r) {
+        head = r.object.sha;
+        return Store.api('/git/commits/' + head);
+      }).then(function (c) {
+        return Promise.all(files.map(function (f) {
+          return Store.api('/git/blobs', { method: 'POST', body: { content: f.base64 || b64encode(f.text), encoding: 'base64' } })
+            .then(function (b) { return { path: f.path, mode: '100644', type: 'blob', sha: b.sha }; });
+        })).then(function (tree) { return Store.api('/git/trees', { method: 'POST', body: { base_tree: c.tree.sha, tree: tree } }); });
+      }).then(function (t) {
+        return Store.api('/git/commits', { method: 'POST', body: { message: message, tree: t.sha, parents: [head] } });
+      }).then(function (c) {
+        return Store.api('/git/refs/heads/' + encodeURIComponent(CONFIG.branch), { method: 'PATCH', body: { sha: c.sha } }).then(function () { return c; });
+      });
+    },
     whoami: function () {
       return fetch('https://api.github.com/user', { headers: { Authorization: 'Bearer ' + Store.token() } }).then(function (r) {
         if (!r.ok) throw new Error('Token tidak valid');

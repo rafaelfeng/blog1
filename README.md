@@ -105,6 +105,32 @@ Shared helpers: `Editor.h` (DOM), `Editor.Preview.field` (visual LaTeX field, se
 `scripts/lib/osnparse.js` (`ITEM_CMDS`, `parseItem`, `serializeItem`); new kinds of material
 blocks go in `parseMateri` / `serializeBlock` there, and in `panels/materi.js`.
 
+## Problem database (bank soal)
+
+`/bank/` is a database of olympiad problems from any competition, separate from the book.
+One file per problem in `content/bank/soal/`, each with its source, author, attribution and
+license on record (shown on the problem page). Problems are classified automatically by topic,
+difficulty (1-10), country, competition, year, type and language from the rules in
+`content/bank/taksonomi.yml` and `content/bank/kompetisi.yml`; an editor's choice in the
+*Bank soal* tab of the editor overrides any field. Visitors filter by all of these. Only
+problems with `status: terbit` are published. Format, bulk import (`scripts/bank.js`) and
+rules: [`content/bank/README.md`](content/bank/README.md).
+
+**Intake.** The editor's *Masukan* tab takes TeX, PDF or plain text from any competition with
+one source sheet (attribution and license required), splits it into problems, rewrites them in
+the house style (`scripts/lib/intake.js`) and saves them as drafts to review. TeX and text are
+converted in the browser; PDFs by the *Masukan* GitHub Action (`pdftotext`). A reviewer
+compares each draft with its original text and presses *Terbitkan*. Nothing is downloaded from
+other sites.
+
+## Paid book classes
+
+The book is sold in three classes: Kelas 1 (everything), Kelas 2 (no answers or solutions),
+Kelas 3 (materials only), each with its own PDF edition (`buku-guru`, `buku-siswa`, and the new
+`buku-materi`). Accounts, buyers and the paid content live in Supabase, payment goes through
+Midtrans, and the site stays on GitHub Pages. Off until `jual.aktif: true` in `site.yml`.
+Setup and day-to-day use: [`supabase/README.md`](supabase/README.md).
+
 ## Tools for students
 
 - **Search** (book page, and the box on the front page): ranked search over problems, sections and named theorems. English names and abbreviations also work (gcd, pigeonhole, circle, inequality...), and so do `bab 19 segitiga`, a problem number such as `12.4`, or a contest and year such as `OSP 2019`. Filters for type of result, level and problem type.

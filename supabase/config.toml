@@ -1,0 +1,3 @@
+# Supabase CLI settings for this project (supabase link --project-ref <ref>).
+[functions.midtrans-notifikasi]
+verify_jwt = false   # Midtrans calls it without a session; the signature is checked instead

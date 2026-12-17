@@ -1,0 +1,34 @@
+[
+  {
+    "id": "contoh-2026-1",
+    "label": "Contoh 2026/1",
+    "status": "terbit",
+    "atribusi": "Contoh format bank soal",
+    "lisensi": "CC BY 4.0",
+    "soal": "Tentukan sisa pembagian $3^{100}$ oleh $7$.",
+    "petunjuk": ["Hitung $3^1, 3^2, \\dots$ modulo $7$ sampai muncul $1$."],
+    "solusi": "Karena $3^6 = 729 = 7\\cdot 104 + 1$, berlaku $3^6 \\equiv 1 \\pmod 7$. Maka $3^{100} = (3^6)^{16}\\cdot 3^4 \\equiv 81 \\equiv 4 \\pmod 7$.",
+    "jawaban": "4"
+  },
+  {
+    "id": "contoh-2026-2",
+    "label": "Contoh 2026/2",
+    "status": "terbit",
+    "atribusi": "Contoh format bank soal",
+    "lisensi": "CC BY 4.0",
+    "soal": "Pada segitiga $ABC$ berlaku $\\angle A = 50^\\circ$ dan $\\angle B = 60^\\circ$. Garis bagi sudut $C$ memotong sisi $AB$ di $D$. Tentukan besar $\\angle ADC$ dalam derajat.",
+    "petunjuk": ["Hitung dulu $\\angle C$, lalu $\\angle ACD$."],
+    "solusi": "$\\angle C = 180^\\circ - 50^\\circ - 60^\\circ = 70^\\circ$, sehingga $\\angle ACD = 35^\\circ$. Pada segitiga $ADC$, $\\angle ADC = 180^\\circ - 50^\\circ - 35^\\circ = 95^\\circ$.",
+    "jawaban": "95"
+  },
+  {
+    "id": "contoh-2026-3",
+    "label": "Contoh 2026/3",
+    "status": "terbit",
+    "atribusi": "Contoh format bank soal",
+    "lisensi": "CC BY 4.0",
+    "soal": "Buktikan bahwa di antara sebarang $5$ titik letis pada bidang terdapat dua titik yang titik tengahnya juga titik letis.",
+    "petunjuk": ["Kelompokkan titik $(x,y)$ menurut paritas $x$ dan $y$.", "Ada berapa kemungkinan pasangan paritas?"],
+    "solusi": "Pasangan paritas $(x \\bmod 2,\\ y \\bmod 2)$ hanya ada $4$ kemungkinan. Menurut prinsip sarang merpati, dua dari lima titik, misalnya $(x_1,y_1)$ dan $(x_2,y_2)$, mempunyai paritas yang sama. Maka $x_1+x_2$ dan $y_1+y_2$ genap, sehingga titik tengah $\\left(\\frac{x_1+x_2}{2}, \\frac{y_1+y_2}{2}\\right)$ adalah titik letis."
+  }
+]

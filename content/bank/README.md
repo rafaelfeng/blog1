@@ -1,0 +1,108 @@
+# Bank soal
+
+Bank soal adalah basis data soal olimpiade di situs (`/bank/`), terpisah dari buku. Setiap
+soal satu berkas: `soal/<kompetisi>/<tahun>/<id>.tex`. Berkas itu LaTeX biasa dengan header
+di baris komentar:
+
+```tex
+% ---
+% id: imo-2019-1
+% status: terbit            # draf | tinjau | terbit (hanya "terbit" tampil di situs)
+% sumber:
+%   label: IMO 2019/1        # wajib, tampil di situs
+%   kompetisi: IMO
+%   tahun: 2019
+%   nomor: 1
+%   url: https://...         # tautan ke sumber asli
+%   penulis: ...             # penulis atau pengusul soal, bila diketahui
+%   atribusi: ...            # wajib, tampil di bawah soal
+%   lisensi: ...             # wajib: dasar pemakaian (izin tertulis, CC BY 4.0, ...)
+%   asal: impor
+%   ditambahkan: 2026-12-17
+% klasifikasi:               # pilihan editor; kosongkan agar otomatis
+%   tingkat: 7
+%   topik: [al.fungsi]
+% jawaban: 12                # jawaban singkat: soal isian bisa diperiksa otomatis
+% ---
+\begin{problem}
+...
+\end{problem}
+
+\begin{hints}
+  \hint{...}
+\end{hints}
+
+\begin{solution}
+...                          % hanya untuk guru (terenkripsi di situs)
+\end{solution}
+```
+
+## Klasifikasi
+
+Setiap soal punya **klasifikasi otomatis** yang dihitung ulang setiap kali situs dibangun,
+dan **pilihan editor** (`klasifikasi:`) yang selalu menang. Bidang yang tidak diisi editor
+tetap otomatis, jadi memperbaiki aturan langsung memperbaiki semua soal yang belum diputuskan.
+
+| Kolom | Otomatis dari |
+|---|---|
+| `kompetisi`, `tahun`, nomor | `sumber`, atau dibaca dari label (`IMO 2019/1`, `AIME 2020 I/7`, `ISL 2018 G3`, `OSN 2017 Soal 4`) |
+| `negara` | `kompetisi.yml` |
+| `tingkat` (1-10) | `kompetisi.yml`, per nomor soal (misalnya IMO 1 dan 4 lebih mudah dari 3 dan 6) |
+| `topik` | kata kunci di `taksonomi.yml` (huruf kode ISL A/C/G/N menentukan bidang) |
+| `jenis` | kompetisi, atau kata "buktikan / prove / tentukan semua" |
+| `bahasa` | kata-kata umum Indonesia dan Inggris |
+
+Ubah `taksonomi.yml` untuk menambah topik atau kata kunci, dan `kompetisi.yml` untuk
+menambah kompetisi atau mengatur tingkatnya. Bintang di situs mengikuti tingkat:
+1-2 ★, 3-4 ★★, 5-10 ★★★.
+
+## Menambah soal
+
+- **Di editor** (`/editor/`, tab *Bank soal*): "+ Soal baru", atau buka soal untuk mengubah
+  sumber, klasifikasi, teks, petunjuk, dan solusinya. Setiap simpan menjadi commit.
+- **Banyak sekaligus** dari JSON atau CSV:
+
+  ```sh
+  node scripts/bank.js impor batch.json            # uji coba
+  node scripts/bank.js impor batch.json --write    # tulis berkas (status bawaan: tinjau)
+  node scripts/bank.js cek --semua                 # periksa semua soal dan klasifikasinya
+  ```
+
+  Kolom: `id`, `label`, `atribusi`, `lisensi`, `soal` (wajib), dan `kompetisi`, `tahun`,
+  `nomor`, `babak`, `negara`, `url`, `penulis`, `petunjuk` (daftar; di CSV dipisah `||`),
+  `solusi`, `jawaban`, `topik`, `tingkat`, `jenis`, `status`. Nama kolom Inggris (`source`,
+  `attribution`, `license`, `statement`, ...) juga diterima. Contoh: `contoh-impor.json`.
+
+Importer tidak mengunduh apa pun dan tidak peduli dari mana soal berasal, tetapi menolak
+soal tanpa label sumber, atribusi, dan lisensi. Pastikan izin pemakaian soal sudah jelas
+sebelum mengubah statusnya menjadi `terbit`.
+
+## Masukan: TeX, PDF, dan teks biasa
+
+Tab **Masukan** di editor menerima berkas `.tex`, `.pdf`, `.txt`, `.md` atau teks yang
+ditempel, bersama satu lembar sumber untuk seluruh kiriman (kompetisi, tahun, babak, negara,
+tautan, penulis, **atribusi**, **lisensi**). Sistem lalu:
+
+1. memisahkan soal: `\begin{problem}` dan sejenisnya, `\item` di daftar bernomor, judul
+   "Problem N" / "Soal N", atau nomor di awal baris (`1.`, `2)`);
+2. menulis ulang ke gaya kita: makro buatan sendiri diuraikan, `$$..$$` jadi `\[..\]`,
+   `\leq` jadi `\le`, `\R` jadi `\mathbb{R}`; dari teks biasa atau PDF, simbol seperti
+   `≤ √ ∠ ² π` jadi LaTeX dan rumus dibungkus `$...$`; petunjuk ("Hint 1:"), solusi
+   ("Solution", "Penyelesaian") dan jawaban ("Answer:") dipisahkan;
+3. menyimpan setiap soal sebagai draf berstatus **tinjau**, dengan teks aslinya di
+   `masuk/<kiriman>/asli/` dan catatan hal yang perlu diperiksa (rumus dari teks biasa,
+   soal yang menyebut gambar, soal sangat pendek, perintah LaTeX asing, kemungkinan duplikat).
+
+TeX dan teks dikonversi langsung di browser. PDF dikonversi oleh GitHub Action *Masukan*
+(`.github/workflows/intake.yml`, memakai `pdftotext`) dalam beberapa menit. PDF hasil pindai
+(tanpa lapisan teks) dilaporkan, tidak ditebak: ketik ulang atau unggah versi teksnya.
+
+**Tinjau sebelum terbit.** Di daftar kiriman, "Tinjau" membuka soal di samping teks aslinya.
+Perbaiki teks dan klasifikasinya, lalu tekan **Terbitkan**. Dari baris perintah:
+
+```sh
+node scripts/intake.js                  # konversi kiriman baru di content/bank/masuk/
+node scripts/intake.js <kiriman> --ulang  # konversi ulang (mengganti draf yang masih "tinjau")
+```
+
+Soal `contoh-2026-*` hanya contoh format; hapus setelah soal sungguhan masuk.

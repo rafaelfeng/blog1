@@ -18,6 +18,9 @@
  
 \newif\ifguru
 \ifdefined\edisiguru \gurutrue \else \gurufalse \fi
+% Edisi materi (Kelas 3): hanya teori dan contoh; latihan, petunjuk, dan solusi tidak dicetak.
+\newif\ifmateri
+\ifdefined\edisimateri \materitrue \else \materifalse \fi
  
 % ---------------------------------------------------------------------------
 %  Huruf dan matematika
@@ -331,7 +334,7 @@
 \fancyhead[LE]{\judulfont\small{\color{cor2}\bfseries\thepage}\quad\nouppercase{\leftmark}}
 \fancyhead[RO]{\judulfont\small\nouppercase{\rightmark}\quad{\color{cor2}\bfseries\thepage}}
 \renewcommand{\headrule}{{\color{cor1!60}\hrule height 0.5pt}}
-\fancyfoot[C]{\judulfont\scriptsize\color{cor2!80}\addfontfeature{LetterSpace=8}\ifguru EDISI GURU\else EDISI SISWA\fi\ \textperiodcentered\ VERSI \versibuku}
+\fancyfoot[C]{\judulfont\scriptsize\color{cor2!80}\addfontfeature{LetterSpace=8}\ifguru EDISI GURU\else\ifmateri EDISI MATERI\else EDISI SISWA\fi\fi\ \textperiodcentered\ VERSI \versibuku}
 \fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\judulfont\small\color{cor2}\thepage}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
  
 % ---------------------------------------------------------------------------
@@ -455,6 +458,19 @@
        \judulfont\bfseries\color{cor2}\thechapter.\theosnsoal}}]\osnbuka}%
 }{%
   \osntutup\endlist}
+% Edisi materi: daftar latihan dibuang seluruhnya, begitu juga judul "Latihan Soal".
+\ifmateri
+  \RequirePackage{comment}
+  \excludecomment{latihan}
+  \def\osnseclatihan{Latihan Soal}
+  \AtBeginDocument{%
+    \let\osnsectionasli\section
+    \def\section{\@ifstar\osnsecbintang\osnsecbiasa}%
+    \def\osnsecbintang#1{\def\osntmp{#1}\ifx\osntmp\osnseclatihan\else\osnsectionasli*{#1}\fi}%
+    \def\osnsecbiasa{\@ifnextchar[\osnsecbiasa@o\osnsecbiasa@n}%
+    \def\osnsecbiasa@o[#1]#2{\def\osntmp{#2}\ifx\osntmp\osnseclatihan\else\osnsectionasli[#1]{#2}\fi}%
+    \def\osnsecbiasa@n#1{\def\osntmp{#1}\ifx\osntmp\osnseclatihan\else\osnsectionasli{#1}\fi}}
+\fi
 \makeatother
  
 % ---------------------------------------------------------------------------
