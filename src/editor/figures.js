@@ -12,8 +12,8 @@
   'use strict';
   var E = window.Editor, h = E.h;
   var SVGNS = 'http://www.w3.org/2000/svg';
-  var COLORS = { gbA: '#53603F', gbB: '#23324A', gbSorot: '#6B2C2F', gbAksen: '#A77B3F', grafit: '#3B3B38', gbIsi: '#E9E2D2' };
-  var COLOR_NAMES = { gbA: 'Zaitun', gbB: 'Navy', gbSorot: 'Oxblood', gbAksen: 'Oker', grafit: 'Grafit' };
+  var COLORS = { gbA: '#6B6B6B', gbB: '#1E1E1E', gbSorot: '#3A3A3A', gbAksen: '#8C8C8C', grafit: '#3B3B3B', gbIsi: '#E2E2E2' };
+  var COLOR_NAMES = { gbA: 'Abu sedang', gbB: 'Tinta', gbSorot: 'Grafit tua', gbAksen: 'Abu muda', grafit: 'Grafit' };
   var UNIT = 40; // px per TikZ unit in the tool
 
   // ------------------------------------------------------------------ preview of existing pictures

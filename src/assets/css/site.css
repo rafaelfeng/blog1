@@ -4,7 +4,7 @@
   --c-slate: #5E5E5E;     /* Gray: lines, secondary text */
   --c-manila: #E2E2E2;    /* Cover band gray: box backgrounds */
   --c-oxblood: #3A3A3A;   /* Graphite: main accent, chapter number, stars */
-  --c-zaitun: #4F4F4F;    /* figures */
+  --c-zaitun: #6B6B6B;    /* figures */
   --c-oker: #8C8C8C;      /* warnings, highlights */
   --c-grafit: #3B3B38;    /* Graphite: figure lines */
   --c-tinta: var(--c-navy);
@@ -317,8 +317,8 @@ main.wide { padding: 0; }
 .fp-section-head h2 { font-size: 1.75rem; margin: 0 0 6px; color: var(--c-navy); }
 .fp-section-head p { margin: 0; color: var(--c-slate); }
 
-.fp-hero { background: #9A9A9A url(../img/fraktal.jpg) center / cover; padding: 54px 0 96px; position: relative; }
-.fp-hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.15), rgba(255,255,255,0) 40%); }
+.fp-hero { background: #c9c9c9; padding: 54px 0 96px; position: relative; overflow: hidden; isolation: isolate; }
+.fp-hero::before { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(255,255,255,.15), rgba(255,255,255,0) 40%); }
 .fp-hero-band { position: relative; background: rgba(214,214,214,.9); border-top: 1px solid rgba(255,255,255,.5); border-bottom: 1px solid rgba(0,0,0,.08); }
 .fp-hero-inner { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: center; padding-top: 44px; padding-bottom: 44px; }
 .fp-hero h1 { font-size: 3rem; line-height: 1.05; margin: 0 0 10px; color: #111; letter-spacing: -.01em; max-width: 11em; }
@@ -463,3 +463,17 @@ main.wide { padding: 0; }
 @media (max-width: 560px) { .pk-parts { grid-template-columns: 1fr; } }
 .fp-search { display: flex; gap: 8px; margin-top: 20px; max-width: 34em; }
 .fp-search input { flex: 1; font: inherit; padding: 10px 12px; border: 1.5px solid #9a9a9a; border-radius: 3px; background: rgba(255,255,255,.92); min-width: 0; }
+
+/* Animated background after the cover: a vector spiral of gray tiles (scripts/make-latar.js).
+   Only a CSS transform moves, so the browser rotates one ready layer without repainting. */
+.latar { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.latar img, .latar-hero img { position: absolute; width: max(160vmax, 1400px); height: auto; max-width: none; transform: translate(-50%, -50%); will-change: transform; animation: latar-putar 300s linear infinite; }
+.latar img { left: 78%; top: 70%; opacity: .07; }
+.latar-hero { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.latar-hero img { left: 68%; top: 82%; width: max(175vw, 1700px); opacity: .9; animation-duration: 160s; animation-direction: reverse; }
+.fp-hero-band { z-index: 1; }
+@keyframes latar-putar { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .latar img, .latar-hero img { animation: none; } }
+@media print { .latar, .latar-hero { display: none; } }
+.sumber-url { display: block; margin-top: 4px; font-size: .82rem; color: var(--c-slate); }
+.sumber-url a { color: inherit; }

@@ -67,6 +67,21 @@
     stage.appendChild(page);
     return { page: page, body: body };
   }
+  // a first page in the style of the book cover: the spiral vector with a gray band
+  function coverPage(stage, edition, name) {
+    var tpl = document.querySelector('template[data-print-cover]');
+    if (!tpl) return null;
+    var page = el('div', 'sheet pp-page pp-cover');
+    page.appendChild(tpl.content.cloneNode(true));
+    var ed = page.querySelector('[data-edition-cover]');
+    if (ed) ed.textContent = edition.charAt(0) + edition.slice(1).toLowerCase();
+    var who = page.querySelector('[data-cover-name]');
+    if (who && name) { who.textContent = 'Untuk: ' + name; who.hidden = false; }
+    stage.appendChild(page);
+    var img = page.querySelector('img');
+    var ready = img && !img.complete ? new Promise(function (r) { img.onload = img.onerror = r; }) : Promise.resolve();
+    return { page: page, ready: ready, cover: true };
+  }
   function overflows(body) { return body.scrollHeight > body.clientHeight + 1; }
 
   // Move the end of `node` into a copy until the page fits; returns the copy (the rest) or null.
@@ -135,7 +150,7 @@
   function drawWatermark(ctx, w, h, text) {
     ctx.save();
     ctx.globalAlpha = 0.075;
-    ctx.fillStyle = '#23324A';
+    ctx.fillStyle = '#1E1E1E';
     ctx.font = 'bold ' + (19 * SCALE) + 'px Arial, sans-serif';
     ctx.translate(w / 2, h / 2);
     ctx.rotate(-Math.PI / 6);
@@ -173,8 +188,10 @@
     var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     busy = fonts.then(function () {
       var pages = paginate(sheet, stage, info);
+      var cover = coverPage(stage, edition.trim(), name);
+      if (cover) pages.unshift(cover);
       var imgs = [];
-      var chain = Promise.resolve();
+      var chain = cover ? cover.ready : Promise.resolve();
       pages.forEach(function (p, k) {
         chain = chain.then(function () {
           if (status) status.textContent = 'Menyiapkan halaman ' + (k + 1) + ' dari ' + pages.length + '…';

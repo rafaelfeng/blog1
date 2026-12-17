@@ -30,6 +30,7 @@ ${print ? `<link rel="stylesheet" href="${rel}assets/css/print-page.css">` : ''}
 <link rel="icon" href="${rel}assets/favicon.svg">
 </head>
 <body class="${bodyClass}${site.protect_content ? ' protect' : ''}" data-root="${rel}" data-site-name="${e(site.organization || site.title)}"${book ? ` data-book="${e(book.slug)}"` : ''}>
+${print ? '' : `<div class="latar" aria-hidden="true"><img src="${rel}assets/img/latar.svg" alt="" decoding="async"></div>`}
 ${print ? '' : header(site, rel, book)}
 ${print ? '' : '<div class="print-blocked">Halaman ini tidak dicetak langsung. Gunakan tombol “Cetak / PDF” di situs: halamannya dibuat sebagai gambar dengan tanda air.</div>'}
 <main class="${print ? 'print-main' : wide ? 'wide' : 'container'}">
@@ -109,6 +110,7 @@ function homePage({ site, books }) {
 
   const body = `
   <section class="fp-hero">
+    <div class="latar-hero" aria-hidden="true"><img src="assets/img/latar.svg" alt="" decoding="async"></div>
     <div class="fp-hero-band">
       <div class="container fp-hero-inner">
         <div class="fp-hero-text">
@@ -378,6 +380,7 @@ function problemPage({ site, book, chapter, problem, prev, next }) {
 
 // Printable A4 pages in the book's layout: problems first, then hints, then (teachers) solutions.
 function printPage({ site, book, rel, heading, chapterNumber, items, backHref }) {
+  const coverInfo = Object.fromEntries(Object.entries({ title: book.title, subtitle: '', ...(site.cover || {}) }).map(([k, v]) => [k, String(v)]));
   const soal = items.map((p) => `<li class="pp-soal">
       <div class="soal-num"><span class="num">${e(p.number)}</span>${stars(p.level)}${p.uraian ? '<span class="pen">✒</span>' : ''}</div>
       <div class="soal-body">${withSource(p)}</div>
@@ -408,6 +411,17 @@ function printPage({ site, book, rel, heading, chapterNumber, items, backHref })
       <span class="print-tip">Setiap halaman dicetak sebagai gambar dengan tanda air dan nomor cetak (ID) yang unik.</span>
       <span class="print-status" data-print-status hidden></span>
     </div>
+    <template data-print-cover>
+      <div class="pp-cover-art" aria-hidden="true"><img src="${rel}assets/img/latar.svg" alt=""></div>
+      <div class="pp-cover-band">
+        <p class="pp-cover-kicker">${chapterNumber ? `Bab ${chapterNumber} · ` : ''}Latihan Soal</p>
+        <h1 class="pp-cover-title">${e(heading)}</h1>
+        <p class="pp-cover-sub">${e(coverInfo.title)}${coverInfo.subtitle ? ` · ${e(coverInfo.subtitle)}` : ''}</p>
+        <p class="pp-cover-author">${e(site.author || site.organization || '')}</p>
+        <p class="pp-cover-meta"><span><span data-edition-cover></span>${coverInfo.series ? ` · ${e(coverInfo.series)}` : ''}</span><span>${e(coverInfo.year || '')}</span></p>
+        <p class="pp-cover-for" data-cover-name hidden></p>
+      </div>
+    </template>
     <div class="sheet">
       <div class="pp-running"><span>${e(book.title)}</span><span data-edition>EDISI SISWA</span></div>
       <header class="bab-head">

@@ -344,6 +344,14 @@ function renderInline(src, ctx) {
           i = a.end;
           continue;
         }
+        case 'sumberurl': {
+          // \sumberurl{url}{attribution}: where an imported problem comes from (scripts/import-soal.js)
+          const a = readArgs(src, j, 2, false);
+          const url = a.args[0], label = renderInline(a.args[1], ctx);
+          out += `<span class="sumber-url">Sumber: ${/^https?:\/\//.test(url) ? `<a href="${escapeHtml(url)}" rel="noopener nofollow" target="_blank">${label}</a>` : label}</span>`;
+          i = a.end;
+          continue;
+        }
         case 'multicolumn': {
           const a = readArgs(src, j, 3, false);
           out += renderInline(a.args[2] || '', ctx);
