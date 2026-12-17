@@ -29,7 +29,7 @@ function layout({ site, rel, title, body, bodyClass = '', print = false, book = 
 ${print ? `<link rel="stylesheet" href="${rel}assets/css/print-page.css">` : ''}
 <link rel="icon" href="${rel}assets/favicon.svg">
 </head>
-<body class="${bodyClass}${site.protect_content ? ' protect' : ''}" data-root="${rel}" data-site-name="${e(site.organization || site.title)}"${book ? ` data-book="${e(book.slug)}"` : ''}>
+<body class="${bodyClass}${site.protect_content ? ' protect' : ''}" data-root="${rel}" data-site-name="${e(site.organization || site.title)}"${book ? ` data-book="${e(book.slug)}"` : ''}${site.kelas && site.kelas.aktif ? ` data-sb-url="${e(site.kelas.url)}" data-sb-key="${e(site.kelas.anon)}"` : ''}>
 ${print ? '' : `<div class="latar" aria-hidden="true"><img src="${rel}assets/img/latar.svg" alt="" decoding="async"></div>`}
 ${print ? '' : header(site, rel, book)}
 ${print ? '' : '<div class="print-blocked">Halaman ini tidak dicetak langsung. Gunakan tombol “Cetak / PDF” di situs: halamannya dibuat sebagai gambar dengan tanda air.</div>'}
@@ -41,6 +41,8 @@ ${print ? `<script src="${rel}assets/vendor/html-to-image.js"></script>
 <script src="${rel}assets/js/print-image.js"></script>` : ''}
 <script src="${rel}assets/js/answers.js"></script>
 <script src="${rel}assets/js/app.js"></script>
+${site.kelas && site.kelas.aktif ? `<script src="${rel}assets/vendor/supabase.js"></script>
+<script src="${rel}assets/js/kelas.js"></script>` : ''}
 </body>
 </html>
 `;
@@ -54,6 +56,7 @@ function header(site, rel, book) {
       ${book ? `<a href="${rel}${book.slug}/index.html">Daftar Bab</a>` : ''}
       <a href="${rel}index.html">Buku</a>
       ${site.hasBank ? `<a href="${rel}bank/index.html">Bank Soal</a>` : ''}
+      ${site.kelas && site.kelas.aktif ? `<a href="${rel}akun.html" data-akun-nav>Akun</a>` : ''}
       <a class="teacher-link" href="${rel}login.html" data-login-link>Masuk Guru</a>
       <span class="teacher-badge" hidden data-teacher-badge>Edisi Guru <button type="button" class="linklike" data-logout>Keluar</button></span>
     </nav>
@@ -81,7 +84,7 @@ function homePage({ site, books }) {
   if (!book) return layout({ site, rel: '', title: site.title, bodyClass: 'home', body: '<p>Belum ada buku.</p>' });
   const chapters = book.parts.flatMap((p) => p.chapters);
   const totalSoal = chapters.reduce((s, c) => s + c.problems.length, 0);
-  const count = (re) => chapters.reduce((s, c) => s + ((c.materiHtml || '').match(re) || []).length, 0);
+  const count = (re) => chapters.reduce((s, c) => s + ((c.materiFull || c.materiHtml || '').match(re) || []).length, 0);
   const totalContoh = count(/class="thm thm-soal"/g);
   const totalTeorema = count(/class="thm thm-(theorem|lemma|definition|sifat|properti|akibat)"/g);
   const levels = [1, 2, 3].map((l) => chapters.reduce((s, c) => s + c.problems.filter((p) => p.level === l).length, 0));
@@ -90,6 +93,7 @@ function homePage({ site, books }) {
   // a sample problem with a picture, medium level, for the showcase
   const sample = chapters.flatMap((c) => c.problems.map((p) => ({ c, p })))
     .find(({ p }) => p.level === 2 && /<svg/.test(p.statementHtml) && p.source) ||
+    chapters.filter((c) => !c.paid && c.problems.length).map((c) => ({ c, p: c.problems[0] }))[0] ||
     { c: first, p: first.problems[0] };
   const fmt = (n) => n.toLocaleString('id-ID');
   const author = site.author || site.organization || '';
@@ -228,6 +232,14 @@ function bookPage({ site, book }) {
 }
 
 function pdfBlock(book) {
+  if (book.pdfPaid && Object.keys(book.pdfPaid).length) {
+    const names = { 1: 'Edisi lengkap (Kelas 1)', 2: 'Edisi siswa (Kelas 2)', 3: 'Edisi materi (Kelas 3)' };
+    return `<div class="pdf-downloads">
+      <span class="pdf-label">Buku (PDF${book.version ? `, versi ${e(book.version)}` : ''})</span>
+      ${Object.entries(book.pdfPaid).map(([k, src]) => `<button class="btn btn-ghost" type="button" data-pdf-src="${e(src)}" data-kelas="${k}">${names[k]}</button>`).join('')}
+      <a class="pdf-label" href="{{ROOT}}akun.html">Beli atau masuk ›</a>
+    </div>`;
+  }
   const p = book.pdf || {};
   if (!p.siswa && !p.guru) return '';
   return `<div class="pdf-downloads">
@@ -353,12 +365,19 @@ function problemPage({ site, book, chapter, problem, prev, next }) {
       </div>
       <div class="soal-statement protectable">${p.statementHtml}</div>
       ${answerUi}
+      ${p.hintCount && !p.hintsHtml.length ? `<section class="hints" data-paid-hints="${p.hintCount}" hidden>
+        <div class="hints-head"><h2>Petunjuk</h2><button type="button" class="btn btn-hint" data-paid-next-hint>Buka petunjuk 1 dari ${p.hintCount}</button></div>
+        <div class="protectable" data-paid-hint-list></div>
+      </section>` : ''}
       ${p.hintsHtml.length ? `<section class="hints">
         <div class="hints-head"><h2>Petunjuk</h2><button type="button" class="btn btn-hint" data-next-hint>Buka petunjuk 1 dari ${p.hintsHtml.length}</button></div>
         <p class="hints-note">Coba dulu sendiri. Jika buntu, buka petunjuk pertama; petunjuk berikutnya biasanya lebih kuat.</p>
         <div class="protectable">${hints}</div>
       </section>` : ''}
-      <section class="solution-area" id="solusi">
+      ${p.solutionPaid ? `<section class="solution-area" id="solusi">
+        <h2 class="solusi-title">Solusi</h2>
+        <div class="kunci-kelas" data-kelas="1" data-src="${e(p.solutionPaid)}" data-key="${e(p.slug)}"><p><strong>Jawaban dan penyelesaian untuk pemilik Kelas 1.</strong> <a href="${rel}akun.html" data-akun-link>Masuk atau beli</a></p></div>
+      </section>` : `<section class="solution-area" id="solusi">
         <h2 class="solusi-title">Solusi</h2>
         <div class="solution-locked" data-solution-locked>
           <p><strong>Solusi hanya untuk guru.</strong> Masuk dengan akun guru untuk melihat jawaban dan penyelesaian lengkap.</p>
@@ -366,7 +385,7 @@ function problemPage({ site, book, chapter, problem, prev, next }) {
         </div>
         <div class="solution-content protectable" data-solution hidden></div>
         <script type="application/json" data-solution-payload>${JSON.stringify({ id: p.id, ...p.solutionEnc })}</script>
-      </section>
+      </section>`}
       <div class="problem-actions">
         <button type="button" class="btn btn-ghost" data-mark-done>Tandai sudah dikerjakan</button>
         <a class="btn btn-ghost" href="print.html">Cetak / Simpan PDF</a>
@@ -392,8 +411,8 @@ function printPage({ site, book, rel, heading, chapterNumber, items, backHref })
     </div>`).join('\n');
   const solusi = items.map((p) => `<div class="pp-sol">
       <div class="pp-sol-head"><strong>Soal ${e(p.number)}</strong> ${stars(p.level)}${p.uraian ? ' <span class="pen">✒</span>' : ''}</div>
-      <div data-solution></div>
-      <script type="application/json" data-solution-payload>${JSON.stringify({ id: p.id, ...p.solutionEnc })}</script>
+      ${p.solutionPaid ? `<div class="kunci-kelas" data-kelas="1" data-src="${e(p.solutionPaid)}" data-key="${e(p.slug)}"></div>` : `<div data-solution></div>
+      <script type="application/json" data-solution-payload>${JSON.stringify({ id: p.id, ...p.solutionEnc })}</script>`}
     </div>`).join('\n');
 
   return layout({
@@ -467,6 +486,39 @@ function loginPage({ site }) {
 // ---------------------------------------------------------------------------
 // Tools: index of sources, random practice sets and timed mock exams
 // ---------------------------------------------------------------------------
+
+// Account page for the paid classes (site.yml jual.aktif): sign in, own class, buy or upgrade.
+function accountPage({ site, books }) {
+  const book = books.find((b) => b.paid) || books[0] || {};
+  return layout({
+    site, rel: '', title: 'Akun', bodyClass: 'tool-page akun-page',
+    body: `<nav class="crumbs"><a href="index.html">Beranda</a> › Akun</nav>
+    <h1>Akun dan kelas buku</h1>
+    <div class="akun-status" data-akun-status aria-live="polite"></div>
+    <section class="akun-masuk" data-akun-masuk hidden>
+      <h2>Masuk atau daftar</h2>
+      <form class="akun-form" data-akun-form>
+        <label>Email <input type="email" name="email" autocomplete="email" required></label>
+        <label>Kata sandi <input type="password" name="password" autocomplete="current-password" minlength="8"></label>
+        <div class="akun-actions">
+          <button class="btn" type="submit" name="aksi" value="masuk">Masuk</button>
+          <button class="btn btn-ghost" type="submit" name="aksi" value="daftar">Daftar akun baru</button>
+          <button class="linklike" type="submit" name="aksi" value="tautan">Kirim tautan masuk ke email (tanpa kata sandi)</button>
+        </div>
+        <p class="akun-msg" data-akun-msg aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="akun-produk">
+      <h2>Kelas ${e(book.title || 'buku')}</h2>
+      <p class="tool-lead">Pilih isi yang Anda perlukan. Pemilik kelas yang lebih kecil cukup membayar selisihnya untuk naik kelas. Pembayaran lewat Midtrans (QRIS, transfer bank / virtual account, dompet digital, kartu).</p>
+      <div class="akun-kelas" data-akun-produk><p class="muted">Memuat daftar kelas…</p></div>
+    </section>
+    <section class="akun-riwayat" data-akun-riwayat hidden>
+      <h2>Riwayat pembelian</h2>
+      <ol data-akun-pesanan></ol>
+    </section>`,
+  });
+}
 
 function toolLinks(rel, book, active) {
   const items = [
@@ -546,5 +598,6 @@ function practicePage({ site, book }) {
 }
 
 module.exports = {
+  accountPage,
   layout, stars, typeMark, LEVEL_NAME, LEVEL_HINT,
   sourcePage, practicePage, toolLinks, materiPage, homePage, bookPage, chapterPage, problemPage, printPage, loginPage };

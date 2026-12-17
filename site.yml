@@ -23,3 +23,11 @@ cover:
   subtitle: Persiapan OSN Matematika SMA
   series: "Seri #1"
   year: 2026
+
+# Buku berbayar: Kelas 1 (semua), Kelas 2 (tanpa jawaban dan solusi), Kelas 3 (materi saja).
+# Selama aktif: false situs tetap seperti sekarang. Cara menyiapkan: supabase/README.md.
+jual:
+  aktif: false
+  supabase_url: ""           # https://<ref>.supabase.co
+  supabase_anon_key: ""      # kunci publik "anon" (boleh tampil di situs)
+  gratis: [al-manipulasi]    # bab yang tetap terbuka penuh sebagai contoh

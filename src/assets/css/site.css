@@ -509,3 +509,20 @@ main.wide { padding: 0; }
 .bank-attrib dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin: 0; }
 .bank-attrib dt { color: var(--c-slate); }
 .bank-attrib dd { margin: 0; }
+
+/* Paid classes (Kelas 1, 2, 3) */
+.kunci-kelas { border: 1px dashed var(--c-slate); background: var(--kertas-soft); padding: 10px 14px; margin: 8px 0; font-size: .92rem; }
+.kunci-kelas p { margin: 0; }
+.akun-form { display: grid; gap: 10px; max-width: 420px; }
+.akun-form label { display: grid; gap: 3px; font-size: .9rem; }
+.akun-form input { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 3px; }
+.akun-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.akun-msg { color: var(--c-slate); min-height: 1.2em; margin: 0; }
+.akun-kelas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.akun-card { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 14px 16px; display: flex; flex-direction: column; }
+.akun-card h3 { margin: 0 0 6px; }
+.akun-card p { margin: 0 0 10px; font-size: .92rem; }
+.akun-card .btn { margin-top: auto; }
+.akun-card.owned { border-color: var(--c-navy); }
+.akun-harga { font-weight: 700; font-size: 1.05rem !important; }
+.akun-ok { font-weight: 700; }
