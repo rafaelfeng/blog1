@@ -419,6 +419,7 @@ async function main() {
   for (const f of ['tex.js', 'osnparse.js', 'answers.js']) fs.copyFileSync(path.join(__dirname, 'lib', f), path.join(DIST, 'assets', 'js', f));
   // problem database: the same classifier in the editor, with js-yaml (MIT) for the file header
   fs.copyFileSync(path.join(__dirname, 'lib', 'bank.js'), path.join(DIST, 'assets', 'js', 'banklib.js'));
+  fs.copyFileSync(path.join(__dirname, 'lib', 'intake.js'), path.join(DIST, 'assets', 'js', 'intake.js'));
   fs.mkdirSync(path.join(DIST, 'assets', 'vendor'), { recursive: true });
   fs.copyFileSync(path.join(ROOT, 'node_modules', 'js-yaml', 'dist', 'browser', 'js-yaml.umd.min.js'), path.join(DIST, 'assets', 'vendor', 'js-yaml.min.js'));
   // html-to-image (MIT): print pages are drawn as images

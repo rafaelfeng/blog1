@@ -262,3 +262,16 @@ td.al-l .st-cell { text-align: left; } td.al-c .st-cell { text-align: center; } 
 .bank-topic-group label { display: block; }
 .bank-topic-boxes.is-auto { opacity: .55; }
 .bank-auto-toggle { font-size: .9rem; display: block; margin-top: 8px; }
+.bank-flags { background: #fff6e0; border-left: 3px solid #b58a2b; padding: 6px 10px; margin: 8px 0; font-size: .88rem; }
+.bank-flags ul { margin: 4px 0 0; padding-left: 18px; }
+.bank-asli-box { margin: 8px 0; }
+.bank-asli { white-space: pre-wrap; font-size: .82rem; background: #f6f6f6; padding: 8px; max-height: 260px; overflow: auto; }
+.intake-out h4 { margin: 14px 0 6px; }
+.intake-item { border: 1px solid #ddd; padding: 8px 10px; margin: 0 0 8px; background: #fff; }
+.intake-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.intake-flags { color: #8a5a00; font-size: .82rem; }
+.intake-batch { border-bottom: 1px solid #e3e3e3; padding: 8px 0; }
+.intake-drafts { list-style: none; padding: 0; margin: 6px 0 0; font-size: .9rem; }
+.intake-drafts li { margin: 3px 0; }
+.intake-review:empty { display: none; }
+.intake-review { margin-top: 16px; }
