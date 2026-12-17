@@ -29,10 +29,10 @@
     ).then(function (pt) { return dec.decode(pt).replace(/\{\{ROOT\}\}/g, ROOT); });
   }
 
-  // Fill every solution container on the page.
-  function revealSolutions() {
-    var scripts = $all('script[data-solution-payload]');
-    if (!scripts.length || !isTeacher()) return Promise.resolve(false);
+  // Fill every solution container on the page. The payloads sit in the page itself; when
+  // they do not open (the page came from the browser cache of an older build), the keys
+  // are refreshed and the payloads are read again from a fresh copy of the page.
+  function decryptAll(scripts) {
     return importContentKey().then(function (key) {
       return Promise.all(scripts.map(function (s) {
         var payload = JSON.parse(s.textContent);
@@ -44,9 +44,26 @@
           if (lock) lock.hidden = true;
         });
       }));
-    }).then(function () { return true; }, function () {
-      // key from an older build: take the new keys (or log out if the account is gone)
-      return Promise.resolve(Akun.stale()).then(function () { updateTeacherUi(); return false; });
+    });
+  }
+  function freshPayloads(scripts) {
+    return fetch(location.href.split('#')[0], { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var fresh = Array.prototype.slice.call(doc.querySelectorAll('script[data-solution-payload]'));
+      scripts.forEach(function (s, i) { if (fresh[i]) s.textContent = fresh[i].textContent; });
+    });
+  }
+  function revealSolutions() {
+    var scripts = $all('script[data-solution-payload]');
+    if (!scripts.length || !isTeacher()) return Promise.resolve(false);
+    return decryptAll(scripts).then(function () { return true; }, function () {
+      return Akun.recover().then(function (again) {
+        if (!again) { updateTeacherUi(); return false; }
+        if (!isTeacher()) { updateTeacherUi(); return false; }
+        return freshPayloads(scripts).then(function () { return decryptAll(scripts); }).then(function () { return true; }, function () {
+          Akun.stale(); return false;
+        });
+      });
     });
   }
 

@@ -19,12 +19,27 @@
   function allowed(k) { var mine = Akun.kelas(); return !!mine && mine <= k; }
 
   // ---------------------------------------------------------------- paid content
+  // Encrypted files are always checked with the server (cache: 'no-cache', a cheap 304 when
+  // unchanged): each build can make new keys, so an old copy from the browser cache would
+  // not open with the newest keys. If a file still does not open, the keys are refreshed
+  // (Akun.recover) and the file is fetched once more.
   var cache = {};
+  function getEnc(src) {
+    return fetch(ROOT + src, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function openSrc(src) {
+    return Promise.all([Akun.key('k2'), getEnc(src)]).then(function (x) { return Akun.decryptText(x[0], x[1]); });
+  }
   function fetchSrc(src) {
     if (!cache[src]) {
-      cache[src] = Promise.all([Akun.key('k2'), fetch(ROOT + src).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })])
-        .then(function (x) { return Akun.decryptText(x[0], x[1]); })
-        .then(function (t) { return /latihan\.json$/.test(src) ? JSON.parse(t) : t; });
+      cache[src] = openSrc(src).catch(function (e) {
+        if (!e || e.name !== 'OperationError') throw e;
+        return Akun.recover().then(function (again) {
+          if (!again) throw e;
+          return openSrc(src);
+        });
+      }).then(function (t) { return /latihan\.json$/.test(src) ? JSON.parse(t) : t; });
+      cache[src].catch(function () { delete cache[src]; });
     }
     return cache[src];
   }
@@ -49,7 +64,7 @@
       }, function (e) {
         delete cache[src];
         // a failed download (offline, a deploy in progress) is not a reason to log out
-        if (e && e.name === 'OperationError') { Akun.stale(); if (p) p.textContent = 'Membuka isi…'; }
+        if (e && e.name === 'OperationError') { if (Akun.get()) { Akun.stale(); if (p) p.textContent = 'Isi belum bisa dibuka karena situs sedang diperbarui. Muat ulang dalam 1–2 menit.'; } }
         else if (p) p.textContent = 'Isi belum bisa dimuat (koneksi terputus?). Muat ulang halaman untuk mencoba lagi.';
       }));
     });
@@ -139,10 +154,18 @@
         a = Akun.get();
         var label = b.textContent;
         b.disabled = true; b.textContent = 'Mengunduh…';
-        Promise.all([Akun.key(k === 1 ? 'k1' : 'k2'), fetch(b.getAttribute('data-pdf-src')).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })])
-          .then(function (res) {
-            var buf = new Uint8Array(res[1]);
-            return crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12), additionalData: new TextEncoder().encode(b.getAttribute('data-aad')) }, res[0], buf.slice(12));
+        var openPdf = function () {
+          return Promise.all([Akun.key(k === 1 ? 'k1' : 'k2'), fetch(b.getAttribute('data-pdf-src'), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })])
+            .then(function (res) {
+              var buf = new Uint8Array(res[1]);
+              return crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12), additionalData: new TextEncoder().encode(b.getAttribute('data-aad')) }, res[0], buf.slice(12));
+            });
+        };
+        openPdf()
+          .catch(function (e) {
+            if (!e || e.name !== 'OperationError') throw e;
+            // keys from an older build: take the newest ones and try once more
+            return Akun.recover().then(function (again) { if (!again) throw e; a = Akun.get(); return openPdf(); });
           })
           .then(function (pdf) { b.textContent = 'Memberi tanda nama…'; return watermark(pdf, a); })
           .then(function (pdf) {
@@ -152,8 +175,9 @@
             setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
             b.textContent = label;
           }, function (e) {
-            if (e && e.name === 'OperationError') Akun.stale();
-            b.textContent = 'Gagal. Masuk lagi lalu coba lagi.';
+            if (!Akun.get()) b.textContent = 'Sesi berakhir. Masuk lagi.';
+            else if (e && e.name === 'OperationError') { Akun.stale(); b.textContent = 'Situs sedang diperbarui. Coba lagi dalam 1–2 menit.'; }
+            else b.textContent = 'Gagal mengunduh (koneksi?). Coba lagi.';
           })
           .then(function () { b.disabled = false; });
       });

@@ -100,33 +100,27 @@
     document.body.appendChild(n);
   }
 
-  // Content did not open with the saved keys. Usually the site was just rebuilt: take the
-  // new keys and reload once. Only when the account itself no longer opens, log out.
-  var staleRun = null;
-  function stale() {
-    if (!get()) return Promise.resolve();
-    if (staleRun) return staleRun;
-    staleRun = refresh().then(function (r) {
-      if (r === 'new') {
-        var last = 0;
-        try { last = Number(sessionStorage.getItem('pb.reload') || 0); } catch (e) {}
-        if (Date.now() - last > 60000) {
-          try { sessionStorage.setItem('pb.reload', String(Date.now())); } catch (e) {}
-          location.reload();
-          return;
-        }
-      }
-      if (r === 'gone') {
-        logout();
-        document.querySelectorAll('[data-teacher-badge]').forEach(function (b) { b.hidden = true; });
-        document.querySelectorAll('[data-login-link]').forEach(function (b) { b.hidden = false; });
-        notice('Sesi Anda berakhir (kata sandi diganti atau akun dinonaktifkan). <a href="' + ROOT + 'login.html?next=' + encodeURIComponent(location.pathname) + '">Masuk lagi</a>');
-        return;
-      }
-      // keys are current, so this page is an older copy (the browser cache, or a deploy in progress)
-      notice('Situs baru saja diperbarui. <a href="#" onclick="location.reload();return false">Muat ulang halaman</a> (kalau belum terbuka, tunggu 1–2 menit).');
+  // Content did not open with the saved keys. Usually the site was just rebuilt (each build
+  // can make new content keys) and the browser holds either old keys or old copies of
+  // the files. recover() takes the newest keys of this account; the caller then fetches
+  // the files fresh and tries once more. Only an account that no longer opens (password
+  // changed, account disabled) is logged out. Resolves true when a retry makes sense.
+  var recoverRun = null;
+  function recover() {
+    if (!get()) return Promise.resolve(false);
+    if (!recoverRun) recoverRun = refresh().then(function (r) {
+      if (r !== 'gone') return true;
+      logout();
+      document.querySelectorAll('[data-teacher-badge]').forEach(function (b) { b.hidden = true; });
+      document.querySelectorAll('[data-login-link]').forEach(function (b) { b.hidden = false; });
+      notice('Sesi Anda berakhir (kata sandi diganti atau akun dinonaktifkan). <a href="' + ROOT + 'login.html?next=' + encodeURIComponent(location.pathname) + '">Masuk lagi</a>');
+      return false;
     });
-    return staleRun;
+    return recoverRun;
+  }
+  // still failing after recover() and a fresh download: the site is in the middle of a deploy
+  function stale() {
+    notice('Situs sedang diperbarui. <a href="#" onclick="location.reload();return false">Muat ulang</a> dalam 1–2 menit.');
   }
 
   // { iv, ct, id } with AAD = id  ->  text
@@ -136,7 +130,7 @@
   }
 
   window.PBAkun = {
-    get: get, login: login, logout: logout, key: key, stale: stale, refresh: refresh, decryptText: decryptText, fromB64: fromB64,
+    get: get, login: login, logout: logout, key: key, stale: stale, recover: recover, refresh: refresh, decryptText: decryptText, fromB64: fromB64,
     kelas: function () { var a = get(); return a ? a.kelas : null; },
     // label for the header
     label: function () { var a = get(); return a ? (a.peran === 'guru' ? 'Guru' : 'Kelas ' + a.kelas) : ''; },
