@@ -17,7 +17,7 @@
 
   var FLAG_TEXT = {
     rumus: 'Rumus dibuat dari teks biasa: periksa setiap $...$',
-    gambar: 'Soal menyebut gambar: tambahkan gambarnya (TikZ)',
+    gambar: 'Soal memakai gambar: periksa gambar yang dipotong dari PDF, atau gambar ulang dengan TikZ',
     pendek: 'Soal sangat pendek: mungkin terpotong',
     kurung: 'Kurung kurawal tidak seimbang',
     makro: 'Ada perintah LaTeX yang tidak dikenal: periksa hasilnya',
@@ -257,7 +257,15 @@
   }
   // wrap runs of math tokens of a line in $...$
   function wrapMath(line, english) {
-    if (/\$/.test(line)) return { text: line, wrapped: false };
+    // formulas already marked (TeX input, or the PDF reader): only look at the text between them
+    if (/\$/.test(line)) {
+      var segs = line.split(/(\$[^$]*\$)/), any = false;
+      var text = segs.map(function (sg) {
+        if (/^\$[^$]*\$$/.test(sg) || !sg.trim()) return sg;
+        var w = wrapMath(sg, english); any = any || w.wrapped; return w.text;
+      }).join('');
+      return { text: text, wrapped: any };
+    }
     var toks = line.split(/(\s+)/), out = [], run = [], wrapped = false;
     function flush() {
       if (!run.length) return;
@@ -308,6 +316,36 @@
       return true;
     });
   }
+  // "A. 6.144   D. 2.048" / "a) 5" lines at the end of a problem -> { lines, choices } or null
+  function extractChoices(lines) {
+    var OPT = /^\s*\(?([A-Ea-e])\s?[.)]\s*/;
+    var first = -1, letters = 'ABCDE';
+    for (var i = 0; i < lines.length; i++) {
+      var m = OPT.exec(lines[i]);
+      if (m && m[1].toUpperCase() === 'A') { first = i; break; }
+    }
+    if (first < 0) return null;
+    var opts = {}, order = [], cur = null, rest = [];
+    for (var j = first; j < lines.length; j++) {
+      // split "A. x  D. y" into pieces that each start with a letter
+      var pieces = lines[j].split(/\s+(?=\(?[A-Ea-e]\s?[.)]\s)/);
+      var used = false;
+      pieces.forEach(function (pc) {
+        var m = OPT.exec(pc);
+        var L = m && m[1].toUpperCase();
+        if (m && letters.indexOf(L) >= 0 && !(L in opts) && (order.length || L === 'A')) {
+          cur = L; order.push(L); opts[L] = pc.slice(m[0].length).trim(); used = true;
+        } else if (cur && pc.trim()) { opts[cur] += ' ' + pc.trim(); used = true; }
+        else if (pc.trim()) rest.push(pc);
+      });
+      if (!used && !lines[j].trim()) continue;
+    }
+    if (order.length < 4) return null;
+    var list = letters.split('').filter(function (L) { return L in opts; }).map(function (L) { return opts[L]; });
+    return { lines: lines.slice(0, first).concat(rest), choices: list };
+  }
+  // separator headings such as "REVISI SOAL" or "BAGIAN B" are not problem text
+  var HEADING = /^\s*[A-Z][A-Z ]{3,40}(?:\s+[IVX\d]+)?\s*$/;
   var NUM_HEAD = /^\s*(?:(?:Problem|Soal|Question|Masalah)\s*(?:No\.?\s*)?([A-Z]?\d{1,2})\s*[.:)]?|([1-9]\d?)\s*[.)])\s+/i;
   function fromText(text, opts) {
     opts = opts || {};
@@ -316,6 +354,7 @@
     var blocks = [], cur = null;
     var HEAD_LINE = /^.{0,40}\b(?:Problem|Soal|Question)\s+(?:No\.?\s*)?(\d+(?:\.\d+)?)\s*$/i;
     lines.forEach(function (l) {
+      if (!opts.tex && HEADING.test(l) && l.trim().split(/\s+/).length >= 2 && !/^[A-E]\s/.test(l.trim())) { if (cur) cur.lines.push(''); return; }
       var h = HEAD_LINE.exec(l);
       if (h) { cur = { nomor: h[1].split('.').pop(), lines: [] }; blocks.push(cur); return; }
       var m = NUM_HEAD.exec(l);
@@ -331,6 +370,9 @@
     } else notes.push('dipisah menurut nomor soal di awal baris (' + blocks.length + ' soal)');
     var english = looksEnglish(text);
     var problems = blocks.map(function (b) {
+      // multiple choice: lines "A. ..." to "E. ..." (several may share a line) become \choices
+      var ch = opts.tex ? null : extractChoices(b.lines);
+      if (ch) b = { nomor: b.nomor, lines: ch.lines, choices: ch.choices, original: b.lines };
       // paragraphs: blank line = break; join wrapped lines; fix hyphenation
       var raw = b.lines.join('\n').replace(/-\n(?=[a-z])/g, '').replace(/\n[ \t]*\n/g, '\u0000').replace(/\s*\n\s*/g, ' ').split('\u0000').map(function (p) { return p.trim(); }).filter(Boolean).join('\n\n');
       var hints = [];
@@ -348,9 +390,32 @@
         var t = s.split('\n').map(function (para) { var w = wrapMath(unicodeToTex(para), english); any = any || w.wrapped; return w.text; }).join('\n');
         return { text: tidy(t.replace(/\$\s*\$/g, ' ')), wrapped: any };
       };
+      // pictures cut out of a PDF by scripts/pdf2tex.py: [[GAMBAR:path]] -> \includegraphics
+      var pics = [];
+      var conv0 = conv;
+      conv = function (x) {
+        var parts = String(x).split(/(\[\[GAMBAR(?::[^\]]+)?\]\])/);
+        var res = { text: '', wrapped: false };
+        parts.forEach(function (pt) {
+          var g = /^\[\[GAMBAR(?::([^\]]+))?\]\]$/.exec(pt);
+          if (g) { pics.push(g[1] || ''); res.text += g[1] ? '\n\n\\includegraphics[width=0.6\\linewidth]{' + g[1] + '}\n\n' : ''; return; }
+          if (!pt.trim()) { res.text += pt; return; }
+          var c = conv0(pt); res.text += c.text; res.wrapped = res.wrapped || c.wrapped;
+        });
+        res.text = res.text.replace(/\n{3,}/g, '\n\n').trim();
+        return res;
+      };
       var st = conv(sp.statement), so = conv(sp.solution);
       var fin = finish({ nomor: b.nomor, statement: st.text, solution: so.text, hints: hints.map(function (h) { return conv(h).text; }), original: b.lines.join('\n').trim(), rumus: st.wrapped || so.wrapped, tex: !!opts.tex });
+      if (pics.length && fin.flags.indexOf('gambar') < 0) fin.flags.push('gambar');
       if (diskusi) fin.diskusi = diskusi;
+      if (b.choices) {
+        var cs = b.choices.map(function (c) { return c.trim() ? conv(c).text : ''; });
+        fin.statement = fin.statement.replace(/\s+$/, '') + '\n\n\\choices' + cs.map(function (c) { return '{' + c + '}'; }).join('');
+        fin.original = (b.original || b.lines).join('\n').trim();
+        if (cs.some(function (c) { return !c.trim(); })) fin.flags.push('pilihan');
+        fin.flags = fin.flags.filter(function (f, i, a) { return a.indexOf(f) === i; });
+      }
       if (answer) fin.answer = opts.tex ? answer : wrapMath(unicodeToTex(answer), english).text.replace(/^\$(.*)\$\.?$/, '$1');
       return fin;
     });
