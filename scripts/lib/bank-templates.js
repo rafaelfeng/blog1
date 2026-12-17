@@ -131,4 +131,60 @@ function bankProblemPage({ site, tax, p, book, chapters }) {
   return layout({ site, rel, title: s.label, bodyClass: 'problem-page', body });
 }
 
-module.exports = { bankIndexPage, bankProblemPage, JENIS_NAMA };
+const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+function tanggalPanjang(iso, withDay = true) {
+  const d = new Date(`${iso}T00:00:00Z`);
+  return `${withDay ? `${HARI[d.getUTCDay()]}, ` : ''}${d.getUTCDate()} ${BULAN[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+
+// one featured problem (daily or weekly), statement shown in full
+function harianCard({ kind, entry, p, tax, rel }) {
+  const s = p.meta.sumber || {};
+  const when = kind === 'pekan' ? `Pekan ${tanggalPanjang(entry.tanggal, false)}` : tanggalPanjang(entry.tanggal);
+  return `<article class="harian-card harian-${kind}">
+      <header class="harian-head">
+        <span class="harian-kind">${kind === 'pekan' ? 'Soal pekan ini' : 'Soal hari ini'}</span>
+        <span class="harian-date">${e(when)}</span>
+      </header>
+      <div class="bank-meta">${tingkatBadge(p.klas, tax)}<span class="harian-label">${e(s.label)}</span></div>
+      <div class="soal-statement protectable">${p.statementHtml.replace(/\{\{ROOT\}\}/g, rel)}</div>
+      <p class="harian-actions"><a class="btn" href="${rel}bank/${e(p.meta.id)}/index.html">Kerjakan${p.answerHash ? ' dan periksa jawaban' : ''}${p.hintsHtml.length ? ', lihat petunjuk' : ''} ›</a></p>
+    </article>`;
+}
+
+function harianPage({ site, tax, now, byId }) {
+  const rel = '../';
+  const card = (kind, entry) => (entry && byId.get(entry.id) ? harianCard({ kind, entry, p: byId.get(entry.id), tax, rel }) : '');
+  const row = (x) => {
+    const p = byId.get(x.id);
+    return `<li><span class="harian-arsip-date">${e(tanggalPanjang(x.tanggal))}</span> <a href="${rel}bank/${e(x.id)}/index.html">${e(p.meta.sumber.label)}</a> ${stars(p.klas.bintang)}</li>`;
+  };
+  const olderDays = now.harian.slice(now.hari ? 1 : 0, 61);
+  const olderWeeks = now.mingguan.slice(now.pekan ? 1 : 0, 27);
+  const body = `<nav class="crumbs"><a href="${rel}index.html">Beranda</a> › Soal harian</nav>
+    <h1>Soal harian</h1>
+    <p class="tool-lead">Setiap hari pukul 09.00 WIB sistem memilih satu soal secara acak dari bank soal, dan setiap Senin satu soal yang lebih menantang untuk sepekan. Bebas untuk siapa saja.</p>
+    ${now.hari || now.pekan ? `<div class="harian-grid">${card('hari', now.hari)}${card('pekan', now.pekan)}</div>` : '<p>Soal pertama akan muncul besok pukul 09.00 WIB.</p>'}
+    ${olderDays.length ? `<section class="harian-arsip"><h2>Soal hari-hari sebelumnya</h2><ol>${olderDays.map(row).join('')}</ol></section>` : ''}
+    ${olderWeeks.length ? `<section class="harian-arsip"><h2>Soal pekan-pekan sebelumnya</h2><ol>${olderWeeks.map(row).join('')}</ol></section>` : ''}
+    <p class="harian-more"><a href="${rel}bank/index.html">Jelajahi seluruh bank soal ›</a></p>`;
+  return layout({ site, rel, title: 'Soal harian', bodyClass: 'tool-page harian-page', body });
+}
+
+// short block for the front page
+function harianTeaser({ now, byId, tax }) {
+  const it = (kind, entry) => {
+    const p = entry && byId.get(entry.id);
+    if (!p) return '';
+    return `<a class="harian-teaser-item" href="bank/${e(p.meta.id)}/index.html"><span class="harian-kind">${kind}</span><strong>${e(p.meta.sumber.label)}</strong>${stars(p.klas.bintang)}</a>`;
+  };
+  const items = it('Soal hari ini', now.hari) + it('Soal pekan ini', now.pekan);
+  if (!items) return '';
+  return `<section class="container fp-section fp-harian">
+    <div class="fp-section-head"><h2>Soal harian</h2><p>Soal baru setiap hari pukul 09.00 WIB dan soal pilihan setiap pekan, terbuka untuk semua.</p></div>
+    <div class="harian-teaser">${items}<a class="fp-link" href="soal-harian/index.html">Lihat soal dan arsipnya ›</a></div>
+  </section>`;
+}
+
+module.exports = { bankIndexPage, bankProblemPage, harianPage, harianTeaser, tanggalPanjang, JENIS_NAMA };

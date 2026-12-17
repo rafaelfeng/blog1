@@ -123,6 +123,15 @@ converted in the browser; PDFs by the *Masukan* GitHub Action (`pdftotext`). A r
 compares each draft with its original text and presses *Terbitkan*. Nothing is downloaded from
 other sites.
 
+### Daily and weekly problem
+
+`.github/workflows/harian.yml` runs every day at 09:00 WIB (02:00 UTC). It picks a random published
+problem of the database for the day (levels 1 to 6) and, on the first run of each week, a harder one
+for the week (levels 5 to 10), stores the choice in `content/bank/harian.yml` and rebuilds the site.
+A problem comes back only after every other suitable problem has been used. The page is
+`/soal-harian/`, with the archive, and the front page links to it. To choose a problem yourself, add
+or change a line in `content/bank/harian.yml`. Locally: `node scripts/harian.js --cek`.
+
 ## Paid book classes
 
 The book is sold in three classes: Kelas 1 (everything), Kelas 2 (no answers or solutions),

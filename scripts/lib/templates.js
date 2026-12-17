@@ -55,6 +55,7 @@ function header(site, rel, book) {
     <nav class="topnav">
       ${book ? `<a href="${rel}${book.slug}/index.html">Daftar Bab</a>` : ''}
       <a href="${rel}index.html">Buku</a>
+      ${site.harian ? `<a href="${rel}soal-harian/index.html">Soal Harian</a>` : ''}
       ${site.hasBank ? `<a href="${rel}bank/index.html">Bank Soal</a>` : ''}
       ${site.kelas && site.kelas.aktif ? `<a href="${rel}akun.html" data-akun-nav>Akun</a>` : ''}
       <a class="teacher-link" href="${rel}login.html" data-login-link>Masuk Guru</a>
@@ -147,6 +148,8 @@ function homePage({ site, books }) {
       <div class="fp-levels"><span>${stars(1)} ${fmt(levels[0])}</span><span>${stars(2)} ${fmt(levels[1])}</span><span>${stars(3)} ${fmt(levels[2])}</span></div>
     </div>
   </section>
+
+  ${site.harian ? require('./bank-templates').harianTeaser(site.harian) : ''}
 
   <section class="container fp-section">
     <div class="fp-section-head"><h2>Isi buku</h2><p>Empat bidang olimpiade, ${chapters.length} bab. Angka di kanan adalah banyak soal latihan.</p></div>

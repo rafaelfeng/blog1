@@ -106,3 +106,10 @@ node scripts/intake.js <kiriman> --ulang  # konversi ulang (mengganti draf yang 
 ```
 
 Soal `contoh-2026-*` hanya contoh format; hapus setelah soal sungguhan masuk.
+
+## Soal harian
+
+Setiap hari pukul 09.00 WIB, `scripts/harian.js` (dijalankan oleh `.github/workflows/harian.yml`)
+memilih satu soal acak berstatus `terbit` sebagai soal hari ini (tingkat 1 sampai 6) dan, pada
+jalan pertama setiap pekan, satu soal pekan ini (tingkat 5 sampai 10). Pilihan disimpan di
+`harian.yml`; editor boleh mengganti baris di sana untuk memilih soal sendiri.
