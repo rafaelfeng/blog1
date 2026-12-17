@@ -3,13 +3,14 @@
 #  Membangun buku dengan LuaLaTeX (TeX Live 2023+ atau MiKTeX terbaru).
 #
 #  sh build.sh                         seluruh buku, kedua edisi:
-#                                      buku-guru.pdf dan buku-siswa.pdf
+#                                      buku-guru.pdf, buku-siswa.pdf, dan
+#                                      buku-materi.pdf (tanpa latihan; Kelas 3)
 #  sh build.sh ge-trigonometri ...     hanya bab yang disebut (nama file di bab/,
 #                                      tanpa .tex): buku-guru-bab.pdf dan
 #                                      buku-siswa-bab.pdf, dengan nomor bab, soal,
 #                                      petunjuk, dan halaman yang sama dengan
 #                                      buku penuh.
-#  EDISI=guru sh build.sh ...          hanya satu edisi (guru atau siswa).
+#  EDISI=guru sh build.sh ...          hanya satu edisi (guru, siswa, atau materi).
 #
 #  File sementara (aux, log, toc) disimpan di build/guru dan build/siswa,
 #  terpisah per edisi. Buku penuh dikompilasi 3 kali agar daftar isi, nomor
@@ -25,7 +26,7 @@ for b in "$@"; do
   pilih="${pilih:+$pilih,}bab/$b"
 done
 
-for e in ${EDISI:-guru siswa}; do
+for e in ${EDISI:-guru siswa materi}; do
   out="build/$e"
   mkdir -p "$out/bab"
   if [ -z "$pilih" ]; then

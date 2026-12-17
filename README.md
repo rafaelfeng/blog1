@@ -123,6 +123,14 @@ converted in the browser; PDFs by the *Masukan* GitHub Action (`pdftotext`). A r
 compares each draft with its original text and presses *Terbitkan*. Nothing is downloaded from
 other sites.
 
+## Paid book classes
+
+The book is sold in three classes: Kelas 1 (everything), Kelas 2 (no answers or solutions),
+Kelas 3 (materials only), each with its own PDF edition (`buku-guru`, `buku-siswa`, and the new
+`buku-materi`). Accounts, buyers and the paid content live in Supabase, payment goes through
+Midtrans, and the site stays on GitHub Pages. Off until `jual.aktif: true` in `site.yml`.
+Setup and day-to-day use: [`supabase/README.md`](supabase/README.md).
+
 ## Tools for students
 
 - **Search** (book page, and the box on the front page): ranked search over problems, sections and named theorems. English names and abbreviations also work (gcd, pigeonhole, circle, inequality...), and so do `bab 19 segitiga`, a problem number such as `12.4`, or a contest and year such as `OSP 2019`. Filters for type of result, level and problem type.

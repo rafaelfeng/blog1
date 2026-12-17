@@ -21,11 +21,14 @@ const loadOsnBook = require('./lib/osnbook');
 const answersLib = require('./lib/answers');
 const bankTpl = require('./lib/bank-templates');
 const bankTools = require('./bank');
+const kelasLib = require('./lib/kelas');
 
 const ROOT = path.resolve(__dirname, '..');
 const CONTENT = path.join(ROOT, 'content');
 const SRC = path.join(ROOT, 'src');
 const DIST = path.join(ROOT, 'dist');
+// paid content (site.yml jual.aktif): uploaded to the private Supabase bucket by CI
+const DIST_KELAS = path.join(ROOT, 'dist-kelas');
 const CHECK_ONLY = process.argv.includes('--check');
 
 let warnings = 0;
@@ -223,8 +226,9 @@ function loadOsnFormat(bookDir, meta, bookSlug) {
   return parts;
 }
 
-async function loadBooks(ck) {
+async function loadBooks(ck, site) {
   const books = [];
+  fs.rmSync(DIST_KELAS, { recursive: true, force: true });
   for (const dir of fs.readdirSync(CONTENT).sort()) {
     const bookDir = path.join(CONTENT, dir);
     const bookYml = path.join(bookDir, 'book.yml');
@@ -239,6 +243,9 @@ async function loadBooks(ck) {
       if (m) version = m[1];
     }
     const book = { dir, source: meta.source || '', slug, title: meta.title || dir, level: meta.level || '', description: meta.description || '', order: meta.order ?? 999, version, parts };
+
+    // paid classes: move materials, problems and solutions of paid chapters to dist-kelas/
+    book.paid = kelasLib.splitBook(book, site, DIST_KELAS);
 
     // encrypt solutions, hash answers; ids must be unique inside a book
     const seen = new Map();
@@ -337,6 +344,20 @@ async function publishPdfs(book, ck) {
   const dirs = [process.env.BOOK_PDF_DIR && path.join(process.env.BOOK_PDF_DIR, book.dir), process.env.BOOK_PDF_DIR, path.join(CONTENT, book.dir, book.source)].filter(Boolean);
   const find = (name) => dirs.map((d) => path.join(d, name)).find((f) => fs.existsSync(f));
   const out = path.join(DIST, book.slug, 'pdf');
+  if (book.paid) {
+    // every edition goes to its class folder; nothing is published openly
+    book.pdfPaid = {};
+    for (const [name, k] of Object.entries(kelasLib.PDF_KELAS)) {
+      const f = find(name);
+      if (!f) continue;
+      const to = path.join(DIST_KELAS, `kelas-${k}`, 'pdf', name);
+      fs.mkdirSync(path.dirname(to), { recursive: true });
+      fs.copyFileSync(f, to);
+      book.pdfPaid[k] = `kelas-${k}/pdf/${name}`;
+    }
+    if (!Object.keys(book.pdfPaid).length) log('warn', book.slug, 'no book PDFs found for the paid classes');
+    return;
+  }
   const siswa = find('buku-siswa.pdf');
   const guru = find('buku-guru.pdf');
   if (siswa || guru) fs.mkdirSync(out, { recursive: true });
@@ -389,7 +410,7 @@ function copyDir(from, to) {
 async function main() {
   const site = yaml.load(fs.readFileSync(path.join(ROOT, 'site.yml'), 'utf8'));
   const ck = await cry.makeContentKey(process.env.CONTENT_KEY);
-  const books = await loadBooks(ck);
+  const books = await loadBooks(ck, site);
   const bank = await loadBank(ck);
   site.hasBank = !!(bank && bank.published.length);
   const chaptersOf = (b) => b.parts.flatMap((p) => p.chapters);
@@ -450,6 +471,13 @@ async function main() {
   fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 
   write('login.html', tpl.loginPage({ site }));
+  site.kelas = kelasLib.config(site);
+  if (site.kelas.aktif) {
+    // Supabase client (MIT) for accounts and the paid classes
+    fs.copyFileSync(path.join(ROOT, 'node_modules', '@supabase', 'supabase-js', 'dist', 'umd', 'supabase.js'), path.join(DIST, 'assets', 'vendor', 'supabase.js'));
+    write('akun.html', tpl.accountPage({ site, books }));
+    if (!site.kelas.url || !site.kelas.anon) log('warn', 'site.yml', 'jual.aktif is true but jual.supabase_url / supabase_anon_key are empty');
+  }
 
   for (const book of books) await publishPdfs(book, ck);
   if (bank) writeBank(site, bank, books);
@@ -466,10 +494,12 @@ async function main() {
       // materials: one search entry per section, plus named theorems; their titles are
       // also the topic keywords of the chapter's problems
       const topics = [];
-      for (const sec of materiSections(c.materiHtml || '')) {
+      // paid chapters: titles stay searchable, their text does not
+      const txt = (t) => (c.paid ? '' : t.slice(0, 300));
+      for (const sec of materiSections(c.materiFull || c.materiHtml || '')) {
         topics.push(sec.title, ...sec.thms.map((t) => t.note));
-        index.push({ m: 1, n: sec.num, c: c.title, s: '', k: c.part, title: sec.title, h: `${c.slug}/materi.html#${sec.id}`, t: sec.text.slice(0, 300) });
-        for (const t of sec.thms) index.push({ m: 2, n: t.label, c: c.title, s: '', k: c.part + ' ' + sec.title, title: t.note, h: `${c.slug}/materi.html#${sec.id}`, t: t.text.slice(0, 300) });
+        index.push({ m: 1, n: sec.num, c: c.title, s: '', k: c.part, title: sec.title, h: `${c.slug}/materi.html#${sec.id}`, t: txt(sec.text) });
+        for (const t of sec.thms) index.push({ m: 2, n: t.label, c: c.title, s: '', k: c.part + ' ' + sec.title, title: t.note, h: `${c.slug}/materi.html#${sec.id}`, t: txt(t.text) });
       }
       write(`${book.slug}/${c.slug}/index.html`, tpl.chapterPage({ site, book, chapter: c, prev: chapters[ci - 1], next: chapters[ci + 1] }));
       if (c.materiHtml) write(`${book.slug}/${c.slug}/materi.html`, tpl.materiPage({ site, book, chapter: c, prev: chapters[ci - 1], next: chapters[ci + 1] }));
@@ -488,7 +518,7 @@ async function main() {
           n: p.number, l: p.level, u: p.uraian ? 1 : 0, a: p.answerHash ? 1 : 0, c: c.title, s: p.source,
           k: c.part + ' ' + topics.join(' '),
           h: `${c.slug}/${p.slug}/index.html`,
-          t: plainText(p.statementHtml).slice(0, 700),
+          t: p.paid ? '' : plainText(p.statementHtml).slice(0, 700),
         });
       });
     });
@@ -520,6 +550,7 @@ async function main() {
     }
   }
 
+  if (site.kelas && site.kelas.aktif) console.log(`Paid classes: content in dist-kelas/ (upload with node scripts/upload-kelas.js)`);
   console.log(`Built ${books.length} books, ${count} problems, ${wrapped.length} teacher accounts → dist/  (${errors} errors, ${warnings} warnings)`);
   if (errors) process.exit(1);
 }
