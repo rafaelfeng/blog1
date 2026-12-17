@@ -21,6 +21,7 @@ const loadOsnBook = require('./lib/osnbook');
 const answersLib = require('./lib/answers');
 const bankTpl = require('./lib/bank-templates');
 const bankTools = require('./bank');
+const harian = require('./harian');
 const kelasLib = require('./lib/kelas');
 const akunLib = require('./lib/akun');
 
@@ -328,6 +329,16 @@ function writeBank(site, bank, books) {
     tingkat: p.klas.tingkat, kompetisi: p.klas.kompetisi, tahun: p.klas.tahun, negara: p.klas.negara, edited: p.klas.edited,
   }))));
   fs.writeFileSync(path.join(dir, 'aturan.json'), JSON.stringify({ tax: rules.tax, reg: rules.reg }));
+  // daily and weekly problem (content/bank/harian.yml, picked by scripts/harian.js)
+  if (site.harian) write('soal-harian/index.html', bankTpl.harianPage({ site, tax: rules.tax, now: site.harian.now, byId: site.harian.byId }));
+}
+
+// today's (WIB) daily and weekly problem, for the front page and soal-harian/
+function loadHarian(bank) {
+  if (!bank || !bank.published.length) return null;
+  const byId = new Map(bank.published.map((p) => [p.meta.id, p]));
+  const now = harian.current(harian.load(), new Set(byId.keys()), harian.todayWib());
+  return { now, byId, tax: bank.rules.tax };
 }
 
 // ---------------------------------------------------------------------------
@@ -414,6 +425,7 @@ async function main() {
   const books = await loadBooks(ck, k2, site);
   const bank = await loadBank(ck);
   site.hasBank = !!(bank && bank.published.length);
+  site.harian = loadHarian(bank);
   const chaptersOf = (b) => b.parts.flatMap((p) => p.chapters);
   const count = books.reduce((s, b) => s + chaptersOf(b).reduce((t, c) => t + c.problems.length, 0), 0);
 
