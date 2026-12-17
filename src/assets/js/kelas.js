@@ -103,45 +103,31 @@
   }
 
   // ---------------------------------------------------------------- PDF with watermark
-  var pdfLib = null;
-  function loadPdfLib() {
-    if (window.PDFLib) return Promise.resolve(window.PDFLib);
-    if (!pdfLib) pdfLib = new Promise(function (ok, no) {
+  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function loadScript(src) {
+    return new Promise(function (ok, no) {
       var s = document.createElement('script');
-      s.src = ROOT + 'assets/vendor/pdf-lib.min.js';
-      s.onload = function () { ok(window.PDFLib); };
-      s.onerror = no;
+      s.src = src; s.onload = ok; s.onerror = no;
       document.head.appendChild(s);
     });
-    return pdfLib;
   }
-  // the standard PDF font only has Western characters
-  function plain(s) {
-    return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x20-\x7e\u00a0-\u00ff]/g, '?');
+  // the stamping itself in the page (when a worker cannot run)
+  function stampHere(bytes, a) {
+    return Promise.all([window.PDFLib ? null : loadScript(ROOT + 'assets/vendor/pdf-lib.min.js'), window.PBTanda ? null : loadScript(ROOT + 'assets/js/pdf-tanda.js')])
+      .then(function () { return window.PBTanda.stamp(window.PDFLib, bytes, a, today()); });
   }
-  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  // stamp the owner's name on every page, in a Web Worker (assets/js/pdf-tanda.js)
   function watermark(bytes, a) {
-    return loadPdfLib().then(function (L) {
-      return L.PDFDocument.load(bytes).then(function (doc) {
-        return doc.embedFont(L.StandardFonts.Helvetica).then(function (font) {
-          var who = plain(a.nama + (a.sekolah ? ', ' + a.sekolah : ''));
-          var line = 'Milik ' + who + (a.email ? ' \u00b7 ' + plain(a.email) : '') + ' \u00b7 ID ' + a.id + ' \u00b7 diunduh ' + today() + ' \u00b7 tidak untuk disebarkan';
-          var big = plain(a.nama) + ' \u00b7 ' + a.id;
-          doc.getPages().forEach(function (pg) {
-            var w = pg.getWidth(), h = pg.getHeight();
-            var size = Math.min(7, 7 * (w - 40) / font.widthOfTextAtSize(line, 7));
-            pg.drawText(line, { x: (w - font.widthOfTextAtSize(line, size)) / 2, y: 10, size: size, font: font, color: L.grayscale(0.4) });
-            var ang = Math.atan2(h, w);
-            var bs = Math.min(44, 0.6 * Math.sqrt(w * w + h * h) / font.widthOfTextAtSize(big, 1));
-            var bw = font.widthOfTextAtSize(big, bs);
-            pg.drawText(big, { x: w / 2 - Math.cos(ang) * bw / 2 + Math.sin(ang) * bs / 3, y: h / 2 - Math.sin(ang) * bw / 2 - Math.cos(ang) * bs / 3, size: bs, font: font, color: L.grayscale(0.5), opacity: 0.07, rotate: L.degrees(ang * 180 / Math.PI) });
-          });
-          doc.setSubject('Milik ' + who + ' (ID ' + a.id + ')');
-          doc.setKeywords(['ID ' + a.id, who]);
-          return doc.save();
-        });
-      });
-    });
+    var who = { nama: a.nama, sekolah: a.sekolah, email: a.email, id: a.id };
+    return new Promise(function (ok, no) {
+      var w;
+      try { w = new Worker(ROOT + 'assets/js/pdf-tanda.js'); } catch (e) { no(e); return; }
+      var lib = new URL(ROOT + 'assets/vendor/pdf-lib.min.js', location.href).href;
+      w.onmessage = function (ev) { w.terminate(); if (ev.data.error) no(new Error(ev.data.error)); else ok(new Uint8Array(ev.data.pdf)); };
+      w.onerror = function (e) { w.terminate(); e.preventDefault && e.preventDefault(); no(new Error(e.message || 'worker')); };
+      var copy = bytes.slice(0);
+      w.postMessage({ lib: lib, pdf: copy, who: who, today: today() }, [copy]);
+    }).catch(function () { return stampHere(new Uint8Array(bytes), who); });
   }
   function bindPdfButtons() {
     $all('[data-pdf-src]').forEach(function (b) {
@@ -155,7 +141,7 @@
         var label = b.textContent;
         b.disabled = true; b.textContent = 'Mengunduh…';
         var openPdf = function () {
-          return Promise.all([Akun.key(k === 1 ? 'k1' : 'k2'), fetch(b.getAttribute('data-pdf-src'), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })])
+          return Promise.all([Akun.key(k === 1 ? 'k1' : 'k2'), fetch(b.getAttribute('data-pdf-src'), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch(function (e) { e.stage = 'net'; throw e; })])
             .then(function (res) {
               var buf = new Uint8Array(res[1]);
               return crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12), additionalData: new TextEncoder().encode(b.getAttribute('data-aad')) }, res[0], buf.slice(12));
@@ -167,17 +153,24 @@
             // keys from an older build: take the newest ones and try once more
             return Akun.recover().then(function (again) { if (!again) throw e; a = Akun.get(); return openPdf(); });
           })
-          .then(function (pdf) { b.textContent = 'Memberi tanda nama…'; return watermark(pdf, a); })
+          .then(function (pdf) { b.textContent = 'Memberi nama di setiap halaman…'; return watermark(pdf, a); })
           .then(function (pdf) {
+            var name = b.getAttribute('data-filename') || 'buku.pdf';
             var url = URL.createObjectURL(new Blob([pdf], { type: 'application/pdf' }));
-            var link = document.createElement('a'); link.href = url; link.download = b.getAttribute('data-filename') || 'buku.pdf';
+            var link = document.createElement('a'); link.href = url; link.download = name;
             document.body.appendChild(link); link.click(); link.remove();
-            setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+            // some browsers (Safari, or a download that took long) ignore the automatic
+            // click: leave a link the reader can press themselves
+            var keep = b.parentNode.querySelector('[data-pdf-siap]');
+            if (!keep) { keep = document.createElement('a'); keep.className = 'btn btn-ghost pdf-siap'; keep.setAttribute('data-pdf-siap', ''); b.parentNode.insertBefore(keep, b.nextSibling); }
+            if (keep.href && /^blob:/.test(keep.href)) URL.revokeObjectURL(keep.href);
+            keep.href = url; keep.download = name; keep.textContent = 'Simpan PDF (' + Math.round(pdf.byteLength / 1048576 * 10) / 10 + ' MB)';
             b.textContent = label;
           }, function (e) {
             if (!Akun.get()) b.textContent = 'Sesi berakhir. Masuk lagi.';
             else if (e && e.name === 'OperationError') { Akun.stale(); b.textContent = 'Situs sedang diperbarui. Coba lagi dalam 1–2 menit.'; }
-            else b.textContent = 'Gagal mengunduh (koneksi?). Coba lagi.';
+            else if (e && e.stage === 'net') b.textContent = 'Gagal mengunduh (koneksi?). Coba lagi.';
+            else { b.textContent = 'Gagal menyiapkan PDF. Coba lagi.'; if (window.console) console.error('PDF:', e); }
           })
           .then(function () { b.disabled = false; });
       });
