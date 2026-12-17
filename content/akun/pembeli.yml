@@ -1,0 +1,11 @@
+# Pembeli buku (dibuat di editor, tab Pembeli). Berisi data pribadi: repositori harus privat.
+# kek = kunci dari kata sandi (PBKDF2), bukan kata sandinya. aktif: false = akun dinonaktifkan.
+pembeli:
+  - kelas: 1
+    aktif: true
+    dibuat: '2026-12-17'
+    nama: alpha beta
+    u: alpha.beta
+    salt: WiIv0TISyJkYC4jBubkCfw==
+    iter: 310000
+    kek: N3ibFHzgiw2jmkLDHfqFDDK4YKqJW9FLqIZ1Sxtu5H0=
