@@ -17,8 +17,8 @@
   'use strict';
   var SVGNS = 'http://www.w3.org/2000/svg';
   var PALETTE = {
-    gbA: '#53603F', gbB: '#23324A', gbSorot: '#6B2C2F', gbAksen: '#A77B3F', grafit: '#3B3B38', gbIsi: '#E9E2D2',
-    aksen: '#6B2C2F', tinta: '#23324A', cor1: '#626970', cor2: '#23324A', peringatan: '#A77B3F',
+    gbA: '#6B6B6B', gbB: '#1E1E1E', gbSorot: '#3A3A3A', gbAksen: '#8C8C8C', grafit: '#3B3B3B', gbIsi: '#E2E2E2',
+    aksen: '#3A3A3A', tinta: '#1E1E1E', cor1: '#5E5E5E', cor2: '#1E1E1E', peringatan: '#8C8C8C',
     black: '#000000', white: '#ffffff', red: '#cc2222', blue: '#2244cc', green: '#228833', gray: '#808080', grey: '#808080',
     darkgray: '#404040', lightgray: '#bfbfbf', orange: '#ff8000', yellow: '#e6c700', cyan: '#00aacc', magenta: '#cc00aa',
     violet: '#7f00ff', purple: '#800080', brown: '#8b5a2b', teal: '#008080', olive: '#808000', pink: '#ff99bb', lime: '#99dd00',
@@ -327,7 +327,7 @@
         var cc2 = pairList(a[0]), Oc = P(cc2[0]), Tt = P(cc2[1]);
         if (Oc && Tt) scene.shapes.push({ t: 'path', sub: { circle: { x: Oc.x, y: Oc.y, r: Math.hypot(Tt.x - Oc.x, Tt.y - Oc.y), cn: Oc.nm, tn: Tt.nm } }, style: st, stmt: idx });
       } else if ((cmd === 'tkzDrawPoint' || cmd === 'tkzDrawPoints') && a[0]) {
-        pairList(a[0]).map(P).forEach(function (q) { if (q) scene.shapes.push({ t: 'path', sub: { circle: { x: q.x, y: q.y, r: 0.05, dot: true } }, style: { stroke: null, fill: st.stroke || '#3B3B38', width: 0, dash: '', opacity: 1, fillOpacity: 1 }, stmt: idx }); });
+        pairList(a[0]).map(P).forEach(function (q) { if (q) scene.shapes.push({ t: 'path', sub: { circle: { x: q.x, y: q.y, r: 0.05, dot: true } }, style: { stroke: null, fill: st.stroke || '#3B3B3B', width: 0, dash: '', opacity: 1, fillOpacity: 1 }, stmt: idx }); });
       } else if ((cmd === 'tkzLabelPoint' || cmd === 'tkzLabelPoints') && a[0]) {
         var lo = {}; Object.keys(o).forEach(function (k2) { if (ANCHOR[k2]) lo[k2] = true; });
         if (!Object.keys(lo).length) lo['below right'] = true;
