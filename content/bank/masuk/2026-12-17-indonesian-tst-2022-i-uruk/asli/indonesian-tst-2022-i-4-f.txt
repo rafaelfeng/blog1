@@ -1,0 +1,17 @@
+Given positive odd integers $m$ and $n$ where the set of all prime factors of $m$ is the
+same as the set of all prime factors $n$, and $n|m$. Let $a$ be an arbitrary integer which
+is relatively prime to $m$ and $n$. Prove that:
+
+$o_m(a)$ = $o_n(a) \times \frac{m}{\gcd (m,a^{o_n(a)}-1)}$
+
+where $o_k(a)$ denotes the smallest positive integer such that $a^{o_k(a)} \equiv$ 1 (mod $k)$ holds
+for some natural number $k >$ 1.
+
+TOMI Indonesia Page 6
+
+Indonesia First Stage TST for IMO 2022
+
+Minggu, 19 Desember 2021
+
+Soal Tes 4 Pelatnas 1 untuk IMO 2022
+TOMI Indonesia
