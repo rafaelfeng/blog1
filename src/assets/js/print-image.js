@@ -162,7 +162,34 @@
     ctx.restore();
   }
 
-  var busy = null, again = false;
+  // Only these computed styles are copied into each page image (html-to-image copies all
+  // ~400 by default, which made every page slow). They cover layout, text, KaTeX and SVG.
+  var STYLE_PROPS = ('display position top right bottom left float clear z-index box-sizing overflow overflow-x overflow-y visibility opacity ' +
+    'width height min-width min-height max-width max-height ' +
+    'margin-top margin-right margin-bottom margin-left padding-top padding-right padding-bottom padding-left ' +
+    'border-top-width border-right-width border-bottom-width border-left-width border-top-style border-right-style border-bottom-style border-left-style ' +
+    'border-top-color border-right-color border-bottom-color border-left-color border-top-left-radius border-top-right-radius border-bottom-left-radius border-bottom-right-radius ' +
+    'border-collapse border-spacing table-layout caption-side empty-cells ' +
+    'color background-color background-image background-size background-position background-repeat background-clip background-origin ' +
+    'font-family font-size font-style font-weight font-variant font-stretch font-feature-settings font-kerning line-height letter-spacing word-spacing ' +
+    'text-align text-indent text-transform text-decoration-line text-decoration-color text-decoration-style text-shadow white-space word-break overflow-wrap hyphens tab-size direction unicode-bidi writing-mode ' +
+    'vertical-align list-style-type list-style-position list-style-image counter-reset counter-increment ' +
+    'flex-direction flex-wrap flex-grow flex-shrink flex-basis justify-content align-items align-content align-self order row-gap column-gap ' +
+    'grid-template-columns grid-template-rows grid-column-start grid-column-end grid-row-start grid-row-end grid-auto-flow ' +
+    'column-count column-width column-rule-width column-rule-style column-rule-color ' +
+    'transform transform-origin box-shadow outline-width outline-style outline-color object-fit object-position ' +
+    'fill fill-opacity fill-rule stroke stroke-width stroke-opacity stroke-dasharray stroke-dashoffset stroke-linecap stroke-linejoin stroke-miterlimit ' +
+    'text-anchor dominant-baseline font-synthesis -webkit-text-stroke-width print-color-adjust').split(' ');
+
+  // the @font-face CSS with the fonts inlined, built once per page view (it is the same
+  // for every printed page)
+  var fontCss = null;
+  function fontCssFor(node) {
+    if (!fontCss) fontCss = window.htmlToImage.getFontEmbedCSS(node).catch(function () { fontCss = null; return undefined; });
+    return fontCss;
+  }
+
+  var busy = null, again = false, last = null;
   function render(opts) {
     opts = opts || {};
     if (busy) { again = true; return busy; }
@@ -190,29 +217,40 @@
       var pages = paginate(sheet, stage, info);
       var cover = coverPage(stage, edition.trim(), name);
       if (cover) pages.unshift(cover);
-      var imgs = [];
-      var chain = cover ? cover.ready : Promise.resolve();
-      pages.forEach(function (p, k) {
-        chain = chain.then(function () {
-          if (status) status.textContent = 'Menyiapkan halaman ' + (k + 1) + ' dari ' + pages.length + '…';
-          return window.htmlToImage.toCanvas(p.page, { pixelRatio: SCALE, width: PAGE_W, height: PAGE_H, backgroundColor: '#ffffff', cacheBust: false });
-        }).then(function (canvas) {
+      var imgs = new Array(pages.length), done = 0;
+      // The fonts (KaTeX, Arial) are read and embedded ONCE for all pages instead of once
+      // per page, the image is encoded off the main thread (toBlob), and two pages are
+      // drawn at a time.
+      var opt = { pixelRatio: SCALE, width: PAGE_W, height: PAGE_H, backgroundColor: '#ffffff', cacheBust: false, includeStyleProperties: STYLE_PROPS };
+      var fontsCss = fontCssFor(stage).then(function (css) { opt.fontEmbedCSS = css; });
+      function one(k) {
+        var p = pages[k];
+        return window.htmlToImage.toCanvas(p.page, opt).then(function (canvas) {
           drawWatermark(canvas.getContext('2d'), canvas.width, canvas.height, mark);
+          return new Promise(function (ok) { canvas.toBlob(ok, 'image/png'); });
+        }).then(function (blob) {
           var img = new Image();
           img.className = 'pp-img';
           img.alt = 'Halaman ' + (k + 1);
           img.draggable = false;
-          img.src = canvas.toDataURL('image/png');
-          imgs.push(img);
+          img.src = URL.createObjectURL(blob);
+          imgs[k] = img;
+          done++;
+          if (status) status.textContent = 'Menyiapkan halaman ' + done + ' dari ' + pages.length + '…';
         });
-      });
+      }
+      var next = 0;
+      function worker() { if (next >= pages.length) return Promise.resolve(); var k = next++; return one(k).then(worker); }
+      var chain = Promise.all([cover ? cover.ready : null, fontsCss]).then(function () { return Promise.all([worker(), worker()]); });
       return chain.then(function () {
+        Array.prototype.forEach.call(out.querySelectorAll('img'), function (i) { if (/^blob:/.test(i.src)) URL.revokeObjectURL(i.src); });
         out.innerHTML = '';
         imgs.forEach(function (i) { out.appendChild(i); });
         sheet.hidden = true;
         document.body.classList.add('pp-ready');
         if (status) { status.textContent = pages.length + ' halaman siap dicetak · ID ' + id; }
-        return { id: id, pages: pages.length };
+        last = { id: id, pages: pages.length, name: name, printed: false };
+        return last;
       });
     }).then(function (res) {
       stage.remove(); busy = null;
@@ -226,5 +264,17 @@
     return busy;
   }
 
-  window.PBPrint = { render: render, whenReady: function () { return busy || Promise.resolve(); } };
+  // For the Print button: the pages already prepared are used if they carry this name and
+  // were not printed yet (every print still gets its own ID); otherwise they are made again.
+  function forPrint(opts) {
+    var name = ((opts || {}).name || '').trim();
+    var wait = busy || Promise.resolve(last);
+    return wait.then(function (r) {
+      r = last;
+      if (r && !r.printed && r.name === name && !again) { r.printed = true; return r; }
+      return render(opts).then(function (x) { if (x) x.printed = true; return x; });
+    });
+  }
+
+  window.PBPrint = { render: render, forPrint: forPrint, whenReady: function () { return busy || Promise.resolve(); } };
 })();

@@ -367,7 +367,7 @@
       if (!window.PBPrint) return go();
       printBtn.disabled = true;
       // a fresh print ID for every print
-      window.PBPrint.render({ name: nameInp ? nameInp.value : '' }).then(function () { printBtn.disabled = false; go(); }, function () { printBtn.disabled = false; });
+      (window.PBPrint.forPrint || window.PBPrint.render)({ name: nameInp ? nameInp.value : '' }).then(function () { printBtn.disabled = false; go(); }, function () { printBtn.disabled = false; });
     });
     sync();
     // paid problems are filled in by kelas.js first
