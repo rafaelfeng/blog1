@@ -1,8 +1,8 @@
 {
   "batch": "2026-12-17-logika-ui-2017-i-dhad",
-  "diproses": "2026-12-17T08:44:57.095Z",
+  "diproses": "2026-12-19T23:58:18.101Z",
   "catatan": [
-    "LOGIKA UI 2017.pdf: 51 soal, dipisah menurut nomor soal di awal baris (51 soal)"
+    "LOGIKA UI 2017.pdf: 52 soal, dipisah menurut nomor soal di awal baris (52 soal)"
   ],
   "draf": [
     {
@@ -118,6 +118,7 @@
       "file": "content/bank/soal/logika-ui/2017/logika-ui-2017-i-17-b.tex",
       "label": "Logika UI 2017 I/17",
       "periksa": [
+        "rumus",
         "gambar",
         "makro"
       ]
@@ -183,14 +184,6 @@
       "periksa": []
     },
     {
-      "id": "logika-ui-2017-i-27-b",
-      "file": "content/bank/soal/logika-ui/2017/logika-ui-2017-i-27-b.tex",
-      "label": "Logika UI 2017 I/27",
-      "periksa": [
-        "duplikat:logika-ui-2017-i-27"
-      ]
-    },
-    {
       "id": "logika-ui-2017-i-28-c",
       "file": "content/bank/soal/logika-ui/2017/logika-ui-2017-i-28-c.tex",
       "label": "Logika UI 2017 I/28",
@@ -201,14 +194,6 @@
       "file": "content/bank/soal/logika-ui/2017/logika-ui-2017-i-29-b.tex",
       "label": "Logika UI 2017 I/29",
       "periksa": []
-    },
-    {
-      "id": "logika-ui-2017-i-30-b",
-      "file": "content/bank/soal/logika-ui/2017/logika-ui-2017-i-30-b.tex",
-      "label": "Logika UI 2017 I/30",
-      "periksa": [
-        "duplikat:logika-ui-2017-i-30"
-      ]
     },
     {
       "id": "logika-ui-2017-i-31-b",
@@ -319,6 +304,14 @@
       ]
     },
     {
+      "id": "logika-ui-2017-i-25-c",
+      "file": "content/bank/soal/logika-ui/2017/logika-ui-2017-i-25-c.tex",
+      "label": "Logika UI 2017 I/25",
+      "periksa": [
+        "pendek"
+      ]
+    },
+    {
       "id": "logika-ui-2017-i-47-b",
       "file": "content/bank/soal/logika-ui/2017/logika-ui-2017-i-47-b.tex",
       "label": "Logika UI 2017 I/47",
@@ -338,21 +331,61 @@
       "file": "content/bank/soal/logika-ui/2017/logika-ui-2017-i-49-b.tex",
       "label": "Logika UI 2017 I/49",
       "periksa": []
-    },
-    {
-      "id": "logika-ui-2017-i-50-b",
-      "file": "content/bank/soal/logika-ui/2017/logika-ui-2017-i-50-b.tex",
-      "label": "Logika UI 2017 I/50",
-      "periksa": [
-        "rumus",
-        "duplikat:logika-ui-2017-i-50"
-      ]
-    },
-    {
-      "id": "logika-ui-2017-i-28-d",
-      "file": "content/bank/soal/logika-ui/2017/logika-ui-2017-i-28-d.tex",
-      "label": "Logika UI 2017 I/28",
-      "periksa": []
     }
+  ],
+  "ganti": {
+    "logika-ui-2017-i-1-b": "logika-ui-2017-i-1-b",
+    "logika-ui-2017-i-2-b": "logika-ui-2017-i-2-b",
+    "logika-ui-2017-i-3": "logika-ui-2017-i-3",
+    "logika-ui-2017-i-4-b": "logika-ui-2017-i-4-b",
+    "logika-ui-2017-i-5-b": "logika-ui-2017-i-5-b",
+    "logika-ui-2017-i-6": "logika-ui-2017-i-6",
+    "logika-ui-2017-i-7-b": "logika-ui-2017-i-7-b",
+    "logika-ui-2017-i-8-b": "logika-ui-2017-i-8-b",
+    "logika-ui-2017-i-9-b": "logika-ui-2017-i-9-b",
+    "logika-ui-2017-i-10-b": "logika-ui-2017-i-10-b",
+    "logika-ui-2017-i-11-b": "logika-ui-2017-i-11-b",
+    "logika-ui-2017-i-12-b": "logika-ui-2017-i-12-b",
+    "logika-ui-2017-i-13": "logika-ui-2017-i-13",
+    "logika-ui-2017-i-14-b": "logika-ui-2017-i-14-b",
+    "logika-ui-2017-i-15-b": "logika-ui-2017-i-15-b",
+    "logika-ui-2017-i-16-b": "logika-ui-2017-i-16-b",
+    "logika-ui-2017-i-17-b": "logika-ui-2017-i-17-b",
+    "logika-ui-2017-i-18-b": "logika-ui-2017-i-18-b",
+    "logika-ui-2017-i-19-b": "logika-ui-2017-i-19-b",
+    "logika-ui-2017-i-20-b": "logika-ui-2017-i-20-b",
+    "logika-ui-2017-i-21-b": "logika-ui-2017-i-21-b",
+    "logika-ui-2017-i-22-b": "logika-ui-2017-i-22-b",
+    "logika-ui-2017-i-23-b": "logika-ui-2017-i-23-b",
+    "logika-ui-2017-i-24-b": "logika-ui-2017-i-24-b",
+    "logika-ui-2017-i-25-b": "logika-ui-2017-i-25-b",
+    "logika-ui-2017-i-26-b": "logika-ui-2017-i-26-b",
+    "logika-ui-2017-i-28-c": "logika-ui-2017-i-28-c",
+    "logika-ui-2017-i-29-b": "logika-ui-2017-i-29-b",
+    "logika-ui-2017-i-31-b": "logika-ui-2017-i-31-b",
+    "logika-ui-2017-i-32-b": "logika-ui-2017-i-32-b",
+    "logika-ui-2017-i-33-b": "logika-ui-2017-i-33-b",
+    "logika-ui-2017-i-34-b": "logika-ui-2017-i-34-b",
+    "logika-ui-2017-i-35-b": "logika-ui-2017-i-35-b",
+    "logika-ui-2017-i-36-b": "logika-ui-2017-i-36-b",
+    "logika-ui-2017-i-37-b": "logika-ui-2017-i-37-b",
+    "logika-ui-2017-i-38-b": "logika-ui-2017-i-38-b",
+    "logika-ui-2017-i-39-b": "logika-ui-2017-i-39-b",
+    "logika-ui-2017-i-40-b": "logika-ui-2017-i-40-b",
+    "logika-ui-2017-i-41-b": "logika-ui-2017-i-41-b",
+    "logika-ui-2017-i-42-b": "logika-ui-2017-i-42-b",
+    "logika-ui-2017-i-43-b": "logika-ui-2017-i-43-b",
+    "logika-ui-2017-i-44-b": "logika-ui-2017-i-44-b",
+    "logika-ui-2017-i-45-b": "logika-ui-2017-i-45-b",
+    "logika-ui-2017-i-46-b": "logika-ui-2017-i-46-b",
+    "logika-ui-2017-i-47-b": "logika-ui-2017-i-47-b",
+    "logika-ui-2017-i-48-b": "logika-ui-2017-i-48-b",
+    "logika-ui-2017-i-49-b": "logika-ui-2017-i-49-b",
+    "logika-ui-2017-i-50-b": "logika-ui-2017-i-50-b",
+    "logika-ui-2017-i-28-d": "logika-ui-2017-i-28-d"
+  },
+  "lewati": [
+    "Logika UI 2017 I/27: sama dengan logika-ui-2017-i-27",
+    "Logika UI 2017 I/30: sama dengan logika-ui-2017-i-30"
   ]
 }
