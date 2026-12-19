@@ -10,6 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
+const TikzJax = require('./tikzjax');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const CACHE_DIR = path.join(ROOT, 'tikz-cache');
@@ -93,7 +94,11 @@ function render(code, warn, keySource) {
   const { hash, svg } = compile(code.trim(), warn);
   used.add(hash);
   if (keySource && svg) figIndex.set(crypto.createHash('sha256').update(keySource).digest('hex').slice(0, 16), hash);
-  if (!svg) return `<figure class="tikz-figure tikz-missing">[diagram not compiled]</figure>`;
+  // no LaTeX here and not in the cache: the browser draws it (TikZJax, scripts/lib/tikzjax.js)
+  if (!svg) {
+    if (!TikzJax.supported(code)) return `<figure class="tikz-figure tikz-missing">[diagram not compiled]</figure>`;
+    return `<figure class="tikz-figure tikz-browser">${TikzJax.tag(code.trim(), preamble())}</figure>`;
+  }
   return `<figure class="tikz-figure">${inlineSvg(svg, hash)}</figure>`;
 }
 

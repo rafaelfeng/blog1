@@ -39,6 +39,7 @@ ${body}
 ${print ? '' : footer(site)}
 ${print ? `<script src="${rel}assets/vendor/html-to-image.js"></script>
 <script src="${rel}assets/js/print-image.js"></script>` : ''}
+<script src="${rel}assets/js/tikzjax-loader.js"></script>
 <script src="${rel}assets/js/answers.js"></script>
 <script src="${rel}assets/js/akun.js"></script>
 <script src="${rel}assets/js/kelas.js"></script>

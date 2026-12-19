@@ -454,6 +454,11 @@ async function main() {
   // problem database: the same classifier in the editor, with js-yaml (MIT) for the file header
   fs.copyFileSync(path.join(__dirname, 'lib', 'bank.js'), path.join(DIST, 'assets', 'js', 'banklib.js'));
   fs.copyFileSync(path.join(__dirname, 'lib', 'intake.js'), path.join(DIST, 'assets', 'js', 'intake.js'));
+  // TikZ in the browser (editor preview; pages built without LaTeX): loader + TikZJax itself
+  fs.copyFileSync(path.join(__dirname, 'lib', 'tikzjax.js'), path.join(DIST, 'assets', 'js', 'tikzjax-loader.js'));
+  fs.cpSync(path.join(ROOT, 'node_modules', '@drgrice1', 'tikzjax', 'dist'), path.join(DIST, 'assets', 'vendor', 'tikzjax'), {
+    recursive: true, filter: (f) => !f.endsWith('.map'),
+  });
   fs.mkdirSync(path.join(DIST, 'assets', 'vendor'), { recursive: true });
   fs.copyFileSync(path.join(ROOT, 'node_modules', 'js-yaml', 'dist', 'browser', 'js-yaml.umd.min.js'), path.join(DIST, 'assets', 'vendor', 'js-yaml.min.js'));
   // html-to-image (MIT): print pages are drawn as images

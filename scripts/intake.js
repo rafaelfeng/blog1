@@ -5,11 +5,21 @@
 //   node scripts/intake.js                 every batch that has no hasil.json yet
 //   node scripts/intake.js <batch>         one batch (folder name or path)
 //   node scripts/intake.js <batch> --ulang convert again (replaces its drafts that are still "tinjau")
+//   node scripts/intake.js <batch> --ulang --terbit
+//                                          also replaces published drafts of the batch with the new
+//                                          conversion. Each new draft takes the status, classification,
+//                                          answer, hints and solution of the old draft it matches; old
+//                                          drafts that someone edited in the editor ("Bank soal: ubah"
+//                                          commits) are kept as they are. content/bank/harian.yml follows
+//                                          the new ids.
 //
 // A batch is a folder with the uploaded files (.tex, .txt, .md, .pdf) and sumber.yml, the
 // source sheet that applies to all of them (kompetisi, tahun, babak, negara, url, penulis,
-// atribusi, lisensi, bahasa). PDFs are read with pdftotext (poppler-utils); a scanned PDF
-// without a text layer is reported, not guessed. Nothing is downloaded from anywhere.
+// atribusi, lisensi, bahasa). PDFs are read by scripts/pdf2tex.py (formulas, pictures, and
+// OCR of scanned pages with tesseract); without Python, pdftotext (poppler-utils) is used and a
+// scanned PDF is reported, not guessed. One PDF may hold several years or rounds ("Soal Babak
+// Penyisihan OMITS 2008"), an English copy ("Test 1" after "Tes 1") or solutions ("Solusi ...");
+// lib/intake.js splits and pairs them. Nothing is downloaded from anywhere.
 //
 // Results: content/bank/soal/... (one file per draft), <batch>/asli/<id>.txt (the text
 // before conversion, for the reviewer) and <batch>/hasil.json (the report the editor shows).
@@ -45,7 +55,19 @@ function pdfText(file, batch, notes) {
   }
 }
 
-function processBatch(dir, { again }) {
+// files changed by hand in the editor (commit "Bank soal: ubah <id>"): never replaced
+function editedFiles(files) {
+  const out = new Set();
+  for (const f of files) {
+    try {
+      const log = execFileSync('git', ['log', '--format=%s', '--', f], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+      if (/^Bank soal: ubah /m.test(log)) out.add(f);
+    } catch { /* not a git checkout: nothing known */ }
+  }
+  return out;
+}
+
+function processBatch(dir, { again, terbit }) {
   const batch = path.basename(dir);
   const sheetFile = path.join(dir, 'sumber.yml');
   const report = { batch, diproses: new Date().toISOString(), catatan: [], draf: [] };
@@ -58,8 +80,21 @@ function processBatch(dir, { again }) {
   const all = loadAll(rules, () => {});
   // drafts of this batch from an earlier run are replaced, as long as nobody published them
   const mine = all.filter((p) => String((p.meta.sumber || {}).asal || '').startsWith(`masuk/${batch}`));
-  if (again) for (const p of mine) if (p.status === 'tinjau') fs.rmSync(path.join(ROOT, p.file));
-  const existing = all.filter((p) => !(again && mine.includes(p) && p.status === 'tinjau')).map((p) => ({ id: p.meta.id, statement: p.statement }));
+  const edited = again && terbit ? editedFiles(mine.map((p) => p.file)) : new Set();
+  const replaced = again ? mine.filter((p) => (p.status === 'tinjau' || terbit) && !edited.has(p.file)) : [];
+  const kept = mine.filter((p) => edited.has(p.file));
+  for (const p of replaced) fs.rmSync(path.join(ROOT, p.file));
+  const existing = all.filter((p) => !replaced.includes(p) && !kept.includes(p)).map((p) => ({ id: p.meta.id, statement: p.statement }));
+  report.ganti = {};
+  if (again) {
+    // pictures of the old conversion: made again below
+    const gdir = path.join(ROOT, 'content', 'bank', 'gambar', 'masuk', batch);
+    const keepPics = new Set(kept.map((p) => (fs.readFileSync(path.join(ROOT, p.file), 'utf8').match(/masuk\/[^}\s]+\.png/g) || [])).flat());
+    if (fs.existsSync(gdir)) for (const f of fs.readdirSync(gdir)) if (!keepPics.has(`masuk/${batch}/${f}`)) fs.rmSync(path.join(gdir, f));
+    for (const f of fs.existsSync(path.join(dir, 'asli')) ? fs.readdirSync(path.join(dir, 'asli')) : []) {
+      if (!kept.some((p) => `${p.meta.id}.txt` === f)) fs.rmSync(path.join(dir, 'asli', f));
+    }
+  }
 
   const results = [];
   for (const name of fs.readdirSync(dir).sort()) {
@@ -79,9 +114,53 @@ function processBatch(dir, { again }) {
   }
 
   const today = new Date().toISOString().slice(0, 10);
-  const drafts = Intake.makeDrafts(results, sheet, { batch, today, existing, slug: Bank.slug });
-  fs.mkdirSync(path.join(dir, 'asli'), { recursive: true });
+  const drafts = Intake.makeDrafts(results, sheet, { batch, today, existing: existing.concat(kept.map((p) => ({ id: p.meta.id }))), slug: Bank.slug });
+  // an old draft carries over to the new draft that matches it best (same number first)
+  const olds = replaced.concat(kept);
+  const used = new Set();
+  const match = (d) => {
+    let best = null, score = 0;
+    for (const o of olds) {
+      if (used.has(o)) continue;
+      const same = String((o.meta.sumber || {}).nomor || '') === String(d.meta.sumber.nomor || '').replace(/^\D+\s/, '');
+      // an old conversion could be badly garbled: with the same number, less overlap is enough
+      const sc = Intake.similarity(o.statement, d.statement) + (same ? 0.2 : 0);
+      if (sc >= 0.45 && sc > score) { best = o; score = sc; }
+    }
+    if (best) used.add(best);
+    return best;
+  };
+  const final = [];
+  report.lewati = [];
   for (const d of drafts) {
+    // the same problem uploaded again (same PDF in two batches): not a new draft
+    const twin = existing.find((e) => e.statement && Intake.similarity(e.statement, d.statement) >= 0.95);
+    if (twin) { report.lewati.push(`${d.meta.sumber.label}: sama dengan ${twin.id}`); continue; }
+    const o = match(d);
+    if (o && kept.includes(o)) {
+      // edited by hand: keep that file; add the English text when the new conversion found one
+      report.ganti[o.meta.id] = o.meta.id;
+      if (d.english && !o.english) {
+        o.english = d.english;
+        const { file, status, klas, ...rest } = o;
+        fs.writeFileSync(path.join(ROOT, file), Bank.serializeFile(rest));
+      }
+      continue;
+    }
+    if (o) {
+      report.ganti[o.meta.id] = d.meta.id;
+      d.meta.status = o.meta.status || d.meta.status;
+      for (const k of ['klasifikasi', 'jawaban', 'catatan']) if (o.meta[k] !== undefined && d.meta[k] === undefined) d.meta[k] = o.meta[k];
+      if (o.meta.sumber && o.meta.sumber.diskusi) d.meta.sumber.diskusi = o.meta.sumber.diskusi;
+      if (o.meta.sumber && o.meta.sumber.ditambahkan) d.meta.sumber.ditambahkan = o.meta.sumber.ditambahkan;
+      if ((o.hints || []).length && !(d.hints || []).length) d.hints = o.hints;
+      if (String(o.solution || '').trim() && !String(d.solution || '').trim()) d.solution = o.solution;
+      // a published problem stays published; what still needs a look stays listed in "periksa"
+    }
+    final.push(d);
+  }
+  fs.mkdirSync(path.join(dir, 'asli'), { recursive: true });
+  for (const d of final) {
     const asli = path.join(dir, 'asli', `${d.meta.id}.txt`);
     fs.writeFileSync(asli, d.original + '\n');
     d.meta.asli = rel(asli);
@@ -94,9 +173,19 @@ function processBatch(dir, { again }) {
   return report;
 }
 
+// the daily problem list follows renamed drafts
+function renameInHarian(map) {
+  const f = path.join(ROOT, 'content', 'bank', 'harian.yml');
+  if (!fs.existsSync(f) || !Object.keys(map).length) return;
+  const txt = fs.readFileSync(f, 'utf8');
+  const out = txt.replace(/^(\s*(?:-\s*)?id:\s*)(\S+)\s*$/gm, (m, a, id) => (map[id] && map[id] !== id ? a + map[id] : m));
+  if (out !== txt) fs.writeFileSync(f, out);
+}
+
 function main() {
   const args = process.argv.slice(2);
   const again = args.includes('--ulang');
+  const terbit = args.includes('--terbit');
   const name = args.find((a) => !a.startsWith('--'));
   if (!fs.existsSync(MASUK)) { console.log('Belum ada content/bank/masuk/.'); return; }
   const dirs = name
@@ -105,10 +194,12 @@ function main() {
   if (!dirs.length) { console.log('Tidak ada kiriman baru.'); return; }
   for (const dir of dirs) {
     if (!fs.existsSync(dir)) { console.error(`✗ ${dir} tidak ada`); process.exitCode = 1; continue; }
-    const r = processBatch(dir, { again });
+    const r = processBatch(dir, { again, terbit });
+    renameInHarian(r.ganti || {});
     fs.writeFileSync(path.join(dir, 'hasil.json'), JSON.stringify(r, null, 2) + '\n');
     console.log(`${rel(dir)}: ${r.draf.length} draf`);
     r.catatan.forEach((c) => console.log('  · ' + c));
+    if ((r.lewati || []).length) console.log(`  · ${r.lewati.length} soal sudah ada di bank, dilewati`);
     r.draf.forEach((d) => console.log(`  ${d.periksa.length ? '!' : '✓'} ${d.file}${d.periksa.length ? '  periksa: ' + d.periksa.join(', ') : ''}`));
   }
 }
