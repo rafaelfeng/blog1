@@ -1,0 +1,71 @@
+\documentclass{article}
+\begin{document}
+\section*{IWYMIC 2001 Individual Contest}
+
+\begin{problem}[1]
+Find all integers $n$ such that $1+2+\cdots+n$ is equal to a $3$-digit number with identical digits.
+\end{problem}
+
+\begin{problem}[2]
+In a convex pentagon $ABCDE$, $\angle A=\angle B=120^\circ$, $EA=AB=BC=2$ and $CD=DE=4$. Find the area of the pentagon $ABCDE$.
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (2,0);
+  \coordinate (C) at (3,1.732);
+  \coordinate (D) at (1,5.196);
+  \coordinate (E) at (-1,1.732);
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- (E) -- cycle;
+  \foreach \p/\a in {A/below left, B/below right, C/right, D/above, E/left}
+    \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem}[3]
+If I place a $6\text{ cm}$ by $6\text{ cm}$ square on a triangle, I can cover up to $60\%$ of the triangle. If I place the triangle on the square, I can cover up to $\frac{2}{3}$ of the square. What is the area of the triangle?
+\end{problem}
+
+\begin{problem}[4]
+Find a set of four consecutive positive integers such that the smallest is a multiple of $5$, the second is a multiple of $7$, the third is a multiple of $9$, and the largest is a multiple of $11$.
+\end{problem}
+
+\begin{problem}[5]
+Between $5$ and $6$ o'clock, a lady looked at her watch. She mistook the hour hand for the minute hand and vice versa. As a result, she thought the time was approximately $55$ minutes earlier. Exactly how many minutes earlier was the mistaken time?
+\end{problem}
+
+\begin{problem}[6]
+In triangle $ABC$, the incircle touches the sides $BC$, $CA$ and $AB$ at $D$, $E$ and $F$ respectively. If the radius of the incircle is $4$ units and if $BD$, $CE$ and $AF$ are consecutive integers, find the length of the three sides of $ABC$.
+\end{problem}
+
+\begin{problem}[7]
+Determine all primes $p$ for which there exists at least one pair of integers $x$ and $y$ such that $p+1=2x^{2}$ and $p^{2}+1=2y^{2}$.
+\end{problem}
+
+\begin{problem}[8]
+Find all real solutions of
+\[\sqrt{3x^{2}-18x+52}+\sqrt{2x^{2}-12x+162}=\sqrt{-x^{2}+6x+280}.\]
+\end{problem}
+
+\begin{problem}[9]
+Simplify $\sqrt{12-\sqrt{24}+\sqrt{39}-\sqrt{104}}-\sqrt{12+\sqrt{24}+\sqrt{39}+\sqrt{104}}$ into a single numerical value.
+\end{problem}
+
+\begin{problem}[10]
+Let $M=1010101\cdots 01$ where the digit $1$ appears $k$ times. Find the least value of $k$ so that $1001001001001$ divides $M$?
+\end{problem}
+
+\begin{problem}[11]
+Given that $a$ and $b$ are unequal positive real numbers, let $A=\frac{a+b}{2}$ and $G=\sqrt{ab}$. Prove that the following inequality holds:
+\[G<\frac{(a-b)^{2}}{8(A-G)}<A.\]
+\end{problem}
+
+\begin{problem}[12]
+Find the range of $p$ such that the equation $3^{2x}-3^{x+1}=p$ has two different real positive roots.
+\end{problem}
+
+\begin{problem}[13]
+The four vertices of a square lie on the perimeter of an acute scalene triangle, with one vertex on each of two sides and the other two vertices on the third side. If the square is be as large as possible, should the side of the triangle containing two vertices of the square be the longest, the shortest or neither? Justify your answer.
+\end{problem}
+
+\end{document}
