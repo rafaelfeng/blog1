@@ -1,0 +1,28 @@
+In the diagram, $CE=CF=EF$, $EA=BF=2AB$ and $PA=QB=PC=QC=PD=QD=1$. Determine $BD$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+  \coordinate (E) at (-3.000,0.000);
+  \coordinate (F) at (3.000,0.000);
+  \coordinate (C) at (0.000,5.196);
+  \coordinate (A) at (-0.600,0.000);
+  \coordinate (B) at (0.600,0.000);
+  \coordinate (D) at (0.000,0.672);
+  \coordinate (P) at (-3.210,2.934);
+  \coordinate (Q) at (3.210,2.934);
+
+  \draw (C) -- (E) -- (F) -- cycle;
+  \draw[very thick] (P) -- (C) -- (Q) -- (D) -- cycle;
+  \draw[very thick] (P) -- (A) -- (D) -- (B) -- (Q);
+  \draw[very thick] (A) -- (B);
+
+  \node[above] at (C) {$C$};
+  \node[left] at (P) {$P$};
+  \node[right] at (Q) {$Q$};
+  \node[above] at (D) {$D$};
+  \node[below] at (E) {$E$};
+  \node[below] at (F) {$F$};
+  \node[below] at (A) {$A$};
+  \node[below] at (B) {$B$};
+\end{tikzpicture}
+\end{center}

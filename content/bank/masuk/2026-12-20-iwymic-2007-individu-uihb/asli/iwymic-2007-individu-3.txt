@@ -1,0 +1,24 @@
+In triangle $ABC$, $E$ is a point on $AC$ and $F$ is a point on $AB$. $BE$ and $CF$ intersect at $D$. If the areas of triangles $BDF$, $BCD$ and $CDE$ are $3$, $7$ and $7$ respectively, what is the area of the quadrilateral $AEDF$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  \coordinate (A) at (2.400,3.800);
+  \coordinate (B) at (0.000,0.000);
+  \coordinate (C) at (4.500,0.000);
+  \coordinate (D) at (1.830,0.760);
+  \coordinate (E) at (3.660,1.520);
+  \coordinate (F) at (0.686,1.086);
+
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (B) -- (E);
+  \draw[thick] (C) -- (F);
+  \draw[thick] (E) -- (F);
+
+  \node[above] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[above] at (D) {$D$};
+  \node[right] at (E) {$E$};
+  \node[left] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
