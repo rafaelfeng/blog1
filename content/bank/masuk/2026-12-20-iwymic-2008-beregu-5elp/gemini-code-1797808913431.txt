@@ -1,0 +1,107 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,tikz,enumitem}
+\begin{document}
+
+\section*{IWYMIC 2008 Team Contest}
+
+\begin{enumerate}[label={[\arabic*]}, widest=10, leftmargin=*, itemsep=1em]
+
+\item The fraction $\dfrac{p}{q}$ is in the lowest form. Its decimal expansion has the form $0.abababab\ldots$ The digits $a$ and $b$ may be equal, except that not both can be $0$. Determine the number of different values of $p$.
+
+\item Cover up as few of the $64$ squares in the following $8\times 8$ table as possible so that neither two uncovered numbers in the same row nor in the same column are the same. Two squares sharing a common side cannot both be covered.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+  \draw[thick] (0,0) grid (8,8);
+  \foreach \r [count=\y from 0] in {
+    {1,6,2,2,4,5,8,7},
+    {1,7,3,2,3,6,4,8},
+    {3,3,3,6,1,8,8,3},
+    {4,5,6,5,8,1,7,3},
+    {7,5,5,8,8,4,2,3},
+    {3,1,5,7,7,7,6,2},
+    {4,8,4,3,6,7,5,1},
+    {6,4,5,7,7,3,3,5}
+  }{
+    \foreach \val [count=\x from 0] in \r {
+      \node at (\x+0.5,\y+0.5) {\val};
+    }
+  }
+\end{tikzpicture}
+\end{center}
+
+\item On the following $8\times 8$ board, draw a single path going between squares with common sides so that
+\begin{enumerate}[label={(\alph*)}, itemsep=0.25em]
+  \item it is closed and not self-intersecting;
+  \item it passes through every square with a circle, though not necessarily every square;
+  \item it turns at every square with a black circle, but does not do so on either the square before or the one after;
+  \item it does not turn at any square with a white circle, but must do so on either the square before or the one after, or both.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+  \draw[thick] (0,0) grid (8,8);
+  % Black circles (row from top: 1..8 => y = 8-r+0.5)
+  \foreach \r/\c in {2/3, 3/5, 4/6, 4/8, 8/5}
+    \fill (\c-0.5, 8-\r+0.5) circle (0.28);
+  % White circles
+  \foreach \r/\c in {2/5, 2/7, 3/8, 4/1, 4/2, 4/5, 5/1, 6/2, 7/2, 7/7, 8/7}
+    \draw[thick] (\c-0.5, 8-\r+0.5) circle (0.28);
+\end{tikzpicture}
+\end{center}
+
+\item Consider all $a\times b\times c$ boxes where $a$, $b$ and $c$ are integers such that $1\le a\le b\le c\le 5$. An $a_1\times b_1\times c_1$ box fits inside an $a_2\times b_2\times c_2$ box if and only if $a_1\le a_2$, $b_1\le b_2$ and $c_1\le c_2$. Determine the largest number of the boxes under consideration such that none of them fits inside another.
+
+\item Initially, the numbers $0$, $1$ and $4$ are on the blackboard. Our task is to add more numbers on the blackboard by using the following procedures: In each step, we select two numbers $a$ and $b$ on the blackboard and add the new number $c=ab+a+b$ on the blackboard. What is the smallest number not less than $2008$ which can appear on the blackboard after repeating the same procedure for several times?
+
+\item Given a shaded triangle as below, find all possible ways of extending one of its sides to a new point so that the resulting triangle has two equal sides. Mark the points of extension on the space given below.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.58]
+  \fill[gray!35] (3,3) -- (6,3) -- (3,5.25) -- cycle;
+  \draw[step=1, black!50] (0,0) grid (9,9);
+  \draw[thick] (0,0) rectangle (9,9);
+  \draw[thick] (3,3) -- (6,3) -- (3,5.25) -- cycle;
+  \node at (3.4,3.4) {$\mathbf{A}$};
+\end{tikzpicture}
+\end{center}
+
+\item $ABCD$ is a quadrilateral inscribed in a circle, with $AB=AD$. The diagonals intersect at $E$. $F$ is a point on $AC$ such that $\angle BFC=\angle BAD$. If $\angle BAD=2\angle DFC$, determine $\dfrac{BE}{DE}$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (A) at (0.000,2.300);
+  \coordinate (B) at (-1.861,-1.352);
+  \coordinate (C) at (0.760,-2.171);
+  \coordinate (D) at (1.861,-1.352);
+  \coordinate (E) at (0.621,-1.352);
+  \coordinate (F) at (0.253,0.811);
+
+  \draw[thick] (0,0) circle (2.300);
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (A) -- (C);
+  \draw[thick] (B) -- (D);
+  \draw[thick] (B) -- (F) -- (D);
+
+  \node[above] at (A) {$A$};
+  \node[left] at (B) {$B$};
+  \node[below] at (C) {$C$};
+  \node[right] at (D) {$D$};
+  \node[above left] at (E) {$E$};
+  \node[above right] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+
+\item How many five-digit numbers are there that contain the digit $3$ at least once?
+
+\item Among nine identically looking coins, one of them weighs $a$ grams, seven of them $b$ grams each and the last one $c$ grams, where $a<b<c$. We wish to determine whether $a+c<2b$, $a+c=2b$ or $a+c>2b$ using only an unmarked beam balance four times.
+
+\item Determine the sum of all positive integers $n$ such that
+\[
+1+n+\frac{n(n-1)}{2}+\frac{n(n-1)(n-2)}{6}=2^k
+\]
+for some positive integer $k$.
+
+\end{enumerate}
+
+\end{document}

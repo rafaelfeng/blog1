@@ -1,0 +1,11 @@
+Given a shaded triangle as below, find all possible ways of extending one of its sides to a new point so that the resulting triangle has two equal sides. Mark the points of extension on the space given below.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.58]
+  \fill[gray!35] (3,3) -- (6,3) -- (3,5.25) -- cycle;
+  \draw[step=1, black!50] (0,0) grid (9,9);
+  \draw[thick] (0,0) rectangle (9,9);
+  \draw[thick] (3,3) -- (6,3) -- (3,5.25) -- cycle;
+  \node at (3.4,3.4) {$\mathbf{A}$};
+\end{tikzpicture}
+\end{center}
