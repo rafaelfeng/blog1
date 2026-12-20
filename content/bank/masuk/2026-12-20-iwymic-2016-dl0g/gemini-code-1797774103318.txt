@@ -1,0 +1,126 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb, enumitem}
+\begin{document}
+
+\section*{2016 IWYMIC (TIMC) Team Contest}
+
+\begin{enumerate}
+  \item The diagram below shows nine circles joined by seven lines, with three circles on each line. Replace each of $a, b, c, d, e, f, g, h$ and $k$ by a different one of $1, 2, 3, 4, 5, 6, 7, 8$ and $9$, such that the number in the middle circle of a solid line is equal to the sum of the numbers in the other two circles, and the number in the middle circle of a dotted line is equal to the difference of the numbers in the other two circles.
+
+% \begin{tikzpicture}[scale=1.1]
+%   \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (a) at (0,4) {$a$};
+%   \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (b) at (4,4) {$b$};
+%   \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (c) at (2,3) {$c$};
+%   \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (d) at (0,2) {$d$};
+%   \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (e) at (4,2) {$e$};
+%   \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (f) at (2.4,0.8) {$f$};
+%   \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (g) at (0,0) {$g$};
+%   \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (h) at (2,0) {$h$};
+%   \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (k) at (4,0) {$k$};
+%   \draw[dotted, thick] (a) -- (d) -- (g);
+%   \draw[dotted, thick] (b) -- (e) -- (k);
+%   \draw[dotted, thick] (g) -- (h) -- (k);
+%   \draw[dotted, thick] (a) -- (c) -- (e);
+%   \draw[dotted, thick] (d) -- (f) -- (k);
+%   \draw[thick] (d) -- (c) -- (b);
+%   \draw[thick] (h) -- (f) -- (b);
+% \end{tikzpicture}
+  \vspace{1cm}
+  \item When the digits of a three-digit number $x$ are written in reverse order, we obtain a number $y$ such that $x+2y=2016$. Determine the sum of all possible values of $x$.
+  \vspace{1cm}
+  \item How many of the first $2016$ positive integers can be expressed in the form $1+2+\cdots+(k-1)+mk$, where $k$ and $m$ are positive integers? For example, we have $6=1+2+3\times 1$ and $11=1+2\times 5$.
+  \vspace{1cm}
+  \item A circle with diameter $AB$ intersects a circle with centre $A$ at $C$ and $D$. $E$ is the point of intersection of $AB$ and $CD$. $P$ is a point on the second circle such that $PC=16$ cm, $PD=28$ cm and $PE=14$ cm. Find the length, in cm, of $PB$.
+
+% \begin{tikzpicture}[scale=0.08]
+%   \coordinate (A) at (0,0);
+%   \coordinate (B) at (65.740,0);
+%   \coordinate (C) at (5.367,18);
+%   \coordinate (D) at (5.367,-18);
+%   \coordinate (E) at (5.367,0);
+%   \coordinate (P) at (17.292,7.333);
+%   \draw (A) circle (18.783);
+%   \draw (32.870,0) circle (32.870);
+%   \draw (A) -- (B) (C) -- (D);
+%   \draw (P) -- (C) (P) -- (D) (P) -- (E) (P) -- (B) (C) -- (B);
+%   \node[left] at (A) {$A$};
+%   \node[right] at (B) {$B$};
+%   \node[above left] at (C) {$C$};
+%   \node[below left] at (D) {$D$};
+%   \node[below left] at (E) {$E$};
+%   \node[above right] at (P) {$P$};
+% \end{tikzpicture}
+  \vspace{1cm}
+  \item The diagram below shows an arrangement of $20$ numbered circles. Note that circles $3, 9, 12$ and $18$ determine a square. What is the minimum number of circles we have to remove so that no four remaining circles determine a square?
+
+% \begin{tikzpicture}[scale=0.8]
+%   \foreach \n/\x/\y in {
+%     1/3/6, 2/4/6,
+%     3/3/5, 4/4/5,
+%     5/1/4, 6/2/4, 7/3/4, 8/4/4, 9/5/4, 10/6/4,
+%     11/1/3, 12/2/3, 13/3/3, 14/4/3, 15/5/3, 16/6/3,
+%     17/3/2, 18/4/2,
+%     19/3/1, 20/4/1%
+%   }{
+%     \node[draw, circle, minimum size=0.6cm, inner sep=0pt] at (\x,\y) {$\n$};
+%   }
+% \end{tikzpicture}
+  \vspace{1cm}
+  \item A Mathematics test consists of $3$ problems, each worth an integral number of marks between $1$ and $10$ inclusive. Each student scores more than $15$ marks, and for any two students, they obtain different numbers of marks for at least one problem. Find the maximum number of students.
+  \vspace{1cm}
+  \item Let $x$, $y$ and $z$ be positive real numbers such that
+$$\sqrt{16-x^{2}}+\sqrt{25-y^{2}}+\sqrt{36-z^{2}}=12.$$
+If the sum of $x$, $y$ and $z$ is $9$, find their product.
+  \vspace{1cm}
+  \item What is the largest number of integers that may be selected from $1$ to $2016$ inclusive such that the least common multiple of any number of integers selected is also selected?
+  \vspace{1cm}
+  \item Dissect the six figures in the diagram below into twelve pieces, each consisting of five squares, such that no two of the twelve pieces are identical up to rotation and reflection.
+
+% \begin{tikzpicture}[scale=0.48]
+%   % Top-left
+%   \begin{scope}[shift={(0,5.2)}]
+%     \clip (0,0)--(3,0)--(3,2)--(4,2)--(4,3)--(2,3)--(2,4)--(1,4)--(1,2)--(0,2)--cycle;
+%     \draw[dashed, gray] (0,0) grid (4,4);
+%   \end{scope}
+%   \draw[thick, shift={(0,5.2)}] (0,0)--(3,0)--(3,2)--(4,2)--(4,3)--(2,3)--(2,4)--(1,4)--(1,2)--(0,2)--cycle;
+%   % Top-middle
+%   \begin{scope}[shift={(5.4,5.2)}]
+%     \clip (0,0)--(2,0)--(2,1)--(4,1)--(4,2)--(5,2)--(5,3)--(4,3)--(4,4)--(3,4)--(3,3)--(1,3)--(1,1)--(0,1)--cycle;
+%     \draw[dashed, gray] (0,0) grid (5,4);
+%   \end{scope}
+%   \draw[thick, shift={(5.4,5.2)}] (0,0)--(2,0)--(2,1)--(4,1)--(4,2)--(5,2)--(5,3)--(4,3)--(4,4)--(3,4)--(3,3)--(1,3)--(1,1)--(0,1)--cycle;
+%   % Top-right
+%   \begin{scope}[shift={(11.8,6.2)}]
+%     \clip (0,2)--(1,2)--(1,1)--(4,1)--(4,0)--(5,0)--(5,3)--(0,3)--cycle;
+%     \draw[dashed, gray] (0,0) grid (5,3);
+%   \end{scope}
+%   \draw[thick, shift={(11.8,6.2)}] (0,2)--(1,2)--(1,1)--(4,1)--(4,0)--(5,0)--(5,3)--(0,3)--cycle;
+%   % Bottom-left
+%   \begin{scope}[shift={(0,0)}]
+%     \clip (0,0)--(5,0)--(5,1)--(4,1)--(4,2)--(3,2)--(3,3)--(1,3)--(1,1)--(0,1)--cycle;
+%     \draw[dashed, gray] (0,0) grid (5,3);
+%   \end{scope}
+%   \draw[thick] (0,0)--(5,0)--(5,1)--(4,1)--(4,2)--(3,2)--(3,3)--(1,3)--(1,1)--(0,1)--cycle;
+%   % Bottom-middle
+%   \begin{scope}[shift={(6.4,0)}]
+%     \clip (0,0)--(1,0)--(1,1)--(4,1)--(4,2)--(5,2)--(5,3)--(4,3)--(4,4)--(3,4)--(3,3)--(1,3)--(1,2)--(0,2)--cycle;
+%     \draw[dashed, gray] (0,0) grid (5,4);
+%   \end{scope}
+%   \draw[thick, shift={(6.4,0)}] (0,0)--(1,0)--(1,1)--(4,1)--(4,2)--(5,2)--(5,3)--(4,3)--(4,4)--(3,4)--(3,3)--(1,3)--(1,2)--(0,2)--cycle;
+%   % Bottom-right
+%   \begin{scope}[shift={(13.0,0)}]
+%     \clip (0,0)--(3,0)--(3,3)--(2,3)--(2,4)--(0,4)--cycle;
+%     \draw[dashed, gray] (0,0) grid (3,4);
+%     \fill (1,1) rectangle (2,2);
+%   \end{scope}
+%   \draw[thick, shift={(13.0,0)}] (0,0)--(3,0)--(3,3)--(2,3)--(2,4)--(0,4)--cycle;
+% \end{tikzpicture}
+  \vspace{1cm}
+  \item Let $T(n)$ be the number of positive divisors of a positive integer $n$. How many positive integers $n$ satisfy $T(n)=T(39n)-39=T(55n)-55$?
+  \vspace{1cm}
+\end{enumerate}
+
+% Official Answers (2016 IWYMIC Team):
+% 1. a=8, b=4, c=5, d=1, e=3, f=6, g=9, h=2, k=7 | 2. 408 | 3. 2005 | 4. 49 | 5. 6 | 6. 575 | 7. 25.92 = 25 23/25 | 8. 40 | 9. (dissection) | 10. 4
+
+\end{document}
