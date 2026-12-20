@@ -27,7 +27,9 @@ function layout({ site, rel, title, body, bodyClass = '', print = false, book = 
 <link rel="stylesheet" href="${rel}assets/katex/katex.min.css">
 <link rel="stylesheet" href="${rel}assets/css/site.css">
 ${print ? `<link rel="stylesheet" href="${rel}assets/css/print-page.css">` : ''}
-<link rel="icon" href="${rel}assets/favicon.svg">
+<link rel="icon" href="${rel}assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${rel}assets/img/logo-180.png">
+<meta name="theme-color" content="#1B1B1B">
 </head>
 <body class="${bodyClass}${site.protect_content ? ' protect' : ''}" data-root="${rel}" data-site-name="${e(site.organization || site.title)}"${book ? ` data-book="${e(book.slug)}"` : ''}>
 ${print ? '' : `<div class="latar" aria-hidden="true"><img src="${rel}assets/img/latar.svg" alt="" decoding="async"></div>`}
@@ -39,6 +41,7 @@ ${body}
 ${print ? '' : footer(site)}
 ${print ? `<script src="${rel}assets/vendor/html-to-image.js"></script>
 <script src="${rel}assets/js/print-image.js"></script>` : ''}
+<script src="${rel}assets/js/tikzjax-loader.js"></script>
 <script src="${rel}assets/js/answers.js"></script>
 <script src="${rel}assets/js/akun.js"></script>
 <script src="${rel}assets/js/kelas.js"></script>
@@ -48,10 +51,13 @@ ${print ? `<script src="${rel}assets/vendor/html-to-image.js"></script>
 `;
 }
 
+// the logo: a circle with an inscribed triangle, one vertex marked (also assets/favicon.svg)
+const LOGO = `<svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1B1B1B"/><circle cx="32" cy="33" r="17" fill="none" stroke="#8E8C87" stroke-width="2.4"/><path class="lg-tri" d="M29.05 16.26 L16.59 40.18 L47.01 40.98 Z" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linejoin="round"/><circle class="lg-dot" cx="29.05" cy="16.26" r="4.6" fill="#FFFFFF"/><circle cx="29.05" cy="16.26" r="2" fill="#1B1B1B"/></svg>`;
+
 function header(site, rel, book) {
   return `<header class="topbar">
   <div class="container topbar-inner">
-    <a class="brand" href="${rel}index.html"><span class="brand-mark">∑</span> ${e(site.title)}</a>
+    <a class="brand" href="${rel}index.html">${LOGO}<span class="brand-text">${e(site.title)}<small>Matematika · OSN</small></span></a>
     <nav class="topnav">
       ${book ? `<a href="${rel}${book.slug}/index.html">Daftar Bab</a>` : ''}
       <a href="${rel}index.html">Buku</a>

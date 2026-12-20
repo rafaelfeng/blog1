@@ -27,6 +27,7 @@
 //   % jawaban: 12                    short answer (enables the answer check)
 //   % ---
 //   \begin{problem} ... \end{problem}
+//   \begin{problem-en} ... \end{problem-en}   optional: the same problem in English
 //   \begin{hints} \hint{...} \hint{...} \end{hints}
 //   \begin{solution} ... \end{solution}
 //
@@ -89,6 +90,7 @@
     return {
       meta: meta,
       statement: env(body, 'problem'),
+      english: env(body, 'problem-en') || '',
       hints: hintsSrc ? commands(hintsSrc, 'hint') : [],
       solution: env(body, 'solution') || '',
     };
@@ -116,6 +118,8 @@
     var head = yaml.dump(ordered, { lineWidth: -1, flowLevel: 3 }).trimEnd().split('\n').map(function (l) { return '% ' + l; }).join('\n');
     var out = '% ---\n' + head + '\n% ---\n';
     out += '\\begin{problem}\n' + String(p.statement || '').trim() + '\n\\end{problem}\n';
+    // the problem in English, when the source gives both (shown with a language switch)
+    if (String(p.english || '').trim()) out += '\n\\begin{problem-en}\n' + String(p.english).trim() + '\n\\end{problem-en}\n';
     var hints = (p.hints || []).filter(function (h) { return String(h).trim(); });
     if (hints.length) out += '\n\\begin{hints}\n' + hints.map(function (h) { return '  \\hint{' + String(h).trim() + '}'; }).join('\n') + '\n\\end{hints}\n';
     if (String(p.solution || '').trim()) out += '\n\\begin{solution}\n' + String(p.solution).trim() + '\n\\end{solution}\n';

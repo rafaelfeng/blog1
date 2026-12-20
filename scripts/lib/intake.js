@@ -22,6 +22,8 @@
     kurung: 'Kurung kurawal tidak seimbang',
     makro: 'Ada perintah LaTeX yang tidak dikenal: periksa hasilnya',
     pilihan: 'Pilihan ganda: periksa format pilihan (A)-(E)',
+    tahun: 'Tahun tidak tertulis di judul bagian: periksa tahun dan babak',
+    ocr: 'Teks dibaca dengan OCR dari hasil pindai: periksa setiap kata dan rumus',
   };
 
   // ------------------------------------------------------------------ helpers
@@ -306,12 +308,13 @@
 
   // lines from a PDF: drop page furniture, re-join wrapped lines and hyphenation
   function cleanLines(text) {
-    var lines = text.replace(/\r\n?/g, '\n').replace(/\f/g, '\n').split('\n');
+    var lines = text.replace(/\r\n?/g, '\n').replace(/\f/g, '\n\u0000page\n').split('\n');
     var counts = {};
     lines.forEach(function (l) { var k = l.trim(); if (k) counts[k] = (counts[k] || 0) + 1; });
     var pages = (text.match(/\f/g) || []).length + 1;
     return lines.filter(function (l) {
       var k = l.trim();
+      if (k === '\u0000page' || /^\[\[(OCR|HALAMAN:.*)\]\]$/.test(k)) return true;
       if (/^(page|halaman)?\s*\d{1,3}(\s*(of|dari)\s*\d+)?$/i.test(k)) return false;      // page numbers
       if (pages > 2 && counts[k] >= Math.max(3, pages * 0.6) && k.length < 80) return false; // running heads
       return true;
@@ -342,29 +345,138 @@
       if (!used && !lines[j].trim()) continue;
     }
     if (order.length < 4) return null;
+    // a figure set beside the choices in the PDF lands inside one of them: it belongs to the statement
+    order.forEach(function (L) {
+      opts[L] = opts[L].replace(/\s*(\[\[GAMBAR(?::[^\]]+)?\]\]|\[\[TIKZ:[A-Za-z0-9+\/=]+\]\])\s*/g, function (_, fig) { rest.push(fig); return ' '; }).trim();
+    });
     var list = letters.split('').filter(function (L) { return L in opts; }).map(function (L) { return opts[L]; });
     return { lines: lines.slice(0, first).concat(rest), choices: list };
   }
   // separator headings such as "REVISI SOAL" or "BAGIAN B" are not problem text
   var HEADING = /^\s*[A-Z][A-Z ]{3,40}(?:\s+[IVX\d]+)?\s*$/;
-  var NUM_HEAD = /^\s*(?:(?:Problem|Soal|Question|Masalah)\s*(?:No\.?\s*)?([A-Z]?\d{1,2})\s*[.:)]?|([1-9]\d?)\s*[.)])\s+/i;
+  var NUM_HEAD = /^\s*(?:(?:Problem|Soal|Question|Masalah|Nomor)\s*(?:No\.?\s*)?([A-Z]?\d{1,2})\s*[.:)]?|([1-9]\d?)\s*[.)])(?:\s+|$)/i;
+
+  // Section headings inside one upload: "Soal Babak Penyisihan OMITS 2008", "Soal Tes 2 Pelatnas 1
+  // untuk IMO 2022", "First Stage TST Test 2 for Indonesia's IMO 2022 Team" (the English copy),
+  // "Solusi Babak Penyisihan ... 2011" (solutions of the problems above), "Soal Isian Singkat" (a part).
+  // Each problem takes its year, round and part from the heading above it, so one PDF with
+  // several years or rounds becomes several sets instead of one set with -b, -c, -d copies.
+  var SEC_START = /^\s*(?:Soal|Naskah|Problems?|Babak|Solusi|Pembahasan|Solutions?|Kunci|Jawaban|(?:First|Second|Third|Final)\s+Stage|Day|Hari|Tes|Test|Olimpiade|Olympiad)\b/i;
+  var BABAK = /\b(Penyisihan|Semi\s?-?\s?final|Final|(?:Tes|Test|Day|Hari|Round|Babak|Tahap)\s+([IVX]+|\d{1,2})\b)/i;
+  var BAGIAN = /\b(Pilihan\s+Ganda|Isian(?:\s+Singkat)?|Uraian|Essay|Esai|Short\s+Answer|Multiple\s+Choice)\b/i;
+  function sectionOf(line) {
+    var l = line.replace(/\$|\^\{?th\}?/g, '').replace(/\s+/g, ' ').trim();
+    if (l.length > 100 || NUM_HEAD.test(l) && !/^\s*(?:Soal|Problem)\s+(?:Tes|Test|Babak)/i.test(l)) return null;
+    if (!SEC_START.test(l) && !(/^[A-Z\s\d'’]+$/.test(l) && /[A-Z]{3}/.test(l))) return null;
+    var y = /\b(19[5-9]\d|20[0-4]\d)\b/.exec(l) || /['’](\d{2})\b/.exec(l);
+    var b = BABAK.exec(l), g = BAGIAN.exec(l);
+    var solusi = /\b(Solusi|Pembahasan|Solutions?|Kunci|Jawaban)\b/i.test(l);
+    if (!y && !b && !g && !solusi) return null;
+    if (!y && !b && !solusi && !/^\s*Soal\b/i.test(l) && !/^[A-Z\s]+$/.test(l)) return null;
+    var babak = null;
+    if (b) {
+      if (b[2]) babak = (/^(Test|Tes)$/i.test(b[1].split(/\s+/)[0]) ? 'Tes' : /^(Day|Hari)$/i.test(b[1].split(/\s+/)[0]) ? 'Hari' : b[1].split(/\s+/)[0].replace(/^\w/, function (c) { return c.toUpperCase(); })) + ' ' + b[2];
+      else babak = /semi/i.test(b[1]) ? 'Semifinal' : b[1].charAt(0).toUpperCase() + b[1].slice(1).toLowerCase();
+      if (/^Babak \d+$/.test(babak)) babak = babak.slice(6);
+    }
+    var bagian = g ? (/pilihan|multiple/i.test(g[1]) ? 'Pilihan Ganda' : /isian|short/i.test(g[1]) ? 'Isian' : 'Uraian') : null;
+    var tahun = y ? (y[1].length === 2 ? 2000 + Number(y[1]) : Number(y[1])) : null;
+    var en = /\b(Test|Problems?|Day|Round|Solutions?|Stage|for|Team)\b/.test(l) && !/\b(Soal|untuk|Babak|Hari|Tes)\b/i.test(l);
+    return { tahun: tahun, babak: babak, bagian: bagian, solusi: solusi, en: en, judul: l, partOnly: !y && !b && !solusi };
+  }
+  // TikZ of a redrawn PDF picture travels as base64 on one line (scripts/pdf2tex.py)
+  function fromBase64(b) {
+    if (typeof Buffer !== 'undefined') return Buffer.from(b, 'base64').toString('utf8');
+    var bin = atob(b), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  // paragraphs: blank line = break; join wrapped lines; fix hyphenation
+  function paragraphs(lines) {
+    return lines.join('\n').replace(/-\n(?=[a-z])/g, '').replace(/\n[ \t]*\n/g, '\u0000').replace(/\s*\n\s*/g, ' ').split('\u0000').map(function (p) { return p.trim(); }).filter(Boolean).join('\n\n');
+  }
   function fromText(text, opts) {
     opts = opts || {};
     var notes = [];
     var lines = opts.tex ? text.split('\n') : cleanLines(text);
-    var blocks = [], cur = null;
-    var HEAD_LINE = /^.{0,40}\b(?:Problem|Soal|Question)\s+(?:No\.?\s*)?(\d+(?:\.\d+)?)\s*$/i;
+    var blocks = [], cur = null, sec = null, nsec = 0, scan = null;
+    var HEAD_LINE = /^.{0,40}\b(?:Problem|Soal|Question|Nomor)\s+(?:No\.?\s*)?(\d+(?:\.\d+)?)\s*$/i;
     lines.forEach(function (l) {
+      // pages read by OCR (scripts/pdf2tex.py): [[OCR]] then [[HALAMAN:<scan of the page>]]
+      if (/^\[\[OCR\]\]$/.test(l.trim())) { scan = { page: null }; return; }
+      var hm = /^\[\[HALAMAN:([^\]]+)\]\]$/.exec(l.trim());
+      if (hm) { scan = { page: hm[1] }; if (cur) cur.scans = (cur.scans || []).concat(hm[1]); return; }
+      if (l === '\u0000page') { scan = null; return; }
+      var sc = opts.tex ? null : sectionOf(l);
+      if (sc) {
+        // "Soal Isian Singkat" inside a round: a new part of the same round
+        if (sc.partOnly && sec) sc = Object.assign({}, sec, { bagian: sc.bagian, judul: sec.judul.split(' · ')[0] + ' · ' + sc.judul, partOnly: false, induk: sec.induk || sec });
+        else if (sc.partOnly) sc.partOnly = false;
+        sc.n = nsec++;
+        sec = sc;
+        cur = null;
+        return;
+      }
       if (!opts.tex && HEADING.test(l) && l.trim().split(/\s+/).length >= 2 && !/^[A-E]\s/.test(l.trim())) { if (cur) cur.lines.push(''); return; }
       var h = HEAD_LINE.exec(l);
-      if (h) { cur = { nomor: h[1].split('.').pop(), lines: [] }; blocks.push(cur); return; }
+      if (h) { cur = { nomor: h[1].split('.').pop(), lines: [], sec: sec, scans: scan ? [scan.page] : null }; blocks.push(cur); return; }
       var m = NUM_HEAD.exec(l);
       if (m && (!cur || /[.?!:$)\]]\s*$/.test(cur.lines.join(' ').trim()) || cur.lines.join('').length > 40)) {
-        cur = { nomor: (m[1] || m[2]).toUpperCase(), lines: [l.slice(m[0].length)] };
+        cur = { nomor: (m[1] || m[2]).toUpperCase(), lines: [l.slice(m[0].length)], sec: sec, scans: scan ? [scan.page] : null };
         blocks.push(cur);
       } else if (cur) cur.lines.push(l);
       else if (l.trim()) (blocks.pre = blocks.pre || []).push(l);
     });
+    // solutions and English copies join the problem they belong to
+    var secKey = function (x) { return x ? [x.tahun, x.babak, x.bagian].join('|') : ''; };
+    var kept = [];
+    blocks.forEach(function (b) {
+      var sc = b.sec;
+      if (sc && (sc.solusi || sc.en)) {
+        // the problem with this number in the latest matching section before this one
+        var target = null;
+        for (var i = kept.length - 1; i >= 0; i--) {
+          var k = kept[i];
+          if (k.nomor !== b.nomor || !k.sec || k.sec.solusi || k.sec.en) continue;
+          if (secKey(k.sec) === secKey(sc) || (sc.solusi && (!sc.tahun || sc.tahun === k.sec.tahun) && (!sc.babak || sc.babak === k.sec.babak))) { target = k; break; }
+          if (sc.en && (!sc.tahun || sc.tahun === k.sec.tahun) && sc.babak === k.sec.babak && sc.bagian === k.sec.bagian) { target = k; break; }
+        }
+        if (target) {
+          if (sc.solusi) target.solLines = (target.solLines || []).concat(b.lines);
+          else target.enLines = b.lines;
+          return;
+        }
+      }
+      kept.push(b);
+    });
+    // a section heading without a year ("Soal Babak Penyisihan 7th OMITS"): contests often use their
+    // year in the problems ("suku ke-2013"), so the year written most often there is a good guess
+    // (still flagged "tahun" for the reviewer)
+    var lastYear = 0, lastGuess = null;
+    kept.forEach(function (b) {
+      var sc = b.sec;
+      if (!sc) return;
+      if (!sc.tahun && sc.induk && sc.induk.tahun) { sc.tahun = sc.induk.tahun; sc.tahunTebakan = sc.induk.tahunTebakan; }
+      if (sc.tahun) { lastYear = Math.max(lastYear, sc.tahun); if (!sc.tahunTebakan) lastGuess = null; return; }
+      if (sc.tebakan !== undefined) return;
+      var count = {};
+      kept.filter(function (x) { return x.sec === sc; }).forEach(function (x) {
+        var seen = {};
+        (x.lines.join(' ').match(/\b20[0-4]\d\b/g) || []).forEach(function (y) { if (!seen[y]) { seen[y] = 1; count[y] = (count[y] || 0) + 1; } });
+      });
+      var best = Object.keys(count).sort(function (a, c) { return count[c] - count[a]; })[0];
+      sc.tebakan = best && count[best] >= 2 && Number(best) > lastYear ? Number(best) : null;
+      if (sc.tebakan) { sc.tahun = sc.tebakan; sc.tahunTebakan = true; lastYear = sc.tahun; lastGuess = sc.tahun; }
+      else if (lastGuess) { sc.tahun = lastGuess; sc.tahunTebakan = true; }  // the next round of the same edition
+    });
+    var nsplit = blocks.length - kept.length;
+    var pre = blocks.pre;
+    blocks = kept;
+    blocks.pre = pre;
+    if (nsplit) notes.push(nsplit + ' blok digabung ke soalnya (versi Inggris atau solusi)');
+    var secs = {};
+    blocks.forEach(function (b) { if (b.sec) secs[b.sec.n] = b.sec; });
+    if (Object.keys(secs).length > 1) notes.push('dibagi menurut judul bagian: ' + Object.keys(secs).map(function (k) { return secs[k].judul; }).join(' · '));
     if (!blocks.length) {
       notes.push('tidak ada nomor soal yang dikenali: seluruh teks dijadikan satu draf');
       blocks.push({ nomor: null, lines: lines });
@@ -373,9 +485,9 @@
     var problems = blocks.map(function (b) {
       // multiple choice: lines "A. ..." to "E. ..." (several may share a line) become \choices
       var ch = opts.tex ? null : extractChoices(b.lines);
-      if (ch) b = { nomor: b.nomor, lines: ch.lines, choices: ch.choices, original: b.lines };
+      if (ch) b = { nomor: b.nomor, lines: ch.lines, choices: ch.choices, original: b.lines, sec: b.sec, solLines: b.solLines, enLines: b.enLines, scans: b.scans };
       // paragraphs: blank line = break; join wrapped lines; fix hyphenation
-      var raw = b.lines.join('\n').replace(/-\n(?=[a-z])/g, '').replace(/\n[ \t]*\n/g, '\u0000').replace(/\s*\n\s*/g, ' ').split('\u0000').map(function (p) { return p.trim(); }).filter(Boolean).join('\n\n');
+      var raw = paragraphs(b.lines);
       var hints = [];
       // a discussion link (e.g. an AoPS thread) inside the problem goes to sumber.diskusi
       var diskusi = '';
@@ -395,9 +507,11 @@
       var pics = [];
       var conv0 = conv;
       conv = function (x) {
-        var parts = String(x).split(/(\[\[GAMBAR(?::[^\]]+)?\]\])/);
+        var parts = String(x).split(/(\[\[GAMBAR(?::[^\]]+)?\]\]|\[\[TIKZ:[A-Za-z0-9+\/=]+\]\])/);
         var res = { text: '', wrapped: false };
         parts.forEach(function (pt) {
+          var tk = /^\[\[TIKZ:([A-Za-z0-9+\/=]+)\]\]$/.exec(pt);
+          if (tk) { pics.push('tikz'); res.text += '\n\n\\begin{center}\n' + fromBase64(tk[1]) + '\n\\end{center}\n\n'; return; }
           var g = /^\[\[GAMBAR(?::([^\]]+))?\]\]$/.exec(pt);
           if (g) { pics.push(g[1] || ''); res.text += g[1] ? '\n\n\\includegraphics[width=0.6\\linewidth]{' + g[1] + '}\n\n' : ''; return; }
           if (!pt.trim()) { res.text += pt; return; }
@@ -406,8 +520,24 @@
         res.text = res.text.replace(/\n{3,}/g, '\n\n').trim();
         return res;
       };
+      if (b.solLines) sp.solution = (sp.solution ? sp.solution + '\n\n' : '') + paragraphs(b.solLines);
       var st = conv(sp.statement), so = conv(sp.solution);
       var fin = finish({ nomor: b.nomor, statement: st.text, solution: so.text, hints: hints.map(function (h) { return conv(h).text; }), original: b.lines.join('\n').trim(), rumus: st.wrapped || so.wrapped, tex: !!opts.tex });
+      fin.original = fin.original.replace(/\[\[TIKZ:[^\]]+\]\]/g, '[gambar vektor: digambar ulang sebagai TikZ]');
+      if (b.sec) fin.section = { tahun: b.sec.tahun, babak: b.sec.babak, bagian: b.sec.bagian, judul: b.sec.judul };
+      if (b.sec && (!b.sec.tahun || b.sec.tahunTebakan)) fin.flags.push('tahun');
+      if (b.scans) {
+        fin.flags.push('ocr');
+        var pages = b.scans.filter(Boolean).filter(function (x, i, a) { return a.indexOf(x) === i; });
+        if (pages.length) fin.original = pages.map(function (x) { return '[[HALAMAN:' + x + ']]'; }).join('\n') + '\n' + fin.original;
+      }
+      if (b.enLines) {
+        var ech = extractChoices(b.enLines);
+        var et = conv(paragraphs(ech ? ech.lines : b.enLines)).text;
+        if (ech) et = et.replace(/\s+$/, '') + '\n\n\\choices' + ech.choices.map(function (c) { return '{' + (c.trim() ? conv(c).text : '') + '}'; }).join('');
+        fin.english = et;
+        fin.original += '\n\n--- English ---\n' + b.enLines.join('\n').trim();
+      }
       if (pics.length && fin.flags.indexOf('gambar') < 0) fin.flags.push('gambar');
       if (diskusi) fin.diskusi = diskusi;
       if (b.choices) {
@@ -478,19 +608,23 @@
     var drafts = [], k = 0;
     results.forEach(function (res) {
       res.problems.forEach(function (p) {
-        var id = draftId(sheet, p.nomor, k, opts.slug), base = id, n = 1;
+        var sheet0 = sheet;
+        var sec = p.section || {};
+        var sh = Object.assign({}, sheet0, sec.tahun ? { tahun: sec.tahun } : {}, sec.babak ? { babak: sec.babak } : {});
+        var nomor = p.nomor ? (sec.bagian ? sec.bagian.split(' ')[0] + ' ' + p.nomor : p.nomor) : p.nomor;
+        var id = draftId(sh, nomor, k, opts.slug), base = id, n = 1;
         while (ids[id]) id = base + '-' + String.fromCharCode(97 + n++);
         ids[id] = 1;
         var flags = p.flags.slice();
         (opts.existing || []).forEach(function (e) { if (e.statement && similarity(e.statement, p.statement) >= 0.8) flags.push('duplikat:' + e.id); });
         var sumber = {
-          label: draftLabel(sheet, p.nomor, k), kompetisi: sheet.kompetisi, tahun: sheet.tahun ? Number(sheet.tahun) : undefined,
-          babak: sheet.babak, nomor: p.nomor || undefined, negara: sheet.negara, url: sheet.url, diskusi: p.diskusi || undefined, penulis: sheet.penulis,
-          atribusi: sheet.atribusi, lisensi: sheet.lisensi, asal: 'masuk/' + opts.batch + (res.file ? '/' + res.file : ''), ditambahkan: opts.today,
+          label: draftLabel(sh, nomor, k), kompetisi: sh.kompetisi, tahun: sh.tahun ? Number(sh.tahun) : undefined,
+          babak: sh.babak, nomor: nomor || undefined, negara: sheet.negara, url: sheet.url, diskusi: p.diskusi || undefined, penulis: sheet.penulis,
+          atribusi: sec.tahun && sheet.tahun && sec.tahun !== Number(sheet.tahun) ? String(sheet.atribusi || '').replace(String(sheet.tahun), String(sec.tahun)) : sheet.atribusi, lisensi: sheet.lisensi, asal: 'masuk/' + opts.batch + (res.file ? '/' + res.file : ''), ditambahkan: opts.today,
         };
         drafts.push({
           meta: { id: id, status: 'tinjau', sumber: sumber, klasifikasi: sheet.bahasa ? { bahasa: sheet.bahasa } : undefined, jawaban: p.answer || undefined, periksa: flags.length ? flags : undefined },
-          statement: p.statement, hints: p.hints, solution: p.solution, original: p.original,
+          statement: p.statement, english: p.english, hints: p.hints, solution: p.solution, original: p.original,
         });
         k++;
       });

@@ -387,5 +387,37 @@
     });
   }
 
+  // ---------------------------------------------------------------- language of a bank problem (ID / EN / both)
+  var langBtns = document.querySelectorAll('[data-lang]');
+  if (langBtns.length) {
+    var setLang = function (l) {
+      document.querySelectorAll('[data-lang-pane]').forEach(function (p) {
+        p.hidden = !(l === 'both' || p.getAttribute('data-lang-pane') === l);
+        p.classList.toggle('pane-both', l === 'both');
+      });
+      langBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
+      try { localStorage.setItem('pb.lang', l); } catch (e) {}
+    };
+    langBtns.forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); }); });
+    var savedLang = null;
+    try { savedLang = localStorage.getItem('pb.lang'); } catch (e) {}
+    if (savedLang && savedLang !== 'id') setLang(savedLang);
+  }
+
+  // ---------------------------------------------------------------- motion: reveal on scroll
+  // Elements with class "reveal" fade up once when they enter the screen. Nothing moves for
+  // people who ask for reduced motion (the CSS shows everything at once then).
+  var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var autoReveal = document.querySelectorAll('main h2, .bank-problem .soal-statement, .bank-attrib, .harian-card, .card, .part, .chapter-card, .stat');
+  autoReveal.forEach(function (x) { if (!x.closest('[data-bank]')) x.classList.add('reveal'); });
+  var revealEls = document.querySelectorAll('.reveal:not(.bk-card)');
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var rio = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -30px 0px' });
+    revealEls.forEach(function (x) { rio.observe(x); });
+  } else revealEls.forEach(function (x) { x.classList.add('in'); });
+  document.documentElement.classList.add('js-motion');
+
   updateTeacherUi();
 })();

@@ -1,109 +1,286 @@
-// Bank soal: filter, sort and page through bank/data.json; statements are loaded
-// from bank/<id>/soal.html only for the problems on screen.
+// Bank soal: filters with live counts, search, list / grid / problem-set views over
+// bank/data.json. Statements are loaded from bank/<id>/soal.html only for the cards on
+// screen. The state lives in the address (?q=&b=&t=&s=&k=&y=&j=&bh=&p=&o=&v=), so a
+// filtered list can be shared and the back button works.
 (function () {
   'use strict';
+  var root = document.querySelector('[data-bank]');
+  if (!root) return;
   var PAGE = 20;
-  var list = document.querySelector('[data-bank-list]');
-  if (!list) return;
   var names = JSON.parse(document.querySelector('[data-bank-names]').textContent);
-  var countEl = document.querySelector('[data-bank-count]');
-  var more = document.querySelector('[data-bank-more]');
-  var inputs = Array.prototype.slice.call(document.querySelectorAll('[data-bank-filters] [data-f]'));
-  var data = [], shown = 0, current = [];
+  var list = root.querySelector('[data-bank-list]');
+  var countEl = root.querySelector('[data-bank-count]');
+  var more = root.querySelector('[data-bank-more]');
+  var activeEl = root.querySelector('[data-bank-active]');
+  var topicsEl = root.querySelector('[data-bank-topics]');
+  var search = root.querySelector('[data-f="q"]');
+  var sortSel = root.querySelector('[data-f="o"]');
+  var KEYS = ['q', 'b', 't', 's', 'k', 'y', 'j', 'bh', 'p', 'o', 'v'];
+  var FACETS = ['b', 's', 'k', 'y', 'j', 'bh'];
+  var state = {};
+  var data = [], current = [], shown = 0, sets = [];
   var solved = {};
   try { solved = JSON.parse(localStorage.getItem('pb.solved') || '{}'); } catch (e) {}
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function el(tag, cls, html) { var x = document.createElement(tag); if (cls) x.className = cls; if (html !== undefined) x.innerHTML = html; return x; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function fold(s) { return String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, ''); }
-  function val(k) { var i = inputs.filter(function (x) { return x.getAttribute('data-f') === k; })[0]; return i ? i.value : ''; }
+  function stars(n) { return '<span class="stars" aria-label="' + esc(names.s[n] || '') + '">' + '★★★'.slice(0, n) + '<span class="off">' + '☆☆☆'.slice(0, 3 - n) + '</span></span>'; }
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function label(k, v) {
+    if (k === 'b') return names.b[v] || v;
+    if (k === 't') return names.t[v] || v;
+    if (k === 'j') return names.j[v] || v;
+    if (k === 'bh') return names.bh[v] || v;
+    if (k === 's') return '★★★'.slice(0, v) + ' ' + (names.s[v] || '');
+    if (k === 'p') { var st = sets.filter(function (x) { return x.key === v; })[0]; return st ? st.name : v; }
+    return v;
+  }
 
-  function stars(n) { return '<span class="stars">' + '★★★'.slice(0, n) + '<span class="off">' + '☆☆☆'.slice(0, 3 - n) + '</span></span>'; }
-
-  function filter() {
-    var q = fold(val('q')).split(/\s+/).filter(Boolean);
-    var g1 = Number(val('g1') || 1), g2 = Number(val('g2') || 10);
-    var f = { b: val('b'), t: val('t'), k: val('k'), n: val('n'), y: val('y'), j: val('j'), bh: val('bh') };
-    current = data.filter(function (d) {
-      if (d.g < g1 || d.g > g2) return false;
-      if (f.b && d.b !== f.b) return false;
-      if (f.t && d.t.indexOf(f.t) < 0) return false;
-      if (f.k && d.k !== f.k) return false;
-      if (f.n && d.n !== f.n) return false;
-      if (f.y && String(d.y) !== f.y) return false;
-      if (f.j && d.j !== f.j) return false;
-      if (f.bh && d.bh !== f.bh) return false;
-      if (q.length) {
-        var hay = d._hay || (d._hay = fold([d.l, d.k, d.y, d.n, d.x, d.t.map(function (t) { return names.t[t] || t; }).join(' ')].join(' ')));
-        for (var i = 0; i < q.length; i++) if (hay.indexOf(q[i]) < 0) return false;
-      }
-      return true;
-    });
-    var o = val('o');
-    var num = function (s) { var m = /(\d+)\s*$/.exec(s || ''); return m ? Number(m[1]) : 0; };
-    current.sort(function (a, b) {
+  // ---------------------------------------------------------------- filtering
+  function hay(d) {
+    return d._hay || (d._hay = fold([d.l, d.k, d.y, d.n, d.r, d.x, d.t.map(function (t) { return names.t[t] || t; }).join(' ')].join(' ')));
+  }
+  function passes(d, skip) {
+    if (skip !== 'b' && state.b && d.b !== state.b) return false;
+    if (skip !== 't' && state.t && d.t.indexOf(state.t) < 0) return false;
+    if (skip !== 's' && state.s && String(d.s) !== state.s) return false;
+    if (skip !== 'k' && state.k && d.k !== state.k) return false;
+    if (skip !== 'y' && state.y && String(d.y) !== state.y) return false;
+    if (skip !== 'j' && state.j && d.j !== state.j) return false;
+    if (skip !== 'bh' && state.bh && d.bh !== state.bh) return false;
+    if (skip !== 'p' && state.p && d.p !== state.p) return false;
+    if (state.q) {
+      var q = fold(state.q).split(/\s+/).filter(Boolean), h = hay(d);
+      for (var i = 0; i < q.length; i++) if (h.indexOf(q[i]) < 0) return false;
+    }
+    return true;
+  }
+  function sortList(arr) {
+    var o = state.o || (state.p ? 'nomor' : '');
+    arr.sort(function (a, b) {
       if (o === 'mudah') return a.g - b.g || (b.y || 0) - (a.y || 0);
       if (o === 'sulit') return b.g - a.g || (b.y || 0) - (a.y || 0);
-      if (o === 'kompetisi') return String(a.k).localeCompare(String(b.k)) || (b.y || 0) - (a.y || 0) || num(a.l) - num(b.l);
-      return (b.y || 0) - (a.y || 0) || String(a.k).localeCompare(String(b.k)) || num(a.l) - num(b.l);
+      if (o === 'nomor') return String(a.k).localeCompare(String(b.k)) || (b.y || 0) - (a.y || 0) || String(a.r).localeCompare(String(b.r)) || a.o - b.o;
+      return (b.y || 0) - (a.y || 0) || String(a.k).localeCompare(String(b.k)) || String(a.r).localeCompare(String(b.r)) || a.o - b.o;
     });
-    list.innerHTML = '';
-    shown = 0;
-    countEl.textContent = current.length + ' dari ' + data.length + ' soal';
-    if (!current.length) list.appendChild(el('li', 'bank-empty', 'Tidak ada soal yang cocok dengan filter ini.'));
-    page();
-    saveQuery();
+    return arr;
   }
 
+  // ---------------------------------------------------------------- sidebar facets with counts
+  function facetCounts(key) {
+    var c = {};
+    data.forEach(function (d) {
+      if (!passes(d, key)) return;
+      var v = d[key];
+      if (v === '' || v == null) return;
+      v = String(v);
+      c[v] = (c[v] || 0) + 1;
+    });
+    return c;
+  }
+  function drawFacets() {
+    FACETS.forEach(function (key) {
+      var box = root.querySelector('[data-facet="' + key + '"] .bk-opts');
+      if (!box) return;
+      var c = facetCounts(key);
+      var keys = Object.keys(c);
+      if (key === 'b') keys.sort(function (a, b) { return Object.keys(names.b).indexOf(a) - Object.keys(names.b).indexOf(b); });
+      else if (key === 'y') keys.sort(function (a, b) { return b.localeCompare(a); });
+      else if (key === 's') keys.sort();
+      else keys.sort(function (a, b) { return c[b] - c[a] || a.localeCompare(b); });
+      if (state[key] && keys.indexOf(state[key]) < 0) keys.unshift(state[key]);
+      var total = data.filter(function (d) { return passes(d, key); }).length;
+      var chips = key === 'y';
+      var html = chips ? '' : '<button type="button" class="bk-opt' + (!state[key] ? ' on' : '') + '" data-set="' + key + '" data-val=""><span>Semua</span><span class="n">' + total + '</span></button>';
+      var limit = key === 'k' && !root.querySelector('[data-facet="k"]').classList.contains('open') ? 6 : 99;
+      keys.forEach(function (v, i) {
+        var hiddenCls = i >= limit && state[key] !== v ? ' extra' : '';
+        html += '<button type="button" class="' + (chips ? 'bk-chip-opt' : 'bk-opt') + (state[key] === v ? ' on' : '') + hiddenCls + '" data-set="' + key + '" data-val="' + esc(v) + '">' +
+          '<span>' + esc(label(key, v)) + '</span><span class="n">' + (c[v] || 0) + '</span></button>';
+      });
+      if (keys.length > limit) html += '<button type="button" class="bk-more-opts linklike" data-more-opts="' + key + '">Lainnya (' + (keys.length - limit) + ')</button>';
+      box.innerHTML = html;
+    });
+  }
+
+  // topics of the chosen field (or the most used ones) as a row of chips
+  function drawTopics() {
+    var c = facetCounts('t-dummy');
+    c = {};
+    data.forEach(function (d) { if (passes(d, 't')) d.t.forEach(function (t) { c[t] = (c[t] || 0) + 1; }); });
+    var keys = Object.keys(c).filter(function (t) { return !state.b || names.tb[t] === state.b; }).sort(function (a, b) { return c[b] - c[a]; }).slice(0, 14);
+    if (state.t && keys.indexOf(state.t) < 0) keys.unshift(state.t);
+    topicsEl.innerHTML = keys.length ? '<span class="mono-label">Topik</span>' + keys.map(function (t) {
+      return '<button type="button" class="bk-topic' + (state.t === t ? ' on' : '') + '" data-set="t" data-val="' + esc(state.t === t ? '' : t) + '">' + esc(names.t[t] || t) + ' <span class="n">' + (c[t] || 0) + '</span></button>';
+    }).join('') : '';
+  }
+
+  function drawActive() {
+    var chips = ['p', 'q', 'b', 't', 's', 'k', 'y', 'j', 'bh'].filter(function (k) { return state[k]; }).map(function (k) {
+      return '<button type="button" class="bk-active-chip" data-set="' + k + '" data-val="" title="Hapus filter"><span class="mono-label">' + ({ p: 'Paket', q: 'Cari', b: 'Bidang', t: 'Topik', s: 'Tingkat', k: 'Kompetisi', y: 'Tahun', j: 'Jenis', bh: 'Bahasa' }[k]) + '</span> ' + esc(label(k, state[k])) + ' <span aria-hidden="true">×</span></button>';
+    });
+    activeEl.innerHTML = chips.length ? chips.join('') + '<button type="button" class="linklike" data-reset>Hapus semua</button>' : '';
+  }
+
+  // ---------------------------------------------------------------- views
+  function card(d, i) {
+    var li = el('li', 'bk-card reveal' + (solved['bank-' + d.id] ? ' solved' : ''));
+    var nom = /(\d+)\s*$/.exec(d.l);
+    var topics = d.t.slice(0, 3).map(function (t) { return '<button type="button" class="bk-chip" data-set="t" data-val="' + esc(t) + '">' + esc(names.t[t] || t) + '</button>'; }).join('');
+    li.innerHTML = '<a class="bk-num" href="' + esc(d.id) + '/index.html" tabindex="-1" aria-hidden="true">' + (nom ? pad(Number(nom[1])) : pad(i + 1)) + '</a>' +
+      '<div class="bk-body"><div class="bk-meta"><a class="bk-label" href="' + esc(d.id) + '/index.html">' + esc(d.l) + '</a>' +
+      (d.j ? '<span class="pill">' + esc(names.j[d.j] || d.j) + '</span>' : '') + stars(d.s) + '<span class="mono-dim">T' + d.g + '</span>' +
+      (d.en ? '<span class="mono-dim" title="Ada versi bahasa Inggris">ID·EN</span>' : '') + (d.a ? '<span class="mono-dim" title="Jawaban bisa diperiksa">✓ cek</span>' : '') +
+      '<span class="solved-mark" title="Sudah dikerjakan">✓ selesai</span></div>' +
+      '<div class="bk-stmt protectable"><div class="sk sk-line"></div><div class="sk sk-line w80"></div></div>' +
+      '<div class="bk-foot">' + topics + '<a class="bk-open" href="' + esc(d.id) + '/index.html">' + (d.h ? 'Petunjuk (' + d.h + ') · ' : '') + 'Buka <span aria-hidden="true">→</span></a></div></div>';
+    var stmt = li.querySelector('.bk-stmt');
+    fetch(d.id + '/soal.html').then(function (r) { return r.ok ? r.text() : null; }).then(function (html) {
+      stmt.innerHTML = html || esc(d.x);
+      stmt.classList.add('loaded');
+    }).catch(function () { stmt.textContent = d.x; });
+    return li;
+  }
   function page() {
     var slice = current.slice(shown, shown + PAGE);
+    slice.forEach(function (d, k) { list.appendChild(card(d, shown + k)); });
     shown += slice.length;
-    slice.forEach(function (d) {
-      var li = el('li', 'bank-item' + (solved['bank-' + d.id] ? ' solved' : ''));
-      var topics = d.t.map(function (t) { return '<a class="bank-chip" href="?t=' + encodeURIComponent(t) + '">' + esc(names.t[t] || t) + '</a>'; }).join('');
-      li.innerHTML = '<div class="bank-item-head"><a class="bank-label" href="' + esc(d.id) + '/index.html">' + esc(d.l) + '</a>' +
-        stars(d.s) + '<span class="bank-g">T' + d.g + '</span>' +
-        (d.j ? '<span class="jenis ' + (d.j === 'uraian' ? 'uraian' : 'isian') + '">' + esc(names.j[d.j] || d.j) + '</span>' : '') +
-        (d.n ? '<span class="bank-n">' + esc(d.n) + '</span>' : '') + (d.a ? '<span class="bank-a" title="Jawaban bisa diperiksa">✓ cek</span>' : '') +
-        '<span class="solved-mark" title="Sudah dikerjakan">✓</span></div>' +
-        '<div class="bank-stmt protectable">' + esc(d.x) + '</div>' +
-        '<div class="bank-item-foot">' + topics + '<a class="bank-open" href="' + esc(d.id) + '/index.html">' + (d.h ? 'Petunjuk (' + d.h + ') ›' : 'Buka soal ›') + '</a></div>';
-      list.appendChild(li);
-      // the rendered statement (KaTeX, figures) replaces the plain-text preview
-      fetch(d.id + '/soal.html').then(function (r) { return r.ok ? r.text() : null; }).then(function (html) {
-        if (html) li.querySelector('.bank-stmt').innerHTML = html;
-      }).catch(function () {});
-    });
     more.hidden = shown >= current.length;
+    countEl.textContent = current.length ? 'Menampilkan 1–' + shown + ' dari ' + current.length + ' soal' : 'Tidak ada soal';
+    observe();
   }
-
-  function saveQuery() {
-    var p = new URLSearchParams();
-    inputs.forEach(function (i) {
-      var k = i.getAttribute('data-f');
-      if (i.value && !(k === 'g1' && i.value === '1') && !(k === 'g2' && i.value === '10')) p.set(k, i.value);
+  function drawSets() {
+    var by = {};
+    current.forEach(function (d) { (by[d.p] = by[d.p] || []).push(d); });
+    var arr = sets.filter(function (s) { return by[s.key]; });
+    list.innerHTML = '';
+    arr.forEach(function (s, i) {
+      var ds = by[s.key];
+      var st = [0, 0, 0, 0];
+      ds.forEach(function (d) { st[d.s]++; });
+      var fields = {};
+      ds.forEach(function (d) { if (d.b) fields[d.b] = (fields[d.b] || 0) + 1; });
+      var bars = Object.keys(fields).sort(function (a, b) { return fields[b] - fields[a]; }).map(function (b) {
+        return '<span class="bk-bar" style="flex:' + fields[b] + '" title="' + esc(names.b[b] || b) + ': ' + fields[b] + '"></span>';
+      }).join('');
+      var li = el('li', 'bk-card bk-set reveal');
+      li.innerHTML = '<a class="bk-num" href="?p=' + encodeURIComponent(s.key) + '&o=nomor" data-open-set="' + esc(s.key) + '" tabindex="-1" aria-hidden="true">' + pad(i + 1) + '</a>' +
+        '<div class="bk-body"><div class="bk-meta"><a class="bk-label" href="?p=' + encodeURIComponent(s.key) + '&o=nomor" data-open-set="' + esc(s.key) + '">' + esc(s.name) + '</a>' +
+        (s.n ? '<span class="mono-dim">' + esc(s.n) + '</span>' : '') + '</div>' +
+        '<p class="bk-set-sub"><span class="mono-label">' + ds.length + ' soal</span>' + (ds.length !== s.total ? ' <span class="mono-dim">dari ' + s.total + '</span>' : '') +
+        ' · ' + [1, 2, 3].filter(function (n) { return st[n]; }).map(function (n) { return stars(n) + ' ' + st[n]; }).join(' &nbsp; ') + '</p>' +
+        '<div class="bk-bars" aria-hidden="true">' + bars + '</div>' +
+        '<div class="bk-foot">' + Object.keys(fields).map(function (b) { return '<span class="bk-chip static">' + esc(names.b[b] || b) + ' ' + fields[b] + '</span>'; }).join('') +
+        '<a class="bk-open" href="?p=' + encodeURIComponent(s.key) + '&o=nomor" data-open-set="' + esc(s.key) + '">Buka paket <span aria-hidden="true">→</span></a></div></div>';
+      list.appendChild(li);
     });
-    var s = p.toString();
-    history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
-  }
-  function loadQuery() {
-    var p = new URLSearchParams(location.search);
-    inputs.forEach(function (i) { var v = p.get(i.getAttribute('data-f')); if (v !== null) i.value = v; });
+    more.hidden = true;
+    countEl.textContent = arr.length + ' paket · ' + current.length + ' soal';
+    if (!arr.length) list.appendChild(el('li', 'bk-empty', 'Tidak ada paket yang cocok.'));
+    observe();
   }
 
-  var t;
-  inputs.forEach(function (i) {
-    i.addEventListener(i.tagName === 'INPUT' ? 'input' : 'change', function () { clearTimeout(t); t = setTimeout(filter, i.tagName === 'INPUT' ? 200 : 0); });
+  function apply(push) {
+    current = sortList(data.filter(function (d) { return passes(d); }));
+    var view = state.v || 'list';
+    root.setAttribute('data-mode', view);
+    root.querySelectorAll('[data-view]').forEach(function (b) { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === view)); });
+    drawFacets();
+    drawTopics();
+    drawActive();
+    list.innerHTML = '';
+    shown = 0;
+    if (view === 'paket') drawSets();
+    else {
+      if (!current.length) list.appendChild(el('li', 'bk-empty', 'Tidak ada soal yang cocok. Coba hapus salah satu filter.'));
+      page();
+    }
+    save(push);
+  }
+
+  // ---------------------------------------------------------------- reveal on scroll
+  var io = !reduce && 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -40px 0px' }) : null;
+  function observe() {
+    var cards = list.querySelectorAll('.reveal:not(.in)');
+    cards.forEach(function (c, k) {
+      if (!io) { c.classList.add('in'); return; }
+      c.style.transitionDelay = Math.min(k, 8) * 35 + 'ms';
+      io.observe(c);
+    });
+  }
+
+  // ---------------------------------------------------------------- address bar
+  function save(push) {
+    var p = new URLSearchParams();
+    KEYS.forEach(function (k) { if (state[k]) p.set(k, state[k]); });
+    var s = p.toString();
+    var url = location.pathname + (s ? '?' + s : '');
+    if (push) history.pushState(null, '', url); else history.replaceState(null, '', url);
+  }
+  function load() {
+    var p = new URLSearchParams(location.search);
+    state = {};
+    KEYS.forEach(function (k) { var v = p.get(k); if (v) state[k] = v; });
+    search.value = state.q || '';
+    sortSel.value = state.o || '';
+  }
+
+  // ---------------------------------------------------------------- events
+  root.addEventListener('click', function (ev) {
+    var t = ev.target.closest('[data-set], [data-view], [data-reset], [data-more-opts], [data-open-set], [data-bank-filter-toggle]');
+    if (!t || !root.contains(t)) return;
+    if (t.hasAttribute('data-open-set')) {
+      ev.preventDefault();
+      state = { p: t.getAttribute('data-open-set'), o: 'nomor', v: 'list' };
+      search.value = ''; sortSel.value = 'nomor';
+      apply(true);
+      root.querySelector('.bk-main').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      return;
+    }
+    if (t.hasAttribute('data-bank-filter-toggle')) {
+      var open = root.classList.toggle('side-open');
+      t.setAttribute('aria-expanded', String(open));
+      return;
+    }
+    if (t.hasAttribute('data-more-opts')) {
+      root.querySelector('[data-facet="' + t.getAttribute('data-more-opts') + '"]').classList.add('open');
+      drawFacets();
+      return;
+    }
+    if (t.hasAttribute('data-reset')) { state = { v: state.v }; search.value = ''; sortSel.value = ''; apply(true); return; }
+    if (t.tagName === 'BUTTON' && t.hasAttribute('data-view')) { state.v = t.getAttribute('data-view') === 'list' ? '' : t.getAttribute('data-view'); apply(true); return; }
+    var k = t.getAttribute('data-set'), v = t.getAttribute('data-val');
+    if (k === 't' && v && names.tb[v] && state.b && names.tb[v] !== state.b) state.b = '';
+    if (k === 'b' && v !== state.b) state.t = '';
+    state[k] = state[k] === v ? '' : v;
+    if (k === 'q') search.value = '';
+    apply(true);
   });
+  var timer;
+  search.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { state.q = search.value.trim(); apply(false); }, 180); });
+  sortSel.addEventListener('change', function () { state.o = sortSel.value; apply(true); });
   more.addEventListener('click', page);
-  document.querySelector('[data-bank-reset]').addEventListener('click', function () {
-    inputs.forEach(function (i) { i.value = i.getAttribute('data-f') === 'g1' ? '1' : i.getAttribute('data-f') === 'g2' ? '10' : ''; });
-    filter();
+  window.addEventListener('popstate', function () { load(); apply(false); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === '/' && document.activeElement !== search && !/input|textarea|select/i.test((document.activeElement || {}).tagName || '')) { ev.preventDefault(); search.focus(); }
   });
 
   fetch('data.json').then(function (r) { return r.json(); }).then(function (d) {
     data = d;
-    loadQuery();
-    filter();
+    // problem sets: competition + year + round, with their size
+    var by = {};
+    data.forEach(function (x) {
+      var s = by[x.p] || (by[x.p] = { key: x.p, k: x.k, y: x.y, r: x.r, n: x.n, total: 0 });
+      s.total++;
+    });
+    sets = Object.keys(by).map(function (k) { var s = by[k]; s.name = [s.k, s.y, s.r].filter(Boolean).join(' ') || 'Lainnya'; return s; });
+    sets.sort(function (a, b) { return (b.y || 0) - (a.y || 0) || String(a.k).localeCompare(String(b.k)) || String(a.r).localeCompare(String(b.r)); });
+    // old links (?g1=&g2=, ?n=) still open the list
+    load();
+    apply(false);
   });
 })();

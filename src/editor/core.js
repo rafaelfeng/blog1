@@ -153,13 +153,21 @@
   };
 
   // ---------------------------------------------------------------- Preview
+  // the site's TikZ preamble (colours, helpers) for pictures drawn in the browser
+  var tikzPre = '';
+  if (window.PBTikz) PBTikz.preamble().then(function (t) { tikzPre = t; });
   var Preview = {
-    // render a LaTeX fragment to HTML like the site does (TikZ shows a placeholder)
+    // render a LaTeX fragment to HTML like the site does
     html: function (src) {
       var ctx = {
         warn: function () {},
         tikz: function (code) {
-          // a live sketch of the picture (Editor.TikzLive); LaTeX draws the final one on rebuild
+          // the real picture, compiled in the browser by TikZJax (cached per picture)
+          if (window.PBTikz && PBTikz.supported(code)) {
+            PBTikz.load().catch(function () {});
+            return '<div class="tikz-browser" title="Digambar di peramban; situs memakai LaTeX saat dibangun ulang">' + PBTikz.tag(code, tikzPre) + '</div>';
+          }
+          // else a live sketch of the picture (Editor.TikzLive); LaTeX draws the final one on rebuild
           var TL = Editor.TikzLive, m = /\\begin\{tikzpicture\}[\s\S]*\\end\{tikzpicture\}/.exec(code || '');
           if (TL && m) {
             try {

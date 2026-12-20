@@ -285,6 +285,7 @@ async function loadBank(ck) {
     ctx.tikzPrefix = () => prefix;
     try {
       p.statementHtml = tex.renderBlocks(tex.stripComments(p.statement), ctx);
+      p.englishHtml = p.english && p.english.trim() ? tex.renderBlocks(tex.stripComments(p.english), ctx) : '';
       p.hintsHtml = p.hints.map((h) => tex.renderBlocks(tex.stripComments(h), ctx));
       ctx.noIndex = true;
       let sol = '';
@@ -306,11 +307,30 @@ function writeBank(site, bank, books) {
   const { rules, all, published } = bank;
   const book = books.find((b) => b.source) || null;
   const chapters = book ? book.parts.flatMap((x) => x.chapters) : [];
+  // problem sets ("paket"): one competition, year and round, in problem-number order
+  const nomorKey = (p) => {
+    const n = String((p.meta.sumber || {}).nomor || '');
+    const m = /(\d+)\s*$/.exec(n);
+    return [n.replace(/\s*\d+\s*$/, ''), m ? Number(m[1]) : 0];
+  };
+  const sets = new Map();
+  for (const p of published) {
+    const s = p.meta.sumber || {};
+    const key = bankTpl.paketKey(p.klas.kompetisi || s.kompetisi, p.klas.tahun || s.tahun, s.babak);
+    if (!sets.has(key)) sets.set(key, { key, k: p.klas.kompetisi || s.kompetisi || '', y: p.klas.tahun || s.tahun || '', r: s.babak || '', list: [] });
+    sets.get(key).list.push(p);
+  }
+  for (const set of sets.values()) {
+    set.list.sort((a, b) => { const [pa, na] = nomorKey(a), [pb, nb] = nomorKey(b); return pa.localeCompare(pb) || na - nb || a.meta.id.localeCompare(b.meta.id); });
+    set.list.forEach((p, i) => { p.paket = { set, index: i }; });
+  }
   const items = published.map((p) => {
     const k = p.klas;
+    const s = p.meta.sumber || {};
     return {
-      id: p.meta.id, l: p.meta.sumber.label, b: k.bidang || '', t: k.topik, g: k.tingkat, s: k.bintang,
+      id: p.meta.id, l: s.label, b: k.bidang || '', t: k.topik, g: k.tingkat, s: k.bintang,
       n: k.negara || '', k: k.kompetisi || '', y: k.tahun || '', j: k.jenis || '', bh: k.bahasa || '',
+      r: s.babak || '', p: p.paket.set.key, o: p.paket.index, en: p.englishHtml ? 1 : 0,
       a: p.answerHash ? 1 : 0, h: p.hintsHtml.length, x: plainText(p.statementHtml).slice(0, 400),
     };
   });
@@ -454,6 +474,11 @@ async function main() {
   // problem database: the same classifier in the editor, with js-yaml (MIT) for the file header
   fs.copyFileSync(path.join(__dirname, 'lib', 'bank.js'), path.join(DIST, 'assets', 'js', 'banklib.js'));
   fs.copyFileSync(path.join(__dirname, 'lib', 'intake.js'), path.join(DIST, 'assets', 'js', 'intake.js'));
+  // TikZ in the browser (editor preview; pages built without LaTeX): loader + TikZJax itself
+  fs.copyFileSync(path.join(__dirname, 'lib', 'tikzjax.js'), path.join(DIST, 'assets', 'js', 'tikzjax-loader.js'));
+  fs.cpSync(path.join(ROOT, 'node_modules', '@drgrice1', 'tikzjax', 'dist'), path.join(DIST, 'assets', 'vendor', 'tikzjax'), {
+    recursive: true, filter: (f) => !f.endsWith('.map'),
+  });
   fs.mkdirSync(path.join(DIST, 'assets', 'vendor'), { recursive: true });
   fs.copyFileSync(path.join(ROOT, 'node_modules', 'js-yaml', 'dist', 'browser', 'js-yaml.umd.min.js'), path.join(DIST, 'assets', 'vendor', 'js-yaml.min.js'));
   // html-to-image (MIT): print pages are drawn as images
