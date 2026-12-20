@@ -1,0 +1,143 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,tikz,enumitem}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+
+\section*{IWYMIC 2009 Team Contest}
+
+\begin{enumerate}[label={[\arabic*]}, widest=10, leftmargin=*, itemsep=1em]
+
+\item The cards $1$ to $15$ are arranged in a deck, not in numerical order. The top card is placed on the table and the next card is transferred to the bottom of the deck. Now the new top card is placed on top of the card on the table and the next card is transferred to the bottom of the remaining deck. This process is repeated until all $15$ cards are on the table. If the cards on the table are now in their natural order, $1$ to $15$, from top to bottom, what was the fourth card from the bottom in the original deck?
+
+\item Find the smallest positive integer with at least one factor ending in each of the digits $0$ to $9$ i.e.\ at least one factor ends in $0$, at least one factor ends in $1$, $\ldots$, at least one factor ends in $9$.
+
+\item Place the digits $1$ to $6$ in each of the rows and columns as well as the two diagonals such that no digit is repeated in a row, column or diagonal.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+  \draw[thick] (0,0) grid (6,6);
+  \node at (0.5,5.5) {$2$};
+  \node at (3.5,5.5) {$1$};
+  \node at (5.5,4.5) {$4$};
+  \node at (1.5,3.5) {$2$};
+  \node at (4.5,2.5) {$6$};
+  \node at (2.5,1.5) {$5$};
+  \node at (5.5,1.5) {$1$};
+  \node at (0.5,0.5) {$3$};
+\end{tikzpicture}
+\end{center}
+
+\item We have indicated the positions of three parking areas (indicated by the letter $P$) and seven squares (the shaded areas) on the map of this small town centre. Some of the streets only allow one-way traffic. This is shown by arrows which indicate the direction of traffic up to the first side street. Can you find a route that begins at one of the parking areas, passes through all the squares and ends at another parking area? Make sure that you do not visit any point, including intersection areas, on your route more than once.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+  % Outer black road casing
+  \draw[line width=3.4mm, black, line cap=rect, line join=miter]
+    (0.55,0.55) -- (9.45,0.55) -- (9.45,7.35) -- (0.55,7.35) -- cycle;
+  \draw[line width=3.4mm, black, line cap=rect]
+    (0.55,3.95) -- (9.45,3.95)
+    (2.05,5.95) -- (7.95,5.95)
+    (2.05,3.95) -- (2.05,7.35)
+    (5.00,3.95) -- (5.00,7.35)
+    (6.50,3.95) -- (6.50,5.95)
+    (7.95,3.95) -- (7.95,7.35)
+    (3.35,0.55) -- (3.35,3.95)
+    (6.65,0.55) -- (6.65,3.95);
+  % Short entrance stubs to parking areas P
+  \draw[line width=3.4mm, black, line cap=butt]
+    (2.05,3.95) -- (2.05,3.30)
+    (5.00,3.95) -- (5.00,3.30)
+    (7.95,3.95) -- (7.95,3.30);
+
+  % Inner white road surface (merges intersections cleanly)
+  \draw[line width=2.4mm, white, line cap=rect, line join=miter]
+    (0.55,0.55) -- (9.45,0.55) -- (9.45,7.35) -- (0.55,7.35) -- cycle;
+  \draw[line width=2.4mm, white, line cap=rect]
+    (0.55,3.95) -- (9.45,3.95)
+    (2.05,5.95) -- (7.95,5.95)
+    (2.05,3.95) -- (2.05,7.35)
+    (5.00,3.95) -- (5.00,7.35)
+    (6.50,3.95) -- (6.50,5.95)
+    (7.95,3.95) -- (7.95,7.35)
+    (3.35,0.55) -- (3.35,3.95)
+    (6.65,0.55) -- (6.65,3.95);
+  \draw[line width=2.4mm, white, line cap=butt]
+    (2.05,3.95) -- (2.05,3.15)
+    (5.00,3.95) -- (5.00,3.15)
+    (7.95,3.95) -- (7.95,3.15);
+
+  % Parking entrance ticks
+  \foreach \x in {2.05, 5.00, 7.95}{
+    \draw[thick] (\x-0.27,3.30) -- (\x-0.16,3.30);
+    \draw[thick] (\x+0.16,3.30) -- (\x+0.27,3.30);
+  }
+
+  % Seven shaded squares
+  \foreach \x/\y in {0.55/0.55, 9.45/0.55, 3.35/2.25, 6.65/2.25, 2.05/5.95, 7.95/5.95, 5.00/7.35}
+    \draw[thick, fill=gray!35] (\x-0.55,\y-0.55) rectangle (\x+0.55,\y+0.55);
+
+  % Parking labels
+  \node at (2.05,2.55) {\large\bfseries\itshape P};
+  \node at (5.00,2.55) {\large\bfseries\itshape P};
+  \node at (7.95,2.55) {\large\bfseries\itshape P};
+
+  % One-way arrows
+  \draw[thick, -{Stealth[length=2mm,width=1.4mm]}] (0.55,1.85) -- (0.55,2.65);
+  \draw[thick, -{Stealth[length=2mm,width=1.4mm]}] (9.45,1.85) -- (9.45,2.65);
+  \draw[thick, -{Stealth[length=2mm,width=1.4mm]}] (5.00,6.18) -- (5.00,6.72);
+  \draw[thick, -{Stealth[length=2mm,width=1.4mm]}] (6.35,7.35) -- (5.75,7.35);
+\end{tikzpicture}
+\end{center}
+
+\item In the diagram below, draw a continuous path that begins and ends at the same place and runs through every square exactly once without crossing itself, so that between two consecutive circles on the path, if those circles are the same colour, then they must be joined by one straight line segment and if they are different colours, then they must be joined by two straight line segments which form a right angle. (You may only move horizontally or vertically.)
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+  \draw[thick] (0,0) grid (8,8);
+  % Black circles (row from top: 1..8 => y = 8-r+0.5)
+  \foreach \r/\c in {2/3, 2/5, 3/1, 3/3, 3/8, 4/5, 4/7, 5/1, 7/3, 7/5, 7/6}
+    \fill (\c-0.5, 8-\r+0.5) circle (0.28);
+  % White circles
+  \foreach \r/\c in {1/2, 1/5, 3/2, 3/7, 4/4, 5/5, 6/2, 6/4, 6/7, 8/3, 8/5, 8/7}
+    \draw[thick] (\c-0.5, 8-\r+0.5) circle (0.28);
+\end{tikzpicture}
+\end{center}
+
+\item Let
+\[
+a_n=\frac{2^n}{2^{2n+1}-2^{n+1}-2^n+1}
+\]
+for all positive integers $n$. Prove that $a_1+a_2+\cdots+a_{2009}<1$.
+
+\item Find all the possible ways of splitting the positive integers into cold numbers and hot numbers such that the sum of a hot number and a cold number is hot and their product is cold.
+
+\item The diagram below shows how a regular octagon may be cut into a $1\times 1$ square and four congruent pentagons which may be reassembled to form a square. Determine the perimeter of one of those pentagons.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  % Left: regular octagon dissected into 1x1 square + 4 pentagons
+  \draw[thick] (1.388,0.575) -- (0.575,1.388) -- (-0.575,1.388) -- (-1.388,0.575)
+    -- (-1.388,-0.575) -- (-0.575,-1.388) -- (0.575,-1.388) -- (1.388,-0.575) -- cycle;
+  \draw[thick] (-0.337,0.740) -- (0.740,0.337) -- (0.337,-0.740) -- (-0.740,-0.337) -- cycle;
+  \draw[thick] (-0.337,0.740) -- (-0.982,0.982);
+  \draw[thick] (0.740,0.337) -- (0.982,0.982);
+  \draw[thick] (0.337,-0.740) -- (0.982,-0.982);
+  \draw[thick] (-0.740,-0.337) -- (-0.982,-0.982);
+
+  % Right: reassembled square (shifted right by 4.0)
+  \draw[thick] (3.260,1.626) -- (5.626,0.740) -- (4.740,-1.626) -- (2.374,-0.740) -- cycle;
+  \draw[thick] (4.575,0.575) -- (3.425,0.575) -- (3.425,-0.575) -- (4.575,-0.575) -- cycle;
+  \draw[thick] (4.575,0.575) -- (4.982,0.982);
+  \draw[thick] (4.575,-0.575) -- (4.982,-0.982);
+  \draw[thick] (3.425,-0.575) -- (3.018,-0.982);
+  \draw[thick] (3.425,0.575) -- (3.018,-0.982);
+\end{tikzpicture}
+\end{center}
+
+\item A game of cards involves $4$ players. In a contest, the total number of games played is equal to the total number of players entered in the contest. Every two players are together in at least one game. Determine the maximum number of players that can enter the contest.
+
+\item Which of the numbers $2008$, $2009$ and $2010$ may be expressed in the form $x^3+y^3+z^3-3xyz$, where $x$, $y$ and $z$ are positive integers?
+
+\end{enumerate}
+
+\end{document}

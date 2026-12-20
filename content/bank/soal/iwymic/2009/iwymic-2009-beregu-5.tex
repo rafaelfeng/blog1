@@ -1,0 +1,31 @@
+% ---
+% id: iwymic-2009-beregu-5
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2009 Beregu/5
+%   kompetisi: IWYMIC
+%   tahun: 2009
+%   peserta: beregu
+%   nomor: '5'
+%   negara: International
+%   atribusi: IWYMIC 2009
+%   lisensi: CC
+%   asal: masuk/2026-12-20-iwymic-2009-beregu-ynph/gemini-code-1797809015197.txt
+%   ditambahkan: '2026-12-20'
+% asli: content/bank/masuk/2026-12-20-iwymic-2009-beregu-ynph/asli/iwymic-2009-beregu-5.txt
+% ---
+\begin{problem}
+In the diagram below, draw a continuous path that begins and ends at the same place and runs through every square exactly once without crossing itself, so that between two consecutive circles on the path, if those circles are the same colour, then they must be joined by one straight line segment and if they are different colours, then they must be joined by two straight line segments which form a right angle. (You may only move horizontally or vertically.)
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+ \draw[thick] (0,0) grid (8,8);
+
+ \foreach \r/\c in {2/3, 2/5, 3/1, 3/3, 3/8, 4/5, 4/7, 5/1, 7/3, 7/5, 7/6}
+ \fill (\c-0.5, 8-\r+0.5) circle (0.28);
+
+ \foreach \r/\c in {1/2, 1/5, 3/2, 3/7, 4/4, 5/5, 6/2, 6/4, 6/7, 8/3, 8/5, 8/7}
+ \draw[thick] (\c-0.5, 8-\r+0.5) circle (0.28);
+\end{tikzpicture}
+\end{center}
+\end{problem}

@@ -1,0 +1,15 @@
+Place the digits $1$ to $6$ in each of the rows and columns as well as the two diagonals such that no digit is repeated in a row, column or diagonal.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+  \draw[thick] (0,0) grid (6,6);
+  \node at (0.5,5.5) {$2$};
+  \node at (3.5,5.5) {$1$};
+  \node at (5.5,4.5) {$4$};
+  \node at (1.5,3.5) {$2$};
+  \node at (4.5,2.5) {$6$};
+  \node at (2.5,1.5) {$5$};
+  \node at (5.5,1.5) {$1$};
+  \node at (0.5,0.5) {$3$};
+\end{tikzpicture}
+\end{center}

@@ -1,0 +1,74 @@
+% ---
+% id: iwymic-2009-beregu-4
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2009 Beregu/4
+%   kompetisi: IWYMIC
+%   tahun: 2009
+%   peserta: beregu
+%   nomor: '4'
+%   negara: International
+%   atribusi: IWYMIC 2009
+%   lisensi: CC
+%   asal: masuk/2026-12-20-iwymic-2009-beregu-ynph/gemini-code-1797809015197.txt
+%   ditambahkan: '2026-12-20'
+% asli: content/bank/masuk/2026-12-20-iwymic-2009-beregu-ynph/asli/iwymic-2009-beregu-4.txt
+% ---
+\begin{problem}
+We have indicated the positions of three parking areas (indicated by the letter $P$) and seven squares (the shaded areas) on the map of this small town centre. Some of the streets only allow one-way traffic. This is shown by arrows which indicate the direction of traffic up to the first side street. Can you find a route that begins at one of the parking areas, passes through all the squares and ends at another parking area? Make sure that you do not visit any point, including intersection areas, on your route more than once.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+
+ \draw[line width=3.4mm, black, line cap=rect, line join=miter]
+ (0.55,0.55) -- (9.45,0.55) -- (9.45,7.35) -- (0.55,7.35) -- cycle;
+ \draw[line width=3.4mm, black, line cap=rect]
+ (0.55,3.95) -- (9.45,3.95)
+ (2.05,5.95) -- (7.95,5.95)
+ (2.05,3.95) -- (2.05,7.35)
+ (5.00,3.95) -- (5.00,7.35)
+ (6.50,3.95) -- (6.50,5.95)
+ (7.95,3.95) -- (7.95,7.35)
+ (3.35,0.55) -- (3.35,3.95)
+ (6.65,0.55) -- (6.65,3.95);
+
+ \draw[line width=3.4mm, black, line cap=butt]
+ (2.05,3.95) -- (2.05,3.30)
+ (5.00,3.95) -- (5.00,3.30)
+ (7.95,3.95) -- (7.95,3.30);
+
+ \draw[line width=2.4mm, white, line cap=rect, line join=miter]
+ (0.55,0.55) -- (9.45,0.55) -- (9.45,7.35) -- (0.55,7.35) -- cycle;
+ \draw[line width=2.4mm, white, line cap=rect]
+ (0.55,3.95) -- (9.45,3.95)
+ (2.05,5.95) -- (7.95,5.95)
+ (2.05,3.95) -- (2.05,7.35)
+ (5.00,3.95) -- (5.00,7.35)
+ (6.50,3.95) -- (6.50,5.95)
+ (7.95,3.95) -- (7.95,7.35)
+ (3.35,0.55) -- (3.35,3.95)
+ (6.65,0.55) -- (6.65,3.95);
+ \draw[line width=2.4mm, white, line cap=butt]
+ (2.05,3.95) -- (2.05,3.15)
+ (5.00,3.95) -- (5.00,3.15)
+ (7.95,3.95) -- (7.95,3.15);
+
+ \foreach \x in {2.05, 5.00, 7.95}{
+ \draw[thick] (\x-0.27,3.30) -- (\x-0.16,3.30);
+ \draw[thick] (\x+0.16,3.30) -- (\x+0.27,3.30);
+ }
+
+ \foreach \x/\y in {0.55/0.55, 9.45/0.55, 3.35/2.25, 6.65/2.25, 2.05/5.95, 7.95/5.95, 5.00/7.35}
+ \draw[thick, fill=gray!35] (\x-0.55,\y-0.55) rectangle (\x+0.55,\y+0.55);
+
+ \node at (2.05,2.55) {\large\bfseries\itshape P};
+ \node at (5.00,2.55) {\large\bfseries\itshape P};
+ \node at (7.95,2.55) {\large\bfseries\itshape P};
+
+ \draw[thick, -{Stealth[length=2mm,width=1.4mm]}] (0.55,1.85) -- (0.55,2.65);
+ \draw[thick, -{Stealth[length=2mm,width=1.4mm]}] (9.45,1.85) -- (9.45,2.65);
+ \draw[thick, -{Stealth[length=2mm,width=1.4mm]}] (5.00,6.18) -- (5.00,6.72);
+ \draw[thick, -{Stealth[length=2mm,width=1.4mm]}] (6.35,7.35) -- (5.75,7.35);
+\end{tikzpicture}
+\end{center}
+\end{problem}
