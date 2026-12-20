@@ -1,0 +1,13 @@
+Starting from the southwest corner $(0,0)$ of a $5\times 5$ net, an ant crawls along the lines towards the northeast corner $(5,5)$. It can only go east or north, but cannot get pass the four broken intersections at $(1,1)$, $(1,4)$, $(4,1)$ and $(4,4)$. What is the total number of different paths?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+  \draw[thick] (0,0) grid (5,5);
+  \foreach \x/\y in {1/1, 1/4, 4/1, 4/4}
+    \fill[gray!45] (\x,\y) circle (0.28);
+  \node[below left] at (0,0) {$(0,0)$};
+  \node[below right] at (5,0) {$(5,0)$};
+  \node[above left] at (0,5) {$(0,5)$};
+  \node[above right] at (5,5) {$(5,5)$};
+\end{tikzpicture}
+\end{center}

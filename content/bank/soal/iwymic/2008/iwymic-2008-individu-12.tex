@@ -1,0 +1,42 @@
+% ---
+% id: iwymic-2008-individu-12
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2008 Individu/12
+%   kompetisi: IWYMIC
+%   tahun: 2008
+%   peserta: individu
+%   nomor: '12'
+%   negara: International
+%   atribusi: IWYMIC 2008
+%   lisensi: CC
+%   asal: masuk/2026-12-20-iwymic-2008-individu-fwjd/gemini-code-1797808910484.txt
+%   ditambahkan: '2026-12-20'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-20-iwymic-2008-individu-fwjd/asli/iwymic-2008-individu-12.txt
+% ---
+\begin{problem}
+$ABC$ is an equilateral triangle, and $ABDE$ is a rectangle with $DE$ passing through $C$. If the circle touching all three sides of $\triangle ABC$ has radius $1$, what is the diameter of the circle passing through $A$, $B$, $D$ and $E$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+ \coordinate (A) at (-1.732,0);
+ \coordinate (B) at (1.732,0);
+ \coordinate (C) at (0,3);
+ \coordinate (D) at (1.732,3);
+ \coordinate (E) at (-1.732,3);
+
+ \draw[thick] (0,1.5) circle (2.291);
+ \draw[thick] (A) -- (B) -- (D) -- (E) -- cycle;
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (0,1) circle (1);
+
+ \node[below left] at (A) {$A$};
+ \node[below right] at (B) {$B$};
+ \node[above] at (C) {$C$};
+ \node[above right] at (D) {$D$};
+ \node[above left] at (E) {$E$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

@@ -1,0 +1,156 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,tikz,enumitem}
+\begin{document}
+
+\section*{IWYMIC 2008 Individual Contest}
+
+\begin{enumerate}[label={[\arabic*]}, widest=15, leftmargin=*, itemsep=1em]
+
+\item Starting from the southwest corner $(0,0)$ of a $5\times 5$ net, an ant crawls along the lines towards the northeast corner $(5,5)$. It can only go east or north, but cannot get pass the four broken intersections at $(1,1)$, $(1,4)$, $(4,1)$ and $(4,4)$. What is the total number of different paths?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+  \draw[thick] (0,0) grid (5,5);
+  \foreach \x/\y in {1/1, 1/4, 4/1, 4/4}
+    \fill[gray!45] (\x,\y) circle (0.28);
+  \node[below left] at (0,0) {$(0,0)$};
+  \node[below right] at (5,0) {$(5,0)$};
+  \node[above left] at (0,5) {$(0,5)$};
+  \node[above right] at (5,5) {$(5,5)$};
+\end{tikzpicture}
+\end{center}
+
+\item The positive integer $a-2$ is a divisor of $3a^2-2a+10$. What is the sum of all possible values of $a$?
+
+\item Let $a$, $b$ and $c$ be real numbers such that $a+b+c=11$ and
+\[
+\frac{1}{a+b}+\frac{1}{b+c}+\frac{1}{c+a}=\frac{13}{17}.
+\]
+What is the value of
+\[
+\frac{a}{b+c}+\frac{b}{c+a}+\frac{c}{a+b}?
+\]
+
+\item Let $x$ be any real number. What is the maximum real value of $\sqrt{2008-x}+\sqrt{x-2000}$?
+
+\item How many ten-digit numbers are there in which every digit is $2$ or $3$, and no two $3$s are adjacent?
+
+\item On a circle, there are $n$ ($n>3$) numbers with a total sum of $94$, such that each number is equal to the absolute value of the difference between the two numbers which follow it in clockwise order. What is the possible value of $n$?
+
+\item If the thousands digit of a four-digit perfect square is decreased by $3$ and its units digit is increased by $3$, the result is another four-digit perfect square. What is the original number?
+
+\item Each segment of the broken line $A\text{-}B\text{-}C\text{-}D$ is parallel to an edge of the rectangle, and it bisects the area of the rectangle. $E$ is a point on the perimeter of the rectangle such that $AE$ also bisects the area of the rectangle. If $AB=30$, $BC=24$ and $CD=10$, what is the length of $DE$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw[thick] (0,0) rectangle (5.2,4.0);
+  \coordinate (A) at (2.0,0);
+  \coordinate (B) at (2.0,3.0);
+  \coordinate (C) at (4.4,3.0);
+  \coordinate (D) at (4.4,4.0);
+  \coordinate (E) at (3.2,4.0);
+
+  \draw[thick] (A) -- (B) -- (C) -- (D);
+  \draw[thick, dashed] (A) -- (E);
+
+  \node[below] at (A) {$A$};
+  \node[above left] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[above] at (D) {$D$};
+  \node[above] at (E) {$E$};
+\end{tikzpicture}
+\end{center}
+
+\item Let $f(x)=ax^2-c$, where $a$ and $c$ are real numbers satisfying $-4\le f(1)\le -1$ and $-1\le f(2)\le 2$. What is the maximum value of $f(8)$?
+
+\item Two vertical mirrors facing each other form a $30^\circ$ angle. A horizontal light beam from source $S$ parallel to the mirror $WV$ strikes the mirror $UV$ at $A$, reflects to strike the mirror $WV$ at $B$, and reflects to strike the mirror $UV$ at $C$. After that, it goes back to $S$. If $SA=AV=1$, what is the total distance covered by the light beam?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  \coordinate (S) at (-5.225,1.400);
+  \coordinate (U) at (-3.274,1.890);
+  \coordinate (A) at (-2.425,1.400);
+  \coordinate (C) at (-1.212,0.700);
+  \coordinate (V) at (0.000,0.000);
+  \coordinate (W) at (-4.900,0.000);
+  \coordinate (B) at (-1.617,0.000);
+
+  \draw[very thick] (U) -- (V) -- (W);
+  \draw[thick] (S) -- (A) -- (B) -- (C);
+
+  \node[left] at (S) {$S$};
+  \node[above left] at (U) {$U$};
+  \node[above right] at (A) {$A$};
+  \node[above right] at (C) {$C$};
+  \node[left] at (W) {$W$};
+  \node[below] at (B) {$B$};
+  \node[right] at (V) {$V$};
+\end{tikzpicture}
+\end{center}
+
+\item Let $n$ be a positive integer such that $n^2-n+11$ is the product of four prime numbers, some of which may be the same. What is the minimum value of $n$?
+
+\item $ABC$ is an equilateral triangle, and $ABDE$ is a rectangle with $DE$ passing through $C$. If the circle touching all three sides of $\triangle ABC$ has radius $1$, what is the diameter of the circle passing through $A$, $B$, $D$ and $E$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (A) at (-1.732,0);
+  \coordinate (B) at (1.732,0);
+  \coordinate (C) at (0,3);
+  \coordinate (D) at (1.732,3);
+  \coordinate (E) at (-1.732,3);
+
+  \draw[thick] (0,1.5) circle (2.291);
+  \draw[thick] (A) -- (B) -- (D) -- (E) -- cycle;
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (0,1) circle (1);
+
+  \node[below left] at (A) {$A$};
+  \node[below right] at (B) {$B$};
+  \node[above] at (C) {$C$};
+  \node[above right] at (D) {$D$};
+  \node[above left] at (E) {$E$};
+\end{tikzpicture}
+\end{center}
+
+\item In the expression
+\[
+\left[\sqrt{2008+\sqrt{2008+\sqrt{2008+\cdots+\sqrt{2008}}}}\right]
+\]
+the number $2008$ appears $2008$ times, and $[x]$ stands for the greatest integer not exceeding $x$. What is the value of this expression?
+
+\item In the triangle $ABC$, $\angle ABC=60^\circ$. $O$ is its circumcentre and $H$ is its orthocentre. $D$ is a point on $BC$ such that $BD=BH$. $E$ is a point on $AB$ such that $BE=BO$. If $BO=1$, what is the area of the triangle $BDE$? (The orthocenter is the intersection of the lines from each vertex of the triangle making a perpendicular with its opposite sides. The circumcenter is the center of the circle passing through each vertex of the triangle.)
+
+\begin{center}
+\begin{tikzpicture}[scale=0.98]
+  \coordinate (A) at (2.156,3.735);
+  \coordinate (B) at (0.000,0.000);
+  \coordinate (C) at (4.971,0.000);
+  \coordinate (O) at (2.485,1.055);
+  \coordinate (H) at (2.156,1.625);
+  \coordinate (D) at (2.700,0.000);
+  \coordinate (E) at (1.350,2.338);
+
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (D) -- (E);
+  \draw[thick] (B) -- (H);
+  \draw[thick] (B) -- (O);
+
+  \fill (O) circle (2pt);
+  \fill (H) circle (2pt);
+
+  \node[above] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[below] at (D) {$D$};
+  \node[above left] at (E) {$E$};
+  \node[above right] at (O) {$O$};
+  \node[above] at (H) {$H$};
+\end{tikzpicture}
+\end{center}
+
+\item Let $t$ be a positive integer such that $2^t=a^b\pm 1$ for some integers $a$ and $b$, each greater than $1$. What are all the possible values of $t$?
+
+\end{enumerate}
+
+\end{document}

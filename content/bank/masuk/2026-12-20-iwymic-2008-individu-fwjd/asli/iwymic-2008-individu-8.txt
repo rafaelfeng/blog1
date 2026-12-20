@@ -1,0 +1,21 @@
+Each segment of the broken line $A\text{-}B\text{-}C\text{-}D$ is parallel to an edge of the rectangle, and it bisects the area of the rectangle. $E$ is a point on the perimeter of the rectangle such that $AE$ also bisects the area of the rectangle. If $AB=30$, $BC=24$ and $CD=10$, what is the length of $DE$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw[thick] (0,0) rectangle (5.2,4.0);
+  \coordinate (A) at (2.0,0);
+  \coordinate (B) at (2.0,3.0);
+  \coordinate (C) at (4.4,3.0);
+  \coordinate (D) at (4.4,4.0);
+  \coordinate (E) at (3.2,4.0);
+
+  \draw[thick] (A) -- (B) -- (C) -- (D);
+  \draw[thick, dashed] (A) -- (E);
+
+  \node[below] at (A) {$A$};
+  \node[above left] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[above] at (D) {$D$};
+  \node[above] at (E) {$E$};
+\end{tikzpicture}
+\end{center}
