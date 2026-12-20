@@ -1,0 +1,45 @@
+% ---
+% id: iwymic-2006-beregu-9
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2006 Beregu/9
+%   kompetisi: IWYMIC
+%   tahun: 2006
+%   peserta: beregu
+%   nomor: '9'
+%   negara: International
+%   atribusi: IWYMIC 2006
+%   lisensi: CC
+%   asal: masuk/2026-12-20-iwymic-2006-beregu-qowp/gemini-code-1797808648280.txt
+%   ditambahkan: '2026-12-20'
+% asli: content/bank/masuk/2026-12-20-iwymic-2006-beregu-qowp/asli/iwymic-2006-beregu-9.txt
+% ---
+\begin{problem}
+$ABC$ and $PQR$ are both equilateral triangles of area $1$. The centre $M$ of $PQR$ lies on the perimeter of $ABC$. Determine the minimal area of the intersection of the two triangles.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+ \coordinate (A) at (1.500,2.598);
+ \coordinate (B) at (0.000,0.000);
+ \coordinate (C) at (3.000,0.000);
+ \coordinate (M) at (2.280,0.000);
+ \coordinate (P) at (0.915,1.066);
+ \coordinate (Q) at (2.039,-1.715);
+ \coordinate (R) at (3.886,0.649);
+
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (P) -- (Q) -- (R) -- cycle;
+
+ \foreach \p in {A,B,C,M,P,Q,R}
+ \fill (\p) circle (1.5pt);
+
+ \node[above] at (A) {$A$};
+ \node[left] at (B) {$B$};
+ \node[right] at (C) {$C$};
+ \node[below] at (M) {$M$};
+ \node[left] at (P) {$P$};
+ \node[below] at (Q) {$Q$};
+ \node[right] at (R) {$R$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

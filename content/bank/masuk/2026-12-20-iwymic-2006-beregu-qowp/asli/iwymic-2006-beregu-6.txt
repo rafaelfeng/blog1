@@ -1,0 +1,5 @@
+Alice and Betty play the following game on an $n\times n$ board. Starting with Alice, they alternately put either $0$ or $1$ into any of the blank squares. When all the squares have been filled, Betty wins if the sum of all the numbers in each row is even. Otherwise, Alice wins.
+\begin{enumerate}[label={(\alph*)}, itemsep=0.25em]
+  \item Which player has a winning strategy when $n=2006$?
+  \item Answer the question in (a) for an arbitrary positive integer $n$.
+\end{enumerate}
