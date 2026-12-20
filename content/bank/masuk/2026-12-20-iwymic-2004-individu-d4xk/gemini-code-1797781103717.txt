@@ -1,0 +1,95 @@
+\documentclass{article}
+\begin{document}
+\section*{IWYMIC 2004 Individual Contest}
+
+\begin{problem}[1]
+Let $O_{1}$, $O_{2}$ be the centers of circles $C_{1}$, $C_{2}$ in a plane respectively, and the circles meet at two distinct points $A$, $B$. Line $O_{1}A$ meets the circle $C_{1}$ at point $P_{1}$, and line $O_{2}A$ meets the circle $C_{2}$ at point $P_{2}$. Determine the maximum number of points lying in a circle among these $6$ points $A$, $B$, $O_{1}$, $O_{2}$, $P_{1}$ and $P_{2}$.
+\end{problem}
+
+\begin{problem}[2]
+Suppose that $a$, $b$, $c$ are real numbers satisfying $a^{2}+b^{2}+c^{2}=1$ and $a^{3}+b^{3}+c^{3}=1$. Find all possible value(s) of $a+b+c$.
+\end{problem}
+
+\begin{problem}[3]
+In triangle $ABC$ as shown in the figure below, $AB=30$, $AC=32$. $D$ is a point on $AB$, $E$ is a point on $AC$, $F$ is a point on $AD$ and $G$ is a point on $AE$, such that triangles $BCD$, $CDE$, $DEF$, $EFG$ and $AFG$ have the same area. Find the length of $FD$.
+% Diagram for Problem 3 was not present in the attached PDF.
+\end{problem}
+
+\begin{problem}[4]
+The plate number of each truck is a $7$-digit number. None of $7$ digits starts with zero. Each of the following digits: $0$, $1$, $2$, $3$, $5$, $6$, $7$ and $9$ can be used only once in a plate, but $6$ and $9$ cannot both occur in the same plate. The plates are released in ascending order (from smallest number to largest number), and no two plates have the same numbers. So the first two numbers to the last one are listed as follows: $1023567$, $1023576$, $\ldots$, $9753210$. What is the plate number of the $7{,}000\text{th}$ truck?
+\end{problem}
+
+\begin{problem}[5]
+Determine the number of ordered pairs $(x,y)$ of positive integers satisfying the equation $x^{2}+y^{2}-16y=2004$.
+\end{problem}
+
+\begin{problem}[6]
+There are plenty of $2\times 5$, $1\times 3$ small rectangles, it is possible to form new rectangles without overlapping any of these small rectangles. Determine all the ordered pairs $(m,n)$ of positive integers where $2\le m\le n$, so that no $m\times n$ rectangle will be formed.
+\end{problem}
+
+\begin{problem}[7]
+Fill nine integers from $1$ to $9$ into the cells of the following $3\times 3$ table, one number in each cell, so that in the following $6$ squares (see figure below) formed by the entries labeled with $*$ in the table, the sum of the $4$ entries in each square are all equal.
+% Diagram for Problem 7 was not present in the attached PDF.
+\end{problem}
+
+\begin{problem}[8]
+A father distributes $83$ diamonds to his $5$ sons according to the following rules:
+(i) no diamond is to be cut;
+(ii) no two sons are to receive the same number of diamonds;
+(iii) none of the differences between the numbers of diamonds received by any two sons is to be the same;
+(iv) Any $3$ sons receive more than half of total diamonds.
+Give an example how the father distribute the diamonds to his $5$ sons.
+\end{problem}
+
+\begin{problem}[9]
+There are $16$ points in a $4\times 4$ grid as shown in the figure. Determine the largest integer $n$ so that for any $n$ points chosen from these $16$ points, none $3$ of them can form an isosceles triangle.
+\begin{center}
+\begin{tikzpicture}[scale=1.35]
+  \foreach \x in {0,1,2,3} {
+    \foreach \y in {0,1,2,3} {
+      \fill (\x,\y) circle (2pt);
+    }
+  }
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem}[10]
+Given positive integers $x$ and $y$, both greater than $1$, but not necessarily different. The product $xy$ is written on Albert's hat, and the sum $x+y$ is written on Bill's hat. They can not see the numbers on their own hat. Then they take turns to make the statement as follows:
+Bill: ``I don't know the number on my hat.''
+Albert: ``I don't know the number on my hat.''
+Bill: ``I don't know the number on my hat.''
+Albert: ``Now, I know the number on my hat.''
+Given both of them are smart guys and won't lie, determine the numbers written on their hats.
+\end{problem}
+
+\begin{problem}[11]
+Find all real number(s) $x$ satisfying the equation $\{(x+1)^{3}\}=x^{3}$ where $\{y\}$ denotes the fractional part of $y$, for example $\{3.1416\ldots\}=0.1416\ldots$.
+\end{problem}
+
+\begin{problem}[12]
+Determine the minimum value of the expression
+\[
+x^{2}+y^{2}+5z^{2}-xy-3yz-xz+3x-4y+7z
+\]
+where $x$, $y$ and $z$ are real numbers.
+\end{problem}
+
+\begin{problem}[13]
+A sequence $(x_{1},x_{2},\dots,x_{m})$ of $m$ terms is called an OE-sequence if the following two conditions are satisfied:
+a. for any positive integer $1\le i\le m-1$, we have $x_{i}\le x_{i+1}$;
+b. all the odd numbered terms $x_{1}$, $x_{3}$, $x_{5}$, $\dots$ are odd integer, and all the even numbered terms $x_{2}$, $x_{4}$, $x_{6}$, $\dots$ are even integer.
+For instance, there are only $7$ OE-sequences in which the largest term is at most $4$, namely, $(1)$, $(3)$, $(1,2)$, $(1,4)$, $(3,4)$, $(1,2,3)$ and $(1,2,3,4)$.
+How many OE-sequences are there in which the largest terms are at most $20$? Explain your answer.
+\end{problem}
+
+\begin{problem}[14]
+Suppose the lengths of the three sides of $\triangle ABC$ are $9$, $12$ and $15$ respectively. Divide each side into $n$ ($\ge 2$) segments of equal length, with $n-1$ division points, and let $S$ be the sum of the square of the distances from each of $3$ vertices of $\triangle ABC$ to the $n-1$ division points lying on its opposite side.
+If $S$ is an integer, find all possible positive integer $n$, with detailed answers.
+\end{problem}
+
+\begin{problem}[15]
+Let $ABC$ be an acute triangle with $AB=c$, $BC=a$, $CA=b$. If $D$ is a point on the side $BC$, $E$ and $F$ are the foot of perpendicular from $D$ to the sides $AB$ and $AC$ respectively. Lines $BF$ and $CE$ meet at point $P$. If $AP$ is perpendicular to $BC$, find the length of $BD$ in terms of $a$, $b$, $c$, and prove that your answer is correct.
+\end{problem}
+
+\end{document}

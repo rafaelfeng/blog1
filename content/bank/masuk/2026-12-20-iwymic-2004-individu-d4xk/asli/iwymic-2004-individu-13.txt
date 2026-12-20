@@ -1,0 +1,5 @@
+A sequence $(x_{1},x_{2},\dots,x_{m})$ of $m$ terms is called an OE-sequence if the following two conditions are satisfied:
+a. for any positive integer $1\le i\le m-1$, we have $x_{i}\le x_{i+1}$;
+b. all the odd numbered terms $x_{1}$, $x_{3}$, $x_{5}$, $\dots$ are odd integer, and all the even numbered terms $x_{2}$, $x_{4}$, $x_{6}$, $\dots$ are even integer.
+For instance, there are only $7$ OE-sequences in which the largest term is at most $4$, namely, $(1)$, $(3)$, $(1,2)$, $(1,4)$, $(3,4)$, $(1,2,3)$ and $(1,2,3,4)$.
+How many OE-sequences are there in which the largest terms are at most $20$? Explain your answer.

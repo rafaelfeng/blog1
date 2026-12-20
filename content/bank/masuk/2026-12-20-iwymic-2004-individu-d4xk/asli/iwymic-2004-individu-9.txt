@@ -1,0 +1,10 @@
+There are $16$ points in a $4\times 4$ grid as shown in the figure. Determine the largest integer $n$ so that for any $n$ points chosen from these $16$ points, none $3$ of them can form an isosceles triangle.
+\begin{center}
+\begin{tikzpicture}[scale=1.35]
+  \foreach \x in {0,1,2,3} {
+    \foreach \y in {0,1,2,3} {
+      \fill (\x,\y) circle (2pt);
+    }
+  }
+\end{tikzpicture}
+\end{center}
