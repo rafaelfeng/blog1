@@ -130,10 +130,16 @@ async function ask(parts, { key, model = DEFAULT_MODEL, fetchImpl = globalThis.f
         const asked = info ? parseFloat(info.retryDelay) * 1000 : 0;
         last = `${m}: HTTP ${res.status}${msg ? ' ' + msg.split('\n')[0].slice(0, 120) : ''}`;
         // used up for the day (or a model the plan does not include): waiting does not help
-        if (res.status === 429 && (/limit: 0\b|per day|PerDay/i.test(msg + JSON.stringify(err.error || {})) || asked > 5 * 60000)) { spent.add(`${m}|${k}`); break; }
+        if (res.status === 429 && (/limit: 0\b|per day|PerDay/i.test(msg + JSON.stringify(err.error || {})) || asked > 5 * 60000)) {
+          spent.add(`${m}|${k}`);
+          if (process.env.GEMINI_LOG) console.error(`  gemini ${m}: kuota harian habis untuk kunci ${keys.indexOf(k) + 1}`);
+          break;
+        }
         // overloaded for a while: another model
         if (res.status >= 500 && ++busy >= 3) break;
-        await sleep(Math.min(Math.max(asked, wait * 2 ** t), 90000));
+        const ms = Math.min(Math.max(asked, wait * 2 ** t), 90000);
+        if (process.env.GEMINI_LOG) console.error(`  gemini ${m}: HTTP ${res.status}, tunggu ${Math.round(ms / 1000)} dtk`);
+        await sleep(ms);
         continue;
       }
       const data = await res.json().catch(() => ({}));

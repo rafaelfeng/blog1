@@ -578,7 +578,8 @@
     var flags = [];
     if (p.rumus) flags.push('rumus');
     var plain = p.statement.replace(/\$[^$]*\$/g, ' x ');
-    if (/(gambar|figure|diagram|pictured|shown below|di bawah ini|berikut ini)/i.test(plain)) flags.push('gambar');
+    // a picture is mentioned but none came along (a TikZ picture needs no check: it was compiled)
+    if (/(gambar|figure|diagram|pictured|shown below|di bawah ini|berikut ini)/i.test(plain) && !/\\begin\{tikzpicture\}|\\includegraphics/.test(p.statement)) flags.push('gambar');
     if (p.statement.replace(/\s/g, '').length < 25) flags.push('pendek');
     if (!balanced(p.statement) || !balanced(p.solution)) flags.push('kurung');
     if (/\\(?!(?:frac|dfrac|tfrac|sqrt|le|ge|ne|cdot|times|div|angle|triangle|pi|infty|in|notin|sum|prod|equiv|pmod|bmod|mod|lfloor|rfloor|lceil|rceil|cap|cup|subset|subseteq|to|forall|exists|pm|mp|dots|ldots|cdots|parallel|perp|sim|cong|approx|mid|nmid|circ|mathbb|mathrm|text|textbf|textit|emph|left|right|big|Big|alpha|beta|gamma|delta|varepsilon|epsilon|theta|lambda|mu|sigma|tau|varphi|phi|omega|Gamma|Delta|Omega|rho|psi|chi|xi|eta|zeta|kappa|nu|emptyset|Rightarrow|Leftrightarrow|implies|iff|overline|underline|binom|gcd|lcm|log|ln|sin|cos|tan|max|min|operatorname|quad|qquad|item|begin|end|label|ref|cdotp|vdots|ddots|hat|bar|vec|dot|ell|prime|neq|leq|geq|over|choose|displaystyle|tfrac|boxed|square|blacksquare|qed|not|setminus|times|oplus|otimes|Box|lvert|rvert|lVert|rVert|langle|rangle|backslash|mathcal|mathfrak|mathbf|textrm|hline|hfill|qquad|par|\\|,|;|!|\{|\}|\[|\]|\(|\)|\s))[A-Za-z]+/.test((p.statement + p.solution).replace(/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g, ''))) flags.push('makro');

@@ -1,11 +1,13 @@
 Balairung sebuah istana berbentuk segi-6 beraturan dengan panjang sisi 6 meter. Lantai balairung tersebut ditutupi dengan ubin-ubin keramik berbentuk segitiga samasisi dengan panjang sisi 50 cm. Setiap ubin keramik dibagi ke dalam 3 daerah segitiga yang kongruen, lihat gambar. Setiap daerah segitiga diberi satu warna tertentu sehingga setiap ubin memiliki tiga warna berbeda. Raja menginginkan agar tidak ada dua ubin yang memiliki pola warna sama. Paling sedikit berapa warna yang diperlukan ?
 
-
-
-
-
-
-
-
-
+\begin{center}
+\begin{tikzpicture}[scale=0.4]
+  \coordinate (A) at (-3,0);
+  \coordinate (B) at (3,0);
+  \coordinate (C) at (0,{3*sqrt(3)});
+  \coordinate (O) at (0,{sqrt(3)});
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (A) -- (O) (B) -- (O) (C) -- (O);
+\end{tikzpicture}
+\end{center}
   \vspace{1cm}

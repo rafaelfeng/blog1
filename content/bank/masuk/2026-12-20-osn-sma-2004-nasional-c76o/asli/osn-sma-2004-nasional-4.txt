@@ -1,11 +1,13 @@
 Lingkaran yang berbeda bentuk disusun sebagai berikut:
 
-
-
-
-
-
-
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+  \draw[thick] (0,2) circle (2);
+  \draw[thick] (0,-2) circle (2);
+  \draw[thick] (4.2928,1.7506) circle (2.3);
+  \draw[thick] (3.7409,-2.2616) circle (1.75);
+\end{tikzpicture}
+\end{center}
 
 Buktikan bahwa ada lingkaran yang melewati keempat titik singgung keempat lingkaran.
 \subsubsection*{Hari Kedua}

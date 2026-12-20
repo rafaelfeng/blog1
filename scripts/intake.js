@@ -166,16 +166,6 @@ async function processBatch(dir, { again, terbit, gemini }) {
   const kept = mine.filter((p) => edited.has(p.file));
   const existing = all.filter((p) => !replaced.includes(p) && !kept.includes(p)).map((p) => ({ id: p.meta.id, statement: p.statement }));
   report.ganti = {};
-  if (again) {
-    // pictures of the old conversion: made again below
-    const gdir = path.join(ROOT, 'content', 'bank', 'gambar', 'masuk', batch);
-    const keepPics = new Set(kept.map((p) => (fs.readFileSync(path.join(ROOT, p.file), 'utf8').match(/masuk\/[^}\s)]+\.(?:png|svg)/g) || [])).flat());
-    if (fs.existsSync(gdir)) for (const f of fs.readdirSync(gdir)) if (!keepPics.has(`masuk/${batch}/${f}`)) fs.rmSync(path.join(gdir, f));
-    for (const f of fs.existsSync(path.join(dir, 'asli')) ? fs.readdirSync(path.join(dir, 'asli')) : []) {
-      if (!kept.some((p) => `${p.meta.id}.txt` === f)) fs.rmSync(path.join(dir, 'asli', f));
-    }
-  }
-
   const results = [];
   for (const name of fs.readdirSync(dir).sort()) {
     const file = path.join(dir, name);
@@ -262,6 +252,17 @@ async function processBatch(dir, { again, terbit, gemini }) {
   }
   // the old drafts go only now, after the new conversion worked (a run that stops halfway loses nothing)
   for (const p of replaced) fs.rmSync(path.join(ROOT, p.file), { force: true });
+  if (again) {
+    // pictures and source texts of the old conversion that no draft uses any more
+    const used = new Set(kept.map((p) => fs.readFileSync(path.join(ROOT, p.file), 'utf8'))
+      .concat(final.map((d) => [d.statement, d.english, d.solution].concat(d.hints || []).join('\n')))
+      .map((t) => t.match(/masuk\/[^}\s)]+\.(?:png|svg|jpe?g)/g) || []).flat());
+    const gdir = path.join(ROOT, 'content', 'bank', 'gambar', 'masuk', batch);
+    if (fs.existsSync(gdir)) for (const f of fs.readdirSync(gdir)) if (!used.has(`masuk/${batch}/${f}`)) fs.rmSync(path.join(gdir, f));
+    for (const f of fs.existsSync(path.join(dir, 'asli')) ? fs.readdirSync(path.join(dir, 'asli')) : []) {
+      if (!kept.some((p) => `${p.meta.id}.txt` === f)) fs.rmSync(path.join(dir, 'asli', f));
+    }
+  }
   fs.mkdirSync(path.join(dir, 'asli'), { recursive: true });
   for (const d of final) {
     const asli = path.join(dir, 'asli', `${d.meta.id}.txt`);
