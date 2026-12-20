@@ -1,0 +1,18 @@
+A square $ABCD$ circumscribed a circle and two semicircles each with radius $1\text{ cm}$. As shown in the diagram, the circle and two semicircles touch each other, and two sides of the square touch the circle also. Find, in $\text{cm}^2$, the area of the square $ABCD$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \begin{scope}
+    \clip (0,0) rectangle (2.932,2.932);
+    \filldraw[thick, fill=gray!35] (1,1) circle (1);
+    \filldraw[thick, fill=gray!35] (1.518,2.932) circle (1);
+    \filldraw[thick, fill=gray!35] (2.932,1.518) circle (1);
+  \end{scope}
+  \draw[thick] (0,0) rectangle (2.932,2.932);
+
+  \node[below left] at (0,0) {$A$};
+  \node[below right] at (2.932,0) {$B$};
+  \node[above right] at (2.932,2.932) {$C$};
+  \node[above left] at (0,2.932) {$D$};
+\end{tikzpicture}
+\end{center}

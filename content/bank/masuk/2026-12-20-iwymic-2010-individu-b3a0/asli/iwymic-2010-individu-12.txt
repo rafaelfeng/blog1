@@ -1,0 +1,15 @@
+An animal shelter consists of five cages in a row, labelled from left to right as shown in the diagram below. There is one animal in each cage.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Red & Silver & Brown & White & Gray \\
+\hline
+Wolf & Lion & Fox & Cow & Horse \\
+\hline
+\end{tabular}
+\end{center}
+
+The five animals are indeed a wolf, a lion, a fox, a cow and a horse, and their colours are indeed red, silver, brown, white and gray. However, none of the labels matches any of the animals (For instance, the wolf is not red). Moreover, no animal is in or next to a cage whose label either matches its type or its colour. If the horse is not in the middle cage, what is the colour of the horse?
+
+(Note: Write R for red, S for silver, B for Brown, W for white and G for Gray.)

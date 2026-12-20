@@ -1,0 +1,105 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,tikz,enumitem}
+\begin{document}
+
+\section*{IWYMIC 2010 Individual Contest}
+
+\subsection*{Section A}
+
+\begin{enumerate}[label={[\arabic*]}, widest=12, leftmargin=*, itemsep=1em]
+
+\item Real numbers $p$, $q$, $r$ satisfy the equations
+\[
+p+q+r=26 \qquad\text{and}\qquad \frac{1}{p}+\frac{1}{q}+\frac{1}{r}=31.
+\]
+Find the value of $\dfrac{p}{q}+\dfrac{q}{r}+\dfrac{r}{p}+\dfrac{p}{r}+\dfrac{r}{q}+\dfrac{q}{p}$.
+
+\item At a charity dinner, each person consumed half a plate of rice, a third of a plate of vegetables and a quarter of a plate of meat. Overall, $65$ plates of food were served. What is the number of people at the charity dinner?
+
+\item How many triples $(x,y,z)$ of positive integers satisfy $xyz=3^{2010}$ and $x\le y\le z<x+y$?
+
+\item $E$ is a point on the side $BC$ of a rectangle $ABCD$ such that if a fold is made along $AE$, as shown in the diagram below, the vertex $B$ coincides with a point $F$ on the side $CD$. If $AD=16\text{ cm}$ and $BE=10\text{ cm}$, what is the length of $AE$, in cm?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (4,0);
+  \coordinate (C) at (4,3.2);
+  \coordinate (D) at (0,3.2);
+  \coordinate (E) at (4,2.0);
+  \coordinate (F) at (2.4,3.2);
+
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (A) -- (E) -- (F) -- cycle;
+
+  \node[below left] at (A) {$A$};
+  \node[below right] at (B) {$B$};
+  \node[above right] at (C) {$C$};
+  \node[above left] at (D) {$D$};
+  \node[right] at (E) {$E$};
+  \node[above] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+
+\item What is the smallest four-digit number which has exactly $14$ positive divisors (including $1$ and itself), such that the units digit of one of its prime divisors is $3$?
+
+\item Let $f(x)$ be a fourth-degree polynomial. $f(t)$ stands for the value of this polynomial while $x=t$. If $f(1)=f(2)=f(3)=0$, $f(4)=6$, $f(5)=72$, what's the last digit of the value of $f(2010)$?
+
+\item A square $ABCD$ circumscribed a circle and two semicircles each with radius $1\text{ cm}$. As shown in the diagram, the circle and two semicircles touch each other, and two sides of the square touch the circle also. Find, in $\text{cm}^2$, the area of the square $ABCD$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \begin{scope}
+    \clip (0,0) rectangle (2.932,2.932);
+    \filldraw[thick, fill=gray!35] (1,1) circle (1);
+    \filldraw[thick, fill=gray!35] (1.518,2.932) circle (1);
+    \filldraw[thick, fill=gray!35] (2.932,1.518) circle (1);
+  \end{scope}
+  \draw[thick] (0,0) rectangle (2.932,2.932);
+
+  \node[below left] at (0,0) {$A$};
+  \node[below right] at (2.932,0) {$B$};
+  \node[above right] at (2.932,2.932) {$C$};
+  \node[above left] at (0,2.932) {$D$};
+\end{tikzpicture}
+\end{center}
+
+\item Let $p$ and $q$ be prime numbers such that $p^3+q^3+1=p^2q^2$. What is the maximum value of $p+q$?
+
+\item The sum of $n$ positive integers, not necessarily distinct, is $100$. The sum of any $7$ of them is less than $15$. What is the minimum value of $n$?
+
+\item $P$ is a point inside triangle $ABC$ such that $\angle ABP=20^\circ$, $\angle PBC=10^\circ$, $\angle ACP=20^\circ$ and $\angle PCB=30^\circ$. Determine $\angle CAP$, in degree.
+
+\item A farmer has $100$ pigs and $100$ chickens. He has four yards each having square shape and forming together $2\times 2$ grid. Farmer wants to distribute his animals into the yards in such way that first row has $120$ heads, second row has $300$ legs and first column has $100$ heads, second column has $320$ legs. How many different ways of doing this?
+
+\item An animal shelter consists of five cages in a row, labelled from left to right as shown in the diagram below. There is one animal in each cage.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Red & Silver & Brown & White & Gray \\
+\hline
+Wolf & Lion & Fox & Cow & Horse \\
+\hline
+\end{tabular}
+\end{center}
+
+The five animals are indeed a wolf, a lion, a fox, a cow and a horse, and their colours are indeed red, silver, brown, white and gray. However, none of the labels matches any of the animals (For instance, the wolf is not red). Moreover, no animal is in or next to a cage whose label either matches its type or its colour. If the horse is not in the middle cage, what is the colour of the horse?
+
+(Note: Write R for red, S for silver, B for Brown, W for white and G for Gray.)
+
+\end{enumerate}
+
+\subsection*{Section B}
+
+\begin{enumerate}[label={[\arabic*]}, widest=3, leftmargin=*, itemsep=1em]
+
+\item Point $A$ and $B$ lie on the sides of a square, segment $AB$ divides the square into two polygons each of which has an inscribed circle. One of the circles has radius $6\text{ cm}$ while the other one is larger. What is the difference, in cm, between the side length of the square and twice the length of segment $AB$?
+
+\item A small bag of candy contains $6$ pieces. A medium bag of candy contains $9$ pieces. A large bag of candy contains $20$ pieces. If we buy candy in bags only, what is the largest number of pieces of candies which we cannot obtain exactly?
+
+\item There is a list of numbers $a_1, a_2, \ldots, a_{2010}$. For $1\le n\le 2010$, where $n$ is positive integer, let $S_n=a_1+a_2+\cdots+a_n$. If $a_1=2010$ and $S_n=n^2a_n$ for all $n$, what is the value of $a_{2010}$?
+
+\end{enumerate}
+
+\end{document}

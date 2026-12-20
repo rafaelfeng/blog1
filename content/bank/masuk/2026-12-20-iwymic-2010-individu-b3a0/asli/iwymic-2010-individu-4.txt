@@ -1,0 +1,22 @@
+$E$ is a point on the side $BC$ of a rectangle $ABCD$ such that if a fold is made along $AE$, as shown in the diagram below, the vertex $B$ coincides with a point $F$ on the side $CD$. If $AD=16\text{ cm}$ and $BE=10\text{ cm}$, what is the length of $AE$, in cm?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (4,0);
+  \coordinate (C) at (4,3.2);
+  \coordinate (D) at (0,3.2);
+  \coordinate (E) at (4,2.0);
+  \coordinate (F) at (2.4,3.2);
+
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (A) -- (E) -- (F) -- cycle;
+
+  \node[below left] at (A) {$A$};
+  \node[below right] at (B) {$B$};
+  \node[above right] at (C) {$C$};
+  \node[above left] at (D) {$D$};
+  \node[right] at (E) {$E$};
+  \node[above] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
