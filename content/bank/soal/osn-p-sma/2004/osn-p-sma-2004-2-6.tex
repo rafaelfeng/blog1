@@ -1,0 +1,35 @@
+% ---
+% id: osn-p-sma-2004-2-6
+% status: tinjau
+% sumber:
+%   label: OSN-P SMA 2004 2/6
+%   kompetisi: OSN-P SMA
+%   tahun: 2004
+%   babak: '2'
+%   nomor: '6'
+%   negara: Indonesia
+%   atribusi: OSN-P SMA 2004
+%   lisensi: CC
+%   asal: masuk/2026-12-20-osn-p-sma-2004-2-0g49/soal-osn-tingkat-provinsi-matematika-sma-2004.tex
+%   ditambahkan: '2026-12-20'
+% asli: content/bank/masuk/2026-12-20-osn-p-sma-2004-2-0g49/asli/osn-p-sma-2004-2-6.txt
+% ---
+\begin{problem}
+Diberikan berturut-turut (dari kiri ke kanan) gambar-gambar pertama, kedua dan ketiga dari suatu barisan gambar. Berapakah banyaknya bulatan hitam pada gambar ke-n?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\foreach \s/\ox in {3/0,4/5.5,5/12} {
+ \foreach \i in {1,...,\s} {
+ \foreach \j in {1,...,\i} {
+ \draw ({(\j-\i/2)*0.8+\ox},{-(\i-1)*0.7}) circle (0.12);
+ }
+ }
+ \foreach \i in {1,...,\s} {
+ \fill ({(1-\i/2)*0.8+\ox},{-(\i-1)*0.7}) circle (0.12);
+ \fill ({(\i-\i/2)*0.8+\ox},{-(\i-1)*0.7}) circle (0.12);
+ }
+}
+\end{tikzpicture}
+\end{center}
+\end{problem}
