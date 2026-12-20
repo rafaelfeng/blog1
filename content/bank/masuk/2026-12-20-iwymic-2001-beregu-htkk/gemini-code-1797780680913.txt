@@ -1,0 +1,94 @@
+\documentclass{article}
+\begin{document}
+\section*{IWYMIC 2001 Team Contest}
+
+\begin{problem}[1]
+Fill in the numbers $1$ to $16$ on the vertices of two cubes, one number on each vertex with no repetition, such that the sum of the numbers on the four vertices of each face is the same.
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \foreach \dx in {0, 3.2} {
+    \coordinate (A) at (\dx+0,0);
+    \coordinate (B) at (\dx+1.8,0);
+    \coordinate (C) at (\dx+1.8,1.8);
+    \coordinate (D) at (\dx+0,1.8);
+    \coordinate (E) at (\dx+0.65,0.55);
+    \coordinate (F) at (\dx+2.45,0.55);
+    \coordinate (G) at (\dx+2.45,2.35);
+    \coordinate (H) at (\dx+0.65,2.35);
+    \draw[gbA,dashed] (A) -- (E) -- (F);
+    \draw[gbA,dashed] (E) -- (H);
+    \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw[thick] (D) -- (H) -- (G) -- (C);
+    \draw[thick] (B) -- (F) -- (G);
+    \foreach \pt in {A,B,C,D,E,F,G,H} {
+      \draw[thick,fill=white] (\pt) circle (0.16);
+    }
+  }
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem}[2]
+Arrange the numbers $1$ to $20$ in a circle such that the sum of two adjacent numbers is prime.
+\end{problem}
+
+\begin{problem}[3]
+The figure in the diagrm below is a $2\times 3$ rectangle, with one-quarter of the top right square cut off and attached to the bottom left square. Cut the figure along some polygonal line into two identical pieces.
+\begin{center}
+\begin{tikzpicture}[scale=1.65]
+  \draw[thick] (0,0) rectangle (2,2);
+  \draw[thick] (0,1) -- (2,1);
+  \draw[thick] (1,0) -- (1,3);
+  \draw[thick] (0,2) -- (0,3) -- (2,3);
+  \draw[thick] (1,2) -- (2,3);
+  \draw[thick] (1,3) -- (2,2);
+  \draw[thick] (0,0) -- (-0.5,0.5) -- (0,1);
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem}[4]
+A $1\times 1$ cell said to be removable if its removal from an $8\times 8$ square leaves behind a figure which can be tiled by $21$ copies of each of the two figures shown in the diagram below. How many removable cells are there in an $8\times 8$ square?
+% Diagram for Problem 4 was not present in the attached PDF.
+\end{problem}
+
+\begin{problem}[5]
+The four-digit number $3025$ is the square of the sum of the number formed of its first two digits and the number formed of its last two digits, namely, $(30+25)^{2}=3025$. Find all other four-digit numbers with this property.
+\end{problem}
+
+\begin{problem}[6]
+$P$ is a point inside an equilateral triangle $ABC$ such that $PA=4$, $PB=4\sqrt{3}$ and $PC=8$. Find the area of triangle $ABC$.
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (A) at (2.250,3.897);
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (4.500,0);
+  \coordinate (P) at (1.929,2.227);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (P) -- (A) node[midway, font=\small, fill=white, inner sep=1pt] {$4$};
+  \draw[thick] (P) -- (B) node[midway, font=\small, fill=white, inner sep=1pt] {$4\sqrt{3}$};
+  \draw[thick] (P) -- (C) node[midway, font=\small, fill=white, inner sep=1pt] {$8$};
+  \foreach \p/\a in {A/above, B/below left, C/below right, P/below left}
+    \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem}[7]
+The fraction $\frac{1}{4}$ has an interesting property. The numerator is a single-digit number $1$ and the denominator is a larger single-digit number $4$. If we add the digit $6$ after the digit $1$ in the numerator $n$ times and add the digit $6$ before the digit $4$ in the denominator $n$ times also, the fraction $\frac{166\cdots 6}{66\cdots 64}=\frac{1}{4}$ has the same value. Determine all other fractions with this property, except that the added digit does not have to be $6$.
+\end{problem}
+
+\begin{problem}[8]
+There are seven shapes formed of three or four equilateral triangles connected edge-to-edge, as shown in the $2\times 5$ chart below.
+% Row/column head shapes and example diagram were not present in the attached PDF.
+\[
+\begin{array}{|c|c|c|c|c|}
+\hline
+1 & 2 & 3 & 4 & 5 \\ \hline
+6 & 7 & 8 & 9 & 10 \\ \hline
+\end{array}
+\]
+For each of the numbered spaces in the chart, find a figure which can be formed from copies of the shape at the head of the row, as well as from copies of the shape at the head of the column. The pieces may be rotated or reflected. The problem in Space $1$ has been solved in the diagram below as an example.
+\end{problem}
+
+\end{document}

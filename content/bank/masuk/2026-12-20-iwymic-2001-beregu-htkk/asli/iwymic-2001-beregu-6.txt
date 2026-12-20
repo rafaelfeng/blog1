@@ -1,0 +1,15 @@
+$P$ is a point inside an equilateral triangle $ABC$ such that $PA=4$, $PB=4\sqrt{3}$ and $PC=8$. Find the area of triangle $ABC$.
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (A) at (2.250,3.897);
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (4.500,0);
+  \coordinate (P) at (1.929,2.227);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (P) -- (A) node[midway, font=\small, fill=white, inner sep=1pt] {$4$};
+  \draw[thick] (P) -- (B) node[midway, font=\small, fill=white, inner sep=1pt] {$4\sqrt{3}$};
+  \draw[thick] (P) -- (C) node[midway, font=\small, fill=white, inner sep=1pt] {$8$};
+  \foreach \p/\a in {A/above, B/below left, C/below right, P/below left}
+    \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}

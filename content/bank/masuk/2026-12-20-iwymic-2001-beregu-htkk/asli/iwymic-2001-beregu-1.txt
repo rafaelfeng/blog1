@@ -1,0 +1,23 @@
+Fill in the numbers $1$ to $16$ on the vertices of two cubes, one number on each vertex with no repetition, such that the sum of the numbers on the four vertices of each face is the same.
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \foreach \dx in {0, 3.2} {
+    \coordinate (A) at (\dx+0,0);
+    \coordinate (B) at (\dx+1.8,0);
+    \coordinate (C) at (\dx+1.8,1.8);
+    \coordinate (D) at (\dx+0,1.8);
+    \coordinate (E) at (\dx+0.65,0.55);
+    \coordinate (F) at (\dx+2.45,0.55);
+    \coordinate (G) at (\dx+2.45,2.35);
+    \coordinate (H) at (\dx+0.65,2.35);
+    \draw[gbA,dashed] (A) -- (E) -- (F);
+    \draw[gbA,dashed] (E) -- (H);
+    \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw[thick] (D) -- (H) -- (G) -- (C);
+    \draw[thick] (B) -- (F) -- (G);
+    \foreach \pt in {A,B,C,D,E,F,G,H} {
+      \draw[thick,fill=white] (\pt) circle (0.16);
+    }
+  }
+\end{tikzpicture}
+\end{center}
