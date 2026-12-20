@@ -8,6 +8,15 @@ on:
     branches: [master]
     paths: ['content/bank/masuk/**']
   workflow_dispatch:
+    inputs:
+      batch:
+        description: 'Folder di content/bank/masuk untuk dibaca ulang (kosong = kiriman baru saja)'
+        required: false
+        default: ''
+      terbit:
+        description: 'Ganti juga soal yang sudah terbit (soal yang diubah di editor tetap)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -36,7 +45,18 @@ jobs:
       - run: pip install --quiet -r scripts/requirements.txt
       - run: npm ci
       - name: Convert new batches
-        run: node scripts/intake.js
+        run: |
+          if [ -n "$BATCH" ]; then
+            node scripts/intake.js "$BATCH" --ulang $([ "$TERBIT" = "true" ] && echo --terbit)
+          else
+            node scripts/intake.js
+          fi
+        env:
+          BATCH: ${{ inputs.batch }}
+          TERBIT: ${{ inputs.terbit }}
+          # optional: Gemini reads the PDF pages too (scripts/lib/gemini.js); empty = PDF reader only
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
       - name: Commit drafts
         id: commit
         run: |
