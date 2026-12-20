@@ -1,0 +1,148 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,tikz,enumitem}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+
+\section*{IWYMIC 2011 Team Contest}
+
+\begin{enumerate}[label={[\arabic*]}, widest=10, leftmargin=*, itemsep=1em]
+
+\item Find all real solutions of the equation $x^2-x+1=(x^2+x+1)(x^2+2x+4)$.
+
+\item A domino is a $1\times 2$ or $2\times 1$ piece. Seventeen dominoes are placed on a $5\times 8$ board, leaving six vacant squares. Three of these squares are marked in the diagram below with white circles. The two squares marked with black circles are not vacant. The other three vacant squares are in the same vertical column. Which column contains them?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+  \draw[thick] (0,0) grid (8,5);
+  \foreach \c in {1,...,8}
+    \node[above] at (\c-0.5, 5.05) {$\c$};
+
+  % Black circles (row from top: 1..5 => y = 5-r+0.5)
+  \fill (3.5, 4.5) circle (0.28);
+  \fill (7.5, 0.5) circle (0.28);
+
+  % White circles
+  \draw[thick] (3.5, 3.5) circle (0.28);
+  \draw[thick] (1.5, 1.5) circle (0.28);
+  \draw[thick] (7.5, 1.5) circle (0.28);
+\end{tikzpicture}
+\end{center}
+
+\item Place each of $1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13$ and $14$ into a different vacant box in the diagram below, so that the arrows of the box containing $0$ point to the box containing $1$. For instance, $1$ is in box $A$, $B$ or $C$. Similarly, the arrows of the box containing $1$ point to the box containing $2$, and so on.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  \def\s{0.72}
+  % Boxes pointing DOWN
+  \foreach \x/\y in {0/3, 1/3, 2/3, 1/2}{
+    \draw[thick] (\x,\y+\s) -- (\x+\s,\y+\s) (\x,\y) -- (\x+\s,\y);
+    \draw[thick, -{Stealth[length=1.8mm,width=1.4mm]}] (\x,\y+\s) -- (\x,\y);
+    \draw[thick, -{Stealth[length=1.8mm,width=1.4mm]}] (\x+\s,\y+\s) -- (\x+\s,\y);
+  }
+  % Boxes pointing UP
+  \foreach \x/\y in {2/1, 3/1, 0/0, 2/0}{
+    \draw[thick] (\x,\y+\s) -- (\x+\s,\y+\s) (\x,\y) -- (\x+\s,\y);
+    \draw[thick, -{Stealth[length=1.8mm,width=1.4mm]}] (\x,\y) -- (\x,\y+\s);
+    \draw[thick, -{Stealth[length=1.8mm,width=1.4mm]}] (\x+\s,\y) -- (\x+\s,\y+\s);
+  }
+  % Boxes pointing RIGHT
+  \foreach \x/\y in {0/2, 2/2, 0/1, 1/1, 1/0}{
+    \draw[thick] (\x,\y) -- (\x,\y+\s) (\x+\s,\y) -- (\x+\s,\y+\s);
+    \draw[thick, -{Stealth[length=1.8mm,width=1.4mm]}] (\x,\y+\s) -- (\x+\s,\y+\s);
+    \draw[thick, -{Stealth[length=1.8mm,width=1.4mm]}] (\x,\y) -- (\x+\s,\y);
+  }
+  % Boxes pointing LEFT
+  \foreach \x/\y in {3/3, 3/2}{
+    \draw[thick] (\x,\y) -- (\x,\y+\s) (\x+\s,\y) -- (\x+\s,\y+\s);
+    \draw[thick, -{Stealth[length=1.8mm,width=1.4mm]}] (\x+\s,\y+\s) -- (\x,\y+\s);
+    \draw[thick, -{Stealth[length=1.8mm,width=1.4mm]}] (\x+\s,\y) -- (\x,\y);
+  }
+  % Box 15 (no arrows)
+  \draw[thick] (3,0) rectangle (3+\s,\s);
+
+  % Numbers and row labels
+  \node at (0.5*\s, 3+0.5*\s) {\large $0$};
+  \node at (2+0.5*\s, 3+0.5*\s) {\large $8$};
+  \node at (3+0.5*\s, 0.5*\s) {\large $15$};
+  \node[left] at (-0.12, 2+0.5*\s) {$A$};
+  \node[left] at (-0.12, 1+0.5*\s) {$B$};
+  \node[left] at (-0.12, 0+0.5*\s) {$C$};
+\end{tikzpicture}
+\end{center}
+
+\item The diagram below shows a $5\times 8$ board with two of its squares marked with black circles, and the border of two $3\times 4$ subboards which contain both marked squares. How many subboards (not necessarily $3\times 4$) are there which contain at least one of the two marked squares?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+  \draw[thin] (0,0) grid (8,5);
+  \draw[ultra thick] (2,2) rectangle (6,5);
+  \draw[ultra thick, dashed] (3,1) rectangle (7,4);
+  \fill (3.5,3.5) circle (0.26);
+  \fill (5.5,2.5) circle (0.26);
+\end{tikzpicture}
+\end{center}
+
+\item Three avenues, of respective widths $15\text{ m}$, $14\text{ m}$ and $13\text{ m}$, converge on Red Triangle in the outskirt of Moscow. Traffic is regulated by three swinging gates hinged at the junction points of the three avenues. As shown in the diagram below, the gates at $A$ and $B$ close off one avenue while the gate at $C$ is pushed aside to allow traffic between the other two avenues through the Red Triangle. Calculate the lengths of the three gates if each pair closes off one avenue exactly.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.25]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (14,0);
+  \coordinate (A) at (9,12);
+  \coordinate (M) at (4.8,6.4);
+  \coordinate (G) at (19.56,2.25);
+
+  % Triangle edges
+  \draw[thick] (B) -- (C) -- (A);
+  % Gates closed along AB (lengths 8 and 7) and gate C pushed aside (length 6)
+  \draw[ultra thick] (B) -- (M) -- (A);
+  \draw[ultra thick] (C) -- (G);
+
+  % Avenue extension rays
+  \draw[thick] (A) -- ++(145:5.5);
+  \draw[thick] (A) -- ++(22:5.5);
+  \draw[thick] (B) -- ++(145:5.5);
+  \draw[thick] (B) -- ++(0,-5.5);
+  \draw[thick] (C) -- ++(0,-5.5);
+
+  % Hinge and endpoint dots
+  \fill (A) circle (10pt);
+  \fill (B) circle (10pt);
+  \fill (C) circle (10pt);
+  \fill (4.65,6.2) circle (6pt);
+  \fill (4.95,6.6) circle (6pt);
+  \fill (G) circle (6pt);
+
+  \node[above right] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[above left] at (4.2,6.8) {$15\text{ m}$};
+  \node[right] at (11.7,6.2) {$13\text{ m}$};
+  \node[below] at (7,0) {$14\text{ m}$};
+\end{tikzpicture}
+\end{center}
+
+\item Let $f(x)$ be a polynomial of degree $2010$ such that $f(k)=-\dfrac{2}{k}$ where $k$ is any of the first $2011$ positive integers. Determine the value of $f(2012)$.
+
+\item A cat catches $81$ mice, arrange them in a circle and numbers them from $1$ to $81$ in clockwise order. The cat counts them ``One, Two, Three!'' in clockwise order. On the count of three, the cat eats that poor mouse and counts ``One, Two, Three!'' starting with the next mouse. As the cat continues, the circle gets smaller, until only two mice are left. If the one with the higher number is $40$, what is the number of the mouse from which the cat starts counting?
+
+\item In triangle $ABC$, $BC=AC$ and $\angle BCA=90^\circ$. $D$ and $E$ are points on $AC$ and $AB$ respectively such that $AD=AE$ and $2CD=BE$. Let $P$ be the point of intersection of $BD$ with the bisector of $\angle CAB$. Determine $\angle PCB$.
+
+\item Paint $21$ of the $49$ squares of a $7\times 7$ board so that no four painted squares form the four corners of any subboard.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+  \draw[thick] (0,0) grid (7,7);
+\end{tikzpicture}
+\end{center}
+
+\item Arie, Bert and Caroline are given the positive integers $a$, $b$ and $c$ respectively. Each knows only his or her own number. They are told that $\dfrac{1}{a}+\dfrac{1}{b}+\dfrac{1}{c}=1$, and are asked the following two questions:
+\begin{enumerate}[label={(\alph*)}, itemsep=0.25em]
+  \item Do you know the value of $a+b+c$?
+  \item Do you know the values of $a$, $b$ and $c$?
+\end{enumerate}
+Arie answers ``No'' to both questions. Upon hearing that, Bert answers ``Yes'' to the first question and ``No'' to the second. Caroline has heard everything so far. How does she answer these two questions?
+
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,7 @@
+Paint $21$ of the $49$ squares of a $7\times 7$ board so that no four painted squares form the four corners of any subboard.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+  \draw[thick] (0,0) grid (7,7);
+\end{tikzpicture}
+\end{center}

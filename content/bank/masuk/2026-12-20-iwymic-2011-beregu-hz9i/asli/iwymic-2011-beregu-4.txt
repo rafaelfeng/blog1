@@ -1,0 +1,11 @@
+The diagram below shows a $5\times 8$ board with two of its squares marked with black circles, and the border of two $3\times 4$ subboards which contain both marked squares. How many subboards (not necessarily $3\times 4$) are there which contain at least one of the two marked squares?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+  \draw[thin] (0,0) grid (8,5);
+  \draw[ultra thick] (2,2) rectangle (6,5);
+  \draw[ultra thick, dashed] (3,1) rectangle (7,4);
+  \fill (3.5,3.5) circle (0.26);
+  \fill (5.5,2.5) circle (0.26);
+\end{tikzpicture}
+\end{center}

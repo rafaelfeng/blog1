@@ -1,0 +1,54 @@
+% ---
+% id: iwymic-2011-beregu-5
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2011 Beregu/5
+%   kompetisi: IWYMIC
+%   tahun: 2011
+%   peserta: beregu
+%   nomor: '5'
+%   negara: International
+%   atribusi: IWYMIC 2011
+%   lisensi: CC
+%   asal: masuk/2026-12-20-iwymic-2011-beregu-hz9i/gemini-code-1797810061152.txt
+%   ditambahkan: '2026-12-20'
+% asli: content/bank/masuk/2026-12-20-iwymic-2011-beregu-hz9i/asli/iwymic-2011-beregu-5.txt
+% ---
+\begin{problem}
+Three avenues, of respective widths $15\text{ m}$, $14\text{ m}$ and $13\text{ m}$, converge on Red Triangle in the outskirt of Moscow. Traffic is regulated by three swinging gates hinged at the junction points of the three avenues. As shown in the diagram below, the gates at $A$ and $B$ close off one avenue while the gate at $C$ is pushed aside to allow traffic between the other two avenues through the Red Triangle. Calculate the lengths of the three gates if each pair closes off one avenue exactly.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.25]
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (14,0);
+ \coordinate (A) at (9,12);
+ \coordinate (M) at (4.8,6.4);
+ \coordinate (G) at (19.56,2.25);
+
+ \draw[thick] (B) -- (C) -- (A);
+
+ \draw[ultra thick] (B) -- (M) -- (A);
+ \draw[ultra thick] (C) -- (G);
+
+ \draw[thick] (A) -- ++(145:5.5);
+ \draw[thick] (A) -- ++(22:5.5);
+ \draw[thick] (B) -- ++(145:5.5);
+ \draw[thick] (B) -- ++(0,-5.5);
+ \draw[thick] (C) -- ++(0,-5.5);
+
+ \fill (A) circle (10pt);
+ \fill (B) circle (10pt);
+ \fill (C) circle (10pt);
+ \fill (4.65,6.2) circle (6pt);
+ \fill (4.95,6.6) circle (6pt);
+ \fill (G) circle (6pt);
+
+ \node[above right] at (A) {$A$};
+ \node[below left] at (B) {$B$};
+ \node[below right] at (C) {$C$};
+ \node[above left] at (4.2,6.8) {$15\text{ m}$};
+ \node[right] at (11.7,6.2) {$13\text{ m}$};
+ \node[below] at (7,0) {$14\text{ m}$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
