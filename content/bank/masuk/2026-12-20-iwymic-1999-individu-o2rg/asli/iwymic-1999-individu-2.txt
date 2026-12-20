@@ -1,0 +1,25 @@
+Find the sum of the angles $a$, $b$, $c$ and $d$ in the following figure.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (L1a) at (-1.40,0);
+  \coordinate (L1b) at (4.20,0);
+  \coordinate (L2a) at (-1.093,-1.302);
+  \coordinate (L2b) at (3.150,3.754);
+  \coordinate (L3a) at (-0.952,2.463);
+  \coordinate (L3b) at (3.934,-1.354);
+  \coordinate (L4a) at (3.183,-1.489);
+  \coordinate (L4b) at (2.531,3.821);
+  \coordinate (P12) at (0,0);
+  \coordinate (P13) at (2.200,0);
+  \coordinate (P24) at (2.617,3.119);
+  \coordinate (P34) at (3.085,-0.691);
+  \draw[thick] (L1a) -- (L1b);
+  \draw[thick] (L2a) -- (L2b);
+  \draw[thick] (L3a) -- (L3b);
+  \draw[thick] (L4a) -- (L4b);
+  \pic[draw, angle radius=0.45cm, angle eccentricity=1.45, "$a$"] {angle=L4a--P24--L2b};
+  \pic[draw, angle radius=0.45cm, angle eccentricity=1.45, "$b$"] {angle=L1a--P13--L3b};
+  \pic[draw, angle radius=0.45cm, angle eccentricity=1.45, "$c$"] {angle=L2a--P12--L1b};
+  \pic[draw, angle radius=0.45cm, angle eccentricity=1.45, "$d$"] {angle=L3a--P34--L4a};
+\end{tikzpicture}
+\end{center}

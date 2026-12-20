@@ -1,0 +1,110 @@
+\documentclass{article}
+\begin{document}
+\section*{IWYMIC 1999 Individual Section A}
+
+\begin{problem}[1]
+Find the remainder when $122333444455555666666777777788888888999999999$ is divided by $9$.
+\end{problem}
+
+\begin{problem}[2]
+Find the sum of the angles $a$, $b$, $c$ and $d$ in the following figure.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (L1a) at (-1.40,0);
+  \coordinate (L1b) at (4.20,0);
+  \coordinate (L2a) at (-1.093,-1.302);
+  \coordinate (L2b) at (3.150,3.754);
+  \coordinate (L3a) at (-0.952,2.463);
+  \coordinate (L3b) at (3.934,-1.354);
+  \coordinate (L4a) at (3.183,-1.489);
+  \coordinate (L4b) at (2.531,3.821);
+  \coordinate (P12) at (0,0);
+  \coordinate (P13) at (2.200,0);
+  \coordinate (P24) at (2.617,3.119);
+  \coordinate (P34) at (3.085,-0.691);
+  \draw[thick] (L1a) -- (L1b);
+  \draw[thick] (L2a) -- (L2b);
+  \draw[thick] (L3a) -- (L3b);
+  \draw[thick] (L4a) -- (L4b);
+  \pic[draw, angle radius=0.45cm, angle eccentricity=1.45, "$a$"] {angle=L4a--P24--L2b};
+  \pic[draw, angle radius=0.45cm, angle eccentricity=1.45, "$b$"] {angle=L1a--P13--L3b};
+  \pic[draw, angle radius=0.45cm, angle eccentricity=1.45, "$c$"] {angle=L2a--P12--L1b};
+  \pic[draw, angle radius=0.45cm, angle eccentricity=1.45, "$d$"] {angle=L3a--P34--L4a};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem}[3]
+How many of the numbers $1^{2}$, $2^{2}$, $\dots$, $1999^{2}$ have odd numbers as their tens-digits?
+\end{problem}
+
+\begin{problem}[4]
+The height of a building is $60$ metres. At a certain moment during daytime, it casts a shadow of length $40$ metres. If a vertical pole of length $2$ metres is erected on the roof of the building, find the length of the shadow of the pole at the same moment.
+\end{problem}
+
+\begin{problem}[5]
+Calculate
+\[
+1999^{2}-1998^{2}+1997^{2}-1996^{2}+\cdots+3^{2}-2^{2}+1^{2}
+\]
+\end{problem}
+
+\begin{problem}[6]
+Among all four-digits numbers with $3$ as their thousands-digits, how many have exactly two identical digits?
+\end{problem}
+
+\begin{problem}[7]
+The diagram below shows an equilateral triangle of side $1$. The three circles touch each other and the sides of the triangle. Find the radii of the circles.
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (5,0);
+  \coordinate (C) at (2.5,4.330);
+  \coordinate (O1) at (1.585,0.915);
+  \coordinate (O2) at (3.415,0.915);
+  \coordinate (O3) at (2.500,2.500);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (O1) circle (0.915);
+  \draw[thick] (O2) circle (0.915);
+  \draw[thick] (O3) circle (0.915);
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem}[8]
+Let $a$, $b$ and $c$ be positive integers. The sum of $160$ and the square of $a$ is equal the sum of $5$ and the square of $b$. The sum of $320$ and the square of $a$ is equal to the sum of $5$ and the square of $b$. Find $a$.
+\end{problem}
+
+\begin{problem}[9]
+Let $x$ be a two-digit number. Denote by $f(x)$ the sum of $x$ and its digits minus the product of its digits. Find the value of $x$ which gives the largest possible value for $f(x)$.
+\end{problem}
+
+\begin{problem}[10]
+The diagram below shows a triangle $ABC$. The perpendicular sides $AB$ and $AC$ have lengths $15$ and $8$ respectively. $D$ and $F$ are points on $AB$. $E$ and $G$ are points on $AC$. The segments $CD$, $DE$, $EF$ and $FG$ divide triangle $ABC$ into five triangles of equal area. The length of only one of these segments is integral. What is that length?
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (-1.545,-4.755);
+  \coordinate (C) at (2.536,-0.824);
+  \coordinate (D) at (-1.236,-3.804);
+  \coordinate (F) at (-0.824,-2.536);
+  \coordinate (E) at (1.902,-0.618);
+  \coordinate (G) at (0.951,-0.309);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (C) -- (D) -- (E) -- (F) -- (G);
+  \pic[draw, angle radius=0.25cm] {right angle=B--A--C};
+  \foreach \p/\a in {A/above, B/below left, C/right, D/left, F/left, E/above right, G/above} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem}[11]
+How many squares are formed by the grid lines in the diagram below?
+% Diagram for Problem 11 was not present in the attached PDF.
+\end{problem}
+
+\begin{problem}[12]
+There are two committees $A$ and $B$. Committee $A$ had $13$ members while committee $B$ had $6$ members. Each member is paid \$6000 per day for attending the first $30$ days of meetings, and \$9000 per day thereafter. Committee $B$ met twice as many days as Committee $A$, and the expenditure on attendance were the same for the two committees. If the total expenditure on attendance for these two committees was over \$3000000, how much was it?
+\end{problem}
+
+\end{document}

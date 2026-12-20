@@ -1,0 +1,36 @@
+% ---
+% id: iwymic-1999-individu-10
+% status: tinjau
+% sumber:
+%   label: IWYMIC 1999 Individu/10
+%   kompetisi: IWYMIC
+%   tahun: 1999
+%   peserta: individu
+%   nomor: '10'
+%   negara: International
+%   atribusi: IWYMIC Individu 1999
+%   lisensi: CC
+%   asal: masuk/2026-12-20-iwymic-1999-individu-o2rg/gemini-code-1797778246666.txt
+%   ditambahkan: '2026-12-20'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-20-iwymic-1999-individu-o2rg/asli/iwymic-1999-individu-10.txt
+% ---
+\begin{problem}
+The diagram below shows a triangle $ABC$. The perpendicular sides $AB$ and $AC$ have lengths $15$ and $8$ respectively. $D$ and $F$ are points on $AB$. $E$ and $G$ are points on $AC$. The segments $CD$, $DE$, $EF$ and $FG$ divide triangle $ABC$ into five triangles of equal area. The length of only one of these segments is integral. What is that length?
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (-1.545,-4.755);
+ \coordinate (C) at (2.536,-0.824);
+ \coordinate (D) at (-1.236,-3.804);
+ \coordinate (F) at (-0.824,-2.536);
+ \coordinate (E) at (1.902,-0.618);
+ \coordinate (G) at (0.951,-0.309);
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (C) -- (D) -- (E) -- (F) -- (G);
+ \pic[draw, angle radius=0.25cm] {right angle=B--A--C};
+ \foreach \p/\a in {A/above, B/below left, C/right, D/left, F/left, E/above right, G/above} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
