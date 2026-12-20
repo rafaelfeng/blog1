@@ -18,22 +18,59 @@
 The diagram below shows how a regular octagon may be cut into a $1\times 1$ square and four congruent pentagons which may be reassembled to form a square. Determine the perimeter of one of those pentagons.
 
 \begin{center}
-\begin{tikzpicture}[scale=1.05]
+\begin{tikzpicture}[scale=1.15, line join=round]
+% Exact constants for unit octagon side (s = 1) and 1x1 inner square:
+%   H = (1 + sqrt(2))/2          ≈ 1.207107  (half-width of octagon)
+%   m = (2 + sqrt(2))/4          ≈ 0.853553  (coord of diagonal midpoints)
+%   a = (sqrt(2)-1)*sqrt(1+sqrt2)≈ 0.643594
+%   b = 1 - sqrt(2)/2            ≈ 0.292893
+%   c = sqrt(2)                  ≈ 1.414214
 
- \draw[thick] (1.388,0.575) -- (0.575,1.388) -- (-0.575,1.388) -- (-1.388,0.575)
- -- (-1.388,-0.575) -- (-0.575,-1.388) -- (0.575,-1.388) -- (1.388,-0.575) -- cycle;
- \draw[thick] (-0.337,0.740) -- (0.740,0.337) -- (0.337,-0.740) -- (-0.740,-0.337) -- cycle;
- \draw[thick] (-0.337,0.740) -- (-0.982,0.982);
- \draw[thick] (0.740,0.337) -- (0.982,0.982);
- \draw[thick] (0.337,-0.740) -- (0.982,-0.982);
- \draw[thick] (-0.740,-0.337) -- (-0.982,-0.982);
+% --- Left: Regular octagon cut into 1x1 square + 4 congruent pentagons ---
+\begin{scope}
+\draw[thick]
+( 0.5,       1.207107) -- (-0.5,       1.207107) --
+(-1.207107,  0.5     ) -- (-1.207107, -0.5     ) --
+(-0.5,      -1.207107) -- ( 0.5,      -1.207107) --
+( 1.207107, -0.5     ) -- ( 1.207107,  0.5     ) -- cycle;
 
- \draw[thick] (3.260,1.626) -- (5.626,0.740) -- (4.740,-1.626) -- (2.374,-0.740) -- cycle;
- \draw[thick] (4.575,0.575) -- (3.425,0.575) -- (3.425,-0.575) -- (4.575,-0.575) -- cycle;
- \draw[thick] (4.575,0.575) -- (4.982,0.982);
- \draw[thick] (4.575,-0.575) -- (4.982,-0.982);
- \draw[thick] (3.425,-0.575) -- (3.018,-0.982);
- \draw[thick] (3.425,0.575) -- (3.018,-0.982);
+% Diagonal-edge midpoints
+\coordinate (M0) at ( 0.853553,  0.853553);
+\coordinate (M1) at (-0.853553,  0.853553);
+\coordinate (M2) at (-0.853553, -0.853553);
+\coordinate (M3) at ( 0.853553, -0.853553);
+
+% Rotated 1x1 inner square vertices
+\coordinate (P0) at ( 0.643594,  0.292893);
+\coordinate (P1) at (-0.292893,  0.643594);
+\coordinate (P2) at (-0.643594, -0.292893);
+\coordinate (P3) at ( 0.292893, -0.643594);
+
+% Four collinear cut segments forming the inner square and pentagons
+\draw[thick] (M1) -- (P0);
+\draw[thick] (M0) -- (P3);
+\draw[thick] (M3) -- (P2);
+\draw[thick] (M2) -- (P1);
+\end{scope}
+
+% --- Right: Reassembled outer tilted square around the 1x1 inner square ---
+\begin{scope}[shift={(3.55,0)}]
+% Outer square (tilted clockwise by ~20.53 deg)
+\draw[thick]
+(-0.643594,  1.414214) --
+( 1.414214,  0.643594) --
+( 0.643594, -1.414214) --
+(-1.414214, -0.643594) -- cycle;
+
+% Axis-aligned 1x1 inner square
+\draw[thick] (-0.5,-0.5) rectangle (0.5,0.5);
+
+% Seam segments from inner square corners to outer square sides
+\draw[thick] ( 0.5,  0.5) -- ( 0.853553,  0.853553);
+\draw[thick] (-0.5,  0.5) -- (-0.853553,  0.853553);
+\draw[thick] (-0.5, -0.5) -- (-0.853553, -0.853553);
+\draw[thick] ( 0.5, -0.5) -- ( 0.853553, -0.853553);
+\end{scope}
 \end{tikzpicture}
 \end{center}
 \end{problem}
