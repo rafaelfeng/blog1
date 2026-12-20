@@ -1,0 +1,160 @@
+\documentclass{article}
+\begin{document}
+\section*{IWYMIC 2004 Team Contest}
+
+\begin{problem}[1]
+In right-angled triangle $\triangle ABC$, $\angle A=30^\circ$, $BC=1$, $\angle C=90^\circ$. Consider all the equilateral triangles with all the vertices on the sides of the triangle $\triangle ABC$ (i.e., the inscribed equilateral triangle of $\triangle ABC$). Determine the maximum area among all these equilateral triangles? Justify your answer.
+\end{problem}
+
+\begin{problem}[2]
+Below are the $12$ pieces of pentominoes and a game board. Select four different pentominoes and place on the board so that all the other eight pieces can't placed in this game board. The Pentominoes may be rotated and/or reflected and must follow the grid lines and no overlapping is allowed.
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+  % Cross game board
+  \foreach \x in {3,4,5,6,7,8,9,10,11} {
+    \foreach \y in {17.6,18.6,19.6} {
+      \draw[thick] (\x,\y) rectangle ++(1,1);
+    }
+  }
+  \foreach \x in {6,7,8} {
+    \foreach \y in {14.6,15.6,16.6,20.6,21.6,22.6} {
+      \draw[thick] (\x,\y) rectangle ++(1,1);
+    }
+  }
+  % Row 1: F, I, L, N, P
+  \foreach \x/\y in {0.5/9.6, 1.5/9.6, 1.5/8.6, 1.5/10.6, 2.5/10.6} {
+    \draw[thick] (\x,\y) rectangle ++(1,1);
+    \node at (\x+0.5,\y+0.5) {\tiny $F$};
+  }
+  \foreach \x/\y in {4.5/8.6, 4.5/9.6, 4.5/10.6, 4.5/11.6, 4.5/12.6} {
+    \draw[thick] (\x,\y) rectangle ++(1,1);
+    \node at (\x+0.5,\y+0.5) {\tiny $I$};
+  }
+  \foreach \x/\y in {6.5/8.6, 6.5/9.6, 6.5/10.6, 6.5/11.6, 7.5/8.6} {
+    \draw[thick] (\x,\y) rectangle ++(1,1);
+    \node at (\x+0.5,\y+0.5) {\tiny $L$};
+  }
+  \foreach \x/\y in {9.5/10.6, 9.5/11.6, 10.5/8.6, 10.5/9.6, 10.5/10.6} {
+    \draw[thick] (\x,\y) rectangle ++(1,1);
+    \node at (\x+0.5,\y+0.5) {\tiny $N$};
+  }
+  \foreach \x/\y in {12.5/8.6, 12.5/9.6, 12.5/10.6, 13.5/9.6, 13.5/10.6} {
+    \draw[thick] (\x,\y) rectangle ++(1,1);
+    \node at (\x+0.5,\y+0.5) {\tiny $P$};
+  }
+  % Row 2: T, U, V, W
+  \foreach \x/\y in {0/6.8, 1/6.8, 2/6.8, 1/5.8, 1/4.8} {
+    \draw[thick] (\x,\y) rectangle ++(1,1);
+    \node at (\x+0.5,\y+0.5) {\tiny $T$};
+  }
+  \foreach \x/\y in {4/4.8, 5/4.8, 6/4.8, 4/5.8, 6/5.8} {
+    \draw[thick] (\x,\y) rectangle ++(1,1);
+    \node at (\x+0.5,\y+0.5) {\tiny $U$};
+  }
+  \foreach \x/\y in {8/4.8, 8/5.8, 8/6.8, 9/4.8, 10/4.8} {
+    \draw[thick] (\x,\y) rectangle ++(1,1);
+    \node at (\x+0.5,\y+0.5) {\tiny $V$};
+  }
+  \foreach \x/\y in {12/6.8, 13/6.8, 13/5.8, 14/5.8, 14/4.8} {
+    \draw[thick] (\x,\y) rectangle ++(1,1);
+    \node at (\x+0.5,\y+0.5) {\tiny $W$};
+  }
+  % Row 3: X, Y, Z
+  \foreach \x/\y in {3.5/0, 2.5/1, 3.5/1, 4.5/1, 3.5/2} {
+    \draw[thick] (\x,\y) rectangle ++(1,1);
+    \node at (\x+0.5,\y+0.5) {\tiny $X$};
+  }
+  \foreach \x/\y in {6.5/0, 6.5/1, 6.5/2, 6.5/3, 7.5/2} {
+    \draw[thick] (\x,\y) rectangle ++(1,1);
+    \node at (\x+0.5,\y+0.5) {\tiny $Y$};
+  }
+  \foreach \x/\y in {9.5/2, 10.5/2, 10.5/1, 10.5/0, 11.5/0} {
+    \draw[thick] (\x,\y) rectangle ++(1,1);
+    \node at (\x+0.5,\y+0.5) {\tiny $Z$};
+  }
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem}[3]
+Locate five buildings with heights $1$, $2$, $3$, $4$, $5$ into every row and every column of the grid (figure A), once each. The numbers on the four sides in figure A below are the number of buildings that one can see from that side, looking row by row or column by column. One can see a building only when all the buildings in front of it are shorter. An example is given as shown in the figure B below, in which the number $5$ is replaced by $4$, under the similar conditions.
+\begin{center}
+\begin{tikzpicture}[scale=0.58]
+  \draw[thick] (0,0) grid (5,5);
+  \draw[thick] (0,0) rectangle (5,5);
+  \node at (0.5,4.5) {$1$};
+  \node at (4.5,4.5) {$2$};
+  \node at (2.5,2.5) {$5$};
+  \node at (0.5,0.5) {$4$};
+  \node at (4.5,0.5) {$3$};
+  \node[above] at (2.5,5.15) {$10$};
+  \node[below] at (2.5,-0.15) {$13$};
+  \node[left] at (-0.15,2.5) {$12$};
+  \node[right] at (5.15,2.5) {$11$};
+  \node at (2.5,-1.2) {Figure A};
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[scale=0.58]
+  \draw[thick] (0,0) grid (4,4);
+  \draw[thick] (0,0) rectangle (4,4);
+  \node at (0.5,3.5) {$1$}; \node at (1.5,3.5) {$3$}; \node at (2.5,3.5) {$4$}; \node at (3.5,3.5) {$2$};
+  \node at (0.5,2.5) {$3$}; \node at (1.5,2.5) {$4$}; \node at (2.5,2.5) {$2$}; \node at (3.5,2.5) {$1$};
+  \node at (0.5,1.5) {$2$}; \node at (1.5,1.5) {$1$}; \node at (2.5,1.5) {$3$}; \node at (3.5,1.5) {$4$};
+  \node at (0.5,0.5) {$4$}; \node at (1.5,0.5) {$2$}; \node at (2.5,0.5) {$1$}; \node at (3.5,0.5) {$3$};
+  \node[above] at (0.5,4.05) {$3$}; \node[above] at (1.5,4.05) {$2$}; \node[above] at (2.5,4.05) {$1$}; \node[above] at (3.5,4.05) {$2$};
+  \node[below] at (0.5,-0.05) {$1$}; \node[below] at (1.5,-0.05) {$2$}; \node[below] at (2.5,-0.05) {$3$}; \node[below] at (3.5,-0.05) {$2$};
+  \node[left] at (-0.05,3.5) {$3$}; \node[left] at (-0.05,2.5) {$2$}; \node[left] at (-0.05,1.5) {$3$}; \node[left] at (-0.05,0.5) {$1$};
+  \node[right] at (4.05,3.5) {$2$}; \node[right] at (4.05,2.5) {$3$}; \node[right] at (4.05,1.5) {$1$}; \node[right] at (4.05,0.5) {$2$};
+  \node[above] at (2.0,4.8) {$8$};
+  \node[below] at (2.0,-0.8) {$8$};
+  \node[left] at (-0.75,2.0) {$9$};
+  \node[right] at (4.75,2.0) {$8$};
+  \node at (2.0,-1.8) {Figure B};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem}[4]
+Let $|x|$ be the absolute value of real number $x$. Determine the minimum value of the expression $|25^{n}-7^{m}-3^{m}|$ where $m$ and $n$ can be any positive integers.
+\end{problem}
+
+\begin{problem}[5]
+There are $m$ elevators in a building. Each of them will stop exactly in $n$ floors and these floors does not necessarily to be consecutively. Not all the elevators start from the first floor. For any two floors, there is at least one elevator will stop on both floors. If $m=11$, $n=3$, determine the maximum number of floors in this building, and list out all the floors stop by each of these $m$ elevators.
+\end{problem}
+
+\begin{problem}[6]
+In a soccer tournament, every team plays with other team once. In each game under the old scoring system, a winning team gains two points, and in the new score system, this team gains three points instead, while the losing team still get no points as before. A draw is worth one point for both teams without any changes. Is it possible for a team to be the winner of the tournament under the new system, and yet it finishes as the last placer under the old system? If this is possible, at least how many teams participate in this tournament, and list out the results of each game among those teams?
+\end{problem}
+
+\begin{problem}[7]
+Determine the smallest integer $n$ satisfying the following condition: one can divide the following figure into $n$ ($n\ge 2$) congruent regions along the grid lines.
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \foreach \r/\q in {
+    0/0,
+    1/-1, 1/0, 1/1, 1/2, 1/3, 1/4, 1/5,
+    2/-2, 2/-1, 2/0, 2/1, 2/2, 2/3, 2/4,
+    3/-3, 3/-2, 3/-1, 3/0, 3/1, 3/2, 3/3, 3/4,
+    4/0, 4/1, 4/2, 4/3,
+    5/0, 5/1, 5/2
+  }{
+    \pgfmathsetmacro{\cx}{0.762*\q + 0.381*\r}
+    \pgfmathsetmacro{\cy}{-0.66*\r}
+    \draw[thick] (\cx+0.381,\cy+0.22) -- (\cx,\cy+0.44) -- (\cx-0.381,\cy+0.22) -- (\cx-0.381,\cy-0.22) -- (\cx,\cy-0.44) -- (\cx+0.381,\cy-0.22) -- cycle;
+  }
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem}[8]
+A polyomino is a figure formed of several unit squares joined along complete edges. Now one can only construct rectangle with at most $10$ pieces of polyominoes where overlapping or gaps are not allowed, and satisfying the following conditions:
+a. the linear dimension of each piece, with at least one square, must be an integral multiple of the smallest piece, under rotation or reflection (if necessary);
+b. each piece is not rectangular;
+c. there are at least two pieces of different sizes.
+The diagram on the left is a $9\times 4$ rectangle constructed with six pieces of polyominoes while the diagram on the right is a $13\times 6$ rectangle constructed with four pieces of polyominoes, but it does not satisfy the condition (a) stated above (namely the scale is not integral multiple).
+% Diagrams for Problem 8 were not present in the attached PDF.
+Construct $10$ rectangles with no two of them are similar and follow the rules stated above.
+\end{problem}
+
+\end{document}
