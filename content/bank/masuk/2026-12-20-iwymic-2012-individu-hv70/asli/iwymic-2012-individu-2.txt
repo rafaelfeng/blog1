@@ -1,0 +1,10 @@
+The diagram below shows a semicircle sitting on top of a square and tangent to two sides of an equilateral triangle whose base coincides with that of the square. If the length of each side of the equilateral triangle is $12\text{ cm}$, what is the radius of the semicircle, in cm?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.38]
+  
+  \draw[thick] (-6,0) -- (6,0) -- (0,10.392) -- cycle;
+  \draw[thick] (-2.598,0) rectangle (2.598,5.196);
+  \draw[thick] (2.598,5.196) arc (0:180:2.598);
+\end{tikzpicture}
+\end{center}

@@ -1,0 +1,29 @@
+The diagram below shows four points $A$, $B$, $C$ and $D$ on a circle. $E$ is a point on the extension of $BA$ and $AD$ is the bisector of $\angle CAE$. $F$ is the point on $AC$ such that $DF$ is perpendicular to $AC$. If $BA=AF=2\text{ cm}$, determine the length of $AC$, in cm.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  \begin{scope}[rotate=12]
+    \draw[thick] (0,0) circle (2);
+    \coordinate (A) at (1.891,0.651);
+    \coordinate (B) at (1.879,-0.684);
+    \coordinate (C) at (-1.879,-0.684);
+    \coordinate (D) at (0,2);
+    \coordinate (F) at (0.635,0.206);
+    \coordinate (E) at (1.900,1.586);
+
+    \draw[thick] (C) -- (B) -- (A) -- (E);
+    \draw[thick] (C) -- (A) -- (D);
+    \draw[thick] (D) -- (F);
+
+    
+    \draw[thick] (0.805,0.266) -- (0.745,0.436) -- (0.575,0.376);
+  \end{scope}
+
+  \node[right] at (A) {$A$};
+  \node[right] at (B) {$B$};
+  \node[below left] at (C) {$C$};
+  \node[above left] at (D) {$D$};
+  \node[above right] at (E) {$E$};
+  \node[below] at (F) {$F$};
+\end{tikzpicture}
+\end{center}

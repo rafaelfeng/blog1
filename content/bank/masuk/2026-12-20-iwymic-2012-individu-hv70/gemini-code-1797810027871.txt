@@ -1,0 +1,128 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,tikz,enumitem}
+\begin{document}
+
+\section*{IWYMIC 2012 Individual Contest}
+
+\subsection*{Section A}
+
+\begin{enumerate}[label={[\arabic*]}, widest=12, leftmargin=*, itemsep=1em]
+
+\item Determine the maximum value of the difference of two positive integers whose sum is $2034$ and whose product is a multiple of $2034$.
+
+\item The diagram below shows a semicircle sitting on top of a square and tangent to two sides of an equilateral triangle whose base coincides with that of the square. If the length of each side of the equilateral triangle is $12\text{ cm}$, what is the radius of the semicircle, in cm?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.38]
+  % Equilateral triangle side 12; exact radius r = 3*sqrt(3)/2 ≈ 2.598, square side 2r ≈ 5.196
+  \draw[thick] (-6,0) -- (6,0) -- (0,10.392) -- cycle;
+  \draw[thick] (-2.598,0) rectangle (2.598,5.196);
+  \draw[thick] (2.598,5.196) arc (0:180:2.598);
+\end{tikzpicture}
+\end{center}
+
+\item A four-digit number $\overline{abcd}$ is a multiple of $11$, with $b+c=a$ and the two-digit number $\overline{bc}$ a square number. Find the number $\overline{abcd}$.
+
+\item The area of the equilateral triangle $ABC$ is $8+4\sqrt{3}\text{ cm}^2$. $M$ is the midpoint of $BC$. The bisector of $\angle MAB$ intersects $BM$ at a point $N$. What is the area of triangle $ABN$, in $\text{cm}^2$?
+
+\item There is a $2\times 6$ hole on a wall. It is to be filled in using $1\times 1$ tiles which may be red, white or blue. No two tiles of the same colour may share a common side. Determine the number of all possible ways of filling the hole.
+
+\item Let $N=1^9\times 2^8\times 3^7\times 4^6\times 5^5\times 6^4\times 7^3\times 8^2\times 9^1$. How many perfect squares divide $N$?
+
+\item How many positive integers not greater than $20112012$ use only the digits $0$, $1$ or $2$?
+
+\item The diagram below shows four points $A$, $B$, $C$ and $D$ on a circle. $E$ is a point on the extension of $BA$ and $AD$ is the bisector of $\angle CAE$. $F$ is the point on $AC$ such that $DF$ is perpendicular to $AC$. If $BA=AF=2\text{ cm}$, determine the length of $AC$, in cm.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  \begin{scope}[rotate=12]
+    \draw[thick] (0,0) circle (2);
+    \coordinate (A) at (1.891,0.651);
+    \coordinate (B) at (1.879,-0.684);
+    \coordinate (C) at (-1.879,-0.684);
+    \coordinate (D) at (0,2);
+    \coordinate (F) at (0.635,0.206);
+    \coordinate (E) at (1.900,1.586);
+
+    \draw[thick] (C) -- (B) -- (A) -- (E);
+    \draw[thick] (C) -- (A) -- (D);
+    \draw[thick] (D) -- (F);
+
+    % Right-angle symbol at F
+    \draw[thick] (0.805,0.266) -- (0.745,0.436) -- (0.575,0.376);
+  \end{scope}
+
+  \node[right] at (A) {$A$};
+  \node[right] at (B) {$B$};
+  \node[below left] at (C) {$C$};
+  \node[above left] at (D) {$D$};
+  \node[above right] at (E) {$E$};
+  \node[below] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+
+\item There are $256$ different four-digit numbers $\overline{abcd}$ where each of $a$, $b$, $c$ and $d$ is $1$, $2$, $3$ or $4$. For how many of these numbers will $ad-bc$ be even?
+
+\item In a plane, given $24$ evenly spaced points on a circle, how many equilateral triangles have at least two vertices among the given points?
+
+\item The diagram below shows a circular sector $OAB$ which is one-sixth of a circle, and a circle which is tangent to $OA$, $OB$ and the arc $AB$. What fraction of the area of the circular sector $OAB$ is the area of this circle?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \draw[thick] (0,0) -- (3,0) arc (0:60:3) -- cycle;
+  \draw[thick] (1.732,1) circle (1);
+
+  \node[below left] at (0,0) {$O$};
+  \node[below right] at (3,0) {$B$};
+  \node[above] at (1.5,2.598) {$A$};
+\end{tikzpicture}
+\end{center}
+
+\item An $8\times 8$ chessboard is hung up on the wall as a target, and three identical darts are thrown in its direction. In how many different ways can each dart hit the center of a different square such that any two of these three squares share at least one common vertex?
+
+\end{enumerate}
+
+\subsection*{Section B}
+
+\begin{enumerate}[label={[\arabic*]}, widest=3, leftmargin=*, itemsep=1em]
+
+\item What is the integral part of $M$, if
+\[
+M=\sqrt{2012\times\sqrt{2013\times\sqrt{2014\times\sqrt{\cdots\sqrt{(2012^2-3)\times\sqrt{(2012^2-2)\times\sqrt{(2012^2-1)\times\sqrt{2012^2}}}}}}}}?
+\]
+
+\item Let $m$ and $n$ be positive integers such that
+\[
+n^2<8m<n^2+60(\sqrt{n+1}-\sqrt{n}).
+\]
+Determine the maximum possible value of $n$.
+
+\item Let $ABC$ be a triangle with $\angle A=90^\circ$ and $\angle B=20^\circ$. Let $E$ and $F$ be points on $AC$ and $AB$ respectively such that $\angle ABE=10^\circ$ and $\angle ACF=30^\circ$. Determine $\angle CFE$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (6,0);
+  \coordinate (A) at (5.298,1.928);
+  \coordinate (F) at (4.185,1.523);
+  \coordinate (E) at (5.638,0.994);
+
+  \draw[thick] (B) -- (C) -- (A) -- cycle;
+  \draw[thick] (B) -- (E);
+  \draw[thick] (C) -- (F);
+  \draw[thick] (E) -- (F);
+
+  % Right-angle mark at A
+  \draw[thick] (5.063,1.843) -- (5.149,1.608) -- (5.384,1.693);
+
+  \node[left] at (B) {$B$};
+  \node[right] at (C) {$C$};
+  \node[above right] at (A) {$A$};
+  \node[above left] at (F) {$F$};
+  \node[right] at (E) {$E$};
+\end{tikzpicture}
+\end{center}
+
+\end{enumerate}
+
+\end{document}
