@@ -1,0 +1,20 @@
+$P$ is a point inside triangle $ABC$ such that angle $PBC=30^\circ$, angle $PBA=8^\circ$ and angle $PAB=$ angle $PAC=22^\circ$. Find angle $APC$, in degrees.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  \coordinate (A) at (3.432,4.554);
+  \coordinate (B) at (0.000,0.000);
+  \coordinate (C) at (3.864,1.035);
+  \coordinate (P) at (3.021,3.021);
+
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (P) -- (A);
+  \draw[thick] (P) -- (B);
+  \draw[thick] (P) -- (C);
+
+  \node[above] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[below] at (P) {$P$};
+\end{tikzpicture}
+\end{center}

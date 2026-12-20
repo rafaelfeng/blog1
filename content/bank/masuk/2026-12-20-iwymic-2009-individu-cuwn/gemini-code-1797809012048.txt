@@ -1,0 +1,88 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,tikz,enumitem}
+\begin{document}
+
+\section*{IWYMIC 2009 Individual Contest}
+
+\begin{enumerate}[label={[\arabic*]}, widest=15, leftmargin=*, itemsep=1em]
+
+\item If $a$, $b$ and $c$ are three consecutive odd numbers in increasing order, find the value of $a^2-2b^2+c^2$.
+
+\item When the positive integer $n$ is put into a machine, the positive integer $\dfrac{n(n+1)}{2}$ is produced. If we put $5$ into this machine, and then put the produced number into the machine, what number will be produced?
+
+\item Children $A$, $B$ and $C$ collect mangos. $A$ and $B$ together collect $6$ mangos less than $C$. $B$ and $C$ together collect $16$ mangos more than $A$. $C$ and $A$ together collect $8$ mangos more than $B$. What is the product of the number of mangos that $A$, $B$ and $C$ collect individually?
+
+\item The diagram shows a semicircle with centre $O$. A beam of light leaves the point $M$ in a direction perpendicular to the diameter $PA$, bounces off the semicircle at $C$ in such a way that angle $MCO=$ angle $OCB$ and then bounces off the semicircle at $B$ in a similar way, hitting $A$. Determine angle $COM$, in degrees.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \coordinate (P) at (-2.500,0.000);
+  \coordinate (M) at (-2.023,0.000);
+  \coordinate (O) at (0.000,0.000);
+  \coordinate (A) at (2.500,0.000);
+  \coordinate (B) at (0.773,2.378);
+  \coordinate (C) at (-2.023,1.469);
+
+  \draw[thick] (P) -- (A) arc (0:180:2.5);
+  \draw[thick] (M) -- (C) -- (B) -- (A);
+  \draw[thick] (-2.023,0.25) -- (-1.773,0.25) -- (-1.773,0);
+  \fill (O) circle (1.5pt);
+
+  \node[below] at (P) {$P$};
+  \node[below] at (M) {$M$};
+  \node[below] at (O) {$O$};
+  \node[below] at (A) {$A$};
+  \node[above right] at (B) {$B$};
+  \node[above left] at (C) {$C$};
+\end{tikzpicture}
+\end{center}
+
+\item Nineteen children, aged $1$ to $19$ respectively, are standing in a circle. The difference between the ages of each pair of adjacent children is recorded. What is the maximum value of the sum of these $19$ positive integers?
+
+\item Simplify as a fraction in lowest terms
+\[
+\frac{(2^4+2^2+1)(4^4+4^2+1)(6^4+6^2+1)(8^4+8^2+1)(10^4+10^2+1)}{(3^4+3^2+1)(5^4+5^2+1)(7^4+7^2+1)(9^4+9^2+1)(11^4+11^2+1)}.
+\]
+
+\item Given a quadrilateral $ABCD$ not inscribed in a circle with $E$, $F$, $G$ and $H$ the circumcentres of triangles $ABD$, $ADC$, $BCD$ and $ABC$ respectively. If $I$ is the intersection of $EG$ and $FH$, and $AI=4$ and $BI=3$, find $CI$.
+
+\item To pass a certain test, $65$ out of $100$ is needed. The class average is $66$. The average score of the students who pass the test is $71$, and the average score of the students who fail the test is $56$. It is decided to add $5$ to every score, so that a few more students pass the test. Now the average score of the students who pass the test is $75$, and the average score of the students who fail the test is $59$. How many students are in this class, given that the number of students is between $15$ and $30$?
+
+\item How many right angled triangles are there, all the sides of which are integers, having $2009^{12}$ as one of its shorter sides?
+
+Note that a triangle with sides $a$, $b$, $c$ is the same as a triangle with sides $b$, $a$, $c$; where $c$ is the hypotenuse.
+
+\item Find the smallest six-digit number such that the sum of its digits is divisible by $26$, and the sum of the digits of the next positive number is also divisible by $26$.
+
+\item On a circle, there are $2009$ blue points and $1$ red point. Jordan counts the number of convex polygons that can be drawn by joining only blue vertices. Kiril counts the number of convex polygons which include the red point among its vertices. What is the difference between Jordan's number and Kiril's number?
+
+\item Musa sold drinks at a sports match. He sold bottles of spring water at R$4$ each, and bottles of cold drink at R$7$ each. He started with a total of $350$ bottles. Not all were sold and his total income was R$2009$. What was the minimum number of bottles of cold drink that Musa could have sold?
+
+\item In a chess tournament, each of the $10$ players plays each other player exactly once. After some games have been played, it is noticed that among any three players, there are at least two of them who have not yet played each other. What is the maximum number of games played so far?
+
+\item $P$ is a point inside triangle $ABC$ such that angle $PBC=30^\circ$, angle $PBA=8^\circ$ and angle $PAB=$ angle $PAC=22^\circ$. Find angle $APC$, in degrees.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  \coordinate (A) at (3.432,4.554);
+  \coordinate (B) at (0.000,0.000);
+  \coordinate (C) at (3.864,1.035);
+  \coordinate (P) at (3.021,3.021);
+
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (P) -- (A);
+  \draw[thick] (P) -- (B);
+  \draw[thick] (P) -- (C);
+
+  \node[above] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[below] at (P) {$P$};
+\end{tikzpicture}
+\end{center}
+
+\item Find the smallest positive integer which can be expressed as the sum of four positive squares, not necessarily different, and divides $2^n+15$ for some positive integer $n$.
+
+\end{enumerate}
+
+\end{document}
