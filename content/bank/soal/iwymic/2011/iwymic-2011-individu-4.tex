@@ -1,0 +1,44 @@
+% ---
+% id: iwymic-2011-individu-4
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2011 Individu/4
+%   kompetisi: IWYMIC
+%   tahun: 2011
+%   peserta: individu
+%   nomor: '4'
+%   negara: International
+%   atribusi: IWYMIC 2011
+%   lisensi: CC
+%   asal: masuk/2026-12-20-iwymic-2011-individu-nq03/gemini-code-1797810064819.txt
+%   ditambahkan: '2026-12-20'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-20-iwymic-2011-individu-nq03/asli/iwymic-2011-individu-4.txt
+% ---
+\begin{problem}
+$B$ and $E$ are points on the sides $AD$ and $AC$ of triangle $ACD$ such that $BC$ and $DE$ intersect at $F$. Triangles $ABC$ and $AED$ are congruent. Moreover, $AB=AE=1$ and $AC=AD=3$. Determine the ratio between the areas of the quadrilateral $ABFE$ and the triangle $ADC$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (1,0);
+ \coordinate (D) at (3,0);
+ \coordinate (E) at (-0.574,0.819);
+ \coordinate (C) at (-1.721,2.458);
+ \coordinate (F) at (0.320,0.614);
+
+ \fill[gray!35] (A) -- (B) -- (F) -- (E) -- cycle;
+ \draw[thick] (A) -- (D) -- (C) -- cycle;
+ \draw[thick] (B) -- (C);
+ \draw[thick] (D) -- (E);
+
+ \node[below] at (A) {$A$};
+ \node[below] at (B) {$B$};
+ \node[right] at (D) {$D$};
+ \node[above left] at (C) {$C$};
+ \node[left] at (E) {$E$};
+ \node[above right] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

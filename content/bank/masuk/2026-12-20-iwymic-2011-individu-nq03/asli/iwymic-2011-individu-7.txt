@@ -1,0 +1,14 @@
+Two circles $A$ and $B$, both with radius $1$, touch each other externally. Four circles $P$, $Q$, $R$ and $S$, all with the same radius $r$, are such that $P$ touches $A$, $B$, $Q$ and $S$ externally; $Q$ touches $P$, $B$ and $R$ externally; $R$ touches $A$, $B$, $Q$ and $S$ externally; and $S$ touches $P$, $A$ and $R$ externally. Calculate $r$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.38]
+  
+  
+  \draw[thick] (-1,0) circle (1) node {\small $A$};
+  \draw[thick] ( 1,0) circle (1) node {\small $B$};
+  \draw[thick] ( 0, 4.451) circle (3.562) node {\large $P$};
+  \draw[thick] ( 0,-4.451) circle (3.562) node {\large $R$};
+  \draw[thick] ( 5.562,0) circle (3.562) node {\large $Q$};
+  \draw[thick] (-5.562,0) circle (3.562) node {\large $S$};
+\end{tikzpicture}
+\end{center}

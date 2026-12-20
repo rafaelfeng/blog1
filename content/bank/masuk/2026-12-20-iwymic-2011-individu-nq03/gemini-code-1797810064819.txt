@@ -1,0 +1,110 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,tikz,enumitem}
+\begin{document}
+
+\section*{IWYMIC 2011 Individual Contest}
+
+\subsection*{Section A}
+
+\begin{enumerate}[label={[\arabic*]}, widest=12, leftmargin=*, itemsep=1em]
+
+\item Let $a$, $b$, and $c$ be positive integers such that
+\[
+\begin{cases}
+ab+bc+ca+2(a+b+c)=8045,\\
+abc-a-b-c=-2.
+\end{cases}
+\]
+Find the value of $a+b+c$.
+
+\item There are two kinds of students in a certain class, those who always lie and those who never lie. Each student knows what kind each of the other students is. In a meeting today, each student tells what kind each of the other students is. The answer ``liar'' is given $240$ times. Yesterday a similar meeting took place, but one of the students did not attend. The answer ``liar'' was given $216$ times then. How many students are present today?
+
+\item The product $1!\times 2!\times \cdots \times 2011!\times 2012!$ is written on the blackboard. Which factor, in term of a factorial of an integer, should be erased so that the product of the remaining factors is the square of an integer? (The factorial sign $n!$ stands for the product of all positive integers less than or equal to $n$.)
+
+\item $B$ and $E$ are points on the sides $AD$ and $AC$ of triangle $ACD$ such that $BC$ and $DE$ intersect at $F$. Triangles $ABC$ and $AED$ are congruent. Moreover, $AB=AE=1$ and $AC=AD=3$. Determine the ratio between the areas of the quadrilateral $ABFE$ and the triangle $ADC$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (1,0);
+  \coordinate (D) at (3,0);
+  \coordinate (E) at (-0.574,0.819);
+  \coordinate (C) at (-1.721,2.458);
+  \coordinate (F) at (0.320,0.614);
+
+  \fill[gray!35] (A) -- (B) -- (F) -- (E) -- cycle;
+  \draw[thick] (A) -- (D) -- (C) -- cycle;
+  \draw[thick] (B) -- (C);
+  \draw[thick] (D) -- (E);
+
+  \node[below] at (A) {$A$};
+  \node[below] at (B) {$B$};
+  \node[right] at (D) {$D$};
+  \node[above left] at (C) {$C$};
+  \node[left] at (E) {$E$};
+  \node[above right] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+
+\item A positive integer $n$ has exactly $4$ positive divisors, including $1$ and $n$. Furthermore, $n+1$ is four times the sum of the other two divisors. Find $n$.
+
+\item Jo tells Kate that the product of three positive integers is $36$. Jo also tells her what the sum of the three numbers is, but Kate still does not know what the three numbers are. What is the sum of the three numbers?
+
+\item Two circles $A$ and $B$, both with radius $1$, touch each other externally. Four circles $P$, $Q$, $R$ and $S$, all with the same radius $r$, are such that $P$ touches $A$, $B$, $Q$ and $S$ externally; $Q$ touches $P$, $B$ and $R$ externally; $R$ touches $A$, $B$, $Q$ and $S$ externally; and $S$ touches $P$, $A$ and $R$ externally. Calculate $r$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.38]
+  % Exact radii: r_A = r_B = 1, r = (3 + sqrt(17))/2 ≈ 3.562
+  % Centers: A=(-1,0), B=(1,0), P=(0,4.451), R=(0,-4.451), Q=(5.562,0), S=(-5.562,0)
+  \draw[thick] (-1,0) circle (1) node {\small $A$};
+  \draw[thick] ( 1,0) circle (1) node {\small $B$};
+  \draw[thick] ( 0, 4.451) circle (3.562) node {\large $P$};
+  \draw[thick] ( 0,-4.451) circle (3.562) node {\large $R$};
+  \draw[thick] ( 5.562,0) circle (3.562) node {\large $Q$};
+  \draw[thick] (-5.562,0) circle (3.562) node {\large $S$};
+\end{tikzpicture}
+\end{center}
+
+\item Find the smallest positive common multiple of $7$ and $8$ such that each digit is either $7$ or $8$, there is at least one $7$ and there is at least one $8$.
+
+\item The side lengths of a triangle are $50\text{ cm}$, $120\text{ cm}$ and $130\text{ cm}$. Find the area of the region consisting of all the points, inside and outside the triangle, whose distances from at least one point on the sides of the triangle are $2\text{ cm}$. Take $\pi=\dfrac{22}{7}$.
+
+\item Find the number of positive integers which satisfy the following conditions:
+\begin{enumerate}[label={(\arabic*)}, itemsep=0.25em]
+  \item It contains $8$ digits each of which is $0$ or $1$.
+  \item The first digit is $1$.
+  \item The sum of the digits on the even places equals the sum of the digits on the odd places.
+\end{enumerate}
+
+\item A checker is placed on a square of an infinite checkerboard, where each square is $1\text{ cm}$ by $1\text{ cm}$. It moves according to the following rules:
+\begin{itemize}[itemsep=0.2em]
+  \item In the first move, the checker moves $1$ square North.
+  \item All odd numbered moves are North or South and all even numbered moves are East or West.
+  \item In the $n$-th move, the checker makes a move of $n$ squares in the same direction.
+\end{itemize}
+The checker makes $12$ moves so that the distance between the centres of its initial and final squares is as small as possible. What is this minimum distance?
+
+\item Let $a$, $b$ and $c$ be three real numbers such that
+\[
+\frac{a(b-c)}{b(c-a)}=\frac{b(c-a)}{c(b-a)}=k>0
+\]
+for some constant $k$. Find the greatest integer less than or equal to $k$.
+
+\end{enumerate}
+
+\subsection*{Section B}
+
+\begin{enumerate}[label={[\arabic*]}, widest=3, leftmargin=*, itemsep=1em]
+
+\item The diagonals $AC$ and $BD$ of a quadrilateral $ABCD$ intersect at a point $E$. If $AE=CE$ and $\angle ABC=\angle ADC$, does $ABCD$ have to be a parallelogram?
+
+\item When $a=1, 2, 3, \ldots, 2010, 2011$, the roots of the equation $x^2-2x-a^2-a=0$ are $(\alpha_1,\beta_1), (\alpha_2,\beta_2), (\alpha_3,\beta_3), \ldots, (\alpha_{2010},\beta_{2010}), (\alpha_{2011},\beta_{2011})$ respectively. Evaluate
+\[
+\frac{1}{\alpha_1}+\frac{1}{\beta_1}+\frac{1}{\alpha_2}+\frac{1}{\beta_2}+\frac{1}{\alpha_3}+\frac{1}{\beta_3}+\cdots+\frac{1}{\alpha_{2010}}+\frac{1}{\beta_{2010}}+\frac{1}{\alpha_{2011}}+\frac{1}{\beta_{2011}}.
+\]
+
+\item Consider $15$ rays that originate from one point. What is the maximum number of obtuse angles they can form? (The angle between any two rays is taken to be less than or equal to $180^\circ$.)
+
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,7 @@
+A checker is placed on a square of an infinite checkerboard, where each square is $1\text{ cm}$ by $1\text{ cm}$. It moves according to the following rules:
+\begin{itemize}[itemsep=0.2em]
+  \item In the first move, the checker moves $1$ square North.
+  \item All odd numbered moves are North or South and all even numbered moves are East or West.
+  \item In the $n$-th move, the checker makes a move of $n$ squares in the same direction.
+\end{itemize}
+The checker makes $12$ moves so that the distance between the centres of its initial and final squares is as small as possible. What is this minimum distance?
