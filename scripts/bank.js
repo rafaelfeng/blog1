@@ -74,7 +74,7 @@ function cmdCheck(args) {
 // ------------------------------------------------------------------ impor
 const KEYS = {
   id: ['id'], label: ['label', 'source', 'sumber'], kompetisi: ['kompetisi', 'competition'], tahun: ['tahun', 'year'],
-  nomor: ['nomor', 'number'], babak: ['babak', 'round'], negara: ['negara', 'country'], url: ['url', 'source_url'],
+  nomor: ['nomor', 'number'], babak: ['babak', 'round'], peserta: ['peserta', 'contest_type'], negara: ['negara', 'country'], url: ['url', 'source_url'],
   penulis: ['penulis', 'author', 'proposer'], atribusi: ['atribusi', 'attribution'], lisensi: ['lisensi', 'license'],
   statement: ['soal', 'statement'], hints: ['petunjuk', 'hints'], solution: ['solusi', 'solution'], jawaban: ['jawaban', 'answer'],
   topik: ['topik', 'topics'], tingkat: ['tingkat', 'difficulty', 'level'], jenis: ['jenis', 'type'], status: ['status'],
@@ -91,7 +91,8 @@ function rowToProblem(row, today) {
     status: pick(row, 'status') || 'tinjau',
     sumber: {
       label, kompetisi: pick(row, 'kompetisi'), tahun: pick(row, 'tahun') ? Number(pick(row, 'tahun')) : undefined,
-      nomor: pick(row, 'nomor'), babak: pick(row, 'babak'), negara: pick(row, 'negara'), url: pick(row, 'url'),
+      nomor: pick(row, 'nomor'), babak: pick(row, 'babak'),
+      peserta: (() => { const v = String(pick(row, 'peserta') || '').toLowerCase(); return /team|beregu/.test(v) ? 'beregu' : /indiv/.test(v) ? 'individu' : undefined; })(), negara: pick(row, 'negara'), url: pick(row, 'url'),
       penulis: pick(row, 'penulis'), atribusi: pick(row, 'atribusi'), lisensi: pick(row, 'lisensi'),
       asal: 'impor', ditambahkan: today,
     },

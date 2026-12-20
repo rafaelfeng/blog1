@@ -213,6 +213,15 @@
   function numberOf(nomor) { var m = /(\d+)/.exec(String(nomor || '')); return m ? Number(m[1]) : null; }
   // tingkat: a number, a table by problem number, or a table by round whose values are
   // again a number or a table by problem number ({ Penyisihan: 2, Final: { "1-5": 4, "*": 5 } })
+  // individual and team contests of one competition (sumber.peserta)
+  var PESERTA = { individu: 'Individu', beregu: 'Beregu' };
+  // the round a problem belongs to, as one name: "Final Beregu", "Individu", "Penyisihan"
+  function roundName(s) {
+    s = s || {};
+    var b = s.babak ? String(s.babak) : '';
+    var p = PESERTA[s.peserta] || '';
+    return [b, p && b.toLowerCase().indexOf(p.toLowerCase()) < 0 ? p : ''].filter(Boolean).join(' ');
+  }
   function difficultyFor(comp, nomor, babak) {
     if (!comp || comp.tingkat === undefined) return null;
     return levelIn(comp.tingkat, nomor, babak);
@@ -307,7 +316,8 @@
     var letter = comp && comp.kode_bidang && /^[ACGN]/.test(String(nomor || '')) ? ISL_LETTER[String(nomor).charAt(0)] : null;
     var tg = guessTopics(p.statement, tax, letter);
     var babak = s.babak || parsed.babak || '';
-    var tingkat = difficultyFor(comp, nomor, babak);
+    var peserta = s.peserta || (/\b(beregu|team|tim)\b/i.test(babak) ? 'beregu' : /\b(individu|individual)\b/i.test(babak) ? 'individu' : null);
+    var tingkat = difficultyFor(comp, nomor, [babak, PESERTA[peserta] || ''].join(' ').trim());
     var alasan = { topik: tg.alasan };
     if (tingkat === null) { tingkat = 4; alasan.tingkat = comp ? 'tingkat ' + comp.kode + ' belum diatur di kompetisi.yml' : 'kompetisi tidak dikenal: nilai tengah'; }
     else alasan.tingkat = comp.kode + (babak ? ' ' + babak : '') + (nomor ? ' nomor ' + nomor : '') + ' (kompetisi.yml)';
@@ -322,6 +332,7 @@
       tahun: tahun ? Number(tahun) : null,
       nomor: nomor || null,
       babak: s.babak || parsed.babak || null,
+      peserta: peserta,
       jenis: jenis,
       bahasa: guessBahasa(p.statement),
       alasan: alasan,
@@ -343,6 +354,7 @@
     out.bidang = first ? first.bidang : auto.bidang;
     out.nomor = auto.nomor;
     out.babak = auto.babak;
+    out.peserta = auto.peserta;
     out.bintang = starsFor(out.tingkat, tax);
     return out;
   }
@@ -351,7 +363,7 @@
     STATUS: STATUS, JENIS: JENIS, BAHASA: BAHASA, KLAS_FIELDS: KLAS_FIELDS, REQUIRED_SUMBER: REQUIRED_SUMBER,
     parseFile: parseFile, serializeFile: serializeFile, pathFor: pathFor, slug: slug, validate: validate, balanced: balanced,
     topics: topics, topicById: topicById, bidangById: bidangById, starsFor: starsFor,
-    competition: competition, parseLabel: parseLabel, difficultyFor: difficultyFor,
+    competition: competition, parseLabel: parseLabel, difficultyFor: difficultyFor, PESERTA: PESERTA, roundName: roundName,
     classify: classify, effective: effective,
   };
 });

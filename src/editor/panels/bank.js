@@ -48,8 +48,9 @@
         formEl.appendChild(h('p.muted', null, 'Pilih paket atau soal di kiri, atau klik "+ Soal baru".'));
 
         function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
-        function paketOf(p) { return [p.kompetisi || 'Tanpa kompetisi', p.tahun || '', p.babak || ''].join('|'); }
-        function paketName(key) { return key.split('|').filter(Boolean).join(' '); }
+        // one paket = competition, year, round and individual/team (iwymic|2016||beregu)
+        function paketOf(p) { return [p.kompetisi || 'Tanpa kompetisi', p.tahun || '', p.babak || '', p.peserta || ''].join('|'); }
+        function paketName(key) { var k = key.split('|'); k[3] = BankLib.PESERTA[k[3]] || k[3]; return k.filter(Boolean).join(' '); }
         function nomorNum(p) { var m = /(\d+)/.exec(String(p.nomor || p.id.split('-').pop())); return m ? Number(m[1]) : 0; }
         function rows() {
           var s = q.value.trim().toLowerCase();
@@ -99,7 +100,7 @@
             h('p.muted', null, list.length + ' soal · ' + (list.length - open.length) + ' terbit · tingkat ' + uniq(list.map(function (p) { return p.tingkat; })).sort(function (a, b) { return a - b; }).join(', ')),
             h('div.actions', null,
               open.length ? h('button.btn', { onclick: function () { publishAll(open); } }, 'Terbitkan semua (' + open.length + ')') : null,
-              h('button.btn.btn-ghost', { onclick: function () { editSource(key, list); } }, 'Ubah kompetisi / tahun / babak'),
+              h('button.btn.btn-ghost', { onclick: function () { editSource(key, list); } }, 'Ubah kompetisi / tahun / babak / peserta'),
               open.length ? h('button.btn.btn-ghost.danger', { onclick: function () { removeDrafts(open); } }, 'Hapus ' + open.length + ' draf') : null),
             h('p.muted', null, 'Pilih soal di kiri untuk mengubahnya satu per satu.')));
         }
@@ -132,18 +133,20 @@
           var k = prompt('Kompetisi untuk ' + list.length + ' soal ini:', parts[0]); if (k === null) return;
           var y = prompt('Tahun:', parts[1]); if (y === null) return;
           var b = prompt('Babak (kosongkan bila tidak ada):', parts[2]); if (b === null) return;
+          var ps = prompt('Kontes individu atau beregu? Ketik "individu", "beregu", atau kosongkan:', parts[3] || ''); if (ps === null) return;
           k = k.trim(); y = y.trim(); b = b.trim();
+          ps = /^b|team|tim/i.test(ps.trim()) ? 'beregu' : /^i/i.test(ps.trim()) ? 'individu' : '';
           rewrite(list, function (p) {
             var s = p.meta.sumber = p.meta.sumber || {};
-            var oldHead = [s.kompetisi, s.tahun, s.babak].filter(Boolean).join(' ');
-            s.kompetisi = k || undefined; s.tahun = y ? Number(y) : undefined; s.babak = b || undefined;
-            var head = [s.kompetisi, s.tahun, s.babak].filter(Boolean).join(' ');
+            var oldHead = [s.kompetisi, s.tahun, s.babak, BankLib.PESERTA[s.peserta]].filter(Boolean).join(' ');
+            s.kompetisi = k || undefined; s.tahun = y ? Number(y) : undefined; s.babak = b || undefined; s.peserta = ps || undefined;
+            var head = [s.kompetisi, s.tahun, s.babak, BankLib.PESERTA[s.peserta]].filter(Boolean).join(' ');
             if (s.label && oldHead && s.label.indexOf(oldHead) === 0) s.label = head + s.label.slice(oldHead.length);
             if (s.atribusi && parts[1] && y && s.atribusi.indexOf(parts[1]) >= 0) s.atribusi = s.atribusi.replace(parts[1], y);
-          }, 'Bank soal: sumber ' + paketName(key) + ' → ' + [k, y, b].filter(Boolean).join(' ')).then(function () {
-            list.forEach(function (x) { x.kompetisi = k; x.tahun = y ? Number(y) : ''; x.babak = b; });
+          }, 'Bank soal: sumber ' + paketName(key) + ' → ' + [k, y, b, BankLib.PESERTA[ps]].filter(Boolean).join(' ')).then(function () {
+            list.forEach(function (x) { x.kompetisi = k; x.tahun = y ? Number(y) : ''; x.babak = b; x.peserta = ps; });
             E.toast('Sumber ' + list.length + ' soal diubah. Situs diperbarui dalam 1–2 menit.', 'ok');
-            openPaket([k, y, b].join('|'));
+            openPaket([k, y, b, ps].join('|'));
           });
         }
         function removeDrafts(list) {
@@ -197,10 +200,10 @@
     formEl.appendChild(h('p.muted', null, 'Memuat ' + entry.file + '…'));
     return E.Store.read(entry.file).then(function (f) {
       formEl.innerHTML = '';
-      showForm(entry, BankLib.parseFile(f.text), f.sha);
+      showForm(entry, BankLib.parseFile(f.text), f.sha, f.text);
     }, function (e) { formEl.innerHTML = ''; formEl.appendChild(h('p.preview-error', null, 'Gagal membaca: ' + e.message)); });
 
-        function showForm(entry, p, sha) {
+        function showForm(entry, p, sha, origText) {
           var m = p.meta, s = m.sumber = m.sumber || {}, k = m.klasifikasi = m.klasifikasi || {};
           var inputs = {};
           function text(obj, key, label, opts) {
@@ -209,6 +212,12 @@
             i.addEventListener('input', function () { obj[key] = opts.type === 'number' ? (i.value ? Number(i.value) : undefined) : i.value; recalc(); });
             inputs[key] = i;
             return h('label.field', null, h('span.field-label', null, label + (opts.req ? ' *' : '')), i);
+          }
+          function pesertaField(obj) {
+            var sel = h('select', null, h('option', { value: '' }, '–'), h('option', { value: 'individu' }, 'Individu'), h('option', { value: 'beregu' }, 'Beregu'));
+            sel.value = obj.peserta || '';
+            sel.addEventListener('change', function () { obj.peserta = sel.value || undefined; recalc(); });
+            return h('label.field', null, h('span.field-label', null, 'Individu / beregu'), sel);
           }
           var idInput = text(m, 'id', 'Id (huruf kecil, angka, tanda -; misalnya imo-2019-1)', { req: true });
           if (entry) idInput.querySelector('input').disabled = true;
@@ -292,11 +301,26 @@
             var isNew = !entry;
             if (isNew && INDEX.some(function (x) { return x.id === m.id; })) { E.toast('Id "' + m.id + '" sudah dipakai soal lain.', 'error'); return; }
             E.setBusy('Menyimpan ' + path + '…');
-            E.Store.write(path, BankLib.serializeFile(cur), sha, 'Bank soal: ' + (isNew ? 'tambah ' : 'ubah ') + m.id).then(function (res) {
+            var body = BankLib.serializeFile(cur), msg = 'Bank soal: ' + (isNew ? 'tambah ' : 'ubah ') + m.id;
+            // GitHub refuses the save when the file changed since it was opened. When the only
+            // change is the intake's check notes (periksa), save again on top of it: nothing is lost.
+            function sameButNotes(a, b) {
+              function norm(t) { var q = BankLib.parseFile(t); delete q.meta.periksa; return BankLib.serializeFile(q); }
+              try { return norm(a) === norm(b); } catch (e) { return false; }
+            }
+            E.Store.write(path, body, sha, msg).catch(function (e) {
+              if (!(e.status === 409 || /does not match/.test(e.message)) || isNew || !origText) throw e;
+              return E.Store.read(path).then(function (f) {
+                if (!sameButNotes(f.text, origText)) throw e;
+                origText = f.text;
+                return E.Store.write(path, body, f.sha, msg);
+              });
+            }).then(function (res) {
               E.setBusy(null);
               sha = res.sha;
+              origText = body;
               var eff = BankLib.effective(cur, RULES.tax, RULES.reg);
-              var row = { id: m.id, file: path, status: m.status || 'draf', label: s.label, topik: eff.topik, bidang: eff.bidang, tingkat: eff.tingkat, kompetisi: eff.kompetisi, tahun: eff.tahun, negara: eff.negara, edited: eff.edited };
+              var row = { id: m.id, file: path, status: m.status || 'draf', label: s.label, topik: eff.topik, bidang: eff.bidang, tingkat: eff.tingkat, kompetisi: eff.kompetisi, tahun: eff.tahun, negara: eff.negara, edited: eff.edited, babak: s.babak || '', peserta: s.peserta || '', nomor: s.nomor || '' };
               var at = INDEX.findIndex(function (x) { return x.id === m.id; });
               if (at >= 0) INDEX[at] = row; else INDEX.unshift(row);
               entry = row;
@@ -374,7 +398,7 @@
             fold('Sumber: ' + (s.label || '–') + ' · ' + (s.atribusi || 'atribusi belum diisi'), h('fieldset.bank-fs', null, h('legend', null, 'Sumber (wajib: label, atribusi, lisensi)'),
               text(s, 'label', 'Label yang tampil (misalnya IMO 2019/1, AIME 2020 I/7)', { req: true }),
               h('div.bank-row', null,
-                text(s, 'kompetisi', 'Kompetisi'), text(s, 'tahun', 'Tahun', { type: 'number' }), text(s, 'babak', 'Babak'), text(s, 'nomor', 'Nomor')),
+                text(s, 'kompetisi', 'Kompetisi'), text(s, 'tahun', 'Tahun', { type: 'number' }), text(s, 'babak', 'Babak'), pesertaField(s), text(s, 'nomor', 'Nomor')),
               text(s, 'url', 'Tautan ke sumber asli'),
               text(s, 'diskusi', 'Tautan diskusi (misalnya utas AoPS), tampil di bawah soal'),
               text(s, 'penulis', 'Penulis / pengusul soal'),
@@ -414,6 +438,17 @@
     rules: function () { return RULES; },
     index: function () { return INDEX || []; },
     status: function (id) { var r = (INDEX || []).find(function (x) { return x.id === id; }); return r ? r.status : null; },
+    // drafts just sent from Masukan: [{ d: { meta, statement, ... }, file }]
+    addDrafts: function (list) {
+      if (!INDEX || !RULES) return;
+      list.forEach(function (x) {
+        var m = x.d.meta, s = m.sumber || {};
+        var eff = BankLib.effective(x.d, RULES.tax, RULES.reg);
+        var row = { id: m.id, file: x.file, status: m.status || 'tinjau', label: s.label, topik: eff.topik, bidang: eff.bidang, tingkat: eff.tingkat, kompetisi: eff.kompetisi, tahun: eff.tahun, negara: eff.negara, edited: eff.edited, babak: s.babak || '', peserta: s.peserta || '', nomor: s.nomor || '' };
+        var at = INDEX.findIndex(function (r) { return r.id === m.id; });
+        if (at >= 0) INDEX[at] = row; else INDEX.unshift(row);
+      });
+    },
     noteStatus: function (id, status) { (INDEX || []).forEach(function (x) { if (x.id === id) x.status = status; }); },
   };
 })();

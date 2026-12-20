@@ -21,7 +21,16 @@
       if (/\.pdf$/i.test(file.name)) r.readAsDataURL(file); else r.readAsText(file, 'utf-8');
     });
   }
-  function b64(text) { return btoa(unescape(encodeURIComponent(text))); }
+  // formulas KaTeX cannot draw (same check as scripts/intake.js, same renderer as the site)
+  function katexErrors(d) {
+    var errs = [];
+    var ctx = { warn: function (m) { if (/KaTeX/.test(m)) errs.push(m); }, tikz: function () { return ''; }, image: function () { return ''; }, ref: function () { return ''; } };
+    [d.statement, d.english, d.solution].concat(d.hints || []).forEach(function (src) {
+      if (!String(src || '').trim()) return;
+      try { OSNTex.renderBlocks(OSNTex.stripComments(src), ctx); } catch (e) { errs.push(String(e.message || e)); }
+    });
+    return errs;
+  }
 
   E.registerPanel({
     id: 'masukan', label: 'Masukan', scope: 'book', order: 45,
@@ -102,7 +111,7 @@
           var out = {};
           COMMON.forEach(function (k) { if (sheet[k]) out[k] = sheet[k]; });
           ['negara', 'bahasa'].forEach(function (k) { if (g[k] && !(k === 'bahasa' && sheet.bahasa)) out[k] = g[k]; });
-          ['kompetisi', 'tahun', 'babak', 'atribusi'].forEach(function (k) { if (g[k] !== undefined) out[k] = g[k]; });
+          ['kompetisi', 'tahun', 'babak', 'peserta', 'atribusi'].forEach(function (k) { if (g[k] !== undefined) out[k] = g[k]; });
           var e = edits[f.name] || {};
           Object.keys(e).forEach(function (k) { if (e[k] === '') delete out[k]; else out[k] = e[k]; });
           if (out.tahun) out.tahun = Number(out.tahun);
@@ -111,7 +120,7 @@
         // drafts already in the bank for this competition, year and round
         function already(sh) {
           if (!sh.kompetisi) return [];
-          var pre = BankLib.slug([sh.kompetisi, sh.tahun, sh.babak].filter(Boolean).join(' ')) + '-';
+          var pre = BankLib.slug([sh.kompetisi, sh.tahun, sh.babak, sh.peserta].filter(Boolean).join(' ')) + '-';
           return E.Bank.index().filter(function (x) { return x.id.indexOf(pre) === 0; });
         }
         function drawRows(fs) {
@@ -131,17 +140,25 @@
               });
               return h('label.field', null, h('span.field-label', null, label), i);
             }
+            // individual or team contest: separate paket and ids (iwymic-2016-individu-3, iwymic-2016-beregu-3)
+            var pes = h('select', { 'aria-label': 'Peserta' },
+              h('option', { value: '' }, '–'), h('option', { value: 'individu' }, 'Individu'), h('option', { value: 'beregu' }, 'Beregu'));
+            pes.value = sh.peserta || '';
+            pes.addEventListener('change', function () { edits[f.name] = edits[f.name] || {}; edits[f.name].peserta = pes.value; preview(); });
+            var multi = !f.pdf && (String(f.content).match(/\\section\*?\s*\{[^}]*\b(Individual|Team|Individu|Beregu)\b/gi) || []).length >= 2;
             var pub = have.filter(function (x) { return x.status === 'terbit'; }).length;
             rowsEl.appendChild(h('div.intake-file' + (have.length ? '.warn' : ''), null,
               h('div.intake-file-name', null, h('strong', null, f.name), f.pdf ? h('span.muted', null, ' · PDF, dikonversi di server') : null),
-              h('div.bank-row', null, inp('kompetisi', 'Kompetisi *', '11em'), inp('tahun', 'Tahun', '6em'), inp('babak', 'Babak', '9em'), inp('atribusi', 'Atribusi *', '14em')),
-              have.length ? h('p.intake-file-warn', null, 'Sudah ada ' + have.length + ' soal ' + [sh.kompetisi, sh.tahun, sh.babak].filter(Boolean).join(' ') + ' (' + pub + ' terbit). Mengirim lagi menambah draf baru; untuk memperbaiki, buka paketnya di tab Bank soal.') : null));
+              h('div.bank-row', null, inp('kompetisi', 'Kompetisi *', '11em'), inp('tahun', 'Tahun', '6em'), inp('babak', 'Babak', '9em'),
+                h('label.field', null, h('span.field-label', null, 'Individu / beregu'), pes), inp('atribusi', 'Atribusi *', '14em')),
+              multi ? h('p.muted', null, 'Berkas ini memuat kontes individu dan beregu: setiap bagian (\\section) menjadi paketnya sendiri.') : null,
+              have.length ? h('p.intake-file-warn', null, 'Sudah ada ' + have.length + ' soal ' + [sh.kompetisi, sh.tahun, sh.babak, BankLib.PESERTA[sh.peserta]].filter(Boolean).join(' ') + ' (' + pub + ' terbit). Mengirim lagi menambah draf baru; untuk memperbaiki, buka paketnya di tab Bank soal.') : null));
           });
         }
         function onFilesReset() { dropLabel.textContent = 'Tarik berkas ke sini atau klik untuk memilih (TeX, PDF, teks)'; }
         function today() { return new Date().toISOString().slice(0, 10); }
         function batchName(sh) {
-          return today() + '-' + (BankLib.slug([sh.kompetisi, sh.tahun, sh.babak].filter(Boolean).join(' ')) || 'kiriman') + '-' + Math.random().toString(36).slice(2, 6);
+          return today() + '-' + (BankLib.slug([sh.kompetisi, sh.tahun, sh.babak, sh.peserta].filter(Boolean).join(' ')) || 'kiriman') + '-' + Math.random().toString(36).slice(2, 6);
         }
 
         function preview() {
@@ -177,7 +194,7 @@
             if (again.length && !confirm('Paket ini sudah ada di bank: ' + again.map(function (f) { return f.name; }).join(', ') + '.\nKirim lagi sebagai draf baru?')) return;
             return (fs.some(function (f) { return !f.pdf; }) ? fetch('bank/index.json', { cache: 'no-store' }).then(function (r) { return r.json(); }) : Promise.resolve([])).then(function (idx) {
               var existing = idx.map(function (x) { return { id: x.id }; }); // ids only: the full-text duplicate check runs in scripts/bank.js cek
-              var commit = [], n = 0, reviewList = [], pdfBatch = null, names = [];
+              var commit = [], n = 0, reviewList = [], pdfBatch = null, names = [], fresh = [];
               // every file is its own batch: one paket per competition, year and round
               fs.forEach(function (f, i) {
                 var sh = sheets[i];
@@ -190,6 +207,14 @@
                 var results = convertAll([f]);
                 var drafts = Intake.makeDrafts(results, sh, { batch: batch, today: today(), existing: existing, slug: BankLib.slug });
                 var report = { batch: batch, diproses: new Date().toISOString(), catatan: results.map(function (r) { return r.file + ': ' + r.problems.length + ' soal, ' + r.notes.join('; '); }), draf: [] };
+                // formulas are checked here with the site's own renderer, so a batch without TikZ
+                // needs nothing from the server: no wait for the Masukan Action, no second commit
+                var tikz = false;
+                drafts.forEach(function (d) {
+                  if (katexErrors(d).length) { d.meta.periksa = (d.meta.periksa || []).concat(['katex']); }
+                  if (/\\begin\{tikzpicture\}/.test([d.statement, d.english, d.solution].concat(d.hints || []).join('\n'))) tikz = true;
+                });
+                if (!tikz) report.dicek = new Date().toISOString();
                 drafts.forEach(function (d) {
                   var asli = base + 'asli/' + d.meta.id + '.txt';
                   d.meta.asli = asli;
@@ -197,6 +222,7 @@
                   commit.push({ path: asli, text: d.original + '\n' });
                   commit.push({ path: file, text: BankLib.serializeFile(d) });
                   report.draf.push({ id: d.meta.id, file: file, label: d.meta.sumber.label, periksa: d.meta.periksa || [] });
+                  fresh.push({ d: d, file: file });
                   existing.push({ id: d.meta.id });
                 });
                 n += drafts.length;
@@ -206,6 +232,8 @@
               E.setBusy('Mengirim ' + commit.length + ' berkas…');
               return E.Store.commitFiles(commit, 'Masukan: ' + (names.length === 1 ? names[0] : names.length + ' paket') + (n ? ' (' + n + ' draf)' : '')).then(function () {
                 E.setBusy(null);
+                // the Bank soal tab lists them now, not only after the next site build
+                E.Bank.addDrafts(fresh);
                 E.toast((n ? n + ' draf dari ' + (fs.length - (pdfBatch ? fs.filter(function (f) { return f.pdf; }).length : 0)) + ' berkas siap ditinjau. ' : '') + (pdfBatch ? 'PDF dikonversi otomatis dalam beberapa menit.' : ''), 'ok');
                 files.value = ''; paste.value = ''; out.innerHTML = ''; edits = {}; onFilesReset(); drawRows([]);
                 loadBatches(pdfBatch);

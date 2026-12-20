@@ -8,6 +8,8 @@
 #   tingkat  satu angka untuk semua soal, atau per nomor soal: { 1: 6, 2: 7, "11-15": 5 }
 #            ("*" = nomor lain). Editor tetap bisa mengubah tingkat setiap soal.
 #   judul    judul paket di halaman Paket soal, {tahun} dan {babak} diisi (bila tidak ada: nama + tahun + babak)
+#            {babak} memuat juga Individu / Beregu (sumber.peserta) untuk kompetisi yang punya keduanya
+#   tingkat per babak boleh memakai Individu / Beregu sebagai nama babak: { Individu: 3, Beregu: 4 }
 #   kode_bidang  true jika nomor soal memakai huruf bidang (A3, C5, G2, N1 di IMO Shortlist)
 #
 # Urutan penting: alias yang lebih panjang ("IMO Shortlist") harus di atas yang lebih pendek ("IMO").
@@ -138,6 +140,20 @@
   negara: Amerika Serikat
   jenis: pilihan-ganda
   tingkat: { "1-15": 1, "16-25": 2 }
+- kode: IWYMIC
+  nama: Invitational World Youth Mathematics Intercity Competition
+  alias: [IWYMIC, TIMC]
+  negara: Internasional
+  jenis: isian
+  judul: 'IWYMIC {tahun} {babak}'
+  # Individu: 1-12 isian singkat, 13-15 uraian; Beregu: 10 soal, makin sulit
+  tingkat: { Individu: { "1-6": 2, "7-12": 3, "*": 4 }, Beregu: { "1-5": 3, "*": 4 }, "*": 3 }
+- kode: SEAMO
+  nama: Southeast Asian Mathematical Olympiad
+  alias: [SEAMO]
+  negara: Internasional
+  jenis: isian
+  tingkat: { "1-10": 2, "*": 3 }
 - kode: OSN
   nama: Olimpiade Sains Nasional
   alias: [OSN, KSN, ONMIPA]

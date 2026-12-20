@@ -22,6 +22,7 @@ const answersLib = require('./lib/answers');
 const paketTpl = require('./lib/bank-paket');
 const bankTpl = require('./lib/bank-templates');
 const bankTools = require('./bank');
+const BankLib = require('./lib/bank');
 const harian = require('./harian');
 const kelasLib = require('./lib/kelas');
 const akunLib = require('./lib/akun');
@@ -322,8 +323,10 @@ function writeBank(site, bank, books) {
   const sets = new Map();
   for (const p of published) {
     const s = p.meta.sumber || {};
-    const key = bankTpl.paketKey(p.klas.kompetisi || s.kompetisi, p.klas.tahun || s.tahun, s.babak);
-    if (!sets.has(key)) sets.set(key, { key, k: p.klas.kompetisi || s.kompetisi || '', y: p.klas.tahun || s.tahun || '', r: s.babak || '', list: [] });
+    // one paket per competition, year and round; individual and team contests are separate paket
+    const round = BankLib.roundName(s);
+    const key = bankTpl.paketKey(p.klas.kompetisi || s.kompetisi, p.klas.tahun || s.tahun, round);
+    if (!sets.has(key)) sets.set(key, { key, k: p.klas.kompetisi || s.kompetisi || '', y: p.klas.tahun || s.tahun || '', r: round, list: [] });
     sets.get(key).list.push(p);
   }
   for (const set of sets.values()) {
@@ -336,7 +339,7 @@ function writeBank(site, bank, books) {
     return {
       id: p.meta.id, l: s.label, b: k.bidang || '', t: k.topik, g: k.tingkat, s: k.bintang,
       n: k.negara || '', k: k.kompetisi || '', y: k.tahun || '', j: k.jenis || '', bh: k.bahasa || '',
-      r: s.babak || '', p: p.paket.set.key, o: p.paket.index, en: p.englishHtml ? 1 : 0,
+      r: BankLib.roundName(s), p: p.paket.set.key, o: p.paket.index, en: p.englishHtml ? 1 : 0,
       a: p.answerHash ? 1 : 0, h: p.hintsHtml.length, x: plainText(p.statementHtml).slice(0, 400),
       // for practice sets made in the browser (bank/latihan/): answer check and copyright line
       ah: p.answerHash || undefined, at: s.atribusi || undefined, li: s.lisensi || undefined, u: s.url || undefined,
@@ -365,7 +368,7 @@ function writeBank(site, bank, books) {
   fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify(all.map((p) => ({
     id: p.meta.id, file: p.file, status: p.status, label: p.meta.sumber.label, topik: p.klas.topik, bidang: p.klas.bidang,
     tingkat: p.klas.tingkat, kompetisi: p.klas.kompetisi, tahun: p.klas.tahun, negara: p.klas.negara, edited: p.klas.edited,
-    babak: (p.meta.sumber || {}).babak || '', nomor: (p.meta.sumber || {}).nomor || '',
+    babak: (p.meta.sumber || {}).babak || '', peserta: (p.meta.sumber || {}).peserta || '', nomor: (p.meta.sumber || {}).nomor || '',
   }))));
   fs.writeFileSync(path.join(dir, 'aturan.json'), JSON.stringify({ tax: rules.tax, reg: rules.reg }));
   // daily and weekly problem (content/bank/harian.yml, picked by scripts/harian.js)
