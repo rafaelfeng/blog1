@@ -1,0 +1,39 @@
+% ---
+% id: iwymic-2008-beregu-3
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2008 Beregu/3
+%   kompetisi: IWYMIC
+%   tahun: 2008
+%   peserta: beregu
+%   nomor: '3'
+%   negara: International
+%   atribusi: IWYMIC 2008
+%   lisensi: CC
+%   asal: masuk/2026-12-20-iwymic-2008-beregu-f63l/gemini-code-1797808913431.txt
+%   ditambahkan: '2026-12-20'
+% periksa:
+%   - makro
+% asli: content/bank/masuk/2026-12-20-iwymic-2008-beregu-f63l/asli/iwymic-2008-beregu-3.txt
+% ---
+\begin{problem}
+On the following $8\times 8$ board, draw a single path going between squares with common sides so that
+\begin{enumerate}[label={(\alph*)}, itemsep=0.25em]
+ \item it is closed and not self-intersecting;
+ \item it passes through every square with a circle, though not necessarily every square;
+ \item it turns at every square with a black circle, but does not do so on either the square before or the one after;
+ \item it does not turn at any square with a white circle, but must do so on either the square before or the one after, or both.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+ \draw[thick] (0,0) grid (8,8);
+
+ \foreach \r/\c in {2/3, 3/5, 4/6, 4/8, 8/5}
+ \fill (\c-0.5, 8-\r+0.5) circle (0.28);
+
+ \foreach \r/\c in {2/5, 2/7, 3/8, 4/1, 4/2, 4/5, 5/1, 6/2, 7/2, 7/7, 8/7}
+ \draw[thick] (\c-0.5, 8-\r+0.5) circle (0.28);
+\end{tikzpicture}
+\end{center}
+\end{problem}

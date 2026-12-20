@@ -1,0 +1,21 @@
+Cover up as few of the $64$ squares in the following $8\times 8$ table as possible so that neither two uncovered numbers in the same row nor in the same column are the same. Two squares sharing a common side cannot both be covered.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+  \draw[thick] (0,0) grid (8,8);
+  \foreach \r [count=\y from 0] in {
+    {1,6,2,2,4,5,8,7},
+    {1,7,3,2,3,6,4,8},
+    {3,3,3,6,1,8,8,3},
+    {4,5,6,5,8,1,7,3},
+    {7,5,5,8,8,4,2,3},
+    {3,1,5,7,7,7,6,2},
+    {4,8,4,3,6,7,5,1},
+    {6,4,5,7,7,3,3,5}
+  }{
+    \foreach \val [count=\x from 0] in \r {
+      \node at (\x+0.5,\y+0.5) {\val};
+    }
+  }
+\end{tikzpicture}
+\end{center}

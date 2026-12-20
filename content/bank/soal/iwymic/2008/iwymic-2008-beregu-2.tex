@@ -1,0 +1,39 @@
+% ---
+% id: iwymic-2008-beregu-2
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2008 Beregu/2
+%   kompetisi: IWYMIC
+%   tahun: 2008
+%   peserta: beregu
+%   nomor: '2'
+%   negara: International
+%   atribusi: IWYMIC 2008
+%   lisensi: CC
+%   asal: masuk/2026-12-20-iwymic-2008-beregu-f63l/gemini-code-1797808913431.txt
+%   ditambahkan: '2026-12-20'
+% asli: content/bank/masuk/2026-12-20-iwymic-2008-beregu-f63l/asli/iwymic-2008-beregu-2.txt
+% ---
+\begin{problem}
+Cover up as few of the $64$ squares in the following $8\times 8$ table as possible so that neither two uncovered numbers in the same row nor in the same column are the same. Two squares sharing a common side cannot both be covered.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+ \draw[thick] (0,0) grid (8,8);
+ \foreach \r [count=\y from 0] in {
+ {1,6,2,2,4,5,8,7},
+ {1,7,3,2,3,6,4,8},
+ {3,3,3,6,1,8,8,3},
+ {4,5,6,5,8,1,7,3},
+ {7,5,5,8,8,4,2,3},
+ {3,1,5,7,7,7,6,2},
+ {4,8,4,3,6,7,5,1},
+ {6,4,5,7,7,3,3,5}
+ }{
+ \foreach \val [count=\x from 0] in \r {
+ \node at (\x+0.5,\y+0.5) {\val};
+ }
+ }
+\end{tikzpicture}
+\end{center}
+\end{problem}
