@@ -1,0 +1,61 @@
+% ---
+% id: logika-ui-2017-penyisihan-14
+% status: tinjau
+% sumber:
+%   label: Logika UI 2017 Penyisihan/14
+%   kompetisi: Logika UI
+%   tahun: 2017
+%   babak: Penyisihan
+%   nomor: '14'
+%   negara: Indonesia
+%   atribusi: Logika UI 2017
+%   lisensi: CC
+%   asal: masuk/2026-12-17-logika-ui-2017-i-dhad/LOGIKA UI 2017.pdf
+%   ditambahkan: '2026-12-20'
+% periksa:
+%   - pilihan
+%   - gemini
+%   - gambar
+% asli: content/bank/masuk/2026-12-17-logika-ui-2017-i-dhad/asli/logika-ui-2017-penyisihan-14.txt
+% ---
+\begin{problem}
+Perhatikan gambar berikut ini.
+
+\begin{center}
+% digambar ulang dengan TikZ oleh Gemini dari gambar PDF (asli: masuk/2026-12-17-logika-ui-2017-i-dhad/logika-ui-2017-1.svg)
+\begin{tikzpicture}[scale=0.8, thick]
+  \coordinate (O) at (0,0);
+  \draw (O) circle (2.2);
+  \coordinate (T) at ({-2.2/sin(20)}, 0);
+  \coordinate (A) at (110:2.2);
+  \coordinate (C) at (250:2.2);
+  \coordinate (B) at (180:2.2);
+  \coordinate (E) at (70:2.2);
+  \coordinate (D) at (-15:2.2);
+  \coordinate (F) at (intersection of A--D and C--E);
+  \draw (T) -- (A);
+  \draw (T) -- (C);
+  \draw (A) -- (B) -- (C);
+  \draw (A) -- (O);
+  \draw (C) -- (E);
+  \draw (A) -- (D);
+  \draw (E) -- (D) -- (C);
+  \pic[draw, angle radius=0.6cm, "$40^\circ$" {font=\small, shift={(0.2,0)}}] {angle=C--T--A};
+  \pic[draw, angle radius=0.4cm, "$x$" {font=\small, shift={(-0.1,0.1)}}] {angle=A--O--C};
+  \pic[draw, angle radius=0.4cm, "$y$" {font=\small, shift={(0.2,0)}}] {angle=C--B--A};
+  \pic[draw, angle radius=0.5cm, "$z$" {font=\small, shift={(-0.1,0.1)}}] {angle=A--D--E};
+  \fill (T) circle (1.6pt) node[left] {$T$};
+  \fill (A) circle (1.6pt) node[above] {$A$};
+  \fill (B) circle (1.6pt) node[left] {$B$};
+  \fill (C) circle (1.6pt) node[below] {$C$};
+  \fill (D) circle (1.6pt) node[right] {$D$};
+  \fill (E) circle (1.6pt) node[above right] {$E$};
+  \fill (O) circle (1.6pt) node[below right] {$O$};
+  \fill (F) circle (1.6pt) node[above right, shift={(-0.1,0)}] {$F$};
+\end{tikzpicture}
+\end{center}
+
+Besar sudut $z$ pada gambar diatas adalah...
+
+\choices{$15^\circ$}{$20^\circ$}{$30^\circ$}{$40^\circ$}{$45^\circ$}
+\end{problem}
