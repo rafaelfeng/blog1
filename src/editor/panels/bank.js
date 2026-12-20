@@ -35,17 +35,135 @@
           h('h2', null, 'Bank soal'),
           h('div.actions', null, h('button.btn', { onclick: function () { openForm(null); } }, '+ Soal baru'))));
         el.appendChild(h('p.muted', null, 'Daftar dari build situs terakhir (' + INDEX.length + ' soal). Klasifikasi abu-abu = otomatis; pilih nilai lain untuk menimpanya. Hanya soal berstatus Terbit yang tampil di situs.'));
-        el.appendChild(h('div.bank-tools', null, q, fStatus, fBidang));
+        // two ways to look at the bank: grouped by paket (competition, year, round) with
+        // actions for the whole paket, or one flat list of problems
+        var fView = h('select', { 'aria-label': 'Tampilan' }, h('option', { value: 'paket' }, 'Per paket'), h('option', { value: 'list' }, 'Daftar soal'));
+        var fKomp = h('select', { 'aria-label': 'Kompetisi' }, h('option', { value: '' }, 'Semua kompetisi'),
+          uniq(INDEX.map(function (p) { return p.kompetisi || ''; })).filter(Boolean).sort().map(function (k) { return h('option', { value: k }, k); }));
+        var paketFilter = null;   // the paket opened from the paket view
+        var crumb = h('div.bank-crumb');
+        el.appendChild(h('div.bank-tools', null, fView, q, fKomp, fStatus, fBidang));
+        el.appendChild(crumb);
         el.appendChild(h('div.split', null, listEl, formEl));
-        formEl.appendChild(h('p.muted', null, 'Pilih soal di kiri, atau klik "+ Soal baru".'));
+        formEl.appendChild(h('p.muted', null, 'Pilih paket atau soal di kiri, atau klik "+ Soal baru".'));
+
+        function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+        function paketOf(p) { return [p.kompetisi || 'Tanpa kompetisi', p.tahun || '', p.babak || ''].join('|'); }
+        function paketName(key) { return key.split('|').filter(Boolean).join(' '); }
+        function nomorNum(p) { var m = /(\d+)/.exec(String(p.nomor || p.id.split('-').pop())); return m ? Number(m[1]) : 0; }
+        function rows() {
+          var s = q.value.trim().toLowerCase();
+          return INDEX.filter(function (p) {
+            return (!fStatus.value || p.status === fStatus.value) && (!fBidang.value || p.bidang === fBidang.value) &&
+              (!fKomp.value || p.kompetisi === fKomp.value) && (!paketFilter || paketOf(p) === paketFilter) &&
+              (!s || (p.label + ' ' + p.id).toLowerCase().indexOf(s) >= 0);
+          });
+        }
+        function draw(activeId) { if (fView.value === 'paket' && !paketFilter) drawPakets(); else drawList(activeId); }
+
+        function drawPakets() {
+          listEl.innerHTML = '';
+          crumb.innerHTML = '';
+          var groups = {};
+          rows().forEach(function (p) { (groups[paketOf(p)] = groups[paketOf(p)] || []).push(p); });
+          var byKomp = {};
+          Object.keys(groups).forEach(function (key) { var k = key.split('|')[0]; (byKomp[k] = byKomp[k] || []).push(key); });
+          Object.keys(byKomp).sort().forEach(function (k) {
+            var keys = byKomp[k].sort(function (a, b) { return String(b).localeCompare(String(a)); });
+            var total = keys.reduce(function (n, key) { return n + groups[key].length; }, 0);
+            listEl.appendChild(h('li.bank-komp', null, h('strong', null, k), h('span.muted', null, ' · ' + keys.length + ' paket, ' + total + ' soal')));
+            keys.forEach(function (key) {
+              var list = groups[key];
+              var pub = list.filter(function (p) { return p.status === 'terbit'; }).length;
+              var open = list.length - pub;
+              var avg = Math.round(list.reduce(function (n, p) { return n + (p.tingkat || 0); }, 0) / list.length * 10) / 10;
+              listEl.appendChild(h('li.bank-paket', { onclick: function () { openPaket(key); } },
+                h('span.tx', null, paketName(key)),
+                h('span.st', null, list.length + ' soal'),
+                h('span.' + (open ? 'flags' : 'ok-note'), null, open ? pub + ' terbit, ' + open + ' belum' : 'semua terbit'),
+                h('span.n', null, 'T' + avg)));
+            });
+          });
+          if (!listEl.children.length) listEl.appendChild(h('li.muted', null, 'Tidak ada yang cocok.'));
+        }
+
+        // one paket: its problems in number order, with actions for all of them
+        function openPaket(key) {
+          paketFilter = key;
+          drawList();
+          var list = INDEX.filter(function (p) { return paketOf(p) === key; });
+          var open = list.filter(function (p) { return p.status !== 'terbit'; });
+          formEl.innerHTML = '';
+          formEl.appendChild(h('div.bank-paket-form', null,
+            h('h3', null, paketName(key)),
+            h('p.muted', null, list.length + ' soal · ' + (list.length - open.length) + ' terbit · tingkat ' + uniq(list.map(function (p) { return p.tingkat; })).sort(function (a, b) { return a - b; }).join(', ')),
+            h('div.actions', null,
+              open.length ? h('button.btn', { onclick: function () { publishAll(open); } }, 'Terbitkan semua (' + open.length + ')') : null,
+              h('button.btn.btn-ghost', { onclick: function () { editSource(key, list); } }, 'Ubah kompetisi / tahun / babak'),
+              open.length ? h('button.btn.btn-ghost.danger', { onclick: function () { removeDrafts(open); } }, 'Hapus ' + open.length + ' draf') : null),
+            h('p.muted', null, 'Pilih soal di kiri untuk mengubahnya satu per satu.')));
+        }
+        function backToPakets() { paketFilter = null; formEl.innerHTML = ''; draw(); }
+
+        function rewrite(list, change, message) {
+          E.setBusy('Menyimpan ' + list.length + ' soal…');
+          return Promise.all(list.map(function (x) {
+            return E.Store.read(x.file).then(function (f) { var p = BankLib.parseFile(f.text); return change(p, x) === false ? null : { path: x.file, text: BankLib.serializeFile(p) }; });
+          })).then(function (files) {
+            files = files.filter(Boolean);
+            return E.Store.commitFiles(files, message);
+          }).then(function () { E.setBusy(null); }, function (e) { E.setBusy(null); E.toast('Gagal: ' + e.message, 'error'); throw e; });
+        }
+        function publishAll(list) {
+          if (!confirm('Terbitkan ' + list.length + ' soal sekaligus? Pastikan sudah Anda periksa.')) return;
+          var bad = [];
+          rewrite(list, function (p, x) {
+            p.meta.status = 'terbit'; delete p.meta.periksa;
+            var errs = BankLib.validate(p, RULES.tax);
+            if (errs.length) { bad.push(x.label + ': ' + errs.join('; ')); return false; }
+          }, 'Bank soal: terbitkan ' + list.length + ' soal').then(function () {
+            list.forEach(function (x) { if (!bad.some(function (b) { return b.indexOf(x.label + ':') === 0; })) x.status = 'terbit'; });
+            E.toast((list.length - bad.length) + ' soal terbit' + (bad.length ? '; dilewati: ' + bad.join(' · ') : '') + '. Situs diperbarui dalam 1–2 menit.', bad.length ? 'error' : 'ok');
+            openPaket(paketFilter);
+          });
+        }
+        function editSource(key, list) {
+          var parts = key.split('|');
+          var k = prompt('Kompetisi untuk ' + list.length + ' soal ini:', parts[0]); if (k === null) return;
+          var y = prompt('Tahun:', parts[1]); if (y === null) return;
+          var b = prompt('Babak (kosongkan bila tidak ada):', parts[2]); if (b === null) return;
+          k = k.trim(); y = y.trim(); b = b.trim();
+          rewrite(list, function (p) {
+            var s = p.meta.sumber = p.meta.sumber || {};
+            var oldHead = [s.kompetisi, s.tahun, s.babak].filter(Boolean).join(' ');
+            s.kompetisi = k || undefined; s.tahun = y ? Number(y) : undefined; s.babak = b || undefined;
+            var head = [s.kompetisi, s.tahun, s.babak].filter(Boolean).join(' ');
+            if (s.label && oldHead && s.label.indexOf(oldHead) === 0) s.label = head + s.label.slice(oldHead.length);
+            if (s.atribusi && parts[1] && y && s.atribusi.indexOf(parts[1]) >= 0) s.atribusi = s.atribusi.replace(parts[1], y);
+          }, 'Bank soal: sumber ' + paketName(key) + ' → ' + [k, y, b].filter(Boolean).join(' ')).then(function () {
+            list.forEach(function (x) { x.kompetisi = k; x.tahun = y ? Number(y) : ''; x.babak = b; });
+            E.toast('Sumber ' + list.length + ' soal diubah. Situs diperbarui dalam 1–2 menit.', 'ok');
+            openPaket([k, y, b].join('|'));
+          });
+        }
+        function removeDrafts(list) {
+          if (!confirm('Hapus ' + list.length + ' draf yang belum terbit dari paket ini? Soal yang sudah terbit tidak disentuh.')) return;
+          E.setBusy('Menghapus ' + list.length + ' draf…');
+          E.Store.commitFiles(list.map(function (x) { return { path: x.file, delete: true }; }), 'Bank soal: hapus ' + list.length + ' draf').then(function () {
+            E.setBusy(null);
+            INDEX = INDEX.filter(function (x) { return list.indexOf(x) < 0; });
+            E.toast(list.length + ' draf dihapus.', 'ok');
+            backToPakets();
+          }, function (e) { E.setBusy(null); E.toast('Gagal menghapus: ' + e.message, 'error'); });
+        }
 
         function drawList(activeId) {
           listEl.innerHTML = '';
-          var s = q.value.trim().toLowerCase();
-          INDEX.filter(function (p) {
-            return (!fStatus.value || p.status === fStatus.value) && (!fBidang.value || p.bidang === fBidang.value) &&
-              (!s || (p.label + ' ' + p.id).toLowerCase().indexOf(s) >= 0);
-          }).slice(0, 300).forEach(function (p) {
+          crumb.innerHTML = '';
+          if (paketFilter) crumb.appendChild(h('span', null, h('button.btn.btn-ghost', { onclick: backToPakets }, '← Semua paket'), ' ', h('strong', null, paketName(paketFilter))));
+          var list = rows();
+          if (paketFilter) list.sort(function (a, b) { return nomorNum(a) - nomorNum(b); });
+          list.slice(0, 300).forEach(function (p) {
             listEl.appendChild(h('li' + (p.id === activeId ? '.active' : ''), { onclick: function () { openForm(p); } },
               h('span.n', null, 'T' + p.tingkat),
               h('span.st', null, STATUS_NAMA[p.status] || p.status),
@@ -53,8 +171,9 @@
               h('span.flags', null, p.edited && p.edited.length ? 'diubah editor: ' + p.edited.join(', ') : 'otomatis')));
           });
         }
-        [q, fStatus, fBidang].forEach(function (x) { x.addEventListener('input', function () { drawList(); }); });
-        drawList();
+        [q, fStatus, fBidang, fKomp].forEach(function (x) { x.addEventListener('input', function () { draw(); }); });
+        fView.addEventListener('change', function () { paketFilter = null; draw(); });
+        draw();
 
         function openForm(entry) {
           drawList(entry && entry.id);
@@ -293,6 +412,7 @@
     open: function (formEl, entry, onSaved, opts) { return load().then(function () { return openBankForm(formEl, entry, onSaved, opts); }); },
     // remember a row changed outside this tab (bulk publish in Masukan)
     rules: function () { return RULES; },
+    index: function () { return INDEX || []; },
     status: function (id) { var r = (INDEX || []).find(function (x) { return x.id === id; }); return r ? r.status : null; },
     noteStatus: function (id, status) { (INDEX || []).forEach(function (x) { if (x.id === id) x.status = status; }); },
   };

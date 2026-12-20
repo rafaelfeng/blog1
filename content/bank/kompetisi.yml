@@ -7,6 +7,7 @@
 #   jenis    isian, uraian, atau pilihan-ganda (bawaan untuk soal dari kompetisi ini)
 #   tingkat  satu angka untuk semua soal, atau per nomor soal: { 1: 6, 2: 7, "11-15": 5 }
 #            ("*" = nomor lain). Editor tetap bisa mengubah tingkat setiap soal.
+#   judul    judul paket di halaman Paket soal, {tahun} dan {babak} diisi (bila tidak ada: nama + tahun + babak)
 #   kode_bidang  true jika nomor soal memakai huruf bidang (A3, C5, G2, N1 di IMO Shortlist)
 #
 # Urutan penting: alias yang lebih panjang ("IMO Shortlist") harus di atas yang lebih pendek ("IMO").
@@ -90,6 +91,53 @@
   negara: Amerika Serikat
   jenis: isian
   tingkat: { "1-3": 3, "4-7": 4, "8-10": 5, "*": 4 }
+- kode: OSN SMA
+  nama: "OSN: Olimpiade Sains Nasional, matematika SMA"
+  alias: [OSN SMA, KSN SMA, OSN Nasional SMA, OSN-N SMA]
+  judul: "Soal OSN tingkat Nasional Matematika SMA {tahun}"
+  negara: Indonesia
+  jenis: uraian
+  # 8 soal dalam 2 hari; soal 1 dan 5 paling mudah, 4 dan 8 paling sulit
+  tingkat: { 1: 5, 2: 5, 3: 6, 4: 7, 5: 5, 6: 6, 7: 6, 8: 7, "*": 6 }
+- kode: OSN-P SMA
+  nama: "OSP: Olimpiade Sains tingkat Provinsi, matematika SMA"
+  alias: [OSN-P SMA, OSP SMA, KSN-P SMA, OSN Provinsi SMA]
+  judul: "Soal OSN tingkat Provinsi Matematika SMA {tahun}"
+  negara: Indonesia
+  jenis: isian
+  # 20 isian singkat lalu 5 uraian (bagian kedua lebih sulit)
+  tingkat: { "1-7": 2, "8-14": 3, "15-20": 3, "21-23": 4, "24-25": 5, "*": 3 }
+- kode: OSN-K SMA
+  nama: "OSK: Olimpiade Sains tingkat Kabupaten/Kota, matematika SMA"
+  alias: [OSN-K SMA, OSK SMA, KSN-K SMA]
+  judul: "Soal OSN tingkat Kabupaten/Kota Matematika SMA {tahun}"
+  negara: Indonesia
+  jenis: isian
+  tingkat: { "1-10": 1, "11-20": 2, "*": 2 }
+- kode: Indonesian TST
+  nama: Seleksi Tim Olimpiade Matematika Indonesia (TST)
+  alias: [Indonesian TST, TST Indonesia, Pelatnas]
+  negara: Indonesia
+  jenis: uraian
+  tingkat: { 1: 6, 2: 7, 3: 7, 4: 8, "*": 7 }
+- kode: Logika UI
+  nama: Kompetisi Matematika Logika UI
+  alias: [Logika UI, LOGIKA UI]
+  negara: Indonesia
+  jenis: pilihan-ganda
+  tingkat: { Penyisihan: { "1-20": 2, "*": 3 }, Semifinal: 3, Final: 4, "*": { "1-20": 2, "*": 3 } }
+- kode: OMITS ITS
+  nama: Olimpiade Matematika ITS (OMITS)
+  alias: [OMITS ITS, OMITS]
+  negara: Indonesia
+  jenis: pilihan-ganda
+  tingkat: { Penyisihan: { "1-20": 2, "*": 3 }, Semifinal: 3, Final: 4, "*": 3 }
+- kode: AMC 8
+  nama: AMC 8
+  alias: [AMC 8, AMC8]
+  negara: Amerika Serikat
+  jenis: pilihan-ganda
+  tingkat: { "1-15": 1, "16-25": 2 }
 - kode: OSN
   nama: Olimpiade Sains Nasional
   alias: [OSN, KSN, ONMIPA]

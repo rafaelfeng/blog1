@@ -73,3 +73,8 @@ body.print-view:not(.pp-ready) .sheet:not(.pp-page) { opacity: .55; }
 .pp-cover-author { margin: 0 0 2px; font-size: 13pt; font-weight: 700; }
 .pp-cover-meta { margin: 0; display: flex; justify-content: space-between; font-size: 12pt; }
 .pp-cover-for { margin: 14px 0 0; font-size: 11pt; color: #333; }
+/* bank paket / practice set: the source of each problem and the copyright page */
+.pp-src { font-size: 8.5pt; color: #666; margin: 2px 0 0; }
+.pp-hakcipta { font-size: 9pt; }
+.pp-sources { padding-left: 1.1em; margin: 4px 0 8px; }
+.pp-sources li { margin: 2px 0; }
