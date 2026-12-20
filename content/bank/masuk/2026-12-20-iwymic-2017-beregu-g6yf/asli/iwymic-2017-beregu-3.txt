@@ -1,0 +1,33 @@
+A right triangle with hypotenuse $a$ stands on its shorter side $c=1$. We rotate it sequentially three times as it is shown below. If $TS$ is a common tangent of the three arcs, find $a$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.8]
+  
+  \draw (0,0) -- (4.890,0);
+  
+  \draw (0,0) -- (0,1.272) -- (1,0) -- cycle;
+  \draw (0,0.12) -- (0.12,0.12) -- (0.12,0);
+  
+  \draw (1,0) -- (1.618,0.786) -- (2.618,0) -- cycle;
+  \draw (1.618,0.786) ++(-0.074,-0.094) -- ++(0.094,-0.074) -- ++(0.074,0.094);
+  
+  \draw (2.618,0) -- (3.890,1.0) -- (3.890,0) -- cycle;
+  
+  \draw (3.890,0) -- (3.890,1.272) -- (4.890,0) -- cycle;
+  \draw (3.890,0.12) -- (4.01,0.12) -- (4.01,0);
+  
+  \draw[dashed] (2.618,0) arc (0:128.173:1.618);
+  \draw[dashed] (3.890,0) arc (0:141.827:1.272);
+  \draw[dashed] (4.890,0) arc (0:90:1.0);
+  
+  \draw (1.346,1.581) -- (4.104,0.977);
+  \node[left] at (0,0.636) {$b$};
+  \node[below] at (0.5,0) {$c$};
+  \node[above right] at (0.45,0.65) {$a$};
+  \node[above] at (1.346,1.581) {$T$};
+  \node[above] at (2.890,1.243) {$Q$};
+  \node[above right] at (4.104,0.977) {$S$};
+  \node at (4.35,1.5) {$a>b>c$};
+\end{tikzpicture}
+\end{center}
+  \vspace{1cm}

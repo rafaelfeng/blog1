@@ -1,0 +1,58 @@
+% ---
+% id: iwymic-2017-beregu-6
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2017 Beregu/6
+%   kompetisi: IWYMIC
+%   tahun: 2017
+%   peserta: beregu
+%   nomor: '6'
+%   negara: International
+%   atribusi: IWYMIC Team 2017
+%   lisensi: CC
+%   asal: masuk/2026-12-20-iwymic-2017-beregu-g6yf/gemini-code-1797776118244.txt
+%   ditambahkan: '2026-12-20'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-20-iwymic-2017-beregu-g6yf/asli/iwymic-2017-beregu-6.txt
+% ---
+\begin{problem}
+The quadrilateral $ABCD$ is inscribed in a circle with center $O$. Connect $AC$ and $BD$ intersecting at $K$. $O_{1}$ is the circumcenter of triangle $ABK$ and $O_{2}$ is the circumcenter of triangle $CDK$. A line $l$ through $K$ intersects the two circumcircles at $E$ and $F$ respectively, and the circumcircle of $ABCD$ at $G$ and point $H$. Prove that $EG=FH$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+ \coordinate (O) at (0,0);
+ \coordinate (A) at (-1.408,2.649);
+ \coordinate (B) at (1.847,2.364);
+ \coordinate (C) at (2.649,-1.408);
+ \coordinate (D) at (-2.598,-1.500);
+ \coordinate (K) at (0.258,0.983);
+ \coordinate (O1) at (0.229,2.620);
+ \coordinate (O2) at (0.029,-1.638);
+ \coordinate (E) at (0.485,4.238);
+ \coordinate (G) at (0.397,2.974);
+ \coordinate (H) at (-0.021,-3.000);
+ \coordinate (F) at (-0.109,-4.264);
+ \draw (O) circle (3.0);
+ \draw (O1) circle (1.638);
+ \draw (O2) circle (2.630);
+ \draw (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw (A) -- (C) (B) -- (D);
+ \draw (-0.130,-4.564) -- (0.506,4.537);
+ \foreach \p in {O,O1,O2} \fill (\p) circle (0.05);
+ \node[above left] at (A) {$A$};
+ \node[above right] at (B) {$B$};
+ \node[right] at (C) {$C$};
+ \node[left] at (D) {$D$};
+ \node[right] at (K) {$K$};
+ \node[left] at (O) {$O$};
+ \node[left] at (O1) {$O_{1}$};
+ \node[left] at (O2) {$O_{2}$};
+ \node[above right] at (E) {$E$};
+ \node[above right] at (G) {$G$};
+ \node[below right] at (H) {$H$};
+ \node[below right] at (F) {$F$};
+ \node[above] at (0.506,4.537) {$l$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

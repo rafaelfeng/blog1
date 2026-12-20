@@ -1,0 +1,12 @@
+Use three non-overlapping copies of an $L$-tetromino to construct a symmetric figure. Each $L$-tetromino must have a common point with at least one other $L$-tetromino. Find a solution in which the copies may be rotated but not reflected.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  
+  \draw[thick] (-2.8,3) -- (-1.8,3) -- (-1.8,4) -- (-0.8,4) -- (-0.8,5) -- (-2.8,5) -- cycle;
+  \draw[dashed] (-1.8,4) -- (-1.8,5);
+  \draw[dashed] (-2.8,4) -- (-1.8,4);
+  \draw (0,0) grid (8,8);
+\end{tikzpicture}
+\end{center}
+  \vspace{1cm}

@@ -1,0 +1,156 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb, enumitem}
+\begin{document}
+
+\section*{2017 IWYMIC (InIMC) Team Contest}
+
+\begin{enumerate}
+  \item The Void Cube is a $3\times 3\times 3$ cube with no center pieces, just holes which can be looked through, as shown in the diagram. Consider the cross-section of the cube passing through the vertices $A$, $B$ and $C$. Draw a picture of this cross section. (Shade the solid part of the triangle $ABC$ in black and the hollow part in white.)
+
+% \begin{tikzpicture}[scale=0.85, thick]
+%   % Front face with center square hole
+%   \fill[gray!35, even odd rule] (0,0) rectangle (3,3) (1,1) rectangle (2,2);
+%   \draw (0,0) rectangle (3,3) (1,1) rectangle (2,2);
+%   \begin{scope}
+%     \clip (1,1) rectangle (2,2);
+%     \draw (1,1) -- (1.35,1.28) -- (1.35,2.28);
+%     \draw (1.35,1.28) -- (2.35,1.28);
+%     \draw (1.35,1.28) -- (1.7,1.56);
+%     \draw (1.7,1.56) -- (1.7,2.56) (1.7,1.56) -- (2.7,1.56);
+%   \end{scope}
+%   % Top face with center hole
+%   \fill[gray!35, even odd rule]
+%     (0,3)--(3,3)--(4.05,3.84)--(1.05,3.84)--cycle
+%     (1.35,3.28)--(2.35,3.28)--(2.7,3.56)--(1.7,3.56)--cycle;
+%   \draw (0,3)--(3,3)--(4.05,3.84)--(1.05,3.84)--cycle;
+%   \draw (1.35,3.28)--(2.35,3.28)--(2.7,3.56)--(1.7,3.56)--cycle;
+%   \begin{scope}
+%     \clip (1.35,3.28)--(2.35,3.28)--(2.7,3.56)--(1.7,3.56)--cycle;
+%     \draw (1.7,3.56) -- (1.7,3.28);
+%   \end{scope}
+%   % Right face with center hole
+%   \fill[gray!35, even odd rule]
+%     (3,0)--(4.05,0.84)--(4.05,3.84)--(3,3)--cycle
+%     (3.35,1.28)--(3.7,1.56)--(3.7,2.56)--(3.35,2.28)--cycle;
+%   \draw (3,0)--(4.05,0.84)--(4.05,3.84)--(3,3)--cycle;
+%   \draw (3.35,1.28)--(3.7,1.56)--(3.7,2.56)--(3.35,2.28)--cycle;
+%   \begin{scope}
+%     \clip (3.35,1.28)--(3.7,1.56)--(3.7,2.56)--(3.35,2.28)--cycle;
+%     \draw (3.7,1.56) -- (3.35,1.56);
+%   \end{scope}
+%   \node[above left] at (0,3) {$A$};
+%   \node[above right] at (4.05,3.84) {$B$};
+%   \node[below right] at (3,0) {$C$};
+% \end{tikzpicture}
+  \vspace{1cm}
+  \item There are $314$ coins in $21$ open boxes. In each move, you can take $1$ coin from each of any two boxes and put them into a third box. In the final move, you take all the coins from one box. What is the maximum number of coins you can get?
+  \vspace{1cm}
+  \item A right triangle with hypotenuse $a$ stands on its shorter side $c=1$. We rotate it sequentially three times as it is shown below. If $TS$ is a common tangent of the three arcs, find $a$.
+
+% \begin{tikzpicture}[scale=1.8]
+%   % Exact golden-ratio dimensions: c=1, b=sqrt(phi)=1.272, a=phi=1.618
+%   \draw (0,0) -- (4.890,0);
+%   % Position 1
+%   \draw (0,0) -- (0,1.272) -- (1,0) -- cycle;
+%   \draw (0,0.12) -- (0.12,0.12) -- (0.12,0);
+%   % Position 2
+%   \draw (1,0) -- (1.618,0.786) -- (2.618,0) -- cycle;
+%   \draw (1.618,0.786) ++(-0.074,-0.094) -- ++(0.094,-0.074) -- ++(0.074,0.094);
+%   % Position 3
+%   \draw (2.618,0) -- (3.890,1.0) -- (3.890,0) -- cycle;
+%   % Position 4
+%   \draw (3.890,0) -- (3.890,1.272) -- (4.890,0) -- cycle;
+%   \draw (3.890,0.12) -- (4.01,0.12) -- (4.01,0);
+%   % Three dashed circular arcs
+%   \draw[dashed] (2.618,0) arc (0:128.173:1.618);
+%   \draw[dashed] (3.890,0) arc (0:141.827:1.272);
+%   \draw[dashed] (4.890,0) arc (0:90:1.0);
+%   % Common tangent TS through T, Q, S
+%   \draw (1.346,1.581) -- (4.104,0.977);
+%   \node[left] at (0,0.636) {$b$};
+%   \node[below] at (0.5,0) {$c$};
+%   \node[above right] at (0.45,0.65) {$a$};
+%   \node[above] at (1.346,1.581) {$T$};
+%   \node[above] at (2.890,1.243) {$Q$};
+%   \node[above right] at (4.104,0.977) {$S$};
+%   \node at (4.35,1.5) {$a>b>c$};
+% \end{tikzpicture}
+  \vspace{1cm}
+  \item Find all ordered pairs $(x,y)$ of positive integers which satisfy the equation
+$$x^{3}+y^{3}=x^{2}+18xy+y^{2}.$$
+  \vspace{1cm}
+  \item Let $P(x)$ be a polynomial of degree $3$ and $x_{1}, x_{2}, x_{3}$ be the solutions of $P(x)=0$. Let
+$$\frac{P\!\left(\frac{1}{3}\right)-P\!\left(-\frac{1}{3}\right)}{P(0)}=8, \qquad \frac{P\!\left(\frac{1}{4}\right)-P\!\left(-\frac{1}{4}\right)}{P(0)}=9$$
+and $x_{1}+x_{2}+x_{3}=35$. Find the value of
+$$\frac{x_{2}+x_{3}}{x_{1}}+\frac{x_{1}+x_{3}}{x_{2}}+\frac{x_{1}+x_{2}}{x_{3}}.$$
+  \vspace{1cm}
+  \item The quadrilateral $ABCD$ is inscribed in a circle with center $O$. Connect $AC$ and $BD$ intersecting at $K$. $O_{1}$ is the circumcenter of triangle $ABK$ and $O_{2}$ is the circumcenter of triangle $CDK$. A line $l$ through $K$ intersects the two circumcircles at $E$ and $F$ respectively, and the circumcircle of $ABCD$ at $G$ and point $H$. Prove that $EG=FH$.
+
+% \begin{tikzpicture}[scale=0.8]
+%   \coordinate (O) at (0,0);
+%   \coordinate (A) at (-1.408,2.649);
+%   \coordinate (B) at (1.847,2.364);
+%   \coordinate (C) at (2.649,-1.408);
+%   \coordinate (D) at (-2.598,-1.500);
+%   \coordinate (K) at (0.258,0.983);
+%   \coordinate (O1) at (0.229,2.620);
+%   \coordinate (O2) at (0.029,-1.638);
+%   \coordinate (E) at (0.485,4.238);
+%   \coordinate (G) at (0.397,2.974);
+%   \coordinate (H) at (-0.021,-3.000);
+%   \coordinate (F) at (-0.109,-4.264);
+%   \draw (O) circle (3.0);
+%   \draw (O1) circle (1.638);
+%   \draw (O2) circle (2.630);
+%   \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%   \draw (A) -- (C) (B) -- (D);
+%   \draw (-0.130,-4.564) -- (0.506,4.537);
+%   \foreach \p in {O,O1,O2} \fill (\p) circle (0.05);
+%   \node[above left] at (A) {$A$};
+%   \node[above right] at (B) {$B$};
+%   \node[right] at (C) {$C$};
+%   \node[left] at (D) {$D$};
+%   \node[right] at (K) {$K$};
+%   \node[left] at (O) {$O$};
+%   \node[left] at (O1) {$O_{1}$};
+%   \node[left] at (O2) {$O_{2}$};
+%   \node[above right] at (E) {$E$};
+%   \node[above right] at (G) {$G$};
+%   \node[below right] at (H) {$H$};
+%   \node[below right] at (F) {$F$};
+%   \node[above] at (0.506,4.537) {$l$};
+% \end{tikzpicture}
+  \vspace{1cm}
+  \item Given that $a>0$, $x_{n}=a^{n}-\dfrac{1}{a^{n}}$ where $n=1, 2, 3, \dots$. If $x_{1}=3$, find the units digit of $x_{2017}$.
+  \vspace{1cm}
+  \item Suppose $x, y$ and $z$ are all non-negative real numbers. Let $k$ and $m$ be the minimum possible values of
+$$\frac{x^{2}+y^{2}+z^{2}+1}{xy+yz+z} \qquad \text{and} \qquad \frac{x^{2}+y^{2}+z^{2}+1}{xy+y+z}$$
+respectively. Find $km+k+m$.
+  \vspace{1cm}
+  \item Use three non-overlapping copies of an $L$-tetromino to construct a symmetric figure. Each $L$-tetromino must have a common point with at least one other $L$-tetromino. Find a solution in which the copies may be rotated but not reflected.
+
+% \begin{tikzpicture}[scale=0.55]
+%   % L-tetromino reference + 8x8 answer grid
+%   \draw[thick] (-2.8,3) -- (-1.8,3) -- (-1.8,4) -- (-0.8,4) -- (-0.8,5) -- (-2.8,5) -- cycle;
+%   \draw[dashed] (-1.8,4) -- (-1.8,5);
+%   \draw[dashed] (-2.8,4) -- (-1.8,4);
+%   \draw (0,0) grid (8,8);
+% \end{tikzpicture}
+  \vspace{1cm}
+  \item How many ways are there of placing a single $L$-pentomino on the $8\times 8$ chessboard so that it completely covers some five small squares of the chessboard?
+
+% \begin{tikzpicture}[scale=0.5]
+%   % L-pentomino + 8x8 chessboard
+%   \draw[thick] (-3,2) -- (-1,2) -- (-1,3) -- (-2,3) -- (-2,6) -- (-3,6) -- cycle;
+%   \draw[dashed] (-2,2) -- (-2,3);
+%   \draw[dashed] (-3,3) -- (-2,3) (-3,4) -- (-2,4) (-3,5) -- (-2,5);
+%   \draw (0,0) grid (8,8);
+% \end{tikzpicture}
+  \vspace{1cm}
+\end{enumerate}
+
+% Official Answers (2017 IWYMIC Team):
+% 1. Cross-section diagram: triangle ABC divided by 3 lines through centroid into 3 solid parallelograms and 3 white triangles along the edges
+% 2. 314 | 3. (1+\sqrt{5})/2 | 4. (10,10), (10,6), (6,10) | 5. -903 | 6. Proof (Skip) | 7. 3 | 8. 4 | 9. Symmetric L-tetromino diagram | 10. 280
+
+\end{document}
