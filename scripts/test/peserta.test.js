@@ -55,3 +55,10 @@ test('team and individual problems get their own difficulty and round name', () 
   assert.strictEqual(Bank.roundName({ peserta: 'individu' }), 'Individu');
   assert.strictEqual(Bank.roundName({ babak: 'Penyisihan' }), 'Penyisihan');
 });
+
+test('every numbered list of a section is read, numbering going on (Section A 1-2, Section B 3)', () => {
+  const t = '\\section*{2017 IWYMIC Individual Contest}\n\\subsubsection*{Section A}\n\\begin{enumerate}\n\\item First problem about $x$ here.\n\\item Second problem about $y$ here.\n\\end{enumerate}\n\\subsubsection*{Section B}\n\\begin{enumerate}\n\\item Third problem, prove that $z>0$.\n\\end{enumerate}';
+  const r = Intake.convert({ name: 'a.tex', text: t });
+  assert.deepStrictEqual(r.problems.map((p) => p.nomor), ['1', '2', '3']);
+  assert.strictEqual(r.peserta, 'individu');
+});

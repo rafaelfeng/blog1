@@ -187,8 +187,17 @@
           });
           notes.push('dipisah menurut judul "Problem N" / "Soal N"');
         } else if (lists.length) {
-          var big = lists.sort(function (a, b) { return b.body.length - a.body.length; })[0];
-          topLevelItems(big.body).forEach(function (it, i) { var sp = splitSolution(it); items.push({ statement: sp.statement, solution: sp.solution, nomor: String(i + 1) }); });
+          // every numbered list in order ("Section A" 1-12, "Section B" 13-15), numbering going on
+          // from list to list unless a list says [start=N]; a short list before the main one
+          // (instructions for the paper) is not a problem list
+          var big = lists.slice().sort(function (a, b) { return b.body.length - a.body.length; })[0];
+          var no = 0;
+          lists.forEach(function (l) {
+            if (l.start < big.start && l.body.length < big.body.length * 0.2) return;
+            var st = /start\s*=\s*(\d+)/.exec(l.opt);
+            if (st) no = Number(st[1]) - 1;
+            topLevelItems(l.body).forEach(function (it) { var sp = splitSolution(it); no++; items.push({ statement: sp.statement, solution: sp.solution, nomor: String(no) }); });
+          });
           notes.push('dipisah menurut \\item di daftar bernomor');
         } else {
           // no structure: fall back to the plain-text splitter on the TeX body
@@ -647,6 +656,9 @@
     var kind = input.kind || (/\.tex$/i.test(input.name || '') || /\\begin\{|\\documentclass|\\item\b/.test(input.text) ? 'tex' : 'text');
     var res = kind === 'tex' ? fromTex(input.text) : fromText(input.text);
     res.kind = kind;
+    // "... Individual Contest" / "... Team Contest" in the title: used when the source sheet says neither
+    var ps = pesertaOf(guessSheet('', input.text).judul || '');
+    if (ps) res.peserta = ps;
     return res;
   }
 
@@ -692,7 +704,7 @@
       res.problems.forEach(function (p) {
         var sheet0 = sheet;
         var sec = p.section || {};
-        var sh = Object.assign({}, sheet0, sec.tahun ? { tahun: sec.tahun } : {}, sec.babak ? { babak: sec.babak } : {}, sec.peserta ? { peserta: sec.peserta } : {});
+        var sh = Object.assign({}, sheet0, !sheet0.peserta && res.peserta ? { peserta: res.peserta } : {}, sec.tahun ? { tahun: sec.tahun } : {}, sec.babak ? { babak: sec.babak } : {}, sec.peserta ? { peserta: sec.peserta } : {});
         var nomor = p.nomor ? (sec.bagian ? sec.bagian.split(' ')[0] + ' ' + p.nomor : p.nomor) : p.nomor;
         var id = draftId(sh, nomor, k, opts.slug), base = id, n = 1;
         while (ids[id]) id = base + '-' + String.fromCharCode(97 + n++);
