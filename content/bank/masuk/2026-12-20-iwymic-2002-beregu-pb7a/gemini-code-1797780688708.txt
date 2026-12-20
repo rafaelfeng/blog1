@@ -1,0 +1,128 @@
+\documentclass{article}
+\begin{document}
+\section*{IWYMIC 2002 Team Contest}
+
+\begin{problem}[1]
+Let $m$, $n$ and $p$ be real numbers. If $a=x^{m+n}\cdot y^{p}$, $b=x^{n+p}\cdot y^{m}$ and $c=x^{p+m}\cdot y^{n}$, what is the numercial value of $a^{m-n}\cdot b^{n-p}\cdot c^{p-m}$?
+\end{problem}
+
+\begin{problem}[2]
+Let $f(x)=\frac{bx+1}{2x+a}$ where $a$ and $b$ are constants such that $ab\ne 2$.
+(a) If $f(x)\cdot f\left(\frac{1}{x}\right)=k$ for all $x$, what is the numerical value of $k$?
+(b) Using the result of (a), $f(a)$, if $f(x)\cdot f\left(\frac{1}{x}\right)=k$, , , then find the numerical value of $a$ and $b$.
+% Note: some expressions between commas in (b) were missing from the OCR of the attached PDF.
+\end{problem}
+
+\begin{problem}[3]
+Prove or disprove that it is possible to form a rectangle using an odd number of copies of the figure shown in the diagram below.
+% Diagram for Problem 3 was not present in the attached PDF.
+\end{problem}
+
+\begin{problem}[4]
+Find all integers $x\ge y$, positive and negative, such that
+\[
+\frac{1}{x}+\frac{1}{y}=\frac{1}{14}.
+\]
+\end{problem}
+
+\begin{problem}[5]
+Four brothers divide $137$ gold coins among themselves, no two receiving the same number. Each brother receives a number of gold coins equal to an integral multiple of that received by the next younger brother. How many gold coins does each brother receive? Find all solutions.
+\end{problem}
+
+\begin{problem}[6]
+In $\triangle ABC$, $AB=BC$. A line through $B$ cuts $AC$ at $D$ so that inradius of triangle $ABD$ is equal to the exradius of triangle $CBD$ opposite $B$. Prove that this common radius is equal to one quarter of the altitude from $C$ to $AB$.
+\end{problem}
+
+\begin{problem}[7]
+Two circles of radii $a$ and $b$ respectively touch each other externally. A third circle of radius $c$ touches these two circles as well as one of their common tangents. Prove that $\frac{1}{\sqrt{c}}=\frac{1}{\sqrt{a}}+\frac{1}{\sqrt{b}}$.
+\end{problem}
+
+\begin{problem}[8]
+Robbie the robot is locked in a solar panel and must get out through the hatch located at the centre of the panel, marked by $*$. Locked in with him are other dummy robots under his control. Each robot is mobile, but it can only move along a row or a column directly toward another robot, and can only stop when it bumps into the target robot, stopping in the empty space in front. In each scenario, four moves are allowed, where a continuous sequence of motions by the same robot counts as one move. Robbie is denoted by $R$.
+
+EXAMPLE
+% Diagram for the Example grid was not present cleanly in the attached PDF (only labels A, B, RC, *, D appeared in OCR).
+As an example, C-D-A-B and R-D-A is a two-move solution to the above scenario.
+
+% Note: In the source OCR, exact grid dimensions and some "*" or cell borders in Scenarios 1--8 (including merged labels "RD") were imperfect.
+Scenario $1$
+\[
+\begin{array}{|c|c|c|}
+\hline
+A & & B \\ \hline
+ & C & R \\ \hline
+D & & E \\ \hline
+\end{array}
+\]
+
+Scenario $2$
+\[
+\begin{array}{|c|c|c|c|}
+\hline
+ & A & & B \\ \hline
+C & * & R & \\ \hline
+ & D & & E \\ \hline
+\end{array}
+\]
+
+Scenario $3$
+\[
+\begin{array}{|c|c|c|}
+\hline
+A & B & C \\ \hline
+ & * & \\ \hline
+RD & & E \\ \hline
+\end{array}
+\]
+
+Scenario $4$
+\[
+\begin{array}{|c|c|c|c|}
+\hline
+A & B & & C \\ \hline
+ & & * & \\ \hline
+ & RD & & E \\ \hline
+\end{array}
+\]
+
+Scenario $5$
+\[
+\begin{array}{|c|c|c|c|c|c|}
+\hline
+ & A & & & B & C \\ \hline
+D & & R & * & & E \\ \hline
+\end{array}
+\]
+
+Scenario $6$
+\[
+\begin{array}{|c|c|c|c|}
+\hline
+A & & B & C \\ \hline
+ & * & & \\ \hline
+RD & & & E \\ \hline
+\end{array}
+\]
+
+Scenario $7$
+\[
+\begin{array}{|c|c|c|c|}
+\hline
+A & & B & \\ \hline
+ & * & & C \\ \hline
+D & R & & E \\ \hline
+\end{array}
+\]
+
+Scenario $8$
+\[
+\begin{array}{|c|c|c|}
+\hline
+A & & B \\ \hline
+C & * & \\ \hline
+RD & & E \\ \hline
+\end{array}
+\]
+\end{problem}
+
+\end{document}

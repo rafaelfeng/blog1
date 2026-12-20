@@ -1,0 +1,85 @@
+Robbie the robot is locked in a solar panel and must get out through the hatch located at the centre of the panel, marked by $*$. Locked in with him are other dummy robots under his control. Each robot is mobile, but it can only move along a row or a column directly toward another robot, and can only stop when it bumps into the target robot, stopping in the empty space in front. In each scenario, four moves are allowed, where a continuous sequence of motions by the same robot counts as one move. Robbie is denoted by $R$.
+
+EXAMPLE
+
+As an example, C-D-A-B and R-D-A is a two-move solution to the above scenario.
+
+
+Scenario $1$
+\[
+\begin{array}{|c|c|c|}
+\hline
+A & & B \\ \hline
+ & C & R \\ \hline
+D & & E \\ \hline
+\end{array}
+\]
+
+Scenario $2$
+\[
+\begin{array}{|c|c|c|c|}
+\hline
+ & A & & B \\ \hline
+C & * & R & \\ \hline
+ & D & & E \\ \hline
+\end{array}
+\]
+
+Scenario $3$
+\[
+\begin{array}{|c|c|c|}
+\hline
+A & B & C \\ \hline
+ & * & \\ \hline
+RD & & E \\ \hline
+\end{array}
+\]
+
+Scenario $4$
+\[
+\begin{array}{|c|c|c|c|}
+\hline
+A & B & & C \\ \hline
+ & & * & \\ \hline
+ & RD & & E \\ \hline
+\end{array}
+\]
+
+Scenario $5$
+\[
+\begin{array}{|c|c|c|c|c|c|}
+\hline
+ & A & & & B & C \\ \hline
+D & & R & * & & E \\ \hline
+\end{array}
+\]
+
+Scenario $6$
+\[
+\begin{array}{|c|c|c|c|}
+\hline
+A & & B & C \\ \hline
+ & * & & \\ \hline
+RD & & & E \\ \hline
+\end{array}
+\]
+
+Scenario $7$
+\[
+\begin{array}{|c|c|c|c|}
+\hline
+A & & B & \\ \hline
+ & * & & C \\ \hline
+D & R & & E \\ \hline
+\end{array}
+\]
+
+Scenario $8$
+\[
+\begin{array}{|c|c|c|}
+\hline
+A & & B \\ \hline
+C & * & \\ \hline
+RD & & E \\ \hline
+\end{array}
+\]
