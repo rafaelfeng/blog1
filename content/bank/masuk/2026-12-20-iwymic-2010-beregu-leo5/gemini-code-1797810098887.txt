@@ -1,0 +1,106 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,tikz,enumitem}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+
+\section*{IWYMIC 2010 Team Contest}
+
+\begin{enumerate}[label={[\arabic*]}, widest=10, leftmargin=*, itemsep=1em]
+
+\item Solve the following system of equations for real numbers $w$, $x$, $y$ and $z$:
+\[
+\begin{cases}
+w+8x+3y+5z=20,\\
+4w+7x+2y+3z=-20,\\
+6w+3x+8y+7z=-20,\\
+7w+2x+7y+3z=-20.
+\end{cases}
+\]
+
+\item In the convex quadrilateral $ABCD$, $AB$ is the shortest side and $CD$ is the longest. Prove that $\angle A>\angle C$ and $\angle B>\angle D$.
+
+\item Let $m\ge n$ be integers such that $m^3+n^3+1=4mn$. Determine the maximum value of $m-n$.
+
+\item Arranged in an $8\times 8$ array are $64$ dots. The distance between adjacent dots on the same row or column is $1\text{ cm}$. Determine the number of rectangles of area $12\text{ cm}^2$ having all four vertices among these $64$ dots.
+
+\item Determine the largest positive integer $n$ such that there exists a unique positive integer $k$ satisfying
+\[
+\frac{8}{15}<\frac{n}{n+k}<\frac{7}{13}.
+\]
+
+\item In a $9\times 9$ table, every square contains a number. In each row and each column at most four different numbers appear. Determine the maximum number of different numbers that can appear in this table.
+
+\item In a convex quadrilateral $ABCD$, $\angle ABD=16^\circ$, $\angle DBC=48^\circ$, $\angle BCA=58^\circ$ and $\angle ACD=30^\circ$. Determine $\angle ADB$, in degree.
+
+\item Determine all ordered triples $(x,y,z)$ of positive rational numbers such that each of $x+\dfrac{1}{y}$, $y+\dfrac{1}{z}$ and $z+\dfrac{1}{x}$ is an integer.
+
+\item Assign each of the numbers $1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14$ and $15$ into one of the fifteen different circles in the diagram shown below on the left, so that
+\begin{enumerate}[label={(\alph*)}, itemsep=0.25em]
+  \item the number which appear in each circle in the diagram below on the right represents the sum of the numbers which will be in that particular circle and all circles touching it in the diagram below on the left;
+  \item except the number in the first row, the sum of the numbers which will be in the circles in each row in the diagram below on the left is located at the rightmost column in the diagram below on the right.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+  % Left blank triangle
+  \begin{scope}[shift={(0,0)}]
+    \foreach \row in {0,...,4}{
+      \pgfmathsetmacro{\y}{(4-\row)*0.866}
+      \foreach \col in {0,...,\row}{
+        \pgfmathsetmacro{\x}{\col - 0.5*\row}
+        \draw[thick] (\x,\y) circle (0.5);
+      }
+    }
+  \end{scope}
+
+  % Right filled triangle + rightmost column
+  \begin{scope}[shift={(6.2,0)}]
+    \draw[thick] (0, 3.464) circle (0.5) node {$24$};
+
+    \draw[thick] (-0.5, 2.598) circle (0.5) node {$43$};
+    \draw[thick] ( 0.5, 2.598) circle (0.5) node {$40$};
+    \node at (3.2, 2.598) {$21$};
+
+    \draw[thick] (-1.0, 1.732) circle (0.5) node {$41$};
+    \draw[thick] ( 0.0, 1.732) circle (0.5) node {$60$};
+    \draw[thick] ( 1.0, 1.732) circle (0.5) node {$50$};
+    \node at (3.2, 1.732) {$25$};
+
+    \draw[thick] (-1.5, 0.866) circle (0.5) node {$36$};
+    \draw[thick] (-0.5, 0.866) circle (0.5) node {$62$};
+    \draw[thick] ( 0.5, 0.866) circle (0.5) node {$58$};
+    \draw[thick] ( 1.5, 0.866) circle (0.5) node {$45$};
+    \node at (3.2, 0.866) {$35$};
+
+    \draw[thick] (-2.0, 0) circle (0.5) node {$25$};
+    \draw[thick] (-1.0, 0) circle (0.5) node {$32$};
+    \draw[thick] ( 0.0, 0) circle (0.5) node {$45$};
+    \draw[thick] ( 1.0, 0) circle (0.5) node {$44$};
+    \draw[thick] ( 2.0, 0) circle (0.5) node {$27$};
+    \node at (3.2, 0) {$36$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\item The letters K, O, R, E, A, I, M and C are written in eight rows, with $1$ K in the first row, $2$ Os in the second row, and so on, up to $8$ Cs in the last row. Starting with the lone K at the top, try to spell the ``words'' KOREA IMC by moving from row to row, going to the letter directly below or either of its neighbours, as illustrated by the path in boldface. It turns out that one of these $36$ letters may not be used. As a result, the total number of ways of spelling KOREA IMC drops to $516$. Circle the letter which may not be used.
+
+\begin{center}
+\begin{tikzpicture}[xscale=0.75, yscale=0.62, every node/.style={inner sep=1.5pt}]
+  \node (L00) at (0,7) {\textbf{K}};
+  \node (L10) at (0,6) {\textbf{O}}; \node at (1,6) {O};
+  \node at (0,5) {R}; \node (L21) at (1,5) {\textbf{R}}; \node at (2,5) {R};
+  \node at (0,4) {E}; \node (L31) at (1,4) {\textbf{E}}; \node at (2,4) {E}; \node at (3,4) {E};
+  \node at (0,3) {A}; \node at (1,3) {A}; \node (L42) at (2,3) {\textbf{A}}; \node at (3,3) {A}; \node at (4,3) {A};
+  \node at (0,2) {I}; \node at (1,2) {I}; \node at (2,2) {I}; \node (L53) at (3,2) {\textbf{I}}; \node at (4,2) {I}; \node at (5,2) {I};
+  \node at (0,1) {M}; \node at (1,1) {M}; \node (L62) at (2,1) {\textbf{M}}; \node at (3,1) {M}; \node at (4,1) {M}; \node at (5,1) {M}; \node at (6,1) {M};
+  \node at (0,0) {C}; \node at (1,0) {C}; \node at (2,0) {C}; \node (L73) at (3,0) {\textbf{C}}; \node at (4,0) {C}; \node at (5,0) {C}; \node at (6,0) {C}; \node at (7,0) {C};
+
+  \draw[thick, densely dotted] (0,7.6) -- (L00);
+  \draw[thick, densely dotted, -{Stealth[length=2mm,width=1.4mm]}]
+    (L00) -- (L10) -- (L21) -- (L31) -- (L42) -- (L53) -- (L62) -- (L73);
+\end{tikzpicture}
+\end{center}
+
+\end{enumerate}
+
+\end{document}

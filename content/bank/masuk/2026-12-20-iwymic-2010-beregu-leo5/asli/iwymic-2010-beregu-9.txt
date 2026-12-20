@@ -1,0 +1,47 @@
+Assign each of the numbers $1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14$ and $15$ into one of the fifteen different circles in the diagram shown below on the left, so that
+\begin{enumerate}[label={(\alph*)}, itemsep=0.25em]
+  \item the number which appear in each circle in the diagram below on the right represents the sum of the numbers which will be in that particular circle and all circles touching it in the diagram below on the left;
+  \item except the number in the first row, the sum of the numbers which will be in the circles in each row in the diagram below on the left is located at the rightmost column in the diagram below on the right.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+  
+  \begin{scope}[shift={(0,0)}]
+    \foreach \row in {0,...,4}{
+      \pgfmathsetmacro{\y}{(4-\row)*0.866}
+      \foreach \col in {0,...,\row}{
+        \pgfmathsetmacro{\x}{\col - 0.5*\row}
+        \draw[thick] (\x,\y) circle (0.5);
+      }
+    }
+  \end{scope}
+
+  
+  \begin{scope}[shift={(6.2,0)}]
+    \draw[thick] (0, 3.464) circle (0.5) node {$24$};
+
+    \draw[thick] (-0.5, 2.598) circle (0.5) node {$43$};
+    \draw[thick] ( 0.5, 2.598) circle (0.5) node {$40$};
+    \node at (3.2, 2.598) {$21$};
+
+    \draw[thick] (-1.0, 1.732) circle (0.5) node {$41$};
+    \draw[thick] ( 0.0, 1.732) circle (0.5) node {$60$};
+    \draw[thick] ( 1.0, 1.732) circle (0.5) node {$50$};
+    \node at (3.2, 1.732) {$25$};
+
+    \draw[thick] (-1.5, 0.866) circle (0.5) node {$36$};
+    \draw[thick] (-0.5, 0.866) circle (0.5) node {$62$};
+    \draw[thick] ( 0.5, 0.866) circle (0.5) node {$58$};
+    \draw[thick] ( 1.5, 0.866) circle (0.5) node {$45$};
+    \node at (3.2, 0.866) {$35$};
+
+    \draw[thick] (-2.0, 0) circle (0.5) node {$25$};
+    \draw[thick] (-1.0, 0) circle (0.5) node {$32$};
+    \draw[thick] ( 0.0, 0) circle (0.5) node {$45$};
+    \draw[thick] ( 1.0, 0) circle (0.5) node {$44$};
+    \draw[thick] ( 2.0, 0) circle (0.5) node {$27$};
+    \node at (3.2, 0) {$36$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
