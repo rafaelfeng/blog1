@@ -345,6 +345,10 @@
       if (!used && !lines[j].trim()) continue;
     }
     if (order.length < 4) return null;
+    // a figure set beside the choices in the PDF lands inside one of them: it belongs to the statement
+    order.forEach(function (L) {
+      opts[L] = opts[L].replace(/\s*(\[\[GAMBAR(?::[^\]]+)?\]\]|\[\[TIKZ:[A-Za-z0-9+\/=]+\]\])\s*/g, function (_, fig) { rest.push(fig); return ' '; }).trim();
+    });
     var list = letters.split('').filter(function (L) { return L in opts; }).map(function (L) { return opts[L]; });
     return { lines: lines.slice(0, first).concat(rest), choices: list };
   }

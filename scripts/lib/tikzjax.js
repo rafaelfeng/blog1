@@ -5,13 +5,13 @@
 //   - a site page built on a machine without LaTeX (instead of "[diagram not compiled]").
 // The final pictures of the site are still made by LaTeX + dvisvgm (scripts/lib/tikz.js).
 //
-//   TikzJax.tag(code, preamble)   -> '<script type="text/tikz" ...>code</script>' (Node and browser)
-//   TikzJax.supported(code)       -> false for pictures that need packages TikZJax lacks (tkz-euclide)
-//   TikzJax.load()                -> loads TikZJax once (browser); it then draws every text/tikz script
-//   TikzJax.preamble()            -> Promise of the site's TikZ preamble (editor: editor/tikz-preamble.tex)
+//   PBTikz.tag(code, preamble)   -> '<script type="text/tikz" ...>code</script>' (Node and browser)
+//   PBTikz.supported(code)       -> false for pictures that need packages TikZJax lacks (tkz-euclide)
+//   PBTikz.load()                -> loads TikZJax once (browser); it then draws every text/tikz script
+//   PBTikz.preamble()            -> Promise of the site's TikZ preamble (editor: editor/tikz-preamble.tex)
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
-  else root.TikzJax = factory();
+  else root.PBTikz = factory(); // not "TikzJax": tikzjax.js does nothing when window.TikzJax is already set
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
