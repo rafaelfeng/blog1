@@ -102,4 +102,4 @@ function render(code, warn, keySource) {
   return `<figure class="tikz-figure">${inlineSvg(svg, hash)}</figure>`;
 }
 
-module.exports = { render, usedHashes, figureIndex, latexAvailable, CACHE_DIR };
+module.exports = { render, compile, usedHashes, figureIndex, latexAvailable, CACHE_DIR };

@@ -1034,7 +1034,7 @@ def running_lines(pages):
     return set(k for k, t in sig.items() if t == '' or len(count[t]) >= need)
 
 
-def convert(path, gambar=None, prefix='gambar', rel='', ocr='auto', figur='svg'):
+def convert(path, gambar=None, prefix='gambar', rel='', ocr='auto', figur='svg', kotak=None):
     rsrc = PDFResourceManager()
     dev = PDFPageAggregator(rsrc, laparams=None)
     interp = PDFPageInterpreter(rsrc, dev)
@@ -1143,6 +1143,10 @@ def convert(path, gambar=None, prefix='gambar', rel='', ocr='auto', figur='svg')
                         name, saved = name[:-4] + '.svg', True
                 if gambar and not saved:
                     saved = save_figure(path, pno, f, page, gambar, name, dpi=300)
+                if kotak is not None and saved:
+                    # where the picture is (PDF points, origin bottom left), for a redraw from its image
+                    kotak[f'{rel + "/" if rel else ""}{name}'] = {'halaman': pno + 1, 'kotak': [round(f.x0, 1), round(f.y0, 1), round(f.x1, 1), round(f.y1, 1)],
+                                                                   'lebar': round(float(page.mediabox[2]) - float(page.mediabox[0]), 1), 'tinggi': round(float(page.mediabox[3]) - float(page.mediabox[1]), 1)}
                 tikz = figur == 'tikz' and getattr(f, 'prims', None)
                 code = to_tikz(f, body, f'{rel + "/" if rel else ""}{name}' if saved else '') if tikz else None
                 if code:
@@ -1293,5 +1297,11 @@ if __name__ == '__main__':
     ap.add_argument('--ocr', default='auto', choices=['auto', 'on', 'off'], help='read scanned pages with tesseract (auto: pages without text)')
     ap.add_argument('--figur', default='svg', choices=['svg', 'tikz', 'png'], help='pictures: exact SVG copy (default), TikZ redraw, or 300 dpi PNG')
     ap.add_argument('--no-tikz', action='store_true', help='(old option) same as --figur png')
+    ap.add_argument('--kotak', help='write the page and box of every saved picture to this JSON file')
     a = ap.parse_args()
-    sys.stdout.write(convert(a.pdf, a.gambar, a.prefix, a.rel, a.ocr, 'png' if a.no_tikz else a.figur))
+    boxes = {} if a.kotak else None
+    sys.stdout.write(convert(a.pdf, a.gambar, a.prefix, a.rel, a.ocr, 'png' if a.no_tikz else a.figur, boxes))
+    if a.kotak:
+        import json
+        with open(a.kotak, 'w', encoding='utf8') as fh:
+            json.dump(boxes, fh)

@@ -26,6 +26,7 @@
     ocr: 'Teks dibaca dengan OCR dari hasil pindai: periksa setiap kata dan rumus',
     gemini: 'Teks dan rumus dibaca oleh Gemini dari gambar halaman: bandingkan dengan PDF aslinya',
     katex: 'Ada rumus yang gagal ditampilkan (KaTeX): perbaiki sebelum diterbitkan',
+    tikz: 'Gambar TikZ gagal dikompilasi dengan LaTeX: perbaiki kodenya sebelum diterbitkan',
   };
 
   // ------------------------------------------------------------------ helpers
@@ -113,6 +114,8 @@
       .replace(/\\begin\{equation\}([\s\S]*?)\\end\{equation\}/g, function (_, m) { return '\n\\[' + m.replace(/\\label\{[^}]*\}/g, '').trim() + '\\]\n'; })
       .replace(/\\(?:noindent|medskip|bigskip|smallskip|newpage|clearpage|pagebreak|hfill|vfill|centering|par)\b\s*/g, ' ')
       .replace(/\\(?:vspace|hspace)\*?\{[^}]*\}/g, ' ')
+      // a heading between two problems ("Hari Kedua") is not part of the problem above it
+      .replace(/\\(?:sub)*section\*?\{[^}]*\}/g, ' ')
       .replace(/\\mathbb\s*([A-Za-z])(?![A-Za-z{])/g, '\\mathbb{$1}')
       .replace(/\\(leq|leqslant)(?![A-Za-z])/g, '\\le').replace(/\\(geq|geqslant)(?![A-Za-z])/g, '\\ge')
       .replace(/\\neq(?![A-Za-z])/g, '\\ne')
@@ -147,6 +150,7 @@
     var macros = collectMacros(src);
     var docStart = src.indexOf('\\begin{document}');
     var body = docStart >= 0 ? src.slice(docStart + 16, src.indexOf('\\end{document}') > 0 ? src.indexOf('\\end{document}') : undefined) : src;
+    body = uncommentPictures(body);
     body = stripComments(body);
     Object.keys(KNOWN).forEach(function (k) { if (!macros[k]) macros[k] = { n: 0, body: KNOWN[k] }; });
     body = expandMacros(body, macros);
@@ -198,6 +202,14 @@
       return finish({ nomor: it.nomor, statement: houseStyleTex(st), solution: houseStyleTex(it.solution), hints: hints, original: it.statement.trim() + (it.solution ? '\n\n--- solusi ---\n' + it.solution.trim() : ''), tex: true });
     });
     return { problems: problems, notes: notes };
+  }
+  // a picture left in comments ("% \\begin{tikzpicture}" ... "% \\end{tikzpicture}", as some
+  // exporters write them) is still the problem's picture: take it out of the comments
+  function uncommentPictures(src) {
+    return src.replace(/^[ \t]*%[ \t]?\\begin\{tikzpicture\}[\s\S]*?^[ \t]*%[ \t]?\\end\{tikzpicture\}[^\n]*$/gm, function (block) {
+      var code = block.split('\n').map(function (l) { return l.replace(/^[ \t]*%[ \t]?/, ''); }).filter(function (l) { return l.trim(); }).join('\n');
+      return '\\begin{center}\n' + code + '\n\\end{center}';
+    });
   }
   function topLevelItems(list) {
     var out = [], depth = 0, cur = null, re = /\\begin\{(?:enumerate|itemize)\}|\\end\{(?:enumerate|itemize)\}|\\item\b(\[[^\]]*\])?/g, m, last = 0;
@@ -262,11 +274,11 @@
   // wrap runs of math tokens of a line in $...$
   function wrapMath(line, english) {
     // formulas already marked (TeX input, or the PDF reader): only look at the text between them
-    if (/\$/.test(line)) {
-      var segs = line.split(/(\$[^$]*\$)/), any = false;
+    if (/\$|\\\[/.test(line)) {
+      var segs = line.split(/(\\\[[\s\S]*?\\\]|\$[^$]*\$)/), any = false;
       var text = segs.map(function (sg) {
         // a formula, blank, or a lone unmatched $ (left as is: wrapping it again never ends)
-        if (/^\$[^$]*\$$/.test(sg) || !sg.trim() || sg.indexOf('$') >= 0) return sg;
+        if (/^\$[^$]*\$$|^\\\[[\s\S]*\\\]$/.test(sg) || !sg.trim() || sg.indexOf('$') >= 0) return sg;
         var w = wrapMath(sg, english); any = any || w.wrapped; return w.text;
       }).join('');
       return { text: text, wrapped: any };
@@ -504,6 +516,8 @@
       var conv = function (s) {
         if (opts.tex) return { text: houseStyleTex(s), wrapped: false };
         var any = false;
+        // display formulas ($$...$$ from Gemini or TeX) stay whole, on their own line
+        s = s.replace(/\$\$([\s\S]+?)\$\$/g, function (_, f) { return '\\[' + f.trim() + '\\]'; });
         var t = s.split('\n').map(function (para) { var w = wrapMath(unicodeToTex(para), english); any = any || w.wrapped; return w.text; }).join('\n');
         return { text: tidy(t.replace(/\$\s*\$/g, ' ')), wrapped: any };
       };
@@ -564,10 +578,11 @@
     var flags = [];
     if (p.rumus) flags.push('rumus');
     var plain = p.statement.replace(/\$[^$]*\$/g, ' x ');
-    if (/(gambar|figure|diagram|pictured|shown below|di bawah ini|berikut ini)/i.test(plain)) flags.push('gambar');
+    // a picture is mentioned but none came along (a TikZ picture needs no check: it was compiled)
+    if (/(gambar|figure|diagram|pictured|shown below|di bawah ini|berikut ini)/i.test(plain) && !/\\begin\{tikzpicture\}|\\includegraphics/.test(p.statement)) flags.push('gambar');
     if (p.statement.replace(/\s/g, '').length < 25) flags.push('pendek');
     if (!balanced(p.statement) || !balanced(p.solution)) flags.push('kurung');
-    if (/\\(?!(?:frac|dfrac|tfrac|sqrt|le|ge|ne|cdot|times|div|angle|triangle|pi|infty|in|notin|sum|prod|equiv|pmod|bmod|mod|lfloor|rfloor|lceil|rceil|cap|cup|subset|subseteq|to|forall|exists|pm|mp|dots|ldots|cdots|parallel|perp|sim|cong|approx|mid|nmid|circ|mathbb|mathrm|text|textbf|textit|emph|left|right|big|Big|alpha|beta|gamma|delta|varepsilon|epsilon|theta|lambda|mu|sigma|tau|varphi|phi|omega|Gamma|Delta|Omega|rho|psi|chi|xi|eta|zeta|kappa|nu|emptyset|Rightarrow|Leftrightarrow|implies|iff|overline|underline|binom|gcd|lcm|log|ln|sin|cos|tan|max|min|operatorname|quad|qquad|item|begin|end|label|ref|cdotp|vdots|ddots|hat|bar|vec|dot|ell|prime|neq|leq|geq|over|choose|displaystyle|tfrac|boxed|square|blacksquare|qed|not|setminus|times|oplus|otimes|Box|lvert|rvert|lVert|rVert|langle|rangle|backslash|mathcal|mathfrak|mathbf|textrm|hline|hfill|qquad|par|\\|,|;|!|\{|\}|\[|\]|\(|\)|\s))[A-Za-z]+/.test(p.statement + p.solution)) flags.push('makro');
+    if (/\\(?!(?:frac|dfrac|tfrac|sqrt|le|ge|ne|cdot|times|div|angle|triangle|pi|infty|in|notin|sum|prod|equiv|pmod|bmod|mod|lfloor|rfloor|lceil|rceil|cap|cup|subset|subseteq|to|forall|exists|pm|mp|dots|ldots|cdots|parallel|perp|sim|cong|approx|mid|nmid|circ|mathbb|mathrm|text|textbf|textit|emph|left|right|big|Big|alpha|beta|gamma|delta|varepsilon|epsilon|theta|lambda|mu|sigma|tau|varphi|phi|omega|Gamma|Delta|Omega|rho|psi|chi|xi|eta|zeta|kappa|nu|emptyset|Rightarrow|Leftrightarrow|implies|iff|overline|underline|binom|gcd|lcm|log|ln|sin|cos|tan|max|min|operatorname|quad|qquad|item|begin|end|label|ref|cdotp|vdots|ddots|hat|bar|vec|dot|ell|prime|neq|leq|geq|over|choose|displaystyle|tfrac|boxed|square|blacksquare|qed|not|setminus|times|oplus|otimes|Box|lvert|rvert|lVert|rVert|langle|rangle|backslash|mathcal|mathfrak|mathbf|textrm|hline|hfill|qquad|par|\\|,|;|!|\{|\}|\[|\]|\(|\)|\s))[A-Za-z]+/.test((p.statement + p.solution).replace(/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g, ''))) flags.push('makro');
     if (/\(A\)[\s\S]*\(B\)[\s\S]*\(C\)[\s\S]*\(D\)/.test(p.statement)) flags.push('pilihan');
     var answer = '';
     var am = /(?:^|\n)\s*(?:Answer|Jawaban)\s*[:.]\s*(.+)$/i.exec(p.solution);
