@@ -1,0 +1,72 @@
+\documentclass{article}
+\begin{document}
+\section*{IWYMIC 2005 Team Contest}
+
+\begin{problem}[1]
+The positive integers $a$, $b$ and $c$ are such that $a+b+c=20=ab+bc-ca-b^{2}$. Determine all possible values of $abc$.
+\end{problem}
+
+\begin{problem}[2]
+The sum of $49$ positive integers is $624$. Prove that three of them are equal to one another.
+\end{problem}
+
+\begin{problem}[3]
+The list $2$, $3$, $5$, $6$, $7$, $10$, $\dots$ consists of all positive integers which are neither squares nor cubes in increasing order. What is the $2005\text{th}$ number in this list?
+\end{problem}
+
+\begin{problem}[4]
+$ABCD$ is a convex quadrilateral such that the incricles of triangles $BAD$ and $BCD$ are tangent to each other. Prove that $ABCD$ has an incircle.
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+  \coordinate (A) at (1.348,1.072);
+  \coordinate (B) at (-0.572,0.971);
+  \coordinate (C) at (-1.713,-0.854);
+  \coordinate (D) at (0.734,-1.068);
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (B) -- (D);
+  \draw[thick] (0.518,0.412) circle (0.616);
+  \draw[thick] (-0.565,-0.282) circle (0.670);
+  \node[above right] at (A) {$A$};
+  \node[above left] at (B) {$B$};
+  \node[below left] at (C) {$C$};
+  \node[below right] at (D) {$D$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem}[5]
+Find a dissection of a triangle into $20$ congruent triangles.
+\end{problem}
+
+\begin{problem}[6]
+You are gambling with the Devil with $3$ dollars in your pocket. The Devil will play five games with you. In each game, you give the Devil an integral number of dollars, from $0$ up to what you have at the time. If you win, you get back from the Devil double the amount of what you pay. If you lose, the Devil just keeps what you pay. The Devil guarantees that you will only lose once, but the Devil decides which game you will lose, after receiving the amount you pay. What is the highest amount of money you can guarantee to get after the five games?
+\end{problem}
+
+\begin{problem}[7]
+A frog is sitting on a square adjacent to a corner square of a $5\times 5$ board. It hops from square to adjacent square, horizontally or vertically but not diagonally. Prove that it cannot visit each square exactly once.
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+  \fill[gray!50] (0,1) rectangle (1,2);
+  \draw[thick] (0,0) grid (5,5);
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem}[8]
+Determine all integers $n$ such that $n^{4}-4n^{3}+15n^{2}-30n+27$ is a prime number.
+\end{problem}
+
+\begin{problem}[9]
+A V-shaped tile consists of a $2\times 2$ square with one corner square missing. Show that no matter which square is omitted from a $7\times 7$ board, the remaining part of the board can be covered by $16$ tiles.
+% Diagram for Problem 9 was not present in the attached PDF.
+\end{problem}
+
+\begin{problem}[10]
+Let $a_{0}$, $a_{1}$, $a_{2}$, $\dots$, $a_{n}$ be positive integers and $a_{0}>a_{1}>a_{2}>\dots>a_{n}>1$ such that
+\[
+\left(1-\frac{1}{a_{1}}\right)+\left(1-\frac{1}{a_{2}}\right)+\dots+\left(1-\frac{1}{a_{n}}\right)=2\left(1-\frac{1}{a_{0}}\right).
+\]
+Find all possible solutions for $(a_{0},a_{1},a_{2},\dots,a_{n})$.
+\end{problem}
+
+\end{document}

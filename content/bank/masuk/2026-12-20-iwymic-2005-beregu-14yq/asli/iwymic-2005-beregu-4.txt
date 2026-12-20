@@ -1,0 +1,17 @@
+$ABCD$ is a convex quadrilateral such that the incricles of triangles $BAD$ and $BCD$ are tangent to each other. Prove that $ABCD$ has an incircle.
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+  \coordinate (A) at (1.348,1.072);
+  \coordinate (B) at (-0.572,0.971);
+  \coordinate (C) at (-1.713,-0.854);
+  \coordinate (D) at (0.734,-1.068);
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (B) -- (D);
+  \draw[thick] (0.518,0.412) circle (0.616);
+  \draw[thick] (-0.565,-0.282) circle (0.670);
+  \node[above right] at (A) {$A$};
+  \node[above left] at (B) {$B$};
+  \node[below left] at (C) {$C$};
+  \node[below right] at (D) {$D$};
+\end{tikzpicture}
+\end{center}
