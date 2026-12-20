@@ -17,7 +17,9 @@
 // source sheet that applies to all of them (kompetisi, tahun, babak, negara, url, penulis,
 // atribusi, lisensi, bahasa). PDFs are read by scripts/pdf2tex.py (formulas, pictures, and
 // OCR of scanned pages with tesseract); without Python, pdftotext (poppler-utils) is used and a
-// scanned PDF is reported, not guessed. One PDF may hold several years or rounds ("Soal Babak
+// scanned PDF is reported, not guessed. With the Actions secret GEMINI_API_KEY, Gemini also
+// reads every PDF page from its image (scripts/lib/gemini.js) and its text and formulas are used
+// where KaTeX finds them sound; without the key nothing changes. --gemini=off skips it. One PDF may hold several years or rounds ("Soal Babak
 // Penyisihan OMITS 2008"), an English copy ("Test 1" after "Tes 1") or solutions ("Solusi ...");
 // lib/intake.js splits and pairs them. Nothing is downloaded from anywhere.
 //
@@ -30,6 +32,8 @@ const { execFileSync } = require('child_process');
 const yaml = require('js-yaml');
 const Bank = require('./lib/bank');
 const Intake = require('./lib/intake');
+const Gemini = require('./lib/gemini');
+const Tex = require('./lib/tex');
 const { loadAll, loadRules } = require('./bank');
 
 const ROOT = path.join(__dirname, '..');
@@ -44,7 +48,7 @@ function pdfText(file, batch, notes) {
   const relDir = `masuk/${batch}`;
   try {
     return execFileSync('python3', [path.join(__dirname, 'pdf2tex.py'), file, '--gambar', path.join(ROOT, 'content', 'bank', 'gambar', relDir), '--prefix', prefix, '--rel', relDir],
-      { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'pipe'] });
+      { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'inherit'] });
   } catch (e) {
     notes.push(`${path.basename(file)}: pembaca rumus tidak jalan (${String(e.stderr || e.message).trim().split('\n').pop()}), memakai pdftotext; rumus bisa hilang`);
   }
@@ -67,7 +71,34 @@ function editedFiles(files) {
   return out;
 }
 
-function processBatch(dir, { again, terbit }) {
+// Gemini reads the pages too, when GEMINI_API_KEY is set (scripts/lib/gemini.js)
+async function withGemini(file, text, batch, notes, gemini) {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key || gemini === 'off') return text;
+  const prefix = (Bank.slug(path.basename(file, path.extname(file))) || 'pdf') + '-gemini';
+  const relDir = `masuk/${batch}`;
+  try {
+    const r = await Gemini.readPdf(file, text, { key, gambarDir: path.join(ROOT, 'content', 'bank', 'gambar', relDir), relDir, prefix, log: (m) => console.error('  gemini ' + m) });
+    notes.push(`${path.basename(file)}: ${r.notes.join('; ')}`);
+    return r.text;
+  } catch (e) {
+    notes.push(`${path.basename(file)}: Gemini tidak jalan (${e.message}), memakai pembaca PDF saja`);
+    return text;
+  }
+}
+
+// formulas KaTeX cannot draw: the draft is flagged "katex" (it is "tinjau" anyway)
+function katexErrors(d) {
+  const errs = [];
+  const ctx = { warn: (m) => { if (/KaTeX/.test(m)) errs.push(m); }, tikz: () => '', image: () => '', ref: () => '' };
+  for (const src of [d.statement, d.english, d.solution].concat(d.hints || [])) {
+    if (!String(src || '').trim()) continue;
+    try { Tex.renderBlocks(Tex.stripComments(src), ctx); } catch (e) { errs.push(String(e.message || e)); }
+  }
+  return errs;
+}
+
+async function processBatch(dir, { again, terbit, gemini }) {
   const batch = path.basename(dir);
   const sheetFile = path.join(dir, 'sumber.yml');
   const report = { batch, diproses: new Date().toISOString(), catatan: [], draf: [] };
@@ -102,7 +133,7 @@ function processBatch(dir, { again, terbit }) {
     if (!fs.statSync(file).isFile() || name === 'sumber.yml' || name === 'hasil.json') continue;
     let text, kind;
     try {
-      if (/\.pdf$/i.test(name)) { text = pdfText(file, batch, report.catatan); kind = 'text'; }
+      if (/\.pdf$/i.test(name)) { text = await withGemini(file, pdfText(file, batch, report.catatan), batch, report.catatan, gemini); kind = 'text'; }
       else if (/\.(tex|txt|md)$/i.test(name)) { text = fs.readFileSync(file, 'utf8'); kind = /\.tex$/i.test(name) ? 'tex' : undefined; }
       else { report.catatan.push(`${name}: jenis berkas tidak didukung (pakai .tex, .txt, .md, atau .pdf)`); continue; }
     } catch (e) { report.catatan.push(`${name}: ${e.message}`); continue; }
@@ -120,8 +151,14 @@ function processBatch(dir, { again, terbit }) {
   const used = new Set();
   const match = (d) => {
     let best = null, score = 0;
+    // the same label (kompetisi, tahun, babak, nomor) and some overlap: that is the one
+    const lab = olds.find((o) => !used.has(o) && (o.meta.sumber || {}).label === d.meta.sumber.label && Intake.similarity(o.statement, d.statement) >= 0.3);
+    if (lab) { used.add(lab); return lab; }
     for (const o of olds) {
       if (used.has(o)) continue;
+      // another round of the same contest is another problem, unless the text is nearly the same
+      const otherRound = (o.meta.sumber || {}).babak && d.meta.sumber.babak && String(o.meta.sumber.babak) !== String(d.meta.sumber.babak);
+      if (otherRound && Intake.similarity(o.statement, d.statement) < 0.8) continue;
       const same = String((o.meta.sumber || {}).nomor || '') === String(d.meta.sumber.nomor || '').replace(/^\D+\s/, '');
       // an old conversion could be badly garbled: with the same number, less overlap is enough
       const sc = Intake.similarity(o.statement, d.statement) + (same ? 0.2 : 0);
@@ -148,6 +185,9 @@ function processBatch(dir, { again, terbit }) {
       continue;
     }
     if (o) {
+      // the problem keeps its id (and its web address) when it is read again
+      d.meta.id = o.meta.id;
+      d.keepsId = true;
       report.ganti[o.meta.id] = d.meta.id;
       d.meta.status = o.meta.status || d.meta.status;
       for (const k of ['klasifikasi', 'jawaban', 'catatan']) if (o.meta[k] !== undefined && d.meta[k] === undefined) d.meta[k] = o.meta[k];
@@ -159,11 +199,28 @@ function processBatch(dir, { again, terbit }) {
     }
     final.push(d);
   }
+  // a new draft whose id an old problem kept: next free suffix
+  const taken = new Set(existing.map((e) => e.id).concat(kept.map((p) => p.meta.id)));
+  for (const d of final) if (d.keepsId) taken.add(d.meta.id);
+  for (const d of final) {
+    if (d.keepsId) { delete d.keepsId; continue; }
+    if (!taken.has(d.meta.id)) { taken.add(d.meta.id); continue; }
+    const base = d.meta.id.replace(/-[b-z]$/, '');
+    let n = 1, id;
+    do id = `${base}-${'bcdefghijklmnopqrstuvwxyz'[n++ - 1]}`; while (taken.has(id) && n < 26);
+    d.meta.id = id;
+    taken.add(id);
+  }
   fs.mkdirSync(path.join(dir, 'asli'), { recursive: true });
   for (const d of final) {
     const asli = path.join(dir, 'asli', `${d.meta.id}.txt`);
     fs.writeFileSync(asli, d.original + '\n');
     d.meta.asli = rel(asli);
+    if (katexErrors(d).length) {
+      // a formula that cannot be drawn is never published: back to review
+      d.meta.periksa = [...new Set((d.meta.periksa || []).concat('katex'))];
+      d.meta.status = 'tinjau';
+    }
     const errs = Bank.validate(d, rules.tax);
     const out = path.join(ROOT, Bank.pathFor(d.meta));
     fs.mkdirSync(path.dirname(out), { recursive: true });
@@ -182,10 +239,11 @@ function renameInHarian(map) {
   if (out !== txt) fs.writeFileSync(f, out);
 }
 
-function main() {
+async function main() {
   const args = process.argv.slice(2);
   const again = args.includes('--ulang');
   const terbit = args.includes('--terbit');
+  const gemini = args.includes('--gemini=off') ? 'off' : 'auto';
   const name = args.find((a) => !a.startsWith('--'));
   if (!fs.existsSync(MASUK)) { console.log('Belum ada content/bank/masuk/.'); return; }
   const dirs = name
@@ -194,7 +252,7 @@ function main() {
   if (!dirs.length) { console.log('Tidak ada kiriman baru.'); return; }
   for (const dir of dirs) {
     if (!fs.existsSync(dir)) { console.error(`✗ ${dir} tidak ada`); process.exitCode = 1; continue; }
-    const r = processBatch(dir, { again, terbit });
+    const r = await processBatch(dir, { again, terbit, gemini });
     renameInHarian(r.ganti || {});
     fs.writeFileSync(path.join(dir, 'hasil.json'), JSON.stringify(r, null, 2) + '\n');
     console.log(`${rel(dir)}: ${r.draf.length} draf`);
@@ -204,5 +262,5 @@ function main() {
   }
 }
 
-if (require.main === module) main();
-module.exports = { processBatch };
+if (require.main === module) main().catch((e) => { console.error(e); process.exitCode = 1; });
+module.exports = { processBatch, katexErrors };

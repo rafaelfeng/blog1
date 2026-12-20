@@ -24,6 +24,8 @@
     pilihan: 'Pilihan ganda: periksa format pilihan (A)-(E)',
     tahun: 'Tahun tidak tertulis di judul bagian: periksa tahun dan babak',
     ocr: 'Teks dibaca dengan OCR dari hasil pindai: periksa setiap kata dan rumus',
+    gemini: 'Teks dan rumus dibaca oleh Gemini dari gambar halaman: bandingkan dengan PDF aslinya',
+    katex: 'Ada rumus yang gagal ditampilkan (KaTeX): perbaiki sebelum diterbitkan',
   };
 
   // ------------------------------------------------------------------ helpers
@@ -314,7 +316,7 @@
     var pages = (text.match(/\f/g) || []).length + 1;
     return lines.filter(function (l) {
       var k = l.trim();
-      if (k === '\u0000page' || /^\[\[(OCR|HALAMAN:.*)\]\]$/.test(k)) return true;
+      if (k === '\u0000page' || /^\[\[(OCR|GEMINI|HALAMAN:.*)\]\]$/.test(k)) return true;
       if (/^(page|halaman)?\s*\d{1,3}(\s*(of|dari)\s*\d+)?$/i.test(k)) return false;      // page numbers
       if (pages > 2 && counts[k] >= Math.max(3, pages * 0.6) && k.length < 80) return false; // running heads
       return true;
@@ -399,14 +401,16 @@
     opts = opts || {};
     var notes = [];
     var lines = opts.tex ? text.split('\n') : cleanLines(text);
-    var blocks = [], cur = null, sec = null, nsec = 0, scan = null;
+    var blocks = [], cur = null, sec = null, nsec = 0, scan = null, gem = false;
     var HEAD_LINE = /^.{0,40}\b(?:Problem|Soal|Question|Nomor)\s+(?:No\.?\s*)?(\d+(?:\.\d+)?)\s*$/i;
     lines.forEach(function (l) {
       // pages read by OCR (scripts/pdf2tex.py): [[OCR]] then [[HALAMAN:<scan of the page>]]
       if (/^\[\[OCR\]\]$/.test(l.trim())) { scan = { page: null }; return; }
+      // pages read by Gemini (scripts/lib/gemini.js): every problem touching them is flagged
+      if (/^\[\[GEMINI\]\]$/.test(l.trim())) { gem = true; if (cur) cur.gemini = true; return; }
       var hm = /^\[\[HALAMAN:([^\]]+)\]\]$/.exec(l.trim());
       if (hm) { scan = { page: hm[1] }; if (cur) cur.scans = (cur.scans || []).concat(hm[1]); return; }
-      if (l === '\u0000page') { scan = null; return; }
+      if (l === '\u0000page') { scan = null; gem = false; return; }
       var sc = opts.tex ? null : sectionOf(l);
       if (sc) {
         // "Soal Isian Singkat" inside a round: a new part of the same round
@@ -419,10 +423,10 @@
       }
       if (!opts.tex && HEADING.test(l) && l.trim().split(/\s+/).length >= 2 && !/^[A-E]\s/.test(l.trim())) { if (cur) cur.lines.push(''); return; }
       var h = HEAD_LINE.exec(l);
-      if (h) { cur = { nomor: h[1].split('.').pop(), lines: [], sec: sec, scans: scan ? [scan.page] : null }; blocks.push(cur); return; }
+      if (h) { cur = { nomor: h[1].split('.').pop(), lines: [], sec: sec, scans: scan ? [scan.page] : null, gemini: gem }; blocks.push(cur); return; }
       var m = NUM_HEAD.exec(l);
       if (m && (!cur || /[.?!:$)\]]\s*$/.test(cur.lines.join(' ').trim()) || cur.lines.join('').length > 40)) {
-        cur = { nomor: (m[1] || m[2]).toUpperCase(), lines: [l.slice(m[0].length)], sec: sec, scans: scan ? [scan.page] : null };
+        cur = { nomor: (m[1] || m[2]).toUpperCase(), lines: [l.slice(m[0].length)], sec: sec, scans: scan ? [scan.page] : null, gemini: gem };
         blocks.push(cur);
       } else if (cur) cur.lines.push(l);
       else if (l.trim()) (blocks.pre = blocks.pre || []).push(l);
@@ -485,7 +489,7 @@
     var problems = blocks.map(function (b) {
       // multiple choice: lines "A. ..." to "E. ..." (several may share a line) become \choices
       var ch = opts.tex ? null : extractChoices(b.lines);
-      if (ch) b = { nomor: b.nomor, lines: ch.lines, choices: ch.choices, original: b.lines, sec: b.sec, solLines: b.solLines, enLines: b.enLines, scans: b.scans };
+      if (ch) b = { nomor: b.nomor, lines: ch.lines, choices: ch.choices, original: b.lines, sec: b.sec, solLines: b.solLines, enLines: b.enLines, scans: b.scans, gemini: b.gemini };
       // paragraphs: blank line = break; join wrapped lines; fix hyphenation
       var raw = paragraphs(b.lines);
       var hints = [];
@@ -513,7 +517,8 @@
           var tk = /^\[\[TIKZ:([A-Za-z0-9+\/=]+)\]\]$/.exec(pt);
           if (tk) { pics.push('tikz'); res.text += '\n\n\\begin{center}\n' + fromBase64(tk[1]) + '\n\\end{center}\n\n'; return; }
           var g = /^\[\[GAMBAR(?::([^\]]+))?\]\]$/.exec(pt);
-          if (g) { pics.push(g[1] || ''); res.text += g[1] ? '\n\n\\includegraphics[width=0.6\\linewidth]{' + g[1] + '}\n\n' : ''; return; }
+          if (g) { pics.push(g[1] || ''); // an SVG copied from the PDF keeps its printed size; a PNG fills 60% of the line
+          res.text += g[1] ? '\n\n\\includegraphics' + (/\.svg$/i.test(g[1]) ? '' : '[width=0.6\\linewidth]') + '{' + g[1] + '}\n\n' : ''; return; }
           if (!pt.trim()) { res.text += pt; return; }
           var c = conv0(pt); res.text += c.text; res.wrapped = res.wrapped || c.wrapped;
         });
@@ -526,8 +531,9 @@
       fin.original = fin.original.replace(/\[\[TIKZ:[^\]]+\]\]/g, '[gambar vektor: digambar ulang sebagai TikZ]');
       if (b.sec) fin.section = { tahun: b.sec.tahun, babak: b.sec.babak, bagian: b.sec.bagian, judul: b.sec.judul };
       if (b.sec && (!b.sec.tahun || b.sec.tahunTebakan)) fin.flags.push('tahun');
+      if (b.gemini) fin.flags.push('gemini');
       if (b.scans) {
-        fin.flags.push('ocr');
+        if (!b.gemini) fin.flags.push('ocr');
         var pages = b.scans.filter(Boolean).filter(function (x, i, a) { return a.indexOf(x) === i; });
         if (pages.length) fin.original = pages.map(function (x) { return '[[HALAMAN:' + x + ']]'; }).join('\n') + '\n' + fin.original;
       }

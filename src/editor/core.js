@@ -177,7 +177,12 @@
           }
           return '<div class="tikz-ph">Gambar TikZ: tampil di situs setelah dibangun ulang</div>';
         },
-        image: function (f) { return '<div class="tikz-ph">Gambar: ' + OSNTex.escapeHtml(f) + '</div>'; },
+        // the picture as the site serves it (content-assets); a name only until the site is rebuilt
+        image: function (f) {
+          var e = OSNTex.escapeHtml(f);
+          if (!/^masuk\//.test(f)) return '<div class="tikz-ph">Gambar: ' + e + '</div>';
+          return '<figure class="img-figure"><img src="../content-assets/bank/gambar/' + e + (/\.[a-z]{3,4}$/i.test(f) ? '' : '.png') + '" alt="" style="max-width:100%" onload="if (/\\.svg$/i.test(this.src)) this.style.width = Math.round(this.naturalWidth * 1.6) + \'px\'" onerror="this.parentNode.outerHTML=\'<div class=&quot;tikz-ph&quot;>Gambar: ' + e.replace(/'/g, '') + '</div>\'"></figure>';
+        },
         ref: function (k) { return '<span class="ref-ph">[' + OSNTex.escapeHtml(k) + ']</span>'; },
       };
       try { return OSNTex.renderBlocks(OSNTex.stripComments(src || ''), ctx); }

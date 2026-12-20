@@ -13,14 +13,16 @@ This script
      signs with their overline become \\sqrt{..}, small raised or lowered glyphs become
      ^{..} and _{..};
   3. writes math runs between $...$, and marks pictures as [[GAMBAR:<file>]] after
-     saving them (with --gambar DIR); vector drawings are redrawn as TikZ from their
-     paths and labels ([[TIKZ:<base64 code>]]), so they stay sharp and editable;
+     saving them (with --gambar DIR). By default a picture is copied out of the PDF as
+     an exact vector SVG (lines, curves, labels and embedded images as they are, sharp
+     at any size). --figur tikz redraws vector drawings as TikZ instead
+     ([[TIKZ:<base64 code>]], editable but approximate); --figur png saves 300 dpi PNGs;
 
   4. reads scanned pages (no text layer) with tesseract OCR, marked [[OCR]] so the intake
      flags those drafts for a careful check.
 
-Usage: python3 scripts/pdf2tex.py file.pdf [--gambar DIR] [--prefix NAME] [--rel PATH] [--ocr auto|on|off]
-Needs pdfminer.six and fonttools (pip install pdfminer.six fonttools); OCR needs tesseract-ocr
+Usage: python3 scripts/pdf2tex.py file.pdf [--gambar DIR] [--prefix NAME] [--rel PATH] [--ocr auto|on|off] [--figur svg|tikz|png]
+Needs pdfminer.six, fonttools and pypdf (pip install -r scripts/requirements.txt); OCR needs tesseract-ocr
 (apt install tesseract-ocr tesseract-ocr-ind) and pdftoppm (poppler-utils).
 """
 import base64
@@ -955,28 +957,30 @@ def to_tikz(box, body, png=''):
 LABEL = re.compile(r'^(?:[A-Za-z][A-Za-z0-9\'′]?|\d{1,3}(?:[.,]\d)?|[θαβγδφπ°]|\d+\s?cm)$')
 
 
-def grow_labels(drawings, chars):
+def grow_labels(drawings, chars, body=12):
     """Point labels just outside a drawing (A, B, θ, 4 ...) belong to it, not to the text lines
-    next to it. A label is a short word with empty space on both sides."""
+    next to it. A label is a short word, or a word set smaller than the text ("semut",
+    "gula"), with empty space on both sides."""
     toks = sorted((c for c in chars if c.get_text().strip()), key=lambda c: (round(c.y0), c.x0))
     words = []
     for c in toks:
         w = words[-1] if words else None
-        if w and abs(w[-1].y0 - c.y0) < 0.4 * c.size and c.x0 - w[-1].x1 < 0.3 * c.size:
+        if w and abs(w[-1].y0 - c.y0) < 0.4 * c.size and -0.3 * c.size < c.x0 - w[-1].x1 < 0.3 * c.size:
             w.append(c)
         else:
             words.append([c])
     grown = [list(d) for d in drawings]
     for w in words:
         txt = ''.join(c.get_text() for c in w)
-        if not LABEL.match(txt):
+        size = max(c.size for c in w)
+        small = size < 0.85 * body and len(txt) <= 12 and txt.isalpha()
+        if not LABEL.match(txt) and not small:
             continue
         x0, x1, y0, y1 = w[0].x0, w[-1].x1, min(c.y0 for c in w), max(c.y1 for c in w)
-        size = max(c.size for c in w)
         # alone on its row: no other word within 1.5 em to the left or right
-        if any(o is not w and not LABEL.match(''.join(c.get_text() for c in o)) and abs(o[0].y0 - w[0].y0) < 0.5 * size and (0 <= x0 - o[-1].x1 < 1.5 * size or 0 <= o[0].x0 - x1 < 1.5 * size) for o in words):
+        if not small and any(o is not w and not LABEL.match(''.join(c.get_text() for c in o)) and abs(o[0].y0 - w[0].y0) < 0.5 * size and (0 <= x0 - o[-1].x1 < 1.5 * size or 0 <= o[0].x0 - x1 < 1.5 * size) for o in words):
             continue
-        best, dist = None, 2.2 * size
+        best, dist = None, max(2.2 * size, 2.5 * body if small else 0)
         for i, d in enumerate(drawings):  # the original boxes: labels do not chain
             dx = max(d[0] - x1, x0 - d[2], 0)
             dy = max(d[1] - y1, y0 - d[3], 0)
@@ -1030,7 +1034,7 @@ def running_lines(pages):
     return set(k for k, t in sig.items() if t == '' or len(count[t]) >= need)
 
 
-def convert(path, gambar=None, prefix='gambar', rel='', ocr='auto', tikz=True):
+def convert(path, gambar=None, prefix='gambar', rel='', ocr='auto', figur='svg'):
     rsrc = PDFResourceManager()
     dev = PDFPageAggregator(rsrc, laparams=None)
     interp = PDFPageInterpreter(rsrc, dev)
@@ -1059,6 +1063,7 @@ def convert(path, gambar=None, prefix='gambar', rel='', ocr='auto', tikz=True):
                         if len(figs) == imgs_before and (x.x1 - x.x0) > 30 and (x.y1 - x.y0) > 30:
                             figs.append(x)  # a vector drawing
             walk(layout)
+            every_char = list(chars)  # for the SVG copies: text around a picture is erased there
             # running heads and feet (the same line in the top or bottom margin of many pages)
             chars = [c for c in chars if (pno, band_key(c, page)) not in furniture_lines]
             if pno:
@@ -1091,6 +1096,8 @@ def convert(path, gambar=None, prefix='gambar', rel='', ocr='auto', tikz=True):
             px0, py0, px1, py1 = page.mediabox
             ph = py1 - py0
             margin = lambda o: o.y0 > py1 - 0.08 * ph or o.y1 < py0 + 0.1 * ph
+            # a frame around the page number is not part of the picture just above it
+            rects = [r for r in rects if not margin(r)]
             # vector drawings: clusters of lines, curves and boxes; their labels go with the picture
             drawings = find_drawings(rects)
             inside = lambda o, d: o.x0 >= d[0] - 2 and o.x1 <= d[2] + 2 and o.y0 >= d[1] - 2 and o.y1 <= d[3] + 2
@@ -1103,7 +1110,8 @@ def convert(path, gambar=None, prefix='gambar', rel='', ocr='auto', tikz=True):
                 chars = [c for c in chars if not any(inside(c, d) for d in furniture)]
             figs = [f for f in figs if not margin(f)]
             if drawings:
-                drawings = grow_labels(drawings, chars)
+                tsizes = [round(c.size, 1) for c in chars if c.get_text().strip()]
+                drawings = grow_labels(drawings, chars, statistics.mode(tsizes) if tsizes else 12)
                 for d in drawings:
                     b = Box(*d)
                     # what the picture is made of, to redraw it as TikZ
@@ -1124,8 +1132,19 @@ def convert(path, gambar=None, prefix='gambar', rel='', ocr='auto', tikz=True):
                 name = f'{prefix}-{nimg}.png'
                 # pictures often stand beside the first lines of their problem: place the marker after them
                 at = max(f.y1 - 1.5 * body, (f.y0 + f.y1) / 2) - 0.01
-                saved = gambar and save_figure(path, pno, f, page, gambar, name)
-                code = to_tikz(f, body, f'{rel + "/" if rel else ""}{name}' if saved else '') if getattr(f, 'prims', None) and tikz else None
+                saved = False
+                if gambar and figur == 'svg':
+                    # the picture exactly as drawn in the PDF; PNG only when that fails
+                    pad = 6
+                    near = [c for c in every_char if c.get_text().strip()
+                            and c.x1 > f.x0 - pad and c.x0 < f.x1 + pad and c.y1 > f.y0 - pad and c.y0 < f.y1 + pad
+                            and not (c.x0 >= f.x0 - 1 and c.x1 <= f.x1 + 1 and c.y0 >= f.y0 - 1 and c.y1 <= f.y1 + 1)]
+                    if save_svg(path, pno, f, gambar, name[:-4] + '.svg', pad, near):
+                        name, saved = name[:-4] + '.svg', True
+                if gambar and not saved:
+                    saved = save_figure(path, pno, f, page, gambar, name, dpi=300)
+                tikz = figur == 'tikz' and getattr(f, 'prims', None)
+                code = to_tikz(f, body, f'{rel + "/" if rel else ""}{name}' if saved else '') if tikz else None
                 if code:
                     # a vector drawing becomes TikZ (one line, base64), the PNG stays for comparison
                     rows.append((at, '[[TIKZ:' + base64.b64encode(code.encode()).decode() + ']]'))
@@ -1209,6 +1228,62 @@ def save_figure(path, pno, f, page, outdir, name, dpi=200, pad=4):
         return False
 
 
+def save_svg(path, pno, f, outdir, name, pad=6, erase=()):
+    """Copy the figure's area out of the PDF as SVG: the page is cropped with pypdf and drawn by
+    pdftocairo, so lines, curves, text labels and embedded images stay exactly as in the PDF.
+    Glyphs of `erase` (text of the lines around the picture that the crop cuts into) are
+    removed, and glyph definitions nothing uses are dropped. False when pypdf or pdftocairo
+    is missing."""
+    import os
+    import subprocess
+    import tempfile
+    try:
+        from pypdf import PdfReader, PdfWriter
+        from pypdf.generic import RectangleObject
+    except ImportError:
+        return False
+    try:
+        r = PdfReader(path)
+        pg = r.pages[pno]
+        box = RectangleObject([f.x0 - pad, f.y0 - pad, f.x1 + pad, f.y1 + pad])
+        pg.mediabox = box
+        pg.cropbox = box
+        w = PdfWriter()
+        w.add_page(pg)
+        os.makedirs(outdir, exist_ok=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            one = os.path.join(tmp, 'crop.pdf')
+            with open(one, 'wb') as fh:
+                w.write(fh)
+            out = os.path.join(tmp, 'crop.svg')
+            subprocess.run(['pdftocairo', '-svg', one, out], check=True, capture_output=True)
+            svg = open(out, encoding='utf8').read()
+        bx0, by1 = f.x0 - pad, f.y1 + pad
+        boxes = [(c.x0 - bx0 - 1.5, by1 - c.y1 - 1, c.x1 - bx0 + 1, by1 - c.y0 + 1) for c in erase]
+
+        def keep(m):
+            x, y = float(m.group(2)), float(m.group(3))
+            return '' if any(a <= x <= c and b <= y <= d for a, b, c, d in boxes) else m.group(0)
+        if boxes:
+            svg = re.sub(r'<use xlink:href="#(glyph-[\w-]+)" x="([-\d.]+)" y="([-\d.]+)"/>\n?', keep, svg)
+        svg = prune_svg(svg)
+        if len(svg) > 900_000:  # a big photo: a PNG is smaller
+            return False
+        with open(os.path.join(outdir, name), 'w', encoding='utf8') as fh:
+            fh.write(svg)
+        return True
+    except Exception as e:
+        print(f'pdf2tex: picture on page {pno + 1} (svg): {e}', file=sys.stderr)
+        return False
+
+
+def prune_svg(svg):
+    """Drop glyph definitions no <use> refers to, and the XML declaration."""
+    used = set(re.findall(r'xlink:href="#(glyph-[\w-]+)"', svg))
+    svg = re.sub(r'<g id="(glyph-[\w-]+)">.*?</g>\n?', lambda m: m.group(0) if m.group(1) in used else '', svg, flags=re.S)
+    return re.sub(r'^<\?xml[^>]*>\s*', '', svg)
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('pdf')
@@ -1216,6 +1291,7 @@ if __name__ == '__main__':
     ap.add_argument('--prefix', default='gambar')
     ap.add_argument('--rel', default='', help='path written in the markers, relative to the image folder of the site')
     ap.add_argument('--ocr', default='auto', choices=['auto', 'on', 'off'], help='read scanned pages with tesseract (auto: pages without text)')
-    ap.add_argument('--no-tikz', action='store_true', help='keep vector pictures as PNG instead of redrawing them as TikZ')
+    ap.add_argument('--figur', default='svg', choices=['svg', 'tikz', 'png'], help='pictures: exact SVG copy (default), TikZ redraw, or 300 dpi PNG')
+    ap.add_argument('--no-tikz', action='store_true', help='(old option) same as --figur png')
     a = ap.parse_args()
-    sys.stdout.write(convert(a.pdf, a.gambar, a.prefix, a.rel, a.ocr, not a.no_tikz))
+    sys.stdout.write(convert(a.pdf, a.gambar, a.prefix, a.rel, a.ocr, 'png' if a.no_tikz else a.figur))

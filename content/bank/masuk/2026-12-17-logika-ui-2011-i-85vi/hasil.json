@@ -1,6 +1,6 @@
 {
   "batch": "2026-12-17-logika-ui-2011-i-85vi",
-  "diproses": "2026-12-19T23:58:12.953Z",
+  "diproses": "2026-12-20T01:41:00.130Z",
   "catatan": [
     "LOGIKA UI 2011.pdf: 35 soal, 37 blok digabung ke soalnya (versi Inggris atau solusi); dipisah menurut nomor soal di awal baris (35 soal)"
   ],
@@ -19,7 +19,6 @@
       "label": "Logika UI 2011 Penyisihan/2",
       "periksa": [
         "rumus",
-        "makro",
         "gambar"
       ]
     },
@@ -85,7 +84,6 @@
       "label": "Logika UI 2011 Penyisihan/10",
       "periksa": [
         "rumus",
-        "makro",
         "gambar"
       ]
     },
@@ -103,7 +101,6 @@
       "label": "Logika UI 2011 Penyisihan/12",
       "periksa": [
         "rumus",
-        "makro",
         "gambar"
       ]
     },
@@ -145,7 +142,6 @@
       "label": "Logika UI 2011 Penyisihan/17",
       "periksa": [
         "rumus",
-        "makro",
         "gambar"
       ]
     },
@@ -179,7 +175,6 @@
       "label": "Logika UI 2011 Penyisihan/21",
       "periksa": [
         "rumus",
-        "makro",
         "gambar"
       ]
     },
@@ -205,8 +200,8 @@
       "label": "Logika UI 2011 Penyisihan/24",
       "periksa": [
         "rumus",
-        "makro",
-        "gambar"
+        "gambar",
+        "katex"
       ]
     },
     {
@@ -222,7 +217,8 @@
       "file": "content/bank/soal/logika-ui/2011/logika-ui-2011-penyisihan-26.tex",
       "label": "Logika UI 2011 Penyisihan/26",
       "periksa": [
-        "rumus"
+        "rumus",
+        "katex"
       ]
     },
     {
@@ -276,8 +272,7 @@
       "file": "content/bank/soal/logika-ui/2011/logika-ui-2011-penyisihan-33.tex",
       "label": "Logika UI 2011 Penyisihan/33",
       "periksa": [
-        "gambar",
-        "makro"
+        "gambar"
       ]
     },
     {
@@ -285,7 +280,6 @@
       "file": "content/bank/soal/logika-ui/2011/logika-ui-2011-penyisihan-34.tex",
       "label": "Logika UI 2011 Penyisihan/34",
       "periksa": [
-        "makro",
         "gambar"
       ]
     },
@@ -299,40 +293,41 @@
     }
   ],
   "ganti": {
-    "logika-ui-2011-i-1": "logika-ui-2011-penyisihan-1",
-    "logika-ui-2011-i-2": "logika-ui-2011-penyisihan-2",
-    "logika-ui-2011-i-3": "logika-ui-2011-penyisihan-3",
-    "logika-ui-2011-i-4": "logika-ui-2011-penyisihan-4",
-    "logika-ui-2011-i-5": "logika-ui-2011-penyisihan-5",
-    "logika-ui-2011-i-6": "logika-ui-2011-penyisihan-6",
-    "logika-ui-2011-i-7": "logika-ui-2011-penyisihan-7",
-    "logika-ui-2011-i-8": "logika-ui-2011-penyisihan-8",
-    "logika-ui-2011-i-9": "logika-ui-2011-penyisihan-9",
-    "logika-ui-2011-i-10": "logika-ui-2011-penyisihan-10",
-    "logika-ui-2011-i-11": "logika-ui-2011-penyisihan-11",
-    "logika-ui-2011-i-12": "logika-ui-2011-penyisihan-12",
-    "logika-ui-2011-i-13": "logika-ui-2011-penyisihan-13",
-    "logika-ui-2011-i-14": "logika-ui-2011-penyisihan-14",
-    "logika-ui-2011-i-15": "logika-ui-2011-penyisihan-15",
-    "logika-ui-2011-i-16": "logika-ui-2011-penyisihan-16",
-    "logika-ui-2011-i-17": "logika-ui-2011-penyisihan-17",
-    "logika-ui-2011-i-18": "logika-ui-2011-penyisihan-18",
-    "logika-ui-2011-i-19": "logika-ui-2011-penyisihan-19",
-    "logika-ui-2011-i-20": "logika-ui-2011-penyisihan-20",
-    "logika-ui-2011-i-21": "logika-ui-2011-penyisihan-21",
-    "logika-ui-2011-i-22": "logika-ui-2011-penyisihan-22",
-    "logika-ui-2011-i-23": "logika-ui-2011-penyisihan-23",
-    "logika-ui-2011-i-24": "logika-ui-2011-penyisihan-24",
-    "logika-ui-2011-i-25": "logika-ui-2011-penyisihan-25",
-    "logika-ui-2011-i-26": "logika-ui-2011-penyisihan-26",
-    "logika-ui-2011-i-27": "logika-ui-2011-penyisihan-27",
-    "logika-ui-2011-i-28": "logika-ui-2011-penyisihan-28",
-    "logika-ui-2011-i-29": "logika-ui-2011-penyisihan-29",
-    "logika-ui-2011-i-30": "logika-ui-2011-penyisihan-30",
-    "logika-ui-2011-i-31": "logika-ui-2011-penyisihan-31",
-    "logika-ui-2011-i-32": "logika-ui-2011-penyisihan-32",
-    "logika-ui-2011-i-33": "logika-ui-2011-penyisihan-33",
-    "logika-ui-2011-i-34": "logika-ui-2011-penyisihan-34"
+    "logika-ui-2011-penyisihan-1": "logika-ui-2011-penyisihan-1",
+    "logika-ui-2011-penyisihan-2": "logika-ui-2011-penyisihan-2",
+    "logika-ui-2011-penyisihan-3": "logika-ui-2011-penyisihan-3",
+    "logika-ui-2011-penyisihan-4": "logika-ui-2011-penyisihan-4",
+    "logika-ui-2011-penyisihan-5": "logika-ui-2011-penyisihan-5",
+    "logika-ui-2011-penyisihan-6": "logika-ui-2011-penyisihan-6",
+    "logika-ui-2011-penyisihan-7": "logika-ui-2011-penyisihan-7",
+    "logika-ui-2011-penyisihan-8": "logika-ui-2011-penyisihan-8",
+    "logika-ui-2011-penyisihan-9": "logika-ui-2011-penyisihan-9",
+    "logika-ui-2011-penyisihan-10": "logika-ui-2011-penyisihan-10",
+    "logika-ui-2011-penyisihan-11": "logika-ui-2011-penyisihan-11",
+    "logika-ui-2011-penyisihan-12": "logika-ui-2011-penyisihan-12",
+    "logika-ui-2011-penyisihan-13": "logika-ui-2011-penyisihan-13",
+    "logika-ui-2011-penyisihan-14": "logika-ui-2011-penyisihan-14",
+    "logika-ui-2011-penyisihan-15": "logika-ui-2011-penyisihan-15",
+    "logika-ui-2011-penyisihan-16": "logika-ui-2011-penyisihan-16",
+    "logika-ui-2011-penyisihan-17": "logika-ui-2011-penyisihan-17",
+    "logika-ui-2011-penyisihan-18": "logika-ui-2011-penyisihan-18",
+    "logika-ui-2011-penyisihan-19": "logika-ui-2011-penyisihan-19",
+    "logika-ui-2011-penyisihan-20": "logika-ui-2011-penyisihan-20",
+    "logika-ui-2011-penyisihan-21": "logika-ui-2011-penyisihan-21",
+    "logika-ui-2011-penyisihan-22": "logika-ui-2011-penyisihan-22",
+    "logika-ui-2011-penyisihan-23": "logika-ui-2011-penyisihan-23",
+    "logika-ui-2011-penyisihan-24": "logika-ui-2011-penyisihan-24",
+    "logika-ui-2011-penyisihan-25": "logika-ui-2011-penyisihan-25",
+    "logika-ui-2011-penyisihan-26": "logika-ui-2011-penyisihan-26",
+    "logika-ui-2011-penyisihan-27": "logika-ui-2011-penyisihan-27",
+    "logika-ui-2011-penyisihan-28": "logika-ui-2011-penyisihan-28",
+    "logika-ui-2011-penyisihan-29": "logika-ui-2011-penyisihan-29",
+    "logika-ui-2011-penyisihan-30": "logika-ui-2011-penyisihan-30",
+    "logika-ui-2011-penyisihan-31": "logika-ui-2011-penyisihan-31",
+    "logika-ui-2011-penyisihan-32": "logika-ui-2011-penyisihan-32",
+    "logika-ui-2011-penyisihan-33": "logika-ui-2011-penyisihan-33",
+    "logika-ui-2011-penyisihan-34": "logika-ui-2011-penyisihan-34",
+    "logika-ui-2011-penyisihan-35": "logika-ui-2011-penyisihan-35"
   },
   "lewati": []
 }

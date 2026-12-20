@@ -104,7 +104,12 @@ function makeCtx(where, assetDir) {
       }
       const rel = path.relative(CONTENT, found).split(path.sep).join('/');
       const width = /width\s*=\s*([\d.]+)\s*\\(line|text)width/.exec(opt || '');
-      const style = width ? ` style="width:${Math.round(parseFloat(width[1]) * 100)}%"` : '';
+      let style = width ? ` style="width:${Math.round(parseFloat(width[1]) * 100)}%"` : '';
+      // a picture copied out of a PDF as SVG: its printed size (pt) is small on screen, show it larger
+      if (!width && /\.svg$/i.test(found)) {
+        const w = /<svg[^>]*\swidth="([\d.]+)(pt)?"/.exec(fs.readFileSync(found, 'utf8').slice(0, 600));
+        if (w) style = ` style="width:${Math.round(parseFloat(w[1]) * 1.33 * 1.6)}px"`;
+      }
       imagesToCopy.add(rel);
       return `<figure class="img-figure"><img src="{{ROOT}}content-assets/${rel}" alt=""${style}></figure>`;
     },
