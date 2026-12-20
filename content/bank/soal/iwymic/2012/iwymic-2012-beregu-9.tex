@@ -1,0 +1,59 @@
+% ---
+% id: iwymic-2012-beregu-9
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2012 Beregu/9
+%   kompetisi: IWYMIC
+%   tahun: 2012
+%   peserta: beregu
+%   nomor: '9'
+%   negara: International
+%   atribusi: IWYMIC 2012
+%   lisensi: CC
+%   asal: masuk/2026-12-20-iwymic-2012-beregu-3wse/gemini-code-1797810025237.txt
+%   ditambahkan: '2026-12-20'
+% periksa:
+%   - makro
+% asli: content/bank/masuk/2026-12-20-iwymic-2012-beregu-3wse/asli/iwymic-2012-beregu-9.txt
+% ---
+\begin{problem}
+The diagram below shows all five pieces which can be formed of four unit squares. They are called the I-, L-, N-, O- and T-Tetrominoes.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.58]
+
+ \draw[thick] (0,0) rectangle (4,1);
+ \foreach \x in {1,2,3} \draw[thick] (\x,0) -- (\x,1);
+ \node[below] at (2,-0.15) {I};
+
+ \begin{scope}[shift={(5.2,0)}]
+ \draw[thick] (0,0) grid (1,3);
+ \draw[thick] (1,0) rectangle (2,1);
+ \node[below] at (1,-0.15) {L};
+ \end{scope}
+
+ \begin{scope}[shift={(8.4,0)}]
+ \draw[thick] (0,0) grid (1,2);
+ \draw[thick] (1,1) grid (2,3);
+ \node[below] at (1,-0.15) {N};
+ \end{scope}
+
+ \begin{scope}[shift={(11.6,0)}]
+ \draw[thick] (0,0) grid (2,2);
+ \node[below] at (1,-0.15) {O};
+ \end{scope}
+
+ \begin{scope}[shift={(14.8,0)}]
+ \draw[thick] (0,1) grid (3,2);
+ \draw[thick] (1,0) rectangle (2,1);
+ \node[below] at (1.5,-0.15) {T};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label={(\alph*)}, itemsep=0.25em]
+ \item Use three different pieces to construct a figure with reflectional symmetry. Pieces can be rotated and reflected when used. Find five solutions.
+ \item Use three different pieces to construct a figure with rotational symmetry. Pieces can be rotated and reflected when used. Find one solution.
+\end{enumerate}
+(A figure consists of $12$ connective unit squares joined edge to edge. Two figures are considered the same if one can be transformed into the other by rotation or reflection.)
+\end{problem}

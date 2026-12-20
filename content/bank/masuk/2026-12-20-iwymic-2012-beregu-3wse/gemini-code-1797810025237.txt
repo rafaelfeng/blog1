@@ -1,0 +1,104 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,tikz,enumitem}
+\begin{document}
+
+\section*{IWYMIC 2012 Team Contest}
+
+\begin{enumerate}[label={[\arabic*]}, widest=10, leftmargin=*, itemsep=1em]
+
+\item A positive real number is given. In each move, we can do one of the following: add $3$ to it, subtract $3$ from it, multiply it by $3$ and divide it by $3$. Determine all the numbers such that after exactly three moves, the original number comes back.
+
+\item The average age of eight people is $15$. The age of each is a prime number. There are more $19$ year old among them than any other age. If they are lined up in order of age, the average age of the two in the middle of the line is $11$. What is the maximum age of the oldest person among the eight?
+
+\item In the diagram below, the numbers $1, 2, 3, 4, 5, 6, 7, 8$ and $9$ are placed one inside each hexagon, so that the sum of the numbers inside the four hexagons on each of the three sides of the triangle is $19$. If you are allowed to rearrange the numbers but still have the same sum on each side, what is the smallest possible sum and what is the largest possible sum?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{0.6}
+  \foreach \x/\y/\v in {
+    0/3.118/4,
+    -0.6/2.078/5,  0.6/2.078/6,
+    -1.2/1.039/9,  1.2/1.039/2,
+    -1.8/0/1,     -0.6/0/3,  0.6/0/8,  1.8/0/7
+  }{
+    \draw[thick]
+      (\x+\R,\y) -- (\x+0.5*\R,\y+0.866*\R) -- (\x-0.5*\R,\y+0.866*\R) --
+      (\x-\R,\y) -- (\x-0.5*\R,\y-0.866*\R) -- (\x+0.5*\R,\y-0.866*\R) -- cycle;
+    \node at (\x,\y) {\large $\v$};
+  }
+\end{tikzpicture}
+\end{center}
+
+\item There are $2012$ evenly spaced points on a line. Each is to be painted orange or green. If three distinct points $A$, $B$ and $C$ are such that $AB=BC$, and if $A$ and $C$ are painted by the same color, so is $B$. Determine the number of all possible ways of painting these points.
+
+\item Consider the four-digit number $2012$. We can divide it into two numbers in three ways, namely, $2|012$, $20|12$ and $201|2$. If we multiply the two numbers in each pair and add the three products, we get $2\times 012+20\times 12+201\times 2=666$. Find all other four-digit numbers which yield the answer $666$ by this process.
+
+\item Let $n$ be a positive integer such that $2n$ has $8$ positive factors and $3n$ has $12$ positive factors. Determine all possible numbers of positive factors of $12n$.
+
+\item Use straight and circular cuts to dissect a circle into congruent pieces. There must be at least one piece which does not contain the centre of the circle in its interior or on its perimeter.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \draw[thick] (0,0) circle (1.5);
+  \fill (0,0) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+
+\item A machine consists of three boxes each with a red light that is initially off. After putting objects into the boxes, the machine may be used to run a check. For each box, if the total weight in that box is strictly less than the total weight in each of the other two boxes, the red light of that box will go on. Otherwise, the red light will go off. Use this machine twice to find a fake ball among seven balls which is heavier than the other six. The other six are of equal weight.
+
+\item The diagram below shows all five pieces which can be formed of four unit squares. They are called the I-, L-, N-, O- and T-Tetrominoes.
+
+% Note: The source PDF omitted the tetromino graphic; reconstructed below from the problem text.
+\begin{center}
+\begin{tikzpicture}[scale=0.58]
+  % I-tetromino
+  \draw[thick] (0,0) rectangle (4,1);
+  \foreach \x in {1,2,3} \draw[thick] (\x,0) -- (\x,1);
+  \node[below] at (2,-0.15) {I};
+
+  % L-tetromino
+  \begin{scope}[shift={(5.2,0)}]
+    \draw[thick] (0,0) grid (1,3);
+    \draw[thick] (1,0) rectangle (2,1);
+    \node[below] at (1,-0.15) {L};
+  \end{scope}
+
+  % N-tetromino
+  \begin{scope}[shift={(8.4,0)}]
+    \draw[thick] (0,0) grid (1,2);
+    \draw[thick] (1,1) grid (2,3);
+    \node[below] at (1,-0.15) {N};
+  \end{scope}
+
+  % O-tetromino
+  \begin{scope}[shift={(11.6,0)}]
+    \draw[thick] (0,0) grid (2,2);
+    \node[below] at (1,-0.15) {O};
+  \end{scope}
+
+  % T-tetromino
+  \begin{scope}[shift={(14.8,0)}]
+    \draw[thick] (0,1) grid (3,2);
+    \draw[thick] (1,0) rectangle (2,1);
+    \node[below] at (1.5,-0.15) {T};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label={(\alph*)}, itemsep=0.25em]
+  \item Use three different pieces to construct a figure with reflectional symmetry. Pieces can be rotated and reflected when used. Find five solutions.
+  \item Use three different pieces to construct a figure with rotational symmetry. Pieces can be rotated and reflected when used. Find one solution.
+\end{enumerate}
+(A figure consists of $12$ connective unit squares joined edge to edge. Two figures are considered the same if one can be transformed into the other by rotation or reflection.)
+
+\item The digits in base $10$ have been replaced in some order by the letters $A$, $B$, $C$, $D$, $E$, $F$, $G$, $H$, $I$ and $J$. We have three clues.
+\begin{enumerate}[label={(\arabic*)}, itemsep=0.25em]
+  \item The two-digit number $\overline{AB}$ is the product of $A$, $A$ and $C$.
+  \item The two-digit number $\overline{DE}$ is the product of $C$ and $F$.
+  \item The two-digit number $\overline{BG}$ is the sum of $H$, $I$ and the product of $F$ and $G$.
+\end{enumerate}
+Here $A$, $B$, and $D$ are nonzero. Which digits may be represented by the letter $J$?
+
+\end{enumerate}
+
+\end{document}

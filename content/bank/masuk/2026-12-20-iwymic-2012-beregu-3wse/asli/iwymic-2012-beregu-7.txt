@@ -1,0 +1,8 @@
+Use straight and circular cuts to dissect a circle into congruent pieces. There must be at least one piece which does not contain the centre of the circle in its interior or on its perimeter.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \draw[thick] (0,0) circle (1.5);
+  \fill (0,0) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
