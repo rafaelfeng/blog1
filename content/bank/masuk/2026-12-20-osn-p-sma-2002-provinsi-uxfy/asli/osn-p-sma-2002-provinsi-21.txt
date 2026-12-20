@@ -1,0 +1,8 @@
+Lima buah bilangan asli berbeda, $k, l, m, n$ dan $p$, akan dipilih. Kelima informasi berikut ternyata cukup untuk mengurutkan kelima bilangan tersebut:
+  \begin{enumerate}[label=\alph*.]
+    \item diantara setiap dua bilangan, salah satu bilangan mesti membagi bilangan yang lainnya,
+    \item $m$ adalah bilangan yang terbesar atau yang terkecil,
+    \item $p$ tidak boleh membagi sekaligus $m$ dan $k$,
+    \item $n \le l-p$, dan
+    \item $k$ membagi $n$ atau $p$ membagi $n$, tetapi tidak sekaligus keduanya.
+  \end{enumerate}
