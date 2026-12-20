@@ -1,0 +1,54 @@
+\documentclass{article}
+\begin{document}
+\section*{IWYMIC 2000 Team Contest}
+
+\begin{problem}[1]
+$E$ is the midpoint of side $BC$ of a square $ABCD$. $H$ is the point on $AE$ such that $BE=EH$. $X$ is the point on $AB$ such that $AH=AX$. Prove that: $AB\times BX=AX^{2}$.
+\end{problem}
+
+\begin{problem}[2]
+Four non-negative integers have been entered in the following $5\times 5$ table. Fill in the remaining $21$ spaces with positive integers so that the sum of all the numbers in each row and in each column is the same.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw[gbA] (0,0) grid (5,5);
+  \draw[thick] (0,0) rectangle (5,5);
+  \node at (1.5,4.5) {$82$};
+  \node at (4.5,3.5) {$79$};
+  \node at (2.5,1.5) {$103$};
+  \node at (0.5,0.5) {$0$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem}[3]
+For $n\ge 1$, define $a_{n}=1000+n^{2}$. Find the greatest value of the greatest common divisor of $a_{n}$ and $a_{n+1}$.
+\end{problem}
+
+\begin{problem}[4]
+Five teachers predict the order of finish of five classes $A$, $B$, $C$, $D$ and $E$ in an examination.
+\[
+\begin{array}{|l|c|c|c|c|c|}
+\hline
+\text{Guesses} & \text{First} & \text{Second} & \text{Third} & \text{Fourth} & \text{Fifth} \\ \hline
+\text{Teacher 1} & A & B & C & D & E \\ \hline
+\text{Teacher 2} & E & D & A & B & C \\ \hline
+\text{Teacher 3} & E & B & C & D & A \\ \hline
+\text{Teacher 4} & C & E & D & A & B \\ \hline
+\text{Teacher 5} & E & B & C & A & D \\ \hline
+\end{array}
+\]
+After the examination, which produces no ties between classes, it turns out that each of two teachers guesses correctly the ranks of two of the classes but is wrong about the ranks of the other three. The other three teachers are wrong about the rank of every class. Find the order of finish of the classes.
+\end{problem}
+
+\begin{problem}[5]
+Find all triples $(a,b,c)$ of positive integers such that $a\le b\le c$ and
+\[
+\left(1+\frac{1}{a}\right)\left(1+\frac{1}{b}\right)\left(1+\frac{1}{c}\right)=2.
+\]
+\end{problem}
+
+\begin{problem}[6]
+Each team is given $50$ square cardboard pieces and $50$ equilateral triangular cardboard pieces. Using as many of these pieces as faces, construct a set of different convex polyhedra. Two polyhedra with the same numbers of vertices, edges, square faces and triangular faces are not considered different.
+\end{problem}
+
+\end{document}

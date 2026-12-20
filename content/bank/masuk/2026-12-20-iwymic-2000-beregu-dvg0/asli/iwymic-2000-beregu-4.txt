@@ -1,0 +1,13 @@
+Five teachers predict the order of finish of five classes $A$, $B$, $C$, $D$ and $E$ in an examination.
+\[
+\begin{array}{|l|c|c|c|c|c|}
+\hline
+\text{Guesses} & \text{First} & \text{Second} & \text{Third} & \text{Fourth} & \text{Fifth} \\ \hline
+\text{Teacher 1} & A & B & C & D & E \\ \hline
+\text{Teacher 2} & E & D & A & B & C \\ \hline
+\text{Teacher 3} & E & B & C & D & A \\ \hline
+\text{Teacher 4} & C & E & D & A & B \\ \hline
+\text{Teacher 5} & E & B & C & A & D \\ \hline
+\end{array}
+\]
+After the examination, which produces no ties between classes, it turns out that each of two teachers guesses correctly the ranks of two of the classes but is wrong about the ranks of the other three. The other three teachers are wrong about the rank of every class. Find the order of finish of the classes.
