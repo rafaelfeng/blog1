@@ -1,0 +1,26 @@
+Two circles $k_{1}$ and $k_{2}$ with the same radius intersect at points $B$ and $C$. The center $O_{1}$ of $k_{1}$ lies on $k_{2}$ and the center $O_{2}$ of $k_{2}$ lies on $k_{1}$. $AB$ is a diameter of $k_{1}$, and $AO_{2}$ intersects $k_{2}$ at points $M$ and $N$, with $M$ between $A$ and $O_{2}$. The extensions of $CM$ and $NB$ intersect at point $P$. Find $CP : CN$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \coordinate (O1) at (0,0);
+  \coordinate (O2) at (2,0);
+  \coordinate (B) at (1,1.732);
+  \coordinate (C) at (1,-1.732);
+  \coordinate (A) at (-1,-1.732);
+  \coordinate (M) at (0.268,-1);
+  \coordinate (N) at (3.732,1);
+  \coordinate (P) at (-3.732,3);
+  \draw (O1) circle (2);
+  \draw (O2) circle (2);
+  \draw (A) -- (B) (A) -- (N) (C) -- (N) (C) -- (P) (N) -- (P);
+  \node[above right] at (O1) {$O_{1}$};
+  \node[above left] at (O2) {$O_{2}$};
+  \node[above] at (B) {$B$};
+  \node[below] at (C) {$C$};
+  \node[below left] at (A) {$A$};
+  \node[below] at (M) {$M$};
+  \node[right] at (N) {$N$};
+  \node[above left] at (P) {$P$};
+\end{tikzpicture}
+\end{center}
+  \vspace{1cm}

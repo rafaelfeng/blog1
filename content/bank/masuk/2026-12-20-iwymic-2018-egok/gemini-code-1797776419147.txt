@@ -1,0 +1,140 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb, enumitem}
+\begin{document}
+
+\section*{2018 IWYMIC (BIMC) Individual Contest}
+
+\subsubsection*{Section A}
+
+\begin{enumerate}
+  \item The diagram shows five collinear towns connected by semicircular roads. A journey is defined as travelling between two towns along a semicircle. In how many possible ways can we start and end at Town $5$ after four journeys if the journeys may be repeated?
+
+% \begin{tikzpicture}[scale=0.75]
+%   \draw (4,0) circle (4);
+%   \draw (6,0) circle (2);
+%   \draw (5,0) circle (1);
+%   \draw (5.5,0) circle (0.5);
+%   \foreach \x in {0,4,5,6,8} \fill (\x,0) circle (0.08);
+%   \node[left] at (0,0) {$1$};
+%   \node[left] at (4,0) {$2$};
+%   \node[left] at (5,0) {$3$};
+%   \node[right] at (6,0) {$4$};
+%   \node[right] at (8,0) {$5$};
+% \end{tikzpicture}
+  \vspace{1cm}
+  \item Let $m$ and $n$ be positive integers such that $m(n-m)=-11n+8$. Find the sum of all possible values of $m-n$.
+  \vspace{1cm}
+  \item Ann tosses a fair coin twice while Bob tosses the same coin three times. The probability that they obtain the same number of heads at the end of the game is expressed as an irreducible fraction. What is the sum of its numerator and its denominator?
+  \vspace{1cm}
+  \item Let $p$ and $q$ be prime numbers such that $p^{2}+3pq+q^{2}$ is the square of an integer. Find the largest possible value of $p+q$.
+  \vspace{1cm}
+  \item Two circles $k_{1}$ and $k_{2}$ with the same radius intersect at points $B$ and $C$. The center $O_{1}$ of $k_{1}$ lies on $k_{2}$ and the center $O_{2}$ of $k_{2}$ lies on $k_{1}$. $AB$ is a diameter of $k_{1}$, and $AO_{2}$ intersects $k_{2}$ at points $M$ and $N$, with $M$ between $A$ and $O_{2}$. The extensions of $CM$ and $NB$ intersect at point $P$. Find $CP : CN$.
+
+% \begin{tikzpicture}[scale=0.8]
+%   \coordinate (O1) at (0,0);
+%   \coordinate (O2) at (2,0);
+%   \coordinate (B) at (1,1.732);
+%   \coordinate (C) at (1,-1.732);
+%   \coordinate (A) at (-1,-1.732);
+%   \coordinate (M) at (0.268,-1);
+%   \coordinate (N) at (3.732,1);
+%   \coordinate (P) at (-3.732,3);
+%   \draw (O1) circle (2);
+%   \draw (O2) circle (2);
+%   \draw (A) -- (B) (A) -- (N) (C) -- (N) (C) -- (P) (N) -- (P);
+%   \node[above right] at (O1) {$O_{1}$};
+%   \node[above left] at (O2) {$O_{2}$};
+%   \node[above] at (B) {$B$};
+%   \node[below] at (C) {$C$};
+%   \node[below left] at (A) {$A$};
+%   \node[below] at (M) {$M$};
+%   \node[right] at (N) {$N$};
+%   \node[above left] at (P) {$P$};
+% \end{tikzpicture}
+  \vspace{1cm}
+  \item Given is the product $1!2!3!\cdots 99!100!$. How many consecutive $0$s are there at the end of this product?
+  \vspace{1cm}
+  \item Let $P(x)=x^{4}+ax^{3}+bx^{2}+cx+d$, where $a$, $b$, $c$ and $d$ are real constants. Suppose $P(1)=7$, $P(2)=52$ and $P(3)=97$. Find the value of
+$$\frac{P(9)+P(-5)}{4}.$$
+  \vspace{1cm}
+  \item In quadrilateral $ABCD$, $AD$ is parallel to $BC$ and $AB=AC$. $F$ is a point on $BC$ such that $DF$ is perpendicular to $BC$. $AC$ intersects $DF$ at $E$. If $BE=2DF$ and $BE$ bisects $\angle ABC$, find the measure, in degrees, of $\angle BAD$.
+
+% \begin{tikzpicture}[scale=0.65]
+%   \coordinate (B) at (0,0);
+%   \coordinate (C) at (10,0);
+%   \coordinate (A) at (5,3.633);
+%   \coordinate (D) at (6.910,3.633);
+%   \coordinate (E) at (6.910,2.245);
+%   \coordinate (F) at (6.910,0);
+%   \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%   \draw (A) -- (C) (B) -- (E) (D) -- (F);
+%   \node[above] at (A) {$A$};
+%   \node[below left] at (B) {$B$};
+%   \node[below right] at (C) {$C$};
+%   \node[above] at (D) {$D$};
+%   \node[right] at (E) {$E$};
+%   \node[below] at (F) {$F$};
+% \end{tikzpicture}
+  \vspace{1cm}
+  \item Arrange the numbers $1, 2, 3, 4, 5, 6$ and $7$ in a row such that none of the first number, the sum of the first two numbers, the sum of the first three numbers, and so on, up to the sum of all seven numbers, is divisible by $3$. In how many ways can this be done?
+  \vspace{1cm}
+  \item An equilateral triangle and a regular $7$-sided polygon are inscribed in the same circle of circumference $84$ cm, divided by the vertices into ten arcs. What is the maximum possible length, in cm, of the shortest arc?
+  \vspace{1cm}
+  \item If $a$ and $b$ are real numbers such that $\sqrt[3]{a}-\sqrt[3]{b}=12$ and $ab=\left(\dfrac{a+b+8}{6}\right)^{3}$, find the value of $a-b$.
+  \vspace{1cm}
+  \item How many ordered triples $(x,y,z)$ of real numbers are there such that $x+y^{2}=z^{3}$, $x^{2}+y^{3}=z^{4}$ and $x^{3}+y^{4}=z^{5}$?
+  \vspace{1cm}
+\end{enumerate}
+
+\subsubsection*{Section B}
+
+\begin{enumerate}
+  \item Determine the value of $a+b$ if the equation $|x^{2}-2ax+b|=8$ has only three real roots, which are the sides of a right triangle.
+  \vspace{1cm}
+  \item In how many ways can you paint the six vertices of a regular pentagonal pyramid using at most six different colours, such that two vertices connected by an edge have different colours? If the result of one way of painting may be obtained by rotation from the result of another way of painting, only one of them will be counted.
+
+% \begin{tikzpicture}[scale=1.0]
+%   \coordinate (S) at (0,3.2);
+%   \coordinate (P1) at (-1.176,-0.582);
+%   \coordinate (P2) at (1.176,-0.582);
+%   \coordinate (P3) at (1.902,0.222);
+%   \coordinate (P4) at (0,0.720);
+%   \coordinate (P5) at (-1.902,0.222);
+%   \draw[thick] (P5) -- (P1) -- (P2) -- (P3);
+%   \draw[thick] (S) -- (P5) (S) -- (P1) (S) -- (P2) (S) -- (P3);
+%   \draw[dashed] (P3) -- (P4) -- (P5) (S) -- (P4);
+%   \foreach \p in {S,P1,P2,P3,P4,P5} \filldraw[fill=gray!25, draw=black] (\p) circle (0.09);
+% \end{tikzpicture}
+  \vspace{1cm}
+  \item Let $ABCD$ be a square. $E$ and $F$ are points on $AD$ and $BC$ respectively such that $EF \parallel AB$. $G$ and $H$ are points on $AB$ and $DC$ respectively such that $GH \parallel AD$. $EF$ and $GH$ intersect at $K$. If the area of $KFCH$ is equal to twice that of $AGKE$, find the measure, in degrees, of $\angle FAH$.
+
+% \begin{tikzpicture}[scale=0.65]
+%   \coordinate (A) at (0,6);
+%   \coordinate (B) at (0,0);
+%   \coordinate (C) at (6,0);
+%   \coordinate (D) at (6,6);
+%   \coordinate (E) at (2,6);
+%   \coordinate (F) at (2,0);
+%   \coordinate (G) at (0,3);
+%   \coordinate (H) at (6,3);
+%   \coordinate (K) at (2,3);
+%   \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%   \draw (E) -- (F) (G) -- (H) (A) -- (F) (A) -- (H);
+%   \node[above left] at (A) {$A$};
+%   \node[below left] at (B) {$B$};
+%   \node[below right] at (C) {$C$};
+%   \node[above right] at (D) {$D$};
+%   \node[above] at (E) {$E$};
+%   \node[below] at (F) {$F$};
+%   \node[left] at (G) {$G$};
+%   \node[right] at (H) {$H$};
+%   \node[above right] at (K) {$K$};
+% \end{tikzpicture}
+  \vspace{1cm}
+\end{enumerate}
+
+% Official Answers (2018 IWYMIC Individual):
+% Section A: 1. 80 | 2. 18 | 3. 21 | 4. 10 | 5. \sqrt{3}:1 | 6. 1124 | 7. 1202 | 8. 144^\circ | 9. 360 | 10. 2 | 11. 468 | 12. 7
+% Section B: 1. 264 | 2. 288 | 3. 45^\circ
+
+\end{document}

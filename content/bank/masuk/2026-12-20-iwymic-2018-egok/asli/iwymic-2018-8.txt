@@ -1,0 +1,21 @@
+In quadrilateral $ABCD$, $AD$ is parallel to $BC$ and $AB=AC$. $F$ is a point on $BC$ such that $DF$ is perpendicular to $BC$. $AC$ intersects $DF$ at $E$. If $BE=2DF$ and $BE$ bisects $\angle ABC$, find the measure, in degrees, of $\angle BAD$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (10,0);
+  \coordinate (A) at (5,3.633);
+  \coordinate (D) at (6.910,3.633);
+  \coordinate (E) at (6.910,2.245);
+  \coordinate (F) at (6.910,0);
+  \draw (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw (A) -- (C) (B) -- (E) (D) -- (F);
+  \node[above] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[above] at (D) {$D$};
+  \node[right] at (E) {$E$};
+  \node[below] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+  \vspace{1cm}
