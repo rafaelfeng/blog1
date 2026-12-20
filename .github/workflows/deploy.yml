@@ -1,9 +1,8 @@
 name: Build and deploy
 
-# Runs on every push to master, including every save from the web editor.
-# Two jobs: "book" compiles both PDF editions with LuaLaTeX (or takes them from the
-# cache when the book did not change), "site" builds the problem bank and publishes
-# everything to GitHub Pages.
+# Runs on every push to master, including every save from the web editor: builds the
+# site (about a minute) and publishes it to GitHub Pages. It never compiles the book:
+# book.yml does that when content/osn-sma/buku/ changes, then starts this workflow again.
 on:
   push:
     branches: [master]
@@ -23,66 +22,33 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  book:
+  # The book PDFs are built by their own workflow (book.yml), only when the book itself
+  # changes. Here they are taken from the cache: the newest ones, even while a new book
+  # is still compiling, so saving or publishing problems never waits for LuaLaTeX.
+  site:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      # The PDFs only depend on content/osn-sma/buku/. When nothing there changed since the
-      # last build (e.g. a save in Bank soal, Masukan or Pembeli), reuse the PDFs from the
-      # cache and skip installing and running LuaLaTeX: that was ~9 of the ~11 minutes.
-      - id: cache
-        uses: actions/cache@v4
+      - name: Book PDFs (latest built)
+        uses: actions/cache/restore@v4
         with:
           path: |
             content/osn-sma/buku/buku-guru.pdf
             content/osn-sma/buku/buku-siswa.pdf
           key: book-pdf-${{ hashFiles('content/osn-sma/buku/**') }}
-      - name: Install LuaLaTeX
-        if: steps.cache.outputs.cache-hit != 'true'
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends \
-            texlive-luatex texlive-latex-base texlive-latex-recommended texlive-latex-extra \
-            texlive-pictures texlive-science texlive-fonts-recommended texlive-fonts-extra \
-            texlive-lang-other fonts-liberation
-      # both editions at once (separate build folders), instead of one after the other
-      - name: Compile buku-guru.pdf and buku-siswa.pdf
-        if: steps.cache.outputs.cache-hit != 'true'
-        working-directory: content/osn-sma/buku
-        run: |
-          EDISI=guru sh build.sh & g=$!
-          EDISI=siswa sh build.sh & s=$!
-          wait $g; a=$?
-          wait $s; b=$?
-          exit $((a | b))
-      - uses: actions/upload-artifact@v4
+          restore-keys: book-pdf-
+      # TikZ pictures compiled by earlier deploys (on top of the ones committed in
+      # tikz-cache/), so a picture is compiled once, not on every deploy
+      - name: TikZ pictures from earlier deploys
+        uses: actions/cache@v4
         with:
-          name: book-pdf
-          path: |
-            content/osn-sma/buku/buku-guru.pdf
-            content/osn-sma/buku/buku-siswa.pdf
-          retention-days: 3
-      - name: Show the end of the LaTeX log if something failed
-        if: failure()
-        run: tail -60 content/osn-sma/buku/build/*/buku-*.log || true
-
-  site:
-    needs: book
-    # still publish the website if the PDF build fails (the PDFs are then left out)
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+          path: tikz-cache
+          key: tikz-${{ github.run_id }}
+          restore-keys: tikz-
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - uses: actions/download-artifact@v4
-        continue-on-error: true
-        with:
-          name: book-pdf
-          path: pdf-in/osn-sma
       - run: npm ci
       - name: Build site
         env:
@@ -92,16 +58,13 @@ jobs:
           CONTENT_KEY: ${{ secrets.CONTENT_KEY }}
           # optional, same format: key of the paid book content (Kelas 2); keeps buyers logged in
           CONTENT_KEY_2: ${{ secrets.CONTENT_KEY_2 }}
-          BOOK_PDF_DIR: pdf-in
         run: npm run build 2>&1 | tee build.log
-      # Every TikZ picture is cached in tikz-cache/. Install LaTeX (~1 minute) and build
-      # again only when a new picture is not in the cache yet.
+      # Install LaTeX (~1 minute) and build again only when a picture is new.
       - name: Compile new TikZ pictures
         env:
           TEACHERS: ${{ secrets.TEACHERS }}
           CONTENT_KEY: ${{ secrets.CONTENT_KEY }}
           CONTENT_KEY_2: ${{ secrets.CONTENT_KEY_2 }}
-          BOOK_PDF_DIR: pdf-in
         run: |
           grep -q 'not in tikz-cache' build.log || exit 0
           sudo apt-get update -qq

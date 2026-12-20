@@ -442,8 +442,8 @@ function printPage({ site, book, rel, heading, chapterNumber, items, backHref })
     bodyClass: 'print-view',
     body: `<div class="print-toolbar no-print">
       <a href="${backHref}">‹ Kembali</a>
-      <label><input type="checkbox" data-opt-hints checked> Sertakan petunjuk</label>
-      <label data-opt-solutions-wrap hidden><input type="checkbox" data-opt-solutions checked> Sertakan solusi (edisi guru)</label>
+      ${petunjuk ? '<label data-opt-hints-wrap><input type="checkbox" data-opt-hints checked> Sertakan petunjuk</label>' : '<input type="checkbox" data-opt-hints hidden>'}
+      <label data-opt-solutions-wrap data-has="${items.some((p) => p.solutionEnc && Object.keys(p.solutionEnc).length) ? 1 : 0}" hidden><input type="checkbox" data-opt-solutions checked> Sertakan solusi</label>
       <label>Nama pada tanda air <input type="text" data-print-name maxlength="40" placeholder="misalnya nama sekolah"></label>
       <button type="button" class="btn" data-print>Cetak / Simpan PDF</button>
       <span class="print-tip">Setiap halaman dicetak sebagai gambar dengan tanda air dan nomor cetak (ID) yang unik.</span>
@@ -456,12 +456,12 @@ function printPage({ site, book, rel, heading, chapterNumber, items, backHref })
         <h1 class="pp-cover-title">${e(heading)}</h1>
         <p class="pp-cover-sub">${e(coverInfo.title)}${coverInfo.subtitle ? ` · ${e(coverInfo.subtitle)}` : ''}</p>
         <p class="pp-cover-author">${e(site.author || site.organization || '')}</p>
-        <p class="pp-cover-meta"><span><span data-edition-cover></span>${coverInfo.series ? ` · ${e(coverInfo.series)}` : ''}</span><span>${e(coverInfo.year || '')}</span></p>
+        <p class="pp-cover-meta"><span>${e(coverInfo.series || '')}</span><span>${e(coverInfo.year || '')}</span></p>
         <p class="pp-cover-for" data-cover-name hidden></p>
       </div>
     </template>
     <div class="sheet">
-      <div class="pp-running"><span>${e(book.title)}</span><span data-edition>EDISI SISWA</span></div>
+      <div class="pp-running"><span>${e(book.title)}</span><span>${e(heading)}</span></div>
       <header class="bab-head">
         <div class="bab-head-text">${chapterNumber ? '<span class="bab-label">BAB</span>' : ''}<h1>${e(heading)}</h1></div>
         ${chapterNumber ? `<span class="bab-num">${chapterNumber}</span>` : ''}
@@ -476,7 +476,7 @@ function printPage({ site, book, rel, heading, chapterNumber, items, backHref })
         <h2 class="section-title"><span class="section-num">✓</span>Solusi Latihan Soal</h2>
         ${solusi}
       </section>
-      <footer class="pp-footer">${e(site.organization || site.title)} · <span data-edition>EDISI SISWA</span>${book.version ? ` · VERSI ${e(book.version)}` : ''}</footer>
+      <footer class="pp-footer">${e(site.organization || site.title)}${book.version ? ` · VERSI ${e(book.version)}` : ''}</footer>
     </div>`,
   });
 }

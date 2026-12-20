@@ -63,18 +63,29 @@
     var foot = el('div', 'pp-page-foot');
     foot.appendChild(el('span', '', info.footLeft));
     foot.appendChild(el('span', 'pp-page-no', String(n)));
+    page.appendChild(holo(true)); page.appendChild(holo(false));
     page.appendChild(head); page.appendChild(body); page.appendChild(foot);
     stage.appendChild(page);
     return { page: page, body: body };
   }
+  // the cover's spiral on every page: faint across the page, and as a small
+  // iridescent seal (a "hologram") in the top corner
+  var LATAR = (document.body.dataset.root || '') + 'assets/img/latar.svg';
+  function holo(seal) {
+    var d = el('div', seal ? 'pp-holo-seal' : 'pp-holo-bg');
+    d.setAttribute('aria-hidden', 'true');
+    var img = new Image(); img.src = LATAR; img.alt = '';
+    d.appendChild(img);
+    if (seal) d.appendChild(el('span', 'pp-holo-shine'));
+    return d;
+  }
   // a first page in the style of the book cover: the spiral vector with a gray band
-  function coverPage(stage, edition, name) {
+  function coverPage(stage, name) {
     var tpl = document.querySelector('template[data-print-cover]');
     if (!tpl) return null;
     var page = el('div', 'sheet pp-page pp-cover');
     page.appendChild(tpl.content.cloneNode(true));
-    var ed = page.querySelector('[data-edition-cover]');
-    if (ed) ed.textContent = edition.charAt(0) + edition.slice(1).toLowerCase();
+    page.appendChild(holo(true));
     var who = page.querySelector('[data-cover-name]');
     if (who && name) { who.textContent = 'Untuk: ' + name; who.hidden = false; }
     stage.appendChild(page);
@@ -202,11 +213,10 @@
     var name = (opts.name || '').trim();
     var id = printId();
     var when = stamp();
-    var edition = (sheet.querySelector('[data-edition]') || {}).textContent || '';
     var mark = (name ? name + ' · ' : '') + when + ' · ID ' + id;
     var info = {
       running: sheet.querySelector('.pp-running'),
-      footLeft: (document.body.dataset.siteName || 'Bank Soal Olimpiade') + ' · ' + edition + ' · ' + mark,
+      footLeft: (document.body.dataset.siteName || 'Bank Soal Olimpiade') + ' · ' + mark,
     };
     if (status) { status.hidden = false; status.textContent = 'Menyiapkan halaman cetak…'; }
 
@@ -215,7 +225,7 @@
     var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     busy = fonts.then(function () {
       var pages = paginate(sheet, stage, info);
-      var cover = coverPage(stage, edition.trim(), name);
+      var cover = coverPage(stage, name);
       if (cover) pages.unshift(cover);
       var imgs = new Array(pages.length), done = 0;
       // The fonts (KaTeX, Arial) are read and embedded ONCE for all pages instead of once
