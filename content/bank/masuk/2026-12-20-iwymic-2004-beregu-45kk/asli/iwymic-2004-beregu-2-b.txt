@@ -1,0 +1,63 @@
+Below are the $12$ pieces of pentominoes and a game board. Select four different pentominoes and place on the board so that all the other eight pieces can't placed in this game board. The Pentominoes may be rotated and/or reflected and must follow the grid lines and no overlapping is allowed.
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+  \foreach \x in {3,4,5,6,7,8,9,10,11} {
+    \foreach \y in {17.6,18.6,19.6} {
+      \draw[thick] (\x,\y) rectangle ++(1,1);
+    }
+  }
+  \foreach \x in {6,7,8} {
+    \foreach \y in {14.6,15.6,16.6,20.6,21.6,22.6} {
+      \draw[thick] (\x,\y) rectangle ++(1,1);
+    }
+  }
+  \foreach \x/\y in {0.5/9.6, 1.5/9.6, 1.5/8.6, 1.5/10.6, 2.5/10.6} {
+    \draw[thick] (\x,\y) rectangle ++(1,1);
+    \node at (\x+0.5,\y+0.5) {\tiny $F$};
+  }
+  \foreach \x/\y in {4.5/8.6, 4.5/9.6, 4.5/10.6, 4.5/11.6, 4.5/12.6} {
+    \draw[thick] (\x,\y) rectangle ++(1,1);
+    \node at (\x+0.5,\y+0.5) {\tiny $I$};
+  }
+  \foreach \x/\y in {6.5/8.6, 6.5/9.6, 6.5/10.6, 6.5/11.6, 7.5/8.6} {
+    \draw[thick] (\x,\y) rectangle ++(1,1);
+    \node at (\x+0.5,\y+0.5) {\tiny $L$};
+  }
+  \foreach \x/\y in {9.5/10.6, 9.5/11.6, 10.5/8.6, 10.5/9.6, 10.5/10.6} {
+    \draw[thick] (\x,\y) rectangle ++(1,1);
+    \node at (\x+0.5,\y+0.5) {\tiny $N$};
+  }
+  \foreach \x/\y in {12.5/8.6, 12.5/9.6, 12.5/10.6, 13.5/9.6, 13.5/10.6} {
+    \draw[thick] (\x,\y) rectangle ++(1,1);
+    \node at (\x+0.5,\y+0.5) {\tiny $P$};
+  }
+  \foreach \x/\y in {0/6.8, 1/6.8, 2/6.8, 1/5.8, 1/4.8} {
+    \draw[thick] (\x,\y) rectangle ++(1,1);
+    \node at (\x+0.5,\y+0.5) {\tiny $T$};
+  }
+  \foreach \x/\y in {4/4.8, 5/4.8, 6/4.8, 4/5.8, 6/5.8} {
+    \draw[thick] (\x,\y) rectangle ++(1,1);
+    \node at (\x+0.5,\y+0.5) {\tiny $U$};
+  }
+  \foreach \x/\y in {8/4.8, 8/5.8, 8/6.8, 9/4.8, 10/4.8} {
+    \draw[thick] (\x,\y) rectangle ++(1,1);
+    \node at (\x+0.5,\y+0.5) {\tiny $V$};
+  }
+  \foreach \x/\y in {12/6.8, 13/6.8, 13/5.8, 14/5.8, 14/4.8} {
+    \draw[thick] (\x,\y) rectangle ++(1,1);
+    \node at (\x+0.5,\y+0.5) {\tiny $W$};
+  }
+  \foreach \x/\y in {3.5/0, 2.5/1, 3.5/1, 4.5/1, 3.5/2} {
+    \draw[thick] (\x,\y) rectangle ++(1,1);
+    \node at (\x+0.5,\y+0.5) {\tiny $X$};
+  }
+  \foreach \x/\y in {6.5/0, 6.5/1, 6.5/2, 6.5/3, 7.5/2} {
+    \draw[thick] (\x,\y) rectangle ++(1,1);
+    \node at (\x+0.5,\y+0.5) {\tiny $Y$};
+  }
+  \foreach \x/\y in {9.5/2, 10.5/2, 10.5/1, 10.5/0, 11.5/0} {
+    \draw[thick] (\x,\y) rectangle ++(1,1);
+    \node at (\x+0.5,\y+0.5) {\tiny $Z$};
+  }
+\end{tikzpicture}
+\end{center}

@@ -1,0 +1,7 @@
+A polyomino is a figure formed of several unit squares joined along complete edges. Now one can only construct rectangle with at most $10$ pieces of polyominoes where overlapping or gaps are not allowed, and satisfying the following conditions:
+a. the linear dimension of each piece, with at least one square, must be an integral multiple of the smallest piece, under rotation or reflection (if necessary);
+b. each piece is not rectangular;
+c. there are at least two pieces of different sizes.
+The diagram on the left is a $9\times 4$ rectangle constructed with six pieces of polyominoes while the diagram on the right is a $13\times 6$ rectangle constructed with four pieces of polyominoes, but it does not satisfy the condition (a) stated above (namely the scale is not integral multiple).
+
+Construct $10$ rectangles with no two of them are similar and follow the rules stated above.

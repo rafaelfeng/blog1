@@ -1,0 +1,35 @@
+% ---
+% id: iwymic-2004-beregu-7-b
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2004 Beregu/7
+%   kompetisi: IWYMIC
+%   tahun: 2004
+%   peserta: beregu
+%   nomor: '7'
+%   negara: International
+%   atribusi: IWYMIC 2004
+%   lisensi: CC
+%   asal: masuk/2026-12-20-iwymic-2004-beregu-45kk/gemini-code-1797781108284.txt
+%   ditambahkan: '2026-12-20'
+% asli: content/bank/masuk/2026-12-20-iwymic-2004-beregu-45kk/asli/iwymic-2004-beregu-7-b.txt
+% ---
+\begin{problem}
+Determine the smallest integer $n$ satisfying the following condition: one can divide the following figure into $n$ ($n\ge 2$) congruent regions along the grid lines.
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+ \foreach \r/\q in {
+ 0/0,
+ 1/-1, 1/0, 1/1, 1/2, 1/3, 1/4, 1/5,
+ 2/-2, 2/-1, 2/0, 2/1, 2/2, 2/3, 2/4,
+ 3/-3, 3/-2, 3/-1, 3/0, 3/1, 3/2, 3/3, 3/4,
+ 4/0, 4/1, 4/2, 4/3,
+ 5/0, 5/1, 5/2
+ }{
+ \pgfmathsetmacro{\cx}{0.762*\q + 0.381*\r}
+ \pgfmathsetmacro{\cy}{-0.66*\r}
+ \draw[thick] (\cx+0.381,\cy+0.22) -- (\cx,\cy+0.44) -- (\cx-0.381,\cy+0.22) -- (\cx-0.381,\cy-0.22) -- (\cx,\cy-0.44) -- (\cx+0.381,\cy-0.22) -- cycle;
+ }
+\end{tikzpicture}
+\end{center}
+\end{problem}
