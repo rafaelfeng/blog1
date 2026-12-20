@@ -1,0 +1,14 @@
+Diketahui suatu papan catur seperti pada gambar. Dapatkah suatu biji catur kuda berangkat dari suatu petak melewati setiap petak yang lain hanya satu kali dan kembali ke tempat semula ?
+Jelaskan jawab anda!
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+    \draw[step=1] (2,0) grid (5,7);
+    \draw[step=1] (0,2) grid (7,5);
+\end{tikzpicture}
+\end{center}
+
+Penjelasan: Langkah catur kuda berbentuk L, yaitu dari kotak asal:
+(a) 2(dua) kotak ke kanan/kiri dan 1(satu) kotak ke depan/belakang; atau
+(b) 2(dua) kotak ke depan/belakang dan 1(satu) kotak ke kanan/kiri.
+  \vspace{1cm}
