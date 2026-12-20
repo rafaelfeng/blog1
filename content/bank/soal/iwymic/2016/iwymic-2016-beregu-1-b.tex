@@ -17,24 +17,38 @@
 \begin{problem}
 The diagram below shows nine circles joined by seven lines, with three circles on each line. Replace each of $a, b, c, d, e, f, g, h$ and $k$ by a different one of $1, 2, 3, 4, 5, 6, 7, 8$ and $9$, such that the number in the middle circle of a solid line is equal to the sum of the numbers in the other two circles, and the number in the middle circle of a dotted line is equal to the difference of the numbers in the other two circles.
 
-\begin{center}
-\begin{tikzpicture}[scale=1.1]
- \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (a) at (0,4) {$a$};
- \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (b) at (4,4) {$b$};
- \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (c) at (2,3) {$c$};
- \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (d) at (0,2) {$d$};
- \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (e) at (4,2) {$e$};
- \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (f) at (2.4,0.8) {$f$};
- \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (g) at (0,0) {$g$};
- \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (h) at (2,0) {$h$};
- \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (k) at (4,0) {$k$};
- \draw[dotted, thick] (a) -- (d) -- (g);
- \draw[dotted, thick] (b) -- (e) -- (k);
- \draw[dotted, thick] (g) -- (h) -- (k);
- \draw[dotted, thick] (a) -- (c) -- (e);
- \draw[dotted, thick] (d) -- (f) -- (k);
- \draw[thick] (d) -- (c) -- (b);
- \draw[thick] (h) -- (f) -- (b);
+\begin{tikzpicture}[
+box/.style={
+draw=black,
+line width=1pt,
+rounded corners=4pt,
+minimum width=0.95cm,
+minimum height=0.95cm,
+font=\bfseries\large
+},
+op/.style={
+draw=black,
+dashed,
+circle,
+line width=0.9pt,
+minimum size=0.65cm
+}
+]
+
+% Top row: tiles 1 to 10 (centered at x = 5.625)
+\foreach \n in {1,...,10} {
+\pgfmathsetmacro{\xpos}{(\n - 1) * 1.25}
+\node[box] at (\xpos, 0) {\n};
+}
+
+% Three blank equation rows
+\foreach \y in {-1.95, -3.25, -4.55} {
+\node[box] at (3.325, \y) {};
+\node[op]  at (4.475, \y) {};
+\node[box] at (5.625, \y) {};
+\node[font=\Large] at (6.775, \y) {$=$};
+\node[box] at (7.925, \y) {};
+}
+
 \end{tikzpicture}
-\end{center}
 \end{problem}
