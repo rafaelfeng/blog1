@@ -7,7 +7,8 @@
     "check": "node scripts/build.js --check",
     "serve": "node scripts/serve.js",
     "dev": "node scripts/build.js && node scripts/serve.js",
-    "test": "node --test scripts/test/*.test.js"
+    "test": "node --test scripts/test/*.test.js",
+    "cek": "node scripts/cek-bank.js"
   },
   "license": "UNLICENSED",
   "dependencies": {

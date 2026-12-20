@@ -34,6 +34,7 @@ const Bank = require('./lib/bank');
 const Intake = require('./lib/intake');
 const Gemini = require('./lib/gemini');
 const Tex = require('./lib/tex');
+const Tikz = require('./lib/tikz');
 const { loadAll, loadRules } = require('./bank');
 
 const ROOT = path.join(__dirname, '..');
@@ -43,12 +44,15 @@ const rel = (f) => path.relative(ROOT, f).split(path.sep).join('/');
 // PDF -> text. scripts/pdf2tex.py (pdfminer.six + fonttools) recovers the formulas of Word
 // PDFs and cuts out the pictures into content/bank/gambar/masuk/<batch>/; when Python or
 // those packages are missing, pdftotext (poppler-utils) is used and formulas may be lost.
-function pdfText(file, batch, notes) {
+function pdfText(file, batch, notes, boxes = {}) {
   const prefix = Bank.slug(path.basename(file, path.extname(file))) || 'pdf';
   const relDir = `masuk/${batch}`;
+  const kotak = path.join(require('os').tmpdir(), `kotak-${process.pid}-${Date.now()}.json`);
   try {
-    return execFileSync('python3', [path.join(__dirname, 'pdf2tex.py'), file, '--gambar', path.join(ROOT, 'content', 'bank', 'gambar', relDir), '--prefix', prefix, '--rel', relDir],
+    const text = execFileSync('python3', [path.join(__dirname, 'pdf2tex.py'), file, '--gambar', path.join(ROOT, 'content', 'bank', 'gambar', relDir), '--prefix', prefix, '--rel', relDir, '--kotak', kotak],
       { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'inherit'] });
+    try { Object.assign(boxes, JSON.parse(fs.readFileSync(kotak, 'utf8'))); fs.rmSync(kotak); } catch { /* no pictures */ }
+    return text;
   } catch (e) {
     notes.push(`${path.basename(file)}: pembaca rumus tidak jalan (${String(e.stderr || e.message).trim().split('\n').pop()}), memakai pdftotext; rumus bisa hilang`);
   }
@@ -72,13 +76,18 @@ function editedFiles(files) {
 }
 
 // Gemini reads the pages too, when GEMINI_API_KEY is set (scripts/lib/gemini.js)
-async function withGemini(file, text, batch, notes, gemini) {
+async function withGemini(file, text, batch, notes, gemini, boxes) {
   const key = process.env.GEMINI_API_KEY;
   if (!key || gemini === 'off') return text;
   const prefix = (Bank.slug(path.basename(file, path.extname(file))) || 'pdf') + '-gemini';
   const relDir = `masuk/${batch}`;
   try {
-    const r = await Gemini.readPdf(file, text, { key, gambarDir: path.join(ROOT, 'content', 'bank', 'gambar', relDir), relDir, prefix, log: (m) => console.error('  gemini ' + m) });
+    const latex = Tikz.latexAvailable();
+    if (!latex) notes.push(`${path.basename(file)}: LaTeX tidak terpasang, gambar tidak digambar ulang dengan TikZ`);
+    const r = await Gemini.readPdf(file, text, {
+      key, gambarDir: path.join(ROOT, 'content', 'bank', 'gambar', relDir), relDir, prefix, boxes,
+      compile: latex ? Gemini.compileTikz : null, log: (m) => console.error('  gemini ' + m),
+    });
     notes.push(`${path.basename(file)}: ${r.notes.join('; ')}`);
     return r.text;
   } catch (e) {
@@ -98,6 +107,47 @@ function katexErrors(d) {
   return errs;
 }
 
+// TikZ pictures LaTeX cannot compile (their SVGs land in tikz-cache/ when they do)
+function tikzErrors(d) {
+  if (!Tikz.latexAvailable()) return [];
+  const errs = [];
+  for (const src of [d.statement, d.english, d.solution].concat(d.hints || [])) {
+    for (const m of String(src || '').match(/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g) || []) {
+      const r = Tikz.compile(m.trim(), (w) => errs.push(w));
+      if (!r.svg && !errs.length) errs.push('TikZ compile failed');
+    }
+  }
+  return errs;
+}
+
+// a draft that cannot be drawn (formula or picture) goes back to review with its flag
+function checkDraft(d) {
+  const flags = [];
+  if (katexErrors(d).length) flags.push('katex');
+  if (tikzErrors(d).length) flags.push('tikz');
+  const before = (d.meta.periksa || []).filter((f) => f !== 'katex' && f !== 'tikz');
+  const after = before.concat(flags);
+  const changed = after.join() !== (d.meta.periksa || []).join() || (flags.length && d.meta.status !== 'tinjau');
+  d.meta.periksa = after.length ? after : undefined;
+  if (flags.length) d.meta.status = 'tinjau';
+  return { flags, changed };
+}
+
+// drafts converted in the browser (TeX, text): checked here once, since a browser cannot run LaTeX
+function checkBatch(dir) {
+  const batch = path.basename(dir);
+  const all = loadAll(loadRules(), () => {});
+  const mine = all.filter((p) => String((p.meta.sumber || {}).asal || '').startsWith(`masuk/${batch}`) && p.status === 'tinjau');
+  const out = [];
+  for (const p of mine) {
+    const { file, status, klas, ...d } = p;
+    const r = checkDraft(d);
+    if (r.changed) fs.writeFileSync(path.join(ROOT, file), Bank.serializeFile(d));
+    if (r.flags.length) out.push(`${d.meta.id}: ${r.flags.join(', ')}`);
+  }
+  return { dicek: mine.length, gagal: out };
+}
+
 async function processBatch(dir, { again, terbit, gemini }) {
   const batch = path.basename(dir);
   const sheetFile = path.join(dir, 'sumber.yml');
@@ -114,13 +164,12 @@ async function processBatch(dir, { again, terbit, gemini }) {
   const edited = again && terbit ? editedFiles(mine.map((p) => p.file)) : new Set();
   const replaced = again ? mine.filter((p) => (p.status === 'tinjau' || terbit) && !edited.has(p.file)) : [];
   const kept = mine.filter((p) => edited.has(p.file));
-  for (const p of replaced) fs.rmSync(path.join(ROOT, p.file));
   const existing = all.filter((p) => !replaced.includes(p) && !kept.includes(p)).map((p) => ({ id: p.meta.id, statement: p.statement }));
   report.ganti = {};
   if (again) {
     // pictures of the old conversion: made again below
     const gdir = path.join(ROOT, 'content', 'bank', 'gambar', 'masuk', batch);
-    const keepPics = new Set(kept.map((p) => (fs.readFileSync(path.join(ROOT, p.file), 'utf8').match(/masuk\/[^}\s]+\.png/g) || [])).flat());
+    const keepPics = new Set(kept.map((p) => (fs.readFileSync(path.join(ROOT, p.file), 'utf8').match(/masuk\/[^}\s)]+\.(?:png|svg)/g) || [])).flat());
     if (fs.existsSync(gdir)) for (const f of fs.readdirSync(gdir)) if (!keepPics.has(`masuk/${batch}/${f}`)) fs.rmSync(path.join(gdir, f));
     for (const f of fs.existsSync(path.join(dir, 'asli')) ? fs.readdirSync(path.join(dir, 'asli')) : []) {
       if (!kept.some((p) => `${p.meta.id}.txt` === f)) fs.rmSync(path.join(dir, 'asli', f));
@@ -133,7 +182,7 @@ async function processBatch(dir, { again, terbit, gemini }) {
     if (!fs.statSync(file).isFile() || name === 'sumber.yml' || name === 'hasil.json') continue;
     let text, kind;
     try {
-      if (/\.pdf$/i.test(name)) { text = await withGemini(file, pdfText(file, batch, report.catatan), batch, report.catatan, gemini); kind = 'text'; }
+      if (/\.pdf$/i.test(name)) { const boxes = {}; text = await withGemini(file, pdfText(file, batch, report.catatan, boxes), batch, report.catatan, gemini, boxes); kind = 'text'; }
       else if (/\.(tex|txt|md)$/i.test(name)) { text = fs.readFileSync(file, 'utf8'); kind = /\.tex$/i.test(name) ? 'tex' : undefined; }
       else { report.catatan.push(`${name}: jenis berkas tidak didukung (pakai .tex, .txt, .md, atau .pdf)`); continue; }
     } catch (e) { report.catatan.push(`${name}: ${e.message}`); continue; }
@@ -211,16 +260,15 @@ async function processBatch(dir, { again, terbit, gemini }) {
     d.meta.id = id;
     taken.add(id);
   }
+  // the old drafts go only now, after the new conversion worked (a run that stops halfway loses nothing)
+  for (const p of replaced) fs.rmSync(path.join(ROOT, p.file), { force: true });
   fs.mkdirSync(path.join(dir, 'asli'), { recursive: true });
   for (const d of final) {
     const asli = path.join(dir, 'asli', `${d.meta.id}.txt`);
     fs.writeFileSync(asli, d.original + '\n');
     d.meta.asli = rel(asli);
-    if (katexErrors(d).length) {
-      // a formula that cannot be drawn is never published: back to review
-      d.meta.periksa = [...new Set((d.meta.periksa || []).concat('katex'))];
-      d.meta.status = 'tinjau';
-    }
+    // a formula or picture that cannot be drawn is never published: back to review
+    checkDraft(d);
     const errs = Bank.validate(d, rules.tax);
     const out = path.join(ROOT, Bank.pathFor(d.meta));
     fs.mkdirSync(path.dirname(out), { recursive: true });
@@ -249,10 +297,25 @@ async function main() {
   const dirs = name
     ? [fs.existsSync(name) ? path.resolve(name) : path.join(MASUK, name)]
     : fs.readdirSync(MASUK).map((d) => path.join(MASUK, d)).filter((d) => fs.statSync(d).isDirectory() && fs.existsSync(path.join(d, 'sumber.yml')) && !fs.existsSync(path.join(d, 'hasil.json')));
+  // batches the editor converted in the browser: their formulas and TikZ pictures are checked once here
+  if (!name) {
+    for (const d of fs.readdirSync(MASUK).map((x) => path.join(MASUK, x))) {
+      const h = path.join(d, 'hasil.json');
+      if (!fs.existsSync(h)) continue;
+      const r = JSON.parse(fs.readFileSync(h, 'utf8'));
+      if (r.dicek) continue;
+      const c = checkBatch(d);
+      r.dicek = new Date().toISOString();
+      if (c.gagal.length) r.catatan = (r.catatan || []).concat(c.gagal.map((g) => 'tidak bisa ditampilkan: ' + g));
+      fs.writeFileSync(h, JSON.stringify(r, null, 2) + '\n');
+      console.log(`${rel(d)}: ${c.dicek} draf diperiksa` + (c.gagal.length ? `, ${c.gagal.length} perlu diperbaiki` : ''));
+    }
+  }
   if (!dirs.length) { console.log('Tidak ada kiriman baru.'); return; }
   for (const dir of dirs) {
     if (!fs.existsSync(dir)) { console.error(`✗ ${dir} tidak ada`); process.exitCode = 1; continue; }
     const r = await processBatch(dir, { again, terbit, gemini });
+    r.dicek = new Date().toISOString();
     renameInHarian(r.ganti || {});
     fs.writeFileSync(path.join(dir, 'hasil.json'), JSON.stringify(r, null, 2) + '\n');
     console.log(`${rel(dir)}: ${r.draf.length} draf`);
@@ -263,4 +326,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exitCode = 1; });
-module.exports = { processBatch, katexErrors };
+module.exports = { processBatch, katexErrors, tikzErrors, checkDraft };

@@ -40,7 +40,13 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: scripts/requirements.txt
-      - run: sudo apt-get install -y -qq --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ind
+      # poppler: PDF pages and pictures; tesseract: scans without Gemini; LaTeX + dvisvgm: every TikZ
+      # picture of a draft is compiled here (bad ones are flagged), and Gemini's redraws are checked
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ind \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-pictures \
+            texlive-science texlive-fonts-recommended dvisvgm ghostscript
       # PDF reader that recovers Word formulas and pictures (scripts/pdf2tex.py)
       - run: pip install --quiet -r scripts/requirements.txt
       - run: npm ci
@@ -57,14 +63,16 @@ jobs:
           # optional: Gemini reads the PDF pages too (scripts/lib/gemini.js); empty = PDF reader only
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_MODEL_GAMBAR: ${{ vars.GEMINI_MODEL_GAMBAR }}
       - name: Commit drafts
         id: commit
         run: |
-          git add content/bank
+          git add content/bank tikz-cache
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "Masukan: draf baru dari kiriman"
-          git push
+          # Gemini can take a while: the editor may have pushed meanwhile
+          for i in 1 2 3; do git pull --rebase -q origin master && git push && break; sleep 5; done
           echo "changed=true" >> "$GITHUB_OUTPUT"
       # a push made with GITHUB_TOKEN does not start other workflows, so start the deploy here
       - name: Rebuild the site

@@ -118,3 +118,73 @@ function tinyPdf(n) {
   out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF\n`;
   return out;
 }
+
+test('drawFigure retries once with the compile error, then gives up', async () => {
+  const answers = ['```latex\n\\begin{tikzpicture}\n\\draw (0,0) -- (1,1)\n\n\\end{tikzpicture}\n```', '\\begin{tikzpicture}\\draw (0,0) -- (1,1);\\end{tikzpicture}'];
+  const prompts = [];
+  const fetchImpl = async (u, init) => { prompts.push(JSON.parse(init.body).contents[0].parts[0].text); return reply(answers[prompts.length - 1]); };
+  const compile = (code) => (/1\);/.test(code) ? '' : '! Package tikz Error: Giving up on this path.');
+  const code = await Gemini.drawFigure(Buffer.from('png'), { key: 'K', fetchImpl, compile, context: '5. Soal' });
+  assert.strictEqual(code, '\\begin{tikzpicture}\\draw (0,0) -- (1,1);\\end{tikzpicture}');
+  assert.match(prompts[0], /House style/);
+  assert.match(prompts[0], /5\. Soal/);
+  assert.match(prompts[1], /Giving up on this path/);
+  const never = await Gemini.drawFigure(Buffer.from('png'), { key: 'K', fetchImpl: async () => reply('\\begin{tikzpicture}\\bad\\end{tikzpicture}'), compile: () => '! Undefined control sequence' });
+  assert.strictEqual(never, null);
+});
+
+test('readPdf redraws PDF pictures as TikZ and keeps the copy when that fails', async () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gemt-'));
+  const pdf = path.join(tmp, 'a.pdf');
+  fs.writeFileSync(pdf, tinyPdf(1));
+  const base = '1. Lihat\n[[GAMBAR:m/a-1.svg]]\n2. Lagi\n[[GAMBAR:m/a-2.svg]]';
+  const boxes = { 'm/a-1.svg': { halaman: 1, kotak: [10, 10, 90, 90], lebar: 200, tinggi: 200 }, 'm/a-2.svg': { halaman: 1, kotak: [100, 10, 190, 90], lebar: 200, tinggi: 200 } };
+  const fetchImpl = async (u, init) => {
+    const t = JSON.parse(init.body).contents[0].parts[0].text;
+    if (/Redraw this figure/.test(t)) return reply(/2\. Lagi/.test(t) ? 'no code here' : '\\begin{tikzpicture}\\draw (0,0) circle (1);\\end{tikzpicture}');
+    return reply('1. Lihat $x$\n[[GAMBAR]]\n2. Lagi\n[[GAMBAR]]');
+  };
+  const r = await Gemini.readPdf(pdf, base, { key: 'K', fetchImpl, katex, boxes, compile: () => '', crop: () => Buffer.from('png'), parallel: 1 });
+  const res = Intake.convert({ name: 'a.pdf', text: r.text, kind: 'text' });
+  assert.match(res.problems[0].statement, /\\begin\{center\}\n% digambar ulang dengan TikZ oleh Gemini dari gambar PDF \(asli: m\/a-1\.svg\)\n\\begin\{tikzpicture\}\\draw \(0,0\) circle \(1\);\\end\{tikzpicture\}\n\\end\{center\}/);
+  assert.match(res.problems[1].statement, /\\includegraphics\{m\/a-2\.svg\}/);
+  assert.match(r.notes.join(' '), /1 dari 2 gambar digambar ulang/);
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test('TeX uploads: pictures in comments come back, headings between problems go', () => {
+  const tex = '\\begin{document}\\begin{enumerate}\n\\item Soal satu $x$.\n% \\begin{tikzpicture}\n%   \\draw (0,0) grid (3,5);\n%\n% \\end{tikzpicture}\n\\subsubsection*{Hari Kedua}\n\\item Soal dua.\n\\end{enumerate}\\end{document}';
+  const r = Intake.convert({ name: 'a.tex', text: tex });
+  assert.strictEqual(r.problems.length, 2);
+  assert.match(r.problems[0].statement, /\\begin\{center\}\n\\begin\{tikzpicture\}\n\s*\\draw \(0,0\) grid \(3,5\);\n\\end\{tikzpicture\}\n\\end\{center\}/);
+  assert.doesNotMatch(r.problems[0].statement, /Hari Kedua/);
+  assert.deepStrictEqual(r.problems[0].flags, []);
+});
+
+test('a key or model used up for the day moves to the next key, then the next model', async () => {
+  Gemini.spent.clear();
+  const seen = [];
+  const fetchImpl = async (url, opt) => {
+    const m = /models\/([^:]+):/.exec(url)[1];
+    const k = opt.headers['x-goog-api-key'];
+    seen.push(`${m}/${k}`);
+    if (m === 'm-a') return { ok: false, status: 429, json: async () => ({ error: { message: 'Quota exceeded for metric: generate_content_free_tier_requests, limit: 20, model: m-a (per day)' } }) };
+    return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: 'ok' }] } }] }) };
+  };
+  process.env.GEMINI_MODELS = 'm-b';
+  try {
+    const t = await Gemini.readPage(Buffer.from('png'), { key: 'K1, K2', model: 'm-a', fetchImpl, wait: 1 });
+    assert.equal(t, 'ok');
+    assert.deepEqual(seen, ['m-a/K1', 'm-a/K2', 'm-b/K1']);
+    assert.ok(Gemini.spent.has('m-a|K1') && Gemini.spent.has('m-a|K2'));
+  } finally {
+    delete process.env.GEMINI_MODELS;
+    Gemini.spent.clear();
+  }
+});
+
+test('display formulas ($$...$$) stay whole', () => {
+  const I = require('../lib/intake');
+  const r = I.convert({ name: 'a.txt', text: '1. Berlaku ketaksamaan\n$$ax^3 + by^2 \\ge xy - 1$$\nuntuk setiap $x \\ge 1$.' });
+  assert.match(r.problems[0].statement, /\\\[ax\^3 \+ by\^2 \\ge xy - 1\\\] untuk setiap \$x \\ge 1\$/);
+});
