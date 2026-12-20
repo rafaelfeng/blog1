@@ -59,6 +59,7 @@ function bankIndexPage({ site, tax, items }) {
     </aside>
     <section class="bk-main">
       <nav class="mono-crumbs"><a href="${rel}index.html">Beranda</a><span>/</span><span class="here">Bank soal</span></nav>
+      <nav class="ps-tabs" aria-label="Bank soal"><a href="index.html" aria-current="page">Semua soal</a><a href="paket/index.html">Paket soal</a><a href="latihan/index.html">Buat latihan</a></nav>
       <h1 class="bk-title reveal">Soal olimpiade, tersusun per kompetisi, tahun, dan topik.</h1>
       <p class="bk-lead reveal">${items.length.toLocaleString('id-ID')} soal dari ${kompetisi} kompetisi dalam ${paket} paket. Setiap soal mencantumkan sumber dan pemiliknya; klasifikasi dibuat otomatis lalu diperiksa editor.</p>
       <div class="bk-search reveal">${ICON_SEARCH}<input type="search" data-f="q" placeholder="Cari kata dalam soal, kompetisi, atau tahun (misalnya: lingkaran, OMITS 2012)" aria-label="Cari soal" autocomplete="off"><kbd title="Tekan / untuk mencari">/</kbd></div>
@@ -137,13 +138,13 @@ function bankProblemPage({ site, tax, p, book, chapters }) {
   const link = (q, dir) => q ? `<a class="pk-${dir}" href="../${e(q.meta.id)}/index.html" rel="${dir === 'prev' ? 'prev' : 'next'}">${dir === 'prev' ? '← ' : ''}<span>${e((q.meta.sumber || {}).nomor ? 'Soal ' + q.meta.sumber.nomor : q.meta.sumber.label)}</span>${dir === 'next' ? ' →' : ''}</a>` : `<span class="pk-${dir} off"></span>`;
   const paketNav = set && set.list.length > 1 ? `<nav class="paket-nav" aria-label="Paket soal">
       ${link(set.list[i - 1], 'prev')}
-      <a class="pk-set" href="../index.html?p=${encodeURIComponent(set.key)}&o=nomor"><span class="mono-label">Paket</span> ${e(setName)} <span class="pk-pos">${i + 1} / ${set.list.length}</span></a>
+      <a class="pk-set" href="../paket/${encodeURIComponent(set.key)}/index.html"><span class="mono-label">Paket</span> ${e(setName)} <span class="pk-pos">${i + 1} / ${set.list.length}</span></a>
       ${link(set.list[i + 1], 'next')}
     </nav>` : '';
   const langSwitch = p.englishHtml ? `<div class="lang-switch" role="group" aria-label="Bahasa soal">
       <button type="button" data-lang="id" aria-pressed="true">ID</button><button type="button" data-lang="en" aria-pressed="false">EN · asli</button><button type="button" data-lang="both" aria-pressed="false">Dua-duanya</button>
     </div>` : '';
-  const body = `<nav class="mono-crumbs"><a href="${rel}index.html">Beranda</a><span>/</span><a href="../index.html">Bank soal</a>${set ? `<span>/</span><a href="../index.html?p=${encodeURIComponent(set.key)}&o=nomor">${e(setName)}</a>` : ''}</nav>
+  const body = `<nav class="mono-crumbs"><a href="${rel}index.html">Beranda</a><span>/</span><a href="../index.html">Bank soal</a>${set ? `<span>/</span><a href="../paket/${encodeURIComponent(set.key)}/index.html">${e(setName)}</a>` : ''}</nav>
     <article class="problem bank-problem" data-problem="${e(p.pageId)}">
       <div class="problem-head">
         <h1 class="bk-problem-title">${e(s.label)}</h1>

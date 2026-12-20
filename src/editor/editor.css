@@ -293,3 +293,18 @@ td.al-l .st-cell { text-align: left; } td.al-c .st-cell { text-align: center; } 
 .bank-fold > summary { cursor: pointer; font-size: .9rem; color: #444; padding: 4px 0; }
 .bank-fold .bank-fs { border: 0; padding: 0; }
 .ok-note { color: #2c6e2c; font-size: .85rem; }
+/* Masukan: one row per file with its competition, year, round */
+.intake-files { display: grid; gap: 8px; }
+.intake-file { border: 1px solid #ddd; border-radius: 6px; padding: 8px 10px; background: #fff; }
+.intake-file.warn { border-color: #c9a227; background: #fffbea; }
+.intake-file-name { margin-bottom: 4px; }
+.intake-file .bank-row { flex-wrap: wrap; }
+.intake-file-warn { margin: 6px 0 0; font-size: 0.9rem; color: #6b5300; }
+.intake-batch-head.done { opacity: 0.8; }
+/* Bank tab: per paket */
+.item-list li.bank-komp { display: block; cursor: default; background: #f4f4f4; font-size: .95rem; }
+.item-list li.bank-paket { grid-template-columns: 1fr auto auto auto; }
+.item-list li.bank-paket .n { font-variant-numeric: tabular-nums; color: #666; }
+.bank-crumb { margin: 4px 0; min-height: 0; }
+.bank-paket-form h3 { margin-top: 0; }
+.btn.danger { color: #a00; border-color: #e3b4b4; }

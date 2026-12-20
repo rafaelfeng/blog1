@@ -89,7 +89,7 @@
         body: { message: message, content: b64encode(text), branch: CONFIG.branch, sha: sha || undefined },
       }).then(function (j) { return { sha: j.content.sha, commit: j.commit }; });
     },
-    // several files in ONE commit (Git Data API). files: [{ path, text } or { path, base64 }]
+    // several files in ONE commit (Git Data API). files: [{ path, text }, { path, base64 } or { path, delete: true }]
     commitFiles: function (files, message) {
       var ref = '/git/ref/heads/' + encodeURIComponent(CONFIG.branch);
       var head;
@@ -98,6 +98,8 @@
         return Store.api('/git/commits/' + head);
       }).then(function (c) {
         return Promise.all(files.map(function (f) {
+          // { path, delete: true } removes the file in the same commit
+          if (f.delete) return Promise.resolve({ path: f.path, mode: '100644', type: 'blob', sha: null });
           return Store.api('/git/blobs', { method: 'POST', body: { content: f.base64 || b64encode(f.text), encoding: 'base64' } })
             .then(function (b) { return { path: f.path, mode: '100644', type: 'blob', sha: b.sha }; });
         })).then(function (tree) { return Store.api('/git/trees', { method: 'POST', body: { base_tree: c.tree.sha, tree: tree } }); });

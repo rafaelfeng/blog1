@@ -19,6 +19,7 @@ const tpl = require('./lib/templates');
 const cry = require('./lib/crypto');
 const loadOsnBook = require('./lib/osnbook');
 const answersLib = require('./lib/answers');
+const paketTpl = require('./lib/bank-paket');
 const bankTpl = require('./lib/bank-templates');
 const bankTools = require('./bank');
 const harian = require('./harian');
@@ -337,9 +338,21 @@ function writeBank(site, bank, books) {
       n: k.negara || '', k: k.kompetisi || '', y: k.tahun || '', j: k.jenis || '', bh: k.bahasa || '',
       r: s.babak || '', p: p.paket.set.key, o: p.paket.index, en: p.englishHtml ? 1 : 0,
       a: p.answerHash ? 1 : 0, h: p.hintsHtml.length, x: plainText(p.statementHtml).slice(0, 400),
+      // for practice sets made in the browser (bank/latihan/): answer check and copyright line
+      ah: p.answerHash || undefined, at: s.atribusi || undefined, li: s.lisensi || undefined, u: s.url || undefined,
     };
   });
   write('bank/index.html', bankTpl.bankIndexPage({ site, tax: rules.tax, items }));
+  // paket pages (work through one competition-year-round, print it) and practice sets
+  const compOf = (k) => rules.reg.find((c) => c.kode === k) || null;
+  const setList = [...sets.values()];
+  write('bank/paket/index.html', paketTpl.paketIndexPage({ site, sets: setList, reg: rules.reg }));
+  for (const set of setList) {
+    write(`bank/paket/${set.key}/index.html`, paketTpl.paketPage({ site, set, comp: compOf(set.k) }));
+    write(`bank/paket/${set.key}/cetak.html`, paketTpl.paketPrintPage({ site, set, comp: compOf(set.k) }));
+  }
+  write('bank/latihan/index.html', paketTpl.latihanPage({ site, tax: rules.tax, reg: rules.reg, items }));
+  write('bank/latihan/cetak.html', paketTpl.latihanPrintPage({ site }));
   fs.writeFileSync(path.join(DIST, 'bank', 'data.json'), JSON.stringify(items));
   for (const p of published) {
     write(`bank/${p.meta.id}/index.html`, bankTpl.bankProblemPage({ site, tax: rules.tax, p, book, chapters }));
@@ -352,6 +365,7 @@ function writeBank(site, bank, books) {
   fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify(all.map((p) => ({
     id: p.meta.id, file: p.file, status: p.status, label: p.meta.sumber.label, topik: p.klas.topik, bidang: p.klas.bidang,
     tingkat: p.klas.tingkat, kompetisi: p.klas.kompetisi, tahun: p.klas.tahun, negara: p.klas.negara, edited: p.klas.edited,
+    babak: (p.meta.sumber || {}).babak || '', nomor: (p.meta.sumber || {}).nomor || '',
   }))));
   fs.writeFileSync(path.join(dir, 'aturan.json'), JSON.stringify({ tax: rules.tax, reg: rules.reg }));
   // daily and weekly problem (content/bank/harian.yml, picked by scripts/harian.js)

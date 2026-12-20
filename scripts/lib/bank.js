@@ -211,10 +211,24 @@
     return out;
   }
   function numberOf(nomor) { var m = /(\d+)/.exec(String(nomor || '')); return m ? Number(m[1]) : null; }
-  function difficultyFor(comp, nomor) {
+  // tingkat: a number, a table by problem number, or a table by round whose values are
+  // again a number or a table by problem number ({ Penyisihan: 2, Final: { "1-5": 4, "*": 5 } })
+  function difficultyFor(comp, nomor, babak) {
     if (!comp || comp.tingkat === undefined) return null;
-    if (typeof comp.tingkat === 'number') return comp.tingkat;
-    var n = numberOf(nomor), t = comp.tingkat, keys = Object.keys(t);
+    return levelIn(comp.tingkat, nomor, babak);
+  }
+  function levelIn(t, nomor, babak) {
+    if (typeof t === 'number') return t;
+    if (!t || typeof t !== 'object') return null;
+    var keys = Object.keys(t);
+    var rounds = keys.filter(function (k) { return !/^(\d+(\s*-\s*\d+)?|\*)$/.test(k.trim()); });
+    if (rounds.length) {
+      var b = String(babak || '').toLowerCase();
+      var hit = rounds.filter(function (k) { return b && b.indexOf(k.toLowerCase()) >= 0; })[0];
+      if (hit) return levelIn(t[hit], nomor, null);
+      return t['*'] !== undefined ? levelIn(t['*'], nomor, null) : null;
+    }
+    var n = numberOf(nomor);
     if (n !== null) {
       if (t[n] !== undefined) return Number(t[n]);
       for (var i = 0; i < keys.length; i++) {
@@ -292,10 +306,11 @@
     var nomor = s.nomor !== undefined && s.nomor !== null && s.nomor !== '' ? String(s.nomor) : parsed.nomor;
     var letter = comp && comp.kode_bidang && /^[ACGN]/.test(String(nomor || '')) ? ISL_LETTER[String(nomor).charAt(0)] : null;
     var tg = guessTopics(p.statement, tax, letter);
-    var tingkat = difficultyFor(comp, nomor);
+    var babak = s.babak || parsed.babak || '';
+    var tingkat = difficultyFor(comp, nomor, babak);
     var alasan = { topik: tg.alasan };
     if (tingkat === null) { tingkat = 4; alasan.tingkat = comp ? 'tingkat ' + comp.kode + ' belum diatur di kompetisi.yml' : 'kompetisi tidak dikenal: nilai tengah'; }
-    else alasan.tingkat = comp.kode + (nomor ? ' nomor ' + nomor : '') + ' (kompetisi.yml)';
+    else alasan.tingkat = comp.kode + (babak ? ' ' + babak : '') + (nomor ? ' nomor ' + nomor : '') + ' (kompetisi.yml)';
     var jenis = guessJenis(p.statement);
     if (comp && comp.jenis && jenis !== 'pilihan-ganda' && !(comp.jenis === 'isian' && jenis === 'uraian' && /prove|buktikan/i.test(p.statement || ''))) jenis = comp.jenis;
     return {

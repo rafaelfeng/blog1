@@ -121,6 +121,14 @@
       .replace(/\\neq(?![A-Za-z])/g, '\\ne')
       .replace(/\\textup\{\(([a-z])\)\}/g, '($1)')
       .replace(/\(\s*\d+\s*(?:points?|poin|marks?)\s*\)/gi, '');
+    // empty boxes to fill in (\framebox, \fbox, \makebox): KaTeX draws \boxed, in math only
+    s = s.replace(/\\(?:framebox|fbox|makebox)(?:\[[^\]]*\])*\{/g, '\\boxed{');
+    s = s.split(/(\$[^$]*\$|\\\[[\s\S]*?\\\])/).map(function (seg, i) {
+      if (i % 2) return seg;
+      return seg.replace(/\\boxed\{/g, '\u0001').replace(/\u0001((?:[^{}]|\{[^{}]*\})*)\}/g, '$\\boxed{$1}$')
+        // ½ and friends in text
+        .replace(/(\d)?([½⅓⅔¼¾])/g, function (_, d, f) { return '$' + (d || '') + { '½': '\\frac12', '⅓': '\\frac13', '⅔': '\\frac23', '¼': '\\frac14', '¾': '\\frac34' }[f] + '$'; });
+    }).join('');
     return tidy(s);
   }
   function envBodies(src, names) {
@@ -653,5 +661,56 @@
     return drafts;
   }
 
-  return { makeDrafts: makeDrafts, similarity: similarity, convert: convert, fromTex: fromTex, fromText: fromText, unicodeToTex: unicodeToTex, wrapMath: wrapMath, houseStyleTex: houseStyleTex, draftId: draftId, draftLabel: draftLabel, FLAG_TEXT: FLAG_TEXT };
+  // ------------------------------------------------------------------ source of one file
+  // Reads competition, year and round from the file's title (\section*, \title, the first
+  // heading line) or its name, so a batch of several years needs no typing per file.
+  // "Soal OSN tingkat Provinsi Matematika SMA 2004" -> OSN-P SMA, 2004, Provinsi
+  // "2024 AMC 8" -> AMC 8, 2024;  "AIME 2019 I" -> AIME, 2019, I
+  function guessSheet(name, text) {
+    var src = String(text || '');
+    var title = '';
+    var m = /\\(?:section|title|chapter)\*?\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}/.exec(src) || /\\textbf\{([^{}]{8,})\}/.exec(src) || /\{\\(?:Large|LARGE|large|huge)\s*\\textbf\{([^{}]+)\}/.exec(src);
+    if (m) title = m[1];
+    if (!title) {
+      var first = src.split('\n').map(function (l) { return l.trim(); }).filter(function (l) { return l && !/^[%\\]/.test(l); })[0] || '';
+      if (/(19|20)\d\d/.test(first) && first.length < 120) title = first;
+    }
+    var fname = String(name || '').replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' ');
+    var hay = (title + ' | ' + fname).replace(/\\[a-zA-Z]+/g, ' ');
+    var out = {};
+    var y = /\b(19[5-9]\d|20[0-4]\d)\b/.exec(title) || /\b(19[5-9]\d|20[0-4]\d)\b/.exec(fname);
+    if (y) out.tahun = Number(y[1]);
+    var jenjang = (/\b(SMA|SMP|SD|MA|SMK)\b/i.exec(hay) || [])[1];
+    jenjang = jenjang ? jenjang.toUpperCase().replace(/^MA$|^SMK$/, 'SMA') : '';
+    var low = hay.toLowerCase();
+    if (/\b(osn|ksn|osp|osk|olimpiade sains)\b/.test(low)) {
+      if (/provinsi|\bosp\b|osn-p|ksn-p/.test(low)) { out.kompetisi = 'OSN-P'; out.babak = 'Provinsi'; }
+      else if (/kabupaten|kota|\bosk\b|osn-k|ksn-k/.test(low)) { out.kompetisi = 'OSN-K'; out.babak = 'Kabupaten/Kota'; }
+      else { out.kompetisi = 'OSN'; out.babak = 'Nasional'; }
+      out.kompetisi += jenjang ? ' ' + jenjang : '';
+      out.negara = 'Indonesia';
+      out.bahasa = 'id';
+    } else if (/\btst\b|pelatnas/.test(low) && /indonesia/.test(low)) {
+      out.kompetisi = 'Indonesian TST'; out.negara = 'Indonesia';
+    } else {
+      var c = /\b(AMC\s*(?:8|10|12)\s*[AB]?|AIME\s*(?:I{1,2})?|USAJMO|USAMO|IMO Shortlist|IMO|APMO|EGMO|JBMO|OMITS|Logika UI|KTOM|CMIMC|HMMT|PUMaC)\b/i.exec(hay);
+      if (c) {
+        var k = c[1].replace(/\s+/g, ' ').trim();
+        var r = /^(AMC (?:8|10|12)) ?([AB])$/i.exec(k) || /^(AIME) (I{1,2})$/i.exec(k);
+        var NAMES = { 'logika ui': 'Logika UI', omits: 'OMITS ITS', 'imo shortlist': 'ISL', pumac: 'PUMaC' };
+        if (r) { out.kompetisi = r[1].toUpperCase(); out.babak = r[2].toUpperCase(); } else out.kompetisi = NAMES[k.toLowerCase()] || k.toUpperCase();
+        if (/^(Logika UI|OMITS ITS|KTOM)$/.test(out.kompetisi)) { out.negara = 'Indonesia'; out.bahasa = 'id'; }
+        if (/^(AMC|AIME|USA)/i.test(out.kompetisi)) { out.negara = 'Amerika Serikat'; out.bahasa = 'en'; }
+      }
+    }
+    if (!out.babak) {
+      var bk = /\b(penyisihan|semi ?final|final|hari (?:1|2|pertama|kedua)|day [12])\b/i.exec(hay);
+      if (bk) out.babak = bk[1].charAt(0).toUpperCase() + bk[1].slice(1).toLowerCase();
+    }
+    if (out.kompetisi) out.atribusi = out.kompetisi + (out.tahun ? ' ' + out.tahun : '') + (out.babak && !/^(Provinsi|Nasional|Kabupaten\/Kota)$/.test(out.babak) ? ' ' + out.babak : '');
+    out.judul = title.trim() || fname.trim();
+    return out;
+  }
+
+  return { guessSheet: guessSheet, makeDrafts: makeDrafts, similarity: similarity, convert: convert, fromTex: fromTex, fromText: fromText, unicodeToTex: unicodeToTex, wrapMath: wrapMath, houseStyleTex: houseStyleTex, draftId: draftId, draftLabel: draftLabel, FLAG_TEXT: FLAG_TEXT };
 });
