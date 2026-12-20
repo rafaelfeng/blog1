@@ -1,0 +1,18 @@
+$ADEN$ is a square. $BMDF$ is a square such that $F$ lies on $AD$ and $M$ lies on the extension of $ED$. $C$ is the point of intersection of $AD$ and $BE$. If the area of triangle $CDE$ is $6$ square units, what is the area of triangle $ABC$?
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \coordinate (A) at (0,3.0);
+  \coordinate (D) at (0,0);
+  \coordinate (E) at (3.0,0);
+  \coordinate (N) at (3.0,3.0);
+  \coordinate (M) at (-1.4,0);
+  \coordinate (B) at (-1.4,1.4);
+  \coordinate (F) at (0,1.4);
+  \coordinate (C) at (0,0.955);
+  \draw[thick] (M) -- (E) -- (N) -- (A) -- (D);
+  \draw[thick] (M) -- (B) -- (F);
+  \draw[thick] (A) -- (B) -- (E);
+  \foreach \p/\a in {A/above, B/above left, C/below left, D/below, E/below right, F/above right, M/below left, N/above right}
+    \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}

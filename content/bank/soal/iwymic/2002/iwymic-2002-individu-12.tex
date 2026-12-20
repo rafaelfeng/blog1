@@ -1,0 +1,37 @@
+% ---
+% id: iwymic-2002-individu-12
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2002 Individu/12
+%   kompetisi: IWYMIC
+%   tahun: 2002
+%   peserta: individu
+%   nomor: '12'
+%   negara: International
+%   atribusi: IWYMIC 2002
+%   lisensi: CC
+%   asal: masuk/2026-12-20-iwymic-2002-individu-nbo3/gemini-code-1797780685042.txt
+%   ditambahkan: '2026-12-20'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-20-iwymic-2002-individu-nbo3/asli/iwymic-2002-individu-12.txt
+% ---
+\begin{problem}
+In triangle $ABC$, $\angle A=36^\circ$, $\angle ACB=72^\circ$. $D$ is a point on $AC$ such that $BD$ bisects $\angle ABC$. $E$ is a point on $AB$ such that $CE$ is perpendicular to $BD$. How many isosceles triangles are in figure?
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+ \coordinate (A) at (2.000,6.155);
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (4.000,0);
+ \coordinate (D) at (3.236,2.351);
+ \coordinate (E) at (1.236,3.804);
+ \coordinate (F) at (2.618,1.902);
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (B) -- (D);
+ \draw[thick] (C) -- (E);
+ \draw[thick] (E) -- (D);
+ \foreach \p/\a in {A/above, B/below left, C/below right, D/right, E/left, F/below}
+ \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

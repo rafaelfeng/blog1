@@ -1,0 +1,159 @@
+\documentclass{article}
+\begin{document}
+\section*{IWYMIC 2002 Individual Contest}
+
+\begin{problem}[1]
+On each horizontal line in the figure below, the five large dots indicate the populations of five branches of City Montessori School in Lucknow: $A$, $B$, $C$, $D$ and $E$ in the year indicated. Which City Montessori School, Lucknow had the greatest percentage increase in population from $1992$ to $2002$?
+% Diagram for Problem 1 was not present in the attached PDF.
+\end{problem}
+
+\begin{problem}[2]
+If $x=\frac{\sqrt{(a+2b)}+\sqrt{(a-2b)}}{\sqrt{(a+2b)}-\sqrt{(a-2b)}}$, what is the numerical value of $bx^{2}-ax+b$?
+\end{problem}
+
+\begin{problem}[3]
+To find the value of $x^{8}$ given $x$, you need three arithmetic operations: $x^{2}=x\cdot x$, $x^{4}=x^{2}\cdot x^{2}$ and $x^{8}=x^{4}\cdot x^{4}$. To find $x^{15}$, five operations will do: the first three of them are the same; then $x^{16}=x^{8}\cdot x^{8}$ and $x^{15}=x^{16}\div x$. What is the minimum number of operations (multiplications and divisions) will be needed to find the value of $x^{1000}$?
+\end{problem}
+
+\begin{problem}[4]
+Let $P(x)=x^{4}+ax^{3}+bx^{2}+cx+d$ where $a$, $b$, $c$ and $d$ are constants. If $P(1)=10$, $P(2)=20$, $P(3)=30$, what is the value of $P(10)+P(-6)$?
+\end{problem}
+
+\begin{problem}[5]
+The diagram below shows the street map of a city. If three police officers are to be positioned at street corners so that any point on any street can be seen by at least one officer, what are the letter codes of these street corners?
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  \coordinate (A) at (0,2.4);
+  \coordinate (B) at (1.2,2.4);
+  \coordinate (C) at (1.9,2.4);
+  \coordinate (D) at (3.6,2.4);
+  \coordinate (E) at (0,1.2);
+  \coordinate (F) at (1.2,1.2);
+  \coordinate (G) at (3.6,1.2);
+  \coordinate (H) at (0,0);
+  \coordinate (I) at (1.2,0);
+  \coordinate (J) at (3.6,0);
+  \coordinate (K) at (5.4,0);
+  \draw[line width=4.2pt,line cap=rect]
+    (A) -- (D) (E) -- (G) (H) -- (K)
+    (A) -- (H) (B) -- (I) (D) -- (J)
+    (H) -- (F) -- (C) -- (G) -- (K);
+  \draw[white,line width=2.4pt,line cap=rect]
+    (A) -- (D) (E) -- (G) (H) -- (K)
+    (A) -- (H) (B) -- (I) (D) -- (J)
+    (H) -- (F) -- (C) -- (G) -- (K);
+  \node[above left] at (0,2.45) {$A$};
+  \node[above] at (1.2,2.48) {$B$};
+  \node[above] at (1.9,2.48) {$C$};
+  \node[above right] at (3.6,2.45) {$D$};
+  \node[left] at (-0.08,1.2) {$E$};
+  \node[above left] at (1.12,1.28) {$F$};
+  \node[above right] at (3.68,1.28) {$G$};
+  \node[below left] at (0,-0.05) {$H$};
+  \node[below] at (1.2,-0.08) {$I$};
+  \node[below] at (3.6,-0.08) {$J$};
+  \node[below right] at (5.4,-0.05) {$K$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem}[6]
+$ADEN$ is a square. $BMDF$ is a square such that $F$ lies on $AD$ and $M$ lies on the extension of $ED$. $C$ is the point of intersection of $AD$ and $BE$. If the area of triangle $CDE$ is $6$ square units, what is the area of triangle $ABC$?
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \coordinate (A) at (0,3.0);
+  \coordinate (D) at (0,0);
+  \coordinate (E) at (3.0,0);
+  \coordinate (N) at (3.0,3.0);
+  \coordinate (M) at (-1.4,0);
+  \coordinate (B) at (-1.4,1.4);
+  \coordinate (F) at (0,1.4);
+  \coordinate (C) at (0,0.955);
+  \draw[thick] (M) -- (E) -- (N) -- (A) -- (D);
+  \draw[thick] (M) -- (B) -- (F);
+  \draw[thick] (A) -- (B) -- (E);
+  \foreach \p/\a in {A/above, B/above left, C/below left, D/below, E/below right, F/above right, M/below left, N/above right}
+    \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem}[7]
+If the $18$-digit number $A36\,405\,489\,812\,706\,44B$ is divisible by $99$, what are all the possible values of $(A,B)$?
+\end{problem}
+
+\begin{problem}[8]
+Ten people stand in a line. The first goes to the back of the line and the next person sits down so that the person who was third in the line is now first in line. Now the person on the first in line goes to the back of the line and the next person sits down. This process is repeated until only one person remains. What was the original position in line of the only remaining person?
+\end{problem}
+
+\begin{problem}[9]
+In triangle $ABC$, bisectors $AA_{1}$, $BB_{1}$ and $CC_{1}$ of the interior angles are drawn. If $\angle ABC=120^\circ$, what is the measure of $\angle A_{1}B_{1}C_{1}=?$
+\end{problem}
+
+\begin{problem}[10]
+For how many different real values of $k$ do there exist real numbers $x$, $y$ and $z$ such that
+\[
+\frac{x+y}{z}=\frac{y+z}{x}=\frac{z+x}{y}=k?
+\]
+\end{problem}
+
+\begin{problem}[11]
+$L$ is a point on the diagonal $AC$ of a square $ABCD$ such that $AL=3\,LC$. $K$ is the midpoint of $AB$. What is the measure of $\angle KLD$?
+\end{problem}
+
+\begin{problem}[12]
+In triangle $ABC$, $\angle A=36^\circ$, $\angle ACB=72^\circ$. $D$ is a point on $AC$ such that $BD$ bisects $\angle ABC$. $E$ is a point on $AB$ such that $CE$ is perpendicular to $BD$. How many isosceles triangles are in figure?
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  \coordinate (A) at (2.000,6.155);
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (4.000,0);
+  \coordinate (D) at (3.236,2.351);
+  \coordinate (E) at (1.236,3.804);
+  \coordinate (F) at (2.618,1.902);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (B) -- (D);
+  \draw[thick] (C) -- (E);
+  \draw[thick] (E) -- (D);
+  \foreach \p/\a in {A/above, B/below left, C/below right, D/right, E/left, F/below}
+    \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem}[13]
+There are two distinct $2$-digit numbers which have the same units digit but different tens digits. The quotient when one of them is divided by $9$ is equal to the remainder when the other is divided by $9$, and vice versa. What is the common units digit?
+\end{problem}
+
+\begin{problem}[14]
+Solve for $x$, $y$ and $z$ if
+\[
+\begin{cases}
+(x+y)(x+z)=15 \\
+(y+z)(y+x)=18 \\
+(z+x)(z+y)=30
+\end{cases}
+\]
+\end{problem}
+
+\begin{problem}[15]
+In triangle $ABC$, $D$ is the point on $BC$ such that $AD$ bisects $\angle CAB$, and $M$ is the midpoint of $BC$. $E$ is the point on the extension of $BA$ such that $ME$ is parallel to $AD$ and intersects $AC$ at $F$. Prove that $\overline{BE}=\overline{CF}=\frac{1}{2}(\overline{AB}+\overline{AC})$.
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+  \coordinate (A) at (1.500,2.200);
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (6.000,0);
+  \coordinate (D) at (2.082,0);
+  \coordinate (M) at (3.000,0);
+  \coordinate (E) at (2.161,3.169);
+  \coordinate (F) at (2.554,1.685);
+  \draw[thick] (B) -- (C) -- (A) -- (B);
+  \draw[thick] (A) -- (E) -- (M);
+  \draw[thick] (A) -- (D);
+  \foreach \p/\a in {A/above left, B/below left, C/below right, D/below, M/below, E/above, F/above right}
+    \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\end{document}

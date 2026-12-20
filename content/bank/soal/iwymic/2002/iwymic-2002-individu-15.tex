@@ -1,0 +1,37 @@
+% ---
+% id: iwymic-2002-individu-15
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2002 Individu/15
+%   kompetisi: IWYMIC
+%   tahun: 2002
+%   peserta: individu
+%   nomor: '15'
+%   negara: International
+%   atribusi: IWYMIC 2002
+%   lisensi: CC
+%   asal: masuk/2026-12-20-iwymic-2002-individu-nbo3/gemini-code-1797780685042.txt
+%   ditambahkan: '2026-12-20'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-20-iwymic-2002-individu-nbo3/asli/iwymic-2002-individu-15.txt
+% ---
+\begin{problem}
+In triangle $ABC$, $D$ is the point on $BC$ such that $AD$ bisects $\angle CAB$, and $M$ is the midpoint of $BC$. $E$ is the point on the extension of $BA$ such that $ME$ is parallel to $AD$ and intersects $AC$ at $F$. Prove that $\overline{BE}=\overline{CF}=\frac{1}{2}(\overline{AB}+\overline{AC})$.
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+ \coordinate (A) at (1.500,2.200);
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (6.000,0);
+ \coordinate (D) at (2.082,0);
+ \coordinate (M) at (3.000,0);
+ \coordinate (E) at (2.161,3.169);
+ \coordinate (F) at (2.554,1.685);
+ \draw[thick] (B) -- (C) -- (A) -- (B);
+ \draw[thick] (A) -- (E) -- (M);
+ \draw[thick] (A) -- (D);
+ \foreach \p/\a in {A/above left, B/below left, C/below right, D/below, M/below, E/above, F/above right}
+ \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
