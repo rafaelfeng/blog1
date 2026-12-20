@@ -221,6 +221,9 @@
     if (back) back.href = 'index.html' + location.hash;
     var heading = st2.judul || 'Paket latihan';
     $('[data-ps-heading]').textContent = heading;
+    var coverTpl = document.querySelector('template[data-print-cover]');
+    var coverSet = function (sel, text) { var x = coverTpl && coverTpl.content.querySelector(sel); if (x) x.textContent = text; };
+    coverSet('[data-ps-cover-heading]', heading);
     document.title = 'Cetak: ' + heading;
     var hints = $('[data-print-hints]'); if (hints) hints.remove();
     data().then(function (d) {
@@ -231,6 +234,7 @@
           return '<li class="pp-soal"><div class="soal-num"><span class="num">' + (i + 1) + '</span>' + STARS(p.s) + (p.j === 'uraian' ? '<span class="pen">✒</span>' : '') + '</div>' +
             '<div class="soal-body">' + htmls[i] + '<p class="pp-src">' + esc(p.l) + '</p></div></li>';
         }).join('');
+        coverSet('[data-ps-cover-count]', list.length + ' soal');
         var src = sourcesOf(list);
         $('[data-ps-sources] .pp-sources').innerHTML = src.map(function (s) { return '<li><strong>' + esc(s.at) + '</strong>. ' + (s.li ? 'Lisensi/izin: ' + esc(s.li) + '.' : '') + (s.u ? ' ' + esc(s.u) : '') + '</li>'; }).join('');
         var foot = $('.pp-footer');

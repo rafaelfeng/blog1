@@ -23,6 +23,7 @@ const paketTpl = require('./lib/bank-paket');
 const bankTpl = require('./lib/bank-templates');
 const bankTools = require('./bank');
 const BankLib = require('./lib/bank');
+const Logos = require('./lib/logos');
 const harian = require('./harian');
 const kelasLib = require('./lib/kelas');
 const akunLib = require('./lib/akun');
@@ -312,6 +313,10 @@ async function loadBank(ck) {
 
 function writeBank(site, bank, books) {
   const { rules, all, published } = bank;
+  // competition logos (content/bank/logo/, uploaded from the editor)
+  const logoDir = path.join(CONTENT, 'bank', 'logo');
+  Logos.init(logoDir, rules.reg);
+  Logos.copy(logoDir, path.join(DIST, 'assets', 'logo'));
   const book = books.find((b) => b.source) || null;
   const chapters = book ? book.parts.flatMap((x) => x.chapters) : [];
   // problem sets ("paket"): one competition, year and round, in problem-number order
@@ -370,7 +375,7 @@ function writeBank(site, bank, books) {
     tingkat: p.klas.tingkat, kompetisi: p.klas.kompetisi, tahun: p.klas.tahun, negara: p.klas.negara, edited: p.klas.edited,
     babak: (p.meta.sumber || {}).babak || '', peserta: (p.meta.sumber || {}).peserta || '', nomor: (p.meta.sumber || {}).nomor || '',
   }))));
-  fs.writeFileSync(path.join(dir, 'aturan.json'), JSON.stringify({ tax: rules.tax, reg: rules.reg }));
+  fs.writeFileSync(path.join(dir, 'aturan.json'), JSON.stringify({ tax: rules.tax, reg: rules.reg, logo: Logos.all() }));
   // daily and weekly problem (content/bank/harian.yml, picked by scripts/harian.js)
   if (site.harian) write('soal-harian/index.html', bankTpl.harianPage({ site, tax: rules.tax, now: site.harian.now, byId: site.harian.byId }));
 }
@@ -384,7 +389,7 @@ function loadHarian(bank) {
 }
 
 // ---------------------------------------------------------------------------
-// Book PDFs (built by LuaLaTeX in CI, see .github/workflows/deploy.yml)
+// Book PDFs (built by LuaLaTeX in CI, see .github/workflows/book.yml)
 // ---------------------------------------------------------------------------
 
 // Looks for buku-siswa.pdf / buku-guru.pdf in $BOOK_PDF_DIR, else in the book source folder

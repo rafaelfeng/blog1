@@ -75,7 +75,7 @@
       var n = b.querySelector('[data-akun-label]');
       if (n && a) n.textContent = Akun.label();
     });
-    $all('[data-opt-solutions-wrap]').forEach(function (w) { w.hidden = !t; });
+    $all('[data-opt-solutions-wrap]').forEach(function (w) { w.hidden = !t || w.dataset.has === '0'; });
     // a logged-in reader without Kelas 1: no "Masuk" button on the solution lock
     $all('[data-lock-out]').forEach(function (w) { w.hidden = !!a; });
     $all('[data-lock-in]').forEach(function (w) { w.hidden = !a; });
@@ -350,7 +350,11 @@
       var withSol = isTeacher() && optSol.checked;
       $all('[data-print-hints]').forEach(function (h) { h.hidden = !optHints.checked; });
       $all('[data-print-solution]').forEach(function (s) { s.hidden = !(withSol && s.querySelector('[data-solution]').innerHTML); });
-      $all('[data-edition]').forEach(function (e) { e.textContent = withSol ? 'EDISI GURU' : 'EDISI SISWA'; });
+      // offer only what this page has: hints that are shown, solutions this reader can open
+      var anyHint = $all('[data-print-hints] .pp-pet').some(function (x) { return !x.hidden; });
+      var anySol = isTeacher() && $all('[data-print-solution] [data-solution]').some(function (x) { return x.innerHTML.trim(); });
+      $all('[data-opt-hints-wrap]').forEach(function (w) { w.hidden = !anyHint; });
+      $all('[data-opt-solutions-wrap]').forEach(function (w) { w.hidden = !anySol; });
     };
     // pages are printed as images with a watermark (print-image.js)
     var nameInp = $('[data-print-name]');

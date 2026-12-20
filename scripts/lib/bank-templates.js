@@ -3,6 +3,7 @@
 
 const { escapeHtml: e } = require('./tex');
 const { layout, stars } = require('./templates');
+const Logos = require('./logos');
 
 const JENIS_NAMA = { isian: 'Isian', uraian: 'Uraian', 'pilihan-ganda': 'Pilihan ganda' };
 const BAHASA_NAMA = { id: 'Bahasa Indonesia', en: 'Bahasa Inggris' };
@@ -108,7 +109,7 @@ function bankProblemPage({ site, tax, p, book, chapters }) {
     return `<a class="bank-chip" href="../index.html?t=${encodeURIComponent(id)}">${e(t ? t.nama : id)}</a>`;
   }).join('');
   const facts = [
-    k.kompetisi && `<a class="bank-chip plain" href="../index.html?k=${encodeURIComponent(k.kompetisi)}">${e(k.kompetisi)}</a>`,
+    k.kompetisi && `<a class="bank-chip plain komp" href="../index.html?k=${encodeURIComponent(k.kompetisi)}">${Logos.html(k.kompetisi, rel, 'komp-logo-xs')}${e(k.kompetisi)}</a>`,
     k.tahun && `<a class="bank-chip plain" href="../index.html?y=${k.tahun}">${k.tahun}</a>`,
     k.negara && `<a class="bank-chip plain" href="../index.html?n=${encodeURIComponent(k.negara)}">${e(k.negara)}</a>`,
     k.jenis && `<span class="jenis ${k.jenis === 'uraian' ? 'uraian' : 'isian'}">${e(JENIS_NAMA[k.jenis] || k.jenis)}</span>`,

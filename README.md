@@ -50,7 +50,7 @@ after a teacher logs in. Colors follow palette v7 of `gaya.tex`, in Arial.
    only and the permission **Contents: Read and write** (add **Actions: Read** to see build
    status in the editor). Paste it in `/editor/`. The token stays in that browser only.
 
-After a push, Actions → "Build and deploy" takes about 10 minutes (the PDFs take most of it).
+After a push, Actions → "Build and deploy" publishes the site in about a minute. The book PDFs are compiled separately by "Book PDFs" (about 10 minutes), only when `content/osn-sma/buku/` changes; it publishes them with a new deploy when done.
 
 ## Using the editor
 
@@ -202,7 +202,8 @@ still build the site. A changed figure shows a placeholder until LaTeX builds it
 | `scripts/lib/templates.js` | Page templates (Indonesian UI) |
 | `src/assets/` | Site CSS, print CSS and browser JS |
 | `src/editor/` | The web editor: `core.js` (GitHub, routing), `visual.js` (visual fields), `figures.js` (figure tool), `panels/` |
-| `.github/workflows/deploy.yml` | PDF build + site build + Pages deploy on every push to `master` |
+| `.github/workflows/deploy.yml` | Site build + Pages deploy on every push to `master` (book PDFs taken from the cache) |
+| `.github/workflows/book.yml` | Book PDFs (LuaLaTeX), only when the book changes; then starts a deploy |
 
 Print pages are drawn with [html-to-image](https://github.com/bubkoo/html-to-image) (MIT).
 The editor's formula input is [MathLive](https://cortexjs.io/mathlive/) (MIT license), copied

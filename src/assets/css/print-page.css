@@ -78,3 +78,21 @@ body.print-view:not(.pp-ready) .sheet:not(.pp-page) { opacity: .55; }
 .pp-hakcipta { font-size: 9pt; }
 .pp-sources { padding-left: 1.1em; margin: 4px 0 8px; }
 .pp-sources li { margin: 2px 0; }
+
+/* ---------- the cover on every printed page: faint spiral + iridescent seal ---------- */
+.sheet.pp-page { position: relative; }
+.pp-page > .pp-running, .pp-page > .pp-page-body, .pp-page > .pp-page-foot { position: relative; z-index: 1; }
+.pp-holo-bg { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+.pp-holo-bg img { position: absolute; width: 1500px; height: 1500px; max-width: none; left: 640px; top: 980px; transform: translate(-50%, -50%) rotate(-18deg); opacity: .055; }
+.pp-holo-seal { position: absolute; top: 12px; right: 20px; width: 54px; height: 54px; border-radius: 50%; overflow: hidden; z-index: 2; box-shadow: 0 0 0 1px rgba(0,0,0,.12), inset 0 0 0 2px rgba(255,255,255,.7); }
+.pp-cover .pp-holo-seal { top: 24px; right: 28px; width: 86px; height: 86px; }
+.pp-holo-seal img { position: absolute; width: 260%; height: 260%; max-width: none; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(25deg); filter: contrast(1.9) brightness(.82); }
+.pp-holo-shine { position: absolute; inset: 0; border-radius: 50%;
+  background:
+    linear-gradient(125deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.75) 46%, rgba(255,255,255,0) 60%),
+    conic-gradient(from 210deg, #ff9ad5, #ffe29a, #9affc6, #9ad7ff, #c59aff, #ff9ad5);
+  mix-blend-mode: overlay; opacity: .9; }
+.pp-running-komp { display: inline-flex; align-items: center; gap: 5px; }
+.pp-cover-logo { position: absolute; left: 96px; top: 40px; z-index: 1; }
+.pp-cover-logo .komp-logo { height: 84px; width: auto; max-width: 260px; }
+.pp-cover-logo .komp-logo.mono { height: 84px; min-width: 84px; font-size: 22px; }

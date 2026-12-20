@@ -915,3 +915,15 @@ body.bank-problem-page .bank-attrib { border-left: 0; border: 1px solid var(--ru
 .lt-go { grid-column: 1 / -1; display: flex; gap: 14px; align-items: center; }
 .lt-title { font-family: var(--serif); font-size: 1.6rem; margin: 0; }
 .stars-off { opacity: .25; }
+
+/* Competition logos (content/bank/logo/, scripts/lib/logos.js); a monogram badge when there is none */
+.komp-logo { display: inline-block; vertical-align: middle; height: 28px; width: auto; max-width: 120px; object-fit: contain; }
+.komp-logo.mono { display: inline-grid; place-items: center; box-sizing: border-box; height: 28px; min-width: 28px; padding: 0 6px; border-radius: 999px;
+  background: radial-gradient(circle at 30% 25%, #fafafa, #d4d4d4 70%); border: 1px solid #b5b5b5; color: #1e1e1e;
+  font: 700 11px/1 Arial, "Liberation Sans", sans-serif; letter-spacing: .04em; }
+.komp-logo-xs { height: 16px; max-width: 64px; }
+.komp-logo-xs.mono { height: 16px; min-width: 16px; padding: 0 4px; font-size: 7.5px; }
+.komp-logo-md { height: 34px; max-width: 140px; margin-right: 8px; }
+.komp-logo-md.mono { height: 34px; min-width: 34px; font-size: 11px; }
+.bank-chip.komp { display: inline-flex; align-items: center; gap: 6px; }
+.ps-group-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }

@@ -10,6 +10,7 @@
 const { escapeHtml } = require('./tex');
 const e = (x) => escapeHtml(x === undefined || x === null ? '' : String(x));
 const { layout, stars } = require('./templates');
+const Logos = require('./logos');
 
 const JENIS_NAMA = { isian: 'Isian', uraian: 'Uraian', 'pilihan-ganda': 'Pilihan ganda' };
 
@@ -78,7 +79,7 @@ function paketIndexPage({ site, sets, reg }) {
       list.sort((a, b) => Number(a.y || 0) - Number(b.y || 0) || String(a.r).localeCompare(String(b.r)));
       return `<section class="ps-group" id="k-${e(slug(k))}">
         <p class="ps-group-desc">${e(comp ? comp.nama : k)}${comp && comp.negara ? ` · ${e(comp.negara)}` : ''}</p>
-        <p class="ps-group-meta"><span class="ps-tag">${e(k)}</span><span class="mono-dim">${list.length} paket</span></p>
+        <p class="ps-group-meta">${Logos.html(k, rel, 'komp-logo-md')}<span class="ps-tag">${e(k)}</span><span class="mono-dim">${list.length} paket</span></p>
         <ol class="ps-list" data-ps-list>
         ${list.map((set, i) => `<li class="ps-card reveal" data-year="${e(set.y)}" data-order="${i}" data-ids="${e(set.list.map((p) => p.meta.id).join(','))}">
           <span class="ps-num">${String(i + 1).padStart(2, '0')}</span>
@@ -131,7 +132,7 @@ function paketPage({ site, set, comp }) {
   const title = paketTitle(set, comp);
   const body = `<nav class="mono-crumbs"><a href="${rel}index.html">Beranda</a><span>/</span><a href="../../index.html">Bank soal</a><span>/</span><a href="../index.html">Paket soal</a><span>/</span><span class="here">${e(title)}</span></nav>
     <div class="ps-head">
-      <p class="ps-group-meta"><span class="ps-tag">${e(set.k)}</span><span class="pill">Latihan soal</span></p>
+      <p class="ps-group-meta">${Logos.html(set.k, rel, 'komp-logo-md')}<span class="ps-tag">${e(set.k)}</span><span class="pill">Latihan soal</span></p>
       <h1 class="bk-title">${e(title)}</h1>
       <p class="bk-lead">${set.list.length} soal · ${e(levelRange(set.list))}${comp && comp.negara ? ` · ${e(comp.negara)}` : ''}. Kerjakan berurutan; jawaban isian dan pilihan ganda bisa diperiksa langsung. Kemajuanmu tersimpan di peramban ini.</p>
       <div class="ps-actions">
@@ -150,7 +151,7 @@ function paketPage({ site, set, comp }) {
 // ------------------------------------------------------------------ printable pages
 // Same A4 layout and watermark as the book's print pages (print-image.js); the last
 // section names every source and its licence, and each problem carries its source.
-function printSheet({ site, heading, kicker, items, sources, rel }) {
+function printSheet({ site, heading, kicker, items, sources, rel, komp = null }) {
   const soal = items.map((p, i) => `<li class="pp-soal">
       <div class="soal-num"><span class="num">${i + 1}</span>${stars(p.klas.bintang)}${p.klas.jenis === 'uraian' ? '<span class="pen">✒</span>' : ''}</div>
       <div class="soal-body">${p.statementHtml.replace(/\{\{ROOT\}\}/g, rel)}<p class="pp-src">${e((p.meta.sumber || {}).label || '')}</p></div>
@@ -164,8 +165,20 @@ function printSheet({ site, heading, kicker, items, sources, rel }) {
       <div data-solution></div>
       <script type="application/json" data-solution-payload>${JSON.stringify({ id: p.pageId, ...p.solutionEnc })}</script>
     </div>`).join('\n');
-  return `<div class="sheet" data-ps-sheet>
-      <div class="pp-running"><span>${e(site.title)}</span><span data-edition>EDISI SISWA</span></div>
+  return `<template data-print-cover>
+      <div class="pp-cover-art" aria-hidden="true"><img src="${rel}assets/img/latar.svg" alt=""></div>
+      ${komp ? `<div class="pp-cover-logo">${Logos.html(komp, rel, 'komp-logo-xl')}</div>` : ''}
+      <div class="pp-cover-band">
+        <p class="pp-cover-kicker">${e(kicker)}</p>
+        <h1 class="pp-cover-title" data-ps-cover-heading>${e(heading)}</h1>
+        <p class="pp-cover-sub">${e(site.title)}</p>
+        <p class="pp-cover-author">${e(site.author || site.organization || '')}</p>
+        <p class="pp-cover-meta"><span data-ps-cover-count>${items.length ? `${items.length} soal` : ''}</span><span>${new Date().getFullYear()}</span></p>
+        <p class="pp-cover-for" data-cover-name hidden></p>
+      </div>
+    </template>
+    <div class="sheet" data-ps-sheet>
+      <div class="pp-running"><span>${e(site.title)}</span><span class="pp-running-komp">${komp ? Logos.html(komp, rel, 'komp-logo-xs') : ''}${e(kicker)}</span></div>
       <header class="bab-head"><div class="bab-head-text"><span class="bab-label">${e(kicker)}</span><h1 data-ps-heading>${e(heading)}</h1></div></header>
       <h2 class="section-title"><span class="section-num">★</span>Soal</h2>
       <ol class="soal-list pp-list" data-ps-print-list>${soal}</ol>
@@ -181,18 +194,21 @@ function printSheet({ site, heading, kicker, items, sources, rel }) {
         <h2 class="section-title"><span class="section-num">©</span>Sumber dan hak cipta</h2>
         ${sourcesList(sources, site)}
       </section>
-      <footer class="pp-footer">${e(site.organization || site.title)} · <span data-edition>EDISI SISWA</span> · ${e(sources.map((s) => `© ${s.atribusi}`).join(' · ')).slice(0, 160)}</footer>
+      <footer class="pp-footer">${e(site.organization || site.title)} · ${e(sources.map((s) => `© ${s.atribusi}`).join(' · ')).slice(0, 160)}</footer>
     </div>`;
 }
 function sourcesList(sources, site) {
   return `<ul class="pp-sources">${sources.map((s) => `<li><strong>${e(s.atribusi)}</strong>${s.penulis ? `, ${e(s.penulis)}` : ''}. ${s.lisensi ? `Lisensi/izin: ${e(s.lisensi)}.` : ''}${s.url ? ` ${e(s.url)}` : ''}</li>`).join('')}</ul>
         <p>Hak cipta setiap soal tetap pada penyelenggara atau penulisnya. Disusun ulang oleh ${e(site.organization || site.title)} untuk latihan, tidak untuk dijual.</p>`;
 }
-function printToolbar(backHref) {
+// the hint and solution options are left out when the problems have none
+function printToolbar(backHref, items = []) {
+  const hasHints = items.some((p) => p.hintsHtml && p.hintsHtml.length);
+  const hasSol = items.some((p) => p.solutionEnc && Object.keys(p.solutionEnc).length);
   return `<div class="print-toolbar no-print">
       <a href="${backHref}">‹ Kembali</a>
-      <label><input type="checkbox" data-opt-hints checked> Sertakan petunjuk</label>
-      <label data-opt-solutions-wrap hidden><input type="checkbox" data-opt-solutions checked> Sertakan solusi (edisi guru)</label>
+      <label data-opt-hints-wrap${hasHints ? '' : ' hidden'}><input type="checkbox" data-opt-hints checked> Sertakan petunjuk</label>
+      <label data-opt-solutions-wrap data-has="${hasSol ? 1 : 0}" hidden><input type="checkbox" data-opt-solutions checked> Sertakan solusi</label>
       <label>Nama pada tanda air <input type="text" data-print-name maxlength="40" placeholder="misalnya nama sekolah"></label>
       <button type="button" class="btn" data-print>Cetak / Simpan PDF</button>
       <span class="print-tip">Setiap halaman dicetak sebagai gambar dengan tanda air, nomor cetak unik, dan sumber soalnya.</span>
@@ -204,7 +220,7 @@ function paketPrintPage({ site, set, comp }) {
   const heading = paketTitle(set, comp);
   return layout({
     site, rel, print: true, title: `Cetak: ${heading}`, bodyClass: 'print-view',
-    body: printToolbar('index.html') + printSheet({ site, heading, kicker: set.k || 'Paket soal', items: set.list, sources: sourcesOf(set.list), rel }),
+    body: printToolbar('index.html', set.list) + printSheet({ site, heading, kicker: set.k || 'Paket soal', items: set.list, sources: sourcesOf(set.list), rel, komp: set.k || null }),
   });
 }
 
