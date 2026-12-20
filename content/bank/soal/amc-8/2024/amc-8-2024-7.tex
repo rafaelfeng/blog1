@@ -1,0 +1,39 @@
+% ---
+% id: amc-8-2024-7
+% status: tinjau
+% sumber:
+%   label: AMC 8 2024/7
+%   kompetisi: AMC 8
+%   tahun: 2024
+%   nomor: '7'
+%   negara: Amerika Serikat
+%   atribusi: AMC 8 2024
+%   lisensi: CC
+%   asal: masuk/2026-12-20-amc-8-2024-bbgf/gemini-code-1797773600367.txt
+%   ditambahkan: '2026-12-20'
+% klasifikasi:
+%   bahasa: en
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-20-amc-8-2024-bbgf/asli/amc-8-2024-7.txt
+% ---
+\begin{problem}
+A $3 \times 7$ rectangle is covered without overlap by $3$ shapes of tiles: $2 \times 2$, $1 \times 4$, and $1 \times 1$, shown below. What is the minimum possible number of $1 \times 1$ tiles used?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+ \draw (0,0) grid (7,3);
+ \node[below] at (3.5,-0.15) {$3 \times 7$};
+ \filldraw[fill=gray!25, draw=black] (8.5,0.5) rectangle (10.5,2.5);
+ \draw (9.5,0.5) -- (9.5,2.5) (8.5,1.5) -- (10.5,1.5);
+ \node[below] at (9.5,-0.15) {$2 \times 2$};
+ \filldraw[fill=gray!25, draw=black] (11.6,1) rectangle (15.6,2);
+ \foreach \x in {12.6,13.6,14.6} \draw (\x,1) -- (\x,2);
+ \node[below] at (13.6,-0.15) {$1 \times 4$};
+ \filldraw[fill=gray!25, draw=black] (16.7,1) rectangle (17.7,2);
+ \node[below] at (17.2,-0.15) {$1 \times 1$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{(A)} $1$ \qquad \textbf{(B)} $2$ \qquad \textbf{(C)} $3$ \qquad \textbf{(D)} $4$ \qquad \textbf{(E)} $5$
+\end{problem}

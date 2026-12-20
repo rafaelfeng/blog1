@@ -1,0 +1,19 @@
+A chess king is said to ``attack'' all squares one step away from it (basically any square right next to it in any direction), horizontally, vertically, or diagonally. For instance, a king on the center square of a $3 \times 3$ grid attacks all $8$ other squares, as shown below. Suppose a white king and a black king are placed on different squares of a $3 \times 3$ grid so that they do not attack each other. In how many ways can this be done?
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  \draw (0,0) grid (3,3);
+  \node at (1.5,1.5) {$K$};
+  \draw[->] (1.245,1.245) -- (0.5,0.5);
+  \draw[->] (1.14,1.5) -- (0.5,1.5);
+  \draw[->] (1.245,1.755) -- (0.5,2.5);
+  \draw[->] (1.5,1.86) -- (1.5,2.5);
+  \draw[->] (1.755,1.755) -- (2.5,2.5);
+  \draw[->] (1.86,1.5) -- (2.5,1.5);
+  \draw[->] (1.755,1.245) -- (2.5,0.5);
+  \draw[->] (1.5,1.14) -- (1.5,0.5);
+\end{tikzpicture}
+\end{center}
+
+\textbf{(A)} $20$ \qquad \textbf{(B)} $24$ \qquad \textbf{(C)} $27$ \qquad \textbf{(D)} $28$ \qquad \textbf{(E)} $32$
+  \vspace{1cm}

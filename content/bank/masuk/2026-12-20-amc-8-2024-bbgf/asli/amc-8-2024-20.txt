@@ -1,0 +1,29 @@
+Any three vertices of the cube $PQRSTUVW,$ shown in the figure below, can be connected to form a triangle. (For example, vertices $P, Q,$ and $R$ can be connected to form $\triangle PQR.$) How many of these triangles are equilateral and contain $P$ as a vertex?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.09]
+  \coordinate (P) at (0,30);
+  \coordinate (Q) at (30,30);
+  \coordinate (R) at (40,40);
+  \coordinate (S) at (10,40);
+  \coordinate (T) at (10,10);
+  \coordinate (U) at (40,10);
+  \coordinate (V) at (30,0);
+  \coordinate (W) at (0,0);
+  \draw (W) -- (V) -- (Q) -- (P) -- cycle;
+  \draw (T) -- (U) -- (R) -- (S) -- cycle;
+  \draw (W) -- (T) (P) -- (S) (V) -- (U) (Q) -- (R);
+  \foreach \pt in {P,Q,R,S,T,U,V,W} \fill (\pt) circle[radius=1.8pt];
+  \node[above left] at (P) {$P$};
+  \node[above left] at (Q) {$Q$};
+  \node[above right] at (R) {$R$};
+  \node[above] at (S) {$S$};
+  \node[above right] at (T) {$T$};
+  \node[above right] at (U) {$U$};
+  \node[below right] at (V) {$V$};
+  \node[below left] at (W) {$W$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{(A)} $0$ \qquad \textbf{(B)} $1$ \qquad \textbf{(C)} $2$ \qquad \textbf{(D)} $3$ \qquad \textbf{(E)} $6$
+  \vspace{1cm}

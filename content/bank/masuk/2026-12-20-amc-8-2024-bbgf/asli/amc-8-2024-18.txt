@@ -1,0 +1,17 @@
+Three concentric circles centered at $O$ have radii of $1$, $2$, and $3$. Points $B$ and $C$ lie on the largest circle. The region between the two smaller circles is shaded, as is the portion of the region between the two larger circles bounded by central angle $BOC$, as shown in the figure below. Suppose the shaded and unshaded regions are equal in area. What is the measure of $\angle BOC$ in degrees?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+  \draw (0,0) circle (3);
+  \filldraw[fill=gray!30, draw=black] (0,0) -- (-54:3) arc (-54:54:3) -- cycle;
+  \filldraw[fill=gray!30, draw=black] (0,0) circle (2);
+  \filldraw[fill=white, draw=black] (0,0) circle (1);
+  \draw (54:3) -- (0,0) -- (-54:3);
+  \node[left] at (0,0) {$O$};
+  \node[above right] at (54:3) {$B$};
+  \node[below right] at (-54:3) {$C$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{(A)} $108$ \qquad \textbf{(B)} $120$ \qquad \textbf{(C)} $135$ \qquad \textbf{(D)} $144$ \qquad \textbf{(E)} $150$
+  \vspace{1cm}

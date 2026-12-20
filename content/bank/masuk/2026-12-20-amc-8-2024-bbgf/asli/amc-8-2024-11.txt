@@ -1,0 +1,13 @@
+The coordinates of $\triangle ABC$ are $A(5, 7)$, $B(11, 7)$, $C(3, y)$, with $y > 7$. The area of $\triangle ABC$ is $12$. What is the value of $y$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+  \draw (5,7) -- (11,7) -- (3,11) -- cycle;
+  \node[below] at (5,7) {$A(5,7)$};
+  \node[below] at (11,7) {$B(11,7)$};
+  \node[left] at (3,11) {$C(3,y)$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{(A)} $8$ \qquad \textbf{(B)} $9$ \qquad \textbf{(C)} $10$ \qquad \textbf{(D)} $11$ \qquad \textbf{(E)} $12$
+  \vspace{1cm}

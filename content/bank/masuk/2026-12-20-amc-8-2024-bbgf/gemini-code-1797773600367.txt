@@ -1,0 +1,272 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb, enumitem}
+\begin{document}
+
+\section*{2024 AMC 8}
+
+\begin{enumerate}
+  \item What is the ones digit of
+$$222{,}222 - 22{,}222 - 2{,}222 - 222 - 22 - 2?$$
+\textbf{(A)} $0$ \qquad \textbf{(B)} $2$ \qquad \textbf{(C)} $4$ \qquad \textbf{(D)} $6$ \qquad \textbf{(E)} $8$
+  \vspace{1cm}
+  \item What is the value of this expression in decimal form?
+$$\frac{44}{11} + \frac{110}{44} + \frac{44}{1100}$$
+\textbf{(A)} $6.4$ \qquad \textbf{(B)} $6.504$ \qquad \textbf{(C)} $6.54$ \qquad \textbf{(D)} $6.9$ \qquad \textbf{(E)} $6.94$
+  \vspace{1cm}
+  \item Four squares of side length $4, 7, 9,$ and $10$ are arranged in increasing size order so that their left edges and bottom edges align. The squares alternate in color white-gray-white-gray, respectively, as shown in the figure. What is the area of the visible gray region in square units?
+
+% \begin{tikzpicture}[scale=0.4]
+%   \filldraw[fill=gray!40, draw=black] (0,0) rectangle (10,10);
+%   \filldraw[fill=white, draw=black] (0,0) rectangle (9,9);
+%   \filldraw[fill=gray!40, draw=black] (0,0) rectangle (7,7);
+%   \filldraw[fill=white, draw=black] (0,0) rectangle (4,4);
+%   \draw (11,0) -- (11,4) (11,6) -- (11,10);
+%   \draw (10.75,0) -- (11.25,0) (10.75,10) -- (11.25,10);
+%   \node at (11,5) {$10$};
+%   \draw (0,11) -- (3,11) (5,11) -- (9,11);
+%   \draw (0,10.75) -- (0,11.25) (9,10.75) -- (9,11.25);
+%   \node at (4,11) {$9$};
+%   \draw (-1,0) -- (-1,1) (-1,3) -- (-1,7);
+%   \draw (-1.25,0) -- (-0.75,0) (-1.25,7) -- (-0.75,7);
+%   \node at (-1,2) {$7$};
+%   \draw (0,-1) -- (1,-1) (3,-1) -- (4,-1);
+%   \draw (0,-1.25) -- (0,-0.75) (4,-1.25) -- (4,-0.75);
+%   \node at (2,-1) {$4$};
+% \end{tikzpicture}
+
+\textbf{(A)} $42$ \qquad \textbf{(B)} $45$ \qquad \textbf{(C)} $49$ \qquad \textbf{(D)} $50$ \qquad \textbf{(E)} $52$
+  \vspace{1cm}
+  \item When Yunji added all the integers from $1$ to $9$, she mistakenly left out a number. Her incorrect sum turned out to be a square number. Which number did Yunji leave out?
+
+\textbf{(A)} $5$ \qquad \textbf{(B)} $6$ \qquad \textbf{(C)} $7$ \qquad \textbf{(D)} $8$ \qquad \textbf{(E)} $9$
+  \vspace{1cm}
+  \item Aaliyah rolls two standard 6-sided dice. She notices that the product of the two numbers rolled is a multiple of 6. Which of the following integers cannot be the sum of the two numbers?
+
+\textbf{(A)} $5$ \qquad \textbf{(B)} $6$ \qquad \textbf{(C)} $7$ \qquad \textbf{(D)} $8$ \qquad \textbf{(E)} $9$
+  \vspace{1cm}
+  \item Sergei skated around an ice rink, gliding along different paths. The gray lines in the figures below show four of the paths labeled $P$, $Q$, $R$, and $S$. What is the sorted order of the four paths from shortest to longest?
+
+% Original PNG (2024_AMC_8_Problem_6.png) could not be viewed; trace the paths into the panels below.
+% \begin{tikzpicture}[scale=0.8]
+%   \foreach \x/\lbl in {0/P, 3.6/Q, 7.2/R, 10.8/S}{
+%     \draw[rounded corners=6pt, dashed] (\x,0) rectangle (\x+2.8,1.9);
+%     \node[below] at (\x+1.4,-0.1) {$\lbl$};
+%   }
+% \end{tikzpicture}
+
+\textbf{(A)} $P, Q, R, S$ \qquad \textbf{(B)} $P, R, S, Q$ \qquad \textbf{(C)} $Q, S, P, R$ \qquad \textbf{(D)} $R, P, S, Q$ \qquad \textbf{(E)} $R, S, P, Q$
+  \vspace{1cm}
+  \item A $3 \times 7$ rectangle is covered without overlap by $3$ shapes of tiles: $2 \times 2$, $1 \times 4$, and $1 \times 1$, shown below. What is the minimum possible number of $1 \times 1$ tiles used?
+
+% Reconstructed from problem text (original PNG: 2024-AMC8-q7.png).
+% \begin{tikzpicture}[scale=0.5]
+%   \draw (0,0) grid (7,3);
+%   \node[below] at (3.5,-0.15) {$3 \times 7$};
+%   \filldraw[fill=gray!25, draw=black] (8.5,0.5) rectangle (10.5,2.5);
+%   \draw (9.5,0.5) -- (9.5,2.5) (8.5,1.5) -- (10.5,1.5);
+%   \node[below] at (9.5,-0.15) {$2 \times 2$};
+%   \filldraw[fill=gray!25, draw=black] (11.6,1) rectangle (15.6,2);
+%   \foreach \x in {12.6,13.6,14.6} \draw (\x,1) -- (\x,2);
+%   \node[below] at (13.6,-0.15) {$1 \times 4$};
+%   \filldraw[fill=gray!25, draw=black] (16.7,1) rectangle (17.7,2);
+%   \node[below] at (17.2,-0.15) {$1 \times 1$};
+% \end{tikzpicture}
+
+\textbf{(A)} $1$ \qquad \textbf{(B)} $2$ \qquad \textbf{(C)} $3$ \qquad \textbf{(D)} $4$ \qquad \textbf{(E)} $5$
+  \vspace{1cm}
+  \item On Monday Taye has \$2. Everyday he either gains \$3 or doubles the amount of money he had on the previous day. How many different dollar amounts could Taye have on Thursday, 3 days later?
+
+\textbf{(A)} $3$ \qquad \textbf{(B)} $4$ \qquad \textbf{(C)} $5$ \qquad \textbf{(D)} $6$ \qquad \textbf{(E)} $7$
+  \vspace{1cm}
+  \item All the marbles in Maria's collection are red, green, or blue. Maria has half as many red marbles as green marbles and twice as many blue marbles as green marbles. Which of the following could be the total number of marbles in Maria's collection?
+
+\textbf{(A)} $24$ \qquad \textbf{(B)} $25$ \qquad \textbf{(C)} $26$ \qquad \textbf{(D)} $27$ \qquad \textbf{(E)} $28$
+  \vspace{1cm}
+  \item In January 1980 the Moana Loa Observation recorded carbon dioxide levels of 338 ppm (parts per million). Over the years the average carbon dioxide reading has increased by about 1.515 ppm each year. What is the expected carbon dioxide level in ppm in January 2030? Round your answer to the nearest integer.
+
+\textbf{(A)} $399$ \qquad \textbf{(B)} $414$ \qquad \textbf{(C)} $420$ \qquad \textbf{(D)} $444$ \qquad \textbf{(E)} $459$
+  \vspace{1cm}
+  \item The coordinates of $\triangle ABC$ are $A(5, 7)$, $B(11, 7)$, $C(3, y)$, with $y > 7$. The area of $\triangle ABC$ is $12$. What is the value of $y$?
+
+% \begin{tikzpicture}[scale=0.6]
+%   \draw (5,7) -- (11,7) -- (3,11) -- cycle;
+%   \node[below] at (5,7) {$A(5,7)$};
+%   \node[below] at (11,7) {$B(11,7)$};
+%   \node[left] at (3,11) {$C(3,y)$};
+% \end{tikzpicture}
+
+\textbf{(A)} $8$ \qquad \textbf{(B)} $9$ \qquad \textbf{(C)} $10$ \qquad \textbf{(D)} $11$ \qquad \textbf{(E)} $12$
+  \vspace{1cm}
+  \item Rohan keeps a total of 90 guppies in 4 fish tanks.
+
+There is 1 more guppy in the 2nd tank than the 1st tank.\\
+There are 2 more guppies in the 3rd tank than the 2nd tank.\\
+There are 3 more guppies in the 4th tank than the 3rd tank.
+
+How many guppies are in the 4th tank?
+
+\textbf{(A)} $20$ \qquad \textbf{(B)} $21$ \qquad \textbf{(C)} $23$ \qquad \textbf{(D)} $24$ \qquad \textbf{(E)} $26$
+  \vspace{1cm}
+  \item Buzz Bunny is hopping up and down a set of stairs, one step at a time. In how many ways can Buzz start on the ground, make a sequence of $6$ hops, and end up back on the ground? (For example, one sequence of hops is up-up-down-down-up-down.)
+
+\textbf{(A)} $4$ \qquad \textbf{(B)} $5$ \qquad \textbf{(C)} $6$ \qquad \textbf{(D)} $8$ \qquad \textbf{(E)} $12$
+  \vspace{1cm}
+  \item The one-way routes connecting towns $A$, $M$, $C$, $X$, $Y$, and $Z$ are shown in the figure below (not drawn to scale). The distances in kilometers along each route are marked. Traveling along these routes, what is the shortest distance from $A$ to $Z$ in kilometers?
+
+% \begin{tikzpicture}[scale=1.6]
+%   \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (A) at (0,0) {$A$};
+%   \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (M) at (2,0) {$M$};
+%   \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (X) at (1,1) {$X$};
+%   \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (Y) at (3,1) {$Y$};
+%   \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (C) at (4,0) {$C$};
+%   \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (Z) at (6,0) {$Z$};
+%   \draw[->] (A) -- node[below] {$8$} (M);
+%   \draw[->] (A) -- node[below right] {$5$} (X);
+%   \draw[->] (X) -- node[below left] {$2$} (M);
+%   \draw[->] (X) -- node[below] {$10$} (Y);
+%   \draw[->] (M) -- node[below right] {$6$} (Y);
+%   \draw[->] (M) -- node[below] {$14$} (C);
+%   \draw[->] (Y) -- node[below left] {$5$} (C);
+%   \draw[->] (C) -- node[below] {$10$} (Z);
+%   \draw[->] (Y) -- node[above right] {$17$} (Z);
+%   \draw[->] (M.-45) .. controls (3,-0.9) and (5,-0.9) .. node[below] {$25$} (Z.-135);
+% \end{tikzpicture}
+
+\textbf{(A)} $28$ \qquad \textbf{(B)} $29$ \qquad \textbf{(C)} $30$ \qquad \textbf{(D)} $31$ \qquad \textbf{(E)} $32$
+  \vspace{1cm}
+  \item Let the letters $F$, $L$, $Y$, $B$, $U$, $G$ represent different digits. Suppose $\underline{F}\underline{L}\underline{Y}\underline{F}\underline{L}\underline{Y}$ is the largest number that satisfies the equation
+$$8 \cdot \underline{F}\underline{L}\underline{Y}\underline{F}\underline{L}\underline{Y} = \underline{B}\underline{U}\underline{G}\underline{B}\underline{U}\underline{G}.$$
+What is the value of $\underline{F}\underline{L}\underline{Y} + \underline{B}\underline{U}\underline{G}$?
+
+\textbf{(A)} $1089$ \qquad \textbf{(B)} $1098$ \qquad \textbf{(C)} $1107$ \qquad \textbf{(D)} $1116$ \qquad \textbf{(E)} $1125$
+  \vspace{1cm}
+  \item Minh enters the numbers from 1 to 81 in a $9\times9$ grid in some order. She calculates the product of the numbers in each row and column. What is the least number of rows and columns that could have a product divisible by 3?
+
+\textbf{(A)} $8$ \qquad \textbf{(B)} $9$ \qquad \textbf{(C)} $10$ \qquad \textbf{(D)} $11$ \qquad \textbf{(E)} $12$
+  \vspace{1cm}
+  \item A chess king is said to ``attack'' all squares one step away from it (basically any square right next to it in any direction), horizontally, vertically, or diagonally. For instance, a king on the center square of a $3 \times 3$ grid attacks all $8$ other squares, as shown below. Suppose a white king and a black king are placed on different squares of a $3 \times 3$ grid so that they do not attack each other. In how many ways can this be done?
+
+% \begin{tikzpicture}[scale=1]
+%   \draw (0,0) grid (3,3);
+%   \node at (1.5,1.5) {$K$};
+%   \draw[->] (1.245,1.245) -- (0.5,0.5);
+%   \draw[->] (1.14,1.5) -- (0.5,1.5);
+%   \draw[->] (1.245,1.755) -- (0.5,2.5);
+%   \draw[->] (1.5,1.86) -- (1.5,2.5);
+%   \draw[->] (1.755,1.755) -- (2.5,2.5);
+%   \draw[->] (1.86,1.5) -- (2.5,1.5);
+%   \draw[->] (1.755,1.245) -- (2.5,0.5);
+%   \draw[->] (1.5,1.14) -- (1.5,0.5);
+% \end{tikzpicture}
+
+\textbf{(A)} $20$ \qquad \textbf{(B)} $24$ \qquad \textbf{(C)} $27$ \qquad \textbf{(D)} $28$ \qquad \textbf{(E)} $32$
+  \vspace{1cm}
+  \item Three concentric circles centered at $O$ have radii of $1$, $2$, and $3$. Points $B$ and $C$ lie on the largest circle. The region between the two smaller circles is shaded, as is the portion of the region between the two larger circles bounded by central angle $BOC$, as shown in the figure below. Suppose the shaded and unshaded regions are equal in area. What is the measure of $\angle BOC$ in degrees?
+
+% \begin{tikzpicture}[scale=0.65]
+%   \draw (0,0) circle (3);
+%   \filldraw[fill=gray!30, draw=black] (0,0) -- (-54:3) arc (-54:54:3) -- cycle;
+%   \filldraw[fill=gray!30, draw=black] (0,0) circle (2);
+%   \filldraw[fill=white, draw=black] (0,0) circle (1);
+%   \draw (54:3) -- (0,0) -- (-54:3);
+%   \node[left] at (0,0) {$O$};
+%   \node[above right] at (54:3) {$B$};
+%   \node[below right] at (-54:3) {$C$};
+% \end{tikzpicture}
+
+\textbf{(A)} $108$ \qquad \textbf{(B)} $120$ \qquad \textbf{(C)} $135$ \qquad \textbf{(D)} $144$ \qquad \textbf{(E)} $150$
+  \vspace{1cm}
+  \item Jordan owns 15 pairs of sneakers. Three fifths of the pairs are red and the rest are white. Two thirds of the pairs are high-top and the rest are low-top. The red high-top sneakers make up a fraction of the collection. What is the least possible value of this fraction?
+
+% Original decorative PNG (2024_AMC_8_-19.png) omitted.
+
+\textbf{(A)} $0$ \qquad \textbf{(B)} $\dfrac{1}{5}$ \qquad \textbf{(C)} $\dfrac{4}{15}$ \qquad \textbf{(D)} $\dfrac{1}{3}$ \qquad \textbf{(E)} $\dfrac{2}{5}$
+  \vspace{1cm}
+  \item Any three vertices of the cube $PQRSTUVW,$ shown in the figure below, can be connected to form a triangle. (For example, vertices $P, Q,$ and $R$ can be connected to form $\triangle PQR.$) How many of these triangles are equilateral and contain $P$ as a vertex?
+
+% \begin{tikzpicture}[scale=0.09]
+%   \coordinate (P) at (0,30);
+%   \coordinate (Q) at (30,30);
+%   \coordinate (R) at (40,40);
+%   \coordinate (S) at (10,40);
+%   \coordinate (T) at (10,10);
+%   \coordinate (U) at (40,10);
+%   \coordinate (V) at (30,0);
+%   \coordinate (W) at (0,0);
+%   \draw (W) -- (V) -- (Q) -- (P) -- cycle;
+%   \draw (T) -- (U) -- (R) -- (S) -- cycle;
+%   \draw (W) -- (T) (P) -- (S) (V) -- (U) (Q) -- (R);
+%   \foreach \pt in {P,Q,R,S,T,U,V,W} \fill (\pt) circle[radius=1.8pt];
+%   \node[above left] at (P) {$P$};
+%   \node[above left] at (Q) {$Q$};
+%   \node[above right] at (R) {$R$};
+%   \node[above] at (S) {$S$};
+%   \node[above right] at (T) {$T$};
+%   \node[above right] at (U) {$U$};
+%   \node[below right] at (V) {$V$};
+%   \node[below left] at (W) {$W$};
+% \end{tikzpicture}
+
+\textbf{(A)} $0$ \qquad \textbf{(B)} $1$ \qquad \textbf{(C)} $2$ \qquad \textbf{(D)} $3$ \qquad \textbf{(E)} $6$
+  \vspace{1cm}
+  \item A group of frogs (called an army) is living in a tree. A frog turns green when in the shade and yellow when in the sun. Initially the ratio of green to yellow frogs was $3:1$. Then 3 green frogs moved to the sunny side and 5 yellow frogs moved to the shady side. Now the ratio is $4:1$. What is the difference between the number of green frogs and yellow frogs now?
+
+\textbf{(A)} $10$ \qquad \textbf{(B)} $12$ \qquad \textbf{(C)} $16$ \qquad \textbf{(D)} $20$ \qquad \textbf{(E)} $24$
+  \vspace{1cm}
+  \item A roll of tape is $4$ inches in diameter and is wrapped around a ring that is $2$ inches in diameter. A cross section of the tape is shown in the figure below. The tape is $0.015$ inches thick. If the tape is completely unrolled, approximately how long would it be? Round your answer to the nearest $100$ inches.
+
+% \begin{tikzpicture}[scale=0.9]
+%   \filldraw[fill=gray!50, draw=black] (0,0) circle (2);
+%   \filldraw[fill=white, draw=black] (0,0) circle (1);
+%   \draw (-2,-2.6) -- (-2,-2.4) (2,-2.6) -- (2,-2.4);
+%   \draw (-2,-2.5) -- node[fill=white, inner sep=2pt] {4 in.} (2,-2.5);
+%   \draw[<->] (-1,0) -- node[above] {2 in.} (1,0);
+%   \draw (2,0) -- (2,-1.3);
+% \end{tikzpicture}
+
+\textbf{(A)} $300$ \qquad \textbf{(B)} $600$ \qquad \textbf{(C)} $1200$ \qquad \textbf{(D)} $1500$ \qquad \textbf{(E)} $1800$
+  \vspace{1cm}
+  \item Rodrigo has a very large sheet of graph paper. First he draws a line segment connecting point $(0,4)$ to point $(2,0)$ and colors the $4$ cells whose interiors intersect the segment, as shown below. Next Rodrigo draws a line segment connecting point $(2000,3000)$ to point $(5000,8000)$. How many cells will he color this time?
+
+% \begin{tikzpicture}[scale=0.6]
+%   \draw[gray!35] (-1,-1) grid (5,5);
+%   \filldraw[fill=gray!35, draw=gray] (0,3) rectangle (1,4);
+%   \filldraw[fill=gray!35, draw=gray] (0,2) rectangle (1,3);
+%   \filldraw[fill=gray!35, draw=gray] (1,1) rectangle (2,2);
+%   \filldraw[fill=gray!35, draw=gray] (1,0) rectangle (2,1);
+%   \draw[->] (-1,0) -- (5,0);
+%   \draw[->] (0,-1) -- (0,5);
+%   \draw (0,4) -- (2,0);
+%   \fill (0,4) circle[radius=1.8pt] node[above left] {$(0,4)$};
+%   \fill (2,0) circle[radius=1.8pt] node[below right] {$(2,0)$};
+% \end{tikzpicture}
+
+\textbf{(A)} $6000$ \qquad \textbf{(B)} $6500$ \qquad \textbf{(C)} $7000$ \qquad \textbf{(D)} $7500$ \qquad \textbf{(E)} $8000$
+  \vspace{1cm}
+  \item Jean made a piece of stained glass art in the shape of two mountains, as shown in the figure below. One mountain peak is $8$ feet high and the other peak is $12$ feet high. Each peak forms a $90^\circ$ angle, and the straight sides of the mountains form $45^\circ$ with the ground. The artwork has an area of $183$ square feet. The sides of the mountains meet at an intersection point near the center of the artwork, $h$ feet above the ground. What is the value of $h$?
+
+% \begin{tikzpicture}[scale=0.25]
+%   \filldraw[fill=gray!40, draw=black] (0,0) -- (8,8) -- (11,5) -- (18,12) -- (30,0) -- cycle;
+%   \draw (-1,0) -- (-1,8) (-1.4,0) -- (-0.6,0) (-1.4,8) -- (-0.6,8);
+%   \node[left] at (-1,4) {$8$};
+%   \draw[dashed] (-1,8) -- (8,8);
+%   \draw (31,0) -- (31,12) (30.6,0) -- (31.4,0) (30.6,12) -- (31.4,12);
+%   \node[right] at (31,6) {$12$};
+%   \draw[dashed] (31,12) -- (18,12);
+%   \node[above right] at (1.3,0.1) {$45^{\circ}$};
+%   \node[above left] at (28.7,0.1) {$45^{\circ}$};
+%   \draw (8,8) -- (7.3,7.3) -- (8,6.6) -- (8.7,7.3) -- cycle;
+%   \draw (18,12) -- (17.3,11.3) -- (18,10.6) -- (18.7,11.3) -- cycle;
+%   \draw[dashed] (11,5) -- (11,0);
+%   \node[right] at (11,2.5) {$h$};
+% \end{tikzpicture}
+
+\textbf{(A)} $4$ \qquad \textbf{(B)} $5$ \qquad \textbf{(C)} $4\sqrt{2}$ \qquad \textbf{(D)} $6$ \qquad \textbf{(E)} $5\sqrt{2}$
+  \vspace{1cm}
+  \item A small airplane has $4$ rows of seats with $3$ seats in each row. Eight passengers have boarded the plane and are distributed randomly among the seats. A married couple is next to board. What is the probability there will be 2 adjacent seats in the same row for the couple?
+
+% Multiple-choice options (A)-(E) were missing from the pasted text.
+  \vspace{1cm}
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,14 @@
+Sergei skated around an ice rink, gliding along different paths. The gray lines in the figures below show four of the paths labeled $P$, $Q$, $R$, and $S$. What is the sorted order of the four paths from shortest to longest?
+
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \foreach \x/\lbl in {0/P, 3.6/Q, 7.2/R, 10.8/S}{
+    \draw[rounded corners=6pt, dashed] (\x,0) rectangle (\x+2.8,1.9);
+    \node[below] at (\x+1.4,-0.1) {$\lbl$};
+  }
+\end{tikzpicture}
+\end{center}
+
+\textbf{(A)} $P, Q, R, S$ \qquad \textbf{(B)} $P, R, S, Q$ \qquad \textbf{(C)} $Q, S, P, R$ \qquad \textbf{(D)} $R, P, S, Q$ \qquad \textbf{(E)} $R, S, P, Q$
+  \vspace{1cm}

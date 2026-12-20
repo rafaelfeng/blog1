@@ -1,0 +1,25 @@
+The one-way routes connecting towns $A$, $M$, $C$, $X$, $Y$, and $Z$ are shown in the figure below (not drawn to scale). The distances in kilometers along each route are marked. Traveling along these routes, what is the shortest distance from $A$ to $Z$ in kilometers?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.6]
+  \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (A) at (0,0) {$A$};
+  \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (M) at (2,0) {$M$};
+  \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (X) at (1,1) {$X$};
+  \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (Y) at (3,1) {$Y$};
+  \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (C) at (4,0) {$C$};
+  \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (Z) at (6,0) {$Z$};
+  \draw[->] (A) -- node[below] {$8$} (M);
+  \draw[->] (A) -- node[below right] {$5$} (X);
+  \draw[->] (X) -- node[below left] {$2$} (M);
+  \draw[->] (X) -- node[below] {$10$} (Y);
+  \draw[->] (M) -- node[below right] {$6$} (Y);
+  \draw[->] (M) -- node[below] {$14$} (C);
+  \draw[->] (Y) -- node[below left] {$5$} (C);
+  \draw[->] (C) -- node[below] {$10$} (Z);
+  \draw[->] (Y) -- node[above right] {$17$} (Z);
+  \draw[->] (M.-45) .. controls (3,-0.9) and (5,-0.9) .. node[below] {$25$} (Z.-135);
+\end{tikzpicture}
+\end{center}
+
+\textbf{(A)} $28$ \qquad \textbf{(B)} $29$ \qquad \textbf{(C)} $30$ \qquad \textbf{(D)} $31$ \qquad \textbf{(E)} $32$
+  \vspace{1cm}
