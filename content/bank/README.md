@@ -13,6 +13,8 @@ di baris komentar:
 %   kompetisi: IMO
 %   tahun: 2019
 %   nomor: 1
+%   babak: Final             # babak, bila ada (Penyisihan, Final, Hari 1, ...)
+%   peserta: beregu          # individu | beregu: kontes perorangan dan beregu dari kompetisi yang sama
 %   url: https://...         # tautan ke sumber asli
 %   penulis: ...             # penulis atau pengusul soal, bila diketahui
 %   atribusi: ...            # wajib, tampil di bawah soal
@@ -69,7 +71,7 @@ menambah kompetisi atau mengatur tingkatnya. Bintang di situs mengikuti tingkat:
   ```
 
   Kolom: `id`, `label`, `atribusi`, `lisensi`, `soal` (wajib), dan `kompetisi`, `tahun`,
-  `nomor`, `babak`, `negara`, `url`, `penulis`, `petunjuk` (daftar; di CSV dipisah `||`),
+  `nomor`, `babak`, `peserta` (individu/beregu), `negara`, `url`, `penulis`, `petunjuk` (daftar; di CSV dipisah `||`),
   `solusi`, `jawaban`, `topik`, `tingkat`, `jenis`, `status`. Nama kolom Inggris (`source`,
   `attribution`, `license`, `statement`, ...) juga diterima. Contoh: `contoh-impor.json`.
 

@@ -196,7 +196,8 @@ async function processBatch(dir, { again, terbit, gemini }) {
     for (const o of olds) {
       if (used.has(o)) continue;
       // another round of the same contest is another problem, unless the text is nearly the same
-      const otherRound = (o.meta.sumber || {}).babak && d.meta.sumber.babak && String(o.meta.sumber.babak) !== String(d.meta.sumber.babak);
+      const r0 = Bank.roundName(o.meta.sumber), r1 = Bank.roundName(d.meta.sumber);
+      const otherRound = r0 && r1 && r0 !== r1;
       if (otherRound && Intake.similarity(o.statement, d.statement) < 0.8) continue;
       const same = String((o.meta.sumber || {}).nomor || '') === String(d.meta.sumber.nomor || '').replace(/^\D+\s/, '');
       // an old conversion could be badly garbled: with the same number, less overlap is enough
@@ -288,12 +289,31 @@ function renameInHarian(map) {
   if (out !== txt) fs.writeFileSync(f, out);
 }
 
+// what the Masukan Action has to install for the batches waiting: "pdf" (a batch not converted
+// yet: PDF tools, OCR and LaTeX), "latex" (drafts from the editor with TikZ to compile),
+// "node" (drafts from the editor to check, formulas only) or "tidak" (nothing to do)
+function plan() {
+  if (!fs.existsSync(MASUK)) return 'tidak';
+  let need = 'tidak';
+  for (const d of fs.readdirSync(MASUK).map((x) => path.join(MASUK, x))) {
+    if (!fs.statSync(d).isDirectory() || !fs.existsSync(path.join(d, 'sumber.yml'))) continue;
+    const h = path.join(d, 'hasil.json');
+    if (!fs.existsSync(h)) return 'pdf';
+    const r = JSON.parse(fs.readFileSync(h, 'utf8'));
+    if (r.dicek) continue;
+    const tikz = (r.draf || []).some((x) => x.file && fs.existsSync(path.join(ROOT, x.file)) && /\\begin\{tikzpicture\}/.test(fs.readFileSync(path.join(ROOT, x.file), 'utf8')));
+    need = tikz ? 'latex' : need === 'latex' ? 'latex' : 'node';
+  }
+  return need;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const again = args.includes('--ulang');
   const terbit = args.includes('--terbit');
   const gemini = args.includes('--gemini=off') ? 'off' : 'auto';
   const name = args.find((a) => !a.startsWith('--'));
+  if (args.includes('--rencana')) { console.log(plan()); return; }
   if (!fs.existsSync(MASUK)) { console.log('Belum ada content/bank/masuk/.'); return; }
   const dirs = name
     ? [fs.existsSync(name) ? path.resolve(name) : path.join(MASUK, name)]

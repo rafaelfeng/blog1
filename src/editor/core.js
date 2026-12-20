@@ -91,23 +91,38 @@
     },
     // several files in ONE commit (Git Data API). files: [{ path, text }, { path, base64 } or { path, delete: true }]
     commitFiles: function (files, message) {
+      // Text goes straight into the tree (one request for any number of files); only binary
+      // files (PDF) need a blob first. If master moved meanwhile (the Masukan Action or another
+      // save pushed), the same changes are put on top of the new head and tried again.
       var ref = '/git/ref/heads/' + encodeURIComponent(CONFIG.branch);
-      var head;
-      return Store.api(ref).then(function (r) {
-        head = r.object.sha;
-        return Store.api('/git/commits/' + head);
-      }).then(function (c) {
-        return Promise.all(files.map(function (f) {
-          // { path, delete: true } removes the file in the same commit
-          if (f.delete) return Promise.resolve({ path: f.path, mode: '100644', type: 'blob', sha: null });
-          return Store.api('/git/blobs', { method: 'POST', body: { content: f.base64 || b64encode(f.text), encoding: 'base64' } })
-            .then(function (b) { return { path: f.path, mode: '100644', type: 'blob', sha: b.sha }; });
-        })).then(function (tree) { return Store.api('/git/trees', { method: 'POST', body: { base_tree: c.tree.sha, tree: tree } }); });
-      }).then(function (t) {
-        return Store.api('/git/commits', { method: 'POST', body: { message: message, tree: t.sha, parents: [head] } });
-      }).then(function (c) {
-        return Store.api('/git/refs/heads/' + encodeURIComponent(CONFIG.branch), { method: 'PATCH', body: { sha: c.sha } }).then(function () { return c; });
-      });
+      var blobs = Promise.all(files.map(function (f) {
+        if (f.delete) return { path: f.path, mode: '100644', type: 'blob', sha: null };
+        if (f.base64 === undefined) return { path: f.path, mode: '100644', type: 'blob', content: f.text };
+        return Store.api('/git/blobs', { method: 'POST', body: { content: f.base64, encoding: 'base64' } })
+          .then(function (b) { return { path: f.path, mode: '100644', type: 'blob', sha: b.sha }; });
+      }));
+      function attempt(left) {
+        var head, atRef = false;
+        return Store.api(ref).then(function (r) {
+          head = r.object.sha;
+          return Promise.all([Store.api('/git/commits/' + head), blobs]);
+        }).then(function (x) {
+          return Store.api('/git/trees', { method: 'POST', body: { base_tree: x[0].tree.sha, tree: x[1] } });
+        }).then(function (t) {
+          return Store.api('/git/commits', { method: 'POST', body: { message: message, tree: t.sha, parents: [head] } });
+        }).then(function (c) {
+          atRef = true;
+          return Store.api('/git/refs/heads/' + encodeURIComponent(CONFIG.branch), { method: 'PATCH', body: { sha: c.sha } }).then(function () { return c; });
+        }).catch(function (e) {
+          // 422 "Update is not a fast forward": someone pushed between our read and our write;
+          // no status: the network dropped; 5xx: GitHub hiccup
+          if (left > 0 && ((atRef && e.status === 422) || e.status === 409 || !e.status || e.status >= 500)) {
+            return new Promise(function (ok) { setTimeout(ok, 700 + Math.random() * 800); }).then(function () { return attempt(left - 1); });
+          }
+          throw e;
+        });
+      }
+      return attempt(4);
     },
     whoami: function () {
       return fetch('https://api.github.com/user', { headers: { Authorization: 'Bearer ' + Store.token() } }).then(function (r) {

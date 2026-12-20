@@ -35,22 +35,40 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - run: npm ci
+      # What is waiting decides what to install: a PDF needs poppler, OCR, Python and LaTeX
+      # (~1 minute); drafts the editor converted need LaTeX only when they have TikZ, and
+      # nothing at all otherwise (the editor already checked their formulas).
+      - name: Plan
+        id: plan
+        env:
+          BATCH: ${{ inputs.batch }}
+        run: |
+          if [ -n "$BATCH" ]; then need=pdf; else need=$(node scripts/intake.js --rencana); fi
+          echo "need=$need" >> "$GITHUB_OUTPUT"
+          echo "Perlu: $need"
       - uses: actions/setup-python@v5
+        if: steps.plan.outputs.need == 'pdf'
         with:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: scripts/requirements.txt
       # poppler: PDF pages and pictures; tesseract: scans without Gemini; LaTeX + dvisvgm: every TikZ
       # picture of a draft is compiled here (bad ones are flagged), and Gemini's redraws are checked
-      - run: |
+      - if: steps.plan.outputs.need == 'pdf'
+        run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ind \
             texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-pictures \
             texlive-science texlive-fonts-recommended dvisvgm ghostscript
-      # PDF reader that recovers Word formulas and pictures (scripts/pdf2tex.py)
-      - run: pip install --quiet -r scripts/requirements.txt
-      - run: npm ci
+          pip install --quiet -r scripts/requirements.txt
+      - if: steps.plan.outputs.need == 'latex'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends texlive-latex-base texlive-latex-recommended \
+            texlive-latex-extra texlive-pictures texlive-science texlive-fonts-recommended dvisvgm ghostscript
       - name: Convert new batches
+        if: steps.plan.outputs.need != 'tidak'
         run: |
           if [ -n "$BATCH" ]; then
             node scripts/intake.js "$BATCH" --ulang $([ "$TERBIT" = "true" ] && echo --terbit)
@@ -66,6 +84,7 @@ jobs:
           GEMINI_MODEL_GAMBAR: ${{ vars.GEMINI_MODEL_GAMBAR }}
       - name: Commit drafts
         id: commit
+        if: steps.plan.outputs.need != 'tidak'
         run: |
           git add content/bank tikz-cache
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi

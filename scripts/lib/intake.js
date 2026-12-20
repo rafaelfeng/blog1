@@ -164,35 +164,56 @@
     body = expandMacros(body, macros);
     body = body.replace(/\\(?:maketitle|tableofcontents)\b/g, '').replace(/\\(?:title|author|date)\{[^}]*\}/g, '');
 
-    var items = [];
-    var envs = envBodies(body, PROB_ENVS.concat(SOL_ENVS));
-    if (envs.some(function (e) { return PROB_ENVS.indexOf(e.name) >= 0; })) {
-      envs.forEach(function (e) {
-        if (PROB_ENVS.indexOf(e.name) >= 0) items.push({ statement: e.body, solution: '', nomor: (/\d+|[ACGN]\d+/.exec(e.opt) || [null])[0] });
-        else if (items.length) items[items.length - 1].solution += (items[items.length - 1].solution ? '\n\n' : '') + e.body;
-      });
-      notes.push('dipisah menurut lingkungan \\begin{' + envs[0].name + '}');
-    } else {
-      var lists = envBodies(body, ['enumerate']);
-      var heads = /\\(?:section|subsection|subsubsection|paragraph)\*?\{\s*(?:Problem|Soal|Question|Masalah)\s*(?:No\.?\s*)?([A-Z]?\d+)[^}]*\}|\\textbf\{\s*(?:Problem|Soal)\s*([A-Z]?\d+)\.?\s*\}/g;
-      if (heads.test(body)) {
-        heads.lastIndex = 0;
-        var marks = [], m;
-        while ((m = heads.exec(body))) marks.push({ at: m.index, end: heads.lastIndex, nomor: m[1] || m[2] });
-        marks.forEach(function (mk, i) {
-          var chunk = body.slice(mk.end, i + 1 < marks.length ? marks[i + 1].at : body.length);
-          var sp = splitSolution(chunk);
-          items.push({ statement: sp.statement, solution: sp.solution, nomor: mk.nomor });
+    function itemsOf(body) {
+      var items = [];
+      var envs = envBodies(body, PROB_ENVS.concat(SOL_ENVS));
+      if (envs.some(function (e) { return PROB_ENVS.indexOf(e.name) >= 0; })) {
+        envs.forEach(function (e) {
+          if (PROB_ENVS.indexOf(e.name) >= 0) items.push({ statement: e.body, solution: '', nomor: (/\d+|[ACGN]\d+/.exec(e.opt) || [null])[0] });
+          else if (items.length) items[items.length - 1].solution += (items[items.length - 1].solution ? '\n\n' : '') + e.body;
         });
-        notes.push('dipisah menurut judul "Problem N" / "Soal N"');
-      } else if (lists.length) {
-        var big = lists.sort(function (a, b) { return b.body.length - a.body.length; })[0];
-        topLevelItems(big.body).forEach(function (it, i) { var sp = splitSolution(it); items.push({ statement: sp.statement, solution: sp.solution, nomor: String(i + 1) }); });
-        notes.push('dipisah menurut \\item di daftar bernomor');
+        notes.push('dipisah menurut lingkungan \\begin{' + envs[0].name + '}');
       } else {
-        // no structure: fall back to the plain-text splitter on the TeX body
-        return fromText(body, { tex: true });
+        var lists = envBodies(body, ['enumerate']);
+        var heads = /\\(?:section|subsection|subsubsection|paragraph)\*?\{\s*(?:Problem|Soal|Question|Masalah)\s*(?:No\.?\s*)?([A-Z]?\d+)[^}]*\}|\\textbf\{\s*(?:Problem|Soal)\s*([A-Z]?\d+)\.?\s*\}/g;
+        if (heads.test(body)) {
+          heads.lastIndex = 0;
+          var marks = [], m;
+          while ((m = heads.exec(body))) marks.push({ at: m.index, end: heads.lastIndex, nomor: m[1] || m[2] });
+          marks.forEach(function (mk, i) {
+            var chunk = body.slice(mk.end, i + 1 < marks.length ? marks[i + 1].at : body.length);
+            var sp = splitSolution(chunk);
+            items.push({ statement: sp.statement, solution: sp.solution, nomor: mk.nomor });
+          });
+          notes.push('dipisah menurut judul "Problem N" / "Soal N"');
+        } else if (lists.length) {
+          var big = lists.sort(function (a, b) { return b.body.length - a.body.length; })[0];
+          topLevelItems(big.body).forEach(function (it, i) { var sp = splitSolution(it); items.push({ statement: sp.statement, solution: sp.solution, nomor: String(i + 1) }); });
+          notes.push('dipisah menurut \\item di daftar bernomor');
+        } else {
+          // no structure: fall back to the plain-text splitter on the TeX body
+          return null;
+        }
       }
+      return items;
+    }
+    // several rounds in one file (\section*{... Individual Contest}, \section*{... Team Contest}):
+    // each section's problems keep their own year, round and individual/team
+    var items = [];
+    var parts = sectionsOf(body);
+    if (parts.length >= 2) {
+      parts.forEach(function (sc) {
+        var its = itemsOf(sc.body);
+        if (!its || !its.length) return;
+        var info = sectionInfo(sc.title);
+        its.forEach(function (it) { it.section = info; items.push(it); });
+      });
+      if (items.length) notes.push(parts.length + ' bagian (\\section) dibaca terpisah');
+    }
+    if (!items.length) {
+      var all = itemsOf(body);
+      if (!all) return fromText(body, { tex: true });
+      items = all;
     }
     var problems = items.map(function (it) {
       var hints = [];
@@ -207,9 +228,31 @@
           re.lastIndex = mm.index;
         }
       });
-      return finish({ nomor: it.nomor, statement: houseStyleTex(st), solution: houseStyleTex(it.solution), hints: hints, original: it.statement.trim() + (it.solution ? '\n\n--- solusi ---\n' + it.solution.trim() : ''), tex: true });
+      var fin = finish({ nomor: it.nomor, statement: houseStyleTex(st), solution: houseStyleTex(it.solution), hints: hints, original: it.statement.trim() + (it.solution ? '\n\n--- solusi ---\n' + it.solution.trim() : ''), tex: true });
+      if (it.section) fin.section = it.section;
+      return fin;
     });
-    return { problems: problems, notes: notes };
+    return { problems: problems, notes: notes.filter(function (n, i) { return notes.indexOf(n) === i; }) };
+  }
+  // \section headings that name a round (not "Problem 3"), with the text under each
+  function sectionsOf(body) {
+    var re = /\\section\*?\s*\{/g, m, out = [];
+    while ((m = re.exec(body))) {
+      var g = readGroup(body, re.lastIndex - 1);
+      if (!g) break;
+      var title = g[0].replace(/\\[a-zA-Z]+\s*/g, ' ').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
+      if (/^(?:Problem|Soal|Question|Masalah)\s*(?:No\.?\s*)?[A-Z]?\d+\b/i.test(title)) return [];
+      out.push({ title: title, at: m.index, start: g[1] });
+      re.lastIndex = g[1];
+    }
+    return out.map(function (x, i) { return { title: x.title, body: body.slice(x.start, i + 1 < out.length ? out[i + 1].at : body.length) }; });
+  }
+  function sectionInfo(title) {
+    var so = sectionOf(title) || {};
+    var y = /\b(19[5-9]\d|20[0-4]\d)\b/.exec(title);
+    var b = so.babak;
+    if (!b) { var bk = /\b(penyisihan|semi ?final|final|hari (?:1|2)|day [12])\b/i.exec(title); if (bk) b = /semi/i.test(bk[1]) ? 'Semifinal' : /day/i.test(bk[1]) ? 'Hari ' + bk[1].slice(-1) : bk[1].charAt(0).toUpperCase() + bk[1].slice(1).toLowerCase(); }
+    return { tahun: so.tahun || (y ? Number(y[1]) : null), babak: b || null, bagian: so.bagian || null, peserta: pesertaOf(title), judul: title };
   }
   // a picture left in comments ("% \\begin{tikzpicture}" ... "% \\end{tikzpicture}", as some
   // exporters write them) is still the problem's picture: take it out of the comments
@@ -590,7 +633,7 @@
     if (/(gambar|figure|diagram|pictured|shown below|di bawah ini|berikut ini)/i.test(plain) && !/\\begin\{tikzpicture\}|\\includegraphics/.test(p.statement)) flags.push('gambar');
     if (p.statement.replace(/\s/g, '').length < 25) flags.push('pendek');
     if (!balanced(p.statement) || !balanced(p.solution)) flags.push('kurung');
-    if (/\\(?!(?:frac|dfrac|tfrac|sqrt|le|ge|ne|cdot|times|div|angle|triangle|pi|infty|in|notin|sum|prod|equiv|pmod|bmod|mod|lfloor|rfloor|lceil|rceil|cap|cup|subset|subseteq|to|forall|exists|pm|mp|dots|ldots|cdots|parallel|perp|sim|cong|approx|mid|nmid|circ|mathbb|mathrm|text|textbf|textit|emph|left|right|big|Big|alpha|beta|gamma|delta|varepsilon|epsilon|theta|lambda|mu|sigma|tau|varphi|phi|omega|Gamma|Delta|Omega|rho|psi|chi|xi|eta|zeta|kappa|nu|emptyset|Rightarrow|Leftrightarrow|implies|iff|overline|underline|binom|gcd|lcm|log|ln|sin|cos|tan|max|min|operatorname|quad|qquad|item|begin|end|label|ref|cdotp|vdots|ddots|hat|bar|vec|dot|ell|prime|neq|leq|geq|over|choose|displaystyle|tfrac|boxed|square|blacksquare|qed|not|setminus|times|oplus|otimes|Box|lvert|rvert|lVert|rVert|langle|rangle|backslash|mathcal|mathfrak|mathbf|textrm|hline|hfill|qquad|par|\\|,|;|!|\{|\}|\[|\]|\(|\)|\s))[A-Za-z]+/.test((p.statement + p.solution).replace(/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g, ''))) flags.push('makro');
+    if (/\\(?!(?:frac|dfrac|tfrac|sqrt|le|ge|ne|cdot|times|div|angle|triangle|pi|infty|in|notin|sum|prod|equiv|pmod|bmod|mod|lfloor|rfloor|lceil|rceil|cap|cup|subset|subseteq|to|forall|exists|pm|mp|dots|ldots|cdots|parallel|perp|sim|cong|approx|mid|nmid|circ|mathbb|mathrm|text|textbf|textit|emph|left|right|big|Big|alpha|beta|gamma|delta|varepsilon|epsilon|theta|lambda|mu|sigma|tau|varphi|phi|omega|Gamma|Delta|Omega|rho|psi|chi|xi|eta|zeta|kappa|nu|emptyset|Rightarrow|Leftrightarrow|implies|iff|overline|underline|binom|gcd|lcm|log|ln|sin|cos|tan|max|min|operatorname|quad|qquad|item|begin|end|label|ref|cdotp|vdots|ddots|hat|bar|vec|dot|ell|prime|neq|leq|geq|over|choose|displaystyle|tfrac|boxed|square|blacksquare|qed|not|setminus|times|oplus|otimes|Box|lvert|rvert|lVert|rVert|langle|rangle|backslash|mathcal|mathfrak|mathbf|textrm|hline|hfill|qquad|par|choices|hint|phantom|vphantom|hphantom|dfrac|widehat|overrightarrow|overleftrightarrow|cdotp|lt|gt|leqslant|geqslant|nleq|ngeq|varnothing|triangleq|measuredangle|square|aligned|\\|,|;|!|\{|\}|\[|\]|\(|\)|\s))[A-Za-z]+/.test((p.statement + p.solution).replace(/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g, ''))) flags.push('makro');
     if (/\(A\)[\s\S]*\(B\)[\s\S]*\(C\)[\s\S]*\(D\)/.test(p.statement)) flags.push('pilihan');
     var answer = '';
     var am = /(?:^|\n)\s*(?:Answer|Jawaban)\s*[:.]\s*(.+)$/i.exec(p.solution);
@@ -599,6 +642,8 @@
   }
 
   function convert(input) {
+    // text copied from a chat answer: drop the ```latex fences around each code block
+    input = Object.assign({}, input, { text: String(input.text || '').replace(/^[ \t]*```[a-zA-Z]*[ \t]*$/gm, '') });
     var kind = input.kind || (/\.tex$/i.test(input.name || '') || /\\begin\{|\\documentclass|\\item\b/.test(input.text) ? 'tex' : 'text');
     var res = kind === 'tex' ? fromTex(input.text) : fromText(input.text);
     res.kind = kind;
@@ -606,14 +651,22 @@
   }
 
   // id for a draft: "<kompetisi>-<tahun>-<babak>-<nomor>"
+  // individual and team contests of one competition are told apart by "peserta"
+  var PESERTA = { individu: 'Individu', beregu: 'Beregu' };
+  function pesertaOf(text) {
+    var l = String(text || '');
+    if (/\b(team|beregu|kelompok|group|relay)\b/i.test(l) || /\btim\b/i.test(l)) return 'beregu';
+    if (/\b(individual|individu|perorangan|perseorangan)\b/i.test(l)) return 'individu';
+    return null;
+  }
   function draftId(sheet, nomor, k, slug) {
-    var parts = [sheet.kompetisi || sheet.label || 'soal', sheet.tahun, sheet.babak, nomor || String(k + 1)].filter(function (x) { return x !== undefined && x !== null && x !== ''; });
+    var parts = [sheet.kompetisi || sheet.label || 'soal', sheet.tahun, sheet.babak, sheet.peserta, nomor || String(k + 1)].filter(function (x) { return x !== undefined && x !== null && x !== ''; });
     return slug(parts.join('-'));
   }
   // label shown on the site: "IMO 2019/1", "AIME 2020 I/7"
   function draftLabel(sheet, nomor, k) {
-    var head = [sheet.kompetisi, sheet.tahun, sheet.babak].filter(Boolean).join(' ');
-    return (head || 'Soal') + (head && !sheet.babak ? '/' : sheet.babak ? '/' : ' ') + (nomor || k + 1);
+    var head = [sheet.kompetisi, sheet.tahun, sheet.babak, PESERTA[sheet.peserta] || sheet.peserta].filter(Boolean).join(' ');
+    return (head || 'Soal') + (head ? '/' : ' ') + (nomor || k + 1);
   }
 
   // words of a statement, for duplicate checks
@@ -639,7 +692,7 @@
       res.problems.forEach(function (p) {
         var sheet0 = sheet;
         var sec = p.section || {};
-        var sh = Object.assign({}, sheet0, sec.tahun ? { tahun: sec.tahun } : {}, sec.babak ? { babak: sec.babak } : {});
+        var sh = Object.assign({}, sheet0, sec.tahun ? { tahun: sec.tahun } : {}, sec.babak ? { babak: sec.babak } : {}, sec.peserta ? { peserta: sec.peserta } : {});
         var nomor = p.nomor ? (sec.bagian ? sec.bagian.split(' ')[0] + ' ' + p.nomor : p.nomor) : p.nomor;
         var id = draftId(sh, nomor, k, opts.slug), base = id, n = 1;
         while (ids[id]) id = base + '-' + String.fromCharCode(97 + n++);
@@ -648,7 +701,7 @@
         (opts.existing || []).forEach(function (e) { if (e.statement && similarity(e.statement, p.statement) >= 0.8) flags.push('duplikat:' + e.id); });
         var sumber = {
           label: draftLabel(sh, nomor, k), kompetisi: sh.kompetisi, tahun: sh.tahun ? Number(sh.tahun) : undefined,
-          babak: sh.babak, nomor: nomor || undefined, negara: sheet.negara, url: sheet.url, diskusi: p.diskusi || undefined, penulis: sheet.penulis,
+          babak: sh.babak, peserta: sh.peserta || undefined, nomor: nomor || undefined, negara: sheet.negara, url: sheet.url, diskusi: p.diskusi || undefined, penulis: sheet.penulis,
           atribusi: sec.tahun && sheet.tahun && sec.tahun !== Number(sheet.tahun) ? String(sheet.atribusi || '').replace(String(sheet.tahun), String(sec.tahun)) : sheet.atribusi, lisensi: sheet.lisensi, asal: 'masuk/' + opts.batch + (res.file ? '/' + res.file : ''), ditambahkan: opts.today,
         };
         drafts.push({
@@ -693,11 +746,11 @@
     } else if (/\btst\b|pelatnas/.test(low) && /indonesia/.test(low)) {
       out.kompetisi = 'Indonesian TST'; out.negara = 'Indonesia';
     } else {
-      var c = /\b(AMC\s*(?:8|10|12)\s*[AB]?|AIME\s*(?:I{1,2})?|USAJMO|USAMO|IMO Shortlist|IMO|APMO|EGMO|JBMO|OMITS|Logika UI|KTOM|CMIMC|HMMT|PUMaC)\b/i.exec(hay);
+      var c = /\b(AMC\s*(?:8|10|12)\s*[AB]?|AIME\s*(?:I{1,2})?|USAJMO|USAMO|IMO Shortlist|IMO|APMO|EGMO|JBMO|OMITS|Logika UI|KTOM|CMIMC|HMMT|PUMaC|IWYMIC|TIMC|SEAMO|SASMO|HKIMO)\b/i.exec(hay);
       if (c) {
         var k = c[1].replace(/\s+/g, ' ').trim();
         var r = /^(AMC (?:8|10|12)) ?([AB])$/i.exec(k) || /^(AIME) (I{1,2})$/i.exec(k);
-        var NAMES = { 'logika ui': 'Logika UI', omits: 'OMITS ITS', 'imo shortlist': 'ISL', pumac: 'PUMaC' };
+        var NAMES = { 'logika ui': 'Logika UI', omits: 'OMITS ITS', 'imo shortlist': 'ISL', pumac: 'PUMaC', timc: 'IWYMIC' };
         if (r) { out.kompetisi = r[1].toUpperCase(); out.babak = r[2].toUpperCase(); } else out.kompetisi = NAMES[k.toLowerCase()] || k.toUpperCase();
         if (/^(Logika UI|OMITS ITS|KTOM)$/.test(out.kompetisi)) { out.negara = 'Indonesia'; out.bahasa = 'id'; }
         if (/^(AMC|AIME|USA)/i.test(out.kompetisi)) { out.negara = 'Amerika Serikat'; out.bahasa = 'en'; }
@@ -707,10 +760,12 @@
       var bk = /\b(penyisihan|semi ?final|final|hari (?:1|2|pertama|kedua)|day [12])\b/i.exec(hay);
       if (bk) out.babak = bk[1].charAt(0).toUpperCase() + bk[1].slice(1).toLowerCase();
     }
+    var ps = pesertaOf(hay);
+    if (ps) out.peserta = ps;
     if (out.kompetisi) out.atribusi = out.kompetisi + (out.tahun ? ' ' + out.tahun : '') + (out.babak && !/^(Provinsi|Nasional|Kabupaten\/Kota)$/.test(out.babak) ? ' ' + out.babak : '');
     out.judul = title.trim() || fname.trim();
     return out;
   }
 
-  return { guessSheet: guessSheet, makeDrafts: makeDrafts, similarity: similarity, convert: convert, fromTex: fromTex, fromText: fromText, unicodeToTex: unicodeToTex, wrapMath: wrapMath, houseStyleTex: houseStyleTex, draftId: draftId, draftLabel: draftLabel, FLAG_TEXT: FLAG_TEXT };
+  return { guessSheet: guessSheet, makeDrafts: makeDrafts, similarity: similarity, convert: convert, fromTex: fromTex, fromText: fromText, unicodeToTex: unicodeToTex, wrapMath: wrapMath, houseStyleTex: houseStyleTex, draftId: draftId, draftLabel: draftLabel, pesertaOf: pesertaOf, PESERTA: PESERTA, FLAG_TEXT: FLAG_TEXT };
 });
