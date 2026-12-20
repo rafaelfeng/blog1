@@ -1,0 +1,18 @@
+A circle of radius $12$ cm touches all four sides of a quadrilateral $ABCD$ with $AB$ parallel to $DC$. If $BC=25$ cm and the area of $ABCD$ is $648\text{ cm}^{2}$, determine the length, in cm, of $DA$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.12]
+  \coordinate (D) at (0,0);
+  \coordinate (C) at (38.639,0);
+  \coordinate (A) at (16.279,24);
+  \coordinate (B) at (31.639,24);
+  \coordinate (I) at (22.639,12);
+  \draw (D) -- (C) -- (B) -- (A) -- cycle;
+  \draw (I) circle (12);
+  \node[above left] at (A) {$A$};
+  \node[above right] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[below left] at (D) {$D$};
+\end{tikzpicture}
+\end{center}
+  \vspace{1cm}
