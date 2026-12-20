@@ -1,0 +1,44 @@
+% ---
+% id: iwymic-2007-beregu-3
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2007 Beregu/3
+%   kompetisi: IWYMIC
+%   tahun: 2007
+%   peserta: beregu
+%   nomor: '3'
+%   negara: International
+%   atribusi: IWYMIC 2007
+%   lisensi: CC
+%   asal: masuk/2026-12-20-iwymic-2007-beregu-46ep/gemini-code-1797808860447.txt
+%   ditambahkan: '2026-12-20'
+% asli: content/bank/masuk/2026-12-20-iwymic-2007-beregu-46ep/asli/iwymic-2007-beregu-3.txt
+% ---
+\begin{problem}
+There are $14$ points of intersection in the seven-pointed star in the diagram on the below. Label these points with the numbers $1, 2, 3, \ldots, 14$ such that the sum of the labels of the four points on each line is the same. Give one set of solution, no explanation needed.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+ \coordinate (O0) at (0.000,2.500);
+ \coordinate (O1) at (-1.955,1.559);
+ \coordinate (O2) at (-2.437,-0.556);
+ \coordinate (O3) at (-1.085,-2.252);
+ \coordinate (O4) at (1.085,-2.252);
+ \coordinate (O5) at (2.437,-0.556);
+ \coordinate (O6) at (1.955,1.559);
+
+ \coordinate (I0) at (-1.687,0.385);
+ \coordinate (I1) at (-1.353,-1.079);
+ \coordinate (I2) at (0.000,-1.730);
+ \coordinate (I3) at (1.353,-1.079);
+ \coordinate (I4) at (1.687,0.385);
+ \coordinate (I5) at (0.751,1.559);
+ \coordinate (I6) at (-0.751,1.559);
+
+ \draw[thick] (O0) -- (O2) -- (O4) -- (O6) -- (O1) -- (O3) -- (O5) -- cycle;
+
+ \foreach \p in {O0,O1,O2,O3,O4,O5,O6,I0,I1,I2,I3,I4,I5,I6}
+ \fill (\p) circle (2.2pt);
+\end{tikzpicture}
+\end{center}
+\end{problem}

@@ -1,0 +1,39 @@
+% ---
+% id: iwymic-2007-beregu-7
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2007 Beregu/7
+%   kompetisi: IWYMIC
+%   tahun: 2007
+%   peserta: beregu
+%   nomor: '7'
+%   negara: International
+%   atribusi: IWYMIC 2007
+%   lisensi: CC
+%   asal: masuk/2026-12-20-iwymic-2007-beregu-46ep/gemini-code-1797808860447.txt
+%   ditambahkan: '2026-12-20'
+% asli: content/bank/masuk/2026-12-20-iwymic-2007-beregu-46ep/asli/iwymic-2007-beregu-7.txt
+% ---
+\begin{problem}
+Let $A$ be a $3$ by $3$ array consisting of the numbers $1, 2, 3, \ldots, 9$. Compute the sum of the three numbers on the $i$-th row of $A$ and the sum of the three numbers on the $j$-th column of $A$. The number at the intersection of the $i$-th row and the $j$-th column of another $3$ by $3$ array $B$ is equal to the absolute difference of the two sums of array $A$. For example,
+\[
+b_{12}=|(a_{11}+a_{12}+a_{13})-(a_{12}+a_{22}+a_{32})|.
+\]
+Is it possible to arrange the numbers in array $A$ so that the numbers $1, 2, 3, \ldots, 9$ will also appear in array $B$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+ \draw[thick] (0,0) grid (3,3);
+ \node at (0.5,2.5) {$a_{11}$}; \node at (1.5,2.5) {$a_{12}$}; \node at (2.5,2.5) {$a_{13}$};
+ \node at (0.5,1.5) {$a_{21}$}; \node at (1.5,1.5) {$a_{22}$}; \node at (2.5,1.5) {$a_{23}$};
+ \node at (0.5,0.5) {$a_{31}$}; \node at (1.5,0.5) {$a_{32}$}; \node at (2.5,0.5) {$a_{33}$};
+ \node[below] at (1.5,0) {$A$};
+
+ \draw[thick] (4.5,0) grid (7.5,3);
+ \node at (5.0,2.5) {$b_{11}$}; \node at (6.0,2.5) {$b_{12}$}; \node at (7.0,2.5) {$b_{13}$};
+ \node at (5.0,1.5) {$b_{21}$}; \node at (6.0,1.5) {$b_{22}$}; \node at (7.0,1.5) {$b_{23}$};
+ \node at (5.0,0.5) {$b_{31}$}; \node at (6.0,0.5) {$b_{32}$}; \node at (7.0,0.5) {$b_{33}$};
+ \node[below] at (6.0,0) {$B$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

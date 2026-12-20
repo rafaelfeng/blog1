@@ -1,0 +1,74 @@
+Four teams take part in a week-long tournament in which every team plays every other team twice, and each team plays one game per day. The diagram below on the left shows the final scoreboard, part of which has broken off into four pieces, as shown on the diagram below on the right. These pieces are printed only on one side. A black circle indicates a victory and a white circle indicates a defeat. Which team wins the tournament?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+  
+  \draw[thick] (0,0) rectangle (7,5);
+  \draw[thick] (0,4) -- (7,4);
+  \draw[thick] (1,0) -- (1,5);
+  \node at (0.5,4.5) {T};
+  \node at (1.5,4.5) {M};
+  \node at (2.5,4.5) {Tu};
+  \node at (3.5,4.5) {W};
+  \node at (4.5,4.5) {Th};
+  \node at (5.5,4.5) {F};
+  \node at (6.5,4.5) {Sa};
+  \node at (0.5,3.5) {A};
+  \node at (0.5,2.5) {B};
+  \node at (0.5,1.5) {C};
+  \node at (0.5,0.5) {D};
+
+  
+  \draw[thick] (2,4) -- (2,2) -- (3,2) -- (3,1) -- (2,1) -- (2,0);
+  \draw[thick] (1.5,3.5) circle (0.28);
+  \draw[thick] (1.5,2.5) circle (0.28);
+  \fill (1.5,1.5) circle (0.28);
+  \draw[thick] (2.5,1.5) circle (0.28);
+  \fill (1.5,0.5) circle (0.28);
+
+  \foreach \x in {3.5,4.5,5.5,6.5}{
+    \fill (\x,3.1) circle (0.05);
+    \fill (\x,2.0) circle (0.05);
+    \fill (\x,1.0) circle (0.05);
+  }
+
+  
+  \begin{scope}[shift={(8.5,2.8)}]
+    \draw[thick] (0,0) -- (3,0) -- (3,1) -- (1,1) -- (1,2) -- (0,2) -- cycle;
+    \fill (0.5,1.5) circle (0.28);
+    \draw[thick] (0.5,0.5) circle (0.28);
+    \draw[thick] (1.5,0.5) circle (0.28);
+    \fill (2.5,0.5) circle (0.28);
+  \end{scope}
+
+  
+  \begin{scope}[shift={(12.5,2.8)}]
+    \draw[thick] (0,0) -- (3,0) -- (3,1) -- (1,1) -- (1,2) -- (0,2) -- cycle;
+    \draw[thick] (0.5,1.5) circle (0.28);
+    \fill (0.5,0.5) circle (0.28);
+    \draw[thick] (1.5,0.5) circle (0.28);
+    \draw[thick] (2.5,0.5) circle (0.28);
+  \end{scope}
+
+  
+  \begin{scope}[shift={(8.5,0)}]
+    \draw[thick] (0,0) rectangle (3,2);
+    \fill (0.5,1.5) circle (0.28);
+    \fill (1.5,1.5) circle (0.28);
+    \draw[thick] (2.5,1.5) circle (0.28);
+    \fill (0.5,0.5) circle (0.28);
+    \draw[thick] (1.5,0.5) circle (0.28);
+    \draw[thick] (2.5,0.5) circle (0.28);
+  \end{scope}
+
+  
+  \begin{scope}[shift={(12.5,0)}]
+    \draw[thick] (0,0) -- (3,0) -- (3,2) -- (2,2) -- (2,1) -- (1,1) -- (1,2) -- (0,2) -- cycle;
+    \fill (0.5,1.5) circle (0.28);
+    \fill (2.5,1.5) circle (0.28);
+    \draw[thick] (0.5,0.5) circle (0.28);
+    \fill (1.5,0.5) circle (0.28);
+    \fill (2.5,0.5) circle (0.28);
+  \end{scope}
+\end{tikzpicture}
+\end{center}

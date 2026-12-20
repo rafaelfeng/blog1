@@ -1,0 +1,18 @@
+Use each of the numbers $1$, $2$, $3$, $4$, $5$, $6$, $7$, $8$ and $9$ exactly once to fill in the nine small circles in the Olympic symbol below, so that the sum of all the numbers inside each large circle is $14$. Write down the correct number in each small circle.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw[thick] (0,0) circle (1.0);
+  \draw[thick] (2,0) circle (1.0);
+  \draw[thick] (4,0) circle (1.0);
+  \draw[thick] (1,-0.85) circle (1.0);
+  \draw[thick] (3,-0.85) circle (1.0);
+
+  \foreach \x/\y in {
+    0.05/0.62, 2.0/0.62, 3.95/0.62,
+    0.58/-0.36, 1.42/-0.36, 2.58/-0.36, 3.42/-0.36,
+    1.0/-1.18, 3.0/-1.18
+  }
+    \draw[thick] (\x,\y) circle (0.18);
+\end{tikzpicture}
+\end{center}
