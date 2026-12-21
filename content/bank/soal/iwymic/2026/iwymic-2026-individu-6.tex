@@ -1,0 +1,37 @@
+% ---
+% id: iwymic-2026-individu-6
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2026 Individu/6
+%   kompetisi: IWYMIC
+%   tahun: 2026
+%   peserta: individu
+%   nomor: '6'
+%   negara: International
+%   atribusi: IWYMIC 2026
+%   lisensi: CC
+%   asal: masuk/2026-12-21-iwymic-2026-individu-r10c/tempel.tex
+%   ditambahkan: '2026-12-21'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-21-iwymic-2026-individu-r10c/asli/iwymic-2026-individu-6.txt
+% ---
+\begin{problem}
+As shown in the diagram below, $ABCD$ is a rhombus with $\angle D = 52^\circ$. Point $M$ is the midpoint of $DC$ and point $E$ lies on segment $BM$ such that $AE \perp BM$. What is the measure, in degrees, of $\angle BEC$?
+\begin{center}
+\begin{tikzpicture}[scale=1]
+ \coordinate (D) at (0,0);
+ \coordinate (C) at (2.8,0);
+ \coordinate (A) at (52:2.8);
+ \coordinate (B) at ($(A)+(C)-(D)$);
+ \coordinate (M) at ($(D)!0.5!(C)$);
+ \coordinate (E) at ($(B)!(A)!(M)$);
+ \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw[thick] (B) -- (M) (A) -- (E) (C) -- (E);
+ \draw[thick] (1.0,0) arc (0:52:1.0);
+ \node at (26:1.25) {$52^\circ$};
+ \draw pic[draw,thick,angle radius=2.5mm] {right angle=A--E--B};
+ \foreach \p/\a in {A/above, B/above right, C/below right, D/below left, M/below, E/above left} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

@@ -1,0 +1,17 @@
+As shown in the diagram below, $ABCD$ is a rhombus with $\angle D = 52^\circ$. Point $M$ is the midpoint of $DC$ and point $E$ lies on segment $BM$ such that $AE \perp BM$. What is the measure, in degrees, of $\angle BEC$?
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  \coordinate (D) at (0,0);
+  \coordinate (C) at (2.8,0);
+  \coordinate (A) at (52:2.8);
+  \coordinate (B) at ($(A)+(C)-(D)$);
+  \coordinate (M) at ($(D)!0.5!(C)$);
+  \coordinate (E) at ($(B)!(A)!(M)$);
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (B) -- (M) (A) -- (E) (C) -- (E);
+  \draw[thick] (1.0,0) arc (0:52:1.0);
+  \node at (26:1.25) {$52^\circ$};
+  \draw pic[draw,thick,angle radius=2.5mm] {right angle=A--E--B};
+  \foreach \p/\a in {A/above, B/above right, C/below right, D/below left, M/below, E/above left} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}

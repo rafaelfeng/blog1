@@ -1,0 +1,35 @@
+% ---
+% id: iwymic-2026-individu-1
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2026 Individu/1
+%   kompetisi: IWYMIC
+%   tahun: 2026
+%   peserta: individu
+%   nomor: '1'
+%   negara: International
+%   atribusi: IWYMIC 2026
+%   lisensi: CC
+%   asal: masuk/2026-12-21-iwymic-2026-individu-r10c/tempel.tex
+%   ditambahkan: '2026-12-21'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-21-iwymic-2026-individu-r10c/asli/iwymic-2026-individu-1.txt
+% ---
+\begin{problem}
+As shown in the diagram below, the diagonals of convex quadrilateral $ABCD$ intersect at point $O$. If triangle $AOB$ has an area of $144\text{ cm}^2$ and triangle $COD$ has an area of $169\text{ cm}^2$, what is the minimum possible area, in $\text{cm}^2$, of quadrilateral $ABCD$?
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+ \coordinate (A) at (0.8,0);
+ \coordinate (B) at (3.6,0.4);
+ \coordinate (C) at (3.2,2.8);
+ \coordinate (D) at (-0.6,2.0);
+ \path[name path=ac] (A) -- (C);
+ \path[name path=bd] (B) -- (D);
+ \path[name intersections={of=ac and bd, by=O}];
+ \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw[thick] (A) -- (C) (B) -- (D);
+ \foreach \p/\a in {A/below, B/right, C/above right, D/left, O/above left} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

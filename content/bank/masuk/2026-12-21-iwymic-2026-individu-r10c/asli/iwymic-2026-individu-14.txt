@@ -1,0 +1,9 @@
+On an infinite strip of adjacent squares (which can be associated with the integers), there is exactly one ball in each square. Written on these squares is a pattern of numbers that repeats periodically forever. The pattern is formed by a permutation of the numbers from $1$ to $n$ ($n \ge 3$) which we denote as $a_1a_2\dots a_n$.
+
+At a given signal, each ball jumps to the right over a number of squares equal to the value written in its starting square. The pattern is called \emph{collision-free} if, after the jump, there is no square in which two or more balls land. For example, the patterns $\overline{123}$, $\overline{231}$, $\overline{312}$ are collision-free, whereas the pattern $\overline{213}$ is not collision-free.
+
+Two patterns are considered identical if they can be obtained from one another through a cyclic shift. For example, $\overline{123}$ produces the same infinite strip as $\overline{231}$ or $\overline{312}$, that is $\overline{123} = \overline{231} = \overline{312}$.
+
+For $n = 3$, there is only one collision-free pattern. How many different collision-free patterns exist for $n = 5$?
+
+Explain your reasoning in complete detail. Simply listing down the correct collision-free patterns will not receive full credit.

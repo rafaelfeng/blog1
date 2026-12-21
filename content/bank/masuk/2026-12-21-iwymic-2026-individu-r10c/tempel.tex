@@ -1,0 +1,124 @@
+\documentclass{article}
+\begin{document}
+\section*{IWYMIC 2026 Individual Contest}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item As shown in the diagram below, the diagonals of convex quadrilateral $ABCD$ intersect at point $O$. If triangle $AOB$ has an area of $144\text{ cm}^2$ and triangle $COD$ has an area of $169\text{ cm}^2$, what is the minimum possible area, in $\text{cm}^2$, of quadrilateral $ABCD$?
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (A) at (0.8,0);
+  \coordinate (B) at (3.6,0.4);
+  \coordinate (C) at (3.2,2.8);
+  \coordinate (D) at (-0.6,2.0);
+  \path[name path=ac] (A) -- (C);
+  \path[name path=bd] (B) -- (D);
+  \path[name intersections={of=ac and bd, by=O}];
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (A) -- (C) (B) -- (D);
+  \foreach \p/\a in {A/below, B/right, C/above right, D/left, O/above left} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\item A Mongolian nomadic family owns $31$ identical felt rugs. They are to distribute some of the rugs (not necessarily all) between two gers: a summer ger and a winter ger, where each ger must receive at least two rugs. In how many ways can this be done?
+
+\item If the expression
+\[
+(-x_1 + x_2 + x_3 + x_4)^4 + (x_1 - x_2 + x_3 + x_4)^4 + (x_1 + x_2 - x_3 + x_4)^4 + (x_1 + x_2 + x_3 - x_4)^4
+\]
+is fully expanded into a polynomial and like terms are combined, the result is a polynomial in $x_1$, $x_2$, $x_3$ and $x_4$. What is the smallest coefficient that appears in this polynomial?
+
+\item Let $a$, $b$ and $c$ be non-negative real numbers. Define $X$, $Y$ and $Z$ such that
+\begin{align*}
+X &= (2a + b + c)(b + c) + c^2, \\
+Y &= (a + 2b + c)(a + c) + a^2, \\
+Z &= (a + b + 2c)(a + b) + b^2.
+\end{align*}
+If $X + Y + Z = 12$, what is the value of $\dfrac{a^3 + b^3 + c^3 - 8}{(2 - a)(2 - b)(2 - c)}$?
+
+\item How many ordered pairs $(a, b)$ of positive integers are there which satisfy
+\[
+a \times b + 57 = 29 \times \gcd(a, b) + 2 \times \operatorname{lcm}(a, b)?
+\]
+(Note: $\gcd(a, b)$ denotes the greatest common divisor of $a$ and $b$; $\operatorname{lcm}(a, b)$ denotes the least common multiple of $a$ and $b$.)
+
+\item As shown in the diagram below, $ABCD$ is a rhombus with $\angle D = 52^\circ$. Point $M$ is the midpoint of $DC$ and point $E$ lies on segment $BM$ such that $AE \perp BM$. What is the measure, in degrees, of $\angle BEC$?
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  \coordinate (D) at (0,0);
+  \coordinate (C) at (2.8,0);
+  \coordinate (A) at (52:2.8);
+  \coordinate (B) at ($(A)+(C)-(D)$);
+  \coordinate (M) at ($(D)!0.5!(C)$);
+  \coordinate (E) at ($(B)!(A)!(M)$);
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (B) -- (M) (A) -- (E) (C) -- (E);
+  \draw[thick] (1.0,0) arc (0:52:1.0);
+  \node at (26:1.25) {$52^\circ$};
+  \draw pic[draw,thick,angle radius=2.5mm] {right angle=A--E--B};
+  \foreach \p/\a in {A/above, B/above right, C/below right, D/below left, M/below, E/above left} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\item Replacing exactly one of the six digits by another digit in the expression $435 \times 605$, the resulting product becomes $N^2$, where $N$ is a positive integer. What is the numerical value of $N$?
+
+\item Before the Naadam Festival, a merchant is preparing his goods to sell. He has $7$ different traditional Mongolian items, namely deel (tunic), airag (mare's milk), morin khuur (horsehead fiddle), shirdeg (felt rug), gutal (leather boots), malgai (hat) and boortsog (fried cookies).
+
+The merchant can create a small package using any non-empty combination of the items, with no item included more than once. The merchant can then select two small packages that do not share any items to form a special value deal (the ordering of the packages does not matter). What is the total number of distinct special value deals that the merchant can create?
+
+Note: The special value deal $\{(\text{deel, airag, shirdeg}), (\text{morin khuur, gutal})\}$ is considered the same as $\{(\text{morin khuur, gutal}), (\text{deel, airag, shirdeg})\}$, but different from $\{(\text{deel, airag, morin khuur}), (\text{shirdeg, gutal})\}$.
+
+\item Let $A$, $B$ and $C$ be three-digit integers whose decimal representations together use exactly nine distinct digits. If $A < B < C$ and $A + B + C = 2026$, what is the smallest possible value of $C$?
+
+\item What is the minimum value of $f(x) = \sqrt{x^2 - 4x + 5} + \sqrt{x^2 - 10x + 34}$ over all real numbers $x$?
+
+\item An ancient Mongolian iron chest is secured by a circular lock consisting of eight empty slots arranged in a ring. To unlock the chest, an explorer must place eight sacred medallions, numbered $0, 1, 2, 3, 4, 5, 6$ and $7$ into the slots, such that exactly one medallion occupies each slot. According to the description on the lid, the chest only opens if the difference between every pair of adjacent medallions is a prime number (that is $2$, $3$, $5$ or $7$).
+
+Two circular configurations are considered identical if one can be rotated to match the other. How many unique circular configurations can unlock the chest?
+
+\item As shown in the diagram below, points $E$ and $F$ lie on sides $BC$ and $AC$, respectively, of triangle $ABC$. The segments $AE$ and $BF$ intersect at point $D$. The perpendicular distances from points $E$, $D$ and $C$ to line $AB$ are $7\text{ cm}$, $5\text{ cm}$ and $11\text{ cm}$, respectively. What is the perpendicular distance, in cm, from $F$ to line $AB$?
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (5,0);
+  \coordinate (C) at (4.1,3.3);
+  \coordinate (E) at ($(B)!0.636!(C)$);
+  \coordinate (F) at ($(A)!0.63!(C)$);
+  \path[name path=ae] (A) -- (E);
+  \path[name path=bf] (B) -- (F);
+  \path[name intersections={of=ae and bf, by=D}];
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (A) -- (E) (B) -- (F);
+  \draw[dashed] (C) -- (C |- A) (E) -- (E |- A) (D) -- (D |- A) (F) -- (F |- A);
+  \foreach \p/\a in {A/left, B/right, C/above, D/above left, E/above right, F/above left} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\item A $2 \times 2026$ rectangular board is tiled completely by using $2026$ identical dominoes, each of size $2 \times 1$. Let $a$ denote the number of such tilings in which no two vertical dominoes share a common side. What is the remainder when $a$ is divided by $6$?
+
+\item On an infinite strip of adjacent squares (which can be associated with the integers), there is exactly one ball in each square. Written on these squares is a pattern of numbers that repeats periodically forever. The pattern is formed by a permutation of the numbers from $1$ to $n$ ($n \ge 3$) which we denote as $a_1a_2\dots a_n$.
+
+At a given signal, each ball jumps to the right over a number of squares equal to the value written in its starting square. The pattern is called \emph{collision-free} if, after the jump, there is no square in which two or more balls land. For example, the patterns $\overline{123}$, $\overline{231}$, $\overline{312}$ are collision-free, whereas the pattern $\overline{213}$ is not collision-free.
+
+Two patterns are considered identical if they can be obtained from one another through a cyclic shift. For example, $\overline{123}$ produces the same infinite strip as $\overline{231}$ or $\overline{312}$, that is $\overline{123} = \overline{231} = \overline{312}$.
+
+For $n = 3$, there is only one collision-free pattern. How many different collision-free patterns exist for $n = 5$?
+
+Explain your reasoning in complete detail. Simply listing down the correct collision-free patterns will not receive full credit.
+
+\item As shown in the diagram below, $ABCD$ is a convex quadrilateral such that $BD$ bisects $\angle ABC$, and the circumcircle of triangle $ABC$ intersects $AD$ and $CD$ at $P$ and $Q$, respectively. A line drawn through $D$ parallel to $AC$ meets the extensions of $BC$ and $AB$ at $R$ and $S$, respectively. Prove that $P$, $Q$, $R$ and $S$ are concyclic.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (B) at (3.6,0);
+  \coordinate (C) at (1.1,0);
+  \coordinate (A) at (2.5,2.7);
+  \coordinate (R) at (-0.6,0);
+  \coordinate (S) at (1.75,4.18);
+  \coordinate (D) at (0.3,1.6);
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (A) -- (C) (B) -- (D) (R) -- (C) (S) -- (A) (R) -- (S);
+  \node[circle through={(A)(B)(C)}, draw, thick] (circ) at (2.3,1.2) {};
+  \foreach \p/\a in {A/above right, B/right, C/below, D/left, R/below left, S/above} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\end{document}

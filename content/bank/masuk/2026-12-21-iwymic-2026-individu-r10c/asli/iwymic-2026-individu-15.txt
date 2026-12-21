@@ -1,0 +1,15 @@
+As shown in the diagram below, $ABCD$ is a convex quadrilateral such that $BD$ bisects $\angle ABC$, and the circumcircle of triangle $ABC$ intersects $AD$ and $CD$ at $P$ and $Q$, respectively. A line drawn through $D$ parallel to $AC$ meets the extensions of $BC$ and $AB$ at $R$ and $S$, respectively. Prove that $P$, $Q$, $R$ and $S$ are concyclic.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (B) at (3.6,0);
+  \coordinate (C) at (1.1,0);
+  \coordinate (A) at (2.5,2.7);
+  \coordinate (R) at (-0.6,0);
+  \coordinate (S) at (1.75,4.18);
+  \coordinate (D) at (0.3,1.6);
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (A) -- (C) (B) -- (D) (R) -- (C) (S) -- (A) (R) -- (S);
+  \node[circle through={(A)(B)(C)}, draw, thick] (circ) at (2.3,1.2) {};
+  \foreach \p/\a in {A/above right, B/right, C/below, D/left, R/below left, S/above} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
