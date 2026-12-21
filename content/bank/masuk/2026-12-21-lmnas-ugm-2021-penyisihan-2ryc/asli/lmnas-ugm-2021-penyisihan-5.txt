@@ -1,0 +1,12 @@
+Diberikan barisan $(a_n)$ yang memenuhi
+\[
+a_{n+1} = \frac{a_n a_{n-1}}{\sqrt{4(a_{n-1})^2 - 4(a_n)^2}}.
+\]
+Jika $a_1 = \dfrac{1}{\sqrt{2}}$ dan $a_2 = \dfrac{1}{2}$, nilai dari $2^{2526} \displaystyle\prod_{n=1}^{100} a_n$ adalah \dots
+\begin{enumerate}[label=\alph*.]
+  \item $\dfrac{1}{4}$
+  \item $\dfrac{1}{2}$
+  \item $1$
+  \item $2$
+  \item $4$
+\end{enumerate}

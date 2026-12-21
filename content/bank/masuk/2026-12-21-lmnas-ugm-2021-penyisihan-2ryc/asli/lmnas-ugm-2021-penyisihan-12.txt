@@ -1,0 +1,28 @@
+Diberikan dua setengah lingkaran yang masing-masing berdiameter $AB$ dan $AC$ seperti pada gambar berikut. $CD$ merupakan tali busur di setengah lingkaran besar yang menyinggung setengah lingkaran kecil. Jika $AC = 12$ dan $\angle ACD = 30^\circ$, luas daerah yang berwarna abu-abu adalah \dots
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+  \coordinate (A) at (0,0);
+  \coordinate (C) at (12,0);
+  \coordinate (B) at (8,0);
+  \coordinate (E) at (6,0);
+  \coordinate (F) at (4,0);
+  \coordinate (D) at ($(E) + (60:6)$);
+  \coordinate (G) at ($(F) + (60:4)$);
+  \begin{scope}
+    \clip (D) -- (C) -- (B) arc (0:180:4) -- (A) -- cycle;
+    \fill[gray!40] (A) -- (C) arc (0:180:6) -- cycle;
+  \end{scope}
+  \draw[thick] (C) arc (0:180:6) -- cycle;
+  \draw[thick] (B) arc (0:180:4);
+  \draw[thick] (C) -- (D);
+  \draw[dashed] (E) -- (D) (F) -- (G);
+  \foreach \p/\a in {A/below left, F/below, E/below, B/below, C/below right, D/above right, G/above left} \fill (\p) circle (3pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\alph*.]
+  \item $\dfrac{1}{3}\pi + \sqrt{3}$
+  \item $\dfrac{2}{3}\pi$
+  \item $\dfrac{2}{3}\pi + \sqrt{3}$
+  \item $\dfrac{2}{3}\pi - \sqrt{3}$
+  \item $\dfrac{4}{3}\pi - \sqrt{3}$
+\end{enumerate}

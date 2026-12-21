@@ -1,0 +1,23 @@
+Diberikan persegi $ABCD$. Titik $P$ dan $Q$ berturut-turut terletak pada sisi $CD$ dan $AD$ sedemikian sehingga $\angle BPQ = 90^\circ$ dan $\angle PAQ = \arcsin\left(\dfrac{3}{5}\right)$. Jika $\dfrac{BQ}{AP} = \dfrac{\sqrt{m}}{n}$ dengan $m$ dan $n$ bilangan asli relatif prima, maka $m - n = \dots$
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3.2,0);
+  \coordinate (C) at (3.2,3.2);
+  \coordinate (D) at (0,3.2);
+  \coordinate (P) at (2.4,3.2);
+  \coordinate (Q) at (0,2.6);
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (B) -- (P) -- (Q);
+  \draw[dashed] (A) -- (P) (B) -- (Q);
+  \draw pic[draw,thick,angle radius=2.5mm] {right angle=B--P--Q};
+  \foreach \p/\a in {A/below left, B/below right, C/above right, D/above left, P/above, Q/left} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\alph*.]
+  \item $11$
+  \item $12$
+  \item $13$
+  \item $14$
+  \item $15$
+\end{enumerate}

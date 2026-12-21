@@ -1,0 +1,29 @@
+Diberikan persegi $ABCD$ dengan panjang sisi $8$. Titik $W, X, Y, Z$ berturut-turut terletak pada sisi $AB, BC, CD, DA$ sedemikian sehingga $WXYZ$ merupakan persegi. Garis $AC$ memotong $WZ$ dan $YX$ berturut-turut di $P$ dan $Q$. Jika $PQ = 6$, luas persegi $WXYZ$ adalah \dots
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+  \coordinate (A) at (0,5);
+  \coordinate (B) at (5,5);
+  \coordinate (C) at (5,0);
+  \coordinate (D) at (0,0);
+  \coordinate (W) at (1.5,5);
+  \coordinate (X) at (5,3.5);
+  \coordinate (Y) at (3.5,0);
+  \coordinate (Z) at (0,1.5);
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (W) -- (X) -- (Y) -- (Z) -- cycle;
+  \draw[thick] (A) -- (C) (B) -- (D);
+  \path[name path=ac] (A) -- (C);
+  \path[name path=wz] (W) -- (Z);
+  \path[name path=xy] (X) -- (Y);
+  \path[name intersections={of=ac and wz, by=P}];
+  \path[name intersections={of=ac and xy, by=Q}];
+  \foreach \p/\a in {A/above left, B/above right, C/below right, D/below left, W/above, X/right, Y/below, Z/left, P/left, Q/right} \fill (\p) circle (2.2pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\alph*.]
+  \item $24\sqrt{2}$
+  \item $36$
+  \item $32$
+  \item $32\sqrt{2}$
+  \item $48\sqrt{2} - 18$
+\end{enumerate}
