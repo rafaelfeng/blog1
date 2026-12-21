@@ -1,0 +1,7 @@
+A sidewalk of integer length $N$ units, where $1 \le N \le 1000$, is to be paved using tiles whose lengths are the Fibonacci numbers: $1, 1, 2, 3, 5, 8, \dots$. The tiles are placed in increasing order of length, starting from the first $1$-unit tile. Whenever the next Fibonacci tile is longer than the remaining uncovered length of the sidewalk, the sequence restarts from the next available $1$-unit tile.
+
+Each start or restart of the sequence from the value of $1$ defines a new sequence (thus the first tile on the sidewalk marks the beginning of the first sequence). If $N$ is the smallest positive integer that requires the most sequences, how many tiles of any size, in total, are used?
+
+For example, the paving of a sidewalk of length $N = 26$ uses $11$ tiles ($1, 1, 2, 3, 5, 8, 1, 1, 2, 1, 1$), for which $3$ sequences are required.
+
+(Note: The initial two numbers of the Fibonacci sequence are both $1$ and then each number in the sequence is the sum of the two numbers preceding it.)

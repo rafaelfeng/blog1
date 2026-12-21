@@ -1,0 +1,28 @@
+As shown in the diagram below, triangle $ABC$ is an acute triangle with altitudes $AX$, $BY$ and $CZ$. Let $P$ be the intersection point of $XY$ and $CZ$. The line through $P$ parallel to $AX$ intersects side $AC$ at $T$ and line $XZ$ at $Q$. Let $H$ be the orthocentre of triangle $ABC$. Prove that $\angle HCB = \angle BCQ$.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (5,0);
+  \coordinate (C) at (3.4,3.8);
+  \coordinate (X) at ($(B)!(A)!(C)$);
+  \coordinate (Y) at ($(A)!(B)!(C)$);
+  \coordinate (Z) at ($(A)!(C)!(B)$);
+  \path[name path=ax] (A) -- (X);
+  \path[name path=by] (B) -- (Y);
+  \path[name path=cz] (C) -- (Z);
+  \path[name path=xy] (X) -- (Y);
+  \path[name intersections={of=ax and by, by=H}];
+  \path[name intersections={of=xy and cz, by=P}];
+  \path[name path=pt] (P) -- ($(P)+(A)-(X)$);
+  \path[name path=pq] (P) -- ($(P)+(X)-(A)$);
+  \path[name path=ac] (A) -- (C);
+  \path[name path=xz] (X) -- ($(X)!1.8!(Z)$);
+  \path[name path=zx] (Z) -- ($(Z)!1.8!(X)$);
+  \path[name intersections={of=pt and ac, by=T}];
+  \path[name intersections={of=pq and zx, by=Q}];
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (A) -- (X) (B) -- (Y) (C) -- (Z);
+  \draw[thick] (X) -- (Y) (Z) -- (Q) (T) -- (Q) (T) -- (Z) (C) -- (Q);
+  \foreach \p/\a in {A/below left, B/below right, C/above, X/right, Y/above left, Z/below, H/below left, P/above left, T/left, Q/right} \fill (\p) circle (1.5pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
