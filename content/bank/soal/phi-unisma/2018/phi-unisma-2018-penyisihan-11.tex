@@ -16,18 +16,27 @@
 % ---
 \begin{problem}
 \begin{center}
-\begin{tikzpicture}[scale=0.4]
- \fill[gbB!20] (3,8) rectangle (6,10);
- \fill[gbB!20] (3,1) rectangle (6,3);
- \fill[gbB!20] (9,8) rectangle (12,10);
- \fill[gbB!20] (9,1) rectangle (12,3);
- \draw[thick] (0,8) rectangle (9,11);
- \draw[thick] (9,8) rectangle (18,11);
- \draw[thick] (3,1) rectangle (6,10);
- \draw[thick] (9,1) rectangle (12,10);
- \draw[thick] (3,0) rectangle (12,3);
+\begin{tikzpicture}[line width=1pt, draw=black!70]
+% 1. White background fills for the 5 main rectangles
+\fill[white] (0.88,-1.48) rectangle (5.20,-3.03);
+\fill[white] (2.28,-2.11) rectangle (3.72,-7.03);
+\fill[white] (2.78,-4.23) rectangle (7.58,-5.78);
+\fill[white] (5.66,-0.48) rectangle (7.10,-5.40);
+\fill[white] (6.15,-1.48) rectangle (10.47,-3.03);
+
+% 2. Shaded overlapping regions
+\fill[black!30] (2.28,-2.11) rectangle (3.72,-3.03);
+\fill[black!30] (2.78,-4.23) rectangle (3.72,-5.78);
+\fill[black!30] (5.66,-4.23) rectangle (7.10,-5.40);
+\fill[black!30] (6.15,-1.48) rectangle (7.10,-3.03);
+
+% 3. Outlines of the 5 main rectangles
+\draw (0.88,-1.48) rectangle (5.20,-3.03);
+\draw (2.28,-2.11) rectangle (3.72,-7.03);
+\draw (2.78,-4.23) rectangle (7.58,-5.78);
+\draw (5.66,-0.48) rectangle (7.10,-5.40);
+\draw (6.15,-1.48) rectangle (10.47,-3.03);
 \end{tikzpicture}
 \end{center}
-Terdapat lima buah persegi panjang yang identik, dengan sisi panjang tiga kali sisi pendek dan mempunyai luas 27 cm$^2$. Jika keliling satu segiempat yang diarsir 10 cm, maka luas dearah yang tidak diarsir adalah ...
-\choices{$81\text{ cm}$}{$87\text{ cm}$}{$99\text{ cm}$}{$105\text{ cm}$}{$109\text{ cm}$}
+Terdapat lima buah persegi panjang yang identik, dengan sisi panjang tiga kali sisi pendek dan mempunyai luas 27 cm$^2$. Jika keliling satu segiempat yang diarsir 10 cm, maka luas dearah yang tidak diarsir adalah ... \choices{$81\text{ cm}$}{$87\text{ cm}$}{$99\text{ cm}$}{$105\text{ cm}$}{$109\text{ cm}$}
 \end{problem}
