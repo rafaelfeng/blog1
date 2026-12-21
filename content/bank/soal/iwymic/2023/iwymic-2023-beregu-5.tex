@@ -1,0 +1,45 @@
+% ---
+% id: iwymic-2023-beregu-5
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2023 Beregu/5
+%   kompetisi: IWYMIC
+%   tahun: 2023
+%   peserta: beregu
+%   nomor: '5'
+%   negara: International
+%   atribusi: IWYMIC 2023
+%   lisensi: CC
+%   asal: masuk/2026-12-21-iwymic-2023-beregu-rnef/tempel.tex
+%   ditambahkan: '2026-12-21'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-21-iwymic-2023-beregu-rnef/asli/iwymic-2023-beregu-5.txt
+% ---
+\begin{problem}
+Let $ABC$ be a triangle with $\angle C = 90^\circ$, $AC = 28\text{ cm}$ and $BC = 14\text{ cm}$. Squares $ACDE$ and $BCFG$ are constructed outside the triangle $ABC$. Let $BE$ intersect $AC$ and $AG$ at $H$ and $I$, respectively. $AG$ intersects $BC$ at $J$, as shown in the diagram below. What is the area, in $\text{cm}^2$, of quadrilateral $CHIJ$?
+\begin{center}
+\begin{tikzpicture}[scale=1]
+ \coordinate (C) at (0,0);
+ \coordinate (A) at (2.8,0);
+ \coordinate (B) at (0,1.4);
+ \coordinate (D) at (0,-2.8);
+ \coordinate (E) at (2.8,-2.8);
+ \coordinate (F) at (-1.4,0);
+ \coordinate (G) at (-1.4,1.4);
+ \path[name path=be] (B) -- (E);
+ \path[name path=ag] (A) -- (G);
+ \path[name path=ac] (A) -- (C);
+ \path[name path=bc] (B) -- (C);
+ \path[name intersections={of=be and ac, by=H}];
+ \path[name intersections={of=be and ag, by=I}];
+ \path[name intersections={of=ag and bc, by=J}];
+ \fill[gbB!20] (C) -- (H) -- (I) -- (J) -- cycle;
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (A) -- (C) -- (D) -- (E) -- cycle;
+ \draw[thick] (B) -- (C) -- (F) -- (G) -- cycle;
+ \draw[thick] (B) -- (E) (A) -- (G);
+ \foreach \p/\a in {A/right, B/above, C/below left, D/below left, E/below right, F/below left, G/above left, H/below, I/above right, J/below left} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

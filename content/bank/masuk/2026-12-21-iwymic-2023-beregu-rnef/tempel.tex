@@ -1,0 +1,155 @@
+\documentclass{article}
+\begin{document}
+\section*{IWYMIC 2023 Team Contest}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item The equation $x^3 - 9x^2 + 11x - 1 = 0$ has the non-negative real roots $p$, $q$ and $r$. If $s = \sqrt{p} + \sqrt{q} + \sqrt{r}$, what is the value of $|s^4 - 18s^2 - 8s|$?
+
+\item Let $ABCD$ be a rectangle, $E$ is a point on the line segment $BC$. The circle $\omega$ has center $A$ and passes through $E$. Extension lines $EB$ and $AE$ meet $\omega$ at $X$ and $Y$, respectively, as shown in the diagram below. Prove that $DC$ is tangent to the circle passing through $Y$, $X$ and $D$.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (1.2,0);
+  \coordinate (E) at (1.2,-1.2);
+  \coordinate (C) at (1.2,-3.8);
+  \coordinate (D) at (0,-3.8);
+  \path let \p1 = ($(E)-(A)$) in coordinate (r) at (\x1,\y1);
+  \draw[thick, name path=omega] (A) circle (1.697);
+  \path[name path=eb] (E) -- (1.2,2.5);
+  \path[name intersections={of=omega and eb, by=X}];
+  \coordinate (Y) at ($(A)!-1!(E)$);
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (B) -- (X) (Y) -- (E);
+  \draw[thick, dashed, gbA] (0,-1.05) circle (2.75);
+  \node[left] at (-1.65,-0.5) {$\omega$};
+  \foreach \p/\a in {A/below left, B/right, C/below right, D/below left, E/right, X/above right, Y/above left} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\item The convex quadrilateral $ABCD$ has $\angle CAD = 40^\circ$, $\angle BAC = 50^\circ$, $\angle CBD = 20^\circ$ and $\angle CDB = 25^\circ$, as shown in the diagram below. If $O$ is the intersection of $AC$ and $BD$, what is the measure, in degrees, of $\angle AOB$?
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (C) at (0,0);
+  \coordinate (D) at (2.8,0);
+  \coordinate (A) at (1.4,3.2);
+  \coordinate (B) at (-2.2,2.1);
+  \path[name path=ac] (A) -- (C);
+  \path[name path=bd] (B) -- (D);
+  \path[name intersections={of=ac and bd, by=O}];
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (A) -- (C) (B) -- (D);
+  \pic[draw, angle radius=0.45cm, "$50^\circ$"] {angle=B--A--C};
+  \pic[draw, angle radius=0.45cm, "$40^\circ$"] {angle=C--A--D};
+  \pic[draw, angle radius=0.55cm, "$20^\circ$"] {angle=C--B--D};
+  \pic[draw, angle radius=0.55cm, "$25^\circ$"] {angle=B--D--C};
+  \foreach \p/\a in {A/above right, B/left, C/below, D/below right, O/above right} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\item Dinko placed some marbles into one hundred black bags, which are numbered from $1$ to $100$. Each time, you are allowed to ask Dinko about the parity of the total number of all the marbles in any $15$ distinct bags and Dinko will give you the correct answer. What is the least number of times you need to ask Dinko, in order to determine the parity of the number of the marbles in bag $1$ correctly? Show an example and prove your answer.
+
+\item Let $ABC$ be a triangle with $\angle C = 90^\circ$, $AC = 28\text{ cm}$ and $BC = 14\text{ cm}$. Squares $ACDE$ and $BCFG$ are constructed outside the triangle $ABC$. Let $BE$ intersect $AC$ and $AG$ at $H$ and $I$, respectively. $AG$ intersects $BC$ at $J$, as shown in the diagram below. What is the area, in $\text{cm}^2$, of quadrilateral $CHIJ$?
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  \coordinate (C) at (0,0);
+  \coordinate (A) at (2.8,0);
+  \coordinate (B) at (0,1.4);
+  \coordinate (D) at (0,-2.8);
+  \coordinate (E) at (2.8,-2.8);
+  \coordinate (F) at (-1.4,0);
+  \coordinate (G) at (-1.4,1.4);
+  \path[name path=be] (B) -- (E);
+  \path[name path=ag] (A) -- (G);
+  \path[name path=ac] (A) -- (C);
+  \path[name path=bc] (B) -- (C);
+  \path[name intersections={of=be and ac, by=H}];
+  \path[name intersections={of=be and ag, by=I}];
+  \path[name intersections={of=ag and bc, by=J}];
+  \fill[gbB!20] (C) -- (H) -- (I) -- (J) -- cycle;
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (A) -- (C) -- (D) -- (E) -- cycle;
+  \draw[thick] (B) -- (C) -- (F) -- (G) -- cycle;
+  \draw[thick] (B) -- (E) (A) -- (G);
+  \foreach \p/\a in {A/right, B/above, C/below left, D/below left, E/below right, F/below left, G/above left, H/below, I/above right, J/below left} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\item There exists an infinite arithmetic progression satisfying the following properties:
+\begin{itemize}
+  \item Each term of the progression is a positive integer.
+  \item The common difference of the progression is $d$.
+  \item No term of the progression appears in the Fibonacci sequence.
+\end{itemize}
+What is the smallest positive integer $d$ for which this is possible?
+(The Fibonacci sequence is defined as $F_1 = 1$, $F_2 = 1$, $F_{n+2} = F_n + F_{n+1}$ for $n \ge 1$.)
+
+\item A perfect square $N$ is called a ``BIMC number'' if there exist three positive integers $a$, $b$ and $c$, where $a < b < c$, such that
+\[
+N = (b - a)(c - a)(c - b) = ab + ac + bc.
+\]
+For example, $230400$ is a BIMC number since $230400 = 480 \times 480$ and
+\[
+230400 = (288 - 224)(324 - 224)(324 - 288) = 224 \times 288 + 224 \times 324 + 288 \times 324.
+\]
+What is the smallest BIMC number?
+
+\item Tim wants to place $1600$ points inside a unit square such that there is at least one point inside every rectangle of area $\dfrac{1}{200}$ and with sides parallel to those of the square. Is it possible to do it? If your answer is yes, please give an example and show that it works. If your answer is no, please prove it is impossible.
+
+\item How many $7$-digit positive integers with distinct digits are not divisible by $9$?
+
+\item A triangular arrangement of numbers is called a smart triangle of order $n$ if one can arrange all the positive integers from $1$ to $\dfrac{n(n+1)}{2}$ in a triangular structure such that, apart from the bottom row of $n$ numbers, each number in a subsequent row above it is the absolute difference or the sum of the two numbers immediately below it.
+
+The triangular structures represented below, from left to right, are some examples of smart triangles of order $2$, $3$ and $4$, respectively.
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+  % Order 2
+  \node[draw, thick, circle, inner sep=2pt] (a1) at (0,0) {$2$};
+  \node[draw, thick, circle, inner sep=2pt] (a2) at (1.5,0) {$3$};
+  \node[draw, thick, circle, inner sep=2pt] (a3) at (0.75,1.3) {$1$};
+  \draw[thick] (a1) -- (a3) -- (a2);
+  % Order 3
+  \node[draw, thick, circle, inner sep=2pt] (b1) at (3.5,0) {$3$};
+  \node[draw, thick, circle, inner sep=2pt] (b2) at (5,0) {$2$};
+  \node[draw, thick, circle, inner sep=2pt] (b3) at (6.5,0) {$4$};
+  \node[draw, thick, circle, inner sep=2pt] (b4) at (4.25,1.3) {$1$};
+  \node[draw, thick, circle, inner sep=2pt] (b5) at (5.75,1.3) {$6$};
+  \node[draw, thick, circle, inner sep=2pt] (b6) at (5,2.6) {$5$};
+  \draw[thick] (b1) -- (b4) -- (b2) -- (b5) -- (b3) (b4) -- (b6) -- (b5);
+  % Order 4
+  \node[draw, thick, circle, inner sep=2pt] (c1) at (8.5,0) {$9$};
+  \node[draw, thick, circle, inner sep=2pt] (c2) at (10,0) {$4$};
+  \node[draw, thick, circle, inner sep=2pt] (c3) at (11.5,0) {$1$};
+  \node[draw, thick, circle, inner sep=2pt] (c4) at (13,0) {$6$};
+  \node[draw, thick, circle, inner sep=2pt] (c5) at (9.25,1.3) {$5$};
+  \node[draw, thick, circle, inner sep=2pt] (c6) at (10.75,1.3) {$3$};
+  \node[draw, thick, circle, inner sep=2pt] (c7) at (12.25,1.3) {$7$};
+  \node[draw, thick, circle, inner sep=2pt] (c8) at (10,2.6) {$2$};
+  \node[draw, thick, circle, inner sep=1pt] (c9) at (11.5,2.6) {$10$};
+  \node[draw, thick, circle, inner sep=2pt] (c10) at (10.75,3.9) {$8$};
+  \draw[thick] (c1) -- (c5) -- (c2) -- (c6) -- (c3) -- (c7) -- (c4) (c5) -- (c8) -- (c6) -- (c9) -- (c7) (c8) -- (c10) -- (c9);
+\end{tikzpicture}
+\end{center}
+(a) Does there exist a smart triangle of order $5$, with the numbers $1$, $2$ and $3$ in the vertices, as shown in the diagram below? If your answer is yes, please give an example. If your answer is no, please prove it is impossible. ($10$ marks)
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+  \node[draw, thick, circle, inner sep=2pt] (d1) at (0,0) {$2$};
+  \node[draw, thick, circle, minimum size=0.65cm] (d2) at (1.5,0) {};
+  \node[draw, thick, circle, minimum size=0.65cm] (d3) at (3,0) {};
+  \node[draw, thick, circle, minimum size=0.65cm] (d4) at (4.5,0) {};
+  \node[draw, thick, circle, inner sep=2pt] (d5) at (6,0) {$3$};
+  \node[draw, thick, circle, minimum size=0.65cm] (d6) at (0.75,1.3) {};
+  \node[draw, thick, circle, minimum size=0.65cm] (d7) at (2.25,1.3) {};
+  \node[draw, thick, circle, minimum size=0.65cm] (d8) at (3.75,1.3) {};
+  \node[draw, thick, circle, minimum size=0.65cm] (d9) at (5.25,1.3) {};
+  \node[draw, thick, circle, minimum size=0.65cm] (d10) at (1.5,2.6) {};
+  \node[draw, thick, circle, minimum size=0.65cm] (d11) at (3,2.6) {};
+  \node[draw, thick, circle, minimum size=0.65cm] (d12) at (4.5,2.6) {};
+  \node[draw, thick, circle, minimum size=0.65cm] (d13) at (2.25,3.9) {};
+  \node[draw, thick, circle, minimum size=0.65cm] (d14) at (3.75,3.9) {};
+  \node[draw, thick, circle, inner sep=2pt] (d15) at (3,5.2) {$1$};
+  \draw[thick] (d1) -- (d6) -- (d2) -- (d7) -- (d3) -- (d8) -- (d4) -- (d9) -- (d5) (d6) -- (d10) -- (d7) -- (d11) -- (d8) -- (d12) -- (d9) (d10) -- (d13) -- (d11) -- (d14) -- (d12) (d13) -- (d15) -- (d14);
+\end{tikzpicture}
+\end{center}
+(b) Does there exist a smart triangle of order $6$? If your answer is yes, please give an example. If your answer is no, please prove it is impossible. ($30$ marks)
+\end{enumerate}
+\end{document}

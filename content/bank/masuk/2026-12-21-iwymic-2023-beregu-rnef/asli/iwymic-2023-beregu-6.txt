@@ -1,0 +1,8 @@
+There exists an infinite arithmetic progression satisfying the following properties:
+\begin{itemize}
+  \item Each term of the progression is a positive integer.
+  \item The common difference of the progression is $d$.
+  \item No term of the progression appears in the Fibonacci sequence.
+\end{itemize}
+What is the smallest positive integer $d$ for which this is possible?
+(The Fibonacci sequence is defined as $F_1 = 1$, $F_2 = 1$, $F_{n+2} = F_n + F_{n+1}$ for $n \ge 1$.)
