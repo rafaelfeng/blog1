@@ -16,17 +16,24 @@
 % ---
 \begin{problem}
 In the diagram below, triangle $ABC$ is isosceles with $AB = AC$ and $\angle A = 108^\circ$. Let $M$ be a point in the interior of $ABC$ such that $\angle MAB = 30^\circ$ and $\angle MBA = 12^\circ$. Find the angle measure, in degrees, of $\angle MCB$.
-\begin{center}
-\begin{tikzpicture}[scale=0.9]
- \coordinate (A) at (0,0);
- \coordinate (B) at (216:3.2);
- \coordinate (C) at (324:3.2);
- \path[name path=am] (A) -- ++(246:3.5);
- \path[name path=bm] (B) -- ++(48:3.5);
- \path[name intersections={of=am and bm, by=M}];
- \draw[thick] (A) -- (B) -- (C) -- cycle;
- \draw[thick] (A) -- (M) (B) -- (M) (C) -- (M);
- \foreach \p/\a in {A/above, B/below left, C/below right, M/below} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\begin{tikzpicture}[line width=1pt, font=\Large]
+% Vertices: B=(0,0), A at 36°, C along the x-axis (AB=AC=8)
+\coordinate (B) at (0,0);
+\coordinate (A) at (36:8);
+\coordinate (C) at ({16*cos(36)},0);
+
+% M is at 24° from BC, with BM = 4 / sin(42°)
+\coordinate (M) at (24:{4/sin(42)});
+
+% Draw triangle and inner segments
+\draw (A) -- (B) -- (C) -- cycle;
+\draw (A) -- (M) -- (B);
+\draw (M) -- (C);
+
+% Labels
+\node[above] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[below] at (M) {$M$};
 \end{tikzpicture}
-\end{center}
 \end{problem}
