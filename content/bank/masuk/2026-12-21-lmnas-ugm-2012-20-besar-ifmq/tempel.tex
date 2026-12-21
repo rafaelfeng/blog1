@@ -1,0 +1,48 @@
+\documentclass{article}
+\begin{document}
+\section*{LMNas 2012 SMA --- Soal 20 Besar}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item (20 poin) Diketahui $ABC$ segitiga sama sisi. Titik $D$ pada $AB$ dan $E$ pada $AC$ sehingga $DE$ menyinggung lingkaran dalam segitiga $ABC$. Buktikan
+\[
+\frac{AD}{DB} + \frac{AE}{EC} = 1.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (4,0);
+  \coordinate (A) at (2,{2*sqrt(3)});
+  \coordinate (I) at (2,{2/sqrt(3)});
+  \pgfmathsetmacro{\r}{2/sqrt(3)}
+  \coordinate (Q) at (2,0);
+  \coordinate (P) at (1,{sqrt(3)});
+  \coordinate (R) at (3,{sqrt(3)});
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (I) circle (\r);
+  % Tangent line DE at a slight angle near the top of the incircle
+  \coordinate (T) at ($(I)+(95:\r)$);
+  \coordinate (Tdir) at ($(I)+(95:\r)+(5:2)$);
+  \path[name path=de] ($(T)!-1.5cm!(Tdir)$) -- ($(T)!1.5cm!(Tdir)$);
+  \path[name path=ab] (A) -- (B);
+  \path[name path=ac] (A) -- (C);
+  \path[name intersections={of=de and ab, by=D}];
+  \path[name intersections={of=de and ac, by=E}];
+  \draw[thick] (D) -- (E);
+  \foreach \p/\a in {A/above, B/below left, C/below right, D/left, E/right, P/left, Q/below, R/right} \fill (\p) circle (1.5pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\item (20 poin) $7$ orang anak memiliki berat badan (dalam kilogram) berupa bilangan asli. Mereka memutuskan untuk bermain $3$ on $3$ bola basket. Mereka memilih $1$ orang sebagai wasit dan membagi menjadi dua tim dari $6$ orang lainnya dengan kedua tim memiliki jumlah total berat badan yang sama. Tidak peduli anak yang mana yang terpilih sebagai wasit, pembagian tim selalu dapat dilakukan. Buktikan bahwa semua anak memiliki berat badan yang sama.
+
+\item (30 poin) Diberikan bilangan-bilangan real $a_0, a_1, \dots, a_n$. Buktikan bahwa
+\[
+\sum_{j=0}^{n} \sum_{i=0}^{n} \frac{a_i a_j}{i + j + 1} \ge 0.
+\]
+
+\item (30 poin) Diberikan $p$ bilangan prima, dan $n, k$ bilangan-bilangan asli dengan $n > k$. Buktikan bahwa
+\[
+C_{pk}^{pn} \equiv C_k^n \pmod{p}.
+\]
+\textit{Keterangan:} Jika $a$ dan $b$ bilangan-bilangan asli dengan $a < b$, maka $C_a^b$ menyatakan $\dfrac{b!}{a!(b-a)!}$.
+\end{enumerate}
+\end{document}
