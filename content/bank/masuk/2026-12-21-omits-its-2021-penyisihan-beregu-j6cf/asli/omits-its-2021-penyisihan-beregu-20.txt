@@ -1,0 +1,44 @@
+Perhatikan gambar di bawah ini.
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.85, line join=round, line width=1pt]
+    
+    \coordinate (A) at (0.8, 5.2);
+    \coordinate (B) at (2.8, 5.2);
+    \coordinate (F) at (4.2, -0.3);
+    \coordinate (G) at (3.9, -0.45);
+    \coordinate (H) at (0.6, 0.7);
+    \coordinate (I) at (0.6, 2.7);
+    \coordinate (C) at (3.6, 4.3);
+    \coordinate (D) at (5.7, 2.5);
+    \coordinate (E) at (5.5, 0.2);
+    \coordinate (J) at (0.3, 4.0);
+
+    
+    \fill[green!35!brown!40] (2.97, 3.85) -- (1.37, 3.10) -- (3.81, 1.38) -- cycle;
+
+    
+    \draw (A) -- (B) -- (F) -- (G) -- (H) -- (I) -- (C) -- (D) -- (E) -- (J) -- cycle;
+
+    
+    \node at (1.05, 4.9) {$a$};
+    \node at (2.5, 4.9) {$b$};
+    \node at (3.55, 3.9) {$c$};
+    \node at (5.35, 2.45) {$d$};
+    \node at (5.15, 0.65) {$e$};
+    \node at (3.85, 0.1) {$f$};
+    \node at (3.45, -0.05) {$g$};
+    \node at (0.9, 1.0) {$h$};
+    \node at (0.85, 2.5) {$i$};
+    \node at (0.65, 3.95) {$j$};
+  \end{tikzpicture}
+  \end{center}
+
+  Besar sudut $a + b + c + d + e + f + g + h + i + j$ adalah\ldots
+  \begin{enumerate}[label=\alph*.]
+    \item $720^\circ$
+    \item $540^\circ$
+    \item $630^\circ$
+    \item $900^\circ$
+    \item $1080^\circ$
+  \end{enumerate}
