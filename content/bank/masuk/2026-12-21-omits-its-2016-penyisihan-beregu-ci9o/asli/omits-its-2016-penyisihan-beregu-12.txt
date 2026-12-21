@@ -1,0 +1,19 @@
+Diketahui bahwa sifat distributif adalah salah satu sifat pada himpunan bilangan rasional dan juga himpunan bilangan rasional memiliki elemen identitas serta invers terhadap penjumlahan dan elemen satuan serta invers terhadap perkalian. Didefinisikan sebagai berikut:
+\begin{itemize}
+  \item Untuk setiap bilangan rasional $a, b, c$ berlaku $a \times (b + c) = (a \times b) + (a \times c)$ adalah definisi dari sifat distributif pada himpunan bilangan rasional.
+  \item $0$ adalah elemen identitas pada himpunan bilangan rasional karena berlaku $a + 0 = 0 + a = a$ untuk setiap bilangan rasional $a$.
+  \item $1$ adalah elemen satuan pada himpunan bilangan rasional karena berlaku $a \times 1 = 1 \times a = a$ untuk setiap bilangan rasional $a$.
+  \item $-a$ adalah invers penjumlahan pada himpunan bilangan rasional karena berlaku $a + (-a) = (-a) + a = 0$ untuk setiap bilangan rasional $a$.
+  \item $\dfrac{1}{a}$ adalah invers perkalian pada himpunan bilangan rasional karena berlaku $a \times \left(\dfrac{1}{a}\right) = \left(\dfrac{1}{a}\right) \times a = 1$ untuk setiap bilangan rasional $a$.
+\end{itemize}
+Diberikan $\otimes$ dan $\oplus$ adalah operator baru yang didefinisikan untuk setiap bilangan rasional $a, b$ berlaku:
+\begin{align*}
+a \otimes b &= (a \times b) + a + b \\
+a \oplus b &= a + b + 1
+\end{align*}
+
+\begin{enumerate}[label=\alph*)]
+  \item Tunjukkan bahwa sifat distributif juga berlaku pada operator $\otimes$ dan $\oplus$ di himpunan bilangan rasional (asumsi: $a \otimes b \oplus c = (a \otimes b) \oplus c$).
+  \item Tentukan elemen identitas dan invers pada operator $\oplus$ di himpunan bilangan rasional.
+  \item Tentukan elemen satuan dan invers pada operator $\otimes$ di himpunan bilangan rasional.
+\end{enumerate}

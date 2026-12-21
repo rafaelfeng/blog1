@@ -1,0 +1,98 @@
+\documentclass{article}
+\begin{document}
+\section*{OMITS 2016 --- Babak Penyisihan (SMA)}
+
+\subsection*{Isian Singkat}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item In an acute triangle $ABC$, point $H$ is the intersection point of altitude $CE$ to $AB$ and altitude $BD$ to $AC$. A circle with $DE$ as its diameter intersects $AB$ and $AC$ at points $F$ and $G$, respectively. $FG$ and $AH$ intersect at point $K$. If $BC = 25$, $BD = 20$, and $BE = 7$, find the length of $AK$.
+\begin{center}
+\begin{tikzpicture}
+  \draw (0,0) -- (5,0) -- (3.6,4.8) -- cycle;
+  \draw (2.7,1.2) circle (1.5);
+  \draw (1.8,2.4) -- (3.6,0);
+  \draw (1.8,2.4) -- (5,0);
+  \draw (3.6,4.8) -- (3.6,0);
+  \draw (0,0) -- (3.6,1.05);
+  \draw[dashed] (3.6,1.05) -- (4.61,1.34);
+  \draw[dashed] (1.8,2.4) -- (1.8,0);
+  \draw (1.30,1.73) -- (1.8,0);
+  \node[below left] at (0,0) {$A$};
+  \node[below right] at (5,0) {$B$};
+  \node[above] at (3.6,4.8) {$C$};
+  \node[above left] at (1.8,2.4) {$D$};
+  \node[below] at (3.6,0) {$E$};
+  \node[below] at (1.8,0) {$F$};
+  \node[above left] at (1.30,1.73) {$G$};
+  \node[above right] at (3.6,1.05) {$H$};
+  \node[below right] at (1.66,0.48) {$K$};
+  \node[right] at (4.61,1.34) {$P$};
+\end{tikzpicture}
+\end{center}
+
+\item Determine the least real number $M$ such that the inequality
+\[
+\bigl|ab(a^2 - b^2) + bc(b^2 - c^2) + ca(c^2 - a^2)\bigr| \le M(a^2 + b^2 + c^2)^2
+\]
+holds for all real numbers $a, b,$ and $c$.
+
+\item % TODO: verifikasi eksponen 4^{2x-1} pada PDF asli (mungkin 4^{2x-y})
+\[
+\begin{cases}
+(1 + 4^{2x-1})5^{1-2x+y} = 1 + 2^{2x-y+1} \\
+y^3 + 4x + 1 + \log(y^2 + 2x) = 0
+\end{cases}
+\]
+Tentukan penyelesaian sistem persamaan di atas!
+
+\item Diketahui
+\begin{align*}
+x - y &= \frac{1}{1 - \sqrt{2}} - \frac{1}{\sqrt{2} - \sqrt{3}} + \frac{1}{\sqrt{3} - \sqrt{4}} - \frac{1}{\sqrt{4} - \sqrt{5}} + \dots + \frac{1}{\sqrt{2015} - \sqrt{2016}} \\
+y - z &= \frac{1}{1 + \sqrt{2}} + \frac{1}{\sqrt{2} + \sqrt{3}} + \frac{1}{\sqrt{3} + \sqrt{4}} + \frac{1}{\sqrt{4} + \sqrt{5}} + \dots + \frac{1}{\sqrt{2015} + \sqrt{2016}}.
+\end{align*}
+Tentukan nilai dari $x^2 + y^2 + z^2 - xy - yz - zx$.
+
+\item Barisan Fibonacci didefinisikan oleh $f_1 = f_2 = 1$, $f_n = f_{n-1} + f_{n-2}$ untuk $n \ge 3$. Jika matriks $M = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$, tentukan hasil matriks $M^n$.
+
+\item Sebuah proyektil dalam penerbangan diamati secara bersamaan dari tiga stasiun radar yang terletak di simpul dari sebuah segitiga sama sisi dengan sisi $a$. Jarak proyektil dari tiga stasiun di sekitar segitiga adalah $R_1$, $R_2$, dan $R_3$. Jika $b$ adalah ketinggian proyektil di atas bidang segitiga, maka tentukan nilai dari $b$.
+
+\item % TODO: verifikasi batas atas penjumlahan S (k=1..4 atau siklik k=1..5 dengan x_6=x_1)
+Jika $S = \displaystyle\sum_{k=1}^{5} x_k x_{k+1}$, tentukan nilai maksimum $S$ ketika $\displaystyle\sum_{k=1}^{5} x_k^2 = 2$, di mana $x_1, \dots, x_5$ adalah bilangan real positif!
+
+\item Misalkan $n = \overline{abc}$ adalah bilangan $3$-digit dengan $a < c < b$. Jika kita dapat membuat segitiga sama kaki (termasuk segitiga sama sisi) dengan $a, b,$ dan $c$ adalah panjang sisi-sisinya, maka (banyak) bilangan $n$ adalah \dots
+
+\item % TODO: periksa apakah ada huruf 'a' di depan \cos(x+r) pada PDF asli
+Jika $r, s, t$ memenuhi $0 < r < s < t < 2\pi$ dan $\cos(x + r) + \cos(x + s) + \cos(x + t) = 0$ untuk sebarang $x \in \mathbb{R}$, maka $t - r = \dots$
+
+\item Suatu barisan bilangan rasional $\{a_n\}$ memenuhi kondisi $a_0 = 1$, $a_1 = 2016$, dan $9a_n = 6a_{n-1} + a_{n-2}$. Tentukan nilai dari
+\[
+\lim_{n\to\infty} \sum_{k=1}^{n} \left(\frac{3a_{k-1} - 2a_{k-2}}{3a_k^2 - 4a_k a_{k-1} + a_{k-1}^2}\right).
+\]
+\end{enumerate}
+
+\subsection*{Esai}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item Diberikan $5$ dadu yang mempunyai jumlah mata dadu yang berbeda satu sama lain yang tiap mata dadunya menunjukkan angka berbeda yang berurutan dari $1$ sampai dengan jumlah mata dadu yang dimiliki, di mana dadu pertama mempunyai $4$ mata dadu, dadu kedua mempunyai $5$ mata dadu, seterusnya hingga dadu kelima mempunyai $8$ mata dadu. Jika $5$ dadu tersebut dilempar bersamaan dengan $O$ adalah angka yang muncul pada dadu pertama, $M$ adalah angka yang muncul pada dadu kedua, $I$ adalah angka yang muncul pada dadu ketiga, $T$ adalah angka yang muncul pada dadu keempat, dan $S$ adalah angka yang muncul pada dadu kelima, maka banyaknya cara yang terjadi saat kelima dadu dilemparkan bersamaan agar $5$ membagi habis $O + M + I + T + S$ adalah \dots
+
+\item Diketahui bahwa sifat distributif adalah salah satu sifat pada himpunan bilangan rasional dan juga himpunan bilangan rasional memiliki elemen identitas serta invers terhadap penjumlahan dan elemen satuan serta invers terhadap perkalian. Didefinisikan sebagai berikut:
+\begin{itemize}
+  \item Untuk setiap bilangan rasional $a, b, c$ berlaku $a \times (b + c) = (a \times b) + (a \times c)$ adalah definisi dari sifat distributif pada himpunan bilangan rasional.
+  \item $0$ adalah elemen identitas pada himpunan bilangan rasional karena berlaku $a + 0 = 0 + a = a$ untuk setiap bilangan rasional $a$.
+  \item $1$ adalah elemen satuan pada himpunan bilangan rasional karena berlaku $a \times 1 = 1 \times a = a$ untuk setiap bilangan rasional $a$.
+  \item $-a$ adalah invers penjumlahan pada himpunan bilangan rasional karena berlaku $a + (-a) = (-a) + a = 0$ untuk setiap bilangan rasional $a$.
+  \item $\dfrac{1}{a}$ adalah invers perkalian pada himpunan bilangan rasional karena berlaku $a \times \left(\dfrac{1}{a}\right) = \left(\dfrac{1}{a}\right) \times a = 1$ untuk setiap bilangan rasional $a$.
+\end{itemize}
+Diberikan $\otimes$ dan $\oplus$ adalah operator baru yang didefinisikan untuk setiap bilangan rasional $a, b$ berlaku:
+\begin{align*}
+a \otimes b &= (a \times b) + a + b \\
+a \oplus b &= a + b + 1
+\end{align*}
+% TODO: verifikasi simbol operator pada poin (a), (b), dan (c) pada PDF scan asli
+\begin{enumerate}[label=\alph*)]
+  \item Tunjukkan bahwa sifat distributif juga berlaku pada operator $\otimes$ dan $\oplus$ di himpunan bilangan rasional (asumsi: $a \otimes b \oplus c = (a \otimes b) \oplus c$).
+  \item Tentukan elemen identitas dan invers pada operator $\oplus$ di himpunan bilangan rasional.
+  \item Tentukan elemen satuan dan invers pada operator $\otimes$ di himpunan bilangan rasional.
+\end{enumerate}
+\end{enumerate}
+\end{document}
