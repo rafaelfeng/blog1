@@ -1,0 +1,118 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,tikz,enumitem}
+\begin{document}
+
+\section*{IWYMIC 2013 Team Contest}
+
+\begin{enumerate}[label={[\arabic*]}, widest=10, leftmargin=*, itemsep=1em]
+
+\item Each of the numbers $0$, $1$, $2$, $3$, $4$, $5$, $6$, $7$, $8$ and $9$ is to be put into a different circle in the diagram below. Consecutive numbers may not be put into two circles connected directly by a line segment. The sum of the numbers in the circles on the perimeter of each rectangle is equal to the number indicated inside. On the diagram provided for you to record your answer, put the numbers into the circles.
+
+% TODO: Sisipkan diagram 10 lingkaran & angka dalam persegi panjang dari PDF asli.
+
+\item The side lengths, in cm, of a right triangle are relatively prime integers. The line joining its centroid and its incentre is perpendicular to one of the sides. What is the maximum perimeter, in cm, of such a triangle?
+
+\item A marker is placed at random on one of the nine circles in the diagram below. Then it is moved at random to another circle by following a line segment. What is the probability that after this move, the marker is on a circle marked with a black dot?
+
+% TODO: Sisipkan graf 9 lingkaran beserta posisi titik hitam dari PDF asli.
+
+\item The diagram below shows a $5\times 8$ board with two of its squares marked with black circles, and the border of two $3\times 4$ subboards which contain both marked squares. How many subboards (not necessarily $3\times 4$) are there which contain at least one of the two marked squares?
+
+% TODO: Sisipkan papan 5x8 dengan dua petak bertanda lingkaran hitam dari PDF asli.
+
+\item The first digit of a positive integer with $2013$ digits is $5$. Any two adjacent digits form a multiple of either $13$ or $27$. What is the sum of the different possible values of the last digit of this number?
+
+\item In a tournament, every two participants play one game against each other. No game may end in a tie. The tournament record shows that for any two players $X$ and $Y$, there is a player $Z$ who beats both of them. In such a tournament,
+\begin{enumerate}[label=(\alph*)]
+  \item prove that the number of participants cannot be six;
+  \item show that the number of participants may be seven.
+\end{enumerate}
+
+\item In the pentagon $ABCDE$, $\angle ABC=\angle DEA=90^\circ$, $AB=BC$, $DE=EA$ and $BE=100\text{ cm}$. What is the area, in $\text{cm}^2$, of $ABCDE$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.042]
+  \coordinate (E) at (0,0);
+  \coordinate (A) at (50,0);
+  \coordinate (B) at (96,28);
+  \coordinate (C) at (68,74);
+  \coordinate (D) at (0,50);
+
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- (E) -- cycle;
+  \draw[thick, dashed] (B) -- (E);
+  \draw (6,0) -- (6,6) -- (0,6);
+  \draw (90.88,24.88) -- (87.76,30.01) -- (92.88,33.13);
+
+  \node[below left] at (E) {$E$};
+  \node[below] at (A) {$A$};
+  \node[right] at (B) {$B$};
+  \node[above right] at (C) {$C$};
+  \node[left] at (D) {$D$};
+\end{tikzpicture}
+\end{center}
+
+\item A two-player game starts with a marker on each square of a $100\times 100$ board. In each move, the player whose turn it is must remove a positive number of markers. They must come from squares forming a rectangular region which may not include any vacant square. The player who removes the last marker loses. A sample game on a $4\times 4$ board is shown in the diagram below, where the first player loses. Which player has a winning strategy, the one who moves first or the one who moves second?
+
+% TODO: Sisipkan diagram contoh permainan 4x4 dari PDF asli bila diperlukan.
+
+\item In a $5\times 5$ display case there are $20$ gems: $5$ red, $5$ yellow, $5$ blue and $5$ green. In each row and in each column, there is an empty cell and the other four cells contain gems of different colours. Twelve people are admiring the gems. Looking along a row or a column, each person reports the colour of the gem in the first cell, or the colour of the gem in the second cell if the first cell happens to be empty. Their reports are recorded in the diagram below, where $R$, $Y$, $B$ and $G$ stand for red, yellow, blue and green respectively. On the diagram provided for you to record your answer, enter $R$, $Y$, $B$ or $G$ in each of $20$ of the $25$ blank cells to indicate the colour of the gem in that cell.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+  \draw[thick] (0,0) grid (5,5);
+  % TODO: Tambahkan 12 huruf laporan (R, Y, B, G) di tepi papan sesuai PDF asli.
+\end{tikzpicture}
+\end{center}
+
+\item Four different stamps are in a $2\times 2$ block. The diagram below shows the $13$ different connected subblocks which can be obtained from this block by removing $0$ or more of the stamps. The shaded squares represent stamps that have been removed. How many different connected subblocks of stamps can be obtained from a $2\times 4$ block of eight different stamps?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+  % Baris 1: 7 subblok (0 diarsir; 1 diarsir; 2 horizontal diarsir)
+  \begin{scope}[shift={(0,2.8)}]
+    \draw[thick] (0,0) grid (2,2);
+  \end{scope}
+  \begin{scope}[shift={(2.8,2.8)}]
+    \fill[gray!45] (0,1) rectangle (1,2); \draw[thick] (0,0) grid (2,2);
+  \end{scope}
+  \begin{scope}[shift={(5.6,2.8)}]
+    \fill[gray!45] (1,1) rectangle (2,2); \draw[thick] (0,0) grid (2,2);
+  \end{scope}
+  \begin{scope}[shift={(8.4,2.8)}]
+    \fill[gray!45] (0,0) rectangle (1,1); \draw[thick] (0,0) grid (2,2);
+  \end{scope}
+  \begin{scope}[shift={(11.2,2.8)}]
+    \fill[gray!45] (1,0) rectangle (2,1); \draw[thick] (0,0) grid (2,2);
+  \end{scope}
+  \begin{scope}[shift={(14.0,2.8)}]
+    \fill[gray!45] (0,1) rectangle (2,2); \draw[thick] (0,0) grid (2,2);
+  \end{scope}
+  \begin{scope}[shift={(16.8,2.8)}]
+    \fill[gray!45] (0,0) rectangle (2,1); \draw[thick] (0,0) grid (2,2);
+  \end{scope}
+
+  % Baris 2: 6 subblok (2 vertikal diarsir; 3 diarsir)
+  \begin{scope}[shift={(1.4,0)}]
+    \fill[gray!45] (1,0) rectangle (2,2); \draw[thick] (0,0) grid (2,2);
+  \end{scope}
+  \begin{scope}[shift={(4.2,0)}]
+    \fill[gray!45] (0,0) rectangle (1,2); \draw[thick] (0,0) grid (2,2);
+  \end{scope}
+  \begin{scope}[shift={(7.0,0)}]
+    \fill[gray!45] (0,0) rectangle (2,2); \fill[white] (0,1) rectangle (1,2); \draw[thick] (0,0) grid (2,2);
+  \end{scope}
+  \begin{scope}[shift={(9.8,0)}]
+    \fill[gray!45] (0,0) rectangle (2,2); \fill[white] (1,1) rectangle (2,2); \draw[thick] (0,0) grid (2,2);
+  \end{scope}
+  \begin{scope}[shift={(12.6,0)}]
+    \fill[gray!45] (0,0) rectangle (2,2); \fill[white] (0,0) rectangle (1,1); \draw[thick] (0,0) grid (2,2);
+  \end{scope}
+  \begin{scope}[shift={(15.4,0)}]
+    \fill[gray!45] (0,0) rectangle (2,2); \fill[white] (1,0) rectangle (2,1); \draw[thick] (0,0) grid (2,2);
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\end{enumerate}
+
+\end{document}

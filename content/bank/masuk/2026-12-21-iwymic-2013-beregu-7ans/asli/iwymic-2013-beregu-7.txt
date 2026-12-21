@@ -1,0 +1,22 @@
+In the pentagon $ABCDE$, $\angle ABC=\angle DEA=90^\circ$, $AB=BC$, $DE=EA$ and $BE=100\text{ cm}$. What is the area, in $\text{cm}^2$, of $ABCDE$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.042]
+  \coordinate (E) at (0,0);
+  \coordinate (A) at (50,0);
+  \coordinate (B) at (96,28);
+  \coordinate (C) at (68,74);
+  \coordinate (D) at (0,50);
+
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- (E) -- cycle;
+  \draw[thick, dashed] (B) -- (E);
+  \draw (6,0) -- (6,6) -- (0,6);
+  \draw (90.88,24.88) -- (87.76,30.01) -- (92.88,33.13);
+
+  \node[below left] at (E) {$E$};
+  \node[below] at (A) {$A$};
+  \node[right] at (B) {$B$};
+  \node[above right] at (C) {$C$};
+  \node[left] at (D) {$D$};
+\end{tikzpicture}
+\end{center}
