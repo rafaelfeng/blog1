@@ -1,0 +1,11 @@
+Di suatu negara, plat nomor kendaraan terdiri dari $4$ huruf dan $4$ angka dengan urutan
+  \[
+    \text{huruf 1 huruf 2} - \text{angka 1 angka 2 angka 3 angka 4} - \text{huruf 3 huruf 4}.
+  \]
+  Sebagai contoh, AB2345BC merupakan salah satu plat kendaraan. Plat nomor khusus adalah plat nomor dengan:
+  \begin{itemize}
+    \item Semua hurufnya vokal;
+    \item Setiap karakter (huruf maupun angka) yang berdekatan tidak boleh sama; dan
+    \item Angka pertama dan kedua, angka kedua dan ketiga, serta angka ketiga dan keempat masing-masing membentuk bilangan $2$ digit yang habis dibagi $3$.
+  \end{itemize}
+  Banyak plat nomor khusus berbeda yang dapat dibentuk adalah\ldots

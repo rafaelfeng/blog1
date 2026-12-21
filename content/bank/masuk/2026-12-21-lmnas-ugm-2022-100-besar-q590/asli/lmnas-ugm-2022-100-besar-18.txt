@@ -1,0 +1,9 @@
+Diberikan fungsi $S(m, n)$ untuk bilangan bulat non-negatif $m, n$ dengan definisi
+  \[
+    S(m, n) = \begin{cases}
+      n + 1 & \text{untuk } m = 0, \\
+      S(m - 1, 1) & \text{untuk } n = 0, \\
+      S(m - 1, S(m, n - 1)) & \text{untuk lainnya.}
+    \end{cases}
+  \]
+  Dua digit terakhir dari $S(20, 22)$ adalah\ldots

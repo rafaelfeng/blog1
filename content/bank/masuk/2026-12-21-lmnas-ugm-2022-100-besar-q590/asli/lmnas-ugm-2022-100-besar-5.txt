@@ -1,0 +1,11 @@
+Diberikan fakta bahwa
+  \[
+    2\pi = \sum_{k=0}^{\infty} \frac{1}{16^k} \left[\frac{8}{8k+2} + \frac{4}{8k+3} + \frac{4}{8k+4} - \frac{1}{8k+7}\right].
+  \]
+  Misalkan
+  \begin{align*}
+    n\pi = \sum_{k=0}^{\infty} \frac{1}{4096^k} \bigg[&\frac{2048}{24k+2} + \frac{1024}{24k+3} + \frac{1024}{24k+4} - \frac{256}{24k+7} \\
+    &+ \frac{128}{24k+10} + \frac{64}{24k+11} + \frac{64}{24k+12} - \frac{16}{24k+15} \\
+    &+ \frac{8}{24k+18} + \frac{4}{24k+19} + \frac{4}{24k+20} - \frac{1}{24k+23}\bigg].
+  \end{align*}
+  Nilai dari $\lfloor 2n \rfloor + \lceil 2n \rceil$ adalah\ldots

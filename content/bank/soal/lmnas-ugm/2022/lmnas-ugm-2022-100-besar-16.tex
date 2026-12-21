@@ -1,0 +1,53 @@
+% ---
+% id: lmnas-ugm-2022-100-besar-16
+% status: tinjau
+% sumber:
+%   label: LMNas UGM 2022 100 besar/16
+%   kompetisi: LMNas UGM
+%   tahun: 2022
+%   babak: 100 besar
+%   nomor: '16'
+%   negara: Indonesia
+%   atribusi: LMNas UGM
+%   lisensi: CC
+%   asal: masuk/2026-12-21-lmnas-ugm-2022-100-besar-q590/tempel.tex
+%   ditambahkan: '2026-12-21'
+% asli: content/bank/masuk/2026-12-21-lmnas-ugm-2022-100-besar-q590/asli/lmnas-ugm-2022-100-besar-16.txt
+% ---
+\begin{problem}
+Bangun icosahedron adalah bangun ruang yang memiliki $20$ sisi dengan setiap sisi berbentuk segitiga sama sisi yang kongruen. Berikut adalah ilustrasi dari bangun icosahedron.
+
+ \begin{center}
+ \begin{tikzpicture}[scale=1.2, line join=round]
+
+ \coordinate (T) at (0,2.2);
+ \coordinate (UL) at (-1.9,1.1);
+ \coordinate (UR) at (1.9,1.1);
+ \coordinate (LL) at (-1.9,-1.1);
+ \coordinate (LR) at (1.9,-1.1);
+ \coordinate (B) at (0,-2.2);
+
+ \coordinate (FL) at (-1.15,0.65);
+ \coordinate (FR) at (1.15,0.65);
+ \coordinate (FB) at (0,-1.35);
+
+ \coordinate (BT) at (0,1.35);
+ \coordinate (BL) at (-1.15,-0.65);
+ \coordinate (BR) at (1.15,-0.65);
+
+ \draw[thick] (T)--(UL)--(LL)--(B)--(LR)--(UR)--cycle;
+ \draw[thick] (FL)--(FR)--(FB)--cycle;
+ \draw[thick] (T)--(FL) (T)--(FR);
+ \draw[thick] (UL)--(FL) (LL)--(FL) (LL)--(FB);
+ \draw[thick] (UR)--(FR) (LR)--(FR) (LR)--(FB);
+ \draw[thick] (B)--(FB);
+
+ \draw[dashed] (BT)--(BL)--(BR)--cycle;
+ \draw[dashed] (T)--(BT) (UL)--(BT) (UR)--(BT);
+ \draw[dashed] (UL)--(BL) (LL)--(BL) (B)--(BL);
+ \draw[dashed] (UR)--(BR) (LR)--(BR) (B)--(BR);
+ \end{tikzpicture}
+ \end{center}
+
+ Diketahui setiap rusuk icosahedron tersebut memiliki panjang $1$. Jika perbandingan nilai volume dengan nilai luas permukaan dari icosahedron tersebut dapat dinyatakan sebagai $p\sqrt{q - r\sqrt{s}}$ untuk suatu bilangan asli $p, q, r, s$ dengan $\operatorname{FPB}(q, r) = 1$ dan $s$ tidak habis dibagi bilangan kuadrat apapun selain $1$. Nilai dari $p + q + r + s$ adalah\ldots
+\end{problem}
