@@ -1,0 +1,11 @@
+Didefinisikan $F_1, F_2, F_3, \dots, F_n$ merupakan suku dari barisan Fibonacci dengan $F_n = F_{n-1} + F_{n-2}$ untuk $n$ bilangan bulat non-negatif $\ge 3$ dan $F_1 = F_2 = 1$. Tentukan
+\[
+\operatorname{GCD}\!\left(2015^{F(2014! + 1)} - 1,\; 2015^{F(2015! + 1)} - 1\right) = \dots
+\]
+\begin{enumerate}[label=\alph*.]
+  \item $1$
+  \item $2014$
+  \item $(2014)(2016)$
+  \item $(2014)(2015^2 + 2016)$
+  \item $(2014)(2016)(2015^2 + 1)$
+\end{enumerate}
