@@ -1,0 +1,14 @@
+Toothpicks are used to make a grid that is $60$ toothpicks long and $32$ toothpicks wide. How many toothpicks are used altogether?
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[thick] (0,0)--(0,1)--(1,1)--(1,0);
+  \draw[thick] (1,0)--(2,0)--(2,1)--(2,2);
+  \draw[thick] (0,2)--(1,2)--(1,1);
+  \draw[thick, dotted] (2,0)--(3,0);
+  \draw[thick, dotted] (2,2)--(3,2);
+  \draw[thick, dotted] (0,-1)--(0,0);
+  \draw[thick, dotted] (1,-1)--(1,0);
+  \draw[thick, dotted] (2,-1)--(2,0);
+\end{tikzpicture}
+\end{center}
+\choices{$1920$}{$1952$}{$1980$}{$2013$}{$3932$}

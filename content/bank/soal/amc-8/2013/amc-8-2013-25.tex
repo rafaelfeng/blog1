@@ -1,0 +1,34 @@
+% ---
+% id: amc-8-2013-25
+% status: tinjau
+% sumber:
+%   label: AMC 8 2013/25
+%   kompetisi: AMC 8
+%   tahun: 2013
+%   nomor: '25'
+%   negara: Amerika Serikat
+%   atribusi: AMC 8 2013
+%   lisensi: CC
+%   asal: masuk/2026-12-21-amc-8-2013-m2yp/tempel.tex
+%   ditambahkan: '2026-12-21'
+% klasifikasi:
+%   bahasa: en
+% asli: content/bank/masuk/2026-12-21-amc-8-2013-m2yp/asli/amc-8-2013-25.txt
+% ---
+\begin{problem}
+A ball with diameter $4$ inches starts at point $A$ to roll along the track shown. The track is comprised of $3$ semicircular arcs whose radii are $R_1 = 100$ inches, $R_2 = 60$ inches, and $R_3 = 80$ inches, respectively. The ball always remains in contact with the track and does not slip. What is the distance the center of the ball travels over the course from $A$ to $B$?
+\begin{center}
+\begin{tikzpicture}[scale=0.015]
+ \draw[thick, dashed] (0,0)--(480,0);
+ \draw[thick] (0,0) arc[start angle=180,end angle=360,radius=100];
+ \draw[thick] (200,0) arc[start angle=180,end angle=0,radius=60];
+ \draw[thick] (320,0) arc[start angle=180,end angle=360,radius=80];
+ \fill (0,0) circle (2pt);
+ \node at (0,-25) {$A$};
+ \node at (100,-55) {$R_1$};
+ \node at (260,30) {$R_2$};
+ \node at (400,-45) {$R_3$};
+\end{tikzpicture}
+\end{center}
+\choices{$238\pi$}{$240\pi$}{$260\pi$}{$280\pi$}{$500\pi$}
+\end{problem}
