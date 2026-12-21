@@ -1,0 +1,17 @@
+Rectangle $DEFA$ below is a $3 \times 4$ rectangle with $DC=CB=BA$. The area of the "bat wings" is
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \fill[gbB!20] (0,0)--(1,4)--(1.5,3)--cycle;
+  \fill[gbB!20] (3,0)--(2,4)--(1.5,3)--cycle;
+  \draw[thick] (0,0)--(3,0)--(3,4)--(0,4)--cycle;
+  \draw[thick] (0,0)--(2,4)--(3,0);
+  \draw[thick] (3,0)--(1,4)--(0,0);
+  \fill (0,4) circle (1.6pt) node[above left] {$D$};
+  \fill (1,4) circle (1.6pt) node[above] {$C$};
+  \fill (2,4) circle (1.6pt) node[above] {$B$};
+  \fill (3,4) circle (1.6pt) node[above right] {$A$};
+  \fill (0,0) circle (1.6pt) node[below left] {$E$};
+  \fill (3,0) circle (1.6pt) node[below right] {$F$};
+\end{tikzpicture}
+\end{center}
+\choices{$2$}{$2\frac{1}{2}$}{$3$}{$3\frac{1}{2}$}{$5$}

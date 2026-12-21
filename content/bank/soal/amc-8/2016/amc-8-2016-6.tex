@@ -1,0 +1,35 @@
+% ---
+% id: amc-8-2016-6
+% status: tinjau
+% sumber:
+%   label: AMC 8 2016/6
+%   kompetisi: AMC 8
+%   tahun: 2016
+%   nomor: '6'
+%   negara: Amerika Serikat
+%   atribusi: AMC 8 2016
+%   lisensi: CC
+%   asal: masuk/2026-12-21-amc-8-2016-xphn/tempel.tex
+%   ditambahkan: '2026-12-21'
+% klasifikasi:
+%   bahasa: en
+% asli: content/bank/masuk/2026-12-21-amc-8-2016-xphn/asli/amc-8-2016-6.txt
+% ---
+\begin{problem}
+The following bar graph represents the length (in letters) of the names of $19$ people. What is the median length of these names?
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+ \draw[->,thick] (0,0)--(5.2,0);
+ \draw[->,thick] (0,0)--(0,8);
+ \foreach \y in {0,...,7} \node[left] at (0,\y) {$\y$};
+ \foreach \x/\h/\lab in {0.5/7/3,1.5/3/4,2.5/1/5,3.5/4/6,4.5/4/7}{
+ \fill[gbB!20] (\x-0.25,0) rectangle (\x+0.25,\h);
+ \draw[thick] (\x-0.25,0) rectangle (\x+0.25,\h);
+ \node[below] at (\x,0) {$\lab$};
+ }
+ \node[rotate=90] at (-0.8,4) {frequency};
+ \node at (2.5,-1) {name length};
+\end{tikzpicture}
+\end{center}
+\choices{$3$}{$4$}{$5$}{$6$}{$7$}
+\end{problem}

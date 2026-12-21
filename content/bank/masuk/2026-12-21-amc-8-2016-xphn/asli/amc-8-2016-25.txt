@@ -1,0 +1,8 @@
+A semicircle is inscribed in an isosceles triangle with base $16$ and height $15$ so that the diameter of the semicircle is contained in the base of the triangle as shown. What is the radius of the semicircle?
+\begin{center}
+\begin{tikzpicture}[scale=0.25]
+  \draw[thick] (-8,0)--(8,0)--(0,15)--cycle;
+  \draw[thick] (7.0588,0) arc[start angle=0,end angle=180,radius=7.0588];
+\end{tikzpicture}
+\end{center}
+\choices{$4\sqrt{3}$}{$\frac{120}{17}$}{$10$}{$\frac{17\sqrt{2}}{2}$}{$\frac{17\sqrt{3}}{2}$}
