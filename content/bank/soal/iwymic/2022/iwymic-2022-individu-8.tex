@@ -1,0 +1,32 @@
+% ---
+% id: iwymic-2022-individu-8
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2022 Individu/8
+%   kompetisi: IWYMIC
+%   tahun: 2022
+%   peserta: individu
+%   nomor: '8'
+%   negara: International
+%   atribusi: IWYMIC 2022
+%   lisensi: CC
+%   asal: masuk/2026-12-21-iwymic-2022-individu-ojgz/tempel.tex
+%   ditambahkan: '2026-12-21'
+% asli: content/bank/masuk/2026-12-21-iwymic-2022-individu-ojgz/asli/iwymic-2022-individu-8.txt
+% ---
+\begin{problem}
+From the grid shown in the diagram below, in how many ways can we choose three different points, such that the three chosen points form a triangle?
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+ \foreach \x in {1,2,3} {
+ \fill (\x,0) circle (2.2pt);
+ \fill (\x,4) circle (2.2pt);
+ }
+ \foreach \x in {0,1,2,3,4} {
+ \foreach \y in {1,2,3} {
+ \fill (\x,\y) circle (2.2pt);
+ }
+ }
+\end{tikzpicture}
+\end{center}
+\end{problem}

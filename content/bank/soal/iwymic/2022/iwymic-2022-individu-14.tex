@@ -1,0 +1,32 @@
+% ---
+% id: iwymic-2022-individu-14
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2022 Individu/14
+%   kompetisi: IWYMIC
+%   tahun: 2022
+%   peserta: individu
+%   nomor: '14'
+%   negara: International
+%   atribusi: IWYMIC 2022
+%   lisensi: CC
+%   asal: masuk/2026-12-21-iwymic-2022-individu-ojgz/tempel.tex
+%   ditambahkan: '2026-12-21'
+% asli: content/bank/masuk/2026-12-21-iwymic-2022-individu-ojgz/asli/iwymic-2022-individu-14.txt
+% ---
+\begin{problem}
+Let $OA$ and $OB$ be two radii of a circle with centre $O$, such that $OA \perp OB$, as shown in the diagram below. Let $P$ be a point on the circumference and $Q$ be the point on $AP$ such that $AP = 4AQ$. If $OA = 8\text{ cm}$, then what is the minimum possible length, in cm, of $BQ$?
+\begin{center}
+\begin{tikzpicture}[scale=1]
+ \coordinate (O) at (0,0);
+ \draw[thick] (O) circle (2);
+ \coordinate (A) at (0:2);
+ \coordinate (B) at (90:2);
+ \coordinate (P) at (240:2);
+ \coordinate (Q) at ($(A)!0.25!(P)$);
+ \draw[thick] (O) -- (A) (O) -- (B) (A) -- (P) (B) -- (Q);
+ \pic[draw, angle radius=0.25cm] {right angle=A--O--B};
+ \foreach \p/\a in {O/below left, A/right, B/above, P/below left, Q/below right} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

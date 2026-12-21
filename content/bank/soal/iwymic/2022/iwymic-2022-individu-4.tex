@@ -1,0 +1,35 @@
+% ---
+% id: iwymic-2022-individu-4
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2022 Individu/4
+%   kompetisi: IWYMIC
+%   tahun: 2022
+%   peserta: individu
+%   nomor: '4'
+%   negara: International
+%   atribusi: IWYMIC 2022
+%   lisensi: CC
+%   asal: masuk/2026-12-21-iwymic-2022-individu-ojgz/tempel.tex
+%   ditambahkan: '2026-12-21'
+% asli: content/bank/masuk/2026-12-21-iwymic-2022-individu-ojgz/asli/iwymic-2022-individu-4.txt
+% ---
+\begin{problem}
+In the diagram below, let $P$ be a point on the circumcircle of the equilateral triangle $ABC$ such that $PB = 24\text{ cm}$ and $PC = 8\text{ cm}$. If $AP$ and $BC$ intersect at $D$, then find the length, in cm, of $PD$.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+ \coordinate (O) at (0,0);
+ \draw[thick] (O) circle (2);
+ \coordinate (A) at (90:2);
+ \coordinate (B) at (210:2);
+ \coordinate (C) at (330:2);
+ \coordinate (P) at (295:2);
+ \path[name path=ap] (A) -- (P);
+ \path[name path=bc] (B) -- (C);
+ \path[name intersections={of=ap and bc, by=D}];
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (A) -- (P) (B) -- (P) (C) -- (P);
+ \foreach \p/\a in {A/above, B/left, C/right, P/below right, D/above right} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

@@ -1,0 +1,18 @@
+In the diagram below, let $ABCDEF$ be a regular hexagon. Let $G$ be the midpoint of $CD$ and $H$ be the intersection point of $AG$ and $BF$, as shown in the diagram below. If the length of $BF$ is $140\text{ cm}$, then find the length, in cm, of $BH$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (A) at (240:2);
+  \coordinate (B) at (300:2);
+  \coordinate (C) at (0:2);
+  \coordinate (D) at (60:2);
+  \coordinate (E) at (120:2);
+  \coordinate (F) at (180:2);
+  \coordinate (G) at ($(C)!0.5!(D)$);
+  \path[name path=ag] (A) -- (G);
+  \path[name path=bf] (B) -- (F);
+  \path[name intersections={of=ag and bf, by=H}];
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+  \draw[thick] (A) -- (G) (B) -- (F);
+  \foreach \p/\a in {A/below left, B/below right, C/right, D/above right, E/above left, F/left, G/above right, H/below} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}

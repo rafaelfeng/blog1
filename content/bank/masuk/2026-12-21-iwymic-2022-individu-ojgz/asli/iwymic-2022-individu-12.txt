@@ -1,0 +1,14 @@
+In the diagram below, triangle $ABC$ is isosceles with $AB = AC$ and $\angle A = 108^\circ$. Let $M$ be a point in the interior of $ABC$ such that $\angle MAB = 30^\circ$ and $\angle MBA = 12^\circ$. Find the angle measure, in degrees, of $\angle MCB$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (216:3.2);
+  \coordinate (C) at (324:3.2);
+  \path[name path=am] (A) -- ++(246:3.5);
+  \path[name path=bm] (B) -- ++(48:3.5);
+  \path[name intersections={of=am and bm, by=M}];
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (A) -- (M) (B) -- (M) (C) -- (M);
+  \foreach \p/\a in {A/above, B/below left, C/below right, M/below} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}

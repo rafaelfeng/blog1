@@ -1,0 +1,14 @@
+From the grid shown in the diagram below, in how many ways can we choose three different points, such that the three chosen points form a triangle?
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+  \foreach \x in {1,2,3} {
+    \fill (\x,0) circle (2.2pt);
+    \fill (\x,4) circle (2.2pt);
+  }
+  \foreach \x in {0,1,2,3,4} {
+    \foreach \y in {1,2,3} {
+      \fill (\x,\y) circle (2.2pt);
+    }
+  }
+\end{tikzpicture}
+\end{center}
