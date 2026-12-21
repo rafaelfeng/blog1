@@ -1,0 +1,36 @@
+% ---
+% id: amc-8-2014-15
+% status: tinjau
+% sumber:
+%   label: AMC 8 2014/15
+%   kompetisi: AMC 8
+%   tahun: 2014
+%   nomor: '15'
+%   negara: Amerika Serikat
+%   atribusi: AMC 8 2014
+%   lisensi: CC
+%   asal: masuk/2026-12-21-amc-8-2014-u4pc/tempel.tex
+%   ditambahkan: '2026-12-21'
+% klasifikasi:
+%   bahasa: en
+% asli: content/bank/masuk/2026-12-21-amc-8-2014-u4pc/asli/amc-8-2014-15.txt
+% ---
+\begin{problem}
+The circumference of the circle with center $O$ is divided into $12$ equal arcs, marked the letters $A$ through $L$ as seen below. What is the number of degrees in the sum of the angles $x$ and $y$?
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+ \draw[thick] (0,0) circle (2);
+ \foreach \i/\lab in {0/A,1/B,2/C,3/D,4/E,5/F,6/G,7/H,8/I,9/J,10/K,11/L}{
+ \coordinate (P\i) at ({120-30*\i}:2);
+ \fill (P\i) circle (1.6pt);
+ \node at ({120-30*\i}:2.35) {$\lab$};
+ }
+ \coordinate (O) at (0,0);
+ \draw[thick] (O)--(P4)--(P0)--(P6)--(P8)--cycle;
+ \fill (O) circle (1.6pt) node[above right] {$O$};
+ \node at (120:2.7) {$x$};
+ \node at (-60:2.7) {$y$};
+\end{tikzpicture}
+\end{center}
+\choices{$75$}{$80$}{$90$}{$120$}{$150$}
+\end{problem}

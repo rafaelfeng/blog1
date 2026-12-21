@@ -1,0 +1,35 @@
+% ---
+% id: amc-8-2014-20
+% status: tinjau
+% sumber:
+%   label: AMC 8 2014/20
+%   kompetisi: AMC 8
+%   tahun: 2014
+%   nomor: '20'
+%   negara: Amerika Serikat
+%   atribusi: AMC 8 2014
+%   lisensi: CC
+%   asal: masuk/2026-12-21-amc-8-2014-u4pc/tempel.tex
+%   ditambahkan: '2026-12-21'
+% klasifikasi:
+%   bahasa: en
+% asli: content/bank/masuk/2026-12-21-amc-8-2014-u4pc/asli/amc-8-2014-20.txt
+% ---
+\begin{problem}
+Rectangle $ABCD$ has sides $CD=3$ and $DA=5$. A circle of radius $1$ is centered at $A$, a circle of radius $2$ is centered at $B$, and a circle of radius $3$ is centered at $C$. Which of the following is closest to the area of the region inside the rectangle but outside all three circles?
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+ \draw[thick] (0,0)--(5,0)--(5,3)--(0,3)--cycle;
+ \draw[thick] (0,0) circle (1);
+ \draw[thick] (0,3) circle (2);
+ \draw[thick] (5,3) circle (3);
+ \fill (0,0) circle (1.6pt) node[below left] {$A$};
+ \fill (0,3) circle (1.6pt) node[above left] {$B$};
+ \fill (5,3) circle (1.6pt) node[above right] {$C$};
+ \fill (5,0) circle (1.6pt) node[below right] {$D$};
+ \node at (2.5,-0.4) {$5$};
+ \node at (5.4,1.5) {$3$};
+\end{tikzpicture}
+\end{center}
+\choices{$3.5$}{$4.0$}{$4.5$}{$5.0$}{$5.5$}
+\end{problem}
