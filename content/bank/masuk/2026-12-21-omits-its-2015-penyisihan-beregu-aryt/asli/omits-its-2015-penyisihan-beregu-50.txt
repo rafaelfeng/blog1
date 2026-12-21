@@ -1,0 +1,12 @@
+Misalkan titik $B$ terletak di luar lingkaran $O$, sedemikian sehingga $BE$ dan $BD$ merupakan garis singgung lingkaran $O$ (titik $E$ dan $D$ terletak di lingkaran). Asumsikan pula titik $A$ dan titik $C$ berturut-turut terletak pada garis $BE$ dan $BD$, sehingga $AC$ juga merupakan garis singgung lingkaran $O$. Diketahui panjang $BD = \dfrac{1}{\sqrt{\pi}}$. Jika luas minimum yang mungkin dari lingkaran luar segitiga $ABC$ dapat dinyatakan sebagai $\dfrac{m}{n}$ dengan $\operatorname{GCD}(m, n) = 1$, dan diketahui juga
+\[
+p = \lim_{x \to \frac{\pi}{4}} \frac{\displaystyle\int_{1}^{\cot^2(x)} \frac{t^{\ln(t)}}{t + 1}\,d(\pi t)}{\dfrac{\pi^2}{16} - x^2},
+\]
+tentukan nilai dari $\dfrac{m + n}{p}$!
+\begin{enumerate}[label=\alph*.]
+  \item $1$
+  \item $2$
+  \item $5$
+  \item $7$
+  \item $10$
+\end{enumerate}

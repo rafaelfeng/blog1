@@ -1,0 +1,5 @@
+Diberikan akar-akar dari polinomial $\displaystyle\sum_{n=0}^{10^{10}} P_n x^{(10^{10} - n)}$ adalah $x_1, x_2, x_3, \dots, x_{10^{10}}$. Diketahui $P_n$ adalah permutasi $n$ elemen subset dari himpunan $10^{10}$ elemen, maka tentukan nilai dari
+\[
+\left\lfloor \frac{100}{(10^{10})!} \prod_{k=1}^{10^{10}} (x_k - 1) \right\rfloor.
+\]
+(Dengan menggunakan pendekatan konstanta matematika)

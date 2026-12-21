@@ -1,0 +1,15 @@
+Diberikan fungsi Collatz yang terdefinisi di bilangan bulat positif $f : \mathbb{N} \to \mathbb{N}$ sebagai berikut:
+\[
+f(n) = \begin{cases}
+\dfrac{n}{2}, & n \text{ genap} \\
+3n + 1, & n \text{ ganjil}
+\end{cases}
+\]
+Dapatkan nilai $n$ terkecil sehingga memenuhi $f^{[7]}(n) = 5$, di mana $f^{[7]}(n) = f(f(f(f(f(f(f(n)))))))$. Setelah didapat nilai $n$ terkecil, maka jumlah digit-digit dari $n$ adalah \dots
+\begin{enumerate}[label=\alph*.]
+  \item $5$
+  \item $7$
+  \item $8$
+  \item $10$
+  \item $15$
+\end{enumerate}
