@@ -1,0 +1,28 @@
+In the quadrilateral $ABCD$, $\angle BDA=10^\circ$, $\angle ABD=\angle DBC=20^\circ$ and $\angle BCA=40^\circ$. Determine the measure, in degrees, of $\angle BDC$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (5.3209,0);
+  \coordinate (A) at (2.6604,2.2324);
+  \coordinate (D) at (9.3969,3.4202);
+
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (A) -- (C) (B) -- (D);
+
+  \draw (1.6,0) arc (0:20:1.6);
+  \draw (1.45,0.528) arc (20:40:1.54);
+  \draw (4.421,0) arc (180:140:0.9);
+  \draw (7.230,3.038) arc (190:200:2.2);
+
+  \node[font=\small] at (2.30,0.40) {$20^\circ$};
+  \node[font=\small] at (1.82,1.05) {$20^\circ$};
+  \node[font=\small] at (4.00,0.48) {$40^\circ$};
+  \node[font=\small] at (6.55,2.65) {$10^\circ$};
+
+  \node[above left] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below] at (C) {$C$};
+  \node[above right] at (D) {$D$};
+\end{tikzpicture}
+\end{center}
