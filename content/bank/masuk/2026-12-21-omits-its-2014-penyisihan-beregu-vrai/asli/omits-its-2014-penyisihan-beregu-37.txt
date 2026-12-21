@@ -1,0 +1,23 @@
+Persegi $ABCD$ dibagi menjadi $4$ segitiga seperti di bawah ini. Luas segitiga $DXY$ adalah \dots $\text{cm}^2$.
+\begin{center}
+\begin{tikzpicture}
+  \draw (0,0) -- (3,0) -- (3,3) -- (0,3) -- cycle;
+  \draw (0,0) -- (1.5,3);
+  \draw (0,0) -- (3,0.9);
+  \draw (1.5,3) -- (3,0.9);
+  \node[above left] at (0,3) {$A$};
+  \node[above] at (1.5,3) {$X$};
+  \node[above right] at (3,3) {$B$};
+  \node[right] at (3,0.9) {$Y$};
+  \node[below right] at (3,0) {$C$};
+  \node[below left] at (0,0) {$D$};
+\end{tikzpicture}
+\end{center}
+Diketahui $[AXD] = 5\text{ cm}^2$, $[BXY] = 4\text{ cm}^2$, dan $[CYD] = 3\text{ cm}^2$.
+\begin{enumerate}[label=\alph*.]
+  \item $8$
+  \item $9$
+  \item $2\sqrt{21}$
+  \item $4\sqrt{7}$
+  \item $3\sqrt{15}$
+\end{enumerate}
