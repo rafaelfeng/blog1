@@ -1,0 +1,5 @@
+For any real number $x$, let $[x]$ denote the largest integer that is less than or equal to $x$, and let $\{x\} = x - [x]$. Now, consider all ordered triples of positive integers $(n, p, q)$ satisfying $q > p > 3$, $n \le 2025$ and
+\[
+\left\{\frac{n}{2}\right\} + \left\{\frac{n}{3}\right\} + \left\{\frac{n}{p}\right\} + \left\{\frac{n}{q}\right\} = 3.
+\]
+Out of all the ordered triples that achieve the minimum possible value for $p + q$, how many possible values of $n$ are there?
