@@ -1,0 +1,4 @@
+Diberikan tripel bilangan asli berbeda $(x_0, y_0, z_0)$ yang memenuhi $x_0+y_0+z_0=2016$. Setiap jam ke-$i$, dengan $i \ge 1$, dibentuk tripel baru
+\[ (x_i, y_i, z_i) = (y_{i-1}+z_{i-1}-x_{i-1}, z_{i-1}+x_{i-1}-y_{i-1}, x_{i-1}+y_{i-1}-z_{i-1}). \]
+Tentukan bilangan asli $n$ terkecil sehingga pada jam ke-$n$ pasti ditemukan minimal satu di antara $x_n, y_n$, atau $z_n$ merupakan bilangan negatif.
+  \vspace{1cm}
