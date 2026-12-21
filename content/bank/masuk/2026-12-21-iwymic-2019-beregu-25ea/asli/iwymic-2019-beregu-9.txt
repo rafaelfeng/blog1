@@ -1,0 +1,11 @@
+A wall with dimensions $2 \times 7$ squares has to be covered with ceramic tiles. There are two types of ceramic tiles that are available: the $1 \times 1$ (identical) tile and the $2 \times 1$ (identical) tile. The $2 \times 1$ tile can be rotated before being placed on the board. We are provided with as many tiles of each type as we need. In how many ways can we cover the $2 \times 7$ wall with such tiles?
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+  \fill[gbB!20] (0,0) rectangle (1,1);
+  \draw[thick] (0,0) rectangle (1,1);
+  \node[below] at (0.5,0) {$1 \times 1$};
+  \fill[gbB!20] (3,0) rectangle (5,1);
+  \draw[thick] (3,0) rectangle (5,1);
+  \node[below] at (4,0) {$2 \times 1$};
+\end{tikzpicture}
+\end{center}

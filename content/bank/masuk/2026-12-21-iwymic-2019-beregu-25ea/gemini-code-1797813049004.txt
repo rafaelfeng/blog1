@@ -1,0 +1,65 @@
+\documentclass{article}
+\begin{document}
+\section*{SAIMC 2019 Team Contest}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item Find all triples of positive integers $(I, M, C)$, where $I$, $M$ and $C$ are prime numbers and $I \le M \le C$ such that $I \times M \times C = I + M + C + 1007$.
+
+\item $N$ integers from $2021$ consecutive positive integers are chosen such that the difference between any two of them is not a prime number. Find the largest value of $N$.
+
+\item In the figure below, points $A$, $C$ are on ray $OM$ and $B$, $D$ are on ray $ON$. It is given that $OA = 6\text{ cm}$, $OD = 16\text{ cm}$ and $\angle NOM = 20^\circ$. What is the minimum length, in cm, of $AB + BC + CD$?
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+  \coordinate (O) at (0,0);
+  \coordinate (M) at (20:18);
+  \coordinate (N) at (0:18);
+  \coordinate (A) at (20:6);
+  \coordinate (C) at (20:13);
+  \coordinate (B) at (0:9.5);
+  \coordinate (D) at (0:16);
+  \draw[thick] (O) -- (M) (O) -- (N);
+  \draw[thick] (A) -- (B) -- (C) -- (D);
+  \pic[draw, angle radius=0.9cm, "$20^\circ$"] {angle=N--O--M};
+  \foreach \p/\a in {O/left, M/right, N/right, A/above left, C/above, B/below, D/below} \fill (\p) circle (4.5pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\item Determine the number of ordered pairs of digits $(a, b)$ such that when the number $\overline{2a1b9}^{2019}$ is divided by $13$, it leaves a remainder of $1$. ($\overline{2a1b9}$ is a five-digit number.)
+
+\item There are $10$ identical red balls, $15$ identical black balls and $20$ identical white balls. We want to distribute all the balls to $2$ boys and a girl. Each boy must receive at least $2$ balls of each color, and the girl must receive at least $3$ balls of each color. What is the total number of different ways to distribute the balls to those three children?
+
+\item Point $B$ is an arbitrary point on a circle with centre $O$ and radius $1\text{ cm}$. $ABC$ is a triangle with $A$ on the circle such that $AB = BC$ and $\angle ABC = 90^\circ$. Determine the maximum length, in cm, of $OC$.
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+  \coordinate (O) at (0,0);
+  \draw[thick] (O) circle (1);
+  \coordinate (A) at (85:1);
+  \coordinate (B) at (-75:1);
+  \coordinate (C) at ($(B)!1!90:(A)$);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick, dashed, gbA] (O) -- (C);
+  \foreach \p/\a in {O/left, A/above, B/below, C/right} \fill (\p) circle (1.4pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\item Each of $14$ girls has a different juicy piece of good news, and is eager to share it with all the other girls. In each round, some or all of the girls engage in phone conversations in pairs, telling each other all the pieces they have heard.
+(a) What is the minimum number of rounds required in order for every girl to have heard all the pieces of good news? ($10$ points)
+(b) Show all calls in each round to achieve the minimum number of rounds. ($30$ points)
+
+\item On the plane, $5$ points $X_1$, $X_2$, $X_3$, $X_4$ and $X_5$ are chosen, and each pair of these points is connected by a blue line. Suppose no two blue lines are parallel or perpendicular to each other. Now for each point $X_i$ ($1 \le i \le 5$) and each blue line $L$ not passing through $X_i$, a red line is drawn passing through $X_i$ and perpendicular to $L$. What is the maximum number of points of intersection formed by the red lines?
+
+\item A wall with dimensions $2 \times 7$ squares has to be covered with ceramic tiles. There are two types of ceramic tiles that are available: the $1 \times 1$ (identical) tile and the $2 \times 1$ (identical) tile. The $2 \times 1$ tile can be rotated before being placed on the board. We are provided with as many tiles of each type as we need. In how many ways can we cover the $2 \times 7$ wall with such tiles?
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+  \fill[gbB!20] (0,0) rectangle (1,1);
+  \draw[thick] (0,0) rectangle (1,1);
+  \node[below] at (0.5,0) {$1 \times 1$};
+  \fill[gbB!20] (3,0) rectangle (5,1);
+  \draw[thick] (3,0) rectangle (5,1);
+  \node[below] at (4,0) {$2 \times 1$};
+\end{tikzpicture}
+\end{center}
+
+\item For any positive integer $x$, let $S(x)$ be the sum of all the digits of $x$ in its decimal representation. Find all solutions of the equation $x = (S(x) + 9)^2$.
+\end{enumerate}
+\end{document}

@@ -1,0 +1,16 @@
+In the figure below, points $A$, $C$ are on ray $OM$ and $B$, $D$ are on ray $ON$. It is given that $OA = 6\text{ cm}$, $OD = 16\text{ cm}$ and $\angle NOM = 20^\circ$. What is the minimum length, in cm, of $AB + BC + CD$?
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+  \coordinate (O) at (0,0);
+  \coordinate (M) at (20:18);
+  \coordinate (N) at (0:18);
+  \coordinate (A) at (20:6);
+  \coordinate (C) at (20:13);
+  \coordinate (B) at (0:9.5);
+  \coordinate (D) at (0:16);
+  \draw[thick] (O) -- (M) (O) -- (N);
+  \draw[thick] (A) -- (B) -- (C) -- (D);
+  \pic[draw, angle radius=0.9cm, "$20^\circ$"] {angle=N--O--M};
+  \foreach \p/\a in {O/left, M/right, N/right, A/above left, C/above, B/below, D/below} \fill (\p) circle (4.5pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}

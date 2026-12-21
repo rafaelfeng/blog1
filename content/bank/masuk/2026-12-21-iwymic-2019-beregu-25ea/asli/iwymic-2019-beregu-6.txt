@@ -1,0 +1,13 @@
+Point $B$ is an arbitrary point on a circle with centre $O$ and radius $1\text{ cm}$. $ABC$ is a triangle with $A$ on the circle such that $AB = BC$ and $\angle ABC = 90^\circ$. Determine the maximum length, in cm, of $OC$.
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+  \coordinate (O) at (0,0);
+  \draw[thick] (O) circle (1);
+  \coordinate (A) at (85:1);
+  \coordinate (B) at (-75:1);
+  \coordinate (C) at ($(B)!1!90:(A)$);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick, dashed, gbA] (O) -- (C);
+  \foreach \p/\a in {O/left, A/above, B/below, C/right} \fill (\p) circle (1.4pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
