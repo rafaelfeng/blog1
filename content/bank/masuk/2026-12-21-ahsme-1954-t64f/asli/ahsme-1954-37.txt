@@ -1,0 +1,29 @@
+Given $\triangle PQR$ with $\overline{RS}$ bisecting $\angle R$, $PQ$ extended to $D$ and $\angle n$ a right angle, then:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (P) at (0,0);
+  \coordinate (Q) at (5,0);
+  \coordinate (D) at (6.618,0);
+  \coordinate (R) at (4.2,2.8);
+  \coordinate (S) at (3.171,0);
+  \coordinate (T) at (2.352,1.568);
+  \coordinate (N) at (3.581,1.116);
+  \draw[thick] (P) -- (D);
+  \draw[thick] (P) -- (R) -- (Q);
+  \draw[thick] (R) -- (S);
+  \draw[thick] (T) -- (D);
+  \draw (3.375,1.192) -- (3.451,1.399) -- (3.657,1.323);
+  \draw (0.75,0) arc (0:33.69:0.75);
+  \draw (4.821,0.625) arc (105.95:180:0.65);
+  \draw (5.914,0.259) arc (159.82:180:0.75);
+  \draw (2.868,1.378) arc (-20.18:33.69:0.55);
+  \node at (1.005,0.304) {$p$};
+  \node at (4.297,0.530) {$q$};
+  \node at (3.166,1.664) {$m$};
+  \node at (5.584,0.184) {$d$};
+  \node at (3.88,1.25) {$n$};
+  \foreach \pt/\pos in {P/below left, Q/below, D/below right, R/above, S/below}
+    \fill (\pt) circle (1.6pt) node[\pos] {$\pt$};
+\end{tikzpicture}
+\end{center}
+\choices{$\angle m = \frac{1}{2}(\angle p - \angle q)$}{$\angle m = \frac{1}{2}(\angle p + \angle q)$}{$\angle d = \frac{1}{2}(\angle q + \angle p)$}{$\angle d = \frac{1}{2}\angle m$}{none of these is correct}

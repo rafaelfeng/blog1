@@ -1,0 +1,32 @@
+% ---
+% id: ahsme-1954-35
+% status: tinjau
+% sumber:
+%   label: AHSME 1954/35
+%   kompetisi: AHSME
+%   tahun: 1954
+%   nomor: '35'
+%   negara: Amerika Serikat
+%   atribusi: AHSME 1954
+%   lisensi: CC
+%   asal: masuk/2026-12-21-ahsme-1954-t64f/tempel.tex
+%   ditambahkan: '2026-12-21'
+% asli: content/bank/masuk/2026-12-21-ahsme-1954-t64f/asli/ahsme-1954-35.txt
+% ---
+\begin{problem}
+In the right triangle shown the sum of the distances $BM$ and $MA$ is equal to the sum of the distances $BC$ and $CA$. If $MB = x$, $CB = h$, and $CA = d$, then $x$ equals:
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+ \coordinate (C) at (0,0);
+ \coordinate (A) at (4,0);
+ \coordinate (B) at (0,3);
+ \coordinate (M) at (0,4.2);
+ \draw[thick] (C) -- (A) -- (B) -- cycle;
+ \draw[thick] (B) -- (M) -- (A);
+ \draw (0.35,0) -- (0.35,0.35) -- (0,0.35);
+ \foreach \pt/\pos in {C/below left, A/below right, B/left, M/left}
+ \fill (\pt) circle (1.6pt) node[\pos] {$\pt$};
+\end{tikzpicture}
+\end{center}
+\choices{$\frac{hd}{2h+d}$}{$d-h$}{$\frac{1}{2}d$}{$h+d-\sqrt{2d}$}{$\sqrt{h^2+d^2}-h$}
+\end{problem}

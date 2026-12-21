@@ -1,0 +1,24 @@
+In the diagram, if points $A, B$ and $C$ are points of tangency, then $x$ equals:
+\begin{center}
+\begin{tikzpicture}[scale=6.0]
+  \coordinate (A) at (-0.1624,0.2813);
+  \coordinate (B) at (0.1624,0.2813);
+  \coordinate (C) at (0,0.5625);
+  \coordinate (O) at (0,0.375);
+  \draw[thick] (-0.55,0.5625) -- (0.55,0.5625);
+  \draw[thick] (-0.55,0.5) -- (-0.2887,0.5) -- (0,0) -- (0.2887,0.5) -- (0.55,0.5);
+  \draw[thick] (O) circle (0.1875);
+  \draw (0.0325,0.0563) arc (60:120:0.065);
+  \node at (0,0.115) {\small $60^\circ$};
+  \draw[->] (O) -- (0.1624,0.4688);
+  \node at (0.098,0.365) {\small $\frac{3}{16}$};
+  \draw[<->] (0.46,0.5) -- (0.46,0.5625);
+  \node[right] at (0.46,0.5313) {$x$};
+  \draw[dashed] (-0.46,0) -- (0,0);
+  \draw[<->] (-0.46,0) -- (-0.46,0.5);
+  \node[left] at (-0.46,0.25) {$\frac{1}{2}$};
+  \foreach \pt/\pos in {A/left, B/right, C/above, O/left}
+    \fill (\pt) circle (0.27pt) node[\pos] {$\pt$};
+\end{tikzpicture}
+\end{center}
+\choices{$\frac{3}{16}"$}{$\frac{1}{8}"$}{$\frac{1}{32}"$}{$\frac{3}{32}"$}{$\frac{1}{16}"$}
