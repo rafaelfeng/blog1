@@ -1,0 +1,15 @@
+\begin{center}
+\begin{tikzpicture}[scale=0.4]
+  \fill[gbB!20] (3,8) rectangle (6,10);
+  \fill[gbB!20] (3,1) rectangle (6,3);
+  \fill[gbB!20] (9,8) rectangle (12,10);
+  \fill[gbB!20] (9,1) rectangle (12,3);
+  \draw[thick] (0,8) rectangle (9,11);
+  \draw[thick] (9,8) rectangle (18,11);
+  \draw[thick] (3,1) rectangle (6,10);
+  \draw[thick] (9,1) rectangle (12,10);
+  \draw[thick] (3,0) rectangle (12,3);
+\end{tikzpicture}
+\end{center}
+Terdapat lima buah persegi panjang yang identik, dengan sisi panjang tiga kali sisi pendek dan mempunyai luas 27 cm$^2$. Jika keliling satu segiempat yang diarsir 10 cm, maka luas dearah yang tidak diarsir adalah ...
+\choices{$81\text{ cm}$}{$87\text{ cm}$}{$99\text{ cm}$}{$105\text{ cm}$}{$109\text{ cm}$}

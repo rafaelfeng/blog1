@@ -1,0 +1,29 @@
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \coordinate (D) at (0,0);
+  \coordinate (H) at ({sqrt(3)},0);
+  \coordinate (G) at ({3*sqrt(3)},0);
+  \coordinate (E) at ({4*sqrt(3)},0);
+  \coordinate (A) at ({sqrt(3)},-3);
+  \coordinate (C) at ({sqrt(3)},6);
+  \coordinate (B) at ({4*sqrt(3)},-3);
+  \coordinate (F) at ({13*sqrt(3)/4},-0.75);
+  \draw[thick] (D) -- (E);
+  \draw[thick] (A) -- (B);
+  \draw[thick] (A) -- (C);
+  \draw[thick] (C) -- (B);
+  \draw[thick] (A) -- (E);
+  \fill (D) circle (1.6pt) node[left] {$D$};
+  \fill (H) circle (1.6pt) node[above] {$H$};
+  \fill (G) circle (1.6pt) node[above] {$G$};
+  \fill (E) circle (1.6pt) node[right] {$E$};
+  \fill (A) circle (1.6pt) node[below left] {$A$};
+  \fill (B) circle (1.6pt) node[below right] {$B$};
+  \fill (C) circle (1.6pt) node[above] {$C$};
+  \fill (F) circle (1.6pt) node[below right] {$F$};
+\end{tikzpicture}
+\end{center}
+Diketahui $\angle CGH = 60^{\circ}$, $\angle DEA = 30^{\circ}$ dan $\angle DAH = 30^{\circ}$.
+
+Panjang $AF$ jika panjang $GE = \sqrt{3}$ cm dan $AD = 2\sqrt{3}$ cm adalah ...
+\choices{$\frac{3}{2}\text{ cm}$}{$\frac{3}{2}\sqrt{3}\text{ cm}$}{$\frac{2}{9}\text{ cm}$}{$\frac{9}{2}\text{ cm}$}{$\frac{2}{3}$}
