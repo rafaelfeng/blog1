@@ -17,20 +17,20 @@
 \begin{problem}
 In the diagram below, the numbers $1, 2, 3, 4, 5, 6, 7, 8$ and $9$ are placed one inside each hexagon, so that the sum of the numbers inside the four hexagons on each of the three sides of the triangle is $19$. If you are allowed to rearrange the numbers but still have the same sum on each side, what is the smallest possible sum and what is the largest possible sum?
 
-\begin{center}
-\begin{tikzpicture}[scale=1.0]
- \def0.6{0.6}
- \foreach \x/\y/\v in {
- 0/3.118/4,
- -0.6/2.078/5, 0.6/2.078/6,
- -1.2/1.039/9, 1.2/1.039/2,
- -1.8/0/1, -0.6/0/3, 0.6/0/8, 1.8/0/7
- }{
- \draw[thick]
- (\x+0.6,\y) -- (\x+0.5*0.6,\y+0.866*0.6) -- (\x-0.5*0.6,\y+0.866*0.6) --
- (\x-0.6,\y) -- (\x-0.5*0.6,\y-0.866*0.6) -- (\x+0.5*0.6,\y-0.866*0.6) -- cycle;
- \node at (\x,\y) {\large $\v$};
- }
+\begin{tikzpicture}[scale=1.0, thick]
+\def\R{0.6} % hexagon circumradius
+\pgfmathsetmacro{\h}{\R*0.8660254} % vertical half-height (R*sqrt(3)/2)
+\pgfmathsetmacro{\w}{\R*0.5}      % horizontal half-width of top/bottom edge
+
+\foreach \x/\y/\v in {
+0/3.118/4,
+-0.6/2.078/5,  0.6/2.078/6,
+-1.2/1.039/9,  1.2/1.039/2,
+-1.8/0/1, -0.6/0/3, 0.6/0/8, 1.8/0/7
+}{
+\draw (\x+\R,\y) -- (\x+\w,\y+\h) -- (\x-\w,\y+\h) --
+(\x-\R,\y) -- (\x-\w,\y-\h) -- (\x+\w,\y-\h) -- cycle;
+\node at (\x,\y) {\large $\v$};
+}
 \end{tikzpicture}
-\end{center}
 \end{problem}
