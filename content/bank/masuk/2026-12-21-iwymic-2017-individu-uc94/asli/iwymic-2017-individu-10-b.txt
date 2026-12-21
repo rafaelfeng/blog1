@@ -1,0 +1,12 @@
+Let $ABC$ be an isosceles triangle with $AB = AC$ and $\angle BAC = 100^\circ$. A point $P$ inside the triangle $ABC$ satisfies that $\angle CBP = 35^\circ$ and $\angle PCB = 30^\circ$. Find the measure, in degrees, of angle $\angle BAP$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (6,0);
+  \coordinate (A) at (3,2.517);
+  \coordinate (P) at (3,1.95);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (A) -- (P) (B) -- (P) (C) -- (P);
+  \foreach \p/\a in {A/above, B/below left, C/below right, P/below} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}

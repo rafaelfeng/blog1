@@ -1,0 +1,94 @@
+\documentclass{article}
+\begin{document}
+\section*{InIMC 2017 Individual Contest}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item An equal number of novels and textbooks are in hard covers; $\dfrac{3}{4}$ of the novels and $\dfrac{2}{5}$ of the textbooks are in hard covers. What fraction of the total number of books is in hard cover?
+
+\item A farmer picks $2017$ apples with an average weight of $100$ grams. The average weight of all the apples heavier than $100$ grams is $122$ grams while the average weight of all the apples lighter than $100$ grams is $77$ grams. At least how many apples weighing exactly $100$ grams did the farmer pick?
+
+\item The sum of three sides of a rectangle is $2017\text{ cm}$ while the sum of the fourth side and the diagonal is also $2017\text{ cm}$. Find the length, in cm, of the diagonal of the rectangle.
+
+\item Let $a$, $b$, $c$, $d$ be real numbers such that $0 \le a \le b \le c \le d$ and $c + d = a^2 + b^2 + c^2 + d^2 = 1$. Find the maximum value of $a + b$.
+
+\item Find the least possible value of the fraction
+\[
+\frac{a^2 + b^2 + c^2}{ab + bc}
+\]
+where $a$, $b$ and $c$ are positive real numbers.
+
+\item An octagon which has side lengths $3$, $3$, $11$, $11$, $15$, $15$, $15$ and $15\text{ cm}$ is inscribed in a circle. What is the area, in $\text{cm}^2$, of the octagon?
+
+\item If $x$ and $y$ are real numbers such that $4x^2 + y^2 = 4x - 2y + 7$, find the maximum value of $5x + 6y$.
+
+\item In triangle $ABC$, points $E$ and $D$ are on side $AC$ and point $F$ is on side $BC$ such that $AE = ED = DC$ and $BF : FC = 2 : 3$. $AF$ intersects $BD$ and $BE$ at points $P$ and $Q$, respectively. Find the ratio of the area $EDPQ$ to the area of $ABC$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (A) at (0,0);
+  \coordinate (C) at (6,0);
+  \coordinate (B) at (2,3);
+  \coordinate (E) at (2,0);
+  \coordinate (D) at (4,0);
+  \coordinate (F) at ($(B)!0.4!(C)$);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick, name path=af] (A) -- (F);
+  \draw[thick, name path=bd] (B) -- (D);
+  \draw[thick, name path=be] (B) -- (E);
+  \path[name intersections={of=af and bd, by=P}];
+  \path[name intersections={of=af and be, by=Q}];
+  \foreach \p/\a in {A/below left, B/above, C/below right, E/below, D/below, F/above right, P/below right, Q/above left} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\item The sum of the non-negative real numbers $x_1, x_2, \dots, x_8$ is $8$. Find the largest possible value of the expression $x_1x_2 + x_2x_3 + x_3x_4 + \dots + x_7x_8$.
+
+\item Let $ABC$ be an isosceles triangle with $AB = AC$ and $\angle BAC = 100^\circ$. A point $P$ inside the triangle $ABC$ satisfies that $\angle CBP = 35^\circ$ and $\angle PCB = 30^\circ$. Find the measure, in degrees, of angle $\angle BAP$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (6,0);
+  \coordinate (A) at (3,2.517);
+  \coordinate (P) at (3,1.95);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (A) -- (P) (B) -- (P) (C) -- (P);
+  \foreach \p/\a in {A/above, B/below left, C/below right, P/below} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\item If $xyz = -1$ and $a = x + \dfrac{1}{x}$, $b = y + \dfrac{1}{y}$, $c = z + \dfrac{1}{z}$, calculate $\sqrt{a^2 + b^2 + c^2 + abc}$.
+
+\item Mal, Num, and Pin each have distinct numbers of marbles. Five times the sum of the product of the number of marbles of any two of them equals to seven times the product of the number of the marbles the three of them have. Find the largest possible sum of their marbles.
+
+\item Let $x$ and $y$ be non-negative integers such that $2^6 + 2^x + 2^{3y}$ is a perfect square and the expression should be less than $10\,000$. Find the maximum value of $x + y$.
+
+\item Let $ABC$ be a triangle such that $\angle B = 16^\circ$ and $\angle C = 28^\circ$. Let $P$ be a point on $BC$ such that $\angle BAP = 44^\circ$ and let $Q$ be a point on $AB$ such that $\angle QCB = 14^\circ$. Find, in degrees, $\angle PQC$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (6,0);
+  \path (B) -- ++(16:8) coordinate (Bdir);
+  \path (C) -- ++(152:8) coordinate (Cdir);
+  \path[name path=bside] (B) -- (Bdir);
+  \path[name path=cside] (C) -- (Cdir);
+  \path[name intersections={of=bside and cside, by=A}];
+  \path (A) -- ++(240:6) coordinate (Pdir);
+  \path[name path=ap] (A) -- (Pdir);
+  \path[name path=bc] (B) -- (C);
+  \path[name intersections={of=ap and bc, by=P}];
+  \path (C) -- ++(166:8) coordinate (Qdir);
+  \path[name path=cq] (C) -- (Qdir);
+  \path[name path=ba] (B) -- (A);
+  \path[name intersections={of=cq and ba, by=Q}];
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (A) -- (P) (C) -- (Q) (P) -- (Q);
+  \foreach \p/\a in {A/above, B/below left, C/below right, P/below, Q/above left} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\item Let $f(x)$ and $g(x)$ be distinct quadratic polynomials such that the leading coefficients of both polynomials are equal to $1$ and
+\[
+f(1) + f(2017) + f(2017^2) = g(1) + g(2017) + g(2017^2).
+\]
+Find $x$ if $f(x) = g(x)$.
+\end{enumerate}
+\end{document}
