@@ -1,0 +1,50 @@
+% ---
+% id: amc-8-2023-13
+% status: tinjau
+% sumber:
+%   label: AMC 8 2023/13
+%   kompetisi: AMC 8
+%   tahun: 2023
+%   nomor: '13'
+%   negara: Amerika Serikat
+%   atribusi: AMC 8 2023
+%   lisensi: CC
+%   asal: masuk/2026-12-21-amc-8-2023-cmkh/tempel.tex
+%   ditambahkan: '2026-12-21'
+% klasifikasi:
+%   bahasa: en
+% periksa:
+%   - makro
+% asli: content/bank/masuk/2026-12-21-amc-8-2023-cmkh/asli/amc-8-2023-13.txt
+% ---
+\begin{problem}
+Along the route of a bicycle race, $7$ water stations are evenly spaced between the start and finish lines, as shown in the figure below. There are also $2$ repair stations evenly spaced between the start and finish lines. The $3$rd water station is located $2$ miles after the $1$st repair station. How long is the race in miles?
+
+ \begin{center}
+ \begin{tikzpicture}[scale=0.055]
+ \filldraw[fill=gray!50, draw=black] (11,4.5) rectangle (171,17.5);
+ \draw[dashed, white, very thick] (11,11) -- (171,11);
+ \draw[thick] (0,0) rectangle (11,22);
+ \draw[thick] (171,0) rectangle (182,22);
+ \draw (31,4.5) -- (31,0);
+ \draw (51,4.5) -- (51,0);
+ \draw (151,4.5) -- (151,0);
+ \node[rotate=45, left, font=\scriptsize] at (31,-1) {Water 1};
+ \node[rotate=45, left, font=\scriptsize] at (51,-1) {Water 2};
+ \node[rotate=45, left, font=\scriptsize] at (151,-1) {Water 7};
+ \foreach \x in {85,89,93,97,101} {
+ \fill (\x,-12) circle (0.8);
+ }
+ \node[rotate=90, font=\scriptsize] at (5.5,11) {Start};
+ \node[rotate=270, font=\scriptsize] at (176.5,11) {Finish};
+ \end{tikzpicture}
+ \end{center}
+
+ \begin{enumerate}[label=(\Alph*)]
+ \item $8$
+ \item $16$
+ \item $24$
+ \item $48$
+ \item $96$
+ \end{enumerate}
+\end{problem}

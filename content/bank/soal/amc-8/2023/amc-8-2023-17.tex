@@ -1,0 +1,61 @@
+% ---
+% id: amc-8-2023-17
+% status: tinjau
+% sumber:
+%   label: AMC 8 2023/17
+%   kompetisi: AMC 8
+%   tahun: 2023
+%   nomor: '17'
+%   negara: Amerika Serikat
+%   atribusi: AMC 8 2023
+%   lisensi: CC
+%   asal: masuk/2026-12-21-amc-8-2023-cmkh/tempel.tex
+%   ditambahkan: '2026-12-21'
+% klasifikasi:
+%   bahasa: en
+% periksa:
+%   - makro
+% asli: content/bank/masuk/2026-12-21-amc-8-2023-cmkh/asli/amc-8-2023-17.txt
+% ---
+\begin{problem}
+A regular octahedron has eight equilateral triangle faces with four faces meeting at each vertex. Jun will make the regular octahedron shown on the right by folding the piece of paper shown on the left. Which numbered face will end up to the right of $Q$?
+
+ \begin{center}
+ \begin{tikzpicture}[scale=0.35]
+
+ \begin{scope}[xshift=-12cm, yshift=1.5cm, scale=0.6]
+ \draw[thick] (0,0) -- (-13.86,0) -- (-6.93,-12) -- (-3.46,-6) -- (10.39,-6) -- (3.46,6) -- (0,0)
+ -- (6.93,0) -- (3.46,-6) -- (0,0) -- (-3.46,-6) -- (-6.93,0) -- (-10.39,-6) -- (-3.46,-6);
+ \node at (3.46,2.0) {$7$};
+ \node at (6.93,-4.0) {$Q$};
+ \node at (0,-4.0) {$5$};
+ \node at (-6.93,-4.0) {$3$};
+ \node at (3.46,-2.0) {$6$};
+ \node at (-3.46,-2.0) {$4$};
+ \node at (-6.93,-8.0) {$2$};
+ \node at (-10.39,-2.0) {$1$};
+ \end{scope}
+
+ \draw[->, very thick] (-6,1) -- (-2,1);
+
+ \coordinate (Lf) at (0,0);
+ \coordinate (Rt) at (12,1);
+ \coordinate (Fr) at (7,-1);
+ \coordinate (Bk) at (5,2);
+ \coordinate (Tp) at (6,6.7);
+ \coordinate (Bt) at (6,-5.2);
+ \draw[thick] (Lf) -- (Fr) -- (Rt) (Lf) -- (Tp) -- (Rt) (Lf) -- (Bt) -- (Rt) (Tp) -- (Fr) -- (Bt);
+ \draw[dashed] (Lf) -- (Bk) -- (Rt) (Tp) -- (Bk) -- (Bt);
+ \node at (4.2,1.6) {$Q$};
+ \node at (8.5,2.05) {$?$};
+ \end{tikzpicture}
+ \end{center}
+
+ \begin{enumerate}[label=(\Alph*)]
+ \item $1$
+ \item $2$
+ \item $3$
+ \item $4$
+ \item $5$
+ \end{enumerate}
+\end{problem}

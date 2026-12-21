@@ -1,0 +1,58 @@
+% ---
+% id: amc-8-2023-23
+% status: tinjau
+% sumber:
+%   label: AMC 8 2023/23
+%   kompetisi: AMC 8
+%   tahun: 2023
+%   nomor: '23'
+%   negara: Amerika Serikat
+%   atribusi: AMC 8 2023
+%   lisensi: CC
+%   asal: masuk/2026-12-21-amc-8-2023-cmkh/tempel.tex
+%   ditambahkan: '2026-12-21'
+% klasifikasi:
+%   bahasa: en
+% periksa:
+%   - makro
+% asli: content/bank/masuk/2026-12-21-amc-8-2023-cmkh/asli/amc-8-2023-23.txt
+% ---
+\begin{problem}
+Each square in a $3 \times 3$ grid is randomly filled with one of the $4$ gray-and-white tiles shown below on the right.
+
+ \begin{center}
+ \begin{tikzpicture}[scale=0.65]
+ \draw[gray] (0,0) grid (3,3);
+
+ \fill[gray!55] (6,0.33) -- (7,0.33) -- (7,1.33) -- cycle;
+ \draw[gray] (6,0.33) rectangle (7,1.33);
+ \fill[gray!55] (6,1.67) -- (7,2.67) -- (6,2.67) -- cycle;
+ \draw[gray] (6,1.67) rectangle (7,2.67);
+ \fill[gray!55] (7.33,0.33) -- (8.33,0.33) -- (7.33,1.33) -- cycle;
+ \draw[gray] (7.33,0.33) rectangle (8.33,1.33);
+ \fill[gray!55] (8.33,1.67) -- (8.33,2.67) -- (7.33,2.67) -- cycle;
+ \draw[gray] (7.33,1.67) rectangle (8.33,2.67);
+ \end{tikzpicture}
+ \end{center}
+
+ What is the probability that the tiling will contain a large gray diamond in one of the smaller $2 \times 2$ grids? Below is an example of one such tiling.
+
+ \begin{center}
+ \begin{tikzpicture}[scale=0.65]
+ \fill[gray!55] (1,0)--(0,1)--(0,2)--(1,1)--cycle;
+ \fill[gray!55] (2,0)--(3,1)--(2,2)--(1,1)--cycle;
+ \fill[gray!55] (1,2)--(1,3)--(0,3)--cycle;
+ \fill[gray!55] (1,2)--(2,2)--(2,3)--cycle;
+ \fill[gray!55] (3,2)--(3,3)--(2,3)--cycle;
+ \draw[gray] (0,0) grid (3,3);
+ \end{tikzpicture}
+ \end{center}
+
+ \begin{enumerate}[label=(\Alph*)]
+ \item $\dfrac{1}{1024}$
+ \item $\dfrac{1}{256}$
+ \item $\dfrac{1}{64}$
+ \item $\dfrac{1}{16}$
+ \item $\dfrac{1}{4}$
+ \end{enumerate}
+\end{problem}
