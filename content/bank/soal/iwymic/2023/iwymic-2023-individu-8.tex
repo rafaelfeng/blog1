@@ -16,26 +16,52 @@
 % ---
 \begin{problem}
 Let $ABC$ be an equilateral triangle whose area is $36\text{ cm}^2$, and $EFD$ be an isosceles triangle with $EF = FD$. The point $F$ is the centre of triangle $ABC$, and the points $B$ and $C$ are the midpoints of $EF$ and $FD$, respectively, as shown in the diagram below. If $BG \perp EF$ and $CH \perp DF$, what is the area, in $\text{cm}^2$, of the shaded region?
-\begin{center}
-\begin{tikzpicture}[scale=1]
- \coordinate (B) at (-1,0);
- \coordinate (C) at (1,0);
- \coordinate (A) at (0,1.732);
- \coordinate (F) at (0,0.577);
- \coordinate (E) at (-2,-0.577);
- \coordinate (D) at (2,-0.577);
- \path[name path=ed] (E) -- (D);
- \path[name path=bg] (B) -- ($(B)!2!90:(F)$);
- \path[name path=ch] (C) -- ($(C)!2!-90:(F)$);
- \path[name intersections={of=ed and bg, by=G}];
- \path[name intersections={of=ed and ch, by=H}];
- \fill[gbB!20] (A) -- (B) -- (F) -- (C) -- cycle;
- \fill[gbB!20] (B) -- (E) -- (G) -- cycle;
- \fill[gbB!20] (C) -- (D) -- (H) -- cycle;
- \draw[thick] (A) -- (B) -- (C) -- cycle;
- \draw[thick] (E) -- (F) -- (D) -- cycle;
- \draw[thick] (B) -- (G) (C) -- (H);
- \foreach \p/\a in {A/above, B/left, C/right, F/above, E/below left, D/below right, G/below, H/below} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\begin{tikzpicture}[
+line width=1.2pt,
+line join=round,
+line cap=round,
+font=\Large
+]
+% Scale unit (side BC = 4 units)
+\pgfmathsetmacro{\yF}{2/sqrt(3)}   % height of center F above BC
+\pgfmathsetmacro{\yA}{2*sqrt(3)}   % height of A above BC
+\pgfmathsetmacro{\yE}{-2/sqrt(3)}  % height of bottom base ED
+
+% Key coordinates
+\coordinate (B) at (-2, 0);
+\coordinate (C) at (2, 0);
+\coordinate (A) at (0, \yA);
+\coordinate (F) at (0, \yF);
+\coordinate (E) at (-4, \yE);
+\coordinate (D) at (4, \yE);
+\coordinate (G) at (-4/3, \yE);
+\coordinate (H) at (4/3, \yE);
+
+% Shaded regions
+\fill[black!45] (A) -- (B) -- (F) -- (C) -- cycle;
+\fill[black!45] (E) -- (B) -- (G) -- cycle;
+\fill[black!45] (H) -- (C) -- (D) -- cycle;
+
+% Lines of triangle EFD and ABC
+\draw (E) -- (D);
+\draw (F) -- (E);
+\draw (F) -- (D);
+\draw (A) -- (B) -- (C) -- cycle;
+
+% Internal segments
+\draw (B) -- (F) -- (C);
+\draw (B) -- (C);
+\draw (B) -- (G);
+\draw (C) -- (H);
+
+% Labels
+\node[above] at (A) {$A$};
+\node[above] at (F) {$F$};
+\node[above left] at (B) {$B$};
+\node[above right] at (C) {$C$};
+\node[below left] at (E) {$E$};
+\node[below] at (G) {$G$};
+\node[below] at (H) {$H$};
+\node[below right] at (D) {$D$};
 \end{tikzpicture}
-\end{center}
 \end{problem}
