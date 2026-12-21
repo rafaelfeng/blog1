@@ -1,0 +1,52 @@
+% ---
+% id: ahsme-1958-50
+% status: tinjau
+% sumber:
+%   label: AHSME 1958/50
+%   kompetisi: AHSME
+%   tahun: 1958
+%   nomor: '50'
+%   negara: Amerika Serikat
+%   atribusi: AHSME 1958
+%   lisensi: CC
+%   asal: masuk/2026-12-21-ahsme-1958-vd2t/ahsme-1958 (1).tex
+%   ditambahkan: '2026-12-21'
+% periksa:
+%   - makro
+% asli: content/bank/masuk/2026-12-21-ahsme-1958-vd2t/asli/ahsme-1958-50.txt
+% ---
+\begin{problem}
+In this diagram a scheme is indicated for associating all the points of segment $ \overline{AB}$ with those of segment $ \overline{A'B'}$, and reciprocally. To described this association scheme analytically, let $ x$ be the distance from a point $ P$ on $ \overline{AB}$ to $ D$ and let $ y$ be the distance from the associated point $ P'$ of $ \overline{A'B'}$ to $ D'$. Then for any pair of associated points, if $ x = a,\, x + y$ equals:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\foreach \k in {0,1,2,3,4,5} {
+ \fill (\k,5.5) circle (1.5pt);
+ \fill (\k,0) circle (1.5pt);
+ \node[below] at (\k,5.5) {\k};
+ \node[above] at (\k,0) {\k};
+}
+\draw[line width=0.75pt] (0,0)--(0,5.5);
+\draw[line width=0.75pt] (3,5.5)--(4,5.5);
+\draw[line width=0.75pt] (1,0)--(5,0);
+\draw[line width=0.75pt] (3,5.5)--(5,0);
+\draw[line width=0.75pt] (4,5.5)--(1,0);
+\draw[line width=0.75pt] (3.6,5.5)--(2.6,0);
+\node[above left] at (0,5.5) {$D$};
+\node[below left] at (0,0) {$D'$};
+\node[above left] at (3,5.5) {$A$};
+\node[above] at (3.6,5.5) {$P$};
+\node[above right] at (4,5.5) {$B$};
+\node[below left] at (1,0) {$B'$};
+\node[below] at (2.6,0) {$P'$};
+\node[below right] at (5,0) {$A'$};
+\end{tikzpicture}
+\end{center}
+ \begin{enumerate}[label=\alph*.]
+ \item $13a$
+ \item $17a - 51$
+ \item $17 - 3a$
+ \item $\frac {17 - 3a}{4}$
+ \item $12a - 34$
+ \end{enumerate}
+\end{problem}

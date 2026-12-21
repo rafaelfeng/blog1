@@ -1,0 +1,42 @@
+$ ABCD$ is a rectangle (see the accompanying diagram) with $ P$ any point on $ \overline{AB}$. $ \overline{PS} \perp \overline{BD}$ and $ \overline{PR} \perp \overline{AC}$. $ \overline{AF} \perp \overline{BD}$ and $ \overline{PQ} \perp \overline{AF}$. Then $ PR + PS$ is equal to:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\coordinate (A) at (0,5);
+\coordinate (B) at (8,5);
+\coordinate (C) at (8,0);
+\coordinate (D) at (0,0);
+\coordinate (E) at (4,2.5);
+\coordinate (F) at (2.2472,1.4045);
+\coordinate (P) at (6.1503,5);
+\coordinate (R) at (4.4227,2.2358);
+\coordinate (S) at (6.6699,4.1687);
+\coordinate (Q) at (1.7276,2.2358);
+\coordinate (T) at (3.0751,3.0781);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (A)--(C);
+\draw (B)--(D);
+\draw (A)--(F);
+\draw (P)--(R);
+\draw (P)--(S);
+\draw (P)--(Q);
+\node[left] at (A) {$A$};
+\node[above right] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[below left] at (D) {$D$};
+\node[above] at (P) {$P$};
+\node[below] at (E) {$E$};
+\node[below] at (F) {$F$};
+\node[left] at (Q) {$Q$};
+\node[below] at (R) {$R$};
+\node[below] at (S) {$S$};
+\node[above left] at (T) {$T$};
+\end{tikzpicture}
+\end{center}
+  \begin{enumerate}[label=\alph*.]
+    \item $PQ$
+    \item $AE$
+    \item $PT + AT$
+    \item $AF$
+    \item $EF$
+  \end{enumerate}

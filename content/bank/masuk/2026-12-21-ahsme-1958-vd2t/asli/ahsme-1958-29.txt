@@ -1,0 +1,35 @@
+In a general triangle $ ADE$ (as shown) lines $ \overline{EB}$ and $ \overline{EC}$ are drawn. Which of the following angle relations is true?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\coordinate (A) at (0,0);
+\coordinate (B) at (3,0);
+\coordinate (C) at (6.2,0);
+\coordinate (D) at (10,0);
+\coordinate (E) at (4.3,5.5);
+\draw (A)--(D)--(E)--cycle;
+\draw (E)--(B);
+\draw (E)--(C);
+\node[below] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[below] at (C) {$C$};
+\node[below] at (D) {$D$};
+\node[above] at (E) {$E$};
+\node at (0.75,0.4) {$x$};
+\node at (2.6,0.45) {$z$};
+\node at (3.45,0.35) {$m$};
+\node at (5.75,0.35) {$n$};
+\node at (6.65,0.4) {$c$};
+\node at (9.25,0.4) {$a$};
+\node at (3.82,4.51) {$y$};
+\node at (4.35,4.4) {$w$};
+\node at (4.89,4.57) {$b$};
+\end{tikzpicture}
+\end{center}
+  \begin{enumerate}[label=\alph*.]
+    \item $x + z = a + b$
+    \item $y + z = a + b$
+    \item $m + x = w + n$
+    \item $x + z + n = w + c + m$
+    \item $x + y + n = a + b + m$
+  \end{enumerate}
