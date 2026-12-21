@@ -1,0 +1,5 @@
+Diberikan bilangan prima $p, q, r$. Tunjukkan bahwa persamaan
+\[
+n^{pqr} \equiv n \pmod{pqr}
+\]
+berlaku untuk setiap bilangan bulat $n$ jika dan hanya jika $p, q, r$ semuanya berbeda dan $\operatorname{KPK}(p - 1, q - 1, r - 1)$ habis membagi $pqr - 1$.
