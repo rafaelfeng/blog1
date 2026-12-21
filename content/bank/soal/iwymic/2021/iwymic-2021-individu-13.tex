@@ -1,0 +1,33 @@
+% ---
+% id: iwymic-2021-individu-13
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2021 Individu/13
+%   kompetisi: IWYMIC
+%   tahun: 2021
+%   peserta: individu
+%   nomor: '13'
+%   negara: International
+%   atribusi: IWYMIC 2021
+%   lisensi: CC
+%   asal: masuk/2026-12-21-iwymic-2021-individu-yel6/tempel.tex
+%   ditambahkan: '2026-12-21'
+% asli: content/bank/masuk/2026-12-21-iwymic-2021-individu-yel6/asli/iwymic-2021-individu-13.txt
+% ---
+\begin{problem}
+Let $P$ be an interior point of acute triangle $ABC$ such that $CP = BP$ and $\angle BPC = 2\angle BAC$. Let the angle bisector of $\angle ACB$ and $AB$ intersect at $L$ and point $H$ be on $AB$ such that $CH \perp AB$, where $L$ is between points $A$ and $H$, as shown in the diagram below. If $CP = CH = 28\text{ cm}$ and the area of triangle $CPL$ is $196\text{ cm}^2$, then find the length, in cm, of $LH$.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (5.8,0);
+ \coordinate (H) at (5.2,0);
+ \coordinate (C) at (5.2,4);
+ \coordinate (L) at (3.2,0);
+ \coordinate (P) at (2.8,1.8);
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (C) -- (H) (C) -- (L) (C) -- (P) (B) -- (P) (P) -- (L);
+ \pic[draw, angle radius=0.25cm] {right angle=C--H--B};
+ \foreach \p/\a in {A/below left, B/below right, C/above, H/below, L/below, P/above left} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

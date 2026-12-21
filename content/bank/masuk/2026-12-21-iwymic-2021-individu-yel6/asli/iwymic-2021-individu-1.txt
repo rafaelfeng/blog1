@@ -1,0 +1,10 @@
+There are $81$ dots which are arranged in a $9 \times 9$ array as shown below. If the distance between any two adjacent dots on the same row or column is $1\text{ cm}$, determine the number of rectangles that can be formed having an area of $12\text{ cm}^2$, where all four vertices are among these $81$ dots.
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+  \foreach \x in {0,...,8} {
+    \foreach \y in {0,...,8} {
+      \fill (\x,\y) circle (2.5pt);
+    }
+  }
+\end{tikzpicture}
+\end{center}

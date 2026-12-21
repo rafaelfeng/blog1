@@ -1,0 +1,31 @@
+% ---
+% id: iwymic-2021-individu-9
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2021 Individu/9
+%   kompetisi: IWYMIC
+%   tahun: 2021
+%   peserta: individu
+%   nomor: '9'
+%   negara: International
+%   atribusi: IWYMIC 2021
+%   lisensi: CC
+%   asal: masuk/2026-12-21-iwymic-2021-individu-yel6/tempel.tex
+%   ditambahkan: '2026-12-21'
+% asli: content/bank/masuk/2026-12-21-iwymic-2021-individu-yel6/asli/iwymic-2021-individu-9.txt
+% ---
+\begin{problem}
+In an isosceles triangle $ABC$, where $AB = BC$, point $E$ is on the extension of side $AC$, where $C$ is between $A$ and $E$ and point $F$ is on the segment $BE$ such that $AC = CF = FE$ and $\angle BAF = 3\angle FAE$, as shown in the diagram below. Find the measure, in degrees, of $\angle FAE$.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+ \coordinate (A) at (0,0);
+ \coordinate (C) at (2.2,0);
+ \coordinate (E) at (4.4,0);
+ \coordinate (B) at (1.1,3.5);
+ \coordinate (F) at ($(B)!0.55!(E)$);
+ \draw[thick] (A) -- (B) -- (E) -- cycle;
+ \draw[thick] (B) -- (C) (C) -- (F) (A) -- (F);
+ \foreach \p/\a in {A/below left, B/above, C/below, E/below right, F/above right} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

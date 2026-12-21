@@ -1,0 +1,107 @@
+\documentclass{article}
+\begin{document}
+\section*{IWYMIC 2021 Individual Contest}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item There are $81$ dots which are arranged in a $9 \times 9$ array as shown below. If the distance between any two adjacent dots on the same row or column is $1\text{ cm}$, determine the number of rectangles that can be formed having an area of $12\text{ cm}^2$, where all four vertices are among these $81$ dots.
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+  \foreach \x in {0,...,8} {
+    \foreach \y in {0,...,8} {
+      \fill (\x,\y) circle (2.5pt);
+    }
+  }
+\end{tikzpicture}
+\end{center}
+
+\item There are $99$ numbers that are placed around a circle, each one is either $1$ or $-1$. The product of each block of $10$ adjacent numbers along the circle is then computed. Let $S$ denote the sum of these $99$ products. If there is at least one instance of $1$ and at least one instance of $-1$ around the circle, what is the difference between the maximum value and the minimum value of $S$?
+
+\item Let $P(x)$ and $Q(x)$ be two quadratic polynomials with integer coefficients and their leading coefficients are both $1$. It is known that $P(Q(0)) = Q(P(0)) = 1$ and $P(0) + Q(0) = 2$. Find the value of $P(3) + Q(3)$.
+
+\item Let $a_1, a_2, a_3, \dots, a_9$ be a random arrangement of the numbers $1, 2, 3, \dots, 9$. What is the greatest possible value of
+\[
+|a_1 - \sqrt{3}a_2| + |a_2 - \sqrt{3}a_3| + |a_3 - \sqrt{3}a_4| + \dots + |a_8 - \sqrt{3}a_9| + |a_9 - \sqrt{3}a_1|?
+\]
+
+\item In the diagram below, $ABC$ and $ADE$ are both equilateral triangles having side length of $6\text{ cm}$ and $4\text{ cm}$, respectively. Find the length, in cm, of $BE$.
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (6,0);
+  \coordinate (A) at (3,5.196);
+  \coordinate (D) at ($(A)!0.6667!(C)$);
+  \coordinate (E) at ($(A)+(4,0)$);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (A) -- (D) -- (E) -- cycle;
+  \draw[thick] (B) -- (E);
+  \foreach \p/\a in {A/above left, B/below left, C/below right, D/below left, E/above right} \fill (\p) circle (2pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\item Let $x$ and $y$ be real numbers such that $(2x + \sqrt{1 + 4x^2})(3y + \sqrt{1 + 9y^2}) = 1$. Find the numerical value of $(2x + 3y)^2$.
+
+\item In the diagram below, $\angle A$ is a right angle, $AB = 3\text{ cm}$, $BC = 5\text{ cm}$ and $CD = 1\text{ cm}$. If $BE = EC$, then what is the area, in $\text{cm}^2$, of the shaded region?
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3,0);
+  \coordinate (C) at (0,4);
+  \coordinate (D) at (0,3);
+  \coordinate (E) at (1.5,2);
+  \path[name path=bd] (B) -- (D);
+  \path[name path=ae] (A) -- (E);
+  \path[name intersections={of=bd and ae, by=F}];
+  \fill[gbB!20] (C) -- (D) -- (F) -- (E) -- cycle;
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (B) -- (D) (A) -- (E);
+  \foreach \p/\a in {A/below left, B/below right, C/above, D/left, E/above right, F/below left} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\item If a prime number can be written in the form $k^k + 1$, where $k$ is a positive integer, then such a prime number is called an IMC prime number. Find the largest IMC prime number not exceeding $20212021$.
+
+\item In an isosceles triangle $ABC$, where $AB = BC$, point $E$ is on the extension of side $AC$, where $C$ is between $A$ and $E$ and point $F$ is on the segment $BE$ such that $AC = CF = FE$ and $\angle BAF = 3\angle FAE$, as shown in the diagram below. Find the measure, in degrees, of $\angle FAE$.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (A) at (0,0);
+  \coordinate (C) at (2.2,0);
+  \coordinate (E) at (4.4,0);
+  \coordinate (B) at (1.1,3.5);
+  \coordinate (F) at ($(B)!0.55!(E)$);
+  \draw[thick] (A) -- (B) -- (E) -- cycle;
+  \draw[thick] (B) -- (C) (C) -- (F) (A) -- (F);
+  \foreach \p/\a in {A/below left, B/above, C/below, E/below right, F/above right} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\item Find the greatest positive integer $n$ such that $n + 3$ divides $1^3 + 2^3 + \dots + n^3$.
+
+\item The nation of IMC-land consists of $8$ islands, none of which are connected to each other. Since each citizen wants to visit each of the other islands, the government plans to build bridges between the islands. However, each island has a volcano that could erupt at any time, destroying that island and any bridges that are connected to it. The government wants to guarantee that after any eruption, a citizen from any of the remaining $7$ islands can go on a tour, visiting each of the remaining islands exactly once and returning to their home island (only at the end of the tour). What is the minimum number of bridges needed to be built?
+
+\item Given that
+\[
+\frac{(a - b)(b - c)(c - a)}{(a + b)(b + c)(c + a)} = \frac{1}{2021},
+\]
+find the value of $\dfrac{a}{a + b} + \dfrac{b}{b + c} + \dfrac{c}{c + a}$.
+
+\item Let $P$ be an interior point of acute triangle $ABC$ such that $CP = BP$ and $\angle BPC = 2\angle BAC$. Let the angle bisector of $\angle ACB$ and $AB$ intersect at $L$ and point $H$ be on $AB$ such that $CH \perp AB$, where $L$ is between points $A$ and $H$, as shown in the diagram below. If $CP = CH = 28\text{ cm}$ and the area of triangle $CPL$ is $196\text{ cm}^2$, then find the length, in cm, of $LH$.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (5.8,0);
+  \coordinate (H) at (5.2,0);
+  \coordinate (C) at (5.2,4);
+  \coordinate (L) at (3.2,0);
+  \coordinate (P) at (2.8,1.8);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (C) -- (H) (C) -- (L) (C) -- (P) (B) -- (P) (P) -- (L);
+  \pic[draw, angle radius=0.25cm] {right angle=C--H--B};
+  \foreach \p/\a in {A/below left, B/below right, C/above, H/below, L/below, P/above left} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\item In a class of $14$ boys and $17$ girls, some candies are to be distributed. Every boy receives an equal number of candies as each other, while every girl also receives an equal number of candies as each other. Each person receives at least one candy, but the number of candies received by each boy may be different from that received by each girl. If the total number of candies cannot be redistributed in any other way to satisfy our conditions, determine the maximum number of candies that we can have.
+
+\item Let $M$ and $N$ be non-negative integers such that $C_{1010}^{2021}$ is divisible by $2^M \times 3^N$. Find the sum of all the possible values of $M + N$. (Note: $C_{1010}^{2021}$ refers to the combination of $2021$ things taken $1010$ at a time without repetition.)
+\end{enumerate}
+\end{document}

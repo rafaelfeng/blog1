@@ -1,0 +1,17 @@
+In the diagram below, $\angle A$ is a right angle, $AB = 3\text{ cm}$, $BC = 5\text{ cm}$ and $CD = 1\text{ cm}$. If $BE = EC$, then what is the area, in $\text{cm}^2$, of the shaded region?
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3,0);
+  \coordinate (C) at (0,4);
+  \coordinate (D) at (0,3);
+  \coordinate (E) at (1.5,2);
+  \path[name path=bd] (B) -- (D);
+  \path[name path=ae] (A) -- (E);
+  \path[name intersections={of=bd and ae, by=F}];
+  \fill[gbB!20] (C) -- (D) -- (F) -- (E) -- cycle;
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (B) -- (D) (A) -- (E);
+  \foreach \p/\a in {A/below left, B/below right, C/above, D/left, E/above right, F/below left} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}

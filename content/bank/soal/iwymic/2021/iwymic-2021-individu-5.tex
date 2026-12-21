@@ -1,0 +1,34 @@
+% ---
+% id: iwymic-2021-individu-5
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2021 Individu/5
+%   kompetisi: IWYMIC
+%   tahun: 2021
+%   peserta: individu
+%   nomor: '5'
+%   negara: International
+%   atribusi: IWYMIC 2021
+%   lisensi: CC
+%   asal: masuk/2026-12-21-iwymic-2021-individu-yel6/tempel.tex
+%   ditambahkan: '2026-12-21'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-21-iwymic-2021-individu-yel6/asli/iwymic-2021-individu-5.txt
+% ---
+\begin{problem}
+In the diagram below, $ABC$ and $ADE$ are both equilateral triangles having side length of $6\text{ cm}$ and $4\text{ cm}$, respectively. Find the length, in cm, of $BE$.
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (6,0);
+ \coordinate (A) at (3,5.196);
+ \coordinate (D) at ($(A)!0.6667!(C)$);
+ \coordinate (E) at ($(A)+(4,0)$);
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (A) -- (D) -- (E) -- cycle;
+ \draw[thick] (B) -- (E);
+ \foreach \p/\a in {A/above left, B/below left, C/below right, D/below left, E/above right} \fill (\p) circle (2pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
