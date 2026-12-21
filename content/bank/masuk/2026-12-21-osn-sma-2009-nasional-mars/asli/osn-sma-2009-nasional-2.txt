@@ -1,0 +1,4 @@
+Misalkan untuk setiap bilangan real $x$ didefinisikan $\lfloor x\rfloor$ sebagai bilangan bulat terbesar yang lebih kecil atau sama dengan $x$. Diberikan $a_{1}, a_{2}, a_{3}, \dots$ suatu barisan bilangan asli yang memenuhi $a_{1} > 1$ dan
+$$\left\lfloor\frac{a_{1}+1}{a_{2}}\right\rfloor = \left\lfloor\frac{a_{2}+1}{a_{3}}\right\rfloor = \left\lfloor\frac{a_{3}+1}{a_{4}}\right\rfloor = \dots$$
+Buktikan bahwa $\left\lfloor\frac{a_{n}+1}{a_{n+1}}\right\rfloor \le 1$ untuk setiap bilangan asli $n$.
+  \vspace{1cm}
