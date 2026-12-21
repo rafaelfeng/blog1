@@ -1,0 +1,13 @@
+Diberikan barisan $(S_n)_{n \in \mathbb{Z}}$ dengan definisi
+  \[
+    S_n = \begin{cases}
+      2 & \text{untuk } n = 0, \\
+      1 & \text{untuk } n = 1, \\
+      S_{n-1} + S_{n-2} & \text{untuk } n \text{ lainnya.}
+    \end{cases}
+  \]
+  Diketahui bahwa
+  \[
+    \sum_{k=-23}^{23} \frac{S_{k-2} + S_k + S_{k+2}}{S_{k-1} S_{k+1}} = -\frac{p}{q}
+  \]
+  untuk suatu bilangan asli $p$ dan $q$ yang relatif prima. Digit terakhir dari $p + q$ adalah\ldots
