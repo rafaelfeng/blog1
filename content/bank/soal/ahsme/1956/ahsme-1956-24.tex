@@ -1,0 +1,39 @@
+% ---
+% id: ahsme-1956-24
+% status: tinjau
+% sumber:
+%   label: AHSME 1956/24
+%   kompetisi: AHSME
+%   tahun: 1956
+%   nomor: '24'
+%   negara: Amerika Serikat
+%   atribusi: AHSME 1956
+%   lisensi: CC
+%   asal: masuk/2026-12-21-ahsme-1956-r71p/tempel.tex
+%   ditambahkan: '2026-12-21'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-21-ahsme-1956-r71p/asli/ahsme-1956-24.txt
+% ---
+\begin{problem}
+In the figure $\overline{AB} = \overline{AC}$, $\angle BAD = 30^\circ$, and $\overline{AE} = \overline{AD}$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+ \coordinate (A) at (3,3);
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (6,0);
+ \coordinate (D) at (2.196,0);
+ \coordinate (E) at (5.196,0.804);
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (A) -- (D) -- (E);
+ \draw (2.576,2.576) arc (225:255:0.6);
+ \node at (2.525,2.177) {\small $30^\circ$};
+ \draw (2.996,0) arc (0:15:0.8);
+ \node at (3.23,0.145) {$x$};
+ \foreach \pt/\pos in {A/above, B/below left, C/below right, D/below, E/above right}
+ \fill (\pt) circle (1.6pt) node[\pos] {$\pt$};
+\end{tikzpicture}
+\end{center}
+The angle $CDE$ equals:
+\choices{$7\frac{1}{2}^\circ$}{$10^\circ$}{$12\frac{1}{2}^\circ$}{$15^\circ$}{$20^\circ$}
+\end{problem}
