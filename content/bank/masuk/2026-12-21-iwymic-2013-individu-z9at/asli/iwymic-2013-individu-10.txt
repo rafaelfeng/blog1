@@ -1,0 +1,20 @@
+In triangle $ABC$, $BC=4\text{ cm}$, $CA=5\text{ cm}$ and $AB=3\text{ cm}$. Three circles with respective centres $A$, $B$ and $C$ are pairwise tangent. A fourth circle is tangent to those three circles and contains all of them, as shown in the diagram below. What is the radius, in cm, of the fourth circle?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.38]
+  \coordinate (B) at (0,0);
+  \coordinate (A) at (0,3);
+  \coordinate (C) at (4,0);
+  \coordinate (O) at (4,3);
+
+  \draw[thick] (O) circle (6);
+  \draw[thick] (A) circle (2);
+  \draw[thick] (B) circle (1);
+  \draw[thick] (C) circle (3);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+
+  \fill (A) circle (0.14) node[above left] {$A$};
+  \fill (B) circle (0.14) node[below left] {$B$};
+  \fill (C) circle (0.14) node[right] {$C$};
+\end{tikzpicture}
+\end{center}

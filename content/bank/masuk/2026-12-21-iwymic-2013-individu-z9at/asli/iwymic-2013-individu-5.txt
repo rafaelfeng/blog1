@@ -1,0 +1,10 @@
+The diagram below shows a square of side length $80\text{ cm}$. It contains two semicircles which touch each other at the centre of the square, and a small circle which is tangent to the square and both semicircles. What is the radius, in cm, of the small circle?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+  \draw[thick] (0,0) rectangle (4,4);
+  \draw[thick] (4,0) arc (0:180:2);
+  \draw[thick] (0,4) arc (180:360:2);
+  \draw[thick] (0.5,2) circle (0.5);
+\end{tikzpicture}
+\end{center}

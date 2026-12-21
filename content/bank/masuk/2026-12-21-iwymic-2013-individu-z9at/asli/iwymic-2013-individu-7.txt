@@ -1,0 +1,25 @@
+$APQ$ is a right isosceles triangle inscribed in a rectangle $ABCD$, with the vertex $P$ of the right angle on $BC$ and $Q$ on $CD$. If $BP=1\text{ cm}$ and $\angle APB=60^\circ$, what is the area, in $\text{cm}^2$, of triangle $ADQ$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \coordinate (B) at (0,0);
+  \coordinate (A) at (0,1.732);
+  \coordinate (P) at (1,0);
+  \coordinate (Q) at (2.732,1);
+  \coordinate (C) at (2.732,0);
+  \coordinate (D) at (2.732,1.732);
+
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (A) -- (P) -- (Q) -- cycle;
+  \draw (0.9,0.173) -- (1.073,0.273) -- (1.173,0.1);
+  \draw (0.6,0) arc (180:120:0.4);
+  \node[font=\footnotesize] at (0.44,0.32) {$60^\circ$};
+
+  \node[above left] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below] at (P) {$P$};
+  \node[below right] at (C) {$C$};
+  \node[right] at (Q) {$Q$};
+  \node[above right] at (D) {$D$};
+\end{tikzpicture}
+\end{center}

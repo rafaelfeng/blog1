@@ -1,0 +1,5 @@
+Consider the expression
+\[
+1 + \frac{1}{2} + \cdots + \frac{1}{n} + \left(1 + \frac{1}{2} + \cdots + \frac{1}{n}\right)^2 + \left(\frac{1}{2} + \cdots + \frac{1}{n}\right)^2 + \cdots + \left(\frac{1}{n}\right)^2.
+\]
+Starting from the second bracket, the sum inside is obtained by removing the first term from the sum in the preceding bracket. What is the value of this expression when $n = 2013$?

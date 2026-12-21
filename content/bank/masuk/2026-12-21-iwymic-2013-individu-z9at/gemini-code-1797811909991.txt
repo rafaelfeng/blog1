@@ -1,0 +1,145 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,tikz,enumitem}
+\begin{document}
+
+\section*{IWYMIC 2013 Individual Contest}
+
+\begin{enumerate}[label={[\arabic*]}, widest=15, leftmargin=*, itemsep=1em]
+
+\item In this problem, different letters stand for different digits and identical letters stand for the same digit. The three-digit number $\overline{ABB}$ is $25$ less than the three-digit number $\overline{CDC}$. The number $\overline{ABBCDC}$ is the square of a positive integer. What is that positive integer?
+
+\item A house $30\text{ m}$ by $30\text{ m}$ is at the north-east corner of a farm $120\text{ m}$ by $120\text{ m}$. The house owner wanted to divide the remaining part with two V-shaped fences into three V-shaped plots of equal area. What is the length of the shorter fence?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+  \draw[thick] (0,0) rectangle (4,4);
+  \fill[gray!30] (3,3) rectangle (4,4);
+  \draw[thick] (3,3) rectangle (4,4);
+  \node[font=\small] at (3.5,3.5) {House};
+  \node[above, font=\small] at (3.5,4) {$30\text{ m}$};
+  \node[right, font=\small] at (4,3.5) {$30\text{ m}$};
+  \node[below, font=\small] at (2,0) {$120\text{ m}$};
+  \node[left, font=\small] at (0,2) {$120\text{ m}$};
+  % Ilustrasi dua pagar L/V konsentris (cek kecocokan visual dengan PDF asli):
+  \draw[thick, dashed] (1.55,4) -- (1.55,1.55) -- (4,1.55);
+  \draw[thick, dashed] (0.68,4) -- (0.68,0.68) -- (4,0.68);
+\end{tikzpicture}
+\end{center}
+
+\item In how many ways can the six letters in $\text{MOUSEY}$ be arranged without containing $\text{YOU}$ or $\text{ME}$?
+
+\item How many pairs $(a,b)$ of positive integers are there such that $a\le b$ and $\left(\dfrac{15}{a}+\dfrac{15}{b}\right)^2$ is an integer?
+
+\item The diagram below shows a square of side length $80\text{ cm}$. It contains two semicircles which touch each other at the centre of the square, and a small circle which is tangent to the square and both semicircles. What is the radius, in cm, of the small circle?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+  \draw[thick] (0,0) rectangle (4,4);
+  \draw[thick] (4,0) arc (0:180:2);
+  \draw[thick] (0,4) arc (180:360:2);
+  \draw[thick] (0.5,2) circle (0.5);
+\end{tikzpicture}
+\end{center}
+
+\item What is the greatest length of a block of consecutive positive integers each of which can be expressed as the sum of the squares of two positive integers?
+
+\item $APQ$ is a right isosceles triangle inscribed in a rectangle $ABCD$, with the vertex $P$ of the right angle on $BC$ and $Q$ on $CD$. If $BP=1\text{ cm}$ and $\angle APB=60^\circ$, what is the area, in $\text{cm}^2$, of triangle $ADQ$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \coordinate (B) at (0,0);
+  \coordinate (A) at (0,1.732);
+  \coordinate (P) at (1,0);
+  \coordinate (Q) at (2.732,1);
+  \coordinate (C) at (2.732,0);
+  \coordinate (D) at (2.732,1.732);
+
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (A) -- (P) -- (Q) -- cycle;
+  \draw (0.9,0.173) -- (1.073,0.273) -- (1.173,0.1);
+  \draw (0.6,0) arc (180:120:0.4);
+  \node[font=\footnotesize] at (0.44,0.32) {$60^\circ$};
+
+  \node[above left] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below] at (P) {$P$};
+  \node[below right] at (C) {$C$};
+  \node[right] at (Q) {$Q$};
+  \node[above right] at (D) {$D$};
+\end{tikzpicture}
+\end{center}
+
+\item Lea has a diamond ring, a gold ring and an ivory ring. She put them on her right hand. Each ring can be on any of the five fingers. When there are two or three rings on the same finger, if the order in which they are put is different, that counts as a different way. What is the number of different ways for Lea to put on these three rings?
+
+\item Let $a$, $b$ and $c$ be positive integers. If the greatest common divisor of $b+c$, $c+a$ and $a+b$ is $k$ times the greatest common divisor of $a$, $b$ and $c$, what is the maximum value of $k$?
+
+\item In triangle $ABC$, $BC=4\text{ cm}$, $CA=5\text{ cm}$ and $AB=3\text{ cm}$. Three circles with respective centres $A$, $B$ and $C$ are pairwise tangent. A fourth circle is tangent to those three circles and contains all of them, as shown in the diagram below. What is the radius, in cm, of the fourth circle?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.38]
+  \coordinate (B) at (0,0);
+  \coordinate (A) at (0,3);
+  \coordinate (C) at (4,0);
+  \coordinate (O) at (4,3);
+
+  \draw[thick] (O) circle (6);
+  \draw[thick] (A) circle (2);
+  \draw[thick] (B) circle (1);
+  \draw[thick] (C) circle (3);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+
+  \fill (A) circle (0.14) node[above left] {$A$};
+  \fill (B) circle (0.14) node[below left] {$B$};
+  \fill (C) circle (0.14) node[right] {$C$};
+\end{tikzpicture}
+\end{center}
+
+\item The positive integers $a<b$ are such that $\dfrac{a+b}{2}$ and $ab$ are positive integers consisting of the same two digits in reverse order. What is the minimum value of $a$?
+
+\item A factory produces metal plates in two shapes. The first shape is a $2\times 2$ square. The second shape, as shown in the diagram below, is a $2\times 2$ square with one of the four cells missing. These two shapes metal plates are cut from $7\times 7$ metal sheets, and none of the $49$ cells may be wasted. What is the minimum number of metal plates of the second shape we can obtain from one $7\times 7$ metal sheet?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw[thick] (0,0) grid (1,2);
+  \draw[thick] (1,0) grid (2,1);
+\end{tikzpicture}
+\end{center}
+
+\item Consider the expression
+\[
+1 + \frac{1}{2} + \cdots + \frac{1}{n} + \left(1 + \frac{1}{2} + \cdots + \frac{1}{n}\right)^2 + \left(\frac{1}{2} + \cdots + \frac{1}{n}\right)^2 + \cdots + \left(\frac{1}{n}\right)^2.
+\]
+Starting from the second bracket, the sum inside is obtained by removing the first term from the sum in the preceding bracket. What is the value of this expression when $n = 2013$?
+
+\item In the diagram below, $ABCD$ is a square, and $\angle PCB = \angle QDC = \angle RAD = \angle SBA$. If the area of $ABCD$ is twice the area of $PQRS$, what is the measure, in degrees, of $\angle PCB$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+  \coordinate (A) at (0,4);
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (4,0);
+  \coordinate (D) at (4,4);
+  \coordinate (P) at (0.268,1.000);
+  \coordinate (Q) at (3.000,0.268);
+  \coordinate (R) at (3.732,3.000);
+  \coordinate (S) at (1.000,3.732);
+
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (C) -- (P) (D) -- (Q) (A) -- (R) (B) -- (S);
+
+  \node[above left] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[above right] at (D) {$D$};
+  \node[right=1pt] at (P) {$P$};
+  \node[above=1pt] at (Q) {$Q$};
+  \node[left=1pt] at (R) {$R$};
+  \node[below=1pt] at (S) {$S$};
+\end{tikzpicture}
+\end{center}
+
+\item There are eight coins in a row, all showing heads. In each move, we can flip over two adjacent coins provided that they are both showing heads or both showing tails. How many different patterns of heads and tails can we obtain after a number of moves?
+
+\end{enumerate}
+
+\end{document}
