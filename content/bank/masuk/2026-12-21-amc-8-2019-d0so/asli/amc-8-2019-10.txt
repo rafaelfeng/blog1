@@ -1,0 +1,16 @@
+The diagram shows the number of students at soccer practice each weekday during last week. After computing the mean and median values, Coach discovers that there were actually $21$ participants on Wednesday. Which of the following statements describes the change in the mean and median after the correction is made?
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+\draw[->,thick] (0,0)--(10.5,0);
+\draw[->,thick] (0,0)--(0,7);
+\foreach \x/\lab in {0/0,2/4,4/8,6/12,8/16,10/20,12/24,14/28} \node[below,font=\small] at (\x,0) {$\lab$};
+\foreach \y/\lab in {1/Friday,2/Thursday,3/Wednesday,4/Tuesday,5/Monday} \node[left,font=\small] at (0,\y) {\lab};
+\filldraw[fill=gbB!20,thick] (0,0.5) rectangle (8,1.0);
+\filldraw[fill=gbB!20,thick] (0,1.5) rectangle (11,2.0);
+\filldraw[fill=gbB!20,thick] (0,2.5) rectangle (8,3.0);
+\filldraw[fill=gbB!20,thick] (0,3.5) rectangle (13,4.0);
+\filldraw[fill=gbB!20,thick] (0,4.5) rectangle (10,5.0);
+\node at (7,5.8) {\small Number of students at soccer practice};
+\end{tikzpicture}
+\end{center}
+\choices{$\text{The mean increases by 1 and the median does not change.}$}{$\text{The mean increases by 1 and the median increases by 1.}$}{$\text{The mean increases by 1 and the median increases by 5.}$}{$\text{The mean increases by 5 and the median increases by 1.}$}{$\text{The mean increases by 5 and the median increases by 5.}$}

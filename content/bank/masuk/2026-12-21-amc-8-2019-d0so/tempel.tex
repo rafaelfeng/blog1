@@ -1,0 +1,241 @@
+\documentclass{article}
+\begin{document}
+\section*{AMC 8 2019}
+
+\begin{problem}[1]
+Ike and Mike go into a sandwich shop with a total of $\$30.00$ to spend. Sandwiches cost $\$4.50$ each and soft drinks cost $\$1.00$ each. Ike and Mike plan to buy as many sandwiches as they can and use any remaining money to buy soft drinks. Counting both soft drinks and sandwiches, how many items will they buy?
+\choices{$6$}{$7$}{$8$}{$9$}{$10$}
+\end{problem}
+
+\begin{problem}[2]
+Three identical rectangles are put together to form rectangle $ABCD$, as shown in the figure below. Given that the length of the shorter side of each of the smaller rectangles is $5$ feet, what is the area in square feet of rectangle $ABCD$?
+\begin{center}
+\begin{tikzpicture}[scale=0.3]
+  \draw[thick] (0,0)--(0,10)--(15,10)--(15,0)--cycle;
+  \draw[thick] (0,5)--(10,5);
+  \draw[thick] (10,0)--(10,10);
+  \fill (0,0) circle (1.6pt) node[below left] {$A$};
+  \fill (15,0) circle (1.6pt) node[below right] {$B$};
+  \fill (15,10) circle (1.6pt) node[above right] {$C$};
+  \fill (0,10) circle (1.6pt) node[above left] {$D$};
+\end{tikzpicture}
+\end{center}
+\choices{$45$}{$75$}{$100$}{$125$}{$150$}
+\end{problem}
+
+\begin{problem}[3]
+Which of the following is the correct order of the fractions $\frac{15}{11}$, $\frac{19}{15}$, and $\frac{17}{13}$, from least to greatest?
+\choices{$\frac{15}{11} < \frac{17}{13} < \frac{19}{15}$}{$\frac{15}{11} < \frac{19}{15} < \frac{17}{13}$}{$\frac{17}{13} < \frac{19}{15} < \frac{15}{11}$}{$\frac{19}{15} < \frac{15}{11} < \frac{17}{13}$}{$\frac{19}{15} < \frac{17}{13} < \frac{15}{11}$}
+\end{problem}
+
+\begin{problem}[4]
+Quadrilateral $ABCD$ is a rhombus with perimeter $52$ meters. The length of diagonal $\overline{AC}$ is $24$ meters. What is the area in square meters of rhombus $ABCD$?
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[thick] (0,1)--(2,2)--(4,1)--(2,0)--cycle;
+  \fill (0,1) circle (1.6pt) node[left] {$A$};
+  \fill (2,2) circle (1.6pt) node[above] {$D$};
+  \fill (4,1) circle (1.6pt) node[right] {$C$};
+  \fill (2,0) circle (1.6pt) node[below] {$B$};
+\end{tikzpicture}
+\end{center}
+\choices{$60$}{$90$}{$105$}{$120$}{$144$}
+\end{problem}
+
+\begin{problem}[5]
+A tortoise challenges a hare to a race. The hare eagerly agrees and quickly runs ahead, leaving the slow-moving tortoise behind. Confident that he will win, the hare stops to take a nap. Meanwhile, the tortoise walks at a slow steady pace for the entire race. The hare awakes and runs to the finish line, only to find the tortoise already there. Which of the following graphs matches the description of the race, showing the distance $d$ traveled by the two animals over time $t$ from start to finish?
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\foreach \x/\y/\lab in {0/0/A,7/0/B,14/0/C,0/-6/D,7/-6/E}{
+\begin{scope}[shift={(\x,\y)}]
+\draw[->,thick] (0,0)--(6,0);
+\draw[->,thick] (0,0)--(0,4);
+\node at (3,-0.6) {\small time};
+\node[rotate=90] at (-0.7,2) {\small distance};
+\node at (0,4.5) {\small (\lab)};
+\end{scope}
+}
+\draw[thick] (0,0)--(0.9,1.5)--(4.5,1.5)--(5.4,3);
+\draw[thick] (0,0)--(6,3);
+\begin{scope}[shift={(7,0)}]
+\draw[thick] (0,0)--(1.5,1.5)--(4.5,1.5)--(6,3);
+\draw[thick] (0,0)--(5.4,3);
+\end{scope}
+\begin{scope}[shift={(14,0)}]
+\draw[thick] (0,0)--(1.5,1.8)--(4.2,1.2)--(6,3);
+\draw[thick] (0,0)--(5.4,3);
+\end{scope}
+\begin{scope}[shift={(0,-6)}]
+\draw[thick] (0,0)--(1.5,1.5)--(3.9,1.5)--(5.4,3);
+\draw[thick] (0,0)--(4.5,1.2)--(6,3);
+\end{scope}
+\begin{scope}[shift={(7,-6)}]
+\draw[thick] (0,0)--(1.5,1.2)--(4.5,1.8)--(6,3);
+\draw[thick] (0,0)--(5.4,3);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\choices{}{}{}{}{}
+\end{problem}
+
+\begin{problem}[6]
+There are $81$ grid points (uniformly spaced) in the square shown in the diagram below, including the points on the edges. Point $P$ is the center of the square. Given that point $Q$ is randomly chosen from among the other $80$ points, what is the probability that line $PQ$ is a line of symmetry for the square?
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+\draw[thick] (0,0) rectangle (8,8);
+\foreach \x in {0,...,8} \foreach \y in {0,...,8} \fill (\x,\y) circle (1.6pt);
+\fill (4,4) circle (2.5pt) node[above right] {$P$};
+\end{tikzpicture}
+\end{center}
+\choices{$\frac{1}{5}$}{$\frac{1}{4}$}{$\frac{2}{5}$}{$\frac{9}{20}$}{$\frac{1}{2}$}
+\end{problem}
+
+\begin{problem}[7]
+Shauna takes $5$ tests, each worth a maximum of a $100$ points. Her scores on the first three tests were $76$, $94$, and $87$. In order to average an $81$ on all five tests, what is the lowest score she could earn on one of the two tests?
+\choices{$48$}{$52$}{$66$}{$70$}{$74$}
+\end{problem}
+
+\begin{problem}[8]
+Gilda has a bag of marbles. She gives $20\%$ of them to her friend Pedro. The, Gilda gives $10\%$ of what is left to her other friend, Ebony. Finally, Gilda gives $25\%$ of what is left in the bag to her brother. What percentage of her original bag does she have left?
+\choices{$20$}{$33\frac{1}{3}$}{$38$}{$45$}{$54$}
+\end{problem}
+
+\begin{problem}[9]
+Alex and Felicia each have cats as pets. Alex buys cat food in cylindrical cans that are $6$ cm in diameter and $12$ cm high. Felicia buys cat food in cylindrical cans that are $12$ cm in diameter and $6$ cm high. What is the ratio of the volume of one of Alex's cans to the volume of one of Felicia's cans?
+\choices{$1:4$}{$1:2$}{$1:1$}{$2:1$}{$4:1$}
+\end{problem}
+
+\begin{problem}[10]
+The diagram shows the number of students at soccer practice each weekday during last week. After computing the mean and median values, Coach discovers that there were actually $21$ participants on Wednesday. Which of the following statements describes the change in the mean and median after the correction is made?
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+\draw[->,thick] (0,0)--(10.5,0);
+\draw[->,thick] (0,0)--(0,7);
+\foreach \x/\lab in {0/0,2/4,4/8,6/12,8/16,10/20,12/24,14/28} \node[below,font=\small] at (\x,0) {$\lab$};
+\foreach \y/\lab in {1/Friday,2/Thursday,3/Wednesday,4/Tuesday,5/Monday} \node[left,font=\small] at (0,\y) {\lab};
+\filldraw[fill=gbB!20,thick] (0,0.5) rectangle (8,1.0);
+\filldraw[fill=gbB!20,thick] (0,1.5) rectangle (11,2.0);
+\filldraw[fill=gbB!20,thick] (0,2.5) rectangle (8,3.0);
+\filldraw[fill=gbB!20,thick] (0,3.5) rectangle (13,4.0);
+\filldraw[fill=gbB!20,thick] (0,4.5) rectangle (10,5.0);
+\node at (7,5.8) {\small Number of students at soccer practice};
+\end{tikzpicture}
+\end{center}
+\choices{$\text{The mean increases by 1 and the median does not change.}$}{$\text{The mean increases by 1 and the median increases by 1.}$}{$\text{The mean increases by 1 and the median increases by 5.}$}{$\text{The mean increases by 5 and the median increases by 1.}$}{$\text{The mean increases by 5 and the median increases by 5.}$}
+\end{problem}
+
+\begin{problem}[11]
+The eighth grade class at Lincoln Middle School has $93$ students. Each student takes a math class or a foreign language class or both. There are $70$ eighth graders taking a math class, and there are $54$ eighth graders taking a foreign language class. How many eighth graders take only a math class and not a foreign language class?
+\choices{$16$}{$23$}{$31$}{$39$}{$70$}
+\end{problem}
+
+\begin{problem}[12]
+The faces of a cube are painted in six different colors: red (R), white (W), green (G), brown (B), aqua (A), and purple (P). Three views of the cube are shown below. What is the color of the face opposite the aqua face?
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\foreach \x/\f/\t/\r in {0/R/B/G,3/W/B/R,6/P/R/G}{
+\begin{scope}[shift={(\x,0)}]
+\filldraw[fill=gbB!20,thick] (0,0)--(1.2,0)--(1.2,1.2)--(0,1.2)--cycle;
+\filldraw[fill=gbB!20,thick] (0,1.2)--(0.5,1.7)--(1.7,1.7)--(1.2,1.2)--cycle;
+\filldraw[fill=gbB!20,thick] (1.2,0)--(1.7,0.5)--(1.7,1.7)--(1.2,1.2)--cycle;
+\node at (0.6,0.6) {$\f$};
+\node at (0.85,1.45) {$\t$};
+\node at (1.45,0.85) {$\r$};
+\end{scope}
+}
+\end{tikzpicture}
+\end{center}
+\choices{$\text{red}$}{$\text{white}$}{$\text{green}$}{$\text{brown}$}{$\text{purple}$}
+\end{problem}
+
+\begin{problem}[13]
+A palindrome is a number that has the same value when read from left to right or from right to left. (For example, 12321 is a palindrome). Let $N$ be the least three-digit integer which is not a palindrome but which is the sum of three distinct two-digit palindromes. What is the sum of the digits of $N$?
+\choices{$2$}{$3$}{$4$}{$5$}{$6$}
+\end{problem}
+
+\begin{problem}[14]
+Isabella has $6$ coupons that can be redeemed for free ice cream cones at Pete's Sweet Treats. In order to make the coupons last, she decides that she will redeem one every $10$ days until she has used them all. She knows that Pete's is closed on Sundays, but as she circles the $6$ dates on her calender, she realizes that no circled date falls on a Sunday. On what day of the week does Isabella redeem her first coupon?
+\choices{$\text{Monday}$}{$\text{Tuesday}$}{$\text{Wednesday}$}{$\text{Thursday}$}{$\text{Friday}$}
+\end{problem}
+
+\begin{problem}[15]
+On a beach $50$ people are wearing sunglasses and $35$ people are wearing caps. Some people are wearing both sunglasses and caps. If one of the people wearing a cap is selected at random, the probability that this person is also wearing sunglasses is $\frac{2}{5}$. If instead, someone wearing sunglasses is selected at random, what is the probability that this person is also wearing a cap?
+\choices{$\frac{14}{85}$}{$\frac{7}{25}$}{$\frac{2}{5}$}{$\frac{4}{7}$}{$\frac{7}{10}$}
+\end{problem}
+
+\begin{problem}[16]
+Qiang drives $15$ miles at an average speed of $30$ miles per hour. How many additional miles will he have to drive at $55$ miles per hour to average $50$ miles per hour for the entire trip?
+\choices{$45$}{$62$}{$90$}{$110$}{$135$}
+\end{problem}
+
+\begin{problem}[17]
+What is the value of the product
+\[
+\left(\frac{1\cdot3}{2\cdot2}\right)\left(\frac{2\cdot4}{3\cdot3}\right)\left(\frac{3\cdot5}{4\cdot4}\right)\cdots\left(\frac{97\cdot99}{98\cdot98}\right)\left(\frac{98\cdot100}{99\cdot99}\right)?
+\]
+\choices{$\frac{1}{2}$}{$\frac{50}{99}$}{$\frac{9800}{9801}$}{$\frac{100}{99}$}{$50$}
+\end{problem}
+
+\begin{problem}[18]
+The faces on each of two fair dice are numbered $1, 2, 3, 5, 7$, and $8$. When the two dice are tossed, what is the probability that their sum will be an even number?
+\choices{$\frac{4}{9}$}{$\frac{1}{2}$}{$\frac{5}{9}$}{$\frac{3}{5}$}{$\frac{2}{3}$}
+\end{problem}
+
+\begin{problem}[19]
+In a tournament there are six teams that play each other twice. A team earns $3$ points for a win, $1$ point for a draw, and $0$ points for a loss. After all the games have been played it turns out that the top three teams earned the same number of total points. What is the greatest possible number of total points for each of the top three teams?
+\choices{$22$}{$23$}{$24$}{$26$}{$30$}
+\end{problem}
+
+\begin{problem}[20]
+How many different real numbers $x$ satisfy the equation
+\[
+(x^2-5)^2=16?
+\]
+\choices{$0$}{$1$}{$2$}{$4$}{$8$}
+\end{problem}
+
+\begin{problem}[21]
+What is the area of the triangle formed by the lines $y=5$, $y=1+x$, and $y=1-x$?
+\choices{$4$}{$8$}{$10$}{$12$}{$16$}
+\end{problem}
+
+\begin{problem}[22]
+A store increased the original price of a shirt by a certain percent and then decreased the new price by the same percent. Given that the resulting price was $84\%$ of the original price, by what percent was the price increased and decreased?
+\choices{$16$}{$20$}{$28$}{$36$}{$40$}
+\end{problem}
+
+\begin{problem}[23]
+After Euclid High School's last basketball game, it was determined that $\frac{1}{4}$ of the team's points were scored by Alexa and $\frac{2}{7}$ were scored by Brittany. Chelsea scored $15$ points. None of the other $7$ team members scored more than $2$ points. What was the total number of points scored by the other $7$ team members?
+\choices{$10$}{$11$}{$12$}{$13$}{$14$}
+\end{problem}
+
+\begin{problem}[24]
+In triangle $ABC$, point $D$ divides side $\overline{AC}$ so that $AD:DC=1:2$. Let $E$ be the midpoint of $\overline{BD}$ and let $F$ be the point of intersection of line $BC$ and line $AE$. Given that the area of $\triangle ABC$ is $360$, what is the area of $\triangle EBF$?
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\coordinate (B) at (0,0);
+\coordinate (C) at (3,0);
+\coordinate (A) at (1.2,1.7);
+\coordinate (D) at (1.8,1.133);
+\coordinate (E) at (0.9,0.567);
+\coordinate (F) at (0.75,0);
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw[thick] (A)--(F);
+\draw[thick] (B)--(D);
+\fill (A) circle (1.6pt) node[above] {$A$};
+\fill (B) circle (1.6pt) node[below left] {$B$};
+\fill (C) circle (1.6pt) node[below right] {$C$};
+\fill (D) circle (1.6pt) node[above right] {$D$};
+\fill (E) circle (1.6pt) node[above left] {$E$};
+\fill (F) circle (1.6pt) node[below] {$F$};
+\end{tikzpicture}
+\end{center}
+\choices{$24$}{$30$}{$32$}{$36$}{$40$}
+\end{problem}
+
+\begin{problem}[25]
+Alice has $24$ apples. In how many ways can she share them with Becky and Chris so that each of the people has at least $2$ apples?
+\choices{$105$}{$114$}{$190$}{$210$}{$380$}
+\end{problem}
+
+\end{document}

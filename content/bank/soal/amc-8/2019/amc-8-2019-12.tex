@@ -1,0 +1,35 @@
+% ---
+% id: amc-8-2019-12
+% status: tinjau
+% sumber:
+%   label: AMC 8 2019/12
+%   kompetisi: AMC 8
+%   tahun: 2019
+%   nomor: '12'
+%   negara: Amerika Serikat
+%   atribusi: AMC 8 2019
+%   lisensi: CC
+%   asal: masuk/2026-12-21-amc-8-2019-d0so/tempel.tex
+%   ditambahkan: '2026-12-21'
+% klasifikasi:
+%   bahasa: en
+% asli: content/bank/masuk/2026-12-21-amc-8-2019-d0so/asli/amc-8-2019-12.txt
+% ---
+\begin{problem}
+The faces of a cube are painted in six different colors: red (R), white (W), green (G), brown (B), aqua (A), and purple (P). Three views of the cube are shown below. What is the color of the face opposite the aqua face?
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\foreach \x/\f/\t/\r in {0/R/B/G,3/W/B/R,6/P/R/G}{
+\begin{scope}[shift={(\x,0)}]
+\filldraw[fill=gbB!20,thick] (0,0)--(1.2,0)--(1.2,1.2)--(0,1.2)--cycle;
+\filldraw[fill=gbB!20,thick] (0,1.2)--(0.5,1.7)--(1.7,1.7)--(1.2,1.2)--cycle;
+\filldraw[fill=gbB!20,thick] (1.2,0)--(1.7,0.5)--(1.7,1.7)--(1.2,1.2)--cycle;
+\node at (0.6,0.6) {$\f$};
+\node at (0.85,1.45) {$\t$};
+\node at (1.45,0.85) {$\r$};
+\end{scope}
+}
+\end{tikzpicture}
+\end{center}
+\choices{$\text{red}$}{$\text{white}$}{$\text{green}$}{$\text{brown}$}{$\text{purple}$}
+\end{problem}

@@ -1,0 +1,13 @@
+Three identical rectangles are put together to form rectangle $ABCD$, as shown in the figure below. Given that the length of the shorter side of each of the smaller rectangles is $5$ feet, what is the area in square feet of rectangle $ABCD$?
+\begin{center}
+\begin{tikzpicture}[scale=0.3]
+  \draw[thick] (0,0)--(0,10)--(15,10)--(15,0)--cycle;
+  \draw[thick] (0,5)--(10,5);
+  \draw[thick] (10,0)--(10,10);
+  \fill (0,0) circle (1.6pt) node[below left] {$A$};
+  \fill (15,0) circle (1.6pt) node[below right] {$B$};
+  \fill (15,10) circle (1.6pt) node[above right] {$C$};
+  \fill (0,10) circle (1.6pt) node[above left] {$D$};
+\end{tikzpicture}
+\end{center}
+\choices{$45$}{$75$}{$100$}{$125$}{$150$}

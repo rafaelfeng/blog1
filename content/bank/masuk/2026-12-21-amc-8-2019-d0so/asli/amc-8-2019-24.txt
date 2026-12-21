@@ -1,0 +1,21 @@
+In triangle $ABC$, point $D$ divides side $\overline{AC}$ so that $AD:DC=1:2$. Let $E$ be the midpoint of $\overline{BD}$ and let $F$ be the point of intersection of line $BC$ and line $AE$. Given that the area of $\triangle ABC$ is $360$, what is the area of $\triangle EBF$?
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\coordinate (B) at (0,0);
+\coordinate (C) at (3,0);
+\coordinate (A) at (1.2,1.7);
+\coordinate (D) at (1.8,1.133);
+\coordinate (E) at (0.9,0.567);
+\coordinate (F) at (0.75,0);
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw[thick] (A)--(F);
+\draw[thick] (B)--(D);
+\fill (A) circle (1.6pt) node[above] {$A$};
+\fill (B) circle (1.6pt) node[below left] {$B$};
+\fill (C) circle (1.6pt) node[below right] {$C$};
+\fill (D) circle (1.6pt) node[above right] {$D$};
+\fill (E) circle (1.6pt) node[above left] {$E$};
+\fill (F) circle (1.6pt) node[below] {$F$};
+\end{tikzpicture}
+\end{center}
+\choices{$24$}{$30$}{$32$}{$36$}{$40$}

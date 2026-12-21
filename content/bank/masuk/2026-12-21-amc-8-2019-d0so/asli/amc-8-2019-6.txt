@@ -1,0 +1,9 @@
+There are $81$ grid points (uniformly spaced) in the square shown in the diagram below, including the points on the edges. Point $P$ is the center of the square. Given that point $Q$ is randomly chosen from among the other $80$ points, what is the probability that line $PQ$ is a line of symmetry for the square?
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+\draw[thick] (0,0) rectangle (8,8);
+\foreach \x in {0,...,8} \foreach \y in {0,...,8} \fill (\x,\y) circle (1.6pt);
+\fill (4,4) circle (2.5pt) node[above right] {$P$};
+\end{tikzpicture}
+\end{center}
+\choices{$\frac{1}{5}$}{$\frac{1}{4}$}{$\frac{2}{5}$}{$\frac{9}{20}$}{$\frac{1}{2}$}

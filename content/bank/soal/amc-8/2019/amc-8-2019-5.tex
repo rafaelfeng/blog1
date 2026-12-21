@@ -1,0 +1,52 @@
+% ---
+% id: amc-8-2019-5
+% status: tinjau
+% sumber:
+%   label: AMC 8 2019/5
+%   kompetisi: AMC 8
+%   tahun: 2019
+%   nomor: '5'
+%   negara: Amerika Serikat
+%   atribusi: AMC 8 2019
+%   lisensi: CC
+%   asal: masuk/2026-12-21-amc-8-2019-d0so/tempel.tex
+%   ditambahkan: '2026-12-21'
+% klasifikasi:
+%   bahasa: en
+% asli: content/bank/masuk/2026-12-21-amc-8-2019-d0so/asli/amc-8-2019-5.txt
+% ---
+\begin{problem}
+A tortoise challenges a hare to a race. The hare eagerly agrees and quickly runs ahead, leaving the slow-moving tortoise behind. Confident that he will win, the hare stops to take a nap. Meanwhile, the tortoise walks at a slow steady pace for the entire race. The hare awakes and runs to the finish line, only to find the tortoise already there. Which of the following graphs matches the description of the race, showing the distance $d$ traveled by the two animals over time $t$ from start to finish?
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\foreach \x/\y/\lab in {0/0/A,7/0/B,14/0/C,0/-6/D,7/-6/E}{
+\begin{scope}[shift={(\x,\y)}]
+\draw[->,thick] (0,0)--(6,0);
+\draw[->,thick] (0,0)--(0,4);
+\node at (3,-0.6) {\small time};
+\node[rotate=90] at (-0.7,2) {\small distance};
+\node at (0,4.5) {\small (\lab)};
+\end{scope}
+}
+\draw[thick] (0,0)--(0.9,1.5)--(4.5,1.5)--(5.4,3);
+\draw[thick] (0,0)--(6,3);
+\begin{scope}[shift={(7,0)}]
+\draw[thick] (0,0)--(1.5,1.5)--(4.5,1.5)--(6,3);
+\draw[thick] (0,0)--(5.4,3);
+\end{scope}
+\begin{scope}[shift={(14,0)}]
+\draw[thick] (0,0)--(1.5,1.8)--(4.2,1.2)--(6,3);
+\draw[thick] (0,0)--(5.4,3);
+\end{scope}
+\begin{scope}[shift={(0,-6)}]
+\draw[thick] (0,0)--(1.5,1.5)--(3.9,1.5)--(5.4,3);
+\draw[thick] (0,0)--(4.5,1.2)--(6,3);
+\end{scope}
+\begin{scope}[shift={(7,-6)}]
+\draw[thick] (0,0)--(1.5,1.2)--(4.5,1.8)--(6,3);
+\draw[thick] (0,0)--(5.4,3);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\choices{}{}{}{}{}
+\end{problem}
