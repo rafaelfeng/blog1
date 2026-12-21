@@ -1,0 +1,5 @@
+Diberikan barisan bilangan bulat berurutan $a_1, a_2, \cdots, a_{2022}$. Didefinisikan kontainer $s_{j,k}$ sebagai hasil penjumlahan suku barisan dari $a_j$ sampai $a_k$, yaitu
+\[
+s_{j,k} = a_j + a_{j+1} + \cdots + a_{k-1} + a_k
+\]
+untuk $1 \le j \le k \le 2022$. Sebuah kontainer dikatakan ber-logika jika kontainer tersebut habis dibagi $7$. Tentukan banyaknya kontainer yang berlogika.

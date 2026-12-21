@@ -1,0 +1,57 @@
+Hudi diberikan jaring-jaring yang tersusun dari $47$ persegi mendatar dan $43$ persegi menurun yang terilustrasi pada gambar di bawah ini.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[gbA] (0,0) grid (6,5);
+  \draw[thick] (0,0) rectangle (6,5);
+  \foreach \x in {0.5, 1.5, 2.5, 4.5, 5.5}
+    \node[font=\small] at (\x, 2.5) {$\vdots$};
+  \foreach \y in {0.5, 1.5, 3.5, 4.5}
+    \node[font=\small] at (3.5, \y) {$\cdots$};
+  \node[font=\small] at (0.5, -0.38) {$1$};
+  \node[font=\small] at (1.5, -0.38) {$2$};
+  \node[font=\small] at (2.5, -0.38) {$3$};
+  \node[font=\small] at (3.5, -0.38) {$\cdots$};
+  \node[font=\small] at (4.5, -0.38) {$46$};
+  \node[font=\small] at (5.5, -0.38) {$47$};
+  \node[font=\small] at (6.38, 4.5) {$1$};
+  \node[font=\small] at (6.38, 3.5) {$2$};
+  \node[font=\small] at (6.38, 2.5) {$\vdots$};
+  \node[font=\small] at (6.38, 1.5) {$42$};
+  \node[font=\small] at (6.38, 0.5) {$43$};
+\end{tikzpicture}
+\end{center}
+Hudi akan mengambil kumpulan persegi bertetangga yang membentuk persegi panjang secara acak. Persegi panjang yang berhasil diambil budi memiliki ukuran dan letak yang acak pada jaring-jaring. Contoh persegi panjang yang dapat diambil Budi:
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+  \begin{scope}[shift={(0,2)}]
+    \draw[gbA] (0,0) grid (3,2);
+    \draw[thick] (0,0) rectangle (3,2);
+    \node[font=\tiny, anchor=south, inner sep=2pt] at (2.5, 0) {$2 \times 3$};
+  \end{scope}
+  \begin{scope}[shift={(0,0)}]
+    \draw[thick] (0,0) rectangle (1,1);
+    \node[font=\tiny, anchor=south, inner sep=2pt] at (0.5, 0) {$1 \times 1$};
+  \end{scope}
+  \begin{scope}[shift={(3.6,0)}]
+    \draw[gbA] (0,0) grid (1,4);
+    \draw[thick] (0,0) rectangle (1,4);
+    \node[font=\tiny, anchor=south, inner sep=2pt] at (0.5, 0) {$4 \times 1$};
+  \end{scope}
+  \begin{scope}[shift={(5.2,3)}]
+    \draw[gbA] (0,0) grid (2,1);
+    \draw[thick] (0,0) rectangle (2,1);
+    \node[font=\tiny, anchor=south, inner sep=2pt] at (1.5, 0) {$1 \times 2$};
+  \end{scope}
+  \begin{scope}[shift={(5.2,0)}]
+    \draw[gbA] (0,0) grid (2,2);
+    \draw[thick] (0,0) rectangle (2,2);
+    \node[font=\tiny, anchor=south, inner sep=2pt] at (1.5, 0) {$2 \times 2$};
+  \end{scope}
+  \begin{scope}[shift={(7.8,1)}]
+    \draw[gbA] (0,0) grid (3,3);
+    \draw[thick] (0,0) rectangle (3,3);
+    \node[font=\tiny, anchor=south, inner sep=2pt] at (2.5, 0) {$3 \times 3$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+Jika probabilitas Budi akan mendapatkan persegi panjang yang merupakan persegi (sama sisi) dengan panjang sisi $3$ adalah $\frac{p}{q}$, dengan $p$ dan $q$ adalah bilangan bulat positif yang relatif prima, tentukan nilai $p+q$.

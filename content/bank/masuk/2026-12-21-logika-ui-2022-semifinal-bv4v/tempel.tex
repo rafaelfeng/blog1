@@ -1,0 +1,116 @@
+\documentclass{article}
+\begin{document}
+\section*{Logika UI 2022 Semifinal MIC Isian Singkat}
+
+\begin{problem}[1]
+Tentukan semua pasangan terurut bilangan riil $(x, y)$ yang memenuhi persamaan
+\[
+2x(5x + 3y - 1) + 3y(3y + 2x + 2) = -\frac{5}{2}.
+\]
+\end{problem}
+
+\begin{problem}[2]
+Diketahui bilangan riil $m, n$ membuat polinomial $x^4 + mx^3 + 2022x^2 + nx + 1$ bernilai non-negatif untuk semua bilangan riil $x$. Tentukan nilai maksimum yang mungkin dari $m^2 + n^2$.
+\end{problem}
+
+\begin{problem}[3]
+Hudi diberikan jaring-jaring yang tersusun dari $47$ persegi mendatar dan $43$ persegi menurun yang terilustrasi pada gambar di bawah ini.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[gbA] (0,0) grid (6,5);
+  \draw[thick] (0,0) rectangle (6,5);
+  \foreach \x in {0.5, 1.5, 2.5, 4.5, 5.5}
+    \node[font=\small] at (\x, 2.5) {$\vdots$};
+  \foreach \y in {0.5, 1.5, 3.5, 4.5}
+    \node[font=\small] at (3.5, \y) {$\cdots$};
+  \node[font=\small] at (0.5, -0.38) {$1$};
+  \node[font=\small] at (1.5, -0.38) {$2$};
+  \node[font=\small] at (2.5, -0.38) {$3$};
+  \node[font=\small] at (3.5, -0.38) {$\cdots$};
+  \node[font=\small] at (4.5, -0.38) {$46$};
+  \node[font=\small] at (5.5, -0.38) {$47$};
+  \node[font=\small] at (6.38, 4.5) {$1$};
+  \node[font=\small] at (6.38, 3.5) {$2$};
+  \node[font=\small] at (6.38, 2.5) {$\vdots$};
+  \node[font=\small] at (6.38, 1.5) {$42$};
+  \node[font=\small] at (6.38, 0.5) {$43$};
+\end{tikzpicture}
+\end{center}
+Hudi akan mengambil kumpulan persegi bertetangga yang membentuk persegi panjang secara acak. Persegi panjang yang berhasil diambil budi memiliki ukuran dan letak yang acak pada jaring-jaring. Contoh persegi panjang yang dapat diambil Budi:
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+  \begin{scope}[shift={(0,2)}]
+    \draw[gbA] (0,0) grid (3,2);
+    \draw[thick] (0,0) rectangle (3,2);
+    \node[font=\tiny, anchor=south, inner sep=2pt] at (2.5, 0) {$2 \times 3$};
+  \end{scope}
+  \begin{scope}[shift={(0,0)}]
+    \draw[thick] (0,0) rectangle (1,1);
+    \node[font=\tiny, anchor=south, inner sep=2pt] at (0.5, 0) {$1 \times 1$};
+  \end{scope}
+  \begin{scope}[shift={(3.6,0)}]
+    \draw[gbA] (0,0) grid (1,4);
+    \draw[thick] (0,0) rectangle (1,4);
+    \node[font=\tiny, anchor=south, inner sep=2pt] at (0.5, 0) {$4 \times 1$};
+  \end{scope}
+  \begin{scope}[shift={(5.2,3)}]
+    \draw[gbA] (0,0) grid (2,1);
+    \draw[thick] (0,0) rectangle (2,1);
+    \node[font=\tiny, anchor=south, inner sep=2pt] at (1.5, 0) {$1 \times 2$};
+  \end{scope}
+  \begin{scope}[shift={(5.2,0)}]
+    \draw[gbA] (0,0) grid (2,2);
+    \draw[thick] (0,0) rectangle (2,2);
+    \node[font=\tiny, anchor=south, inner sep=2pt] at (1.5, 0) {$2 \times 2$};
+  \end{scope}
+  \begin{scope}[shift={(7.8,1)}]
+    \draw[gbA] (0,0) grid (3,3);
+    \draw[thick] (0,0) rectangle (3,3);
+    \node[font=\tiny, anchor=south, inner sep=2pt] at (2.5, 0) {$3 \times 3$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+Jika probabilitas Budi akan mendapatkan persegi panjang yang merupakan persegi (sama sisi) dengan panjang sisi $3$ adalah $\frac{p}{q}$, dengan $p$ dan $q$ adalah bilangan bulat positif yang relatif prima, tentukan nilai $p+q$.
+\end{problem}
+
+\begin{problem}[4]
+Suatu komputer diprogram untuk menampilkan salah satu warna dari tiga warna utama: merah, biru, atau hijau, yang ditampilkan berganti setiap menit. Jika komputer menampilkan warna biru, warna yang akan ditampilkan selanjutnya adalah hijau. Jika komputer menampilkan warna hijau, warna yang akan ditampilkan selanjutnya adalah merah, biru, atau hijau. Tentukan banyaknya kemungkinan penampilan warna merah selama $4$ menit, warna biru selama $7$ menit, dan warna hijau selama $9$ menit pada komputer tersebut dalam waktu $20$ menit.
+\end{problem}
+
+\begin{problem}[5]
+Diberikan barisan bilangan bulat berurutan $a_1, a_2, \cdots, a_{2022}$. Didefinisikan kontainer $s_{j,k}$ sebagai hasil penjumlahan suku barisan dari $a_j$ sampai $a_k$, yaitu
+\[
+s_{j,k} = a_j + a_{j+1} + \cdots + a_{k-1} + a_k
+\]
+untuk $1 \le j \le k \le 2022$. Sebuah kontainer dikatakan ber-logika jika kontainer tersebut habis dibagi $7$. Tentukan banyaknya kontainer yang berlogika.
+\end{problem}
+
+\begin{problem}[6]
+Diberikan segi lima konveks $ABCDE$ dengan
+\[
+\angle ACE = \angle DCE, \quad \angle ADB = \angle CDB, \quad \angle ABD = \angle AEC = 90^\circ.
+\]
+Jika $|CD| = 9$, $|AC| = 15$, dan $|AD| = 18$, tentukan $|BE|$.
+\end{problem}
+
+\begin{problem}[7]
+Diberikan segitiga sama kaki $ABC$ dengan $AB = AC$. Titik $D$ dan $E$ berada pada segmen $AC$ dengan titik $D$ terletak di antara $A$ dan $E$ sehingga $DE = BE$ dan $\angle ABD = \angle CBE$. Titik $O$ adalah pusat lingkaran luar $BCD$. Jika $\angle ABD < M^\circ$, tentukan nilai minimum dari $M$.
+\end{problem}
+
+\begin{problem}[8]
+Misalkan $n = 66\cdots 666$ adalah bilangan $2023$ digit yang semua digitnya $6$. Jika $f(r)$ menyatakan digit pertama dari akar pangkat $r$ dari $n$, tentukan $f(2) + f(3) + f(4) + f(5) + f(6)$.
+\end{problem}
+
+\begin{problem}[9]
+Diberikan $x$ dan $y$ bilangan riil yang memenuhi persamaan
+\[
+x\lceil x\lfloor x\rfloor \rceil = y\lfloor y\lceil y\rceil \rfloor = 2022.
+\]
+Jika $\frac{1}{x} - \frac{1}{y} = \frac{1}{z}$, tentukan nilai $z$.
+\end{problem}
+
+\begin{problem}[10]
+Misalkan terdapat bilangan prima $p_1, p_2, p_3$ sehingga $p_i \mid p_j p_k - 1$ untuk setiap $i \ne j \ne k \ne i$. Tentukan nilai terkecil $x$ sehingga $|x - p_1 - p_2 - p_3|$ adalah bilangan kuadrat sempurna dan $p_1 p_2 p_3 - x$ juga bilangan kuadrat sempurna.
+\end{problem}
+
+\end{document}
