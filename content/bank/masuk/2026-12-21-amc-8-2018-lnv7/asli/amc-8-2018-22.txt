@@ -1,0 +1,15 @@
+Point $E$ is the midpoint of side $\overline{CD}$ in square $ABCD$, and $\overline{BE}$ meets diagonal $\overline{AC}$ at $F$. The area of quadrilateral $AFED$ is $45$. What is the area of $ABCD$?
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw[thick] (0,0)--(6,0)--(6,6)--(0,6)--cycle;
+  \draw[thick] (0,6)--(6,0);
+  \draw[thick] (3,0)--(6,6);
+  \fill (0,6) circle (1.6pt) node[above left] {$A$};
+  \fill (6,6) circle (1.6pt) node[above right] {$B$};
+  \fill (6,0) circle (1.6pt) node[below right] {$C$};
+  \fill (0,0) circle (1.6pt) node[below left] {$D$};
+  \fill (3,0) circle (1.6pt) node[below] {$E$};
+  \fill (4,2) circle (1.6pt) node[right] {$F$};
+\end{tikzpicture}
+\end{center}
+\choices{$100$}{$108$}{$120$}{$135$}{$144$}

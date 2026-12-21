@@ -1,0 +1,18 @@
+Mr. Garcia asked the members of his health class how many days last week they exercised for at least $30$ minutes. The results are summarized in the following bar graph, where the heights of the bars represent the number of students.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw[gbA] (0,0) grid (7,8);
+  \draw[->,thick] (0,0)--(7.5,0);
+  \draw[->,thick] (0,0)--(0,8.5);
+  \foreach \x in {1,...,7} \node[below] at (\x,0) {$\x$};
+  \foreach \y in {1,...,8} \node[left] at (0,\y) {$\y$};
+  \foreach \x/\h in {1/1,2/3,3/2,4/6,5/8,6/3,7/2}{
+    \fill[gbB!20] (\x-0.3,0) rectangle (\x+0.3,\h);
+    \draw[thick] (\x-0.3,0) rectangle (\x+0.3,\h);
+  }
+  \node at (3.5,-1) {Number of Days of Exercise};
+  \node[rotate=90] at (-1,4) {Number of Students};
+\end{tikzpicture}
+\end{center}
+What was the mean number of days of exercise last week, rounded to the nearest hundredth, reported by the students in Mr. Garcia's class?
+\choices{$3.50$}{$3.57$}{$4.36$}{$4.50$}{$5.00$}

@@ -1,0 +1,8 @@
+The twelve-sided figure shown has been drawn on $1\text{ cm}\times 1\text{ cm}$ graph paper. What is the area of the figure in $\text{cm}^2$?
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+  \draw[gbA] (0,0) grid (7,7);
+  \draw[thick] (1,3)--(2,4)--(2,5)--(3,6)--(4,5)--(5,5)--(6,4)--(5,3)--(5,2)--(4,1)--(3,2)--(2,2)--cycle;
+\end{tikzpicture}
+\end{center}
+\choices{$12$}{$12.5$}{$13$}{$13.5$}{$14$}

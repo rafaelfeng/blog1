@@ -1,0 +1,11 @@
+Abby, Bridget, and four of their classmates will be seated in two rows of three for a group picture, as shown.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \foreach \x in {0,1,2} \foreach \y in {0,1}{
+    \draw[thick] (\x*0.8,\y*0.6) rectangle ++(0.6,0.4);
+    \node at (\x*0.8+0.3,\y*0.6+0.2) {$X$};
+  }
+\end{tikzpicture}
+\end{center}
+If the seating positions are assigned randomly, what is the probability that Abby and Bridget are adjacent to each other in the same row or the same column?
+\choices{$\frac{1}{3}$}{$\frac{2}{5}$}{$\frac{7}{15}$}{$\frac{1}{2}$}{$\frac{2}{3}$}

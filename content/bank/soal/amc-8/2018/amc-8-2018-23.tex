@@ -1,0 +1,30 @@
+% ---
+% id: amc-8-2018-23
+% status: tinjau
+% sumber:
+%   label: AMC 8 2018/23
+%   kompetisi: AMC 8
+%   tahun: 2018
+%   nomor: '23'
+%   negara: Amerika Serikat
+%   atribusi: AMC 8 2018
+%   lisensi: CC
+%   asal: masuk/2026-12-21-amc-8-2018-lnv7/tempel.tex
+%   ditambahkan: '2026-12-21'
+% klasifikasi:
+%   bahasa: en
+% asli: content/bank/masuk/2026-12-21-amc-8-2018-lnv7/asli/amc-8-2018-23.txt
+% ---
+\begin{problem}
+From a regular octagon, a triangle is formed by connecting three randomly chosen vertices of the octagon. What is the probability that at least one of the sides of the triangle is also a side of the octagon?
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+ \foreach \i in {0,...,7}{
+ \coordinate (V\i) at ({22.5+45*\i}:1.5);
+ }
+ \draw[thick] (V0)--(V1)--(V2)--(V3)--(V4)--(V5)--(V6)--(V7)--cycle;
+ \foreach \i in {0,...,7} \fill (V\i) circle (1.6pt);
+\end{tikzpicture}
+\end{center}
+\choices{$\frac{2}{7}$}{$\frac{5}{42}$}{$\frac{11}{14}$}{$\frac{5}{7}$}{$\frac{6}{7}$}
+\end{problem}
