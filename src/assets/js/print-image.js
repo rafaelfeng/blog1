@@ -78,6 +78,231 @@
     d.appendChild(img);
     if (seal) d.appendChild(el('span', 'pp-holo-shine'));
     return d;
+    var isBankPrint = document.body.classList.contains('bank-print');
+  }
+  function bottomSilhouette() {
+    var d = el('div', 'pp-holo-bg');
+    d.setAttribute('aria-hidden', 'true');
+    var img = new Image(); img.src = LATAR; img.alt = '';
+    d.appendChild(img);
+    d.appendChild(el('div', 'pp-holo-fade'));
+    return d;
+  }
+
+  function qrTargetUrl(sheet) {
+    var href = (sheet && sheet.getAttribute('data-qr-href')) || 'index.html';
+    var fallback = (sheet && sheet.getAttribute('data-qr-url')) || '';
+    var isLocal = /^file:$/i.test(location.protocol) || /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname);
+    if (isLocal && fallback) return fallback;
+    try { return new URL(href, location.href).href; } catch (e) { return fallback; }
+  }
+
+  function qrBadge(src, url) {
+    if (!src) return null;
+    var d = el('div', 'pp-qr');
+    d.setAttribute('title', url || '');
+    var img = new Image(); img.src = src; img.alt = 'QR';
+    d.appendChild(img);
+    return d;
+  }
+
+  // Minimal pure-JS QR encoder (ISO/IEC 18004 Byte mode, EC Level M, Versions 1-10).
+  var QR_M = [
+    null,
+    [16, 10, 1, 16, 0, 0],
+    [28, 16, 1, 28, 0, 0],
+    [44, 26, 1, 44, 0, 0],
+    [64, 18, 2, 32, 0, 0],
+    [86, 24, 2, 43, 0, 0],
+    [108, 16, 4, 27, 0, 0],
+    [124, 18, 4, 31, 0, 0],
+    [154, 22, 2, 38, 2, 39],
+    [182, 22, 3, 36, 2, 37],
+    [216, 26, 4, 43, 1, 44],
+  ];
+  var QR_ALIGN = [
+    null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+    [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50],
+  ];
+  var QR_EXP = new Array(512), QR_LOG = new Array(256);
+  (function () {
+    for (var i = 0, x = 1; i < 255; i++) {
+      QR_EXP[i] = x; QR_LOG[x] = i;
+      x <<= 1; if (x & 0x100) x ^= 0x11d;
+    }
+    for (var j = 255; j < 512; j++) QR_EXP[j] = QR_EXP[j - 255];
+  })();
+  function gfMul(a, b) { return a && b ? QR_EXP[QR_LOG[a] + QR_LOG[b]] : 0; }
+  function rsEncode(data, ecLen) {
+    var g = [1], i, j, k;
+    for (i = 0; i < ecLen; i++) {
+      var next = new Array(g.length + 1);
+      for (k = 0; k <= g.length; k++) next[k] = 0;
+      for (j = 0; j < g.length; j++) { next[j] ^= g[j]; next[j + 1] ^= gfMul(g[j], QR_EXP[i]); }
+      g = next;
+    }
+    var res = data.slice();
+    for (i = 0; i < ecLen; i++) res.push(0);
+    for (i = 0; i < data.length; i++) {
+      var c = res[i];
+      if (!c) continue;
+      for (j = 1; j < g.length; j++) res[i + j] ^= gfMul(g[j], c);
+    }
+    return res.slice(data.length);
+  }
+  function bchFormat(mask) {
+    var d = mask << 10; // EC Level M indicator bits = 00
+    for (var i = 4; i >= 0; i--) if (d & (1 << (i + 10))) d ^= 0x537 << i;
+    return ((mask << 10) | d) ^ 0x5412;
+  }
+  function bchVersion(v) {
+    var d = v << 12;
+    for (var i = 5; i >= 0; i--) if (d & (1 << (i + 12))) d ^= 0x1f25 << i;
+    return (v << 12) | d;
+  }
+  function qrMaskFn(id, r, c) {
+    switch (id) {
+      case 0: return (r + c) % 2 === 0;
+      case 1: return r % 2 === 0;
+      case 2: return c % 3 === 0;
+      case 3: return (r + c) % 3 === 0;
+      case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+      case 5: return ((r * c) % 2 + (r * c) % 3) === 0;
+      case 6: return (((r * c) % 2 + (r * c) % 3) % 2) === 0;
+      default: return (((r + c) % 2 + (r * c) % 3) % 2) === 0;
+    }
+  }
+  function qrPenalty(m) {
+    var n = m.length, pen = 0, r, c, run, pat;
+    function scoreLine(line) {
+      var p = 0, s = 1;
+      for (var i = 1; i < n; i++) {
+        if (line[i] === line[i - 1]) s++;
+        else { if (s >= 5) p += 3 + (s - 5); s = 1; }
+      }
+      if (s >= 5) p += 3 + (s - 5);
+      for (var j = 0; j <= n - 11; j++) {
+        var a = line[j] && !line[j + 1] && line[j + 2] && line[j + 3] && line[j + 4] && !line[j + 5] && line[j + 6] && !line[j + 7] && !line[j + 8] && !line[j + 9] && !line[j + 10];
+        var b = !line[j] && !line[j + 1] && !line[j + 2] && !line[j + 3] && line[j + 4] && !line[j + 5] && line[j + 6] && line[j + 7] && line[j + 8] && !line[j + 9] && line[j + 10];
+        if (a || b) p += 40;
+      }
+      return p;
+    }
+    var col = new Array(n), dark = 0;
+    for (r = 0; r < n; r++) {
+      pen += scoreLine(m[r]);
+      for (c = 0; c < n; c++) {
+        dark += m[r][c];
+        if (r < n - 1 && c < n - 1 && m[r][c] === m[r][c + 1] && m[r][c] === m[r + 1][c] && m[r][c] === m[r + 1][c + 1]) pen += 3;
+      }
+    }
+    for (c = 0; c < n; c++) {
+      for (r = 0; r < n; r++) col[r] = m[r][c];
+      pen += scoreLine(col);
+    }
+    return pen + Math.floor(Math.abs(dark * 100 / (n * n) - 50) / 5) * 10;
+  }
+  function qrDataUrl(text) {
+    if (!text) return null;
+    var bytes = typeof TextEncoder !== 'undefined' ? new TextEncoder().encode(text) : Array.prototype.map.call(text, function (ch) { return ch.charCodeAt(0) & 255; });
+    var v = 0, spec = null, ccBits = 8;
+    for (var k = 1; k < QR_M.length; k++) {
+      var cb = k <= 9 ? 8 : 16;
+      if (bytes.length <= Math.floor((QR_M[k][0] * 8 - 4 - cb) / 8)) { v = k; spec = QR_M[k]; ccBits = cb; break; }
+    }
+    if (!spec) return null;
+    var totalData = spec[0], ecLen = spec[1], g1B = spec[2], g1D = spec[3], g2B = spec[4], g2D = spec[5];
+    var bits = [];
+    function pushBits(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); }
+    pushBits(4, 4); pushBits(bytes.length, ccBits);
+    for (var bi = 0; bi < bytes.length; bi++) pushBits(bytes[bi], 8);
+    var maxBits = totalData * 8;
+    for (var t = 0; t < 4 && bits.length < maxBits; t++) bits.push(0);
+    while (bits.length % 8) bits.push(0);
+    var cw = [];
+    for (var ci = 0; ci < bits.length; ci += 8) {
+      var bv = 0; for (var b2 = 0; b2 < 8; b2++) bv = (bv << 1) | bits[ci + b2];
+      cw.push(bv);
+    }
+    for (var p = 0; cw.length < totalData; p++) cw.push(p % 2 ? 0x11 : 0xec);
+    var blocks = [], pos = 0;
+    for (var g1 = 0; g1 < g1B; g1++) { blocks.push(cw.slice(pos, pos + g1D)); pos += g1D; }
+    for (var g2 = 0; g2 < g2B; g2++) { blocks.push(cw.slice(pos, pos + g2D)); pos += g2D; }
+    var ecs = blocks.map(function (bl) { return rsEncode(bl, ecLen); });
+    var stream = [], maxD = Math.max(g1D, g2D);
+    for (var di = 0; di < maxD; di++) for (var bl1 = 0; bl1 < blocks.length; bl1++) if (di < blocks[bl1].length) stream.push(blocks[bl1][di]);
+    for (var ei = 0; ei < ecLen; ei++) for (var bl2 = 0; bl2 < ecs.length; bl2++) stream.push(ecs[bl2][ei]);
+
+    var S = 17 + 4 * v;
+    var base = [], res = [];
+    for (var rr = 0; rr < S; rr++) { base.push(new Array(S)); res.push(new Array(S)); for (var cc = 0; cc < S; cc++) { base[rr][cc] = 0; res[rr][cc] = false; } }
+    function setR(r, c, val) { if (r >= 0 && r < S && c >= 0 && c < S) { base[r][c] = val ? 1 : 0; res[r][c] = true; } }
+    function finder(r0, c0) {
+      for (var dr = -1; dr <= 7; dr++) for (var dc = -1; dc <= 7; dc++) {
+        var dark = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6 && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+        setR(r0 + dr, c0 + dc, dark ? 1 : 0);
+      }
+    }
+    finder(0, 0); finder(0, S - 7); finder(S - 7, 0);
+    var al = QR_ALIGN[v];
+    for (var a1 = 0; a1 < al.length; a1++) for (var a2 = 0; a2 < al.length; a2++) {
+      var ar = al[a1], ac = al[a2];
+      if ((ar <= 8 && ac <= 8) || (ar <= 8 && ac >= S - 9) || (ar >= S - 9 && ac <= 8)) continue;
+      for (var dr2 = -2; dr2 <= 2; dr2++) for (var dc2 = -2; dc2 <= 2; dc2++) setR(ar + dr2, ac + dc2, Math.max(Math.abs(dr2), Math.abs(dc2)) !== 1 ? 1 : 0);
+    }
+    for (var ti = 8; ti < S - 8; ti++) { setR(6, ti, ti % 2 === 0 ? 1 : 0); setR(ti, 6, ti % 2 === 0 ? 1 : 0); }
+    setR(S - 8, 8, 1);
+    for (var fi = 0; fi < 9; fi++) { if (fi !== 6) { res[8][fi] = true; res[fi][8] = true; } }
+    for (var fi2 = 0; fi2 < 8; fi2++) { res[8][S - 1 - fi2] = true; if (fi2 < 7) res[S - 1 - fi2][8] = true; }
+    if (v >= 7) {
+      var vi = bchVersion(v);
+      for (var vk = 0; vk < 18; vk++) {
+        var vb = (vi >> vk) & 1, vr = Math.floor(vk / 3), vc = S - 11 + (vk % 3);
+        setR(vr, vc, vb); setR(vc, vr, vb);
+      }
+    }
+
+    var allBits = [];
+    for (var si = 0; si < stream.length; si++) for (var sb = 7; sb >= 0; sb--) allBits.push((stream[si] >> sb) & 1);
+    var up = true, idx = 0;
+    for (var right = S - 1; right > 0; right -= 2) {
+      if (right === 6) right--;
+      for (var step = 0; step < S; step++) {
+        var row = up ? S - 1 - step : step;
+        for (var dx = 0; dx < 2; dx++) {
+          var col = right - dx;
+          if (!res[row][col]) base[row][col] = idx < allBits.length ? allBits[idx++] : 0;
+        }
+      }
+      up = !up;
+    }
+
+    var best = null, bestPen = Infinity;
+    for (var mk = 0; mk < 8; mk++) {
+      var grid = base.map(function (ln, r) { return ln.map(function (val, c) { return !res[r][c] && qrMaskFn(mk, r, c) ? val ^ 1 : val; }); });
+      var fmt = bchFormat(mk);
+      for (var fk = 0; fk < 15; fk++) {
+        var fb = (fmt >> fk) & 1;
+        if (fk < 6) grid[fk][8] = fb;
+        else if (fk === 6) grid[7][8] = fb;
+        else if (fk === 7) grid[8][8] = fb;
+        else if (fk === 8) grid[8][7] = fb;
+        else grid[8][14 - fk] = fb;
+        if (fk < 8) grid[8][S - 1 - fk] = fb;
+        else grid[S - 15 + fk][8] = fb;
+      }
+      var pen = qrPenalty(grid);
+      if (pen < bestPen) { bestPen = pen; best = grid; }
+    }
+
+    var quiet = 4, total = S + quiet * 2, cell = Math.max(4, Math.floor(260 / total));
+    var canvas = document.createElement('canvas');
+    canvas.width = canvas.height = total * cell;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#111111';
+    for (var r3 = 0; r3 < S; r3++) for (var c3 = 0; c3 < S; c3++) if (best[r3][c3]) ctx.fillRect((c3 + quiet) * cell, (r3 + quiet) * cell, cell, cell);
+    return canvas.toDataURL('image/png');
   }
   // a first page in the style of the book cover: the spiral vector with a gray band
   function coverPage(stage, name) {
