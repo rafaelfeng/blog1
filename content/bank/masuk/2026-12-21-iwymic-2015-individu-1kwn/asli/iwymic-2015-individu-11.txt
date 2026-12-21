@@ -1,0 +1,26 @@
+$ABCD$ is a parallelogram. $E$ is a point on the segment $AB$ such that $\dfrac{AE}{EB}=\dfrac{1}{4}$. $F$ is a point on the segment $DC$, $AF$ and $DE$ intersect at $G$, while $CE$ and $BF$ intersect at $H$. If the area of $ABCD$ is $1\text{ cm}^2$ and the area of triangle $BHC$ is $\dfrac{1}{8}\text{ cm}^2$, find the area, in $\text{cm}^2$, of triangle $ADG$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (5,0);
+  \coordinate (C) at (6.5,3);
+  \coordinate (D) at (1.5,3);
+  \coordinate (E) at (1,0);
+  \coordinate (F) at (4.682,3);
+  \coordinate (G) at (1.120,0.717);
+  \coordinate (H) at (4.781,2.063);
+
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (A) -- (F) (D) -- (E) (C) -- (E) (B) -- (F);
+
+  \node[below left] at (A) {$A$};
+  \node[below right] at (B) {$B$};
+  \node[above right] at (C) {$C$};
+  \node[above left] at (D) {$D$};
+  \node[below] at (E) {$E$};
+  \node[above] at (F) {$F$};
+  \node[right=2pt] at (G) {$G$};
+  \node[left=2pt] at (H) {$H$};
+\end{tikzpicture}
+\end{center}

@@ -1,0 +1,139 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,tikz,enumitem}
+\begin{document}
+
+\section*{IWYMIC 2015 Individual Contest}
+
+\begin{enumerate}[label={[\arabic*]}, widest=15, leftmargin=*, itemsep=1em]
+
+\item Suppose we want to insert the integers $1$ through $7$ into the $7$ little circles in the diagram below in such a way that the sum of the numbers written on each of the circumferences of the large and mid-sized circles equals a multiple of $6$. What is the number to be inserted into the small circle in the center?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw[thick] (0,0) circle (2);
+  \draw[thick] (0,1) circle (1);
+  \draw[thick] (-0.866,-0.5) circle (1);
+  \draw[thick] (0.866,-0.5) circle (1);
+  \draw[thick] (0,2) -- (-1.732,-1) -- (1.732,-1) -- cycle;
+
+  \foreach \x/\y in {0/0, 0/2, -1.732/-1, 1.732/-1, -0.866/0.5, 0.866/0.5, 0/-1} {
+    \filldraw[thick, fill=white] (\x,\y) circle (0.24);
+  }
+\end{tikzpicture}
+\end{center}
+
+\item All digits of the positive integer $a$ are distinct. The number $b$ is obtained from $a$ by rearranging its digits. If every digit of the difference $a-b$ is a $1$, what is the largest value of this difference?
+
+\item The largest of $21$ distinct integers is $2015$ and one of the other numbers is $101$. The sum of any $11$ of them is greater than the sum of the other $10$. Find the middle number, that is, the one which is greater than $10$ others and smaller than the remaining $10$.
+
+\item The diagram below consists of $26$ squares around a black hole. How many different rectangles are there which consist of some of these $26$ squares? The black hole must not be a part of any rectangle.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.58]
+  \draw[thick] (0,3) grid (9,5);
+  \draw[thick] (3,0) grid (6,3);
+  \fill (4,2) rectangle (5,3);
+\end{tikzpicture}
+\end{center}
+
+\item Some potatoes are being transported from the farm by a truck at a speed of $65\text{ kph}$ while the rest are being transported by an ox-cart at a speed at $5\text{ kph}$. After a while, a horse-cart with speed $13\text{ kph}$ takes the potatoes off the truck, allowing the truck to go back and take the potatoes from the ox-cart. The transfer of potatoes from the ox-cart into the truck takes no time. The horse-cart and the truck arrive simultaneously in the city, which is $100\text{ km}$ from the farm. For how many hours have the potatoes been on the road?
+
+\item How many positive integral solutions $(x,y)$ are there for the equation
+\[
+\frac{1}{x+1}+\frac{1}{y}+\frac{1}{(x+1)y}=\frac{1}{2015}?
+\]
+
+\item The midpoints of the sides $AB$, $BC$, $CD$, $DA$ of a convex quadrilateral $ABCD$ lie on the same circle. If $AB=10\text{ cm}$, $BC=11\text{ cm}$ and $CD=12\text{ cm}$, determine, in cm, the length of the side $DA$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.28]
+  \coordinate (A) at (-8,0);
+  \coordinate (B) at (0,6);
+  \coordinate (C) at (9.220,0);
+  \coordinate (D) at (0,-7.681);
+
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (0.305,-0.420) circle (5.498);
+
+  \node[left] at (A) {$A$};
+  \node[above] at (B) {$B$};
+  \node[right] at (C) {$C$};
+  \node[below] at (D) {$D$};
+\end{tikzpicture}
+\end{center}
+
+\item The three two-digit numbers $\overline{ab}$, $\overline{cd}$ and $\overline{ad}$ are such that $(\overline{ab})^2+(\overline{cd})^2=(\overline{ad})^2$. Find the minimum value of the four-digit number $\overline{abcd}$.
+
+\item Each $1\times 1$ tile has a red side opposite a yellow side, and a blue side opposite a green side. An $8\times 8$ chessboard is formed from $64$ of these tiles, which may be turned around or turned over. When two tiles meet, the edges that come together must be of the same colour. How many different chessboards can be formed? Turning the chessboard around or turning the chessboard over is not allowed.
+
+\item Find the sum of all the positive integers which can be expressed as $\sqrt{7p^n+9}$ for some positive integer $n$ and some prime number $p$.
+
+\item $ABCD$ is a parallelogram. $E$ is a point on the segment $AB$ such that $\dfrac{AE}{EB}=\dfrac{1}{4}$. $F$ is a point on the segment $DC$, $AF$ and $DE$ intersect at $G$, while $CE$ and $BF$ intersect at $H$. If the area of $ABCD$ is $1\text{ cm}^2$ and the area of triangle $BHC$ is $\dfrac{1}{8}\text{ cm}^2$, find the area, in $\text{cm}^2$, of triangle $ADG$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (5,0);
+  \coordinate (C) at (6.5,3);
+  \coordinate (D) at (1.5,3);
+  \coordinate (E) at (1,0);
+  \coordinate (F) at (4.682,3);
+  \coordinate (G) at (1.120,0.717);
+  \coordinate (H) at (4.781,2.063);
+
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (A) -- (F) (D) -- (E) (C) -- (E) (B) -- (F);
+
+  \node[below left] at (A) {$A$};
+  \node[below right] at (B) {$B$};
+  \node[above right] at (C) {$C$};
+  \node[above left] at (D) {$D$};
+  \node[below] at (E) {$E$};
+  \node[above] at (F) {$F$};
+  \node[right=2pt] at (G) {$G$};
+  \node[left=2pt] at (H) {$H$};
+\end{tikzpicture}
+\end{center}
+
+\item Five different positive integers are such that if we take any two of them, possibly the same number twice, exactly nine different sums may be obtained. Find the largest positive integer which can divide the sum of any five such numbers.
+
+\item Find the number of the five-digit numbers that are perfect squares and have two identical digits in the end.
+
+\item A number consists of three distinct digits chosen at random from $1$, $2$, $3$, $4$, $5$, $6$, $7$, $8$ and $9$ and then arranged in descending order. A second number is constructed in the same way except that the digit $9$ may not be used. What is the probability that the first number is strictly greater than the second number?
+
+\item $E$ and $N$ are points on the sides $DC$ and $DA$ of the square $ABCD$ such that $AN:ND:DE=2:3:4$. The line through $N$ perpendicular to $BE$ cuts $BE$ at $P$ and $BC$ at $M$. $AC$ cuts $MN$ at $O$ and $BE$ at point $S$. What fraction of the area of $ABCD$ is the area of triangle $OPS$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+  \coordinate (A) at (0,0);
+  \coordinate (D) at (5,0);
+  \coordinate (C) at (5,5);
+  \coordinate (B) at (0,5);
+  \coordinate (N) at (2,0);
+  \coordinate (E) at (5,4);
+  \coordinate (M) at (3,5);
+  \coordinate (O) at (2.5,2.5);
+  \coordinate (P) at (2.885,4.423);
+  \coordinate (S) at (4.167,4.167);
+
+  \fill[gray!35] (O) -- (P) -- (S) -- cycle;
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (B) -- (E) (M) -- (N) (A) -- (C);
+  \draw[thick] (3.139,4.372) -- (3.088,4.117) -- (2.834,4.168);
+
+  \node[below left] at (A) {$A$};
+  \node[below] at (N) {$N$};
+  \node[below right] at (D) {$D$};
+  \node[above right] at (C) {$C$};
+  \node[above] at (M) {$M$};
+  \node[above left] at (B) {$B$};
+  \node[right] at (E) {$E$};
+  \node[below right] at (O) {$O$};
+  \node[above left] at (P) {$P$};
+  \node[below right] at (S) {$S$};
+\end{tikzpicture}
+\end{center}
+
+\end{enumerate}
+
+\end{document}

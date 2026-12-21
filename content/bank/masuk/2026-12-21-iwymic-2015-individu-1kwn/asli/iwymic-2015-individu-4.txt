@@ -1,0 +1,9 @@
+The diagram below consists of $26$ squares around a black hole. How many different rectangles are there which consist of some of these $26$ squares? The black hole must not be a part of any rectangle.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.58]
+  \draw[thick] (0,3) grid (9,5);
+  \draw[thick] (3,0) grid (6,3);
+  \fill (4,2) rectangle (5,3);
+\end{tikzpicture}
+\end{center}
