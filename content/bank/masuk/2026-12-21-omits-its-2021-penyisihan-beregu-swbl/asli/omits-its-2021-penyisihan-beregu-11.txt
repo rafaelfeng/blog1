@@ -1,0 +1,12 @@
+Misal diberikan $n$ kotak berukuran $1 \times 1$ sedemikian hingga disusun menjadi suatu bentuk $n \times 1$. Jika $C_n$ menyatakan banyak cara menyusun kotak $n \times 1$ dengan ukuran $1 \times 1$ atau $2 \times 1$, maka nilai dari
+  \[
+    \frac{1}{n} \left\lfloor \frac{(n+1)C_n}{nC_{n+3} - 2nC_{n+1}} \right\rfloor
+  \]
+  untuk $n \ge 2$ adalah\ldots
+  \begin{enumerate}[label=\alph*.]
+    \item $\dfrac{1}{n}$
+    \item $1 - \dfrac{1}{n}$
+    \item $1 + \dfrac{1}{n}$
+    \item $\dfrac{2}{n}$
+    \item $2 + \dfrac{1}{n}$
+  \end{enumerate}
