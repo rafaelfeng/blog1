@@ -1,0 +1,19 @@
+Let $PQRS$ be a trapezoid such that $PS \parallel QR$ and $T$ is the intersection point of $PR$ and $QS$, as shown in the diagram below. Let $I, M$ and $C$ be the midpoints of $ST, PQ$ and $RT$, respectively. If $\angle STR = 120^\circ$, $\angle SQR = \angle SPR$ and the area of triangle $IMC$ is equal to $1024\sqrt{3}\text{ cm}^2$, then find the length, in cm, of $PQ$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (Q) at (0,0);
+  \coordinate (R) at (4.6,0);
+  \coordinate (P) at (1.5,4.2);
+  \coordinate (S) at (3.1,4.2);
+  \path[name path=pr] (P) -- (R);
+  \path[name path=qs] (Q) -- (S);
+  \path[name intersections={of=pr and qs, by=T}];
+  \coordinate (I) at ($(S)!0.5!(T)$);
+  \coordinate (M) at ($(P)!0.5!(Q)$);
+  \coordinate (C) at ($(R)!0.5!(T)$);
+  \draw[thick] (P) -- (Q) -- (R) -- (S) -- cycle;
+  \draw[thick] (P) -- (R) (Q) -- (S);
+  \draw[thick] (I) -- (M) -- (C) -- cycle;
+  \foreach \p/\a in {P/above left, Q/below left, R/below right, S/above right, T/right, I/above left, M/left, C/below left} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}

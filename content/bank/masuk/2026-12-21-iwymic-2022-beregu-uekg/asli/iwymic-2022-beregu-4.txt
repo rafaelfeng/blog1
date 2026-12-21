@@ -1,0 +1,24 @@
+In the diagram below, points $A_1, A_2, A_3, A_4, A_5$ lie on the circumference of a unit circle and $\angle A_5A_2A_4 = \angle A_1A_3A_5 = \angle A_2A_4A_1 = \angle A_3A_5A_2 = 30^\circ$. Let $A_2A_4$ and $A_3A_5$, $A_3A_5$ and $A_4A_1$, $A_4A_1$ and $A_5A_2$, $A_5A_2$ and $A_1A_3$, $A_1A_3$ and $A_2A_4$ intersect at points $B_1, B_2, B_3, B_4, B_5$, respectively. Find the area, in square units, of the pentagon $B_1B_2B_3B_4B_5$.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  \coordinate (O) at (0,0);
+  \draw[thick] (O) circle (2);
+  \coordinate (A1) at (90:2);
+  \coordinate (A2) at (170:2);
+  \coordinate (A3) at (230:2);
+  \coordinate (A4) at (330:2);
+  \coordinate (A5) at (30:2);
+  \path[name path=s13] (A1) -- (A3);
+  \path[name path=s14] (A1) -- (A4);
+  \path[name path=s24] (A2) -- (A4);
+  \path[name path=s25] (A2) -- (A5);
+  \path[name path=s35] (A3) -- (A5);
+  \path[name intersections={of=s24 and s35, by=B1}];
+  \path[name intersections={of=s35 and s14, by=B2}];
+  \path[name intersections={of=s14 and s25, by=B3}];
+  \path[name intersections={of=s25 and s13, by=B4}];
+  \path[name intersections={of=s13 and s24, by=B5}];
+  \draw[thick] (A1) -- (A3) -- (A5) -- (A2) -- (A4) -- cycle;
+  \foreach \p/\l/\a in {A1/A_1/above, A2/A_2/left, A3/A_3/below left, A4/A_4/below right, A5/A_5/right, B1/B_1/below, B2/B_2/right, B3/B_3/above right, B4/B_4/above left, B5/B_5/below left} \fill (\p) circle (1.5pt) node[\a] {$\l$};
+\end{tikzpicture}
+\end{center}
