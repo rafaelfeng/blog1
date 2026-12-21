@@ -21,6 +21,12 @@ function paketTitle(set, comp) {
   const r = set.r && !new RegExp(`\\b${set.r.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(nama) ? ` ${set.r}` : '';
   return `${nama || 'Soal'} ${set.y || ''}${r}`.replace(/\s+/g, ' ').trim();
 }
+function siteBaseUrl(site) {
+  if (site.url) return String(site.url).replace(/\/+$/, '') + '/';
+  const repo = site.github && site.github.repo ? String(site.github.repo).trim() : '';
+  const m = /^([^/\s]+)\/([^/\s]+)$/.exec(repo);
+  return m ? `https://${m[1].toLowerCase()}.github.io/${m[2]}/` : '';
+}
 function levelRange(list) {
   const ts = list.map((p) => p.klas.tingkat).filter(Boolean);
   if (!ts.length) return '';
