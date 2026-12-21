@@ -217,6 +217,11 @@
   // ---------------------------------------------------------------- print a practice set
   if (document.body.classList.contains('lt-print')) {
     var st2 = hashState();
+    var sheetEl = $('[data-ps-sheet]');
+    if (sheetEl) {
+      var relHref = 'index.html' + location.hash;
+      sheetEl.setAttribute('data-qr-href', location.hash && relHref.length <= 100 ? relHref : 'index.html');
+    }
     var back = $('.print-toolbar a');
     if (back) back.href = 'index.html' + location.hash;
     var heading = st2.judul || 'Paket latihan';
