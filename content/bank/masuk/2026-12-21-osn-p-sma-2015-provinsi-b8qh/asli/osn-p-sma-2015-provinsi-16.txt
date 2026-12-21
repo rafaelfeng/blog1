@@ -1,0 +1,14 @@
+Pada gambar terdapat segitiga sebanyak ...
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+    \draw (0,0) -- (10,0);
+    \draw (0,0) -- (4,6) -- (10,0);
+    \draw (0,0) -- (6,6) -- (10,0);
+    \foreach \t in {0.18,0.29,0.39,0.49} {
+        \draw (0,0) -- ({6+4*\t},{6-6*\t});
+        \draw (10,0) -- ({4-4*\t},{6-6*\t});
+    }
+\end{tikzpicture}
+\end{center}
+  \vspace{1cm}
