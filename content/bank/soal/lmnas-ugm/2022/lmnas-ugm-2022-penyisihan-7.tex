@@ -1,0 +1,46 @@
+% ---
+% id: lmnas-ugm-2022-penyisihan-7
+% status: tinjau
+% sumber:
+%   label: LMNas UGM 2022 Penyisihan/7
+%   kompetisi: LMNas UGM
+%   tahun: 2022
+%   babak: Penyisihan
+%   nomor: '7'
+%   negara: Indonesia
+%   atribusi: LMNas UGM
+%   lisensi: CC
+%   asal: masuk/2026-12-21-lmnas-ugm-2022-penyisihan-qajn/tempel.tex
+%   ditambahkan: '2026-12-21'
+% periksa:
+%   - makro
+% asli: content/bank/masuk/2026-12-21-lmnas-ugm-2022-penyisihan-qajn/asli/lmnas-ugm-2022-penyisihan-7.txt
+% ---
+\begin{problem}
+Sebuah ubin dengan ukuran yang sangat besar mula-mula berwarna putih. Kemudian, ubin tersebut dibagi menjadi $4$ bagian dan salah satunya diberi warna hitam. Selanjutnya, tiga bagian lainnya yang berwarna putih masing-masing dibagi lagi menjadi $4$ bagian dengan salah satu bagian diberi warna hitam seperti pada gambar di bawah ini.
+
+ \begin{center}
+ \begin{tikzpicture}[scale=0.5]
+
+ \draw[thick] (0,0) rectangle (4,4);
+
+ \begin{scope}[xshift=6cm]
+ \draw[thick] (0,0) rectangle (4,4);
+ \fill[black] (0,2) rectangle (2,4);
+ \fill[black] (0,1) rectangle (1,2);
+ \fill[black] (2,1) rectangle (3,2);
+ \fill[black] (2,3) rectangle (3,4);
+ \draw[thin] (0,0) grid (4,4);
+ \end{scope}
+ \end{tikzpicture}
+ \end{center}
+
+ Jika langkah di atas juga berlaku pada bagian lainnya yang lebih kecil, maka perbandingan banyaknya kotak hitam dan putih pada perlakuan ke-$2022$ adalah\ldots
+ \begin{enumerate}[label=\alph*.]
+ \item $\dfrac{3^{2022} - 1}{2 \times 3^{2022}}$
+ \item $\dfrac{2(3^{2022} - 1)}{3^{2022}}$
+ \item $\dfrac{3^{2021}}{2 \times 3^{2021}}$
+ \item $\dfrac{4^{2022} - 1}{2 \times 4^{2022}}$
+ \item $1$
+ \end{enumerate}
+\end{problem}

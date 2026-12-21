@@ -1,0 +1,19 @@
+Diberikan barisan bilangan real $(a_n)$ dengan definisi $a_0 = 1$ dan untuk setiap $n \ge 1$,
+  \[
+    a_n = \begin{cases}
+      a_{n-1}a_0 + a_{n-3}a_2 + \cdots + a_0 a_{n-1} & \text{jika } n \text{ ganjil}, \\
+      a_{n-1}a_1 + a_{n-3}a_3 + \cdots + a_1 a_{n-1} & \text{jika } n \text{ genap}.
+    \end{cases}
+  \]
+  Diketahui bahwa terdapat bilangan real positif $k$ sehingga
+  \[
+    a_0 + a_1 k + a_2 k^2 + a_3 k^3 + \cdots = 2.
+  \]
+  Jika $k$ dapat dinyatakan dalam bentuk $\dfrac{\sqrt{a} + b}{c}$, dengan $a, b$, dan $c$ merupakan bilangan-bilangan asli dengan $c$ tidak habis dibagi kuadrat prima apapun, serta $\gcd(b, c) = 1$, maka nilai dari $3314b - 33 - 14c$ adalah\ldots
+  \begin{enumerate}[label=\alph*.]
+    \item $3029$
+    \item $2019$
+    \item $2045$
+    \item $2024$
+    \item $3009$
+  \end{enumerate}

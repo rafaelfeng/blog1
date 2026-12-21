@@ -1,0 +1,12 @@
+Pasangan bilangan asli $(x, y)$ dikatakan \textit{lucu} apabila memenuhi persamaan
+  \[
+    \frac{1}{x} + \frac{1}{y} = \frac{\operatorname{FPB}(x, y - 1)}{\sqrt{x + y} - 1}.
+  \]
+  Banyaknya pasangan \textit{lucu} $(x, y)$ yang memenuhi $|x - y| \le 2022$ adalah\ldots
+  \begin{enumerate}[label=\alph*.]
+    \item $44$
+    \item $45$
+    \item $53$
+    \item $54$
+    \item $64$
+  \end{enumerate}

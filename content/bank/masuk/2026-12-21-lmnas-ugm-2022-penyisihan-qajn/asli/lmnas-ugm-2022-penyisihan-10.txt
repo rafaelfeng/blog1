@@ -1,0 +1,16 @@
+Diberikan barisan $\{S_n\}$ untuk setiap $n = 0, 1, 2, 3, \ldots$ dengan definisi sebagai berikut:
+  \[
+    S_n = \begin{cases}
+      2 & \text{untuk } n = 0, \\
+      1 & \text{untuk } n = 1, \\
+      S_{n-1} + S_{n-2} & \text{untuk } n \text{ lainnya.}
+    \end{cases}
+  \]
+  Dua digit terakhir dari $2022^{2022} S_{2022}$ adalah\ldots
+  \begin{enumerate}[label=\alph*.]
+    \item $12$
+    \item $52$
+    \item $56$
+    \item $76$
+    \item $86$
+  \end{enumerate}
