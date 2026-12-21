@@ -15,19 +15,30 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2026-individu-r10c/asli/iwymic-2026-individu-15.txt
 % ---
 \begin{problem}
-As shown in the diagram below, $ABCD$ is a convex quadrilateral such that $BD$ bisects $\angle ABC$, and the circumcircle of triangle $ABC$ intersects $AD$ and $CD$ at $P$ and $Q$, respectively. A line drawn through $D$ parallel to $AC$ meets the extensions of $BC$ and $AB$ at $R$ and $S$, respectively. Prove that $P$, $Q$, $R$ and $S$ are concyclic.
-\begin{center}
-\begin{tikzpicture}[scale=0.9]
- \coordinate (B) at (3.6,0);
- \coordinate (C) at (1.1,0);
- \coordinate (A) at (2.5,2.7);
- \coordinate (R) at (-0.6,0);
- \coordinate (S) at (1.75,4.18);
- \coordinate (D) at (0.3,1.6);
- \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
- \draw[thick] (A) -- (C) (B) -- (D) (R) -- (C) (S) -- (A) (R) -- (S);
- \node[circle through={(A)(B)(C)}, draw, thick] (circ) at (2.3,1.2) {};
- \foreach \p/\a in {A/above right, B/right, C/below, D/left, R/below left, S/above} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+As shown in the diagram below, $ABCD$ is a convex quadrilateral such that $BD$ bisects $\angle ABC$, and the circumcircle of triangle $ABC$ intersects $AD$ and $CD$ at $P$ and $Q$, respectively. A line drawn through $D$ parallel to $AC$ meets the extensions of $BC$ and $AB$ at $R$ and $S$, respectively. Prove that $P$, $Q$, $R$ and $S$ are concyclic. \documentclass[tikz,border=10pt]{standalone}
+\begin{tikzpicture}[scale=0.6]
+\coordinate (A) at (-1.205,3.709);
+\coordinate (B) at (0,0);
+\coordinate (C) at (-2.950,0);
+\coordinate (D) at (-3.964,2.880);
+\coordinate (P) at (-2.879,3.206);
+\coordinate (Q) at (-3.609,1.871);
+\coordinate (R) at (-5.319,0);
+\coordinate (S) at (-2.173,6.688);
+\draw (-1.475,1.571) circle (2.155);
+\draw[helper] ([shift={(-57:8.484)}]-10.657,6.595) arc (-57:5:8.484);
+\draw (B) to (R) (B) to (S) (R) to (S);
+\draw (D) to (A) (D) to (C) (A) to (C) (B) to (D);
+\pts{A,B,C,D,P,Q,R,S}
+\node[right=2pt] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[below] at (C) {$C$};
+\node[left=2pt] at (D) {$D$};
+\node[above=2pt] at (P) {$P$};
+\node[left=2pt] at (Q) {$Q$};
+\node[above left] at (R) {$R$};
+\node[above left] at (S) {$S$};
+\coordinate (E) at (-10.833,6.667);
+\tkzDrawCircle[dashed](E,Q)
 \end{tikzpicture}
-\end{center}
 \end{problem}
