@@ -1,0 +1,11 @@
+One-inch squares are cut from the corners of this $5$ inch square. What is the area in square inches of the largest square that can be fitted into the remaining space?
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \draw[thick] (0,0)--(0,5)--(5,5)--(5,0)--cycle;
+  \fill[gbB!20] (0,4)--(1,4)--(1,5)--(0,5)--cycle;
+  \fill[gbB!20] (0,0)--(1,0)--(1,1)--(0,1)--cycle;
+  \fill[gbB!20] (4,0)--(4,1)--(5,1)--(5,0)--cycle;
+  \fill[gbB!20] (4,4)--(4,5)--(5,5)--(5,4)--cycle;
+\end{tikzpicture}
+\end{center}
+\choices{$9$}{$12\frac{1}{2}$}{$15$}{$15\frac{1}{2}$}{$17$}

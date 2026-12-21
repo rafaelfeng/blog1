@@ -1,0 +1,12 @@
+An arithmetic sequence is a sequence in which each term after the first is obtained by adding a constant to the previous term. For example, $2,5,8,11,14$ is an arithmetic sequence with five terms, in which the first term is $2$ and the constant added is $3$. Each row and each column in this $5\times5$ array is an arithmetic sequence with five terms. What is the value of $X$?
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw[gbA] (0,0) grid (5,5);
+  \node at (0.5,0.5) {$17$};
+  \node at (4.5,0.5) {$81$};
+  \node at (0.5,4.5) {$1$};
+  \node at (4.5,4.5) {$25$};
+  \node at (2.5,2.5) {$X$};
+\end{tikzpicture}
+\end{center}
+\choices{$21$}{$31$}{$36$}{$40$}{$42$}

@@ -1,0 +1,250 @@
+\documentclass{article}
+\begin{document}
+\section*{AMC 8 2015}
+
+\begin{problem}[1]
+How many square yards of carpet are required to cover a rectangular floor that is $12$ feet long and $9$ feet wide? (There are $3$ feet in a yard.)
+\choices{$12$}{$36$}{$108$}{$324$}{$972$}
+\end{problem}
+
+\begin{problem}[2]
+Point $O$ is the center of the regular octagon $ABCDEFGH$, and $X$ is the midpoint of the side $\overline{AB}$. What fraction of the area of the octagon is shaded?
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (1.414,1.414);
+  \coordinate (B) at (0,2);
+  \coordinate (C) at (-1.414,1.414);
+  \coordinate (D) at (-2,0);
+  \coordinate (E) at (-1.414,-1.414);
+  \coordinate (F) at (0,-2);
+  \coordinate (G) at (1.414,-1.414);
+  \coordinate (H) at (2,0);
+  \coordinate (X) at (0.707,1.707);
+  \fill[gbB!20] (X)--(B)--(C)--(D)--(E)--(O)--cycle;
+  \draw[thick] (A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--cycle;
+  \draw[thick] (E)--(O)--(X);
+  \fill (A) circle (1.6pt) node[above right] {$A$};
+  \fill (B) circle (1.6pt) node[above] {$B$};
+  \fill (C) circle (1.6pt) node[above left] {$C$};
+  \fill (D) circle (1.6pt) node[left] {$D$};
+  \fill (E) circle (1.6pt) node[below left] {$E$};
+  \fill (F) circle (1.6pt) node[below] {$F$};
+  \fill (G) circle (1.6pt) node[below right] {$G$};
+  \fill (H) circle (1.6pt) node[right] {$H$};
+  \fill (X) circle (1.6pt) node[above right] {$X$};
+  \fill (O) circle (1.6pt) node[right] {$O$};
+\end{tikzpicture}
+\end{center}
+\choices{$\frac{11}{32}$}{$\frac{3}{8}$}{$\frac{13}{32}$}{$\frac{7}{16}$}{$\frac{15}{32}$}
+\end{problem}
+
+\begin{problem}[3]
+Jack and Jill are going swimming at a pool that is one mile from their house. They leave home simultaneously. Jill rides her bicycle to the pool at a constant speed of $10$ miles per hour. Jack walks to the pool at a constant speed of $4$ miles per hour. How many minutes before Jack does Jill arrive?
+\choices{$5$}{$6$}{$8$}{$9$}{$10$}
+\end{problem}
+
+\begin{problem}[4]
+The Centerville Middle School chess team consists of two boys and three girls. A photographer wants to take a picture of the team to appear in the local newspaper. She decides to have them sit in a row with a boy at each end and the three girls in the middle. How many such arrangements are possible?
+\choices{$2$}{$4$}{$5$}{$6$}{$12$}
+\end{problem}
+
+\begin{problem}[5]
+Billy's basketball team scored the following points over the course of the first $11$ games of the season:
+\[
+42, 47, 53, 53, 58, 58, 58, 61, 64, 65, 73
+\]
+If his team scores $40$ in the $12$th game, which of the following statistics will show an increase?
+\choices{$\text{range}$}{$\text{median}$}{$\text{mean}$}{$\text{mode}$}{$\text{mid-range}$}
+\end{problem}
+
+\begin{problem}[6]
+In $\triangle ABC$, $AB=BC=29$, and $AC=42$. What is the area of $\triangle ABC$?
+\choices{$100$}{$420$}{$500$}{$609$}{$701$}
+\end{problem}
+
+\begin{problem}[7]
+Each of two boxes contains three chips numbered $1$, $2$, $3$. A chip is drawn randomly from each box and the numbers on the two chips are multiplied. What is the probability that their product is even?
+\choices{$\frac{1}{9}$}{$\frac{2}{9}$}{$\frac{4}{9}$}{$\frac{1}{2}$}{$\frac{5}{9}$}
+\end{problem}
+
+\begin{problem}[8]
+What is the smallest whole number larger than the perimeter of any triangle with a side of length $5$ and a side of length $19$?
+\choices{$24$}{$29$}{$43$}{$48$}{$57$}
+\end{problem}
+
+\begin{problem}[9]
+On her first day of work, Janabel sold one widget. On day two, she sold three widgets. On day three, she sold five widgets, and on each succeeding day, she sold two more widgets than she had sold on the previous day. How many widgets in total had Janabel sold after working $20$ days?
+\choices{$39$}{$40$}{$210$}{$400$}{$401$}
+\end{problem}
+
+\begin{problem}[10]
+How many integers between $1000$ and $9999$ have four distinct digits?
+\choices{$3024$}{$4536$}{$5040$}{$6480$}{$6561$}
+\end{problem}
+
+\begin{problem}[11]
+In the small country of Mathland, all automobile license plates have four symbols. The first must be a vowel (A, E, I, O, or U), the second and third must be two different letters among the $21$ non-vowels, and the fourth must be a digit ($0$ through $9$). If the symbols are chosen at random subject to these conditions, what is the probability that the plate will read "AMC8"?
+\choices{$\frac{1}{22{,}050}$}{$\frac{1}{21{,}000}$}{$\frac{1}{10{,}500}$}{$\frac{1}{2{,}100}$}{$\frac{1}{1{,}050}$}
+\end{problem}
+
+\begin{problem}[12]
+How many pairs of parallel edges, such as $\overline{AB}$ and $\overline{GH}$ or $\overline{EH}$ and $\overline{FG}$, does a cube have?
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (D) at (0,0);
+  \coordinate (C) at (2,0);
+  \coordinate (H) at (0.8,0.5);
+  \coordinate (G) at (2.8,0.5);
+  \coordinate (A) at (0,2);
+  \coordinate (B) at (2,2);
+  \coordinate (E) at (0.8,2.5);
+  \coordinate (F) at (2.8,2.5);
+  \draw[thick] (D)--(C)--(G)--(H)--cycle;
+  \draw[thick] (A)--(B)--(F)--(E)--cycle;
+  \draw[thick] (D)--(A);
+  \draw[thick] (C)--(B);
+  \draw[thick] (G)--(F);
+  \draw[thick] (H)--(E);
+  \fill (D) circle (1.6pt) node[below] {$D$};
+  \fill (C) circle (1.6pt) node[below] {$C$};
+  \fill (H) circle (1.6pt) node[below] {$H$};
+  \fill (G) circle (1.6pt) node[below] {$G$};
+  \fill (A) circle (1.6pt) node[above] {$A$};
+  \fill (B) circle (1.6pt) node[above] {$B$};
+  \fill (E) circle (1.6pt) node[above] {$E$};
+  \fill (F) circle (1.6pt) node[above] {$F$};
+\end{tikzpicture}
+\end{center}
+\choices{$6$}{$12$}{$18$}{$24$}{$36$}
+\end{problem}
+
+\begin{problem}[13]
+How many subsets of two elements can be removed from the set $\{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11\}$ so that the mean (average) of the remaining numbers is $6$?
+\choices{$1$}{$2$}{$3$}{$5$}{$6$}
+\end{problem}
+
+\begin{problem}[14]
+Which of the following integers cannot be written as the sum of four consecutive odd integers?
+\choices{$16$}{$40$}{$72$}{$100$}{$200$}
+\end{problem}
+
+\begin{problem}[15]
+At Euler Middle School, $198$ students voted on two issues in a school referendum with the following results: $149$ voted in favor of the first issue and $119$ voted in favor of the second issue. If there were exactly $29$ students who voted against both issues, how many students voted in favor of both issues?
+\choices{$49$}{$70$}{$79$}{$99$}{$149$}
+\end{problem}
+
+\begin{problem}[16]
+In a middle-school mentoring program, a number of the sixth graders are paired with a ninth-grade student as a buddy. No ninth grader is assigned more than one sixth-grade buddy. If $\frac{1}{3}$ of all the ninth graders are paired with $\frac{2}{5}$ of all the sixth graders, what fraction of the total number of sixth and ninth graders have a buddy?
+\choices{$\frac{2}{15}$}{$\frac{4}{11}$}{$\frac{11}{30}$}{$\frac{3}{8}$}{$\frac{11}{15}$}
+\end{problem}
+
+\begin{problem}[17]
+Jeremy's father drives him to school in rush hour traffic in $20$ minutes. One day there is no traffic, so his father can drive him $18$ miles per hour faster and gets him to school in $12$ minutes. How far in miles is it to school?
+\choices{$4$}{$6$}{$8$}{$9$}{$12$}
+\end{problem}
+
+\begin{problem}[18]
+An arithmetic sequence is a sequence in which each term after the first is obtained by adding a constant to the previous term. For example, $2,5,8,11,14$ is an arithmetic sequence with five terms, in which the first term is $2$ and the constant added is $3$. Each row and each column in this $5\times5$ array is an arithmetic sequence with five terms. What is the value of $X$?
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw[gbA] (0,0) grid (5,5);
+  \node at (0.5,0.5) {$17$};
+  \node at (4.5,0.5) {$81$};
+  \node at (0.5,4.5) {$1$};
+  \node at (4.5,4.5) {$25$};
+  \node at (2.5,2.5) {$X$};
+\end{tikzpicture}
+\end{center}
+\choices{$21$}{$31$}{$36$}{$40$}{$42$}
+\end{problem}
+
+\begin{problem}[19]
+A triangle with vertices as $A=(1,3)$, $B=(5,1)$, and $C=(4,4)$ is plotted on a $6\times5$ grid. What fraction of the grid is covered by the triangle?
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \draw[gbA] (0,0) grid (6,5);
+  \draw[->,thick] (0,0)--(7,0);
+  \draw[->,thick] (0,0)--(0,6);
+  \draw[thick] (1,3)--(5,1)--(4,4)--cycle;
+  \fill (1,3) circle (1.6pt) node[below left] {$A$};
+  \fill (5,1) circle (1.6pt) node[below right] {$B$};
+  \fill (4,4) circle (1.6pt) node[above] {$C$};
+\end{tikzpicture}
+\end{center}
+\choices{$\frac{1}{6}$}{$\frac{1}{5}$}{$\frac{1}{4}$}{$\frac{1}{3}$}{$\frac{1}{2}$}
+\end{problem}
+
+\begin{problem}[20]
+Ralph went to the store and bought $12$ pairs of socks for a total of $\$24$. Some of the socks he bought cost $\$1$ a pair, some of the socks he bought cost $\$3$ a pair, and some of the socks he bought cost $\$4$ a pair. If he bought at least one pair of each type, how many pairs of $\$1$ socks did Ralph buy?
+\choices{$4$}{$5$}{$6$}{$7$}{$8$}
+\end{problem}
+
+\begin{problem}[21]
+In the given figure hexagon $ABCDEF$ is equiangular, $ABJI$ and $FEHG$ are squares with areas $18$ and $32$ respectively, $\triangle JBK$ is equilateral and $FE=BC$. What is the area of $\triangle KBC$?
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+  \coordinate (A) at (-2,2);
+  \coordinate (B) at (2,2);
+  \coordinate (C) at (4,0);
+  \coordinate (D) at (2,-2);
+  \coordinate (E) at (-2,-2);
+  \coordinate (F) at (-4,0);
+  \coordinate (I) at (-2,4);
+  \coordinate (J) at (2,4);
+  \coordinate (H) at (-6,-2);
+  \coordinate (G) at (-4,-4);
+  \coordinate (K) at (3.732,3);
+  \draw[thick] (A)--(B)--(C)--(D)--(E)--(F)--cycle;
+  \draw[thick] (A)--(I)--(J)--(B);
+  \draw[thick] (F)--(E)--(G)--(H)--cycle;
+  \draw[thick] (J)--(B)--(K)--cycle;
+  \draw[thick, gbA, dashed] (K)--(C);
+  \fill (A) circle (1.6pt) node[below] {$A$};
+  \fill (B) circle (1.6pt) node[below] {$B$};
+  \fill (C) circle (1.6pt) node[right] {$C$};
+  \fill (D) circle (1.6pt) node[below right] {$D$};
+  \fill (E) circle (1.6pt) node[below left] {$E$};
+  \fill (F) circle (1.6pt) node[left] {$F$};
+  \fill (I) circle (1.6pt) node[above left] {$I$};
+  \fill (J) circle (1.6pt) node[above right] {$J$};
+  \fill (H) circle (1.6pt) node[below left] {$H$};
+  \fill (G) circle (1.6pt) node[below right] {$G$};
+  \fill (K) circle (1.6pt) node[right] {$K$};
+  \node at (0,3.2) {$18$};
+  \node at (-5,-3) {$32$};
+\end{tikzpicture}
+\end{center}
+\choices{$6\sqrt{2}$}{$9$}{$12$}{$9\sqrt{2}$}{$32$}
+\end{problem}
+
+\begin{problem}[22]
+On June $1$, a group of students is standing in rows, with $15$ students in each row. On June $2$, the same group is standing with all of the students in one long row. On June $3$, the same group is standing with just one student in each row. On June $4$, the same group is standing with $6$ students in each row. This process continues through June $12$ with a different number of students per row each day. However, on June $13$, they cannot find a new way of organizing the students. What is the smallest possible number of students in the group?
+\choices{$21$}{$30$}{$60$}{$90$}{$1080$}
+\end{problem}
+
+\begin{problem}[23]
+Tom has twelve slips of paper which he wants to put into five cups labeled $A$, $B$, $C$, $D$, $E$. He wants the sum of the numbers on the slips in each cup to be an integer. Furthermore, he wants the five integers to be consecutive and increasing from $A$ to $E$. The numbers on the papers are $2, 2, 2, 2.5, 2.5, 3, 3, 3, 3, 3.5, 4,$ and $4.5$. If a slip with $2$ goes into cup $E$ and a slip with $3$ goes into cup $B$, then the slip with $3.5$ must go into what cup?
+\choices{$A$}{$B$}{$C$}{$D$}{$E$}
+\end{problem}
+
+\begin{problem}[24]
+A baseball league consists of two four-team divisions. Each team plays every other team in its division $N$ games. Each team plays every team in the other division $M$ games with $N>2M$ and $M>4$. Each team plays a $76$ game schedule. How many games does a team play within its own division?
+\choices{$36$}{$48$}{$54$}{$60$}{$72$}
+\end{problem}
+
+\begin{problem}[25]
+One-inch squares are cut from the corners of this $5$ inch square. What is the area in square inches of the largest square that can be fitted into the remaining space?
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \draw[thick] (0,0)--(0,5)--(5,5)--(5,0)--cycle;
+  \fill[gbB!20] (0,4)--(1,4)--(1,5)--(0,5)--cycle;
+  \fill[gbB!20] (0,0)--(1,0)--(1,1)--(0,1)--cycle;
+  \fill[gbB!20] (4,0)--(4,1)--(5,1)--(5,0)--cycle;
+  \fill[gbB!20] (4,4)--(4,5)--(5,5)--(5,4)--cycle;
+\end{tikzpicture}
+\end{center}
+\choices{$9$}{$12\frac{1}{2}$}{$15$}{$15\frac{1}{2}$}{$17$}
+\end{problem}
+
+\end{document}
