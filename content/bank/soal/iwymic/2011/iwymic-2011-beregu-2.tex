@@ -18,17 +18,62 @@
 A domino is a $1\times 2$ or $2\times 1$ piece. Seventeen dominoes are placed on a $5\times 8$ board, leaving six vacant squares. Three of these squares are marked in the diagram below with white circles. The two squares marked with black circles are not vacant. The other three vacant squares are in the same vertical column. Which column contains them?
 
 \begin{center}
-\begin{tikzpicture}[scale=0.68]
- \draw[thick] (0,0) grid (8,5);
- \foreach \c in {1,...,8}
- \node[above] at (\c-0.5, 5.05) {$\c$};
+\begin{tikzpicture}
+% ===== Main board (scale 0.9) =====
+\begin{scope}[shift={(3.2, 4.3)}, scale=0.9]
+% Grid
+\draw[line width=0.72pt, black] (0,0) grid (8,5);
+% Column headers 1..8
+\foreach \c in {1,...,8} {
+\node[anchor=south, black, font=\large] at (\c - 0.5, 5.02) {\c};
+}
+% Fixed black discs
+\fill[black] (3.5, 4.5) circle (0.31);
+\fill[black] (7.5, 0.5) circle (0.31);
+% Fixed white discs
+\draw[draw=black, fill=white, line width=1.62pt] (3.5, 3.5) circle (0.31);
+\draw[draw=black, fill=white, line width=1.62pt] (1.5, 1.5) circle (0.31);
+\draw[draw=black, fill=white, line width=1.62pt] (7.5, 1.5) circle (0.31);
+\end{scope}
 
- \fill (3.5, 4.5) circle (0.28);
- \fill (7.5, 0.5) circle (0.28);
+% Rough work label
+\node[anchor=west, font=\large] at (0, 3.55) {(For rough work)};
 
- \draw[thick] (3.5, 3.5) circle (0.28);
- \draw[thick] (1.5, 1.5) circle (0.28);
- \draw[thick] (7.5, 1.5) circle (0.28);
+% ===== Left rough-work board (scale 0.62) =====
+\begin{scope}[shift={(0.3, 0)}, scale=0.62]
+\draw[line width=0.496pt, gray!75] (0,0) grid (8,5);
+\foreach \c in {1,...,8} {
+\node[anchor=south, gray!80, font=\large] at (\c - 0.5, 5.02) {\c};
+}
+\foreach \r in {1,...,5} {
+\foreach \c in {1,...,8} {
+\draw[dotted, gray!80, line width=0.372pt] (\c - 0.5, 5 - \r + 0.5) circle (0.24);
+}
+}
+\fill[black] (3.5, 4.5) circle (0.31);
+\fill[black] (7.5, 0.5) circle (0.31);
+\draw[draw=gray!80, fill=white, line width=1.116pt] (3.5, 3.5) circle (0.31);
+\draw[draw=gray!80, fill=white, line width=1.116pt] (1.5, 1.5) circle (0.31);
+\draw[draw=gray!80, fill=white, line width=1.116pt] (7.5, 1.5) circle (0.31);
+\end{scope}
+
+% ===== Right rough-work board (scale 0.62) =====
+\begin{scope}[shift={(5.85, 0)}, scale=0.62]
+\draw[line width=0.496pt, gray!75] (0,0) grid (8,5);
+\foreach \c in {1,...,8} {
+\node[anchor=south, gray!80, font=\large] at (\c - 0.5, 5.02) {\c};
+}
+\foreach \r in {1,...,5} {
+\foreach \c in {1,...,8} {
+\draw[dotted, gray!80, line width=0.372pt] (\c - 0.5, 5 - \r + 0.5) circle (0.24);
+}
+}
+\fill[black] (3.5, 4.5) circle (0.31);
+\fill[black] (7.5, 0.5) circle (0.31);
+\draw[draw=gray!80, fill=white, line width=1.116pt] (3.5, 3.5) circle (0.31);
+\draw[draw=gray!80, fill=white, line width=1.116pt] (1.5, 1.5) circle (0.31);
+\draw[draw=gray!80, fill=white, line width=1.116pt] (7.5, 1.5) circle (0.31);
+\end{scope}
 \end{tikzpicture}
 \end{center}
 \end{problem}
