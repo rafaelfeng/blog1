@@ -1,5 +1,6 @@
 // Print pages as images: the sheet is cut into A4 pages, each page is drawn to an
-// image with a unique watermark, and only the images are shown and printed.
+// image with a unique watermark (or QR code + bottom silhouette for bank-print),
+// and only the images are shown and printed.
 // The printed PDF therefore has no text to select or copy.
 //
 // Used by the print pages together with html-to-image (assets/vendor/html-to-image.js).
@@ -63,7 +64,14 @@
     var foot = el('div', 'pp-page-foot');
     foot.appendChild(el('span', '', info.footLeft));
     foot.appendChild(el('span', 'pp-page-no', String(n)));
-    page.appendChild(holo(true)); page.appendChild(holo(false));
+    if (info.isBankPrint) {
+      page.appendChild(bottomSilhouette());
+      var qr = qrBadge(info.qrSrc, info.qrUrl);
+      if (qr) page.appendChild(qr);
+    } else {
+      page.appendChild(holo(true));
+      page.appendChild(holo(false));
+    }
     page.appendChild(head); page.appendChild(body); page.appendChild(foot);
     stage.appendChild(page);
     return { page: page, body: body };
@@ -78,7 +86,6 @@
     d.appendChild(img);
     if (seal) d.appendChild(el('span', 'pp-holo-shine'));
     return d;
-    var isBankPrint = document.body.classList.contains('bank-print');
   }
   function bottomSilhouette() {
     var d = el('div', 'pp-holo-bg');
@@ -304,13 +311,19 @@
     for (var r3 = 0; r3 < S; r3++) for (var c3 = 0; c3 < S; c3++) if (best[r3][c3]) ctx.fillRect((c3 + quiet) * cell, (r3 + quiet) * cell, cell, cell);
     return canvas.toDataURL('image/png');
   }
+
   // a first page in the style of the book cover: the spiral vector with a gray band
-  function coverPage(stage, name) {
+  function coverPage(stage, name, info) {
     var tpl = document.querySelector('template[data-print-cover]');
     if (!tpl) return null;
     var page = el('div', 'sheet pp-page pp-cover');
     page.appendChild(tpl.content.cloneNode(true));
-    page.appendChild(holo(true));
+    if (info && info.isBankPrint) {
+      var qr = qrBadge(info.qrSrc, info.qrUrl);
+      if (qr) page.appendChild(qr);
+    } else {
+      page.appendChild(holo(true));
+    }
     var who = page.querySelector('[data-cover-name]');
     if (who && name) { who.textContent = 'Untuk: ' + name; who.hidden = false; }
     stage.appendChild(page);
@@ -439,9 +452,15 @@
     var id = printId();
     var when = stamp();
     var mark = (name ? name + ' · ' : '') + when + ' · ID ' + id;
+    var isBankPrint = document.body.classList.contains('bank-print');
+    var qrUrl = isBankPrint ? qrTargetUrl(sheet) : '';
+    var qrSrc = qrUrl ? qrDataUrl(qrUrl) : null;
     var info = {
       running: sheet.querySelector('.pp-running'),
       footLeft: (document.body.dataset.siteName || 'Bank Soal Olimpiade') + ' · ' + mark,
+      isBankPrint: isBankPrint,
+      qrUrl: qrUrl,
+      qrSrc: qrSrc,
     };
     if (status) { status.hidden = false; status.textContent = 'Menyiapkan halaman cetak…'; }
 
@@ -450,7 +469,7 @@
     var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     busy = fonts.then(function () {
       var pages = paginate(sheet, stage, info);
-      var cover = coverPage(stage, name);
+      var cover = coverPage(stage, name, info);
       if (cover) pages.unshift(cover);
       var imgs = new Array(pages.length), done = 0;
       // The fonts (KaTeX, Arial) are read and embedded ONCE for all pages instead of once
@@ -461,7 +480,7 @@
       function one(k) {
         var p = pages[k];
         return window.htmlToImage.toCanvas(p.page, opt).then(function (canvas) {
-          drawWatermark(canvas.getContext('2d'), canvas.width, canvas.height, mark);
+          if (!isBankPrint) drawWatermark(canvas.getContext('2d'), canvas.width, canvas.height, mark);
           return new Promise(function (ok) { canvas.toBlob(ok, 'image/png'); });
         }).then(function (blob) {
           var img = new Image();
