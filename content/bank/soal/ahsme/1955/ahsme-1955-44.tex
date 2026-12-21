@@ -1,0 +1,40 @@
+% ---
+% id: ahsme-1955-44
+% status: tinjau
+% sumber:
+%   label: AHSME 1955/44
+%   kompetisi: AHSME
+%   tahun: 1955
+%   nomor: '44'
+%   negara: Amerika Serikat
+%   atribusi: AHSME 1955
+%   lisensi: CC
+%   asal: masuk/2026-12-21-ahsme-1955-0jpb/tempel.tex
+%   ditambahkan: '2026-12-21'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-21-ahsme-1955-0jpb/asli/ahsme-1955-44.txt
+% ---
+\begin{problem}
+In circle $O$ chord $AB$ is produced so that $BC$ equals a radius of the circle. $CO$ is drawn and extended to $D$. $AO$ is drawn. Which of the following expresses the relationship between $x$ and $y$?
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+ \coordinate (O) at (0,0);
+ \coordinate (A) at (-1,1.732);
+ \coordinate (B) at (1.879,0.684);
+ \coordinate (C) at (3.759,0);
+ \coordinate (D) at (-2,0);
+ \draw[thick] (O) circle (2);
+ \draw[thick] (A) -- (B) -- (C);
+ \draw[thick] (C) -- (D);
+ \draw[thick] (A) -- (O) -- (B);
+ \draw (-0.3,0.520) arc (120:180:0.6);
+ \node at (-0.71,0.41) {$x$};
+ \draw (3.195,0.205) arc (160:180:0.6);
+ \node at (2.92,0.148) {$y$};
+ \foreach \pt/\pos in {O/below, A/above, B/above, C/right, D/left}
+ \fill (\pt) circle (1.6pt) node[\pos] {$\pt$};
+\end{tikzpicture}
+\end{center}
+\choices{$x=3y$}{$x=2y$}{$x=60^\circ$}{there is no special relationship between $x$ and $y$}{$x=2y$ or $x=3y$, depending upon the length of $AB$}
+\end{problem}

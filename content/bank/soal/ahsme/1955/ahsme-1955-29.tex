@@ -1,0 +1,41 @@
+% ---
+% id: ahsme-1955-29
+% status: tinjau
+% sumber:
+%   label: AHSME 1955/29
+%   kompetisi: AHSME
+%   tahun: 1955
+%   nomor: '29'
+%   negara: Amerika Serikat
+%   atribusi: AHSME 1955
+%   lisensi: CC
+%   asal: masuk/2026-12-21-ahsme-1955-0jpb/tempel.tex
+%   ditambahkan: '2026-12-21'
+% asli: content/bank/masuk/2026-12-21-ahsme-1955-0jpb/asli/ahsme-1955-29.txt
+% ---
+\begin{problem}
+In the figure, $PA$ is tangent to semicircle $SAR$; $PB$ is tangent to semicircle $RBT$; $SRT$ is a straight line; the arcs are indicated in the figure. $\angle APB$ is measured by:
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+ \coordinate (S) at (0,0);
+ \coordinate (R) at (2,0);
+ \coordinate (T) at (5,0);
+ \coordinate (P) at (2.5,4);
+ \coordinate (A) at (0.172,0.561);
+ \coordinate (B) at (4.723,0.868);
+ \draw[thick] (S) -- (T);
+ \draw[thick] (R) arc (0:180:1);
+ \draw[thick] (T) arc (0:180:1.5);
+ \draw[thick] (P) -- (A);
+ \draw[thick] (P) -- (B);
+ \draw (2.220,3.586) arc (-124.1:-54.6:0.5);
+ \node at (-0.195,0.366) {$a$};
+ \node at (1.366,1.195) {$c$};
+ \node at (2.968,1.667) {$d$};
+ \node at (5.167,0.532) {$b$};
+ \foreach \pt/\pos in {S/below, R/below, T/below, P/above, A/above left, B/above right}
+ \fill (\pt) circle (1.6pt) node[\pos] {$\pt$};
+\end{tikzpicture}
+\end{center}
+\choices{$\frac{1}{2}(a-b)$}{$\frac{1}{2}(a+b)$}{$(c-a)-(d-b)$}{$a-b$}{$a+b$}
+\end{problem}
