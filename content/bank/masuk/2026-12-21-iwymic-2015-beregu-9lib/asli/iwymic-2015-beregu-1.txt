@@ -1,0 +1,15 @@
+In the diagram below, replace each letter by a different number from $1$, $2$, $3$, $4$, $5$, $6$, $7$, $8$ and $9$, so that the sum of the four numbers around each circle is equal to the number inside the circle.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  \draw[thick] (0,0) grid (3,3);
+  \node at (0.5,2.5) {$A$}; \node at (1.5,2.5) {$B$}; \node at (2.5,2.5) {$C$};
+  \node at (0.5,1.5) {$D$}; \node at (1.5,1.5) {$E$}; \node at (2.5,1.5) {$F$};
+  \node at (0.5,0.5) {$G$}; \node at (1.5,0.5) {$H$}; \node at (2.5,0.5) {$I$};
+
+  \foreach \x/\y/\v in {1/2/28, 2/2/17, 1/1/25, 2/1/23} {
+    \filldraw[thick, fill=white] (\x,\y) circle (0.3);
+    \node[font=\small] at (\x,\y) {$\v$};
+  }
+\end{tikzpicture}
+\end{center}

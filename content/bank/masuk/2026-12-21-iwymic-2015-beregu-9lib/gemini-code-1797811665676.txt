@@ -1,0 +1,146 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,tikz,enumitem}
+\begin{document}
+
+\section*{IWYMIC 2015 Team Contest}
+
+\begin{enumerate}[label={[\arabic*]}, widest=10, leftmargin=*, itemsep=1em]
+
+\item In the diagram below, replace each letter by a different number from $1$, $2$, $3$, $4$, $5$, $6$, $7$, $8$ and $9$, so that the sum of the four numbers around each circle is equal to the number inside the circle.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  \draw[thick] (0,0) grid (3,3);
+  \node at (0.5,2.5) {$A$}; \node at (1.5,2.5) {$B$}; \node at (2.5,2.5) {$C$};
+  \node at (0.5,1.5) {$D$}; \node at (1.5,1.5) {$E$}; \node at (2.5,1.5) {$F$};
+  \node at (0.5,0.5) {$G$}; \node at (1.5,0.5) {$H$}; \node at (2.5,0.5) {$I$};
+
+  \foreach \x/\y/\v in {1/2/28, 2/2/17, 1/1/25, 2/1/23} {
+    \filldraw[thick, fill=white] (\x,\y) circle (0.3);
+    \node[font=\small] at (\x,\y) {$\v$};
+  }
+\end{tikzpicture}
+\end{center}
+
+\item Find the sum of all four-digit perfect squares such that if each of its digits is reduced by the same amount, the resulting four-digit number is still a perfect square. (Different reduction amounts may be used for different perfect squares.)
+
+\item A hexagon has six angles of $120^\circ$. The lengths of four consecutive sides are $2000\text{ cm}$, $2005\text{ cm}$, $2010\text{ cm}$ and $2015\text{ cm}$. Calculate the circumference, in cm, of this hexagon.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (V1) at (0,0);
+  \coordinate (V2) at (-1.000,1.732);
+  \coordinate (V3) at (0.0025,3.468);
+  \coordinate (V4) at (2.0125,3.468);
+  \coordinate (V5) at (3.020,1.723);
+  \coordinate (V6) at (2.025,0);
+
+  \draw[thick] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- (V6) -- cycle;
+
+  \node[below left, font=\small] at (-0.500,0.866) {$2000$};
+  \node[above left, font=\small] at (-0.499,2.600) {$2005$};
+  \node[above, font=\small] at (1.008,3.468) {$2010$};
+  \node[above right, font=\small] at (2.516,2.596) {$2015$};
+\end{tikzpicture}
+\end{center}
+
+\item There is a $4\times 4$ grid posted on the wall. Find the number of ways of placing two identical red counters and two identical blue counters on four different squares of the grid such that no column or row has two counters of the same color.
+
+\item What is the minimum size of a collection of perfect squares, with repetitions allowed, such that every positive integer up to $100$ can be expressed as a sum of the numbers in the collection? A sum may consist of one number from the collection as well.
+
+\item Kelly is younger than $100$ and Kerry is older than $9$. Kelly's age becomes Kerry's age when it is multiplied by a fraction whose denominator is $999$ and whose numerator is a three-digit number with $5$ as the tens digit. How many possible values of Kerry's age are there?
+
+\item In the diagram below, each hexagon contains one of the numbers $2$, $4$, $5$, $6$, $7$, $18$, $20$ and $36$. Each number appears once except that $6$ appears twice. Each arrow contains one of the operations $-1$, $\div 2$, $+3$, $\times 3$, $+4$, $\times 4$, $\div 9$ and $+16$. Each operation appears once except that $-1$ appears twice. Complete the diagram so that each operation applied to the number in the preceding hexagon yields the number in the succeeding hexagon. Note that one of the hexagon succeeds no arrows while another one succeeds two arrows.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+  % 9 flat-top hexagons on a 3x3 grid
+  \foreach \r in {0,1,2} {
+    \foreach \c in {0,1,2} {
+      \begin{scope}[shift={(2.4*\c, 2.2*\r)}]
+        \draw[thick] (0:0.62) -- (60:0.62) -- (120:0.62) -- (180:0.62) -- (240:0.62) -- (300:0.62) -- cycle;
+      \end{scope}
+    }
+  }
+  % Horizontal right arrows: top row (r=2) and middle row (r=1)
+  \foreach \r in {1,2} {
+    \foreach \c in {0,1} {
+      \begin{scope}[shift={(2.4*\c+0.75, 2.2*\r)}]
+        \draw[thick] (0,0.16) -- (0.48,0.16) -- (0.48,0.34) -- (0.90,0) -- (0.48,-0.34) -- (0.48,-0.16) -- (0,-0.16) -- cycle;
+      \end{scope}
+    }
+  }
+  % Horizontal left arrows: bottom row (r=0)
+  \foreach \c in {0,1} {
+    \begin{scope}[shift={(2.4*\c+1.65, 0)}]
+      \draw[thick] (0,0.16) -- (-0.48,0.16) -- (-0.48,0.34) -- (-0.90,0) -- (-0.48,-0.34) -- (-0.48,-0.16) -- (0,-0.16) -- cycle;
+    \end{scope}
+  }
+  % Vertical down arrows: right column (c=2)
+  \foreach \r in {1,2} {
+    \begin{scope}[shift={(4.8, 2.2*\r-0.66)}]
+      \draw[thick] (-0.16,0) -- (-0.16,-0.46) -- (-0.34,-0.46) -- (0,-0.88) -- (0.34,-0.46) -- (0.16,-0.46) -- (0.16,0) -- cycle;
+    \end{scope}
+  }
+  % Vertical up arrow: left column (c=0, bottom -> middle)
+  \begin{scope}[shift={(0, 0.66)}]
+    \draw[thick] (-0.16,0) -- (-0.16,0.46) -- (-0.34,0.46) -- (0,0.88) -- (0.34,0.46) -- (0.16,0.46) -- (0.16,0) -- cycle;
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\item $M$ is a point on the side $AB$ of a parallelogram $ABCD$ such that $AM:MB=4:3$. $DM$ and $CM$ are perpendicular respectively to $AC$ and $BD$. If $BC=5\text{ cm}$, find the area, in $\text{cm}^2$, of $ABCD$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (7,0);
+  \coordinate (M) at (4,0);
+  \coordinate (D) at (1,4.899);
+  \coordinate (C) at (8,4.899);
+
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (A) -- (C) (B) -- (D) (D) -- (M) (C) -- (M);
+
+  \node[below left] at (A) {$A$};
+  \node[below right] at (B) {$B$};
+  \node[above right] at (C) {$C$};
+  \node[above left] at (D) {$D$};
+  \node[below] at (M) {$M$};
+\end{tikzpicture}
+\end{center}
+
+\item Find the largest six-digit number with distinct digits which is a perfect square and its digits follow an increasing order from left to right.
+
+\item In a convex quadrangle $ABCD$, $\angle DAC=\angle DCA=25^\circ$, $\angle BAC=85^\circ$ and $\angle ACB=30^\circ$. Find the measure, in degrees, of $\angle BDC$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (0.289,3.298);
+  \coordinate (C) at (6,0);
+  \coordinate (D) at (3,-1.399);
+
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (A) -- (C) (B) -- (D);
+
+  \draw (0.75,0) arc (0:85:0.75);
+  \draw (0.95,0) arc (0:-25:0.95);
+  \draw (5.05,0) arc (180:150:0.95);
+  \draw (5.0,0) arc (180:205:1.0);
+
+  \node[font=\small] at (0.68,0.88) {$85^\circ$};
+  \node[font=\small] at (1.35,-0.32) {$25^\circ$};
+  \node[font=\small] at (4.68,0.34) {$30^\circ$};
+  \node[font=\small] at (4.62,-0.32) {$25^\circ$};
+
+  \node[left] at (A) {$A$};
+  \node[above left] at (B) {$B$};
+  \node[right] at (C) {$C$};
+  \node[below] at (D) {$D$};
+\end{tikzpicture}
+\end{center}
+
+\end{enumerate}
+
+\end{document}
