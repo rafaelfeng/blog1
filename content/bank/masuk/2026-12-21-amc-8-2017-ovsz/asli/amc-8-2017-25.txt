@@ -1,0 +1,13 @@
+In the figure shown, $\overline{US}$ and $\overline{UT}$ are line segments each of length $2$, and $m\angle TUS = 60^\circ$. Arcs $\overarc{TR}$ and $\overarc{SR}$ are each one-sixth of a circle with radius $2$. What is the area of the region shown?
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[thick] (1,1.732)--(2,3.464)--(3,1.732);
+  \draw[thick] (2,0) arc[start angle=0,end angle=60,radius=2];
+  \draw[thick] (3,1.732) arc[start angle=120,end angle=180,radius=2];
+  \fill (2,3.464) circle (1.6pt) node[above] {$U$};
+  \fill (1,1.732) circle (1.6pt) node[left] {$S$};
+  \fill (3,1.732) circle (1.6pt) node[right] {$T$};
+  \fill (2,0) circle (1.6pt) node[below] {$R$};
+\end{tikzpicture}
+\end{center}
+\choices{$3\sqrt{3}-\pi$}{$4\sqrt{3}-\frac{4\pi}{3}$}{$2\sqrt{3}$}{$4\sqrt{3}-\frac{2\pi}{3}$}{$4+\frac{4\pi}{3}$}

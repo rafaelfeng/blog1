@@ -1,0 +1,13 @@
+In the figure below, choose point $D$ on $\overline{BC}$ so that $\triangle ACD$ and $\triangle ABD$ have equal perimeters. What is the area of $\triangle ABD$?
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \draw[thick] (0,0)--(4,0)--(0,3)--cycle;
+  \fill (0,0) circle (1.6pt) node[below left] {$A$};
+  \fill (4,0) circle (1.6pt) node[below right] {$B$};
+  \fill (0,3) circle (1.6pt) node[above] {$C$};
+  \node at (-0.3,1.5) {$3$};
+  \node at (2,-0.3) {$4$};
+  \node at (2,1.6) {$5$};
+\end{tikzpicture}
+\end{center}
+\choices{$\frac{3}{4}$}{$\frac{3}{2}$}{$2$}{$\frac{12}{5}$}{$\frac{5}{2}$}
