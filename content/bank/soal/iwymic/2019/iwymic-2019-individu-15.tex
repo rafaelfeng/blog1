@@ -1,0 +1,34 @@
+% ---
+% id: iwymic-2019-individu-15
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2019 Individu/15
+%   kompetisi: IWYMIC
+%   tahun: 2019
+%   peserta: individu
+%   nomor: '15'
+%   negara: International
+%   atribusi: IWYMIC 2019
+%   lisensi: CC
+%   asal: masuk/2026-12-21-iwymic-2019-individu-7xaq/gemini-code-1797813200772.txt
+%   ditambahkan: '2026-12-21'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-21-iwymic-2019-individu-7xaq/asli/iwymic-2019-individu-15.txt
+% ---
+\begin{problem}
+In a quadrilateral $ABCD$, $BC \parallel AD$, $BC = 26\text{ cm}$, $AD = 5\text{ cm}$, $AB = 10\text{ cm}$ and $CD = 17\text{ cm}$. The bisectors of $\angle A$ and $\angle B$ intersect at $M$ while the bisectors of $\angle C$ and $\angle D$ intersect at $N$. Find the length, in cm, of $MN$.
+\begin{center}
+\begin{tikzpicture}[scale=0.25]
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (26,0);
+ \coordinate (A) at (6,8);
+ \coordinate (D) at (11,8);
+ \coordinate (M) at (8.5,4);
+ \coordinate (N) at (13,4);
+ \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw[thick] (A) -- (M) -- (B) (D) -- (N) -- (C) (M) -- (N);
+ \foreach \p/\a in {A/above left, B/below left, C/below right, D/above right, M/below left, N/below right} \fill (\p) circle (6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

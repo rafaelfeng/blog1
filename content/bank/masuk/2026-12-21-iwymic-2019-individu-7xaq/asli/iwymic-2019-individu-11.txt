@@ -1,0 +1,11 @@
+In the figure below, $ABC$ is a triangle such that $\angle BAC = 150^\circ$, $BC = 74\text{ cm}$ and point $D$ is on $BC$ such that $BD = 14\text{ cm}$. If $\angle ADB = 60^\circ$, then what is the area, in $\text{cm}^2$, of triangle $ABC$?
+\begin{center}
+\begin{tikzpicture}[scale=0.075]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (74,0);
+  \coordinate (D) at (14,0);
+  \coordinate (A) at (14,0);
+  \draw[thick] (B) -- (C);
+  \foreach \p/\a in {B/below left, D/below, C/below right} \fill (\p) circle (16pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}

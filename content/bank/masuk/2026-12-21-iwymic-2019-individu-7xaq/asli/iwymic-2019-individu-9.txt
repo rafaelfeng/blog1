@@ -1,0 +1,10 @@
+In the figure below, an ant starting at point $A$ is travelling along the grid lines of the $10 \times 5$ grid. It is only allowed to go up and to the right and is not allowed to go through point $C$. How many ways are there for the ant to go from point $A$ to point $B$?
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw[gbA] (0,0) grid (10,5);
+  \draw[thick] (0,0) rectangle (10,5);
+  \fill (0,0) circle (2.5pt) node[below left] {$A$};
+  \fill (10,5) circle (2.5pt) node[above right] {$B$};
+  \fill (5,3) circle (2.5pt) node[above right] {$C$};
+\end{tikzpicture}
+\end{center}
