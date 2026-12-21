@@ -1,0 +1,60 @@
+% ---
+% id: amc-8-2022-24
+% status: tinjau
+% sumber:
+%   label: AMC 8 2022/24
+%   kompetisi: AMC 8
+%   tahun: 2022
+%   nomor: '24'
+%   negara: Amerika Serikat
+%   atribusi: AMC 8 2022
+%   lisensi: CC
+%   asal: masuk/2026-12-21-amc-8-2022-hwzs/tempel.tex
+%   ditambahkan: '2026-12-21'
+% klasifikasi:
+%   bahasa: en
+% periksa:
+%   - makro
+%   - pilihan
+% asli: content/bank/masuk/2026-12-21-amc-8-2022-hwzs/asli/amc-8-2022-24.txt
+% ---
+\begin{problem}
+The figure below shows a polygon $ABCDEFGH$, consisting of rectangles and right triangles. When cut out and folded on the dotted lines, the polygon forms a triangular prism. Suppose that $AH = EF = 8$ and $GH = 14$. What is the volume of the prism?
+
+ \begin{center}
+ \begin{tikzpicture}[scale=0.85]
+ \coordinate (G) at (0,0);
+ \coordinate (F) at (2,0);
+ \coordinate (C) at (2,2.5);
+ \coordinate (B) at (0,2.5);
+ \coordinate (I) at (3.213,0.947);
+ \coordinate (J) at (-1.213,0.947);
+ \coordinate (E) at (3.213,-1.553);
+ \coordinate (D) at (4.426,-0.606);
+ \coordinate (H) at (-2.426,2.553);
+ \coordinate (A) at (-1.213,3.5);
+
+ \draw[thick] (A)--(B)--(C)--(I)--(D)--(E)--(F)--(G)--(J)--(H)--cycle;
+ \draw[dashed] (J)--(B)--(G) (C)--(F)--(I);
+
+ \fill (A) circle (1.8pt) node[above] {$A$};
+ \fill (B) circle (1.8pt) node[above] {$B$};
+ \fill (C) circle (1.8pt) node[above] {$C$};
+ \fill (D) circle (1.8pt) node[right] {$D$};
+ \fill (E) circle (1.8pt) node[below] {$E$};
+ \fill (F) circle (1.8pt) node[below] {$F$};
+ \fill (G) circle (1.8pt) node[below] {$G$};
+ \fill (H) circle (1.8pt) node[left] {$H$};
+ \fill (I) circle (1.8pt) node[above right] {$I$};
+ \fill (J) circle (1.8pt) node[below left] {$J$};
+ \end{tikzpicture}
+ \end{center}
+
+ \begin{enumerate}[label=(\Alph*)]
+ \item $112$
+ \item $128$
+ \item $192$
+ \item $240$
+ \item $288$
+ \end{enumerate}
+\end{problem}

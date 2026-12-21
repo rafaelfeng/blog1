@@ -1,0 +1,57 @@
+% ---
+% id: amc-8-2022-12
+% status: tinjau
+% sumber:
+%   label: AMC 8 2022/12
+%   kompetisi: AMC 8
+%   tahun: 2022
+%   nomor: '12'
+%   negara: Amerika Serikat
+%   atribusi: AMC 8 2022
+%   lisensi: CC
+%   asal: masuk/2026-12-21-amc-8-2022-hwzs/tempel.tex
+%   ditambahkan: '2026-12-21'
+% klasifikasi:
+%   bahasa: en
+% periksa:
+%   - makro
+% asli: content/bank/masuk/2026-12-21-amc-8-2022-hwzs/asli/amc-8-2022-12.txt
+% ---
+\begin{problem}
+The arrows on the two spinners shown below are spun. Let the number $N$ equal $10$ times the number on Spinner $A$, added to the number on Spinner $B$. What is the probability that $N$ is a perfect square number?
+
+ \begin{center}
+ \begin{tikzpicture}[scale=0.45]
+
+ \filldraw[fill=gray!50] (0,0) -- (4,0) arc (0:90:4) -- cycle;
+ \filldraw[fill=gray!20] (0,0) -- (0,4) arc (90:180:4) -- cycle;
+ \filldraw[fill=gray!40] (0,0) -- (-4,0) arc (180:270:4) -- cycle;
+ \filldraw[fill=gray!30] (0,0) -- (0,-4) arc (270:360:4) -- cycle;
+ \node at (-1.6,1.6) {$5$};
+ \node at (1.6,1.6) {$6$};
+ \node at (1.6,-1.6) {$7$};
+ \node at (-1.6,-1.6) {$8$};
+ \node[below] at (0,-4.4) {Spinner $A$};
+
+ \begin{scope}[xshift=12cm]
+ \filldraw[fill=gray!50] (0,0) -- (4,0) arc (0:90:4) -- cycle;
+ \filldraw[fill=gray!20] (0,0) -- (0,4) arc (90:180:4) -- cycle;
+ \filldraw[fill=gray!40] (0,0) -- (-4,0) arc (180:270:4) -- cycle;
+ \filldraw[fill=gray!30] (0,0) -- (0,-4) arc (270:360:4) -- cycle;
+ \node at (-1.6,1.6) {$1$};
+ \node at (1.6,1.6) {$2$};
+ \node at (1.6,-1.6) {$3$};
+ \node at (-1.6,-1.6) {$4$};
+ \node[below] at (0,-4.4) {Spinner $B$};
+ \end{scope}
+ \end{tikzpicture}
+ \end{center}
+
+ \begin{enumerate}[label=(\Alph*)]
+ \item $\dfrac{1}{16}$
+ \item $\dfrac{1}{8}$
+ \item $\dfrac{1}{4}$
+ \item $\dfrac{3}{8}$
+ \item $\dfrac{1}{2}$
+ \end{enumerate}
+\end{problem}

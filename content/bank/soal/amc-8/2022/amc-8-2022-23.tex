@@ -1,0 +1,45 @@
+% ---
+% id: amc-8-2022-23
+% status: tinjau
+% sumber:
+%   label: AMC 8 2022/23
+%   kompetisi: AMC 8
+%   tahun: 2022
+%   nomor: '23'
+%   negara: Amerika Serikat
+%   atribusi: AMC 8 2022
+%   lisensi: CC
+%   asal: masuk/2026-12-21-amc-8-2022-hwzs/tempel.tex
+%   ditambahkan: '2026-12-21'
+% klasifikasi:
+%   bahasa: en
+% periksa:
+%   - makro
+% asli: content/bank/masuk/2026-12-21-amc-8-2022-hwzs/asli/amc-8-2022-23.txt
+% ---
+\begin{problem}
+A $\triangle$ or $\bigcirc$ is placed in each of the nine squares in a $3$-by-$3$ grid. Shown below is a sample configuration with three $\triangle$s in a line.
+
+ \begin{center}
+ \begin{tikzpicture}[scale=0.85]
+ \draw[thick] (0,0) grid (3,3);
+
+ \draw[thick] (1.5,2.5) circle (0.3);
+ \draw[thick] (2.5,0.5) circle (0.3);
+ \draw[thick] (1.5,1.5) circle (0.3);
+
+ \foreach \x/\y in {0.5/0.5, 1.5/0.5, 0.5/1.5, 2.5/1.5, 0.5/2.5, 2.5/2.5} {
+ \draw[thick] (\x,\y+0.3) -- (\x-0.28,\y-0.22) -- (\x+0.28,\y-0.22) -- cycle;
+ }
+ \end{tikzpicture}
+ \end{center}
+
+ How many configurations will have three $\triangle$s in a line and three $\bigcirc$s in a line?
+ \begin{enumerate}[label=(\Alph*)]
+ \item $39$
+ \item $42$
+ \item $78$
+ \item $84$
+ \item $96$
+ \end{enumerate}
+\end{problem}

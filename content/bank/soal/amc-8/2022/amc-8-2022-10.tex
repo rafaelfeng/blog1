@@ -1,0 +1,150 @@
+% ---
+% id: amc-8-2022-10
+% status: tinjau
+% sumber:
+%   label: AMC 8 2022/10
+%   kompetisi: AMC 8
+%   tahun: 2022
+%   nomor: '10'
+%   negara: Amerika Serikat
+%   atribusi: AMC 8 2022
+%   lisensi: CC
+%   asal: masuk/2026-12-21-amc-8-2022-hwzs/tempel.tex
+%   ditambahkan: '2026-12-21'
+% klasifikasi:
+%   bahasa: en
+% periksa:
+%   - pilihan
+%   - katex
+% asli: content/bank/masuk/2026-12-21-amc-8-2022-hwzs/asli/amc-8-2022-10.txt
+% ---
+\begin{problem}
+One sunny day, Ling decided to take a hike in the mountains. She left her house at $8\text{ \textsc{am}}$, drove at a constant speed of $45$ miles per hour, and arrived at the hiking trail at $10\text{ \textsc{am}}$. After hiking for $3$ hours, Ling drove home at a constant speed of $60$ miles per hour. Which of the following graphs best illustrates the distance between Ling's car and her house over the course of her trip?
+
+ \begin{center}
+ \begin{tikzpicture}[scale=0.38]
+ \newcommand{
+ \draw[gray!60] (0,0) grid (11,6);
+ \draw[->, thick] (-1,0) -- (11.5,0);
+ \draw[->, thick] (0,-1) -- (0,6.5);
+ \foreach \x/\lbl in {1/8\tiny{\textsc{am}},2/9,3/10,4/11,5/12,6/1,7/2,8/3,9/4\tiny{\textsc{pm}}} {
+ \draw (\x,-0.2) -- (\x,0.2);
+ \node[below, font=\tiny] at (\x,-0.2) {\lbl};
+ }
+ \foreach \y/\lbl in {1/30,2/60,3/90,4/120,5/150} {
+ \node[left, font=\tiny] at (-0.1,\y) {\lbl};
+ }
+ \node[rotate=90, font=\tiny] at (-2.4,3) {Distance (miles)};
+ \node[font=\footnotesize] at (-1.8,6.6) {\textbf{(})}};
+ [1]{
+ \draw[gray!60] (0,0) grid (11,6);
+ \draw[->, thick] (-1,0) -- (11.5,0);
+ \draw[->, thick] (0,-1) -- (0,6.5);
+ \foreach \x/\lbl in {1/8\tiny{\textsc{am}},2/9,3/10,4/11,5/12,6/1,7/2,8/3,9/4\tiny{\textsc{pm}}} {
+ \draw (\x,-0.2) -- (\x,0.2);
+ \node[below, font=\tiny] at (\x,-0.2) {\lbl};
+ }
+ \foreach \y/\lbl in {1/30,2/60,3/90,4/120,5/150} {
+ \node[left, font=\tiny] at (-0.1,\y) {\lbl};
+ }
+ \node[rotate=90, font=\tiny] at (-2.4,3) {Distance (miles)};
+ \node[font=\footnotesize] at (-1.8,6.6) {\textbf{(#1)}};
+ }
+
+ \begin{scope}
+
+ \draw[gray!60] (0,0) grid (11,6);
+ \draw[->, thick] (-1,0) -- (11.5,0);
+ \draw[->, thick] (0,-1) -- (0,6.5);
+ \foreach \x/\lbl in {1/8\tiny{\textsc{am}},2/9,3/10,4/11,5/12,6/1,7/2,8/3,9/4\tiny{\textsc{pm}}} {
+ \draw (\x,-0.2) -- (\x,0.2);
+ \node[below, font=\tiny] at (\x,-0.2) {\lbl};
+ }
+ \foreach \y/\lbl in {1/30,2/60,3/90,4/120,5/150} {
+ \node[left, font=\tiny] at (-0.1,\y) {\lbl};
+ }
+ \node[rotate=90, font=\tiny] at (-2.4,3) {Distance (miles)};
+ \node[font=\footnotesize] at (-1.8,6.6) {\textbf{(A)}};
+
+ \draw[very thick] (1,0)--(3,3)--(6,3)--(8,0);
+ \fill (1,0) circle (4pt) (3,3) circle (4pt) (6,3) circle (4pt) (8,0) circle (4pt);
+ \end{scope}
+
+ \begin{scope}[xshift=15cm]
+
+ \draw[gray!60] (0,0) grid (11,6);
+ \draw[->, thick] (-1,0) -- (11.5,0);
+ \draw[->, thick] (0,-1) -- (0,6.5);
+ \foreach \x/\lbl in {1/8\tiny{\textsc{am}},2/9,3/10,4/11,5/12,6/1,7/2,8/3,9/4\tiny{\textsc{pm}}} {
+ \draw (\x,-0.2) -- (\x,0.2);
+ \node[below, font=\tiny] at (\x,-0.2) {\lbl};
+ }
+ \foreach \y/\lbl in {1/30,2/60,3/90,4/120,5/150} {
+ \node[left, font=\tiny] at (-0.1,\y) {\lbl};
+ }
+ \node[rotate=90, font=\tiny] at (-2.4,3) {Distance (miles)};
+ \node[font=\footnotesize] at (-1.8,6.6) {\textbf{(B)}};
+
+ \draw[very thick] (1,0)--(3,1.5)--(6,1.5)--(8,0);
+ \fill (1,0) circle (4pt) (3,1.5) circle (4pt) (6,1.5) circle (4pt) (8,0) circle (4pt);
+ \end{scope}
+
+ \begin{scope}[yshift=-9.5cm]
+
+ \draw[gray!60] (0,0) grid (11,6);
+ \draw[->, thick] (-1,0) -- (11.5,0);
+ \draw[->, thick] (0,-1) -- (0,6.5);
+ \foreach \x/\lbl in {1/8\tiny{\textsc{am}},2/9,3/10,4/11,5/12,6/1,7/2,8/3,9/4\tiny{\textsc{pm}}} {
+ \draw (\x,-0.2) -- (\x,0.2);
+ \node[below, font=\tiny] at (\x,-0.2) {\lbl};
+ }
+ \foreach \y/\lbl in {1/30,2/60,3/90,4/120,5/150} {
+ \node[left, font=\tiny] at (-0.1,\y) {\lbl};
+ }
+ \node[rotate=90, font=\tiny] at (-2.4,3) {Distance (miles)};
+ \node[font=\footnotesize] at (-1.8,6.6) {\textbf{(C)}};
+
+ \draw[very thick] (1,0)--(3,1.5)--(6,1.5)--(7.5,0);
+ \fill (1,0) circle (4pt) (3,1.5) circle (4pt) (6,1.5) circle (4pt) (7.5,0) circle (4pt);
+ \end{scope}
+
+ \begin{scope}[xshift=15cm, yshift=-9.5cm]
+
+ \draw[gray!60] (0,0) grid (11,6);
+ \draw[->, thick] (-1,0) -- (11.5,0);
+ \draw[->, thick] (0,-1) -- (0,6.5);
+ \foreach \x/\lbl in {1/8\tiny{\textsc{am}},2/9,3/10,4/11,5/12,6/1,7/2,8/3,9/4\tiny{\textsc{pm}}} {
+ \draw (\x,-0.2) -- (\x,0.2);
+ \node[below, font=\tiny] at (\x,-0.2) {\lbl};
+ }
+ \foreach \y/\lbl in {1/30,2/60,3/90,4/120,5/150} {
+ \node[left, font=\tiny] at (-0.1,\y) {\lbl};
+ }
+ \node[rotate=90, font=\tiny] at (-2.4,3) {Distance (miles)};
+ \node[font=\footnotesize] at (-1.8,6.6) {\textbf{(D)}};
+
+ \draw[very thick] (1,0)--(3,4)--(6,4)--(9.3,0);
+ \fill (1,0) circle (4pt) (3,4) circle (4pt) (6,4) circle (4pt) (9.3,0) circle (4pt);
+ \end{scope}
+
+ \begin{scope}[xshift=7.5cm, yshift=-19cm]
+
+ \draw[gray!60] (0,0) grid (11,6);
+ \draw[->, thick] (-1,0) -- (11.5,0);
+ \draw[->, thick] (0,-1) -- (0,6.5);
+ \foreach \x/\lbl in {1/8\tiny{\textsc{am}},2/9,3/10,4/11,5/12,6/1,7/2,8/3,9/4\tiny{\textsc{pm}}} {
+ \draw (\x,-0.2) -- (\x,0.2);
+ \node[below, font=\tiny] at (\x,-0.2) {\lbl};
+ }
+ \foreach \y/\lbl in {1/30,2/60,3/90,4/120,5/150} {
+ \node[left, font=\tiny] at (-0.1,\y) {\lbl};
+ }
+ \node[rotate=90, font=\tiny] at (-2.4,3) {Distance (miles)};
+ \node[font=\footnotesize] at (-1.8,6.6) {\textbf{(E)}};
+
+ \draw[very thick] (1,0)--(3,3)--(6,3)--(7.5,0);
+ \fill (1,0) circle (4pt) (3,3) circle (4pt) (6,3) circle (4pt) (7.5,0) circle (4pt);
+ \end{scope}
+ \end{tikzpicture}
+ \end{center}
+\end{problem}

@@ -1,0 +1,28 @@
+Mr.\ Ramos gave a test to his class of $20$ students. The dot plot below shows the distribution of test scores.
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.85]
+    \draw[thick] (0,0.5) -- (8,0.5);
+    \foreach \x/\lbl in {0.5/65, 1.5/70, 2.5/75, 3.5/80, 4.5/85, 5.5/90, 6.5/95, 7.5/100} {
+      \node[below, font=\footnotesize] at (\x,0.35) {$\lbl$};
+    }
+    \foreach \p in {
+      (0.5,1),(0.5,1.5),
+      (1.5,1),(1.5,1.5),
+      (2.5,1),(2.5,1.5),(2.5,2),(2.5,2.5),
+      (3.5,1),(3.5,1.5),(3.5,2),(3.5,2.5),(3.5,3),
+      (4.5,1),(4.5,1.5),
+      (5.5,1),(5.5,1.5),(5.5,2),
+      (6.5,1),(7.5,1)
+    } \fill \p circle (2.2pt);
+  \end{tikzpicture}
+  \end{center}
+
+  Later Mr.\ Ramos discovered that there was a scoring error on one of the questions. He regraded the tests, awarding some of the students $5$ extra points, which increased the median test score to $85$. What is the minimum number of students who received extra points? (Note that the median test score equals the average of the $2$ scores in the middle if the $20$ test scores are arranged in increasing order.)
+  \begin{enumerate}[label=(\Alph*)]
+    \item $2$
+    \item $3$
+    \item $4$
+    \item $5$
+    \item $6$
+  \end{enumerate}

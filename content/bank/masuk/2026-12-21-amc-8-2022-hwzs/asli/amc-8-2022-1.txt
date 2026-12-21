@@ -1,0 +1,18 @@
+The Math Team designed a logo shaped like a multiplication symbol, shown below on a grid of $1$-inch squares. What is the area of the logo in square inches?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.7]
+    \draw[gray] (0,0) grid (6,6);
+    \filldraw[fill=gray!40, draw=black] (1,2)--(2,1)--(3,2)--(4,1)--(5,2)--(4,3)--(5,4)--(4,5)--(3,4)--(2,5)--(1,4)--(2,3)--cycle;
+    \node[font=\bfseries] at (3,3.35) {Math};
+    \node[font=\bfseries] at (3,2.65) {Team};
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=(\Alph*)]
+    \item $10$
+    \item $12$
+    \item $13$
+    \item $14$
+    \item $15$
+  \end{enumerate}

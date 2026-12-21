@@ -1,0 +1,505 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb, enumitem, tikz}
+
+\begin{document}
+
+\section*{AMC 8 2022}
+
+\begin{enumerate}
+  \item[\textbf{1.}] The Math Team designed a logo shaped like a multiplication symbol, shown below on a grid of $1$-inch squares. What is the area of the logo in square inches?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.7]
+    \draw[gray] (0,0) grid (6,6);
+    \filldraw[fill=gray!40, draw=black] (1,2)--(2,1)--(3,2)--(4,1)--(5,2)--(4,3)--(5,4)--(4,5)--(3,4)--(2,5)--(1,4)--(2,3)--cycle;
+    \node[font=\bfseries] at (3,3.35) {Math};
+    \node[font=\bfseries] at (3,2.65) {Team};
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=(\Alph*)]
+    \item $10$
+    \item $12$
+    \item $13$
+    \item $14$
+    \item $15$
+  \end{enumerate}
+
+  \item[\textbf{2.}] Consider these two operations:
+  \begin{align*}
+    a \, \blacklozenge \, b &= a^2 - b^2 \\
+    a \, \bigstar \, b &= (a - b)^2
+  \end{align*}
+  What is the value of $(5 \, \blacklozenge \, 3) \, \bigstar \, 6$?
+  \begin{enumerate}[label=(\Alph*)]
+    \item $-20$
+    \item $4$
+    \item $16$
+    \item $100$
+    \item $220$
+  \end{enumerate}
+
+  \item[\textbf{3.}] When three positive integers $a$, $b$, and $c$ are multiplied together, their product is $100$. Suppose $a < b < c$. In how many ways can the numbers be chosen?
+  \begin{enumerate}[label=(\Alph*)]
+    \item $0$
+    \item $1$
+    \item $2$
+    \item $3$
+    \item $4$
+  \end{enumerate}
+
+  \item[\textbf{4.}] The letter $\textbf{\textsf{M}}$ in the figure below is first reflected over the line $q$ and then reflected over the line $p$. What is the resulting image?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=1.1]
+    \draw (-1,0) -- (1,0);
+    \draw (0,-1) -- (0,1);
+    \draw[thick] (-0.8,-0.8) -- (0.8,0.8);
+    \node at (0.25,0.6) {\textbf{\textsf{M}}};
+    \node[above right] at (-1,0) {$p$};
+    \node[above] at (-0.75,-0.75) {$q$};
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{center}
+  \begin{tikzpicture}[scale=1.0]
+    % (A)
+    \begin{scope}
+      \draw (-1,0) -- (1,0) (0,-1) -- (0,1);
+      \draw[thick] (-0.8,-0.8) -- (0.8,0.8);
+      \node[rotate=90] at (0.6,-0.25) {\textbf{\textsf{M}}};
+      \node[left] at (-1,1) {\textbf{(A)}};
+    \end{scope}
+
+    % (B)
+    \begin{scope}[xshift=3.2cm]
+      \draw (-1,0) -- (1,0) (0,-1) -- (0,1);
+      \draw[thick] (-0.8,-0.8) -- (0.8,0.8);
+      \node[rotate=270] at (-0.2,0.7) {\textbf{\textsf{M}}};
+      \node[left] at (-1,1) {\textbf{(B)}};
+    \end{scope}
+
+    % (C)
+    \begin{scope}[xshift=6.4cm]
+      \draw (-1,0) -- (1,0) (0,-1) -- (0,1);
+      \draw[thick] (-0.8,-0.8) -- (0.8,0.8);
+      \node[rotate=90] at (-0.6,0.2) {\textbf{\textsf{M}}};
+      \node[left] at (-1,1) {\textbf{(C)}};
+    \end{scope}
+
+    % (D)
+    \begin{scope}[xshift=1.6cm, yshift=-2.8cm]
+      \draw (-1,0) -- (1,0) (0,-1) -- (0,1);
+      \draw[thick] (-0.8,-0.8) -- (0.8,0.8);
+      \node[rotate=180] at (-0.25,-0.6) {\textbf{\textsf{M}}};
+      \node[left] at (-1,1) {\textbf{(D)}};
+    \end{scope}
+
+    % (E)
+    \begin{scope}[xshift=4.8cm, yshift=-2.8cm]
+      \draw (-1,0) -- (1,0) (0,-1) -- (0,1);
+      \draw[thick] (-0.8,-0.8) -- (0.8,0.8);
+      \node[rotate=270] at (0.6,-0.25) {\textbf{\textsf{M}}};
+      \node[left] at (-1,1) {\textbf{(E)}};
+    \end{scope}
+  \end{tikzpicture}
+  \end{center}
+
+  \item[\textbf{5.}] Anna and Bella are celebrating their birthdays together. Five years ago, when Bella turned $6$ years old, she received a newborn kitten as a birthday present. Today the sum of the ages of the two children and the kitten is $30$ years. How many years older than Bella is Anna?
+  \begin{enumerate}[label=(\Alph*)]
+    \item $1$
+    \item $2$
+    \item $3$
+    \item $4$
+    \item $5$
+  \end{enumerate}
+
+  \item[\textbf{6.}] Three positive integers are equally spaced on a number line. The middle number is $15$, and the largest number is $4$ times the smallest number. What is the smallest of these three numbers?
+  \begin{enumerate}[label=(\Alph*)]
+    \item $4$
+    \item $5$
+    \item $6$
+    \item $7$
+    \item $8$
+  \end{enumerate}
+
+  \item[\textbf{7.}] When the World Wide Web first became popular in the $1990$s, download speeds reached a maximum of about $56$ kilobits per second. Approximately how many minutes would the download of a $4.2$-megabyte song have taken at that speed? (Note that there are $8000$ kilobits in a megabyte.)
+  \begin{enumerate}[label=(\Alph*)]
+    \item $0.6$
+    \item $10$
+    \item $1800$
+    \item $7200$
+    \item $36000$
+  \end{enumerate}
+
+  \item[\textbf{8.}] What is the value of
+  \[
+    \frac{1}{3} \cdot \frac{2}{4} \cdot \frac{3}{5} \cdots \frac{18}{20} \cdot \frac{19}{21} \cdot \frac{20}{22}?
+  \]
+  \begin{enumerate}[label=(\Alph*)]
+    \item $\dfrac{1}{462}$
+    \item $\dfrac{1}{231}$
+    \item $\dfrac{1}{132}$
+    \item $\dfrac{2}{213}$
+    \item $\dfrac{1}{22}$
+  \end{enumerate}
+
+  \item[\textbf{9.}] A cup of boiling water ($212^{\circ}\text{F}$) is placed to cool in a room whose temperature remains constant at $68^{\circ}\text{F}$. Suppose the difference between the water temperature and the room temperature is halved every $5$ minutes. What is the water temperature, in degrees Fahrenheit, after $15$ minutes?
+  \begin{enumerate}[label=(\Alph*)]
+    \item $77$
+    \item $86$
+    \item $92$
+    \item $98$
+    \item $104$
+  \end{enumerate}
+
+  \item[\textbf{10.}] One sunny day, Ling decided to take a hike in the mountains. She left her house at $8\text{ \textsc{am}}$, drove at a constant speed of $45$ miles per hour, and arrived at the hiking trail at $10\text{ \textsc{am}}$. After hiking for $3$ hours, Ling drove home at a constant speed of $60$ miles per hour. Which of the following graphs best illustrates the distance between Ling's car and her house over the course of her trip?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.38]
+    \newcommand{\drawgrid}[1]{
+      \draw[gray!60] (0,0) grid (11,6);
+      \draw[->, thick] (-1,0) -- (11.5,0);
+      \draw[->, thick] (0,-1) -- (0,6.5);
+      \foreach \x/\lbl in {1/8\tiny{\textsc{am}},2/9,3/10,4/11,5/12,6/1,7/2,8/3,9/4\tiny{\textsc{pm}}} {
+        \draw (\x,-0.2) -- (\x,0.2);
+        \node[below, font=\tiny] at (\x,-0.2) {\lbl};
+      }
+      \foreach \y/\lbl in {1/30,2/60,3/90,4/120,5/150} {
+        \node[left, font=\tiny] at (-0.1,\y) {\lbl};
+      }
+      \node[rotate=90, font=\tiny] at (-2.4,3) {Distance (miles)};
+      \node[font=\footnotesize] at (-1.8,6.6) {\textbf{(#1)}};
+    }
+
+    % (A)
+    \begin{scope}
+      \drawgrid{A}
+      \draw[very thick] (1,0)--(3,3)--(6,3)--(8,0);
+      \fill (1,0) circle (4pt) (3,3) circle (4pt) (6,3) circle (4pt) (8,0) circle (4pt);
+    \end{scope}
+
+    % (B)
+    \begin{scope}[xshift=15cm]
+      \drawgrid{B}
+      \draw[very thick] (1,0)--(3,1.5)--(6,1.5)--(8,0);
+      \fill (1,0) circle (4pt) (3,1.5) circle (4pt) (6,1.5) circle (4pt) (8,0) circle (4pt);
+    \end{scope}
+
+    % (C)
+    \begin{scope}[yshift=-9.5cm]
+      \drawgrid{C}
+      \draw[very thick] (1,0)--(3,1.5)--(6,1.5)--(7.5,0);
+      \fill (1,0) circle (4pt) (3,1.5) circle (4pt) (6,1.5) circle (4pt) (7.5,0) circle (4pt);
+    \end{scope}
+
+    % (D)
+    \begin{scope}[xshift=15cm, yshift=-9.5cm]
+      \drawgrid{D}
+      \draw[very thick] (1,0)--(3,4)--(6,4)--(9.3,0);
+      \fill (1,0) circle (4pt) (3,4) circle (4pt) (6,4) circle (4pt) (9.3,0) circle (4pt);
+    \end{scope}
+
+    % (E)
+    \begin{scope}[xshift=7.5cm, yshift=-19cm]
+      \drawgrid{E}
+      \draw[very thick] (1,0)--(3,3)--(6,3)--(7.5,0);
+      \fill (1,0) circle (4pt) (3,3) circle (4pt) (6,3) circle (4pt) (7.5,0) circle (4pt);
+    \end{scope}
+  \end{tikzpicture}
+  \end{center}
+
+  \item[\textbf{11.}] Henry the donkey has a very long piece of pasta. He takes a number of bites of pasta, each time eating $3$ inches of pasta from the middle of one piece. In the end, he has $10$ pieces of pasta whose total length is $17$ inches. How long, in inches, was the piece of pasta he started with?
+  \begin{enumerate}[label=(\Alph*)]
+    \item $34$
+    \item $38$
+    \item $41$
+    \item $44$
+    \item $47$
+  \end{enumerate}
+
+  \item[\textbf{12.}] The arrows on the two spinners shown below are spun. Let the number $N$ equal $10$ times the number on Spinner $A$, added to the number on Spinner $B$. What is the probability that $N$ is a perfect square number?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.45]
+    % Spinner A
+    \filldraw[fill=gray!50] (0,0) -- (4,0) arc (0:90:4) -- cycle;
+    \filldraw[fill=gray!20] (0,0) -- (0,4) arc (90:180:4) -- cycle;
+    \filldraw[fill=gray!40] (0,0) -- (-4,0) arc (180:270:4) -- cycle;
+    \filldraw[fill=gray!30] (0,0) -- (0,-4) arc (270:360:4) -- cycle;
+    \node at (-1.6,1.6) {$5$};
+    \node at (1.6,1.6) {$6$};
+    \node at (1.6,-1.6) {$7$};
+    \node at (-1.6,-1.6) {$8$};
+    \node[below] at (0,-4.4) {Spinner $A$};
+
+    % Spinner B
+    \begin{scope}[xshift=12cm]
+      \filldraw[fill=gray!50] (0,0) -- (4,0) arc (0:90:4) -- cycle;
+      \filldraw[fill=gray!20] (0,0) -- (0,4) arc (90:180:4) -- cycle;
+      \filldraw[fill=gray!40] (0,0) -- (-4,0) arc (180:270:4) -- cycle;
+      \filldraw[fill=gray!30] (0,0) -- (0,-4) arc (270:360:4) -- cycle;
+      \node at (-1.6,1.6) {$1$};
+      \node at (1.6,1.6) {$2$};
+      \node at (1.6,-1.6) {$3$};
+      \node at (-1.6,-1.6) {$4$};
+      \node[below] at (0,-4.4) {Spinner $B$};
+    \end{scope}
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=(\Alph*)]
+    \item $\dfrac{1}{16}$
+    \item $\dfrac{1}{8}$
+    \item $\dfrac{1}{4}$
+    \item $\dfrac{3}{8}$
+    \item $\dfrac{1}{2}$
+  \end{enumerate}
+
+  \item[\textbf{13.}] How many positive integers can fill the blank in the sentence below?
+  \begin{quote}
+    ``One positive integer is \underline{\hspace{1.2cm}} more than twice another, and the sum of the two numbers is $28$.''
+  \end{quote}
+  \begin{enumerate}[label=(\Alph*)]
+    \item $6$
+    \item $7$
+    \item $8$
+    \item $9$
+    \item $10$
+  \end{enumerate}
+
+  \item[\textbf{14.}] In how many ways can the letters in \textsc{BEEKEEPER} be rearranged so that two or more E's do not appear together?
+  \begin{enumerate}[label=(\Alph*)]
+    \item $1$
+    \item $4$
+    \item $12$
+    \item $24$
+    \item $120$
+  \end{enumerate}
+
+  \item[\textbf{15.}] Laszlo went online to shop for black pepper and found thirty different black pepper options varying in weight and price, shown in the scatter plot below. In ounces, what is the weight of the pepper that offers the lowest price per ounce?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=1.0]
+    \draw[gray!60] (0,0) grid (6,6);
+    \foreach \i in {1,...,5} {
+      \node[below, font=\footnotesize] at (\i,-0.1) {$\i$};
+      \node[left, font=\footnotesize] at (-0.1,\i) {$\i$};
+    }
+    \node[font=\footnotesize] at (3,-0.8) {Weight (ounces)};
+    \node[rotate=90, font=\footnotesize] at (-0.8,3) {Price (dollars)};
+    \foreach \p in {
+      (1,1.2),(1,1.7),(1,2),(1,2.8),
+      (1.5,2.1),(1.5,3),(1.5,3.3),(1.5,3.75),
+      (2,2),(2,2.9),(2,3),(2,4),(2,4.35),(2,4.8),
+      (2.5,2.7),(2.5,3.7),(2.5,4.2),(2.5,4.4),
+      (3,2.5),(3,3.4),(3,4.2),
+      (3.5,3.8),(3.5,4.5),(3.5,4.8),
+      (4,3.9),(4,5.1),
+      (4.5,4.75),(4.5,5),
+      (5,4.5),(5,5)
+    } \fill \p circle (2pt);
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=(\Alph*)]
+    \item $1$
+    \item $2$
+    \item $3$
+    \item $4$
+    \item $5$
+  \end{enumerate}
+
+  \item[\textbf{16.}] Four numbers are written in a row. The average of the first two is $21$, the average of the middle two is $26$, and the average of the last two is $30$. What is the average of the first and last of the numbers?
+  \begin{enumerate}[label=(\Alph*)]
+    \item $24$
+    \item $25$
+    \item $26$
+    \item $27$
+    \item $28$
+  \end{enumerate}
+
+  \item[\textbf{17.}] If $n$ is an even positive integer, the double factorial notation $n!!$ represents the product of all the even integers from $2$ to $n$. For example, $8!! = 2 \cdot 4 \cdot 6 \cdot 8$. What is the units digit of the following sum?
+  \[
+    2!! + 4!! + 6!! + \cdots + 2018!! + 2020!! + 2022!!
+  \]
+  \begin{enumerate}[label=(\Alph*)]
+    \item $0$
+    \item $2$
+    \item $4$
+    \item $6$
+    \item $8$
+  \end{enumerate}
+
+  \item[\textbf{18.}] The midpoints of the four sides of a rectangle are $(-3, 0)$, $(2, 0)$, $(5, 4)$, and $(0, 4)$. What is the area of the rectangle?
+  \begin{enumerate}[label=(\Alph*)]
+    \item $20$
+    \item $25$
+    \item $40$
+    \item $50$
+    \item $80$
+  \end{enumerate}
+
+  \item[\textbf{19.}] Mr.\ Ramos gave a test to his class of $20$ students. The dot plot below shows the distribution of test scores.
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.85]
+    \draw[thick] (0,0.5) -- (8,0.5);
+    \foreach \x/\lbl in {0.5/65, 1.5/70, 2.5/75, 3.5/80, 4.5/85, 5.5/90, 6.5/95, 7.5/100} {
+      \node[below, font=\footnotesize] at (\x,0.35) {$\lbl$};
+    }
+    \foreach \p in {
+      (0.5,1),(0.5,1.5),
+      (1.5,1),(1.5,1.5),
+      (2.5,1),(2.5,1.5),(2.5,2),(2.5,2.5),
+      (3.5,1),(3.5,1.5),(3.5,2),(3.5,2.5),(3.5,3),
+      (4.5,1),(4.5,1.5),
+      (5.5,1),(5.5,1.5),(5.5,2),
+      (6.5,1),(7.5,1)
+    } \fill \p circle (2.2pt);
+  \end{tikzpicture}
+  \end{center}
+
+  Later Mr.\ Ramos discovered that there was a scoring error on one of the questions. He regraded the tests, awarding some of the students $5$ extra points, which increased the median test score to $85$. What is the minimum number of students who received extra points? (Note that the median test score equals the average of the $2$ scores in the middle if the $20$ test scores are arranged in increasing order.)
+  \begin{enumerate}[label=(\Alph*)]
+    \item $2$
+    \item $3$
+    \item $4$
+    \item $5$
+    \item $6$
+  \end{enumerate}
+
+  \item[\textbf{20.}] The grid below is to be filled with integers in such a way that the sum of the numbers in each row and the sum of the numbers in each column are the same. Four numbers are missing. The number $x$ in the lower left corner is larger than the other three missing numbers. What is the smallest possible value of $x$?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.85]
+    \draw[thick] (0,0) grid (3,3);
+    \node at (0.5,2.5) {$-2$};
+    \node at (1.5,2.5) {$9$};
+    \node at (2.5,2.5) {$5$};
+    \node at (2.5,1.5) {$-1$};
+    \node at (2.5,0.5) {$8$};
+    \node at (0.5,0.5) {$x$};
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=(\Alph*)]
+    \item $-1$
+    \item $5$
+    \item $6$
+    \item $8$
+    \item $9$
+  \end{enumerate}
+
+  \item[\textbf{21.}] Steph scored $15$ baskets out of $20$ attempts in the first half of a game, and $10$ baskets out of $10$ attempts in the second half. Candace took $12$ attempts in the first half and $18$ attempts in the second. In each half, Steph scored a higher percentage of baskets than Candace. Surprisingly they ended with the same overall percentage of baskets scored. How many more baskets did Candace score in the second half than in the first?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.11]
+    \draw (-8,27) -- (72,27);
+    \draw (16,0) -- (16,35);
+    \draw (40,0) -- (40,35);
+    \node at (28,31) {First Half};
+    \node at (56,31) {Second Half};
+    \node at (2,21) {Steph};
+    \node at (2,6) {Candace};
+
+    \node at (28,24) {$15$}; \draw (25,21) -- (31,21); \node at (28,18) {$20$};
+    \node at (56,24) {$10$}; \draw (53,21) -- (59,21); \node at (56,18) {$10$};
+
+    \draw (25,6.5) rectangle (31,12); \draw (25,5.5) -- (31,5.5); \node at (28,3) {$12$};
+    \draw (53,6.5) rectangle (59,12); \draw (53,5.5) -- (59,5.5); \node at (56,3) {$18$};
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=(\Alph*)]
+    \item $7$
+    \item $8$
+    \item $9$
+    \item $10$
+    \item $11$
+  \end{enumerate}
+
+  \item[\textbf{22.}] A bus takes $2$ minutes to drive from one stop to the next, and waits $1$ minute at each stop to let passengers board. Zia takes $5$ minutes to walk from one bus stop to the next. As Zia reaches a bus stop, if the bus is at the previous stop or has already left the previous stop, then she will wait for the bus. Otherwise she will start walking toward the next stop. Suppose the bus and Zia start at the same time toward the library, with the bus $3$ stops behind. After how many minutes will Zia board the bus?
+  \begin{enumerate}[label=(\Alph*)]
+    \item $17$
+    \item $19$
+    \item $20$
+    \item $21$
+    \item $23$
+  \end{enumerate}
+
+  \item[\textbf{23.}] A $\triangle$ or $\bigcirc$ is placed in each of the nine squares in a $3$-by-$3$ grid. Shown below is a sample configuration with three $\triangle$s in a line.
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.85]
+    \draw[thick] (0,0) grid (3,3);
+    % Circles
+    \draw[thick] (1.5,2.5) circle (0.3);
+    \draw[thick] (2.5,0.5) circle (0.3);
+    \draw[thick] (1.5,1.5) circle (0.3);
+    % Triangles
+    \foreach \x/\y in {0.5/0.5, 1.5/0.5, 0.5/1.5, 2.5/1.5, 0.5/2.5, 2.5/2.5} {
+      \draw[thick] (\x,\y+0.3) -- (\x-0.28,\y-0.22) -- (\x+0.28,\y-0.22) -- cycle;
+    }
+  \end{tikzpicture}
+  \end{center}
+
+  How many configurations will have three $\triangle$s in a line and three $\bigcirc$s in a line?
+  \begin{enumerate}[label=(\Alph*)]
+    \item $39$
+    \item $42$
+    \item $78$
+    \item $84$
+    \item $96$
+  \end{enumerate}
+
+  \item[\textbf{24.}] The figure below shows a polygon $ABCDEFGH$, consisting of rectangles and right triangles. When cut out and folded on the dotted lines, the polygon forms a triangular prism. Suppose that $AH = EF = 8$ and $GH = 14$. What is the volume of the prism?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.85]
+    \coordinate (G) at (0,0);
+    \coordinate (F) at (2,0);
+    \coordinate (C) at (2,2.5);
+    \coordinate (B) at (0,2.5);
+    \coordinate (I) at (3.213,0.947);
+    \coordinate (J) at (-1.213,0.947);
+    \coordinate (E) at (3.213,-1.553);
+    \coordinate (D) at (4.426,-0.606);
+    \coordinate (H) at (-2.426,2.553);
+    \coordinate (A) at (-1.213,3.5);
+
+    \draw[thick] (A)--(B)--(C)--(I)--(D)--(E)--(F)--(G)--(J)--(H)--cycle;
+    \draw[dashed] (J)--(B)--(G) (C)--(F)--(I);
+
+    \fill (A) circle (1.8pt) node[above] {$A$};
+    \fill (B) circle (1.8pt) node[above] {$B$};
+    \fill (C) circle (1.8pt) node[above] {$C$};
+    \fill (D) circle (1.8pt) node[right] {$D$};
+    \fill (E) circle (1.8pt) node[below] {$E$};
+    \fill (F) circle (1.8pt) node[below] {$F$};
+    \fill (G) circle (1.8pt) node[below] {$G$};
+    \fill (H) circle (1.8pt) node[left] {$H$};
+    \fill (I) circle (1.8pt) node[above right] {$I$};
+    \fill (J) circle (1.8pt) node[below left] {$J$};
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=(\Alph*)]
+    \item $112$
+    \item $128$
+    \item $192$
+    \item $240$
+    \item $288$
+  \end{enumerate}
+
+  \item[\textbf{25.}] A cricket randomly hops between $4$ leaves, on each turn hopping to one of the other $3$ leaves with equal probability. After $4$ hops, what is the probability that the cricket has returned to the leaf where it started?
+  \begin{enumerate}[label=(\Alph*)]
+    \item $\dfrac{2}{9}$
+    \item $\dfrac{19}{80}$
+    \item $\dfrac{20}{81}$
+    \item $\dfrac{1}{4}$
+    \item $\dfrac{7}{27}$
+  \end{enumerate}
+\end{enumerate}
+
+\end{document}
