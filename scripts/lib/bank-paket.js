@@ -151,7 +151,7 @@ function paketPage({ site, set, comp }) {
 // ------------------------------------------------------------------ printable pages
 // Same A4 layout and watermark as the book's print pages (print-image.js); the last
 // section names every source and its licence, and each problem carries its source.
-function printSheet({ site, heading, kicker, items, sources, rel, komp = null }) {
+function printSheet({ site, heading, kicker, items, sources, rel, komp = null, qrHref = '', qrUrl = '' }) {
   const soal = items.map((p, i) => `<li class="pp-soal">
       <div class="soal-num"><span class="num">${i + 1}</span>${stars(p.klas.bintang)}${p.klas.jenis === 'uraian' ? '<span class="pen">✒</span>' : ''}</div>
       <div class="soal-body">${p.statementHtml.replace(/\{\{ROOT\}\}/g, rel)}<p class="pp-src">${e((p.meta.sumber || {}).label || '')}</p></div>
@@ -177,7 +177,7 @@ function printSheet({ site, heading, kicker, items, sources, rel, komp = null })
         <p class="pp-cover-for" data-cover-name hidden></p>
       </div>
     </template>
-    <div class="sheet" data-ps-sheet>
+    <div class="sheet" data-ps-sheet${qrHref ? ` data-qr-href="${e(qrHref)}"` : ''}${qrUrl ? ` data-qr-url="${e(qrUrl)}"` : ''}>
       <div class="pp-running"><span>${e(site.title)}</span><span class="pp-running-komp">${komp ? Logos.html(komp, rel, 'komp-logo-xs') : ''}${e(kicker)}</span></div>
       <header class="bab-head"><div class="bab-head-text"><span class="bab-label">${e(kicker)}</span><h1 data-ps-heading>${e(heading)}</h1></div></header>
       <h2 class="section-title"><span class="section-num">★</span>Soal</h2>
@@ -209,18 +209,24 @@ function printToolbar(backHref, items = []) {
       <a href="${backHref}">‹ Kembali</a>
       <label data-opt-hints-wrap${hasHints ? '' : ' hidden'}><input type="checkbox" data-opt-hints checked> Sertakan petunjuk</label>
       <label data-opt-solutions-wrap data-has="${hasSol ? 1 : 0}" hidden><input type="checkbox" data-opt-solutions checked> Sertakan solusi</label>
-      <label>Nama pada tanda air <input type="text" data-print-name maxlength="40" placeholder="misalnya nama sekolah"></label>
+      <label>Untuk <input type="text" data-print-name maxlength="40" placeholder="opsional, tampil di sampul"></label>
       <button type="button" class="btn" data-print>Cetak / Simpan PDF</button>
-      <span class="print-tip">Setiap halaman dicetak sebagai gambar dengan tanda air, nomor cetak unik, dan sumber soalnya.</span>
+      <span class="print-tip">Setiap halaman dicetak sebagai gambar dengan kode QR menuju halaman kompetisi dan sumber soalnya.</span>
       <span class="print-status" data-print-status hidden></span>
     </div>`;
 }
 function paketPrintPage({ site, set, comp }) {
   const rel = '../../../';
   const heading = paketTitle(set, comp);
+  const base = siteBaseUrl(site);
+  const qrUrl = base ? `${base}bank/paket/${encodeURIComponent(set.key)}/index.html` : '';
   return layout({
-    site, rel, print: true, title: `Cetak: ${heading}`, bodyClass: 'print-view',
-    body: printToolbar('index.html', set.list) + printSheet({ site, heading, kicker: set.k || 'Paket soal', items: set.list, sources: sourcesOf(set.list), rel, komp: set.k || null }),
+    site, rel, print: true, title: `Cetak: ${heading}`, bodyClass: 'print-view bank-print',
+    body: printToolbar('index.html', set.list) + printSheet({
+      site, heading, kicker: set.k || 'Paket soal', items: set.list,
+      sources: sourcesOf(set.list), rel, komp: set.k || null,
+      qrHref: 'index.html', qrUrl,
+    }),
   });
 }
 
