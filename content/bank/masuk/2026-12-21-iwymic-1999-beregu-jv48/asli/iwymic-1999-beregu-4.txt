@@ -1,0 +1,10 @@
+(a) Show how to dissect a square into $1999$ squares which may have different sizes.
+(b) Dissect the first two shapes in the diagram below into ten or fewer pieces which can be reassembled to form the third shape.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw[gbA] (0,0) grid (8,8);
+  \fill[white] (3,3) rectangle (5,5);
+  \draw[thick] (0,0) rectangle (8,8);
+  \draw[thick] (3,3) rectangle (5,5);
+\end{tikzpicture}
+\end{center}
