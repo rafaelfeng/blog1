@@ -1,0 +1,23 @@
+In the adjoining figure $AB$ and $BC$ are adjacent sides of square $ABCD$; $M$ is the midpoint of $AB$; $N$ is the midpoint of $BC$; and $AN$ and $CM$ intersect at $O$. The ratio of the area of $AOCD$ to the area of $ABCD$ is
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (2,0);
+  \coordinate (C) at (2,2);
+  \coordinate (D) at (0,2);
+  \coordinate (M) at (1,0);
+  \coordinate (N) at (2,1);
+  \coordinate (O) at (4/3,2/3);
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (A) -- (N);
+  \draw[thick] (C) -- (M);
+  \fill (A) circle (1.6pt) node[below left] {$A$};
+  \fill (B) circle (1.6pt) node[below right] {$B$};
+  \fill (C) circle (1.6pt) node[above right] {$C$};
+  \fill (D) circle (1.6pt) node[above left] {$D$};
+  \fill (M) circle (1.6pt) node[below] {$M$};
+  \fill (N) circle (1.6pt) node[right] {$N$};
+  \fill (O) circle (1.6pt) node[above right] {$O$};
+\end{tikzpicture}
+\end{center}
+\choices{$\frac{5}{6}$}{$\frac{3}{4}$}{$\frac{2}{3}$}{$\frac{\sqrt{3}}{2}$}{$\frac{\sqrt{3}-1}{2}$}

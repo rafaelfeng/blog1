@@ -1,0 +1,40 @@
+% ---
+% id: ahsme-1975-28
+% status: tinjau
+% sumber:
+%   label: AHSME 1975/28
+%   kompetisi: AHSME
+%   tahun: 1975
+%   nomor: '28'
+%   negara: Amerika Serikat
+%   atribusi: AHSME 1975
+%   lisensi: CC
+%   asal: masuk/2026-12-21-ahsme-1975-qapy/tempel.tex
+%   ditambahkan: '2026-12-21'
+% asli: content/bank/masuk/2026-12-21-ahsme-1975-qapy/asli/ahsme-1975-28.txt
+% ---
+\begin{problem}
+In $\triangle ABC$ shown in the adjoining figure, $M$ is the midpoint of side $BC$, $AB=12$ and $AC=16$. Points $E$ and $F$ are taken on $AC$ and $AB$, respectively, and lines $EF$ and $AM$ intersect at $G$. If $AE=2AF$ then $\frac{EG}{GF}$ equals
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (12,0);
+ \coordinate (C) at (8,{8*sqrt(3)});
+ \coordinate (M) at (10,{4*sqrt(3)});
+ \coordinate (F) at (3,0);
+ \coordinate (E) at (3,{3*sqrt(3)});
+ \coordinate (G) at (3,{6*sqrt(3)/5});
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick, gbA, dashed] (A) -- (M);
+ \draw[thick] (E) -- (F);
+ \fill (A) circle (1.6pt) node[below] {$A$};
+ \fill (B) circle (1.6pt) node[below] {$B$};
+ \fill (C) circle (1.6pt) node[above] {$C$};
+ \fill (M) circle (1.6pt) node[right] {$M$};
+ \fill (E) circle (1.6pt) node[left] {$E$};
+ \fill (F) circle (1.6pt) node[below] {$F$};
+ \fill (G) circle (1.6pt) node[right] {$G$};
+\end{tikzpicture}
+\end{center}
+\choices{$\frac{3}{2}$}{$\frac{4}{3}$}{$\frac{5}{4}$}{$\frac{6}{5}$}{$\text{not enough information to solve the problem}$}
+\end{problem}
