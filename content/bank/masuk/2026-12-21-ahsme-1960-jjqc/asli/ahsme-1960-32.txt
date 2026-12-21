@@ -1,0 +1,34 @@
+In this figure, the center of the circle is $O$. $AB \perp BC$, $ADOE$ is a straight line, $AP = AD$, and $AB$ has a length twice the radius. Then:
+
+  \begin{center}
+  \begin{tikzpicture}[scale=1.1]
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (-4.4721,0);
+    \coordinate (D) at (-2,0);
+    \coordinate (E) at (2,0);
+    \coordinate (B) at (-0.8944,-1.7889);
+    \coordinate (C) at (0.8944,1.7889);
+    \coordinate (P) at (-2.261,-1.1056);
+    \draw (O) circle (2);
+    \draw (A)--(E);
+    \draw (A)--(B)--(C);
+    \fill (A) circle (1.5pt) (B) circle (1.5pt) (C) circle (1.5pt)
+          (D) circle (1.5pt) (E) circle (1.5pt) (O) circle (1.5pt)
+          (P) circle (1.5pt);
+    \node[left] at (A) {$A$};
+    \node[above left] at (D) {$D$};
+    \node[below] at (O) {$O$};
+    \node[right] at (E) {$E$};
+    \node[below] at (B) {$B$};
+    \node[above right] at (C) {$C$};
+    \node[below left] at (P) {$P$};
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=\alph*.]
+    \item $AP^2 = PB \times AB$
+    \item $AP \times DO = PB \times AD$
+    \item $AB^2 = AD \times DE$
+    \item $AB \times AD = OB \times AO$
+    \item none of these
+  \end{enumerate}
