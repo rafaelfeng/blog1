@@ -1,0 +1,12 @@
+Garis $AB$ menyinggung lingkaran kecil yang terletak di dalam lingkaran besar. Panjang garis $AB$ adalah $32\sqrt{2}$ cm. Hitunglah luas daerah yang diarsir pada gambar tersebut!
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \fill[gbB!20, even odd rule] (0,0) circle (3) (0,0) circle (2);
+  \draw[thick] (0,0) circle (3);
+  \draw[thick] (0,0) circle (2);
+  \draw[thick] (-2.236,2) -- (2.236,2);
+  \fill (-2.236,2) circle (1.6pt) node[above left] {$A$};
+  \fill (2.236,2) circle (1.6pt) node[above right] {$B$};
+  \fill (0,0) circle (1.6pt);
+\end{tikzpicture}
+\end{center}

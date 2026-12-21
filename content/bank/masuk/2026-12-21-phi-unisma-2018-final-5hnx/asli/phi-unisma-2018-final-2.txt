@@ -1,0 +1,22 @@
+$AB$ adalah diameter lingkaran. $AD$ dan $BC$ merupakan garis singgung sejajar. $BD$ dan $AC$ garis yang berpotongan pada lingkaran. Jika panjang $AD = x$ dan $BC = y$, maka panjang $AB$ adalah ....
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (-3,0);
+  \coordinate (B) at (3,0);
+  \coordinate (P) at (1,2.828);
+  \coordinate (C) at (3,4.243);
+  \coordinate (D) at (-3,8.485);
+  \draw[thick] (O) circle (3);
+  \draw[thick] (A) -- (B);
+  \draw[thick] (A) -- (D);
+  \draw[thick] (B) -- (C);
+  \draw[thick] (A) -- (C);
+  \draw[thick] (B) -- (D);
+  \fill (A) circle (1.6pt) node[below left] {$A$};
+  \fill (B) circle (1.6pt) node[below right] {$B$};
+  \fill (D) circle (1.6pt) node[above left] {$D$};
+  \fill (C) circle (1.6pt) node[above right] {$C$};
+  \fill (O) circle (1.6pt) node[below] {$O$};
+\end{tikzpicture}
+\end{center}
