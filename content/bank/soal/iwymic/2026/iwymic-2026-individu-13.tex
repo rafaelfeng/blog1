@@ -19,38 +19,37 @@ A \(2\times 2026\) rectangular board is tiled completely by using \(2026\) ident
 
 \begin{center}
 \begin{tikzpicture}[
-    x=1.0cm, y=0.9cm,
-    gridline/.style={draw=black!60, line width=1pt},
-    extline/.style={draw=black!55, line width=0.9pt, dash pattern=on 3.5pt off 3.5pt},
-    highlight/.style={draw=black, line width=2.2pt, line join=miter}
+x=1.0cm, y=0.9cm,
+gridline/.style={draw=black!60, line width=1pt},
+extline/.style={draw=black!55, line width=0.9pt, dash pattern=on 3.5pt off 3.5pt},
+highlight/.style={draw=black, line width=2.2pt, line join=miter}
 ]
-    % --- Left dashed extensions ---
-    \draw[extline] (-0.85, 0) -- (0, 0);
-    \draw[extline] (-0.85, 1) -- (0, 1);
-    \draw[extline] (-0.85, 2) -- (0, 2);
+% Left dashed extensions
+\draw[extline] (-0.85, 0) -- (0, 0);
+\draw[extline] (-0.85, 1) -- (0, 1);
+\draw[extline] (-0.85, 2) -- (0, 2);
 
-    % --- Right dashed extensions ---
-    \draw[extline] (6, 0) -- (6.85, 0);
-    \draw[extline] (6, 1) -- (6.85, 1);
-    \draw[extline] (6, 2) -- (6.85, 2);
+% Right dashed extensions
+\draw[extline] (6, 0) -- (6.85, 0);
+\draw[extline] (6, 1) -- (6.85, 1);
+\draw[extline] (6, 2) -- (6.85, 2);
 
-    % --- Grey grid lines for the 2x6 board ---
-    % Outer horizontal borders
-    \draw[gridline] (0, 0) -- (6, 0);
-    \draw[gridline] (0, 2) -- (6, 2);
+% Outer horizontal borders
+\draw[gridline] (0, 0) -- (6, 0);
+\draw[gridline] (0, 2) -- (6, 2);
 
-    % Middle horizontal segments (skipping the highlighted vertical dominoes in cols 3 & 4)
-    \draw[gridline] (0, 1) -- (2, 1);
-    \draw[gridline] (2, 1) -- (6, 1);
+% Middle horizontal segments (excluding highlighted vertical dominoes)
+\draw[gridline] (0, 1) -- (2, 1);
+\draw[gridline] (2, 1) -- (6, 1);
 
-    % Vertical grid lines
-    \foreach \x in {0, 1, 2, 4, 5, 6} {
-        \draw[gridline] (\x, 0) -- (\x, 2);
-    }
+% Vertical grid lines
+\foreach \x in {0, 1, 2, 4, 5, 6} {
+\draw[gridline] (\x, 0) -- (\x, 2);
+}
 
-    % --- Highlighted adjacent vertical dominoes (columns 3 and 4) ---
-    \draw[highlight] (2, 0) rectangle (4, 2);
-    \draw[highlight] (3, 0) -- (3, 2);
+% Highlighted adjacent vertical dominoes
+\draw[highlight] (2, 0) rectangle (4, 2);
+\draw[highlight] (3, 0) -- (3, 2);
 \end{tikzpicture}
 \end{center}
 \end{problem}
