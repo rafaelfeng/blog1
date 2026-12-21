@@ -1,0 +1,35 @@
+% ---
+% id: iwymic-2021-beregu-8
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2021 Beregu/8
+%   kompetisi: IWYMIC
+%   tahun: 2021
+%   peserta: beregu
+%   nomor: '8'
+%   negara: International
+%   atribusi: IWYMIC 2021
+%   lisensi: CC
+%   asal: masuk/2026-12-21-iwymic-2021-beregu-yib3/tempel.tex
+%   ditambahkan: '2026-12-21'
+% asli: content/bank/masuk/2026-12-21-iwymic-2021-beregu-yib3/asli/iwymic-2021-beregu-8.txt
+% ---
+\begin{problem}
+Let triangle $ABC$ be an acute triangle inscribed inside circle $O$. Let $P$ be a point outside $O$ such that $PB$ and $PC$ are both tangent to $O$. If $AP$ and $BC$ intersect at $D$ and $\dfrac{BD}{CD} = 5$, then what is the value of $\dfrac{AB}{AC}$?
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+ \coordinate (O) at (0,0);
+ \draw[thick] (O) circle (1.8);
+ \coordinate (B) at (-1.73,-0.5);
+ \coordinate (C) at (1.73,-0.5);
+ \coordinate (A) at (1.2,1.34);
+ \coordinate (P) at (0,-6.48);
+ \path[name path=ap] (A) -- (P);
+ \path[name path=bc] (B) -- (C);
+ \path[name intersections={of=ap and bc, by=D}];
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (P) -- (B) (P) -- (C) (A) -- (P);
+ \foreach \p/\a in {A/above right, B/left, C/right, D/above left, P/below} \fill (\p) circle (2pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

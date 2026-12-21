@@ -1,0 +1,27 @@
+% ---
+% id: iwymic-2021-beregu-6
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2021 Beregu/6
+%   kompetisi: IWYMIC
+%   tahun: 2021
+%   peserta: beregu
+%   nomor: '6'
+%   negara: International
+%   atribusi: IWYMIC 2021
+%   lisensi: CC
+%   asal: masuk/2026-12-21-iwymic-2021-beregu-yib3/tempel.tex
+%   ditambahkan: '2026-12-21'
+% asli: content/bank/masuk/2026-12-21-iwymic-2021-beregu-yib3/asli/iwymic-2021-beregu-6.txt
+% ---
+\begin{problem}
+Using four different colours, in how many ways can we paint the integers $1, 2, 3, \dots, 10$ such that every pair of integers whose difference is a prime number must have different colours?
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+ \foreach \x in {1,...,10} {
+ \draw[thick] (\x-1,0) rectangle (\x,1);
+ \node at (\x-0.5,0.5) {$\x$};
+ }
+\end{tikzpicture}
+\end{center}
+\end{problem}

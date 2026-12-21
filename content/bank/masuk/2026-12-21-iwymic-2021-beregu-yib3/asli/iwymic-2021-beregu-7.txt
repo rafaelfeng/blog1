@@ -1,0 +1,15 @@
+In the diagram below, $ABC$ is a triangle where $AB = 60\text{ cm}$ and $AC = 68\text{ cm}$. $PQRS$ is a square where $AP = 50\text{ cm}$, $AR = 46\text{ cm}$ and $Q$ is the mid-point of $BC$. What is the ratio of the area of $PQRS$ to the area of $ABC$?
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (4.5,0);
+  \coordinate (A) at (0.8,5.5);
+  \coordinate (P) at ($(A)!0.8333!(B)$);
+  \coordinate (R) at ($(A)!0.6765!(C)$);
+  \coordinate (Q) at ($(B)!0.5!(C)$);
+  \coordinate (S) at ($(P)+(R)-(Q)$);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (P) -- (Q) -- (R) -- (S) -- cycle;
+  \foreach \p/\a in {A/above, B/below left, C/below right, P/left, Q/below, R/right, S/above left} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}

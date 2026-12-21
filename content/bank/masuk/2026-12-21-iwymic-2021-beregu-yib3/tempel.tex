@@ -1,0 +1,113 @@
+\documentclass{article}
+\begin{document}
+\section*{IWYMIC 2021 Team Contest}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item Consider the `I' shaped diagram below:
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+  \foreach \dx/\s in {0/1, 4/2, 8/3, 12/4} {
+    \ifnum\s=1
+      \fill[gbB!20] (\dx,3) rectangle (\dx+3,4);
+    \fi
+    \ifnum\s=2
+      \fill[gbB!20] (\dx,0) rectangle (\dx+3,1);
+    \fi
+    \ifnum\s=3
+      \fill[gbB!20] (\dx+1,0) rectangle (\dx+2,4);
+    \fi
+    \ifnum\s=4
+      \fill[gbB!20] (\dx,3) rectangle (\dx+1,4);
+      \fill[gbB!20] (\dx+2,3) rectangle (\dx+3,4);
+      \fill[gbB!20] (\dx,0) rectangle (\dx+1,1);
+      \fill[gbB!20] (\dx+2,0) rectangle (\dx+3,1);
+    \fi
+    \draw[thick] (\dx,3) rectangle (\dx+3,4);
+    \draw[thick] (\dx+1,3) -- (\dx+1,4) (\dx+2,3) -- (\dx+2,4);
+    \draw[thick] (\dx+1,1) rectangle (\dx+2,3);
+    \draw[thick] (\dx+1,2) -- (\dx+2,2);
+    \draw[thick] (\dx,0) rectangle (\dx+3,1);
+    \draw[thick] (\dx+1,0) -- (\dx+1,1) (\dx+2,0) -- (\dx+2,1);
+  }
+\end{tikzpicture}
+\end{center}
+Each square is filled with exactly one number from the following eight numbers $-1, -1, -1, 0, 0, 1, 1$ and $1$ such that the sum of the numbers in each of the rows, column and four corners are all the same. How many ways are there to fill the diagram?
+
+\item Let $x$ and $y$ be real numbers such that:
+\[
+\begin{cases}
+x^2 + 5xy + y^2 = 7 \\
+x^2y + xy^2 = 2 \\
+x + y \ne 2
+\end{cases}
+\]
+Find all possible values of $x^2 + y^2$.
+
+\item Let $ABC$ be a triangle and $O$ be a point in its interior such that $\angle ABO = \angle CAO$, $\angle BAO = \angle BCO$ and $\angle BOC = 90^\circ$ as shown in the diagram below. If $AC = 2\text{ cm}$, then find the length, in cm, of $OC$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (A) at (0,0);
+  \coordinate (C) at (5,0);
+  \coordinate (B) at (2.2,4);
+  \coordinate (O) at (1.9,0.9);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (A) -- (O) (B) -- (O) (C) -- (O);
+  \foreach \p/\a in {A/below left, B/above, C/below right, O/below} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\item Find all four-digit integers $m$ that are less than $2021$ for which there exists a positive integer $n$ such that $m - n$ is a positive prime number and $mn$ is a perfect square.
+
+\item Points $A_1, A_2, \dots, A_{100}$ are on a line, in this order, such that $A_1A_2 = \dfrac{1}{1 \times 2}\text{ cm}$, $A_2A_3 = \dfrac{1}{2 \times 3}\text{ cm}$, $A_3A_4 = \dfrac{1}{3 \times 4}\text{ cm}$, $\dots$, $A_{99}A_{100} = \dfrac{1}{99 \times 100}\text{ cm}$. If the segment $A_mA_n$, where $1 \le m < n \le 100$, has a length of $\dfrac{1}{15}\text{ cm}$, then what is the largest possible value of $m + n$ that satisfies the given conditions?
+
+\item Using four different colours, in how many ways can we paint the integers $1, 2, 3, \dots, 10$ such that every pair of integers whose difference is a prime number must have different colours?
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+  \foreach \x in {1,...,10} {
+    \draw[thick] (\x-1,0) rectangle (\x,1);
+    \node at (\x-0.5,0.5) {$\x$};
+  }
+\end{tikzpicture}
+\end{center}
+
+\item In the diagram below, $ABC$ is a triangle where $AB = 60\text{ cm}$ and $AC = 68\text{ cm}$. $PQRS$ is a square where $AP = 50\text{ cm}$, $AR = 46\text{ cm}$ and $Q$ is the mid-point of $BC$. What is the ratio of the area of $PQRS$ to the area of $ABC$?
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (4.5,0);
+  \coordinate (A) at (0.8,5.5);
+  \coordinate (P) at ($(A)!0.8333!(B)$);
+  \coordinate (R) at ($(A)!0.6765!(C)$);
+  \coordinate (Q) at ($(B)!0.5!(C)$);
+  \coordinate (S) at ($(P)+(R)-(Q)$);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (P) -- (Q) -- (R) -- (S) -- cycle;
+  \foreach \p/\a in {A/above, B/below left, C/below right, P/left, Q/below, R/right, S/above left} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\item Let triangle $ABC$ be an acute triangle inscribed inside circle $O$. Let $P$ be a point outside $O$ such that $PB$ and $PC$ are both tangent to $O$. If $AP$ and $BC$ intersect at $D$ and $\dfrac{BD}{CD} = 5$, then what is the value of $\dfrac{AB}{AC}$?
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \coordinate (O) at (0,0);
+  \draw[thick] (O) circle (1.8);
+  \coordinate (B) at (-1.73,-0.5);
+  \coordinate (C) at (1.73,-0.5);
+  \coordinate (A) at (1.2,1.34);
+  \coordinate (P) at (0,-6.48);
+  \path[name path=ap] (A) -- (P);
+  \path[name path=bc] (B) -- (C);
+  \path[name intersections={of=ap and bc, by=D}];
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (P) -- (B) (P) -- (C) (A) -- (P);
+  \foreach \p/\a in {A/above right, B/left, C/right, D/above left, P/below} \fill (\p) circle (2pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\item A positive integer $n > 1$ is called an interesting number if it satisfies the property:
+If $p$ is a prime divisor of $n$, then $2p + 1$ is a divisor of $n$.
+Find the total number of positive divisors of the smallest interesting number.
+
+\item In how many different ways can we express $2021$ as a sum using the numbers $1, 2, 4, 8, 16, 32, 64, 128, 256, 512$ and $1024$, where it is only allowed to have up to two occurrences of any of these eleven numbers? The order of summation does not matter. For example, $2 + 1 + 1$ and $1 + 2 + 1$ are considered the same way to express $4$.
+\end{enumerate}
+\end{document}

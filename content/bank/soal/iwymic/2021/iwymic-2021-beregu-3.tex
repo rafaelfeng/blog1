@@ -1,0 +1,30 @@
+% ---
+% id: iwymic-2021-beregu-3
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2021 Beregu/3
+%   kompetisi: IWYMIC
+%   tahun: 2021
+%   peserta: beregu
+%   nomor: '3'
+%   negara: International
+%   atribusi: IWYMIC 2021
+%   lisensi: CC
+%   asal: masuk/2026-12-21-iwymic-2021-beregu-yib3/tempel.tex
+%   ditambahkan: '2026-12-21'
+% asli: content/bank/masuk/2026-12-21-iwymic-2021-beregu-yib3/asli/iwymic-2021-beregu-3.txt
+% ---
+\begin{problem}
+Let $ABC$ be a triangle and $O$ be a point in its interior such that $\angle ABO = \angle CAO$, $\angle BAO = \angle BCO$ and $\angle BOC = 90^\circ$ as shown in the diagram below. If $AC = 2\text{ cm}$, then find the length, in cm, of $OC$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+ \coordinate (A) at (0,0);
+ \coordinate (C) at (5,0);
+ \coordinate (B) at (2.2,4);
+ \coordinate (O) at (1.9,0.9);
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (A) -- (O) (B) -- (O) (C) -- (O);
+ \foreach \p/\a in {A/below left, B/above, C/below right, O/below} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

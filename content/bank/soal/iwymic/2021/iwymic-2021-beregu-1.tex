@@ -1,0 +1,47 @@
+% ---
+% id: iwymic-2021-beregu-1
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2021 Beregu/1
+%   kompetisi: IWYMIC
+%   tahun: 2021
+%   peserta: beregu
+%   nomor: '1'
+%   negara: International
+%   atribusi: IWYMIC 2021
+%   lisensi: CC
+%   asal: masuk/2026-12-21-iwymic-2021-beregu-yib3/tempel.tex
+%   ditambahkan: '2026-12-21'
+% asli: content/bank/masuk/2026-12-21-iwymic-2021-beregu-yib3/asli/iwymic-2021-beregu-1.txt
+% ---
+\begin{problem}
+Consider the `I' shaped diagram below:
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+ \foreach \dx/\s in {0/1, 4/2, 8/3, 12/4} {
+ \ifnum\s=1
+ \fill[gbB!20] (\dx,3) rectangle (\dx+3,4);
+ \fi
+ \ifnum\s=2
+ \fill[gbB!20] (\dx,0) rectangle (\dx+3,1);
+ \fi
+ \ifnum\s=3
+ \fill[gbB!20] (\dx+1,0) rectangle (\dx+2,4);
+ \fi
+ \ifnum\s=4
+ \fill[gbB!20] (\dx,3) rectangle (\dx+1,4);
+ \fill[gbB!20] (\dx+2,3) rectangle (\dx+3,4);
+ \fill[gbB!20] (\dx,0) rectangle (\dx+1,1);
+ \fill[gbB!20] (\dx+2,0) rectangle (\dx+3,1);
+ \fi
+ \draw[thick] (\dx,3) rectangle (\dx+3,4);
+ \draw[thick] (\dx+1,3) -- (\dx+1,4) (\dx+2,3) -- (\dx+2,4);
+ \draw[thick] (\dx+1,1) rectangle (\dx+2,3);
+ \draw[thick] (\dx+1,2) -- (\dx+2,2);
+ \draw[thick] (\dx,0) rectangle (\dx+3,1);
+ \draw[thick] (\dx+1,0) -- (\dx+1,1) (\dx+2,0) -- (\dx+2,1);
+ }
+\end{tikzpicture}
+\end{center}
+Each square is filled with exactly one number from the following eight numbers $-1, -1, -1, 0, 0, 1, 1$ and $1$ such that the sum of the numbers in each of the rows, column and four corners are all the same. How many ways are there to fill the diagram?
+\end{problem}

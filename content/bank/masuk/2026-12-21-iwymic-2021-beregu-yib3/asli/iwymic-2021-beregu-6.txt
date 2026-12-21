@@ -1,0 +1,9 @@
+Using four different colours, in how many ways can we paint the integers $1, 2, 3, \dots, 10$ such that every pair of integers whose difference is a prime number must have different colours?
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+  \foreach \x in {1,...,10} {
+    \draw[thick] (\x-1,0) rectangle (\x,1);
+    \node at (\x-0.5,0.5) {$\x$};
+  }
+\end{tikzpicture}
+\end{center}
