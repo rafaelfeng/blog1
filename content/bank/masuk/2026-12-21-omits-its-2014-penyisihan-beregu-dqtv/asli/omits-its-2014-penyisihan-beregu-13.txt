@@ -1,0 +1,12 @@
+Misalkan $f(n)$ menyatakan nilai minimum dari
+\[
+\bigl[(n+1)^{x_1 - 1} + (n+1)^{x_2 - 1} + \dots + (n+1)^{x_n - 1} - 1\bigr](n+1)^{x_1 + x_2 + \dots + x_n}.
+\]
+Maka nilai dari $f(1) \times f(18) \times f(52)$ adalah \dots
+\begin{enumerate}[label=\alph*.]
+  \item $-\dfrac{3}{2014}$
+  \item $-\dfrac{2}{2014}$
+  \item $-\dfrac{1}{2014}$
+  \item $0$
+  \item $\dfrac{1}{2014}$
+\end{enumerate}
