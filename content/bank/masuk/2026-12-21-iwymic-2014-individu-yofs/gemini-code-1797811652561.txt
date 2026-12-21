@@ -1,0 +1,67 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,tikz,enumitem}
+\begin{document}
+
+\section*{IWYMIC 2014 Individual Contest}
+
+\begin{enumerate}[label={[\arabic*]}, widest=15, leftmargin=*, itemsep=1em]
+
+\item A two-digit number $x$ is twice another two-digit number $y$. The sum of the digits of $x$ is equal to one of the digits of $y$ and the difference between the digits of $x$ is equal to the other digit of $y$. What is the maximum value of $y$?
+
+\item What is the difference when $1234567891\times 1234567896\times 1234567898$ is subtracted from $1234567899\times 1234567894\times 1234567892$?
+
+\item In triangle $ABC$, $\angle CAB=18^\circ$ and $\angle BCA=24^\circ$. $E$ is a point on $CA$ such that $\angle CEB=60^\circ$ and $F$ is a point on $AB$ such that $\angle AEF=60^\circ$. What is the measure, in degrees, of $\angle BFC$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \coordinate (A) at (-3.912,3.523);
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (4,0);
+  \coordinate (E) at (-0.196,1.868);
+  \coordinate (F) at (-1.236,1.113);
+
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (B) -- (E) -- (F) -- (C);
+
+  \node[above left] at (A) {$A$};
+  \node[below] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[above right] at (E) {$E$};
+  \node[below left] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+
+\item The real numbers $x$, $y$ and $z$ are such that $x-7y+8z=4$ and $8x+4y-z=7$. What is the maximum value of $x^2-y^2+z^2$?
+
+\item In triangle $ABC$, $\angle CAB=\angle BCA=45^\circ$. $L$ is the midpoint of $BC$ and $P$ is a point on $CA$ such that $BP$ is perpendicular to $AL$. If $CP=\sqrt{2}\text{ cm}$, what is the length, in cm, of $AB$?
+
+\item If $x$, $y$ and $z$ are three consecutive positive integers such that
+\[
+\frac{x}{y}+\frac{y}{z}+\frac{z}{x}+\frac{y}{x}+\frac{x}{z}+\frac{z}{y}
+\]
+is an integer, what is the value of $x+y+z$?
+
+\item The real numbers $x$ and $y$ are such that $x^3+y^3=1957$ and $(x+y)(x+1)(y+1)=2014$. What is the value of $x+y$?
+
+\item In the parallelogram $ABCD$, $\angle BAD=60^\circ$. $E$ is the midpoint of $BC$ and $F$ is the midpoint of $CD$. $BD$ intersects $AE$ at $M$ and $AF$ at $N$. If $AB=15\text{ cm}$ and $AD=8\text{ cm}$, what is the length, in cm, of $MN$?
+
+\item In how many different ways can eight children (including Anna, Bert and Cody) be seated at a round table, if Anna must be next to Bert and Anna must not be sitting next to Cody? Seating arrangements in the same clockwise order are not considered to be different.
+
+\item What is the largest integer $n$ such that
+\[
+\left(\frac{21}{n}-2\right)^2-2\left(\frac{21}{n}-2\right)=n+42?
+\]
+
+\item Consider all the positive integers up to $10000000000$ in which every digit is $0$ or $2$. What is the total number of $0$s among their digits?
+
+\item $A$, $B$, $C$ and $D$ are four points on a circle in that cyclic order. If $AD=BD=50\sqrt{3}\text{ cm}$, $AC=106.8\text{ cm}$ and $\angle CAD=30^\circ$, what is the length, in cm, of $BC$?
+
+\item On the blackboard are written the reciprocals of the first $2014$ positive integers. In a move, we may erase two numbers and replace them by the sum of their sum and their product. Eventually, only one number remains. What is the maximum value of this number?
+
+\item In triangle $ABC$, $\angle ABC=\angle ACB=30^\circ$. $O$ is a point such that $OA=OC=1\text{ cm}$ and $OB=2\text{ cm}$. Moreover, $\angle CAB=\angle CAO+\angle OAB$. What is the length, in cm, of $BC$?
+
+\item The Tower of Daejeon consists of $7$ disks of different sizes, arranged in increasing order of size from top to bottom on the first of three pegs. The task is to transfer the tower from the first peg to the third peg. In each move, the top disk from a peg may be transferred to the top of an adjacent peg. Thus transfers directly from the first peg to the third peg or vice versa are forbidden. A larger disk may never be on top of a smaller disk. What is the minimum number of moves required?
+
+\end{enumerate}
+
+\end{document}
