@@ -1,0 +1,16 @@
+A circle of radius $1\text{ cm}$ is drawn touching the three edges of an equilateral triangle. Starting from this circle, three infinite sequences of smaller circles are then drawn, one at each corner, such that each circle touches tangentially the previous circle and two of the edges of the triangle, as shown in the diagram below. What is the sum of the circumferences, in cm, of all the circles? (Take $\pi = 3.14$.)
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \coordinate (A) at (0,3);
+  \coordinate (B) at (-1.732,0);
+  \coordinate (C) at (1.732,0);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (0,1) circle (1);
+  \draw[thick] (0,2.333) circle (0.333);
+  \draw[thick] (0,2.778) circle (0.111);
+  \draw[thick] (-1.155,0.333) circle (0.333);
+  \draw[thick] (-1.540,0.111) circle (0.111);
+  \draw[thick] (1.155,0.333) circle (0.333);
+  \draw[thick] (1.540,0.111) circle (0.111);
+\end{tikzpicture}
+\end{center}

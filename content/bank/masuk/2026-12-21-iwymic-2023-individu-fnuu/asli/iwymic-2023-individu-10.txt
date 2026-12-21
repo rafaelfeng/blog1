@@ -1,0 +1,8 @@
+A V-Tromino is made up of three $1 \times 1$ squares, as diagrams shown below:
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw[thick] (0,0) -- (2,0) -- (2,1) -- (1,1) -- (1,2) -- (0,2) -- cycle;
+  \draw[thick] (1,0) -- (1,1) (0,1) -- (1,1);
+\end{tikzpicture}
+\end{center}
+All the V-Trominos must be aligned with the board cells. What is the minimum number of the V-Trominos needed to be placed on an $8 \times 8$ board so that one cannot fit a $2 \times 2$ square in the remaining space?

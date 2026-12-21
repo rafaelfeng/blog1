@@ -1,0 +1,20 @@
+In triangle $ABC$, $M$ is the midpoint of $BC$. We draw the circle with centre $O$ that passes through the points $A$ and $C$ and is tangent to the line $AM$. The extension of $BA$ intersects the circle at $D$ and the extension of $CD$ intersects the extension of $MA$ at $P$, as shown in the diagram below. Prove that $OP \perp BC$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (B) at (-2.4,0);
+  \coordinate (M) at (0,0);
+  \coordinate (C) at (2.4,0);
+  \coordinate (A) at (0.8,2.4);
+  \coordinate (O) at (2.8,1.5);
+  \path let \p1 = ($(A)-(O)$) in node[draw, thick, circle, minimum size=2*veclen(\x1,\y1)] (circ) at (O) {};
+  \path[name path=circpath] (circ);
+  \path[name path=ba] (B) -- ($(B)!2.5!(A)$);
+  \path[name intersections={of=ba and circpath, by={D,A2}}];
+  \path[name path=cd] (C) -- ($(C)!2.2!(D)$);
+  \path[name path=ma] (M) -- ($(M)!2.8!(A)$);
+  \path[name intersections={of=cd and ma, by=P}];
+  \draw[thick] (B) -- (C) (B) -- (D) (M) -- (P) (C) -- (P) (A) -- (C);
+  \draw[thick] (P) -- (P |- C);
+  \foreach \p/\a in {B/below left, M/below, C/below, A/above left, D/above left, P/above, O/right} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
