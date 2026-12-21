@@ -1,0 +1,22 @@
+Perhatikan gambar di bawah ini.
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (120:1.6);
+  \coordinate (B) at (30:1.6);
+  \coordinate (C) at (-60:1.6);
+  \coordinate (D) at (-150:1.6);
+  \coordinate (P) at (150:1.6);
+  \coordinate (Q) at (60:1.6);
+  \coordinate (R) at (-30:1.6);
+  \coordinate (S) at (-120:1.6);
+  \fill[gray!35] (A) -- (B) -- (C) -- (D) -- cycle;
+  \fill[gray!35] (P) -- (Q) -- (R) -- (S) -- cycle;
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (P) -- (Q) -- (R) -- (S) -- cycle;
+  \draw[dashed] (O) -- (A) (O) -- (P);
+  \node at (135:0.75) {$30^\circ$};
+  \foreach \p/\a in {O/below right, A/above left, B/above right, C/below right, D/below left, P/left, Q/above, R/right, S/below} \fill (\p) circle (1.3pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+Diberikan dua buah persegi identik $ABCD$ dan $PQRS$ yang sepusat di $O$. Jika panjang sisi persegi adalah $1$ satuan, $\angle AOP = 30^\circ$, dan luas daerah yang diarsir adalah $k$, maka nilai dari $9k^2$ adalah \dots

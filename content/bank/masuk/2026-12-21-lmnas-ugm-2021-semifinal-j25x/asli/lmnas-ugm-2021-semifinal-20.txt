@@ -1,0 +1,9 @@
+Diketahui $P$ menyatakan hasil kali semua bilangan real tak nol $c$ yang mengakibatkan sistem persamaan
+\begin{align*}
+(x_1 + c)^2 + (x_2 - c)^2 &= 2(x_1 x_2 + c^2 + c + 1) \\
+(x_2 + c)^2 + (x_3 - c)^2 &= 2(x_2 x_3 + c^2 + c + 1) \\
+&\;\,\vdots \\
+(x_{31} + c)^2 + (x_{32} - c)^2 &= 2(x_{31} x_{32} + c^2 + c + 1) \\
+(x_{32} + c)^2 + (x_1 - c)^2 &= 2(x_{32} x_1 + c^2 + c + 1)
+\end{align*}
+memiliki solusi bilangan real $(x_1, x_2, \dots, x_{32})$. Nilai $\displaystyle\binom{31}{15} P$ adalah \dots
