@@ -1,0 +1,38 @@
+Isosceles $\triangle ABC$ has equal side lengths $AB$ and $BC$. In the figure below, segments are drawn parallel to $\overline{AC}$ so that the shaded portions of $\triangle ABC$ have the same area. The heights of the two unshaded portions are $11$ and $5$ units, respectively. What is the height $h$ of $\triangle ABC$?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.35]
+    
+    \filldraw[fill=gray!30, draw=black] (1.5,3)--(8.5,3)--(10,0)--(0,0)--cycle;
+    \draw[very thick] (0,0)--(10,0)--(5,10)--cycle;
+    \draw[dashed, gray] (5,10)--(5,6.8) (5,3)--(5,5.2);
+    \node[font=\footnotesize] at (5,6) {$11$};
+    \node[below, font=\scriptsize] at (0,0) {$A$};
+    \node[below, font=\scriptsize] at (10,0) {$C$};
+    \node[above, font=\scriptsize] at (5,10) {$B$};
+    \fill (0,0) circle (3pt) (5,10) circle (3pt) (10,0) circle (3pt);
+
+    
+    \filldraw[fill=gray!30, draw=black] (19.3,3.6)--(25.7,3.6)--(22.5,10)--cycle;
+    \draw[very thick] (17.5,0)--(27.5,0)--(22.5,10)--cycle;
+    \draw[dashed, gray] (22.5,1.2)--(22.5,0) (22.5,2.6)--(22.5,3.6);
+    \node[font=\footnotesize] at (22.5,1.9) {$5$};
+    \node[below, font=\scriptsize] at (17.5,0) {$A$};
+    \node[below, font=\scriptsize] at (27.5,0) {$C$};
+    \node[above, font=\scriptsize] at (22.5,10) {$B$};
+    \fill (17.5,0) circle (3pt) (27.5,0) circle (3pt) (22.5,10) circle (3pt);
+
+    
+    \draw[dashed, gray] (5,10)--(22.5,10) (10,0)--(17.5,0);
+    \draw[dashed, gray] (13.75,4.2)--(13.75,0) (13.75,5.8)--(13.75,10);
+    \node[font=\footnotesize] at (13.75,5) {$h$};
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=(\Alph*)]
+    \item $14.6$
+    \item $14.8$
+    \item $15$
+    \item $15.2$
+    \item $15.4$
+  \end{enumerate}

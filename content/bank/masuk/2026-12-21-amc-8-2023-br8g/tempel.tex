@@ -1,0 +1,520 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb, enumitem, tikz}
+
+\begin{document}
+
+\section*{AMC 8 2023}
+
+\begin{enumerate}
+  \item[\textbf{1.}] What is the value of $(8 \times 4 + 2) - (8 + 4 \times 2)$?
+  \begin{enumerate}[label=(\Alph*)]
+    \item $0$
+    \item $6$
+    \item $10$
+    \item $18$
+    \item $24$
+  \end{enumerate}
+
+  \item[\textbf{2.}] A square piece of paper is folded twice into four equal quarters, as shown below, then cut along the dashed line. When unfolded, the paper will match which of the following figures?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.075]
+    % Unfolded square
+    \filldraw[fill=gray!60, draw=black] (0,0) rectangle (29,29);
+    \draw[->, very thick] (36,14.5) -- (54,14.5);
+
+    % Half-folded square with fold crease
+    \filldraw[fill=gray!60, draw=black] (61,22) -- (63,22) -- (63,6) -- cycle;
+    \fill[gray!25] (63,6) rectangle (80,23);
+    \draw (63,6) -- (63,23) -- (68,23) -- (69,12) -- (80,6) -- cycle;
+    \filldraw[fill=gray!60, draw=black] (69,12) -- (69,27) -- (67,28) -- cycle;
+    \filldraw[fill=white, draw=black] (69,12) -- (69,29) -- (80,23) -- (80,6) -- cycle;
+    \draw[->, very thick] (87,14.5) -- (105,14.5);
+
+    % Quarter-folded square with cut line
+    \filldraw[fill=gray!25, draw=black] (112,6) rectangle (129,23);
+    \draw[dashed, thick] (120.5,6) -- (129,14.5);
+    \draw[thick] (111.7,6.7) -- (111.7,23.3) -- (128.3,23.3);
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.075]
+    % (A)
+    \node at (2,55) {\textbf{(A)}};
+    \filldraw[fill=gray!60, draw=black] (7,31)--(13,31)--(19.5,37)--(26,31)--(32,31)--(32,37)--(26,43.5)--(32,50)--(32,56)--(26,56)--(19.5,50)--(13,56)--(7,56)--(7,50)--(13,43.5)--(7,37)--cycle;
+
+    % (B)
+    \node at (44,55) {\textbf{(B)}};
+    \filldraw[fill=gray!60, draw=black] (49,31)--(55,31)--(61.5,37)--(68,31)--(74,31)--(74,56)--(68,56)--(61.5,50)--(55,56)--(49,56)--cycle;
+
+    % (C)
+    \node at (86,55) {\textbf{(C)}};
+    \filldraw[fill=gray!60, draw=black] (91,31) rectangle (116,56);
+    \filldraw[fill=white, draw=black] (97.25,37.25) rectangle (109.75,49.75);
+
+    % (D)
+    \node at (2,24) {\textbf{(D)}};
+    \filldraw[fill=gray!60, draw=black] (7,0) rectangle (32,25);
+    \filldraw[fill=white, draw=black] (13.25,12.5)--(25.75,12.5)--(19.5,18.75)--cycle;
+
+    % (E)
+    \node at (44,24) {\textbf{(E)}};
+    \filldraw[fill=gray!60, draw=black] (49,0) rectangle (74,25);
+    \filldraw[fill=white, draw=black] (55.25,12.5)--(61.5,6.25)--(67.75,12.5)--(61.5,18.75)--cycle;
+  \end{tikzpicture}
+  \end{center}
+
+  \item[\textbf{3.}] Wind chill is a measure of how cold people feel when exposed to wind outside. A good estimate for wind chill can be found using this calculation:
+  \[
+    (\text{wind chill}) = (\text{air temperature}) - 0.7 \times (\text{wind speed}),
+  \]
+  where temperature is measured in degrees Fahrenheit $(^{\circ}\text{F})$ and the wind speed is measured in miles per hour (mph). Suppose the air temperature is $36^{\circ}\text{F}$ and the wind speed is $18$ mph. Which of the following is closest to the approximate wind chill?
+  \begin{enumerate}[label=(\Alph*)]
+    \item $18$
+    \item $23$
+    \item $28$
+    \item $32$
+    \item $35$
+  \end{enumerate}
+
+  \item[\textbf{4.}] The numbers from $1$ to $49$ are arranged in a spiral pattern on a square grid, beginning at the center. The first few numbers have been entered into the grid below. Consider the four numbers that will appear in the shaded squares, on the same diagonal as the number $7$. How many of these four numbers are prime?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.65]
+    \fill[gray!50] (4,0) rectangle (5,1);
+    \fill[gray!50] (3,1) rectangle (4,2);
+    \fill[gray!50] (1,3) rectangle (2,4);
+    \fill[gray!50] (0,4) rectangle (1,5);
+    \draw[gray] (0,0) grid (7,7);
+    \draw[very thick] (4,4)--(3,4)--(3,3)--(5,3)--(5,5)--(2,5)--(2,2)--(6,2)--(6,6)--(1,6)--(1,1)--(7,1)--(7,7)--(0,7)--(0,0)--(7,0);
+    \node at (3.5,3.5) {$1$};
+    \node at (4.5,3.5) {$2$};
+    \node at (4.5,4.5) {$3$};
+    \node at (3.5,4.5) {$4$};
+    \node at (2.5,4.5) {$5$};
+    \node at (2.5,3.5) {$6$};
+    \node at (2.5,2.5) {$7$};
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=(\Alph*)]
+    \item $0$
+    \item $1$
+    \item $2$
+    \item $3$
+    \item $4$
+  \end{enumerate}
+
+  \item[\textbf{5.}] A lake contains $250$ trout, along with a variety of other fish. When a marine biologist catches and releases a sample of $180$ fish from the lake, $30$ are identified as trout. Assume that the ratio of trout to the total number of fish is the same in both the sample and the lake. How many fish are there in the lake?
+  \begin{enumerate}[label=(\Alph*)]
+    \item $1250$
+    \item $1500$
+    \item $1750$
+    \item $1800$
+    \item $2000$
+  \end{enumerate}
+
+  \item[\textbf{6.}] The digits $2$, $0$, $2$, and $3$ are placed in the expression below, one digit per box. What is the maximum possible value of the expression?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.8]
+    \draw[dashed] (0,0) rectangle (1,1);
+    \draw[dashed] (1.2,0.75) rectangle (1.7,1.25);
+    \node at (2.3,0.4) {\LARGE $\times$};
+    \draw[dashed] (2.9,0) rectangle (3.9,1);
+    \draw[dashed] (4.1,0.75) rectangle (4.6,1.25);
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=(\Alph*)]
+    \item $0$
+    \item $8$
+    \item $9$
+    \item $16$
+    \item $18$
+  \end{enumerate}
+
+  \item[\textbf{7.}] A rectangle, with sides parallel to the $x$-axis and $y$-axis, has opposite vertices located at $(15, 3)$ and $(16, 5)$. A line is drawn through points $A(0, 0)$ and $B(3, 1)$. Another line is drawn through points $C(0, 10)$ and $D(2, 9)$. How many points on the rectangle lie on at least one of the two lines?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.45]
+    \draw[gray!60] (0,0) grid (17,11);
+    \draw[->, thick] (-0.5,0) -- (17.5,0);
+    \draw[->, thick] (0,-0.5) -- (0,11.5);
+    \foreach \x in {1,...,16} {
+      \draw (\x,-0.15) -- (\x,0.15);
+      \node[below, font=\tiny] at (\x,-0.15) {$\x$};
+    }
+    \foreach \y in {1,...,10} {
+      \draw (-0.15,\y) -- (0.15,\y);
+      \node[left, font=\tiny] at (-0.15,\y) {$\y$};
+    }
+    \fill (0,0) circle (3pt) node[above right, font=\scriptsize] {$A$};
+    \fill (3,1) circle (3pt) node[above right, font=\scriptsize] {$B$};
+    \fill (0,10) circle (3pt) node[above right, font=\scriptsize] {$C$};
+    \fill (2,9) circle (3pt) node[above right, font=\scriptsize] {$D$};
+    \draw[very thick] (15,3) rectangle (16,5);
+    \fill (15,3) circle (3pt) (16,3) circle (3pt) (16,5) circle (3pt) (15,5) circle (3pt);
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=(\Alph*)]
+    \item $0$
+    \item $1$
+    \item $2$
+    \item $3$
+    \item $4$
+  \end{enumerate}
+
+  \item[\textbf{8.}] Lola, Lolo, Tiya, and Tiyo participated in a ping pong tournament. Each player competed against each of the other three players exactly twice. Shown below are the win-loss records for the players. The numbers $1$ and $0$ represent a win or loss, respectively. For example, Lola won five matches and lost the fourth match. What was Tiyo's win-loss record?
+  \[
+    \begin{tabular}{c | c}
+      Player & Result \\ \hline
+      Lola & \texttt{111011} \\
+      Lolo & \texttt{101010} \\
+      Tiya & \texttt{010100} \\
+      Tiyo & \texttt{??????}
+    \end{tabular}
+  \]
+  \begin{enumerate}[label=(\Alph*)]
+    \item \texttt{000101}
+    \item \texttt{001001}
+    \item \texttt{010000}
+    \item \texttt{010101}
+    \item \texttt{011000}
+  \end{enumerate}
+
+  \item[\textbf{9.}] Malaika is skiing on a mountain. The graph below shows her elevation, in meters, above the base of the mountain as she skis along a trail. In total, how many seconds does she spend at an elevation between $4$ and $7$ meters?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.4]
+    \draw[gray!40, thin] (0,0) grid (16,16);
+    \draw[gray, step=2] (0,0) grid (16,16);
+    \draw[->, thick] (-0.5,0) -- (17.5,0);
+    \draw[->, thick] (0,-0.5) -- (0,17.5);
+    \foreach \x in {2,4,...,16} {
+      \draw (\x,-0.2) -- (\x,0.2);
+      \node[below, font=\tiny] at (\x,-0.2) {$\x$};
+    }
+    \foreach \y in {2,4,...,16} {
+      \draw (-0.2,\y) -- (0.2,\y);
+      \node[left, font=\tiny] at (-0.2,\y) {$\y$};
+    }
+    \draw[very thick, domain=0:15.225, samples=100] plot (\x, {-0.03125*\x*\x*\x + 0.75*\x*\x - 5.125*\x + 14.5});
+    \node[font=\footnotesize] at (8,-2) {Time (seconds)};
+    \node[rotate=90, font=\footnotesize] at (-2.2,8) {Elevation (meters)};
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=(\Alph*)]
+    \item $6$
+    \item $8$
+    \item $10$
+    \item $12$
+    \item $14$
+  \end{enumerate}
+
+  \item[\textbf{10.}] Harold made a plum pie to take on a picnic. He was able to eat only $\dfrac{1}{4}$ of the pie, and he left the rest for his friends. A moose came by and ate $\dfrac{1}{3}$ of what Harold left behind. After that, a porcupine ate $\dfrac{1}{3}$ of what the moose left behind. How much of the original pie still remained after the porcupine left?
+  \begin{enumerate}[label=(\Alph*)]
+    \item $\dfrac{1}{12}$
+    \item $\dfrac{1}{6}$
+    \item $\dfrac{1}{4}$
+    \item $\dfrac{1}{3}$
+    \item $\dfrac{5}{12}$
+  \end{enumerate}
+
+  \item[\textbf{11.}] NASA's Perseverance Rover was launched on July $30$, $2020$. After traveling $292{,}526{,}838$ miles, it landed on Mars in Jezero Crater about $6.5$ months later. Which of the following is closest to the Rover's average interplanetary speed in miles per hour?
+  \begin{enumerate}[label=(\Alph*)]
+    \item $6{,}000$
+    \item $12{,}000$
+    \item $60{,}000$
+    \item $120{,}000$
+    \item $600{,}000$
+  \end{enumerate}
+
+  \item[\textbf{12.}] The figure below shows a large white circle with a number of smaller white and shaded circles in its interior. What fraction of the interior of the large white circle is shaded?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.65]
+    \draw[thick] (3,3) circle (3);
+    \filldraw[fill=gray!45, draw=black, thick] (5.5,3) circle (0.5);
+    \filldraw[fill=gray!45, draw=black, thick] (2,3) circle (2);
+    \filldraw[fill=white, draw=black, thick] (1,3) circle (1);
+    \filldraw[fill=white, draw=black, thick] (3,3) circle (1);
+    \filldraw[fill=gray!45, draw=black, thick] (4.5,4.5) circle (0.5);
+    \filldraw[fill=gray!45, draw=black, thick] (4.5,1.5) circle (0.5);
+    \draw[dashed, gray] (0,0) grid (6,6);
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=(\Alph*)]
+    \item $\dfrac{1}{4}$
+    \item $\dfrac{11}{36}$
+    \item $\dfrac{1}{3}$
+    \item $\dfrac{19}{36}$
+    \item $\dfrac{5}{9}$
+  \end{enumerate}
+
+  \item[\textbf{13.}] Along the route of a bicycle race, $7$ water stations are evenly spaced between the start and finish lines, as shown in the figure below. There are also $2$ repair stations evenly spaced between the start and finish lines. The $3$rd water station is located $2$ miles after the $1$st repair station. How long is the race in miles?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.055]
+    \filldraw[fill=gray!50, draw=black] (11,4.5) rectangle (171,17.5);
+    \draw[dashed, white, very thick] (11,11) -- (171,11);
+    \draw[thick] (0,0) rectangle (11,22);
+    \draw[thick] (171,0) rectangle (182,22);
+    \draw (31,4.5) -- (31,0);
+    \draw (51,4.5) -- (51,0);
+    \draw (151,4.5) -- (151,0);
+    \node[rotate=45, left, font=\scriptsize] at (31,-1) {Water 1};
+    \node[rotate=45, left, font=\scriptsize] at (51,-1) {Water 2};
+    \node[rotate=45, left, font=\scriptsize] at (151,-1) {Water 7};
+    \foreach \x in {85,89,93,97,101} {
+      \fill (\x,-12) circle (0.8);
+    }
+    \node[rotate=90, font=\scriptsize] at (5.5,11) {Start};
+    \node[rotate=270, font=\scriptsize] at (176.5,11) {Finish};
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=(\Alph*)]
+    \item $8$
+    \item $16$
+    \item $24$
+    \item $48$
+    \item $96$
+  \end{enumerate}
+
+  \item[\textbf{14.}] Nicolas is planning to send a package to his friend Anton, who is a stamp collector. To pay for the postage, Nicolas would like to cover the package with a large number of stamps. Suppose he has a collection of $5$-cent, $10$-cent, and $25$-cent stamps, with exactly $20$ of each type. What is the greatest number of stamps Nicolas can use to make exactly $\$7.10$ in postage? (Note: The amount $\$7.10$ corresponds to $7$ dollars and $10$ cents. One dollar is worth $100$ cents.)
+  \begin{enumerate}[label=(\Alph*)]
+    \item $45$
+    \item $46$
+    \item $51$
+    \item $54$
+    \item $55$
+  \end{enumerate}
+
+  \item[\textbf{15.}] Viswam walks half a mile to get to school each day. His route consists of $10$ city blocks of equal length and he takes one minute to walk each block. Today, after walking $5$ blocks, Viswam discovers he has to take a detour, walking $3$ blocks of equal length instead of one block to reach the next corner. From the time he starts his detour, what speed, in mph, must he walk in order to get to school at his usual time?
+  \begin{enumerate}[label=(\Alph*)]
+    \item $4.0$
+    \item $4.2$
+    \item $4.5$
+    \item $4.8$
+    \item $5.0$
+  \end{enumerate}
+
+  \item[\textbf{16.}] The letters $P$, $Q$, and $R$ are entered in a $20 \times 20$ grid according to the pattern shown below. How many $P$s, $Q$s, and $R$s will appear in the completed table?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.65]
+    \draw[thick, gray] (0,0) grid (6,6);
+    \node at (0.5,0.5) {\textsf{P}}; \node at (1.5,0.5) {\textsf{Q}}; \node at (2.5,0.5) {\textsf{R}}; \node at (3.5,0.5) {\textsf{P}}; \node at (4.5,0.5) {\textsf{Q}}; \node at (5.5,0.5) {$\cdots$};
+    \node at (0.5,1.5) {\textsf{Q}}; \node at (1.5,1.5) {\textsf{R}}; \node at (2.5,1.5) {\textsf{P}}; \node at (3.5,1.5) {\textsf{Q}}; \node at (4.5,1.5) {\textsf{R}}; \node at (5.5,1.5) {$\cdots$};
+    \node at (0.5,2.5) {\textsf{R}}; \node at (1.5,2.5) {\textsf{P}}; \node at (2.5,2.5) {\textsf{Q}}; \node at (3.5,2.5) {\textsf{R}}; \node at (4.5,2.5) {\textsf{P}}; \node at (5.5,2.5) {$\cdots$};
+    \node at (0.5,3.5) {\textsf{P}}; \node at (1.5,3.5) {\textsf{Q}}; \node at (2.5,3.5) {\textsf{R}}; \node at (3.5,3.5) {\textsf{P}}; \node at (4.5,3.5) {\textsf{Q}}; \node at (5.5,3.5) {$\cdots$};
+    \node at (0.5,4.5) {\textsf{Q}}; \node at (1.5,4.5) {\textsf{R}}; \node at (2.5,4.5) {\textsf{P}}; \node at (3.5,4.5) {\textsf{Q}}; \node at (4.5,4.5) {\textsf{R}}; \node at (5.5,4.5) {$\cdots$};
+    \node at (0.5,5.5) {$\vdots$}; \node at (1.5,5.5) {$\vdots$}; \node at (2.5,5.5) {$\vdots$}; \node at (3.5,5.5) {$\vdots$}; \node at (4.5,5.5) {$\vdots$}; \node at (5.5,5.5) {$\ddots$};
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=(\Alph*)]
+    \item $132$ $P$s, $134$ $Q$s, $134$ $R$s
+    \item $133$ $P$s, $133$ $Q$s, $134$ $R$s
+    \item $133$ $P$s, $134$ $Q$s, $133$ $R$s
+    \item $134$ $P$s, $132$ $Q$s, $134$ $R$s
+    \item $134$ $P$s, $133$ $Q$s, $133$ $R$s
+  \end{enumerate}
+
+  \item[\textbf{17.}] A regular octahedron has eight equilateral triangle faces with four faces meeting at each vertex. Jun will make the regular octahedron shown on the right by folding the piece of paper shown on the left. Which numbered face will end up to the right of $Q$?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.35]
+    % Net on the left (using basis DA=(4,0), DB=(2,3.464))
+    \begin{scope}[xshift=-12cm, yshift=1.5cm, scale=0.6]
+      \draw[thick] (0,0) -- (-13.86,0) -- (-6.93,-12) -- (-3.46,-6) -- (10.39,-6) -- (3.46,6) -- (0,0)
+                   -- (6.93,0) -- (3.46,-6) -- (0,0) -- (-3.46,-6) -- (-6.93,0) -- (-10.39,-6) -- (-3.46,-6);
+      \node at (3.46,2.0) {$7$};
+      \node at (6.93,-4.0) {$Q$};
+      \node at (0,-4.0) {$5$};
+      \node at (-6.93,-4.0) {$3$};
+      \node at (3.46,-2.0) {$6$};
+      \node at (-3.46,-2.0) {$4$};
+      \node at (-6.93,-8.0) {$2$};
+      \node at (-10.39,-2.0) {$1$};
+    \end{scope}
+
+    % Arrow
+    \draw[->, very thick] (-6,1) -- (-2,1);
+
+    % Octahedron on the right
+    \coordinate (Lf) at (0,0);
+    \coordinate (Rt) at (12,1);
+    \coordinate (Fr) at (7,-1);
+    \coordinate (Bk) at (5,2);
+    \coordinate (Tp) at (6,6.7);
+    \coordinate (Bt) at (6,-5.2);
+    \draw[thick] (Lf) -- (Fr) -- (Rt) (Lf) -- (Tp) -- (Rt) (Lf) -- (Bt) -- (Rt) (Tp) -- (Fr) -- (Bt);
+    \draw[dashed] (Lf) -- (Bk) -- (Rt) (Tp) -- (Bk) -- (Bt);
+    \node at (4.2,1.6) {$Q$};
+    \node at (8.5,2.05) {$?$};
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=(\Alph*)]
+    \item $1$
+    \item $2$
+    \item $3$
+    \item $4$
+    \item $5$
+  \end{enumerate}
+
+  \item[\textbf{18.}] Greta Grasshopper sits on a long line of lily pads in a pond. From any lily pad, Greta can jump $5$ pads to the right or $3$ pads to the left. What is the fewest number of jumps Greta must make to reach the lily pad located $2023$ pads to the right of her starting point?
+  \begin{enumerate}[label=(\Alph*)]
+    \item $405$
+    \item $407$
+    \item $409$
+    \item $411$
+    \item $413$
+  \end{enumerate}
+
+  \item[\textbf{19.}] An equilateral triangle is placed inside a larger equilateral triangle so that the region between them can be divided into three congruent trapezoids, as shown below. The side length of the inner triangle is $\dfrac{2}{3}$ the side length of the larger triangle. What is the ratio of the area of one trapezoid to the area of the inner triangle?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=1.0]
+    \fill[gray!35] (0,0) -- (0.667,0.385) -- (3.333,0.385) -- (4,0) -- cycle;
+    \draw[thick] (0,0) -- (4,0) -- (2,3.464) -- cycle;
+    \draw[thick] (0.667,0.385) -- (3.333,0.385) -- (2,2.694) -- cycle;
+    \draw (0,0) -- (0.667,0.385) (4,0) -- (3.333,0.385) (2,3.464) -- (2,2.694);
+    \foreach \p in {(0,0),(4,0),(2,3.464),(0.667,0.385),(3.333,0.385),(2,2.694)}
+      \fill \p circle (1.8pt);
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=(\Alph*)]
+    \item $1:3$
+    \item $3:8$
+    \item $5:12$
+    \item $7:16$
+    \item $4:9$
+  \end{enumerate}
+
+  \item[\textbf{20.}] Two integers are inserted into the list $3, 3, 8, 11, 28$ to double its range. The mode and median remain unchanged. What is the maximum possible sum of the two additional numbers?
+  \begin{enumerate}[label=(\Alph*)]
+    \item $56$
+    \item $57$
+    \item $58$
+    \item $60$
+    \item $61$
+  \end{enumerate}
+
+  \item[\textbf{21.}] Alina writes the numbers $1, 2, \dots, 9$ on separate cards, one number per card. She wishes to divide the cards into $3$ groups of $3$ cards so that the sum of the numbers in each group will be the same. In how many ways can this be done?
+  \begin{enumerate}[label=(\Alph*)]
+    \item $0$
+    \item $1$
+    \item $2$
+    \item $3$
+    \item $4$
+  \end{enumerate}
+
+  \item[\textbf{22.}] In a sequence of positive integers, each term after the second is the product of the previous two terms. The sixth term in the sequence is $4000$. What is the first term?
+  \begin{enumerate}[label=(\Alph*)]
+    \item $1$
+    \item $2$
+    \item $4$
+    \item $5$
+    \item $10$
+  \end{enumerate}
+
+  \item[\textbf{23.}] Each square in a $3 \times 3$ grid is randomly filled with one of the $4$ gray-and-white tiles shown below on the right.
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.65]
+    \draw[gray] (0,0) grid (3,3);
+    % 4 tile options
+    \fill[gray!55] (6,0.33) -- (7,0.33) -- (7,1.33) -- cycle;
+    \draw[gray] (6,0.33) rectangle (7,1.33);
+    \fill[gray!55] (6,1.67) -- (7,2.67) -- (6,2.67) -- cycle;
+    \draw[gray] (6,1.67) rectangle (7,2.67);
+    \fill[gray!55] (7.33,0.33) -- (8.33,0.33) -- (7.33,1.33) -- cycle;
+    \draw[gray] (7.33,0.33) rectangle (8.33,1.33);
+    \fill[gray!55] (8.33,1.67) -- (8.33,2.67) -- (7.33,2.67) -- cycle;
+    \draw[gray] (7.33,1.67) rectangle (8.33,2.67);
+  \end{tikzpicture}
+  \end{center}
+
+  What is the probability that the tiling will contain a large gray diamond in one of the smaller $2 \times 2$ grids? Below is an example of one such tiling.
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.65]
+    \fill[gray!55] (1,0)--(0,1)--(0,2)--(1,1)--cycle;
+    \fill[gray!55] (2,0)--(3,1)--(2,2)--(1,1)--cycle;
+    \fill[gray!55] (1,2)--(1,3)--(0,3)--cycle;
+    \fill[gray!55] (1,2)--(2,2)--(2,3)--cycle;
+    \fill[gray!55] (3,2)--(3,3)--(2,3)--cycle;
+    \draw[gray] (0,0) grid (3,3);
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=(\Alph*)]
+    \item $\dfrac{1}{1024}$
+    \item $\dfrac{1}{256}$
+    \item $\dfrac{1}{64}$
+    \item $\dfrac{1}{16}$
+    \item $\dfrac{1}{4}$
+  \end{enumerate}
+
+  \item[\textbf{24.}] Isosceles $\triangle ABC$ has equal side lengths $AB$ and $BC$. In the figure below, segments are drawn parallel to $\overline{AC}$ so that the shaded portions of $\triangle ABC$ have the same area. The heights of the two unshaded portions are $11$ and $5$ units, respectively. What is the height $h$ of $\triangle ABC$?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.35]
+    % Left triangle
+    \filldraw[fill=gray!30, draw=black] (1.5,3)--(8.5,3)--(10,0)--(0,0)--cycle;
+    \draw[very thick] (0,0)--(10,0)--(5,10)--cycle;
+    \draw[dashed, gray] (5,10)--(5,6.8) (5,3)--(5,5.2);
+    \node[font=\footnotesize] at (5,6) {$11$};
+    \node[below, font=\scriptsize] at (0,0) {$A$};
+    \node[below, font=\scriptsize] at (10,0) {$C$};
+    \node[above, font=\scriptsize] at (5,10) {$B$};
+    \fill (0,0) circle (3pt) (5,10) circle (3pt) (10,0) circle (3pt);
+
+    % Right triangle
+    \filldraw[fill=gray!30, draw=black] (19.3,3.6)--(25.7,3.6)--(22.5,10)--cycle;
+    \draw[very thick] (17.5,0)--(27.5,0)--(22.5,10)--cycle;
+    \draw[dashed, gray] (22.5,1.2)--(22.5,0) (22.5,2.6)--(22.5,3.6);
+    \node[font=\footnotesize] at (22.5,1.9) {$5$};
+    \node[below, font=\scriptsize] at (17.5,0) {$A$};
+    \node[below, font=\scriptsize] at (27.5,0) {$C$};
+    \node[above, font=\scriptsize] at (22.5,10) {$B$};
+    \fill (17.5,0) circle (3pt) (27.5,0) circle (3pt) (22.5,10) circle (3pt);
+
+    % Height h between them
+    \draw[dashed, gray] (5,10)--(22.5,10) (10,0)--(17.5,0);
+    \draw[dashed, gray] (13.75,4.2)--(13.75,0) (13.75,5.8)--(13.75,10);
+    \node[font=\footnotesize] at (13.75,5) {$h$};
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=(\Alph*)]
+    \item $14.6$
+    \item $14.8$
+    \item $15$
+    \item $15.2$
+    \item $15.4$
+  \end{enumerate}
+
+  \item[\textbf{25.}] Fifteen integers $a_1, a_2, a_3, \dots, a_{15}$ are arranged in order on a number line. The integers are equally spaced and have the property that
+  \[
+    1 \le a_1 \le 10, \qquad 13 \le a_2 \le 20, \qquad 241 \le a_{15} \le 250.
+  \]
+  What is the sum of digits of $a_{14}$?
+  \begin{enumerate}[label=(\Alph*)]
+    \item $8$
+    \item $9$
+    \item $10$
+    \item $11$
+    \item $12$
+  \end{enumerate}
+\end{enumerate}
+
+\end{document}

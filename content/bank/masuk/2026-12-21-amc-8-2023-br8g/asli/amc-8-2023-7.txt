@@ -1,0 +1,31 @@
+A rectangle, with sides parallel to the $x$-axis and $y$-axis, has opposite vertices located at $(15, 3)$ and $(16, 5)$. A line is drawn through points $A(0, 0)$ and $B(3, 1)$. Another line is drawn through points $C(0, 10)$ and $D(2, 9)$. How many points on the rectangle lie on at least one of the two lines?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.45]
+    \draw[gray!60] (0,0) grid (17,11);
+    \draw[->, thick] (-0.5,0) -- (17.5,0);
+    \draw[->, thick] (0,-0.5) -- (0,11.5);
+    \foreach \x in {1,...,16} {
+      \draw (\x,-0.15) -- (\x,0.15);
+      \node[below, font=\tiny] at (\x,-0.15) {$\x$};
+    }
+    \foreach \y in {1,...,10} {
+      \draw (-0.15,\y) -- (0.15,\y);
+      \node[left, font=\tiny] at (-0.15,\y) {$\y$};
+    }
+    \fill (0,0) circle (3pt) node[above right, font=\scriptsize] {$A$};
+    \fill (3,1) circle (3pt) node[above right, font=\scriptsize] {$B$};
+    \fill (0,10) circle (3pt) node[above right, font=\scriptsize] {$C$};
+    \fill (2,9) circle (3pt) node[above right, font=\scriptsize] {$D$};
+    \draw[very thick] (15,3) rectangle (16,5);
+    \fill (15,3) circle (3pt) (16,3) circle (3pt) (16,5) circle (3pt) (15,5) circle (3pt);
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=(\Alph*)]
+    \item $0$
+    \item $1$
+    \item $2$
+    \item $3$
+    \item $4$
+  \end{enumerate}

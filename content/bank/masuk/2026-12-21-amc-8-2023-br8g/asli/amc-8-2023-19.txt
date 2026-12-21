@@ -1,0 +1,20 @@
+An equilateral triangle is placed inside a larger equilateral triangle so that the region between them can be divided into three congruent trapezoids, as shown below. The side length of the inner triangle is $\dfrac{2}{3}$ the side length of the larger triangle. What is the ratio of the area of one trapezoid to the area of the inner triangle?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=1.0]
+    \fill[gray!35] (0,0) -- (0.667,0.385) -- (3.333,0.385) -- (4,0) -- cycle;
+    \draw[thick] (0,0) -- (4,0) -- (2,3.464) -- cycle;
+    \draw[thick] (0.667,0.385) -- (3.333,0.385) -- (2,2.694) -- cycle;
+    \draw (0,0) -- (0.667,0.385) (4,0) -- (3.333,0.385) (2,3.464) -- (2,2.694);
+    \foreach \p in {(0,0),(4,0),(2,3.464),(0.667,0.385),(3.333,0.385),(2,2.694)}
+      \fill \p circle (1.8pt);
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=(\Alph*)]
+    \item $1:3$
+    \item $3:8$
+    \item $5:12$
+    \item $7:16$
+    \item $4:9$
+  \end{enumerate}

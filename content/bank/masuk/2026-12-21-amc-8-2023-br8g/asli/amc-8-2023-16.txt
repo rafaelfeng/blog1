@@ -1,0 +1,21 @@
+The letters $P$, $Q$, and $R$ are entered in a $20 \times 20$ grid according to the pattern shown below. How many $P$s, $Q$s, and $R$s will appear in the completed table?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.65]
+    \draw[thick, gray] (0,0) grid (6,6);
+    \node at (0.5,0.5) {\textsf{P}}; \node at (1.5,0.5) {\textsf{Q}}; \node at (2.5,0.5) {\textsf{R}}; \node at (3.5,0.5) {\textsf{P}}; \node at (4.5,0.5) {\textsf{Q}}; \node at (5.5,0.5) {$\cdots$};
+    \node at (0.5,1.5) {\textsf{Q}}; \node at (1.5,1.5) {\textsf{R}}; \node at (2.5,1.5) {\textsf{P}}; \node at (3.5,1.5) {\textsf{Q}}; \node at (4.5,1.5) {\textsf{R}}; \node at (5.5,1.5) {$\cdots$};
+    \node at (0.5,2.5) {\textsf{R}}; \node at (1.5,2.5) {\textsf{P}}; \node at (2.5,2.5) {\textsf{Q}}; \node at (3.5,2.5) {\textsf{R}}; \node at (4.5,2.5) {\textsf{P}}; \node at (5.5,2.5) {$\cdots$};
+    \node at (0.5,3.5) {\textsf{P}}; \node at (1.5,3.5) {\textsf{Q}}; \node at (2.5,3.5) {\textsf{R}}; \node at (3.5,3.5) {\textsf{P}}; \node at (4.5,3.5) {\textsf{Q}}; \node at (5.5,3.5) {$\cdots$};
+    \node at (0.5,4.5) {\textsf{Q}}; \node at (1.5,4.5) {\textsf{R}}; \node at (2.5,4.5) {\textsf{P}}; \node at (3.5,4.5) {\textsf{Q}}; \node at (4.5,4.5) {\textsf{R}}; \node at (5.5,4.5) {$\cdots$};
+    \node at (0.5,5.5) {$\vdots$}; \node at (1.5,5.5) {$\vdots$}; \node at (2.5,5.5) {$\vdots$}; \node at (3.5,5.5) {$\vdots$}; \node at (4.5,5.5) {$\vdots$}; \node at (5.5,5.5) {$\ddots$};
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=(\Alph*)]
+    \item $132$ $P$s, $134$ $Q$s, $134$ $R$s
+    \item $133$ $P$s, $133$ $Q$s, $134$ $R$s
+    \item $133$ $P$s, $134$ $Q$s, $133$ $R$s
+    \item $134$ $P$s, $132$ $Q$s, $134$ $R$s
+    \item $134$ $P$s, $133$ $Q$s, $133$ $R$s
+  \end{enumerate}
