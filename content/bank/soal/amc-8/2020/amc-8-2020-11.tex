@@ -1,0 +1,40 @@
+% ---
+% id: amc-8-2020-11
+% status: tinjau
+% sumber:
+%   label: AMC 8 2020/11
+%   kompetisi: AMC 8
+%   tahun: 2020
+%   nomor: '11'
+%   negara: Amerika Serikat
+%   atribusi: AMC 8 2020
+%   lisensi: CC
+%   asal: masuk/2026-12-21-amc-8-2020-6kn7/tempel.tex
+%   ditambahkan: '2026-12-21'
+% klasifikasi:
+%   bahasa: en
+% asli: content/bank/masuk/2026-12-21-amc-8-2020-6kn7/asli/amc-8-2020-11.txt
+% ---
+\begin{problem}
+After school, Maya and Naomi headed to the beach, $6$ miles away. Maya decided to bike while Naomi took a bus. The graph below shows their journeys, indicating the time and distance traveled. What was the difference, in miles per hour, between Naomi's and Maya's average speeds?
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+ \foreach \i in {0,...,6}{
+ \draw[gbA] (\i,0)--(\i,6);
+ \draw[gbA] (0,\i)--(6,\i);
+ }
+ \draw[->,thick] (0,0)--(6.5,0);
+ \draw[->,thick] (0,0)--(0,6.5);
+ \foreach \i in {1,...,6} \node[below,font=\small] at (\i,0) {$5\i$};
+ \foreach \i in {1,...,6} \node[left,font=\small] at (0,\i) {$\i$};
+ \node[rotate=90] at (-0.7,3) {Distance (miles)};
+ \node at (3,-0.7) {Time (minutes)};
+ \draw[thick,gbA,dashed] (0,0)--(0.4,0.1)--(1.15,3.7)--(1.6,3.7)--(2,6);
+ \draw[thick] (0,0)--(1.15,1.3)--(1.55,1.3)--(3.15,3.2)--(3.65,3.2)--(5.2,5.2)--(5.4,5.2)--(6,6);
+ \fill (2,6) circle (1.6pt) node[above right] {Naomi};
+ \fill (6,6) circle (1.6pt);
+ \node at (4.45,3.5) {Maya};
+\end{tikzpicture}
+\end{center}
+\choices{$6$}{$12$}{$18$}{$20$}{$24$}
+\end{problem}

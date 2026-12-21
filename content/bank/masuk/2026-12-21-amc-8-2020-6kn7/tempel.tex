@@ -1,0 +1,298 @@
+\documentclass{article}
+\begin{document}
+\section*{AMC 8 2020}
+
+\begin{problem}[1]
+Luka is making lemonade to sell at a school fundraiser. His recipe requires $4$ times as much water as sugar and twice as much sugar as lemon juice. He uses $3$ cups of lemon juice. How many cups of water does he need?
+\choices{$6$}{$8$}{$12$}{$18$}{$24$}
+\end{problem}
+
+\begin{problem}[2]
+Four friends do yardwork for their neighbors over the weekend, earning $\$15$, $\$20$, $\$25$, and $\$40$, respectively. They decide to split their earnings equally among themselves. In total how much will the friend who earned $\$40$ give to the others?
+\choices{$\$5$}{$\$10$}{$\$15$}{$\$20$}{$\$25$}
+\end{problem}
+
+\begin{problem}[3]
+Carrie has a rectangular garden that measures $6$ feet by $8$ feet. She plants the entire garden with strawberry plants. Carrie is able to plant $4$ strawberry plants per square foot, and she harvests an average of $10$ strawberries per plant. How many strawberries can she expect to harvest?
+\choices{$560$}{$960$}{$1120$}{$1920$}{$3840$}
+\end{problem}
+
+\begin{problem}[4]
+Three hexagons of increasing size are shown below. Suppose the dot pattern continues so that each successive hexagon contains one more band of dots. How many dots are in the next hexagon?
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+  % first hexagon
+  \foreach \y/\xs in {0.866/{-0.5,0.5},0/{-1,0,1},-0.866/{-0.5,0.5}}{
+    \foreach \x in \xs \fill (\x,\y) circle (0.09);
+  }
+  \draw[thick] (0,1.3)--(1.13,0.65)--(1.13,-0.65)--(0,-1.3)--(-1.13,-0.65)--(-1.13,0.65)--cycle;
+  % second hexagon
+  \begin{scope}[shift={(4,0)}]
+    \foreach \y/\xs in {1.732/{-1,0,1},0.866/{-1.5,-0.5,0.5,1.5},0/{-2,-1,0,1,2},-0.866/{-1.5,-0.5,0.5,1.5},-1.732/{-1,0,1}}{
+      \foreach \x in \xs \fill (\x,\y) circle (0.09);
+    }
+    \draw[thick] (0,2.2)--(1.9,1.1)--(1.9,-1.1)--(0,-2.2)--(-1.9,-1.1)--(-1.9,1.1)--cycle;
+  \end{scope}
+  % third hexagon
+  \begin{scope}[shift={(9,0)}]
+    \foreach \y/\xs in {2.598/{-1.5,-0.5,0.5,1.5},1.732/{-2,-1,0,1,2},0.866/{-2.5,-1.5,-0.5,0.5,1.5,2.5},0/{-3,-2,-1,0,1,2,3},-0.866/{-2.5,-1.5,-0.5,0.5,1.5,2.5},-1.732/{-2,-1,0,1,2},-2.598/{-1.5,-0.5,0.5,1.5}}{
+      \foreach \x in \xs \fill (\x,\y) circle (0.09);
+    }
+    \draw[thick] (0,3.1)--(2.68,1.55)--(2.68,-1.55)--(0,-3.1)--(-2.68,-1.55)--(-2.68,1.55)--cycle;
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\choices{$35$}{$37$}{$39$}{$43$}{$49$}
+\end{problem}
+
+\begin{problem}[5]
+Three fourths of a pitcher is filled with pineapple juice. The pitcher is emptied by pouring an equal amount of juice into each of $5$ cups. What percent of the total capacity of the pitcher did each cup receive?
+\choices{$5$}{$10$}{$15$}{$20$}{$25$}
+\end{problem}
+
+\begin{problem}[6]
+Aaron, Darren, Karen, Maren, and Sharon rode on a small train that has five cars that seat one person each. Maren sat in the last car. Aaron sat directly behind Sharon. Darren sat in one of the cars in front of Aaron. At least one person sat between Karen and Darren. Who sat in the middle car?
+\choices{$\text{Aaron}$}{$\text{Darren}$}{$\text{Karen}$}{$\text{Maren}$}{$\text{Sharon}$}
+\end{problem}
+
+\begin{problem}[7]
+How many integers between $2020$ and $2400$ have four distinct digits arranged in increasing order? (For example, $2357$ is one such integer.)
+\choices{$9$}{$10$}{$15$}{$21$}{$28$}
+\end{problem}
+
+\begin{problem}[8]
+Ricardo has $2020$ coins, some of which are pennies ($1$-cent coins) and the rest of which are nickels ($5$-cent coins). He has at least one penny and at least one nickel. What is the difference in cents between the greatest possible and least possible amounts of money that Ricardo can have?
+\choices{$8062$}{$8068$}{$8072$}{$8076$}{$8082$}
+\end{problem}
+
+\begin{problem}[9]
+Akash's birthday cake is in the form of a $4 \times 4 \times 4$ inch cube. The cake has icing on the top and the four side faces, and no icing on the bottom. Suppose the cake is cut into $64$ smaller cubes, each measuring $1 \times 1 \times 1$ inch, as shown below. How many of the small pieces will have icing on exactly two sides?
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \fill[gbB!20] (0,4)--(1.5,5.5)--(5.5,5.5)--(4,4)--cycle;
+  \fill[gbB!20] (4,0)--(5.5,1.5)--(5.5,5.5)--(4,4)--cycle;
+  \draw[thick] (0,0) rectangle (4,4);
+  \draw[thick] (0,4)--(1.5,5.5)--(5.5,5.5)--(4,4);
+  \draw[thick] (4,0)--(5.5,1.5)--(5.5,5.5);
+  \foreach \x in {1,2,3} \draw[thick] (\x,0)--(\x,4);
+  \foreach \y in {1,2,3} \draw[thick] (0,\y)--(4,\y);
+  \foreach \x in {1,2,3} \draw[thick] (\x,4)--(\x+1.5,5.5);
+  \foreach \t in {0.25,0.5,0.75} \draw[thick] (1.5*\t,4+1.5*\t)--(4+1.5*\t,4+1.5*\t);
+  \foreach \t in {0.25,0.5,0.75} \draw[thick] (4,4*\t)--(5.5,4*\t+1.5);
+\end{tikzpicture}
+\end{center}
+\choices{$12$}{$16$}{$18$}{$20$}{$24$}
+\end{problem}
+
+\begin{problem}[10]
+Zara has a collection of $4$ marbles: an Aggie, a Bumblebee, a Steelie, and a Tiger. She wants to display them in a row on a shelf, but does not want to put the Steelie and the Tiger next to one another. In how many ways can she do this?
+\choices{$6$}{$8$}{$12$}{$18$}{$24$}
+\end{problem}
+
+\begin{problem}[11]
+After school, Maya and Naomi headed to the beach, $6$ miles away. Maya decided to bike while Naomi took a bus. The graph below shows their journeys, indicating the time and distance traveled. What was the difference, in miles per hour, between Naomi's and Maya's average speeds?
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+  \foreach \i in {0,...,6}{
+    \draw[gbA] (\i,0)--(\i,6);
+    \draw[gbA] (0,\i)--(6,\i);
+  }
+  \draw[->,thick] (0,0)--(6.5,0);
+  \draw[->,thick] (0,0)--(0,6.5);
+  \foreach \i in {1,...,6} \node[below,font=\small] at (\i,0) {$5\i$};
+  \foreach \i in {1,...,6} \node[left,font=\small] at (0,\i) {$\i$};
+  \node[rotate=90] at (-0.7,3) {Distance (miles)};
+  \node at (3,-0.7) {Time (minutes)};
+  \draw[thick,gbA,dashed] (0,0)--(0.4,0.1)--(1.15,3.7)--(1.6,3.7)--(2,6);
+  \draw[thick] (0,0)--(1.15,1.3)--(1.55,1.3)--(3.15,3.2)--(3.65,3.2)--(5.2,5.2)--(5.4,5.2)--(6,6);
+  \fill (2,6) circle (1.6pt) node[above right] {Naomi};
+  \fill (6,6) circle (1.6pt);
+  \node at (4.45,3.5) {Maya};
+\end{tikzpicture}
+\end{center}
+\choices{$6$}{$12$}{$18$}{$20$}{$24$}
+\end{problem}
+
+\begin{problem}[12]
+For a positive integer $n$, the factorial notation $n!$ represents the product of the integers from $n$ to $1$. (For example, $6! = 6 \cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1$.) What value of $N$ satisfies the following equation?
+\[
+5! \cdot 9! = 12 \cdot N!
+\]
+\choices{$10$}{$11$}{$12$}{$13$}{$14$}
+\end{problem}
+
+\begin{problem}[13]
+Jamal has a drawer containing $6$ green socks, $18$ purple socks, and $12$ orange socks. After adding more purple socks, Jamal noticed that there is now a $60\%$ chance that a sock randomly selected from the drawer is purple. How many purple socks did Jamal add?
+\choices{$6$}{$9$}{$12$}{$18$}{$24$}
+\end{problem}
+
+\begin{problem}[14]
+There are $20$ cities in the County of Newton. Their populations are shown in the bar chart below. The average population of all the cities is indicated by the horizontal dashed line. Which of the following is closest to the total population of all $20$ cities?
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw[->,thick] (0,0)--(10.5,0);
+  \draw[->,thick] (0,0)--(0,9.5);
+  \foreach \y in {0,2,4,6,8} \node[left,font=\small] at (0,\y) {$\y000$};
+  \foreach \i/\h in {1/8.75,2/3.8,3/5,4/2.9,5/6.4,6/7.5,7/4.1,8/1.4,9/2.6,10/1.47,11/2.6,12/7.1,13/4.07,14/7.5,15/7,16/8.1,17/1.9,18/1.6,19/5.85,20/5.75}{
+    \fill[gbB!20] (\i*0.5,0) rectangle (\i*0.5+0.4,\h);
+    \draw[thick] (\i*0.5,0) rectangle (\i*0.5+0.4,\h);
+  }
+  \draw[thick,gbA,dashed] (0,4.75)--(10.5,4.75);
+  \node at (5.2,-0.7) {Cities};
+  \node[rotate=90] at (-0.9,4.5) {Population};
+\end{tikzpicture}
+\end{center}
+\choices{$65{,}000$}{$75{,}000$}{$85{,}000$}{$95{,}000$}{$105{,}000$}
+\end{problem}
+
+\begin{problem}[15]
+Suppose $15\%$ of $x$ equals $20\%$ of $y$. What percentage of $x$ is $y$?
+\choices{$5$}{$35$}{$75$}{$133\frac13$}{$300$}
+\end{problem}
+
+\begin{problem}[16]
+Each of the points $A$, $B$, $C$, $D$, $E$, and $F$ in the figure below represent a different digit from $1$ to $6$. Each of the five lines shown passes through some of these points. The digits along the line each are added to produce $5$ sums, one for each line. The total of the sums is $47$. What is the digit represented by $B$?
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+  \draw[thick] (-0.56,0)--(-2.22,4.26);
+  \draw[thick] (-3.2,0)--(-4.88,4.26);
+  \draw[thick] (-6.32,0)--(-1.34,4.26);
+  \draw[thick] (0,1.36)--(-7,0.2);
+  \draw[thick] (0,3.0)--(-7,1.24);
+  \fill (-2.0,3.69) circle (1.6pt) node[above left] {$A$};
+  \fill (-3.985,2.0) circle (1.6pt) node[above left] {$B$};
+  \fill (-5.867,0.388) circle (1.6pt) node[above left] {$C$};
+  \fill (-3.507,0.780) circle (1.6pt) node[above right] {$D$};
+  \fill (-1.023,1.189) circle (1.6pt) node[above right] {$E$};
+  \fill (-1.574,2.603) circle (1.6pt) node[above right] {$F$};
+\end{tikzpicture}
+\end{center}
+\choices{$1$}{$2$}{$3$}{$4$}{$5$}
+\end{problem}
+
+\begin{problem}[17]
+How many factors of $2020$ have more than $3$ factors? (As an example, $12$ has $6$ factors, namely $1$, $2$, $3$, $4$, $6$, and $12$.)
+\choices{$6$}{$7$}{$8$}{$9$}{$10$}
+\end{problem}
+
+\begin{problem}[18]
+Rectangle $ABCD$ is inscribed in a semicircle with diameter $\overline{FE}$, as shown in the figure. Let $DA=16$, and let $FD=AE=9$. What is the area of $ABCD$?
+\begin{center}
+\begin{tikzpicture}[scale=0.22]
+  \draw[thick] (-17,0) arc[start angle=180,end angle=0,radius=17];
+  \draw[thick] (-17,0)--(17,0);
+  \fill[gbB!20] (-8,0)--(-8,15)--(8,15)--(8,0)--cycle;
+  \draw[thick] (-8,0)--(-8,15)--(8,15)--(8,0)--cycle;
+  \fill (8,0) circle (1.6pt) node[below] {$A$};
+  \fill (8,15) circle (1.6pt) node[above] {$B$};
+  \fill (-8,15) circle (1.6pt) node[above] {$C$};
+  \fill (-8,0) circle (1.6pt) node[below] {$D$};
+  \fill (17,0) circle (1.6pt) node[below] {$E$};
+  \fill (-17,0) circle (1.6pt) node[below] {$F$};
+  \node at (0,7.5) {$16$};
+  \node at (12.5,0) [above] {$9$};
+  \node at (-12.5,0) [above] {$9$};
+\end{tikzpicture}
+\end{center}
+\choices{$240$}{$248$}{$256$}{$264$}{$272$}
+\end{problem}
+
+\begin{problem}[19]
+A number is called flippy if its digits alternate between two distinct digits. For example, $2020$ and $37373$ are flippy, but $3883$ and $123123$ are not. How many five-digit flippy numbers are divisible by $15$?
+\choices{$3$}{$4$}{$5$}{$6$}{$8$}
+\end{problem}
+
+\begin{problem}[20]
+A scientist walking through a forest recorded as integers the heights of $5$ trees standing in a row. She observed that each tree was either twice as tall or half as tall as the one to its right. Unfortunately some of her data was lost when rain fell on her notebook. Her notes are shown below, with blanks indicating the missing numbers. Based on her observations, the scientist was able to reconstruct the lost data. What was the average height of the trees, in meters?
+\[
+\begin{array}{|c|c|}
+\hline
+\text{Tree 1} & \boxed{\phantom{0}}\text{ meters}\\
+\text{Tree 2} & 11\text{ meters}\\
+\text{Tree 3} & \boxed{\phantom{0}}\text{ meters}\\
+\text{Tree 4} & \boxed{\phantom{0}}\text{ meters}\\
+\text{Tree 5} & \boxed{\phantom{0}}\text{ meters}\\
+\hline
+\text{Average height} & \boxed{\phantom{0}}\text{.2 meters}\\
+\hline
+\end{array}
+\]
+\choices{$22.2$}{$24.2$}{$33.2$}{$35.2$}{$37.2$}
+\end{problem}
+
+\begin{problem}[21]
+A game board consists of $64$ squares that alternate in color between black and white. The figure below shows square $P$ in the bottom and square $Q$ in the top row. A marker is placed at $P$. A step consists of moving the marker onto one of the adjoining white squares in the row above. How many $7$-step paths are there from $P$ to $Q$? (The figure shows a sample path.)
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+  \foreach \i in {0,2,4,6} \foreach \j in {0,2,4,6} \fill[black] (\i,\j) rectangle ++(1,1);
+  \foreach \i in {1,3,5,7} \foreach \j in {1,3,5,7} \fill[black] (\i,\j) rectangle ++(1,1);
+  \draw[thick] (0,0) grid (8,8);
+  \foreach \x/\y in {6.5/1.5,5.5/2.5,4.5/3.5,5.5/4.5,6.5/5.5,5.5/6.5,6.5/7.5} \draw[thick] (\x,\y) circle (0.3);
+  \node at (5.5,0.5) {$P$};
+  \node at (6.5,7.5) {$Q$};
+\end{tikzpicture}
+\end{center}
+\choices{$28$}{$30$}{$32$}{$33$}{$35$}
+\end{problem}
+
+\begin{problem}[22]
+When a positive integer $N$ is fed into a machine, the output is a number calculated according to the rule shown below.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \node at (0,0) {$N$};
+  \draw[->,thick] (0.3,0)--(1.2,0);
+  \draw[thick] (1.2,-1)--(3.2,-1)--(3.2,1)--(1.2,1)--cycle;
+  \node at (2.2,0.5) {if $N$ even};
+  \node at (2.2,-0.5) {if $N$ odd};
+  \draw[->,thick] (3.2,0.5)--(4.5,0.5);
+  \node at (5.1,0.5) {$\frac{N}{2}$};
+  \draw[->,thick] (3.2,-0.5)--(4.5,-0.5);
+  \node at (5.1,-0.5) {$3N+1$};
+\end{tikzpicture}
+\end{center}
+For example, starting with an input of $N = 7$, the machine will output $3 \cdot 7 + 1 = 22$. Then if the output is repeatedly inserted into the machine five more times, the final output is $26$.
+\[
+7 \to 22 \to 11 \to 34 \to 17 \to 52 \to 26
+\]
+When the same 6-step process is applied to a different starting value of $N$, the final output is $1$. What is the sum of all such integers $N$?
+\[
+N \to \_\_ \to \_\_ \to \_\_ \to \_\_ \to \_\_ \to 1
+\]
+\choices{$73$}{$74$}{$75$}{$82$}{$83$}
+\end{problem}
+
+\begin{problem}[23]
+Five different awards are to be given to three students. Each student will receive at least one award. In how many ways can the awards be distributed?
+\choices{$120$}{$150$}{$180$}{$210$}{$240$}
+\end{problem}
+
+\begin{problem}[24]
+A large square region is paved with $n^2$ gray square tiles, each measuring $s$ inches on a side. A border $d$ inches wide surrounds each tile. The figure below shows the case for $n = 3$. When $n = 24$, the $576$ gray tiles cover $64\%$ of the area of the large square region. What is the ratio $\frac{d}{s}$ for this larger value of $n$?
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+  \draw[thick] (0,0) rectangle (13,13);
+  \foreach \i in {1,5,9} \foreach \j in {1,5,9} \filldraw[fill=gbB!20,thick] (\i,\j) rectangle ++(3,3);
+\end{tikzpicture}
+\end{center}
+\choices{$\frac{6}{25}$}{$\frac14$}{$\frac{9}{25}$}{$\frac{7}{16}$}{$\frac{9}{16}$}
+\end{problem}
+
+\begin{problem}[25]
+Rectangles $R_1$ and $R_2$, and squares $S_1$, $S_2$, and $S_3$, shown below, combine to form a rectangle that is $3322$ units wide and $2020$ units high. What is the side length of $S_2$ in units?
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \draw[thick] (0,0)--(5,0)--(5,3)--(0,3)--cycle;
+  \draw[thick] (3,0)--(3,1)--(0,1);
+  \draw[thick] (3,1)--(3,2)--(5,2);
+  \draw[thick] (3,2)--(2,2)--(2,1)--(2,3);
+  \node at (1.5,0.5) {$R_1$};
+  \node at (4,1) {$S_3$};
+  \node at (2.5,1.5) {$S_2$};
+  \node at (1,2) {$S_1$};
+  \node at (3.5,2.5) {$R_2$};
+\end{tikzpicture}
+\end{center}
+\choices{$651$}{$655$}{$656$}{$662$}{$666$}
+\end{problem}
+
+\end{document}

@@ -1,0 +1,25 @@
+Three hexagons of increasing size are shown below. Suppose the dot pattern continues so that each successive hexagon contains one more band of dots. How many dots are in the next hexagon?
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+  
+  \foreach \y/\xs in {0.866/{-0.5,0.5},0/{-1,0,1},-0.866/{-0.5,0.5}}{
+    \foreach \x in \xs \fill (\x,\y) circle (0.09);
+  }
+  \draw[thick] (0,1.3)--(1.13,0.65)--(1.13,-0.65)--(0,-1.3)--(-1.13,-0.65)--(-1.13,0.65)--cycle;
+  
+  \begin{scope}[shift={(4,0)}]
+    \foreach \y/\xs in {1.732/{-1,0,1},0.866/{-1.5,-0.5,0.5,1.5},0/{-2,-1,0,1,2},-0.866/{-1.5,-0.5,0.5,1.5},-1.732/{-1,0,1}}{
+      \foreach \x in \xs \fill (\x,\y) circle (0.09);
+    }
+    \draw[thick] (0,2.2)--(1.9,1.1)--(1.9,-1.1)--(0,-2.2)--(-1.9,-1.1)--(-1.9,1.1)--cycle;
+  \end{scope}
+  
+  \begin{scope}[shift={(9,0)}]
+    \foreach \y/\xs in {2.598/{-1.5,-0.5,0.5,1.5},1.732/{-2,-1,0,1,2},0.866/{-2.5,-1.5,-0.5,0.5,1.5,2.5},0/{-3,-2,-1,0,1,2,3},-0.866/{-2.5,-1.5,-0.5,0.5,1.5,2.5},-1.732/{-2,-1,0,1,2},-2.598/{-1.5,-0.5,0.5,1.5}}{
+      \foreach \x in \xs \fill (\x,\y) circle (0.09);
+    }
+    \draw[thick] (0,3.1)--(2.68,1.55)--(2.68,-1.55)--(0,-3.1)--(-2.68,-1.55)--(-2.68,1.55)--cycle;
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\choices{$35$}{$37$}{$39$}{$43$}{$49$}

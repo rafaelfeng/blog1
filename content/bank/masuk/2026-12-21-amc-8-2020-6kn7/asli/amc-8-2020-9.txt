@@ -1,0 +1,16 @@
+Akash's birthday cake is in the form of a $4 \times 4 \times 4$ inch cube. The cake has icing on the top and the four side faces, and no icing on the bottom. Suppose the cake is cut into $64$ smaller cubes, each measuring $1 \times 1 \times 1$ inch, as shown below. How many of the small pieces will have icing on exactly two sides?
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \fill[gbB!20] (0,4)--(1.5,5.5)--(5.5,5.5)--(4,4)--cycle;
+  \fill[gbB!20] (4,0)--(5.5,1.5)--(5.5,5.5)--(4,4)--cycle;
+  \draw[thick] (0,0) rectangle (4,4);
+  \draw[thick] (0,4)--(1.5,5.5)--(5.5,5.5)--(4,4);
+  \draw[thick] (4,0)--(5.5,1.5)--(5.5,5.5);
+  \foreach \x in {1,2,3} \draw[thick] (\x,0)--(\x,4);
+  \foreach \y in {1,2,3} \draw[thick] (0,\y)--(4,\y);
+  \foreach \x in {1,2,3} \draw[thick] (\x,4)--(\x+1.5,5.5);
+  \foreach \t in {0.25,0.5,0.75} \draw[thick] (1.5*\t,4+1.5*\t)--(4+1.5*\t,4+1.5*\t);
+  \foreach \t in {0.25,0.5,0.75} \draw[thick] (4,4*\t)--(5.5,4*\t+1.5);
+\end{tikzpicture}
+\end{center}
+\choices{$12$}{$16$}{$18$}{$20$}{$24$}
