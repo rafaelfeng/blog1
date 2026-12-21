@@ -1,0 +1,48 @@
+% ---
+% id: lmnas-ugm-2012-20-besar-1
+% status: tinjau
+% sumber:
+%   label: LMNas UGM 2012 20 besar/1
+%   kompetisi: LMNas UGM
+%   tahun: 2012
+%   babak: 20 besar
+%   nomor: '1'
+%   negara: Indonesia
+%   atribusi: LMNas UGM 2012 20 besar SMA
+%   lisensi: CC
+%   asal: masuk/2026-12-21-lmnas-ugm-2012-20-besar-2wzk/tempel.tex
+%   ditambahkan: '2026-12-21'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-21-lmnas-ugm-2012-20-besar-2wzk/asli/lmnas-ugm-2012-20-besar-1.txt
+% ---
+\begin{problem}
+Diketahui $ABC$ segitiga sama sisi. Titik $D$ pada $AB$ dan $E$ pada $AC$ sehingga $DE$ menyinggung lingkaran dalam segitiga $ABC$. Buktikan
+\[
+\frac{AD}{DB} + \frac{AE}{EC} = 1.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1]
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (4,0);
+ \coordinate (A) at (2,{2*sqrt(3)});
+ \coordinate (I) at (2,{2/sqrt(3)});
+ \pgfmathsetmacro{\r}{2/sqrt(3)}
+ \coordinate (Q) at (2,0);
+ \coordinate (P) at (1,{sqrt(3)});
+ \coordinate (R) at (3,{sqrt(3)});
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (I) circle (\r);
+
+ \coordinate (T) at ($(I)+(95:\r)$);
+ \coordinate (Tdir) at ($(I)+(95:\r)+(5:2)$);
+ \path[name path=de] ($(T)!-1.5cm!(Tdir)$) -- ($(T)!1.5cm!(Tdir)$);
+ \path[name path=ab] (A) -- (B);
+ \path[name path=ac] (A) -- (C);
+ \path[name intersections={of=de and ab, by=D}];
+ \path[name intersections={of=de and ac, by=E}];
+ \draw[thick] (D) -- (E);
+ \foreach \p/\a in {A/above, B/below left, C/below right, D/left, E/right, P/left, Q/below, R/right} \fill (\p) circle (1.5pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
