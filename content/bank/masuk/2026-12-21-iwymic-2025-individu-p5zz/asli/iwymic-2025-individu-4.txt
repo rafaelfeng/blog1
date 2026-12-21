@@ -1,0 +1,15 @@
+In the diagram below, $ABC$ is a triangle with $AB = 13\text{ cm}$, $BC = 12\text{ cm}$ and $AC = 5\text{ cm}$. Inside this triangle, we consider two equal circles, that are externally tangent to each other, such that one of them is tangent to sides $AB$ and $BC$, and the other one is tangent to sides $BC$ and $AC$. What is the length, in cm, of the radius of each circle?
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+  \coordinate (C) at (0,0);
+  \coordinate (B) at (-12,0);
+  \coordinate (A) at (0,5);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  
+  
+  
+  \draw[thick] (-1.5,1.5) circle (1.5);
+  \draw[thick] (-4.5,1.5) circle (1.5);
+  \foreach \p/\a in {A/above right, B/left, C/below right} \fill (\p) circle (3pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}

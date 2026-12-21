@@ -1,0 +1,114 @@
+\documentclass{article}
+\begin{document}
+\section*{IWYMIC 2025 Individual Contest}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item An ordered triple of positive integers $(a, b, c)$ is called a V-triple if $a < b < c$ and it satisfies all the following conditions:
+\begin{itemize}
+  \item $a$ is a factor of $b + c$;
+  \item $b$ is a factor of $c + a$;
+  \item $c$ is a factor of $a + b$;
+  \item The sum of $a$, $b$ and $c$ is less than or equal to $2025$.
+\end{itemize}
+How many V-triples are there in total?
+
+\item Let $P_1P_2\dots P_n$ be a regular $n$-gon, where $n \ge 29$. If $\angle P_5P_{27}P_{29} = 165^\circ$, what is the value of $n$?
+
+\item Let $x$, $y$ and $z$ be positive integers such that
+\[
+\begin{cases}
+z^3 - x^3 - y^3 = 3xyz \\
+x^2 + y^2 + z^2 \le 150
+\end{cases}
+\]
+What is the maximum possible value of $x + y + z$?
+
+\item In the diagram below, $ABC$ is a triangle with $AB = 13\text{ cm}$, $BC = 12\text{ cm}$ and $AC = 5\text{ cm}$. Inside this triangle, we consider two equal circles, that are externally tangent to each other, such that one of them is tangent to sides $AB$ and $BC$, and the other one is tangent to sides $BC$ and $AC$. What is the length, in cm, of the radius of each circle?
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+  \coordinate (C) at (0,0);
+  \coordinate (B) at (-12,0);
+  \coordinate (A) at (0,5);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  % Radius r satisfies: distance from C to second circle center is r, to first circle center is 3r
+  % Actually exact r = 15/13 ≈ 1.1538? Wait: from B, tan(B/2) = 1/5 => x_1 = 5r.
+  % So 5r + 2r + r = 12 => 8r = 12 => r = 1.5! Exact!
+  \draw[thick] (-1.5,1.5) circle (1.5);
+  \draw[thick] (-4.5,1.5) circle (1.5);
+  \foreach \p/\a in {A/above right, B/left, C/below right} \fill (\p) circle (3pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\item What is the sum of all two-digit positive integers $\overline{ab}$, such that $\overline{ab}$ divides the four-digit number $\overline{baba}$?
+
+\item In the diagram below, $ABCD$ is a square. Let $E$ and $G$ be two points inside square $ABCD$ and $H$ be a point on $BC$ such that $\angle AEG = \angle EGH = 90^\circ$ and $EG = BH$. If $AE = 13\text{ cm}$ and $GH = 12\text{ cm}$, what is the side length, in cm, of square $ABCD$?
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (A) at (0,3.2);
+  \coordinate (B) at (3.2,3.2);
+  \coordinate (C) at (3.2,0);
+  \coordinate (D) at (0,0);
+  \coordinate (E) at (0.7,1.8);
+  \coordinate (G) at (2.5,2.45);
+  \coordinate (H) at (3.2,1.2);
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (A) -- (E) -- (G) -- (H);
+  \foreach \p/\a in {A/above left, B/above right, C/below right, D/below left, E/below left, G/above right, H/right} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\item Anh and Bao are playing a game using the $2025$ calendar. First, Anh chooses a date in January. Next, Bao chooses a date later in the calendar year, but he must keep either the month or the day from Anh's previous move. The game continues in a similar way where they take turns and whoever chooses December $31^\text{st}$ is the winner. One example of a played game is shared below, with Bao winning:
+\begin{center}
+\begin{tabular}{ll}
+Anh: January 7th & Bao: April 7th \\
+Anh: May 7th & Bao: May 19th \\
+Anh: May 21st & Bao: September 21st \\
+Anh: November 21st & Bao: November 30th \\
+Anh: December 30th & Bao: December 31st
+\end{tabular}
+\end{center}
+If Anh has a winning strategy, which date in January should he choose on the first move?
+
+\item What is the number of ordered pairs of positive integers $(x, y)$ such that
+\[
+\frac{1}{x} + \frac{1}{y} = \frac{1}{2025}?
+\]
+
+\item What is the sum of all positive integers $n$ such that $n!$ has exactly $100$ trailing zeros?
+
+\item Consider a convex $2025$-gon. We draw a subset of its diagonals such that each drawn diagonal (excluding the two endpoints) intersects exactly one of the other drawn diagonals. What is the maximum possible number of such diagonals that can be drawn?
+
+\item What is the sum of all prime numbers $p$ such that $p^2$ divides $11^{p^2} + 1$?
+
+\item What is the largest real number $k$ such that
+\[
+(x^2 + y^2 + 4x - 4y - 1)^2 + (x^2 + y^2 - 12x - 16y - k)^2 = 0
+\]
+for some ordered pair of real numbers $(x, y)$?
+
+\item Let $n$ be any integer where $n \ge 2$. Now, consider all the fractions in the form $\dfrac{1}{pq}$ where $\gcd(p, q) = 1$, $0 < p < q \le n$ and $p + q > n$. Prove that the sum of all such fractions is $\dfrac{1}{2}$.
+
+\item In the diagram below, circle $O$ is the circumcircle of the equilateral triangle $ABC$. Points $P$ and $Q$ are the midpoints of $AB$ and $AC$, respectively. Line $PQ$ intersects circle $O$ at points $S$ and $R$. If $AR = 10\text{ cm}$, what is the length, in cm, of $BR$?
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  \coordinate (O) at (0,0);
+  \draw[thick] (O) circle (2);
+  \coordinate (A) at (90:2);
+  \coordinate (B) at (210:2);
+  \coordinate (C) at (330:2);
+  \coordinate (P) at ($(A)!0.5!(B)$);
+  \coordinate (Q) at ($(A)!0.5!(C)$);
+  \path[name path=pq] ($(P)!-1.2!(Q)$) -- ($(Q)!-1.2!(P)$);
+  \path[name path=circ] (O) circle (2);
+  \path[name intersections={of=pq and circ, by={S,R}}];
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (S) -- (R) (A) -- (R) (B) -- (R);
+  \foreach \p/\a in {A/above, B/below left, C/below right, P/above left, Q/above right, S/left, R/right} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\item Alex has a fair six-faced die with the fractions $\dfrac{1}{2}, \dfrac{3}{2}, \dfrac{5}{2}, \dfrac{7}{2}, \dfrac{9}{2}$ and $\dfrac{11}{2}$ on its faces. Ben, on the other hand, has a spinning wheel, that is divided into $n$ equal parts. An integer from $0$ to $n - 1$ is written on each part, with each number appearing exactly once.
+
+Alex rolls his die, and Ben spins his wheel at the same time. Let $p$ be the probability that Ben obtains a greater number than the one Alex obtains. What is the smallest value of $n$ for which $p$ is at least $\dfrac{1}{2}$?
+\end{enumerate}
+\end{document}

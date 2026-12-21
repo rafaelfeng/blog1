@@ -1,0 +1,15 @@
+In the diagram below, $ABCD$ is a square. Let $E$ and $G$ be two points inside square $ABCD$ and $H$ be a point on $BC$ such that $\angle AEG = \angle EGH = 90^\circ$ and $EG = BH$. If $AE = 13\text{ cm}$ and $GH = 12\text{ cm}$, what is the side length, in cm, of square $ABCD$?
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (A) at (0,3.2);
+  \coordinate (B) at (3.2,3.2);
+  \coordinate (C) at (3.2,0);
+  \coordinate (D) at (0,0);
+  \coordinate (E) at (0.7,1.8);
+  \coordinate (G) at (2.5,2.45);
+  \coordinate (H) at (3.2,1.2);
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (A) -- (E) -- (G) -- (H);
+  \foreach \p/\a in {A/above left, B/above right, C/below right, D/below left, E/below left, G/above right, H/right} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}

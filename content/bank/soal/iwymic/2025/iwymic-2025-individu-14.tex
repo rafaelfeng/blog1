@@ -1,0 +1,36 @@
+% ---
+% id: iwymic-2025-individu-14
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2025 Individu/14
+%   kompetisi: IWYMIC
+%   tahun: 2025
+%   peserta: individu
+%   nomor: '14'
+%   negara: International
+%   atribusi: IWYMIC 2025
+%   lisensi: CC
+%   asal: masuk/2026-12-21-iwymic-2025-individu-p5zz/tempel.tex
+%   ditambahkan: '2026-12-21'
+% asli: content/bank/masuk/2026-12-21-iwymic-2025-individu-p5zz/asli/iwymic-2025-individu-14.txt
+% ---
+\begin{problem}
+In the diagram below, circle $O$ is the circumcircle of the equilateral triangle $ABC$. Points $P$ and $Q$ are the midpoints of $AB$ and $AC$, respectively. Line $PQ$ intersects circle $O$ at points $S$ and $R$. If $AR = 10\text{ cm}$, what is the length, in cm, of $BR$?
+\begin{center}
+\begin{tikzpicture}[scale=1]
+ \coordinate (O) at (0,0);
+ \draw[thick] (O) circle (2);
+ \coordinate (A) at (90:2);
+ \coordinate (B) at (210:2);
+ \coordinate (C) at (330:2);
+ \coordinate (P) at ($(A)!0.5!(B)$);
+ \coordinate (Q) at ($(A)!0.5!(C)$);
+ \path[name path=pq] ($(P)!-1.2!(Q)$) -- ($(Q)!-1.2!(P)$);
+ \path[name path=circ] (O) circle (2);
+ \path[name intersections={of=pq and circ, by={S,R}}];
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (S) -- (R) (A) -- (R) (B) -- (R);
+ \foreach \p/\a in {A/above, B/below left, C/below right, P/above left, Q/above right, S/left, R/right} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
