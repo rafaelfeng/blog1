@@ -1,0 +1,37 @@
+Captain Crook and his pirates have salvaged $10$ golden bricks from Golden Island. Now, Captain Crook and his crew will play a game on how to divide the loot within them. The crew prepares several chests, each containing at most one golden brick (and everyone can see the inside of the chests). The crew then chains together the chests so that the chests and the chains form a tree. To play the game, the captain and the crew will alternately take chests, with the captain taking first, following this rule: whenever possible, one has to take a chest that was directly chained to a chest that was taken already. If not possible, one can take any chest. (In particular, the captain can start with any chest he likes because none have been taken.)
+
+For example, suppose that there were only $3$ golden bricks and the crew chains the chests like this:
+\[
+G - 0 - G - 0 - G
+\]
+where $G$ represents a chest containing a golden brick, and $0$ represents an empty chest. Then the captain will take the left-most $G$, forcing the crew to take the $0$, then captain $G$, crew $0$, and finally captain $G$.
+
+Let's take another example. Suppose that the crew chains the chests like this:
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \node (g1) at (0,0) {$G$};
+  \node (z1) at (1,0) {$0$};
+  \node (g2) at (2,0) {$G$};
+  \node (z2) at (3,0) {$0$};
+  \node (g3) at (3,-1) {$G$};
+  \draw (g1) -- (z1) -- (g2) -- (z2) -- (g3);
+\end{tikzpicture}
+\end{center}
+The captain will guarantee two golden bricks by starting with the leftmost $G$ or the $G$ between the $0$s.
+
+Finally, if the crew chains like this:
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \node (z0) at (0,0) {$0$};
+  \node (z1) at (0,1) {$0$};
+  \node (g1) at (0,2) {$G$};
+  \node (z2) at (-0.87,-0.5) {$0$};
+  \node (g2) at (-1.73,-1) {$G$};
+  \node (z3) at (0.87,-0.5) {$0$};
+  \node (g3) at (1.73,-1) {$G$};
+  \draw (z0) -- (z1) -- (g1) (z0) -- (z2) -- (g2) (z0) -- (z3) -- (g3);
+\end{tikzpicture}
+\end{center}
+then the captain will get only one golden brick.
+
+Is it possible for the crew to chain the chests in a certain way so that Captain Crook will get at most one brick? If not, how should the crew minimize the number of bricks Captain Crook can get? Explain your strategy in full detail.

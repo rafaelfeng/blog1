@@ -1,0 +1,30 @@
+% ---
+% id: iwymic-2024-beregu-4
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2024 Beregu/4
+%   kompetisi: IWYMIC
+%   tahun: 2024
+%   peserta: beregu
+%   nomor: '4'
+%   negara: International
+%   atribusi: IWYMIC 2024
+%   lisensi: CC
+%   asal: masuk/2026-12-21-iwymic-2024-beregu-cd6k/tempel.tex
+%   ditambahkan: '2026-12-21'
+% asli: content/bank/masuk/2026-12-21-iwymic-2024-beregu-cd6k/asli/iwymic-2024-beregu-4.txt
+% ---
+\begin{problem}
+In the diagram below, $ABC$ is a triangle, where point $I$ is the intersection of the internal angle bisectors of $\angle ABC$ and $\angle ACB$. If $BI + AC = CI + AB$, show that triangle $ABC$ is isosceles.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (5,0);
+ \coordinate (A) at (2.5,3);
+ \coordinate (I) at (2.5,1.2);
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (B) -- (I) (C) -- (I);
+ \foreach \p/\a in {A/above, B/left, C/right, I/above} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
