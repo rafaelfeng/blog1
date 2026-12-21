@@ -1,0 +1,14 @@
+In the diagram below, $ABC$ is a triangle, where the angle bisectors of $\angle ABC$ and $\angle ACB$ intersect at point $P$. Let points $D$ and $E$ lie on sides $AB$ and $AC$, respectively, such that $DE$ passes through point $P$ and $\angle AED = \angle ABP$. If the areas of triangles $BDP$, $CEP$ and $BPC$ are equal to $18\text{ cm}^2$, $36\text{ cm}^2$ and $57\text{ cm}^2$, respectively, then what is the area, in $\text{cm}^2$, of $\triangle ABC$?
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (4,0);
+  \coordinate (A) at (-1.2,4.5);
+  \coordinate (D) at (-0.25,1.0);
+  \coordinate (E) at (2.8,1.25);
+  \coordinate (P) at (0.95,1.1);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (D) -- (E) (B) -- (P) (C) -- (P);
+  \foreach \p/\a in {A/above left, B/below left, C/below right, D/left, E/right, P/above} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}

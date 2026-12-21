@@ -1,0 +1,3 @@
+Consider the following finite sequence of numbers: $\sqrt{1}, \sqrt{2}, \sqrt{3}, \dots, \sqrt{2023}, \sqrt{2024}$. Now, at each turn, select two numbers, say $x$ and $y$, from the sequence which are to be removed and then replace them in the sequence by a single number:
+\[z = \sqrt{\frac{1}{x^2} + \frac{1}{y^2} + \frac{1}{x^2y^2}}.\]
+After doing this $2023$ times, a single number is left. What is this number?

@@ -1,0 +1,135 @@
+\documentclass{article}
+\begin{document}
+\section*{IWYMIC 2024 Individual Contest}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item Let $N = \dfrac{1^4 + 2022^4 + 2023^4}{1^2 + 2022^2 + 2023^2}$. What is the remainder when $N$ is divided by $2024$?
+
+\item Let $a$ and $b$ be positive real numbers such that
+\[\frac{a}{a + b^2} + \frac{b}{b + a^2} = \frac{7}{8}\]
+and $ab = 2$. What is the value of $a^9 + b^9$?
+
+\item Let $a$ and $b$ be positive integers such that $(a+1)(a+2)(a+3)\cdots(a+b) = 2527k$, where $k$ is a positive integer. What is the smallest possible value of $a + b$?
+
+\item In the diagram below, $ABC$ is an isosceles triangle with $AB = AC$ and $\angle BAC = 80^\circ$. The points $D$ and $K$ are on $BC$ and $AC$, respectively, such that $\angle CAD = \angle ABK = 30^\circ$. What is the measure, in degrees, of $\angle BKD$?
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  \coordinate (B) at (-2.3,0);
+  \coordinate (C) at (2.3,0);
+  \coordinate (A) at (0,2.74);
+  \path[name path=bc] (B) -- (C);
+  \path[name path=ac] (A) -- (C);
+  \path[name path=ad] (A) -- ++(280:4);
+  \path[name path=bk] (B) -- ++(20:5);
+  \path[name intersections={of=ad and bc, by=D}];
+  \path[name intersections={of=bk and ac, by=K}];
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (A) -- (D) (B) -- (K) (D) -- (K);
+  \foreach \p/\a in {A/above, B/left, C/right, D/below, K/above right} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\item Let $\alpha$ and $\beta$ be the two roots of the equation $x^2 - x - 1 = 0$. What is the value of $\alpha^9 + 13\alpha^8\beta^9 + \beta^8$?
+
+\item In the diagram below, $ABC$ is a triangle, where the angle bisectors of $\angle ABC$ and $\angle ACB$ intersect at point $P$. Let points $D$ and $E$ lie on sides $AB$ and $AC$, respectively, such that $DE$ passes through point $P$ and $\angle AED = \angle ABP$. If the areas of triangles $BDP$, $CEP$ and $BPC$ are equal to $18\text{ cm}^2$, $36\text{ cm}^2$ and $57\text{ cm}^2$, respectively, then what is the area, in $\text{cm}^2$, of $\triangle ABC$?
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (4,0);
+  \coordinate (A) at (-1.2,4.5);
+  \coordinate (D) at (-0.25,1.0);
+  \coordinate (E) at (2.8,1.25);
+  \coordinate (P) at (0.95,1.1);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (D) -- (E) (B) -- (P) (C) -- (P);
+  \foreach \p/\a in {A/above left, B/below left, C/below right, D/left, E/right, P/above} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\item Use three different digits $A$, $B$ and $C$ exactly once to create $6$ three-digit numbers. Among these numbers, it is known that:
+\begin{itemize}
+  \item Only one number is divisible by $16$.
+  \item Excluding the above number, only one number is divisible by $4$.
+  \item Excluding the above two numbers, only two numbers are divisible by $2$.
+  \item One number is a prime number.
+  \item One number is a square of a prime number.
+\end{itemize}
+What is the largest three-digit number that can be formed by using digits $A$, $B$ and $C$ exactly once?
+
+\item In the diagram below, there are $14$ points on a circle. In how many ways can we draw $7$ non-intersecting chords between these points? (Note that the chords cannot have common ends.)
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw[thick] (0,0) circle (2);
+  \foreach \k in {0,...,13} {
+    \fill ({90 - 360*\k/14}:2) circle (2.2pt);
+  }
+\end{tikzpicture}
+\end{center}
+
+\item My father's vault is protected with a code that can only be unlocked by entering a three-digit combination password, with each digit being either $1$, $2$ or $3$. The vault will only be opened if the buttons corresponding to the three digits of the password are pressed in succession. For example, anyone can press $1, 2, 3, 1, 2$ and the vault will unlock if the password happens to be $312$. My mother doesn't know the password of the vault, but she wants to open it. What is the minimum number of buttons that she must press to be sure that the vault will be opened? Note that the vault does not have an \texttt{[ENTER]} button.
+
+\item For any positive real number $x$, we define $[x]$ to be the greatest integer that does not exceed $x$ and $\{x\}$ to be the fractional part of $x$ such that $\{x\} = x - [x]$. Let $a$, $b$ and $c$ be positive real numbers that satisfy the following system of equations:
+\[\begin{cases} a + 2[b] + 2[c] = 4.6 \\ [a] + [b] - c = 1 \\ 2[a] + 2b + [c] = 4.5 \end{cases}\]
+What is the largest possible value of $a + b + c$?
+
+\item In an infinite grid, each unit square is coloured either white or grey. If squares $X$ and $Y$ are located in the same row while squares $Y$ and $Z$ are located in the same column such that squares $X$ and $Z$ are white and square $Y$ is grey, then the ordered triple $(X, Y, Z)$ is called an ``IMC triangle''. For example, as shown in the grid below, $(X, Y, Z)$ is an IMC triangle.
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \fill[gray!50] (3,4) rectangle (4,5) (5,4) rectangle (6,5);
+  \fill[gray!50] (1,3) rectangle (2,4);
+  \fill[gray!50] (1,2) rectangle (2,3) (3,2) rectangle (4,3) (4,2) rectangle (5,3);
+  \fill[gray!50] (0,1) rectangle (1,2) (2,1) rectangle (3,2) (4,1) rectangle (5,2);
+  \fill[gray!50] (4,0) rectangle (5,1) (5,0) rectangle (6,1);
+  \draw[thick] (0,0) grid (6,5);
+  \node at (1.5,1.5) {$X$};
+  \node at (4.5,1.5) {$Y$};
+  \node at (4.5,3.5) {$Z$};
+\end{tikzpicture}
+\end{center}
+What is the maximum possible number of ``IMC triangles'' that can be found on a $15 \times 15$ grid?
+
+\item Each square of an infinite grid has been filled with exactly one digit. Elsa places an O-tetromino on this grid covering four squares along the grid lines. The minimum number of different digits used to fill the infinite grid so that the four squares will have different digits, regardless of the position of the O-tetromino, is $4$. The following grid is an example of such filling:
+\begin{center}
+\begin{tabular}{@{}c@{}c@{}c@{}c@{}c@{}c@{}c@{}c@{}}
+1 & 2 & 1 & 2 & 1 & 2 & 1 & 2 \\
+3 & 4 & 3 & 4 & 3 & 4 & 3 & 4 \\
+1 & 2 & 1 & 2 & 1 & 2 & 1 & 2 \\
+3 & 4 & 3 & 4 & 3 & 4 & 3 & 4 \\
+\end{tabular}
+\end{center}
+When Elsa places an L-tetromino on this grid covering four squares along the grid lines, what is the minimum number of different digits that must be used for the infinite grid so that the four squares covered by the L-tetromino will always have different digits? (Elsa may flip or rotate the L-tetromino.)
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw[thick] (0,0) -- (2,0) -- (2,1) -- (1,1) -- (1,3) -- (0,3) -- cycle;
+  \draw[thick] (0,1) -- (1,1) (0,2) -- (1,2) (1,0) -- (1,1);
+\end{tikzpicture}
+\end{center}
+
+\item Consider the following finite sequence of numbers: $\sqrt{1}, \sqrt{2}, \sqrt{3}, \dots, \sqrt{2023}, \sqrt{2024}$. Now, at each turn, select two numbers, say $x$ and $y$, from the sequence which are to be removed and then replace them in the sequence by a single number:
+\[z = \sqrt{\frac{1}{x^2} + \frac{1}{y^2} + \frac{1}{x^2y^2}}.\]
+After doing this $2023$ times, a single number is left. What is this number?
+
+\item In the diagram below, $A_1A_2A_3$, $B_1B_2B_3$ and $C_1C_2C_3$ are three triangles such that $A_1A_2A_3$ is drawn inside $B_1B_2B_3$ and $B_1B_2B_3$ is drawn inside $C_1C_2C_3$, where $B_i$ is the midpoint of $A_iC_i$ for all $1 \le i \le 3$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (C2) at (0,0);
+  \coordinate (C3) at (5,0);
+  \coordinate (C1) at (1.6,4.2);
+  \coordinate (A2) at (1.5,1.5);
+  \coordinate (A3) at (3.2,1.2);
+  \coordinate (A1) at (1.4,2.8);
+  \coordinate (B1) at ($(A1)!0.5!(C1)$);
+  \coordinate (B2) at ($(A2)!0.5!(C2)$);
+  \coordinate (B3) at ($(A3)!0.5!(C3)$);
+  \draw[thick] (C1) -- (C2) -- (C3) -- cycle;
+  \draw[thick] (B1) -- (B2) -- (B3) -- cycle;
+  \draw[thick] (A1) -- (A2) -- (A3) -- cycle;
+  \draw[thick] (A1) -- (C1) (A2) -- (C2) (A3) -- (C3);
+  \foreach \p/\l/\a in {C1/C_1/above, C2/C_2/below left, C3/C_3/below right, B1/B_1/right, B2/B_2/below right, B3/B_3/below, A1/A_1/right, A2/A_2/above, A3/A_3/below left} \fill (\p) circle (1.5pt) node[\a] {$\l$};
+\end{tikzpicture}
+\end{center}
+If the perimeters of $A_1A_2A_3$ and $C_1C_2C_3$ are $a\text{ cm}$ and $c\text{ cm}$, respectively, what is the maximum possible value of the perimeter, in cm, of $B_1B_2B_3$?
+
+\item Anne and Bob will play a number game, where they use one piece of paper with only the number $2024$ written on it. Starting with Anne, each player takes turns writing down a positive integer that is at least one-third of the previous number but less than the previous number. For the first step, Anne should write a number less than $2024$ but no less than $\dfrac{2024}{3}$. The player who writes down the number $1$ wins the game. Determine, with complete proof, which player has a winning strategy. What is the strategy?
+\end{enumerate}
+\end{document}

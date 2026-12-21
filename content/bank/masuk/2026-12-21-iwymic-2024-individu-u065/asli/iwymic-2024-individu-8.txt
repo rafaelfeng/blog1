@@ -1,0 +1,9 @@
+In the diagram below, there are $14$ points on a circle. In how many ways can we draw $7$ non-intersecting chords between these points? (Note that the chords cannot have common ends.)
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw[thick] (0,0) circle (2);
+  \foreach \k in {0,...,13} {
+    \fill ({90 - 360*\k/14}:2) circle (2.2pt);
+  }
+\end{tikzpicture}
+\end{center}

@@ -1,0 +1,16 @@
+Each square of an infinite grid has been filled with exactly one digit. Elsa places an O-tetromino on this grid covering four squares along the grid lines. The minimum number of different digits used to fill the infinite grid so that the four squares will have different digits, regardless of the position of the O-tetromino, is $4$. The following grid is an example of such filling:
+\begin{center}
+\begin{tabular}{@{}c@{}c@{}c@{}c@{}c@{}c@{}c@{}c@{}}
+1 & 2 & 1 & 2 & 1 & 2 & 1 & 2 \\
+3 & 4 & 3 & 4 & 3 & 4 & 3 & 4 \\
+1 & 2 & 1 & 2 & 1 & 2 & 1 & 2 \\
+3 & 4 & 3 & 4 & 3 & 4 & 3 & 4 \\
+\end{tabular}
+\end{center}
+When Elsa places an L-tetromino on this grid covering four squares along the grid lines, what is the minimum number of different digits that must be used for the infinite grid so that the four squares covered by the L-tetromino will always have different digits? (Elsa may flip or rotate the L-tetromino.)
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw[thick] (0,0) -- (2,0) -- (2,1) -- (1,1) -- (1,3) -- (0,3) -- cycle;
+  \draw[thick] (0,1) -- (1,1) (0,2) -- (1,2) (1,0) -- (1,1);
+\end{tikzpicture}
+\end{center}

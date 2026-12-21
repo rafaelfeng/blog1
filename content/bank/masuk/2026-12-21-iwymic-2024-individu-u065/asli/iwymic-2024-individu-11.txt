@@ -1,0 +1,15 @@
+In an infinite grid, each unit square is coloured either white or grey. If squares $X$ and $Y$ are located in the same row while squares $Y$ and $Z$ are located in the same column such that squares $X$ and $Z$ are white and square $Y$ is grey, then the ordered triple $(X, Y, Z)$ is called an ``IMC triangle''. For example, as shown in the grid below, $(X, Y, Z)$ is an IMC triangle.
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \fill[gray!50] (3,4) rectangle (4,5) (5,4) rectangle (6,5);
+  \fill[gray!50] (1,3) rectangle (2,4);
+  \fill[gray!50] (1,2) rectangle (2,3) (3,2) rectangle (4,3) (4,2) rectangle (5,3);
+  \fill[gray!50] (0,1) rectangle (1,2) (2,1) rectangle (3,2) (4,1) rectangle (5,2);
+  \fill[gray!50] (4,0) rectangle (5,1) (5,0) rectangle (6,1);
+  \draw[thick] (0,0) grid (6,5);
+  \node at (1.5,1.5) {$X$};
+  \node at (4.5,1.5) {$Y$};
+  \node at (4.5,3.5) {$Z$};
+\end{tikzpicture}
+\end{center}
+What is the maximum possible number of ``IMC triangles'' that can be found on a $15 \times 15$ grid?
