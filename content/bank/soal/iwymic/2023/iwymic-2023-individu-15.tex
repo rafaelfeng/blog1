@@ -16,23 +16,50 @@
 % ---
 \begin{problem}
 In triangle $ABC$, $M$ is the midpoint of $BC$. We draw the circle with centre $O$ that passes through the points $A$ and $C$ and is tangent to the line $AM$. The extension of $BA$ intersects the circle at $D$ and the extension of $CD$ intersects the extension of $MA$ at $P$, as shown in the diagram below. Prove that $OP \perp BC$.
-\begin{center}
-\begin{tikzpicture}[scale=0.9]
- \coordinate (B) at (-2.4,0);
- \coordinate (M) at (0,0);
- \coordinate (C) at (2.4,0);
- \coordinate (A) at (0.8,2.4);
- \coordinate (O) at (2.8,1.5);
- \path let \p1 = ($(A)-(O)$) in node[draw, thick, circle, minimum size=2*veclen(\x1,\y1)] (circ) at (O) {};
- \path[name path=circpath] (circ);
- \path[name path=ba] (B) -- ($(B)!2.5!(A)$);
- \path[name intersections={of=ba and circpath, by={D,A2}}];
- \path[name path=cd] (C) -- ($(C)!2.2!(D)$);
- \path[name path=ma] (M) -- ($(M)!2.8!(A)$);
- \path[name intersections={of=cd and ma, by=P}];
- \draw[thick] (B) -- (C) (B) -- (D) (M) -- (P) (C) -- (P) (A) -- (C);
- \draw[thick] (P) -- (P |- C);
- \foreach \p/\a in {B/below left, M/below, C/below, A/above left, D/above left, P/above, O/right} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\documentclass[tikz,border=10pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[
+line width=1.1pt,
+line cap=round,
+line join=round,
+font=\Large
+]
+% Coordinates satisfying M midpoint of BC and AM tangent to circumcircle of ACD at A
+\coordinate (M) at (0,0);
+\coordinate (B) at (-3,0);
+\coordinate (C) at (3,0);
+\coordinate (A) at (1.65, 3.3);
+\coordinate (O) at (3.76875, 2.240625);
+\coordinate (P) at (3.76875, 7.5375);
+\coordinate (D) at (3.468, 4.59);
+\pgfmathsetmacro{\R}{2.3688}
+
+% Circumcircle through A, C, D with centre O
+\draw (O) circle (\R);
+
+% Lines and segments
+\draw (B) -- (C);
+\draw (B) -- (A) -- (C);
+\draw (A) -- (D);         % Extension of BA
+\draw (A) -- (P);         % Extension of MA
+\draw (C) -- (D) -- (P);  % Extension of CD to P
+
+% Centre O
+\fill (O) circle (2.2pt);
+
+% Labels
+\node[below left] at (B) {$B$};
+\node[below] at (M) {$M$};
+\node[below] at (C) {$C$};
+\node[left, yshift=2pt] at (A) {$A$};
+\node[above left, xshift=1pt] at (D) {$D$};
+\node[above, yshift=2pt] at (P) {$P$};
+\node[right, xshift=2pt] at (O) {$O$};
+\draw (A) -- (M);
+\draw (P) -- (O);
+\coordinate (E) at ($(B)!(O)!(C)$);
+\draw (O) -- (E);
+\draw (C) -- (E);
 \end{tikzpicture}
-\end{center}
+\end{document}
 \end{problem}
