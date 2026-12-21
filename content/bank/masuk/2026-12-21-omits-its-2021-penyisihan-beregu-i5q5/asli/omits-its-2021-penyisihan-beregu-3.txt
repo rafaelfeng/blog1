@@ -1,0 +1,12 @@
+Untuk sebarang bilangan bulat tak negatif $k$, diberikan $S(k) = k - m^2$ di mana $m$ bilangan bulat terbesar sedemikian hingga $m^2 \le k$. Didefinisikan suatu barisan $(a_n)$ untuk $n \ge 0$ di mana
+  \[
+    a_0 = A, \qquad a_{n+1} = a_n + S(a_n).
+  \]
+  Jika $A$ bilangan bulat, maka jumlah semua nilai $A$ kurang dari $100$ sedemikian hingga $(a_n)$ pada akhirnya konstan adalah\ldots
+  \begin{enumerate}[label=\alph*.]
+    \item $285$
+    \item $284$
+    \item $281$
+    \item $276$
+    \item $283$
+  \end{enumerate}
