@@ -17,5 +17,24 @@
 % asli: content/bank/masuk/2026-12-22-aime-2026-ii-lqc3/asli/aime-2026-ii-2.txt
 % ---
 \begin{problem}
-The figure below shows a grid of $10$ squares in a row. Each square has a diagonal connecting its lower left vertex to its upper right vertex. A bug moves along the line segments from vertex to vertex, never traversing the same segment twice and never moving from right to left along a horizontal or diagonal segment. Let $N$ be the number of paths the bug can take from the lower left corner ($A$) to the upper right corner ($B$). One such path from $A$ to $B$ is shown by the thick line segments in the figure. Find $\sqrt{N}$.
+The figure below shows a grid of $10$ squares in a row. Each square has a diagonal connecting its lower left vertex to its upper right vertex. A bug moves along the line segments from vertex to vertex, never traversing the same segment twice and never moving from right to left along a horizontal or diagonal segment. Let $N$ be the number of paths the bug can take from the lower left corner ($A$) to the upper right corner ($B$). One such path from $A$ to $B$ is shown by the thick line segments in the figure. Find $\sqrt{N}$. \documentclass[tikz, border=5pt]{standalone} \usepackage{tikz}
+\begin{tikzpicture}[scale=0.9]
+% Left vertical edge
+\draw (0,0) -- (0,1);
+
+% Grid of 10 squares with diagonals
+\foreach \i in {0,...,9} {
+\draw (\i,1) -- ({\i+1},1) -- ({\i+1},0) -- (\i,0) -- ({\i+1},1);
+}
+
+% Red highlighted path
+\draw[red, line width=2pt]
+(0,0) -- (0,1) -- (2,1) -- (2,0) -- (3,1) -- (3,0) -- (4,1) -- (4,0)
+-- (5,0) -- (5,1) -- (6,1) -- (6,0) -- (7,1) -- (8,1) -- (8,0)
+-- (10,0) -- (10,1);
+
+% Labels
+\node[left] at (0,0) {$A$};
+\node[right] at (10,1) {$B$};
+\end{tikzpicture}
 \end{problem}
