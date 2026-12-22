@@ -1,6 +1,8 @@
 # Soal harian dan soal pekan ini, dipilih otomatis setiap hari pukul 09.00 WIB
 # (scripts/harian.js). Editor boleh menambah atau mengganti baris untuk memilih soal sendiri.
 harian:
+  - tanggal: '2026-12-22'
+    id: ahsme-1958-18
   - tanggal: '2026-12-20'
     id: omits-its-2013-semifinal-10
   - tanggal: '2026-12-19'
@@ -10,5 +12,7 @@ harian:
   - tanggal: '2026-12-17'
     id: contoh-2026-3
 mingguan:
+  - tanggal: '2026-12-21'
+    id: indonesian-tst-2022-tes-4-4
   - tanggal: '2026-12-14'
     id: contoh-2026-1
