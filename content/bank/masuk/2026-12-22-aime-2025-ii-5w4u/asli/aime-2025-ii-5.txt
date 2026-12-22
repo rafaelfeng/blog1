@@ -1,0 +1,59 @@
+Suppose $\triangle ABC$ has angles $\angle BAC = 84^\circ$, $\angle ABC=60^\circ$, and $\angle ACB = 36^\circ$. Let $D, E,$ and $F$ be the midpoints of sides $\overline{BC}, \overline{AC},$ and $\overline{AB}$, respectively. The circumcircle of $\triangle DEF$ intersects $\overline{BD}, \overline{AE},$ and $\overline{AF}$ at points $G, H,$ and $J$, respectively. The points $G, D, E, H, J,$ and $F$ divide the circumcircle of $\triangle DEF$ into six minor arcs, as shown. Find $\widehat{DE}+2\cdot \widehat{HJ} + 3\cdot\widehat{FG}$, where the arcs are measured in degrees.
+
+\begin{center}
+\begin{tikzpicture}[scale=3.2]
+    
+    \coordinate (B) at (0,0);
+    \coordinate (A) at ({cos(60)}, {sin(60)});
+    \coordinate (C) at ({cos(60)+sin(60)/tan(36)}, 0);
+    
+    
+    \coordinate (D) at ($(B)!0.5!(C)$);
+    \coordinate (E) at ($(A)!0.5!(C)$);
+    \coordinate (F) at ($(A)!0.5!(B)$);
+    
+    
+    
+    \coordinate (G) at ($(B)!(A)!(C)$);
+    \coordinate (H) at ($(A)!(B)!(C)$);
+    \coordinate (J) at ($(A)!(C)!(B)$);
+    
+    
+    \draw (B) -- (A) -- (C) -- cycle;
+    \draw (D) -- (E) -- (F) -- cycle;
+    
+    
+    \path[name path=p1] ($(D)!0.5!(E)$) -- ++({-sin(0)},{cos(0)});
+    
+    \pgfmathsetmacro{\Ax}{0.5}
+    \pgfmathsetmacro{\Ay}{0.8660254}
+    \pgfmathsetmacro{\Cx}{0.5 + 0.8660254/tan(36)}
+    \pgfmathsetmacro{\Dx}{\Cx/2}
+    \pgfmathsetmacro{\Dy}{0}
+    \pgfmathsetmacro{\Ex}{(\Ax+\Cx)/2}
+    \pgfmathsetmacro{\Ey}{\Ay/2}
+    \pgfmathsetmacro{\Fx}{\Ax/2}
+    \pgfmathsetmacro{\Fy}{\Ay/2}
+    
+    \draw[name path=circ] let
+        \p1 = ($(D)-(E)$), \p2 = ($(D)-(F)$),
+        \p3 = ($(E)!0.5!(D)$), \p4 = ($(F)!0.5!(D)$),
+        \n1 = {(\x1*\x3 + \y1*\y3)},
+        \n2 = {(\x2*\x4 + \y2*\y4)},
+        \n3 = {(\x1*\y2 - \y1*\x2)},
+        \n4 = {(\n1*\y2 - \n2*\y1)/\n3},
+        \n5 = {(\x1*\n2 - \x2*\n1)/\n3},
+        \n6 = {veclen(\n4-\x3+\x1/2, \n5-\y3+\y1/2)}
+    in (\n4,\n5) circle ({veclen(\n4 - \x3 - \x1/2, \n5 - \y3 - \y1/2)});
+    
+    
+    \foreach \pt/\pos/\lbl in {
+        A/above/$A$, B/below left/$B$, C/below right/$C$,
+        D/below/$D$, E/right/$E$, F/left/$F$,
+        G/above/$G$, H/below/$H$, J/below/$J$}
+    {
+        \fill (\pt) circle (0.6pt);
+        \node[\pos, inner sep=2pt] at (\pt) {\lbl};
+    }
+\end{tikzpicture}
+\end{center}
