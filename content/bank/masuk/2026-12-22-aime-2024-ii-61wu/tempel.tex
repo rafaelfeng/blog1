@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{tikz}
+
+\title{2024 AIME II Problems}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Instructions}
+This is a 15-question, 3-hour examination. All answers are integers ranging from $000$ to $999$, inclusive. Your score will be the number of correct answers; i.e., there is neither partial credit nor a penalty for wrong answers.
+
+No aids other than scratch paper, rulers and compasses are permitted. In particular, graph paper, protractors, calculators and computers are not permitted.
+
+\bigskip
+
+\begin{enumerate}
+
+% Problem 1
+\item Among the $900$ residents of Aimeville, there are $195$ who own a diamond ring, $367$ who own a set of golf clubs, and $562$ who own a garden spade. In addition, each of the $900$ residents owns a bag of candy hearts. There are $437$ residents who own exactly two of these things, and $234$ residents who own exactly three of these things. Find the number of residents of Aimeville who own all four of these things.
+
+% Problem 2
+\item A list of positive integers has the following properties:
+\begin{itemize}
+    \item The sum of the items in the list is $30$.
+    \item The unique mode of the list is $9$.
+    \item The median of the list is a positive integer that does not appear in the list itself.
+\end{itemize}
+Find the sum of the squares of all the items in the list.
+
+% Problem 3
+\item Find the number of ways to place a digit in each cell of a $2 \times 3$ grid so that the sum of the two numbers formed by reading left to right is $999$, and the sum of the three numbers formed by reading top to bottom is $99$. The grid below is an example of such an arrangement because $8+991=999$ and $9+9+81=99$.
+\[
+\begin{array}{|c|c|c|}
+\hline 0 & 0 & 8 \\
+\hline 9 & 9 & 1 \\
+\hline
+\end{array}
+\]
+
+% Problem 4
+\item Let $x, y$ and $z$ be positive real numbers that satisfy the following system of equations:
+\begin{align*}
+    \log_2\left(\frac{x}{yz}\right) &= \frac{1}{2} \\
+    \log_2\left(\frac{y}{xz}\right) &= \frac{1}{3} \\
+    \log_2\left(\frac{z}{xy}\right) &= \frac{1}{4}
+\end{align*}
+Then the value of $\left|\log_2(x^4y^3z^2)\right|$ is $\frac{m}{n}$ where $m$ and $n$ are relatively prime positive integers. Find $m+n$.
+
+% Problem 5
+\item Let $ABCDEF$ be a convex equilateral hexagon in which all pairs of opposite sides are parallel. The triangle whose sides are extensions of segments $\overline{AB}$, $\overline{CD}$, and $\overline{EF}$ has side lengths $200, 240,$ and $300$. Find the side length of the hexagon.
+
+% Problem 6
+\item Alice chooses a set $A$ of positive integers. Then Bob lists all finite nonempty sets $B$ of positive integers with the property that the maximum element of $B$ belongs to $A$. Bob's list has $2024$ sets. Find the sum of the elements of $A$.
+
+% Problem 7
+\item Let $N$ be the greatest four-digit integer with the property that whenever one of its digits is changed to $1$, the resulting number is divisible by $7$. Let $Q$ and $R$ be the quotient and remainder, respectively, when $N$ is divided by $1000$. Find $Q+R$.
+
+% Problem 8
+\item Torus $T$ is the surface produced by revolving a circle with radius $3$ around an axis in the plane of the circle that is a distance $6$ from the center of the circle (so like a donut).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.76]
+    % Outer ellipse
+    \draw (0,0) ellipse (3 and 1.75);
+    % Inner hole curves
+    \draw plot[smooth] coordinates {(-1.2,0.1) (-0.8,-0.03) (-0.4,-0.11) (0,-0.15) (0.4,-0.11) (0.8,-0.03) (1.2,0.1)};
+    \draw plot[smooth] coordinates {(-1,0.04) (-0.5,0.12) (0,0.16) (0.5,0.12) (1,0.04)};
+    % Axis of revolution
+    \draw (0,2.4) -- (0,-0.15);
+    \draw[dashed] (0,-0.15) -- (0,-1.75);
+    \draw (0,-1.75) -- (0,-2.25);
+    % Cross-section circle
+    \draw (2,0) ellipse (1 and 0.9);
+    \draw (2.03,-0.02) -- (2.9,-0.4);
+\end{tikzpicture}
+\end{center}
+
+Let $S$ be a sphere with a radius $11$. When $T$ rests on the inside of $S$, it is internally tangent to $S$ along a circle with radius $r_i$, and when $T$ rests on the outside of $S$, it is externally tangent to $S$ along a circle with radius $r_o$. The difference $r_i-r_o$ can be written as $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.
+
+% Problem 9
+\item There is a collection of $25$ indistinguishable white chips and $25$ indistinguishable black chips. Find the number of ways to place some of these chips in a $5 \times 5$ grid such that
+\begin{itemize}
+    \item each cell contains at most one chip
+    \item all chips in the same row and all chips in the same column have the same color, and
+    \item any additional chip placed on the grid would violate one or more of the previous two conditions.
+\end{itemize}
+
+% Problem 10
+\item Let $\triangle ABC$ have incenter $I$, circumcenter $O$, inradius $6$, and circumradius $13$. Suppose that $\overline{IA} \perp \overline{OI}$. Find $AB \cdot AC$.
+
+% Problem 11
+\item Find the number of triples of nonnegative integers $(a, b, c)$ satisfying $a + b + c = 300$ and
+\[
+a^2 b + a^2 c + b^2 a + b^2 c + c^2 a + c^2 b = 6,000,000.
+\]
+
+% Problem 12
+\item Let $O(0,0), A(\tfrac{1}{2},0),$ and $B(0,\tfrac{\sqrt{3}}{2})$ be points in the coordinate plane. Let $\mathcal{F}$ be the family of segments $\overline{PQ}$ of unit length lying in the first quadrant with $P$ on the $x$-axis and $Q$ on the $y$-axis. There is a unique point $C$ on $\overline{AB},$ distinct from $A$ and $B,$ that does not belong to any segment from $\mathcal{F}$ other than $\overline{AB}$. Then $OC^2=\frac{p}{q}$, where $p$ and $q$ are relatively prime positive integers. Find $p+q$.
+
+% Problem 13
+\item Let $\omega\neq 1$ be a $13$th root of unity. Find the remainder when
+\[
+\prod_{k=0}^{12}(2-2\omega^k+\omega^{2k})
+\]
+is divided by $1000$.
+
+% Problem 14
+\item Let $b \geq 2$ be an integer. Call a positive integer $n$ \textit{$b$-eautiful} if it has exactly two digits when expressed in base $b$, and these two digits sum to $\sqrt{n}$. For example, $81$ is $13$-eautiful because $81=\underline{6}\underline{3}_{13}$ and $6+3=\sqrt{81}$. Find the least integer $b\geq 2$ for which there are more than ten $b$-eautiful integers.
+
+% Problem 15
+\item Find the number of rectangles that can be formed inside a fixed regular dodecagon ($12$-gon) where each side of the rectangle lies on either a side or a diagonal of the dodecagon. The diagram below shows three of those rectangles.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+    % Regular dodecagon vertices and edges
+    \foreach \i in {0,30,...,330} {
+        \fill (\i:1) circle (2pt);
+        \draw (\i:1) -- ({\i+30}:1);
+    }
+    % Highlighted rectangle
+    \filldraw[fill=gray!60, draw=black, line width=1.5pt]
+        (210:1) -- (240:1) -- (30:1) -- (60:1) -- cycle;
+    % Additional diagonal and segment
+    \draw (120:1) -- (330:1);
+    \draw[line width=1.5pt] (0,0.366) -- (0.366,0);
+\end{tikzpicture}
+\end{center}
+
+\end{enumerate}
+
+\end{document}

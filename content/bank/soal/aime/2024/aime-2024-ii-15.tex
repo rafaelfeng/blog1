@@ -1,0 +1,37 @@
+% ---
+% id: aime-2024-ii-15
+% status: tinjau
+% sumber:
+%   label: AIME 2024 II/15
+%   kompetisi: AIME
+%   tahun: 2024
+%   babak: II
+%   nomor: '15'
+%   negara: Amerika Serikat
+%   atribusi: AIME 2024 II
+%   lisensi: CC
+%   asal: masuk/2026-12-22-aime-2024-ii-61wu/tempel.tex
+%   ditambahkan: '2026-12-22'
+% klasifikasi:
+%   bahasa: en
+% asli: content/bank/masuk/2026-12-22-aime-2024-ii-61wu/asli/aime-2024-ii-15.txt
+% ---
+\begin{problem}
+Find the number of rectangles that can be formed inside a fixed regular dodecagon ($12$-gon) where each side of the rectangle lies on either a side or a diagonal of the dodecagon. The diagram below shows three of those rectangles.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+
+ \foreach \i in {0,30,...,330} {
+ \fill (\i:1) circle (2pt);
+ \draw (\i:1) -- ({\i+30}:1);
+ }
+
+ \filldraw[fill=gray!60, draw=black, line width=1.5pt]
+ (210:1) -- (240:1) -- (30:1) -- (60:1) -- cycle;
+
+ \draw (120:1) -- (330:1);
+ \draw[line width=1.5pt] (0,0.366) -- (0.366,0);
+\end{tikzpicture}
+\end{center}
+\end{problem}
