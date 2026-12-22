@@ -1,0 +1,51 @@
+% ---
+% id: aime-2021-i-2
+% status: tinjau
+% sumber:
+%   label: AIME 2021 I/2
+%   kompetisi: AIME
+%   tahun: 2021
+%   babak: I
+%   nomor: '2'
+%   negara: Amerika Serikat
+%   atribusi: AIME 2021 I
+%   lisensi: CC
+%   asal: masuk/2026-12-22-aime-2021-i-k95n/tempel.tex
+%   ditambahkan: '2026-12-22'
+% klasifikasi:
+%   bahasa: en
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-22-aime-2021-i-k95n/asli/aime-2021-i-2.txt
+% ---
+\begin{problem}
+In the diagram below, $ABCD$ is a rectangle with side lengths $AB=3$ and $BC=11$, and $AECF$ is a rectangle with side lengths $AF=7$ and $FC=9$, as shown. The area of the shaded region common to the interiors of both rectangles is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+
+ \coordinate (A) at (0,3);
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (11,0);
+ \coordinate (D) at (11,3);
+ \coordinate (P) at (9/4,0);
+ \coordinate (Q) at (35/4,3);
+
+ \coordinate (E) at ($(A)!(C)!(P)$);
+ \coordinate (F) at ($(C)!(A)!(Q)$);
+
+ \filldraw[fill=gray!60, draw=black] (A) -- (P) -- (C) -- (Q) -- cycle;
+
+ \draw (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw (A) -- (E) -- (C) -- (F) -- cycle;
+
+ \foreach \pt/\pos/\lbl in {
+ A/left/$A$, B/left/$B$, C/right/$C$, D/right/$D$,
+ F/above/$F$, E/below/$E$}
+ {
+ \fill (\pt) circle (2.2pt);
+ \node[\pos, inner sep=2pt] at (\pt) {\lbl};
+ }
+\end{tikzpicture}
+\end{center}
+\end{problem}
