@@ -1,0 +1,10 @@
+For a sequence $u_1,u_2\dots$, define $\Delta^1(u_n)=u_{n+1}-u_n$ and, for all integer
+$k>1, \Delta^k(u_n)=\Delta^1(\Delta^{k-1}(u_n))$.
+If $u_n=n^3+n$, then $\Delta^k(u_n)=0$ for all $n$
+  \begin{enumerate}[label=\alph*.]
+    \item $\text{if }k=1$
+    \item $\text{if }k=2,\text{ but not if }k=1$
+    \item $\text{if }k=3,\text{ but not if }k=2$
+    \item $\text{if }k=4,\text{ but not if }k=3$
+    \item $\text{for no value of }k$
+  \end{enumerate}

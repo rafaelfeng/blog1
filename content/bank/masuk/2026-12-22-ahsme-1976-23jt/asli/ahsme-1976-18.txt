@@ -1,0 +1,28 @@
+In the adjoining figure, $AB$ is tangent at $A$ to the circle with center $O$; point $D$ is interior to the circle;
+and $DB$ intersects the circle at $C$. If $BC=DC=3$, $OD=2$, and $AB=6$, then the radius of the circle is
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\coordinate (O) at (0,0);
+\coordinate (B) at (-7.5,1.3229);
+\coordinate (C) at (-4.5,1.3229);
+\coordinate (D) at (-1.5,1.3229);
+\coordinate (A) at (-2.203,4.141);
+\draw (O) circle (4.6904);
+\draw (A)--(B);
+\draw (B)--(D);
+\fill (O) circle (1.5pt) (A) circle (1.5pt) (B) circle (1.5pt) (C) circle (1.5pt) (D) circle (1.5pt);
+\node[below] at (O) {$O$};
+\node[above left] at (A) {$A$};
+\node[left] at (B) {$B$};
+\node[above] at (C) {$C$};
+\node[above] at (D) {$D$};
+\end{tikzpicture}
+\end{center}
+  \begin{enumerate}[label=\alph*.]
+    \item $3+\sqrt{3}$
+    \item $15/\pi$
+    \item $9/2$
+    \item $2\sqrt{6}$
+    \item $\sqrt{22}$
+  \end{enumerate}
