@@ -17,27 +17,23 @@
 \begin{problem}
 Pasangan tak terurut (urutan tidak diperhatikan) bilangan bulat $(a_1, a_2, a_3, \ldots, a_{r-1}, a_r)$ dengan $3 \le a_i$ dikatakan \textit{keren} jika semua segi-$a_i$ beraturan dengan panjang sisi yang sama dapat disusun menjadi segi-$s$ sama sisi dengan tepat $1$ titik sekutu untuk semua segi-$a_i$ beraturan tersebut untuk setiap $i = 1, 2, 3, \ldots, r$ dan untuk suatu bilangan bulat $r \ge 3$ dengan $s = a_1 + a_2 + \cdots + a_r - 2r$. Sebagai contoh, $(10, 5, 5)$ adalah pasangan \textit{keren}. Perhatikan skema berikut.
 
- \begin{center}
- \begin{tikzpicture}[scale=0.9]
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\foreach \i in {0,...,9} {
+\coordinate (D\i) at ({18 + 36*\i}:1.618);
+}
+\draw[thick] (D0)--(D1)--(D2)--(D3)--(D4)--(D5)--(D6)--(D7)--(D8)--(D9)--cycle;
+\draw[thick] (D0) -- ++(54:1) -- ++(-18:1) -- ++(-90:1) -- (D0);
+\draw[thick] (D9) -- ++(-54:1) -- ++(18:1) -- ++(90:1);
+\end{tikzpicture}
+\end{center}
 
- \def1{1}
- \coordinate (O1) at (0,0);
- \foreach \i in {0,...,9} {
- \coordinate (D\i) at ({18 + 36*\i}:1.618);
- }
- \draw[thick] (D0)--(D1)--(D2)--(D3)--(D4)--(D5)--(D6)--(D7)--(D8)--(D9)--cycle;
-
- \draw[thick] (D0) -- ++(54:1) -- ++(-18:1) -- ++(-90:1) -- (D0);
- \draw[thick] (D9) -- ++(-54:1) -- ++(18:1) -- ++(90:1);
- \end{tikzpicture}
- \end{center}
-
- Banyaknya pasangan \textit{keren} adalah\ldots
- \begin{enumerate}[label=\alph*.]
- \item $16$
- \item $17$
- \item $18$
- \item $19$
- \item $20$
- \end{enumerate}
+Banyaknya pasangan \textit{keren} adalah\ldots
+\begin{enumerate}[label=\alph*.]
+\item $16$
+\item $17$
+\item $18$
+\item $19$
+\item $20$
+\end{enumerate}
 \end{problem}
