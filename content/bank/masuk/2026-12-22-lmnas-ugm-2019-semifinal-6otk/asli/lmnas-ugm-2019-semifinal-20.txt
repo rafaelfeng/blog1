@@ -1,0 +1,9 @@
+Diketahui fungsi $f : \{1, 2, 3, \ldots, 28\} \rightarrow \mathbb{Z}$ adalah fungsi di mana $f(1) = 1$ dan untuk $n \ge 2$, $f(n)$ menyatakan bilangan bulat non-negatif terkecil $k$ sedemikian hingga
+  \[
+    n^{2^k} \equiv n^{2^{k_0}} \pmod{29}
+  \]
+  untuk suatu bilangan bulat non-negatif $k_0$ dengan $k_0 < k$. Nilai dari
+  \[
+    \sum_{n=1}^{29} f(n)
+  \]
+  adalah\ldots

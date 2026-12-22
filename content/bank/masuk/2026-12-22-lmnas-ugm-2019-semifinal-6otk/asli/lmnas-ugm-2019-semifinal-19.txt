@@ -1,0 +1,5 @@
+Misalkan $(T_n(x))$ adalah barisan polinomial yang memenuhi $T_0(x) = 1$ dan $T_n(\cos(x)) = \cos(nx)$ untuk setiap bilangan asli $n$ dan bilangan real $x$. Sebagai contoh, $T_1(x) = x$ dan $T_2(x) = 2x^2 - 1$. Untuk setiap bilangan real $x$ dan $z$ dengan $|x| < 1$ dan $|z| < 1$, definisikan
+  \[
+    f(x, z) = \sum_{n=0}^{\infty} T_n(x) z^n.
+  \]
+  Jika nilai dari $f\!\left(\dfrac{2}{3}, \dfrac{1}{3}\right)$ dapat dinyatakan dalam bentuk $\dfrac{m}{n}$ di mana $m$ dan $n$ adalah bilangan asli yang relatif prima, maka nilai $m + n$ adalah\ldots
