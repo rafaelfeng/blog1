@@ -17,17 +17,33 @@
 % ---
 \begin{problem}
 Semicircles $POQ$ and $ROS$ pass through the center of circle $O$. What is the ratio of the combined areas of the two semicircles to the area of circle $O$?
-\begin{center}
-\begin{tikzpicture}[scale=1.1]
- \draw[thick] (0,0) circle (1.414);
- \draw[thick] (-1,1) arc[start angle=180,end angle=360,radius=1];
- \draw[thick] (1,-1) arc[start angle=0,end angle=180,radius=1];
- \fill (-1,1) circle (1.6pt) node[above left] {$P$};
- \fill (1,1) circle (1.6pt) node[above right] {$Q$};
- \fill (-1,-1) circle (1.6pt) node[below left] {$R$};
- \fill (1,-1) circle (1.6pt) node[below right] {$S$};
- \fill (0,0) circle (1.6pt) node[below] {$O$};
+\begin{tikzpicture}[scale=1.75, line width=0.7pt, >=stealth]
+% Axes
+\draw[->] (-2.15,0) -- (2.15,0);
+\draw[->] (0,-2.15) -- (0,2.15);
+
+% Outer circle (radius sqrt(2) in labeled coordinates)
+\draw (0,0) circle ({sqrt(2)});
+
+% Chords PQ and RS
+\draw (-1,1) -- (1,1);
+\draw (-1,-1) -- (1,-1);
+
+% Semicircles centered at (0,1) and (0,-1), tangent at O(0,0)
+\draw (-1,1) arc[start angle=180, end angle=360, radius=1];
+\draw (1,-1) arc[start angle=0, end angle=180, radius=1];
+
+% Points
+\foreach \p in {(0,0), (-1,1), (1,1), (-1,-1), (1,-1)} {
+\fill \p circle (1.4pt);
+}
+
+% Labels
+\node[below left, xshift=-1pt, yshift=-2pt] at (0,0) {$O$};
+\node[above left] at (-1,1) {$P(-1,1)$};
+\node[above right] at (1,1) {$Q(1,1)$};
+\node[below left] at (-1,-1) {$R(-1,-1)$};
+\node[below right] at (1,-1) {$S(1,-1)$};
 \end{tikzpicture}
-\end{center}
 \choices{$\frac{\sqrt2}{4}$}{$\frac12$}{$\frac{2}{\pi}$}{$\frac23$}{$\frac{\sqrt2}{2}$}
 \end{problem}
