@@ -1,0 +1,17 @@
+Diberikan matriks
+\[
+A = \begin{pmatrix} a & b & c \\ d & e & f \\ g & h & i \end{pmatrix}
+\]
+dengan $a, b, c, d, e, f, g, h$, dan $i$ bilangan bulat. Buktikan dapat ditemukan:
+
+(a) Bilangan bulat positif $m$ dan $n$, serta bilangan non negatif $q_1, q_2$, dan $q_3$;
+
+(b) Matriks-matriks berukuran $3 \times 3$, $A_1, A_2, \dots, A_m$, dan matriks $B_1, B_2, \dots, B_n$, yang entry-nya bilangan bulat;
+
+yang memenuhi:
+
+1. $q_1 \mid q_2$ dan $q_2 \mid q_3$,
+
+2. $A_1 A_2 \cdots A_m A B_1 B_2 \cdots B_n = \begin{pmatrix} 0 & 0 & q_3 \\ 0 & q_2 & 0 \\ q_1 & 0 & 0 \end{pmatrix}$,
+
+3. $|A_i|, |B_j| \in \{-1, 1\}$ untuk $1 \le i \le m$, $1 \le j \le n$.
