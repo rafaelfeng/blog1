@@ -1,0 +1,28 @@
+% ---
+% id: indonesian-tst-2013-iii-2-4
+% status: tinjau
+% sumber:
+%   label: Indonesian TST 2013 III-2/4
+%   kompetisi: Indonesian TST
+%   tahun: 2013
+%   babak: III-2
+%   nomor: '4'
+%   negara: Indonesia
+%   atribusi: Indonesian TST 2013
+%   lisensi: CC
+%   asal: masuk/2026-12-22-indonesian-tst-2013-iii-2-alia/tempel.tex
+%   ditambahkan: '2026-12-22'
+% asli: content/bank/masuk/2026-12-22-indonesian-tst-2013-iii-2-alia/asli/indonesian-tst-2013-iii-2-4.txt
+% ---
+\begin{problem}
+Misalkan $\omega(n)$ menyatakan banyaknya faktor prima yang berbeda dari $n$, $\mu(n)$ menyatakan fungsi Mobius dan
+\[
+p(n) := \begin{cases} \text{faktor prima terkecil dari } n, & \text{jika } n > 1 \\ 0, & \text{jika } n = 1. \end{cases}
+\]
+Misalkan pula $P_m(n)$ menyatakan faktor prima terbesar ke-$m$ dari $n$ (artinya $P_1(n) > P_2(n) > \cdots > P_{\omega(n)}(n) = p(n)$) dan definisikan $P_m(n) = 0$ jika $m > \omega(n)$.
+Cari suatu fungsi $f : \mathbb{N} \to \mathbb{Z}$ sehingga untuk setiap $m \ge 0$ berlaku
+\[
+P_{m+1}(n) = (-1)^{m+1} \sum_{d \mid n} \binom{f(d)}{m} \mu(d) p(d).
+\]
+(dalam hal ini $\binom{n}{k} = 0$ jika $n < k$).
+\end{problem}

@@ -1,0 +1,34 @@
+\documentclass{article}
+\begin{document}
+\section*{Pelatnas IMO 2013 Tahap III Tes II}
+
+\begin{problem}[1]
+Suatu burung langka dinamakan $n$-warna pelangi. Burung ini akan memiliki $n$ warna yang berbeda, dimana setiap harinya hanya dapat menampilkan satu warna saja dan warna ini selalu berbeda dari satu hari sebelumnya. Para ilmuwan menemukan bahwa tidak terdapat empat hari dalam hidup burung tersebut misalkan hari $i, j, k, l$ sedemikian sehingga $i < j < k < l$ dengan masing-masing warna $a, b, c, d$ dan $a = c \ne b = d$. Tentukan maksimum usia burung $n$-warna pelangi.
+\end{problem}
+
+\begin{problem}[2]
+Diberikan suatu bilangan real $a \ge 3$ dan suatu polinom $P$ dengan koefisien-koefisien real. Buktikan bahwa
+\[
+\max\{|a^k - P(k)| : k = 0, 1, 2, \dots, \deg P + 1\} \ge 1,
+\]
+dengan $\deg P$ menyatakan derajat $P$.
+\end{problem}
+
+\begin{problem}[3]
+Misalkan titik $D$ adalah titik tengah busur $BC$ dari lingkaran luar segitiga $ABC$ yang tidak memuat $A$. Titik $X$ terletak pada busur $BD$, titik $E$ adalah titik tengah busur $AX$, titik $S$ terletak pada busur $AC$ yang tidak memuat $B$. Garis $SD$ memotong $BC$ di titik $R$, garis $SE$ memotong $AX$ di titik $T$. Buktikan bahwa, jika $RT$ sejajar $DE$ maka pusat lingkaran dalam dari segitiga $ABC$ terletak pada garis $RT$.
+\end{problem}
+
+\begin{problem}[4]
+Misalkan $\omega(n)$ menyatakan banyaknya faktor prima yang berbeda dari $n$, $\mu(n)$ menyatakan fungsi Mobius dan
+\[
+p(n) := \begin{cases} \text{faktor prima terkecil dari } n, & \text{jika } n > 1 \\ 0, & \text{jika } n = 1. \end{cases}
+\]
+Misalkan pula $P_m(n)$ menyatakan faktor prima terbesar ke-$m$ dari $n$ (artinya $P_1(n) > P_2(n) > \cdots > P_{\omega(n)}(n) = p(n)$) dan definisikan $P_m(n) = 0$ jika $m > \omega(n)$.
+Cari suatu fungsi $f : \mathbb{N} \to \mathbb{Z}$ sehingga untuk setiap $m \ge 0$ berlaku
+\[
+P_{m+1}(n) = (-1)^{m+1} \sum_{d \mid n} \binom{f(d)}{m} \mu(d) p(d).
+\]
+(dalam hal ini $\binom{n}{k} = 0$ jika $n < k$).
+\end{problem}
+
+\end{document}
