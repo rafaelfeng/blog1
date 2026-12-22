@@ -1,0 +1,38 @@
+On $\triangle ABC$ points $A$, $D$, $E$, and $B$ lie in that order on side $\overline{AB}$ with $AD = 4$, $DE = 16$, and $EB = 8$. Points $A$, $F$, $G$, and $C$ lie in that order on side $\overline{AC}$ with $AF = 13$, $FG = 52$, and $GC = 26$. Let $M$ be the reflection of $D$ through $F$, and let $N$ be the reflection of $G$ through $E$. Quadrilateral $DEGF$ has area $288$. Find the area of heptagon $AFNBCEM$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+    
+    \coordinate (A) at (0,9);
+    \coordinate (B) at (-6,0);
+    \coordinate (C) at (12,0);
+    
+    
+    \coordinate (D) at ($(A)!2/7!(B)$);
+    \coordinate (E) at ($(A)!5/7!(B)$);
+    \coordinate (F) at ($(A)!2/7!(C)$);
+    \coordinate (G) at ($(A)!5/7!(C)$);
+    
+    
+    \coordinate (M) at ($(D)!2!(F)$);
+    \coordinate (N) at ($(G)!2!(E)$);
+    
+    
+    \filldraw[fill=lightgray, draw=black] (A) -- (F) -- (N) -- (B) -- (C) -- (E) -- (M) -- cycle;
+    
+    
+    \draw (A) -- (B) -- (C) -- cycle;
+    \draw (D) -- (M);
+    \draw (N) -- (G);
+    
+    
+    \foreach \pt/\pos/\lbl in {
+        A/above/$A$, B/below left/$B$, C/below right/$C$,
+        D/above left/$D$, E/above left/$E$, F/above right/$F$,
+        G/above right/$G$, M/above right/$M$, N/above left/$N$}
+    {
+        \fill (\pt) circle (3pt);
+        \node[\pos, inner sep=2pt] at (\pt) {\lbl};
+    }
+\end{tikzpicture}
+\end{center}

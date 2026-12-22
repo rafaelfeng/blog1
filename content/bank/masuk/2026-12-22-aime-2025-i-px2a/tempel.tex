@@ -1,0 +1,172 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+\title{2025 AIME I Problems}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Instructions}
+This is a 15-question, 3-hour examination. All answers are integers ranging from $000$ to $999$, inclusive. Your score will be the number of correct answers; i.e., there is neither partial credit nor a penalty for wrong answers.
+
+No aids other than scratch paper, rulers and compasses are permitted. In particular, graph paper, protractors, calculators and computers are not permitted.
+
+\bigskip
+
+\begin{enumerate}
+
+% Problem 1
+\item Find the sum of all integer bases $b > 9$ for which $17_b$ is a divisor of $97_b$.
+
+% Problem 2
+\item On $\triangle ABC$ points $A$, $D$, $E$, and $B$ lie in that order on side $\overline{AB}$ with $AD = 4$, $DE = 16$, and $EB = 8$. Points $A$, $F$, $G$, and $C$ lie in that order on side $\overline{AC}$ with $AF = 13$, $FG = 52$, and $GC = 26$. Let $M$ be the reflection of $D$ through $F$, and let $N$ be the reflection of $G$ through $E$. Quadrilateral $DEGF$ has area $288$. Find the area of heptagon $AFNBCEM$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+    % Vertices of triangle ABC
+    \coordinate (A) at (0,9);
+    \coordinate (B) at (-6,0);
+    \coordinate (C) at (12,0);
+    
+    % Points on sides
+    \coordinate (D) at ($(A)!2/7!(B)$);
+    \coordinate (E) at ($(A)!5/7!(B)$);
+    \coordinate (F) at ($(A)!2/7!(C)$);
+    \coordinate (G) at ($(A)!5/7!(C)$);
+    
+    % Reflected points M = 2F - D, N = 2E - G
+    \coordinate (M) at ($(D)!2!(F)$);
+    \coordinate (N) at ($(G)!2!(E)$);
+    
+    % Shaded heptagon AFNBCEM
+    \filldraw[fill=lightgray, draw=black] (A) -- (F) -- (N) -- (B) -- (C) -- (E) -- (M) -- cycle;
+    
+    % Triangle and segments
+    \draw (A) -- (B) -- (C) -- cycle;
+    \draw (D) -- (M);
+    \draw (N) -- (G);
+    
+    % Points and labels
+    \foreach \pt/\pos/\lbl in {
+        A/above/$A$, B/below left/$B$, C/below right/$C$,
+        D/above left/$D$, E/above left/$E$, F/above right/$F$,
+        G/above right/$G$, M/above right/$M$, N/above left/$N$}
+    {
+        \fill (\pt) circle (3pt);
+        \node[\pos, inner sep=2pt] at (\pt) {\lbl};
+    }
+\end{tikzpicture}
+\end{center}
+
+% Problem 3
+\item The $9$ members of a baseball team went to an ice-cream parlor after their game. Each player had a single scoop cone of chocolate, vanilla, or strawberry ice cream. At least one player chose each flavor, and the number of players who chose chocolate was greater than the number of players who chose vanilla, which was greater than the number of players who chose strawberry. Let $N$ be the number of different assignments of flavors to players that meet these conditions. Find the remainder when $N$ is divided by $1000$.
+
+% Problem 4
+\item Find the number of ordered pairs $(x,y)$, where both $x$ and $y$ are integers between $-100$ and $100$, inclusive, such that $12x^2-xy-6y^2=0$.
+
+% Problem 5
+\item There are $8!= 40320$ eight-digit positive integers that use each of the digits $1, 2, 3, 4, 5, 6, 7, 8$ exactly once. Let $N$ be the number of these integers that are divisible by $22$. Find the difference between $N$ and $2025$.
+
+% Problem 6
+\item An isosceles trapezoid has an inscribed circle tangent to each of its four sides. The radius of the circle is $3$, and the area of the trapezoid is $72$. Let the parallel sides of the trapezoid have lengths $r$ and $s$, with $r \neq s$. Find $r^2 + s^2$.
+
+% Problem 7
+\item The twelve letters $A$, $B$, $C$, $D$, $E$, $F$, $G$, $H$, $I$, $J$, $K$, and $L$ are randomly grouped into six pairs of letters. The two letters in each pair are placed next to each other in alphabetical order to form six two-letter words, and then those six words are listed alphabetically. For example, a possible result is $AB$, $CJ$, $DG$, $EK$, $FL$, $HI$. The probability that the last word listed contains $G$ is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.
+
+% Problem 8
+\item Let $k$ be a real number such that the system
+\begin{align*}
+    &|25 + 20i - z| = 5 \\
+    &|z - 4 - k| = |z - 3i - k|
+\end{align*}
+has exactly one complex solution $z$. The sum of all possible values of $k$ can be written as $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$. Here $i = \sqrt{-1}$.
+
+% Problem 9
+\item The parabola with equation $y = x^2 - 4$ is rotated $60^{\circ}$ counterclockwise around the origin. The unique point in the fourth quadrant where the original parabola and its image intersect has $y$-coordinate $\frac{a - \sqrt{b}}{c}$, where $a$, $b$, and $c$ are positive integers, and $a$ and $c$ are relatively prime. Find $a + b + c$.
+
+% Problem 10
+\item The $27$ cells of a $3 \times 9$ grid are filled in using the numbers $1$ through $9$ so that each row contains $9$ different numbers, and each of the three $3 \times 3$ blocks heavily outlined in the example below contains $9$ different numbers, as in the first three rows of a Sudoku puzzle.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+    % Light unit grid
+    \draw[step=1, thin] (0,0) grid (9,3);
+    
+    % Thick 3x3 block outlines
+    \draw[line width=2pt] (0,0) rectangle (9,3);
+    \draw[line width=2pt] (3,0) -- (3,3);
+    \draw[line width=2pt] (6,0) -- (6,3);
+    
+    % Numbers
+    \foreach \val [count=\x from 0] in {5,6,1,8,4,7,9,2,3} {
+        \node at (\x+0.5, 0.5) {\val};
+    }
+    \foreach \val [count=\x from 0] in {3,7,9,5,2,1,6,8,4} {
+        \node at (\x+0.5, 1.5) {\val};
+    }
+    \foreach \val [count=\x from 0] in {4,2,8,9,6,3,1,7,5} {
+        \node at (\x+0.5, 2.5) {\val};
+    }
+\end{tikzpicture}
+\end{center}
+
+The number of different ways to fill such a grid can be written as $p^a \cdot q^b \cdot r^c \cdot s^d$ where $p$, $q$, $r$, and $s$ are distinct prime numbers and $a$, $b$, $c$, $d$ are positive integers. Find $p \cdot a + q \cdot b + r \cdot c + s \cdot d$.
+
+% Problem 11
+\item A piecewise linear function is defined by
+\[
+f(x) = \begin{cases}
+    x & \text{if } -1 \leq x < 1 \\
+    2 - x & \text{if } 1 \leq x < 3
+\end{cases}
+\]
+and $f(x + 4) = f(x)$ for all real numbers $x$. The graph of $f(x)$ has the sawtooth pattern depicted below.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    % Axes
+    \draw[line width=0.8pt] (-7,0) -- (7,0);
+    \draw[line width=0.8pt] (0,-2.2) -- (0,2.2);
+    
+    % X-axis ticks and labels
+    \foreach \x in {-6,-4,-2,2,4,6} {
+        \draw (\x,-0.1) -- (\x,0.1);
+        \node[below, font=\scriptsize] at (\x,-0.1) {$\x$};
+    }
+    
+    % Y-axis ticks and labels
+    \foreach \y in {-2,2} {
+        \draw (-0.1,\y) -- (0.1,\y);
+        \node[left, font=\scriptsize] at (-0.1,\y) {$\y$};
+    }
+    
+    % Sawtooth curve
+    \draw[blue, thick] (-7,1) -- (-5,-1) -- (-3,1) -- (-1,-1) -- (1,1) -- (3,-1) -- (5,1) -- (7,-1);
+\end{tikzpicture}
+\end{center}
+
+The parabola $x = 34y^{2}$ intersects the graph of $f(x)$ at finitely many points. The sum of the $y$-coordinates of all these intersection points can be expressed in the form $\frac{a + b\sqrt{c}}{d}$, where $a$, $b$, $c$, and $d$ are positive integers such that $a$, $b$, $d$ have greatest common divisor equal to $1$, and $c$ is not divisible by the square of any prime. Find $a + b + c + d$.
+
+% Problem 12
+\item The set of points in $3$-dimensional coordinate space that lie in the plane $x+y+z=75$ whose coordinates satisfy the inequalities
+\[
+x-yz<y-zx<z-xy
+\]
+forms three disjoint convex regions. Exactly one of those regions has finite area. The area of this finite region can be expressed in the form $a\sqrt{b}$, where $a$ and $b$ are positive integers and $b$ is not divisible by the square of any prime. Find $a+b$.
+
+% Problem 13
+\item Alex divides a disc into four quadrants with two perpendicular diameters intersecting at the center of the disk. He draws $25$ more line segments through the disk, drawing each segment by selecting two points at random on the perimeter of the disk in different quadrants and connecting these two points. Find the expected number of regions into which these $27$ line segments divide the disk.
+
+% Problem 14
+\item Let $ABCDE$ be a convex pentagon with $AB=14$, $BC=7$, $CD=24$, $DE=13$, $EA=26$, and $\angle B=\angle E=60^{\circ}$. For each point $X$ in the plane, define $f(X)=AX+BX+CX+DX+EX$. The least possible value of $f(X)$ can be expressed as $m+n\sqrt{p}$, where $m$ and $n$ are positive integers and $p$ is not divisible by the square of any prime. Find $m+n+p$.
+
+% Problem 15
+\item Let $N$ denote the number of ordered triples of positive integers $(a, b, c)$ such that $a, b, c \leq 3^6$ and $a^3 + b^3 + c^3$ is a multiple of $3^7$. Find the remainder when $N$ is divided by $1000$.
+
+\end{enumerate}
+
+\end{document}
