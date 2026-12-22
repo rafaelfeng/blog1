@@ -1,0 +1,4 @@
+Misalkan $f(x) = (x + a)(x + b)$ dengan $a, b$ adalah bilangan real positif, $n \ge 2$ suatu bilangan bulat. Untuk bilangan real nonnegatif $x_1, x_2, \dots, x_n$ yang memenuhi $x_1 + x_2 + \cdots + x_n = 1$, cari nilai maksimum dari
+\[
+E = \sum_{1 \le i < j \le n} \min\{f(x_i), f(x_j)\}.
+\]
