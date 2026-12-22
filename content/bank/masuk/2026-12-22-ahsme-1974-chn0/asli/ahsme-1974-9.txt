@@ -1,0 +1,22 @@
+The integers greater than one are arranged in five columns as follows:
+
+\[
+\begin{tabular}{c c c c c}
+  & 2 & 3 & 4 & 5 \\
+9 & 8 & 7 & 6 &   \\
+  & 10 & 11 & 12 & 13 \\
+17 & 16 & 15 & 14 & \\
+  & . & . & . & . \\
+\end{tabular}
+\]
+
+(Four consecutive integers appear in each row; in the first, third and other odd numbered rows, the integers appear in the last four columns and increase from left to right; in the second, fourth and other even numbered rows, the integers appear in the first four columns and increase from right to left.)
+
+In which column will the number $1,000$ fall?
+  \begin{enumerate}[label=\alph*.]
+    \item $\text{first}$
+    \item $\text{second}$
+    \item $\text{third}$
+    \item $\text{fourth}$
+    \item $\text{fifth}$
+  \end{enumerate}
