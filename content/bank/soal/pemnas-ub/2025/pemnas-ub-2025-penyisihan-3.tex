@@ -16,25 +16,43 @@
 % ---
 \begin{problem}
 Diketahui panjang $CA = CB$ dan $O$ merupakan titik pusat lingkaran luar segitiga $ABC$. Diketahui $BE$ garis bagi $\angle ABC$ dan $AD$ tegak lurus $BC$. Jika $\angle DOE = 150^{\circ}$, besar dari $\angle ACB$ adalah . . . .
-\begin{center}
-\begin{tikzpicture}[scale=1.1]
- \coordinate (O) at (0,0);
- \coordinate (A) at (246:2);
- \coordinate (B) at (294:2);
- \coordinate (C) at (90:2);
- \coordinate (D) at (318:2);
- \coordinate (E) at (168:2);
- \draw[thick] (O) circle (2);
- \draw[thick] (A)--(B)--(C)--cycle;
- \draw[thick] (A)--(D);
- \draw[thick] (B)--(E);
- \pic[draw, angle radius=0.45cm, "$150^\circ$"] {angle=D--O--E};
- \fill (A) circle (1.6pt) node[below left] {$A$};
- \fill (B) circle (1.6pt) node[below right] {$B$};
- \fill (C) circle (1.6pt) node[above] {$C$};
- \fill (D) circle (1.6pt) node[right] {$D$};
- \fill (E) circle (1.6pt) node[left] {$E$};
- \fill (O) circle (1.6pt) node[below] {$O$};
+\begin{tikzpicture}[line width=0.65pt, line join=round, line cap=round]
+% Proporsi mengikuti gambar asli (sudut ACB = 54 derajat; CA = CB, BE garis bagi, AD tegak lurus BC tepat)
+% Untuk skala tepat (sudut DOE = 150 derajat, sudut ACB = 48 derajat):
+% ganti A->222, B->318, D->6, E->156, busur 6 s.d. 156, dan label (81:0.48)
+\coordinate (O) at (0,0);
+\coordinate (A) at (216:2.2);
+\coordinate (B) at (324:2.2);
+\coordinate (C) at (90:2.2);
+\coordinate (D) at (18:2.2);
+\coordinate (E) at (153:2.2);
+
+% Lingkaran luar dan segitiga ABC
+\draw (O) circle[radius=2.2];
+\draw (A) -- (B) -- (C) -- cycle;
+
+% Garis AD, BE, OD, OE
+\draw (A) -- (D);
+\draw (B) -- (E);
+\draw (O) -- (D);
+\draw (O) -- (E);
+
+% Busur dan label sudut DOE
+\draw (18:0.85) arc[start angle=18, end angle=153, radius=0.85];
+\node at (85.5:0.48) {$150^\circ$};
+
+% Titik
+\foreach \p in {A,B,C,D,E,O} {
+\fill (\p) circle[radius=1.3pt];
+}
+
+% Label
+\node[below left=1pt] at (A) {$A$};
+\node[below right=1pt] at (B) {$B$};
+\node[above=1pt] at (C) {$C$};
+\node[right=1pt] at (D) {$D$};
+\node[left=1pt] at (E) {$E$};
+\node[below=1pt] at (O) {$O$};
 \end{tikzpicture}
 \end{center}
 \choices{$24^{\circ}$}{$32^{\circ}$}{$36^{\circ}$}{$42^{\circ}$}{$48^{\circ}$}
