@@ -1,0 +1,66 @@
+% ---
+% id: aime-2018-ii-9
+% status: tinjau
+% sumber:
+%   label: AIME 2018 II/9
+%   kompetisi: AIME
+%   tahun: 2018
+%   babak: II
+%   nomor: '9'
+%   negara: Amerika Serikat
+%   atribusi: AIME 2018 II
+%   lisensi: CC
+%   asal: masuk/2026-12-22-aime-2018-ii-r17f/tempel.tex
+%   ditambahkan: '2026-12-22'
+% klasifikasi:
+%   bahasa: en
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-22-aime-2018-ii-r17f/asli/aime-2018-ii-9.txt
+% ---
+\begin{problem}
+Octagon $ABCDEFGH$ with side lengths $AB = CD = EF = GH = 10$ and $BC = DE = FG = HA = 11$ is formed by removing $6$-$8$-$10$ triangles from the corners of a $23 \times 27$ rectangle with side $\overline{AH}$ on a short side of the rectangle, as shown. Let $J$ be the midpoint of $\overline{AH}$, and partition the octagon into $7$ triangles by drawing segments $\overline{JB}$, $\overline{JC}$, $\overline{JD}$, $\overline{JE}$, $\overline{JF}$, and $\overline{JG}$. Find the area of the convex polygon whose vertices are the centroids of these $7$ triangles.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.22]
+
+ \coordinate (P) at (0,0);
+ \coordinate (Q) at (0,23);
+ \coordinate (R) at (27,23);
+ \coordinate (S) at (27,0);
+ \coordinate (A) at (0,6);
+ \coordinate (B) at (8,0);
+ \coordinate (C) at (19,0);
+ \coordinate (D) at (27,6);
+ \coordinate (E) at (27,17);
+ \coordinate (F) at (19,23);
+ \coordinate (G) at (8,23);
+ \coordinate (H) at (0,17);
+ \coordinate (J) at (0,11.5);
+
+ \filldraw[fill=gray!60, draw=black] (A) -- (B) -- (P) -- cycle;
+ \filldraw[fill=gray!60, draw=black] (H) -- (G) -- (Q) -- cycle;
+ \filldraw[fill=gray!60, draw=black] (F) -- (E) -- (R) -- cycle;
+ \filldraw[fill=gray!60, draw=black] (D) -- (C) -- (S) -- cycle;
+
+ \draw (P) -- (Q) -- (R) -- (S) -- cycle;
+
+ \draw (J) -- (B);
+ \draw (J) -- (C);
+ \draw (J) -- (D);
+ \draw (J) -- (E);
+ \draw (J) -- (F);
+ \draw (J) -- (G);
+ \draw (A) -- (B);
+ \draw (H) -- (G);
+
+ \foreach \pt/\pos/\lbl in {
+ A/left/$A$, B/below/$B$, C/below/$C$, D/right/$D$,
+ E/right/$E$, F/above/$F$, G/above/$G$, H/left/$H$, J/left/$J$}
+ {
+ \fill (\pt) circle (8pt);
+ \node[\pos, inner sep=3pt] at (\pt) {\lbl};
+ }
+\end{tikzpicture}
+\end{center}
+\end{problem}
