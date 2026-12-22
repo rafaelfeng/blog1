@@ -1,0 +1,8 @@
+Diberikan bilangan bulat positif $n$ dan himpunan indeks $I$ dengan banyak elemen berhingga. Untuk masing-masing $i \in I$, diketahui $a_i$ bilangan bulat positif sehingga $1 \le a_i \le n$. Jika
+\[
+\sum_{i \in I} a_i \ge 2(n!),
+\]
+buktikan bahwa terdapat $J \subseteq I$ yang memenuhi
+\[
+\sum_{j \in J} a_j = n!.
+\]

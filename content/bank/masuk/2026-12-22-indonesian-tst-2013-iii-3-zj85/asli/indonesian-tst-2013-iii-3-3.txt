@@ -1,0 +1,5 @@
+Diberikan suatu bilangan bulat $n \ge 3$. Tentukan nilai maksimum dan minimum dari ekspresi
+\[
+\frac{x_1}{x_2} + \frac{x_2}{x_3} + \cdots + \frac{x_{n-1}}{x_n} + \frac{x_n}{x_1}
+\]
+untuk sebarang bilangan real $x_1, x_2, \dots, x_n \ge 1$ dengan $|x_k - x_{k+1}| \le 1$ untuk semua $1 \le k \le n - 1$.
