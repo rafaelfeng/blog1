@@ -1,0 +1,265 @@
+\documentclass{article}
+\begin{document}
+\section*{AMC 8 2011}
+
+\begin{problem}[1]
+Margie bought $3$ apples at a cost of $50$ cents each. She paid with a $5$-dollar bill. How much change did Margie receive?
+\choices{$\$1.50$}{$\$2.00$}{$\$2.50$}{$\$3.00$}{$\$3.50$}
+\end{problem}
+
+\begin{problem}[2]
+Karl's rectangular vegetable garden is $20$ by $45$ feet, and Makenna's is $25$ by $40$ feet. Which garden is larger in area?
+\choices{$\text{Karl's garden is larger by 100 square feet.}$}{$\text{Karl's garden is larger by 25 square feet.}$}{$\text{The gardens are the same size.}$}{$\text{Makenna's garden is larger by 25 square feet.}$}{$\text{Makenna's garden is larger by 100 square feet.}$}
+\end{problem}
+
+\begin{problem}[3]
+Extend the square pattern of $8$ black and $17$ white square tiles by attaching a border of black tiles around the square. What is the ratio of black tiles to white tiles in the extended pattern?
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+  \fill[gbB!20] (0,0) rectangle (5,5);
+  \fill[white] (1,1) rectangle (4,4);
+  \fill[gbB!20] (2,2) rectangle (3,3);
+  \draw[thick] (0,0) grid (5,5);
+  \draw[thick] (0,0) rectangle (5,5);
+\end{tikzpicture}
+\end{center}
+\choices{$8:17$}{$25:49$}{$36:25$}{$32:17$}{$36:17$}
+\end{problem}
+
+\begin{problem}[4]
+Here is a list of the numbers of fish that Tyler caught in nine outings last summer:
+\[
+2,0,1,3,0,3,3,1,2.
+\]
+Which statement about the mean, median, and mode is true?
+\choices{$\text{median}<\text{mean}<\text{mode}$}{$\text{mean}<\text{mode}<\text{median}$}{$\text{mean}<\text{median}<\text{mode}$}{$\text{median}<\text{mode}<\text{mean}$}{$\text{mode}<\text{median}<\text{mean}$}
+\end{problem}
+
+\begin{problem}[5]
+What time was it $2011$ minutes after midnight on January 1, 2011?
+\choices{$\text{January 1 at 9:31PM}$}{$\text{January 1 at 11:51PM}$}{$\text{January 2 at 3:11AM}$}{$\text{January 2 at 9:31AM}$}{$\text{January 2 at 6:01PM}$}
+\end{problem}
+
+\begin{problem}[6]
+In a town of $351$ adults, every adult owns a car, motorcycle, or both. If $331$ adults own cars and $45$ adults own motorcycles, how many of the car owners do not own a motorcycle?
+\choices{$20$}{$25$}{$45$}{$306$}{$351$}
+\end{problem}
+
+\begin{problem}[7]
+Each of the following four large congruent squares is subdivided into combinations of congruent triangles or rectangles and is partially bolded. What percent of the total area is partially bolded?
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+  % square 1
+  \fill[gbB!20] (0,0)--(2,0)--(2,4)--(0,4)--cycle;
+  \draw[thick] (0,0) rectangle (4,4);
+  \draw[thick] (0,0)--(2,4);
+  \draw[thick] (2,0)--(4,4);
+  \draw[thick] (2,0)--(2,4);
+  % square 2
+  \begin{scope}[shift={(5,0)}]
+    \fill[gbB!20] (0,0)--(1,0)--(1,4)--(0,4)--cycle;
+    \draw[thick] (0,0) rectangle (4,4);
+    \draw[thick] (0,0)--(1,4);
+    \draw[thick] (1,0)--(4,4);
+    \draw[thick] (1,0)--(1,4);
+  \end{scope}
+  % square 3
+  \begin{scope}[shift={(0,-5)}]
+    \fill[gbB!20] (0,0)--(4,0)--(4,2)--cycle;
+    \draw[thick] (0,0) rectangle (4,4);
+    \draw[thick] (0,4)--(4,0);
+    \draw[thick] (2,2)--(4,2);
+  \end{scope}
+  % square 4
+  \begin{scope}[shift={(5,-5)}]
+    \fill[gbB!20] (0,0)--(4,0)--(4,2)--(0,2)--cycle;
+    \draw[thick] (0,0) rectangle (4,4);
+    \draw[thick] (0,2)--(4,2);
+    \draw[thick] (2,0)--(2,4);
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\choices{$12\frac12$}{$20$}{$25$}{$33\frac13$}{$37\frac12$}
+\end{problem}
+
+\begin{problem}[8]
+Bag A has three chips labeled $1,3,$ and $5$. Bag B has three chips labeled $2,4,$ and $6$. If one chip is drawn from each bag, how many different values are possible for the sum of the two numbers on the chips?
+\choices{$4$}{$5$}{$6$}{$7$}{$9$}
+\end{problem}
+
+\begin{problem}[9]
+Carmen takes a long bike ride on a hilly highway. The graph indicates the miles traveled during the time of her ride. What is Carmen's average speed for her entire ride in miles per hour?
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw[gbA] (0,0) grid (7,7);
+  \draw[->,thick] (0,0)--(7.5,0);
+  \draw[->,thick] (0,0)--(0,7.5);
+  \foreach \x in {1,...,7} \node[below,font=\small] at (\x,0) {$\x$};
+  \foreach \y in {1,...,7} \node[left,font=\small] at (0,\y) {$5\y$};
+  \draw[thick] (0,0)--(1,1)--(2,3)--(4,4)--(7,7);
+  \node at (3.5,-0.8) {\small HOURS};
+  \node[rotate=90] at (-0.8,3.5) {\small MILES};
+\end{tikzpicture}
+\end{center}
+\choices{$2$}{$2.5$}{$4$}{$4.5$}{$5$}
+\end{problem}
+
+\begin{problem}[10]
+The taxi fare in Gotham City is $\$2.40$ for the first $\frac12$ mile and additional mileage charged at the rate $\$0.20$ for each additional $0.1$ mile. You plan to give the driver a $\$2$ tip. How many miles can you ride for $\$10$?
+\choices{$3.0$}{$3.25$}{$3.3$}{$3.5$}{$3.75$}
+\end{problem}
+
+\begin{problem}[11]
+The graph shows the number of minutes studied by both Asha (black bar) and Sasha (grey bar) in one week. On the average, how many more minutes per day did Sasha study than Asha?
+\begin{center}
+\begin{tikzpicture}[scale=0.045]
+  \draw[->,thick] (0,0)--(220,0);
+  \draw[->,thick] (0,0)--(0,140);
+  \foreach \y in {20,40,60,80,100,120} \draw[gbA] (0,\y)--(220,\y);
+  \foreach \y in {20,40,60,80,100,120} \node[left,font=\small] at (0,\y) {$\y$};
+  \foreach \x/\lab in {25/M,65/Tu,105/W,145/Th,185/F} \node[below,font=\small] at (\x,0) {\lab};
+  \fill[gbB!40] (20,0) rectangle (30,60);
+  \fill[gbB!20] (30,0) rectangle (40,70);
+  \fill[gbB!40] (60,0) rectangle (70,90);
+  \fill[gbB!20] (70,0) rectangle (80,80);
+  \fill[gbB!40] (100,0) rectangle (110,100);
+  \fill[gbB!20] (110,0) rectangle (120,120);
+  \fill[gbB!40] (140,0) rectangle (150,80);
+  \fill[gbB!20] (150,0) rectangle (160,110);
+  \fill[gbB!40] (180,0) rectangle (190,70);
+  \fill[gbB!20] (190,0) rectangle (200,50);
+  \draw[thick] (20,0) rectangle (30,60);
+  \draw[thick] (30,0) rectangle (40,70);
+  \draw[thick] (60,0) rectangle (70,90);
+  \draw[thick] (70,0) rectangle (80,80);
+  \draw[thick] (100,0) rectangle (110,100);
+  \draw[thick] (110,0) rectangle (120,120);
+  \draw[thick] (140,0) rectangle (150,80);
+  \draw[thick] (150,0) rectangle (160,110);
+  \draw[thick] (180,0) rectangle (190,70);
+  \draw[thick] (190,0) rectangle (200,50);
+  \node[rotate=90,font=\small] at (-22,70) {MINUTES};
+\end{tikzpicture}
+\end{center}
+\choices{$6$}{$8$}{$9$}{$10$}{$12$}
+\end{problem}
+
+\begin{problem}[12]
+Angie, Bridget, Carlos, and Diego are seated at random around a square table, one person to a side. What is the probability that Angie and Carlos are seated opposite each other?
+\choices{$\frac14$}{$\frac13$}{$\frac12$}{$\frac23$}{$\frac34$}
+\end{problem}
+
+\begin{problem}[13]
+Two congruent squares, $ABCD$ and $PQRS$, have side length $15$. They overlap to form the $15$ by $25$ rectangle $AQRD$ shown. What percent of the area of rectangle $AQRD$ is shaded?
+\begin{center}
+\begin{tikzpicture}[scale=0.25]
+  \draw[thick] (0,0)--(25,0)--(25,15)--(0,15)--cycle;
+  \fill[gbB!20] (10,0)--(15,0)--(15,15)--(10,15)--cycle;
+  \draw[thick] (10,0)--(10,15);
+  \draw[thick] (15,0)--(15,15);
+  \fill (0,0) circle (1.6pt) node[below] {$D$};
+  \fill (25,0) circle (1.6pt) node[below] {$R$};
+  \fill (25,15) circle (1.6pt) node[above] {$Q$};
+  \fill (0,15) circle (1.6pt) node[above] {$A$};
+  \fill (10,0) circle (1.6pt) node[below] {$S$};
+  \fill (15,0) circle (1.6pt) node[below] {$C$};
+  \fill (15,15) circle (1.6pt) node[above] {$B$};
+  \fill (10,15) circle (1.6pt) node[above] {$P$};
+\end{tikzpicture}
+\end{center}
+\choices{$15$}{$18$}{$20$}{$24$}{$25$}
+\end{problem}
+
+\begin{problem}[14]
+There are $270$ students at Colfax Middle School, where the ratio of boys to girls is $5:4$. There are $180$ students at Winthrop Middle School, where the ratio of boys to girls is $4:5$. The two schools hold a dance and all students from both schools attend. What fraction of the students at the dance are girls?
+\choices{$\frac{7}{18}$}{$\frac{7}{15}$}{$\frac{22}{45}$}{$\frac12$}{$\frac{23}{45}$}
+\end{problem}
+
+\begin{problem}[15]
+How many digits are in the product $4^5 \cdot 5^{10}$?
+\choices{$8$}{$9$}{$10$}{$11$}{$12$}
+\end{problem}
+
+\begin{problem}[16]
+Let $A$ be the area of the triangle with sides of length $25,25,$ and $30$. Let $B$ be the area of the triangle with sides of length $25,25,$ and $40$. What is the relationship between $A$ and $B$?
+\choices{$A=\frac{9}{16}B$}{$A=\frac34B$}{$A=B$}{$A=\frac43B$}{$A=\frac{16}{9}B$}
+\end{problem}
+
+\begin{problem}[17]
+Let $w,x,y,$ and $z$ be whole numbers. If $2^w \cdot 3^x \cdot 5^y \cdot 7^z = 588$, then what does $2w+3x+5y+7z$ equal?
+\choices{$21$}{$25$}{$27$}{$35$}{$56$}
+\end{problem}
+
+\begin{problem}[18]
+A fair $6$-sided die is rolled twice. What is the probability that the first number that comes up is greater than or equal to the second number?
+\choices{$\frac16$}{$\frac{5}{12}$}{$\frac12$}{$\frac{7}{12}$}{$\frac56$}
+\end{problem}
+
+\begin{problem}[19]
+How many rectangles are in this figure?
+\begin{center}
+\begin{tikzpicture}[scale=0.25]
+  \draw[thick] (0,0)--(20,0)--(20,20)--(0,20)--cycle;
+  \draw[thick] (-10,-5)--(13,-5)--(13,5)--(-10,5)--cycle;
+  \draw[thick] (10,-20)--(18,-20)--(18,13)--(10,13)--cycle;
+\end{tikzpicture}
+\end{center}
+\choices{$8$}{$9$}{$10$}{$11$}{$12$}
+\end{problem}
+
+\begin{problem}[20]
+Quadrilateral $ABCD$ is a trapezoid, $AD=15$, $AB=50$, $BC=20$, and the altitude is $12$. What is the area of the trapezoid?
+\begin{center}
+\begin{tikzpicture}[scale=0.25]
+  \draw[thick] (3,20)--(35,20)--(47,0)--(0,0)--cycle;
+  \draw[thick, gbA, dashed] (19,20)--(19,0);
+  \draw[thick] (19,3)--(22,3)--(22,0);
+  \fill (3,20) circle (1.6pt) node[above] {$A$};
+  \fill (35,20) circle (1.6pt) node[above] {$B$};
+  \fill (47,0) circle (1.6pt) node[below] {$C$};
+  \fill (0,0) circle (1.6pt) node[below] {$D$};
+  \node at (21,10) {$12$};
+  \node at (19,22) {$50$};
+  \node at (1,10) {$15$};
+  \node at (41,12) {$20$};
+\end{tikzpicture}
+\end{center}
+\choices{$600$}{$650$}{$700$}{$750$}{$800$}
+\end{problem}
+
+\begin{problem}[21]
+Students guess that Norb's age is $24,28,30,32,36,38,41,44,47,$ and $49$. Norb says, ``At least half of you guessed too low, two of you are off by one, and my age is a prime number.'' How old is Norb?
+\choices{$29$}{$31$}{$37$}{$43$}{$48$}
+\end{problem}
+
+\begin{problem}[22]
+What is the tens digit of $7^{2011}$?
+\choices{$0$}{$1$}{$3$}{$4$}{$7$}
+\end{problem}
+
+\begin{problem}[23]
+How many $4$-digit positive integers have four different digits, where the leading digit is not zero, the integer is a multiple of $5$, and $5$ is the largest digit?
+\choices{$24$}{$48$}{$60$}{$84$}{$108$}
+\end{problem}
+
+\begin{problem}[24]
+In how many ways can $10001$ be written as the sum of two primes?
+\choices{$0$}{$1$}{$2$}{$3$}{$4$}
+\end{problem}
+
+\begin{problem}[25]
+A circle with radius $1$ is inscribed in a square and circumscribed about another square as shown. Which fraction is closest to the ratio of the circle's shaded area to the area between the two squares?
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \fill[gbB!20] (-1,-1)--(-1,1)--(1,1)--(1,-1)--cycle;
+  \fill[gbB!20] (0,0) circle (1);
+  \fill[white] (-1,0)--(0,1)--(1,0)--(0,-1)--cycle;
+  \draw[thick] (-1,-1)--(-1,1)--(1,1)--(1,-1)--cycle;
+  \draw[thick] (0,0) circle (1);
+  \draw[thick] (-1,0)--(0,1)--(1,0)--(0,-1)--cycle;
+\end{tikzpicture}
+\end{center}
+\choices{$\frac12$}{$1$}{$\frac32$}{$2$}{$\frac52$}
+\end{problem}
+
+\end{document}

@@ -1,0 +1,18 @@
+Two congruent squares, $ABCD$ and $PQRS$, have side length $15$. They overlap to form the $15$ by $25$ rectangle $AQRD$ shown. What percent of the area of rectangle $AQRD$ is shaded?
+\begin{center}
+\begin{tikzpicture}[scale=0.25]
+  \draw[thick] (0,0)--(25,0)--(25,15)--(0,15)--cycle;
+  \fill[gbB!20] (10,0)--(15,0)--(15,15)--(10,15)--cycle;
+  \draw[thick] (10,0)--(10,15);
+  \draw[thick] (15,0)--(15,15);
+  \fill (0,0) circle (1.6pt) node[below] {$D$};
+  \fill (25,0) circle (1.6pt) node[below] {$R$};
+  \fill (25,15) circle (1.6pt) node[above] {$Q$};
+  \fill (0,15) circle (1.6pt) node[above] {$A$};
+  \fill (10,0) circle (1.6pt) node[below] {$S$};
+  \fill (15,0) circle (1.6pt) node[below] {$C$};
+  \fill (15,15) circle (1.6pt) node[above] {$B$};
+  \fill (10,15) circle (1.6pt) node[above] {$P$};
+\end{tikzpicture}
+\end{center}
+\choices{$15$}{$18$}{$20$}{$24$}{$25$}
