@@ -1,0 +1,57 @@
+% ---
+% id: lmnas-ugm-2019-penyisihan-3
+% status: tinjau
+% sumber:
+%   label: LMNas UGM 2019 Penyisihan/3
+%   kompetisi: LMNas UGM
+%   tahun: 2019
+%   babak: Penyisihan
+%   nomor: '3'
+%   negara: Indonesia
+%   atribusi: LMNas UGM
+%   lisensi: CC
+%   asal: masuk/2026-12-22-lmnas-ugm-2019-penyisihan-i1f2/tempel.tex
+%   ditambahkan: '2026-12-22'
+% periksa:
+%   - makro
+%   - pilihan
+% asli: content/bank/masuk/2026-12-22-lmnas-ugm-2019-penyisihan-i1f2/asli/lmnas-ugm-2019-penyisihan-3.txt
+% ---
+\begin{problem}
+Perhatikan gambar berikut. Jika $\angle BAD = 90^\circ$, maka luas segiempat $ABCD$ adalah\ldots
+
+ \begin{center}
+ \begin{tikzpicture}[scale=0.35]
+ \coordinate (A) at (0,0);
+ \coordinate (D) at (9,0);
+ \coordinate (B) at (0,13);
+ \coordinate (C) at (4.8,14.4);
+
+ \fill[green!10] (0,0) rectangle (1.1,1.1);
+ \draw[thick] (0,1.1) -- (1.1,1.1) -- (1.1,0);
+ \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+
+ \foreach \p in {A,B,C,D} {
+ \fill (\p) circle (1.8pt);
+ }
+
+ \node[below left] at (A) {$A$};
+ \node[above left] at (B) {$B$};
+ \node[above right] at (C) {$C$};
+ \node[below right] at (D) {$D$};
+
+ \node[left] at (0,6.5) {$13$};
+ \node[above left] at (2.4,13.7) {$5$};
+ \node[right] at (7.0,7.2) {$15$};
+ \node[below] at (4.5,0) {$9$};
+ \end{tikzpicture}
+ \end{center}
+
+ \begin{enumerate}[label=\alph*.]
+ \item $124$
+ \item $150$
+ \item $200$
+ \item $96$
+ \item $120$
+ \end{enumerate}
+\end{problem}

@@ -1,0 +1,40 @@
+Diberikan setengah lingkaran $\omega$ berdiameter $AB$ dengan panjang $30$. Titik $C$ terletak pada keliling $\omega$ sedemikian hingga $\tan\angle ABC = \dfrac{3}{4}$. Garis bagi $\angle ABC$ memotong $\omega$ di titik $D$ yang berbeda dengan $B$. Sebuah garis melalui $D$ dan sejajar $AB$ memotong $AC$ dan $BC$ di $P$ dan $Q$ berturut-turut. Panjang $PQ$ adalah\ldots
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.22]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (30,0);
+    \coordinate (C) at (10.8,14.4);
+    \coordinate (D) at (3,9);
+    \coordinate (P) at (6.75,9);
+    \coordinate (Q) at (18,9);
+
+    \draw[thick] (B) arc[start angle=0, end angle=180, radius=15];
+    \draw[thick] (A) -- (B) -- (C) -- cycle;
+    \draw[thick] (B) -- (D);
+    \draw[dashed, thick] (D) -- (Q);
+
+    \draw[thick] (12.0,9.45) -- (12.6,9) -- (12.0,8.55);
+    \draw[thick] (14.7,0.45) -- (15.3,0) -- (14.7,-0.45);
+
+    \draw[thick] (B) ++(180:4.2) arc[start angle=180, end angle=161.565, radius=4.2];
+    \draw[thick] (B) ++(170.78:3.7) -- ++(170.78:1.0);
+    \draw[thick] (B) ++(161.565:4.8) arc[start angle=161.565, end angle=143.13, radius=4.8];
+    \draw[thick] (B) ++(152.35:4.3) -- ++(152.35:1.0);
+
+    \node[below left] at (A) {$A$};
+    \node[below right] at (B) {$B$};
+    \node[above] at (C) {$C$};
+    \node[left] at (D) {$D$};
+    \node[above] at (P) {$P$};
+    \node[above right] at (Q) {$Q$};
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=\alph*.]
+    \item $2\sqrt{10}$
+    \item $9$
+    \item $\dfrac{45}{4}$
+    \item $10$
+    \item $\dfrac{21}{2}$
+  \end{enumerate}

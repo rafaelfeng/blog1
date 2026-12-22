@@ -1,0 +1,30 @@
+Adryan adalah seorang penyanyi dangdut terkenal. Ia akan mengadakan tur selama $8$ hari di kota A, B, C, dan D. Setiap harinya, Adryan akan melakukan $1$ konser di kota tertentu dan akan berpindah ke kota lain untuk konser (seperti pada gambar). Diketahui bahwa semua kota terhubung dengan kota lainnya kecuali kota B dan D. Banyaknya kemungkinan rute tur yang berawal di kota A dan berakhir di kota A pula adalah\ldots
+
+  \begin{center}
+  \begin{tikzpicture}[scale=1.0]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (1.1,2.2);
+    \coordinate (C) at (3.6,0.4);
+    \coordinate (D) at (2.0,-1.0);
+
+    \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw[thick] (A) -- (C);
+
+    \foreach \p in {A,B,C,D} {
+      \fill (\p) circle (2pt);
+    }
+
+    \node[left] at (A) {Kota A};
+    \node[above] at (B) {Kota B};
+    \node[right] at (C) {Kota C};
+    \node[below] at (D) {Kota D};
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=\alph*.]
+    \item $15$
+    \item $32$
+    \item $91$
+    \item $154$
+    \item $220$
+  \end{enumerate}

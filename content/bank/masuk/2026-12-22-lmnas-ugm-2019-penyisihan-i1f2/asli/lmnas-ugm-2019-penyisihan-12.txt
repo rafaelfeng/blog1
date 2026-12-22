@@ -1,0 +1,46 @@
+Apabila jari-jari lingkaran besar adalah $R$ dan segitiga yang berada di dalam lingkaran besar merupakan segitiga sama sisi, maka luas daerah yang diarsir adalah\ldots
+
+  \begin{center}
+  \begin{tikzpicture}[scale=1.1]
+    \def2.2{2.2}
+    \pgfmathsetmacro{\r}{2.2*sqrt(3)/(2*(sqrt(3)+1))}
+    \pgfmathsetmacro{\d}{2.2/(sqrt(3)+1)}
+
+    \draw[thick] (0,0) circle (2.2);
+
+    \foreach \ang in {0, 120, 240} {
+      \begin{scope}[rotate=\ang]
+        \coordinate (T1L) at ({-\r*sqrt(3)/2}, {\d + \r/2});
+        \coordinate (T1R) at ({\r*sqrt(3)/2}, {\d + \r/2});
+        \coordinate (M13) at ({\r/2}, {\d/4});
+        \coordinate (M12) at ({-\r/2}, {\d/4});
+        \fill[gray!40] (T1L) -- (T1R) -- (M13) -- (M12) -- cycle;
+      \end{scope}
+    }
+
+    \draw[thick] (90:2.2) -- (210:2.2) -- (330:2.2) -- cycle;
+
+    \foreach \ang in {0, 120, 240} {
+      \begin{scope}[rotate=\ang]
+        \coordinate (T1L) at ({-\r*sqrt(3)/2}, {\d + \r/2});
+        \coordinate (T1R) at ({\r*sqrt(3)/2}, {\d + \r/2});
+        \coordinate (M13) at ({\r/2}, {\d/4});
+        \coordinate (M12) at ({-\r/2}, {\d/4});
+        \draw[thick] (0,\d) circle (\r);
+        \draw[thick] (T1L) -- (T1R) -- (M13) -- (M12) -- cycle;
+        \fill (90:2.2) circle (1.6pt);
+        \fill (T1L) circle (1.6pt);
+        \fill (T1R) circle (1.6pt);
+        \fill (M13) circle (1.6pt);
+      \end{scope}
+    }
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=\alph*.]
+    \item $\dfrac{(\sqrt{3} + 1)^2}{16}R^2$
+    \item $\dfrac{9}{16}R^2$
+    \item $\dfrac{1}{2}R^2$
+    \item $\dfrac{(\sqrt{3} + \sqrt{2})^2}{\sqrt{3} + 1}R^2$
+    \item $\dfrac{1}{4}R^2$
+  \end{enumerate}
