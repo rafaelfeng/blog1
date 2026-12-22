@@ -1,0 +1,24 @@
+Eight circles of radius $34$ can be placed tangent to $\overline{BC}$ of $\triangle ABC$ so that the circles are sequentially tangent to each other, with the first circle being tangent to $\overline{AB}$ and the last circle being tangent to $\overline{AC}$, as shown. Similarly, $2024$ circles of radius $1$ can be placed tangent to $\overline{BC}$ in the same manner. The inradius of $\triangle ABC$ can be expressed as $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.5]
+    
+    \coordinate (A) at (2,1);
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (3,0);
+
+    
+    \draw (A) -- (B) -- (C) -- cycle;
+
+    
+    \foreach \i in {0,...,7} {
+        \draw ({0.62 + \i*0.29}, 0.145) circle (0.145);
+    }
+
+    
+    \foreach \pt/\pos/\lbl in {A/above/$A$, B/below/$B$, C/below/$C$} {
+        \fill (\pt) circle (0.8pt);
+        \node[\pos, inner sep=2pt] at (\pt) {\lbl};
+    }
+\end{tikzpicture}
+\end{center}

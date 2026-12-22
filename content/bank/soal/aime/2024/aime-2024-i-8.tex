@@ -1,0 +1,41 @@
+% ---
+% id: aime-2024-i-8
+% status: tinjau
+% sumber:
+%   label: AIME 2024 I/8
+%   kompetisi: AIME
+%   tahun: 2024
+%   babak: I
+%   nomor: '8'
+%   negara: Amerika Serikat
+%   atribusi: AIME 2024 I
+%   lisensi: CC
+%   asal: masuk/2026-12-22-aime-2024-i-cllu/tempel.tex
+%   ditambahkan: '2026-12-22'
+% klasifikasi:
+%   bahasa: en
+% asli: content/bank/masuk/2026-12-22-aime-2024-i-cllu/asli/aime-2024-i-8.txt
+% ---
+\begin{problem}
+Eight circles of radius $34$ can be placed tangent to $\overline{BC}$ of $\triangle ABC$ so that the circles are sequentially tangent to each other, with the first circle being tangent to $\overline{AB}$ and the last circle being tangent to $\overline{AC}$, as shown. Similarly, $2024$ circles of radius $1$ can be placed tangent to $\overline{BC}$ in the same manner. The inradius of $\triangle ABC$ can be expressed as $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.5]
+
+ \coordinate (A) at (2,1);
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (3,0);
+
+ \draw (A) -- (B) -- (C) -- cycle;
+
+ \foreach \i in {0,...,7} {
+ \draw ({0.62 + \i*0.29}, 0.145) circle (0.145);
+ }
+
+ \foreach \pt/\pos/\lbl in {A/above/$A$, B/below/$B$, C/below/$C$} {
+ \fill (\pt) circle (0.8pt);
+ \node[\pos, inner sep=2pt] at (\pt) {\lbl};
+ }
+\end{tikzpicture}
+\end{center}
+\end{problem}

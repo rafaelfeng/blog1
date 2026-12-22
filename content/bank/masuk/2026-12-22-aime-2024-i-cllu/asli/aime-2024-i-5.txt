@@ -1,0 +1,27 @@
+Rectangle $ABCD$ has dimensions $AB = 107$ and $BC = 16$, and rectangle $EFGH$ has dimensions $EF = 184$ and $FG = 17$. Points $D$, $E$, $C$, and $F$ lie on line $DF$ in that order, and $A$ and $H$ lie on opposite sides of line $DF$, as shown. Points $A$, $D$, $H$, and $G$ lie on a common circle. Find $CE$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.07]
+    
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (70,0);
+    \coordinate (C) at (70,16);
+    \coordinate (D) at (0,16);
+    \coordinate (E) at (3,16);
+    \coordinate (F) at (90,16);
+    \coordinate (G) at (90,33);
+    \coordinate (H) at (3,33);
+
+    
+    \draw (E) -- (D) -- (A) -- (B) -- (C) -- (E) -- (H) -- (G) -- (F) -- (C);
+
+    
+    \foreach \pt/\pos/\lbl in {
+        A/below/$A$, B/below/$B$, C/above/$C$, D/above/$D$,
+        E/below/$E$, F/below/$F$, G/above/$G$, H/above/$H$}
+    {
+        \fill (\pt) circle (15pt);
+        \node[\pos, inner sep=3pt] at (\pt) {\lbl};
+    }
+\end{tikzpicture}
+\end{center}
