@@ -1,0 +1,10 @@
+Diberikan tabel $n\times n$ di mana $n$ bilangan asli, yaitu tabel yang terdiri dari $n$ baris dan $n$ kolom. Tabel tersebut akan diisi menggunakan bilangan asli dari $1$ hingga $n$ dengan ketentuan berikut:
+\begin{itemize}
+\item Setiap petak $1\times 1$ hanya berisi tepat satu bilangan.
+\item Tidak ada dua bilangan yang sama terletak sebaris.
+\item Terdapat setidaknya dua bilangan yang sama dari masing-masing diagonal tabel.
+\item Untuk $a\ne b$, bilangan pada kolom ke-$a$ dan baris ke-$b$ sama dengan bilangan pada kolom ke-$b$ dan baris ke-$a$.
+\end{itemize}
+(a) Apakah prosedur ini mungkin dilakukan untuk $n=2026$?
+
+(b) Apakah prosedur ini mungkin dilakukan untuk $n=2025$?
