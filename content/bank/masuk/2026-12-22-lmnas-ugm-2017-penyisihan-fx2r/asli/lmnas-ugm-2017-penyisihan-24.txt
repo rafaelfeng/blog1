@@ -1,0 +1,6 @@
+Didefinisikan fungsi $f(n)$ dengan $f(0)=1$, $f(1)=1$, dan
+\[
+f(n)=f(n-1)\left(\frac{f(n-2)+f(n-1)}{f(n-2)}\right)
+\]
+untuk setiap bilangan asli $n\ge2$. Bilangan asli $k$ terbesar yang memenuhi $10^k\mid f(2017)$ adalah\ldots
+\choices{$501$}{$502$}{$500$}{$503$}{$504$}

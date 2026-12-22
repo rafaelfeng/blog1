@@ -8,41 +8,27 @@
 %   babak: Penyisihan
 %   nomor: '15'
 %   negara: Indonesia
-%   atribusi: LMNas UGM
+%   atribusi: LMNas UGM 2017
 %   lisensi: CC
-%   asal: masuk/2026-12-22-lmnas-ugm-2017-penyisihan-2kbm/tempel.tex
+%   asal: masuk/2026-12-22-lmnas-ugm-2017-penyisihan-fx2r/tempel.tex
 %   ditambahkan: '2026-12-22'
-% periksa:
-%   - makro
-% asli: content/bank/masuk/2026-12-22-lmnas-ugm-2017-penyisihan-2kbm/asli/lmnas-ugm-2017-penyisihan-15.txt
+% asli: content/bank/masuk/2026-12-22-lmnas-ugm-2017-penyisihan-fx2r/asli/lmnas-ugm-2017-penyisihan-15.txt
 % ---
 \begin{problem}
 Perhatikan gambar berikut.
-
- \begin{center}
- \begin{tikzpicture}[scale=3.8]
- \pgfmathsetmacro{\s}{sqrt(2)}
- \pgfmathsetmacro{\r}{3 - 2*sqrt(2)}
+\begin{center}
+\begin{tikzpicture}[scale=3.6]
  \coordinate (B) at (0,0);
- \coordinate (A) at (0,\s);
- \coordinate (C) at (\s,0);
-
- \draw[thick] (A) -- (B) -- (C) -- cycle;
- \draw[thick] (1,0) arc[start angle=0, end angle=90, radius=1];
- \draw[thick] ({1 + 2*\r},0) arc[start angle=0, end angle=180, radius=\r];
-
+ \coordinate (A) at (0,1.414);
+ \coordinate (C) at (1.414,0);
+ \draw[thick] (A)--(B)--(C)--cycle;
+ \draw[thick] (1,0) arc[start angle=0,end angle=90,radius=1];
+ \draw[thick] (1.3432,0) arc[start angle=0,end angle=180,radius=0.1716];
  \node[above left] at (A) {$A$};
  \node[below left] at (B) {$B$};
  \node[below right] at (C) {$C$};
- \end{tikzpicture}
- \end{center}
-
- Diketahui $AB = BC$ dan panjang jari-jari seperempat lingkaran adalah $1$. Misalkan panjang jari-jari setengah lingkaran kecil dapat dinyatakan sebagai $a - b\sqrt{c}$ dengan $a, b$, dan $c$ merupakan bilangan bulat positif dan $c$ bilangan prima, maka nilai dari $a + b + c$ adalah\ldots
- \begin{enumerate}[label=\alph*.]
- \item $8$
- \item $9$
- \item $10$
- \item $7$
- \item $3$
- \end{enumerate}
+\end{tikzpicture}
+\end{center}
+Diketahui $AB=BC$ dan panjang jari-jari seperempat lingkaran adalah $1$. Misalkan panjang jari-jari setengah lingkaran kecil dapat dinyatakan sebagai $a-b\sqrt{c}$ dengan $a,b$, dan $c$ merupakan bilangan bulat positif dan $c$ bilangan prima, maka nilai dari $a+b+c$ adalah\ldots
+\choices{$8$}{$9$}{$10$}{$7$}{$3$}
 \end{problem}
