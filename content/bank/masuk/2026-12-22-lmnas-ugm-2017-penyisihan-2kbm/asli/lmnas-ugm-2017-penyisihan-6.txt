@@ -1,0 +1,12 @@
+Untuk setiap bilangan asli $n$, didefinisikan $S(n)$ yang merupakan jumlahan digit-digit $n$ dan $f(n) = n - S(n)$. Sisa pembagian dari
+  \[
+    \underbrace{(f \circ f \circ f \circ \cdots \circ f)}_{\text{sebanyak } 2017}\bigl(2017^{2017}\bigr)
+  \]
+  oleh $9$ adalah\ldots
+  \begin{enumerate}[label=\alph*.]
+    \item $0$
+    \item $1$
+    \item $3$
+    \item $6$
+    \item $2$
+  \end{enumerate}

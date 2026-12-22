@@ -1,0 +1,12 @@
+Didefinisikan fungsi $f(n)$ dengan $f(0) = 1$, $f(1) = 1$, dan
+  \[
+    f(n) = f(n - 1)\left(\frac{f(n - 2) + f(n - 1)}{f(n - 2)}\right)
+  \]
+  untuk setiap bilangan asli $n \ge 2$. Bilangan asli $k$ terbesar yang memenuhi $10^k \mid f(2017)$ adalah\ldots
+  \begin{enumerate}[label=\alph*.]
+    \item $501$
+    \item $502$
+    \item $500$
+    \item $503$
+    \item $504$
+  \end{enumerate}

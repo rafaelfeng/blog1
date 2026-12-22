@@ -1,0 +1,47 @@
+% ---
+% id: lmnas-ugm-2017-penyisihan-43
+% status: tinjau
+% sumber:
+%   label: LMNas UGM 2017 Penyisihan/43
+%   kompetisi: LMNas UGM
+%   tahun: 2017
+%   babak: Penyisihan
+%   nomor: '43'
+%   negara: Indonesia
+%   atribusi: LMNas UGM
+%   lisensi: CC
+%   asal: masuk/2026-12-22-lmnas-ugm-2017-penyisihan-2kbm/tempel.tex
+%   ditambahkan: '2026-12-22'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-22-lmnas-ugm-2017-penyisihan-2kbm/asli/lmnas-ugm-2017-penyisihan-43.txt
+% ---
+\begin{problem}
+Diberikan persegi $ABCD$ dan lingkaran berpusat di $O$ yang menyinggung sisi $AB, BC, CD$, dan $DA$ berturut-turut di $E, F, G$, dan $H$ seperti gambar di bawah.
+
+ \begin{center}
+ \begin{tikzpicture}[scale=2.2]
+ \coordinate (A) at (-1,-1);
+ \coordinate (B) at (1,-1);
+ \coordinate (C) at (1,1);
+ \coordinate (D) at (-1,1);
+ \coordinate (E) at (0,-1);
+ \coordinate (H) at (-1,0);
+ \coordinate (P) at (54:1);
+
+ \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw[thick] (0,0) circle (1);
+ \draw[thick] (H) -- node[above left, pos=0.55] {$x$} (P);
+ \draw[thick] (E) -- node[left, pos=0.45] {$y$} (P);
+ \draw[thick] (D) -- (P) -- (B);
+
+ \node[below left] at (A) {$A$};
+ \node[below right] at (B) {$B$};
+ \node[above right] at (C) {$C$};
+ \node[above left] at (D) {$D$};
+ \node[above right] at (P) {$P$};
+ \end{tikzpicture}
+ \end{center}
+
+ Diketahui jari-jari lingkaran adalah $10$ dan titik $P$ pada lingkaran sedemikian hingga panjang $EP, HP, BP$, dan $DP$ berturut-turut adalah $y$, $x$, $2\sqrt{75 - 10\sqrt{5}}$, dan $2\sqrt{75 + 10\sqrt{5}}$. Nilai dari $|y^2 - x^2|$ adalah\ldots
+\end{problem}
