@@ -1,0 +1,43 @@
+Diketahui $\omega$ adalah lingkaran dengan jari-jari $60$ menyinggung dua garis sejajar $\ell_1$ dan $\ell_2$. Lingkaran $\omega_1$ adalah lingkaran yang berjari-jari $50$ menyinggung $\ell_1$ dan menyinggung $\omega$ dari luar di titik $D$. Lingkaran $\omega_2$ adalah lingkaran yang menyinggung $\omega$, $\omega_1$ dari luar dan menyinggung garis $\ell_2$ pada titik $A$. Panjang $AD$ adalah\ldots
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.042]
+    \pgfmathsetmacro{\xOne}{20*sqrt(30)}
+    \pgfmathsetmacro{\xTwo}{12*sqrt(30)}
+    \pgfmathsetmacro{\xD}{120*sqrt(30)/11}
+    \pgfmathsetmacro{\yD}{600/11}
+
+    \coordinate (O) at (0,60);
+    \coordinate (O1) at (\xOne,50);
+    \coordinate (O2) at (\xTwo,102);
+    \coordinate (A) at (\xTwo,120);
+    \coordinate (D) at (\xD,\yD);
+    \coordinate (T0) at (0,0);
+    \coordinate (T1) at (\xOne,0);
+
+    \draw[thick] (-75,0) -- (175,0);
+    \draw[thick] (-75,120) -- (175,120);
+
+    \draw[thick] (O) circle (60);
+    \draw[thick] (O1) circle (50);
+    \draw[thick] (O2) circle (18);
+
+    \draw[thick] (O) -- (T0);
+    \draw[thick] (O1) -- (T1);
+    \draw[thick] (A) -- (D);
+
+    \foreach \p in {O,O1,O2,A,D,T0,T1} {
+      \fill (\p) circle (1.6pt);
+    }
+
+    \node[below] at (50,0) {$\ell_1$};
+    \node[above] at (40,120) {$\ell_2$};
+    \node at (-45,60) {$\omega$};
+    \node at ({\xOne + 33},50) {$\omega_1$};
+    \node[font=\small] at ({\xTwo + 7},108) {$\omega_2$};
+    \node[above] at (A) {$A$};
+    \node[left] at (D) {$D$};
+    \node[right] at (0,30) {$60$};
+    \node[right] at (\xOne,25) {$50$};
+  \end{tikzpicture}
+  \end{center}
