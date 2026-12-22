@@ -1,0 +1,37 @@
+% ---
+% id: pemnas-ub-2024-penyisihan-20
+% status: tinjau
+% sumber:
+%   label: PEMNAS UB 2024 Penyisihan/20
+%   kompetisi: PEMNAS UB
+%   tahun: 2024
+%   babak: Penyisihan
+%   nomor: '20'
+%   negara: Indonesia
+%   atribusi: PEMNAS UB 2024
+%   lisensi: CC
+%   asal: masuk/2026-12-22-pemnas-ub-2024-penyisihan-19nu/tempel.tex
+%   ditambahkan: '2026-12-22'
+% asli: content/bank/masuk/2026-12-22-pemnas-ub-2024-penyisihan-19nu/asli/pemnas-ub-2024-penyisihan-20.txt
+% ---
+\begin{problem}
+Diberikan $S=\{0,1,2,\cdots,898\}$ dan $S\times S=\{(a,b)\mid a,b\in S\}$. Misalkan $(a,b)\in S\times S$ dengan $a\ne b$, lalu didefinisikan:
+\begin{itemize}
+\item $(a,b)$ spesial jika terdapat bilangan asli $x$ yang memenuhi $\frac{ax-b}{899}$ atau $\frac{bx-a}{899}$ merupakan bilangan bulat.
+\item $(a,b)$ jelek jika untuk setiap bilangan asli $x$ berlaku $\frac{ax-b}{899}$ dan $\frac{bx-a}{899}$ masing-masing bukan bilangan bulat.
+\end{itemize}
+Kemudian, didefinisikan fungsi $f:S\times S\to\{0,1,2\}$ dengan
+\[
+f(a,b)=\begin{cases}
+0, & \text{jika } a=b\\
+1, & \text{jika } (a,b) \text{ spesial}\\
+2, & \text{jika } (a,b) \text{ jelek}
+\end{cases}.
+\]
+Dua digit terakhir dari
+\[
+\sum_{i=0}^{898}\sum_{j=0}^{898}f(i,j)
+\]
+adalah . . . .
+\choices{$82$}{$14$}{$32$}{$98$}{$30$}
+\end{problem}
