@@ -1,0 +1,49 @@
+% ---
+% id: lmnas-ugm-2018-semifinal-20
+% status: tinjau
+% sumber:
+%   label: LMNas UGM 2018 Semifinal/20
+%   kompetisi: LMNas UGM
+%   tahun: 2018
+%   babak: Semifinal
+%   nomor: '20'
+%   negara: Indonesia
+%   atribusi: LMNas UGM
+%   lisensi: CC
+%   asal: masuk/2026-12-22-lmnas-ugm-2018-semifinal-gl8s/tempel.tex
+%   ditambahkan: '2026-12-22'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-22-lmnas-ugm-2018-semifinal-gl8s/asli/lmnas-ugm-2018-semifinal-20.txt
+% ---
+\begin{problem}
+Diberikan segitiga $ABC$ dengan $AB = 7$, $BC = 8$, dan $CA = 9$. Titik $I$ adalah pusat lingkaran dalam segitiga $ABC$. Titik $D$ adalah titik singgung lingkaran dalam segitiga $ABC$ dengan sisi $BC$ sedangkan titik $M$ adalah titik potong garis $AI$ dengan lingkaran luar $ABC$ yang berbeda dengan $A$. Apabila $MD$ memotong lingkaran luar $ABC$ lagi pada titik $X$, dan panjang $XI$ dapat dinyatakan dalam bentuk $\dfrac{\sqrt{a}}{b}$ di mana $a$ dan $b$ adalah bilangan asli serta $a$ tidak habis dibagi kuadrat bilangan asli apapun selain $1$, maka $a + b$ adalah\ldots
+
+ \begin{center}
+ \begin{tikzpicture}[scale=0.52]
+ \pgfmathsetmacro{\sf}{sqrt(5)}
+
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (8,0);
+ \coordinate (A) at (2,{3*\sf});
+ \coordinate (D) at (3,0);
+ \coordinate (I) at (3,\sf);
+ \coordinate (O) at (4,{1.1*\sf});
+ \coordinate (M) at (4,-\sf);
+ \coordinate (X) at (0.5,{2.5*\sf});
+
+ \draw[thick] (O) circle ({2.1*\sf});
+ \draw[thick] (I) circle (\sf);
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (A) -- (M) (M) -- (X) (X) -- (I);
+
+ \node[above left] at (A) {$A$};
+ \node[left] at (X) {$X$};
+ \node[below left] at (B) {$B$};
+ \node[below right] at (C) {$C$};
+ \node[below left, yshift=-1pt] at (D) {$D$};
+ \node[right, xshift=1pt] at (I) {$I$};
+ \node[below] at (M) {$M$};
+ \end{tikzpicture}
+ \end{center}
+\end{problem}

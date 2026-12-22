@@ -1,0 +1,211 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb, enumitem, tikz}
+
+\begin{document}
+
+\section*{Soal Babak 75 Besar LMNas 29 UGM (Tingkat SMA)}
+
+\subsection*{Isian Singkat}
+
+\begin{enumerate}
+  \item Diberikan persegi $ABCD$ dengan panjang sisi $40$. Titik $E$ terletak pada garis $BD$ sedemikian hingga $D$ terletak di antara $E$ dan $B$ dan $BD = 2DE$. Titik $F$ adalah titik tengah $DC$, serta $G$ adalah perpotongan $EF$ dan $BC$. Luas segiempat $BDFG$ adalah\ldots
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.065]
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (40,0);
+    \coordinate (D) at (40,40);
+    \coordinate (A) at (0,40);
+    \coordinate (E) at (60,60);
+    \coordinate (F) at (40,20);
+    \coordinate (G) at (30,0);
+
+    \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw[thick] (B) -- (E) -- (G);
+
+    \node[above left] at (A) {$A$};
+    \node[below left] at (B) {$B$};
+    \node[below right] at (C) {$C$};
+    \node[above left] at (D) {$D$};
+    \node[below right] at (E) {$E$};
+    \node[right, xshift=1pt] at (F) {$F$};
+    \node[below] at (G) {$G$};
+  \end{tikzpicture}
+  \end{center}
+
+  \item Bilangan real $x$ dan $y$ memenuhi sistem persamaan
+  \[
+    \begin{cases}
+      \dfrac{1}{x + y} - \dfrac{2}{2x - 3y} = -\dfrac{5}{14}, \\[10pt]
+      \dfrac{1}{2x - 3y} + \dfrac{1}{x + y} = \dfrac{11}{28}.
+    \end{cases}
+  \]
+  Nilai dari $x^2 + y^2$ adalah\ldots
+
+  \item Diketahui bahwa bilangan $6$ digit $\overline{A1B2C6}$ habis dibagi $36$. Nilai terbesar yang mungkin untuk $A + B + C$ adalah\ldots
+
+  \item Banyak persegi pada gambar di bawah adalah\ldots
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.5]
+    \draw[step=1, thin] (0,0) grid (5,5);
+    \draw[step=1, thin] (3,3) grid (8,8);
+  \end{tikzpicture}
+  \end{center}
+
+  \item Diberikan persegi panjang $ABCD$. Titik $E$ dan $F$ adalah proyeksi dari $A$ dan $C$ berturut-turut pada diagonal $BD$. Apabila $EF = 119$ dan $CF = 60$, maka panjang $AB$ adalah\ldots
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.52]
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (12,0);
+    \coordinate (D) at (12,5);
+    \coordinate (A) at (0,5);
+    \coordinate (E) at ({300/169},{125/169});
+    \coordinate (F) at ({1728/169},{720/169});
+
+    \draw[thin] (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw[thin] (B) -- (D) (A) -- (E) (C) -- (F);
+
+    \node[font=\tiny] at (1.18,1.05) {$90^\circ$};
+    \node[font=\tiny] at (10.82,3.95) {$90^\circ$};
+    \node at (5.82,2.95) {$119$};
+    \node[left=2pt] at (11.11,2.13) {$60$};
+
+    \node[above left] at (A) {$A$};
+    \node[below left] at (B) {$B$};
+    \node[below right] at (C) {$C$};
+    \node[above right] at (D) {$D$};
+    \node[below right] at (E) {$E$};
+    \node[above left] at (F) {$F$};
+  \end{tikzpicture}
+  \end{center}
+
+  \item Dalam lemari Alzim, terdapat $3$ baju berwarna biru dan $2$ baju berwarna merah. Karena Alzim terburu-buru, ia pun mengambil secara acak dua baju dari lemarinya dengan sangat cepat karena ia tidak ingin terlambat lagi. Peluang kedua baju yang diambil berbeda warna adalah $\dfrac{m}{n}$ di mana $m$ dan $n$ adalah bilangan asli relatif prima. Nilai $m + n$ adalah\ldots
+
+  \item Hasil kali dari semua pembagi positif dari bilangan $72$ dapat dinyatakan dalam bentuk $72^b$. Nilai $b$ adalah\ldots
+
+  \item Nilai dari
+  \[
+    \sqrt{6 + \sqrt{96 + \sqrt{6 + \sqrt{96 + \cdots}}}}
+  \]
+  adalah\ldots
+
+  \item Nilai dari
+  \[
+    \frac{1}{3} + 2\left(\frac{1}{3}\right)^3 + 3\left(\frac{1}{3}\right)^5 + 4\left(\frac{1}{3}\right)^7 + \cdots
+  \]
+  dapat dinyatakan dalam bentuk $\dfrac{m}{n}$ di mana $m$ dan $n$ adalah bilangan asli yang tidak memiliki faktor persekutuan selain $1$. Nilai $m + n$ adalah\ldots
+
+  \item Barisan $a_n$ memenuhi $a_1 = 2018$, $a_2 = 2019$, dan untuk setiap bilangan asli $n > 2$, $a_n$ didefinisikan sebagai sisa pembagian dari $39a_{n-1} - 308a_{n-2}$ jika dibagi $11$. Nilai dari $\dfrac{a_{28} a_{10}}{a_{2018}}$ adalah\ldots
+
+  \item Diberikan $A = \{0, 1, 2, \ldots, 28\}$ dan $B = \{0, 1, 2, \ldots, 2018\}$. Jika $f : A \rightarrow B$ adalah fungsi yang memenuhi
+  \[
+    f(x + y) = f(x) + f(y)
+  \]
+  untuk setiap $x, y, x + y \in A$, maka banyak fungsi $f$ yang memenuhi adalah\ldots
+
+  \item Diberikan segitiga $ABC$ dengan $\angle ABC + \dfrac{1}{3}\angle BCA = 60^\circ$. Diketahui panjang sisi $AB = 6$ dan $AC = 4$. Panjang sisi $BC$ adalah\ldots
+
+  \item Diberikan barisan $a_0, a_1, a_2, \ldots, a_{2018}$ dengan $a_0 = 2018$, $a_1 = -2017$, dan
+  \[
+    a_k = 1 - a_{k-1}(1 - a_{k-1})
+  \]
+  untuk setiap $k = 2, 3, \ldots, n$. Nilai dari
+  \[
+    a_0 a_1 a_2 \cdots a_{2018}\left(\frac{1}{a_0} + \frac{1}{a_2} + \cdots + \frac{1}{a_{2018}}\right)
+  \]
+  adalah\ldots
+
+  \item Kuadrupel bilangan asli $(a, b, c, d)$ memenuhi $0 < a < b \le c < d$ dan
+  \[
+    \begin{cases}
+      a + d = b + c, \\
+      c(2a + d) - bd = 116.
+    \end{cases}
+  \]
+  Jumlah semua nilai $d$ yang mungkin adalah\ldots
+
+  \item Alzim dan Era masing-masing memilih bilangan bulat positif dan melaporkannya ke Mufti. Mufti menuliskan jumlahan kedua bilangan tersebut pada sebuah kartu dan perkaliannya pada kartu yang lain. Mufti menyembunyikan salah satu kartu dan memperlihatkan kartu lainnya yang bertuliskan angka $2020$ kepada Alzim dan Era. Alzim menyatakan dia tidak tahu bilangan yang dipilih Era. Lalu, Era mengatakan dia juga tidak tahu bilangan yang dipilih Alzim. Bilangan yang dipilih Era adalah\ldots
+
+  \item Diberikan segitiga lancip $ABC$ dengan $AB = 13$, $AC = 11$, dan $BC = 10$. Titik $M$ adalah titik tengah sisi $BC$ dan titik $D$ terletak pada lingkaran luar $ABC$ sedemikian hingga $AD$ sejajar $BC$. Garis $DM$ memotong lingkaran luar $ABC$ pada titik $N$ yang berbeda dengan $D$. Panjang $AN$ dapat dituliskan dalam bentuk $\dfrac{a\sqrt{b}}{c}$ di mana $a, b, c$ bilangan asli dan $b$ tidak habis dibagi kuadrat bilangan asli manapun selain $1$ serta $a$ dan $c$ relatif prima. Nilai $a + b + c$ adalah\ldots
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.35]
+    \pgfmathsetmacro{\yA}{2*sqrt(714)/5}
+    \pgfmathsetmacro{\yO}{95/(2*\yA)}
+    \pgfmathsetmacro{\R}{143/(2*\yA)}
+
+    \coordinate (C) at (0,0);
+    \coordinate (B) at (10,0);
+    \coordinate (M) at (5,0);
+    \coordinate (A) at (2.6,\yA);
+    \coordinate (D) at (7.4,\yA);
+    \coordinate (O) at (5,\yO);
+    \coordinate (N) at (4.5,{-5*\yA/24});
+
+    \draw[thick] (O) circle (\R);
+    \draw[thick] (A) -- (B) (A) -- (C) (B) -- (C);
+    \draw[thick] (A) -- (N) (D) -- (N);
+    \draw[thick, dashed] (A) -- (D);
+
+    \node[above left] at (A) {$A$};
+    \node[above right] at (D) {$D$};
+    \node[left] at (C) {$C$};
+    \node[right] at (B) {$B$};
+    \node[above right, yshift=-1pt] at (M) {$M$};
+    \node[below left] at (N) {$N$};
+  \end{tikzpicture}
+  \end{center}
+
+  \item Bilangan real $x, y,$ dan $z$ memenuhi persamaan
+  \begin{align*}
+    &\sqrt{(x - y + z)(x - y - z) + 3} - \sqrt{(x + 3)(x - 1) + 2z^2} - \sqrt{2(-x^2 + y^2 + z^2 + yz - 2)} \\
+    &= \sqrt{2(x^2 + y^2 - xy - 2)} - \sqrt{-3(x^2 - 1) + (y + z)^2} - \sqrt{2x - y^2 + z^2 + 4}.
+  \end{align*}
+  Nilai dari $x^2 + y^2 + z^2$ adalah\ldots
+
+  \item Diketahui $x_0$ adalah bilangan real yang memenuhi $0 \le x_0 < 1$. Untuk setiap bilangan asli $n$, berlaku
+  \[
+    x_{n+1} = \begin{cases}
+      3x_n & \text{jika } 3x_n < 1, \\
+      3x_n - 1 & \text{jika } 1 \le 3x_n < 2, \\
+      3x_n - 2 & \text{jika } 2 \le 3x_n < 3.
+    \end{cases}
+  \]
+  Jumlah dari semua nilai $x_0$ sedemikian hingga $x_0 = x_4$ dapat dinyatakan dalam bentuk $\dfrac{m}{n}$ di mana $m$ dan $n$ adalah bilangan asli dan $\operatorname{FPB}(m, n) = 1$. Nilai $m + n$ adalah\ldots
+
+  \item Pada suatu keranjang, terdapat $12$ bola dan di antaranya terdapat $4$ bola putih. Tiga sahabat Alzim, Era, dan Mufti secara bergantian mengambil satu bola dari keranjang tersebut secara terus-menerus. Alzim mengambil bola pertama, kemudian Era, kemudian Mufti tanpa pengembalian. Apabila tidak ada bola putih yang terambil, maka ketiga orang tersebut mengembalikan bola yang sudah terambil ke keranjang lalu mengulangi permainan. Seorang pemain disebut \textit{ganteng} jika ia pemain pertama yang mengambil bola putih. Jika peluang Era \textit{ganteng} dapat dinyatakan dalam bentuk $\dfrac{m}{n}$, di mana $m$ dan $n$ bilangan asli relatif prima, maka $m + n$ sama dengan\ldots (Hint: Era adalah nama wanita.)
+
+  \item Diberikan segitiga $ABC$ dengan $AB = 7$, $BC = 8$, dan $CA = 9$. Titik $I$ adalah pusat lingkaran dalam segitiga $ABC$. Titik $D$ adalah titik singgung lingkaran dalam segitiga $ABC$ dengan sisi $BC$ sedangkan titik $M$ adalah titik potong garis $AI$ dengan lingkaran luar $ABC$ yang berbeda dengan $A$. Apabila $MD$ memotong lingkaran luar $ABC$ lagi pada titik $X$, dan panjang $XI$ dapat dinyatakan dalam bentuk $\dfrac{\sqrt{a}}{b}$ di mana $a$ dan $b$ adalah bilangan asli serta $a$ tidak habis dibagi kuadrat bilangan asli apapun selain $1$, maka $a + b$ adalah\ldots
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.52]
+    \pgfmathsetmacro{\sf}{sqrt(5)}
+
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (8,0);
+    \coordinate (A) at (2,{3*\sf});
+    \coordinate (D) at (3,0);
+    \coordinate (I) at (3,\sf);
+    \coordinate (O) at (4,{1.1*\sf});
+    \coordinate (M) at (4,-\sf);
+    \coordinate (X) at (0.5,{2.5*\sf});
+
+    \draw[thick] (O) circle ({2.1*\sf});
+    \draw[thick] (I) circle (\sf);
+    \draw[thick] (A) -- (B) -- (C) -- cycle;
+    \draw[thick] (A) -- (M) (M) -- (X) (X) -- (I);
+
+    \node[above left] at (A) {$A$};
+    \node[left] at (X) {$X$};
+    \node[below left] at (B) {$B$};
+    \node[below right] at (C) {$C$};
+    \node[below left, yshift=-1pt] at (D) {$D$};
+    \node[right, xshift=1pt] at (I) {$I$};
+    \node[below] at (M) {$M$};
+  \end{tikzpicture}
+  \end{center}
+\end{enumerate}
+
+\end{document}

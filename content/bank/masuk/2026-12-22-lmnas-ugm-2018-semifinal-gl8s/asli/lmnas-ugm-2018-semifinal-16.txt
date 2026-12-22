@@ -1,0 +1,29 @@
+Diberikan segitiga lancip $ABC$ dengan $AB = 13$, $AC = 11$, dan $BC = 10$. Titik $M$ adalah titik tengah sisi $BC$ dan titik $D$ terletak pada lingkaran luar $ABC$ sedemikian hingga $AD$ sejajar $BC$. Garis $DM$ memotong lingkaran luar $ABC$ pada titik $N$ yang berbeda dengan $D$. Panjang $AN$ dapat dituliskan dalam bentuk $\dfrac{a\sqrt{b}}{c}$ di mana $a, b, c$ bilangan asli dan $b$ tidak habis dibagi kuadrat bilangan asli manapun selain $1$ serta $a$ dan $c$ relatif prima. Nilai $a + b + c$ adalah\ldots
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.35]
+    \pgfmathsetmacro{\yA}{2*sqrt(714)/5}
+    \pgfmathsetmacro{\yO}{95/(2*\yA)}
+    \pgfmathsetmacro{\mathbb{R}}{143/(2*\yA)}
+
+    \coordinate (C) at (0,0);
+    \coordinate (B) at (10,0);
+    \coordinate (M) at (5,0);
+    \coordinate (A) at (2.6,\yA);
+    \coordinate (D) at (7.4,\yA);
+    \coordinate (O) at (5,\yO);
+    \coordinate (N) at (4.5,{-5*\yA/24});
+
+    \draw[thick] (O) circle (\mathbb{R});
+    \draw[thick] (A) -- (B) (A) -- (C) (B) -- (C);
+    \draw[thick] (A) -- (N) (D) -- (N);
+    \draw[thick, dashed] (A) -- (D);
+
+    \node[above left] at (A) {$A$};
+    \node[above right] at (D) {$D$};
+    \node[left] at (C) {$C$};
+    \node[right] at (B) {$B$};
+    \node[above right, yshift=-1pt] at (M) {$M$};
+    \node[below left] at (N) {$N$};
+  \end{tikzpicture}
+  \end{center}

@@ -1,0 +1,47 @@
+% ---
+% id: lmnas-ugm-2018-semifinal-5
+% status: tinjau
+% sumber:
+%   label: LMNas UGM 2018 Semifinal/5
+%   kompetisi: LMNas UGM
+%   tahun: 2018
+%   babak: Semifinal
+%   nomor: '5'
+%   negara: Indonesia
+%   atribusi: LMNas UGM
+%   lisensi: CC
+%   asal: masuk/2026-12-22-lmnas-ugm-2018-semifinal-gl8s/tempel.tex
+%   ditambahkan: '2026-12-22'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-22-lmnas-ugm-2018-semifinal-gl8s/asli/lmnas-ugm-2018-semifinal-5.txt
+% ---
+\begin{problem}
+Diberikan persegi panjang $ABCD$. Titik $E$ dan $F$ adalah proyeksi dari $A$ dan $C$ berturut-turut pada diagonal $BD$. Apabila $EF = 119$ dan $CF = 60$, maka panjang $AB$ adalah\ldots
+
+ \begin{center}
+ \begin{tikzpicture}[scale=0.52]
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (12,0);
+ \coordinate (D) at (12,5);
+ \coordinate (A) at (0,5);
+ \coordinate (E) at ({300/169},{125/169});
+ \coordinate (F) at ({1728/169},{720/169});
+
+ \draw[thin] (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw[thin] (B) -- (D) (A) -- (E) (C) -- (F);
+
+ \node[font=\tiny] at (1.18,1.05) {$90^\circ$};
+ \node[font=\tiny] at (10.82,3.95) {$90^\circ$};
+ \node at (5.82,2.95) {$119$};
+ \node[left=2pt] at (11.11,2.13) {$60$};
+
+ \node[above left] at (A) {$A$};
+ \node[below left] at (B) {$B$};
+ \node[below right] at (C) {$C$};
+ \node[above right] at (D) {$D$};
+ \node[below right] at (E) {$E$};
+ \node[above left] at (F) {$F$};
+ \end{tikzpicture}
+ \end{center}
+\end{problem}

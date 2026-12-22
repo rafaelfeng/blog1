@@ -1,0 +1,24 @@
+Diberikan persegi $ABCD$ dengan panjang sisi $40$. Titik $E$ terletak pada garis $BD$ sedemikian hingga $D$ terletak di antara $E$ dan $B$ dan $BD = 2DE$. Titik $F$ adalah titik tengah $DC$, serta $G$ adalah perpotongan $EF$ dan $BC$. Luas segiempat $BDFG$ adalah\ldots
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.065]
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (40,0);
+    \coordinate (D) at (40,40);
+    \coordinate (A) at (0,40);
+    \coordinate (E) at (60,60);
+    \coordinate (F) at (40,20);
+    \coordinate (G) at (30,0);
+
+    \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw[thick] (B) -- (E) -- (G);
+
+    \node[above left] at (A) {$A$};
+    \node[below left] at (B) {$B$};
+    \node[below right] at (C) {$C$};
+    \node[above left] at (D) {$D$};
+    \node[below right] at (E) {$E$};
+    \node[right, xshift=1pt] at (F) {$F$};
+    \node[below] at (G) {$G$};
+  \end{tikzpicture}
+  \end{center}
