@@ -1,0 +1,9 @@
+How many non-congruent triangles have vertices at three of the eight points in the array shown below?
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+  \foreach \x in {0,0.5,1,1.5} \foreach \y in {0,0.5}{
+    \fill (\x,\y) circle (1.6pt);
+  }
+\end{tikzpicture}
+\end{center}
+\choices{$5$}{$6$}{$7$}{$8$}{$9$}

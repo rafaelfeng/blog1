@@ -1,0 +1,27 @@
+The triangular plot of $ACD$ lies between Aspen Road, Brown Road and a railroad. Main Street runs east and west, and the railroad runs north and south. The numbers in the diagram indicate distances in miles. The width of the railroad track can be ignored. How many square miles are in the plot of land $ACD$?
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \coordinate (A) at (-3,0);
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (0,3);
+  \coordinate (D) at (0,6);
+  \fill[gbB!20] (A)--(C)--(D)--cycle;
+  \draw[thick] (-3.5,0)--(1,0);
+  \draw[thick] (0,-0.5)--(0,6.5);
+  \draw[thick] (0.3,-0.5)--(0.3,6.5);
+  \foreach \y in {0.5,1,...,6} \draw[thick] (-0.1,\y)--(0.4,\y);
+  \draw[thick] (A)--(C);
+  \draw[thick] (A)--(D);
+  \fill (A) circle (1.6pt) node[below left] {$A$};
+  \fill (B) circle (1.6pt) node[below right] {$B$};
+  \fill (C) circle (1.6pt) node[right] {$C$};
+  \fill (D) circle (1.6pt) node[right] {$D$};
+  \node at (-1.5,-0.3) {$3$};
+  \node at (0.5,1.5) {$3$};
+  \node at (0.5,4.5) {$3$};
+  \node at (-2.5,0.3) {Main};
+  \node[rotate=45] at (-1.5,1.5) {Aspen};
+  \node[rotate=63.4] at (-1.5,3) {Brown};
+\end{tikzpicture}
+\end{center}
+\choices{$2$}{$3$}{$4.5$}{$6$}{$9$}
