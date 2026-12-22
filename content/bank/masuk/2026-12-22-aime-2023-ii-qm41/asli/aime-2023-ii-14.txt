@@ -1,0 +1,50 @@
+A cube-shaped container has vertices $A$, $B$, $C$, and $D$, where $\overline{AB}$ and $\overline{CD}$ are parallel edges of the cube, and $\overline{AC}$ and $\overline{BD}$ are diagonals of faces of the cube, as shown. Vertex $A$ of the cube is set on a horizontal plane $\mathcal{P}$ so that the plane of the rectangle $ABDC$ is perpendicular to $\mathcal{P}$, vertex $B$ is $2$ meters above $\mathcal{P}$, vertex $C$ is $8$ meters above $\mathcal{P}$, and vertex $D$ is $10$ meters above $\mathcal{P}$. The cube contains water whose surface is parallel to $\mathcal{P}$ at a height of $7$ meters above $\mathcal{P}$. The volume of water is $\frac{m}{n}$ cubic meters, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.22, line width=0.6pt]
+    
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (6,3);
+    
+    \coordinate (X) at ({6*cos(40)-3*sin(40)}, {6*sin(40)+3*cos(40)});
+    
+    \coordinate (Y) at ({6*cos(110)-3*sin(110)}, {6*sin(110)+3*cos(110)});
+    \coordinate (C) at ($(X)+(Y)$);
+    \coordinate (Z) at ($(X)+(B)$);
+    \coordinate (D) at ($(B)+(C)$);
+    \coordinate (W) at ($(B)+(Y)$);
+
+    
+    \coordinate (P1) at ($(Y)!0.8!(C)$);
+    \coordinate (P2) at ($(X)!2/3!(C)$);
+    \coordinate (P3) at ($(Z)!0.2!(D)$);
+    \coordinate (P4) at ($(W)!0.63!(D)$);
+
+    
+    \coordinate (E) at (-20,6);
+    \coordinate (F) at (-6,-5);
+    \coordinate (G) at (18,-2);
+    \coordinate (H) at (9,8);
+
+    
+    \filldraw[fill={rgb,1:red,0.98;green,0.98;blue,0.2}, draw=black]
+        (E) -- (F) -- (G) -- (H) -- cycle;
+
+    
+    \fill[fill={rgb,1:red,0.35;green,0.7;blue,0.9}]
+        (A) -- (Y) -- (P1) -- (P4) -- (P3) -- (Z) -- (B) -- cycle;
+
+    
+    \draw (A) -- (B) -- (Z) -- (X) -- (A) -- (Y) -- (C) -- (X);
+    \draw (C) -- (D) -- (Z);
+    \draw (P1) -- (P2) -- (P3) -- (P4) -- cycle;
+    \draw (D) -- (P4);
+
+    
+    \foreach \pt/\pos/\lbl in {A/below/$A$, B/below/$B$, C/above/$C$, D/above/$D$} {
+        \fill (\pt) circle (8pt);
+        \node[\pos, inner sep=2pt] at (\pt) {\lbl};
+    }
+    \node at (-13,4.5) {$\mathcal{P}$};
+\end{tikzpicture}
+\end{center}

@@ -1,0 +1,8 @@
+Consider the L-shaped region formed by three unit squares joined at their sides, as shown below. Two points $A$ and $B$ are chosen independently and uniformly at random from inside the region. The probability that the midpoint of $\overline{AB}$ also lies inside this L-shaped region can be expressed as $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+    \draw (0,0) -- (2,0) -- (2,1) -- (1,1) -- (1,2) -- (0,2) -- cycle;
+    \draw[dashed] (0,1) -- (1,1) -- (1,0);
+\end{tikzpicture}
+\end{center}
