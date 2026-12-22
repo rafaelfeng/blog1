@@ -1,0 +1,64 @@
+Diberikan segiempat $ABCD$. Misalkan $\ell_1$ merupakan garis yang melalui titik-titik tengah $BC$ dan $DA$, sedangkan $\ell_2$ merupakan garis yang melalui titik-titik tengah $AB$ dan $CD$. Garis $\ell_1$ membagi segiempat menjadi dua daerah yang luasnya $5$ dan $7$, sedangkan $\ell_2$ membagi segiempat menjadi dua daerah yang luasnya $4$ dan $8$. Luas daerah bertanda $X$ dapat dinyatakan dalam $\frac{m}{n}$ di mana $m$ dan $n$ adalah dua bilangan bulat positif yang relatif prima. Nilai dari $m+n$ adalah . . . .
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (4,0);
+  \coordinate (C) at (2.5,3.5);
+  \coordinate (D) at (0.8,2.5);
+  \coordinate (P) at (3.25,1.75);
+  \coordinate (Q) at (0.4,1.25);
+  \coordinate (R) at (2,0);
+  \coordinate (S) at (1.65,3.0);
+  \fill[gbB!20] (D)--(C)--(P)--(Q)--cycle;
+  \fill[gbA!25] (A)--(B)--(P)--(Q)--cycle;
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[thick] (Q)--(P);
+  \node at (1.7,2.5) {$5$};
+  \node at (2,0.8) {$7$};
+  \fill (A) circle (1.6pt) node[below left] {\small $A$};
+  \fill (B) circle (1.6pt) node[below right] {\small $B$};
+  \fill (C) circle (1.6pt) node[above] {\small $C$};
+  \fill (D) circle (1.6pt) node[above left] {\small $D$};
+\end{tikzpicture}
+\hspace{0.4cm}
+\begin{tikzpicture}[scale=0.35]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (4,0);
+  \coordinate (C) at (2.5,3.5);
+  \coordinate (D) at (0.8,2.5);
+  \coordinate (R) at (2,0);
+  \coordinate (S) at (1.65,3.0);
+  \fill[gbA!25] (A)--(D)--(S)--(R)--cycle;
+  \fill[gbB!20] (B)--(C)--(S)--(R)--cycle;
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[thick, gbA, dashed] (R)--(S);
+  \node at (1,1.5) {$4$};
+  \node at (2.8,1.5) {$8$};
+  \fill (A) circle (1.6pt) node[below left] {\small $A$};
+  \fill (B) circle (1.6pt) node[below right] {\small $B$};
+  \fill (C) circle (1.6pt) node[above] {\small $C$};
+  \fill (D) circle (1.6pt) node[above left] {\small $D$};
+\end{tikzpicture}
+\hspace{0.4cm}
+\begin{tikzpicture}[scale=0.35]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (4,0);
+  \coordinate (C) at (2.5,3.5);
+  \coordinate (D) at (0.8,2.5);
+  \coordinate (P) at (3.25,1.75);
+  \coordinate (Q) at (0.4,1.25);
+  \coordinate (R) at (2,0);
+  \coordinate (S) at (1.65,3.0);
+  \coordinate (I) at (1.825,1.5);
+  \fill[gbB!20] (R)--(B)--(P)--(I)--cycle;
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[thick] (Q)--(P);
+  \draw[thick, gbA, dashed] (R)--(S);
+  \node at (2.7,0.8) {$X$};
+  \fill (A) circle (1.6pt) node[below left] {\small $A$};
+  \fill (B) circle (1.6pt) node[below right] {\small $B$};
+  \fill (C) circle (1.6pt) node[above] {\small $C$};
+  \fill (D) circle (1.6pt) node[above left] {\small $D$};
+\end{tikzpicture}
+\end{center}
+\choices{$9$}{$11$}{$13$}{$10$}{$12$}

@@ -1,0 +1,258 @@
+\documentclass{article}
+\begin{document}
+\section*{PEMNAS 2025 Babak Penyisihan Senior}
+
+\begin{problem}[1]
+Pepem memilih empat bilangan bulat positif sekaligus dari $1$ hingga $15$ secara acak. Peluang terpilihnya keempat bilangan tersebut merupakan bilangan prima adalah . . . .
+\choices{$\frac{1}{91}$}{$\frac{1}{1092}$}{$\frac{1}{65}$}{$\frac{1}{84}$}{$\frac{2}{273}$}
+\end{problem}
+
+\begin{problem}[2]
+Jumlah semua bilangan real positif $a$ yang memenuhi persamaan
+\[
+\left({}^2\log a\right)^2 + {}^2\log\left(a^2\right) = {}^2\log(64a)
+\]
+adalah . . . .
+\choices{$\frac{25}{8}$}{$\frac{17}{4}$}{$\frac{33}{8}$}{$\frac{21}{4}$}{$\frac{45}{8}$}
+\end{problem}
+
+\begin{problem}[3]
+Diketahui panjang $CA = CB$ dan $O$ merupakan titik pusat lingkaran luar segitiga $ABC$. Diketahui $BE$ garis bagi $\angle ABC$ dan $AD$ tegak lurus $BC$. Jika $\angle DOE = 150^{\circ}$, besar dari $\angle ACB$ adalah . . . .
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (246:2);
+  \coordinate (B) at (294:2);
+  \coordinate (C) at (90:2);
+  \coordinate (D) at (318:2);
+  \coordinate (E) at (168:2);
+  \draw[thick] (O) circle (2);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[thick] (A)--(D);
+  \draw[thick] (B)--(E);
+  \pic[draw, angle radius=0.45cm, "$150^\circ$"] {angle=D--O--E};
+  \fill (A) circle (1.6pt) node[below left] {$A$};
+  \fill (B) circle (1.6pt) node[below right] {$B$};
+  \fill (C) circle (1.6pt) node[above] {$C$};
+  \fill (D) circle (1.6pt) node[right] {$D$};
+  \fill (E) circle (1.6pt) node[left] {$E$};
+  \fill (O) circle (1.6pt) node[below] {$O$};
+\end{tikzpicture}
+\end{center}
+\choices{$24^{\circ}$}{$32^{\circ}$}{$36^{\circ}$}{$42^{\circ}$}{$48^{\circ}$}
+\end{problem}
+
+\begin{problem}[4]
+Banyak bilangan bulat positif tiga digit $\overline{abc}$ yang memenuhi $a-b+c$ habis dibagi $11$ adalah . . . .
+\choices{$81$}{$90$}{$84$}{$92$}{$78$}
+\end{problem}
+
+\begin{problem}[5]
+Jika bilangan real $x$ dengan $0<x<\frac{\pi}{2}$ memenuhi
+\[
+\frac{1+\sin(x)+\sin^2(x)+\sin^3(x)+\cdots}{1+\sin^2(x)+\sin^4(x)+\sin^6(x)+\cdots}=\frac{8}{5}
+\]
+dan
+\[
+\frac{1+\cos(x)+\cos^2(x)+\cos^3(x)+\cdots}{1+\cos^2(x)+\cos^4(x)+\cos^6(x)+\cdots}=\frac{m}{n}
+\]
+di mana $m$ dan $n$ adalah dua bilangan bulat positif yang relatif prima, nilai dari $m+n$ adalah . . . .
+\choices{$9$}{$10$}{$22$}{$17$}{$14$}
+\end{problem}
+
+\begin{problem}[6]
+Diberikan segiempat $ABCD$. Misalkan $\ell_1$ merupakan garis yang melalui titik-titik tengah $BC$ dan $DA$, sedangkan $\ell_2$ merupakan garis yang melalui titik-titik tengah $AB$ dan $CD$. Garis $\ell_1$ membagi segiempat menjadi dua daerah yang luasnya $5$ dan $7$, sedangkan $\ell_2$ membagi segiempat menjadi dua daerah yang luasnya $4$ dan $8$. Luas daerah bertanda $X$ dapat dinyatakan dalam $\frac{m}{n}$ di mana $m$ dan $n$ adalah dua bilangan bulat positif yang relatif prima. Nilai dari $m+n$ adalah . . . .
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (4,0);
+  \coordinate (C) at (2.5,3.5);
+  \coordinate (D) at (0.8,2.5);
+  \coordinate (P) at (3.25,1.75);
+  \coordinate (Q) at (0.4,1.25);
+  \coordinate (R) at (2,0);
+  \coordinate (S) at (1.65,3.0);
+  \fill[gbB!20] (D)--(C)--(P)--(Q)--cycle;
+  \fill[gbA!25] (A)--(B)--(P)--(Q)--cycle;
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[thick] (Q)--(P);
+  \node at (1.7,2.5) {$5$};
+  \node at (2,0.8) {$7$};
+  \fill (A) circle (1.6pt) node[below left] {\small $A$};
+  \fill (B) circle (1.6pt) node[below right] {\small $B$};
+  \fill (C) circle (1.6pt) node[above] {\small $C$};
+  \fill (D) circle (1.6pt) node[above left] {\small $D$};
+\end{tikzpicture}
+\hspace{0.4cm}
+\begin{tikzpicture}[scale=0.35]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (4,0);
+  \coordinate (C) at (2.5,3.5);
+  \coordinate (D) at (0.8,2.5);
+  \coordinate (R) at (2,0);
+  \coordinate (S) at (1.65,3.0);
+  \fill[gbA!25] (A)--(D)--(S)--(R)--cycle;
+  \fill[gbB!20] (B)--(C)--(S)--(R)--cycle;
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[thick, gbA, dashed] (R)--(S);
+  \node at (1,1.5) {$4$};
+  \node at (2.8,1.5) {$8$};
+  \fill (A) circle (1.6pt) node[below left] {\small $A$};
+  \fill (B) circle (1.6pt) node[below right] {\small $B$};
+  \fill (C) circle (1.6pt) node[above] {\small $C$};
+  \fill (D) circle (1.6pt) node[above left] {\small $D$};
+\end{tikzpicture}
+\hspace{0.4cm}
+\begin{tikzpicture}[scale=0.35]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (4,0);
+  \coordinate (C) at (2.5,3.5);
+  \coordinate (D) at (0.8,2.5);
+  \coordinate (P) at (3.25,1.75);
+  \coordinate (Q) at (0.4,1.25);
+  \coordinate (R) at (2,0);
+  \coordinate (S) at (1.65,3.0);
+  \coordinate (I) at (1.825,1.5);
+  \fill[gbB!20] (R)--(B)--(P)--(I)--cycle;
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[thick] (Q)--(P);
+  \draw[thick, gbA, dashed] (R)--(S);
+  \node at (2.7,0.8) {$X$};
+  \fill (A) circle (1.6pt) node[below left] {\small $A$};
+  \fill (B) circle (1.6pt) node[below right] {\small $B$};
+  \fill (C) circle (1.6pt) node[above] {\small $C$};
+  \fill (D) circle (1.6pt) node[above left] {\small $D$};
+\end{tikzpicture}
+\end{center}
+\choices{$9$}{$11$}{$13$}{$10$}{$12$}
+\end{problem}
+
+\begin{problem}[7]
+Di dalam sebuah kotak terdapat $4$ bola berwarna merah identik dan $2$ bola berwarna biru identik. Sebuah bola diambil secara acak dari kotak tersebut. Jika bola yang terambil berwarna biru, bola tersebut dibuang dan dimasukkan sebuah bola merah ke dalam kotak. Jika bola yang terambil berwarna merah, bola tersebut dikembalikan ke dalam kotak. Prosedur ini dilakukan berulang kali. Peluang bahwa setelah $4$ kali melakukan percobaan tersebut, terdapat tepat sebuah bola berwarna biru yang tersisa di dalam kotak adalah . . . .
+\choices{$\frac{452}{6^4}$}{$\frac{738}{6^4}$}{$\frac{324}{6^4}$}{$\frac{749}{6^4}$}{$\frac{522}{6^4}$}
+\end{problem}
+
+\begin{problem}[8]
+Banyaknya bilangan bulat positif $m$ yang memenuhi $100\le m\le 2025$ dan $97m+9$ bilangan kuadrat sempurna adalah . . . .
+
+Catatan. Bilangan asli $n$ disebut kuadrat sempurna apabila $\sqrt{n}$ bilangan bulat.
+\choices{$4$}{$5$}{$6$}{$7$}{$8$}
+\end{problem}
+
+\begin{problem}[9]
+Bilangan real $a$ dan $b$ memenuhi persamaan
+\[
+(a+b+ab)(a+b-ab)=2a+2b-1.
+\]
+Nilai terkecil yang mungkin untuk $a^2+b^2$ adalah . . . .
+\choices{$3-2\sqrt{2}$}{$\frac{3}{8}$}{$6-4\sqrt{2}$}{$\frac{8}{3}$}{$1$}
+\end{problem}
+
+\begin{problem}[10]
+Diketahui $a_1<a_2<a_3<\ldots<a_n$ merupakan barisan bilangan bulat positif yang tidak lebih dari $2025$. Diketahui untuk setiap bilangan bulat positif $i$ dengan $1\le i\le n-1$, berlaku
+\[
+\left\lfloor\frac{a_{i+1}}{5}\right\rfloor-\left\lfloor\frac{a_i}{5}\right\rfloor
+\ne
+\left\lfloor\frac{a_{i+1}}{10}\right\rfloor-\left\lfloor\frac{a_i}{10}\right\rfloor.
+\]
+Nilai terbesar $n$ yang mungkin adalah . . . .
+
+Catatan. Notasi $\lfloor x\rfloor$ menyatakan bilangan bulat terbesar yang kurang dari atau sama dengan $x$. Sebagai contoh, $\lfloor 3\rfloor=3$, $\lfloor 2,56\rfloor=2$, dan $\lfloor 3,14\rfloor=3$.
+\choices{$200$}{$201$}{$202$}{$203$}{$204$}
+\end{problem}
+
+\begin{problem}[11]
+Diberikan segitiga $ABC$ di mana panjang $AB=5$, $BC=6$, dan $CA=9$. Lingkaran dalam segitiga $ABC$ menyinggung sisi $BC$ dan sisi $CA$ berturut-turut di titik $D$ dan $E$. Garis $AD$ dan garis $BE$ berpotongan di titik $X$. Panjang dari $CX$ adalah . . . .
+\choices{$\frac{35}{41}\sqrt{41}$}{$\frac{18}{23}\sqrt{35}$}{$\frac{25}{29}\sqrt{41}$}{$\frac{14}{17}\sqrt{23}$}{$\frac{21}{23}\sqrt{35}$}
+\end{problem}
+
+\begin{problem}[12]
+Beberapa papan kecil $1\times n$ dapat menutupi papan (tidak tumpang tindih) berukuran $29\times 62$, di mana papan kecil diletakkan secara horizontal atau vertikal serta tidak ada dua papan kecil yang bertindihan. Selain itu, beberapa papan $1\times n$ tersebut juga dapat digunakan untuk menutupi (tidak tumpang tindih) papan $58\times m$ di mana $m$ bilangan bulat positif. Jika $m\le 100$ dan banyak papan $1\times n$ yang digunakan untuk menutupi papan $58\times m$ adalah $N$, banyaknya pasangan $(m,N)$ yang mungkin adalah . . . .
+\choices{$192$}{$253$}{$304$}{$661$}{$290$}
+\end{problem}
+
+\begin{problem}[13]
+Setiap sel $1\times 1$ dari tabel berukuran $3\times 6$ diisi dengan bilangan $0$ atau $1$.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw[thick] (0,0) grid (6,3);
+\end{tikzpicture}
+\end{center}
+Tabel tersebut diisi dengan ketentuan-ketentuan berikut:
+\begin{itemize}
+\item jumlahan bilangan di setiap baris merupakan bilangan genap, dan
+\item tidak ada kolom yang semua petaknya diisi dengan $1$.
+\end{itemize}
+Banyaknya cara pengisian untuk tabel tersebut adalah . . . .
+\choices{$9.812$}{$14.707$}{$21.588$}{$17.663$}{$11.012$}
+\end{problem}
+
+\begin{problem}[14]
+Diberikan setengah lingkaran $\Gamma$ dan $AB$ merupakan tali busur $\Gamma$ yang memenuhi panjang $AB=8$. Terdapat tiga lingkaran kecil kongruen dengan panjang jari-jari $1$ yang menyinggung $AB$, serta dua lingkaran kecil berdekatan bersinggungan. Selain itu, dua lingkaran kecil diantaranya menyinggung $\Gamma$ di titik $C$ dan $D$ seperti pada gambar. Panjang dari $CD$ adalah . . . .
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \draw[thick] (13/3,0) arc[start angle=0,end angle=180,radius=13/3];
+  \draw[thick] (-13/3,0)--(13/3,0);
+  \draw[thick] (-4,5/3)--(4,5/3);
+  \filldraw[fill=gbB!20, thick] (-2,8/3) circle (1);
+  \filldraw[fill=gbB!20, thick] (0,8/3) circle (1);
+  \filldraw[fill=gbB!20, thick] (2,8/3) circle (1);
+  \fill (-4,5/3) circle (1.6pt) node[left] {$A$};
+  \fill (4,5/3) circle (1.6pt) node[right] {$B$};
+  \fill (13/5,52/15) circle (1.6pt) node[above right] {$C$};
+  \fill (-13/5,52/15) circle (1.6pt) node[above left] {$D$};
+\end{tikzpicture}
+\end{center}
+\choices{$\frac{19}{3}$}{$\frac{52}{11}$}{$\frac{81}{7}$}{$\frac{26}{5}$}{$\frac{16}{3}$}
+\end{problem}
+
+\begin{problem}[15]
+Jika $a$ dan $b$ memenuhi sistem persamaan
+\[
+\begin{array}{l}
+-1 = 4ab + 4a - 5b \\
+-8 = 7ab^2 - 7a + b^2,
+\end{array}
+\]
+nilai dari $\frac{a-1}{b}-ab$ adalah . . . .
+\choices{$-\frac{8}{15}$}{$\frac{2}{13}$}{$\frac{5}{7}$}{$\frac{13}{3}$}{$-\frac{1}{2}$}
+\end{problem}
+
+\begin{problem}[16]
+Sisa pembagian
+\[
+1^1+2^2+3^3+4^4+\dots+2025^{2025}
+\]
+jika dibagi $8$ adalah . . . .
+\end{problem}
+
+\begin{problem}[17]
+Diberikan segitiga $ABC$ dengan titik pusat lingkaran luar $O$ dan titik tinggi $H$. Diketahui $D$ titik tengah sisi $BC$ dan suatu titik $E$ memenuhi $BDOE$ persegi panjang. Jika panjang $OH=OD=12$ satuan dan $H$ terletak pada ruas garis $OE$, luas dari segitiga $AEB$ adalah . . . satuan luas.
+\end{problem}
+
+\begin{problem}[18]
+Banyaknya bilangan bulat positif $N$ dengan $N\le 2025$ sehingga terdapat bilangan prima $p$ yang memenuhi $3^N+7^N$ habis dibagi $p^2+2$ adalah . . . .
+\end{problem}
+
+\begin{problem}[19]
+Misalkan $(a_1,b_1,c_1),(a_2,b_2,c_2),\ldots,(a_n,b_n,c_n)$ merupakan semua tripel bilangan bulat positif $(a,b,c)$ yang memenuhi $a\ge 4$, $b\ge 5$, $c\ge 6$, dan $a+b+c\le 25$. Jika
+\[
+S=\sum_{k=1}^{n}\binom{a_k}{4}\binom{b_k}{5}\binom{c_k}{6},
+\]
+banyaknya faktor positif dari $S$ adalah . . . .
+
+Catatan. Jika $a$ dan $b$ bilangan bulat yang memenuhi $a\ge b\ge 0$, didefinisikan $\binom{a}{b}=\frac{a!}{b!(a-b)!}$.
+\end{problem}
+
+\begin{problem}[20]
+Pepem berjalan dari titik $A$ ke titik $B$ melalui ruas garis hitam seperti gambar berikut. Pepem dapat berjalan ke arah kanan, ke atas, atau ke kiri. Banyak rute yang mungkin untuk Pepem jika dia hanya berjalan ke kiri tepat sebanyak dua kali adalah . . . .
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \draw[thick] (0,0) grid (3,3);
+  \fill (0,0) circle (1.6pt) node[below left] {$A$};
+  \fill (3,3) circle (1.6pt) node[above right] {$B$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\end{document}

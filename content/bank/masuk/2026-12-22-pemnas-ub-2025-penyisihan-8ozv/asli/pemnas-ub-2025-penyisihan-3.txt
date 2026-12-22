@@ -1,0 +1,23 @@
+Diketahui panjang $CA = CB$ dan $O$ merupakan titik pusat lingkaran luar segitiga $ABC$. Diketahui $BE$ garis bagi $\angle ABC$ dan $AD$ tegak lurus $BC$. Jika $\angle DOE = 150^{\circ}$, besar dari $\angle ACB$ adalah . . . .
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (246:2);
+  \coordinate (B) at (294:2);
+  \coordinate (C) at (90:2);
+  \coordinate (D) at (318:2);
+  \coordinate (E) at (168:2);
+  \draw[thick] (O) circle (2);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[thick] (A)--(D);
+  \draw[thick] (B)--(E);
+  \pic[draw, angle radius=0.45cm, "$150^\circ$"] {angle=D--O--E};
+  \fill (A) circle (1.6pt) node[below left] {$A$};
+  \fill (B) circle (1.6pt) node[below right] {$B$};
+  \fill (C) circle (1.6pt) node[above] {$C$};
+  \fill (D) circle (1.6pt) node[right] {$D$};
+  \fill (E) circle (1.6pt) node[left] {$E$};
+  \fill (O) circle (1.6pt) node[below] {$O$};
+\end{tikzpicture}
+\end{center}
+\choices{$24^{\circ}$}{$32^{\circ}$}{$36^{\circ}$}{$42^{\circ}$}{$48^{\circ}$}

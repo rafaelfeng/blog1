@@ -1,0 +1,10 @@
+Diketahui $a_1<a_2<a_3<\ldots<a_n$ merupakan barisan bilangan bulat positif yang tidak lebih dari $2025$. Diketahui untuk setiap bilangan bulat positif $i$ dengan $1\le i\le n-1$, berlaku
+\[
+\left\lfloor\frac{a_{i+1}}{5}\right\rfloor-\left\lfloor\frac{a_i}{5}\right\rfloor
+\ne
+\left\lfloor\frac{a_{i+1}}{10}\right\rfloor-\left\lfloor\frac{a_i}{10}\right\rfloor.
+\]
+Nilai terbesar $n$ yang mungkin adalah . . . .
+
+Catatan. Notasi $\lfloor x\rfloor$ menyatakan bilangan bulat terbesar yang kurang dari atau sama dengan $x$. Sebagai contoh, $\lfloor 3\rfloor=3$, $\lfloor 2,56\rfloor=2$, dan $\lfloor 3,14\rfloor=3$.
+\choices{$200$}{$201$}{$202$}{$203$}{$204$}

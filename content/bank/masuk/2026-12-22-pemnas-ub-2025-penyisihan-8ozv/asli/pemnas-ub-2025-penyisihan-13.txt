@@ -1,0 +1,13 @@
+Setiap sel $1\times 1$ dari tabel berukuran $3\times 6$ diisi dengan bilangan $0$ atau $1$.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw[thick] (0,0) grid (6,3);
+\end{tikzpicture}
+\end{center}
+Tabel tersebut diisi dengan ketentuan-ketentuan berikut:
+\begin{itemize}
+\item jumlahan bilangan di setiap baris merupakan bilangan genap, dan
+\item tidak ada kolom yang semua petaknya diisi dengan $1$.
+\end{itemize}
+Banyaknya cara pengisian untuk tabel tersebut adalah . . . .
+\choices{$9.812$}{$14.707$}{$21.588$}{$17.663$}{$11.012$}
