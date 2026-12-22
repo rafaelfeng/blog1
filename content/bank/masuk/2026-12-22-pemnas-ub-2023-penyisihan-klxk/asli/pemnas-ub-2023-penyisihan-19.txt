@@ -1,0 +1,39 @@
+Diberikan persegi $ABCD$ dengan panjang sisi $1$ dan titik-titik $D,E,F,G,H$, dan $I$ terletak pada sisi-sisi persegi sebagaimana gambar berikut dan berlaku perbandingan panjang
+\[
+AJ:JB=CE:EB=3:1
+\quad\text{dan}\quad
+AI:IF:FD=DH:HG:GC=1:2:1.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=3.2]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (1,0);
+  \coordinate (C) at (1,1);
+  \coordinate (D) at (0,1);
+  \coordinate (I) at (0,0.25);
+  \coordinate (F) at (0,0.75);
+  \coordinate (H) at (0.25,1);
+  \coordinate (G) at (0.75,1);
+  \coordinate (E) at (1,0.25);
+  \coordinate (J) at (0.75,0);
+  \coordinate (P) at (0.3333,0.5833);
+  \coordinate (Q) at (0.5,0.5);
+  \coordinate (R) at (0.4167,0.6667);
+  \fill[gbB!20] (P)--(Q)--(R)--cycle;
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[thick] (F)--(E);
+  \draw[thick] (G)--(I);
+  \draw[thick] (H)--(J);
+  \fill (D) circle (1.2pt) node[above left] {$D$};
+  \fill (H) circle (1.2pt) node[above] {$H$};
+  \fill (G) circle (1.2pt) node[above] {$G$};
+  \fill (C) circle (1.2pt) node[above right] {$C$};
+  \fill (F) circle (1.2pt) node[left] {$F$};
+  \fill (I) circle (1.2pt) node[left] {$I$};
+  \fill (A) circle (1.2pt) node[below left] {$A$};
+  \fill (J) circle (1.2pt) node[below] {$J$};
+  \fill (B) circle (1.2pt) node[below right] {$B$};
+  \fill (E) circle (1.2pt) node[right] {$E$};
+\end{tikzpicture}
+\end{center}
+Luas segitiga yang dibatasi oleh garis-garis $EF$, $GI$, dan $HJ$ sebagaimana yang ditunjukkan pada luas daerah diarsir dapat dinyatakan sebagai $\frac{p}{q}$ di mana $p$ dan $q$ adalah dua bilangan asli yang relatif prima. Nilai dari $p+q$ adalah . . . .
