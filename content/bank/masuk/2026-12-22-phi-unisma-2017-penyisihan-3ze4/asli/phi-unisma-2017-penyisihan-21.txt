@@ -1,0 +1,43 @@
+Perhatikan gambar di bawah ini!
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \pgfmathsetmacro{\s}{2.828427}
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (\s,0);
+  \coordinate (C) at (\s,\s);
+  \coordinate (D) at (0,\s);
+  \coordinate (E) at (-\s,\s);
+  \coordinate (F) at (0,2*\s);
+  \coordinate (G) at (-\s,2*\s);
+  \coordinate (H) at (-2*\s,2*\s);
+  \coordinate (I) at (-\s,3*\s);
+  \coordinate (J) at (-2*\s,3*\s);
+  \coordinate (M) at (0.5*\s,0.5*\s);
+  \coordinate (K) at (-1.5*\s,2.5*\s);
+  \coordinate (L) at (-0.5*\s,1.5*\s);
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[thick] (E)--(D)--(F)--(G)--cycle;
+  \draw[thick] (H)--(G)--(I)--(J)--cycle;
+  \draw[thick] (H)--(I);
+  \draw[thick] (E)--(F);
+  \draw[thick] (A)--(C);
+  \draw[thick] (B)--(D);
+  \draw[thick] (H)--(M);
+  \draw[thick] (I)--(M);
+  \fill (A) circle (1.6pt) node[below left] {$A$};
+  \fill (B) circle (1.6pt) node[below right] {$B$};
+  \fill (C) circle (1.6pt) node[above right] {$C$};
+  \fill (D) circle (1.6pt) node[above left] {$D$};
+  \fill (E) circle (1.6pt) node[below left] {$E$};
+  \fill (F) circle (1.6pt) node[above right] {$F$};
+  \fill (G) circle (1.6pt) node[above left] {$G$};
+  \fill (H) circle (1.6pt) node[below left] {$H$};
+  \fill (I) circle (1.6pt) node[above right] {$I$};
+  \fill (J) circle (1.6pt) node[above left] {$J$};
+  \fill (K) circle (1.6pt) node[above left] {$K$};
+  \fill (L) circle (1.6pt) node[above left] {$L$};
+  \fill (M) circle (1.6pt) node[below right] {$M$};
+\end{tikzpicture}
+\end{center}
+Tiga persegi $ABCD$, $EDFG$, dan $HGIJ$ dengan panjang $AM=2$ cm dan luas segitiga $ABD$ adalah $4$ cm$^2$. luas segitiga $HIM$ adalah ... cm$^2$
+\choices{$20$}{$16$}{$10$}{$8$}{$6$}

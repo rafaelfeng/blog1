@@ -1,0 +1,18 @@
+Perhatikan gambar di bawah ini!
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (B) at (0,0);
+  \coordinate (A) at (0,3);
+  \coordinate (C) at (4,0);
+  \coordinate (O) at (1,1);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[thick] (O) circle (1);
+  \pic[draw, angle radius=0.22cm] {right angle=A--B--C};
+  \fill (A) circle (1.6pt) node[above left] {$A$};
+  \fill (B) circle (1.6pt) node[below left] {$B$};
+  \fill (C) circle (1.6pt) node[below right] {$C$};
+  \fill (O) circle (1.6pt) node[above right] {$O$};
+\end{tikzpicture}
+\end{center}
+Segitiga $ABC$ adalah segitiga siki-siku di $B$ dengan panjang $AC=28$ cm dan keliling segitiga $ABC$ adalah $80$ cm. Luas lingkaran dalam segitiga tersebut adalah ... cm$^2$
+\choices{$34\pi$}{$88\pi$}{$144\pi$}{$225\pi$}{$289\pi$}

@@ -1,0 +1,24 @@
+Perhatikan gambar di bawah ini!
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \coordinate (F) at (-1,1.732);
+  \coordinate (D) at (1,1.732);
+  \coordinate (C) at (2,0);
+  \coordinate (B) at (1,-1.732);
+  \coordinate (A) at (-1,-1.732);
+  \coordinate (G) at (-2,0);
+  \coordinate (H) at (-1,0);
+  \draw[thick] (F)--(D)--(C)--(B)--(A)--(G)--cycle;
+  \draw[thick] (F)--(A);
+  \draw[thick] (G)--(H);
+  \fill (F) circle (1.6pt) node[above] {$F$};
+  \fill (D) circle (1.6pt) node[above] {$D$};
+  \fill (C) circle (1.6pt) node[right] {$C$};
+  \fill (B) circle (1.6pt) node[below] {$B$};
+  \fill (A) circle (1.6pt) node[below] {$A$};
+  \fill (G) circle (1.6pt) node[left] {$G$};
+  \fill (H) circle (1.6pt) node[right] {$H$};
+\end{tikzpicture}
+\end{center}
+Berdasarkan gambar di atas, rasio panjang antara panjang sisi dan diagonal terpendek adalah ...
+\choices{$1:\sqrt{3}$}{$1:2$}{$1:3$}{$2:3$}{$\sqrt{3}-2$}
