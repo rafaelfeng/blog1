@@ -1,0 +1,6 @@
+Pada papan dituliskan bilangan $2$, $\sqrt{2}$, $\frac{1}{3}$, $\sqrt{\frac{3}{5}}$. Pepem akan melakukan sebuah permainan, di mana setiap langkahnya mengikuti urutan berikut:
+\begin{enumerate}
+\item Pepem memilih dua bilangan pada papan, misalkan $a$ dan $b$ yang memenuhi syarat $ab>1$.
+\item Kedua bilangan yang dipilih dihapus, kemudian menuliskan dua bilangan baru pada papan, yaitu $a-\frac{1}{b}$ dan $b+\frac{1}{a}$.
+\end{enumerate}
+Jika pada suatu kondisi langkah di atas tidak dapat dilakukan, maka permainan dihentikan. Apakah mungkin permainan berhenti dengan bilangan yang tertulis pada papan adalah $1,1,1,1$?
