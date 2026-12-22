@@ -16,13 +16,17 @@
 % ---
 \begin{problem}
 Diberikan persegi dengan panjang sisi $10\sqrt{\pi}$ satuan dan sebuah lingkaran yang berpusat di perpotongan diagonalnya dan berjari-jari $2$ satuan. Dari dua titik sudut persegi ditarik garis singgung lingkaran sebagaimana pada gambar. Jika daerah yang diarsir dapat dinyatakan sebagai $a\pi$, nilai dari $5a$ adalah . . . .
-\begin{center}
-\begin{tikzpicture}[scale=0.8]
- \fill[gbB!20] (0,0)--(4,0)--(2.55,1.45)--(1.45,1.45)--cycle;
- \draw[thick] (0,0) rectangle (4,4);
- \draw[thick] (2,2) circle (0.6);
- \draw[thick] (0,0)--(1.45,1.45);
- \draw[thick] (4,0)--(2.55,1.45);
+\begin{tikzpicture}[line width=0.6pt, line join=miter]
+% Daerah yang diarsir (persegi sisi 4, lingkaran pusat (0,0) jari-jari 1)
+\fill[black!25] (-2,-2) -- (2,-2) -- (-0.4114,-0.9114)
+arc[start angle=245.7048, end angle=155.7048, radius=1] -- cycle;
+
+% Dua garis singgung dari titik sudut bawah
+\draw (-2,-2) -- (-0.9114,0.4114);
+\draw ( 2,-2) -- (-0.4114,-0.9114);
+
+% Lingkaran dan persegi
+\draw (0,0) circle[radius=1];
+\draw (-2,-2) rectangle (2,2);
 \end{tikzpicture}
-\end{center}
 \end{problem}
