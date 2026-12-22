@@ -1,0 +1,34 @@
+Each of the following four large congruent squares is subdivided into combinations of congruent triangles or rectangles and is partially bolded. What percent of the total area is partially bolded?
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+  
+  \fill[gbB!20] (0,0)--(2,0)--(2,4)--(0,4)--cycle;
+  \draw[thick] (0,0) rectangle (4,4);
+  \draw[thick] (0,0)--(2,4);
+  \draw[thick] (2,0)--(4,4);
+  \draw[thick] (2,0)--(2,4);
+  
+  \begin{scope}[shift={(5,0)}]
+    \fill[gbB!20] (0,0)--(1,0)--(1,4)--(0,4)--cycle;
+    \draw[thick] (0,0) rectangle (4,4);
+    \draw[thick] (0,0)--(1,4);
+    \draw[thick] (1,0)--(4,4);
+    \draw[thick] (1,0)--(1,4);
+  \end{scope}
+  
+  \begin{scope}[shift={(0,-5)}]
+    \fill[gbB!20] (0,0)--(4,0)--(4,2)--cycle;
+    \draw[thick] (0,0) rectangle (4,4);
+    \draw[thick] (0,4)--(4,0);
+    \draw[thick] (2,2)--(4,2);
+  \end{scope}
+  
+  \begin{scope}[shift={(5,-5)}]
+    \fill[gbB!20] (0,0)--(4,0)--(4,2)--(0,2)--cycle;
+    \draw[thick] (0,0) rectangle (4,4);
+    \draw[thick] (0,2)--(4,2);
+    \draw[thick] (2,0)--(2,4);
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\choices{$12\frac12$}{$20$}{$25$}{$33\frac13$}{$37\frac12$}
