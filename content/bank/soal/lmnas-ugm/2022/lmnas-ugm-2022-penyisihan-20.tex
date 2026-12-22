@@ -18,13 +18,42 @@
 Pasangan tak terurut (urutan tidak diperhatikan) bilangan bulat $(a_1, a_2, a_3, \ldots, a_{r-1}, a_r)$ dengan $3 \le a_i$ dikatakan \textit{keren} jika semua segi-$a_i$ beraturan dengan panjang sisi yang sama dapat disusun menjadi segi-$s$ sama sisi dengan tepat $1$ titik sekutu untuk semua segi-$a_i$ beraturan tersebut untuk setiap $i = 1, 2, 3, \ldots, r$ dan untuk suatu bilangan bulat $r \ge 3$ dengan $s = a_1 + a_2 + \cdots + a_r - 2r$. Sebagai contoh, $(10, 5, 5)$ adalah pasangan \textit{keren}. Perhatikan skema berikut.
 
 \begin{center}
-\begin{tikzpicture}[scale=0.9]
-\foreach \i in {0,...,9} {
-\coordinate (D\i) at ({18 + 36*\i}:1.618);
-}
-\draw[thick] (D0)--(D1)--(D2)--(D3)--(D4)--(D5)--(D6)--(D7)--(D8)--(D9)--cycle;
-\draw[thick] (D0) -- ++(54:1) -- ++(-18:1) -- ++(-90:1) -- (D0);
-\draw[thick] (D9) -- ++(-54:1) -- ++(18:1) -- ++(90:1);
+\begin{tikzpicture}[scale=1]
+% --- Define Coordinates (Side length = 1, shared vertex at (0,0)) ---
+
+% Shared & Top Pentagon Vertices
+\coordinate (O)  at (0, 0);
+\coordinate (P1) at (1, 0);
+\coordinate (P2) at (1.3090, 0.9511);
+\coordinate (P3) at (0.5000, 1.5388);
+\coordinate (P4) at (-0.3090, 0.9511);
+
+% Bottom Pentagon Vertices (symmetric across the x-axis)
+\coordinate (Q2) at (1.3090, -0.9511);
+\coordinate (Q3) at (0.5000, -1.5388);
+\coordinate (Q4) at (-0.3090, -0.9511);
+
+% Remaining Regular Decagon Vertices
+\coordinate (D2) at (-1.1180, 1.5388);
+\coordinate (D3) at (-2.1180, 1.5388);
+\coordinate (D4) at (-2.9271, 0.9511);
+\coordinate (D5) at (-3.2361, 0);
+\coordinate (D6) at (-2.9271, -0.9511);
+\coordinate (D7) at (-2.1180, -1.5388);
+\coordinate (D8) at (-1.1180, -1.5388);
+
+% --- Draw Polygons Point by Point ---
+
+% Top Regular Pentagon
+\draw (O) -- (P1) -- (P2) -- (P3) -- (P4) -- cycle;
+
+% Bottom Regular Pentagon
+\draw (O) -- (P1) -- (Q2) -- (Q3) -- (Q4) -- cycle;
+
+% Left Regular Decagon
+\draw (O) -- (P4) -- (D2) -- (D3) -- (D4) -- (D5)
+-- (D6) -- (D7) -- (D8) -- (Q4) -- cycle;
+
 \end{tikzpicture}
 \end{center}
 
