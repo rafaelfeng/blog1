@@ -1,0 +1,26 @@
+Each face of two noncongruent parallelepipeds is a rhombus whose diagonals have lengths $\sqrt{21}$ and $\sqrt{31}$. The ratio of the volume of the larger of the two polyhedra to the volume of the smaller is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$. A parallelepiped is a solid with six parallelogram faces such as the one shown below.
+
+\begin{center}
+\begin{tikzpicture}[scale=2]
+    \coordinate (o) at (0,0);
+    \coordinate (u) at (1,0);
+    \coordinate (v) at ({0.8*cos(40)}, {0.8*sin(40)});
+    \coordinate (w) at ({cos(70)}, {sin(70)});
+    \coordinate (uv) at ($(u)+(v)$);
+    \coordinate (uw) at ($(u)+(w)$);
+    \coordinate (vw) at ($(v)+(w)$);
+    \coordinate (uvw) at ($(u)+(v)+(w)$);
+
+    
+    \draw (o) -- (u) -- (uv);
+    
+    \draw[dotted] (o) -- (v) -- (uv);
+    
+    \draw (w) -- (uw) -- (uvw) -- (vw) -- cycle;
+    
+    \draw (o) -- (w);
+    \draw (u) -- (uw);
+    \draw[dotted] (v) -- (vw);
+    \draw (uv) -- (uvw);
+\end{tikzpicture}
+\end{center}
