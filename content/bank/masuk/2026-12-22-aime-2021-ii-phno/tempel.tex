@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+\title{2021 AIME II Problems}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Instructions}
+This is a 15-question, 3-hour examination. All answers are integers ranging from $000$ to $999$, inclusive. Your score will be the number of correct answers; i.e., there is neither partial credit nor a penalty for wrong answers.
+
+No aids other than scratch paper, rulers and compasses are permitted. In particular, graph paper, protractors, calculators and computers are not permitted.
+
+\bigskip
+
+\begin{enumerate}
+
+% Problem 1
+\item Find the arithmetic mean of all the three-digit palindromes. (Recall that a palindrome is a number that reads the same forward and backward, such as $777$ or $383$.)
+
+% Problem 2
+\item Equilateral triangle $ABC$ has side length $840$. Point $D$ lies on the same side of line $BC$ as $A$ such that $\overline{BD} \perp \overline{BC}$. The line $\ell$ through $D$ parallel to line $BC$ intersects sides $\overline{AB}$ and $\overline{AC}$ at points $E$ and $F$, respectively. Point $G$ lies on $\ell$ such that $F$ is between $E$ and $G$, $\triangle AFG$ is isosceles, and the ratio of the area of $\triangle AFG$ to the area of $\triangle BED$ is $8:9$. Find $AF$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    % Coordinates
+    \coordinate (B) at (0,0);
+    \coordinate (A) at (60:5);
+    \coordinate (C) at (5,0);
+    \coordinate (E) at ($(A)!0.4!(B)$);
+    \coordinate (F) at ($(A)!0.4!(C)$);
+    \coordinate (G) at ($(F)+(2,0)$); % rotate A around F by 240 degrees
+    \coordinate (D) at (0, {1.5*sqrt(3)});
+    \coordinate (T) at (0, {2.5*sqrt(3)}); % top of perpendicular from B
+
+    % Construction lines
+    \draw[gray] (D) -- (G) -- (A);
+    \draw[gray] (B) -- (T);
+
+    % Triangle ABC
+    \draw[line width=1.5pt] (A) -- (B) -- (C) -- cycle;
+
+    % Points and labels
+    \foreach \pt/\pos/\lbl in {
+        A/above/$A$, B/below left/$B$, C/below right/$C$,
+        D/left/$D$, E/below right/$E$, F/below left/$F$, G/right/$G$}
+    {
+        \fill (\pt) circle (2pt);
+        \node[\pos, inner sep=2pt] at (\pt) {\lbl};
+    }
+    \node[above] at ($0.5*(E)+0.5*(F)$) {$\ell$};
+\end{tikzpicture}
+\end{center}
+
+% Problem 3
+\item Find the number of permutations $x_1, x_2, x_3, x_4, x_5$ of numbers $1, 2, 3, 4, 5$ such that the sum of five products
+\[
+x_1x_2x_3 + x_2x_3x_4 + x_3x_4x_5 + x_4x_5x_1 + x_5x_1x_2
+\]
+is divisible by $3$.
+
+% Problem 4
+\item There are real numbers $a, b, c,$ and $d$ such that $-20$ is a root of $x^3 + ax + b$ and $-21$ is a root of $x^3 + cx^2 + d$. These two polynomials share a complex root $m + \sqrt{n} \cdot i$, where $m$ and $n$ are positive integers and $i = \sqrt{-1}$. Find $m+n$.
+
+% Problem 5
+\item For positive real numbers $s$, let $\tau(s)$ denote the set of all obtuse triangles that have area $s$ and two sides with lengths $4$ and $10$. The set of all $s$ for which $\tau(s)$ is nonempty, but all triangles in $\tau(s)$ are congruent, is an interval $[a,b)$. Find $a^2+b^2$.
+
+% Problem 6
+\item For any finite set $S$, let $|S|$ denote the number of elements in $S$. Find the number of ordered pairs $(A,B)$ such that $A$ and $B$ are (not necessarily distinct) subsets of $\{1,2,3,4,5\}$ that satisfy
+\[
+|A| \cdot |B| = |A \cap B| \cdot |A \cup B|.
+\]
+
+% Problem 7
+\item Let $a, b, c,$ and $d$ be real numbers that satisfy the system of equations
+\begin{align*}
+    a + b &= -3, \\
+    ab + bc + ca &= -4, \\
+    abc + bcd + cda + dab &= 14, \\
+    abcd &= 30.
+\end{align*}
+There exist relatively prime positive integers $m$ and $n$ such that
+\[
+a^2 + b^2 + c^2 + d^2 = \frac{m}{n}.
+\]
+Find $m + n$.
+
+% Problem 8
+\item An ant makes a sequence of moves on a cube where a move consists of walking from one vertex to an adjacent vertex along an edge of the cube. Initially the ant is at a vertex of the bottom face of the cube and chooses one of the three adjacent vertices to move to as its first move. For all moves after the first move, the ant does not return to its previous vertex, but chooses to move to one of the other two adjacent vertices. All choices are selected at random so that each of the possible moves is equally likely. The probability that after exactly $8$ moves the ant is at a vertex of the top face on the cube is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+
+% Problem 9
+\item Find the number of ordered pairs $(m, n)$ such that $m$ and $n$ are positive integers in the set $\{1, 2, \dots, 30\}$ and the greatest common divisor of $2^m + 1$ and $2^n - 1$ is not $1$.
+
+% Problem 10
+\item Two spheres with radii $36$ and one sphere with radius $13$ are each externally tangent to the other two spheres and to two different planes $\mathcal{P}$ and $\mathcal{Q}$. The intersection of planes $\mathcal{P}$ and $\mathcal{Q}$ is the line $\ell$. The distance from line $\ell$ to the point where the sphere with radius $13$ is tangent to plane $\mathcal{P}$ is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+
+% Problem 11
+\item A teacher was leading a class of four perfectly logical students. The teacher chose a set $S$ of four integers and gave a different number in $S$ to each student. Then the teacher announced to the class that the numbers in $S$ were four consecutive two-digit positive integers, that some number in $S$ was divisible by $6$, and a different number in $S$ was divisible by $7$. The teacher then asked if any of the students could deduce what $S$ is, but in unison, all of the students replied no.
+
+However, upon hearing that all four students replied no, each student was able to determine the elements of $S$. Find the sum of all possible values of the greatest element of $S$.
+
+% Problem 12
+\item A convex quadrilateral has area $30$ and side lengths $5, 6, 9,$ and $7$, in that order. Denote by $\theta$ the measure of the acute angle formed by the diagonals of the quadrilateral. Then $\tan \theta$ can be written in the form $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+
+% Problem 13
+\item Find the least positive integer $n$ for which $2^n + 5^n - n$ is a multiple of $1000$.
+
+% Problem 14
+\item Let $\triangle ABC$ be an acute triangle with circumcenter $O$ and centroid $G$. Let $X$ be the intersection of the line tangent to the circumcircle of $\triangle ABC$ at $A$ and the line perpendicular to $GO$ at $G$. Let $Y$ be the intersection of lines $XG$ and $BC$. Given that the measures of $\angle ABC$, $\angle BCA$, and $\angle XOY$ are in the ratio $13 : 2 : 17$, the degree measure of $\angle BAC$ can be written as $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.
+
+% Problem 15
+\item Let $f(n)$ and $g(n)$ be functions satisfying
+\[
+f(n) = \begin{cases}
+    \sqrt{n} & \text{if } \sqrt{n} \text{ is an integer} \\
+    1 + f(n+1) & \text{otherwise}
+\end{cases}
+\]
+and
+\[
+g(n) = \begin{cases}
+    \sqrt{n} & \text{if } \sqrt{n} \text{ is an integer} \\
+    2 + g(n+2) & \text{otherwise}
+\end{cases}
+\]
+for positive integers $n$. Find the least positive integer $n$ such that $\frac{f(n)}{g(n)} = \frac{4}{7}$.
+
+\end{enumerate}
+
+\end{document}

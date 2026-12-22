@@ -1,0 +1,51 @@
+% ---
+% id: aime-2021-ii-2
+% status: tinjau
+% sumber:
+%   label: AIME 2021 II/2
+%   kompetisi: AIME
+%   tahun: 2021
+%   babak: II
+%   nomor: '2'
+%   negara: Amerika Serikat
+%   atribusi: AIME 2021 II
+%   lisensi: CC
+%   asal: masuk/2026-12-22-aime-2021-ii-phno/tempel.tex
+%   ditambahkan: '2026-12-22'
+% klasifikasi:
+%   bahasa: en
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-22-aime-2021-ii-phno/asli/aime-2021-ii-2.txt
+% ---
+\begin{problem}
+Equilateral triangle $ABC$ has side length $840$. Point $D$ lies on the same side of line $BC$ as $A$ such that $\overline{BD} \perp \overline{BC}$. The line $\ell$ through $D$ parallel to line $BC$ intersects sides $\overline{AB}$ and $\overline{AC}$ at points $E$ and $F$, respectively. Point $G$ lies on $\ell$ such that $F$ is between $E$ and $G$, $\triangle AFG$ is isosceles, and the ratio of the area of $\triangle AFG$ to the area of $\triangle BED$ is $8:9$. Find $AF$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+
+ \coordinate (B) at (0,0);
+ \coordinate (A) at (60:5);
+ \coordinate (C) at (5,0);
+ \coordinate (E) at ($(A)!0.4!(B)$);
+ \coordinate (F) at ($(A)!0.4!(C)$);
+ \coordinate (G) at ($(F)+(2,0)$);
+ \coordinate (D) at (0, {1.5*sqrt(3)});
+ \coordinate (T) at (0, {2.5*sqrt(3)});
+
+ \draw[gray] (D) -- (G) -- (A);
+ \draw[gray] (B) -- (T);
+
+ \draw[line width=1.5pt] (A) -- (B) -- (C) -- cycle;
+
+ \foreach \pt/\pos/\lbl in {
+ A/above/$A$, B/below left/$B$, C/below right/$C$,
+ D/left/$D$, E/below right/$E$, F/below left/$F$, G/right/$G$}
+ {
+ \fill (\pt) circle (2pt);
+ \node[\pos, inner sep=2pt] at (\pt) {\lbl};
+ }
+ \node[above] at ($0.5*(E)+0.5*(F)$) {$\ell$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
