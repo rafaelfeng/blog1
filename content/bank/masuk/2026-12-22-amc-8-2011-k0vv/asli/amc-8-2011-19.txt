@@ -1,0 +1,9 @@
+How many rectangles are in this figure?
+\begin{center}
+\begin{tikzpicture}[scale=0.25]
+  \draw[thick] (0,0)--(20,0)--(20,20)--(0,20)--cycle;
+  \draw[thick] (-10,-5)--(13,-5)--(13,5)--(-10,5)--cycle;
+  \draw[thick] (10,-20)--(18,-20)--(18,13)--(10,13)--cycle;
+\end{tikzpicture}
+\end{center}
+\choices{$8$}{$9$}{$10$}{$11$}{$12$}
