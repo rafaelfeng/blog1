@@ -1,0 +1,42 @@
+Diberikan suatu lingkaran $\omega$. $AB$ merupakan tali busur lingkaran $\omega$ dengan $I$ adalah titik tengah $AB$ dan $CD$ adalah tali busur lain yang melewati $I$. Selanjutnya, dibuat setengah lingkaran dengan diameter $CD$. Titik $E$ adalah titik pada setengah lingkaran sedemikian sehingga $\angle CIE$ siku-siku. Jika diketahui $AI = 1 + \sqrt{2}$ dan $CI = 1$, luas dari bangun $CIE$ seperti pada gambar di bawah adalah\ldots
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.58]
+    \begin{scope}[rotate=-10]
+      \pgfmathsetmacro{\yI}{1 + sqrt(2)}
+      \pgfmathsetmacro{\r}{2 + sqrt(2)}
+      \pgfmathsetmacro{\mathbb{R}}{sqrt(3)*\yI}
+      \pgfmathsetmacro{\d}{\yI/sqrt(2)}
+
+      \coordinate (O) at ({-\yI}, 0);
+      \coordinate (C) at (0, \r);
+      \coordinate (D) at (0, -\r);
+      \coordinate (I) at (0, \yI);
+      \coordinate (E) at (\yI, \yI);
+      \coordinate (A) at ({-\d}, {\yI + \d});
+      \coordinate (B) at (\d, {\yI - \d});
+
+      \fill[cyan!85] (I) -- (C) arc[start angle=90, end angle=45, radius=\r] -- cycle;
+      \draw[thick] (0.35, \yI) -- (0.35, {\yI + 0.35}) -- (0, {\yI + 0.35});
+
+      \draw[thick, gray!75!black] (O) circle (\mathbb{R});
+      \draw[thick, gray!75!black] (C) arc[start angle=90, end angle=-90, radius=\r];
+      \draw[thick, gray!75!black] (A) -- (B) (C) -- (D) (I) -- (E);
+
+      \node[above left] at (A) {$A$};
+      \node[below right] at (B) {$B$};
+      \node[above] at (C) {$C$};
+      \node[below] at (D) {$D$};
+      \node[right] at (E) {$E$};
+      \node[left] at (I) {$I$};
+    \end{scope}
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=\alph*.]
+    \item $\dfrac{3 - 2\sqrt{2}}{4}\pi + \dfrac{3 + 2\sqrt{2}}{2}$
+    \item $\dfrac{3 + 2\sqrt{2}}{4}\pi - \dfrac{3 + 2\sqrt{2}}{2}$
+    \item $\dfrac{3 + 2\sqrt{2}}{4}\pi + \dfrac{3 - 2\sqrt{2}}{2}$
+    \item $\dfrac{3 + 2\sqrt{2}}{4}\pi - \dfrac{3 - 2\sqrt{2}}{2}$
+    \item $\dfrac{3 - 2\sqrt{2}}{4}\pi + \dfrac{3 - 2\sqrt{2}}{2}$
+  \end{enumerate}

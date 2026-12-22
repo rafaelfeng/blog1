@@ -1,0 +1,14 @@
+Suatu bilangan $4$ digit $\overline{abcd}$ dengan $a, b, c, d$ bilangan asli dikatakan \textsc{LMNas} jika memenuhi tepat $2$ dari $3$ syarat berikut:
+  \begin{itemize}
+    \item $a + b + c + d \le 30$,
+    \item $a + b = c + d$,
+    \item $a + b + c + d \le 10$.
+  \end{itemize}
+  Banyaknya bilangan \textsc{LMNas} adalah\ldots
+  \begin{enumerate}[label=\alph*.]
+    \item $625$
+    \item $630$
+    \item $635$
+    \item $640$
+    \item $645$
+  \end{enumerate}

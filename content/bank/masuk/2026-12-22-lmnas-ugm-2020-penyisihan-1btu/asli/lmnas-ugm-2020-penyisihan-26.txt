@@ -1,0 +1,8 @@
+Diberikan suatu fungsi $f : \mathbb{Z} \rightarrow \mathbb{Z}$ dengan
+  \[
+    f(n) = \begin{cases}
+      n + 3 & \text{jika } n \le b, \\
+      2f(n - 6) + 1 & \text{jika } n \ge b + 1.
+    \end{cases}
+  \]
+  Jika diketahui $f(61) = 5119$ dan $f(34) + f(0) = 130$, maka banyaknya nilai bilangan bulat $b$ yang mungkin adalah\ldots

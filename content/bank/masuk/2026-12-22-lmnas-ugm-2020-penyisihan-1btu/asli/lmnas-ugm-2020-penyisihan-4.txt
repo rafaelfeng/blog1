@@ -1,0 +1,41 @@
+Diberikan segitiga $ABC$ siku-siku di $C$ seperti pada gambar berikut.
+
+  \begin{center}
+  \begin{tikzpicture}[scale=1.25]
+    \pgfmathsetmacro{\h}{sqrt(6)}
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (5,0);
+    \coordinate (C) at (3,\h);
+    \coordinate (D) at ({3*3/7},{3*\h/7});
+    \coordinate (E) at ({3*5/7},0);
+    \coordinate (F) at ({2*5/3},0);
+    \coordinate (G) at ({(2*5+3)/3},{\h/3});
+
+    \coordinate (R1) at ({3 - 0.32*3/sqrt(15)}, {\h - 0.32*\h/sqrt(15)});
+    \coordinate (R3) at ({3 + 0.32*2/sqrt(10)}, {\h - 0.32*\h/sqrt(10)});
+    \coordinate (R2) at ({3 - 0.32*3/sqrt(15) + 0.32*2/sqrt(10)}, {\h - 0.32*\h/sqrt(15) - 0.32*\h/sqrt(10)});
+
+    \fill[gray!20] (C) -- (R1) -- (R2) -- (R3) -- cycle;
+    \draw[thin] (R1) -- (R2) -- (R3);
+
+    \draw[thick] (A) -- (B) -- (C) -- cycle;
+    \draw[thick] (D) -- (E) (F) -- (G) (C) -- (E) (C) -- (F);
+
+    \node[below left] at (A) {$A$};
+    \node[below right] at (B) {$B$};
+    \node[above] at (C) {$C$};
+    \node[above left] at (D) {$D$};
+    \node[below] at (E) {$E$};
+    \node[below] at (F) {$F$};
+    \node[above right] at (G) {$G$};
+  \end{tikzpicture}
+  \end{center}
+
+  Jika $DE \parallel CB$, $FG \parallel AC$, $AD = 3$, $CD = 4$, $BG = 1$, dan $CG = 2$, maka luas segitiga $CEF$ adalah\ldots
+  \begin{enumerate}[label=\alph*.]
+    \item $\dfrac{3}{2}$
+    \item $\dfrac{5}{2}$
+    \item $\dfrac{7}{2}$
+    \item $\dfrac{9}{2}$
+    \item $\dfrac{11}{2}$
+  \end{enumerate}

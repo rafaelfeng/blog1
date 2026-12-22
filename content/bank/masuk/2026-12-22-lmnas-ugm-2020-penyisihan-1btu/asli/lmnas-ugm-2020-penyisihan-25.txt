@@ -1,0 +1,14 @@
+Diberikan suatu barisan bilangan kompleks $(z_n)$ dengan definisi
+  \[
+    z_n = 2\left(\cos\frac{\pi}{4} + i\sin\frac{\pi}{4}\right)z_{n-1} + 2^n\left(\cos\left(-\frac{\pi}{4}\right) + i\sin\left(-\frac{\pi}{4}\right)\right)^n
+  \]
+  untuk $n \ge 1$. Jika diketahui $z_0 = \cos\dfrac{\pi}{3} + i\sin\dfrac{\pi}{3}$, nilai dari $|z_{2^{2020}}|$ adalah\ldots
+  \begin{enumerate}[label=\alph*.]
+    \item $2^{2^{2020}+1}$
+    \item $2^{2^{2020}+2}$
+    \item $2^{2^{2020}}$
+    \item $2^{2^{2020}-1}$
+    \item $2^{2^{2020}-2}$
+  \end{enumerate}
+
+  \noindent\textbf{Catatan:} Jika diketahui bilangan kompleks $z = a + ib$, maka $|z| = \sqrt{a^2 + b^2}$.
