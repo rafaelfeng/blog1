@@ -1,0 +1,59 @@
+% ---
+% id: aime-2025-ii-6
+% status: tinjau
+% sumber:
+%   label: AIME 2025 II/6
+%   kompetisi: AIME
+%   tahun: 2025
+%   babak: II
+%   nomor: '6'
+%   negara: Amerika Serikat
+%   atribusi: AIME 2025 II
+%   lisensi: CC
+%   asal: masuk/2026-12-22-aime-2025-ii-wewk/tempel.tex
+%   ditambahkan: '2026-12-22'
+% klasifikasi:
+%   bahasa: en
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-22-aime-2025-ii-wewk/asli/aime-2025-ii-6.txt
+% ---
+\begin{problem}
+Circle $\omega_1$ with radius $6$ centered at point $A$ is internally tangent at point $B$ to circle $\omega_2$ with radius $15$. Points $C$ and $D$ lie on $\omega_2$ such that $\overline{BC}$ is a diameter of $\omega_2$ and $\overline{BC} \perp \overline{AD}$. The rectangle $EFGH$ is inscribed in $\omega_1$ such that $\overline{EF} \perp \overline{BC}$, $C$ is closer to $\overline{GH}$ than to $\overline{EF}$, and $D$ is closer to $\overline{FG}$ than to $\overline{EH}$, as shown. Triangles $\triangle DGF$ and $\triangle CHG$ have equal areas. The area of rectangle $EFGH$ is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.18]
+
+ \coordinate (O) at (0,0);
+ \coordinate (A) at (9,0);
+ \coordinate (B) at (15,0);
+ \coordinate (C) at (-15,0);
+ \coordinate (D) at (9,12);
+ \coordinate (E) at ({9+12/sqrt(5)}, {-6/sqrt(5)});
+ \coordinate (F) at ({9+12/sqrt(5)}, {6/sqrt(5)});
+ \coordinate (G) at ({9-12/sqrt(5)}, {6/sqrt(5)});
+ \coordinate (H) at ({9-12/sqrt(5)}, {-6/sqrt(5)});
+
+ \filldraw[fill=lightgray, draw=black] (G) -- (H) -- (C) -- cycle;
+ \filldraw[fill=lightgray, draw=black] (D) -- (G) -- (F) -- cycle;
+
+ \draw (B) -- (C);
+ \draw (A) -- (D);
+ \draw (E) -- (F) -- (G) -- (H) -- cycle;
+
+ \draw (O) circle (15);
+ \draw (A) circle (6);
+
+ \foreach \pt/\pos/\lbl in {
+ A/below right/$A$, B/right/$B$, C/left/$C$, D/above/$D$,
+ E/below right/$E$, F/above right/$F$, G/above left/$G$, H/below left/$H$}
+ {
+ \fill (\pt) circle (8pt);
+ \node[\pos, inner sep=2pt] at (\pt) {\lbl};
+ }
+
+ \node at (9,-8.5) {$\omega_1$};
+ \node at (-1,-17.5) {$\omega_2$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
