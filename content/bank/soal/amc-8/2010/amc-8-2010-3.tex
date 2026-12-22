@@ -1,0 +1,35 @@
+% ---
+% id: amc-8-2010-3
+% status: tinjau
+% sumber:
+%   label: AMC 8 2010/3
+%   kompetisi: AMC 8
+%   tahun: 2010
+%   nomor: '3'
+%   negara: Amerika Serikat
+%   atribusi: AMC 8 2010
+%   lisensi: CC
+%   asal: masuk/2026-12-22-amc-8-2010-6yrc/tempel.tex
+%   ditambahkan: '2026-12-22'
+% klasifikasi:
+%   bahasa: en
+% asli: content/bank/masuk/2026-12-22-amc-8-2010-6yrc/asli/amc-8-2010-3.txt
+% ---
+\begin{problem}
+The graph shows the price of five gallons of gasoline during the first ten months of the year. By what percent is the highest price more than the lowest price?
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+ \draw[->,thick] (0,0)--(11,0);
+ \draw[->,thick] (0,0)--(0,8);
+ \foreach \y/\lab in {0/0,2/5,4/10,6/15,8/20} \node[left,font=\small] at (0,\y) {$\lab$};
+ \foreach \x in {1,...,10} \node[below,font=\small] at (\x,0) {$\x$};
+ \foreach \x/\h in {1/6.8,2/5.6,3/4,4/4.8,5/4.8,6/5.2,7/4.4,8/6.4,9/5.6,10/4.4}{
+ \fill[gbB!20] (\x-0.3,0) rectangle (\x+0.3,\h);
+ \draw[thick] (\x-0.3,0) rectangle (\x+0.3,\h);
+ }
+ \node at (5.5,-1) {Month};
+ \node[rotate=90] at (-1,4) {Price};
+\end{tikzpicture}
+\end{center}
+\choices{$50$}{$62$}{$70$}{$89$}{$100$}
+\end{problem}

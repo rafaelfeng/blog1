@@ -1,0 +1,19 @@
+The diagram shows an octagon consisting of $10$ unit squares. The portion below $\overline{PQ}$ is a unit square and a triangle with base $5$. If $\overline{PQ}$ bisects the area of the octagon, what is the ratio $\frac{XQ}{QY}$?
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \draw[thick] (0,0)--(6,0)--(6,1)--(5,1)--(5,2)--(1,2)--(1,1)--(0,1)--cycle;
+  \draw[gbA] (1,0)--(1,2);
+  \draw[gbA] (2,0)--(2,2);
+  \draw[gbA] (3,0)--(3,2);
+  \draw[gbA] (4,0)--(4,2);
+  \draw[gbA] (5,0)--(5,2);
+  \draw[gbA] (0,1)--(6,1);
+  \draw[gbA] (1,2)--(5,2);
+  \draw[thick] (0,0)--(5,1.5);
+  \fill (0,0) circle (1.6pt) node[below left] {$P$};
+  \fill (5,1.5) circle (1.6pt) node[right] {$Q$};
+  \fill (5,2) circle (1.6pt) node[above right] {$X$};
+  \fill (5,1) circle (1.6pt) node[right] {$Y$};
+\end{tikzpicture}
+\end{center}
+\choices{$\frac25$}{$\frac12$}{$\frac35$}{$\frac23$}{$\frac34$}

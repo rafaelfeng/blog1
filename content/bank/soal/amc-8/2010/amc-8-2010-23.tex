@@ -1,0 +1,33 @@
+% ---
+% id: amc-8-2010-23
+% status: tinjau
+% sumber:
+%   label: AMC 8 2010/23
+%   kompetisi: AMC 8
+%   tahun: 2010
+%   nomor: '23'
+%   negara: Amerika Serikat
+%   atribusi: AMC 8 2010
+%   lisensi: CC
+%   asal: masuk/2026-12-22-amc-8-2010-6yrc/tempel.tex
+%   ditambahkan: '2026-12-22'
+% klasifikasi:
+%   bahasa: en
+% asli: content/bank/masuk/2026-12-22-amc-8-2010-6yrc/asli/amc-8-2010-23.txt
+% ---
+\begin{problem}
+Semicircles $POQ$ and $ROS$ pass through the center of circle $O$. What is the ratio of the combined areas of the two semicircles to the area of circle $O$?
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+ \draw[thick] (0,0) circle (1.414);
+ \draw[thick] (-1,1) arc[start angle=180,end angle=360,radius=1];
+ \draw[thick] (1,-1) arc[start angle=0,end angle=180,radius=1];
+ \fill (-1,1) circle (1.6pt) node[above left] {$P$};
+ \fill (1,1) circle (1.6pt) node[above right] {$Q$};
+ \fill (-1,-1) circle (1.6pt) node[below left] {$R$};
+ \fill (1,-1) circle (1.6pt) node[below right] {$S$};
+ \fill (0,0) circle (1.6pt) node[below] {$O$};
+\end{tikzpicture}
+\end{center}
+\choices{$\frac{\sqrt2}{4}$}{$\frac12$}{$\frac{2}{\pi}$}{$\frac23$}{$\frac{\sqrt2}{2}$}
+\end{problem}
