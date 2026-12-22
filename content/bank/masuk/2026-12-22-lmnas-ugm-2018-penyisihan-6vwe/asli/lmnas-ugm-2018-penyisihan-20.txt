@@ -1,0 +1,40 @@
+Diberikan segitiga $ABC$ dengan garis tinggi $BD$ dan $CE$. Garis bagi dalam $\angle BEC$ dan $\angle BDC$ berpotongan pada titik $O$. Apabila $AB = 4\sqrt{26}$, $BC = 24$, dan $CA = 20\sqrt{2}$, maka panjang $AO$ adalah\ldots
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.26]
+    \coordinate (A) at (4,20);
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (24,0);
+    \coordinate (D) at (12,12);
+    \coordinate (E) at ({12/13},{60/13});
+    \coordinate (O) at (12,-12);
+
+    \draw[thick] (A) -- (B) -- (C) -- cycle;
+    \draw[thick] (B) -- (D) (C) -- (E);
+    \draw[thick] (B) -- (O) -- (C) (E) -- (O) (D) -- (O);
+
+    
+    \draw (D) ++(-135:2.2) arc[start angle=-135, end angle=-45, radius=2.2];
+    \draw (E) ++(-101.31:1.6) arc[start angle=-101.31, end angle=-11.31, radius=1.6];
+
+    \node[font=\tiny] at (10.55,8.5) {$45^\circ$};
+    \node[font=\tiny] at (13.45,8.5) {$45^\circ$};
+    \node[font=\tiny] at (1.40,2.65) {$45^\circ$};
+    \node[font=\tiny] at (4.25,2.39) {$45^\circ$};
+
+    \node[above] at (A) {$A$};
+    \node[left] at (B) {$B$};
+    \node[right] at (C) {$C$};
+    \node[above right] at (D) {$D$};
+    \node[left] at (E) {$E$};
+    \node[below] at (O) {$O$};
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{enumerate}[label=\alph*.]
+    \item $5\sqrt{17}$
+    \item $6\sqrt{17}$
+    \item $7\sqrt{17}$
+    \item $8\sqrt{17}$
+    \item $9\sqrt{17}$
+  \end{enumerate}

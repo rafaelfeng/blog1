@@ -1,0 +1,58 @@
+% ---
+% id: lmnas-ugm-2018-penyisihan-4
+% status: tinjau
+% sumber:
+%   label: LMNas UGM 2018 Penyisihan/4
+%   kompetisi: LMNas UGM
+%   tahun: 2018
+%   babak: Penyisihan
+%   nomor: '4'
+%   negara: Indonesia
+%   atribusi: LMNas UGM 2018
+%   lisensi: CC
+%   asal: masuk/2026-12-22-lmnas-ugm-2018-penyisihan-6vwe/tempel.tex
+%   ditambahkan: '2026-12-22'
+% periksa:
+%   - makro
+%   - pilihan
+% asli: content/bank/masuk/2026-12-22-lmnas-ugm-2018-penyisihan-6vwe/asli/lmnas-ugm-2018-penyisihan-4.txt
+% ---
+\begin{problem}
+Segiempat $ABCD$ adalah trapesium dengan sisi sejajar $BC$ dan $AD$ serta $AB$ tegak lurus $AD$. Diketahui bahwa $BC = 10$, $AD = 15$, dan $AB = 12$. Titik $E$ adalah titik potong garis $AC$ dengan garis melalui $D$ tegak lurus $AD$.
+
+ \begin{center}
+ \begin{tikzpicture}[scale=0.32]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (0,12);
+ \coordinate (C) at (10,12);
+ \coordinate (D) at (15,0);
+ \coordinate (E) at (15,18);
+
+ \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw[thick] (A) -- (E) -- (D);
+
+ \foreach \p in {A,B,C,D,E} {
+ \fill (\p) circle (1.5pt);
+ }
+
+ \node[below left] at (A) {$A$};
+ \node[above left] at (B) {$B$};
+ \node[above left] at (C) {$C$};
+ \node[below right] at (D) {$D$};
+ \node[above right] at (E) {$E$};
+
+ \node[left] at (0,6) {$12$};
+ \node[above] at (5,12) {$10$};
+ \node[below] at (7.5,0) {$15$};
+ \end{tikzpicture}
+ \end{center}
+
+ Luas segitiga $CDE$ adalah\ldots
+ \begin{enumerate}[label=\alph*.]
+ \item $45$
+ \item $60$
+ \item $75$
+ \item $90$
+ \item $105$
+ \end{enumerate}
+\end{problem}
