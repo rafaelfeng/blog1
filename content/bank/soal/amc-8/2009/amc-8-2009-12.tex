@@ -1,0 +1,42 @@
+% ---
+% id: amc-8-2009-12
+% status: tinjau
+% sumber:
+%   label: AMC 8 2009/12
+%   kompetisi: AMC 8
+%   tahun: 2009
+%   nomor: '12'
+%   negara: Amerika Serikat
+%   atribusi: AMC 8 2009
+%   lisensi: CC
+%   asal: masuk/2026-12-22-amc-8-2009-wrfw/tempel.tex
+%   ditambahkan: '2026-12-22'
+% klasifikasi:
+%   bahasa: en
+% asli: content/bank/masuk/2026-12-22-amc-8-2009-wrfw/asli/amc-8-2009-12.txt
+% ---
+\begin{problem}
+The two spinners shown are spun once and each lands on one of the numbered sectors. What is the probability that the sum of the numbers in the two sectors is prime?
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+ \draw[thick] (0,0) circle (1);
+ \draw[thick] (0,0)--(0,-1);
+ \draw[thick] (0,0)--({cos(30)}, {sin(30)});
+ \draw[thick] (0,0)--({-cos(30)}, {sin(30)});
+ \node at (0,0.5) {$1$};
+ \node at ({cos(30)/2}, {-sin(30)/2}) {$3$};
+ \node at ({-cos(30)/2}, {-sin(30)/2}) {$5$};
+\end{tikzpicture}
+
+\begin{tikzpicture}[scale=1.2]
+ \draw[thick] (0,0) circle (1);
+ \draw[thick] (0,0)--(0,-1);
+ \draw[thick] (0,0)--({cos(30)}, {sin(30)});
+ \draw[thick] (0,0)--({-cos(30)}, {sin(30)});
+ \node at (0,0.5) {$2$};
+ \node at ({cos(30)/2}, {-sin(30)/2}) {$4$};
+ \node at ({-cos(30)/2}, {-sin(30)/2}) {$6$};
+\end{tikzpicture}
+\end{center}
+\choices{$\frac12$}{$\frac23$}{$\frac34$}{$\frac79$}{$\frac56$}
+\end{problem}

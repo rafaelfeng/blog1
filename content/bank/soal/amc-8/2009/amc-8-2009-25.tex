@@ -1,0 +1,46 @@
+% ---
+% id: amc-8-2009-25
+% status: tinjau
+% sumber:
+%   label: AMC 8 2009/25
+%   kompetisi: AMC 8
+%   tahun: 2009
+%   nomor: '25'
+%   negara: Amerika Serikat
+%   atribusi: AMC 8 2009
+%   lisensi: CC
+%   asal: masuk/2026-12-22-amc-8-2009-wrfw/tempel.tex
+%   ditambahkan: '2026-12-22'
+% klasifikasi:
+%   bahasa: en
+% asli: content/bank/masuk/2026-12-22-amc-8-2009-wrfw/asli/amc-8-2009-25.txt
+% ---
+\begin{problem}
+A one-cubic-foot cube is cut into four pieces by three cuts parallel to the top face of the cube. The first cut is $\frac12$ foot from the top face. The second cut is $\frac13$ foot below the first cut, and the third cut is $\frac1{17}$ foot below the second cut. From the top to the bottom the pieces are labeled $A$, $B$, $C$, and $D$. The pieces are then glued together end to end as shown in the second diagram. What is the total surface area of this solid in square feet?
+\begin{center}
+\begin{tikzpicture}[scale=1.6]
+ \draw[thick] (0,0)--(1,0)--(1,1)--(0,1)--cycle;
+ \draw[thick] (0,1)--(0.3,1.3)--(1.3,1.3)--(1,1);
+ \draw[thick] (1,0)--(1.3,0.3)--(1.3,1.3);
+ \draw[thick] (0,0.5)--(1,0.5);
+ \draw[thick] (0,0.1667)--(1,0.1667);
+ \draw[thick] (0,0.1078)--(1,0.1078);
+ \node at (0.5,0.75) {$A$};
+ \node at (0.5,0.33) {$B$};
+ \node at (0.5,0.13) {$C$};
+ \node at (0.5,0.05) {$D$};
+\end{tikzpicture}
+
+\begin{tikzpicture}[scale=1.6]
+ \draw[thick] (0,0)--(1,0)--(1,0.1078)--(0,0.1078)--cycle;
+ \draw[thick] (1,0)--(2,0)--(2,0.5)--(1,0.5)--cycle;
+ \draw[thick] (2,0)--(3,0)--(3,0.3333)--(2,0.3333)--cycle;
+ \draw[thick] (3,0)--(4,0)--(4,0.0588)--(3,0.0588)--cycle;
+ \node at (0.5,0.05) {$D$};
+ \node at (1.5,0.25) {$A$};
+ \node at (2.5,0.17) {$B$};
+ \node at (3.5,0.03) {$C$};
+\end{tikzpicture}
+\end{center}
+\choices{$6$}{$7$}{$\frac{419}{51}$}{$\frac{158}{17}$}{$11$}
+\end{problem}

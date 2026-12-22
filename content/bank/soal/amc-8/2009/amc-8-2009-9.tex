@@ -1,0 +1,30 @@
+% ---
+% id: amc-8-2009-9
+% status: tinjau
+% sumber:
+%   label: AMC 8 2009/9
+%   kompetisi: AMC 8
+%   tahun: 2009
+%   nomor: '9'
+%   negara: Amerika Serikat
+%   atribusi: AMC 8 2009
+%   lisensi: CC
+%   asal: masuk/2026-12-22-amc-8-2009-wrfw/tempel.tex
+%   ditambahkan: '2026-12-22'
+% klasifikasi:
+%   bahasa: en
+% asli: content/bank/masuk/2026-12-22-amc-8-2009-wrfw/asli/amc-8-2009-9.txt
+% ---
+\begin{problem}
+Construct a square on one side of an equilateral triangle. On a non-adjacent side of the square, construct a regular pentagon, as shown. On a non-adjacent side of the pentagon, construct a hexagon. Continue to construct regular polygons in the same way, until you construct an octagon. How many sides does the resulting polygon have?
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+ \draw[thick] (0,0)--(1,0)--(1.5,0.866)--(1,1.866)--(0,1.866)--(-0.5,1)--cycle;
+ \draw[thick] (1,0)--(1.5,-0.866)--(2.366,-0.866)--(2.866,0)--(2.366,0.866)--(1.5,0.866);
+ \draw[thick] (2.866,0)--(3.9,0.3)--(4.4,1.2)--(3.9,2.1)--(2.9,2.2)--(2.2,1.4);
+ \draw[thick, gbA, dashed] (0,0)--(1,0);
+ \draw[thick, gbA, dashed] (1,0)--(1.5,0.866);
+\end{tikzpicture}
+\end{center}
+\choices{$21$}{$23$}{$25$}{$27$}{$29$}
+\end{problem}
