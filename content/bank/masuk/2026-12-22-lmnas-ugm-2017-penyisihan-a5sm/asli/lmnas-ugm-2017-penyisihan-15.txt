@@ -1,0 +1,16 @@
+Perhatikan gambar berikut.
+\begin{center}
+\begin{tikzpicture}[scale=3.6]
+  \coordinate (B) at (0,0);
+  \coordinate (A) at (0,1.414);
+  \coordinate (C) at (1.414,0);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[thick] (1,0) arc[start angle=0,end angle=90,radius=1];
+  \draw[thick] (1.3432,0) arc[start angle=0,end angle=180,radius=0.1716];
+  \node[above left] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+\end{tikzpicture}
+\end{center}
+Diketahui $AB=BC$ dan panjang jari-jari seperempat lingkaran adalah $1$. Misalkan panjang jari-jari setengah lingkaran kecil dapat dinyatakan sebagai $a-b\sqrt{c}$ dengan $a,b$, dan $c$ merupakan bilangan bulat positif dan $c$ bilangan prima, maka nilai dari $a+b+c$ adalah\ldots
+\choices{$8$}{$9$}{$10$}{$7$}{$3$}
