@@ -1,0 +1,4 @@
+Buktikan bahwa, untuk $n$ bilangan bulat positif,
+\[
+\sum_{k=0}^{n} \binom{n - 1 + k}{k} \left(1 - \frac{k}{n}\right) \left(\frac{1}{2}\right)^{n+k} = \frac{(2n)!}{(2^n n!)^2}.
+\]
