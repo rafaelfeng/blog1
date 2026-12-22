@@ -1,0 +1,69 @@
+% ---
+% id: aime-2022-ii-15
+% status: tinjau
+% sumber:
+%   label: AIME 2022 II/15
+%   kompetisi: AIME
+%   tahun: 2022
+%   babak: II
+%   nomor: '15'
+%   negara: Amerika Serikat
+%   atribusi: AIME 2022 II
+%   lisensi: CC
+%   asal: masuk/2026-12-22-aime-2022-ii-z9y2/tempel.tex
+%   ditambahkan: '2026-12-22'
+% klasifikasi:
+%   bahasa: en
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-22-aime-2022-ii-z9y2/asli/aime-2022-ii-15.txt
+% ---
+\begin{problem}
+Two externally tangent circles $\omega_1$ and $\omega_2$ have centers $O_1$ and $O_2$, respectively. A third circle $\Omega$ passing through $O_1$ and $O_2$ intersects $\omega_1$ at $B$ and $C$ and $\omega_2$ at $A$ and $D$, as shown. Suppose that $AB = 2$, $O_1O_2 = 15$, $CD = 16$, and $ABO_1CDO_2$ is a convex hexagon. Find the area of this hexagon.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+
+ \coordinate (O1) at (0,0);
+ \coordinate (O2) at (15,0);
+ \coordinate (B) at (30:9);
+
+ \path[name path=w1] (O1) circle (9);
+ \path[name path=w2] (O2) circle (6);
+
+ \pgfmathsetmacro{\Bx}{9*cos(30)}
+ \pgfmathsetmacro{\By}{9*sin(30)}
+ \pgfmathsetmacro{\Ox}{7.5}
+ \pgfmathsetmacro{\Oy}{(\Bx*\Bx + \By*\By - 15*\Bx)/(2*\By)}
+ \pgfmathsetmacro{\Or}{veclen(\Ox, \Oy)}
+ \coordinate (O) at (\Ox, \Oy);
+
+ \path[name path=Omega] (O) circle (\Or);
+
+ \path[name intersections={of=Omega and w2, by={D, A}}];
+ \path[name intersections={of=Omega and w1, by={Btemp, C}}];
+
+ \filldraw[fill=red!20, draw=black] (A) -- (B) -- (O1) -- (C) -- (D) -- (O2) -- cycle;
+
+ \draw (O1) circle (9);
+ \draw (O2) circle (6);
+ \draw (O) circle (\Or);
+ \draw[dashed] (O1) -- (O2);
+
+ \foreach \pt/\pos/\lbl in {
+ O1/left/$O_1$, O2/right/$O_2$, B/above right/$B$,
+ A/above left/$A$, C/below/$C$, D/below/$D$}
+ {
+ \fill (\pt) circle (4pt);
+ \node[\pos, inner sep=2pt] at (\pt) {\lbl};
+ }
+
+ \node[below left] at (110:8) {$\omega_1$};
+ \node[below right] at ($(15,0)+(70:5)$) {$\omega_2$};
+ \node[above] at ($0.5*(O1)+0.5*(O2)$) {$15$};
+ \node[above] at ($0.5*(C)+0.5*(D)$) {$16$};
+ \node[below] at ($0.5*(A)+0.5*(B)$) {$2$};
+ \node at ($(O)+(270:\Or-1)$) {$\Omega$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
