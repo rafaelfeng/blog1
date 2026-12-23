@@ -18,14 +18,14 @@
 \begin{problem}
 In the right triangle $ABC$, $AC=12$, $BC=5$, and angle $C$ is a right angle. A semicircle is inscribed in the triangle as shown. What is the radius of the semicircle?
 \begin{center}
-\begin{tikzpicture}[scale=0.25]
+\begin{tikzpicture}[scale=0.35]
  \draw[thick] (0,0)--(12,0)--(12,5)--cycle;
- \draw[thick] (12,0) arc[start angle=0,end angle=180,radius=3.333];
+ \draw[thick] (12,0) arc[start angle=0,end angle=180,radius=3.3333];
  \fill (0,0) circle (1.6pt) node[below left] {$A$};
  \fill (12,0) circle (1.6pt) node[below right] {$C$};
  \fill (12,5) circle (1.6pt) node[above right] {$B$};
- \node at (6,-0.5) {$12$};
- \node at (12.5,2.5) {$5$};
+ \node[below] at (6,0) {$12$};
+ \node[right] at (12,2.5) {$5$};
 \end{tikzpicture}
 \end{center}
 \choices{$\frac{7}{6}$}{$\frac{13}{5}$}{$\frac{59}{18}$}{$\frac{10}{3}$}{$\frac{60}{13}$}

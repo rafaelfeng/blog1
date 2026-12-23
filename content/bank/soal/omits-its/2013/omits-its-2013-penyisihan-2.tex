@@ -12,15 +12,16 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-omits-its-2007-i-bp25/OMITS 2007-2013 SMA Soal Penyisihan.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - tahun
-%   - gambar
 % asli: content/bank/masuk/2026-12-17-omits-its-2007-i-bp25/asli/omits-its-2013-penyisihan-2.txt
 % ---
 \begin{problem}
-Persegi $ABCD$ memiliki panjang sisi $5$. Titik $E$ dan $F$ berada di luar persegi $ABCD$ dengan $BE = DF = 3$ dan $AE = CF = 4$. Panjang $EF$ adalah ...
-
-\includegraphics{masuk/2026-12-17-omits-its-2007-i-bp25/omits-2007-2013-sma-soal-penyisihan-27.svg}
-
+Persegi $ABCD$ memiliki panjang sisi $5$. Titik $E$ dan $F$ berada di luar persegi $ABCD$ dengan $BE = DF = 3$ dan $AE = CF = 4$. Panjang $EF$ adalah \dots
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+\coordinate (A) at (0,5); \coordinate (B) at (5,5); \coordinate (C) at (5,0); \coordinate (D) at (0,0); \coordinate (E) at (3.2,7.4); \coordinate (F) at (1.8,-2.4);
+\draw[thick] (A) -- (B) -- (C) -- (D) -- cycle; \draw[thick] (A) -- (E) -- (B); \draw[thick] (D) -- (F) -- (C);
+\node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[right] at (C) {$C$}; \node[left] at (D) {$D$}; \node[above] at (E) {$E$}; \node[below] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
 \choices{$6$}{$6\sqrt{3}$}{$7$}{$7\sqrt{2}$}{$7\sqrt{3}$}
 \end{problem}

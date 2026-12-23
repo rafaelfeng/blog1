@@ -1,6 +1,6 @@
 % ---
 % id: logika-ui-2011-penyisihan-1
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: Logika UI 2011 Penyisihan/1
 %   kompetisi: Logika UI
@@ -12,16 +12,15 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-logika-ui-2011-i-85vi/LOGIKA UI 2011.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - rumus
 % asli: content/bank/masuk/2026-12-17-logika-ui-2011-i-85vi/asli/logika-ui-2011-penyisihan-1.txt
 % ---
 \begin{problem}
-Jika $n$ adalah bilangan bulat dan angka puluhan dari $n^2$ adalah tujuh, maka angka satuan dari $n^2$ adalah ....
-
+Jika $n$ adalah bilangan bulat dan angka puluhan dari $n^2$ adalah tujuh, maka angka satuan dari $n^2$ adalah \dots
 \choices{$1$}{$4$}{$5$}{$6$}{$9$}
 \end{problem}
 
 \begin{solution}
-Setiap bilangan asli dua digit atau lebih, dapat ditulis dalam bentuk $100c + 10b + a$ dengan $a$ dan $b$ adalah bilangan satu digit (boleh $nol)$ sedangkan $c$ adalah sembarang bilangan bulat. Misalnya $1024$ berarti $c = 10,b = 2,a = 4$. Apabila dua digit, maka $c = 0$. Sekarang kita misalkan $n = 100c + 10b + a$. $\cdot$ Karena $4|100c$, maka $100c + 10b + a$ dibagi $4$ sisa $2b + a$. Diketahui angka puluhannya adalah $7$, maka substitusi $b = 7$ sehingga sisanya $14 + a$. $\cdot 14 + a$ dibagi $4$ sisanya $2 + a$, sehingga $n \equiv (2 + a) mod 4$. $\cdot$ Digit satuan dari suatu bilangan kuadrat yang mungkin adalah $0,1,4,5,6,9$. Jadi nilai $a$ yang mungkin adalah $0,1,4,5,6,9$. $\cdot$ Akan tetapi bilangan kuadrat tersebut kongruen dengan $0$ atau $1$ modulo $4$. Dengan mengecek nilai $a$, yang memenuhi hanya $a = 6$. $^2 + 1 = 31/32$. $J$ adi, $\cos A +\cos B +\cos C = 31/32+3/4-9/16 = 37/32$
+Tulis $n^2 = 100c + 10 \cdot 7 + a$ dengan $a$ angka satuannya. Karena $4 \mid 100c$, maka $n^2 \equiv 70 + a \equiv 2 + a \pmod 4$.
+
+Angka satuan bilangan kuadrat yang mungkin adalah $0, 1, 4, 5, 6, 9$, sedangkan bilangan kuadrat selalu kongruen dengan $0$ atau $1$ modulo $4$. Dari keenam nilai tersebut, hanya $a = 6$ yang memenuhi (misalnya $24^2 = 576$).
 \end{solution}

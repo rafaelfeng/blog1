@@ -1,6 +1,6 @@
 % ---
 % id: logika-ui-2011-penyisihan-7
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: Logika UI 2011 Penyisihan/7
 %   kompetisi: Logika UI
@@ -12,16 +12,17 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-logika-ui-2011-i-85vi/LOGIKA UI 2011.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - rumus
 % asli: content/bank/masuk/2026-12-17-logika-ui-2011-i-85vi/asli/logika-ui-2011-penyisihan-7.txt
 % ---
 \begin{problem}
 Misalkan angka satuan dari bilangan asli $n$ adalah $8$. Jika angka $8$ ini dipindahkan ke digit paling depan, maka akan didapat sebuah bilangan yang nilainya $4$ kali $n$. Berapakah minimal banyaknya digit dari $n$?
-
 \choices{$2$}{$3$}{$4$}{$5$}{$6$}
 \end{problem}
 
 \begin{solution}
-Akan diperiksa kemungkinan bilangan asli $n$ dimulai dari jumlah digit terkecil $\cdot$ Jika $n$ adalah bilangan asli $2$ digit (misalkan : $\overline{a8})$, maka bilangan yang nilainya $4$ kali $n$ yang dimasksud haruslah $82$ (karena angka satuan dari perkalian $8 x 4$ adalah $2)$. Namun di sini terjadi kontradiksi karena tidak ada bilangan asli $n$ yang memenuhi $4n = 82$. $\cdot$ Jika $n$ adalah bilangan asli $3$ digit (misalkan : $\overline{ab8})$, maka bilangan yang nilainya $4$ kali $n$ yang dimaksud dapat dimisalkan juga dengan $\overline{8c2}$. Dari sini diperoleh hubungan bahwa $4b + 3 = c$, dan $4a = 8$, dimana $0 \le a,b,c \le 9$, sehingga terdapat nilai $a,b,c$ yang memenuhi $(Dari$ hasil percobaaan, diperoleh $n = 208$ atau $n = 218)$. Jadi, minimal banyaknya digit dari $n$ yang memenuhi adalah $3$.
+Misalkan $n$ terdiri dari $k$ digit dan $n = 10m + 8$. Setelah angka $8$ dipindahkan ke depan, diperoleh bilangan $8 \cdot 10^{k-1} + m$. Jadi
+\[8 \cdot 10^{k-1} + m = 4(10m + 8) \iff 39m = 8\left(10^{k-1} - 4\right).\]
+Karena $\gcd(39, 8) = 1$, haruslah $10^{k-1} \equiv 4 \pmod{39}$. Sisa pembagian $10^1, 10^2, 10^3, 10^4, 10^5$ oleh $39$ berturut-turut adalah $10, 22, 25, 16, 4$, sehingga nilai terkecil yang memenuhi adalah $k - 1 = 5$, yaitu $k = 6$.
+
+Untuk $k = 6$ diperoleh $m = \frac{8 \cdot 99996}{39} = 20512$, jadi $n = 205128$, dan memang $4 \cdot 205128 = 820512$. Minimal banyaknya digit dari $n$ adalah $6$.
 \end{solution}

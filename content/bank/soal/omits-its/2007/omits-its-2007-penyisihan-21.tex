@@ -12,16 +12,18 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-omits-its-2007-i-bp25/OMITS 2007-2013 SMA Soal Penyisihan.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - rumus
-%   - gambar
-%   - pilihan
 % asli: content/bank/masuk/2026-12-17-omits-its-2007-i-bp25/asli/omits-its-2007-penyisihan-21.txt
 % ---
 \begin{problem}
-$J$ ika $AB = 2$ dan sudut $ABC = 60º$ maka luas yang diarsir adalah...
-
-\includegraphics{masuk/2026-12-17-omits-its-2007-i-bp25/omits-2007-2013-sma-soal-penyisihan-1.svg}
-
-\choices{$\pi$}{$\frac{\pi}{3}$}{$\pi \sqrt{3}_{\sqrt{3}+}$}{}{$\pi -\sqrt{3}^{\frac{\pi}{3}}$}
+Jika $AB = 2$ dan sudut $ABC = 60^\circ$, maka luas daerah yang diarsir adalah \dots
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\coordinate (A) at (0,0); \coordinate (B) at (2,0); \coordinate (C) at (0,3.4641); \coordinate (D) at (1,1.7321); \coordinate (E) at (0,2);
+\fill[gray!60] (B) arc[start angle=0,end angle=60,radius=2] -- cycle;
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\draw[thick] (B) arc[start angle=0,end angle=90,radius=2];
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$}; \node[above right] at (D) {$D$}; \node[left] at (E) {$E$};
+\end{tikzpicture}
+\end{center}
+\choices{$\pi$}{$\frac{\pi}{3}$}{$\pi\sqrt{3}$}{$\sqrt{3} + \frac{\pi}{3}$}{$\frac{2}{3}\pi - \sqrt{3}$}
 \end{problem}

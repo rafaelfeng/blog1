@@ -1,6 +1,6 @@
 % ---
 % id: logika-ui-2011-penyisihan-4
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: Logika UI 2011 Penyisihan/4
 %   kompetisi: Logika UI
@@ -12,16 +12,19 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-logika-ui-2011-i-85vi/LOGIKA UI 2011.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - rumus
 % asli: content/bank/masuk/2026-12-17-logika-ui-2011-i-85vi/asli/logika-ui-2011-penyisihan-4.txt
 % ---
 \begin{problem}
-Sisa terbesar jika sebuah bilangan dua angka dibagi oleh jumlah kedua angkanya adalah ....
-
+Sisa terbesar jika sebuah bilangan dua angka dibagi oleh jumlah kedua angkanya adalah \dots
 \choices{$17$}{$15$}{$13$}{$11$}{$7$}
 \end{problem}
 
 \begin{solution}
-Bilangan dua angka mempunyai jumlah digit terbesar $18$. Dengan mencatat semua kemungkinan jumlah digit bilangan dua angka, diperoleh: $\cdot$ Bilangan dua angka dengan jumlah digit $18 => 99$ dibagi $18$ sisa $5$. $\cdot$ Bilangan dua angka dengan jumlah digit $17 => 98$ dibagi $17$ sisa $13; 89$ dibagi $17$ sisa $4$. $\cdot$ Bilangan dua angka dengan jumlah digit $16 => 97$ dibagi $16$ sisa $1; 88$ dibagi $16$ sisa $8; 79$ dibagi $16$ sisa $15$. Sementara bilangan dua angka dengan jumlah digit tidak melebihi $15$ akan bersisa maksimal $14$. Jadi, sisa terbesar sebuah bilangan dua angka dibagi oleh jumlah kedua angkanya adalah $15$.
+Periksa mulai dari jumlah digit terbesar.
+\begin{itemize}
+\item Jumlah digit $18$: $99$ dibagi $18$ bersisa $9$.
+\item Jumlah digit $17$: $98$ dibagi $17$ bersisa $13$ dan $89$ dibagi $17$ bersisa $4$.
+\item Jumlah digit $16$: $97$ dibagi $16$ bersisa $1$, $88$ dibagi $16$ bersisa $8$, dan $79$ dibagi $16$ bersisa $15$.
+\end{itemize}
+Jika jumlah digitnya tidak melebihi $15$, sisanya paling besar $14$. Jadi sisa terbesar adalah $15$.
 \end{solution}

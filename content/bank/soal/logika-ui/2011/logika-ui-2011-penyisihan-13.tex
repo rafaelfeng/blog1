@@ -1,6 +1,6 @@
 % ---
 % id: logika-ui-2011-penyisihan-13
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: Logika UI 2011 Penyisihan/13
 %   kompetisi: Logika UI
@@ -12,16 +12,13 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-logika-ui-2011-i-85vi/LOGIKA UI 2011.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - rumus
 % asli: content/bank/masuk/2026-12-17-logika-ui-2011-i-85vi/asli/logika-ui-2011-penyisihan-13.txt
 % ---
 \begin{problem}
-Misalkan $f(n)$ didefinisikan kuadrat dari penjumlahan digit $n$. Misalkan juga $f^2(n)$ didefinisikan $f(f(n)), f^3(n)$ didefinisikan $f(f(f(n)))$ dan seterusnya. Maka $f^{2011}(11)$ adalah ....
-
+Misalkan $f(n)$ didefinisikan sebagai kuadrat dari jumlah digit $n$. Misalkan juga $f^2(n)$ didefinisikan $f(f(n))$, $f^3(n)$ didefinisikan $f(f(f(n)))$, dan seterusnya. Maka $f^{2011}(11)$ adalah \dots
 \choices{$121$}{$144$}{$256$}{$184$}{$169$}
 \end{problem}
 
 \begin{solution}
-Perhatikan bahwa $f(11) = 4 f^2(11) = f(4) = 16 f^3(11) = f(16) = 25 f^4(11) = f(25) = 49 f^5(11) = f(49) = 169 f^6(11) = f(169) = 256 f^7(11) = f(256) = 169 \vdots$ Jadi, $f^{2011}(11) = 169$
+Diperoleh $f(11) = 4$, $f^2(11) = 16$, $f^3(11) = 49$, $f^4(11) = 169$, $f^5(11) = 256$, $f^6(11) = 169$, dan seterusnya bergantian. Untuk $k \ge 4$, $f^k(11) = 169$ jika $k$ genap dan $f^k(11) = 256$ jika $k$ ganjil. Jadi $f^{2011}(11) = 256$.
 \end{solution}

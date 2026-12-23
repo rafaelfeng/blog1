@@ -20,10 +20,11 @@ Let $ABC$ be a triangle and $O$ be a point in its interior such that $\angle ABO
 \begin{tikzpicture}[scale=0.9]
  \coordinate (A) at (0,0);
  \coordinate (C) at (5,0);
- \coordinate (B) at (2.2,4);
- \coordinate (O) at (1.9,0.9);
+ \coordinate (B) at (1.964,3.143);
+ \coordinate (O) at (1.518,0.613);
  \draw[thick] (A) -- (B) -- (C) -- cycle;
  \draw[thick] (A) -- (O) (B) -- (O) (C) -- (O);
+ \pic[draw, angle radius=0.25cm] {right angle=C--O--B};
  \foreach \p/\a in {A/below left, B/above, C/below right, O/below} \fill (\p) circle (1.6pt) node[\a] {$\p$};
 \end{tikzpicture}
 \end{center}

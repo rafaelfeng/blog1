@@ -12,13 +12,17 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-omits-its-2007-i-bp25/OMITS 2007-2013 SMA Soal Penyisihan.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - tahun
-%   - gambar
 % asli: content/bank/masuk/2026-12-17-omits-its-2007-i-bp25/asli/omits-its-2013-semifinal-8.txt
 % ---
 \begin{problem}
-Segienam $ABCDEF$ berada di dalam lingkaran, dengan $AB = BC = CD = 2$ dan $DE = EF = FA = 1$. Jari-jari lingkaran tersebut adalah ...
-
-\includegraphics{masuk/2026-12-17-omits-its-2007-i-bp25/omits-2007-2013-sma-soal-penyisihan-35.svg}
+Segienam $ABCDEF$ berada di dalam lingkaran, dengan $AB = BC = CD = 2$ dan $DE = EF = FA = 1$. Jari-jari lingkaran tersebut adalah \dots
+\begin{center}
+\begin{tikzpicture}[scale=1.25]
+\coordinate (O) at (0,0); \coordinate (A) at (42:1.5275); \coordinate (F) at (80.21:1.5275); \coordinate (E) at (118.42:1.5275); \coordinate (D) at (156.63:1.5275); \coordinate (C) at (238.42:1.5275); \coordinate (B) at (320.21:1.5275);
+\fill[black!15] (O) -- (A) -- (F) -- (E) -- (D) -- cycle;
+\draw[thick] (O) circle (1.5275); \draw[thick] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+\draw (O) -- (A); \draw (O) -- (B); \draw (O) -- (C); \draw (O) -- (D); \draw (O) -- (E); \draw (O) -- (F);
+\node[above right] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[below left] at (C) {$C$}; \node[left] at (D) {$D$}; \node[above left] at (E) {$E$}; \node[above] at (F) {$F$}; \node[below] at (0.02,-0.08) {$O$};
+\end{tikzpicture}
+\end{center}
 \end{problem}

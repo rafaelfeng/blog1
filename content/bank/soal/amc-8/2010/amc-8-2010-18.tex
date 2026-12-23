@@ -16,19 +16,16 @@
 % asli: content/bank/masuk/2026-12-22-amc-8-2010-6yrc/asli/amc-8-2010-18.txt
 % ---
 \begin{problem}
-A decorative window is made up of a rectangle with semicircles at either end. The ratio of $AD$ to $AB$ is $3:2$. And $AB$ is $30$ inches. What is the ratio of the area of the rectangle to the combined area of the semicircle.
+A decorative window is made up of a rectangle with semicircles at either end. The ratio of $AD$ to $AB$ is $3:2$. And $AB$ is $30$ inches. What is the ratio of the area of the rectangle to the combined area of the semicircles?
 \begin{center}
-\begin{tikzpicture}[scale=0.9300000000001]
-\draw[thick] (0,0)--(2.5,0);
-\draw[thick] (0,4)--(2.5,4);
-\draw[thick] (0,0)--(0,4);
-\draw[thick] (2.5,0)--(2.5,4);
+\begin{tikzpicture}[scale=0.93]
+\draw[thick] (0,0)--(2.5,0)--(2.5,3.75)--(0,3.75)--cycle;
 \draw[thick] (0,0) arc[start angle=180,end angle=360,radius=1.25];
-\draw[thick] (2.5,4) arc[start angle=0,end angle=180,radius=1.25];
+\draw[thick] (2.5,3.75) arc[start angle=0,end angle=180,radius=1.25];
 \fill (0,0) circle (1.6pt) node[below left] {$A$};
 \fill (2.5,0) circle (1.6pt) node[below right] {$B$};
-\fill (2.5,4) circle (1.6pt) node[above right] {$C$};
-\fill (0,4) circle (1.6pt) node[above left] {$D$};
+\fill (2.5,3.75) circle (1.6pt) node[above right] {$C$};
+\fill (0,3.75) circle (1.6pt) node[above left] {$D$};
 \end{tikzpicture}
 \end{center}
 \choices{$2:3$}{$3:2$}{$6:\pi$}{$9:\pi$}{$30:\pi$}

@@ -1,6 +1,6 @@
 % ---
 % id: logika-ui-2011-penyisihan-3
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: Logika UI 2011 Penyisihan/3
 %   kompetisi: Logika UI
@@ -12,16 +12,13 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-logika-ui-2011-i-85vi/LOGIKA UI 2011.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - rumus
 % asli: content/bank/masuk/2026-12-17-logika-ui-2011-i-85vi/asli/logika-ui-2011-penyisihan-3.txt
 % ---
 \begin{problem}
-Banyaknya bilangan prima $p$ yang memenuhi $77! + 1 < p < 77! + 77$ adalah ....
-
+Banyaknya bilangan prima $p$ yang memenuhi $77! + 1 < p < 77! + 77$ adalah \dots
 \choices{$5$}{$4$}{$3$}{$1$}{$0$}
 \end{problem}
 
 \begin{solution}
-Perhatikan bahwa $77! = 77 \times 76 \times \dots \times 3 \times 2 \times 1$. Dengan demikian, $77$! pasti habis dibagi oleh semua bilangan prima yang kurang dari $77$. Sehingga jika $p$ adalah bilangan-bilangan yang memenuhi $77! + 1 < p < 77! + 77$, maka semua bilangan $p$ mempunyai setidaknya $1$ faktor selain $1$ dan $p$ itu sendiri, yaitu bilangan prima yang kurang dari $77$. Jadi, tidak ada bilangan $p$ yang merupakan bilangan prima.
+Setiap bilangan bulat di antara $77! + 1$ dan $77! + 77$ berbentuk $77! + k$ dengan $2 \le k \le 76$. Karena $k \mid 77!$, maka $k \mid 77! + k$, padahal $1 < k < 77! + k$. Jadi tidak ada satu pun bilangan tersebut yang prima, sehingga banyaknya adalah $0$.
 \end{solution}

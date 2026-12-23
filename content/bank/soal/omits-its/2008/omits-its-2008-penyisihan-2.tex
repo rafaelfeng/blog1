@@ -12,17 +12,18 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-omits-its-2007-i-bp25/OMITS 2007-2013 SMA Soal Penyisihan.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - rumus
-%   - gambar
 % asli: content/bank/masuk/2026-12-17-omits-its-2007-i-bp25/asli/omits-its-2008-penyisihan-2.txt
 % ---
 \begin{problem}
-Jari-jari masing-masing lingkaran adalah $5$ cm. Tentukan panjang busur ketiga lingkaran
-
-\includegraphics{masuk/2026-12-17-omits-its-2007-i-bp25/omits-2007-2013-sma-soal-penyisihan-11.svg}
-
-tersebut . . . . .
-
-\choices{$75 \pi$ cm}{$\frac{175}{2} \pi$ cm}{$50 \pi$ cm}{$25 \pi$ cm}{$\frac{75}{2} \pi$ cm}
+Jari-jari masing-masing lingkaran adalah $5$ cm. Tentukan jumlah panjang busur ketiga lingkaran tersebut.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (P) at (0,0); \coordinate (Q) at (4.4,1); \coordinate (R) at (2.6,2.8);
+\draw[thick] (P) -- (Q) -- (R) -- cycle;
+\draw[thick] ($(P)+(47.12:0.55)$) arc[start angle=47.12,end angle=372.8,radius=0.55];
+\draw[thick] ($(Q)+(192.8:0.55)$) arc[start angle=192.8,end angle=495,radius=0.55];
+\draw[thick] ($(R)+(-45:0.55)$) arc[start angle=-45,end angle=227.12,radius=0.55];
+\end{tikzpicture}
+\end{center}
+\choices{$75\pi$ cm}{$\frac{175}{2}\pi$ cm}{$50\pi$ cm}{$25\pi$ cm}{$\frac{75}{2}\pi$ cm}
 \end{problem}

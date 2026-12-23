@@ -1,6 +1,6 @@
 % ---
 % id: logika-ui-2017-penyisihan-17
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: Logika UI 2017 Penyisihan/17
 %   kompetisi: Logika UI
@@ -12,39 +12,16 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-logika-ui-2017-i-dhad/LOGIKA UI 2017.pdf
 %   ditambahkan: '2026-12-20'
-% periksa:
-%   - pilihan
-%   - gemini
-%   - gambar
 % asli: content/bank/masuk/2026-12-17-logika-ui-2017-i-dhad/asli/logika-ui-2017-penyisihan-17.txt
 % ---
 \begin{problem}
-Gambar di bawah menunjukkan dua lingkaran dengan jari-jari yang sama besar. Lingkaran pertama berpusat di $B$ dan lingkaran kedua berpusat di $C$. $ABCD$ adalah sebuah garis lurus. Maka besar $\angle ABE = ...$
-
+Gambar di bawah menunjukkan dua lingkaran dengan jari-jari yang sama besar. Lingkaran pertama berpusat di $B$ dan lingkaran kedua berpusat di $C$. $ABCD$ adalah sebuah garis lurus. Maka besar $\angle ABE = \dots$
 \begin{center}
-% digambar ulang dengan TikZ oleh Gemini dari gambar PDF (asli: masuk/2026-12-17-logika-ui-2017-i-dhad/logika-ui-2017-3.svg)
-\begin{tikzpicture}[scale=0.9, thick, font=\small]
-  \coordinate (A) at (0,0);
-  \coordinate (B) at (2,0);
-  \coordinate (C) at (4,0);
-  \coordinate (D) at (6,0);
-  \coordinate (E) at (3, {sqrt(3)});
-  \coordinate (F) at (5, {-sqrt(3)});
-  \draw (B) circle (2);
-  \draw (C) circle (2);
-  \draw (A) -- (D);
-  \draw (A) -- (E) -- (B);
-  \draw (B) -- (E) -- (C);
-  \draw (B) -- (F);
-  \draw (C) -- (F) -- (D);
-  \fill (A) circle (1.6pt) node[left] {$A$};
-  \fill (B) circle (1.6pt) node[below left] {$B$};
-  \fill (C) circle (1.6pt) node[above right] {$C$};
-  \fill (D) circle (1.6pt) node[right] {$D$};
-  \fill (E) circle (1.6pt) node[above] {$E$};
-  \fill (F) circle (1.6pt) node[below right] {$F$};
+\begin{tikzpicture}[scale=0.9]
+\coordinate (A) at (0,0); \coordinate (B) at (2,0); \coordinate (C) at (4,0); \coordinate (D) at (6,0); \coordinate (E) at (3,1.732); \coordinate (F) at (5,-1.732);
+\draw[thick] (B) circle (2); \draw[thick] (C) circle (2); \draw (A) -- (D); \draw (A) -- (E) -- (B) -- (F) -- (E); \draw (F) -- (D);
+\node[left] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[above right] at (C) {$C$}; \node[right] at (D) {$D$}; \node[above] at (E) {$E$}; \node[below right] at (F) {$F$};
 \end{tikzpicture}
 \end{center}
-
 \choices{$90^\circ$}{$100^\circ$}{$110^\circ$}{$120^\circ$}{$130^\circ$}
 \end{problem}

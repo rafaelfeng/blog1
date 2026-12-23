@@ -1,6 +1,6 @@
 % ---
 % id: omits-its-2007-semifinal-16
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: OMITS ITS 2007 Semifinal/16
 %   kompetisi: OMITS ITS
@@ -12,12 +12,15 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-omits-its-2007-i-bp25/OMITS 2007-2013 SMA Soal Penyisihan.pdf
 %   ditambahkan: '2026-12-19'
-% periksa:
-%   - gambar
 % asli: content/bank/masuk/2026-12-17-omits-its-2007-i-bp25/asli/omits-its-2007-semifinal-16.txt
 % ---
 \begin{problem}
-Diagram pada gambar di bawah ini mempresentasikan segitiga sama sisi dimana di dalamnya terdapat banyak lingkaran tak terhingga yang bersinggungan dengan segitiga dan lingkaran tetangganya, dan mengarah ke sudut $-$ sudut segitiga. Berapa bagiankah luas dari segitiga yang ditempati oleh lingkaran $-$ lingkaran $?$
-
-\choices{$\frac{7\pi}{6}$}{$\frac{9\pi}{8}$}{$\frac{10\pi}{9}$}{$\frac{11\pi}{10}$}
+Diagram pada gambar di bawah ini merepresentasikan segitiga sama sisi yang di dalamnya terdapat tak hingga banyak lingkaran yang bersinggungan dengan segitiga dan lingkaran tetangganya, dan mengarah ke sudut-sudut segitiga. Berapa bagiankah luas dari segitiga yang ditempati oleh lingkaran-lingkaran tersebut?
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0,2.4) -- (-2.0785,-1.2) -- (2.0785,-1.2) -- cycle;
+\draw[thick] (0,0) circle (1.2);
+\foreach \a in {90,210,330} { \draw[thick] (\a:1.6) circle (0.4); \draw[thick] (\a:2.1333) circle (0.1333); }
+\end{tikzpicture}
+\end{center}
 \end{problem}

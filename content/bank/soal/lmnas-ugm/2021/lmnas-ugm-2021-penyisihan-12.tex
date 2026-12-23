@@ -23,17 +23,13 @@ Diberikan dua setengah lingkaran yang masing-masing berdiameter $AB$ dan $AC$ se
  \coordinate (B) at (8,0);
  \coordinate (E) at (6,0);
  \coordinate (F) at (4,0);
- \coordinate (D) at ($(E) + (60:6)$);
+ \coordinate (D) at ($(E) + (120:6)$);
  \coordinate (G) at ($(F) + (60:4)$);
- \begin{scope}
- \clip (D) -- (C) -- (B) arc (0:180:4) -- (A) -- cycle;
- \fill[gray!40] (A) -- (C) arc (0:180:6) -- cycle;
- \end{scope}
+ \fill[gray!40] (A) arc (180:120:6) -- (G) arc (60:180:4) -- cycle;
  \draw[thick] (C) arc (0:180:6) -- cycle;
  \draw[thick] (B) arc (0:180:4);
  \draw[thick] (C) -- (D);
- \draw[dashed] (E) -- (D) (F) -- (G);
- \foreach \p/\a in {A/below left, F/below, E/below, B/below, C/below right, D/above right, G/above left} \fill (\p) circle (3pt) node[\a] {$\p$};
+ \foreach \p/\a in {A/below left, B/below, C/below right, D/above left} \fill (\p) circle (3pt) node[\a] {$\p$};
 \end{tikzpicture}
 \end{center}
 \begin{enumerate}[label=\alph*.]

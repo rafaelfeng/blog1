@@ -1,6 +1,6 @@
 % ---
 % id: omits-its-2007-semifinal-14
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: OMITS ITS 2007 Semifinal/14
 %   kompetisi: OMITS ITS
@@ -12,12 +12,20 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-omits-its-2007-i-bp25/OMITS 2007-2013 SMA Soal Penyisihan.pdf
 %   ditambahkan: '2026-12-19'
-% periksa:
-%   - rumus
 % asli: content/bank/masuk/2026-12-17-omits-its-2007-i-bp25/asli/omits-its-2007-semifinal-14.txt
 % ---
 \begin{problem}
-Diketahui $PA$ membentuk sudut $\alpha ^\circ$ dengan garis $l$, $AB ┴ PA , A’$ dan $B’$ masing $-$ masing proyeksi dari titik $-$ titik $A$ dan $B$ pada garis $l$. Jika $PA = 4$ satuan, $AB = 3$ satuan dan besar sudut $\alpha$ berubah $-$ ubah, maka selisih nilai terbesar dan terkecil dari $BB ’$ adalah $\dots$
-
+Diketahui $PA$ membentuk sudut $\alpha^\circ$ dengan garis $l$, $AB \perp PA$, $A'$ dan $B'$ masing-masing proyeksi dari titik-titik $A$ dan $B$ pada garis $l$. Jika $PA = 4$ satuan, $AB = 3$ satuan, dan besar sudut $\alpha$ berubah-ubah dari $0^\circ$ sampai $90^\circ$, maka selisih nilai terbesar dan terkecil dari $BB'$ adalah \dots
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\coordinate (P) at (0,0); \coordinate (A) at (23:4); \coordinate (B) at ($(A)+(113:3)$);
+\draw[thick] (-1,0) -- (5.5,0) node[right] {$l$};
+\draw[thick] (P) -- (A) -- (B);
+\draw[dashed] (B) -- (B|-P); \draw[dashed] (A) -- (A|-P);
+\draw ($(A)+(203:0.3)$) -- ++(113:0.3) -- ++(23:0.3);
+\draw (0.75,0) arc[start angle=0,end angle=23,radius=0.75]; \node at (11:1.05) {$\alpha^\circ$};
+\node[below] at (P) {$P$}; \node[right] at (A) {$A$}; \node[above] at (B) {$B$}; \node[below] at (A|-P) {$A'$}; \node[below] at (B|-P) {$B'$};
+\end{tikzpicture}
+\end{center}
 \choices{$1$}{$2$}{$3$}{$4$}{$5$}
 \end{problem}

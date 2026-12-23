@@ -1,6 +1,6 @@
 % ---
 % id: logika-ui-2011-penyisihan-34
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: Logika UI 2011 Penyisihan/34
 %   kompetisi: Logika UI
@@ -12,24 +12,19 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-logika-ui-2011-i-85vi/LOGIKA UI 2011.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - gambar
 % asli: content/bank/masuk/2026-12-17-logika-ui-2011-i-85vi/asli/logika-ui-2011-penyisihan-34.txt
 % ---
 \begin{problem}
-Diketahui segitiga $ABC$ dimana $\angle ACB = 3x\angle ABC$ dan $AB = 10/3BC$. Nilai $\cos A + \cos B + \cos C =$ ....
-
-\choices{$37/32$}{$39/37$}{$41/39$}{$43/41$}{$45/43$}
+Diketahui segitiga $ABC$ dengan $\angle ACB = 3 \times \angle ABC$ dan $AB = \frac{10}{3}BC$. Nilai $\cos A + \cos B + \cos C = \dots$
+\choices{$\frac{37}{32}$}{$\frac{39}{37}$}{$\frac{41}{39}$}{$\frac{43}{41}$}{$\frac{45}{43}$}
 \end{problem}
 
 \begin{solution}
-Perhatikan segitiga di samping!
-
-\includegraphics{masuk/2026-12-17-logika-ui-2011-i-85vi/logika-ui-2011-12.svg}
-
-Misalkan $\angle ABC = x$, maka $\angle ACB = 3x$ dan $\angle CAB = 180^\circ - 4x$. Perhatikan bahwa $\frac{10}{3} = \frac{AB}{BC} = \frac{\sin 3x}{\sin 4x} $.
-
-Jadi, kita memiliki persam aan $10\sin 4x = 3\sin 3x $. $\sin 3x = \sin x \cos 2x + 2 \sin x \cos ^2 x \sin 4x = 4 \sin x \cos x \cos 2x$ Karena $\sin x$ tidak bernilai nol, maka persamaan terxebut bisa disederhanakan menjadi $40 \cos x \cos 2x = 3\cos 2x + 6\cos ^2 x$ Substitusi $\cos 2x$ dengan $2\cos ^2 x - 1$, diperoleh $80\cos ^3 x - 40 \cos x = 12\cos ^2 x - 3 80\cos ^3 x - 12\cos ^2 x - 40 \cos x + 3 = 0$ Didapat $\cos x$ yang memenuhi adalah $3/4,(-3 + \sqrt{14})/10,(-3 - \sqrt{14})/10$. Kemungkinan kedua dan
-
-ketiga tidak mungkin karena $x < 45^\circ$ sehingga $1 \ge \cos x > 1/2\sqrt{2}$. Jadi, $\cos x = 3/4 $. $\cos C = \cos 3x = 4\cos ^3 x - 3 \cos x = -9/16 \cos A = -\cos 4x = -2\cos ^2 2x + 1 = -2(2\cos ^2 x -$
+Misalkan $\angle ABC = x$, maka $\angle ACB = 3x$ dan $\angle CAB = 180^\circ - 4x$. Dengan aturan sinus,
+\[\frac{10}{3} = \frac{AB}{BC} = \frac{\sin 3x}{\sin 4x} \implies 10\sin 4x = 3\sin 3x.\]
+Karena $\sin 3x = \sin x(4\cos^2x - 1)$ dan $\sin 4x = 4\sin x\cos x(2\cos^2x - 1)$ dengan $\sin x \ne 0$, diperoleh
+\[80\cos^3x - 12\cos^2x - 40\cos x + 3 = 0 \iff (4\cos x - 3)(20\cos^2x + 12\cos x - 1) = 0.\]
+Karena $x < 45^\circ$, $\cos x > \frac{\sqrt{2}}{2}$, sehingga $\cos x = \frac{3}{4}$. Jadi
+\[\begin{aligned} \cos C &= \cos 3x = 4\cos^3x - 3\cos x = -\frac{9}{16}, \\ \cos A &= -\cos 4x = 1 - 2(2\cos^2x - 1)^2 = \frac{31}{32}, \end{aligned}\]
+dan $\cos A + \cos B + \cos C = \frac{31}{32} + \frac{3}{4} - \frac{9}{16} = \frac{37}{32}$.
 \end{solution}

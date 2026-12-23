@@ -1,6 +1,6 @@
 % ---
 % id: logika-ui-2011-penyisihan-10
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: Logika UI 2011 Penyisihan/10
 %   kompetisi: Logika UI
@@ -12,21 +12,21 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-logika-ui-2011-i-85vi/LOGIKA UI 2011.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - rumus
-%   - gambar
 % asli: content/bank/masuk/2026-12-17-logika-ui-2011-i-85vi/asli/logika-ui-2011-penyisihan-10.txt
 % ---
 \begin{problem}
-$ABCD$ adalah trapesium dengan $AB$ sejajar $CD$. Diagonal $AC$ dan $BD$ berpotongan di titik $O$. Luas segitiga $AOB = 99^2 cm^2$, sedangkan luas segitiga $COD = 19^2 cm^2$. Luas trapesium tersebut adalah .... $cm^2$.
-
+$ABCD$ adalah trapesium dengan $AB$ sejajar $CD$. Diagonal $AC$ dan $BD$ berpotongan di titik $O$. Luas segitiga $AOB = 99^2$ cm$^2$, sedangkan luas segitiga $COD = 19^2$ cm$^2$. Luas trapesium tersebut adalah \dots\ cm$^2$.
 \choices{$112^2$}{$124^2$}{$136^2$}{$118^2$}{$144^2$}
 \end{problem}
 
 \begin{solution}
-\includegraphics{masuk/2026-12-17-logika-ui-2011-i-85vi/logika-ui-2011-6.svg}
-
-Perhatikan bahwa $AOB$ dan $COD$ adal ah dua buah segitiga yang se $gu_2 n s _2 (\frac{99}{19}_{99}^{ban} ) = \frac{[AOB]}{[COD]}_{Misal}^{ehingga} = (\frac{AB}{CD}_{t_1} )$ Jadi, $AB/CD = /19$. kan dan $t_2$ adalah panjang garis tinggi dari segitiga $AOB$ dan $COD$ yang
-
-ditarik dari titik $O$, maka $t_1/t_2 = 99/19$. Kita punya bahwa $1/2 \times AB \times t_1 = 99^2$. Jadi, luas trapesium keseluruhan adalah $\frac{1}{2} (AB + CD)(t_1 + t ) = \frac{1}{2} (AB + \frac{19AB}{99})(t_1 + \frac{19t_1}{99}_{2} ) = \frac{1}{2} \times \frac{118}{99}^{2} \times \frac{118}{99}(AB \times t_1 ) = 118$
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (D) at (1.5,2.2); \coordinate (C) at (4,2.2); \coordinate (O) at (intersection of A--C and B--D);
+\draw[thick] (A) -- (B) -- (C) -- (D) -- cycle; \draw (A) -- (C); \draw (B) -- (D);
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above right] at (C) {$C$}; \node[above left] at (D) {$D$}; \node[below] at (O) {$O$};
+\end{tikzpicture}
+\end{center}
+Segitiga $AOB$ dan $COD$ sebangun, sehingga $\left(\frac{AB}{CD}\right)^2 = \frac{99^2}{19^2}$, yaitu $\frac{AB}{CD} = \frac{99}{19}$. Misalkan $t_1$ dan $t_2$ adalah tinggi segitiga $AOB$ dan $COD$ dari titik $O$, maka $\frac{t_1}{t_2} = \frac{99}{19}$. Karena $\frac{1}{2} \cdot AB \cdot t_1 = 99^2$, luas trapesium adalah
+\[\frac{1}{2}(AB + CD)(t_1 + t_2) = \frac{1}{2} \cdot \frac{118}{99}AB \cdot \frac{118}{99}t_1 = \frac{118^2}{99^2} \cdot 99^2 = 118^2.\]
 \end{solution}

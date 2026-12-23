@@ -1,6 +1,6 @@
 % ---
 % id: logika-ui-2011-penyisihan-33
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: Logika UI 2011 Penyisihan/33
 %   kompetisi: Logika UI
@@ -12,24 +12,31 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-logika-ui-2011-i-85vi/LOGIKA UI 2011.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - gambar
 % asli: content/bank/masuk/2026-12-17-logika-ui-2011-i-85vi/asli/logika-ui-2011-penyisihan-33.txt
 % ---
 \begin{problem}
-Perhatikan gambar berikut ini !
-
-\includegraphics{masuk/2026-12-17-logika-ui-2011-i-85vi/logika-ui-2011-4.svg}
-
-Setengah lingkaran dengan jari-jari $R$ berpusat di $A$ dan sebuah lingkaran dengan jari-jari $r$ berpusat di $B$. Dibuat $BC$ tegak lurus dengan $AC$. Jika $r = 7$ satuan dan $R = 11$ satuan, maka nilai $a$ adalah $\dots$ satuan.
-
+Perhatikan gambar berikut ini!
+\begin{center}
+\begin{tikzpicture}[scale=0.15]
+\coordinate (A) at (11,0); \coordinate (B) at (22,14.248); \coordinate (C) at (22,0); \coordinate (G) at (42.533,0); \coordinate (F) at (32.267,18.201);
+\draw[thick] (G) arc (0:180:21.2667) -- cycle; \draw[thick] (C) arc (0:180:11); \draw[thick] (B) circle (7); \draw[thick] (C) -- (F) -- (G);
+\draw (B) -- ++(-7,0) node[midway,above] {$r$};
+\fill (A) circle (8pt); \fill (B) circle (8pt);
+\node[below] at (A) {$A$}; \node[right] at (B) {$B$}; \node[below] at (C) {$C$}; \node[above] at (5.5,0) {$R$}; \node[above] at (16.5,0) {$R$};
+\draw[<->] (22.6,-1.6) -- (42.4,-1.6) node[midway,below] {$a$};
+\draw ($(C)!0.5!(F)+(-0.8,0.45)$) -- ($(C)!0.5!(F)+(0.8,-0.45)$); \draw ($(G)!0.5!(F)+(-0.8,-0.45)$) -- ($(G)!0.5!(F)+(0.8,0.45)$);
+\end{tikzpicture}
+\end{center}
+Setengah lingkaran dengan jari-jari $R$ berpusat di $A$ dan sebuah lingkaran dengan jari-jari $r$ berpusat di $B$. Dibuat $BC$ tegak lurus dengan $AC$. Jika $r = 7$ satuan dan $R = 11$ satuan, maka nilai $a$ adalah \dots\ satuan.
 \choices{$20\frac{8}{15}$}{$21\frac{8}{15}$}{$20\frac{7}{15}$}{$21\frac{7}{15}$}{$20\frac{9}{15}$}
 \end{problem}
 
 \begin{solution}
-\includegraphics{masuk/2026-12-17-logika-ui-2011-i-85vi/logika-ui-2011-11.svg}
+Pada $\triangle ABC$, $BC^2 = (R + r)^2 - R^2 = 18^2 - 11^2 = 203$. Misalkan lingkaran berjari-jari $r$ menyinggung sisi segitiga di titik $D$, maka $CD^2 = BC^2 - r^2 = 203 - 49 = 154$.
 
-Pandang gambar di atas! Perhatikan $\triangle ABC BC^2 = AB^2 - AC^2 = (R + r)^2 - R^2 = 18^2 - 11^2 = 203$ Misalkan persinggungan antara segitiga besar dengan lingkaran yang berjari-jari $r$ adalah titik $D$. Perhatikan $\triangle BCD$. $CD^2 = BC^2 - BD^2 = BC^2 - r^2 = 203 - 7^2 = 154$ Misalkan titik tengah alas segitiga besar adalah $E$ dan puncaknya adalah $F$. Misalkan juga $a = 2b$. Perhatikan bahwa $\triangle BCD$ sebangun dengan $\triangle CFE$. $EF/CD = CE/BD \leftrightarrow EF = CD \times CE/BD = \sqrt{154} \times b/7 = b \times \sqrt{154/49} = b\sqrt{22/7}$ Misalkan pusat setengah lingkaran besar adalah titik $O$. Perhatikan bahwa $OF$ merupakan jari-jari setengah lingkaran besar. Karena diameter setengah lingkaran besar adalah $2R + 2b = 22 + 2b$ , maka $OF=11 + b$. Perhatikan juga $OE = 11$. Perhatikan $\triangle OEF$.
-
-$OF^2 = OE^2 + EF^2 \leftrightarrow (11 + b)^2 = 11^2 + (b\sqrt{22/7})^2$ Akan didapat $b = \frac{154}{15} $, maka $a = 2b = \frac{308}{15} = 20\frac{8}{15}$. Jadi panjang $a$ adalah $20\frac{8}{15}$ satuan panjang.
+Misalkan $E$ titik tengah alas segitiga, $F$ puncaknya, dan $a = 2b$. Karena $\triangle BCD \sim \triangle CFE$,
+\[\frac{EF}{CD} = \frac{CE}{BD} \implies EF = \frac{b\sqrt{154}}{7} = b\sqrt{\frac{22}{7}}.\]
+Misalkan $O$ pusat setengah lingkaran besar. Diameternya $2R + 2b$, sehingga $OF = 11 + b$ dan $OE = 11$. Dari $\triangle OEF$,
+\[(11 + b)^2 = 11^2 + \frac{22}{7}b^2 \implies 22b = \frac{15}{7}b^2 \implies b = \frac{154}{15}.\]
+Jadi $a = 2b = \frac{308}{15} = 20\frac{8}{15}$ satuan.
 \end{solution}

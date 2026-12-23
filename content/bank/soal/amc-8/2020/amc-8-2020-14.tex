@@ -19,16 +19,17 @@
 There are $20$ cities in the County of Newton. Their populations are shown in the bar chart below. The average population of all the cities is indicated by the horizontal dashed line. Which of the following is closest to the total population of all $20$ cities?
 \begin{center}
 \begin{tikzpicture}[scale=0.55]
- \draw[->,thick] (0,0)--(10.5,0);
- \draw[->,thick] (0,0)--(0,9.5);
- \foreach \y in {0,2,4,6,8} \node[left,font=\small] at (0,\y) {$\y000$};
  \foreach \i/\h in {1/8.75,2/3.8,3/5,4/2.9,5/6.4,6/7.5,7/4.1,8/1.4,9/2.6,10/1.47,11/2.6,12/7.1,13/4.07,14/7.5,15/7,16/8.1,17/1.9,18/1.6,19/5.85,20/5.75}{
  \fill[gbB!20] (\i*0.5,0) rectangle (\i*0.5+0.4,\h);
  \draw[thick] (\i*0.5,0) rectangle (\i*0.5+0.4,\h);
  }
- \draw[thick,gbA,dashed] (0,4.75)--(10.5,4.75);
+ \draw[->,thick] (0,0)--(11,0);
+ \draw[->,thick] (0,0)--(0,9.5);
+ \node[left,font=\small] at (0,0) {$0$};
+ \foreach \y in {2,4,6,8} \node[left,font=\small] at (0,\y) {$\y000$};
+ \draw[thick,gbA,dashed] (0,4.75)--(11,4.75);
  \node at (5.2,-0.7) {Cities};
- \node[rotate=90] at (-0.9,4.5) {Population};
+ \node[rotate=90] at (-2.4,4.5) {Population};
 \end{tikzpicture}
 \end{center}
 \choices{$65{,}000$}{$75{,}000$}{$85{,}000$}{$95{,}000$}{$105{,}000$}

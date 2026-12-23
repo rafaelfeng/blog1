@@ -1,6 +1,6 @@
 % ---
 % id: logika-ui-2011-penyisihan-21
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: Logika UI 2011 Penyisihan/21
 %   kompetisi: Logika UI
@@ -12,19 +12,21 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-logika-ui-2011-i-85vi/LOGIKA UI 2011.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - rumus
-%   - gambar
 % asli: content/bank/masuk/2026-12-17-logika-ui-2011-i-85vi/asli/logika-ui-2011-penyisihan-21.txt
 % ---
 \begin{problem}
-Pada segitiga $ABC$, garis yang membagi $2$ sama besar sudut $ABC$ dan garis yang membagi $2$ sama besar sudut $ACB$ berpotongan di titik $O$. Melalui $O$ dibuat garis sejajar dengan $BC$ yang memotong $AB$ di $M$ dan $AC$ di $N$. Jika panjang $AB = 12$ satuan panjang, $BC = 24$ satuan panjang, dan $AC = 18$ satuan panjang, maka keliling segitiga $AMN$ adalah .... satuan panjang.
-
+Pada segitiga $ABC$, garis yang membagi dua sama besar sudut $ABC$ dan garis yang membagi dua sama besar sudut $ACB$ berpotongan di titik $O$. Melalui $O$ dibuat garis sejajar dengan $BC$ yang memotong $AB$ di $M$ dan $AC$ di $N$. Jika panjang $AB = 12$ satuan panjang, $BC = 24$ satuan panjang, dan $AC = 18$ satuan panjang, maka keliling segitiga $AMN$ adalah \dots\ satuan panjang.
 \choices{$40$}{$42$}{$30$}{$32$}{$35$}
 \end{problem}
 
 \begin{solution}
-\includegraphics{masuk/2026-12-17-logika-ui-2011-i-85vi/logika-ui-2011-9.svg}
-
-Misalkan $AD$ adalah garis tinggi dari segitig $a ABC$ dan memotong $MN$ di titik $E$. Perhatikan bahwa $AMN$ dan $ABC$ adalah dua segitiga yang sebangun. Karena $BO$ dan $OC$ adalah garis bagi, maka $O$ adalah titik pusat lingkaran dalam. Misalkan titik $F$ pada $BC$ sehingga OF tegak lurus $AB$, maka panjang OF adalah panjang jari-jari lingkaran dalam. Luas segitiga $ABC$ adalah $\sqrt{27\times 15\times 9\times 3} = 27\sqrt{15}$. Sehingga panjang jari-jari lingkaran dalam adalah $(27\sqrt{15})/27 = \sqrt{15} $. Jadi, $ED = OF = \sqrt{15}$. Karena luas segitiga $ABC$ adalah $27\sqrt{15}$, maka panjang $AD$ adalah $(2 \times 27\sqrt{15}_{\frac{5}{4}} )/24 = \frac{9}{4}\sqrt{15}$, dengan demikian $AE = AD - ED = \sqrt{15}$. Sehingga, perbandingan tinggi kedua segitiga adalah $AE : AD = 5 : 9$. Jadi, keliling segitiga $AMN$ adalah $5/9 \times keliling ABC = 5/9 \times 54 = 30$.
+\begin{center}
+\begin{tikzpicture}[scale=0.27]
+\coordinate (A) at (8.25,8.714); \coordinate (B) at (0,0); \coordinate (C) at (24,0); \coordinate (O) at (9,3.873); \coordinate (M) at ($(B)!0.44444!(A)$); \coordinate (N) at ($(C)!0.44444!(A)$);
+\draw[thick] (A) -- (B) -- (C) -- cycle; \draw[thick] (M) -- (N); \draw (B) -- (O) -- (C);
+\node[above] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[below right] at (C) {$C$}; \node[above right] at (O) {$O$}; \node[above left] at (M) {$M$}; \node[above right] at (N) {$N$};
+\end{tikzpicture}
+\end{center}
+Karena $MN \parallel BC$, maka $\angle MOB = \angle OBC = \angle MBO$, sehingga $MO = MB$. Dengan cara yang sama, $NO = NC$. Jadi keliling segitiga $AMN$ adalah
+\[AM + MO + ON + NA = AM + MB + NC + NA = AB + AC = 12 + 18 = 30.\]
 \end{solution}
