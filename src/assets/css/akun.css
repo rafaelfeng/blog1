@@ -58,6 +58,7 @@
 
 /* time left for visitors */
 body[data-tamu] .footer { padding-bottom: 96px; }
+@media (max-width: 900px) { body[data-tamu] .bk-filter-toggle { bottom: 92px; } } /* above the bar of the visitor */
 .ag-pita { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: center; padding: 9px 16px; background: var(--biru); color: #fff; font-size: .95rem; }
 .ag-pita a:not(.btn) { color: #fff; }
 .ag-pita .btn { background: #fff; color: var(--ink); padding: 5px 14px; }

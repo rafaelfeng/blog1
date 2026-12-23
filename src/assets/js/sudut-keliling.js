@@ -34,7 +34,7 @@
     var A = di(s.A, R), B = di(s.B, R), C = di(s.C, R), b = busur(s), pusat = b.besar, keliling = pusat / 2;
     var ca = arah(C, A), cb = arah(C, B), mulai = mod(cb - ca) <= 180 ? ca : cb;
     var tengahC = (mulai + keliling) - keliling / 2, tengahO = b.mulai + pusat / 2;
-    var labelC = { x: C.x + 58 * Math.cos(tengahC * Math.PI / 180), y: C.y - 58 * Math.sin(tengahC * Math.PI / 180) };
+    var labelC = { x: C.x + 60 * Math.cos(tengahC * Math.PI / 180), y: C.y - 60 * Math.sin(tengahC * Math.PI / 180) };
     var labelO = di(tengahO, 50);
     var teks = pusat === 180
       ? 'AB melalui pusat lingkaran, jadi sudut di C siku-siku.'
@@ -48,6 +48,7 @@
       jari: 'M' + p(A) + 'L' + p(O) + 'L' + p(B),
       busur: lengkung(O, R, b.mulai, pusat),
       sudutC: lengkung(C, 34, mulai, keliling),
+      juring: 'M' + p(C) + 'L' + lengkung(C, 88, mulai, keliling).slice(1) + 'Z', // the angle, marked with a highlighter
       sudutO: lengkung(O, 24, b.mulai, pusat),
       keliling: derajat(keliling), pusat: derajat(pusat), teks: teks,
     };
@@ -62,7 +63,7 @@
     return '<figure class="sdt" data-sudut>' +
       '<svg viewBox="0 0 460 396" fill="none" stroke="currentColor" role="group" aria-label="Lingkaran dengan sudut keliling ACB dan sudut pusat AOB">' +
       '<circle class="sdt-lingkaran" cx="' + O.x + '" cy="' + O.y + '" r="' + R + '"/>' +
-      '<path class="sdt-busur" data-d="busur" d="' + g.busur + '"/><path class="sdt-jari" data-d="jari" d="' + g.jari + '"/>' +
+      '<path class="sdt-juring" data-d="juring" d="' + g.juring + '"/><path class="sdt-busur" data-d="busur" d="' + g.busur + '"/><path class="sdt-jari" data-d="jari" d="' + g.jari + '"/>' +
       '<path class="sdt-segitiga" data-d="segitiga" d="' + g.segitiga + '"/>' +
       '<path class="sdt-sudut" data-d="sudutC" d="' + g.sudutC + '"/><path class="sdt-sudut" data-d="sudutO" d="' + g.sudutO + '"/>' +
       '<circle class="sdt-pusat" cx="' + O.x + '" cy="' + O.y + '" r="4"/>' +
@@ -78,7 +79,7 @@
     var s = { A: AWAL.A, B: AWAL.B, C: AWAL.C }, jalan = 0;
     function lukis() {
       var g = gambar(s);
-      ['busur', 'jari', 'segitiga', 'sudutC', 'sudutO'].forEach(function (k) { svg.querySelector('[data-d="' + k + '"]').setAttribute('d', g[k]); });
+      ['juring', 'busur', 'jari', 'segitiga', 'sudutC', 'sudutO'].forEach(function (k) { svg.querySelector('[data-d="' + k + '"]').setAttribute('d', g[k]); });
       ['A', 'B', 'C', 'c', 'o'].forEach(function (k) { var x = svg.querySelector('[data-l="' + k + '"]'); x.setAttribute('x', n(g.label[k].x)); x.setAttribute('y', n(g.label[k].y)); });
       svg.querySelector('[data-l="c"]').textContent = g.keliling;
       svg.querySelector('[data-l="o"]').textContent = g.pusat;
