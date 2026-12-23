@@ -81,6 +81,15 @@
     list: function (path) {
       return Store.api('/contents/' + encodeURI(path) + '?ref=' + encodeURIComponent(CONFIG.branch));
     },
+    // every file under a folder, in one request: { path: blob sha }
+    tree: function (dir) {
+      return Store.api('/git/trees/' + encodeURIComponent(CONFIG.branch + ':' + dir) + '?recursive=1').then(function (j) {
+        var out = {};
+        j.tree.forEach(function (x) { if (x.type === 'blob') out[dir + '/' + x.path] = x.sha; });
+        if (j.truncated) out = null;   // too large to list: the caller must not take a missing file for a deleted one
+        return out;
+      });
+    },
     // sha = the version the edit started from (null for a new file). GitHub refuses
     // the save if someone else changed the file meanwhile.
     write: function (path, text, sha, message) {
@@ -89,7 +98,8 @@
         body: { message: message, content: b64encode(text), branch: CONFIG.branch, sha: sha || undefined },
       }).then(function (j) { return { sha: j.content.sha, commit: j.commit }; });
     },
-    // several files in ONE commit (Git Data API). files: [{ path, text }, { path, base64 } or { path, delete: true }]
+    // several files in ONE commit (Git Data API). files: [{ path, text }, { path, base64 }, { path, delete: true }
+    // or { path, sha } (a blob already in the repository, to put a deleted file back)]
     commitFiles: function (files, message) {
       // Text goes straight into the tree (one request for any number of files); only binary
       // files (PDF) need a blob first. If master moved meanwhile (the Masukan Action or another
@@ -97,6 +107,7 @@
       var ref = '/git/ref/heads/' + encodeURIComponent(CONFIG.branch);
       var blobs = Promise.all(files.map(function (f) {
         if (f.delete) return { path: f.path, mode: '100644', type: 'blob', sha: null };
+        if (f.sha) return { path: f.path, mode: '100644', type: 'blob', sha: f.sha };
         if (f.base64 === undefined) return { path: f.path, mode: '100644', type: 'blob', content: f.text };
         return Store.api('/git/blobs', { method: 'POST', body: { content: f.base64, encoding: 'base64' } })
           .then(function (b) { return { path: f.path, mode: '100644', type: 'blob', sha: b.sha }; });
