@@ -133,7 +133,6 @@ function bookFeaturePage({ site, book }) {
 
   const body = `
   <section class="fp-hero">
-    <div class="latar-hero" aria-hidden="true"><img src="assets/img/latar.svg" alt="" decoding="async"></div>
     <div class="fp-hero-band">
       <div class="container fp-hero-inner">
         <div class="fp-hero-text">
@@ -308,7 +307,7 @@ function chapterPage({ site, book, chapter, prev, next }) {
     bodyClass: 'chapter-page',
     body: `<nav class="crumbs"><a href="${rel}buku.html">Buku</a> › <a href="../index.html">${e(book.title)}</a>${chapter.part ? ` › ${e(chapter.part)}` : ''}</nav>
     <header class="bab-head">
-      <div class="bab-head-text"><span class="bab-label">BAB</span><h1>${e(chapter.title)}</h1></div>
+      <div class="bab-head-text"><span class="bab-label">Bab</span><h1>${e(chapter.title)}</h1></div>
       <span class="bab-num">${chapter.number}</span>
     </header>
     ${babTabs(chapter, 'latihan')}
@@ -360,12 +359,12 @@ function materiPage({ site, book, chapter, prev, next }) {
     bodyClass: 'chapter-page materi-page',
     body: `<nav class="crumbs"><a href="${rel}buku.html">Buku</a> › <a href="../index.html">${e(book.title)}</a>${chapter.part ? ` › ${e(chapter.part)}` : ''}</nav>
     <header class="bab-head">
-      <div class="bab-head-text"><span class="bab-label">BAB</span><h1>${e(chapter.title)}</h1></div>
+      <div class="bab-head-text"><span class="bab-label">Bab</span><h1>${e(chapter.title)}</h1></div>
       <span class="bab-num">${chapter.number}</span>
     </header>
     ${babTabs(chapter, 'materi')}
-    ${toc ? `<nav class="materi-toc"><span class="materi-toc-label">Isi bab</span><ol>${toc}</ol></nav>` : ''}
-    <article class="materi">${chapter.materiHtml}</article>
+    <div class="materi-tata">${toc ? `<nav class="materi-toc"><span class="materi-toc-label">Isi bab</span><ol>${toc}</ol></nav>` : ''}
+    <article class="materi">${chapter.materiHtml}</article></div>
     <p class="materi-next"><a class="btn" href="index.html">Lanjut ke Latihan Soal (${chapter.problems.length}) ›</a></p>
     <nav class="prevnext">
       ${prev ? `<a href="../${prev.slug}/materi.html">‹ Bab ${prev.number} ${e(prev.title)}</a>` : '<span></span>'}
@@ -483,7 +482,7 @@ function printPage({ site, book, rel, heading, chapterNumber, items, backHref })
     <div class="sheet">
       <div class="pp-running"><span>${e(book.title)}</span><span>${e(heading)}</span></div>
       <header class="bab-head">
-        <div class="bab-head-text">${chapterNumber ? '<span class="bab-label">BAB</span>' : ''}<h1>${e(heading)}</h1></div>
+        <div class="bab-head-text">${chapterNumber ? '<span class="bab-label">Bab</span>' : ''}<h1>${e(heading)}</h1></div>
         ${chapterNumber ? `<span class="bab-num">${chapterNumber}</span>` : ''}
       </header>
       <h2 class="section-title"><span class="section-num">${chapterNumber || '★'}</span>Latihan Soal</h2>
@@ -501,6 +500,21 @@ function printPage({ site, book, rel, heading, chapterNumber, items, backHref })
   });
 }
 
+// Pages to log in and to sign up: what an account gives, next to the form (only on wide screens).
+function denganSisi(site, kartu) {
+  if (!site.server) return kartu;
+  const isi = [
+    ['Seluruh bank soal', 'tanpa batas waktu harian'],
+    ['Solusi dan penyelesaian', 'terbuka di setiap soal yang sudah ada solusinya'],
+    site.rencana && ['Dasbor dan rencana 12 minggu', 'kemajuanmu tersimpan di semua perangkat'],
+    site.kontes && ['Kontes online', 'dengan papan skor dan sertifikat'],
+  ].filter(Boolean).map(([a, b]) => `<li><strong>${a}</strong> ${b}</li>`).join('');
+  return `<div class="masuk-tata"><aside class="masuk-sisi">
+      <svg viewBox="0 0 200 116" width="200" height="116" aria-hidden="true"><path class="j" d="M14 104H114A100 100 0 0 0 64 17.4Z"/><path class="k" d="M74 0L14 104H190"/></svg>
+      <h2>Satu akun gratis</h2><ul>${isi}</ul></aside>
+    ${kartu}</div>`;
+}
+
 function loginPage({ site }) {
   const jual = site.kelas && site.kelas.aktif;
   return layout({
@@ -508,7 +522,7 @@ function loginPage({ site }) {
     rel: '',
     title: 'Masuk',
     bodyClass: 'login-page',
-    body: `<section class="login-card">
+    body: denganSisi(site, `<section class="login-card">
       <h1>Masuk</h1>
       <p>${site.server ? 'Dengan akun gratis kamu bisa membuka seluruh bank soal, melihat solusinya, dan ikut kontes.' : jual ? 'Untuk pemilik buku (Kelas 1 dan Kelas 2) dan guru. Setelah masuk, isi buku sesuai kelas Anda terbuka di situs ini.' : 'Jawaban dan penyelesaian terbuka setelah Anda masuk dengan akun guru.'}</p>
       <div class="login-sudah" data-login-sudah hidden>
@@ -533,7 +547,7 @@ function loginPage({ site }) {
       </form>
       ${site.server ? `<p class="akun-actions"><a class="btn btn-ghost" href="daftar.html" data-bawa-next>Daftar gratis</a> <a href="sandi.html">Lupa kata sandi?</a></p>
       <p class="login-note">Guru dan pembeli buku lama bisa tetap masuk dengan nama penggunanya. Kamu tetap masuk di perangkat ini sampai menekan Keluar; di komputer bersama, jangan lupa keluar.</p>` : `<p class="login-note">Akun dibuat oleh admin setelah pembayaran diperiksa${jual ? '. Belum punya? <a href="beli.html">Beli buku</a>' : ''}. Anda tetap masuk di perangkat ini sampai Anda keluar; di komputer bersama, jangan lupa keluar.</p>`}
-    </section>`,
+    </section>`),
   });
 }
 
@@ -756,7 +770,7 @@ function practicePage({ site, book }) {
   });
 }
 
-module.exports = {
+module.exports = { denganSisi,
   pdfBlock,
   buyPage,
   pdfButton, bookListPage,
