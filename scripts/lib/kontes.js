@@ -70,6 +70,17 @@
     });
   }
 
+  // How many scores fall in each range, at most 8 ranges: [{ a: from, b: to, n: count }]. With negative
+  // marks the first range starts below 0.
+  function sebaran(nilai, maks) {
+    var rendah = Math.min.apply(null, [0].concat(nilai)), lebar = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000].filter(function (w) { return (maks - rendah + 1) / w <= 8; })[0] || Math.ceil((maks - rendah + 1) / 8);
+    var awal = Math.floor(rendah / lebar) * lebar, kel = [];
+    for (var a = awal; a <= maks; a += lebar) kel.push({ a: a, b: Math.min(maks, a + lebar - 1), n: 0 });
+    nilai.forEach(function (x) { kel[Math.min(kel.length - 1, Math.floor((x - awal) / lebar))].n++; });
+    return kel;
+  }
+  function median(nilai) { var u = nilai.slice().sort(function (a, b) { return a - b; }), i = u.length >> 1; return u.length % 2 ? u[i] : (u[i - 1] + u[i]) / 2; }
+
   // 3725000 ms -> "1:02:05"; rounded up, so 0:00 means really over
   function jam(ms) {
     var s = Math.max(0, Math.ceil(ms / 1000));
@@ -93,13 +104,13 @@
   function jumlahSoal(k) { return [k.isian && k.isian + ' isian', k.uraian && k.uraian + ' uraian'].filter(Boolean).join(' + '); }
   function aturan(k, server) {
     return [
-      k.durasi ? 'Waktu kerja ' + lama(k.durasi) + ', dihitung sejak kamu menekan tombol mulai, dan tidak bisa dihentikan sementara.' : 'Jawaban bisa diubah sampai kontes ditutup.',
-      'Kontes ditutup ' + waktu(k.selesai) + ', walaupun waktu kerjamu belum habis.',
+      k.durasi ? 'Waktu pengerjaan ' + lama(k.durasi) + ', dihitung sejak kamu menekan tombol mulai, dan tidak bisa dihentikan sementara.' : 'Jawaban bisa diubah sampai kontes ditutup.',
+      'Kontes ditutup ' + waktu(k.selesai) + ', walaupun waktumu belum habis.',
       k.isian ? 'Tulis jawaban isian sebagai angka eksak, misalnya 12, -3/4, atau 2√3.' : '',
       k.uraian ? (server ? 'Soal uraian dikerjakan di kertas. Foto jawabanmu, lalu unggah di ruang kontes' + (k.unggah ? ' atau paling lambat ' + k.unggah + ' menit setelah kamu mengumpulkan.' : ' sebelum waktumu habis.') : 'Soal uraian dikerjakan di kertas dan tidak masuk nilai otomatis.') : '',
       server ? 'Jawaban tersimpan di server selama kamu mengetik. Jika koneksi putus, buka lagi ruang kontes dan lanjutkan; waktu tetap berjalan.' : '',
     ].concat(k.aturan || []).filter(Boolean);
   }
 
-  return { waktu: waktu, lama: lama, jumlahSoal: jumlahSoal, aturan: aturan, status: status, batas: batas, kanon: kanon, terbaca: terbaca, bahanHash: bahanHash, nilai: nilai, penghargaan: penghargaan, peringkat: peringkat, jam: jam };
+  return { waktu: waktu, lama: lama, jumlahSoal: jumlahSoal, aturan: aturan, status: status, batas: batas, kanon: kanon, terbaca: terbaca, bahanHash: bahanHash, nilai: nilai, penghargaan: penghargaan, peringkat: peringkat, sebaran: sebaran, median: median, jam: jam };
 });

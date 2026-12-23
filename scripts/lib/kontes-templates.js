@@ -1,5 +1,7 @@
 // Contest pages. Behaviour is in src/assets/js/kontes.js, looks in src/assets/css/kontes.css.
-//   kontes/index.html          every contest: running, upcoming, finished
+//   kontes/index.html          running and upcoming contests
+//   kontes/lalu.html           finished contests
+//   kontes/peringkat.html      season table; kontes/saya.html: own contests (both need the server)
 //   kontes/<slug>/index.html   schedule, rules, start button; afterwards own result, solutions, scoreboard
 //   kontes/<slug>/ruang.html   the contest room: problems, answers, clock
 // The text is written for the moment of the build; the script updates whatever depends on
@@ -32,6 +34,7 @@ function halaman({ site, rel, title, cls = '', body, data = null }) {
     ${data ? `<script type="application/json" data-kontes>${json(data)}</script>` : ''}
     <script src="${rel}assets/js/aman.js" defer></script>
     <script src="${rel}assets/js/konteslib.js" defer></script>
+    <script src="${rel}assets/js/kontes-hasil.js" defer></script>
     <script src="${rel}assets/js/kontes.js" defer></script>`,
   });
 }
@@ -44,36 +47,78 @@ function dataKontes(k) {
   };
 }
 
-// ------------------------------------------------------------------ list
-function indexPage({ site, daftar, now }) {
-  const kartu = (k) => `<li class="kt-card" data-kartu data-mulai="${k.mulai}" data-selesai="${k.selesai}">
-      <div>
-        <p class="kt-card-top">${pil(k, now)}<span class="mono-dim">${JENIS[k.jenis]}</span></p>
-        <h3><a href="${e(k.slug)}/index.html">${e(k.nama)}</a></h3>
-        <p class="kt-card-desc">${e(k.deskripsi)}</p>
-      </div>
-      <dl class="kt-facts">
-        <div><dt>Mulai</dt><dd>${waktu(k.mulai)}</dd></div>
-        <div><dt>Ditutup</dt><dd>${waktu(k.selesai)}</dd></div>
-        <div><dt>Waktu kerja</dt><dd>${lama(k)}</dd></div>
-        <div><dt>Soal</dt><dd>${jumlahSoal(k)}</dd></div>
-      </dl>
-    </li>`;
-  const grup = [['jalan', 'Sedang berlangsung'], ['nanti', 'Akan datang'], ['selesai', 'Sudah selesai']].map(([s, judul]) => {
-    const isi = daftar.filter((k) => Kontes.status(k, now) === s);
-    return `<section class="kt-grup" data-grup="${s}"${isi.length ? '' : ' hidden'}><h2>${judul}</h2><ol class="kt-list">${isi.map(kartu).join('\n')}</ol></section>`;
-  }).join('\n');
-  return halaman({
-    site, rel: '../', title: 'Kontes', cls: 'kontes-daftar',
-    body: `<nav class="mono-crumbs"><a href="../index.html">Beranda</a><span>/</span><span class="here">Kontes</span></nav>
-    <h1 class="bk-title">Kontes online</h1>
-    <p class="bk-lead">Kerjakan soal dengan waktu terbatas, kirim jawabanmu, lalu pelajari pembahasannya.</p>
-    <p class="kt-muat" data-muat role="status"${site.server ? '' : ' hidden'}>Memuat kontes terbaru…</p>
-    <p class="muted" data-kosong${daftar.length || site.server ? ' hidden' : ''}>Belum ada kontes. Kontes berikutnya akan muncul di sini.</p>
-    ${grup}
-    ${site.server ? '<p class="muted">Punya sertifikat kontes? <a href="../sertifikat.html">Periksa keasliannya</a>.</p>' : ''}`,
+// The parts of the section, on every page of it. Without a server there are no accounts to rank.
+const BAGIAN = [['index.html', 'Jadwal'], ['lalu.html', 'Sebelumnya'], ['peringkat.html', 'Peringkat', true], ['saya.html', 'Kontesku', true]];
+function menu(site, rel, kini = '') {
+  return `<nav class="kt-menu" aria-label="Bagian kontes">${BAGIAN.filter((b) => site.server || !b[2]).map(([href, teks]) => `<a href="${rel}kontes/${href}"${href === kini ? ' aria-current="page"' : ''}>${teks}</a>`).join('')}</nav>`;
+}
+const remah = (rel, isi) => `<nav class="mono-crumbs"><a href="${rel}index.html">Beranda</a><span>/</span>${isi}</nav>`;
+
+// ------------------------------------------------------------------ lists
+// Contests of the repository are in the page as data, those made on the site come from the server;
+// kontes-daftar.js draws both.
+function halamanDaftar({ site, daftar, kini, judul, lead, isi, cls = '' }) {
+  const data = daftar.map((k) => ({ slug: k.slug, nama: k.nama, deskripsi: k.deskripsi, jenis: k.jenis, jenjang: k.jenjang, mulai: k.mulai, selesai: k.selesai, hasil: k.hasil, durasi: k.durasi, isian: k.jumlah.isian, uraian: k.jumlah.uraian, repo: true }));
+  return layout({
+    site, rel: '../', title: judul, bodyClass: `tool-page kontes-page kontes-daftar ${cls} clean`,
+    body: `<link rel="stylesheet" href="../assets/css/kontes.css">
+    ${remah('../', kini === 'index.html' ? '<span class="here">Kontes</span>' : `<a href="index.html">Kontes</a><span>/</span><span class="here">${judul}</span>`)}
+    <h1 class="bk-title">${judul}</h1>
+    <p class="bk-lead">${lead}</p>
+    ${menu(site, '../', kini)}
+    ${isi}
+    <noscript><ul>${data.map((k) => `<li><a href="${e(k.slug)}/index.html">${e(k.nama)}</a>, ${waktu(k.mulai)}</li>`).join('')}</ul></noscript>
+    <script type="application/json" data-kontes-daftar>${json(data)}</script>
+    <script src="../assets/js/konteslib.js" defer></script>
+    <script src="../assets/js/kontes-daftar.js" defer></script>`,
   });
 }
+const saring = (cari) => `<div class="kt-saring" data-saring hidden>
+      <div class="kt-chips" data-jenjang role="group" aria-label="Saring menurut jenjang"></div>
+      ${cari ? '<label class="kt-pilihan"><span>Tahun</span><select data-tahun></select></label><label class="kt-cari"><span class="kt-sr">Cari nama kontes</span><input type="search" placeholder="Cari nama kontes" data-kt-cari></label>' : ''}
+    </div>`;
+const muat = (site) => `<p class="kt-muat" data-muat role="status"${site.server ? '' : ' hidden'}>Memuat kontes…</p>`;
+function indexPage({ site, daftar }) {
+  const langkah = [
+    ['Daftar', site.server ? 'Buat akun gratis, lalu tekan Daftar di halaman kontes.' : 'Pilih kontes yang ingin kamu ikuti.'],
+    ['Kerjakan', 'Buka ruang kontes selama jadwalnya. Waktu pengerjaanmu dihitung sejak kamu menekan mulai.'],
+    ['Pelajari hasilnya', 'Lihat nilai, pembahasan, dan papan skor, lalu coba lagi soal yang belum kamu kuasai.'],
+  ];
+  return halamanDaftar({
+    site, daftar, kini: 'index.html', judul: 'Kontes online', cls: 'kontes-jadwal',
+    lead: 'Kerjakan soal dengan waktu terbatas, lihat posisimu, lalu pelajari pembahasannya.',
+    isi: `${muat(site)}
+    <div data-utama></div>
+    ${saring(false)}
+    <div data-kt-daftar="jadwal"></div>
+    <section class="kt-cara" aria-labelledby="kt-cara"><h2 id="kt-cara">Cara ikut</h2><ol>${langkah.map(([a, b]) => `<li><strong>${a}</strong><p>${b}</p></li>`).join('')}</ol></section>
+    ${site.server ? `<p class="muted">Punya sertifikat kontes? <a href="../sertifikat.html">Periksa keasliannya</a>.${site.sewa ? ' Ingin mengadakan kontes? <a href="../sewa.html">Pakai ruang kontes kami</a>.' : ''}</p>` : ''}`,
+  });
+}
+function laluPage({ site, daftar }) {
+  return halamanDaftar({
+    site, daftar, kini: 'lalu.html', judul: 'Kontes sebelumnya',
+    lead: 'Buka soal, pembahasan, dan papan skornya, atau kerjakan lagi sebagai latihan.',
+    isi: `${muat(site)}\n    ${saring(true)}\n    <div data-kt-daftar="lalu"></div>`,
+  });
+}
+
+// ------------------------------------------------------------------ season table, own contests (kontes-saya.js)
+function halamanAkun({ site, kini, judul, lead, bagian }) {
+  return layout({
+    site, rel: '../', title: judul, bodyClass: 'tool-page kontes-page clean',
+    body: `<link rel="stylesheet" href="../assets/css/kontes.css">
+    ${remah('../', `<a href="index.html">Kontes</a><span>/</span><span class="here">${judul}</span>`)}
+    <h1 class="bk-title">${judul}</h1>
+    <p class="bk-lead">${lead}</p>
+    ${menu(site, '../', kini)}
+    <div data-kontes-akun="${bagian}"><p class="kt-muat" role="status">Memuat…</p></div>
+    <script src="../assets/js/konteslib.js" defer></script>
+    <script src="../assets/js/kontes-saya.js" defer></script>`,
+  });
+}
+const peringkatPage = ({ site }) => halamanAkun({ site, kini: 'peringkat.html', judul: 'Peringkat musim', bagian: 'musim', lead: 'Total poin dari semua kontes resmi di situs ini selama setahun. Tiap kontes bernilai paling banyak 100 poin.' });
+const sayaPage = ({ site }) => halamanAkun({ site, kini: 'saya.html', judul: 'Kontesku', bagian: 'saya', lead: 'Kontes yang kamu ikuti, nilaimu, dan sertifikatmu.' });
 
 // ------------------------------------------------------------------ one contest
 const PENGUMUMAN = '<section class="kt-bagian kt-pengumuman" data-pengumuman hidden><h2>Pengumuman</h2><ul class="kt-kabar"></ul></section>';
@@ -82,7 +127,7 @@ function papanSkor(k) {
   const medali = k.medali ? '<th scope="col">Penghargaan</th>' : '';
   return `<section class="kt-bagian" id="papan" data-papan${k.papan.length ? '' : ' hidden'}>
       <h2>Papan skor</h2>
-      <div class="kt-tabel"><table>
+      <div class="kt-tabel kt-tabel-papan"><table>
         <thead><tr><th scope="col">Peringkat</th><th scope="col">Nama</th><th scope="col">Sekolah</th><th scope="col">Nilai</th>${medali}</tr></thead>
         <tbody>${k.papan.map((p) => `<tr><td>${p.rank}</td><td>${e(p.nama)}</td><td>${e(p.sekolah)}</td><td>${p.nilai}</td>${k.medali ? `<td>${p.medali}</td>` : ''}</tr>`).join('')}</tbody>
       </table></div>
@@ -102,33 +147,35 @@ function pembahasan(k) {
       </li>`).join('\n')}</ol>
     </section>`;
 }
+// where the contest is now: kontes.js marks the step (data-tahap)
+const jalur = (k) => `<ol class="kt-jalur" data-jalur>${[['mulai', 'Mulai', k.mulai], ['selesai', 'Ditutup', k.selesai], ...(k.jenis === 'resmi' ? [['hasil', 'Hasil', k.hasil]] : [])].map(([id, teks, t]) => `<li data-tahap="${id}"><strong>${teks}</strong><span>${t ? waktu(t) : ''}</span></li>`).join('')}</ol>`;
+// after the results the page has parts: kontes-hasil.js turns the sections into tabs
+const kepala = ({ status, jenis, jenjang, judul, isi }) => `<header class="kt-head">
+      <p class="kt-card-top">${status}<span class="kt-label">${jenis}</span><span class="kt-label" data-k-jenjang${jenjang ? '' : ' hidden'}>${e(jenjang)}</span></p>
+      ${judul}
+      ${isi}
+    </header>`;
+const badan = ({ k, aturan, fakta }) => `<div data-k-tab></div>
+    <section class="kt-bagian kt-nilai" id="hasil" data-hasil hidden></section>
+    ${pembahasan(k)}
+    ${papanSkor(k)}
+    <section class="kt-bagian" id="statistik" data-statistik hidden><h2>Statistik</h2><div></div></section>
+    <div class="kt-dua" id="info" data-info>
+      <section class="kt-bagian kt-aturan"><h2>Peraturan</h2><ol data-k-aturan>${aturan}</ol></section>
+      <aside class="kt-aksi">
+        <div class="kt-tombol" data-aksi><noscript>Kontes memerlukan JavaScript.</noscript></div>
+        ${jalur(k)}
+        <dl class="kt-facts" data-k-fakta>${fakta}</dl>
+      </aside>
+    </div>`;
 function detailPage({ site, k, now }) {
   const aturan = Kontes.aturan({ ...k, ...k.jumlah, unggah: 10 }, k.server);
   return halaman({
     site, rel: '../../', title: k.nama, cls: 'kontes-detail', data: dataKontes(k),
-    body: `<nav class="mono-crumbs"><a href="../../index.html">Beranda</a><span>/</span><a href="../index.html">Kontes</a><span>/</span><span class="here">${e(k.nama)}</span></nav>
-    <header class="kt-head">
-      <p class="kt-card-top">${pil(k, now)}<span class="mono-dim">${JENIS[k.jenis]}</span></p>
-      <h1 class="bk-title">${e(k.nama)}</h1>
-      ${k.deskripsi ? `<p class="bk-lead">${e(k.deskripsi)}</p>` : ''}
-    </header>
+    body: `${remah('../../', `<a href="../index.html">Kontes</a><span>/</span><span class="here">${e(k.nama)}</span>`)}
+    ${kepala({ status: pil(k, now), jenis: JENIS[k.jenis], jenjang: k.jenjang, judul: `<h1 class="bk-title">${e(k.nama)}</h1>`, isi: k.deskripsi ? `<p class="bk-lead">${e(k.deskripsi)}</p>` : '' })}
     ${k.server ? PENGUMUMAN : ''}
-    <div class="kt-dua">
-      <section class="kt-bagian kt-aturan"><h2>Peraturan</h2><ol>${aturan.map((a) => `<li>${e(a)}</li>`).join('')}</ol></section>
-      <aside class="kt-aksi">
-        <dl class="kt-facts">
-          <div><dt>Mulai</dt><dd>${waktu(k.mulai)}</dd></div>
-          <div><dt>Ditutup</dt><dd>${waktu(k.selesai)}</dd></div>
-          ${k.jenis === 'resmi' ? `<div><dt>Hasil</dt><dd>${waktu(k.hasil)}</dd></div>` : ''}
-          <div><dt>Waktu kerja</dt><dd>${lama(k)}</dd></div>
-          <div><dt>Soal</dt><dd>${jumlahSoal(k)}</dd></div>
-        </dl>
-        <div class="kt-tombol" data-aksi><noscript>Kontes memerlukan JavaScript.</noscript></div>
-      </aside>
-    </div>
-    <section class="kt-bagian kt-nilai" id="hasil" data-hasil hidden></section>
-    ${papanSkor(k)}
-    ${pembahasan(k)}`,
+    ${badan({ k, aturan: aturan.map((a) => `<li>${e(a)}</li>`).join(''), fakta: `<div><dt>Waktu pengerjaan</dt><dd>${lama(k)}</dd></div><div><dt>Soal</dt><dd>${jumlahSoal(k)}</dd></div>` })}`,
   });
 }
 
@@ -149,6 +196,7 @@ function ruangPage({ site, k }) {
       <div class="kt-bar">
         <a class="kt-bar-nama" href="index.html" data-k-nama>${e(k.nama)}</a>
         <span class="kt-simpan mono-dim" data-simpan role="status"></span>
+        <span class="kt-terisi mono-dim" data-terisi></span>
         <span class="kt-jam" role="timer" aria-label="Sisa waktu" data-jam></span>
         <button type="button" class="btn" data-kumpul>Kumpulkan</button>
       </div>
@@ -182,26 +230,13 @@ const DINAMIS = { dinamis: true, server: true, jenis: 'resmi', soalTerbit: false
 function ikutPage({ site }) {
   return halaman({
     site, rel: '../../', title: 'Kontes', cls: 'kontes-detail', data: DINAMIS,
-    body: `<nav class="mono-crumbs"><a href="../../index.html">Beranda</a><span>/</span><a href="../index.html">Kontes</a><span>/</span><span class="here" data-k-nama>Kontes</span></nav>
-    <header class="kt-head">
-      <p class="kt-card-top"><span class="kt-status" data-status="">Memuat</span><span class="mono-dim">Kontes resmi</span></p>
-      <h1 class="bk-title" data-k-nama>Memuat kontes…</h1>
-      <p class="mono-dim" data-k-oleh hidden></p>
+    body: `${remah('../../', '<a href="../index.html">Kontes</a><span>/</span><span class="here" data-k-nama>Kontes</span>')}
+    ${kepala({ status: '<span class="kt-status" data-status="">Memuat</span>', jenis: JENIS.resmi, jenjang: '', judul: '<h1 class="bk-title" data-k-nama>Memuat kontes…</h1>', isi: `<p class="mono-dim" data-k-oleh hidden></p>
       <p class="bk-lead" data-k-deskripsi hidden></p>
-      <p class="kt-galat" data-k-draf hidden>Ini draf. Hanya pengelola yang bisa melihat halaman ini.</p>
-    </header>
+      <p class="kt-galat" data-k-draf hidden>Ini draf. Hanya pengelola yang bisa melihat halaman ini.</p>` })}
     ${PENGUMUMAN}
-    <div class="kt-dua">
-      <section class="kt-bagian kt-aturan"><h2>Peraturan</h2><ol data-k-aturan></ol></section>
-      <aside class="kt-aksi">
-        <dl class="kt-facts" data-k-fakta></dl>
-        <div class="kt-tombol" data-aksi><noscript>Kontes memerlukan JavaScript.</noscript></div>
-      </aside>
-    </div>
-    <section class="kt-bagian kt-nilai" id="hasil" data-hasil hidden></section>
-    ${papanSkor(DINAMIS)}
-    ${pembahasan(DINAMIS)}`,
+    ${badan({ k: DINAMIS, aturan: '', fakta: '' })}`,
   });
 }
 
-module.exports = { indexPage, detailPage, ruangPage, ikutPage, DINAMIS };
+module.exports = { indexPage, laluPage, peringkatPage, sayaPage, detailPage, ruangPage, ikutPage, DINAMIS };

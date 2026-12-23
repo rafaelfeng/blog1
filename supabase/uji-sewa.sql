@@ -159,4 +159,14 @@ select uji.coba('brian@uji', 'masih ada kontes', $$select public.kelola_sewa_hap
 select uji.coba('brian@uji', '', $$select public.kelola_sewa()$$);
 select uji.coba('', '*', $$select * from situs.lembaga$$);
 select uji.coba('ani@uji', '*', $$select * from situs.lembaga$$);
+-- the season table counts the site's own contests, never those of an organizer
+select uji.coba('brian@uji', '', $$select public.kelola_kontes_simpan(uji.kontes('Musim Situs', '-3 days', '-2 days'))$$);
+select uji.coba('ani@uji', '', $$select public.sewa_kontes_simpan('klub-a', uji.kontes('Musim Sewa', '-3 days', '-2 days'))$$);
+update situs.kontes set rilis = true where slug like 'musim-%';
+insert into situs.ikut (slug, id, mulai, batas, kumpul) select k.slug, u.id, k.mulai, k.mulai + interval '1 hour', k.mulai + interval '1 hour' from situs.kontes k, auth.users u where k.slug like 'musim-%' and u.email in ('siswa@uji', 'siswi@uji');
+insert into situs.jawaban (slug, id, no, isi, kanon) select i.slug, i.id, 1, '1', '1' from situs.ikut i join auth.users u on u.id = i.id where i.slug like 'musim-%' and (u.email = 'siswa@uji' or i.slug = 'musim-sewa');
+select uji.sama(uji.nilai('siswa@uji', $$select (x ->> 'kontes') || '/' || (x -> 'papan' -> 0 ->> 'poin') || '/' || (x -> 'papan' -> 0 ->> 'saya') || '/' || (x -> 'papan' -> 1 ->> 'poin') from public.kontes_musim() x$$), '1/12.5/true/0.0', 'season points');
+update situs.ikut set gugur = true where slug = 'musim-situs' and id = (select id from auth.users where email = 'siswi@uji');
+select uji.sama(uji.nilai('siswa@uji', $$select public.kontes_musim() ->> 'peserta'$$), '1', 'a disqualified participant is not in the season');
+select uji.coba('', '*', $$select public.kontes_musim()$$);
 \echo SEMUA LULUS

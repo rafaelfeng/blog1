@@ -273,13 +273,10 @@
       ]);
     }
     function rata(n) { return n.reduce(function (a, b) { return a + b; }, 0) / n.length; }
-    function median(n) { var u = n.slice().sort(function (a, b) { return a - b; }), i = u.length >> 1; return u.length % 2 ? u[i] : (u[i - 1] + u[i]) / 2; }
-    // how many participants per range of scores; at most 8 ranges
+    var median = Lib.median;
+    // how many participants per range of scores
     function sebaran(n, maks) {
-      var rendah = Math.min(0, Math.min.apply(null, n)), lebar = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000].filter(function (w) { return (maks - rendah + 1) / w <= 8; })[0] || Math.ceil((maks - rendah + 1) / 8), awal = Math.floor(rendah / lebar) * lebar, kel = [];
-      for (var a = awal; a <= maks; a += lebar) kel.push({ a: a, b: Math.min(maks, a + lebar - 1), n: 0 });
-      n.forEach(function (x) { kel[Math.min(kel.length - 1, Math.floor((x - awal) / lebar))].n++; });
-      var puncak = Math.max.apply(null, kel.map(function (x) { return x.n; }));
+      var kel = Lib.sebaran(n, maks), puncak = Math.max.apply(null, kel.map(function (x) { return x.n; }));
       return el('table', [el('caption', 'Jumlah peserta menurut nilai', { 'class': 'kt-sr' }), el('tbody', kel.map(function (x) {
         return el('tr', [el('th', x.b > x.a ? x.a + '–' + x.b : String(x.a), { scope: 'row' }), el('td', [el('span', null, { 'class': 'ka-batang', style: 'width:' + (x.n ? Math.max(2, 82 * x.n / puncak) : 0) + '%' }), el('span', String(x.n))], { title: x.n + ' peserta dengan nilai ' + x.a + (x.b > x.a ? ' sampai ' + x.b : '') })]);
       }))], { 'class': 'ka-sebaran' });
@@ -497,7 +494,7 @@
   function hariJam(hari, jam) { return keWib(Date.now() + hari * 86400000).slice(0, 11) + jam; }
   function soalKosong(n) { return Array.apply(null, Array(n)).map(function () { return { isi: '', jawaban: '', bahas: '' }; }); }
   function baru() {
-    return { nama: '', deskripsi: '', penyelenggara: '', sertifikat: true, mulai: hariJam(7, '09:00'), selesai: hariJam(7, '21:00'), hasil: hariJam(14, '19:00'), durasi: 120, unggah: 10,
+    return { nama: '', deskripsi: '', jenjang: '', penyelenggara: '', sertifikat: true, mulai: hariJam(7, '09:00'), selesai: hariJam(7, '21:00'), hasil: hariJam(14, '19:00'), durasi: 120, unggah: 10,
       medali: { emas: '', perak: '', perunggu: '' }, aturan: '', isian: { benar: 1, salah: 0, kosong: 0 }, maks: 7, a: soalKosong(10), b: soalKosong(3) };
   }
   // Changes that were not sent yet are also kept in this browser, in case it closes.
@@ -598,7 +595,7 @@
         else if (untukTerbit && !terbit && s < Date.now()) s_(1, 'Waktu ditutup sudah lewat.');
         if (h < s + (d.b.length ? (Number(d.unggah) || 0) * 60000 : 0)) s_(1, 'Waktu hasil harus setelah kontes ditutup' + (d.b.length ? ' dan waktu unggah foto habis.' : '.'));
       }
-      if (!(Number(d.durasi) >= 0) || Number(d.durasi) % 1) s_(1, 'Waktu kerja harus bilangan bulat menit (0 = tanpa batas per peserta).');
+      if (!(Number(d.durasi) >= 0) || Number(d.durasi) % 1) s_(1, 'Waktu pengerjaan harus bilangan bulat menit (0 = tanpa batas per peserta).');
       var soal = [];
       d.a.forEach(function (q, i) { soal.push({ no: i + 1, jenis: 'isian', benar: Number(d.isian.benar) || 0, salah: Number(d.isian.salah) || 0, kosong: Number(d.isian.kosong) || 0, q: q }); });
       d.b.forEach(function (q, i) { soal.push({ no: d.a.length + i + 1, jenis: 'uraian', benar: Number(d.maks) || 0, salah: 0, kosong: 0, q: q }); });
@@ -615,7 +612,7 @@
       var md = {};
       ['emas', 'perak', 'perunggu'].forEach(function (n) { if (d.medali[n] !== '' && d.medali[n] != null) md[n] = Number(d.medali[n]); });
       if ((md.emas != null && md.perak != null && md.emas < md.perak) || (md.perak != null && md.perunggu != null && md.perak < md.perunggu)) s_(4, 'Batas nilai emas harus paling tinggi, lalu perak, lalu perunggu.');
-      return { salah: salah, p: { slug: slug, terbit: untukTerbit, nama: d.nama, deskripsi: d.deskripsi, penyelenggara: d.penyelenggara, sertifikat: !!d.sertifikat, mulai: m, selesai: s, hasil: h, durasi: Number(d.durasi) || 0, unggah: Number(d.unggah) || 0,
+      return { salah: salah, p: { slug: slug, terbit: untukTerbit, nama: d.nama, deskripsi: d.deskripsi, jenjang: d.jenjang, penyelenggara: d.penyelenggara, sertifikat: !!d.sertifikat, mulai: m, selesai: s, hasil: h, durasi: Number(d.durasi) || 0, unggah: Number(d.unggah) || 0,
         medali: Object.keys(md).length ? md : null, aturan: String(d.aturan).split('\n').map(function (t) { return t.trim(); }).filter(Boolean), naskah: d, soal: soal } };
     }
     var tanda = el('span', terbit ? 'Sudah terbit' : ada ? 'Draf' : 'Belum disimpan', { 'class': 'muted', role: 'status' });
@@ -640,18 +637,21 @@
     var sewa = new URLSearchParams(location.search).has('o'); // rented space: the server fills in the organizer
     var cekSertifikat = el('input', null, { type: 'checkbox', onchange: function () { d.sertifikat = cekSertifikat.checked; ubah(); } });
     cekSertifikat.checked = !!d.sertifikat;
+    var jenjang = el('select', [['', 'Semua jenjang'], ['SD', 'SD'], ['SMP', 'SMP'], ['SMA', 'SMA']].map(function (x) { return el('option', x[1], { value: x[0] }); }), { onchange: function () { d.jenjang = jenjang.value; ubah(); } });
+    jenjang.value = d.jenjang || '';
     var ringkas = el('div'), kotakTinjau = el('div');
     function jadwal() {
       var m = dariWib(d.mulai), s = dariWib(d.selesai);
       ringkas.textContent = isNaN(m) || isNaN(s) || s <= m ? '' : 'Kontes dibuka selama ' + A.sisa(s - m).replace(/:00$/, '').replace(/^(\d+):(\d\d)$/, '$1 jam $2 menit') + (Number(d.durasi) ? '. Setiap peserta mendapat ' + Lib.lama(Number(d.durasi)) + ' sejak menekan mulai' + (s - m > d.durasi * 60000 ? ', kapan saja selama kontes dibuka.' : '.') : '. Semua peserta selesai pada waktu tutup.');
     }
     var waktuBaris = el('div', [masukan('Mulai (WIB)', d, 'mulai', { type: 'datetime-local' }), masukan('Ditutup (WIB)', d, 'selesai', { type: 'datetime-local' }), masukan('Hasil keluar (WIB)', d, 'hasil', { type: 'datetime-local' })], { 'class': 'kk-baris' });
-    var kerja = masukan('Waktu kerja (menit)', d, 'durasi', angka(0, 1), 'Dihitung sejak peserta menekan mulai. 0 = sampai ditutup.');
+    var kerja = masukan('Waktu pengerjaan (menit)', d, 'durasi', angka(0, 1), 'Dihitung sejak peserta menekan mulai. 0 = sampai ditutup.');
     [waktuBaris, kerja].forEach(function (x) { x.addEventListener('input', jadwal); });
     ringkas.className = 'ka-info'; jadwal();
     var info = terkunci ? el('p', 'Sudah ada ' + ada.peserta + ' peserta yang mulai. Teks, kunci, nilai, dan waktu masih bisa diperbaiki. Jumlah soal tidak bisa diubah lagi.', { 'class': 'ka-info' }) : '';
     var L = [
       ['Informasi', [masukan('Nama kontes', d, 'nama', { type: 'text', maxlength: 100, placeholder: 'Kontes Bulanan Januari 2027', 'data-nama': true }), masukan('Keterangan singkat', d, 'deskripsi', { type: 'text', maxlength: 400, placeholder: 'Untuk siapa kontes ini dan apa materinya' }),
+        el('label', [el('span', 'Jenjang'), jenjang, el('small', 'Peserta bisa menyaring jadwal kontes menurut jenjang. Siapa pun tetap boleh ikut.')], { 'class': 'kk-isian' }),
         sewa ? '' : masukan('Penyelenggara', d, 'penyelenggara', { type: 'text', maxlength: 100 }, 'Tampil di halaman kontes dan di sertifikat. Boleh kosong.'),
         masukan('Peraturan tambahan (satu baris, satu peraturan)', d, 'aturan', { rows: 3 }, 'Peraturan waktu, isian, dan unggah foto sudah ditulis otomatis.')]],
       ['Jadwal', [waktuBaris, el('div', [kerja, masukan('Tambahan waktu unggah foto (menit)', d, 'unggah', { type: 'number', min: 0, max: 180, step: 1 }, 'Untuk memotret kertas uraian setelah mengumpulkan.')], { 'class': 'kk-baris' }), ringkas]],
@@ -666,7 +666,7 @@
       var x = salah || susun(true).salah, m = dariWib(d.mulai), s = dariWib(d.selesai), h = dariWib(d.hasil);
       kotakTinjau.replaceChildren.apply(kotakTinjau, [
         x.length ? el('ul', x.map(function (t) { return el('li', [t[1] + ' ', el('button', 'Perbaiki', { type: 'button', 'class': 'linklike', onclick: function () { ke(t[0]); } })]); }), { 'class': 'kk-salah', role: 'alert', tabindex: '-1' }) : el('p', '✓ Semua sudah lengkap.', { 'class': 'ka-siap' }),
-        el('dl', [['Nama', d.nama || '–'], ['Mulai', isNaN(m) ? '–' : Lib.waktu(m)], ['Ditutup', isNaN(s) ? '–' : Lib.waktu(s)], ['Hasil', isNaN(h) ? '–' : Lib.waktu(h)], ['Waktu kerja', Lib.lama(Number(d.durasi) || 0)], ['Soal', Lib.jumlahSoal({ isian: d.a.length, uraian: d.b.length }) || '0'], ['Nilai tertinggi', maksimum.textContent], ['Sertifikat', d.sertifikat ? 'Ya' : 'Tidak']].map(function (y) { return el('div', [el('dt', y[0]), el('dd', y[1])]); }), { 'class': 'kt-facts' }),
+        el('dl', [['Nama', d.nama || '–'], ['Jenjang', d.jenjang || 'Semua jenjang'], ['Mulai', isNaN(m) ? '–' : Lib.waktu(m)], ['Ditutup', isNaN(s) ? '–' : Lib.waktu(s)], ['Hasil', isNaN(h) ? '–' : Lib.waktu(h)], ['Waktu pengerjaan', Lib.lama(Number(d.durasi) || 0)], ['Soal', Lib.jumlahSoal({ isian: d.a.length, uraian: d.b.length }) || '0'], ['Nilai tertinggi', maksimum.textContent], ['Sertifikat', d.sertifikat ? 'Ya' : 'Tidak']].map(function (y) { return el('div', [el('dt', y[0]), el('dd', y[1])]); }), { 'class': 'kt-facts' }),
         el('details', [el('summary', 'Lihat soal seperti peserta'), el('ol', d.a.concat(d.b).map(function (q, i) { return el('li', [el('p', el('span', String(i + 1), { 'class': 'ps-n' }), { 'class': 'kt-soal-head' }), A.html(renderAman(q.isi) || '<p>(kosong)</p>')], { 'class': 'kt-soal' }); }), { 'class': 'kt-soal-list' })]),
         terbit ? '' : el('p', 'Setelah terbit, nama dan jadwal kontes terlihat semua orang. Soal tetap tertutup sampai peserta mulai mengerjakan.', { 'class': 'muted' }),
       ].filter(Boolean));

@@ -109,3 +109,30 @@ test('texts of a contest: kinds of problems and rules', () => {
 test('the name "ikut" is taken by the page of contests made on the site', () => {
   assert.throws(() => require('../lib/kontes-muat').baca('ikut', { nama: 'x' }), /ikut/);
 });
+
+test('statistics: every score falls in one range, also negative and full marks', () => {
+  for (const [nilai, maks] of [[[-10, -1, 0, 9, 10, 54], 54], [[0, 0], 1], [[3, 7.5, 40], 40], [[2500], 2500], [[], 40]]) {
+    const kel = Kontes.sebaran(nilai, maks);
+    assert.ok(kel.length <= 9);
+    assert.strictEqual(kel.reduce((n, k) => n + k.n, 0), nilai.length);
+    assert.strictEqual(kel.at(-1).b, maks);
+  }
+  assert.strictEqual(Kontes.median([3, 1, 2]), 2);
+  assert.strictEqual(Kontes.median([4, 1, 2, 3]), 2.5);
+});
+
+test('level of a contest: SD, SMP, SMA or none', () => {
+  const dasar = { nama: 'Uji', mulai: '2027-01-01T09:00+07:00', selesai: '2027-01-01T11:00+07:00', soal: [{ isi: 'x', jawaban: '1' }] };
+  assert.strictEqual(Muat.baca('uji', { ...dasar, jenjang: 'SMP' }).jenjang, 'SMP');
+  assert.strictEqual(Muat.baca('uji', dasar).jenjang, '');
+  assert.throws(() => Muat.baca('uji', { ...dasar, jenjang: 'TK' }), /jenjang/);
+});
+
+test('without a server the section has no pages that need one', () => {
+  const T = require('../lib/kontes-templates');
+  const site = yaml.load(fs.readFileSync(path.join(__dirname, '../../site.yml'), 'utf8'));
+  const tanpa = T.indexPage({ site: { ...site, server: null }, daftar: [] }), dengan = T.indexPage({ site: { ...site, server: { url: 'https://x.supabase.co', kunci: 'x' } }, daftar: [] });
+  assert.match(tanpa, /class="kt-menu"[\s\S]*lalu\.html/);
+  assert.doesNotMatch(tanpa.match(/class="kt-menu"[\s\S]*?<\/nav>/)[0], /peringkat\.html|saya\.html/);
+  assert.match(dengan.match(/class="kt-menu"[\s\S]*?<\/nav>/)[0], /peringkat\.html[\s\S]*saya\.html/);
+});
