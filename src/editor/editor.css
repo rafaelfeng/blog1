@@ -316,3 +316,19 @@ td.al-l .st-cell { text-align: left; } td.al-c .st-cell { text-align: center; } 
 .logo-name { display: flex; flex-direction: column; gap: 2px; }
 .logo-status { font-size: .8rem; }
 .logo-actions { display: flex; gap: 6px; }
+
+/* several contests in one paste; selecting and deleting many problems */
+.intake-sum { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.intake-komp { margin: 10px 0 0; }
+.intake-file.off .bank-row, .intake-file.off details { opacity: .5; }
+.intake-file-name { display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
+.intake-file summary { cursor: pointer; font-size: .9rem; margin-top: 6px; }
+.item-list li.bank-item { grid-template-columns: auto auto auto 1fr; }
+.item-list li.bank-item .flags { grid-column: 3 / -1; }
+.item-list li.bank-paket { grid-template-columns: auto 1fr auto auto auto; }
+.item-list li input[type=checkbox] { align-self: center; margin: 0; width: 16px; height: 16px; }
+.bank-sel { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 6px 0; font-size: .9rem; }
+.bank-sel.on { position: sticky; top: 46px; z-index: 4; background: var(--manila); padding: 6px 10px; border-radius: 4px; }
+.bank-undo { font-size: .9rem; }
+.bank-undo > div { background: #fff6e0; border-left: 3px solid #b58a2b; padding: 6px 10px; margin: 4px 0; }
+.bank-undo summary { cursor: pointer; color: var(--slate); }
