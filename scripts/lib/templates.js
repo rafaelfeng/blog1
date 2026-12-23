@@ -114,6 +114,7 @@ function header(site, rel, book, nav = '') {
       ${site.kontes ? top('kontes/index.html', 'kontes', 'Kontes') : ''}
       ${latihan}
       ${site.harian ? top('soal-harian/index.html', 'harian', 'Soal harian') : ''}
+      ${site.forum ? top('forum/index.html', 'forum', 'Diskusi') : ''}
       ${buku}
       <a class="teacher-link" href="${rel}login.html" data-login-link>Masuk</a>
       ${site.server ? `<a class="teacher-link ag-daftar" href="${rel}daftar.html" data-login-link>Daftar</a>` : ''}
@@ -130,7 +131,7 @@ function footer(site) {
   return `<footer class="footer"><div class="container">
     <nav class="footer-cols" aria-label="Peta situs">
       ${col('Koleksi soal', site.hasBank ? [link('koleksi/index.html', 'Semua kontes'), ...(site.koleksi || []).map((g) => link(`koleksi/index.html#${encodeURIComponent(g.id)}`, e(g.nama)))] : [])}
-      ${col('Latihan', [site.hasBank && link('bank/index.html', 'Cari soal'), site.rencana && link('rencana/index.html', 'Rencana latihan'), site.hasBank && link('bank/latihan/index.html', 'Buat latihan'), site.harian && link('soal-harian/index.html', 'Soal harian'), site.kontes && link('kontes/index.html', 'Kontes online'), site.sewa && link('sewa.html', 'Adakan kontesmu sendiri')])}
+      ${col('Latihan', [site.hasBank && link('bank/index.html', 'Cari soal'), site.rencana && link('rencana/index.html', 'Rencana latihan'), site.hasBank && link('bank/latihan/index.html', 'Buat latihan'), site.harian && link('soal-harian/index.html', 'Soal harian'), site.kontes && link('kontes/index.html', 'Kontes online'), site.forum && link('forum/index.html', 'Diskusi'), site.sewa && link('sewa.html', 'Adakan kontesmu sendiri')])}
       ${col('Buku', site.bukuSlug ? [...(site.banyakBuku ? [link('buku.html', 'Semua buku'), ...(site.buku || []).map((b) => link(urlBuku(site, b.slug), e(b.title)))] : [link('buku.html', 'Tentang buku'), link(`${site.bukuSlug}/index.html`, 'Daftar bab')]), jual && link('beli.html', site.server ? 'Keanggotaan buku' : 'Beli buku')] : [])}
       ${col('Akun', [site.server && link('daftar.html', 'Daftar gratis'), link('login.html', 'Masuk'), link('akun.html', 'Akun saya'), site.rencana && link('belajar.html', 'Dasbor belajar'), site.rencana && link('simpanan.html', 'Soal tersimpan')])}
     </nav>

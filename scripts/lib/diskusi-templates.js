@@ -1,5 +1,5 @@
 // Discussion under the problems of the bank, error reports, email reminders (docs/diskusi.md).
-// Only shells: src/assets/js/diskusi.js, kelola-diskusi.js and pengingat.js fill them in.
+// Only shells: src/assets/js/utas.js, diskusi.js, kelola-diskusi.js and pengingat.js fill them in.
 'use strict';
 
 const { escapeHtml: e } = require('./tex');
@@ -32,7 +32,7 @@ const kelolaBagian = () => `<h2>Diskusi dan laporan</h2>
 
 function kelolaDiskusiPage({ site }) {
   return layout({
-    site, rel: '', title: 'Kelola diskusi', bodyClass: 'tool-page kelola-page', skrip: ['diskusi.js', 'kelola-diskusi.js'],
+    site, rel: '', title: 'Kelola diskusi', bodyClass: 'tool-page kelola-page', skrip: ['tulisan.js', 'kelola-diskusi.js'],
     body: `${css('')}
     <nav class="crumbs"><a href="index.html">Beranda</a> › <a href="kelola.html">Kelola</a> › Diskusi</nav>
     <h1>Kelola diskusi</h1>
