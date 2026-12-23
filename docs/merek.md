@@ -1,0 +1,46 @@
+# Name, logo and colors
+
+| What | Where |
+| --- | --- |
+| Name, small line under it, slogan in the footer | `title`, `subtitle`, `tagline` at the top of `site.yml` |
+| Logo: header, footer, browser tab | `src/assets/img/logo.svg` |
+| Logo on a phone's home screen (PNG, 180 × 180) | `src/assets/img/logo-180.png` |
+| Logo on certificates | `BUSUR` and `KAKI` in `src/assets/js/sertifikat.js` |
+| Colors | the tokens in `body.situs { ... }` in `src/assets/css/site.css` |
+
+The book titles are separate: `cover` in `site.yml` and the `book.yml` of each book.
+
+After a new name, also change the sender name in Brevo and the mail texts in Supabase
+(`docs/server.md`, part D): those live outside this repository.
+
+## The idea behind the look
+
+*Sudut* means both "corner" and "angle". The logo is an angle of 60 degrees marked with a highlighter; it is also a mountain top and a pair of compasses.
+The site looks like the exercise book of someone who trains for an olympiad: squared paper, ballpoint
+blue (`--biru`) for everything you can press, highlighter yellow (`--kuning`) for what deserves
+attention, white sheets for the problems. Yellow is never used for text on white.
+
+The print pages and the PDFs stay gray like the book, so they print well in black and white.
+
+Letters: Plus Jakarta Sans by Tokotype (open license, `src/assets/font/`). A new font file needs a new
+file name, because browsers keep fonts for a year.
+
+## Header and footer per level
+
+Every page holds all parts; `src/assets/js/peran-awal.js` sets the level on `<html>` before the first
+drawing and `src/assets/css/kerangka.css` hides the rest, so nothing jumps while the login loads.
+
+| Level | Header | Footer |
+| --- | --- | --- |
+| Visitor | Koleksi, Latihan, Kontes, Buku; *Masuk*, *Daftar gratis* | invitation to sign up |
+| Member | *Dasbor* first; menu with initials: account, bookmarks, contests, *Keluar* | on with the dashboard |
+| Book owner | the same, *Buku saya* with the way back to reading and the PDF; yellow ring | book links without the offer to buy |
+| Corrector | extra dark bar: *Koreksi uraian* with the number of waiting sheets | column *Alat kerja* |
+| Organizer | extra bar: their space, its contests, the plans | column *Alat kerja* |
+| Manager | extra bar: orders and members, contests, discussion, tenants, editor, with waiting numbers | column *Alat kerja* |
+
+Somebody with several jobs gets the links of all. Corrector, organizer and the numbers come from the
+server after login and then every 20 minutes (`src/assets/js/peran.js`); a new job shows on the next
+page. This decides only what is shown: the database checks what someone may do.
+
+A new menu entry goes in `scripts/lib/kerangka.js`, with a class such as `u-masuk` for who sees it.

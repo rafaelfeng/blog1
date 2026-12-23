@@ -71,7 +71,7 @@ account opens after the link or the code in it, and "Lupa kata sandi" sends a li
    domain, Brevo puts an address of its own in place of a `gmail.com` sender. Then open *SMTP & API* and
    make an SMTP key.
 2. **Supabase → Authentication → Emails → SMTP Settings**: enable custom SMTP.
-   Sender email: the verified address; sender name: Bank Soal Olimpiade; host `smtp-relay.brevo.com`;
+   Sender email: the verified address; sender name: Sudut Olimpiade; host `smtp-relay.brevo.com`;
    port `587`; username: the SMTP login shown by Brevo; password: the SMTP key. The key belongs only
    here, never in a file or a chat.
 3. **Authentication → Emails → Templates**: paste [`supabase/email/konfirmasi.html`](../supabase/email/konfirmasi.html)

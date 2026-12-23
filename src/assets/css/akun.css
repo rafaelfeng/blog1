@@ -1,6 +1,4 @@
 /* Member pages (scripts/lib/anggota-templates.js, src/assets/js/anggota.js). */
-.topnav .ag-daftar { background: var(--ink); color: #fff; }
-.topnav .ag-daftar:hover { background: var(--ink-2); color: #fff; }
 
 .login-card.ag-lebar { max-width: 620px; }
 .login-card h2 { margin: 26px 0 0; font-size: 1.2rem; }
@@ -21,14 +19,14 @@
 
 /* ---------- account page ---------- */
 .ak-kepala { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; margin: 14px 0 16px; padding: 26px 28px; background: var(--board); color: #fff; border-radius: var(--r); }
-.ak-inisial { flex: none; display: grid; place-items: center; width: 68px; height: 68px; border: 2px solid #8E8C87; border-radius: 50%; font-family: var(--serif); font-size: 1.6rem; }
+.ak-inisial { flex: none; display: grid; place-items: center; width: 68px; height: 68px; border: 2px solid #8C9AD0; border-radius: 50%; font-family: var(--serif); font-size: 1.6rem; }
 .ak-siapa { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
 .situs .ak-kepala h1 { margin: 0; color: #fff; }
-.ak-siapa p { margin: 4px 0 0; color: #CFCDC8; font-size: .95rem; }
+.ak-siapa p { margin: 4px 0 0; color: #C3CDEB; font-size: .95rem; }
 .ak-kepala .akun-actions { margin: 0; }
 .ak-kepala .btn { background: #fff; color: var(--ink); }
-.ak-kepala .btn-ghost { background: transparent; color: #fff; border-color: #8E8C87; }
-.ak-kepala .btn:hover { background: #E9E7E2; color: var(--ink); }
+.ak-kepala .btn-ghost { background: transparent; color: #fff; border-color: #8C9AD0; }
+.ak-kepala .btn:hover { background: #E9EEFD; color: var(--ink); }
 .akun-page main section > h2 { margin: 36px 0 14px; font-size: 1.5rem; }
 .ak-angka { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; margin: 0 0 16px; overflow: hidden; background: var(--rule); border: 1px solid var(--rule); border-radius: var(--r); }
 .ak-angka > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 16px 20px; background: var(--card); }
@@ -38,17 +36,17 @@
 .ak-rak, .ak-jalan, .ak-kontes { list-style: none; margin: 0; padding: 0; }
 .ak-rak { display: grid; gap: 14px; }
 .ak-buku { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 26px; align-items: center; padding: 22px 24px; background: var(--card); border: 1px solid var(--rule); border-radius: var(--r); }
-.ak-buku img { width: 100%; height: auto; border: 1px solid var(--rule); box-shadow: 0 12px 26px -14px rgba(0, 0, 0, .45); }
-.ak-buku h3 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 1.4rem; color: var(--ink); }
+.ak-buku img { width: 100%; height: auto; border: 1px solid var(--rule); box-shadow: 0 12px 26px -14px rgba(18, 26, 62, .45); }
+.ak-buku h3 { margin: 0; font-family: var(--serif); font-weight: var(--tebal, 600); font-size: 1.4rem; color: var(--ink); }
 .ak-buku p { margin: 4px 0 0; }
 .ak-buku .akun-actions { margin-top: 16px; gap: 10px 14px; }
-.situs .ak-buku .ak-status { display: inline-block; margin-top: 10px; padding: 4px 12px; border-radius: 999px; background: #ECEAE5; color: var(--ink-2); font-size: .88rem; font-weight: 700; }
+.situs .ak-buku .ak-status { display: inline-block; margin-top: 10px; padding: 4px 12px; border-radius: 999px; background: #E9EEFD; color: var(--ink-2); font-size: .88rem; font-weight: 700; }
 .situs .ak-buku .ak-status.punya { background: #DDEBDF; color: #1F5A2E; }
 .ak-maju { display: grid; gap: 6px; max-width: 340px; margin-top: 14px; font-size: .88rem; }
 
 .ak-jalan { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
 .ak-jalan a { display: block; height: 100%; padding: 16px 20px; background: var(--card); border: 1px solid var(--rule); border-radius: var(--r); color: var(--ink-3); font-size: .92rem; text-decoration: none; }
-.ak-jalan a:hover { border-color: var(--ink-3); }
+.ak-jalan a:hover { border-color: var(--biru); }
 .ak-jalan strong { display: block; color: var(--ink); font-size: 1.02rem; }
 .ak-kontes { background: var(--card); border: 1px solid var(--rule); border-radius: var(--r); }
 .ak-kontes li { display: flex; flex-wrap: wrap; gap: 2px 16px; padding: 14px 20px; }
@@ -59,8 +57,8 @@
 .situs .ak-atur .login-card { max-width: 640px; margin: 0; padding: 0 20px 20px; border: 0; box-shadow: none; }
 
 /* time left for visitors */
-body[data-tamu] { padding-bottom: 64px; }
-.ag-pita { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: center; padding: 9px 16px; background: var(--ink); color: #fff; font-size: .95rem; }
+body[data-tamu] .footer { padding-bottom: 96px; }
+.ag-pita { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: center; padding: 9px 16px; background: var(--biru); color: #fff; font-size: .95rem; }
 .ag-pita a:not(.btn) { color: #fff; }
 .ag-pita .btn { background: #fff; color: var(--ink); padding: 5px 14px; }
 @media print { .ag-pita { display: none; } }
@@ -69,7 +67,7 @@ body[data-tamu] { padding-bottom: 64px; }
 .ag-tabel { overflow-x: auto; margin: 0 0 14px; }
 .ag-tabel table { width: 100%; border-collapse: collapse; background: var(--card); font-size: .94rem; }
 .ag-tabel th, .ag-tabel td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--rule); }
-.ag-tabel th { color: #6B6B67; font-size: .88rem; }
+.ag-tabel th { color: #59638A; font-size: .88rem; }
 .ag-tabel .btn { padding: 6px 12px; font-size: .9rem; }
 .ag-atur { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .ag-atur select, .ag-atur input, .ag-cari { font: inherit; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 4px; background: #fff; }

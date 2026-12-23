@@ -227,7 +227,7 @@ function harianPage({ site, tax, now, byId }) {
     ${olderDays.length ? `<section class="harian-arsip"><h2>Soal hari-hari sebelumnya</h2><ol>${olderDays.map(row).join('')}</ol></section>` : ''}
     ${olderWeeks.length ? `<section class="harian-arsip"><h2>Soal pekan-pekan sebelumnya</h2><ol>${olderWeeks.map(row).join('')}</ol></section>` : ''}
     <p class="harian-more"><a href="${rel}bank/index.html">Jelajahi seluruh bank soal ›</a></p>`;
-  return layout({ site, rel, title: 'Soal harian', nav: 'harian', bodyClass: 'tool-page harian-page', body });
+  return layout({ site, rel, title: 'Soal harian', nav: 'latihan', bodyClass: 'tool-page harian-page', body });
 }
 
 module.exports = { paketKey, bankIndexPage, bankProblemPage, harianPage, tanggalPanjang, JENIS_NAMA };

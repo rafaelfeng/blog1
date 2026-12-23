@@ -27,8 +27,54 @@ test('header: same links at every depth, current section marked, account hooks k
   const a = page({ rel: '../../', nav: 'koleksi' });
   assert.match(a, /href="\.\.\/\.\.\/kontes\/index\.html"/);
   assert.match(a, /<summary class="nav-top" aria-current="true">Koleksi soal/);
-  for (const hook of ['data-login-link', 'data-teacher-badge', 'data-akun-label', 'data-logout', 'data-nav-toggle']) assert.ok(a.includes(hook), hook);
+  for (const hook of ['data-login-link', 'data-akun-label', 'data-logout', 'data-nav-toggle']) assert.ok(a.includes(hook), hook);
   // pages of the online contests do not pass nav
   assert.match(page({ rel: '../', bodyClass: 'tool-page kontes-page clean' }), /kontes\/index\.html" aria-current="page"/);
   assert.doesNotMatch(page({ rel: '../', print: true }), /class="topbar"|class="footer"/);
+});
+
+// --------------------------------------------------------------- who sees which header and footer
+const fs = require('fs');
+const path = require('path');
+function level(akun, peran) {
+  const simpan = { 'pb.akun': akun, 'pb.peran': peran };
+  const html = {}, el = {};
+  const document = {
+    documentElement: { setAttribute: (n, v) => { html[n] = v; } },
+    querySelectorAll: (s) => [el[s] || (el[s] = { getAttribute: (n) => (n === 'data-hitung' ? 'korektor' : 'penyelenggara.html') })],
+  };
+  const window = {};
+  new Function('window', 'document', 'localStorage', fs.readFileSync(path.join(__dirname, '../../src/assets/js/peran-awal.js'), 'utf8'))(window, document, { getItem: (k) => (simpan[k] ? JSON.stringify(simpan[k]) : null) });
+  window.PBPeran(1);
+  return { level: html['data-level'], el };
+}
+test('level of the reader: every kind of account', () => {
+  const a = { v: 2, id: 'X', nama: 'Siti Aminah Putri' };
+  assert.equal(level(null).level, 'tamu');
+  assert.equal(level({ v: 1, id: 'X' }).level, 'tamu');
+  assert.equal(level({ ...a, buku: {} }).level, 'masuk');
+  assert.equal(level({ ...a, buku: { b: { kelas: 2 } } }).level, 'masuk buku');
+  assert.equal(level({ v: 2, u: 'guru1', kelas: 1 }).level, 'masuk buku'); // an account by user name
+  const k = level({ ...a, buku: { b: { kelas: 2 } } }, { u: 'X', korektor: 1, tunggu: { korektor: 120 } });
+  assert.equal(k.level, 'masuk buku korektor alat');
+  assert.equal(k.el['[data-akun-level]'].textContent, 'Korektor');
+  assert.equal(k.el['[data-hitung]'].textContent, '99+');
+  assert.equal(k.el['[data-akun-inisial]'].textContent, 'SA');
+  const o = level(a, { u: 'X', ruang: [{ slug: 'klub' }] });
+  assert.equal(o.level, 'masuk penyelenggara alat');
+  assert.equal(o.el['[data-ruang]'].href, 'penyelenggara.html?o=klub');
+  assert.equal(level({ ...a, pengelola: true }).level, 'masuk pengelola alat');
+  // the saved work of somebody who used this browser before
+  assert.equal(level(a, { u: 'Y', korektor: 1, ruang: [{ slug: 'klub' }] }).level, 'masuk');
+});
+
+test('header and footer hold the parts of every level, and links to work only for those who have it', () => {
+  const html = T.layout({ site: { ...full, server: { url: 'https://x.co', kunci: 'k' }, rencana: {}, sewa: {} }, rel: '', title: 'x', body: '' }).replace(/\{\{ROOT\}\}/g, '');
+  for (const u of ['kelola.html', 'kelola-kontes.html', 'kelola-diskusi.html', 'kelola-sewa.html', 'koreksi.html', 'editor/index.html']) {
+    const n = html.split(`href="${u}"`).length - 1;
+    const aman = html.match(new RegExp(`<(a|li) class="u-(pengelola|korektor)">?(<a )?[^>]*href="${u.replace(/[.]/g, '\\.')}"`, 'g')) || [];
+    assert.ok(n >= 2, u);
+    assert.equal(aman.length, n, u);
+  }
+  assert.ok(html.indexOf('PBPeran()') < html.indexOf('<link rel="stylesheet"'), 'the level is known before the first drawing');
 });

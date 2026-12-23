@@ -243,7 +243,7 @@ function sertifikatPage({ site }) {
 function halaman404({ site }) {
   return `<!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Halaman tidak ditemukan · ${e(site.title)}</title>
-<style>body{font:17px/1.6 Arial,sans-serif;background:#F6F5F2;color:#1B1B1B;display:grid;place-items:center;min-height:100vh;margin:0;padding:20px;box-sizing:border-box}a{color:inherit}</style></head>
+<style>body{font:17px/1.6 Arial,sans-serif;background:#F7F9FF;color:#121A3E;display:grid;place-items:center;min-height:100vh;margin:0;padding:20px;box-sizing:border-box}a{color:inherit}</style></head>
 <body><main><h1>Halaman tidak ditemukan</h1><p>Alamatnya mungkin berubah atau salah ketik.</p><p><a href="/" id="awal">Ke beranda ${e(site.title)}</a></p></main>
 <script>if (/\\.github\\.io$/.test(location.hostname)) document.getElementById('awal').href = '/' + location.pathname.split('/')[1] + '/';</script></body></html>
 `;

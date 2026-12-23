@@ -457,7 +457,7 @@
     var qrSrc = qrUrl ? qrDataUrl(qrUrl) : null;
     var info = {
       running: sheet.querySelector('.pp-running'),
-      footLeft: (document.body.dataset.siteName || 'Bank Soal Olimpiade') + ' · ' + mark,
+      footLeft: (document.body.dataset.siteName || document.title) + ' · ' + mark,
       isBankPrint: isBankPrint,
       qrUrl: qrUrl,
       qrSrc: qrSrc,

@@ -4,6 +4,8 @@
   'use strict';
   var A = window.KontesAlat, Lib = window.KontesLib, el = A.el, kotak = A.$('[data-sertifikat]'), form = A.$('[data-kode-sertifikat]');
   if (!kotak || !window.PBServer) return;
+  // the logo (assets/img/logo.svg), drawn by hand because a PDF cannot hold an SVG file
+  var BUSUR = 'M32 15 L18.5 38.4 A27 27 0 0 0 45.5 38.4 Z', KAKI = 'M13.5 47 L32 15 L50.5 47';
   var LEBAR = 842, TINGGI = 595; // A4 on its side, in points
   function alamat(kode) { return new URL('sertifikat.html?kode=' + encodeURIComponent(kode), location.href).href; }
   function tanggal(t) { return new Date(t).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' }); }
@@ -12,9 +14,9 @@
   // Everything on the paper. The preview (SVG) and the PDF draw the same list. f: b bold serif,
   // s serif, h sans, hb bold sans; a: middle or start; w: widest, smaller letters if it does not fit.
   function rancang(d) {
-    var m = Lib.penghargaan(d.nilai, d.medali), tengah = LEBAR / 2, situs = kotak.getAttribute('data-situs'), g = '#5B5B57', k = '#1B1B1B', isi = [];
+    var m = Lib.penghargaan(d.nilai, d.medali), tengah = LEBAR / 2, situs = kotak.getAttribute('data-situs'), g = '#59638A', k = '#121A3E', b = '#2340D6', isi = [];
     function t(teks, y, s, f, c, x, a, w) { isi.push({ j: 't', t: String(teks), x: x == null ? tengah : x, y: y, s: s, f: f, c: c || k, a: a || 'middle', w: w || 660 }); }
-    isi.push({ j: 'k', x: 22, y: 22, w: LEBAR - 44, h: TINGGI - 44, g: 2.2, c: k }, { j: 'k', x: 29, y: 29, w: LEBAR - 58, h: TINGGI - 58, g: 0.6, c: k });
+    isi.push({ j: 'k', x: 22, y: 22, w: LEBAR - 44, h: TINGGI - 44, g: 2.2, c: b }, { j: 'k', x: 29, y: 29, w: LEBAR - 58, h: TINGGI - 58, g: 0.6, c: b });
     isi.push({ j: 'logo', x: tengah - 21, y: 56, s: 42 });
     t(d.penyelenggara || situs, 122, 13, 'hb');
     t(m ? 'Sertifikat Penghargaan' : 'Sertifikat Peserta', 176, 38, 'b');
@@ -43,14 +45,13 @@
     u('rect', { width: LEBAR, height: TINGGI, fill: '#fff' });
     isi.forEach(function (x) {
       if (x.j === 'k') u('rect', { x: x.x, y: x.y, width: x.w, height: x.h, fill: 'none', stroke: x.c, 'stroke-width': x.g });
-      else if (x.j === 'g') u('line', { x1: x.x1, x2: x.x2, y1: x.y, y2: x.y, stroke: '#B9B6AE', 'stroke-width': 0.8 });
+      else if (x.j === 'g') u('line', { x1: x.x1, x2: x.x2, y1: x.y, y2: x.y, stroke: '#97A3CC', 'stroke-width': 0.8 });
       else if (x.j === 'qr') u('image', { x: x.x, y: x.y, width: x.s, height: x.s, href: qr });
       else if (x.j === 'logo') {
-        u('rect', { x: x.x, y: x.y, width: x.s, height: x.s, rx: x.s * 0.234, fill: '#1B1B1B' });
+        u('rect', { x: x.x, y: x.y, width: x.s, height: x.s, rx: x.s * 0.266, fill: '#2340D6' });
         var z = x.s / 64, p = 'translate(' + x.x + ' ' + x.y + ') scale(' + z + ')';
-        u('circle', { cx: 32, cy: 33, r: 17, fill: 'none', stroke: '#8E8C87', 'stroke-width': 2.4, transform: p });
-        u('path', { d: 'M29.05 16.26 L16.59 40.18 L47.01 40.98 Z', fill: 'none', stroke: '#fff', 'stroke-width': 3.4, 'stroke-linejoin': 'round', transform: p });
-        u('circle', { cx: 29.05, cy: 16.26, r: 4.6, fill: '#fff', transform: p }); u('circle', { cx: 29.05, cy: 16.26, r: 2, fill: '#1B1B1B', transform: p });
+        u('path', { d: BUSUR, fill: '#FFCF33', transform: p });
+        u('path', { d: KAKI, fill: 'none', stroke: '#fff', 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', transform: p });
       } else {
         var h = HURUF[x.f]; ukur.font = h[0] + ' 100px ' + h[1];
         var w = ukur.measureText(x.t).width / 100, ukuran = Math.min(x.s, x.w / w);
@@ -85,15 +86,13 @@
         return isi.reduce(function (janji, x) {
           return janji.then(function () {
             if (x.j === 'k') hal.drawRectangle({ x: x.x, y: TINGGI - x.y - x.h, width: x.w, height: x.h, borderColor: warna(x.c), borderWidth: x.g });
-            else if (x.j === 'g') hal.drawLine({ start: { x: x.x1, y: TINGGI - x.y }, end: { x: x.x2, y: TINGGI - x.y }, thickness: 0.8, color: warna('#B9B6AE') });
+            else if (x.j === 'g') hal.drawLine({ start: { x: x.x1, y: TINGGI - x.y }, end: { x: x.x2, y: TINGGI - x.y }, thickness: 0.8, color: warna('#97A3CC') });
             else if (x.j === 'qr') hal.drawImage(r[4], { x: x.x, y: TINGGI - x.y - x.s, width: x.s, height: x.s });
             else if (x.j === 'logo') {
               var z = x.s / 64, o = { x: x.x, y: TINGGI - x.y, scale: z };
-              hal.drawSvgPath('M15 0 H49 A15 15 0 0 1 64 15 V49 A15 15 0 0 1 49 64 H15 A15 15 0 0 1 0 49 V15 A15 15 0 0 1 15 0 Z', Object.assign({ color: warna('#1B1B1B') }, o));
-              hal.drawCircle({ x: x.x + 32 * z, y: TINGGI - x.y - 33 * z, size: 17 * z, borderColor: warna('#8E8C87'), borderWidth: 2.4 * z });
-              hal.drawSvgPath('M29.05 16.26 L16.59 40.18 L47.01 40.98 Z', Object.assign({ borderColor: P.rgb(1, 1, 1), borderWidth: 3.4 }, o));
-              hal.drawCircle({ x: x.x + 29.05 * z, y: TINGGI - x.y - 16.26 * z, size: 4.6 * z, color: P.rgb(1, 1, 1) });
-              hal.drawCircle({ x: x.x + 29.05 * z, y: TINGGI - x.y - 16.26 * z, size: 2 * z, color: warna('#1B1B1B') });
+              hal.drawSvgPath('M17 0 H47 A17 17 0 0 1 64 17 V47 A17 17 0 0 1 47 64 H17 A17 17 0 0 1 0 47 V17 A17 17 0 0 1 17 0 Z', Object.assign({ color: warna('#2340D6') }, o));
+              hal.drawSvgPath(BUSUR, Object.assign({ color: warna('#FFCF33') }, o));
+              hal.drawSvgPath(KAKI, Object.assign({ borderColor: P.rgb(1, 1, 1), borderWidth: 7, borderLineCap: P.LineCapStyle.Round }, o));
             } else if (barat(x.t)) {
               var f = huruf[x.f], s = Math.min(x.s, x.w / f.widthOfTextAtSize(x.t, 1)), w = f.widthOfTextAtSize(x.t, s);
               hal.drawText(x.t, { x: x.a === 'middle' ? x.x - w / 2 : x.x, y: TINGGI - x.y, size: s, font: f, color: warna(x.c) });
