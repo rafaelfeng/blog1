@@ -200,6 +200,15 @@
   judul: 'IWYMIC {tahun} {babak}'
   # Individu: 1-12 isian singkat, 13-15 uraian; Beregu: 10 soal, makin sulit
   tingkat: { Individu: { "1-6": 2, "7-12": 3, "*": 4 }, Beregu: { "1-5": 3, "*": 4 }, "*": 3 }
+- kode: IMSO
+  jenjang: SD
+  nama: International Mathematics and Science Olympiad
+  alias: [IMSO]
+  negara: Internasional
+  jenis: isian
+  judul: 'IMSO {tahun} {babak}'
+  # Short Answer 25 soal, Essay 13 soal, Exploration 6 soal (bagian matematika, siswa SD)
+  tingkat: { Short Answer: { "1-15": 1, "*": 2 }, Essay: { "1-7": 2, "*": 3 }, Exploration: 3, "*": 2 }
 - kode: SEAMO
   jenjang: [SD, SMP, SMA]
   nama: Southeast Asian Mathematical Olympiad

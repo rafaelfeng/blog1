@@ -1,0 +1,28 @@
+% ---
+% id: imso-2016-exploration-3
+% status: terbit
+% sumber:
+%   label: IMSO 2016 Exploration/3
+%   kompetisi: IMSO
+%   tahun: 2016
+%   babak: Exploration
+%   nomor: '3'
+%   negara: Internasional
+%   atribusi: IMSO 2016, Exploration Problems
+%   lisensi: Izin tertulis Chiuchang Mathematics Foundation
+%   asal: Archive.zip (naskah dan kunci PDF IMSO 2016)
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   jenis: uraian
+% ---
+\begin{problem}
+Two of $13$ coins are counterfeit with equal weight. The other $11$ coins are genuine coins also with equal weight, but a different weight from that of the counterfeit coins. We are not trying to identify the counterfeit coins but to determine whether a counterfeit coin is heavier or lighter than a genuine coin. How can this be done in three weighings on a balance?
+\end{problem}
+
+\begin{solution}
+Label the coins $A, B, C, D, E, F, G, H, I, J, K, L$ and $M$. In the first weighing, put $(A, B, C, D, E, F)$ against $(G, H, I, J, K, L)$. There are two cases.
+
+Case 1. We have equilibrium. Then each side contains a counterfeit coin. Hence one of $(A, B)$, $(C, D)$ and $(E, F)$ contains a counterfeit coin. In the next two weighings, put $A$ and $B$ against $C$ and $D$, and then against $E$ and $F$. We cannot have equilibrium both times. If we do not have equilibrium at all, then $(A, B)$ contains the counterfeit coin. If we have equilibrium once, say between $(A, B)$ and $(C, D)$, then $(E, F)$ contains the counterfeit coin. In either case, we can tell if the counterfeit coin is heavier or lighter.
+
+Case 2. One side, say $(A, B, C, D, E, F)$, is heavier. The next two weighings are the same as in Case 1. If we have equilibrium both times, the counterfeit coin is lighter. Otherwise, it is heavier.
+\end{solution}
