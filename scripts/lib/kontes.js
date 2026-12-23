@@ -25,6 +25,16 @@
     if (m) return m[1].toUpperCase();
     return t ? Answers.canon(t) || '' : '';
   }
+  // How an answer is understood, to show it while typing: { teks, jenis } with jenis 'pilihan',
+  // 'angka', 'kira' (a root or a decimal without an end), 'teks' (not a number) or '' (nothing typed).
+  function terbaca(jawaban) {
+    var k = kanon(jawaban);
+    if (!String(jawaban == null ? '' : jawaban).trim()) return { teks: '', jenis: '' };
+    if (/^[A-E]$/.test(k)) return { teks: 'pilihan ' + k, jenis: 'pilihan' };
+    if (/^-?\d+(\/\d+)?$/.test(k)) return { teks: k, jenis: 'angka' };
+    if (/^~-?[\d.]+(e[+-]?\d+)?$/i.test(k)) return { teks: 'kira-kira ' + Number(k.slice(1)).toLocaleString('id-ID', { maximumFractionDigits: 4 }), jenis: 'kira' };
+    return { teks: k, jenis: 'teks' };
+  }
   function bahanHash(slug, no, jawaban) { return 'kontes:' + slug + ':' + no + '|' + kanon(jawaban); }
 
   // soal: [{ no, jenis, benar, salah, kosong }], hasil: { no: true | false | undefined }
@@ -91,5 +101,5 @@
     ].concat(k.aturan || []).filter(Boolean);
   }
 
-  return { waktu: waktu, lama: lama, jumlahSoal: jumlahSoal, aturan: aturan, status: status, batas: batas, kanon: kanon, bahanHash: bahanHash, nilai: nilai, penghargaan: penghargaan, peringkat: peringkat, jam: jam };
+  return { waktu: waktu, lama: lama, jumlahSoal: jumlahSoal, aturan: aturan, status: status, batas: batas, kanon: kanon, terbaca: terbaca, bahanHash: bahanHash, nilai: nilai, penghargaan: penghargaan, peringkat: peringkat, jam: jam };
 });

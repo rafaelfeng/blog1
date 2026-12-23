@@ -464,6 +464,8 @@ function writeKontes(site, daftar, now) {
     write('kontes/ikut/index.html', kontesTpl.ikutPage({ site }));
     write('kontes/ikut/ruang.html', kontesTpl.ruangPage({ site, k: kontesTpl.DINAMIS }));
     write('kelola-kontes.html', anggotaTpl.kelolaKontesPage({ site }));
+    write('koreksi.html', anggotaTpl.koreksiPage({ site }));
+    write('sertifikat.html', anggotaTpl.sertifikatPage({ site }));
   }
   write('kontes/index.html', kontesTpl.indexPage({ site, daftar, now }));
   for (const k of daftar) {

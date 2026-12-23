@@ -8,20 +8,46 @@ contest room. This file explains how to add a contest and how both kinds work.
 A site manager opens *Kelola*, then *Kelola kontes* (`kelola-kontes.html`). Nothing goes through
 GitHub, so the problems of a coming contest stay secret although the repository is public.
 
-1. **Buat kontes**: name, times (WIB), working time, Part A (short answers) and Part B (essays), typed
-   in LaTeX with a preview. Many problems can be pasted at once (`\item` or `\begin{problem}`, with
-   lines `Jawaban: ...` and `Pembahasan: ...`). Pictures only as TikZ.
+1. **Buat kontes** is a form in six steps: information, schedule (WIB), Part A (short answers), Part B
+   (essays), marking and medals, review. Problems are typed in LaTeX with a preview; many can be pasted
+   at once (`\item` or `\begin{problem}`, with lines `Jawaban: ...` and `Pembahasan: ...`). Pictures
+   only as TikZ. Under each answer the page shows how it was understood. What is typed stays in the
+   browser until it is saved, also after closing the page. *Duplikat* starts from an older contest.
 2. **Simpan draf** keeps it for managers only. **Terbitkan** puts it in the list of contests at once,
    without a deploy. The problems stay closed until a participant starts.
-3. Participants photograph their essays and send them from the contest room, or during the extra
+3. **Korektor** (optional): give members, by the email of their account, all essays or some problems.
+4. **During the contest** the dashboard refreshes every 15 seconds: who has started, who is connected,
+   answers per problem. From here a manager sends announcements, answers questions, gives one person or
+   everyone more time, opens a room again after a wrong click, or disqualifies someone with a reason.
+5. Participants photograph their essays and send them from the contest room, or during the extra
    minutes after handing in (default 10). At most 6 photos for a problem, made small in the browser.
-4. **Nilai uraian**: one sheet after another, without names, with a mark and an optional note.
-5. **Umumkan hasil**: score, solutions and scoreboard appear at the results time, or at once when that
-   has passed. A contest without essays needs no announcement.
+6. **Koreksi uraian**: one sheet after another, without names. Keys 0 to 7 give the mark, Enter saves
+   and opens the next sheet.
+7. **Jawaban** lists the answers that were given to each short-answer problem. *Terima* accepts one more
+   answer as correct; all scores follow.
+8. **Hasil**: set the medal limits with a preview of the number of medals, then **Umumkan hasil**. Score,
+   solutions, scoreboard and certificates appear at the results time, or at once when that has passed. A
+   contest without essays needs no announcement. *Unduh nilai (CSV)* opens in Excel or Google Sheets.
 
 After someone has started, texts, answers, marks and times can be corrected, but problems cannot be
 added or removed. Photos are in the database (350 MB together, of the 500 MB of the free plan).
-*Hapus foto* on an old contest makes room; the marks stay.
+*Hapus foto* on an old contest makes room; the marks stay. *Arsipkan* hides a contest from the public
+list, *Hapus* removes it with all its results and asks for its name first.
+
+### Correctors
+
+A corrector opens `koreksi.html` (there is a button on their account page) and sees, for each contest, a
+status: *Menunggu* (the contest is still open), *Belum mulai*, *Sedang mengoreksi*, *Selesai*. They see only
+the sheets of their problems, as "Peserta 1, 2, ...", never names, short answers or manager pages. They
+cannot take part in that contest, and cannot change marks after the results are announced. Two people
+marking at the same time get different sheets. The database checks all of this, not only the page.
+
+### Certificates
+
+With *Sertifikat* on in the form, every participant who handed in gets one after the results: name, school,
+contest, medal or participation, score, rank, dates and a code. `sertifikat.html?kode=...` makes the PDF in
+the browser, and anyone can check a code or the QR on that page. It reads the current results, so a
+corrected mark also corrects the certificate, and someone disqualified has none.
 
 ## Practice and official contests
 
@@ -99,7 +125,11 @@ Limits that remain:
 
 | File | Role |
 |---|---|
-| `src/assets/js/kelola-kontes.js` | The manager's page: form, marking, announcing. |
+| `src/assets/js/kelola-kontes.js` | The manager's page: list, dashboard (`?k=`), form (`?baru`, `?ubah=`). |
+| `src/assets/js/koreksi.js` | The corrector's page. |
+| `src/assets/js/kontes-alat.js` | Shared by both: dialogs, notices, CSV, and the marking desk. |
+| `src/assets/js/sertifikat.js` | Certificate: check, preview, PDF. |
+| `src/assets/js/aman.js` | Cleans the HTML of problems, which other people may have written. |
 | `kontes/ikut/` (`ikutPage`) | One page and one room for all contests made on the site, `?k=<slug>`. |
 | `scripts/lib/kontes.js` | Rules: status, deadline, scoring, ranking, medals. Shared by build and browser. |
 | `scripts/lib/kontes-muat.js` | Reads and checks the contest files, decides what may be published. |
@@ -118,6 +148,10 @@ database functions `kontes_saya`, `kontes_mulai`, `kontes_soal`, `kontes_simpan`
   change the order or number of the problems once participants have started.
 - `kontes_mulai` fixes the deadline once, from the server's clock. `kontes_simpan` refuses answers after
   it, with 5 seconds for an answer that was already on its way.
+- `kontes_denyut` runs every 30 seconds in the room: it brings announcements, answers to questions and
+  a changed deadline, and tells the dashboard who is connected.
+- Who may do what is decided by `situs.boleh_kelola(slug)`, `situs.boleh_buat_kontes()` and
+  `situs.boleh_periksa(slug, no)` in `supabase/skema.sql`.
 - Answers that could not be sent are kept in the browser and sent again when the connection is back.
 - The browser sends each answer with its exact form (`answers.js`), which the server compares with the key.
   A false form can only cost its sender points.
