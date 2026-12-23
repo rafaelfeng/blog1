@@ -722,6 +722,8 @@ async function main() {
     fs.writeFileSync(path.join(figDir, 'index.json'), JSON.stringify(idx));
   }
 
+  berversi.simpan();
+
   // remove cached pictures that no problem uses any more
   if (fs.existsSync(tikz.CACHE_DIR)) {
     const used = tikz.usedHashes();

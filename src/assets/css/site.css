@@ -494,6 +494,8 @@ main.wide { padding: 0; }
 
 /* Animated background after the cover: a vector spiral of gray tiles (scripts/make-latar.js).
    Only a CSS transform moves, so the browser rotates one ready layer without repainting. */
+/* pages from before 23 December 2026 that a browser still has: without this line the picture covers the page */
+.latar { display: none; }
 .latar-hero img { position: absolute; width: max(160vmax, 1400px); height: auto; max-width: none; transform: translate(-50%, -50%); will-change: transform; animation: latar-putar 300s linear infinite; }
 .latar-hero { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .latar-hero img { left: 68%; top: 82%; width: max(175vw, 1700px); opacity: .9; animation-duration: 160s; animation-direction: reverse; }
