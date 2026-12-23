@@ -50,7 +50,7 @@ async function ambilKunci(server, warn) {
     return null;
   }
   const k = await panggil(server.url, 'situs_kunci');
-  if (!k || !k.k1 || !k.k2 || !k.k3) throw new Error('The server has no content keys: run supabase/skema.sql again.');
+  if (!k || !k.k1 || !k.k2 || !k.k3 || !k.induk) throw new Error('The database is older than this site (a content key is missing): run supabase/skema.sql again.');
   return k;
 }
 
