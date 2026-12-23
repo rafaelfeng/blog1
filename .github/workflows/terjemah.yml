@@ -1,0 +1,60 @@
+name: Terjemahkan soal
+
+# Translates English problems of the bank into Indonesian (scripts/terjemah.js), commits
+# them and rebuilds the site. Started by hand; needs the Actions secret GEMINI_API_KEY.
+# With the free plan a run stops at the daily quota and keeps what it has.
+on:
+  workflow_dispatch:
+    inputs:
+      kompetisi:
+        description: 'Kode kompetisi, misalnya IWYMIC (kosong = semua, tahun terbaru dulu)'
+        required: false
+        default: ''
+      jumlah:
+        description: 'Paling banyak berapa soal'
+        required: false
+        default: '80'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: terjemah
+  cancel-in-progress: false
+
+jobs:
+  terjemah:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Translate
+        env:
+          KOMPETISI: ${{ inputs.kompetisi }}
+          JUMLAH: ${{ inputs.jumlah }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: node scripts/terjemah.js jalan --jumlah "$JUMLAH" ${KOMPETISI:+--kompetisi "$KOMPETISI"}
+      - name: Commit
+        id: commit
+        run: |
+          git add content/bank/soal
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Bank soal: terjemahkan $(git diff --cached --name-only | wc -l) soal"
+          # the editor may have pushed meanwhile
+          for i in 1 2 3; do git pull --rebase -q origin master && git push && exit_ok=1 && break; sleep 5; done
+          [ -n "$exit_ok" ]
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # a push made with GITHUB_TOKEN does not start other workflows, so start the deploy here
+      - name: Rebuild the site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref master

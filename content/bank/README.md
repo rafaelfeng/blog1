@@ -128,6 +128,31 @@ node scripts/intake.js <kiriman> --ulang  # konversi ulang (mengganti draf yang 
 
 Soal `contoh-2026-*` hanya contoh format; hapus setelah soal sungguhan masuk.
 
+## Terjemahan otomatis
+
+Soal berbahasa Inggris diterjemahkan ke bahasa Indonesia oleh GitHub Action *Terjemahkan soal*
+(tab Actions di GitHub, *Run workflow*: pilih kompetisi dan banyaknya soal). Teks Inggrisnya
+tetap disimpan dan bisa dibuka lewat tombol EN. Perlu secret `GEMINI_API_KEY`.
+
+Penerjemah belajar dari terjemahan yang sudah ada:
+
+- pasangan soal di `terjemahan/referensi/` dan soal bank yang sudah punya dua bahasa;
+- gaya bahasa soal di buku;
+- istilah di `terjemahan/glosarium.yml` dan `terjemahan/makna-ganda.yml`.
+
+Hasil mesin ditandai `terjemahan: { oleh: mesin, jejak: ... }` dan di halaman soal tertulis bahwa
+terjemahannya belum diperiksa. Begitu teks Indonesianya diperbaiki di editor, soal itu menjadi
+acuan untuk terjemahan berikutnya. Bila hasilnya sudah benar tanpa perubahan, tambahkan
+`diperiksa: true` di baris `terjemahan`.
+
+Terjemahan hanya dipakai bila semua rumus, angka, gambar, dan perintah LaTeX-nya sama dengan
+aslinya. Yang gagal pemeriksaan itu tetap berbahasa Inggris.
+
+```sh
+node scripts/terjemah.js status                                # sudah sampai mana
+node scripts/terjemah.js jalan --kompetisi "IWYMIC" --coba     # lihat permintaannya, tanpa mengirim
+```
+
 ## Soal harian
 
 Setiap hari pukul 09.00 WIB, `scripts/harian.js` (dijalankan oleh `.github/workflows/harian.yml`)
