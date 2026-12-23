@@ -396,7 +396,7 @@
   if (langBtns.length) {
     var setLang = function (l) {
       document.querySelectorAll('[data-lang-pane]').forEach(function (p) {
-        p.hidden = !(l === 'both' || p.getAttribute('data-lang-pane') === l);
+        p.hidden = !(l === 'both' || p.getAttribute('data-lang-pane') === l || p.hasAttribute('data-only'));
         p.classList.toggle('pane-both', l === 'both');
       });
       langBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });

@@ -927,3 +927,100 @@ body.bank-problem-page .bank-attrib { border-left: 0; border: 1px solid var(--ru
 .komp-logo-md.mono { height: 34px; min-width: 34px; font-size: 11px; }
 .bank-chip.komp { display: inline-flex; align-items: center; gap: 6px; }
 .ps-group-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+
+/* ---------- contest collections (scripts/lib/koleksi-templates.js) ---------- */
+.koleksi-page main.container, .paket-do main.container { max-width: 1120px; }
+.kl-tools { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin: 0 0 22px; }
+.kl-tools .bk-search { flex: 1 1 260px; }
+.kl-tools .bk-search input { padding: 11px 0; }
+.kl-jenjang { display: inline-flex; flex-wrap: wrap; gap: 3px; border: 1px solid var(--rule); border-radius: 12px; padding: 3px; background: var(--card); }
+.kl-jenjang button, .kl-jenjang a { border: 0; background: transparent; font: inherit; font-size: .9rem; font-weight: 600; color: var(--ink-2); padding: 7px 14px; border-radius: 9px; cursor: pointer; text-decoration: none; }
+.kl-jenjang button:hover, .kl-jenjang a:hover { background: #F0EEEA; color: var(--ink); }
+.kl-jenjang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.kl-jenjang .n { font-weight: 400; opacity: .7; margin-left: 3px; }
+.kl-groups { columns: 2; column-gap: 24px; }
+.kl-group { break-inside: avoid; background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--ink); margin: 0 0 24px; scroll-margin-top: 80px; }
+.kl-group header { padding: 16px 20px 10px; }
+.kl-group h2 { font-family: var(--serif); font-size: 1.42rem; margin: 0; color: var(--ink); }
+.kl-group header p { margin: 2px 0 0; font-size: .9rem; color: var(--ink-2); }
+.kl-list { list-style: none; margin: 0; padding: 4px 10px 12px; }
+.kl-list a, .kl-soon > span, .kt-round { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: 10px; align-items: center; padding: 7px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); }
+.kl-list a:hover, .kt-round:hover { background: #F0EEEA; color: var(--ink); }
+.kl-folder { grid-row: 1 / 3; color: var(--ink-2); }
+.kl-list a:hover .kl-folder, .kt-round:hover .kl-folder { color: var(--ink); }
+.kl-name { font-weight: 700; line-height: 1.3; }
+.kl-list a:hover .kl-name, .kt-round:hover .kl-name { text-decoration: underline; text-underline-offset: 3px; }
+.kl-note { grid-column: 2; font-size: .82rem; line-height: 1.35; color: #6b6b67; }
+.kl-n { grid-column: 3; grid-row: 1 / 3; font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.kl-soon { color: #6f6f6b; }
+.kl-soon > span { color: inherit; padding-top: 4px; padding-bottom: 4px; }
+.kl-soon .kl-name { font-weight: 400; }
+.kl-soon .kl-folder { color: #C9C6BF; }
+.kl-empty { padding: 30px; text-align: center; color: var(--ink-2); border: 1px dashed var(--rule); }
+.kl-legend { font-size: .85rem; color: #6b6b67; }
+
+/* one competition */
+.kt-head { display: flex; gap: 24px; align-items: center; margin: 14px 0 0; }
+.kt-head .bk-title { margin-bottom: 4px; }
+.kt-head .bk-lead { margin: 0; }
+.komp-logo-lg { height: 76px; max-width: 150px; }
+.komp-logo-lg.mono { height: 76px; min-width: 76px; font-size: 17px; }
+.kt-facts { margin: 4px 0 0; color: #6b6b67; font-size: .92rem; }
+.kt-level { margin: 26px 0 0; scroll-margin-top: 80px; }
+.kt-level h2 { font-family: var(--serif); font-size: 1.6rem; color: var(--ink); margin: 0 0 8px; }
+.kt-level h2 .kt-facts { font-family: var(--font); font-weight: 400; }
+.kt-years { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--ink); }
+.kt-year { display: grid; grid-template-columns: 104px minmax(0, 1fr); border-bottom: 1px solid var(--rule); }
+.kt-year:last-child { border-bottom: 0; }
+.kt-y { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--ink); padding: 14px 0 0 20px; border-right: 1px solid var(--rule); }
+.kt-rounds { list-style: none; margin: 0; padding: 8px 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2px 12px; }
+.kt-rounds li { display: flex; align-items: center; }
+.kt-round { flex: 1; min-width: 0; }
+.kt-print { font-size: .78rem; font-weight: 700; color: var(--ink-2); text-decoration: none; border: 1px solid var(--rule); border-radius: 6px; padding: 4px 8px; }
+.kt-print:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.kt-none { margin: 22px 0 0; padding: 16px 20px; border: 1px dashed #CFCCC5; color: #6b6b67; }
+
+/* one paper, and the search results: number | statement | link, difficulty, topics */
+.ps-head-title { display: flex; align-items: center; gap: 12px; }
+.ps-head-title .bk-title { margin: 0; max-width: none; font-size: clamp(1.6rem, 3vw, 2.3rem); }
+.ps-actions .lang-switch { margin: 0; }
+.ps-rows, .bk[data-mode="list"] .bk-list { list-style: none; margin: 0; padding: 0; display: block; background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--ink); }
+.ps-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) 156px; border-bottom: 1px solid var(--rule); scroll-margin-top: 80px; background: var(--card); }
+.ps-row:last-child { border-bottom: 0; }
+.ps-row-n { padding: 18px 14px 0 0; text-align: right; font-weight: 700; color: var(--ink); text-decoration: none; border-right: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+.ps-row-n:hover { background: #F0EEEA; color: var(--ink); }
+.ps-row.is-solved .ps-row-n::after { content: '✓'; display: block; font-size: .85rem; color: #2f6b3a; }
+.ps-row-body { padding: 16px 20px; min-width: 0; overflow-wrap: break-word; }
+.ps-row-body .soal-statement { border: 0; padding: 0; margin: 0; background: none; }
+.ps-row-body .choices { display: flex !important; flex-wrap: wrap; gap: 4px 28px; margin: 10px 0 0; padding: 0; }
+.ps-row-body .choices li.choice, .ps-row-body .choices > li, .ps-row-body .choices > * > * { border: 0; padding: 0; margin: 0; background: none; }
+.ps-row-body ol > li { margin: 2px 0; }
+.ps-row-body .soal-statement > :first-child { margin-top: 0; }
+.ps-row-body .soal-statement > :last-child { margin-bottom: 0; }
+.ps-row-body .soal-statement.pane-both + .soal-statement.pane-both { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--rule); }
+.ps-row-body .katex-display { overflow-x: auto; overflow-y: hidden; }
+.ps-row-side { padding: 17px 14px 14px; border-left: 1px solid var(--rule); display: flex; flex-direction: column; align-items: flex-start; gap: 5px; font-size: .84rem; line-height: 1.35; }
+.ps-row-open { font-weight: 700; color: var(--ink); }
+.ps-row-topic { border: 0; background: none; padding: 0; font: inherit; text-align: left; color: #6b6b67; text-decoration: none; cursor: pointer; }
+.ps-row-topic:hover { color: var(--ink); text-decoration: underline; }
+.ps-row-src { display: inline-block; font-size: .84rem; font-weight: 700; color: #6b6b67; text-decoration: none; margin-bottom: 4px; }
+.ps-row-src:hover { color: var(--ink); text-decoration: underline; }
+.ps-row .bk-stmt { display: block; margin: 0; overflow: visible; }
+.ps-row .bk-stmt .tikz-figure, .ps-row .bk-stmt .img-figure { display: block; }
+[data-mode="grid"] .ps-row { grid-template-columns: 52px minmax(0, 1fr); border: 1px solid var(--rule); align-content: start; }
+[data-mode="grid"] .ps-row:last-child { border-bottom: 1px solid var(--rule); }
+[data-mode="grid"] .ps-row .bk-stmt { display: -webkit-box; overflow: hidden; }
+[data-mode="grid"] .ps-row .bk-stmt .tikz-figure, [data-mode="grid"] .ps-row .bk-stmt .img-figure, [data-mode="grid"] .ps-row .bk-stmt .choices { display: none !important; }
+[data-mode="grid"] .ps-row-side { grid-column: 2; border-left: 0; padding: 0 20px 14px; flex-flow: row wrap; gap: 4px 12px; }
+@media (max-width: 860px) { .kl-groups { columns: 1; } }
+@media (max-width: 720px) {
+  .ps-row { grid-template-columns: 44px minmax(0, 1fr); }
+  .ps-row-n { padding-right: 9px; }
+  .ps-row-body { padding: 16px 14px 8px; }
+  .ps-row-side { grid-column: 2; border-left: 0; padding: 0 14px 14px; flex-flow: row wrap; gap: 4px 12px; }
+  .kt-head { align-items: flex-start; gap: 14px; }
+  .komp-logo-lg, .komp-logo-lg.mono { height: 48px; min-width: 48px; max-width: 90px; font-size: 12px; }
+  .kt-year { grid-template-columns: 66px minmax(0, 1fr); }
+  .kt-y { padding-left: 12px; font-size: 1.1rem; }
+  .kt-rounds { grid-template-columns: 1fr; padding: 6px 4px; }
+}
