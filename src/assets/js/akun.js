@@ -24,7 +24,7 @@
   function get() {
     try { var a = JSON.parse(localStorage.getItem(STORE) || 'null'); return a && a.v === 2 ? a : null; } catch (e) { return null; }
   }
-  function set(a) { try { if (a) localStorage.setItem(STORE, JSON.stringify(a)); else localStorage.removeItem(STORE); } catch (e) {} }
+  function set(a) { try { if (a) localStorage.setItem(STORE, JSON.stringify(a)); else { localStorage.removeItem(STORE); localStorage.removeItem('pb.peran'); } } catch (e) {} }
 
   function toB64(u) { var s = ''; u = new Uint8Array(u); for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
 
@@ -166,8 +166,7 @@
     if (!recoverRun) recoverRun = refresh().then(function (r) {
       if (r !== 'gone') return true;
       logout();
-      document.querySelectorAll('[data-teacher-badge]').forEach(function (b) { b.hidden = true; });
-      document.querySelectorAll('[data-login-link]').forEach(function (b) { b.hidden = false; });
+      if (window.PBPeran) window.PBPeran(1);
       notice('Sesi Anda berakhir (kata sandi diganti atau akun dinonaktifkan). <a href="' + ROOT + 'login.html?next=' + encodeURIComponent(location.pathname) + '">Masuk lagi</a>');
       return false;
     });

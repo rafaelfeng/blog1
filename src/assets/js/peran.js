@@ -1,0 +1,35 @@
+// Asks the server which work this member has: contests to mark, spaces for own contests, and for
+// managers the orders and requests that wait. Kept in pb.peran for the header (peran-awal.js).
+// A new level shows on the next page, so the page that is being read never jumps.
+(function () {
+  'use strict';
+  var S = window.PBServer, Akun = window.PBAkun, KUNCI = 'pb.peran', UMUR = 20 * 60000;
+  if (!S || !Akun) return;
+  function lama() { try { return JSON.parse(localStorage.getItem(KUNCI)); } catch (e) { return null; } }
+  function tanya(nama, isi) { return S.rpc(nama, isi || {}).catch(function () { return null; }); } // null: no answer, keep what we know
+  function ambil() {
+    var a = Akun.get();
+    if (!a || !a.server) return Promise.resolve();
+    var p = lama();
+    if (!p || p.u !== a.id) p = { u: a.id, tunggu: {} };
+    return Promise.all([tanya('kontes_periksa'), tanya('sewa_saya'), a.pengelola ? tanya('kelola_anggota', { cari: '', mulai: 0 }) : null, a.pengelola ? tanya('kelola_sewa') : null]).then(function (r) {
+      var t = p.tunggu = p.tunggu || {};
+      if (r[0]) {
+        p.korektor = r[0].length;
+        t.korektor = r[0].reduce(function (n, k) { return n + (k.status === 'menunggu' || k.diumumkan ? 0 : Math.max(0, k.jumlah - k.dinilai)); }, 0);
+      }
+      if (r[1]) p.ruang = r[1].filter(function (x) { return x.status === 'aktif'; }).map(function (x) { return { slug: x.slug, nama: x.nama }; });
+      if (r[2]) t.pesanan = r[2].pesanan.length;
+      if (r[3]) t.sewa = r[3].lembaga.filter(function (x) { return x.status === 'menunggu'; }).length;
+      p.t = Date.now();
+      var kini = Akun.get();
+      if (kini && kini.id === p.u) try { localStorage.setItem(KUNCI, JSON.stringify(p)); } catch (e) {}
+    });
+  }
+  // for the login form: the first page after it already has the right header, unless the server is slow
+  window.PBPeranAmbil = function () { return Promise.race([ambil(), new Promise(function (ok) { setTimeout(ok, 1500); })]).catch(function () {}); };
+
+  var a = Akun.get(), p = lama();
+  if (!a || !a.server || p && p.u === a.id && Date.now() - p.t < UMUR && !document.querySelector('[data-akun-segar], .kelola-page')) return;
+  Akun.segar.then(function () { (window.requestIdleCallback || setTimeout)(function () { ambil().catch(function () {}); }); });
+})();

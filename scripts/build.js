@@ -22,6 +22,7 @@ const loadOsnBook = require('./lib/osnbook');
 const answersLib = require('./lib/answers');
 const paketTpl = require('./lib/bank-paket');
 const koleksiTpl = require('./lib/koleksi-templates');
+const kursusTpl = require('./lib/kursus-templates');
 const platformTpl = require('./lib/platform-templates');
 const bankTpl = require('./lib/bank-templates');
 const bankTools = require('./bank');
@@ -580,6 +581,7 @@ async function main() {
   site.kelas = kelasLib.config(site);
   site.server = Server.config(site);
   site.sewa = sewaTpl.config(site);
+  site.kursus = kursusTpl.config(site);
   // with the server on, the database holds the content keys and hands them to members
   const kunci = site.server && !CHECK_ONLY ? await Server.ambilKunci(site.server, (m) => log('warn', 'server', m)) : null;
   const ck = await cry.makeContentKey(kunci ? kunci.k1 : process.env.CONTENT_KEY);      // K1: solutions, teacher PDF
@@ -700,6 +702,7 @@ async function main() {
   if (site.kontes) writeKontes(site, kontes, now);
   if (site.rencana) for (const [rel, html] of belajarTpl.halaman({ site, tax: bank.rules.tax, books })) write(rel, html);
   write('index.html', platformTpl.landingPage({ site, books, data }));
+  if (site.kursus) write('kursus/index.html', kursusTpl.kursusPage({ site }));
   for (const book of books) write(kelasLib.urlBuku(site, book.slug), tpl.bookFeaturePage({ site, book }));
   if (books.length !== 1) write('buku.html', tpl.bookListPage({ site, books }));
   for (const book of books) {

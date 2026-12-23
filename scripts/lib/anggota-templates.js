@@ -3,7 +3,7 @@
 'use strict';
 
 const { escapeHtml: e } = require('./tex');
-const { layout, pdfButton } = require('./templates');
+const { layout, pdfButton, denganSisi } = require('./templates');
 const { urlBeli } = require('./kelas');
 const Diskusi = require('./diskusi-templates');
 
@@ -28,7 +28,7 @@ function daftarPage({ site }) {
   const wa = waSitus(site);
   return layout({
     site, rel: '', title: 'Daftar', bodyClass: 'login-page',
-    body: `<section class="login-card ag-lebar">
+    body: denganSisi(site, `<section class="login-card ag-lebar">
       <h1>Daftar gratis</h1>
       <p>Akun gratis membuka seluruh bank soal, solusinya, dan kontes. <span data-pakai-email hidden>Setelah mendaftar, kami kirim email untuk mengaktifkan akunmu.</span> Sudah punya akun? <a href="login.html" data-bawa-next>Masuk</a></p>
       <form data-daftar method="post">
@@ -42,7 +42,7 @@ function daftarPage({ site }) {
         ${kabar}
       </form>
       ${wa ? `<p class="login-note">Datamu tidak dijual dan tidak dibagikan ke pihak lain. Untuk menghapus akun, hubungi WhatsApp ${e(wa)}.</p>` : ''}
-    </section>`,
+    </section>`),
   });
 }
 
@@ -243,8 +243,10 @@ function sertifikatPage({ site }) {
 function halaman404({ site }) {
   return `<!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Halaman tidak ditemukan · ${e(site.title)}</title>
-<style>body{font:17px/1.6 Arial,sans-serif;background:#F6F5F2;color:#1B1B1B;display:grid;place-items:center;min-height:100vh;margin:0;padding:20px;box-sizing:border-box}a{color:inherit}</style></head>
-<body><main><h1>Halaman tidak ditemukan</h1><p>Alamatnya mungkin berubah atau salah ketik.</p><p><a href="/" id="awal">Ke beranda ${e(site.title)}</a></p></main>
+<style>body{font:17px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#F7F9FF linear-gradient(#E3E9FB 1px,transparent 1px) 0 0/28px 28px;background-image:linear-gradient(#E3E9FB 1px,transparent 1px),linear-gradient(90deg,#E3E9FB 1px,transparent 1px);color:#121A3E;display:grid;place-items:center;min-height:100vh;margin:0;padding:20px;box-sizing:border-box}
+main{max-width:30rem}svg{display:block;width:200px;height:auto;margin:0 0 20px}h1{font-size:clamp(2rem,7vw,3rem);line-height:1.08;letter-spacing:-.04em;margin:0 0 12px}p{margin:0 0 22px;color:#3B4570}a{display:inline-block;padding:12px 22px;border-radius:12px;background:#2340D6;color:#fff;font-weight:700;text-decoration:none}a:hover{background:#162C9E}a:focus-visible{outline:3px solid #FFCF33;outline-offset:2px}</style></head>
+<body><main><svg viewBox="-6 -8 212 122" aria-hidden="true"><path d="M14 104H114A100 100 0 0 0 64 17.4Z" fill="#FFCF33"/><path d="M74 0L14 104H190" fill="none" stroke="#2340D6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h1>Halaman tidak ditemukan</h1><p>Alamatnya mungkin berubah atau salah ketik.</p><a href="/" id="awal">Ke beranda ${e(site.title)}</a></main>
 <script>if (/\\.github\\.io$/.test(location.hostname)) document.getElementById('awal').href = '/' + location.pathname.split('/')[1] + '/';</script></body></html>
 `;
 }

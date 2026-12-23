@@ -69,12 +69,7 @@
 
   function updateTeacherUi() {
     var t = isTeacher(), a = Akun.get();
-    $all('[data-login-link]').forEach(function (x) { x.hidden = !!a; });
-    $all('[data-teacher-badge]').forEach(function (b) {
-      b.hidden = !a;
-      var n = b.querySelector('[data-akun-label]');
-      if (n && a) n.textContent = Akun.label();
-    });
+    if (window.PBPeran) window.PBPeran(1); // header and footer (not on print pages)
     $all('[data-opt-solutions-wrap]').forEach(function (w) { w.hidden = !bolehSolusi() || w.dataset.has === '0'; });
     // a logged-in reader without Kelas 1: no "Masuk" button on the solution lock, and the
     // text for the class they have (data-lock-in="0" without the book, "2" for Kelas 2)
@@ -118,7 +113,7 @@
         var next = new URLSearchParams(location.search).get('next');
         // only same-site paths
         // replace: the back button must not return to the login form
-        location.replace(next && /^\/(?![\/\\])/.test(next) ? next : ROOT + 'akun.html');
+        return (window.PBPeranAmbil ? window.PBPeranAmbil() : Promise.resolve()).then(function () { location.replace(next && /^\/(?![\/\\])/.test(next) ? next : ROOT + 'akun.html'); });
       }, function (e) {
         msg.className = 'login-msg no';
         msg.textContent = e && e.net || (e instanceof TypeError) ? 'Tidak bisa menghubungi situs. Periksa koneksi lalu coba lagi.' : e && e.pesan || 'Nama pengguna atau kata sandi salah. Perhatikan huruf besar-kecil kata sandi.';
@@ -413,40 +408,30 @@
   // ---------------------------------------------------------------- main menu
   var navToggle = document.querySelector('[data-nav-toggle]');
   if (navToggle) {
-    var mainNav = document.getElementById('menu-utama');
+    var mainNav = document.getElementById('menu-utama'), kepala = document.querySelector('.topbar');
     var openNav = function (on) { mainNav.classList.toggle('is-open', on); navToggle.setAttribute('aria-expanded', String(on)); };
-    var closeMenus = function () { mainNav.querySelectorAll('details[open]').forEach(function (d) { d.open = false; }); };
+    var closeMenus = function () { kepala.querySelectorAll('details[open]').forEach(function (d) { d.open = false; }); };
     navToggle.addEventListener('click', function () { openNav(!mainNav.classList.contains('is-open')); });
+    // the tool of this page in the bar for correctors, organizers and managers
+    document.querySelectorAll('.alat a').forEach(function (x) { if (x.pathname === location.pathname) x.setAttribute('aria-current', 'page'); });
     // one menu at a time, also in browsers without <details name>
-    mainNav.querySelectorAll('details').forEach(function (d) {
-      d.addEventListener('toggle', function () { if (d.open) mainNav.querySelectorAll('details[open]').forEach(function (x) { if (x !== d) x.open = false; }); });
+    kepala.querySelectorAll('details').forEach(function (d) {
+      d.addEventListener('toggle', function () { if (d.open) kepala.querySelectorAll('details[open]').forEach(function (x) { if (x !== d) x.open = false; }); });
     });
     document.addEventListener('click', function (ev) {
       if (navToggle.contains(ev.target)) return;
       // a link in the menu may point to a place on this same page
-      if (!mainNav.contains(ev.target) || ev.target.closest('a')) { closeMenus(); openNav(false); }
+      if (!kepala.contains(ev.target) || ev.target.closest('a')) { closeMenus(); openNav(false); }
     });
     document.addEventListener('keydown', function (ev) {
       if (ev.key !== 'Escape') return;
-      var d = mainNav.querySelector('details[open]');
+      var d = kepala.querySelector('details[open]');
       if (d) { closeMenus(); d.querySelector('summary').focus(); }
       else if (mainNav.classList.contains('is-open')) { openNav(false); navToggle.focus(); }
     });
   }
 
-  // ---------------------------------------------------------------- motion: reveal on scroll
-  // Elements with class "reveal" fade up once when they enter the screen. Nothing moves for
-  // people who ask for reduced motion (the CSS shows everything at once then).
-  var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var autoReveal = document.querySelectorAll('main h2, .bank-problem .soal-statement, .bank-attrib, .harian-card, .card, .part, .chapter-card, .stat');
-  autoReveal.forEach(function (x) { if (!x.closest('[data-bank]')) x.classList.add('reveal'); });
-  var revealEls = document.querySelectorAll('.reveal:not(.bk-card)');
-  if (!reduceMotion && 'IntersectionObserver' in window) {
-    var rio = new IntersectionObserver(function (es) {
-      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -30px 0px' });
-    revealEls.forEach(function (x) { rio.observe(x); });
-  } else revealEls.forEach(function (x) { x.classList.add('in'); });
+  // for the lists that bank-list.js fills in; every other movement is in gerak.js
   document.documentElement.classList.add('js-motion');
 
   updateTeacherUi();

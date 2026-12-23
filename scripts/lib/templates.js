@@ -3,6 +3,7 @@
 
 const { escapeHtml: e } = require('./tex');
 const { urlBuku, urlBeli } = require('./kelas');
+const { header, footer, sectionOf, PERAN_AWAL, PERAN_ISI } = require('./kerangka');
 
 const LEVEL_NAME = { 1: 'Dasar', 2: 'Menengah', 3: 'Lanjut' };
 const LEVEL_HINT = { 1: 'setara OSK', 2: 'setara OSP', 3: 'setara OSN' };
@@ -17,20 +18,6 @@ function typeMark(p) {
   return '';
 }
 
-// Runs while the page is still being read, before anything is drawn: shows the saved login in
-// the header at once, instead of "Masuk" that jumps to the account when the scripts have
-// loaded. Must agree with get() and label() in src/assets/js/akun.js.
-const SESI_AWAL = `
-<script>(function () {
-  var a = null;
-  try { a = JSON.parse(localStorage.getItem('pb.akun')); } catch (e) {}
-  if (!a || a.v !== 2) return;
-  function all(s, f) { Array.prototype.forEach.call(document.querySelectorAll(s), f); }
-  all('[data-login-link]', function (x) { x.hidden = true; });
-  all('[data-teacher-badge]', function (x) { x.hidden = false; });
-  all('[data-akun-label]', function (x) { x.textContent = String(a.nama || a.u || 'Akun').trim().split(/\\s+/)[0].slice(0, 14); });
-})();</script>`;
-
 // Pages that a visitor without an account may use only for a while (site.yml tamu_menit): the
 // problems of the bank and their print pages. Lists of contests and the daily problem stay open.
 const terbatas = (bodyClass) => /\b(bank-problem-page|bank-print|lt-print)\b/.test(bodyClass) || (/\bbank-page\b/.test(bodyClass) && !/\bkoleksi-page\b/.test(bodyClass));
@@ -44,19 +31,23 @@ function layout({ site, rel, title, body, bodyClass = '', print = false, book = 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${e(title)}${title === site.title ? '' : ` · ${e(site.title)}`}</title>
+${print ? '' : `${PERAN_AWAL}
+`}<title>${e(title)}${title === site.title ? '' : ` · ${e(site.title)}`}</title>
 <meta name="robots" content="noai, noimageai">
-<link rel="stylesheet" href="${rel}assets/katex/katex.min.css">
+${print ? '' : `<link rel="preload" href="${rel}assets/font/jakarta-1.woff2" as="font" type="font/woff2" crossorigin>
+`}<link rel="stylesheet" href="${rel}assets/katex/katex.min.css">
 <link rel="stylesheet" href="${rel}assets/css/site.css">
-<link rel="stylesheet" href="${rel}assets/css/akun.css">
+${print ? '' : `<link rel="stylesheet" href="${rel}assets/css/kerangka.css">
+<link rel="stylesheet" href="${rel}assets/css/gerak.css">
+`}<link rel="stylesheet" href="${rel}assets/css/akun.css">
 ${print ? `<link rel="stylesheet" href="${rel}assets/css/print-page.css">` : ''}
-<link rel="icon" href="${rel}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${rel}assets/img/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${rel}assets/img/logo-180.png">
-<meta name="theme-color" content="#1B1B1B">${site.server && /\b(kontes-page|akun-page|kelola-page)\b/.test(bodyClass) ? `
+<meta name="theme-color" content="#F7F9FF">${site.server && /\b(kontes-page|akun-page|kelola-page)\b/.test(bodyClass) ? `
 <link rel="preconnect" href="${e(new URL(site.server.url).origin)}" crossorigin>` : ''}
 </head>
 <body class="${print ? '' : 'situs '}${bodyClass}${site.protect_content ? ' protect' : ''}" data-root="${rel}" data-site-name="${e(site.organization || site.title)}"${book ? ` data-book="${e(book.slug)}"` : ''}${site.server && site.server.tamu && terbatas(bodyClass) ? ` data-tamu="${site.server.tamu}"` : ''}>
-${print ? '' : header(site, rel, book, nav || sectionOf(bodyClass, book)) + SESI_AWAL}
+${print ? '' : header(site, rel, book, nav || sectionOf(bodyClass, book)) + PERAN_ISI}
 ${print ? '' : '<div class="print-blocked">Halaman ini tidak dicetak langsung. Gunakan tombol “Cetak / PDF” di situs: halamannya dibuat sebagai gambar dengan tanda air.</div>'}
 <main id="isi" class="${print ? 'print-main' : wide ? 'wide' : 'container'}">
 ${body}
@@ -71,72 +62,15 @@ ${site.server ? `${serverTag(site)}
 ` : ''}<script src="${rel}assets/js/akun.js"></script>
 <script src="${rel}assets/js/kelas.js"></script>
 <script src="${rel}assets/js/app.js"></script>
-${site.server ? `<script src="${rel}assets/js/anggota.js"></script>
+${print ? '' : `<script src="${rel}assets/js/gerak.js"></script>
+`}${site.server ? `<script src="${rel}assets/js/peran.js"></script>
+<script src="${rel}assets/js/anggota.js"></script>
 <script src="${rel}assets/js/belajar-hitung.js"></script>
 <script src="${rel}assets/js/belajar.js"></script>` : ''}
 ${skrip.map((s) => `<script src="${rel}assets/js/${s}"></script>`).join('\n')}
 </body>
 </html>
 `;
-}
-
-// the logo: a circle with an inscribed triangle, one vertex marked (also assets/favicon.svg)
-const LOGO = `<svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1B1B1B"/><circle cx="32" cy="33" r="17" fill="none" stroke="#8E8C87" stroke-width="2.4"/><path class="lg-tri" d="M29.05 16.26 L16.59 40.18 L47.01 40.98 Z" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linejoin="round"/><circle class="lg-dot" cx="29.05" cy="16.26" r="4.6" fill="#FFFFFF"/><circle cx="29.05" cy="16.26" r="2" fill="#1B1B1B"/></svg>`;
-
-// Main navigation, the same on every page. nav = the section that the page belongs to
-// (koleksi, latihan, harian, kontes, buku); pages without one get it from their body class.
-const SECTION_OF = [[/\bkontes-page\b/, 'kontes'], [/\bbank-page\b/, 'koleksi'], [/\b(book|chapter-page|materi-page|beli-page)\b/, 'buku']];
-const sectionOf = (bodyClass, book) => (SECTION_OF.find(([re]) => re.test(bodyClass)) || [])[1] || (book ? 'buku' : '');
-
-function header(site, rel, book, nav = '') {
-  const jual = site.kelas && site.kelas.aktif;
-  const link = (href, text, note = '', attrs = '') => `<a href="${rel}${href}"${attrs}>${e(text)}${note ? `<small>${e(note)}</small>` : ''}</a>`;
-  const top = (href, id, text) => `<a class="nav-top" href="${rel}${href}"${nav === id ? ' aria-current="page"' : ''}>${text}</a>`;
-  // <details> opens and closes without a script; app.js adds "close on Escape or a click elsewhere"
-  const menu = (id, text, inner) => `<details class="nav-menu" name="nav"><summary class="nav-top"${nav === id ? ' aria-current="true"' : ''}>${text}<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="nav-panel">${inner}</div></details>`;
-  const koleksi = site.hasBank ? menu('koleksi', 'Koleksi soal', `
-        <div>${link('koleksi/index.html', 'Semua kontes', 'Menurut kompetisi, jenjang, dan tahun')}${(site.koleksi || []).map((g) => link(`koleksi/index.html#${encodeURIComponent(g.id)}`, g.nama)).join('')}</div>
-        <div>${link('bank/index.html', 'Cari soal', 'Menurut topik dan tingkat kesulitan')}${['SD', 'SMP', 'SMA'].map((j) => link(`koleksi/index.html?jenjang=${j}`, `Jenjang ${j}`)).join('')}</div>`) : '';
-  // with accounts: everything to train with in one menu; without: only the practice sets
-  const latihan = !site.hasBank ? '' : !site.rencana ? top('bank/latihan/index.html', 'latihan', 'Buat latihan') : menu('latihan', 'Latihan', `
-        <div>${link('belajar.html', 'Dasbor belajar', 'Kemajuan dan soal berikutnya untukmu')}${link('rencana/index.html', 'Rencana latihan', '12 minggu untuk SD, SMP, dan SMA')}${link('bank/latihan/index.html', 'Buat latihan', 'Paket soal menurut topik dan tingkat')}${link('simpanan.html', 'Soal tersimpan', 'Soal dan catatan pribadimu')}</div>`);
-  // one book: its parts; more books: the list of books, and the parts of the book of this page
-  const satu = book ? book.slug : site.banyakBuku ? '' : site.bukuSlug;
-  const buku = site.bukuSlug || book ? menu('buku', 'Buku', `
-        <div>${site.banyakBuku ? link('buku.html', 'Semua buku') + (site.buku || []).map((b) => link(urlBuku(site, b.slug), b.title)).join('') : link('buku.html', 'Tentang buku', 'Isi, contoh soal, dan edisinya')}${satu ? link(`${satu}/index.html`, 'Daftar bab') + link(`${satu}/latihan.html`, 'Latihan acak dari buku') : ''}${jual ? link('beli.html', site.server ? 'Keanggotaan buku' : 'Beli buku', '', ` data-beli-nav="${site.banyakBuku ? '' : e(site.bukuSlug)}"`) : ''}</div>`) : '';
-  return `<header class="topbar">
-  <a class="skip-link" href="#isi">Langsung ke isi</a>
-  <div class="container topbar-inner">
-    <a class="brand" href="${rel}index.html">${LOGO}<span class="brand-text">${e(site.title)}<small>Matematika</small></span></a>
-    <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="menu-utama">Menu</button>
-    <nav class="topnav" id="menu-utama" aria-label="Menu utama">
-      ${koleksi}
-      ${site.kontes ? top('kontes/index.html', 'kontes', 'Kontes') : ''}
-      ${latihan}
-      ${site.harian ? top('soal-harian/index.html', 'harian', 'Soal harian') : ''}
-      ${site.forum ? top('forum/index.html', 'diskusi', 'Diskusi') : ''}
-      ${buku}
-      <a class="teacher-link" href="${rel}login.html" data-login-link>Masuk</a>
-      ${site.server ? `<a class="teacher-link ag-daftar" href="${rel}daftar.html" data-login-link>Daftar</a>` : ''}
-      <span class="teacher-badge" hidden data-teacher-badge><a href="${rel}akun.html" data-akun-label>Akun</a> <button type="button" class="linklike" data-logout>Keluar</button></span>
-    </nav>
-  </div>
-</header>`;
-}
-
-function footer(site) {
-  const link = (href, text) => `<li><a href="{{ROOT}}${href}">${text}</a></li>`;
-  const col = (title, links) => (links.some(Boolean) ? `<div><h2>${title}</h2><ul>${links.filter(Boolean).join('')}</ul></div>` : '');
-  const jual = site.kelas && site.kelas.aktif;
-  return `<footer class="footer"><div class="container">
-    <nav class="footer-cols" aria-label="Peta situs">
-      ${col('Koleksi soal', site.hasBank ? [link('koleksi/index.html', 'Semua kontes'), ...(site.koleksi || []).map((g) => link(`koleksi/index.html#${encodeURIComponent(g.id)}`, e(g.nama)))] : [])}
-      ${col('Latihan', [site.hasBank && link('bank/index.html', 'Cari soal'), site.rencana && link('rencana/index.html', 'Rencana latihan'), site.hasBank && link('bank/latihan/index.html', 'Buat latihan'), site.harian && link('soal-harian/index.html', 'Soal harian'), site.kontes && link('kontes/index.html', 'Kontes online'), site.forum && link('forum/index.html', 'Diskusi'), site.sewa && link('sewa.html', 'Adakan kontesmu sendiri')])}
-      ${col('Buku', site.bukuSlug ? [...(site.banyakBuku ? [link('buku.html', 'Semua buku'), ...(site.buku || []).map((b) => link(urlBuku(site, b.slug), e(b.title)))] : [link('buku.html', 'Tentang buku'), link(`${site.bukuSlug}/index.html`, 'Daftar bab')]), jual && link('beli.html', site.server ? 'Keanggotaan buku' : 'Beli buku')] : [])}
-      ${col('Akun', [site.server && link('daftar.html', 'Daftar gratis'), link('login.html', 'Masuk'), link('akun.html', 'Akun saya'), site.rencana && link('belajar.html', 'Dasbor belajar'), site.rencana && link('simpanan.html', 'Soal tersimpan')])}
-    </nav>
-    <p class="footer-note"><strong>${e(site.title)}</strong><span>© ${new Date().getFullYear()} ${e(site.author || site.organization || site.title)}. Soal kontes tetap milik penyelenggaranya; sumbernya tercantum di setiap soal.</span></p>
-  </div></footer>`;
 }
 
 function levelCounts(problems) {
@@ -201,7 +135,6 @@ function bookFeaturePage({ site, book }) {
 
   const body = `
   <section class="fp-hero">
-    <div class="latar-hero" aria-hidden="true"><img src="assets/img/latar.svg" alt="" decoding="async"></div>
     <div class="fp-hero-band">
       <div class="container fp-hero-inner">
         <div class="fp-hero-text">
@@ -376,7 +309,7 @@ function chapterPage({ site, book, chapter, prev, next }) {
     bodyClass: 'chapter-page',
     body: `<nav class="crumbs"><a href="${rel}buku.html">Buku</a> › <a href="../index.html">${e(book.title)}</a>${chapter.part ? ` › ${e(chapter.part)}` : ''}</nav>
     <header class="bab-head">
-      <div class="bab-head-text"><span class="bab-label">BAB</span><h1>${e(chapter.title)}</h1></div>
+      <div class="bab-head-text"><span class="bab-label">Bab</span><h1>${e(chapter.title)}</h1></div>
       <span class="bab-num">${chapter.number}</span>
     </header>
     ${babTabs(chapter, 'latihan')}
@@ -428,12 +361,12 @@ function materiPage({ site, book, chapter, prev, next }) {
     bodyClass: 'chapter-page materi-page',
     body: `<nav class="crumbs"><a href="${rel}buku.html">Buku</a> › <a href="../index.html">${e(book.title)}</a>${chapter.part ? ` › ${e(chapter.part)}` : ''}</nav>
     <header class="bab-head">
-      <div class="bab-head-text"><span class="bab-label">BAB</span><h1>${e(chapter.title)}</h1></div>
+      <div class="bab-head-text"><span class="bab-label">Bab</span><h1>${e(chapter.title)}</h1></div>
       <span class="bab-num">${chapter.number}</span>
     </header>
     ${babTabs(chapter, 'materi')}
-    ${toc ? `<nav class="materi-toc"><span class="materi-toc-label">Isi bab</span><ol>${toc}</ol></nav>` : ''}
-    <article class="materi">${chapter.materiHtml}</article>
+    <div class="materi-tata">${toc ? `<nav class="materi-toc"><span class="materi-toc-label">Isi bab</span><ol>${toc}</ol></nav>` : ''}
+    <article class="materi">${chapter.materiHtml}</article></div>
     <p class="materi-next"><a class="btn" href="index.html">Lanjut ke Latihan Soal (${chapter.problems.length}) ›</a></p>
     <nav class="prevnext">
       ${prev ? `<a href="../${prev.slug}/materi.html">‹ Bab ${prev.number} ${e(prev.title)}</a>` : '<span></span>'}
@@ -551,7 +484,7 @@ function printPage({ site, book, rel, heading, chapterNumber, items, backHref })
     <div class="sheet">
       <div class="pp-running"><span>${e(book.title)}</span><span>${e(heading)}</span></div>
       <header class="bab-head">
-        <div class="bab-head-text">${chapterNumber ? '<span class="bab-label">BAB</span>' : ''}<h1>${e(heading)}</h1></div>
+        <div class="bab-head-text">${chapterNumber ? '<span class="bab-label">Bab</span>' : ''}<h1>${e(heading)}</h1></div>
         ${chapterNumber ? `<span class="bab-num">${chapterNumber}</span>` : ''}
       </header>
       <h2 class="section-title"><span class="section-num">${chapterNumber || '★'}</span>Latihan Soal</h2>
@@ -569,6 +502,21 @@ function printPage({ site, book, rel, heading, chapterNumber, items, backHref })
   });
 }
 
+// Pages to log in and to sign up: what an account gives, next to the form (only on wide screens).
+function denganSisi(site, kartu) {
+  if (!site.server) return kartu;
+  const isi = [
+    ['Seluruh bank soal', 'tanpa batas waktu harian'],
+    ['Solusi dan penyelesaian', 'terbuka di setiap soal yang sudah ada solusinya'],
+    site.rencana && ['Dasbor dan rencana 12 minggu', 'kemajuanmu tersimpan di semua perangkat'],
+    site.kontes && ['Kontes online', 'dengan papan skor dan sertifikat'],
+  ].filter(Boolean).map(([a, b]) => `<li><strong>${a}</strong> ${b}</li>`).join('');
+  return `<div class="masuk-tata"><aside class="masuk-sisi">
+      <svg viewBox="0 0 200 116" width="200" height="116" aria-hidden="true"><path class="j" d="M14 104H114A100 100 0 0 0 64 17.4Z"/><path class="k" d="M74 0L14 104H190"/></svg>
+      <h2>Satu akun gratis</h2><ul>${isi}</ul></aside>
+    ${kartu}</div>`;
+}
+
 function loginPage({ site }) {
   const jual = site.kelas && site.kelas.aktif;
   return layout({
@@ -576,7 +524,7 @@ function loginPage({ site }) {
     rel: '',
     title: 'Masuk',
     bodyClass: 'login-page',
-    body: `<section class="login-card">
+    body: denganSisi(site, `<section class="login-card">
       <h1>Masuk</h1>
       <p>${site.server ? 'Dengan akun gratis kamu bisa membuka seluruh bank soal, melihat solusinya, dan ikut kontes.' : jual ? 'Untuk pemilik buku (Kelas 1 dan Kelas 2) dan guru. Setelah masuk, isi buku sesuai kelas Anda terbuka di situs ini.' : 'Jawaban dan penyelesaian terbuka setelah Anda masuk dengan akun guru.'}</p>
       <div class="login-sudah" data-login-sudah hidden>
@@ -601,7 +549,7 @@ function loginPage({ site }) {
       </form>
       ${site.server ? `<p class="akun-actions"><a class="btn btn-ghost" href="daftar.html" data-bawa-next>Daftar gratis</a> <a href="sandi.html">Lupa kata sandi?</a></p>
       <p class="login-note">Guru dan pembeli buku lama bisa tetap masuk dengan nama penggunanya. Kamu tetap masuk di perangkat ini sampai menekan Keluar; di komputer bersama, jangan lupa keluar.</p>` : `<p class="login-note">Akun dibuat oleh admin setelah pembayaran diperiksa${jual ? '. Belum punya? <a href="beli.html">Beli buku</a>' : ''}. Anda tetap masuk di perangkat ini sampai Anda keluar; di komputer bersama, jangan lupa keluar.</p>`}
-    </section>`,
+    </section>`),
   });
 }
 
@@ -824,7 +772,7 @@ function practicePage({ site, book }) {
   });
 }
 
-module.exports = {
+module.exports = { denganSisi,
   pdfBlock,
   buyPage,
   pdfButton, bookListPage,

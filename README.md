@@ -1,4 +1,4 @@
-# Bank Soal Olimpiade
+# Sudut Olimpiade
 
 A project by Rafael Feng.
 

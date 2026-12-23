@@ -10,6 +10,7 @@ const Logos = require('./logos');
 const Bank = require('./bank');
 const Sudut = require('../../src/assets/js/sudut-keliling');
 const { grafikTahun } = require('./koleksi-templates');
+const { derajat } = require('./kursus-templates');
 
 const fmt = (n) => Number(n).toLocaleString('id-ID');
 const BIDANG_KET = {
@@ -54,11 +55,12 @@ function landingPage({ site, books, data }) {
     const names = kontes.filter((c) => c.punya.includes(j)).map((c) => c.kode);
     const list = names.length > 5 ? `${names.slice(0, 5).join(', ')}, dan lainnya` : names.join(', ');
     return n
-      ? `<li><a href="koleksi/index.html?jenjang=${j}"><strong>${j}</strong><span class="ld-n">${fmt(n)} soal</span><span class="ld-names">${e(list)}</span></a></li>`
-      : `<li class="is-empty"><div><strong>${j}</strong><span class="ld-n">Belum ada soal</span></div></li>`;
+      ? `<li><a href="koleksi/index.html?jenjang=${j}"><strong>${j}</strong><span class="ld-n">${fmt(n)} soal</span><span class="ld-names">${e(list)}</span>${derajat(j)}</a></li>`
+      : `<li class="is-empty"><div><strong>${j}</strong><span class="ld-n">Belum ada soal</span>${derajat(j)}</div></li>`;
   }).join('');
 
-  const kartu = kontes.map((c) => `<li data-slug="${e(c.slug)}"><a href="koleksi/${c.slug}/index.html">${Logos.html(c.kode, '', 'ld-logo')}<span class="ld-kode">${e(c.kode)}</span>${c.nama !== c.kode ? `<span class="ld-ket">${e(c.nama)}</span>` : ''}${grafikTahun(c)}<span class="ld-n">${fmt(c.soal)} soal${years(c) ? `, ${years(c)}` : ''}<span class="kl-selesai" data-selesai hidden></span></span></a></li>`).join('');
+  // the eight largest; the rest is one click away in the collection
+  const kartu = kontes.slice(0, 8).map((c) => `<li data-slug="${e(c.slug)}"><a href="koleksi/${c.slug}/index.html">${Logos.html(c.kode, '', 'ld-logo')}<span class="ld-kode">${e(c.kode)}</span>${c.nama !== c.kode ? `<span class="ld-ket">${e(c.nama)}</span>` : ''}${grafikTahun(c)}<span class="ld-n">${fmt(c.soal)} soal${years(c) ? `, ${years(c)}` : ''}<span class="kl-selesai" data-selesai hidden></span></span></a></li>`).join('');
 
   const bidang = ((data && data.tax && data.tax.bidang) || []).map((b) => {
     const topik = b.topik.map((t) => ({ ...t, n: count((i) => (i.t || []).includes(t.id)) })).filter((t) => t.n).sort((x, y) => y.n - x.n).slice(0, 5);
@@ -79,21 +81,25 @@ function landingPage({ site, books, data }) {
   const cover = book ? book.cover : {};
   const jual = book && book.jual.aktif;
 
-  const body = `
+  // all four numbers are counted from the bank; data-naik lets them run up (gerak.js)
+  const tahun = kontes.filter((c) => c.tahun).flatMap((c) => c.tahun);
+  const angka = (n, teks) => `<li><strong data-naik>${fmt(n)}</strong> ${teks}</li>`;
+
+  const body = `<link rel="stylesheet" href="assets/css/depan.css">
   <section class="ld-hero">
-    <div class="latar-hero" aria-hidden="true"><img src="assets/img/latar.svg" alt="" decoding="async"></div>
     <div class="container ld-hero-inner">
       <div class="ld-intro">
-        <h1>Arsip soal olimpiade matematika</h1>
-        ${items.length ? `<p class="ld-lead">${fmt(items.length)} soal dari ${kontes.length} kompetisi, tersusun menurut jenjang, tahun, dan babak. Setiap soal ditandai topik dan tingkat kesulitannya.</p>
+        <h1>${items.length ? 'Satu sudut untuk semua soal olimpiade' : e(site.title)}</h1>
+        ${items.length ? `<p class="ld-lead">${fmt(items.length)} soal dari ${kontes.length} kompetisi matematika, tersusun menurut jenjang, tahun, dan babak. Cari satu soal, kerjakan satu naskah, atau ikuti rencana latihan.</p>
         <form class="ld-search" action="bank/index.html" method="get" role="search">
           <input type="search" name="q" placeholder="Cari soal, topik, atau kompetisi" aria-label="Cari soal">
           <button class="btn" type="submit">Cari</button>
         </form>
-        <p class="ld-cta"><a class="btn btn-ghost" href="koleksi/index.html">Buka koleksi kontes</a><a href="bank/index.html?acak=1">Beri aku soal acak</a></p>` : `<p class="ld-lead">${e(site.tagline || '')}</p>`}
+        <p class="ld-cta">${site.server ? '<a class="btn u-tamu" href="daftar.html">Daftar gratis</a>' : ''}${site.rencana ? '<a class="btn u-masuk" href="belajar.html">Buka dasbor</a>' : ''}<a class="btn btn-ghost" href="koleksi/index.html">Buka koleksi kontes</a><a href="bank/index.html?acak=1">Beri aku soal acak</a></p>` : `<p class="ld-lead">${e(site.tagline || '')}</p>`}
       </div>
       ${Sudut.html()}
     </div>
+    ${items.length ? `<div class="container"><ul class="ld-isi">${angka(items.length, 'soal')}${angka(papers, 'naskah')}${angka(kontes.length, 'kompetisi')}${tahun.length ? `<li><strong>${Math.min(...tahun)}–${Math.max(...tahun)}</strong> tahun lomba</li>` : ''}</ul></div>` : ''}
   </section>
   ${kertas || items.length ? `<section class="container ld-hari" aria-label="Soal hari ini">
     <div class="ld-lanjut" data-lanjut hidden><div><span class="ld-n">Terakhir kamu buka</span><strong data-lanjut-judul></strong><span class="ld-n" data-lanjut-n></span></div><span class="kl-bar" aria-hidden="true"><span data-lanjut-bar></span></span><a class="btn" href="koleksi/index.html">Lanjutkan</a></div>
@@ -106,16 +112,22 @@ function landingPage({ site, books, data }) {
   </section>
 
   <section class="container ld-section" aria-labelledby="ld-koleksi">
-    <header class="ld-head"><h2 id="ld-koleksi">Koleksi kontes</h2><p>${fmt(papers)} naskah soal, dari seleksi provinsi sampai kontes internasional.</p><a href="koleksi/index.html">Semua koleksi</a></header>
+    <header class="ld-head"><h2 id="ld-koleksi">Koleksi kontes</h2><p>${fmt(papers)} naskah soal, dari seleksi provinsi sampai kontes internasional.</p><a href="koleksi/index.html">${kontes.length > 8 ? `Semua ${kontes.length} kompetisi` : 'Semua koleksi'}</a></header>
     <ul class="ld-kontes">${kartu}</ul>
   </section>
 
-  <section class="ld-band" aria-labelledby="ld-bidang">
-    <div class="container ld-section">
-      <header class="ld-head"><h2 id="ld-bidang">Cari menurut topik</h2><p>Angka di kanan adalah banyak soal.</p></header>
-      <div class="ld-bidangs">${bidang}</div>
-    </div>
+  <section class="container ld-section" aria-labelledby="ld-bidang">
+    <header class="ld-head"><h2 id="ld-bidang">Cari menurut topik</h2><p>Angka di kanan adalah banyak soal.</p></header>
+    <div class="ld-bidangs">${bidang}</div>
   </section>` : ''}
+  ${site.kursus ? `
+  <div class="container"><section class="ld-kelas" aria-labelledby="ld-kelas">
+    <div>${site.kursus.kelas.length ? '' : '<span class="ld-segera">Segera hadir</span>'}
+      <h2 id="ld-kelas">Kelas olimpiade online</h2>
+      <p>${site.kursus.kelas.length ? 'Belajar bersama pengajar, dengan soal dari bank soal yang sama.' : 'Kelas bersama pengajar sedang kami siapkan. Sambil menunggu, rencana latihan 12 minggu sudah bisa kamu ikuti.'}</p>
+      <p><a class="btn" href="kursus/index.html">${site.kursus.kelas.length ? 'Lihat kelas' : 'Tentang kelas online'}</a></p></div>
+    ${site.rencana ? `<ul>${Bank.JENJANG.map((j) => `<li><a href="rencana/${j.toLowerCase()}.html">Rencana latihan ${j}<small>12 minggu</small></a></li>`).join('')}</ul>` : ''}
+  </section></div>` : ''}
   ${kegiatan ? `
   <section class="container ld-section" aria-labelledby="ld-latihan">
     <header class="ld-head"><h2 id="ld-latihan">Berlatih rutin</h2></header>

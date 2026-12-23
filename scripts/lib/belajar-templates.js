@@ -129,7 +129,7 @@ const tautan = (href, t) => `<a href="${href}">${t}</a>`;
 
 function dasborPage({ site, tax }) {
   return layout({
-    site, rel: '', title: 'Dasbor belajar', nav: 'latihan', bodyClass: 'tool-page belajar-page clean', skrip: ['daftar.js', 'dasbor.js'],
+    site, rel: '', title: 'Dasbor belajar', nav: 'dasbor', bodyClass: 'tool-page belajar-page clean', skrip: ['daftar.js', 'dasbor.js'],
     body: `${gaya('')}<nav class="mono-crumbs"><a href="index.html">Beranda</a><span>/</span><span class="here">Dasbor belajar</span></nav>
     ${perluMasuk('Dasbor belajar')}
     <div data-bj-isi data-belajar-segar hidden>

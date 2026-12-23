@@ -5,5 +5,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
 /assets/katex/fonts/*
   Cache-Control: public, max-age=31536000, immutable
+/assets/font/*
+  Cache-Control: public, max-age=31536000, immutable
 /assets/vendor/*
   Cache-Control: public, max-age=86400
