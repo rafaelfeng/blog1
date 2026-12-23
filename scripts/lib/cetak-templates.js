@@ -28,10 +28,9 @@ function bilah({ rel, kembali, judul, opsi, nama, tip }) {
     </div>`;
 }
 
-// The angle of the logo, drawn large; the title stands above it on squared paper.
+// The angle of the logo, drawn large; the title stands above it.
 function sampul({ rel, site, jenis, judul, sub, logo }) {
   return `<template data-print-cover>
-      <div class="pp-cover-petak"></div>
       <svg class="pp-cover-sudut" viewBox="0 0 794 640" width="794" height="640" aria-hidden="true">
         <path d="M430 70 L250 381.8 A360 360 0 0 0 610 381.8 Z" fill="#FFCF33"/>
         <path d="M70 693.5 L430 70 L790 693.5" fill="none" stroke="#2340D6" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/>

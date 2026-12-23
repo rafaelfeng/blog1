@@ -66,7 +66,7 @@ body.print-view {
 .sheet :is(.pp-isi, .pp-ptk) :is(ol, ul):not(.choices) { margin: 4px 0; }
 .sheet .pp-src { margin: 7px 0 0; font-size: 10.5px; color: var(--abu); }
 .sheet .soal-source { font-weight: 400; font-style: italic; color: inherit; }
-.pp-ruang { height: 104px; margin-top: 12px; border: 1px solid var(--garis); background: linear-gradient(#E3E8F6 1px, transparent 1px) 0 -1px / 26px 26px, linear-gradient(90deg, #E3E8F6 1px, transparent 1px) -1px 0 / 26px 26px; }
+.pp-ruang { height: 104px; margin-top: 12px; border: 1px solid var(--garis); }
 [data-uraian] .pp-ruang { height: 338px; }
 
 .sheet .choices { display: flex; flex-wrap: wrap; gap: 5px 30px; margin: 9px 0 0; }
@@ -118,9 +118,8 @@ body.print-view {
 .pp-img { width: 794px; max-width: 100%; height: auto; background: #fff; box-shadow: 0 1px 3px rgba(18, 26, 62, .18); user-select: none; -webkit-user-drag: none; }
 body.print-view:not(.pp-ready) .sheet:not(.pp-page) { opacity: .55; }
 
-/* ---------- cover: the angle of the logo on squared paper ---------- */
+/* ---------- cover: the angle of the logo on white paper ---------- */
 .sheet.pp-cover { display: block; padding: 0; }
-.pp-cover-petak { position: absolute; inset: 0; background: linear-gradient(#E6EBF9 1px, transparent 1px) 0 -1px / 26px 26px, linear-gradient(90deg, #E6EBF9 1px, transparent 1px) -1px 0 / 26px 26px; }
 .pp-cover-sudut { position: absolute; left: 130px; bottom: 0; }
 .pp-cover-merek { position: absolute; left: 68px; top: 60px; display: flex; align-items: center; gap: 11px; font-size: 17px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
 .pp-cover-merek img { width: 36px; height: 36px; }
