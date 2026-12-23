@@ -1,0 +1,102 @@
+# Members, official contests and hosting: setup
+
+The pages stay static. A free Supabase project adds accounts, book membership and official
+contests; Cloudflare Pages can serve the pages. **Until `server.url` in `site.yml` is filled in,
+nothing changes for visitors**, so this can be merged first and switched on later.
+
+| | Visitor | Member (free) | Book member |
+|---|---|---|---|
+| Lists of contests, daily problem | yes | yes | yes |
+| Problems of the bank | 10 minutes a day | no limit | no limit |
+| Solutions of the bank | no | yes | yes |
+| Official contests | no | yes | yes |
+| Book | sample chapter | sample chapter | Kelas 2, or Kelas 1 with solutions |
+
+## A. Supabase (about 15 minutes)
+
+1. Make an account and a new project at <https://supabase.com/dashboard>. Region: Singapore. Plan: Free.
+2. **SQL Editor** → New query: paste all of [`supabase/skema.sql`](../supabase/skema.sql) → **Run**.
+   After a later change to that file, run it again; it never deletes data.
+3. **Authentication → Sign In / Providers → Email**: turn **Confirm email** off and set the minimum
+   password length to 8. With it off, an account works the moment the form is sent. With it on, every
+   new member must click a link first, and Supabase's own mail service sends only 2 emails an hour and
+   only to your own team, so it would need step D.
+4. **Authentication → URL Configuration**: Site URL = the address of the site; Redirect URLs = the
+   same address followed by `/**`.
+5. **Settings → API Keys** has two keys:
+   - *publishable* (`sb_publishable_…`) goes into `site.yml`, with the project address:
+     ```yaml
+     server:
+       url: "https://xxxx.supabase.co"
+       kunci: "sb_publishable_..."
+     ```
+   - *secret* (`sb_secret_…`) goes **only** into GitHub: repository Settings → Secrets and variables →
+     Actions → New repository secret, name `SUPABASE_SECRET_KEY`. Never put it in a file or a chat.
+     Add this secret **before** changing `site.yml`.
+6. When the deploy is done, sign up on the site with your own email. Then in the SQL Editor run
+   `select situs.jadikan_pengelola('your@email');`. The page *Akun* now has a button to the
+   manager's page (`kelola.html`).
+
+The content keys now come from the database. The secrets `CONTENT_KEY` and `CONTENT_KEY_2` are no
+longer used. `TEACHERS` and the older buyers keep working with their user names.
+
+## B. Cloudflare Pages (about 10 minutes)
+
+1. Make an account at <https://dash.cloudflare.com>. Copy the **Account ID** (Workers & Pages, right side).
+2. My Profile → API Tokens → Create Token → Custom token: Account, *Cloudflare Pages*, *Edit*.
+3. Add both as repository secrets on GitHub: `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`.
+4. Run *Build and deploy*. The address is in the log (`https://bank-soal-olimpiade.pages.dev`, or a
+   similar one if that name is taken; choose another name with the repository variable
+   `CLOUDFLARE_PROJECT`).
+5. Put the new address in Supabase (A4) and in `site.yml` as `url: https://…`, which the QR codes on
+   printed sheets use. A domain of your own: Pages project → Custom domains.
+
+GitHub Pages keeps publishing as well, so both can be compared. The free plan allows 20,000 files,
+each up to 25 MiB; the deploy prints the count and warns from 18,000.
+
+## C. Make the repository private
+
+While it is public, anyone can read the solutions, the book source and the files of coming contests on
+GitHub, whatever the site does. Do this **before** the first official contest. GitHub Pages from a
+private repository needs GitHub Pro (part of the student benefits); Cloudflare Pages does not.
+
+## D. Email (optional)
+
+"Lupa kata sandi" by email needs a mail service: Supabase → Authentication → Emails → SMTP
+Settings, for example with the free plan of Brevo or Resend. Then set `email: true` under `server` in
+`site.yml`. Until then the page points to WhatsApp, and the manager's page makes a new password.
+
+## Daily use
+
+- **Book orders.** A member picks a class on `beli.html`; the order appears on the manager's page and
+  they send the transfer proof by WhatsApp with the order number. Check the transfer, press
+  **Aktifkan**: the book opens in their account. A membership can also get an end date there.
+- **Official contests.** One file in `content/kontes/` with `jenis: resmi`, see
+  [`contest-system.md`](contest-system.md). Start, end and results follow the database's clock; no
+  deploy is needed at those moments. The scores can be downloaded as CSV on the manager's page.
+- **Settings** in `site.yml`: `tamu_menit` (minutes for visitors, 0 = no limit), `kelas_anggota_baru`
+  (what every new member gets of the book: 0, 2 or 1).
+
+## Limits to know about
+
+- **The time limit for visitors is counted in their browser.** Clearing the browser data starts it
+  again, and the statements are in the page source. Solutions and the book are really closed: they are
+  encrypted, and only the database hands out the keys.
+- Someone who had a key can still open files they saved. To replace a key: `update situs.kunci_isi set
+  nilai = encode(sha256(gen_random_uuid()::text::bytea), 'base64') where nama = 'k3';` and deploy.
+- **A free Supabase project pauses after 7 days with too little use.** The daily deploy makes a few
+  requests and normal visitors do the rest, but this is not guaranteed. If login stops working, open
+  the dashboard and press *Resume project*. Nothing is lost, and a deploy fails instead of
+  publishing pages that nobody can open.
+- The free plan has no backups. Download the scores after each contest. For a big contest, consider
+  the Pro plan ($25) for that month.
+- Essay problems are done on paper; uploading and marking them is not built yet.
+
+## How it is protected
+
+All tables are in the schema `situs`, which the Data API does not show. The browser can only call the
+functions in `public` from `skema.sql`; each one checks the caller. The answer key is in its own table,
+returned by one function, and only after the results time. Files: `supabase/skema.sql`,
+`scripts/lib/server.js` and `scripts/sinkron.js` (deploy), `src/assets/js/server.js` (session and
+calls), `src/assets/js/akun.js` (login, keys), `src/assets/js/anggota.js` (member pages, visitor
+limit), `src/assets/js/kontes.js` (contest pages).

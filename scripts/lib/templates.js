@@ -27,8 +27,15 @@ const SESI_AWAL = `
   function all(s, f) { Array.prototype.forEach.call(document.querySelectorAll(s), f); }
   all('[data-login-link]', function (x) { x.hidden = true; });
   all('[data-teacher-badge]', function (x) { x.hidden = false; });
-  all('[data-akun-label]', function (x) { x.textContent = a.peran === 'guru' ? 'Guru' : 'Kelas ' + a.kelas; });
+  all('[data-akun-label]', function (x) { x.textContent = a.peran === 'guru' ? 'Guru' : a.kelas ? 'Kelas ' + a.kelas : 'Akun'; });
 })();</script>`;
+
+// Pages that a visitor without an account may use only for a while (site.yml tamu_menit): the
+// problems of the bank and their print pages. Lists of contests and the daily problem stay open.
+const terbatas = (bodyClass) => /\b(bank-problem-page|bank-print|lt-print)\b/.test(bodyClass) || (/\bbank-page\b/.test(bodyClass) && !/\bkoleksi-page\b/.test(bodyClass));
+
+// Address and public key of the server, for src/assets/js/server.js
+const serverTag = (site) => (site.server ? `<script>window.PB_SERVER = ${JSON.stringify({ url: site.server.url, kunci: site.server.kunci, email: site.server.email }).replace(/</g, '\\u003c')};</script>` : '');
 
 function layout({ site, rel, title, body, bodyClass = '', print = false, book = null, wide = false, nav = '' }) {
   return `<!DOCTYPE html>
@@ -40,12 +47,13 @@ function layout({ site, rel, title, body, bodyClass = '', print = false, book = 
 <meta name="robots" content="noai, noimageai">
 <link rel="stylesheet" href="${rel}assets/katex/katex.min.css">
 <link rel="stylesheet" href="${rel}assets/css/site.css">
+${site.server ? `<link rel="stylesheet" href="${rel}assets/css/akun.css">` : ''}
 ${print ? `<link rel="stylesheet" href="${rel}assets/css/print-page.css">` : ''}
 <link rel="icon" href="${rel}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${rel}assets/img/logo-180.png">
 <meta name="theme-color" content="#1B1B1B">
 </head>
-<body class="${print ? '' : 'situs '}${bodyClass}${site.protect_content ? ' protect' : ''}" data-root="${rel}" data-site-name="${e(site.organization || site.title)}"${book ? ` data-book="${e(book.slug)}"` : ''}>
+<body class="${print ? '' : 'situs '}${bodyClass}${site.protect_content ? ' protect' : ''}" data-root="${rel}" data-site-name="${e(site.organization || site.title)}"${book ? ` data-book="${e(book.slug)}"` : ''}${site.server && site.server.tamu && terbatas(bodyClass) ? ` data-tamu="${site.server.tamu}"` : ''}>
 ${print ? '' : `<div class="latar" aria-hidden="true"><img src="${rel}assets/img/latar.svg" alt="" decoding="async"></div>`}
 ${print ? '' : header(site, rel, book, nav || sectionOf(bodyClass, book)) + SESI_AWAL}
 ${print ? '' : '<div class="print-blocked">Halaman ini tidak dicetak langsung. Gunakan tombol “Cetak / PDF” di situs: halamannya dibuat sebagai gambar dengan tanda air.</div>'}
@@ -57,9 +65,12 @@ ${print ? `<script src="${rel}assets/vendor/html-to-image.js"></script>
 <script src="${rel}assets/js/print-image.js"></script>` : ''}
 <script src="${rel}assets/js/tikzjax-loader.js"></script>
 <script src="${rel}assets/js/answers.js"></script>
-<script src="${rel}assets/js/akun.js"></script>
+${site.server ? `${serverTag(site)}
+<script src="${rel}assets/js/server.js"></script>
+` : ''}<script src="${rel}assets/js/akun.js"></script>
 <script src="${rel}assets/js/kelas.js"></script>
 <script src="${rel}assets/js/app.js"></script>
+${site.server ? `<script src="${rel}assets/js/anggota.js"></script>` : ''}
 </body>
 </html>
 `;
@@ -83,7 +94,7 @@ function header(site, rel, book, nav = '') {
         <div>${link('koleksi/index.html', 'Semua kontes', 'Menurut kompetisi, jenjang, dan tahun')}${(site.koleksi || []).map((g) => link(`koleksi/index.html#${encodeURIComponent(g.id)}`, g.nama)).join('')}</div>
         <div>${link('bank/index.html', 'Cari soal', 'Menurut topik dan tingkat kesulitan')}${['SD', 'SMP', 'SMA'].map((j) => link(`koleksi/index.html?jenjang=${j}`, `Jenjang ${j}`)).join('')}</div>`) : '';
   const buku = book || site.bukuSlug ? menu('buku', 'Buku', `
-        <div>${link('buku.html', 'Tentang buku', 'Isi, contoh soal, dan edisinya')}${link(`${book ? book.slug : site.bukuSlug}/index.html`, 'Daftar bab')}${link(`${book ? book.slug : site.bukuSlug}/latihan.html`, 'Latihan acak dari buku')}${jual ? link('beli.html', 'Beli buku', '', ' data-beli-nav') : ''}</div>`) : '';
+        <div>${link('buku.html', 'Tentang buku', 'Isi, contoh soal, dan edisinya')}${link(`${book ? book.slug : site.bukuSlug}/index.html`, 'Daftar bab')}${link(`${book ? book.slug : site.bukuSlug}/latihan.html`, 'Latihan acak dari buku')}${jual ? link('beli.html', site.server ? 'Keanggotaan buku' : 'Beli buku', '', ' data-beli-nav') : ''}</div>`) : '';
   return `<header class="topbar">
   <a class="skip-link" href="#isi">Langsung ke isi</a>
   <div class="container topbar-inner">
@@ -96,6 +107,7 @@ function header(site, rel, book, nav = '') {
       ${site.harian ? top('soal-harian/index.html', 'harian', 'Soal harian') : ''}
       ${buku}
       <a class="teacher-link" href="${rel}login.html" data-login-link>Masuk</a>
+      ${site.server ? `<a class="teacher-link ag-daftar" href="${rel}daftar.html" data-login-link>Daftar</a>` : ''}
       <span class="teacher-badge" hidden data-teacher-badge><a href="${rel}akun.html" data-akun-label>Akun</a> <button type="button" class="linklike" data-logout>Keluar</button></span>
     </nav>
   </div>
@@ -110,8 +122,8 @@ function footer(site) {
     <nav class="footer-cols" aria-label="Peta situs">
       ${col('Koleksi soal', site.hasBank ? [link('koleksi/index.html', 'Semua kontes'), ...(site.koleksi || []).map((g) => link(`koleksi/index.html#${encodeURIComponent(g.id)}`, e(g.nama)))] : [])}
       ${col('Latihan', [site.hasBank && link('bank/index.html', 'Cari soal'), site.hasBank && link('bank/latihan/index.html', 'Buat latihan'), site.harian && link('soal-harian/index.html', 'Soal harian'), site.kontes && link('kontes/index.html', 'Kontes online')])}
-      ${col('Buku', site.bukuSlug ? [link('buku.html', 'Tentang buku'), link(`${site.bukuSlug}/index.html`, 'Daftar bab'), jual && link('beli.html', 'Beli buku')] : [])}
-      ${col('Akun', [link('login.html', 'Masuk'), link('akun.html', 'Akun saya')])}
+      ${col('Buku', site.bukuSlug ? [link('buku.html', 'Tentang buku'), link(`${site.bukuSlug}/index.html`, 'Daftar bab'), jual && link('beli.html', site.server ? 'Keanggotaan buku' : 'Beli buku')] : [])}
+      ${col('Akun', [site.server && link('daftar.html', 'Daftar gratis'), link('login.html', 'Masuk'), link('akun.html', 'Akun saya')])}
     </nav>
     <p class="footer-note"><strong>${e(site.title)}</strong><span>© ${new Date().getFullYear()} ${e(site.author || site.organization || site.title)}. Soal kontes tetap milik penyelenggaranya; sumbernya tercantum di setiap soal.</span></p>
   </div></footer>`;
@@ -528,7 +540,7 @@ function loginPage({ site }) {
     bodyClass: 'login-page',
     body: `<section class="login-card">
       <h1>Masuk</h1>
-      <p>${jual ? 'Untuk pemilik buku (Kelas 1 dan Kelas 2) dan guru. Setelah masuk, isi buku sesuai kelas Anda terbuka di situs ini.' : 'Jawaban dan penyelesaian terbuka setelah Anda masuk dengan akun guru.'}</p>
+      <p>${site.server ? 'Dengan akun gratis kamu bisa membuka seluruh bank soal, melihat solusinya, dan ikut kontes.' : jual ? 'Untuk pemilik buku (Kelas 1 dan Kelas 2) dan guru. Setelah masuk, isi buku sesuai kelas Anda terbuka di situs ini.' : 'Jawaban dan penyelesaian terbuka setelah Anda masuk dengan akun guru.'}</p>
       <div class="login-sudah" data-login-sudah hidden>
         <p>Anda sudah masuk sebagai <strong data-login-siapa></strong>.</p>
         <p class="akun-actions"><a class="btn" href="akun.html">Buka akun</a><button type="button" class="btn btn-ghost" data-logout>Keluar</button></p>
@@ -540,16 +552,17 @@ function loginPage({ site }) {
         try { a = JSON.parse(localStorage.getItem('pb.akun')); } catch (e) {}
         if (!a || a.v !== 2) return;
         if (next && /^\\/(?![\\/\\\\])/.test(next)) { location.replace(next); return; }
-        document.querySelector('[data-login-siapa]').textContent = (a.nama || a.u || '') + ' (' + (a.peran === 'guru' ? 'Guru' : 'Kelas ' + a.kelas) + ')';
+        document.querySelector('[data-login-siapa]').textContent = (a.nama || a.u || '') + ' (' + (a.peran === 'guru' ? 'Guru' : a.kelas ? 'Kelas ' + a.kelas : 'Anggota') + ')';
         document.querySelector('[data-login-sudah]').hidden = false;
       })();</script>
       <form data-login-form method="post" onsubmit="return false">
-        <label>Nama pengguna <input name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+        <label>${site.server ? 'Email' : 'Nama pengguna'} <input name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
         <label>Kata sandi <span class="pw-wrap"><input name="password" type="password" autocomplete="current-password" required><button type="button" class="pw-toggle" data-pw-toggle aria-label="Tampilkan kata sandi">Lihat</button></span></label>
         <button class="btn" type="submit">Masuk</button>
         <p class="login-msg" data-login-msg aria-live="polite"></p>
       </form>
-      <p class="login-note">Akun dibuat oleh admin setelah pembayaran diperiksa${jual ? '. Belum punya? <a href="beli.html">Beli buku</a>' : ''}. Anda tetap masuk di perangkat ini sampai Anda keluar; di komputer bersama, jangan lupa keluar.</p>
+      ${site.server ? `<p class="akun-actions"><a class="btn btn-ghost" href="daftar.html" data-bawa-next>Daftar gratis</a> <a href="sandi.html">Lupa kata sandi?</a></p>
+      <p class="login-note">Guru dan pembeli buku lama bisa tetap masuk dengan nama penggunanya. Kamu tetap masuk di perangkat ini sampai menekan Keluar; di komputer bersama, jangan lupa keluar.</p>` : `<p class="login-note">Akun dibuat oleh admin setelah pembayaran diperiksa${jual ? '. Belum punya? <a href="beli.html">Beli buku</a>' : ''}. Anda tetap masuk di perangkat ini sampai Anda keluar; di komputer bersama, jangan lupa keluar.</p>`}
     </section>`,
   });
 }
@@ -611,9 +624,10 @@ function buyPage({ site, books }) {
       <ul class="beli-fitur">${fitur[n].map((f) => `<li>${f}</li>`).join('')}</ul>
       <span class="btn beli-pilih-btn">Pilih Kelas ${n}</span>
     </label>`;
-  const steps = ['Pilih kelas', 'Isi data', 'Transfer', 'Terima akun'];
+  const sv = !!site.server; // members order from their own account, so there is no form to fill in
+  const steps = sv ? ['Masuk atau daftar', 'Pilih kelas', 'Transfer', 'Buku terbuka'] : ['Pilih kelas', 'Isi data', 'Transfer', 'Terima akun'];
   const config = { buku: bookName, harga: k.harga, rekening: rek, whatsapp: wa };
-  const body = `<nav class="crumbs"><a href="index.html">Beranda</a> › <a href="buku.html">Buku</a> › Beli buku</nav>
+  const body = `<nav class="crumbs"><a href="index.html">Beranda</a> › <a href="buku.html">Buku</a> › ${sv ? 'Keanggotaan buku' : 'Beli buku'}</nav>
   <section class="beli-hero">
     <img class="beli-cover" src="assets/img/sampul.jpg" alt="Sampul buku" width="297" height="422">
     <div>
@@ -631,7 +645,7 @@ function buyPage({ site, books }) {
     </div>
   </section>
 
-  <div class="beli-sudah" data-beli-sudah hidden></div>
+  <div class="beli-sudah" data-beli-sudah data-akun-segar hidden></div>
 
   <ol class="beli-langkah" data-langkah>${steps.map((t, i) => `<li${i === 0 ? ' class="aktif"' : ''}><span>${i + 1}</span>${t}</li>`).join('')}</ol>
 
@@ -641,7 +655,12 @@ function buyPage({ site, books }) {
   </section>
 
   <div class="beli-grid" id="data">
-    <form class="beli-form" id="beli-form" data-beli-form novalidate>
+    ${sv ? `<form class="beli-form" id="beli-form" data-pesan-form novalidate>
+      <h2>Akunmu</h2>
+      <div data-pesan-akun><p>Memeriksa akun…</p></div>
+      <p class="beli-err" data-pesan-err role="alert" hidden></p>
+      <button class="btn beli-lanjut" type="submit" data-pesan-kirim hidden>Lanjut ke pembayaran</button>
+    </form>` : `<form class="beli-form" id="beli-form" data-beli-form novalidate>
       <h2>Data pembeli</h2>
       <p class="muted">Nama, sekolah, dan email dicetak pada setiap halaman PDF Anda. Data hanya dipakai untuk akun ini dan tersimpan di perangkat ini sampai pesanan dikirim.</p>
       <p class="beli-err" data-err-kelas hidden>Pilih Kelas 1 atau Kelas 2 di atas.</p>
@@ -659,7 +678,7 @@ function buyPage({ site, books }) {
       </div>
       <label>Catatan (tidak wajib) <textarea name="catatan" rows="2" placeholder="misalnya: nama pengguna yang diinginkan"></textarea></label>
       <button class="btn beli-lanjut" type="submit">Lanjut ke pembayaran</button>
-    </form>
+    </form>`}
 
     <aside class="beli-ringkas" data-ringkas>
       <h2>Ringkasan</h2>
@@ -670,7 +689,7 @@ function buyPage({ site, books }) {
         <dt>No. rekening</dt><dd><strong>${e(rek.nomor || '')}</strong> <button type="button" class="beli-salin" data-salin="${e(rek.nomor || '')}">Salin</button></dd>
         <dt>Atas nama</dt><dd>${e(rek.nama || '')}</dd>
       </dl>
-      <p class="muted">Akun dikirim lewat WhatsApp ${e(waShown)} setelah pembayaran diperiksa, biasanya dalam 1×24 jam.</p>
+      <p class="muted">${sv ? 'Buku terbuka di akunmu setelah pembayaran diperiksa' : `Akun dikirim lewat WhatsApp ${e(waShown)} setelah pembayaran diperiksa`}, biasanya dalam 1×24 jam.</p>
     </aside>
   </div>
 
@@ -691,7 +710,7 @@ function buyPage({ site, books }) {
     <ol class="beli-lalu">
       <li>Transfer sesuai jumlah di atas.</li>
       <li>Tekan <strong>Kirim lewat WhatsApp</strong>. Pesan berisi data Anda sudah terisi; lampirkan foto bukti transfer lalu kirim.</li>
-      <li>Setelah diperiksa, nama pengguna dan kata sandi dikirim ke WhatsApp Anda. Masuk di halaman <a href="login.html">Masuk</a>.</li>
+      ${sv ? '<li>Setelah diperiksa, buku terbuka di akunmu. Tidak perlu akun baru; cukup buka lagi situs ini.</li>' : `<li>Setelah diperiksa, nama pengguna dan kata sandi dikirim ke WhatsApp Anda. Masuk di halaman <a href="login.html">Masuk</a>.</li>`}
     </ol>
     <p class="beli-aksi"><a class="btn beli-wa" data-beli-wa href="https://wa.me/${e(wa)}" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>
       <button type="button" class="btn btn-ghost" data-salin-pesan>Salin pesan</button>
@@ -701,14 +720,14 @@ function buyPage({ site, books }) {
 
   <section class="beli-faq">
     <h2>Pertanyaan umum</h2>
-    <details><summary>Berapa lama sampai akun saya aktif?</summary><p>Akun dibuat setelah pembayaran diperiksa, biasanya dalam 1×24 jam. Nama pengguna dan kata sandi dikirim lewat WhatsApp.</p></details>
+    ${sv ? '<details><summary>Berapa lama sampai buku terbuka?</summary><p>Setelah pembayaran diperiksa, biasanya dalam 1×24 jam. Bank soal, solusinya, dan kontes sudah terbuka gratis sejak kamu mendaftar.</p></details>' : '<details><summary>Berapa lama sampai akun saya aktif?</summary><p>Akun dibuat setelah pembayaran diperiksa, biasanya dalam 1×24 jam. Nama pengguna dan kata sandi dikirim lewat WhatsApp.</p></details>'}
     <details><summary>Bisa dipakai di HP dan laptop?</summary><p>Bisa. Masuk dengan akun yang sama di perangkat mana pun; Anda tetap masuk sampai menekan Keluar.</p></details>
     <details><summary>Apakah pembaruan buku ikut?</summary><p>Ya. Pembelian sekali berlaku seumur hidup, termasuk bab dan soal baru. PDF terbaru selalu bisa diunduh ulang dari halaman Akun.</p></details>
     <details><summary>Lupa kata sandi?</summary><p>Kirim pesan WhatsApp ke ${e(waShown)}; kami buatkan kata sandi baru.</p></details>
-    <details><summary>Sudah Kelas 2, ingin naik ke Kelas 1?</summary><p>Hubungi kami lewat WhatsApp ${e(waShown)} dengan nama pengguna Anda.</p></details>
+    <details><summary>Sudah Kelas 2, ingin naik ke Kelas 1?</summary><p>Hubungi kami lewat WhatsApp ${e(waShown)} dengan ${sv ? 'email akun Anda' : 'nama pengguna Anda'}.</p></details>
   </section>
   <script type="application/json" data-beli-config>${JSON.stringify(config).replace(/</g, '\\u003c')}</script>`;
-  return layout({ site, rel: '', title: 'Beli buku', bodyClass: 'tool-page beli-page', body });
+  return layout({ site, rel: '', title: sv ? 'Keanggotaan buku' : 'Beli buku', bodyClass: 'tool-page beli-page', body });
 }
 
 function toolLinks(rel, book, active) {
@@ -789,6 +808,7 @@ function practicePage({ site, book }) {
 }
 
 module.exports = {
+  pdfBlock,
   buyPage,
   accountPage,
   layout, stars, typeMark, LEVEL_NAME, LEVEL_HINT,

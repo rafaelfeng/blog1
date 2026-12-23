@@ -72,10 +72,14 @@ function baca(slug, d, bank = new Map()) {
 }
 
 // The contest as published at time `now`. render(latex) -> HTML.
-async function terbitkan(k, now, render) {
-  const soalTerbit = now >= k.mulai;
+// Official contests with a server: the page gets no problems at any time, `untukServer` goes to
+// the database (scripts/sinkron.js) and the database decides who may see what, and when.
+async function terbitkan(k, now, render, server = false) {
+  const lewatServer = server && k.jenis === 'resmi';
+  const soalTerbit = !lewatServer && now >= k.mulai;
   const kunciTerbit = soalTerbit && (k.jenis === 'latihan' || now >= k.hasil);
   const soal = [];
+  const kirim = [];
   // everything is rendered even before the start, so a mistake shows up in time to fix it
   for (const s of k.soal) {
     const x = { no: s.no, jenis: s.jenis, benar: s.benar, salah: s.salah, kosong: s.kosong, sumber: s.sumber, isiHtml: render(s.isi) };
@@ -85,10 +89,12 @@ async function terbitkan(k, now, render) {
       Object.assign(x, { kunciHtml, bahasHtml });
       if (s.jenis === 'isian') x.hash = await sha256Hex(Kontes.bahanHash(k.slug, s.no, s.jawaban));
     }
+    if (lewatServer) kirim.push({ no: s.no, jenis: s.jenis, benar: s.benar, salah: s.salah, kosong: s.kosong, sumber: s.sumber, isi: x.isiHtml, kanon: s.jenis === 'isian' ? Kontes.kanon(s.jawaban) : '', jawaban: kunciHtml, bahas: bahasHtml });
     soal.push(x);
   }
   return {
-    ...k, soalTerbit, kunciTerbit,
+    ...k, soalTerbit, kunciTerbit, server: lewatServer, perluAkun: k.perluAkun || lewatServer,
+    untukServer: lewatServer ? kirim : null,
     jumlah: { isian: k.soal.filter((s) => s.jenis === 'isian').length, uraian: k.soal.filter((s) => s.jenis === 'uraian').length },
     soal: soalTerbit ? soal : [],
     papan: kunciTerbit ? Kontes.peringkat(k.papan, k.medali) : [],
@@ -96,13 +102,13 @@ async function terbitkan(k, now, render) {
 }
 
 // Every contest of the folder, newest first. render(latex, file) -> HTML; onError(file, message).
-async function muat({ dir, bank, now = Date.now(), render, onError }) {
+async function muat({ dir, bank, now = Date.now(), render, onError, server = false }) {
   if (!fs.existsSync(dir)) return [];
   const out = [];
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.yml')).sort()) {
     try {
       const k = baca(f.slice(0, -4), yaml.load(fs.readFileSync(path.join(dir, f), 'utf8')), bank);
-      out.push(await terbitkan(k, now, (latex) => render(latex, f)));
+      out.push(await terbitkan(k, now, (latex) => render(latex, f, k.jenis === 'resmi'), server));
     } catch (e) {
       onError(`content/kontes/${f}`, e.message);
     }

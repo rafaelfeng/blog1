@@ -18,7 +18,11 @@
   var Akun = window.PBAkun;
   // Kelas 1 (teachers and Kelas 1 buyers) holds the solution key
   function isTeacher() { var a = Akun.get(); return !!(a && a.k1); }
-  function importContentKey() { return Akun.key('k1'); }
+  // which key opens the solutions of this page: k1 (book) or, for the problem bank with the
+  // server on, k3, which every member has
+  var SOL = ($('script[data-solution-payload]') || document.body).getAttribute('data-kunci') || 'k1';
+  function bolehSolusi() { var a = Akun.get(); return !!(a && a[SOL]); }
+  function importContentKey() { return Akun.key(SOL); }
   function login(username, password) { return Akun.login(username, password); }
 
   function decryptPayload(key, payload) {
@@ -55,11 +59,11 @@
   }
   function revealSolutions() {
     var scripts = $all('script[data-solution-payload]');
-    if (!scripts.length || !isTeacher()) return Promise.resolve(false);
+    if (!scripts.length || !bolehSolusi()) return Promise.resolve(false);
     return decryptAll(scripts).then(function () { return true; }, function () {
       return Akun.recover().then(function (again) {
         if (!again) { updateTeacherUi(); return false; }
-        if (!isTeacher()) { updateTeacherUi(); return false; }
+        if (!bolehSolusi()) { updateTeacherUi(); return false; }
         return freshPayloads(scripts).then(function () { return decryptAll(scripts); }).then(function () { return true; }, function () {
           Akun.stale(); return false;
         });
@@ -75,7 +79,7 @@
       var n = b.querySelector('[data-akun-label]');
       if (n && a) n.textContent = Akun.label();
     });
-    $all('[data-opt-solutions-wrap]').forEach(function (w) { w.hidden = !t || w.dataset.has === '0'; });
+    $all('[data-opt-solutions-wrap]').forEach(function (w) { w.hidden = !bolehSolusi() || w.dataset.has === '0'; });
     // a logged-in reader without Kelas 1: no "Masuk" button on the solution lock
     $all('[data-lock-out]').forEach(function (w) { w.hidden = !!a; });
     $all('[data-lock-in]').forEach(function (w) { w.hidden = !a; });
@@ -87,7 +91,7 @@
     if (ev.key === Akun.STORE || ev.key === null) updateTeacherUi();
   });
   $all('[data-logout]').forEach(function (b) {
-    b.addEventListener('click', function () { Akun.logout(); location.reload(); });
+    b.addEventListener('click', function () { b.disabled = true; Promise.resolve(Akun.logout()).then(function () { location.reload(); }); });
   });
   $all('[data-login-return]').forEach(function (a) {
     a.href = a.getAttribute('href') + '?next=' + encodeURIComponent(location.pathname + location.search + location.hash);
@@ -119,7 +123,7 @@
         location.replace(next && /^\/(?![\/\\])/.test(next) ? next : ROOT + 'akun.html');
       }, function (e) {
         msg.className = 'login-msg no';
-        msg.textContent = e && e.net || (e instanceof TypeError) ? 'Tidak bisa menghubungi situs. Periksa koneksi lalu coba lagi.' : 'Nama pengguna atau kata sandi salah. Perhatikan huruf besar-kecil kata sandi.';
+        msg.textContent = e && e.net || (e instanceof TypeError) ? 'Tidak bisa menghubungi situs. Periksa koneksi lalu coba lagi.' : e && e.pesan || 'Nama pengguna atau kata sandi salah. Perhatikan huruf besar-kecil kata sandi.';
         btn.disabled = false;
       });
     });
@@ -347,12 +351,12 @@
   if (printBtn) {
     var optHints = $('[data-opt-hints]'), optSol = $('[data-opt-solutions]');
     var sync = function () {
-      var withSol = isTeacher() && optSol.checked;
+      var withSol = bolehSolusi() && optSol.checked;
       $all('[data-print-hints]').forEach(function (h) { h.hidden = !optHints.checked; });
       $all('[data-print-solution]').forEach(function (s) { s.hidden = !(withSol && s.querySelector('[data-solution]').innerHTML); });
       // offer only what this page has: hints that are shown, solutions this reader can open
       var anyHint = $all('[data-print-hints] .pp-pet').some(function (x) { return !x.hidden; });
-      var anySol = isTeacher() && $all('[data-print-solution] [data-solution]').some(function (x) { return x.innerHTML.trim(); });
+      var anySol = bolehSolusi() && $all('[data-print-solution] [data-solution]').some(function (x) { return x.innerHTML.trim(); });
       $all('[data-opt-hints-wrap]').forEach(function (w) { w.hidden = !anyHint; });
       $all('[data-opt-solutions-wrap]').forEach(function (w) { w.hidden = !anySol; });
     };

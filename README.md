@@ -135,8 +135,13 @@ or change a line in `content/bank/harian.yml`. Locally: `node scripts/harian.js 
 ## Online contests
 
 `/kontes/` holds timed contests, one file each in `content/kontes/`. Practice contests work on the
-static site; collecting answers from all participants needs a server. How to add a contest, what is
-published when, and the server design: [`docs/contest-system.md`](docs/contest-system.md).
+static site; official contests use the server. How to add a contest and how it works: [`docs/contest-system.md`](docs/contest-system.md).
+
+## Members, official contests, Cloudflare Pages
+
+With a Supabase project in `site.yml` (`server`), visitors sign up themselves, see the solutions of the
+problem bank, join official contests and order the book from their account. Setup, step by step, and
+limits: [`docs/server.md`](docs/server.md). The section below describes the older way without a server.
 
 ## Paid book classes (manual verification)
 

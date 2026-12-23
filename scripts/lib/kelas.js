@@ -44,6 +44,7 @@ function lock(kelas, src, opts = {}) {
   if (opts.key) attrs.push(`data-key="${opts.key}"`);
   if (opts.field) attrs.push(`data-field="${opts.field}"`);
   const what = opts.what || 'Isi ini';
+  if (opts.server) return `<div class="kunci-kelas" ${attrs.join(' ')}><p><strong>${what} untuk anggota buku (${NAMA[kelas]}${kelas > 1 ? ' atau Kelas 1' : ''}).</strong> <a href="{{ROOT}}beli.html">Lihat keanggotaan</a> · <a href="{{ROOT}}login.html" data-login-return>Masuk</a></p></div>`;
   return `<div class="kunci-kelas" ${attrs.join(' ')}><p><strong>${what} untuk pemilik buku (${NAMA[kelas]}${kelas > 1 ? ' atau Kelas 1' : ''}).</strong> <a href="{{ROOT}}beli.html">Beli</a> · <a href="{{ROOT}}login.html" data-login-return>Masuk</a></p></div>`;
 }
 
@@ -64,7 +65,7 @@ async function splitBook(book, site, k2, encryptText) {
     if (c.materiHtml) {
       const rel = `kelas/${book.slug}/${c.slug}/materi.json`;
       await put(rel, c.materiHtml);
-      c.materiHtml = lock(2, rel, { what: 'Materi bab ini' });
+      c.materiHtml = lock(2, rel, { what: 'Materi bab ini', server: !!site.server });
     }
     const rel = `kelas/${book.slug}/${c.slug}/latihan.json`;
     const latihan = {};
@@ -73,7 +74,7 @@ async function splitBook(book, site, k2, encryptText) {
       p.paid = true;
       p.hintCount = p.hintsHtml.length;
       p.paidSrc = rel;
-      p.statementHtml = lock(2, rel, { key: p.slug, field: 'statement', what: 'Soal ini' });
+      p.statementHtml = lock(2, rel, { key: p.slug, field: 'statement', what: 'Soal ini', server: !!site.server });
       p.hintsHtml = [];
       p.answers = []; // the answer check would leak short answers (Kelas 1 content)
     }

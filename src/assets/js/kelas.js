@@ -185,10 +185,10 @@
     $all('[data-akun-in]').forEach(function (x) { x.hidden = !a; });
     $all('[data-akun-out]').forEach(function (x) { x.hidden = !!a; });
     if (!a) return;
-    var rows = [['Nama', a.nama], ['Sekolah', a.sekolah], ['Email', a.email], ['Nama pengguna', a.u], ['Kelas', a.peran === 'guru' ? 'Guru (Kelas 1)' : NAMA[a.kelas]], ['ID tanda air', a.id]]
+    var rows = [['Nama', a.nama], ['Sekolah', a.sekolah], ['Email', a.email], ['Nama pengguna', a.server ? '' : a.u], ['Kelas', a.peran === 'guru' ? 'Guru (Kelas 1)' : (NAMA[a.kelas] || 'Anggota (gratis)') + (a.sampai ? ', sampai ' + new Date(a.sampai).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : '')], ['ID tanda air', a.id]]
       .filter(function (r) { return r[1]; });
     box.innerHTML = '<dl class="akun-dl">' + rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
-      '<p class="muted">' + (a.kelas === 1 ? 'Anda dapat membuka materi, soal, petunjuk, jawaban, dan penyelesaian.' : 'Anda dapat membuka materi, soal, dan petunjuk. Jawaban dan penyelesaian ada di Kelas 1.') + '</p>';
+      '<p class="muted">' + (!a.kelas ? 'Bank soal, solusinya, dan kontes terbuka untukmu.' : a.kelas === 1 ? 'Anda dapat membuka materi, soal, petunjuk, jawaban, dan penyelesaian.' : 'Anda dapat membuka materi, soal, dan petunjuk. Jawaban dan penyelesaian ada di Kelas 1.') + '</p>';
   }
 
   // ---------------------------------------------------------------- order form

@@ -44,9 +44,9 @@ function halaman({ site, rel, title, cls = '', body, data = null }) {
 }
 // what the browser needs to know about one contest; hashes only once the key is published
 function dataKontes(k) {
-  const { slug, nama, jenis, mulai, selesai, hasil, durasi, perluAkun, soalTerbit, kunciTerbit, medali } = k;
+  const { slug, nama, jenis, mulai, selesai, hasil, durasi, perluAkun, soalTerbit, kunciTerbit, medali, server } = k;
   return {
-    slug, nama, jenis, mulai, selesai, hasil, durasi, perluAkun, soalTerbit, kunciTerbit, medali,
+    server: server || undefined, slug, nama, jenis, mulai, selesai, hasil, durasi, perluAkun, soalTerbit, kunciTerbit, medali,
     soal: k.soal.map((s) => ({ no: s.no, jenis: s.jenis, benar: s.benar, salah: s.salah, kosong: s.kosong, hash: s.hash })),
   };
 }
@@ -80,6 +80,7 @@ function indexPage({ site, daftar, now }) {
 }
 
 // ------------------------------------------------------------------ one contest
+// `server`: filled in by kontes.js once the server gives the results
 function papanSkor(k) {
   const medali = k.medali ? '<th scope="col">Penghargaan</th>' : '';
   return `<section class="kt-bagian" id="papan" data-papan${k.papan.length ? '' : ' hidden'}>
@@ -91,6 +92,7 @@ function papanSkor(k) {
     </section>`;
 }
 function pembahasan(k) {
+  if (k.server) return '<section class="kt-bagian" id="pembahasan" data-pembahasan hidden><h2>Soal dan pembahasan</h2><ol class="kt-soal-list"></ol></section>';
   if (!k.kunciTerbit) return '';
   return `<section class="kt-bagian" id="pembahasan" data-pembahasan hidden>
       <h2>Soal dan pembahasan</h2>
@@ -109,6 +111,7 @@ function detailPage({ site, k, now }) {
     `Kontes ditutup ${waktu(k.selesai)}, walaupun waktu kerjamu belum habis.`,
     ...(k.jumlah.isian ? ['Tulis jawaban isian sebagai angka eksak, misalnya 12, -3/4, atau 2√3.'] : []),
     ...(k.jumlah.uraian ? ['Soal uraian dikerjakan di kertas dan tidak masuk nilai otomatis.'] : []),
+    ...(k.server ? ['Jawaban tersimpan di server selama kamu mengetik. Jika koneksi putus, buka lagi ruang kontes dan lanjutkan; waktu tetap berjalan.'] : []),
     ...k.aturan,
   ];
   return halaman({
@@ -159,8 +162,8 @@ function ruangPage({ site, k }) {
         <button type="button" class="btn" data-kumpul>Kumpulkan</button>
       </div>
       <p class="kt-sr" data-umumkan aria-live="assertive"></p>
-      <ol class="ps-index" aria-label="Lompat ke soal">${k.soal.map((s) => `<li><a href="#soal-${s.no}" data-titik="${s.no}">${s.no}</a></li>`).join('')}</ol>
-      <ol class="kt-soal-list">${soal}</ol>
+      <ol class="ps-index" aria-label="Lompat ke soal" data-indeks>${k.soal.map((s) => `<li><a href="#soal-${s.no}" data-titik="${s.no}">${s.no}</a></li>`).join('')}</ol>
+      <ol class="kt-soal-list" data-soal>${soal}</ol>
       <p class="kt-akhir"><button type="button" class="btn" data-kumpul>Kumpulkan jawaban</button></p>
     </div>
     <dialog class="kt-dialog" data-dialog aria-labelledby="kt-dialog-judul">

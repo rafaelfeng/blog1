@@ -160,11 +160,12 @@ function bankProblemPage({ site, tax, p, book, chapters }) {
       <section class="solution-area" id="solusi">
         <h2 class="solusi-title">Solusi</h2>
         <div class="solution-locked" data-solution-locked>
-          <p><strong>Solusi hanya untuk guru (Kelas 1).</strong> <span data-lock-out>Masuk dengan akun guru untuk melihat jawaban dan penyelesaian.</span><span data-lock-in hidden>Akun Anda belum Kelas 1, jadi penyelesaian belum terbuka.</span></p>
-          <a class="btn" href="${rel}login.html" data-login-return data-lock-out>Masuk Guru</a>
+          ${site.server ? `<p><strong>Solusi terbuka untuk anggota.</strong> Daftar gratis atau masuk untuk melihat jawaban dan penyelesaian.</p>
+          <p class="akun-actions"><a class="btn" href="${rel}daftar.html" data-login-return>Daftar gratis</a> <a class="btn btn-ghost" href="${rel}login.html" data-login-return>Masuk</a></p>` : `<p><strong>Solusi hanya untuk guru (Kelas 1).</strong> <span data-lock-out>Masuk dengan akun guru untuk melihat jawaban dan penyelesaian.</span><span data-lock-in hidden>Akun Anda belum Kelas 1, jadi penyelesaian belum terbuka.</span></p>
+          <a class="btn" href="${rel}login.html" data-login-return data-lock-out>Masuk Guru</a>`}
         </div>
         <div class="solution-content protectable" data-solution hidden></div>
-        <script type="application/json" data-solution-payload>${JSON.stringify({ id: p.pageId, ...p.solutionEnc })}</script>
+        <script type="application/json" data-solution-payload${site.server ? ' data-kunci="k3"' : ''}>${JSON.stringify({ id: p.pageId, ...p.solutionEnc })}</script>
       </section>
       ${babLinks.length ? `<p class="bank-babs">Materi terkait di buku: ${babLinks.join(' · ')}</p>` : ''}
       ${s.diskusi ? `<p class="bank-diskusi"><a class="btn btn-ghost" href="${e(s.diskusi)}" rel="noopener" target="_blank">${/artofproblemsolving\.com/.test(s.diskusi) ? 'Diskusi soal ini di AoPS' : 'Diskusi soal ini'} ›</a></p>` : ''}

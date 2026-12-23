@@ -53,10 +53,11 @@ async function watermarkId(u) {
   return (await sha256Hex(`akun:${String(u).trim().toLowerCase()}`)).slice(0, 8).toUpperCase();
 }
 
-// keys = { k1: Uint8Array, k2: Uint8Array }
+// keys = { k1, k2, k3 }, each a Uint8Array
 async function payloadFor(kelas, keys, who) {
   const p = { v: 2, kelas, k2: b64(keys.k2), ...who, id: await watermarkId(who.u) };
   if (kelas === 1) p.k1 = b64(keys.k1);
+  if (keys.k3) p.k3 = b64(keys.k3); // solutions of the problem bank
   return p;
 }
 

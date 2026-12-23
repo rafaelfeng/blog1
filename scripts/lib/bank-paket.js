@@ -132,7 +132,7 @@ function printSheet({ site, heading, kicker, items, sources, rel, komp = null, q
   const solusi = items.map((p, i) => `<div class="pp-sol">
       <div class="pp-sol-head"><strong>Soal ${i + 1}</strong> ${stars(p.klas.bintang)}</div>
       <div data-solution></div>
-      <script type="application/json" data-solution-payload>${JSON.stringify({ id: p.pageId, ...p.solutionEnc })}</script>
+      <script type="application/json" data-solution-payload${site.server ? ' data-kunci="k3"' : ''}>${JSON.stringify({ id: p.pageId, ...p.solutionEnc })}</script>
     </div>`).join('\n');
   return `<template data-print-cover>
       <div class="pp-cover-art" aria-hidden="true"><img src="${rel}assets/img/latar.svg" alt=""></div>
