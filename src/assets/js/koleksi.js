@@ -37,7 +37,7 @@
 
   var solved = {};
   try { solved = JSON.parse(localStorage.getItem('pb.solved') || '{}'); } catch (e) {}
-  all('.kt-rounds [data-ids]').forEach(function (li) {
+  all('.kk-rounds [data-ids]').forEach(function (li) {
     var ids = li.getAttribute('data-ids').split(',');
     var done = ids.filter(function (id) { return solved['bank-' + id]; }).length;
     if (done) li.querySelector('.kl-note').textContent = done + ' dari ' + ids.length + ' soal selesai';

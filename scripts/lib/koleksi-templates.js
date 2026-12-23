@@ -95,30 +95,30 @@ function collectionPage({ site, kol, list, reg, items }) {
 function contestPage({ site, contest: c, info }) {
   const rel = '../../';
   const multi = c.jenjang.length > 1;
-  const row = (y, sets) => `<li class="kt-year"><span class="kt-y">${e(y || 'Tanpa tahun')}</span>
-      <ul class="kt-rounds">${sets.sort((a, b) => String(a.r).localeCompare(String(b.r), 'id', { numeric: true })).map((s) => `<li data-ids="${e(s.list.map((p) => p.meta.id).join(','))}">
-        <a class="kt-round" href="../../bank/paket/${e(s.key)}/index.html">${FOLDER}<span class="kl-name">${e(s.r || `${c.kode} ${y}`)}</span><span class="kl-note">${s.list.length} soal</span></a>
-        <a class="kt-print" href="../../bank/paket/${e(s.key)}/cetak.html" title="Cetak atau simpan PDF" aria-label="PDF ${e([c.kode, y, s.r].filter(Boolean).join(' '))}">PDF</a>
+  const row = (y, sets) => `<li class="kk-year"><span class="kk-y">${e(y || 'Tanpa tahun')}</span>
+      <ul class="kk-rounds">${sets.sort((a, b) => String(a.r).localeCompare(String(b.r), 'id', { numeric: true })).map((s) => `<li data-ids="${e(s.list.map((p) => p.meta.id).join(','))}">
+        <a class="kk-round" href="../../bank/paket/${e(s.key)}/index.html">${FOLDER}<span class="kl-name">${e(s.r || `${c.kode} ${y}`)}</span><span class="kl-note">${s.list.length} soal</span></a>
+        <a class="kk-print" href="../../bank/paket/${e(s.key)}/cetak.html" title="Cetak atau simpan PDF" aria-label="PDF ${e([c.kode, y, s.r].filter(Boolean).join(' '))}">PDF</a>
       </li>`).join('')}</ul></li>`;
   const level = (sets) => {
     const byYear = new Map();
     sets.forEach((s) => { const y = s.y || ''; if (!byYear.has(y)) byYear.set(y, []); byYear.get(y).push(s); });
-    return `<ol class="kt-years">${[...byYear.entries()].sort((a, b) => Number(b[0] || 0) - Number(a[0] || 0)).map(([y, l]) => row(y, l)).join('')}</ol>`;
+    return `<ol class="kk-years">${[...byYear.entries()].sort((a, b) => Number(b[0] || 0) - Number(a[0] || 0)).map(([y, l]) => row(y, l)).join('')}</ol>`;
   };
   // levels with problems first; the ones still empty in one line at the end
   const empty = c.jenjang.filter((j) => !c.punya.includes(j));
   const panes = multi
     ? c.punya.map((j) => {
       const sets = c.sets.filter((s) => s.jenjang === j);
-      return `<section class="kt-level" id="${j.toLowerCase()}"><h2>${j} <span class="kt-facts">${fmt(sets.reduce((n, s) => n + s.list.length, 0))} soal</span></h2>${level(sets)}</section>`;
-    }).join('\n') + (empty.length ? `<p class="kt-none">${e(c.kode)} juga diadakan untuk jenjang ${empty.join(' dan ')}. Soalnya belum ada di arsip ini.</p>` : '')
-    : `<section class="kt-level">${level(c.sets)}</section>`;
+      return `<section class="kk-level" id="${j.toLowerCase()}"><h2>${j} <span class="kk-facts">${fmt(sets.reduce((n, s) => n + s.list.length, 0))} soal</span></h2>${level(sets)}</section>`;
+    }).join('\n') + (empty.length ? `<p class="kk-none">${e(c.kode)} juga diadakan untuk jenjang ${empty.join(' dan ')}. Soalnya belum ada di arsip ini.</p>` : '')
+    : `<section class="kk-level">${level(c.sets)}</section>`;
   const body = `<nav class="mono-crumbs"><a href="${rel}index.html">Beranda</a><span>/</span><a href="../index.html">Koleksi kontes</a><span>/</span><span class="here">${e(c.kode)}</span></nav>
-    <header class="kt-head">
+    <header class="kk-head">
       ${Logos.html(c.kode, rel, 'komp-logo-lg')}
       <div><h1 class="bk-title">${e(c.kode)}</h1>
       <p class="bk-lead">${e(c.nama)}${info && info.ket ? `. ${e(info.ket)}` : ''}.</p>
-      <p class="kt-facts">${[c.negara, `${fmt(c.soal)} soal`, years(c)].filter(Boolean).map(e).join(' · ')}</p></div>
+      <p class="kk-facts">${[c.negara, `${fmt(c.soal)} soal`, years(c)].filter(Boolean).map(e).join(' · ')}</p></div>
     </header>
     <div class="ps-actions">
       ${c.punya.length > 1 ? `<nav class="kl-jenjang" aria-label="Jenjang">${c.punya.map((j) => `<a href="#${j.toLowerCase()}">${j}</a>`).join('')}</nav>` : ''}
