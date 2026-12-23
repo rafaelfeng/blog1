@@ -452,17 +452,9 @@ main.wide { padding: 0; }
 .fp-search { display: flex; gap: 8px; margin-top: 20px; max-width: 34em; }
 .fp-search input { flex: 1; font: inherit; padding: 10px 12px; border: 1.5px solid #9a9a9a; border-radius: 3px; background: rgba(255,255,255,.92); min-width: 0; }
 
-/* Animated background after the cover: a vector spiral of gray tiles (scripts/make-latar.js).
-   Only a CSS transform moves, so the browser rotates one ready layer without repainting. */
 /* pages from before 23 December 2026 that a browser still has: without this line the picture covers the page */
 .latar { display: none; }
-.latar-hero img { position: absolute; width: max(160vmax, 1400px); height: auto; max-width: none; transform: translate(-50%, -50%); will-change: transform; animation: latar-putar 300s linear infinite; }
-.latar-hero { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.latar-hero img { left: 68%; top: 82%; width: max(175vw, 1700px); opacity: .9; animation-duration: 160s; animation-direction: reverse; }
 .fp-hero-band { z-index: 1; }
-@keyframes latar-putar { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .latar-hero img { animation: none; } }
-@media print { .latar-hero { display: none; } }
 .sumber-url { display: block; margin-top: 4px; font-size: .82rem; color: var(--c-slate); }
 .sumber-url a { color: inherit; }
 
@@ -1086,6 +1078,43 @@ a:hover > .kl-tahun i:not(.k), a:focus-visible > .kl-tahun i:not(.k) { backgroun
 .situs .kl-jenjang, .situs .bk-views { border-radius: 14px; }
 .situs .bk-side { background: rgba(255, 255, 255, .6); }
 
+/* ---------- the book in the new look: its cover is the picture, the page around it is the board ---------- */
+.situs .fp-hero, .situs .fp-closing, .situs .book-banner { background: var(--petak-gelap), var(--board); color: #fff; }
+.situs .fp-hero { padding: 0; }
+.situs .fp-hero::before, .situs .fp-closing::before, .situs .book-banner::before { content: none; }
+.situs .fp-hero-band { background: none; border: 0; }
+.situs .fp-hero-inner { padding-top: 72px; padding-bottom: 72px; }
+.situs :is(.fp-hero, .book-banner) :is(h1, .fp-byline strong, .book-stats strong) { color: #fff; }
+.situs .fp-hero h1 { font-weight: 800; font-size: clamp(2.2rem, 4.6vw, 3.6rem); letter-spacing: -.045em; }
+.situs :is(.fp-hero, .book-banner, .fp-closing) :is(p, .fp-subtitle, .fp-byline, .fp-lead, .book-level, .book-stats) { color: #D5DCF7; }
+.situs .fp-hero .fp-link, .situs .fp-closing .fp-link-light { color: #fff; }
+.situs .fp-cover { margin: 0; border: 0; border-radius: 4px 10px 10px 4px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7); transform: rotate(2.5deg); }
+.situs :is(.fp-hero, .fp-closing) .fp-btn-primary { background: var(--kuning); color: var(--ink); }
+.situs :is(.fp-hero, .fp-closing) .fp-btn-primary:hover { background: #fff; }
+.situs .fp-hero .fp-btn-light { background: transparent; border-color: rgba(255, 255, 255, .55); color: #fff; }
+.situs .fp-hero .fp-btn-light:hover { background: #fff; color: var(--ink); }
+/* the last band stands above the dark footer, so it is the highlighter */
+.situs .fp-closing { background: var(--kuning); color: var(--ink); }
+.situs .fp-closing :is(h2, p, .fp-link-light) { color: var(--ink); }
+.situs .fp-closing :is(.fp-btn-primary, .fp-btn-light) { background: var(--ink); border-color: var(--ink); color: #fff; }
+.situs .fp-closing :is(.fp-btn-primary, .fp-btn-light):hover { background: var(--biru); border-color: var(--biru); color: #fff; }
+.situs .fp-search input { border: 0; }
+.situs .book-banner { padding: 34px 32px; }
+.situs .book-stats strong { font-weight: 800; letter-spacing: -.04em; font-size: 2.6rem; }
+.situs .fp-part { border-top: 1px solid var(--rule); }
+.situs .fp-icon { background: var(--kuning); color: var(--ink); border-radius: 12px; }
+.situs .fp-steps li > span { border-radius: 10px; }
+
+/* text of a chapter: its contents stay in sight on wide screens */
+.situs .materi-toc { border-left: 1px solid var(--rule); }
+@media (min-width: 1080px) {
+  .materi-tata { display: grid; grid-template-columns: 250px minmax(0, 46rem); gap: 60px; align-items: start; }
+  .materi-tata .materi:only-child { grid-column: 1 / -1; margin: 0 auto; }
+  .materi-tata .materi-toc { position: sticky; top: 92px; max-height: calc(100vh - 120px); overflow: auto; margin: 0; }
+  .materi-tata .materi-toc ol { columns: auto; }
+  .materi-tata .materi > :first-child { margin-top: 0; }
+}
+
 /* =====================================================================
    One look for every page of the site (not the print pages): squared paper, ballpoint blue,
    highlighter yellow, white cards with round corners, form fields that fit a thumb.
@@ -1146,7 +1175,6 @@ body.situs::before { content: ''; position: absolute; z-index: -1; inset: 0 0 au
 .situs .fp-search input { border-radius: 8px; }
 
 /* on the dark band of buku.html */
-.situs .fp-closing .fp-btn-light { background: #fff; border-color: #fff; color: var(--ink); }
 .situs main .muted { color: var(--ink-3); }
 .situs main .beli-ringkas .muted { color: #bdbdbd; }
 

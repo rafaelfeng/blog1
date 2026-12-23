@@ -11,7 +11,7 @@ const SUDUT = { SD: 30, SMP: 60, SMA: 90 };
 // the angle of a school level, in the way of the logo
 function derajat(jenjang) {
   const t = (SUDUT[jenjang] || 45) * Math.PI / 180, x = (r) => (14 + r * Math.cos(t)).toFixed(1), y = (r) => (92 - r * Math.sin(t)).toFixed(1);
-  return `<svg class="ld-derajat" viewBox="0 0 124 104" width="124" height="104" aria-hidden="true"><path class="j" d="M14 92L74 92A60 60 0 0 0 ${x(60)} ${y(60)}Z"/><path d="M${x(82)} ${y(82)}L14 92H110"/></svg>`;
+  return `<svg class="ld-derajat" viewBox="0 0 124 104" width="124" height="104" aria-hidden="true"><path class="j" d="M14 92L74 92A60 60 0 0 0 ${x(60)} ${y(60)}Z"/><path pathLength="1" d="M${x(82)} ${y(82)}L14 92H110"/></svg>`;
 }
 
 function config(site) {

@@ -44,3 +44,11 @@ server after login and then every 20 minutes (`src/assets/js/peran.js`); a new j
 page. This decides only what is shown: the database checks what someone may do.
 
 A new menu entry goes in `scripts/lib/kerangka.js`, with a class such as `u-masuk` for who sees it.
+
+## Kursus
+
+`kursus/index.html` dibuat dari `kursus` di `site.yml`. Selama `kelas` kosong, halaman itu menulis "Segera hadir". Isi satu kelas dan kartunya muncul; `aktif: false` menyembunyikan halaman dan menunya.
+
+## Gerak
+
+Semua gerak ada di `src/assets/js/gerak.js` dan `src/assets/css/gerak.css`. Aturannya: hanya `transform`, `opacity`, dan `clip-path` (halaman tidak bergeser), tiap bagian bergerak satu kali, dan semuanya diam bagi pembaca yang meminta gerak dikurangi. Angka dengan `data-naik` menghitung naik sampai angka yang tertulis di halaman.
