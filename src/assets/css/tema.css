@@ -62,7 +62,7 @@ html[data-baris="ringkas"] .situs .ps-row .soal-statement p { margin-block: .3em
 @media (max-width: 760px) { html[data-baris="ringkas"] .situs .ps-row { grid-template-columns: 38px minmax(0, 1fr); } html[data-baris="ringkas"] .situs .ps-row-side { padding: 0 14px 8px; } }
 
 /* ---------- the panel ---------- */
-.tampilan > summary { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; color: var(--ink-2); }
+.nav-menu.tampilan > summary { display: grid; place-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 12px; color: var(--ink-2); }
 .tampilan > summary:hover, .tampilan[open] > summary { background: #E9EEFD; color: var(--biru); }
 .tampilan > summary:focus-visible, .tampilan button:focus-visible { outline: 2px solid var(--biru); outline-offset: 2px; }
 .nav-menu.tampilan > summary svg, .nav-menu.tampilan[open] > summary svg { transform: none; }
