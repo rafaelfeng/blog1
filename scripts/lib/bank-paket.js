@@ -241,7 +241,7 @@ function latihanPage({ site, tax, reg, items }) {
       <aside class="ps-copy" data-lt-sources></aside>
     </section>
     <script type="application/json" data-lt-names>${JSON.stringify({ j: JENIS_NAMA, org: site.organization || site.title })}</script>
-    <script src="${rel}assets/js/paket.js"></script>`;
+    <script src="${rel}assets/js/daftar.js"></script><script src="${rel}assets/js/paket.js"></script>`;
   return layout({ site, rel, title: 'Buat latihan', nav: 'latihan', bodyClass: 'tool-page bank-page paket-do clean', body });
 }
 // filled in the browser from the ids in the address (paket.js)
@@ -249,7 +249,7 @@ function latihanPrintPage({ site }) {
   const rel = '../../';
   return layout({
     site, rel, print: true, title: 'Cetak latihan', bodyClass: 'print-view lt-print',
-    body: printToolbar('index.html') + printSheet({ site, heading: 'Paket latihan', kicker: 'Latihan', items: [], sources: [], rel }) + `<script src="${rel}assets/js/paket.js"></script>`,
+    body: printToolbar('index.html') + printSheet({ site, heading: 'Paket latihan', kicker: 'Latihan', items: [], sources: [], rel }) + `<script src="${rel}assets/js/daftar.js"></script><script src="${rel}assets/js/paket.js"></script>`,
   });
 }
 

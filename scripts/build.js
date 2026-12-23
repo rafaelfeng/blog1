@@ -31,6 +31,8 @@ const kelasLib = require('./lib/kelas');
 const akunLib = require('./lib/akun');
 const kontesMuat = require('./lib/kontes-muat');
 const kontesTpl = require('./lib/kontes-templates');
+const versi = require('./lib/versi');
+const Daftar = require('../src/assets/js/daftar');
 
 const ROOT = path.resolve(__dirname, '..');
 const CONTENT = path.join(ROOT, 'content');
@@ -356,7 +358,7 @@ function writeBank(site, bank, books) {
     set.list.sort((a, b) => { const [pa, na] = nomorKey(a), [pb, nb] = nomorKey(b); return pa.localeCompare(pb) || na - nb || a.meta.id.localeCompare(b.meta.id); });
     set.list.forEach((p, i) => { p.paket = { set, index: i }; });
   }
-  const items = published.map((p) => {
+  const items = Daftar.urut(published.map((p) => {
     const k = p.klas;
     const s = p.meta.sumber || {};
     return {
@@ -367,8 +369,9 @@ function writeBank(site, bank, books) {
       // for practice sets made in the browser (bank/latihan/): answer check and copyright line
       ah: p.answerHash || undefined, at: s.atribusi || undefined, li: s.lisensi || undefined, u: s.url || undefined,
     };
-  });
-  write('bank/index.html', bankTpl.bankIndexPage({ site, tax: rules.tax, items }));
+  }));
+  const isi = new Map(published.map((p) => [p.meta.id, p.statementHtml]));
+  write('bank/index.html', bankTpl.bankIndexPage({ site, tax: rules.tax, items, awal: items.slice(0, 20).map((d) => ({ ...d, isi: isi.get(d.id) })) }));
   // paket pages (work through one competition-year-round, print it) and practice sets
   const compOf = (k) => rules.reg.find((c) => c.kode === k) || null;
   const setList = [...sets.values()];
@@ -388,6 +391,10 @@ function writeBank(site, bank, books) {
   }
   write('bank/latihan/index.html', paketTpl.latihanPage({ site, tax: rules.tax, reg: rules.reg, items }));
   write('bank/latihan/cetak.html', paketTpl.latihanPrintPage({ site }));
+  const daftar = Daftar.kemas(items);
+  fs.writeFileSync(path.join(DIST, 'bank', 'daftar.json'), JSON.stringify(daftar));
+  fs.writeFileSync(path.join(DIST, 'bank', 'teks.json'), JSON.stringify(items.map((d) => d.x)));
+  // read by pages from before daftar.json that are still open or saved in a browser; may go later
   fs.writeFileSync(path.join(DIST, 'bank', 'data.json'), JSON.stringify(items));
   for (const p of published) {
     write(`bank/${p.meta.id}/index.html`, bankTpl.bankProblemPage({ site, tax: rules.tax, p, book, chapters }));
@@ -496,11 +503,12 @@ function readTeachers() {
 // Writing
 // ---------------------------------------------------------------------------
 
+const berversi = versi(DIST, (m) => log('error', m, 'this file is not in the site'));
 function write(rel, html) {
   const file = path.join(DIST, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const depth = rel.split('/').length - 1;
-  fs.writeFileSync(file, html.replace(/\{\{ROOT\}\}/g, '../'.repeat(depth)));
+  fs.writeFileSync(file, berversi(html.replace(/\{\{ROOT\}\}/g, '../'.repeat(depth)), rel));
 }
 
 function copyDir(from, to) {
@@ -578,6 +586,7 @@ async function main() {
     const cfg = { repo: gh.repo || '', branch: gh.branch || 'main', contentDir: 'content', book: bk.dir || gh.book || '', source: bk.source || 'buku', site: '../' };
     fs.writeFileSync(path.join(DIST, 'editor', 'config.json'), JSON.stringify(cfg, null, 2));
   }
+  write('editor/index.html', fs.readFileSync(path.join(SRC, 'editor', 'index.html'), 'utf8'));
   for (const rel of imagesToCopy) {
     const to = path.join(DIST, 'content-assets', rel);
     fs.mkdirSync(path.dirname(to), { recursive: true });

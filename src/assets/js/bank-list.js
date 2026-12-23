@@ -1,12 +1,13 @@
 // Bank soal: filters with live counts, search, list / grid / problem-set views over
-// bank/data.json. Statements are loaded from bank/<id>/soal.html only for the cards on
-// screen. The state lives in the address (?q=&jj=&b=&t=&s=&k=&y=&j=&bh=&p=&o=&v=), so a
+// bank/daftar.json (daftar.js). The page comes with the first rows already drawn; other
+// statements are loaded from bank/<id>/soal.html when their row is shown. The state lives in the address (?q=&jj=&b=&t=&s=&k=&y=&j=&bh=&p=&o=&v=), so a
 // filtered list can be shared and the back button works.
 (function () {
   'use strict';
   var root = document.querySelector('[data-bank]');
   if (!root) return;
   var PAGE = 20;
+  var Daftar = window.PBDaftar;
   var names = JSON.parse(document.querySelector('[data-bank-names]').textContent);
   var list = root.querySelector('[data-bank-list]');
   var countEl = root.querySelector('[data-bank-count]');
@@ -26,7 +27,7 @@
   function el(tag, cls, html) { var x = document.createElement(tag); if (cls) x.className = cls; if (html !== undefined) x.innerHTML = html; return x; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function fold(s) { return String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, ''); }
-  function stars(n) { return '<span class="stars" aria-label="' + esc(names.s[n] || '') + '">' + '★★★'.slice(0, n) + '<span class="off">' + '☆☆☆'.slice(0, 3 - n) + '</span></span>'; }
+  function stars(n) { return Daftar.stars(n, names.s[n]); }
   function pad(n) { return n < 10 ? '0' + n : String(n); }
   function label(k, v) {
     if (k === 'b') return names.b[v] || v;
@@ -60,11 +61,12 @@
   }
   function sortList(arr) {
     var o = state.o || (state.p ? 'nomor' : '');
+    if (!o) return arr; // the file is already in this order
     arr.sort(function (a, b) {
       if (o === 'mudah') return a.g - b.g || (b.y || 0) - (a.y || 0);
       if (o === 'sulit') return b.g - a.g || (b.y || 0) - (a.y || 0);
       if (o === 'nomor') return String(a.k).localeCompare(String(b.k)) || (b.y || 0) - (a.y || 0) || String(a.r).localeCompare(String(b.r)) || a.o - b.o;
-      return (b.y || 0) - (a.y || 0) || String(a.k).localeCompare(String(b.k)) || String(a.r).localeCompare(String(b.r)) || a.o - b.o;
+      return 0;
     });
     return arr;
   }
@@ -127,31 +129,30 @@
   }
 
   // ---------------------------------------------------------------- views
-  // one row: number, source and full statement, then the link, difficulty and topics
+  // one row (daftar.js); its statement is a small file of its own
   function card(d, i) {
-    var li = el('li', 'ps-row reveal' + (solved['bank-' + d.id] ? ' is-solved' : ''));
-    var nom = /(\d+)\s*$/.exec(d.l);
-    var href = esc(d.id) + '/index.html';
-    var topics = d.t.slice(0, 2).map(function (t) { return '<button type="button" class="ps-row-topic" data-set="t" data-val="' + esc(t) + '">' + esc(names.t[t] || t) + '</button>'; }).join('');
-    li.innerHTML = '<a class="ps-row-n" href="' + href + '">' + (nom ? Number(nom[1]) : i + 1) + '</a>' +
-      '<div class="ps-row-body"><a class="ps-row-src" href="paket/' + encodeURIComponent(d.p) + '/index.html">' + esc(d.l) + '</a>' +
-      '<div class="bk-stmt soal-statement protectable"><div class="sk sk-line"></div><div class="sk sk-line w80"></div></div></div>' +
-      '<div class="ps-row-side"><a class="ps-row-open" href="' + href + '">Lihat soal</a><span title="Tingkat ' + d.g + ' dari 10">' + stars(d.s) + '</span>' + topics +
-      (d.en ? '<span class="mono-dim" title="Ada versi bahasa Inggris">ID · EN</span>' : '') + '</div>';
+    var li = el('li', 'ps-row reveal' + (solved['bank-' + d.id] ? ' is-solved' : ''), Daftar.baris(d, i, names));
     var stmt = li.querySelector('.bk-stmt');
-    fetch(d.id + '/soal.html').then(function (r) { return r.ok ? r.text() : null; }).then(function (html) {
-      stmt.innerHTML = html || esc(d.x);
+    fetch(d.id + '/soal.html').then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (html) {
+      stmt.innerHTML = html;
       stmt.classList.add('loaded');
-      if (html && window.PBTikz && window.PBTikz.render) window.PBTikz.render(stmt);
-    }).catch(function () { stmt.textContent = d.x; });
+      if (window.PBTikz && window.PBTikz.render) window.PBTikz.render(stmt);
+    }).catch(function () { stmt.textContent = 'Teks soal belum bisa dimuat. Buka halaman soalnya.'; });
     return li;
   }
-  function page() {
-    var slice = current.slice(shown, shown + PAGE);
+  var awal = true, teksSiap = false, teksJalan = false;
+  // the text of the problems, only when somebody searches
+  function muatTeks() {
+    if (teksJalan || !data.length) return;
+    teksJalan = true;
+    Daftar.teks('').then(function (x) { data.forEach(function (d, i) { d.x = x[i]; d._hay = null; }); }).catch(function (e) { if (window.console) console.error(e); }).then(function () { teksSiap = true; if (state.q) apply(false); });
+  }
+  function page(n) {
+    var slice = current.slice(shown, shown + (n === 0 ? 0 : PAGE));
     slice.forEach(function (d, k) { list.appendChild(card(d, shown + k)); });
     shown += slice.length;
     more.hidden = shown >= current.length;
-    countEl.textContent = current.length ? 'Menampilkan 1–' + shown + ' dari ' + current.length + ' soal' : 'Tidak ada soal';
+    countEl.textContent = (current.length ? 'Menampilkan 1–' + shown + ' dari ' + current.length + ' soal' : teksSiap ? 'Tidak ada soal' : '') + (state.q && !teksSiap ? ' Masih mencari di dalam teks soal…' : '');
     observe();
   }
   function drawSets() {
@@ -186,6 +187,7 @@
   }
 
   function apply(push) {
+    if (state.q) muatTeks();
     current = sortList(data.filter(function (d) { return passes(d); }));
     var view = state.v || 'list';
     root.setAttribute('data-mode', view);
@@ -193,11 +195,21 @@
     drawFacets();
     drawTopics();
     drawActive();
+    if (awal && view === 'list' && current.length === data.length && !state.o) { // the rows that came with the page
+      awal = false;
+      shown = list.querySelectorAll('.ps-row').length;
+      list.querySelectorAll('[data-id]').forEach(function (li) { if (solved['bank-' + li.getAttribute('data-id')]) li.classList.add('is-solved'); });
+      page(0);
+      save(push);
+      return;
+    }
+    awal = false;
     list.innerHTML = '';
+    root.classList.remove('bk-tunggu');
     shown = 0;
     if (view === 'paket') drawSets();
     else {
-      if (!current.length) list.appendChild(el('li', 'bk-empty', 'Tidak ada soal yang cocok. Coba hapus salah satu filter.'));
+      if (!current.length && (teksSiap || !state.q)) list.appendChild(el('li', 'bk-empty', 'Tidak ada soal yang cocok. Coba hapus salah satu filter.'));
       page();
     }
     acakBtn.disabled = !current.length;
@@ -262,17 +274,20 @@
     return dari.length ? dari[Math.floor(Math.random() * dari.length)].id + '/index.html' : '';
   }
   var acakBtn = root.querySelector('[data-bank-acak]');
-  acakBtn.addEventListener('click', function () { var u = acak(); if (u) location.href = u; });
+  var mauAcak = new URLSearchParams(location.search).get('acak');
+  // pressed before the list has arrived: go as soon as it is there
+  acakBtn.addEventListener('click', function () { var u = acak(); if (u) location.href = u; else if (!data.length) { mauAcak = true; acakBtn.textContent = 'Memilih soal…'; } });
   var timer;
   search.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { state.q = search.value.trim(); apply(false); }, 180); });
   sortSel.addEventListener('change', function () { state.o = sortSel.value; apply(true); });
-  more.addEventListener('click', page);
+  search.addEventListener('focus', muatTeks);
+  more.addEventListener('click', function () { page(); });
   window.addEventListener('popstate', function () { load(); apply(false); });
   document.addEventListener('keydown', function (ev) {
     if (ev.key === '/' && document.activeElement !== search && !/input|textarea|select/i.test((document.activeElement || {}).tagName || '')) { ev.preventDefault(); search.focus(); }
   });
 
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (d) {
+  function siap(d) {
     data = d;
     // problem sets: competition + year + round, with their size
     var by = {};
@@ -284,9 +299,28 @@
     sets.sort(function (a, b) { return (b.y || 0) - (a.y || 0) || String(a.k).localeCompare(String(b.k)) || String(a.r).localeCompare(String(b.r)); });
     // old links (?g1=&g2=, ?n=) still open the list
     load();
-    var mauAcak = new URLSearchParams(location.search).get('acak');
     apply(false);
     // bank/index.html?acak=1 (front page) goes straight to a problem
-    if (mauAcak && acak()) location.replace(acak());
-  });
+    var u = mauAcak && acak();
+    if (u) location.replace(u);
+  }
+  function muat() {
+    if (location.search) countEl.textContent = 'Memuat daftar soal…';
+    var lambat = setTimeout(function () { countEl.textContent = 'Masih memuat daftar soal. Koneksimu sedang lambat.'; }, 6000);
+    Daftar.muat('').then(function (d) { clearTimeout(lambat); siap(d); }).catch(function (e) {
+      if (window.console) console.error(e);
+      clearTimeout(lambat);
+      acakBtn.textContent = 'Soal acak';
+      countEl.textContent = 'Daftar soal gagal dimuat.';
+      list.innerHTML = '';
+      awal = false;
+      root.classList.remove('bk-tunggu');
+      var li = el('li', 'bk-empty', '<p>Periksa koneksi internetmu, lalu muat lagi.</p>'), b = el('button', 'btn', 'Muat lagi');
+      b.type = 'button';
+      b.addEventListener('click', muat);
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+  }
+  muat();
 })();

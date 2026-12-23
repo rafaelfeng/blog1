@@ -1,7 +1,7 @@
 // Paket soal and practice sets (pages from scripts/lib/bank-paket.js):
 //   - list of paket: progress bar per paket, sort by year
 //   - one paket / one practice set: answer check for every problem, progress
-//   - Buat latihan: pick problems from bank/data.json by topic, difficulty, competition…
+//   - Buat latihan: pick problems from bank/daftar.json (daftar.js) by topic, difficulty, competition…
 //   - cetak.html of a practice set: fill the printable sheet, then print-image.js draws it
 // Progress is the same store as the problem pages (pb.solved, keyed by page id).
 (function () {
@@ -106,7 +106,7 @@
   var DATA = null;
   function data() {
     if (DATA) return Promise.resolve(DATA);
-    return fetch(root() + 'bank/data.json').then(function (r) { return r.json(); }).then(function (d) { DATA = d; return d; });
+    return window.PBDaftar.muat(root() + 'bank/').then(function (d) { DATA = d; return d; });
   }
   function statement(id) {
     return fetch(root() + 'bank/' + encodeURIComponent(id) + '/soal.html').then(function (r) { return r.ok ? r.text() : ''; })

@@ -55,12 +55,12 @@
 
   function html() {
     var g = gambar(AWAL);
-    var t = function (k, q, isi, cls) { return '<text data-l="' + k + '" class="' + cls + '" x="' + n(q.x) + '" y="' + n(q.y) + '">' + isi + '</text>'; };
+    var t = function (k, q, isi, cls) { return '<text fill="currentColor" stroke="none" text-anchor="middle" data-l="' + k + '" class="' + cls + '" x="' + n(q.x) + '" y="' + n(q.y) + '">' + isi + '</text>'; };
     var titik = function (k) {
-      return '<g class="sdt-titik" data-titik="' + k + '" tabindex="0" role="slider" aria-label="Titik ' + k + ' pada lingkaran" aria-valuemin="0" aria-valuemax="359" aria-valuenow="' + AWAL[k] + '" aria-valuetext="' + AWAL[k] + ' derajat" transform="translate(' + p(g.titik[k]) + ')"><circle r="26" class="sdt-sentuh"/><circle r="9" class="sdt-bulat"/></g>';
+      return '<g class="sdt-titik" data-titik="' + k + '" tabindex="0" role="slider" aria-label="Titik ' + k + ' pada lingkaran" aria-valuemin="0" aria-valuemax="359" aria-valuenow="' + AWAL[k] + '" aria-valuetext="' + AWAL[k] + ' derajat" transform="translate(' + p(g.titik[k]) + ')"><circle r="26" fill="transparent" stroke="none" class="sdt-sentuh"/><circle r="9" class="sdt-bulat"/></g>';
     };
     return '<figure class="sdt" data-sudut>' +
-      '<svg viewBox="0 0 460 396" role="group" aria-label="Lingkaran dengan sudut keliling ACB dan sudut pusat AOB">' +
+      '<svg viewBox="0 0 460 396" fill="none" stroke="currentColor" role="group" aria-label="Lingkaran dengan sudut keliling ACB dan sudut pusat AOB">' +
       '<circle class="sdt-lingkaran" cx="' + O.x + '" cy="' + O.y + '" r="' + R + '"/>' +
       '<path class="sdt-busur" data-d="busur" d="' + g.busur + '"/><path class="sdt-jari" data-d="jari" d="' + g.jari + '"/>' +
       '<path class="sdt-segitiga" data-d="segitiga" d="' + g.segitiga + '"/>' +

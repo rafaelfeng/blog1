@@ -796,6 +796,8 @@ body.clean .latar { display: none; }
 .sk-line.w80 { width: 80%; }
 .bk-num.sk { background-color: #EFEDE8; }
 .bk-skel { pointer-events: none; }
+/* the rows that came with the page are not the answer to a filter in the address */
+.bk:not(.bk-tunggu) .bk-list .bk-skel, .bk-tunggu .bk-list .ps-row { display: none; }
 
 /* ---------- bank: problem page ---------- */
 body.bank-problem-page main.container { max-width: 900px; }
@@ -1133,7 +1135,7 @@ html.js-motion .landing .reveal, html.js-motion .koleksi-page .reveal { opacity:
 .sdt .sdt-jari { stroke-dasharray: 2 7; stroke: #B5B2AB; }
 .sdt .sdt-segitiga { stroke: #fff; stroke-width: 3; }
 .sdt .sdt-sudut { stroke: #DAD8D3; }
-.sdt-pusat { fill: #B5B2AB; }
+.sdt-pusat { fill: #B5B2AB; stroke: none; }
 .sdt text { fill: #fff; text-anchor: middle; dominant-baseline: central; font-family: var(--serif); font-variant-numeric: tabular-nums; }
 .sdt-huruf { font-size: 23px; font-style: italic; }
 .sdt-nilai { font-size: 21px; font-weight: 600; }
