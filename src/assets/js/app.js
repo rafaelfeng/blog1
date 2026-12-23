@@ -408,6 +408,30 @@
     if (savedLang && savedLang !== 'id') setLang(savedLang);
   }
 
+  // ---------------------------------------------------------------- main menu
+  var navToggle = document.querySelector('[data-nav-toggle]');
+  if (navToggle) {
+    var mainNav = document.getElementById('menu-utama');
+    var openNav = function (on) { mainNav.classList.toggle('is-open', on); navToggle.setAttribute('aria-expanded', String(on)); };
+    var closeMenus = function () { mainNav.querySelectorAll('details[open]').forEach(function (d) { d.open = false; }); };
+    navToggle.addEventListener('click', function () { openNav(!mainNav.classList.contains('is-open')); });
+    // one menu at a time, also in browsers without <details name>
+    mainNav.querySelectorAll('details').forEach(function (d) {
+      d.addEventListener('toggle', function () { if (d.open) mainNav.querySelectorAll('details[open]').forEach(function (x) { if (x !== d) x.open = false; }); });
+    });
+    document.addEventListener('click', function (ev) {
+      if (navToggle.contains(ev.target)) return;
+      // a link in the menu may point to a place on this same page
+      if (!mainNav.contains(ev.target) || ev.target.closest('a')) { closeMenus(); openNav(false); }
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Escape') return;
+      var d = mainNav.querySelector('details[open]');
+      if (d) { closeMenus(); d.querySelector('summary').focus(); }
+      else if (mainNav.classList.contains('is-open')) { openNav(false); navToggle.focus(); }
+    });
+  }
+
   // ---------------------------------------------------------------- motion: reveal on scroll
   // Elements with class "reveal" fade up once when they enter the screen. Nothing moves for
   // people who ask for reduced motion (the CSS shows everything at once then).

@@ -214,19 +214,4 @@ function harianPage({ site, tax, now, byId }) {
   return layout({ site, rel, title: 'Soal harian', nav: 'harian', bodyClass: 'tool-page harian-page', body });
 }
 
-// short block for the front page
-function harianTeaser({ now, byId, tax }) {
-  const it = (kind, entry) => {
-    const p = entry && byId.get(entry.id);
-    if (!p) return '';
-    return `<a class="harian-teaser-item" href="bank/${e(p.meta.id)}/index.html"><span class="harian-kind">${kind}</span><strong>${e(p.meta.sumber.label)}</strong>${stars(p.klas.bintang)}</a>`;
-  };
-  const items = it('Soal hari ini', now.hari) + it('Soal pekan ini', now.pekan);
-  if (!items) return '';
-  return `<section class="container fp-section fp-harian">
-    <div class="fp-section-head"><h2>Soal harian</h2><p>Soal baru setiap hari pukul 09.00 WIB dan soal pilihan setiap pekan, terbuka untuk semua.</p></div>
-    <div class="harian-teaser">${items}<a class="fp-link" href="soal-harian/index.html">Lihat soal dan arsipnya ›</a></div>
-  </section>`;
-}
-
-module.exports = { paketKey, bankIndexPage, bankProblemPage, harianPage, harianTeaser, tanggalPanjang, JENIS_NAMA };
+module.exports = { paketKey, bankIndexPage, bankProblemPage, harianPage, tanggalPanjang, JENIS_NAMA };

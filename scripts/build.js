@@ -21,6 +21,7 @@ const loadOsnBook = require('./lib/osnbook');
 const answersLib = require('./lib/answers');
 const paketTpl = require('./lib/bank-paket');
 const koleksiTpl = require('./lib/koleksi-templates');
+const platformTpl = require('./lib/platform-templates');
 const bankTpl = require('./lib/bank-templates');
 const bankTools = require('./bank');
 const BankLib = require('./lib/bank');
@@ -295,8 +296,10 @@ async function loadBank(ck) {
     ctx.addTikzPrefix = (code) => { prefix += code + '\n'; };
     ctx.tikzPrefix = () => prefix;
     try {
-      p.statementHtml = tex.renderBlocks(tex.stripComments(p.statement), ctx);
-      p.englishHtml = p.english && p.english.trim() ? tex.renderBlocks(tex.stripComments(p.english), ctx) : '';
+      // nothing is submitted in the problem database: answer choices are text there, not buttons
+      const render = (t) => tex.renderBlocks(tex.stripComments(t), ctx).replace(/<button type="button" class="choice" data-choice="\w*">([\s\S]*?)<\/button>/g, '<span class="choice">$1</span>');
+      p.statementHtml = render(p.statement);
+      p.englishHtml = p.english && p.english.trim() ? render(p.english) : '';
       p.hintsHtml = p.hints.map((h) => tex.renderBlocks(tex.stripComments(h), ctx));
       ctx.noIndex = true;
       let sol = '';
@@ -314,6 +317,12 @@ async function loadBank(ck) {
   return { rules, all, published };
 }
 
+// how the competitions are grouped (content/bank/koleksi.yml)
+function loadKoleksi() {
+  const file = path.join(CONTENT, 'bank', 'koleksi.yml');
+  return (fs.existsSync(file) && yaml.load(fs.readFileSync(file, 'utf8'))) || { kelompok: [{ id: 'semua', nama: 'Semua kontes', ket: '', negara: ['*'] }] };
+}
+// writes every page of the problem database; returns what the front page shows of it
 function writeBank(site, bank, books) {
   const { rules, all, published } = bank;
   // competition logos (content/bank/logo/, uploaded from the editor)
@@ -365,8 +374,7 @@ function writeBank(site, bank, books) {
   const setList = [...sets.values()];
   write('bank/paket/index.html', paketTpl.paketIndexPage({ site }));
   // contest collections: every competition, then its levels, years and rounds
-  const kolFile = path.join(CONTENT, 'bank', 'koleksi.yml');
-  const kol = (fs.existsSync(kolFile) && yaml.load(fs.readFileSync(kolFile, 'utf8'))) || { kelompok: [{ id: 'semua', nama: 'Semua kontes', ket: '', negara: ['*'] }] };
+  const { kol } = bank;
   const kontes = koleksiTpl.contests(setList, rules.reg);
   const info = new Map((kol.kelompok || []).flatMap((g) => g.kontes || []).map((k) => [k.kode, k]));
   write('koleksi/index.html', koleksiTpl.collectionPage({ site, kol, list: kontes, reg: rules.reg, items }));
@@ -394,6 +402,7 @@ function writeBank(site, bank, books) {
   fs.writeFileSync(path.join(dir, 'aturan.json'), JSON.stringify({ tax: rules.tax, reg: rules.reg, logo: Logos.all() }));
   // daily and weekly problem (content/bank/harian.yml, picked by scripts/harian.js)
   if (site.harian) write('soal-harian/index.html', bankTpl.harianPage({ site, tax: rules.tax, now: site.harian.now, byId: site.harian.byId }));
+  return { items, kontes, tax: rules.tax };
 }
 
 // today's (WIB) daily and weekly problem, for the front page and soal-harian/
@@ -509,6 +518,11 @@ async function main() {
   const books = await loadBooks(ck, k2, site);
   const bank = await loadBank(ck);
   site.hasBank = !!(bank && bank.published.length);
+  if (bank) {
+    bank.kol = loadKoleksi();
+    site.koleksi = (bank.kol.kelompok || []).map(({ id, nama }) => ({ id, nama }));
+  }
+  site.bukuSlug = books.length ? books[0].slug : '';
   site.harian = loadHarian(bank);
   const now = Date.now();
   const kontes = await loadKontes(bank, now);
@@ -584,9 +598,10 @@ async function main() {
   for (const book of books) await publishPdfs(book, ck, k2);
   write('akun.html', tpl.accountPage({ site, books }));
   if (site.kelas.aktif) write('beli.html', tpl.buyPage({ site, books }));
-  if (bank) writeBank(site, bank, books);
+  const data = bank ? writeBank(site, bank, books) : null;
   if (site.kontes) writeKontes(site, kontes, now);
-  write('index.html', tpl.homePage({ site, books }));
+  write('index.html', platformTpl.landingPage({ site, books, data }));
+  write('buku.html', tpl.bookFeaturePage({ site, books }));
   for (const book of books) {
     write(`${book.slug}/index.html`, tpl.bookPage({ site, book }));
     write(`${book.slug}/sumber.html`, tpl.sourcePage({ site, book }));
