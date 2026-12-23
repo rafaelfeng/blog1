@@ -16,13 +16,14 @@
 
   // ---------------------------------------------------------------- account (akun.js)
   var Akun = window.PBAkun;
-  // Kelas 1 (teachers and Kelas 1 buyers) holds the solution key
-  function isTeacher() { var a = Akun.get(); return !!(a && a.k1); }
+  var BUKU = document.body.getAttribute('data-book') || '';
+  // Kelas 1 (teachers and Kelas 1 buyers) of the book of this page holds the solution key
+  function isTeacher() { return Akun.boleh('k1', BUKU); }
   // which key opens the solutions of this page: k1 (book) or, for the problem bank with the
   // server on, k3, which every member has
   var SOL = ($('script[data-solution-payload]') || document.body).getAttribute('data-kunci') || 'k1';
-  function bolehSolusi() { var a = Akun.get(); return !!(a && a[SOL]); }
-  function importContentKey() { return Akun.key(SOL); }
+  function bolehSolusi() { return Akun.boleh(SOL, BUKU); }
+  function importContentKey() { return Akun.key(SOL, BUKU); }
   function login(username, password) { return Akun.login(username, password); }
 
   function decryptPayload(key, payload) {
@@ -80,9 +81,11 @@
       if (n && a) n.textContent = Akun.label();
     });
     $all('[data-opt-solutions-wrap]').forEach(function (w) { w.hidden = !bolehSolusi() || w.dataset.has === '0'; });
-    // a logged-in reader without Kelas 1: no "Masuk" button on the solution lock
+    // a logged-in reader without Kelas 1: no "Masuk" button on the solution lock, and the
+    // text for the class they have (data-lock-in="0" without the book, "2" for Kelas 2)
+    var kelas = String(Akun.kelas(BUKU) || 0);
     $all('[data-lock-out]').forEach(function (w) { w.hidden = !!a; });
-    $all('[data-lock-in]').forEach(function (w) { w.hidden = !a; });
+    $all('[data-lock-in]').forEach(function (w) { w.hidden = !a || !!w.getAttribute('data-lock-in') && w.getAttribute('data-lock-in') !== kelas; });
     $all('.teacher-only').forEach(function (w) { w.hidden = !t; });
   }
 

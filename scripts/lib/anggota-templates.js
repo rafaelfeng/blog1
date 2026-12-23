@@ -1,9 +1,10 @@
-// Pages of members, built only when site.yml has a server: sign-up, password, account and the
+// Pages of members: account (always), and with a server in site.yml sign-up, password and the
 // manager's page. Behaviour: src/assets/js/anggota.js. Looks: src/assets/css/akun.css.
 'use strict';
 
 const { escapeHtml: e } = require('./tex');
-const { layout, pdfBlock } = require('./templates');
+const { layout, pdfButton } = require('./templates');
+const { urlBeli } = require('./kelas');
 
 const PROVINSI = ['Aceh', 'Bali', 'Banten', 'Bengkulu', 'DI Yogyakarta', 'DKI Jakarta', 'Gorontalo', 'Jambi', 'Jawa Barat', 'Jawa Tengah', 'Jawa Timur', 'Kalimantan Barat', 'Kalimantan Selatan', 'Kalimantan Tengah', 'Kalimantan Timur', 'Kalimantan Utara', 'Kepulauan Bangka Belitung', 'Kepulauan Riau', 'Lampung', 'Maluku', 'Maluku Utara', 'Nusa Tenggara Barat', 'Nusa Tenggara Timur', 'Papua', 'Papua Barat', 'Papua Barat Daya', 'Papua Pegunungan', 'Papua Selatan', 'Papua Tengah', 'Riau', 'Sulawesi Barat', 'Sulawesi Selatan', 'Sulawesi Tengah', 'Sulawesi Tenggara', 'Sulawesi Utara', 'Sumatera Barat', 'Sumatera Selatan', 'Sumatera Utara', 'Luar negeri'];
 const PERAN = ['Siswa SD', 'Siswa SMP', 'Siswa SMA', 'Mahasiswa', 'Guru / pembina', 'Orang tua', 'Lainnya'];
@@ -65,31 +66,66 @@ function sandiPage({ site }) {
   });
 }
 
-// For members and for the older accounts (teachers, buyers); kelas.js fills in the summary
+// The account page, for members and for accounts with a user name. src/assets/js/halaman-akun.js
+// fills it in: what the account has (books, contests) and what this browser remembers (progress).
 function akunPage({ site, books }) {
-  const jual = site.kelas && site.kelas.aktif;
-  const pdfs = books.map((b) => pdfBlock(b, { rel: `${b.slug}/` }).replace(/data-pdf-src/g, 'data-only-allowed data-pdf-src')).join('');
+  const sv = !!site.server;
+  const rak = books.map((b) => {
+    const bab = b.parts.flatMap((p) => p.chapters);
+    const contoh = bab.find((c) => !c.paid);
+    const beli = urlBeli(site, b.slug);
+    const pdf = [2, 1].filter((k) => (b.pdfPaid || {})[k]).map((k) => {
+      const x = b.pdfPaid[k];
+      return pdfButton(`${b.slug}/${x.src}`, k, x.aad, x.file, k === 1 ? 'PDF edisi guru' : 'PDF edisi siswa', ` data-buku="${e(b.slug)}" data-beli="${beli}" data-only-allowed hidden`);
+    }).join('');
+    return `<li class="ak-buku" data-rak="${e(b.slug)}" data-dijual="${b.jual.aktif ? 1 : 0}" data-soal="${bab.reduce((n, c) => n + c.problems.length, 0)}">
+          <img src="${b.sampul}" alt="" width="594" height="844" loading="lazy">
+          <div>
+            <h3>${e(b.cover.title)}</h3>
+            ${b.cover.subtitle ? `<p class="muted">${e(b.cover.subtitle)}</p>` : ''}
+            <p class="ak-status" data-rak-status></p>
+            <div class="ak-maju" data-rak-maju hidden><span class="kl-bar" aria-hidden="true"><span></span></span><span class="muted"></span></div>
+            <p class="akun-actions"><a class="btn" href="${b.slug}/index.html" data-rak-buka>Buka buku</a>${pdf}<a class="btn btn-ghost" href="${beli}" data-rak-beli hidden>Lihat keanggotaan</a>${contoh && b.jual.aktif ? `<a href="${b.slug}/${contoh.slug}/${contoh.materiHtml ? 'materi' : 'index'}.html" data-rak-contoh hidden>Baca Bab ${contoh.number} gratis</a>` : ''}</p>
+          </div>
+        </li>`;
+  }).join('');
+  const jalan = [
+    site.hasBank && ['bank/index.html', 'Cari soal', 'Menurut topik dan tingkat'],
+    site.hasBank && ['bank/latihan/index.html', 'Buat latihan', 'Paket soal sesuai pilihanmu'],
+    site.harian && ['soal-harian/index.html', 'Soal harian', 'Satu soal baru setiap hari'],
+    site.kontes && ['kontes/index.html', 'Kontes online', 'Berlatih dengan waktu terbatas'],
+  ].filter(Boolean).map(([href, t, d]) => `<li><a href="${href}"><strong>${t}</strong><span>${d}</span></a></li>`).join('');
   return layout({
-    site, rel: '', title: 'Akun', bodyClass: 'tool-page akun-page',
+    site, rel: '', title: 'Akun', bodyClass: 'tool-page akun-page', skrip: ['jejak.js', 'halaman-akun.js'],
     body: `<nav class="crumbs"><a href="index.html">Beranda</a> › Akun</nav>
-    <h1 data-akun-segar>Akun</h1>
-    <section data-akun-in hidden>
-      <p class="akun-actions" data-pengelola hidden><a class="btn" href="kelola.html">Kelola anggota dan pesanan</a></p>
-      <div class="akun-status" data-akun-status></div>
-      <p class="beli-sudah" data-pesanan hidden></p>
-      ${jual ? `<div data-tanpa-buku hidden><h2>Buku</h2><p>Materi, latihan, petunjuk, dan PDF buku terbuka dengan keanggotaan buku.</p><p><a class="btn" href="beli.html">Lihat keanggotaan buku</a></p></div>` : ''}
-      ${pdfs ? `<h2>Unduh buku</h2><p class="muted">Untuk pemilik keanggotaan buku. Setiap halaman PDF diberi nama, sekolah, email, dan ID akun Anda. Mohon tidak menyebarkannya.</p>${pdfs}` : ''}
-      <div data-anggota hidden>
-        <h2>Data diri</h2>
-        <form class="login-card ag-lebar" data-profil method="post">${isianData}<button class="btn" type="submit">Simpan</button>${kabar}</form>
-        <h2>Ganti kata sandi</h2>
-        <form class="login-card ag-lebar" data-ganti method="post">${sandiBaru('Kata sandi baru')}<button class="btn" type="submit">Ganti</button>${kabar}</form>
-      </div>
-      <p><button type="button" class="btn btn-ghost" data-logout>Keluar</button></p>
-    </section>
-    <section data-akun-out>
+    <div data-akun-in hidden>
+      <header class="ak-kepala" data-akun-segar>
+        <span class="ak-inisial" data-ak-inisial aria-hidden="true"></span>
+        <div class="ak-siapa"><h1 data-ak-nama></h1><p data-ak-ket></p></div>
+        <p class="akun-actions"><a class="btn" href="kelola.html" data-pengelola hidden>Kelola situs</a><button type="button" class="btn btn-ghost" data-logout>Keluar</button></p>
+      </header>
+      <div data-ak-pesanan></div>
+      <dl class="ak-angka">
+        ${site.hasBank ? '<div><dt>Soal bank selesai</dt><dd data-ak-bank>0</dd></div>' : ''}
+        ${books.length ? '<div><dt>Soal buku selesai</dt><dd data-ak-buku>0</dd></div>' : ''}
+        ${sv ? '<div data-ak-kontes-kotak hidden><dt>Kontes diikuti</dt><dd data-ak-kontes>0</dd></div>' : ''}
+      </dl>
+      <div class="ld-lanjut" data-lanjut hidden><div><span class="ld-n">Terakhir kamu buka</span><strong data-lanjut-judul></strong><span class="ld-n" data-lanjut-n></span></div><span class="kl-bar" aria-hidden="true"><span data-lanjut-bar></span></span><a class="btn" href="koleksi/index.html">Lanjutkan</a></div>
+      ${rak ? `<section aria-labelledby="ak-buku"><h2 id="ak-buku">Buku</h2>
+        <ul class="ak-rak">${rak}</ul>
+        ${books.some((b) => b.pdfPaid && Object.keys(b.pdfPaid).length) ? '<p class="muted" data-ak-tanda hidden>Setiap halaman PDF diberi nama, sekolah, email, dan ID akunmu (<span data-ak-id></span>). Mohon tidak menyebarkannya.</p>' : ''}</section>` : ''}
+      ${sv ? '<section data-ak-riwayat hidden aria-labelledby="ak-kontes"><h2 id="ak-kontes">Kontes yang kamu ikuti</h2><ul class="ak-kontes"></ul></section>' : ''}
+      ${jalan ? `<section aria-labelledby="ak-latihan"><h2 id="ak-latihan">Berlatih</h2><ul class="ak-jalan">${jalan}</ul></section>` : ''}
+      ${sv ? `<section data-anggota hidden aria-labelledby="ak-atur"><h2 id="ak-atur">Pengaturan</h2>
+        <details class="ak-atur"><summary>Data diri</summary><form class="login-card ag-lebar" data-profil method="post">${isianData}<button class="btn" type="submit">Simpan</button>${kabar}</form></details>
+        <details class="ak-atur"><summary>Ganti kata sandi</summary><form class="login-card ag-lebar" data-ganti method="post">${sandiBaru('Kata sandi baru')}<button class="btn" type="submit">Ganti</button>${kabar}</form></details>
+      </section>` : ''}
+      <p class="muted">Tanda soal selesai tersimpan di perangkat ini saja.</p>
+    </div>
+    <section class="login-card" data-akun-out>
+      <h1>Akun</h1>
       <p>Kamu belum masuk.</p>
-      <p class="akun-actions"><a class="btn" href="login.html">Masuk</a><a class="btn btn-ghost" href="daftar.html">Daftar gratis</a></p>
+      <p class="akun-actions"><a class="btn" href="login.html">Masuk</a>${sv ? '<a class="btn btn-ghost" href="daftar.html">Daftar gratis</a>' : books.some((b) => b.jual.aktif) ? '<a class="btn btn-ghost" href="beli.html">Beli buku</a>' : ''}</p>
     </section>`,
   });
 }

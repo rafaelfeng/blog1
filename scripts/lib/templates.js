@@ -2,6 +2,7 @@
 'use strict';
 
 const { escapeHtml: e } = require('./tex');
+const { urlBuku, urlBeli } = require('./kelas');
 
 const LEVEL_NAME = { 1: 'Dasar', 2: 'Menengah', 3: 'Lanjut' };
 const LEVEL_HINT = { 1: 'setara OSK', 2: 'setara OSP', 3: 'setara OSN' };
@@ -27,7 +28,7 @@ const SESI_AWAL = `
   function all(s, f) { Array.prototype.forEach.call(document.querySelectorAll(s), f); }
   all('[data-login-link]', function (x) { x.hidden = true; });
   all('[data-teacher-badge]', function (x) { x.hidden = false; });
-  all('[data-akun-label]', function (x) { x.textContent = a.peran === 'guru' ? 'Guru' : a.kelas ? 'Kelas ' + a.kelas : 'Akun'; });
+  all('[data-akun-label]', function (x) { x.textContent = String(a.nama || a.u || 'Akun').trim().split(/\\s+/)[0].slice(0, 14); });
 })();</script>`;
 
 // Pages that a visitor without an account may use only for a while (site.yml tamu_menit): the
@@ -37,7 +38,7 @@ const terbatas = (bodyClass) => /\b(bank-problem-page|bank-print|lt-print)\b/.te
 // Address and public key of the server, for src/assets/js/server.js
 const serverTag = (site) => (site.server ? `<script>window.PB_SERVER = ${JSON.stringify({ url: site.server.url, kunci: site.server.kunci, email: site.server.email }).replace(/</g, '\\u003c')};</script>` : '');
 
-function layout({ site, rel, title, body, bodyClass = '', print = false, book = null, wide = false, nav = '' }) {
+function layout({ site, rel, title, body, bodyClass = '', print = false, book = null, wide = false, nav = '', skrip = [] }) {
   return `<!DOCTYPE html>
 <html lang="id">
 <head>
@@ -47,14 +48,13 @@ function layout({ site, rel, title, body, bodyClass = '', print = false, book = 
 <meta name="robots" content="noai, noimageai">
 <link rel="stylesheet" href="${rel}assets/katex/katex.min.css">
 <link rel="stylesheet" href="${rel}assets/css/site.css">
-${site.server ? `<link rel="stylesheet" href="${rel}assets/css/akun.css">` : ''}
+<link rel="stylesheet" href="${rel}assets/css/akun.css">
 ${print ? `<link rel="stylesheet" href="${rel}assets/css/print-page.css">` : ''}
 <link rel="icon" href="${rel}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${rel}assets/img/logo-180.png">
 <meta name="theme-color" content="#1B1B1B">
 </head>
 <body class="${print ? '' : 'situs '}${bodyClass}${site.protect_content ? ' protect' : ''}" data-root="${rel}" data-site-name="${e(site.organization || site.title)}"${book ? ` data-book="${e(book.slug)}"` : ''}${site.server && site.server.tamu && terbatas(bodyClass) ? ` data-tamu="${site.server.tamu}"` : ''}>
-${print ? '' : `<div class="latar" aria-hidden="true"><img src="${rel}assets/img/latar.svg" alt="" decoding="async"></div>`}
 ${print ? '' : header(site, rel, book, nav || sectionOf(bodyClass, book)) + SESI_AWAL}
 ${print ? '' : '<div class="print-blocked">Halaman ini tidak dicetak langsung. Gunakan tombol “Cetak / PDF” di situs: halamannya dibuat sebagai gambar dengan tanda air.</div>'}
 <main id="isi" class="${print ? 'print-main' : wide ? 'wide' : 'container'}">
@@ -71,6 +71,7 @@ ${site.server ? `${serverTag(site)}
 <script src="${rel}assets/js/kelas.js"></script>
 <script src="${rel}assets/js/app.js"></script>
 ${site.server ? `<script src="${rel}assets/js/anggota.js"></script>` : ''}
+${skrip.map((s) => `<script src="${rel}assets/js/${s}"></script>`).join('\n')}
 </body>
 </html>
 `;
@@ -93,8 +94,10 @@ function header(site, rel, book, nav = '') {
   const koleksi = site.hasBank ? menu('koleksi', 'Koleksi soal', `
         <div>${link('koleksi/index.html', 'Semua kontes', 'Menurut kompetisi, jenjang, dan tahun')}${(site.koleksi || []).map((g) => link(`koleksi/index.html#${encodeURIComponent(g.id)}`, g.nama)).join('')}</div>
         <div>${link('bank/index.html', 'Cari soal', 'Menurut topik dan tingkat kesulitan')}${['SD', 'SMP', 'SMA'].map((j) => link(`koleksi/index.html?jenjang=${j}`, `Jenjang ${j}`)).join('')}</div>`) : '';
-  const buku = book || site.bukuSlug ? menu('buku', 'Buku', `
-        <div>${link('buku.html', 'Tentang buku', 'Isi, contoh soal, dan edisinya')}${link(`${book ? book.slug : site.bukuSlug}/index.html`, 'Daftar bab')}${link(`${book ? book.slug : site.bukuSlug}/latihan.html`, 'Latihan acak dari buku')}${jual ? link('beli.html', site.server ? 'Keanggotaan buku' : 'Beli buku', '', ' data-beli-nav') : ''}</div>`) : '';
+  // one book: its parts; more books: the list of books, and the parts of the book of this page
+  const satu = book ? book.slug : site.banyakBuku ? '' : site.bukuSlug;
+  const buku = site.bukuSlug || book ? menu('buku', 'Buku', `
+        <div>${site.banyakBuku ? link('buku.html', 'Semua buku') + (site.buku || []).map((b) => link(urlBuku(site, b.slug), b.title)).join('') : link('buku.html', 'Tentang buku', 'Isi, contoh soal, dan edisinya')}${satu ? link(`${satu}/index.html`, 'Daftar bab') + link(`${satu}/latihan.html`, 'Latihan acak dari buku') : ''}${jual ? link('beli.html', site.server ? 'Keanggotaan buku' : 'Beli buku', '', ` data-beli-nav="${site.banyakBuku ? '' : e(site.bukuSlug)}"`) : ''}</div>`) : '';
   return `<header class="topbar">
   <a class="skip-link" href="#isi">Langsung ke isi</a>
   <div class="container topbar-inner">
@@ -122,7 +125,7 @@ function footer(site) {
     <nav class="footer-cols" aria-label="Peta situs">
       ${col('Koleksi soal', site.hasBank ? [link('koleksi/index.html', 'Semua kontes'), ...(site.koleksi || []).map((g) => link(`koleksi/index.html#${encodeURIComponent(g.id)}`, e(g.nama)))] : [])}
       ${col('Latihan', [site.hasBank && link('bank/index.html', 'Cari soal'), site.hasBank && link('bank/latihan/index.html', 'Buat latihan'), site.harian && link('soal-harian/index.html', 'Soal harian'), site.kontes && link('kontes/index.html', 'Kontes online')])}
-      ${col('Buku', site.bukuSlug ? [link('buku.html', 'Tentang buku'), link(`${site.bukuSlug}/index.html`, 'Daftar bab'), jual && link('beli.html', site.server ? 'Keanggotaan buku' : 'Beli buku')] : [])}
+      ${col('Buku', site.bukuSlug ? [...(site.banyakBuku ? [link('buku.html', 'Semua buku'), ...(site.buku || []).map((b) => link(urlBuku(site, b.slug), e(b.title)))] : [link('buku.html', 'Tentang buku'), link(`${site.bukuSlug}/index.html`, 'Daftar bab')]), jual && link('beli.html', site.server ? 'Keanggotaan buku' : 'Beli buku')] : [])}
       ${col('Akun', [site.server && link('daftar.html', 'Daftar gratis'), link('login.html', 'Masuk'), link('akun.html', 'Akun saya')])}
     </nav>
     <p class="footer-note"><strong>${e(site.title)}</strong><span>© ${new Date().getFullYear()} ${e(site.author || site.organization || site.title)}. Soal kontes tetap milik penyelenggaranya; sumbernya tercantum di setiap soal.</span></p>
@@ -137,10 +140,27 @@ function levelCounts(problems) {
 
 // ---------------------------------------------------------------------------
 
-// buku.html: the book as one part of the site
-function bookFeaturePage({ site, books }) {
-  const book = books[0];
-  if (!book) return layout({ site, rel: '', title: 'Buku', nav: 'buku', bodyClass: 'home', body: '<p>Belum ada buku.</p>' });
+// buku.html (or beli.html, with beli) of a site with several books: one card per book
+function bookListPage({ site, books, beli = false }) {
+  const kartu = books.map((b) => {
+    const bab = b.parts.flatMap((p) => p.chapters);
+    const soal = bab.reduce((n, c) => n + c.problems.length, 0);
+    const href = beli ? urlBeli(site, b.slug) : urlBuku(site, b.slug);
+    return `<li><a href="${href}"><img src="${b.sampul}" alt="" width="594" height="844" loading="lazy"><span class="rb-isi"><strong>${e(b.cover.title)}</strong>${b.cover.subtitle ? `<span>${e(b.cover.subtitle)}</span>` : ''}<span class="muted">${bab.length} bab, ${soal.toLocaleString('id-ID')} soal</span><span class="rb-harga">${b.jual.aktif ? `Mulai Rp${Math.min(b.jual.harga[1], b.jual.harga[2]).toLocaleString('id-ID')}` : 'Gratis'}</span></span></a></li>`;
+  }).join('');
+  const judul = beli ? (site.server ? 'Keanggotaan buku' : 'Beli buku') : 'Buku';
+  return layout({
+    site, rel: '', title: judul, nav: 'buku', bodyClass: 'tool-page',
+    body: `<nav class="crumbs"><a href="index.html">Beranda</a> › ${beli ? '<a href="buku.html">Buku</a> › ' : ''}${judul}</nav>
+    <h1>${judul}</h1>
+    ${books.length ? `<p class="tool-lead">${beli ? 'Pilih buku yang ingin kamu miliki. Setiap buku dibayar sekali dan terbuka seumur hidup di akunmu.' : 'Setiap buku punya materi, contoh soal, dan latihan yang bisa dikerjakan di situs ini.'}</p>
+    <ul class="rb-daftar">${kartu}</ul>` : '<p>Belum ada buku.</p>'}`,
+  });
+}
+
+// buku.html (or buku-<slug>.html): one book as a part of the site
+function bookFeaturePage({ site, book }) {
+  const beli = urlBeli(site, book.slug);
   const chapters = book.parts.flatMap((p) => p.chapters);
   const totalSoal = chapters.reduce((s, c) => s + c.problems.length, 0);
   const count = (re) => chapters.reduce((s, c) => s + ((c.materiFull || c.materiHtml || '').match(re) || []).length, 0);
@@ -156,7 +176,7 @@ function bookFeaturePage({ site, books }) {
     { c: first, p: first.problems[0] };
   const fmt = (n) => n.toLocaleString('id-ID');
   const author = site.author || site.organization || '';
-  const cover = Object.fromEntries(Object.entries({ title: book.title, subtitle: '', ...(site.cover || {}) }).map(([k, v]) => [k, String(v)]));
+  const cover = Object.fromEntries(Object.entries(book.cover).map(([k, v]) => [k, String(v)]));
 
   const parts = book.parts.map((part, pi) => `<div class="fp-part">
       <div class="fp-part-head"><span class="fp-part-no">Bagian ${pi + 1}</span><h3>${e(part.title)}</h3></div>
@@ -192,7 +212,7 @@ function bookFeaturePage({ site, books }) {
             <button class="btn" type="submit">Cari</button>
           </form>
         </div>
-        <img class="fp-cover" src="assets/img/sampul.jpg" alt="Sampul buku ${e(cover.title)}, ${e(cover.subtitle)}" width="594" height="844">
+        <img class="fp-cover" src="${book.sampul}" alt="Sampul buku ${e(cover.title)}, ${e(cover.subtitle)}" width="594" height="844">
       </div>
     </div>
   </section>
@@ -235,14 +255,14 @@ function bookFeaturePage({ site, books }) {
 
   <section class="fp-closing">
     <div class="container fp-closing-inner">
-      ${site.kelas && site.kelas.aktif
-    ? `<div><h2>Miliki bukunya</h2><p>Kelas 2 (siswa, Rp${Number(site.kelas.harga[2]).toLocaleString('id-ID')}): semua materi, soal, dan petunjuk. Kelas 1 (guru, Rp${Number(site.kelas.harga[1]).toLocaleString('id-ID')}): ditambah jawaban dan penyelesaian lengkap. Sekali bayar, seumur hidup.</p></div>
-      <div class="fp-cta"><a class="btn fp-btn-light" href="beli.html">Beli buku</a><a class="fp-link fp-link-light" href="login.html">Sudah punya akun? Masuk ›</a></div>`
+      ${book.jual.aktif
+    ? `<div><h2>Miliki bukunya</h2><p>Kelas 2 (siswa, Rp${Number(book.jual.harga[2]).toLocaleString('id-ID')}): semua materi, soal, dan petunjuk. Kelas 1 (guru, Rp${Number(book.jual.harga[1]).toLocaleString('id-ID')}): ditambah jawaban dan penyelesaian lengkap. Sekali bayar, seumur hidup.</p></div>
+      <div class="fp-cta"><a class="btn fp-btn-light" href="${beli}">Beli buku</a><a class="fp-link fp-link-light" href="login.html">Sudah punya akun? Masuk ›</a></div>`
     : `<div><h2>Untuk guru dan pembina</h2><p>Masuk sebagai guru untuk membuka semua penyelesaian, mencetak lembar soal dengan solusi, dan mengunduh edisi guru.</p></div>
       <div class="fp-cta"><a class="btn fp-btn-light" href="login.html">Masuk guru</a><a class="fp-link fp-link-light" href="${book.slug}/index.html">Lihat daftar bab ›</a></div>`}
     </div>
   </section>`;
-  return layout({ site, rel: '', title: book.title, bodyClass: 'home front', body, wide: true, book });
+  return layout({ site, rel: '', title: book.cover.title, bodyClass: 'home front', body, wide: true, book });
 }
 
 function bookPage({ site, book }) {
@@ -276,7 +296,7 @@ function bookPage({ site, book }) {
       <div><span class="book-level">${e(book.level || '')}</span><h1>${e(book.title)}</h1><p>${e(book.description || '')}</p></div>
       <div class="book-stats"><strong>${total.toLocaleString('id-ID')}</strong> soal latihan</div>
     </div>
-    ${pdfBlock(book)}
+    ${pdfBlock(book, { beli: urlBeli(site, book.slug) })}
     ${toolLinks('../', book, '')}
     <div class="search-panel" id="cari">
       <input type="search" class="filter-search" placeholder="Cari topik, teorema, atau soal (misalnya: power of a point, OSP 2019, modulo, 12.4)" data-global-search aria-label="Cari di seluruh buku">
@@ -298,13 +318,13 @@ function bookPage({ site, book }) {
 function pdfButton(src, kelas, aad, file, label, extra = '') {
   return `<button class="btn${kelas === 1 ? ' btn-teacher' : ''}" type="button" data-pdf-src="${e(src)}" data-kelas="${kelas}" data-aad="${e(aad)}" data-filename="${e(file)}"${extra}>${label}</button>`;
 }
-function pdfBlock(book, { rel = '' } = {}) {
+function pdfBlock(book, { rel = '', beli = '' } = {}) {
   const ver = book.version ? `, versi ${e(book.version)}` : '';
   if (book.pdfPaid && Object.keys(book.pdfPaid).length) {
     const names = { 1: 'Edisi guru (Kelas 1)', 2: 'Edisi siswa (Kelas 2)' };
     return `<div class="pdf-downloads">
       <span class="pdf-label">Buku (PDF${ver})</span>
-      ${[2, 1].filter((k) => book.pdfPaid[k]).map((k) => { const x = book.pdfPaid[k]; return pdfButton(`${rel}${x.src}`, k, x.aad, x.file, names[k]); }).join('')}
+      ${[2, 1].filter((k) => book.pdfPaid[k]).map((k) => { const x = book.pdfPaid[k]; return pdfButton(`${rel}${x.src}`, k, x.aad, x.file, names[k], ` data-buku="${e(book.slug)}" data-beli="${beli}"`); }).join('')}
       <span class="pdf-label">Diberi nama pemilik saat diunduh.</span>
     </div>`;
   }
@@ -353,6 +373,7 @@ function chapterPage({ site, book, chapter, prev, next }) {
       <span class="bab-num">${chapter.number}</span>
     </header>
     ${babTabs(chapter, 'latihan')}
+    ${kunciBab(site, book, chapter, rel)}
     <div class="chapter-tools">
       <h2 class="section-title"><span class="section-num">${chapter.number}</span>Latihan Soal</h2>
       <div class="filters">
@@ -368,6 +389,16 @@ function chapterPage({ site, book, chapter, prev, next }) {
       ${next ? `<a href="../${next.slug}/index.html">Bab ${next.number} ${e(next.title)} ›</a>` : '<span></span>'}
     </nav>`,
   });
+}
+
+// one invitation on top of a chapter that belongs to the paid book; kelas.js hides it for owners
+function kunciBab(site, book, chapter, rel) {
+  if (!chapter.paid) return '';
+  const contoh = book.parts.flatMap((p) => p.chapters).find((c) => !c.paid);
+  return `<aside class="kunci-bab" data-kunci-bab data-buku="${e(book.slug)}">
+      <p><strong>Soal bab ini terbuka dengan keanggotaan buku.</strong> Nomor, tingkat, dan sumbernya bisa dilihat semua orang.${contoh ? ` Coba dulu <a href="../${contoh.slug}/index.html">Bab ${contoh.number} ${e(contoh.title)}</a>, gratis.` : ''}</p>
+      <p class="akun-actions"><a class="btn" href="${rel}${urlBeli(site, book.slug)}">Lihat keanggotaan</a><a class="btn btn-ghost" href="${rel}login.html" data-login-return data-lock-out>Masuk</a></p>
+    </aside>`;
 }
 
 function babTabs(chapter, active) {
@@ -445,8 +476,8 @@ function problemPage({ site, book, chapter, problem, prev, next }) {
       <section class="solution-area" id="solusi">
         <h2 class="solusi-title">Solusi</h2>
         <div class="solution-locked" data-solution-locked>
-          <p><strong>Jawaban dan penyelesaian untuk guru (Kelas 1).</strong> <span data-lock-out>Masuk dengan akun Kelas 1 untuk melihatnya.</span><span data-lock-in hidden>Akun Anda Kelas 2: materi, soal, dan petunjuk terbuka; penyelesaian ada di Kelas 1.</span></p>
-          <a class="btn" href="${rel}login.html" data-login-return data-lock-out>Masuk</a>${site.kelas && site.kelas.aktif ? ` <a class="btn btn-ghost" href="${rel}beli.html?kelas=1">Beli Kelas 1</a>` : ''}
+          <p><strong>Jawaban dan penyelesaian untuk guru (Kelas 1).</strong> <span data-lock-out>Masuk dengan akun Kelas 1 untuk melihatnya.</span><span data-lock-in="0" hidden>Akunmu belum memiliki buku ini.</span><span data-lock-in="2" hidden>Akunmu Kelas 2: materi, soal, dan petunjuk terbuka; penyelesaian ada di Kelas 1.</span></p>
+          <a class="btn" href="${rel}login.html" data-login-return data-lock-out>Masuk</a>${book.jual.aktif ? ` <a class="btn btn-ghost" href="${rel}${urlBeli(site, book.slug)}?kelas=1">Beli Kelas 1</a>` : ''}
         </div>
         <div class="solution-content protectable" data-solution hidden></div>
         <script type="application/json" data-solution-payload>${JSON.stringify({ id: p.id, ...p.solutionEnc })}</script>
@@ -465,7 +496,7 @@ function problemPage({ site, book, chapter, problem, prev, next }) {
 
 // Printable A4 pages in the book's layout: problems first, then hints, then (teachers) solutions.
 function printPage({ site, book, rel, heading, chapterNumber, items, backHref }) {
-  const coverInfo = Object.fromEntries(Object.entries({ title: book.title, subtitle: '', ...(site.cover || {}) }).map(([k, v]) => [k, String(v)]));
+  const coverInfo = Object.fromEntries(Object.entries(book.cover).map(([k, v]) => [k, String(v)]));
   const soal = items.map((p) => `<li class="pp-soal">
       <div class="soal-num"><span class="num">${e(p.number)}</span>${stars(p.level)}${p.uraian ? '<span class="pen">✒</span>' : ''}</div>
       <div class="soal-body">${withSource(p)}</div>
@@ -552,7 +583,7 @@ function loginPage({ site }) {
         try { a = JSON.parse(localStorage.getItem('pb.akun')); } catch (e) {}
         if (!a || a.v !== 2) return;
         if (next && /^\\/(?![\\/\\\\])/.test(next)) { location.replace(next); return; }
-        document.querySelector('[data-login-siapa]').textContent = (a.nama || a.u || '') + ' (' + (a.peran === 'guru' ? 'Guru' : a.kelas ? 'Kelas ' + a.kelas : 'Anggota') + ')';
+        document.querySelector('[data-login-siapa]').textContent = a.nama || a.u || '';
         document.querySelector('[data-login-sudah]').hidden = false;
       })();</script>
       <form data-login-form method="post" onsubmit="return false">
@@ -571,39 +602,18 @@ function loginPage({ site }) {
 // Tools: index of sources, random practice sets and timed mock exams
 // ---------------------------------------------------------------------------
 
-// Account page: who is logged in, their class, and the book PDFs with their name.
-function accountPage({ site, books }) {
-  const jual = site.kelas && site.kelas.aktif;
-  const pdfs = books.map((b) => pdfBlock(b, { rel: `${b.slug}/` }).replace(/data-pdf-src/g, 'data-only-allowed data-pdf-src')).join('');
-  return layout({
-    site, rel: '', title: 'Akun', bodyClass: 'tool-page akun-page',
-    body: `<nav class="crumbs"><a href="index.html">Beranda</a> › Akun</nav>
-    <h1>Akun</h1>
-    <section data-akun-in hidden>
-      <div class="akun-status" data-akun-status></div>
-      ${pdfs ? `<h2>Unduh buku</h2><p class="muted">Setiap halaman PDF diberi nama, sekolah, email, dan ID akun Anda. Mohon tidak menyebarkannya.</p>${pdfs}` : ''}
-      <p><button type="button" class="btn btn-ghost" data-logout>Keluar</button></p>
-    </section>
-    <section data-akun-out>
-      <p>Anda belum masuk.</p>
-      <p class="akun-actions"><a class="btn" href="login.html">Masuk</a>${jual ? '<a class="btn btn-ghost" href="beli.html">Beli buku</a>' : ''}</p>
-    </section>`,
-  });
-}
-
 // Promotion and order page (site.yml jual). The order goes by WhatsApp with the transfer proof;
 // the account is made by hand in the editor (tab Pembeli).
-function buyPage({ site, books }) {
-  const k = site.kelas;
-  const book = books.find((b) => b.paid) || books[0];
-  const chapters = book ? book.parts.flatMap((p) => p.chapters) : [];
+function buyPage({ site, book }) {
+  const k = { ...site.kelas, harga: book.jual.harga };
+  const chapters = book.parts.flatMap((p) => p.chapters);
   const fmt = (n) => Number(n).toLocaleString('id-ID');
   const totalSoal = chapters.reduce((s, c) => s + c.problems.length, 0);
   const count = (re) => chapters.reduce((s, c) => s + ((c.materiFull || c.materiHtml || '').match(re) || []).length, 0);
   const totalContoh = count(/class="thm thm-soal"/g);
   const withHints = chapters.reduce((s, c) => s + c.problems.filter((p) => p.hintsHtml.length || p.hintCount).length, 0);
   const free = chapters.filter((c) => !c.paid);
-  const cover = { title: book ? book.title : '', ...(site.cover || {}) };
+  const cover = book.cover;
   const bookName = [cover.title, cover.subtitle].filter(Boolean).join(': ');
   const rek = k.rekening || {};
   const wa = k.whatsapp;
@@ -626,10 +636,10 @@ function buyPage({ site, books }) {
     </label>`;
   const sv = !!site.server; // members order from their own account, so there is no form to fill in
   const steps = sv ? ['Masuk atau daftar', 'Pilih kelas', 'Transfer', 'Buku terbuka'] : ['Pilih kelas', 'Isi data', 'Transfer', 'Terima akun'];
-  const config = { buku: bookName, harga: k.harga, rekening: rek, whatsapp: wa };
-  const body = `<nav class="crumbs"><a href="index.html">Beranda</a> › <a href="buku.html">Buku</a> › ${sv ? 'Keanggotaan buku' : 'Beli buku'}</nav>
+  const config = { slug: book.slug, buku: bookName, harga: k.harga, rekening: rek, whatsapp: wa };
+  const body = `<nav class="crumbs"><a href="index.html">Beranda</a> › <a href="${urlBuku(site, book.slug)}">Buku</a> › ${sv ? 'Keanggotaan buku' : 'Beli buku'}</nav>
   <section class="beli-hero">
-    <img class="beli-cover" src="assets/img/sampul.jpg" alt="Sampul buku" width="297" height="422">
+    <img class="beli-cover" src="${book.sampul}" alt="Sampul buku" width="297" height="422">
     <div>
       <p class="beli-kicker">Buku digital · akses seumur hidup</p>
       <h1>${e(cover.title)}</h1>
@@ -810,6 +820,6 @@ function practicePage({ site, book }) {
 module.exports = {
   pdfBlock,
   buyPage,
-  accountPage,
+  pdfButton, bookListPage,
   layout, stars, typeMark, LEVEL_NAME, LEVEL_HINT,
   sourcePage, practicePage, toolLinks, materiPage, bookFeaturePage, bookPage, chapterPage, problemPage, printPage, loginPage };

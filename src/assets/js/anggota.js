@@ -108,31 +108,15 @@
     return S.gantiSandi(f.sandi.value).then(Akun.ambilAnggota).then(function () { if ($('[data-sandi]')) location.replace(ROOT + 'akun.html'); f.reset(); return 'Kata sandi diganti.'; });
   });
 
-  // ---------------------------------------------------------------- account page
-  var profil = formulir('[data-profil]', function (f) { return S.rpc('simpan_profil', { p: data(f) }).then(Akun.ambilAnggota).then(function () { return 'Tersimpan.'; }); });
-  if (profil) {
-    var a = Akun.get();
-    $all('[data-anggota]').forEach(function (x) { x.hidden = !(a && a.server); });
-    if (a && a.server) {
-      ['nama', 'peran', 'sekolah', 'provinsi', 'wa'].forEach(function (n) { if (a[n]) profil.elements[n].value = a[n]; });
-      var tampilStatus = function () {
-        var b = Akun.get() || a, ps = $('[data-pesanan]');
-        $all('[data-pengelola]').forEach(function (x) { x.hidden = !b.pengelola; });
-        $all('[data-tanpa-buku]').forEach(function (x) { x.hidden = !!b.kelas; });
-        ps.hidden = !b.pesanan;
-        if (b.pesanan) ps.textContent = 'Pesanan nomor ' + b.pesanan.no + ' (Kelas ' + b.pesanan.kelas + ', ' + rupiah(b.pesanan.harga) + ') menunggu pemeriksaan pembayaran.';
-      };
-      tampilStatus();
-      Akun.segar.then(tampilStatus);
-    }
-  }
+  // the account page itself is in halaman-akun.js
+  formulir('[data-profil]', function (f) { return S.rpc('simpan_profil', { p: data(f) }).then(Akun.ambilAnggota).then(function () { document.dispatchEvent(new Event('pb-akun')); return 'Tersimpan.'; }); });
 
   // ---------------------------------------------------------------- book order (beli.html)
   (function () {
     var f = $('[data-pesan-form]');
     if (!f) return;
     var cfg = JSON.parse($('[data-beli-config]').textContent), hasil = $('[data-beli-hasil]');
-    var akun = Akun.get(), kotak = $('[data-pesan-akun]'), kirim = $('[data-pesan-kirim]'), err = $('[data-pesan-err]');
+    var akun = Akun.get(), kelas = Akun.kelas(cfg.slug), kotak = $('[data-pesan-akun]'), kirim = $('[data-pesan-kirim]'), err = $('[data-pesan-err]');
     var radio = $all('input[name="kelas"]'), langkah = $all('[data-langkah] li'), teks = '';
     var NAMA = { 1: 'Kelas 1 (guru, dengan penyelesaian)', 2: 'Kelas 2 (siswa)' };
     function pilihan() { var r = radio.filter(function (x) { return x.checked; })[0]; return r ? r.value : ''; }
@@ -152,12 +136,12 @@
       kotak.replaceChildren(el('p', 'Keanggotaan buku menempel pada akunmu. Daftar dulu (gratis), lalu kamu kembali ke halaman ini.'),
         el('p', [el('a', 'Daftar gratis', { 'class': 'btn', href: 'daftar.html?next=' + sekarangJalur() }), el('a', 'Masuk', { 'class': 'btn btn-ghost', href: 'login.html?next=' + sekarangJalur() })], { 'class': 'akun-actions' }));
     } else if (!akun.server) {
-      kotak.replaceChildren(el('p', 'Kamu masuk dengan akun lama (' + (akun.nama || akun.u) + ', ' + Akun.label() + '), yang sudah membuka buku. Untuk naik kelas, hubungi kami lewat WhatsApp.'));
+      kotak.replaceChildren(el('p', 'Kamu masuk dengan akun lama (' + (akun.nama || akun.u) + '). Untuk membeli buku ini atau naik kelas, hubungi kami lewat WhatsApp.'));
     } else {
       kotak.replaceChildren(el('p', ['Masuk sebagai ', el('strong', akun.nama), ' (' + akun.email + '). Nama, sekolah, dan email ini dicetak pada setiap halaman PDF. ', el('a', 'Ubah data', { href: 'akun.html' })]),
-        akun.kelas ? el('p', 'Akunmu sudah ' + NAMA[akun.kelas] + '.' + (akun.kelas === 2 ? ' Kamu bisa naik ke Kelas 1.' : ''), { 'class': 'muted' }) : '');
-      kirim.hidden = akun.kelas === 1;
-      radio.forEach(function (r) { if (akun.kelas && Number(r.value) >= akun.kelas) { r.disabled = true; r.checked = false; } });
+        kelas ? el('p', 'Akunmu sudah ' + NAMA[kelas] + '.' + (kelas === 2 ? ' Kamu bisa naik ke Kelas 1.' : ''), { 'class': 'muted' }) : '');
+      kirim.hidden = kelas === 1;
+      radio.forEach(function (r) { if (kelas && Number(r.value) >= kelas) { r.disabled = true; r.checked = false; } });
     }
     f.addEventListener('submit', function (ev) {
       ev.preventDefault();
@@ -165,7 +149,7 @@
       err.hidden = true;
       if (!pilihan()) { err.textContent = 'Pilih kelas di atas dulu.'; err.hidden = false; return; }
       kirim.disabled = true;
-      S.rpc('pesan_kelas', { kelas: Number(pilihan()) }).then(function (p) {
+      S.rpc('pesan_kelas', { kelas: Number(pilihan()), slug_buku: cfg.slug }).then(function (p) {
         teks = ['Halo, saya ingin menjadi anggota buku "' + cfg.buku + '".', '', 'Pesanan nomor: ' + p.no, 'Kelas: ' + NAMA[p.kelas] + ', ' + rupiah(p.harga), 'Nama: ' + akun.nama, 'Email akun: ' + akun.email, '',
           'Sudah transfer ' + rupiah(p.harga) + ' ke ' + cfg.rekening.bank + ' ' + cfg.rekening.nomor + ' a.n. ' + cfg.rekening.nama + '. Bukti transfer saya lampirkan.'].join('\n');
         hasil.hidden = false;
@@ -187,7 +171,7 @@
   (function () {
     var k = $('[data-kelola]');
     if (!k) return;
-    var kabar = $('[data-kabar]', k), mulai = 0, tunda;
+    var kabar = $('[data-kabar]', k), mulai = 0, tunda, buku = [];
     function gagal(e) { kabar.className = 'login-msg no'; kabar.textContent = pesan(e); }
     function lapor(t) { kabar.className = 'login-msg ok'; kabar.textContent = t; }
     function nomorWa(s) { var d = String(s || '').replace(/\D/g, ''); return d.charAt(0) === '0' ? '62' + d.slice(1) : d; }
@@ -204,18 +188,28 @@
     }
     function tabel(kepala, baris, kosong) {
       if (!baris.length) return el('p', kosong, { 'class': 'muted' });
-      return el('div', el('table', [el('thead', el('tr', kepala.map(function (h) { return el('th', h, { scope: 'col' }); }))), el('tbody', baris.map(function (b) { return el('tr', b.map(function (c) { return el('td', c); })); }))]), { 'class': 'ag-tabel' });
+      return el('div', el('table', [el('thead', el('tr', kepala.map(function (h) { return el('th', h, { scope: 'col' }); }))), el('tbody', baris.map(function (b) { return el('tr', b.map(function (c, i) { return el('td', c, { 'data-judul': kepala[i] }); })); }))]), { 'class': 'ag-tabel' });
     }
+    function judul(slug) { var b = buku.filter(function (x) { return x.slug === slug; })[0]; return b ? b.judul : slug; }
     function siapa(x) { return [el('strong', x.nama), el('br'), x.email, x.sekolah ? el('br') : '', x.sekolah]; }
-    function setKelas(x, n, sampai) {
-      return S.rpc('kelola_kelas', { anggota: x.id, kelas: n, sampai: sampai || null }).then(function () { lapor(x.nama + (n ? ' sekarang Kelas ' + n + '.' : ' tidak lagi memiliki buku.')); return muat(); });
+    function setKelas(x, slug, n, sampai) {
+      return S.rpc('kelola_kelas', { anggota: x.id, kelas: n, sampai: sampai || null, slug_buku: slug }).then(function () { lapor(x.nama + (n ? ' sekarang Kelas ' + n : ' tidak lagi memiliki buku') + ' (' + judul(slug) + ').'); return muat(); });
     }
     function anggota(x) {
       var kelas = el('select', [['', 'Tanpa buku'], ['2', 'Kelas 2'], ['1', 'Kelas 1']].map(function (o) { return el('option', o[1], { value: o[0] }); }), { 'aria-label': 'Kelas ' + x.nama });
-      kelas.value = x.kelas || '';
+      var pilihBuku = el('select', buku.map(function (b) { return el('option', b.judul, { value: b.slug }); }), { 'aria-label': 'Buku ' + x.nama });
       var sampai = el('input', null, { type: 'date', 'aria-label': 'Berlaku sampai (kosong = seumur hidup)', title: 'Kosong = seumur hidup' });
-      if (x.sampai) sampai.value = new Date(x.sampai).toLocaleDateString('sv');
-      var simpan = tombol('Simpan', function () { setKelas(x, Number(kelas.value) || null, sampai.value ? new Date(sampai.value + 'T23:59:59').toISOString() : null).catch(gagal); }, true);
+      // the chosen book's membership; starts at a book that this member has
+      var tampilBuku = function () {
+        var p = x.punya[pilihBuku.value] || {};
+        kelas.value = p.kelas || '';
+        sampai.value = p.sampai ? new Date(p.sampai).toLocaleDateString('sv') : '';
+      };
+      pilihBuku.value = Object.keys(x.punya)[0] || buku[0].slug;
+      pilihBuku.hidden = buku.length < 2;
+      pilihBuku.addEventListener('change', tampilBuku);
+      tampilBuku();
+      var simpan = tombol('Simpan', function () { setKelas(x, pilihBuku.value, Number(kelas.value) || null, sampai.value ? new Date(sampai.value + 'T23:59:59').toISOString() : null).catch(gagal); }, true);
       var sandi = yakin('Sandi baru', function () {
         return S.rpc('kelola_sandi', { anggota: x.id }).then(function (p) {
           sel.replaceChildren(el('code', p), el('br'), wa(x, 'Halo ' + x.nama + ', kata sandi barumu: ' + p + '\nMasuk dengan email ' + x.email + ', lalu ganti kata sandinya di halaman Akun.', 'Kirim lewat WhatsApp'));
@@ -223,15 +217,16 @@
         });
       });
       var sel = el('div', sandi);
-      return [siapa(x), [x.peran, x.provinsi].filter(Boolean).join(', '), tanggal(x.dibuat), el('div', [kelas, sampai, simpan], { 'class': 'ag-atur' }), el('div', [wa(x, 'Halo ' + x.nama + ', '), sel])];
+      return [siapa(x), [x.peran, x.provinsi].filter(Boolean).join(', '), tanggal(x.dibuat), el('div', [pilihBuku, kelas, sampai, simpan], { 'class': 'ag-atur' }), el('div', [wa(x, 'Halo ' + x.nama + ', '), sel])];
     }
     function muat() {
       return S.rpc('kelola_anggota', { cari: $('[data-cari]').value, mulai: mulai }).then(function (d) {
+        buku = d.buku;
         $('[data-isi]').hidden = false;
         $('[data-jumlah]').textContent = d.jumlah.toLocaleString('id-ID') + ' anggota terdaftar.';
         $('[data-daftar-pesanan]').replaceChildren(tabel(['Nomor', 'Pemesan', 'Pesanan', 'Tanggal', ''], d.pesanan.map(function (p) {
-          return [p.no, siapa(p), 'Kelas ' + p.kelas + ', ' + rupiah(p.harga), tanggal(p.dibuat, true), el('div', [
-            tombol('Aktifkan', function (ev) { ev.currentTarget.disabled = true; setKelas(p, p.kelas).catch(gagal); }),
+          return [p.no, siapa(p), judul(p.buku) + ', Kelas ' + p.kelas + ', ' + rupiah(p.harga), tanggal(p.dibuat, true), el('div', [
+            tombol('Aktifkan', function (ev) { ev.currentTarget.disabled = true; setKelas(p, p.buku, p.kelas).catch(gagal); }),
             yakin('Batalkan', function () { return S.rpc('kelola_batal', { pesanan: p.no }).then(muat); }), wa(p, 'Halo ' + p.nama + ', tentang pesanan nomor ' + p.no + ': ')], { 'class': 'ag-atur' })];
         }), 'Tidak ada pesanan yang menunggu.'));
         $('[data-daftar-anggota]').replaceChildren(tabel(['Anggota', 'Data', 'Terdaftar', 'Buku', ''], d.anggota.map(anggota), 'Tidak ada anggota yang cocok.'));

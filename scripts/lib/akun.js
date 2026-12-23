@@ -16,6 +16,7 @@ const path = require('path');
 const yaml = require('js-yaml');
 const { webcrypto } = require('crypto');
 const { subtle } = webcrypto;
+const { BUKU_LAMA } = require('./kelas');
 
 const ITERATIONS = 310000;
 const enc = new TextEncoder();
@@ -53,10 +54,14 @@ async function watermarkId(u) {
   return (await sha256Hex(`akun:${String(u).trim().toLowerCase()}`)).slice(0, 8).toUpperCase();
 }
 
-// keys = { k1, k2, k3 }, each a Uint8Array
-async function payloadFor(kelas, keys, who) {
-  const p = { v: 2, kelas, k2: b64(keys.k2), ...who, id: await watermarkId(who.u) };
-  if (kelas === 1) p.k1 = b64(keys.k1);
+// keys = { k3, buku: { <slug>: { k1, k2 } } }, each key a Uint8Array.
+// kelasBuku = { <slug>: 1 or 2 }: the books of this account and their class
+async function payloadFor(kelasBuku, keys, who) {
+  const p = { v: 2, kelas: Math.min(...Object.values(kelasBuku)), ...who, id: await watermarkId(who.u), buku: {} };
+  for (const [slug, kelas] of Object.entries(kelasBuku)) {
+    const k = keys.buku[slug];
+    p.buku[slug] = { kelas, k2: b64(k.k2), ...(kelas === 1 ? { k1: b64(k.k1) } : {}) };
+  }
   if (keys.k3) p.k3 = b64(keys.k3); // solutions of the problem bank
   return p;
 }
@@ -72,7 +77,7 @@ async function buildAccounts({ teachers, buyers, keys, warn }) {
     // the account after the next build (akun.js refresh)
     const salt = new Uint8Array(Buffer.from(await sha256Hex(`salt:${String(u).trim().toLowerCase()}`), 'hex').subarray(0, 16));
     const kek = await deriveKekRaw(String(pw), salt);
-    out.push(await wrapEntry(u, b64(salt), ITERATIONS, kek, await payloadFor(1, keys, { u, nama: u, peran: 'guru' })));
+    out.push(await wrapEntry(u, b64(salt), ITERATIONS, kek, await payloadFor(Object.fromEntries(Object.keys(keys.buku).map((s) => [s, 1])), keys, { u, nama: u, peran: 'guru' })));
     seen.add(String(u).trim().toLowerCase());
   }
   for (const b of buyers || []) {
@@ -82,9 +87,11 @@ async function buildAccounts({ teachers, buyers, keys, warn }) {
     const kelas = Number(b.kelas);
     if (kelas !== 1 && kelas !== 2) { warn(`account "${u}": kelas must be 1 or 2`); continue; }
     if (!b.salt || !b.kek) { warn(`account "${u}" has no password yet (salt/kek)`); continue; }
+    const buku = b.buku || BUKU_LAMA; // `buku: slug` for a buyer of another book
+    if (!keys.buku[buku]) { warn(`account "${u}": there is no book "${buku}"`); continue; }
     seen.add(u);
     const who = { u, nama: b.nama || u, sekolah: b.sekolah || '', email: b.email || '' };
-    out.push(await wrapEntry(u, b.salt, Number(b.iter) || ITERATIONS, Buffer.from(b.kek, 'base64'), await payloadFor(kelas, keys, who)));
+    out.push(await wrapEntry(u, b.salt, Number(b.iter) || ITERATIONS, Buffer.from(b.kek, 'base64'), await payloadFor({ [buku]: kelas }, keys, who)));
   }
   // the order must not reveal anything
   out.sort((a, b) => a.u.localeCompare(b.u));

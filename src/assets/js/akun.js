@@ -2,17 +2,18 @@
 //
 // assets/akun.json has one entry per account: { u: sha256("teacher:" + name), salt, iter,
 // iv, key }. The password gives, through PBKDF2, the key that opens `key`: a small JSON with
-// the class (1 or 2), the content keys of that class (k1 = solutions, k2 = paid book
-// content) and the name, school and email printed on downloaded PDFs. It is kept in this
+// `buku` (for every book of the account its class, 1 or 2, and the content keys of that class:
+// k1 = solutions, k2 = paid book content), k3 (solutions of the problem bank) and the name, school and email printed on downloaded PDFs. It is kept in this
 // browser (localStorage) until the reader logs out. See scripts/lib/akun.js.
 //
 // Members of the server (server.js) log in with their email. Their name, class and keys come
-// from the server and are kept in the same place and form, with server: 1 (kelas is missing
-// for a member without the book), so the rest of the site treats both kinds alike.
+// from the server and are kept in the same place and form, with server: 1 (`buku` is
+// empty for a member without a book), so the rest of the site treats both kinds alike.
 (function () {
   'use strict';
   var ROOT = document.body.getAttribute('data-root') || '';
   var STORE = 'pb.akun';
+  var BUKU_LAMA = 'osn-sma'; // the only book of accounts saved before there were several (lib/kelas.js)
   var enc = new TextEncoder(), dec = new TextDecoder();
   function fromB64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
   function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
@@ -26,6 +27,22 @@
   function set(a) { try { if (a) localStorage.setItem(STORE, JSON.stringify(a)); else localStorage.removeItem(STORE); } catch (e) {} }
 
   function toB64(u) { var s = ''; u = new Uint8Array(u); for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
+
+  // { slug: { kelas, sampai, k1, k2 } }
+  function buku(a) {
+    if (!a) return {};
+    if (a.buku) return a.buku;
+    var b = {};
+    if (a.kelas) b[BUKU_LAMA] = { kelas: a.kelas, sampai: a.sampai, k1: a.k1, k2: a.k2 };
+    return b;
+  }
+  // class of the account in a book; without a slug the best class in any book
+  function kelas(slug) {
+    var b = buku(get());
+    if (slug) return b[slug] ? b[slug].kelas : null;
+    return Object.keys(b).reduce(function (m, s) { return m ? Math.min(m, b[s].kelas) : b[s].kelas; }, null);
+  }
+  function isiKunci(a) { return JSON.stringify([a.k3, buku(a)]); }
 
   // the published entry of a login name (by its hash), or null
   function entryOf(uHash) {
@@ -85,13 +102,19 @@
     return a && a.server && window.PBServer ? window.PBServer.keluar() : Promise.resolve();
   }
 
-  // 'k1' (solutions) or 'k2' (paid book content) as a CryptoKey, or null
-  var keyCache = {};
-  function key(which) {
+  // 'k1' (solutions) or 'k2' (paid content) of a book, or 'k3' (solutions of the problem bank)
+  function mentah(which, slug) {
     var a = get();
-    if (!a || !a[which]) return Promise.resolve(null);
-    if (!keyCache[which]) keyCache[which] = crypto.subtle.importKey('raw', fromB64(a[which]), 'AES-GCM', false, ['decrypt']);
-    return keyCache[which];
+    return a ? (which === 'k3' ? a.k3 : (buku(a)[slug] || {})[which]) || null : null;
+  }
+  function boleh(which, slug) { return !!mentah(which, slug); }
+  // the same as a CryptoKey, or null
+  var keyCache = {};
+  function key(which, slug) {
+    var isi = mentah(which, slug), nama = which + ':' + slug;
+    if (!isi) return Promise.resolve(null);
+    if (!keyCache[nama]) keyCache[nama] = crypto.subtle.importKey('raw', fromB64(isi), 'AES-GCM', false, ['decrypt']);
+    return keyCache[nama];
   }
 
   // Take the newest keys of this account from assets/akun.json. Resolves to
@@ -104,7 +127,7 @@
     if (a.server) {
       if (!window.PBServer) return Promise.resolve('gone');
       return ambilAnggota().then(function (b) {
-        return b.k1 !== a.k1 || b.k2 !== a.k2 || b.k3 !== a.k3 ? 'new' : 'same';
+        return isiKunci(b) !== isiKunci(a) ? 'new' : 'same';
       }, function (e) { return e.kode === 'habis' || e.kode === 'masuk' ? 'gone' : 'same'; });
     }
     if (!a.kek || !a.uh) return Promise.resolve('gone'); // a login from before this version
@@ -112,7 +135,7 @@
       if (!entry || entry.salt !== a.salt) return 'gone';
       return unwrap(entry, fromB64(a.kek)).then(function (b) {
         b.uh = a.uh; b.kek = a.kek; b.salt = a.salt;
-        var changed = b.k1 !== a.k1 || b.k2 !== a.k2;
+        var changed = isiKunci(b) !== isiKunci(a);
         set(b); keyCache = {};
         return changed ? 'new' : 'same';
       }, function () { return 'gone'; });
@@ -153,10 +176,12 @@
 
   // A membership that was just switched on (or ran out) shows up without logging in again:
   // members ask the server once in a while, and always on the account and order pages.
+  // A login by user name that was saved before k3 or `buku` existed gets them here; without
+  // this the solutions of the problem bank stay closed for it.
   var segar = (function () {
     var a = get();
-    if (!a || !a.server) return Promise.resolve();
-    if (!document.querySelector('[data-akun-segar]') && Date.now() - (a.diambil || 0) < 900000) return Promise.resolve();
+    if (!a || !a.server && a.k3 && a.buku) return Promise.resolve();
+    if (a.server && !document.querySelector('[data-akun-segar]') && Date.now() - (a.diambil || 0) < 900000) return Promise.resolve();
     return refresh().then(function (r) {
       if (r === 'new') location.reload();
       else if (r === 'gone') recover();
@@ -170,10 +195,10 @@
   }
 
   window.PBAkun = {
-    STORE: STORE,
+    STORE: STORE, BUKU_LAMA: BUKU_LAMA,
     get: get, login: login, ambilAnggota: ambilAnggota, segar: segar, logout: logout, key: key, stale: stale, recover: recover, refresh: refresh, decryptText: decryptText, fromB64: fromB64,
-    kelas: function () { var a = get(); return a ? a.kelas || null : null; },
-    // label for the header
-    label: function () { var a = get(); return a ? (a.peran === 'guru' ? 'Guru' : a.kelas ? 'Kelas ' + a.kelas : 'Akun') : ''; },
+    kelas: kelas, boleh: boleh, buku: function () { return buku(get()); },
+    // label for the header: the first name (the same as SESI_AWAL in scripts/lib/templates.js)
+    label: function () { var a = get(); return a ? String(a.nama || a.u || 'Akun').trim().split(/\s+/)[0].slice(0, 14) : ''; },
   };
 })();

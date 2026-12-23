@@ -66,6 +66,29 @@ private repository needs GitHub Pro (part of the student benefits); Cloudflare P
 Settings, for example with the free plan of Brevo or Resend. Then set `email: true` under `server` in
 `site.yml`. Until then the page points to WhatsApp, and the manager's page makes a new password.
 
+## More than one book
+
+Every folder in `content/` with a `book.yml` is a book with its own price, keys, orders and
+memberships. With a second book, `buku.html` and `beli.html` become lists, each book gets
+`buku-<folder>.html` and `beli-<folder>.html`, and the account page shows all of them. In `book.yml`:
+
+```yaml
+title: Kompilasi Modul OSN Matematika SMP
+order: 2                       # place in the lists
+cover: { title: ..., subtitle: ..., year: 2027 }
+sampul: sampul.jpg             # cover picture, next to book.yml
+harga: { 1: 200000, 2: 125000 }   # without it: the price in site.yml
+gratis: [first-chapter]        # chapters open to everybody
+jual: false                    # only for a book that is free as a whole
+```
+
+The database must have the version of `supabase/skema.sql` from this change or later (step A2);
+otherwise the build stops with a message. The folder `osn-sma` stays the "first" book: accounts and
+orders from before there were several books belong to it, so do not rename it. A buyer in
+`content/akun/pembeli.yml` can get another book with `buku: <folder>`.
+
+A manager of the site can open every book without a membership.
+
 ## Daily use
 
 - **Book orders.** A member picks a class on `beli.html`; the order appears on the manager's page and

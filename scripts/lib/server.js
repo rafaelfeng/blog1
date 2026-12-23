@@ -50,14 +50,15 @@ async function ambilKunci(server, warn) {
     return null;
   }
   const k = await panggil(server.url, 'situs_kunci');
-  if (!k || !k.k1 || !k.k2 || !k.k3) throw new Error('The server has no content keys: run supabase/skema.sql again.');
+  if (!k || !k.k1 || !k.k2 || !k.k3 || !k.induk) throw new Error('The database is older than this site (a content key is missing): run supabase/skema.sql again.');
   return k;
 }
 
-function dataSinkron({ site, kontes }) {
+function dataSinkron({ site, kontes, books = [] }) {
   const harga = (site.kelas || {}).harga || {};
   return {
     pengaturan: { harga: { 1: harga[1] || 0, 2: harga[2] || 0 }, kelas_anggota_baru: site.server.kelasBaru },
+    buku: books.filter((b) => b.jual && b.jual.aktif).map((b) => ({ slug: b.slug, judul: b.cover.title, harga: b.jual.harga })),
     kontes: kontes.filter((k) => k.untukServer).map((k) => ({
       slug: k.slug, nama: k.nama, mulai: k.mulai, selesai: k.selesai, hasil: k.hasil, durasi: k.durasi, medali: k.medali, soal: k.untukServer,
     })),

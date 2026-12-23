@@ -11,6 +11,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { randomUUID } = require('crypto');
 const yaml = require('js-yaml');
 
 const tex = require('./lib/tex');
@@ -217,11 +218,13 @@ async function loadNativeBook(bookDir, meta) {
 
 // Book format: the LaTeX source of the OSN book (inti.tex + bab/*.tex).
 function loadOsnFormat(bookDir, meta, bookSlug) {
+  // a problem id is also the reader's progress mark, so ids of different books must differ
+  const awalan = bookSlug === kelasLib.BUKU_LAMA ? '' : `${bookSlug}:`;
   const { parts, problems } = loadOsnBook({ bookDir, meta, makeCtx, log });
   const byChapter = new Map();
   for (const p of problems) {
     if (!byChapter.has(p.chapter)) byChapter.set(p.chapter, []);
-    const id = `${p.chapter.slug}-${p.n}`;
+    const id = `${awalan}${p.chapter.slug}-${p.n}`;
     byChapter.get(p.chapter).push({
       id,
       slug: `soal-${p.number.replace('.', '-')}`,
@@ -248,12 +251,13 @@ function loadOsnFormat(bookDir, meta, bookSlug) {
   return parts;
 }
 
-async function loadBooks(ck, k2, site) {
+async function loadBooks(keys, site) {
   const books = [];
-  for (const dir of fs.readdirSync(CONTENT).sort()) {
+  const dirs = fs.readdirSync(CONTENT).sort().filter((d) => fs.existsSync(path.join(CONTENT, d, 'book.yml')));
+  site.banyakBuku = dirs.length > 1;
+  for (const dir of dirs) {
     const bookDir = path.join(CONTENT, dir);
     const bookYml = path.join(bookDir, 'book.yml');
-    if (!fs.existsSync(bookYml)) continue;
     const meta = yaml.load(fs.readFileSync(bookYml, 'utf8')) || {};
     const slug = slugify(dir);
     const parts = meta.format === 'osn-buku' ? loadOsnFormat(bookDir, meta, slug) : await loadNativeBook(bookDir, meta);
@@ -264,6 +268,16 @@ async function loadBooks(ck, k2, site) {
       if (m) version = m[1];
     }
     const book = { dir, source: meta.source || '', slug, title: meta.title || dir, level: meta.level || '', description: meta.description || '', order: meta.order ?? 999, version, parts };
+    book.jual = kelasLib.configBuku(site, meta);
+    // cover text and picture: `cover` and `sampul` (a file next to book.yml); the first book has them in site.yml
+    book.cover = { title: book.title, subtitle: '', ...(meta.cover || (slug === kelasLib.BUKU_LAMA ? site.cover : {})) };
+    if (meta.sampul) {
+      const f = path.join(bookDir, meta.sampul);
+      if (fs.existsSync(f)) book.sampulFile = f; else log('error', dir, `sampul: ${meta.sampul} does not exist`);
+    }
+    book.sampul = book.sampulFile ? `assets/sampul/${slug}${path.extname(meta.sampul)}` : 'assets/img/sampul.jpg';
+    const { k1: ck, k2 } = await kelasLib.kunciBuku(slug, keys);
+    book.keys = { k1: ck, k2 };
 
     // paid classes: materials, problems and hints of paid chapters are encrypted with K2
     book.kelasFiles = await kelasLib.splitBook(book, site, k2, cry.encryptText);
@@ -460,7 +474,8 @@ function writeKontes(site, daftar, now) {
 // Looks for buku-siswa.pdf / buku-guru.pdf in $BOOK_PDF_DIR, else in the book source folder
 // (where `sh build.sh` leaves them). The student edition is published as is (or, when the
 // book is sold, encrypted with K2); the teacher edition is encrypted with the solution key.
-async function publishPdfs(book, ck, k2) {
+async function publishPdfs(book) {
+  const { k1: ck, k2 } = book.keys;
   book.pdf = {};
   if (!book.source) return;
   const dirs = [process.env.BOOK_PDF_DIR && path.join(process.env.BOOK_PDF_DIR, book.dir), process.env.BOOK_PDF_DIR, path.join(CONTENT, book.dir, book.source)].filter(Boolean);
@@ -539,7 +554,9 @@ async function main() {
   const ck = await cry.makeContentKey(kunci ? kunci.k1 : process.env.CONTENT_KEY);      // K1: solutions, teacher PDF
   const k2 = await cry.makeContentKey(kunci ? kunci.k2 : process.env.CONTENT_KEY_2);    // K2: paid book content (Kelas 2)
   const k3 = site.server ? await cry.makeContentKey(kunci && kunci.k3) : ck;             // K3: solutions of the problem bank, for every member
-  const books = await loadBooks(ck, k2, site);
+  // the other books' keys are made from this one; without a server a new one per build is enough
+  const induk = site.server && kunci ? kunci.induk : randomUUID();
+  const books = await loadBooks({ k1: ck, k2, induk }, site);
   const bank = await loadBank(k3);
   site.hasBank = !!(bank && bank.published.length);
   if (bank) {
@@ -547,6 +564,7 @@ async function main() {
     site.koleksi = (bank.kol.kelompok || []).map(({ id, nama }) => ({ id, nama }));
   }
   site.bukuSlug = books.length ? books[0].slug : '';
+  site.buku = books.map((b) => ({ slug: b.slug, title: b.cover.title }));
   site.harian = loadHarian(bank);
   const now = Date.now();
   const kontes = await loadKontes(site, bank, now);
@@ -608,7 +626,7 @@ async function main() {
 
   // accounts: teachers (TEACHERS secret, Kelas 1) and buyers (content/akun/pembeli.yml)
   const buyers = akunLib.readBuyers(ROOT);
-  const wrapped = await akunLib.buildAccounts({ teachers, buyers, keys: { k1: ck.raw, k2: k2.raw, k3: k3.raw }, warn: (m) => log('warn', 'akun', m) });
+  const wrapped = await akunLib.buildAccounts({ teachers, buyers, keys: { k3: k3.raw, buku: Object.fromEntries(books.map((b) => [b.slug, { k1: b.keys.k1.raw, k2: b.keys.k2.raw }])) }, warn: (m) => log('warn', 'akun', m) });
   fs.writeFileSync(path.join(DIST, 'assets', 'akun.json'), JSON.stringify(wrapped));
   fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 
@@ -621,7 +639,7 @@ async function main() {
     write('sandi.html', anggotaTpl.sandiPage({ site }));
     write('kelola.html', anggotaTpl.kelolaPage({ site }));
     // what the deploy sends to the database (scripts/sinkron.js); never published
-    Server.tulisSinkron(ROOT, { site, kontes });
+    Server.tulisSinkron(ROOT, { site, kontes, books });
   }
   // pdf-lib (MIT): stamps the reader's name on downloaded book PDFs
   fs.copyFileSync(path.join(ROOT, 'node_modules', 'pdf-lib', 'dist', 'pdf-lib.min.js'), path.join(DIST, 'assets', 'vendor', 'pdf-lib.min.js'));
@@ -630,13 +648,20 @@ async function main() {
     fs.writeFileSync(path.join(DIST, f.rel), f.data);
   }
 
-  for (const book of books) await publishPdfs(book, ck, k2);
-  write('akun.html', site.server ? anggotaTpl.akunPage({ site, books }) : tpl.accountPage({ site, books }));
-  if (site.kelas.aktif) write('beli.html', tpl.buyPage({ site, books }));
+  for (const book of books) await publishPdfs(book);
+  for (const b of books) if (b.sampulFile) {
+    fs.mkdirSync(path.join(DIST, 'assets', 'sampul'), { recursive: true });
+    fs.copyFileSync(b.sampulFile, path.join(DIST, b.sampul));
+  }
+  write('akun.html', anggotaTpl.akunPage({ site, books }));
+  const dijual = books.filter((b) => b.jual.aktif);
+  for (const book of dijual) write(kelasLib.urlBeli(site, book.slug), tpl.buyPage({ site, book }));
+  if (site.banyakBuku && dijual.length) write('beli.html', tpl.bookListPage({ site, books: dijual, beli: true }));
   const data = bank ? writeBank(site, bank, books) : null;
   if (site.kontes) writeKontes(site, kontes, now);
   write('index.html', platformTpl.landingPage({ site, books, data }));
-  write('buku.html', tpl.bookFeaturePage({ site, books }));
+  for (const book of books) write(kelasLib.urlBuku(site, book.slug), tpl.bookFeaturePage({ site, book }));
+  if (books.length !== 1) write('buku.html', tpl.bookListPage({ site, books }));
   for (const book of books) {
     write(`${book.slug}/index.html`, tpl.bookPage({ site, book }));
     write(`${book.slug}/sumber.html`, tpl.sourcePage({ site, book }));
