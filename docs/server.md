@@ -126,6 +126,11 @@ A manager of the site can open every book without a membership.
 
 - **Other organizers.** Requests and limits of organizers who rent the site: [`rental.md`](rental.md).
 
+## Courses
+
+Classes, tutors, quizzes and reports need one more file in the SQL Editor, `supabase/kursus.sql`:
+docs/kursus.md.
+
 ## Dashboard, training plans and bookmarks
 
 `belajar.html` (days in a row, results per topic, next problems), `rencana/` (12-week plans) and
