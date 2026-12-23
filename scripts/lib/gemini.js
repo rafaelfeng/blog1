@@ -345,4 +345,4 @@ function cropPage(file, i, [y0, x0, y1, x1], out) {
   execFileSync('pdftoppm', ['-png', '-gray', '-r', '200', '-f', String(i + 1), '-l', String(i + 1), '-x', String(X), '-y', String(Y), '-W', String(w), '-H', String(h), '-singlefile', file, out.replace(/\.png$/, '')], { stdio: 'pipe' });
 }
 
-module.exports = { spent, FALLBACK_MODELS, readPdf, compileTikz, pool, readPage, drawFigure, tidyTikz, mergePage, brokenMath, clean, PROMPT, FIGURE_PROMPT, DEFAULT_MODEL, DEFAULT_FIGURE_MODEL };
+module.exports = { ask, spent, FALLBACK_MODELS, readPdf, compileTikz, pool, readPage, drawFigure, tidyTikz, mergePage, brokenMath, clean, PROMPT, FIGURE_PROMPT, DEFAULT_MODEL, DEFAULT_FIGURE_MODEL };

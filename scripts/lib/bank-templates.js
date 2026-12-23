@@ -5,6 +5,7 @@ const { escapeHtml: e } = require('./tex');
 const { layout, stars } = require('./templates');
 const Logos = require('./logos');
 const Bank = require('./bank');
+const Terjemah = require('./terjemah');
 
 const JENIS_NAMA = { isian: 'Isian', uraian: 'Uraian', 'pilihan-ganda': 'Pilihan ganda' };
 const BAHASA_NAMA = { id: 'Bahasa Indonesia', en: 'Bahasa Inggris' };
@@ -150,6 +151,7 @@ function bankProblemPage({ site, tax, p, book, chapters }) {
       ${langSwitch}
       <div class="soal-statement protectable" data-lang-pane="id">${p.statementHtml}</div>
       ${p.englishHtml ? `<div class="soal-statement soal-en protectable" data-lang-pane="en" lang="en" hidden>${p.englishHtml}</div>` : ''}
+      ${p.englishHtml && Terjemah.status(p) === 'mesin' ? '<p class="bank-credit">Diterjemahkan otomatis dan belum diperiksa. Bila ragu, baca teks aslinya lewat tombol EN.</p>' : ''}
       <p class="bank-credit">Sumber: ${s.url ? `<a href="${e(s.url)}" rel="noopener" target="_blank">${e(s.label)}</a>` : e(s.label)}. ${e(s.atribusi)}.</p>
       ${p.hintsHtml.length ? `<section class="hints">
         <div class="hints-head"><h2>Petunjuk</h2><button type="button" class="btn btn-hint" data-next-hint>Buka petunjuk 1 dari ${p.hintsHtml.length}</button></div>

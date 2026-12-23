@@ -63,13 +63,13 @@ function pdfText(file, batch, notes, boxes = {}) {
   }
 }
 
-// files changed by hand in the editor (commit "Bank soal: ubah <id>"): never replaced
+// files changed by hand in the editor (commit "Bank soal: ubah <id>") or translated: never replaced
 function editedFiles(files) {
   const out = new Set();
   for (const f of files) {
     try {
       const log = execFileSync('git', ['log', '--format=%s', '--', f], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
-      if (/^Bank soal: ubah /m.test(log)) out.add(f);
+      if (/^Bank soal: (ubah|terjemahkan) /m.test(log)) out.add(f);
     } catch { /* not a git checkout: nothing known */ }
   }
   return out;
