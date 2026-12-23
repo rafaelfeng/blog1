@@ -20,7 +20,7 @@ function config(site) {
   if (![0, 1, 2].includes(kelas)) throw new Error('site.yml kelas_anggota_baru must be 0, 1 or 2');
   const tamu = Number(site.tamu_menit || 0);
   if (!(tamu >= 0)) throw new Error('site.yml tamu_menit must be a number of minutes');
-  return { url, kunci, tamu, kelasBaru: kelas };
+  return { url, kunci, pengingat: s.pengingat === true, tamu, kelasBaru: kelas };
 }
 // the older kind of key is a JWT that names its role
 function jwtRole(k) {
@@ -54,10 +54,16 @@ async function ambilKunci(server, warn) {
   return k;
 }
 
+// today's problem, for the reminders by email (scripts/pengingat.js)
+function soalHarian({ hari, pekan }, byId) {
+  const satu = (x) => { const p = byId.get(x.id); return { id: x.id, judul: p.meta.sumber.label, tingkat: p.klas.tingkat }; };
+  return { tanggal: String(hari.tanggal), ...satu(hari), pekan: pekan && String(pekan.tanggal) === String(hari.tanggal) ? satu(pekan) : null };
+}
+
 function dataSinkron({ site, kontes, books = [] }) {
   const harga = (site.kelas || {}).harga || {};
   return {
-    pengaturan: { harga: { 1: harga[1] || 0, 2: harga[2] || 0 }, kelas_anggota_baru: site.server.kelasBaru, ...(site.sewa ? { sewa: site.sewa.paket } : {}) },
+    pengaturan: { harga: { 1: harga[1] || 0, 2: harga[2] || 0 }, kelas_anggota_baru: site.server.kelasBaru, ...(site.harian && site.harian.now.hari ? { soal_harian: soalHarian(site.harian.now, site.harian.byId) } : {}), ...(site.sewa ? { sewa: site.sewa.paket } : {}) },
     buku: books.filter((b) => b.jual && b.jual.aktif).map((b) => ({ slug: b.slug, judul: b.cover.title, harga: b.jual.harga })),
     kontes: kontes.filter((k) => k.untukServer).map((k) => ({
       slug: k.slug, nama: k.nama, mulai: k.mulai, selesai: k.selesai, hasil: k.hasil, durasi: k.durasi, medali: k.medali, soal: k.untukServer,

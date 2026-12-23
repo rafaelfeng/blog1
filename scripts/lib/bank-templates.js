@@ -6,6 +6,7 @@ const { layout, stars } = require('./templates');
 const Logos = require('./logos');
 const Bank = require('./bank');
 const Terjemah = require('./terjemah');
+const Diskusi = require('./diskusi-templates');
 const Daftar = require('../../src/assets/js/daftar');
 const Belajar = require('./belajar-templates');
 
@@ -181,9 +182,11 @@ function bankProblemPage({ site, tax, p, book, chapters }) {
       ${attributionBox(s)}
       ${site.rencana ? Belajar.panelSoal(p.pageId, rel) : ''}
       <div class="problem-actions"><button type="button" class="btn btn-ghost" data-mark-done>Tandai sudah dikerjakan</button></div>
+      ${Diskusi.tombolLapor(site)}
       ${paketNav}
-    </article>`;
-  return layout({ site, rel, title: s.label, nav: 'koleksi', bodyClass: 'problem-page bank-problem-page clean', body, skrip: site.rencana ? ['soal-saya.js'] : [] });
+    </article>
+    ${Diskusi.diskusi({ site, rel, id: p.meta.id })}`;
+  return layout({ site, rel, title: s.label, nav: 'koleksi', bodyClass: 'problem-page bank-problem-page clean', body, skrip: [...(site.rencana ? ['soal-saya.js'] : []), ...(site.server ? ['diskusi.js'] : [])] });
 }
 
 const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];

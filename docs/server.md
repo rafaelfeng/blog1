@@ -88,6 +88,8 @@ Supabase starts with 30 emails an hour for custom SMTP; Authentication → Rate 
 example on the day of a contest. **Existing accounts keep working**: Supabase marked them as confirmed
 when they were made. Their addresses were never checked, though.
 
+Discussion under problems, error reports and email reminders: [`diskusi.md`](diskusi.md).
+
 ## More than one book
 
 Every folder in `content/` with a `book.yml` is a book with its own price, keys, orders and
