@@ -1,0 +1,21 @@
+(OSP 2016) Lihat gambar di samping. Dua buah setengah lingkaran memiliki jari-jari 7 cm. Jika $AB$ adalah garis singgung lingkaran tersebut, maka luas daerah yang diarsir dalam bilangan bulat terdekat adalah ...
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.45]
+%     \fill[black!20] (0,0) rectangle (2.4,1.2);
+%     \fill[white] (0,0) -- (1.2,0) arc (0:90:1.2) -- cycle;
+%     \fill[white] (2.4,0) -- (1.2,0) arc (180:90:1.2) -- cycle;
+%     \draw (0,1.2) -- (2.4,1.2);
+%     \draw (-1.2,0) -- (3.6,0);
+%     \draw (-1.2,0) arc (180:0:1.2);
+%     \draw (1.2,0) arc (180:0:1.2);
+%     \node[above] at (0,1.2) {A};
+%     \node[above] at (2.4,1.2) {B};
+% \end{tikzpicture}
+  \begin{enumerate}[label=\alph*.]
+    \item 21
+    \item 42
+    \item 49
+    \item 54
+  \end{enumerate}

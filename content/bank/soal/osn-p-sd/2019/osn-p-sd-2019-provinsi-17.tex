@@ -1,0 +1,38 @@
+% ---
+% id: osn-p-sd-2019-provinsi-17
+% status: terbit
+% sumber:
+%   label: OSN-P SD 2019 Provinsi/17
+%   kompetisi: OSN-P SD
+%   tahun: 2019
+%   babak: Provinsi
+%   nomor: '17'
+%   negara: Indonesia
+%   atribusi: OSN-P SD 2019
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-p-sd-2005-2026/kumpulan-soal-osn-tingkat-provinsi-matematika-sd-2005--2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: en
+% asli: content/bank/masuk/2026-12-23-osn-p-sd-2005-2026/asli/osn-p-sd-2019-provinsi-17.txt
+% ---
+\begin{problem}
+In this figure $ABC$ is equilateral triangle. Sides $AC$ and $BC$ are divided into three congruent segments. If area of $ABC$ is $36 \text{ cm}^2$ then evaluate the shaded area in this figure.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+        \coordinate (A) at (0,0);
+        \coordinate (B) at (6,0);
+        \coordinate (C) at (3,5.196);
+        \coordinate (P) at (4,3.464);
+        \coordinate (Q) at (1,1.732);
+        \fill[gray!60] (A) -- (B) -- (P) -- (Q) -- cycle;
+        \draw[thick] (A) -- (B) -- (C) -- cycle;
+        \foreach \pt in {(1,1.732),(2,3.464),(5,1.732),(4,3.464)} {
+            \fill \pt circle (2.5pt);
+        }
+        \node[below left] at (A) {A};
+        \node[below right] at (B) {B};
+        \node[above] at (C) {C};
+    \end{tikzpicture}
+\end{center}
+\end{problem}

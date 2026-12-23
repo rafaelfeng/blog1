@@ -1,0 +1,20 @@
+(OSP 2012) Perhatikan gambar berikut.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.6, every node/.style={font=\small}]
+%     \draw (-3,0) -- (0,0) -- (0,3) -- (-3,3) -- cycle;
+%     \draw (0,0) -- (6,0) -- (6,6) -- (0,6) -- cycle;
+%     \draw (-3,3) -- (6,0);
+%     \node[below left] at (-3,0) {M};
+%     \node[below] at (0,0) {D};
+%     \node[below right] at (6,0) {E};
+%     \node[above] at (0,6) {A};
+%     \node[above] at (6,6) {N};
+%     \node[left] at (-3,3) {B};
+%     \node[right] at (0,3) {F};
+%     \node[left] at (0,2) {C};
+% \end{tikzpicture}
+
+Persegi BMDF dan persegi ADEN adalah dua persegi yang berbeda dengan panjang semua sisinya berupa bilangan bulat. Jika luas segitiga CDE adalah 6 , maka luas segitiga ABC adalah ....
+  \vspace{1cm}

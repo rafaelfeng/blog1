@@ -1,0 +1,38 @@
+% ---
+% id: osn-p-sd-2024-provinsi-17
+% status: tinjau
+% sumber:
+%   label: OSN-P SD 2024 Provinsi/17
+%   kompetisi: OSN-P SD
+%   tahun: 2024
+%   babak: Provinsi
+%   nomor: '17'
+%   negara: Indonesia
+%   atribusi: OSN-P SD 2024
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-p-sd-2005-2026/kumpulan-soal-osn-tingkat-provinsi-matematika-sd-2005--2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: id
+% periksa:
+%   - sumber
+% asli: content/bank/masuk/2026-12-23-osn-p-sd-2005-2026/asli/osn-p-sd-2024-provinsi-17.txt
+% catatan: Dengan pertambahan tetap, penduduk tahun 2025 menjadi 439,5 (bukan bilangan bulat). Periksa angka pada grafik asli.
+% ---
+\begin{problem}
+Perhatikan Data Kependudukan Dusun Tenteram berikut ini. Bila kecepatan pertambahan penduduk tetap, maka banyak penduduk Dusun Tenteram pada tahun 2025 adalah \ldots{} orang.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+        \node at (3,5.2) {\small Data Kependudukan Dusun Tenteram};
+        \draw[->] (0,0) -- (0,5);
+        \draw[->] (0,0) -- (7,0);
+        \node[rotate=90] at (-0.6,2.5) {\footnotesize Jumlah Penduduk};
+        \node at (3.5,-0.9) {\footnotesize Tahun};
+        \foreach \x/\yr/\val/\h in {1.5/2010/312/3.12, 3.5/2018/380/3.8, 5.5/2025/?/4.4} {
+            \draw[fill=blue!30] (\x-0.4,0) rectangle (\x+0.4,\h);
+            \node[font=\footnotesize,blue] at (\x,\h+0.25) {\val};
+            \node[font=\footnotesize] at (\x,-0.35) {\yr};
+        }
+    \end{tikzpicture}
+\end{center}
+\end{problem}

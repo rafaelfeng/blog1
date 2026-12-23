@@ -1,0 +1,13 @@
+(OSP 2011) Lengkapilah kotak-kotak di bawah ini dengan menggunakan angka-angka 1, 2, 3, dan 4, sehingga tidak ada angka yang sama dalam satu kolom, baris dan diagonalnya!
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.7]
+%     \draw[thick] (0,0) grid (5,5);
+%     \node at (3.5,4.5) {5};
+%     \node at (1.5,3.5) {5};
+%     \node at (4.5,2.5) {5};
+%     \node at (2.5,1.5) {5};
+%     \node at (0.5,0.5) {5};
+% \end{tikzpicture}
+  \vspace{1cm}

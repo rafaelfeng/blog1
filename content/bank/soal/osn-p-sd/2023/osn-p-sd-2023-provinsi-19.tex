@@ -1,0 +1,47 @@
+% ---
+% id: osn-p-sd-2023-provinsi-19
+% status: terbit
+% sumber:
+%   label: OSN-P SD 2023 Provinsi/19
+%   kompetisi: OSN-P SD
+%   tahun: 2023
+%   babak: Provinsi
+%   nomor: '19'
+%   negara: Indonesia
+%   atribusi: OSN-P SD 2023
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-p-sd-2005-2026/kumpulan-soal-osn-tingkat-provinsi-matematika-sd-2005--2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: id
+% asli: content/bank/masuk/2026-12-23-osn-p-sd-2005-2026/asli/osn-p-sd-2023-provinsi-19.txt
+% ---
+\begin{problem}
+Perhatikan petak $4 \times 4$ yang berisi angka-angka berikut.
+
+\begin{tabular}{|c|c|c|c|}
+\hline
+1 & 2 & 5 & 9 \\ \hline
+5 & 4 & 5 & 3 \\ \hline
+7 & 6 & 0 & 9 \\ \hline
+1 & 7 & 3 & 5 \\ \hline
+\end{tabular}
+
+Aris mewarnai 3 petak yang saling bersisian (memiliki dua pasang petak yang sisinya berimpit) sehingga membentuk bilangan ratusan yang habis dibagi 4. Banyak susunan berbeda yang dapat dibuat oleh Aris adalah \ldots{} Contoh 3 petak bersisian ditandai dengan warna kuning. Contoh petak yang tidak bersisian ditandai dengan warna biru
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    \draw[step=1cm] (0,0) grid (4,4);
+    \fill[yellow] (3,3) rectangle (4,4);
+    \fill[yellow] (2,2) rectangle (3,3);
+    \fill[yellow] (3,2) rectangle (4,3);
+    \fill[cyan] (0,1) rectangle (1,2);
+    \fill[cyan] (1,1) rectangle (2,2);
+    \fill[cyan] (2,0) rectangle (3,1);
+    \draw[step=1cm] (0,0) grid (4,4);
+    \node at (0.5,3.5) {1}; \node at (1.5,3.5) {2}; \node at (2.5,3.5) {5}; \node at (3.5,3.5) {9};
+    \node at (0.5,2.5) {5}; \node at (1.5,2.5) {4}; \node at (2.5,2.5) {5}; \node at (3.5,2.5) {3};
+    \node at (0.5,1.5) {7}; \node at (1.5,1.5) {6}; \node at (2.5,1.5) {0}; \node at (3.5,1.5) {9};
+    \node at (0.5,0.5) {1}; \node at (1.5,0.5) {7}; \node at (2.5,0.5) {3}; \node at (3.5,0.5) {5};
+\end{tikzpicture}
+\end{center}
+\end{problem}

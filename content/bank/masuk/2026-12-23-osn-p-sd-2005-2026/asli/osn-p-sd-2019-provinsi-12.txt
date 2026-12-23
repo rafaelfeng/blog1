@@ -1,0 +1,24 @@
+(OSP 2019) Suatu lomba diadakan untuk memperingati hari Kemerdekaan Republik Indonesia. Perlombaan tersebut adalah mengumpulkan semua bendera yang ada di pos-pos yang telah ditentukan. Setiap peserta diharuskan mengumpulkan satu bendera dari masing-masing pos. Jika setiap pos hanya bisa dilewati satu kali, maka banyak rute yang mungkin dilewati oleh peserta lomba adalah ....
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.9]
+%         \tikzset{posnode/.style={circle, draw=black, thick, minimum size=1.9cm, inner sep=1pt}}
+%         \node[posnode] (C) at (-3,3) {};
+%         \node[posnode] (D) at (3,3) {};
+%         \node[posnode] (B) at (0,0) {};
+%         \node[posnode] (M) at (-3,-3) {};
+%         \node[posnode] (A) at (3,-3) {};
+%         \draw[thick] (C) -- (D) -- (A) -- (M) -- (C);
+%         \draw[thick] (C) -- (B) -- (D);
+%         \draw[thick] (M) -- (B) -- (A);
+%         \foreach \n/\t in {C/POS C, D/POS D, B/POS B, A/POS A} {
+%             \draw[thick] (\n) ++(-0.1,0.75) -- ++(0,-0.5);
+%             \fill (\n) ++(-0.1,0.75) -- ++(0.4,-0.1) -- ++(-0.4,-0.1) -- cycle;
+%             \node[font=\scriptsize\itshape] at ([yshift=-0.5cm]\n) {\t};
+%         }
+%         \draw[thick] (M) ++(-0.1,0.75) -- ++(0,-0.5);
+%         \fill (M) ++(-0.1,0.75) -- ++(0.4,-0.1) -- ++(-0.4,-0.1) -- cycle;
+%         \node[font=\scriptsize\itshape, align=center] at ([yshift=-0.5cm]M) {Mulai/\\Berakhir};
+%     \end{tikzpicture}
+  \vspace{1cm}

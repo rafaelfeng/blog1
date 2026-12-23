@@ -1,0 +1,48 @@
+(OSP 2018) Perhatikan gambar berikut! Bilangan-bilangan pada gambar tersebut disusun menurut aturan tertentu. Nilai $x+y$ adalah ....
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[
+%       outlined/.style={circle, draw=black, fill=white, thick, inner sep=0pt, minimum size=1cm},
+%       filled/.style={circle, draw=none, fill=gray!50, inner sep=0pt, minimum size=1cm},
+%       x=1cm, y=1cm]
+%       \def\y{3}
+%       \node[outlined] at (-3,\y) {4};
+%       \node[filled]   at (-2,\y) {};
+%       \node[outlined] at (-1,\y) {2};
+%       \node[filled]   at ( 0,\y) {};
+%       \node[outlined] at ( 1,\y) {3};
+%       \node[filled]   at ( 2,\y) {};
+%       \node[outlined] at ( 3,\y) {1};
+%       \def\y{2}
+%       \node[outlined] at (-2,\y) {20};
+%       \node[filled]   at (-1,\y) {};
+%       \node[outlined] at ( 0,\y) {13};
+%       \node[filled]   at ( 1,\y) {};
+%       \node[outlined] at ( 2,\y) {10};
+%       \def\y{1}
+%       \node[outlined] at (-1,\y) {$x$};
+%       \node[filled]   at ( 0,\y) {};
+%       \node[outlined] at ( 1,\y) {269};
+%       \def\y{0}
+%       \node[filled] at (0,\y) {};
+%       \def\y{-1}
+%       \node[outlined] at (-1,\y) {704};
+%       \node[filled]   at ( 0,\y) {};
+%       \node[outlined] at ( 1,\y) {$y$};
+%       \def\y{-2}
+%       \node[outlined] at (-2,\y) {13};
+%       \node[filled]   at (-1,\y) {};
+%       \node[outlined] at ( 0,\y) {25};
+%       \node[filled]   at ( 1,\y) {};
+%       \node[outlined] at ( 2,\y) {17};
+%       \def\y{-3}
+%       \node[outlined] at (-3,\y) {2};
+%       \node[filled]   at (-2,\y) {};
+%       \node[outlined] at (-1,\y) {3};
+%       \node[filled]   at ( 0,\y) {};
+%       \node[outlined] at ( 1,\y) {4};
+%       \node[filled]   at ( 2,\y) {};
+%       \node[outlined] at ( 3,\y) {1};
+%     \end{tikzpicture}
+  \vspace{1cm}

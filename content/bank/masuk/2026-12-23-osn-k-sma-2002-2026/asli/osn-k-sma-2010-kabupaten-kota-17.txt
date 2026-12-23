@@ -1,0 +1,18 @@
+(OSK 2010) Perempat final liga Champion 2010 diikuti 8 tim yaitu A, B, C, D, E, F, G, dan H yang bertemu seperti tampak dalam undian berikut:
+
+% \begin{tikzpicture}[scale=0.85]
+% \foreach \x/\t in {0/A,1/B,2/C,3/D,4/E,5/F,6/G,7/H} {
+% \node[draw, minimum size=0.55cm, inner sep=0pt, anchor=south] (n\x) at (\x,0) {\t};
+% \draw (n\x.north) -- (\x,1);
+% }
+% \foreach \a/\b in {0/1,2/3,4/5,6/7}
+% \draw (\a,1) -- (\b,1) ({(\a+\b)/2},1) -- ({(\a+\b)/2},1.5);
+% \foreach \a/\b in {0.5/2.5,4.5/6.5}
+% \draw (\a,1.5) -- (\b,1.5) ({(\a+\b)/2},1.5) -- ({(\a+\b)/2},2);
+% \draw (1.5,2) -- (5.5,2) (3.5,2) -- (3.5,2.4);
+% \draw (3.5,2.75) ellipse (0.8 and 0.35);
+% \node at (3.5,2.75) {Juara};
+% \end{tikzpicture}
+
+Setiap tim mempunyai peluang $\frac{1}{2}$ untuk melaju ke babak berikutnya. Peluang kejadian A bertemu G di final dan pada akhirnya A juara adalah \dots
+  \vspace{1cm}

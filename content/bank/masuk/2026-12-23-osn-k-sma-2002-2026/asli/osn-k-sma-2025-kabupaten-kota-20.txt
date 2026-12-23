@@ -1,0 +1,5 @@
+(OSK 2025) Sebuah tabel terdiri atas dua baris dan 29 kolom. Tiap petak dicat hitam atau putih dengan aturan:
+  \begin{enumerate}[label=\alph*.]
+    \item Dua kolom bersebelahan tidak boleh memiliki jumlah petak hitam yang sama.
+    \item Dua bujur sangkar $2\times2$ yang tumpang-tindih pada satu kolom tidak boleh memiliki jumlah petak hitam yang sama.
+  \end{enumerate}

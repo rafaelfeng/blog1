@@ -1,0 +1,25 @@
+(OSP 2010) Persegi panjang pada gambar (a) dan gambar (b) adalah kongruen. Perbandingan luas daerah yang diarsir pada gambar (a) dan gambar (b) adalah $\ldots$.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.6]
+%     \draw[thick] (0,0) rectangle (6,3);
+%     \fill[white] (0,0) -- (2,3) -- (3,0) -- cycle;
+%     \fill[white] (3,0) -- (4,3) -- (6,0) -- cycle;
+%     \fill[gray!40] (0,0) -- (0,3) -- (2,3) -- cycle;
+%     \fill[gray!40] (3,0) -- (2,3) -- (4,3) -- cycle;
+%     \fill[gray!40] (6,0) -- (6,3) -- (4,3) -- cycle;
+%     \draw[thick] (0,0) -- (2,3) -- (3,0) -- (4,3) -- (6,0);
+%     \draw[thick] (0,0) rectangle (6,3);
+%     \node at (3,-0.7) {(a)};
+%     \begin{scope}[xshift=8cm]
+%         \draw[thick] (0,0) rectangle (6,3);
+%         \fill[white] (0,0) -- (3.6,3) -- (6,0) -- cycle;
+%         \fill[gray!40] (0,0) -- (0,3) -- (3.6,3) -- cycle;
+%         \fill[gray!40] (6,0) -- (6,3) -- (3.6,3) -- cycle;
+%         \draw[thick] (0,0) -- (3.6,3) -- (6,0);
+%         \draw[thick] (0,0) rectangle (6,3);
+%         \node at (3,-0.7) {(b)};
+%     \end{scope}
+% \end{tikzpicture}
+  \vspace{1cm}

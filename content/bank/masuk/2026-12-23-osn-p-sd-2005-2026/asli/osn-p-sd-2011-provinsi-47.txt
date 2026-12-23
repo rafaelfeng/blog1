@@ -1,0 +1,27 @@
+(OSP 2011) Perhatikan gambar berikut!
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.9]
+%     \coordinate (A) at (0,0);
+%     \coordinate (B) at (4,0);
+%     \coordinate (C) at (3,3);
+%     \draw[thick] (A) -- (B) -- (C) -- cycle;
+%     \coordinate (D) at (3.75,0.75);
+%     \coordinate (E) at (2,2);
+%     \draw[thick] (A) -- (D);
+%     \draw[thick] (E) -- (D);
+%     \node[below left] at (A) {A};
+%     \node[below right] at (B) {B};
+%     \node[above] at (C) {C};
+%     \node[right] at (D) {D};
+%     \node[left] at (E) {E};
+% \end{tikzpicture}
+
+Luas segitiga ABC = 200 cm$^2$. Panjang $BD = \frac{1}{4}BC$, Panjang $AE = \frac{2}{3}AC$. Luas segitiga ADE adalah $\ldots$ cm$^2$.
+  \begin{enumerate}[label=\alph*.]
+    \item (A) 75
+    \item (B) 97,5
+    \item (C) 100
+    \item (D) 125
+  \end{enumerate}

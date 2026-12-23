@@ -1,0 +1,23 @@
+(OSK 2005) Pada gambar berikut, $a, b, c, d$ dan $e$ berturut-turut menyatakan besar sudut pada titik-titik ujung bintang lima yang terletak pada suatu lingkaran. Jumlah $a+b+c+d+e=$ \dots
+
+% \begin{tikzpicture}[scale=0.9]
+% \draw[thick] (0,0) circle (2);
+% \coordinate (T) at (90:2);
+% \coordinate (L) at (162:2);
+% \coordinate (BL) at (234:2);
+% \coordinate (BR) at (306:2);
+% \coordinate (R) at (18:2);
+% \draw[thick] (T) -- (BL) -- (R) -- (L) -- (BR) -- cycle;
+% \node at (90:1.45) {$b$};
+% \node at (162:1.45) {$a$};
+% \node at (18:1.45) {$c$};
+% \node at (306:1.45) {$d$};
+% \node at (234:1.45) {$e$};
+% \end{tikzpicture}
+  \begin{enumerate}[label=\alph*.]
+    \item $135^{\circ}$
+    \item $180^{\circ}$
+    \item $270^{\circ}$
+    \item $360^{\circ}$
+    \item tidak dapat ditentukan dengan pasti
+  \end{enumerate}

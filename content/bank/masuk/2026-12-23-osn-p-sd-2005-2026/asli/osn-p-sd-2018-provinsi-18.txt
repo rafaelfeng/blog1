@@ -1,0 +1,35 @@
+(OSP 2018) Perhatikan gambar berikut. Segitiga $ACB, ECF, AHG$, dan $DIB$ adalah segitiga siku-siku sama kaki. Perbandingan luas daerah segitiga $ABC$ dan luas daerah yang diarsir adalah...
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.4]
+%         \coordinate (C) at (0, 0);
+%         \coordinate (B) at (0, 10);
+%         \coordinate (A) at (-10, 0);
+%         \coordinate (I) at (0, 6);
+%         \coordinate (D) at (4, 6);
+%         \coordinate (E) at (4, 0);
+%         \coordinate (F) at (0, -4);
+%         \coordinate (H) at (-6, 0);
+%         \coordinate (G) at (-6, -4);
+%         \begin{scope}[every path/.style={fill=gray!50, draw=black, thick, line join=round}]
+%             \draw (I) -- (B) -- (D) -- cycle;
+%             \draw (I) -- (C) -- (E) -- (D) -- cycle;
+%             \draw (C) -- (F) -- (E) -- cycle;
+%             \draw (H) -- (C) -- (F) -- (G) -- cycle;
+%             \draw (A) -- (H) -- (G) -- cycle;
+%         \end{scope}
+%         \draw[thick, line join=round] (A) -- (B) -- (C) -- cycle;
+%         \node[left] at (A) {A};
+%         \node[above] at (B) {B};
+%         \node[above left, inner sep=3pt] at (C) {C};
+%         \node[right] at (D) {D};
+%         \node[right] at (E) {E};
+%         \node[below] at (F) {F};
+%         \node[below] at (G) {G};
+%         \node[above, inner sep=3pt] at (H) {H};
+%         \node[left, inner sep=3pt] at (I) {I};
+%         \node[left, inner sep=4pt] at (0, 8) {10};
+%         \node[right, inner sep=4pt] at (4, 3) {6};
+%     \end{tikzpicture}
+  \vspace{1cm}

@@ -1,0 +1,47 @@
+% ---
+% id: osn-p-sd-2016-provinsi-35
+% status: terbit
+% sumber:
+%   label: OSN-P SD 2016 Provinsi/35
+%   kompetisi: OSN-P SD
+%   tahun: 2016
+%   babak: Provinsi
+%   nomor: '35'
+%   negara: Indonesia
+%   atribusi: OSN-P SD 2016
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-p-sd-2005-2026/kumpulan-soal-osn-tingkat-provinsi-matematika-sd-2005--2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: id
+% asli: content/bank/masuk/2026-12-23-osn-p-sd-2005-2026/asli/osn-p-sd-2016-provinsi-35.txt
+% ---
+\begin{problem}
+Pada gambar di samping, segitiga siku-siku $ABC$ dengan lingkaran di dalamnya yang berpusat di $O$. Jika $R$, $S$, dan $T$ adalah tiga titik pada segitiga yang menyinggung lingkaran, maka nilai dari $x^\circ + y^\circ$ adalah \ldots
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+    \coordinate (A) at (0,3.2);
+    \coordinate (C) at (-4.8,0);
+    \coordinate (B) at (2.133,0);
+    \coordinate (O) at (-0.384,1.068);
+    \draw[thick] (A) -- (C) -- (B) -- cycle;
+    \draw[thick] (O) circle (1.068);
+    \draw (O) -- +(123.7:1.068) coordinate (R);
+    \draw (O) -- +(33.7:1.068) coordinate (S);
+    \draw (O) -- +(270:1.068) coordinate (T);
+    \draw (A) ++(213.7:0.25) -- ++(303.7:0.25) -- ++(33.7:0.25);
+    \draw (O) +(123.7:0.25) arc (123.7:270:0.25);
+    \draw (O) +(-90:0.32) arc (-90:33.7:0.32);
+    \node at ($(O)+(197:0.55)$) {$x^\circ$};
+    \node at ($(O)+(-28:0.62)$) {$y^\circ$};
+    \node[above] at (A) {A};
+    \node[above left] at (R) {R};
+    \node[above right] at (S) {S};
+    \node[below] at (T) {T};
+    \node[left] at (C) {C};
+    \node[right] at (B) {B};
+    \node[above] at (O) {O};
+\end{tikzpicture}
+\end{center}
+\choices{180}{210}{240}{270}
+\end{problem}

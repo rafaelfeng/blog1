@@ -1,0 +1,31 @@
+(OSP 2017) Perhatikan gambar persegi panjang ABCD berikut. Nilai dari $2x + y$ adalah ...
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.85]
+%         \coordinate (A) at (0,4);
+%         \coordinate (B) at (7,4);
+%         \coordinate (C) at (7,0);
+%         \coordinate (D) at (0,0);
+%         \coordinate (E) at (7,2);
+%         \coordinate (F) at (1.06,0.30);
+%         \fill[gray!30] (A) -- (E) -- (D) -- cycle;
+%         \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+%         \draw[thick] (A) -- (E);
+%         \draw[thick] (D) -- (E);
+%         \draw (A) -- (F);
+%         \draw (0.98,0.62) -- (1.30,0.70) -- (1.38,0.38);
+%         \node[above left] at (A) {A};
+%         \node[above right] at (B) {B};
+%         \node[below right] at (C) {C};
+%         \node[below left] at (D) {D};
+%         \node[right] at (E) {E};
+%         \node at (1.35,3.45) {$45^\circ$};
+%         \node at (6.35,1.15) {$45$};
+%         \node at (6.35,2.85) {$y$};
+%         \node at (0.75,0.35) {$x^\circ$};
+%         \node at (6.55,3.6) {90};
+%         \node at (6.55,0.4) {90};
+%         \node at (1.5,0.75) {90};
+%     \end{tikzpicture}
+  \vspace{1cm}

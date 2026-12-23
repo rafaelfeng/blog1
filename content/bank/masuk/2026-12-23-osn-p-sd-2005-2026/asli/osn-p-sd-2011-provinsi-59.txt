@@ -1,0 +1,19 @@
+(OSP 2011) A square ABCD is drawn so that its side CD is tangent at E to the circle ABE. The ratio of the area of circle to the area of square ABCD is $\ldots$.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.8]
+%     \draw[thick] (0,0) rectangle (4,4);
+%     \draw[thick] (2,2.5) circle (2.5);
+%     \node[above left] at (0,4) {A};
+%     \node[above right] at (4,4) {B};
+%     \node[below right] at (4,0) {C};
+%     \node[below left] at (0,0) {D};
+%     \node[below] at (2,0) {E};
+% \end{tikzpicture}
+  \begin{enumerate}[label=\alph*.]
+    \item (A) $25\pi : 64$
+    \item (B) $5\pi : 8$
+    \item (C) $\sqrt{5}\pi : 2\sqrt{2}$
+    \item (D) $5 : 8$
+  \end{enumerate}

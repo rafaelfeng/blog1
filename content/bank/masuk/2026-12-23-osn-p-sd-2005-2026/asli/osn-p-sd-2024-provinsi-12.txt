@@ -1,0 +1,21 @@
+(OSP 2024) Segitiga $ABC$ siku-siku di $B$, perbandingan sisi $AB : BC = 3 : 4$. $BQ$ tegak lurus $AC$. Perbandingan luas segitiga $BCQ$ dan $ABQ$ adalah ....
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=1.1]
+%         \coordinate (A) at (0,3);
+%         \coordinate (B) at (0,0);
+%         \coordinate (C) at (4,0);
+%         \coordinate (Q) at (1.44,1.92);
+%         \draw[thick] (A) -- (B) -- (C) -- cycle;
+%         \draw[thick] (B) -- (Q);
+%         \draw (1.64,1.77) -- (1.49,1.57) -- (1.29,1.72);
+%         \foreach \p in {A,B,C,Q} {
+%             \fill (\p) circle (2pt);
+%         }
+%         \node[above] at (A) {$A$};
+%         \node[below left] at (B) {$B$};
+%         \node[right] at (C) {$C$};
+%         \node[above right] at (Q) {$Q$};
+%     \end{tikzpicture}
+  \vspace{1cm}

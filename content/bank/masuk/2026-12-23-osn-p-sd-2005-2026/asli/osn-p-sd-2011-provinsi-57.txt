@@ -1,0 +1,20 @@
+(OSP 2011) In the figure below, $\frac{3}{5}$ of the smaller circle is shaded and $\frac{5}{6}$ of the larger circle is shaded. Find the ratio of the shaded area of the larger circle to the shaded area of the smaller circle.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.8]
+%     \fill[gray!50] (0,0) circle (1);
+%     \fill[gray!50] (1.2,0) circle (1.6);
+%     \begin{scope}
+%         \clip (0,0) circle (1);
+%         \fill[white] (1.2,0) circle (1.6);
+%     \end{scope}
+%     \draw[thick] (0,0) circle (1);
+%     \draw[thick] (1.2,0) circle (1.6);
+% \end{tikzpicture}
+  \begin{enumerate}[label=\alph*.]
+    \item (A) 5 : 3
+    \item (B) 10 : 3
+    \item (C) 11 : 8
+    \item (D) 6 : 5
+  \end{enumerate}

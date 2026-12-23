@@ -1,0 +1,24 @@
+(OSP 2023) Petak-petak $A$, $B$, $C$, $D$, $E$, $F$, $G$, $H$, $I$, dan $J$ pada gambar di samping akan diisi dengan bilangan cacah berbeda sehingga jumlah bilangan dari petak-petak yang segaris adalah 19. Jika petak $D$ diisi bilangan 7 dan petak-petak yang lain diisi bilangan yang kurang dari 10, maka jumlah minimum dari bilangan pada petak $A$, $B$, dan $C$ adalah \dots.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[node distance=0cm]
+%     \tikzstyle{petak}=[draw,minimum size=0.7cm]
+%     \node[petak] (A) at (0,0) {A};
+%     \node[petak] (B) at (1.2,0) {B};
+%     \node[petak] (C) at (2.4,0) {C};
+%     \node[petak] (D) at (3.6,0) {D};
+%     \node[petak] (E) at (4.8,0) {E};
+%     \draw (A) -- (B) -- (C) -- (D) -- (E);
+%     \draw[->] (E) -- (5.9,0) node[right] {19};
+%     \node[petak] (F) at (1.2,-1.2) {F};
+%     \node[petak] (G) at (1.2,-2.4) {G};
+%     \node[petak] (H) at (1.2,-3.6) {H};
+%     \draw (B) -- (F) -- (G) -- (H);
+%     \draw[->] (H) -- (1.2,-4.5) node[below] {19};
+%     \node[petak] (I) at (3.6,-1.2) {I};
+%     \node[petak] (J) at (3.6,-2.4) {J};
+%     \draw (D) -- (I) -- (J);
+%     \draw[->] (J) -- (3.6,-3.3) node[below] {19};
+% \end{tikzpicture}
+  \vspace{1cm}

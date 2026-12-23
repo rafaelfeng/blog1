@@ -1,0 +1,15 @@
+(OSP 2010) Hitung jari-jari dari setengah lingkaran pada gambar berikut!
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.8]
+%     \coordinate (L) at (0,0);
+%     \coordinate (R) at (4,0);
+%     \coordinate (T) at (4,3);
+%     \draw[thick] (L) -- (R) -- (T) -- cycle;
+%     \draw[thick] (4,0) arc (0:180:1.5);
+%     \node[below] at (2,0) {4};
+%     \node[right] at (4,1.5) {3};
+%     \node at (1.6,2.2) {5};
+% \end{tikzpicture}
+  \vspace{1cm}

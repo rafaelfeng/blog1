@@ -1,0 +1,31 @@
+(OSP 2025) Berikut adalah data penjualan barang Fashion pada toko Amanah selama seminggu.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}
+%     \begin{axis}[
+%         ybar,
+%         enlargelimits=0.15,
+%         legend style={at={(0.5,-0.25)}, anchor=north, legend columns=5, font=\tiny},
+%         ylabel={Penjualan},
+%         symbolic x coords={Senin, Selasa, Rabu, Kamis, Jumat, Sabtu, Minggu},
+%         xtick=data,
+%         xticklabel style={font=\tiny, rotate=30, anchor=east},
+%         nodes near coords,
+%         nodes near coords align={vertical},
+%         every node near coord/.append style={font=\tiny},
+%         width=\textwidth,
+%         height=7cm,
+%         bar width=4pt
+%         ]
+%     \addplot coordinates {(Senin,10) (Selasa,12) (Rabu,8) (Kamis,6) (Jumat,10) (Sabtu,20) (Minggu,16)};
+%     \addplot coordinates {(Senin,4) (Selasa,3) (Rabu,2) (Kamis,4) (Jumat,6) (Sabtu,15) (Minggu,10)};
+%     \addplot coordinates {(Senin,4) (Selasa,6) (Rabu,8) (Kamis,7) (Jumat,6) (Sabtu,10) (Minggu,12)};
+%     \addplot coordinates {(Senin,10) (Selasa,12) (Rabu,10) (Kamis,10) (Jumat,10) (Sabtu,20) (Minggu,15)};
+%     \addplot coordinates {(Senin,8) (Selasa,6) (Rabu,8) (Kamis,12) (Jumat,10) (Sabtu,30) (Minggu,20)};
+%     \legend{Kaos, Kemeja, Gamis, Celana, Kerudung}
+%     \end{axis}
+%     \end{tikzpicture}
+
+Diketahui harga kaos, kemeja dan celana sama, harga kaos 5000 lebih mahal dari harga kerudung dan harga gamis dua kali harga kemeja. Penjualan kerudung seminggu tersebut adalah 5.170.000, maka selama satu minggu hasil penjualan barang Fashion toko Amanah adalah...rupiah.
+  \vspace{1cm}

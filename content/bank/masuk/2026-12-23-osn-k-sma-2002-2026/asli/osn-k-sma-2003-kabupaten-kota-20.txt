@@ -1,0 +1,16 @@
+(OSK 2003) Misalkan $a, b, c, d, e, f, g, h, i$ menyatakan bilangan-bilangan bulat positif berbeda yang kurang dari atau sama dengan sembilan. Jika jumlah setiap tiga bilangan dalam setiap lingkaran bernilai sama, berapakah nilai $a+d+g$?
+
+% \begin{tikzpicture}
+% \def\R{2.2}
+% \def\r{1.05}
+% \foreach \ang in {90,50,10,-30,-70,-110,-150,170,130} {
+% \draw (\ang:\R) circle (\r);
+% }
+% \foreach \ang/\num in {90/1,50/9,10/8,-30/7,-70/6,-110/5,-150/4,170/3,130/2} {
+% \node[red] at (\ang:{\R+0.55}) {\num};
+% }
+% \foreach \ang/\ltr in {70/i,30/h,-10/g,-50/f,-90/e,-130/d,-170/c,150/b,110/a} {
+% \node[blue] at (\ang:\R) {\ltr};
+% }
+% \end{tikzpicture}
+  \vspace{1cm}

@@ -1,0 +1,15 @@
+(OSP 2015) Diameter lingkaran pada gambar di bawah adalah 10 satuan. Keliling bangun yang dibatasi garis tebal adalah ... satuan.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.9]
+%     \draw[thin] (0,0) circle (2.83);
+%     \draw[thin] (-2,-2) grid (2,2);
+%     \draw[very thick] (0,2) -- (-2,0) -- (-1,-1) -- (0,0) -- (1,-1) -- (2,0) -- cycle;
+% \end{tikzpicture}
+  \begin{enumerate}[label=\alph*.]
+    \item 8
+    \item 16
+    \item 20
+    \item 25
+  \end{enumerate}

@@ -1,0 +1,51 @@
+% ---
+% id: osn-p-sd-2018-provinsi-17
+% status: terbit
+% sumber:
+%   label: OSN-P SD 2018 Provinsi/17
+%   kompetisi: OSN-P SD
+%   tahun: 2018
+%   babak: Provinsi
+%   nomor: '17'
+%   negara: Indonesia
+%   atribusi: OSN-P SD 2018
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-p-sd-2005-2026/kumpulan-soal-osn-tingkat-provinsi-matematika-sd-2005--2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: id
+% asli: content/bank/masuk/2026-12-23-osn-p-sd-2005-2026/asli/osn-p-sd-2018-provinsi-17.txt
+% ---
+\begin{problem}
+Tentukan luas daerah yang diarsir (Gunakan $\pi=22/7$).
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+        \fill[gray!60] (0,0) rectangle (28,7);
+        \fill[white] (0,0) arc(180:0:7) -- cycle;
+        \fill[white] (14,0) arc(180:0:7) -- cycle;
+        \begin{scope}
+            \clip (0,7) rectangle (28,14);
+            \fill[gray!60] (0,7) circle (7);
+            \fill[gray!60] (14,7) circle (7);
+            \fill[gray!60] (28,7) circle (7);
+        \end{scope}
+        \begin{scope}
+            \clip (0,7) rectangle (28,14);
+            \fill[white] (0,10.5) circle (3.5);
+            \fill[white] (14,10.5) circle (3.5);
+            \fill[white] (28,10.5) circle (3.5);
+        \end{scope}
+        \draw[thick] (0,0) rectangle (28,14);
+        \draw[thick] (0,0) arc(180:0:7);
+        \draw[thick] (14,0) arc(180:0:7);
+        \begin{scope}
+            \clip (0,7) rectangle (28,14);
+            \draw[thick] (0,7) circle (7);
+            \draw[thick] (14,7) circle (7);
+            \draw[thick] (28,7) circle (7);
+        \end{scope}
+        \node[left] at (0,7) {14 cm};
+        \node[below] at (14,0) {28 cm};
+    \end{tikzpicture}
+\end{center}
+\end{problem}

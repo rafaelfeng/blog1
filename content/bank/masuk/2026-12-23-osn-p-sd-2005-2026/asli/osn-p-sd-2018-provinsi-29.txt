@@ -1,0 +1,32 @@
+(OSP 2018) Susunlah angka 1, 2, 3, 4 pada petak berwarna putih sehingga setiap baris dan setiap kolom tidak memuat angka yang sama. Banyaknya susunan yang dapat dibentuk dengan ketentuan tersebut adalah .... cara.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.7]
+%         \begin{scope}[shift={(0,4.5)}]
+%             \fill[gray!70] (0,2) rectangle (1,3);
+%             \fill[gray!70] (3,2) rectangle (4,3);
+%             \fill[gray!70] (1,1) rectangle (2,2);
+%             \fill[gray!70] (0,0) rectangle (1,1);
+%             \fill[gray!70] (3,0) rectangle (4,1);
+%             \draw[step=1cm, thin, black] (0,0) grid (4,3);
+%             \node at (2.5, 1.5) {3};
+%         \end{scope}
+%         \node[anchor=west] at (-4.5, 4) {Sebagai contoh};
+%         \begin{scope}[shift={(0,0)}]
+%             \fill[gray!70] (0,2) rectangle (1,3);
+%             \fill[gray!70] (3,2) rectangle (4,3);
+%             \fill[gray!70] (1,1) rectangle (2,2);
+%             \fill[gray!70] (0,0) rectangle (1,1);
+%             \fill[gray!70] (3,0) rectangle (4,1);
+%             \draw[step=1cm, thin, black] (0,0) grid (4,3);
+%             \node at (1.5, 2.5) {2};
+%             \node at (2.5, 2.5) {1};
+%             \node at (0.5, 1.5) {2};
+%             \node at (2.5, 1.5) {3};
+%             \node at (3.5, 1.5) {1};
+%             \node at (1.5, 0.5) {3};
+%             \node at (2.5, 0.5) {4};
+%         \end{scope}
+%     \end{tikzpicture}
+  \vspace{1cm}

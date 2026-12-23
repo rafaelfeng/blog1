@@ -1,0 +1,17 @@
+(OSP 2024) Perhatikan Data Kependudukan Dusun Tenteram berikut ini. Bila kecepatan pertambahan penduduk tetap, maka banyak penduduk Dusun Tenteram pada tahun 2025 adalah ... orang.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.9]
+%         \node at (3,5.2) {\small Data Kependudukan Dusun Tenteram};
+%         \draw[->] (0,0) -- (0,5);
+%         \draw[->] (0,0) -- (7,0);
+%         \node[rotate=90] at (-0.6,2.5) {\footnotesize Jumlah Penduduk};
+%         \node at (3.5,-0.9) {\footnotesize Tahun};
+%         \foreach \x/\yr/\val/\h in {1.5/2010/312/3.12, 3.5/2018/380/3.8, 5.5/2025/?/4.4} {
+%             \draw[fill=blue!30] (\x-0.4,0) rectangle (\x+0.4,\h);
+%             \node[font=\footnotesize,blue] at (\x,\h+0.25) {\val};
+%             \node[font=\footnotesize] at (\x,-0.35) {\yr};
+%         }
+%     \end{tikzpicture}
+  \vspace{1cm}

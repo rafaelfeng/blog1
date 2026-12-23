@@ -1,0 +1,36 @@
+% ---
+% id: osn-k-sma-2003-kabupaten-kota-20
+% status: terbit
+% sumber:
+%   label: OSN-K SMA 2003 Kabupaten/Kota/20
+%   kompetisi: OSN-K SMA
+%   tahun: 2003
+%   babak: Kabupaten/Kota
+%   nomor: '20'
+%   negara: Indonesia
+%   atribusi: OSN-K SMA 2003
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-k-sma-2002-2026/kumpulan-soal-osn-k-matematika-sma-2002-2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: id
+% asli: content/bank/masuk/2026-12-23-osn-k-sma-2002-2026/asli/osn-k-sma-2003-kabupaten-kota-20.txt
+% ---
+\begin{problem}
+Misalkan $a, b, c, d, e, f, g, h, i$ menyatakan bilangan-bilangan bulat positif berbeda yang kurang dari atau sama dengan sembilan. Jika jumlah setiap tiga bilangan dalam setiap lingkaran bernilai sama, berapakah nilai $a+d+g$?
+\begin{center}
+\begin{tikzpicture}
+\def\R{2.2}
+\def\r{1.05}
+\foreach \ang in {90,50,10,-30,-70,-110,-150,170,130} {
+\draw (\ang:\R) circle (\r);
+}
+\foreach \ang/\num in {90/1,50/9,10/8,-30/7,-70/6,-110/5,-150/4,170/3,130/2} {
+\node[red] at (\ang:{\R+0.55}) {\num};
+}
+\foreach \ang/\ltr in {70/i,30/h,-10/g,-50/f,-90/e,-130/d,-170/c,150/b,110/a} {
+\node[blue] at (\ang:\R) {\ltr};
+}
+\end{tikzpicture}
+\end{center}
+\end{problem}

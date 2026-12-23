@@ -1,0 +1,38 @@
+% ---
+% id: osn-p-sd-2026-provinsi-20
+% status: terbit
+% sumber:
+%   label: OSN-P SD 2026 Provinsi/20
+%   kompetisi: OSN-P SD
+%   tahun: 2026
+%   babak: Provinsi
+%   nomor: '20'
+%   negara: Indonesia
+%   atribusi: OSN-P SD 2026
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-p-sd-2005-2026/kumpulan-soal-osn-tingkat-provinsi-matematika-sd-2005--2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: id
+% asli: content/bank/masuk/2026-12-23-osn-p-sd-2005-2026/asli/osn-p-sd-2026-provinsi-20.txt
+% ---
+\begin{problem}
+Titik-titik pada graf di bawah ini akan diwarnai dengan warna Merah, Biru, dan Hijau. Jika tidak boleh ada warna yang sama yang dihubungkan secara langsung oleh garis, berapa banyak cara mewarnainya?
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+        \coordinate (L) at (0,0);
+        \coordinate (LC) at (1.5,0);
+        \coordinate (T) at (3,1.2);
+        \coordinate (B) at (3,-1.2);
+        \coordinate (RC) at (4.5,0);
+        \coordinate (R) at (6,0);
+        \draw[thick] (L) -- (LC) -- (T) -- (B) -- (LC);
+        \draw[thick] (T) -- (B);
+        \draw[thick] (T) -- (RC) -- (B);
+        \draw[thick] (RC) -- (R);
+        \foreach \p in {L,LC,T,B,RC,R} {
+            \draw[fill=white,thick] (\p) circle (3pt);
+        }
+    \end{tikzpicture}
+\end{center}
+\end{problem}

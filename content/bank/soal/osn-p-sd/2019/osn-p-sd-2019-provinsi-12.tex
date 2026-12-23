@@ -1,0 +1,42 @@
+% ---
+% id: osn-p-sd-2019-provinsi-12
+% status: terbit
+% sumber:
+%   label: OSN-P SD 2019 Provinsi/12
+%   kompetisi: OSN-P SD
+%   tahun: 2019
+%   babak: Provinsi
+%   nomor: '12'
+%   negara: Indonesia
+%   atribusi: OSN-P SD 2019
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-p-sd-2005-2026/kumpulan-soal-osn-tingkat-provinsi-matematika-sd-2005--2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: id
+% asli: content/bank/masuk/2026-12-23-osn-p-sd-2005-2026/asli/osn-p-sd-2019-provinsi-12.txt
+% ---
+\begin{problem}
+Suatu lomba diadakan untuk memperingati hari Kemerdekaan Republik Indonesia. Perlombaan tersebut adalah mengumpulkan semua bendera yang ada di pos-pos yang telah ditentukan. Setiap peserta diharuskan mengumpulkan satu bendera dari masing-masing pos. Jika setiap pos hanya bisa dilewati satu kali, maka banyak rute yang mungkin dilewati oleh peserta lomba adalah \ldots
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+        \tikzset{posnode/.style={circle, draw=black, thick, minimum size=1.9cm, inner sep=1pt}}
+        \node[posnode] (C) at (-3,3) {};
+        \node[posnode] (D) at (3,3) {};
+        \node[posnode] (B) at (0,0) {};
+        \node[posnode] (M) at (-3,-3) {};
+        \node[posnode] (A) at (3,-3) {};
+        \draw[thick] (C) -- (D) -- (A) -- (M) -- (C);
+        \draw[thick] (C) -- (B) -- (D);
+        \draw[thick] (M) -- (B) -- (A);
+        \foreach \n/\t in {C/POS C, D/POS D, B/POS B, A/POS A} {
+            \draw[thick] (\n) ++(-0.1,0.75) -- ++(0,-0.5);
+            \fill (\n) ++(-0.1,0.75) -- ++(0.4,-0.1) -- ++(-0.4,-0.1) -- cycle;
+            \node[font=\scriptsize\itshape] at ([yshift=-0.5cm]\n) {\t};
+        }
+        \draw[thick] (M) ++(-0.1,0.75) -- ++(0,-0.5);
+        \fill (M) ++(-0.1,0.75) -- ++(0.4,-0.1) -- ++(-0.4,-0.1) -- cycle;
+        \node[font=\scriptsize\itshape, align=center] at ([yshift=-0.5cm]M) {Mulai/\\Berakhir};
+    \end{tikzpicture}
+\end{center}
+\end{problem}

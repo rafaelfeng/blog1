@@ -1,0 +1,19 @@
+(OSP 2016) Pada gambar berikut, panjang AB = BC = AD = DC. Berapakah besar sudut CAD?
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.7, every node/.style={font=\small}]
+%     \draw (0,2.5) -- (-1.5,0) -- (0,-2.5) -- (1.5,0) -- cycle;
+%     \draw[dashed] (0,2.5) -- (0,-2.5);
+%     \draw (-0.375,1.875) -- (-0.75,1.5) -- (-0.375,1.125);
+%     \draw (0.375,1.875) -- (0.75,1.5) -- (0.375,1.125);
+%     \draw (-0.375,-1.875) -- (-0.75,-1.5) -- (-0.375,-1.125);
+%     \draw (0.375,-1.875) -- (0.75,-1.5) -- (0.375,-1.125);
+%     \draw (-1.5,0) ++(100:0.7) arc (100:260:0.7);
+%     \node[left] at (-2.1,0.35) {$250^\circ$};
+%     \node[above] at (0,2.5) {A};
+%     \node[left] at (-1.5,0) {B};
+%     \node[below] at (0,-2.5) {C};
+%     \node[right] at (1.5,0) {D};
+% \end{tikzpicture}
+  \vspace{1cm}

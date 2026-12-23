@@ -1,0 +1,16 @@
+(OSP 2007) Gambar di samping menunjukkan segi-6 beraturan dengan 2 diagonal. Jika seluruh diagonal digambarkan maka segi-6 beraturan tersebut akan terbagi dalam berapa bidang?
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.9]
+%     \coordinate (V0) at (90:2);
+%     \coordinate (V1) at (30:2);
+%     \coordinate (V2) at (-30:2);
+%     \coordinate (V3) at (-90:2);
+%     \coordinate (V4) at (-150:2);
+%     \coordinate (V5) at (150:2);
+%     \draw[thick] (V0) -- (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- cycle;
+%     \draw[thick] (V0) -- (V3);
+%     \draw[thick] (V0) -- (V4);
+% \end{tikzpicture}
+  \vspace{1cm}

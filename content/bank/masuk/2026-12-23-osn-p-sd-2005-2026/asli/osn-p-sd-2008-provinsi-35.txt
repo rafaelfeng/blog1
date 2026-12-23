@@ -1,0 +1,16 @@
+(OSP 2008) The length of the shortest trip from A to B along the edges of the cube shown is the length of 3 edges. How many different 3-edge trips are there from A to B?
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.7]
+%     \draw (0,0,0) -- (3,0,0) -- (3,0,2) -- (0,0,2) -- cycle;
+%     \draw (0,2,0) -- (3,2,0) -- (3,2,2) -- (0,2,2) -- cycle;
+%     \draw (0,0,0) -- (0,2,0);
+%     \draw (3,0,0) -- (3,2,0);
+%     \draw (3,0,2) -- (3,2,2);
+%     \draw (0,0,2) -- (0,2,2);
+%     \draw[dashed] (0,0,0) -- (0,2,0);
+%     \node[below left] at (0,0,0) {A};
+%     \node[above right] at (3,2,2) {B};
+% \end{tikzpicture}
+  \vspace{1cm}

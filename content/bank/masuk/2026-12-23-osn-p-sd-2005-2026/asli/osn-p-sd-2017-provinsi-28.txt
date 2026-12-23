@@ -1,0 +1,17 @@
+(OSP 2017) Mahatma menyusun kartu-kartu bilangan seperti berikut:
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.8, every node/.style={draw, minimum width=0.9cm, minimum height=0.7cm, font=\small}]
+%         \node at (0,4) {1};
+%         \node at (-0.5,3) {2}; \node at (0.5,3) {3};
+%         \node at (-1,2) {3}; \node at (0,2) {4}; \node at (1,2) {5};
+%         \node at (-1.5,1) {4}; \node at (-0.5,1) {5}; \node at (0.5,1) {6}; \node at (1.5,1) {7};
+%         \node[draw=none] at (0,0) {$\vdots$};
+%         \node at (-2.5,-1) {99}; \node at (-1.5,-1) {100}; \node at (-0.5,-1) {101}; \node at (0.5,-1) {102};
+%         \node[draw=none] at (1.5,-1) {$\cdots$};
+%         \node at (2.5,-1) {197};
+%     \end{tikzpicture}
+
+Banyaknya kartu bilangan 80 yang digunakan oleh Mahatma untuk membuat susunan tersebut adalah ... kartu.
+  \vspace{1cm}

@@ -1,0 +1,19 @@
+(OSP 2007) Berapa banyak segitiga yang terdapat pada gambar di bawah ini!
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.8]
+%     \coordinate (T) at (0,3.6);
+%     \coordinate (L) at (-3,0);
+%     \coordinate (R) at (3,0);
+%     \draw[thick] (T) -- (L) -- (R) -- cycle;
+%     \coordinate (P1) at (-2,1.2);
+%     \coordinate (P2) at (-1,2.4);
+%     \coordinate (Q1) at (2,1.2);
+%     \coordinate (Q2) at (1,2.4);
+%     \draw[thick] (L) -- (Q1);
+%     \draw[thick] (L) -- (Q2);
+%     \draw[thick] (R) -- (P1);
+%     \draw[thick] (R) -- (P2);
+% \end{tikzpicture}
+  \vspace{1cm}

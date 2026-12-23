@@ -1,0 +1,18 @@
+(OSP 2023) Ari mencari kata KAKAK yang ada pada petak $7\times7$ berikut. Kata KAKAK yang dicari hanya pada garis mendatar (boleh dari kanan ke kiri atau sebaliknya) atau tegak (boleh dari atas ke bawah atau sebaliknya). Paling banyak kata KAKAK yang bisa diperoleh Ari adalah \dots.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.65]
+%     \draw[step=1cm,thick] (0,0) grid (7,7);
+%     \foreach \r in {0,...,6} {
+%         \foreach \c in {0,...,6} {
+%             \pgfmathtruncatemacro{\s}{mod(\r+\c,2)}
+%             \ifnum\s=0
+%                 \node at (\c+0.5,6.5-\r) {\textbf{K}};
+%             \else
+%                 \node at (\c+0.5,6.5-\r) {\textbf{A}};
+%             \fi
+%         }
+%     }
+% \end{tikzpicture}
+  \vspace{1cm}

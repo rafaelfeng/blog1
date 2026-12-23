@@ -1,0 +1,34 @@
+% ---
+% id: osn-p-sd-2008-provinsi-35
+% status: terbit
+% sumber:
+%   label: OSN-P SD 2008 Provinsi/35
+%   kompetisi: OSN-P SD
+%   tahun: 2008
+%   babak: Provinsi
+%   nomor: '35'
+%   negara: Indonesia
+%   atribusi: OSN-P SD 2008
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-p-sd-2005-2026/kumpulan-soal-osn-tingkat-provinsi-matematika-sd-2005--2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: en
+% asli: content/bank/masuk/2026-12-23-osn-p-sd-2005-2026/asli/osn-p-sd-2008-provinsi-35.txt
+% ---
+\begin{problem}
+The length of the shortest trip from A to B along the edges of the cube shown is the length of 3 edges. How many different 3-edge trips are there from A to B?
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+    \draw (0,0,0) -- (3,0,0) -- (3,0,2) -- (0,0,2) -- cycle;
+    \draw (0,2,0) -- (3,2,0) -- (3,2,2) -- (0,2,2) -- cycle;
+    \draw (0,0,0) -- (0,2,0);
+    \draw (3,0,0) -- (3,2,0);
+    \draw (3,0,2) -- (3,2,2);
+    \draw (0,0,2) -- (0,2,2);
+    \draw[dashed] (0,0,0) -- (0,2,0);
+    \node[below left] at (0,0,0) {A};
+    \node[above right] at (3,2,2) {B};
+\end{tikzpicture}
+\end{center}
+\end{problem}

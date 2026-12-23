@@ -1,0 +1,24 @@
+(OSP 2015) Dua buah gambar di bawah ini adalah juring bangun untuk kubus yang sama. Huruf yang ditandai dengan tanda tanya (?) adalah ....
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.55, every node/.style={font=\small}]
+%     \draw (0,2) rectangle +(1,1) node[midway] {D};
+%     \draw (-1,1) rectangle +(1,1) node[midway] {B};
+%     \draw (0,1) rectangle +(1,1) node[midway] {C};
+%     \draw (1,1) rectangle +(1,1) node[midway] {E};
+%     \draw (2,1) rectangle +(1,1) node[midway] {F};
+%     \draw (-1,0) rectangle +(1,1) node[midway] {A};
+%     \draw (5,2) rectangle +(1,1) node[midway] {\rotatebox{90}{F}};
+%     \draw (4,1) rectangle +(1,1);
+%     \draw (5,1) rectangle +(1,1);
+%     \draw (6,1) rectangle +(1,1) node[midway] {D};
+%     \draw (7,1) rectangle +(1,1) node[midway] {?};
+%     \draw (7,0) rectangle +(1,1);
+% \end{tikzpicture}
+  \begin{enumerate}[label=\alph*.]
+    \item C
+    \item A
+    \item B
+    \item E
+  \end{enumerate}

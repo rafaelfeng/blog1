@@ -1,0 +1,41 @@
+% ---
+% id: osn-p-sd-2010-provinsi-48
+% status: terbit
+% sumber:
+%   label: OSN-P SD 2010 Provinsi/48
+%   kompetisi: OSN-P SD
+%   tahun: 2010
+%   babak: Provinsi
+%   nomor: '48'
+%   negara: Indonesia
+%   atribusi: OSN-P SD 2010
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-p-sd-2005-2026/kumpulan-soal-osn-tingkat-provinsi-matematika-sd-2005--2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: en
+% asli: content/bank/masuk/2026-12-23-osn-p-sd-2005-2026/asli/osn-p-sd-2010-provinsi-48.txt
+% ---
+\begin{problem}
+Suppose OB and OA are diameters of the semicircle and OB = OA = 3 cm. $\angle$BOA is a right angle. A and B are two points on the circumference of circle of radius OA. Find the area of the shaded region in cm$^2$.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    \coordinate (O) at (0,0);
+    \coordinate (B) at (-3,0);
+    \coordinate (A) at (0,3);
+    \fill[gray!40] (O) arc (0:180:1.5) -- cycle;
+    \fill[gray!40] (A) arc (90:270:1.5) -- cycle;
+    \fill[white] (O) arc (0:90:1.5) arc (180:270:1.5) -- cycle;
+    \draw[thick] (O) -- (B);
+    \draw[thick] (O) -- (A);
+    \draw[thick] (O) arc (0:180:1.5);
+    \draw[thick] (A) arc (90:270:1.5);
+    \draw[thick] (A) arc (90:180:3);
+    \node[below left] at (B) {B};
+    \node[below] at (-1.5,-0.35) {3 cm};
+    \node[above right] at (A) {A};
+    \node[right] at (0.35,1.5) {3 cm};
+    \node[below right] at (O) {O};
+\end{tikzpicture}
+\end{center}
+\end{problem}

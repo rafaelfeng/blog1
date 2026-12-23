@@ -1,0 +1,16 @@
+(OSP 2007) Tentukan luas daerah yang diarsir pada gambar di bawah ini.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.6]
+%     \fill[gray!60] (0,0) rectangle (10,10);
+%     \fill[white] (0,10) -- (6.5,10) .. controls (4,9) and (1,8) .. (0,5) -- cycle;
+%     \fill[white] (10,5) arc (90:180:5) -- (10,0) -- cycle;
+%     \draw[thick] (6.5,10) .. controls (4,9) and (1,8) .. (0,5);
+%     \draw[thick] (10,5) arc (90:180:5);
+%     \draw[thick,dashed] (0,0) rectangle (10,10);
+%     \draw[thick,<->] (0,11) -- (10,11) node[midway,above] {10 cm};
+%     \draw[thick,<->] (-1,5) -- (-1,10) node[midway,left] {5 cm};
+%     \draw[thick,<->] (11,0) -- (11,-5) node[midway,right] {5 cm};
+% \end{tikzpicture}
+  \vspace{1cm}

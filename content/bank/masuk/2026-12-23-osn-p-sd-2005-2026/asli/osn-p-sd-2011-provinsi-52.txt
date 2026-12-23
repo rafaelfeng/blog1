@@ -1,0 +1,19 @@
+(OSP 2011) Garis EB membagi trapesium ABCD menjadi 2 bagian yang sama luasnya. Jika AE:ED = 5:3, maka AB:DC = $\ldots$?
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.9]
+%     \coordinate (A) at (0,0);
+%     \coordinate (B) at (8,0);
+%     \coordinate (C) at (6,4);
+%     \coordinate (D) at (2,4);
+%     \coordinate (E) at (1.25,2.5);
+%     \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+%     \draw[thick] (E) -- (B);
+%     \node[below left] at (A) {A};
+%     \node[below right] at (B) {B};
+%     \node[above right] at (C) {C};
+%     \node[above left] at (D) {D};
+%     \node[left] at (E) {E};
+% \end{tikzpicture}
+  \vspace{1cm}

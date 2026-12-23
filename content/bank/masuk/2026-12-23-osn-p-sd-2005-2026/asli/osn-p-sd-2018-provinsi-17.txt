@@ -1,0 +1,33 @@
+(OSP 2018) Tentukan luas daerah yang diarsir (Gunakan $\pi=22/7$).
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.35]
+%         \fill[gray!60] (0,0) rectangle (28,7);
+%         \fill[white] (0,0) arc(180:0:7) -- cycle;
+%         \fill[white] (14,0) arc(180:0:7) -- cycle;
+%         \begin{scope}
+%             \clip (0,7) rectangle (28,14);
+%             \fill[gray!60] (0,7) circle (7);
+%             \fill[gray!60] (14,7) circle (7);
+%             \fill[gray!60] (28,7) circle (7);
+%         \end{scope}
+%         \begin{scope}
+%             \clip (0,7) rectangle (28,14);
+%             \fill[white] (0,10.5) circle (3.5);
+%             \fill[white] (14,10.5) circle (3.5);
+%             \fill[white] (28,10.5) circle (3.5);
+%         \end{scope}
+%         \draw[thick] (0,0) rectangle (28,14);
+%         \draw[thick] (0,0) arc(180:0:7);
+%         \draw[thick] (14,0) arc(180:0:7);
+%         \begin{scope}
+%             \clip (0,7) rectangle (28,14);
+%             \draw[thick] (0,7) circle (7);
+%             \draw[thick] (14,7) circle (7);
+%             \draw[thick] (28,7) circle (7);
+%         \end{scope}
+%         \node[left] at (0,7) {14 cm};
+%         \node[below] at (14,0) {28 cm};
+%     \end{tikzpicture}
+  \vspace{1cm}

@@ -1,0 +1,27 @@
+(OSP 2019) Perhatikan gambar berikut:
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.7]
+%         \draw[step=0.5cm, gray!50, thin] (-1,-1) grid (6,4.5);
+%         \draw[thick, ->] (-1,0) -- (6,0);
+%         \draw[thick, ->] (0,-1) -- (0,4.5);
+%         \foreach \x in {0,1,2,3,4,5} {
+%             \node[below, font=\small] at (\x,0) {\x};
+%         }
+%         \foreach \y in {1,2,3,4} {
+%             \node[left, font=\small] at (0,\y) {\y};
+%         }
+%         \draw[very thick] (0,0) -- (0,3) -- (4,3) -- (4,0);
+%         \fill (0,0) circle (3pt);
+%         \fill (0,3) circle (3pt);
+%         \fill (4,3) circle (3pt);
+%         \fill (4,0) circle (3pt);
+%         \node[right, font=\small] at (0,0) {O = (0, 0)};
+%         \node[right, font=\small] at (0,3) {A = (0, 3)};
+%         \node[right, font=\small] at (4,3) {B = (4, 3)};
+%         \node[right, font=\small] at (4,0) {C = (4, 0)};
+%     \end{tikzpicture}
+
+Bila titik A, B dan C digeser ke kanan 2 satuan dilanjutkan digeser ke bawah 1 satuan sehingga menjadi titik $A', B'$ dan $C'$, gambarkan serta hitung luas daerah segiempat $OA'B'C'$.
+  \vspace{1cm}

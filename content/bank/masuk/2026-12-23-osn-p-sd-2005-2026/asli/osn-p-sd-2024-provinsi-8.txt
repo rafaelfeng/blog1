@@ -1,0 +1,18 @@
+(OSP 2024) Sebelas persegi panjang kecil ukuran sama ditempel pada kertas berbentuk persegi panjang dengan ukuran $10 \times 15$ seperti tampak pada gambar. Luas daerah persegi panjang yang tidak ditempel adalah ....
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.42]
+%         \draw[thick] (0,0) rectangle (10,15);
+%         \foreach \y in {0,3,6,9,12} {
+%             \draw[fill=gray!40] (0,\y) rectangle (4,\y+3);
+%         }
+%         \foreach \x in {4,7} {
+%             \foreach \y in {3,7,11} {
+%                 \draw[fill=gray!40] (\x,\y) rectangle (\x+3,\y+4);
+%             }
+%         }
+%         \draw[<->] (0,15.7) -- (10,15.7) node[midway,above,font=\footnotesize] {10 cm};
+%         \draw[<->] (-0.7,0) -- (-0.7,15) node[midway,above,rotate=90,font=\footnotesize] {15 cm};
+%     \end{tikzpicture}
+  \vspace{1cm}

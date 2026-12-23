@@ -1,0 +1,23 @@
+(OSP 2017) In the following figure, ABCD is a rectangle, point E is the center of a circle and length DE is $a$ cm. The shaded area is ....
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.9]
+%         \coordinate (A) at (0,4);
+%         \coordinate (B) at (3,4);
+%         \coordinate (C) at (3,0);
+%         \coordinate (D) at (0,0);
+%         \coordinate (E) at (3,2);
+%         \fill[gray!60] (D) -- (1.336,0.891) arc(213.69:270:2) -- cycle;
+%         \draw[thick] (0,4) -- (5,4) -- (5,0) -- (0,0) -- cycle;
+%         \draw[thick] (B) -- (C);
+%         \draw (E) circle (2);
+%         \draw[thick] (D) -- (E);
+%         \fill (A) circle (1.5pt); \node[above left] at (A) {A};
+%         \fill (B) circle (1.5pt); \node[above] at (B) {B};
+%         \fill (C) circle (1.5pt); \node[below right] at (C) {C};
+%         \fill (D) circle (1.5pt); \node[below left] at (D) {D};
+%         \fill (E) circle (1.5pt); \node[right] at (E) {E};
+%         \node at (1.1,0.75) {$a$};
+%     \end{tikzpicture}
+  \vspace{1cm}

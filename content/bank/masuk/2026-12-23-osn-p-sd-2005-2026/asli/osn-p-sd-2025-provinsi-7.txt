@@ -1,0 +1,34 @@
+(OSP 2025)
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.8]
+%         \draw[step=1cm,thick] (0,0) grid (4,4);
+%         \node at (0.5, 3.5) {$\heartsuit$};
+%         \node at (1.5, 3.5) {$\diamondsuit$};
+%         \node at (2.5, 3.5) {$\heartsuit$};
+%         \node at (3.5, 3.5) {$\diamondsuit$};
+%         \node[right] at (4.2, 3.5) {\textbf{24}};
+%         \node at (0.5, 2.5) {$\bigstar$};
+%         \node at (1.5, 2.5) {$\bigstar$};
+%         \node at (2.5, 2.5) {$\odot$};
+%         \node at (3.5, 2.5) {$\bigstar$};
+%         \node[right] at (4.2, 2.5) {\textbf{26}};
+%         \node at (0.5, 1.5) {$\bigstar$};
+%         \node at (1.5, 1.5) {$\bigstar$};
+%         \node at (2.5, 1.5) {$\heartsuit$};
+%         \node at (3.5, 1.5) {$\bigstar$};
+%         \node[right] at (4.2, 1.5) {\textbf{23}};
+%         \node at (0.5, 0.5) {$\odot$};
+%         \node at (1.5, 0.5) {$\heartsuit$};
+%         \node at (2.5, 0.5) {$\heartsuit$};
+%         \node at (3.5, 0.5) {$\odot$};
+%         \node[right] at (4.2, 0.5) {\textbf{26}};
+%         \node[below] at (0.5, -0.2) {\textbf{?}};
+%         \node[below] at (1.5, -0.2) {\textbf{24}};
+%         \node[below] at (2.5, -0.2) {\textbf{23}};
+%         \node[below] at (3.5, -0.2) {\textbf{27}};
+%     \end{tikzpicture}
+
+Setiap simbol di atas melambangkan sebuah bilangan. Hasil penjumlahan bilangan-bilangan pada setiap baris dan kolom terlihat di samping kanan dan bawah tabel. Hasil penjumlahan bilangan-bilangan pada kolom pertama adalah ....
+  \vspace{1cm}

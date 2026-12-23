@@ -1,0 +1,25 @@
+(OSP 2010) Perhatikan gambar di bawah.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.8]
+%     \coordinate (S) at (0,0);
+%     \coordinate (R) at (4,0);
+%     \coordinate (B) at (4.47,0);
+%     \coordinate (P) at (0,2);
+%     \coordinate (Q) at (4,2);
+%     \coordinate (A) at (0,4.47);
+%     \draw[thick] (S) -- (B);
+%     \draw[thick] (S) -- (A);
+%     \draw[thick] (A) arc (90:0:4.47);
+%     \draw[thick] (S) rectangle (4,2);
+%     \node[left] at (0,2) {P};
+%     \node[below left] at (0,0) {S};
+%     \node[below] at (4,0) {R};
+%     \node[below right] at (4.47,0) {B};
+%     \node[above left] at (0,4.47) {A};
+%     \node[right] at (4,2) {Q};
+% \end{tikzpicture}
+
+Jika PQ = 2 PS dan $\pi : PS = 8 : 3$ maka tentukan perbandingan luas persegi panjang dengan seperempat lingkaran.
+  \vspace{1cm}
