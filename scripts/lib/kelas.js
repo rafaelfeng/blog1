@@ -6,11 +6,13 @@
 // The site stays static. When jual.aktif is true, the paid parts of every chapter that
 // is not in jual.gratis are encrypted at build time and published next to the pages:
 //
-//   kelas/<bab>/materi.json    chapter materials              key K2
-//   kelas/<bab>/latihan.json   problem statements and hints   key K2
+//   kelas/<buku>/<bab>/materi.<hash>.json    chapter materials              key K2
+//   kelas/<buku>/<bab>/latihan.<hash>.json   problem statements and hints   key K2
 //   (solutions)                as before, in the problem pages key K1 (the teacher key)
 //   <buku>/pdf/buku-siswa.pdf.enc                              key K2
 //   <buku>/pdf/buku-guru.pdf.enc                               key K1
+//
+// The hash changes only with the text or the key, so browsers keep these files (src/sw.js).
 //
 // Each account (content/akun/pembeli.yml, made in the editor, and the TEACHERS secret)
 // gets the keys of its class wrapped with its password; see scripts/lib/akun.js.
@@ -23,7 +25,7 @@
 // levels, sources) with placeholders that src/assets/js/kelas.js fills in after login.
 'use strict';
 
-const { createHash } = require('crypto');
+const { createHash, createHmac } = require('crypto');
 const cry = require('./crypto');
 
 // also in supabase/skema.sql and src/assets/js/akun.js
@@ -86,23 +88,25 @@ async function splitBook(book, site, k2, encryptText) {
   if (!cfg.aktif) return null;
   const umum = { buku: book.slug, beli: urlBeli(site, book.slug), server: !!site.server };
   const files = [];
-  const put = async (rel, value) => {
+  // nama: address without the hash; returns the address of the file. The hash is made with the
+  // key, so it tells nobody what the text is.
+  const put = async (nama, value) => {
     const text = typeof value === 'string' ? value : JSON.stringify(value);
+    const rel = `${nama}.${createHmac('sha256', k2.raw).update(`z1:${text}`).digest('hex').slice(0, 10)}.json`;
     files.push({ rel, data: JSON.stringify({ id: rel, ...(await encryptText(k2, text, rel)) }) });
+    return rel;
   };
   for (const part of book.parts) for (const c of part.chapters) {
     c.materiFull = c.materiHtml || '';
     if (cfg.gratis.has(c.slug)) continue;
     c.paid = true;
     if (c.materiHtml) {
-      const rel = `kelas/${book.slug}/${c.slug}/materi.json`;
-      await put(rel, c.materiHtml);
+      const rel = await put(`kelas/${book.slug}/${c.slug}/materi`, c.materiHtml);
       c.materiHtml = lock(2, rel, { ...umum, what: 'Materi bab ini' });
     }
-    const rel = `kelas/${book.slug}/${c.slug}/latihan.json`;
-    const latihan = {};
+    if (!c.problems.length) continue;
+    const rel = await put(`kelas/${book.slug}/${c.slug}/latihan`, Object.fromEntries(c.problems.map((p) => [p.slug, { statement: p.statementHtml, hints: p.hintsHtml }])));
     for (const p of c.problems) {
-      latihan[p.slug] = { statement: p.statementHtml, hints: p.hintsHtml };
       p.paid = true;
       p.hintCount = p.hintsHtml.length;
       p.paidSrc = rel;
@@ -110,7 +114,6 @@ async function splitBook(book, site, k2, encryptText) {
       p.hintsHtml = [];
       p.answers = []; // the answer check would leak short answers (Kelas 1 content)
     }
-    if (c.problems.length) await put(rel, latihan);
   }
   return files;
 }

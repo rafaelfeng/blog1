@@ -9,9 +9,14 @@
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
+const { transformSync } = require('esbuild');
 
 const TAG = /(<(?:script|link)\b[^>]*?\s(?:src|href)=")([^"?#:]+)(\.(?:css|js))(")/g;
 const DAFTAR = 'assets/versi.json'; // the named files of the site: { "assets/css/site.1a2b3c4d5e.css": "2026-12-23" }
+
+// without comments and spaces: about half the bytes. Names of functions and variables that a script
+// gives to the page stay, because every file is still a separate script.
+const ringkas = (isi, akhir) => transformSync(isi, { loader: akhir.slice(1), minify: true, charset: 'utf8', legalComments: 'inline' }).code;
 
 const hash = (isi) => crypto.createHash('sha256').update(isi).digest('hex').slice(0, 10);
 
@@ -22,8 +27,10 @@ function versi(dist, missing = () => {}) {
     if (!known.has(file)) {
       let v = '';
       if (fs.existsSync(file)) {
-        v = hash(fs.readFileSync(file));
-        fs.copyFileSync(file, `${file.slice(0, -akhir.length)}.${v}${akhir}`);
+        const asli = fs.readFileSync(file, 'utf8');
+        const isi = /\.min\.|[\\/]vendor[\\/]/.test(file) ? asli : ringkas(asli, akhir);
+        v = hash(isi);
+        fs.writeFileSync(`${file.slice(0, -akhir.length)}.${v}${akhir}`, isi);
       }
       known.set(file, v);
     }
