@@ -1,0 +1,89 @@
+# Koleksi kontes (/koleksi/): bagaimana kompetisi dikelompokkan di halaman utama arsip soal.
+#
+# Kompetisi yang sudah punya soal terbit muncul sendiri di kelompoknya (dari `negara` di
+# kompetisi.yml) dan mendapat halaman sendiri: jenjang, lalu tahun dan babak. Berkas ini hanya
+# menambahkan urutan, keterangan, dan kompetisi yang direncanakan (tampil tanpa tautan sampai
+# ada soalnya). Yang ditulis di sini hanya data kompetisi, bukan soalnya.
+#
+#   kode    sama dengan `kode` di kompetisi.yml bila sudah terdaftar di sana
+#   nama    nama lengkap (bila tidak ada di kompetisi.yml)
+#   ket     keterangan satu baris
+#   situs   situs resmi penyelenggara
+
+kelompok:
+  - id: internasional
+    nama: Kontes Internasional
+    ket: Kompetisi antarnegara
+    negara: [Internasional]
+    kontes:
+      - { kode: IMO, ket: "Olimpiade matematika internasional untuk siswa SMA, sejak 1959", situs: "https://www.imo-official.org" }
+      - { kode: ISL, ket: "Soal pilihan yang diajukan untuk IMO" }
+      - { kode: APMO, ket: "Negara-negara Asia Pasifik", situs: "https://www.apmo-official.org" }
+      - { kode: IWYMIC, ket: "Siswa SMP, individu dan beregu" }
+      - { kode: SEAMO, ket: "Paper A sampai F menurut kelas" }
+      - { kode: IMSO, nama: "International Mathematics and Science Olympiad", ket: "Siswa SD" }
+      - { kode: EGMO, ket: "Olimpiade putri Eropa", situs: "https://www.egmo.org" }
+      - { kode: RMM, ket: "Kontes undangan di Bukares" }
+      - { kode: BMO, ket: "Negara-negara Balkan" }
+      - { kode: JBMO, ket: "Balkan tingkat junior" }
+      - { kode: Baltic Way, nama: "Baltic Way", ket: "Kontes beregu negara-negara Baltik" }
+      - { kode: Benelux MO, nama: "Benelux Mathematical Olympiad", ket: "Belgia, Belanda, Luksemburg" }
+      - { kode: MEMO, nama: "Middle European Mathematical Olympiad", ket: "Eropa Tengah, individu dan beregu" }
+      - { kode: Nordic MC, nama: "Nordic Mathematical Contest", ket: "Negara-negara Nordik" }
+      - { kode: Iberoamerican, nama: "Iberoamerican Mathematical Olympiad", ket: "Amerika Latin, Spanyol, Portugal" }
+  - id: indonesia
+    nama: Kontes Indonesia
+    ket: OSN berjenjang dan lomba perguruan tinggi
+    negara: [Indonesia]
+    kontes:
+      - { kode: OSN SMA, ket: "Tingkat nasional, dua hari uraian" }
+      - { kode: OSN-P SMA, ket: "Tingkat provinsi, isian dan uraian" }
+      - { kode: OSN-K SMA, ket: "Tingkat kabupaten/kota" }
+      - { kode: Indonesian TST, ket: "Seleksi tim Indonesia untuk IMO" }
+      - { kode: LMNas UGM, ket: "Universitas Gadjah Mada" }
+      - { kode: OMITS ITS, ket: "Institut Teknologi Sepuluh Nopember" }
+      - { kode: Logika UI, ket: "Universitas Indonesia" }
+      - { kode: PHI UNISMA, ket: "Universitas Islam Malang" }
+      - { kode: PEMNAS UB, ket: "Universitas Brawijaya" }
+      - { kode: KTOM, ket: "Kontes terbuka bulanan daring", situs: "https://ktom.tomi.or.id" }
+      - { kode: OSN SMP, nama: "Olimpiade Sains Nasional, matematika SMP", ket: "Kabupaten, provinsi, dan nasional" }
+      - { kode: OSN SD, nama: "Olimpiade Sains Nasional, matematika SD", ket: "Kabupaten, provinsi, dan nasional" }
+  - id: amerika-serikat
+    nama: Kontes Amerika Serikat
+    ket: Rangkaian AMC dan kontes universitas
+    negara: [Amerika Serikat]
+    kontes:
+      - { kode: AMC 8, ket: "Pilihan ganda, 25 soal" }
+      - { kode: AMC 10, ket: "Pilihan ganda, 25 soal" }
+      - { kode: AMC 12, ket: "Pilihan ganda, 25 soal" }
+      - { kode: AHSME, ket: "Pendahulu AMC 12, sampai 1999" }
+      - { kode: AIME, ket: "15 soal, jawaban 000 sampai 999" }
+      - { kode: USAMO, ket: "Olimpiade nasional, uraian" }
+      - { kode: USAJMO, ket: "Olimpiade nasional tingkat junior" }
+      - { kode: HMMT, nama: "Harvard-MIT Mathematics Tournament", ket: "Turnamen Harvard dan MIT" }
+      - { kode: CMIMC, ket: "Carnegie Mellon" }
+  - id: negara-lain
+    nama: Kontes Nasional Lain
+    ket: Olimpiade nasional dari berbagai negara
+    negara: ["*"]
+    kontes:
+      - { kode: Singapore MO, nama: "Singapore Mathematical Olympiad", ket: "Singapura" }
+      - { kode: Philippine MO, nama: "Philippine Mathematical Olympiad", ket: "Filipina" }
+      - { kode: Vietnam MO, nama: "Vietnam Mathematical Olympiad", ket: "Vietnam" }
+      - { kode: China MO, nama: "Chinese Mathematical Olympiad", ket: "Tiongkok" }
+      - { kode: Japan MO, nama: "Japan Mathematical Olympiad", ket: "Jepang" }
+      - { kode: Korea MO, nama: "Korean Mathematical Olympiad", ket: "Korea Selatan" }
+      - { kode: Hong Kong MO, nama: "Hong Kong Mathematical Olympiad", ket: "Hong Kong" }
+      - { kode: India MO, nama: "Indian National Mathematical Olympiad", ket: "India" }
+      - { kode: Iran MO, nama: "Iranian Mathematical Olympiad", ket: "Iran" }
+      - { kode: Australian MO, nama: "Australian Mathematical Olympiad", ket: "Australia" }
+      - { kode: British MO, nama: "British Mathematical Olympiad", ket: "Britania Raya" }
+      - { kode: Canadian MO, nama: "Canadian Mathematical Olympiad", ket: "Kanada" }
+  - id: perguruan-tinggi
+    nama: Perguruan Tinggi
+    ket: Kompetisi untuk mahasiswa
+    negara: []
+    kontes:
+      - { kode: ONMIPA, nama: "Olimpiade Nasional MIPA, bidang matematika", ket: "Mahasiswa Indonesia" }
+      - { kode: IMC, nama: "International Mathematics Competition for University Students", ket: "Mahasiswa, internasional", situs: "https://www.imc-math.org.uk" }
+      - { kode: Putnam, nama: "William Lowell Putnam Mathematical Competition", ket: "Mahasiswa, Amerika Utara" }

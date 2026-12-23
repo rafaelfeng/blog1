@@ -1,6 +1,6 @@
 // Bank soal: filters with live counts, search, list / grid / problem-set views over
 // bank/data.json. Statements are loaded from bank/<id>/soal.html only for the cards on
-// screen. The state lives in the address (?q=&b=&t=&s=&k=&y=&j=&bh=&p=&o=&v=), so a
+// screen. The state lives in the address (?q=&jj=&b=&t=&s=&k=&y=&j=&bh=&p=&o=&v=), so a
 // filtered list can be shared and the back button works.
 (function () {
   'use strict';
@@ -15,8 +15,8 @@
   var topicsEl = root.querySelector('[data-bank-topics]');
   var search = root.querySelector('[data-f="q"]');
   var sortSel = root.querySelector('[data-f="o"]');
-  var KEYS = ['q', 'b', 't', 's', 'k', 'y', 'j', 'bh', 'p', 'o', 'v'];
-  var FACETS = ['b', 's', 'k', 'y', 'j', 'bh'];
+  var KEYS = ['q', 'jj', 'b', 't', 's', 'k', 'y', 'j', 'bh', 'p', 'o', 'v'];
+  var FACETS = ['jj', 'b', 's', 'k', 'y', 'j', 'bh'];
   var state = {};
   var data = [], current = [], shown = 0, sets = [];
   var solved = {};
@@ -40,9 +40,10 @@
 
   // ---------------------------------------------------------------- filtering
   function hay(d) {
-    return d._hay || (d._hay = fold([d.l, d.k, d.y, d.n, d.r, d.x, d.t.map(function (t) { return names.t[t] || t; }).join(' ')].join(' ')));
+    return d._hay || (d._hay = fold([d.l, d.k, d.jj, d.y, d.n, d.r, d.x, d.t.map(function (t) { return names.t[t] || t; }).join(' ')].join(' ')));
   }
   function passes(d, skip) {
+    if (skip !== 'jj' && state.jj && d.jj !== state.jj) return false;
     if (skip !== 'b' && state.b && d.b !== state.b) return false;
     if (skip !== 't' && state.t && d.t.indexOf(state.t) < 0) return false;
     if (skip !== 's' && state.s && String(d.s) !== state.s) return false;
@@ -89,6 +90,7 @@
       if (key === 'b') keys.sort(function (a, b) { return Object.keys(names.b).indexOf(a) - Object.keys(names.b).indexOf(b); });
       else if (key === 'y') keys.sort(function (a, b) { return b.localeCompare(a); });
       else if (key === 's') keys.sort();
+      else if (key === 'jj') keys.sort(function (a, b) { return ['SD', 'SMP', 'SMA'].indexOf(a) - ['SD', 'SMP', 'SMA'].indexOf(b); });
       else keys.sort(function (a, b) { return c[b] - c[a] || a.localeCompare(b); });
       if (state[key] && keys.indexOf(state[key]) < 0) keys.unshift(state[key]);
       var total = data.filter(function (d) { return passes(d, key); }).length;
@@ -118,28 +120,29 @@
   }
 
   function drawActive() {
-    var chips = ['p', 'q', 'b', 't', 's', 'k', 'y', 'j', 'bh'].filter(function (k) { return state[k]; }).map(function (k) {
-      return '<button type="button" class="bk-active-chip" data-set="' + k + '" data-val="" title="Hapus filter"><span class="mono-label">' + ({ p: 'Paket', q: 'Cari', b: 'Bidang', t: 'Topik', s: 'Tingkat', k: 'Kompetisi', y: 'Tahun', j: 'Jenis', bh: 'Bahasa' }[k]) + '</span> ' + esc(label(k, state[k])) + ' <span aria-hidden="true">×</span></button>';
+    var chips = ['p', 'q', 'jj', 'b', 't', 's', 'k', 'y', 'j', 'bh'].filter(function (k) { return state[k]; }).map(function (k) {
+      return '<button type="button" class="bk-active-chip" data-set="' + k + '" data-val="" title="Hapus filter"><span class="mono-label">' + ({ p: 'Paket', q: 'Cari', jj: 'Jenjang', b: 'Bidang', t: 'Topik', s: 'Tingkat', k: 'Kompetisi', y: 'Tahun', j: 'Jenis', bh: 'Bahasa' }[k]) + '</span> ' + esc(label(k, state[k])) + ' <span aria-hidden="true">×</span></button>';
     });
     activeEl.innerHTML = chips.length ? chips.join('') + '<button type="button" class="linklike" data-reset>Hapus semua</button>' : '';
   }
 
   // ---------------------------------------------------------------- views
+  // one row: number, source and full statement, then the link, difficulty and topics
   function card(d, i) {
-    var li = el('li', 'bk-card reveal' + (solved['bank-' + d.id] ? ' solved' : ''));
+    var li = el('li', 'ps-row reveal' + (solved['bank-' + d.id] ? ' is-solved' : ''));
     var nom = /(\d+)\s*$/.exec(d.l);
-    var topics = d.t.slice(0, 3).map(function (t) { return '<button type="button" class="bk-chip" data-set="t" data-val="' + esc(t) + '">' + esc(names.t[t] || t) + '</button>'; }).join('');
-    li.innerHTML = '<a class="bk-num" href="' + esc(d.id) + '/index.html" tabindex="-1" aria-hidden="true">' + (nom ? pad(Number(nom[1])) : pad(i + 1)) + '</a>' +
-      '<div class="bk-body"><div class="bk-meta"><a class="bk-label" href="' + esc(d.id) + '/index.html">' + esc(d.l) + '</a>' +
-      (d.j ? '<span class="pill">' + esc(names.j[d.j] || d.j) + '</span>' : '') + stars(d.s) + '<span class="mono-dim">T' + d.g + '</span>' +
-      (d.en ? '<span class="mono-dim" title="Ada versi bahasa Inggris">ID·EN</span>' : '') + (d.a ? '<span class="mono-dim" title="Jawaban bisa diperiksa">✓ cek</span>' : '') +
-      '<span class="solved-mark" title="Sudah dikerjakan">✓ selesai</span></div>' +
-      '<div class="bk-stmt protectable"><div class="sk sk-line"></div><div class="sk sk-line w80"></div></div>' +
-      '<div class="bk-foot">' + topics + '<a class="bk-open" href="' + esc(d.id) + '/index.html">' + (d.h ? 'Petunjuk (' + d.h + ') · ' : '') + 'Buka <span aria-hidden="true">→</span></a></div></div>';
+    var href = esc(d.id) + '/index.html';
+    var topics = d.t.slice(0, 2).map(function (t) { return '<button type="button" class="ps-row-topic" data-set="t" data-val="' + esc(t) + '">' + esc(names.t[t] || t) + '</button>'; }).join('');
+    li.innerHTML = '<a class="ps-row-n" href="' + href + '">' + (nom ? Number(nom[1]) : i + 1) + '</a>' +
+      '<div class="ps-row-body"><a class="ps-row-src" href="paket/' + encodeURIComponent(d.p) + '/index.html">' + esc(d.l) + '</a>' +
+      '<div class="bk-stmt soal-statement protectable"><div class="sk sk-line"></div><div class="sk sk-line w80"></div></div></div>' +
+      '<div class="ps-row-side"><a class="ps-row-open" href="' + href + '">Lihat soal</a><span title="Tingkat ' + d.g + ' dari 10">' + stars(d.s) + '</span>' + topics +
+      (d.en ? '<span class="mono-dim" title="Ada versi bahasa Inggris">ID · EN</span>' : '') + '</div>';
     var stmt = li.querySelector('.bk-stmt');
     fetch(d.id + '/soal.html').then(function (r) { return r.ok ? r.text() : null; }).then(function (html) {
       stmt.innerHTML = html || esc(d.x);
       stmt.classList.add('loaded');
+      if (html && window.PBTikz && window.PBTikz.render) window.PBTikz.render(stmt);
     }).catch(function () { stmt.textContent = d.x; });
     return li;
   }
@@ -166,14 +169,14 @@
         return '<span class="bk-bar" style="flex:' + fields[b] + '" title="' + esc(names.b[b] || b) + ': ' + fields[b] + '"></span>';
       }).join('');
       var li = el('li', 'bk-card bk-set reveal');
-      li.innerHTML = '<a class="bk-num" href="?p=' + encodeURIComponent(s.key) + '&o=nomor" data-open-set="' + esc(s.key) + '" tabindex="-1" aria-hidden="true">' + pad(i + 1) + '</a>' +
-        '<div class="bk-body"><div class="bk-meta"><a class="bk-label" href="?p=' + encodeURIComponent(s.key) + '&o=nomor" data-open-set="' + esc(s.key) + '">' + esc(s.name) + '</a>' +
+      li.innerHTML = '<a class="bk-num" href="paket/' + encodeURIComponent(s.key) + '/index.html" tabindex="-1" aria-hidden="true">' + pad(i + 1) + '</a>' +
+        '<div class="bk-body"><div class="bk-meta"><a class="bk-label" href="paket/' + encodeURIComponent(s.key) + '/index.html">' + esc(s.name) + '</a>' +
         (s.n ? '<span class="mono-dim">' + esc(s.n) + '</span>' : '') + '</div>' +
         '<p class="bk-set-sub"><span class="mono-label">' + ds.length + ' soal</span>' + (ds.length !== s.total ? ' <span class="mono-dim">dari ' + s.total + '</span>' : '') +
         ' · ' + [1, 2, 3].filter(function (n) { return st[n]; }).map(function (n) { return stars(n) + ' ' + st[n]; }).join(' &nbsp; ') + '</p>' +
         '<div class="bk-bars" aria-hidden="true">' + bars + '</div>' +
         '<div class="bk-foot">' + Object.keys(fields).map(function (b) { return '<span class="bk-chip static">' + esc(names.b[b] || b) + ' ' + fields[b] + '</span>'; }).join('') +
-        '<a class="bk-open" href="?p=' + encodeURIComponent(s.key) + '&o=nomor" data-open-set="' + esc(s.key) + '">Buka paket <span aria-hidden="true">→</span></a></div></div>';
+        '<a class="bk-open" href="paket/' + encodeURIComponent(s.key) + '/index.html">Buka paket <span aria-hidden="true">→</span></a></div></div>';
       list.appendChild(li);
     });
     more.hidden = true;
@@ -231,16 +234,8 @@
 
   // ---------------------------------------------------------------- events
   root.addEventListener('click', function (ev) {
-    var t = ev.target.closest('[data-set], [data-view], [data-reset], [data-more-opts], [data-open-set], [data-bank-filter-toggle]');
+    var t = ev.target.closest('[data-set], [data-view], [data-reset], [data-more-opts], [data-bank-filter-toggle]');
     if (!t || !root.contains(t)) return;
-    if (t.hasAttribute('data-open-set')) {
-      ev.preventDefault();
-      state = { p: t.getAttribute('data-open-set'), o: 'nomor', v: 'list' };
-      search.value = ''; sortSel.value = 'nomor';
-      apply(true);
-      root.querySelector('.bk-main').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-      return;
-    }
     if (t.hasAttribute('data-bank-filter-toggle')) {
       var open = root.classList.toggle('side-open');
       t.setAttribute('aria-expanded', String(open));
@@ -274,10 +269,10 @@
     // problem sets: competition + year + round, with their size
     var by = {};
     data.forEach(function (x) {
-      var s = by[x.p] || (by[x.p] = { key: x.p, k: x.k, y: x.y, r: x.r, n: x.n, total: 0 });
+      var s = by[x.p] || (by[x.p] = { key: x.p, k: x.k, y: x.y, r: x.r, jj: x.jj, n: x.n, total: 0 });
       s.total++;
     });
-    sets = Object.keys(by).map(function (k) { var s = by[k]; s.name = [s.k, s.y, s.r].filter(Boolean).join(' ') || 'Lainnya'; return s; });
+    sets = Object.keys(by).map(function (k) { var s = by[k]; s.name = [s.k, s.y, s.jj !== 'SMA' && s.key.split('-').indexOf(String(s.jj).toLowerCase()) >= 0 ? s.jj : '', s.r].filter(Boolean).join(' ') || 'Lainnya'; return s; });
     sets.sort(function (a, b) { return (b.y || 0) - (a.y || 0) || String(a.k).localeCompare(String(b.k)) || String(a.r).localeCompare(String(b.r)); });
     // old links (?g1=&g2=, ?n=) still open the list
     load();

@@ -16,7 +16,7 @@ function typeMark(p) {
   return '';
 }
 
-function layout({ site, rel, title, body, bodyClass = '', print = false, book = null, wide = false }) {
+function layout({ site, rel, title, body, bodyClass = '', print = false, book = null, wide = false, nav = '' }) {
   return `<!DOCTYPE html>
 <html lang="id">
 <head>
@@ -33,7 +33,7 @@ ${print ? `<link rel="stylesheet" href="${rel}assets/css/print-page.css">` : ''}
 </head>
 <body class="${bodyClass}${site.protect_content ? ' protect' : ''}" data-root="${rel}" data-site-name="${e(site.organization || site.title)}"${book ? ` data-book="${e(book.slug)}"` : ''}>
 ${print ? '' : `<div class="latar" aria-hidden="true"><img src="${rel}assets/img/latar.svg" alt="" decoding="async"></div>`}
-${print ? '' : header(site, rel, book)}
+${print ? '' : header(site, rel, book, nav)}
 ${print ? '' : '<div class="print-blocked">Halaman ini tidak dicetak langsung. Gunakan tombol “Cetak / PDF” di situs: halamannya dibuat sebagai gambar dengan tanda air.</div>'}
 <main class="${print ? 'print-main' : wide ? 'wide' : 'container'}">
 ${body}
@@ -54,7 +54,7 @@ ${print ? `<script src="${rel}assets/vendor/html-to-image.js"></script>
 // the logo: a circle with an inscribed triangle, one vertex marked (also assets/favicon.svg)
 const LOGO = `<svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1B1B1B"/><circle cx="32" cy="33" r="17" fill="none" stroke="#8E8C87" stroke-width="2.4"/><path class="lg-tri" d="M29.05 16.26 L16.59 40.18 L47.01 40.98 Z" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linejoin="round"/><circle class="lg-dot" cx="29.05" cy="16.26" r="4.6" fill="#FFFFFF"/><circle cx="29.05" cy="16.26" r="2" fill="#1B1B1B"/></svg>`;
 
-function header(site, rel, book) {
+function header(site, rel, book, nav = '') {
   return `<header class="topbar">
   <div class="container topbar-inner">
     <a class="brand" href="${rel}index.html">${LOGO}<span class="brand-text">${e(site.title)}<small>Matematika · OSN</small></span></a>
@@ -62,7 +62,7 @@ function header(site, rel, book) {
       ${book ? `<a href="${rel}${book.slug}/index.html">Daftar Bab</a>` : ''}
       <a href="${rel}index.html">Buku</a>
       ${site.harian ? `<a href="${rel}soal-harian/index.html">Soal Harian</a>` : ''}
-      ${site.hasBank ? `<a href="${rel}bank/index.html">Bank Soal</a>` : ''}
+      ${site.hasBank ? `<a href="${rel}koleksi/index.html">Bank Soal</a>` : ''}
       ${site.kelas && site.kelas.aktif ? `<a href="${rel}beli.html" data-beli-nav>Beli Buku</a>` : ''}
       <a class="teacher-link" href="${rel}login.html" data-login-link>Masuk</a>
       <span class="teacher-badge" hidden data-teacher-badge><a href="${rel}akun.html" data-akun-label>Akun</a> <button type="button" class="linklike" data-logout>Keluar</button></span>

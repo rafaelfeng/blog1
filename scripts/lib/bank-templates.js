@@ -4,6 +4,7 @@
 const { escapeHtml: e } = require('./tex');
 const { layout, stars } = require('./templates');
 const Logos = require('./logos');
+const Bank = require('./bank');
 
 const JENIS_NAMA = { isian: 'Isian', uraian: 'Uraian', 'pilihan-ganda': 'Pilihan ganda' };
 const BAHASA_NAMA = { id: 'Bahasa Indonesia', en: 'Bahasa Inggris' };
@@ -50,6 +51,7 @@ function bankIndexPage({ site, tax, items }) {
       <div class="bk-side-inner">
         <p class="mono-label">Telusuri</p>
         <p class="bk-side-title">Bank Soal</p>
+        <div class="bk-group" data-facet="jj"><p class="mono-label">Jenjang</p><div class="bk-opts"></div></div>
         <div class="bk-group" data-facet="b"><p class="mono-label">Bidang</p><div class="bk-opts"></div></div>
         <div class="bk-group" data-facet="s"><p class="mono-label">Tingkat</p><div class="bk-opts"></div></div>
         <div class="bk-group" data-facet="k"><p class="mono-label">Kompetisi</p><div class="bk-opts"></div></div>
@@ -60,9 +62,9 @@ function bankIndexPage({ site, tax, items }) {
     </aside>
     <section class="bk-main">
       <nav class="mono-crumbs"><a href="${rel}index.html">Beranda</a><span>/</span><span class="here">Bank soal</span></nav>
-      <nav class="ps-tabs" aria-label="Bank soal"><a href="index.html" aria-current="page">Semua soal</a><a href="paket/index.html">Paket soal</a><a href="latihan/index.html">Buat latihan</a></nav>
-      <h1 class="bk-title reveal">Soal olimpiade, tersusun per kompetisi, tahun, dan topik.</h1>
-      <p class="bk-lead reveal">${items.length.toLocaleString('id-ID')} soal dari ${kompetisi} kompetisi dalam ${paket} paket. Setiap soal mencantumkan sumber dan pemiliknya; klasifikasi dibuat otomatis lalu diperiksa editor.</p>
+      ${require('./bank-paket').tabs(rel, 'semua')}
+      <h1 class="bk-title reveal">Cari soal</h1>
+      <p class="bk-lead reveal">${items.length.toLocaleString('id-ID')} soal dari ${kompetisi} kompetisi dalam ${paket} paket. Saring menurut jenjang, bidang, tingkat, dan tahun.</p>
       <div class="bk-search reveal">${ICON_SEARCH}<input type="search" data-f="q" placeholder="Cari kata dalam soal, kompetisi, atau tahun (misalnya: lingkaran, OMITS 2012)" aria-label="Cari soal" autocomplete="off"><kbd title="Tekan / untuk mencari">/</kbd></div>
       <div class="bk-toolbar">
         <label class="bk-sort"><span class="mono-label">Urutkan</span>
@@ -85,7 +87,7 @@ function bankIndexPage({ site, tax, items }) {
   </div>
     <script type="application/json" data-bank-names>${JSON.stringify({ t: topicNames, b: bidangNames, tb: topicBidang, j: JENIS_NAMA, bh: BAHASA_NAMA, s: { 1: 'Dasar', 2: 'Menengah', 3: 'Lanjut' } })}</script>
     <script src="${rel}assets/js/bank-list.js"></script>`;
-  return layout({ site, rel, title: 'Bank soal', bodyClass: 'tool-page bank-page clean', body, wide: true });
+  return layout({ site, rel, title: 'Cari soal', nav: 'koleksi', bodyClass: 'tool-page bank-page clean', body, wide: true });
 }
 
 function attributionBox(s) {
@@ -125,17 +127,10 @@ function bankProblemPage({ site, tax, p, book, chapters }) {
     }
   }
   const hints = p.hintsHtml.map((h, i) => `<div class="hint-item" data-hint="${i}" hidden><div class="petunjuk"><span class="petunjuk-label">Petunjuk ${i + 1}.</span> ${h}</div></div>`).join('');
-  const answerUi = p.answerHash
-    ? `<div class="check" data-answer-hash="${p.answerHash}" data-problem-id="${e(p.pageId)}" data-mode="input">
-        <form class="check-form" data-check-form><label>Jawabanmu <input type="text" name="answer" autocomplete="off" spellcheck="false"></label><button class="btn" type="submit">Periksa</button></form>
-        <p class="check-help">Tulis jawaban eksak, misalnya <code>12</code>, <code>-3/4</code>, <code>2√3</code> atau <code>2sqrt(3)</code>.</p>
-        <p class="check-result" data-check-result aria-live="polite"></p>
-      </div>`
-    : '';
   // the problem set it belongs to: previous / next problem in number order
   const set = p.paket && p.paket.set;
   const i = p.paket ? p.paket.index : 0;
-  const setName = set ? [set.k, set.y, set.r].filter(Boolean).join(' ') : '';
+  const setName = set ? [set.k, set.y, set.jenjangNama, set.r].filter(Boolean).join(' ') : '';
   const link = (q, dir) => q ? `<a class="pk-${dir}" href="../${e(q.meta.id)}/index.html" rel="${dir === 'prev' ? 'prev' : 'next'}">${dir === 'prev' ? '← ' : ''}<span>${e((q.meta.sumber || {}).nomor ? 'Soal ' + q.meta.sumber.nomor : q.meta.sumber.label)}</span>${dir === 'next' ? ' →' : ''}</a>` : `<span class="pk-${dir} off"></span>`;
   const paketNav = set && set.list.length > 1 ? `<nav class="paket-nav" aria-label="Paket soal">
       ${link(set.list[i - 1], 'prev')}
@@ -145,7 +140,7 @@ function bankProblemPage({ site, tax, p, book, chapters }) {
   const langSwitch = p.englishHtml ? `<div class="lang-switch" role="group" aria-label="Bahasa soal">
       <button type="button" data-lang="id" aria-pressed="true">ID</button><button type="button" data-lang="en" aria-pressed="false">EN · asli</button><button type="button" data-lang="both" aria-pressed="false">Dua-duanya</button>
     </div>` : '';
-  const body = `<nav class="mono-crumbs"><a href="${rel}index.html">Beranda</a><span>/</span><a href="../index.html">Bank soal</a>${set ? `<span>/</span><a href="../paket/${encodeURIComponent(set.key)}/index.html">${e(setName)}</a>` : ''}</nav>
+  const body = `<nav class="mono-crumbs"><a href="${rel}index.html">Beranda</a><span>/</span><a href="${rel}koleksi/index.html">Koleksi kontes</a>${set ? `<span>/</span><a href="${rel}koleksi/${Bank.slug(set.k) || 'lain'}/index.html">${e(set.k || 'Lain')}</a><span>/</span><a href="../paket/${encodeURIComponent(set.key)}/index.html">${e([set.y, set.jenjangNama, set.r].filter(Boolean).join(' ') || 'Soal')}</a>` : ''}</nav>
     <article class="problem bank-problem" data-problem="${e(p.pageId)}">
       <div class="problem-head">
         <h1 class="bk-problem-title">${e(s.label)}</h1>
@@ -156,7 +151,6 @@ function bankProblemPage({ site, tax, p, book, chapters }) {
       <div class="soal-statement protectable" data-lang-pane="id">${p.statementHtml}</div>
       ${p.englishHtml ? `<div class="soal-statement soal-en protectable" data-lang-pane="en" lang="en" hidden>${p.englishHtml}</div>` : ''}
       <p class="bank-credit">Sumber: ${s.url ? `<a href="${e(s.url)}" rel="noopener" target="_blank">${e(s.label)}</a>` : e(s.label)}. ${e(s.atribusi)}.</p>
-      ${answerUi}
       ${p.hintsHtml.length ? `<section class="hints">
         <div class="hints-head"><h2>Petunjuk</h2><button type="button" class="btn btn-hint" data-next-hint>Buka petunjuk 1 dari ${p.hintsHtml.length}</button></div>
         <div class="protectable">${hints}</div>
@@ -176,7 +170,7 @@ function bankProblemPage({ site, tax, p, book, chapters }) {
       <div class="problem-actions"><button type="button" class="btn btn-ghost" data-mark-done>Tandai sudah dikerjakan</button></div>
       ${paketNav}
     </article>`;
-  return layout({ site, rel, title: s.label, bodyClass: 'problem-page bank-problem-page clean', body });
+  return layout({ site, rel, title: s.label, nav: 'koleksi', bodyClass: 'problem-page bank-problem-page clean', body });
 }
 
 const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
@@ -197,7 +191,7 @@ function harianCard({ kind, entry, p, tax, rel }) {
       </header>
       <div class="bank-meta">${tingkatBadge(p.klas, tax)}<span class="harian-label">${e(s.label)}</span></div>
       <div class="soal-statement protectable">${p.statementHtml.replace(/\{\{ROOT\}\}/g, rel)}</div>
-      <p class="harian-actions"><a class="btn" href="${rel}bank/${e(p.meta.id)}/index.html">Kerjakan${p.answerHash ? ' dan periksa jawaban' : ''}${p.hintsHtml.length ? ', lihat petunjuk' : ''} ›</a></p>
+      <p class="harian-actions"><a class="btn" href="${rel}bank/${e(p.meta.id)}/index.html">Buka soal${p.hintsHtml.length ? ' dan petunjuk' : ''} ›</a></p>
     </article>`;
 }
 
@@ -217,7 +211,7 @@ function harianPage({ site, tax, now, byId }) {
     ${olderDays.length ? `<section class="harian-arsip"><h2>Soal hari-hari sebelumnya</h2><ol>${olderDays.map(row).join('')}</ol></section>` : ''}
     ${olderWeeks.length ? `<section class="harian-arsip"><h2>Soal pekan-pekan sebelumnya</h2><ol>${olderWeeks.map(row).join('')}</ol></section>` : ''}
     <p class="harian-more"><a href="${rel}bank/index.html">Jelajahi seluruh bank soal ›</a></p>`;
-  return layout({ site, rel, title: 'Soal harian', bodyClass: 'tool-page harian-page', body });
+  return layout({ site, rel, title: 'Soal harian', nav: 'harian', bodyClass: 'tool-page harian-page', body });
 }
 
 // short block for the front page

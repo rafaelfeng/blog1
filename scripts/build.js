@@ -20,6 +20,7 @@ const cry = require('./lib/crypto');
 const loadOsnBook = require('./lib/osnbook');
 const answersLib = require('./lib/answers');
 const paketTpl = require('./lib/bank-paket');
+const koleksiTpl = require('./lib/koleksi-templates');
 const bankTpl = require('./lib/bank-templates');
 const bankTools = require('./bank');
 const BankLib = require('./lib/bank');
@@ -328,10 +329,16 @@ function writeBank(site, bank, books) {
   const sets = new Map();
   for (const p of published) {
     const s = p.meta.sumber || {};
-    // one paket per competition, year and round; individual and team contests are separate paket
+    // one paket per competition, school level, year and round; individual and team contests are
+    // separate paket. The level is in the key and the name only when it is not the competition's
+    // usual one, so the addresses of SMA papers stay as they are.
     const round = BankLib.roundName(s);
-    const key = bankTpl.paketKey(p.klas.kompetisi || s.kompetisi, p.klas.tahun || s.tahun, round);
-    if (!sets.has(key)) sets.set(key, { key, k: p.klas.kompetisi || s.kompetisi || '', y: p.klas.tahun || s.tahun || '', r: round, list: [] });
+    const k = p.klas.kompetisi || s.kompetisi || '';
+    const jenjang = p.klas.jenjang || '';
+    const usual = BankLib.jenjangOf({}, rules.reg.find((c) => c.kode === k) || null).v;
+    const jenjangNama = jenjang && usual && jenjang !== usual ? jenjang : '';
+    const key = bankTpl.paketKey(k, p.klas.tahun || s.tahun, [jenjangNama, round].filter(Boolean).join(' '));
+    if (!sets.has(key)) sets.set(key, { key, k, y: p.klas.tahun || s.tahun || '', r: round, jenjang, jenjangNama, list: [] });
     sets.get(key).list.push(p);
   }
   for (const set of sets.values()) {
@@ -344,7 +351,7 @@ function writeBank(site, bank, books) {
     return {
       id: p.meta.id, l: s.label, b: k.bidang || '', t: k.topik, g: k.tingkat, s: k.bintang,
       n: k.negara || '', k: k.kompetisi || '', y: k.tahun || '', j: k.jenis || '', bh: k.bahasa || '',
-      r: BankLib.roundName(s), p: p.paket.set.key, o: p.paket.index, en: p.englishHtml ? 1 : 0,
+      r: BankLib.roundName(s), jj: k.jenjang || '', p: p.paket.set.key, o: p.paket.index, en: p.englishHtml ? 1 : 0,
       a: p.answerHash ? 1 : 0, h: p.hintsHtml.length, x: plainText(p.statementHtml).slice(0, 400),
       // for practice sets made in the browser (bank/latihan/): answer check and copyright line
       ah: p.answerHash || undefined, at: s.atribusi || undefined, li: s.lisensi || undefined, u: s.url || undefined,
@@ -354,9 +361,16 @@ function writeBank(site, bank, books) {
   // paket pages (work through one competition-year-round, print it) and practice sets
   const compOf = (k) => rules.reg.find((c) => c.kode === k) || null;
   const setList = [...sets.values()];
-  write('bank/paket/index.html', paketTpl.paketIndexPage({ site, sets: setList, reg: rules.reg }));
+  write('bank/paket/index.html', paketTpl.paketIndexPage({ site }));
+  // contest collections: every competition, then its levels, years and rounds
+  const kolFile = path.join(CONTENT, 'bank', 'koleksi.yml');
+  const kol = (fs.existsSync(kolFile) && yaml.load(fs.readFileSync(kolFile, 'utf8'))) || { kelompok: [{ id: 'semua', nama: 'Semua kontes', ket: '', negara: ['*'] }] };
+  const kontes = koleksiTpl.contests(setList, rules.reg);
+  const info = new Map((kol.kelompok || []).flatMap((g) => g.kontes || []).map((k) => [k.kode, k]));
+  write('koleksi/index.html', koleksiTpl.collectionPage({ site, kol, list: kontes, reg: rules.reg, items }));
+  for (const c of kontes) write(`koleksi/${c.slug}/index.html`, koleksiTpl.contestPage({ site, contest: c, info: info.get(c.kode) }));
   for (const set of setList) {
-    write(`bank/paket/${set.key}/index.html`, paketTpl.paketPage({ site, set, comp: compOf(set.k) }));
+    write(`bank/paket/${set.key}/index.html`, paketTpl.paketPage({ site, set, comp: compOf(set.k), tax: rules.tax }));
     write(`bank/paket/${set.key}/cetak.html`, paketTpl.paketPrintPage({ site, set, comp: compOf(set.k) }));
   }
   write('bank/latihan/index.html', paketTpl.latihanPage({ site, tax: rules.tax, reg: rules.reg, items }));

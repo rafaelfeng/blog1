@@ -1,6 +1,6 @@
 // Problem sets ("paket") of the problem database and practice sets made on request:
-//   bank/paket/index.html          every paket, grouped by competition (like a list of past papers)
-//   bank/paket/<key>/index.html    one paket to work through: all problems, answer check, hints
+//   bank/paket/index.html          old address of the list of papers: goes to koleksi/
+//   bank/paket/<key>/index.html    one paper: all problems in order, hints, links to each problem
 //   bank/paket/<key>/cetak.html    the same paket as printable A4 pages with its copyright lines
 //   bank/latihan/index.html        make a practice set by topic, difficulty, competition…
 //   bank/latihan/cetak.html        print such a set (filled in the browser)
@@ -11,15 +11,17 @@ const { escapeHtml } = require('./tex');
 const e = (x) => escapeHtml(x === undefined || x === null ? '' : String(x));
 const { layout, stars } = require('./templates');
 const Logos = require('./logos');
+const Bank = require('./bank');
 
 const JENIS_NAMA = { isian: 'Isian', uraian: 'Uraian', 'pilihan-ganda': 'Pilihan ganda' };
 
 // "Soal OSN tingkat Provinsi SMA 2004", "AMC 8 2024", "OMITS ITS 2010 Semifinal"
 function paketTitle(set, comp) {
-  if (comp && comp.judul) return String(comp.judul).replace('{tahun}', set.y || '').replace('{babak}', set.r || '').replace(/\s+/g, ' ').trim();
+  const jj = set.jenjangNama || '';
+  if (comp && comp.judul && !jj) return String(comp.judul).replace('{tahun}', set.y || '').replace('{babak}', set.r || '').replace(/\s+/g, ' ').trim();
   const nama = comp && comp.nama && comp.nama !== set.k ? comp.nama : set.k;
   const r = set.r && !new RegExp(`\\b${set.r.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(nama) ? ` ${set.r}` : '';
-  return `${nama || 'Soal'} ${set.y || ''}${r}`.replace(/\s+/g, ' ').trim();
+  return `${nama || 'Soal'} ${set.y || ''} ${jj}${r}`.replace(/\s+/g, ' ').trim();
 }
 function siteBaseUrl(site) {
   if (site.url) return String(site.url).replace(/\/+$/, '') + '/';
@@ -55,100 +57,61 @@ function copyrightBox(sources, site) {
 const ICON_PRINT = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 8V3h10v5M5 14H3.5A1.5 1.5 0 0 1 2 12.5v-3A1.5 1.5 0 0 1 3.5 8h13A1.5 1.5 0 0 1 18 9.5v3a1.5 1.5 0 0 1-1.5 1.5H15M5 11.5h10V17H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 
 function tabs(rel, here) {
-  const t = (href, label, id) => `<a href="${rel}bank/${href}"${here === id ? ' aria-current="page"' : ''}>${label}</a>`;
-  return `<nav class="ps-tabs" aria-label="Bank soal">${t('index.html', 'Semua soal', 'semua')}${t('paket/index.html', 'Paket soal', 'paket')}${t('latihan/index.html', 'Buat latihan', 'latihan')}</nav>`;
+  const t = (href, label, id) => `<a href="${rel}${href}"${here === id ? ' aria-current="page"' : ''}>${label}</a>`;
+  return `<nav class="ps-tabs" aria-label="Bank soal">${t('koleksi/index.html', 'Koleksi kontes', 'koleksi')}${t('bank/index.html', 'Cari soal', 'semua')}${t('bank/latihan/index.html', 'Buat latihan', 'latihan')}</nav>`;
 }
 
-// ------------------------------------------------------------------ list of all paket
-function paketIndexPage({ site, sets, reg }) {
-  const rel = '../../';
-  const compOf = (k) => reg.find((c) => c.kode === k) || null;
-  // competitions in the order of kompetisi.yml, unknown ones after
-  const order = (k) => { const i = reg.findIndex((c) => c.kode === k); return i < 0 ? 999 : i; };
-  const byComp = new Map();
-  for (const set of sets) {
-    if (!byComp.has(set.k)) byComp.set(set.k, []);
-    byComp.get(set.k).push(set);
-  }
-  const groups = [...byComp.entries()].sort((a, b) => order(a[0]) - order(b[0]) || a[0].localeCompare(b[0]));
-  const total = sets.length;
-  const body = `<nav class="mono-crumbs"><a href="${rel}index.html">Beranda</a><span>/</span><a href="../index.html">Bank soal</a><span>/</span><span class="here">Paket soal</span></nav>
-    ${tabs(rel, 'paket')}
-    <h1 class="bk-title reveal">Paket soal per tahun</h1>
-    <p class="bk-lead reveal">${total} paket dari ${groups.length} kompetisi. Buka satu paket untuk mengerjakan semua soalnya berurutan, memeriksa jawaban, dan mencetaknya sebagai PDF.</p>
-    <div class="ps-toolbar"><label class="bk-sort"><span class="mono-label">Diurutkan</span>
-      <select data-ps-sort aria-label="Urutan"><option value="">Urutan bawaan</option><option value="baru">Tahun terbaru</option><option value="lama">Tahun terlama</option></select></label>
-      <div class="ps-jump">${groups.map(([k]) => `<a href="#k-${e(slug(k))}">${e(k)}</a>`).join('')}</div>
-    </div>
-    ${groups.map(([k, list]) => {
-      const comp = compOf(k);
-      list.sort((a, b) => Number(a.y || 0) - Number(b.y || 0) || String(a.r).localeCompare(String(b.r)));
-      return `<section class="ps-group" id="k-${e(slug(k))}">
-        <p class="ps-group-desc">${e(comp ? comp.nama : k)}${comp && comp.negara ? ` · ${e(comp.negara)}` : ''}</p>
-        <p class="ps-group-meta">${Logos.html(k, rel, 'komp-logo-md')}<span class="ps-tag">${e(k)}</span><span class="mono-dim">${list.length} paket</span></p>
-        <ol class="ps-list" data-ps-list>
-        ${list.map((set, i) => `<li class="ps-card reveal" data-year="${e(set.y)}" data-order="${i}" data-ids="${e(set.list.map((p) => p.meta.id).join(','))}">
-          <span class="ps-num">${String(i + 1).padStart(2, '0')}</span>
-          <div class="ps-body">
-            <p class="ps-title"><a href="${e(set.key)}/index.html">${e(paketTitle(set, comp))}</a> <span class="pill">Latihan soal</span> <span class="ps-open">Terbuka</span></p>
-            <p class="ps-desc">${e(comp ? comp.nama : k)}${set.r ? ` · ${e(set.r)}` : ''}</p>
-            <p class="ps-facts mono-dim">${set.list.length} soal · ${e(levelRange(set.list))} · ${stars(Math.max(...set.list.map((p) => p.klas.bintang || 1)))}</p>
-          </div>
-          <div class="ps-side">
-            <span class="ps-bar" aria-hidden="true"><span data-ps-bar></span></span>
-            <span class="ps-done mono-dim" data-ps-done></span>
-            <a class="btn ps-go" href="${e(set.key)}/index.html">Buka →</a>
-          </div>
-        </li>`).join('\n')}
-        </ol>
-      </section>`;
-    }).join('\n')}
-    <script src="${rel}assets/js/paket.js"></script>`;
-  return layout({ site, rel, title: 'Paket soal', bodyClass: 'tool-page bank-page paket-page clean', body });
+// the list of papers moved to koleksi/ (scripts/lib/koleksi-templates.js); old links go there
+function paketIndexPage({ site }) {
+  const to = '../../koleksi/index.html';
+  return layout({
+    site, rel: '../../', title: 'Koleksi kontes', bodyClass: 'tool-page clean',
+    body: `<meta http-equiv="refresh" content="0; url=${to}"><p>Daftar paket sekarang ada di <a href="${to}">Koleksi kontes</a>.</p>`,
+  });
 }
-function slug(x) { return String(x || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
 
-// one problem to work on: statement, answer box, hints, link to its own page
-function problemItem(p, n, { rel, toPage }) {
+// one row of a paper: number, statement, and what is known about the problem. Nothing to submit:
+// answers are for contests and practice sets.
+function problemItem(p, n, { rel, toPage, topicName }) {
   const k = p.klas;
   const s = p.meta.sumber || {};
-  const hints = p.hintsHtml.length ? `<details class="ps-hints"><summary>Petunjuk (${p.hintsHtml.length})</summary>${p.hintsHtml.map((h, i) => `<div class="petunjuk"><span class="petunjuk-label">${p.hintsHtml.length > 1 ? `Petunjuk ${i + 1}.` : 'Petunjuk.'}</span> ${h}</div>`).join('')}</details>` : '';
-  const answer = p.answerHash ? `<form class="ps-answer" data-ps-check data-hash="${p.answerHash}" data-pid="${e(p.pageId)}">
-      <label><span class="mono-label">Jawaban</span> <input name="a" autocomplete="off" spellcheck="false" placeholder="${k.jenis === 'pilihan-ganda' ? 'A, B, C, D, atau E' : 'misalnya 12, -3/4, 2√3'}"></label>
-      <button class="btn btn-ghost" type="submit">Periksa</button><span class="ps-result" aria-live="polite"></span>
-    </form>` : `<p class="ps-noanswer"><button type="button" class="btn btn-ghost" data-ps-done-toggle>Tandai selesai</button> <span class="mono-dim">${k.jenis === 'uraian' ? 'Soal uraian: tulis buktinya, lalu bandingkan dengan solusi.' : 'Kunci jawaban belum tersedia untuk diperiksa otomatis.'}</span></p>`;
-  return `<li class="ps-item" id="soal-${n}" data-id="${e(p.meta.id)}" data-pid="${e(p.pageId)}">
-    <div class="ps-item-head">
-      <span class="ps-n">${n}</span>
-      <span class="stars" title="Tingkat ${k.tingkat}/10">${stars(k.bintang)}</span>
-      <span class="mono-dim">${e(JENIS_NAMA[k.jenis] || k.jenis || '')} · tingkat ${k.tingkat}</span>
-      <span class="ps-solved mono-dim">✓ selesai</span>
-      <a class="ps-link mono-dim" href="${toPage}${e(p.meta.id)}/index.html#solusi">Solusi dan diskusi ›</a>
+  const href = `${toPage}${e(p.meta.id)}/index.html`;
+  const html = (x) => x.replace(/\{\{ROOT\}\}/g, rel);
+  const hints = p.hintsHtml.length ? `<details class="ps-hints"><summary>Petunjuk (${p.hintsHtml.length})</summary>${p.hintsHtml.map((h, i) => `<div class="petunjuk"><span class="petunjuk-label">${p.hintsHtml.length > 1 ? `Petunjuk ${i + 1}.` : 'Petunjuk.'}</span> ${html(h)}</div>`).join('')}</details>` : '';
+  const nomor = /\d+/.test(String(s.nomor || '')) ? s.nomor : n;
+  return `<li class="ps-row" id="soal-${n}" data-pid="${e(p.pageId)}">
+    <a class="ps-row-n" href="${href}">${e(nomor)}</a>
+    <div class="ps-row-body">
+      <div class="soal-statement protectable" data-lang-pane="id"${p.englishHtml ? '' : ' data-only'}>${html(p.statementHtml)}</div>
+      ${p.englishHtml ? `<div class="soal-statement protectable" data-lang-pane="en" lang="en" hidden>${html(p.englishHtml)}</div>` : ''}
+      ${hints}
     </div>
-    <div class="soal-statement protectable">${p.statementHtml.replace(/\{\{ROOT\}\}/g, rel)}</div>
-    <p class="ps-src mono-dim">${e(s.label)} · ${e(s.atribusi || '')}</p>
-    ${answer}
-    ${hints}
+    <div class="ps-row-side">
+      <a class="ps-row-open" href="${href}">Lihat soal</a>
+      <span title="Tingkat ${k.tingkat} dari 10">${stars(k.bintang)}</span>
+      ${k.topik.slice(0, 2).map((t) => `<a class="ps-row-topic" href="${toPage}index.html?t=${encodeURIComponent(t)}">${e(topicName(t))}</a>`).join('')}
+    </div>
   </li>`;
 }
 
-// ------------------------------------------------------------------ one paket to work through
-function paketPage({ site, set, comp }) {
+// ------------------------------------------------------------------ one paper
+function paketPage({ site, set, comp, tax }) {
   const rel = '../../../';
   const title = paketTitle(set, comp);
-  const body = `<nav class="mono-crumbs"><a href="${rel}index.html">Beranda</a><span>/</span><a href="../../index.html">Bank soal</a><span>/</span><a href="../index.html">Paket soal</a><span>/</span><span class="here">${e(title)}</span></nav>
+  const names = Object.fromEntries((tax.bidang || []).flatMap((b) => (b.topik || []).map((t) => [t.id, t.nama])));
+  const kontes = Bank.slug(set.k) || 'lain';
+  const multi = comp && [].concat(comp.jenjang || []).length > 1;
+  const langs = set.list.some((p) => p.englishHtml);
+  const body = `<nav class="mono-crumbs"><a href="${rel}index.html">Beranda</a><span>/</span><a href="${rel}koleksi/index.html">Koleksi kontes</a><span>/</span><a href="${rel}koleksi/${kontes}/index.html">${e(set.k || 'Lain')}</a><span>/</span><span class="here">${e([set.y, set.r].filter(Boolean).join(' ') || 'Soal')}</span></nav>
     <div class="ps-head">
-      <p class="ps-group-meta">${Logos.html(set.k, rel, 'komp-logo-md')}<span class="ps-tag">${e(set.k)}</span><span class="pill">Latihan soal</span></p>
-      <h1 class="bk-title">${e(title)}</h1>
-      <p class="bk-lead">${set.list.length} soal · ${e(levelRange(set.list))}${comp && comp.negara ? ` · ${e(comp.negara)}` : ''}. Kerjakan berurutan; jawaban isian dan pilihan ganda bisa diperiksa langsung. Kemajuanmu tersimpan di peramban ini.</p>
+      <div class="ps-head-title">${Logos.html(set.k, rel, 'komp-logo-md')}<h1 class="bk-title">${e(title)}</h1></div>
+      <p class="kt-facts">${[multi && set.jenjang, `${set.list.length} soal`, levelRange(set.list), comp && comp.negara].filter(Boolean).map(e).join(' · ')}</p>
       <div class="ps-actions">
-        <a class="btn" href="cetak.html">${ICON_PRINT} Cetak / PDF</a>
-        <a class="btn btn-ghost" href="../../index.html?p=${encodeURIComponent(set.key)}&o=nomor">Lihat di daftar soal</a>
-        <span class="ps-progress mono-dim" data-ps-progress></span>
+        <a class="btn" href="cetak.html">${ICON_PRINT} PDF</a>
+        ${langs ? `<div class="lang-switch" role="group" aria-label="Bahasa soal"><button type="button" data-lang="id" aria-pressed="true">ID</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="both" aria-pressed="false">Dua-duanya</button></div>` : ''}
       </div>
-      <ol class="ps-index" aria-label="Lompat ke soal">${set.list.map((p, i) => `<li><a href="#soal-${i + 1}" data-ps-dot="${e(p.pageId)}">${i + 1}</a></li>`).join('')}</ol>
     </div>
-    <ol class="ps-items">${set.list.map((p, i) => problemItem(p, i + 1, { rel, toPage: '../../' })).join('\n')}</ol>
+    <ol class="ps-rows">${set.list.map((p, i) => problemItem(p, i + 1, { rel, toPage: '../../', topicName: (t) => names[t] || t })).join('\n')}</ol>
     ${copyrightBox(sourcesOf(set.list), site)}
     <script src="${rel}assets/js/paket.js"></script>`;
   return layout({ site, rel, title, bodyClass: 'tool-page bank-page paket-do clean', body });
@@ -272,7 +235,7 @@ function latihanPage({ site, tax, reg, items }) {
     </section>
     <script type="application/json" data-lt-names>${JSON.stringify({ j: JENIS_NAMA, org: site.organization || site.title })}</script>
     <script src="${rel}assets/js/paket.js"></script>`;
-  return layout({ site, rel, title: 'Buat latihan', bodyClass: 'tool-page bank-page paket-do clean', body });
+  return layout({ site, rel, title: 'Buat latihan', nav: 'latihan', bodyClass: 'tool-page bank-page paket-do clean', body });
 }
 // filled in the browser from the ids in the address (paket.js)
 function latihanPrintPage({ site }) {
@@ -283,4 +246,4 @@ function latihanPrintPage({ site }) {
   });
 }
 
-module.exports = { paketIndexPage, paketPage, paketPrintPage, latihanPage, latihanPrintPage, paketTitle, sourcesOf };
+module.exports = { paketIndexPage, paketPage, paketPrintPage, latihanPage, latihanPrintPage, paketTitle, sourcesOf, tabs };
