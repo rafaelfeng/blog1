@@ -1,0 +1,35 @@
+The following are different views of the same cube. What is the letter on the opposite side of the letter $H$?
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \begin{scope}
+    \fill[gbB!20] (0,1.5)--(0.45,1.82)--(1.95,1.82)--(1.5,1.5)--cycle;
+    \fill[gbB!20] (1.5,0)--(1.95,0.32)--(1.95,1.82)--(1.5,1.5)--cycle;
+    \draw[thick] (0,0) rectangle (1.5,1.5);
+    \draw[thick] (0,1.5)--(0.45,1.82)--(1.95,1.82)--(1.5,1.5);
+    \draw[thick] (1.5,0)--(1.95,0.32)--(1.95,1.82);
+    \node at (0.75,0.75) {$E$};
+    \node at (0.975,1.66) {$H$};
+    \node at (1.725,0.91) {$S$};
+  \end{scope}
+  \begin{scope}[shift={(3.4,0.5)}]
+    \fill[gbB!20] (0,1.5)--(0.45,1.82)--(1.95,1.82)--(1.5,1.5)--cycle;
+    \fill[gbB!20] (1.5,0)--(1.95,0.32)--(1.95,1.82)--(1.5,1.5)--cycle;
+    \draw[thick] (0,0) rectangle (1.5,1.5);
+    \draw[thick] (0,1.5)--(0.45,1.82)--(1.95,1.82)--(1.5,1.5);
+    \draw[thick] (1.5,0)--(1.95,0.32)--(1.95,1.82);
+    \node at (0.75,0.75) {$O$};
+    \node at (0.975,1.66) {$S$};
+    \node at (1.725,0.91) {$P$};
+  \end{scope}
+  \begin{scope}[shift={(6.8,0)}]
+    \fill[gbB!20] (0,1.5)--(0.45,1.82)--(1.95,1.82)--(1.5,1.5)--cycle;
+    \fill[gbB!20] (1.5,0)--(1.95,0.32)--(1.95,1.82)--(1.5,1.5)--cycle;
+    \draw[thick] (0,0) rectangle (1.5,1.5);
+    \draw[thick] (0,1.5)--(0.45,1.82)--(1.95,1.82)--(1.5,1.5);
+    \draw[thick] (1.5,0)--(1.95,0.32)--(1.95,1.82);
+    \node at (0.75,0.75) {$S$};
+    \node at (0.975,1.66) {$H$};
+    \node at (1.725,0.91) {$P$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}

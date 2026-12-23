@@ -1,0 +1,24 @@
+Ingat segitiga Pascal:
+\[
+\begin{array}{ccccccccccc}
+& & & & & 1 & & & & & \\
+& & & & 1 & & 1 & & & & \\
+& & & 1 & & 2 & & 1 & & & \\
+& & 1 & & 3 & & 3 & & 1 & & \\
+& 1 & & 4 & & 6 & & 4 & & 1 & \\
+1 & & 5 & & 10 & & 10 & & 5 & & 1 \\
+& & & & & \text{dst.} & & & & &
+\end{array}
+\]
+Pemanfaatan segitiga Pascal antara lain:
+\[
+(10+1)^2=10^2+2\cdot10\cdot1+1^2=10(10+2)+1^2=10\times12+1^2.
+\]
+
+(a) Nyatakan $(10+1)^3$ dalam bentuk $10\times m+1^3$.
+
+(b) Nyatakan $(10+1)^4$ dalam bentuk $10\times n+1^4$.
+
+(c) Nyatakan $(10+1)^5$ dalam bentuk $10\times s+1^5$.
+
+(d) Jika $(10+1)^p=10\times t+1^p$ dan $p$ bilangan asli ganjil, nyatakan $t$ genap ataukah ganjil.

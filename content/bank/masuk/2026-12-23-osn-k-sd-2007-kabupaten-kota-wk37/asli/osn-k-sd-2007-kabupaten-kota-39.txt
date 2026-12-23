@@ -1,0 +1,10 @@
+Pusat-pusat lingkaran kecil terletak pada suatu garis tengah lingkaran besar. Jika ukuran keliling lingkaran besar adalah $56$ cm. Tentukan jumlah ukuran keliling keempat lingkaran kecil!
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw[thick] (0,0) circle (2.4);
+  \draw[thick] (-1.55,0) circle (0.85);
+  \draw[thick] (-0.325,0) circle (0.375);
+  \draw[thick] (0.775,0) circle (0.725);
+  \draw[thick] (1.95,0) circle (0.45);
+\end{tikzpicture}
+\end{center}

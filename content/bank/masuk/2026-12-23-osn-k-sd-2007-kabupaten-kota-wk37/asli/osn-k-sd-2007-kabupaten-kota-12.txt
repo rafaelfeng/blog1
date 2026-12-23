@@ -1,0 +1,15 @@
+The above diagram shows some factors of $108$. Then $x$ equals $\dots$
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \node[draw, rectangle, minimum width=1.6cm, minimum height=0.7cm] (top) at (0,0) {$108$};
+  \node[draw, circle, minimum size=0.9cm] (a) at (-3,-1.6) {$3$};
+  \node[draw, circle, minimum size=0.9cm] (b) at (-1,-1.6) {$4$};
+  \node[draw, circle, minimum size=0.9cm] (c) at (1,-1.6) {$9$};
+  \node[draw, circle, minimum size=0.9cm] (d) at (3,-1.6) {$x$};
+  \draw (top.south) -- (a.north);
+  \draw (top.south) -- (b.north);
+  \draw (top.south) -- (c.north);
+  \draw (top.south) -- (d.north);
+\end{tikzpicture}
+\end{center}
+\choices{$8$}{$14$}{$15$}{$18$}

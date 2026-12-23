@@ -1,0 +1,25 @@
+Dari segitiga $ABC$ berikut ini dipunyai:
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (12,0);
+  \coordinate (D) at (4,0);
+  \coordinate (C) at (4,8);
+  \coordinate (Q) at (4,4);
+  \coordinate (P) at (2,4);
+  \coordinate (R) at (8,4);
+  \fill[gbB!20] (A)--(D)--(Q)--(P)--cycle;
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[thick] (C)--(D);
+  \draw[thick] (P)--(R);
+  \fill (A) circle (1.6pt) node[below left] {$A$};
+  \fill (B) circle (1.6pt) node[below right] {$B$};
+  \fill (C) circle (1.6pt) node[above] {$C$};
+  \fill (D) circle (1.6pt) node[below] {$D$};
+  \fill (P) circle (1.6pt) node[above left] {$P$};
+  \fill (Q) circle (1.6pt) node[above right] {$Q$};
+  \fill (R) circle (1.6pt) node[above] {$R$};
+\end{tikzpicture}
+\end{center}
+$CD$ merupakan suatu garis tinggi, titik $Q$ tengah-tengah $CD$, dan $PR$ sejajar $AB$. Jika $AD=4$ cm, $BD=8$ cm, dan luas $\triangle ABC=48\text{ cm}^2$ maka luas trapesium $ADQP$ sama dengan $\dots\text{ cm}^2$.
+\choices{$12$}{$14$}{$16$}{$18$}

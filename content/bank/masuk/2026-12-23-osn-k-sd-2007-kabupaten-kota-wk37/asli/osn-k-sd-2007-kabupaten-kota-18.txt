@@ -1,0 +1,11 @@
+Berikut ini disajikan $4$ buah lingkaran kongruen dengan ukuran jari-jarinya $14$ cm dan sebuah persegi yang keempat titik sudutnya tepat berada di pusat-pusat lingkaran tersebut. Luas daerah dalam persegi yang tidak diarsir adalah $\dots\text{ cm}^2$.
+\begin{center}
+\begin{tikzpicture}[scale=0.18]
+  \foreach \x/\y in {0/0,28/0,28/28,0/28}{
+    \fill[gbB!20] (\x,\y) circle (14);
+    \draw[thick] (\x,\y) circle (14);
+  }
+  \draw[thick] (0,0) rectangle (28,28);
+\end{tikzpicture}
+\end{center}
+\choices{$142$}{$150$}{$160$}{$168$}
