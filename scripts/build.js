@@ -33,6 +33,7 @@ const akunLib = require('./lib/akun');
 const kontesMuat = require('./lib/kontes-muat');
 const kontesTpl = require('./lib/kontes-templates');
 const anggotaTpl = require('./lib/anggota-templates');
+const sewaTpl = require('./lib/sewa-templates');
 const Server = require('./lib/server');
 const versi = require('./lib/versi');
 const Daftar = require('../src/assets/js/daftar');
@@ -461,11 +462,19 @@ function loadKontes(site, bank, now) {
 function writeKontes(site, daftar, now) {
   fs.copyFileSync(path.join(__dirname, 'lib', 'kontes.js'), path.join(DIST, 'assets', 'js', 'konteslib.js'));
   if (site.server) {
-    write('kontes/ikut/index.html', kontesTpl.ikutPage({ site }));
-    write('kontes/ikut/ruang.html', kontesTpl.ruangPage({ site, k: kontesTpl.DINAMIS }));
+    const merek = (html) => (site.sewa ? sewaTpl.denganMerek(html) : html);
+    write('kontes/ikut/index.html', merek(kontesTpl.ikutPage({ site })));
+    write('kontes/ikut/ruang.html', merek(kontesTpl.ruangPage({ site, k: kontesTpl.DINAMIS })));
     write('kelola-kontes.html', anggotaTpl.kelolaKontesPage({ site }));
     write('koreksi.html', anggotaTpl.koreksiPage({ site }));
     write('sertifikat.html', anggotaTpl.sertifikatPage({ site }));
+    if (site.sewa) {
+      write('sewa.html', sewaTpl.sewaPage({ site }));
+      write('penyelenggara.html', sewaTpl.ruangPage({ site }));
+      write('sewa-kontes.html', sewaTpl.kontesPage(anggotaTpl.kelolaKontesPage({ site })));
+      write('kelola-sewa.html', sewaTpl.kelolaSewaPage({ site }));
+      write('kontes/oleh/index.html', sewaTpl.olehPage({ site }));
+    }
   }
   write('kontes/index.html', kontesTpl.indexPage({ site, daftar, now }));
   for (const k of daftar) {
@@ -556,6 +565,7 @@ async function main() {
   const site = yaml.load(fs.readFileSync(path.join(ROOT, 'site.yml'), 'utf8'));
   site.kelas = kelasLib.config(site);
   site.server = Server.config(site);
+  site.sewa = sewaTpl.config(site);
   // with the server on, the database holds the content keys and hands them to members
   const kunci = site.server && !CHECK_ONLY ? await Server.ambilKunci(site.server, (m) => log('warn', 'server', m)) : null;
   const ck = await cry.makeContentKey(kunci ? kunci.k1 : process.env.CONTENT_KEY);      // K1: solutions, teacher PDF

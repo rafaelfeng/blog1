@@ -125,7 +125,7 @@ function footer(site) {
   return `<footer class="footer"><div class="container">
     <nav class="footer-cols" aria-label="Peta situs">
       ${col('Koleksi soal', site.hasBank ? [link('koleksi/index.html', 'Semua kontes'), ...(site.koleksi || []).map((g) => link(`koleksi/index.html#${encodeURIComponent(g.id)}`, e(g.nama)))] : [])}
-      ${col('Latihan', [site.hasBank && link('bank/index.html', 'Cari soal'), site.hasBank && link('bank/latihan/index.html', 'Buat latihan'), site.harian && link('soal-harian/index.html', 'Soal harian'), site.kontes && link('kontes/index.html', 'Kontes online')])}
+      ${col('Latihan', [site.hasBank && link('bank/index.html', 'Cari soal'), site.hasBank && link('bank/latihan/index.html', 'Buat latihan'), site.harian && link('soal-harian/index.html', 'Soal harian'), site.kontes && link('kontes/index.html', 'Kontes online'), site.sewa && link('sewa.html', 'Adakan kontesmu sendiri')])}
       ${col('Buku', site.bukuSlug ? [...(site.banyakBuku ? [link('buku.html', 'Semua buku'), ...(site.buku || []).map((b) => link(urlBuku(site, b.slug), e(b.title)))] : [link('buku.html', 'Tentang buku'), link(`${site.bukuSlug}/index.html`, 'Daftar bab')]), jual && link('beli.html', site.server ? 'Keanggotaan buku' : 'Beli buku')] : [])}
       ${col('Akun', [site.server && link('daftar.html', 'Daftar gratis'), link('login.html', 'Masuk'), link('akun.html', 'Akun saya')])}
     </nav>

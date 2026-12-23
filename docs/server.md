@@ -122,6 +122,8 @@ A manager of the site can open every book without a membership.
 - **Settings** in `site.yml`: `tamu_menit` (minutes for visitors, 0 = no limit), `kelas_anggota_baru`
   (what every new member gets of the book: 0, 2 or 1).
 
+- **Other organizers.** Requests and limits of organizers who rent the site: [`rental.md`](rental.md).
+
 ## Limits to know about
 
 - **The time limit for visitors is counted in their browser.** Clearing the browser data starts it
