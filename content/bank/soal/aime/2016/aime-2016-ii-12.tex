@@ -1,0 +1,30 @@
+% ---
+% id: aime-2016-ii-12
+% status: tinjau
+% sumber:
+%   label: AIME 2016 II/12
+%   kompetisi: AIME
+%   tahun: 2016
+%   babak: II
+%   nomor: '12'
+%   negara: Amerika Serikat
+%   atribusi: AIME 2016 II
+%   lisensi: CC
+%   asal: masuk/2026-12-23-aime-2016-ii-4o9g/tempel.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: en
+% asli: content/bank/masuk/2026-12-23-aime-2016-ii-4o9g/asli/aime-2016-ii-12.txt
+% ---
+\begin{problem}
+The figure below shows a ring made of six small sections which you are to paint on a wall. You have four paint colors available and you will paint each of the six sections a solid color. Find the number of ways you can choose to paint the sections if no two adjacent sections can be painted with the same color.
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+ \draw[thick] (0,0) circle (4);
+ \draw[thick] (0,0) circle (3);
+ \foreach \a in {30,90,150,210,270,330}{
+ \draw[thick] (\a:3)--(\a:4);
+ }
+\end{tikzpicture}
+\end{center}
+\end{problem}
