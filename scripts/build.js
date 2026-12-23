@@ -28,6 +28,8 @@ const Logos = require('./lib/logos');
 const harian = require('./harian');
 const kelasLib = require('./lib/kelas');
 const akunLib = require('./lib/akun');
+const kontesMuat = require('./lib/kontes-muat');
+const kontesTpl = require('./lib/kontes-templates');
 
 const ROOT = path.resolve(__dirname, '..');
 const CONTENT = path.join(ROOT, 'content');
@@ -403,6 +405,27 @@ function loadHarian(bank) {
 }
 
 // ---------------------------------------------------------------------------
+// Online contests (content/kontes/*.yml, see docs/contest-system.md)
+// ---------------------------------------------------------------------------
+
+function loadKontes(bank, now) {
+  const dir = path.join(CONTENT, 'kontes');
+  return kontesMuat.muat({
+    dir, now, bank: new Map((bank ? bank.published : []).map((p) => [p.meta.id, p])),
+    onError: (file, msg) => log('error', file, msg),
+    render: (latex, file) => tex.renderBlocks(tex.stripComments(latex), makeCtx(`content/kontes/${file}`, path.join(dir, 'gambar'))),
+  });
+}
+function writeKontes(site, daftar, now) {
+  fs.copyFileSync(path.join(__dirname, 'lib', 'kontes.js'), path.join(DIST, 'assets', 'js', 'konteslib.js'));
+  write('kontes/index.html', kontesTpl.indexPage({ site, daftar, now }));
+  for (const k of daftar) {
+    write(`kontes/${k.slug}/index.html`, kontesTpl.detailPage({ site, k, now }));
+    write(`kontes/${k.slug}/ruang.html`, kontesTpl.ruangPage({ site, k }));
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Book PDFs (built by LuaLaTeX in CI, see .github/workflows/book.yml)
 // ---------------------------------------------------------------------------
 
@@ -487,6 +510,9 @@ async function main() {
   const bank = await loadBank(ck);
   site.hasBank = !!(bank && bank.published.length);
   site.harian = loadHarian(bank);
+  const now = Date.now();
+  const kontes = await loadKontes(bank, now);
+  site.kontes = kontes.length > 0;
   const chaptersOf = (b) => b.parts.flatMap((p) => p.chapters);
   const count = books.reduce((s, b) => s + chaptersOf(b).reduce((t, c) => t + c.problems.length, 0), 0);
 
@@ -559,6 +585,7 @@ async function main() {
   write('akun.html', tpl.accountPage({ site, books }));
   if (site.kelas.aktif) write('beli.html', tpl.buyPage({ site, books }));
   if (bank) writeBank(site, bank, books);
+  if (site.kontes) writeKontes(site, kontes, now);
   write('index.html', tpl.homePage({ site, books }));
   for (const book of books) {
     write(`${book.slug}/index.html`, tpl.bookPage({ site, book }));

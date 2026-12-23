@@ -132,6 +132,12 @@ A problem comes back only after every other suitable problem has been used. The 
 `/soal-harian/`, with the archive, and the front page links to it. To choose a problem yourself, add
 or change a line in `content/bank/harian.yml`. Locally: `node scripts/harian.js --cek`.
 
+## Online contests
+
+`/kontes/` holds timed contests, one file each in `content/kontes/`. Practice contests work on the
+static site; collecting answers from all participants needs a server. How to add a contest, what is
+published when, and the server design: [`docs/contest-system.md`](docs/contest-system.md).
+
 ## Paid book classes (manual verification)
 
 The book is sold in two lifetime classes (`site.yml` → `jual`): **Kelas 2** (students: materials,

@@ -1,0 +1,36 @@
+# Format lengkap: docs/contest-system.md
+nama: "Latihan Kontes #1"
+deskripsi: Delapan soal isian dan satu soal uraian untuk mencoba ruang kontes.
+jenis: latihan
+mulai: "2026-12-23T00:00+07:00"
+selesai: "2027-01-31T23:59+07:00"
+durasi: 60            # menit
+medali: { emas: 7, perak: 5, perunggu: 3 }
+soal:
+  - isi: Bilangan real $x$ dan $y$ memenuhi $x + y = 7$ dan $xy = 5$. Tentukan nilai $x^3 + y^3$.
+    jawaban: "238"
+    pembahasan: $x^3 + y^3 = (x+y)^3 - 3xy(x+y) = 343 - 105 = 238$.
+  - isi: Berapa banyak susunan huruf-huruf pada kata KONTES sehingga huruf O dan E tidak bersebelahan?
+    jawaban: "480"
+    pembahasan: Ada $6! = 720$ susunan. Susunan dengan O dan E bersebelahan ada $2 \cdot 5! = 240$. Jadi, banyaknya $720 - 240 = 480$.
+  - isi: Tentukan sisa pembagian $7^{2027}$ oleh $100$.
+    jawaban: "43"
+    pembahasan: Karena $7^4 = 2401 \equiv 1 \pmod{100}$ dan $2027 = 4 \cdot 506 + 3$, diperoleh $7^{2027} \equiv 7^3 = 343 \equiv 43 \pmod{100}$.
+  - isi: Segitiga $ABC$ siku-siku di $B$ dengan $AB = 8$ dan $BC = 15$. Titik $I$ adalah titik pusat lingkaran dalamnya. Tentukan nilai $IC^2$.
+    jawaban: "153"
+    pembahasan: Sisi miringnya $AC = 17$, sehingga jari-jari lingkaran dalam $r = \frac{8 + 15 - 17}{2} = 3$. Jarak $C$ ke titik singgung pada $BC$ adalah $15 - 3 = 12$. Jadi, $IC^2 = 12^2 + 3^2 = 153$.
+  - isi: Untuk setiap bilangan real $x \neq 0$ berlaku $f(x) + 2f\left(\frac{1}{x}\right) = 3x$. Tentukan $f(2)$.
+    jawaban: "-1"
+    pembahasan: Untuk $x = 2$ diperoleh $f(2) + 2f\left(\frac12\right) = 6$, dan untuk $x = \frac12$ diperoleh $f\left(\frac12\right) + 2f(2) = \frac32$. Dari keduanya, $3f(2) = 2 \cdot \frac32 - 6 = -3$, jadi $f(2) = -1$.
+  - isi: Tentukan banyak pasangan terurut bilangan bulat positif $(a, b)$ yang memenuhi $\frac{1}{a} + \frac{1}{b} = \frac{1}{12}$.
+    jawaban: "15"
+    pembahasan: Persamaan itu setara dengan $(a - 12)(b - 12) = 144$. Karena $a, b > 12$, setiap faktor positif dari $144 = 2^4 \cdot 3^2$ memberi tepat satu pasangan. Banyaknya $5 \cdot 3 = 15$.
+  - isi: Tiga dadu setimbang dilempar bersamaan. Tentukan peluang hasil kali ketiga mata dadu habis dibagi $6$.
+    jawaban: "133/216"
+    pembahasan: Peluang tidak ada kelipatan $3$ adalah $\left(\frac23\right)^3 = \frac{8}{27}$, peluang tidak ada bilangan genap $\left(\frac12\right)^3 = \frac18$, dan peluang keduanya sekaligus (hanya $1$ dan $5$) $\left(\frac13\right)^3 = \frac{1}{27}$. Jadi, peluangnya $1 - \frac{8}{27} - \frac18 + \frac{1}{27} = \frac{133}{216}$.
+  - isi: Berapa banyak bilangan bulat positif $n \leq 2027$ sehingga $n^2 + n$ habis dibagi $12$?
+    jawaban: "675"
+    pembahasan: $n(n+1)$ habis dibagi $12$ tepat ketika $n \equiv 0, 3, 8, 11 \pmod{12}$. Karena $2027 = 12 \cdot 168 + 11$, banyaknya $4 \cdot 168 + 3 = 675$.
+  - jenis: uraian
+    isi: Buktikan bahwa $n^5 - n$ habis dibagi $30$ untuk setiap bilangan bulat $n$.
+    pembahasan: Perhatikan bahwa $n^5 - n = (n-1)n(n+1)(n^2+1)$. Hasil kali tiga bilangan bulat berurutan $(n-1)n(n+1)$ habis dibagi $2$ dan $3$. Menurut teorema kecil Fermat, $n^5 \equiv n \pmod 5$. Karena $2$, $3$, dan $5$ saling prima, $n^5 - n$ habis dibagi $30$.

@@ -662,7 +662,7 @@
     return res;
   }
 
-  // id for a draft: "<kompetisi>-<tahun>-<babak>-<nomor>"
+  // id for a draft: "<kompetisi>-<tahun>-<jenjang, SD and SMP only>-<babak>-<peserta>-<nomor>"
   // individual and team contests of one competition are told apart by "peserta"
   var PESERTA = { individu: 'Individu', beregu: 'Beregu' };
   function pesertaOf(text) {
@@ -672,12 +672,15 @@
     return null;
   }
   function draftId(sheet, nomor, k, slug) {
-    var parts = [sheet.kompetisi || sheet.label || 'soal', sheet.tahun, sheet.babak, sheet.peserta, nomor || String(k + 1)].filter(function (x) { return x !== undefined && x !== null && x !== ''; });
+    var parts = [sheet.kompetisi || sheet.label || 'soal', sheet.tahun, jenjangName(sheet), sheet.babak, sheet.peserta, nomor || String(k + 1)].filter(function (x) { return x !== undefined && x !== null && x !== ''; });
     return slug(parts.join('-'));
   }
   // label shown on the site: "IMO 2019/1", "AIME 2020 I/7"
+  function draftHead(sheet) {
+    return [sheet.kompetisi, sheet.tahun, jenjangName(sheet), sheet.babak, PESERTA[sheet.peserta] || sheet.peserta].filter(Boolean).join(' ');
+  }
   function draftLabel(sheet, nomor, k) {
-    var head = [sheet.kompetisi, sheet.tahun, sheet.babak, PESERTA[sheet.peserta] || sheet.peserta].filter(Boolean).join(' ');
+    var head = draftHead(sheet);
     return (head || 'Soal') + (head ? '/' : ' ') + (nomor || k + 1);
   }
 
@@ -701,19 +704,28 @@
     (opts.existing || []).forEach(function (e) { ids[e.id] = 1; });
     var drafts = [], k = 0;
     results.forEach(function (res) {
+      var seen = {};
       res.problems.forEach(function (p) {
         var sheet0 = sheet;
         var sec = p.section || {};
+        // the same problem twice in one upload (a file pasted again): one draft
+        var twin = p.nomor && (seen[p.nomor] || []).some(function (o) { return o.statement.replace(/\s+/g, '') === p.statement.replace(/\s+/g, ''); });
+        if (twin) return;
+        if (p.nomor) (seen[p.nomor] = seen[p.nomor] || []).push(p);
+        // sheet.tetap: the sheet was split or corrected by the editor, so what it says wins over
+        // the headings inside the text
+        if (sheet0.tetap) sec = { tahun: sheet0.tahun ? null : sec.tahun, babak: sheet0.babak ? null : sec.babak, peserta: sheet0.peserta ? null : sec.peserta, bagian: sec.bagian };
         var sh = Object.assign({}, sheet0, !sheet0.peserta && res.peserta ? { peserta: res.peserta } : {}, sec.tahun ? { tahun: sec.tahun } : {}, sec.babak ? { babak: sec.babak } : {}, sec.peserta ? { peserta: sec.peserta } : {});
         var nomor = p.nomor ? (sec.bagian ? sec.bagian.split(' ')[0] + ' ' + p.nomor : p.nomor) : p.nomor;
         var id = draftId(sh, nomor, k, opts.slug), base = id, n = 1;
         while (ids[id]) id = base + '-' + String.fromCharCode(97 + n++);
         ids[id] = 1;
-        var flags = p.flags.slice();
+        // the year came from the editor's sheet, not from a guess
+        var flags = p.flags.filter(function (f) { return !(f === 'tahun' && sheet0.tetap && sheet0.tahun); });
         (opts.existing || []).forEach(function (e) { if (e.statement && similarity(e.statement, p.statement) >= 0.8) flags.push('duplikat:' + e.id); });
         var sumber = {
           label: draftLabel(sh, nomor, k), kompetisi: sh.kompetisi, tahun: sh.tahun ? Number(sh.tahun) : undefined,
-          babak: sh.babak, peserta: sh.peserta || undefined, nomor: nomor || undefined, negara: sheet.negara, url: sheet.url, diskusi: p.diskusi || undefined, penulis: sheet.penulis,
+          jenjang: sh.jenjang || undefined, babak: sh.babak, peserta: sh.peserta || undefined, nomor: nomor || undefined, negara: sheet.negara, url: sheet.url, diskusi: p.diskusi || undefined, penulis: sheet.penulis,
           atribusi: sec.tahun && sheet.tahun && sec.tahun !== Number(sheet.tahun) ? String(sheet.atribusi || '').replace(String(sheet.tahun), String(sec.tahun)) : sheet.atribusi, lisensi: sheet.lisensi, asal: 'masuk/' + opts.batch + (res.file ? '/' + res.file : ''), ditambahkan: opts.today,
         };
         drafts.push({
@@ -731,7 +743,7 @@
   // heading line) or its name, so a batch of several years needs no typing per file.
   // "Soal OSN tingkat Provinsi Matematika SMA 2004" -> OSN-P SMA, 2004, Provinsi
   // "2024 AMC 8" -> AMC 8, 2024;  "AIME 2019 I" -> AIME, 2019, I
-  function guessSheet(name, text) {
+  function guessSheet(name, text, opts) {
     var src = String(text || '');
     var title = '';
     var m = /\\(?:section|title|chapter)\*?\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}/.exec(src) || /\\textbf\{([^{}]{8,})\}/.exec(src) || /\{\\(?:Large|LARGE|large|huge)\s*\\textbf\{([^{}]+)\}/.exec(src);
@@ -768,16 +780,342 @@
         if (/^(AMC|AIME|USA)/i.test(out.kompetisi)) { out.negara = 'Amerika Serikat'; out.bahasa = 'en'; }
       }
     }
+    // LMNas, PHI, PEMNAS, ... , names from kompetisi.yml, editions ("LMNas 33"), rounds, jenjang
+    var hi = headingInfo(title || (/^tempel$/i.test(fname) ? '' : fname), opts);
+    ['kompetisi', 'negara', 'tahun', 'babak'].forEach(function (k) { if (!out[k] && hi[k]) out[k] = hi[k]; });
+    var jj = hi.jenjang || jenjangIn(out.kompetisi);
+    if (jj) out.jenjang = jj;
     if (!out.babak) {
       var bk = /\b(penyisihan|semi ?final|final|hari (?:1|2|pertama|kedua)|day [12])\b/i.exec(hay);
       if (bk) out.babak = bk[1].charAt(0).toUpperCase() + bk[1].slice(1).toLowerCase();
     }
     var ps = pesertaOf(hay);
     if (ps) out.peserta = ps;
-    if (out.kompetisi) out.atribusi = out.kompetisi + (out.tahun ? ' ' + out.tahun : '') + (out.babak && !/^(Provinsi|Nasional|Kabupaten\/Kota)$/.test(out.babak) ? ' ' + out.babak : '');
+    if (out.kompetisi) out.atribusi = out.kompetisi + (out.tahun ? ' ' + out.tahun : '') + (jenjangName(out) ? ' ' + jenjangName(out) : '') + (out.babak && !/^(Provinsi|Nasional|Kabupaten\/Kota)$/.test(out.babak) ? ' ' + out.babak : '');
     out.judul = title.trim() || fname.trim();
     return out;
   }
 
-  return { guessSheet: guessSheet, makeDrafts: makeDrafts, similarity: similarity, convert: convert, fromTex: fromTex, fromText: fromText, unicodeToTex: unicodeToTex, wrapMath: wrapMath, houseStyleTex: houseStyleTex, draftId: draftId, draftLabel: draftLabel, pesertaOf: pesertaOf, PESERTA: PESERTA, FLAG_TEXT: FLAG_TEXT };
+  // ------------------------------------------------------------------ several contests in one text
+  // splitContests(name, text, { reg, known }) cuts one pasted text or file at the headings that
+  // name another contest ("OMITS 2021 Penyisihan SMP", "LMNas 33 UGM (Tingkat SMA)", "Babak Final")
+  // and returns one part per competition, year, jenjang, round and individual/team:
+  //   [{ name, text, sheet: { kompetisi, tahun, babak, jenjang, peserta, negara, atribusi }, judul, edisi }]
+  // A heading says only what changes: "Babak Final" under "OMITS 2021 SMP" is OMITS 2021 SMP Final.
+  // Text with fewer than two contests comes back whole.
+  //   reg    kompetisi.yml (names and aliases);  known  names already used in the bank
+  //
+  // Contests whose headings give an edition instead of a year: year = edisi + edition.
+  // `babak` lists rounds the bank files under another name.
+  var CONTESTS = [
+    { nama: 'LMNas UGM', re: /\bLMNas(?:\s+UGM)?\b/i, negara: 'Indonesia', edisi: 1989, babak: { '75 besar': 'Semifinal' } },
+    { nama: 'OMITS ITS', re: /\bOMITS(?:\s+ITS)?\b/i, negara: 'Indonesia', edisi: 2006 },
+    { nama: 'PHI UNISMA', re: /\bPHI(?:\s+(?:UNISMA|(?=Olimpiade)))|\bPHI\b(?=.*\b(?:19|20)\d\d\b)/, negara: 'Indonesia', babak: { 'Perebutan Juara': 'Final' } },
+    { nama: 'PEMNAS UB', re: /\bPEMNAS(?:\s+UB)?\b/i, negara: 'Indonesia' },
+    { nama: 'Logika UI', re: /\bLogika\s+UI\b/i, negara: 'Indonesia' },
+    { nama: 'IWYMIC', re: /\b(?:IWYMIC|TIMC|InIMC|BIMC|SAIMC)\b(?:\s*\((?:TIMC|InIMC|BIMC|SAIMC)\))?/i, negara: 'Internasional' },
+    { nama: 'Indonesian TST', re: /\bIndonesian?\s+TST\b|\bTST\s+Indonesia\b|\bPelatnas(?:\s+IMO)?\b/i, negara: 'Indonesia' },
+    { nama: 'AHSME', re: /\bAHSME\b/, negara: 'Amerika Serikat' },
+  ];
+  var ROMAN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XX: 20 };
+  function num(x) { return /^\d+$/.test(x) ? Number(x) : ROMAN[String(x).toUpperCase()] || null; }
+  function escRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'); }
+  function titleCase(s) { return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase(); }
+
+  // SD, SMP or SMA from a heading ("Tingkat SMA", "SMP/MTs", "Senior")
+  function jenjangIn(text) {
+    var t = String(text || '');
+    var m = /\b(SMA|SMK|SMP|MTs|SD)\b/.exec(t) || /\b(?:tingkat|jenjang)\s+(sma|smk|smp|mts|sd)\b/i.exec(t);
+    if (m) { var j = m[1].toUpperCase(); return j === 'SMK' ? 'SMA' : j === 'MTS' ? 'SMP' : j; }
+    if (/\bSenior\b/i.test(t)) return 'SMA';
+    if (/\bJunior\b/i.test(t) && !/Junior\s+(?:Balkan|Mathematical)/i.test(t)) return 'SMP';
+    return null;
+  }
+  // jenjang of a problem in the bank: its own field, or the one in its competition's name
+  // (OSN SMA) or in its id (omits-its-2021-smp-penyisihan-3)
+  function jenjangOf(row) {
+    if (row.jenjang) return row.jenjang;
+    var m = /\b(SD|SMP|SMA)\b/.exec(row.kompetisi || '') || /-(sd|smp|sma)-/.exec(row.id || '');
+    return m ? m[1].toUpperCase() : '';
+  }
+  // the jenjang to write in ids and labels: only SD and SMP, and not when the competition's name has it
+  function jenjangName(sheet) {
+    var j = sheet.jenjang;
+    return j && j !== 'SMA' && !new RegExp('\\b' + j + '\\b').test(sheet.kompetisi || '') ? j : '';
+  }
+
+  // what a heading says: { kompetisi, tahun, edisi, babak, jenjang, peserta, negara, sisa }
+  // sisa = the words that are none of these (a sentence that mentions a contest has many)
+  function headingInfo(title, opts) {
+    opts = opts || {};
+    var s = ' ' + String(title || '').replace(/\\[a-zA-Z]+\*?/g, ' ').replace(/[{}~*#=_|"“”]+/g, ' ').replace(/[–—]|--+/g, ' - ').replace(/\s+/g, ' ').trim() + ' ';
+    var out = {}, m;
+    var spec = null;
+    function take(re) { var r = re.exec(s); if (r) s = s.slice(0, r.index) + ' ' + s.slice(r.index + r[0].length); return r; }
+
+    out.jenjang = jenjangIn(s) || undefined;
+    out.peserta = pesertaOf(s) || undefined;
+    // --- year first, so that "2021" is never read as an edition
+    m = take(/\b(19[5-9]\d|20[0-4]\d)(?:\s*\/\s*(?:20)?\d\d)?\b/);
+    if (m) out.tahun = Number(m[1]);
+    // --- competition: OSN and its levels, the list above, kompetisi.yml, names used in the bank
+    if ((m = take(/\b(?:(OSN|KSN)(?:\s*-\s*([PKN]))?|(OSP|OSK)|Olimpiade\s+Sains(?:\s+Nasional)?)\b(?!\s*-?\s*[a-z]+\.)/))) {
+      var lvl = (m[2] || (m[3] ? m[3].slice(-1) : '')).toUpperCase();
+      if (!lvl && /provinsi/i.test(s)) lvl = 'P';
+      if (!lvl && /kabupaten|kota/i.test(s)) lvl = 'K';
+      take(/\b(?:tingkat\s+)?(?:provinsi|kabupaten(?:\s*\/\s*kota)?|kota|nasional)\b/i);
+      out.kompetisi = 'OSN' + (lvl === 'P' || lvl === 'K' ? '-' + lvl : '') + (out.jenjang ? ' ' + out.jenjang : '');
+      out.babak = lvl === 'P' ? 'Provinsi' : lvl === 'K' ? 'Kabupaten/Kota' : 'Nasional';
+      out.negara = 'Indonesia';
+    }
+    CONTESTS.forEach(function (c) {
+      if (out.kompetisi || !(m = c.re.exec(out.tahun ? s + ' 2000' : s))) return;
+      out.kompetisi = c.nama; out.negara = c.negara; spec = c;
+      s = s.replace(m[0].trim(), ' ');
+      take(/\b(?:UGM|ITS|UNISMA|UB)\b/);
+    });
+    if (!out.kompetisi) {
+      var names = [];
+      (opts.reg || []).forEach(function (c) { [c.kode].concat(c.alias || []).forEach(function (a) { names.push({ a: String(a), k: c.kode, n: c.negara }); }); });
+      (opts.known || []).forEach(function (k) { names.push({ a: k, k: k }); });
+      names.sort(function (x, y) { return y.a.length - x.a.length; });
+      for (var i = 0; i < names.length && !out.kompetisi; i++) {
+        // short names must be written as they are: "bmo" or "contoh" in a sentence is no contest
+        var re = new RegExp('(^|[^A-Za-z0-9])' + escRe(names[i].a) + '(?![A-Za-z0-9])', names[i].a.length > 6 && names[i].a !== 'Contoh' ? 'i' : '');
+        if (/^AMC\s?(10|12)[AB]$/i.test(names[i].a)) continue;
+        // "AMC 10A", "AMC 12 B": the letter is the round
+        var ab = /^AMC (?:10|12)$/.test(names[i].a) && new RegExp('\\b' + escRe(names[i].a) + '\\s?([AB])\\b').exec(s);
+        if (ab) out.babak = ab[1];
+        if (!(m = ab || re.exec(s))) continue;
+        out.kompetisi = names[i].k; out.negara = names[i].n;
+        s = s.slice(0, m.index) + ' ' + s.slice(m.index + m[0].length);
+      }
+    }
+    // --- edition ("LMNas 33", "7th OMITS", "ke-7") -> year, for contests whose first year is known
+    m = take(/\b(?:ke|edisi)\s*-?\s*(\d{1,2}|[IVX]+)\b(?!\s*besar)/i) || take(/\b(\d{1,2})(?:st|nd|rd|th)\b/i) ||
+      (spec && spec.edisi && take(/(?:^|\s)(\d{1,2}|[IVX]{2,})(?=\s)(?!\s*besar)(?=[^A-Za-z0-9]*(?:$|[-(]|babak|soal|tingkat|jenjang|S[DM]))/i));
+    if (m && num(m[1])) {
+      out.edisi = num(m[1]);
+      if (!out.tahun && spec && spec.edisi) { out.tahun = spec.edisi + out.edisi; out.dariEdisi = true; }
+    }
+    // --- round
+    if (!out.babak || out.babak === 'Nasional') {
+      var ro = '([IVX]+|\\d{1,2}|pertama|kedua|ketiga)\\b';
+      var ORD = { pertama: 1, kedua: 2, ketiga: 3 };
+      var rnd = function (x) { x = x.toLowerCase(); return ORD[x] ? String(ORD[x]) : x.toUpperCase(); };
+      if ((m = take(/\bSimulasi(?:\s+IMO)?(?:\s+([IVX]+|\d))?\b/i))) { out.babak = m[0].trim().replace(/\s+/g, ' '); take(/\bTahap\s+[IVX\d]+\b/i); take(/\bTes\b/i); }
+      else if ((m = take(new RegExp('\\b(?:Tahap|Pelatnas)\\s+([IVX]+|\\d)\\s*[,-]?\\s*(?:Tes|Test)\\s+([IVX]+|\\d+)\\b', 'i')))) out.babak = m[1].toUpperCase() + '-' + num(m[2]);
+      else if ((m = take(/\b(\d{2,3})\s*besar\b/i))) out.babak = m[1] + ' besar';
+      else if ((m = take(/\bperebutan\s+juara\b/i))) out.babak = 'Perebutan Juara';
+      else if ((m = take(/\bpenyisihan(?:\s+([IVX]+|\d)\b)?/i))) out.babak = 'Penyisihan' + (m[1] ? ' ' + m[1].toUpperCase() : '');
+      else if (take(/\bperempat\s*-?\s*final\b/i)) out.babak = 'Perempat final';
+      else if (take(/\bsemi\s*-?\s*final\b/i)) out.babak = 'Semifinal';
+      else if (take(/\b(?:grand\s+)?final\b/i)) out.babak = 'Final';
+      else if ((m = take(new RegExp('\\b(?:hari|day)\\s+(?:ke\\s*-?\\s*)?' + ro, 'i')))) { out.hari = 'Hari ' + (num(rnd(m[1])) || m[1]); if (!out.babak) out.babak = out.hari; }
+      else if ((m = take(new RegExp('\\b(?:tes|test)\\s+' + ro, 'i')))) out.babak = 'Tes ' + rnd(m[1]);
+      else if ((m = take(new RegExp('\\b(round|tahap|babak)\\s+' + ro, 'i')))) out.babak = /babak/i.test(m[1]) ? rnd(m[2]) : titleCase(m[1]) + ' ' + rnd(m[2]);
+      else if (/^AIME$/.test(out.kompetisi || '') && (m = take(/\b(II|I)\b/))) out.babak = m[1];
+    }
+    if (spec && spec.babak && spec.babak[out.babak]) out.babak = spec.babak[out.babak];
+    // --- what is left
+    var FILL = /\b(?:soal|naskah|babak|tingkat|jenjang|kategori|level|tahun|kompetisi|lomba|olimpiade|olympiad|matematika|mathematics?|math|nasional|contest|competition|round|problems?|test|tes|seleksi|untuk|for|the|of|dan|and|se?derajat|SMA|SMK|MA|SMP|MTs|SD|MI|senior|junior|individual|individu|perorangan|perseorangan|beregu|kelompok|team|tim|group|pilihan|ganda|isian|singkat|uraian|essai|esai|essay|bagian|section|part|pertama|kedua|solusi|pembahasan|kunci|jawaban|solutions?|answers?|I|II|III|IV|V|[AB])\b/gi;
+    out.solusi = /\b(?:solusi|pembahasan|kunci|solutions?|answer\s+key)\b/i.test(title) || undefined;
+    out.sisa = s.replace(FILL, ' ').replace(/[^A-Za-z0-9\u00c0-\u024f]+/g, ' ').trim().split(' ').filter(Boolean);
+    Object.keys(out).forEach(function (k) { if (out[k] === undefined || out[k] === null) delete out[k]; });
+    return out;
+  }
+  // is this line (outside \section) a contest heading? Only when it says little else
+  function headingLine(line, opts) {
+    var l = line.trim();
+    if (!l || l.length > 130 || /\$|\\item\b|\\begin\{(?!center)|[?!;]\s*(?:\}|$)/.test(l)) return null;
+    // a numbered problem or a choice is never a heading ("7th OMITS" and "2021 AMC 8" may be)
+    if (/^\s*(?:\d{1,2}\s*[.)]|\(?[A-Ea-e]\s?[.)]\s)/.test(l)) return null;
+    if (/^\s*(?:Problem|Soal|Question|Nomor|Masalah)\s*(?:No\.?\s*)?\d{1,2}\b/i.test(l)) return null;
+    var i = headingInfo(l, opts);
+    if (i.kompetisi) return i.sisa.length <= 2 && (i.tahun || i.edisi || i.jenjang || i.peserta || (i.babak && !/[.,]$/.test(l))) ? i : null;
+    if (i.sisa.length || /[.,:]$/.test(l) && /\s/.test(l) === false) return null;
+    // a wrapped line of a problem may end in "tim" or "final"; a heading starts with a capital
+    var w = l.replace(/\\[a-zA-Z]+\*?|[^A-Za-z0-9 ]/g, ' ').trim();
+    if (!/^[A-Z]/.test(w)) return null;
+    if (i.babak || i.jenjang || i.peserta) return i;
+    // "Kunci Jawaban", "Pembahasan Soal"; a lone "Solusi" belongs to the problem above it
+    if (i.solusi && /\s/.test(w) && !/:\s*\S/.test(l)) return i;
+    return i.tahun && /\b(?:tahun|soal)\b/i.test(l) ? i : null;
+  }
+
+  var FIELDS = ['kompetisi', 'tahun', 'jenjang', 'babak', 'peserta'];
+  // the context after a heading: what it says, and what it leaves unsaid from the headings above
+  function inherit(ctx, i) {
+    var next = {};
+    var newComp = i.kompetisi && i.kompetisi !== ctx.kompetisi;
+    var newYear = i.tahun && i.tahun !== ctx.tahun;
+    next.kompetisi = i.kompetisi || ctx.kompetisi;
+    next.negara = i.kompetisi ? i.negara : ctx.negara;
+    next.tahun = i.tahun || (newComp ? undefined : ctx.tahun);
+    next.dariEdisi = i.tahun ? i.dariEdisi : newComp ? undefined : ctx.dariEdisi;
+    var fresh = newComp || newYear;
+    next.jenjang = i.jenjang || (fresh ? undefined : ctx.jenjang);
+    next.babak = i.babak || (fresh || (i.kompetisi && i.tahun) ? undefined : ctx.babak);
+    next.peserta = i.peserta || (fresh || i.babak || (i.kompetisi && i.tahun) ? undefined : ctx.peserta);
+    // "OSN 2006" then "Tingkat SMP": the competition's name carries the jenjang
+    if (/^OSN(-[PK])?( (SD|SMP|SMA))?$/.test(next.kompetisi || '') && next.jenjang) next.kompetisi = next.kompetisi.replace(/ (SD|SMP|SMA)$/, '') + ' ' + next.jenjang;
+    return next;
+  }
+  function keyOf(c) { return FIELDS.map(function (f) { return String(c[f] || '').toLowerCase(); }).join('|'); }
+  function firstNumber(t) {
+    var m = /\\begin\{(?:problem|soal|prob|exercise|question|pr|masalah)\}\[\s*[A-Z]?(\d+)/.exec(t);
+    if (m) return Number(m[1]);
+    m = /(?:^|\n)\s*(?:(?:Problem|Soal|Question|Nomor)\s*(?:No\.?\s*)?)?(\d{1,2})\s*[.):]/i.exec(t);
+    if (m) return Number(m[1]);
+    m = /start\s*=\s*(\d+)/.exec(t);
+    return m ? Number(m[1]) : null;
+  }
+  function hasProblems(t) {
+    return /\\begin\{(?:problem|soal|prob|exercise|question|pr|masalah)\}|\\item\b|\\(?:sub)*section\*?\{\s*(?:Problem|Soal)\s*\d/.test(t) || /(?:^|\n)\s*(?:(?:Problem|Soal|Question|Nomor)\s*(?:No\.?\s*)?\d{1,2}\b|[1-9]\d?\s*[.)]\s+\S)/i.test(t);
+  }
+  // the document's own macros, kept in front of each part cut from it
+  function macroSource(pre) {
+    var out = [], re = /\\(?:(?:re)?newcommand\*?|def|DeclareMathOperator\*?)\s*\{?\\[A-Za-z]+\}?\s*(?:\[\d\])?\s*(?:#\d)*\s*\{/g, m;
+    while ((m = re.exec(pre))) {
+      var g = readGroup(pre, re.lastIndex - 1);
+      if (!g) break;
+      out.push(pre.slice(m.index, g[1])); re.lastIndex = g[1];
+    }
+    return out.join('\n');
+  }
+
+  function splitContests(name, text, opts) {
+    var src = String(text || '').replace(/\r\n?/g, '\n').replace(/^[ \t]*```[a-zA-Z]*[ \t]*$/gm, '');
+    var fname = String(name || '').replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' ');
+    var base = /^tempel$/i.test(fname) ? {} : headingInfo(fname, opts);
+    var ctx = base.kompetisi ? inherit({}, base) : {};
+    var segs = [];     // { ctx, judul, macros, lines }
+    var macros = '', cur = { ctx: ctx, judul: '', macros: '', lines: [] };
+    segs.push(cur);
+    function open(info, title) {
+      var parent = ctx;
+      ctx = inherit(ctx, info);
+      cur = { ctx: ctx, parent: parent, judul: title, macros: macros, lines: [], info: info };
+      segs.push(cur);
+    }
+    var lines = src.split('\n'), depth = 0, pre = null;
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i];
+      // a preamble: its macros and its title count, the rest does not
+      if (/^\s*\\documentclass\b/.test(l)) { pre = []; }
+      if (pre) {
+        var at = l.indexOf('\\begin{document}');
+        pre.push(at >= 0 ? l.slice(0, at) : l);
+        if (at < 0) continue;
+        var ps = pre.join('\n'), tm = /\\title\s*\{/.exec(ps);
+        macros = macroSource(ps);
+        pre = null; depth = 0;
+        var tg = tm && readGroup(ps, tm.index + tm[0].length - 1);
+        var ti = tg && headingInfo(tg[0], opts);
+        if (ti && ti.kompetisi) open(ti, tg[0].trim());
+        else if (cur.lines.length) { cur = { ctx: ctx, judul: cur.judul, macros: macros, lines: [] }; segs.push(cur); }
+        else cur.macros = macros;
+        l = l.slice(at + 16);
+        if (!l.trim()) continue;
+      }
+      if (/\\end\{document\}/.test(l)) { l = l.replace(/\\end\{document\}.*$/, ''); depth = 0; }
+      var inside = depth > 0;
+      (l.replace(/(^|[^\\])%.*$/, '$1').match(/\\(?:begin|end)\{[^}]*\}/g) || []).forEach(function (t) {
+        if (/\{(?:document|center)\}/.test(t)) return;
+        depth = Math.max(0, depth + (/^\\begin/.test(t) ? 1 : -1));
+      });
+      var info = null, title = '';
+      var sm = /^\s*(?:\\begin\{center\}\s*)?\\(section|chapter|part|title|subsection|subsubsection|paragraph)\*?\s*\{/.exec(l);
+      if (sm) {
+        var g = readGroup(l, sm[0].length - 1);
+        title = g ? g[0].trim() : l;
+        if (!/^(?:Problem|Soal|Question|Masalah)\s*(?:No\.?\s*)?[A-Z]?\d+\s*$/i.test(title)) {
+          info = headingInfo(title, opts);
+          // a heading that names no competition counts only when it says nothing else
+          if (!info.kompetisi) info = /\\?sub|paragraph/.test(sm[1]) || info.sisa.length ? headingLine(title, opts) : info;
+          // "Hari Kedua" inside an open list is a line of that paper, not a new one
+          if (info && ((inside && !info.kompetisi) || !(info.solusi || FIELDS.some(function (f) { return info[f]; })))) info = null;
+        }
+      } else if (!inside) { info = headingLine(l, opts); title = l.replace(/\\[a-zA-Z]+\*?|[{}*#=]/g, ' ').replace(/\s+/g, ' ').trim(); }
+      if (info) { open(info, title); cur.head = l; continue; }
+      cur.lines.push(l);
+    }
+    var groups = [], byKey = {};
+    segs.forEach(function (sg) {
+      sg.text = sg.lines.join('\n');
+      if (!hasProblems(sg.text)) return;
+      var info = sg.info || {}, prev = groups[groups.length - 1], g = byKey[keyOf(sg.ctx)];
+      var goesOn = prev && firstNumber(sg.text) > 1;
+      if (info.solusi) {
+        // solutions and answer keys join the problems of their contest
+        g = g || prev;
+        if (g) { g.sol.push(sg.text); return; }
+      }
+      if (info.hari && goesOn && (!info.kompetisi || g)) {
+        // "Hari Kedua" whose numbers go on from day one is the same paper, not a round
+        g = prev;
+        if (g.hari && !g.hari.kompetisi) { delete byKey[keyOf(g.ctx)]; g.ctx = Object.assign({}, g.ctx, { babak: g.parent.babak }); byKey[keyOf(g.ctx)] = g; }
+      } else if (info.hari && g && g.hari && g.hari.hari !== info.hari) {
+        // "OSN 2005 Hari 1", "OSN 2005 Hari 2", each numbered from 1: two rounds
+        [[g, g.hari.hari], [null, info.hari]].forEach(function (x) {
+          if (x[0]) { x[0].ctx = Object.assign({}, x[0].ctx, { babak: x[1] }); byKey[keyOf(x[0].ctx)] = x[0]; } else sg.ctx = Object.assign({}, sg.ctx, { babak: x[1] });
+        });
+        g = byKey[keyOf(sg.ctx)];
+      }
+      if (!g) { g = byKey[keyOf(sg.ctx)] = { ctx: sg.ctx, parent: sg.parent || {}, hari: info.hari ? info : null, judul: sg.judul, segs: [], sol: [] }; groups.push(g); }
+      g.segs.push(sg);
+    });
+    var pasted = /^tempel\./i.test(name || '');
+    var parts = groups.map(function (g) {
+      var c = g.ctx, sheet = {};
+      FIELDS.concat('negara').forEach(function (f) { if (c[f]) sheet[f] = c[f]; });
+      if (sheet.kompetisi) sheet.atribusi = atribusiOf(sheet);
+      // one heading per part: the source of its problems is the sheet, not the headings inside
+      var body = g.segs.map(function (sg, k) {
+        return [sg.macros, k ? '' : sg.head, sg.text].filter(function (x) { return x && x.trim(); }).join('\n');
+      }).join('\n\n').trim() + '\n';
+      return {
+        name: pasted ? 'tempel.' + (/\\begin\{|\\item\b/.test(body) ? 'tex' : 'txt') : name, key: name + '#' + keyOf(c), text: body,
+        solusi: g.sol.join('\n\n') || undefined, sheet: sheet, judul: g.judul, edisi: c.dariEdisi || undefined,
+      };
+    });
+    if (parts.length > 1 || (parts[0] && parts[0].solusi)) return parts;
+    var one = parts[0] || { sheet: {}, judul: '' };
+    return [{ name: name, key: name, text: text, sheet: one.sheet, judul: one.judul, edisi: one.edisi, whole: true }];
+  }
+  // an answer key: every line is "3. C" or "1. C  2. A  3. 15" -> [{ nomor, statement }], else null
+  function keyLines(t) {
+    var out = [];
+    var ok = t.split('\n').filter(function (l) { return l.trim(); }).every(function (l) {
+      return l.trim().split(/\s+(?=\d{1,2}\s*[.)]\s*\S)/).every(function (x) {
+        var m = /^(\d{1,2})\s*[.)]\s*(\S.{0,38})$/.exec(x);
+        if (m) out.push({ nomor: m[1], statement: m[2].trim(), solution: '' });
+        return m;
+      });
+    });
+    return ok && out.length ? out : null;
+  }
+  // one part -> the result of convert(), with the solutions of a separate section put under their problems
+  function convertPart(part) {
+    var res = convert({ name: part.name, text: part.text });
+    if (part.solusi) {
+      var n = 0;
+      (keyLines(part.solusi) || convert({ name: part.name, text: part.solusi }).problems).forEach(function (s) {
+        var p = res.problems.filter(function (x) { return x.nomor && String(x.nomor) === String(s.nomor); })[0];
+        if (!p) return;
+        var body = [s.statement, s.solution].filter(Boolean).join('\n\n');
+        n++;
+        // an answer key gives only the answer ("3. C")
+        if (body.length <= 40 && !/\n/.test(body)) { if (!p.answer) p.answer = (s.answer || body).replace(/^\$([^$]*)\$\.?$/, '$1').replace(/\.$/, ''); }
+        else { p.solution = p.solution ? p.solution + '\n\n' + body : body; if (!p.answer && s.answer) p.answer = s.answer; }
+      });
+      if (n) res.notes.push(n + ' solusi atau kunci dipasang ke soalnya');
+    }
+    return res;
+  }
+  function atribusiOf(sheet) {
+    return [sheet.kompetisi, sheet.tahun, jenjangName(sheet), /^(Provinsi|Nasional|Kabupaten\/Kota)$/.test(sheet.babak || '') ? '' : sheet.babak].filter(Boolean).join(' ');
+  }
+
+  return { splitContests: splitContests, convertPart: convertPart, headingInfo: headingInfo, jenjangOf: jenjangOf, jenjangName: jenjangName, atribusiOf: atribusiOf, draftHead: draftHead, guessSheet: guessSheet, makeDrafts: makeDrafts, similarity: similarity, convert: convert, fromTex: fromTex, fromText: fromText, unicodeToTex: unicodeToTex, wrapMath: wrapMath, houseStyleTex: houseStyleTex, draftId: draftId, draftLabel: draftLabel, pesertaOf: pesertaOf, PESERTA: PESERTA, FLAG_TEXT: FLAG_TEXT };
 });
