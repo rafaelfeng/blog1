@@ -44,6 +44,7 @@ account. Its free plan sends 300 emails a day.
 - **Daily problem:** once a day after the new problem is online, between 6:00 and 21:00 WIB. On the day a new
   weekly problem starts, it is in the same email.
 - **Contests:** every published contest of the site, a day before the start and again in the last two hours.
+  A contest of an outside organizer only goes to members who signed up for it.
 - `surel_antrian` in the database decides who gets what and writes down every email, so nobody gets one twice.
   Only confirmed email addresses are used. An email that failed is tried three times.
 - At most 180 reminders go out in 24 hours, so that at least 120 of the 300 remain for confirming accounts and

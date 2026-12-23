@@ -293,6 +293,16 @@ begin
 end $$;
 
 -- ------------------------------------------------------------------ email reminders, sender (secret key only)
+-- signed up for a contest before its start (table situs.terdaftar, in newer versions of skema.sql)
+create or replace function situs.sudah_daftar(s text, u uuid) returns boolean language plpgsql stable set search_path = '' as $$
+declare ada boolean := false;
+begin
+  if to_regclass('situs.terdaftar') is not null then
+    execute 'select exists (select 1 from situs.terdaftar t where t.slug = $1 and t.id = $2)' into ada using s, u;
+  end if;
+  return ada;
+end $$;
+
 -- The emails that have to go out now, marked as taken so that a second run does not send them again.
 -- maks: how many may go out in 24 hours; contests come first, and when there are more members than
 -- that, whoever waited longest for the daily problem. One that failed is tried 3 times.
@@ -312,6 +322,7 @@ begin
     from situs.langganan l join situs.kontes k on k.terbit and k.mulai > now() and k.mulai <= now() + interval '24 hours'
     -- (arsip: a contest taken off the list, in newer versions of skema.sql)
     where l.kontes and not coalesce((to_jsonb(k) ->> 'arsip')::boolean, false)
+      and ((to_jsonb(k) ->> 'lembaga') is null or situs.sudah_daftar(k.slug, l.id)) -- an organizer's contest: only who signed up
     union all
     select l.id, 'harian', h ->> 'tanggal', 3, h from situs.langganan l
     where l.harian and h ->> 'tanggal' = to_char(wib, 'YYYY-MM-DD') and extract(hour from wib) between 6 and 20
