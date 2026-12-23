@@ -1,0 +1,21 @@
+Berapakah ukuran sudut $x$ pada gambar di bawah?
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (T) at (2.4,4.2);
+  \coordinate (L) at (0,0);
+  \coordinate (R) at (3.4,0.5);
+  \coordinate (M) at (2.83,2.06);
+  \draw[thick] (T)--(1.6,-1.4);
+  \draw[thick] (T)--(3.05,-0.35)--(4.6,-1.1);
+  \draw[thick] (T)--(2.62,4.9);
+  \draw[thick] (L)--(M);
+  \draw (2.62,4.35) arc[start angle=-90,end angle=-220,radius=0.55];
+  \node at (1.55,4.35) {$140^\circ$};
+  \draw (0.35,-0.15) arc[start angle=30,end angle=160,radius=0.55];
+  \node at (0.62,0.62) {$140^\circ$};
+  \draw (2.62,1.75) arc[start angle=115,end angle=245,radius=0.45];
+  \node at (2.35,1.55) {$x^\circ$};
+  \draw (3.35,0.15) arc[start angle=60,end angle=190,radius=0.55];
+  \node at (3.75,-0.25) {$140^\circ$};
+\end{tikzpicture}
+\end{center}

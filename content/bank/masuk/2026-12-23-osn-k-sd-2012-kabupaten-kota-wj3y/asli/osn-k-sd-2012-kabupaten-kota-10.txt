@@ -1,0 +1,10 @@
+Banyaknya segitiga yang dapat dibentuk dengan menghubungkan tiga titik yang berbeda pada gambar di bawah adalah $\dots$
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \foreach \x in {0,1.2,2.4,3.6}{
+    \fill (\x,0) circle (1.6pt);
+    \fill (\x,0.8) circle (1.6pt);
+  }
+\end{tikzpicture}
+\end{center}
+\choices{$12$}{$24$}{$32$}{$48$}

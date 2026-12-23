@@ -1,0 +1,19 @@
+Banyak jajargenjang yang terdapat pada gambar di bawah adalah $\dots$
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \coordinate (T) at (0,2.598);
+  \coordinate (L) at (-1.5,0);
+  \coordinate (R) at (1.5,0);
+  \draw[thick] (T)--(L)--(R)--cycle;
+  \draw[thin] (-0.5,1.732)--(0.5,1.732);
+  \draw[thin] (-1,0.866)--(1,0.866);
+  \draw[thin] (-1,0.866)--(0,2.598);
+  \draw[thin] (0,0)--(1,1.732);
+  \draw[thin] (0,0)--(-1,1.732);
+  \draw[thin] (1,1.732)--(0.5,0.866);
+  \fill[gbB!20] (0,1.732)--(-0.5,0.866)--(0.5,0.866)--cycle;
+  \fill[gbB!20] (-0.5,0.866)--(-1,0)--(0,0)--cycle;
+  \fill[gbB!20] (0.5,0.866)--(0,0)--(1,0)--cycle;
+\end{tikzpicture}
+\end{center}
+\choices{$4$}{$8$}{$9$}{$15$}

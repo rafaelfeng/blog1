@@ -1,0 +1,12 @@
+Tiga buah ``seperempat lingkaran'' dan sebuah ``tiga perempat lingkaran'' dengan jari-jari $10$ cm, dibentuk menyerupai gentong. Luas bangun tersebut adalah $\dots$
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+  \draw[thick] (0,5.86) arc[start angle=90,end angle=360,radius=5.86];
+  \draw[thick] (-4.14,10) arc[start angle=180,end angle=270,radius=4.14];
+  \draw[thick] (4.14,10) arc[start angle=0,end angle=-90,radius=4.14];
+  \draw[thick] (-4.14,10)--(4.14,10);
+  \draw[thick] (-1.5,10)--(-1.5,12);
+  \draw[thick] (1.5,10)--(1.5,12);
+  \draw[thick] (-1.5,12) arc[start angle=180,end angle=0,radius=1.5];
+\end{tikzpicture}
+\end{center}

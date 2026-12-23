@@ -1,0 +1,10 @@
+Gambar di bawah ini dibuat dari busur lingkaran yang berdiameter $2$ cm. Keliling bangun tersebut adalah $\dots$ cm.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[thick] (-1,1) arc[start angle=180,end angle=0,radius=1];
+  \draw[thick] (1,1) arc[start angle=90,end angle=-90,radius=1];
+  \draw[thick] (1,-1) arc[start angle=0,end angle=-180,radius=1];
+  \draw[thick] (-1,-1) arc[start angle=270,end angle=90,radius=1];
+\end{tikzpicture}
+\end{center}
+\choices{$2\pi$}{$4\pi$}{$6\pi$}{$8\pi$}

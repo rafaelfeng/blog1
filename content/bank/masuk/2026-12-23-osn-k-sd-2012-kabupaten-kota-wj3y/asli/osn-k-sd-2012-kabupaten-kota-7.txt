@@ -1,0 +1,9 @@
+Selembar kertas berbentuk persegi dengan panjang sisi-sisinya $10$ cm dilipat tepat di tengahnya, kemudian kedua bagian lipatannya dipotong sejajar dengan arah lipatan tepat di tengah-tengahnya. Dari hasil pemotongan itu, diperoleh satu persegi panjang yang besar dan dua persegi panjang yang kecil. Perbandingan keliling persegi panjang yang kecil dengan keliling persegi panjang yang besar adalah $\dots$
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[thick] (0,0) rectangle (4,4);
+  \draw[thick] (2,0)--(2,4);
+  \draw[thick, gbA, dashed] (0,2)--(4,2);
+\end{tikzpicture}
+\end{center}
+\choices{$1:2$}{$3:4$}{$4:5$}{$5:6$}

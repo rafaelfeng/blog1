@@ -1,0 +1,21 @@
+$ABCD$ adalah sebuah persegi. $AB=2$ m dan $DF=DE=1$ m. Luas daerah $\triangle BEF$ adalah $\dots$ m$^2$.
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+  \coordinate (D) at (0,0);
+  \coordinate (C) at (2,0);
+  \coordinate (B) at (2,2);
+  \coordinate (A) at (0,2);
+  \coordinate (F) at (0,1);
+  \coordinate (E) at (1,0);
+  \fill[gbB!20] (B)--(E)--(F)--cycle;
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[thick] (B)--(E)--(F)--cycle;
+  \fill (A) circle (1.6pt) node[above left] {$A$};
+  \fill (B) circle (1.6pt) node[above right] {$B$};
+  \fill (C) circle (1.6pt) node[below right] {$C$};
+  \fill (D) circle (1.6pt) node[below left] {$D$};
+  \fill (E) circle (1.6pt) node[below] {$E$};
+  \fill (F) circle (1.6pt) node[left] {$F$};
+\end{tikzpicture}
+\end{center}
+\choices{$1\frac{1}{2}$}{$\frac{1}{2}\sqrt{10}$}{$2$}{$\sqrt{10}$}
