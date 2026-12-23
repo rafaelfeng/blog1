@@ -18,7 +18,11 @@ function kepala(rel, site) {
 const HALAMAN = {
   'kursus/saya.html': { judul: 'Kelasku', kait: 'data-kelasku', skrip: ['kursus-saya.js'] },
   'kursus/mengajar.html': { judul: 'Mengajar', kait: 'data-mengajar', skrip: ['kursus-pengajar.js', 'kursus-saya.js'] },
-  'kursus/ruang.html': { judul: 'Kelas', kait: 'data-kelas-ruang', skrip: ['kursus-ruang.js'], remah: [['saya.html', 'Kelasku']], h1: false },
+  'kursus/ruang.html': { judul: 'Kelas', kait: 'data-kelas-ruang', skrip: ['kursus-tugas.js', 'kursus-rapor.js', 'kursus-ruang.js'], remah: [['saya.html', 'Kelasku']], h1: false },
+  'kursus/susun.html': { judul: 'Susun tugas', kait: 'data-susun', skrip: ['daftar.js', 'kursus-susun.js'], remah: [['mengajar.html', 'Mengajar']], tex: true },
+  'kursus/tugas.html': { judul: 'Tugas', kait: 'data-kerja', skrip: ['kursus-kerja.js'], remah: [['saya.html', 'Kelasku']], h1: false, tex: true },
+  'kursus/periksa.html': { judul: 'Nilai tugas', kait: 'data-periksa', skrip: ['kursus-periksa.js'], remah: [['mengajar.html', 'Mengajar']], h1: false, tex: true },
+  'kursus/rapor.html': { judul: 'Rapor', kait: 'data-rapor', skrip: ['kursus-rapor.js'], remah: [['saya.html', 'Kelasku']], h1: false, kelas: 'boleh-cetak' },
   'kursus/bantuan.html': { judul: 'Bantuan kelas', kait: 'data-bantuan', skrip: ['kursus-bantuan.js'] },
   'kelola-kursus.html': { judul: 'Kelola kursus', kait: 'data-kelola-kursus', skrip: ['kursus-pengajar.js', 'kelola-kursus-lain.js', 'kelola-kursus.js'], remah: [['kelola.html', 'Kelola']] },
 };

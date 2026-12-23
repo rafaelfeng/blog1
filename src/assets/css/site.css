@@ -323,11 +323,12 @@ span.choice { display: block; border: 0; background: none; padding: 2px 0; curso
 .pbox { display: inline-block; min-width: 1.6em; height: 1.4em; border: 1px solid var(--c-grafit); vertical-align: middle; color: transparent; }
 .materi-next { margin: 28px 0 8px; }
 
-/* Pages are printed only through the print pages (as images with a watermark). */
+/* Pages are printed only through the print pages (as images with a watermark). A page with
+   boleh-cetak (the report of a pupil) holds no content of the site and prints as it is. */
 .print-blocked { display: none; }
 @media print {
-  body:not(.print-view) > *:not(.print-blocked) { display: none !important; }
-  body:not(.print-view) .print-blocked { display: block; margin: 4cm 2cm; font: 14pt Arial, sans-serif; color: #1E1E1E; text-align: center; }
+  body:not(.print-view, .boleh-cetak) > *:not(.print-blocked) { display: none !important; }
+  body:not(.print-view, .boleh-cetak) .print-blocked { display: block; margin: 4cm 2cm; font: 14pt Arial, sans-serif; color: #1E1E1E; text-align: center; }
 }
 
 /* ---------- Front page ---------- */

@@ -19,8 +19,9 @@ test('every function that a page calls exists in kursus.sql with these parameter
   const punya = {};
   for (const m of sql.matchAll(/create or replace function public\.(\w+)\(([^)]*)\)/g)) punya[m[1]] = m[2].split(',').map((p) => p.trim()).filter(Boolean).map((p) => ({ nama: p.split(/\s+/)[0], wajib: !/ default /.test(p) }));
   const dipanggil = new Set([...semua.matchAll(/'((?:kelola_)?kursus(?:_[a-z]+)*)'/g)].map((m) => m[1]).filter((n) => /_/.test(n)));
-  assert.ok(dipanggil.size > 20);
+  assert.ok(dipanggil.size > 35);
   for (const n of dipanggil) assert.ok(punya[n], `${n} is not in kursus.sql`);
+  for (const n of Object.keys(punya)) assert.ok(dipanggil.has(n), `no page uses ${n}`);
   for (const [, n, isi] of semua.matchAll(/(?:rpc|simpan|lakukan)\('((?:kelola_)?kursus_\w+)', \{ (\w[^\n]*)/g)) {
     // the names before a colon on the first level of the object
     const nama = []; let dalam = 0, awal = true;
