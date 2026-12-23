@@ -76,6 +76,11 @@ jobs:
             texlive-latex-base texlive-latex-recommended texlive-latex-extra \
             texlive-pictures texlive-science texlive-fonts-recommended dvisvgm ghostscript
           npm run build
+      # Pages that a browser still has need the stylesheets and scripts they were made with.
+      - name: Keep the stylesheets and scripts of earlier deploys
+        env:
+          ALAMAT: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: node scripts/aset-lama.js "$ALAMAT"
       - name: Send settings and official contests to the server
         env:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
