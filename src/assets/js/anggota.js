@@ -233,27 +233,10 @@
         $('[data-sebelum]').hidden = !mulai; $('[data-sesudah]').hidden = d.anggota.length < 50;
       });
     }
-    // spreadsheet programs run a cell that starts with = + - @, so such text gets an apostrophe
-    function csv(baris) { return '\ufeff' + baris.map(function (b) { return b.map(function (c) { c = String(c == null ? '' : c); if (/^[=+\-@\t]/.test(c) && isNaN(Number(c))) c = "'" + c; return '"' + c.replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n'); }
-    function kontes() {
-      return S.rpc('kelola_kontes').then(function (d) {
-        $('[data-daftar-kontes]').replaceChildren(tabel(['Kontes', 'Mulai', 'Hasil', 'Peserta', ''], d.map(function (x) {
-          return [x.nama, tanggal(x.mulai, true), tanggal(x.hasil, true), x.peserta, tombol('Unduh nilai (CSV)', function () {
-            S.rpc('kelola_kontes', { slug: x.slug }).then(function (p) {
-              var isi = csv([['Nama', 'Sekolah', 'Provinsi', 'Email', 'WhatsApp', 'Mulai', 'Kumpul', 'Nilai', 'Benar', 'Salah', 'Kosong']].concat(p.map(function (r) {
-                return [r.nama, r.sekolah, r.provinsi, r.email, r.wa, tanggal(r.mulai, true), r.kumpul ? tanggal(r.kumpul, true) : '', r.nilai, r.benar, r.salah, r.kosong];
-              })));
-              var a = el('a', null, { href: URL.createObjectURL(new Blob([isi], { type: 'text/csv' })), download: x.slug + '.csv' });
-              a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
-            }).catch(gagal);
-          }, true)];
-        }), 'Belum ada kontes resmi. Cara membuatnya: docs/contest-system.md di repositori.'));
-      });
-    }
     $('[data-cari]').addEventListener('input', function () { clearTimeout(tunda); tunda = setTimeout(function () { mulai = 0; muat().catch(gagal); }, 350); });
     $('[data-sebelum]').addEventListener('click', function () { mulai = Math.max(0, mulai - 50); muat().catch(gagal); });
     $('[data-sesudah]').addEventListener('click', function () { mulai += 50; muat().catch(gagal); });
     if (!S.ada()) { location.replace('login.html?next=' + sekarangJalur()); return; }
-    muat().then(function () { kabar.textContent = ''; return kontes(); }).catch(gagal);
+    muat().then(function () { kabar.textContent = ''; }).catch(gagal);
   })();
 })();

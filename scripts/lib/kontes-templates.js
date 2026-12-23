@@ -13,21 +13,13 @@ const Kontes = require('./kontes');
 const e = (x) => escapeHtml(x === undefined || x === null ? '' : String(x));
 const json = (x) => JSON.stringify(x).replace(/</g, '\\u003c');
 
-const TGL = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-const JAM = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
-const waktu = (t) => `${TGL.format(t)}, ${JAM.format(t)} WIB`;
+const waktu = Kontes.waktu;
 
 const STATUS = { nanti: 'Akan datang', jalan: 'Berlangsung', selesai: 'Selesai' };
 const JENIS = { latihan: 'Latihan', resmi: 'Kontes resmi' };
 
-function lama(k) {
-  if (!k.durasi) return 'Tanpa batas waktu per peserta';
-  const h = Math.floor(k.durasi / 60), m = k.durasi % 60;
-  return [h && `${h} jam`, m && `${m} menit`].filter(Boolean).join(' ');
-}
-function jumlahSoal(k) {
-  return [k.jumlah.isian && `${k.jumlah.isian} isian`, k.jumlah.uraian && `${k.jumlah.uraian} uraian`].filter(Boolean).join(' + ');
-}
+const lama = (k) => Kontes.lama(k.durasi);
+const jumlahSoal = (k) => Kontes.jumlahSoal(k.jumlah);
 function pil(k, now) {
   const s = Kontes.status(k, now);
   return `<span class="kt-status" data-status="${s}">${STATUS[s]}</span>`;
@@ -75,6 +67,7 @@ function indexPage({ site, daftar, now }) {
     body: `<nav class="mono-crumbs"><a href="../index.html">Beranda</a><span>/</span><span class="here">Kontes</span></nav>
     <h1 class="bk-title">Kontes online</h1>
     <p class="bk-lead">Kerjakan soal dengan waktu terbatas, kirim jawabanmu, lalu pelajari pembahasannya.</p>
+    <p class="muted" data-kosong${daftar.length ? ' hidden' : ''}>Belum ada kontes. Kontes berikutnya akan muncul di sini.</p>
     ${grup}`,
   });
 }
@@ -106,14 +99,7 @@ function pembahasan(k) {
     </section>`;
 }
 function detailPage({ site, k, now }) {
-  const aturan = [
-    k.durasi ? `Waktu kerja ${lama(k)}, dihitung sejak kamu menekan tombol mulai, dan tidak bisa dihentikan sementara.` : 'Jawaban bisa diubah sampai kontes ditutup.',
-    `Kontes ditutup ${waktu(k.selesai)}, walaupun waktu kerjamu belum habis.`,
-    ...(k.jumlah.isian ? ['Tulis jawaban isian sebagai angka eksak, misalnya 12, -3/4, atau 2√3.'] : []),
-    ...(k.jumlah.uraian ? ['Soal uraian dikerjakan di kertas dan tidak masuk nilai otomatis.'] : []),
-    ...(k.server ? ['Jawaban tersimpan di server selama kamu mengetik. Jika koneksi putus, buka lagi ruang kontes dan lanjutkan; waktu tetap berjalan.'] : []),
-    ...k.aturan,
-  ];
+  const aturan = Kontes.aturan({ ...k, ...k.jumlah, unggah: 10 }, k.server);
   return halaman({
     site, rel: '../../', title: k.nama, cls: 'kontes-detail', data: dataKontes(k),
     body: `<nav class="mono-crumbs"><a href="../../index.html">Beranda</a><span>/</span><a href="../index.html">Kontes</a><span>/</span><span class="here">${e(k.nama)}</span></nav>
@@ -152,11 +138,11 @@ function ruangPage({ site, k }) {
     : `<label class="kt-jawab"><span>Jawaban nomor ${s.no}</span><input type="text" data-jawab="${s.no}" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="80"></label>`}
     </li>`).join('\n');
   return halaman({
-    site, rel: '../../', title: `Ruang ${k.nama}`, cls: 'kontes-ruang', data: dataKontes(k),
+    site, rel: '../../', title: k.dinamis ? 'Ruang kontes' : `Ruang ${k.nama}`, cls: 'kontes-ruang', data: k.dinamis ? DINAMIS : dataKontes(k),
     body: `<p class="kt-tunggu" data-tunggu>Menyiapkan ruang kontes…</p>
     <div data-ruang hidden>
       <div class="kt-bar">
-        <a class="kt-bar-nama" href="index.html">${e(k.nama)}</a>
+        <a class="kt-bar-nama" href="index.html" data-k-nama>${e(k.nama)}</a>
         <span class="kt-simpan mono-dim" data-simpan role="status"></span>
         <span class="kt-jam" role="timer" aria-label="Sisa waktu" data-jam></span>
         <button type="button" class="btn" data-kumpul>Kumpulkan</button>
@@ -174,4 +160,31 @@ function ruangPage({ site, k }) {
   });
 }
 
-module.exports = { indexPage, detailPage, ruangPage };
+// ------------------------------------------------------------------ contests made on the site
+// kontes/ikut/index.html?k=<slug> and kontes/ikut/ruang.html?k=<slug>: one page for all of them.
+// kontes.js fills in the name, times and rules from the server (kontes_saya).
+const DINAMIS = { dinamis: true, server: true, jenis: 'resmi', soalTerbit: false, kunciTerbit: false, perluAkun: true, soal: [], papan: [], medali: null, slug: '', nama: '' };
+function ikutPage({ site }) {
+  return halaman({
+    site, rel: '../../', title: 'Kontes', cls: 'kontes-detail', data: DINAMIS,
+    body: `<nav class="mono-crumbs"><a href="../../index.html">Beranda</a><span>/</span><a href="../index.html">Kontes</a><span>/</span><span class="here" data-k-nama>Kontes</span></nav>
+    <header class="kt-head">
+      <p class="kt-card-top"><span class="kt-status" data-status="">Memuat</span><span class="mono-dim">Kontes resmi</span></p>
+      <h1 class="bk-title" data-k-nama>Memuat kontes…</h1>
+      <p class="bk-lead" data-k-deskripsi hidden></p>
+      <p class="kt-galat" data-k-draf hidden>Ini draf. Hanya pengelola yang bisa melihat halaman ini.</p>
+    </header>
+    <div class="kt-dua">
+      <section class="kt-bagian kt-aturan"><h2>Peraturan</h2><ol data-k-aturan></ol></section>
+      <aside class="kt-aksi">
+        <dl class="kt-facts" data-k-fakta></dl>
+        <div class="kt-tombol" data-aksi><noscript>Kontes memerlukan JavaScript.</noscript></div>
+      </aside>
+    </div>
+    <section class="kt-bagian kt-nilai" id="hasil" data-hasil hidden></section>
+    ${papanSkor(DINAMIS)}
+    ${pembahasan(DINAMIS)}`,
+  });
+}
+
+module.exports = { indexPage, detailPage, ruangPage, ikutPage, DINAMIS };

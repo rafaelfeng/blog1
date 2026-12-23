@@ -68,5 +68,28 @@
     return (h ? h + ':' + two(m) : m) + ':' + two(s % 60);
   }
 
-  return { status: status, batas: batas, kanon: kanon, bahanHash: bahanHash, nilai: nilai, penghargaan: penghargaan, peringkat: peringkat, jam: jam };
+  // ---- texts that both the built pages and the pages from the server show
+  function waktu(t) {
+    var o = { timeZone: 'Asia/Jakarta' }, d = new Date(t);
+    return new Intl.DateTimeFormat('id-ID', Object.assign({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }, o)).format(d) + ', '
+      + new Intl.DateTimeFormat('id-ID', Object.assign({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }, o)).format(d) + ' WIB';
+  }
+  function lama(durasi) {
+    if (!durasi) return 'Tanpa batas waktu per peserta';
+    var h = Math.floor(durasi / 60), m = durasi % 60;
+    return [h && h + ' jam', m && m + ' menit'].filter(Boolean).join(' ');
+  }
+  // k.isian, k.uraian: how many problems of each kind
+  function jumlahSoal(k) { return [k.isian && k.isian + ' isian', k.uraian && k.uraian + ' uraian'].filter(Boolean).join(' + '); }
+  function aturan(k, server) {
+    return [
+      k.durasi ? 'Waktu kerja ' + lama(k.durasi) + ', dihitung sejak kamu menekan tombol mulai, dan tidak bisa dihentikan sementara.' : 'Jawaban bisa diubah sampai kontes ditutup.',
+      'Kontes ditutup ' + waktu(k.selesai) + ', walaupun waktu kerjamu belum habis.',
+      k.isian ? 'Tulis jawaban isian sebagai angka eksak, misalnya 12, -3/4, atau 2√3.' : '',
+      k.uraian ? (server ? 'Soal uraian dikerjakan di kertas. Foto jawabanmu, lalu unggah di ruang kontes' + (k.unggah ? ' atau paling lambat ' + k.unggah + ' menit setelah kamu mengumpulkan.' : ' sebelum waktumu habis.') : 'Soal uraian dikerjakan di kertas dan tidak masuk nilai otomatis.') : '',
+      server ? 'Jawaban tersimpan di server selama kamu mengetik. Jika koneksi putus, buka lagi ruang kontes dan lanjutkan; waktu tetap berjalan.' : '',
+    ].concat(k.aturan || []).filter(Boolean);
+  }
+
+  return { waktu: waktu, lama: lama, jumlahSoal: jumlahSoal, aturan: aturan, status: status, batas: batas, kanon: kanon, bahanHash: bahanHash, nilai: nilai, penghargaan: penghargaan, peringkat: peringkat, jam: jam };
 });

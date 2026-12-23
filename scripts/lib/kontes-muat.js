@@ -31,6 +31,7 @@ function angka(v, bawaan, nama) {
 // The checked contest, not rendered yet. `bank`: problem id -> problem of the database.
 function baca(slug, d, bank = new Map()) {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) throw new Error('nama berkas hanya boleh huruf kecil, angka, dan tanda hubung');
+  if (slug === 'ikut') throw new Error('nama "ikut" dipakai oleh halaman kontes yang dibuat di situs');
   if (!d || typeof d !== 'object') throw new Error('berkas kosong');
   if (!d.nama) throw new Error('nama wajib diisi');
   const k = {

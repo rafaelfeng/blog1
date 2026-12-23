@@ -147,10 +147,25 @@ function kelolaPage({ site }) {
         <input class="ag-cari" type="search" data-cari placeholder="Cari nama, sekolah, email, atau nomor" aria-label="Cari anggota">
         <div data-daftar-anggota></div>
         <p class="akun-actions"><button type="button" class="btn btn-ghost" data-sebelum hidden>Lebih baru</button><button type="button" class="btn btn-ghost" data-sesudah hidden>Lebih lama</button></p>
-        <h2>Kontes resmi</h2>
-        <div data-daftar-kontes></div>
+        <h2>Kontes</h2>
+        <p class="muted">Buat kontes, nilai jawaban uraian, dan umumkan hasilnya.</p>
+        <p><a class="btn" href="kelola-kontes.html">Kelola kontes</a></p>
       </div>
     </div>`,
+  });
+}
+
+// everything on it is made by kelola-kontes.js
+function kelolaKontesPage({ site }) {
+  return layout({
+    site, rel: '', title: 'Kelola kontes', bodyClass: 'tool-page kelola-page kelola-kontes-page', skrip: ['konteslib.js', 'kelola-kontes.js'],
+    body: `<link rel="stylesheet" href="assets/css/kontes.css">
+    <nav class="crumbs"><a href="index.html">Beranda</a> › <a href="kelola.html">Kelola</a> › Kontes</nav>
+    <h1>Kelola kontes</h1>
+    <p class="login-msg" data-kabar role="status">Memuat…</p>
+    <div data-kk></div>
+    <script src="assets/katex/katex.min.js"></script>
+    <script src="assets/js/tex.js"></script>`,
   });
 }
 
@@ -165,4 +180,4 @@ function halaman404({ site }) {
 `;
 }
 
-module.exports = { daftarPage, sandiPage, akunPage, kelolaPage, halaman404 };
+module.exports = { daftarPage, sandiPage, akunPage, kelolaPage, kelolaKontesPage, halaman404 };
