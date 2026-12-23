@@ -30,6 +30,9 @@ html:is([data-tema="malam"], [data-tema="papan"]) .situs .ld-kelas > div > p { c
 html:is([data-tema="malam"], [data-tema="papan"]) .situs .sdt-nilai:not(.sdt-kecil) { fill: var(--tinta-tetap); }
 html:is([data-tema="malam"], [data-tema="papan"]) .situs .bk-opt.on .n { color: #fff; }
 
+/* light letters do not read on the highlighter: it becomes a line under them */
+html:is([data-tema="malam"], [data-tema="papan"]) .situs .ld-sheet header h2 { background-size: 100% 4px; background-position: 0 100%; }
+
 /* the calendar of the dashboard: a busy day is bright instead of dark */
 html:is([data-tema="malam"], [data-tema="papan"]) .bj-kalender [data-n="1"] { background: color-mix(in srgb, var(--t-biru) 32%, var(--card)); }
 html:is([data-tema="malam"], [data-tema="papan"]) .bj-kalender [data-n="2"] { background: color-mix(in srgb, var(--t-biru) 54%, var(--card)); }
