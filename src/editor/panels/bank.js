@@ -232,10 +232,11 @@
 
         function rewrite(list, change, message) {
           E.setBusy('Menyimpan ' + list.length + ' soal…');
-          return Promise.all(list.map(function (x) {
-            return E.Store.read(x.file).then(function (f) { var p = BankLib.parseFile(f.text); return change(p, x) === false ? null : { path: x.file, text: BankLib.serializeFile(p) }; });
-          })).then(function (files) {
-            files = files.filter(Boolean);
+          return E.Store.readMany(list.map(function (x) { return x.file; })).then(function (texts) {
+            var files = list.map(function (x) {
+              var p = BankLib.parseFile(texts[x.file]);
+              return change(p, x) === false ? null : { path: x.file, text: BankLib.serializeFile(p) };
+            }).filter(Boolean);
             return E.Store.commitFiles(files, message);
           }).then(function () { E.setBusy(null); }, function (e) { E.setBusy(null); E.toast('Gagal: ' + e.message, 'error'); throw e; });
         }

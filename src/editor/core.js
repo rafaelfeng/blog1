@@ -50,12 +50,63 @@
   function b64encode(str) { return btoa(unescape(encodeURIComponent(str))); }
   function b64decode(b64) { return decodeURIComponent(escape(atob(b64.replace(/\n/g, '')))); }
 
+  // e.izin: the token itself is the problem (expired, or not allowed to write), so trying again
+  // is useless until it is replaced
+  function apiError(status, message, writing) {
+    var e = new Error(message || 'GitHub ' + status);
+    e.status = status;
+    e.limit = (status === 403 || status === 429) && /rate limit|abuse/i.test(e.message);
+    e.izin = status === 401 || (writing && !e.limit && (status === 403 || (status === 404 && /^Not Found$/i.test(e.message))));
+    if (status === 401) e.message = 'Token GitHub sudah tidak berlaku.';
+    else if (e.izin) e.message = 'Token GitHub ini tidak punya izin menulis ke ' + CONFIG.repo + '.';
+    else if (e.limit) e.message = 'GitHub membatasi jumlah permintaan. Tunggu beberapa menit, lalu coba lagi.';
+    return e;
+  }
+  function wait(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  // network drop, GitHub hiccup or a timeout: worth another try
+  function passing(e) { return !e.izin && !e.limit && (!e.status || e.status >= 500); }
+  function retry(f, left) {
+    return f().catch(function (e) {
+      if (left > 0 && passing(e)) return wait(700 + Math.random() * 800).then(function () { return retry(f, left - 1); });
+      throw e;
+    });
+  }
+  // f(item, index) for every item, at most `n` at the same time; results in order
+  function pool(items, n, f) {
+    var out = [], next = 0, failed = false;
+    function run() {
+      if (failed || next >= items.length) return Promise.resolve();
+      var i = next++;
+      return f(items[i], i).then(function (r) { out[i] = r; return run(); }, function (e) { failed = true; throw e; });
+    }
+    var lanes = [];
+    for (var k = 0; k < Math.min(n, items.length); k++) lanes.push(run());
+    return Promise.all(lanes).then(function () { return out; });
+  }
+  // GitHub writes the files of one request one by one and gives up after about ten seconds,
+  // so a large send goes up in parts of this size
+  var PART_FILES = 80, PART_CHARS = 250000;
+  function parts(files) {
+    var out = [], cur = null, size = 0;
+    files.forEach(function (f) {
+      if (!cur || cur.length >= PART_FILES || size + f.text.length > PART_CHARS) { out.push(cur = []); size = 0; }
+      cur.push(f); size += f.text.length;
+    });
+    return out;
+  }
+
+  var writeOk = '';   // the token that was seen to be allowed to write
   var Store = {
     token: function () { return localStorage.getItem(TOKEN_KEY) || ''; },
     setToken: function (t) { if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); },
     api: function (path, opts) {
       opts = opts || {};
-      return fetch('https://api.github.com/repos/' + CONFIG.repo + path, {
+      // a request that hangs is given up, so that it can be tried again
+      var stop = window.AbortController ? new AbortController() : null;
+      var timer = stop && setTimeout(function () { stop.abort(); }, 60000);
+      function done() { clearTimeout(timer); }
+      var p = fetch(opts.graphql ? 'https://api.github.com/graphql' : 'https://api.github.com/repos/' + CONFIG.repo + path, {
+        signal: stop ? stop.signal : undefined,
         method: opts.method || 'GET',
         headers: {
           Authorization: 'Bearer ' + Store.token(),
@@ -67,10 +118,12 @@
       }).then(function (r) {
         if (r.status === 204) return null;
         return r.json().then(function (j) {
-          if (!r.ok) { var err = new Error(j.message || ('GitHub ' + r.status)); err.status = r.status; throw err; }
+          if (!r.ok) throw apiError(r.status, j.message, (opts.method || 'GET') !== 'GET' && !opts.graphql);
           return j;
         });
       });
+      p.then(done, done);
+      return p;
     },
     // { text, sha }
     read: function (path) {
@@ -93,55 +146,170 @@
     // sha = the version the edit started from (null for a new file). GitHub refuses
     // the save if someone else changed the file meanwhile.
     write: function (path, text, sha, message) {
-      return Store.api('/contents/' + encodeURI(path), {
-        method: 'PUT',
-        body: { message: message, content: b64encode(text), branch: CONFIG.branch, sha: sha || undefined },
+      return Store.writing(function () {
+        return Store.api('/contents/' + encodeURI(path), {
+          method: 'PUT',
+          body: { message: message, content: b64encode(text), branch: CONFIG.branch, sha: sha || undefined },
+        });
       }).then(function (j) { return { sha: j.content.sha, commit: j.commit }; });
     },
     // several files in ONE commit (Git Data API). files: [{ path, text }, { path, base64 }, { path, delete: true }
     // or { path, sha } (a blob already in the repository, to put a deleted file back)]
     commitFiles: function (files, message) {
-      // Text goes straight into the tree (one request for any number of files); only binary
-      // files (PDF) need a blob first. If master moved meanwhile (the Masukan Action or another
-      // save pushed), the same changes are put on top of the new head and tried again.
-      var ref = '/git/ref/heads/' + encodeURIComponent(CONFIG.branch);
-      var blobs = Promise.all(files.map(function (f) {
-        if (f.delete) return { path: f.path, mode: '100644', type: 'blob', sha: null };
-        if (f.sha) return { path: f.path, mode: '100644', type: 'blob', sha: f.sha };
-        if (f.base64 === undefined) return { path: f.path, mode: '100644', type: 'blob', content: f.text };
-        return Store.api('/git/blobs', { method: 'POST', body: { content: f.base64, encoding: 'base64' } })
-          .then(function (b) { return { path: f.path, mode: '100644', type: 'blob', sha: b.sha }; });
-      }));
-      function attempt(left) {
-        var head, atRef = false;
-        return Store.api(ref).then(function (r) {
-          head = r.object.sha;
-          return Promise.all([Store.api('/git/commits/' + head), blobs]);
-        }).then(function (x) {
-          return Store.api('/git/trees', { method: 'POST', body: { base_tree: x[0].tree.sha, tree: x[1] } });
-        }).then(function (t) {
-          return Store.api('/git/commits', { method: 'POST', body: { message: message, tree: t.sha, parents: [head] } });
-        }).then(function (c) {
-          atRef = true;
-          return Store.api('/git/refs/heads/' + encodeURIComponent(CONFIG.branch), { method: 'PATCH', body: { sha: c.sha } }).then(function () { return c; });
-        }).catch(function (e) {
-          // 422 "Update is not a fast forward": someone pushed between our read and our write;
-          // no status: the network dropped; 5xx: GitHub hiccup
-          if (left > 0 && ((atRef && e.status === 422) || e.status === 409 || !e.status || e.status >= 500)) {
-            return new Promise(function (ok) { setTimeout(ok, 700 + Math.random() * 800); }).then(function () { return attempt(left - 1); });
-          }
-          throw e;
-        });
-      }
-      return attempt(4);
+      return Store.writing(function () { return commitOnce(files, message); });
+    },
+    // the text of many files, about 60 per request: { path: text }
+    readMany: function (paths) {
+      var out = {}, groups = [], seen = 0;
+      for (var i = 0; i < paths.length; i += 60) groups.push(paths.slice(i, i + 60));
+      var repo = CONFIG.repo.split('/');
+      return pool(groups, 3, function (g) {
+        var q = 'query($o:String!,$r:String!){repository(owner:$o,name:$r){' + g.map(function (p, k) {
+          return 'f' + k + ':object(expression:' + JSON.stringify(CONFIG.branch + ':' + p) + '){... on Blob{text isTruncated}}';
+        }).join(' ') + '}}';
+        return retry(function () { return Store.api('', { graphql: true, method: 'POST', body: { query: q, variables: { o: repo[0], r: repo[1] } } }); }, 2)
+          .then(function (j) { return (j.data && j.data.repository) || {}; }, function () { return {}; })
+          .then(function (d) {
+            // whatever did not come this way is read one file at a time
+            return pool(g, 6, function (p, k) {
+              var x = d['f' + k];
+              if (x && typeof x.text === 'string' && !x.isTruncated) { out[p] = x.text; return Promise.resolve(); }
+              return retry(function () { return Store.read(p); }, 2).then(function (f) { out[p] = f.text; });
+            });
+          }).then(function () { seen += g.length; if (groups.length > 1) setBusy('Membaca ' + seen + ' dari ' + paths.length + ' soal…'); });
+      }).then(function () { return out; });
+    },
+    // May this token write? Asked once per token, with a tiny blob that no commit uses:
+    // reading a public repository works with any token, so reading proves nothing.
+    canWrite: function () {
+      var t = Store.token();
+      if (writeOk === t) return Promise.resolve();
+      return retry(function () { return Store.api('/git/blobs', { method: 'POST', body: { content: 'cek izin tulis', encoding: 'utf-8' } }); }, 2)
+        .then(function () { writeOk = t; });
+    },
+    // run a save; if the token is refused, ask for another one here (nothing typed is lost) and go on
+    writing: function (save) {
+      return Store.canWrite().then(save).catch(function (e) {
+        if (!e.izin) throw e;
+        writeOk = '';
+        return askToken(e).then(function (ok) { if (!ok) throw e; return Store.writing(save); });
+      });
     },
     whoami: function () {
       return fetch('https://api.github.com/user', { headers: { Authorization: 'Bearer ' + Store.token() } }).then(function (r) {
-        if (!r.ok) throw new Error('Token tidak valid');
+        if (!r.ok) { var e = new Error('Token tidak valid'); e.status = r.status; throw e; }
         return r.json();
       });
     },
   };
+
+  // one commit with all files. Large sends: the texts go up first in parts (a few at a time),
+  // then one small request puts them in place. If master moved meanwhile (the Masukan Action or
+  // another save pushed), only that small request is repeated on top of the new head.
+  function commitOnce(files, message) {
+    function entry(f, x) { x.path = f.path; x.mode = '100644'; x.type = 'blob'; return x; }
+    var texts = files.filter(function (f) { return !f.delete && !f.sha && f.base64 === undefined; });
+    var groups = parts(texts), sent = 0, shas = {};
+    var big = groups.length > 1;
+    var uploads = !big ? Promise.resolve() : pool(groups, 4, function (g) {
+      // a tree that no commit uses: GitHub answers with the sha of every file in it
+      return retry(function () {
+        return Store.api('/git/trees', { method: 'POST', body: { tree: g.map(function (f, k) { return { path: 'f' + k, mode: '100644', type: 'blob', content: f.text }; }) } });
+      }, 3).then(function (t) {
+        var by = {};
+        t.tree.forEach(function (x) { by[x.path] = x.sha; });
+        g.forEach(function (f, k) {
+          if (!by['f' + k]) throw new Error('GitHub tidak menerima ' + f.path);
+          shas[f.path] = by['f' + k];
+        });
+        sent += g.length;
+        setBusy('Mengirim ' + sent + ' dari ' + texts.length + ' berkas…');
+      });
+    });
+    var tree = uploads.then(function () {
+      return pool(files, 4, function (f) {
+        if (f.delete) return Promise.resolve(entry(f, { sha: null }));
+        if (f.sha) return Promise.resolve(entry(f, { sha: f.sha }));
+        if (f.base64 === undefined) return Promise.resolve(entry(f, big ? { sha: shas[f.path] } : { content: f.text }));
+        return retry(function () { return Store.api('/git/blobs', { method: 'POST', body: { content: f.base64, encoding: 'base64' } }); }, 3)
+          .then(function (b) { return entry(f, { sha: b.sha }); });
+      });
+    });
+    var branch = '/heads/' + encodeURIComponent(CONFIG.branch);
+    function attempt(left) {
+      var head, atRef = false;
+      return tree.then(function () { return Store.api('/git/ref' + branch); }).then(function (r) {
+        head = r.object.sha;
+        return Promise.all([Store.api('/git/commits/' + head), tree]);
+      }).then(function (x) {
+        return Store.api('/git/trees', { method: 'POST', body: { base_tree: x[0].tree.sha, tree: x[1] } });
+      }).then(function (t) {
+        return Store.api('/git/commits', { method: 'POST', body: { message: message, tree: t.sha, parents: [head] } });
+      }).then(function (c) {
+        atRef = true;
+        return Store.api('/git/refs' + branch, { method: 'PATCH', body: { sha: c.sha } }).then(function () { return c; });
+      }).catch(function (e) {
+        // 422 "Update is not a fast forward": someone pushed between our read and our write
+        if (left > 0 && ((atRef && e.status === 422) || e.status === 409 || passing(e))) {
+          return wait(700 + Math.random() * 800).then(function () { return attempt(left - 1); });
+        }
+        throw e;
+      });
+    }
+    // the upload has its own retries: when it fails for good, stop there
+    return tree.then(function () { return attempt(4); });
+  }
+
+  // ---------------------------------------------------------------- token
+  function tokenUrl() {
+    return 'https://github.com/settings/personal-access-tokens/new?name=Editor+bank+soal&target_name=' + encodeURIComponent(CONFIG.repo.split('/')[0]) + '&expires_in=366&contents=write';
+  }
+  function tokenSteps() {
+    var r = CONFIG.repo.split('/');
+    return h('ol', null,
+      h('li', null, 'Masuk ke GitHub sebagai ', h('strong', null, r[0]), ' (pemilik repositori), lalu ', h('a', { href: tokenUrl(), target: '_blank', rel: 'noopener' }, 'buka halaman token baru ›')),
+      h('li', null, 'Repository access: ', h('strong', null, 'Only select repositories'), ', pilih ', h('strong', null, r[1]), '.'),
+      h('li', null, 'Permissions: ', h('strong', null, 'Contents: Read and write'), '.'),
+      h('li', null, 'Generate token, salin, lalu tempel di sini.'));
+  }
+  // ask for a working token on top of the page; resolves true once one can write, false if closed
+  var asking = null;
+  function askToken(err) {
+    if (asking) return asking;
+    asking = new Promise(function (resolve) {
+      var owner = CONFIG.repo.split('/')[0], why = h('p', null, err.message);
+      var note = h('p.preview-error', { role: 'alert' });
+      var input = h('input', { type: 'password', placeholder: 'github_pat_…', autocomplete: 'off', 'aria-label': 'Token baru' });
+      var ok = h('button.btn', { type: 'submit' }, 'Pakai token ini');
+      var box = h('dialog.token-dialog', { 'aria-label': 'Ganti token GitHub' },
+        h('h2', null, 'Token tidak bisa menyimpan'), why,
+        h('p', null, 'Yang sudah Anda isi tidak hilang. Ganti token, dan penyimpanan dilanjutkan.'), tokenSteps(),
+        h('form', { onsubmit: function (e) {
+          e.preventDefault();
+          var old = Store.token(), t = input.value.trim();
+          if (t) Store.setToken(t);
+          ok.disabled = true; note.textContent = 'Memeriksa…';
+          Store.canWrite().then(function () { close(true); showWho(); }, function (x) {
+            if (t) Store.setToken(old);
+            ok.disabled = false; note.textContent = x.message;
+          });
+        } }, input, h('div.actions', null, ok, h('button.btn.btn-ghost', { type: 'button', onclick: function () { close(false); } }, 'Tutup'))),
+        note, h('p.muted', null, 'Sudah memperbaiki izin token yang lama di GitHub? Kosongkan isian, lalu tekan tombolnya.'));
+      function close(v) { if (!asking) return; asking = null; box.remove(); resolve(v); }
+      box.addEventListener('cancel', function (e) { e.preventDefault(); close(false); });
+      document.body.appendChild(box);
+      if (box.showModal) box.showModal(); else box.setAttribute('open', '');
+      input.focus();
+      // a fine-grained token only works for repositories of the account that made it
+      Store.whoami().then(function (u) {
+        if (u.login.toLowerCase() !== owner.toLowerCase()) why.textContent = err.message + ' Token ini dibuat oleh akun ' + u.login + ', sedangkan repositori milik ' + owner + '. Token fine-grained harus dibuat oleh ' + owner + '.';
+      }, function () {});
+    });
+    return asking;
+  }
+  function showWho() {
+    return Store.whoami().then(function (u) { document.getElementById('who').textContent = u.login; });
+  }
 
   // ---------------------------------------------------------------- Book (cached files)
   var cache = {};   // path -> { text, sha }
@@ -353,15 +521,14 @@
       h('h1', null, 'Editor Buku'),
       h('p', null, 'Editor ini menyimpan perubahan langsung ke repositori GitHub ', h('code', null, CONFIG.repo),
         ' (cabang ', h('code', null, CONFIG.branch), '). Setelah disimpan, situs dan PDF buku dibangun ulang otomatis.'),
-      h('p', null, 'Masukkan GitHub personal access token (fine-grained) dengan izin ', h('strong', null, 'Contents: Read and write'),
-        ' untuk repositori itu. Token hanya disimpan di browser ini.'),
+      h('p', null, 'Masukkan GitHub personal access token (fine-grained). Token hanya disimpan di browser ini.'),
+      tokenSteps(),
       msg ? h('p.preview-error', null, msg) : null,
       h('form', { onsubmit: function (e) {
         e.preventDefault();
         Store.setToken(input.value.trim());
         start();
-      } }, input, h('button.btn', { type: 'submit' }, 'Masuk')),
-      h('p.muted', null, h('a', { href: 'https://github.com/settings/personal-access-tokens/new', target: '_blank', rel: 'noopener' }, 'Buat token baru di GitHub ›'))));
+      } }, input, h('button.btn', { type: 'submit' }, 'Masuk'))));
   }
 
   function start() {
@@ -371,6 +538,8 @@
       document.getElementById('logout').hidden = false;
       window.addEventListener('hashchange', route);
       route();
+      // say it now, not after a long paste
+      Store.canWrite().catch(function (e) { if (e.izin) askToken(e); });
     }, function () { Store.setToken(''); showLogin('Token tidak diterima GitHub. Coba lagi.'); });
   }
 
