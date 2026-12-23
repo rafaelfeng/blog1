@@ -7,8 +7,8 @@ const { layout } = require('./templates');
 
 const css = (rel) => `<link rel="stylesheet" href="${rel}assets/css/diskusi.css">`;
 
-// Button in the row of actions of a problem. diskusi.js opens the form, or the login page for a visitor.
-const tombolLapor = (site) => (site.server ? '<button type="button" class="btn btn-ghost" data-lapor-soal>Laporkan kesalahan</button>' : '');
+// A row of its own: the member's dashboard hides the row with "Tandai sudah dikerjakan". diskusi.js opens the form, or the login page for a visitor.
+const tombolLapor = (site) => (site.server ? '<p class="dk-lapor no-print"><button type="button" class="dk-aksi" data-lapor-soal>Ada yang salah? Laporkan kesalahan</button></p>' : '');
 
 // There are more than ten thousand problem pages, so this stays short.
 const diskusi = ({ site, rel, id }) => (site.server ? `${css(rel)}

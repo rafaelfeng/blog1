@@ -178,7 +178,8 @@ function bankProblemPage({ site, tax, p, book, chapters }) {
       ${babLinks.length ? `<p class="bank-babs">Materi terkait di buku: ${babLinks.join(' · ')}</p>` : ''}
       ${s.diskusi ? `<p class="bank-diskusi"><a class="btn btn-ghost" href="${e(s.diskusi)}" rel="noopener" target="_blank">${/artofproblemsolving\.com/.test(s.diskusi) ? 'Diskusi soal ini di AoPS' : 'Diskusi soal ini'} ›</a></p>` : ''}
       ${attributionBox(s)}
-      <div class="problem-actions"><button type="button" class="btn btn-ghost" data-mark-done>Tandai sudah dikerjakan</button>${Diskusi.tombolLapor(site)}</div>
+      <div class="problem-actions"><button type="button" class="btn btn-ghost" data-mark-done>Tandai sudah dikerjakan</button></div>
+      ${Diskusi.tombolLapor(site)}
       ${paketNav}
     </article>
     ${Diskusi.diskusi({ site, rel, id: p.meta.id })}`;
