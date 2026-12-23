@@ -114,10 +114,10 @@ function olehPage({ site }) {
 
 // The contest manager as it is, with its calls sent to one space (src/assets/js/sewa-rpc.js).
 function kontesPage(html) {
-  const tanda = /<script src="assets\/js\/kelola-kontes\.js/;
-  if (!tanda.test(html)) throw new Error('sewa-templates.js: kelola-kontes.html no longer loads kelola-kontes.js; sewa-kontes.html needs that place');
+  const tanda = /<script src="assets\/js\/kelola-kontes\.js/, remah = /<nav class="crumbs">.*<\/nav>/;
+  if (!tanda.test(html) || !remah.test(html)) throw new Error('sewa-templates.js: kelola-kontes.html changed (script kelola-kontes.js or the crumbs); sewa-kontes.html is made from it');
   return html.replace(tanda, '<script src="assets/js/sewa-rpc.js"></script>\n$&')
-    .replace('<a href="kelola.html">Kelola</a>', '<a href="penyelenggara.html" data-ruang-tautan>Ruang penyelenggara</a>');
+    .replace(remah, '<nav class="crumbs"><a href="index.html">Beranda</a> › <a href="penyelenggara.html" data-ruang-tautan>Ruang penyelenggara</a> › Kelola kontes</nav>');
 }
 
 // name, logo and color of the organizer on the pages of one contest (src/assets/js/merek.js)
