@@ -12,11 +12,11 @@ test('the address changes with the content, and only then', () => {
   const css = path.join(dir, 'assets', 'a.css');
   const page = '<link rel="stylesheet" href="../assets/a.css"><a href="../assets/a.css">x</a><script src="https://x.test/b.js"></script>';
   const build = () => versi(dir)(page, 'bank/index.html');
-  fs.writeFileSync(css, 'a{}');
+  fs.writeFileSync(css, 'a{color:red}');
   const one = build();
   assert.match(one, /<link rel="stylesheet" href="\.\.\/assets\/a\.[0-9a-f]{10}\.css"><a href="\.\.\/assets\/a\.css">x<\/a><script src="https:\/\/x\.test\/b\.js">/);
   assert.strictEqual(build(), one);
-  fs.writeFileSync(css, 'b{}');
+  fs.writeFileSync(css, 'b{color:red}');
   assert.notStrictEqual(build(), one);
   fs.rmSync(css);
   const missing = [];
@@ -42,11 +42,11 @@ test('an old page keeps its files after the next deploy, for a limited time', as
     return fs.existsSync(file) ? new Response(fs.readFileSync(file)) : new Response('', { status: 404 });
   };
   const alamat = 'https://x.test/blog/';
-  const satu = situs('a{}', '2027-01-01');
-  const dua = situs('b{}', '2027-01-05');
-  const tiga = situs('c{}', '2027-01-16');
+  const satu = situs('a{color:red}', '2027-01-01');
+  const dua = situs('b{color:red}', '2027-01-05');
+  const tiga = situs('c{color:red}', '2027-01-16');
   assert.strictEqual(await simpanLama({ dist: dua.dir, alamat, f: live(satu.dir), kini: new Date('2027-01-05') }), 1);
-  assert.strictEqual(fs.readFileSync(path.join(dua.dir, satu.nama), 'utf8'), 'a{}');
+  assert.strictEqual(fs.readFileSync(path.join(dua.dir, satu.nama), 'utf8').trim(), 'a{color:red}');
   // two deploys later: the file of 1 January is gone, the one of 5 January stays
   assert.strictEqual(await simpanLama({ dist: tiga.dir, alamat, f: live(dua.dir), kini: new Date('2027-01-16') }), 1);
   assert.deepStrictEqual([satu, dua, tiga].map((x) => fs.existsSync(path.join(tiga.dir, x.nama))), [false, true, true]);

@@ -6,11 +6,9 @@
   var ROOT = document.body.getAttribute('data-root') || '';
   var SOLVED_STORE = 'pb.solved';
   var enc = new TextEncoder();
-  var dec = new TextDecoder();
 
   function $(sel, el) { return (el || document).querySelector(sel); }
   function $all(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
-  function fromB64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
   function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
   function sha256Hex(text) { return crypto.subtle.digest('SHA-256', enc.encode(text)).then(hex); }
 
@@ -28,10 +26,7 @@
 
   function decryptPayload(key, payload) {
     if (!payload || !payload.ct) return Promise.resolve(null);
-    return crypto.subtle.decrypt(
-      { name: 'AES-GCM', iv: fromB64(payload.iv), additionalData: enc.encode(payload.id) },
-      key, fromB64(payload.ct)
-    ).then(function (pt) { return dec.decode(pt).replace(/\{\{ROOT\}\}/g, ROOT); });
+    return Akun.decryptText(key, payload).then(function (t) { return t.replace(/\{\{ROOT\}\}/g, ROOT); });
   }
 
   // Fill every solution container on the page. The payloads sit in the page itself; when
@@ -455,4 +450,7 @@
   document.documentElement.classList.add('js-motion');
 
   updateTeacherUi();
+
+  // keeps files whose name belongs to their content, so later pages do not download them again (sw.js)
+  if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register(ROOT + 'sw.js').catch(function () {}); });
 })();
