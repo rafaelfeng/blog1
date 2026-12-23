@@ -25,7 +25,9 @@
     weak_password: 'Kata sandi terlalu lemah. Pakai minimal 8 karakter.', same_password: 'Kata sandi baru harus berbeda dari yang lama.',
     email_address_invalid: 'Alamat email ini tidak diterima. Periksa penulisannya.', validation_failed: 'Alamat email belum benar.',
     signup_disabled: 'Pendaftaran sedang ditutup.', nama: 'Isi nama lengkap.', 'sudah punya': 'Akunmu sudah memiliki kelas ini.',
-    'bukan pengelola': 'Akun ini bukan pengelola situs.', reauthentication_needed: 'Keluar dan masuk lagi dulu, lalu ganti kata sandi.',
+    'bukan pengelola': 'Akun ini bukan pengelola situs.', otp_expired: 'Kode atau tautan itu salah, sudah dipakai, atau kedaluwarsa. Minta yang baru.', over_email_send_rate_limit: 'Email baru saja dikirim. Tunggu satu menit sebelum meminta lagi.',
+    email_address_not_authorized: 'Situs ini belum bisa mengirim email ke alamat itu. Hubungi kami lewat WhatsApp.', unexpected_failure: 'Email belum bisa dikirim. Coba lagi beberapa menit lagi.', 'tanpa email': 'Tulis dulu emailmu di bawah.',
+    reauthentication_needed: 'Keluar dan masuk lagi dulu, lalu ganti kata sandi.',
   };
   function pesan(e) { return PESAN[e.kode] || 'Belum berhasil (' + (e.kode || e.message) + '). Coba lagi.'; }
 
@@ -90,7 +92,11 @@
 
   var daftar = formulir('[data-daftar]', function (f) {
     return S.daftar(f.email.value, f.sandi.value, data(f)).then(function (langsung) {
-      if (!langsung) return 'Hampir selesai. Buka tautan konfirmasi yang kami kirim ke ' + f.email.value.trim() + ', lalu masuk.';
+      if (!langsung) {
+        try { localStorage.setItem('pb.konfirmasi', JSON.stringify({ email: f.email.value.trim(), next: tujuan() })); } catch (e) {}
+        location.href = ROOT + 'konfirmasi.html';
+        return 'Periksa emailmu.';
+      }
       return Akun.ambilAnggota().then(function () { location.replace(tujuan() || ROOT + 'akun.html'); return 'Akunmu siap.'; });
     });
   });
@@ -98,14 +104,91 @@
 
   // sandi.html: ask for the email, or (from the link in it) type the new password
   if ($('[data-sandi]')) {
-    var t = S.dariTautan();
+    var t = S.dariTautan(), hashSandi = new URLSearchParams(location.search).get('token_hash');
     if (t && t !== 'ok') $('[data-sandi-galat]').hidden = false;
-    $('[data-sandi-baru]').hidden = t !== 'ok';
-    $('[data-sandi-minta]').hidden = t === 'ok';
+    $('[data-sandi-baru]').hidden = t !== 'ok' && !hashSandi;
+    $('[data-sandi-minta]').hidden = t === 'ok' || !!hashSandi;
   }
+  // Links that a mail template sends to another page than intended (Site URL instead of ours)
+  (function () {
+    var h = location.hash, q = new URLSearchParams(h.slice(1)), di = /(konfirmasi|sandi)(\.html)?$/.test(location.pathname);
+    if (di || !(q.get('access_token') || q.get('error_code'))) return;
+    location.replace(ROOT + (q.get('type') === 'recovery' ? 'sandi.html' : 'konfirmasi.html') + h);
+  })();
+
+  // konfirmasi.html: "check your email", the link of the email, and a link that no longer works
+  (function () {
+    var k = $('[data-konfirmasi]');
+    if (!k) return;
+    var ingat = {}, q = new URLSearchParams(location.search), hash = q.get('token_hash');
+    try { ingat = JSON.parse(localStorage.getItem('pb.konfirmasi') || '{}') || {}; } catch (e) {}
+    function layar(n) { $all('[data-layar]', k).forEach(function (x) { x.hidden = x.getAttribute('data-layar') !== n; }); var h = $('[data-layar="' + n + '"] h1', k); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+    function selesai() {
+      return Akun.ambilAnggota().then(function () {
+        try { localStorage.removeItem('pb.konfirmasi'); } catch (e) {}
+        var ke = ingat.next && /^\/(?![\/\\])/.test(ingat.next) ? ingat.next : null;
+        if (ke) { $('[data-lanjut-ke]', k).href = ke; $('[data-lanjut-ke]', k).textContent = 'Lanjutkan'; }
+        layar('siap');
+      });
+    }
+    function kadaluwarsa() { layar('habis'); }
+    $all('[data-email]', k).forEach(function (x) { x.textContent = ingat.email || 'alamat yang kamu daftarkan'; });
+    $all('input[name=email]', k).forEach(function (x) { x.value = ingat.email || ''; });
+    if (Akun.get() && !hash && !location.hash) { layar('siap'); return; }
+    var t = S.dariTautan();
+    if (t === 'ok') { layar('tunggu'); selesai().catch(function (e) { layar('habis'); $('[data-layar="habis"] [data-kabar]', k).textContent = pesan(e); }); }
+    else if (t || q.get('error_code')) kadaluwarsa();
+    // Mail programs open links to check them. Only a press on the button uses this one up.
+    else if (hash) layar('aktifkan');
+    else { layar('periksa'); if (q.get('belum')) $('[data-belum]', k).hidden = false; }
+    $('[data-aktifkan]', k).addEventListener('click', function (ev) {
+      var b = ev.currentTarget, kabar = $('[data-layar="aktifkan"] [data-kabar]', k);
+      b.disabled = true; kabar.className = 'login-msg'; kabar.textContent = 'Sebentar…';
+      S.buktikan(q.get('type') === 'email' ? 'email' : 'signup', { token_hash: hash }).then(function () { history.replaceState(null, '', location.pathname); return selesai(); }).catch(function (e) {
+        b.disabled = false;
+        if (e.net || e.kode === 'ramai') { kabar.className = 'login-msg no'; kabar.textContent = pesan(e); } else kadaluwarsa();
+      });
+    });
+    formulir('[data-kode]', function (f) {
+      var email = (ingat.email || '').trim();
+      if (!email) throw { kode: 'tanpa email' };
+      return S.buktikan('signup', { email: email, token: f.kode.value.replace(/\D/g, '') }).then(selesai).then(function () { return 'Akunmu aktif.'; });
+    });
+    if (!ingat.email) $('[data-kode]', k).hidden = true;
+    // one email a minute (the login server refuses more)
+    $all('[data-ulang]', k).forEach(function (f, i) {
+      f.setAttribute('data-ulang', i);
+      formulir('[data-ulang="' + i + '"]', function () {
+        var email = f.email.value.trim();
+        return S.kirimUlang(email).then(function () {
+          ingat.email = email;
+          try { localStorage.setItem('pb.konfirmasi', JSON.stringify(ingat)); } catch (e) {}
+          $all('[data-email]', k).forEach(function (x) { x.textContent = email; });
+          $('[data-kode]', k).hidden = false;
+          var b = $('button[type=submit]', f), n = 60, asal = b.textContent;
+          setTimeout(function () { b.disabled = true; }, 0);
+          var jam = setInterval(function () { n--; b.textContent = n > 0 ? 'Kirim lagi dalam ' + n + ' detik' : asal; if (n <= 0) { clearInterval(jam); b.disabled = false; } }, 1000);
+          layar('periksa');
+          return 'Email baru sudah dikirim ke ' + email + '. Tautan yang lama tidak berlaku lagi.';
+        });
+      });
+    });
+  })();
+
+  // what the pages promise depends on whether Supabase confirms addresses by email
+  if ($('[data-pakai-email], [data-tanpa-email]')) S.konfirmasi().then(function (ya) {
+    $all('[data-pakai-email]').forEach(function (x) { x.hidden = !ya; });
+    $all('[data-tanpa-email]').forEach(function (x) { x.hidden = ya; });
+  }).catch(function () {});
+
   formulir('[data-lupa]', function (f) { return S.lupa(f.email.value).then(function () { return 'Jika email itu terdaftar, tautan untuk membuat kata sandi baru sudah dikirim. Periksa juga folder spam.'; }); });
   formulir('[data-ganti]', function (f) {
-    return S.gantiSandi(f.sandi.value).then(Akun.ambilAnggota).then(function () { if ($('[data-sandi]')) location.replace(ROOT + 'akun.html'); f.reset(); return 'Kata sandi diganti.'; });
+    // the token of the email is used only now, so a mail program that opens the link does no harm
+    var bukti = !hashSandi ? Promise.resolve() : S.buktikan('recovery', { token_hash: hashSandi }).then(function () { hashSandi = null; history.replaceState(null, '', location.pathname); }, function (e) {
+      if (!e.net && e.kode !== 'ramai') { hashSandi = null; $('[data-sandi-galat]').hidden = false; $('[data-sandi-baru]').hidden = true; $('[data-sandi-minta]').hidden = false; }
+      throw e;
+    });
+    return bukti.then(function () { return S.gantiSandi(f.sandi.value); }).then(Akun.ambilAnggota).then(function () { if ($('[data-sandi]')) location.replace(ROOT + 'akun.html'); f.reset(); return 'Kata sandi diganti.'; });
   });
 
   // the account page itself is in halaman-akun.js

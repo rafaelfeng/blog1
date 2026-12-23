@@ -36,7 +36,7 @@ const SESI_AWAL = `
 const terbatas = (bodyClass) => /\b(bank-problem-page|bank-print|lt-print)\b/.test(bodyClass) || (/\bbank-page\b/.test(bodyClass) && !/\bkoleksi-page\b/.test(bodyClass));
 
 // Address and public key of the server, for src/assets/js/server.js
-const serverTag = (site) => (site.server ? `<script>window.PB_SERVER = ${JSON.stringify({ url: site.server.url, kunci: site.server.kunci, email: site.server.email }).replace(/</g, '\\u003c')};</script>` : '');
+const serverTag = (site) => (site.server ? `<script>window.PB_SERVER = ${JSON.stringify({ url: site.server.url, kunci: site.server.kunci }).replace(/</g, '\\u003c')};</script>` : '');
 
 function layout({ site, rel, title, body, bodyClass = '', print = false, book = null, wide = false, nav = '', skrip = [] }) {
   return `<!DOCTYPE html>
@@ -130,7 +130,7 @@ function footer(site) {
   return `<footer class="footer"><div class="container">
     <nav class="footer-cols" aria-label="Peta situs">
       ${col('Koleksi soal', site.hasBank ? [link('koleksi/index.html', 'Semua kontes'), ...(site.koleksi || []).map((g) => link(`koleksi/index.html#${encodeURIComponent(g.id)}`, e(g.nama)))] : [])}
-      ${col('Latihan', [site.hasBank && link('bank/index.html', 'Cari soal'), site.rencana && link('rencana/index.html', 'Rencana latihan'), site.hasBank && link('bank/latihan/index.html', 'Buat latihan'), site.harian && link('soal-harian/index.html', 'Soal harian'), site.kontes && link('kontes/index.html', 'Kontes online')])}
+      ${col('Latihan', [site.hasBank && link('bank/index.html', 'Cari soal'), site.rencana && link('rencana/index.html', 'Rencana latihan'), site.hasBank && link('bank/latihan/index.html', 'Buat latihan'), site.harian && link('soal-harian/index.html', 'Soal harian'), site.kontes && link('kontes/index.html', 'Kontes online'), site.sewa && link('sewa.html', 'Adakan kontesmu sendiri')])}
       ${col('Buku', site.bukuSlug ? [...(site.banyakBuku ? [link('buku.html', 'Semua buku'), ...(site.buku || []).map((b) => link(urlBuku(site, b.slug), e(b.title)))] : [link('buku.html', 'Tentang buku'), link(`${site.bukuSlug}/index.html`, 'Daftar bab')]), jual && link('beli.html', site.server ? 'Keanggotaan buku' : 'Beli buku')] : [])}
       ${col('Akun', [site.server && link('daftar.html', 'Daftar gratis'), link('login.html', 'Masuk'), link('akun.html', 'Akun saya'), site.rencana && link('belajar.html', 'Dasbor belajar'), site.rencana && link('simpanan.html', 'Soal tersimpan')])}
     </nav>

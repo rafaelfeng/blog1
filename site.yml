@@ -45,9 +45,21 @@ jual:
 server:
   url: "https://xlnlfrdnprociredpggp.supabase.co"
   kunci: "sb_publishable_3NW4sGI9JVM9QyBMFbTSAg_zXLVZEbA"  # publishable key (sb_publishable_...); safe to publish
-  email: false               # true once Supabase can send email (custom SMTP): "forgot password" by email
+  # Confirming a new address and "forgot password" by email switch on by themselves with the setting
+  # "Confirm email" in Supabase (docs/server.md, part D)
 # With the server on, a visitor without an account may look at problems this many minutes a day
 # (0 = no limit). Solutions always need an account.
 tamu_menit: 10
 # What every new member gets of the book without paying: 0 nothing, 2 = Kelas 2, 1 = the whole book.
 kelas_anggota_baru: 0
+# Other organizers can rent the site for their own contests (docs/rental.md). A request on sewa.html
+# waits until you approve it on kelola-sewa.html; the payment is arranged by WhatsApp.
+# kontes: contests in one period; peserta: participants of one contest; hari: length of the period;
+# foto: room for photos of essay answers in MB (the whole free database has 350 MB for photos);
+# harga: rupiah, 0 shows "Tanya harga". A changed plan is used for the next approval or renewal.
+sewa:
+  aktif: true
+  paket:
+    kecil:  { nama: Kecil,  harga: 0, kontes: 1,  peserta: 50,  hari: 30,  foto: 40 }
+    sedang: { nama: Sedang, harga: 0, kontes: 4,  peserta: 150, hari: 90,  foto: 80 }
+    besar:  { nama: Besar,  harga: 0, kontes: 12, peserta: 400, hari: 365, foto: 120 }
