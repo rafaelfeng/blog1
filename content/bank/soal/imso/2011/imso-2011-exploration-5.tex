@@ -1,0 +1,50 @@
+% ---
+% id: imso-2011-exploration-5
+% status: terbit
+% sumber:
+%   label: IMSO 2011 Exploration/5
+%   kompetisi: IMSO
+%   tahun: 2011
+%   babak: Exploration
+%   nomor: '5'
+%   negara: Internasional
+%   atribusi: IMSO 2011, Exploration Problems
+%   lisensi: Izin tertulis Chiuchang Mathematics Foundation
+%   asal: Archive.zip (naskah dan kunci PDF IMSO 2011)
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   jenis: uraian
+% ---
+\begin{problem}
+A dartboard, divided into $20$ sectors (or wedges), is shown below. Players take turns to throw $3$ darts at it. Each dart scores a certain number of points, depending on where it hits the dartboard as follows:
+
+$50$ points for hitting the bull (the bull is the smallest circle at the center of the dartboard);
+
+$25$ points for a half-bull (the half-bull is the grey ring around the bull);
+
+the number by a wedge, if it lands in the unshaded part of the wedge;
+
+double the number by a wedge if it lands in the outer grey ring of the wedge;
+
+triple the number by a wedge if it lands in the middle grey ring of the wedge.
+
+\includegraphics{masuk/imso-2011/imso-2011-explo-5.svg}
+
+Example: The three darts above score a total of $25 + (3 \times 13) + 12 = 76$.
+
+(a) Ruthee threw her three darts and scored $137$ with two triples and a single (neither a bull nor half-bull). Find all the ways that she could have done this.
+
+(b) On Archie's next turn, he scored $137$ with two triples and a double. Find all the ways he could have done this.
+
+(c) Archie threw three darts, all scoring a double or triple. What total scores could he not have got?
+\end{problem}
+
+\begin{solution}
+(a) Triple $20$, triple $20$, single $17$; or triple $20$, triple $19$, single $20$.
+
+(b) There are ten ways:
+
+$$\begin{array}{|c|c|c|}\hline \text{Triple} & \text{Triple} & \text{Double} \\ \hline 20 & 19 & 10 \\ 20 & 17 & 13 \\ 20 & 15 & 16 \\ 20 & 13 & 19 \\ 19 & 18 & 13 \\ 19 & 16 & 16 \\ 19 & 14 & 19 \\ 18 & 17 & 16 \\ 18 & 15 & 19 \\ 17 & 16 & 19 \\ \hline\end{array}$$
+
+(c) The possible scores are all numbers from $6$ to $160$ and the numbers $162, 165, 168, 171, 174, 177, 180$. So he could not have got $1, 2, 3, 4, 5$, $161, 163, 164, 166, 167, 169, 170, 172, 173, 175, 176, 178, 179$, or any number greater than $180$.
+\end{solution}

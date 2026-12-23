@@ -1,0 +1,36 @@
+% ---
+% id: imso-2009-exploration-4
+% status: terbit
+% sumber:
+%   label: IMSO 2009 Exploration/4
+%   kompetisi: IMSO
+%   tahun: 2009
+%   babak: Exploration
+%   nomor: '4'
+%   negara: Internasional
+%   atribusi: IMSO 2009, Exploration Problems
+%   lisensi: Izin tertulis Chiuchang Mathematics Foundation
+%   asal: Archive.zip (naskah dan kunci PDF IMSO 2009)
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   jenis: uraian
+% ---
+\begin{problem}
+Consider six boxes $A, B, C, D, E$, and $F$ containing $10, 11, 12, 14, 19$, and $24$ marbles, respectively. We play a merging game as follows: We choose two boxes and redistribute the marbles in the two boxes so that the two boxes have the same number of marbles. This process is called a move and we say that the two boxes are merged.
+
+For example, in the first move we may merge $B$ and $E$ to get a new distribution: $10, 15, 12, 14, 15$, and $24$. We may not merge $A$ and $B$ since the total number of marbles in these boxes is $21$, which cannot be divided by $2$.
+
+The game ends when no move can be done. In the following table, we merge $B$ and $E$, followed by $A$ and $C$, followed by $D$ and $F$, followed by $A$ and $D$, and finally, $C$ and $F$. No more boxes can be merged after that.
+
+$$\begin{array}{|c|c|c|c|c|c|c|c|}\hline & \text{Merged boxes} & A & B & C & D & E & F \\ \hline \text{Initial condition} & & 10 & 11 & 12 & 14 & 19 & 24 \\ \hline \text{Move 1} & B \text{ and } E & 10 & \mathbf{15} & 12 & 14 & \mathbf{15} & 24 \\ \hline \text{Move 2} & A \text{ and } C & \mathbf{11} & 15 & \mathbf{11} & 14 & 15 & 24 \\ \hline \text{Move 3} & D \text{ and } F & 11 & 15 & 11 & \mathbf{19} & 15 & \mathbf{19} \\ \hline \text{Move 4} & A \text{ and } D & \mathbf{15} & 15 & 11 & \mathbf{15} & 15 & 19 \\ \hline \text{Move 5} & C \text{ and } F & 15 & 15 & \mathbf{15} & 15 & 15 & \mathbf{15} \\ \hline\end{array}$$
+
+Given the initial condition, do the merging game with the least number of moves.
+
+$$\begin{array}{|c|c|c|c|c|c|c|c|c|c|}\hline & \text{Merged boxes} & A & B & C & D & E & F & G & H \\ \hline \text{Initial condition} & & 4 & 5 & 6 & 8 & 9 & 31 & 32 & 35 \\ \hline \text{Move 1} & & & & & & & & & \\ \hline \text{Move 2} & & & & & & & & & \\ \hline \ldots & & & & & & & & & \\ \hline\end{array}$$
+\end{problem}
+
+\begin{solution}
+Four moves are enough:
+
+$$\begin{array}{|c|c|c|c|c|c|c|c|c|c|}\hline & \text{Merged boxes} & A & B & C & D & E & F & G & H \\ \hline \text{Initial condition} & & 4 & 5 & 6 & 8 & 9 & 31 & 32 & 35 \\ \hline \text{Move 1} & B \text{ and } H & 4 & \mathbf{20} & 6 & 8 & 9 & 31 & 32 & \mathbf{20} \\ \hline \text{Move 2} & E \text{ and } F & 4 & 20 & 6 & 8 & \mathbf{20} & \mathbf{20} & 32 & 20 \\ \hline \text{Move 3} & D \text{ and } G & 4 & 20 & 6 & \mathbf{20} & 20 & 20 & \mathbf{20} & 20 \\ \hline \text{Move 4} & A \text{ and } C & \mathbf{5} & 20 & \mathbf{5} & 20 & 20 & 20 & 20 & 20 \\ \hline\end{array}$$
+\end{solution}
