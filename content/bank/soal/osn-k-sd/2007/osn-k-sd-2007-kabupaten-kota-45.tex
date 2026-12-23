@@ -1,0 +1,48 @@
+% ---
+% id: osn-k-sd-2007-kabupaten-kota-45
+% status: tinjau
+% sumber:
+%   label: OSN-K SD 2007 Kabupaten/Kota/45
+%   kompetisi: OSN-K SD
+%   tahun: 2007
+%   jenjang: SD
+%   babak: Kabupaten/Kota
+%   nomor: '45'
+%   negara: Indonesia
+%   atribusi: OSN-K SD 2007
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-k-sd-2007-kabupaten-kota-3xx6/tempel.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: id
+% asli: content/bank/masuk/2026-12-23-osn-k-sd-2007-kabupaten-kota-3xx6/asli/osn-k-sd-2007-kabupaten-kota-45.txt
+% ---
+\begin{problem}
+In the following figures there exist two congruence circles. In the first circle there exist a equilateral hexagon and triangle. While in the second circle exist a equilateral triangle. If the measure of the radius of the circle is $R$, find the ratio of the shaded area on circle $(1)$ and $(2)$.
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+ \begin{scope}
+ \draw[thick] (0,0) circle (1.6);
+ \coordinate (V0) at (1.6,0);
+ \coordinate (V1) at (0.8,1.3856);
+ \coordinate (V2) at (-0.8,1.3856);
+ \coordinate (V3) at (-1.6,0);
+ \coordinate (V4) at (-0.8,-1.3856);
+ \coordinate (V5) at (0.8,-1.3856);
+ \draw[thick] (V0)--(V1)--(V2)--(V3)--(V4)--(V5)--cycle;
+ \fill[gbB!20] (0,0)--(V0)--(V1)--cycle;
+ \draw[thick] (0,0)--(V0)--(V1)--cycle;
+ \node[below] at (0,-1.9) {$(1)$};
+ \end{scope}
+ \begin{scope}[shift={(4.5,0)}]
+ \draw[thick] (0,0) circle (1.6);
+ \coordinate (T1) at (0,1.6);
+ \coordinate (T2) at (-1.3856,-0.8);
+ \coordinate (T3) at (1.3856,-0.8);
+ \fill[gbB!20] (T1)--(T2)--(T3)--cycle;
+ \draw[thick] (T1)--(T2)--(T3)--cycle;
+ \node[below] at (0,-1.9) {$(2)$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{problem}
