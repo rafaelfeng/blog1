@@ -99,7 +99,7 @@
       jobs.push(fetchSrc(x.getAttribute('data-src')).then(function (data) {
         var hints = (data[x.getAttribute('data-paid-hint-of')] || {}).hints || [];
         if (!hints.length) return;
-        x.querySelector('[data-hint-body]').innerHTML = hints.map(function (h, k) { return '<p>' + (hints.length > 1 ? '<strong>(' + (k + 1) + ')</strong> ' : '') + h.replace(/\{\{ROOT\}\}/g, ROOT) + '</p>'; }).join('');
+        x.querySelector('[data-hint-body]').innerHTML = hints.map(function (h, k) { return '<div class="pp-ptk">' + (hints.length > 1 ? '<span class="pp-ptk-no">' + (k + 1) + '</span>' : '') + '<div>' + h.replace(/\{\{ROOT\}\}/g, ROOT) + '</div></div>'; }).join('');
         x.hidden = false;
       }, function () {}));
     });

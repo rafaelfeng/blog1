@@ -223,7 +223,26 @@ span.choice { display: block; border: 0; background: none; padding: 2px 0; curso
 .gbox-coach .gbox-label, .gbox-strategi .gbox-label { color: var(--c-oker); }
 
 /* ---------- Solutions (like \osnbagiansolusi) ---------- */
-.solution-area { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 18px; }
+/* drop-down buttons under a problem (scripts/lib/laci.js) */
+.laci { margin: 18px 0 0; }
+.laci-baris { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.laci-tombol { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--rule); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; }
+.laci-tombol:hover { border-color: var(--biru); }
+.laci-tombol[aria-expanded="true"] { border-color: var(--biru); color: var(--biru); }
+.laci-tombol:focus-visible { outline: 2px solid var(--biru); outline-offset: 2px; }
+.laci-tombol svg { transition: transform .2s; }
+.laci-tombol[aria-expanded="true"] svg { transform: rotate(180deg); }
+.laci-catatan { margin: 0 0 0 6px; color: var(--ink-3); font-size: .95rem; }
+.laci-isi { margin-top: 10px; padding: 18px 22px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--card); animation: fadein .2s ease; }
+.laci-isi > .protectable > .hint-item:first-child { margin-top: 0; }
+.laci-isi .btn[data-next-hint] { margin-top: 12px; }
+.laci-isi :is(.solution-locked, .solution-content) { margin: 0; }
+.laci-isi .solution-locked { padding: 0; background: none; }
+.laci-isi .solution-content > :last-child { margin-bottom: 0; }
+.laci-isi .bj-panel { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.bank-bawah { margin-top: 26px; }
+@media (max-width: 640px) { .laci-isi { padding: 16px; } .laci-tombol { padding: 8px 13px; } .laci-catatan { margin: 4px 0 0; } }
+@media (prefers-reduced-motion: reduce) { .laci-isi { animation: none; } .laci-tombol svg { transition: none; } }
 .solution-locked { background: var(--kertas); border-radius: 3px; padding: 14px 16px; margin-top: 10px; }
 .solution-locked p { margin: 0 0 10px; }
 .solution-content { margin-top: 10px; }

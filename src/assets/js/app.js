@@ -123,16 +123,29 @@
   }
 
   // ---------------------------------------------------------------- hints
-  var nextHint = $('[data-next-hint]');
+  var nextHint = $('[data-next-hint]'), shown = 0;
   if (nextHint) {
     var items = $all('[data-hint]');
-    var shown = 0;
     nextHint.addEventListener('click', function () {
       if (shown < items.length) items[shown++].hidden = false;
       nextHint.textContent = shown < items.length ? 'Buka petunjuk ' + (shown + 1) + ' dari ' + items.length : 'Semua petunjuk sudah dibuka';
       nextHint.disabled = shown >= items.length;
+      if (items.length === 1) nextHint.hidden = true;
     });
   }
+
+  // ---------------------------------------------------------------- drop-down buttons under a problem (scripts/lib/laci.js)
+  $all('[data-laci]').forEach(function (b) {
+    var id = b.getAttribute('data-laci'), isi = document.getElementById(id);
+    function buka(ya) {
+      isi.hidden = !ya;
+      b.setAttribute('aria-expanded', String(ya));
+      // the first hint comes with the button; the next ones are asked for one by one
+      if (ya && id === 'petunjuk' && nextHint && !shown) nextHint.click();
+    }
+    b.addEventListener('click', function () { buka(isi.hidden); });
+    if (location.hash === '#' + id) buka(true);
+  });
 
   // ---------------------------------------------------------------- progress
   function solvedSet() { try { return JSON.parse(localStorage.getItem(SOLVED_STORE) || '{}'); } catch (e) { return {}; } }
@@ -344,12 +357,11 @@
   if (printBtn) {
     var optHints = $('[data-opt-hints]'), optSol = $('[data-opt-solutions]');
     var sync = function () {
-      var withSol = bolehSolusi() && optSol.checked;
-      $all('[data-print-hints]').forEach(function (h) { h.hidden = !optHints.checked; });
-      $all('[data-print-solution]').forEach(function (s) { s.hidden = !(withSol && s.querySelector('[data-solution]').innerHTML); });
       // offer only what this page has: hints that are shown, solutions this reader can open
       var anyHint = $all('[data-print-hints] .pp-pet').some(function (x) { return !x.hidden; });
       var anySol = bolehSolusi() && $all('[data-print-solution] [data-solution]').some(function (x) { return x.innerHTML.trim(); });
+      $all('[data-print-hints]').forEach(function (h) { h.hidden = !(anyHint && optHints.checked); });
+      $all('[data-print-solution]').forEach(function (s) { s.hidden = !(anySol && optSol.checked); });
       $all('[data-opt-hints-wrap]').forEach(function (w) { w.hidden = !anyHint; });
       $all('[data-opt-solutions-wrap]').forEach(function (w) { w.hidden = !anySol; });
     };
@@ -360,7 +372,7 @@
     if (nameInp && me) { nameInp.value = [me.nama, me.sekolah].filter(Boolean).join(', ') + ' · ' + me.id; nameInp.readOnly = true; }
     var rerender = function () { if (window.PBPrint) window.PBPrint.render({ name: nameInp ? nameInp.value : '' }); };
     var timer = null;
-    [optHints, optSol].forEach(function (el) { el.addEventListener('change', function () { sync(); rerender(); }); });
+    [optHints, optSol, $('[data-opt-ruang]'), $('[data-opt-sampul]')].forEach(function (el) { el.addEventListener('change', function () { sync(); rerender(); }); });
     if (nameInp) nameInp.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(rerender, 700); });
     printBtn.addEventListener('click', function () {
       clearTimeout(timer);

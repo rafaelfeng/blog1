@@ -20,7 +20,10 @@ The site looks like the exercise book of someone who trains for an olympiad: squ
 blue (`--biru`) for everything you can press, highlighter yellow (`--kuning`) for what deserves
 attention, white sheets for the problems. Yellow is never used for text on white.
 
-The print pages and the PDFs stay gray like the book, so they print well in black and white.
+The print pages look like an olympiad paper: problems in the letters of the formulas (KaTeX Main),
+headings in Plus Jakarta Sans, blue only for the numbers and one line, so they also print well in
+black and white. Markup: `scripts/lib/cetak-templates.js`; look: `src/assets/css/print-page.css`;
+pages: `src/assets/js/print-image.js`. The book's own PDFs stay gray.
 
 Letters: Plus Jakarta Sans by Tokotype (open license, `src/assets/font/`). A new font file needs a new
 file name, because browsers keep fonts for a year.

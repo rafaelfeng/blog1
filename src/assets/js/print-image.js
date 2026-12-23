@@ -1,5 +1,5 @@
 // Print pages as images: the sheet is cut into A4 pages, each page is drawn to an
-// image with a unique watermark (or QR code + bottom silhouette for bank-print),
+// image with a unique watermark (for bank-print a QR code instead),
 // and only the images are shown and printed.
 // The printed PDF therefore has no text to select or copy.
 //
@@ -8,9 +8,10 @@
 (function () {
   'use strict';
   var PAGE_W = 794, PAGE_H = 1123;             // A4 at 96 dpi
-  var PAD = { t: 72, r: 87, b: 64, l: 87 };    // page margins (header and footer sit inside)
   var SCALE = 2;                               // image resolution: 2 x 96 dpi
 
+  function $(s, r) { return (r || document).querySelector(s); }
+  function pilih(s) { var x = $(s); return !!(x && x.checked); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   // hidden inside the sheet (options such as hints), not counting the sheet itself:
   // the sheet is hidden once its images are shown, and is laid out again on every change
@@ -41,13 +42,21 @@
     };
     Array.prototype.forEach.call(sheet.children, function (n) {
       if (!visible(n) || n.matches('.pp-running, .pp-footer, script')) return;
-      if (n.matches('ol.pp-list')) { Array.prototype.forEach.call(n.children, function (li) { add(li, n); }); return; }
+      if (n.matches('ol.pp-list')) {
+        Array.prototype.forEach.call(n.children, function (li) {
+          var x = li;
+          if (pilih('[data-opt-ruang]')) { x = li.cloneNode(true); $('.pp-isi', x).appendChild(el('div', 'pp-ruang')); }
+          add(x, n);
+        });
+        return;
+      }
       if (n.matches('section')) {
         var first = true;
+        if (n.matches('.pp-solusi')) { solusi(n, out); return; }
         Array.prototype.forEach.call(n.children, function (c) {
           if (!visible(c) || c.tagName === 'SCRIPT') return;
           var wrap = n.cloneNode(false); wrap.removeAttribute('hidden');
-          add(c, wrap, { breakBefore: first && n.matches('.pp-solusi'), keepNext: c.matches('h2, h3') });
+          add(c, wrap, { breakBefore: first && pilih('[data-opt-ruang]'), keepNext: c.matches('h2, h3') });
           first = false;
         });
         return;
@@ -57,6 +66,73 @@
     return out;
   }
 
+  // Solutions: problems with only an answer go together in one table, the others follow in full.
+  // They start on a page of their own, so the problems can be handed out without them.
+  function solusi(sec, out) {
+    var singkat = [], panjang = [];
+    Array.prototype.forEach.call(sec.children, function (x) {
+      var isi = $('[data-solution]', x);
+      if (!isi || !isi.children.length) return;
+      (isi.children.length === 1 && isi.firstElementChild.matches('.kunci') ? singkat : panjang).push(x);
+    });
+    var mulai = true;
+    function blok(isi, opts) {
+      opts.breakBefore = mulai; mulai = false;
+      opts.make = function () { var w = el('section', 'pp-solusi'); w.appendChild(isi.cloneNode(true)); return w; };
+      out.push(opts);
+    }
+    if (singkat.length) {
+      var tabel = el('div', 'pp-kunci');
+      singkat.forEach(function (x) {
+        var sel = el('div', 'pp-kunci-sel'), isi = $('.kunci', x).cloneNode(true), label = $('.kunci-label', isi);
+        if (label) label.remove();
+        sel.appendChild($('.pp-no', x).cloneNode(true)); sel.appendChild(isi); tabel.appendChild(sel);
+      });
+      blok(el('h2', 'pp-bagian', 'Kunci jawaban'), { keepNext: true });
+      blok(tabel, {});
+    }
+    if (panjang.length) {
+      blok(el('h2', 'pp-bagian', 'Penyelesaian'), { keepNext: true });
+      panjang.forEach(function (x) { rapikan(x); blok(x, { potong: true }); });
+    }
+  }
+
+  // Text after a formula on its own line stands loose in the HTML; it becomes a paragraph here, so
+  // a page never ends in the middle of a sentence.
+  var BLOK = /^(P|DIV|OL|UL|FIGURE|TABLE|H[1-6])$/;
+  function rapikan(x) {
+    Array.prototype.forEach.call(x.querySelectorAll('.pp-isi, .pp-isi div:not(.math-display, .kunci)'), function (d) {
+      var p = null;
+      Array.prototype.slice.call(d.childNodes).forEach(function (n) {
+        if (BLOK.test(n.nodeName)) { p = null; return; }
+        if (!p && !(n.textContent.trim() && n.previousSibling && BLOK.test((n.previousElementSibling || {}).nodeName))) return;
+        if (!p) { p = el('p'); d.insertBefore(p, n); }
+        p.appendChild(n);
+      });
+    });
+  }
+
+  // Copies of a picture load anew; without them a page is measured too short. Resolves when all are there.
+  function termuat(nodes) {
+    return Promise.all([].concat.apply([], nodes.map(function (n) { return Array.prototype.slice.call(n.querySelectorAll('img')); })).map(function (i) {
+      return i.complete ? null : new Promise(function (ok) { i.addEventListener('load', ok); i.addEventListener('error', ok); });
+    }));
+  }
+
+  // Makes a block fit the width of the page: a wide formula gets smaller letters, a long answer more columns.
+  function paskan(node) {
+    // a fixed size, so another copy of the block takes the same room before its picture has loaded
+    Array.prototype.forEach.call(node.querySelectorAll('.img-figure img'), function (i) {
+      if (i.naturalWidth && i.offsetWidth) { var w = i.offsetWidth, h = i.offsetHeight; i.style.width = w + 'px'; i.style.height = h + 'px'; }
+    });
+    Array.prototype.forEach.call(node.querySelectorAll('.math-display, .tex-table'), function (m) {
+      if (m.scrollWidth > m.clientWidth + 1) m.style.fontSize = Math.max(.55, Math.floor(m.clientWidth / m.scrollWidth * 98) / 100) + 'em';
+    });
+    Array.prototype.forEach.call(node.querySelectorAll('.pp-kunci-sel'), function (s) {
+      [2, 4].forEach(function (n) { if (s.scrollWidth > s.clientWidth + 1 || s.offsetHeight > 64) s.style.gridColumnEnd = 'span ' + n; });
+    });
+  }
+
   function newPage(stage, info, n) {
     var page = el('div', 'sheet pp-page');
     var head = info.running.cloneNode(true);
@@ -64,38 +140,13 @@
     var foot = el('div', 'pp-page-foot');
     foot.appendChild(el('span', '', info.footLeft));
     foot.appendChild(el('span', 'pp-page-no', String(n)));
-    if (info.isBankPrint) {
-      page.appendChild(bottomSilhouette());
-      var qr = qrBadge(info.qrSrc, info.qrUrl);
-      if (qr) page.appendChild(qr);
-    } else {
-      page.appendChild(holo(true));
-      page.appendChild(holo(false));
-    }
+    if (n === 1) page.classList.add('pp-pertama'); // the head of the sheet takes the place of the running title
+    var qr = qrBadge(info.qrSrc, info.qrUrl);
+    if (qr) page.appendChild(qr);
     page.appendChild(head); page.appendChild(body); page.appendChild(foot);
     stage.appendChild(page);
     return { page: page, body: body };
   }
-  // the cover's spiral on every page: faint across the page, and as a small
-  // iridescent seal (a "hologram") in the top corner
-  var LATAR = (document.body.dataset.root || '') + 'assets/img/latar.svg';
-  function holo(seal) {
-    var d = el('div', seal ? 'pp-holo-seal' : 'pp-holo-bg');
-    d.setAttribute('aria-hidden', 'true');
-    var img = new Image(); img.src = LATAR; img.alt = '';
-    d.appendChild(img);
-    if (seal) d.appendChild(el('span', 'pp-holo-shine'));
-    return d;
-  }
-  function bottomSilhouette() {
-    var d = el('div', 'pp-holo-bg');
-    d.setAttribute('aria-hidden', 'true');
-    var img = new Image(); img.src = LATAR; img.alt = '';
-    d.appendChild(img);
-    d.appendChild(el('div', 'pp-holo-fade'));
-    return d;
-  }
-
   function qrTargetUrl(sheet) {
     var href = (sheet && sheet.getAttribute('data-qr-href')) || 'index.html';
     var fallback = (sheet && sheet.getAttribute('data-qr-url')) || '';
@@ -312,29 +363,24 @@
     return canvas.toDataURL('image/png');
   }
 
-  // a first page in the style of the book cover: the spiral vector with a gray band
+  // the cover, when the reader asks for one
   function coverPage(stage, name, info) {
-    var tpl = document.querySelector('template[data-print-cover]');
-    if (!tpl) return null;
+    var tpl = $('template[data-print-cover]');
+    if (!tpl || !pilih('[data-opt-sampul]')) return null;
     var page = el('div', 'sheet pp-page pp-cover');
     page.appendChild(tpl.content.cloneNode(true));
-    if (info && info.isBankPrint) {
-      var qr = qrBadge(info.qrSrc, info.qrUrl);
-      if (qr) page.appendChild(qr);
-    } else {
-      page.appendChild(holo(true));
-    }
+    var qr = qrBadge(info.qrSrc, info.qrUrl);
+    if (qr) page.appendChild(qr);
     var who = page.querySelector('[data-cover-name]');
     if (who && name) { who.textContent = 'Untuk: ' + name; who.hidden = false; }
     stage.appendChild(page);
-    var img = page.querySelector('img');
-    var ready = img && !img.complete ? new Promise(function (r) { img.onload = img.onerror = r; }) : Promise.resolve();
-    return { page: page, ready: ready, cover: true };
+    return { page: page };
   }
   function overflows(body) { return body.scrollHeight > body.clientHeight + 1; }
 
   // Move the end of `node` into a copy until the page fits; returns the copy (the rest) or null.
-  function split(node, body) {
+  // utuh: paragraphs stay whole.
+  function split(node, body, utuh) {
     var rest = node.cloneNode(false);
     rest.removeAttribute('id');
     while (overflows(body) && node.childNodes.length) {
@@ -343,10 +389,10 @@
       rest.insertBefore(last, rest.firstChild);
       if (!overflows(body)) {
         // the last piece was too big as a whole: put it back and split inside it
-        if (last.nodeType === 1 && last.childNodes.length > 1 && !/^(svg|SVG|FIGURE|TABLE)$/.test(last.tagName) && !last.classList.contains('katex-display') && !last.classList.contains('math-display')) {
+        if (last.nodeType === 1 && last.childNodes.length > 1 && !(utuh && /^(P|LI|TABLE)$/.test(last.tagName)) && !/^(svg|SVG|FIGURE|TABLE)$/.test(last.tagName) && !last.classList.contains('katex-display') && !last.classList.contains('math-display')) {
           rest.removeChild(last);
           node.appendChild(last);
-          var inner = split(last, body);
+          var inner = split(last, body, utuh);
           if (inner) rest.insertBefore(inner, rest.firstChild);
           if (!last.childNodes.length) node.removeChild(last);
         }
@@ -356,28 +402,49 @@
     return rest.childNodes.length ? rest : null;
   }
 
-  function paginate(sheet, stage, info) {
-    var blocks = blocksOf(sheet);
+  // the height left on the page above the end, from the top of this block
+  function sisa(cur, node) { return cur.body.getBoundingClientRect().bottom - node.getBoundingClientRect().top; }
+
+  // The space for answers grows until the page is full; pages without it stay as they are.
+  function isiRuang(p) {
+    var ruang = p.body.querySelectorAll('.pp-ruang'), akhir = p.body.lastElementChild;
+    if (!ruang.length) return;
+    var tambah = Math.floor((sisa(p, akhir) - akhir.offsetHeight) / ruang.length / 26) * 26; // whole squares
+    if (tambah > 0) Array.prototype.forEach.call(ruang, function (r) { r.style.height = r.offsetHeight + tambah + 'px'; });
+  }
+
+  function paginate(queue, stage, info) {
     var pages = [];
     var cur = null;
     var start = function () { cur = newPage(stage, info, pages.length + 1); pages.push(cur); };
     start();
-    var queue = blocks.map(function (b) { return { node: b.make(), breakBefore: b.breakBefore, keepNext: b.keepNext }; });
     for (var i = 0; i < queue.length; i++) {
       var q = queue[i];
       if (q.breakBefore && cur.body.childNodes.length) start();
       cur.body.appendChild(q.node);
+      paskan(q.node);
       if (!overflows(cur.body)) {
         // a heading at the bottom of a page goes with the next block
         if (q.keepNext && queue[i + 1]) {
-          cur.body.appendChild(queue[i + 1].node);
-          var bad = overflows(cur.body);
-          cur.body.removeChild(queue[i + 1].node);
+          var ikut = queue[i + 1].node;
+          cur.body.appendChild(ikut);
+          paskan(ikut);
+          var bad = overflows(cur.body) && !(queue[i + 1].potong && sisa(cur, ikut) > 200);
+          cur.body.removeChild(ikut);
           if (bad && cur.body.childNodes.length > 1) { cur.body.removeChild(q.node); start(); cur.body.appendChild(q.node); }
         }
         continue;
       }
       if (cur.body.childNodes.length > 1) {
+        // a long solution starts here when there is room for a good part of it
+        if (q.potong && sisa(cur, q.node) > 150) {
+          var utuh = q.node.cloneNode(true), lanjut = split(q.node, cur.body, true);
+          if (lanjut && !overflows(cur.body) && q.node.offsetHeight > 90) {
+            Array.prototype.forEach.call(lanjut.querySelectorAll('.pp-no'), function (x) { x.remove(); });
+            queue.splice(i + 1, 0, { node: lanjut, potong: true }); start(); continue;
+          }
+          cur.body.replaceChild(utuh, q.node); q.node = utuh;
+        }
         cur.body.removeChild(q.node);
         start();
         cur.body.appendChild(q.node);
@@ -392,20 +459,21 @@
       if (rest) { queue.splice(i + 1, 0, { node: rest }); start(); }
     }
     if (!pages[pages.length - 1].body.childNodes.length && pages.length > 1) { stage.removeChild(pages.pop().page); }
+    pages.forEach(isiRuang);
     pages.forEach(function (p, k) { p.page.querySelector('.pp-page-no').textContent = (k + 1) + ' / ' + pages.length; });
     return pages;
   }
 
   function drawWatermark(ctx, w, h, text) {
     ctx.save();
-    ctx.globalAlpha = 0.075;
-    ctx.fillStyle = '#1E1E1E';
+    ctx.globalAlpha = 0.06;
+    ctx.fillStyle = '#121A3E';
     ctx.font = 'bold ' + (19 * SCALE) + 'px Arial, sans-serif';
     ctx.translate(w / 2, h / 2);
     ctx.rotate(-Math.PI / 6);
     var tw = ctx.measureText(text).width + 60 * SCALE;
-    for (var y = -h; y < h; y += 150 * SCALE) {
-      var off = (y / (150 * SCALE)) % 2 ? tw / 2 : 0;
+    for (var y = -h; y < h; y += 210 * SCALE) {
+      var off = (y / (210 * SCALE)) % 2 ? tw / 2 : 0;
       for (var x = -w - tw; x < w + tw; x += tw) ctx.fillText(text, x + off, y);
     }
     ctx.restore();
@@ -430,18 +498,10 @@
     'fill fill-opacity fill-rule stroke stroke-width stroke-opacity stroke-dasharray stroke-dashoffset stroke-linecap stroke-linejoin stroke-miterlimit ' +
     'text-anchor dominant-baseline font-synthesis -webkit-text-stroke-width print-color-adjust').split(' ');
 
-  // the @font-face CSS with the fonts inlined, built once per page view (it is the same
-  // for every printed page)
-  var fontCss = null;
-  function fontCssFor(node) {
-    if (!fontCss) fontCss = window.htmlToImage.getFontEmbedCSS(node).catch(function () { fontCss = null; return undefined; });
-    return fontCss;
-  }
-
-  var busy = null, again = false, last = null;
+  var busy = null, again = null, last = null;
   function render(opts) {
     opts = opts || {};
-    if (busy) { again = true; return busy; }
+    if (busy) { again = opts; return busy; }
     var sheet = document.querySelector('.sheet:not(.pp-page)');
     var out = document.querySelector('.pp-images');
     var status = document.querySelector('[data-print-status]');
@@ -457,7 +517,7 @@
     var qrSrc = qrUrl ? qrDataUrl(qrUrl) : null;
     var info = {
       running: sheet.querySelector('.pp-running'),
-      footLeft: (document.body.dataset.siteName || document.title) + ' · ' + mark,
+      footLeft: mark,
       isBankPrint: isBankPrint,
       qrUrl: qrUrl,
       qrSrc: qrSrc,
@@ -466,17 +526,22 @@
 
     var stage = el('div', 'pp-stage');
     document.body.appendChild(stage);
-    var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-    busy = fonts.then(function () {
-      var pages = paginate(sheet, stage, info);
+    stage.classList.toggle('pp-berruang', pilih('[data-opt-ruang]'));
+    // pages are measured, so their letters must be there first
+    var fonts = document.fonts && document.fonts.load ? Promise.all(['500 15px "Plus Jakarta Sans"', '15px KaTeX_Main', 'bold 15px KaTeX_Main', 'italic 15px KaTeX_Main', 'italic 15px KaTeX_Math'].map(function (f) { return document.fonts.load(f).catch(function () {}); })).then(function () { return document.fonts.ready; }) : Promise.resolve();
+    Array.prototype.forEach.call(sheet.querySelectorAll('img'), function (i) { i.loading = 'eager'; });
+    var antre = blocksOf(sheet).map(function (b) { return { node: b.make(), breakBefore: b.breakBefore, keepNext: b.keepNext, potong: b.potong }; });
+    var gambar = termuat(antre.map(function (q) { return q.node; }));
+    busy = Promise.all([fonts, gambar]).then(function () {
+      var pages = paginate(antre, stage, info);
       var cover = coverPage(stage, name, info);
       if (cover) pages.unshift(cover);
       var imgs = new Array(pages.length), done = 0;
-      // The fonts (KaTeX, Arial) are read and embedded ONCE for all pages instead of once
-      // per page, the image is encoded off the main thread (toBlob), and two pages are
+      // The fonts (KaTeX, Plus Jakarta Sans) are read and embedded ONCE for all pages instead of once
+      // per page (again for every new version: it may use more fonts than the one before), the image is encoded off the main thread (toBlob), and two pages are
       // drawn at a time.
       var opt = { pixelRatio: SCALE, width: PAGE_W, height: PAGE_H, backgroundColor: '#ffffff', cacheBust: false, includeStyleProperties: STYLE_PROPS };
-      var fontsCss = fontCssFor(stage).then(function (css) { opt.fontEmbedCSS = css; });
+      var fontsCss = window.htmlToImage.getFontEmbedCSS(stage).catch(function () {}).then(function (css) { opt.fontEmbedCSS = css; });
       function one(k) {
         var p = pages[k];
         return window.htmlToImage.toCanvas(p.page, opt).then(function (canvas) {
@@ -495,7 +560,7 @@
       }
       var next = 0;
       function worker() { if (next >= pages.length) return Promise.resolve(); var k = next++; return one(k).then(worker); }
-      var chain = Promise.all([cover ? cover.ready : null, fontsCss]).then(function () { return Promise.all([worker(), worker()]); });
+      var chain = fontsCss.then(function () { return termuat([stage]); }).then(function () { return Promise.all([worker(), worker()]); });
       return chain.then(function () {
         Array.prototype.forEach.call(out.querySelectorAll('img'), function (i) { if (/^blob:/.test(i.src)) URL.revokeObjectURL(i.src); });
         out.innerHTML = '';
@@ -508,7 +573,7 @@
       });
     }).then(function (res) {
       stage.remove(); busy = null;
-      if (again) { again = false; return render(opts); }
+      if (again) { var o = again; again = null; return render(o); }
       return res;
     }, function (e) {
       stage.remove(); busy = null;
