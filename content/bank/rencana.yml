@@ -1,0 +1,172 @@
+# Rencana latihan per jenjang (halaman rencana/): 12 minggu, setiap minggu satu tema dan
+# 6 soal dari bank soal, dari yang mudah ke yang sulit.
+#
+# soal   id soal bank (nama berkasnya tanpa .tex). Soal yang dihapus atau belum terbit dilewati
+#        dan dilaporkan saat situs dibangun, jadi mengganti soal di sini selalu aman.
+# topik  id topik dari taksonomi.yml; untuk SMA dipakai juga sebagai tautan ke bab buku.
+#
+# Jangan mengubah urutan minggu saat rencana sudah dipakai anggota: kemajuan dihitung per soal,
+# tetapi "minggu ini" dihitung dari urutannya.
+
+rencana:
+  - id: sd
+    jenjang: SD
+    nama: Rencana 12 minggu SD
+    ket: Dari operasi hitung sampai soal gaya OSN dan IMSO. Dua soal pertama setiap minggu berbahasa Indonesia, sisanya soal IMSO berbahasa Inggris.
+    minggu:
+      - judul: Operasi hitung dan rata-rata
+        topik: [al.aritmetika]
+        fokus: Cari pasangan yang saling menghabiskan sebelum menghitung. Rata-rata dikali banyak data sama dengan jumlahnya.
+        soal: [osn-p-sd-2015-provinsi-35, osn-p-sd-2010-provinsi-29, imso-2010-short-answer-11, imso-2015-short-answer-1, imso-2008-essay-3, imso-2007-essay-11]
+      - judul: Soal cerita, kecepatan, dan perbandingan
+        topik: [al.aritmetika, al.persamaan]
+        fokus: Tulis yang diketahui dalam satuan yang sama, lalu pilih satu besaran sebagai yang dicari.
+        soal: [osn-p-sd-2016-provinsi-50, osn-p-sd-2010-provinsi-65, imso-2007-essay-4, imso-2004-essay-3, imso-2010-essay-7, imso-2009-essay-13]
+      - judul: Keterbagian
+        topik: [tb.keterbagian]
+        fokus: Ingat ciri habis dibagi 3, 4, 8, 9, dan 11. Pisahkan pembagi menjadi faktor yang tidak punya faktor bersama.
+        soal: [osn-p-sd-2008-provinsi-5, osn-p-sd-2024-provinsi-4, imso-2015-short-answer-14, imso-2008-essay-7, imso-2012-short-answer-19, imso-2014-short-answer-17]
+      - judul: Bilangan prima, FPB, dan KPK
+        topik: [tb.prima, tb.fpb-kpk]
+        fokus: Uraikan bilangan menjadi faktor prima. Dari sana terbaca FPB, KPK, dan banyak pembaginya.
+        soal: [osn-p-sd-2008-provinsi-12, osn-p-sd-2009-provinsi-7, imso-2006-short-answer-1, imso-2011-short-answer-1, imso-2011-short-answer-7, imso-2004-short-answer-23]
+      - judul: Pola dan barisan
+        topik: [al.barisan]
+        fokus: Tulis beberapa suku pertama, lalu cari bagian yang berulang atau selisih yang tetap.
+        soal: [osn-p-sd-2009-provinsi-10, osn-p-sd-2011-provinsi-15, imso-2006-short-answer-5, imso-2018-short-answer-3, imso-2018-short-answer-13, imso-2008-essay-13]
+      - judul: Digit dan nilai tempat
+        topik: [tb.digit]
+        fokus: Tulis bilangan dua angka ab sebagai 10a + b. Untuk nol di belakang, hitung pasangan faktor 2 dan 5.
+        soal: [osn-p-sd-2017-provinsi-6, osn-p-sd-2010-provinsi-2, imso-2008-short-answer-13, imso-2012-short-answer-13, imso-2010-short-answer-14, imso-2009-short-answer-20]
+      - judul: Sudut dan segitiga
+        topik: [ge.sudut]
+        fokus: Gambar ulang dengan rapi dan tandai sudut yang sama. Jumlah sudut segitiga selalu 180 derajat.
+        soal: [osn-p-sd-2015-provinsi-22, osn-p-sd-2023-provinsi-13, imso-2005-short-answer-15, imso-2010-short-answer-10, imso-2006-short-answer-15, imso-2008-essay-12]
+      - judul: Luas dan keliling
+        topik: [ge.sudut, ge.lingkaran]
+        fokus: Potong lalu susun ulang bangunnya, atau kurangkan bagian yang tidak diarsir dari keseluruhan.
+        soal: [osn-p-sd-2009-provinsi-6, osn-p-sd-2015-provinsi-23, imso-2018-short-answer-6, imso-2008-essay-8, imso-2004-short-answer-24, imso-2012-short-answer-21]
+      - judul: Mencacah dengan teratur
+        topik: [ko.pencacahan]
+        fokus: Bagi menjadi kasus yang tidak tumpang tindih. Kadang lebih mudah menghitung yang tidak memenuhi syarat.
+        soal: [osn-p-sd-2017-provinsi-27, osn-p-sd-2015-provinsi-26, imso-2008-short-answer-10, imso-2015-short-answer-10, imso-2017-short-answer-11, imso-2008-essay-6]
+      - judul: Bangun ruang
+        topik: [ge.ruang]
+        fokus: Air yang naik sama banyaknya dengan volume benda yang masuk. Periksa apakah airnya tumpah.
+        soal: [osn-p-sd-2009-provinsi-52, osn-p-sd-2010-provinsi-50, imso-2008-short-answer-2, imso-2010-short-answer-8, imso-2004-short-answer-8, imso-2010-essay-10]
+      - judul: Logika dan peluang
+        topik: [ko.logika, ko.peluang, ko.invarian]
+        fokus: Misalkan satu pernyataan benar, lalu ikuti akibatnya sampai cocok atau bertentangan.
+        soal: [osn-p-sd-2009-provinsi-54, osn-p-sd-2011-provinsi-13, imso-2013-short-answer-9, imso-2012-essay-7, imso-2011-short-answer-24, imso-2013-essay-11]
+      - judul: Campuran gaya lomba
+        topik: [tb.prima, tb.digit, al.aritmetika]
+        fokus: Kerjakan sekali duduk dalam 60 menit tanpa melihat catatan, lalu bahas yang belum bisa.
+        soal: [osn-p-sd-2025-provinsi-2, osn-p-sd-2025-provinsi-4, osn-p-sd-2026-provinsi-1, imso-2009-short-answer-21, imso-2016-essay-12, imso-2008-essay-9]
+
+  - id: smp
+    jenjang: SMP
+    nama: Rencana 12 minggu SMP
+    ket: Mulai dari soal AMC 8, lalu naik ke soal IWYMIC. Hampir semua soalnya masih berbahasa Inggris.
+    minggu:
+      - judul: Pecahan, persen, dan kecepatan
+        topik: [al.aritmetika]
+        fokus: Ambil satu besaran sebagai patokan, misalnya harga awal 100, lalu hitung yang lain terhadapnya.
+        soal: [amc-8-2024-9, amc-8-2012-8, amc-8-2018-6, amc-8-2013-3, amc-8-2019-23, iwymic-2009-individu-6]
+      - judul: Bentuk aljabar dan pangkat
+        topik: [al.manipulasi, al.eksponen]
+        fokus: Sederhanakan dulu, baru hitung. Coba faktorkan atau kuadratkan bentuk yang rumit.
+        soal: [amc-8-2016-10, amc-8-2020-12, amc-8-2011-17, amc-8-2017-21, iwymic-2001-individu-9, iwymic-2017-individu-11]
+      - judul: Persamaan dan polinom
+        topik: [al.persamaan, al.polinom]
+        fokus: Gunakan jumlah dan hasil kali akar. Pada sistem persamaan, coba jumlahkan atau kalikan semuanya.
+        soal: [iwymic-2022-individu-1, iwymic-2021-individu-3, iwymic-2014-individu-10, iwymic-2021-beregu-2, iwymic-2018-7, iwymic-2002-individu-14]
+      - judul: Keterbagian dan bilangan prima
+        topik: [tb.keterbagian, tb.prima]
+        fokus: Uraikan menjadi faktor prima. Banyak pembagi didapat dari pangkat setiap faktornya.
+        soal: [amc-8-2016-9, amc-8-2024-4, amc-8-2016-20, amc-8-2024-16, iwymic-2022-individu-2, iwymic-2001-individu-4]
+      - judul: FPB, sisa pembagian, dan solusi bulat
+        topik: [tb.fpb-kpk, tb.modular, tb.diophantine]
+        fokus: FPB dua bilangan juga membagi selisihnya. Persamaan pecahan sering bisa difaktorkan menjadi hasil kali.
+        soal: [amc-8-2013-1, amc-8-2012-15, iwymic-2024-individu-1, iwymic-2007-individu-5, iwymic-2000-beregu-3, iwymic-2002-beregu-4]
+      - judul: Digit
+        topik: [tb.digit]
+        fokus: Tulis bilangan menurut nilai tempatnya, lalu pakai ciri keterbagian untuk membatasi pilihan.
+        soal: [amc-8-2012-16, amc-8-2016-24, iwymic-2000-individu-3, iwymic-2016-individu-6, iwymic-2005-individu-11, iwymic-2007-beregu-4]
+      - judul: Sudut dan segitiga
+        topik: [ge.sudut]
+        fokus: Cari segitiga sama kaki yang tersembunyi dan garis bantu yang sejajar dengan garis pada soal.
+        soal: [amc-8-2015-8, amc-8-2019-21, iwymic-2025-individu-2, iwymic-2005-individu-2, iwymic-2014-individu-5, iwymic-2000-individu-7]
+      - judul: Luas dan kesebangunan
+        topik: [ge.kesebangunan, ge.sudut]
+        fokus: Perbandingan luas dua bangun sebangun adalah kuadrat perbandingan sisinya.
+        soal: [amc-8-2011-2, amc-8-2022-18, amc-8-2017-18, amc-8-2023-19, iwymic-2014-individu-8, iwymic-2011-individu-9]
+      - judul: Lingkaran
+        topik: [ge.lingkaran]
+        fokus: Hubungkan pusat dengan titik pada lingkaran. Sudut keliling adalah setengah sudut pusatnya.
+        soal: [amc-8-2010-16, amc-8-2013-20, iwymic-2017-individu-6, iwymic-2018-10, iwymic-2006-beregu-1, iwymic-2014-individu-12]
+      - judul: Mencacah
+        topik: [ko.pencacahan]
+        fokus: Tentukan apakah urutan penting. Bagi menjadi kasus, lalu periksa agar tidak ada yang terhitung dua kali.
+        soal: [amc-8-2012-10, amc-8-2017-11, amc-8-2012-19, amc-8-2009-23, iwymic-2010-individu-3, iwymic-2024-individu-8]
+      - judul: Peluang
+        topik: [ko.peluang]
+        fokus: Pastikan semua kejadian sama mungkinnya sebelum membagi. Coba hitung peluang kejadian lawannya.
+        soal: [amc-8-2015-7, amc-8-2016-13, amc-8-2011-18, amc-8-2017-20, amc-8-2022-25, iwymic-2019-individu-3]
+      - judul: Logika dan strategi
+        topik: [ko.logika, ko.invarian, ko.sarang-merpati]
+        fokus: Coba versi kecilnya dulu, lalu cari hal yang tidak pernah berubah di setiap langkah.
+        soal: [amc-8-2020-6, amc-8-2014-16, iwymic-2012-individu-10, iwymic-2001-beregu-2, iwymic-2026-beregu-5, iwymic-2025-beregu-7]
+
+  - id: sma
+    jenjang: SMA
+    nama: Rencana 12 minggu SMA
+    ket: Soal OSN tingkat kabupaten dan provinsi, ditambah Logika UI, LMNas, dan SEAMO. Setiap minggu ada tautan ke bab buku yang sesuai.
+    minggu:
+      - judul: Manipulasi aljabar dan eksponen
+        topik: [al.manipulasi, al.eksponen]
+        fokus: Misalkan bentuk yang berulang dengan satu huruf. Kurangkan dua persamaan untuk memunculkan faktor.
+        soal: [osn-k-sma-2006-kabupaten-kota-2, osn-k-sma-2003-kabupaten-kota-1, osn-k-sma-2007-kabupaten-kota-1, logika-ui-2011-penyisihan-11, seamo-2024-final-4, logika-ui-2011-penyisihan-31]
+      - judul: Persamaan dan polinom
+        topik: [al.persamaan, al.polinom]
+        fokus: Gunakan hubungan akar dan koefisien. Banyak soal selesai tanpa mencari akarnya satu per satu.
+        soal: [osn-k-sma-2013-kabupaten-kota-2, osn-k-sma-2011-kabupaten-kota-5, osn-k-sma-2026-kabupaten-kota-3, osn-k-sma-2021-kabupaten-kota-5, logika-ui-2011-penyisihan-29, logika-ui-2011-penyisihan-30]
+      - judul: Barisan dan deret
+        topik: [al.barisan]
+        fokus: Hitung beberapa suku untuk mencari periode, atau ubah menjadi jumlah yang saling menghapus.
+        soal: [osn-k-sma-2006-kabupaten-kota-7, osn-k-sma-2022-kabupaten-kota-6, osn-k-sma-2020-kabupaten-kota-5, osn-k-sma-2023-kabupaten-kota-5, osn-p-sma-2011-provinsi-13, osn-p-sma-2016-provinsi-18]
+      - judul: Fungsi dan persamaan fungsional
+        topik: [al.fungsi]
+        fokus: Substitusikan nilai khusus seperti 0 dan 1. Terapkan fungsinya beberapa kali dan cari pengulangan.
+        soal: [osn-k-sma-2007-kabupaten-kota-2, osn-k-sma-2009-kabupaten-kota-6, osn-k-sma-2013-kabupaten-kota-3, osn-p-sma-2016-provinsi-2, osn-p-sma-2009-provinsi-8, osn-p-sma-2004-provinsi-18]
+      - judul: Ketaksamaan
+        topik: [al.ketaksamaan]
+        fokus: Coba AM-GM dan kuadrat yang selalu taknegatif. Selalu periksa kapan kesamaan tercapai.
+        soal: [osn-k-sma-2005-kabupaten-kota-8, osn-k-sma-2020-kabupaten-kota-3, osn-k-sma-2016-kabupaten-kota-5, osn-k-sma-2019-kabupaten-kota-4, osn-k-sma-2018-kabupaten-kota-3, osn-sma-2003-nasional-5]
+      - judul: Keterbagian dan bilangan prima
+        topik: [tb.keterbagian, tb.prima]
+        fokus: Faktorkan, lalu daftarkan kemungkinan faktornya. Untuk menghitung banyak bilangan, pakai inklusi-eksklusi.
+        soal: [osn-k-sma-2004-kabupaten-kota-12, osn-k-sma-2002-kabupaten-kota-10, logika-ui-2011-penyisihan-3, osn-k-sma-2022-kabupaten-kota-9, logika-ui-2011-penyisihan-28, osn-p-sma-2015-provinsi-10]
+      - judul: Kongruensi, FPB, dan persamaan Diophantine
+        topik: [tb.modular, tb.fpb-kpk, tb.diophantine]
+        fokus: Cari sisa perpangkatan yang kembali ke 1. Persamaan bulat sering bisa ditulis sebagai hasil kali.
+        soal: [osn-k-sma-2008-kabupaten-kota-12, osn-k-sma-2002-kabupaten-kota-12, osn-k-sma-2026-kabupaten-kota-6, logika-ui-2011-penyisihan-6, logika-ui-2011-penyisihan-15, osn-k-sma-2023-kabupaten-kota-6]
+      - judul: Segitiga, luas, dan kesebangunan
+        topik: [ge.sudut, ge.kesebangunan]
+        fokus: Segitiga dengan tinggi yang sama punya perbandingan luas seperti alasnya. Cari segitiga sebangun dari garis sejajar.
+        soal: [osn-k-sma-2012-kabupaten-kota-11, osn-k-sma-2012-kabupaten-kota-13, osn-k-sma-2013-kabupaten-kota-13, logika-ui-2011-penyisihan-10, logika-ui-2011-penyisihan-21, osn-p-sma-2004-provinsi-22]
+      - judul: Lingkaran
+        topik: [ge.lingkaran]
+        fokus: Ingat sudut keliling, kuasa titik, dan garis singgung. Titik letis pada lingkaran adalah soal jumlah dua kuadrat.
+        soal: [osn-k-sma-2005-kabupaten-kota-12, osn-k-sma-2007-kabupaten-kota-16, logika-ui-2011-penyisihan-35, osn-k-sma-2012-kabupaten-kota-15, osn-p-sma-2010-provinsi-14, osn-k-sma-2016-kabupaten-kota-15]
+      - judul: Trigonometri dan koordinat
+        topik: [ge.trigonometri]
+        fokus: Nilai maksimum a sin y + b cos y adalah akar dari a kuadrat tambah b kuadrat. Garis tegak lurus punya hasil kali gradien -1.
+        soal: [osn-k-sma-2002-kabupaten-kota-7, logika-ui-2011-penyisihan-18, osn-k-sma-2009-kabupaten-kota-5, osn-p-sma-2007-provinsi-9, logika-ui-2011-penyisihan-34, osn-p-sma-2009-provinsi-15]
+      - judul: Pencacahan
+        topik: [ko.pencacahan]
+        fokus: Terjemahkan soal menjadi bintang dan sekat, permutasi, atau kombinasi. Cari simetri koefisien binomial.
+        soal: [osn-k-sma-2014-kabupaten-kota-20, osn-k-sma-2009-kabupaten-kota-24, osn-k-sma-2024-kabupaten-kota-17, osn-k-sma-2011-kabupaten-kota-20, osn-k-sma-2013-kabupaten-kota-16, osn-p-sma-2015-provinsi-19]
+      - judul: Peluang
+        topik: [ko.peluang]
+        fokus: Hitung ruang sampelnya dulu. Untuk permainan yang berhenti, hitung mundur dari keadaan akhirnya.
+        soal: [osn-p-sma-2004-provinsi-11, osn-p-sma-2016-provinsi-3, logika-ui-2011-penyisihan-23, logika-ui-2011-penyisihan-27, osn-k-sma-2019-kabupaten-kota-18, osn-p-sma-2013-provinsi-21]

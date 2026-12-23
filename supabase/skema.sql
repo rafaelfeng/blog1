@@ -987,6 +987,112 @@ begin
   delete from situs.foto f where f.slug = kelola_foto_hapus.slug;
 end $$;
 
+-- ------------------------------------------------------------------ learning record of a member
+-- Everything for belajar.html, simpanan.html and rencana/: what a member has solved, how it went,
+-- bookmarks, private notes, the days with practice and the chosen training plan. This part stands
+-- on its own (tables, functions and rights); only the member sees these rows.
+create table if not exists situs.belajar_soal (
+  id uuid not null references situs.anggota (id) on delete cascade,
+  soal text not null,
+  selesai boolean not null default false,
+  waktu timestamptz,                                  -- when it was solved; null: marked before this existed
+  rasa smallint check (rasa in (1, 2, 3)),            -- 1 could not do it, 2 with help, 3 alone
+  simpan timestamptz,                                 -- bookmarked since
+  catatan text not null default '',
+  diubah timestamptz not null default now(),
+  primary key (id, soal)
+);
+-- one row per day of practice (the member's own calendar day), with the problems of that day, so
+-- that sending the same change twice never counts twice
+create table if not exists situs.belajar_hari (
+  id uuid not null references situs.anggota (id) on delete cascade,
+  hari date not null, soal text[] not null default '{}',
+  primary key (id, hari)
+);
+create table if not exists situs.belajar_atur (
+  id uuid primary key references situs.anggota (id) on delete cascade,
+  rencana text not null default '', mulai date, target smallint not null default 3 check (target between 1 and 20)
+);
+do $$ declare t text; begin
+  foreach t in array array['belajar_soal', 'belajar_hari', 'belajar_atur'] loop
+    execute format('alter table situs.%I enable row level security', t);
+    execute format('revoke all on situs.%I from public, anon, authenticated', t);
+  end loop;
+end $$;
+
+-- soal: { id: { d: solved, w: when (ms), r: how it went, b: bookmarked (ms), c: note,
+-- z: last change of one that could not be done } }, empty fields left out
+create or replace function public.belajar_saya() returns jsonb language plpgsql stable security definer set search_path = '' as $$
+declare u uuid := situs.saya();
+begin
+  return jsonb_build_object(
+    'soal', (select coalesce(jsonb_object_agg(s.soal, jsonb_strip_nulls(jsonb_build_object('d', case when s.selesai then 1 end,
+        'w', situs.ms(s.waktu), 'r', s.rasa, 'b', situs.ms(s.simpan), 'c', nullif(s.catatan, ''),
+        'z', case when s.rasa = 1 then situs.ms(s.diubah) end))), '{}'::jsonb)
+      from situs.belajar_soal s where s.id = u),
+    'hari', (select coalesce(jsonb_object_agg(h.hari, cardinality(h.soal)), '{}'::jsonb) from situs.belajar_hari h where h.id = u),
+    'atur', (select jsonb_build_object('rencana', a.rencana, 'mulai', a.mulai, 'target', a.target) from situs.belajar_atur a where a.id = u));
+end $$;
+
+-- Changes of at most 200 problems: { id: { d, w, r, b, c, h } }. Only the fields that are present
+-- change; null empties one. h: the day this counts for (or, when a mark is taken back, no longer
+-- counts for). Returns the new counts of those days.
+create or replace function public.belajar_simpan(perubahan jsonb) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare u uuid := situs.saya(); k text; v jsonb; h date; kini timestamptz := now(); harian date[] := '{}';
+begin
+  if jsonb_typeof(perubahan) is distinct from 'object' or (select count(*) from jsonb_object_keys(perubahan)) > 200 then raise exception 'terlalu banyak'; end if;
+  -- one change of a member at a time, so that the limits below hold
+  perform 1 from situs.anggota a where a.id = u for update;
+  if (select count(*) from situs.belajar_soal s where s.id = u) > 12000 then raise exception 'penuh'; end if;
+  for k, v in select * from jsonb_each(perubahan) loop
+    if k !~ '^[a-z0-9][a-z0-9:._-]{0,119}$' or jsonb_typeof(v) <> 'object' then continue; end if;
+    insert into situs.belajar_soal (id, soal) values (u, k) on conflict do nothing;
+    update situs.belajar_soal s set
+      selesai = case when v ? 'd' then coalesce(v ->> 'd', '0') = '1' else s.selesai end,
+      -- the first time counts; a clock that runs ahead is set to now
+      waktu = case when not v ? 'd' then s.waktu when coalesce(v ->> 'd', '0') <> '1' then null
+        when coalesce((v ->> 'w')::numeric, 0) = 0 then s.waktu
+        else coalesce(s.waktu, least(to_timestamp((v ->> 'w')::numeric / 1000), kini)) end,
+      rasa = case when v ? 'r' then (v ->> 'r')::smallint else s.rasa end,
+      simpan = case when not v ? 'b' then s.simpan when v ->> 'b' is null then null
+        else coalesce(s.simpan, least(to_timestamp((v ->> 'b')::numeric / 1000), kini)) end,
+      catatan = case when v ? 'c' then left(btrim(coalesce(v ->> 'c', '')), 4000) else s.catatan end,
+      diubah = kini
+    where s.id = u and s.soal = k;
+    delete from situs.belajar_soal s where s.id = u and s.soal = k and not s.selesai and s.rasa is null and s.simpan is null and s.catatan = '';
+    if v ->> 'h' is not null then
+      h := (v ->> 'h')::date;
+      -- a day of the last month up to tomorrow (time zones), at most 300 problems a day
+      if v ->> 'd' = '0' and v ->> 'r' is null then -- a mark that was taken back
+        update situs.belajar_hari b set soal = array_remove(b.soal, k) where b.id = u and b.hari = h;
+        harian := harian || h;
+      elsif h between kini::date - 31 and kini::date + 1 then
+        insert into situs.belajar_hari as b (id, hari, soal) values (u, h, array[k])
+        on conflict (id, hari) do update set soal = b.soal || excluded.soal where not b.soal @> excluded.soal and cardinality(b.soal) < 300;
+        harian := harian || h;
+      end if;
+    end if;
+  end loop;
+  return jsonb_build_object('hari', (select coalesce(jsonb_object_agg(b.hari, cardinality(b.soal)), '{}'::jsonb)
+    from situs.belajar_hari b where b.id = u and b.hari = any (harian)));
+end $$;
+
+create or replace function public.belajar_atur(p jsonb) returns void language plpgsql security definer set search_path = '' as $$
+declare u uuid := situs.saya();
+begin
+  if coalesce(p ->> 'rencana', '') !~ '^[a-z0-9-]{0,40}$' then raise exception 'rencana'; end if;
+  insert into situs.belajar_atur as a (id, rencana, mulai, target)
+  values (u, coalesce(p ->> 'rencana', ''), (p ->> 'mulai')::date, least(greatest(coalesce((p ->> 'target')::integer, 3), 1), 20))
+  on conflict (id) do update set rencana = excluded.rencana, mulai = excluded.mulai, target = excluded.target;
+end $$;
+
+do $$ declare f regprocedure; begin
+  foreach f in array array['public.belajar_saya()', 'public.belajar_simpan(jsonb)', 'public.belajar_atur(jsonb)']::regprocedure[] loop
+    execute format('revoke all on function %s from public, anon, authenticated', f);
+    execute format('grant execute on function %s to authenticated', f);
+  end loop;
+end $$;
+
 -- ------------------------------------------------------------------ organizers who rent the site
 -- Isolation: every kelola_* function above asks situs.boleh_kelola(contest), which is true for an
 -- organizer only when the contest belongs to a space they are on the team of. The rules below hold

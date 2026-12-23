@@ -128,6 +128,9 @@ function akunPage({ site, books }) {
         </li>`;
   }).join('');
   const jalan = [
+    site.rencana && ['belajar.html', 'Dasbor belajar', 'Kemajuan dan soal berikutnya'],
+    site.rencana && ['rencana/index.html', 'Rencana latihan', '12 minggu per jenjang'],
+    site.rencana && ['simpanan.html', 'Soal tersimpan', 'Soal dan catatan pribadimu'],
     site.hasBank && ['bank/index.html', 'Cari soal', 'Menurut topik dan tingkat'],
     site.hasBank && ['bank/latihan/index.html', 'Buat latihan', 'Paket soal sesuai pilihanmu'],
     site.harian && ['soal-harian/index.html', 'Soal harian', 'Satu soal baru setiap hari'],
@@ -158,7 +161,7 @@ function akunPage({ site, books }) {
         <details class="ak-atur"><summary>Data diri</summary><form class="login-card ag-lebar" data-profil method="post">${isianData}<button class="btn" type="submit">Simpan</button>${kabar}</form></details>
         <details class="ak-atur"><summary>Ganti kata sandi</summary><form class="login-card ag-lebar" data-ganti method="post">${sandiBaru('Kata sandi baru')}<button class="btn" type="submit">Ganti</button>${kabar}</form></details>
       </section>` : ''}
-      <p class="muted">Tanda soal selesai tersimpan di perangkat ini saja.</p>
+      ${sv ? '' : '<p class="muted">Tanda soal selesai tersimpan di perangkat ini saja.</p>'}
     </div>
     <section class="login-card" data-akun-out>
       <h1>Akun</h1>

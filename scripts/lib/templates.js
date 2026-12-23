@@ -71,7 +71,9 @@ ${site.server ? `${serverTag(site)}
 ` : ''}<script src="${rel}assets/js/akun.js"></script>
 <script src="${rel}assets/js/kelas.js"></script>
 <script src="${rel}assets/js/app.js"></script>
-${site.server ? `<script src="${rel}assets/js/anggota.js"></script>` : ''}
+${site.server ? `<script src="${rel}assets/js/anggota.js"></script>
+<script src="${rel}assets/js/belajar-hitung.js"></script>
+<script src="${rel}assets/js/belajar.js"></script>` : ''}
 ${skrip.map((s) => `<script src="${rel}assets/js/${s}"></script>`).join('\n')}
 </body>
 </html>
@@ -95,6 +97,9 @@ function header(site, rel, book, nav = '') {
   const koleksi = site.hasBank ? menu('koleksi', 'Koleksi soal', `
         <div>${link('koleksi/index.html', 'Semua kontes', 'Menurut kompetisi, jenjang, dan tahun')}${(site.koleksi || []).map((g) => link(`koleksi/index.html#${encodeURIComponent(g.id)}`, g.nama)).join('')}</div>
         <div>${link('bank/index.html', 'Cari soal', 'Menurut topik dan tingkat kesulitan')}${['SD', 'SMP', 'SMA'].map((j) => link(`koleksi/index.html?jenjang=${j}`, `Jenjang ${j}`)).join('')}</div>`) : '';
+  // with accounts: everything to train with in one menu; without: only the practice sets
+  const latihan = !site.hasBank ? '' : !site.rencana ? top('bank/latihan/index.html', 'latihan', 'Buat latihan') : menu('latihan', 'Latihan', `
+        <div>${link('belajar.html', 'Dasbor belajar', 'Kemajuan dan soal berikutnya untukmu')}${link('rencana/index.html', 'Rencana latihan', '12 minggu untuk SD, SMP, dan SMA')}${link('bank/latihan/index.html', 'Buat latihan', 'Paket soal menurut topik dan tingkat')}${link('simpanan.html', 'Soal tersimpan', 'Soal dan catatan pribadimu')}</div>`);
   // one book: its parts; more books: the list of books, and the parts of the book of this page
   const satu = book ? book.slug : site.banyakBuku ? '' : site.bukuSlug;
   const buku = site.bukuSlug || book ? menu('buku', 'Buku', `
@@ -107,7 +112,7 @@ function header(site, rel, book, nav = '') {
     <nav class="topnav" id="menu-utama" aria-label="Menu utama">
       ${koleksi}
       ${site.kontes ? top('kontes/index.html', 'kontes', 'Kontes') : ''}
-      ${site.hasBank ? top('bank/latihan/index.html', 'latihan', 'Buat latihan') : ''}
+      ${latihan}
       ${site.harian ? top('soal-harian/index.html', 'harian', 'Soal harian') : ''}
       ${buku}
       <a class="teacher-link" href="${rel}login.html" data-login-link>Masuk</a>
@@ -125,9 +130,9 @@ function footer(site) {
   return `<footer class="footer"><div class="container">
     <nav class="footer-cols" aria-label="Peta situs">
       ${col('Koleksi soal', site.hasBank ? [link('koleksi/index.html', 'Semua kontes'), ...(site.koleksi || []).map((g) => link(`koleksi/index.html#${encodeURIComponent(g.id)}`, e(g.nama)))] : [])}
-      ${col('Latihan', [site.hasBank && link('bank/index.html', 'Cari soal'), site.hasBank && link('bank/latihan/index.html', 'Buat latihan'), site.harian && link('soal-harian/index.html', 'Soal harian'), site.kontes && link('kontes/index.html', 'Kontes online'), site.sewa && link('sewa.html', 'Adakan kontesmu sendiri')])}
+      ${col('Latihan', [site.hasBank && link('bank/index.html', 'Cari soal'), site.rencana && link('rencana/index.html', 'Rencana latihan'), site.hasBank && link('bank/latihan/index.html', 'Buat latihan'), site.harian && link('soal-harian/index.html', 'Soal harian'), site.kontes && link('kontes/index.html', 'Kontes online'), site.sewa && link('sewa.html', 'Adakan kontesmu sendiri')])}
       ${col('Buku', site.bukuSlug ? [...(site.banyakBuku ? [link('buku.html', 'Semua buku'), ...(site.buku || []).map((b) => link(urlBuku(site, b.slug), e(b.title)))] : [link('buku.html', 'Tentang buku'), link(`${site.bukuSlug}/index.html`, 'Daftar bab')]), jual && link('beli.html', site.server ? 'Keanggotaan buku' : 'Beli buku')] : [])}
-      ${col('Akun', [site.server && link('daftar.html', 'Daftar gratis'), link('login.html', 'Masuk'), link('akun.html', 'Akun saya')])}
+      ${col('Akun', [site.server && link('daftar.html', 'Daftar gratis'), link('login.html', 'Masuk'), link('akun.html', 'Akun saya'), site.rencana && link('belajar.html', 'Dasbor belajar'), site.rencana && link('simpanan.html', 'Soal tersimpan')])}
     </nav>
     <p class="footer-note"><strong>${e(site.title)}</strong><span>© ${new Date().getFullYear()} ${e(site.author || site.organization || site.title)}. Soal kontes tetap milik penyelenggaranya; sumbernya tercantum di setiap soal.</span></p>
   </div></footer>`;
