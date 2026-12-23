@@ -16,6 +16,20 @@ function typeMark(p) {
   return '';
 }
 
+// Runs while the page is still being read, before anything is drawn: shows the saved login in
+// the header at once, instead of "Masuk" that jumps to the account when the scripts have
+// loaded. Must agree with get() and label() in src/assets/js/akun.js.
+const SESI_AWAL = `
+<script>(function () {
+  var a = null;
+  try { a = JSON.parse(localStorage.getItem('pb.akun')); } catch (e) {}
+  if (!a || a.v !== 2) return;
+  function all(s, f) { Array.prototype.forEach.call(document.querySelectorAll(s), f); }
+  all('[data-login-link]', function (x) { x.hidden = true; });
+  all('[data-teacher-badge]', function (x) { x.hidden = false; });
+  all('[data-akun-label]', function (x) { x.textContent = a.peran === 'guru' ? 'Guru' : 'Kelas ' + a.kelas; });
+})();</script>`;
+
 function layout({ site, rel, title, body, bodyClass = '', print = false, book = null, wide = false, nav = '' }) {
   return `<!DOCTYPE html>
 <html lang="id">
@@ -33,7 +47,7 @@ ${print ? `<link rel="stylesheet" href="${rel}assets/css/print-page.css">` : ''}
 </head>
 <body class="${print ? '' : 'situs '}${bodyClass}${site.protect_content ? ' protect' : ''}" data-root="${rel}" data-site-name="${e(site.organization || site.title)}"${book ? ` data-book="${e(book.slug)}"` : ''}>
 ${print ? '' : `<div class="latar" aria-hidden="true"><img src="${rel}assets/img/latar.svg" alt="" decoding="async"></div>`}
-${print ? '' : header(site, rel, book, nav || sectionOf(bodyClass, book))}
+${print ? '' : header(site, rel, book, nav || sectionOf(bodyClass, book)) + SESI_AWAL}
 ${print ? '' : '<div class="print-blocked">Halaman ini tidak dicetak langsung. Gunakan tombol “Cetak / PDF” di situs: halamannya dibuat sebagai gambar dengan tanda air.</div>'}
 <main id="isi" class="${print ? 'print-main' : wide ? 'wide' : 'container'}">
 ${body}
@@ -520,7 +534,16 @@ function loginPage({ site }) {
         <p class="akun-actions"><a class="btn" href="akun.html">Buka akun</a><button type="button" class="btn btn-ghost" data-logout>Keluar</button></p>
         <p class="muted">Atau masuk dengan akun lain di bawah.</p>
       </div>
-      <form data-login-form>
+      <script>(function () {
+        // already logged in and sent here by another page: go straight back to it
+        var a = null, next = new URLSearchParams(location.search).get('next');
+        try { a = JSON.parse(localStorage.getItem('pb.akun')); } catch (e) {}
+        if (!a || a.v !== 2) return;
+        if (next && /^\\/(?![\\/\\\\])/.test(next)) { location.replace(next); return; }
+        document.querySelector('[data-login-siapa]').textContent = (a.nama || a.u || '') + ' (' + (a.peran === 'guru' ? 'Guru' : 'Kelas ' + a.kelas) + ')';
+        document.querySelector('[data-login-sudah]').hidden = false;
+      })();</script>
+      <form data-login-form method="post" onsubmit="return false">
         <label>Nama pengguna <input name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
         <label>Kata sandi <span class="pw-wrap"><input name="password" type="password" autocomplete="current-password" required><button type="button" class="pw-toggle" data-pw-toggle aria-label="Tampilkan kata sandi">Lihat</button></span></label>
         <button class="btn" type="submit">Masuk</button>
