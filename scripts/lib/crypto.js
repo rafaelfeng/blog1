@@ -13,6 +13,7 @@
 'use strict';
 
 const { webcrypto } = require('crypto');
+const { gzipSync } = require('zlib');
 const { subtle } = webcrypto;
 
 const enc = new TextEncoder();
@@ -30,10 +31,15 @@ async function makeContentKey(fromEnvB64) {
   return { raw: new Uint8Array(raw), key };
 }
 
+// Encrypted bytes cannot be compressed on the way to the browser, and rendered formulas are 10 to 30
+// times smaller with gzip, so the text is compressed first (z: 1). akun.js decryptText reverses it.
 async function encryptText(ck, text, aad) {
   const iv = webcrypto.getRandomValues(new Uint8Array(12));
-  const ct = await subtle.encrypt({ name: 'AES-GCM', iv, additionalData: enc.encode(aad) }, ck.key, enc.encode(text));
-  return { iv: b64(iv), ct: b64(ct) };
+  let isi = Buffer.from(text);
+  const z = isi.length > 300;
+  if (z) isi = gzipSync(isi, { level: 9 });
+  const ct = await subtle.encrypt({ name: 'AES-GCM', iv, additionalData: enc.encode(aad) }, ck.key, isi);
+  return { iv: b64(iv), ct: b64(ct), ...(z ? { z: 1 } : {}) };
 }
 
 // Binary files (the teacher edition PDF): output is iv (12 bytes) followed by the ciphertext.

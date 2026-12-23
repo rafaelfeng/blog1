@@ -466,6 +466,8 @@ function writeKontes(site, daftar, now) {
     write('kontes/ikut/index.html', merek(kontesTpl.ikutPage({ site })));
     write('kontes/ikut/ruang.html', merek(kontesTpl.ruangPage({ site, k: kontesTpl.DINAMIS })));
     write('kelola-kontes.html', anggotaTpl.kelolaKontesPage({ site }));
+    write('koreksi.html', anggotaTpl.koreksiPage({ site }));
+    write('sertifikat.html', anggotaTpl.sertifikatPage({ site }));
     if (site.sewa) {
       write('sewa.html', sewaTpl.sewaPage({ site }));
       write('penyelenggara.html', sewaTpl.ruangPage({ site }));
@@ -658,6 +660,8 @@ async function main() {
   }
   // pdf-lib (MIT): stamps the reader's name on downloaded book PDFs
   fs.copyFileSync(path.join(ROOT, 'node_modules', 'pdf-lib', 'dist', 'pdf-lib.min.js'), path.join(DIST, 'assets', 'vendor', 'pdf-lib.min.js'));
+  fs.copyFileSync(path.join(ROOT, 'node_modules', 'fflate', 'umd', 'index.js'), path.join(DIST, 'assets', 'vendor', 'fflate.js')); // akun.js, old browsers
+  fs.copyFileSync(path.join(SRC, 'sw.js'), path.join(DIST, 'sw.js'));
   for (const book of books) for (const f of book.kelasFiles || []) {
     fs.mkdirSync(path.dirname(path.join(DIST, f.rel)), { recursive: true });
     fs.writeFileSync(path.join(DIST, f.rel), f.data);

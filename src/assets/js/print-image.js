@@ -530,5 +530,5 @@
     });
   }
 
-  window.PBPrint = { render: render, forPrint: forPrint, whenReady: function () { return busy || Promise.resolve(); } };
+  window.PBPrint = { qr: qrDataUrl, render: render, forPrint: forPrint, whenReady: function () { return busy || Promise.resolve(); } };
 })();

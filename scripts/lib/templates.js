@@ -52,7 +52,8 @@ function layout({ site, rel, title, body, bodyClass = '', print = false, book = 
 ${print ? `<link rel="stylesheet" href="${rel}assets/css/print-page.css">` : ''}
 <link rel="icon" href="${rel}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${rel}assets/img/logo-180.png">
-<meta name="theme-color" content="#1B1B1B">
+<meta name="theme-color" content="#1B1B1B">${site.server && /\b(kontes-page|akun-page|kelola-page)\b/.test(bodyClass) ? `
+<link rel="preconnect" href="${e(new URL(site.server.url).origin)}" crossorigin>` : ''}
 </head>
 <body class="${print ? '' : 'situs '}${bodyClass}${site.protect_content ? ' protect' : ''}" data-root="${rel}" data-site-name="${e(site.organization || site.title)}"${book ? ` data-book="${e(book.slug)}"` : ''}${site.server && site.server.tamu && terbatas(bodyClass) ? ` data-tamu="${site.server.tamu}"` : ''}>
 ${print ? '' : header(site, rel, book, nav || sectionOf(bodyClass, book)) + SESI_AWAL}
