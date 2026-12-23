@@ -1,0 +1,23 @@
+Luas daerah bangun datar yang di arsir adalah \dots
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+    \coordinate (L) at (0,0);
+    \coordinate (R) at (8.4,0);
+    \coordinate (V) at (4.2,2.4);
+    \begin{scope}[shift={(2.1,1.2)}, rotate=29.74]
+        \filldraw[fill=gray!30, thick] (-2.419,0) arc (180:0:2.419) -- cycle;
+    \end{scope}
+    \begin{scope}[shift={(6.3,1.2)}, rotate=-29.74]
+        \filldraw[fill=gray!30, thick] (-2.419,0) arc (180:0:2.419) -- cycle;
+    \end{scope}
+    \draw[thick,dashed] (L) -- (V) -- (R);
+    \draw[thick] (L) -- (2.8,0);
+    \draw[thick] (5.6,0) -- (R);
+    \draw[thick,dashed] (2.8,0) -- (5.6,0);
+    \draw[thick,dashed,fill=white] (2.8,0) arc (180:0:1.4);
+    \path (L) -- (V) node[midway, sloped, above] {42 cm};
+    \node[below] at (4.2,-0.15) {28 cm};
+\end{tikzpicture}
+\end{center}
+  \vspace{1cm}

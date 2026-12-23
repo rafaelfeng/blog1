@@ -1,0 +1,31 @@
+Find the sum of the measures $\angle D+\angle E+\angle F+\angle G+\angle H+\angle I$ in the following figure.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    \coordinate (I) at (0,2);
+    \coordinate (A) at (2,2);
+    \coordinate (B) at (3,2);
+    \coordinate (F) at (5,2);
+    \coordinate (H) at (1,3.8);
+    \coordinate (G) at (4,3.8);
+    \coordinate (D) at (0.5,0);
+    \coordinate (E) at (4.5,0);
+    \coordinate (C) at (2.5,2.45);
+    \draw[thick] (I) -- (H) -- (B);
+    \draw[thick] (A) -- (G) -- (F);
+    \draw[thick] (I) -- (F);
+    \draw[thick] (D) -- (A);
+    \draw[thick] (B) -- (E);
+    \draw[thick] (D) -- (E);
+    \node[left] at (I) {I};
+    \node[below] at (A) {A};
+    \node[below] at (B) {B};
+    \node[right] at (F) {F};
+    \node[above] at (H) {H};
+    \node[above] at (G) {G};
+    \node[below left] at (D) {D};
+    \node[below right] at (E) {E};
+    \node[above right] at (C) {C};
+\end{tikzpicture}
+\end{center}
+  \vspace{1cm}
