@@ -22,7 +22,7 @@ system. Even then the problem pages can stay as they are.
 | Archive of contest problems with search, levels and topics | works | nothing; a static site is the fastest and cheapest form |
 | Automatic translation | ready to try in GitHub Actions | a Gemini key as a repository secret |
 | Selling the book | works, checked by hand over WhatsApp | automatic payment needs a small server function |
-| Monthly practice contests | ready in pull request #27 | nothing |
+| Monthly practice contests | works | nothing |
 | Official monthly contests with ranks | not possible | shared answers, server clock, self-registration: Supabase |
 | Renting out contests to other organizers | not possible | all of the above, plus separate organizers, billing and support |
 
@@ -63,7 +63,7 @@ without use and has no backups. A real contest therefore needs Pro, from $25 a m
 - Make the repository private.
 
 **2. Accounts and official contests (when you decide to start)**
-- One Supabase project with the tables designed in `docs/contest-system.md` (pull request #27). The
+- One Supabase project with the tables designed in `docs/contest-system.md`. The
   contest pages stay the same and only their storage changes.
 - Run one small test contest with invited students before the first public one.
 
