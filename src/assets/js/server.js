@@ -21,28 +21,50 @@
   }
   function galat(kode, net) { var e = new Error(kode); e.kode = kode; if (net) e.net = true; return e; }
 
+  // Every call has a time limit: without one, a connection that hangs would keep the page (and,
+  // while the login is renewed, every other tab) waiting. The limit counts until the answer
+  // begins and grows with what is sent (photos); after that the answer gets a minute.
+  var BATAS = 15000;
+  // functions that answer everyone the same: sent without the login, so they never wait for it
+  var UMUM = { kontes_daftar: 1 };
+
   // kode of an error: 'net', 'habis' (not logged in any more) or the server's own short code
   function minta(jalur, isi, opsi) {
     opsi = opsi || {};
     var kepala = { apikey: C.kunci, 'Content-Type': 'application/json' };
     if (opsi.token) kepala.Authorization = 'Bearer ' + opsi.token;
-    return fetch(C.url + jalur, { method: opsi.cara || 'POST', headers: kepala, body: JSON.stringify(isi || {}), keepalive: !!opsi.akhir, cache: 'no-store' })
-      .catch(function () { throw galat('net', true); })
+    var badan = JSON.stringify(isi || {}), henti = opsi.akhir ? null : new AbortController(), jam = 0;
+    function tunggu(ms) { clearTimeout(jam); if (henti) jam = setTimeout(function () { henti.abort(); }, ms); }
+    function putus() { clearTimeout(jam); throw galat('net', true); }
+    tunggu(BATAS + badan.length / 8); // at least 8 KB/s
+    return fetch(C.url + jalur, { method: opsi.cara || 'POST', headers: kepala, body: badan, keepalive: !!opsi.akhir, cache: 'no-store', signal: henti ? henti.signal : undefined })
       .then(function (r) {
-        return r.text().then(function (t) {
-          var j = null;
-          try { j = t ? JSON.parse(t) : null; } catch (e) {}
-          if (r.ok) return j;
-          if (r.status >= 500) throw galat('net', true);
-          var e = galat(r.status === 429 ? 'ramai' : (j && (j.error_code || j.message)) || String(r.status));
-          e.status = r.status;
-          throw e;
-        });
+        tunggu(60000);
+        return r.text().then(function (t) { return { r: r, t: t }; });
+      })
+      .catch(putus)
+      .then(function (x) {
+        var r = x.r, t = x.t;
+        clearTimeout(jam);
+        var j = null;
+        try { j = t ? JSON.parse(t) : null; } catch (e) {}
+        if (r.ok) return j;
+        if (r.status >= 500) throw galat('net', true);
+        var e = galat(r.status === 429 ? 'ramai' : (j && (j.error_code || j.message)) || String(r.status));
+        e.status = r.status;
+        throw e;
       });
   }
 
   // one renewal at a time, also across tabs: a refresh token works only once
-  function berkunci(f) { return navigator.locks ? navigator.locks.request(STORE, f) : f(); }
+  // (a tab that never lets go of the lock is not waited for longer than a renewal can take)
+  function berkunci(f) {
+    if (!navigator.locks) return f();
+    var henti = new AbortController(), mulai = false;
+    var jam = setTimeout(function () { henti.abort(); }, BATAS + 5000);
+    return navigator.locks.request(STORE, { signal: henti.signal }, function () { mulai = true; clearTimeout(jam); return f(); })
+      .catch(function (e) { if (mulai || e.name !== 'AbortError') throw e; return f(); });
+  }
   var jalan = null;
   function perbarui(lama) {
     if (!jalan) {
@@ -72,7 +94,7 @@
     opsi = opsi || {};
     var jalur = '/rest/v1/rpc/' + nama;
     var kirim = function (t) { return minta(jalur, isi, { token: t, akhir: opsi.akhir }); };
-    if (opsi.tamu && !sesi()) return kirim(null);
+    if (UMUM[nama] || opsi.tamu && !sesi()) return kirim(null);
     return token().then(function (t) {
       return kirim(t).catch(function (e) {
         if (e.status !== 401) throw e;

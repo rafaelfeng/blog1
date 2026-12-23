@@ -188,9 +188,23 @@
     });
   })();
 
-  // { iv, ct, id } with AAD = id  ->  text
+  // gzip bytes -> bytes. Browsers without DecompressionStream (Safari before 16.4) load fflate.
+  var fflate = null;
+  function gunzip(buf) {
+    if (window.DecompressionStream) return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    if (!fflate) fflate = new Promise(function (ok, no) {
+      var s = document.createElement('script');
+      s.src = ROOT + 'assets/vendor/fflate.js';
+      s.onload = function () { ok(window.fflate); };
+      s.onerror = function () { fflate = null; no(new Error('net')); };
+      document.head.appendChild(s);
+    });
+    return fflate.then(function (z) { return z.gunzipSync(new Uint8Array(buf)); });
+  }
+  // { iv, ct, id, z } with AAD = id  ->  text. z: 1 = gzip before encryption (lib/crypto.js)
   function decryptText(k, payload) {
     return crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(payload.iv), additionalData: enc.encode(payload.id) }, k, fromB64(payload.ct))
+      .then(function (pt) { return payload.z ? gunzip(pt) : pt; })
       .then(function (pt) { return dec.decode(pt); });
   }
 

@@ -1,6 +1,6 @@
 // Paid book classes, verified by hand (site.yml -> jual; scripts/lib/kelas.js).
 //
-// - Placeholders <div class="kunci-kelas" data-kelas="2" data-buku="<buku>" data-src="kelas/<buku>/<bab>/latihan.json"
+// - Placeholders <div class="kunci-kelas" data-kelas="2" data-buku="<buku>" data-src="kelas/<buku>/<bab>/latihan.<hash>.json"
 //   data-key="soal-1-1" data-field="statement"> are filled with the decrypted content when
 //   the logged-in account has the key of that class (akun.js).
 // - Book PDFs ([data-pdf-src]) are decrypted in the browser and every page is stamped
@@ -20,16 +20,15 @@
   function bukuOf(x) { return x.getAttribute('data-buku') || document.body.getAttribute('data-book') || ''; }
 
   // ---------------------------------------------------------------- paid content
-  // Encrypted files are always checked with the server (cache: 'no-cache', a cheap 304 when
-  // unchanged): each build can make new keys, so an old copy from the browser cache would
-  // not open with the newest keys. If a file still does not open, the keys are refreshed
-  // (Akun.recover) and the file is fetched once more.
+  // The name of an encrypted file belongs to its content and its key (lib/kelas.js), so a copy
+  // that the browser kept is always right. If a file does not open, the keys of the account are
+  // old: they are refreshed (Akun.recover) and the file is fetched once more.
   var cache = {};
-  function getEnc(src) {
-    return fetch(ROOT + src, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  function getEnc(src, baru) {
+    return fetch(ROOT + src, { cache: baru ? 'reload' : 'default' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
-  function openSrc(src) {
-    return Promise.all([Akun.key('k2', src.split('/')[1]), getEnc(src)]).then(function (x) { return Akun.decryptText(x[0], x[1]); });
+  function openSrc(src, baru) {
+    return Promise.all([Akun.key('k2', src.split('/')[1]), getEnc(src, baru)]).then(function (x) { return Akun.decryptText(x[0], x[1]); });
   }
   function fetchSrc(src) {
     if (!cache[src]) {
@@ -37,9 +36,9 @@
         if (!e || e.name !== 'OperationError') throw e;
         return Akun.recover().then(function (again) {
           if (!again) throw e;
-          return openSrc(src);
+          return openSrc(src, true);
         });
-      }).then(function (t) { return /latihan\.json$/.test(src) ? JSON.parse(t) : t; });
+      }).then(function (t) { return /\/latihan\.[^\/]*$/.test(src) ? JSON.parse(t) : t; });
       cache[src].catch(function () { delete cache[src]; });
     }
     return cache[src];
@@ -73,7 +72,7 @@
       }));
     });
     if (akar) return Promise.all(jobs);
-    // hints of a problem page (in the same latihan.json as its statement)
+    // hints of a problem page (in the same latihan file as its statement)
     var hb = $('[data-paid-hints]');
     if (hb && hintKey && allowed(2, bukuOf(document.body))) {
       jobs.push(fetchSrc(hintKey.src).then(function (data) {
