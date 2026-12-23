@@ -67,3 +67,9 @@ sewa:
     kecil:  { nama: Kecil,  harga: 0, kontes: 1,  peserta: 50,  hari: 30,  foto: 40 }
     sedang: { nama: Sedang, harga: 0, kontes: 4,  peserta: 150, hari: 90,  foto: 80 }
     besar:  { nama: Besar,  harga: 0, kontes: 12, peserta: 400, hari: 365, foto: 120 }
+# Courses (kursus/index.html). While `kelas` is empty the page says "Segera hadir" and offers to be told
+# by WhatsApp. aktif: false hides the page and its menu entry. A course looks like this:
+#   - { judul: "Persiapan OSN-K SMA", jenjang: SMA, ket: "...", jadwal: "Sabtu, 09.00 WIB", harga: 300000, tautan: "https://..." }
+kursus:
+  aktif: true
+  kelas: []

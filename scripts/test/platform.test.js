@@ -79,6 +79,28 @@ test('header and footer hold the parts of every level, and links to work only fo
   assert.ok(html.indexOf('PBPeran()') < html.indexOf('<link rel="stylesheet"'), 'the level is known before the first drawing');
 });
 
+// --------------------------------------------------------------- courses
+test('courses: says openly that they are coming, shows a real course once site.yml has one, rejects a broken entry', () => {
+  const K = require('../lib/kursus-templates');
+  const buat = (kursus) => { const site = { title: 'S', kursus, jual: { whatsapp: '081200000000' } }; site.kursus = K.config(site); return site; };
+  const kosong = K.kursusPage({ site: buat({ kelas: [] }) });
+  assert.match(kosong, /Segera hadir/);
+  assert.match(kosong, /wa\.me\/6281200000000/);
+  assert.doesNotMatch(kosong, /Lihat kelas|Rp\d/);
+  const isi = K.kursusPage({ site: buat({ kelas: [{ judul: 'Kelas <A>', jenjang: 'SMA', harga: 300000, tautan: 'https://contoh.id/a' }] }) });
+  assert.match(isi, /Kelas &lt;A&gt;/);
+  assert.match(isi, /Rp300\.000/);
+  assert.match(isi, /href="https:\/\/contoh\.id\/a"/);
+  assert.doesNotMatch(isi, /Segera hadir/);
+  assert.equal(K.config({ kursus: { aktif: false } }), null);
+  assert.equal(K.config({}), null);
+  assert.throws(() => K.config({ kursus: { kelas: [{ jenjang: 'SMA' }] } }), /judul/);
+  assert.throws(() => K.config({ kursus: { kelas: [{ judul: 'x', tautan: 'javascript:alert(1)' }] } }), /tautan/);
+  // the menu shows the courses only when the page exists
+  assert.match(landingPage({ site: { ...full, kursus: { kelas: [] } }, books: [], data: { items, kontes, tax } }), /ld-kelas/);
+  assert.doesNotMatch(landingPage({ site: full, books: [], data: { items, kontes, tax } }), /ld-kelas|kursus\/index/);
+});
+
 test('header and footer use no hook that a page script looks for on its own page', () => {
   const kerangka = fs.readFileSync(path.join(__dirname, '../lib/kerangka.js'), 'utf8');
   // the header is on every page: data-ruang there made each contest page think it was the contest room

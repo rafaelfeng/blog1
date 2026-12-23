@@ -58,6 +58,7 @@
 
 /* time left for visitors */
 body[data-tamu] .footer { padding-bottom: 96px; }
+@media (max-width: 900px) { body[data-tamu] .bk-filter-toggle { bottom: 92px; } } /* above the bar of the visitor */
 .ag-pita { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: center; padding: 9px 16px; background: var(--biru); color: #fff; font-size: .95rem; }
 .ag-pita a:not(.btn) { color: #fff; }
 .ag-pita .btn { background: #fff; color: var(--ink); padding: 5px 14px; }
@@ -107,3 +108,19 @@ body[data-tamu] .footer { padding-bottom: 96px; }
 .kt-saya td { font-weight: 700; background: var(--kertas-soft); }
 .kt-kunci > .kt-html, .kt-kunci > .kt-html > p { display: inline; }
 .login-card h1[tabindex]:focus { outline: none; }
+
+/* ---------- log in and sign up: what an account gives, next to the form ---------- */
+.masuk-tata { display: grid; justify-content: center; }
+.masuk-sisi { display: none; }
+@media (min-width: 980px) {
+  .masuk-tata { grid-template-columns: 340px minmax(0, 620px); align-items: stretch; margin: 48px 0 72px; }
+  .masuk-tata:not(:has(.ag-lebar)) { grid-template-columns: 340px minmax(0, 480px); }
+  .masuk-sisi { display: flex; flex-direction: column; padding: 40px 36px; background: var(--petak-gelap), var(--board); color: #fff; border-radius: 28px 0 0 28px; }
+  .situs .masuk-tata .login-card { width: 100%; max-width: none; margin: 0; padding: 40px 44px; border-left: 0; border-radius: 0 28px 28px 0; }
+  .masuk-sisi svg { width: 150px; height: auto; margin: 0 0 28px -6px; overflow: visible; }
+  .masuk-sisi .j { fill: var(--kuning); }
+  .masuk-sisi .k { fill: none; stroke: #fff; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+  .masuk-sisi h2 { margin: 0 0 18px; color: #fff; font-weight: 800; font-size: 1.9rem; letter-spacing: -.04em; }
+  .masuk-sisi ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; color: #D5DCF7; font-size: .95rem; }
+  .masuk-sisi strong { display: block; color: #fff; font-size: 1.02rem; }
+}

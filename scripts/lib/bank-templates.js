@@ -70,9 +70,9 @@ function bankIndexPage({ site, tax, items, awal = [] }) {
     <section class="bk-main">
       <nav class="mono-crumbs"><a href="${rel}index.html">Beranda</a><span>/</span><span class="here">Bank soal</span></nav>
       ${require('./bank-paket').tabs(rel, 'semua')}
-      <h1 class="bk-title reveal">Cari soal</h1>
-      <p class="bk-lead reveal">${items.length.toLocaleString('id-ID')} soal dari ${kompetisi} kompetisi dalam ${paket} paket. Saring menurut jenjang, bidang, tingkat, dan tahun.</p>
-      <div class="bk-search reveal">${ICON_SEARCH}<input type="search" data-f="q" placeholder="Cari kata dalam soal, kompetisi, atau tahun (misalnya: lingkaran, OMITS 2012)" aria-label="Cari soal" autocomplete="off"><kbd title="Tekan / untuk mencari">/</kbd></div>
+      <h1 class="bk-title">Cari soal</h1>
+      <p class="bk-lead">${items.length.toLocaleString('id-ID')} soal dari ${kompetisi} kompetisi dalam ${paket} paket. Saring menurut jenjang, bidang, tingkat, dan tahun.</p>
+      <div class="bk-search">${ICON_SEARCH}<input type="search" data-f="q" placeholder="Cari kata dalam soal, kompetisi, atau tahun (misalnya: lingkaran, OMITS 2012)" aria-label="Cari soal" autocomplete="off"><kbd title="Tekan / untuk mencari">/</kbd></div>
       <div class="bk-toolbar">
         <label class="bk-sort"><span class="mono-label">Urutkan</span>
           <select data-f="o" aria-label="Urutan"><option value="">Terbaru</option><option value="nomor">Kompetisi, nomor</option><option value="mudah">Termudah dulu</option><option value="sulit">Tersulit dulu</option></select>
