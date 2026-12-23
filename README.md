@@ -45,10 +45,11 @@ after a teacher logs in. Colors follow palette v7 of `gaya.tex`, in Arial.
      `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
    To add or remove a teacher, edit `TEACHERS` and re-run the workflow. To lock everyone
    out, also change `CONTENT_KEY`.
-3. **Editor access:** each editor makes a fine-grained personal access token at
-   <https://github.com/settings/personal-access-tokens/new> with access to this repository
-   only and the permission **Contents: Read and write** (add **Actions: Read** to see build
-   status in the editor). Paste it in `/editor/`. The token stays in that browser only.
+3. **Editor access:** make a fine-grained personal access token at
+   <https://github.com/settings/personal-access-tokens/new>, signed in as the account that
+   **owns** this repository (a fine-grained token of any other account can read but not save),
+   with access to this repository only and the permission **Contents: Read and write**. The
+   editor checks this when it opens and asks for another token when it cannot save. Paste it in `/editor/`. The token stays in that browser only.
 
 After a push, Actions → "Build and deploy" publishes the site in about a minute. The book PDFs are compiled separately by "Book PDFs" (about 10 minutes), only when `content/osn-sma/buku/` changes; it publishes them with a new deploy when done.
 
