@@ -100,6 +100,25 @@ A manager of the site can open every book without a membership.
 - **Settings** in `site.yml`: `tamu_menit` (minutes for visitors, 0 = no limit), `kelas_anggota_baru`
   (what every new member gets of the book: 0, 2 or 1).
 
+## Dashboard, training plans and bookmarks
+
+`belajar.html` (days in a row, results per topic, next problems), `rencana/` (12-week plans) and
+`simpanan.html` (bookmarks, notes, own print set) are for every member.
+
+- **After an update of `supabase/skema.sql`** run the whole file again in the SQL Editor. It only adds
+  what is missing. Until then these pages work, but keep everything on the member's device and say so;
+  it is sent to the account once the functions `belajar_*` exist.
+- **The plans** are in `content/bank/rencana.yml`: a theme, a hint and problem ids for each week. A
+  problem that is deleted or not published is left out, with a warning during the build.
+- **Weak topics** come from the member's own answer under each problem (alone, with help, could not):
+  at least 3 rated problems, less than 60% done alone. The rules are in
+  `src/assets/js/belajar-hitung.js`.
+- **Who sees it:** only the member. A manager's page does not show notes or results. (The owner of the
+  database can read every table in the Supabase dashboard.)
+- Logging out removes bookmarks and notes from the device once they are in the account.
+- A change on one device shows on the others when they open one of these pages, and on other pages
+  within 10 minutes.
+
 ## Limits to know about
 
 - **The time limit for visitors is counted in their browser.** Clearing the browser data starts it

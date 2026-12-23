@@ -34,6 +34,7 @@ const kontesMuat = require('./lib/kontes-muat');
 const kontesTpl = require('./lib/kontes-templates');
 const anggotaTpl = require('./lib/anggota-templates');
 const Server = require('./lib/server');
+const belajarTpl = require('./lib/belajar-templates');
 const versi = require('./lib/versi');
 const Daftar = require('../src/assets/js/daftar');
 
@@ -346,6 +347,13 @@ function loadKoleksi() {
   const file = path.join(CONTENT, 'bank', 'koleksi.yml');
   return (fs.existsSync(file) && yaml.load(fs.readFileSync(file, 'utf8'))) || { kelompok: [{ id: 'semua', nama: 'Semua kontes', ket: '', negara: ['*'] }] };
 }
+// training plans (content/bank/rencana.yml); a problem that is not published any more is left out
+function loadRencana(bank) {
+  const file = path.join(CONTENT, 'bank', 'rencana.yml');
+  const isi = fs.existsSync(file) ? yaml.load(fs.readFileSync(file, 'utf8')) : null;
+  const daftar = belajarTpl.rencana(isi, new Map(bank.published.map((p) => [p.meta.id, p])), (m) => log('warn', 'content/bank/rencana.yml', m));
+  return daftar.length ? daftar : null;
+}
 // writes every page of the problem database; returns what the front page shows of it
 function writeBank(site, bank, books) {
   const { rules, all, published } = bank;
@@ -568,6 +576,8 @@ async function main() {
     bank.kol = loadKoleksi();
     site.koleksi = (bank.kol.kelompok || []).map(({ id, nama }) => ({ id, nama }));
   }
+  // training plans, dashboard and bookmarks belong to accounts, so they need the server
+  site.rencana = site.server && site.hasBank ? loadRencana(bank) : null;
   site.bukuSlug = books.length ? books[0].slug : '';
   site.buku = books.map((b) => ({ slug: b.slug, title: b.cover.title }));
   site.harian = loadHarian(bank);
@@ -666,6 +676,7 @@ async function main() {
   if (site.banyakBuku && dijual.length) write('beli.html', tpl.bookListPage({ site, books: dijual, beli: true }));
   const data = bank ? writeBank(site, bank, books) : null;
   if (site.kontes) writeKontes(site, kontes, now);
+  if (site.rencana) for (const [rel, html] of belajarTpl.halaman({ site, tax: bank.rules.tax, books })) write(rel, html);
   write('index.html', platformTpl.landingPage({ site, books, data }));
   for (const book of books) write(kelasLib.urlBuku(site, book.slug), tpl.bookFeaturePage({ site, book }));
   if (books.length !== 1) write('buku.html', tpl.bookListPage({ site, books }));
