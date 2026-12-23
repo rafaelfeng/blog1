@@ -230,9 +230,16 @@
   }
 
   // ---------------------------------------------------------------- address bar
+  // Without a level in the address the list starts with the reader's own (fokus-awal.js). Links to
+  // one competition, year or paper and searches show everything they name. "jj=semua" = all levels.
+  function fokus(p) {
+    var f = window.PBFokus && window.PBFokus.get().j;
+    return f && !['jj', 'k', 'y', 'p', 'q'].some(function (k) { return p.get(k); }) ? f : '';
+  }
   function save(push) {
     var p = new URLSearchParams();
     KEYS.forEach(function (k) { if (state[k]) p.set(k, state[k]); });
+    if (!state.jj && fokus(p)) p.set('jj', 'semua');
     var s = p.toString();
     var url = location.pathname + (s ? '?' + s : '');
     if (push) history.pushState(null, '', url); else history.replaceState(null, '', url);
@@ -241,6 +248,7 @@
     var p = new URLSearchParams(location.search);
     state = {};
     KEYS.forEach(function (k) { var v = p.get(k); if (v) state[k] = v; });
+    if (state.jj === 'semua') state.jj = ''; else if (fokus(p)) state.jj = fokus(p);
     search.value = state.q || '';
     sortSel.value = state.o || '';
   }
@@ -282,6 +290,7 @@
   sortSel.addEventListener('change', function () { state.o = sortSel.value; apply(true); });
   search.addEventListener('focus', muatTeks);
   more.addEventListener('click', function () { page(); });
+  document.addEventListener('pb-fokus', function () { if (!data.length) return; state.jj = window.PBFokus.get().j; apply(true); });
   window.addEventListener('popstate', function () { load(); apply(false); });
   document.addEventListener('keydown', function (ev) {
     if (ev.key === '/' && document.activeElement !== search && !/input|textarea|select/i.test((document.activeElement || {}).tagName || '')) { ev.preventDefault(); search.focus(); }

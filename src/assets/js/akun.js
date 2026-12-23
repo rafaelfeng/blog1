@@ -167,7 +167,7 @@
       if (r !== 'gone') return true;
       logout();
       if (window.PBPeran) window.PBPeran(1);
-      notice('Sesi Anda berakhir (kata sandi diganti atau akun dinonaktifkan). <a href="' + ROOT + 'login.html?next=' + encodeURIComponent(location.pathname) + '">Masuk lagi</a>');
+      notice('Sesimu berakhir (kata sandi diganti atau akun dinonaktifkan). <a href="' + ROOT + 'login.html?next=' + encodeURIComponent(location.pathname) + '">Masuk lagi</a>');
       return false;
     });
     return recoverRun;

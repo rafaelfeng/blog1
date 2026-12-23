@@ -41,6 +41,7 @@ ${print ? '' : `<link rel="preload" href="${rel}assets/font/jakarta-1.woff2" as=
 <link rel="stylesheet" href="${rel}assets/css/site.css">
 ${print ? '' : `<link rel="stylesheet" href="${rel}assets/css/kerangka.css">
 <link rel="stylesheet" href="${rel}assets/css/gerak.css">
+<link rel="stylesheet" href="${rel}assets/css/tema.css">
 `}<link rel="stylesheet" href="${rel}assets/css/akun.css">
 ${print ? `<link rel="stylesheet" href="${rel}assets/css/print-page.css">` : ''}
 <link rel="icon" href="${rel}assets/img/logo.svg" type="image/svg+xml">
@@ -65,6 +66,7 @@ ${site.server ? `${serverTag(site)}
 <script src="${rel}assets/js/kelas.js"></script>
 <script src="${rel}assets/js/app.js"></script>
 ${print ? '' : `<script src="${rel}assets/js/gerak.js"></script>
+<script src="${rel}assets/js/tampilan.js"></script>
 `}${site.server ? `<script src="${rel}assets/js/peran.js"></script>
 <script src="${rel}assets/js/anggota.js"></script>
 <script src="${rel}assets/js/belajar-hitung.js"></script>
@@ -480,9 +482,9 @@ function loginPage({ site }) {
     bodyClass: 'login-page',
     body: denganSisi(site, `<section class="login-card">
       <h1>Masuk</h1>
-      <p>${site.server ? 'Dengan akun gratis kamu bisa membuka seluruh bank soal, melihat solusinya, dan ikut kontes.' : jual ? 'Untuk pemilik buku (Kelas 1 dan Kelas 2) dan guru. Setelah masuk, isi buku sesuai kelas Anda terbuka di situs ini.' : 'Jawaban dan penyelesaian terbuka setelah Anda masuk dengan akun guru.'}</p>
+      <p>${site.server ? 'Dengan akun gratis kamu bisa membuka seluruh bank soal, melihat solusinya, dan ikut kontes.' : jual ? 'Untuk pemilik buku (Kelas 1 dan Kelas 2) dan guru. Setelah masuk, isi buku sesuai kelasmu langsung terbuka.' : 'Jawaban dan penyelesaian terbuka setelah kamu masuk dengan akun guru.'}</p>
       <div class="login-sudah" data-login-sudah hidden>
-        <p>Anda sudah masuk sebagai <strong data-login-siapa></strong>.</p>
+        <p>Kamu sudah masuk sebagai <strong data-login-siapa></strong>.</p>
         <p class="akun-actions"><a class="btn" href="akun.html">Buka akun</a><button type="button" class="btn btn-ghost" data-logout>Keluar</button></p>
         <p class="muted">Atau masuk dengan akun lain di bawah.</p>
       </div>
@@ -502,7 +504,7 @@ function loginPage({ site }) {
         <p class="login-msg" data-login-msg aria-live="polite"></p>
       </form>
       ${site.server ? `<p class="akun-actions"><a class="btn btn-ghost" href="daftar.html" data-bawa-next>Daftar gratis</a> <a href="sandi.html">Lupa kata sandi?</a></p>
-      <p class="login-note">Guru dan pembeli buku lama bisa tetap masuk dengan nama penggunanya. Kamu tetap masuk di perangkat ini sampai menekan Keluar; di komputer bersama, jangan lupa keluar.</p>` : `<p class="login-note">Akun dibuat oleh admin setelah pembayaran diperiksa${jual ? '. Belum punya? <a href="beli.html">Beli buku</a>' : ''}. Anda tetap masuk di perangkat ini sampai Anda keluar; di komputer bersama, jangan lupa keluar.</p>`}
+      <p class="login-note">Guru dan pembeli buku lama bisa tetap masuk dengan nama penggunanya. Kamu tetap masuk di perangkat ini sampai menekan Keluar; di komputer bersama, jangan lupa keluar.</p>` : `<p class="login-note">Akun dibuat oleh admin setelah pembayaran diperiksa${jual ? '. Belum punya? <a href="beli.html">Beli buku</a>' : ''}. Kamu tetap masuk di perangkat ini sampai kamu keluar; di komputer bersama, jangan lupa keluar.</p>`}
     </section>`),
   });
 }
@@ -559,7 +561,7 @@ function buyPage({ site, book }) {
         <li><strong>${fmt(totalSoal)}</strong> soal latihan</li>
         <li><strong>${fmt(withHints)}</strong> dengan petunjuk</li>
       </ul>
-      <p class="tool-lead">Karya ${e(site.author || '')}. Soal dari OSK, OSP, OSN, dan kompetisi internasional, dibaca langsung di situs ini dengan fitur latihannya, dan diunduh sebagai PDF bernama Anda. Termasuk semua pembaruan buku.</p>
+      <p class="tool-lead">Karya ${e(site.author || '')}. Soal dari OSK, OSP, OSN, dan kompetisi internasional, dibaca langsung di situs ini dengan fitur latihannya, dan diunduh sebagai PDF dengan namamu. Termasuk semua pembaruan buku.</p>
       <p class="beli-hero-cta"><a class="btn" href="#pilih">Pilih kelas</a>${free.length ? ` <span>Coba dulu gratis: ${free.map((c) => `<a href="${book.slug}/${c.slug}/${c.materiHtml ? 'materi' : 'index'}.html">Bab ${c.number} ${e(c.title)}</a>`).join(', ')}</span>` : ''}</p>
     </div>
   </section>
@@ -581,7 +583,7 @@ function buyPage({ site, book }) {
       <button class="btn beli-lanjut" type="submit" data-pesan-kirim hidden>Lanjut ke pembayaran</button>
     </form>` : `<form class="beli-form" id="beli-form" data-beli-form novalidate>
       <h2>Data pembeli</h2>
-      <p class="muted">Nama, sekolah, dan email dicetak pada setiap halaman PDF Anda. Data hanya dipakai untuk akun ini dan tersimpan di perangkat ini sampai pesanan dikirim.</p>
+      <p class="muted">Nama, sekolah, dan email dicetak pada setiap halaman PDF-mu. Data hanya dipakai untuk akun ini dan tersimpan di perangkat ini sampai pesanan dikirim.</p>
       <p class="beli-err" data-err-kelas hidden>Pilih Kelas 1 atau Kelas 2 di atas.</p>
       <div class="beli-dua">
         <label>Nama lengkap <input name="nama" required autocomplete="name" placeholder="sesuai yang ingin dicetak"><small class="beli-err" hidden>Isi nama lengkap.</small></label>
@@ -628,8 +630,8 @@ function buyPage({ site, book }) {
     </div>
     <ol class="beli-lalu">
       <li>Transfer sesuai jumlah di atas.</li>
-      <li>Tekan <strong>Kirim lewat WhatsApp</strong>. Pesan berisi data Anda sudah terisi; lampirkan foto bukti transfer lalu kirim.</li>
-      ${sv ? '<li>Setelah diperiksa, buku terbuka di akunmu. Tidak perlu akun baru; cukup buka lagi situs ini.</li>' : `<li>Setelah diperiksa, nama pengguna dan kata sandi dikirim ke WhatsApp Anda. Masuk di halaman <a href="login.html">Masuk</a>.</li>`}
+      <li>Tekan <strong>Kirim lewat WhatsApp</strong>. Pesannya sudah terisi dengan datamu. Lampirkan foto bukti transfer, lalu kirim.</li>
+      ${sv ? '<li>Setelah diperiksa, buku terbuka di akunmu. Tidak perlu akun baru; cukup buka lagi situs ini.</li>' : `<li>Setelah diperiksa, nama pengguna dan kata sandi dikirim ke WhatsApp-mu. Masuk di halaman <a href="login.html">Masuk</a>.</li>`}
     </ol>
     <p class="beli-aksi"><a class="btn beli-wa" data-beli-wa href="https://wa.me/${e(wa)}" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>
       <button type="button" class="btn btn-ghost" data-salin-pesan>Salin pesan</button>
@@ -640,10 +642,10 @@ function buyPage({ site, book }) {
   <section class="beli-faq">
     <h2>Pertanyaan umum</h2>
     ${sv ? '<details><summary>Berapa lama sampai buku terbuka?</summary><p>Setelah pembayaran diperiksa, biasanya dalam 1×24 jam. Bank soal, solusinya, dan kontes sudah terbuka gratis sejak kamu mendaftar.</p></details>' : '<details><summary>Berapa lama sampai akun saya aktif?</summary><p>Akun dibuat setelah pembayaran diperiksa, biasanya dalam 1×24 jam. Nama pengguna dan kata sandi dikirim lewat WhatsApp.</p></details>'}
-    <details><summary>Bisa dipakai di HP dan laptop?</summary><p>Bisa. Masuk dengan akun yang sama di perangkat mana pun; Anda tetap masuk sampai menekan Keluar.</p></details>
+    <details><summary>Bisa dipakai di HP dan laptop?</summary><p>Bisa. Masuk dengan akun yang sama di perangkat mana pun. Kamu tetap masuk sampai menekan Keluar.</p></details>
     <details><summary>Apakah pembaruan buku ikut?</summary><p>Ya. Pembelian sekali berlaku seumur hidup, termasuk bab dan soal baru. PDF terbaru selalu bisa diunduh ulang dari halaman Akun.</p></details>
     <details><summary>Lupa kata sandi?</summary><p>Kirim pesan WhatsApp ke ${e(waShown)}; kami buatkan kata sandi baru.</p></details>
-    <details><summary>Sudah Kelas 2, ingin naik ke Kelas 1?</summary><p>Hubungi kami lewat WhatsApp ${e(waShown)} dengan ${sv ? 'email akun Anda' : 'nama pengguna Anda'}.</p></details>
+    <details><summary>Sudah Kelas 2, ingin naik ke Kelas 1?</summary><p>Hubungi kami lewat WhatsApp ${e(waShown)} dengan ${sv ? 'email akunmu' : 'nama penggunamu'}.</p></details>
   </section>
   <script type="application/json" data-beli-config>${JSON.stringify(config).replace(/</g, '\\u003c')}</script>`;
   return layout({ site, rel: '', title: sv ? 'Keanggotaan buku' : 'Beli buku', bodyClass: 'tool-page beli-page', body });

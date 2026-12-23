@@ -60,7 +60,7 @@
     var nama = String(a.nama || a.u || 'Akun').trim();
     tulis('[data-ak-nama]', nama);
     tulis('[data-ak-inisial]', nama.split(/\s+/).slice(0, 2).map(function (k) { return k.charAt(0); }).join('').toUpperCase());
-    tulis('[data-ak-ket]', [a.peran === 'guru' ? 'Guru' : a.peran, a.sekolah, a.provinsi, a.email].filter(Boolean).join(' · '));
+    tulis('[data-ak-ket]', [window.PBFokus.namaPeran(a.peran), a.sekolah, a.provinsi, a.email].filter(Boolean).join(' · '));
     $all('[data-pengelola]').forEach(function (x) { x.hidden = !a.pengelola; });
     $all('[data-anggota]').forEach(function (x) { x.hidden = !a.server; });
     tulis('[data-ak-bank]', angka(bank));
@@ -68,7 +68,7 @@
   }
   function isiForm() {
     var a = Akun.get(), f = $('[data-profil]');
-    if (f && a && a.server) ['nama', 'peran', 'sekolah', 'provinsi', 'wa'].forEach(function (n) { if (a[n]) f.elements[n].value = a[n]; });
+    if (f && a && a.server) ['nama', 'peran', 'sekolah', 'provinsi', 'wa'].forEach(function (n) { if (a[n]) f.elements[n].value = n === 'peran' ? window.PBFokus.namaPeran(a[n]) : a[n]; });
   }
   function riwayat() {
     var a = Akun.get(), kotak = $('[data-ak-riwayat]');

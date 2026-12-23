@@ -55,3 +55,11 @@ A new menu entry goes in `scripts/lib/kerangka.js`, with a class such as `u-masu
 ## Gerak
 
 Semua gerak ada di `src/assets/js/gerak.js` dan `src/assets/css/gerak.css`. Aturannya: hanya `transform`, `opacity`, dan `clip-path` (halaman tidak bergeser), tiap bagian bergerak satu kali, dan semuanya diam bagi pembaca yang meminta gerak dikurangi. Angka dengan `data-naik` menghitung naik sampai angka yang tertulis di halaman.
+
+## Looks and level focus
+
+The button with two sliders in the header opens the panel "Tampilan" (`tampilan()` in `scripts/lib/kerangka.js`). Choices stay in the browser (`pb.rupa`, `pb.fokus`) and are put on `<html>` before the first drawing by `src/assets/js/fokus-awal.js`.
+
+- **Looks**: squared paper (default), plain, cream, night, blackboard. Their tokens are in `src/assets/css/tema.css`. Every other color in the stylesheets is translated while building by `scripts/lib/tema.js`, so new CSS works in the dark looks by itself. Use the tokens where you can, and set a letter color and its background in the same rule. Print pages never get a look.
+- **Level focus**: SD, SMP, SMA or all. It follows the grade in the account and moves up every July; the reader can choose another in the panel or on the dashboard. The grade is stored in `peran` ("Siswa SMP kelas 8, 2026/27"), so the database did not change. In a page script: `window.PBFokus.get().j`, and the event `pb-fokus` after a change.
+- **Licence**: `lisensi` in the problem files is an internal note. It is optional and is not shown anywhere on the site or in the editor. Under a problem stands one line with its source.

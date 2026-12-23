@@ -76,7 +76,6 @@
         el.appendChild(h('fieldset.bank-fs', null, h('legend', null, 'Paket yang ditemukan (kompetisi, tahun, jenjang, babak dibaca dari judul; ubah bila keliru)'), rowsEl));
         el.appendChild(h('fieldset.bank-fs', null, h('legend', null, 'Berlaku untuk semua paket (diingat untuk kiriman berikutnya)'),
           h('div.bank-row', null, field('negara', 'Negara (bila tidak terbaca)'), h('label.field', null, h('span.field-label', null, 'Bahasa soal'), bahasa)),
-          field('lisensi', 'Lisensi atau izin', { req: true, placeholder: 'misalnya: izin tertulis panitia 2026-12-20, CC BY 4.0' }),
           field('url', 'Tautan ke sumber asli'),
           field('penulis', 'Penulis / pengusul (bila sama untuk semua)'),
           h('div.actions', null,
@@ -128,7 +127,7 @@
         var edits = {};          // entry id -> fields typed in its row
         var chosen = {};         // entry id -> true/false when the editor ticked its box
         var opened = {};         // entry id -> its problem list is open
-        var COMMON = ['negara', 'lisensi', 'url', 'penulis', 'bahasa'];
+        var COMMON = ['negara', 'url', 'penulis', 'bahasa'];
         var OWN = ['kompetisi', 'tahun', 'jenjang', 'babak', 'peserta'];
         function sheetFor(f) {
           var g = f.many ? f.part.sheet : Intake.guessSheet(f.name, f.pdf ? '' : f.content, guessOpts());
@@ -258,7 +257,6 @@
         }
 
         function send() {
-          if (!sheet.lisensi) { E.toast('Isi lisensi atau izin dulu: wajib untuk setiap soal.', 'error'); return; }
           return gather().then(function (fs) {
             if (!fs.length) { E.toast('Pilih berkas atau tempel teks dulu.', 'error'); return; }
             var all = fs;

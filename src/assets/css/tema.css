@@ -1,0 +1,94 @@
+/* The looks of the panel "Tampilan" in the header, chosen on <html> by fokus-awal.js.
+   Only tokens stand here; the other colors are worked out by scripts/lib/tema.js.
+   --t-...: the accent as a letter or line, --l-ink: ink as a filled shape. */
+
+/* plain white, like a forum */
+html[data-tema="polos"] body.situs { --paper: #FFFFFF; --rule: #DDE0E6; --ink: #1B1D22; --ink-2: #43474F; --ink-3: #5F646E; --kertas: #EFF1F4; --kertas-soft: #F7F8F9; --biru-muda: #EDF0F5; --r: 8px; --petak: none; }
+
+/* warm paper, for long reading */
+html[data-tema="krem"] body.situs { --paper: #FBF5E6; --card: #FFFDF6; --rule: #E6DBBF; --ink: #2E2618; --ink-2: #55492F; --ink-3: #6E6044; --kertas: #F4EAD0; --kertas-soft: #FAF3E1; --biru-muda: #F1E8D2; --board: #33291A;
+  --petak: linear-gradient(rgba(140, 104, 30, .09) 1px, transparent 1px) 0 -1px / 26px 26px, linear-gradient(90deg, rgba(140, 104, 30, .09) 1px, transparent 1px) -1px 0 / 26px 26px; }
+
+html:is([data-tema="malam"], [data-tema="papan"]) { color-scheme: dark; }
+html:is([data-tema="malam"], [data-tema="papan"]) body.situs {
+  --tinta-tetap: #121A3E; --c-tinta: var(--ink); --c-cor2: var(--ink); --c-cor1: var(--ink-3); --c-aksen: var(--t-biru); --c-gbA: var(--ink-3); --c-gbB: var(--ink); --c-gbSorot: var(--t-biru); --c-gbIsi: var(--kertas); --judul: var(--ink);
+}
+html[data-tema="malam"] body.situs { --paper: #0E1330; --card: #181E43; --rule: #333C6E; --ink: #EEF1FF; --ink-2: #C5CCEC; --ink-3: #A3ADD6; --kertas: #232B58; --kertas-soft: #1D244C; --board: #090D24;
+  --biru: #3D5BEB; --biru-tua: #5470F2; --biru-muda: #232B58; --kuning-muda: #4A3F17; --c-manila: #232B58; --l-ink: #323C74; --l-ink-2: #3D4884; --l-ink-3: #4A5595;
+  --t-biru: #A9B8FF; --t-biru-tua: #C6D0FF; --t-c-navy: #C6D0FF; --t-c-oxblood: #A9B8FF; --t-c-slate: #A3ADD6; --t-c-zaitun: #7FD3A6; --t-c-oker: #EDBB62; --t-c-grafit: #C5CCEC;
+  --petak: linear-gradient(rgba(150, 170, 255, .07) 1px, transparent 1px) 0 -1px / 26px 26px, linear-gradient(90deg, rgba(150, 170, 255, .07) 1px, transparent 1px) -1px 0 / 26px 26px; }
+
+/* a school blackboard: green, with chalk */
+html[data-tema="papan"] body.situs { --paper: #12241C; --card: #1C3329; --rule: #38574A; --ink: #F3F7EE; --ink-2: #CFDDD2; --ink-3: #A9C0B2; --kertas: #26443A; --kertas-soft: #213B31; --board: #0B1812;
+  --biru: #2F7D58; --biru-tua: #3A936A; --biru-muda: #26443A; --kuning-muda: #4B431A; --c-manila: #26443A; --l-ink: #365E4D; --l-ink-2: #42705D; --l-ink-3: #4F7F6B;
+  --t-biru: #FFE08A; --t-biru-tua: #FFEBB0; --t-c-navy: #FFEBB0; --t-c-oxblood: #FFE08A; --t-c-slate: #A9C0B2; --t-c-zaitun: #9BE0B8; --t-c-oker: #F0C06A; --t-c-grafit: #CFDDD2;
+  --petak: linear-gradient(rgba(243, 247, 238, .05) 1px, transparent 1px) 0 -1px / 26px 26px, linear-gradient(90deg, rgba(243, 247, 238, .05) 1px, transparent 1px) -1px 0 / 26px 26px; }
+
+/* the yellow blocks keep dark letters */
+html:is([data-tema="malam"], [data-tema="papan"]) .situs :is(.ld-kelas, .fp-closing) { --ink: #121A3E; --ink-2: #2B3560; --ink-3: #46507A; --judul: #121A3E; --l-ink: #121A3E; --card: #FFFFFF; --w2-fff: #FFFFFF; color: var(--tinta-tetap); }
+html:is([data-tema="malam"], [data-tema="papan"]) .situs .ld-kelas > div > p { color: var(--tinta-tetap); }
+html:is([data-tema="malam"], [data-tema="papan"]) .situs .sdt-nilai:not(.sdt-kecil) { fill: var(--tinta-tetap); }
+html:is([data-tema="malam"], [data-tema="papan"]) .situs .bk-opt.on .n { color: #fff; }
+
+/* light letters do not read on the highlighter: it becomes a line under them */
+html:is([data-tema="malam"], [data-tema="papan"]) .situs .ld-sheet header h2 { background-size: 100% 4px; background-position: 0 100%; }
+
+/* the calendar of the dashboard: a busy day is bright instead of dark */
+html:is([data-tema="malam"], [data-tema="papan"]) .bj-kalender [data-n="1"] { background: color-mix(in srgb, var(--t-biru) 32%, var(--card)); }
+html:is([data-tema="malam"], [data-tema="papan"]) .bj-kalender [data-n="2"] { background: color-mix(in srgb, var(--t-biru) 54%, var(--card)); }
+html:is([data-tema="malam"], [data-tema="papan"]) .bj-kalender [data-n="3"] { background: color-mix(in srgb, var(--t-biru) 76%, var(--card)); }
+html:is([data-tema="malam"], [data-tema="papan"]) .bj-kalender [data-n="4"] { background: var(--t-biru); }
+
+/* drawings are black on white: turned around, with their hues kept; photos get a white sheet */
+html:is([data-tema="malam"], [data-tema="papan"]) .situs :is(.tikz-figure svg, .img-figure img[src$=".svg"]) { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+html:is([data-tema="malam"], [data-tema="papan"]) .situs :is(.img-figure img:not([src$=".svg"]), img.komp-logo) { background: white; border-radius: 6px; padding: 3px; }
+
+/* size and letters of problems, solutions and chapters; the frame of the page keeps its size */
+html[data-teks="besar"] .situs { --teks: 1.13; }
+html[data-teks="ekstra"] .situs { --teks: 1.27; }
+html[data-teks] .situs :is(.soal-statement, .solution-content, .hint-item, .ps-hints, .ld-sheet-body, .materi, .soal-body) { font-size: calc(1em * var(--teks)); }
+html[data-teks] .situs :is(.soal-statement, .solution-content, .hint-item, .ps-hints, .ld-sheet-body, .materi, .soal-body) :is(.soal-statement, .solution-content, .hint-item, .soal-body) { font-size: 1em; }
+html[data-huruf="buku"] .situs :is(.soal-statement, .solution-content, .hint-item, .ps-hints, .ld-sheet-body, .materi, .soal-body) { font-family: KaTeX_Main, "Latin Modern Roman", "Times New Roman", serif; font-size: calc(1.06em * var(--teks, 1)); }
+html[data-huruf="buku"] .situs :is(.soal-statement, .solution-content, .hint-item, .ps-hints, .ld-sheet-body, .materi, .soal-body) :is(.soal-statement, .solution-content, .hint-item, .soal-body) { font-size: 1em; }
+
+/* compact rows: more problems on one screen */
+html[data-baris="ringkas"] .situs .ps-row { grid-template-columns: 52px minmax(0, 1fr) 236px; }
+html[data-baris="ringkas"] .situs .ps-row-n { padding: 9px 10px 0 0; }
+html[data-baris="ringkas"] .situs .ps-row-body { padding: 8px 14px; line-height: 1.5; }
+html[data-baris="ringkas"] .situs .ps-row-side { padding: 9px 12px; }
+html[data-baris="ringkas"] .situs .ps-row-topic { display: none; }
+html[data-baris="ringkas"] .situs .ps-row-side :is(button, .ps-row-done) { flex: 0 0 auto; margin: 0; padding: 2px 9px; min-height: 0; font-size: .78rem; }
+html[data-baris="ringkas"] .situs .ps-row .soal-statement p { margin-block: .3em; }
+@media (max-width: 760px) { html[data-baris="ringkas"] .situs .ps-row { grid-template-columns: 38px minmax(0, 1fr); } html[data-baris="ringkas"] .situs .ps-row-side { padding: 0 14px 8px; } }
+
+/* ---------- the panel ---------- */
+.nav-menu.tampilan > summary { display: grid; place-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 12px; color: var(--ink-2); }
+.tampilan > summary:hover, .tampilan[open] > summary { background: #E9EEFD; color: var(--biru); }
+.tampilan > summary:focus-visible, .tampilan button:focus-visible { outline: 2px solid var(--biru); outline-offset: 2px; }
+.nav-menu.tampilan > summary svg, .nav-menu.tampilan[open] > summary svg { transform: none; }
+.tampilan .nav-panel { left: auto; right: 0; width: 336px; max-height: calc(100vh - 84px); overflow: auto; padding: 18px; }
+.tampilan .nav-panel > div { min-width: 0; flex: 1; gap: 16px; }
+.tampilan h2 { margin: 0 0 8px; font-size: .95rem; font-weight: 700; letter-spacing: 0; }
+.tampilan p { margin: 8px 0 0; font-size: .84rem; line-height: 1.45; color: var(--ink-3); }
+.tp-pilih { display: flex; gap: 3px; padding: 3px; border: 1px solid var(--rule); border-radius: 12px; }
+.tp-pilih button { flex: 1; min-height: 36px; padding: 4px 6px; border: 0; border-radius: 9px; background: none; color: var(--ink-2); font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; }
+.tp-pilih button:hover { background: #E9EEFD; color: var(--ink); }
+.tp-pilih button[aria-pressed="true"] { background: var(--biru); color: #fff; }
+.tp-oto { margin-top: 6px; padding: 4px 0; border: 0; background: none; color: var(--biru); font: inherit; font-size: .88rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.tp-tema { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.tp-tema button { padding: 0; border: 0; background: none; color: var(--ink-2); font: inherit; font-size: .78rem; font-weight: 600; cursor: pointer; }
+.tp-tema svg { display: block; width: 100%; height: auto; margin-bottom: 4px; border-radius: 10px; box-shadow: 0 0 0 1px var(--rule); }
+.tp-tema button[aria-pressed="true"] { color: var(--ink); }
+.tp-tema button[aria-pressed="true"] svg { box-shadow: 0 0 0 2px var(--card), 0 0 0 4.5px var(--biru); }
+.tp-dua { display: grid; gap: 16px; }
+@media (max-width: 640px) { .tampilan .nav-panel { position: fixed; top: 66px; left: 12px; right: 12px; width: auto; max-height: calc(100vh - 78px); } .tp-pilih button { min-height: 42px; } }
+
+/* a small phone: signing up is in the menu, so the header keeps its buttons in view */
+@media (max-width: 400px) { .topbar-akun .k-daftar { display: none; } }
+
+/* the level of the reader on lists */
+.fokus-tanda { display: inline-block; padding: 2px 9px; border-radius: 6px; background: var(--kuning); color: var(--ink); font-size: .78rem; font-weight: 700; line-height: 1.4; }
+.ld-jenjang .fokus-tanda { position: absolute; top: 20px; left: 24px; }
+.ld-jenjang .is-fokus > a { border: 2px solid var(--biru); }
+.rc-kartu .fokus-tanda { align-self: start; margin-bottom: 10px; }
+@media (max-width: 720px) { .ld-jenjang .fokus-tanda { position: static; justify-self: start; margin-bottom: 4px; } }

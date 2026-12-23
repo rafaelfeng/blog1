@@ -8,13 +8,16 @@ const { urlBeli } = require('./kelas');
 const Diskusi = require('./diskusi-templates');
 
 const PROVINSI = ['Aceh', 'Bali', 'Banten', 'Bengkulu', 'DI Yogyakarta', 'DKI Jakarta', 'Gorontalo', 'Jambi', 'Jawa Barat', 'Jawa Tengah', 'Jawa Timur', 'Kalimantan Barat', 'Kalimantan Selatan', 'Kalimantan Tengah', 'Kalimantan Timur', 'Kalimantan Utara', 'Kepulauan Bangka Belitung', 'Kepulauan Riau', 'Lampung', 'Maluku', 'Maluku Utara', 'Nusa Tenggara Barat', 'Nusa Tenggara Timur', 'Papua', 'Papua Barat', 'Papua Barat Daya', 'Papua Pegunungan', 'Papua Selatan', 'Papua Tengah', 'Riau', 'Sulawesi Barat', 'Sulawesi Selatan', 'Sulawesi Tengah', 'Sulawesi Tenggara', 'Sulawesi Utara', 'Sumatera Barat', 'Sumatera Selatan', 'Sumatera Utara', 'Luar negeri'];
-const PERAN = ['Siswa SD', 'Siswa SMP', 'Siswa SMA', 'Mahasiswa', 'Guru / pembina', 'Orang tua', 'Lainnya'];
+// the grade sets the level focus of the site (src/assets/js/fokus-awal.js); the school year is added there
+const KELAS = [['SD', 1, 6], ['SMP', 7, 9], ['SMA', 10, 12]];
+const PERAN = ['Mahasiswa', 'Guru / pembina', 'Orang tua', 'Lainnya'];
+const pilihPeran = `<select name="peran" required><option value="">Pilih</option>${KELAS.map(([j, a, b]) => `<optgroup label="Siswa ${j}">${Array.from({ length: b - a + 1 }, (_, i) => `<option value="Siswa ${j} kelas ${a + i}">Kelas ${a + i} ${j}</option>`).join('')}</optgroup>`).join('')}<optgroup label="Bukan siswa">${PERAN.map((x) => `<option>${e(x)}</option>`).join('')}</optgroup></select>`;
 
 const waSitus = (site) => String((site.jual || {}).whatsapp || '');
 const pilih = (nama, daftar, kosong) => `<select name="${nama}" required><option value="">${kosong}</option>${daftar.map((x) => `<option>${e(x)}</option>`).join('')}</select>`;
 const isianData = `<label>Nama lengkap <input name="nama" autocomplete="name" minlength="3" maxlength="80" required></label>
         <div class="ag-dua">
-          <label>Saya ${pilih('peran', PERAN, 'Pilih')}</label>
+          <label>Kelas atau pekerjaan ${pilihPeran}</label>
           <label>Provinsi ${pilih('provinsi', PROVINSI, 'Pilih')}</label>
         </div>
         <div class="ag-dua">

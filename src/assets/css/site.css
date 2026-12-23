@@ -146,6 +146,7 @@ html { scroll-padding-top: 88px; }
 .soal-num .stars { font-size: .72rem; }
 .solved-mark { color: var(--c-zaitun); font-weight: 700; font-size: .85rem; visibility: hidden; }
 .soal-item.solved .solved-mark { visibility: visible; }
+.soal-num, .soal-body { min-width: 0; }
 .soal-body > :first-child { margin-top: 0; }
 .soal-body p { margin: .35em 0; }
 .soal-source { color: #1c1c1c; }
@@ -502,12 +503,6 @@ main.wide { padding: 0; }
 .bank-tingkat { font-size: .9rem; }
 .bank-tingkat span:last-child { color: var(--c-slate); font-size: .82rem; }
 .bank-credit { font-size: .85rem; color: var(--c-slate); margin: 4px 0 14px; }
-.bank-babs { font-size: .9rem; margin: 18px 0 0; }
-.bank-attrib { margin: 22px 0 6px; padding: 12px 16px; background: var(--kertas-soft); border-left: 3px solid var(--c-navy); font-size: .88rem; }
-.bank-attrib h2 { font-size: .95rem; margin: 0 0 6px; }
-.bank-attrib dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin: 0; }
-.bank-attrib dt { color: var(--c-slate); }
-.bank-attrib dd { margin: 0; }
 
 /* Daily and weekly problem */
 .harian-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin: 18px 0 26px; align-items: start; }
@@ -778,7 +773,6 @@ body.bank-problem-page .soal-statement.pane-both + .soal-statement.pane-both { m
 .pk-prev.off, .pk-next.off { visibility: hidden; }
 .pk-set { text-align: center; font-size: .92rem; }
 .pk-pos { font-family: var(--mono); font-size: .78rem; color: var(--ink-3); margin-left: 6px; }
-body.bank-problem-page .bank-attrib { border-left: 0; border: 1px solid var(--rule); border-radius: var(--r); background: transparent; }
 
 /* ---------- motion ---------- */
 @keyframes bk-shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
@@ -884,9 +878,7 @@ body.bank-problem-page .bank-attrib { border-left: 0; border: 1px solid var(--ru
 .ps-noanswer { margin: 10px 0 0; }
 .ps-hints { margin: 12px 0 0; }
 .ps-hints summary { cursor: pointer; font-size: .92rem; font-weight: 700; color: var(--ink-2); }
-.ps-copy { margin: 30px 0 10px; border-top: 1px solid var(--rule); padding-top: 16px; color: var(--ink-2); font-size: .95rem; }
-.ps-copy h2 { font-size: 1rem; color: var(--ink); margin: 0 0 8px; }
-.ps-copy ul { margin: 0 0 8px; padding-left: 1.1em; }
+.ps-copy { margin: 26px 0 10px; color: var(--ink-3); font-size: .88rem; }
 
 /* Buat latihan */
 .lt-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px 16px; background: var(--card); border: 1px solid var(--rule); border-radius: 22px; padding: 22px 24px; margin: 0 0 26px; }
@@ -914,6 +906,7 @@ body.bank-problem-page .bank-attrib { border-left: 0; border: 1px solid var(--ru
 .kl-tools { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin: 0 0 22px; }
 .kl-tools .bk-search { flex: 1 1 260px; }
 .kl-tools .bk-search input { padding: 11px 0; }
+.linklike { padding: 4px 6px; border: 0; background: none; color: var(--biru); font: inherit; font-size: .9rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .kl-jenjang { display: inline-flex; flex-wrap: wrap; gap: 3px; border: 1px solid var(--rule); border-radius: 12px; padding: 3px; background: var(--card); }
 .kl-jenjang button, .kl-jenjang a { border: 0; background: transparent; font: inherit; font-size: .9rem; font-weight: 600; color: var(--ink-2); padding: 7px 14px; border-radius: 9px; cursor: pointer; text-decoration: none; }
 .kl-jenjang button:hover, .kl-jenjang a:hover { background: #E9EEFD; color: var(--ink); }
@@ -1175,7 +1168,7 @@ body.situs::before { content: ''; position: absolute; z-index: -1; inset: 0 0 au
 .situs .tool-links a:hover, .situs .tool-links a.active { background: var(--biru); border-color: var(--biru); }
 
 /* cards */
-.situs :is(.login-card, .harian-card, .chapter-card, .fp-part, .fp-feature, .fp-sample, .pk-form, .src-toc, .materi-toc, .beli-hero, .beli-form, .beli-hasil, .beli-ringkas, .beli-card, .beli-faq details, .beli-langkah, .search-results, .pdf-downloads, .bank-attrib) { border-radius: var(--r); }
+.situs :is(.login-card, .harian-card, .chapter-card, .fp-part, .fp-feature, .fp-sample, .pk-form, .src-toc, .materi-toc, .beli-hero, .beli-form, .beli-hasil, .beli-ringkas, .beli-card, .beli-faq details, .beli-langkah, .search-results, .pdf-downloads) { border-radius: var(--r); }
 .situs :is(.login-card, .harian-card, .fp-part, .fp-feature, .fp-sample, .materi-toc, .beli-hero, .chapter-card, .pdf-downloads) { border: 1px solid var(--rule); background: var(--card); }
 .situs :is(.solution-locked, .kunci-kelas, .petunjuk, .beli-sudah, .login-sudah, .beli-bayar-kotak, .pk-part, .choice, .gbox) { border-radius: 10px; }
 .situs :is(.beli-sudah, .login-sudah) { border-left: 0; padding: 14px 18px; background: #E9EEFD; }

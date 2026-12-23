@@ -19,7 +19,7 @@
 //   %   diskusi: https://...         discussion thread (e.g. AoPS), linked under the problem
 //   %   penulis: ...                 author or proposer, when known
 //   %   atribusi: ...                line shown under the problem (required)
-//   %   lisensi: ...                 license or permission (required)
+//   %   lisensi: ...                 license or permission (internal note, never shown)
 //   %   asal: ...                    how it got here (upload, typed, import batch)
 //   %   ditambahkan: 2026-12-17
 //   % klasifikasi:                   the editor's choices; an empty field = automatic
@@ -45,7 +45,7 @@
   var BAHASA = ['id', 'en'];
   var JENJANG = ['SD', 'SMP', 'SMA'];
   var KLAS_FIELDS = ['topik', 'tingkat', 'negara', 'kompetisi', 'tahun', 'jenis', 'bahasa'];
-  var REQUIRED_SUMBER = ['label', 'atribusi', 'lisensi'];
+  var REQUIRED_SUMBER = ['label', 'atribusi'];
 
   // ------------------------------------------------------------------ file format
   function readGroup(s, i) {

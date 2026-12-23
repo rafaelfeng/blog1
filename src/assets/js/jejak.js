@@ -22,6 +22,20 @@
     });
   }
 
+  // front page: the reader's own level is marked, and its competitions are shown
+  function fokus() {
+    var j = window.PBFokus ? window.PBFokus.get().j : '', n = 0;
+    all('.ld-kontes > li').forEach(function (li) { li.hidden = !!j && li.getAttribute('data-jenjang').split(' ').indexOf(j) < 0 || ++n > 8; });
+    all('[data-ld-jenjang]').forEach(function (li) {
+      var on = li.getAttribute('data-ld-jenjang') === j, t = li.querySelector('.fokus-tanda');
+      li.classList.toggle('is-fokus', on);
+      if (t) t.remove();
+      if (on) { t = document.createElement('span'); t.className = 'fokus-tanda'; t.textContent = 'Jenjangmu'; li.firstElementChild.insertBefore(t, li.firstElementChild.firstChild); }
+    });
+  }
+  fokus();
+  document.addEventListener('pb-fokus', fokus);
+
   // front page: go on with the last paper
   var box = document.querySelector('[data-lanjut]'), t = baca('pb.terakhir');
   if (box && t && /^[a-z0-9-]+$/.test(t.key || '') && t.total) {

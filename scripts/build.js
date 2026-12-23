@@ -400,8 +400,8 @@ function writeBank(site, bank, books) {
       n: k.negara || '', k: k.kompetisi || '', y: k.tahun || '', j: k.jenis || '', bh: k.bahasa || '',
       r: BankLib.roundName(s), jj: k.jenjang || '', p: p.paket.set.key, o: p.paket.index, en: p.englishHtml ? 1 : 0,
       a: p.answerHash ? 1 : 0, h: p.hintsHtml.length, x: plainText(p.statementHtml).slice(0, 400),
-      // for practice sets made in the browser (bank/latihan/): answer check and copyright line
-      ah: p.answerHash || undefined, at: s.atribusi || undefined, li: s.lisensi || undefined, u: s.url || undefined,
+      // for practice sets made in the browser (bank/latihan/): answer check and credit line
+      ah: p.answerHash || undefined, at: s.atribusi || undefined, u: s.url || undefined,
     };
   }));
   const isi = new Map(published.map((p) => [p.meta.id, p.statementHtml]));
@@ -435,7 +435,7 @@ function writeBank(site, bank, books) {
   // read by pages from before daftar.json that are still open or saved in a browser; may go later
   fs.writeFileSync(path.join(DIST, 'bank', 'data.json'), JSON.stringify(items));
   for (const p of published) {
-    write(`bank/${p.meta.id}/index.html`, bankTpl.bankProblemPage({ site, tax: rules.tax, p, book, chapters }));
+    write(`bank/${p.meta.id}/index.html`, bankTpl.bankProblemPage({ site, tax: rules.tax, p }));
     // statement alone, loaded by the list page (one folder up)
     fs.writeFileSync(path.join(DIST, 'bank', p.meta.id, 'soal.html'), p.statementHtml.replace(/\{\{ROOT\}\}/g, '../'));
   }
