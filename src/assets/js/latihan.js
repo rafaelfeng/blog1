@@ -113,7 +113,11 @@
       (sim ? '<div class="pk-finish"><button class="btn" type="button" data-pk-done>Selesai dan nilai</button><p class="check-help">Tulis jawaban eksak, misalnya <code>12</code>, <code>-3/4</code>, <code>2√3</code>, <code>(1+sqrt5)/2</code>.</p><p class="pk-score" data-pk-score aria-live="polite"></p></div>' : '');
     var items = $all('.pk-item', out);
     res.list.forEach(function (p, k) {
-      fetchStatement(p).then(function (h) { $('[data-pk-st]', items[k]).innerHTML = h || '<em>Soal tidak dapat dimuat.</em>'; });
+      fetchStatement(p).then(function (h) {
+        var st = $('[data-pk-st]', items[k]);
+        st.innerHTML = h || '<em>Soal tidak dapat dimuat.</em>';
+        if (window.PBKelas) window.PBKelas.isi(st); // the statement of a paid chapter
+      });
     });
     if (sim) {
       var end = Date.now() + o.t * 60000, done = false;

@@ -76,8 +76,8 @@ function landingPage({ site, books, data }) {
 
   const chapters = book ? book.parts.flatMap((p) => p.chapters) : [];
   const latihan = chapters.reduce((n, c) => n + c.problems.length, 0);
-  const cover = site.cover || {};
-  const jual = site.kelas && site.kelas.aktif;
+  const cover = book ? book.cover : {};
+  const jual = book && book.jual.aktif;
 
   const body = `
   <section class="ld-hero">
@@ -124,12 +124,12 @@ function landingPage({ site, books, data }) {
   ${book ? `
   <section class="ld-buku" aria-labelledby="ld-buku">
     <div class="container ld-buku-inner">
-      <img src="assets/img/sampul.jpg" alt="Sampul buku ${e(cover.title || book.title)}" width="594" height="844" loading="lazy">
+      <img src="${book.sampul}" alt="Sampul buku ${e(cover.title || book.title)}" width="594" height="844" loading="lazy">
       <div>
         <h2 id="ld-buku">${e(cover.title || book.title)}</h2>
         <p class="ld-buku-sub">${e([cover.subtitle, site.author].filter(Boolean).join(', '))}</p>
         <p>Materi ${chapters.length} bab dari dasar sampai tingkat OSN, dengan contoh soal dan ${fmt(latihan)} soal latihan berpetunjuk. Bisa dibaca di situs ini dan diunduh sebagai PDF.</p>
-        <p class="ld-cta"><a class="btn" href="buku.html">Lihat isi buku</a>${jual ? `<a href="beli.html" data-beli-nav>Beli mulai Rp${fmt(Math.min(...Object.values(site.kelas.harga).map(Number)))}</a>` : ''}</p>
+        <p class="ld-cta"><a class="btn" href="buku.html">${site.banyakBuku ? 'Lihat semua buku' : 'Lihat isi buku'}</a>${jual ? `<a href="beli.html" data-beli-nav="${site.banyakBuku ? '' : e(book.slug)}">Beli mulai Rp${fmt(Math.min(...Object.values(book.jual.harga).map(Number)))}</a>` : ''}</p>
       </div>
     </div>
   </section>` : ''}

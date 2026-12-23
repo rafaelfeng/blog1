@@ -13,11 +13,15 @@ revoke all on schema situs from public, anon, authenticated;
 -- ------------------------------------------------------------------ tables
 create table if not exists situs.pengaturan (kunci text primary key, nilai jsonb not null);
 
--- keys of the encrypted content: k1 book solutions, k2 book, k3 solutions of the problem bank
+-- the books that are for sale, sent by the deploy (price per class)
+create table if not exists situs.buku (slug text primary key, judul text not null, harga jsonb not null default '{}'::jsonb);
+
+-- keys of the encrypted content: k1 book solutions, k2 book, k3 solutions of the problem bank.
+-- `induk` makes the keys of every book after the first one and is never given to a member.
 create table if not exists situs.kunci_isi (nama text primary key, nilai text not null);
 insert into situs.kunci_isi (nama, nilai)
 select n, encode(sha256(uuid_send(gen_random_uuid()) || uuid_send(gen_random_uuid()) || uuid_send(gen_random_uuid())), 'base64')
-from unnest(array['k1', 'k2', 'k3']) n
+from unnest(array['k1', 'k2', 'k3', 'induk']) n
 on conflict do nothing;
 
 create table if not exists situs.anggota (
@@ -28,20 +32,33 @@ create table if not exists situs.anggota (
 );
 create table if not exists situs.pengelola (id uuid primary key references situs.anggota (id) on delete cascade);
 
--- book membership. sampai null = lifetime
+-- book membership, one row per member and book. sampai null = lifetime
 create table if not exists situs.keanggotaan (
-  id uuid primary key references situs.anggota (id) on delete cascade,
+  id uuid not null references situs.anggota (id) on delete cascade,
+  buku text not null default 'osn-sma',
   kelas smallint not null check (kelas in (1, 2)),
-  sejak timestamptz not null default now(), sampai timestamptz, oleh uuid
+  sejak timestamptz not null default now(), sampai timestamptz, oleh uuid,
+  constraint keanggotaan_pkey primary key (id, buku)
 );
 create table if not exists situs.pesanan (
   no bigint generated always as identity (start with 1001) primary key,
   id uuid not null references situs.anggota (id) on delete cascade,
+  buku text not null default 'osn-sma',
   kelas smallint not null check (kelas in (1, 2)), harga integer not null default 0,
   status text not null default 'menunggu' check (status in ('menunggu', 'aktif', 'batal')),
   dibuat timestamptz not null default now(), diproses timestamptz
 );
-create unique index if not exists pesanan_terbuka on situs.pesanan (id) where status = 'menunggu';
+-- a database from before there were several books: its memberships and orders are for the first one
+do $$ begin
+  if not exists (select 1 from information_schema.columns where table_schema = 'situs' and table_name = 'keanggotaan' and column_name = 'buku') then
+    alter table situs.keanggotaan add column buku text not null default 'osn-sma';
+    alter table situs.keanggotaan drop constraint keanggotaan_pkey;
+    alter table situs.keanggotaan add constraint keanggotaan_pkey primary key (id, buku);
+    alter table situs.pesanan add column buku text not null default 'osn-sma';
+    drop index if exists situs.pesanan_terbuka;
+  end if;
+end $$;
+create unique index if not exists pesanan_terbuka on situs.pesanan (id, buku) where status = 'menunggu';
 
 create table if not exists situs.kontes (
   slug text primary key, nama text not null,
@@ -103,11 +120,20 @@ begin
   return u;
 end $$;
 
--- the book class a member has now: paid membership, else what every member gets
-create or replace function situs.kelas(u uuid) returns integer language sql stable set search_path = '' as $$
+-- The class a member has in a book now: paid membership, else what every member gets. A manager
+-- of the site can open every book.
+drop function if exists situs.kelas(uuid);
+create or replace function situs.kelas(u uuid, b text) returns integer language sql stable set search_path = '' as $$
   select least(
-    (select k.kelas::integer from situs.keanggotaan k where k.id = u and (k.sampai is null or k.sampai > now())),
+    (select 1 from situs.pengelola p where p.id = u),
+    (select k.kelas::integer from situs.keanggotaan k where k.id = u and k.buku = b and (k.sampai is null or k.sampai > now())),
     (select nullif((p.nilai #>> '{}')::integer, 0) from situs.pengaturan p where p.kunci = 'kelas_anggota_baru'))
+$$;
+
+-- key k1 or k2 of a book; the same derivation is in scripts/lib/kelas.js (kunciBuku)
+create or replace function situs.kunci_buku(b text, n text) returns text language sql stable set search_path = '' as $$
+  select case when b = 'osn-sma' then (select nilai from situs.kunci_isi where nama = n)
+    else encode(sha256(convert_to((select nilai from situs.kunci_isi where nama = 'induk') || ':' || n || ':' || b, 'UTF8')), 'base64') end
 $$;
 
 -- a member row for every new account, from the data of the signup form
@@ -147,17 +173,25 @@ $$;
 
 -- ------------------------------------------------------------------ members
 create or replace function public.akun_saya() returns jsonb language plpgsql stable security definer set search_path = '' as $$
-declare u uuid := situs.saya(); a situs.anggota; k integer := situs.kelas(situs.saya()); surel text;
+declare u uuid := situs.saya(); a situs.anggota; k integer := situs.kelas(situs.saya(), 'osn-sma'); surel text;
 begin
   select * into a from situs.anggota where id = u;
   select email into surel from auth.users where id = u;
   return jsonb_strip_nulls(jsonb_build_object(
     'nama', a.nama, 'peran', a.peran, 'sekolah', a.sekolah, 'provinsi', a.provinsi, 'wa', a.wa, 'email', surel, 'u', surel,
     'id', upper(left(encode(sha256(convert_to(u::text, 'UTF8')), 'hex'), 8)),
+    -- every book this member can open, with its keys
+    'buku', (select coalesce(jsonb_object_agg(x.slug, jsonb_build_object('kelas', x.kelas,
+        'sampai', (select situs.ms(m.sampai) from situs.keanggotaan m where m.id = u and m.buku = x.slug and x.kelas = m.kelas),
+        'k2', situs.kunci_buku(x.slug, 'k2'), 'k1', case when x.kelas = 1 then situs.kunci_buku(x.slug, 'k1') end)), '{}'::jsonb)
+      from (select s.slug, situs.kelas(u, s.slug) kelas from (select slug from situs.buku union select 'osn-sma') s) x where x.kelas is not null),
+    'daftar_pesanan', (select coalesce(jsonb_agg(jsonb_build_object('no', p.no, 'buku', p.buku, 'kelas', p.kelas, 'harga', p.harga) order by p.no), '[]'::jsonb)
+      from situs.pesanan p where p.id = u and p.status = 'menunggu'),
+    -- the first book once more in the form that pages from before several books read
     'kelas', k,
-    'sampai', (select situs.ms(m.sampai) from situs.keanggotaan m where m.id = u),
+    'sampai', (select situs.ms(m.sampai) from situs.keanggotaan m where m.id = u and m.buku = 'osn-sma'),
     'pengelola', exists (select 1 from situs.pengelola p where p.id = u),
-    'pesanan', (select jsonb_build_object('no', p.no, 'kelas', p.kelas, 'harga', p.harga) from situs.pesanan p where p.id = u and p.status = 'menunggu'),
+    'pesanan', (select jsonb_build_object('no', p.no, 'kelas', p.kelas, 'harga', p.harga) from situs.pesanan p where p.id = u and p.buku = 'osn-sma' and p.status = 'menunggu'),
     'k3', (select nilai from situs.kunci_isi where nama = 'k3'),
     'k2', case when k is not null then (select nilai from situs.kunci_isi where nama = 'k2') end,
     'k1', case when k = 1 then (select nilai from situs.kunci_isi where nama = 'k1') end));
@@ -172,17 +206,20 @@ begin
   where id = u;
 end $$;
 
--- An order for the book. The price comes from the settings, never from the browser.
-create or replace function public.pesan_kelas(kelas integer) returns jsonb language plpgsql security definer set search_path = '' as $$
+-- An order for a book. The price comes from the settings, never from the browser.
+drop function if exists public.pesan_kelas(integer);
+create or replace function public.pesan_kelas(kelas integer, slug_buku text default 'osn-sma') returns jsonb language plpgsql security definer set search_path = '' as $$
 declare u uuid := situs.saya(); h integer; n bigint;
 begin
   if pesan_kelas.kelas is null or pesan_kelas.kelas not in (1, 2) then raise exception 'kelas'; end if;
-  if situs.kelas(u) <= pesan_kelas.kelas then raise exception 'sudah punya'; end if;
-  select (nilai ->> pesan_kelas.kelas::text)::integer into h from situs.pengaturan where kunci = 'harga';
-  insert into situs.pesanan as p (id, kelas, harga) values (u, pesan_kelas.kelas, coalesce(h, 0))
-  on conflict (id) where status = 'menunggu' do update set kelas = excluded.kelas, harga = excluded.harga, dibuat = now()
+  if situs.kelas(u, slug_buku) <= pesan_kelas.kelas then raise exception 'sudah punya'; end if;
+  select (b.harga ->> pesan_kelas.kelas::text)::integer into h from situs.buku b where b.slug = slug_buku;
+  if h is null and slug_buku = 'osn-sma' then select (nilai ->> pesan_kelas.kelas::text)::integer into h from situs.pengaturan where kunci = 'harga'; end if;
+  if h is null then raise exception 'buku'; end if;
+  insert into situs.pesanan as p (id, buku, kelas, harga) values (u, slug_buku, pesan_kelas.kelas, h)
+  on conflict (id, buku) where status = 'menunggu' do update set kelas = excluded.kelas, harga = excluded.harga, dibuat = now()
   returning p.no into n;
-  return jsonb_build_object('no', n, 'kelas', pesan_kelas.kelas, 'harga', coalesce(h, 0));
+  return jsonb_build_object('no', n, 'buku', slug_buku, 'kelas', pesan_kelas.kelas, 'harga', h);
 end $$;
 
 -- ------------------------------------------------------------------ official contests
@@ -262,6 +299,17 @@ begin
       from situs.nilai(s) n join situs.anggota a on a.id = n.id));
 end $$;
 
+-- contests the caller took part in, for the account page; the score once the results are out
+create or replace function public.kontes_riwayat() returns jsonb language plpgsql stable security definer set search_path = '' as $$
+declare u uuid := situs.saya();
+begin
+  return (select coalesce(jsonb_agg(jsonb_build_object('slug', k.slug, 'nama', k.nama, 'mulai', situs.ms(i.mulai), 'hasil', situs.ms(k.hasil),
+      'nilai', n.nilai, 'maks', n.maks) order by i.mulai desc), '[]'::jsonb)
+    from situs.ikut i join situs.kontes k on k.slug = i.slug
+    left join lateral (select x.nilai, x.maks from situs.nilai(k.slug) x where now() >= k.hasil and x.id = u) n on true
+    where i.id = u);
+end $$;
+
 -- ------------------------------------------------------------------ site manager (kelola.html)
 create or replace function public.kelola_anggota(cari text default '', mulai integer default 0) returns jsonb language plpgsql stable security definer set search_path = '' as $$
 declare c text := lower(situs.rapi(cari, 80));
@@ -269,26 +317,29 @@ begin
   perform situs.wajib_pengelola();
   return jsonb_build_object(
     'jumlah', (select count(*) from situs.anggota),
-    'pesanan', (select coalesce(jsonb_agg(jsonb_build_object('no', p.no, 'id', p.id, 'kelas', p.kelas, 'harga', p.harga, 'dibuat', situs.ms(p.dibuat),
+    'buku', (select coalesce(jsonb_agg(jsonb_build_object('slug', b.slug, 'judul', b.judul) order by b.judul), '[]'::jsonb) from situs.buku b),
+    'pesanan', (select coalesce(jsonb_agg(jsonb_build_object('no', p.no, 'id', p.id, 'buku', p.buku, 'kelas', p.kelas, 'harga', p.harga, 'dibuat', situs.ms(p.dibuat),
         'nama', a.nama, 'sekolah', a.sekolah, 'wa', a.wa, 'email', us.email) order by p.no), '[]'::jsonb)
       from situs.pesanan p join situs.anggota a on a.id = p.id join auth.users us on us.id = p.id where p.status = 'menunggu'),
     'anggota', (select coalesce(jsonb_agg(to_jsonb(x) order by x.dibuat desc), '[]'::jsonb) from (
-      select a.id, a.nama, a.peran, a.sekolah, a.provinsi, a.wa, us.email, situs.ms(a.dibuat) dibuat, m.kelas, situs.ms(m.sampai) sampai
-      from situs.anggota a join auth.users us on us.id = a.id left join situs.keanggotaan m on m.id = a.id
+      select a.id, a.nama, a.peran, a.sekolah, a.provinsi, a.wa, us.email, situs.ms(a.dibuat) dibuat, m.kelas, situs.ms(m.sampai) sampai,
+        (select coalesce(jsonb_object_agg(z.buku, jsonb_build_object('kelas', z.kelas, 'sampai', situs.ms(z.sampai))), '{}'::jsonb) from situs.keanggotaan z where z.id = a.id) punya
+      from situs.anggota a join auth.users us on us.id = a.id left join situs.keanggotaan m on m.id = a.id and m.buku = 'osn-sma'
       where c = '' or strpos(lower(concat_ws(' ', a.nama, a.sekolah, a.provinsi, a.wa, us.email)), c) > 0
       order by a.dibuat desc limit 50 offset greatest(kelola_anggota.mulai, 0)) x));
 end $$;
 
 -- kelas 1 or 2 gives the membership (until `sampai`, or for life), null takes it away
-create or replace function public.kelola_kelas(anggota uuid, kelas integer, sampai timestamptz default null) returns void language plpgsql security definer set search_path = '' as $$
+drop function if exists public.kelola_kelas(uuid, integer, timestamptz);
+create or replace function public.kelola_kelas(anggota uuid, kelas integer, sampai timestamptz default null, slug_buku text default 'osn-sma') returns void language plpgsql security definer set search_path = '' as $$
 declare p uuid := situs.wajib_pengelola();
 begin
   if kelola_kelas.kelas is null then
-    delete from situs.keanggotaan m where m.id = kelola_kelas.anggota;
+    delete from situs.keanggotaan m where m.id = kelola_kelas.anggota and m.buku = slug_buku;
   else
-    insert into situs.keanggotaan (id, kelas, sampai, oleh) values (kelola_kelas.anggota, kelola_kelas.kelas, kelola_kelas.sampai, p)
+    insert into situs.keanggotaan (id, buku, kelas, sampai, oleh) values (kelola_kelas.anggota, slug_buku, kelola_kelas.kelas, kelola_kelas.sampai, p)
     on conflict on constraint keanggotaan_pkey do update set kelas = excluded.kelas, sampai = excluded.sampai, oleh = excluded.oleh, sejak = now();
-    update situs.pesanan o set status = 'aktif', diproses = now() where o.id = kelola_kelas.anggota and o.status = 'menunggu';
+    update situs.pesanan o set status = 'aktif', diproses = now() where o.id = kelola_kelas.anggota and o.buku = slug_buku and o.status = 'menunggu';
   end if;
 end $$;
 
@@ -335,6 +386,9 @@ declare k jsonb; n integer := 0;
 begin
   insert into situs.pengaturan (kunci, nilai) select key, value from jsonb_each(data -> 'pengaturan')
   on conflict (kunci) do update set nilai = excluded.nilai;
+  insert into situs.buku (slug, judul, harga)
+  select x.slug, x.judul, x.harga from jsonb_to_recordset(coalesce(data -> 'buku', '[]'::jsonb)) x (slug text, judul text, harga jsonb)
+  on conflict (slug) do update set judul = excluded.judul, harga = excluded.harga;
   for k in select * from jsonb_array_elements(data -> 'kontes') loop
     insert into situs.kontes (slug, nama, mulai, selesai, hasil, durasi, medali)
     values (k ->> 'slug', k ->> 'nama', to_timestamp((k ->> 'mulai')::numeric / 1000), to_timestamp((k ->> 'selesai')::numeric / 1000),

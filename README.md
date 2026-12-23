@@ -203,7 +203,7 @@ still build the site. A changed figure shows a placeholder until LaTeX builds it
 
 | Path | Role |
 |---|---|
-| `content/osn-sma/book.yml` | Book title and description shown on the site |
+| `content/osn-sma/book.yml` | Book title and description shown on the site; price, free chapters and cover per book: see "More than one book" in `docs/server.md` |
 | `content/osn-sma/buku/` | The book source (LuaLaTeX) |
 | `scripts/build.js` | Builds `dist/`: pages, search index, encrypted solutions and PDF |
 | `scripts/lib/osnbook.js` | Reads the book: outline, numbering, labels, latihan, hints, solutions |

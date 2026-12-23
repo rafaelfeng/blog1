@@ -1,11 +1,11 @@
 // Paid book classes, verified by hand (site.yml -> jual; scripts/lib/kelas.js).
 //
-// - Placeholders <div class="kunci-kelas" data-kelas="2" data-src="kelas/<buku>/<bab>/latihan.json"
+// - Placeholders <div class="kunci-kelas" data-kelas="2" data-buku="<buku>" data-src="kelas/<buku>/<bab>/latihan.json"
 //   data-key="soal-1-1" data-field="statement"> are filled with the decrypted content when
 //   the logged-in account has the key of that class (akun.js).
 // - Book PDFs ([data-pdf-src]) are decrypted in the browser and every page is stamped
 //   with the reader's name, school, email and account ID (pdf-lib) before the download.
-// - The account page (akun.html) and the order form (beli.html), which opens WhatsApp
+// - The order form (beli.html) of a site without a server, which opens WhatsApp
 //   with the order filled in; the payment is checked and the account made by hand.
 (function () {
   'use strict';
@@ -15,8 +15,9 @@
   function $all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var NAMA = { 1: 'Kelas 1', 2: 'Kelas 2' };
-  // Kelas 1 may open everything of Kelas 2
-  function allowed(k) { var mine = Akun.kelas(); return !!mine && mine <= k; }
+  // Kelas 1 may open everything of Kelas 2 of the same book
+  function allowed(k, buku) { var mine = Akun.kelas(buku); return !!mine && mine <= k; }
+  function bukuOf(x) { return x.getAttribute('data-buku') || document.body.getAttribute('data-book') || ''; }
 
   // ---------------------------------------------------------------- paid content
   // Encrypted files are always checked with the server (cache: 'no-cache', a cheap 304 when
@@ -28,7 +29,7 @@
     return fetch(ROOT + src, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
   function openSrc(src) {
-    return Promise.all([Akun.key('k2'), getEnc(src)]).then(function (x) { return Akun.decryptText(x[0], x[1]); });
+    return Promise.all([Akun.key('k2', src.split('/')[1]), getEnc(src)]).then(function (x) { return Akun.decryptText(x[0], x[1]); });
   }
   function fetchSrc(src) {
     if (!cache[src]) {
@@ -48,29 +49,33 @@
     div.innerHTML = String(html || '').replace(/\{\{ROOT\}\}/g, ROOT);
     el.replaceWith.apply(el, Array.prototype.slice.call(div.childNodes));
   }
-  function fillPlaceholders() {
+  // akar: a part of the page that was added later (latihan.js); without it the whole page
+  function fillPlaceholders(akar) {
     var jobs = [];
     var hintKey = null;
-    $all('.kunci-kelas[data-src]').forEach(function (el) {
+    $all('.kunci-kelas[data-src]', akar).forEach(function (el) {
       var k = Number(el.getAttribute('data-kelas'));
       var src = el.getAttribute('data-src'), key = el.getAttribute('data-key'), field = el.getAttribute('data-field');
       if (field === 'statement' && !hintKey) hintKey = { src: src, key: key };
-      if (!allowed(k)) return;
+      if (!allowed(k, bukuOf(el))) return;
       var p = el.querySelector('p');
+      el.classList.add('sk'); p.textContent = 'Memuat…'; // not the invitation to buy it
       jobs.push(fetchSrc(src).then(function (data) {
         var html = data;
         if (key) { var x = data[key]; html = field ? x && x[field] : x; }
         fill(el, html == null ? '' : html);
-      }, function (e) {
+      }).catch(function (e) {
+        el.classList.remove('sk');
         delete cache[src];
         // a failed download (offline, a deploy in progress) is not a reason to log out
         if (e && e.name === 'OperationError') { if (Akun.get()) { Akun.stale(); if (p) p.textContent = 'Isi belum bisa dibuka karena situs sedang diperbarui. Muat ulang dalam 1–2 menit.'; } }
         else if (p) p.textContent = 'Isi belum bisa dimuat (koneksi terputus?). Muat ulang halaman untuk mencoba lagi.';
       }));
     });
+    if (akar) return Promise.all(jobs);
     // hints of a problem page (in the same latihan.json as its statement)
     var hb = $('[data-paid-hints]');
-    if (hb && hintKey && allowed(2)) {
+    if (hb && hintKey && allowed(2, bukuOf(document.body))) {
       jobs.push(fetchSrc(hintKey.src).then(function (data) {
         var hints = (data[hintKey.key] || {}).hints || [];
         if (!hints.length) return;
@@ -91,7 +96,7 @@
     }
     // print pages: hints of paid problems
     $all('[data-paid-hint-of]').forEach(function (x) {
-      if (!allowed(2)) return;
+      if (!allowed(2, bukuOf(document.body))) return;
       jobs.push(fetchSrc(x.getAttribute('data-src')).then(function (data) {
         var hints = (data[x.getAttribute('data-paid-hint-of')] || {}).hints || [];
         if (!hints.length) return;
@@ -131,17 +136,17 @@
   }
   function bindPdfButtons() {
     $all('[data-pdf-src]').forEach(function (b) {
-      var k = Number(b.getAttribute('data-kelas'));
+      var k = Number(b.getAttribute('data-kelas')), buku = bukuOf(b);
       var a = Akun.get();
-      if (b.hasAttribute('data-only-allowed')) b.hidden = !allowed(k);
+      if (b.hasAttribute('data-only-allowed')) b.hidden = !allowed(k, buku);
       b.addEventListener('click', function () {
         if (!Akun.get()) { location.href = ROOT + 'login.html?next=' + encodeURIComponent(location.pathname); return; }
-        if (!allowed(k)) { location.href = ROOT + 'beli.html?kelas=' + k; return; }
+        if (!allowed(k, buku)) { location.href = ROOT + (b.getAttribute('data-beli') || 'beli.html') + '?kelas=' + k; return; }
         a = Akun.get();
         var label = b.textContent;
         b.disabled = true; b.textContent = 'Mengunduh…';
         var openPdf = function () {
-          return Promise.all([Akun.key(k === 1 ? 'k1' : 'k2'), fetch(b.getAttribute('data-pdf-src'), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch(function (e) { e.stage = 'net'; throw e; })])
+          return Promise.all([Akun.key(k === 1 ? 'k1' : 'k2', buku), fetch(b.getAttribute('data-pdf-src'), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch(function (e) { e.stage = 'net'; throw e; })])
             .then(function (res) {
               var buf = new Uint8Array(res[1]);
               return crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12), additionalData: new TextEncoder().encode(b.getAttribute('data-aad')) }, res[0], buf.slice(12));
@@ -175,20 +180,6 @@
           .then(function () { b.disabled = false; });
       });
     });
-  }
-
-  // ---------------------------------------------------------------- account page
-  function accountPage() {
-    var box = $('[data-akun-status]');
-    if (!box) return;
-    var a = Akun.get();
-    $all('[data-akun-in]').forEach(function (x) { x.hidden = !a; });
-    $all('[data-akun-out]').forEach(function (x) { x.hidden = !!a; });
-    if (!a) return;
-    var rows = [['Nama', a.nama], ['Sekolah', a.sekolah], ['Email', a.email], ['Nama pengguna', a.server ? '' : a.u], ['Kelas', a.peran === 'guru' ? 'Guru (Kelas 1)' : (NAMA[a.kelas] || 'Anggota (gratis)') + (a.sampai ? ', sampai ' + new Date(a.sampai).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : '')], ['ID tanda air', a.id]]
-      .filter(function (r) { return r[1]; });
-    box.innerHTML = '<dl class="akun-dl">' + rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
-      '<p class="muted">' + (!a.kelas ? 'Bank soal, solusinya, dan kontes terbuka untukmu.' : a.kelas === 1 ? 'Anda dapat membuka materi, soal, petunjuk, jawaban, dan penyelesaian.' : 'Anda dapat membuka materi, soal, dan petunjuk. Jawaban dan penyelesaian ada di Kelas 1.') + '</p>';
   }
 
   // ---------------------------------------------------------------- order form
@@ -247,8 +238,8 @@
     var me = Akun.get(), sudah = $('[data-beli-sudah]');
     if (me && sudah) {
       sudah.hidden = false;
-      sudah.innerHTML = 'Anda sudah masuk sebagai <strong>' + esc(me.nama || me.u) + '</strong> (' + esc(Akun.label()) + ').' +
-        (me.kelas === 1 ? ' Akun Anda sudah membuka semua isi buku. <a href="' + ROOT + 'akun.html">Buka akun</a>' : ' Ingin naik ke Kelas 1? Pilih Kelas 1 dan tulis nama pengguna Anda di catatan.');
+      sudah.innerHTML = 'Anda sudah masuk sebagai <strong>' + esc(me.nama || me.u) + '</strong>.' +
+        (Akun.kelas(cfg.slug) === 1 ? ' Akun Anda sudah membuka semua isi buku. <a href="' + ROOT + 'akun.html">Buka akun</a>' : ' Ingin naik ke Kelas 1? Pilih Kelas 1 dan tulis nama pengguna Anda di catatan.');
     }
 
     function check(input, ok) {
@@ -297,7 +288,7 @@
         'Kota / provinsi: ' + f.kota.value.trim(),
         'Saya: ' + f.peran.value,
       ];
-      if (me) lines.push('Akun sekarang: ' + (me.u || '') + ' (' + Akun.label() + ')');
+      if (me) lines.push('Akun sekarang: ' + (me.u || ''));
       if (f.catatan.value.trim()) lines.push('Catatan: ' + f.catatan.value.trim());
       lines.push('', 'Sudah transfer ' + rupiah(harga) + ' ke ' + rek.bank + ' ' + rek.nomor + ' a.n. ' + rek.nama + '. Bukti transfer saya lampirkan.');
       message = lines.join('\n');
@@ -316,13 +307,13 @@
   }
 
   function updateNav() {
-    var a = Akun.get();
-    $all('[data-beli-nav]').forEach(function (x) { x.hidden = !!(a && a.kelas === 1); });
+    // data-beli-nav has the slug when the site sells one book
+    $all('[data-beli-nav]').forEach(function (x) { x.hidden = !!x.getAttribute('data-beli-nav') && allowed(1, x.getAttribute('data-beli-nav')); });
+    $all('[data-kunci-bab]').forEach(function (x) { x.hidden = allowed(2, bukuOf(x)); });
   }
 
   updateNav();
-  accountPage();
   buyPage();
   bindPdfButtons();
-  window.PBKelas = { ready: fillPlaceholders() };
+  window.PBKelas = { ready: fillPlaceholders(), isi: fillPlaceholders };
 })();

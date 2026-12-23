@@ -14,9 +14,20 @@
 //
 // Each account (content/akun/pembeli.yml, made in the editor, and the TEACHERS secret)
 // gets the keys of its class wrapped with its password; see scripts/lib/akun.js.
+// Every book has its own keys and its own price. The first book (BUKU_LAMA) uses the keys k1 and
+// k2 as they are, because accounts and orders from before there were several books belong to it;
+// the keys of the other books are derived from `induk`, which no account ever gets (kunciBuku).
+// A book's book.yml can set `harga: {1: .., 2: ..}`, `gratis: [chapter slugs]` and `jual: false`
+// (the whole book is free); what it leaves out comes from site.yml.
 // The public pages keep the structure (chapter list, section titles, problem numbers,
 // levels, sources) with placeholders that src/assets/js/kelas.js fills in after login.
 'use strict';
+
+const { createHash } = require('crypto');
+const cry = require('./crypto');
+
+// also in supabase/skema.sql and src/assets/js/akun.js
+const BUKU_LAMA = 'osn-sma';
 
 const NAMA = { 1: 'Kelas 1', 2: 'Kelas 2' };
 
@@ -32,6 +43,26 @@ function config(site) {
   };
 }
 
+// price and free chapters of one book
+function configBuku(site, meta) {
+  const s = config(site);
+  const h = meta.harga || {};
+  return {
+    aktif: s.aktif && meta.jual !== false,
+    gratis: meta.gratis ? new Set([].concat(meta.gratis)) : s.gratis,
+    harga: { 1: Number(h[1] || s.harga[1]), 2: Number(h[2] || s.harga[2]) },
+  };
+}
+
+// { k1, k2 } of a book. keys: the content keys of the site (crypto.js makeContentKey); the same
+// derivation is in supabase/skema.sql (situs.kunci_buku)
+async function kunciBuku(slug, keys) {
+  if (slug === BUKU_LAMA) return { k1: keys.k1, k2: keys.k2 };
+  if (!keys.induk) throw new Error(`book "${slug}": the server has no key for more than one book. Run supabase/skema.sql again (docs/server.md).`);
+  const turun = (n) => cry.makeContentKey(createHash('sha256').update(`${keys.induk}:${n}:${slug}`).digest('base64'));
+  return { k1: await turun('k1'), k2: await turun('k2') };
+}
+
 // "085959651193" or "6285959651193" -> "6285959651193" (for wa.me links)
 function waNumber(s) {
   const d = String(s || '').replace(/\D/g, '');
@@ -40,19 +71,20 @@ function waNumber(s) {
 
 // placeholder shown until (and unless) the reader's class allows the content
 function lock(kelas, src, opts = {}) {
-  const attrs = [`data-kelas="${kelas}"`, `data-src="${src}"`];
+  const attrs = [`data-kelas="${kelas}"`, `data-buku="${opts.buku}"`, `data-src="${src}"`];
   if (opts.key) attrs.push(`data-key="${opts.key}"`);
   if (opts.field) attrs.push(`data-field="${opts.field}"`);
   const what = opts.what || 'Isi ini';
-  if (opts.server) return `<div class="kunci-kelas" ${attrs.join(' ')}><p><strong>${what} untuk anggota buku (${NAMA[kelas]}${kelas > 1 ? ' atau Kelas 1' : ''}).</strong> <a href="{{ROOT}}beli.html">Lihat keanggotaan</a> · <a href="{{ROOT}}login.html" data-login-return>Masuk</a></p></div>`;
-  return `<div class="kunci-kelas" ${attrs.join(' ')}><p><strong>${what} untuk pemilik buku (${NAMA[kelas]}${kelas > 1 ? ' atau Kelas 1' : ''}).</strong> <a href="{{ROOT}}beli.html">Beli</a> · <a href="{{ROOT}}login.html" data-login-return>Masuk</a></p></div>`;
+  if (opts.server) return `<div class="kunci-kelas" ${attrs.join(' ')}><p><strong>${what} untuk anggota buku (${NAMA[kelas]}${kelas > 1 ? ' atau Kelas 1' : ''}).</strong> <span class="kunci-aksi"><a href="{{ROOT}}${opts.beli}">Lihat keanggotaan</a><span data-lock-out> · <a href="{{ROOT}}login.html" data-login-return>Masuk</a></span></span></p></div>`;
+  return `<div class="kunci-kelas" ${attrs.join(' ')}><p><strong>${what} untuk pemilik buku (${NAMA[kelas]}${kelas > 1 ? ' atau Kelas 1' : ''}).</strong> <span class="kunci-aksi"><a href="{{ROOT}}${opts.beli}">Beli</a><span data-lock-out> · <a href="{{ROOT}}login.html" data-login-return>Masuk</a></span></span></p></div>`;
 }
 
 // Called per book before solutions are encrypted. Replaces paid content with placeholders
 // and returns the encrypted files to publish ([{ rel, data }]), or null when selling is off.
 async function splitBook(book, site, k2, encryptText) {
-  const cfg = config(site);
+  const cfg = book.jual;
   if (!cfg.aktif) return null;
+  const umum = { buku: book.slug, beli: urlBeli(site, book.slug), server: !!site.server };
   const files = [];
   const put = async (rel, value) => {
     const text = typeof value === 'string' ? value : JSON.stringify(value);
@@ -65,7 +97,7 @@ async function splitBook(book, site, k2, encryptText) {
     if (c.materiHtml) {
       const rel = `kelas/${book.slug}/${c.slug}/materi.json`;
       await put(rel, c.materiHtml);
-      c.materiHtml = lock(2, rel, { what: 'Materi bab ini', server: !!site.server });
+      c.materiHtml = lock(2, rel, { ...umum, what: 'Materi bab ini' });
     }
     const rel = `kelas/${book.slug}/${c.slug}/latihan.json`;
     const latihan = {};
@@ -74,7 +106,7 @@ async function splitBook(book, site, k2, encryptText) {
       p.paid = true;
       p.hintCount = p.hintsHtml.length;
       p.paidSrc = rel;
-      p.statementHtml = lock(2, rel, { key: p.slug, field: 'statement', what: 'Soal ini', server: !!site.server });
+      p.statementHtml = lock(2, rel, { key: p.slug, field: 'statement', what: 'Soal ini', ...umum });
       p.hintsHtml = [];
       p.answers = []; // the answer check would leak short answers (Kelas 1 content)
     }
@@ -83,7 +115,12 @@ async function splitBook(book, site, k2, encryptText) {
   return files;
 }
 
+// Addresses of the pages about a book. With one book they are buku.html and beli.html; with more,
+// those two list every book and each book has its own pages.
+const urlBuku = (site, slug) => (site.banyakBuku ? `buku-${slug}.html` : 'buku.html');
+const urlBeli = (site, slug) => (site.banyakBuku ? `beli-${slug}.html` : 'beli.html');
+
 // PDF editions and the key that opens them
 const PDF_KELAS = { 'buku-guru.pdf': 1, 'buku-siswa.pdf': 2 };
 
-module.exports = { config, lock, splitBook, waNumber, PDF_KELAS, NAMA };
+module.exports = { BUKU_LAMA, config, configBuku, kunciBuku, urlBuku, urlBeli, lock, splitBook, waNumber, PDF_KELAS, NAMA };
