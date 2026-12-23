@@ -19,7 +19,8 @@
   function gagal(e) { bilang(D.pesan(e), 'no'); }
   function lakukan(nama, isi, lapor) { return S.rpc(nama, isi).then(function () { return muat(); }).then(function () { bilang(lapor, 'ok'); }).catch(gagal); }
   function siapa(x) { return [el('strong', x.nama || 'Akun sudah dihapus'), x.email ? ' ' + x.email : '', x.sekolah ? ', ' + x.sekolah : '']; }
-  function soal(id, no) { return el('a', id, { href: 'bank/' + encodeURIComponent(id) + '/index.html#' + (no ? 'komentar-' + no : 'diskusi') }); }
+  // "~12" is a topic that a member started
+  function soal(id, no) { return el('a', id.charAt(0) === '~' ? 'Topik forum ' + id.slice(1) : id, { href: (id.charAt(0) === '~' ? 'forum/index.html?t=' + encodeURIComponent(id) + '#' : 'bank/' + encodeURIComponent(id) + '/index.html#') + (no ? 'komentar-' + no : 'diskusi') }); }
 
   function laporan(l) {
     var jawab = el('input', null, { type: 'text', maxlength: 500, value: l.tanggapan, 'aria-label': 'Tanggapan untuk pelapor', placeholder: 'Tanggapan untuk pelapor (boleh kosong)' });
