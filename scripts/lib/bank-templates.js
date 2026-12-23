@@ -8,6 +8,7 @@ const Bank = require('./bank');
 const Terjemah = require('./terjemah');
 const Diskusi = require('./diskusi-templates');
 const Daftar = require('../../src/assets/js/daftar');
+const Belajar = require('./belajar-templates');
 
 const JENIS_NAMA = { isian: 'Isian', uraian: 'Uraian', 'pilihan-ganda': 'Pilihan ganda' };
 const BAHASA_NAMA = { id: 'Bahasa Indonesia', en: 'Bahasa Inggris' };
@@ -96,7 +97,7 @@ function bankIndexPage({ site, tax, items, awal = [] }) {
     <script type="application/json" data-bank-names>${JSON.stringify({ t: topicNames, b: bidangNames, tb: topicBidang, j: JENIS_NAMA, bh: BAHASA_NAMA, s: TINGKAT })}</script>
     <script src="${rel}assets/js/daftar.js"></script>
     <script src="${rel}assets/js/bank-list.js"></script>`;
-  return layout({ site, rel, title: 'Cari soal', nav: 'koleksi', bodyClass: 'tool-page bank-page clean', body, wide: true });
+  return layout({ site, rel, title: 'Cari soal', nav: 'koleksi', bodyClass: 'tool-page bank-page clean', body: (site.rencana ? Belajar.gaya(rel) : '') + body, wide: true, skrip: site.rencana ? ['soal-saya.js'] : [] });
 }
 
 function attributionBox(s) {
@@ -155,6 +156,7 @@ function bankProblemPage({ site, tax, p, book, chapters }) {
         <h1 class="bk-problem-title">${e(s.label)}</h1>
         <div class="bank-meta">${tingkatBadge(k, tax)}${facts}</div>
         ${topicChips ? `<div class="bank-topics">${topicChips}</div>` : ''}
+        ${site.rencana ? Belajar.tombolSimpan(p.pageId) : ''}
       </div>
       ${langSwitch}
       <div class="soal-statement protectable" data-lang-pane="id">${p.statementHtml}</div>
@@ -178,12 +180,13 @@ function bankProblemPage({ site, tax, p, book, chapters }) {
       ${babLinks.length ? `<p class="bank-babs">Materi terkait di buku: ${babLinks.join(' · ')}</p>` : ''}
       ${s.diskusi ? `<p class="bank-diskusi"><a class="btn btn-ghost" href="${e(s.diskusi)}" rel="noopener" target="_blank">${/artofproblemsolving\.com/.test(s.diskusi) ? 'Diskusi soal ini di AoPS' : 'Diskusi soal ini'} ›</a></p>` : ''}
       ${attributionBox(s)}
+      ${site.rencana ? Belajar.panelSoal(p.pageId, rel) : ''}
       <div class="problem-actions"><button type="button" class="btn btn-ghost" data-mark-done>Tandai sudah dikerjakan</button></div>
       ${Diskusi.tombolLapor(site)}
       ${paketNav}
     </article>
     ${Diskusi.diskusi({ site, rel, id: p.meta.id })}`;
-  return layout({ site, rel, title: s.label, nav: 'koleksi', bodyClass: 'problem-page bank-problem-page clean', body, skrip: site.server ? ['diskusi.js'] : [] });
+  return layout({ site, rel, title: s.label, nav: 'koleksi', bodyClass: 'problem-page bank-problem-page clean', body, skrip: [...(site.rencana ? ['soal-saya.js'] : []), ...(site.server ? ['diskusi.js'] : [])] });
 }
 
 const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];

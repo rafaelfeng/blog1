@@ -12,6 +12,7 @@ const e = (x) => escapeHtml(x === undefined || x === null ? '' : String(x));
 const { layout, stars } = require('./templates');
 const Logos = require('./logos');
 const Bank = require('./bank');
+const Belajar = require('./belajar-templates');
 
 const JENIS_NAMA = { isian: 'Isian', uraian: 'Uraian', 'pilihan-ganda': 'Pilihan ganda' };
 
@@ -121,7 +122,7 @@ function paketPage({ site, set, comp, tax, near = {} }) {
     ${near.lalu || near.nanti ? `<nav class="ps-near" aria-label="Naskah lain">${[['lalu', 'Sebelumnya'], ['nanti', 'Berikutnya']].filter(([k]) => near[k]).map(([k, t]) => `<a class="ps-near-${k}" href="../${e(near[k].key)}/index.html"><span>${t}</span><strong>${e([near[k].k, near[k].y, near[k].jenjangNama, near[k].r].filter(Boolean).join(' '))}</strong></a>`).join('')}</nav>` : ''}
     ${copyrightBox(sourcesOf(set.list), site)}
     <script src="${rel}assets/js/paket.js"></script>`;
-  return layout({ site, rel, title, bodyClass: 'tool-page bank-page paket-do clean', body });
+  return layout({ site, rel, title, bodyClass: 'tool-page bank-page paket-do clean', body: (site.rencana ? Belajar.gaya(rel) : '') + body, skrip: site.rencana ? ['soal-saya.js'] : [] });
 }
 
 // ------------------------------------------------------------------ printable pages
@@ -242,7 +243,7 @@ function latihanPage({ site, tax, reg, items }) {
     </section>
     <script type="application/json" data-lt-names>${JSON.stringify({ j: JENIS_NAMA, org: site.organization || site.title })}</script>
     <script src="${rel}assets/js/daftar.js"></script><script src="${rel}assets/js/paket.js"></script>`;
-  return layout({ site, rel, title: 'Buat latihan', nav: 'latihan', bodyClass: 'tool-page bank-page paket-do clean', body });
+  return layout({ site, rel, title: 'Buat latihan', nav: 'latihan', bodyClass: 'tool-page bank-page paket-do clean', body: (site.rencana ? Belajar.gaya(rel) : '') + body, skrip: site.rencana ? ['soal-saya.js'] : [] });
 }
 // filled in the browser from the ids in the address (paket.js)
 function latihanPrintPage({ site }) {
