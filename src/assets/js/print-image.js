@@ -409,7 +409,7 @@
   function isiRuang(p) {
     var ruang = p.body.querySelectorAll('.pp-ruang'), akhir = p.body.lastElementChild;
     if (!ruang.length) return;
-    var tambah = Math.floor((sisa(p, akhir) - akhir.offsetHeight) / ruang.length / 26) * 26; // whole squares
+    var tambah = Math.floor((sisa(p, akhir) - akhir.offsetHeight) / ruang.length);
     if (tambah > 0) Array.prototype.forEach.call(ruang, function (r) { r.style.height = r.offsetHeight + tambah + 'px'; });
   }
 
