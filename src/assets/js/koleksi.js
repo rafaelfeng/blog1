@@ -18,6 +18,7 @@
           li.hidden = !ok;
           if (ok) n++;
         });
+        all('.kl-nanti', g).forEach(function (x) { x.hidden = !x.querySelector('[data-kl]:not([hidden])'); });
         g.hidden = !n;
         shown += n;
       });
@@ -37,9 +38,13 @@
 
   var solved = {};
   try { solved = JSON.parse(localStorage.getItem('pb.solved') || '{}'); } catch (e) {}
-  all('.kk-rounds [data-ids]').forEach(function (li) {
+  all('.kk-level [data-ids]').forEach(function (li) {
     var ids = li.getAttribute('data-ids').split(',');
     var done = ids.filter(function (id) { return solved['bank-' + id]; }).length;
-    if (done) li.querySelector('.kl-note').textContent = done + ' dari ' + ids.length + ' soal selesai';
+    if (!done) return;
+    var bar = li.querySelector('.kl-bar');
+    li.querySelector('.kl-note').textContent = bar ? done + '/' + ids.length + ' selesai' : done + ' dari ' + ids.length + ' soal selesai';
+    li.classList.toggle('is-done', done === ids.length);
+    if (bar) { bar.hidden = false; bar.firstChild.style.width = Math.round(100 * done / ids.length) + '%'; }
   });
 })();

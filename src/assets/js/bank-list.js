@@ -200,6 +200,7 @@
       if (!current.length) list.appendChild(el('li', 'bk-empty', 'Tidak ada soal yang cocok. Coba hapus salah satu filter.'));
       page();
     }
+    acakBtn.disabled = !current.length;
     save(push);
   }
 
@@ -255,6 +256,13 @@
     if (k === 'q') search.value = '';
     apply(true);
   });
+  // a random problem from the current filters, one that is not marked done if there is any left
+  function acak() {
+    var baru = current.filter(function (d) { return !solved['bank-' + d.id]; }), dari = baru.length ? baru : current;
+    return dari.length ? dari[Math.floor(Math.random() * dari.length)].id + '/index.html' : '';
+  }
+  var acakBtn = root.querySelector('[data-bank-acak]');
+  acakBtn.addEventListener('click', function () { var u = acak(); if (u) location.href = u; });
   var timer;
   search.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { state.q = search.value.trim(); apply(false); }, 180); });
   sortSel.addEventListener('change', function () { state.o = sortSel.value; apply(true); });
@@ -276,6 +284,9 @@
     sets.sort(function (a, b) { return (b.y || 0) - (a.y || 0) || String(a.k).localeCompare(String(b.k)) || String(a.r).localeCompare(String(b.r)); });
     // old links (?g1=&g2=, ?n=) still open the list
     load();
+    var mauAcak = new URLSearchParams(location.search).get('acak');
     apply(false);
+    // bank/index.html?acak=1 (front page) goes straight to a problem
+    if (mauAcak && acak()) location.replace(acak());
   });
 })();
