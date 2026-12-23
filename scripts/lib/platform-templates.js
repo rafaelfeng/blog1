@@ -8,6 +8,8 @@ const { layout, stars } = require('./templates');
 const { tanggalPanjang } = require('./bank-templates');
 const Logos = require('./logos');
 const Bank = require('./bank');
+const Sudut = require('../../src/assets/js/sudut-keliling');
+const { grafikTahun } = require('./koleksi-templates');
 
 const fmt = (n) => Number(n).toLocaleString('id-ID');
 const BIDANG_KET = {
@@ -16,19 +18,28 @@ const BIDANG_KET = {
 };
 const years = (c) => (c.tahun ? (c.tahun[0] === c.tahun[1] ? `${c.tahun[0]}` : `${c.tahun[0]}–${c.tahun[1]}`) : '');
 
-// the sheet beside the title: today's problem, else this week's
-function sheet(site) {
+// today's problem and this week's, one sheet each
+function sheets(site) {
   if (!site.harian) return '';
   const { now, byId } = site.harian;
-  const entry = [['Soal hari ini', now.hari], ['Soal pekan ini', now.pekan]].find(([, x]) => x && byId.get(x.id));
-  if (!entry) return '';
-  const p = byId.get(entry[1].id);
-  return `<article class="ld-sheet">
-        <header><h2>${entry[0]}</h2><span>${e(tanggalPanjang(entry[1].tanggal))}</span></header>
+  return [['Soal hari ini', now.hari, ''], ['Soal pekan ini', now.pekan, 'Pekan ']].filter(([, x]) => x && byId.get(x.id)).map(([judul, x, awal]) => {
+    const p = byId.get(x.id);
+    return `<article class="ld-sheet">
+        <header><h2>${judul}</h2><span>${awal}${e(tanggalPanjang(x.tanggal, !awal))}</span></header>
         <div class="ld-sheet-body protectable">${p.statementHtml.replace(/\{\{ROOT\}\}/g, '')}</div>
-        <footer><span>${e(p.meta.sumber.label)} ${stars(p.klas.bintang)}</span><a href="bank/${e(p.meta.id)}/index.html">Buka soal</a></footer>
+        <footer><span>${e(p.meta.sumber.label)} ${stars(p.klas.bintang)}</span><a class="btn" href="bank/${e(p.meta.id)}/index.html">Kerjakan</a></footer>
       </article>`;
+  }).join('\n');
 }
+
+// one drawing per field, in the line style of the book
+const BIDANG_GAMBAR = {
+  al: '<path d="M4 40h40M10 44V6"/><path class="t" d="M6 14c8 34 22 34 32-6"/>',
+  ko: '<path d="M24 8 9 22M24 8l15 14M9 22l-4 17M9 22l9 17M39 22l-9 17M39 22l4 17"/><g class="i"><circle cx="24" cy="8" r="4"/><circle cx="9" cy="22" r="4"/><circle cx="39" cy="22" r="4"/><circle cx="5" cy="40" r="3"/><circle cx="18" cy="40" r="3"/><circle cx="30" cy="40" r="3"/><circle cx="43" cy="40" r="3"/></g>',
+  ge: '<circle cx="24" cy="24" r="19"/><path class="t" d="M17 6.4 7 33h35z"/>',
+  tb: `<g class="g">${Array.from({ length: 25 }, (_, i) => `<circle cx="${6 + (i % 5) * 9}" cy="${6 + Math.floor(i / 5) * 9}" r="${[2, 3, 5, 7, 11, 13, 17, 19, 23].includes(i + 1) ? 3.6 : 1.5}"/>`).join('')}</g>`,
+};
+const gambarBidang = (id) => (BIDANG_GAMBAR[id] ? `<svg class="ld-gambar" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">${BIDANG_GAMBAR[id]}</svg>` : '');
 
 function landingPage({ site, books, data }) {
   const book = books[0] || null;
@@ -36,7 +47,7 @@ function landingPage({ site, books, data }) {
   const kontes = ((data && data.kontes) || []).slice().sort((a, b) => b.soal - a.soal);
   const papers = kontes.reduce((n, c) => n + c.sets.length, 0);
   const count = (f) => items.filter(f).length;
-  const kertas = sheet(site);
+  const kertas = sheets(site);
 
   const jenjang = Bank.JENJANG.map((j) => {
     const n = count((i) => i.jj === j);
@@ -47,13 +58,14 @@ function landingPage({ site, books, data }) {
       : `<li class="is-empty"><div><strong>${j}</strong><span class="ld-n">Belum ada soal</span></div></li>`;
   }).join('');
 
-  const kartu = kontes.map((c) => `<li><a href="koleksi/${c.slug}/index.html">${Logos.html(c.kode, '', 'ld-logo')}<span class="ld-kode">${e(c.kode)}</span>${c.nama !== c.kode ? `<span class="ld-ket">${e(c.nama)}</span>` : ''}<span class="ld-n">${fmt(c.soal)} soal${years(c) ? `, ${years(c)}` : ''}</span></a></li>`).join('');
+  const kartu = kontes.map((c) => `<li data-slug="${e(c.slug)}"><a href="koleksi/${c.slug}/index.html">${Logos.html(c.kode, '', 'ld-logo')}<span class="ld-kode">${e(c.kode)}</span>${c.nama !== c.kode ? `<span class="ld-ket">${e(c.nama)}</span>` : ''}${grafikTahun(c)}<span class="ld-n">${fmt(c.soal)} soal${years(c) ? `, ${years(c)}` : ''}<span class="kl-selesai" data-selesai hidden></span></span></a></li>`).join('');
 
   const bidang = ((data && data.tax && data.tax.bidang) || []).map((b) => {
     const topik = b.topik.map((t) => ({ ...t, n: count((i) => (i.t || []).includes(t.id)) })).filter((t) => t.n).sort((x, y) => y.n - x.n).slice(0, 5);
-    return `<section class="ld-bidang"><h3><a href="bank/index.html?b=${e(b.id)}">${e(b.nama)}</a><span class="ld-n">${fmt(count((i) => i.b === b.id))}</span></h3>
+    const max = Math.max(1, ...topik.map((t) => t.n));
+    return `<section class="ld-bidang">${gambarBidang(b.id)}<h3><a href="bank/index.html?b=${e(b.id)}">${e(b.nama)}</a><span class="ld-n">${fmt(count((i) => i.b === b.id))}</span></h3>
         <p>${e(BIDANG_KET[b.id] || '')}</p>
-        <ul>${topik.map((t) => `<li><a href="bank/index.html?t=${encodeURIComponent(t.id)}">${e(t.nama)}<span class="ld-n">${fmt(t.n)}</span></a></li>`).join('')}</ul></section>`;
+        <ul>${topik.map((t) => `<li><a href="bank/index.html?t=${encodeURIComponent(t.id)}" style="--n:${(t.n / max).toFixed(3)}">${e(t.nama)}<span class="ld-n">${fmt(t.n)}</span></a></li>`).join('')}</ul></section>`;
   }).join('');
 
   const kegiatan = [
@@ -68,7 +80,7 @@ function landingPage({ site, books, data }) {
   const jual = site.kelas && site.kelas.aktif;
 
   const body = `
-  <section class="ld-hero${kertas ? '' : ' is-single'}">
+  <section class="ld-hero">
     <div class="latar-hero" aria-hidden="true"><img src="assets/img/latar.svg" alt="" decoding="async"></div>
     <div class="container ld-hero-inner">
       <div class="ld-intro">
@@ -78,11 +90,15 @@ function landingPage({ site, books, data }) {
           <input type="search" name="q" placeholder="Cari soal, topik, atau kompetisi" aria-label="Cari soal">
           <button class="btn" type="submit">Cari</button>
         </form>
-        <p class="ld-cta"><a class="btn btn-ghost" href="koleksi/index.html">Buka koleksi kontes</a>${book ? '<a href="buku.html">Belajar dari buku</a>' : ''}</p>` : `<p class="ld-lead">${e(site.tagline || '')}</p>`}
+        <p class="ld-cta"><a class="btn btn-ghost" href="koleksi/index.html">Buka koleksi kontes</a><a href="bank/index.html?acak=1">Beri aku soal acak</a></p>` : `<p class="ld-lead">${e(site.tagline || '')}</p>`}
       </div>
-      ${kertas}
+      ${Sudut.html()}
     </div>
   </section>
+  ${kertas || items.length ? `<section class="container ld-hari" aria-label="Soal hari ini">
+    <div class="ld-lanjut" data-lanjut hidden><div><span class="ld-n">Terakhir kamu buka</span><strong data-lanjut-judul></strong><span class="ld-n" data-lanjut-n></span></div><span class="kl-bar" aria-hidden="true"><span data-lanjut-bar></span></span><a class="btn" href="koleksi/index.html">Lanjutkan</a></div>
+    ${kertas ? `<div class="ld-sheets">${kertas}</div>` : ''}
+  </section>` : ''}
   ${items.length ? `
   <section class="container ld-section" aria-labelledby="ld-jenjang">
     <header class="ld-head"><h2 id="ld-jenjang">Mulai dari jenjangmu</h2></header>
@@ -116,7 +132,9 @@ function landingPage({ site, books, data }) {
         <p class="ld-cta"><a class="btn" href="buku.html">Lihat isi buku</a>${jual ? `<a href="beli.html" data-beli-nav>Beli mulai Rp${fmt(Math.min(...Object.values(site.kelas.harga).map(Number)))}</a>` : ''}</p>
       </div>
     </div>
-  </section>` : ''}`;
+  </section>` : ''}
+  <script src="assets/js/sudut-keliling.js"></script>
+  <script src="assets/js/jejak.js"></script>`;
   return layout({ site, rel: '', title: site.title, bodyClass: 'home landing clean', body, wide: true });
 }
 

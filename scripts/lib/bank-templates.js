@@ -6,6 +6,7 @@ const { layout, stars } = require('./templates');
 const Logos = require('./logos');
 const Bank = require('./bank');
 const Terjemah = require('./terjemah');
+const Daftar = require('../../src/assets/js/daftar');
 
 const JENIS_NAMA = { isian: 'Isian', uraian: 'Uraian', 'pilihan-ganda': 'Pilihan ganda' };
 const BAHASA_NAMA = { id: 'Bahasa Indonesia', en: 'Bahasa Inggris' };
@@ -37,8 +38,9 @@ const ICON_SET = '<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="t
 
 // The list of the problem database: a sidebar of filters with live counts, a search box,
 // three views (problems as a list or a grid, or problem sets by competition / year / round).
-// Everything is drawn by assets/js/bank-list.js from bank/data.json.
-function bankIndexPage({ site, tax, items }) {
+// assets/js/bank-list.js draws it from bank/daftar.json. The first problems (awal, with their
+// statements) are part of the page, so there is something to read before the list arrives.
+function bankIndexPage({ site, tax, items, awal = [] }) {
   const rel = '../';
   const topicNames = {};
   const bidangNames = {};
@@ -47,7 +49,9 @@ function bankIndexPage({ site, tax, items }) {
   const kompetisi = new Set(items.map((i) => i.k).filter(Boolean)).size;
   const paket = new Set(items.map((i) => i.p)).size;
   const skeleton = Array.from({ length: 4 }, () => '<li class="bk-card bk-skel" aria-hidden="true"><div class="bk-num sk"></div><div class="bk-body"><div class="sk sk-line w40"></div><div class="sk sk-line"></div><div class="sk sk-line w80"></div></div></li>').join('');
-  const body = `<div class="bk" data-bank>
+  const TINGKAT = { 1: 'Dasar', 2: 'Menengah', 3: 'Lanjut' };
+  const rows = awal.map((d, i) => `<li class="ps-row" data-id="${e(d.id)}">${Daftar.baris(d, i, { t: topicNames, s: TINGKAT }, d.isi)}</li>`).join('\n');
+  const body = `<div class="bk" data-bank data-mode="list">
     <aside class="bk-side" aria-label="Filter">
       <div class="bk-side-inner">
         <p class="mono-label">Telusuri</p>
@@ -76,17 +80,20 @@ function bankIndexPage({ site, tax, items }) {
           <button type="button" data-view="grid" aria-pressed="false">${ICON_GRID}<span>Grid</span></button>
           <button type="button" data-view="paket" aria-pressed="false">${ICON_SET}<span>Paket</span></button>
         </div>
+        <button type="button" class="btn bk-acak" data-bank-acak>Soal acak</button>
       </div>
       <div class="bk-topics" data-bank-topics aria-label="Topik"></div>
       <div class="bk-active" data-bank-active></div>
-      <p class="bk-count mono-label" data-bank-count aria-live="polite">Memuat…</p>
-      <ol class="bk-list" data-bank-list>${skeleton}</ol>
+      <p class="bk-count mono-label" data-bank-count aria-live="polite">${awal.length ? `Menampilkan 1–${awal.length} dari ${items.length} soal` : 'Memuat…'}</p>
+      <script>if (location.search.length > 1) { document.querySelector('[data-bank]').classList.add('bk-tunggu'); document.querySelector('[data-bank-count]').textContent = 'Memuat daftar soal…'; }</script>
+      <ol class="bk-list" data-bank-list>${skeleton}${rows}</ol>
       <div class="bk-more"><button type="button" class="btn btn-ghost" data-bank-more hidden>Tampilkan lebih banyak</button></div>
       <noscript><p>Daftar soal memerlukan JavaScript.</p></noscript>
     </section>
     <button type="button" class="bk-filter-toggle btn" data-bank-filter-toggle aria-expanded="false">Filter</button>
   </div>
-    <script type="application/json" data-bank-names>${JSON.stringify({ t: topicNames, b: bidangNames, tb: topicBidang, j: JENIS_NAMA, bh: BAHASA_NAMA, s: { 1: 'Dasar', 2: 'Menengah', 3: 'Lanjut' } })}</script>
+    <script type="application/json" data-bank-names>${JSON.stringify({ t: topicNames, b: bidangNames, tb: topicBidang, j: JENIS_NAMA, bh: BAHASA_NAMA, s: TINGKAT })}</script>
+    <script src="${rel}assets/js/daftar.js"></script>
     <script src="${rel}assets/js/bank-list.js"></script>`;
   return layout({ site, rel, title: 'Cari soal', nav: 'koleksi', bodyClass: 'tool-page bank-page clean', body, wide: true });
 }

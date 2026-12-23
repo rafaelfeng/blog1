@@ -89,13 +89,15 @@ function problemItem(p, n, { rel, toPage, topicName }) {
     <div class="ps-row-side">
       <a class="ps-row-open" href="${href}">Lihat soal</a>
       <span title="Tingkat ${k.tingkat} dari 10">${stars(k.bintang)}</span>
+      <button type="button" class="ps-row-done" data-ps-done-toggle hidden>Tandai selesai</button>
       ${k.topik.slice(0, 2).map((t) => `<a class="ps-row-topic" href="${toPage}index.html?t=${encodeURIComponent(t)}">${e(topicName(t))}</a>`).join('')}
     </div>
   </li>`;
 }
 
 // ------------------------------------------------------------------ one paper
-function paketPage({ site, set, comp, tax }) {
+// near = { lalu, nanti }: the papers of the same round one step older and newer
+function paketPage({ site, set, comp, tax, near = {} }) {
   const rel = '../../../';
   const title = paketTitle(set, comp);
   const names = Object.fromEntries((tax.bidang || []).flatMap((b) => (b.topik || []).map((t) => [t.id, t.nama])));
@@ -105,13 +107,18 @@ function paketPage({ site, set, comp, tax }) {
   const body = `<nav class="mono-crumbs"><a href="${rel}index.html">Beranda</a><span>/</span><a href="${rel}koleksi/index.html">Koleksi kontes</a><span>/</span><a href="${rel}koleksi/${kontes}/index.html">${e(set.k || 'Lain')}</a><span>/</span><span class="here">${e([set.y, set.r].filter(Boolean).join(' ') || 'Soal')}</span></nav>
     <div class="ps-head">
       <div class="ps-head-title">${Logos.html(set.k, rel, 'komp-logo-md')}<h1 class="bk-title">${e(title)}</h1></div>
-      <p class="kk-facts">${[multi && set.jenjang, `${set.list.length} soal`, levelRange(set.list), comp && comp.negara].filter(Boolean).map(e).join(' · ')}</p>
+      <p class="kk-facts">${[multi && set.jenjang, `${set.list.length} soal`, levelRange(set.list), comp && comp.negara].filter(Boolean).map(e).join(', ')}</p>
       <div class="ps-actions">
         <a class="btn" href="cetak.html">${ICON_PRINT} PDF</a>
         ${langs ? `<div class="lang-switch" role="group" aria-label="Bahasa soal"><button type="button" data-lang="id" aria-pressed="true">ID</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="both" aria-pressed="false">Dua-duanya</button></div>` : ''}
       </div>
     </div>
+    <nav class="ps-nav" aria-label="Lompat ke soal" data-ps-paper="${e(set.key)}" data-ps-title="${e(title)}">
+      <ol>${set.list.map((p, i) => `<li><a href="#soal-${i + 1}" data-ps-dot="${e(p.pageId)}">${e(/\d+/.test(String((p.meta.sumber || {}).nomor || '')) ? p.meta.sumber.nomor : i + 1)}</a></li>`).join('')}</ol>
+      <p data-ps-progress aria-live="polite">${set.list.length} soal</p>
+    </nav>
     <ol class="ps-rows">${set.list.map((p, i) => problemItem(p, i + 1, { rel, toPage: '../../', topicName: (t) => names[t] || t })).join('\n')}</ol>
+    ${near.lalu || near.nanti ? `<nav class="ps-near" aria-label="Naskah lain">${[['lalu', 'Sebelumnya'], ['nanti', 'Berikutnya']].filter(([k]) => near[k]).map(([k, t]) => `<a class="ps-near-${k}" href="../${e(near[k].key)}/index.html"><span>${t}</span><strong>${e([near[k].k, near[k].y, near[k].jenjangNama, near[k].r].filter(Boolean).join(' '))}</strong></a>`).join('')}</nav>` : ''}
     ${copyrightBox(sourcesOf(set.list), site)}
     <script src="${rel}assets/js/paket.js"></script>`;
   return layout({ site, rel, title, bodyClass: 'tool-page bank-page paket-do clean', body });
@@ -234,7 +241,7 @@ function latihanPage({ site, tax, reg, items }) {
       <aside class="ps-copy" data-lt-sources></aside>
     </section>
     <script type="application/json" data-lt-names>${JSON.stringify({ j: JENIS_NAMA, org: site.organization || site.title })}</script>
-    <script src="${rel}assets/js/paket.js"></script>`;
+    <script src="${rel}assets/js/daftar.js"></script><script src="${rel}assets/js/paket.js"></script>`;
   return layout({ site, rel, title: 'Buat latihan', nav: 'latihan', bodyClass: 'tool-page bank-page paket-do clean', body });
 }
 // filled in the browser from the ids in the address (paket.js)
@@ -242,7 +249,7 @@ function latihanPrintPage({ site }) {
   const rel = '../../';
   return layout({
     site, rel, print: true, title: 'Cetak latihan', bodyClass: 'print-view lt-print',
-    body: printToolbar('index.html') + printSheet({ site, heading: 'Paket latihan', kicker: 'Latihan', items: [], sources: [], rel }) + `<script src="${rel}assets/js/paket.js"></script>`,
+    body: printToolbar('index.html') + printSheet({ site, heading: 'Paket latihan', kicker: 'Latihan', items: [], sources: [], rel }) + `<script src="${rel}assets/js/daftar.js"></script><script src="${rel}assets/js/paket.js"></script>`,
   });
 }
 
