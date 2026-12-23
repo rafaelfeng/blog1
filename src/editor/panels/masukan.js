@@ -346,17 +346,15 @@
           var rules = E.Bank.rules();
           E.setBusy('Menerbitkan ' + list.length + ' soal…');
           var bad = [];
-          return Promise.all(list.map(function (x) {
-            return E.Store.read(x.file).then(function (f) {
-              var p = BankLib.parseFile(f.text);
+          return E.Store.readMany(list.map(function (x) { return x.file; })).then(function (texts) {
+            var files = list.map(function (x) {
+              var p = BankLib.parseFile(texts[x.file]);
               p.meta.status = 'terbit';
               delete p.meta.periksa;
               var errs = BankLib.validate(p, rules.tax);
               if (errs.length) { bad.push(x.label + ': ' + errs.join('; ')); return null; }
               return { path: x.file, text: BankLib.serializeFile(p) };
-            });
-          })).then(function (files) {
-            files = files.filter(Boolean);
+            }).filter(Boolean);
             if (!files.length) throw new Error(bad.join(' · ') || 'tidak ada yang bisa diterbitkan');
             return E.Store.commitFiles(files, 'Bank soal: terbitkan ' + files.length + ' soal').then(function () {
               E.setBusy(null);
