@@ -103,28 +103,39 @@
     });
   }
 
+  function halaman(nama) { return new URL((document.body.getAttribute('data-root') || '') + nama, location.href).href.split(/[?#]/)[0]; }
+
   window.PBServer = {
-    STORE: STORE, email: !!C.email,
+    STORE: STORE,
     ada: function () { return !!sesi(); },
     rpc: rpc,
     masuk: function (email, sandi) { return minta('/auth/v1/token?grant_type=password', { email: email.trim(), password: sandi }).then(pakai); },
     // true: logged in at once. false: the server wants the email address confirmed first
     daftar: function (email, sandi, data) {
-      var ke = new URL((document.body.getAttribute('data-root') || '') + 'login.html', location.href).href;
-      return minta('/auth/v1/signup?redirect_to=' + encodeURIComponent(ke), { email: email.trim(), password: sandi, data: data }).then(function (j) {
-        if (!j || !j.access_token) return false;
-        pakai(j); return true;
+      return minta('/auth/v1/signup?redirect_to=' + encodeURIComponent(halaman('konfirmasi.html')), { email: email.trim(), password: sandi, data: data }).then(function (j) {
+        if (j && j.access_token) { pakai(j); return true; }
+        // the login server does not say openly that an address has an account already
+        var u = (j && j.user) || j;
+        if (u && u.identities && !u.identities.length) throw galat('user_already_exists');
+        return false;
       });
     },
+    // is a new address confirmed by email? A setting of the Supabase project (Confirm email)
+    konfirmasi: function () {
+      return fetch(C.url + '/auth/v1/settings', { headers: { apikey: C.kunci } }).then(function (r) { return r.json(); }).then(function (j) { return j.mailer_autoconfirm === false; });
+    },
+    // jenis: 'signup' or 'recovery'; isi: { token_hash } from the link, or { email, token } with the code
+    buktikan: function (jenis, isi) { return minta('/auth/v1/verify', Object.assign({ type: jenis }, isi)).then(pakai); },
+    kirimUlang: function (email) { return minta('/auth/v1/resend?redirect_to=' + encodeURIComponent(halaman('konfirmasi.html')), { type: 'signup', email: email.trim() }); },
     keluar: function () {
       var s = sesi();
       simpan(null);
       return s ? minta('/auth/v1/logout?scope=local', {}, { token: s.a, akhir: true }).catch(function () {}) : Promise.resolve();
     },
     lupa: function (email) {
-      return minta('/auth/v1/recover?redirect_to=' + encodeURIComponent(location.href.split(/[?#]/)[0]), { email: email.trim() });
+      return minta('/auth/v1/recover?redirect_to=' + encodeURIComponent(halaman('sandi.html')), { email: email.trim() });
     },
-    // the link in a "forgot password" email comes back with a session after the #
+    // a link of an email comes back with a session, or an error, after the #
     dariTautan: function () {
       var h = new URLSearchParams(location.hash.slice(1));
       if (!h.get('access_token') || !h.get('refresh_token')) return h.get('error_code') || '';
