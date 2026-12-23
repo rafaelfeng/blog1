@@ -2,7 +2,7 @@
 // the rules in belajar-hitung.js; the problems from bank/daftar.json (daftar.js).
 (function () {
   'use strict';
-  var B = window.PBBelajar, H = window.PBHitung, D = window.PBDaftar, A = window.PBAkun.get();
+  var B = window.PBBelajar, H = window.PBHitung, D = window.PBDaftar;
   function $(s, r) { return (r || document).querySelector(s); }
   function $all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   if (!B) { $('[data-bj-tamu]').hidden = false; return; }
@@ -13,13 +13,10 @@
   function tulis(s, t) { $(s).textContent = t; }
   function kini() { return H.tgl(new Date()); }
 
-  // SD, SMP or SMA: chosen here, else the plan's, else from the account
+  // SD, SMP or SMA: the focus of the whole site (fokus-awal.js), else the plan's
   function jenjang() {
-    var p = null;
-    try { p = localStorage.getItem('pb.jenjang'); } catch (e) {}
-    if (/^(SD|SMP|SMA)$/.test(p || '')) return p;
     var r = rencanaku();
-    return r ? r.jenjang : (/(SD|SMP|SMA)$/.exec(A.peran || '') || [])[1] || 'SMA';
+    return window.PBFokus.get().j || (r ? r.jenjang : 'SMA');
   }
   function rencanaku() { var id = B.atur().rencana; return N.rencana.filter(function (r) { return r.id === id; })[0] || null; }
   function posisi(r) { return H.posisi(r.minggu.map(function (m) { return m.soal; }), B.semua(), B.atur().mulai, kini()); }
@@ -158,9 +155,10 @@
   function semua() { atas(); kotakRencana(); kalender(); if (B.siap() || B.status() !== 'ok') { saran(); topik(); } }
   $('[data-bj-target]').addEventListener('change', function (ev) { B.ubahAtur({ target: Number(ev.target.value) }); });
   $all('[data-bj-jenjang]').forEach(function (b) {
-    b.addEventListener('click', function () { try { localStorage.setItem('pb.jenjang', b.getAttribute('data-bj-jenjang')); } catch (e) {} saran(); topik(); });
+    b.addEventListener('click', function () { window.PBFokus.set(b.getAttribute('data-bj-jenjang')); });
   });
   document.addEventListener('pb-belajar', semua);
+  document.addEventListener('pb-fokus', function () { saran(); topik(); });
   semua();
   D.muat('bank/').then(function (d) { items = d; }, function () { gagalMuat = true; }).then(semua);
 })();

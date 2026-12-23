@@ -144,18 +144,20 @@
       var lo = Number(form.g1.value), hi = Number(form.g2.value);
       if (lo > hi) { var x = lo; lo = hi; hi = x; }
       return d.filter(function (p) {
-        return (!form.b.value || p.b === form.b.value) && (!form.t.value || (p.t || []).indexOf(form.t.value) >= 0) &&
+        return (!form.jj.value || p.jj === form.jj.value) && (!form.b.value || p.b === form.b.value) && (!form.t.value || (p.t || []).indexOf(form.t.value) >= 0) &&
           p.g >= lo && p.g <= hi && (!form.k.value || p.k === form.k.value) && (!form.j.value || p.j === form.j.value) &&
           !(form.x.checked && s['bank-' + p.id]);
       });
     };
     var showCount = function () { data().then(function (d) { var n = pool(d).length; count.textContent = n + ' soal cocok'; }); };
     $all('select, input', form).forEach(function (x) { x.addEventListener('change', showCount); });
-    showCount();
+    var ikutFokus = function () { form.jj.value = window.PBFokus ? window.PBFokus.get().j : ''; showCount(); };
+    ikutFokus();
+    document.addEventListener('pb-fokus', ikutFokus);
 
     var titleFor = function () {
       var t = form.t.value ? form.t.selectedOptions[0].textContent : form.b.value ? form.b.selectedOptions[0].textContent : 'Campuran';
-      return 'Latihan ' + t + ', tingkat ' + form.g1.value + (form.g2.value !== form.g1.value ? '–' + form.g2.value : '') + (form.k.value ? ', ' + form.k.value : '');
+      return 'Latihan ' + (form.jj.value ? form.jj.value + ' ' : '') + t + ', tingkat ' + form.g1.value + (form.g2.value !== form.g1.value ? '–' + form.g2.value : '') + (form.k.value ? ', ' + form.k.value : '');
     };
     var draw = function (list, judul) {
       current = list;
@@ -183,9 +185,7 @@
       wireChecks(itemsEl);
       paintProgress();
       var src = sourcesOf(list);
-      $('[data-lt-sources]').innerHTML = '<h2>Sumber dan hak cipta</h2><ul>' + src.map(function (s) {
-        return '<li><strong>' + (s.u ? '<a href="' + esc(s.u) + '" rel="noopener" target="_blank">' + esc(s.at) + '</a>' : esc(s.at)) + '</strong>' + (s.li ? ' · ' + esc(s.li) : '') + '</li>';
-      }).join('') + '</ul><p>Soal tetap milik penyelenggara atau penulisnya. Disusun ulang oleh ' + esc(names.org) + ' untuk latihan.</p>';
+      $('[data-lt-sources]').innerHTML = 'Sumber: ' + src.map(function (s) { return s.u ? '<a href="' + esc(s.u) + '" rel="noopener" target="_blank">' + esc(s.at) + '</a>' : esc(s.at); }).join('; ');
       var h = stateHash(list.map(function (p) { return p.id; }), judul);
       try { history.replaceState(null, '', h); } catch (e) {}
       $('[data-lt-print]').href = 'cetak.html' + h;

@@ -88,7 +88,7 @@
     });
     return f;
   }
-  function data(f) { var d = {}; ['nama', 'peran', 'sekolah', 'provinsi', 'wa'].forEach(function (n) { d[n] = f.elements[n].value.trim(); }); return d; }
+  function data(f) { var d = {}; ['nama', 'peran', 'sekolah', 'provinsi', 'wa'].forEach(function (n) { d[n] = f.elements[n].value.trim(); }); d.peran = window.PBFokus.kePeran(d.peran); return d; }
 
   var daftar = formulir('[data-daftar]', function (f) {
     return S.daftar(f.email.value, f.sandi.value, data(f)).then(function (langsung) {
@@ -300,7 +300,7 @@
         });
       });
       var sel = el('div', sandi);
-      return [siapa(x), [x.peran, x.provinsi].filter(Boolean).join(', '), tanggal(x.dibuat), el('div', [pilihBuku, kelas, sampai, simpan], { 'class': 'ag-atur' }), el('div', [wa(x, 'Halo ' + x.nama + ', '), sel])];
+      return [siapa(x), [window.PBFokus.namaPeran(x.peran), x.provinsi].filter(Boolean).join(', '), tanggal(x.dibuat), el('div', [pilihBuku, kelas, sampai, simpan], { 'class': 'ag-atur' }), el('div', [wa(x, 'Halo ' + x.nama + ', '), sel])];
     }
     function muat() {
       return S.rpc('kelola_anggota', { cari: $('[data-cari]').value, mulai: mulai }).then(function (d) {

@@ -237,8 +237,8 @@
     var me = Akun.get(), sudah = $('[data-beli-sudah]');
     if (me && sudah) {
       sudah.hidden = false;
-      sudah.innerHTML = 'Anda sudah masuk sebagai <strong>' + esc(me.nama || me.u) + '</strong>.' +
-        (Akun.kelas(cfg.slug) === 1 ? ' Akun Anda sudah membuka semua isi buku. <a href="' + ROOT + 'akun.html">Buka akun</a>' : ' Ingin naik ke Kelas 1? Pilih Kelas 1 dan tulis nama pengguna Anda di catatan.');
+      sudah.innerHTML = 'Kamu sudah masuk sebagai <strong>' + esc(me.nama || me.u) + '</strong>.' +
+        (Akun.kelas(cfg.slug) === 1 ? ' Akunmu sudah membuka semua isi buku. <a href="' + ROOT + 'akun.html">Buka akun</a>' : ' Ingin naik ke Kelas 1? Pilih Kelas 1 dan tulis nama penggunamu di catatan.');
     }
 
     function check(input, ok) {

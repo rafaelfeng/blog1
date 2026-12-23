@@ -15,7 +15,7 @@
 //
 // A batch is a folder with the uploaded files (.tex, .txt, .md, .pdf) and sumber.yml, the
 // source sheet that applies to all of them (kompetisi, tahun, babak, negara, url, penulis,
-// atribusi, lisensi, bahasa). PDFs are read by scripts/pdf2tex.py (formulas, pictures, and
+// atribusi, bahasa). PDFs are read by scripts/pdf2tex.py (formulas, pictures, and
 // OCR of scanned pages with tesseract); without Python, pdftotext (poppler-utils) is used and a
 // scanned PDF is reported, not guessed. With the Actions secret GEMINI_API_KEY, Gemini also
 // reads every PDF page from its image (scripts/lib/gemini.js) and its text and formulas are used
@@ -152,9 +152,9 @@ async function processBatch(dir, { again, terbit, gemini }) {
   const batch = path.basename(dir);
   const sheetFile = path.join(dir, 'sumber.yml');
   const report = { batch, diproses: new Date().toISOString(), catatan: [], draf: [] };
-  if (!fs.existsSync(sheetFile)) { report.catatan.push('sumber.yml tidak ada: isi sumber, atribusi, dan lisensi dulu'); return report; }
+  if (!fs.existsSync(sheetFile)) { report.catatan.push('sumber.yml tidak ada: isi sumber dan atribusi dulu'); return report; }
   const sheet = yaml.load(fs.readFileSync(sheetFile, 'utf8')) || {};
-  for (const f of ['atribusi', 'lisensi']) if (!String(sheet[f] || '').trim()) report.catatan.push(`sumber.yml: ${f} wajib diisi`);
+  for (const f of ['atribusi']) if (!String(sheet[f] || '').trim()) report.catatan.push(`sumber.yml: ${f} wajib diisi`);
   if (report.catatan.length) return report;
 
   const rules = loadRules();

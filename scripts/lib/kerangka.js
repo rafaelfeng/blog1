@@ -12,8 +12,8 @@ const { escapeHtml: e } = require('./tex');
 const { urlBuku } = require('./kelas');
 
 const SRC = path.join(__dirname, '..', '..', 'src', 'assets');
-const PERAN = transformSync(fs.readFileSync(path.join(SRC, 'js', 'peran-awal.js'), 'utf8'), { minify: true, charset: 'utf8' }).code.trim();
-const PERAN_AWAL = `<script>${PERAN}</script>`;
+const awal = (file) => transformSync(fs.readFileSync(path.join(SRC, 'js', file), 'utf8'), { minify: true, charset: 'utf8' }).code.trim();
+const PERAN_AWAL = `<script>${awal('peran-awal.js')}</script><script>${awal('fokus-awal.js')}</script>`;
 const PERAN_ISI = '<script>PBPeran(1)</script>';
 
 // the logo: src/assets/img/logo.svg, drawn inside the page so that it can move (docs/merek.md)
@@ -28,6 +28,21 @@ const hitung = (id) => ` <b class="k-hitung" data-hitung="${id}" hidden></b>`;
 // kursus, diskusi, buku); pages without one get it from their body class.
 const SECTION_OF = [[/\bkontes-page\b/, 'kontes'], [/\bbank-page\b/, 'koleksi'], [/\b(book|chapter-page|materi-page|beli-page)\b/, 'buku']];
 const sectionOf = (bodyClass, book) => (SECTION_OF.find(([re]) => re.test(bodyClass)) || [])[1] || (book ? 'buku' : '');
+
+// the panel "Tampilan": level focus and look (src/assets/js/tampilan.js, src/assets/css/tema.css)
+const RUPA = [['', 'Kotak', '#F7F9FF', '#D3DCF8', '#121A3E', '#2340D6', 1], ['polos', 'Polos', '#FFFFFF', '', '#1B1D22', '#2340D6'], ['krem', 'Krem', '#FBF5E6', '#EADFC2', '#2E2618', '#2340D6', 1], ['malam', 'Malam', '#0E1330', '#232B58', '#EEF1FF', '#A9B8FF', 1], ['papan', 'Papan', '#12241C', '#26443A', '#F3F7EE', '#FFE08A', 1]];
+const contohRupa = ([, , kertas, petak, tinta, aksen]) => `<svg viewBox="0 0 48 40" aria-hidden="true"><path fill="${kertas}" d="M0 0h48v40H0z"/>${petak ? `<path stroke="${petak}" d="M0 10.5h48M0 20.5h48M0 30.5h48M10.5 0v40M20.5 0v40M30.5 0v40M40.5 0v40"/>` : ''}<path stroke="${tinta}" stroke-width="3" stroke-linecap="round" d="M10 14h20M10 21h27"/><path stroke="${aksen}" stroke-width="4" stroke-linecap="round" d="M11 29h11"/></svg>`;
+function tampilan(site) {
+  const pilih = (nama, isi) => `<div class="tp-pilih" role="group" aria-label="${nama}">${isi}</div>`;
+  const rupa = (k, nama, opsi) => `<section><h2>${nama}</h2>${pilih(nama, opsi.map(([v, t, gaya]) => `<button type="button" data-rupa="${k}" data-nilai="${v}" aria-pressed="${!v}"${gaya ? ` style="${gaya}"` : ''}>${t}</button>`).join(''))}</section>`;
+  return `<details class="nav-menu tampilan" name="nav" data-tampilan><summary aria-label="Tampilan dan fokus jenjang" title="Tampilan dan fokus jenjang"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.8"/><circle cx="8" cy="17" r="2.8"/></svg></summary><div class="nav-panel"><div>
+        ${site.hasBank ? `<section><h2>Fokus jenjang</h2>${pilih('Fokus jenjang', [['', 'Semua'], ['SD', 'SD'], ['SMP', 'SMP'], ['SMA', 'SMA']].map(([v, t]) => `<button type="button" data-fokus="${v}" aria-pressed="${!v}">${t}</button>`).join(''))}<p data-fokus-ket></p><button type="button" class="tp-oto" data-fokus-oto hidden></button></section>` : ''}
+        <section><h2>Latar</h2><div class="tp-tema" role="group" aria-label="Latar">${RUPA.map((r) => `<button type="button" data-rupa="tema" data-nilai="${r[0]}" aria-pressed="${!r[0]}">${contohRupa(r)}${r[1]}</button>`).join('')}</div></section>
+        ${rupa('teks', 'Ukuran teks soal', [['', 'Biasa'], ['besar', 'Besar'], ['ekstra', 'Terbesar']])}
+        ${rupa('huruf', 'Huruf soal', [['', 'Modern'], ['buku', 'Klasik', 'font-family:KaTeX_Main,serif']])}
+        ${site.hasBank ? rupa('baris', 'Daftar soal', [['', 'Longgar'], ['ringkas', 'Ringkas']]) : ''}
+      </div></div></details>`;
+}
 
 function header(site, rel, book, nav = '') {
   const jual = site.kelas && site.kelas.aktif;
@@ -75,6 +90,7 @@ function header(site, rel, book, nav = '') {
       <p class="nav-tamu u-tamu"><a class="btn btn-ghost" href="${rel}login.html" data-login-link>Masuk</a>${site.server ? `<a class="btn" href="${rel}daftar.html" data-login-link>Daftar gratis</a>` : ''}</p>
     </nav>
     <div class="topbar-akun">
+      ${tampilan(site)}
       <a class="btn btn-ghost u-tamu k-masuk" href="${rel}login.html" data-login-link>Masuk</a>
       ${site.server ? `<a class="btn u-tamu k-daftar" href="${rel}daftar.html" data-login-link>Daftar<span> gratis</span></a>` : ''}
       ${akun}
@@ -112,7 +128,7 @@ function footer(site) {
       ${col('Akun', [site.server && link('daftar.html', 'Daftar gratis', 'u-tamu'), link('login.html', 'Masuk', 'u-tamu'), site.server && link('sandi.html', 'Lupa kata sandi', 'u-tamu'), link('akun.html', 'Akun saya', 'u-masuk'), site.server && link('akun.html#ak-kontes', 'Kontesku', 'u-masuk'), site.server && link('sertifikat.html', 'Periksa sertifikat'), site.sewa && link('sewa.html', 'Adakan kontesmu sendiri', 'u-bukan-penyelenggara')])}
       ${site.server ? col('Alat kerja', [link('kelola.html', 'Kelola situs', 'u-pengelola'), link('kelola-kontes.html', 'Kelola kontes', 'u-pengelola'), link('kelola-diskusi.html', 'Diskusi dan laporan', 'u-pengelola'), site.sewa && link('kelola-sewa.html', 'Penyewa', 'u-pengelola'), link('editor/index.html', 'Editor soal', 'u-pengelola'), site.sewa && link('penyelenggara.html', 'Ruang penyelenggara', 'u-penyelenggara', ' data-peran-ruang="{{ROOT}}penyelenggara.html"'), link('koreksi.html', 'Koreksi uraian', 'u-korektor')], 'u-alat') : ''}
     </nav></div>
-    <p class="footer-note">© ${new Date().getFullYear()} ${e(site.author || site.organization || site.title)}. Soal kontes tetap milik penyelenggaranya; sumbernya tercantum di setiap soal.</p>
+    <p class="footer-note">© ${new Date().getFullYear()} ${e(site.author || site.organization || site.title)}</p>
   </div></footer>`;
 }
 

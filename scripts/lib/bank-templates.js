@@ -78,8 +78,8 @@ function bankIndexPage({ site, tax, items, awal = [] }) {
           <select data-f="o" aria-label="Urutan"><option value="">Terbaru</option><option value="nomor">Kompetisi, nomor</option><option value="mudah">Termudah dulu</option><option value="sulit">Tersulit dulu</option></select>
         </label>
         <div class="bk-views" role="group" aria-label="Tampilan">
-          <button type="button" data-view="list" aria-pressed="true">${ICON_LIST}<span>List</span></button>
-          <button type="button" data-view="grid" aria-pressed="false">${ICON_GRID}<span>Grid</span></button>
+          <button type="button" data-view="list" aria-pressed="true">${ICON_LIST}<span>Daftar</span></button>
+          <button type="button" data-view="grid" aria-pressed="false">${ICON_GRID}<span>Kotak</span></button>
           <button type="button" data-view="paket" aria-pressed="false">${ICON_SET}<span>Paket</span></button>
         </div>
         <button type="button" class="btn bk-acak" data-bank-acak>Soal acak</button>
@@ -87,7 +87,7 @@ function bankIndexPage({ site, tax, items, awal = [] }) {
       <div class="bk-topics" data-bank-topics aria-label="Topik"></div>
       <div class="bk-active" data-bank-active></div>
       <p class="bk-count mono-label" data-bank-count aria-live="polite">${awal.length ? `Menampilkan 1–${awal.length} dari ${items.length} soal` : 'Memuat…'}</p>
-      <script>if (location.search.length > 1) { document.querySelector('[data-bank]').classList.add('bk-tunggu'); document.querySelector('[data-bank-count]').textContent = 'Memuat daftar soal…'; }</script>
+      <script>if (location.search.length > 1 || window.PBFokus && PBFokus.get().j) { document.querySelector('[data-bank]').classList.add('bk-tunggu'); document.querySelector('[data-bank-count]').textContent = 'Memuat daftar soal…'; }</script>
       <ol class="bk-list" data-bank-list>${skeleton}${rows}</ol>
       <div class="bk-more"><button type="button" class="btn btn-ghost" data-bank-more hidden>Tampilkan lebih banyak</button></div>
       <noscript><p>Daftar soal memerlukan JavaScript.</p></noscript>
@@ -100,18 +100,7 @@ function bankIndexPage({ site, tax, items, awal = [] }) {
   return layout({ site, rel, title: 'Cari soal', nav: 'koleksi', bodyClass: 'tool-page bank-page clean', body: (site.rencana ? Belajar.gaya(rel) : '') + body, wide: true, skrip: site.rencana ? ['soal-saya.js'] : [] });
 }
 
-function attributionBox(s) {
-  const rows = [
-    ['Sumber', s.url ? `<a href="${e(s.url)}" rel="noopener" target="_blank">${e(s.label)}</a>` : e(s.label)],
-    s.penulis && ['Penulis / pengusul', e(s.penulis)],
-    s.diskusi && ['Diskusi', `<a href="${e(s.diskusi)}" rel="noopener" target="_blank">${e(s.diskusi.replace(/^https?:\/\//, '').slice(0, 60))}</a>`],
-    ['Atribusi', e(s.atribusi)],
-    ['Lisensi / izin', e(s.lisensi)],
-  ].filter(Boolean);
-  return `<aside class="bank-attrib"><h2>Sumber soal</h2><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></aside>`;
-}
-
-function bankProblemPage({ site, tax, p, book, chapters }) {
+function bankProblemPage({ site, tax, p }) {
   const rel = '../../';
   const k = p.klas;
   const s = p.meta.sumber || {};
@@ -126,16 +115,6 @@ function bankProblemPage({ site, tax, p, book, chapters }) {
     k.negara && `<a class="bank-chip plain" href="../index.html?n=${encodeURIComponent(k.negara)}">${e(k.negara)}</a>`,
     k.jenis && `<span class="jenis ${k.jenis === 'uraian' ? 'uraian' : 'isian'}">${e(JENIS_NAMA[k.jenis] || k.jenis)}</span>`,
   ].filter(Boolean).join('');
-  // links to the chapters of the book that teach these topics
-  const babLinks = [];
-  if (book) for (const id of k.topik) {
-    let t = null;
-    for (const b of tax.bidang || []) for (const x of b.topik || []) if (x.id === id) t = x;
-    for (const slug of (t && t.bab) || []) {
-      const c = chapters.find((x) => x.slug === slug);
-      if (c && !babLinks.some((l) => l.includes(`/${slug}/`))) babLinks.push(`<a href="${rel}${book.slug}/${c.slug}/${c.materiHtml ? 'materi' : 'index'}.html">Bab ${c.number}: ${e(c.title)}</a>`);
-    }
-  }
   const hints = p.hintsHtml.map((h, i) => `<div class="hint-item" data-hint="${i}" hidden><div class="petunjuk"><span class="petunjuk-label">Petunjuk ${i + 1}.</span> ${h}</div></div>`).join('');
   // the problem set it belongs to: previous / next problem in number order
   const set = p.paket && p.paket.set;
@@ -162,7 +141,7 @@ function bankProblemPage({ site, tax, p, book, chapters }) {
       <div class="soal-statement protectable" data-lang-pane="id">${p.statementHtml}</div>
       ${p.englishHtml ? `<div class="soal-statement soal-en protectable" data-lang-pane="en" lang="en" hidden>${p.englishHtml}</div>` : ''}
       ${p.englishHtml && Terjemah.status(p) === 'mesin' ? '<p class="bank-credit">Diterjemahkan otomatis dan belum diperiksa. Bila ragu, baca teks aslinya lewat tombol EN.</p>' : ''}
-      <p class="bank-credit">Sumber: ${s.url ? `<a href="${e(s.url)}" rel="noopener" target="_blank">${e(s.label)}</a>` : e(s.label)}. ${e(s.atribusi)}.</p>
+      <p class="bank-credit">Sumber: ${s.url ? `<a href="${e(s.url)}" rel="noopener" target="_blank">${e(s.label)}</a>` : e(s.label)}. ${e(s.atribusi)}${s.penulis ? `, ${e(s.penulis)}` : ''}.</p>
       ${p.hintsHtml.length ? `<section class="hints">
         <div class="hints-head"><h2>Petunjuk</h2><button type="button" class="btn btn-hint" data-next-hint>Buka petunjuk 1 dari ${p.hintsHtml.length}</button></div>
         <div class="protectable">${hints}</div>
@@ -177,9 +156,7 @@ function bankProblemPage({ site, tax, p, book, chapters }) {
         <div class="solution-content protectable" data-solution hidden></div>
         <script type="application/json" data-solution-payload${site.server ? ' data-kunci="k3"' : ''}>${JSON.stringify({ id: p.pageId, ...p.solutionEnc })}</script>
       </section>
-      ${babLinks.length ? `<p class="bank-babs">Materi terkait di buku: ${babLinks.join(' · ')}</p>` : ''}
       ${s.diskusi ? `<p class="bank-diskusi"><a class="btn btn-ghost" href="${e(s.diskusi)}" rel="noopener" target="_blank">${/artofproblemsolving\.com/.test(s.diskusi) ? 'Diskusi soal ini di AoPS' : 'Diskusi soal ini'} ›</a></p>` : ''}
-      ${attributionBox(s)}
       ${site.rencana ? Belajar.panelSoal(p.pageId, rel) : ''}
       <div class="problem-actions"><button type="button" class="btn btn-ghost" data-mark-done>Tandai sudah dikerjakan</button></div>
       ${Diskusi.tombolLapor(site)}
@@ -222,11 +199,11 @@ function harianPage({ site, tax, now, byId }) {
   const olderWeeks = now.mingguan.slice(now.pekan ? 1 : 0, 27);
   const body = `<nav class="crumbs"><a href="${rel}index.html">Beranda</a> › Soal harian</nav>
     <h1>Soal harian</h1>
-    <p class="tool-lead">Setiap hari pukul 09.00 WIB sistem memilih satu soal secara acak dari bank soal, dan setiap Senin satu soal yang lebih menantang untuk sepekan. Bebas untuk siapa saja.</p>
+    <p class="tool-lead">Satu soal baru setiap hari pukul 09.00 WIB, dan satu soal yang lebih menantang setiap Senin untuk dikerjakan selama sepekan. Terbuka untuk siapa saja.</p>
     ${now.hari || now.pekan ? `<div class="harian-grid">${card('hari', now.hari)}${card('pekan', now.pekan)}</div>` : '<p>Soal pertama akan muncul besok pukul 09.00 WIB.</p>'}
-    ${olderDays.length ? `<section class="harian-arsip"><h2>Soal hari-hari sebelumnya</h2><ol>${olderDays.map(row).join('')}</ol></section>` : ''}
-    ${olderWeeks.length ? `<section class="harian-arsip"><h2>Soal pekan-pekan sebelumnya</h2><ol>${olderWeeks.map(row).join('')}</ol></section>` : ''}
-    <p class="harian-more"><a href="${rel}bank/index.html">Jelajahi seluruh bank soal ›</a></p>`;
+    ${olderDays.length ? `<section class="harian-arsip"><h2>Soal sebelumnya</h2><ol>${olderDays.map(row).join('')}</ol></section>` : ''}
+    ${olderWeeks.length ? `<section class="harian-arsip"><h2>Soal pekan sebelumnya</h2><ol>${olderWeeks.map(row).join('')}</ol></section>` : ''}
+    <p class="harian-more"><a href="${rel}bank/index.html">Buka bank soal</a></p>`;
   return layout({ site, rel, title: 'Soal harian', nav: 'latihan', bodyClass: 'tool-page harian-page', body });
 }
 

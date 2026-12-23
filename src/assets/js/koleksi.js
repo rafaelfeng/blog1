@@ -31,10 +31,24 @@
       apply();
     };
     buttons.forEach(function (b) { b.addEventListener('click', function () { choose(b.getAttribute('data-kl-jenjang')); }); });
-    // links such as koleksi/index.html?jenjang=SMP
-    var want = new URLSearchParams(location.search).get('jenjang');
-    if (want && buttons.some(function (b) { return b.getAttribute('data-kl-jenjang') === want; })) choose(want); else apply();
+    // links such as koleksi/index.html?jenjang=SMP; without one, the level focus of the reader
+    var want = new URLSearchParams(location.search).get('jenjang'), F = window.PBFokus;
+    var ada = function (j) { return buttons.some(function (b) { return b.getAttribute('data-kl-jenjang') === j; }); };
+    var mulai = function () { choose(ada(want) ? want : F && ada(F.get().j) ? F.get().j : ''); };
+    mulai();
+    document.addEventListener('pb-fokus', function () { want = null; mulai(); });
+    // a link to a group that has nothing at this level (koleksi/index.html#...): show it anyway
+    var keGrup = function () {
+      var g = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (g && g.hidden) { choose(''); g.scrollIntoView(); }
+    };
+    keGrup();
+    window.addEventListener('hashchange', keGrup);
   }
+
+  // a competition with several levels: the reader's own level first
+  var j = window.PBFokus && window.PBFokus.get().j, bagian = j && document.getElementById(j.toLowerCase());
+  if (bagian && bagian.classList.contains('kk-level') && !location.hash) bagian.parentNode.insertBefore(bagian, bagian.parentNode.querySelector('.kk-level'));
 
   var solved = {};
   try { solved = JSON.parse(localStorage.getItem('pb.solved') || '{}'); } catch (e) {}

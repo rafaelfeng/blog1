@@ -8,6 +8,20 @@
   function ids(r) { return r.minggu.map(function (m) { return m.soal; }); }
   function tanggal(h) { return new Date(h + 'T12:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long' }); }
 
+  // the plan of the reader's own level stands first
+  function fokus() {
+    var j = window.PBFokus && window.PBFokus.get().j, daftar = $('.rc-daftar');
+    if (!daftar) return;
+    $all('.fokus-tanda', daftar).forEach(function (x) { x.remove(); });
+    isi.slice().sort(function (a, b) { return (b.jenjang === j) - (a.jenjang === j); }).forEach(function (r) {
+      var k = $('[data-rencana="' + r.id + '"]');
+      daftar.appendChild(k);
+      if (r.jenjang === j) { var t = document.createElement('span'); t.className = 'fokus-tanda'; t.textContent = 'Jenjangmu'; k.insertBefore(t, k.firstChild); }
+    });
+  }
+  fokus();
+  document.addEventListener('pb-fokus', fokus);
+
   function lukis() {
     if (!B) return;
     var atur = B.atur(), semua = B.semua();

@@ -10,6 +10,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { transformSync } = require('esbuild');
+const tema = require('./tema');
 
 const TAG = /(<(?:script|link)\b[^>]*?\s(?:src|href)=")([^"?#:]+)(\.(?:css|js))(")/g;
 const DAFTAR = 'assets/versi.json'; // the named files of the site: { "assets/css/site.1a2b3c4d5e.css": "2026-12-23" }
@@ -28,7 +29,7 @@ function versi(dist, missing = () => {}) {
       let v = '';
       if (fs.existsSync(file)) {
         const asli = fs.readFileSync(file, 'utf8');
-        const isi = /\.min\.|[\\/]vendor[\\/]/.test(file) ? asli : ringkas(asli, akhir);
+        const isi = /\.min\.|[\\/]vendor[\\/]/.test(file) ? asli : ringkas(akhir === '.css' && !/print-page/.test(file) ? tema(asli) : asli, akhir);
         v = hash(isi);
         fs.writeFileSync(`${file.slice(0, -akhir.length)}.${v}${akhir}`, isi);
       }

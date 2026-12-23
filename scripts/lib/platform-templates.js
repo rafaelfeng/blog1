@@ -55,12 +55,13 @@ function landingPage({ site, books, data }) {
     const names = kontes.filter((c) => c.punya.includes(j)).map((c) => c.kode);
     const list = names.length > 5 ? `${names.slice(0, 5).join(', ')}, dan lainnya` : names.join(', ');
     return n
-      ? `<li><a href="koleksi/index.html?jenjang=${j}"><strong>${j}</strong><span class="ld-n">${fmt(n)} soal</span><span class="ld-names">${e(list)}</span>${derajat(j)}</a></li>`
+      ? `<li data-ld-jenjang="${j}"><a href="koleksi/index.html?jenjang=${j}"><strong>${j}</strong><span class="ld-n">${fmt(n)} soal</span><span class="ld-names">${e(list)}</span>${derajat(j)}</a></li>`
       : `<li class="is-empty"><div><strong>${j}</strong><span class="ld-n">Belum ada soal</span>${derajat(j)}</div></li>`;
   }).join('');
 
-  // the eight largest; the rest is one click away in the collection
-  const kartu = kontes.slice(0, 8).map((c) => `<li data-slug="${e(c.slug)}"><a href="koleksi/${c.slug}/index.html">${Logos.html(c.kode, '', 'ld-logo')}<span class="ld-kode">${e(c.kode)}</span>${c.nama !== c.kode ? `<span class="ld-ket">${e(c.nama)}</span>` : ''}${grafikTahun(c)}<span class="ld-n">${fmt(c.soal)} soal${years(c) ? `, ${years(c)}` : ''}<span class="kl-selesai" data-selesai hidden></span></span></a></li>`).join('');
+  // the eight largest, or with a level focus the eight largest of that level (jejak.js); the rest
+  // is one click away in the collection
+  const kartu = kontes.map((c, i) => `<li data-slug="${e(c.slug)}" data-jenjang="${c.punya.join(' ')}"${i < 8 ? '' : ' hidden'}><a href="koleksi/${c.slug}/index.html">${Logos.html(c.kode, '', 'ld-logo')}<span class="ld-kode">${e(c.kode)}</span>${c.nama !== c.kode ? `<span class="ld-ket">${e(c.nama)}</span>` : ''}${grafikTahun(c)}<span class="ld-n">${fmt(c.soal)} soal${years(c) ? `, ${years(c)}` : ''}<span class="kl-selesai" data-selesai hidden></span></span></a></li>`).join('');
 
   const bidang = ((data && data.tax && data.tax.bidang) || []).map((b) => {
     const topik = b.topik.map((t) => ({ ...t, n: count((i) => (i.t || []).includes(t.id)) })).filter((t) => t.n).sort((x, y) => y.n - x.n).slice(0, 5);
@@ -72,7 +73,7 @@ function landingPage({ site, books, data }) {
 
   const kegiatan = [
     site.kontes && ['Kontes online', 'Kerjakan soal dengan waktu terbatas, kirim jawaban, lalu pelajari pembahasannya.', 'kontes/index.html', 'Lihat kontes'],
-    items.length && ['Buat latihan', 'Pilih topik, tingkat, dan kompetisi. Lembar latihannya jadi seketika dan bisa dicetak.', 'bank/latihan/index.html', 'Buat latihan'],
+    items.length && ['Buat latihan', 'Pilih topik, tingkat, dan kompetisi. Lembar latihannya langsung jadi dan bisa dicetak.', 'bank/latihan/index.html', 'Buat latihan'],
     site.harian && ['Soal harian', 'Satu soal baru setiap hari pukul 09.00 WIB, dan satu soal yang lebih menantang setiap Senin.', 'soal-harian/index.html', 'Lihat arsipnya'],
   ].filter(Boolean).map(([t, d, href, cta]) => `<section><h3>${t}</h3><p>${d}</p><a href="${href}">${cta}</a></section>`).join('');
 
@@ -117,7 +118,7 @@ function landingPage({ site, books, data }) {
   </section>
 
   <section class="container ld-section" aria-labelledby="ld-bidang">
-    <header class="ld-head"><h2 id="ld-bidang">Cari menurut topik</h2><p>Angka di kanan adalah banyak soal.</p></header>
+    <header class="ld-head"><h2 id="ld-bidang">Cari menurut topik</h2><p>Pilih topiknya, langsung ke soalnya.</p></header>
     <div class="ld-bidangs">${bidang}</div>
   </section>` : ''}
   ${site.kursus ? `

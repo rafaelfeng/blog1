@@ -47,12 +47,10 @@ function sourcesOf(list) {
   }
   return [...seen.values()];
 }
-function copyrightBox(sources, site) {
-  return `<aside class="ps-copy">
-    <h2>Sumber dan hak cipta</h2>
-    <ul>${sources.map((s) => `<li><strong>${s.url ? `<a href="${e(s.url)}" rel="noopener" target="_blank">${e(s.atribusi)}</a>` : e(s.atribusi)}</strong>${s.penulis ? ` · ${e(s.penulis)}` : ''}${s.lisensi ? ` · ${e(s.lisensi)}` : ''}</li>`).join('')}</ul>
-    <p>Soal tetap milik penyelenggara atau penulisnya. Disusun ulang dan dikelompokkan oleh ${e(site.organization || site.title)} untuk latihan.</p>
-  </aside>`;
+// one quiet line under a paper: who made the problems
+function creditLine(sources) {
+  const nama = (s) => (s.url ? `<a href="${e(s.url)}" rel="noopener" target="_blank">${e(s.atribusi)}</a>` : e(s.atribusi)) + (s.penulis ? `, ${e(s.penulis)}` : '');
+  return `<p class="ps-copy">Sumber: ${sources.map(nama).join('; ')}</p>`;
 }
 
 const ICON_PRINT = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 8V3h10v5M5 14H3.5A1.5 1.5 0 0 1 2 12.5v-3A1.5 1.5 0 0 1 3.5 8h13A1.5 1.5 0 0 1 18 9.5v3a1.5 1.5 0 0 1-1.5 1.5H15M5 11.5h10V17H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
@@ -120,7 +118,7 @@ function paketPage({ site, set, comp, tax, near = {} }) {
     </nav>
     <ol class="ps-rows">${set.list.map((p, i) => problemItem(p, i + 1, { rel, toPage: '../../', topicName: (t) => names[t] || t })).join('\n')}</ol>
     ${near.lalu || near.nanti ? `<nav class="ps-near" aria-label="Naskah lain">${[['lalu', 'Sebelumnya'], ['nanti', 'Berikutnya']].filter(([k]) => near[k]).map(([k, t]) => `<a class="ps-near-${k}" href="../${e(near[k].key)}/index.html"><span>${t}</span><strong>${e([near[k].k, near[k].y, near[k].jenjangNama, near[k].r].filter(Boolean).join(' '))}</strong></a>`).join('')}</nav>` : ''}
-    ${copyrightBox(sourcesOf(set.list), site)}
+    ${creditLine(sourcesOf(set.list))}
     <script src="${rel}assets/js/paket.js"></script>`;
   return layout({ site, rel, title, bodyClass: 'tool-page bank-page paket-do clean', body: (site.rencana ? Belajar.gaya(rel) : '') + body, skrip: site.rencana ? ['soal-saya.js'] : [] });
 }
@@ -215,8 +213,9 @@ function latihanPage({ site, tax, reg, items }) {
   const body = `<nav class="mono-crumbs"><a href="${rel}index.html">Beranda</a><span>/</span><a href="../index.html">Bank soal</a><span>/</span><span class="here">Buat latihan</span></nav>
     ${tabs(rel, 'latihan')}
     <h1 class="bk-title">Buat paket latihan</h1>
-    <p class="bk-lead">Pilih topik, tingkat, dan kompetisi. Sistem memilih soal dari ${items.length} soal di bank, lalu kamu bisa mengerjakannya di sini atau mencetaknya sebagai PDF lengkap dengan sumber setiap soal.</p>
+    <p class="bk-lead">Pilih jenjang, topik, dan tingkat kesulitannya. Kami ambilkan soalnya dari ${items.length.toLocaleString('id-ID')} soal di bank, lalu kamu bisa langsung mengerjakannya atau mencetaknya sebagai PDF.</p>
     <form class="lt-form" data-lt-form>
+      <label><span class="mono-label">Jenjang</span><select name="jj">${opt('', 'Semua jenjang')}${Bank.JENJANG.map((j) => opt(j, j)).join('')}</select></label>
       <label><span class="mono-label">Bidang</span><select name="b">${opt('', 'Semua bidang')}${(tax.bidang || []).map((b) => opt(b.id, b.nama)).join('')}</select></label>
       <label><span class="mono-label">Topik</span><select name="t">${opt('', 'Semua topik')}${(tax.bidang || []).map((b) => `<optgroup label="${e(b.nama)}" data-b="${e(b.id)}">${(b.topik || []).map((t) => opt(t.id, t.nama)).join('')}</optgroup>`).join('')}</select></label>
       <label><span class="mono-label">Tingkat dari</span><select name="g1">${Array.from({ length: 10 }, (_, i) => opt(i + 1, `${i + 1} · ${((tax.tingkat || {})[i + 1] || {}).nama || ''}`, i === 0)).join('')}</select></label>
@@ -239,7 +238,7 @@ function latihanPage({ site, tax, reg, items }) {
         </div>
       </div>
       <ol class="ps-items" data-lt-items></ol>
-      <aside class="ps-copy" data-lt-sources></aside>
+      <p class="ps-copy" data-lt-sources></p>
     </section>
     <script type="application/json" data-lt-names>${JSON.stringify({ j: JENIS_NAMA, org: site.organization || site.title })}</script>
     <script src="${rel}assets/js/daftar.js"></script><script src="${rel}assets/js/paket.js"></script>`;
