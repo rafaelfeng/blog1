@@ -7,6 +7,7 @@
 .kt-card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 8px; }
 .kt-status { font-size: .84rem; font-weight: 700; border-radius: 999px; padding: 3px 11px; background: #ECEAE5; color: var(--ink-2); }
 .kt-status[data-status="jalan"] { background: #2E6B3A; color: #fff; }
+.kt-status[data-status="jalan"]::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: #fff; }
 .kt-status[data-status="nanti"] { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink-3); }
 
 .kt-grup { margin: 0 0 34px; }
@@ -20,6 +21,14 @@
 .kt-card h3 a:focus-visible { outline: none; }
 .kt-card h3 a:focus-visible::after { outline: 2px solid var(--ink); outline-offset: 2px; }
 .kt-card-desc { margin: 0; color: var(--ink-2); }
+/* a contest that is open now is on the board, like the figure of the front page */
+.kt-grup[data-grup="jalan"] .kt-card { background: var(--board); border-color: var(--board); color: #DAD8D3; padding: 34px 36px; align-items: center; }
+.kt-grup[data-grup="jalan"] .kt-card h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; }
+.kt-grup[data-grup="jalan"] .kt-card h3 a, .kt-grup[data-grup="jalan"] .kt-facts dd { color: #fff; }
+.kt-grup[data-grup="jalan"] .kt-card-desc, .kt-grup[data-grup="jalan"] .mono-dim, .kt-grup[data-grup="jalan"] .kt-facts dt { color: #CFCCC5; }
+.kt-grup[data-grup="jalan"] .kt-card h3 a::before { content: 'Buka kontes'; position: absolute; left: 36px; bottom: 34px; padding: 10px 18px; border-radius: 8px; background: #fff; color: var(--ink); font: 700 .95rem/1.4 var(--font); }
+.kt-grup[data-grup="jalan"] .kt-card > div { padding-bottom: 66px; }
+.kt-grup[data-grup="jalan"] .kt-card:hover h3 a::before { background: #E2E0DA; }
 .kt-facts { margin: 0; display: grid; gap: 7px; align-content: start; font-size: .94rem; }
 .kt-facts > div { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 10px; }
 .kt-facts dt { color: #6B6B67; }
@@ -85,6 +94,11 @@
   .kt-card, .kt-dua { grid-template-columns: minmax(0, 1fr); }
   .kt-dua { gap: 26px; }
   .kt-aksi { order: -1; }
+}
+@media (max-width: 860px) {
+  .kt-grup[data-grup="jalan"] .kt-card { padding: 24px 22px 84px; }
+  .kt-grup[data-grup="jalan"] .kt-card > div { padding-bottom: 0; }
+  .kt-grup[data-grup="jalan"] .kt-card h3 a::before { left: 22px; bottom: 24px; }
 }
 @media (max-width: 560px) {
   .kt-bar { flex-wrap: wrap; gap: 4px 12px; padding: 10px 14px; }

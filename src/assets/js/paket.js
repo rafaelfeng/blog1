@@ -28,19 +28,22 @@
 
   // ---------------------------------------------------------------- answer check on many problems
   function paintProgress() {
-    var items = $all('.ps-item');
+    var items = $all('.ps-item, .ps-row[data-pid]');
     if (!items.length) return;
     var s = solved(), done = 0;
     items.forEach(function (it) {
       var on = !!s[it.getAttribute('data-pid')];
       it.classList.toggle('is-solved', on);
       var tg = $('[data-ps-done-toggle]', it);
-      if (tg) tg.textContent = on ? '✓ Selesai (batalkan)' : 'Tandai selesai';
+      if (tg) { tg.hidden = false; tg.setAttribute('aria-pressed', String(on)); tg.textContent = !on ? 'Tandai selesai' : it.classList.contains('ps-row') ? 'Selesai' : '✓ Selesai (batalkan)'; }
       if (on) done++;
     });
     $all('[data-ps-dot]').forEach(function (d) { d.classList.toggle('on', !!s[d.getAttribute('data-ps-dot')]); });
     var p = $('[data-ps-progress]');
     if (p) p.textContent = done + ' dari ' + items.length + ' soal selesai';
+    // the front page offers to go on with this paper (jejak.js)
+    var paper = $('[data-ps-paper]');
+    if (paper) try { localStorage.setItem('pb.terakhir', JSON.stringify({ key: paper.getAttribute('data-ps-paper'), judul: paper.getAttribute('data-ps-title'), done: done, total: items.length })); } catch (e) {}
   }
   function wireChecks(scope) {
     $all('[data-ps-check]', scope).forEach(function (f) {
@@ -68,7 +71,7 @@
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('[data-ps-done-toggle]');
     if (!b) return;
-    var pid = b.closest('.ps-item').getAttribute('data-pid');
+    var pid = b.closest('[data-pid]').getAttribute('data-pid');
     var s = solved();
     if (s[pid]) delete s[pid]; else s[pid] = 1;
     try { localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) {}

@@ -76,6 +76,7 @@ function bankIndexPage({ site, tax, items }) {
           <button type="button" data-view="grid" aria-pressed="false">${ICON_GRID}<span>Grid</span></button>
           <button type="button" data-view="paket" aria-pressed="false">${ICON_SET}<span>Paket</span></button>
         </div>
+        <button type="button" class="btn bk-acak" data-bank-acak disabled>Soal acak</button>
       </div>
       <div class="bk-topics" data-bank-topics aria-label="Topik"></div>
       <div class="bk-active" data-bank-active></div>

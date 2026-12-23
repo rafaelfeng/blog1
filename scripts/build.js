@@ -378,9 +378,12 @@ function writeBank(site, bank, books) {
   const kontes = koleksiTpl.contests(setList, rules.reg);
   const info = new Map((kol.kelompok || []).flatMap((g) => g.kontes || []).map((k) => [k.kode, k]));
   write('koleksi/index.html', koleksiTpl.collectionPage({ site, kol, list: kontes, reg: rules.reg, items }));
-  for (const c of kontes) write(`koleksi/${c.slug}/index.html`, koleksiTpl.contestPage({ site, contest: c, info: info.get(c.kode) }));
+  for (const c of kontes) write(`koleksi/${c.slug}/index.html`, koleksiTpl.contestPage({ site, contest: c, info: info.get(c.kode), tax: rules.tax }));
   for (const set of setList) {
-    write(`bank/paket/${set.key}/index.html`, paketTpl.paketPage({ site, set, comp: compOf(set.k), tax: rules.tax }));
+    // the same round of the year before and the year after
+    const seri = setList.filter((x) => x.k === set.k && x.jenjang === set.jenjang && x.r === set.r).sort((a, b) => a.y - b.y);
+    const near = { lalu: seri[seri.indexOf(set) - 1], nanti: seri[seri.indexOf(set) + 1] };
+    write(`bank/paket/${set.key}/index.html`, paketTpl.paketPage({ site, set, comp: compOf(set.k), tax: rules.tax, near }));
     write(`bank/paket/${set.key}/cetak.html`, paketTpl.paketPrintPage({ site, set, comp: compOf(set.k) }));
   }
   write('bank/latihan/index.html', paketTpl.latihanPage({ site, tax: rules.tax, reg: rules.reg, items }));
