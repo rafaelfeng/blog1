@@ -737,6 +737,16 @@ begin
   update situs.kontes k set rilis = coalesce(ya, false), diumumkan = case when ya then now() end where k.slug = kelola_kontes_umumkan.slug;
 end $$;
 
+-- the limits for medals, which are often chosen only when every score is known; null: none
+create or replace function public.kelola_medali(slug text, medali jsonb) returns void language plpgsql security definer set search_path = '' as $$
+declare m jsonb := nullif(kelola_medali.medali, 'null'::jsonb);
+begin
+  perform situs.wajib_kelola(kelola_medali.slug);
+  if m is not null and (jsonb_typeof(m) <> 'object' or exists (select 1 from jsonb_each(m) x where x.key not in ('emas', 'perak', 'perunggu') or jsonb_typeof(x.value) <> 'number')) then raise exception 'medali'; end if;
+  update situs.kontes k set medali = m, naskah = k.naskah || jsonb_build_object('medali', '{"emas": "", "perak": "", "perunggu": ""}'::jsonb || coalesce(m, '{}'::jsonb))
+  where k.slug = kelola_medali.slug and k.asal = 'kelola';
+end $$;
+
 -- Essay answers of everyone whose time for photos is over, for the correctors of this contest and
 -- whoever runs it. Participants are numbers, not names. dipegang: someone else has this sheet open.
 create or replace function public.kelola_uraian(slug text) returns jsonb language plpgsql stable security definer set search_path = '' as $$
@@ -831,7 +841,7 @@ declare s text := kelola_pantau.slug;
 begin
   perform situs.wajib_kelola(kelola_pantau.slug);
   return jsonb_build_object('sekarang', situs.ms(now()),
-    'kontes', (select jsonb_build_object('slug', k.slug, 'nama', k.nama, 'mulai', situs.ms(k.mulai), 'selesai', situs.ms(k.selesai), 'hasil', situs.ms(k.hasil), 'durasi', k.durasi,
+    'kontes', (select jsonb_build_object('slug', k.slug, 'nama', k.nama, 'mulai', situs.ms(k.mulai), 'selesai', situs.ms(k.selesai), 'hasil', situs.ms(k.hasil), 'durasi', k.durasi, 'unggah', k.unggah,
         'terbit', k.terbit, 'rilis', k.rilis, 'asal', k.asal, 'arsip', k.arsip, 'medali', k.medali, 'sertifikat', k.sertifikat,
         'isian', (select count(*) from situs.soal q where q.slug = s and q.jenis = 'isian'), 'uraian', (select count(*) from situs.soal q where q.slug = s and q.jenis = 'uraian'))
       from situs.kontes k where k.slug = s),

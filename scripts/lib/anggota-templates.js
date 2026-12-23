@@ -102,7 +102,7 @@ function akunPage({ site, books }) {
       <header class="ak-kepala" data-akun-segar>
         <span class="ak-inisial" data-ak-inisial aria-hidden="true"></span>
         <div class="ak-siapa"><h1 data-ak-nama></h1><p data-ak-ket></p></div>
-        <p class="akun-actions"><a class="btn" href="kelola.html" data-pengelola hidden>Kelola situs</a><button type="button" class="btn btn-ghost" data-logout>Keluar</button></p>
+        <p class="akun-actions"><a class="btn" href="kelola.html" data-pengelola hidden>Kelola situs</a><a class="btn" href="koreksi.html" data-korektor hidden>Koreksi uraian</a><button type="button" class="btn btn-ghost" data-logout>Keluar</button></p>
       </header>
       <div data-ak-pesanan></div>
       <dl class="ak-angka">
@@ -155,17 +155,39 @@ function kelolaPage({ site }) {
   });
 }
 
-// everything on it is made by kelola-kontes.js
+// The pages behind a contest. Everything on them is made by the scripts; aman.js comes first and
+// cleans the text of problems.
+const ALAT = ['aman.js', 'konteslib.js', 'kontes-alat.js'];
 function kelolaKontesPage({ site }) {
   return layout({
-    site, rel: '', title: 'Kelola kontes', bodyClass: 'tool-page kelola-page kelola-kontes-page', skrip: ['konteslib.js', 'kelola-kontes.js'],
-    body: `<link rel="stylesheet" href="assets/css/kontes.css">
-    <nav class="crumbs"><a href="index.html">Beranda</a> › <a href="kelola.html">Kelola</a> › Kontes</nav>
-    <h1>Kelola kontes</h1>
-    <p class="login-msg" data-kabar role="status">Memuat…</p>
-    <div data-kk></div>
+    site, rel: '', title: 'Kelola kontes', bodyClass: 'tool-page kelola-page kelola-kontes-page', skrip: [...ALAT, 'kelola-kontes.js'],
+    body: `<link rel="stylesheet" href="assets/css/kontes.css"><link rel="stylesheet" href="assets/css/kelola-kontes.css">
+    <nav class="crumbs"><a href="index.html">Beranda</a> › <a href="akun.html">Akun</a> › Kelola kontes</nav>
+    <h1 class="kk-judul">Kelola kontes</h1>
+    <div data-kk><p class="ka-muat" role="status">Memuat…</p></div>
     <script src="assets/katex/katex.min.js"></script>
     <script src="assets/js/tex.js"></script>`,
+  });
+}
+function koreksiPage({ site }) {
+  return layout({
+    site, rel: '', title: 'Koreksi uraian', bodyClass: 'tool-page kelola-page koreksi-page', skrip: [...ALAT, 'koreksi.js'],
+    body: `<link rel="stylesheet" href="assets/css/kontes.css"><link rel="stylesheet" href="assets/css/kelola-kontes.css">
+    <nav class="crumbs"><a href="index.html">Beranda</a> › <a href="akun.html">Akun</a> › Koreksi uraian</nav>
+    <h1>Koreksi uraian</h1>
+    <div data-koreksi><p class="ka-muat" role="status">Memuat…</p></div>`,
+  });
+}
+// sertifikat.html?kode=...: shows and checks a certificate, for everyone who has its number
+function sertifikatPage({ site }) {
+  return layout({
+    site, rel: '', title: 'Periksa sertifikat', bodyClass: 'tool-page sertifikat-page', skrip: [...ALAT, 'sertifikat.js'],
+    body: `<link rel="stylesheet" href="assets/css/kontes.css"><link rel="stylesheet" href="assets/css/kelola-kontes.css">
+    <nav class="crumbs"><a href="index.html">Beranda</a> › <a href="kontes/index.html">Kontes</a> › Sertifikat</nav>
+    <h1>Periksa sertifikat</h1>
+    <p class="muted">Setiap sertifikat kontes punya kode. Tulis kodenya di sini untuk melihat apakah sertifikat itu asli.</p>
+    <form class="ka-kode" data-kode-sertifikat><label class="kk-isian"><span>Kode sertifikat</span><input name="kode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" required></label><button class="btn" type="submit">Periksa</button></form>
+    <div data-sertifikat data-situs="${e(site.title)}" aria-live="polite"></div>`,
   });
 }
 
@@ -180,4 +202,4 @@ function halaman404({ site }) {
 `;
 }
 
-module.exports = { daftarPage, sandiPage, akunPage, kelolaPage, kelolaKontesPage, halaman404 };
+module.exports = { daftarPage, sandiPage, akunPage, kelolaPage, kelolaKontesPage, koreksiPage, sertifikatPage, halaman404 };
