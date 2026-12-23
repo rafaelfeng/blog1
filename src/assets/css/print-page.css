@@ -1,146 +1,154 @@
-/* PDF template: A4 like the book (book class, 11pt, geometry from gaya.tex):
-   top 2.6cm, bottom 2.5cm, sides 2.2-2.5cm. Problems, then Petunjuk, then (teachers) Solusi. */
+/* The printed sheet: an olympiad paper. The problems are set in the letters of the formulas (KaTeX
+   Main, the TeX typeface), headings and small print in the letters of the site. Blue only for the
+   numbers and one line, so a black-and-white printer loses nothing. Markup: cetak-templates.js. */
 
 /* Printing uses page images (print-image.js); each image is one full A4 page. */
 @page { size: A4; margin: 0; }
 
-body.print-view { background: #dcdad4; font-size: 11pt; line-height: 1.45; }
+body.print-view {
+  --biru: #2340D6; --ink: #121A3E; --abu: #59638A; --garis: #CBD3EA;
+  --c-navy: #121A3E; --c-slate: #59638A; --c-oxblood: #2340D6; --kertas: #F1F4FD; --line: #CBD3EA;
+  --jakarta: "Plus Jakarta Sans", Arial, "Liberation Sans", sans-serif;
+  --font: var(--jakarta);
+  background: #E4E8F3; color: var(--ink);
+}
 .print-main { padding: 0 0 40px; }
-.print-toolbar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; background: #fff; border-bottom: 3px solid var(--c-oxblood); padding: 10px 16px; margin-bottom: 20px; font-size: 15px; }
-.print-toolbar label { display: flex; gap: 6px; align-items: center; font-weight: 700; color: var(--c-navy); }
-.print-tip { color: var(--c-slate); font-size: 13px; }
 
-.sheet { background: #fff; width: 21cm; margin: 0 auto; padding: 1.6cm 2.3cm 2cm; box-shadow: 0 2px 12px rgba(0, 0, 0, .12); }
-.pp-running { display: flex; justify-content: space-between; font-size: 8.5pt; color: #3d434b; border-bottom: .5pt solid #b9bcbf; padding-bottom: 3pt; margin-bottom: 18pt; }
-.pp-running span:last-child { letter-spacing: .12em; color: var(--c-navy); }
-.sheet .bab-head { margin: 0 0 16pt; }
-.sheet .bab-head h1 { font-size: 22pt; }
-.sheet .bab-num { font-size: 50pt; }
-.sheet .section-title { font-size: 14pt; margin: 14pt 0 8pt; }
-.pp-soal { display: grid; grid-template-columns: 3.4em 1fr; gap: 4pt; padding: 6pt 0; border: 0; break-inside: avoid; }
-.pp-soal .soal-num .stars { font-size: 7pt; }
-.pp-soal .soal-body p { margin: 2pt 0; }
-.pp-pet { display: grid; grid-template-columns: 3.4em 1fr; gap: 4pt; margin: 3pt 0; break-inside: avoid; }
-.pp-pet-num { font-weight: 700; color: var(--c-navy); }
-.pp-pet p { margin: 0 0 2pt; }
-.pp-solusi { break-before: page; }
-.pp-sol { padding: 8pt 0; border-bottom: .5pt solid #cfd2d4; }
-.pp-sol-head { color: var(--c-navy); margin-bottom: 4pt; break-after: avoid; }
-.pp-sol .kunci { margin: 2pt 0 6pt; }
-.section-title { break-after: avoid; }
-.pp-footer { margin-top: 24pt; text-align: center; font-size: 8pt; letter-spacing: .12em; color: var(--c-navy); }
-.choices { grid-template-columns: repeat(5, auto); justify-content: start; gap: 4pt 16pt; }
-.choice { border: 0; padding: 0; background: none; pointer-events: none; }
-.tikz-figure svg { max-width: 80%; }
+/* ---------- bar with options ---------- */
+.print-toolbar { position: sticky; top: 0; z-index: 10; padding: 12px 20px 10px; margin-bottom: 24px; background: #fff; border-bottom: 1px solid var(--garis); font-size: 15px; line-height: 1.4; }
+.print-toolbar > * { max-width: 794px; margin-inline: auto; }
+.ct-atas { display: flex; align-items: center; gap: 16px; }
+.ct-kembali { color: var(--ink); font-weight: 600; text-decoration: none; white-space: nowrap; padding: 8px 0; }
+.ct-kembali:hover { color: var(--biru); }
+.ct-judul { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.print-toolbar .btn { border-radius: 12px; padding: 10px 18px; background: var(--biru); white-space: nowrap; }
+.print-toolbar .btn:hover { background: #162C9E; }
+.print-toolbar .btn:disabled { opacity: .6; }
+.ct-opsi { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.ct-opsi label { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; }
+.ct-opsi label:not(.ct-nama) { padding: 0 14px 0 11px; border: 1px solid #97A3CC; border-radius: 999px; }
+.ct-opsi label:has(input:checked) { border-color: var(--biru); background: #E9EEFD; }
+.ct-opsi input[type=checkbox] { width: 17px; height: 17px; margin: 0; accent-color: var(--biru); }
+.ct-nama { margin-left: auto; color: var(--abu); }
+.ct-nama input { width: 200px; min-height: 40px; box-sizing: border-box; font: inherit; color: var(--ink); padding: 6px 12px; border: 1px solid #97A3CC; border-radius: 8px; }
+.print-toolbar :focus-visible { outline: 2px solid var(--biru); outline-offset: 2px; }
+.print-tip { margin-block: 8px 0; color: var(--abu); font-size: 13.5px; }
+.print-status { color: var(--ink); font-weight: 600; }
+
+/* ---------- the sheet ---------- */
+.sheet { box-sizing: border-box; width: 794px; margin: 0 auto; padding: 60px 68px 40px; background: #fff; color: #10131F; font: 15.4px/1.42 KaTeX_Main, "Latin Modern Roman", "Times New Roman", serif; }
+.sheet .katex { font-size: 1em; }
+.sheet h1, .sheet h2, .pp-running, .pp-jenis, .pp-fakta, .pp-identitas, .pp-no, .pp-src, .pp-page-foot, .pp-cover, .pp-ptk-no { font-family: var(--jakarta); }
+
+/* head of the first page */
+.pp-kepala { padding-bottom: 14px; margin-bottom: 4px; border-bottom: 2.5px solid var(--biru); }
+.pp-kepala-atas { display: flex; align-items: center; gap: 18px; padding-right: 92px; }
+.pp-kepala .komp-logo { flex: none; height: 62px; max-width: 110px; }
+.pp-kepala .komp-logo.mono { min-width: 62px; font-size: 14px; }
+.sheet .pp-kepala h1 { margin: 0; font-size: 27px; line-height: 1.15; font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
+.pp-jenis, .pp-fakta { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--abu); }
+.pp-jenis { font-weight: 600; margin-bottom: 1px; }
+.pp-fakta { margin-top: 3px; }
+.pp-identitas { display: none; grid-template-columns: 2fr 1fr 1fr; gap: 18px; margin-top: 22px; font-size: 12px; color: var(--abu); }
+.pp-identitas span { padding-bottom: 3px; border-bottom: 1px solid #8C96BC; }
+.pp-berruang .pp-identitas { display: grid; }
+
+/* problems, hints and solutions share one number column */
+.pp-list { list-style: none; margin: 0; padding: 0; }
+.pp-soal, .pp-sol, .pp-pet { display: grid; grid-template-columns: 50px minmax(0, 1fr); padding: 13px 0; border-bottom: 1px solid var(--garis); }
+.pp-no { font-size: 14px; line-height: 21px; font-weight: 800; color: var(--biru); }
+.pp-no .stars { display: block; font-size: 8px; line-height: 12px; letter-spacing: 1px; color: var(--abu); }
+.pp-isi > :first-child, .pp-ptk > div > :first-child { margin-top: 0; }
+.pp-isi > :last-child, .pp-ptk > div > :last-child { margin-bottom: 0; }
+.pp-isi { grid-column: 2; }
+.sheet p { margin: 0 0 7px; }
+.sheet p:empty { display: none; }
+.sheet :is(.pp-isi, .pp-ptk) :is(ol, ul):not(.choices) { margin: 4px 0; }
+.sheet .pp-src { margin: 7px 0 0; font-size: 10.5px; color: var(--abu); }
+.sheet .soal-source { font-weight: 400; font-style: italic; color: inherit; }
+.pp-ruang { height: 104px; margin-top: 12px; border: 1px solid var(--garis); background: linear-gradient(#E3E8F6 1px, transparent 1px) 0 -1px / 26px 26px, linear-gradient(90deg, #E3E8F6 1px, transparent 1px) -1px 0 / 26px 26px; }
+[data-uraian] .pp-ruang { height: 338px; }
+
+.sheet .choices { display: flex; flex-wrap: wrap; gap: 5px 30px; margin: 9px 0 0; }
+.sheet .choice { display: inline-flex; gap: 6px; width: auto; border: 0; padding: 0; background: none; pointer-events: none; }
+.sheet .choice-letter { font-weight: 700; color: inherit; margin: 0; }
+.sheet .math-display { overflow: visible; margin: 8px 0; }
+.sheet .katex-display { margin: 0; }
+.sheet :is(.tikz-figure, .img-figure, .tex-figure) { margin: 10px auto; }
+.sheet .img-figure img { max-width: 78%; max-height: 260px; object-fit: contain; }
+.sheet .tikz-figure svg { max-width: 78%; max-height: 260px; }
+.sheet .tex-table { overflow: visible; font-size: inherit; }
+.sheet .tex-table td { border-color: #8C96BC; }
+
+.sheet .pp-bagian { margin: 0; padding: 24px 0 8px; font-size: 18px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); border-bottom: 2.5px solid var(--biru); }
+.pp-page-body > :first-child .pp-bagian { padding-top: 0; }
+.pp-pet { padding: 7px 0; font-size: 14.2px; }
+.pp-pet .pp-no { font-size: 13px; line-height: 20px; }
+.pp-ptk { display: flex; gap: 8px; }
+.pp-ptk + .pp-ptk { margin-top: 4px; }
+.pp-ptk > div { flex: 1; min-width: 0; }
+.pp-ptk-no { flex: none; width: 15px; height: 15px; margin-top: 3px; border: 1px solid #97A3CC; border-radius: 50%; font-size: 9px; line-height: 13px; font-weight: 700; text-align: center; color: var(--abu); box-sizing: border-box; }
+.pp-kunci { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 22px; }
+.pp-kunci-sel { display: grid; grid-template-columns: 32px 1fr; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--garis); }
+.pp-kunci-sel .pp-no { font-size: 13px; }
+.sheet .kunci { margin: 0 0 8px; padding: 0; background: none; display: block; font-weight: 400; }
+.sheet .pp-kunci .kunci { margin: 0; }
+.sheet .pp-solusi .kunci-label { color: inherit; font-weight: 700; }
 
 /* ---------- page images ---------- */
 .pp-stage { position: absolute; left: -30000px; top: 0; }
-.sheet.pp-page { width: 794px; height: 1123px; padding: 72px 87px 64px; margin: 0; box-shadow: none; display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden; }
-.pp-page .pp-running { margin-bottom: 14pt; flex: none; }
+.sheet.pp-page { position: relative; height: 1123px; padding: 86px 68px 30px; margin: 0; display: flex; flex-direction: column; overflow: hidden; }
+.sheet.pp-pertama { padding-top: 46px; }
+.pp-running { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; font-size: 11px; color: var(--abu); }
+.pp-page .pp-running { position: absolute; left: 68px; right: 68px; top: 40px; margin: 0; }
+.pp-qr ~ .pp-running { right: 130px; }
+.pp-running img { width: 18px; height: 18px; }
+.pp-running strong { color: var(--ink); font-weight: 700; }
+.pp-running span { margin-left: auto; }
+.pp-pertama .pp-running { display: none; }
 .pp-page-body { flex: 1; overflow: hidden; min-height: 0; }
 .pp-page-body > ol, .pp-page-body > section { margin: 0; padding: 0; }
-.pp-page-foot { flex: none; display: flex; justify-content: space-between; gap: 12px; border-top: .5pt solid #b9bcbf; padding-top: 4pt; margin-top: 8pt; font-size: 7.5pt; color: #3d434b; }
-.pp-page-no { color: var(--c-navy); font-weight: 700; white-space: nowrap; }
-.pp-images { display: flex; flex-direction: column; align-items: center; gap: 18px; }
-.pp-img { width: 794px; max-width: 100%; height: auto; background: #fff; box-shadow: 0 2px 12px rgba(0, 0, 0, .12); user-select: none; -webkit-user-drag: none; }
-.print-status { font-size: 13px; color: var(--c-zaitun); font-weight: 700; }
-.print-toolbar input[type=text] { font: inherit; font-weight: 400; padding: 4px 8px; border: 1px solid #ccc; border-radius: 3px; }
-.print-toolbar button:disabled { opacity: .6; }
+.pp-page-foot { flex: none; display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 9.5px; color: var(--abu); }
+.pp-page-no { color: var(--ink); font-weight: 700; font-size: 11px; white-space: nowrap; }
+.pp-qr { position: absolute; top: 20px; right: 64px; width: 54px; height: 54px; }
+.pp-pertama .pp-qr { top: 40px; width: 80px; height: 80px; }
+.pp-qr img { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+
+.pp-images { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 0 12px; }
+.pp-img { width: 794px; max-width: 100%; height: auto; background: #fff; box-shadow: 0 1px 3px rgba(18, 26, 62, .18); user-select: none; -webkit-user-drag: none; }
 body.print-view:not(.pp-ready) .sheet:not(.pp-page) { opacity: .55; }
 
+/* ---------- cover: the angle of the logo on squared paper ---------- */
+.sheet.pp-cover { display: block; padding: 0; }
+.pp-cover-petak { position: absolute; inset: 0; background: linear-gradient(#E6EBF9 1px, transparent 1px) 0 -1px / 26px 26px, linear-gradient(90deg, #E6EBF9 1px, transparent 1px) -1px 0 / 26px 26px; }
+.pp-cover-sudut { position: absolute; left: 130px; bottom: 0; }
+.pp-cover-merek { position: absolute; left: 68px; top: 60px; display: flex; align-items: center; gap: 11px; font-size: 17px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+.pp-cover-merek img { width: 36px; height: 36px; }
+.pp-cover-isi { position: absolute; left: 68px; right: 68px; top: 160px; }
+.pp-cover-logo { margin-bottom: 18px; }
+.pp-cover-logo .komp-logo { height: 70px; max-width: 200px; }
+.sheet .pp-cover-kicker { margin: 0 0 6px; font-size: 16px; font-weight: 600; color: var(--abu); }
+.sheet .pp-cover-title { margin: 0; max-width: 620px; font-size: 48px; line-height: 1.06; font-weight: 800; letter-spacing: -.04em; color: var(--ink); }
+.sheet .pp-cover-sub { margin: 14px 0 0; font-size: 17px; color: var(--ink); }
+.sheet .pp-cover-for { margin: 6px 0 0; font-size: 14px; color: var(--abu); }
+.pp-cover .pp-qr { top: 48px; width: 88px; height: 88px; background: #fff; }
+
+@media (max-width: 640px) {
+  .print-toolbar { position: static; padding: 10px 16px; }
+  .ct-atas { flex-wrap: wrap; gap: 4px 14px; }
+  .ct-judul { flex-basis: 55%; text-align: right; }
+  .ct-atas .btn { flex: 1 0 100%; }
+  .ct-nama { width: 100%; margin: 0; }
+  .ct-nama input { flex: 1; width: auto; min-width: 0; font-size: 16px; }
+}
+@media (max-width: 830px) { .sheet:not(.pp-page) { max-width: 100%; padding: 24px 16px; overflow: hidden; } }
+
 @media print {
-  .sheet:not(.pp-page) { display: none !important; }
-  .pp-images { display: block; gap: 0; }
+  .sheet:not(.pp-page), .no-print { display: none !important; }
+  .pp-images { display: block; padding: 0; }
   .pp-img { display: block; width: 210mm; height: 297mm; max-width: none; box-shadow: none; break-after: page; page-break-after: always; }
   .pp-img:last-child { break-after: auto; page-break-after: auto; }
   body.print-view { background: #fff; }
-  .no-print { display: none !important; }
   .print-main { padding: 0; }
-  .sheet { width: auto; padding: 0; box-shadow: none; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  a { color: inherit; text-decoration: none; }
-}
-
-/* ---------- cover page, after the book cover (assets/img/sampul.jpg) ---------- */
-.sheet.pp-cover { position: relative; padding: 0; background: #fff; display: block; }
-.pp-cover-art { position: absolute; inset: 0; overflow: hidden; }
-.pp-cover-art img { position: absolute; width: 1500px; height: 1500px; max-width: none; left: 610px; top: 800px; transform: translate(-50%, -50%) rotate(-18deg); }
-.pp-cover-art::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 150px; background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.35)); }
-.pp-cover-band { position: absolute; left: 0; right: 0; top: 150px; min-height: 330px; box-sizing: border-box; padding: 58px 96px 40px; background: rgba(214, 214, 214, .93); border-top: 1px solid rgba(255,255,255,.6); border-bottom: 1px solid rgba(0,0,0,.06); color: #111; font-family: Arial, "Liberation Sans", Helvetica, sans-serif; }
-.pp-cover-kicker { margin: 0 0 8px; font-size: 13pt; letter-spacing: .04em; color: #333; }
-.pp-cover-title { margin: 0 0 10px; font-size: 32pt; line-height: 1.08; font-weight: 700; color: #111; }
-.pp-cover-sub { margin: 0 0 28px; font-size: 13pt; color: #222; }
-.pp-cover-author { margin: 0 0 2px; font-size: 13pt; font-weight: 700; }
-.pp-cover-meta { margin: 0; display: flex; justify-content: space-between; font-size: 12pt; }
-.pp-cover-for { margin: 14px 0 0; font-size: 11pt; color: #333; }
-/* bank paket / practice set: the source of each problem and the copyright page */
-.pp-src { font-size: 8.5pt; color: #666; margin: 2px 0 0; }
-.pp-hakcipta { font-size: 9pt; }
-.pp-sources { padding-left: 1.1em; margin: 4px 0 8px; }
-.pp-sources li { margin: 2px 0; }
-
-/* ---------- the cover on every printed page: faint spiral + iridescent seal ---------- */
-.sheet.pp-page { position: relative; }
-.pp-page > .pp-running, .pp-page > .pp-page-body, .pp-page > .pp-page-foot { position: relative; z-index: 1; }
-.pp-holo-bg { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
-.pp-holo-bg img { position: absolute; width: 1500px; height: 1500px; max-width: none; left: 640px; top: 980px; transform: translate(-50%, -50%) rotate(-18deg); opacity: .055; }
-.pp-holo-seal { position: absolute; top: 12px; right: 20px; width: 54px; height: 54px; border-radius: 50%; overflow: hidden; z-index: 2; box-shadow: 0 0 0 1px rgba(0,0,0,.12), inset 0 0 0 2px rgba(255,255,255,.7); }
-.pp-cover .pp-holo-seal { top: 24px; right: 28px; width: 86px; height: 86px; }
-.pp-holo-seal img { position: absolute; width: 260%; height: 260%; max-width: none; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(25deg); filter: contrast(1.9) brightness(.82); }
-.pp-holo-shine { position: absolute; inset: 0; border-radius: 50%;
-  background:
-    linear-gradient(125deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.75) 46%, rgba(255,255,255,0) 60%),
-    conic-gradient(from 210deg, #ff9ad5, #ffe29a, #9affc6, #9ad7ff, #c59aff, #ff9ad5);
-  mix-blend-mode: overlay; opacity: .9; }
-.pp-running-komp { display: inline-flex; align-items: center; gap: 5px; }
-.pp-cover-logo { position: absolute; left: 96px; top: 40px; z-index: 1; }
-.pp-cover-logo .komp-logo { height: 84px; width: auto; max-width: 260px; }
-.pp-cover-logo .komp-logo.mono { height: 84px; min-width: 84px; font-size: 22px; }
-/* ---------- bank soal print: bottom-only silhouette & top-right QR ---------- */
-.bank-print .pp-page:not(.pp-cover) .pp-holo-bg {
-  top: auto;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 150px;
-  overflow: hidden;
-}
-.bank-print .pp-page:not(.pp-cover) .pp-holo-bg img {
-  width: 980px;
-  height: 980px;
-  left: 52%;
-  top: 390px;
-  transform: translate(-50%, -50%) rotate(-18deg);
-  opacity: .075;
-}
-.bank-print .pp-holo-fade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0) 65%);
-}
-.bank-print .pp-qr {
-  position: absolute;
-  top: 8px;
-  right: 16px;
-  width: 58px;
-  height: 58px;
-  padding: 2px;
-  box-sizing: border-box;
-  background: #fff;
-  border: 1px solid rgba(0, 0, 0, .14);
-  border-radius: 4px;
-  z-index: 2;
-}
-.bank-print .pp-cover .pp-qr {
-  top: 22px;
-  right: 26px;
-  width: 88px;
-  height: 88px;
-  padding: 4px;
-}
-.bank-print .pp-qr img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  image-rendering: pixelated;
 }

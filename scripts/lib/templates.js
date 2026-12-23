@@ -2,6 +2,8 @@
 'use strict';
 
 const { escapeHtml: e } = require('./tex');
+const Cetak = require('./cetak-templates');
+const { laci } = require('./laci');
 const { urlBuku, urlBeli } = require('./kelas');
 const { header, footer, sectionOf, PERAN_AWAL, PERAN_ISI } = require('./kerangka');
 
@@ -413,15 +415,12 @@ function problemPage({ site, book, chapter, problem, prev, next }) {
         <p class="hints-note">Coba dulu sendiri. Jika buntu, buka petunjuk pertama; petunjuk berikutnya biasanya lebih kuat.</p>
         <div class="protectable">${hints}</div>
       </section>` : ''}
-      <section class="solution-area" id="solusi">
-        <h2 class="solusi-title">Solusi</h2>
-        <div class="solution-locked" data-solution-locked>
+      ${laci([{ id: 'solusi', label: 'Solusi', isi: `<div class="solution-locked" data-solution-locked>
           <p><strong>Jawaban dan penyelesaian untuk guru (Kelas 1).</strong> <span data-lock-out>Masuk dengan akun Kelas 1 untuk melihatnya.</span><span data-lock-in="0" hidden>Akunmu belum memiliki buku ini.</span><span data-lock-in="2" hidden>Akunmu Kelas 2: materi, soal, dan petunjuk terbuka; penyelesaian ada di Kelas 1.</span></p>
           <a class="btn" href="${rel}login.html" data-login-return data-lock-out>Masuk</a>${book.jual.aktif ? ` <a class="btn btn-ghost" href="${rel}${urlBeli(site, book.slug)}?kelas=1">Beli Kelas 1</a>` : ''}
         </div>
         <div class="solution-content protectable" data-solution hidden></div>
-        <script type="application/json" data-solution-payload>${JSON.stringify({ id: p.id, ...p.solutionEnc })}</script>
-      </section>
+        <script type="application/json" data-solution-payload>${JSON.stringify({ id: p.id, ...p.solutionEnc })}</script>` }])}
       <div class="problem-actions">
         <button type="button" class="btn btn-ghost" data-mark-done>Tandai sudah dikerjakan</button>
         <a class="btn btn-ghost" href="print.html">Cetak / Simpan PDF</a>
@@ -434,26 +433,14 @@ function problemPage({ site, book, chapter, problem, prev, next }) {
   });
 }
 
-// Printable A4 pages in the book's layout: problems first, then hints, then (teachers) solutions.
+// Printable A4 pages of a chapter or of one problem (cetak-templates.js): problems, hints, then (teachers) solutions.
 function printPage({ site, book, rel, heading, chapterNumber, items, backHref }) {
-  const coverInfo = Object.fromEntries(Object.entries(book.cover).map(([k, v]) => [k, String(v)]));
-  const soal = items.map((p) => `<li class="pp-soal">
-      <div class="soal-num"><span class="num">${e(p.number)}</span>${stars(p.level)}${p.uraian ? '<span class="pen">✒</span>' : ''}</div>
-      <div class="soal-body">${withSource(p)}</div>
-    </li>`).join('\n');
-  const petunjuk = items.filter((p) => p.hintsHtml.length || p.hintCount).map((p) => (p.hintsHtml.length ? `<div class="pp-pet">
-      <span class="pp-pet-num">${e(p.number)}</span>
-      <div>${p.hintsHtml.map((h, k) => `<p>${p.hintsHtml.length > 1 ? `<strong>(${k + 1})</strong> ` : ''}${h}</p>`).join('')}</div>
-    </div>` : `<div class="pp-pet" data-paid-hint-of="${e(p.slug)}" data-src="${e(p.paidSrc)}" hidden>
-      <span class="pp-pet-num">${e(p.number)}</span>
-      <div data-hint-body></div>
-    </div>`)).join('\n');
-  const solusi = items.map((p) => `<div class="pp-sol">
-      <div class="pp-sol-head"><strong>Soal ${e(p.number)}</strong> ${stars(p.level)}${p.uraian ? ' <span class="pen">✒</span>' : ''}</div>
-      <div data-solution></div>
-      <script type="application/json" data-solution-payload>${JSON.stringify({ id: p.id, ...p.solutionEnc })}</script>
-    </div>`).join('\n');
-
+  const jenis = chapterNumber ? `Bab ${chapterNumber}, latihan soal` : 'Latihan soal';
+  const isi = items.map((p) => ({
+    no: p.number, bintang: stars(p.level), uraian: p.uraian === true, html: withSource(p), hints: p.hintsHtml,
+    bayar: !p.hintsHtml.length && p.hintCount ? { slug: p.slug, src: p.paidSrc } : null, id: p.id, enc: p.solutionEnc,
+  }));
+  const jumlah = `${items.length} soal`;
   return layout({
     site,
     rel,
@@ -461,44 +448,11 @@ function printPage({ site, book, rel, heading, chapterNumber, items, backHref })
     print: true,
     title: `Cetak: ${heading}`,
     bodyClass: 'print-view',
-    body: `<div class="print-toolbar no-print">
-      <a href="${backHref}">‹ Kembali</a>
-      ${petunjuk ? '<label data-opt-hints-wrap><input type="checkbox" data-opt-hints checked> Sertakan petunjuk</label>' : '<input type="checkbox" data-opt-hints hidden>'}
-      <label data-opt-solutions-wrap data-has="${items.some((p) => p.solutionEnc && Object.keys(p.solutionEnc).length) ? 1 : 0}" hidden><input type="checkbox" data-opt-solutions checked> Sertakan solusi</label>
-      <label>Nama pada tanda air <input type="text" data-print-name maxlength="40" placeholder="misalnya nama sekolah"></label>
-      <button type="button" class="btn" data-print>Cetak / Simpan PDF</button>
-      <span class="print-tip">Setiap halaman dicetak sebagai gambar dengan tanda air dan nomor cetak (ID) yang unik.</span>
-      <span class="print-status" data-print-status hidden></span>
-    </div>
-    <template data-print-cover>
-      <div class="pp-cover-art" aria-hidden="true"><img src="${rel}assets/img/latar.svg" alt=""></div>
-      <div class="pp-cover-band">
-        <p class="pp-cover-kicker">${chapterNumber ? `Bab ${chapterNumber} · ` : ''}Latihan Soal</p>
-        <h1 class="pp-cover-title">${e(heading)}</h1>
-        <p class="pp-cover-sub">${e(coverInfo.title)}${coverInfo.subtitle ? ` · ${e(coverInfo.subtitle)}` : ''}</p>
-        <p class="pp-cover-author">${e(site.author || site.organization || '')}</p>
-        <p class="pp-cover-meta"><span>${e(coverInfo.series || '')}</span><span>${e(coverInfo.year || '')}</span></p>
-        <p class="pp-cover-for" data-cover-name hidden></p>
-      </div>
-    </template>
-    <div class="sheet">
-      <div class="pp-running"><span>${e(book.title)}</span><span>${e(heading)}</span></div>
-      <header class="bab-head">
-        <div class="bab-head-text">${chapterNumber ? '<span class="bab-label">Bab</span>' : ''}<h1>${e(heading)}</h1></div>
-        ${chapterNumber ? `<span class="bab-num">${chapterNumber}</span>` : ''}
-      </header>
-      <h2 class="section-title"><span class="section-num">${chapterNumber || '★'}</span>Latihan Soal</h2>
-      <ol class="soal-list pp-list">${soal}</ol>
-      ${petunjuk ? `<section class="pp-petunjuk" data-print-hints>
-        <h2 class="section-title"><span class="section-num">?</span>Petunjuk</h2>
-        ${petunjuk}
-      </section>` : ''}
-      <section class="pp-solusi" data-print-solution hidden>
-        <h2 class="section-title"><span class="section-num">✓</span>Solusi Latihan Soal</h2>
-        ${solusi}
-      </section>
-      <footer class="pp-footer">${e(site.organization || site.title)}${book.version ? ` · VERSI ${e(book.version)}` : ''}</footer>
-    </div>`,
+    body: Cetak.bilah({
+      rel, kembali: backHref, judul: heading, nama: 'Nama pada tanda air', tip: Cetak.TIP_TANDA,
+      opsi: { petunjuk: isi.some((p) => p.hints.length || p.bayar), solusi: isi.some((p) => p.enc && p.enc.ct) },
+    }) + Cetak.sampul({ rel, site, jenis, judul: heading, sub: `${book.title}, ${jumlah}` })
+      + Cetak.lembar({ rel, site, jenis, judul: heading, fakta: `${book.title}, ${jumlah}`, items: isi }),
   });
 }
 
