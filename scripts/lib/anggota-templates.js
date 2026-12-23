@@ -5,6 +5,7 @@
 const { escapeHtml: e } = require('./tex');
 const { layout, pdfButton } = require('./templates');
 const { urlBeli } = require('./kelas');
+const Diskusi = require('./diskusi-templates');
 
 const PROVINSI = ['Aceh', 'Bali', 'Banten', 'Bengkulu', 'DI Yogyakarta', 'DKI Jakarta', 'Gorontalo', 'Jambi', 'Jawa Barat', 'Jawa Tengah', 'Jawa Timur', 'Kalimantan Barat', 'Kalimantan Selatan', 'Kalimantan Tengah', 'Kalimantan Timur', 'Kalimantan Utara', 'Kepulauan Bangka Belitung', 'Kepulauan Riau', 'Lampung', 'Maluku', 'Maluku Utara', 'Nusa Tenggara Barat', 'Nusa Tenggara Timur', 'Papua', 'Papua Barat', 'Papua Barat Daya', 'Papua Pegunungan', 'Papua Selatan', 'Papua Tengah', 'Riau', 'Sulawesi Barat', 'Sulawesi Selatan', 'Sulawesi Tengah', 'Sulawesi Tenggara', 'Sulawesi Utara', 'Sumatera Barat', 'Sumatera Selatan', 'Sumatera Utara', 'Luar negeri'];
 const PERAN = ['Siswa SD', 'Siswa SMP', 'Siswa SMA', 'Mahasiswa', 'Guru / pembina', 'Orang tua', 'Lainnya'];
@@ -96,7 +97,7 @@ function akunPage({ site, books }) {
     site.kontes && ['kontes/index.html', 'Kontes online', 'Berlatih dengan waktu terbatas'],
   ].filter(Boolean).map(([href, t, d]) => `<li><a href="${href}"><strong>${t}</strong><span>${d}</span></a></li>`).join('');
   return layout({
-    site, rel: '', title: 'Akun', bodyClass: 'tool-page akun-page', skrip: ['jejak.js', 'halaman-akun.js'],
+    site, rel: '', title: 'Akun', bodyClass: 'tool-page akun-page', skrip: ['jejak.js', 'halaman-akun.js', ...(sv && site.server.pengingat ? ['pengingat.js'] : [])],
     body: `<nav class="crumbs"><a href="index.html">Beranda</a> › Akun</nav>
     <div data-akun-in hidden>
       <header class="ak-kepala" data-akun-segar>
@@ -119,6 +120,7 @@ function akunPage({ site, books }) {
       ${sv ? `<section data-anggota hidden aria-labelledby="ak-atur"><h2 id="ak-atur">Pengaturan</h2>
         <details class="ak-atur"><summary>Data diri</summary><form class="login-card ag-lebar" data-profil method="post">${isianData}<button class="btn" type="submit">Simpan</button>${kabar}</form></details>
         <details class="ak-atur"><summary>Ganti kata sandi</summary><form class="login-card ag-lebar" data-ganti method="post">${sandiBaru('Kata sandi baru')}<button class="btn" type="submit">Ganti</button>${kabar}</form></details>
+        ${Diskusi.pengaturanSurel(site)}
       </section>` : ''}
       <p class="muted">Tanda soal selesai tersimpan di perangkat ini saja.</p>
     </div>
@@ -133,7 +135,7 @@ function akunPage({ site, books }) {
 // Only a shell: the server gives the data to managers and to nobody else
 function kelolaPage({ site }) {
   return layout({
-    site, rel: '', title: 'Kelola', bodyClass: 'tool-page kelola-page',
+    site, rel: '', title: 'Kelola', bodyClass: 'tool-page kelola-page', skrip: ['kelola-diskusi.js'],
     body: `<nav class="crumbs"><a href="index.html">Beranda</a> › <a href="akun.html">Akun</a> › Kelola</nav>
     <h1>Kelola situs</h1>
     <div data-kelola>
@@ -150,6 +152,7 @@ function kelolaPage({ site }) {
         <h2>Kontes</h2>
         <p class="muted">Buat kontes, nilai jawaban uraian, dan umumkan hasilnya.</p>
         <p><a class="btn" href="kelola-kontes.html">Kelola kontes</a></p>
+        ${Diskusi.kelolaBagian()}
       </div>
     </div>`,
   });

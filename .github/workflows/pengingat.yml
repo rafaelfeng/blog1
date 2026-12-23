@@ -1,0 +1,39 @@
+name: Email reminders
+
+# Every hour: sends the reminders that are due (scripts/pengingat.js, docs/diskusi.md). Off until the
+# repository variable SUREL_PENGIRIM is set, and a skipped run costs no minutes. GitHub may start a
+# scheduled run late; every email goes out once, however often this runs.
+on:
+  schedule:
+    - cron: '40 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pengingat
+  cancel-in-progress: false
+
+jobs:
+  kirim:
+    if: vars.SUREL_PENGIRIM != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            src/assets/js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Send what is due
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          SUREL_PENGIRIM: ${{ vars.SUREL_PENGIRIM }}
+        run: node scripts/pengingat.js

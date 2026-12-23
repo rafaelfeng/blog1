@@ -253,4 +253,4 @@ function latihanPrintPage({ site }) {
   });
 }
 
-module.exports = { paketIndexPage, paketPage, paketPrintPage, latihanPage, latihanPrintPage, paketTitle, sourcesOf, tabs };
+module.exports = { paketIndexPage, paketPage, paketPrintPage, latihanPage, latihanPrintPage, paketTitle, sourcesOf, tabs, siteBaseUrl };

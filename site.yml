@@ -45,6 +45,7 @@ jual:
 server:
   url: "https://xlnlfrdnprociredpggp.supabase.co"
   kunci: "sb_publishable_3NW4sGI9JVM9QyBMFbTSAg_zXLVZEbA"  # publishable key (sb_publishable_...); safe to publish
+  pengingat: false           # true once reminders by email can be sent (docs/diskusi.md): shows them on the account page
   email: false               # true once Supabase can send email (custom SMTP): "forgot password" by email
 # With the server on, a visitor without an account may look at problems this many minutes a day
 # (0 = no limit). Solutions always need an account.

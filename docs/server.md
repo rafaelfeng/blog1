@@ -66,6 +66,8 @@ private repository needs GitHub Pro (part of the student benefits); Cloudflare P
 Settings, for example with the free plan of Brevo or Resend. Then set `email: true` under `server` in
 `site.yml`. Until then the page points to WhatsApp, and the manager's page makes a new password.
 
+Discussion under problems, error reports and email reminders: [`diskusi.md`](diskusi.md).
+
 ## More than one book
 
 Every folder in `content/` with a `book.yml` is a book with its own price, keys, orders and

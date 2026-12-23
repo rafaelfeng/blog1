@@ -33,6 +33,7 @@ const akunLib = require('./lib/akun');
 const kontesMuat = require('./lib/kontes-muat');
 const kontesTpl = require('./lib/kontes-templates');
 const anggotaTpl = require('./lib/anggota-templates');
+const diskusiTpl = require('./lib/diskusi-templates');
 const Server = require('./lib/server');
 const versi = require('./lib/versi');
 const Daftar = require('../src/assets/js/daftar');
@@ -643,6 +644,8 @@ async function main() {
     write('daftar.html', anggotaTpl.daftarPage({ site }));
     write('sandi.html', anggotaTpl.sandiPage({ site }));
     write('kelola.html', anggotaTpl.kelolaPage({ site }));
+    write('kelola-diskusi.html', diskusiTpl.kelolaDiskusiPage({ site }));
+    write('berhenti.html', diskusiTpl.berhentiPage({ site }));
     // what the deploy sends to the database (scripts/sinkron.js); never published
     Server.tulisSinkron(ROOT, { site, kontes, books });
   }
