@@ -431,19 +431,7 @@
     });
   }
 
-  // ---------------------------------------------------------------- motion: reveal on scroll
-  // Elements with class "reveal" fade up once when they enter the screen. Nothing moves for
-  // people who ask for reduced motion (the CSS shows everything at once then).
-  var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var autoReveal = document.querySelectorAll('main h2, .bank-problem .soal-statement, .bank-attrib, .harian-card, .card, .part, .chapter-card, .stat');
-  autoReveal.forEach(function (x) { if (!x.closest('[data-bank]')) x.classList.add('reveal'); });
-  var revealEls = document.querySelectorAll('.reveal:not(.bk-card)');
-  if (!reduceMotion && 'IntersectionObserver' in window) {
-    var rio = new IntersectionObserver(function (es) {
-      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -30px 0px' });
-    revealEls.forEach(function (x) { rio.observe(x); });
-  } else revealEls.forEach(function (x) { x.classList.add('in'); });
+  // for the lists that bank-list.js fills in; every other movement is in gerak.js
   document.documentElement.classList.add('js-motion');
 
   updateTeacherUi();
