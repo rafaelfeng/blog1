@@ -5,7 +5,7 @@
 const { layout } = require('./templates');
 
 const forumPage = ({ site, rel = '../' }) => layout({
-  site, rel, title: 'Diskusi', nav: 'forum', wide: true, bodyClass: 'forum-page', skrip: ['tulisan.js', 'utas.js', 'forum.js'],
+  site, rel, title: 'Diskusi', nav: 'diskusi', wide: true, bodyClass: 'forum-page', skrip: ['tulisan.js', 'utas.js', 'forum.js'],
   body: `<link rel="stylesheet" href="${rel}assets/css/diskusi.css">
 <link rel="stylesheet" href="${rel}assets/css/forum.css">
 <div class="fr" data-forum hidden></div>

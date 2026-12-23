@@ -114,7 +114,7 @@ function header(site, rel, book, nav = '') {
       ${site.kontes ? top('kontes/index.html', 'kontes', 'Kontes') : ''}
       ${latihan}
       ${site.harian ? top('soal-harian/index.html', 'harian', 'Soal harian') : ''}
-      ${site.forum ? top('forum/index.html', 'forum', 'Diskusi') : ''}
+      ${site.forum ? top('forum/index.html', 'diskusi', 'Diskusi') : ''}
       ${buku}
       <a class="teacher-link" href="${rel}login.html" data-login-link>Masuk</a>
       ${site.server ? `<a class="teacher-link ag-daftar" href="${rel}daftar.html" data-login-link>Daftar</a>` : ''}
