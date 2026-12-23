@@ -29,7 +29,7 @@ function daftarPage({ site }) {
     site, rel: '', title: 'Daftar', bodyClass: 'login-page',
     body: `<section class="login-card ag-lebar">
       <h1>Daftar gratis</h1>
-      <p>Akunmu langsung aktif setelah data ini dikirim: seluruh bank soal, solusinya, dan kontes. Sudah punya akun? <a href="login.html" data-bawa-next>Masuk</a></p>
+      <p>Akun gratis membuka seluruh bank soal, solusinya, dan kontes. <span data-pakai-email hidden>Setelah mendaftar, kami kirim email untuk mengaktifkan akunmu.</span> Sudah punya akun? <a href="login.html" data-bawa-next>Masuk</a></p>
       <form data-daftar method="post">
         ${isianData}
         <div class="ag-dua">
@@ -53,15 +53,53 @@ function sandiPage({ site }) {
       <div data-sandi-minta>
         <h1>Lupa kata sandi</h1>
         <p class="login-msg no" data-sandi-galat hidden>Tautan itu sudah dipakai atau kedaluwarsa. Minta tautan baru.</p>
-        ${site.server.email ? `<p>Tulis email akunmu. Kami kirim tautan untuk membuat kata sandi baru.</p>
-        <form data-lupa method="post"><label>Email <input name="email" type="email" autocomplete="email" required></label><button class="btn" type="submit">Kirim tautan</button>${kabar}</form>`
-    : `<p>Kirim pesan WhatsApp ke <a href="https://wa.me/${e((site.kelas || {}).whatsapp || '')}">${e(wa)}</a> dengan email akunmu. Kami buatkan kata sandi baru, lalu kamu bisa menggantinya di halaman Akun.</p>`}
+        <div data-pakai-email hidden><p>Tulis email akunmu. Kami kirim tautan untuk membuat kata sandi baru.</p>
+        <form data-lupa method="post"><label>Email <input name="email" type="email" autocomplete="email" required></label><button class="btn" type="submit">Kirim tautan</button>${kabar}</form></div>
+        <div data-tanpa-email><p>Kirim pesan WhatsApp ke <a href="https://wa.me/${e((site.kelas || {}).whatsapp || '')}">${e(wa)}</a> dengan email akunmu. Kami buatkan kata sandi baru, lalu kamu bisa menggantinya di halaman Akun.</p></div>
       </div>
       <div data-sandi-baru hidden>
         <h1>Buat kata sandi baru</h1>
         <form data-ganti method="post">${sandiBaru('Kata sandi baru')}<button class="btn" type="submit">Simpan</button>${kabar}</form>
       </div>
       <p class="login-note"><a href="login.html">Kembali ke halaman masuk</a></p>
+    </section>`,
+  });
+}
+
+// After signing up, when Supabase confirms addresses by email. One section is shown at a time.
+function konfirmasiPage({ site }) {
+  const wa = waSitus(site);
+  const ulang = (label) => `<form data-ulang method="post"><label>Email <input name="email" type="email" autocomplete="email" maxlength="120" required></label><button class="btn btn-ghost" type="submit">${label}</button>${kabar}</form>`;
+  return layout({
+    site, rel: '', title: 'Aktifkan akun', bodyClass: 'login-page',
+    body: `<section class="login-card" data-konfirmasi>
+      <div data-layar="tunggu"><h1>Sebentar…</h1><p>Kami sedang memeriksa tautanmu.</p></div>
+      <div data-layar="periksa" hidden>
+        <h1>Periksa emailmu</h1>
+        <p class="login-msg no" data-belum hidden>Akun ini belum aktif karena emailnya belum dikonfirmasi.</p>
+        <p>Kami mengirim email ke <strong data-email></strong>. Buka tautan di dalamnya untuk mengaktifkan akunmu.</p>
+        <form data-kode method="post"><label>Atau tulis kode dari email itu <input name="kode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,12}" title="Kode angka dari email" required></label><button class="btn" type="submit">Aktifkan akun</button>${kabar}</form>
+        <details class="ak-atur"><summary>Belum menerima email?</summary>
+          <p>Tunggu satu atau dua menit, lalu periksa folder spam dan promosi. Pastikan alamatnya benar. Kamu bisa meminta email baru di sini.</p>
+          ${ulang('Kirim ulang email')}
+          <p class="login-note">Alamatnya salah? <a href="daftar.html">Daftar lagi dengan email yang benar</a>.${wa ? ` Masih terkendala? Hubungi WhatsApp ${e(wa)}.` : ''}</p></details>
+      </div>
+      <div data-layar="aktifkan" hidden>
+        <h1>Aktifkan akunmu</h1>
+        <p>Tinggal satu langkah. Tekan tombol ini untuk mengonfirmasi emailmu.</p>
+        <p class="akun-actions"><button type="button" class="btn" data-aktifkan>Aktifkan akun</button></p>
+        ${kabar}
+      </div>
+      <div data-layar="habis" hidden>
+        <h1>Tautan ini tidak berlaku lagi</h1>
+        <p>Tautan hanya bisa dipakai sekali dan ada batas waktunya. Jika kamu sudah mengaktifkan akun, langsung <a href="login.html">masuk</a> saja. Jika belum, minta email baru.</p>
+        ${ulang('Kirim email baru')}
+      </div>
+      <div data-layar="siap" hidden>
+        <h1>Akunmu aktif</h1>
+        <p>Bank soal, solusinya, dan kontes sudah terbuka untukmu.</p>
+        <p class="akun-actions"><a class="btn" href="akun.html" data-lanjut-ke>Buka akun</a><a class="btn btn-ghost" href="bank/index.html">Lihat bank soal</a></p>
+      </div>
     </section>`,
   });
 }
@@ -180,4 +218,4 @@ function halaman404({ site }) {
 `;
 }
 
-module.exports = { daftarPage, sandiPage, akunPage, kelolaPage, kelolaKontesPage, halaman404 };
+module.exports = { konfirmasiPage, daftarPage, sandiPage, akunPage, kelolaPage, kelolaKontesPage, halaman404 };
