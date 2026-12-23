@@ -3,7 +3,7 @@
 // All parts are in the page; src/assets/js/peran-awal.js marks <html> with the level before the
 // first drawing and src/assets/css/kerangka.css shows the parts for it. That way nothing jumps
 // while the login is checked, and one page file serves everyone. docs/merek.md lists who sees what.
-//   u-tamu, u-masuk, u-buku, u-tanpa-buku, u-korektor, u-penyelenggara, u-pengelola, u-alat
+//   u-tamu, u-masuk, u-buku, u-tanpa-buku, u-murid, u-pengajar, u-korektor, u-penyelenggara, u-pengelola, u-alat
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -66,10 +66,15 @@ function header(site, rel, book, nav = '') {
   const buku = site.bukuSlug || book ? menu('buku', '<span class="u-tanpa-buku">Buku</span><span class="u-buku">Buku saya</span>', `
         <div>${satu ? link(`${satu}/index.html`, 'Lanjut membaca', 'Daftar bab, materi, dan latihannya', 'u-buku') : ''}${site.banyakBuku ? link('buku.html', 'Semua buku') + (site.buku || []).map((b) => link(urlBuku(site, b.slug), b.title)).join('') : link('buku.html', 'Tentang buku', 'Isi, contoh soal, dan edisinya', 'u-tanpa-buku')}${satu ? link(`${satu}/index.html`, 'Daftar bab', '', 'u-tanpa-buku') + link(`${satu}/latihan.html`, 'Latihan acak dari buku') : ''}${link('akun.html#ak-buku', 'Unduh PDF', 'Edisi bertanda namamu', 'u-buku')}${jual ? link('beli.html', site.server ? 'Keanggotaan buku' : 'Beli buku', '', '', ` data-beli-nav="${site.banyakBuku ? '' : e(site.bukuSlug)}"`) : ''}</div>`) : '';
 
+  // courses: one link; with the server also the own classes
+  const kursus = !site.kursus ? '' : !site.server ? top('kursus/index.html', 'kursus', 'Kursus') : menu('kursus', 'Kursus', `
+        <div>${link('kursus/index.html', 'Daftar kelas', 'Kelas yang dibuka dan biayanya')}${link('kursus/saya.html', 'Kelasku', 'Jadwal, tugas, dan materi kelasmu', 'u-masuk')}${link('kursus/mengajar.html', 'Mengajar', 'Kelas yang kamu ajar', 'u-pengajar')}${link('kursus/bantuan.html', 'Bantuan kelas', 'Tanya, lapor, atau minta kelas privat', 'u-masuk')}</div>`);
+
   const akun = `<details class="nav-menu akun-menu u-masuk" name="nav"><summary class="akun-tombol" aria-label="Menu akun"><span class="akun-bulat" data-akun-inisial aria-hidden="true"></span><span class="akun-siapa"><span data-akun-label>Akun</span><small data-akun-level></small></span>${PANAH}</summary><div class="nav-panel"><div>
         <p class="akun-kartu"><strong data-akun-nama></strong><span data-akun-email></span></p>
-        ${link('akun.html', 'Akun saya')}${site.rencana ? link('belajar.html', 'Dasbor belajar') + link('simpanan.html', 'Soal tersimpan') : ''}${site.server && site.kontes ? link('kontes/saya.html', 'Kontes dan sertifikatku') : ''}
+        ${link('akun.html', 'Akun saya')}${site.rencana ? link('belajar.html', 'Dasbor belajar') + link('simpanan.html', 'Soal tersimpan') : ''}${site.server && site.kursus ? link('kursus/saya.html', 'Kelasku', '', 'u-murid') : ''}${site.server && site.kontes ? link('kontes/saya.html', 'Kontes dan sertifikatku') : ''}
         ${site.server ? `<div class="akun-kerja u-alat"><p>Tugasmu</p>
+          ${site.kursus ? `<a class="u-pengajar" href="${rel}kursus/mengajar.html">Mengajar${hitung('mengajar')}</a>` : ''}
           <a class="u-korektor" href="${rel}koreksi.html">Koreksi uraian${hitung('korektor')}</a>
           ${site.sewa ? `<a class="u-penyelenggara" href="${rel}penyelenggara.html" data-peran-ruang="${rel}penyelenggara.html">Ruang penyelenggara</a>` : ''}
           <a class="u-pengelola" href="${rel}kelola.html">Kelola situs${hitung('pesanan')}</a></div>` : ''}
@@ -84,7 +89,7 @@ function header(site, rel, book, nav = '') {
       ${koleksi}
       ${latihan}
       ${site.kontes ? top('kontes/index.html', 'kontes', 'Kontes') : ''}
-      ${site.kursus ? top('kursus/index.html', 'kursus', 'Kursus') : ''}
+      ${kursus}
       ${site.forum ? top('forum/index.html', 'diskusi', 'Diskusi') : ''}
       ${buku}
       <p class="nav-tamu u-tamu"><a class="btn btn-ghost" href="${rel}login.html" data-login-link>Masuk</a>${site.server ? `<a class="btn" href="${rel}daftar.html" data-login-link>Daftar gratis</a>` : ''}</p>
@@ -107,7 +112,7 @@ function alat(site, rel) {
   return `
 <nav class="alat u-alat no-print" aria-label="Alat kerja"><div class="container alat-isi">
   <strong data-akun-level></strong>
-  ${a('kelola.html', 'Pesanan dan anggota', 'u-pengelola', 'pesanan')}${site.kontes ? a('kelola-kontes.html', 'Kelola kontes', 'u-pengelola') : ''}${site.hasBank ? a('kelola-diskusi.html', 'Diskusi dan laporan', 'u-pengelola') : ''}${site.sewa ? a('kelola-sewa.html', 'Penyewa', 'u-pengelola', 'sewa') : ''}${a('editor/index.html', 'Editor soal', 'u-pengelola')}${site.sewa ? a('penyelenggara.html', 'Ruangku', 'u-penyelenggara', '', ` data-peran-ruang="${rel}penyelenggara.html"`) + a('penyelenggara.html', 'Kontes di ruangku', 'u-penyelenggara', '', ` data-peran-ruang="${rel}sewa-kontes.html"`) + a('sewa.html', 'Paket sewa', 'u-penyelenggara') : ''}${a('koreksi.html', 'Koreksi uraian', 'u-korektor', 'korektor')}
+  ${site.kursus ? a('kursus/mengajar.html', 'Mengajar', 'u-pengajar', 'mengajar') : ''}${a('kelola.html', 'Pesanan dan anggota', 'u-pengelola', 'pesanan')}${site.kursus ? a('kelola-kursus.html', 'Kursus', 'u-pengelola', 'kursus') : ''}${site.kontes ? a('kelola-kontes.html', 'Kelola kontes', 'u-pengelola') : ''}${site.hasBank ? a('kelola-diskusi.html', 'Diskusi dan laporan', 'u-pengelola') : ''}${site.sewa ? a('kelola-sewa.html', 'Penyewa', 'u-pengelola', 'sewa') : ''}${a('editor/index.html', 'Editor soal', 'u-pengelola')}${site.sewa ? a('penyelenggara.html', 'Ruangku', 'u-penyelenggara', '', ` data-peran-ruang="${rel}penyelenggara.html"`) + a('penyelenggara.html', 'Kontes di ruangku', 'u-penyelenggara', '', ` data-peran-ruang="${rel}sewa-kontes.html"`) + a('sewa.html', 'Paket sewa', 'u-penyelenggara') : ''}${a('koreksi.html', 'Koreksi uraian', 'u-korektor', 'korektor')}
 </div></nav>`;
 }
 
@@ -123,10 +128,10 @@ function footer(site) {
     <div class="footer-atas"><div>${brand(site, '{{ROOT}}')}${site.tagline ? `<p class="footer-slogan">${e(site.tagline)}</p>` : ''}</div>
     <nav class="footer-cols" aria-label="Peta situs">
       ${col('Koleksi soal', site.hasBank ? [link('koleksi/index.html', 'Semua kontes'), ...(site.koleksi || []).map((g) => link(`koleksi/index.html#${encodeURIComponent(g.id)}`, e(g.nama)))] : [])}
-      ${col('Belajar', [site.rencana && link('belajar.html', 'Dasbor belajar', 'u-masuk'), site.rencana && link('simpanan.html', 'Soal tersimpan', 'u-masuk'), site.hasBank && link('bank/index.html', 'Cari soal'), site.rencana && link('rencana/index.html', 'Rencana latihan'), site.hasBank && link('bank/latihan/index.html', 'Buat latihan'), site.harian && link('soal-harian/index.html', 'Soal harian'), site.kontes && link('kontes/index.html', 'Kontes online'), site.kursus && link('kursus/index.html', 'Kursus'), site.forum && link('forum/index.html', 'Diskusi')])}
+      ${col('Belajar', [site.rencana && link('belajar.html', 'Dasbor belajar', 'u-masuk'), site.rencana && link('simpanan.html', 'Soal tersimpan', 'u-masuk'), site.hasBank && link('bank/index.html', 'Cari soal'), site.rencana && link('rencana/index.html', 'Rencana latihan'), site.hasBank && link('bank/latihan/index.html', 'Buat latihan'), site.harian && link('soal-harian/index.html', 'Soal harian'), site.kontes && link('kontes/index.html', 'Kontes online'), site.kursus && link('kursus/index.html', 'Kursus'), site.kursus && site.server && link('kursus/saya.html', 'Kelasku', 'u-masuk'), site.forum && link('forum/index.html', 'Diskusi')])}
       ${col('Buku', site.bukuSlug ? [...(site.banyakBuku ? [link('buku.html', 'Semua buku'), ...(site.buku || []).map((x) => link(urlBuku(site, x.slug), e(x.title)))] : [link('buku.html', 'Tentang buku'), link(`${site.bukuSlug}/index.html`, 'Daftar bab')]), link('akun.html#ak-buku', 'Unduh PDF', 'u-buku'), jual && link('beli.html', site.server ? 'Keanggotaan buku' : 'Beli buku', 'u-tanpa-buku')] : [])}
-      ${col('Akun', [site.server && link('daftar.html', 'Daftar gratis', 'u-tamu'), link('login.html', 'Masuk', 'u-tamu'), site.server && link('sandi.html', 'Lupa kata sandi', 'u-tamu'), link('akun.html', 'Akun saya', 'u-masuk'), site.server && link('kontes/saya.html', 'Kontesku', 'u-masuk'), site.server && link('sertifikat.html', 'Periksa sertifikat'), site.sewa && link('sewa.html', 'Adakan kontesmu sendiri', 'u-bukan-penyelenggara')])}
-      ${site.server ? col('Alat kerja', [link('kelola.html', 'Kelola situs', 'u-pengelola'), link('kelola-kontes.html', 'Kelola kontes', 'u-pengelola'), link('kelola-diskusi.html', 'Diskusi dan laporan', 'u-pengelola'), site.sewa && link('kelola-sewa.html', 'Penyewa', 'u-pengelola'), link('editor/index.html', 'Editor soal', 'u-pengelola'), site.sewa && link('penyelenggara.html', 'Ruang penyelenggara', 'u-penyelenggara', ' data-peran-ruang="{{ROOT}}penyelenggara.html"'), link('koreksi.html', 'Koreksi uraian', 'u-korektor')], 'u-alat') : ''}
+      ${col('Akun', [site.server && link('daftar.html', 'Daftar gratis', 'u-tamu'), link('login.html', 'Masuk', 'u-tamu'), site.server && link('sandi.html', 'Lupa kata sandi', 'u-tamu'), link('akun.html', 'Akun saya', 'u-masuk'), site.server && link('kontes/saya.html', 'Kontesku', 'u-masuk'), site.server && link('sertifikat.html', 'Periksa sertifikat'), site.server && site.kursus && link('kursus/mengajar.html', 'Jadi pengajar', 'u-bukan-pengajar'), site.sewa && link('sewa.html', 'Adakan kontesmu sendiri', 'u-bukan-penyelenggara')])}
+      ${site.server ? col('Alat kerja', [site.kursus && link('kursus/mengajar.html', 'Mengajar', 'u-pengajar'), link('kelola.html', 'Kelola situs', 'u-pengelola'), site.kursus && link('kelola-kursus.html', 'Kelola kursus', 'u-pengelola'), link('kelola-kontes.html', 'Kelola kontes', 'u-pengelola'), link('kelola-diskusi.html', 'Diskusi dan laporan', 'u-pengelola'), site.sewa && link('kelola-sewa.html', 'Penyewa', 'u-pengelola'), link('editor/index.html', 'Editor soal', 'u-pengelola'), site.sewa && link('penyelenggara.html', 'Ruang penyelenggara', 'u-penyelenggara', ' data-peran-ruang="{{ROOT}}penyelenggara.html"'), link('koreksi.html', 'Koreksi uraian', 'u-korektor')], 'u-alat') : ''}
     </nav></div>
     <p class="footer-note">© ${new Date().getFullYear()} ${e(site.author || site.organization || site.title)}</p>
   </div></footer>`;

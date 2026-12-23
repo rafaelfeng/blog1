@@ -55,6 +55,10 @@ test('level of the reader: every kind of account', () => {
   assert.equal(level({ ...a, buku: {} }).level, 'masuk');
   assert.equal(level({ ...a, buku: { b: { kelas: 2 } } }).level, 'masuk buku');
   assert.equal(level({ v: 2, u: 'guru1', kelas: 1 }).level, 'masuk buku'); // an account by user name
+  assert.equal(level({ ...a, buku: {} }, { u: 'X', murid: true }).level, 'masuk murid'); // a pupil gets no bar with tools
+  const g = level({ ...a, buku: {} }, { u: 'X', murid: true, pengajar: true });
+  assert.equal(g.level, 'masuk murid pengajar alat');
+  assert.equal(g.el['[data-akun-level]'].textContent, 'Pengajar');
   const k = level({ ...a, buku: { b: { kelas: 2 } } }, { u: 'X', korektor: 1, tunggu: { korektor: 120 } });
   assert.equal(k.level, 'masuk buku korektor alat');
   assert.equal(k.el['[data-akun-level]'].textContent, 'Korektor');
