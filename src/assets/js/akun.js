@@ -5,6 +5,10 @@
 // the class (1 or 2), the content keys of that class (k1 = solutions, k2 = paid book
 // content) and the name, school and email printed on downloaded PDFs. It is kept in this
 // browser (localStorage) until the reader logs out. See scripts/lib/akun.js.
+//
+// Members of the server (server.js) log in with their email. Their name, class and keys come
+// from the server and are kept in the same place and form, with server: 1 (kelas is missing
+// for a member without the book), so the rest of the site treats both kinds alike.
 (function () {
   'use strict';
   var ROOT = document.body.getAttribute('data-root') || '';
@@ -37,7 +41,21 @@
       .then(function (pt) { return JSON.parse(dec.decode(pt)); });
   }
 
+  // name, class and keys of the logged-in member, fresh from the server
+  function ambilAnggota() {
+    return window.PBServer.rpc('akun_saya').then(function (b) {
+      b.v = 2; b.server = 1; b.diambil = Date.now();
+      set(b); keyCache = {};
+      return b;
+    });
+  }
   function login(username, password) {
+    if (window.PBServer && String(username).indexOf('@') > 0) {
+      return window.PBServer.masuk(username, password).then(ambilAnggota).catch(function (e) {
+        e.pesan = { invalid_credentials: 'Email atau kata sandi salah. Perhatikan huruf besar-kecil kata sandi.', email_not_confirmed: 'Email ini belum dikonfirmasi. Buka tautan di email pendaftaranmu dulu.', ramai: 'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.' }[e.kode] || 'Belum bisa masuk (' + e.kode + '). Coba lagi.';
+        throw e;
+      });
+    }
     var name = String(username).trim().toLowerCase();
     var uHash;
     return crypto.subtle.digest('SHA-256', enc.encode('teacher:' + name)).then(hex).then(function (hh) {
@@ -61,7 +79,11 @@
     });
   }
 
-  function logout() { set(null); keyCache = {}; }
+  function logout() {
+    var a = get();
+    set(null); keyCache = {};
+    return a && a.server && window.PBServer ? window.PBServer.keluar() : Promise.resolve();
+  }
 
   // 'k1' (solutions) or 'k2' (paid book content) as a CryptoKey, or null
   var keyCache = {};
@@ -79,6 +101,12 @@
   function refresh() {
     var a = get();
     if (!a) return Promise.resolve('gone');
+    if (a.server) {
+      if (!window.PBServer) return Promise.resolve('gone');
+      return ambilAnggota().then(function (b) {
+        return b.k1 !== a.k1 || b.k2 !== a.k2 || b.k3 !== a.k3 ? 'new' : 'same';
+      }, function (e) { return e.kode === 'habis' || e.kode === 'masuk' ? 'gone' : 'same'; });
+    }
     if (!a.kek || !a.uh) return Promise.resolve('gone'); // a login from before this version
     return entryOf(a.uh).then(function (entry) {
       if (!entry || entry.salt !== a.salt) return 'gone';
@@ -123,6 +151,18 @@
     notice('Situs sedang diperbarui. <a href="#" onclick="location.reload();return false">Muat ulang</a> dalam 1–2 menit.');
   }
 
+  // A membership that was just switched on (or ran out) shows up without logging in again:
+  // members ask the server once in a while, and always on the account and order pages.
+  var segar = (function () {
+    var a = get();
+    if (!a || !a.server) return Promise.resolve();
+    if (!document.querySelector('[data-akun-segar]') && Date.now() - (a.diambil || 0) < 900000) return Promise.resolve();
+    return refresh().then(function (r) {
+      if (r === 'new') location.reload();
+      else if (r === 'gone') recover();
+    });
+  })();
+
   // { iv, ct, id } with AAD = id  ->  text
   function decryptText(k, payload) {
     return crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(payload.iv), additionalData: enc.encode(payload.id) }, k, fromB64(payload.ct))
@@ -131,9 +171,9 @@
 
   window.PBAkun = {
     STORE: STORE,
-    get: get, login: login, logout: logout, key: key, stale: stale, recover: recover, refresh: refresh, decryptText: decryptText, fromB64: fromB64,
-    kelas: function () { var a = get(); return a ? a.kelas : null; },
+    get: get, login: login, ambilAnggota: ambilAnggota, segar: segar, logout: logout, key: key, stale: stale, recover: recover, refresh: refresh, decryptText: decryptText, fromB64: fromB64,
+    kelas: function () { var a = get(); return a ? a.kelas || null : null; },
     // label for the header
-    label: function () { var a = get(); return a ? (a.peran === 'guru' ? 'Guru' : 'Kelas ' + a.kelas) : ''; },
+    label: function () { var a = get(); return a ? (a.peran === 'guru' ? 'Guru' : a.kelas ? 'Kelas ' + a.kelas : 'Akun') : ''; },
   };
 })();

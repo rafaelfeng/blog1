@@ -1,0 +1,39 @@
+/* Member pages (scripts/lib/anggota-templates.js, src/assets/js/anggota.js). */
+.topnav .ag-daftar { background: var(--ink); color: #fff; }
+.topnav .ag-daftar:hover { background: var(--ink-2); color: #fff; }
+
+.login-card.ag-lebar { max-width: 620px; }
+.login-card h2 { margin: 26px 0 0; font-size: 1.2rem; }
+.login-card select { display: block; width: 100%; font: inherit; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 3px; margin-top: 4px; background: #fff; }
+.ag-dua { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.login-card label small { display: block; font-weight: 400; color: var(--c-slate); }
+.login-card label.ag-setuju { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; font-weight: 400; color: inherit; font-size: .94rem; }
+.login-card .ag-setuju input { width: 18px; height: 18px; margin-top: 4px; }
+.akun-page .login-card { margin: 0 0 24px; }
+
+/* time left for visitors */
+body[data-tamu] { padding-bottom: 64px; }
+.ag-pita { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: center; padding: 9px 16px; background: var(--ink); color: #fff; font-size: .95rem; }
+.ag-pita a:not(.btn) { color: #fff; }
+.ag-pita .btn { background: #fff; color: var(--ink); padding: 5px 14px; }
+@media print { .ag-pita { display: none; } }
+
+/* manager */
+.ag-tabel { overflow-x: auto; margin: 0 0 14px; }
+.ag-tabel table { width: 100%; border-collapse: collapse; background: var(--card); font-size: .94rem; }
+.ag-tabel th, .ag-tabel td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--rule); }
+.ag-tabel th { color: #6B6B67; font-size: .88rem; }
+.ag-tabel .btn { padding: 6px 12px; font-size: .9rem; }
+.ag-atur { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ag-atur select, .ag-atur input, .ag-cari { font: inherit; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 4px; background: #fff; }
+.ag-cari { width: 100%; max-width: 420px; margin: 0 0 14px; padding: 9px 12px; }
+.ag-tabel code { font-size: 1.05rem; user-select: all; }
+
+@media (max-width: 560px) {
+  .ag-dua { grid-template-columns: 1fr; }
+}
+
+/* own row of the scoreboard */
+.kt-saya td { font-weight: 700; background: var(--kertas-soft); }
+.kt-kunci > .kt-html, .kt-kunci > .kt-html > p { display: inline; }
+.login-card h1[tabindex]:focus { outline: none; }

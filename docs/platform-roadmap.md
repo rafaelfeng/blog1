@@ -1,5 +1,7 @@
 # Platform roadmap
 
+> Update, 23 December 2026: steps 1 and 2 are built. Setup: [`server.md`](server.md).
+
 Written 23 December 2026. Prices and limits were read from the providers' pages in the days before.
 
 ## Recommendation

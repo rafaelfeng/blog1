@@ -31,6 +31,8 @@ const kelasLib = require('./lib/kelas');
 const akunLib = require('./lib/akun');
 const kontesMuat = require('./lib/kontes-muat');
 const kontesTpl = require('./lib/kontes-templates');
+const anggotaTpl = require('./lib/anggota-templates');
+const Server = require('./lib/server');
 const versi = require('./lib/versi');
 const Daftar = require('../src/assets/js/daftar');
 
@@ -99,10 +101,12 @@ function extractCommands(src, name) {
   return out;
 }
 
-function makeCtx(where, assetDir) {
+// rahasia: for official contests. The picture goes into the HTML itself; a separate file or an
+// entry in the editor's figure list would publish it before the contest starts.
+function makeCtx(where, assetDir, { rahasia = false } = {}) {
   return {
     warn: (msg) => log('warn', where, msg),
-    tikz: (code, keySource) => tikz.render(code, (msg) => log('warn', where, msg), keySource),
+    tikz: (code, keySource) => tikz.render(code, (msg) => log('warn', where, msg), rahasia ? undefined : keySource),
     image: (file, opt) => {
       const src = path.join(assetDir, file);
       const candidates = [src, `${src}.svg`, `${src}.png`, `${src}.jpg`];
@@ -118,6 +122,10 @@ function makeCtx(where, assetDir) {
       if (!width && /\.svg$/i.test(found)) {
         const w = /<svg[^>]*\swidth="([\d.]+)(pt)?"/.exec(fs.readFileSync(found, 'utf8').slice(0, 600));
         if (w) style = ` style="width:${Math.round(parseFloat(w[1]) * 1.33 * 1.6)}px"`;
+      }
+      if (rahasia) {
+        const mime = { '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg' }[path.extname(found).toLowerCase()] || 'application/octet-stream';
+        return `<figure class="img-figure"><img src="data:${mime};base64,${fs.readFileSync(found).toString('base64')}" alt=""${style}></figure>`;
       }
       imagesToCopy.add(rel);
       return `<figure class="img-figure"><img src="{{ROOT}}content-assets/${rel}" alt=""${style}></figure>`;
@@ -427,12 +435,13 @@ function loadHarian(bank) {
 // Online contests (content/kontes/*.yml, see docs/contest-system.md)
 // ---------------------------------------------------------------------------
 
-function loadKontes(bank, now) {
+function loadKontes(site, bank, now) {
   const dir = path.join(CONTENT, 'kontes');
   return kontesMuat.muat({
     dir, now, bank: new Map((bank ? bank.published : []).map((p) => [p.meta.id, p])),
     onError: (file, msg) => log('error', file, msg),
-    render: (latex, file) => tex.renderBlocks(tex.stripComments(latex), makeCtx(`content/kontes/${file}`, path.join(dir, 'gambar'))),
+    server: !!site.server,
+    render: (latex, file, rahasia) => tex.renderBlocks(tex.stripComments(latex), makeCtx(`content/kontes/${file}`, path.join(dir, 'gambar'), { rahasia })),
   });
 }
 function writeKontes(site, daftar, now) {
@@ -524,10 +533,14 @@ function copyDir(from, to) {
 async function main() {
   const site = yaml.load(fs.readFileSync(path.join(ROOT, 'site.yml'), 'utf8'));
   site.kelas = kelasLib.config(site);
-  const ck = await cry.makeContentKey(process.env.CONTENT_KEY);      // K1: solutions, teacher PDF
-  const k2 = await cry.makeContentKey(process.env.CONTENT_KEY_2);    // K2: paid book content (Kelas 2)
+  site.server = Server.config(site);
+  // with the server on, the database holds the content keys and hands them to members
+  const kunci = site.server && !CHECK_ONLY ? await Server.ambilKunci(site.server, (m) => log('warn', 'server', m)) : null;
+  const ck = await cry.makeContentKey(kunci ? kunci.k1 : process.env.CONTENT_KEY);      // K1: solutions, teacher PDF
+  const k2 = await cry.makeContentKey(kunci ? kunci.k2 : process.env.CONTENT_KEY_2);    // K2: paid book content (Kelas 2)
+  const k3 = site.server ? await cry.makeContentKey(kunci && kunci.k3) : ck;             // K3: solutions of the problem bank, for every member
   const books = await loadBooks(ck, k2, site);
-  const bank = await loadBank(ck);
+  const bank = await loadBank(k3);
   site.hasBank = !!(bank && bank.published.length);
   if (bank) {
     bank.kol = loadKoleksi();
@@ -536,7 +549,7 @@ async function main() {
   site.bukuSlug = books.length ? books[0].slug : '';
   site.harian = loadHarian(bank);
   const now = Date.now();
-  const kontes = await loadKontes(bank, now);
+  const kontes = await loadKontes(site, bank, now);
   site.kontes = kontes.length > 0;
   const chaptersOf = (b) => b.parts.flatMap((p) => p.chapters);
   const count = books.reduce((s, b) => s + chaptersOf(b).reduce((t, c) => t + c.problems.length, 0), 0);
@@ -595,11 +608,21 @@ async function main() {
 
   // accounts: teachers (TEACHERS secret, Kelas 1) and buyers (content/akun/pembeli.yml)
   const buyers = akunLib.readBuyers(ROOT);
-  const wrapped = await akunLib.buildAccounts({ teachers, buyers, keys: { k1: ck.raw, k2: k2.raw }, warn: (m) => log('warn', 'akun', m) });
+  const wrapped = await akunLib.buildAccounts({ teachers, buyers, keys: { k1: ck.raw, k2: k2.raw, k3: k3.raw }, warn: (m) => log('warn', 'akun', m) });
   fs.writeFileSync(path.join(DIST, 'assets', 'akun.json'), JSON.stringify(wrapped));
   fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 
   write('login.html', tpl.loginPage({ site }));
+  fs.copyFileSync(path.join(SRC, '_headers'), path.join(DIST, '_headers')); // Cloudflare Pages
+  fs.writeFileSync(path.join(DIST, '404.html'), anggotaTpl.halaman404({ site }));
+  fs.rmSync(path.join(ROOT, Server.BERKAS), { force: true });
+  if (site.server) {
+    write('daftar.html', anggotaTpl.daftarPage({ site }));
+    write('sandi.html', anggotaTpl.sandiPage({ site }));
+    write('kelola.html', anggotaTpl.kelolaPage({ site }));
+    // what the deploy sends to the database (scripts/sinkron.js); never published
+    Server.tulisSinkron(ROOT, { site, kontes });
+  }
   // pdf-lib (MIT): stamps the reader's name on downloaded book PDFs
   fs.copyFileSync(path.join(ROOT, 'node_modules', 'pdf-lib', 'dist', 'pdf-lib.min.js'), path.join(DIST, 'assets', 'vendor', 'pdf-lib.min.js'));
   for (const book of books) for (const f of book.kelasFiles || []) {
@@ -608,7 +631,7 @@ async function main() {
   }
 
   for (const book of books) await publishPdfs(book, ck, k2);
-  write('akun.html', tpl.accountPage({ site, books }));
+  write('akun.html', site.server ? anggotaTpl.akunPage({ site, books }) : tpl.accountPage({ site, books }));
   if (site.kelas.aktif) write('beli.html', tpl.buyPage({ site, books }));
   const data = bank ? writeBank(site, bank, books) : null;
   if (site.kontes) writeKontes(site, kontes, now);

@@ -1,26 +1,22 @@
 # Online contests
 
 `/kontes/` lists the contests, each contest has its own page, and participants work in a timed
-contest room. This file explains how to add a contest, what is safe on the static site, and what
-needs a server.
+contest room. This file explains how to add a contest and how both kinds work.
 
-## What works today, without a server
+## Practice and official contests
 
-| | Now |
-|---|---|
-| Contest list (running, upcoming, finished) and contest page with rules | yes |
-| Timed room: personal timer, answers saved while typing, automatic hand-in | yes |
-| Automatic score, medals, solutions | yes, computed in the participant's browser |
-| Login required for a contest (`perlu_akun`) | yes, with the existing accounts |
-| Scoreboard | yes, from a list that the organizer types in (`papan`) |
-| **Collecting answers from all participants** | **no** |
-| **Live or automatic scoreboard** | **no** |
-| Participants registering themselves, password reset by email | no |
-| Uploading photos of essay solutions, marking by graders | no |
-| A clock and answer key that a participant cannot tamper with | no |
+| | `latihan` | `resmi` with the server on ([`server.md`](server.md)) |
+|---|---|---|
+| Timed room, answers saved while typing, automatic hand-in | yes | yes, by the server's clock |
+| Where the answers are | the participant's browser | the database; any device continues the same attempt |
+| Problems and key | in the page | never in a page; the server gives problems after the participant starts, the key after `hasil` |
+| Score, medals | computed in the browser | computed by the server |
+| Scoreboard | typed in (`papan`) | automatic after `hasil`, for logged-in members |
+| Who can join | everyone, or accounts (`perlu_akun`) | every member; signing up is automatic |
 
-So the site is ready for **practice contests**. An official contest with ranks or prizes needs the
-server described below.
+Without a server, `jenis: resmi` still works in the older way: answers stay in the browser and the
+problems are published by the first deploy after `mulai`.
+Uploading and marking essay solutions is not built yet.
 
 ## Adding a contest
 
@@ -54,7 +50,7 @@ papan:                                # typed in after the contest
 A mistake in the file stops the build with the reason, also on pull requests (`npm run check`).
 Answers are compared by value: `3/4`, `0.75` and `\frac34` are the same.
 
-### What is published when
+### What is published when (contests without the server)
 
 Everything on a static page can be read by anyone who opens its source. The build therefore leaves
 out what must stay secret at that moment:
@@ -89,47 +85,18 @@ Limits that remain:
 
 ## The server version
 
-`Simpanan` in `src/assets/js/kontes.js` is the only part that knows where attempts live. A server
-version offers the same promises and the pages stay as they are:
+`src/assets/js/kontes.js` has two stores with the same methods: `Lokal` (this browser) and `Jauh` (the
+database functions `kontes_saya`, `kontes_mulai`, `kontes_soal`, `kontes_simpan`, `kontes_kumpul`,
+`kontes_hasil` in `supabase/skema.sql`).
 
-| Method | Server does |
-|---|---|
-| `ambil(k)` | Returns the caller's attempt, or null. |
-| `mulai(k)` | Checks the time, creates the attempt once, sets `batas` from the server clock. |
-| `simpan(k, jawab)` | Refuses after `batas` or after hand-in; otherwise stores the answers. |
-| `kumpul(k)` | Sets the hand-in time once. |
-
-Then add: problems fetched only by someone with a started attempt, scoring on the server, and a
-scoreboard query. Practice contests can keep using the browser version.
-
-### Data model
-
-This is a design, not yet built or tested.
-
-| Table | Main columns | Who may read and write |
-|---|---|---|
-| `peserta` | user id, username, name, school, province, grade | own row; others see username, school, province |
-| `kontes` | slug, name, kind, start, end, results time, duration, medal cutoffs, results released | everyone reads; organizers write |
-| `soal` | contest, number, kind, statement, weights | after own attempt has started, or after the end |
-| `kunci` | problem, answer, solution, marking scheme | organizers; everyone once results are released |
-| `ikut` | participant + contest (unique), started, deadline, handed in | own row; written only by server functions |
-| `jawaban` | attempt + problem (unique), answer, time | own rows; written only by server functions |
-| `berkas` | attempt + problem, page number, file | own files until the deadline; graders of that problem |
-| `koreksi` | answer or file set, grader, mark, comment | that grader and organizers |
-| `peran` | user, role (organizer, grader of problem X) | organizers |
-
-The two rules that matter most: the answer key is a separate table that participants can never read
-during a contest, and time is always checked with the server's clock.
-
-### Choice of server
-
-Recommended: keep this site where it is and add **Supabase** (Postgres database, login by email,
-file storage, called from the browser). It gives the missing parts without a machine to maintain, and
-nothing already built has to move. The alternative is one application for everything (for example
-Next.js or Rails on a hosting plan): more freedom, but the whole site has to be rebuilt and hosted.
-
-Existing book accounts (`content/akun/`) are separate from contest accounts at first: they unlock
-encrypted book content and are made by hand, while contest participants register themselves.
+- The deploy sends every official contest to the database (`npm run sinkron`). A corrected answer key
+  changes all scores at the next deploy. A contest whose file is deleted stays in the database. Do not
+  change the order or number of the problems once participants have started.
+- `kontes_mulai` fixes the deadline once, from the server's clock. `kontes_simpan` refuses answers after
+  it, with 5 seconds for an answer that was already on its way.
+- Answers that could not be sent are kept in the browser and sent again when the connection is back.
+- The browser sends each answer with its exact form (`answers.js`), which the server compares with the key.
+  A false form can only cost its sender points.
 
 ## What was learned from KTOM
 
@@ -144,10 +111,10 @@ logo or styling. Only the way a contest is organized was used:
 | Optional personal timer, set when the participant joins | `durasi` |
 | Rules must be accepted before the problems appear | the start button on the contest page |
 | Part A short answers with weights for right, wrong, empty | `isian` with `nilai` |
-| Part B essays: scanned pages, two or more graders, final mark | needs the server (`berkas`, `koreksi`) |
+| Part B essays: scanned pages, two or more graders, final mark | not built yet |
 | Gold, silver and bronze by score cutoffs; ties share a rank | `medali`, same ranking |
 | Results hidden until the organizers release them | `hasil` |
-| Results table by province, PDF, certificates by email | needs the server |
-| Roles: organizer, problem admin, marking manager, grader | `peran` |
-| Login by username or email, lock after repeated failures, return to the requested page | return to the page works; the rest needs the server |
+| Results table by province, PDF, certificates by email | CSV with province on the manager's page; no certificates yet |
+| Roles: organizer, problem admin, marking manager, grader | one role, site manager |
+| Login by username or email, lock after repeated failures, return to the requested page | login by email with the server, return to the requested page; limits on repeated attempts are Supabase's |
 | One layout for every page: fixed bar on top, same footer | `layout()` in `scripts/lib/templates.js` |

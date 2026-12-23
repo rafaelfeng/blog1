@@ -5,6 +5,7 @@
   "scripts": {
     "build": "node scripts/build.js",
     "check": "node scripts/build.js --check",
+    "sinkron": "node scripts/sinkron.js",
     "serve": "node scripts/serve.js",
     "dev": "node scripts/build.js && node scripts/serve.js",
     "test": "node --test scripts/test/*.test.js",
