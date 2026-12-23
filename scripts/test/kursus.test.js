@@ -1,0 +1,73 @@
+// Courses (docs/kursus.md): the pages and the database file belong together. The access rules
+// themselves are tested on a real Postgres with supabase/uji-kursus.sql.
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+const R = require('../lib/kursus-ruang-templates');
+const K = require('../lib/kursus-templates');
+
+const AKAR = path.join(__dirname, '../..'), JS = path.join(AKAR, 'src/assets/js');
+const baca = (f) => fs.readFileSync(path.join(AKAR, f), 'utf8');
+const berkas = fs.readdirSync(JS).filter((f) => /kursus/.test(f)), skrip = Object.fromEntries(berkas.map((f) => [f, fs.readFileSync(path.join(JS, f), 'utf8')]));
+const semua = Object.values(skrip).join('\n') + baca('src/assets/js/peran.js');
+const sql = baca('supabase/kursus.sql');
+const site = { title: 'Situs Uji', url: 'https://x.co', server: { url: 'https://x.co', kunci: 'k' }, kursus: { kelas: [] }, jual: { whatsapp: '628</script>', rekening: { bank: 'B', nomor: 1, nama: 'N' } } };
+
+test('every function that a page calls exists in kursus.sql with these parameters', () => {
+  const punya = {};
+  for (const m of sql.matchAll(/create or replace function public\.(\w+)\(([^)]*)\)/g)) punya[m[1]] = m[2].split(',').map((p) => p.trim()).filter(Boolean).map((p) => ({ nama: p.split(/\s+/)[0], wajib: !/ default /.test(p) }));
+  const dipanggil = new Set([...semua.matchAll(/'((?:kelola_)?kursus(?:_[a-z]+)*)'/g)].map((m) => m[1]).filter((n) => /_/.test(n)));
+  assert.ok(dipanggil.size > 20);
+  for (const n of dipanggil) assert.ok(punya[n], `${n} is not in kursus.sql`);
+  for (const [, n, isi] of semua.matchAll(/(?:rpc|simpan|lakukan)\('((?:kelola_)?kursus_\w+)', \{ (\w[^\n]*)/g)) {
+    // the names before a colon on the first level of the object
+    const nama = []; let dalam = 0, awal = true;
+    for (let i = 0; i < isi.length && dalam >= 0; i++) {
+      const c = isi[i];
+      if (awal && !dalam) { const m = /^\s*(\w+):/.exec(isi.slice(i)); if (m) nama.push(m[1]); awal = false; }
+      if ('{(['.includes(c)) dalam++; else if ('})]'.includes(c)) dalam--; else if (c === ',' && !dalam) awal = true;
+    }
+    for (const p of nama) assert.ok(punya[n].some((q) => q.nama === p), `${n}: unknown parameter ${p}`);
+    for (const q of punya[n]) assert.ok(!q.wajib || nama.includes(q.nama), `${n}: ${q.nama} is missing`);
+  }
+});
+
+test('the database file closes every table and pins the search path of every function', () => {
+  const tabel = [...sql.matchAll(/create table if not exists situs\.(\w+)/g)].map((m) => m[1]);
+  assert.ok(tabel.length >= 15);
+  assert.match(sql, /enable row level security/);
+  assert.doesNotMatch(sql, /create policy|grant (select|insert|update|delete)/i);
+  for (const m of sql.matchAll(/create or replace function ([\w.]+)\([^]*?\bas \$\$/g)) assert.match(m[0], /set search_path = ''/, m[1]);
+  for (const m of sql.matchAll(/create or replace function (public\.\w+)\([^]*?\bas \$\$/g)) assert.match(m[0], /security definer/, m[1]);
+});
+
+test('text of others never goes into a page uncleaned', () => {
+  for (const [f, js] of Object.entries(skrip)) assert.doesNotMatch(js, /\.(innerHTML|outerHTML)\s*=|insertAdjacentHTML/, `${f}: use KontesAlat.html or PBAman.isi`);
+});
+
+test('pages: each has its hook, its scripts exist, and settings cannot leave their script element', () => {
+  const kerangka = baca('scripts/lib/kerangka.js'), umum = ['anggota', 'app', 'kelas'].map((n) => baca(`src/assets/js/${n}.js`)).join('\n');
+  const daftar = R.halaman({ site });
+  assert.equal(daftar.length, Object.keys(R.HALAMAN).length);
+  for (const [file, html] of daftar) {
+    const h = R.HALAMAN[file];
+    assert.match(html, new RegExp(`<div ${h.kait}>`), file);
+    for (const s of [...R.ALAT, ...h.skrip]) { assert.ok(html.includes(`assets/js/${s}`), `${file}: ${s}`); if (s !== 'konteslib.js') assert.ok(fs.existsSync(path.join(JS, s)), s); }
+    assert.ok(h.skrip.some((s) => skrip[s] && skrip[s].includes(`[${h.kait}]`)), `${file}: no script looks for ${h.kait}`);
+    assert.ok(!kerangka.includes(h.kait) && !umum.includes(`[${h.kait}]`), h.kait);
+    assert.ok(!html.includes('628</script>'), file);
+  }
+});
+
+test('the list says "Segera hadir" until there is a class, and never invents one', () => {
+  const html = K.kursusPage({ site });
+  assert.match(html, /data-kursus-kosong>[^]*Segera hadir/);
+  assert.match(html, /data-kursus-ada hidden/);
+  assert.match(html, /data-kursus-daftar/);
+  assert.match(skrip['kursus.js'], /if \(!d\.length\) return;/);
+  // without the server the page has no scripts and no links to pages that are not built
+  const diam = K.kursusPage({ site: { ...site, server: null } });
+  assert.doesNotMatch(diam, /data-kursus|saya\.html|kursus-alat/);
+});

@@ -38,9 +38,11 @@ drawing and `src/assets/css/kerangka.css` hides the rest, so nothing jumps while
 | Visitor | Koleksi, Latihan, Kontes, Buku; *Masuk*, *Daftar gratis* | invitation to sign up |
 | Member | *Dasbor* first; menu with initials: account, bookmarks, contests, *Keluar* | on with the dashboard |
 | Book owner | the same, *Buku saya* with the way back to reading and the PDF; yellow ring | book links without the offer to buy |
+| Pupil of a class | the same as a member; *Kelasku* in the account menu | |
+| Tutor | extra dark bar: *Mengajar* with the number of waiting logbooks and quizzes | column *Alat kerja* |
 | Corrector | extra dark bar: *Koreksi uraian* with the number of waiting sheets | column *Alat kerja* |
 | Organizer | extra bar: their space, its contests, the plans | column *Alat kerja* |
-| Manager | extra bar: orders and members, contests, discussion, tenants, editor, with waiting numbers | column *Alat kerja* |
+| Manager | extra bar: orders and members, courses, contests, discussion, tenants, editor, with waiting numbers | column *Alat kerja* |
 
 Somebody with several jobs gets the links of all. Corrector, organizer and the numbers come from the
 server after login and then every 20 minutes (`src/assets/js/peran.js`); a new job shows on the next
@@ -50,7 +52,7 @@ A new menu entry goes in `scripts/lib/kerangka.js`, with a class such as `u-masu
 
 ## Kursus
 
-`kursus/index.html` dibuat dari `kursus` di `site.yml`. Selama `kelas` kosong, halaman itu menulis "Segera hadir". Isi satu kelas dan kartunya muncul; `aktif: false` menyembunyikan halaman dan menunya.
+`kursus/index.html` dibuat dari `kursus` di `site.yml`. Selama `kelas` kosong, halaman itu menulis "Segera hadir". Isi satu kelas dan kartunya muncul; `aktif: false` menyembunyikan halaman dan menunya. Dengan server, kelas dibuat di `kelola-kursus.html` dan menggantikan daftar ini; lihat `docs/kursus.md`.
 
 ## Gerak
 

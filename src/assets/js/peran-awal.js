@@ -6,10 +6,12 @@
 //   tamu           nobody is logged in
 //   masuk          any account; plus, when it applies:
 //   buku           owns a book
-//   korektor       marks essays of a contest       (from the server, kept in pb.peran by peran.js)
+//   murid          is in a class                (from the server, kept in pb.peran by peran.js)
+//   pengajar       teaches a class              (the same)
+//   korektor       marks essays of a contest       (the same)
 //   penyelenggara  has a space for own contests    (the same)
 //   pengelola      runs the site
-//   alat           one of the last three: gets the bar with tools
+//   alat           one of the last four, not murid: gets the bar with tools
 // This only decides what is shown. What someone may do is checked by the server.
 window.PBPeran = function (isi) {
   var a = null, p = {}, h = document.documentElement, l = ['tamu'];
@@ -21,10 +23,12 @@ window.PBPeran = function (isi) {
     if (p.u !== a.id) p = {};
     l = ['masuk'];
     if (a.kelas || Object.keys(a.buku || {}).length) l.push('buku');
+    if (p.murid) l.push('murid');
+    if (p.pengajar) l.push('pengajar');
     if (p.korektor) l.push('korektor');
     if (p.ruang && p.ruang.length) l.push('penyelenggara');
     if (a.pengelola) l.push('pengelola');
-    if (l.length > 1 && l[l.length - 1] !== 'buku') l.push('alat');
+    if (/^(pengajar|korektor|penyelenggara|pengelola)$/.test(l[l.length - 1])) l.push('alat');
   }
   h.setAttribute('data-level', l.join(' '));
   if (!isi || !a) return;
@@ -35,7 +39,7 @@ window.PBPeran = function (isi) {
   tulis('[data-akun-inisial]', kata.slice(0, 2).map(function (k) { return k.charAt(0); }).join('').toUpperCase());
   tulis('[data-akun-nama]', nama);
   tulis('[data-akun-email]', a.email || '');
-  tulis('[data-akun-level]', a.pengelola ? 'Pengelola' : l.indexOf('penyelenggara') > 0 ? 'Penyelenggara' : p.korektor ? 'Korektor' : l.indexOf('buku') > 0 ? 'Pemilik buku' : 'Anggota');
+  tulis('[data-akun-level]', a.pengelola ? 'Pengelola' : l.indexOf('penyelenggara') > 0 ? 'Penyelenggara' : p.pengajar ? 'Pengajar' : p.korektor ? 'Korektor' : l.indexOf('buku') > 0 ? 'Pemilik buku' : 'Anggota');
   // work that waits: [data-hitung="korektor"] and so on
   semua('[data-hitung]', function (x) {
     var n = (p.tunggu || {})[x.getAttribute('data-hitung')] || 0;

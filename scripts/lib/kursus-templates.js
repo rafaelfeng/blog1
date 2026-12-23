@@ -1,5 +1,7 @@
 // kursus/index.html: the courses. site.yml `kursus` holds the list; while it is empty the page says
 // openly that the courses are being prepared, and what can be used until then.
+// With the server, classes made on kelola-kursus.html take the place of this list in the browser
+// (src/assets/js/kursus.js). The pages behind a login are in kursus-ruang-templates.js; docs/kursus.md.
 //   kursus: { aktif: true, kelas: [{ judul, jenjang, ket, jadwal, harga, tautan }] }
 'use strict';
 const { escapeHtml } = require('./tex');
@@ -37,17 +39,20 @@ function kursusPage({ site }) {
     site.kontes && ['Kontes online', 'Ukur kemampuanmu dengan waktu terbatas, lalu pelajari pembahasannya.', 'kontes/index.html', 'Lihat kontes'],
     site.bukuSlug && ['Buku', 'Materi per bab dengan contoh soal dan latihan berpetunjuk.', 'buku.html', 'Lihat buku'],
   ].filter(Boolean).map(([t, d, href, cta]) => `<section><h3>${t}</h3><p>${d}</p><a href="${rel}${href}">${cta}</a></section>`).join('');
+  const sv = !!site.server, K = sv ? require('./kursus-ruang-templates') : null;
   return layout({
-    site, rel, title: 'Kursus', nav: 'kursus', bodyClass: 'tool-page kursus-page',
+    site, rel, title: 'Kursus', skrip: sv ? [...K.ALAT, 'kursus.js'] : [], nav: 'kursus', bodyClass: 'tool-page kursus-page',
     body: `<link rel="stylesheet" href="${rel}assets/css/depan.css">
     <nav class="crumbs"><a href="${rel}index.html">Beranda</a> › Kursus</nav>
-    <header class="ku-kepala">
+    <header class="ku-kepala"${sv ? ' data-kursus-kosong' : ''}>
       ${kelas.length ? '' : '<span class="ld-segera">Segera hadir</span>'}
       <h1>Kelas olimpiade matematika online</h1>
       <p class="ld-lead">${kelas.length ? 'Belajar bersama pengajar, dengan soal dari bank soal yang sama.' : 'Kelasnya sedang kami siapkan. Jadwal, pengajar, dan biayanya diumumkan di halaman ini.'}</p>
       ${!kelas.length && kabari('') ? `<p class="ld-cta"><a class="btn" href="${e(kabari(''))}" rel="noopener" target="_blank">Kabari saya lewat WhatsApp</a></p>` : ''}
     </header>
-    <ul class="ku-daftar">${ada || nanti}</ul>
+    ${sv ? `${K.kepala(rel, site)}<header class="ku-kepala" data-kursus-ada hidden><h1>Kelas olimpiade matematika online</h1><p class="ld-lead">Belajar bersama pengajar, dengan soal dari bank soal yang sama. Setiap pertemuan punya catatan, materi, dan tugasnya sendiri.</p></header>` : ''}
+    <ul class="ku-daftar"${sv ? ' data-kursus-daftar' : ''}>${ada || nanti}</ul>
+    ${sv ? `<p class="ks-kaki"><a class="u-masuk" href="saya.html">Buka kelasku</a><a href="bantuan.html#privat">Minta kelas privat</a><a class="u-bukan-pengajar" href="mengajar.html">Jadi pengajar</a></p>` : ''}
     ${sekarang ? `<section class="ku-sekarang" aria-labelledby="ku-sekarang"><header class="ld-head"><h2 id="ku-sekarang">Yang sudah bisa kamu pakai</h2></header><div class="ld-kegiatan">${sekarang}</div></section>` : ''}`,
   });
 }
