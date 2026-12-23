@@ -70,7 +70,7 @@ const LOGO = `<svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true"><re
 
 // Main navigation, the same on every page. nav = the section that the page belongs to
 // (koleksi, latihan, harian, kontes, buku); pages without one get it from their body class.
-const SECTION_OF = [[/\bkontes-page\b/, 'kontes'], [/\b(book|chapter-page|materi-page|beli-page)\b/, 'buku']];
+const SECTION_OF = [[/\bkontes-page\b/, 'kontes'], [/\bbank-page\b/, 'koleksi'], [/\b(book|chapter-page|materi-page|beli-page)\b/, 'buku']];
 const sectionOf = (bodyClass, book) => (SECTION_OF.find(([re]) => re.test(bodyClass)) || [])[1] || (book ? 'buku' : '');
 
 function header(site, rel, book, nav = '') {
