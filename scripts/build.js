@@ -35,6 +35,7 @@ const kontesMuat = require('./lib/kontes-muat');
 const kontesTpl = require('./lib/kontes-templates');
 const anggotaTpl = require('./lib/anggota-templates');
 const diskusiTpl = require('./lib/diskusi-templates');
+const forumTpl = require('./lib/forum-templates');
 const sewaTpl = require('./lib/sewa-templates');
 const Server = require('./lib/server');
 const belajarTpl = require('./lib/belajar-templates');
@@ -425,6 +426,10 @@ function writeBank(site, bank, books) {
   write('bank/latihan/index.html', paketTpl.latihanPage({ site, tax: rules.tax, reg: rules.reg, items }));
   write('bank/latihan/cetak.html', paketTpl.latihanPrintPage({ site }));
   const daftar = Daftar.kemas(items);
+  if (site.forum) {
+    write('forum/index.html', forumTpl.forumPage({ site }));
+    site.bankSoal = forumTpl.bankSoal(items, rules.tax, rules.reg);
+  }
   fs.writeFileSync(path.join(DIST, 'bank', 'daftar.json'), JSON.stringify(daftar));
   fs.writeFileSync(path.join(DIST, 'bank', 'teks.json'), JSON.stringify(items.map((d) => d.x)));
   // read by pages from before daftar.json that are still open or saved in a browser; may go later
@@ -592,6 +597,7 @@ async function main() {
     site.koleksi = (bank.kol.kelompok || []).map(({ id, nama }) => ({ id, nama }));
   }
   // training plans, dashboard and bookmarks belong to accounts, so they need the server
+  site.forum = !!(site.server && site.hasBank);
   site.rencana = site.server && site.hasBank ? loadRencana(bank) : null;
   site.bukuSlug = books.length ? books[0].slug : '';
   site.buku = books.map((b) => ({ slug: b.slug, title: b.cover.title }));
@@ -671,8 +677,6 @@ async function main() {
     write('kelola.html', anggotaTpl.kelolaPage({ site }));
     write('kelola-diskusi.html', diskusiTpl.kelolaDiskusiPage({ site }));
     write('berhenti.html', diskusiTpl.berhentiPage({ site }));
-    // what the deploy sends to the database (scripts/sinkron.js); never published
-    Server.tulisSinkron(ROOT, { site, kontes, books });
   }
   // pdf-lib (MIT): stamps the reader's name on downloaded book PDFs
   fs.copyFileSync(path.join(ROOT, 'node_modules', 'pdf-lib', 'dist', 'pdf-lib.min.js'), path.join(DIST, 'assets', 'vendor', 'pdf-lib.min.js'));
@@ -693,6 +697,8 @@ async function main() {
   for (const book of dijual) write(kelasLib.urlBeli(site, book.slug), tpl.buyPage({ site, book }));
   if (site.banyakBuku && dijual.length) write('beli.html', tpl.bookListPage({ site, books: dijual, beli: true }));
   const data = bank ? writeBank(site, bank, books) : null;
+  // what the deploy sends to the database (scripts/sinkron.js); never published. After the bank: it lists its problems
+  if (site.server) Server.tulisSinkron(ROOT, { site, kontes, books });
   if (site.kontes) writeKontes(site, kontes, now);
   if (site.rencana) for (const [rel, html] of belajarTpl.halaman({ site, tax: bank.rules.tax, books })) write(rel, html);
   write('index.html', platformTpl.landingPage({ site, books, data }));
