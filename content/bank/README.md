@@ -13,6 +13,7 @@ di baris komentar:
 %   kompetisi: IMO
 %   tahun: 2019
 %   nomor: 1
+%   jenjang: SMP             # SD | SMP | SMA, untuk kompetisi dengan beberapa jenjang
 %   babak: Final             # babak, bila ada (Penyisihan, Final, Hari 1, ...)
 %   peserta: beregu          # individu | beregu: kontes perorangan dan beregu dari kompetisi yang sama
 %   url: https://...         # tautan ke sumber asli
@@ -98,6 +99,18 @@ tautan, penulis, **atribusi**, **lisensi**). Sistem lalu:
 TeX dan teks dikonversi langsung di browser. PDF dikonversi oleh GitHub Action *Masukan*
 (`.github/workflows/intake.yml`, memakai `pdftotext`) dalam beberapa menit. PDF hasil pindai
 (tanpa lapisan teks) dilaporkan, tidak ditebak: ketik ulang atau unggah versi teksnya.
+
+**Beberapa kompetisi dalam satu teks.** Beri judul di atas tiap bagian (`\section*{LMNas 33 UGM
+Semifinal (SMA)}` atau baris biasa `OMITS 2021 SMP Penyisihan`). Teks dipotong menjadi satu paket
+per kompetisi, tahun, jenjang, babak, dan individu/beregu (`Intake.splitContests`). Judul cukup
+menyebut yang berubah: "Babak Final" di bawah "OMITS 2021 SMP" berarti OMITS 2021 SMP Final. "Kunci
+Jawaban ..." dan "Solusi ..." dipasang ke soal bernomor sama. Semua paket tampil di pratinjau dan
+bisa diubah sebelum dikirim; paket yang sudah ada di bank tidak ikut kecuali dicentang. Id dan
+label memuat jenjang hanya untuk SD dan SMP (`omits-its-2021-smp-penyisihan-3`). `tetap: true` di
+`sumber.yml` berarti isian lembar sumber menang atas judul di dalam teks.
+
+**Menghapus.** Di tab *Bank soal*, centang soal atau paket (Shift+klik untuk satu rentang), lalu
+**Hapus**. Satu penghapusan adalah satu commit; "Urungkan" mengembalikan berkas yang sama persis.
 
 **Tinjau sebelum terbit.** Di daftar kiriman, "Tinjau" membuka soal di samping teks aslinya.
 Perbaiki teks dan klasifikasinya, lalu tekan **Terbitkan**. Dari baris perintah:
