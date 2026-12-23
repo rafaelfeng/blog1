@@ -62,7 +62,7 @@ test('level of the reader: every kind of account', () => {
   assert.equal(k.el['[data-akun-inisial]'].textContent, 'SA');
   const o = level(a, { u: 'X', ruang: [{ slug: 'klub' }] });
   assert.equal(o.level, 'masuk penyelenggara alat');
-  assert.equal(o.el['[data-ruang]'].href, 'penyelenggara.html?o=klub');
+  assert.equal(o.el['[data-peran-ruang]'].href, 'penyelenggara.html?o=klub');
   assert.equal(level({ ...a, pengelola: true }).level, 'masuk pengelola alat');
   // the saved work of somebody who used this browser before
   assert.equal(level(a, { u: 'Y', korektor: 1, ruang: [{ slug: 'klub' }] }).level, 'masuk');
@@ -77,4 +77,10 @@ test('header and footer hold the parts of every level, and links to work only fo
     assert.equal(aman.length, n, u);
   }
   assert.ok(html.indexOf('PBPeran()') < html.indexOf('<link rel="stylesheet"'), 'the level is known before the first drawing');
+});
+
+test('header and footer use no hook that a page script looks for on its own page', () => {
+  const kerangka = fs.readFileSync(path.join(__dirname, '../lib/kerangka.js'), 'utf8');
+  // the header is on every page: data-ruang there made each contest page think it was the contest room
+  for (const milik of ['data-ruang', 'data-jawab', 'data-uraian', 'data-kumpul', 'data-titik']) assert.ok(!new RegExp(milik + '\\b(?!-)').test(kerangka), milik);
 });
