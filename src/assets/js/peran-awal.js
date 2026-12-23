@@ -42,6 +42,6 @@ window.PBPeran = function (isi) {
     x.hidden = !n; x.textContent = n > 99 ? '99+' : n;
   });
   // somebody with one space goes straight to it
-  if (p.ruang && p.ruang.length === 1) semua('[data-ruang]', function (x) { x.href = x.getAttribute('data-ruang') + '?o=' + encodeURIComponent(p.ruang[0].slug); });
+  if (p.ruang && p.ruang.length === 1) semua('[data-peran-ruang]', function (x) { x.href = x.getAttribute('data-peran-ruang') + '?o=' + encodeURIComponent(p.ruang[0].slug); });
 };
 window.PBPeran();
