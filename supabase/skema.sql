@@ -81,6 +81,8 @@ alter table situs.kontes add column if not exists penyelenggara text not null de
 alter table situs.kontes add column if not exists sertifikat boolean not null default false;
 alter table situs.kontes add column if not exists arsip boolean not null default false;
 alter table situs.kontes add column if not exists diumumkan timestamptz;
+-- '' : for every level
+alter table situs.kontes add column if not exists jenjang text not null default '';
 create table if not exists situs.soal (
   slug text not null references situs.kontes (slug) on delete cascade, no integer not null,
   jenis text not null check (jenis in ('isian', 'uraian')),
@@ -432,7 +434,7 @@ begin
   return jsonb_build_object('sekarang', situs.ms(now()), 'mulai', situs.ms(k.mulai), 'selesai', situs.ms(k.selesai),
     'hasil', situs.ms(k.hasil), 'durasi', k.durasi, 'medali', k.medali, 'ikut', situs.lembar(k.slug, auth.uid()),
     'nama', k.nama, 'deskripsi', k.deskripsi, 'aturan', k.aturan, 'terbit', k.terbit, 'rilis', k.rilis, 'unggah', k.unggah,
-    'penyelenggara', k.penyelenggara, 'sertifikat', k.sertifikat, 'pengumuman', situs.pesan_kontes(k.slug, auth.uid()),
+    'penyelenggara', k.penyelenggara, 'jenjang', k.jenjang, 'sertifikat', k.sertifikat, 'pengumuman', situs.pesan_kontes(k.slug, auth.uid()),
     'terdaftar', exists (select 1 from situs.terdaftar d where d.slug = k.slug and d.id = auth.uid()),
     'pendaftar', (select count(*) from (select d.id from situs.terdaftar d where d.slug = k.slug union select i.id from situs.ikut i where i.slug = k.slug) x),
     'isian', (select count(*) from situs.soal q where q.slug = k.slug and q.jenis = 'isian'),
@@ -441,7 +443,7 @@ end $$;
 
 -- the published contests that were made on the site, for the list of contests; the same for everyone
 create or replace function public.kontes_daftar() returns jsonb language sql stable security definer set search_path = '' as $$
-  select coalesce(jsonb_agg(jsonb_build_object('slug', k.slug, 'nama', k.nama, 'deskripsi', k.deskripsi, 'penyelenggara', k.penyelenggara, 'mulai', situs.ms(k.mulai),
+  select coalesce(jsonb_agg(jsonb_build_object('slug', k.slug, 'nama', k.nama, 'deskripsi', k.deskripsi, 'penyelenggara', k.penyelenggara, 'jenjang', k.jenjang, 'mulai', situs.ms(k.mulai),
       'selesai', situs.ms(k.selesai), 'hasil', situs.ms(k.hasil), 'keluar', situs.hasil_keluar(k.slug), 'durasi', k.durasi, 'sekarang', situs.ms(now()),
       'pendaftar', (select count(*) from (select d.id from situs.terdaftar d where d.slug = k.slug union select i.id from situs.ikut i where i.slug = k.slug) x),
       'isian', (select count(*) from situs.soal q where q.slug = k.slug and q.jenis = 'isian'),
@@ -596,7 +598,9 @@ begin
   if not situs.hasil_keluar(s) then raise exception 'belum'; end if;
   return jsonb_build_object(
     'soal', (select coalesce(jsonb_agg(jsonb_build_object('no', q.no, 'jenis', q.jenis, 'isi', q.isi, 'sumber', q.sumber,
-        'jawaban', k.jawaban, 'bahas', k.bahas, 'jawabmu', j.isi, 'maks', q.benar, 'nilai', m.nilai, 'catatan', m.catatan,
+        'jawaban', k.jawaban, 'bahas', k.bahas, 'jawabmu', j.isi, 'salah', q.salah, 'kosong', q.kosong,
+        -- every accepted answer, so that the contest can be repeated as practice in the browser
+        'kanon', case when q.jenis = 'isian' then (select jsonb_agg(z.kanon) from (select k.kanon where k.kanon <> '' union select l.kanon from situs.kunci_lain l where l.slug = q.slug and l.no = q.no) z) end, 'maks', q.benar, 'nilai', m.nilai, 'catatan', m.catatan,
         'foto', (select jsonb_agg(f.id order by f.waktu) from situs.foto f where f.slug = q.slug and f.no = q.no and f.pemilik = u),
         'benar', case when q.jenis = 'isian' and coalesce(j.isi, '') <> '' then situs.jawaban_benar(q.slug, q.no, j.kanon) end,
         'rata', case when q.jenis = 'isian'
@@ -612,15 +616,43 @@ begin
     'kode', (select i.kode from situs.ikut i join situs.kontes k on k.slug = i.slug where i.slug = s and i.id = u and k.sertifikat and not i.gugur));
 end $$;
 
--- contests the caller took part in, for the account page; the score once the results are out
+-- contests the caller took part in, for the account page and kontes/saya.html; score, rank and
+-- number of participants once the results are out
 create or replace function public.kontes_riwayat() returns jsonb language plpgsql stable security definer set search_path = '' as $$
 declare u uuid := situs.saya();
 begin
   return (select coalesce(jsonb_agg(jsonb_build_object('slug', k.slug, 'nama', k.nama, 'mulai', situs.ms(i.mulai), 'hasil', situs.ms(k.hasil),
-      'asal', k.asal, 'nilai', n.nilai, 'maks', n.maks, 'kode', case when k.sertifikat and not i.gugur and n.nilai is not null then i.kode end) order by i.mulai desc), '[]'::jsonb)
+      'asal', k.asal, 'jenjang', k.jenjang, 'penyelenggara', k.penyelenggara, 'medali', k.medali, 'gugur', i.gugur, 'rilis', k.rilis,
+      'batas', situs.ms(i.batas), 'kumpul', situs.ms(case when i.kumpul is not null then i.kumpul when now() >= i.batas then i.batas end),
+      'nilai', n.nilai, 'maks', n.maks, 'peringkat', n.peringkat, 'peserta', n.peserta,
+      'kode', case when k.sertifikat and not i.gugur and n.nilai is not null then i.kode end) order by i.mulai desc), '[]'::jsonb)
     from situs.ikut i join situs.kontes k on k.slug = i.slug
-    left join lateral (select x.nilai, x.maks from situs.nilai(k.slug) x where situs.hasil_keluar(k.slug) and x.id = u) n on true
+    left join lateral (select y.* from (select x.id, x.nilai, x.maks, case when not z.gugur then rank() over (partition by z.gugur order by x.nilai desc) end peringkat, count(*) filter (where not z.gugur) over () peserta
+      from situs.nilai(k.slug) x join situs.ikut z on z.slug = k.slug and z.id = x.id where situs.hasil_keluar(k.slug)) y where y.id = u) n on true
     where i.id = u);
+end $$;
+
+-- Season table (kontes/peringkat.html) of one calendar year in WIB; without a year the newest one.
+-- Each contest of the site itself gives 0 to 100 points: the score as a percentage of the highest
+-- possible one. Contests of organizers, hidden ones, and those without results do not count.
+-- The first 100 and the caller's own row; the same people and data as on the scoreboards.
+create or replace function public.kontes_musim(tahun integer default null) returns jsonb language plpgsql stable security definer set search_path = '' as $$
+declare u uuid := situs.saya(); th integer[]; t integer;
+begin
+  select array_agg(distinct extract(year from k.mulai at time zone 'Asia/Jakarta')::integer) into th
+    from situs.kontes k where k.lembaga is null and not k.arsip and situs.hasil_keluar(k.slug) and exists (select 1 from situs.ikut i where i.slug = k.slug and not i.gugur);
+  t := case when kontes_musim.tahun = any (th) then kontes_musim.tahun else (select max(x) from unnest(th) x) end;
+  return (with k as (select k.* from situs.kontes k where k.lembaga is null and not k.arsip and situs.hasil_keluar(k.slug) and extract(year from k.mulai at time zone 'Asia/Jakarta') = t),
+    n as (select k.slug, x.id, round(100 * greatest(x.nilai, 0) / x.maks, 1) poin,
+        case when x.nilai >= (k.medali ->> 'emas')::numeric then 1 when x.nilai >= (k.medali ->> 'perak')::numeric then 2 when x.nilai >= (k.medali ->> 'perunggu')::numeric then 3 end m
+      from k cross join lateral situs.nilai(k.slug) x join situs.ikut i on i.slug = k.slug and i.id = x.id and not i.gugur where x.maks > 0),
+    p as (select n.id, sum(n.poin) poin, count(*) ikut, count(*) filter (where n.m = 1) emas, count(*) filter (where n.m = 2) perak, count(*) filter (where n.m = 3) perunggu,
+        rank() over (order by sum(n.poin) desc) peringkat from n group by n.id)
+    select jsonb_build_object('tahun', t, 'pilihan', coalesce((select jsonb_agg(x order by x desc) from unnest(th) x), '[]'::jsonb),
+      'kontes', (select count(*) from k where exists (select 1 from n where n.slug = k.slug)), 'peserta', (select count(*) from p),
+      'papan', (select coalesce(jsonb_agg(jsonb_build_object('peringkat', q.peringkat, 'nama', a.nama, 'sekolah', a.sekolah, 'provinsi', a.provinsi, 'poin', q.poin, 'ikut', q.ikut,
+          'emas', q.emas, 'perak', q.perak, 'perunggu', q.perunggu, 'saya', q.id = u) order by q.peringkat, a.nama), '[]'::jsonb)
+        from (select p.*, row_number() over (order by p.peringkat, b.nama, p.id) urut from p join situs.anggota b on b.id = p.id) q join situs.anggota a on a.id = q.id where q.urut <= 100 or q.id = u)));
 end $$;
 
 -- ------------------------------------------------------------------ site manager (kelola.html)
@@ -728,16 +760,17 @@ begin
       full join jsonb_to_recordset(p -> 'soal') baru (no integer, jenis text) on baru.no = lama.no
       where baru.jenis is distinct from lama.jenis)) then raise exception 'sudah ada peserta'; end if;
   end if;
-  insert into situs.kontes (slug, asal, terbit, rilis, nama, deskripsi, mulai, selesai, hasil, durasi, unggah, medali, aturan, naskah, penyelenggara, sertifikat)
+  insert into situs.kontes (slug, asal, terbit, rilis, nama, deskripsi, mulai, selesai, hasil, durasi, unggah, medali, aturan, naskah, penyelenggara, sertifikat, jenjang)
   values (s, 'kelola', t, not exists (select 1 from jsonb_array_elements(p -> 'soal') x where x ->> 'jenis' = 'uraian'),
     situs.rapi(p ->> 'nama', 100), situs.rapi(p ->> 'deskripsi', 400),
     to_timestamp((p ->> 'mulai')::numeric / 1000), to_timestamp((p ->> 'selesai')::numeric / 1000), to_timestamp((p ->> 'hasil')::numeric / 1000),
     (p ->> 'durasi')::integer, least(greatest(coalesce((p ->> 'unggah')::integer, 10), 0), 180), nullif(p -> 'medali', 'null'::jsonb),
-    coalesce(p -> 'aturan', '[]'::jsonb), p -> 'naskah', situs.rapi(p ->> 'penyelenggara', 100), coalesce((p ->> 'sertifikat')::boolean, false))
+    coalesce(p -> 'aturan', '[]'::jsonb), p -> 'naskah', situs.rapi(p ->> 'penyelenggara', 100), coalesce((p ->> 'sertifikat')::boolean, false),
+    case when p ->> 'jenjang' in ('SD', 'SMP', 'SMA') then p ->> 'jenjang' else '' end)
   on conflict (slug) do update set terbit = excluded.terbit, rilis = case when mulai_ada then kontes.rilis else excluded.rilis end,
     nama = excluded.nama, deskripsi = excluded.deskripsi, mulai = excluded.mulai, selesai = excluded.selesai, hasil = excluded.hasil,
     durasi = excluded.durasi, unggah = excluded.unggah, medali = excluded.medali, aturan = excluded.aturan, naskah = excluded.naskah,
-    penyelenggara = excluded.penyelenggara, sertifikat = excluded.sertifikat;
+    penyelenggara = excluded.penyelenggara, sertifikat = excluded.sertifikat, jenjang = excluded.jenjang;
   if not mulai_ada then delete from situs.soal q where q.slug = s; end if;
   insert into situs.soal (slug, no, jenis, benar, salah, kosong, isi)
   select s, x.no, x.jenis, x.benar, x.salah, x.kosong, coalesce(x.isi, '')
@@ -1363,10 +1396,10 @@ begin
     if exists (select 1 from situs.kontes x where x.slug = k ->> 'slug' and x.asal = 'kelola') then
       raise exception 'content/kontes/%.yml has the name of a contest made on the site: rename the file', k ->> 'slug';
     end if;
-    insert into situs.kontes (slug, nama, mulai, selesai, hasil, durasi, medali)
+    insert into situs.kontes (slug, nama, mulai, selesai, hasil, durasi, medali, jenjang)
     values (k ->> 'slug', k ->> 'nama', to_timestamp((k ->> 'mulai')::numeric / 1000), to_timestamp((k ->> 'selesai')::numeric / 1000),
-      to_timestamp((k ->> 'hasil')::numeric / 1000), (k ->> 'durasi')::integer, nullif(k -> 'medali', 'null'::jsonb))
-    on conflict (slug) do update set nama = excluded.nama, mulai = excluded.mulai, selesai = excluded.selesai, hasil = excluded.hasil, durasi = excluded.durasi, medali = excluded.medali;
+      to_timestamp((k ->> 'hasil')::numeric / 1000), (k ->> 'durasi')::integer, nullif(k -> 'medali', 'null'::jsonb), coalesce(k ->> 'jenjang', ''))
+    on conflict (slug) do update set jenjang = excluded.jenjang, nama = excluded.nama, mulai = excluded.mulai, selesai = excluded.selesai, hasil = excluded.hasil, durasi = excluded.durasi, medali = excluded.medali;
     insert into situs.soal (slug, no, jenis, benar, salah, kosong, isi, sumber)
     select k ->> 'slug', x.no, x.jenis, x.benar, x.salah, x.kosong, x.isi, x.sumber
     from jsonb_to_recordset(k -> 'soal') x (no integer, jenis text, benar numeric, salah numeric, kosong numeric, isi text, sumber text)

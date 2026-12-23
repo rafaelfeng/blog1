@@ -13,6 +13,7 @@ const Kontes = require('./kontes');
 const { sha256Hex } = require('./crypto');
 
 const JENIS = ['latihan', 'resmi'];
+const JENJANG = ['', 'SD', 'SMP', 'SMA'];
 const JENIS_SOAL = ['isian', 'uraian'];
 
 // Times need an explicit zone ("2027-01-10T09:00+07:00"): the build runs in UTC.
@@ -38,9 +39,10 @@ function baca(slug, d, bank = new Map()) {
     slug, nama: String(d.nama), deskripsi: String(d.deskripsi || ''), jenis: d.jenis || 'latihan',
     mulai: waktu(d.mulai, 'mulai'), selesai: waktu(d.selesai, 'selesai'),
     durasi: angka(d.durasi, 0, 'durasi'), perluAkun: d.perlu_akun === true,
-    aturan: (d.aturan || []).map(String), medali: d.medali || null,
+    aturan: (d.aturan || []).map(String), medali: d.medali || null, jenjang: String(d.jenjang || ''),
   };
   if (!JENIS.includes(k.jenis)) throw new Error(`jenis harus salah satu dari: ${JENIS.join(', ')}`);
+  if (!JENJANG.includes(k.jenjang)) throw new Error('jenjang harus SD, SMP, SMA, atau dikosongkan');
   if (k.selesai <= k.mulai) throw new Error('selesai harus setelah mulai');
   if (k.durasi < 0) throw new Error('durasi tidak boleh negatif');
   k.hasil = d.hasil ? waktu(d.hasil, 'hasil') : k.selesai;

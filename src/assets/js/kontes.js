@@ -1,4 +1,5 @@
-// Contest pages (kontes/): list, contest page and contest room.
+// One contest (kontes/<slug>/, kontes/ikut/): its page and the contest room. The lists are in
+// kontes-daftar.js, the tabs, scoreboard and statistics after the results in kontes-hasil.js.
 //
 // All data of a participant goes through `Simpanan`, whose methods return promises. Practice
 // contests keep the attempt in this browser; official contests (K.server) keep it on the server
@@ -77,7 +78,7 @@
         var t0 = Date.now();
         return S.rpc('kontes_saya', { slug: K.slug }, { tamu: true }).then(function (r) {
           selisih = Math.round(r.sekarang - (t0 + Date.now()) / 2);
-          ['mulai', 'selesai', 'hasil', 'durasi', 'medali', 'rilis', 'unggah', 'isian', 'uraian', 'terdaftar', 'pendaftar', 'sertifikat'].forEach(function (n) { K[n] = r[n]; });
+          ['mulai', 'selesai', 'hasil', 'durasi', 'medali', 'rilis', 'unggah', 'isian', 'uraian', 'terdaftar', 'pendaftar', 'sertifikat', 'jenjang'].forEach(function (n) { K[n] = r[n]; });
           K.pengumuman = r.pengumuman || [];
           if (K.dinamis) kenalkan(r);
           return r.ikut;
@@ -111,95 +112,11 @@
     };
   }
 
-  // ---------------------------------------------------------------- list
-  var STATUSKU = { terdaftar: 'Kamu terdaftar', kerja: 'Sedang kamu kerjakan', kumpul: 'Sudah kamu kumpulkan' };
-  // "2 hari lagi": for cards, where a running clock would only distract
-  function kiraKira(ms) { var m = Math.round(ms / 60000); return m < 60 ? Math.max(1, m) + ' menit' : m < 2880 ? Math.round(m / 60) + ' jam' : Math.round(m / 1440) + ' hari'; }
-  function susun() {
-    var now = Date.now() + selisihDaftar;
-    $all('[data-kartu]').forEach(function (c) {
-      var k = { mulai: Number(c.getAttribute('data-mulai')), selesai: Number(c.getAttribute('data-selesai')) }, s = Lib.status(k, now);
-      var pil = $('[data-status]', c), grup = $('[data-grup="' + s + '"] ol'), kapan = $('[data-kapan]', c);
-      if (!kapan) { kapan = el('span', 'mono-dim'); kapan.setAttribute('data-kapan', ''); $('.kt-card-top', c).appendChild(kapan); }
-      kapan.textContent = s === 'nanti' ? 'Mulai ' + kiraKira(k.mulai - now) + ' lagi' : s === 'jalan' ? 'Ditutup ' + kiraKira(k.selesai - now) + ' lagi' : '';
-      if (c.parentNode === grup && pil.getAttribute('data-status') === s) return;
-      pil.setAttribute('data-status', s); pil.textContent = STATUS[s];
-      grup.appendChild(c);
-    });
-    $all('[data-grup]').forEach(function (g) {
-      var s = g.getAttribute('data-grup'), x = $all('[data-kartu]', g), ol = $('ol', g), ke = s === 'selesai' ? -1 : 1, n = s === 'nanti' ? 'data-mulai' : 'data-selesai';
-      // next one first; of the finished contests the newest
-      var urut = x.slice().sort(function (p, q) { return ke * (p.getAttribute(n) - q.getAttribute(n)); });
-      if (urut.some(function (c, i) { return c !== x[i]; })) urut.forEach(function (c) { ol.appendChild(c); });
-      if (s === 'selesai') lipat(g, urut);
-      g.hidden = !x.length;
-    });
-    var kosong = $('[data-kosong]');
-    if (kosong) kosong.hidden = !!$('[data-kartu]') || menunggu;
-  }
-  var terbuka = false;
-  function lipat(g, x) {
-    var b = $('[data-semua]', g);
-    x.forEach(function (c, i) { c.hidden = !terbuka && i >= 6; });
-    if (terbuka || x.length <= 6) { if (b) b.remove(); return; }
-    if (!b) { b = el('button', 'btn btn-ghost'); b.type = 'button'; b.setAttribute('data-semua', ''); b.addEventListener('click', function () { terbuka = true; susun(); }); g.appendChild(b); }
-    b.textContent = 'Tampilkan semua (' + x.length + ')';
-  }
-  // Contests that were made on the site (kelola-kontes.html) are not in the page: ask the server.
-  // The last answer is shown at once and replaced when the new one is there.
-  var SIMPAN_DAFTAR = 'pb.kontes-daftar', selisihDaftar = 0, menunggu = false;
-  function kartuServer(k) {
-    var li = el('li', 'kt-card'), kiri = el('div'), atas = el('p', 'kt-card-top'), pil = el('span', 'kt-status'), h = el('h3'), a = el('a', null, k.nama);
-    li.setAttribute('data-kartu', ''); li.setAttribute('data-server', k.slug); li.setAttribute('data-mulai', k.mulai); li.setAttribute('data-selesai', k.selesai);
-    pil.setAttribute('data-status', '');
-    atas.appendChild(pil);
-    a.href = 'ikut/index.html?k=' + encodeURIComponent(k.slug); h.appendChild(a);
-    kiri.appendChild(atas); kiri.appendChild(h);
-    if (k.penyelenggara) kiri.appendChild(el('p', 'mono-dim', 'Oleh ' + k.penyelenggara));
-    kiri.appendChild(el('p', 'kt-card-desc', k.deskripsi));
-    li.appendChild(kiri); li.appendChild(fakta([['Mulai', Lib.waktu(k.mulai)], ['Ditutup', Lib.waktu(k.selesai)], ['Waktu kerja', Lib.lama(k.durasi)], ['Soal', Lib.jumlahSoal(k)], k.pendaftar ? ['Peserta', k.pendaftar + ' orang'] : null].filter(Boolean)));
-    return li;
-  }
-  function pasang(d) {
-    $all('[data-server]').forEach(function (x) { x.remove(); });
-    d.forEach(function (k) { $('[data-grup] ol').appendChild(kartuServer(k)); });
-    susun();
-  }
-  function tandai(status) {
-    Object.keys(status).forEach(function (slug) {
-      var c = $('[data-server="' + slug + '"]') || ($('a[href="' + slug + '/index.html"]') || { closest: function () { return null; } }).closest('[data-kartu]');
-      if (!c || $('.kt-ku', c)) return;
-      $('.kt-card-top', c).appendChild(el('span', 'kt-ku', STATUSKU[status[slug]]));
-    });
-  }
-  function dariServer() {
-    var S = window.PBServer, kabar = $('[data-muat]');
-    if (!S || !kabar) return;
-    var lama = null, akun = window.PBAkun && window.PBAkun.get();
-    try { lama = JSON.parse(localStorage.getItem(SIMPAN_DAFTAR) || 'null'); } catch (e) {}
-    if (Array.isArray(lama)) pasang(lama);
-    menunggu = true; kabar.hidden = Array.isArray(lama); kabar.className = 'kt-muat'; kabar.textContent = 'Memuat kontes terbaru…'; susun();
-    S.rpc('kontes_daftar', {}, { tamu: true }).then(function (d) {
-      menunggu = false; kabar.hidden = true;
-      if (d[0] && d[0].sekarang) selisihDaftar = d[0].sekarang - Date.now();
-      try { localStorage.setItem(SIMPAN_DAFTAR, JSON.stringify(d)); } catch (e) {}
-      if (JSON.stringify(d.map(tanpaJam)) !== JSON.stringify((lama || []).map(tanpaJam)) || !lama) pasang(d); else susun();
-      if (akun && akun.server) S.rpc('kontes_statusku').then(tandai, function () {});
-    }).catch(function (e) {
-      menunggu = false;
-      kabar.hidden = false; kabar.className = 'kt-muat no'; kabar.textContent = (e.net ? 'Server tidak terjangkau.' : 'Kontes terbaru belum bisa dimuat.') + (lama ? ' Daftar di bawah mungkin belum terbaru. ' : ' ');
-      var b = el('button', 'btn btn-ghost', 'Coba lagi'); b.type = 'button'; b.addEventListener('click', dariServer); kabar.appendChild(b);
-      susun();
-    });
-  }
-  function tanpaJam(k) { var x = Object.assign({}, k); delete x.sekarang; return x; }
   function fakta(isi) {
     var dl = el('dl', 'kt-facts');
     isi.forEach(function (x) { var d = el('div'); d.appendChild(el('dt', null, x[0])); d.appendChild(el('dd', null, x[1])); dl.appendChild(d); });
     return dl;
   }
-  if ($('[data-grup]')) { susun(); dariServer(); setInterval(susun, 10000); return; }
-
   var cfg = $('[data-kontes]');
   if (!cfg) return;
   var K = JSON.parse(cfg.textContent);
@@ -214,6 +131,18 @@
   var selisih = 0;
   function kini() { return Date.now() + selisih; }
   var Simpanan = K.server ? Jauh() : Lokal;
+  // A finished contest once more, as practice (ruang.html?latihan=1): the same room, but the answers
+  // stay in this browser and nothing of it counts. ULANG is that contest for the store `Lokal`.
+  var LATIHAN = !!K.server && new URLSearchParams(location.search).has('latihan'), ULANG = { slug: 'ulang:' + K.slug, mulai: 0, selesai: 8e15 };
+  if (LATIHAN) Simpanan = (function (J) {
+    return {
+      KEY: Lokal.KEY,
+      ambil: function () { return J.ambil().then(function () { selisih = 0; return Lokal.ambil(ULANG); }); },
+      simpan: function (k, jawab) { return Lokal.simpan(ULANG, jawab); },
+      kumpul: function () { return Lokal.kumpul(ULANG); },
+      soal: function () { return J.hasil().then(function (h) { return h.soal.map(function (q) { return { no: q.no, jenis: q.jenis, isi: q.isi, sumber: q.sumber, benar: q.maks, salah: q.salah, kosong: q.kosong }; }); }); },
+    };
+  })(Simpanan);
   if ($('[data-ruang]')) ruang(); else detail();
 
   // the server knows only its own members, not the older hand-made accounts
@@ -223,15 +152,18 @@
   // name, times and rules of a contest that is not in the page
   var kenal = '';
   function kenalkan(r) {
-    var baru = JSON.stringify([r.nama, r.deskripsi, r.aturan, r.mulai, r.selesai, r.hasil, r.durasi, r.unggah, r.isian, r.uraian, r.penyelenggara, r.pendaftar]);
+    var baru = JSON.stringify([r.nama, r.deskripsi, r.aturan, r.mulai, r.selesai, r.hasil, r.durasi, r.unggah, r.isian, r.uraian, r.penyelenggara, r.pendaftar, r.jenjang]);
     if (baru === kenal) return;
     kenal = baru; K.nama = r.nama;
     document.title = document.title.replace(/^[^·]*/, r.nama + ' ');
     $all('[data-k-nama]').forEach(function (x) { x.textContent = r.nama; });
     var ket = $('[data-k-deskripsi]'), f = $('[data-k-fakta]'), at = $('[data-k-aturan]');
     if (ket) { ket.textContent = r.deskripsi; ket.hidden = !r.deskripsi; }
-    if (f) { var d = fakta([['Mulai', Lib.waktu(r.mulai)], ['Ditutup', Lib.waktu(r.selesai)], ['Hasil', Lib.waktu(r.hasil)], ['Waktu kerja', Lib.lama(r.durasi)], ['Soal', Lib.jumlahSoal(r)], r.pendaftar ? ['Peserta', r.pendaftar + ' orang'] : null].filter(Boolean)); f.replaceChildren.apply(f, Array.prototype.slice.call(d.childNodes)); }
+    if (f) { var d = fakta([['Waktu pengerjaan', Lib.lama(r.durasi)], ['Soal', Lib.jumlahSoal(r)], r.pendaftar ? ['Peserta', r.pendaftar + ' orang'] : null].filter(Boolean)); f.replaceChildren.apply(f, Array.prototype.slice.call(d.childNodes)); }
     if (at) at.replaceChildren.apply(at, Lib.aturan(r, true).map(function (t) { return el('li', null, t); }));
+    $all('[data-tahap]').forEach(function (x) { $('span', x).textContent = Lib.waktu(r[x.getAttribute('data-tahap')]); });
+    var j = $('[data-k-jenjang]');
+    if (j) { j.textContent = r.jenjang || ''; j.hidden = !r.jenjang; }
     var draf = $('[data-k-draf]');
     if (draf) draf.hidden = r.terbit;
     var oleh = $('[data-k-oleh]');
@@ -369,7 +301,7 @@
       function t(ms) { return new Date(ms).toISOString().replace(/[-:]|\.\d+/g, ''); }
       function a(x) { return String(x || '').replace(/([\\,;])/g, '\\$1').replace(/\n/g, '\\n'); }
       var url = location.href.split('#')[0];
-      var isi_ = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//kontes//ID', 'BEGIN:VEVENT', 'UID:' + K.slug + '@' + location.host, 'DTSTAMP:' + t(Date.now()), 'DTSTART:' + t(K.mulai), 'DTEND:' + t(K.selesai), 'SUMMARY:' + a(K.nama), 'DESCRIPTION:' + a('Waktu kerja: ' + Lib.lama(K.durasi) + '. ' + url), 'URL:' + url, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + a(K.nama), 'TRIGGER:-PT30M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      var isi_ = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//kontes//ID', 'BEGIN:VEVENT', 'UID:' + K.slug + '@' + location.host, 'DTSTAMP:' + t(Date.now()), 'DTSTART:' + t(K.mulai), 'DTEND:' + t(K.selesai), 'SUMMARY:' + a(K.nama), 'DESCRIPTION:' + a('Waktu pengerjaan: ' + Lib.lama(K.durasi) + '. ' + url), 'URL:' + url, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + a(K.nama), 'TRIGGER:-PT30M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
       var l = el('a'); l.href = URL.createObjectURL(new Blob([isi_], { type: 'text/calendar' })); l.download = K.slug + '.ics'; l.click(); setTimeout(function () { URL.revokeObjectURL(l.href); }, 10000);
     }
     var pengumumanLama = '';
@@ -382,14 +314,17 @@
     function tampil() {
       var now = kini(), s = Lib.status(K, now);
       if (p && !p.kumpul && now >= p.batas) p.kumpul = p.batas;
-      var g = [s, p ? (p.gugur ? 'gugur' : p.kumpul ? 'kumpul' : 'kerja') : '', !!K.terdaftar, s === 'nanti' && K.mulai - now < 600000].join('|');
+      var g = [s, p ? (p.gugur ? 'gugur' : p.kumpul ? 'kumpul' : 'kerja') : '', !!K.terdaftar, s === 'nanti' && K.mulai - now < 600000, now >= K.hasil && K.rilis !== false].join('|');
       if (g !== gambar) {
         gambar = g;
         pil.setAttribute('data-status', s); pil.textContent = STATUS[s];
+        var lewat = { mulai: now >= K.mulai, selesai: now >= K.selesai, hasil: now >= K.hasil && K.rilis !== false };
+        $all('[data-tahap]').forEach(function (x) { x.classList.toggle('lewat', !!lewat[x.getAttribute('data-tahap')]); });
         if (p && p.gugur) isi(el('p', 'kt-galat', 'Kamu didiskualifikasi dari kontes ini.'), p.alasan ? el('p', null, 'Alasan panitia: ' + p.alasan) : null);
         else if (p && !p.kumpul) isi(hitung('Sisa waktumu', p.batas), tautan('Lanjutkan mengerjakan', 'ruang.html' + Q));
         else if (p) isi(el('p', null, 'Kamu sudah mengumpulkan jawaban.'), K.jenis === 'latihan' && s === 'jalan' ? tombol('Ulangi dari awal', ulang, true) : null);
         else if (s === 'nanti') sebelum(now);
+        else if (s === 'selesai' && K.server && perluMasuk() && now >= K.hasil && K.rilis !== false) isi(el('p', null, 'Hasilnya sudah keluar. Masuk untuk melihat soal, pembahasan, dan papan skor.'), tautan('Masuk', keLogin('index.html')));
         else if (s === 'selesai') isi(el('p', null, 'Kontes ini sudah ditutup.'));
         else if (!K.soalTerbit && !K.server) isi(el('p', null, 'Soal sedang disiapkan. Halaman ini memuat ulang sendiri saat soalnya siap.'));
         else if (perluMasuk()) {
@@ -460,13 +395,15 @@
       });
     }
 
-    function tampilNilai(n) {
-      var out = $('[data-hasil]'), m = Lib.penghargaan(n.nilai, K.medali);
-      out.hidden = false; out.textContent = '';
-      out.appendChild(el('h2', null, 'Hasilmu'));
-      out.appendChild(el('p', 'kt-skor', n.nilai + ' / ' + n.maks));
-      if (n.uraian && Object.keys(n.uraian).length) out.appendChild(el('p', null, 'Bagian A ' + n.isian + ' / ' + n.maks_isian + ', Bagian B ' + (n.nilai - n.isian) + ' / ' + (n.maks - n.maks_isian)));
-      out.appendChild(el('p', null, (n.uraian && Object.keys(n.uraian).length ? 'Isian: ' : '') + n.benar + ' benar, ' + n.salah + ' salah, ' + n.kosong + ' kosong' + (m ? (K.server ? '. Medali ' : '. Setara medali ') + m.toLowerCase() + '.' : '.')));
+    // ku, dari: rank and number of participants, when there is a scoreboard
+    function tampilNilai(n, ku, dari) {
+      var out = $('[data-hasil]'), m = Lib.penghargaan(n.nilai, K.medali), dl = el('dl', 'kt-ubin'), bagian = n.uraian && Object.keys(n.uraian).length;
+      function ubin(nama, isi, ket) { var d = el('div'), dd = el('dd', null, isi); d.appendChild(el('dt', null, nama)); if (ket) dd.appendChild(el('small', null, ket)); d.appendChild(dd); dl.appendChild(d); }
+      ubin('Nilai', n.nilai, 'dari ' + n.maks + (bagian ? ' (Bagian A ' + n.isian + ', Bagian B ' + (n.nilai - n.isian) + ')' : ''));
+      if (ku) ubin('Peringkat', ku.rank, 'dari ' + dari + ' peserta');
+      if (K.medali) ubin(K.server ? 'Medali' : 'Setara medali', m || '–', m ? '' : 'Belum mencapai batas medali');
+      ubin(bagian ? 'Isian benar' : 'Jawaban benar', n.benar, n.salah + ' salah, ' + n.kosong + ' kosong');
+      out.hidden = false; out.replaceChildren(el('h2', null, 'Hasilmu'), dl);
     }
 
     // what the participant thought of the contest; can be changed later
@@ -495,15 +432,14 @@
       coba = Date.now() + 30000;
       Simpanan.hasil().then(function (h) {
         dariServer = true;
-        // once the results are out they come first; schedule and rules move to the end
-        var dua = $('.kt-dua'); dua.parentNode.appendChild(dua);
+        var out = $('[data-hasil]'), papanKu = Lib.peringkat(h.papan, K.medali), ku = papanKu.filter(function (b) { return b.saya; })[0];
+        out.hidden = false; out.textContent = '';
         if (h.nilai && !(p && p.gugur)) {
-          tampilNilai(h.nilai);
-          var out = $('[data-hasil]'), papanKu = Lib.peringkat(h.papan, K.medali), ku = papanKu.filter(function (b) { return b.saya; })[0];
-          if (ku) out.appendChild(el('p', null, 'Peringkat ' + ku.rank + ' dari ' + papanKu.length + ' peserta.'));
+          tampilNilai(h.nilai, ku, papanKu.length);
           if (h.kode) { var ser = el('p', 'akun-actions'), as = tautan('Lihat dan unduh sertifikat', ROOT + 'sertifikat.html?kode=' + h.kode); ser.appendChild(as); out.appendChild(ser); }
           if (p) kotakUmpan(out);
-        }
+        } else if (!p) { out.appendChild(el('h2', null, 'Hasil')); out.appendChild(el('p', null, 'Kamu tidak ikut kontes ini. Soal, pembahasan, dan papan skornya tetap bisa kamu lihat.')); }
+        latihanUlang(h, out);
         var ol = $('[data-pembahasan] ol');
         ol.textContent = '';
         h.soal.forEach(function (q) {
@@ -529,43 +465,34 @@
           ol.appendChild(li);
         });
         $('[data-pembahasan]').hidden = false;
-        papanServer(h);
+        if (papanKu.length) { window.KontesHasil.papan(h, papanKu, K.medali); window.KontesHasil.statistik(h, papanKu); }
+        window.KontesHasil.tab([['hasil', 'Hasil'], ['pembahasan', 'Soal dan pembahasan'], papanKu.length ? ['papan', 'Papan skor'] : null, papanKu.length ? ['statistik', 'Statistik'] : null, ['info', 'Info kontes']].filter(Boolean));
         gambarTikz();
       }, function () {});
     }
 
-    // the scoreboard: everyone, or only the participant's own province; ranks are always overall
-    function papanServer(h) {
-      var papan = $('[data-papan]'), tabel = $('table', papan), baris = Lib.peringkat(h.papan, K.medali), saya = baris.filter(function (b) { return b.saya; })[0];
-      var uraian = h.soal.filter(function (q) { return q.jenis === 'uraian'; }), prov = saya && saya.provinsi;
-      var kepala = ['Peringkat', 'Nama', 'Sekolah', 'Provinsi'].concat(uraian.length ? ['Bagian A'].concat(uraian.map(function (q) { return 'Soal ' + q.no; })) : [], ['Nilai'], K.medali ? ['Penghargaan'] : []);
-      function isiTabel(sempit) {
-        var tr = el('tr');
-        kepala.forEach(function (t) { var th = el('th', null, t); th.scope = 'col'; tr.appendChild(th); });
-        $('thead', tabel).replaceChildren(tr);
-        $('tbody', tabel).replaceChildren.apply($('tbody', tabel), baris.filter(function (b) { return !sempit || b.provinsi === prov; }).map(function (b) {
-          var r = el('tr', b.saya ? 'kt-saya' : '');
-          [b.rank, b.nama, b.sekolah, b.provinsi].concat(uraian.length ? [b.isian].concat(uraian.map(function (q) { var n = b.uraian[q.no]; return n == null ? '–' : n; })) : [], [b.nilai], K.medali ? [b.medali] : []).forEach(function (c) { r.appendChild(el('td', null, c)); });
-          return r;
-        }));
-      }
-      var lama = $('.kt-pilih', papan);
-      if (lama) lama.remove();
-      if (prov) {
-        var pilih = el('p', 'kt-pilih');
-        [['Semua peserta', false], ['Provinsiku (' + prov + ')', true]].forEach(function (x, i) {
-          var b = el('button', 'btn' + (i ? ' btn-ghost' : ''), x[0]);
-          b.type = 'button'; b.setAttribute('aria-pressed', String(!i));
-          b.addEventListener('click', function () { $all('button', pilih).forEach(function (y) { y.classList.toggle('btn-ghost', y !== b); y.setAttribute('aria-pressed', String(y === b)); }); isiTabel(x[1]); });
-          pilih.appendChild(b);
-        });
-        papan.insertBefore(pilih, $('.kt-tabel', papan));
-      }
-      isiTabel(false);
-      papan.hidden = !baris.length;
-      var medal = {}; baris.forEach(function (b) { if (b.medali) medal[b.medali] = (medal[b.medali] || 0) + 1; });
-      var jum = $('[data-papan-ket]', papan) || papan.insertBefore(el('p', 'muted'), $('.kt-tabel', papan));
-      jum.setAttribute('data-papan-ket', ''); jum.textContent = baris.length + ' peserta' + (K.medali ? ': ' + ['Emas', 'Perak', 'Perunggu'].map(function (m) { return (medal[m] || 0) + ' ' + m.toLowerCase(); }).join(', ') : '') + '.';
+    // the same problems once more as practice, with the result of the last time
+    function latihanUlang(h, out) {
+      var isian = h.soal.filter(function (q) { return q.jenis === 'isian'; }), durasi = K.durasi || 120;
+      if (!isian.length || isian.some(function (q) { return !q.kanon; })) return; // the database is older than this page
+      var x = el('div', 'kt-latihan'); x.id = 'latihan'; out.appendChild(x);
+      Lokal.ambil(ULANG).then(function (a) {
+        x.appendChild(el('h3', null, a && a.kumpul ? 'Hasil latihan ulangmu' : 'Kerjakan lagi sebagai latihan'));
+        if (a && a.kumpul) {
+          var benar = {}, salah = [];
+          isian.forEach(function (q) { var k = Lib.kanon(a.jawab[q.no]); if (String(a.jawab[q.no] || '').trim()) benar[q.no] = q.kanon.indexOf(k) >= 0; if (!benar[q.no]) salah.push(q.no); });
+          var n = Lib.nilai(isian.map(function (q) { return { no: q.no, jenis: 'isian', benar: q.maks, salah: q.salah, kosong: q.kosong }; }), benar), atas = h.papan.filter(function (b) { return b.isian > n.nilai; }).length;
+          x.appendChild(el('p', null, (isian.length < h.soal.length ? 'Bagian A: ' : 'Nilai ') + n.nilai + ' / ' + n.maks + ' (' + n.benar + ' benar, ' + n.salah + ' salah, ' + n.kosong + ' kosong).'
+            + (h.papan.length ? ' Dibandingkan dengan peserta kontes, nilai ini setara peringkat ' + (atas + 1) + ' dari ' + h.papan.length + (isian.length < h.soal.length ? ' untuk Bagian A.' : '.') : '')));
+          if (salah.length) { var b = el('p', null, 'Perlu dipelajari lagi: soal '); salah.forEach(function (no, i) { var t = el('a', null, no); t.href = '#soal-' + no; if (i) b.appendChild(document.createTextNode(', ')); b.appendChild(t); }); b.appendChild(document.createTextNode('.')); x.appendChild(b); }
+        } else x.appendChild(el('p', null, a ? 'Latihanmu belum selesai, dan waktunya masih berjalan.' : 'Soal yang sama dengan waktu ' + Lib.lama(durasi) + '. Nilainya hanya untukmu dan tidak mengubah papan skor.'));
+        var ke = 'ruang.html' + (Q ? Q + '&' : '?') + 'latihan=1';
+        if (a && !a.kumpul) { x.appendChild(tautan('Lanjutkan latihan', ke)); return; }
+        x.appendChild(tombol(a ? 'Ulangi latihan' : 'Mulai latihan', function () {
+          ULANG.durasi = durasi;
+          Lokal.ulang(ULANG).then(function () { return Lokal.mulai(ULANG); }).then(function () { location.href = ke; }, function () { x.appendChild(el('p', 'kt-galat', 'Peramban ini tidak mengizinkan penyimpanan. Matikan mode privat, lalu coba lagi.')); });
+        }, !!p || !!a));
+      });
     }
 
     // the page still shows schedule and rules when the server cannot be reached
@@ -607,7 +534,11 @@
       }
       var li = kartuSoal(q, q.jenis === 'uraian' ? 'Uraian · paling tinggi ' + q.benar : 'Isian · benar ' + q.benar + ', salah ' + q.salah + ', kosong ' + q.kosong);
       var l;
-      if (q.jenis === 'uraian') l = kotakFoto(q.no, p, function () { titikFoto(p); });
+      if (q.jenis === 'uraian' && LATIHAN) {
+        l = el('label', 'kt-uraian');
+        var c = el('input'); c.type = 'checkbox'; c.setAttribute('data-jawab', q.no);
+        l.appendChild(c); l.appendChild(document.createTextNode(' Sudah saya kerjakan di kertas'));
+      } else if (q.jenis === 'uraian') l = kotakFoto(q.no, p, function () { titikFoto(p); });
       else {
         l = el('label', 'kt-jawab');
         var x = el('input');
@@ -622,14 +553,16 @@
       li.appendChild(l); ol.appendChild(li);
       var i = el('li'), a = el('a', null, q.no);
       a.href = '#soal-' + q.no; a.setAttribute('data-titik', q.no);
-      if (q.jenis === 'uraian') a.setAttribute('data-uraian', q.no);
+      if (q.jenis === 'uraian' && !LATIHAN) a.setAttribute('data-uraian', q.no);
       i.appendChild(a); indeks.appendChild(i);
     });
     titikFoto(p);
     gambarTikz();
   }
+  function hitungTerisi() { var x = $('[data-terisi]'), t = $all('[data-titik]'); if (x) x.textContent = t.filter(function (a) { return a.classList.contains('on'); }).length + ' dari ' + t.length + ' terisi'; }
   function titikFoto(p) {
     $all('[data-uraian]').forEach(function (a) { a.classList.toggle('on', p.foto.some(function (f) { return String(f.no) === a.getAttribute('data-uraian'); })); });
+    hitungTerisi();
   }
 
   // how an answer is understood, so that a typing mistake shows at once
@@ -653,10 +586,10 @@
     var p = null, tertunda = {}, timer = null, tamat = false, habis = false, ingat5 = false;
     var status = $('[data-simpan]'), jam = $('[data-jam]'), dialog = $('[data-dialog]');
     var isian = [], kirimJalan = null;
-    function keluar() { location.replace('index.html' + Q + (K.server && K.uraian ? '#unggah' : '#hasil')); }
+    function keluar() { if (LATIHAN) { location.replace('index.html' + Q + '#latihan'); return; } location.replace('index.html' + Q + (K.server && K.uraian ? '#unggah' : '#hasil')); }
     function terisi(x) { return x.type === 'checkbox' ? x.checked : !!x.value.trim(); }
     function nilaiDari(x) { return x.type === 'checkbox' ? (x.checked ? '1' : '') : x.value.trim(); }
-    function titik() { isian.forEach(function (x) { $('[data-titik="' + x.getAttribute('data-jawab') + '"]').classList.toggle('on', terisi(x)); }); }
+    function titik() { isian.forEach(function (x) { $('[data-titik="' + x.getAttribute('data-jawab') + '"]').classList.toggle('on', terisi(x)); }); hitungTerisi(); }
     function isiDari(jawab) {
       isian.forEach(function (x) {
         var v = jawab[x.getAttribute('data-jawab')] || '';
@@ -666,7 +599,7 @@
     }
 
     // ---- marks "not sure", kept in this browser
-    var RAGU = 'pb.kontes-ragu:' + K.slug, ragu = {};
+    var RAGU = 'pb.kontes-ragu:' + (LATIHAN ? ULANG.slug : K.slug), ragu = {};
     try { ragu = JSON.parse(localStorage.getItem(RAGU) || '{}') || {}; } catch (e) {}
     function tampilRagu() {
       $all('[data-ragu]').forEach(function (b) { var n = b.getAttribute('data-ragu'), ya = !!ragu[n]; b.setAttribute('aria-pressed', String(ya)); b.textContent = ya ? 'Ragu-ragu' : 'Tandai ragu-ragu'; var a = $('[data-titik="' + n + '"]'); if (a) a.classList.toggle('ragu', ya); });
@@ -676,7 +609,7 @@
     // ---- announcements, questions and the deadline from the server
     var dilihat = null, sambung = true;
     function denyut() {
-      if (tamat || habis || !K.server) return;
+      if (tamat || habis || !Simpanan.denyut) return;
       Simpanan.denyut().then(function (x) {
         if (!sambung) { sambung = true; status.classList.remove('no'); status.textContent = 'Terhubung lagi'; simpanDiam(); }
         if (!x) { tamat = true; keluar(); return; } // the attempt was taken back by a manager
@@ -729,7 +662,7 @@
       kirimJalan = Simpanan.simpan(K, kirim, akhir).then(function () {
         kirimJalan = null;
         status.classList.remove('no');
-        status.textContent = K.server ? 'Tersimpan di server' : 'Tersimpan di peramban ini';
+        status.textContent = K.server && !LATIHAN ? 'Tersimpan di server' : 'Tersimpan di peramban ini';
       }, function (e) {
         kirimJalan = null;
         if (e.message === 'tutup') { tamat = true; keluar(); return; }
@@ -772,12 +705,12 @@
     (function buka() {
       Simpanan.ambil(K).then(function (x) {
         if (!x || x.kumpul || (!K.server && !K.soalTerbit)) { location.replace('index.html' + Q); return null; }
-        return Promise.resolve(K.server ? Simpanan.soal().then(function (soal) { isiRuang(soal, x); p = x; siapkanKabar(soal); }) : null).then(function () {
+        return Promise.resolve(K.server ? Simpanan.soal().then(function (soal) { isiRuang(soal, x); p = x; if (LATIHAN) $('[data-ruang] [data-k-nama]').textContent = 'Latihan: ' + K.nama; else siapkanKabar(soal); }) : null).then(function () {
           p = x;
           isian = $all('[data-jawab]');
           isian.forEach(dengar);
           // answers that were typed while the connection was gone
-          var sisa = K.server ? Simpanan.tunda() : {};
+          var sisa = Simpanan.tunda ? Simpanan.tunda() : {};
           Object.keys(sisa).forEach(function (no) { p.jawab[no] = tertunda[no] = sisa[no]; });
           isiDari(p.jawab);
           $('[data-tunggu]').hidden = true;
@@ -786,7 +719,7 @@
           $all('[data-ragu]').forEach(function (b) { b.addEventListener('click', function () { var n = b.getAttribute('data-ragu'); if (ragu[n]) delete ragu[n]; else ragu[n] = 1; try { localStorage.setItem(RAGU, JSON.stringify(ragu)); } catch (e) {} tampilRagu(); }); });
           simpanDiam();
           detak(); setInterval(detak, 250);
-          if (K.server) setInterval(denyut, 30000);
+          if (Simpanan.denyut) setInterval(denyut, 30000);
         });
       }).catch(function (e) {
         if (!K.server) throw e;
@@ -840,7 +773,7 @@
           var li = el('li', null, t + ' '); no.forEach(function (n) { var a = el('a', null, n); a.href = '#soal-' + n; a.addEventListener('click', function () { dialog.close(); }); li.appendChild(a); li.appendChild(document.createTextNode(' ')); }); ul.appendChild(li);
         }
         satu('Masih kosong: soal', kosong); satu('Belum ada foto: soal', tanpaFoto); satu('Tidak terbaca sebagai angka: soal', salahBaca); satu('Ditandai ragu-ragu: soal', yakin);
-        isi.replaceChildren(ul.children.length ? ul : el('p', null, 'Semua soal sudah terisi.'), el('p', null, 'Setelah dikumpulkan, jawaban tidak bisa diubah.' + (K.server && K.uraian && K.unggah ? ' Foto uraian masih bisa diunggah selama ' + K.unggah + ' menit.' : '')));
+        isi.replaceChildren(ul.children.length ? ul : el('p', null, 'Semua soal sudah terisi.'), el('p', null, 'Setelah dikumpulkan, jawaban tidak bisa diubah.' + (K.server && !LATIHAN && K.uraian && K.unggah ? ' Foto uraian masih bisa diunggah selama ' + K.unggah + ' menit.' : '')));
         dialog.returnValue = '';
         dialog.showModal();
       });

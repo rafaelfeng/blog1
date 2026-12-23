@@ -208,7 +208,7 @@
         .concat([['jalan', 'Sedang berlangsung'], ['nanti', 'Akan datang'], ['selesai', 'Sudah selesai']].filter(function (g) { return grup[g[0]].length; }).map(function (g) {
           return el('section', [el('h2', g[1]), el('ol', grup[g[0]].map(function (k) {
             return el('li', [el('div', [el('h3', el('a', k.nama, { href: '../ikut/index.html?k=' + k.slug })), el('p', k.deskripsi, { 'class': 'kt-card-desc' })]),
-              el('dl', [['Mulai', Lib.waktu(k.mulai)], ['Ditutup', Lib.waktu(k.selesai)], ['Waktu kerja', Lib.lama(k.durasi)], ['Soal', Lib.jumlahSoal(k)]].map(function (f) { return el('div', [el('dt', f[0]), el('dd', f[1])]); }), { 'class': 'kt-facts' })], { 'class': 'kt-card' });
+              el('dl', [['Mulai', Lib.waktu(k.mulai)], ['Ditutup', Lib.waktu(k.selesai)], ['Waktu pengerjaan', Lib.lama(k.durasi)], ['Soal', Lib.jumlahSoal(k)]].map(function (f) { return el('div', [el('dt', f[0]), el('dd', f[1])]); }), { 'class': 'kt-facts' })], { 'class': 'kt-card' });
           }), { 'class': 'kt-list' })], { 'class': 'sw-grup' });
         }))
         .concat(x.kontes.length ? [] : [el('p', 'Belum ada kontes. Kontes berikutnya akan muncul di sini.', { 'class': 'muted' })]));

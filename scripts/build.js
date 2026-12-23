@@ -491,7 +491,12 @@ function writeKontes(site, daftar, now) {
       write('kontes/oleh/index.html', sewaTpl.olehPage({ site }));
     }
   }
-  write('kontes/index.html', kontesTpl.indexPage({ site, daftar, now }));
+  write('kontes/index.html', kontesTpl.indexPage({ site, daftar }));
+  write('kontes/lalu.html', kontesTpl.laluPage({ site, daftar }));
+  if (site.server) {
+    write('kontes/peringkat.html', kontesTpl.peringkatPage({ site }));
+    write('kontes/saya.html', kontesTpl.sayaPage({ site }));
+  }
   for (const k of daftar) {
     write(`kontes/${k.slug}/index.html`, kontesTpl.detailPage({ site, k, now }));
     write(`kontes/${k.slug}/ruang.html`, kontesTpl.ruangPage({ site, k }));

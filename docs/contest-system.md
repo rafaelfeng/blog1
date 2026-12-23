@@ -3,6 +3,33 @@
 `/kontes/` lists the contests, each contest has its own page, and participants work in a timed
 contest room. This file explains how to add a contest and how both kinds work.
 
+## The pages of the section
+
+| Page | What it shows |
+|---|---|
+| `kontes/index.html` (*Jadwal*) | The contest that matters now with a clock, coming contests, practice, the last three finished ones |
+| `kontes/lalu.html` (*Sebelumnya*) | All finished contests; filter by level and year, search by name; members see their score and rank |
+| `kontes/peringkat.html` (*Peringkat*) | The season table of a year, for members |
+| `kontes/saya.html` (*Kontesku*) | A member's own contests: average, best rank, medals, scores over time, certificates |
+| a contest page | Before and during: rules, schedule, signing up. After the results: tabs for own result, problems with solutions, scoreboard, statistics and information. `#papan` and `#statistik` can be shared as links |
+
+*Peringkat* and *Kontesku* are only built with the server on.
+
+**Season points.** Every official contest of the site gives `100 x score / highest possible score`, never
+below 0, one decimal. The points of one calendar year (WIB) are added up. Contests of other organizers,
+disqualified participants and archived contests do not count, so *Arsipkan* also takes the points of
+that contest out of the table. The first 100 members are shown, and everyone always sees their own row.
+
+**Level** (`jenjang`: SD, SMP, SMA or empty) is a filter for the lists. It does not stop anyone from
+joining; a contest without a level shows up under every level.
+
+**Doing a contest again.** After the results a contest can be done once more as practice, with the same
+time limit. The answers stay in the browser, the score is compared with the real participants, and the
+scoreboard and the season do not change.
+
+After a change of `supabase/skema.sql` run it again in the Supabase SQL Editor. Until then the season
+table says that it is being prepared, and the button for doing a contest again stays hidden.
+
 ## The usual way: make it on the site
 
 A site manager opens *Kelola*, then *Kelola kontes* (`kelola-kontes.html`). Nothing goes through
@@ -32,7 +59,7 @@ GitHub, so the problems of a coming contest stay secret although the repository 
 After someone has started, texts, answers, marks and times can be corrected, but problems cannot be
 added or removed. Photos are in the database (350 MB together, of the 500 MB of the free plan).
 *Hapus foto* on an old contest makes room; the marks stay. *Arsipkan* hides a contest from the public
-list, *Hapus* removes it with all its results and asks for its name first.
+lists and the season table, *Hapus* removes it with all its results and asks for its name first.
 
 ### Correctors
 
@@ -74,6 +101,7 @@ Create `content/kontes/<name>.yml` (small letters, digits, hyphens). The next de
 nama: "Kontes Bulanan Januari 2027"
 deskripsi: One line under the title.
 jenis: resmi                          # latihan or resmi, see below
+jenjang: SMA                          # optional: SD, SMP or SMA
 mulai: "2027-01-10T09:00+07:00"       # the time zone is required
 selesai: "2027-01-10T21:00+07:00"
 hasil: "2027-01-12T09:00+07:00"       # optional, default: selesai
@@ -133,8 +161,11 @@ Limits that remain:
 | `kontes/ikut/` (`ikutPage`) | One page and one room for all contests made on the site, `?k=<slug>`. |
 | `scripts/lib/kontes.js` | Rules: status, deadline, scoring, ranking, medals. Shared by build and browser. |
 | `scripts/lib/kontes-muat.js` | Reads and checks the contest files, decides what may be published. |
-| `scripts/lib/kontes-templates.js` | The three pages. |
-| `src/assets/js/kontes.js` | Behaviour. All participant data goes through `Simpanan`. |
+| `scripts/lib/kontes-templates.js` | The pages. A `data-*` hook here must not be one of `anggota.js`, `app.js` or `kelas.js`, which run on every page (a test checks this). |
+| `src/assets/js/kontes.js` | A contest page and the room. All participant data goes through `Simpanan`. |
+| `src/assets/js/kontes-hasil.js` | After the results: tabs, scoreboard, statistics. |
+| `src/assets/js/kontes-daftar.js` | *Jadwal* and *Sebelumnya*. |
+| `src/assets/js/kontes-saya.js` | *Peringkat* and *Kontesku*. |
 | `scripts/test/kontes.test.js` | Tests. |
 
 ## The server version

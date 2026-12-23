@@ -67,7 +67,7 @@ function dataSinkron({ site, kontes, books = [] }) {
       ...(site.bankSoal ? { bank_soal: site.bankSoal } : {}) }, // titles and tags for the forum (supabase/forum.sql)
     buku: books.filter((b) => b.jual && b.jual.aktif).map((b) => ({ slug: b.slug, judul: b.cover.title, harga: b.jual.harga })),
     kontes: kontes.filter((k) => k.untukServer).map((k) => ({
-      slug: k.slug, nama: k.nama, mulai: k.mulai, selesai: k.selesai, hasil: k.hasil, durasi: k.durasi, medali: k.medali, soal: k.untukServer,
+      slug: k.slug, nama: k.nama, mulai: k.mulai, selesai: k.selesai, hasil: k.hasil, durasi: k.durasi, medali: k.medali, jenjang: k.jenjang, soal: k.untukServer,
     })),
   };
 }

@@ -106,3 +106,12 @@ test('header and footer use no hook that a page script looks for on its own page
   // the header is on every page: data-ruang there made each contest page think it was the contest room
   for (const milik of ['data-ruang', 'data-jawab', 'data-uraian', 'data-kumpul', 'data-titik']) assert.ok(!new RegExp(milik + '\\b(?!-)').test(kerangka), milik);
 });
+
+test('contest pages use no hook that a script loaded on every page looks for', () => {
+  // data-daftar is the sign-up form: on the contest list it sent every member to the account page
+  const tpl = fs.readFileSync(path.join(__dirname, '../lib/kontes-templates.js'), 'utf8');
+  const umum = ['anggota', 'app', 'kelas'].map((n) => fs.readFileSync(path.join(__dirname, `../../src/assets/js/${n}.js`), 'utf8')).join('\n');
+  const kait = [...new Set([...tpl.matchAll(/ (data-[a-z-]+)/g)].map((m) => m[1]))];
+  assert.ok(kait.length > 20);
+  assert.deepEqual(kait.filter((k) => umum.includes(`[${k}]`)), []);
+});
