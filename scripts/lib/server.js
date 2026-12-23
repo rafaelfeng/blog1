@@ -57,7 +57,7 @@ async function ambilKunci(server, warn) {
 function dataSinkron({ site, kontes, books = [] }) {
   const harga = (site.kelas || {}).harga || {};
   return {
-    pengaturan: { harga: { 1: harga[1] || 0, 2: harga[2] || 0 }, kelas_anggota_baru: site.server.kelasBaru },
+    pengaturan: { harga: { 1: harga[1] || 0, 2: harga[2] || 0 }, kelas_anggota_baru: site.server.kelasBaru, ...(site.sewa ? { sewa: site.sewa.paket } : {}) },
     buku: books.filter((b) => b.jual && b.jual.aktif).map((b) => ({ slug: b.slug, judul: b.cover.title, harga: b.jual.harga })),
     kontes: kontes.filter((k) => k.untukServer).map((k) => ({
       slug: k.slug, nama: k.nama, mulai: k.mulai, selesai: k.selesai, hasil: k.hasil, durasi: k.durasi, medali: k.medali, soal: k.untukServer,

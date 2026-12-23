@@ -150,6 +150,9 @@ function kelolaPage({ site }) {
         <h2>Kontes</h2>
         <p class="muted">Buat kontes, nilai jawaban uraian, dan umumkan hasilnya.</p>
         <p><a class="btn" href="kelola-kontes.html">Kelola kontes</a></p>
+        ${site.sewa ? `<h2>Penyewa</h2>
+        <p class="muted">Penyelenggara lain yang memakai situs ini untuk kontesnya: permintaan, batas, dan pemakaian.</p>
+        <p><a class="btn" href="kelola-sewa.html">Lihat penyewa</a></p>` : ''}
       </div>
     </div>`,
   });
