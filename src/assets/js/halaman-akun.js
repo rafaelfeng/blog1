@@ -81,12 +81,19 @@
         var li = document.createElement('li'), l = teks('a', k.nama);
         l.href = k.asal === 'kelola' ? 'kontes/ikut/index.html?k=' + encodeURIComponent(k.slug) : 'kontes/' + encodeURIComponent(k.slug) + '/index.html';
         li.append(l, teks('span', tanggal(k.mulai), 'muted'), teks('strong', k.nilai == null ? 'Hasil keluar ' + tanggal(k.hasil) : 'Nilai ' + angka(k.nilai) + ' dari ' + angka(k.maks)));
+        if (k.kode) { var c = teks('a', 'Sertifikat'); c.href = 'sertifikat.html?kode=' + encodeURIComponent(k.kode); li.append(c); }
         return li;
       }));
     }).catch(function () {}); // the rest of the page does not need it
   }
 
-  tampil(); isiForm(); riwayat();
+  // correctors of a contest get the way to their marking queue
+  function korektor() {
+    var a = Akun.get(), b = $('[data-korektor]');
+    if (S && b && a && a.server) S.rpc('kontes_periksa').then(function (d) { b.hidden = !d.length; }, function () {});
+  }
+
+  tampil(); isiForm(); riwayat(); korektor();
   Akun.segar.then(tampil);
   document.addEventListener('pb-akun', tampil);
 })();
