@@ -200,6 +200,107 @@ select uji.coba('guru', 'bukan pengelola', $$select public.kelola_kursus_bayar(u
 select uji.coba('brian', '', $$select public.kelola_kursus_bayar(uji.id('guru'), '[1,2]', true)$$);
 select uji.sama((select string_agg((dibayar is not null)::text, ',' order by no) from situs.kursus_sesi), 'true,false', 'hanya sesi pengajar itu yang ditandai');
 
+-- ---- the course area of December 2026
+-- syllabus and the public page
+select uji.coba('ani', 'bukan pengajar', $$select public.kursus_silabus('aljabar', '{"bab":[]}')$$);
+select uji.coba('guru', 'judul', $$select public.kursus_silabus('aljabar', '{"bab":[{"judul":" "}]}')$$);
+select uji.coba('guru', '', $$select public.kursus_silabus('aljabar', '{"bab":[{"judul":"Vieta"},{"judul":"Polinomial","ket":"Akar"}]}')$$);
+select uji.coba('guru2', 'bukan pengajar', format('select public.kursus_bab_beres(%s, true)', (select min(no) from situs.kursus_bab)));
+select uji.coba('guru', '', format('select public.kursus_bab_beres(%s, true)', (select min(no) from situs.kursus_bab)));
+select uji.coba('guru', '', format($$select public.kursus_silabus('aljabar', '{"bab":[{"judul":"Baru"},{"no":%s,"judul":"Vieta lanjut"}]}')$$, (select min(no) from situs.kursus_bab)));
+select uji.sama((select string_agg(judul || (selesai is not null), ',' order by urutan) from situs.kursus_bab), 'Barufalse,Vieta lanjuttrue', 'silabus diganti');
+select uji.sama(uji.nilai('', $$select jsonb_array_length(public.kursus_info('aljabar') -> 'bab')$$), '2', 'silabus di halaman umum');
+select uji.tanpa(uji.nilai('', $$select public.kursus_info('aljabar')$$), k, 'halaman umum kelas') from unnest(array['rahasia', 'honor', 'Ani', 'catatan']) k;
+select uji.coba('', 'tidak ada', $$select public.kursus_info('geometri')$$);
+
+-- absence, homework, feedback
+select uji.coba('guru', '', format($$select public.kursus_sesi_simpan('aljabar', '{"judul":"Nanti","menit":90,"mulai":[%s]}')$$, (extract(epoch from now() + interval '2 days') * 1000)::bigint));
+create function uji.s() returns bigint language sql security definer as 'select max(no) from situs.kursus_sesi where kursus = ''aljabar'''; grant execute on function uji.s() to authenticated;
+select uji.coba('budi', 'tidak ada', $$select public.kursus_izin(uji.s(), '{"alasan":"Sakit"}')$$);
+select uji.coba('ani', 'sudah mulai', $$select public.kursus_izin(1, '{"alasan":"Sakit"}')$$);
+select uji.coba('ani', '', $$select public.kursus_izin(uji.s(), '{"alasan":"Lomba sekolah"}')$$);
+select uji.sama((select count(*)::text from situs.kursus_kabar where id = uji.id('guru') and jenis = 'izin'), '1', 'pengajar tahu ada izin');
+select uji.coba('ani', '', 'select public.kursus_pr_beres(1, true)');
+select uji.coba('ani', 'tidak ada', 'select public.kursus_pr_beres(uji.s(), true)');
+select uji.coba('ani', 'umpan', $$select public.kursus_umpan(1, '{"nilai":9}')$$);
+select uji.coba('ani', '', $$select public.kursus_umpan(1, '{"nilai":4,"isi":"UMPANKU"}')$$);
+select uji.tanpa(uji.nilai('guru', $$select public.kursus_ruang('aljabar')$$), 'UMPANKU', 'umpan balik di halaman pengajar');
+select uji.coba('guru', '', $$select public.kursus_catatan('aljabar', uji.id('ani'), '{"isi":"CATATANGURU"}')$$);
+select uji.tanpa(uji.nilai('ani', $$select public.kursus_ruang('aljabar')::text || public.kursus_saya()::text$$), 'CATATANGURU', 'catatan pengajar di halaman murid');
+select uji.coba('ani', 'bukan pengajar', $$select public.kursus_buku_nilai('aljabar')$$);
+select uji.sama(uji.nilai('guru', $$select jsonb_array_length(public.kursus_buku_nilai('aljabar') -> 'murid')$$), '1', 'buku nilai');
+select uji.coba('ani', 'bukan pengajar', 'select public.kursus_ingatkan(uji.t())');
+update situs.kursus_tugas set tutup = null where no = uji.t();
+select uji.sama(uji.nilai('guru', 'select public.kursus_ingatkan(uji.t())'), '0', 'yang sudah mengumpulkan tidak diingatkan');
+
+-- questions
+update situs.kursus set kuota = 5 where slug = 'aljabar';
+select uji.coba('brian', '', format($$select public.kelola_kursus_murid('aljabar', '{"id":"%s","status":"aktif","bayar":300000,"judul":"Januari"}')$$, uji.id('budi')));
+select uji.coba('orang', 'bukan anggota kelas', $$select public.kursus_tanya('aljabar')$$);
+select uji.coba('ani', '', format($$select public.kursus_tanya_buat('aljabar', '{"judul":"RAHASIAKU","isi":"x","pribadi":true,"foto":"%s"}')$$, translate(encode('\xffd8ff'::bytea || convert_to(repeat('y', 200), 'UTF8'), 'base64'), E'\n', '')));
+select uji.coba('ani', '', $$select public.kursus_tanya_buat('aljabar', '{"judul":"Kenapa n ganjil?"}')$$);
+select uji.tanpa(uji.nilai('budi', $$select public.kursus_tanya('aljabar')$$), k, 'pertanyaan orang lain') from unnest(array['RAHASIAKU', 'Ani Uji']) k;
+select uji.sama(uji.nilai('budi', $$select public.kursus_tanya('aljabar') -> 0 ->> 'nama'$$), 'Ani U.', 'nama pendek teman sekelas');
+select uji.coba('budi', 'tidak ada', format('select public.kursus_tanya_jawab(%s, %L)', (select no from situs.kursus_tanya where pribadi), '{"isi":"x"}'));
+select uji.coba('budi', 'tidak ada', format('select public.kursus_berkas(%L)', (select berkas from situs.kursus_tanya where pribadi)));
+select uji.coba('guru', '', format('select public.kursus_berkas(%L)', (select berkas from situs.kursus_tanya where pribadi)));
+select uji.coba('budi', '', format('select public.kursus_tanya_jawab(%s, %L)', (select no from situs.kursus_tanya where not pribadi), '{"isi":"Karena paritas"}'));
+select uji.sama(jsonb_array_length(uji.nilai('guru', 'select public.kursus_saya()')::jsonb -> 'tanya')::text, '2', 'pertanyaan yang belum dijawab pengajar');
+select uji.coba('guru', '', format('select public.kursus_tanya_jawab(%s, %L)', no, '{"isi":"Lihat bab 1"}')) from situs.kursus_tanya;
+select uji.sama(jsonb_array_length(uji.nilai('guru', 'select public.kursus_saya()')::jsonb -> 'tanya')::text, '0', 'semua sudah dijawab');
+select uji.coba('budi', 'tidak ada', format('select public.kursus_tanya_atur(%s, %L)', (select no from situs.kursus_tanya where not pribadi), '{"hapus":true}'));
+select uji.coba('ani', '', format('select public.kursus_tanya_atur(%s, %L)', (select no from situs.kursus_tanya where pribadi), '{"hapus":true}'));
+select uji.sama((select count(*)::text from situs.kursus_berkas where jenis = 'tanya'), '0', 'foto pertanyaan ikut terhapus');
+
+-- invoices
+select uji.sama((select status || jumlah from situs.kursus_tagihan where id = uji.id('budi')), 'lunas300000', 'pembayaran saat diterima');
+select uji.coba('guru', 'bukan pengelola', $$select public.kelola_kursus_tagih('aljabar', '{}')$$);
+update situs.kursus_murid set sampai = situs.hari_ini() + 3 where id = uji.id('ani');
+select uji.coba('brian', '', format($$select public.kelola_kursus_tagih('aljabar', '{"judul":"Februari","jumlah":300000,"tenggat":"2099-01-05","hingga":"2099-02-01","murid":["%s"]}')$$, uji.id('ani')));
+create function uji.g() returns bigint language sql security definer as 'select max(no) from situs.kursus_tagihan where id = uji.id(''ani'')'; grant execute on function uji.g() to authenticated;
+select uji.coba('budi', 'tidak ada', format('select public.kursus_bukti(uji.g(), %L)', 'x'));
+select uji.coba('ani', '', format('select public.kursus_bukti(uji.g(), %L)', translate(encode('\xffd8ff'::bytea || convert_to(repeat('z', 200), 'UTF8'), 'base64'), E'\n', '')));
+select uji.coba(e, 'tidak ada', format('select public.kursus_berkas(%L)', (select bukti from situs.kursus_tagihan where bukti is not null))) from unnest(array['budi', 'guru']) e;
+select uji.coba(e, '', format('select public.kursus_berkas(%L)', (select bukti from situs.kursus_tagihan where bukti is not null))) from unnest(array['ani', 'brian']) e;
+select uji.coba('ani', '*', $$select public.kelola_kursus_tagihan(uji.g(), '{"status":"lunas"}')$$);
+select uji.coba('brian', '', $$select public.kelola_kursus_tagihan(uji.g(), '{"status":"lunas"}')$$);
+select uji.sama((select sampai::text from situs.kursus_murid where id = uji.id('ani')), '2099-02-01', 'masa kelas diperpanjang');
+select uji.coba('ani', 'sudah lunas', format('select public.kursus_bukti(uji.g(), %L)', 'x'));
+
+-- parents: only with the code of the child, and only to read
+select uji.sama(uji.nilai('orang', $$select jsonb_array_length(public.kursus_keluarga() -> 'anak')$$), '0', 'belum ada anak');
+select uji.coba('orang', 'kode wali', $$select public.kursus_wali_pasang('AAAAAAAA')$$);
+select uji.nilai('ani', 'select public.kursus_wali_kode()') is not null as kode \gset
+select uji.coba('ani', 'kode wali', format('select public.kursus_wali_pasang(%L)', (select sandi from situs.kursus_wali_kode)));
+select uji.sama((select (sandi ~ '^[A-HJ-NP-Z2-9]{8}$')::text from situs.kursus_wali_kode), 'true', 'bentuk kode');
+select uji.coba('orang', '', format('select public.kursus_wali_pasang(%L)', (select lower(left(sandi, 4)) || '-' || right(sandi, 4) from situs.kursus_wali_kode)));
+select uji.sama(uji.nilai('orang', $$select public.kursus_keluarga() -> 'anak' -> 0 ->> 'nama'$$), 'Ani Uji', 'orang tua melihat anaknya');
+select uji.tanpa(uji.nilai('orang', 'select public.kursus_keluarga()'), k, 'halaman orang tua') from unnest(array['ruang.rahasia', 'Budi', 'CATATANGURU', 'UMPANKU', 'honor']) k;
+select uji.coba('orang', '', 'select public.kursus_rapor(uji.r())');
+select uji.coba('orang', '', format('select public.kursus_berkas(%L)', (select bukti from situs.kursus_tagihan where bukti is not null)));
+select uji.coba('orang', 'bukan anggota kelas', $$select public.kursus_ruang('aljabar')$$);
+select uji.coba('orang', '', $$select public.kursus_izin(uji.s(), jsonb_build_object('id', uji.id('ani'), 'alasan', 'Acara keluarga'))$$);
+select uji.coba('orang', 'tidak ada', $$select public.kursus_izin(uji.s(), jsonb_build_object('id', uji.id('budi'), 'alasan', 'x'))$$);
+select uji.coba('budi', 'tidak ada', $$select public.kursus_wali_lepas(uji.id('ani'))$$);
+
+-- notices, copy of a class, calendar
+delete from situs.kursus_kabar where jenis = 'batal';
+select uji.coba('guru', '', format($$select public.kursus_sesi_batal(%s, 'Banjir')$$, uji.s()));
+select uji.sama((select count(*)::text from situs.kursus_kabar where jenis = 'batal' and id in (uji.id('ani'), uji.id('budi'), uji.id('orang'), uji.id('guru'))), '3', 'kabar sesi batal, tidak untuk yang membatalkan');
+select uji.sama(uji.nilai('orang', $$select public.kursus_kabar() -> 0 ->> 'jenis'$$), 'batal', 'kabar terbaru');
+select uji.coba('orang', '', 'select public.kursus_kabar_baca(999999)');
+select uji.sama(uji.nilai('orang', $$select public.kursus_peran() ->> 'kabar'$$), '0', 'kabar terbaca');
+select uji.sama((select (count(*) > 0)::text from situs.kursus_kabar where dibaca is null and id = uji.id('ani')), 'true', 'kabar orang lain tetap baru');
+select uji.coba('guru', 'bukan pengelola', $$select public.kelola_kursus_kabari('{"kepada":"murid","judul":"x"}')$$);
+select uji.sama(uji.nilai('brian', $$select public.kelola_kursus_kabari('{"kepada":"murid","judul":"Libur","isi":"Pekan depan"}')$$), '2', 'pengumuman untuk semua murid');
+select uji.coba('guru', 'bukan pengelola', $$select public.kelola_kursus_salin('aljabar', '{"kode":"aljabar-2","nama":"Aljabar 2"}')$$);
+select uji.coba('brian', '', $$select public.kelola_kursus_salin('aljabar', '{"kode":"aljabar-2","nama":"Aljabar 2"}')$$);
+select uji.sama((select c.status || (select count(*) from situs.kursus_bab where kursus = 'aljabar-2') || (select count(*) from situs.kursus_murid where kursus = 'aljabar-2') || (select bool_or(tampil) from situs.kursus_tugas where kursus = 'aljabar-2') from situs.kursus c where slug = 'aljabar-2'), 'draf20false', 'salinan kelas');
+select uji.coba('ani', 'bukan pengelola', $$select public.kelola_kursus_jadwal('2027-01')$$);
+select uji.coba('brian', '', $$select public.kelola_kursus_jadwal('2027-01')$$);
+select uji.coba('ani', '', $$select public.kursus_wali_lepas(uji.id('orang'))$$);
+select uji.coba('orang', 'tidak ada', 'select public.kursus_rapor(uji.r())');
+
 -- the end of the period, and a tutor who is stopped
 update situs.kursus_murid set sampai = situs.hari_ini() - 1 where id = uji.id('ani');
 select uji.coba('ani', 'bukan anggota kelas', $$select public.kursus_ruang('aljabar')$$);
