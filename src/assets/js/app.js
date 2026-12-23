@@ -82,6 +82,10 @@
     $all('.teacher-only').forEach(function (w) { w.hidden = !t; });
   }
 
+  // logged in or out in another tab: this page follows
+  window.addEventListener('storage', function (ev) {
+    if (ev.key === Akun.STORE || ev.key === null) updateTeacherUi();
+  });
   $all('[data-logout]').forEach(function (b) {
     b.addEventListener('click', function () { Akun.logout(); location.reload(); });
   });
@@ -93,11 +97,6 @@
   var form = $('[data-login-form]');
   if (form) {
     var msg = $('[data-login-msg]');
-    var me0 = Akun.get(), sudah = $('[data-login-sudah]');
-    if (me0 && sudah) {
-      sudah.hidden = false;
-      $('[data-login-siapa]').textContent = (me0.nama || me0.u || '') + ' (' + Akun.label() + ')';
-    }
     var pwBtn = $('[data-pw-toggle]');
     if (pwBtn) pwBtn.addEventListener('click', function () {
       var show = form.password.type === 'password';
@@ -116,7 +115,8 @@
         msg.textContent = 'Berhasil masuk.';
         var next = new URLSearchParams(location.search).get('next');
         // only same-site paths
-        location.href = next && /^\/(?![\/\\])/.test(next) ? next : ROOT + 'akun.html';
+        // replace: the back button must not return to the login form
+        location.replace(next && /^\/(?![\/\\])/.test(next) ? next : ROOT + 'akun.html');
       }, function (e) {
         msg.className = 'login-msg no';
         msg.textContent = e && e.net || (e instanceof TypeError) ? 'Tidak bisa menghubungi situs. Periksa koneksi lalu coba lagi.' : 'Nama pengguna atau kata sandi salah. Perhatikan huruf besar-kecil kata sandi.';

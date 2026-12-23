@@ -130,6 +130,7 @@
   }
 
   window.PBAkun = {
+    STORE: STORE,
     get: get, login: login, logout: logout, key: key, stale: stale, recover: recover, refresh: refresh, decryptText: decryptText, fromB64: fromB64,
     kelas: function () { var a = get(); return a ? a.kelas : null; },
     // label for the header
