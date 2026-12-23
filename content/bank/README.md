@@ -13,7 +13,7 @@ di baris komentar:
 %   kompetisi: IMO
 %   tahun: 2019
 %   nomor: 1
-%   jenjang: SMP             # SD | SMP | SMA, untuk kompetisi dengan beberapa jenjang
+%   jenjang: SMA             # SD | SMP | SMA, untuk kompetisi yang punya beberapa jenjang
 %   babak: Final             # babak, bila ada (Penyisihan, Final, Hari 1, ...)
 %   peserta: beregu          # individu | beregu: kontes perorangan dan beregu dari kompetisi yang sama
 %   url: https://...         # tautan ke sumber asli
@@ -50,10 +50,16 @@ tetap otomatis, jadi memperbaiki aturan langsung memperbaiki semua soal yang bel
 |---|---|
 | `kompetisi`, `tahun`, nomor | `sumber`, atau dibaca dari label (`IMO 2019/1`, `AIME 2020 I/7`, `ISL 2018 G3`, `OSN 2017 Soal 4`) |
 | `negara` | `kompetisi.yml` |
-| `tingkat` (1-10) | `kompetisi.yml`, per nomor soal (misalnya IMO 1 dan 4 lebih mudah dari 3 dan 6) |
-| `topik` | kata kunci di `taksonomi.yml` (huruf kode ISL A/C/G/N menentukan bidang) |
+| `jenjang` (SD/SMP/SMA) | `sumber.jenjang`, atau dibaca dari label/atribusi, atau jenjang kompetisi di `kompetisi.yml` |
+| `tingkat` (1-10) | `kompetisi.yml`, per nomor soal (misalnya IMO 1 dan 4 lebih mudah dari 3 dan 6), lalu naik atau turun paling banyak 1 menurut isi soal (perlu bukti, soal cerita, hitung langsung, topik lanjut, panjang soal) |
+| `topik` | kata kunci di `taksonomi.yml` ditambah model yang belajar dari buku (lihat di bawah); huruf kode ISL A/C/G/N menentukan bidang |
 | `jenis` | kompetisi, atau kata "buktikan / prove / tentukan semua" |
 | `bahasa` | kata-kata umum Indonesia dan Inggris |
+
+**Model topik** (`scripts/lib/topik-model.js`) dilatih ulang setiap kali situs dibangun, dari
+soal latihan di buku (setiap bab satu topik), contoh di `contoh-topik.yml`, dan setiap soal yang
+topiknya dipilih editor. Jadi mengoreksi topik satu soal juga memperbaiki tebakan soal lain. Soal
+Inggris dibaca lewat `terjemahan/glosarium.yml`. Alasan setiap tebakan tampil di formulir editor.
 
 Ubah `taksonomi.yml` untuk menambah topik atau kata kunci, dan `kompetisi.yml` untuk
 menambah kompetisi atau mengatur tingkatnya. Bintang di situs mengikuti tingkat:

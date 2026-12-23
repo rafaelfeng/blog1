@@ -375,7 +375,7 @@ function writeBank(site, bank, books) {
   fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify(all.map((p) => ({
     id: p.meta.id, file: p.file, status: p.status, label: p.meta.sumber.label, topik: p.klas.topik, bidang: p.klas.bidang,
     tingkat: p.klas.tingkat, kompetisi: p.klas.kompetisi, tahun: p.klas.tahun, negara: p.klas.negara, edited: p.klas.edited,
-    babak: (p.meta.sumber || {}).babak || '', peserta: (p.meta.sumber || {}).peserta || '', nomor: (p.meta.sumber || {}).nomor || '',
+    babak: (p.meta.sumber || {}).babak || '', peserta: (p.meta.sumber || {}).peserta || '', nomor: (p.meta.sumber || {}).nomor || '', jenjang: p.klas.jenjang || '',
   }))));
   fs.writeFileSync(path.join(dir, 'aturan.json'), JSON.stringify({ tax: rules.tax, reg: rules.reg, logo: Logos.all() }));
   // daily and weekly problem (content/bank/harian.yml, picked by scripts/harian.js)

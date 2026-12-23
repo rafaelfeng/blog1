@@ -6,6 +6,9 @@
 # Topik dengan nilai tertinggi menjadi tebakan; editor selalu bisa menggantinya.
 #
 # "bab" menghubungkan topik dengan bab buku (untuk tautan "baca materinya").
+# Selain kata kunci, sistem memakai model kecil yang belajar dari soal latihan di buku (setiap
+# bab = satu topik) dan dari topik yang dipilih editor di bank soal: lihat
+# scripts/lib/topik-model.js. Makin banyak soal yang topiknya dikoreksi, makin pintar tebakannya.
 # Menambah topik: tambahkan entri baru; id tidak boleh diubah setelah dipakai soal.
 
 tingkat:
@@ -59,14 +62,22 @@ bidang:
         bab: [al-ketaksamaan, al-ketaksamaan-lanjut, al-penyusunan-substitusi]
         kuat: [inequality, ketaksamaan, am-gm, cauchy-schwarz, cauchy, rearrangement, schur, jensen, holder, hölder]
         kata: ["\\ge", "\\le", "\\geq", "\\leq", minimum, maximum, minimum value, maximum value, nilai minimum, nilai maksimum, positive reals, real positif]
+      - id: al.aritmetika
+        nama: Aritmetika dan soal cerita
+        kuat: [percent, persen, per hour, per jam, speed, kecepatan, average, rata-rata, arithmetic mean, price, harga, cost, biaya, discount, diskon, profit, untung, age, umur, gallon, miles, km/jam, mph, how much, takes, weigh, berat]
+        kata: [minutes, menit, hours, jam, days, hari, money, uang, dollars, rupiah, students, siswa, bought, membeli, sold, menjual, fraction, pecahan, total, travels, distance, jarak, work, bekerja, rate, jangkauan]
+      - id: al.kalkulus
+        nama: Kalkulus
+        kuat: ["\\int", integral, derivative, turunan, "\\lim", "f'(", differentiable, dx]
+        kata: [limit, continuous, kontinu]
   - id: ko
     nama: Kombinatorika
     topik:
       - id: ko.pencacahan
         nama: Pencacahan, permutasi, kombinasi
         bab: [ko-aturan-dasar, ko-pencacahan, ko-kombinasi]
-        kuat: [how many, berapa banyak, banyaknya, number of ways, banyak cara, arrangements, susunan, permutation, permutasi, combination, kombinasi, "\\binom", inclusion-exclusion, choose, subsets, himpunan bagian]
-        kata: [ways, cara, select, pilih, distinct, berbeda, digits, ordered, terurut, committee, panitia]
+        kuat: [number of ways, banyak cara, arrangements, susunan, permutation, permutasi, combination, kombinasi, "\\binom", inclusion-exclusion, choose, subsets, himpunan bagian]
+        kata: [how many, berapa banyak, banyaknya, ways, cara, select, pilih, distinct, berbeda, digits, ordered, terurut, committee, panitia]
       - id: ko.peluang
         nama: Peluang dan nilai harapan
         bab: [ko-peluang]
@@ -90,8 +101,12 @@ bidang:
       - id: ko.graf
         nama: Teori graf
         bab: [ko-graf]
-        kuat: [graph, graf, vertices, simpul, edges, sisi graf, tournament, turnamen, friends, berteman, acquainted, kenal, cities, kota, roads, jalan]
+        kuat: [graph, graf, vertices, simpul, edges, sisi graf, tournament, turnamen, friends, berteman, acquainted, kenal, handshake, jabat tangan, one-way, cities, kota, roads, jalan]
         kata: [connected, terhubung, cycle, siklus, degree, tree, pohon, people, orang, euler, hamilton]
+      - id: ko.logika
+        nama: Logika dan teka-teki
+        kuat: [truth, lying, liar, jujur, berbohong, magic square, persegi ajaib, statements are true, pernyataan yang benar, crossword, cryptarithm, puzzle, teka-teki, code, sandi]
+        kata: [statement, pernyataan, table, tabel, fill, isikan, letters, huruf, arranged, pattern, pola]
   - id: ge
     nama: Geometri
     topik:
@@ -108,7 +123,7 @@ bidang:
       - id: ge.lingkaran
         nama: Lingkaran
         bab: [ge-lingkaran]
-        kuat: [circle, lingkaran, circumcircle, lingkaran luar, tangent, menyinggung, garis singgung, cyclic, siklis, chord, tali busur, power of a point, kuasa titik, "\\odot", arc, busur, concyclic, satu lingkaran]
+        kuat: [circle, circular, lingkaran, circumcircle, lingkaran luar, tangent, menyinggung, garis singgung, cyclic, siklis, chord, tali busur, power of a point, kuasa titik, "\\odot", arc, busur, concyclic, satu lingkaran]
         kata: [radius, jari-jari, diameter, inscribed, circumscribed]
       - id: ge.ceva-menelaus
         nama: Ceva dan Menelaus
@@ -125,6 +140,10 @@ bidang:
         bab: [ge-trigonometri]
         kuat: ["\\sin", "\\cos", "\\tan", trigonometr, coordinate, koordinat, "xy-plane", bidang kartesius, parabola, ellipse, elips, hyperbola]
         kata: [vector, vektor, slope, gradien, lattice point, titik letis]
+      - id: ge.ruang
+        nama: Geometri ruang
+        kuat: [sphere, "persamaan bola", "sebuah bola", "bola yang", hemisphere, cone, kerucut, cylind, tabung, pyramid, limas, prism, prisma, tetrahedron, bidang empat, volume, kubus, balok, surface area, luas permukaan, cuboid, polyhedron, rectangular box]
+        kata: [cube, solid, rusuk, height, tinggi]
   - id: tb
     nama: Teori Bilangan
     topik:
@@ -155,5 +174,5 @@ bidang:
       - id: tb.digit
         nama: Digit, basis, fungsi lantai
         bab: [tb-digit]
-        kuat: [digit, base, basis, "\\lfloor", "\\lceil", floor, lantai, decimal, desimal, palindrome, palindrom]
+        kuat: [digit, "in base", "base ten", "base 10", "number system", basis, "\\lfloor", "\\lceil", floor, lantai, decimal, desimal, palindrome, palindrom]
         kata: [angka, sum of digits, jumlah digit, "\\overline"]
