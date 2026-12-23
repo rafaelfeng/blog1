@@ -70,6 +70,10 @@
     if (window.PBServer && String(username).indexOf('@') > 0) {
       return window.PBServer.masuk(username, password).then(ambilAnggota).catch(function (e) {
         e.pesan = { invalid_credentials: 'Email atau kata sandi salah. Perhatikan huruf besar-kecil kata sandi.', email_not_confirmed: 'Email ini belum dikonfirmasi. Buka tautan di email pendaftaranmu dulu.', ramai: 'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.' }[e.kode] || 'Belum bisa masuk (' + e.kode + '). Coba lagi.';
+        if (e.kode === 'email_not_confirmed') {
+          try { localStorage.setItem('pb.konfirmasi', JSON.stringify({ email: String(username).trim(), next: new URLSearchParams(location.search).get('next') })); } catch (x) {}
+          location.href = (document.body.getAttribute('data-root') || '') + 'konfirmasi.html?belum=1';
+        }
         throw e;
       });
     }

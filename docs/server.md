@@ -17,10 +17,9 @@ nothing changes for visitors**, so this can be merged first and switched on late
 1. Make an account and a new project at <https://supabase.com/dashboard>. Region: Singapore. Plan: Free.
 2. **SQL Editor** → New query: paste all of [`supabase/skema.sql`](../supabase/skema.sql) → **Run**.
    After a later change to that file, run it again; it never deletes data.
-3. **Authentication → Sign In / Providers → Email**: turn **Confirm email** off and set the minimum
-   password length to 8. With it off, an account works the moment the form is sent. With it on, every
-   new member must click a link first, and Supabase's own mail service sends only 2 emails an hour and
-   only to your own team, so it would need step D.
+3. **Authentication → Sign In / Providers → Email**: set the minimum password length to 8. Leave
+   **Confirm email** off until part D is done: Supabase's own mail service sends only 2 emails an hour,
+   and only to your own team, so with it on and no mail service nobody could sign up.
 4. **Authentication → URL Configuration**: Site URL = the address of the site; Redirect URLs = the
    same address followed by `/**`.
 5. **Settings → API Keys** has two keys:
@@ -60,11 +59,34 @@ While it is public, anyone can read the solutions, the book source and the files
 GitHub, whatever the site does. Do this **before** the first official contest. GitHub Pages from a
 private repository needs GitHub Pro (part of the student benefits); Cloudflare Pages does not.
 
-## D. Email (optional)
+## D. Email: confirming new accounts and "forgot password"
 
-"Lupa kata sandi" by email needs a mail service: Supabase → Authentication → Emails → SMTP
-Settings, for example with the free plan of Brevo or Resend. Then set `email: true` under `server` in
-`site.yml`. Until then the page points to WhatsApp, and the manager's page makes a new password.
+The site asks Supabase whether **Confirm email** is on and changes by itself: with it off an account
+works at once and the password page points to WhatsApp; with it on, a new member gets an email and the
+account opens after the link or the code in it, and "Lupa kata sandi" sends a link. Nothing in
+`site.yml` has to change. Do the steps in this order, so that signing up works all the time:
+
+1. **A mail service.** [Brevo](https://www.brevo.com) is free for 300 emails a day and needs no card and
+   no domain of your own. Make an account, add and verify the address that sends (Senders). Without a
+   domain, Brevo puts an address of its own in place of a `gmail.com` sender. Then open *SMTP & API* and
+   make an SMTP key.
+2. **Supabase → Authentication → Emails → SMTP Settings**: enable custom SMTP.
+   Sender email: the verified address; sender name: Bank Soal Olimpiade; host `smtp-relay.brevo.com`;
+   port `587`; username: the SMTP login shown by Brevo; password: the SMTP key. The key belongs only
+   here, never in a file or a chat.
+3. **Authentication → Emails → Templates**: paste [`supabase/email/konfirmasi.html`](../supabase/email/konfirmasi.html)
+   into *Confirm sign up* (subject: Aktifkan akunmu) and [`supabase/email/sandi.html`](../supabase/email/sandi.html)
+   into *Reset password* (subject: Buat kata sandi baru). Supabase's own templates work too, but some mail
+   programs open links to check them, which uses up a link of that kind before the member sees it.
+4. **Authentication → URL Configuration**: Redirect URLs must contain the address of the site followed
+   by `/**` (step A4), otherwise the links open the front page.
+5. **Authentication → Sign In / Providers → Email**: turn **Confirm email** on.
+6. Test: sign up in a private window with another address of yours. If no email comes, turn *Confirm
+   email* off again (signing up works at once) and look at Authentication → Logs.
+
+Supabase starts with 30 emails an hour for custom SMTP; Authentication → Rate Limits raises it, for
+example on the day of a contest. **Existing accounts keep working**: Supabase marked them as confirmed
+when they were made. Their addresses were never checked, though.
 
 ## More than one book
 

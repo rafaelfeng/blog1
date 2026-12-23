@@ -20,7 +20,7 @@ function config(site) {
   if (![0, 1, 2].includes(kelas)) throw new Error('site.yml kelas_anggota_baru must be 0, 1 or 2');
   const tamu = Number(site.tamu_menit || 0);
   if (!(tamu >= 0)) throw new Error('site.yml tamu_menit must be a number of minutes');
-  return { url, kunci, email: s.email === true, tamu, kelasBaru: kelas };
+  return { url, kunci, tamu, kelasBaru: kelas };
 }
 // the older kind of key is a JWT that names its role
 function jwtRole(k) {

@@ -654,6 +654,7 @@ async function main() {
   if (site.server) {
     write('daftar.html', anggotaTpl.daftarPage({ site }));
     write('sandi.html', anggotaTpl.sandiPage({ site }));
+    write('konfirmasi.html', anggotaTpl.konfirmasiPage({ site }));
     write('kelola.html', anggotaTpl.kelolaPage({ site }));
     // what the deploy sends to the database (scripts/sinkron.js); never published
     Server.tulisSinkron(ROOT, { site, kontes, books });
