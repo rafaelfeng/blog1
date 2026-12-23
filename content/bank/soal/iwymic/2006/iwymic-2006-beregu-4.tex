@@ -20,16 +20,10 @@ A domino consists of two unit squares joined edge to edge, each with a number on
 \begin{center}
 \begin{tikzpicture}[scale=0.72]
  \draw[thick] (0,0) rectangle (6,5);
- \foreach \r [count=\y from 0] in {
- {2,5,4,5,4,4},
- {3,3,1,1,2,4},
- {2,4,5,5,3,2},
- {1,4,3,1,5,2},
- {1,1,3,5,2,3}
- }{
- \foreach \val [count=\x from 0] in \r {
- \node at (\x+0.5,\y+0.5) {\val};
- }
+ \foreach \a/\b/\c/\d/\e/\f/\y in {
+ 2/5/4/5/4/4/0, 3/3/1/1/2/4/1, 2/4/5/5/3/2/2, 1/4/3/1/5/2/3, 1/1/3/5/2/3/4}{
+ \node at (0.5,\y+0.5) {$\a$}; \node at (1.5,\y+0.5) {$\b$}; \node at (2.5,\y+0.5) {$\c$};
+ \node at (3.5,\y+0.5) {$\d$}; \node at (4.5,\y+0.5) {$\e$}; \node at (5.5,\y+0.5) {$\f$};
  }
 \end{tikzpicture}
 \end{center}

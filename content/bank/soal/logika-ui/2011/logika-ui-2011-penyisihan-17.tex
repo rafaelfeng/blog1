@@ -1,6 +1,6 @@
 % ---
 % id: logika-ui-2011-penyisihan-17
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: Logika UI 2011 Penyisihan/17
 %   kompetisi: Logika UI
@@ -12,25 +12,26 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-logika-ui-2011-i-85vi/LOGIKA UI 2011.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - rumus
-%   - gambar
 % asli: content/bank/masuk/2026-12-17-logika-ui-2011-i-85vi/asli/logika-ui-2011-penyisihan-17.txt
 % ---
 \begin{problem}
-Sebuah rumah bagian alasnya
-
-\includegraphics{masuk/2026-12-17-logika-ui-2011-i-85vi/logika-ui-2011-2.svg}
-
-mempunyai bentuk segitiga dengan keliling $P$ meter dan luas $A$ meter persegi. Taman rumah tersebut merupakan bidang yang merupakan kumpulan titik-titik dengan jarak $5$ meter dari tepi rumah terdekat. Luas taman beserta rumah tersebut adalah .... meter persegi.
-
-\choices{$A + 5P + 25\pi$}{$A + 6,5P + 25\pi$}{$A + 5,5P + 25\pi$}{$A + 6,25P + 25\pi$}{$A + 6P + 25\pi$}
+Sebuah rumah bagian alasnya mempunyai bentuk segitiga dengan keliling $P$ meter dan luas $A$ meter persegi. Taman rumah tersebut merupakan bidang yang merupakan kumpulan titik-titik di luar rumah dengan jarak paling jauh $5$ meter dari tepi rumah terdekat. Luas taman beserta rumah tersebut adalah \dots\ meter persegi.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (2.6,3.4); \coordinate (B) at (0,0); \coordinate (C) at (4,0);
+\draw[thick] ($(C)+(-90:0.6)$) arc (-90:22.38:0.6) -- ($(A)+(22.38:0.6)$) arc (22.38:142.59:0.6) -- ($(B)+(142.59:0.6)$) arc (142.59:270:0.6) -- cycle;
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\end{tikzpicture}
+\end{center}
+\choices{$A + 5P + 25\pi$}{$A + 6{,}5P + 25\pi$}{$A + 5{,}5P + 25\pi$}{$A + 6{,}25P + 25\pi$}{$A + 6P + 25\pi$}
 \end{problem}
 
 \begin{solution}
-\includegraphics{masuk/2026-12-17-logika-ui-2011-i-85vi/logika-ui-2011-7.svg}
-
-Perhatikan gambar di samping! Luas daerah pada gambar tersebut dapat kita bagi menjadi $3$ bagian : $\cdot$ Bagian alas rumah, yang diketahui mempunyai luas $A$ meter persegi. $\cdot$ Bagian taman sepanjang sisi rumah $(yang$ diarsir terang), adalah gabungan dari $3$ luas persegi panjang, yaitu $5 \times AB + 5 \times BC + 5 \times AC = 5 \times (AB + BC + AC)$. Karena $AB + BC + AC$ adalah keliling segitiga yang diketahui sama dengan $P$, maka luasnya sama dengan $5P$ meter persegi.
-
-$\cdot$ Bagian taman titik sudut rumah $(yang$ diarsir gelap), adalah gabungan dari $3$ juring lingkaran yang berjari-jari $5$. Ketiga juring tersebut apabila digabungkan akan membentuk lingkaran penuh (dapat dibuktikan sendiri). Sehingga luasnya sama dengan $\pi \times 5 \times 5 = 25\pi$ meter persegi. Jadi, luas rumah dan taman secara keseluruhan adalah sama dengan $A + 5P + 25\pi$ meter persegi.
+Luas daerah pada gambar dapat dibagi menjadi tiga bagian.
+\begin{itemize}
+\item Alas rumah, dengan luas $A$ meter persegi.
+\item Taman di sepanjang sisi rumah, yaitu tiga persegi panjang dengan lebar $5$ meter. Luas totalnya $5(AB + BC + CA) = 5P$ meter persegi.
+\item Taman di titik sudut rumah, yaitu tiga juring lingkaran berjari-jari $5$ meter. Besar sudut ketiga juring itu $180^\circ - \alpha$, $180^\circ - \beta$, dan $180^\circ - \gamma$ dengan jumlah $360^\circ$, sehingga membentuk satu lingkaran penuh dengan luas $25\pi$ meter persegi.
+\end{itemize}
+Jadi luas rumah dan taman seluruhnya adalah $A + 5P + 25\pi$ meter persegi.
 \end{solution}

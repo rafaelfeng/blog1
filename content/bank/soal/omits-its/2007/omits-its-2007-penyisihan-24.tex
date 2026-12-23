@@ -12,15 +12,19 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-omits-its-2007-i-bp25/OMITS 2007-2013 SMA Soal Penyisihan.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - rumus
-%   - gambar
 % asli: content/bank/masuk/2026-12-17-omits-its-2007-i-bp25/asli/omits-its-2007-penyisihan-24.txt
 % ---
 \begin{problem}
-Segitiga $ABC$ siku - siku di $B, BE$ tegak lurus $AC$ dan $DE$ sejajar $AB$, jika luas segitiga $ABC = L$ dan sudut $A = \theta$, maka luas segitiga $BDE$ adalah...
-
-\includegraphics{masuk/2026-12-17-omits-its-2007-i-bp25/omits-2007-2013-sma-soal-penyisihan-2.svg}
-
-\choices{$\frac{1}{4}L(1 - \cos 4\theta )$}{$\frac{1}{8}L(1 - \cos 4\theta )$}{$\frac{1}{4}L(1 + \cos 4\theta )$}{$\frac{1}{8}L(1 - \cos \theta )$}{$\frac{1}{4}L(1 - \cos \theta )$}
+Segitiga $ABC$ siku-siku di $B$, $BE$ tegak lurus $AC$, dan $DE$ sejajar $AB$. Jika luas segitiga $ABC = L$ dan sudut $A = \theta$, maka luas segitiga $BDE$ adalah \dots
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (B) at (0,0); \coordinate (A) at (3,0); \coordinate (C) at (0,4); \coordinate (E) at (1.92,1.44); \coordinate (D) at (0,1.44);
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\draw[thick] (D) -- (E) -- (B);
+\draw (2.55,0) arc[start angle=180,end angle=126.87,radius=0.45];
+\draw (0,0.2) -- (0.2,0.2) -- (0.2,0);
+\node[below right] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[above] at (C) {$C$}; \node[left] at (D) {$D$}; \node[above right] at (E) {$E$}; \node at (2.33,0.28) {$\theta$};
+\end{tikzpicture}
+\end{center}
+\choices{$\frac{1}{4}L(1 - \cos 4\theta)$}{$\frac{1}{8}L(1 - \cos 4\theta)$}{$\frac{1}{4}L(1 + \cos 4\theta)$}{$\frac{1}{8}L(1 - \cos \theta)$}{$\frac{1}{4}L(1 - \cos \theta)$}
 \end{problem}

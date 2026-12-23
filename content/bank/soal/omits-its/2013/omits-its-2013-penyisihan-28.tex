@@ -12,15 +12,16 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-omits-its-2007-i-bp25/OMITS 2007-2013 SMA Soal Penyisihan.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - tahun
-%   - gambar
 % asli: content/bank/masuk/2026-12-17-omits-its-2007-i-bp25/asli/omits-its-2013-penyisihan-28.txt
 % ---
 \begin{problem}
-Nilai dari $\frac{BD\times CE\times AF}{DC\times EA\times FB}$ jika $EC = AE = 3$ dan $CD = 12$ adalah ...
-
-\includegraphics{masuk/2026-12-17-omits-its-2007-i-bp25/omits-2007-2013-sma-soal-penyisihan-31.svg}
-
+Nilai dari $\frac{BD \times CE \times AF}{DC \times EA \times FB}$ jika $EC = AE = 3$ dan $CD = 12$ adalah \dots
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (1.6,3); \coordinate (B) at (0,0); \coordinate (C) at (2.8,0); \coordinate (D) at (7.6,0); \coordinate (E) at ($(A)!0.5!(C)$); \coordinate (F) at (intersection of A--B and D--E);
+\draw[thick] (A) -- (B) -- (D); \draw[thick] (A) -- (C); \draw[thick] (F) -- (D);
+\node[above] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[below] at (C) {$C$}; \node[below right] at (D) {$D$}; \node[above right] at (E) {$E$}; \node[left] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
 \choices{$\frac{1}{2}$}{$\frac{3}{4}$}{$1$}{$2$}{$3$}
 \end{problem}

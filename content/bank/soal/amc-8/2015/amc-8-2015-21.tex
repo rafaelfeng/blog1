@@ -18,36 +18,26 @@
 \begin{problem}
 In the given figure hexagon $ABCDEF$ is equiangular, $ABJI$ and $FEHG$ are squares with areas $18$ and $32$ respectively, $\triangle JBK$ is equilateral and $FE=BC$. What is the area of $\triangle KBC$?
 \begin{center}
-\begin{tikzpicture}[scale=0.65]
- \coordinate (A) at (-2,2);
- \coordinate (B) at (2,2);
- \coordinate (C) at (4,0);
- \coordinate (D) at (2,-2);
- \coordinate (E) at (-2,-2);
- \coordinate (F) at (-4,0);
- \coordinate (I) at (-2,4);
- \coordinate (J) at (2,4);
- \coordinate (H) at (-6,-2);
- \coordinate (G) at (-4,-4);
- \coordinate (K) at (3.732,3);
+\begin{tikzpicture}[scale=0.4]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (4.243,0);
+ \coordinate (C) at (7.071,-4.899);
+ \coordinate (D) at (5.571,-7.497);
+ \coordinate (E) at (1.328,-7.497);
+ \coordinate (F) at (-1.5,-2.598);
+ \coordinate (I) at (0,4.243);
+ \coordinate (J) at (4.243,4.243);
+ \coordinate (H) at (-3.571,-10.325);
+ \coordinate (G) at (-6.399,-5.426);
+ \coordinate (K) at (7.917,2.121);
  \draw[thick] (A)--(B)--(C)--(D)--(E)--(F)--cycle;
  \draw[thick] (A)--(I)--(J)--(B);
- \draw[thick] (F)--(E)--(G)--(H)--cycle;
- \draw[thick] (J)--(B)--(K)--cycle;
- \draw[thick, gbA, dashed] (K)--(C);
- \fill (A) circle (1.6pt) node[below] {$A$};
- \fill (B) circle (1.6pt) node[below] {$B$};
- \fill (C) circle (1.6pt) node[right] {$C$};
- \fill (D) circle (1.6pt) node[below right] {$D$};
- \fill (E) circle (1.6pt) node[below left] {$E$};
- \fill (F) circle (1.6pt) node[left] {$F$};
- \fill (I) circle (1.6pt) node[above left] {$I$};
- \fill (J) circle (1.6pt) node[above right] {$J$};
- \fill (H) circle (1.6pt) node[below left] {$H$};
- \fill (G) circle (1.6pt) node[below right] {$G$};
- \fill (K) circle (1.6pt) node[right] {$K$};
- \node at (0,3.2) {$18$};
- \node at (-5,-3) {$32$};
+ \draw[thick] (E)--(H)--(G)--(F);
+ \draw[thick] (J)--(K)--(B);
+ \draw[thick] (K)--(C);
+ \foreach \p/\a in {A/below right, B/below left, C/right, D/below right, E/below, F/above left, I/above left, J/above right, H/below, G/left, K/right} \fill (\p) circle (2.4pt) node[\a] {$\p$};
+ \node at (2.12,2.12) {$18$};
+ \node at (-2.54,-6.46) {$32$};
 \end{tikzpicture}
 \end{center}
 \choices{$6\sqrt{2}$}{$9$}{$12$}{$9\sqrt{2}$}{$32$}

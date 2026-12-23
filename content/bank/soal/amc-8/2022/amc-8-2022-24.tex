@@ -19,31 +19,20 @@
 The figure below shows a polygon $ABCDEFGH$, consisting of rectangles and right triangles. When cut out and folded on the dotted lines, the polygon forms a triangular prism. Suppose that $AH = EF = 8$ and $GH = 14$. What is the volume of the prism?
 
  \begin{center}
- \begin{tikzpicture}[scale=0.85]
+  \begin{tikzpicture}[scale=0.85]
  \coordinate (G) at (0,0);
  \coordinate (F) at (2,0);
  \coordinate (C) at (2,2.5);
  \coordinate (B) at (0,2.5);
- \coordinate (I) at (3.213,0.947);
- \coordinate (J) at (-1.213,0.947);
- \coordinate (E) at (3.213,-1.553);
- \coordinate (D) at (4.426,-0.606);
- \coordinate (H) at (-2.426,2.553);
- \coordinate (A) at (-1.213,3.5);
-
- \draw[thick] (A)--(B)--(C)--(I)--(D)--(E)--(F)--(G)--(J)--(H)--cycle;
+ \coordinate (I) at (3.2,0.9);
+ \coordinate (J) at (-1.2,0.9);
+ \coordinate (D) at (4.4,-0.7);
+ \coordinate (E) at (3.2,-1.6);
+ \coordinate (H) at (-2.8,2.1);
+ \coordinate (A) at (-1.6,3.7);
+ \draw[thick] (A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--cycle;
  \draw[dashed] (J)--(B)--(G) (C)--(F)--(I);
-
- \fill (A) circle (1.8pt) node[above] {$A$};
- \fill (B) circle (1.8pt) node[above] {$B$};
- \fill (C) circle (1.8pt) node[above] {$C$};
- \fill (D) circle (1.8pt) node[right] {$D$};
- \fill (E) circle (1.8pt) node[below] {$E$};
- \fill (F) circle (1.8pt) node[below] {$F$};
- \fill (G) circle (1.8pt) node[below] {$G$};
- \fill (H) circle (1.8pt) node[left] {$H$};
- \fill (I) circle (1.8pt) node[above right] {$I$};
- \fill (J) circle (1.8pt) node[below left] {$J$};
+ \foreach \p/\a in {A/above, B/above, C/above right, D/right, E/below, F/below left, G/below, H/left} \fill (\p) circle (1.8pt) node[\a] {$\p$};
  \end{tikzpicture}
  \end{center}
 

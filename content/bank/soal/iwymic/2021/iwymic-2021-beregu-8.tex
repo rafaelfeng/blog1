@@ -17,13 +17,13 @@
 \begin{problem}
 Let triangle $ABC$ be an acute triangle inscribed inside circle $O$. Let $P$ be a point outside $O$ such that $PB$ and $PC$ are both tangent to $O$. If $AP$ and $BC$ intersect at $D$ and $\dfrac{BD}{CD} = 5$, then what is the value of $\dfrac{AB}{AC}$?
 \begin{center}
-\begin{tikzpicture}[scale=0.7]
+\begin{tikzpicture}[scale=0.85]
  \coordinate (O) at (0,0);
  \draw[thick] (O) circle (1.8);
- \coordinate (B) at (-1.73,-0.5);
- \coordinate (C) at (1.73,-0.5);
- \coordinate (A) at (1.2,1.34);
- \coordinate (P) at (0,-6.48);
+ \coordinate (B) at (205:1.8);
+ \coordinate (C) at (335:1.8);
+ \coordinate (A) at (28.11:1.8);
+ \coordinate (P) at (270:4.259);
  \path[name path=ap] (A) -- (P);
  \path[name path=bc] (B) -- (C);
  \path[name intersections={of=ap and bc, by=D}];

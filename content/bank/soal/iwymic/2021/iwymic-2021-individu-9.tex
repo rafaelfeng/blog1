@@ -20,11 +20,11 @@ In an isosceles triangle $ABC$, where $AB = BC$, point $E$ is on the extension o
 \begin{tikzpicture}[scale=0.85]
  \coordinate (A) at (0,0);
  \coordinate (C) at (2.2,0);
- \coordinate (E) at (4.4,0);
- \coordinate (B) at (1.1,3.5);
- \coordinate (F) at ($(B)!0.55!(E)$);
+ \coordinate (E) at (5.76,0);
+ \coordinate (B) at (1.1,3.385);
+ \coordinate (F) at (3.98,1.293);
  \draw[thick] (A) -- (B) -- (E) -- cycle;
- \draw[thick] (B) -- (C) (C) -- (F) (A) -- (F);
+ \draw[thick] (B) -- (C) -- (F) -- (A);
  \foreach \p/\a in {A/below left, B/above, C/below, E/below right, F/above right} \fill (\p) circle (1.6pt) node[\a] {$\p$};
 \end{tikzpicture}
 \end{center}

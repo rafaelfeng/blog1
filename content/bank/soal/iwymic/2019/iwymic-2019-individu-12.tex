@@ -15,5 +15,40 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2019-individu-7xaq/asli/iwymic-2019-individu-12.txt
 % ---
 \begin{problem}
-In the figure below, there is a certain number of cubes that are piled on top of each other to form a triangular tower that fits one corner of a room. If we use exactly $1330$ identical cubes, then how many levels does the tower have? Note that not all cubes can be seen from this view.
+A certain number of cubes are piled on top of each other to form a triangular tower that fits one corner of a room. If we use exactly $1330$ identical cubes, then how many levels does the tower have? The figure below shows such a tower with $4$ levels. Note that not all cubes can be seen from this view.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\filldraw[fill=white] (0.000,4.000) -- (-0.866,3.500) -- (0.000,3.000) -- (0.866,3.500) -- cycle;
+\filldraw[fill=gray!25] (-0.866,2.500) -- (0.000,2.000) -- (0.000,3.000) -- (-0.866,3.500) -- cycle;
+\filldraw[fill=gray!50] (0.866,2.500) -- (0.000,2.000) -- (0.000,3.000) -- (0.866,3.500) -- cycle;
+\filldraw[fill=white] (0.866,2.500) -- (0.000,2.000) -- (0.866,1.500) -- (1.732,2.000) -- cycle;
+\filldraw[fill=gray!25] (0.000,1.000) -- (0.866,0.500) -- (0.866,1.500) -- (0.000,2.000) -- cycle;
+\filldraw[fill=gray!50] (1.732,1.000) -- (0.866,0.500) -- (0.866,1.500) -- (1.732,2.000) -- cycle;
+\filldraw[fill=white] (1.732,1.000) -- (0.866,0.500) -- (1.732,0.000) -- (2.598,0.500) -- cycle;
+\filldraw[fill=gray!25] (0.866,-0.500) -- (1.732,-1.000) -- (1.732,0.000) -- (0.866,0.500) -- cycle;
+\filldraw[fill=gray!50] (2.598,-0.500) -- (1.732,-1.000) -- (1.732,0.000) -- (2.598,0.500) -- cycle;
+\filldraw[fill=white] (2.598,-0.500) -- (1.732,-1.000) -- (2.598,-1.500) -- (3.464,-1.000) -- cycle;
+\filldraw[fill=gray!25] (1.732,-2.000) -- (2.598,-2.500) -- (2.598,-1.500) -- (1.732,-1.000) -- cycle;
+\filldraw[fill=gray!50] (3.464,-2.000) -- (2.598,-2.500) -- (2.598,-1.500) -- (3.464,-1.000) -- cycle;
+\filldraw[fill=white] (-0.866,2.500) -- (-1.732,2.000) -- (-0.866,1.500) -- (0.000,2.000) -- cycle;
+\filldraw[fill=gray!25] (-1.732,1.000) -- (-0.866,0.500) -- (-0.866,1.500) -- (-1.732,2.000) -- cycle;
+\filldraw[fill=gray!50] (0.000,1.000) -- (-0.866,0.500) -- (-0.866,1.500) -- (0.000,2.000) -- cycle;
+\filldraw[fill=white] (0.000,1.000) -- (-0.866,0.500) -- (0.000,0.000) -- (0.866,0.500) -- cycle;
+\filldraw[fill=gray!25] (-0.866,-0.500) -- (0.000,-1.000) -- (0.000,0.000) -- (-0.866,0.500) -- cycle;
+\filldraw[fill=gray!50] (0.866,-0.500) -- (0.000,-1.000) -- (0.000,0.000) -- (0.866,0.500) -- cycle;
+\filldraw[fill=white] (0.866,-0.500) -- (0.000,-1.000) -- (0.866,-1.500) -- (1.732,-1.000) -- cycle;
+\filldraw[fill=gray!25] (0.000,-2.000) -- (0.866,-2.500) -- (0.866,-1.500) -- (0.000,-1.000) -- cycle;
+\filldraw[fill=gray!50] (1.732,-2.000) -- (0.866,-2.500) -- (0.866,-1.500) -- (1.732,-1.000) -- cycle;
+\filldraw[fill=white] (-1.732,1.000) -- (-2.598,0.500) -- (-1.732,0.000) -- (-0.866,0.500) -- cycle;
+\filldraw[fill=gray!25] (-2.598,-0.500) -- (-1.732,-1.000) -- (-1.732,0.000) -- (-2.598,0.500) -- cycle;
+\filldraw[fill=gray!50] (-0.866,-0.500) -- (-1.732,-1.000) -- (-1.732,0.000) -- (-0.866,0.500) -- cycle;
+\filldraw[fill=white] (-0.866,-0.500) -- (-1.732,-1.000) -- (-0.866,-1.500) -- (0.000,-1.000) -- cycle;
+\filldraw[fill=gray!25] (-1.732,-2.000) -- (-0.866,-2.500) -- (-0.866,-1.500) -- (-1.732,-1.000) -- cycle;
+\filldraw[fill=gray!50] (0.000,-2.000) -- (-0.866,-2.500) -- (-0.866,-1.500) -- (0.000,-1.000) -- cycle;
+\filldraw[fill=white] (-2.598,-0.500) -- (-3.464,-1.000) -- (-2.598,-1.500) -- (-1.732,-1.000) -- cycle;
+\filldraw[fill=gray!25] (-3.464,-2.000) -- (-2.598,-2.500) -- (-2.598,-1.500) -- (-3.464,-1.000) -- cycle;
+\filldraw[fill=gray!50] (-1.732,-2.000) -- (-2.598,-2.500) -- (-2.598,-1.500) -- (-1.732,-1.000) -- cycle;
+\end{tikzpicture}
+\end{center}
 \end{problem}

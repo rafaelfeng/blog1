@@ -1,6 +1,6 @@
 % ---
 % id: logika-ui-2011-penyisihan-15
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: Logika UI 2011 Penyisihan/15
 %   kompetisi: Logika UI
@@ -12,18 +12,15 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-logika-ui-2011-i-85vi/LOGIKA UI 2011.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - rumus
 % asli: content/bank/masuk/2026-12-17-logika-ui-2011-i-85vi/asli/logika-ui-2011-penyisihan-15.txt
 % ---
 \begin{problem}
-Jika $6^{83} + 8^{83}$ dibagi $49$, maka sisanya adalah ....
-
+Jika $6^{83} + 8^{83}$ dibagi $49$, maka sisanya adalah \dots
 \choices{$21$}{$35$}{$19$}{$36$}{$25$}
 \end{problem}
 
 \begin{solution}
-Berdasarkan teorema Fermat $a^(\varphi (m)) \equiv 1 mod m$, dimana $\gcd (a,m) = 1$ dan $a$ bilangan asli. $\cdot$ Perhatikan bahwa $6^{42} \equiv 1 mod 49$, maka $6^{83} = 6^{42} \times 6^{41} \equiv 1 \times 6^{41}(mod 49) \equiv 6^{41}(mod 49)$. Misalkan $6^{41} \equiv m(mod 49)$, diperoleh $m = 41$. Sehingga $6^{83} \equiv 41(mod 49)$. $\cdot$ Perhatikan bahwa $8^{42} \equiv 1 mod 49$, maka $8^{83} = 8^{42} \times 8^{41} \equiv 1 \times 8^{41}(mod 49) \equiv 8^{41}(mod 49)$.
-
-Misalkan $8^{41} \equiv a(mod 49)$, diperoleh $a = 43$. Sehingga $6^{83} \equiv 43(mod 49)$. Jadi, $(6^{83} + 8^{83})mod 49 \equiv (41 + 43)mod 49 \equiv 84 mod 49 = 35$
+Tulis $6 = 7 - 1$ dan $8 = 7 + 1$. Dengan teorema binomial, suku-suku yang memuat $7^2$ habis dibagi $49$, sehingga
+\[6^{83} \equiv 83 \cdot 7 - 1, \qquad 8^{83} \equiv 83 \cdot 7 + 1 \pmod{49}.\]
+Jadi $6^{83} + 8^{83} \equiv 14 \cdot 83 = 1162 \equiv 35 \pmod{49}$.
 \end{solution}

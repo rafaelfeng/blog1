@@ -12,15 +12,16 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-omits-its-2007-i-bp25/OMITS 2007-2013 SMA Soal Penyisihan.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - gambar
-%   - tahun
 % asli: content/bank/masuk/2026-12-17-omits-its-2007-i-bp25/asli/omits-its-2013-penyisihan-23.txt
 % ---
 \begin{problem}
-Pada gambar disamping diketahui bahwa $AD:DB = 1:2$ dan $BE:EC = 4:3$. Maka perbandingan $AF$ dengan $AC$ adalah ...
-
-\includegraphics{masuk/2026-12-17-omits-its-2007-i-bp25/omits-2007-2013-sma-soal-penyisihan-30.svg}
-
-\choices{$2$: $5$}{$3$: $7$}{$1$: $3$}{$2$: $6$}{$3$: $5$}
+Pada gambar di bawah diketahui bahwa $AD : DB = 1 : 2$ dan $BE : EC = 4 : 3$. Maka perbandingan $AF$ dengan $AC$ adalah \dots
+\begin{center}
+\begin{tikzpicture}
+\coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (2.9,4.2); \coordinate (D) at ($(A)!0.33333!(B)$); \coordinate (E) at ($(B)!0.57143!(C)$); \coordinate (F) at ($(A)!0.4!(C)$);
+\draw[thick] (A) -- (B) -- (C) -- cycle; \draw (A) -- (E); \draw (B) -- (F); \draw (C) -- (D);
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$}; \node[below] at (D) {$D$}; \node[right] at (E) {$E$}; \node[above left] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+\choices{$2 : 5$}{$3 : 7$}{$1 : 3$}{$2 : 6$}{$3 : 5$}
 \end{problem}

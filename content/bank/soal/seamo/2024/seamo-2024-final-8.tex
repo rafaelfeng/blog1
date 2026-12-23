@@ -12,12 +12,17 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-20-seamo-2024-final-43w0/SEAMO_X_2024_Paper_F_Problem_Set_with_Answer_Keys_[k12mathcontests.com].pdf
 %   ditambahkan: '2026-12-20'
+% jawaban: '3'
 % asli: content/bank/masuk/2026-12-20-seamo-2024-final-43w0/asli/seamo-2024-final-8.txt
 % ---
 \begin{problem}
-$PA,PB$ are tangents to the circle. $PQR$ is a straight line cutting through the circle and intersecting $AB$ at $S. F$ is a point on $AR$ such that $QF \parallel PA. QF$ intersects $AB$ at $E$. $G$ iven that $QE = 3$, find $E F$.
-
-\includegraphics{masuk/2026-12-20-seamo-2024-final-43w0/seamo-x-2024-paper-f-problem-set-with-answer-keys-k12mathcontests-com-7.svg}
-
-\includegraphics{masuk/2026-12-20-seamo-2024-final-43w0/seamo-x-2024-paper-f-problem-set-with-answer-keys-k12mathcontests-com-8.svg}
+$PA, PB$ are tangents to the circle. $PQR$ is a straight line cutting through the circle and intersecting $AB$ at $S$. $F$ is a point on $AR$ such that $QF \parallel PA$. $QF$ intersects $AB$ at $E$. Given that $QE = 3$, find $EF$.
+\begin{center}
+\begin{tikzpicture}[scale=1.6]
+\coordinate (A) at (185:1); \coordinate (B) at (55:1); \coordinate (P) at (120:2.3662); \coordinate (R) at (-42:1); \coordinate (Q) at (-0.385,0.9229);
+\coordinate (S) at (intersection of A--B and P--R); \coordinate (T) at ($(Q)+(A)-(P)$); \coordinate (F) at (intersection of Q--T and A--R); \coordinate (E) at (intersection of Q--T and A--B);
+\draw[thick] (0,0) circle (1); \draw[thick] (A) -- (P) -- (B) -- cycle; \draw[thick] (P) -- (R) -- (A); \draw[thick] (Q) -- (F);
+\node[left] at (A) {$A$}; \node[above right] at (B) {$B$}; \node[above] at (P) {$P$}; \node[below right] at (R) {$R$}; \node[above right] at (Q) {$Q$}; \node[above right] at (S) {$S$}; \node[below] at (F) {$F$}; \node[left] at ($(E)+(0,0.06)$) {$E$};
+\end{tikzpicture}
+\end{center}
 \end{problem}

@@ -12,15 +12,17 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-omits-its-2007-i-bp25/OMITS 2007-2013 SMA Soal Penyisihan.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - tahun
-%   - gambar
 % asli: content/bank/masuk/2026-12-17-omits-its-2007-i-bp25/asli/omits-its-2013-penyisihan-17.txt
 % ---
 \begin{problem}
-Lingkaran $L$ berpusat di $M$. Jika $D$ adalah titik yang diperoleh dari perpanjangan garis tengah $AB$ sedemikian sehingga garis singgung $DC$ pada lingkaran $L$ membentuk $\angle BDC$ sebesar $10^\circ $. Maka $\angle CAB$ sama dengan ...
-
-\includegraphics{masuk/2026-12-17-omits-its-2007-i-bp25/omits-2007-2013-sma-soal-penyisihan-28.svg}
-
+Lingkaran $L$ berpusat di $M$. Titik $D$ diperoleh dari perpanjangan garis tengah $AB$ sedemikian sehingga garis singgung $DC$ pada lingkaran $L$ membentuk $\angle BDC$ sebesar $10^\circ$. Maka $\angle CAB$ sama dengan \dots
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+\coordinate (M) at (0,0); \coordinate (A) at (-1,0); \coordinate (B) at (1,0); \coordinate (C) at (80:1); \coordinate (D) at (5.759,0);
+\draw[thick] (M) circle (1); \draw[thick] (A) -- (D) -- (C) -- cycle;
+\fill (M) circle (1pt);
+\node[left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$}; \node[right] at (D) {$D$}; \node[below] at (M) {$M$};
+\end{tikzpicture}
+\end{center}
 \choices{$30^\circ$}{$40^\circ$}{$45^\circ$}{$50^\circ$}{$60^\circ$}
 \end{problem}

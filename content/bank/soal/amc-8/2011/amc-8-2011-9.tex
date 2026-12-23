@@ -1,6 +1,6 @@
 % ---
 % id: amc-8-2011-9
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: AMC 8 2011/9
 %   kompetisi: AMC 8
@@ -23,10 +23,10 @@ Carmen takes a long bike ride on a hilly highway. The graph indicates the miles 
  \draw[->,thick] (0,0)--(7.5,0);
  \draw[->,thick] (0,0)--(0,7.5);
  \foreach \x in {1,...,7} \node[below,font=\small] at (\x,0) {$\x$};
- \foreach \y in {1,...,7} \node[left,font=\small] at (0,\y) {$5\y$};
+ \foreach \y/\t in {1/5,2/10,3/15,4/20,5/25,6/30,7/35} \node[left,font=\small] at (0,\y) {$\t$};
  \draw[thick] (0,0)--(1,1)--(2,3)--(4,4)--(7,7);
- \node at (3.5,-0.8) {\small HOURS};
- \node[rotate=90] at (-0.8,3.5) {\small MILES};
+ \node at (3.5,-1.4) {\small HOURS};
+ \node[rotate=90] at (-1.6,3.5) {\small MILES};
 \end{tikzpicture}
 \end{center}
 \choices{$2$}{$2.5$}{$4$}{$4.5$}{$5$}

@@ -12,12 +12,18 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-20-seamo-2024-final-43w0/SEAMO_X_2024_Paper_F_Problem_Set_with_Answer_Keys_[k12mathcontests.com].pdf
 %   ditambahkan: '2026-12-20'
+% jawaban: '1'
 % asli: content/bank/masuk/2026-12-20-seamo-2024-final-43w0/asli/seamo-2024-final-11.txt
 % ---
 \begin{problem}
-$DN$ and $AD$ are lines perpendicular to $AB$ and $BC$ respectively in $\rho ABC. DM$ is perpendicular to $AC. NM$ and $BC$ produced meet at $E$. It is known $AD = DE = 1$. $F$ ind $\cot \angle CAD - \cot \angle BA D$.
-
-\includegraphics{masuk/2026-12-20-seamo-2024-final-43w0/seamo-x-2024-paper-f-problem-set-with-answer-keys-k12mathcontests-com-10.svg}
-
-\includegraphics{masuk/2026-12-20-seamo-2024-final-43w0/seamo-x-2024-paper-f-problem-set-with-answer-keys-k12mathcontests-com-11.svg}
+$DN$ and $AD$ are lines perpendicular to $AB$ and $BC$ respectively in $\triangle ABC$. $DM$ is perpendicular to $AC$. $NM$ and $BC$ produced meet at $E$. It is known that $AD = DE = 1$. Find $\cot\angle CAD - \cot\angle BAD$.
+\begin{center}
+\begin{tikzpicture}[scale=3.4]
+\coordinate (A) at (0,1); \coordinate (D) at (0,0); \coordinate (B) at (-0.9,0); \coordinate (C) at (0.47368,0); \coordinate (E) at (1,0); \coordinate (N) at ($(A)!(D)!(B)$); \coordinate (M) at ($(A)!(D)!(C)$);
+\draw[thick] (A) -- (B) -- (E) -- (N); \draw[thick] (A) -- (C); \draw[thick] (A) -- (D); \draw (N) -- (D) -- (M);
+\draw (0,0.06) -- (0.06,0.06) -- (0.06,0);
+\draw ($(N)!0.1!(B)$) -- ($(N)!0.1!(B)+0.07*(D)-0.07*(N)$) -- ($(N)!0.07!(D)$); \draw ($(M)!0.35!(C)$) -- ($(M)!0.35!(C)+0.14*(D)-0.14*(M)$) -- ($(M)!0.14!(D)$);
+\node[above] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[below] at (C) {$C$}; \node[below] at (D) {$D$}; \node[below right] at (E) {$E$}; \node[above left] at (N) {$N$}; \node[above right] at (M) {$M$};
+\end{tikzpicture}
+\end{center}
 \end{problem}

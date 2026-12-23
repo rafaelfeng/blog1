@@ -19,11 +19,8 @@ Use three non-overlapping copies of an $L$-tetromino to construct a symmetric fi
 
 \begin{center}
 \begin{tikzpicture}[scale=0.55]
-
- \draw[thick] (-2.8,3) -- (-1.8,3) -- (-1.8,4) -- (-0.8,4) -- (-0.8,5) -- (-2.8,5) -- cycle;
- \draw[dashed] (-1.8,4) -- (-1.8,5);
- \draw[dashed] (-2.8,4) -- (-1.8,4);
- \draw (0,0) grid (8,8);
+ \draw[thick] (0,0)--(2,0)--(2,1)--(1,1)--(1,3)--(0,3)--cycle;
+ \draw[dashed] (1,0)--(1,1)--(0,1) (0,2)--(1,2);
 \end{tikzpicture}
 \end{center}
 \end{problem}

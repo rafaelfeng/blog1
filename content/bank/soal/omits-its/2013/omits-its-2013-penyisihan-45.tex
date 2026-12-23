@@ -12,16 +12,24 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-omits-its-2007-i-bp25/OMITS 2007-2013 SMA Soal Penyisihan.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - rumus
-%   - gambar
-%   - tahun
 % asli: content/bank/masuk/2026-12-17-omits-its-2007-i-bp25/asli/omits-its-2013-penyisihan-45.txt
 % ---
 \begin{problem}
-Seperti dalam ilustrasi di bawah ini, kita dapat membagi setiap segitiga $ABC$ menjadi empat bagian sedemikian hingga bagian $ke-1$ adalah segitiga yang sebangun dengan segitiga $ABC$, dan tiga bagian lainnya dapat disusun menjadi sebuah segitiga yang juga sebangun dengan segitiga $ABC$. Tentukan rasio dari ketiga segitiga tersebut.
-
-\includegraphics{masuk/2026-12-17-omits-its-2007-i-bp25/omits-2007-2013-sma-soal-penyisihan-34.svg}
-
-\choices{$16$: $9$: $4$}{$25$: $16$: $9$}{$36$: $25$: $16$}{$49$: $36$: $25$}{$64$: $49$: $36$}
+Seperti dalam ilustrasi di bawah ini, kita dapat membagi setiap segitiga $ABC$ menjadi empat bagian sedemikian sehingga bagian ke-$1$ adalah segitiga yang sebangun dengan segitiga $ABC$, dan tiga bagian lainnya dapat disusun menjadi sebuah segitiga yang juga sebangun dengan segitiga $ABC$. Tentukan rasio luas dari ketiga segitiga tersebut.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (0,0); \coordinate (C) at (5,0); \coordinate (B) at (3.32,3.38); \coordinate (D) at ($(B)!0.2!(A)$); \coordinate (F) at ($(B)!0.4!(C)$); \coordinate (E) at (4,0); \coordinate (G) at ($(D)!0.25!(E)$); \coordinate (H) at ($(D)!0.5!(E)$);
+\draw[thick] (A) -- (B) -- (C) -- cycle; \draw (D) -- (E); \draw (G) -- (F) -- (H);
+\node[below left] at (A) {$A$}; \node[above] at (B) {$B$}; \node[below right] at (C) {$C$}; \node[above left] at (D) {$D$}; \node[below] at (E) {$E$}; \node[right] at (F) {$F$}; \node[left] at (G) {$G$}; \node[left] at (H) {$H$};
+\node at (2.3,0.9) {$1$}; \node at ($(G)!0.55!(B)+(0.12,-0.05)$) {$3$}; \node at ($0.33333*(G)+0.33333*(F)+0.33333*(H)$) {$2$}; \node at (4.05,0.95) {$4$};
+\begin{scope}[shift={(6.6,0)}]
+\draw[thick] (0,0) -- (4,0) -- (2.656,2.704) -- cycle; \node at (2.25,0.95) {$1$};
+\end{scope}
+\begin{scope}[shift={(12.2,0)}]
+\draw[thick] (0,0) -- (3,0) -- (1.992,2.028) -- cycle; \draw (1,0) -- (0.664,0.676); \draw (2,0) -- (1.328,1.352);
+\node at (0.58,0.24) {$2$}; \node at (1.28,0.5) {$3$}; \node at (2.15,0.75) {$4$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\choices{$16 : 9 : 4$}{$25 : 16 : 9$}{$36 : 25 : 16$}{$49 : 36 : 25$}{$64 : 49 : 36$}
 \end{problem}

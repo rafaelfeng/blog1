@@ -1,0 +1,31 @@
+% ---
+% id: omits-its-2013-semifinal-uraian-1
+% status: terbit
+% sumber:
+%   label: OMITS ITS 2013 Semifinal/Uraian 1
+%   kompetisi: OMITS ITS
+%   tahun: 2013
+%   babak: Semifinal
+%   nomor: Uraian 1
+%   negara: Indonesia
+%   atribusi: OMITS ITS 2013
+%   lisensi: CC
+%   asal: masuk/2026-12-17-omits-its-2007-i-bp25/OMITS 2007-2013 SMA Soal Penyisihan.pdf
+%   ditambahkan: '2026-12-17'
+% ---
+\begin{problem}
+Isilah setiap kotak dengan sebuah bilangan bulat positif sehingga memenuhi beberapa aturan di bawah ini:
+\begin{itemize}
+\item Setiap bilangan terdiri dari tiga digit dan jumlah digit-digitnya adalah $15$. Angka $0$ tidak boleh menjadi digit pertama. Satu digit dari setiap bilangan telah diberikan dalam setiap kotak.
+\item Tidak boleh terdapat dua bilangan dalam dua kotak yang berbeda memiliki digit-digit yang sama. Sebagai contoh, tidak diperbolehkan untuk dua kotak yang berbeda memiliki bilangan $456$ dan yang lainnya $645$.
+\item Dua kotak yang disatukan oleh sebuah panah harus diisi oleh bilangan yang memiliki nilai ratusan yang sama, atau nilai puluhan yang sama, atau nilai satuan yang sama, misalnya $607$ dan $638$ (memiliki nilai ratusan yang sama). Selain itu, bilangan pada pangkal panah harus lebih kecil daripada bilangan pada ujung panah.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[kotak/.style={draw,thick,minimum size=7mm,inner sep=0pt}]
+\node[kotak] (n0) at (1,2.8) {$0$}; \node[kotak] (n1) at (3,2.8) {$1$}; \node[kotak] (n2) at (5,2.8) {$2$};
+\node[kotak] (n3) at (0,1.4) {$3$}; \node[kotak] (n4) at (2,1.4) {$4$}; \node[kotak] (n5) at (4,1.4) {$5$}; \node[kotak] (n6) at (6,1.4) {$6$};
+\node[kotak] (n7) at (1,0) {$7$}; \node[kotak] (n8) at (3,0) {$8$}; \node[kotak] (n9) at (5,0) {$9$};
+\foreach \a/\b in {0/1,0/3,2/5,5/1,5/4,5/6,3/4,7/3,7/8,8/4,8/9,6/9} { \draw[-latex,thick] (n\a) -- (n\b); }
+\end{tikzpicture}
+\end{center}
+\end{problem}

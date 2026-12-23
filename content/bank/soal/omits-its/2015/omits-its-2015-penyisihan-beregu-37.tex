@@ -18,7 +18,22 @@
 % asli: content/bank/masuk/2026-12-21-omits-its-2015-penyisihan-beregu-j0vo/asli/omits-its-2015-penyisihan-beregu-37.txt
 % ---
 \begin{problem}
-Diberikan $2$ buah bangun bujur sangkar dengan panjang sisi $28\text{ cm}$ dan $37\text{ cm}$. Jika titik $P$ berjarak $7\sqrt{2}$ dari $A$, maka luas daerah pada bagian yang tidak bertumpukan adalah \dots
+Diberikan $2$ buah bangun bujur sangkar dengan panjang sisi $28\text{ cm}$ dan $37\text{ cm}$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.09]
+\fill[gray!25] (7,7) rectangle (28,28);
+\draw[thick] (0,0) rectangle (28,28);
+\draw[thick] (7,7) rectangle (44,44);
+\draw[dashed] (0,0) -- (7,7);
+\fill (0,0) circle (18pt) node[below left] {$A$};
+\fill (7,7) circle (18pt) node[below right] {$P$};
+\node[below] at (14,0) {$28$};
+\node[right] at (44,25.5) {$37$};
+\end{tikzpicture}
+\end{center}
+
+Jika titik $P$ berjarak $7\sqrt{2}$ dari $A$, maka luas daerah pada bagian yang tidak bertumpukan adalah \dots
 
 \begin{enumerate}[label=\alph*.]
  \item $1271$

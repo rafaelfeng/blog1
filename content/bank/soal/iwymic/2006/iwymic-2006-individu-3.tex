@@ -15,5 +15,18 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2006-individu-v3ee/asli/iwymic-2006-individu-3.txt
 % ---
 \begin{problem}
-In triangle $ABC$, $D$ is a point on the extension of $BC$, and $F$ is a point on the extension of $AB$. The bisector of $\angle ACD$ meets the extension of $BA$ at $E$, and the bisector of $\angle FBC$ meets the extension of $AC$ at $G$, as shown in the diagram below. If $CE=BC=BG$, what is the measure of $\angle ABC$?
+In triangle $ABC$, $D$ is a point on the extension of $BC$, and $F$ is a point on the extension of $AB$. The bisector of $\angle ACD$ meets the extension of $BA$ at $E$, and the bisector of $\angle FBC$ meets the extension of $AC$ at $G$, as shown in the diagram below. 
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\coordinate (B) at (0,0); \coordinate (C) at (3,0); \coordinate (D) at (6,0);
+\coordinate (A) at (3.710,0.789); \coordinate (E) at (5.741,1.220);
+\coordinate (F) at (-1.6,-0.340); \coordinate (G) at (0.314,-2.984);
+\draw[thick] (F) -- (E) (B) -- (D) (A) -- (G) -- (B) (C) -- (E);
+\node[above] at (A) {$A$}; \node[above left] at (B) {$B$}; \node[below right] at (C) {$C$};
+\node[right] at (D) {$D$}; \node[above right] at (E) {$E$}; \node[left] at (F) {$F$}; \node[below] at (G) {$G$};
+\end{tikzpicture}
+\end{center}
+
+If $CE=BC=BG$, what is the measure of $\angle ABC$?
 \end{problem}

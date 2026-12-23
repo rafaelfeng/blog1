@@ -28,8 +28,10 @@ The circumference of the circle with center $O$ is divided into $12$ equal arcs,
  \coordinate (O) at (0,0);
  \draw[thick] (O)--(P4)--(P0)--(P6)--(P8)--cycle;
  \fill (O) circle (1.6pt) node[above right] {$O$};
- \node at (120:2.7) {$x$};
- \node at (-60:2.7) {$y$};
+ \draw (P0) ++(-60:0.5) arc[start angle=-60,end angle=-30,radius=0.5];
+ \node at ($(P0)+(-45:0.75)$) {$x$};
+ \draw (P6) ++(120:0.35) arc[start angle=120,end angle=180,radius=0.35];
+ \node at ($(P6)+(150:0.58)$) {$y$};
 \end{tikzpicture}
 \end{center}
 \choices{$75$}{$80$}{$90$}{$120$}{$150$}

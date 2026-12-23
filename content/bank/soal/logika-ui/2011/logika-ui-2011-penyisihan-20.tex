@@ -1,6 +1,6 @@
 % ---
 % id: logika-ui-2011-penyisihan-20
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: Logika UI 2011 Penyisihan/20
 %   kompetisi: Logika UI
@@ -12,24 +12,24 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-logika-ui-2011-i-85vi/LOGIKA UI 2011.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - rumus
-%   - makro
-%   - gambar
 % asli: content/bank/masuk/2026-12-17-logika-ui-2011-i-85vi/asli/logika-ui-2011-penyisihan-20.txt
 % ---
 \begin{problem}
-Segiempat $ABCD$ dibentuk pada
-
-\includegraphics{masuk/2026-12-17-logika-ui-2011-i-85vi/logika-ui-2011-3.svg}
-
-sebuah lingkaran dengan sisi $AD$ adalah diameter lingkaran dengan panjang $4$ cm. Jika sisi $AB$ dan $BC$ mempunyai panjang $1$ cm, maka sisi $CD$ mempunyai panjang .... cm.
-
-\choices{$7/2$}{$7/2\sqrt{2}$}{$7/3$}{$7/3\sqrt{2}$}{$7/4$}
+Segi empat $ABCD$ dibentuk pada sebuah lingkaran dengan sisi $AD$ adalah diameter lingkaran dengan panjang $4$ cm. Jika sisi $AB$ dan $BC$ mempunyai panjang $1$ cm, maka sisi $CD$ mempunyai panjang \dots\ cm.
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+\coordinate (O) at (0,0); \coordinate (A) at (-2,0); \coordinate (D) at (2,0); \coordinate (B) at (151.045:2); \coordinate (C) at (122.09:2);
+\draw[thick] (D) arc (0:180:2) -- cycle; \draw[thick] (A) -- (B) -- (C) -- (D); \draw (B) -- (O) -- (C);
+\node[below left] at (A) {$A$}; \node[left] at (B) {$B$}; \node[above left] at (C) {$C$}; \node[below right] at (D) {$D$}; \node[below] at (O) {$O$};
+\node[right] at ($(A)!0.5!(B)$) {$1$}; \node[below right] at ($(B)!0.5!(C)+(-0.05,0.08)$) {$1$};
+\end{tikzpicture}
+\end{center}
+\choices{$\frac{7}{2}$}{$\frac{7}{2}\sqrt{2}$}{$\frac{7}{3}$}{$\frac{7}{3}\sqrt{2}$}{$\frac{7}{4}$}
 \end{problem}
 
 \begin{solution}
-\includegraphics{masuk/2026-12-17-logika-ui-2011-i-85vi/logika-ui-2011-8.svg}
-
-Perhatikan gambar di atas! $\cdot$ Jelas bahwa $AO = BO = CO = DO = 1/2 AD = 2 cm$. Sehingga $\triangle ABO = \triangle BCO \cdot$ Misalkan $\measuredangle AOB = BOC = \theta $, maka $\measuredangle COD = 180 - 2\theta $. Dengan menggunakan aturan cosinus didapat : $\cos \theta = AO^2 + BO^2 - AB^2/2.AO.BO = (2^2 + 2^2 - 1^2)/2.2.2 = 7/8$ dan $\sin \theta = \sqrt{15}/8$. $\cdot$ Sehingga $\cos (180- 2\theta ) = -\cos 2\theta = -(\cos ^2\theta - \sin ^2\theta ) = -49/64+ 15/64 = 17/32$. $\cdot$ Dengan menggunakan kembali aturan cosinus : $CD^2 = CO^2 + OD^2 - 2.CO.OD.(-\cos (2\theta ) ) = 2^2 + 2^2 - 2.2.2.17/32 = 49/4$. Jadi $CD = \sqrt{49/4} = 7/2 cm$
+Misalkan $O$ pusat lingkaran, sehingga $AO = BO = CO = DO = 2$ dan $\triangle ABO \cong \triangle BCO$. Misalkan $\angle AOB = \angle BOC = \theta$, maka $\angle COD = 180^\circ - 2\theta$. Dengan aturan kosinus,
+\[\cos\theta = \frac{2^2 + 2^2 - 1^2}{2 \cdot 2 \cdot 2} = \frac{7}{8}, \qquad \cos(180^\circ - 2\theta) = 1 - 2\cos^2\theta = -\frac{17}{32}.\]
+Jadi
+\[CD^2 = 2^2 + 2^2 - 2 \cdot 2 \cdot 2 \cdot \left(-\frac{17}{32}\right) = \frac{49}{4} \implies CD = \frac{7}{2} \text{ cm}.\]
 \end{solution}

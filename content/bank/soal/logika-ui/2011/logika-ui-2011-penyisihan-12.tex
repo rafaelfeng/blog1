@@ -1,6 +1,6 @@
 % ---
 % id: logika-ui-2011-penyisihan-12
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: Logika UI 2011 Penyisihan/12
 %   kompetisi: Logika UI
@@ -12,21 +12,23 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-logika-ui-2011-i-85vi/LOGIKA UI 2011.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - rumus
-%   - gambar
 % asli: content/bank/masuk/2026-12-17-logika-ui-2011-i-85vi/asli/logika-ui-2011-penyisihan-12.txt
 % ---
 \begin{problem}
-$DEB$ adalah tali busur suatu
-
-\includegraphics{masuk/2026-12-17-logika-ui-2011-i-85vi/logika-ui-2011-1.svg}
-
-lingkaran dengan $DE = 3$ satuan panjang dan $EB = 5$ satuan panjang. Misalkan $O$ adalah pusat lingkaran. Hubungkan $OE$ dan perpanjangan $OE$ memotong lingkaran di titik $C$. Diketahui $EC = 1$ satuan panjang. Radius lingkaran tersebut adalah $\dots$ satuan panjang.
-
-\choices{$6\sqrt{2}$}{$7$}{$8 - 2\sqrt{2}$}{$8$}{$7,3333$....}
+$DEB$ adalah tali busur suatu lingkaran dengan $DE = 3$ satuan panjang dan $EB = 5$ satuan panjang. Misalkan $O$ adalah pusat lingkaran. Hubungkan $OE$ dan perpanjangan $OE$ memotong lingkaran di titik $C$. Diketahui $EC = 1$ satuan panjang. Radius lingkaran tersebut adalah \dots\ satuan panjang.
+\begin{center}
+\begin{tikzpicture}[scale=0.3]
+\coordinate (O) at (0,0); \coordinate (B) at (-4,6.928); \coordinate (D) at (4,6.928); \coordinate (E) at (1,6.928); \coordinate (C) at (1.143,7.918); \coordinate (F) at (-1.143,-7.918);
+\draw[thick] (O) circle (8); \draw[thick] (B) -- (D); \draw[thick] (F) -- (C); \draw (B) -- (O) -- (D);
+\fill (O) circle (4pt);
+\node[above left] at (B) {$B$}; \node[above right] at (D) {$D$}; \node[below right] at (E) {$E$}; \node[above] at (C) {$C$}; \node[below] at (F) {$F$}; \node[right] at (0.2,-0.3) {$O$};
+\end{tikzpicture}
+\end{center}
+\choices{$6\sqrt{2}$}{$7$}{$8 - 2\sqrt{2}$}{$8$}{$7{,}3333\dots$}
 \end{problem}
 
 \begin{solution}
-Perhatikan bahwa $BCDF$ merupakan segiempat talibusur. Maka berlaku $BE \times ED = CE \times EF = CE \times (CF - CE)$. Perhatikan juga bahwa $CF$ merupakan diameter lingkaran. Maka radius lingkaran tersebut adalah $CF/2$. Sehingga : $BE \times ED = CE \times (CF - CE) \leftrightarrow 5 \times 3 = 1 \times (CF - 1) \leftrightarrow CF = 16 \leftrightarrow CF/2 = 16/2 = 8$ Jadi, radius lingkaran tersebut adalah $8$ satuan panjang.
+Misalkan $CF$ adalah diameter yang melalui $E$. Karena $BD$ dan $CF$ dua tali busur yang berpotongan di $E$,
+\[BE \cdot ED = CE \cdot EF \iff 5 \cdot 3 = 1 \cdot (CF - 1) \iff CF = 16.\]
+Jadi radius lingkaran tersebut adalah $8$.
 \end{solution}

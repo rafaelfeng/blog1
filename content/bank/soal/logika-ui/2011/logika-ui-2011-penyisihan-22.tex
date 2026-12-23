@@ -1,6 +1,6 @@
 % ---
 % id: logika-ui-2011-penyisihan-22
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: Logika UI 2011 Penyisihan/22
 %   kompetisi: Logika UI
@@ -12,16 +12,15 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-logika-ui-2011-i-85vi/LOGIKA UI 2011.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - rumus
 % asli: content/bank/masuk/2026-12-17-logika-ui-2011-i-85vi/asli/logika-ui-2011-penyisihan-22.txt
 % ---
 \begin{problem}
-Sebuah tangga yang panjangnya $20$ dm bersandar di dinding. Jika ujung bawah tangga ditarik sepanjang lantai menjauhi dinding dengan kecepatan $1 dm/s$, seberapa cepat ujung atas tangga bergeser menuruni dinding pada waktu ujung tangga sejauh $5$ dm dari dinding?
-
-\choices{$-5/\sqrt{315} dm/s$}{$-5/\sqrt{375} dm/s$}{$5/\sqrt{375}_{5/\sqrt{15}} dm/s$}{$- dm/s$}{$5/\sqrt{15} dm/s$}
+Sebuah tangga yang panjangnya $20$ dm bersandar di dinding. Jika ujung bawah tangga ditarik sepanjang lantai menjauhi dinding dengan kecepatan $1$ dm/s, seberapa cepat ujung atas tangga bergeser menuruni dinding pada waktu ujung bawah tangga sejauh $5$ dm dari dinding? (Arah ke atas dianggap positif.)
+\choices{$-\frac{5}{\sqrt{315}}$ dm/s}{$-\frac{5}{\sqrt{375}}$ dm/s}{$\frac{5}{\sqrt{375}}$ dm/s}{$-\frac{5}{\sqrt{15}}$ dm/s}{$\frac{5}{\sqrt{15}}$ dm/s}
 \end{problem}
 
 \begin{solution}
-Anggap sistem tersebut dalam bidang koordinat Cartesius dimana lantai berada pada sumbu-$x$ dan dinding sumbu-$y$. Diketahui : $x^2 + y^2 = 400, dx/dt = 1, x = 5$. Ditanyakan : $dy/dt = \cdots$ ? $y = \sqrt{400-x^2} dy/dx = -x/\sqrt{400-x^2} dy/dt = -x/\sqrt{400-x^2} dx/dt$ Substitusi $dx/dt = 1, x = 5$ sehingga $dy/dt = -5/\sqrt{400-5^2} \times 1 = -5/\sqrt{375}$. Tanda negatif menunjukkan bahwa pergeseran ujung atas tangga menuju ke bawah (menuruni dinding).
+Misalkan jarak ujung bawah tangga ke dinding adalah $x$ dan tinggi ujung atasnya $y$, sehingga $x^2 + y^2 = 400$ dan $y = \sqrt{400 - x^2}$. Maka
+\[\frac{dy}{dt} = -\frac{x}{\sqrt{400 - x^2}} \cdot \frac{dx}{dt}.\]
+Untuk $x = 5$ dan $\frac{dx}{dt} = 1$ diperoleh $\frac{dy}{dt} = -\frac{5}{\sqrt{375}}$ dm/s. Tanda negatif menunjukkan bahwa ujung atas tangga bergerak ke bawah.
 \end{solution}

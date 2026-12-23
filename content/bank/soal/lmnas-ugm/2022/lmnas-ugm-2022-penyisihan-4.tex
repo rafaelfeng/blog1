@@ -17,8 +17,8 @@
 \begin{problem}
 Diberikan persegi $ABCD$ dengan $AB = 12$. Dibentuk titik $L, N, F, H, J$ sedemikian sehingga $AL = LN = NB$ dan $BF = FH = HJ = JC$. Dibentuk segitiga $AXY$ seperti pada gambar berikut.
 \begin{center}
-\begin{tikzpicture}[scale=0.92]
-\fill[gbB!20] (0,0) -- (1,2) -- (2,1.364) -- cycle;
+\begin{tikzpicture}[x=1.32cm,y=0.99cm]
+\fill[gbB!20] (0,0) -- (1,2) -- (2,1.3333) -- cycle;
 \draw[thick] (0,0) rectangle (3,4);
 \draw[thick] (1,0) -- (1,4);
 \draw[thick] (2,0) -- (2,4);
@@ -26,7 +26,7 @@ Diberikan persegi $ABCD$ dengan $AB = 12$. Dibentuk titik $L, N, F, H, J$ sedemi
 \draw[thick] (0,2) -- (3,2);
 \draw[thick] (0,3) -- (3,3);
 \draw[thick] (0,0) -- (3,2);
-\draw[thick] (0,0) -- (1,2) -- (2,1.364);
+\draw[thick] (0,0) -- (1,2) -- (2,1.3333);
 \node[below left] at (0,0) {$A$};
 \node[below] at (1,0) {$L$};
 \node[below] at (2,0) {$N$};
@@ -42,8 +42,7 @@ Diberikan persegi $ABCD$ dengan $AB = 12$. Dibentuk titik $L, N, F, H, J$ sedemi
 \node[left] at (0,2) {$G$};
 \node[left] at (0,1) {$E$};
 \node[above left] at (1,2) {$Y$};
-\node[right] at (2,1.5) {$X$};
-\coordinate (A) at (2,1.364);
+\node[below right] at (2,1.3333) {$X$};
 \end{tikzpicture}
 \end{center}
 Luas dari segitiga $AXY$ adalah\ldots \choices{$12$}{$13$}{$14$}{$15$}{$16$}

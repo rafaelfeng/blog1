@@ -15,5 +15,24 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2007-individu-uihb/asli/iwymic-2007-individu-6.txt
 % ---
 \begin{problem}
-The diagram shows two identical triangular pieces of paper $A$ and $B$. The side lengths of each triangle are $3$, $4$ and $5$. Each triangle is folded along a line through a vertex, so that the two sides meeting at this vertex coincide. The regions not covered by the folded parts have respective areas $S_A$ and $S_B$. If $S_A+S_B=39$, find the area of the original triangular piece of paper $A$.
+The diagram shows two identical triangular pieces of paper $A$ and $B$. The side lengths of each triangle are in the ratio $3:4:5$. Each triangle is folded along a line through a vertex, so that the two sides meeting at this vertex coincide. The regions not covered by the folded parts have respective areas $S_A$ and $S_B$. 
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\filldraw[thick,fill=gray!30] (0,3) -- (1.5,0) -- (2.4,1.2) -- cycle;
+\draw[thick] (1.5,0) -- (4,0) -- (2.4,1.2);
+\draw[dashed] (0,3) -- (0,0) -- (1.5,0);
+\node at (2.6,0.4) {$S_A$};
+\node at (1.8,-0.6) {$A$};
+\begin{scope}[shift={(5.6,0)}]
+\filldraw[thick,fill=gray!30] (4,0) -- (0,1.333) -- (0.8,2.4) -- cycle;
+\draw[thick] (0,1.333) -- (0,3) -- (0.8,2.4);
+\draw[dashed] (4,0) -- (0,0) -- (0,1.333);
+\node at (0.27,2.25) {$S_B$};
+\node at (1.8,-0.6) {$B$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+If $S_A+S_B=39$, find the area of the original triangular piece of paper $A$.
 \end{problem}

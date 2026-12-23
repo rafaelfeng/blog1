@@ -12,15 +12,21 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-omits-its-2007-i-bp25/OMITS 2007-2013 SMA Soal Penyisihan.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - rumus
-%   - gambar
 % asli: content/bank/masuk/2026-12-17-omits-its-2007-i-bp25/asli/omits-its-2007-semifinal-30.txt
 % ---
 \begin{problem}
-\includegraphics{masuk/2026-12-17-omits-its-2007-i-bp25/omits-2007-2013-sma-soal-penyisihan-10.svg}
-
-$ABCD$ adalah persegi dengan panjang sisinya $1 m$. Busur lingkaran dengan pusat $A, B, C, D$ terlihat seperti gambar luas daerah yang diarsir adalah $\dots c$. $(1 - 2\sqrt{3} + \frac{1}{3}\pi )m^2$
-
-\choices{$(1 + \sqrt{3} + \frac{1}{3}\pi )m^2 2$}{$(1 - \sqrt{3} + \frac{1}{3}\pi )m^2 2$}{$(1 + 2\sqrt{3} - \frac{1}{3}\pi )m$}{$( 1 - 2\sqrt{3} - \frac{1}{3}\pi )m$}
+$ABCD$ adalah persegi dengan panjang sisi $1$ m. Dibuat busur-busur lingkaran dengan pusat $A$, $B$, $C$, dan $D$ seperti pada gambar. Luas daerah yang diarsir adalah \dots
+\begin{center}
+\begin{tikzpicture}[scale=3.2]
+\begin{scope}
+\clip (0,0) circle (1); \clip (1,0) circle (1); \clip (1,1) circle (1); \clip (0,1) circle (1);
+\fill[gray!45] (0,0) rectangle (1,1);
+\end{scope}
+\draw[thick] (0,0) rectangle (1,1);
+\draw (1,0) arc[start angle=0,end angle=90,radius=1]; \draw (1,1) arc[start angle=90,end angle=180,radius=1];
+\draw (0,1) arc[start angle=180,end angle=270,radius=1]; \draw (0,0) arc[start angle=270,end angle=360,radius=1];
+\node[below left] at (0,0) {$A$}; \node[below right] at (1,0) {$B$}; \node[above right] at (1,1) {$C$}; \node[above left] at (0,1) {$D$};
+\end{tikzpicture}
+\end{center}
+\choices{$\left(1 + \sqrt{3} + \frac{1}{3}\pi\right)\text{ m}^2$}{$\left(1 - \sqrt{3} + \frac{1}{3}\pi\right)\text{ m}^2$}{$\left(1 - 2\sqrt{3} + \frac{1}{3}\pi\right)\text{ m}^2$}{$\left(1 + 2\sqrt{3} - \frac{1}{3}\pi\right)\text{ m}^2$}{$\left(1 - 2\sqrt{3} - \frac{1}{3}\pi\right)\text{ m}^2$}
 \end{problem}

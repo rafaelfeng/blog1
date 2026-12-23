@@ -18,17 +18,15 @@
 In the diagram below, $PQRS$ is a square inside the regular $9$-gon and point $P$ is also a vertex of the regular $9$-gon. If the side length of the $9$-gon is $48\text{ cm}$, then what is the area, in $\text{cm}^2$, of square $PQRS$?
 \begin{center}
 \begin{tikzpicture}[scale=1.1]
- \foreach \k in {1,...,9} {
- \coordinate (V\k) at ({90 - 40*(\k-1)}:2);
- }
+ \foreach \k in {1,...,9} { \coordinate (V\k) at ({90 - 40*(\k-1)}:2); }
  \draw[thick] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- (V6) -- (V7) -- (V8) -- (V9) -- cycle;
  \coordinate (P) at (V1);
- \coordinate (R) at (0,-0.25);
- \coordinate (Q) at ($(P)!0.5!45:(R)$);
- \coordinate (S) at ($(P)!0.5!-45:(R)$);
+ \coordinate (R) at (0,-0.3696);
+ \coordinate (Q) at (1.1848,0.8152);
+ \coordinate (S) at (-1.1848,0.8152);
  \draw[thick] (P) -- (Q) -- (R) -- (S) -- cycle;
- \draw[thick] (V3) -- (R) -- (V4) (V7) -- (R) -- (V8);
- \foreach \p/\a in {P/above, Q/left, R/below, S/right} \fill (\p) circle (1.5pt) node[\a] {$\p$};
+ \draw[thick] (V3) -- (V7) (V4) -- (V8);
+ \foreach \p/\a in {P/above, Q/below right, R/below, S/below left} \fill (\p) circle (1.5pt) node[\a] {$\p$};
 \end{tikzpicture}
 \end{center}
 \end{problem}

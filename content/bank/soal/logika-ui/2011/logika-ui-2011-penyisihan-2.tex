@@ -1,6 +1,6 @@
 % ---
 % id: logika-ui-2011-penyisihan-2
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: Logika UI 2011 Penyisihan/2
 %   kompetisi: Logika UI
@@ -12,21 +12,24 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-logika-ui-2011-i-85vi/LOGIKA UI 2011.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - rumus
-%   - gambar
 % asli: content/bank/masuk/2026-12-17-logika-ui-2011-i-85vi/asli/logika-ui-2011-penyisihan-2.txt
 % ---
 \begin{problem}
-$ABCD$ adalah persegi dengan panjang sisi $2$ cm. Titik $E$ adalah titik tengah sisi $CD$ dan $F$ terletak pada garis $AE$ sehingga $AE$ tegak lurus $FB$. Luas segi empat $BCEF$ adalah .... $cm^2$.
-
-\choices{$2$}{$3-3/2$}{$11/5$}{$5$}{$9/4$}
+$ABCD$ adalah persegi dengan panjang sisi $2$ cm. Titik $E$ adalah titik tengah sisi $CD$ dan $F$ terletak pada garis $AE$ sehingga $AE$ tegak lurus $FB$. Luas segi empat $BCEF$ adalah \dots\ cm$^2$.
+\choices{$2$}{$3 - \frac{3}{2}$}{$\frac{11}{5}$}{$5$}{$\frac{9}{4}$}
 \end{problem}
 
 \begin{solution}
-\includegraphics{masuk/2026-12-17-logika-ui-2011-i-85vi/logika-ui-2011-5.svg}
-
-Perhatikan gambar di samping! Dengan phytagoras didapat $AE = \sqrt{5} \cos \angle BAF = \sin \angle DAE = \frac{\sqrt{5}}{5} \cos \angle BAF = \frac{AF}{BA}\frac{\sqrt{5}}{5} = \frac{AF}{2} AF = \frac{2\sqrt{5}}{5}$
-
-Kemudian, $\sin \angle BAF = \cos \angle DAE = \frac{2\sqrt{5}}{5} \sin \angle BAF = \frac{BF}{AB}\frac{2\sqrt{5}}{5} = \frac{BF}{2} BF = \frac{4\sqrt{5}}{5}$ Luas $BCEF =$ Luas $ABCD - ($ Luas $BAF +$ Luas $DAE) = 4 - (\frac{4}{5} + 1) = \frac{11}{5}$
+\begin{center}
+\begin{tikzpicture}[scale=1.6]
+\coordinate (A) at (0,2); \coordinate (B) at (0,0); \coordinate (C) at (2,0); \coordinate (D) at (2,2); \coordinate (E) at (2,1); \coordinate (F) at (0.8,1.6);
+\draw[thick] (A) -- (B) -- (C) -- (D) -- cycle; \draw[thick] (A) -- (E); \draw[thick] (B) -- (F);
+\draw ($(F)!0.13!(A)$) -- ($(F)!0.13!(A)+0.065*(B)-0.065*(F)$) -- ($(F)!0.065!(B)$);
+\node[above left] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[below right] at (C) {$C$}; \node[above right] at (D) {$D$}; \node[right] at (E) {$E$}; \node[above right] at (F) {$F$}; \node[below] at (1,0) {$2$ cm};
+\end{tikzpicture}
+\end{center}
+Dengan teorema Pythagoras diperoleh $AE = \sqrt{5}$. Karena $\angle BAF = 90^\circ - \angle DAE$,
+\[AF = AB\cos\angle BAF = 2\sin\angle DAE = \frac{2\sqrt{5}}{5}, \qquad BF = AB\sin\angle BAF = 2\cos\angle DAE = \frac{4\sqrt{5}}{5}.\]
+Jadi
+\[[BCEF] = [ABCD] - [BAF] - [DAE] = 4 - \frac{4}{5} - 1 = \frac{11}{5}.\]
 \end{solution}

@@ -1,6 +1,6 @@
 % ---
 % id: logika-ui-2011-penyisihan-28
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: Logika UI 2011 Penyisihan/28
 %   kompetisi: Logika UI
@@ -12,16 +12,15 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-17-logika-ui-2011-i-85vi/LOGIKA UI 2011.pdf
 %   ditambahkan: '2026-12-17'
-% periksa:
-%   - rumus
 % asli: content/bank/masuk/2026-12-17-logika-ui-2011-i-85vi/asli/logika-ui-2011-penyisihan-28.txt
 % ---
 \begin{problem}
-Banyaknya bilangan dari $1$ sampai $600$ yang tidak habis dibagi $3, 5$, atau $7$ adalah ....
-
+Banyaknya bilangan dari $1$ sampai $600$ yang tidak habis dibagi $3$, $5$, maupun $7$ adalah \dots
 \choices{$205$}{$310$}{$275$}{$325$}{$355$}
 \end{problem}
 
 \begin{solution}
-Sebaiknya dicari kebalikannya terlebih dahulu, yaitu banyaknya bilangan yang habis dibagi $3, 5$, atau $7$ dengan rincian sebagai berikut : $\cdot$ Banyaknya bilangan yang habis dibagi $3 = \lfloor 600/3\rfloor = 200 \cdot$ Banyaknya bilangan yang habis dibagi $5 = \lfloor 600/5\rfloor = 120 \cdot$ Banyaknya bilangan yang habis dibagi $7 = \lfloor 600/7\rfloor = 85 \cdot$ Banyaknya bilangan yang habis dibagi $3$ dan $5 = \lfloor 600/15\rfloor = 40 \cdot$ Banyaknya bilangan yang habis dibagi $3$ dan $7 = \lfloor 600/21\rfloor = 28 \cdot$ Banyaknya bilangan yang habis dibagi $5$ dan $7 = \lfloor 600/35\rfloor = 17 \cdot$ Banyaknya bilangan yang habis dibagi $3, 5$, dan $7 = \lfloor 600/105\rfloor = 5$ Sehingga dengan aturan Inklusi-Eksklusi Himpunan, banyaknya bilangan yang habis dibagi $3, 5$, atau $7$ adalah $200 + 120 + 85$ - $(40 + 28 + 17$ - $5) = 325$. Jadi banyaknya bilangan yang tidak habis dibagi $3, 5$, atau $7$ adalah $600$ - $325 = 275$.
+Banyaknya bilangan yang habis dibagi $3$, $5$, dan $7$ berturut-turut adalah $200$, $120$, dan $85$. Yang habis dibagi $15$, $21$, dan $35$ berturut-turut adalah $40$, $28$, dan $17$, sedangkan yang habis dibagi $105$ adalah $5$. Dengan prinsip inklusi-eksklusi, banyaknya bilangan yang habis dibagi $3$, $5$, atau $7$ adalah
+\[200 + 120 + 85 - (40 + 28 + 17) + 5 = 325.\]
+Jadi yang tidak habis dibagi ketiganya ada $600 - 325 = 275$ bilangan.
 \end{solution}

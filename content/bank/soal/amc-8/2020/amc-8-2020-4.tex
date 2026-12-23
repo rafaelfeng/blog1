@@ -19,24 +19,17 @@
 Three hexagons of increasing size are shown below. Suppose the dot pattern continues so that each successive hexagon contains one more band of dots. How many dots are in the next hexagon?
 \begin{center}
 \begin{tikzpicture}[scale=0.42]
-
- \foreach \y/\xs in {0.866/{-0.5,0.5},0/{-1,0,1},-0.866/{-0.5,0.5}}{
- \foreach \x in \xs \fill (\x,\y) circle (0.09);
- }
- \draw[thick] (0,1.3)--(1.13,0.65)--(1.13,-0.65)--(0,-1.3)--(-1.13,-0.65)--(-1.13,0.65)--cycle;
-
- \begin{scope}[shift={(4,0)}]
- \foreach \y/\xs in {1.732/{-1,0,1},0.866/{-1.5,-0.5,0.5,1.5},0/{-2,-1,0,1,2},-0.866/{-1.5,-0.5,0.5,1.5},-1.732/{-1,0,1}}{
- \foreach \x in \xs \fill (\x,\y) circle (0.09);
- }
- \draw[thick] (0,2.2)--(1.9,1.1)--(1.9,-1.1)--(0,-2.2)--(-1.9,-1.1)--(-1.9,1.1)--cycle;
+ \begin{scope}[shift={(0,0)}]
+  \foreach \x/\y in {0/0.000} \fill (\x,\y) circle (0.1);
+  \draw[thick] (0:0.65)--(60:0.65)--(120:0.65)--(180:0.65)--(240:0.65)--(300:0.65)--cycle;
  \end{scope}
-
- \begin{scope}[shift={(9,0)}]
- \foreach \y/\xs in {2.598/{-1.5,-0.5,0.5,1.5},1.732/{-2,-1,0,1,2},0.866/{-2.5,-1.5,-0.5,0.5,1.5,2.5},0/{-3,-2,-1,0,1,2,3},-0.866/{-2.5,-1.5,-0.5,0.5,1.5,2.5},-1.732/{-2,-1,0,1,2},-2.598/{-1.5,-0.5,0.5,1.5}}{
- \foreach \x in \xs \fill (\x,\y) circle (0.09);
- }
- \draw[thick] (0,3.1)--(2.68,1.55)--(2.68,-1.55)--(0,-3.1)--(-2.68,-1.55)--(-2.68,1.55)--cycle;
+ \begin{scope}[shift={(3.1,0)}]
+  \foreach \x/\y in {-0.5/0.866, 0.5/0.866, -1/0.000, 0/0.000, 1/0.000, -0.5/-0.866, 0.5/-0.866} \fill (\x,\y) circle (0.1);
+  \draw[thick] (0:1.6)--(60:1.6)--(120:1.6)--(180:1.6)--(240:1.6)--(300:1.6)--cycle;
+ \end{scope}
+ \begin{scope}[shift={(8,0)}]
+  \foreach \x/\y in {-1/1.732, 0/1.732, 1/1.732, -1.5/0.866, -0.5/0.866, 0.5/0.866, 1.5/0.866, -2/0.000, -1/0.000, 0/0.000, 1/0.000, 2/0.000, -1.5/-0.866, -0.5/-0.866, 0.5/-0.866, 1.5/-0.866, -1/-1.732, 0/-1.732, 1/-1.732} \fill (\x,\y) circle (0.1);
+  \draw[thick] (0:2.6)--(60:2.6)--(120:2.6)--(180:2.6)--(240:2.6)--(300:2.6)--cycle;
  \end{scope}
 \end{tikzpicture}
 \end{center}
