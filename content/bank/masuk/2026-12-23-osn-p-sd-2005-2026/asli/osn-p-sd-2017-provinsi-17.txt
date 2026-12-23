@@ -1,0 +1,33 @@
+(OSP 2017) Perhatikan garis tebal yang menyusuri permukaan balok berukuran 2 cm $\times$ 3 cm $\times$ 4 cm. Jika P adalah titik potong pertemuan diagonal bidang dan T adalah titik tengah sisi terpanjang, maka panjang garis tebal tersebut adalah ......
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.9]
+%         \coordinate (V2) at (0,4);
+%         \coordinate (V3) at (4,4);
+%         \coordinate (V1) at (-2.4,2.2);
+%         \coordinate (V4) at (-2.4,0.2);
+%         \coordinate (V6) at (1.6,0.2);
+%         \coordinate (BBL) at (0,2);
+%         \coordinate (BBR) at (4,2);
+%         \coordinate (FTR) at (1.6,2.2);
+%         \coordinate (M) at (-1.2,2.1);
+%         \coordinate (P) at (0.8,3.1);
+%         \coordinate (T) at (-0.4,0.2);
+%         \draw[dashed] (V2) -- (BBL);
+%         \draw[dashed] (BBL) -- (BBR);
+%         \draw (V1) -- (V4);
+%         \draw (V1) -- (FTR);
+%         \draw (V3) -- (BBR);
+%         \draw (V2) -- (V3);
+%         \draw (BBR) -- (V6);
+%         \draw[very thick] (V1) -- (V2) -- (P) -- (V3) -- (V6) -- (T) -- (V4) -- (M) -- cycle;
+%         \node[above] at (2,4.15) {4 cm};
+%         \node[right] at (4.1,3) {2 cm};
+%         \node[below right] at (2.9,1.1) {3 cm};
+%         \node[above] at (P) [yshift=2pt] {P};
+%         \fill (T) circle (1.5pt);
+%         \node[below] at (T) [yshift=-2pt] {T};
+%         \node[below] at (0.6,0.2) {2};
+%     \end{tikzpicture}
+  \vspace{1cm}

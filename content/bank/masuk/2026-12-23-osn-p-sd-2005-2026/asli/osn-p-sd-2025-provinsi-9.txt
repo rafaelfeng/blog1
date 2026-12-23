@@ -1,0 +1,16 @@
+(OSP 2025) Keliling bangun di bawah ini adalah ... satuan panjang.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.6]
+%         \draw[thick] (0,0) -- (4.5,0) -- (4.5,2.5) -- (8,2.5) -- (8,6) -- (0,6) -- cycle;
+%         \draw (0,3) node[left] {6};
+%         \draw (4,6) node[above] {8};
+%         \draw (0.3,0) |- (0,0.3);
+%         \draw (4.2,0) |- (4.5,0.3);
+%         \draw (4.5,2.2) |- (4.8,2.5);
+%         \draw (7.7,2.5) |- (8,2.8);
+%         \draw (7.7,6) |- (8,5.7);
+%         \draw (0,6) |- (0.3,5.7);
+%     \end{tikzpicture}
+  \vspace{1cm}

@@ -1,0 +1,38 @@
+(OSP 2019) Butet memiliki selembar kertas berbentuk persegi. Dia melipat serta menggunting kertas tersebut sebagai berikut:
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.75]
+%         \begin{scope}[shift={(0,0)}]
+%             \fill[gray!30] (0,0) rectangle (3,3);
+%             \draw[thick] (0,0) rectangle (3,3);
+%             \draw[dashed, thick] (0,3) -- (3,0);
+%             \node[font=\itshape\scriptsize] at (1.5,-0.5) {dilipat sepanjang garis};
+%         \end{scope}
+%         \node[font=\Huge] at (4,1.5) {$\blacktriangleright$};
+%         \begin{scope}[shift={(5,0)}]
+%             \fill[gray!30] (0,0) -- (0,3) -- (3,0) -- cycle;
+%             \draw[thick] (0,0) -- (0,3) -- (3,0) -- cycle;
+%             \draw[dashed, thick] (0,0) -- (1.5,1.5);
+%             \node[font=\itshape\scriptsize] at (1.5,-0.5) {dilipat sepanjang garis};
+%         \end{scope}
+%         \node[font=\Huge] at (9,1.5) {$\blacktriangleright$};
+%         \begin{scope}[shift={(10,-0.2)}]
+%             \fill[gray!30] (0,0) -- (1.5,2) -- (3,0) -- cycle;
+%             \draw[thick] (0,0) -- (1.5,2) -- (3,0) -- cycle;
+%             \draw[dashed, thick] (0.45,1.4) -- (2.55,1.4);
+%             \draw[thick] (-0.15,1.4) circle (0.12);
+%             \draw[thick] (-0.15,1.05) circle (0.12);
+%             \draw[thick] (-0.05,1.32) -- (0.45,1.42);
+%             \draw[thick] (-0.05,1.13) -- (0.45,1.38);
+%             \node[font=\itshape\scriptsize] at (1.5,-0.7) {digunting dan dibuang bagian puncaknya};
+%         \end{scope}
+%         \node[font=\Huge] at (14,1.5) {$\blacktriangleright$};
+%         \begin{scope}[shift={(15,-0.2)}]
+%             \fill[gray!30] (0,0) -- (3,0) -- (2.55,1.4) -- (0.45,1.4) -- cycle;
+%             \draw[thick] (0,0) -- (3,0) -- (2.55,1.4) -- (0.45,1.4) -- cycle;
+%         \end{scope}
+%     \end{tikzpicture}
+
+maka gambar bangun yang terbentuk setelah kertas tersebut dibuka adalah $\square$
+  \vspace{1cm}

@@ -1,0 +1,17 @@
+(OSP 2007) Diberikan segitiga seperti tampak pada gambar di bawah ini. Tentukan perbandingan luas segitiga KLM dan NLM, bila NL:KL $= 2:3$!
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=1.0]
+%     \coordinate (K) at (0,0);
+%     \coordinate (L) at (5,0);
+%     \coordinate (M) at (2.5,3.5);
+%     \coordinate (N) at (3.33,0);
+%     \draw[thick] (K) -- (L) -- (M) -- cycle;
+%     \draw[thick] (M) -- (N);
+%     \node[below left] at (K) {K};
+%     \node[below right] at (L) {L};
+%     \node[above] at (M) {M};
+%     \node[below] at (N) {N};
+% \end{tikzpicture}
+  \vspace{1cm}

@@ -1,0 +1,31 @@
+% ---
+% id: osn-p-sd-2005-provinsi-4
+% status: terbit
+% sumber:
+%   label: OSN-P SD 2005 Provinsi/4
+%   kompetisi: OSN-P SD
+%   tahun: 2005
+%   babak: Provinsi
+%   nomor: '4'
+%   negara: Indonesia
+%   atribusi: OSN-P SD 2005
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-p-sd-2005-2026/kumpulan-soal-osn-tingkat-provinsi-matematika-sd-2005--2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: id
+% asli: content/bank/masuk/2026-12-23-osn-p-sd-2005-2026/asli/osn-p-sd-2005-provinsi-4.txt
+% ---
+\begin{problem}
+Pada gambar berikut, P merupakan pusat lingkaran luar segi-8 beraturan. Tentukan persentase luas segitiga yang diarsir terhadap luas segi-8 beraturan.
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\foreach \i in {0,...,7} { \coordinate (V\i) at ({2*cos(22.5+45*\i)},{2*sin(22.5+45*\i)}); }
+\draw[thick] (V0) -- (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- (V6) -- (V7) -- cycle;
+\fill[gray!50] (0,0) -- (V5) -- (V6) -- cycle;
+\draw[thick] (0,0) -- (V5);
+\draw[thick] (0,0) -- (V6);
+\node at (0,0.4) {P};
+\end{tikzpicture}
+\end{center}
+\end{problem}

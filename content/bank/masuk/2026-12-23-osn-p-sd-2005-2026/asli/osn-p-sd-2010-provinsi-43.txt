@@ -1,0 +1,20 @@
+(OSP 2010) ABCD adalah sebuah persegi dengan ukuran sisi satu satuan. Titik F adalah titik tengah AB. Berapakah luas daerah segiempat EFGO?
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=2.2]
+%     \draw[thick] (0,0) rectangle (1,1);
+%     \draw[thick] (0,0) -- (1,1);
+%     \draw[thick] (0,1) -- (1,0);
+%     \draw[thick] (0,1) -- (0.5,0);
+%     \draw[thick] (1,1) -- (0.5,0);
+%     \node[below left] at (0,0) {A};
+%     \node[below] at (0.5,0) {F};
+%     \node[below right] at (1,0) {B};
+%     \node[above left] at (0,1) {D};
+%     \node[above right] at (1,1) {C};
+%     \node at (0.33,0.33) {E};
+%     \node at (0.67,0.33) {G};
+%     \node at (0.5,0.5) {O};
+% \end{tikzpicture}
+  \vspace{1cm}

@@ -1,0 +1,23 @@
+(OSP 2011) Semua segitiga pada gambar di bawah ini adalah segitiga sama sisi. Segitiga terbesar mempunyai panjang sisi 12 cm. Tentukan selisih luas daerah arsiran dengan luas daerah yang tidak diarsir.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.9]
+%     \fill[gray!30] (0,0) -- (6,0) -- (3,-5.196) -- cycle;
+%     \fill[white] (1.5,-2.598) -- (4.5,-2.598) -- (3,0) -- cycle;
+%     \fill[white] (0.75,0) -- (2.25,0) -- (1.5,-1.299) -- cycle;
+%     \fill[white] (3.75,0) -- (5.25,0) -- (4.5,-1.299) -- cycle;
+%     \fill[white] (2.25,-2.598) -- (3.75,-2.598) -- (3,-3.897) -- cycle;
+%     \begin{scope}
+%         \clip (0,0) -- (6,0) -- (3,-5.196) -- cycle;
+%         \foreach \y in {-1.299,-2.598,-3.897} {
+%             \draw[thin] (-1,\y) -- (7,\y);
+%         }
+%         \foreach \j in {0,1.5,3,4.5,6} {
+%             \draw[thin] (\j,0) -- +(3,-5.196);
+%             \draw[thin] (\j,0) -- +(-3,-5.196);
+%         }
+%     \end{scope}
+%     \draw[thick] (0,0) -- (6,0) -- (3,-5.196) -- cycle;
+% \end{tikzpicture}
+  \vspace{1cm}

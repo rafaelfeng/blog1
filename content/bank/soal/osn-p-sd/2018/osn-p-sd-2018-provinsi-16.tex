@@ -1,0 +1,35 @@
+% ---
+% id: osn-p-sd-2018-provinsi-16
+% status: terbit
+% sumber:
+%   label: OSN-P SD 2018 Provinsi/16
+%   kompetisi: OSN-P SD
+%   tahun: 2018
+%   babak: Provinsi
+%   nomor: '16'
+%   negara: Indonesia
+%   atribusi: OSN-P SD 2018
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-p-sd-2005-2026/kumpulan-soal-osn-tingkat-provinsi-matematika-sd-2005--2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: id
+% asli: content/bank/masuk/2026-12-23-osn-p-sd-2005-2026/asli/osn-p-sd-2018-provinsi-16.txt
+% ---
+\begin{problem}
+Keliling segi delapan beraturan pada gambar di bawah adalah 32 cm, maka luas daerah yang diarsir adalah \ldots
+\begin{center}
+\begin{tikzpicture}[scale=1, line join=round]
+        \def\R{2}
+        \foreach \i in {1,...,8} {
+            \coordinate (V\i) at ({112.5 - \i*45}:\R);
+        }
+        \coordinate (I) at (V1 |- V3);
+        \fill[gray!50] (V6) -- (V1) -- (V2) -- (V3) -- cycle;
+        \draw[semithick] (V6) -- (V1);
+        \draw[semithick] (V6) -- (V3);
+        \draw[semithick] (V1) -- (I);
+        \draw[thick] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- (V6) -- (V7) -- (V8) -- cycle;
+    \end{tikzpicture}
+\end{center}
+\end{problem}

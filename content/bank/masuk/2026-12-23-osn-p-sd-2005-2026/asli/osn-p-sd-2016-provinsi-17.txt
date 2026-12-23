@@ -1,0 +1,14 @@
+(OSP 2016) Diketahui peta jalan sebagai berikut.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.8]
+%     \draw (0,0) grid (2,2);
+%     \draw (2,2) grid (4,4);
+%     \node[below left] at (0,0) {A};
+%     \node[left] at (2,2) {B};
+%     \node[above right] at (4,4) {C};
+% \end{tikzpicture}
+
+Bila semua ruas jalan panjangnya sama, maka banyaknya lintasan terpendek dari A ke C adalah $\cdots$
+  \vspace{1cm}

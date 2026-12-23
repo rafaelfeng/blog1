@@ -1,0 +1,21 @@
+(OSP 2011) Pada gambar berikut, ABCD adalah persegi. P, Q, R, dan S adalah titik tengah dari AB, BC, CD dan DA berurutan. Tentukan perbandingan dari daerah yang diarsir dan yang tidak diarsir!
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=1.1]
+%     \draw[thick] (0,0) rectangle (5,5);
+%     \draw[thick] (0,5) -- (2.5,0);
+%     \draw[thick] (5,5) -- (0,2.5);
+%     \draw[thick] (5,0) -- (2.5,5);
+%     \draw[thick] (0,0) -- (5,2.5);
+%     \fill[black] (1,3) -- (2,1) -- (4,2) -- (3,4) -- cycle;
+%     \node[above left] at (0,5) {A};
+%     \node[above] at (2.5,5) {P};
+%     \node[above right] at (5,5) {B};
+%     \node[right] at (5,2.5) {Q};
+%     \node[below right] at (5,0) {C};
+%     \node[below] at (2.5,0) {R};
+%     \node[below left] at (0,0) {D};
+%     \node[left] at (0,2.5) {S};
+% \end{tikzpicture}
+  \vspace{1cm}

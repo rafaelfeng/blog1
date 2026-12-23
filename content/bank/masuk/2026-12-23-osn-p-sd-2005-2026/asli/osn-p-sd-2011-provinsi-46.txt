@@ -1,0 +1,15 @@
+(OSP 2011) Tiga lingkaran identik dengan jari-jari 6 cm saling bersinggungan satu sama lain. Persegi panjang $ABCD$ dibentuk mengikuti aturan bahwa garis $AB$ menyinggung dua lingkaran, sedangkan sisi-sisi yang lainnya hanya menyentuh satu lingkaran. Hitunglah luas persegi panjang $ABCD$ ?
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.35]
+%         \draw[thick] (0,0) rectangle (24,22.39);
+%         \draw[thick] (6,6) circle (6);
+%         \draw[thick] (18,6) circle (6);
+%         \draw[thick] (12,16.39) circle (6);
+%         \node[below left] at (0,0) {A};
+%         \node[below right] at (24,0) {B};
+%         \node[above right] at (24,22.39) {C};
+%         \node[above left] at (0,22.39) {D};
+%     \end{tikzpicture}
+  \vspace{1cm}

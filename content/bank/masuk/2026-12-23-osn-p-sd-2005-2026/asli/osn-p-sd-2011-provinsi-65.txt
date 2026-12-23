@@ -1,0 +1,20 @@
+(OSP 2011) Perhatikan gambar berikut ini.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.7]
+%     \draw[thick] (0,0) grid (4,5);
+%     \fill[black!75] (0,5) -- (1,5) -- (1,4) -- cycle;
+%     \fill[black!75] (2,5) -- (3,5) -- (3,4) -- cycle;
+%     \fill[black!75] (2,4) -- (2,3) -- (1,3) -- cycle;
+%     \fill[black!75] (4,4) -- (4,3) -- (3,3) -- cycle;
+%     \fill[black!75] (0,3) -- (1,3) -- (1,2) -- cycle;
+%     \fill[black!75] (2,3) -- (3,3) -- (3,2) -- cycle;
+%     \fill[black!75] (1,2) -- (2,2) -- (2,1) -- cycle;
+%     \fill[black!75] (3,2) -- (4,2) -- (4,1) -- cycle;
+%     \fill[black!75] (0,1) -- (1,1) -- (1,0) -- cycle;
+%     \fill[black!75] (2,1) -- (3,1) -- (3,0) -- cycle;
+% \end{tikzpicture}
+
+Perbandingan daerah berwarna gelap dengan daerah yang terang adalah $\ldots$.
+  \vspace{1cm}

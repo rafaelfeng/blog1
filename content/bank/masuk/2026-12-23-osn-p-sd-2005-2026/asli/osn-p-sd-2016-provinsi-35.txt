@@ -1,0 +1,36 @@
+(OSP 2016) Pada gambar di samping, segitiga siku-siku $ABC$ dengan lingkaran di dalamnya yang berpusat di $O$. Jika $R$, $S$, dan $T$ adalah tiga titik pada segitiga yang menyinggung lingkaran, maka nilai dari $x^\circ + y^\circ$ adalah ....
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.55]
+%     \coordinate (A) at (0,3.2);
+%     \coordinate (C) at (-4.8,0);
+%     \coordinate (B) at (2.13,0);
+%     \coordinate (O) at (-0.371,1.037);
+%     \coordinate (R) at (-1.115,2.458);
+%     \coordinate (S) at (0.745,2.081);
+%     \coordinate (T) at (-0.371,0);
+%     \draw (A) -- (C) -- (B) -- cycle;
+%     \draw (O) circle (1.037);
+%     \draw (O) -- (R);
+%     \draw (O) -- (S);
+%     \draw (O) -- (T);
+%     \draw (A) +(-0.35,0) -- +(0,0) -- +(0,-0.35);
+%     \draw[->] (O) +(123:0.55) arc (123:270:0.55);
+%     \draw[->] (O) +(270:0.75) arc (270:393:0.75);
+%     \node[left] at (-1.3,1.4) {$x^\circ$};
+%     \node[right] at (0.55,0.75) {$y^\circ$};
+%     \node[above] at (A) {A};
+%     \node[left] at (R) {R};
+%     \node[right] at (S) {S};
+%     \node[below] at (T) {T};
+%     \node[left] at (C) {C};
+%     \node[right] at (B) {B};
+%     \node[above right] at (O) {O};
+% \end{tikzpicture}
+  \begin{enumerate}[label=\alph*.]
+    \item 180
+    \item 210
+    \item 240
+    \item 270
+  \end{enumerate}

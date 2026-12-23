@@ -1,0 +1,26 @@
+(OSP 2026) Perhatikan persegi panjang $ABCD$ berikut. Terdapat dua garis lurus yang berpotongan di titik $H$, yaitu garis $DF$ dan garis $EG$ (dengan $E$ dan $F$ pada sisi $AB$). Jika sudut-sudut yang bertolak belakang di titik $H$ diketahui memenuhi persamaan $\angle FEH = (2x + 20)^\circ$ dan $\angle HGD = (3x + 5)^\circ$, berapa besar $\angle FDA$?
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.8]
+%         \coordinate (D) at (0,3);
+%         \coordinate (C) at (6,3);
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (6,0);
+%         \coordinate (F) at (4,0);
+%         \coordinate (E) at (2.5,0);
+%         \coordinate (G) at (4.6,3);
+%         \draw[thick] (D) -- (C) -- (B) -- (A) -- cycle;
+%         \draw[thick] (D) -- (F);
+%         \draw[thick] (1.8,-0.8) -- (5.2,3.8);
+%         \coordinate (H) at (2.97,0.78);
+%         \fill (H) circle (1.5pt) node[above right] {$H$};
+%         \node[left] at (D) {D};
+%         \node[right] at (C) {C};
+%         \node[left] at (A) {A};
+%         \node[right] at (B) {B};
+%         \node[below] at (E) {E};
+%         \node[below] at (F) {F};
+%         \node at (0.45,2.6) {$?$};
+%     \end{tikzpicture}
+  \vspace{1cm}

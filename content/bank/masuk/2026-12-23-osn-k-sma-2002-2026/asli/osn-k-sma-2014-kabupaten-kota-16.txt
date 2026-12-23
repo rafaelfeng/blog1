@@ -1,0 +1,15 @@
+(OSK 2014) Diberikan persegi $ABCD$ dengan panjang sisi 1 satuan. Titik $E$ dan $F$ berturut-turut berada pada sisi $BC$ dan $CD$ sehingga $AEF$ samasisi. Dibuat pula persegi yang melewati $B$ yang sisi-sisinya sejajar dengan $ABCD$ dengan salah satu titik sudutnya berada pada ruas garis $AE$, namun bukan $A$ dan bukan $E$. Jika panjang sisi persegi yang lebih kecil adalah $\frac{a-\sqrt{b}}{c}$ dengan $a, b, c$ bilangan bulat positif dan $b$ tidak habis dibagi suatu bilangan kuadrat sempurna lebih dari 1, maka nilai $a+b+c$ adalah \dots
+
+% \begin{tikzpicture}[scale=1.4]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (2,0);
+% \coordinate (C) at (2,2);
+% \coordinate (D) at (0,2);
+% \coordinate (E) at (2,{2*(2-sqrt(3))});
+% \coordinate (F) at ({2*(2-sqrt(3))},2);
+% \draw (A)--(B)--(C)--(D)--cycle;
+% \draw (A)--(E)--(F)--cycle;
+% \draw (B) rectangle ({2-2*(2-sqrt(3))/(3-sqrt(3))},{2*(2-sqrt(3))/(3-sqrt(3))});
+% \foreach \pt/\lab/\pos in {A/$A$/below left,B/$B$/below right,C/$C$/above right,D/$D$/above left,E/$E$/right,F/$F$/above} {\fill (\pt) circle (1pt); \node[\pos] at (\pt) {\lab};}
+% \end{tikzpicture}
+  \vspace{1cm}

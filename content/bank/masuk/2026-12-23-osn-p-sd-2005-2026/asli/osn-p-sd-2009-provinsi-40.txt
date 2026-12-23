@@ -1,0 +1,15 @@
+(OSP 2009) What is the area of the smallest square inside the square?
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.11]
+%     \draw[thick] (-16,-16) rectangle (16,16);
+%     \node[left] at (-16,0) {32 cm};
+%     \draw[thick] (-16,0) -- (0,16) -- (16,0) -- (0,-16) -- cycle;
+%     \draw[thick] (-8,-8) rectangle (8,8);
+%     \draw[thick] (-8,0) -- (0,8) -- (8,0) -- (0,-8) -- cycle;
+%     \draw[thick] (-4,-4) rectangle (4,4);
+%     \draw[thick] (-4,0) -- (0,4) -- (4,0) -- (0,-4) -- cycle;
+%     \fill[green!70!black] (-2,-2) rectangle (2,2);
+% \end{tikzpicture}
+  \vspace{1cm}

@@ -1,0 +1,40 @@
+% ---
+% id: osn-p-sd-2008-provinsi-26
+% status: terbit
+% sumber:
+%   label: OSN-P SD 2008 Provinsi/26
+%   kompetisi: OSN-P SD
+%   tahun: 2008
+%   babak: Provinsi
+%   nomor: '26'
+%   negara: Indonesia
+%   atribusi: OSN-P SD 2008
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-p-sd-2005-2026/kumpulan-soal-osn-tingkat-provinsi-matematika-sd-2005--2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: id
+% asli: content/bank/masuk/2026-12-23-osn-p-sd-2005-2026/asli/osn-p-sd-2008-provinsi-26.txt
+% catatan: Pada gambar naskah kedua lingkaran berjari-jari 4 cm saling tumpang tindih; digeser sehingga hanya bersinggungan.
+% ---
+\begin{problem}
+Lingkaran pada gambar di samping memiliki jari-jari 6 cm, 4 cm, 4 cm, dan 2 cm. Jika A ialah luas daerah yang diarsir di dalam lingkaran paling besar dan B ialah luas daerah yang diarsir di luar lingkaran paling besar, maka berapakah A : B?
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+    \fill[gray!50] (0,0) circle (6);
+    \fill[gray!50] (-4,4) circle (4);
+    \fill[gray!50] (4,4) circle (4);
+    \fill[gray!50] (0,-5.5) circle (2);
+    \begin{scope}
+        \clip (0,0) circle (6);
+        \fill[white] (-4,4) circle (4);
+        \fill[white] (4,4) circle (4);
+        \fill[white] (0,-5.5) circle (2);
+    \end{scope}
+    \draw[thick] (0,0) circle (6);
+    \draw[thick] (-4,4) circle (4);
+    \draw[thick] (4,4) circle (4);
+    \draw[thick] (0,-5.5) circle (2);
+\end{tikzpicture}
+\end{center}
+\end{problem}

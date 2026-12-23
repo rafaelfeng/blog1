@@ -1,0 +1,11 @@
+(OSP 2009) Two circles, each with radius 10 cm, are placed so they are tangent to each other on a straight line. A smaller circle is nestled between them so that it is tangent to the larger circles and the line. The radius, in centimeters, of the smaller circle is $\ldots$.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.25]
+%     \draw[thick] (-10,10) circle (10);
+%     \draw[thick] (10,10) circle (10);
+%     \draw[thick] (0,2.5) circle (2.5);
+%     \draw[thick] (-22,0) -- (22,0);
+% \end{tikzpicture}
+  \vspace{1cm}

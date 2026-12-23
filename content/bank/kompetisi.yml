@@ -141,7 +141,16 @@
   judul: "Soal OSN tingkat Kabupaten/Kota Matematika SMA {tahun}"
   negara: Indonesia
   jenis: isian
-  tingkat: { "1-10": 1, "11-20": 2, "*": 2 }
+  # soal 2002-2026 diunggah menurut topik, jadi nomornya bukan urutan kesulitan
+  tingkat: { "*": 2 }
+- kode: OSN-P SD
+  jenjang: SD
+  nama: "OSP: Olimpiade Sains tingkat Provinsi, matematika SD"
+  alias: [OSN-P SD, OSP SD, KSN-P SD, OSN Provinsi SD]
+  judul: "Soal OSN tingkat Provinsi Matematika SD {tahun}"
+  negara: Indonesia
+  jenis: isian
+  tingkat: { "*": 1 }
 - kode: Indonesian TST
   jenjang: SMA
   nama: Seleksi Tim Olimpiade Matematika Indonesia (TST)

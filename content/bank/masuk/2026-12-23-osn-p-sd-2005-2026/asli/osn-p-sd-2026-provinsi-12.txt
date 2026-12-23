@@ -1,0 +1,19 @@
+(OSP 2026) Perhatikan gambar berikut. Terdapat sebuah persegi dengan panjang sisi 243. Di dalamnya digambar persegi kedua dengan menghubungkan titik-titik pada sisi persegi pertama sedemikian rupa sehingga membagi sisi tersebut dengan perbandingan $1 : 2$. Proses ini dilanjutkan dengan pola yang sama hingga terbentuk 6 persegi. Berapa total luas 6 persegi pertama?
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.5]
+%         \draw[thick] (0,0) rectangle (9,9);
+%         \node[above] at (3,9) {1};
+%         \node[above] at (7.5,9) {2};
+%         \node[left] at (0,6) {2};
+%         \node[left] at (0,1.5) {1};
+%         \node[below] at (3,0) {2};
+%         \node[below] at (7.5,0) {1};
+%         \node[right] at (9,6) {1};
+%         \node[right] at (9,1.5) {2};
+%         \draw[thick] (3,0) -- (9,3) -- (6,9) -- (0,6) -- cycle;
+%         \draw (7,2.1) -- (7.5,7) -- (2.8,7.6) -- (2,2.9) -- cycle;
+%         \draw (6.2,3.4) -- (5.9,6.3) -- (3.2,6) -- (3.4,3.2) -- cycle;
+%     \end{tikzpicture}
+  \vspace{1cm}

@@ -1,0 +1,10 @@
+(OSP 2009) How many triangles can be drawn using the points in the diagram as vertices?
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.7]
+%     \fill (1,0) circle (3pt);
+%     \foreach \x in {0,...,4} {\fill (\x,-1) circle (3pt);}
+%     \foreach \y in {-2,-3,-4} {\fill (1,\y) circle (3pt);}
+% \end{tikzpicture}
+  \vspace{1cm}

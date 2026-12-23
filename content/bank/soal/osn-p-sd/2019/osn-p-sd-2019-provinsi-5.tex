@@ -1,0 +1,39 @@
+% ---
+% id: osn-p-sd-2019-provinsi-5
+% status: terbit
+% sumber:
+%   label: OSN-P SD 2019 Provinsi/5
+%   kompetisi: OSN-P SD
+%   tahun: 2019
+%   babak: Provinsi
+%   nomor: '5'
+%   negara: Indonesia
+%   atribusi: OSN-P SD 2019
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-p-sd-2005-2026/kumpulan-soal-osn-tingkat-provinsi-matematika-sd-2005--2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: id
+% asli: content/bank/masuk/2026-12-23-osn-p-sd-2005-2026/asli/osn-p-sd-2019-provinsi-5.txt
+% ---
+\begin{problem}
+Toko beras ``NINDITA'' mampu menjual beras dalam setahun sebagai berikut:
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+        \node at (7.5,10.5) {Data Penjualan};
+        \draw[->] (0,0) -- (0,10);
+        \draw[->] (0,0) -- (15.5,0);
+        \foreach \y in {0,5,10,15,20,25,30} {
+            \draw (0,\y/3) -- (-0.15,\y/3);
+            \node[left, font=\small] at (-0.15,\y/3) {\y};
+        }
+        \foreach \i/\m/\v in {1/Jan/10, 2/Feb/14, 3/Maret/18, 4/Apr/20, 5/Mei/14, 6/Jun/15, 7/Jul/17, 8/Agt/20, 9/Sep/22, 10/Okt/26, 11/Nop/18, 12/Des/22} {
+            \fill[black!80] (\i*1.2-0.3,0) rectangle (\i*1.2+0.3,\v/3);
+            \node[above, font=\scriptsize] at (\i*1.2,\v/3) {\v};
+            \node[below, font=\scriptsize] at (\i*1.2,0) {\m};
+        }
+    \end{tikzpicture}
+\end{center}
+
+Peningkatan persentase terbesar terjadi pada dua bulan berurutan yaitu \ldots
+\end{problem}

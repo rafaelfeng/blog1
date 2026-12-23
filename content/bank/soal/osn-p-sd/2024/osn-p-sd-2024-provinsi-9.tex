@@ -1,0 +1,44 @@
+% ---
+% id: osn-p-sd-2024-provinsi-9
+% status: terbit
+% sumber:
+%   label: OSN-P SD 2024 Provinsi/9
+%   kompetisi: OSN-P SD
+%   tahun: 2024
+%   babak: Provinsi
+%   nomor: '9'
+%   negara: Indonesia
+%   atribusi: OSN-P SD 2024
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-p-sd-2005-2026/kumpulan-soal-osn-tingkat-provinsi-matematika-sd-2005--2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: id
+% asli: content/bank/masuk/2026-12-23-osn-p-sd-2005-2026/asli/osn-p-sd-2024-provinsi-9.txt
+% ---
+\begin{problem}
+Perhatikan gambar berikut. Jika diketahui luas segitiga $ABC$ adalah 578 satuan luas, maka panjang $AD$ adalah \ldots{} satuan panjang.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+        \coordinate (B) at (0,0);
+        \coordinate (C) at (3,0);
+        \coordinate (D) at (5.2,0);
+        \coordinate (A) at (0,3.5);
+        \draw[thick] (A) -- (B) -- (D);
+        \draw[thick] (A) -- (C);
+        \draw[thick] (A) -- (D);
+        \draw (0,0.35) -- (0.35,0.35) -- (0.35,0);
+        \draw (C) ++(180:0.55) arc[start angle=180,end angle=145,radius=0.55];
+        \draw (D) ++(180:0.6) arc[start angle=180,end angle=150,radius=0.6];
+        \foreach \p in {A,B,C,D} {
+            \fill (\p) circle (2pt);
+        }
+        \node[above] at (A) {$A$};
+        \node[below left] at (B) {$B$};
+        \node[below] at (C) {$C$};
+        \node[right] at (D) {$D$};
+        \node at (2.15,0.42) {$45^\circ$};
+        \node at (4.45,0.35) {$30^\circ$};
+    \end{tikzpicture}
+\end{center}
+\end{problem}

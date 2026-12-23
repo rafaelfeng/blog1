@@ -1,0 +1,17 @@
+(OSP 2016) $ABCD$ merupakan sebuah persegi. Busur lingkaran yang berpusat di $D$ dan $B$ dilukiskan dari $A$ ke $C$. Diagonal $BD$ memotong busur lingkaran tersebut berturut-turut di $X$ dan $Y$. Jika $XY = 12 - 6\sqrt{2}$ berapakah luas persegi $ABCD$?
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.12]
+%     \draw (0,0) rectangle (20,20);
+%     \draw (0,20) arc (90:0:20);
+%     \draw (20,20) arc (180:270:20);
+%     \draw (0,0) -- (20,20);
+%     \node[left] at (5.9,5.9) {$X$};
+%     \node[right] at (14.1,14.1) {$Y$};
+%     \node[above left] at (0,20) {A};
+%     \node[above right] at (20,20) {B};
+%     \node[below right] at (20,0) {C};
+%     \node[below left] at (0,0) {D};
+% \end{tikzpicture}
+  \vspace{1cm}

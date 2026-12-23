@@ -1,0 +1,13 @@
+(OSP 2008) The 14 digits in a credit card number are to be written in the boxes below.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.55]
+%     \foreach \i in {0,...,13} {\draw (\i,0) rectangle (\i+1,1);}
+%     \node at (3.5,0.5) {9};
+%     \node at (7.5,0.5) {$x$};
+%     \node at (11.5,0.5) {7};
+% \end{tikzpicture}
+
+If the sum of any three consecutive digits is 22, the value of $x$ is $\ldots$.
+  \vspace{1cm}

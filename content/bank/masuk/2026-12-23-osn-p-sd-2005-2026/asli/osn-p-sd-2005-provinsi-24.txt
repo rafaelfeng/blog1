@@ -1,0 +1,12 @@
+(OSP 2005) Jarak mendatar dan tegak di antara dua titik yang berdekatan pada gambar berikut adalah 1 satuan. Tentukan luas segitiga ABC pada gambar berikut.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.9]
+% \foreach \x in {0,...,4} \foreach \y in {0,...,3} \fill (\x,\y) circle (2pt);
+% \draw[thick] (0,1) -- (4,0) -- (3,3) -- cycle;
+% \node[left] at (0,1) {A};
+% \node[right] at (4,0) {B};
+% \node[above] at (3,3) {C};
+% \end{tikzpicture}
+  \vspace{1cm}

@@ -1,0 +1,22 @@
+(OSP 2010) The figure above AD = 4, AB = 3 and CD = 9. The area of triangle AEC is $\ldots$.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.5]
+%     \coordinate (C) at (0,0);
+%     \coordinate (D) at (9,0);
+%     \coordinate (A) at (9,4);
+%     \coordinate (B) at (12,4);
+%     \coordinate (E) at (9,3);
+%     \draw[thick] (C) -- (D) -- (A) -- (B);
+%     \draw[thick] (C) -- (B);
+%     \draw[thick] (C) -- (E);
+%     \draw (9,0.6) -- (8.4,0.6) -- (8.4,0);
+%     \draw (9,4) -- (9,3.4) -- (9.6,3.4);
+%     \node[below left] at (C) {C};
+%     \node[below] at (D) {D};
+%     \node[above left] at (A) {A};
+%     \node[above right] at (B) {B};
+%     \node[right] at (E) {E};
+% \end{tikzpicture}
+  \vspace{1cm}

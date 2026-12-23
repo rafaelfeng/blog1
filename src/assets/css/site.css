@@ -223,7 +223,8 @@ ol.list-paren.list-roman > li::before { content: "(" counter(li, lower-roman) ")
 ol.list-paren.list-Alpha > li::before { content: "(" counter(li, upper-alpha) ")"; position: absolute; left: -2em; }
 li.has-label { list-style: none; }
 li.has-label > .li-label { font-weight: 700; margin-left: -1.6em; display: inline-block; min-width: 1.6em; }
-.tex-table { border-collapse: collapse; margin: 10px auto; }
+/* a wide table scrolls inside its own box on a phone */
+.tex-table { border-collapse: collapse; margin: 10px auto; display: block; width: fit-content; max-width: 100%; overflow-x: auto; }
 .tex-table td { border: 1px solid var(--line); padding: 4px 10px; }
 
 .choices { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 8px; }

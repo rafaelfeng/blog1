@@ -1,0 +1,37 @@
+(OSK 2025) Perhatikan gambar berikut.
+
+% \begin{tikzpicture}[scale=0.85]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (6.8,0);
+% \coordinate (C) at (6.8,2.7);
+% \coordinate (D) at (0,2.7);
+% \coordinate (E) at (1.4,0);
+% \coordinate (F) at (5.4,0);
+% \coordinate (G) at (5.4,2.7);
+% \coordinate (H) at (1.4,2.7);
+% \fill[red!25] (3.4,1.7) -- (4.1,1.35) -- (3.4,1.0) -- (2.7,1.35) -- cycle;
+% \draw (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw (A) -- (G);
+% \draw (C) -- (E);
+% \draw (D) -- (F);
+% \draw (H) -- (B);
+% \fill (A) circle (2pt);
+% \fill (B) circle (2pt);
+% \fill (C) circle (2pt);
+% \fill (D) circle (2pt);
+% \fill (E) circle (2pt);
+% \fill (F) circle (2pt);
+% \fill (G) circle (2pt);
+% \fill (H) circle (2pt);
+% \node[below] at (A) {A};
+% \node[below] at (E) {E};
+% \node[below] at (F) {F};
+% \node[below] at (B) {B};
+% \node[above] at (D) {D};
+% \node[above] at (H) {H};
+% \node[above] at (G) {G};
+% \node[above] at (C) {C};
+% \end{tikzpicture}
+
+Diketahui persegi panjang $ABCD$ dengan titik $E, F$ pada $AB$ dan $G, H$ pada $BC$ sehingga $AF=BE=DG=CH=54$. Jika $AB=68$ dan $AD=27$, maka luas daerah yang dibatasi oleh $AG, CE, BF,$ dan $DH$ adalah \dots
+  \vspace{1cm}

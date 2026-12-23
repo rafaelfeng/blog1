@@ -1,0 +1,16 @@
+(OSP 2011) The perimeter of figure below is 304 cm. Find the area.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.28]
+%     \draw[thick] (0,0) -- (12,0) -- (12,-2) -- (20,-2) -- (20,6) -- (14,6) -- (14,16) -- (8,16) -- (8,10) -- (0,10) -- cycle;
+%     \node[above] at (11,16) {6a};
+%     \node[left] at (8,13) {6a};
+%     \node[above] at (4,10) {8a};
+%     \node[left] at (0,5) {10a};
+%     \node[right] at (14,11) {10a};
+%     \node[above] at (17,6) {6a};
+%     \node[right] at (20,2) {8a};
+%     \node[below] at (6,0) {12a};
+% \end{tikzpicture}
+  \vspace{1cm}

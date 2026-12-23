@@ -1,0 +1,35 @@
+% ---
+% id: osn-k-sma-2014-kabupaten-kota-16
+% status: terbit
+% sumber:
+%   label: OSN-K SMA 2014 Kabupaten/Kota/16
+%   kompetisi: OSN-K SMA
+%   tahun: 2014
+%   babak: Kabupaten/Kota
+%   nomor: '16'
+%   negara: Indonesia
+%   atribusi: OSN-K SMA 2014
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-k-sma-2002-2026/kumpulan-soal-osn-k-matematika-sma-2002-2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: id
+% asli: content/bank/masuk/2026-12-23-osn-k-sma-2002-2026/asli/osn-k-sma-2014-kabupaten-kota-16.txt
+% ---
+\begin{problem}
+Diberikan persegi $ABCD$ dengan panjang sisi 1 satuan. Titik $E$ dan $F$ berturut-turut berada pada sisi $BC$ dan $CD$ sehingga $AEF$ samasisi. Dibuat pula persegi yang melewati $B$ yang sisi-sisinya sejajar dengan $ABCD$ dengan salah satu titik sudutnya berada pada ruas garis $AE$, namun bukan $A$ dan bukan $E$. Jika panjang sisi persegi yang lebih kecil adalah $\frac{a-\sqrt{b}}{c}$ dengan $a, b, c$ bilangan bulat positif dan $b$ tidak habis dibagi suatu bilangan kuadrat sempurna lebih dari 1, maka nilai $a+b+c$ adalah \ldots
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2,0);
+\coordinate (C) at (2,2);
+\coordinate (D) at (0,2);
+\coordinate (E) at (2,{2*(2-sqrt(3))});
+\coordinate (F) at ({2*(2-sqrt(3))},2);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (A)--(E)--(F)--cycle;
+\draw (B) rectangle ({2-2*(2-sqrt(3))/(3-sqrt(3))},{2*(2-sqrt(3))/(3-sqrt(3))});
+\foreach \pt/\lab/\pos in {A/$A$/below left,B/$B$/below right,C/$C$/above right,D/$D$/above left,E/$E$/right,F/$F$/above} {\fill (\pt) circle (1pt); \node[\pos] at (\pt) {\lab};}
+\end{tikzpicture}
+\end{center}
+\end{problem}

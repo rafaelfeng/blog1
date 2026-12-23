@@ -1,0 +1,45 @@
+(OSP 2017) Berikut ini adalah grafik data siswa kelas III dan siswa kelas VI sekolah dasar 02 Sukasari yang menggunakan angkutan atau jalan kaki ke sekolah.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.55]
+%         \begin{scope}[shift={(0,0)}]
+%             \node at (2.75,6.8) {Siswa Kelas III};
+%             \draw[->] (0,0) -- (0,6.5);
+%             \draw[->] (0,0) -- (5.5,0);
+%             \foreach \y in {0,2,4,6,8,10,12} {
+%                 \draw (0,\y/2) -- (-0.1,\y/2);
+%                 \node[left, font=\small] at (-0.1,\y/2) {\y};
+%             }
+%             \node[rotate=90, font=\small] at (-0.9,3) {Jumlah Siswa};
+%             \fill[gray] (0.5,0) rectangle (1.25,2.5);
+%             \fill[gray] (1.75,0) rectangle (2.5,5);
+%             \fill[gray] (3,0) rectangle (3.75,2.5);
+%             \fill[gray] (4.25,0) rectangle (5,5);
+%             \node[font=\scriptsize] at (0.875,-0.4) {Jalan Kaki};
+%             \node[font=\scriptsize] at (2.125,-0.4) {Sepeda};
+%             \node[font=\scriptsize] at (3.375,-0.4) {Mobil};
+%             \node[font=\scriptsize] at (4.625,-0.4) {Bus};
+%         \end{scope}
+%         \begin{scope}[shift={(8,0)}]
+%             \node at (2.75,6.8) {Siswa Kelas VI};
+%             \draw[->] (0,0) -- (0,6.5);
+%             \draw[->] (0,0) -- (5.5,0);
+%             \foreach \y in {0,2,4,6,8,10,12} {
+%                 \draw (0,\y/2) -- (-0.1,\y/2);
+%                 \node[left, font=\small] at (-0.1,\y/2) {\y};
+%             }
+%             \node[rotate=90, font=\small] at (-0.9,3) {Jumlah Siswa};
+%             \fill[gray] (0.5,0) rectangle (1.25,2.5);
+%             \fill[gray] (1.75,0) rectangle (2.5,3.5);
+%             \fill[gray] (3,0) rectangle (3.75,5.5);
+%             \fill[gray] (4.25,0) rectangle (5,3.5);
+%             \node[font=\scriptsize] at (0.875,-0.4) {Jalan Kaki};
+%             \node[font=\scriptsize] at (2.125,-0.4) {Sepeda};
+%             \node[font=\scriptsize] at (3.375,-0.4) {Mobil};
+%             \node[font=\scriptsize] at (4.625,-0.4) {Bus};
+%         \end{scope}
+%     \end{tikzpicture}
+
+Persentase jumlah siswa yang naik sepeda dari jumlah seluruh siswa kelas III dan VI adalah ....
+  \vspace{1cm}

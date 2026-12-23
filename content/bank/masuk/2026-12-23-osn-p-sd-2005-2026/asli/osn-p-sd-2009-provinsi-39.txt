@@ -1,0 +1,18 @@
+(OSP 2009) Panjang sisi dari segitiga PQR adalah PQ=5, QR=3 dan RP=4. Garis bagi sudut P dan Q berpotongan di titik I. Berapa luas dari segitiga PQI?
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.8]
+%     \coordinate (P) at (0,0);
+%     \coordinate (Q) at (5,0);
+%     \coordinate (R) at (3.2,2.4);
+%     \draw[thick] (P) -- (Q) -- (R) -- cycle;
+%     \coordinate (I) at (3,1);
+%     \draw[thick] (P) -- (I);
+%     \draw[thick] (Q) -- (I);
+%     \node[below left] at (P) {P};
+%     \node[below right] at (Q) {Q};
+%     \node[above] at (R) {R};
+%     \node[below] at (I) {I};
+% \end{tikzpicture}
+  \vspace{1cm}

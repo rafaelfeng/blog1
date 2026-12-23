@@ -1,0 +1,23 @@
+(OSP 2009) In ABC, D is the midpoint of AB, E is the midpoint of BC and F is the midpoint of BE. If the area of DCF is 21 cm$^2$, find the area of ABC.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.8]
+%     \coordinate (A) at (1,4);
+%     \coordinate (B) at (0,0);
+%     \coordinate (C) at (6,0);
+%     \draw[thick] (A) -- (B) -- (C) -- cycle;
+%     \coordinate (D) at (0.5,2);
+%     \coordinate (E) at (3,0);
+%     \coordinate (F) at (1.5,0);
+%     \draw[thick] (D) -- (C);
+%     \draw[thick] (D) -- (E);
+%     \draw[thick] (D) -- (F);
+%     \node[above] at (A) {A};
+%     \node[below left] at (B) {B};
+%     \node[below right] at (C) {C};
+%     \node[left] at (D) {D};
+%     \node[below] at (F) {F};
+%     \node[below] at (E) {E};
+% \end{tikzpicture}
+  \vspace{1cm}

@@ -1,0 +1,19 @@
+(OSP 2010) Perhatikan daerah lingkaran di bawah ini, masing-masing lingkaran kecil memiliki jari-jari $r$, saling bersinggungan satu dengan yang lain demikian juga dengan lingkaran besar. Tentukan perbandingan luas satu lingkaran kecil yang diarsir dengan daerah lingkaran besar yang diarsir.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.6]
+%     \fill[white] (0,0) circle (3);
+%     \fill[gray!50] (0,2) circle (1);
+%     \fill[white] (-2,0) circle (1);
+%     \fill[white] (0,0) circle (1);
+%     \fill[white] (2,0) circle (1);
+%     \fill[white] (0,-2) circle (1);
+%     \draw[thick] (0,0) circle (3);
+%     \draw[thick] (0,2) circle (1);
+%     \draw[thick] (-2,0) circle (1);
+%     \draw[thick] (0,0) circle (1);
+%     \draw[thick] (2,0) circle (1);
+%     \draw[thick] (0,-2) circle (1);
+% \end{tikzpicture}
+  \vspace{1cm}

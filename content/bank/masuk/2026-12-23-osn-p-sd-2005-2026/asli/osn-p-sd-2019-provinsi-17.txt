@@ -1,0 +1,20 @@
+(OSP 2019) In this figure $ABC$ is equilateral triangle. Sides $AC$ and $BC$ are divided into three congruent segments. If area of $ABC$ is $36 \text{ cm}^2$ then evaluate the shaded area in this figure.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.9]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (6,0);
+%         \coordinate (C) at (3,5.196);
+%         \coordinate (P) at (4,3.464);
+%         \coordinate (Q) at (1,1.732);
+%         \fill[gray!60] (A) -- (B) -- (P) -- (Q) -- cycle;
+%         \draw[thick] (A) -- (B) -- (C) -- cycle;
+%         \foreach \pt in {(1,1.732),(2,3.464),(5,1.732),(4,3.464)} {
+%             \fill \pt circle (2.5pt);
+%         }
+%         \node[below left] at (A) {A};
+%         \node[below right] at (B) {B};
+%         \node[above] at (C) {C};
+%     \end{tikzpicture}
+  \vspace{1cm}

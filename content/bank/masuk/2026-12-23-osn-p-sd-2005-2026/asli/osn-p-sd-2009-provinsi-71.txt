@@ -1,0 +1,35 @@
+(OSP 2009) Perhatikan gambar berikut.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.9]
+%     \coordinate (Q) at (0,0);
+%     \coordinate (R) at (7,0);
+%     \coordinate (P) at (6.8,1.45);
+%     \draw[thick] (Q) -- (R);
+%     \draw[thick] (Q) -- (P);
+%     \coordinate (B1) at (1.6,0);
+%     \coordinate (A1) at (1.55,0.35);
+%     \coordinate (B2) at (3.05,0);
+%     \coordinate (A2) at (3.0,0.68);
+%     \coordinate (B3) at (4.5,0);
+%     \coordinate (A3) at (4.4,1.0);
+%     \draw[thick] (B1) -- (A1) -- (B2) -- (A2) -- (B3) -- (A3);
+%     \draw (1.35,0.1) -- (1.5,0.24);
+%     \draw (1.42,0.05) -- (1.57,0.19);
+%     \draw (2.2,0.2) -- (2.35,0.3);
+%     \draw (2.27,0.14) -- (2.42,0.24);
+%     \draw (2.8,0.1) -- (2.86,0.3);
+%     \draw (2.93,0.1) -- (2.99,0.3);
+%     \draw (3.7,0.32) -- (3.63,0.52);
+%     \draw (3.83,0.32) -- (3.76,0.52);
+%     \draw (4.25,0.12) -- (4.31,0.32);
+%     \draw (4.38,0.12) -- (4.44,0.32);
+%     \draw (4.31,0.06) -- (4.37,0.26);
+%     \node[below left] at (Q) {Q};
+%     \node[below right] at (R) {R};
+%     \node[above right] at (P) {P};
+% \end{tikzpicture}
+
+Bila sudut PQR adalah $12^{\circ}$ dan barisan segitiga samakaki pada gambar di atas, maka paling banyak segitiga yang dapat dibuat adalah $\ldots$.
+  \vspace{1cm}

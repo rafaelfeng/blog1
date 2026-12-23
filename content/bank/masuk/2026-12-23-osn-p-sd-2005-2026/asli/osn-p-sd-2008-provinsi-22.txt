@@ -1,0 +1,20 @@
+(OSP 2008) Jika AD $= 10$ cm, garis AD dan BC sejajar, dan jarak AD ke BC ialah 4 cm, berapa jumlah luas daerah keempat segitiga yang diarsir?
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.6]
+%     \draw[thick] (0,0) -- (10,0) -- (8,4) -- (2,4) -- cycle;
+%     \node[below left] at (0,0) {A};
+%     \node[below right] at (10,0) {D};
+%     \node[above left] at (2,4) {B};
+%     \node[above right] at (8,4) {C};
+%     \fill[gray!60] (0,0) -- (2.5,0) -- (2.2,4) -- cycle;
+%     \fill[gray!60] (2.5,0) -- (5.5,0) -- (4.5,4) -- cycle;
+%     \fill[gray!60] (5.5,0) -- (7.5,0) -- (6.3,4) -- cycle;
+%     \fill[gray!60] (7.5,0) -- (10,0) -- (7.8,4) -- cycle;
+%     \draw[thick] (0,0) -- (2.2,4);
+%     \draw[thick] (2.5,0) -- (4.5,4);
+%     \draw[thick] (5.5,0) -- (6.3,4);
+%     \draw[thick] (7.5,0) -- (7.8,4);
+% \end{tikzpicture}
+  \vspace{1cm}

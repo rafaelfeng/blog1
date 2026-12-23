@@ -1,0 +1,30 @@
+(OSP 2019) Perhatikan pola gambar di bawah ini.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.55]
+%         \tikzset{hex/.style={draw=black, thick, fill=gray!30}}
+%         \begin{scope}[shift={(0,0)}]
+%             \draw[hex] (0:1) \foreach \a in {60,120,...,300} { -- (\a:1) } -- cycle;
+%             \node at (0,-1.8) {Pola 1};
+%         \end{scope}
+%         \begin{scope}[shift={(6,0)}]
+%             \foreach \px/\py in {0/0, 1.732/0, 0.866/1.5, -0.866/1.5, -1.732/0, -0.866/-1.5, 0.866/-1.5} {
+%                 \begin{scope}[shift={(\px,\py)}]
+%                     \draw[hex] (0:1) \foreach \a in {60,120,...,300} { -- (\a:1) } -- cycle;
+%                 \end{scope}
+%             }
+%             \node at (0,-3.3) {Pola 2};
+%         \end{scope}
+%         \begin{scope}[shift={(14,0)}]
+%             \foreach \px/\py in {0/0, 1.732/0, 0.866/1.5, -0.866/1.5, -1.732/0, -0.866/-1.5, 0.866/-1.5, 3.464/0, 2.598/1.5, 1.732/3, 0/3, -1.732/3, -2.598/1.5, -3.464/0, -2.598/-1.5, -1.732/-3, 0/-3, 1.732/-3, 2.598/-1.5} {
+%                 \begin{scope}[shift={(\px,\py)}]
+%                     \draw[hex] (0:1) \foreach \a in {60,120,...,300} { -- (\a:1) } -- cycle;
+%                 \end{scope}
+%             }
+%             \node at (0,-4.8) {Pola 3};
+%         \end{scope}
+%     \end{tikzpicture}
+
+Banyaknya segi-6 pada pola 5 adalah ....
+  \vspace{1cm}

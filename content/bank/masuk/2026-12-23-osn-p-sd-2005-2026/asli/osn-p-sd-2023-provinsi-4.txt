@@ -1,0 +1,25 @@
+(OSP 2023) Data pengunjung suatu taman bermain untuk setiap wahana pada hari Sabtu dan Minggu disajikan dalam diagram di samping. Persentase kenaikan tertinggi jumlah pengunjung terjadi pada wahana \dots.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}
+% \begin{axis}[
+%     title={Data Pengunjung Taman Bermain},
+%     xbar,
+%     xlabel={Banyak Pengunjung},
+%     ylabel={Wahana},
+%     symbolic y coords={Kora-kora,Niaga gara,Tornado,Istana Boneka,Halilintar,Kicir-kicir,Bianglala,Ontang-anting},
+%     ytick=data,
+%     nodes near coords,
+%     legend style={at={(0.5,-0.2)},anchor=north,legend columns=-1},
+%     width=11cm,
+%     height=8cm,
+%     bar width=6pt,
+%     xmin=0,xmax=520,
+% ]
+% \addplot[fill=orange!80,draw=orange!80!black] coordinates {(195,Ontang-anting) (315,Bianglala) (255,Kicir-kicir) (200,Halilintar) (475,Istana Boneka) (255,Tornado) (275,Niaga gara) (350,Kora-kora)};
+% \addplot[fill=blue!60,draw=blue!60!black] coordinates {(145,Ontang-anting) (255,Bianglala) (230,Kicir-kicir) (150,Halilintar) (400,Istana Boneka) (200,Tornado) (250,Niaga gara) (300,Kora-kora)};
+% \legend{Minggu,Sabtu}
+% \end{axis}
+% \end{tikzpicture}
+  \vspace{1cm}

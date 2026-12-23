@@ -1,0 +1,36 @@
+% ---
+% id: osn-k-sma-2023-kabupaten-kota-14
+% status: terbit
+% sumber:
+%   label: OSN-K SMA 2023 Kabupaten/Kota/14
+%   kompetisi: OSN-K SMA
+%   tahun: 2023
+%   babak: Kabupaten/Kota
+%   nomor: '14'
+%   negara: Indonesia
+%   atribusi: OSN-K SMA 2023
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-k-sma-2002-2026/kumpulan-soal-osn-k-matematika-sma-2002-2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: id
+% asli: content/bank/masuk/2026-12-23-osn-k-sma-2002-2026/asli/osn-k-sma-2023-kabupaten-kota-14.txt
+% ---
+\begin{problem}
+Diberikan trapesium $ABCD$ dengan $AB=13$, $CD=18$, $AB$ sejajar $CD$, serta besar masing-masing $\angle ADC$ dan $\angle BCD$ kurang dari $90^{\circ}$. Jika $P$ dan $Q$ adalah titik pada sisi $CD$ sehingga $AD=AP$ dan $BC=BQ$, panjang dari $PQ$ adalah \ldots
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+\coordinate (D) at (0,0);
+\coordinate (C) at (18,0);
+\coordinate (A) at (4,4);
+\coordinate (B) at (17,4);
+\coordinate (P) at (8,0);
+\coordinate (Q) at (16,0);
+\draw[thick] (D) -- (C) -- (B) -- (A) -- cycle;
+\draw[thick] (A) -- (P);
+\draw[thick] (B) -- (Q);
+\foreach \pt/\lab/\pos in {D/$D$/below left, C/$C$/below right, A/$A$/above left, B/$B$/above right, P/$P$/below, Q/$Q$/below}
+\node[\pos] at (\pt) {\lab};
+\end{tikzpicture}
+\end{center}
+\end{problem}

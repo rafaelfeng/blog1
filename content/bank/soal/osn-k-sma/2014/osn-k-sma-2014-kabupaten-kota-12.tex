@@ -1,0 +1,37 @@
+% ---
+% id: osn-k-sma-2014-kabupaten-kota-12
+% status: terbit
+% sumber:
+%   label: OSN-K SMA 2014 Kabupaten/Kota/12
+%   kompetisi: OSN-K SMA
+%   tahun: 2014
+%   babak: Kabupaten/Kota
+%   nomor: '12'
+%   negara: Indonesia
+%   atribusi: OSN-K SMA 2014
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-k-sma-2002-2026/kumpulan-soal-osn-k-matematika-sma-2002-2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: id
+% asli: content/bank/masuk/2026-12-23-osn-k-sma-2002-2026/asli/osn-k-sma-2014-kabupaten-kota-12.txt
+% ---
+\begin{problem}
+Garis berat $AD$ pada segitiga $ABC$ memotong garis berat $CF$ di titik $P$, serta perpanjangan $BP$ memotong $AC$ di $E$. Jika diketahui segitiga $ABC$ lancip dan $AB=6$, maka panjang $DE$ adalah \ldots
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (A) at (2.5,4);
+\coordinate (B) at (0,0);
+\coordinate (C) at (5,0);
+\coordinate (D) at (2.5,0);
+\coordinate (F) at (1.25,2);
+\coordinate (E) at (3.75,2);
+\coordinate (P) at (2.5,{4/3});
+\draw (A)--(B)--(C)--cycle;
+\draw (A)--(D);
+\draw (C)--(F);
+\draw (B)--(E);
+\foreach \pt/\lab/\pos in {A/$A$/above,B/$B$/below left,C/$C$/below right,D/$D$/below,F/$F$/left,E/$E$/right,P/$P$/right} {\fill (\pt) circle (1.5pt); \node[\pos] at (\pt) {\lab};}
+\end{tikzpicture}
+\end{center}
+\end{problem}

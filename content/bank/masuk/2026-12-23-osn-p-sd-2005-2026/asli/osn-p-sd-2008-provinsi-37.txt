@@ -1,0 +1,22 @@
+(OSP 2008) At the right is a 3-by-3-by-3 cube. Not all of the cubes are visible. Suppose the entire outside of the cube is painted red including the bottom. How many different 2-by-2-by-2 cubes with exactly 3 red faces can be found in the shown cube?
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.55]
+%     \draw[thick] (0,0) rectangle (3,3);
+%     \draw[thin] (1,0) -- (1,3);
+%     \draw[thin] (2,0) -- (2,3);
+%     \draw[thin] (0,1) -- (3,1);
+%     \draw[thin] (0,2) -- (3,2);
+%     \draw[thick] (0,3) -- (1.4,4.4) -- (4.4,4.4) -- (3,3);
+%     \draw[thin] (1,3) -- (2.4,4.4);
+%     \draw[thin] (2,3) -- (3.4,4.4);
+%     \draw[thin] (0.47,3.47) -- (3.47,3.47);
+%     \draw[thin] (0.93,3.93) -- (3.93,3.93);
+%     \draw[thick] (3,0) -- (4.4,1.4) -- (4.4,4.4);
+%     \draw[thin] (3,1) -- (4.4,2.4);
+%     \draw[thin] (3,2) -- (4.4,3.4);
+%     \draw[thin] (3.47,0.47) -- (3.47,3.47);
+%     \draw[thin] (3.93,0.93) -- (3.93,3.93);
+% \end{tikzpicture}
+  \vspace{1cm}

@@ -1,0 +1,24 @@
+(OSK 2020) Diberikan trapesium siku-siku seperti pada gambar di bawah ini.
+
+% \begin{tikzpicture}[scale=1.3]
+% \coordinate (D) at (0,0);
+% \coordinate (C) at (2,0);
+% \coordinate (B) at (2,{sqrt(3)});
+% \coordinate (A) at (1,{sqrt(3)});
+% \draw (D) -- (A) -- (B) -- (C) -- cycle;
+% \draw (D) -- (B);
+% \draw (0.397,0.868) -- (0.553,0.778);
+% \draw (0.447,0.954) -- (0.603,0.864);
+% \draw (0.9,-0.09) -- (0.9,0.09);
+% \draw (1.1,-0.09) -- (1.1,0.09);
+% \draw (1.75,0) -- (1.75,0.25) -- (2,0.25);
+% \node[above left] at (A) {$A$};
+% \node[above right] at (B) {$B$};
+% \node[below left] at (D) {$D$};
+% \node[below right] at (C) {$C$};
+% \node[above] at (1.5,{sqrt(3)}) {$1$};
+% \node at (1.25,0.78) {$\sqrt{7}$};
+% \end{tikzpicture}
+
+Jika $AB=1$, $BD=\sqrt{7}$ dan $AD=CD$, maka luas trapesium tersebut adalah \dots
+  \vspace{1cm}

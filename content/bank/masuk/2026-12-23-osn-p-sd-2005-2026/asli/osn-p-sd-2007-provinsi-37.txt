@@ -1,0 +1,10 @@
+(OSP 2007) Sebuah paving blok berbentuk segi enam yang bagian dalamnya pun berbentuk segi enam pula (lihat gambar). Tentukan perbandingan luas segi enam kecil dengan luas segi enam besar!
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.8]
+%     \draw[thick] (0:2) \foreach \a in {60,120,180,240,300,360} { -- (\a:2) } -- cycle;
+%     \draw[thick] (0:1) \foreach \a in {60,120,180,240,300,360} { -- (\a:1) } -- cycle;
+%     \foreach \a in {0,60,120,180,240,300} {\draw[dotted,thick] (\a:2) -- (\a:1);}
+% \end{tikzpicture}
+  \vspace{1cm}

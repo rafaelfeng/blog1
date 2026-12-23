@@ -1,0 +1,20 @@
+(OSP 2016) Pada gambar di samping, jika jari-jari $OA$ adalah 8 cm dan luas daerah segitiga $OAB$ adalah 32 cm$^2$, maka luas daerah yang diarsir adalah ... cm$^2$.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.5]
+%     \fill[black!15] (0,0) circle (2);
+%     \fill[white] (0,0) -- (0,-2) arc (270:315:2) -- cycle;
+%     \fill[black!30] (0,0) -- (0,-2) -- (2,-2) -- cycle;
+%     \draw (0,0) circle (2);
+%     \draw (0,0) -- (0,-2) -- (2,-2) -- cycle;
+%     \node[above left] at (0,0) {O};
+%     \node[below] at (0,-2) {A};
+%     \node[below right] at (2,-2) {B};
+% \end{tikzpicture}
+  \begin{enumerate}[label=\alph*.]
+    \item $64\pi+32$
+    \item $60\pi+32$
+    \item $56\pi+32$
+    \item $32\pi+32$
+  \end{enumerate}

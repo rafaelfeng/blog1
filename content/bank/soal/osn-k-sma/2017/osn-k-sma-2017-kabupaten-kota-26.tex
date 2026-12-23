@@ -1,0 +1,34 @@
+% ---
+% id: osn-k-sma-2017-kabupaten-kota-26
+% status: terbit
+% sumber:
+%   label: OSN-K SMA 2017 Kabupaten/Kota/26
+%   kompetisi: OSN-K SMA
+%   tahun: 2017
+%   babak: Kabupaten/Kota
+%   nomor: '26'
+%   negara: Indonesia
+%   atribusi: OSN-K SMA 2017
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-k-sma-2002-2026/kumpulan-soal-osn-k-matematika-sma-2002-2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: id
+% asli: content/bank/masuk/2026-12-23-osn-k-sma-2002-2026/asli/osn-k-sma-2017-kabupaten-kota-26.txt
+% ---
+\begin{problem}
+Semua titik sudut suatu persegi dengan panjang sisi $s$ terletak pada batas dari juring lingkaran berjari-jari $r$ yang sudut pusatnya $60^{\circ}$. Jika persegi diletakkan secara simetris di dalam juring, maka nilai $\frac{r^{2}}{s^{2}}$ adalah \ldots
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\def\sq{1.8}
+\pgfmathsetmacro{\hh}{\sq*sqrt(3)/2}
+\pgfmathsetmacro{\rr}{sqrt(2+sqrt(3))*\sq}
+\fill[gray!40] (0,0) -- (240:\rr) arc (240:300:\rr) -- cycle;
+\fill[white] (-\sq/2,-\hh) rectangle (\sq/2,-\hh-\sq);
+\draw[thick] (0,0) -- (240:\rr);
+\draw[thick] (0,0) -- (300:\rr);
+\draw[thick] (240:\rr) arc (240:300:\rr);
+\draw[thick] (-\sq/2,-\hh) rectangle (\sq/2,-\hh-\sq);
+\end{tikzpicture}
+\end{center}
+\end{problem}

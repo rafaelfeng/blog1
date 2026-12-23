@@ -1,0 +1,13 @@
+(OSP 2005) Pada gambar berikut, P merupakan pusat lingkaran luar segi-8 beraturan. Tentukan persentase luas segitiga yang diarsir terhadap luas segi-8 beraturan.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=1.2]
+% \foreach \i in {0,...,7} { \coordinate (V\i) at ({2*cos(22.5+45*\i)},{2*sin(22.5+45*\i)}); }
+% \draw[thick] (V0) -- (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- (V6) -- (V7) -- cycle;
+% \fill[gray!50] (0,0) -- (V5) -- (V6) -- cycle;
+% \draw[thick] (0,0) -- (V5);
+% \draw[thick] (0,0) -- (V6);
+% \node at (0,0.4) {P};
+% \end{tikzpicture}
+  \vspace{1cm}

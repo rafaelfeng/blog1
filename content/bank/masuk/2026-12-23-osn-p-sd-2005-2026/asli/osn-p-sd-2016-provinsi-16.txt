@@ -1,0 +1,23 @@
+(OSP 2016) Diagram disamping menunjukkan hasil kebun sayur Desa Bandungan selama 1 bulan. Jika banyak hasil kebun sayur 1080 ton, maka selisih hasil wortel dengan kentang adalah ... ton.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.9]
+%     \draw (0,0) circle (1.8);
+%     \draw (0,0) -- (90:1.8);
+%     \draw (0,0) -- (45:1.8);
+%     \draw (0,0) -- (-75:1.8);
+%     \draw (0,0) -- (-165:1.8);
+%     \node at (67:1.0) {\small kentang};
+%     \node at (10:1.1) {\small kubis};
+%     \node at (-45:1.0) {\small $120^\circ$};
+%     \node at (-120:1.1) {\small wortel};
+%     \node at (140:1.1) {\small sawi};
+%     \node at (160:0.7) {\small $105^\circ$};
+% \end{tikzpicture}
+  \begin{enumerate}[label=\alph*.]
+    \item 105
+    \item 120
+    \item 126
+    \item 135
+  \end{enumerate}

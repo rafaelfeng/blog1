@@ -1,0 +1,14 @@
+(OSP 2008) Pada gambar di bawah terdapat dua persegi kongruen dengan ukuran 7 satuan panjang dan empat persegi kecil kongruen dengan ukuran 3 satuan panjang. Berapa luas daerah yang diarsir?
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.4]
+%     \draw[thick] (0,0) rectangle (7,7);
+%     \draw[thick] (4,0) rectangle (11,7);
+%     \fill[black] (4,4) rectangle (7,7);
+%     \draw[thin] (4,0) rectangle (7,3);
+%     \foreach \i in {0,1,2,3} {\draw[thin] (\i*1.75,0) rectangle (\i*1.75+1.75,1.75);}
+%     \node[left] at (0,5.5) {7};
+%     \node[left] at (0,1) {3};
+% \end{tikzpicture}
+  \vspace{1cm}

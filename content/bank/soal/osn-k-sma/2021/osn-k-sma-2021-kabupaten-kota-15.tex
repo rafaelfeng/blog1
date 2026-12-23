@@ -1,0 +1,44 @@
+% ---
+% id: osn-k-sma-2021-kabupaten-kota-15
+% status: terbit
+% sumber:
+%   label: OSN-K SMA 2021 Kabupaten/Kota/15
+%   kompetisi: OSN-K SMA
+%   tahun: 2021
+%   babak: Kabupaten/Kota
+%   nomor: '15'
+%   negara: Indonesia
+%   atribusi: OSN-K SMA 2021
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-k-sma-2002-2026/kumpulan-soal-osn-k-matematika-sma-2002-2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: id
+% asli: content/bank/masuk/2026-12-23-osn-k-sma-2002-2026/asli/osn-k-sma-2021-kabupaten-kota-15.txt
+% ---
+\begin{problem}
+Diberikan segitiga siku-siku $ABC$ dengan $\angle C=90^{\circ}$. Titik $D$ terletak pada sisi $AB$ dan $E$ terletak pada sisi $AC$ sehingga $DE$ sejajar dengan garis $BC$. Diketahui setengah lingkaran berwarna biru, merah, hijau sedemikian sehingga setengah lingkaran biru menyinggung $AC$ dan $AB$, setengah lingkaran merah menyinggung sisi $AB$ dan garis $DE$, dan setengah lingkaran hijau menyinggung setengah lingkaran biru dan $DE$. Jika $2AC+5BC=5AB$, maka perbandingan jari-jari setengah lingkaran merah dan setengah lingkaran hijau adalah $k : 25$. Nilai $k$ adalah \ldots
+\begin{center}
+\begin{tikzpicture}[scale=0.25]
+        \coordinate (C) at (0,0);
+        \coordinate (A) at (20,0);
+        \coordinate (B) at (0,21);
+        \coordinate (E) at ({60/7},0);
+        \coordinate (D) at ({60/7},12);
+        \fill[blue!30] (0,0) arc (-90:90:{60/7}) -- cycle;
+        \draw[thick] (0,0) arc (-90:90:{60/7});
+        \fill[red!30] ({60/7},0) arc (180:0:4.8) -- cycle;
+        \draw[thick] ({60/7},0) arc (180:0:4.8);
+        \fill[green!30] ({30/7},0) arc (180:0:{15/7}) -- cycle;
+        \draw[thick] ({30/7},0) arc (180:0:{15/7});
+        \draw[thick] (A) -- (B) -- (C) -- cycle;
+        \draw[thick] (E) -- (D);
+        \draw (0.9,0) -- (0.9,0.9) -- (0,0.9);
+        \fill (A) circle (4pt) node[below] {$A$};
+        \fill (B) circle (4pt) node[above] {$B$};
+        \fill (C) circle (4pt) node[below] {$C$};
+        \fill (D) circle (4pt) node[above right] {$D$};
+        \fill (E) circle (4pt) node[below] {$E$};
+    \end{tikzpicture}
+\end{center}
+\end{problem}

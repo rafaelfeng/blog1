@@ -1,0 +1,43 @@
+% ---
+% id: osn-p-sd-2023-provinsi-4
+% status: terbit
+% sumber:
+%   label: OSN-P SD 2023 Provinsi/4
+%   kompetisi: OSN-P SD
+%   tahun: 2023
+%   babak: Provinsi
+%   nomor: '4'
+%   negara: Indonesia
+%   atribusi: OSN-P SD 2023
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-p-sd-2005-2026/kumpulan-soal-osn-tingkat-provinsi-matematika-sd-2005--2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: id
+% asli: content/bank/masuk/2026-12-23-osn-p-sd-2005-2026/asli/osn-p-sd-2023-provinsi-4.txt
+% ---
+\begin{problem}
+Data pengunjung suatu taman bermain untuk setiap wahana pada hari Sabtu dan Minggu disajikan dalam diagram di samping. Persentase kenaikan tertinggi jumlah pengunjung terjadi pada wahana \ldots
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    title={Data Pengunjung Taman Bermain},
+    xbar,
+    xlabel={Banyak Pengunjung},
+    ylabel={Wahana},
+    symbolic y coords={Kora-kora,Niaga gara,Tornado,Istana Boneka,Halilintar,Kicir-kicir,Bianglala,Ontang-anting},
+    ytick=data,
+    nodes near coords,
+    legend style={at={(0.5,-0.2)},anchor=north,legend columns=-1},
+    width=11cm,
+    height=8cm,
+    bar width=6pt,
+    xmin=0,xmax=520,
+]
+\addplot[fill=orange!80,draw=orange!80!black] coordinates {(195,Ontang-anting) (315,Bianglala) (255,Kicir-kicir) (200,Halilintar) (475,Istana Boneka) (255,Tornado) (275,Niaga gara) (350,Kora-kora)};
+\addplot[fill=blue!60,draw=blue!60!black] coordinates {(145,Ontang-anting) (255,Bianglala) (230,Kicir-kicir) (150,Halilintar) (400,Istana Boneka) (200,Tornado) (250,Niaga gara) (300,Kora-kora)};
+\legend{Minggu,Sabtu}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{problem}

@@ -1,0 +1,35 @@
+% ---
+% id: osn-k-sma-2014-kabupaten-kota-15
+% status: terbit
+% sumber:
+%   label: OSN-K SMA 2014 Kabupaten/Kota/15
+%   kompetisi: OSN-K SMA
+%   tahun: 2014
+%   babak: Kabupaten/Kota
+%   nomor: '15'
+%   negara: Indonesia
+%   atribusi: OSN-K SMA 2014
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-k-sma-2002-2026/kumpulan-soal-osn-k-matematika-sma-2002-2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: id
+% asli: content/bank/masuk/2026-12-23-osn-k-sma-2002-2026/asli/osn-k-sma-2014-kabupaten-kota-15.txt
+% ---
+\begin{problem}
+Diberikan segitiga $ABC$ dengan $AB=360$, $BC=240$ dan $AC=180$. Garis bagi dalam dan garis bagi luar dari $\angle CAB$ memotong $BC$ dan perpanjangan $BC$ berturut-turut di $P$ dan $Q$. Jari-jari lingkaran yang melalui titik-titik $A, P$ dan $Q$ adalah \ldots
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\coordinate (B) at (0,0);
+\coordinate (P) at ({8/3},0);
+\coordinate (C) at (4,0);
+\coordinate (Q) at (8,0);
+\coordinate (A) at ({43/8},{sqrt(455)/8});
+\draw (B)--(Q);
+\draw (A)--(B); \draw (A)--(C);
+\draw (A)--(P); \draw[dashed] (A)--(Q);
+\draw ({16/3},0) circle ({8/3});
+\foreach \pt/\lab/\pos in {A/$A$/above,B/$B$/below,C/$C$/below,P/$P$/below,Q/$Q$/below} {\fill (\pt) circle (1.5pt); \node[\pos] at (\pt) {\lab};}
+\end{tikzpicture}
+\end{center}
+\end{problem}

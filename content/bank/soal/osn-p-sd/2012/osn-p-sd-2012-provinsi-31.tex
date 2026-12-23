@@ -1,0 +1,35 @@
+% ---
+% id: osn-p-sd-2012-provinsi-31
+% status: terbit
+% sumber:
+%   label: OSN-P SD 2012 Provinsi/31
+%   kompetisi: OSN-P SD
+%   tahun: 2012
+%   babak: Provinsi
+%   nomor: '31'
+%   negara: Indonesia
+%   atribusi: OSN-P SD 2012
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-p-sd-2005-2026/kumpulan-soal-osn-tingkat-provinsi-matematika-sd-2005--2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: id
+% asli: content/bank/masuk/2026-12-23-osn-p-sd-2005-2026/asli/osn-p-sd-2012-provinsi-31.txt
+% ---
+\begin{problem}
+Hasil produksi telur per hari di suatu peternakan dari hari Minggu sampai hari Kamis disajikan pada grafik berikut.
+\begin{center}
+\begin{tikzpicture}[scale=0.85, every node/.style={font=\small}]
+    \draw[->] (0,0) -- (7,0) node[below] {Hari};
+    \draw[->] (0,0) -- (0,4.2) node[left] {Frekuensi};
+    \foreach \y/\lbl in {0.5/500,1/1000,1.5/1500,2/2000,2.5/2500,3/3000,3.5/3500}
+        \draw (0,\y) -- (-0.1,\y) node[left] {\lbl};
+    \foreach \x/\lbl in {1/M,2/S,3/S,4/R,5/K}
+        \node[below] at (\x,0) {\lbl};
+    \draw[thick] (1,2) -- (2,2.5) -- (3,2) -- (4,3.5) -- (5,2.5);
+    \foreach \p in {(1,2),(2,2.5),(3,2),(4,3.5),(5,2.5)} \fill \p circle (0.06);
+\end{tikzpicture}
+\end{center}
+
+Kenaikan hasil telur terbesar terjadi pada hari \ldots
+\end{problem}

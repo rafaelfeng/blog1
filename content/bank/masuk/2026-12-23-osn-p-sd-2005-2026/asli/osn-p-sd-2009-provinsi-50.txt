@@ -1,0 +1,16 @@
+(OSP 2009) Perhatikan gambar berikut.
+
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{patterns,shapes,shapes.geometric}
+% \begin{tikzpicture}[scale=0.5]
+%     \draw[thick] (0,0) rectangle (7,7);
+%     \fill[gray!30] (7,0) arc (0:90:7) arc (180:270:7) -- cycle;
+%     \draw[thick] (7,0) arc (0:90:7);
+%     \draw[thick] (0,7) arc (180:270:7);
+%     \draw[thin] (0,7) -- (7,0);
+%     \node[above] at (3.5,7) {7 cm};
+%     \node[right] at (7,3.5) {7 cm};
+% \end{tikzpicture}
+
+Garis lengkung merupakan busur suatu lingkaran. Luas daerah yang diarsir (luas daun) adalah $\ldots$.
+  \vspace{1cm}

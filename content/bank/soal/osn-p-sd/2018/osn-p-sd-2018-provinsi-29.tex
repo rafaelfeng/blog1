@@ -1,0 +1,50 @@
+% ---
+% id: osn-p-sd-2018-provinsi-29
+% status: terbit
+% sumber:
+%   label: OSN-P SD 2018 Provinsi/29
+%   kompetisi: OSN-P SD
+%   tahun: 2018
+%   babak: Provinsi
+%   nomor: '29'
+%   negara: Indonesia
+%   atribusi: OSN-P SD 2018
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-p-sd-2005-2026/kumpulan-soal-osn-tingkat-provinsi-matematika-sd-2005--2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: id
+% asli: content/bank/masuk/2026-12-23-osn-p-sd-2005-2026/asli/osn-p-sd-2018-provinsi-29.txt
+% ---
+\begin{problem}
+Susunlah angka 1, 2, 3, 4 pada petak berwarna putih sehingga setiap baris dan setiap kolom tidak memuat angka yang sama. Banyaknya susunan yang dapat dibentuk dengan ketentuan tersebut adalah \ldots{} cara.
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+        \begin{scope}[shift={(0,4.5)}]
+            \fill[gray!70] (0,2) rectangle (1,3);
+            \fill[gray!70] (3,2) rectangle (4,3);
+            \fill[gray!70] (1,1) rectangle (2,2);
+            \fill[gray!70] (0,0) rectangle (1,1);
+            \fill[gray!70] (3,0) rectangle (4,1);
+            \draw[step=1cm, thin, black] (0,0) grid (4,3);
+            \node at (2.5, 1.5) {3};
+        \end{scope}
+        \node[anchor=west] at (-4.5, 4) {Sebagai contoh};
+        \begin{scope}[shift={(0,0)}]
+            \fill[gray!70] (0,2) rectangle (1,3);
+            \fill[gray!70] (3,2) rectangle (4,3);
+            \fill[gray!70] (1,1) rectangle (2,2);
+            \fill[gray!70] (0,0) rectangle (1,1);
+            \fill[gray!70] (3,0) rectangle (4,1);
+            \draw[step=1cm, thin, black] (0,0) grid (4,3);
+            \node at (1.5, 2.5) {2};
+            \node at (2.5, 2.5) {1};
+            \node at (0.5, 1.5) {2};
+            \node at (2.5, 1.5) {3};
+            \node at (3.5, 1.5) {1};
+            \node at (1.5, 0.5) {3};
+            \node at (2.5, 0.5) {4};
+        \end{scope}
+    \end{tikzpicture}
+\end{center}
+\end{problem}

@@ -1,0 +1,43 @@
+% ---
+% id: osn-p-sd-2019-provinsi-14
+% status: terbit
+% sumber:
+%   label: OSN-P SD 2019 Provinsi/14
+%   kompetisi: OSN-P SD
+%   tahun: 2019
+%   babak: Provinsi
+%   nomor: '14'
+%   negara: Indonesia
+%   atribusi: OSN-P SD 2019
+%   lisensi: CC
+%   asal: masuk/2026-12-23-osn-p-sd-2005-2026/kumpulan-soal-osn-tingkat-provinsi-matematika-sd-2005--2026-berdasarkan-topik.tex
+%   ditambahkan: '2026-12-23'
+% klasifikasi:
+%   bahasa: id
+% asli: content/bank/masuk/2026-12-23-osn-p-sd-2005-2026/asli/osn-p-sd-2019-provinsi-14.txt
+% ---
+\begin{problem}
+Bayangkan kalian memiliki 13 cincin yang akan dimasukkan ke tiang abakus berikut:
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+        \fill[gray!40] (0,0) rectangle (8,1);
+        \draw[thick] (0,0) -- (8,0) -- (8,1) -- (0,1) -- cycle;
+        \draw[thick] (0,1) -- (0.8,1.8) -- (8.8,1.8) -- (8,1);
+        \draw[thick] (8.8,1.8) -- (8.8,0.8) -- (8,0);
+        \node[font=\small] at (4,0.27) {ABAKUS};
+        \foreach \x/\t in {1.5/ribuan, 3.2/ratusan, 4.9/puluhan, 6.6/satuan} {
+            \draw[thick] (\x,1) -- (\x,4.5);
+            \node[font=\small] at (\x,0.72) {\t};
+        }
+        \foreach \i in {0,1,2,3,4,5,6,7} {
+            \draw[thick] (10.5+\i*0.55,3.2) circle (0.25);
+        }
+        \foreach \i in {0,1,2,3,4} {
+            \draw[thick] (10.8+\i*0.55,2.5) circle (0.25);
+        }
+        \node[font=\small] at (12.5,1.7) {CINCIN};
+    \end{tikzpicture}
+\end{center}
+
+Banyak bilangan 4 angka kurang dari 2019 yang terjadi bila seluruh cincin harus dimasukkan ke tiang abakus adalah \ldots
+\end{problem}
