@@ -99,6 +99,8 @@ test('courses: says openly that they are coming, shows a real course once site.y
   // the menu shows the courses only when the page exists
   assert.match(landingPage({ site: { ...full, kursus: { kelas: [] } }, books: [], data: { items, kontes, tax } }), /ld-kelas/);
   assert.doesNotMatch(landingPage({ site: full, books: [], data: { items, kontes, tax } }), /ld-kelas|kursus\/index/);
+});
+
 test('header and footer use no hook that a page script looks for on its own page', () => {
   const kerangka = fs.readFileSync(path.join(__dirname, '../lib/kerangka.js'), 'utf8');
   // the header is on every page: data-ruang there made each contest page think it was the contest room
