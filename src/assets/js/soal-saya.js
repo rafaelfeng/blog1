@@ -57,6 +57,8 @@
   if (panel && B) {
     var pid = panel.getAttribute('data-soal-saya'), catatan = $('[data-catatan]', panel), ket = $('[data-catatan-ket]', panel), timer;
     panel.hidden = false;
+    var tombol = $('[data-laci-anggota]');
+    if (tombol) tombol.hidden = false;
     // one way to mark a problem, not two
     var lama = $('[data-mark-done]');
     if (lama) lama.parentNode.hidden = true;

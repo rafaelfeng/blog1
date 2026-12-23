@@ -1,7 +1,7 @@
 // Problem sets ("paket") of the problem database and practice sets made on request:
 //   bank/paket/index.html          old address of the list of papers: goes to koleksi/
 //   bank/paket/<key>/index.html    one paper: all problems in order, hints, links to each problem
-//   bank/paket/<key>/cetak.html    the same paket as printable A4 pages with its copyright lines
+//   bank/paket/<key>/cetak.html    the same paket as printable A4 pages (cetak-templates.js)
 //   bank/latihan/index.html        make a practice set by topic, difficulty, competition…
 //   bank/latihan/cetak.html        print such a set (filled in the browser)
 // Answers, progress and printing run in assets/js/paket.js, app.js and print-image.js.
@@ -13,6 +13,7 @@ const { layout, stars } = require('./templates');
 const Logos = require('./logos');
 const Bank = require('./bank');
 const Belajar = require('./belajar-templates');
+const Cetak = require('./cetak-templates');
 
 const JENIS_NAMA = { isian: 'Isian', uraian: 'Uraian', 'pilihan-ganda': 'Pilihan ganda' };
 
@@ -126,84 +127,29 @@ function paketPage({ site, set, comp, tax, near = {} }) {
 }
 
 // ------------------------------------------------------------------ printable pages
-// Same A4 layout and watermark as the book's print pages (print-image.js); the last
-// section names every source and its licence, and each problem carries its source.
-function printSheet({ site, heading, kicker, items, sources, rel, komp = null, qrHref = '', qrUrl = '' }) {
-  const soal = items.map((p, i) => `<li class="pp-soal">
-      <div class="soal-num"><span class="num">${i + 1}</span>${stars(p.klas.bintang)}${p.klas.jenis === 'uraian' ? '<span class="pen">✒</span>' : ''}</div>
-      <div class="soal-body">${p.statementHtml.replace(/\{\{ROOT\}\}/g, rel)}<p class="pp-src">${e((p.meta.sumber || {}).label || '')}</p></div>
-    </li>`).join('\n');
-  const petunjuk = items.filter((p) => p.hintsHtml.length).map((p) => `<div class="pp-pet">
-      <span class="pp-pet-num">${items.indexOf(p) + 1}</span>
-      <div>${p.hintsHtml.map((h, k) => `<p>${p.hintsHtml.length > 1 ? `<strong>(${k + 1})</strong> ` : ''}${h}</p>`).join('')}</div>
-    </div>`).join('\n');
-  const solusi = items.map((p, i) => `<div class="pp-sol">
-      <div class="pp-sol-head"><strong>Soal ${i + 1}</strong> ${stars(p.klas.bintang)}</div>
-      <div data-solution></div>
-      <script type="application/json" data-solution-payload${site.server ? ' data-kunci="k3"' : ''}>${JSON.stringify({ id: p.pageId, ...p.solutionEnc })}</script>
-    </div>`).join('\n');
-  return `<template data-print-cover>
-      <div class="pp-cover-art" aria-hidden="true"><img src="${rel}assets/img/latar.svg" alt=""></div>
-      ${komp ? `<div class="pp-cover-logo">${Logos.html(komp, rel, 'komp-logo-xl')}</div>` : ''}
-      <div class="pp-cover-band">
-        <p class="pp-cover-kicker">${e(kicker)}</p>
-        <h1 class="pp-cover-title" data-ps-cover-heading>${e(heading)}</h1>
-        <p class="pp-cover-sub">${e(site.title)}</p>
-        <p class="pp-cover-author">${e(site.author || site.organization || '')}</p>
-        <p class="pp-cover-meta"><span data-ps-cover-count>${items.length ? `${items.length} soal` : ''}</span><span>${new Date().getFullYear()}</span></p>
-        <p class="pp-cover-for" data-cover-name hidden></p>
-      </div>
-    </template>
-    <div class="sheet" data-ps-sheet${qrHref ? ` data-qr-href="${e(qrHref)}"` : ''}${qrUrl ? ` data-qr-url="${e(qrUrl)}"` : ''}>
-      <div class="pp-running"><span>${e(site.title)}</span><span class="pp-running-komp">${komp ? Logos.html(komp, rel, 'komp-logo-xs') : ''}${e(kicker)}</span></div>
-      <header class="bab-head"><div class="bab-head-text"><span class="bab-label">${e(kicker)}</span><h1 data-ps-heading>${e(heading)}</h1></div></header>
-      <h2 class="section-title"><span class="section-num">★</span>Soal</h2>
-      <ol class="soal-list pp-list" data-ps-print-list>${soal}</ol>
-      <section class="pp-petunjuk" data-print-hints${petunjuk ? '' : ' hidden'}>
-        <h2 class="section-title"><span class="section-num">?</span>Petunjuk</h2>
-        ${petunjuk}
-      </section>
-      <section class="pp-solusi" data-print-solution hidden>
-        <h2 class="section-title"><span class="section-num">✓</span>Solusi</h2>
-        ${solusi}
-      </section>
-      <section class="pp-hakcipta" data-ps-sources>
-        <h2 class="section-title"><span class="section-num">©</span>Sumber dan hak cipta</h2>
-        ${sourcesList(sources, site)}
-      </section>
-      <footer class="pp-footer">${e(site.organization || site.title)} · ${e(sources.map((s) => `© ${s.atribusi}`).join(' · ')).slice(0, 160)}</footer>
-    </div>`;
-}
-function sourcesList(sources, site) {
-  return `<ul class="pp-sources">${sources.map((s) => `<li><strong>${e(s.atribusi)}</strong>${s.penulis ? `, ${e(s.penulis)}` : ''}. ${s.lisensi ? `Lisensi/izin: ${e(s.lisensi)}.` : ''}${s.url ? ` ${e(s.url)}` : ''}</li>`).join('')}</ul>
-        <p>Hak cipta setiap soal tetap pada penyelenggara atau penulisnya. Disusun ulang oleh ${e(site.organization || site.title)} untuk latihan, tidak untuk dijual.</p>`;
-}
-// the hint and solution options are left out when the problems have none
-function printToolbar(backHref, items = []) {
-  const hasHints = items.some((p) => p.hintsHtml && p.hintsHtml.length);
-  const hasSol = items.some((p) => p.solutionEnc && Object.keys(p.solutionEnc).length);
-  return `<div class="print-toolbar no-print">
-      <a href="${backHref}">‹ Kembali</a>
-      <label data-opt-hints-wrap${hasHints ? '' : ' hidden'}><input type="checkbox" data-opt-hints checked> Sertakan petunjuk</label>
-      <label data-opt-solutions-wrap data-has="${hasSol ? 1 : 0}" hidden><input type="checkbox" data-opt-solutions checked> Sertakan solusi</label>
-      <label>Untuk <input type="text" data-print-name maxlength="40" placeholder="opsional, tampil di sampul"></label>
-      <button type="button" class="btn" data-print>Cetak / Simpan PDF</button>
-      <span class="print-tip">Setiap halaman dicetak sebagai gambar dengan kode QR menuju halaman kompetisi dan sumber soalnya.</span>
-      <span class="print-status" data-print-status hidden></span>
-    </div>`;
-}
+// The sheet itself is in cetak-templates.js. A QR code on every page leads back to the paper.
+const TIP = 'Pindai kode QR di tiap halaman untuk membuka soalnya di situs.';
+
 function paketPrintPage({ site, set, comp }) {
   const rel = '../../../';
-  const heading = paketTitle(set, comp);
+  const judul = paketTitle(set, comp);
   const base = siteBaseUrl(site);
-  const qrUrl = base ? `${base}bank/paket/${encodeURIComponent(set.key)}/index.html` : '';
+  const nomor = (p, i) => (/\d+/.test(String((p.meta.sumber || {}).nomor || '')) ? p.meta.sumber.nomor : i + 1);
+  const items = set.list.map((p, i) => ({
+    no: nomor(p, i), uraian: p.klas.jenis === 'uraian', html: p.statementHtml.replace(/\{\{ROOT\}\}/g, rel),
+    hints: p.hintsHtml.map((h) => h.replace(/\{\{ROOT\}\}/g, rel)), id: p.pageId, enc: p.solutionEnc,
+  }));
+  const jumlah = `${items.length} soal`;
+  const sumber = [...new Set(sourcesOf(set.list).map((s) => s.atribusi).filter(Boolean))].join('; ');
+  const logo = set.k ? Logos.html(set.k, rel, 'komp-logo-lg').replace(' loading="lazy"', '') : '';
   return layout({
-    site, rel, print: true, title: `Cetak: ${heading}`, bodyClass: 'print-view bank-print',
-    body: printToolbar('index.html', set.list) + printSheet({
-      site, heading, kicker: set.k || 'Paket soal', items: set.list,
-      sources: sourcesOf(set.list), rel, komp: set.k || null,
-      qrHref: 'index.html', qrUrl,
-    }),
+    site, rel, print: true, title: `Cetak: ${judul}`, bodyClass: 'print-view bank-print',
+    body: Cetak.bilah({ rel, kembali: 'index.html', judul, nama: 'Nama penerima', tip: TIP, opsi: { petunjuk: items.some((p) => p.hints.length), solusi: items.some((p) => p.enc && p.enc.ct) } })
+      + Cetak.sampul({ rel, site, jenis: 'Naskah soal', judul, sub: jumlah, logo })
+      + Cetak.lembar({
+        rel, site, jenis: 'Naskah soal', judul, fakta: `${jumlah}. Sumber: ${sumber}`, logo, items, kunci: site.server ? 'k3' : '',
+        qrHref: 'index.html', qrUrl: base ? `${base}bank/paket/${encodeURIComponent(set.key)}/index.html` : '',
+      }),
   });
 }
 
@@ -250,7 +196,10 @@ function latihanPrintPage({ site }) {
   const rel = '../../';
   return layout({
     site, rel, print: true, title: 'Cetak latihan', bodyClass: 'print-view lt-print',
-    body: printToolbar('index.html') + printSheet({ site, heading: 'Paket latihan', kicker: 'Latihan', items: [], sources: [], rel }) + `<script src="${rel}assets/js/daftar.js"></script><script src="${rel}assets/js/paket.js"></script>`,
+    body: Cetak.bilah({ rel, kembali: 'index.html', judul: 'Paket latihan', nama: 'Nama penerima', tip: Cetak.TIP_TANDA, opsi: { petunjuk: false, solusi: false } })
+      + Cetak.sampul({ rel, site, jenis: 'Lembar latihan', judul: 'Paket latihan', sub: '' })
+      + Cetak.lembar({ rel, site, jenis: 'Lembar latihan', judul: 'Paket latihan', items: [] })
+      + `<script src="${rel}assets/js/daftar.js"></script><script src="${rel}assets/js/paket.js"></script>`,
   });
 }
 

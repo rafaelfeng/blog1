@@ -1,7 +1,7 @@
 /* The discussion: text and posts (tulisan.js, utas.js), the section under a problem (diskusi.js), and
    the manager's page (kelola-diskusi.js). The frame of the forum is in forum.css. --biru, --biru-muda
    and --tebal come from the theme when it has them. */
-.dk { max-width: 820px; margin: 40px auto 0; }
+.dk { max-width: 820px; margin: 30px auto 0; }
 .situs .dk > h2 { margin: 0 0 14px; font-family: var(--serif); font-weight: var(--tebal, 600); font-size: 1.5rem; }
 .dk-lapor { margin: 6px 0 0 -8px; }
 .dk-lapor .dk-aksi { text-decoration: underline; text-underline-offset: 3px; }

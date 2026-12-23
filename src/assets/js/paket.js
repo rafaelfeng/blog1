@@ -228,25 +228,21 @@
     var back = $('.print-toolbar a');
     if (back) back.href = 'index.html' + location.hash;
     var heading = st2.judul || 'Paket latihan';
-    $('[data-ps-heading]').textContent = heading;
+    $all('[data-ps-heading], [data-ps-running], [data-ps-bar-title]').forEach(function (x) { x.textContent = heading; });
     var coverTpl = document.querySelector('template[data-print-cover]');
     var coverSet = function (sel, text) { var x = coverTpl && coverTpl.content.querySelector(sel); if (x) x.textContent = text; };
     coverSet('[data-ps-cover-heading]', heading);
     document.title = 'Cetak: ' + heading;
-    var hints = $('[data-print-hints]'); if (hints) hints.remove();
     data().then(function (d) {
       var by = {}; d.forEach(function (p) { by[p.id] = p; });
       var list = st2.ids.map(function (id) { return by[id]; }).filter(Boolean);
       return Promise.all(list.map(function (p) { return statement(p.id); })).then(function (htmls) {
         $('[data-ps-print-list]').innerHTML = list.map(function (p, i) {
-          return '<li class="pp-soal"><div class="soal-num"><span class="num">' + (i + 1) + '</span>' + STARS(p.s) + (p.j === 'uraian' ? '<span class="pen">✒</span>' : '') + '</div>' +
-            '<div class="soal-body">' + htmls[i] + '<p class="pp-src">' + esc(p.l) + '</p></div></li>';
+          return '<li class="pp-soal"' + (p.j === 'uraian' ? ' data-uraian' : '') + '><div class="pp-no">' + (i + 1) + STARS(p.s) + '</div>' +
+            '<div class="pp-isi">' + htmls[i] + '<p class="pp-src">' + esc(p.l) + '</p></div></li>';
         }).join('');
         coverSet('[data-ps-cover-count]', list.length + ' soal');
-        var src = sourcesOf(list);
-        $('[data-ps-sources] .pp-sources').innerHTML = src.map(function (s) { return '<li><strong>' + esc(s.at) + '</strong>. ' + (s.li ? 'Lisensi/izin: ' + esc(s.li) + '.' : '') + (s.u ? ' ' + esc(s.u) : '') + '</li>'; }).join('');
-        var foot = $('.pp-footer');
-        if (foot) foot.lastChild.textContent = ' · ' + src.map(function (s) { return '© ' + s.at; }).join(' · ').slice(0, 160);
+        $('[data-ps-facts]').textContent = list.length + ' soal';
         var name = $('[data-print-name]');
         var tikz = window.PBTikz && window.PBTikz.render ? window.PBTikz.render(document.querySelector('.sheet')) : null;
         return Promise.resolve(tikz).then(function () { if (window.PBPrint) return window.PBPrint.render({ name: name ? name.value : '' }); });

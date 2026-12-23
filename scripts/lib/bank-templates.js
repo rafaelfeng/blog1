@@ -9,6 +9,7 @@ const Terjemah = require('./terjemah');
 const Diskusi = require('./diskusi-templates');
 const Daftar = require('../../src/assets/js/daftar');
 const Belajar = require('./belajar-templates');
+const Laci = require('./laci');
 
 const JENIS_NAMA = { isian: 'Isian', uraian: 'Uraian', 'pilihan-ganda': 'Pilihan ganda' };
 const BAHASA_NAMA = { id: 'Bahasa Indonesia', en: 'Bahasa Inggris' };
@@ -136,6 +137,7 @@ function bankProblemPage({ site, tax, p, book, chapters }) {
       if (c && !babLinks.some((l) => l.includes(`/${slug}/`))) babLinks.push(`<a href="${rel}${book.slug}/${c.slug}/${c.materiHtml ? 'materi' : 'index'}.html">Bab ${c.number}: ${e(c.title)}</a>`);
     }
   }
+  const adaSolusi = !!(p.solutionEnc && p.solutionEnc.ct);
   const hints = p.hintsHtml.map((h, i) => `<div class="hint-item" data-hint="${i}" hidden><div class="petunjuk"><span class="petunjuk-label">Petunjuk ${i + 1}.</span> ${h}</div></div>`).join('');
   // the problem set it belongs to: previous / next problem in number order
   const set = p.paket && p.paket.set;
@@ -163,29 +165,28 @@ function bankProblemPage({ site, tax, p, book, chapters }) {
       ${p.englishHtml ? `<div class="soal-statement soal-en protectable" data-lang-pane="en" lang="en" hidden>${p.englishHtml}</div>` : ''}
       ${p.englishHtml && Terjemah.status(p) === 'mesin' ? '<p class="bank-credit">Diterjemahkan otomatis dan belum diperiksa. Bila ragu, baca teks aslinya lewat tombol EN.</p>' : ''}
       <p class="bank-credit">Sumber: ${s.url ? `<a href="${e(s.url)}" rel="noopener" target="_blank">${e(s.label)}</a>` : e(s.label)}. ${e(s.atribusi)}.</p>
-      ${p.hintsHtml.length ? `<section class="hints">
-        <div class="hints-head"><h2>Petunjuk</h2><button type="button" class="btn btn-hint" data-next-hint>Buka petunjuk 1 dari ${p.hintsHtml.length}</button></div>
-        <div class="protectable">${hints}</div>
-      </section>` : ''}
-      <section class="solution-area" id="solusi">
-        <h2 class="solusi-title">Solusi</h2>
-        <div class="solution-locked" data-solution-locked>
-          ${site.server ? `<p><strong>Solusi terbuka untuk anggota.</strong> Daftar gratis atau masuk untuk melihat jawaban dan penyelesaian.</p>
+      ${Laci.laci([
+        p.hintsHtml.length && { id: 'petunjuk', label: `Petunjuk (${p.hintsHtml.length})`, isi: `<div class="protectable">${hints}</div>
+        <button type="button" class="btn btn-ghost" data-next-hint>Buka petunjuk 1 dari ${p.hintsHtml.length}</button>` },
+        adaSolusi && { id: 'solusi', label: 'Solusi', isi: `<div class="solution-locked" data-solution-locked>
+          ${site.server ? `<p><strong>Solusi terbuka untuk anggota.</strong> Daftar gratis atau masuk untuk melihat jawaban dan penyelesaiannya.</p>
           <p class="akun-actions"><a class="btn" href="${rel}daftar.html" data-login-return>Daftar gratis</a> <a class="btn btn-ghost" href="${rel}login.html" data-login-return>Masuk</a></p>` : `<p><strong>Solusi hanya untuk guru (Kelas 1).</strong> <span data-lock-out>Masuk dengan akun guru untuk melihat jawaban dan penyelesaian.</span><span data-lock-in hidden>Akun Anda belum Kelas 1, jadi penyelesaian belum terbuka.</span></p>
           <a class="btn" href="${rel}login.html" data-login-return data-lock-out>Masuk Guru</a>`}
         </div>
         <div class="solution-content protectable" data-solution hidden></div>
-        <script type="application/json" data-solution-payload${site.server ? ' data-kunci="k3"' : ''}>${JSON.stringify({ id: p.pageId, ...p.solutionEnc })}</script>
-      </section>
+        <script type="application/json" data-solution-payload${site.server ? ' data-kunci="k3"' : ''}>${JSON.stringify({ id: p.pageId, ...p.solutionEnc })}</script>` },
+        site.rencana && { id: 'hasil', label: 'Catat hasil', isi: Belajar.panelSoal(p.pageId, rel), anggota: true },
+      ], adaSolusi ? '' : `Belum ada solusi untuk soal ini.${site.server ? ' Punya cara? Bagikan di diskusi.' : ''}`)}
+    </article>
+    ${Diskusi.diskusi({ site, rel, id: p.meta.id })}
+    <div class="problem bank-bawah" data-problem="${e(p.pageId)}">
       ${babLinks.length ? `<p class="bank-babs">Materi terkait di buku: ${babLinks.join(' · ')}</p>` : ''}
       ${s.diskusi ? `<p class="bank-diskusi"><a class="btn btn-ghost" href="${e(s.diskusi)}" rel="noopener" target="_blank">${/artofproblemsolving\.com/.test(s.diskusi) ? 'Diskusi soal ini di AoPS' : 'Diskusi soal ini'} ›</a></p>` : ''}
       ${attributionBox(s)}
-      ${site.rencana ? Belajar.panelSoal(p.pageId, rel) : ''}
       <div class="problem-actions"><button type="button" class="btn btn-ghost" data-mark-done>Tandai sudah dikerjakan</button></div>
       ${Diskusi.tombolLapor(site)}
       ${paketNav}
-    </article>
-    ${Diskusi.diskusi({ site, rel, id: p.meta.id })}`;
+    </div>`;
   return layout({ site, rel, title: s.label, nav: 'koleksi', bodyClass: 'problem-page bank-problem-page clean', body, skrip: [...(site.rencana ? ['soal-saya.js'] : []), ...(site.server ? ['tulisan.js', 'utas.js', 'diskusi.js'] : [])] });
 }
 
