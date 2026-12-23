@@ -3,6 +3,26 @@
 `/kontes/` lists the contests, each contest has its own page, and participants work in a timed
 contest room. This file explains how to add a contest and how both kinds work.
 
+## The usual way: make it on the site
+
+A site manager opens *Kelola*, then *Kelola kontes* (`kelola-kontes.html`). Nothing goes through
+GitHub, so the problems of a coming contest stay secret although the repository is public.
+
+1. **Buat kontes**: name, times (WIB), working time, Part A (short answers) and Part B (essays), typed
+   in LaTeX with a preview. Many problems can be pasted at once (`\item` or `\begin{problem}`, with
+   lines `Jawaban: ...` and `Pembahasan: ...`). Pictures only as TikZ.
+2. **Simpan draf** keeps it for managers only. **Terbitkan** puts it in the list of contests at once,
+   without a deploy. The problems stay closed until a participant starts.
+3. Participants photograph their essays and send them from the contest room, or during the extra
+   minutes after handing in (default 10). At most 6 photos for a problem, made small in the browser.
+4. **Nilai uraian**: one sheet after another, without names, with a mark and an optional note.
+5. **Umumkan hasil**: score, solutions and scoreboard appear at the results time, or at once when that
+   has passed. A contest without essays needs no announcement.
+
+After someone has started, texts, answers, marks and times can be corrected, but problems cannot be
+added or removed. Photos are in the database (350 MB together, of the 500 MB of the free plan).
+*Hapus foto* on an old contest makes room; the marks stay.
+
 ## Practice and official contests
 
 | | `latihan` | `resmi` with the server on ([`server.md`](server.md)) |
@@ -16,9 +36,11 @@ contest room. This file explains how to add a contest and how both kinds work.
 
 Without a server, `jenis: resmi` still works in the older way: answers stay in the browser and the
 problems are published by the first deploy after `mulai`.
-Uploading and marking essay solutions is not built yet.
+Essays can be sent and marked in every `resmi` contest with the server on.
 
-## Adding a contest
+## Adding a contest as a file
+
+For practice contests, and for official ones once the repository is private.
 
 Create `content/kontes/<name>.yml` (small letters, digits, hyphens). The next deploy publishes it.
 
@@ -77,6 +99,8 @@ Limits that remain:
 
 | File | Role |
 |---|---|
+| `src/assets/js/kelola-kontes.js` | The manager's page: form, marking, announcing. |
+| `kontes/ikut/` (`ikutPage`) | One page and one room for all contests made on the site, `?k=<slug>`. |
 | `scripts/lib/kontes.js` | Rules: status, deadline, scoring, ranking, medals. Shared by build and browser. |
 | `scripts/lib/kontes-muat.js` | Reads and checks the contest files, decides what may be published. |
 | `scripts/lib/kontes-templates.js` | The three pages. |
@@ -111,10 +135,10 @@ logo or styling. Only the way a contest is organized was used:
 | Optional personal timer, set when the participant joins | `durasi` |
 | Rules must be accepted before the problems appear | the start button on the contest page |
 | Part A short answers with weights for right, wrong, empty | `isian` with `nilai` |
-| Part B essays: scanned pages, two or more graders, final mark | not built yet |
+| Part B essays: scanned pages, two or more graders, final mark | photos, one mark by a manager, a note |
 | Gold, silver and bronze by score cutoffs; ties share a rank | `medali`, same ranking |
-| Results hidden until the organizers release them | `hasil` |
-| Results table by province, PDF, certificates by email | CSV with province on the manager's page; no certificates yet |
+| Results hidden until the organizers release them | `hasil`, and *Umumkan hasil* when there are essays |
+| Results table by part and by province, PDF, certificates by email | scoreboard by part, own province, CSV; no PDF or certificates yet |
 | Roles: organizer, problem admin, marking manager, grader | one role, site manager |
 | Login by username or email, lock after repeated failures, return to the requested page | login by email with the server, return to the requested page; limits on repeated attempts are Supabase's |
 | One layout for every page: fixed bar on top, same footer | `layout()` in `scripts/lib/templates.js` |

@@ -79,7 +79,7 @@
       kotak.hidden = !d.length;
       $('ul', kotak).replaceChildren.apply($('ul', kotak), d.map(function (k) {
         var li = document.createElement('li'), l = teks('a', k.nama);
-        l.href = 'kontes/' + encodeURIComponent(k.slug) + '/index.html';
+        l.href = k.asal === 'kelola' ? 'kontes/ikut/index.html?k=' + encodeURIComponent(k.slug) : 'kontes/' + encodeURIComponent(k.slug) + '/index.html';
         li.append(l, teks('span', tanggal(k.mulai), 'muted'), teks('strong', k.nilai == null ? 'Hasil keluar ' + tanggal(k.hasil) : 'Nilai ' + angka(k.nilai) + ' dari ' + angka(k.maks)));
         return li;
       }));

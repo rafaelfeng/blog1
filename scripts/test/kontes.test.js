@@ -93,3 +93,19 @@ test('answer key of latihan-1 agrees with a direct count', () => {
   assert.deepStrictEqual(d.soal.slice(0, 8).map((s) => Kontes.kanon(s.jawaban)),
     [7 ** 3 - 3 * 5 * 7, susunan, pangkat, 12 ** 2 + 3 ** 2, f2, pasangan, `${dadu}/216`, n12].map((x) => Kontes.kanon(String(x))));
 });
+
+test('texts of a contest: kinds of problems and rules', () => {
+  const K = require('../lib/kontes');
+  assert.strictEqual(K.jumlahSoal({ isian: 10, uraian: 3 }), '10 isian + 3 uraian');
+  assert.strictEqual(K.jumlahSoal({ isian: 0, uraian: 3 }), '3 uraian');
+  assert.strictEqual(K.lama(150), '2 jam 30 menit');
+  assert.strictEqual(K.waktu(Date.parse('2027-01-10T09:00+07:00')), 'Minggu, 10 Januari 2027, 09.00 WIB');
+  const k = { durasi: 120, selesai: 0, isian: 1, uraian: 1, unggah: 10, aturan: ['Tambahan.'] };
+  const r = K.aturan(k, true);
+  assert.ok(r.some((x) => /10 menit setelah kamu mengumpulkan/.test(x)));
+  assert.strictEqual(r.at(-1), 'Tambahan.');
+  assert.ok(K.aturan({ ...k, uraian: 0 }, true).every((x) => !/uraian/.test(x)));
+});
+test('the name "ikut" is taken by the page of contests made on the site', () => {
+  assert.throws(() => require('../lib/kontes-muat').baca('ikut', { nama: 'x' }), /ikut/);
+});

@@ -66,6 +66,17 @@ create table if not exists situs.kontes (
   durasi integer not null default 0, medali jsonb,
   check (selesai > mulai and hasil >= selesai and durasi >= 0)
 );
+-- Contests made on the site (kelola-kontes.html): asal 'kelola', with the form as it was typed in
+-- `naskah`. Those of the repository are 'repo'. A draft has terbit false. rilis false: the manager
+-- has not announced the results yet (essays are still being marked). unggah: minutes after the end
+-- of someone's working time in which photos of essays may still be sent.
+alter table situs.kontes add column if not exists asal text not null default 'repo';
+alter table situs.kontes add column if not exists terbit boolean not null default true;
+alter table situs.kontes add column if not exists rilis boolean not null default true;
+alter table situs.kontes add column if not exists unggah integer not null default 10;
+alter table situs.kontes add column if not exists deskripsi text not null default '';
+alter table situs.kontes add column if not exists aturan jsonb not null default '[]'::jsonb;
+alter table situs.kontes add column if not exists naskah jsonb;
 create table if not exists situs.soal (
   slug text not null references situs.kontes (slug) on delete cascade, no integer not null,
   jenis text not null check (jenis in ('isian', 'uraian')),
@@ -88,6 +99,22 @@ create table if not exists situs.ikut (
 create table if not exists situs.jawaban (
   slug text not null, id uuid not null, no integer not null,
   isi text not null, kanon text not null default '', waktu timestamptz not null default now(),
+  primary key (slug, id, no), foreign key (slug, id) references situs.ikut (slug, id) on delete cascade
+);
+
+-- photos of essay answers (JPEG, made small in the browser) and their marks
+create table if not exists situs.foto (
+  id uuid primary key default gen_random_uuid(),
+  slug text not null, pemilik uuid not null, no integer not null, isi bytea not null,
+  waktu timestamptz not null default clock_timestamp(),
+  foreign key (slug, pemilik) references situs.ikut (slug, id) on delete cascade
+);
+alter table situs.foto alter column isi set storage external;
+create index if not exists foto_milik on situs.foto (slug, pemilik, no);
+create table if not exists situs.nilai_uraian (
+  slug text not null, id uuid not null, no integer not null,
+  nilai numeric not null check (nilai >= 0), catatan text not null default '',
+  oleh uuid, waktu timestamptz not null default now(),
   primary key (slug, id, no), foreign key (slug, id) references situs.ikut (slug, id) on delete cascade
 );
 
@@ -153,22 +180,38 @@ do $$ begin
   end if;
 end $$;
 
--- Score of every participant. An attempt that was not handed in counts once its time is over.
+-- Score of every participant: short answers by the key, essays by their marks (0 until marked).
+-- An attempt that was not handed in counts once its time is over.
+drop function if exists situs.nilai(text);
 create or replace function situs.nilai(s text)
-returns table (id uuid, nilai numeric, maks numeric, benar bigint, salah bigint, kosong bigint)
+returns table (id uuid, nilai numeric, maks numeric, benar bigint, salah bigint, kosong bigint, isian numeric, maks_isian numeric, uraian jsonb)
 language sql stable set search_path = '' as $$
-  select i.id,
-    coalesce(sum(case when coalesce(j.isi, '') = '' then q.kosong when j.kanon <> '' and j.kanon = k.kanon then q.benar else q.salah end), 0),
-    coalesce(sum(q.benar), 0),
-    count(*) filter (where j.isi <> '' and j.kanon <> '' and j.kanon = k.kanon),
-    count(*) filter (where j.isi <> '' and (j.kanon = '' or j.kanon <> k.kanon)),
-    count(*) filter (where q.no is not null and coalesce(j.isi, '') = '')
+  select i.id, a.isian + b.jumlah, a.maks + b.maks, a.benar, a.salah, a.kosong, a.isian, a.maks, b.rinci
   from situs.ikut i
-  left join situs.soal q on q.slug = i.slug and q.jenis = 'isian'
-  left join situs.kunci k on k.slug = q.slug and k.no = q.no
-  left join situs.jawaban j on j.slug = i.slug and j.id = i.id and j.no = q.no
+  cross join lateral (
+    select coalesce(sum(case when coalesce(j.isi, '') = '' then q.kosong when j.kanon <> '' and j.kanon = k.kanon then q.benar else q.salah end), 0) isian,
+      coalesce(sum(q.benar), 0) maks,
+      count(*) filter (where j.isi <> '' and j.kanon <> '' and j.kanon = k.kanon) benar,
+      count(*) filter (where j.isi <> '' and (j.kanon = '' or j.kanon <> k.kanon)) salah,
+      count(*) filter (where coalesce(j.isi, '') = '') kosong
+    from situs.soal q left join situs.kunci k on k.slug = q.slug and k.no = q.no
+    left join situs.jawaban j on j.slug = i.slug and j.id = i.id and j.no = q.no
+    where q.slug = i.slug and q.jenis = 'isian') a
+  cross join lateral (
+    select coalesce(sum(u.nilai), 0) jumlah, coalesce(sum(q.benar), 0) maks, coalesce(jsonb_object_agg(q.no, u.nilai), '{}'::jsonb) rinci
+    from situs.soal q left join situs.nilai_uraian u on u.slug = q.slug and u.no = q.no and u.id = i.id
+    where q.slug = i.slug and q.jenis = 'uraian') b
   where i.slug = s
-  group by i.id
+$$;
+
+-- until when someone may send photos: some minutes after handing in or after their time is over
+create or replace function situs.batas_foto(i situs.ikut) returns timestamptz language sql stable set search_path = '' as $$
+  select least(coalesce(i.kumpul, i.batas), i.batas) + make_interval(mins => (select k.unggah from situs.kontes k where k.slug = i.slug))
+$$;
+
+-- results are out: their time has come and the manager has announced them
+create or replace function situs.hasil_keluar(s text) returns boolean language sql stable set search_path = '' as $$
+  select exists (select 1 from situs.kontes k where k.slug = s and k.terbit and k.rilis and now() >= k.hasil)
 $$;
 
 -- ------------------------------------------------------------------ members
@@ -226,6 +269,8 @@ end $$;
 create or replace function situs.lembar(s text, u uuid) returns jsonb language sql stable set search_path = '' as $$
   select jsonb_build_object('mulai', situs.ms(i.mulai), 'batas', situs.ms(i.batas),
     'kumpul', situs.ms(case when i.kumpul is not null then i.kumpul when now() >= i.batas then i.batas end),
+    'batasFoto', situs.ms(situs.batas_foto(i)),
+    'foto', coalesce((select jsonb_agg(jsonb_build_object('id', f.id, 'no', f.no) order by f.waktu) from situs.foto f where f.slug = s and f.pemilik = u), '[]'::jsonb),
     'jawab', coalesce((select jsonb_object_agg(j.no, j.isi) from situs.jawaban j where j.slug = s and j.id = u), '{}'::jsonb))
   from situs.ikut i where i.slug = s and i.id = u
 $$;
@@ -234,17 +279,30 @@ $$;
 create or replace function public.kontes_saya(slug text) returns jsonb language plpgsql stable security definer set search_path = '' as $$
 declare k situs.kontes;
 begin
-  select * into k from situs.kontes where kontes.slug = kontes_saya.slug;
+  select * into k from situs.kontes where kontes.slug = kontes_saya.slug
+    and (kontes.terbit or exists (select 1 from situs.pengelola p where p.id = auth.uid()));
   if not found then raise exception 'tidak ada'; end if;
   return jsonb_build_object('sekarang', situs.ms(now()), 'mulai', situs.ms(k.mulai), 'selesai', situs.ms(k.selesai),
-    'hasil', situs.ms(k.hasil), 'durasi', k.durasi, 'medali', k.medali, 'ikut', situs.lembar(k.slug, auth.uid()));
+    'hasil', situs.ms(k.hasil), 'durasi', k.durasi, 'medali', k.medali, 'ikut', situs.lembar(k.slug, auth.uid()),
+    'nama', k.nama, 'deskripsi', k.deskripsi, 'aturan', k.aturan, 'terbit', k.terbit, 'rilis', k.rilis, 'unggah', k.unggah,
+    'isian', (select count(*) from situs.soal q where q.slug = k.slug and q.jenis = 'isian'),
+    'uraian', (select count(*) from situs.soal q where q.slug = k.slug and q.jenis = 'uraian'));
 end $$;
+
+-- the published contests that were made on the site, for the list of contests
+create or replace function public.kontes_daftar() returns jsonb language sql stable security definer set search_path = '' as $$
+  select coalesce(jsonb_agg(jsonb_build_object('slug', k.slug, 'nama', k.nama, 'deskripsi', k.deskripsi, 'mulai', situs.ms(k.mulai),
+      'selesai', situs.ms(k.selesai), 'durasi', k.durasi,
+      'isian', (select count(*) from situs.soal q where q.slug = k.slug and q.jenis = 'isian'),
+      'uraian', (select count(*) from situs.soal q where q.slug = k.slug and q.jenis = 'uraian')) order by k.mulai desc), '[]'::jsonb)
+  from situs.kontes k where k.terbit and k.asal = 'kelola'
+$$;
 
 create or replace function public.kontes_mulai(slug text) returns jsonb language plpgsql security definer set search_path = '' as $$
 declare u uuid := situs.saya(); k situs.kontes;
 begin
   select * into k from situs.kontes where kontes.slug = kontes_mulai.slug;
-  if not found or now() < k.mulai or now() >= k.selesai then raise exception 'tutup'; end if;
+  if not found or not k.terbit or now() < k.mulai or now() >= k.selesai then raise exception 'tutup'; end if;
   insert into situs.ikut (slug, id, batas)
   values (k.slug, u, case when k.durasi > 0 then least(now() + make_interval(mins => k.durasi), k.selesai) else k.selesai end)
   on conflict do nothing;
@@ -256,7 +314,8 @@ create or replace function public.kontes_soal(slug text) returns jsonb language 
 declare u uuid := situs.saya();
 begin
   if not exists (select 1 from situs.ikut i where i.slug = kontes_soal.slug and i.id = u)
-    and not exists (select 1 from situs.kontes k where k.slug = kontes_soal.slug and now() >= k.hasil) then raise exception 'belum mulai'; end if;
+    and not situs.hasil_keluar(kontes_soal.slug)
+    and not exists (select 1 from situs.pengelola p where p.id = u) then raise exception 'belum mulai'; end if;
   return (select coalesce(jsonb_agg(jsonb_build_object('no', q.no, 'jenis', q.jenis, 'benar', q.benar, 'salah', q.salah, 'kosong', q.kosong,
     'isi', q.isi, 'sumber', q.sumber) order by q.no), '[]'::jsonb) from situs.soal q where q.slug = kontes_soal.slug);
 end $$;
@@ -283,19 +342,58 @@ begin
   return situs.lembar(kontes_kumpul.slug, u);
 end $$;
 
+-- One photo of an essay answer, as base64. At most 6 for a problem and 700 KB each; together at
+-- most 350 MB, because the free database holds 500 MB (kelola_foto_hapus makes room).
+create or replace function public.kontes_foto_tambah(slug text, no integer, data text) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare u uuid := situs.saya(); i situs.ikut; b bytea; f uuid;
+begin
+  select * into i from situs.ikut where ikut.slug = kontes_foto_tambah.slug and ikut.id = u for update;
+  if not found or clock_timestamp() > situs.batas_foto(i) + interval '5 seconds' then raise exception 'tutup'; end if;
+  if not exists (select 1 from situs.soal q where q.slug = i.slug and q.no = kontes_foto_tambah.no and q.jenis = 'uraian') then raise exception 'soal'; end if;
+  if data is null or length(data) > 960000 then raise exception 'terlalu besar'; end if;
+  begin b := decode(data, 'base64'); exception when others then raise exception 'bukan foto'; end;
+  if length(b) < 100 or substr(b, 1, 3) <> '\xffd8ff'::bytea then raise exception 'bukan foto'; end if;
+  if (select count(*) from situs.foto x where x.slug = i.slug and x.pemilik = u and x.no = kontes_foto_tambah.no) >= 6 then raise exception 'maksimal'; end if;
+  if (select coalesce(sum(length(x.isi)), 0) from situs.foto x) > 350 * 1024 * 1024 then raise exception 'penuh'; end if;
+  insert into situs.foto (slug, pemilik, no, isi) values (i.slug, u, kontes_foto_tambah.no, b) returning id into f;
+  return jsonb_build_object('id', f, 'no', kontes_foto_tambah.no);
+end $$;
+
+create or replace function public.kontes_foto_hapus(foto uuid) returns void language plpgsql security definer set search_path = '' as $$
+declare u uuid := situs.saya(); i situs.ikut;
+begin
+  select x.* into i from situs.foto f join situs.ikut x on x.slug = f.slug and x.id = f.pemilik where f.id = kontes_foto_hapus.foto and f.pemilik = u;
+  if not found then return; end if;
+  if clock_timestamp() > situs.batas_foto(i) + interval '5 seconds' then raise exception 'tutup'; end if;
+  delete from situs.foto f where f.id = kontes_foto_hapus.foto;
+end $$;
+
+-- a photo for its owner or a manager
+create or replace function public.kontes_foto(foto uuid) returns text language plpgsql stable security definer set search_path = '' as $$
+declare u uuid := situs.saya(); t text;
+begin
+  select translate(encode(f.isi, 'base64'), E'\n', '') into t from situs.foto f
+  where f.id = kontes_foto.foto and (f.pemilik = u or exists (select 1 from situs.pengelola p where p.id = u));
+  if t is null then raise exception 'tidak ada'; end if;
+  return t;
+end $$;
+
 -- After the results time: key, solutions, own score and the scoreboard.
 create or replace function public.kontes_hasil(slug text) returns jsonb language plpgsql stable security definer set search_path = '' as $$
 declare u uuid := situs.saya(); s text := kontes_hasil.slug;
 begin
-  if not exists (select 1 from situs.kontes k where k.slug = s and now() >= k.hasil) then raise exception 'belum'; end if;
+  if not situs.hasil_keluar(s) then raise exception 'belum'; end if;
   return jsonb_build_object(
     'soal', (select coalesce(jsonb_agg(jsonb_build_object('no', q.no, 'jenis', q.jenis, 'isi', q.isi, 'sumber', q.sumber,
-        'jawaban', k.jawaban, 'bahas', k.bahas, 'jawabmu', j.isi,
+        'jawaban', k.jawaban, 'bahas', k.bahas, 'jawabmu', j.isi, 'maks', q.benar, 'nilai', m.nilai, 'catatan', m.catatan,
+        'foto', (select jsonb_agg(f.id order by f.waktu) from situs.foto f where f.slug = q.slug and f.no = q.no and f.pemilik = u),
         'benar', case when q.jenis = 'isian' and coalesce(j.isi, '') <> '' then j.kanon <> '' and j.kanon = k.kanon end) order by q.no), '[]'::jsonb)
       from situs.soal q left join situs.kunci k using (slug, no)
-      left join situs.jawaban j on j.slug = q.slug and j.no = q.no and j.id = u where q.slug = s),
+      left join situs.jawaban j on j.slug = q.slug and j.no = q.no and j.id = u
+      left join situs.nilai_uraian m on m.slug = q.slug and m.no = q.no and m.id = u where q.slug = s),
     'nilai', (select to_jsonb(n) - 'id' from situs.nilai(s) n where n.id = u),
-    'papan', (select coalesce(jsonb_agg(jsonb_build_object('nama', a.nama, 'sekolah', a.sekolah, 'nilai', n.nilai, 'saya', n.id = u) order by n.nilai desc, a.nama), '[]'::jsonb)
+    'papan', (select coalesce(jsonb_agg(jsonb_build_object('nama', a.nama, 'sekolah', a.sekolah, 'provinsi', a.provinsi,
+        'nilai', n.nilai, 'isian', n.isian, 'uraian', n.uraian, 'saya', n.id = u) order by n.nilai desc, a.nama), '[]'::jsonb)
       from situs.nilai(s) n join situs.anggota a on a.id = n.id));
 end $$;
 
@@ -304,9 +402,9 @@ create or replace function public.kontes_riwayat() returns jsonb language plpgsq
 declare u uuid := situs.saya();
 begin
   return (select coalesce(jsonb_agg(jsonb_build_object('slug', k.slug, 'nama', k.nama, 'mulai', situs.ms(i.mulai), 'hasil', situs.ms(k.hasil),
-      'nilai', n.nilai, 'maks', n.maks) order by i.mulai desc), '[]'::jsonb)
+      'asal', k.asal, 'nilai', n.nilai, 'maks', n.maks) order by i.mulai desc), '[]'::jsonb)
     from situs.ikut i join situs.kontes k on k.slug = i.slug
-    left join lateral (select x.nilai, x.maks from situs.nilai(k.slug) x where now() >= k.hasil and x.id = u) n on true
+    left join lateral (select x.nilai, x.maks from situs.nilai(k.slug) x where situs.hasil_keluar(k.slug) and x.id = u) n on true
     where i.id = u);
 end $$;
 
@@ -366,13 +464,121 @@ begin
   perform situs.wajib_pengelola();
   if kelola_kontes.slug is null then
     return (select coalesce(jsonb_agg(jsonb_build_object('slug', k.slug, 'nama', k.nama, 'mulai', situs.ms(k.mulai), 'selesai', situs.ms(k.selesai), 'hasil', situs.ms(k.hasil),
-      'peserta', (select count(*) from situs.ikut i where i.slug = k.slug)) order by k.mulai desc), '[]'::jsonb) from situs.kontes k);
+      'peserta', (select count(*) from situs.ikut i where i.slug = k.slug), 'asal', k.asal, 'terbit', k.terbit, 'rilis', k.rilis,
+      'isian', (select count(*) from situs.soal q where q.slug = k.slug and q.jenis = 'isian'),
+      'uraian', (select count(*) from situs.soal q where q.slug = k.slug and q.jenis = 'uraian'),
+      'belum', (select count(*) from (select distinct f.pemilik, f.no from situs.foto f where f.slug = k.slug
+        and not exists (select 1 from situs.nilai_uraian m where m.slug = f.slug and m.id = f.pemilik and m.no = f.no)) x),
+      'foto', (select coalesce(sum(length(f.isi)), 0) from situs.foto f where f.slug = k.slug)) order by k.mulai desc), '[]'::jsonb) from situs.kontes k);
   end if;
   return (select coalesce(jsonb_agg(jsonb_build_object('nama', a.nama, 'sekolah', a.sekolah, 'provinsi', a.provinsi, 'email', us.email, 'wa', a.wa,
       'mulai', situs.ms(i.mulai), 'kumpul', situs.ms(coalesce(i.kumpul, case when now() >= i.batas then i.batas end)),
-      'nilai', n.nilai, 'benar', n.benar, 'salah', n.salah, 'kosong', n.kosong) order by n.nilai desc, a.nama), '[]'::jsonb)
+      'nilai', n.nilai, 'benar', n.benar, 'salah', n.salah, 'kosong', n.kosong, 'isian', n.isian, 'uraian', n.uraian) order by n.nilai desc, a.nama), '[]'::jsonb)
     from situs.ikut i join situs.nilai(kelola_kontes.slug) n on n.id = i.id join situs.anggota a on a.id = i.id join auth.users us on us.id = i.id
     where i.slug = kelola_kontes.slug);
+end $$;
+
+-- a contest as it was typed, to change it
+create or replace function public.kelola_kontes_isi(slug text) returns jsonb language plpgsql stable security definer set search_path = '' as $$
+begin
+  perform situs.wajib_pengelola();
+  return (select jsonb_build_object('slug', k.slug, 'terbit', k.terbit, 'naskah', k.naskah, 'peserta', (select count(*) from situs.ikut i where i.slug = k.slug))
+    from situs.kontes k where k.slug = kelola_kontes_isi.slug and k.asal = 'kelola');
+end $$;
+
+-- Saves a contest from kelola-kontes.html and returns its address. p: slug (null for a new one),
+-- terbit, nama, deskripsi, mulai, selesai, hasil (ms), durasi, unggah, medali, aturan, naskah and
+-- soal [{no, jenis, benar, salah, kosong, isi, kanon, jawaban, bahas}] with the rendered text.
+-- Once someone has started, problems can be corrected but not added, removed or changed in kind.
+create or replace function public.kelola_kontes_simpan(p jsonb) returns text language plpgsql security definer set search_path = '' as $$
+declare s text := p ->> 'slug'; dasar text; ada situs.kontes; mulai_ada boolean := false; t boolean := coalesce((p ->> 'terbit')::boolean, false); n integer := 1;
+begin
+  perform situs.wajib_pengelola();
+  if length(situs.rapi(p ->> 'nama', 100)) < 3 then raise exception 'nama kontes'; end if;
+  if jsonb_typeof(p -> 'soal') is distinct from 'array' or jsonb_array_length(p -> 'soal') > 100 or length(p::text) > 3000000 then raise exception 'soal'; end if;
+  if t and (jsonb_array_length(p -> 'soal') = 0 or exists (select 1 from jsonb_array_elements(p -> 'soal') x
+    where coalesce(x ->> 'isi', '') = '' or (x ->> 'jenis' = 'isian' and coalesce(x ->> 'kanon', '') = ''))) then raise exception 'soal belum lengkap'; end if;
+  if s is null then
+    dasar := coalesce(nullif(btrim(left(regexp_replace(lower(p ->> 'nama'), '[^a-z0-9]+', '-', 'g'), 50), '-'), ''), 'kontes');
+    s := dasar;
+    while s = 'ikut' or exists (select 1 from situs.kontes k where k.slug = s) loop n := n + 1; s := dasar || '-' || n; end loop;
+  else
+    select * into ada from situs.kontes k where k.slug = s and k.asal = 'kelola' for update;
+    if not found then raise exception 'tidak ada'; end if;
+    mulai_ada := exists (select 1 from situs.ikut i where i.slug = s);
+    if mulai_ada and (not t or exists (select 1 from (select q.no, q.jenis from situs.soal q where q.slug = s) lama
+      full join jsonb_to_recordset(p -> 'soal') baru (no integer, jenis text) on baru.no = lama.no
+      where baru.jenis is distinct from lama.jenis)) then raise exception 'sudah ada peserta'; end if;
+  end if;
+  insert into situs.kontes (slug, asal, terbit, rilis, nama, deskripsi, mulai, selesai, hasil, durasi, unggah, medali, aturan, naskah)
+  values (s, 'kelola', t, not exists (select 1 from jsonb_array_elements(p -> 'soal') x where x ->> 'jenis' = 'uraian'),
+    situs.rapi(p ->> 'nama', 100), situs.rapi(p ->> 'deskripsi', 400),
+    to_timestamp((p ->> 'mulai')::numeric / 1000), to_timestamp((p ->> 'selesai')::numeric / 1000), to_timestamp((p ->> 'hasil')::numeric / 1000),
+    (p ->> 'durasi')::integer, least(greatest(coalesce((p ->> 'unggah')::integer, 10), 0), 180), nullif(p -> 'medali', 'null'::jsonb),
+    coalesce(p -> 'aturan', '[]'::jsonb), p -> 'naskah')
+  on conflict (slug) do update set terbit = excluded.terbit, rilis = case when mulai_ada then kontes.rilis else excluded.rilis end,
+    nama = excluded.nama, deskripsi = excluded.deskripsi, mulai = excluded.mulai, selesai = excluded.selesai, hasil = excluded.hasil,
+    durasi = excluded.durasi, unggah = excluded.unggah, medali = excluded.medali, aturan = excluded.aturan, naskah = excluded.naskah;
+  if not mulai_ada then delete from situs.soal q where q.slug = s; end if;
+  insert into situs.soal (slug, no, jenis, benar, salah, kosong, isi)
+  select s, x.no, x.jenis, x.benar, x.salah, x.kosong, coalesce(x.isi, '')
+  from jsonb_to_recordset(p -> 'soal') x (no integer, jenis text, benar numeric, salah numeric, kosong numeric, isi text)
+  on conflict on constraint soal_pkey do update set benar = excluded.benar, salah = excluded.salah, kosong = excluded.kosong, isi = excluded.isi;
+  insert into situs.kunci (slug, no, kanon, jawaban, bahas)
+  select s, x.no, coalesce(x.kanon, ''), coalesce(x.jawaban, ''), coalesce(x.bahas, '')
+  from jsonb_to_recordset(p -> 'soal') x (no integer, kanon text, jawaban text, bahas text)
+  on conflict on constraint kunci_pkey do update set kanon = excluded.kanon, jawaban = excluded.jawaban, bahas = excluded.bahas;
+  return s;
+end $$;
+
+-- only a contest that nobody has started
+create or replace function public.kelola_kontes_hapus(slug text) returns void language plpgsql security definer set search_path = '' as $$
+begin
+  perform situs.wajib_pengelola();
+  if exists (select 1 from situs.ikut i where i.slug = kelola_kontes_hapus.slug) then raise exception 'sudah ada peserta'; end if;
+  delete from situs.kontes k where k.slug = kelola_kontes_hapus.slug and k.asal = 'kelola';
+end $$;
+
+-- announces the results (they appear at the results time, or at once when that has passed)
+create or replace function public.kelola_kontes_umumkan(slug text, ya boolean) returns void language plpgsql security definer set search_path = '' as $$
+begin
+  perform situs.wajib_pengelola();
+  update situs.kontes k set rilis = coalesce(ya, false) where k.slug = kelola_kontes_umumkan.slug;
+end $$;
+
+-- Essay answers of everyone whose time for photos is over. The manager sees a number, not a name.
+create or replace function public.kelola_uraian(slug text) returns jsonb language plpgsql stable security definer set search_path = '' as $$
+declare s text := kelola_uraian.slug;
+begin
+  perform situs.wajib_pengelola();
+  return jsonb_build_object(
+    'nama', (select k.nama from situs.kontes k where k.slug = s),
+    'menunggu', (select count(*) from situs.ikut i where i.slug = s and now() <= situs.batas_foto(i)),
+    'soal', (select coalesce(jsonb_agg(jsonb_build_object('no', q.no, 'isi', q.isi, 'benar', q.benar, 'bahas', k.bahas) order by q.no), '[]'::jsonb)
+      from situs.soal q left join situs.kunci k using (slug, no) where q.slug = s and q.jenis = 'uraian'),
+    'lembar', (select coalesce(jsonb_agg(jsonb_build_object('id', x.id, 'peserta', x.nomor, 'no', x.no, 'foto', x.foto, 'nilai', m.nilai, 'catatan', m.catatan) order by x.no, x.nomor), '[]'::jsonb)
+      from (select i.id, i.nomor, f.no, jsonb_agg(f.id order by f.waktu) foto
+        from (select y.*, row_number() over (order by y.mulai, y.id) nomor, situs.batas_foto(y) habis from situs.ikut y where y.slug = s) i
+        join situs.foto f on f.slug = s and f.pemilik = i.id where now() > i.habis group by i.id, i.nomor, f.no) x
+      left join situs.nilai_uraian m on m.slug = s and m.id = x.id and m.no = x.no));
+end $$;
+
+create or replace function public.kelola_nilai(slug text, peserta uuid, no integer, nilai numeric, catatan text default '') returns void language plpgsql security definer set search_path = '' as $$
+declare p uuid := situs.wajib_pengelola(); m numeric;
+begin
+  select q.benar into m from situs.soal q where q.slug = kelola_nilai.slug and q.no = kelola_nilai.no and q.jenis = 'uraian';
+  if m is null or kelola_nilai.nilai is null or kelola_nilai.nilai < 0 or kelola_nilai.nilai > m then raise exception 'nilai'; end if;
+  insert into situs.nilai_uraian as u (slug, id, no, nilai, catatan, oleh)
+  values (kelola_nilai.slug, kelola_nilai.peserta, kelola_nilai.no, kelola_nilai.nilai, left(btrim(coalesce(kelola_nilai.catatan, '')), 1000), p)
+  on conflict on constraint nilai_uraian_pkey do update set nilai = excluded.nilai, catatan = excluded.catatan, oleh = excluded.oleh, waktu = now();
+end $$;
+
+-- deletes the photos of a contest whose results are out, to make room; marks and scores stay
+create or replace function public.kelola_foto_hapus(slug text) returns void language plpgsql security definer set search_path = '' as $$
+begin
+  perform situs.wajib_pengelola();
+  if not situs.hasil_keluar(kelola_foto_hapus.slug) then raise exception 'belum'; end if;
+  delete from situs.foto f where f.slug = kelola_foto_hapus.slug;
 end $$;
 
 -- ------------------------------------------------------------------ the deploy (secret key only)
@@ -390,6 +596,9 @@ begin
   select x.slug, x.judul, x.harga from jsonb_to_recordset(coalesce(data -> 'buku', '[]'::jsonb)) x (slug text, judul text, harga jsonb)
   on conflict (slug) do update set judul = excluded.judul, harga = excluded.harga;
   for k in select * from jsonb_array_elements(data -> 'kontes') loop
+    if exists (select 1 from situs.kontes x where x.slug = k ->> 'slug' and x.asal = 'kelola') then
+      raise exception 'content/kontes/%.yml has the name of a contest made on the site: rename the file', k ->> 'slug';
+    end if;
     insert into situs.kontes (slug, nama, mulai, selesai, hasil, durasi, medali)
     values (k ->> 'slug', k ->> 'nama', to_timestamp((k ->> 'mulai')::numeric / 1000), to_timestamp((k ->> 'selesai')::numeric / 1000),
       to_timestamp((k ->> 'hasil')::numeric / 1000), (k ->> 'durasi')::integer, nullif(k -> 'medali', 'null'::jsonb))
@@ -429,7 +638,7 @@ do $$ declare f record; begin
     execute format('revoke all on function %s from public, anon, authenticated', f.fn);
     if f.s = 'public' then
       execute format('grant execute on function %s to %s', f.fn,
-        case when f.nama like 'situs\_%' then 'service_role' when f.nama = 'kontes_saya' then 'anon, authenticated' else 'authenticated' end);
+        case when f.nama like 'situs\_%' then 'service_role' when f.nama in ('kontes_saya', 'kontes_daftar') then 'anon, authenticated' else 'authenticated' end);
     end if;
   end loop;
 end $$;

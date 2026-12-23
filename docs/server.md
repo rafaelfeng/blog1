@@ -94,7 +94,7 @@ A manager of the site can open every book without a membership.
 - **Book orders.** A member picks a class on `beli.html`; the order appears on the manager's page and
   they send the transfer proof by WhatsApp with the order number. Check the transfer, press
   **Aktifkan**: the book opens in their account. A membership can also get an end date there.
-- **Official contests.** One file in `content/kontes/` with `jenis: resmi`, see
+- **Contests.** Made on `kelola-kontes.html`, see [`contest-system.md`](contest-system.md). Or one file in `content/kontes/` with `jenis: resmi`, see
   [`contest-system.md`](contest-system.md). Start, end and results follow the database's clock; no
   deploy is needed at those moments. The scores can be downloaded as CSV on the manager's page.
 - **Settings** in `site.yml`: `tamu_menit` (minutes for visitors, 0 = no limit), `kelas_anggota_baru`

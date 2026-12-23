@@ -460,6 +460,11 @@ function loadKontes(site, bank, now) {
 }
 function writeKontes(site, daftar, now) {
   fs.copyFileSync(path.join(__dirname, 'lib', 'kontes.js'), path.join(DIST, 'assets', 'js', 'konteslib.js'));
+  if (site.server) {
+    write('kontes/ikut/index.html', kontesTpl.ikutPage({ site }));
+    write('kontes/ikut/ruang.html', kontesTpl.ruangPage({ site, k: kontesTpl.DINAMIS }));
+    write('kelola-kontes.html', anggotaTpl.kelolaKontesPage({ site }));
+  }
   write('kontes/index.html', kontesTpl.indexPage({ site, daftar, now }));
   for (const k of daftar) {
     write(`kontes/${k.slug}/index.html`, kontesTpl.detailPage({ site, k, now }));
@@ -568,7 +573,7 @@ async function main() {
   site.harian = loadHarian(bank);
   const now = Date.now();
   const kontes = await loadKontes(site, bank, now);
-  site.kontes = kontes.length > 0;
+  site.kontes = kontes.length > 0 || !!site.server;
   const chaptersOf = (b) => b.parts.flatMap((p) => p.chapters);
   const count = books.reduce((s, b) => s + chaptersOf(b).reduce((t, c) => t + c.problems.length, 0), 0);
 
