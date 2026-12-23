@@ -38,6 +38,7 @@ ${print ? '' : `<link rel="preload" href="${rel}assets/font/jakarta-1.woff2" as=
 `}<link rel="stylesheet" href="${rel}assets/katex/katex.min.css">
 <link rel="stylesheet" href="${rel}assets/css/site.css">
 ${print ? '' : `<link rel="stylesheet" href="${rel}assets/css/kerangka.css">
+<link rel="stylesheet" href="${rel}assets/css/gerak.css">
 `}<link rel="stylesheet" href="${rel}assets/css/akun.css">
 ${print ? `<link rel="stylesheet" href="${rel}assets/css/print-page.css">` : ''}
 <link rel="icon" href="${rel}assets/img/logo.svg" type="image/svg+xml">
@@ -61,7 +62,8 @@ ${site.server ? `${serverTag(site)}
 ` : ''}<script src="${rel}assets/js/akun.js"></script>
 <script src="${rel}assets/js/kelas.js"></script>
 <script src="${rel}assets/js/app.js"></script>
-${site.server ? `<script src="${rel}assets/js/peran.js"></script>
+${print ? '' : `<script src="${rel}assets/js/gerak.js"></script>
+`}${site.server ? `<script src="${rel}assets/js/peran.js"></script>
 <script src="${rel}assets/js/anggota.js"></script>
 <script src="${rel}assets/js/belajar-hitung.js"></script>
 <script src="${rel}assets/js/belajar.js"></script>` : ''}
