@@ -10,11 +10,15 @@
 #   judul    judul paket di halaman Paket soal, {tahun} dan {babak} diisi (bila tidak ada: nama + tahun + babak)
 #            {babak} memuat juga Individu / Beregu (sumber.peserta) untuk kompetisi yang punya keduanya
 #   tingkat per babak boleh memakai Individu / Beregu sebagai nama babak: { Individu: 3, Beregu: 4 }
+#   jenjang  SD, SMP, atau SMA; daftar [SD, SMP, SMA] bila diadakan di beberapa jenjang. Soal tanpa
+#            sumber.jenjang memakai jenjang yang tertulis di label/atribusi, lalu jenjang_bawaan
+#            (bila tidak ada: jenjang terakhir di daftar)
 #   kode_bidang  true jika nomor soal memakai huruf bidang (A3, C5, G2, N1 di IMO Shortlist)
 #
 # Urutan penting: alias yang lebih panjang ("IMO Shortlist") harus di atas yang lebih pendek ("IMO").
 
 - kode: ISL
+  jenjang: SMA
   nama: IMO Shortlist
   alias: [IMO Shortlist, ISL, IMO SL]
   negara: Internasional
@@ -22,78 +26,98 @@
   kode_bidang: true
   tingkat: { 1: 5, 2: 6, 3: 6, 4: 7, 5: 7, 6: 8, 7: 8, 8: 9, "*": 9 }
 - kode: IMO
+  jenjang: SMA
   nama: International Mathematical Olympiad
   alias: [IMO]
   negara: Internasional
   jenis: uraian
   tingkat: { 1: 6, 2: 7, 3: 9, 4: 6, 5: 7, 6: 9 }
 - kode: APMO
+  jenjang: SMA
   nama: Asian Pacific Mathematics Olympiad
   alias: [APMO]
   negara: Internasional
   jenis: uraian
   tingkat: { 1: 5, 2: 6, 3: 7, 4: 7, 5: 8 }
 - kode: EGMO
+  jenjang: SMA
   nama: European Girls' Mathematical Olympiad
   alias: [EGMO]
   negara: Internasional
   jenis: uraian
   tingkat: { 1: 5, 2: 6, 3: 8, 4: 5, 5: 6, 6: 8 }
 - kode: JBMO
+  jenjang: SMP
   nama: Junior Balkan Mathematical Olympiad
   alias: [JBMO]
   negara: Internasional
   jenis: uraian
   tingkat: { 1: 4, 2: 5, 3: 5, 4: 6 }
 - kode: BMO
+  jenjang: SMA
   nama: Balkan Mathematical Olympiad
   alias: [Balkan MO, BMO]
   negara: Internasional
   jenis: uraian
   tingkat: { 1: 5, 2: 6, 3: 7, 4: 8 }
 - kode: RMM
+  jenjang: SMA
   nama: Romanian Masters of Mathematics
   alias: [RMM]
   negara: Internasional
   jenis: uraian
   tingkat: 8
 - kode: USAJMO
+  jenjang: SMA
   nama: USA Junior Mathematical Olympiad
   alias: [USAJMO, JMO]
   negara: Amerika Serikat
   jenis: uraian
   tingkat: { 1: 5, 2: 6, 3: 7, 4: 5, 5: 6, 6: 7 }
 - kode: USAMO
+  jenjang: SMA
   nama: USA Mathematical Olympiad
   alias: [USAMO]
   negara: Amerika Serikat
   jenis: uraian
   tingkat: { 1: 6, 2: 7, 3: 8, 4: 6, 5: 7, 6: 8 }
 - kode: AIME
+  jenjang: SMA
   nama: American Invitational Mathematics Examination
   alias: [AIME]
   negara: Amerika Serikat
   jenis: isian
   tingkat: { "1-4": 3, "5-9": 4, "10-13": 5, "14-15": 6 }
+- kode: AHSME
+  nama: American High School Mathematics Examination
+  jenjang: SMA
+  alias: [AHSME, ASHME]
+  negara: Amerika Serikat
+  jenis: pilihan-ganda
+  tingkat: { "1-10": 1, "11-20": 2, "21-35": 3, "*": 4 }
 - kode: AMC 12
+  jenjang: SMA
   nama: AMC 12
   alias: [AMC 12A, AMC 12B, AMC 12, AMC12A, AMC12B, AMC12]
   negara: Amerika Serikat
   jenis: pilihan-ganda
   tingkat: { "1-10": 2, "11-20": 3, "21-25": 4 }
 - kode: AMC 10
+  jenjang: SMA
   nama: AMC 10
   alias: [AMC 10A, AMC 10B, AMC 10, AMC10A, AMC10B, AMC10]
   negara: Amerika Serikat
   jenis: pilihan-ganda
   tingkat: { "1-10": 1, "11-20": 2, "21-25": 3 }
 - kode: CMIMC
+  jenjang: SMA
   nama: Carnegie Mellon Informatics and Mathematics Competition
   alias: [CMIMC, CMIMC Algebra, CMIMC Combinatorics, CMIMC Geometry, CMIMC Team, CMIMC Individual, CMIMC Power]
   negara: Amerika Serikat
   jenis: isian
   tingkat: { "1-3": 3, "4-7": 4, "8-10": 5, "*": 4 }
 - kode: OSN SMA
+  jenjang: SMA
   nama: "OSN: Olimpiade Sains Nasional, matematika SMA"
   alias: [OSN SMA, KSN SMA, OSN Nasional SMA, OSN-N SMA]
   judul: "Soal OSN tingkat Nasional Matematika SMA {tahun}"
@@ -102,6 +126,7 @@
   # 8 soal dalam 2 hari; soal 1 dan 5 paling mudah, 4 dan 8 paling sulit
   tingkat: { 1: 5, 2: 5, 3: 6, 4: 7, 5: 5, 6: 6, 7: 6, 8: 7, "*": 6 }
 - kode: OSN-P SMA
+  jenjang: SMA
   nama: "OSP: Olimpiade Sains tingkat Provinsi, matematika SMA"
   alias: [OSN-P SMA, OSP SMA, KSN-P SMA, OSN Provinsi SMA]
   judul: "Soal OSN tingkat Provinsi Matematika SMA {tahun}"
@@ -110,6 +135,7 @@
   # 20 isian singkat lalu 5 uraian (bagian kedua lebih sulit)
   tingkat: { "1-7": 2, "8-14": 3, "15-20": 3, "21-23": 4, "24-25": 5, "*": 3 }
 - kode: OSN-K SMA
+  jenjang: SMA
   nama: "OSK: Olimpiade Sains tingkat Kabupaten/Kota, matematika SMA"
   alias: [OSN-K SMA, OSK SMA, KSN-K SMA]
   judul: "Soal OSN tingkat Kabupaten/Kota Matematika SMA {tahun}"
@@ -117,30 +143,56 @@
   jenis: isian
   tingkat: { "1-10": 1, "11-20": 2, "*": 2 }
 - kode: Indonesian TST
+  jenjang: SMA
   nama: Seleksi Tim Olimpiade Matematika Indonesia (TST)
   alias: [Indonesian TST, TST Indonesia, Pelatnas]
   negara: Indonesia
   jenis: uraian
   tingkat: { 1: 6, 2: 7, 3: 7, 4: 8, "*": 7 }
 - kode: Logika UI
+  jenjang: [SMP, SMA]
   nama: Kompetisi Matematika Logika UI
   alias: [Logika UI, LOGIKA UI]
   negara: Indonesia
   jenis: pilihan-ganda
   tingkat: { Penyisihan: { "1-20": 2, "*": 3 }, Semifinal: 3, Final: 4, "*": { "1-20": 2, "*": 3 } }
 - kode: OMITS ITS
+  jenjang: [SD, SMP, SMA]
   nama: Olimpiade Matematika ITS (OMITS)
   alias: [OMITS ITS, OMITS]
   negara: Indonesia
   jenis: pilihan-ganda
   tingkat: { Penyisihan: { "1-20": 2, "*": 3 }, Semifinal: 3, Final: 4, "*": 3 }
+- kode: LMNas UGM
+  nama: Lomba Matematika Nasional UGM
+  jenjang: [SD, SMP, SMA]
+  alias: [LMNas UGM, LMNas, LMNAS UGM, LMNAS]
+  negara: Indonesia
+  jenis: pilihan-ganda
+  tingkat: { Penyisihan: { "1-15": 2, "*": 3 }, Semifinal: { "1-10": 3, "*": 4 }, "100 besar": 4, "20 besar": 5, "*": 3 }
+- kode: PHI UNISMA
+  nama: PHI Universitas Islam Malang (UNISMA)
+  jenjang: [SD, SMP, SMA]
+  alias: [PHI UNISMA, PHI]
+  negara: Indonesia
+  jenis: isian
+  tingkat: { Penyisihan: 2, Final: 3, "*": 3 }
+- kode: PEMNAS UB
+  nama: PEMNAS Universitas Brawijaya
+  jenjang: SMA
+  alias: [PEMNAS UB, PEMNAS]
+  negara: Indonesia
+  jenis: isian
+  tingkat: { Penyisihan: { "1-15": 2, "*": 3 }, Semifinal: 4, "*": 3 }
 - kode: AMC 8
+  jenjang: SMP
   nama: AMC 8
   alias: [AMC 8, AMC8]
   negara: Amerika Serikat
   jenis: pilihan-ganda
   tingkat: { "1-15": 1, "16-25": 2 }
 - kode: IWYMIC
+  jenjang: SMP
   nama: Invitational World Youth Mathematics Intercity Competition
   alias: [IWYMIC, TIMC]
   negara: Internasional
@@ -149,30 +201,35 @@
   # Individu: 1-12 isian singkat, 13-15 uraian; Beregu: 10 soal, makin sulit
   tingkat: { Individu: { "1-6": 2, "7-12": 3, "*": 4 }, Beregu: { "1-5": 3, "*": 4 }, "*": 3 }
 - kode: SEAMO
+  jenjang: [SD, SMP, SMA]
   nama: Southeast Asian Mathematical Olympiad
   alias: [SEAMO]
   negara: Internasional
   jenis: isian
   tingkat: { "1-10": 2, "*": 3 }
 - kode: OSN
+  jenjang: [SD, SMP, SMA]
   nama: Olimpiade Sains Nasional
   alias: [OSN, KSN, ONMIPA]
   negara: Indonesia
   jenis: uraian
   tingkat: { 1: 5, 2: 6, 3: 6, 4: 5, 5: 6, 6: 7, 7: 6, 8: 7 }
 - kode: OSP
+  jenjang: [SD, SMP, SMA]
   nama: Olimpiade Sains Provinsi
   alias: [OSP, KSN-P, KSNP]
   negara: Indonesia
   jenis: isian
   tingkat: 3
 - kode: OSK
+  jenjang: [SD, SMP, SMA]
   nama: Olimpiade Sains Kabupaten/Kota
   alias: [OSK, KSN-K, KSNK, OSN-K]
   negara: Indonesia
   jenis: isian
   tingkat: 2
 - kode: KTOM
+  jenjang: SMA
   nama: Kompetisi Tingkat Olimpiade Matematika
   alias: [KTOM]
   negara: Indonesia

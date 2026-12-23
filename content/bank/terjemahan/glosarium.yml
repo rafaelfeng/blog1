@@ -1,0 +1,303 @@
+# Glosarium Inggris -> Indonesia untuk istilah olimpiade matematika.
+#
+# Dipakai di dua tempat:
+#   1. terjemahan otomatis (scripts/terjemah.js): istilah yang muncul di soal wajib
+#      diterjemahkan persis seperti di sini;
+#   2. klasifikasi topik (scripts/lib/topik-model.js): kata Inggris disamakan dengan kata
+#      Indonesia, sehingga model yang belajar dari buku juga mengerti soal Inggris.
+#
+# Format: istilah inggris: istilah indonesia (huruf kecil, bentuk tunggal). Frasa yang lebih
+# panjang didahulukan otomatis, dan bentuk jamak (-s, -es) dikenali sendiri.
+# Istilahnya mengikuti buku Kompilasi Modul Pelatihan OSN Matematika SMA.
+
+# ---- kalimat soal
+let: misalkan
+suppose: misalkan
+given that: diketahui bahwa
+prove that: buktikan bahwa
+show that: tunjukkan bahwa
+find all: tentukan semua
+determine all: tentukan semua
+find: tentukan
+determine: tentukan
+evaluate: hitunglah
+compute: hitunglah
+how many: berapa banyak
+what is: berapakah
+in terms of: dinyatakan dalam
+such that: sehingga
+if and only if: jika dan hanya jika
+for all: untuk semua
+for every: untuk setiap
+there exists: terdapat
+at least: paling sedikit
+at most: paling banyak
+exactly: tepat
+respectively: berturut-turut
+distinct: berbeda
+at random: secara acak
+consecutive: berurutan
+least possible value: nilai terkecil yang mungkin
+greatest possible value: nilai terbesar yang mungkin
+none of these: tidak ada yang benar
+the figure below: gambar di bawah
+diagram: gambar
+shaded region: daerah yang diarsir
+
+# ---- bilangan
+number: bilangan
+integer: bilangan bulat
+positive integer: bilangan bulat positif
+nonnegative integer: bilangan bulat tak negatif
+natural number: bilangan asli
+real number: bilangan real
+rational number: bilangan rasional
+irrational number: bilangan irasional
+complex number: bilangan kompleks
+prime number: bilangan prima
+prime: prima
+composite: komposit
+odd: ganjil
+even: genap
+digit: digit
+two-digit: dua digit
+three-digit: tiga digit
+units digit: digit satuan
+sum of the digits: jumlah digit
+divisor: pembagi
+proper divisor: pembagi sejati
+factor: faktor
+multiple: kelipatan
+divisible by: habis dibagi
+divides: membagi
+divided by: dibagi
+remainder: sisa
+quotient: hasil bagi
+greatest common divisor: faktor persekutuan terbesar
+greatest common factor: faktor persekutuan terbesar
+least common multiple: kelipatan persekutuan terkecil
+relatively prime: relatif prima
+coprime: relatif prima
+perfect square: kuadrat sempurna
+perfect cube: kubik sempurna
+square-free: bebas kuadrat
+squarefree: bebas kuadrat
+congruent modulo: kongruen modulo
+decimal: desimal
+base: basis
+palindrome: palindrom
+floor: lantai
+
+# ---- aljabar
+sum: jumlah
+difference: selisih
+product: hasil kali
+ratio: perbandingan
+fraction: pecahan
+numerator: pembilang
+denominator: penyebut
+square root: akar kuadrat
+cube root: akar pangkat tiga
+square: kuadrat
+cube: pangkat tiga
+power: pangkat
+exponent: eksponen
+logarithm: logaritma
+absolute value: nilai mutlak
+expression: bentuk
+simplify: sederhanakan
+equation: persamaan
+system of equations: sistem persamaan
+solution: solusi
+solve: selesaikan
+root: akar
+polynomial: polinom
+quadratic: kuadrat
+cubic: kubik
+coefficient: koefisien
+leading coefficient: koefisien utama
+constant term: suku konstan
+degree: derajat
+monic: monik
+function: fungsi
+functional equation: persamaan fungsional
+domain: domain
+inequality: ketaksamaan
+minimum value: nilai minimum
+maximum value: nilai maksimum
+minimum: minimum
+maximum: maksimum
+smallest: terkecil
+largest: terbesar
+arithmetic mean: rata-rata aritmetika
+geometric mean: rata-rata geometri
+average: rata-rata
+mean: rata-rata
+median: median
+sequence: barisan
+series: deret
+term: suku
+arithmetic progression: barisan aritmetika
+arithmetic sequence: barisan aritmetika
+geometric progression: barisan geometri
+geometric sequence: barisan geometri
+common difference: beda
+common ratio: rasio
+recurrence: rekurensi
+integral: integral
+derivative: turunan
+limit: limit
+matrix: matriks
+
+# ---- kombinatorika
+set: himpunan
+subset: himpunan bagian
+element: anggota
+union: gabungan
+intersection: irisan
+permutation: permutasi
+combination: kombinasi
+arrangement: susunan
+number of ways: banyak cara
+way: cara
+ordered pair: pasangan terurut
+ordered triple: tripel terurut
+pair: pasangan
+probability: peluang
+expected value: nilai harapan
+fair coin: koin setimbang
+coin: koin
+die: dadu
+dice: dadu
+card: kartu
+ball: bola
+box: kotak
+player: pemain
+game: permainan
+winning strategy: strategi menang
+move: langkah
+board: papan
+chessboard: papan catur
+grid: petak
+color: warna
+colour: warna
+colored: diwarnai
+coloured: diwarnai
+tournament: turnamen
+team: tim
+handshake: jabat tangan
+friend: teman
+graph: graf
+vertex: titik sudut
+vertices: titik sudut
+edge: sisi
+path: lintasan
+pigeonhole principle: prinsip sarang merpati
+invariant: invarian
+
+# ---- geometri
+point: titik
+line: garis
+line segment: ruas garis
+segment: ruas garis
+ray: sinar garis
+plane: bidang
+angle: sudut
+acute angle: sudut lancip
+obtuse angle: sudut tumpul
+right angle: sudut siku-siku
+triangle: segitiga
+right triangle: segitiga siku-siku
+isosceles triangle: segitiga sama kaki
+equilateral triangle: segitiga sama sisi
+acute triangle: segitiga lancip
+quadrilateral: segiempat
+convex quadrilateral: segiempat konveks
+parallelogram: jajar genjang
+rectangle: persegi panjang
+rhombus: belah ketupat
+trapezoid: trapesium
+trapezium: trapesium
+kite: layang-layang
+polygon: segi banyak
+regular polygon: segi banyak beraturan
+pentagon: segilima
+hexagon: segienam
+octagon: segidelapan
+side: sisi
+side length: panjang sisi
+diagonal: diagonal
+length: panjang
+width: lebar
+height: tinggi
+area: luas
+perimeter: keliling
+circumference: keliling lingkaran
+volume: volume
+surface area: luas permukaan
+circle: lingkaran
+semicircle: setengah lingkaran
+radius: jari-jari
+radii: jari-jari
+diameter: diameter
+center: pusat
+centre: pusat
+chord: tali busur
+arc: busur
+tangent: menyinggung
+tangent line: garis singgung
+secant: garis potong
+inscribed in: di dalam
+circumcircle: lingkaran luar
+circumcenter: titik pusat lingkaran luar
+circumscribed: melingkupi
+circumradius: jari-jari lingkaran luar
+incircle: lingkaran dalam
+inscribed circle: lingkaran dalam
+incenter: titik pusat lingkaran dalam
+inradius: jari-jari lingkaran dalam
+excircle: lingkaran singgung luar
+orthocenter: titik tinggi
+centroid: titik berat
+altitude: garis tinggi
+angle bisector: garis bagi
+bisector: garis bagi
+perpendicular bisector: garis sumbu
+perpendicular: tegak lurus
+parallel: sejajar
+midpoint: titik tengah
+foot of the perpendicular: kaki garis tegak lurus
+intersect: berpotongan
+collinear: segaris
+concurrent: konkuren
+concyclic: terletak pada satu lingkaran
+cyclic quadrilateral: segiempat siklis
+similar: sebangun
+congruent: kongruen
+reflection: pencerminan
+rotation: rotasi
+locus: tempat kedudukan
+coordinate: koordinat
+slope: gradien
+vector: vektor
+sphere: bola
+hemisphere: setengah bola
+cone: kerucut
+cylinder: tabung
+pyramid: limas
+prism: prisma
+tetrahedron: bidang empat
+solid: bangun ruang
+
+# ---- soal cerita
+speed: kecepatan
+distance: jarak
+hour: jam
+minute: menit
+mile: mil
+percent: persen
+price: harga
+cost: biaya
+discount: diskon
+age: umur
+weight: berat

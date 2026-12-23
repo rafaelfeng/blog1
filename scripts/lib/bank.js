@@ -13,6 +13,7 @@
 //   %   label: IMO 2019/1
 //   %   kompetisi: IMO
 //   %   tahun: 2019
+//   %   jenjang: SMA              SD | SMP | SMA, for competitions held at several school levels
 //   %   nomor: 1
 //   %   url: https://...
 //   %   diskusi: https://...         discussion thread (e.g. AoPS), linked under the problem
@@ -42,6 +43,7 @@
   var STATUS = ['draf', 'tinjau', 'terbit'];
   var JENIS = ['isian', 'uraian', 'pilihan-ganda'];
   var BAHASA = ['id', 'en'];
+  var JENJANG = ['SD', 'SMP', 'SMA'];
   var KLAS_FIELDS = ['topik', 'tingkat', 'negara', 'kompetisi', 'tahun', 'jenis', 'bahasa'];
   var REQUIRED_SUMBER = ['label', 'atribusi', 'lisensi'];
 
@@ -152,6 +154,7 @@
     REQUIRED_SUMBER.forEach(function (f) { if (!String(s[f] || '').trim()) errs.push('sumber.' + f + ' wajib diisi'); });
     if (s.url && !/^https?:\/\/\S+$/.test(s.url)) errs.push('sumber.url harus tautan http(s)');
     if (s.diskusi && !/^https?:\/\/\S+$/.test(s.diskusi)) errs.push('sumber.diskusi harus tautan http(s)');
+    if (s.jenjang && JENJANG.indexOf(s.jenjang) < 0) errs.push('sumber.jenjang harus ' + JENJANG.join(', '));
     if (p.statement === null || !String(p.statement).trim()) errs.push('soal kosong (\\begin{problem} ... \\end{problem})');
     ['statement', 'solution'].forEach(function (f) { if (p[f] && !balanced(p[f])) errs.push('kurung kurawal tidak seimbang di ' + f); });
     (p.hints || []).forEach(function (h, k) { if (!balanced(h)) errs.push('kurung kurawal tidak seimbang di petunjuk ' + (k + 1)); });
@@ -252,7 +255,7 @@
   // LaTeX -> lower-case text that keeps command names ("\angle") and plain words
   function normalize(src) {
     return ' ' + String(src || '').toLowerCase()
-      .replace(/%[^\n]*/g, ' ')
+      .replace(/\\%/g, ' persen ').replace(/%[^\n]*/g, ' ')
       .replace(/\\(?:left|right|big|bigg|displaystyle|mathrm|text|textbf|emph)\b/g, ' ')
       .replace(/\$/g, ' ')
       .replace(/\s+/g, ' ') + ' ';
@@ -266,28 +269,96 @@
   }
   var ISL_LETTER = { A: 'al', C: 'ko', G: 'ge', N: 'tb' };
 
+  // ---- words of a problem, for the topic model (scripts/lib/topik-model.js)
+  // English terms become Indonesian ones, longest phrase first ("right triangle" before "triangle")
+  function glossaryIndex(glos) {
+    var map = {}, keys = Object.keys(glos || {}).sort(function (a, b) { return b.length - a.length; });
+    keys.forEach(function (k) { map[k.toLowerCase()] = String(glos[k]).toLowerCase(); });
+    var esc = keys.map(function (k) { return k.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+    return { map: map, re: esc.length ? new RegExp('(^|[^a-z\\\\])(' + esc.join('|') + ')(e?s)?(?![a-z])', 'g') : null };
+  }
+  // answer choices, pictures and layout say little about the topic
+  function withoutChoices(src) {
+    return String(src || '')
+      .replace(/\\begin\{(tikzpicture|asy)\}[\s\S]*?\\end\{\1\}/g, ' ')
+      .replace(/\\includegraphics(\[[^\]]*\])?\{[^}]*\}/g, ' ')
+      .replace(/\\choices[\s\S]*$/, ' ')
+      .replace(/\\begin\{enumerate\}\s*\[label=\\alph\*?[\s\S]*?\\end\{enumerate\}/g, ' ');
+  }
+  var STOP = {};
+  'yang dan dari pada untuk dengan adalah ini itu di ke dalam oleh sebagai juga maka jika atau tersebut tentukan misalkan diketahui diberikan nilai the of and a an is are in to that be with for on by as if it from at this which when let its has have two'.split(' ').forEach(function (w) { STOP[w] = 1; });
+  function features(src, g) {
+    var t = normalize(withoutChoices(src));
+    if (g && g.re) t = t.replace(g.re, function (m, pre, w) { return pre + g.map[w]; }).replace(g.re, function (m, pre, w) { return pre + g.map[w]; });
+    var out = {};
+    (t.match(/\\[a-z]+/g) || []).forEach(function (c) { if (!/^\\(begin|end|item|frac|dfrac|tfrac|cdot|times|dots|ldots|cdots|quad|qquad|overline|label|left|right|center|small|bf|it)$/.test(c)) out[c] = 1; });
+    var words = t.replace(/\\[a-z]+/g, ' ').match(/[a-z\u00c0-\u024f]{3,}(?:-[a-z]{3,})?/g) || [];
+    words.forEach(function (w, i) {
+      if (STOP[w]) return;
+      out[w] = 1;
+      var n = words[i + 1];
+      if (n && !STOP[n]) out[w + ' ' + n] = 1;
+    });
+    if (/[a-z]\([a-z0-9+\-]+\)/.test(t)) out['#f(x)'] = 1;
+    if (/[a-z]\^\{?[2-9n]/.test(t)) out['#pangkat'] = 1;
+    if (/[a-z0-9]\^\{?[a-z]/.test(t)) out['#eksponen'] = 1;
+    if (/_\{?(n|i|k|1)\b/.test(t)) out['#indeks'] = 1;
+    if (/[^<>]=/.test(t)) out['#sama'] = 1;
+    return Object.keys(out);
+  }
+  // the model's probability for every topic
+  function modelScores(statement, tax) {
+    var m = tax.model;
+    if (!m) return null;
+    if (!m._g) Object.defineProperty(m, '_g', { value: glossaryIndex(m.glos), enumerable: false });
+    var known = features(statement, m._g).filter(function (f) { return Object.prototype.hasOwnProperty.call(m.kata, f); });
+    if (!known.length) return null;
+    var norm = Math.sqrt(known.reduce(function (s, f) { return s + m.kata[f][0] * m.kata[f][0]; }, 0));
+    var z = m.bias.slice(), why = {};
+    known.forEach(function (f) {
+      var row = m.kata[f][1];
+      Object.keys(row).forEach(function (k) { z[k] += row[k] / norm; (why[k] = why[k] || []).push([row[k], f]); });
+    });
+    var max = Math.max.apply(null, z), sum = 0;
+    z = z.map(function (x) { var v = Math.exp(x - max); sum += v; return v; });
+    var out = {};
+    m.topik.forEach(function (id, k) {
+      out[id] = { p: z[k] / sum, why: (why[k] || []).sort(function (a, b) { return b[0] - a[0]; }).filter(function (x) { return x[0] > 0 && x[1].charAt(0) !== '#'; }).slice(0, 3).map(function (x) { return x[1]; }) };
+    });
+    return out;
+  }
+
+  // Topics from two readings: the keywords of taksonomi.yml and the model trained on the book
+  // and on the editor's own choices. Each topic weighs (0.1 + probability) x (1 + keyword score)^1.5;
+  // the field (bidang) is the one with the largest total. The two constants were chosen by
+  // cross-validation on checked problems.
   function guessTopics(statement, tax, hintBidang) {
-    var text = normalize(statement);
+    var text = normalize(withoutChoices(statement));
+    var model = modelScores(statement, tax);
     var scored = topics(tax).map(function (t) {
       var hits = [], score = 0;
       (t.kuat || []).forEach(function (k) { if (hasKey(text, k)) { score += 3; hits.push(k); } });
       (t.kata || []).forEach(function (k) { if (hasKey(text, k)) { score += 1; hits.push(k); } });
-      if (hintBidang && t.bidang === hintBidang) score += 2;
-      return { t: t, score: score, hits: hits };
+      var m = model && model[t.id];
+      if (m) m.why.forEach(function (w) { if (hits.length < 4 && hits.indexOf(w) < 0) hits.push(w); });
+      return { t: t, key: score, hits: hits, w: (m ? 0.1 + m.p : 1) * Math.pow(1 + score, 1.5) * (hintBidang && t.bidang !== hintBidang ? 0 : 1) };
     });
+    var total = scored.reduce(function (s, x) { return s + x.w; }, 0) || 1;
     var byBidang = {};
-    scored.forEach(function (x) { byBidang[x.t.bidang] = (byBidang[x.t.bidang] || 0) + x.score; });
+    scored.forEach(function (x) { x.w /= total; byBidang[x.t.bidang] = (byBidang[x.t.bidang] || 0) + x.w; });
+    if (!hintBidang && !model && !scored.some(function (x) { return x.key; })) return { bidang: null, topik: [], yakin: 0, alasan: 'tidak ada kata kunci yang cocok' };
     var best = hintBidang || Object.keys(byBidang).sort(function (a, b) { return byBidang[b] - byBidang[a]; })[0];
-    if (!best || !byBidang[best]) return { bidang: null, topik: [], alasan: 'tidak ada kata kunci yang cocok' };
-    var inField = scored.filter(function (x) { return x.t.bidang === best && x.score > 0; }).sort(function (a, b) { return b.score - a.score; });
-    var top = inField.length ? inField[0].score : 0;
-    var chosen = inField.filter(function (x, i) { return i < 2 && x.score >= Math.max(2, top * 0.6); });
-    if (!chosen.length && inField.length) chosen = [inField[0]];
+    var inField = scored.filter(function (x) { return x.t.bidang === best && x.w > 0; }).sort(function (a, b) { return b.w - a.w; });
+    var top = inField.length ? inField[0].w : 0;
+    var chosen = inField.filter(function (x, i) { return i === 0 || (i === 1 && x.w >= top * 0.5); });
     var b = bidangById(tax, best);
+    // how sure: the share of the chosen topics, 0-100
+    var yakin = Math.round(100 * chosen.reduce(function (s, x) { return s + x.w; }, 0));
     return {
       bidang: best,
       topik: chosen.map(function (x) { return x.t.id; }),
-      alasan: (b ? b.nama : best) + (hintBidang ? ' (kode soal)' : '') + (chosen.length ? ': ' + chosen.map(function (x) { return x.t.nama + ' [' + x.hits.slice(0, 4).join(', ') + ']'; }).join('; ') : ''),
+      yakin: yakin,
+      alasan: (b ? b.nama : best) + (hintBidang ? ' (kode soal)' : '') + (chosen.length ? ': ' + chosen.map(function (x) { return x.t.nama + ' [' + x.hits.slice(0, 4).join(', ') + ']'; }).join('; ') : '') + '; yakin ' + yakin + '%',
     };
   }
   function guessJenis(statement) {
@@ -298,11 +369,45 @@
     return 'isian';
   }
   function guessBahasa(statement) {
-    var t = normalize(statement).replace(/\\[a-z]+/g, ' ');
+    var t = normalize(withoutChoices(statement)).replace(/\\[a-z]+/g, ' ');
     var count = function (words) { return words.reduce(function (s, w) { return s + (t.match(new RegExp('(^|\\W)' + w + '(?=\\W)', 'g')) || []).length; }, 0); };
     var en = count(['the', 'of', 'and', 'that', 'is', 'let', 'find', 'prove', 'such', 'all', 'with', 'are']);
     var id = count(['yang', 'dan', 'adalah', 'dari', 'tentukan', 'misalkan', 'bilangan', 'buktikan', 'sehingga', 'semua', 'dengan', 'untuk']);
     return id >= en ? 'id' : 'en';
+  }
+
+  // school level: written in the source, else read from its label, round or attribution, else
+  // the competition's own level (jenjang: in kompetisi.yml; a list = held at several levels,
+  // the first one is assumed)
+  function jenjangOf(s, comp) {
+    if (s.jenjang) return { v: s.jenjang, alasan: 'ditulis di sumber' };
+    var text = [s.label, s.babak, s.atribusi, s.kompetisi].join(' ');
+    var m = /(^|[^A-Za-z])(SD|SMP|SMA)(?![A-Za-z])/.exec(text);
+    if (m) return { v: m[2], alasan: 'dari label atau atribusi (' + m[2] + ')' };
+    var j = comp ? [].concat(comp.jenjang || []) : [];
+    if (j.length > 1) return { v: comp.jenjang_bawaan || j[j.length - 1], alasan: comp.kode + ' punya jenjang ' + j.join(', ') + '; dianggap ' + (comp.jenjang_bawaan || j[j.length - 1]) + ' karena sumber tidak menyebutkannya' };
+    return j.length ? { v: j[0], alasan: 'jenjang ' + comp.kode } : { v: null, alasan: 'belum diketahui' };
+  }
+
+  // ---- difficulty from the text itself
+  // Signals that make a problem harder or easier than its place in the paper suggests.
+  // Returns { nilai, tanda[] }: about -1.5 (one direct step) to +1.5 (proof, several ideas).
+  var TOPIK_BERAT = { 'al.fungsi': 0.3, 'al.ketaksamaan': 0.3, 'ko.graf': 0.3, 'ko.invarian': 0.4, 'ko.sarang-merpati': 0.3, 'ge.ceva-menelaus': 0.4, 'ge.titik-istimewa': 0.4, 'tb.diophantine': 0.3, 'al.aritmetika': -0.4, 'ge.sudut': -0.1 };
+  function contentLevel(statement, topik, comp) {
+    var src = withoutChoices(statement), t = normalize(src);
+    var words = (t.replace(/\\[a-z]+/g, ' ').match(/[a-z\u00c0-\u024f]{2,}/g) || []).length;
+    var v = 0, tanda = [];
+    function add(x, name) { v += x; tanda.push((x > 0 ? '+ ' : '− ') + name); }
+    // a proof is nothing special in a proof contest
+    if (!(comp && comp.jenis === 'uraian') && /(^|\W)(prove|show that|buktikan|tunjukkan)(\W|$)/.test(t)) add(0.7, 'perlu bukti');
+    if (/(^|\W)(find all|determine all|tentukan semua|carilah semua|semua fungsi|all functions)(\W|$)/.test(t)) add(0.4, 'mencari semua solusi');
+    if (/for (all|every|each|any)|untuk (semua|setiap|sebarang)|there (exists?|is a)|terdapat/.test(t)) add(0.2, 'kuantor');
+    if (words > 70) add(0.4, 'soal panjang'); else if (words < 14) add(-0.4, 'soal pendek');
+    if (/^\s*(nilai dari|hasil dari|hitung|sederhanakan|what is|evaluate|simplify|compute|the value of|bentuk sederhana)/.test(t)) add(-0.4, 'hitung langsung');
+    if (/\\(sum|prod|binom|lfloor|equiv|pmod|varphi)/.test(t)) add(0.2, 'notasi lanjut');
+    var b = (topik || []).reduce(function (m, id) { var x = TOPIK_BERAT[id] || 0; return Math.abs(x) > Math.abs(m) ? x : m; }, 0);
+    if (Math.abs(b) >= 0.3) add(b, b > 0 ? 'topik lanjut' : 'soal cerita');
+    return { nilai: Math.round(v * 10) / 10, tanda: tanda };
   }
 
   // p = { meta, statement } -> automatic classification (with reasons)
@@ -319,12 +424,23 @@
     var peserta = s.peserta || (/\b(beregu|team|tim)\b/i.test(babak) ? 'beregu' : /\b(individu|individual)\b/i.test(babak) ? 'individu' : null);
     var tingkat = difficultyFor(comp, nomor, [babak, PESERTA[peserta] || ''].join(' ').trim());
     var alasan = { topik: tg.alasan };
-    if (tingkat === null) { tingkat = 4; alasan.tingkat = comp ? 'tingkat ' + comp.kode + ' belum diatur di kompetisi.yml' : 'kompetisi tidak dikenal: nilai tengah'; }
-    else alasan.tingkat = comp.kode + (babak ? ' ' + babak : '') + (nomor ? ' nomor ' + nomor : '') + ' (kompetisi.yml)';
+    var jj = jenjangOf(s, comp);
+    alasan.jenjang = jj.alasan;
+    var dasar = tingkat, isi = contentLevel(p.statement, tg.topik, comp);
+    if (dasar === null) {
+      dasar = { SD: 1, SMP: 2, SMA: 3 }[jj.v] || 4;
+      alasan.tingkat = (comp ? 'tingkat ' + comp.kode + ' belum diatur di kompetisi.yml' : 'kompetisi tidak dikenal') + ': nilai awal ' + dasar;
+    } else alasan.tingkat = comp.kode + (babak ? ' ' + babak : '') + (nomor ? ' nomor ' + nomor : '') + ': ' + dasar + ' (kompetisi.yml)';
+    // the text moves the level by one step at most, and only when several signals agree
+    var geser = isi.nilai >= 0.8 ? 1 : isi.nilai <= -0.8 ? -1 : 0;
+    tingkat = Math.max(1, Math.min(10, dasar + geser));
+    if (tingkat !== dasar) alasan.tingkat += ', ' + (geser > 0 ? 'naik' : 'turun') + ' 1 karena isi soal';
+    if (isi.tanda.length) alasan.tingkat += ' [' + isi.tanda.join(', ') + ']';
     var jenis = guessJenis(p.statement);
     if (comp && comp.jenis && jenis !== 'pilihan-ganda' && !(comp.jenis === 'isian' && jenis === 'uraian' && /prove|buktikan/i.test(p.statement || ''))) jenis = comp.jenis;
     return {
       bidang: tg.bidang,
+      yakinTopik: tg.yakin,
       topik: tg.topik,
       tingkat: tingkat,
       negara: s.negara || (comp ? comp.negara : null),
@@ -333,6 +449,7 @@
       nomor: nomor || null,
       babak: s.babak || parsed.babak || null,
       peserta: peserta,
+      jenjang: jj.v,
       jenis: jenis,
       bahasa: guessBahasa(p.statement),
       alasan: alasan,
@@ -355,15 +472,16 @@
     out.nomor = auto.nomor;
     out.babak = auto.babak;
     out.peserta = auto.peserta;
+    out.jenjang = auto.jenjang;
     out.bintang = starsFor(out.tingkat, tax);
     return out;
   }
 
   return {
-    STATUS: STATUS, JENIS: JENIS, BAHASA: BAHASA, KLAS_FIELDS: KLAS_FIELDS, REQUIRED_SUMBER: REQUIRED_SUMBER,
+    STATUS: STATUS, JENJANG: JENJANG, jenjangOf: jenjangOf, contentLevel: contentLevel, JENIS: JENIS, BAHASA: BAHASA, KLAS_FIELDS: KLAS_FIELDS, REQUIRED_SUMBER: REQUIRED_SUMBER,
     parseFile: parseFile, serializeFile: serializeFile, pathFor: pathFor, slug: slug, validate: validate, balanced: balanced,
     topics: topics, topicById: topicById, bidangById: bidangById, starsFor: starsFor,
     competition: competition, parseLabel: parseLabel, difficultyFor: difficultyFor, PESERTA: PESERTA, roundName: roundName,
-    classify: classify, effective: effective,
+    classify: classify, effective: effective, features: features, glossaryIndex: glossaryIndex,
   };
 });

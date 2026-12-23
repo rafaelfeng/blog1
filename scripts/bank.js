@@ -13,6 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const yaml = require('js-yaml');
 const Bank = require('./lib/bank');
+const TopikModel = require('./lib/topik-model');
 const { parseCsv } = require('./import-soal');
 
 const ROOT = path.join(__dirname, '..');
@@ -47,9 +48,11 @@ function loadAll({ tax, reg }, onError) {
     ids.set(p.meta.id, rel);
     p.file = rel;
     p.status = p.meta.status || 'draf';
-    p.klas = Bank.effective(p, tax, reg);
     out.push(p);
   }
+  // the topic model also learns from the topics editors chose, so it is trained after reading
+  if (!tax.model) tax.model = TopikModel.load(tax, out);
+  for (const p of out) p.klas = Bank.effective(p, tax, reg);
   return out;
 }
 
