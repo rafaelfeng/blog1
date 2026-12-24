@@ -1,0 +1,46 @@
+% ---
+% id: lmnas-ugm-2013-smp-penyisihan-19
+% status: tinjau
+% sumber:
+%   label: LMNas UGM 2013 SMP Penyisihan/19
+%   kompetisi: LMNas UGM
+%   tahun: 2013
+%   jenjang: SMP
+%   babak: Penyisihan
+%   nomor: '19'
+%   negara: Indonesia
+%   atribusi: LMNas UGM 2013 SMP Penyisihan
+%   asal: masuk/2026-12-24-lmnas-ugm-2013-smp-penyisihan-vg0k/tempel.tex
+%   ditambahkan: '2026-12-24'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-24-lmnas-ugm-2013-smp-penyisihan-vg0k/asli/lmnas-ugm-2013-smp-penyisihan-19.txt
+% ---
+\begin{problem}
+Sebuah persegi dengan panjang sisi $3$ dibagi menjadi beberapa daerah seperti gambar di bawah ini.
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (3,0);
+ \coordinate (C) at (3,3);
+ \coordinate (D) at (0,3);
+ \coordinate (P) at (1,0);
+ \coordinate (Q) at (3,1);
+ \coordinate (R) at (2,3);
+ \coordinate (S) at (0,2);
+ \fill[gbB!20] (0.9,0.3) -- (2.7,0.9) -- (2.1,2.7) -- (0.3,2.1) -- cycle;
+ \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw[thick] (D) -- (P) (A) -- (Q) (B) -- (R) (C) -- (S);
+ \path (D) -- (R) node[midway, above=2pt, font=\small] {$2$};
+ \path (R) -- (C) node[midway, above=2pt, font=\small] {$1$};
+ \path (C) -- (Q) node[midway, right=2pt, font=\small] {$2$};
+ \path (Q) -- (B) node[midway, right=2pt, font=\small] {$1$};
+ \path (A) -- (P) node[midway, below=2pt, font=\small] {$1$};
+ \path (P) -- (B) node[midway, below=2pt, font=\small] {$2$};
+ \path (D) -- (S) node[midway, left=2pt, font=\small] {$1$};
+ \path (S) -- (A) node[midway, left=2pt, font=\small] {$2$};
+\end{tikzpicture}
+\end{center}
+Persentase luas persegi yang diarsir hitam dengan persegi besar adalah \dots
+\choices{$30\%$}{$33{,}33\%$}{$35\%$}{$40\%$}{$50\%$}
+\end{problem}
