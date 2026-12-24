@@ -1,7 +1,7 @@
-// kelola-kursus.html, second part: the tabs with tickets and with the fees of the tutors.
+// kelola-kursus.html, second part: the tickets and the fees of the tutors.
 (function () {
   'use strict';
-  var K = window.Kursus, A = K.A, el = A.el, KK = window.KursusKelola = {}, terbuka = {};
+  var K = window.Kursus, A = K.A, el = A.el, KK = window.KursusKelola = window.KursusKelola || {}, terbuka = {};
   var JENIS = { privat: 'Kelas privat', kelas: 'Masalah di kelas', pengganti: 'Pengganti pengajar', lain: 'Pertanyaan' }, STATUS = { baru: ['Baru', 'tunggu'], proses: ['Diproses', 'jalan'], selesai: ['Selesai', 'beres'] };
 
   // who can stand in: free at the hour the session starts first, then the others
@@ -23,19 +23,19 @@
   function tiket(c, t) {
     var s = STATUS[t.status], balas = A.isian('Balasan', { rows: 3, maxlength: 4000 });
     function kirim(status, kabar) { return function (ev) { if (!status && !balas.masukan.value.trim()) return A.bilang('Tulis dulu balasannya.', 'no'); var p = { isi: balas.masukan.value }; if (status) p.status = status; c.lakukan('kursus_tiket_balas', { nomor: t.no, p: p }, kabar)(ev); }; }
-    var x = el('details', [el('summary', [el('span', [el('strong', t.judul), el('span', [JENIS[t.jenis], t.dari.nama, t.nama, A.jamPendek(t.berubah)].filter(Boolean).join(' · '))], { 'class': 'ks-sesi-nama' }), el('span', K.pil(s[0], s[1]), { 'class': 'ks-pil-baris' })]),
+    var x = el('details', [el('summary', [el('span', [el('strong', t.judul), el('span', [JENIS[t.jenis], t.dari.nama, t.nama, A.jamPendek(t.berubah)].filter(Boolean).join(', '))], { 'class': 'ks-sesi-nama' }), el('span', K.pil(s[0], s[1]), { 'class': 'ks-pil-baris' })]),
       el('div', [el('p', c.kontak(t.dari)), K.percakapan(t, t.dari.nama), balas, el('p', [A.tombol('Kirim balasan', kirim('', 'Balasan terkirim.')), t.jenis === 'pengganti' && t.sesi && t.status !== 'selesai' ? A.tombol('Pilih pengganti', function () { pengganti(c, t); }, true) : '',
-        t.status === 'selesai' ? A.tombol('Buka lagi', kirim('proses', 'Tiket dibuka lagi.'), true) : A.tombol('Tandai selesai', kirim('selesai', 'Tiket selesai.'), true)], { 'class': 'akun-actions' })], { 'class': 'ks-sesi-isi ks-polos' })]);
+        t.status === 'selesai' ? A.tombol('Buka lagi', kirim('proses', 'Pesan dibuka lagi.'), true) : A.tombol('Tandai selesai', kirim('selesai', 'Ditandai selesai.'), true)], { 'class': 'akun-actions' })], { 'class': 'ks-sesi-isi ks-polos' })]);
     x.open = !!terbuka[t.no];
     x.addEventListener('toggle', function () { terbuka[t.no] = x.open; });
     return x;
   }
   KK.tiket = function (c) {
-    var L = c.d.tiket, n = L.filter(function (t) { return t.status === 'baru'; }).length;
-    return ['tiket', 'Tiket', n || '', function () { return L.length ? el('div', L.map(function (t) { return tiket(c, t); }), { 'class': 'ks-sesi' }) : K.kosong('Belum ada tiket', 'Pertanyaan, permintaan kelas privat, laporan, dan permintaan pengganti masuk ke sini.'); }, true];
+    var L = c.d.tiket;
+    return function () { return [L.length ? el('div', L.map(function (t) { return tiket(c, t); }), { 'class': 'ks-sesi' }) : K.kosong('Belum ada pesan', 'Pertanyaan, permintaan kelas privat, laporan, dan permintaan pengganti masuk ke sini.')]; };
   };
   KK.honor = function (c) {
-    return ['honor', 'Honor', '', function () {
+    return function () {
       var isi = el('div'), minta = 0, bulan = K.pilihBulan(lukis);
       function lukis(b) {
         var ini = ++minta;
@@ -53,6 +53,6 @@
       }
       bulan.segar();
       return [el('p', 'Dihitung dari jurnal yang sudah diisi. Honor per sesi diatur di tiap kelas; transfernya tetap kamu lakukan sendiri.', { 'class': 'muted' }), bulan, isi];
-    }];
+    };
   };
 })();
