@@ -17,28 +17,10 @@
 \begin{problem}
 Perhatikan gambar di samping. Bangun tersebut akan dicat pada seluruh permukaannya. Berapa banyak kubus berukuran $1\times 1\times 1$ yang tidak terkena cat di setiap sisinya?
 \begin{center}
-\begin{tikzpicture}[scale=0.55]
- \draw[thick] (0,0) -- (8,0) -- (8,8) -- (0,8) -- (0,5) -- (4.2,5) -- (4.2,3.4) -- (1.4,2.4) -- (1.4,0);
-
- \draw[thick] (1.4,2.4) -- (1.4,0);
- \draw[thick] (8,0) -- (8+2.6,1.9) -- (8+2.6,8+1.9) -- (2.6,8+1.9) -- (0,8);
- \draw[thick] (8,8) -- (8+2.6,8+1.9);
-
- \draw[thick] (0,5) -- (2.6,5+1.9);
- \draw[thick] (4.2,3.4) -- (4.2+2.6,3.4+1.9);
- \draw[thick] (1.4,2.4) -- (1.4+2.6,2.4+1.9);
-
- \draw[thick, gbA, dashed] (2.6,8+1.9) -- (2.6,5+1.9) -- (4.2+2.6,5+1.9) -- (4.2+2.6,3.4+1.9) -- (1.4+2.6,2.4+1.9) -- (1.4+2.6,1.9) -- (8+2.6,1.9);
- \draw[thick, gbA, dashed] (4.2,5) -- (4.2+2.6,5+1.9);
- \draw[thick, gbA, dashed] (1.4,0) -- (1.4+2.6,1.9);
-
- \node[above, font=\small] at (5.4,8) {$8$};
- \node[above right, font=\small] at (8+0.45*2.6,8+0.45*1.9) {$8$};
- \node[left, font=\small] at (0,6.5) {$5$};
- \node[above, font=\small] at (2.3,5) {$5$};
- \node[right, font=\small] at (4.2,4.2) {$2$};
- \node[above, font=\small] at (2.6,2.8) {$3$};
- \node[left, font=\small] at (1.4,1.2) {$3$};
+\begin{tikzpicture}[thick,scale=.5,z={(4.4cm,2.45cm)}]
+ \draw (0,10) -- (8,10) -- (8,0) -- (2,0) -- (2,3) -- (5,3) -- (5,5) -- (0,5) -- (0,10) -- (0,10,1) -- (8,10,1) -- (8,0,1) -- (8,0) (8,10) -- (8,10,1) (2,3) -- (2,3,{3/4.4});
+ \draw[dashed] (2,3,{3/4.4}) -- (2,3,1) (0,10,1) -- (0,5,1) -- (5,5,1) -- (5,3,1) -- (2,3,1) -- (2,0,1) -- (8,0,1) (0,5) -- (0,5,1) (5,5) -- (5,5,1) (5,3) -- (5,3,1) (2,0) -- (2,0,1);
+ \path (6,10) node[above]{$8$} (8,10,.5) node[below right]{$8$} (0,7.5) node[left]{$5$} (2.5,5) node[above]{$5$} (5,4) node[right]{$2$} (3.5,3) node[below]{$3$} (2,1.5) node[left]{$3$};
 \end{tikzpicture}
 \end{center}
 \choices{$168$}{$160$}{$152$}{$144$}{$136$}
