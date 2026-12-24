@@ -194,6 +194,30 @@
   negara: Indonesia
   jenis: isian
   tingkat: { Penyisihan: { "1-25": 1, "*": 2 }, "*": 2 }
+- kode: HIMSO
+  nama: Hidayatullah Mathematics and Science Olympiad
+  jenjang: [SD, SMP]
+  alias: [HIMSO, Hidayatullah Mathematics and Science Olympiad]
+  negara: Indonesia
+  jenis: pilihan-ganda
+  # level 2 kelas 3-4 SD, level 3 kelas 5-6 SD, level 4 kelas 7-8 SMP, level 5 kelas 9 SMP
+  tingkat:
+    Penyisihan Level 2: 1
+    Penyisihan Level 3: { "1-15": 1, "*": 2 }
+    Final Level 2: { "1-15": 1, "*": 2 }
+    "*": 2
+- kode: JMSC
+  nama: Jember Mathematics Science Competition
+  jenjang: [SD]
+  # tahun 2015 masih bernama JMSO (Jember Mathematics and Science Olympiad)
+  alias: [JMSC, JMSO, Jember Mathematics Science Competition, Jember Mathematics and Science Olympiad]
+  negara: Indonesia
+  jenis: pilihan-ganda
+  # level 2 kelas 3-4 SD, level 3 kelas 5-6 SD
+  tingkat:
+    Penyisihan Level 2: 1
+    Penyisihan Level 3: { "1-15": 1, "*": 2 }
+    "*": 2
 - kode: KMNR
   nama: Kompetisi Matematika Nalaria Realistik
   jenjang: [SD, SMP, SMA]

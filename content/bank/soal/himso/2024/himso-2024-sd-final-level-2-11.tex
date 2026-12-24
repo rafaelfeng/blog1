@@ -1,0 +1,33 @@
+% ---
+% id: himso-2024-sd-final-level-2-11
+% status: terbit
+% sumber:
+%   label: HIMSO 2024 SD Final Level 2/11
+%   kompetisi: HIMSO
+%   tahun: 2024
+%   jenjang: SD
+%   babak: Final Level 2
+%   nomor: '11'
+%   negara: Indonesia
+%   atribusi: HIMSO 2024 SD Final Level 2
+%   asal: wp_documents.zip (final-himso-mtk-level-2-2024.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: 63,5 cm
+% ---
+\begin{problem}
+Perhatikan gambar berikut!
+
+\begin{tikzpicture}[thick,scale=.75,font=\footnotesize]
+\draw (0,0)--(0,3.5)--(.7,3.5)--(.7,2.8)--(1.4,2.8)--(1.4,2.1)--(2.1,2.1)--(2.1,1.4)--(2.8,1.4)--(2.8,.7)--(3.5,.7)--(3.5,0) (0,0)--(4.3,0);
+\foreach \i/\n in {0/H,1/I,2/M,3/S,4/O} \node[below] at (.7*\i+.35,3.5-.7*\i){\n};
+\draw[thin] (.35,4.95) circle(.2) (3.85,1.6) circle(.2);
+\draw[thin,dashed] (.35,4.75)--(.35,3.5) parabola bend (.75,4.5) (1.05,2.8) parabola bend (1.45,3.9) (1.75,2.1) parabola bend (2.15,3.2) (2.45,1.4) parabola bend (2.85,2.5) (3.15,.7) parabola bend (3.85,1.4) (3.85,1.4);
+\draw[<->,thin] (-.15,0)--node[left]{160 cm}(-.15,3.5);\draw[<->,thin] (-.15,3.5)--node[left]{48 cm}(-.15,4.75);\draw[<->,thin] (3.85,0)--node[right]{?}(3.85,1.4);
+\end{tikzpicture}
+
+Sebuah bola dijatuhkan dari atas tangga dengan ketinggian $48$ cm di atas titik H. Bola memantul setengah dari tingginya. Tinggi maksimum bola setelah pantulan ke-5 yang bertanda ``?'' adalah \ldots
+\end{problem}
+
+\begin{solution}
+Tinggi tiap anak tangga $160:5=32$ cm. Tinggi pantulan di atas H, I, M, S, O berturut-turut $24$; $\frac{24+32}2=28$; $\frac{28+32}2=30$; $31$; $31{,}5$ cm. Titik O berada $32$ cm di atas lantai, jadi tingginya $32+31{,}5=63{,}5$ cm.
+\end{solution}

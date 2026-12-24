@@ -1,0 +1,27 @@
+% ---
+% id: jmsc-2019-sd-penyisihan-level-2-5
+% status: terbit
+% sumber:
+%   label: JMSC 2019 SD Penyisihan Level 2/5
+%   kompetisi: JMSC
+%   tahun: 2019
+%   jenjang: SD
+%   babak: Penyisihan Level 2
+%   nomor: '5'
+%   negara: Indonesia
+%   atribusi: JMSC 2019 SD Penyisihan Level 2
+%   asal: wp_documents.zip (penyisihan_math_jmsc_2019.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: C
+% ---
+\begin{problem}
+Bangun yang dibentuk oleh $4$ segitiga (gambar ii), kelilingnya $24$ cm.
+
+\begin{tikzpicture}[thick,scale=.7]
+\foreach \X/\n in {0/1,2.2/2,5.4/3} \foreach \i in {1,...,\n} \draw[shift={(\X,0)}] (\i-1,0)--++(60:\n+1-\i) (\i,0)--++(120:\i) (60:\i-1)--++(\n+1-\i,0);
+\path (.5,0)node[below]{i} (3.2,0)node[below]{ii} (6.9,0)node[below]{iii};
+\end{tikzpicture}
+
+Bangun yang dibentuk oleh $16$ segitiga, kelilingnya adalah \ldots{} cm.
+\choices{$24$}{$26$}{$48$}{$50$}
+\end{problem}

@@ -1,0 +1,25 @@
+% ---
+% id: himso-2024-sd-penyisihan-level-2-28
+% status: terbit
+% sumber:
+%   label: HIMSO 2024 SD Penyisihan Level 2/28
+%   kompetisi: HIMSO
+%   tahun: 2024
+%   jenjang: SD
+%   babak: Penyisihan Level 2
+%   nomor: '28'
+%   negara: Indonesia
+%   atribusi: HIMSO 2024 SD Penyisihan Level 2
+%   asal: wp_documents.zip (mtk-level-2.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: C
+% ---
+\begin{problem}
+Perhatikan gambar berikut ini. Arin meletakkan angka $1$, $2$, $3$, $4$, dan $5$ di kotak-kotak bagian bawah, kotak di atasnya adalah penjumlahan dua kotak bagian bawahnya seperti pada gambar sebelah kiri. Bantulah Arin untuk meletakkan angka $1$, $2$, $3$, $4$, dan $5$ pada gambar sebelah kanan supaya nilai $X$ terbesar. Berapakah nilai $X$ terbesar yang didapat oleh Arin?
+
+\begin{tikzpicture}[thick,scale=.62,font=\footnotesize]
+\foreach \s in {0,6} \foreach \r in {0,...,4} \foreach \i in {\r,...,4} \draw (\s+\i-\r/2,\r*.8) rectangle +(1,.8);
+\foreach \x/\y/\n in {0/0/1,1/0/2,2/0/3,3/0/4,4/0/5,.5/1/3,1.5/1/5,2.5/1/7,3.5/1/9,1/2/8,2/2/12,3/2/16,1.5/3/20,2.5/3/28,2/4/48,8/4/$X$} \node at (\x+.5,.8*\y+.4){\n};
+\end{tikzpicture}
+\choices{$57$}{$58$}{$61$}{$63$}
+\end{problem}

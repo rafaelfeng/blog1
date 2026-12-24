@@ -1,0 +1,32 @@
+% ---
+% id: jmsc-2024-sd-penyisihan-level-3-6
+% status: terbit
+% sumber:
+%   label: JMSC 2024 SD Penyisihan Level 3/6
+%   kompetisi: JMSC
+%   tahun: 2024
+%   jenjang: SD
+%   babak: Penyisihan Level 3
+%   nomor: '6'
+%   negara: Indonesia
+%   atribusi: JMSC 2024 SD Penyisihan Level 3
+%   asal: wp_documents.zip (penyisihan-jmsc-mtk-level-3-2024.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: A
+% ---
+\begin{problem}
+Perhatikan bilangan-bilangan yang terdapat pada piramida persegi berikut!
+
+\begin{tikzpicture}[thick,scale=.55]
+\foreach \y/\a/\b in {0/0/8,1/1/7,2/2/6,3/3/5,4/4/4} \foreach \x in {\a,...,\b} \draw (\x,\y) rectangle +(1,1);
+\foreach \x/\y in {1/0,3/0,5/0,7/0,2/1,4/1,6/1,3/2,5/2,4/3} \fill (\x,\y) rectangle +(1,1);
+\foreach \x/\y/\n in {0/0/7,2/0/9,4/0/1,6/0/5,8/0/3,1/1/2,3/1/8,5/1/4,4/4/y} \node at (\x+.5,\y+.5){$\n$};
+\end{tikzpicture}
+
+Nilai yang tepat untuk $y$ adalah \ldots
+\choices{$0$}{$1$}{$2$}{$3$}
+\end{problem}
+
+\begin{solution}
+Setiap kotak putih adalah selisih dua kotak putih di bawahnya. Baris kedua $2,8,4,2$; baris ketiga $6,4,2$; baris keempat $2,2$; jadi $y=0$.
+\end{solution}

@@ -1,0 +1,29 @@
+% ---
+% id: jmsc-2025-sd-penyisihan-level-2-4
+% status: terbit
+% sumber:
+%   label: JMSC 2025 SD Penyisihan Level 2/4
+%   kompetisi: JMSC
+%   tahun: 2025
+%   jenjang: SD
+%   babak: Penyisihan Level 2
+%   nomor: '4'
+%   negara: Indonesia
+%   atribusi: JMSC 2025 SD Penyisihan Level 2
+%   asal: wp_documents.zip (2025-jmsc-mtk-level-2-unlocked.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: A
+% ---
+\begin{problem}
+Angka-angka pada jendela berikut dirangkai mengikuti aturan yang sama. Temukan angka yang tepat untuk $A$ dan $B$, lalu hitung $A-B$.
+
+\begin{tikzpicture}[thick]
+\foreach \X/\a/\b/\c/\d in {0/64/31/13/46,2.6/A/B/81/75,5.2/45/29/92/54} {\draw[shift={(\X,0)}] (0,0) rectangle (2.2,1.5) (0,1.5)--(1.1,2.4)--(2.2,1.5) (1.5,2.1)--(1.5,2.4)--(1.8,2.4)--(1.8,1.85) (.5,.2) rectangle (1.7,1.3) (1.1,.2)--(1.1,1.3) (.5,.75)--(1.7,.75);
+\path[shift={(\X,0)}] (.8,1.02)node{$\a$} (1.4,1.02)node{$\b$} (.8,.47)node{$\c$} (1.4,.47)node{$\d$};}
+\end{tikzpicture}
+\choices{$39$}{$49$}{$63$}{$75$}
+\end{problem}
+
+\begin{solution}
+Bilangan yang berhadapan secara diagonal saling terbalik angkanya: $64$ dan $46$, $31$ dan $13$. Jadi $A=57$, $B=18$, dan $A-B=39$.
+\end{solution}

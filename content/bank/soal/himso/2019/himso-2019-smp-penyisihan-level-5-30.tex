@@ -1,0 +1,29 @@
+% ---
+% id: himso-2019-smp-penyisihan-level-5-30
+% status: terbit
+% sumber:
+%   label: HIMSO 2019 SMP Penyisihan Level 5/30
+%   kompetisi: HIMSO
+%   tahun: 2019
+%   jenjang: SMP
+%   babak: Penyisihan Level 5
+%   nomor: '30'
+%   negara: Indonesia
+%   atribusi: HIMSO 2019 SMP Penyisihan Level 5
+%   asal: wp_documents.zip (mtk-level-5-cetak-protected.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: '19'
+% ---
+\begin{problem}
+Sebuah segi enam beraturan seperti berikut, dipotong $3$ garis yang membentuk $4$ segitiga sama sisi dengan panjang sisi seperti pada gambar. Berapakah panjang sisi segi enam beraturan tersebut?
+
+\begin{tikzpicture}[thick,scale=.095,font=\footnotesize]
+\draw (0,0)--(19,0)--(28.5,16.454)--(19,32.909)--(0,32.909)--(-9.5,16.454)--cycle;
+\draw (-8.5,18.187)--(27.5,18.187) (-3,27.713)--(13,0) (8,0)--(23,25.981);
+\path (-5.9,23)node[left]{11} (25.3,22.1)node[right]{9} (10.5,18.2)node[above]{16} (10.5,0)node[below]{5};
+\end{tikzpicture}
+\end{problem}
+
+\begin{solution}
+Perpanjang sisi kiri atas, kanan atas, dan bawah sehingga terbentuk segitiga sama sisi bersisi $3s$. Ketiga garis memotong segitiga sama sisi bersisi $11+16+9=36$, $11+16+5=32$, dan $9+16+5=30$ di sudut-sudutnya. Sepanjang satu sisi berlaku $36+32-11=57=3s$, jadi $s=19$.
+\end{solution}

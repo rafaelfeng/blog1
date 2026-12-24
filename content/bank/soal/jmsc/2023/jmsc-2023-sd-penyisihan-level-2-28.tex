@@ -1,0 +1,29 @@
+% ---
+% id: jmsc-2023-sd-penyisihan-level-2-28
+% status: terbit
+% sumber:
+%   label: JMSC 2023 SD Penyisihan Level 2/28
+%   kompetisi: JMSC
+%   tahun: 2023
+%   jenjang: SD
+%   babak: Penyisihan Level 2
+%   nomor: '28'
+%   negara: Indonesia
+%   atribusi: JMSC 2023 SD Penyisihan Level 2
+%   asal: wp_documents.zip (2023-jmsc-mtk-level-2-1.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: B
+% ---
+\begin{problem}
+Azzam sedang bermain kotak ajaib bersama temannya. Terdapat $8$ kotak yang akan diisi angka dari $1$ sampai $8$, setiap kotak diisi satu angka, dengan syarat angka yang berurutan tidak boleh berdekatan, baik di samping kiri kanan, atas bawah ataupun diagonal. Berapakah jumlah nilai $a+b$ yang mungkin?
+
+\begin{tikzpicture}[thick,scale=.8]
+\draw (1,0) grid (3,3) (0,1) rectangle (4,2);
+\node at (.5,1.5){$a$};\node at (3.5,1.5){$b$};
+\end{tikzpicture}
+\choices{$8$}{$9$}{$10$}{$12$}
+\end{problem}
+
+\begin{solution}
+Dua kotak tengah masing-masing bertetangga dengan enam kotak lain, jadi hanya bisa diisi $1$ dan $8$. Kotak di sisi $1$ yang tidak bertetangga dengannya harus berisi $2$, dan kotak yang tidak bertetangga dengan $8$ harus berisi $7$. Jadi $a+b=2+7=9$.
+\end{solution}

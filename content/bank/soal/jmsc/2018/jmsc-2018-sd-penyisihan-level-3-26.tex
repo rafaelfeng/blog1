@@ -1,0 +1,30 @@
+% ---
+% id: jmsc-2018-sd-penyisihan-level-3-26
+% status: terbit
+% sumber:
+%   label: JMSC 2018 SD Penyisihan Level 3/26
+%   kompetisi: JMSC
+%   tahun: 2018
+%   jenjang: SD
+%   babak: Penyisihan Level 3
+%   nomor: '26'
+%   negara: Indonesia
+%   atribusi: JMSC 2018 SD Penyisihan Level 3
+%   asal: wp_documents.zip (penyisihan-jmsc-4-2018-level-3-mat.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: $31+\frac54\pi$ m$^2$
+% ---
+\begin{problem}
+Pada gambar berikut sebuah roda berdiameter $2$ m bergerak di sepanjang sisi tembok. Tentukan luas daerah yang dilewati roda setelah melewati sisi tembok!
+
+\begin{tikzpicture}[thick,scale=.32]
+\filldraw[fill=black!45] (-1.6,-1.6) rectangle (10,0) (-1.6,0) rectangle (0,10);
+\draw (1.5,8.5) circle(1.5);\draw[dashed] (1.5,1.5) circle(1.5) (8.5,1.5) circle(1.5);
+\draw[dashed,->] (2.2,6.6) to[bend right=30] (6.6,1.4);
+\draw[<->] (-2.5,0)--node[left]{10 m}(-2.5,10);\draw[<->] (0,-2.5)--node[below]{10 m}(10,-2.5);
+\end{tikzpicture}
+\end{problem}
+
+\begin{solution}
+Daerah yang dilewati berbentuk L selebar $2$ m dengan luas $2\cdot10+2\cdot10-2\cdot2=36$ m$^2$, dikurangi $5$ pojok (dua di awal, dua di akhir, satu di sudut tembok) yang masing-masing luasnya $1-\frac\pi4$. Hasilnya $36-5\left(1-\frac\pi4\right)=31+\frac54\pi\approx34{,}9$ m$^2$.
+\end{solution}

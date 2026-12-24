@@ -1,0 +1,26 @@
+% ---
+% id: jmsc-2015-sd-penyisihan-level-2-7
+% status: terbit
+% sumber:
+%   label: JMSC 2015 SD Penyisihan Level 2/7
+%   kompetisi: JMSC
+%   tahun: 2015
+%   jenjang: SD
+%   babak: Penyisihan Level 2
+%   nomor: '7'
+%   negara: Indonesia
+%   atribusi: JMSC 2015 SD Penyisihan Level 2
+%   asal: wp_documents.zip (jmso-soal-babak-penyisihan-level-2-mm.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: C
+% ---
+\begin{problem}
+Berapa bagian daerah yang diarsir terhadap semua segitiga pada gambar berikut?
+
+\begin{tikzpicture}[thick,scale=.7]
+\foreach \i/\j in {0/0,1/0,2/0,3/0,0/1,0/2,0/3} \fill[shift={(\i+\j/2,.866*\j)}] (0,0)--(1,0)--(60:1)--cycle;
+\fill (2,1.732)--(3,1.732)--(2.5,.866)--cycle;
+\foreach \i in {1,...,4} \draw (\i-1,0)--++(60:5-\i) (\i,0)--++(120:\i) (60:\i-1)--++(5-\i,0);
+\end{tikzpicture}
+\choices{$\frac14$}{$\frac13$}{$\frac12$}{$\frac58$}
+\end{problem}
