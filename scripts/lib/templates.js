@@ -24,10 +24,12 @@ function typeMark(p) {
 // problems of the bank and their print pages. Lists of contests and the daily problem stay open.
 const terbatas = (bodyClass) => /\b(bank-problem-page|bank-print|lt-print)\b/.test(bodyClass) || (/\bbank-page\b/.test(bodyClass) && !/\bkoleksi-page\b/.test(bodyClass));
 
+// bingkai: { kepala, atas, bawah } another frame than the header and the footer of the site
+// (the course area, scripts/lib/kursus-bingkai.js).
 // Address and public key of the server, for src/assets/js/server.js
 const serverTag = (site) => (site.server ? `<script>window.PB_SERVER = ${JSON.stringify({ url: site.server.url, kunci: site.server.kunci }).replace(/</g, '\\u003c')};</script>` : '');
 
-function layout({ site, rel, title, body, bodyClass = '', print = false, book = null, wide = false, nav = '', skrip = [] }) {
+function layout({ site, rel, title, body, bodyClass = '', print = false, book = null, wide = false, nav = '', skrip = [], bingkai = null }) {
   return `<!DOCTYPE html>
 <html lang="id">
 <head>
@@ -43,19 +45,19 @@ ${print ? '' : `<link rel="stylesheet" href="${rel}assets/css/kerangka.css">
 <link rel="stylesheet" href="${rel}assets/css/gerak.css">
 <link rel="stylesheet" href="${rel}assets/css/tema.css">
 `}<link rel="stylesheet" href="${rel}assets/css/akun.css">
-${print ? `<link rel="stylesheet" href="${rel}assets/css/print-page.css">` : ''}
+${bingkai ? bingkai.kepala : ''}${print ? `<link rel="stylesheet" href="${rel}assets/css/print-page.css">` : ''}
 <link rel="icon" href="${rel}assets/img/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${rel}assets/img/logo-180.png">
 <meta name="theme-color" content="#F7F9FF">${site.server && /\b(kontes-page|akun-page|kelola-page)\b/.test(bodyClass) ? `
 <link rel="preconnect" href="${e(new URL(site.server.url).origin)}" crossorigin>` : ''}
 </head>
 <body class="${print ? '' : 'situs '}${bodyClass}${site.protect_content ? ' protect' : ''}" data-root="${rel}" data-site-name="${e(site.organization || site.title)}"${book ? ` data-book="${e(book.slug)}"` : ''}${site.server && site.server.tamu && terbatas(bodyClass) ? ` data-tamu="${site.server.tamu}"` : ''}>
-${print ? '' : header(site, rel, book, nav || sectionOf(bodyClass, book)) + PERAN_ISI}
+${bingkai ? bingkai.atas : print ? '' : header(site, rel, book, nav || sectionOf(bodyClass, book)) + PERAN_ISI}
 ${print ? '' : '<div class="print-blocked">Halaman ini tidak dicetak langsung. Gunakan tombol “Cetak / PDF” di situs: halamannya dibuat sebagai gambar dengan tanda air.</div>'}
 <main id="isi" class="${print ? 'print-main' : wide ? 'wide' : 'container'}">
 ${body}
 </main>
-${print ? '' : footer(site)}
+${bingkai ? bingkai.bawah : print ? '' : footer(site)}
 ${print ? `<script src="${rel}assets/vendor/html-to-image.js"></script>
 <script src="${rel}assets/js/print-image.js"></script>` : ''}
 <script src="${rel}assets/js/tikzjax-loader.js"></script>

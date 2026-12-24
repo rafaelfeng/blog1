@@ -8,7 +8,7 @@
   cfg = cfg ? JSON.parse(cfg.textContent) : {};
 
   var PESAN = {
-    PGRST202: / pengelola( |$)/.test(document.documentElement.getAttribute('data-level')) ? 'Basis data situs belum diperbarui. Jalankan supabase/kursus.sql di Supabase.' : 'Kelas online belum dibuka di situs ini.',
+    PGRST202: / pengelola( |$)/.test(document.documentElement.getAttribute('data-level')) ? 'Basis data situs belum diperbarui. Jalankan supabase/kursus.sql di Supabase.' : 'Bagian ini belum menyala di situs ini. Coba lagi nanti.',
     'bukan anggota kelas': 'Kelas ini hanya bisa dibuka oleh murid dan pengajarnya.', 'bukan pengajar': 'Hanya pengajar kelas ini yang bisa melakukannya.', 'bukan pengelola': 'Halaman ini hanya untuk pengelola situs.',
     'tidak ada': 'Tidak ditemukan. Mungkin sudah dihapus, atau akunmu tidak punya akses.', 'penuh kelas': 'Kelas ini sudah penuh.', 'sudah ikut': 'Kamu sudah terdaftar di kelas ini.', 'pengajar sendiri': 'Pengajar kelas tidak bisa sekaligus menjadi muridnya.',
     maksimal: 'Jumlahnya sudah mencapai batas.', menit: 'Durasi harus antara 15 dan 600 menit.', waktu: 'Periksa lagi waktunya. Akhir harus setelah awal.', 'sudah diisi': 'Jurnal sesi ini sudah diisi.', 'belum mulai': 'Belum waktunya.', batal: 'Sesi ini dibatalkan.',
@@ -16,6 +16,7 @@
     'terlalu besar': 'Berkas terlalu besar. Batasnya 3 MB; untuk yang lebih besar, bagikan tautannya.', penuh: 'Ruang berkas situs sudah penuh. Pakai tautan, atau hubungi pengelola.', 'soal belum lengkap': 'Masih ada soal tanpa isi, pilihan, atau kunci.',
     'sudah dikerjakan': 'Sudah ada murid yang mengerjakan. Teks, kunci, dan poin masih bisa diubah, tetapi soal tidak bisa ditambah, dihapus, atau diganti jenisnya.', nilai: 'Nilai di luar batas soal ini.', 'belum selesai': 'Murid ini masih mengerjakan.',
     'uraian belum dinilai': 'Masih ada jawaban uraian yang belum dinilai.', tutup: 'Waktunya sudah habis atau sudah ditutup.', periode: 'Isi nama periode dan tanggalnya.', penilaian: 'Isi keempat penilaian sebelum menerbitkan.', 'rapor ada': 'Murid ini sudah punya rapor dengan nama periode itu.',
+    'baru diingatkan': 'Murid sudah diingatkan kurang dari 12 jam yang lalu.', 'sudah mulai': 'Sesi ini sudah mulai, sudah lewat, atau dibatalkan.', umpan: 'Pilih angka 1 sampai 5.', 'kode wali': 'Kode tidak cocok atau sudah kedaluwarsa. Minta kode baru dari anakmu.', 'sudah lunas': 'Tagihan ini sudah lunas.', jumlah: 'Isi jumlah tagihan.', 'pilih murid': 'Pilih paling tidak satu murid.',
     lamaran: 'Pilih jenjang, isi bidang, dan ceritakan pengalamanmu (minimal 20 huruf).', 'sudah pengajar': 'Akun ini sudah terdaftar sebagai pengajar.', tiket: 'Isi judul dan ceritanya.', 'alamat kelas': 'Alamat kelas: huruf kecil, angka, dan tanda hubung, minimal 3 huruf.', 'alamat dipakai': 'Alamat itu sudah dipakai kelas lain.',
     'nama kelas': 'Isi nama kelas.', 'kelas terpakai': 'Kelas ini sudah punya murid atau jurnal, jadi tidak bisa dihapus. Ubah statusnya menjadi Selesai.', isi: 'Tulis dulu pesannya.',
   };
@@ -89,12 +90,28 @@
   }
   function param(n) { return new URLSearchParams(location.search).get(n) || ''; }
 
+  function remah(isi) { var x = A.$('[data-remah]'); if (x) x.replaceChildren.apply(x, [].concat(isi)); }
+  function judul(t) { document.title = t + document.title.replace(/^[^·]*/, ' '); }
+  // A room: one page with parts, each at its own address after #. The menu of the frame leads to them.
+  // daftar: { id: [title, drawing function, own heading?] }; lain(id): the part that holds another address
+  function layar(akar, daftar, lain) {
+    function buka(awal) {
+      var id = location.hash.slice(1), t = daftar[id] || daftar[id = (lain && lain(id)) || Object.keys(daftar)[0]];
+      judul(t[0]); remah(t[0]); akar.dataset.layar = id;
+      akar.replaceChildren(); A.tambah(akar, [t[2] ? '' : el('h1', t[0])].concat(t[1]()));
+      if (awal !== true) scrollTo(0, 0);
+    }
+    window.onhashchange = buka;
+    buka(true);
+  }
+
   // tabs: [[id, name, number, drawing function]]; the choice stands in the address after #
   function tab(akar, daftar, nama) {
     var bar = el('div', null, { 'class': 'ka-tabs ka-tabs-utama', role: 'tablist', 'aria-label': nama }), isi = el('div', null, { role: 'tabpanel', tabindex: '-1', 'class': 'ks-panel' });
     function buka(id, simpan) {
       var t = daftar.filter(function (x) { return x[0] === id; })[0] || daftar[0];
-      A.$all('button', bar).forEach(function (b) { var on = b.dataset.id === t[0]; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+      akar.dataset.bagian = t[0];
+      A.$all('button', bar).forEach(function (b) { var on = b.dataset.id === t[0]; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on) bar.scrollLeft = b.offsetLeft - bar.offsetLeft - 40; });
       isi.setAttribute('aria-label', t[1]);
       if (simpan) history.replaceState(null, '', '#' + t[0]);
       isi.replaceChildren(); A.tambah(isi, t[3]());
@@ -106,8 +123,8 @@
       ev.preventDefault(); n = B[(n + B.length) % B.length]; n.focus(); n.click();
     });
     akar.replaceChildren(bar, isi);
-    buka(location.hash.slice(1));
-    window.onhashchange = function () { var id = location.hash.slice(1); if (daftar.some(function (t) { return t[0] === id; })) buka(id); };
+    buka(location.hash.slice(1).replace(/-\d+$/, ''));
+    window.onhashchange = function () { var id = location.hash.slice(1).replace(/-\d+$/, ''); if (daftar.some(function (t) { return t[0] === id; })) buka(id); };
     return { buka: buka };
   }
 
@@ -141,7 +158,7 @@
   // an answer next to its key. b: { jenis, opsi, jawab, foto, kunci }
   function jawaban(b, kunci) {
     if (b.jenis === 'uraian') return el('div', [b.jawab ? paragraf(b.jawab, 'ks-tulisan') : '', (b.foto || []).length ? el('div', b.foto.map(function (id, i) { return foto(id, 'Foto jawaban ' + (i + 1)); }), { 'class': 'ks-foto-baris' }) : '']);
-    if (b.jenis === 'singkat') return el('p', ['Jawaban: ', el('strong', b.jawab || 'kosong'), kunci ? [' · Kunci: '] : '', kunci ? el('strong', b.kunci) : ''].flat());
+    if (b.jenis === 'singkat') return el('p', ['Jawaban: ', el('strong', b.jawab || 'kosong'), kunci ? [', Kunci: '] : '', kunci ? el('strong', b.kunci) : ''].flat());
     var opsi = b.jenis === 'bs' ? [['B', 'Benar'], ['S', 'Salah']] : b.opsi.map(function (o, i) { return [String.fromCharCode(65 + i), o]; });
     return el('ul', opsi.map(function (o) {
       var pilih = (b.jawab || '').indexOf(o[0]) >= 0, benar = kunci && b.kunci.indexOf(o[0]) >= 0;
@@ -225,7 +242,20 @@
   // "join" from a quarter of an hour before a session until its end
   function masukSesi(s) { return s.status === 'jadwal' && Date.now() < s.mulai + s.menit * 60000 ? tautan(s.tempat, 'Masuk kelas', 'btn') : ''; }
 
+  // how far something is, on a small ruler; dari also sets the marks
+  function ukur(n, dari, label) {
+    var x = el('div', el('span'), { 'class': 'rk-ukur', role: 'img', 'aria-label': label });
+    x.style.setProperty('--n', Math.min(40, Math.max(1, dari))); x.firstChild.style.width = (dari ? Math.min(100, 100 * n / dari) : 0) + '%';
+    if (!n) x.firstChild.style.border = 0;
+    return x;
+  }
+  function saring(opsi, kini, pilih, nama) {
+    var x = el('div', null, { 'class': 'rk-saring', role: 'group', 'aria-label': nama });
+    opsi.forEach(function (o) { x.appendChild(el('button', o[1], { type: 'button', 'aria-pressed': String(o[0] === kini), onclick: function (ev) { A.$all('button', x).forEach(function (b) { b.setAttribute('aria-pressed', String(b === ev.currentTarget)); }); pilih(o[0]); } })); });
+    return x;
+  }
+
   window.Kursus = { A: A, ROOT: ROOT, cfg: cfg, rpc: rpc, tanggal: tanggal, tglPendek: tglPendek, tglIso: tglIso, bulan: bulan, jam: jam, rentang: rentang, hariKe: hariKe, isoHari: isoHari, keInput: keInput, dariInput: dariInput, kapan: kapan, rupiah: rupiah, JENIS: JENIS, SATUAN: SATUAN, harga: harga,
-    pilihan: pilihan, centang: centang, baris: baris, kosong: kosong, pil: pil, paragraf: paragraf, tautan: tautan, berTautan: berTautan, wa: wa, sudut: sudut, wajibMasuk: wajibMasuk, galatHalaman: galatHalaman, param: param, tab: tab, latex: latex, isiSoal: isiSoal, jawaban: jawaban, percakapan: percakapan,
+    pilihan: pilihan, centang: centang, baris: baris, kosong: kosong, pil: pil, paragraf: paragraf, tautan: tautan, berTautan: berTautan, wa: wa, sudut: sudut, wajibMasuk: wajibMasuk, galatHalaman: galatHalaman, param: param, tab: tab, layar: layar, remah: remah, judul: judul, ukur: ukur, saring: saring, warna: window.PBWarna, latex: latex, isiSoal: isiSoal, jawaban: jawaban, percakapan: percakapan,
     bacaBerkas: bacaBerkas, kecilkan: kecilkan, unduh: unduh, foto: foto, kalender: kalender, ics: ics, statusSesi: statusSesi, masukSesi: masukSesi };
 })();

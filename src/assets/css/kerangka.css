@@ -2,7 +2,7 @@
    <html data-level> says who is looking (src/assets/js/peran-awal.js); parts for others are hidden. */
 html[data-level~="masuk"] .u-tamu, html:not([data-level~="masuk"]) .u-masuk,
 html:not([data-level~="buku"]) .u-buku, html[data-level~="buku"] .u-tanpa-buku,
-html:not([data-level~="murid"]) .u-murid, html:not([data-level~="pengajar"]) .u-pengajar, html[data-level~="pengajar"] .u-bukan-pengajar,
+html:not([data-level~="murid"]) .u-murid, html:not([data-level~="wali"]) .u-wali, html:not([data-level~="pengajar"]) .u-pengajar, html[data-level~="pengajar"] .u-bukan-pengajar,
 html:not([data-level~="korektor"]) .u-korektor, html:not([data-level~="penyelenggara"]) .u-penyelenggara,
 html[data-level~="penyelenggara"] .u-bukan-penyelenggara, html:not([data-level~="pengelola"]) .u-pengelola,
 html:not([data-level~="alat"]) .u-alat, html[data-level~="alat"] .u-tanpa-alat { display: none !important; }

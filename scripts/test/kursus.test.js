@@ -11,17 +11,17 @@ const K = require('../lib/kursus-templates');
 const AKAR = path.join(__dirname, '../..'), JS = path.join(AKAR, 'src/assets/js');
 const baca = (f) => fs.readFileSync(path.join(AKAR, f), 'utf8');
 const berkas = fs.readdirSync(JS).filter((f) => /kursus/.test(f)), skrip = Object.fromEntries(berkas.map((f) => [f, fs.readFileSync(path.join(JS, f), 'utf8')]));
-const semua = Object.values(skrip).join('\n') + baca('src/assets/js/peran.js');
+const semua = Object.values(skrip).join('\n') + baca('src/assets/js/peran.js') + baca('src/assets/js/ruang-rangka.js');
 const sql = baca('supabase/kursus.sql');
 const site = { title: 'Situs Uji', url: 'https://x.co', server: { url: 'https://x.co', kunci: 'k' }, kursus: { kelas: [] }, jual: { whatsapp: '628</script>', rekening: { bank: 'B', nomor: 1, nama: 'N' } } };
 
-// their pages come with the next pull requests
-const MENYUSUL = /^(kelola_)?kursus_(info|kabar|kabar_baca|silabus|bab_beres|izin|pr_beres|umpan|catatan|buku_nilai|ingatkan|tanya|tanya_buat|tanya_jawab|tanya_atur|bukti|wali_kode|wali_pasang|wali_lepas|keluarga|tagih|tagihan|salin|jadwal|kabari)$/;
+// the pages of the manager come with the next pull request
+const MENYUSUL = /^kelola_kursus_(tagih|tagihan|salin|jadwal|kabari)$/;
 test('every function that a page calls exists in kursus.sql with these parameters', () => {
   const punya = {};
   for (const m of sql.matchAll(/create or replace function public\.(\w+)\(([^)]*)\)/g)) punya[m[1]] = m[2].split(',').map((p) => p.trim()).filter(Boolean).map((p) => ({ nama: p.split(/\s+/)[0], wajib: !/ default /.test(p) }));
   const dipanggil = new Set([...semua.matchAll(/'((?:kelola_)?kursus(?:_[a-z]+)*)'/g)].map((m) => m[1]).filter((n) => /_/.test(n)));
-  assert.ok(dipanggil.size > 35);
+  assert.ok(dipanggil.size > 50);
   for (const n of dipanggil) assert.ok(punya[n], `${n} is not in kursus.sql`);
   for (const n of Object.keys(punya)) assert.ok(dipanggil.has(n) || MENYUSUL.test(n), `no page uses ${n}`);
   for (const [, n, isi] of semua.matchAll(/(?:rpc|simpan|lakukan)\('((?:kelola_)?kursus_\w+)', \{ (\w[^\n]*)/g)) {
@@ -39,7 +39,7 @@ test('every function that a page calls exists in kursus.sql with these parameter
 
 test('the database file closes every table and pins the search path of every function', () => {
   const tabel = [...sql.matchAll(/create table if not exists situs\.(\w+)/g)].map((m) => m[1]);
-  assert.ok(tabel.length >= 15);
+  assert.ok(tabel.length >= 25);
   assert.match(sql, /enable row level security/);
   assert.doesNotMatch(sql, /create policy|grant (select|insert|update|delete)/i);
   for (const m of sql.matchAll(/create or replace function ([\w.]+)\([^]*?\bas \$\$/g)) assert.match(m[0], /set search_path = ''/, m[1]);
@@ -66,11 +66,34 @@ test('pages: each has its hook, its scripts exist, and settings cannot leave the
 
 test('the list says "Segera hadir" until there is a class, and never invents one', () => {
   const html = K.kursusPage({ site });
-  assert.match(html, /data-kursus-kosong>[^]*Segera hadir/);
+  assert.match(html, /data-kursus-kosong hidden>[^]*Segera hadir/);
   assert.match(html, /data-kursus-ada hidden/);
   assert.match(html, /data-kursus-daftar/);
-  assert.match(skrip['kursus.js'], /if \(!d\.length\) return;/);
+  assert.match(skrip['kursus.js'], /if \(!d\.length\) return buka\(false\);/);
   // without the server the page has no scripts and no links to pages that are not built
   const diam = K.kursusPage({ site: { ...site, server: null } });
   assert.doesNotMatch(diam, /data-kursus|saya\.html|kursus-alat/);
+});
+
+test('the frame: every entry of a menu has its part in the script of that page, and no role sees the header of the site', () => {
+  const { MENU, PERAN } = require('../lib/kursus-bingkai'), html = Object.fromEntries(R.halaman({ site }));
+  for (const p of PERAN.filter((x) => x !== 'pengelola')) {
+    const [, hal, isi] = MENU[p], js = R.HALAMAN[hal].skrip.map((s) => skrip[s]).join('\n'), layar = js.slice(js.indexOf('K.layar(akar, {'));
+    for (const [id] of isi) assert.match(layar, new RegExp(`[{ ]'?${id}'?: \\[`), `${hal}#${id}`);
+    for (const [, h] of Object.entries(html)) assert.ok(h.includes(`data-untuk="${p}"`));
+    assert.ok(R.HALAMAN[hal].mode.includes(p));
+  }
+  for (const [f, h] of Object.entries(html)) { assert.doesNotMatch(h, /class="site-header|class="site-footer/, f); assert.match(h, /href="[./]*index\.html"/, `${f}: a way back to the site`); }
+});
+
+test('the pages keep working while the database still has the first version of kursus.sql', () => {
+  // the newer answers carry versi: 2; the parts that need them ask for it
+  assert.match(sql, /'versi', 2/);
+  for (const f of ['kursus-saya.js', 'kursus-ruang.js']) assert.match(skrip[f], /d\.versi/, f);
+  assert.match(skrip['kursus.js'], /PGRST202/);
+});
+
+test('the font of the course area is there with its licence', () => {
+  assert.ok(fs.statSync(path.join(AKAR, 'src/assets/font/gabarito-1.woff2')).size > 5000);
+  assert.match(baca('src/assets/font/LICENSE-gabarito.txt'), /SIL OPEN FONT LICENSE/i);
 });

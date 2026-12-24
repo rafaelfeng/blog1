@@ -11,7 +11,7 @@
   function huruf(i) { return String.fromCharCode(65 + i); }
   var JENIS = { pilihan: 'Pilih satu jawaban', ganda: 'Pilih semua yang benar', bs: 'Benar atau salah', singkat: 'Isi jawabanmu', uraian: 'Tulis atau foto jawabanmu' };
 
-  function kepala(ket) { document.title = d.judul + document.title.replace(/^[^·]*/, ' '); A.$('[data-remah]').textContent = d.judul; return el('header', [el('p', el('a', d.nama, { href: 'ruang.html?k=' + d.kursus + '#tugas' })), el('h1', d.judul), ket ? el('p', ket, { 'class': 'muted' }) : ''], { 'class': 'ks-kepala-tugas' }); }
+  function kepala(ket) { K.judul(d.judul); K.remah([el('a', d.nama, { href: 'ruang.html?k=' + d.kursus + '#tugas' }), ' / ' + d.judul]); return el('header', [el('h1', d.judul), ket ? el('p', ket, { 'class': 'muted' }) : ''], { 'class': 'ks-kepala-tugas' }); }
   function kembali() { return el('a', 'Kembali ke kelas', { 'class': 'btn btn-ghost', href: 'ruang.html?k=' + d.kursus + '#tugas' }); }
 
   // ---------------------------------------------------------------- before the start
@@ -99,7 +99,7 @@
     akar.replaceChildren(kepala(), el('div', [el('div', [waktu, status, A.tombol('Kumpulkan', kumpulkan)], { 'class': 'ks-kerja-atas' }), nomor], { 'class': 'ks-kerja-bar' }), d.petunjuk ? K.berTautan(d.petunjuk) : '',
       el('div', d.butir.map(function (b) {
         var tanda = A.tombol(titip.tanda[b.no] ? 'Ditandai' : 'Tandai', function () { titip.tanda[b.no] = !titip.tanda[b.no]; tanda.textContent = titip.tanda[b.no] ? 'Ditandai' : 'Tandai'; tanda.setAttribute('aria-pressed', String(!!titip.tanda[b.no])); ingat(); lukisNomor(); }, true, { 'aria-pressed': String(!!titip.tanda[b.no]) });
-        return el('section', [el('div', [el('h2', 'Soal ' + b.no), el('span', A.angka(b.poin) + ' poin' + (b.salah < 0 ? ', salah ' + A.angka(b.salah) : '') + ' · ' + JENIS[b.jenis], { 'class': 'muted' }), tanda], { 'class': 'ks-soal-atas' }), K.isiSoal(b), isian(b)], { 'class': 'ks-kotak', id: 's' + b.no });
+        return el('section', [el('div', [el('h2', 'Soal ' + b.no), el('span', A.angka(b.poin) + ' poin' + (b.salah < 0 ? ', salah ' + A.angka(b.salah) : '') + ', ' + JENIS[b.jenis], { 'class': 'muted' }), tanda], { 'class': 'ks-soal-atas' }), K.isiSoal(b), isian(b)], { 'class': 'ks-kotak', id: 's' + b.no });
       })), el('p', [A.tombol('Kumpulkan', kumpulkan), kembali()], { 'class': 'akun-actions' }));
     lukisNomor();
     status.textContent = 'Jawaban tersimpan otomatis.';

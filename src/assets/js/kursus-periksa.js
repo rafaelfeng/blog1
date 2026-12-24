@@ -64,9 +64,9 @@
   function muat() {
     return ambil().then(function () {
       var isi = el('div'), n = d.murid.filter(perlu).length;
-      document.title = d.judul + document.title.replace(/^[^·]*/, ' '); A.$('[data-remah]').textContent = d.judul;
+      K.judul(d.judul); K.remah([el('a', d.nama, { href: 'ruang.html?k=' + d.kursus + '#tugas' }), ' / ' + d.judul]);
       function bagi() { K.rpc('kursus_tugas_atur', { nomor: no, p: { nilaiTampil: !d.nilaiTampil } }).then(muat).then(function () { A.bilang(d.nilaiTampil ? 'Murid sekarang bisa melihat nilainya.' : 'Nilai disembunyikan dari murid.', 'ok'); }).catch(A.gagal); }
-      akar.replaceChildren(el('header', [el('div', [el('p', el('a', d.nama, { href: 'ruang.html?k=' + d.kursus + '#tugas' })), el('h1', d.judul), el('p', d.nilaiTampil ? 'Nilai terlihat oleh murid setelah selesai dinilai.' : 'Nilai belum dibagikan ke murid.', { 'class': 'muted' })]), el('p', [A.tombol(d.nilaiTampil ? 'Tahan nilai' : 'Bagikan nilai', bagi, d.nilaiTampil), el('a', 'Ubah tugas', { 'class': 'btn btn-ghost', href: 'susun.html?k=' + d.kursus + '&t=' + no })], { 'class': 'akun-actions' })], { 'class': 'ks-kepala' }), isi);
+      akar.replaceChildren(el('header', [el('div', [el('h1', d.judul), el('p', d.nilaiTampil ? 'Nilai terlihat oleh murid setelah selesai dinilai.' : 'Nilai belum dibagikan ke murid.', { 'class': 'muted' })]), el('p', [A.tombol(d.nilaiTampil ? 'Tahan nilai' : 'Bagikan nilai', bagi, d.nilaiTampil), el('a', 'Ubah tugas', { 'class': 'btn btn-ghost', href: 'susun.html?k=' + d.kursus + '&t=' + no })], { 'class': 'akun-actions' })], { 'class': 'ks-kepala' }), isi);
       K.tab(isi, [['lembar', 'Lembar jawaban', n || '', tabLembar, true], ['rekap', 'Rekap nilai', '', tabRekap]], 'Bagian penilaian');
     });
   }

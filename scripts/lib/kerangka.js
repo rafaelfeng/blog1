@@ -68,7 +68,7 @@ function header(site, rel, book, nav = '') {
 
   // courses: one link; with the server also the own classes
   const kursus = !site.kursus ? '' : !site.server ? top('kursus/index.html', 'kursus', 'Kursus') : menu('kursus', 'Kursus', `
-        <div>${link('kursus/index.html', 'Daftar kelas', 'Kelas yang dibuka dan biayanya')}${link('kursus/saya.html', 'Kelasku', 'Jadwal, tugas, dan materi kelasmu', 'u-masuk')}${link('kursus/mengajar.html', 'Mengajar', 'Kelas yang kamu ajar', 'u-pengajar')}${link('kursus/bantuan.html', 'Bantuan kelas', 'Tanya, lapor, atau minta kelas privat', 'u-masuk')}</div>`);
+        <div>${link('kursus/index.html', 'Daftar kelas', 'Kelas yang dibuka dan biayanya')}${link('kursus/saya.html', 'Kelasku', 'Jadwal, tugas, dan materi kelasmu', 'u-masuk')}${link('kursus/keluarga.html', 'Untuk orang tua', 'Jadwal, nilai, dan tagihan anakmu', 'u-masuk')}${link('kursus/mengajar.html', 'Mengajar', 'Kelas yang kamu ajar', 'u-pengajar')}${link('kursus/bantuan.html', 'Bantuan kelas', 'Tanya, lapor, atau minta kelas privat', 'u-masuk')}</div>`);
 
   const akun = `<details class="nav-menu akun-menu u-masuk" name="nav"><summary class="akun-tombol" aria-label="Menu akun"><span class="akun-bulat" data-akun-inisial aria-hidden="true"></span><span class="akun-siapa"><span data-akun-label>Akun</span><small data-akun-level></small></span>${PANAH}</summary><div class="nav-panel"><div>
         <p class="akun-kartu"><strong data-akun-nama></strong><span data-akun-email></span></p>
@@ -137,4 +137,4 @@ function footer(site) {
   </div></footer>`;
 }
 
-module.exports = { header, footer, sectionOf, PERAN_AWAL, PERAN_ISI };
+module.exports = { LOGO, tampilan, header, footer, sectionOf, PERAN_AWAL, PERAN_ISI };
