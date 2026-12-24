@@ -20,9 +20,29 @@
 In a $5\times 5$ display case there are $20$ gems: $5$ red, $5$ yellow, $5$ blue and $5$ green. In each row and in each column, there is an empty cell and the other four cells contain gems of different colours. Twelve people are admiring the gems. Looking along a row or a column, each person reports the colour of the gem in the first cell, or the colour of the gem in the second cell if the first cell happens to be empty. Their reports are recorded in the diagram below, where $R$, $Y$, $B$ and $G$ stand for red, yellow, blue and green respectively. On the diagram provided for you to record your answer, enter $R$, $Y$, $B$ or $G$ in each of $20$ of the $25$ blank cells to indicate the colour of the gem in that cell.
 
 \begin{center}
-\begin{tikzpicture}[scale=0.6]
- \draw[thick] (0,0) grid (5,5);
+\begin{tikzpicture}[scale=0.75]
+% Draw the 5x5 grid
+\draw (0,0) grid (5,5);
 
+% Top labels (columns 1, 3, 5)
+\node[above] at (0.5, 5) {R};
+\node[above] at (2.5, 5) {Y};
+\node[above] at (4.5, 5) {R};
+
+% Bottom labels (columns 1, 3, 5)
+\node[below] at (0.5, 0) {B};
+\node[below] at (2.5, 0) {B};
+\node[below] at (4.5, 0) {G};
+
+% Left labels (rows 1, 3, 4 from top)
+\node[left] at (0, 4.5) {R};
+\node[left] at (0, 2.5) {G};
+\node[left] at (0, 1.5) {R};
+
+% Right labels (rows 1, 3, 4 from top)
+\node[right] at (5, 4.5) {B};
+\node[right] at (5, 2.5) {B};
+\node[right] at (5, 1.5) {Y};
 \end{tikzpicture}
 \end{center}
 \end{problem}
