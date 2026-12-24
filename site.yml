@@ -1,9 +1,17 @@
 # Site-wide settings.
 # The name of the site. It is written here once; every page, the certificates and the footer use it.
 # To rename the site, change these three lines. The logo is src/assets/img/logo.svg (docs/merek.md).
-title: Sudut Olimpiade
+title: NexStep
 subtitle: Kelas dan bank soal olimpiade    # small line under the name in the header
-tagline: Kelas dan latihan olimpiade matematika, dari soal pertamamu di SD sampai seleksi internasional.
+tagline: Setiap langkah ada alasannya. Kelas dan latihan olimpiade matematika, dari soal pertamamu di SD sampai seleksi internasional.
+# The idea behind the name, near the end of the front page. Without it the part is left out.
+filosofi:
+  judul: Setiap langkah ada alasannya
+  isi: >-
+    Pembuktian matematika berjalan dari satu premis ke premis berikutnya, dan tidak ada langkah yang
+    dilompati. Di NexStep kamu belajar dengan cara yang sama. Konsep yang rumit dipecah menjadi
+    langkah-langkah yang bisa kamu ikuti, sampai kamu mampu menyusun langkahmu sendiri, juga untuk soal
+    yang belum pernah kamu temui.
 # Shown in the footer and on printed pages.
 organization: Rafael Feng
 # Author shown on the front page and in the footer.

@@ -192,6 +192,17 @@
 .ld-kegiatan h3 { font-size: 1.3rem; font-weight: 800; margin: 0 0 6px; }
 .ld-kegiatan p { margin: 0 0 12px; color: var(--ink-2); max-width: 32em; }
 
+/* the idea behind the name (filosofi in site.yml) */
+.ld-filosofi { display: flex; align-items: center; gap: 40px; }
+.ld-grafik { flex: none; width: 280px; height: auto; fill: none; }
+.ld-grafik .p { stroke: var(--rule); }
+.ld-grafik .s { stroke: var(--ink); stroke-width: 1.4; }
+.ld-grafik .u, .ld-grafik .h { fill: var(--ink); }
+.ld-grafik .h { font: 400 20px "TeX Merek", serif; }
+.ld-grafik .g { stroke: var(--biru); stroke-width: 7; }
+.ld-grafik .f { stroke: var(--kuning); stroke-width: 7; }
+.ld-filosofi h2 { font-weight: 800; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.12; letter-spacing: -.04em; margin: 0; text-wrap: balance; }
+.ld-filosofi p { max-width: 42em; margin: 12px 0 0; color: var(--ink-2); }
 .ld-buku { margin-top: 84px; background: var(--biru-muda); }
 .ld-buku-inner { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 64px; align-items: center; padding-top: 64px; padding-bottom: 64px; }
 .ld-buku img { width: 100%; height: auto; border-radius: 4px 10px 10px 4px; box-shadow: 0 30px 50px -24px rgba(18, 26, 62, .6); transform: rotate(-2deg); transition: transform .5s var(--ease); }
@@ -213,6 +224,8 @@
 @media (max-width: 720px) {
   .ld-section { padding-top: 60px; }
   .ld-buku { margin-top: 60px; }
+  .ld-filosofi { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .ld-grafik { width: 220px; }
   .ld-bank { margin-top: 64px; padding-top: 44px; }
   .ko-isi { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .ko-temu dl > div { grid-template-columns: minmax(0, 1fr); }

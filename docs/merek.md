@@ -2,10 +2,11 @@
 
 | What | Where |
 | --- | --- |
-| Name, small line under it, slogan in the footer | `title`, `subtitle`, `tagline` at the top of `site.yml` |
+| Name, small line under it, slogan in the footer, idea on the front page | `title`, `subtitle`, `tagline`, `filosofi` at the top of `site.yml` |
 | Logo: header, footer, browser tab | `src/assets/img/logo.svg` |
 | Logo on a phone's home screen (PNG, 180 × 180) | `src/assets/img/logo-180.png` |
-| Logo on certificates | `BUSUR` and `KAKI` in `src/assets/js/sertifikat.js` |
+| Logo on certificates | `TURUN` and `NAIK` in `src/assets/js/sertifikat.js` |
+| Large logo on the cover of printed papers | `sampul()` in `scripts/lib/cetak-templates.js` |
 | Colors | the tokens in `body.situs { ... }` in `src/assets/css/site.css` |
 
 The book titles are separate: `cover` in `site.yml` and the `book.yml` of each book.
@@ -15,7 +16,16 @@ After a new name, also change the sender name in Brevo and the mail texts in Sup
 
 ## The idea behind the look
 
-*Sudut* means both "corner" and "angle". The logo is an angle of 60 degrees marked with a highlighter; it is also a mountain top and a pair of compasses.
+**NexStep**: a proof goes from one premise to the next, and so does learning. Write it in one word with a
+capital N and S. The brand line is *Setiap langkah ada alasannya*.
+
+The logo is the graphs of two functions that cross. Together they are the *x* of formulas; the rising
+yellow curve is the next step. Thick lines, straight ends, no outlines, shadows or gradients inside it.
+In the name the x is the bold math x of TeX, blue on light and yellow on dark (`namaMerek()` in
+`scripts/lib/kerangka.js`); the other letters are Plus Jakarta Sans. The front page shows the logo once more
+as a figure of a paper, with axes and the letters of TeX (`GRAFIK` in `scripts/lib/platform-templates.js`).
+In running text the name is plain: NexStep.
+
 The site looks like the exercise book of someone who trains for an olympiad: squared paper, ballpoint
 blue (`--biru`) for everything you can press, highlighter yellow (`--kuning`) for what deserves
 attention, white sheets for the problems. Yellow is never used for text on white.
