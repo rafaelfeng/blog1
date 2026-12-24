@@ -77,6 +77,25 @@ test('TikZ: hatches are defined inside the drawing, extra libraries only when us
   assert.match(Tikz.tag('\\draw[decorate,decoration=snake] (0,0)--(1,1);', ''), /decorations\.pathmorphing/);
 });
 
+test('a lean picture still gets the libraries that change how it looks', () => {
+  const libs = (k) => /data-tikz-libraries="([^"]*)"/.exec(Tikz.tag(k, '', true))[1].split(',');
+  assert.deepEqual(libs('\\draw (0,0)--(1,1);'), ['']);
+  assert.ok(libs('\\draw[<->] (0,0)--(1,1);').includes('arrows.meta'), 'its arrow tips are larger');
+  assert.ok(libs('\\draw ($(A)!.5!(B)$) circle(1);').includes('calc'));
+  assert.ok(libs('\\pic["$a$",draw]{angle=A--B--C};').includes('quotes'));
+});
+test('names that a picture sets itself are not replaced by commands of the file', () => {
+  const { soal } = Impor.baca(String.raw`\newcommand{\R}{\mathbb{R}}\newcommand{\w}{2.6}
+\begin{problem}Di $\R$. \begin{tikzpicture}\def\w{3}\pgfmathsetmacro{\R}{2}\draw (0,0) circle (\R);\draw (0,0)--(\w,0);\end{tikzpicture}\end{problem}`);
+  assert.match(soal[0].isi, /mathbb\{R\}/);
+  assert.match(soal[0].isi, /\\def\\w\{3\}\\pgfmathsetmacro\{\\R\}\{2\}\\draw \(0,0\) circle \(\\R\)/);
+});
+test('the folders of the picture compilers carry the installed version', () => {
+  const v = (n) => JSON.parse(baca(`node_modules/${n}/package.json`)).version;
+  for (const f of ['scripts/lib/tikzjax.js', 'src/assets/js/aman.js']) assert.ok(baca(f).includes(`vendor/tikzjax-${v('@drgrice1/tikzjax')}/`), f);
+  assert.ok(baca('src/assets/asymptote/pekerja.js').includes(`vendor/asymptote-${v('asymptote-web')}/`));
+});
+
 test('the package asymptote-web is the tested version and has the line that pekerja.js replaces', () => {
   assert.match(JSON.parse(baca('package.json')).dependencies['asymptote-web'], /^\d+\.\d+\.\d+$/, 'no ^: a new version must be tried by hand first');
   const garis = /ganti = '([^']+)'/.exec(baca('src/assets/asymptote/pekerja.js'))[1];

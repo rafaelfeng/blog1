@@ -9,6 +9,7 @@
 //                               for writers (PBGambar.penulis = true) at once, elsewhere Asymptote
 //                               only after a press on a button (9 MB)
 //   PBGambar.siapkan([src])     compiles all pictures of these texts; call it before saving
+//   PBGambar.panaskan()         starts the download of TikZJax, for pages where pictures are written
 //   PBGambar.kurang([src])      true if an Asymptote picture in them has no result yet
 //   PBGambar.salah(src)         messages of the pictures in src that could not be compiled
 //   PBGambar.kemas(src, more)   src plus one comment line with the finished pictures of src and more
@@ -17,6 +18,9 @@
 // TikZ: TikZJax (scripts/lib/tikzjax.js). Asymptote: assets/asymptote/pekerja.js, a Web Worker.
 // The labels of an Asymptote picture are set by TikZJax too: one sheet with all labels, measured,
 // cut up, and put on the places that the compiler left for them.
+//
+// Small and fast: a picture is rewritten as a few flat elements (ringkas), stored deflated behind
+// the text, and kept in this browser, so the same code is not compiled twice.
 (function () {
   'use strict';
   var jadi = {}, gagal = {}, antre = {}, SVG = 'http://www.w3.org/2000/svg';
@@ -73,31 +77,197 @@
     src = String(src == null ? '' : src);
     var i = src.lastIndexOf(TANDA);
     if (i < 0) return src.replace(/\n%%G[AMBR]*$/, ''); // that line, cut off right at its start
-    try { var x = JSON.parse(src.slice(i + TANDA.length)); Object.keys(x).forEach(function (k) { if (typeof x[k] === 'string') jadi[k] = x[k]; }); } catch (e) { /* cut off by an older database: the pictures are drawn again */ }
+    try { var x = JSON.parse(src.slice(i + TANDA.length)); Object.keys(x).forEach(function (k) { if (typeof x[k] === 'string') jadi[k] = besar(x[k]); }); } catch (e) { /* cut off by an older database: the pictures are drawn again */ }
     return src.slice(0, i);
+  }
+  // A picture as a short word: deflate with a dictionary of what such SVG usually holds, base64.
+  // The dictionary belongs to the mark "1": to change it, add a "2" and keep reading "1".
+  var Z = window.PBKempis, KAMUS = Z && Z.teks('0123456789.-,cmsy10cmmi7cmmi5cmr5cmr7cmex10cmmi10cmr10msbm10<g transform="matrix(<path fill="url(#" clip-path="url(#asy-clip-1)"/><path fill="#3b3b3b" stroke="none"/><text fill="#3b3b3b" font-size="7" stroke-dasharray="3 3" stroke-width=".4"/><path fill="none" stroke="#3b3b3b" d="M</text><text font-family="cmmi10" font-size="10" x="" y="<svg viewBox="0 0  width="pt" height="pt" role="img" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width=".5"><path fill="none" stroke="#000" d="M"/></text></svg>');
+  function kecil(svg) {
+    if (!Z) return svg;
+    var b = Z.kecil(Z.teks(svg), KAMUS), t = '';
+    for (var i = 0; i < b.length; i++) t += String.fromCharCode(b[i]);
+    t = '1' + btoa(t);
+    return t.length < svg.length ? t : svg;
+  }
+  function besar(t) {
+    if (t.charAt(0) === '<') return t;
+    if (!Z || t.charAt(0) !== '1') throw new Error('gambar');
+    var s = atob(t.slice(1)), b = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+    return Z.baca(Z.besar(b, KAMUS));
   }
   function kemas(src, lagi) {
     var x = {}, ada = false; src = buka(src);
-    [src].concat(lagi || []).forEach(function (s) { daftar(s).forEach(function (g) { if (jadi[g.k]) { x[g.k] = jadi[g.k]; ada = true; } }); });
+    [src].concat(lagi || []).forEach(function (s) { daftar(s).forEach(function (g) { if (jadi[g.k]) { x[g.k] = kecil(jadi[g.k]); ada = true; } }); });
     return ada ? src.replace(/\s+$/, '') + TANDA + JSON.stringify(x) : src;
   }
 
   // ---- TikZ, away from the page
   function bersih(svg) { // through aman.js, as everything that is shown later
     var d = document.createElement('div'); window.PBAman.isi(d, svg);
-    return d.innerHTML.replace(/(\d\.\d{3})\d+/g, '$1').replace(/>\s+</g, '><');
+    var x = d.querySelector('svg'), t = x && ringkas(x);
+    return t || d.innerHTML.replace(/(\d\.\d\d)\d+/g, '$1').replace(/>\s+</g, '><').replace(/ (?:version="1\.1"|xmlns(?::xlink)?="[^"]*"|alignment-baseline="baseline")/g, '').replace(/><\/(?:path|rect|use)>/g, '/>');
   }
-  var giliran = Promise.resolve();
+  // ---- the same drawing with less text. The compilers write nested groups, one path for every
+  // stroke and circles of up to 400 pieces. Here every element gets its final coordinates (0.01pt),
+  // arcs become arcs, and neighbors of one style become one element. Returns '' for drawings with
+  // clipping, patterns or anything else that cannot be written flat; those are only cleaned.
+  function ringkas(s) {
+    if (s.querySelector(':not(g):not(path):not(rect):not(text)') || s.querySelector('[opacity],[clip-path],[mask],[style],[marker-end],[marker-start]')) return '';
+    var B = (s.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number), keluar = [], bisa = B.length === 4 && B.every(isFinite);
+    var CORET = ['stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-miterlimit', 'stroke-dasharray', 'stroke-dashoffset', 'stroke-opacity'], BAWAAN = { 'stroke-width': '1', 'stroke-linecap': 'butt', 'stroke-linejoin': 'miter', 'stroke-miterlimit': '4', 'stroke-dasharray': 'none', 'stroke-dashoffset': '0', 'stroke-opacity': '1' };
+    function bulat(v) { return Math.round(v * 100); }
+    function angka(v) { return (v / 100).toString().replace(/^(-?)0\./, '$1.'); }
+    function deret(L) { return L.map(angka).join(' ').replace(/ -/g, '-'); }
+    function warna(c) {
+      var m = /^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/.exec(c); if (m) c = '#' + m.slice(1).map(function (v) { return ('0' + Number(v).toString(16)).slice(-2); }).join('');
+      if (c === 'black') return '#000';
+      return c.replace(/^#(.)\1(.)\2(.)\3$/, '#$1$2$3');
+    }
+    Array.prototype.forEach.call(s.querySelectorAll('path,rect,text'), function (x) {
+      if (!bisa) return;
+      var m = matriks(x, s), z = Math.sqrt(Math.abs(m.a * m.d - m.b * m.c)), isi = warna(warisan(x, s, 'fill') || s.getAttribute('fill') || '#000'), garis = warna(warisan(x, s, 'stroke') || 'none'), S = {};
+      function titik(X, Y) { return [m.a * X + m.c * Y + m.e - B[0], m.b * X + m.d * Y + m.f - B[1]]; }
+      if (x.localName === 'text') {
+        var t = x.textContent, h = parseFloat(warisan(x, s, 'font-size')) || 10, p = titik(Number(x.getAttribute('x')), Number(x.getAttribute('y')));
+        if (!t) return;
+        if (x.children.length || garis !== 'none' || warisan(x, s, 'fill-opacity') || /[<&\s]/.test(t)) { bisa = false; return; }
+        S = { fill: isi, 'font-family': warisan(x, s, 'font-family') };
+        var tegak = Math.abs(m.b) + Math.abs(m.c) < 1e-4 && Math.abs(m.a - m.d) < 1e-4 && m.a > 0;
+        S['font-size'] = tegak ? angka(bulat(h * m.a)) : angka(bulat(h));
+        if (tegak) keluar.push({ teks: t, x: [bulat(p[0])], y: [bulat(p[1])], S: S });
+        else keluar.push({ teks: t, x: [0], y: [0], S: S, T: [m.a, m.b, m.c, m.d].map(function (v) { return +v.toFixed(4); }).concat(+p[0].toFixed(2), +p[1].toFixed(2)).join(' ') });
+        return;
+      }
+      if (isi === 'none' && garis === 'none') return;
+      var d;
+      if (x.localName === 'rect') {
+        var a = ['x', 'y', 'width', 'height'].map(function (n) { return Number(x.getAttribute(n)) || 0; });
+        if (x.getAttribute('rx') || x.getAttribute('ry')) { bisa = false; return; }
+        d = [['M', titik(a[0], a[1])], ['L', titik(a[0] + a[2], a[1])], ['L', titik(a[0] + a[2], a[1] + a[3])], ['L', titik(a[0], a[1] + a[3])], ['Z']];
+      } else {
+        d = []; var kata = (x.getAttribute('d') || '').match(/[a-zA-Z]|-?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/g) || [], i = 0, k = '';
+        while (i < kata.length) {
+          if (/^[a-zA-Z]$/.test(kata[i])) k = kata[i++]; else if (k === 'M') k = 'L';
+          var n = { M: 1, L: 1, C: 3, Z: 0 }[k];
+          if (n == null || (n === 0 && /^[-\d.]/.test(kata[i] || ''))) { bisa = false; return; }
+          var P = [k]; for (var j = 0; j < n; j++, i += 2) P.push(titik(Number(kata[i]), Number(kata[i + 1])));
+          d.push(P);
+        }
+      }
+      if (garis !== 'none') {
+        if (Math.abs(m.a * m.c + m.b * m.d) > 1e-3 || Math.abs(Math.hypot(m.a, m.b) - Math.hypot(m.c, m.d)) > 1e-3) { bisa = false; return; }
+        CORET.forEach(function (c) {
+          var v = warisan(x, s, c) || s.getAttribute(c) || BAWAAN[c];
+          if (/width|dash/.test(c) && v !== 'none') v = v.split(/[\s,]+/).map(function (q) { return angka(bulat(parseFloat(q) * z)); }).join(' ');
+          S[c] = v;
+        });
+        if (S['stroke-linejoin'] === 'round') S['stroke-miterlimit'] = '4';
+        if (S['stroke-dasharray'] === 'none') S['stroke-dashoffset'] = '0';
+      }
+      S.fill = isi; S.stroke = garis;
+      ['fill-rule', 'fill-opacity'].forEach(function (c) { var v = warisan(x, s, c); if (v && isi !== 'none' && v !== 'nonzero' && v !== '1') S[c] = v; });
+      var t2 = jalur(d, bulat, angka, deret);
+      if (t2) keluar.push({ d: t2, S: S });
+    });
+    if (!bisa) return '';
+    // neighbors of one style
+    var L = [];
+    keluar.forEach(function (e) {
+      var a = L[L.length - 1]; e.gaya = JSON.stringify(e.S);
+      if (a && a.gaya === e.gaya && a.d && e.d && e.S.fill === 'none' && !(Number(e.S['stroke-opacity']) < 1)) { a.d += e.d; return; }
+      if (a && a.gaya === e.gaya && a.teks && e.teks && !a.T && !e.T && e.teks.length === 1 && a.satu) { a.teks += e.teks; a.x.push(e.x[0]); a.y.push(e.y[0]); return; }
+      e.satu = e.teks && e.teks.length === 1; L.push(e);
+    });
+    // what all lines share stands once, on the svg
+    var bersama = {}, G = L.filter(function (e) { return e.d && e.S.stroke !== 'none'; });
+    CORET.forEach(function (c) { if (G.length && G.every(function (e) { return e.S[c] === G[0].S[c]; })) bersama[c] = G[0].S[c]; });
+    function sifat(S, tanpa) { return Object.keys(S).map(function (c) { return tanpa && tanpa[c] === S[c] || !tanpa && BAWAAN[c] === S[c] || tanpa && !(c in tanpa) && BAWAAN[c] === S[c] || c === 'stroke' && S[c] === 'none' || c === 'fill' && S[c] === '#000' ? '' : ' ' + c + '="' + aman(S[c]) + '"'; }).join(''); }
+    var W = angka(bulat(B[2])), H = angka(bulat(B[3]));
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + 'pt" height="' + H + 'pt" role="img"' + sifat(bersama) + '>' + L.map(function (e) {
+      if (e.d) return '<path' + sifat(e.S, bersama) + ' d="' + e.d + '"/>';
+      var y = e.y.every(function (v) { return v === e.y[0]; }) ? [e.y[0]] : e.y;
+      return '<text' + sifat(e.S, bersama) + (e.T ? ' transform="matrix(' + e.T + ')"' : ' x="' + e.x.map(angka).join(' ') + '" y="' + y.map(angka).join(' ') + '"') + '>' + aman(e.teks) + '</text>';
+    }).join('') + '</svg>';
+  }
+  // path data with relative steps; d: [['M', p], ['L', p], ['C', p, p, p], ['Z']]
+  function jalur(d, bulat, angka, deret) {
+    var t = '', kini = [0, 0], awal = [0, 0], asli = [0, 0];
+    function ke(p) { var q = [bulat(p[0]), bulat(p[1])], r = [q[0] - kini[0], q[1] - kini[1]]; return { q: q, r: r }; }
+    for (var i = 0; i < d.length; i++) {
+      var c = d[i], g;
+      if (c[0] === 'M') {
+        if (!d[i + 1] || d[i + 1][0] === 'M') continue;
+        kini = [bulat(c[1][0]), bulat(c[1][1])]; awal = kini; asli = c[1]; t += 'M' + deret(kini);
+      } else if (c[0] === 'Z') { t += 'z'; kini = awal; }
+      else if (c[0] === 'L') {
+        // a step back to the start before "close" says nothing new
+        g = ke(c[1]); asli = c[1];
+        if (!(d[i + 1] && d[i + 1][0] === 'Z' && g.q[0] === awal[0] && g.q[1] === awal[1])) t += g.r[1] === 0 ? 'h' + angka(g.r[0]) : g.r[0] === 0 ? 'v' + angka(g.r[1]) : 'l' + deret(g.r);
+        kini = g.q;
+      } else {
+        var b = busur(d, i, asli);
+        if (b) {
+          b.ke.forEach(function (p) { g = ke(p[0]); t += 'a' + deret([bulat(p[1]), bulat(p[1])]) + ' 0 0 ' + b.arah + ' ' + deret(g.r); kini = g.q; });
+          i = b.akhir; asli = d[i][3];
+        } else {
+          var u = ke(c[1]).r, v = ke(c[2]).r; g = ke(c[3]); t += 'c' + deret(u.concat(v, g.r)); kini = g.q; asli = c[3];
+        }
+      }
+    }
+    return t;
+  }
+  // curves from place i on that together are one circular arc
+  function busur(d, i, dari) {
+    function tengah(p, c) { return [0, 1].map(function (k) { return (p[k] + 3 * c[1][k] + 3 * c[2][k] + c[3][k]) / 8; }); }
+    var c = d[i], a = dari, b = tengah(a, c), e = c[3], D = 2 * (a[0] * (b[1] - e[1]) + b[0] * (e[1] - a[1]) + e[0] * (a[1] - b[1]));
+    // of a circle in many pieces three near points say little: take them further apart
+    for (var n = i; n + 1 < d.length && d[n + 1][0] === 'C' && n - i < 40; n++);
+    if (n > i) { b = d[i + Math.floor((n - i) / 3)][3]; e = d[i + Math.floor(2 * (n - i) / 3)][3]; if (b === e) { b = tengah(a, c); } D = 2 * (a[0] * (b[1] - e[1]) + b[0] * (e[1] - a[1]) + e[0] * (a[1] - b[1])); }
+    if (Math.abs(D) < 1e-3) return null;
+    function q(p) { return p[0] * p[0] + p[1] * p[1]; }
+    var o = [(q(a) * (b[1] - e[1]) + q(b) * (e[1] - a[1]) + q(e) * (a[1] - b[1])) / D, (q(a) * (e[0] - b[0]) + q(b) * (a[0] - e[0]) + q(e) * (b[0] - a[0])) / D], r = Math.hypot(a[0] - o[0], a[1] - o[1]);
+    if (!(r < 5000)) return null;
+    function pada(p) { return Math.abs(Math.hypot(p[0] - o[0], p[1] - o[1]) - r) < 0.015 + r * 4e-4; }
+    function sudut(p, s) { return Math.atan2((p[0] - o[0]) * (s[1] - o[1]) - (p[1] - o[1]) * (s[0] - o[0]), (p[0] - o[0]) * (s[0] - o[0]) + (p[1] - o[1]) * (s[1] - o[1])); }
+    function di(p, c, u) { var v = 1 - u; return [0, 1].map(function (k) { return v * v * v * p[k] + 3 * v * v * u * c[1][k] + 3 * v * u * u * c[2][k] + u * u * u * c[3][k]; }); }
+    // a quarter of an ellipse meets a circle at its ends and in the middle, so look at more points
+    function bulatkah(p, c) { return [0.12, 0.25, 0.5, 0.75, 0.88, 1].every(function (u) { return pada(di(p, c, u)); }); }
+    var simpul = [[dari, 0]], arah = 0;
+    for (var j = i; j < d.length && d[j][0] === 'C'; j++) {
+      var p = simpul[simpul.length - 1][0], x = simpul[simpul.length - 1][1], t = tengah(p, d[j]), h = sudut(p, t) + sudut(t, d[j][3]);
+      if (!bulatkah(p, d[j]) || (arah && h * arah <= 0) || h === 0 || Math.abs(h) > 3 || Math.abs(x + h) > 6.2842) break;
+      arah = h < 0 ? -1 : 1; simpul.push([d[j][3], x + h]);
+    }
+    if (simpul.length < 2) return null;
+    // Two forms are safe against rounding. Exactly half a circle: its center is the middle of its ends
+    // when the radius is rounded down (SVG makes it larger until it fits). Or at most 2.2 radians.
+    var ke = [], n0 = 0, akhir = simpul.length - 1;
+    while (n0 < akhir) {
+      var m = 0, y = n0 + 1;
+      for (var q1 = n0 + 1; q1 <= akhir; q1++) {
+        var l = Math.abs(simpul[q1][1] - simpul[n0][1]);
+        if (Math.abs(l - Math.PI) < 2e-3) m = q1;
+        if (l <= 2.2) y = q1;
+      }
+      var z = m || y, P = simpul[n0][0], Q = simpul[z][0];
+      if (!m && Math.abs(simpul[z][1] - simpul[n0][1]) > 2.6) return null;
+      ke.push([Q, m ? Math.floor(50 * Math.hypot(P[0] - Q[0], P[1] - Q[1]) - 1) / 100 : r]); n0 = z;
+    }
+    return { arah: arah > 0 ? 1 : 0, ke: ke, akhir: i + akhir - 1 };
+  }
+  var giliran = Promise.resolve(), siap = { tikz: false, asy: false }; // siap: downloaded and running
   function tikzMentah(tag) {
     function mulai() {
       return window.PBTikz.load().then(null, function () { throw { muat: true }; }).then(function () {
         return new Promise(function (ok, no) {
-          var d = document.createElement('div'), beres = false, jam = setTimeout(function () { selesai(no, { teks: 'Terlalu lama. Sederhanakan gambarnya.' }); }, 60000);
+          var d = document.createElement('div'), beres = false, jam = setTimeout(function () { selesai(no, siap.tikz ? { teks: 'Terlalu lama. Sederhanakan gambarnya.' } : { muat: true }); }, siap.tikz ? 30000 : 240000); // the first one waits for 6 MB
           d.setAttribute('aria-hidden', 'true'); d.style.cssText = 'position:absolute;left:-9999px;top:0;width:10px;height:10px;overflow:hidden';
           function selesai(f, x) { if (beres) return; beres = true; clearTimeout(jam); lihat.disconnect(); d.remove(); f(x); }
           // TikZJax puts a picture of a broken link in place of a drawing with an error
-          var lihat = new MutationObserver(function () { if (d.querySelector('img')) selesai(no, { teks: 'LaTeX menolak kode TikZ ini. Periksa perintah, titik koma, dan pustakanya.' }); });
-          d.addEventListener('tikzjax-load-finished', function () { var s = d.querySelector('svg'); if (s) selesai(ok, s.cloneNode(true)); });
+          var lihat = new MutationObserver(function () { if (d.querySelector('img')) { siap.tikz = true; selesai(no, { teks: 'LaTeX menolak kode TikZ ini. Periksa perintah, titik koma, dan pustakanya.' }); } });
+          d.addEventListener('tikzjax-load-finished', function () { var s = d.querySelector('svg'); siap.tikz = true; if (s) selesai(ok, s.cloneNode(true)); });
           lihat.observe(d, { childList: true, subtree: true });
           // filled first: TikZJax takes a script twice, and loses it, when it is added after its box
           d.innerHTML = tag; document.body.appendChild(d); // text/tikz is not a script to the browser
@@ -109,7 +279,10 @@
   }
   function tikz(kode) {
     if (!window.PBTikz.supported(kode)) return Promise.reject({ teks: 'Kode ini memakai paket yang tidak ada di situs ini, misalnya tkz-euclide. Tulis dengan perintah TikZ biasa.' });
-    return preSiap.then(function () { return tikzMentah(window.PBTikz.tag(kode, pre)); }).then(function (s) {
+    return preSiap.then(function () {
+      // every library costs time for every picture: first only what the code seems to use, then all
+      return tikzMentah(window.PBTikz.tag(kode, pre, true)).catch(function (e) { if (e.muat) throw e; return tikzMentah(window.PBTikz.tag(kode, pre)); });
+    }).then(function (s) {
       // a symbol is cut at the size of the whole picture, too small for the long lines of some hatches
       return bersih(s.outerHTML.replace(/<symbol /g, '<symbol overflow="visible" '));
     });
@@ -166,13 +339,13 @@
     return new Promise(function (ok, no) {
       if (!pekerja) {
         pekerja = new Worker(DASAR + 'asymptote/pekerja.js', { type: 'module' });
-        pekerja.onmessage = function (ev) { var t = tunggu[ev.data.nomor]; delete tunggu[ev.data.nomor]; if (!Object.keys(tunggu).length) clearTimeout(jamKerja); if (t) { if (ev.data.svg) t.ok(ev.data); else t.no({ muat: ev.data.muat, teks: /out of memory/.test(ev.data.salah) ? 'Kodenya memakai terlalu banyak memori. Periksa perulangannya.' : ev.data.salah }); } };
+        pekerja.onmessage = function (ev) { var t = tunggu[ev.data.nomor]; delete tunggu[ev.data.nomor]; if (!ev.data.muat) siap.asy = true; if (!Object.keys(tunggu).length) clearTimeout(jamKerja); if (t) { if (ev.data.svg) t.ok(ev.data); else t.no({ muat: ev.data.muat, teks: /out of memory/.test(ev.data.salah) ? 'Kodenya memakai terlalu banyak memori. Periksa perulangannya.' : ev.data.salah }); } };
         pekerja.onerror = function () { bubar({ muat: true }); };
       }
       tunggu[++nomor] = { ok: ok, no: no };
       clearTimeout(jamKerja);
       // the first drawing also waits for the download; an endless loop must not go on for ever
-      jamKerja = setTimeout(function () { bubar({ teks: 'Terlalu lama. Periksa perulangan di kodenya, atau coba lagi kalau koneksinya lambat.' }); }, 90000);
+      jamKerja = setTimeout(function () { bubar({ teks: 'Terlalu lama. Periksa perulangan di kodenya, atau coba lagi kalau koneksinya lambat.' }); }, siap.asy ? 30000 : 240000);
       pekerja.postMessage({ nomor: nomor, kode: kode, label: label || [] });
     });
   }
@@ -224,14 +397,25 @@
     }));
   }
 
+  // ---- finished pictures of this browser: a page that is opened again draws nothing
+  var LACI = 'pb.gambar.1', laci = null;
+  function simpanan() { if (!laci) { try { laci = JSON.parse(localStorage.getItem(LACI)) || {}; } catch (e) { laci = {}; } } return laci; }
+  function titip(k, svg) {
+    var x = simpanan(), n; x[k] = kecil(svg);
+    n = Object.keys(x); n.slice(0, Math.max(0, n.length - 200)).forEach(function (y) { delete x[y]; });
+    try { localStorage.setItem(LACI, JSON.stringify(x)); } catch (e) { try { laci = {}; localStorage.removeItem(LACI); } catch (e2) { /* storage is off */ } }
+  }
+  function panaskan() { if (window.PBTikz) window.PBTikz.load().catch(function () {}); }
+
   // ---- compile once, Asymptote one after the other: an endless loop then stops only itself
   var giliranAsy = Promise.resolve();
   function asyGiliran(kode) { var f = function () { return asy(kode); }, x = giliranAsy.then(f); giliranAsy = x.then(null, function () {}); return x; }
   function buat(jenis, kode) {
     var k = kunci(jenis, kode);
     if (jadi[k]) return Promise.resolve(jadi[k]);
+    if (simpanan()[k]) { try { jadi[k] = besar(simpanan()[k]); return Promise.resolve(jadi[k]); } catch (e) { /* made anew */ } }
     // the names inside a picture (clip paths) must be unique in the page
-    if (!antre[k]) antre[k] = (jenis === 'asy' ? asyGiliran(kode).then(function (s) { return s.replace(/(\bid="|url\(#)(?=asy)/g, '$1' + k + '-'); }) : tikz(kode)).then(function (s) { jadi[k] = s; delete gagal[k]; delete antre[k]; return s; }, function (e) {
+    if (!antre[k]) antre[k] = (jenis === 'asy' ? asyGiliran(kode).then(function (s) { return s.replace(/(\bid="|url\(#)(?=asy)/g, '$1' + k + '-'); }) : tikz(kode)).then(function (s) { jadi[k] = s; titip(k, s); delete gagal[k]; delete antre[k]; return s; }, function (e) {
       delete antre[k];
       if (!e || !e.muat) gagal[k] = (e && e.teks) || String((e && e.message) || e); // no connection is not a fault in the code
       throw e;
@@ -247,22 +431,23 @@
   function kurang(teks) { return [].concat(teks).some(function (t) { return daftar(t).some(function (g) { return g.jenis === 'asy' && !jadi[g.k]; }); }); }
   function salah(src) { return daftar(src).filter(function (g) { return gagal[g.k]; }).map(function (g) { return gagal[g.k]; }); }
 
+  var UNDUH = 'Mengunduh program gambar. Hanya sekali, bisa setengah menit kalau koneksinya lambat.';
   function lukis(x) {
     Array.prototype.forEach.call(x.querySelectorAll('script[type="text/asymptote"]'), function (s) {
       var kode = s.textContent, jenis = s.getAttribute('data-jenis') === 'tikz' ? 'tikz' : 'asy', w = document.createElement('div');
       w.className = 'gambar-tunggu';
       s.replaceWith(w);
       function mulai() {
-        w.textContent = 'Menggambar…'; w.setAttribute('role', 'status');
+        w.textContent = siap[jenis] ? 'Menggambar…' : UNDUH; w.setAttribute('role', 'status');
         buat(jenis, kode).then(function (h) { window.PBAman.isi(w, h); w.className = 'gambar-tex'; w.removeAttribute('role'); }, function (e) {
           w.className = 'kt-galat'; w.textContent = e && e.muat ? 'Gambar belum bisa dimuat. Periksa koneksi lalu coba lagi.' : 'Gambar tidak bisa dibuat: ' + ((e && e.teks) || e);
         });
       }
       // wait until typing stops: every change of the text makes this element anew
-      if (window.PBGambar.penulis) { w.textContent = 'Menggambar…'; setTimeout(function () { if (document.contains(w)) mulai(); }, 900); return; }
+      if (window.PBGambar.penulis) { var ketik = document.activeElement && document.activeElement.tagName === 'TEXTAREA'; w.textContent = siap[jenis] ? 'Menggambar…' : UNDUH; setTimeout(function () { if (document.contains(w)) mulai(); }, ketik ? 700 : 0); return; }
       var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-ghost'; b.textContent = 'Tampilkan gambar (mengunduh 9 MB)'; b.onclick = mulai; w.appendChild(b);
     });
     if (window.PBTikz && x.querySelector('script[type="text/tikz"]')) window.PBTikz.load().catch(function () {});
   }
-  window.PBGambar = { penulis: false, render: render, lukis: lukis, siapkan: siapkan, salah: salah, kurang: kurang, kemas: kemas, buka: buka, buat: buat, kunci: kunci };
+  window.PBGambar = { penulis: false, panaskan: panaskan, ringkas: ringkas, render: render, lukis: lukis, siapkan: siapkan, salah: salah, kurang: kurang, kemas: kemas, buka: buka, buat: buat, kunci: kunci };
 })();

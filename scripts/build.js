@@ -642,9 +642,16 @@ async function main() {
   // problem database: the same classifier in the editor, with js-yaml (MIT) for the file header
   fs.copyFileSync(path.join(__dirname, 'lib', 'bank.js'), path.join(DIST, 'assets', 'js', 'banklib.js'));
   fs.copyFileSync(path.join(__dirname, 'lib', 'intake.js'), path.join(DIST, 'assets', 'js', 'intake.js'));
+  // the version in the name of the folder: the service worker keeps these big files for good (src/sw.js)
+  const versiPaket = (n) => JSON.parse(fs.readFileSync(path.join(ROOT, 'node_modules', n, 'package.json'), 'utf8')).version;
+  // the part of fflate (MIT) that packs finished pictures (src/assets/js/gambar-tex.js)
+  require('esbuild').buildSync({
+    stdin: { contents: "export { strToU8 as teks, strFromU8 as baca } from 'fflate'; import { deflateSync, inflateSync } from 'fflate'; export const kecil = (b, dictionary) => deflateSync(b, { level: 9, mem: 9, dictionary }); export const besar = (b, dictionary) => inflateSync(b, { dictionary });", resolveDir: ROOT },
+    bundle: true, minify: true, format: 'iife', globalName: 'PBKempis', platform: 'browser', outfile: path.join(DIST, 'assets', 'js', 'kempis.js'),
+  });
   // TikZ in the browser (editor preview; pages built without LaTeX): loader + TikZJax itself
   fs.copyFileSync(path.join(__dirname, 'lib', 'tikzjax.js'), path.join(DIST, 'assets', 'js', 'tikzjax-loader.js'));
-  fs.cpSync(path.join(ROOT, 'node_modules', '@drgrice1', 'tikzjax', 'dist'), path.join(DIST, 'assets', 'vendor', 'tikzjax'), {
+  fs.cpSync(path.join(ROOT, 'node_modules', '@drgrice1', 'tikzjax', 'dist'), path.join(DIST, 'assets', 'vendor', `tikzjax-${versiPaket('@drgrice1/tikzjax')}`), {
     recursive: true, filter: (f) => !f.endsWith('.map'),
   });
   fs.mkdirSync(path.join(DIST, 'assets', 'vendor'), { recursive: true });
@@ -652,7 +659,7 @@ async function main() {
   // Asymptote as WebAssembly (LGPL-3.0) for pictures in contests and quizzes. Stored compressed: the
   // program is 33 MB, and Cloudflare Pages takes files up to 25 MB. src/assets/asymptote/pekerja.js unpacks it.
   {
-    const dari = path.join(ROOT, 'node_modules', 'asymptote-web', 'dist'), ke = path.join(DIST, 'assets', 'vendor', 'asymptote');
+    const dari = path.join(ROOT, 'node_modules', 'asymptote-web', 'dist'), ke = path.join(DIST, 'assets', 'vendor', `asymptote-${versiPaket('asymptote-web')}`);
     fs.mkdirSync(ke, { recursive: true });
     for (const f of ['asymptote.js', 'asymptote-web.js', 'utils.js']) fs.copyFileSync(path.join(dari, f), path.join(ke, f));
     for (const f of ['asymptote.wasm', 'asy.data']) fs.writeFileSync(path.join(ke, `${f}.gz`), require('zlib').gzipSync(fs.readFileSync(path.join(dari, f)), { level: 9 }));

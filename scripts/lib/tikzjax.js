@@ -1,5 +1,5 @@
 // TikZ drawn in the browser with TikZJax (TeX compiled to WebAssembly, served from
-// assets/vendor/tikzjax/, package @drgrice1/tikzjax, GPL-3.0). Used where no picture
+// assets/vendor/tikzjax-<version>/, package @drgrice1/tikzjax, GPL-3.0). Used where no picture
 // compiled by LaTeX exists yet:
 //   - the editor's preview, so a picture shows while it is being written;
 //   - a site page built on a machine without LaTeX (instead of "[diagram not compiled]").
@@ -47,14 +47,20 @@
     return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
-  function tag(code, preamble) {
+  // which of LIBS a picture seems to use; only a guess, so gambar-tex.js tries again with all
+  var PAKAI = { calc: /\(\s*\$|\$\s*\(|\\cakram/, angles: /angle/, positioning: /\bof\b|node distance/, intersections: /intersection|name path/, quotes: /["\u201c]|\bpic\b/, 'decorations.markings': /mark/,
+    'decorations.pathreplacing': /brace|decorat/, patterns: /pattern/, arrows: /arrow|latex|stealth|triangle|>=|-\w*\{|\|-|-\|/i, 'arrows.meta': /[<>]|arrow|[A-Z]\w+\s*[\[\]}]|-\{|\{-|\|-|-\|/, 'shapes.geometric': /polygon|star|diamond|ellipse|trapezium|cylinder|kite|dart|semicircle|isosceles|sector|shape/,
+    through: /through/, trees: /child|grow|sibling|level/, fadings: /fad/ };
+  // hemat: only the libraries that the code seems to use
+  function tag(code, preamble, hemat) {
+    var libs = hemat ? LIBS.split(',').filter(function (l) { return PAKAI[l].test(code); }).join(',') : LIBS;
     var plots = /\\begin\{(?:axis|semilogxaxis|semilogyaxis|loglogaxis)\}/.test(code);
     var pk = { amsmath: '', amssymb: '' };
     if (plots) pk.pgfplots = '';
     if (/\\begin\{tikzcd\}/.test(code)) pk['tikz-cd'] = '';
     var body = String(code).trim().replace(/<\/script/gi, '<\\/script');
     return '<script type="text/tikz" data-show-console="false" data-tex-packages="' + escAttr(JSON.stringify(pk)) +
-      '" data-tikz-libraries="' + LAIN.reduce(function (s, l) { return l[0].test(code) ? s + ',' + l[1] : s; }, LIBS) + '" data-add-to-preamble="' + escAttr(safePreamble(preamble, plots) + (/pattern/.test(code) ? '\n' + ARSIR : '')) + '">' + body + '</script>';
+      '" data-tikz-libraries="' + LAIN.reduce(function (s, l) { return l[0].test(code) ? s + (s ? ',' : '') + l[1] : s; }, libs) + '" data-add-to-preamble="' + escAttr(safePreamble(preamble, plots) + (/pattern/.test(code) ? '\n' + ARSIR : '')) + '">' + body + '</script>';
   }
 
   // ---------------------------------------------------------------- browser only
@@ -69,10 +75,10 @@
       if (!base) { reject(new Error('TikzJax: unknown assets folder')); return; }
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = base + 'vendor/tikzjax/fonts.css';
+      l.href = base + 'vendor/tikzjax-1.0.0-beta24/fonts.css';
       document.head.appendChild(l);
       var s = document.createElement('script');
-      s.src = base + 'vendor/tikzjax/tikzjax.js';
+      s.src = base + 'vendor/tikzjax-1.0.0-beta24/tikzjax.js';
       s.onload = function () { resolve(); };
       s.onerror = function () { reject(new Error('TikzJax: tikzjax.js tidak termuat')); };
       document.head.appendChild(s);
