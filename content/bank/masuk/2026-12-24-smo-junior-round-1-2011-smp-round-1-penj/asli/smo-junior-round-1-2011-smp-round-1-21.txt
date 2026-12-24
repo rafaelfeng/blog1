@@ -1,0 +1,8 @@
+% === Soal 21 | Topik: aljabar | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+Suppose that a function $M(n)$, where $n$ is a positive integer, is defined by
+$$M(n)=\begin{cases}
+n-10 & \text{if } n>100, \\
+M(M(n+11)) & \text{if } n\le 100.
+\end{cases}$$
+How many solutions does the equation $M(n)=91$ have?
+% Kunci: 101

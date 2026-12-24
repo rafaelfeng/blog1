@@ -1,0 +1,298 @@
+% Judul  : SMO 2024 Junior Section Round 1
+% Bundle : Singapore / Junior Round 1
+% Set ID : smo-2024-junior-section-round-1-hdybwh
+% Desk   : SMO: Singapore Mathematical Olympiad, diselenggarakan Singapore Mathematical Society. Bagian Junior, babak 1.
+% Item   : 25
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: SMO Junior Round 1 2024 | Tipe: mcq ===
+If $x^2 + 4x + 16 = 0$, what is the value of $x^3$?
+(A) $4$
+(B) $8$
+(C) $16$
+(D) $64$
+(E) $128$
+% Kunci: D
+
+% === Soal 2 | Topik: aljabar | Sumber: SMO Junior Round 1 2024 | Tipe: mcq ===
+Let $a$ be a real number that satisfies $-1 < a < 0$. Which of the following is true?
+(A) $\pi^a < \frac{1}{\pi} < \left(\frac{1}{\pi}\right)^a$
+(B) $\pi^a < \left(\frac{1}{\pi}\right)^a < \frac{1}{\pi}$
+(C) $\frac{1}{\pi} < \left(\frac{1}{\pi}\right)^a < \pi^a$
+(D) $\frac{1}{\pi} < \pi^a < \left(\frac{1}{\pi}\right)^a$
+(E) $\left(\frac{1}{\pi}\right)^a < \pi^a < \frac{1}{\pi}$
+% Kunci: D
+
+% === Soal 3 | Topik: geometri | Sumber: SMO Junior Round 1 2024 | Tipe: mcq ===
+How many non-congruent triangles are there whose sides have integer lengths and the longest side has length $10$ units?
+(A) $25$
+(B) $30$
+(C) $35$
+(D) $40$
+(E) $45$
+% Kunci: B
+
+% === Soal 4 | Topik: geometri | Sumber: SMO Junior Round 1 2024 | Tipe: mcq ===
+In the diagram below, the points B and E lie on AF and DF respectively, and AE and BD intersect at C. If AB = AC, BD = BF and EA = EF, find $\angle BAC$.
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (A) at (3,4.2);
+% \coordinate (F) at (0.5,0);
+% \coordinate (D) at (5,1.4);
+% \coordinate (B) at (2.2,2.8);
+% \coordinate (E) at (3.2,0.9);
+% \coordinate (C) at (3.08,2.36);
+% \draw (A) -- (F);
+% \draw (D) -- (F);
+% \draw (A) -- (E);
+% \draw (B) -- (D);
+% \node[above] at (A) {A};
+% \node[below left] at (F) {F};
+% \node[right] at (D) {D};
+% \node[left] at (B) {B};
+% \node[below right] at (E) {E};
+% \node[above right] at (C) {C};
+% \end{tikzpicture}
+(A) $30^\circ$
+(B) $33^\circ$
+(C) $36^\circ$
+(D) $38^\circ$
+(E) $40^\circ$
+% images: /uploads/diagrams/e5790405356fbb61e342c4af97304da2.png
+% Kunci: C
+
+% === Soal 5 | Topik: aljabar | Sumber: SMO Junior Round 1 2024 | Tipe: mcq ===
+Let $x, y$ and $z$ be real numbers such that $x \ne 0$, $y - z \ne 0$ and $z + x \ne 0$. If $\dfrac{2}{x} = \dfrac{4}{y-z} = \dfrac{5}{z+x}$, find the value of $\dfrac{7x-y}{y+2z}$.
+(A) $\dfrac{11}{17}$
+(B) $-\dfrac{11}{17}$
+(C) $\dfrac{7}{13}$
+(D) $-\dfrac{7}{13}$
+(E) $1$
+% Kunci: C
+
+% === Soal 6 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2024 | Tipe: fillinblank ===
+Let $N$ be a 2-digit whole number. When 2692 is divided by $N$, the remainder is 13, and when 2978 is divided by $N$, the remainder is 14. Find the sum of all the possible values of $N$.
+% Kunci: 76
+
+% === Soal 7 | Topik: aljabar | Sumber: SMO Junior Round 1 2024 | Tipe: fillinblank ===
+If $x$ is a positive integer such that $2^x + 2^{89} = 512^{10}$, find the value of $x$.
+% Kunci: 89
+
+% === Soal 8 | Topik: geometri | Sumber: SMO Junior Round 1 2024 | Tipe: fillinblank ===
+The diagram below shows a right-angled triangle ABC. The sides AC and AB are in the ratio 3 : 5. The point D lies on BC such that AD is perpendicular to BC. Furthermore, DB is 8 cm longer than CD. What is the length of BC in cm?
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (C) at (0,3);
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (4.5,0);
+% \coordinate (D) at (1.385,2.077);
+% \draw (A) -- (C) -- (B) -- cycle;
+% \draw (A) -- (D);
+% \draw (0.25,0) -- (0.25,0.25) -- (0,0.25);
+% \node[above] at (C) {C};
+% \node[below left] at (A) {A};
+% \node[right] at (B) {B};
+% \node[above right] at (D) {D};
+% \end{tikzpicture}
+% images: /uploads/diagrams/23edc0e2b3a0aea223cb9157d91743df.png
+% Kunci: 17
+
+% === Soal 9 | Topik: aljabar | Sumber: SMO Junior Round 1 2024 | Tipe: fillinblank ===
+Let $n$ be a positive integer. Suppose that $a_1, a_2, a_3, \dots$ is a sequence of numbers defined by
+\[ a_1 = \sqrt{(n+3)(n-1) + 4}, \quad a_k = \sqrt{(n+2k+1)a_{k-1} + 4} \text{ for } k \ge 2. \]
+If $a_{100} = 2024$, find the value of $n$.
+% Kunci: 1825
+
+% === Soal 10 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2024 | Tipe: fillinblank ===
+Let $N$ be the smallest positive integer such that the sum of its digits is 2024. What is the sum of the digits of the number $N + 2$?
+% Kunci: 10
+
+% === Soal 11 | Topik: aljabar | Sumber: SMO Junior Round 1 2024 | Tipe: fillinblank ===
+If $a$ and $b$ are nonzero real numbers such that $\dfrac{1}{b} - \dfrac{1}{a} = 4$, find the value of $\dfrac{3a+7ab-3b}{a-3ab-b}$.
+% Kunci: 19
+
+% === Soal 12 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2024 | Tipe: fillinblank ===
+If the 5-digit whole number $\overline{11ab6}$ is a perfect square, find the value of $a + b$.
+% Kunci: 5
+
+% === Soal 13 | Topik: aljabar | Sumber: SMO Junior Round 1 2024 | Tipe: fillinblank ===
+Let $N = 1 \times 2 + 2 \times 3 + 3 \times 4 + \cdots + 30 \times 31$. Find the value of $N$.
+% Kunci: 9920
+
+% === Soal 14 | Topik: aljabar | Sumber: SMO Junior Round 1 2024 | Tipe: fillinblank ===
+Let $x$ and $y$ be nonzero real numbers where $x \ne y$. If $x^2 + \sqrt{3}y = 4$ and $y^2 + \sqrt{3}x = 4$, find the value of $\left(\dfrac{y}{x}\right)^2 + \left(\dfrac{x}{y}\right)^2$.
+% Kunci: 23
+
+% === Soal 15 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2024 | Tipe: fillinblank ===
+Find the sum of all 2-digit even numbers $N$ with the following property: $N$ is a multiple of the product of its two digits.
+% Kunci: 72
+
+% === Soal 16 | Topik: geometri | Sumber: SMO Junior Round 1 2024 | Tipe: fillinblank ===
+In the diagram below, AEB is an isosceles right-angled triangle and ABG is a $30^\circ$--$60^\circ$--$90^\circ$ right-angled triangle with $\angle GAB = 30^\circ$. The sides AG and BE intersect at H. If the area of triangle AHE is 50 cm$^2$, find the area of triangle BGH in cm$^2$.
+
+% \begin{tikzpicture}[scale=0.85]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (6,0);
+% \coordinate (E) at (3,3);
+% \coordinate (G) at (4.5,2.598);
+% \coordinate (H) at (3.80,2.20);
+% \draw (A) -- (B);
+% \draw (A) -- (E) -- (B);
+% \draw (A) -- (G) -- (B);
+% \draw (2.82,2.82) -- (2.64,3) -- (2.82,3.18);
+% \draw (4.33,2.4) -- (4.15,2.5) -- (4.25,2.68);
+% \draw (1.35,1.5) -- (1.65,1.5);
+% \draw (5.1,1.2) -- (5.4,1.2);
+% \node[below left] at (A) {A};
+% \node[below right] at (B) {B};
+% \node[above] at (E) {E};
+% \node[above right] at (G) {G};
+% \node[above right] at (H) {H};
+% \end{tikzpicture}
+% images: /uploads/diagrams/c2b8ab999988f97d51cc88403bfcd4ac.png
+% Kunci: 25
+
+% === Soal 17 | Topik: aljabar | Sumber: SMO Junior Round 1 2024 | Tipe: fillinblank ===
+Find the smallest positive integer $n$ such that $\sqrt{n} - \sqrt{n-1} < \dfrac{1}{99}$.
+% Kunci: 2451
+
+% === Soal 18 | Topik: aljabar | Sumber: SMO Junior Round 1 2024 | Tipe: fillinblank ===
+Let $a$, $b$ and $c$ be real numbers such that $a + b + c = 8$ and $ab + bc + ca = 0$. Find the maximum value of $3(a + b)$.
+% Kunci: 32
+
+% === Soal 19 | Topik: aljabar | Sumber: SMO Junior Round 1 2024 | Tipe: fillinblank ===
+In the table below, every row and every column is an infinite arithmetic progression.
+
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+1 & 3 & 5 & 7 & 9 & $\cdots$ \\
+\hline
+3 & 6 & 9 & 12 & 15 & $\cdots$ \\
+\hline
+5 & 9 & 13 & 17 & 21 & $\cdots$ \\
+\hline
+7 & 12 & 17 & 22 & 27 & $\cdots$ \\
+\hline
+9 & 15 & 21 & 27 & 33 & $\cdots$ \\
+\hline
+$\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\cdots$ \\
+\hline
+\end{tabular}
+
+How many times does the number 2025 appear in the table?
+% Kunci: 16
+
+% === Soal 20 | Topik: geometri | Sumber: SMO Junior Round 1 2024 | Tipe: fillinblank ===
+In the diagram below, ABC is a right-angled triangle. Points D and E lie on AB while points F and G lie on BC such that $\triangle$EFG and $\triangle$DGC are right-angled isosceles triangles. It is given that DC = 3EG and the area of $\triangle$DGC = 1 cm$^2$. What is the area of $\triangle$ADC in cm$^2$?
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (B) at (0,0);
+% \coordinate (F) at (1.78,0);
+% \coordinate (G) at (3.27,0);
+% \coordinate (C) at (6,0);
+% \coordinate (E) at (1.78,1.49);
+% \coordinate (D) at (3.27,2.73);
+% \coordinate (A) at (6,5);
+% \draw (B) -- (C) -- (A) -- cycle;
+% \draw (E) -- (F);
+% \draw (D) -- (G);
+% \draw (D) -- (C);
+% \draw (1.78,0.25) -- (2.03,0.25) -- (2.03,0);
+% \draw (3.27,0.25) -- (3.52,0.25) -- (3.52,0);
+% \draw (5.75,0) -- (5.75,0.25) -- (6,0.25);
+% \node[below] at (B) {B};
+% \node[below] at (F) {F};
+% \node[below] at (G) {G};
+% \node[below] at (C) {C};
+% \node[left] at (E) {E};
+% \node[above left] at (D) {D};
+% \node[above] at (A) {A};
+% \end{tikzpicture}
+% images: /uploads/diagrams/624e99cec5e87e652f30b87b96bad542.png
+% Kunci: 3
+
+% === Soal 21 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2024 | Tipe: fillinblank ===
+How many different 4-tuples $(a, b, c, d)$ are there, where $a$, $b$, $c$ and $d$ are positive integers, such that
+\[ a > b > c > d,\ a + b + c + d = 2024 \text{ and } a^2 - b^2 + c^2 - d^2 = 2024? \]
+% Kunci: 504
+
+% === Soal 22 | Topik: geometri | Sumber: SMO Junior Round 1 2024 | Tipe: fillinblank ===
+Points A and B lie on the graph of $y = x^2 + 5x - 8$ such that A, B and the origin O are collinear and $|OB| = 2|OA|$. It is given that A lies in the first quadrant. Find $|AB|^2$.
+% Kunci: 360
+
+% === Soal 23 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2024 | Tipe: fillinblank ===
+The diagram below shows a regular hexagon that is divided into six congruent triangular regions A, B, C, D, E and F. Two triangular regions are adjacent if they share a common side. For example, A and B are adjacent but A and C are not adjacent. In how many ways can we colour these regions A, B, C, D, E and F using six different colours such that adjacent regions do not receive the same colour? (Note that not all six colours need to be used in colouring the six regions and non-adjacent regions can receive the same colour.)
+
+% \begin{tikzpicture}[scale=1.2]
+% \coordinate (O) at (0,0);
+% \coordinate (V0) at (0:1);
+% \coordinate (V1) at (60:1);
+% \coordinate (V2) at (120:1);
+% \coordinate (V3) at (180:1);
+% \coordinate (V4) at (240:1);
+% \coordinate (V5) at (300:1);
+% \draw (V0) -- (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- cycle;
+% \draw (O) -- (V0);
+% \draw (O) -- (V1);
+% \draw (O) -- (V2);
+% \draw (O) -- (V3);
+% \draw (O) -- (V4);
+% \draw (O) -- (V5);
+% \node at (90:0.55) {B};
+% \node at (30:0.55) {C};
+% \node at (-30:0.55) {D};
+% \node at (-90:0.55) {E};
+% \node at (-150:0.55) {F};
+% \node at (150:0.55) {A};
+% \end{tikzpicture}
+% images: /uploads/diagrams/2adc569a85d8080b86ff3d56aa5b796e.png
+% Kunci: 15630
+
+% === Soal 24 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2024 | Tipe: fillinblank ===
+The diagram below shows three toy cars moving in a rectangular circuit ABCD where AB = 10 m and BC = 20 m. Toy cars M and N start from the vertices A and C respectively and move in an anti-clockwise direction with constant speeds 10 m/min and 4 m/min respectively. Toy car P starts from C and moves in a clockwise direction with a constant speed of 8 m/min.
+
+The three toy cars start their motion at the same time. Assume that when any two toy cars meet, there is no collision and the cars will continue with their motion. Find the total time elapsed in minutes when all the three toy cars meet simultaneously for the fifth time.
+
+% \begin{tikzpicture}[scale=0.6]
+% \coordinate (A) at (0,3);
+% \coordinate (B) at (0,0);
+% \coordinate (C) at (8,0);
+% \coordinate (D) at (8,3);
+% \draw (A) -- (B) -- (C) -- (D) -- cycle;
+% \node[above left] at (A) {A};
+% \node[below left] at (B) {B};
+% \node[below right] at (C) {C};
+% \node[above right] at (D) {D};
+% \fill (0,1.8) circle (3pt) node[left] {M};
+% \draw[->, thick] (0,1.4) -- (0,0.5);
+% \fill (8,1.2) circle (3pt) node[right] {N};
+% \draw[->, thick] (8,1.6) -- (8,2.5);
+% \fill (6,0) circle (3pt) node[below] {P};
+% \draw[->, thick] (5.6,0.4) -- (4.2,0.4);
+% \end{tikzpicture}
+% images: /uploads/diagrams/fe45ca99e4ff345a63248b61a39a986b.png
+% Kunci: 45
+
+% === Soal 25 | Topik: geometri | Sumber: SMO Junior Round 1 2024 | Tipe: fillinblank ===
+In the diagram below, ABCD is a rectangle. A circle of radius 240 mm is inscribed in $\triangle$ABD and BD is a common tangent to both the circle and a semicircle whose diameter CE lies on CD. It is given that CE = 720 mm. Find the perimeter of rectangle ABCD in mm.
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (A) at (0,4);
+% \coordinate (B) at (0,0);
+% \coordinate (C) at (5,0);
+% \coordinate (D) at (5,4);
+% \coordinate (E) at (5,2.2);
+% \draw (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw (B) -- (D);
+% \draw (1.51,2.62) circle (1.1);
+% \draw[<->] (1.51,2.62) -- (2.2,1.76) node[midway, right] {\small 240};
+% \draw (5,1.1) ++(90:1.1) arc (90:270:1.1);
+% \draw[<->] (5.6,0) -- (5.6,2.2) node[midway, right] {\small 720};
+% \node[above left] at (A) {A};
+% \node[below left] at (B) {B};
+% \node[below right] at (C) {C};
+% \node[above right] at (D) {D};
+% \node[right] at (E) {E};
+% \end{tikzpicture}
+% images: /uploads/diagrams/2788d2a5748f41c98038717a00961663.png
+% Kunci: 3360

@@ -1,0 +1,28 @@
+% === Soal 7 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2010 | Tipe: mcq ===
+A carpenter wishes to cut a wooden $3 \times 3 \times 3$ cube into twenty seven $1 \times 1 \times 1$ cubes. He
+can do this easily by making 6 cuts through the cube, keeping the pieces together in the cube
+shape as shown:
+
+% \begin{tikzpicture}[scale=0.8]
+% \draw[thick] (0,0) rectangle (3,3);
+% \draw[thick] (0,3) -- (1,4) -- (4,4) -- (3,3);
+% \draw[thick] (3,0) -- (4,1) -- (4,4);
+% \foreach \i in {1,2} {
+%   \draw[dashed] (\i,0) -- (\i,3);
+%   \draw[dashed] (0,\i) -- (3,\i);
+%   \draw[dashed] (\i,3) -- ({\i+1},4);
+%   \draw[dashed] (3,\i) -- (4,{\i+1});
+%   \draw[dashed] ({\i/3},{3+\i/3}) -- ({3+\i/3},{3+\i/3});
+%   \draw[dashed] ({3+\i/3},{\i/3}) -- ({3+\i/3},{3+\i/3});
+% }
+% \end{tikzpicture}
+
+What is the minimum number of cuts needed if he is allowed to rearrange the pieces after
+each cut?
+(A) $2$
+(B) $3$
+(C) $4$
+(D) $5$
+(E) $6$
+% images: /uploads/diagrams/bba1334a993c2964e4feabebf2dd1ebe.png
+% Kunci: E

@@ -1,0 +1,31 @@
+% === Soal 21 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2014 | Tipe: fillinblank ===
+There are exactly two ways to insert the numbers $1, 2$ and $3$ into the circles
+
+% \begin{tikzpicture}
+% \draw (0,0) circle (0.28);
+% \draw (1.2,0) circle (0.28);
+% \draw (2.4,0) circle (0.28);
+% \node at (0.6,0) {$<$};
+% \node at (1.8,0) {$>$};
+% \end{tikzpicture}
+
+such that every order relation $<$ or $>$ between numbers in adjacent circles is satisfied. The two ways are \circnum{1} $<\,$ \circnum{3} $>\,$ \circnum{2} and \circnum{2} $<\,$ \circnum{3} $>\,$ \circnum{1}.
+
+Find the total number of possible ways to insert the numbers $3, 14, 15, 9, 2$ and $6$ into the circles below, such that every order relation $<$ or $>$ between the numbers in adjacent pairs of circles is satisfied.
+
+% \begin{tikzpicture}
+% \draw (0,0) circle (0.28);
+% \draw (1.2,0) circle (0.28);
+% \draw (2.4,0) circle (0.28);
+% \draw (3.6,0) circle (0.28);
+% \draw (4.8,0) circle (0.28);
+% \draw (6.0,0) circle (0.28);
+% \node at (0.6,0) {$>$};
+% \node at (1.8,0) {$>$};
+% \node at (3.0,0) {$>$};
+% \node at (4.2,0) {$<$};
+% \node at (5.4,0) {$<$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/cad7207fce90c5e1511f4faf12f748cc.png
+% images: /uploads/diagrams/46b2128359ad3252c15f9c7e1ffaf60f.png
+% Kunci: 10

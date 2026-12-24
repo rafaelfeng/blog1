@@ -1,0 +1,27 @@
+% === Soal 23 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2024 | Tipe: fillinblank ===
+The diagram below shows a regular hexagon that is divided into six congruent triangular regions A, B, C, D, E and F. Two triangular regions are adjacent if they share a common side. For example, A and B are adjacent but A and C are not adjacent. In how many ways can we colour these regions A, B, C, D, E and F using six different colours such that adjacent regions do not receive the same colour? (Note that not all six colours need to be used in colouring the six regions and non-adjacent regions can receive the same colour.)
+
+% \begin{tikzpicture}[scale=1.2]
+% \coordinate (O) at (0,0);
+% \coordinate (V0) at (0:1);
+% \coordinate (V1) at (60:1);
+% \coordinate (V2) at (120:1);
+% \coordinate (V3) at (180:1);
+% \coordinate (V4) at (240:1);
+% \coordinate (V5) at (300:1);
+% \draw (V0) -- (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- cycle;
+% \draw (O) -- (V0);
+% \draw (O) -- (V1);
+% \draw (O) -- (V2);
+% \draw (O) -- (V3);
+% \draw (O) -- (V4);
+% \draw (O) -- (V5);
+% \node at (90:0.55) {B};
+% \node at (30:0.55) {C};
+% \node at (-30:0.55) {D};
+% \node at (-90:0.55) {E};
+% \node at (-150:0.55) {F};
+% \node at (150:0.55) {A};
+% \end{tikzpicture}
+% images: /uploads/diagrams/2adc569a85d8080b86ff3d56aa5b796e.png
+% Kunci: 15630

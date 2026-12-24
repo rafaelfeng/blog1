@@ -1,0 +1,31 @@
+% === Soal 9 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2011 | Tipe: mcq ===
+How many ways can you place a White Knight and a Black Knight on an $8\times 8$ chessboard such that they do not attack each other?
+
+% \begin{tikzpicture}[scale=0.5]
+% \foreach \c in {1,...,8} {\foreach \r in {1,...,8} {
+%   \pgfmathtruncatemacro{\p}{mod(\c+\r,2)}
+%   \ifnum\p=1 \fill[gray!40] (\c-1,8-\r) rectangle (\c,9-\r); \fi
+%   \draw (\c-1,8-\r) rectangle (\c,9-\r);
+% }}
+% \draw[->,thin,shorten >=3pt,shorten <=3pt] (1.5,6.5)--(0.5,4.5);
+% \draw[->,thin,shorten >=3pt,shorten <=3pt] (1.5,6.5)--(2.5,4.5);
+% \draw[->,thin,shorten >=3pt,shorten <=3pt] (1.5,6.5)--(3.5,5.5);
+% \draw[->,thin,shorten >=3pt,shorten <=3pt] (1.5,6.5)--(3.5,7.5);
+% \draw[->,thin,shorten >=3pt,shorten <=3pt] (5.5,2.5)--(4.5,0.5);
+% \draw[->,thin,shorten >=3pt,shorten <=3pt] (5.5,2.5)--(6.5,0.5);
+% \draw[->,thin,shorten >=3pt,shorten <=3pt] (5.5,2.5)--(4.5,4.5);
+% \draw[->,thin,shorten >=3pt,shorten <=3pt] (5.5,2.5)--(6.5,4.5);
+% \draw[->,thin,shorten >=3pt,shorten <=3pt] (5.5,2.5)--(3.5,3.5);
+% \draw[->,thin,shorten >=3pt,shorten <=3pt] (5.5,2.5)--(3.5,1.5);
+% \draw[->,thin,shorten >=3pt,shorten <=3pt] (5.5,2.5)--(7.5,3.5);
+% \draw[->,thin,shorten >=3pt,shorten <=3pt] (5.5,2.5)--(7.5,1.5);
+% \node[circle,draw,fill=white,inner sep=1pt] at (1.5,6.5) {W};
+% \node[circle,draw,fill=black,text=white,inner sep=1pt] at (5.5,2.5) {B};
+% \end{tikzpicture}
+(A) $1680$
+(B) $1712$
+(C) $3696$
+(D) $3760$
+(E) None of the above.
+% images: /uploads/diagrams/2294ddc753e36c532739536745046501.png
+% Kunci: C

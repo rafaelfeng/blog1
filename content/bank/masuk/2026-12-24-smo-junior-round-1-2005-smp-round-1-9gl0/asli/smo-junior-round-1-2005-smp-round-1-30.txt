@@ -1,0 +1,18 @@
+% === Soal 30 | Topik: aljabar | Sumber: SMO Junior Round 1 2005 | Tipe: fillinblank ===
+You walk a spiraling maze on the Cartesian plane as follows: starting at $(0,0)$ and the first five stops are at $A$ $(1,0)$, $B$ $(1,1)$, $C$ $(0,1)$, $D$ $(-1,1)$ and $E$ $(-1,0)$. Your ninth stop is at the point $(2,-1)$ and so on (see the diagram below). What is the $x$-coordinate of the point which you would arrive at on your 2005-th stop?
+
+% \begin{tikzpicture}[scale=0.85]
+% \draw[dashed, gray] (-3.5,-3.5) grid (4.5,3.5);
+% \draw[thick] (0,0) -- (1,0) -- (1,1) -- (0,1) -- (-1,1) -- (-1,0) -- (-1,-1) -- (0,-1) -- (1,-1) -- (2,-1) -- (2,0) -- (2,1) -- (2,2) -- (1,2) -- (0,2) -- (-1,2) -- (-2,2) -- (-2,1) -- (-2,0) -- (-2,-1) -- (-2,-2) -- (-1,-2) -- (0,-2) -- (1,-2) -- (2,-2) -- (3,-2) -- (3,-1);
+% \draw[thick, ->] (3,-1) -- (3,-0.6);
+% \foreach \p in {(1,0),(1,1),(0,1),(-1,1),(-1,0),(-1,-1),(0,-1),(1,-1),(2,-1),(2,0),(2,1),(2,2),(1,2),(0,2),(-1,2),(-2,2),(-2,1),(-2,0),(-2,-1),(-2,-2),(-1,-2),(0,-2),(1,-2),(2,-2),(3,-2),(3,-1)} {
+%   \fill \p circle (2pt);
+% }
+% \node[below right] at (1,0) {A};
+% \node[above right] at (1,1) {B};
+% \node[above] at (0,1) {C};
+% \node[above left] at (-1,1) {D};
+% \node[above right] at (-1,0) {E};
+% \end{tikzpicture}
+% images: /uploads/diagrams/da42d6be07f0c5aea7991d1bbba1661e.png
+% Kunci: 3

@@ -1,0 +1,20 @@
+% === Soal 10 | Topik: aljabar | Sumber: SMO Junior Round 1 2018 | Tipe: fillinblank ===
+In Round 1 of a game, three numbers 2, 3 and 5 are written around a circle. In Round 2, the sum of every two adjacent numbers with respect to the circle is written between them. The following diagram shows the numbers after Rounds 1 and 2. Find the sum of all the numbers written around the circle after Round 5.
+
+% \begin{tikzpicture}
+% \draw[thick] (0,0) circle (1.4);
+% \node at (0,0) {Round 1};
+% \node at (90:1.8) {2};
+% \node at (-45:1.8) {3};
+% \node at (225:1.8) {5};
+% \draw[thick] (6,0) circle (1.4);
+% \node at (6,0) {Round 2};
+% \node at ($(6,0)+(90:1.8)$) {2};
+% \node at ($(6,0)+(30:1.8)$) {5};
+% \node at ($(6,0)+(-30:1.8)$) {3};
+% \node at ($(6,0)+(-90:1.8)$) {8};
+% \node at ($(6,0)+(210:1.8)$) {5};
+% \node at ($(6,0)+(150:1.8)$) {7};
+% \end{tikzpicture}
+% images: /uploads/diagrams/093e3724fbfce07c48048a905daf35bd.png
+% Kunci: 810

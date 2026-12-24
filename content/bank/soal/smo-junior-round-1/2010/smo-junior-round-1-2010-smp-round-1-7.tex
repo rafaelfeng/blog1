@@ -1,0 +1,46 @@
+% ---
+% id: smo-junior-round-1-2010-smp-round-1-7
+% status: tinjau
+% sumber:
+%   label: SMO Junior Round 1 2010 SMP Round 1/7
+%   kompetisi: SMO Junior Round 1
+%   tahun: 2010
+%   jenjang: SMP
+%   babak: Round 1
+%   nomor: '7'
+%   negara: Singapore
+%   bidang: ko
+%   atribusi: SMO Junior Round 1 2010 SMP Round 1
+%   asal: masuk/2026-12-24-smo-junior-round-1-2010-smp-round-1-t7j9/Singapore_Mathematical_Olympiad_(SMO)_2010_Junior_Section,_Round_1.txt
+%   ditambahkan: '2026-12-24'
+% klasifikasi:
+%   bahasa: en
+% jawaban: E
+% asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2010-smp-round-1-t7j9/asli/smo-junior-round-1-2010-smp-round-1-7.txt
+% ---
+\begin{problem}
+A carpenter wishes to cut a wooden $3 \times 3 \times 3$ cube into twenty seven $1 \times 1 \times 1$ cubes. He
+can do this easily by making 6 cuts through the cube, keeping the pieces together in the cube
+shape as shown:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[thick] (0,0) rectangle (3,3);
+\draw[thick] (0,3) -- (1,4) -- (4,4) -- (3,3);
+\draw[thick] (3,0) -- (4,1) -- (4,4);
+\foreach \i in {1,2} {
+ \draw[dashed] (\i,0) -- (\i,3);
+ \draw[dashed] (0,\i) -- (3,\i);
+ \draw[dashed] (\i,3) -- ({\i+1},4);
+ \draw[dashed] (3,\i) -- (4,{\i+1});
+ \draw[dashed] ({\i/3},{3+\i/3}) -- ({3+\i/3},{3+\i/3});
+ \draw[dashed] ({3+\i/3},{\i/3}) -- ({3+\i/3},{3+\i/3});
+}
+\end{tikzpicture}
+\end{center}
+
+What is the minimum number of cuts needed if he is allowed to rearrange the pieces after
+each cut?
+
+\choices{$2$}{$3$}{$4$}{$5$}{$6$}
+\end{problem}

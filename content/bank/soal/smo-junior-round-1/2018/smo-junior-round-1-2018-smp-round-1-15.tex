@@ -1,0 +1,49 @@
+% ---
+% id: smo-junior-round-1-2018-smp-round-1-15
+% status: tinjau
+% sumber:
+%   label: SMO Junior Round 1 2018 SMP Round 1/15
+%   kompetisi: SMO Junior Round 1
+%   tahun: 2018
+%   jenjang: SMP
+%   babak: Round 1
+%   nomor: '15'
+%   negara: Singapore
+%   bidang: ge
+%   atribusi: SMO Junior Round 1 2018 SMP Round 1
+%   asal: masuk/2026-12-24-smo-junior-round-1-2018-smp-round-1-yhdo/Singapore_Mathematical_Olympiad_(SMO)_2018_Junior_Section_(Round_1).txt
+%   ditambahkan: '2026-12-24'
+% klasifikasi:
+%   bahasa: en
+% jawaban: '90'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2018-smp-round-1-yhdo/asli/smo-junior-round-1-2018-smp-round-1-15.txt
+% ---
+\begin{problem}
+Let $ABCD$ be a rectangular sheet of paper with $AB = 12$ and $BC = 24$. If we fold the sheet of paper along the diagonal $AC$, there will be a overlapping region as shown in the diagram. Find the area of this overlapping region.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (A) at (0,0);
+\coordinate (D) at (0,4.8);
+\coordinate (C) at (2.4,4.8);
+\coordinate (Bo) at (2.4,0);
+\coordinate (B) at (-1.44,1.92);
+\coordinate (P) at (0,3);
+\fill[gray!30] (A) -- (P) -- (C) -- cycle;
+\draw[thick] (D) -- (C) -- (A) -- (D);
+\draw[thick] (B) -- (C);
+\draw[thick] (B) -- (A);
+\draw[thick,dashed] (A) -- (Bo) -- (C);
+\fill (D) circle (2.5pt);
+\fill (C) circle (2.5pt);
+\fill (B) circle (2.5pt);
+\fill (A) circle (2.5pt);
+\node[above] at (D) {$D$};
+\node[above] at (C) {$C$};
+\node[left] at (B) {$B$};
+\node[below] at (A) {$A$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

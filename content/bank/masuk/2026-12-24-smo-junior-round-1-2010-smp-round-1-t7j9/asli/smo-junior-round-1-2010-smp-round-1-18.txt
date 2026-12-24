@@ -1,0 +1,13 @@
+% === Soal 18 | Topik: aljabar | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+A sequence of polynomials $a_{n}(x)$ are defined recursively by
+\[
+a_{0}(x) = 1, \qquad a_{1}(x) = x^{2} + x + 1, \qquad a_{n}(x) = (x^{n} + 1)a_{n-1}(x) - a_{n-2}(x),\ \text{for all } n \ge 2.
+\]
+For example,
+\begin{align*}
+a_{2}(x) &= (x^{2} + 1)(x^{2} + x + 1) - 1 = x^{4} + x^{3} + 2x^{2} + x, \\
+a_{3}(x) &= (x^{3} + 1)(x^{4} + x^{3} + 2x^{2} + x) - (x^{2} + x + 1) \\
+&= x^{7} + x^{6} + 2x^{5} + 2x^{4} + x^{3} + x^{2} - 1.
+\end{align*}
+Evaluate $a_{2010}(1)$.
+% Kunci: 4021

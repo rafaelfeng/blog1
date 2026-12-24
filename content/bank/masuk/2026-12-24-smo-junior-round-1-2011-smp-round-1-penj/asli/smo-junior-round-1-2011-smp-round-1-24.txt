@@ -1,0 +1,16 @@
+% === Soal 24 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+A $4\times 4$ Sudoku grid is filled with digits so that each column, each row, and each of the four $2\times 2$ sub-grids that composes the grid contains all of the digits from 1 to 4. For example,
+
+% \begin{tikzpicture}[scale=0.7]
+% \draw[step=1] (0,0) grid (4,4);
+% \draw[very thick] (0,0) rectangle (4,4);
+% \draw[very thick] (2,0)--(2,4) (0,2)--(4,2);
+% \node at (0.5,3.5) {4}; \node at (1.5,3.5) {3}; \node at (2.5,3.5) {1}; \node at (3.5,3.5) {2};
+% \node at (0.5,2.5) {2}; \node at (1.5,2.5) {1}; \node at (2.5,2.5) {3}; \node at (3.5,2.5) {4};
+% \node at (0.5,1.5) {1}; \node at (1.5,1.5) {2}; \node at (2.5,1.5) {4}; \node at (3.5,1.5) {3};
+% \node at (0.5,0.5) {3}; \node at (1.5,0.5) {4}; \node at (2.5,0.5) {2}; \node at (3.5,0.5) {1};
+% \end{tikzpicture}
+
+Find the total number of possible $4\times 4$ Sudoku grids.
+% images: /uploads/diagrams/834afaddd111377fcb4a044674a59d0f.png
+% Kunci: 288

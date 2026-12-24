@@ -1,0 +1,39 @@
+% ---
+% id: smo-junior-round-1-2008-smp-round-1-26
+% status: tinjau
+% sumber:
+%   label: SMO Junior Round 1 2008 SMP Round 1/26
+%   kompetisi: SMO Junior Round 1
+%   tahun: 2008
+%   jenjang: SMP
+%   babak: Round 1
+%   nomor: '26'
+%   negara: Singapore
+%   bidang: ge
+%   atribusi: SMO Junior Round 1 2008 SMP Round 1
+%   asal: masuk/2026-12-24-smo-junior-round-1-2008-smp-round-1-cq7m/SMO_2008_Junior_Section_Round_1.txt
+%   ditambahkan: '2026-12-24'
+% klasifikasi:
+%   bahasa: en
+% jawaban: '8'
+% asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2008-smp-round-1-cq7m/asli/smo-junior-round-1-2008-smp-round-1-26.txt
+% ---
+\begin{problem}
+The diagram shows a sector $OAB$ of a circle, centre $O$ and radius 8 cm, in which $\angle AOB=120^\circ$. Another circle of radius $r$ cm is to be drawn through the points $O$, $A$ and $B$. Find the value of $r$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\coordinate (O) at (0,0);
+\coordinate (B) at (4,0);
+\coordinate (A) at (120:4);
+\draw (O) -- (B);
+\draw (O) -- node[midway,left] {8 cm} (A);
+\draw (B) arc (0:120:4);
+\draw (0.7,0) arc (0:120:0.7);
+\node at (60:1.15) {$120^\circ$};
+\node[below left] at (O) {$O$};
+\node[below] at (B) {$B$};
+\node[left] at (A) {$A$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

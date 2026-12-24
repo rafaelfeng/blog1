@@ -1,0 +1,34 @@
+% === Soal 22 | Topik: geometri | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+The diagram below shows a rectangle $ABLJ$, where the area of $ACD$, $BCEF$, $DEIJ$ and $FGH$ are $22$ cm$^2$, $500$ cm$^2$, $482$ cm$^2$ and $22$ cm$^2$ respectively. Find the area of $HIK$ in cm$^2$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+% \tkzDefPoint(0,7){A}
+% \tkzDefPoint(10,7){B}
+% \tkzDefPoint(10,0){L}
+% \tkzDefPoint(0,0){J}
+% \tkzDefPoint(0,5.2){D}
+% \tkzDefPoint(10,2.2){G}
+% \tkzDefPoint(6.3,0){K}
+% \tkzInterLL(A,K)(B,D) \tkzGetPoint{C}
+% \tkzInterLL(A,K)(D,G) \tkzGetPoint{E}
+% \tkzInterLL(D,G)(B,K) \tkzGetPoint{F}
+% \tkzInterLL(B,K)(J,G) \tkzGetPoint{H}
+% \tkzInterLL(A,K)(J,G) \tkzGetPoint{I}
+% \tkzDrawPolygon(A,B,L,J)
+% \tkzDrawSegments(A,K B,D D,G B,K J,G)
+% \tkzLabelPoint[above left](A){$A$}
+% \tkzLabelPoint[above right](B){$B$}
+% \tkzLabelPoint[below right](L){$L$}
+% \tkzLabelPoint[below left](J){$J$}
+% \tkzLabelPoint[left](D){$D$}
+% \tkzLabelPoint[right](G){$G$}
+% \tkzLabelPoint[below](K){$K$}
+% \tkzLabelPoint[above](C){$C$}
+% \tkzLabelPoint[left](E){$E$}
+% \tkzLabelPoint[above](F){$F$}
+% \tkzLabelPoint[right](H){$H$}
+% \tkzLabelPoint[below](I){$I$}
+% \end{tikzpicture}
+% images: /uploads/diagrams/ac911e506d3314b83362e9270c7b8de4.png
+% Kunci: 26

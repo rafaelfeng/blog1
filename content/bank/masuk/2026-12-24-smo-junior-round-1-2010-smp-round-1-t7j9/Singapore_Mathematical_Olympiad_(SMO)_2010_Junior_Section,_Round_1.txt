@@ -1,0 +1,447 @@
+% Judul  : Singapore Mathematical Olympiad (SMO) 2010 Junior Section, Round 1
+% Bundle : Singapore / Junior Round 1
+% Set ID : singapore-mathematical-olympiad-smo-2010-o7pg77
+% Desk   : SMO: Singapore Mathematical Olympiad, diselenggarakan Singapore Mathematical Society. Bagian Junior, babak 1.
+% Item   : 35
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: SMO Junior Round 1 2010 | Tipe: mcq ===
+Among the five real numbers below, which one is the smallest?
+(A) $\sqrt[2009]{2010}$
+(B) $\sqrt[2010]{2009}$
+(C) $2010$
+(D) $\dfrac{2010}{2009}$
+(E) $\dfrac{2009}{2010}$
+% Kunci: E
+
+% === Soal 2 | Topik: aljabar | Sumber: SMO Junior Round 1 2010 | Tipe: mcq ===
+Among the five integers below, which one is the largest?
+(A) $2009^{2010}$
+(B) $2009 \cdot 2010^{2}$
+(C) $2010^{2009}$
+(D) $3^{(30^{3})}$
+(E) $2^{10} + 4^{10} + \cdots + 2010^{10}$
+% Kunci: D
+
+% === Soal 3 | Topik: aljabar | Sumber: SMO Junior Round 1 2010 | Tipe: mcq ===
+Among the four statements on real numbers below, how many of them are correct?
+
+``If $a < b$ and $a, b \ne 0$ then $\frac{1}{b} < \frac{1}{a}$'';
+``If $a < b$ then $ac < bc$'';
+
+``If $a < b$ then $a + c < b + c$'';
+``If $a^{2} < b^{2}$ then $a < b$''.
+(A) $0$
+(B) $1$
+(C) $2$
+(D) $3$
+(E) $4$
+% Kunci: B
+
+% === Soal 4 | Topik: aljabar | Sumber: SMO Junior Round 1 2010 | Tipe: mcq ===
+What is the largest integer less than or equal to $\sqrt{(2010)^{3} + 3 \times (2010)^{2} + 4 \times 2010 + 1}$?
+(A) $2009$
+(B) $2010$
+(C) $2011$
+(D) $2012$
+(E) None of the above
+% Kunci: E
+
+% === Soal 5 | Topik: aljabar | Sumber: SMO Junior Round 1 2010 | Tipe: mcq ===
+The conditions of the road between Town A and Town B can be classified as up slope,
+horizontal or down slope and total length of each type of road is the same. A cyclist travels
+from Town A to Town B with uniform speeds 8 km/h, 12 km/h and 24 km/h on the up slope,
+horizontal and down slope road respectively. What is the average speed of his journey?
+
+% \begin{tikzpicture}[scale=0.9]
+% \draw[very thick] (0,0) -- (2,1.4) -- (4.5,1.4) -- (6.5,0);
+% \foreach \t in {0.25,0.5,0.75} {
+%   \draw[thick] ({2*\t},{1.4*\t}) -- ({2*\t-0.18},{1.4*\t+0.12});
+%   \draw[thick] ({4.5+2*\t},{1.4-1.4*\t}) -- ({4.5+2*\t+0.18},{1.4-1.4*\t+0.12});
+% }
+% \foreach \x in {2.4,2.9,3.4,3.9} { \draw[thick] (\x,1.4) -- (\x+0.12,1.52); }
+% \draw[->] (0.9,0.75) -- (1.3,1.0) node[above left] {8 km/h};
+% \draw[->] (3.0,1.7) -- (3.6,1.7) node[midway, above] {12 km/h};
+% \draw[->] (5.2,1.0) -- (5.6,0.7) node[above right] {24 km/h};
+% \node[below] at (0,0) {Town A};
+% \node[below] at (6.5,0) {Town B};
+% \end{tikzpicture}
+(A) $12$ km/h
+(B) $\frac{44}{3}$ km/h
+(C) $16$ km/h
+(D) $17$ km/h
+(E) $18$ km/h
+% images: /uploads/diagrams/c0e27d22d792c9c1db4b27ac790711cd.png
+% Kunci: A
+
+% === Soal 6 | Topik: geometri | Sumber: SMO Junior Round 1 2010 | Tipe: mcq ===
+In the diagram, $\triangle ABC$ and $\triangle CDE$ are equilateral triangles.
+Given that $\angle EBD = 62^{\circ}$ and $\angle AEB = x^{\circ}$, what is the value of $x$?
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (A) at (0,3.4);
+% \coordinate (B) at (-1.6,0);
+% \coordinate (C) at (1.6,0);
+% \coordinate (D) at (0,-2.0);
+% \coordinate (E) at (0.2,0.4);
+% \draw (A) -- (B) -- (C) -- cycle;
+% \draw (A) -- (E) -- (B);
+% \draw (E) -- (C);
+% \draw (B) -- (D) -- (C);
+% \draw (E) -- (D);
+% \node[above] at (A) {$A$};
+% \node[left] at (B) {$B$};
+% \node[right] at (C) {$C$};
+% \node[below] at (D) {$D$};
+% \node[above right] at (E) {$E$};
+% \node at (-0.35,0.75) {$x^{\circ}$};
+% \draw (B) ++(0.45,0.35) arc (35:60:0.55);
+% \end{tikzpicture}
+(A) $100$
+(B) $118$
+(C) $120$
+(D) $122$
+(E) $135$
+% images: /uploads/diagrams/6fa2ce445d8a1f303f6bad008de812a7.png
+% Kunci: D
+
+% === Soal 7 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2010 | Tipe: mcq ===
+A carpenter wishes to cut a wooden $3 \times 3 \times 3$ cube into twenty seven $1 \times 1 \times 1$ cubes. He
+can do this easily by making 6 cuts through the cube, keeping the pieces together in the cube
+shape as shown:
+
+% \begin{tikzpicture}[scale=0.8]
+% \draw[thick] (0,0) rectangle (3,3);
+% \draw[thick] (0,3) -- (1,4) -- (4,4) -- (3,3);
+% \draw[thick] (3,0) -- (4,1) -- (4,4);
+% \foreach \i in {1,2} {
+%   \draw[dashed] (\i,0) -- (\i,3);
+%   \draw[dashed] (0,\i) -- (3,\i);
+%   \draw[dashed] (\i,3) -- ({\i+1},4);
+%   \draw[dashed] (3,\i) -- (4,{\i+1});
+%   \draw[dashed] ({\i/3},{3+\i/3}) -- ({3+\i/3},{3+\i/3});
+%   \draw[dashed] ({3+\i/3},{\i/3}) -- ({3+\i/3},{3+\i/3});
+% }
+% \end{tikzpicture}
+
+What is the minimum number of cuts needed if he is allowed to rearrange the pieces after
+each cut?
+(A) $2$
+(B) $3$
+(C) $4$
+(D) $5$
+(E) $6$
+% images: /uploads/diagrams/bba1334a993c2964e4feabebf2dd1ebe.png
+% Kunci: E
+
+% === Soal 8 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2010 | Tipe: mcq ===
+What is the last digit of $7^{(7^{7})}$?
+(A) $1$
+(B) $3$
+(C) $5$
+(D) $7$
+(E) $9$
+% Kunci: B
+
+% === Soal 9 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2010 | Tipe: mcq ===
+Given that $n$ is an odd integer less than 1000 and the product of all its digits is 252. How
+many such integers are there?
+(A) $3$
+(B) $4$
+(C) $5$
+(D) $6$
+(E) $7$
+% Kunci: C
+
+% === Soal 10 | Topik: aljabar | Sumber: SMO Junior Round 1 2010 | Tipe: mcq ===
+What is the value of
+$(\sqrt{11} + \sqrt{5})^{8} + (\sqrt{11} - \sqrt{5})^{8}$?
+(A) $451856$
+(B) $691962$
+(C) $903712$
+(D) $1276392$
+(E) $1576392$
+% Kunci: C
+
+% === Soal 11 | Topik: aljabar | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+Let $x$ and $y$ be real numbers satisfying
+\[
+y = \sqrt{\frac{2008x + 2009}{2010x - 2011}} + \sqrt{\frac{2008x + 2009}{2011 - 2010x}} + 2010.
+\]
+Find the value of $y$.
+% Kunci: 2010
+
+% === Soal 12 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+For integers $a_{1}, \dots, a_{n} \in \{1, 2, 3, \dots, 9\}$, we use the notation $\overline{a_{1}a_{2}\cdots a_{n}}$ to denote the number
+$10^{n-1}a_{1} + 10^{n-2}a_{2} + \cdots + 10a_{n-1} + a_{n}$. For example, when $a = 2$ and $b = 0$, $\overline{ab}$ denotes the
+number 20. Given that $\overline{ab} = b^{2}$ and $\overline{acbc} = (\overline{ba})^{2}$. Find the value of $\overline{abc}$.
+% Kunci: 369
+
+% === Soal 13 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+Given that $(m - 2)$ is a positive integer and it is also a factor of $3m^{2} - 2m + 10$. Find the sum
+of all such values of $m$.
+% Kunci: 51
+
+% === Soal 14 | Topik: geometri | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+In triangle $ABC$, $AB = 32$ cm, $AC = 36$ cm and $BC = 44$ cm. If $M$ is the midpoint of $BC$,
+find the length of $AM$ in cm.
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (B) at (0,0);
+% \coordinate (C) at (4.4,0);
+% \coordinate (M) at (2.2,0);
+% \coordinate (A) at (1.9,3.0);
+% \draw (A) -- (B) -- (C) -- cycle;
+% \draw (A) -- (M);
+% \node[above] at (A) {$A$};
+% \node[below left] at (B) {$B$};
+% \node[below right] at (C) {$C$};
+% \node[below] at (M) {$M$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/bfc95f35efe1b6f99baf47fd7406b509.png
+% Kunci: 26
+
+% === Soal 15 | Topik: aljabar | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+Evaluate
+\[
+\frac{678 + 690 + 702 + 714 + \cdots + 1998 + 2010}{3 + 9 + 15 + 21 + \cdots + 327 + 333}.
+\]
+% Kunci: 16
+
+% === Soal 16 | Topik: aljabar | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+Esther and Frida are supposed to fill a rectangular array of 16 columns and 10 rows, with
+the numbers 1 to 160. Esther chose to do it row-wise so that the first row is numbered
+$1, 2, \dots, 16$ and the second row is $17, 18, \dots, 32$ and so on. Frida chose to do it column-wise,
+so that her first column has $1, 2, \dots, 10$, and the second column has $11, 12, \dots, 20$ and
+so on. Comparing Esther's array with Frida's array, we notice that some numbers occupy the
+same position. Find the sum of the numbers in these positions.
+
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+1 & 2 & 3 & $\cdots$ & $\cdots$ & 16 \\
+\hline
+17 & 18 & 19 & $\cdots$ & $\cdots$ & 32 \\
+\hline
+$\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ \\
+\hline
+$\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ \\
+\hline
+145 & 146 & 147 & $\cdots$ & $\cdots$ & 160 \\
+\hline
+\end{tabular}
+\qquad
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+1 & 11 & 21 & $\cdots$ & $\cdots$ & 151 \\
+\hline
+2 & 12 & 22 & $\cdots$ & $\cdots$ & 152 \\
+\hline
+$\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ \\
+\hline
+$\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ \\
+\hline
+10 & 20 & 30 & $\cdots$ & $\cdots$ & 160 \\
+\hline
+\end{tabular}
+
+Esther  Frida
+% Kunci: 322
+
+% === Soal 17 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+The sum of two integers $A$ and $B$ is 2010. If the lowest common multiple of $A$ and $B$ is
+14807, write down the larger of the two integers $A$ or $B$.
+% Kunci: 1139
+
+% === Soal 18 | Topik: aljabar | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+A sequence of polynomials $a_{n}(x)$ are defined recursively by
+\[
+a_{0}(x) = 1, \qquad a_{1}(x) = x^{2} + x + 1, \qquad a_{n}(x) = (x^{n} + 1)a_{n-1}(x) - a_{n-2}(x),\ \text{for all } n \ge 2.
+\]
+For example,
+\begin{align*}
+a_{2}(x) &= (x^{2} + 1)(x^{2} + x + 1) - 1 = x^{4} + x^{3} + 2x^{2} + x, \\
+a_{3}(x) &= (x^{3} + 1)(x^{4} + x^{3} + 2x^{2} + x) - (x^{2} + x + 1) \\
+&= x^{7} + x^{6} + 2x^{5} + 2x^{4} + x^{3} + x^{2} - 1.
+\end{align*}
+Evaluate $a_{2010}(1)$.
+% Kunci: 4021
+
+% === Soal 19 | Topik: geometri | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+A triangle $ABC$ is inscribed in a semicircle of radius 5. If $AB = 10$, find the maximum value
+of $s^{2}$ where $s = AC + BC$.
+% Kunci: 200
+
+% === Soal 20 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+Find the last two digits of $2011^{(2010^{2009})}$.
+% Kunci: 01
+
+% === Soal 21 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+Your national football coach brought a squad of 18 players to the 2010 World Cup, consisting
+of 3 goalkeepers, 5 defenders, 5 midfielders and 5 strikers. Midfielders are versatile enough
+to play as both defenders and midfielders, while the other players can only play in their
+designated positions. How many possible teams of 1 goalkeeper, 4 defenders, 4 midfielders
+and 2 strikers can the coach field?
+% Kunci: 2250
+
+% === Soal 22 | Topik: aljabar | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+Given that $169(157 - 77x)^{2} + 100(201 - 100x)^{2} = 26(77x - 157)(1000x - 2010)$, find the
+value of $x$.
+% Kunci: 31
+
+% === Soal 23 | Topik: aljabar | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+Evaluate
+\[
+\frac{(2020^{2} - 20100)(20100^{2} - 100^{2})(2000^{2} + 20100)}{2010^{6} - 10^{6}}.
+\]
+% Kunci: 100
+
+% === Soal 24 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+When 15 is added to a number $x$, it becomes a square number. When 74 is subtracted from
+$x$, the result is again a square number. Find the number $x$.
+% Kunci: 2010
+
+% === Soal 25 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+Given that $x$ and $y$ are positive integers such that $56 \le x + y \le 59$ and $0.9 < \dfrac{x}{y} < 0.91$, find
+the value of $y^{2} - x^{2}$.
+% Kunci: 177
+
+% === Soal 26 | Topik: geometri | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+Let $AA'$ and $BB'$ be two line segments which are perpendicular to $A'B'$. The lengths of $AA'$,
+$BB'$ and $A'B'$ are 680, 2000 and 2010 respectively. Find the minimal length of $AX + XB$
+where $X$ is a point between $A'$ and $B'$.
+
+% \begin{tikzpicture}[scale=0.85]
+% \coordinate (Ap) at (0,0);
+% \coordinate (Bp) at (6,0);
+% \coordinate (A) at (0,2);
+% \coordinate (B) at (6,5.5);
+% \coordinate (X) at (2.2,0);
+% \draw (Ap) -- (A) -- (X) -- (B) -- (Bp);
+% \draw (Ap) -- (Bp);
+% \draw (0,0.25) -- (0.25,0.25) -- (0.25,0);
+% \draw (5.75,0) -- (5.75,0.25) -- (6,0.25);
+% \node[above left] at (A) {$A$};
+% \node[above right] at (B) {$B$};
+% \node[below left] at (Ap) {$A'$};
+% \node[below right] at (Bp) {$B'$};
+% \node[above right] at (X) {$X$};
+% \draw[<->] (-0.5,0) -- (-0.5,2) node[midway, left, rotate=90] {680};
+% \draw[<->] (0,-0.5) -- (6,-0.5) node[midway, below] {2010};
+% \draw[<->] (6.5,0) -- (6.5,5.5) node[midway, right, rotate=-90] {2000};
+% \end{tikzpicture}
+% images: /uploads/diagrams/5ce6330390400db001dde2ec43dd023a.png
+% Kunci: 3350
+
+% === Soal 27 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+The product $1 \times 2 \times 3 \times \cdots \times n$ is denoted by $n!$. For example $4! = 1 \times 2 \times 3 \times 4 = 24$. Let
+$M = 1! \times 2! \times 3! \times 4! \times 5! \times 6! \times 7! \times 8! \times 9!$. How many factors of $M$ are perfect squares?
+% Kunci: 672
+
+% === Soal 28 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+Starting from any of the $L$'s, the word LEVEL can be spelled by moving either up, down, left
+or right to an adjacent letter. If the same letter may be used twice in each spell, how many
+different ways are there to spell the word LEVEL?
+
+% \begin{tikzpicture}[scale=0.8]
+% \tikzset{box/.style={draw, minimum size=0.8cm, inner sep=0}}
+% \node[box] at (0,2) {$L$};
+% \node[box] at (-1,1) {$L$}; \node[box] at (0,1) {$E$}; \node[box] at (1,1) {$L$};
+% \node[box] at (-2,0) {$L$}; \node[box] at (-1,0) {$E$}; \node[box] at (0,0) {$V$}; \node[box] at (1,0) {$E$}; \node[box] at (2,0) {$L$};
+% \node[box] at (-1,-1) {$L$}; \node[box] at (0,-1) {$E$}; \node[box] at (1,-1) {$L$};
+% \node[box] at (0,-2) {$L$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/15560c91a49fc38159f6f35d2e6b7149.png
+% Kunci: 144
+
+% === Soal 29 | Topik: geometri | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+Let $ABCD$ be a rectangle with $AB = 10$. Draw circles $C_{1}$ and $C_{2}$ with diameters $AB$ and $CD$
+respectively. Let $P, Q$ be the intersection points of $C_{1}$ and $C_{2}$. If the circle with diameter $PQ$
+is tangent to $AB$ and $CD$, then what is the area of the shaded region?
+
+% \begin{tikzpicture}[scale=0.45]
+% \pgfmathsetmacro{\h}{5*sqrt(2)}
+% \pgfmathsetmacro{\q}{2.5*sqrt(2)}
+% \coordinate (A) at (-5,0);
+% \coordinate (B) at (5,0);
+% \coordinate (D) at (-5,-\h);
+% \coordinate (C) at (5,-\h);
+% \coordinate (Q) at (-\q,{-\h/2});
+% \coordinate (P) at (\q,{-\h/2});
+% \fill[even odd rule, fill=black!70] (0,{-\h/2}) circle (\q)
+%   (P) arc[start angle=45, end angle=135, radius=5] arc[start angle=225, end angle=315, radius=5];
+% \draw (A) rectangle (C);
+% \draw (A) arc[start angle=180, end angle=360, radius=5];
+% \draw (C) arc[start angle=0, end angle=180, radius=5];
+% \draw (0,{-\h/2}) circle (\q);
+% \node[above left] at (A) {$A$};
+% \node[above right] at (B) {$B$};
+% \node[below left] at (D) {$D$};
+% \node[below right] at (C) {$C$};
+% \node[left] at (Q) {$Q$};
+% \node[right] at (P) {$P$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/191d944e18e661efde1b6ea4dd36b2d3.png
+% Kunci: 25
+
+% === Soal 30 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+Find the least prime factor of
+\[
+1\underbrace{00\cdots 00}_{2010\text{-many}}1.
+\]
+% Kunci: 11
+
+% === Soal 31 | Topik: aljabar | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+Consider the identity $1 + 2 + \cdots + n = \frac{1}{2}n(n + 1)$. If we set $P_{1}(x) = \frac{1}{2}x(x + 1)$, then it is the
+unique polynomial such that for all positive integer $n$, $P_{1}(n) = 1 + 2 + \cdots + n$. In general, for
+each positive integer $k$, there is a unique polynomial $P_{k}(x)$ such that
+\[
+P_{k}(n) = 1^{k} + 2^{k} + 3^{k} + \cdots + n^{k} \quad \text{for each } n = 1, 2, \dots.
+\]
+Find the value of $P_{2010}(-\frac{1}{2})$.
+% Kunci: 0
+
+% === Soal 32 | Topik: geometri | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+Given that $ABCD$ is a square. Points $E$ and $F$ lie on the side $BC$ and $CD$ respectively, such
+that $BE = CF = \frac{1}{3}AB$. $G$ is the intersection of $BF$ and $DE$. If
+\[
+\frac{\text{Area of } ABGD}{\text{Area of } ABCD} = \frac{m}{n}
+\]
+is in its lowest term, find the value of $m + n$.
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (A) at (0,3);
+% \coordinate (B) at (3,3);
+% \coordinate (C) at (3,0);
+% \coordinate (D) at (0,0);
+% \coordinate (E) at (3,2);
+% \coordinate (F) at (2,0);
+% \coordinate (G) at (2.57,1.71);
+% \draw (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw (B) -- (F);
+% \draw (D) -- (E);
+% \node[above left] at (A) {$A$};
+% \node[above right] at (B) {$B$};
+% \node[below right] at (C) {$C$};
+% \node[below left] at (D) {$D$};
+% \node[right] at (E) {$E$};
+% \node[below] at (F) {$F$};
+% \node[above left] at (G) {$G$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/803f624fabb91ef5cb32a700549da75b.png
+% Kunci: 23
+
+% === Soal 33 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+It is known that there is only one pair of positive integers $a$ and $b$ such that $a \le b$ and
+$a^{2} + b^{2} + 8ab = 2010$. Find the value of $a + b$.
+% Kunci: 42
+
+% === Soal 34 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+The digits of the number 123456789 can be rearranged to form a number that is divisible
+by 11. For example, 123475869, 459267831 and 987453126. How many such numbers are
+there?
+% Kunci: 31680
+
+% === Soal 35 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+Suppose the three sides of a triangular field are all integers, and its area equals the perimeter
+(in numbers). What is the largest possible area of the field?
+% Kunci: 60

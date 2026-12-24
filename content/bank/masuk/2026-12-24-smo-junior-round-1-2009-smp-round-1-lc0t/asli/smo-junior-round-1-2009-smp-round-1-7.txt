@@ -1,0 +1,22 @@
+% === Soal 7 | Topik: geometri | Sumber: SMO Junior Round 1 2009 | Tipe: mcq ===
+Coins of the same size are arranged on a very large table (the infinite plane) such that each coin touches six other coins. Find the percentage of the plane that is covered by the coins.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[x=0.36cm,y=0.36cm]
+% \foreach \r in {0,...,4} {
+%   \foreach \c in {0,...,14} {
+%     \draw ({2*\c + mod(\r,2)}, {\r*1.732}) circle (1);
+%   }
+% }
+% \coordinate (M) at (15,3.464);
+% \foreach \p in {{(17,3.464)},{(13,3.464)},{(16,5.196)},{(14,5.196)},{(16,1.732)},{(14,1.732)}} {
+%   \draw[->,>=stealth,thin] (M) -- \p;
+% }
+% \end{tikzpicture}
+(A) $\dfrac{20}{\sqrt{3}}\pi\%$
+(B) $\dfrac{50}{\sqrt{3}}\pi\%$
+(C) $16\sqrt{3}\,\pi\%$
+(D) $17\sqrt{3}\,\pi\%$
+(E) $18\sqrt{3}\,\pi\%$
+% images: /uploads/diagrams/2e2a7fef1da51b023fa87b1fbe96fbf4.png
+% Kunci: B

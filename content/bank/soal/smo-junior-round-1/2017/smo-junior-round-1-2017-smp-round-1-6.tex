@@ -1,0 +1,39 @@
+% ---
+% id: smo-junior-round-1-2017-smp-round-1-6
+% status: tinjau
+% sumber:
+%   label: SMO Junior Round 1 2017 SMP Round 1/6
+%   kompetisi: SMO Junior Round 1
+%   tahun: 2017
+%   jenjang: SMP
+%   babak: Round 1
+%   nomor: '6'
+%   negara: Singapore
+%   bidang: ge
+%   atribusi: SMO Junior Round 1 2017 SMP Round 1
+%   asal: masuk/2026-12-24-smo-junior-round-1-2017-smp-round-1-bnh6/SMO_2017_Junior_Section_(Round_1).txt
+%   ditambahkan: '2026-12-24'
+% klasifikasi:
+%   bahasa: en
+% jawaban: A
+% asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2017-smp-round-1-bnh6/asli/smo-junior-round-1-2017-smp-round-1-6.txt
+% ---
+\begin{problem}
+Let $ABCD$ be a rectangular sheet of paper with $AB = 6$ and $BC = 8$. We can fold the paper along the crease line $EF$ so that point $C$ coincides with point $A$. Find the length of the resulting line segment $AF$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\coordinate[label=above left:$A$] (A) at (0,6);
+\coordinate[label=below left:$B$] (B) at (0,0);
+\coordinate[label=below right:$C$] (C) at (8,0);
+\coordinate[label=above right:$D$] (D) at (8,6);
+\coordinate[label=above:$E$] (E) at (6,6);
+\coordinate[label=below:$F$] (F) at (2,0);
+\draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+\draw[thick,dashed] (E) -- (F);
+\fill (A) circle (2pt) (B) circle (2pt) (C) circle (2pt) (D) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{25}{4}$}{$\frac{13}{2}$}{$\frac{27}{4}$}{$7$}{None of the above}
+\end{problem}

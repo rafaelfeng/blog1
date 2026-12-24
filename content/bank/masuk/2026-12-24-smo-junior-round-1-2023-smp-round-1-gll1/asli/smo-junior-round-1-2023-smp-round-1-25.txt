@@ -1,0 +1,30 @@
+% === Soal 25 | Topik: aljabar | Sumber: SMO Junior Round 1 2023 | Tipe: fillinblank ===
+In the following diagram, ABC is a triangle. Points E, D and F lie on the side BC and divide the side into four equal parts. M is the midpoint of AB and CM intersects the line segments AE, AD and AF into the ratio $x : y : z : u$ where $x \ge y \ge z \ge u$ and $x$, $y$, $z$ and $u$ are integers. Find the least possible value of $x + y + z + u$.
+
+% \begin{tikzpicture}[scale=0.7]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (7,0);
+% \coordinate (C) at (5.5,6);
+% \coordinate (M) at (3.5,0);
+% \coordinate (E) at (5.875,4.5);
+% \coordinate (D) at (6.25,3);
+% \coordinate (F) at (6.625,1.5);
+% \draw[thick] (A) -- (B) -- (C) -- cycle;
+% \draw (A) -- (E);
+% \draw (A) -- (D);
+% \draw (A) -- (F);
+% \draw[thick] (C) -- (M);
+% \node[below left] at (A) {\small A};
+% \node[below right] at (B) {\small B};
+% \node[above] at (C) {\small C};
+% \node[below] at (M) {\small M};
+% \node[right] at (E) {\small E};
+% \node[right] at (D) {\small D};
+% \node[right] at (F) {\small F};
+% \node at (5.2,4.9) {\small $x$};
+% \node at (4.75,3.3) {\small $y$};
+% \node at (4.3,1.9) {\small $z$};
+% \node at (3.9,0.8) {\small $u$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/73a46bb82e1bbf08c20a14f9272eb164.png
+% Kunci: 105

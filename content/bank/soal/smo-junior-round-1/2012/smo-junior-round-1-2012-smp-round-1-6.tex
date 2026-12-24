@@ -1,0 +1,44 @@
+% ---
+% id: smo-junior-round-1-2012-smp-round-1-6
+% status: tinjau
+% sumber:
+%   label: SMO Junior Round 1 2012 SMP Round 1/6
+%   kompetisi: SMO Junior Round 1
+%   tahun: 2012
+%   jenjang: SMP
+%   babak: Round 1
+%   nomor: '6'
+%   negara: Singapore
+%   bidang: ge
+%   atribusi: SMO Junior Round 1 2012 SMP Round 1
+%   asal: masuk/2026-12-24-smo-junior-round-1-2012-smp-round-1-ew1f/SMO_2012_Junior_Section_(First_Round).txt
+%   ditambahkan: '2026-12-24'
+% klasifikasi:
+%   bahasa: en
+% jawaban: D
+% asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2012-smp-round-1-ew1f/asli/smo-junior-round-1-2012-smp-round-1-6.txt
+% ---
+\begin{problem}
+Four circles each of radius $x$ and a square are arranged within a circle of radius $8$ as shown in the following figure.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (O) at (0,0);
+\draw[thick] (O) circle (3);
+\draw[thick] (-1.5,-1.5) rectangle (1.5,1.5);
+\fill (O) circle (1.5pt);
+\draw (O) -- (2.12,2.12);
+\node at (1.35,1.7) {\small $8$};
+\foreach \a in {90,0,-90,180} {
+ \draw[thick] (\a:2.42) circle (0.58);
+ \fill (\a:2.42) circle (1.5pt);
+ \draw[<->] (\a:2.42) -- (\a:1.9);
+ \node at (\a:2.16) {\small $x$};
+}
+\end{tikzpicture}
+\end{center}
+
+What is the range of $x$?
+
+\choices{$0 < x < 4$;}{$0 < x < 8(\sqrt{2} + 1)$;}{$4 - 2\sqrt{2} < x < 4$;}{$4 - 2\sqrt{2} < x < 8(\sqrt{2} - 1)$;}{$4 - \sqrt{2} < x < 4(\sqrt{2} + 1)$.}
+\end{problem}

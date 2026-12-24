@@ -1,0 +1,271 @@
+% Judul  : Singapore Mathematical Olympiad (SMO) 2018 Junior Section (Round 1)
+% Bundle : Singapore / Junior Round 1
+% Set ID : singapore-mathematical-olympiad-smo-2018-yengdb
+% Desk   : SMO: Singapore Mathematical Olympiad, diselenggarakan Singapore Mathematical Society. Bagian Junior, babak 1.
+% Item   : 25
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: SMO Junior Round 1 2018 | Tipe: mcq ===
+Which of the five numbers
+\[\frac{9}{11}, \frac{19}{22}, \frac{29}{33}, \frac{39}{44} \text{ and } \frac{49}{55},\]
+has the largest value?
+(A) $\dfrac{9}{11}$
+(B) $\dfrac{19}{22}$
+(C) $\dfrac{29}{33}$
+(D) $\dfrac{39}{44}$
+(E) $\dfrac{49}{55}$
+% Kunci: E
+
+% === Soal 2 | Topik: aljabar | Sumber: SMO Junior Round 1 2018 | Tipe: mcq ===
+Find the value of
+\[\left(\frac12+\frac13+\frac14+\cdots+\frac1{2018}\right)\left(1+\frac12+\frac13+\frac14+\cdots+\frac1{2017}\right)\]
+\[-\left(1+\frac12+\frac13+\frac14+\cdots+\frac1{2018}\right)\left(\frac12+\frac13+\frac14+\cdots+\frac1{2017}\right).\]
+(A) $\dfrac{1}{2017}$
+(B) $\dfrac{1}{2018}$
+(C) $\dfrac{2017}{2018}$
+(D) $1$
+(E) $\dfrac{2019}{2018}$
+% Kunci: B
+
+% === Soal 3 | Topik: geometri | Sumber: SMO Junior Round 1 2018 | Tipe: mcq ===
+Given that $ABCD$ is a right-angled trapezium with $AB = BC$, $\angle ABC = \angle BCD = 90^\circ$ and $E$ is a point on $BC$ such that $AE = AD$. If $AD = 10$ and $BE = 6$, find the length of $DE$.
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (B) at (0,4);
+% \coordinate (A) at (4,4);
+% \coordinate (C) at (0,0);
+% \coordinate (D) at (1,0);
+% \coordinate (E) at (0,2);
+% \draw[thick] (B) -- (A) -- (D) -- (C) -- cycle;
+% \draw[thick] (A) -- (E);
+% \node[left] at (B) {$B$};
+% \node[right] at (A) {$A$};
+% \node[left] at (E) {$E$};
+% \node[below] at (C) {$C$};
+% \node[below] at (D) {$D$};
+% \end{tikzpicture}
+(A) $\sqrt{2}$
+(B) $\sqrt{3}$
+(C) $2$
+(D) $2\sqrt{2}$
+(E) $2\sqrt{3}$
+% images: /uploads/diagrams/23a7a39be685ecc6ed33faf7fcd7f5e1.png
+% Kunci: D
+
+% === Soal 4 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2018 | Tipe: mcq ===
+In a strange island, there are only two types of inhabitants: truth-tellers who only tell the truth and liars who only tell lies. One day, you meet two such inhabitants $A$ and $B$. $A$ said: ``At least one of us is a liar.'' $B$ kept silent. Which of the following must be true?
+(A) Both $A$ and $B$ are truth-tellers
+(B) Both $A$ and $B$ are liars
+(C) $A$ is a truth-teller and $B$ is a liar
+(D) $A$ is a liar and $B$ is a truth-teller
+(E) Not enough information to decide
+% Kunci: C
+
+% === Soal 5 | Topik: aljabar | Sumber: SMO Junior Round 1 2018 | Tipe: mcq ===
+Suppose $ax + 5 = 0$ is satisfied by some $x$, where $-5 < x < 5$. Which one of the following conditions describes completely the range of $a$?
+(A) $0 < a < 1$
+(B) $a > 1$ or $a < -1$
+(C) $a > 1$
+(D) $a < -1$
+(E) $a > 1$ or $-1 < a < 0$
+% Kunci: B
+
+% === Soal 6 | Topik: aljabar | Sumber: SMO Junior Round 1 2018 | Tipe: fillinblank ===
+There are 24 identical containers, each with a capacity of 12 litres. The containers contain some amount of water. If half of the containers are half full, a quarter of the containers are a quarter full, one-sixth of the containers are one-sixth full and one-twelfth of the containers are one-twelfth full, find the total amount of water (in litres) that are in the containers.
+% Kunci: 100
+
+% === Soal 7 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2018 | Tipe: fillinblank ===
+A quadruple $(a, b, c, d)$ of positive integers is balanced if the mean, median and mode of $a, b, c, d$ are equal. How many balanced quadruples $(a, b, c, d)$ of positive integers are there that satisfy $a \le b \le c \le d$ and $a + b + c + d = 44$?
+% Kunci: 11
+
+% === Soal 8 | Topik: geometri | Sumber: SMO Junior Round 1 2018 | Tipe: fillinblank ===
+In the following diagram, $ED$ is a diameter of the circle, $EC$, $CO$ and $OD$ are respective diameters of the three semi-circles. If $EC = 12$, $CO = 4$, $OD = 16$ and the area of the shaded region is $k\pi$, what is the value of $k$?
+
+% \begin{tikzpicture}[scale=0.6]
+% \fill[gray!40] (0,0) arc (180:360:4) -- cycle;
+% \fill[gray!40] (0,0) arc (180:0:1.5) -- cycle;
+% \fill[gray!40] (3,0) arc (180:0:0.5) -- cycle;
+% \fill[gray!40] (4,0) arc (180:0:2) -- cycle;
+% \draw[thick] (4,0) circle (4);
+% \draw[thick] (0,0) arc (180:0:1.5);
+% \draw[thick] (3,0) arc (180:0:0.5);
+% \draw[thick] (4,0) arc (180:0:2);
+% \draw[thick] (0,0) -- (8,0);
+% \fill (0,0) circle (2pt);
+% \fill (3,0) circle (2pt);
+% \fill (4,0) circle (2pt);
+% \fill (8,0) circle (2pt);
+% \node[below] at (0,0) {$E$};
+% \node[below] at (3,0) {$C$};
+% \node[below] at (4,0) {$O$};
+% \node[below] at (8,0) {$D$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/3cb4f5b8c7d33ee1c91ab1697d23aca7.png
+% Kunci: 180
+
+% === Soal 9 | Topik: aljabar | Sumber: SMO Junior Round 1 2018 | Tipe: fillinblank ===
+If $m^2 - 5m - 300 = 0$, find the value of
+\[m^3 - 325m + 1503.\]
+% Kunci: 3003
+
+% === Soal 10 | Topik: aljabar | Sumber: SMO Junior Round 1 2018 | Tipe: fillinblank ===
+In Round 1 of a game, three numbers 2, 3 and 5 are written around a circle. In Round 2, the sum of every two adjacent numbers with respect to the circle is written between them. The following diagram shows the numbers after Rounds 1 and 2. Find the sum of all the numbers written around the circle after Round 5.
+
+% \begin{tikzpicture}
+% \draw[thick] (0,0) circle (1.4);
+% \node at (0,0) {Round 1};
+% \node at (90:1.8) {2};
+% \node at (-45:1.8) {3};
+% \node at (225:1.8) {5};
+% \draw[thick] (6,0) circle (1.4);
+% \node at (6,0) {Round 2};
+% \node at ($(6,0)+(90:1.8)$) {2};
+% \node at ($(6,0)+(30:1.8)$) {5};
+% \node at ($(6,0)+(-30:1.8)$) {3};
+% \node at ($(6,0)+(-90:1.8)$) {8};
+% \node at ($(6,0)+(210:1.8)$) {5};
+% \node at ($(6,0)+(150:1.8)$) {7};
+% \end{tikzpicture}
+% images: /uploads/diagrams/093e3724fbfce07c48048a905daf35bd.png
+% Kunci: 810
+
+% === Soal 11 | Topik: geometri | Sumber: SMO Junior Round 1 2018 | Tipe: fillinblank ===
+In the following diagram, if $AD = 2$, $AC = 6$, $\angle BAC = \angle BCA = \angle DEC = \angle CDE$, find the value of $AB^2$.
+
+% \begin{tikzpicture}[scale=0.9]
+% \tkzDefPoint(0,0){A}
+% \tkzDefPoint(2.4,4.6){B}
+% \tkzDefPoint(6,0){C}
+% \tkzDefPoint(4.2,2.3){E}
+% \tkzDefPoint(1.89,1.04){D}
+% \tkzDrawPolygon[thick](A,B,C)
+% \tkzDrawSegment[thick](A,E)
+% \tkzDrawSegment[thick](C,D)
+% \tkzMarkAngle[size=0.7](C,A,D)
+% \tkzMarkAngle[size=0.7](A,C,D)
+% \tkzMarkAngle[size=0.5](C,D,E)
+% \tkzMarkAngle[size=0.5](B,E,D)
+% \tkzLabelPoint[left](A){$A$}
+% \tkzLabelPoint[above](B){$B$}
+% \tkzLabelPoint[right](C){$C$}
+% \tkzLabelPoint[right](E){$E$}
+% \tkzLabelPoint[left](D){$D$}
+% \end{tikzpicture}
+% images: /uploads/diagrams/c5e1dcebaf67df226e065edb1d936748.png
+% Kunci: 54
+
+% === Soal 12 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2018 | Tipe: fillinblank ===
+A business man bought $p$ identical mobile phones at a total cost of $m$ dollars, where $p$ is a prime and $m$ is a positive integer. He sold 2 of the mobile phones each at half of the cost price to a charitable organisation and sold the rest of the mobile phones in his shop at a profit of \$200 per phone. If his total profit from selling all these mobile phones was \$1800, find the least possible value of $m$.
+% Kunci: 5200
+
+% === Soal 13 | Topik: aljabar | Sumber: SMO Junior Round 1 2018 | Tipe: fillinblank ===
+Consider the $x$-$y$ plane, where we adopt the convention that the positive $x$-direction is towards the right and the positive $y$-direction is upwards. An ant starts from the origin and crawls in the following manner: 2 units left, followed by 3 units up, followed by 4 units right, followed by 2 units down. The ant continues to move in the same pattern until it has moved a total of 2018 units. If the ant ends on the coordinate $(m, n)$, what is the value of $m + n$?
+% Kunci: 550
+
+% === Soal 14 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2018 | Tipe: fillinblank ===
+A three-digit positive integer has the following properties:
+\begin{itemize}
+\item[(i)] if its tens and ones digits are swapped, the integer would increase by 36;
+\item[(ii)] if its hundreds and ones digits are swapped, the integer would decrease by 495.
+\end{itemize}
+Find the three-digit integer.
+% Kunci: 904
+
+% === Soal 15 | Topik: geometri | Sumber: SMO Junior Round 1 2018 | Tipe: fillinblank ===
+Let $ABCD$ be a rectangular sheet of paper with $AB = 12$ and $BC = 24$. If we fold the sheet of paper along the diagonal $AC$, there will be a overlapping region as shown in the diagram. Find the area of this overlapping region.
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (A) at (0,0);
+% \coordinate (D) at (0,4.8);
+% \coordinate (C) at (2.4,4.8);
+% \coordinate (Bo) at (2.4,0);
+% \coordinate (B) at (-1.44,1.92);
+% \coordinate (P) at (0,3);
+% \fill[gray!30] (A) -- (P) -- (C) -- cycle;
+% \draw[thick] (D) -- (C) -- (A) -- (D);
+% \draw[thick] (B) -- (C);
+% \draw[thick] (B) -- (A);
+% \draw[thick,dashed] (A) -- (Bo) -- (C);
+% \fill (D) circle (2.5pt);
+% \fill (C) circle (2.5pt);
+% \fill (B) circle (2.5pt);
+% \fill (A) circle (2.5pt);
+% \node[above] at (D) {$D$};
+% \node[above] at (C) {$C$};
+% \node[left] at (B) {$B$};
+% \node[below] at (A) {$A$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/c0051be124c26014d34c7a0c74a52390.png
+% Kunci: 90
+
+% === Soal 16 | Topik: aljabar | Sumber: SMO Junior Round 1 2018 | Tipe: fillinblank ===
+If $a - b = 3 + \sqrt{8}$ and $b - c = 3 - \sqrt{8}$, find the value of
+\[a^2 + b^2 + c^2 - ab - bc - ac.\]
+% Kunci: 35
+
+% === Soal 17 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2018 | Tipe: fillinblank ===
+A teacher organised an outing for her students. The outing costs $T$ dollars, regardless of how many students participated. This cost will be shared equally among the participants. If all her students were to participate, each student would pay a whole number of dollars. After the teacher announced how much each student would pay, there were 4 students who decided to withdraw. Without these four students, each of the remaining students would still pay a whole number of dollars. However, on the day of the outing, another 2 students were sick and absent. As these 2 sick students did not participate, each student who participated in the outing had to fork out an additional 3 dollars. If the teacher has between 24 and 40 students (inclusive), find $T$, the total cost of the outing in dollars.
+% Kunci: 1440
+
+% === Soal 18 | Topik: geometri | Sumber: SMO Junior Round 1 2018 | Tipe: fillinblank ===
+In the following diagram, $\triangle AOB$ is an isosceles right-angled triangle with $OA = OB = 40$. Point $D$ lies on the side $OB$ such that $OD : DB = 3 : 1$. Point $E$ is a point on $AD$ such that $OE$ is perpendicular to $AD$ and $OE$ extended meets $AB$ at $C$. If $[OAC]$ denotes the area of $\triangle OAC$, find the value of $7[OAC]$.
+
+% \begin{tikzpicture}[scale=0.9]
+% \tkzDefPoint(0,0){O}
+% \tkzDefPoint(0,4){B}
+% \tkzDefPoint(4,0){A}
+% \tkzDefPoint(0,3){D}
+% \tkzDefPoint(1.44,1.92){E}
+% \tkzDefPoint(1.714,2.286){C}
+% \fill[gray!30] (0,0) -- (4,0) -- (1.714,2.286) -- cycle;
+% \tkzDrawPolygon[thick](O,B,A)
+% \tkzDrawSegment[thick](A,D)
+% \tkzDrawSegment[thick](O,C)
+% \tkzMarkRightAngle(A,O,B)
+% \tkzMarkRightAngle(O,E,A)
+% \tkzDrawPoints[fill=black,size=4](O,B,A,D)
+% \tkzLabelPoint[below left](O){$O$}
+% \tkzLabelPoint[above](B){$B$}
+% \tkzLabelPoint[right](A){$A$}
+% \tkzLabelPoint[left](D){$D$}
+% \tkzLabelPoint[above right](C){$C$}
+% \tkzLabelPoint[below left](E){$E$}
+% \end{tikzpicture}
+% images: /uploads/diagrams/d21857c5e63884af20f9256e41d5db89.png
+% Kunci: 3200
+
+% === Soal 19 | Topik: aljabar | Sumber: SMO Junior Round 1 2018 | Tipe: fillinblank ===
+Find the value of
+\[\sqrt{9^2 + 19} + \sqrt{19^2 + 39} + \sqrt{29^2 + 59} + \sqrt{39^2 + 79} + \cdots + \sqrt{639^2 + 1279}.\]
+% Kunci: 20800
+
+% === Soal 20 | Topik: aljabar | Sumber: SMO Junior Round 1 2018 | Tipe: fillinblank ===
+If $x$ is a positive real number that satisfies $x^2 = \sqrt{3}$, evaluate
+\[\frac{1}{x - 1} - \frac{1}{x + 1} - \frac{2}{x^2 + 1}.\]
+% Kunci: 2
+
+% === Soal 21 | Topik: aljabar | Sumber: SMO Junior Round 1 2018 | Tipe: fillinblank ===
+If $x$ is a real number such that $x^3 + \dfrac{1}{x^3} = 18$, determine the value of $\left(x + \dfrac{1}{x}\right)^2$.
+% Kunci: 9
+
+% === Soal 22 | Topik: aljabar | Sumber: SMO Junior Round 1 2018 | Tipe: fillinblank ===
+When expressed as a fraction in the lowest terms,
+\[\frac{1}{1 \times 2 \times 3} + \frac{1}{2 \times 3 \times 4} + \cdots + \frac{1}{99 \times 100 \times 101} = \frac{m}{n}.\]
+Find the value of $m + n$.
+% Kunci: 25249
+
+% === Soal 23 | Topik: aljabar | Sumber: SMO Junior Round 1 2018 | Tipe: fillinblank ===
+If $\alpha, \beta$ and $\gamma$ satisfy
+\[(x - \alpha)(x - \beta)(x - \gamma) = x^3 - 18x^2 - 122x + 161,\]
+find the value of $\alpha^2 + \beta^2 + \gamma^2$.
+% Kunci: 568
+
+% === Soal 24 | Topik: aljabar | Sumber: SMO Junior Round 1 2018 | Tipe: fillinblank ===
+How many integers $x$ satisfy
+\[x^2 + 2017x \le 2018x + 2019?\]
+% Kunci: 90
+
+% === Soal 25 | Topik: aljabar | Sumber: SMO Junior Round 1 2018 | Tipe: fillinblank ===
+Determine the coefficient of $x$ in the following expansion:
+\[1 - (1 - x) + (1 - x)^2 - (1 - x)^3 + (1 - x)^4 - \cdots - (1 - x)^{2017}.\]
+% Kunci: 1009

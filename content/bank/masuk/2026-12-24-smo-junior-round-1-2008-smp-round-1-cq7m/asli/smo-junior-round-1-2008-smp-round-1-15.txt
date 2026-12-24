@@ -1,0 +1,16 @@
+% === Soal 15 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2008 | Tipe: fillinblank ===
+As shown in the picture, the knight can move to any of the indicated squares of the $8\times 8$ chessboard in 1 move. If the knight starts from the position shown, find the number of possible landing positions after 20 consecutive moves.
+
+% \begin{tikzpicture}[scale=0.6]
+% \foreach \x in {0,...,7} \foreach \y in {0,...,7} {
+%   \pgfmathtruncatemacro{\s}{mod(\x+\y,2)}
+%   \ifnum\s=0 \fill[black!20] (\x,\y) rectangle ++(1,1); \fi
+% }
+% \draw (0,0) grid (8,8);
+% \node at (4.5,2.5) {K};
+% \foreach \tx/\ty in {5.5/4.5, 6.5/3.5, 6.5/1.5, 5.5/0.5, 3.5/0.5, 2.5/1.5, 2.5/3.5, 3.5/4.5} {
+%   \draw[-stealth, thick, shorten >=0.3cm, shorten <=0.35cm] (4.5,2.5) -- (\tx,\ty);
+% }
+% \end{tikzpicture}
+% images: /uploads/diagrams/a8e096a62a7098f308ce050304974fbd.png
+% Kunci: 32

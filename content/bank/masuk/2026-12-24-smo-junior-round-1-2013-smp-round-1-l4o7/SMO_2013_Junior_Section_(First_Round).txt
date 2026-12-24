@@ -1,0 +1,352 @@
+% Judul  : SMO 2013 Junior Section (First Round)
+% Bundle : Singapore / Junior Round 1
+% Set ID : smo-2013-junior-section-first-round-fomkv0
+% Desk   : SMO: Singapore Mathematical Olympiad, diselenggarakan Singapore Mathematical Society. Bagian Junior, babak 1.
+% Item   : 35
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: SMO Junior Round 1 2013 | Tipe: mcq ===
+If $a = 8^{53}$, $b = 16^{41}$ and $c = 64^{27}$, then which of the following inequalities is true?
+(A) $a > b > c$
+(B) $c > b > a$
+(C) $b > a > c$
+(D) $b > c > a$
+(E) $c > a > b$
+% Kunci: D
+
+% === Soal 2 | Topik: aljabar | Sumber: SMO Junior Round 1 2013 | Tipe: mcq ===
+If $a$, $b$, $c$ are real numbers such that $|a - b| = 1$, $|b - c| = 1$, $|c - a| = 2$ and $abc = 60$, find the value of $\dfrac{a}{bc} + \dfrac{b}{ca} + \dfrac{c}{ab} - \dfrac{1}{a} - \dfrac{1}{b} - \dfrac{1}{c}$.
+(A) $\dfrac{1}{30}$
+(B) $\dfrac{1}{20}$
+(C) $\dfrac{1}{10}$
+(D) $\dfrac{1}{4}$
+(E) None of the above
+% Kunci: B
+
+% === Soal 3 | Topik: aljabar | Sumber: SMO Junior Round 1 2013 | Tipe: mcq ===
+If $x$ is a complex number satisfying $x^2 + x + 1 = 0$, what is the value of $x^{49} + x^{50} + x^{51} + x^{52} + x^{53}$?
+(A) $-1$
+(B) $-\dfrac{1}{2}$
+(C) $0$
+(D) $\dfrac{1}{2}$
+(E) $1$
+% Kunci: A
+
+% === Soal 4 | Topik: geometri | Sumber: SMO Junior Round 1 2013 | Tipe: mcq ===
+In $\triangle ABC$, $\angle ACB = 36^{\circ}$ and the interior angle bisectors of $\angle CAB$ and $\angle ABC$ intersect at $P$. Find $\angle APB$.
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (5,0);
+% \coordinate (C) at (3.5,4);
+% \coordinate (P) at (3.0,1.15);
+% \draw[thick] (A) -- (B) -- (C) -- cycle;
+% \draw[thick] (A) -- (P) -- (B);
+% \fill[gray!40] (C) -- ++(-115:0.6) arc (-115:-155:0.6) -- cycle;
+% \node[left] at (A) {$A$};
+% \node[right] at (B) {$B$};
+% \node[above] at (C) {$C$};
+% \node[above] at (P) {$P$};
+% \node at (3.35,3.1) {$36^{\circ}$};
+% \end{tikzpicture}
+(A) $72^{\circ}$
+(B) $108^{\circ}$
+(C) $126^{\circ}$
+(D) $136^{\circ}$
+(E) None of the above
+% images: /uploads/diagrams/d01875c7168c63b908acebe89dd80fd3.png
+% Kunci: B
+
+% === Soal 5 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2013 | Tipe: mcq ===
+Find the number of integer pairs $x, y$ such that $xy - 3x + 5y = 0$.
+(A) $1$
+(B) $2$
+(C) $4$
+(D) $8$
+(E) $16$
+% Kunci: D
+
+% === Soal 6 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2013 | Tipe: mcq ===
+Five young ladies were seated around a circular table. Miss Ong was sitting between Miss Lim and Miss Mak. Ellie was sitting between Cindy and Miss Nai. Miss Lim was between Ellie and Amy. Lastly, Beatrice was seated with Miss Poh on her left and Miss Mak on her right. What is Daisy's surname?
+(A) Lim
+(B) Mak
+(C) Nai
+(D) Ong
+(E) Poh
+% Kunci: B
+
+% === Soal 7 | Topik: geometri | Sumber: SMO Junior Round 1 2013 | Tipe: mcq ===
+Given that $ABC$ is a triangle with $D$ being the midpoint of $AC$ and $E$ a point on $CB$ such that $CE = 2EB$. If $AE$ and $BD$ intersect at point $F$ and the area of $\triangle AFB = 1$ unit, find the area of $\triangle ABC$.
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (6,0);
+% \coordinate (C) at (4.5,3.5);
+% \coordinate (D) at (2.25,1.75);
+% \coordinate (E) at (5.5,1.17);
+% \coordinate (F) at (4.125,0.875);
+% \draw[thick] (A) -- (B) -- (C) -- cycle;
+% \draw (A) -- (E);
+% \draw (B) -- (D);
+% \fill[gray!60] (A) -- (F) -- (B) -- cycle;
+% \node[left] at (A) {$A$};
+% \node[right] at (B) {$B$};
+% \node[above] at (C) {$C$};
+% \node[left] at (D) {$D$};
+% \node[right] at (E) {$E$};
+% \node[above] at (F) {$F$};
+% \end{tikzpicture}
+(A) $3$
+(B) $\dfrac{10}{3}$
+(C) $\dfrac{11}{3}$
+(D) $4$
+(E) $5$
+% images: /uploads/diagrams/5295e8011fd9e37e9ba8a54c8acbf545.png
+% Kunci: D
+
+% === Soal 8 | Topik: geometri | Sumber: SMO Junior Round 1 2013 | Tipe: mcq ===
+$ABCD$ is a square with sides $8$ cm. $M$ is a point on $CB$ such that $CM = 2$ cm. If $N$ is a variable point on the diagonal $DB$, find the least value of $CN + MN$.
+
+% \begin{tikzpicture}[scale=0.8]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (4,0);
+% \coordinate (C) at (4,4);
+% \coordinate (D) at (0,4);
+% \coordinate (M) at (4,3);
+% \coordinate (N) at (2.6,1.4);
+% \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw (D) -- (B);
+% \draw[thick] (C) -- (N) -- (M);
+% \node[below left] at (A) {$A$};
+% \node[below right] at (B) {$B$};
+% \node[above right] at (C) {$C$};
+% \node[above left] at (D) {$D$};
+% \node[right] at (M) {$M$};
+% \node[left] at (N) {$N$};
+% \end{tikzpicture}
+(A) $8$
+(B) $6\sqrt{2}$
+(C) $10$
+(D) $8\sqrt{2}$
+(E) $12$
+% images: /uploads/diagrams/9971c98fb6e796d38bb4cf6860a4f746.png
+% Kunci: C
+
+% === Soal 9 | Topik: geometri | Sumber: SMO Junior Round 1 2013 | Tipe: mcq ===
+$ABCD$ is a rectangle whose diagonals intersect at point $O$. $E$ is a point on $AB$ such that $CE$ bisects $\angle BCD$. If $\angle ACE = 15^{\circ}$, find $\angle BOE$.
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (B) at (0,0);
+% \coordinate (E) at (2.1,0);
+% \coordinate (A) at (4.5,0);
+% \coordinate (C) at (0,3);
+% \coordinate (D) at (4.5,3);
+% \coordinate (O) at (2.25,1.5);
+% \draw (B) -- (A) -- (D) -- (C) -- cycle;
+% \draw (C) -- (A);
+% \draw (B) -- (D);
+% \draw (C) -- (E);
+% \draw (O) -- (E);
+% \fill (O) circle (1.5pt);
+% \fill (E) circle (1.5pt);
+% \node[below left] at (B) {$B$};
+% \node[below] at (E) {$E$};
+% \node[below right] at (A) {$A$};
+% \node[above left] at (C) {$C$};
+% \node[above right] at (D) {$D$};
+% \node[above] at (O) {$O$};
+% \end{tikzpicture}
+(A) $60^{\circ}$
+(B) $65^{\circ}$
+(C) $70^{\circ}$
+(D) $75^{\circ}$
+(E) $80^{\circ}$
+% images: /uploads/diagrams/25d007ab3572a0ca1b9a9bccaa4a730d.png
+% Kunci: D
+
+% === Soal 10 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2013 | Tipe: mcq ===
+Let $S$ be the smallest positive multiple of $15$, that comprises exactly $3k$ digits with $k$ `0's, $k$ `3's and $k$ `8's. Find the remainder when $S$ is divided by $11$.
+(A) $0$
+(B) $3$
+(C) $5$
+(D) $6$
+(E) $8$
+% Kunci: D
+
+% === Soal 11 | Topik: aljabar | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+Find the value of $\sqrt{9999^2 + 19999}$.
+% Kunci: 10000
+
+% === Soal 12 | Topik: aljabar | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+If the graphs of $y = x^2 + 2ax + 6b$ and $y = x^2 + 2bx + 6a$ intersect at only one point in the $xy$-plane, what is the $x$-coordinate of the point of intersection?
+% Kunci: 3
+
+% === Soal 13 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+Find the number of multiples of $11$ in the sequence $99, 100, 101, 102, \cdots, 20130$.
+% Kunci: 1822
+
+% === Soal 14 | Topik: geometri | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+In the figure below, $BAD$, $BCE$, $ACF$ and $DEF$ are straight lines. It is given that $BA = BC$, $AD = AF$, $EB = ED$. If $\angle BED = x^{\circ}$, find the value of $x$.
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (D) at (0,0);
+% \coordinate (A) at (1.2,2.3);
+% \coordinate (B) at (2.4,4.6);
+% \coordinate (C) at (2.6,2.0);
+% \coordinate (E) at (2.64,1.47);
+% \coordinate (F) at (3.32,1.85);
+% \draw (D) -- (B);
+% \draw (B) -- (E);
+% \draw (A) -- (F);
+% \draw (D) -- (F);
+% \fill (B) circle (1.5pt);
+% \fill (A) circle (1.5pt);
+% \fill (C) circle (1.5pt);
+% \node[above] at (B) {$B$};
+% \node[left] at (A) {$A$};
+% \node[above right] at (C) {$C$};
+% \node[right] at (F) {$F$};
+% \node[below right] at (E) {$E$};
+% \node[below left] at (D) {$D$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/46be66e352013254cb22d8b5629f12a3.png
+% Kunci: 108
+
+% === Soal 15 | Topik: aljabar | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+If $a = 1.69$, $b = 1.73$ and $c = 0.48$, find the value of
+\[
+\frac{1}{a^2 - ac - ab + bc} + \frac{2}{b^2 - ab - bc + ac} + \frac{1}{c^2 - ac - bc + ab}.
+\]
+% Kunci: 20
+
+% === Soal 16 | Topik: aljabar | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+Suppose that $x_1$ and $x_2$ are the two roots of the equation $(x - 2)^2 = 3(x + 5)$. What is the value of the expression $x_1 x_2 + x_1^2 + x_2^2$?
+% Kunci: 60
+
+% === Soal 17 | Topik: geometri | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+Let $ABCD$ be a square and $X$ and $Y$ be points such that the lengths of $XY$, $AX$ and $AY$ are $6$, $8$ and $10$ respectively. The area of $ABCD$ can be expressed as $\dfrac{m}{n}$ units where $m$ and $n$ are positive integers without common factors. Find the value of $m + n$.
+
+% \begin{tikzpicture}[scale=1.1]
+% \coordinate (A) at (0,3);
+% \coordinate (B) at (3,3);
+% \coordinate (C) at (3,0);
+% \coordinate (D) at (0,0);
+% \coordinate (X) at (3,1.6);
+% \coordinate (Y) at (1.9,0);
+% \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw[thick] (A) -- (X) -- (Y) -- cycle;
+% \node[above left] at (A) {$A$};
+% \node[above right] at (B) {$B$};
+% \node[below right] at (C) {$C$};
+% \node[below left] at (D) {$D$};
+% \node[right] at (X) {$X$};
+% \node[below] at (Y) {$Y$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/90ead326dfb61e806c7e2bbe697d6fdc.png
+% Kunci: 1041
+
+% === Soal 18 | Topik: aljabar | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+Let $x$ and $y$ be real numbers satisfying the inequality
+\[
+5x^2 + y^2 - 4xy + 24 \le 10x - 1.
+\]
+Find the value of $x^2 + y^2$.
+% Kunci: 125
+
+% === Soal 19 | Topik: aljabar | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+A painting job can be completed by Team A alone in $2.5$ hours or by Team B alone in $75$ minutes. On one occasion, after Team A had completed a fraction $\dfrac{m}{n}$ of the job, Team B took over immediately. The whole painting job was completed in $1.5$ hours. If $m$ and $n$ are positive integers with no common factors, find the value of $m + n$.
+% Kunci: 6
+
+% === Soal 20 | Topik: aljabar | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+Let $a, b$ and $c$ be real numbers such that $\dfrac{ab}{a + b} = \dfrac{1}{3}$, $\dfrac{bc}{b + c} = \dfrac{1}{4}$ and $\dfrac{ca}{c + a} = \dfrac{1}{5}$. Find the value of $\dfrac{24abc}{ab + bc + ca}$.
+% Kunci: 4
+
+% === Soal 21 | Topik: aljabar | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+Let $x_1$ and $x_2$ be two real numbers that satisfy $x_1 x_2 = 2013$. What is the minimum value of $(x_1 + x_2)^2$?
+% Kunci: 8052
+
+% === Soal 22 | Topik: aljabar | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+Find the value of $\sqrt{45 - \sqrt{2000}} + \sqrt{45 + \sqrt{2000}}$.
+% Kunci: 10
+
+% === Soal 23 | Topik: aljabar | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+Find the smallest positive integer $k$ such that $(k - 10)^{4026} \ge 2013^{2013}$.
+% Kunci: 55
+
+% === Soal 24 | Topik: aljabar | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+Let $a$ and $b$ be two real numbers. If the equation $ax + (b - 3) = (5a - 1)x + 3b$ has more than one solution, what is the value of $100a + 4b$?
+% Kunci: 19
+
+% === Soal 25 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+Let $S = \{1, 2, 3, \ldots, 48, 49\}$. What is the maximum value of $n$ such that it is possible to select $n$ numbers from $S$ and arrange them in a circle in such a way that the product of any two adjacent numbers in the circle is less than $100$?
+% Kunci: 18
+
+% === Soal 26 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+Given any 4-digit positive integer $x$ not ending in `0', we can reverse the digits to obtain another 4-digit integer $y$. For example if $x$ is $1234$ then $y$ is $4321$. How many possible 4-digit integers $x$ are there if $y - x = 3177$?
+% Kunci: 48
+
+% === Soal 27 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+Find the least positive integer $n$ such that $2^8 + 2^{11} + 2^n$ is a perfect square.
+% Kunci: 12
+
+% === Soal 28 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+How many 4-digit positive multiples of $4$ can be formed from the digits $0, 1, 2, 3, 4, 5, 6$ such that each digit appears without repetition?
+% Kunci: 208
+
+% === Soal 29 | Topik: aljabar | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+Let $m$ and $n$ be two positive integers that satisfy
+\[
+\frac{m}{n} = \frac{1}{10 \times 12} + \frac{1}{12 \times 14} + \frac{1}{14 \times 16} + \cdots + \frac{1}{2012 \times 2014}.
+\]
+Find the smallest possible value of $m + n$.
+% Kunci: 10571
+
+% === Soal 30 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+Find the units digit of $2013^1 + 2013^2 + 2013^3 + \cdots + 2013^{2013}$.
+% Kunci: 3
+
+% === Soal 31 | Topik: geometri | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+In $\triangle ABC$, $DC = 2BD$, $\angle ABC = 45^{\circ}$ and $\angle ADC = 60^{\circ}$. Find $\angle ACB$ in degrees.
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (B) at (0,0);
+% \coordinate (D) at (1.6,0);
+% \coordinate (C) at (4.8,0);
+% \coordinate (A) at (3.79,3.79);
+% \draw[thick] (B) -- (C) -- (A) -- cycle;
+% \draw[thick] (A) -- (D);
+% \fill[gray!40] (B) -- ++(0:0.55) arc (0:45:0.55) -- cycle;
+% \fill[gray!40] (D) -- ++(0:0.5) arc (0:60:0.5) -- cycle;
+% \node[below left] at (B) {$B$};
+% \node[below] at (D) {$D$};
+% \node[below right] at (C) {$C$};
+% \node[above] at (A) {$A$};
+% \node at (0.62,0.28) {\small $45^{\circ}$};
+% \node at (2.25,0.35) {\small $60^{\circ}$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/15478d37df53c7d3bb05ad86419bde18.png
+% Kunci: 75
+
+% === Soal 32 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+If $a$ and $b$ are positive integers such that $a^2 + 2ab - 3b^2 - 41 = 0$, find the value of $a^2 + b^2$.
+% Kunci: 221
+
+% === Soal 33 | Topik: aljabar | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+Evaluate the following sum
+\[
+\left\lfloor \frac{1}{1} \right\rfloor + \left\lfloor \frac{1}{2} \right\rfloor + \left\lfloor \frac{2}{2} \right\rfloor + \left\lfloor \frac{1}{3} \right\rfloor + \left\lfloor \frac{2}{3} \right\rfloor + \left\lfloor \frac{3}{3} \right\rfloor + \left\lfloor \frac{1}{4} \right\rfloor + \left\lfloor \frac{2}{4} \right\rfloor + \left\lfloor \frac{3}{4} \right\rfloor + \left\lfloor \frac{4}{4} \right\rfloor + \left\lfloor \frac{1}{5} \right\rfloor + \cdots,
+\]
+up to the $2013^{\text{th}}$ term.
+% Kunci: 62
+
+% === Soal 34 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+What is the smallest possible integer value of $n$ such that the following statement is always true?
+
+In any group of $2n - 10$ persons, there are always at least $10$ persons who have the same birthdays.
+
+(For this question, you may assume that there are exactly $365$ different possible birthdays.)
+% Kunci: 1648
+
+% === Soal 35 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2013 | Tipe: fillinblank ===
+What is the smallest positive integer $n$, where $n \ne 11$, such that the highest common factor of $n - 11$ and $3n + 20$ is greater than $1$?
+% Kunci: 64

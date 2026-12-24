@@ -1,0 +1,29 @@
+% === Soal 29 | Topik: geometri | Sumber: SMO Junior Round 1 2010 | Tipe: fillinblank ===
+Let $ABCD$ be a rectangle with $AB = 10$. Draw circles $C_{1}$ and $C_{2}$ with diameters $AB$ and $CD$
+respectively. Let $P, Q$ be the intersection points of $C_{1}$ and $C_{2}$. If the circle with diameter $PQ$
+is tangent to $AB$ and $CD$, then what is the area of the shaded region?
+
+% \begin{tikzpicture}[scale=0.45]
+% \pgfmathsetmacro{\h}{5*sqrt(2)}
+% \pgfmathsetmacro{\q}{2.5*sqrt(2)}
+% \coordinate (A) at (-5,0);
+% \coordinate (B) at (5,0);
+% \coordinate (D) at (-5,-\h);
+% \coordinate (C) at (5,-\h);
+% \coordinate (Q) at (-\q,{-\h/2});
+% \coordinate (P) at (\q,{-\h/2});
+% \fill[even odd rule, fill=black!70] (0,{-\h/2}) circle (\q)
+%   (P) arc[start angle=45, end angle=135, radius=5] arc[start angle=225, end angle=315, radius=5];
+% \draw (A) rectangle (C);
+% \draw (A) arc[start angle=180, end angle=360, radius=5];
+% \draw (C) arc[start angle=0, end angle=180, radius=5];
+% \draw (0,{-\h/2}) circle (\q);
+% \node[above left] at (A) {$A$};
+% \node[above right] at (B) {$B$};
+% \node[below left] at (D) {$D$};
+% \node[below right] at (C) {$C$};
+% \node[left] at (Q) {$Q$};
+% \node[right] at (P) {$P$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/191d944e18e661efde1b6ea4dd36b2d3.png
+% Kunci: 25

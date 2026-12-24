@@ -1,0 +1,370 @@
+% Judul  : SMO 2007 Junior Section Round 1
+% Bundle : Singapore / Junior Round 1
+% Set ID : smo-2007-junior-section-round-1-ft9s9o
+% Desk   : SMO: Singapore Mathematical Olympiad, diselenggarakan Singapore Mathematical Society. Bagian Junior, babak 1.
+% Item   : 35
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: SMO Junior Round 1 2007 | Tipe: mcq ===
+Among the four statements on integers below,
+``If $a < b$ then $a^2 < b^2$''; \quad ``$a^2 > 0$ is always true'';
+``$-a < 0$ is always true''; \quad ``If $ac^2 < bc^2$ then $a < b$'',
+how many of them are correct?
+(A) $0$
+(B) $1$
+(C) $2$
+(D) $3$
+(E) $4$.
+% Kunci: B
+
+% === Soal 2 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2007 | Tipe: mcq ===
+Which of the following numbers is odd for any integer values of $k$?
+(A) $2007 + k^3$
+(B) $2007 + 7k$
+(C) $2007 + 2k^2$
+(D) $2007 + 2007k$
+(E) $2007k$.
+% Kunci: C
+
+% === Soal 3 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2007 | Tipe: mcq ===
+In a school, all 300 Secondary 3 students study either Geography, Biology or both Geography and Biology. If $80\%$ study Geography and $50\%$ study Biology, how many students study both Geography and biology?
+(A) $30$
+(B) $60$
+(C) $80$
+(D) $90$
+(E) $150$.
+% Kunci: D
+
+% === Soal 4 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2007 | Tipe: mcq ===
+An unbiased six-sided dice is numbered 1 to 6. The dice is thrown twice and the two scores added. Which of the following events has the highest probability of occurrence?
+(A) The total score is a prime number;
+(B) The total score is a multiple of 4;
+(C) The total score is a perfect square;
+(D) The total score is 7;
+(E) The total score is a factor of 12.
+% Kunci: A
+
+% === Soal 5 | Topik: geometri | Sumber: SMO Junior Round 1 2007 | Tipe: mcq ===
+The cardboard below can be cut out and folded to make a cube. Which face will then be opposite the face marked A?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9]
+% \draw (1,2) rectangle (2,3) node[midway] {$D$};
+% \draw (1,1) rectangle (2,2) node[midway] {$C$};
+% \draw (2,1) rectangle (3,2) node[midway] {$E$};
+% \draw (3,1) rectangle (4,2) node[midway] {$F$};
+% \draw (0,0) rectangle (1,1) node[midway] {$A$};
+% \draw (1,0) rectangle (2,1) node[midway] {$B$};
+% \end{tikzpicture}
+(A) $B$
+(B) $C$
+(C) $D$
+(D) $E$
+(E) $F$.
+% images: /uploads/diagrams/d13336b7d43d4de04d8e01709ecf56bf.png
+% Kunci: D
+
+% === Soal 6 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2007 | Tipe: mcq ===
+How many triangles can you find in the following figure?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.1]
+% \coordinate (A) at (1.5,3);
+% \coordinate (B) at (0,0);
+% \coordinate (C) at (3,0);
+% \coordinate (D) at (1.5,0);
+% \coordinate (E) at (2.3,1.5);
+% \coordinate (F) at (0.7,1.5);
+% \draw (A) -- (B) -- (C) -- cycle;
+% \draw (A) -- (D);
+% \draw (B) -- (E);
+% \draw (C) -- (F);
+% \node[above] at (A) {$A$};
+% \node[below left] at (B) {$B$};
+% \node[below right] at (C) {$C$};
+% \node[below] at (D) {$D$};
+% \node[right] at (E) {$E$};
+% \node[left] at (F) {$F$};
+% \end{tikzpicture}
+(A) $7$
+(B) $10$
+(C) $12$
+(D) $16$
+(E) $20$.
+% images: /uploads/diagrams/fa38c9d2d0af2b4e7f6b9925682cf0b5.png
+% Kunci: D
+
+% === Soal 7 | Topik: aljabar | Sumber: SMO Junior Round 1 2007 | Tipe: mcq ===
+Suppose $x_1$, $x_2$ and $x_3$ are roots of $(11-x)^3 + (13-x)^3 = (24-2x)^3$. What is the sum of $x_1 + x_2 + x_3$?
+(A) $30$
+(B) $36$
+(C) $40$
+(D) $42$
+(E) $44$.
+% Kunci: B
+
+% === Soal 8 | Topik: geometri | Sumber: SMO Junior Round 1 2007 | Tipe: mcq ===
+In the following right-angled triangle $ABC$, $AC = BC = 1$ and $DEF$ is an arc of a circle with center $A$. Suppose the shaded areas $BDE$ and $CEF$ are equal and $AD = \dfrac{x}{\sqrt{\pi}}$. What is the value of $x$?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.2]
+% \coordinate (A) at (0,4);
+% \coordinate (C) at (0,0);
+% \coordinate (B) at (-3,0);
+% \coordinate (D) at (-2.76,0.32);
+% \coordinate (E) at (-2.272,0);
+% \coordinate (F) at (0,-0.6);
+% \draw (A) -- (C) -- (B) -- cycle;
+% \draw (0,0) rectangle (-0.25,0.25);
+% \draw (A) ++(215:4.6) arc (215:292:4.6);
+% \fill[pattern=north east lines] (B) -- (D) arc (233.13:240.42:4.6) -- cycle;
+% \fill[pattern=north east lines] (E) -- (C) -- (F) arc (270:240.42:4.6) -- cycle;
+% \node[above right] at (A) {$A$};
+% \node[right] at (C) {$C$};
+% \node[below] at (B) {$B$};
+% \node[above left] at (D) {$D$};
+% \node[above] at (E) {$E$};
+% \node[below right] at (F) {$F$};
+% \end{tikzpicture}
+(A) $1$
+(B) $2$
+(C) $3$
+(D) $4$
+(E) $5$.
+% images: /uploads/diagrams/b52a7253b499dda7c3cbde476f318fd2.png
+% Kunci: B
+
+% === Soal 9 | Topik: aljabar | Sumber: SMO Junior Round 1 2007 | Tipe: mcq ===
+Suppose
+\[
+\frac{1}{x} = \frac{2}{y+z} = \frac{3}{z+x} = \frac{x^2-y-z}{x+y+z}.
+\]
+What is the value of $\dfrac{z-y}{x}$?
+(A) $1$
+(B) $2$
+(C) $3$
+(D) $4$
+(E) $5$.
+% Kunci: B
+
+% === Soal 10 | Topik: aljabar | Sumber: SMO Junior Round 1 2007 | Tipe: mcq ===
+Suppose $x^2 - 13x + 1 = 0$. What is the last digit of $x^4 + x^{-4}$?
+(A) $1$
+(B) $3$
+(C) $5$
+(D) $7$
+(E) $9$.
+% Kunci: D
+
+% === Soal 11 | Topik: geometri | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+In a triangle $ABC$, it is given that $AB = 1$ cm, $BC = 2007$ cm and $AC = a$ cm, where $a$ is an integer. Determine the value of $a$.
+% Kunci: 2007
+
+% === Soal 12 | Topik: aljabar | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+Find the value (in the simplest form) of $\sqrt{21 + 12\sqrt{3}} - \sqrt{21 - 12\sqrt{3}}$.
+% Kunci: 6
+
+% === Soal 13 | Topik: aljabar | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+Find the value of
+\[
+\frac{2007^2 + 2008^2 - 1993^2 - 1992^2}{4}.
+\]
+% Kunci: 30000
+
+% === Soal 14 | Topik: aljabar | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+Find the greatest integer $N$ such that
+\[
+N \le \sqrt{2007^2 - 20070 + 31}.
+\]
+% Kunci: 2002
+
+% === Soal 15 | Topik: aljabar | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+Suppose that $x$ and $y$ are non-zero real numbers such that
+\[
+\frac{x}{3} = y^2 \quad \text{and} \quad \frac{x}{9} = 9y.
+\]
+Find the value of $x + y$.
+% Kunci: 2214
+
+% === Soal 16 | Topik: aljabar | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+Evaluate the sum
+\[
+\frac{2007}{1 \times 2} + \frac{2007}{2 \times 3} + \cdots + \frac{2007}{2006 \times 2007}.
+\]
+% Kunci: 2006
+
+% === Soal 17 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+Find the sum of the digits of the product
+\[
+\left(\underbrace{111111111\ldots 111}_{2007\ 1's}\right) \times 2007
+\]
+% Kunci: 18063
+
+% === Soal 18 | Topik: geometri | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+The diagram shows two identical squares, $ABCD$ and $PQRS$, overlapping each other in such a way that their edges are parallel, and a circle of radius $(2 - \sqrt{2})$ cm covered within these squares. Find the length of the square $ABCD$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9]
+% \draw (0,0) rectangle (3.4,3.4);
+% \draw (0.9,-0.9) rectangle (4.3,2.5);
+% \fill[gray!25] (0.9,0) rectangle (3.4,2.5);
+% \draw (0.9,0) rectangle (3.4,2.5);
+% \draw (2.15,1.25) circle (2.15);
+% \node[above left] at (0,3.4) {$A$};
+% \node[above right] at (3.4,3.4) {$B$};
+% \node[below right] at (3.4,0) {$C$};
+% \node[below left] at (0,0) {$D$};
+% \node[above left] at (0.9,2.5) {$P$};
+% \node[above right] at (4.3,2.5) {$Q$};
+% \node[below right] at (4.3,-0.9) {$R$};
+% \node[below left] at (0.9,-0.9) {$S$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/22471edfbc126aecec81c85b884ddb82.png
+% Kunci: 1
+
+% === Soal 19 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+When 2007 bars of soap are packed into $N$ boxes of equal size, where $N$ is an integer strictly between 200 and 300, there are extra 5 bars remaining. Find $N$.
+% Kunci: 286
+
+% === Soal 20 | Topik: aljabar | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+Suppose that $a + x^2 = 2006$, $b + x^2 = 2007$ and $c + x^2 = 2008$ and $abc = 3$. Find the value of
+\[
+\frac{a}{bc} + \frac{b}{ca} + \frac{c}{ab} - \frac{1}{a} - \frac{1}{b} - \frac{1}{c}.
+\]
+% Kunci: 1
+
+% === Soal 21 | Topik: geometri | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+The diagram below shows a triangle $ABC$ in which $\angle A = 60^\circ$, $BP$ and $BE$ trisect $\angle ABC$; and $CP$ and $CE$ trisect $\angle ACB$. Let the angle $\angle BPE$ be $x^\circ$. Find $x$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.2]
+% \coordinate (A) at (2.2,3.4);
+% \coordinate (B) at (0,0);
+% \coordinate (C) at (3,0);
+% \coordinate (P) at (2.0,1.2);
+% \coordinate (E) at (1.8,0.35);
+% \draw (A) -- (B) -- (C) -- cycle;
+% \draw (B) -- (P) -- (C);
+% \draw (B) -- (E) -- (C);
+% \draw (A) ++(-100:0.5) arc (-100:-130:0.5);
+% \node[above] at (A) {$A$};
+% \node[below left] at (B) {$B$};
+% \node[below right] at (C) {$C$};
+% \node[above right] at (P) {$P$};
+% \node[above] at (E) {$E$};
+% \node[below] at (2.05,2.75) {$60^\circ$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/58fec430df88cb15da9be08e7e7b1656.png
+% Kunci: 50
+
+% === Soal 22 | Topik: aljabar | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+Suppose that $x - y = 1$. Find the value of $x^4 - xy^3 - x^3y - 3x^2y + 3xy^2 + y^4$.
+% Kunci: 1
+
+% === Soal 23 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+How many ordered pairs of integers $(m,n)$ where $0 < m < n < 2008$ satisfy the equation $2008^2 + m^2 = 2007^2 + n^2$?
+% Kunci: 3
+
+% === Soal 24 | Topik: aljabar | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+If $x + \sqrt{xy} + y = 9$ and $x^2 + xy + y^2 = 27$, find the value of $x - \sqrt{xy} + y$.
+% Kunci: 3
+
+% === Soal 25 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+Appending three digits at the end of 2007, one obtains an integer $N$ of seven digits. In order to get $N$ to be the minimal number which is divisible by 3, 5 and 7 simultaneously, what are the three digits that one would append?
+% Kunci: 075
+
+% === Soal 26 | Topik: aljabar | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+Find the largest integer $n$ such that $n^{6021} < 2007^{2007}$.
+% Kunci: 12
+
+% === Soal 27 | Topik: aljabar | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+Find the value of
+\[
+\frac{x^4 - 6x^3 - 2x^2 + 18x + 23}{x^2 - 8x + 15}
+\]
+when $x = \sqrt{19 - 8\sqrt{3}}$.
+% Kunci: 5
+
+% === Soal 28 | Topik: aljabar | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+Find the value of $a$ such that the two equations $x^2 + ax + 1 = 0$ and $x^2 - x - a = 0$ have one common real root.
+% Kunci: 2
+
+% === Soal 29 | Topik: aljabar | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+Odd integers starting from 1 are grouped as follows: $(1), (3, 5), (7, 9, 11), (13, 15, 17, 19), \ldots$, where the $n$-th group consists of $n$ odd integers. How many odd integers are in the same group which 2007 belongs to?
+% Kunci: 45
+
+% === Soal 30 | Topik: geometri | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+In $\triangle ABC$ $\angle BAC = 45^\circ$. $D$ is a point on $BC$ such that $AD$ is perpendicular to $BC$. If $BD = 3$ cm and $DC = 2$ cm, and the area of the $\triangle ABC$ is $x$ cm$^2$. Find the value of $x$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (A) at (0,0);
+% \coordinate (C) at (5,0);
+% \coordinate (B) at (4,4.5);
+% \coordinate (D) at (3.35,1.65);
+% \draw (A) -- (B) -- (C) -- cycle;
+% \draw (A) -- (D);
+% \draw (D) ++(-0.28,0.1) -- ++(0.18,0.28) -- ++(0.28,-0.1);
+% \node[below left] at (A) {$A$};
+% \node[above] at (B) {$B$};
+% \node[below right] at (C) {$C$};
+% \node[right] at (D) {$D$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/ffc9e770e515fb7383793737d9a88c6a.png
+% Kunci: 15
+
+% === Soal 31 | Topik: geometri | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+In $\triangle ABC$ (see below), $AB = AC = \sqrt{3}$ and $D$ is a point on $BC$ such that $AD = 1$. Find the value of $BD \cdot DC$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.1]
+% \coordinate (A) at (1.5,2);
+% \coordinate (B) at (0,0);
+% \coordinate (C) at (3,0);
+% \coordinate (D) at (1.9,0);
+% \draw (A) -- (B) -- (C) -- cycle;
+% \draw (A) -- (D);
+% \node[above] at (A) {$A$};
+% \node[below left] at (B) {$B$};
+% \node[below right] at (C) {$C$};
+% \node[below] at (D) {$D$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/9d2256cc433b05c6c0092574a073acc9.png
+% Kunci: 2
+
+% === Soal 32 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+Find the last digit of $2^{2^{2007}} + 1$.
+% Kunci: 7
+
+% === Soal 33 | Topik: geometri | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+In the following diagram, $ABCD$ is a square, and $E$ is the center of the square $ABCD$. $P$ is a point on a semi-circle with diameter $AB$. $Q$ is a point on a semi-circle with diameter $AD$. Moreover, $Q$, $A$ and $P$ are collinear (that is, they are on the same line). Suppose $QA = 14$ cm, $AP = 46$ cm, and $AE = x$ cm. Find the value of $x$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.55]
+% \coordinate (A) at (0,4);
+% \coordinate (B) at (6,4);
+% \coordinate (C) at (6,-2);
+% \coordinate (D) at (0,-2);
+% \draw (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw (0,4) arc (180:0:3);
+% \draw (0,-2) arc (270:90:3);
+% \draw (-2.4,2.8) -- (4.8,6.4);
+% \fill (3,1) circle (2pt);
+% \node[above left] at (A) {$A$};
+% \node[right] at (B) {$B$};
+% \node[below right] at (C) {$C$};
+% \node[below] at (D) {$D$};
+% \node[above right] at (4.8,6.4) {$P$};
+% \node[above left] at (-2.4,2.8) {$Q$};
+% \node[below] at (3,1) {$E$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/009099824aac5773cc45978640633bc7.png
+% Kunci: 34
+
+% === Soal 34 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+Find the smallest positive integer $n$ such that $n(n+1)(n+2)$ is divisible by 247.
+% Kunci: 37
+
+% === Soal 35 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2007 | Tipe: fillinblank ===
+Find the largest integer $N$ such that both $N + 496$ and $N + 224$ are perfect squares.
+% Kunci: 4265

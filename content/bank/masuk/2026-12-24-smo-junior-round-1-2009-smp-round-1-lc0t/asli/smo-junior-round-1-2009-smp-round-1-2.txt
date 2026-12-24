@@ -1,0 +1,32 @@
+% === Soal 2 | Topik: geometri | Sumber: SMO Junior Round 1 2009 | Tipe: mcq ===
+In the diagram below, the radius of quadrant $OAD$ is 4 and the radius of quadrant $OBC$ is 8. Given that $\angle COD = 30^\circ$, find the area of the shaded region $ABCD$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.42]
+% \coordinate (O) at (0,0);
+% \coordinate (C) at (0,8);
+% \coordinate (B) at (8,0);
+% \coordinate (D) at (2,3.464);
+% \coordinate (A) at (3.464,-2);
+% \fill[pattern=north east lines] (A) -- (B) arc (0:90:8) -- (D) arc (60:-30:4) -- cycle;
+% \draw (O) -- (C);
+% \draw (O) -- (B);
+% \draw (O) -- (D);
+% \draw (O) -- (A);
+% \draw (A) -- (B);
+% \draw (C) -- (D);
+% \draw (B) arc (0:90:8);
+% \draw (D) arc (60:-30:4);
+% \node[below left] at (O) {$O$};
+% \node[above left] at (C) {$C$};
+% \node[right] at (B) {$B$};
+% \node[left] at (D) {$D$};
+% \node[below] at (A) {$A$};
+% \end{tikzpicture}
+(A) $12\pi$
+(B) $13\pi$
+(C) $15\pi$
+(D) $16\pi$
+(E) none of the above
+% images: /uploads/diagrams/d8c4d0378768cc8d38f8e055f43201ba.png
+% Kunci: A

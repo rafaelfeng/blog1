@@ -1,0 +1,54 @@
+% ---
+% id: smo-junior-round-1-2009-smp-round-1-4
+% status: tinjau
+% sumber:
+%   label: SMO Junior Round 1 2009 SMP Round 1/4
+%   kompetisi: SMO Junior Round 1
+%   tahun: 2009
+%   jenjang: SMP
+%   babak: Round 1
+%   nomor: '4'
+%   negara: Singapore
+%   bidang: ge
+%   atribusi: SMO Junior Round 1 2009 SMP Round 1
+%   asal: masuk/2026-12-24-smo-junior-round-1-2009-smp-round-1-lc0t/SMO_2009_Junior_Section_Round_1.txt
+%   ditambahkan: '2026-12-24'
+% klasifikasi:
+%   bahasa: en
+% jawaban: E
+% asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2009-smp-round-1-lc0t/asli/smo-junior-round-1-2009-smp-round-1-4.txt
+% ---
+\begin{problem}
+Three circles of radius 20 are arranged with their respective centres $A$, $B$ and $C$ in a row. If the line $WZ$ is tangent to the third circle, find the length of $XY$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.045]
+\coordinate (W) at (-20,0);
+\coordinate (A) at (0,0);
+\coordinate (B) at (40,0);
+\coordinate (C) at (80,0);
+\coordinate (X) at (18.4,7.838);
+\coordinate (Y) at (53.277,14.958);
+\coordinate (Z) at (127,30);
+\draw (A) circle (20);
+\draw (B) circle (20);
+\draw (C) circle (20);
+\draw (W) -- (100,0);
+\draw (W) -- (Z);
+\fill (A) circle (1);
+\fill (B) circle (1);
+\fill (C) circle (1);
+\fill (W) circle (1.5);
+\fill (Z) circle (1.5);
+\node[left] at (W) {$W$};
+\node[below] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[below] at (C) {$C$};
+\node[above] at (X) {$X$};
+\node[above] at (Y) {$Y$};
+\node[above right] at (Z) {$Z$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$30$}{$32$}{$34$}{$36$}{$38$}
+\end{problem}

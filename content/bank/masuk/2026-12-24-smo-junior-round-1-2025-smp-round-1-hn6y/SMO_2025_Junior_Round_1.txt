@@ -1,0 +1,283 @@
+% Judul  : SMO 2025 Junior Round 1
+% Bundle : Singapore / Junior Round 1
+% Set ID : smo-2025-junior-round-1-7ahk78
+% Desk   : SMO: Singapore Mathematical Olympiad, diselenggarakan Singapore Mathematical Society. Bagian Junior, babak 1.
+% Item   : 25
+%====================================================================
+
+% === Soal 1 | Topik: geometri | Sumber: SMO Junior Round 1 2025 | Tipe: mcq ===
+In the diagram below, two congruent semicircles with centres $O$ and $O'$ overlap as shown.
+
+% \begin{tikzpicture}
+% \fill[gray!40] (0,0) -- ({sqrt(3)},1) arc (30:90:2) arc (150:210:2) -- cycle;
+% \draw (-2,0) -- (2,0);
+% \draw (-2,0) arc (180:0:2);
+% \draw (0,0) -- ({2*sqrt(3)},2);
+% \draw ({2*sqrt(3)},2) arc (30:210:2);
+% \node[below] at (0,0) {$O$};
+% \node[above right] at ({sqrt(3)},1) {$O'$};
+% \end{tikzpicture}
+
+If the radius of each semicircle is $2$ cm, what is the area of the shaded region in $\text{cm}^2$?
+(A) $\dfrac{4\pi}{3} - \sqrt{3}$
+(B) $\dfrac{2\pi}{3} + \sqrt{3}$
+(C) $\dfrac{2\pi}{3} - \sqrt{3}$
+(D) $\dfrac{2}{3}\pi$
+(E) $\dfrac{4\pi}{3} - 2\sqrt{3}$
+% images: /uploads/diagrams/929733925d0f3f2879bf53516340039e.png
+% Kunci: A
+
+% === Soal 2 | Topik: geometri | Sumber: SMO Junior Round 1 2025 | Tipe: mcq ===
+The diagram below shows six points, $A, B, C, M, N$ and $O$ on the real number line. $M$ is the midpoint of the line segment $AB$, $N$ is the midpoint of the line segment $BC$ and $O$ the midpoint of the line segment $AC$.
+
+% \begin{tikzpicture}
+% \draw[very thick] (-0.5,0) -- (10.5,0);
+% \fill (0,0) circle (0.12); \node[above] at (0,0.15) {$A$};
+% \fill (2.6,0) circle (0.12); \node[above] at (2.6,0.15) {$M$};
+% \fill (3.6,0) circle (0.12); \node[above] at (3.6,0.15) {$O$};
+% \fill (4.6,0) circle (0.12); \node[above] at (4.6,0.15) {$B$};
+% \fill (7.3,0) circle (0.12); \node[above] at (7.3,0.15) {$N$};
+% \fill (10,0) circle (0.12); \node[above] at (10,0.15) {$C$};
+% \end{tikzpicture}
+
+Which of the following statements in correct?
+(A) $CN < OM$
+(B) $CN = OM$
+(C) $CN > OM$
+(D) $CN + OM = AB$
+(E) None of the above
+% images: /uploads/diagrams/3fe31d7941624c6f7fdbd30f7ed320c4.png
+% Kunci: B
+
+% === Soal 3 | Topik: aljabar | Sumber: SMO Junior Round 1 2025 | Tipe: mcq ===
+It is given that the equation
+\[ \left[\frac{5x-2}{3}\right] = \frac{7x-31}{2} \]
+has two distinct solutions $\alpha$ and $\beta$. Find $[\alpha + \beta]$.
+(A) $9$
+(B) $12$
+(C) $15$
+(D) $18$
+(E) $21$
+% Kunci: C
+
+% === Soal 4 | Topik: aljabar | Sumber: SMO Junior Round 1 2025 | Tipe: mcq ===
+Let $p = \dfrac{7a}{15} - 1$ and $q = a^2 - \dfrac{8a}{15}$, where $a$ is a real number. Which is the following statements is correct for any given value of $a$?
+(A) $p > q$
+(B) $p < q$
+(C) $p = q$
+(D) $20p > q$
+(E) None of the above
+% Kunci: B
+
+% === Soal 5 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2025 | Tipe: mcq ===
+A fair dice with numbers 1, 2, 3, 4, 5 and 6 on its six faces respectively was rolled twice. In the first and second rolls, the dice landed on numbers $a$ and $b$ respectively. What is the probability that the equation $x^2 + ax + b = 0$ has two distinct real roots?
+(A) $\dfrac{5}{12}$
+(B) $\dfrac{4}{9}$
+(C) $\dfrac{17}{36}$
+(D) $\dfrac{1}{2}$
+(E) $\dfrac{19}{36}$
+% Kunci: C
+
+% === Soal 6 | Topik: aljabar | Sumber: SMO Junior Round 1 2025 | Tipe: fillinblank ===
+Find the number of integers $n$ that satisfy the inequality $4|2n+1| \le 5|n-1| - 2n$.
+% Kunci: 10
+
+% === Soal 7 | Topik: geometri | Sumber: SMO Junior Round 1 2025 | Tipe: fillinblank ===
+In the diagram below, $ABCD$ is a rectangle. $E$ and $F$ are the midpoints of the sides $AB$ and $BC$ respectively and $AF$ and $CE$ are line segments. If the area of the rectangle is $24$ $\text{cm}^2$, find the area of the shaded region in $\text{cm}^2$.
+
+% \begin{tikzpicture}
+% \fill[gray!40] (0,0) -- (0,3.2) -- (5,3.2) -- ({10/3},{16/15}) -- cycle;
+% \draw (0,0) rectangle (5,3.2);
+% \draw (0,0) -- (5,1.6);
+% \draw (5,3.2) -- (2.5,0);
+% \node[below left] at (0,0) {$A$};
+% \node[below right] at (5,0) {$B$};
+% \node[above right] at (5,3.2) {$C$};
+% \node[above left] at (0,3.2) {$D$};
+% \node[below] at (2.5,0) {$E$};
+% \node[right] at (5,1.6) {$F$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/4ffafe53bcb747fc13a6f517dd04a439.png
+% Kunci: 16
+
+% === Soal 8 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2025 | Tipe: fillinblank ===
+If $x$ and $y$ are positive integers such that $xy - 9x - 9y = 20$, find the value of $x^2 + y^2$.
+% Kunci: 12200
+
+% === Soal 9 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2025 | Tipe: fillinblank ===
+In a fund-raising campaign of a school, 11 girls and $b$ boys of Class 2A raised the same total amount as that of Class 2B which has 9 boys and $g$ girls, where $b > 0$ and $g > 0$. The total amount that each class raised is \$$(bg + 9b + 11g + 145)$. Given that the average amount raised by each of the two classes is \$$x$ and $x$ is an integer value more than 30, find the value of $x$.
+% Kunci: 47
+
+% === Soal 10 | Topik: geometri | Sumber: SMO Junior Round 1 2025 | Tipe: fillinblank ===
+In the diagram below, if $\angle A + \angle B + \angle C + \angle D + \angle E + \angle F + \angle G = x^\circ$, find the value of $x$.
+
+% \begin{tikzpicture}
+% \coordinate (E) at (0,3);
+% \coordinate (D) at (7,3);
+% \coordinate (C) at (6.5,0.5);
+% \coordinate (B) at (3,0.3);
+% \coordinate (A) at (2,5.5);
+% \coordinate (F) at (0.7,1.2);
+% \coordinate (G) at (4.6,1.9);
+% \draw (E) -- (D) -- (C) -- (B);
+% \draw (E) -- (F) -- (G) -- (A) -- (B);
+% \draw (A) -- (G);
+% \node[left] at (E) {$E$};
+% \node[right] at (D) {$D$};
+% \node[right] at (C) {$C$};
+% \node[below] at (B) {$B$};
+% \node[above] at (A) {$A$};
+% \node[below left] at (F) {$F$};
+% \node[right] at (G) {$G$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/00cc2bef91f7fbc316faa836c1bece83.png
+% Kunci: 540
+
+% === Soal 11 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2025 | Tipe: fillinblank ===
+Let $n$ be a positive integer. If the sum of the digits of the number $10^{2n} - 10n - 5$ is $4225$, find the value of $n$.
+% Kunci: 235
+
+% === Soal 12 | Topik: geometri | Sumber: SMO Junior Round 1 2025 | Tipe: fillinblank ===
+The number of sides of two regular polygons differs by $25$. If $\alpha$ and $\beta$ are interior angles of the two regular polygons respectively and $|\alpha - \beta| = 15^\circ$, find the sum of the number of sides of these two polygons.
+% Kunci: 55
+
+% === Soal 13 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2025 | Tipe: fillinblank ===
+Suppose that $m$ and $n$ are positive integers such that $238$ is factor of $7^m + 7^n$. Find the smallest possible value of $m + n$.
+% Kunci: 10
+
+% === Soal 14 | Topik: aljabar | Sumber: SMO Junior Round 1 2025 | Tipe: fillinblank ===
+Suppose that $x$ is a positive real number such that
+\[ 27^x = 1/x \]
+It is given that the above equation has a unique positive real solution. Find the value of $2025x$.
+% Kunci: 675
+
+% === Soal 15 | Topik: aljabar | Sumber: SMO Junior Round 1 2025 | Tipe: fillinblank ===
+If $x = \sqrt{2026} + 2$, find the value of $x^3 - (3 + \sqrt{2026})x^2 + (1 + 2\sqrt{2026})x - \sqrt{2026}$.
+% Kunci: 2024
+
+% === Soal 16 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2025 | Tipe: fillinblank ===
+The four-digit whole number $\overline{abcd}$ is a perfect square. The two-digit whole numbers $\overline{pq}$ and $\overline{rs}$ are formed by adding $17$ to $\overline{ab}$ and $\overline{cd}$ respectively. If the four-digit whole number $\overline{pqrs}$ is a perfect square, find the sum of the two perfect squares $\overline{abcd}$ and $\overline{pqrs}$.
+% Kunci: 5245
+
+% === Soal 17 | Topik: geometri | Sumber: SMO Junior Round 1 2025 | Tipe: fillinblank ===
+In the diagram below, $ABCD$ is a trapezium in which $AB \parallel DC$ and $AB = 10$ cm. $P$ is a point on $BC$ such that $BP = 4PC$. Given that
+\[ \frac{\text{Area of }\triangle APD}{\text{Area of }\triangle APB} = \frac{15}{4}, \]
+find the length of $DC$ in cm.
+
+% \begin{tikzpicture}
+% \coordinate (A) at (0.4,2.6);
+% \coordinate (B) at (2.6,2.6);
+% \coordinate (C) at (4.6,0);
+% \coordinate (D) at (0,0);
+% \coordinate (P) at (4.2,0.52);
+% \draw (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw (A) -- (P) -- (D);
+% \node[above] at (A) {$A$};
+% \node[above] at (B) {$B$};
+% \node[below right] at (C) {$C$};
+% \node[below left] at (D) {$D$};
+% \node[right] at (P) {$P$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/05f967b1b8f90b6cd6480a36eea7b2c9.png
+% Kunci: 35
+
+% === Soal 18 | Topik: aljabar | Sumber: SMO Junior Round 1 2025 | Tipe: fillinblank ===
+If $x^3 + 4x = 8$, find the value of $x^7 + 64x^2$.
+% Kunci: 128
+
+% === Soal 19 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2025 | Tipe: fillinblank ===
+In how many ways can 4 boys and 3 girls stand in a line such that every boy is adjacent to at least one girl?
+% Kunci: 1152
+
+% === Soal 20 | Topik: geometri | Sumber: SMO Junior Round 1 2025 | Tipe: fillinblank ===
+In the diagram below, $ABCD$ is a trapezium and $AB$ is parallel to $DC$. The angle bisector of $\angle BCD$ is perpendicular to $AD$ and intersects $AD$ at $E$ such that $DE = 2AE$. If the area of the triangle $CED$ is $16$ $\text{cm}^2$, find the area of the trapezium $ABCD$ in $\text{cm}^2$.
+
+% \begin{tikzpicture}
+% \coordinate (A) at (0.6,2.6);
+% \coordinate (B) at (3.0,2.6);
+% \coordinate (C) at (4.8,0);
+% \coordinate (D) at (0,0);
+% \coordinate (E) at (0.4,1.7333);
+% \draw (A) -- (1.7,2.6);
+% \draw[->,>=stealth,thick] (1.7,2.6) -- (1.9,2.6);
+% \draw (1.9,2.6) -- (B);
+% \draw (B) -- (C) -- (2.5,0);
+% \draw[->,>=stealth,thick] (2.5,0) -- (2.3,0);
+% \draw (2.3,0) -- (D);
+% \draw (D) -- (A);
+% \draw (C) -- (E);
+% \draw (E) -- (0.3438,1.4897) -- (0.5874,1.4335) -- (0.6436,1.6771);
+% \node[above] at (A) {$A$};
+% \node[above] at (B) {$B$};
+% \node[below right] at (C) {$C$};
+% \node[below left] at (D) {$D$};
+% \node[left] at (E) {$E$};
+% \node at (0.05,1.2) {$90^\circ$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/a5f83a6851d9eb225ba857750a39e203.png
+% Kunci: 30
+
+% === Soal 21 | Topik: aljabar | Sumber: SMO Junior Round 1 2025 | Tipe: fillinblank ===
+A set of six whole numbers, exactly three of which are prime (not necessarily distinct), has a mean of $16$, a median of $16.5$, a unique mode of $17$, and a range (the difference between the largest and smallest numbers of the set) of $14$. Find the sum of the squares of all six numbers.
+% Kunci: 1640
+
+% === Soal 22 | Topik: geometri | Sumber: SMO Junior Round 1 2025 | Tipe: fillinblank ===
+In the diagram below, $AOB$ is a diameter of a semicircle. $P$ and $Q$ are points on the semicircle such that $PQ = PB$. The extensions of $AB$ and $QP$ meet at point $C$. It is given that $BC = 40$ cm and $\dfrac{QP}{PC} = \dfrac{3}{5}$. Find the area of triangle $AOQ$ in $\text{cm}^2$.
+
+% \begin{tikzpicture}
+% \coordinate (O) at (0,0);
+% \coordinate (A) at (-2.5,0);
+% \coordinate (B) at (2.5,0);
+% \coordinate (Q) at (0.647,2.415);
+% \coordinate (P) at (1.915,1.607);
+% \coordinate (C) at (4.437,0);
+% \draw (A) -- (C);
+% \draw (A) arc (180:0:2.5);
+% \draw (O) -- (Q);
+% \draw (Q) -- (C);
+% \draw (P) -- (B);
+% \node[below] at (A) {$A$};
+% \node[below] at (O) {$O$};
+% \node[below] at (B) {$B$};
+% \node[below right] at (C) {$C$};
+% \node[above] at (Q) {$Q$};
+% \node[above right] at (P) {$P$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/49efd49460a5e4955f520c42ed37d319.png
+% Kunci: 1728
+
+% === Soal 23 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2025 | Tipe: fillinblank ===
+Suppose that $a_1, a_2, a_3, a_4$ and $a_5$ are five distinct integers such that
+\[ a_1 + a_2 + a_3 + a_4 + a_5 = 23. \]
+If $b$ is an integer that satisfies the equation
+\[ (b - a_1)(b - a_2)(b - a_3)(b - a_4)(b - a_5) = 1183, \]
+find the value of $b$.
+% Kunci: 6
+
+% === Soal 24 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2025 | Tipe: fillinblank ===
+Find the value of five-digit whole numbers $\overline{a_1a_2a_3a_4a_5}$ such that $|a_i - a_j| \ge 2$ for all $i, j = 1, 2, 3, 4, 5$ and $i \ne j$.
+% Kunci: 600
+
+% === Soal 25 | Topik: geometri | Sumber: SMO Junior Round 1 2025 | Tipe: fillinblank ===
+In the diagram below, $CD$ is a median of triangle $ABC$. Points $E$ and $F$ lie on $AC$ and $BC$ respectively. If $EF$ intersects $CD$ at $G$ and $\dfrac{CA}{CE} + \dfrac{CB}{CF} = k\dfrac{CD}{CG}$, where $k$ is a rational number, find the value of $12k$.
+
+% \begin{tikzpicture}
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (4.4,0);
+% \coordinate (D) at (2.2,0);
+% \coordinate (C) at (3.3,4.6);
+% \coordinate (E) at (1.815,2.53);
+% \coordinate (F) at (3.795,2.53);
+% \draw (A) -- (B) -- (C) -- cycle;
+% \draw (C) -- (D);
+% \draw (E) -- (F);
+% \node[below left] at (A) {$A$};
+% \node[below right] at (B) {$B$};
+% \node[below] at (D) {$D$};
+% \node[above] at (C) {$C$};
+% \node[left] at (E) {$E$};
+% \node[right] at (F) {$F$};
+% \node[below right] at (2.805,2.53) {$G$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/feb428d90e02a5e30b789b1ef40b21f1.png
+% Kunci: 24

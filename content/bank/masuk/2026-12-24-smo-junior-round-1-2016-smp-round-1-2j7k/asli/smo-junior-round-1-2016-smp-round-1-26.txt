@@ -1,0 +1,27 @@
+% === Soal 26 | Topik: geometri | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+The diagram shows a series of inscribed squares. The area of the largest outer square $ABCD$ is 512. The first inner square is $A_1B_1C_1D_1$ where $AA_1 = \frac{1}{4}AB$, $BB_1 = \frac{1}{4}BC$, $CC_1 = \frac{1}{4}CD$ and $DD_1 = \frac{1}{4}DA$. The second inner square is $A_2B_2C_2D_2$ where $A_1A_2 = \frac{1}{4}A_1B_1$, $B_1B_2 = \frac{1}{4}B_1C_1$ and so on. The third inner square which is the smallest in the diagram is formed in a similar way. Find the area of the smallest square.
+
+% \begin{tikzpicture}[scale=1.1]
+% \draw[thick] (0,0) -- (4,0) -- (4,4) -- (0,4) -- cycle;
+% \draw[thick] (3,4) -- (0,3) -- (1,0) -- (4,1) -- cycle;
+% \draw[thick] (2.25,3.75) -- (0.25,2.25) -- (1.75,0.25) -- (3.75,1.75) -- cycle;
+% \draw[thick] (1.75,3.375) -- (0.625,1.75) -- (2.25,0.625) -- (3.375,2.25) -- cycle;
+% \node[above left] at (0,4) {$B$};
+% \node[above right] at (4,4) {$A$};
+% \node[below left] at (0,0) {$C$};
+% \node[below right] at (4,0) {$D$};
+% \node[above] at (3,4) {\scriptsize $A_1$};
+% \node[left] at (0,3) {\scriptsize $B_1$};
+% \node[below] at (1,0) {\scriptsize $C_1$};
+% \node[right] at (4,1) {\scriptsize $D_1$};
+% \node[above right] at (2.25,3.75) {\scriptsize $A_2$};
+% \node[left] at (0.25,2.25) {\scriptsize $B_2$};
+% \node[below right] at (1.75,0.25) {\scriptsize $C_2$};
+% \node[right] at (3.75,1.75) {\scriptsize $D_2$};
+% \node[above] at (1.75,3.375) {\scriptsize $A_3$};
+% \node[left] at (0.625,1.75) {\scriptsize $B_3$};
+% \node[below] at (2.25,0.625) {\scriptsize $C_3$};
+% \node[right] at (3.375,2.25) {\scriptsize $D_3$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/0786a20941d6001a065a0646c2985dcf.png
+% Kunci: 125

@@ -1,0 +1,17 @@
+% === Soal 29 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2005 | Tipe: fillinblank ===
+$n$ dots are drawn on the circumference of a circle. By joining all the dots to one another by straight lines, the maximum number of regions that can be formed in the circle is counted. For example, when $n = 4$, the maximum number of regions is $8$.
+
+% \begin{tikzpicture}[scale=1.2]
+% \draw (0,0) circle (1.5);
+% \coordinate (P1) at (120:1.5);
+% \coordinate (P2) at (60:1.5);
+% \coordinate (P3) at (-60:1.5);
+% \coordinate (P4) at (200:1.5);
+% \draw (P1) -- (P2) -- (P3) -- (P4) -- cycle;
+% \draw (P1) -- (P3);
+% \draw (P2) -- (P4);
+% \end{tikzpicture}
+
+What is the maximum number of regions that can be formed when $n = 7$?
+% images: /uploads/diagrams/f6862aa1af3151d3c7ef539dae5f6dff.png
+% Kunci: 57

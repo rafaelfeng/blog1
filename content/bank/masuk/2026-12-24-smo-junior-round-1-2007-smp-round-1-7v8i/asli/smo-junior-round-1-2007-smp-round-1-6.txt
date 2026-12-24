@@ -1,0 +1,29 @@
+% === Soal 6 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2007 | Tipe: mcq ===
+How many triangles can you find in the following figure?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.1]
+% \coordinate (A) at (1.5,3);
+% \coordinate (B) at (0,0);
+% \coordinate (C) at (3,0);
+% \coordinate (D) at (1.5,0);
+% \coordinate (E) at (2.3,1.5);
+% \coordinate (F) at (0.7,1.5);
+% \draw (A) -- (B) -- (C) -- cycle;
+% \draw (A) -- (D);
+% \draw (B) -- (E);
+% \draw (C) -- (F);
+% \node[above] at (A) {$A$};
+% \node[below left] at (B) {$B$};
+% \node[below right] at (C) {$C$};
+% \node[below] at (D) {$D$};
+% \node[right] at (E) {$E$};
+% \node[left] at (F) {$F$};
+% \end{tikzpicture}
+(A) $7$
+(B) $10$
+(C) $12$
+(D) $16$
+(E) $20$.
+% images: /uploads/diagrams/fa38c9d2d0af2b4e7f6b9925682cf0b5.png
+% Kunci: D

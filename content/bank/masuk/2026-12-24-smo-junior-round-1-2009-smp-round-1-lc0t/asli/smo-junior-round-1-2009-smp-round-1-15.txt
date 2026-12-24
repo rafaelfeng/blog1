@@ -1,0 +1,26 @@
+% === Soal 15 | Topik: geometri | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+$ABC$ is a right-angled triangle with $\angle BAC = 90^\circ$. A square is constructed on the side $AB$ and $BC$ as shown. The area of the square $ABDE$ is $8$ cm$^2$ and the area of the square $BCFG$ is $26$ cm$^2$. Find the area of triangle $DBG$ in cm$^2$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.7]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (0,2.828);
+% \coordinate (C) at (4.243,0);
+% \coordinate (D) at (-2.828,2.828);
+% \coordinate (E) at (-2.828,0);
+% \coordinate (G) at (2.828,7.071);
+% \coordinate (F) at (7.071,4.243);
+% \draw (A) -- (B) -- (C) -- cycle;
+% \draw (A) -- (B) -- (D) -- (E) -- cycle;
+% \draw (B) -- (C) -- (F) -- (G) -- cycle;
+% \draw (D) -- (G);
+% \node[below] at (A) {$A$};
+% \node[above right] at (B) {$B$};
+% \node[below] at (C) {$C$};
+% \node[left] at (D) {$D$};
+% \node[below] at (E) {$E$};
+% \node[above] at (G) {$G$};
+% \node[right] at (F) {$F$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/e1fe3987603366668883eaa3e257bc58.png
+% Kunci: 6

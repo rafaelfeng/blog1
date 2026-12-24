@@ -1,0 +1,365 @@
+% Judul  : SMO 2009 Junior Section Round 1
+% Bundle : Singapore / Junior Round 1
+% Set ID : smo-2009-junior-section-round-1-fu5eyw
+% Desk   : SMO: Singapore Mathematical Olympiad, diselenggarakan Singapore Mathematical Society. Bagian Junior, babak 1.
+% Item   : 35
+%====================================================================
+
+% === Soal 1 | Topik: geometri | Sumber: SMO Junior Round 1 2009 | Tipe: mcq ===
+Let $C_1$ and $C_2$ be distinct circles of radius 7 cm that are in the same plane and tangent to each other. Find the number of circles of radius 26 cm in this plane that are tangent to both $C_1$ and $C_2$.
+(A) $2$
+(B) $4$
+(C) $6$
+(D) $8$
+(E) none of the above
+% Kunci: C
+
+% === Soal 2 | Topik: geometri | Sumber: SMO Junior Round 1 2009 | Tipe: mcq ===
+In the diagram below, the radius of quadrant $OAD$ is 4 and the radius of quadrant $OBC$ is 8. Given that $\angle COD = 30^\circ$, find the area of the shaded region $ABCD$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.42]
+% \coordinate (O) at (0,0);
+% \coordinate (C) at (0,8);
+% \coordinate (B) at (8,0);
+% \coordinate (D) at (2,3.464);
+% \coordinate (A) at (3.464,-2);
+% \fill[pattern=north east lines] (A) -- (B) arc (0:90:8) -- (D) arc (60:-30:4) -- cycle;
+% \draw (O) -- (C);
+% \draw (O) -- (B);
+% \draw (O) -- (D);
+% \draw (O) -- (A);
+% \draw (A) -- (B);
+% \draw (C) -- (D);
+% \draw (B) arc (0:90:8);
+% \draw (D) arc (60:-30:4);
+% \node[below left] at (O) {$O$};
+% \node[above left] at (C) {$C$};
+% \node[right] at (B) {$B$};
+% \node[left] at (D) {$D$};
+% \node[below] at (A) {$A$};
+% \end{tikzpicture}
+(A) $12\pi$
+(B) $13\pi$
+(C) $15\pi$
+(D) $16\pi$
+(E) none of the above
+% images: /uploads/diagrams/d8c4d0378768cc8d38f8e055f43201ba.png
+% Kunci: A
+
+% === Soal 3 | Topik: aljabar | Sumber: SMO Junior Round 1 2009 | Tipe: mcq ===
+Let $k$ be a real number. Find the maximum value of $k$ such that the following inequality holds:
+\[\sqrt{x-2} + \sqrt{7-x} \ge k.\]
+(A) $\sqrt{5}$
+(B) $3$
+(C) $\sqrt{2}+\sqrt{3}$
+(D) $\sqrt{10}$
+(E) $2\sqrt{3}$
+% Kunci: A
+
+% === Soal 4 | Topik: geometri | Sumber: SMO Junior Round 1 2009 | Tipe: mcq ===
+Three circles of radius 20 are arranged with their respective centres $A$, $B$ and $C$ in a row. If the line $WZ$ is tangent to the third circle, find the length of $XY$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.045]
+% \coordinate (W) at (-20,0);
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (40,0);
+% \coordinate (C) at (80,0);
+% \coordinate (X) at (18.4,7.838);
+% \coordinate (Y) at (53.277,14.958);
+% \coordinate (Z) at (127,30);
+% \draw (A) circle (20);
+% \draw (B) circle (20);
+% \draw (C) circle (20);
+% \draw (W) -- (100,0);
+% \draw (W) -- (Z);
+% \fill (A) circle (1);
+% \fill (B) circle (1);
+% \fill (C) circle (1);
+% \fill (W) circle (1.5);
+% \fill (Z) circle (1.5);
+% \node[left] at (W) {$W$};
+% \node[below] at (A) {$A$};
+% \node[below] at (B) {$B$};
+% \node[below] at (C) {$C$};
+% \node[above] at (X) {$X$};
+% \node[above] at (Y) {$Y$};
+% \node[above right] at (Z) {$Z$};
+% \end{tikzpicture}
+(A) $30$
+(B) $32$
+(C) $34$
+(D) $36$
+(E) $38$
+% images: /uploads/diagrams/d6251c5d492cc522ea3126dc62748087.png
+% Kunci: E
+
+% === Soal 5 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2009 | Tipe: mcq ===
+Given that $x$ and $y$ are both negative integers satisfying the equation $y = \dfrac{10x}{10-x}$, find the maximum value of $y$.
+(A) $-10$
+(B) $-9$
+(C) $-6$
+(D) $-5$
+(E) None of the above
+% Kunci: D
+
+% === Soal 6 | Topik: aljabar | Sumber: SMO Junior Round 1 2009 | Tipe: mcq ===
+The sequence $a_n$ satisfy $a_n = a_{n-1} + n^2$ and $a_0 = 2009$. Find $a_{50}$.
+(A) $42434$
+(B) $42925$
+(C) $44934$
+(D) $45029$
+(E) $45359$
+% Kunci: C
+
+% === Soal 7 | Topik: geometri | Sumber: SMO Junior Round 1 2009 | Tipe: mcq ===
+Coins of the same size are arranged on a very large table (the infinite plane) such that each coin touches six other coins. Find the percentage of the plane that is covered by the coins.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[x=0.36cm,y=0.36cm]
+% \foreach \r in {0,...,4} {
+%   \foreach \c in {0,...,14} {
+%     \draw ({2*\c + mod(\r,2)}, {\r*1.732}) circle (1);
+%   }
+% }
+% \coordinate (M) at (15,3.464);
+% \foreach \p in {{(17,3.464)},{(13,3.464)},{(16,5.196)},{(14,5.196)},{(16,1.732)},{(14,1.732)}} {
+%   \draw[->,>=stealth,thin] (M) -- \p;
+% }
+% \end{tikzpicture}
+(A) $\dfrac{20}{\sqrt{3}}\pi\%$
+(B) $\dfrac{50}{\sqrt{3}}\pi\%$
+(C) $16\sqrt{3}\,\pi\%$
+(D) $17\sqrt{3}\,\pi\%$
+(E) $18\sqrt{3}\,\pi\%$
+% images: /uploads/diagrams/2e2a7fef1da51b023fa87b1fbe96fbf4.png
+% Kunci: B
+
+% === Soal 8 | Topik: aljabar | Sumber: SMO Junior Round 1 2009 | Tipe: mcq ===
+Given that $x$ and $y$ are real numbers satisfying the following equations:
+\[x + xy + y = 2 + 3\sqrt{2} \quad\text{and}\quad x^2 + y^2 = 6,\]
+find the value of $\mid x + y + 1 \mid$.
+(A) $1+\sqrt{3}$
+(B) $2-\sqrt{3}$
+(C) $2+\sqrt{3}$
+(D) $3-\sqrt{2}$
+(E) $3+\sqrt{2}$
+% Kunci: E
+
+% === Soal 9 | Topik: aljabar | Sumber: SMO Junior Round 1 2009 | Tipe: mcq ===
+Given that $y = (x - 16)(x - 14)(x + 14)(x + 16)$, find the minimum value of $y$.
+(A) $-896$
+(B) $-897$
+(C) $-898$
+(D) $-899$
+(E) $-900$
+% Kunci: E
+
+% === Soal 10 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2009 | Tipe: mcq ===
+The number of positive integral solutions $(a, b, c, d)$ satisfying $\dfrac{1}{a} + \dfrac{1}{b} + \dfrac{1}{c} + \dfrac{1}{d} = 1$ with the condition that $a < b < c < d$ is
+(A) $6$
+(B) $7$
+(C) $8$
+(D) $9$
+(E) $10$
+% Kunci: A
+
+% === Soal 11 | Topik: geometri | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+There are two models of LCD television on sale. One is a '20 inch' standard model while the other is a '20 inch' widescreen model. The ratio of the length to the height of the standard model is $4:3$, while that of the widescreen model is $16:9$. Television screens are measured by the length of their diagonals, so both models have the same diagonal length of 20 inches. If the ratio of the area of the standard model to that of the widescreen model is $A:300$, find the value of $A$.
+% Kunci: 337
+
+% === Soal 12 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+The diagram below shows a pentagon (made up of region $A$ and region $B$) and a rectangle (made up of region $B$ and region $C$) that overlaps. The overlapped region $B$ is $\dfrac{3}{16}$ of the pentagon and $\dfrac{2}{9}$ of the rectangle. If the ratio of region $A$ of the pentagon to region $C$ of the rectangle is $\dfrac{m}{n}$ in its lowest term, find the value of $m + n$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.62]
+% \draw (4.3,7.6) -- (6.4,5.3) -- (5.4,1.9) -- (2.3,1.6) -- (1.6,5.1) -- cycle;
+% \draw (3.6,0.9) rectangle (7.9,3.9);
+% \node at (3.9,4.8) {$A$};
+% \node at (4.7,2.7) {$B$};
+% \node at (6.7,2.3) {$C$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/5795b00b86d3c894ef49a4fae2b9ef42.png
+% Kunci: 47
+
+% === Soal 13 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+2009 students are taking a test which comprises ten true or false questions. Find the minimum number of answer scripts required to guarantee two scripts with at least nine identical answers.
+% Kunci: 513
+
+% === Soal 14 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+The number of ways to arrange 5 boys and 6 girls in a row such that girls can be adjacent to other girls but boys cannot be adjacent to other boys is $6! \times k$. Find the value of $k$.
+% Kunci: 2520
+
+% === Soal 15 | Topik: geometri | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+$ABC$ is a right-angled triangle with $\angle BAC = 90^\circ$. A square is constructed on the side $AB$ and $BC$ as shown. The area of the square $ABDE$ is $8$ cm$^2$ and the area of the square $BCFG$ is $26$ cm$^2$. Find the area of triangle $DBG$ in cm$^2$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.7]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (0,2.828);
+% \coordinate (C) at (4.243,0);
+% \coordinate (D) at (-2.828,2.828);
+% \coordinate (E) at (-2.828,0);
+% \coordinate (G) at (2.828,7.071);
+% \coordinate (F) at (7.071,4.243);
+% \draw (A) -- (B) -- (C) -- cycle;
+% \draw (A) -- (B) -- (D) -- (E) -- cycle;
+% \draw (B) -- (C) -- (F) -- (G) -- cycle;
+% \draw (D) -- (G);
+% \node[below] at (A) {$A$};
+% \node[above right] at (B) {$B$};
+% \node[below] at (C) {$C$};
+% \node[left] at (D) {$D$};
+% \node[below] at (E) {$E$};
+% \node[above] at (G) {$G$};
+% \node[right] at (F) {$F$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/e1fe3987603366668883eaa3e257bc58.png
+% Kunci: 6
+
+% === Soal 16 | Topik: aljabar | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+The sum of $\dfrac{1}{2\times3\times4} + \dfrac{1}{3\times4\times5} + \dfrac{1}{4\times5\times6} + \dots + \dfrac{1}{13\times14\times15} + \dfrac{1}{14\times15\times16}$ is $\dfrac{m}{n}$ in its lowest terms. Find the value of $m + n$.
+% Kunci: 173
+
+% === Soal 17 | Topik: aljabar | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+Given that $a + \dfrac{1}{a+1} = b + \dfrac{1}{b-1} - 2$ and $a - b + 2 \ne 0$, find the value of $ab - a + b$.
+% Kunci: 2
+
+% === Soal 18 | Topik: aljabar | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+If $|x| + x + 5y = 2$ and $|y| - y + x = 7$, find the value of $x + y + 2009$.
+% Kunci: 2012
+
+% === Soal 19 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+Let $p$ and $q$ represent two consecutive prime numbers. For some fixed integer $n$, the set $\{n - 1, 3n - 19, 38 - 5n, 7n - 45\}$ represents $\{p, 2p, q, 2q\}$, but not necessarily in that order. Find the value of $n$.
+% Kunci: 7
+
+% === Soal 20 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+Find the number of ordered pairs of positive integers $(x, y)$ that satisfy the equation
+\[x\sqrt{y} + y\sqrt{x} + \sqrt{2009xy} - \sqrt{2009x} - \sqrt{2009y} - 2009 = 0.\]
+% Kunci: 6
+
+% === Soal 21 | Topik: aljabar | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+Find the integer part of
+\[\frac{1}{\dfrac{1}{2003} + \dfrac{1}{2004} + \dfrac{1}{2005} + \dfrac{1}{2006} + \dfrac{1}{2007} + \dfrac{1}{2008} + \dfrac{1}{2009}}.\]
+% Kunci: 286
+
+% === Soal 22 | Topik: geometri | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+The diagram below shows a rectangle $ABLJ$, where the area of $ACD$, $BCEF$, $DEIJ$ and $FGH$ are $22$ cm$^2$, $500$ cm$^2$, $482$ cm$^2$ and $22$ cm$^2$ respectively. Find the area of $HIK$ in cm$^2$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+% \tkzDefPoint(0,7){A}
+% \tkzDefPoint(10,7){B}
+% \tkzDefPoint(10,0){L}
+% \tkzDefPoint(0,0){J}
+% \tkzDefPoint(0,5.2){D}
+% \tkzDefPoint(10,2.2){G}
+% \tkzDefPoint(6.3,0){K}
+% \tkzInterLL(A,K)(B,D) \tkzGetPoint{C}
+% \tkzInterLL(A,K)(D,G) \tkzGetPoint{E}
+% \tkzInterLL(D,G)(B,K) \tkzGetPoint{F}
+% \tkzInterLL(B,K)(J,G) \tkzGetPoint{H}
+% \tkzInterLL(A,K)(J,G) \tkzGetPoint{I}
+% \tkzDrawPolygon(A,B,L,J)
+% \tkzDrawSegments(A,K B,D D,G B,K J,G)
+% \tkzLabelPoint[above left](A){$A$}
+% \tkzLabelPoint[above right](B){$B$}
+% \tkzLabelPoint[below right](L){$L$}
+% \tkzLabelPoint[below left](J){$J$}
+% \tkzLabelPoint[left](D){$D$}
+% \tkzLabelPoint[right](G){$G$}
+% \tkzLabelPoint[below](K){$K$}
+% \tkzLabelPoint[above](C){$C$}
+% \tkzLabelPoint[left](E){$E$}
+% \tkzLabelPoint[above](F){$F$}
+% \tkzLabelPoint[right](H){$H$}
+% \tkzLabelPoint[below](I){$I$}
+% \end{tikzpicture}
+% images: /uploads/diagrams/ac911e506d3314b83362e9270c7b8de4.png
+% Kunci: 26
+
+% === Soal 23 | Topik: aljabar | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+Evaluate $\sqrt[3]{77 - 20\sqrt{13}} + \sqrt[3]{77 + 20\sqrt{13}}$.
+% Kunci: 7
+
+% === Soal 24 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+Find the number of integers in the set $\{1, 2, 3, \dots, 2009\}$ whose sum of the digits is 11.
+% Kunci: 133
+
+% === Soal 25 | Topik: aljabar | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+Given that
+\[x + (1+x)^2 + (1+x)^3 + \dots + (1+x)^n = a_0 + a_1x + a_2x^2 + \dots + a_nx^n,\]
+where each $a_r$ is an integer, $r = 0, 1, 2, \dots, n$.
+
+Find the value of $n$ such that $a_0 + a_2 + a_3 + a_4 + \dots + a_{n-2} + a_{n-1} = 60 - \dfrac{n(n+1)}{2}$.
+% Kunci: 5
+
+% === Soal 26 | Topik: geometri | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+In the diagram, $OAB$ is a triangle with $\angle AOB = 90^\circ$ and $OB = 13$ cm. $P$ \& $Q$ are 2 points on $AB$ such that $26AP = 22PQ = 11QB$. If the vertical height of $PQ$ is 4 cm, find the area of the triangle $OPQ$ in cm$^2$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.55]
+% \coordinate (O) at (0,0);
+% \coordinate (B) at (13,0);
+% \coordinate (A) at (0,10);
+% \coordinate (P) at (2.86,7.8);
+% \coordinate (Q) at (6.24,5.2);
+% \draw (O) -- (B) -- (A) -- cycle;
+% \draw (0.5,0) |- (0,0.5);
+% \draw[dashed] (P) -- (9,7.8);
+% \draw[dashed] (Q) -- (9,5.2);
+% \draw[<->,>=stealth] (9,5.2) -- (9,7.8);
+% \fill (P) circle (0.08);
+% \fill (Q) circle (0.08);
+% \node[below left] at (O) {$O$};
+% \node[below right] at (B) {$B$};
+% \node[above] at (A) {$A$};
+% \node[above] at (P) {$P$};
+% \node[above] at (Q) {$Q$};
+% \node[right] at (9,6.5) {4 cm};
+% \node[below] at (6.5,0) {13 cm};
+% \end{tikzpicture}
+% images: /uploads/diagrams/4561382f444c7047c9c5b5298a62dcab.png
+% Kunci: 26
+
+% === Soal 27 | Topik: aljabar | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+Let $x_1$, $x_2$, $x_3$, $x_4$ denote the four roots of the equation
+\[x^4 + kx^2 + 90x - 2009 = 0.\]
+If $x_1x_2 = 49$, find the value of $k$.
+% Kunci: 7
+
+% === Soal 28 | Topik: geometri | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+Three sides $OAB$, $OAC$ and $OBC$ of a tetrahedron $OABC$ are right-angled triangles, i.e. $\angle AOB = \angle AOC = \angle BOC = 90^\circ$. Given that $OA = 7$, $OB = 2$ and $OC = 6$, find the value of
+\[(\text{Area of } \triangle OAB)^2 + (\text{Area of } \triangle OAC)^2 + (\text{Area of } \triangle OBC)^2 + (\text{Area of } \triangle ABC)^2.\]
+% Kunci: 1052
+
+% === Soal 29 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+Find the least positive integer $n$ for which $\dfrac{n-10}{9n+11}$ is a non-zero reducible fraction.
+% Kunci: 111
+
+% === Soal 30 | Topik: aljabar | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+Find the value of the smallest positive integer $m$ such that the equation
+\[x^2 + 2(m+5)x + (100m + 9) = 0\]
+has only integer solutions.
+% Kunci: 90
+
+% === Soal 31 | Topik: geometri | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+In a triangle $ABC$, the length of the altitudes $AD$ and $BE$ are 4 and 12 respectively. Find the largest possible integer value for the length of the third altitude $CF$.
+% Kunci: 5
+
+% === Soal 32 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+A four digit number consists of two distinct pairs of repeated digits (for example 2211, 2626 and 7007). Find the total number of such possible numbers that are divisible by 7 or 101 but not both.
+% Kunci: 194
+
+% === Soal 33 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+$m$ and $n$ are two positive integers satisfying $1 \le m \le n \le 40$. Find the number of pairs of $(m, n)$ such that their product $mn$ is divisible by 33.
+% Kunci: 64
+
+% === Soal 34 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+Using the digits 0, 1, 2, 3 and 4, find the number of 13-digit sequences that can be written so that the difference between any two consecutive digits is 1. Examples of such 13-digit sequences are 0123432123432, 2323432321234 and 3210101234323.
+% Kunci: 3402
+
+% === Soal 35 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+$m$ and $n$ are two positive integers of reverse order (for example 123 and 321) such that $mn = 1446921630$. Find the value of $m + n$.
+% Kunci: 79497

@@ -1,0 +1,39 @@
+% ---
+% id: smo-junior-round-1-2009-smp-round-1-7
+% status: tinjau
+% sumber:
+%   label: SMO Junior Round 1 2009 SMP Round 1/7
+%   kompetisi: SMO Junior Round 1
+%   tahun: 2009
+%   jenjang: SMP
+%   babak: Round 1
+%   nomor: '7'
+%   negara: Singapore
+%   bidang: ge
+%   atribusi: SMO Junior Round 1 2009 SMP Round 1
+%   asal: masuk/2026-12-24-smo-junior-round-1-2009-smp-round-1-lc0t/SMO_2009_Junior_Section_Round_1.txt
+%   ditambahkan: '2026-12-24'
+% klasifikasi:
+%   bahasa: en
+% jawaban: B
+% asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2009-smp-round-1-lc0t/asli/smo-junior-round-1-2009-smp-round-1-7.txt
+% ---
+\begin{problem}
+Coins of the same size are arranged on a very large table (the infinite plane) such that each coin touches six other coins. Find the percentage of the plane that is covered by the coins.
+
+\begin{center}
+\begin{tikzpicture}[x=0.36cm,y=0.36cm]
+\foreach \r in {0,...,4} {
+ \foreach \c in {0,...,14} {
+ \draw ({2*\c + mod(\r,2)}, {\r*1.732}) circle (1);
+ }
+}
+\coordinate (M) at (15,3.464);
+\foreach \p in {{(17,3.464)},{(13,3.464)},{(16,5.196)},{(14,5.196)},{(16,1.732)},{(14,1.732)}} {
+ \draw[->,>=stealth,thin] (M) -- \p;
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$\dfrac{20}{\sqrt{3}}\pi\%$}{$\dfrac{50}{\sqrt{3}}\pi\%$}{$16\sqrt{3}\,\pi\%$}{$17\sqrt{3}\,\pi\%$}{$18\sqrt{3}\,\pi\%$}
+\end{problem}

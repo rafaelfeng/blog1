@@ -1,0 +1,410 @@
+% Judul  : SMO 2016 Junior Section (First Round)
+% Bundle : Singapore / Junior Round 1
+% Set ID : smo-2016-junior-section-first-round-oirpz3
+% Desk   : SMO: Singapore Mathematical Olympiad, diselenggarakan Singapore Mathematical Society. Bagian Junior, babak 1.
+% Item   : 35
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2016 | Tipe: mcq ===
+We know that $I^2=ME$ and $I^3=YOU$. If each distinct letter represents a unique digit such that the arithmetic holds, what is the value of $E$?
+(A) $4$
+(B) $5$
+(C) $6$
+(D) $8$
+(E) $9$
+% Kunci: A
+
+% === Soal 2 | Topik: aljabar | Sumber: SMO Junior Round 1 2016 | Tipe: mcq ===
+Given three integers, we form another three integers by adding the mean of any two of them to the third. If the three new integers formed are 33, 35 and 40, find the mean of the original three integers.
+(A) $18$
+(B) $27$
+(C) $30$
+(D) $36$
+(E) None of the above
+% Kunci: A
+
+% === Soal 3 | Topik: geometri | Sumber: SMO Junior Round 1 2016 | Tipe: mcq ===
+Let $ABCD$ be a rectangle, $E$ be a point on $BC$ such that $BE = 2EC$, and $F$ be a point on $AE$ such that $AF = 3FE$. If the area of $ABCD$ is 1200, what is the area of the quadrilateral $DFEC$?
+(A) $100$
+(B) $300$
+(C) $350$
+(D) $400$
+(E) None of the above
+% Kunci: C
+
+% === Soal 4 | Topik: geometri | Sumber: SMO Junior Round 1 2016 | Tipe: mcq ===
+The diagram shows a square $ABCD$ inscribed in a semicircle with centre $O$ and another square $PQRS$ inscribed in the entire circle with the same centre. If the area of $ABCD$ is 16, find the area of $PQRS$.
+
+% \begin{tikzpicture}[scale=0.6]
+% \coordinate (O) at (0,0);
+% \draw[thick] (O) circle ({2*sqrt(5)});
+% \draw[thick] ({-2*sqrt(5)},0) -- ({2*sqrt(5)},0);
+% \draw[thick] (-2,0) -- (-2,4) -- (2,4) -- (2,0);
+% \draw[thick] ({-sqrt(10)},{sqrt(10)}) -- ({sqrt(10)},{sqrt(10)}) -- ({sqrt(10)},{-sqrt(10)}) -- ({-sqrt(10)},{-sqrt(10)}) -- cycle;
+% \fill (O) circle (1.5pt);
+% \node[above left] at (-2,4) {$A$};
+% \node[above right] at (2,4) {$D$};
+% \node[below] at (-2,0) {$B$};
+% \node[below] at (2,0) {$C$};
+% \node[below right] at (O) {$O$};
+% \node[left] at ({-sqrt(10)},{sqrt(10)}) {$P$};
+% \node[right] at ({sqrt(10)},{sqrt(10)}) {$S$};
+% \node[left] at ({-sqrt(10)},{-sqrt(10)}) {$Q$};
+% \node[right] at ({sqrt(10)},{-sqrt(10)}) {$R$};
+% \end{tikzpicture}
+(A) $20$
+(B) $24$
+(C) $32$
+(D) $40$
+(E) $48$
+% images: /uploads/diagrams/859c92e91293407bc664332c1b1ada4b.png
+% Kunci: D
+
+% === Soal 5 | Topik: geometri | Sumber: SMO Junior Round 1 2016 | Tipe: mcq ===
+$ABCD$ is a parallelogram. $E$ is a point on the side $AB$ such that the ratio of the area of the quadrilateral $AECD$ to the area of the triangle $ABC$ is $7:5$. The ratio of $AE:EB$ is
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (4,0);
+% \coordinate (C) at (5,2.5);
+% \coordinate (D) at (1,2.5);
+% \coordinate (E) at (0.8,0);
+% \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw[thick] (A) -- (C);
+% \draw[thick] (E) -- (C);
+% \fill (E) circle (1.5pt);
+% \node[below left] at (A) {$A$};
+% \node[below right] at (B) {$B$};
+% \node[above right] at (C) {$C$};
+% \node[above left] at (D) {$D$};
+% \node[below] at (E) {$E$};
+% \end{tikzpicture}
+(A) $2:3$
+(B) $2:7$
+(C) $3:4$
+(D) $3:5$
+(E) $5:7$
+% images: /uploads/diagrams/fa81aae55b1a5b4361a16a37739be2fc.png
+% Kunci: A
+
+% === Soal 6 | Topik: geometri | Sumber: SMO Junior Round 1 2016 | Tipe: mcq ===
+In the diagram $D$ is the midpoint of $AB$, $EF = 2CF$ and $AF$ is parallel to $DE$. Given the area of triangle $GFC$ is 4, find the area of triangle $ADG$.
+
+% \begin{tikzpicture}[scale=0.85]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (7,0);
+% \coordinate (D) at (3.5,0);
+% \coordinate (C) at (4,4.5);
+% \coordinate (F) at (4.66,3.51);
+% \coordinate (E) at (5.83,1.76);
+% \coordinate (G) at (3.82,2.88);
+% \draw[thick] (A) -- (B) -- (C) -- cycle;
+% \draw[thick] (A) -- (F);
+% \draw[thick] (C) -- (D);
+% \draw[thick] (D) -- (E);
+% \draw (1.75,-0.12) -- (1.75,0.12);
+% \draw (5.25,-0.12) -- (5.25,0.12);
+% \draw (1.83,1.32) -- (2.07,1.56);
+% \draw (5.06,0.83) -- (5.30,1.07);
+% \fill (D) circle (1.5pt);
+% \fill (E) circle (1.5pt);
+% \fill (F) circle (1.5pt);
+% \fill (G) circle (1.5pt);
+% \node[below left] at (A) {$A$};
+% \node[below right] at (B) {$B$};
+% \node[above] at (C) {$C$};
+% \node[below] at (D) {$D$};
+% \node[right] at (E) {$E$};
+% \node[right] at (F) {$F$};
+% \node[left] at (G) {$G$};
+% \end{tikzpicture}
+(A) $32$
+(B) $36$
+(C) $40$
+(D) $64$
+(E) $76$
+% images: /uploads/diagrams/0d73d6e3e6ec43de07092ad680160335.png
+% Kunci: C
+
+% === Soal 7 | Topik: aljabar | Sumber: SMO Junior Round 1 2016 | Tipe: mcq ===
+Which of the following five numbers has the greatest value?
+(A) $(10 - \pi)(10 + \pi)$
+(B) $(11 - \pi)(9 + \pi)$
+(C) $(12 - \pi)(8 + \pi)$
+(D) $(13 - \pi)(7 + \pi)$
+(E) $(14 - \pi)(6 + \pi)$
+% Kunci: D
+
+% === Soal 8 | Topik: aljabar | Sumber: SMO Junior Round 1 2016 | Tipe: mcq ===
+Two real numbers $u$ and $v$ satisfy the following equations respectively:
+\[
+2015u^2 + 2016u + 1 = 0;
+\]
+\[
+v^2 + 2016v + 2015 = 0.
+\]
+If $uv \ne 1$, find the value of $\dfrac{u}{v}$.
+(A) $-\dfrac{2016}{2015}$
+(B) $\dfrac{1}{2015}$
+(C) $\dfrac{1}{2016}$
+(D) $\dfrac{2016}{2015}$
+(E) $1$
+% Kunci: B
+
+% === Soal 9 | Topik: aljabar | Sumber: SMO Junior Round 1 2016 | Tipe: mcq ===
+Find the minimum value of the real valued function $x + 2016 - \sqrt{2x - 3}$.
+(A) $2015$
+(B) $2016$
+(C) $2017$
+(D) $2018$
+(E) $2019$
+% Kunci: C
+
+% === Soal 10 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2016 | Tipe: mcq ===
+The number $123456789101112 \ldots$ is formed by writing the whole numbers $1, 2, 3, \ldots$ until there are 201 digits in the number. Find the remainder when this number is divided by 9.
+(A) $1$
+(B) $2$
+(C) $3$
+(D) $4$
+(E) $5$
+% Kunci: C
+
+% === Soal 11 | Topik: aljabar | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+If the sum and product of two positive real numbers are both equal to 13, find the sum of the squares of these two numbers.
+% Kunci: 143
+
+% === Soal 12 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+Let $x$ be a positive integer. If the highest common factor of $x$ and 168 is 12 and the highest common factor of $x$ and 270 is 18, find the smallest possible value of $x$.
+% Kunci: 36
+
+% === Soal 13 | Topik: geometri | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+In the diagram, $AB$, $AC$, $CD$ and $DB$ are respectively the diameters of the circles $c_1$, $c_2$, $c_3$ and $c_4$. If the circumference of $c_1$ is 2016, what is the sum of the circumferences of all four circles?
+
+% \begin{tikzpicture}[scale=0.8]
+% \draw (0,0) -- (6,0);
+% \draw (3,0) circle (3);
+% \draw (0.6,0) circle (0.6);
+% \draw (1.6,0) circle (0.4);
+% \draw (4,0) circle (2);
+% \fill (0,0) circle (1.5pt);
+% \fill (1.2,0) circle (1.5pt);
+% \fill (2,0) circle (1.5pt);
+% \fill (6,0) circle (1.5pt);
+% \node[below] at (0,0) {$A$};
+% \node[below] at (1.2,0) {$C$};
+% \node[below] at (2,0) {$D$};
+% \node[below] at (6,0) {$B$};
+% \node[above] at (3,3) {$c_1$};
+% \node[above] at (0.6,0.6) {$c_2$};
+% \node[above] at (1.6,0.4) {$c_3$};
+% \node[above] at (4,2) {$c_4$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/8cff2b727578b99f1da82f17582a22a6.png
+% Kunci: 4032
+
+% === Soal 14 | Topik: aljabar | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+Find the integer closest to $10\sqrt{0.7} + 10\sqrt{2.8}$.
+% Kunci: 25
+
+% === Soal 15 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+In the figure below, each distinct letter represents a unique digit such that the arithmetic sum holds. What is the five digit number represented by SIXTY?
+\[
+\begin{array}{cccccc}
+ & F & O & R & T & Y \\
+ & & & T & E & N \\
++ & & & T & E & N \\
+\hline
+ & S & I & X & T & Y
+\end{array}
+\]
+% Kunci: 31486
+
+% === Soal 16 | Topik: geometri | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+In the diagram, $ABCD$ is a rectangle in which $AB = 34$ and $BC = 12$. $P$ and $Q$ are points on $AB$ and $CD$ respectively such that $\angle CPQ$ and $\angle PQA$ are right angles. Find the sum of the two possible lengths of side $AP$.
+
+% \begin{tikzpicture}[scale=0.85]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (6.8,0);
+% \coordinate (C) at (6.8,2.4);
+% \coordinate (D) at (0,2.4);
+% \coordinate (Q) at (1.6,2.4);
+% \coordinate (P) at (5.2,0);
+% \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw[thick] (A) -- (Q) -- (P) -- (C);
+% \draw (1.461,2.192) -- (1.669,2.053) -- (1.808,2.261);
+% \draw (5.339,0.208) -- (5.131,0.347) -- (4.992,0.139);
+% \fill (P) circle (1.5pt);
+% \fill (Q) circle (1.5pt);
+% \node[below left] at (A) {$A$};
+% \node[below right] at (B) {$B$};
+% \node[above right] at (C) {$C$};
+% \node[above left] at (D) {$D$};
+% \node[below] at (P) {$P$};
+% \node[above] at (Q) {$Q$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/ce5b5fb7124ce9ed59a9a724bfca7cd8.png
+% Kunci: 51
+
+% === Soal 17 | Topik: aljabar | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+Let $a, b$ and $c$ be positive integers such that
+\[
+ab + ac = 144
+\]
+\[
+ab + bc = 209
+\]
+\[
+ac + bc = 221.
+\]
+Find the value of $a^2 + b^2 + c^2$.
+% Kunci: 326
+
+% === Soal 18 | Topik: geometri | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+$P$ and $Q$ are two regular polygons with respectively $n$ and $m$ number of sides. The ratio of the interior angles of $P$ and $Q$ is $4:3$. If $n > m$, how many possible pairs of $(n, m)$ are there?
+% Kunci: 4
+
+% === Soal 19 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+It is given that $x$ and $y$ are positive integers such that $x > y$ and
+\[
+\sqrt{x} + \sqrt{y} = \sqrt{2000}.
+\]
+How many different possible values can $x$ can take?
+% Kunci: 9
+
+% === Soal 20 | Topik: geometri | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+The diagram shows a 12 by 9 rectangle which is cut by a pair of parallel line segments into three parts with the equal areas. If $h$ denotes the distance between the two parallel lines, find the value of $30h^2$.
+
+% \begin{tikzpicture}[scale=0.7]
+% \draw[thick] (0,0) -- (4.5,0) -- (4.5,6) -- (0,6) -- cycle;
+% \draw[thick] (0.8,6) -- (2.8,0);
+% \draw[thick] (2.5,6) -- (4.5,0);
+% \draw[thin] (1.4,4.2) -- (2.93,4.71);
+% \draw (1.457,4.029) -- (1.628,4.086) -- (1.571,4.257);
+% \node[left] at (0,3) {$12$};
+% \node[below] at (2.25,0) {$9$};
+% \node[above] at (2.17,4.46) {$h$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/6e9886e73976460c6f05ab1363230a54.png
+% Kunci: 216
+
+% === Soal 21 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+An examination comprises two papers each with a total of 100 marks. In order to pass the examination, a candidate must score at least 45 marks in each paper and at least 100 marks on the two papers combined. Only integer marks will be given for each paper. Find the number of possible ways in which a candidate scores at least 45 marks in each paper and yet fails the examination.
+% Kunci: 55
+
+% === Soal 22 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+Find the sum of all the possible three digit numbers $\overline{abc}$ such that the six digit number $\overline{741abc}$ is divisible by 6, 7 and 10.
+% Kunci: 2460
+
+% === Soal 23 | Topik: geometri | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+$A$ and $B$ are two right circular cylinders. The curved surface area of $A$ is $12.5\%$ more than that of $B$ while the base area of $A$ is $19\%$ less than that of $B$. If the height of $A$ is $x\%$ more than that of $B$, find the value of $x$.
+% Kunci: 25
+
+% === Soal 24 | Topik: aljabar | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+If $\dfrac{a}{2b} = \dfrac{2b}{3c} = \dfrac{3c}{8a}$, find the value of $\dfrac{ac + cb}{cb - ba}$.
+% Kunci: 8
+
+% === Soal 25 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+Find the number of pairs of positive integers $x$ and $y$ which satisfy the equation
+\[
+3x + 5y = 2016.
+\]
+% Kunci: 134
+
+% === Soal 26 | Topik: geometri | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+The diagram shows a series of inscribed squares. The area of the largest outer square $ABCD$ is 512. The first inner square is $A_1B_1C_1D_1$ where $AA_1 = \frac{1}{4}AB$, $BB_1 = \frac{1}{4}BC$, $CC_1 = \frac{1}{4}CD$ and $DD_1 = \frac{1}{4}DA$. The second inner square is $A_2B_2C_2D_2$ where $A_1A_2 = \frac{1}{4}A_1B_1$, $B_1B_2 = \frac{1}{4}B_1C_1$ and so on. The third inner square which is the smallest in the diagram is formed in a similar way. Find the area of the smallest square.
+
+% \begin{tikzpicture}[scale=1.1]
+% \draw[thick] (0,0) -- (4,0) -- (4,4) -- (0,4) -- cycle;
+% \draw[thick] (3,4) -- (0,3) -- (1,0) -- (4,1) -- cycle;
+% \draw[thick] (2.25,3.75) -- (0.25,2.25) -- (1.75,0.25) -- (3.75,1.75) -- cycle;
+% \draw[thick] (1.75,3.375) -- (0.625,1.75) -- (2.25,0.625) -- (3.375,2.25) -- cycle;
+% \node[above left] at (0,4) {$B$};
+% \node[above right] at (4,4) {$A$};
+% \node[below left] at (0,0) {$C$};
+% \node[below right] at (4,0) {$D$};
+% \node[above] at (3,4) {\scriptsize $A_1$};
+% \node[left] at (0,3) {\scriptsize $B_1$};
+% \node[below] at (1,0) {\scriptsize $C_1$};
+% \node[right] at (4,1) {\scriptsize $D_1$};
+% \node[above right] at (2.25,3.75) {\scriptsize $A_2$};
+% \node[left] at (0.25,2.25) {\scriptsize $B_2$};
+% \node[below right] at (1.75,0.25) {\scriptsize $C_2$};
+% \node[right] at (3.75,1.75) {\scriptsize $D_2$};
+% \node[above] at (1.75,3.375) {\scriptsize $A_3$};
+% \node[left] at (0.625,1.75) {\scriptsize $B_3$};
+% \node[below] at (2.25,0.625) {\scriptsize $C_3$};
+% \node[right] at (3.375,2.25) {\scriptsize $D_3$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/0786a20941d6001a065a0646c2985dcf.png
+% Kunci: 125
+
+% === Soal 27 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+Let $n_1, n_2, n_3, \ldots, n_9$ be nine distinct positive integers such that $n_1 < n_2 < n_3 < \ldots < n_9$ and $n_1 + n_2 + n_3 + \ldots + n_9 = 180$. Suppose that the value of $n_1 + n_2 + n_3 + n_4 + n_5$ is maximum, find the maximum possible value of $n_9 - n_1$.
+% Kunci: 8
+
+% === Soal 28 | Topik: aljabar | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+Let $x, y$ and $z$ be positive integers that satisfy the equations
+\[
+x^2 + y - z = 124 \quad \text{and} \quad x + y^2 - z = 100.
+\]
+Find the value of $x + y + z$.
+% Kunci: 82
+
+% === Soal 29 | Topik: aljabar | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+Find the positive integer $n$ such that
+\[
+\frac{1}{n^2 + 5n + 6} + \frac{1}{n^2 + 7n + 12} + \frac{1}{n^2 + 9n + 20} = \frac{1}{270}.
+\]
+% Kunci: 25
+
+% === Soal 30 | Topik: geometri | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+$ABC$ is an isosceles triangle with $AB = AC = 3$. There are $k$ distinct points on $BC$, denoted by $P_1, P_2, \ldots, P_k$. Let $x_i = {AP_i}^2 + BP_i \cdot P_iC$ where $i = 1, 2, \ldots, k$. Find the value of $k$ if $x_1 + x_2 + \ldots + x_k = 1080$.
+% Kunci: 120
+
+% === Soal 31 | Topik: aljabar | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+If $a$ and $b$ are integers and $\sqrt{3 - 2\sqrt{2}}$ is one of the roots of the equation $x^2 + ax + b = 0$, find the value of $a - b$.
+% Kunci: 3
+
+% === Soal 32 | Topik: aljabar | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+Find the smallest integer $n$ such that
+\[
+2n \cdot (45 - \sqrt{2016}) > 1.
+\]
+% Kunci: 5
+
+% === Soal 33 | Topik: geometri | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+The diagram shows an isosceles triangle $ABC$ with $BA = BC$ and $\angle ABC = 100^{\circ}$. If $D$ is a point on $BA$ produced such that $BD = AC$, find $\angle BDC$.
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (B) at (0,3);
+% \coordinate (A) at (-2.2,0);
+% \coordinate (C) at (2.2,0);
+% \coordinate (D) at (-3.41,-1.65);
+% \draw[thick] (B) -- (D);
+% \draw[thick] (B) -- (C);
+% \draw[thick] (A) -- (C);
+% \draw[thick] (D) -- (C);
+% \fill[gray!40] (B) -- ++(233.75:0.5) arc (233.75:306.25:0.5) -- cycle;
+% \draw (-1.051,1.365) -- (-1.244,1.506);
+% \draw (-0.956,1.494) -- (-1.150,1.635);
+% \draw (1.051,1.365) -- (1.244,1.506);
+% \draw (0.956,1.494) -- (1.150,1.635);
+% \node[above] at (B) {$B$};
+% \node[left] at (A) {$A$};
+% \node[right] at (C) {$C$};
+% \node[left] at (D) {$D$};
+% \node at (0,2.2) {\small $100^{\circ}$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/45e8d2e5cb24ec82bc94cc7db8c31cac.png
+% Kunci: 30
+
+% === Soal 34 | Topik: aljabar | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+Let $x, y$ and $z$ be positive real numbers such that $x + y + z = 1$ and $xy + yz + zx = \frac{1}{3}$. Find the value of
+\[
+\frac{4x}{y + 1} + \frac{16y}{z + 1} + \frac{64z}{x + 1}.
+\]
+% Kunci: 21
+
+% === Soal 35 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2016 | Tipe: fillinblank ===
+Find the sum of all positive integers $n$ such that $n^2 + n + 2016$ is a perfect square.
+% Kunci: 2195

@@ -1,0 +1,392 @@
+% Judul  : SMO 2011 Junior Section Round 1
+% Bundle : Singapore / Junior Round 1
+% Set ID : smo-2011-junior-section-round-1-qvz5mz
+% Desk   : SMO: Singapore Mathematical Olympiad, diselenggarakan Singapore Mathematical Society. Bagian Junior, babak 1.
+% Item   : 35
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: SMO Junior Round 1 2011 | Tipe: mcq ===
+Calculate the following sum:
+$$\frac{1}{2}+\frac{2}{4}+\frac{3}{8}+\frac{4}{16}+\cdots+\frac{10}{2^{10}}.$$
+(A) $\frac{503}{256}$
+(B) $\frac{505}{256}$
+(C) $\frac{507}{256}$
+(D) $\frac{509}{256}$
+(E) None of the above.
+% Kunci: D
+
+% === Soal 2 | Topik: aljabar | Sumber: SMO Junior Round 1 2011 | Tipe: mcq ===
+It is known that the roots of the equation
+$$x^5+3x^4-4044118x^3-12132362x^2-12132363x-2011^2=0$$
+are all integers. How many distinct roots does the equation have?
+(A) $1$
+(B) $2$
+(C) $3$
+(D) $4$
+(E) $5$.
+% Kunci: C
+
+% === Soal 3 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2011 | Tipe: mcq ===
+A fair dice is thrown three times. The results of the first, second and third throw are recorded as $x$, $y$ and $z$, respectively. Suppose $x+y=z$. What is the probability that at least one of $x$, $y$ and $z$ is 2?
+(A) $\frac{1}{12}$
+(B) $\frac{3}{8}$
+(C) $\frac{8}{15}$
+(D) $\frac{1}{3}$
+(E) $\frac{7}{13}$.
+% Kunci: C
+
+% === Soal 4 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2011 | Tipe: mcq ===
+Let
+$$x=1\underbrace{000\cdots 000}_{2011\text{ times}}1\underbrace{000\cdots 000}_{2012\text{ times}}50.$$
+Which of the following is a perfect square?
+(A) $x-75$
+(B) $x-25$
+(C) $x$
+(D) $x+25$
+(E) $x+75$.
+% Kunci: B
+
+% === Soal 5 | Topik: aljabar | Sumber: SMO Junior Round 1 2011 | Tipe: mcq ===
+Suppose $N_1,N_2,\dots,N_{2011}$ are positive integers. Let
+$$X=(N_1+N_2+\cdots+N_{2010})(N_2+N_3+\cdots+N_{2011}),$$
+$$Y=(N_1+N_2+\cdots+N_{2011})(N_2+N_3+\cdots+N_{2010}).$$
+Which one of the following relationships always holds?
+(A) $X=Y$
+(B) $X>Y$
+(C) $X<Y$
+(D) $X-N_1<Y-N_{2011}$
+(E) None of the above.
+% Kunci: B
+
+% === Soal 6 | Topik: geometri | Sumber: SMO Junior Round 1 2011 | Tipe: mcq ===
+Consider the following egg shaped curve. $ABCD$ is a circle of radius 1 centred at $O$. The arc $\widehat{AE}$ is centred at $C$, $\widehat{CF}$ is centred at $A$ and $\widehat{EF}$ is centred at $D$.
+
+% \begin{tikzpicture}[scale=1.6]
+% \coordinate (O) at (0,0);
+% \coordinate (A) at (0,1);
+% \coordinate (B) at (-1,0);
+% \coordinate (C) at (0,-1);
+% \coordinate (D) at (1,0);
+% \coordinate (E) at ({sqrt(2)},{sqrt(2)-1});
+% \coordinate (F) at ({sqrt(2)},{1-sqrt(2)});
+% \draw (O) circle (1);
+% \draw (A)--(C) (B)--(D) (A)--(D) (C)--(D) (D)--(E) (D)--(F);
+% \draw[very thick] (A) arc[start angle=90, end angle=270, radius=1];
+% \draw[very thick] (A) arc[start angle=90, end angle=45, radius=2];
+% \draw[very thick] (C) arc[start angle=-90, end angle=-45, radius=2];
+% \draw[very thick] (E) arc[start angle=45, end angle=-45, radius={2-sqrt(2)}];
+% \node[above] at (A) {$A$};
+% \node[left] at (B) {$B$};
+% \node[below] at (C) {$C$};
+% \node[below right] at (D) {$D$};
+% \node[below left] at (O) {$O$};
+% \node[right] at (E) {$E$};
+% \node[right] at (F) {$F$};
+% \end{tikzpicture}
+
+What is the area of the region enclosed by the egg shaped curve?
+(A) $(3-\sqrt{2})\pi-1$
+(B) $(3-\sqrt{2})\pi$
+(C) $(3+\sqrt{2})\pi+1$
+(D) $(3-2\sqrt{2})\pi$
+(E) $(3-2\sqrt{2})\pi+1$.
+% images: /uploads/diagrams/2936bb53827c164b677f953c888478c2.png
+% Kunci: A
+
+% === Soal 7 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2011 | Tipe: mcq ===
+The following annulus is cut into 14 regions. Each region is painted with one colour. What is the minimum number of colours needed to paint the annulus so that any no two adjacent regions share the same colours?
+
+% \begin{tikzpicture}[scale=1.1]
+% \draw[very thick] (0,0) circle (2.4);
+% \draw[very thick] (0,0) circle (1.4);
+% \draw[very thick] (0,0) circle (0.7);
+% \foreach \a in {0,51,103,154,206,257,309} {
+%   \draw (\a:0.7)--(\a:1.4);
+%   \draw (\a:1.4) to[bend left=30] ({\a+38}:2.4);
+% }
+% \end{tikzpicture}
+(A) $3$
+(B) $4$
+(C) $5$
+(D) $6$
+(E) $7$.
+% images: /uploads/diagrams/fdb45494752ce0136e7d38d98e040ede.png
+% Kunci: A
+
+% === Soal 8 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2011 | Tipe: mcq ===
+Let $n=(2^4-1)(3^6-1)(5^{10}-1)(7^{12}-1)$. Which of the following statements is true?
+(A) $n$ is divisible by 5, 7 and 11 but not 13;
+(B) $n$ is divisible by 5, 7 and 13 but not 11;
+(C) $n$ is divisible by 5, 11 and 13 but not 7;
+(D) $n$ is divisible by 7, 11 and 13 but not 5;
+(E) None of the above.
+% Kunci: E
+
+% === Soal 9 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2011 | Tipe: mcq ===
+How many ways can you place a White Knight and a Black Knight on an $8\times 8$ chessboard such that they do not attack each other?
+
+% \begin{tikzpicture}[scale=0.5]
+% \foreach \c in {1,...,8} {\foreach \r in {1,...,8} {
+%   \pgfmathtruncatemacro{\p}{mod(\c+\r,2)}
+%   \ifnum\p=1 \fill[gray!40] (\c-1,8-\r) rectangle (\c,9-\r); \fi
+%   \draw (\c-1,8-\r) rectangle (\c,9-\r);
+% }}
+% \draw[->,thin,shorten >=3pt,shorten <=3pt] (1.5,6.5)--(0.5,4.5);
+% \draw[->,thin,shorten >=3pt,shorten <=3pt] (1.5,6.5)--(2.5,4.5);
+% \draw[->,thin,shorten >=3pt,shorten <=3pt] (1.5,6.5)--(3.5,5.5);
+% \draw[->,thin,shorten >=3pt,shorten <=3pt] (1.5,6.5)--(3.5,7.5);
+% \draw[->,thin,shorten >=3pt,shorten <=3pt] (5.5,2.5)--(4.5,0.5);
+% \draw[->,thin,shorten >=3pt,shorten <=3pt] (5.5,2.5)--(6.5,0.5);
+% \draw[->,thin,shorten >=3pt,shorten <=3pt] (5.5,2.5)--(4.5,4.5);
+% \draw[->,thin,shorten >=3pt,shorten <=3pt] (5.5,2.5)--(6.5,4.5);
+% \draw[->,thin,shorten >=3pt,shorten <=3pt] (5.5,2.5)--(3.5,3.5);
+% \draw[->,thin,shorten >=3pt,shorten <=3pt] (5.5,2.5)--(3.5,1.5);
+% \draw[->,thin,shorten >=3pt,shorten <=3pt] (5.5,2.5)--(7.5,3.5);
+% \draw[->,thin,shorten >=3pt,shorten <=3pt] (5.5,2.5)--(7.5,1.5);
+% \node[circle,draw,fill=white,inner sep=1pt] at (1.5,6.5) {W};
+% \node[circle,draw,fill=black,text=white,inner sep=1pt] at (5.5,2.5) {B};
+% \end{tikzpicture}
+(A) $1680$
+(B) $1712$
+(C) $3696$
+(D) $3760$
+(E) None of the above.
+% images: /uploads/diagrams/2294ddc753e36c532739536745046501.png
+% Kunci: C
+
+% === Soal 10 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2011 | Tipe: mcq ===
+In the set $\{1,6,7,9\}$, which of the numbers appear as the last digit of $n^n$ for infinitely many positive integers $n$?
+(A) $1,6,7$ only;
+(B) $1,6,9$ only;
+(C) $1,7,9$ only;
+(D) $6,7,9$ only;
+(E) $1,6,7,9$.
+% Kunci: E
+
+% === Soal 11 | Topik: aljabar | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+Suppose $\frac{x}{a}+\frac{y}{b}+\frac{z}{c}=\sqrt{2}$ and $\frac{a}{x}+\frac{b}{y}+\frac{c}{z}=0$. Find
+$$\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}.$$
+% Kunci: 2
+
+% === Soal 12 | Topik: aljabar | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+Suppose $x=\frac{13}{\sqrt{19+8\sqrt{3}}}$. Find the exact value of
+$$\frac{x^4-6x^3-2x^2+18x+23}{x^2-8x+15}.$$
+% Kunci: 5
+
+% === Soal 13 | Topik: aljabar | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+Let $a_1=3$, and define $a_{n+1}=\frac{\sqrt{3}\,a_n-1}{a_n+\sqrt{3}}$ for all positive integers $n$. Find $a_{2011}$.
+% Kunci: 3
+
+% === Soal 14 | Topik: geometri | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+Let $a,b,c$ be positive real numbers such that
+$$\begin{cases}
+a^2+ab+b^2=25, \\
+b^2+bc+c^2=49, \\
+c^2+ca+a^2=64.
+\end{cases}$$
+Find $(a+b+c)^2$.
+% Kunci: 129
+
+% === Soal 15 | Topik: aljabar | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+Let $P(x)$ be a polynomial of degree 2010. Suppose $P(n)=\frac{n}{1+n}$ for all $n=0,1,2,\dots,2010$. Find $P(2012)$.
+% Kunci: 0
+
+% === Soal 16 | Topik: aljabar | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+Let $[x]$ be the greatest integer smaller than or equal to $x$. How many solutions are there to the equation $x^3-[x^3]=(x-[x])^3$ on the interval $[1,20]$?
+% Kunci: 7981
+
+% === Soal 17 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+Let $n$ be the smallest positive integer such that the sum of its digits is 2011. How many digits does $n$ have?
+% Kunci: 224
+
+% === Soal 18 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+Find the largest positive integer $n$ such that $n+10$ is a divisor of $n^3+2011$.
+% Kunci: 1001
+
+% === Soal 19 | Topik: aljabar | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+Let $a,b,c,d$ be real numbers such that
+$$\begin{cases}
+a^2+b^2+2a-4b+4=0, \\
+c^2+d^2-4c+4d+4=0.
+\end{cases}$$
+Let $m$ and $M$ be the minimum and the maximum values of $(a-c)^2+(b-d)^2$, respectively. What is $m\times M$?
+% Kunci: 256
+
+% === Soal 20 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+Suppose $x_1,x_2,\dots,x_{2011}$ are positive integers satisfying
+$$x_1+x_2+\cdots+x_{2011}=x_1x_2\cdots x_{2011}.$$
+Find the maximum value of $x_1+x_2+\cdots+x_{2011}$.
+% Kunci: 4022
+
+% === Soal 21 | Topik: aljabar | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+Suppose that a function $M(n)$, where $n$ is a positive integer, is defined by
+$$M(n)=\begin{cases}
+n-10 & \text{if } n>100, \\
+M(M(n+11)) & \text{if } n\le 100.
+\end{cases}$$
+How many solutions does the equation $M(n)=91$ have?
+% Kunci: 101
+
+% === Soal 22 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+For each positive integer $n$, define $A_n=\frac{20^n+11^n}{n!}$, where $n!=1\times 2\times\cdots\times n$. Find the value of $n$ that maximizes $A_n$.
+% Kunci: 19
+
+% === Soal 23 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+Find the number of ways to pave a $1\times 10$ block with tiles of sizes $1\times 1$, $1\times 2$ and $1\times 4$, assuming tiles of the same size are indistinguishable. (For example, the following are two distinct ways of using two tiles of size $1\times 1$, two tiles of size $1\times 2$ and one tile of size $1\times 4$. It is not necessary to use all the three kinds of tiles.)
+
+% \begin{tikzpicture}[scale=0.55]
+% \draw (0,1.2) rectangle (10,2.2);
+% \foreach \x in {1,2,4,6} {\draw (\x,1.2)--(\x,2.2);}
+% \draw (0,0) rectangle (10,1);
+% \foreach \x in {2,6,7,9} {\draw (\x,0)--(\x,1);}
+% \end{tikzpicture}
+% images: /uploads/diagrams/6e89ed87df1f8b7f7249be69e88865f0.png
+% Kunci: 230
+
+% === Soal 24 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+A $4\times 4$ Sudoku grid is filled with digits so that each column, each row, and each of the four $2\times 2$ sub-grids that composes the grid contains all of the digits from 1 to 4. For example,
+
+% \begin{tikzpicture}[scale=0.7]
+% \draw[step=1] (0,0) grid (4,4);
+% \draw[very thick] (0,0) rectangle (4,4);
+% \draw[very thick] (2,0)--(2,4) (0,2)--(4,2);
+% \node at (0.5,3.5) {4}; \node at (1.5,3.5) {3}; \node at (2.5,3.5) {1}; \node at (3.5,3.5) {2};
+% \node at (0.5,2.5) {2}; \node at (1.5,2.5) {1}; \node at (2.5,2.5) {3}; \node at (3.5,2.5) {4};
+% \node at (0.5,1.5) {1}; \node at (1.5,1.5) {2}; \node at (2.5,1.5) {4}; \node at (3.5,1.5) {3};
+% \node at (0.5,0.5) {3}; \node at (1.5,0.5) {4}; \node at (2.5,0.5) {2}; \node at (3.5,0.5) {1};
+% \end{tikzpicture}
+
+Find the total number of possible $4\times 4$ Sudoku grids.
+% images: /uploads/diagrams/834afaddd111377fcb4a044674a59d0f.png
+% Kunci: 288
+
+% === Soal 25 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+If the 13th of any particular month falls on a Friday, we call it Friday the 13th. It is known that Friday the 13th occurs at least once every calendar year. If the longest interval between two consecutive occurrences of Friday the 13th is $x$ months, find $x$.
+% Kunci: 14
+
+% === Soal 26 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+How many ways are there to put 7 identical apples into 4 identical packages so that each package has at least one apple?
+% Kunci: 3
+
+% === Soal 27 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+At a fun fair, coupons can be used to purchase food. Each coupon is worth \$5, \$8 or \$12. For example, for a \$15 purchase you can use three coupons of \$5, or use one coupon of \$5 and one coupon of \$8 and pay \$2 by cash. Suppose the prices in the fun fair are all whole dollars. What is the largest amount that you cannot purchase using only coupons?
+% Kunci: 19
+
+% === Soal 28 | Topik: aljabar | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+Find the length of the spirangle in the following diagram, where the gap between adjacent parallel lines is 1 unit.
+
+% \begin{tikzpicture}[scale=0.32]
+% \draw (-8.5,7)--(7,7)--(7,-7)--(-7,-7)--(-7,5.6)--(5.6,5.6)--(5.6,-5.6)--(-5.6,-5.6)--(-5.6,4.2)--(4.2,4.2)--(4.2,-4.2)--(-4.2,-4.2)--(-4.2,2.8);
+% \draw[dotted,thick] (-2.8,-2) -- (-2.8,1.5);
+% \draw[dotted,thick] (-4.9,-6.5) -- (-4.9,-4.3);
+% \draw (-1.5,1.5)--(1.5,1.5)--(1.5,-1.5)--(-1.5,-1.5)--(-1.5,0.3)--(0.3,0.3)--(0.3,-0.3)--(-0.3,-0.3);
+% \draw[<->] (-9.5,-7)--(-9.5,7) node[midway,left,rotate=90] {100};
+% \end{tikzpicture}
+% images: /uploads/diagrams/91742641fc1610413d60765e148ad35e.png
+% Kunci: 10201
+
+% === Soal 29 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+There are two fair dice and their sides are positive integers $a_1,\dots,a_6$ and $b_1,\dots,b_6$, respectively. After throwing them, the probability of getting a sum of $2,3,4,\dots,12$ respectively is the same as that of throwing two normal fair dice. Suppose that $a_1+\cdots+a_6<b_1+\cdots+b_6$. What is $a_1+\cdots+a_6$?
+% Kunci: 15
+
+% === Soal 30 | Topik: geometri | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+Consider a triangle $ABC$, where $AB=20$, $BC=25$ and $CA=17$. $P$ is a point on the plane. What is the minimum value of $2\times PA+3\times PB+5\times PC$?
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (A) at (2.2,3.4);
+% \coordinate (B) at (0,0);
+% \coordinate (C) at (4.4,0);
+% \coordinate (P) at (2.4,1.2);
+% \draw (A)--(B)--(C)--cycle;
+% \draw (A)--(P) (B)--(P) (C)--(P);
+% \node[above] at (A) {$A$};
+% \node[below left] at (B) {$B$};
+% \node[below right] at (C) {$C$};
+% \node[right] at (P) {$P$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/7964488a5fbd4ef354fdd5574d406597.png
+% Kunci: 109
+
+% === Soal 31 | Topik: geometri | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+Given an equilateral triangle, what is the ratio of the area of its circumscribed circle to the area of its inscribed circle?
+% Kunci: 4
+
+% === Soal 32 | Topik: geometri | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+Let $A$ and $B$ be points that lie on the parabola $y=x^2$ such that both are at a distance of $8\sqrt{2}$ units from the line $y=-x-4$. Find the square of the distance between $A$ and $B$.
+% Kunci: 98
+
+% === Soal 33 | Topik: geometri | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+In the following diagram, $ABCD$ is a square, $BD\parallel CE$ and $BE=BD$. Let $\angle E=x^\circ$. Find $x$.
+
+% \begin{tikzpicture}[scale=1.1]
+% \coordinate (A) at (0,1.4);
+% \coordinate (B) at (1.4,1.4);
+% \coordinate (D) at (0,0);
+% \coordinate (C) at (1.4,0);
+% \coordinate (E) at (3.8,2.0);
+% \draw (A)--(B)--(C)--(D)--cycle;
+% \draw (D)--(B);
+% \draw (B)--(E)--(C);
+% \node[left] at (A) {$A$};
+% \node[above] at (B) {$B$};
+% \node[below left] at (D) {$D$};
+% \node[below] at (C) {$C$};
+% \node[right] at (E) {$E$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/4f639efe763b68497e680c650954edc7.png
+% Kunci: 30
+
+% === Soal 34 | Topik: geometri | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+Consider an equilateral triangle $ABC$, where $AB=BC=CA=2011$. Let $P$ be a point inside $\triangle ABC$. Draw line segments passing through $P$ such that $DE\parallel BC$, $FG\parallel CA$ and $HI\parallel AB$. Suppose $DE:FG:HI=8:7:10$. Find $DE+FG+HI$.
+
+% \begin{tikzpicture}[scale=1.0]
+% \coordinate (A) at (0,2.6);
+% \coordinate (B) at (-2.2,-1.2);
+% \coordinate (C) at (2.2,-1.2);
+% \coordinate (P) at (0.2,-0.1);
+% \coordinate (D) at (-1.563,-0.1);
+% \coordinate (E) at (1.563,-0.1);
+% \coordinate (G) at (-0.682,1.423);
+% \coordinate (F) at (0.837,-1.2);
+% \coordinate (H) at (0.882,1.077);
+% \coordinate (I) at (-0.437,-1.2);
+% \draw (A)--(B)--(C)--cycle;
+% \draw (D)--(E);
+% \draw (G)--(F);
+% \draw (H)--(I);
+% \fill (P) circle (1.2pt);
+% \node[above] at (A) {$A$};
+% \node[below left] at (B) {$B$};
+% \node[below right] at (C) {$C$};
+% \node[left] at (D) {$D$};
+% \node[right] at (E) {$E$};
+% \node[left] at (G) {$G$};
+% \node[below] at (F) {$F$};
+% \node[right] at (H) {$H$};
+% \node[below] at (I) {$I$};
+% \node[right] at (P) {$P$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/37897c402a33a19c50b39d96c9e5012c.png
+% Kunci: 4022
+
+% === Soal 35 | Topik: geometri | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+In the following diagram, $AB\perp BC$. $D$ and $E$ are points on segments $AB$ and $BC$ respectively, such that $BA+AE=BD+DC$. It is known that $AD=2$, $BE=3$ and $EC=4$. Find $BA+AE$.
+
+% \begin{tikzpicture}[scale=0.8]
+% \coordinate (B) at (0,0);
+% \coordinate (A) at (0,4.2);
+% \coordinate (C) at (7,0);
+% \coordinate (D) at (0,2.3);
+% \coordinate (E) at (4.8,0);
+% \draw (A)--(B)--(C);
+% \draw (A)--(E);
+% \draw (D)--(C);
+% \draw (0.35,0)--(0.35,0.35)--(0,0.35);
+% \node[above left] at (A) {$A$};
+% \node[left] at (D) {$D$};
+% \node[below left] at (B) {$B$};
+% \node[below] at (E) {$E$};
+% \node[right] at (C) {$C$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/54cb1b06bb9fffe730b25dd35ef23547.png
+% Kunci: 10

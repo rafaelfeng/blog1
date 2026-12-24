@@ -1,0 +1,47 @@
+% ---
+% id: smo-junior-round-1-2010-smp-round-1-26
+% status: tinjau
+% sumber:
+%   label: SMO Junior Round 1 2010 SMP Round 1/26
+%   kompetisi: SMO Junior Round 1
+%   tahun: 2010
+%   jenjang: SMP
+%   babak: Round 1
+%   nomor: '26'
+%   negara: Singapore
+%   bidang: ge
+%   atribusi: SMO Junior Round 1 2010 SMP Round 1
+%   asal: masuk/2026-12-24-smo-junior-round-1-2010-smp-round-1-t7j9/Singapore_Mathematical_Olympiad_(SMO)_2010_Junior_Section,_Round_1.txt
+%   ditambahkan: '2026-12-24'
+% klasifikasi:
+%   bahasa: en
+% jawaban: '3350'
+% asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2010-smp-round-1-t7j9/asli/smo-junior-round-1-2010-smp-round-1-26.txt
+% ---
+\begin{problem}
+Let $AA'$ and $BB'$ be two line segments which are perpendicular to $A'B'$. The lengths of $AA'$,
+$BB'$ and $A'B'$ are 680, 2000 and 2010 respectively. Find the minimal length of $AX + XB$
+where $X$ is a point between $A'$ and $B'$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\coordinate (Ap) at (0,0);
+\coordinate (Bp) at (6,0);
+\coordinate (A) at (0,2);
+\coordinate (B) at (6,5.5);
+\coordinate (X) at (2.2,0);
+\draw (Ap) -- (A) -- (X) -- (B) -- (Bp);
+\draw (Ap) -- (Bp);
+\draw (0,0.25) -- (0.25,0.25) -- (0.25,0);
+\draw (5.75,0) -- (5.75,0.25) -- (6,0.25);
+\node[above left] at (A) {$A$};
+\node[above right] at (B) {$B$};
+\node[below left] at (Ap) {$A'$};
+\node[below right] at (Bp) {$B'$};
+\node[above right] at (X) {$X$};
+\draw[<->] (-0.5,0) -- (-0.5,2) node[midway, left, rotate=90] {680};
+\draw[<->] (0,-0.5) -- (6,-0.5) node[midway, below] {2010};
+\draw[<->] (6.5,0) -- (6.5,5.5) node[midway, right, rotate=-90] {2000};
+\end{tikzpicture}
+\end{center}
+\end{problem}

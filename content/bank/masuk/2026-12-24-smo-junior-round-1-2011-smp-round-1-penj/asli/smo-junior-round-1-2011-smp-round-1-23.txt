@@ -1,0 +1,11 @@
+% === Soal 23 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2011 | Tipe: fillinblank ===
+Find the number of ways to pave a $1\times 10$ block with tiles of sizes $1\times 1$, $1\times 2$ and $1\times 4$, assuming tiles of the same size are indistinguishable. (For example, the following are two distinct ways of using two tiles of size $1\times 1$, two tiles of size $1\times 2$ and one tile of size $1\times 4$. It is not necessary to use all the three kinds of tiles.)
+
+% \begin{tikzpicture}[scale=0.55]
+% \draw (0,1.2) rectangle (10,2.2);
+% \foreach \x in {1,2,4,6} {\draw (\x,1.2)--(\x,2.2);}
+% \draw (0,0) rectangle (10,1);
+% \foreach \x in {2,6,7,9} {\draw (\x,0)--(\x,1);}
+% \end{tikzpicture}
+% images: /uploads/diagrams/6e89ed87df1f8b7f7249be69e88865f0.png
+% Kunci: 230

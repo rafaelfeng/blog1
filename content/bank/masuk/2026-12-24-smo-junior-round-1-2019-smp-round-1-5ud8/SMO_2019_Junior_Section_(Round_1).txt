@@ -1,0 +1,332 @@
+% Judul  : SMO 2019 Junior Section (Round 1)
+% Bundle : Singapore / Junior Round 1
+% Set ID : smo-2019-junior-section-round-1-ygynup
+% Desk   : SMO: Singapore Mathematical Olympiad, diselenggarakan Singapore Mathematical Society. Bagian Junior, babak 1.
+% Item   : 25
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: SMO Junior Round 1 2019 | Tipe: mcq ===
+Which of the five numbers $2^{30}$, $3^{19}$, $4^{14}$, $6^{12}$ and $9^{10}$ has the largest value?
+(A) $2^{30}$
+(B) $3^{19}$
+(C) $4^{14}$
+(D) $6^{12}$
+(E) $9^{10}$
+% Kunci: E
+
+% === Soal 2 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2019 | Tipe: mcq ===
+In a strange island, there are only two types of inhabitants: truth-tellers who only tell the truth and liars who only tell lies. One day, you meet two such inhabitants $A$ and $B$. $A$ said: ``Exactly one of us is a truth-teller.'' $B$ kept silent. Which of the following must be true?
+(A) Both $A$ and $B$ are truth-tellers
+(B) Both $A$ and $B$ are liars
+(C) $A$ is a truth-teller and $B$ is a liar
+(D) $A$ is a liar and $B$ is a truth-teller
+(E) Not enough information to decide
+% Kunci: E
+
+% === Soal 3 | Topik: aljabar | Sumber: SMO Junior Round 1 2019 | Tipe: mcq ===
+If $x - \dfrac{1}{x} = 3$, what is the value of $\dfrac{21}{2} - \dfrac{3}{6}x^2 + \dfrac{3}{2}x$?
+(A) $6$
+(B) $7$
+(C) $8$
+(D) $9$
+(E) $10$
+% Kunci: E
+
+% === Soal 4 | Topik: aljabar | Sumber: SMO Junior Round 1 2019 | Tipe: mcq ===
+Let $x$, $y$ and $z$ be positive integers satisfying
+\[x^2 + y^2 + z^2 = 2(xy + 1) \quad \text{and} \quad x + y + z = 2022.\]
+If $x_1$ and $x_2$ are two distinct solutions for $x$, what is the value of $x_1 + x_2$?
+(A) $2019$
+(B) $2020$
+(C) $2021$
+(D) $2022$
+(E) $2023$
+% Kunci: C
+
+% === Soal 5 | Topik: geometri | Sumber: SMO Junior Round 1 2019 | Tipe: mcq ===
+In a quadrilateral $ABCD$, the diagonals $AC$ and $BD$ intersect at the point $O$. Suppose that $\angle BAD + \angle ACB = 180^{\circ}$, $|BC| = 3$, $|AD| = 4$, $|AC| = 5$ and $|AB| = 6$. What is the value of $\dfrac{|OD|}{|OB|}$?
+(A) $\dfrac{2}{3}$
+(B) $\dfrac{8}{9}$
+(C) $\dfrac{9}{10}$
+(D) $\dfrac{10}{9}$
+(E) $\dfrac{9}{8}$ 
+
+% \begin{tikzpicture}[thick]
+% \draw (0,0) -- (6,0) -- (4.5,3) -- (0.5,4) -- cycle;
+% \draw (0,0) -- (4.5,3);
+% \draw (6,0) -- (0.5,4);
+% \fill (0,0) circle (2.5pt);
+% \fill (6,0) circle (2.5pt);
+% \fill (4.5,3) circle (2.5pt);
+% \fill (0.5,4) circle (2.5pt);
+% \fill (3.13,2.09) circle (2.5pt);
+% \node at (-0.3,-0.3) {$A$};
+% \node at (6.3,-0.3) {$B$};
+% \node at (4.85,3.05) {$C$};
+% \node at (0.5,4.35) {$D$};
+% \node at (3.13,2.45) {$O$};
+% \node at (-0.2,2) {$4$};
+% \node at (3,-0.4) {$6$};
+% \node at (5.65,1.5) {$3$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/0a11e288b50a2b4e3b1b942b7c868d2c.png
+% Kunci: D
+
+% === Soal 6 | Topik: geometri | Sumber: SMO Junior Round 1 2019 | Tipe: fillinblank ===
+In the following diagram, all lines are straight. What is the value (in $^{\circ}$) of
+\[\angle a + \angle b + \angle c + \angle d + \angle e + \angle f + \angle g + \angle h + \angle i + \angle j?\]
+
+% \begin{tikzpicture}[scale=0.8, thick]
+% \foreach \k/\m/\n in {0/h/g,1/f/e,2/d/c,3/a/b,4/i/j} {
+%   \begin{scope}[rotate={-72*\k}]
+%     \draw (-1.854,2.647) -- (3.090,-0.945);
+%     \draw (-1.854,2.647) -- (1.854,2.647);
+%     \fill (-1.854,2.647) -- ++(-36:0.32) arc (-36:0:0.32) -- cycle;
+%     \fill (1.854,2.647) -- ++(180:0.32) arc (180:216:0.32) -- cycle;
+%     \node at (-1.26,2.46) {$\m$};
+%     \node at (1.26,2.46) {$\n$};
+%   \end{scope}
+% }
+% \end{tikzpicture}
+% images: /uploads/diagrams/6482ba0f42aeebcab47b5c53e8f94a70.png
+% Kunci: 360
+
+% === Soal 7 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2019 | Tipe: fillinblank ===
+Let $x$ be a positive integer. Suppose that the highest common factor of $x$ and $80$ is $40$ and the highest common factor of $x$ and $252$ is $12$. What is the minimum value of $x$?
+% Kunci: 120
+
+% === Soal 8 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2019 | Tipe: fillinblank ===
+Suppose that $m$ and $n$ are positive integers where $\dfrac{100m}{n}$ is a perfect cube greater than $1$. What is the minimum value of $m + n$?
+% Kunci: 27
+
+% === Soal 9 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2019 | Tipe: fillinblank ===
+What is the largest possible two-digit positive integer that is $18$ more than the product of its two digits?
+% Kunci: 99
+
+% === Soal 10 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2019 | Tipe: fillinblank ===
+A teacher spent \$77 to purchase $25$ gifts for her class. There were three different types with respective unit prices \$2, \$4, and \$5. If she bought more than three gifts of each type, how many of the \$2 gifts did she buy?
+% Kunci: 14
+
+% === Soal 11 | Topik: geometri | Sumber: SMO Junior Round 1 2019 | Tipe: fillinblank ===
+In the following diagram, $ABCD$ is a rectangle with $|AB| = 4$ and $|BC| = 6$. Points $E$ and $F$ lie on the sides $BC$ and $AD$ respectively such that $|BE| = |FD| = 2$. Points $G$ and $H$ lie on the sides $AB$ and $CD$ respectively such that $|AG| = |CH| = 1$. Suppose $P$ lies on $EF$, such that the quadrilateral $BGPE$ has area $5$. What is the area of the quadrilateral $FDHP$?
+
+% \begin{tikzpicture}[thick]
+% \fill (0,4) -- (0,1) -- (3,2) -- (2,4) -- cycle;
+% \fill (4,0) -- (6,0) -- (6,3) -- (3,2) -- cycle;
+% \draw (0,0) rectangle (6,4);
+% \draw (2,4) -- (4,0);
+% \draw (0,1) -- (3,2) -- (4,0);
+% \draw (3,2) -- (6,3);
+% \fill (0,0) circle (2pt);
+% \fill (0,4) circle (2pt);
+% \fill (6,4) circle (2pt);
+% \fill (6,0) circle (2pt);
+% \fill (2,4) circle (2pt);
+% \fill (4,0) circle (2pt);
+% \fill (0,1) circle (2pt);
+% \fill (6,3) circle (2pt);
+% \fill (3,2) circle (2pt);
+% \node at (-0.3,-0.25) {$A$};
+% \node at (-0.3,4.25) {$B$};
+% \node at (6.3,4.25) {$C$};
+% \node at (6.3,-0.25) {$D$};
+% \node at (2,4.35) {$E$};
+% \node at (4,-0.35) {$F$};
+% \node at (-0.35,1) {$G$};
+% \node at (6.35,3) {$H$};
+% \node at (2.68,2.32) {$P$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/8fb1e4419b54b592f15162c3c76ab475.png
+% Kunci: 8
+
+% === Soal 12 | Topik: aljabar | Sumber: SMO Junior Round 1 2019 | Tipe: fillinblank ===
+Two boxes $A$ and $B$ contain an equal number of toys. If one of the toys, with value \$5, is transferred from $A$ to $B$, the average value of the toys in box $A$ will decrease by \$1, while the average value of the toys in box $B$ will increase by \$1. Suppose every toy has a positive value, what is the total value (in \$) of the toys in the two boxes?
+% Kunci: 12
+
+% === Soal 13 | Topik: geometri | Sumber: SMO Junior Round 1 2019 | Tipe: fillinblank ===
+In the following diagram, $ABCD$, $ACFE$ and $ECHG$ are all rectangles. If $|AB| = 6$ and $|BC| = 8$, what is area of the rectangle $ECHG$?
+
+% \begin{tikzpicture}[scale=0.55, thick]
+% \draw (0,0) -- (0,6) -- (8,6) -- (8,0) -- cycle;
+% \draw (0,0) -- (8,6) -- (9.8,3.6) -- (1.8,-2.4) -- cycle;
+% \draw (1.8,-2.4) -- (8,6) -- (10.01,4.52) -- (3.81,-3.89) -- cycle;
+% \fill (0,0) circle (3pt);
+% \fill (0,6) circle (3pt);
+% \fill (8,6) circle (3pt);
+% \fill (8,0) circle (3pt);
+% \fill (1.8,-2.4) circle (3pt);
+% \fill (9.8,3.6) circle (3pt);
+% \fill (3.81,-3.89) circle (3pt);
+% \fill (10.01,4.52) circle (3pt);
+% \node at (-0.5,-0.5) {$A$};
+% \node at (-0.5,6.5) {$B$};
+% \node at (8,6.7) {$C$};
+% \node at (8.6,-0.2) {$D$};
+% \node at (1.1,-3.1) {$E$};
+% \node at (10.5,3.3) {$F$};
+% \node at (3.81,-4.7) {$G$};
+% \node at (10.8,4.7) {$H$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/eb99eaf19ffbf125b74f55892eeaaf99.png
+% Kunci: 48
+
+% === Soal 14 | Topik: aljabar | Sumber: SMO Junior Round 1 2019 | Tipe: fillinblank ===
+What is the value of $\sqrt{199^2 + 800}$?
+% Kunci: 201
+
+% === Soal 15 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2019 | Tipe: fillinblank ===
+A student wrote the following $99$ numbers on the board:
+\[1, -2, 3, -4, 5, -6, \ldots, -98, 99.\]
+She arbitrarily picked two of these numbers, say $a$ and $b$, and replaced them by the sum $a + b$. For example, if she had picked $37$ and $-24$, she would erase those two numbers and add the number $13$ to the board. Suppose that she repeated the process, and after $98$ replacements, there was one number left on the board. What is the largest possible value of this number?
+% Kunci: 50
+
+% === Soal 16 | Topik: aljabar | Sumber: SMO Junior Round 1 2019 | Tipe: fillinblank ===
+If the equation $\dfrac{x - 1}{x - 5} = \dfrac{m}{10 - 2x}$ has no solutions in $x$, what is the value of $|m|$?
+% Kunci: 8
+
+% === Soal 17 | Topik: aljabar | Sumber: SMO Junior Round 1 2019 | Tipe: fillinblank ===
+If
+\[S = \frac{1 + 3 + 5 + \cdots + 2019}{2 + 4 + 6 + \cdots + 2020},\]
+what is the value of $1011S$?
+% Kunci: 1010
+
+% === Soal 18 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2019 | Tipe: fillinblank ===
+A five-digit positive integer $x$ has the following properties:
+\begin{itemize}
+\item[(i)] $x$ has distinct digits which are from $\{1, 2, 3, 4, 5\}$;
+\item[(ii)] $x > 23456$.
+\end{itemize}
+How many possible values can $x$ take?
+% Kunci: 86
+
+% === Soal 19 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2019 | Tipe: fillinblank ===
+In the figure below, each distinct letter represents a unique digit such that the arithmetic holds. What digit does the letter L represent?
+\[
+\begin{array}{cccc}
+ & M & A & P \\
+\times & & H & I \\ \hline
+ & S & I & P \\
+H & I & P & \\ \hline
+C & L & A & P
+\end{array}
+\]
+% Kunci: 6
+
+% === Soal 20 | Topik: geometri | Sumber: SMO Junior Round 1 2019 | Tipe: fillinblank ===
+If $x$ is a nonnegative real number, find the minimum value of
+\[\sqrt{x^2 + 4} + \sqrt{x^2 - 24x + 153}.\]
+% Kunci: 13
+
+% === Soal 21 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2019 | Tipe: fillinblank ===
+A positive integer is said to be ``twelvish'' if the sum of digits in its decimal representation is equal to $12$. For example, the first four twelvish integers are $39$, $48$, $57$ and $66$. What is the total number of twelvish integers between $1$ and $999$?
+% Kunci: 73
+
+% === Soal 22 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2019 | Tipe: fillinblank ===
+Two secondary one and $m$ secondary two students took part in a round-robin chess tournament. In other words, each student played with every other student exactly once. For each match, the winner receives $3$ points and the loser $0$ points. If a match ends in a draw, both contestants receive $1$ point each. If the total number of points received by all students was $130$, and the number of matches that ended in a draw was less than half of the total number of matches played, what is the value of $m$?
+% Kunci: 8
+
+% === Soal 23 | Topik: geometri | Sumber: SMO Junior Round 1 2019 | Tipe: fillinblank ===
+$ABCD$ is a square sheet of paper with sides of length $6$. The paper is folded along a crease line $EF$ so that points $A$ and $B$ now lie on $A'$ and $B'$ respectively as indicated in the diagram. If $H$ is the intersection of $A'B'$ and $BC$, what is the perimeter of the triangle $A'CH$?
+
+% \begin{tikzpicture}[scale=0.85, thick]
+% \draw (0,6) -- (0,3);
+% \draw (0,3) -- (6,2.7);
+% \draw (6,2.7) -- (6.27,5.39);
+% \draw (0.3,6) -- (6.27,5.39);
+% \draw (0.3,6) -- (0,3);
+% \draw (0,6) -- (6,6) -- (6,5.42);
+% \draw[dashed] (0,3) -- (0,0) -- (6,0) -- (6,2.7);
+% \fill (0,0) circle (2pt);
+% \fill (6,0) circle (2pt);
+% \fill (6,6) circle (2pt);
+% \fill (0,6) circle (2pt);
+% \fill (0,3) circle (2pt);
+% \fill (6,2.7) circle (2pt);
+% \fill (0.3,6) circle (2pt);
+% \fill (6.27,5.39) circle (2pt);
+% \fill (6,5.42) circle (2pt);
+% \node at (-0.3,-0.3) {$A$};
+% \node at (6.3,-0.3) {$B$};
+% \node at (6.3,6.3) {$C$};
+% \node at (-0.3,6.3) {$D$};
+% \node at (-0.35,3) {$E$};
+% \node at (6.4,2.45) {$F$};
+% \node at (0.3,6.4) {$A'$};
+% \node at (6.7,5.25) {$B'$};
+% \node at (5.6,5.7) {$H$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/bbc267bc0d8ee96c7fbcb96d5f4cb586.png
+% Kunci: 12
+
+% === Soal 24 | Topik: geometri | Sumber: SMO Junior Round 1 2019 | Tipe: fillinblank ===
+In the following diagram, $\angle BED = 30^{\circ}$ and $\angle DBE = 15^{\circ}$. If $|CD| = |DE|$, what is the value of $x$?
+
+% \begin{tikzpicture}[thick]
+% \draw (0,0) -- (1.83,1.83) -- (5,0) -- cycle;
+% \draw (0,0) -- (3.415,0.915);
+% \fill (0,0) -- ++(0:0.55) arc (0:15:0.55) -- cycle;
+% \fill (5,0) -- ++(150:0.5) arc (150:180:0.5) -- cycle;
+% \fill (1.83,1.83) -- ++(225:0.4) arc (225:330:0.4) -- cycle;
+% \draw (2.606,1.244) -- (2.726,1.452);
+% \draw (2.520,1.294) -- (2.640,1.502);
+% \draw (4.191,0.329) -- (4.311,0.537);
+% \draw (4.105,0.379) -- (4.225,0.587);
+% \draw (1.677,0.342) -- (1.739,0.574);
+% \fill (0,0) circle (2.5pt);
+% \fill (5,0) circle (2.5pt);
+% \fill (1.83,1.83) circle (2.5pt);
+% \fill (3.415,0.915) circle (2.5pt);
+% \node at (-0.3,-0.25) {$B$};
+% \node at (5.3,-0.25) {$E$};
+% \node at (1.83,2.2) {$C$};
+% \node at (3.5,1.32) {$D$};
+% \node at (1.2,0.32) {$15^{\circ}$};
+% \node at (4.0,0.3) {$30^{\circ}$};
+% \node at (1.93,1.02) {$x^{\circ}$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/64217ad70cfeca72a2d8812e76a3f605.png
+% Kunci: 105
+
+% === Soal 25 | Topik: geometri | Sumber: SMO Junior Round 1 2019 | Tipe: fillinblank ===
+In the following diagram, $P_1, P_2, \ldots, P_8$ are points on $\triangle ABC$ such that
+\[|AP_1| = |AP_8| = |P_iP_{i+1}|, \quad \text{for all } i = 1, 2, \ldots, 7.\]
+What is the value (in $^{\circ}$) of $\angle BAC$?
+
+% \begin{tikzpicture}[scale=0.8, thick]
+% \draw (0,0) -- (10,0) -- (9.5,4.5) -- cycle;
+% \draw (1.6,0) -- (3.07,1.46) -- (6.4,0) -- (4.88,2.31) -- (7.6,0) -- (4.16,1.97) -- (4.6,0) -- (1.99,0.94);
+% \fill (0,0) -- ++(0:0.55) arc (0:25.35:0.55) -- cycle;
+% \draw (0.8,-0.12) -- (0.8,0.12);
+% \draw (0.944,0.362) -- (1.046,0.579);
+% \draw (2.250,0.645) -- (2.420,0.815);
+% \draw (4.687,0.620) -- (4.783,0.840);
+% \draw (5.540,1.089) -- (5.740,1.221);
+% \draw (6.162,1.063) -- (6.318,1.247);
+% \draw (5.820,0.881) -- (5.940,1.089);
+% \draw (4.263,0.959) -- (4.497,1.011);
+% \draw (3.254,0.357) -- (3.336,0.583);
+% \fill (0,0) circle (2pt);
+% \fill (10,0) circle (2pt);
+% \fill (9.5,4.5) circle (2pt);
+% \fill (1.6,0) circle (2pt);
+% \fill (4.6,0) circle (2pt);
+% \fill (6.4,0) circle (2pt);
+% \fill (7.6,0) circle (2pt);
+% \fill (1.99,0.94) circle (2pt);
+% \fill (3.07,1.46) circle (2pt);
+% \fill (4.16,1.97) circle (2pt);
+% \fill (4.88,2.31) circle (2pt);
+% \node at (-0.4,0) {$A$};
+% \node at (10.35,0) {$C$};
+% \node at (9.5,4.85) {$B$};
+% \node at (1.6,-0.4) {$P_1$};
+% \node at (4.6,-0.4) {$P_7$};
+% \node at (6.4,-0.4) {$P_3$};
+% \node at (7.6,-0.4) {$P_5$};
+% \node at (1.72,1.22) {$P_8$};
+% \node at (2.82,1.76) {$P_2$};
+% \node at (3.92,2.3) {$P_6$};
+% \node at (4.66,2.62) {$P_4$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/1b19f5358092f1036c1923ef83545c4d.png
+% Kunci: 20

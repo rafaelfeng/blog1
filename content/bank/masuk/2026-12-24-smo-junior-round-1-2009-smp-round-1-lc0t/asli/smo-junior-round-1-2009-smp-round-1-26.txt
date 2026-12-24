@@ -1,0 +1,27 @@
+% === Soal 26 | Topik: geometri | Sumber: SMO Junior Round 1 2009 | Tipe: fillinblank ===
+In the diagram, $OAB$ is a triangle with $\angle AOB = 90^\circ$ and $OB = 13$ cm. $P$ \& $Q$ are 2 points on $AB$ such that $26AP = 22PQ = 11QB$. If the vertical height of $PQ$ is 4 cm, find the area of the triangle $OPQ$ in cm$^2$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.55]
+% \coordinate (O) at (0,0);
+% \coordinate (B) at (13,0);
+% \coordinate (A) at (0,10);
+% \coordinate (P) at (2.86,7.8);
+% \coordinate (Q) at (6.24,5.2);
+% \draw (O) -- (B) -- (A) -- cycle;
+% \draw (0.5,0) |- (0,0.5);
+% \draw[dashed] (P) -- (9,7.8);
+% \draw[dashed] (Q) -- (9,5.2);
+% \draw[<->,>=stealth] (9,5.2) -- (9,7.8);
+% \fill (P) circle (0.08);
+% \fill (Q) circle (0.08);
+% \node[below left] at (O) {$O$};
+% \node[below right] at (B) {$B$};
+% \node[above] at (A) {$A$};
+% \node[above] at (P) {$P$};
+% \node[above] at (Q) {$Q$};
+% \node[right] at (9,6.5) {4 cm};
+% \node[below] at (6.5,0) {13 cm};
+% \end{tikzpicture}
+% images: /uploads/diagrams/4561382f444c7047c9c5b5298a62dcab.png
+% Kunci: 26

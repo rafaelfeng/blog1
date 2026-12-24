@@ -1,0 +1,47 @@
+% ---
+% id: smo-junior-round-1-2007-smp-round-1-8
+% status: tinjau
+% sumber:
+%   label: SMO Junior Round 1 2007 SMP Round 1/8
+%   kompetisi: SMO Junior Round 1
+%   tahun: 2007
+%   jenjang: SMP
+%   babak: Round 1
+%   nomor: '8'
+%   negara: Singapore
+%   bidang: ge
+%   atribusi: SMO Junior Round 1 2007 SMP Round 1
+%   asal: masuk/2026-12-24-smo-junior-round-1-2007-smp-round-1-7v8i/SMO_2007_Junior_Section_Round_1.txt
+%   ditambahkan: '2026-12-24'
+% klasifikasi:
+%   bahasa: en
+% jawaban: B
+% asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2007-smp-round-1-7v8i/asli/smo-junior-round-1-2007-smp-round-1-8.txt
+% ---
+\begin{problem}
+In the following right-angled triangle $ABC$, $AC = BC = 1$ and $DEF$ is an arc of a circle with center $A$. Suppose the shaded areas $BDE$ and $CEF$ are equal and $AD = \dfrac{x}{\sqrt{\pi}}$. What is the value of $x$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\coordinate (A) at (0,4);
+\coordinate (C) at (0,0);
+\coordinate (B) at (-3,0);
+\coordinate (D) at (-2.76,0.32);
+\coordinate (E) at (-2.272,0);
+\coordinate (F) at (0,-0.6);
+\draw (A) -- (C) -- (B) -- cycle;
+\draw (0,0) rectangle (-0.25,0.25);
+\draw (A) ++(215:4.6) arc (215:292:4.6);
+\fill[pattern=north east lines] (B) -- (D) arc (233.13:240.42:4.6) -- cycle;
+\fill[pattern=north east lines] (E) -- (C) -- (F) arc (270:240.42:4.6) -- cycle;
+\node[above right] at (A) {$A$};
+\node[right] at (C) {$C$};
+\node[below] at (B) {$B$};
+\node[above left] at (D) {$D$};
+\node[above] at (E) {$E$};
+\node[below right] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$1$}{$2$}{$3$}{$4$}{$5$.}
+\end{problem}

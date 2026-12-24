@@ -1,0 +1,49 @@
+% ---
+% id: smo-junior-round-1-2009-smp-round-1-2
+% status: tinjau
+% sumber:
+%   label: SMO Junior Round 1 2009 SMP Round 1/2
+%   kompetisi: SMO Junior Round 1
+%   tahun: 2009
+%   jenjang: SMP
+%   babak: Round 1
+%   nomor: '2'
+%   negara: Singapore
+%   bidang: ge
+%   atribusi: SMO Junior Round 1 2009 SMP Round 1
+%   asal: masuk/2026-12-24-smo-junior-round-1-2009-smp-round-1-lc0t/SMO_2009_Junior_Section_Round_1.txt
+%   ditambahkan: '2026-12-24'
+% klasifikasi:
+%   bahasa: en
+% jawaban: A
+% asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2009-smp-round-1-lc0t/asli/smo-junior-round-1-2009-smp-round-1-2.txt
+% ---
+\begin{problem}
+In the diagram below, the radius of quadrant $OAD$ is 4 and the radius of quadrant $OBC$ is 8. Given that $\angle COD = 30^\circ$, find the area of the shaded region $ABCD$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+\coordinate (O) at (0,0);
+\coordinate (C) at (0,8);
+\coordinate (B) at (8,0);
+\coordinate (D) at (2,3.464);
+\coordinate (A) at (3.464,-2);
+\fill[pattern=north east lines] (A) -- (B) arc (0:90:8) -- (D) arc (60:-30:4) -- cycle;
+\draw (O) -- (C);
+\draw (O) -- (B);
+\draw (O) -- (D);
+\draw (O) -- (A);
+\draw (A) -- (B);
+\draw (C) -- (D);
+\draw (B) arc (0:90:8);
+\draw (D) arc (60:-30:4);
+\node[below left] at (O) {$O$};
+\node[above left] at (C) {$C$};
+\node[right] at (B) {$B$};
+\node[left] at (D) {$D$};
+\node[below] at (A) {$A$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$12\pi$}{$13\pi$}{$15\pi$}{$16\pi$}{none of the above}
+\end{problem}

@@ -1,0 +1,26 @@
+% === Soal 18 | Topik: geometri | Sumber: SMO Junior Round 1 2018 | Tipe: fillinblank ===
+In the following diagram, $\triangle AOB$ is an isosceles right-angled triangle with $OA = OB = 40$. Point $D$ lies on the side $OB$ such that $OD : DB = 3 : 1$. Point $E$ is a point on $AD$ such that $OE$ is perpendicular to $AD$ and $OE$ extended meets $AB$ at $C$. If $[OAC]$ denotes the area of $\triangle OAC$, find the value of $7[OAC]$.
+
+% \begin{tikzpicture}[scale=0.9]
+% \tkzDefPoint(0,0){O}
+% \tkzDefPoint(0,4){B}
+% \tkzDefPoint(4,0){A}
+% \tkzDefPoint(0,3){D}
+% \tkzDefPoint(1.44,1.92){E}
+% \tkzDefPoint(1.714,2.286){C}
+% \fill[gray!30] (0,0) -- (4,0) -- (1.714,2.286) -- cycle;
+% \tkzDrawPolygon[thick](O,B,A)
+% \tkzDrawSegment[thick](A,D)
+% \tkzDrawSegment[thick](O,C)
+% \tkzMarkRightAngle(A,O,B)
+% \tkzMarkRightAngle(O,E,A)
+% \tkzDrawPoints[fill=black,size=4](O,B,A,D)
+% \tkzLabelPoint[below left](O){$O$}
+% \tkzLabelPoint[above](B){$B$}
+% \tkzLabelPoint[right](A){$A$}
+% \tkzLabelPoint[left](D){$D$}
+% \tkzLabelPoint[above right](C){$C$}
+% \tkzLabelPoint[below left](E){$E$}
+% \end{tikzpicture}
+% images: /uploads/diagrams/d21857c5e63884af20f9256e41d5db89.png
+% Kunci: 3200

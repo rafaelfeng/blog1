@@ -1,0 +1,345 @@
+% Judul  : SMO 2012 Junior Section (First Round)
+% Bundle : Singapore / Junior Round 1
+% Set ID : smo-2012-junior-section-first-round-cwj1c0
+% Desk   : SMO: Singapore Mathematical Olympiad, diselenggarakan Singapore Mathematical Society. Bagian Junior, babak 1.
+% Item   : 35
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: SMO Junior Round 1 2012 | Tipe: mcq ===
+Let $\alpha$ and $\beta$ be the roots of the quadratic equation $x^2 + 2bx + b = 1$. The smallest possible value of $(\alpha - \beta)^2$ is
+(A) $0$;
+(B) $1$;
+(C) $2$;
+(D) $3$;
+(E) $4$.
+% Kunci: D
+
+% === Soal 2 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2012 | Tipe: mcq ===
+It is known that $n^{2012} + n^{2010}$ is divisible by $10$ for some positive integer $n$. Which of the following numbers is not a possible value for $n$?
+(A) $2$;
+(B) $13$;
+(C) $35$;
+(D) $47$;
+(E) $59$.
+% Kunci: E
+
+% === Soal 3 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2012 | Tipe: mcq ===
+Using the vertices of a cube as vertices, how many triangular pyramid can you form?
+(A) $54$;
+(B) $58$;
+(C) $60$;
+(D) $64$;
+(E) $70$.
+% Kunci: B
+
+% === Soal 4 | Topik: geometri | Sumber: SMO Junior Round 1 2012 | Tipe: mcq ===
+$AB$ is a chord of a circle with centre $O$. $CD$ is the diameter perpendicular to the chord $AB$, with $AB$ closer to $C$ than to $D$. Given that $\angle AOB = 90^{\circ}$, then the quotient
+\[
+\frac{\text{area of } \triangle ABC}{\text{area of } \triangle AOD} = \_\_\_.
+\]
+(A) $\sqrt{2} - 1$;
+(B) $2 - \sqrt{2}$;
+(C) $\dfrac{\sqrt{2}}{2}$;
+(D) $\dfrac{1 + \sqrt{2}}{2}$;
+(E) $\dfrac{1}{2}$.
+% Kunci: B
+
+% === Soal 5 | Topik: geometri | Sumber: SMO Junior Round 1 2012 | Tipe: mcq ===
+The diagram below shows that $ABCD$ is a parallelogram and both $AE$ and $BE$ are straight lines. Let $F$ and $G$ be the intersections of $BE$ with $CD$ and $AC$ respectively. Given that $BG = EF$, find the quotient $\dfrac{DE}{AE}$.
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (A) at (0,4);
+% \coordinate (B) at (4,4);
+% \coordinate (D) at (-1,1);
+% \coordinate (C) at (3,1);
+% \coordinate (E) at (-1.67,-1);
+% \coordinate (F) at (0.6,1);
+% \coordinate (G) at (1.875,2.125);
+% \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw[thick] (A) -- (E);
+% \draw[thick] (B) -- (E);
+% \draw[thick] (A) -- (C);
+% \node[above] at (A) {$A$};
+% \node[above] at (B) {$B$};
+% \node[left] at (D) {$D$};
+% \node[right] at (C) {$C$};
+% \node[left] at (E) {$E$};
+% \node[above] at (F) {$F$};
+% \node[above right] at (G) {$G$};
+% \end{tikzpicture}
+(A) $\dfrac{3 - \sqrt{5}}{2}$;
+(B) $\dfrac{3 - \sqrt{6}}{2}$;
+(C) $\dfrac{3 - \sqrt{6}}{4}$;
+(D) $\dfrac{3 - \sqrt{7}}{2}$;
+(E) $\dfrac{3 - \sqrt{7}}{4}$.
+% images: /uploads/diagrams/6b738be1f138c50f3c0063f269968909.png
+% Kunci: A
+
+% === Soal 6 | Topik: geometri | Sumber: SMO Junior Round 1 2012 | Tipe: mcq ===
+Four circles each of radius $x$ and a square are arranged within a circle of radius $8$ as shown in the following figure.
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (O) at (0,0);
+% \draw[thick] (O) circle (3);
+% \draw[thick] (-1.5,-1.5) rectangle (1.5,1.5);
+% \fill (O) circle (1.5pt);
+% \draw (O) -- (2.12,2.12);
+% \node at (1.35,1.7) {\small $8$};
+% \foreach \a in {90,0,-90,180} {
+%   \draw[thick] (\a:2.42) circle (0.58);
+%   \fill (\a:2.42) circle (1.5pt);
+%   \draw[<->] (\a:2.42) -- (\a:1.9);
+%   \node at (\a:2.16) {\small $x$};
+% }
+% \end{tikzpicture}
+
+What is the range of $x$?
+(A) $0 < x < 4$;
+(B) $0 < x < 8(\sqrt{2} + 1)$;
+(C) $4 - 2\sqrt{2} < x < 4$;
+(D) $4 - 2\sqrt{2} < x < 8(\sqrt{2} - 1)$;
+(E) $4 - \sqrt{2} < x < 4(\sqrt{2} + 1)$.
+% images: /uploads/diagrams/c6489259433182b6848b2545f23fa037.png
+% Kunci: D
+
+% === Soal 7 | Topik: geometri | Sumber: SMO Junior Round 1 2012 | Tipe: mcq ===
+Adam has a triangular field $ABC$ with $AB = 5$, $BC = 8$ and $CA = 11$. He intends to separate the field into two parts by building a straight fence from $A$ to a point $D$ on side $BC$ such that $AD$ bisects $\angle BAC$. Find the area of the part of the field $ABD$.
+(A) $\dfrac{4\sqrt{21}}{11}$;
+(B) $\dfrac{4\sqrt{21}}{5}$;
+(C) $\dfrac{5\sqrt{21}}{11}$;
+(D) $\dfrac{5\sqrt{21}}{4}$;
+(E) None of the above.
+% Kunci: D
+
+% === Soal 8 | Topik: aljabar | Sumber: SMO Junior Round 1 2012 | Tipe: mcq ===
+For any real number $x$, let $\lfloor x \rfloor$ be the largest integer less than or equal to $x$ and $\{x\} = x - \lfloor x \rfloor$. Let $a$ and $b$ be real numbers with $b \ne 0$ such that
+\[
+a = b\left\lfloor \frac{a}{b} \right\rfloor - b\left\{\frac{a}{b}\right\}.
+\]
+Which of the following statements is incorrect?
+(A) If $b$ is an integer then $a$ is an integer;
+(B) If $a$ is a non-zero integer then $b$ is an integer;
+(C) If $b$ is a rational number then $a$ is a rational number;
+(D) If $a$ is a non-zero rational number then $b$ is a rational number;
+(E) If $b$ is an even number then $a$ is an even number.
+% Kunci: B
+
+% === Soal 9 | Topik: aljabar | Sumber: SMO Junior Round 1 2012 | Tipe: mcq ===
+Given that
+\[
+y = \frac{\lfloor x \rfloor - \{x\}}{x}
+\]
+is an integer. Which of the following is incorrect?
+(A) $x$ can admit the value of any non-zero integer;
+(B) $x$ can be any positive number;
+(C) $x$ can be any negative number;
+(D) $y$ can take the value $2$;
+(E) $y$ can take the value $-2$.
+% Kunci: E
+
+% === Soal 10 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2012 | Tipe: mcq ===
+Suppose that $A, B, C$ are three teachers working in three different schools $X, Y, Z$ and specializing in three different subjects: Mathematics, Latin and Music. It is known that
+\begin{itemize}
+\item[(i)] $A$ does not teach Mathematics and $B$ does not work in school $Z$;
+\item[(ii)] The teacher in school $Z$ teaches Music;
+\item[(iii)] The teacher in school $X$ does not teach Latin;
+\item[(iv)] $B$ does not teach Mathematics.
+\end{itemize}
+Which of the following statement is correct?
+(A) $B$ works in school $X$ and $C$ works in school $Y$;
+(B) $A$ teaches Latin and works in school $Z$;
+(C) $B$ teaches Latin and works in school $Y$;
+(D) $A$ teaches Music and $C$ teaches Latin;
+(E) None of the above.
+% Kunci: C
+
+% === Soal 11 | Topik: aljabar | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+Let $a$ and $b$ be real numbers such that $a > b$, $2^a + 2^b = 75$ and $2^{-a} + 2^{-b} = 12^{-1}$. Find the value of $2^{a-b}$.
+% Kunci: 4
+
+% === Soal 12 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+Find the sum of all positive integers $x$ such that $\dfrac{x^3 - x + 120}{(x - 1)(x + 1)}$ is an integer.
+% Kunci: 25
+
+% === Soal 13 | Topik: aljabar | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+Consider the equation
+\[
+\sqrt{3x^2 - 8x + 1} + \sqrt{9x^2 - 24x - 8} = 3.
+\]
+It is known that the largest root of the equation is $-k$ times the smallest root. Find $k$.
+% Kunci: 9
+
+% === Soal 14 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+Find the four-digit number $\overline{abcd}$ satisfying
+\[
+2(\overline{abcd}) + 1000 = \overline{dcba}.
+\]
+(For example, if $a = 1$, $b = 2$, $c = 3$ and $d = 4$, then $\overline{abcd} = 1234$.)
+% Kunci: 2996
+
+% === Soal 15 | Topik: aljabar | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+Suppose $x$ and $y$ are real numbers satisfying $x^2 + y^2 - 22x - 20y + 221 = 0$. Find $xy$.
+% Kunci: 110
+
+% === Soal 16 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+Let $m$ and $n$ be positive integers satisfying
+\[
+mn^2 + 876 = 4mn + 217n.
+\]
+Find the sum of all possible values of $m$.
+% Kunci: 93
+
+% === Soal 17 | Topik: aljabar | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+For any real number $x$, let $\lfloor x \rfloor$ denote the largest integer less than or equal to $x$. Find the value of $\lfloor x \rfloor$ of the smallest $x$ satisfying $\lfloor x^2 \rfloor - \lfloor x \rfloor^2 = 100$.
+% Kunci: 50
+
+% === Soal 18 | Topik: aljabar | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+Suppose $x_1, x_2, \ldots, x_{49}$ are real numbers such that
+\[
+x_1^2 + 2x_2^2 + \cdots + 49x_{49}^2 = 1.
+\]
+Find the maximum value of $x_1 + 2x_2 + \cdots + 49x_{49}$.
+% Kunci: 35
+
+% === Soal 19 | Topik: aljabar | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+Find the minimum value of
+\[
+\sqrt{x^2 + (20 - y)^2} + \sqrt{y^2 + (21 - z)^2} + \sqrt{z^2 + (20 - w)^2} + \sqrt{w^2 + (21 - x)^2}.
+\]
+% Kunci: 58
+
+% === Soal 20 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+Let $A$ be a 4-digit integer. When both the first digit (left-most) and the third digit are increased by $n$, and the second digit and the fourth digit are decreased by $n$, the new number is $n$ times $A$. Find the value of $A$.
+% Kunci: 1818
+
+% === Soal 21 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+Find the remainder when $1021^{1022}$ is divided by $1023$.
+% Kunci: 4
+
+% === Soal 22 | Topik: aljabar | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+Consider a list of six numbers. When the largest number is removed from the list, the average is decreased by $1$. When the smallest number is removed, the average is increased by $1$. When both the largest and the smallest numbers are removed, the average of the remaining four numbers is $20$. Find the product of the largest and the smallest numbers.
+% Kunci: 375
+
+% === Soal 23 | Topik: aljabar | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+For each positive integer $n \ge 1$, we define the recursive relation given by
+\[
+a_{n+1} = \frac{1}{1 + a_n}.
+\]
+Suppose that $a_1 = a_{2012}$. Find the sum of the squares of all possible values of $a_1$.
+% Kunci: 3
+
+% === Soal 24 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+A positive integer is called friendly if it is divisible by the sum of its digits. For example, $111$ is friendly but $123$ is not. Find the number of all two-digit friendly numbers.
+% Kunci: 23
+
+% === Soal 25 | Topik: geometri | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+In the diagram below, $D$ and $E$ lie on the side $AB$, and $F$ lies on the side $AC$ such that $DA = DF = DE$, $BE = EF$ and $BF = BC$. It is given that $\angle ABC = 2\angle ACB$. Find $x$, where $\angle BFD = x^{\circ}$.
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (C) at (0,0);
+% \coordinate (A) at (7,0);
+% \coordinate (B) at (2,4);
+% \coordinate (F) at (3,0);
+% \coordinate (E) at (3.75,2.6);
+% \coordinate (D) at (5.25,1.4);
+% \draw[thick] (C) -- (A) -- (B) -- cycle;
+% \draw[thick] (B) -- (F);
+% \draw[thick] (E) -- (F);
+% \draw[thick] (D) -- (F);
+% \draw (F) ++(32:0.55) arc (32:104:0.55);
+% \node[below left] at (C) {$C$};
+% \node[below right] at (A) {$A$};
+% \node[above] at (B) {$B$};
+% \node[below] at (F) {$F$};
+% \node[above right] at (E) {$E$};
+% \node[right] at (D) {$D$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/172ecb4e3280770ae5d3525c714d6d51.png
+% Kunci: 108
+
+% === Soal 26 | Topik: geometri | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+In the diagram below, $A$ and $B(20, 0)$ lie on the $x$-axis and $C(0, 30)$ lies on the $y$-axis such that $\angle ACB = 90^{\circ}$. A rectangle $DEFG$ is inscribed in triangle $ABC$. Given that the area of triangle $CGF$ is $351$, calculate the area of the rectangle $DEFG$.
+
+% \begin{tikzpicture}[scale=0.75]
+% \coordinate (A) at (-4,0);
+% \coordinate (D) at (-1.71,0);
+% \coordinate (O) at (0,0);
+% \coordinate (E) at (1.07,0);
+% \coordinate (B) at (2.5,0);
+% \coordinate (C) at (0,3.5);
+% \coordinate (G) at (-1.71,2);
+% \coordinate (F) at (1.07,2);
+% \draw[->] (-5,0) -- (3.5,0) node[right] {$x$};
+% \draw[->] (0,0) -- (0,4.5) node[above] {$y$};
+% \draw[thick] (A) -- (C) -- (B);
+% \draw[thick] (D) -- (G) -- (F) -- (E);
+% \node[below] at (A) {$A$};
+% \node[below] at (D) {$D$};
+% \node[below right] at (O) {$O$};
+% \node[below] at (E) {$E$};
+% \node[below] at (B) {$B$};
+% \node[above left] at (C) {$C$};
+% \node[left] at (G) {$G$};
+% \node[right] at (F) {$F$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/1fb5e0d53252f67ce3bb47555b971a8c.png
+% Kunci: 468
+
+% === Soal 27 | Topik: geometri | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+Let $ABCDEF$ be a regular hexagon. Let $G$ be a point on $ED$ such that $EG = 3GD$. If the area of $AGEF$ is $100$, find the area of the hexagon $ABCDEF$.
+
+% \begin{tikzpicture}[scale=1.1]
+% \coordinate (E) at (-1,1.732);
+% \coordinate (D) at (1,1.732);
+% \coordinate (C) at (2,0);
+% \coordinate (B) at (1,-1.732);
+% \coordinate (A) at (-1,-1.732);
+% \coordinate (F) at (-2,0);
+% \coordinate (G) at (0.5,1.732);
+% \draw[thick] (E) -- (D) -- (C) -- (B) -- (A) -- (F) -- cycle;
+% \draw[thick] (A) -- (G);
+% \node[above left] at (E) {$E$};
+% \node[above] at (G) {$G$};
+% \node[above right] at (D) {$D$};
+% \node[right] at (C) {$C$};
+% \node[below right] at (B) {$B$};
+% \node[below left] at (A) {$A$};
+% \node[left] at (F) {$F$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/f3538ea49445a69e3a86dfa6b9c7c271.png
+% Kunci: 240
+
+% === Soal 28 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+Given a package containing $200$ red marbles, $300$ blue marbles and $400$ green marbles. At each occasion, you are allowed to withdraw at most one red marble, at most two blue marbles and a total of at most five marbles out of the package. Find the minimal number of withdrawals required to withdraw all the marbles from the package.
+% Kunci: 200
+
+% === Soal 29 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+$3$ red marbles, $4$ blue marbles and $5$ green marbles are distributed to $12$ students. Each student gets one and only one marble. In how many ways can the marbles be distributed so that Jamy and Jaren get the same colour and Jason gets a green marble?
+% Kunci: 3150
+
+% === Soal 30 | Topik: geometri | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+A round cake is cut into $n$ pieces with $3$ cuts. Find the product of all possible values of $n$.
+% Kunci: 168
+
+% === Soal 31 | Topik: teori-bilangan | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+How many triples of non-negative integers $(x, y, z)$ satisfying the equation
+\[
+xyz + xy + yz + zx + x + y + z = 2012?
+\]
+% Kunci: 27
+
+% === Soal 32 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+There are $2012$ students in a secondary school. Every student writes a new year card. The cards are mixed up and randomly distributed to students. Suppose each student gets one and only one card. Find the expected number of students who get back their own cards.
+% Kunci: 1
+
+% === Soal 33 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+Two players $A$ and $B$ play rock-paper-scissors continuously until player $A$ wins $2$ consecutive games. Suppose each player is equally likely to use each hand-sign in every game. What is the expected number of games they will play?
+% Kunci: 12
+
+% === Soal 34 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+There are $2012$ students standing in a circle; they are numbered $1, 2, \ldots, 2012$ clockwise. The counting starts from the first student (number $1$) and proceeds around the circle clockwise. Alternate students will be eliminated from the circle in the following way: The first student stays in the circle while the second student leaves the circle. The third student stays while the fourth student leaves and so on. When the counting reaches number $2012$, it goes back to number $1$ and the elimination continues until the last student remains. What is the number of the last student?
+% Kunci: 1977
+
+% === Soal 35 | Topik: kombinatorika | Sumber: SMO Junior Round 1 2012 | Tipe: fillinblank ===
+There are $k$ people and $n$ chairs in a row, where $2 \le k < n$. There is a couple among the $k$ people. The number of ways in which all $k$ people can be seated such that the couple is seated together is equal to the number of ways in which the $(k - 2)$ people, without the couple present, can be seated. Find the smallest value of $n$.
+% Kunci: 12
