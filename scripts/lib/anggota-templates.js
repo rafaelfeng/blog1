@@ -4,6 +4,7 @@
 
 const { escapeHtml: e } = require('./tex');
 const { layout, pdfButton, denganSisi } = require('./templates');
+const { bingkai } = require('./konsol-bingkai');
 const { urlBeli } = require('./kelas');
 const Diskusi = require('./diskusi-templates');
 
@@ -179,9 +180,8 @@ function akunPage({ site, books }) {
 // Only a shell: the server gives the data to managers and to nobody else
 function kelolaPage({ site }) {
   return layout({
-    site, rel: '', title: 'Kelola', pengelola: true, bodyClass: 'tool-page kelola-page', skrip: ['kelola-diskusi.js'],
-    body: `<nav class="crumbs"><a href="index.html">Beranda</a> › <a href="akun.html">Akun</a> › Kelola</nav>
-    <h1>Kelola situs</h1>
+    site, rel: '', title: 'Pesanan dan anggota', pengelola: true, bingkai: bingkai({ site, judul: 'Pesanan dan anggota' }), bodyClass: 'tool-page kelola-page kn',
+    body: `<h1>Pesanan dan anggota</h1>
     <div data-kelola>
       <p class="login-msg" data-kabar role="status">Memuat…</p>
       <div data-isi hidden>
@@ -193,13 +193,6 @@ function kelolaPage({ site }) {
         <input class="ag-cari" type="search" data-cari placeholder="Cari nama, sekolah, email, atau nomor" aria-label="Cari anggota">
         <div data-daftar-anggota></div>
         <p class="akun-actions"><button type="button" class="btn btn-ghost" data-sebelum hidden>Lebih baru</button><button type="button" class="btn btn-ghost" data-sesudah hidden>Lebih lama</button></p>
-        <h2>Kontes</h2>
-        <p class="muted">Buat kontes, nilai jawaban uraian, dan umumkan hasilnya.</p>
-        <p><a class="btn" href="kelola-kontes.html">Kelola kontes</a></p>
-        ${Diskusi.kelolaBagian()}
-        ${site.sewa ? `<h2>Penyewa</h2>
-        <p class="muted">Penyelenggara lain yang memakai situs ini untuk kontesnya: permintaan, batas, dan pemakaian.</p>
-        <p><a class="btn" href="kelola-sewa.html">Lihat penyewa</a></p>` : ''}
       </div>
     </div>`,
   });
@@ -211,9 +204,9 @@ const ALAT = ['aman.js', 'konteslib.js', 'kontes-alat.js'];
 // pengelola: false for the same page in the space of an organizer (sewa-templates.js)
 function kelolaKontesPage({ site, pengelola = true }) {
   return layout({
-    site, rel: '', title: 'Kelola kontes', pengelola, bodyClass: 'tool-page kelola-page kelola-kontes-page', skrip: [...ALAT, 'kempis.js', 'gambar-tex.js', 'impor-soal.js', 'kelola-kontes.js'],
+    site, rel: '', title: 'Kelola kontes', pengelola, bingkai: pengelola ? bingkai({ site, judul: 'Kontes' }) : null, bodyClass: `tool-page kelola-page kelola-kontes-page${pengelola ? ' kn' : ''}`, skrip: [...ALAT, 'kempis.js', 'gambar-tex.js', 'impor-soal.js', 'kelola-kontes.js'],
     body: `<link rel="stylesheet" href="assets/css/kontes.css"><link rel="stylesheet" href="assets/css/kelola-kontes.css"><link rel="stylesheet" href="assets/css/impor-soal.css">
-    <nav class="crumbs"><a href="index.html">Beranda</a> › <a href="akun.html">Akun</a> › Kelola kontes</nav>
+    ${pengelola ? '' : '<nav class="crumbs"><a href="index.html">Beranda</a> › <a href="akun.html">Akun</a> › Kelola kontes</nav>'}
     <h1 class="kk-judul">Kelola kontes</h1>
     <div data-kk><p class="ka-muat" role="status">Memuat…</p></div>
     <script src="assets/katex/katex.min.js"></script>

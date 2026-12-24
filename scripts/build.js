@@ -486,6 +486,7 @@ function writeKontes(site, daftar, now) {
     write('kontes/ikut/index.html', merek(kontesTpl.ikutPage({ site })));
     write('kontes/ikut/ruang.html', merek(kontesTpl.ruangPage({ site, k: kontesTpl.DINAMIS })));
     write('kelola-kontes.html', anggotaTpl.kelolaKontesPage({ site }));
+    if (site.kursus) write('konsol.html', require('./lib/konsol-templates').konsolPage({ site }));
     write('koreksi.html', anggotaTpl.koreksiPage({ site }));
     write('sertifikat.html', anggotaTpl.sertifikatPage({ site }));
     if (site.sewa) {

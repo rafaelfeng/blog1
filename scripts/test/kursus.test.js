@@ -11,18 +11,18 @@ const K = require('../lib/kursus-templates');
 const AKAR = path.join(__dirname, '../..'), JS = path.join(AKAR, 'src/assets/js');
 const baca = (f) => fs.readFileSync(path.join(AKAR, f), 'utf8');
 const berkas = fs.readdirSync(JS).filter((f) => /kursus/.test(f)), skrip = Object.fromEntries(berkas.map((f) => [f, fs.readFileSync(path.join(JS, f), 'utf8')]));
-const semua = Object.values(skrip).join('\n') + baca('src/assets/js/peran.js') + baca('src/assets/js/ruang-rangka.js') + baca('src/assets/js/lamaran.js');
-const sql = baca('supabase/kursus.sql') + baca('supabase/alat-kursus.sql');
+const semua = Object.values(skrip).join('\n') + baca('src/assets/js/peran.js') + baca('src/assets/js/ruang-rangka.js') + ['lamaran', 'simulasi', 'konsol-jurnal'].map((f) => baca(`src/assets/js/${f}.js`)).join('\n');
+const sql = baca('supabase/kursus.sql') + baca('supabase/alat-kursus.sql'), konsol = baca('supabase/konsol.sql');
 const site = { title: 'Situs Uji', url: 'https://x.co', server: { url: 'https://x.co', kunci: 'k' }, kursus: { kelas: [] }, jual: { whatsapp: '628</script>', rekening: { bank: 'B', nomor: 1, nama: 'N' } } };
 
 test('every function that a page calls exists in the SQL files with these parameters', () => {
   const punya = {};
-  for (const m of sql.matchAll(/create or replace function public\.(\w+)\(([^)]*)\)/g)) punya[m[1]] = m[2].split(',').map((p) => p.trim()).filter(Boolean).map((p) => ({ nama: p.split(/\s+/)[0], wajib: !/ default /.test(p) }));
-  const dipanggil = new Set([...semua.matchAll(/'((?:kelola_)?kursus(?:_[a-z]+)*)'/g)].map((m) => m[1]).filter((n) => /_/.test(n)));
+  for (const m of (sql + konsol).matchAll(/create or replace function public\.((?:kelola_)?kursus\w*|(?!kelola_konsol)\w+)\(([^)]*)\)/g)) punya[m[1]] = m[2].split(',').map((p) => p.trim()).filter(Boolean).map((p) => ({ nama: p.split(/\s+/)[0], wajib: !/ default /.test(p) }));
+  const dipanggil = new Set([...semua.matchAll(/'((?:(?:kelola_)?kursus|simulasi)(?:_[a-z]+)*)'/g)].map((m) => m[1]).filter((n) => /_/.test(n)));
   assert.ok(dipanggil.size > 55);
   for (const n of dipanggil) assert.ok(punya[n], `${n} is not in the SQL files`);
   for (const n of Object.keys(punya)) assert.ok(dipanggil.has(n), `no page uses ${n}`);
-  for (const [, n, isi] of semua.matchAll(/(?:rpc|simpan|lakukan)\('((?:kelola_)?kursus_\w+)', \{ (\w[^\n]*)/g)) {
+  for (const [, n, isi] of semua.matchAll(/(?:rpc|simpan|lakukan)\('((?:(?:kelola_)?kursus|simulasi)_\w+)', \{ (\w[^\n]*)/g)) {
     // the names before a colon on the first level of the object
     const nama = []; let dalam = 0, awal = true;
     for (let i = 0; i < isi.length && dalam >= 0; i++) {
@@ -78,7 +78,7 @@ test('the frame: every entry of a menu has its part in the script of that page, 
   for (const p of PERAN) {
     const [, hal, isi] = MENU[p], js = R.HALAMAN[hal].skrip.map((s) => skrip[s]).join('\n'), layar = js.slice(js.indexOf('K.layar(akar, {'));
     for (const [id] of isi) assert.match(layar, new RegExp(`[{ ]'?${id}'?: \\[`), `${hal}#${id}`);
-    assert.ok(html[hal].includes(`data-untuk="${p}"`), `${hal}: its own menu`);
+    if (p !== 'pengelola') assert.ok(html[hal].includes(`data-untuk="${p}"`), `${hal}: its own menu`); // the managers have the console (konsol.test.js)
     assert.ok(R.HALAMAN[hal].mode.includes(p));
   }
   for (const [f, h] of Object.entries(html)) { assert.doesNotMatch(h, /class="site-header|class="site-footer/, f); assert.match(h, /href="[./]*index\.html"/, `${f}: a way back to the site`); }
@@ -113,6 +113,6 @@ test('ruang.html: the tools of the tutor are named only in the template, and pup
   assert.ok(T, 'the template');
   for (const s of R.HALAMAN['kursus/ruang.html'].guru) assert.ok(T[1].includes(`assets/js/${s}`), s);
   assert.doesNotMatch(html.replace(T[0], ''), /kursus-guru/);
-  assert.match(skrip['kursus-ruang.js'], /peran !== 'murid'/);
+  assert.match(skrip['kursus-ruang.js'], /return murid\(\) \? null : skripGuru\(\)/);
   assert.doesNotMatch(skrip['kursus-ruang.js'], /kursus_(jurnal_simpan|materi_usul|drive_simpan|simulasi_usul)/);
 });

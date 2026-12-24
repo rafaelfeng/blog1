@@ -1,15 +1,10 @@
-// kelola-diskusi.html: error reports, reported comments, all comments, blocked members. On
-// kelola.html it only writes how much is waiting. The server gives this to managers only.
+// kelola-diskusi.html: error reports, reported comments, all comments, blocked members.
+// The server gives this to managers only.
 (function () {
   'use strict';
-  var S = window.PBServer, D = window.PBDiskusi, akar = document.querySelector('[data-kd]'), ringkas = document.querySelector('[data-kd-ringkas]');
-  if (!S || !S.ada()) { if (akar) location.replace('login.html?next=' + encodeURIComponent(location.pathname)); return; }
-  if (ringkas) {
-    S.rpc('kelola_diskusi').then(function (d) {
-      ringkas.textContent = d.jumlah.soal || d.jumlah.dilapor ? 'Menunggu: ' + d.jumlah.soal + ' laporan kesalahan soal dan ' + d.jumlah.dilapor + ' komentar yang dilaporkan.' : 'Tidak ada laporan yang menunggu.';
-    }, function (e) { if (e.kode === 'PGRST202') ringkas.textContent = 'Belum aktif. Jalankan supabase/diskusi.sql di Supabase.'; });
-  }
+  var S = window.PBServer, D = window.PBDiskusi, akar = document.querySelector('[data-kd]');
   if (!akar || !D) return;
+  if (!S || !S.ada()) { location.replace('login.html?next=' + encodeURIComponent(location.pathname)); return; }
   var el = D.el, tombol = D.tombol, yakin = D.yakin, kabar = document.querySelector('[data-kabar]');
   var BAGIAN = [['soal', 'Kesalahan soal'], ['dilapor', 'Komentar dilaporkan'], ['komentar', 'Semua komentar'], ['blokir', 'Diblokir']];
   var JENIS = { soal: 'Teks soal', jawaban: 'Jawaban', solusi: 'Penyelesaian', gambar: 'Gambar', terjemahan: 'Terjemahan', sumber: 'Sumber', lain: 'Lainnya' };
