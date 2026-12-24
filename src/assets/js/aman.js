@@ -75,7 +75,7 @@
     return f;
   }
   // Finished pictures keep their labels as text in the fonts of TeX.
-  var skrip = doc.currentScript, HURUF = skrip && skrip.src ? skrip.src.replace(/js\/[^\/]+$/, 'vendor/tikzjax-1.0.0-beta24/fonts.css') : '', huruf = false;
+  var skrip = doc.currentScript, HURUF = skrip && skrip.src ? skrip.src.replace(/js\/[^\/]+$/, 'vendor/tikzjax-1.0.0-beta24.b2/fonts.css') : '', huruf = false;
   function isi(x, t) {
     x.replaceChildren(pecahan(t, true));
     if (HURUF && !huruf && x.querySelector('svg text[font-family]')) { huruf = true; var l = doc.createElement('link'); l.rel = 'stylesheet'; l.href = HURUF; doc.head.appendChild(l); }
