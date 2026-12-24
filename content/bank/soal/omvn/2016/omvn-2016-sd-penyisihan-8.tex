@@ -1,0 +1,26 @@
+% ---
+% id: omvn-2016-sd-penyisihan-8
+% status: terbit
+% sumber:
+%   label: OMVN 2016 SD Penyisihan/8
+%   kompetisi: OMVN
+%   tahun: 2016
+%   jenjang: SD
+%   babak: Penyisihan
+%   nomor: '8'
+%   negara: Indonesia
+%   atribusi: OMVN 2016 SD Penyisihan
+%   asal: wp_documents.zip (soal-penyisihan-2016-omvn-sd.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: B
+% ---
+\begin{problem}
+Pada gambar berikut, bola hitam berpindah satu posisi searah jarum jam. Bola putih berpindah dua posisi berlawanan arah jarum jam. Dalam berapa kali perpindahan kedua bola bertemu lagi?
+
+\begin{tikzpicture}[thick,scale=1.6]
+\draw (180:1) node[left]{$A$} \foreach \k/\n/\p in {1/B/above left,2/C/above,3/D/above right,4/E/below right,5/F/below,6/G/below left} {-- ({180-\k*360/7}:1) node[\p]{$\n$}} -- cycle;
+\draw (-.82,0) circle (.09);
+\filldraw (-.58,0) circle (.09);
+\end{tikzpicture}
+\choices{$6$}{$7$}{$8$}{$9$}
+\end{problem}

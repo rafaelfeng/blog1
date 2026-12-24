@@ -1,0 +1,24 @@
+% ---
+% id: kmnr-2026-sd-final-kelas-3-4-9
+% status: terbit
+% sumber:
+%   label: KMNR 2026 SD Final Kelas 3-4/9
+%   kompetisi: KMNR
+%   tahun: 2026
+%   jenjang: SD
+%   babak: Final Kelas 3-4
+%   nomor: '9'
+%   negara: Indonesia
+%   atribusi: KMNR 2026 SD Final Kelas 3-4
+%   asal: wp_documents.zip (final-kmnr-21-kls-3-4.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: '124'
+% catatan: Bunga digambar sebagai titik. Lapisan terluar selalu 4 bunga, lapisan berikutnya ke dalam 8, lalu 4, dan seterusnya.
+% ---
+\begin{problem}
+Seorang penata taman sedang membuat desain hiasan lantai berbentuk persegi. Di tengah desain tersebut diletakkan satu bintang. Di sekelilingnya, disusun bunga-bunga yang membentuk lapisan-lapisan persegi. Jika penata taman terus menambahkan lapisan bunga dengan aturan yang sama, berapakah banyaknya seluruh bunga pada pola ke-21?
+
+\begin{tikzpicture}[scale=.62,font=\small]
+\foreach \n/\s in {1/0,2/3.4,3/8,4/13.8}{\node at (\s,0){$\star$};\foreach \i in {1,...,\n}{\pgfmathsetmacro\h{.6*\i}\pgfmathtruncatemacro\t{mod(\n-\i,2)}\draw (\s-\h,-\h) rectangle (\s+\h,\h);\foreach \x in {-1,1}{\foreach \y in {-1,1}\fill (\s+\x*\h,\y*\h)circle(3pt);\ifnum\t=1 \fill (\s+\x*\h,0)circle(3pt) (\s,\x*\h)circle(3pt);\fi}}\node at (\s,-3){Pola ke-\n};}
+\end{tikzpicture}
+\end{problem}

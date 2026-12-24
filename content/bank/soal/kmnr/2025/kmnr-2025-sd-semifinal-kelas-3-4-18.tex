@@ -1,0 +1,25 @@
+% ---
+% id: kmnr-2025-sd-semifinal-kelas-3-4-18
+% status: terbit
+% sumber:
+%   label: KMNR 2025 SD Semifinal Kelas 3-4/18
+%   kompetisi: KMNR
+%   tahun: 2025
+%   jenjang: SD
+%   babak: Semifinal Kelas 3-4
+%   nomor: '18'
+%   negara: Indonesia
+%   atribusi: KMNR 2025 SD Semifinal Kelas 3-4
+%   asal: wp_documents.zip (ns-semifinal-kmnr-20_3-4.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: D
+% ---
+\begin{problem}
+Terdapat empat buah roda gigi yang saling terhubung seperti pada gambar berikut. Jika roda gigi A diputar searah jarum jam, maka ke manakah arah putaran ketiga roda gigi yang lainnya?
+
+\begin{tikzpicture}[thick,scale=.8]
+\foreach \x/\y/\t in {0/0/A,1/-1/B,2.35/-.75/C,3.6/-.2/D}{\draw (\x,\y) circle(.58) (\x,\y) circle(.27);\node[font=\small] at (\x,\y){\t};\foreach \a in {0,45,...,315} \draw[line width=2.5pt] ($(\x,\y)+(\a+10:.58)$)--($(\x,\y)+(\a+10:.72)$);}
+\draw[->] (110:.95) arc(110:20:.95);
+\end{tikzpicture}
+\choices{Roda gigi B, C, dan D berputar searah jarum jam}{Roda gigi B searah jarum jam, roda gigi C dan D berlawanan arah jarum jam}{Roda gigi B berlawanan arah jarum jam, roda gigi C dan D searah jarum jam}{Roda gigi B dan D berlawanan arah jarum jam, roda gigi C searah jarum jam}
+\end{problem}

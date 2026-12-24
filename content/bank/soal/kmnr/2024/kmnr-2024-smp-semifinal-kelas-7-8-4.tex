@@ -1,0 +1,25 @@
+% ---
+% id: kmnr-2024-smp-semifinal-kelas-7-8-4
+% status: terbit
+% sumber:
+%   label: KMNR 2024 SMP Semifinal Kelas 7-8/4
+%   kompetisi: KMNR
+%   tahun: 2024
+%   jenjang: SMP
+%   babak: Semifinal Kelas 7-8
+%   nomor: '4'
+%   negara: Indonesia
+%   atribusi: KMNR 2024 SMP Semifinal Kelas 7-8
+%   asal: wp_documents.zip (pastpaper-semifinal-kelas-7-8_kmnr-19.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: C
+% ---
+\begin{problem}
+Apin berpindah dari segi enam X ke segi enam Y. Dia hanya bisa berpindah dari satu segi enam ke segi enam yang lain jika kedua segi enam tersebut berbagi satu sisi yang sama. Berapa banyak rute berbeda dari X ke Y yang melewati semua segi enam tepat satu kali?
+
+\begin{tikzpicture}[thick,scale=.36]
+\foreach \x/\y in {0/0,0/1,1/.5,2/0,2/1,3/.5,4/0,4/1,5/-.5,5/.5,5/1.5} \draw[shift={(1.5*\x,1.732*\y)}] (0:1)--(60:1)--(120:1)--(180:1)--(240:1)--(300:1)--cycle;
+\path (0,1.732)node{X} (7.5,-.866)node{Y};
+\end{tikzpicture}
+\choices{$2$}{$3$}{$4$}{$6$}{$8$}
+\end{problem}

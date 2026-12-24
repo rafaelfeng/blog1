@@ -1,0 +1,28 @@
+% ---
+% id: phi-unisma-2022-sd-final-level-2-10
+% status: terbit
+% sumber:
+%   label: PHI UNISMA 2022 SD Final Level 2/10
+%   kompetisi: PHI UNISMA
+%   tahun: 2022
+%   jenjang: SD
+%   babak: Final Level 2
+%   nomor: '10'
+%   negara: Indonesia
+%   atribusi: PHI UNISMA 2022 SD Final Level 2
+%   asal: wp_documents.zip (soal-final-phi-sd-level-2-2022.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: '366'
+% ---
+\begin{problem}
+Perhatikan pola susunan korek api berikut!
+
+\begin{tikzpicture}[thick,scale=.55]
+\foreach \s/\n/\l in {0/1/A,2.8/2/B,6.6/3/C} {\begin{scope}[xshift=\s cm]
+\foreach \i in {1,...,\n} \draw (\i-1,0) -- (\i-.5,.87) -- (\i,0) -- cycle (\i-.5,.87) -- (\i+.5,.87) -- (\i,0);
+\path (\n/2+.25,0) node[below]{\l};
+\end{scope}}
+\end{tikzpicture}
+
+Untuk membentuk huruf AC dibutuhkan $18$ korek api $(A+C=5+13=18)$. Maka banyak korek api yang dibutuhkan untuk membentuk huruf PHIXXI adalah \ldots
+\end{problem}

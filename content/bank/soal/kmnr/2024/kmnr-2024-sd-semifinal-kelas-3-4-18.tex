@@ -1,0 +1,24 @@
+% ---
+% id: kmnr-2024-sd-semifinal-kelas-3-4-18
+% status: terbit
+% sumber:
+%   label: KMNR 2024 SD Semifinal Kelas 3-4/18
+%   kompetisi: KMNR
+%   tahun: 2024
+%   jenjang: SD
+%   babak: Semifinal Kelas 3-4
+%   nomor: '18'
+%   negara: Indonesia
+%   atribusi: KMNR 2024 SD Semifinal Kelas 3-4
+%   asal: wp_documents.zip (pastpaper-semifinal-kelas-3-4_kmnr-19.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: C
+% ---
+\begin{problem}
+Terdapat balon yang berwarna kuning (K), merah (M), biru (N) dan hijau (R) disusun seperti gambar. Nala diminta untuk memecahkan balon-balon tersebut. Balon yang dipecahkan terlebih dahulu adalah balon yang terletak di bagian bawah. Ada berapa cara Nala untuk memecahkan balon tersebut?
+
+\begin{tikzpicture}[thick,scale=.8]
+\draw (-.6,2.6)--(2.6,2.6);\foreach \x/\a/\b in {0/K/N,2/M/R}{\draw (\x,2.6)--(\x,0);\filldraw[fill=white] (\x,1.6) circle(.38) (\x,.4) circle(.38);\path (\x,1.6)node{$\a$} (\x,.4)node{$\b$};}
+\end{tikzpicture}
+\choices{$12$}{$8$}{$6$}{$4$}
+\end{problem}

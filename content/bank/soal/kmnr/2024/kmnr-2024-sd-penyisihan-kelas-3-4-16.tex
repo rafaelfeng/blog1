@@ -1,0 +1,24 @@
+% ---
+% id: kmnr-2024-sd-penyisihan-kelas-3-4-16
+% status: terbit
+% sumber:
+%   label: KMNR 2024 SD Penyisihan Kelas 3-4/16
+%   kompetisi: KMNR
+%   tahun: 2024
+%   jenjang: SD
+%   babak: Penyisihan Kelas 3-4
+%   nomor: '16'
+%   negara: Indonesia
+%   atribusi: KMNR 2024 SD Penyisihan Kelas 3-4
+%   asal: wp_documents.zip (contoh-soal-penyisihan-kelas-3-4_kmnr-19.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: C
+% ---
+\begin{problem}
+Raya menyusun gelas hingga membentuk pola seperti pada gambar berikut. Jika banyak gelas pada susunan terluar pola ke-3 adalah $12$, maka berapakah banyak gelas yang digunakan untuk susunan terluar di pola ke-7?
+
+\begin{tikzpicture}[thick,scale=.36]
+\foreach \n/\s in {1/0,2/4,3/10,4/18.5}{\pgfmathtruncatemacro\m{\n-1}\foreach \q in {-\m,...,\m}{\foreach \r in {-\m,...,\m}{\pgfmathtruncatemacro\d{max(abs(\q),max(abs(\r),abs(\q+\r)))}\ifnum\d>\m\else\pgfmathtruncatemacro\w{mod(\d,2)*50}\filldraw[fill=gray!\w] ($(\s+\q+\r/2,.866*\r)$) circle(.5);\fi}}\node[font=\small] at (\s,-4){Pola ke-\n};}
+\end{tikzpicture}
+\choices{$84$}{$76$}{$36$}{$30$}
+\end{problem}

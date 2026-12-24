@@ -1,0 +1,29 @@
+% ---
+% id: omvn-2016-sd-penyisihan-6
+% status: terbit
+% sumber:
+%   label: OMVN 2016 SD Penyisihan/6
+%   kompetisi: OMVN
+%   tahun: 2016
+%   jenjang: SD
+%   babak: Penyisihan
+%   nomor: '6'
+%   negara: Indonesia
+%   atribusi: OMVN 2016 SD Penyisihan
+%   asal: wp_documents.zip (soal-penyisihan-2016-omvn-sd.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: B
+% ---
+\begin{problem}
+Suatu akuarium berukuran panjang $200$ cm, lebar $100$ cm, dan tingginya $100$ cm. Akuarium tersebut kemudian diisi dengan air sehingga tinggi air dalam akuarium tersebut mencapai $50$ cm. Jika dalam akuarium dimasukkan balok logam solid berukuran $80$ cm, $100$ cm, dan $60$ cm, dengan sisi $80$ cm $\times$ $100$ cm sebagai alas, maka ketinggian air di atas balok adalah \ldots{} cm
+
+\begin{tikzpicture}[thick,scale=.9,line join=round]
+\fill[black!15] (0,0) -- (4,0) -- (4.5,.6) -- (4.5,1.6) -- (.5,1.6) -- (0,1) -- cycle;
+\draw (0,0) rectangle (4,2) (0,2) -- (.5,2.6) -- (4.5,2.6) -- (4,2) (4.5,2.6) -- (4.5,.6) -- (4,0) (0,1) -- (4,1) -- (4.5,1.6);
+\draw[dashed] (0,0) -- (.5,.6) -- (4.5,.6) (.5,.6) -- (.5,2.6) (0,1) -- (.5,1.6) -- (4.5,1.6);
+\path (2,0) node[below]{200 cm} (4.25,.2) node[right]{100 cm} (0,1.5) node[left]{100 cm} (4.5,1.1) node[right]{50 cm};
+\filldraw[fill=black!35] (6.8,.4) rectangle (8.8,1.6) (6.8,1.6) -- (7.2,2.05) -- (9.2,2.05) -- (8.8,1.6) (9.2,2.05) -- (9.2,.85) -- (8.8,.4);
+\path (7.8,.4) node[below]{100 cm} (9.2,1.45) node[right]{60 cm} (9.05,.5) node[right]{80 cm};
+\end{tikzpicture}
+\choices{$12$}{$14$}{$16$}{$18$}
+\end{problem}

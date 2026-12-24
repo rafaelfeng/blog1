@@ -1,0 +1,32 @@
+% ---
+% id: omvn-2010-sd-penyisihan-35
+% status: terbit
+% sumber:
+%   label: OMVN 2010 SD Penyisihan/35
+%   kompetisi: OMVN
+%   tahun: 2010
+%   jenjang: SD
+%   babak: Penyisihan
+%   nomor: '35'
+%   negara: Indonesia
+%   atribusi: OMVN 2010 SD Penyisihan
+%   asal: wp_documents.zip (soal-penyisihan-omvn-sd-2010.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: T
+% ---
+\begin{problem}
+Perhatikan gambar.
+
+\begin{tikzpicture}[thick,scale=.4]
+\foreach \b in {0,...,4} \foreach \r in {0,1} \draw[shift={(\b*7,-\r*5)}] (0,0) grid (6,4);
+\fill[black!70] (10,1) rectangle (11,2);
+\draw[line width=2pt] (-.8,-.5) -- (34.8,-.5) \foreach \x in {6.5,13.5,20.5,27.5} {(\x,4.6) -- (\x,-5.6)};
+\foreach \l [count=\i from 0] in {V,E,K,T,O,R} \path (\i+.5,3.5) node{\footnotesize\l} (\i+.5,2.5) node[yscale=-1]{\footnotesize\l} (5.5-\i,1.5) node[xscale=-1]{\footnotesize\l} (5.5-\i,.5) node[scale=-1]{\footnotesize\l};
+\draw[->,very thick] (-.4,1.5) to[bend right=50] (-.4,-2.5);
+\draw[->,very thick] (34.4,-2.5) to[bend right=50] (34.4,1.5);
+\foreach \x in {6.5,13.5,20.5,27.5} \draw[->,very thick] (\x-1.8,-5.4) to[bend right=50] (\x+1.8,-5.4);
+\foreach \x in {13.5,20.5,27.5} \draw[->,very thick] (\x+1.8,4.4) to[bend right=50] (\x-1.8,4.4);
+\end{tikzpicture}
+
+Pada gambar berikut terdapat satu garis horisontal dan empat garis vertikal. Sebanyak $24$ kotak disusun membentuk $4$ baris dan $6$ kolom. Kita sebut susunan ini sebagai blok. Pada sebuah blok, masing-masing kotak memuat sebuah huruf dari V, E, K, T, O, dan R dengan posisi yang kadang-kadang tidak umum. Dari pojok kiri atas, sebuah blok diputar $180^\circ$ terhadap garis horisontal seperti yang ditunjukkan anak panah sehingga posisinya sekarang berada di pojok kiri bawah. Kemudian dari pojok kiri bawah diputar $180^\circ$ terhadap garis vertikal terdekat seperti yang ditunjukkan anak panah sehingga posisinya sekarang berada di sebelah kanannya. Demikian blok ini diputar $180^\circ$ terus-menerus sesuai urutan yang ditunjukkan anak panah. Huruf yang dimuat oleh kotak berarsir adalah \ldots
+\end{problem}

@@ -1,0 +1,25 @@
+% ---
+% id: kmnr-2026-semifinal-kelas-9-10-8
+% status: terbit
+% sumber:
+%   label: KMNR 2026 Semifinal Kelas 9-10/8
+%   kompetisi: KMNR
+%   tahun: 2026
+%   jenjang: SMA
+%   babak: Semifinal Kelas 9-10
+%   nomor: '8'
+%   negara: Indonesia
+%   atribusi: KMNR 2026 Semifinal Kelas 9-10 SMA
+%   asal: wp_documents.zip (kelas-9-10-soal-babak-semifinal-kmnr-21-2526.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: C
+% ---
+\begin{problem}
+Nala ingin mewarnai setiap lingkaran berikut dengan sebuah warna. Setiap lingkaran yang terhubung oleh garis akan diwarnai dengan warna berbeda. Berapa minimal warna yang dibutuhkan Nala?
+
+\begin{tikzpicture}[thick,scale=.75]
+\draw (0,0)--(1.4,0)--(2,1.1)--(1.4,2.2)--(0,2.2)--(-.6,1.1)--cycle (0,0)--(0,2.2)--(1.4,0)--(1.4,2.2)--cycle;
+\foreach \x/\y in {0/0,1.4/0,2/1.1,1.4/2.2,0/2.2,-.6/1.1} \filldraw[fill=white] (\x,\y) circle(.22);
+\end{tikzpicture}
+\choices{$2$}{$3$}{$4$}{$5$}{$6$}
+\end{problem}

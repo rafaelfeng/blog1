@@ -1,0 +1,26 @@
+% ---
+% id: omvn-2009-sd-penyisihan-21
+% status: tinjau
+% sumber:
+%   label: OMVN 2009 SD Penyisihan/21
+%   kompetisi: OMVN
+%   tahun: 2009
+%   jenjang: SD
+%   babak: Penyisihan
+%   nomor: '21'
+%   negara: Indonesia
+%   atribusi: OMVN 2009 SD Penyisihan
+%   asal: wp_documents.zip (soal-penyisihan-omvn-sd-2009.pdf)
+%   ditambahkan: '2026-12-24'
+% catatan: Gambar kubusnya hilang di naskah, jadi kunci (A) tidak bisa diperiksa. Perlu gambar aslinya.
+% ---
+\begin{problem}
+Perhatikan gambar kubus di samping! Berikut ini yang merupakan jaring-jaring kubus tersebut adalah \ldots
+
+\begin{tikzpicture}[thick,scale=.6]
+\foreach \n/\a/\b [count=\i from 0] in {A/0/0,B/8/0,C/0/-4,D/8/-4} {\begin{scope}[shift={(\a,\b)}] \draw (0,0) grid (4,1) (1,1) rectangle (2,2) (3,-1) rectangle (4,0); \node at (-.8,1.5) {\n.}; \fill (3.3,.3) rectangle (3.7,.7); \end{scope}}
+\fill (.5,.5) circle (.25) (8.5,.5) circle (.25) (.5,-3.5) circle (.25) (9.5,-2.5) circle (.25);
+\fill (3.25,-.75) -- (3.75,-.75) -- (3.5,-.25) -- cycle (10.25,.25) -- (10.25,.75) -- (10.75,.5) -- cycle (1.25,-2.75) -- (1.75,-2.75) -- (1.5,-2.25) -- cycle (10.25,-3.75) -- (10.25,-3.25) -- (10.75,-3.5) -- cycle;
+\end{tikzpicture}
+\choices{A}{B}{C}{D}
+\end{problem}

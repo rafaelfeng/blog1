@@ -1,0 +1,27 @@
+% ---
+% id: kmnr-2026-sd-semifinal-kelas-3-4-9
+% status: terbit
+% sumber:
+%   label: KMNR 2026 SD Semifinal Kelas 3-4/9
+%   kompetisi: KMNR
+%   tahun: 2026
+%   jenjang: SD
+%   babak: Semifinal Kelas 3-4
+%   nomor: '9'
+%   negara: Indonesia
+%   atribusi: KMNR 2026 SD Semifinal Kelas 3-4
+%   asal: wp_documents.zip (kelas-3-4-soal-babak-semifinal-kmnr-21-2526.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: C
+% ---
+\begin{problem}
+Pada gambar ini terdapat $3$ segitiga kecil berwarna abu-abu. Berapa segitiga lagi yang harus diwarnai abu-abu agar banyaknya segitiga kecil abu-abu menjadi sama dengan banyaknya segitiga kecil putih?
+
+\begin{tikzpicture}[thick,scale=.65]
+\begin{scope}[cm={1,0,.5,.866,(0,0)}]
+\fill[gray!60] (1,2)--(2,2)--(1,3)--cycle (0,1)--(1,1)--(0,2)--cycle (3,0)--(3,1)--(2,1)--cycle;
+\foreach \i in {0,...,3} \draw (0,\i)--(4-\i,\i) (\i,0)--(\i,4-\i) (4-\i,0)--(0,4-\i);
+\end{scope}
+\end{tikzpicture}
+\choices{$3$}{$4$}{$5$}{$8$}
+\end{problem}

@@ -1,0 +1,24 @@
+% ---
+% id: kmnr-2019-sd-final-kelas-5-6-8
+% status: terbit
+% sumber:
+%   label: KMNR 2019 SD Final Kelas 5-6/8
+%   kompetisi: KMNR
+%   tahun: 2019
+%   jenjang: SD
+%   babak: Final Kelas 5-6
+%   nomor: '8'
+%   negara: Indonesia
+%   atribusi: KMNR 2019 SD Final Kelas 5-6
+%   asal: wp_documents.zip (final-kmnr14-kelas-56.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: '20'
+% ---
+\begin{problem}
+Sebuah kunci kombinasi kuno (seperti pada gambar) memerlukan koin untuk memutar kunci tersebut. Untuk memutar ke bawah (contoh dari angka $0$ menjadi angka $1$) diperlukan $2$ koin dan untuk memutar ke atas (contoh dari angka $0$ ke angka $9$) diperlukan $1$ koin. Berapa jumlah koin paling sedikit untuk mengubah kunci kombinasi dari posisi $0909$ ke posisi $4523$?
+
+\begin{tikzpicture}[thick,scale=.6]
+\foreach \a/\b/\c [count=\x] in {1/0/9,0/9/8,1/0/9,0/9/8}{\draw (\x,0) rectangle +(1,1);\draw (\x,1)--(\x+.15,1.8)--(\x+.85,1.8)--(\x+1,1) (\x,0)--(\x+.15,-.8)--(\x+.85,-.8)--(\x+1,0);\path (\x+.5,1.4)node{\a} (\x+.5,.5)node{\b} (\x+.5,-.4)node{\c};}
+\draw[->] (.6,-.4)--(.6,1.4);\draw[->] (5.4,1.4)--(5.4,-.4);\node[left,font=\small] at (.5,-.4){Putar ke atas};\node[right,font=\small] at (5.5,1.4){Putar ke bawah};
+\end{tikzpicture}
+\end{problem}

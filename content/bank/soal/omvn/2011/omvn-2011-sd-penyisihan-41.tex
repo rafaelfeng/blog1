@@ -1,0 +1,33 @@
+% ---
+% id: omvn-2011-sd-penyisihan-41
+% status: terbit
+% sumber:
+%   label: OMVN 2011 SD Penyisihan/41
+%   kompetisi: OMVN
+%   tahun: 2011
+%   jenjang: SD
+%   babak: Penyisihan
+%   nomor: '41'
+%   negara: Indonesia
+%   atribusi: OMVN 2011 SD Penyisihan
+%   asal: wp_documents.zip (soal-penyisihan-omvn-sd-2011.pdf)
+%   ditambahkan: '2026-12-24'
+% ---
+\begin{problem}
+Sudoku $4\times4$ adalah susunan bilangan-bilangan $1$, $2$, $3$, dan $4$ pada persegi $4$ satuan yang terbagi menjadi $4$ daerah (ditunjukkan dengan susunan persegi $2$ satuan yang dipisahkan) dan memenuhi semua syarat berikut:
+\begin{enumerate}
+\item Tidak terdapat bilangan yang sama pada setiap baris.
+\item Tidak terdapat bilangan yang sama pada setiap kolom.
+\item Tidak terdapat bilangan yang sama pada setiap daerah.
+\end{enumerate}
+Jika memungkinkan, selesaikan masalah sudoku berikut:
+
+\begin{tikzpicture}[scale=.62]
+\foreach \s [count=\i from 0] in {{4,,1,,,,,4,,1,,,,,,},{,2,3,,,,,,,,,,1,,,4},{,1,,,,,1,,,2,,,,,2,},{,2,,1,,,,,1,,2,,,,,},{,1,3,,,2,1,,,3,4,,,4,2,},{,,2,,,1,,,2,,,,,,,1},{,1,,,,,,,2,,,,,,,1},{,1,,,,,4,,2,,,,,,,3}} {
+\begin{scope}[shift={({mod(\i,4)*4.8},{-int(\i/4)*4.8})}]
+\draw (0,0) grid (4,4);
+\draw[very thick] (0,0) rectangle (4,4) (2,0) -- (2,4) (0,2) -- (4,2);
+\foreach \n [count=\j from 0] in \s \node at ({mod(\j,4)+.5},{3.5-int(\j/4)}) {\small\n};
+\end{scope}}
+\end{tikzpicture}
+\end{problem}

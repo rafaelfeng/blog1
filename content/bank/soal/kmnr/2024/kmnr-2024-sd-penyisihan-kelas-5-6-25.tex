@@ -1,0 +1,26 @@
+% ---
+% id: kmnr-2024-sd-penyisihan-kelas-5-6-25
+% status: terbit
+% sumber:
+%   label: KMNR 2024 SD Penyisihan Kelas 5-6/25
+%   kompetisi: KMNR
+%   tahun: 2024
+%   jenjang: SD
+%   babak: Penyisihan Kelas 5-6
+%   nomor: '25'
+%   negara: Indonesia
+%   atribusi: KMNR 2024 SD Penyisihan Kelas 5-6
+%   asal: wp_documents.zip (contoh-soal-penyisihan-kelas-5-6_kmnr-19.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: D
+% ---
+\begin{problem}
+Sebuah lingkaran dibagi menjadi $13$ bagian dengan $1$ bagian berbentuk lingkaran dengan jari-jari $12$ cm dan $12$ bagian lainnya memiliki luas yang sama. Semua garis pembagi lingkaran besar dapat memotong titik pusat $O$. Jika luas daerah yang diarsir adalah $128\pi$, total keliling dari daerah yang diarsir adalah \ldots
+
+\begin{tikzpicture}[thick,scale=.065]
+\foreach \a in {30,90,150,210,270,330} \fill[gray] (\a:12) arc(\a:\a+30:12)--(\a+30:20) arc(\a+30:\a:20)--cycle;
+\draw (0,0) circle(12) (0,0) circle(20);\foreach \a in {0,30,...,330} \draw (\a:12)--(\a:20);
+\fill (0,0) circle(.6) node[below]{$O$};
+\end{tikzpicture}
+\choices{$30\pi+60$ cm}{$30\pi+90$ cm}{$32\pi+64$ cm}{$32\pi+96$ cm}
+\end{problem}

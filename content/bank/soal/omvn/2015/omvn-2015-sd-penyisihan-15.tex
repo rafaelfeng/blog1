@@ -1,0 +1,31 @@
+% ---
+% id: omvn-2015-sd-penyisihan-15
+% status: terbit
+% sumber:
+%   label: OMVN 2015 SD Penyisihan/15
+%   kompetisi: OMVN
+%   tahun: 2015
+%   jenjang: SD
+%   babak: Penyisihan
+%   nomor: '15'
+%   negara: Indonesia
+%   atribusi: OMVN 2015 SD Penyisihan
+%   asal: wp_documents.zip (soal-penyisihan-2015-omvn-sd.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: C
+% ---
+\begin{problem}
+Suatu benda diletakkan di atas lantai berubin seperti pada gambar berikut.
+
+\begin{tikzpicture}[thick,x={(1cm,0cm)},y={(.5cm,.42cm)},z={(0cm,1cm)},line join=round]
+\draw[gray] \foreach \i in {0,...,4} {(\i-1,0,0) -- (\i-1,5,0)} \foreach \i in {0,...,5} {(-1,\i,0) -- (3,\i,0)};
+\filldraw[fill=black!35] (2,0,0) -- (-1,4,0) -- (-1,4,3.3) -- (2,0,3.3) -- cycle;
+\filldraw[fill=black!15] (2,0,0) -- (2,4,0) -- (2,4,3.3) -- (2,0,3.3) -- cycle;
+\filldraw[fill=white] (2,0,3.3) -- (2,4,3.3) -- (-1,4,3.3) -- cycle;
+\foreach \z in {1.1,2.2} \draw (-1,4,\z) -- (2,0,\z) -- (2,4,\z);
+\foreach \z in {.55,1.65,2.75} \node[right] at (2,4,\z) {30 cm};
+\end{tikzpicture}
+
+Setiap ubin adalah persegi berukuran $20$ cm $\times$ $20$ cm. Berapakah volume benda tersebut?
+\choices{$54.000$ cm$^3$}{$108.000$ cm$^3$}{$216.000$ cm$^3$}{$468.000$ cm$^3$}
+\end{problem}

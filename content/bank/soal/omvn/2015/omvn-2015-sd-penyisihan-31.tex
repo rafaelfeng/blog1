@@ -1,0 +1,31 @@
+% ---
+% id: omvn-2015-sd-penyisihan-31
+% status: terbit
+% sumber:
+%   label: OMVN 2015 SD Penyisihan/31
+%   kompetisi: OMVN
+%   tahun: 2015
+%   jenjang: SD
+%   babak: Penyisihan
+%   nomor: '31'
+%   negara: Indonesia
+%   atribusi: OMVN 2015 SD Penyisihan
+%   asal: wp_documents.zip (soal-penyisihan-2015-omvn-sd.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: '-5'
+% catatan: '"Tali busur" di naskah ditulis "busur".'
+% ---
+\begin{problem}
+$ABCD$ adalah persegi dengan panjang sisi $4$ cm.
+
+\begin{tikzpicture}[thick,scale=.95]
+\filldraw[fill=black!25] (0,0) arc(180:120:4) -- (2,2) arc(90:180:2) (2,3.464) arc(120:90:4) -- (2,4) -- cycle;
+\draw (0,0) node[below left]{$B$} rectangle (4,4) node[above right]{$D$} (4,0) node[below right]{$C$} (0,4) node[above left]{$A$} (2,0) node[below]{$F$} -- (2,2) node[right]{$H$} -- (2,3.35) node[right]{$G$} -- (2,4) node[above]{$E$};
+\end{tikzpicture}
+
+$E$ adalah titik tengah $AD$ dan $F$ adalah titik tengah $BC$. Busur $BD$ dengan pusat $C$ berjari-jari $4$ cm memotong $EF$ di $G$, dan busur $HB$ dengan pusat $F$ berjari-jari $2$ cm memotong $EF$ di $H$. Jika selisih luas $BGH$ dan $EGD$ dalam bentuk $m\pi-n$ dengan $m$ dan $n$ bilangan bulat, berapakah $m-n$?
+\end{problem}
+
+\begin{solution}
+Misalkan $R$ luas daerah $FCDG$ di dalam seperempat lingkaran besar. Luas $BGH=4\pi-R-\pi$ dan luas $EGD=2\times4-R$. Selisihnya $3\pi-8$, jadi $m-n=3-8=-5$.
+\end{solution}

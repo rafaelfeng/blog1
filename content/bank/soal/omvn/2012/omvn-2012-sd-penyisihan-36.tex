@@ -1,0 +1,25 @@
+% ---
+% id: omvn-2012-sd-penyisihan-36
+% status: tinjau
+% sumber:
+%   label: OMVN 2012 SD Penyisihan/36
+%   kompetisi: OMVN
+%   tahun: 2012
+%   jenjang: SD
+%   babak: Penyisihan
+%   nomor: '36'
+%   negara: Indonesia
+%   atribusi: OMVN 2012 SD Penyisihan
+%   asal: wp_documents.zip (soal-penyisihan-omvn-sd-2012.pdf)
+%   ditambahkan: '2026-12-24'
+% catatan: Huruf di sisi atas dadu paling kanan sebagian tertutup di naskah dan sisi alas dadu T dan O tidak bisa dipastikan. Perlu gambar yang lebih jelas atau kuncinya.
+% ---
+\begin{problem}
+Enam dadu identik disusun di atas papan seperti pada gambar. Masing-masing sisi dadu bertuliskan tepat satu huruf di antara V, E, K, T, O, dan R.
+
+\begin{tikzpicture}[thick,line join=round]
+\foreach \x/\y/\a/\b/\c in {1/0/T//,2/0/O//,3/0/R/T/K,0/1/V/E/,1/1/E/R/,2/1/K/T/V} {\filldraw[fill=white,shift={(\x,\y)}] (0,0) rectangle (1,1) (0,1) -- (.4,1.4) -- (1.4,1.4) -- (1,1) -- cycle (1,0) -- (1.4,.4) -- (1.4,1.4) -- (1,1) -- cycle; \path[shift={(\x,\y)}] (.5,.5) node{\large\a} (.7,1.2) node[xslant=1,yscale=.4]{\large\b} (1.2,.7) node[yslant=1,xscale=.4]{\large\c};}
+\end{tikzpicture}
+
+Huruf apa sajakah yang tidak mungkin terdapat pada sisi dadu yang menempel di papan?
+\end{problem}

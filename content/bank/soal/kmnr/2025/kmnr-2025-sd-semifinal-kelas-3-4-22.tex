@@ -1,0 +1,34 @@
+% ---
+% id: kmnr-2025-sd-semifinal-kelas-3-4-22
+% status: terbit
+% sumber:
+%   label: KMNR 2025 SD Semifinal Kelas 3-4/22
+%   kompetisi: KMNR
+%   tahun: 2025
+%   jenjang: SD
+%   babak: Semifinal Kelas 3-4
+%   nomor: '22'
+%   negara: Indonesia
+%   atribusi: KMNR 2025 SD Semifinal Kelas 3-4
+%   asal: wp_documents.zip (ns-semifinal-kmnr-20_3-4.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: C
+% catatan: Keping dianggap tidak boleh diputar; diperiksa dengan komputer untuk semua lanjutan permainan.
+% ---
+\begin{problem}
+Nala dan Ria akan bermain papan \textit{puzzle}. Masing-masing dari mereka memiliki beberapa keping \textit{puzzle} berbeda dengan bentuk seperti pada gambar berikut. Mereka bergantian menempatkan keping \textit{puzzle} di atas papan bidak. Yang paling banyak menempatkan potongan \textit{puzzle} akan menjadi pemenang.
+
+\begin{tikzpicture}[thick,scale=.55]
+\filldraw[fill=gray!35] (0,1) rectangle +(1,1) (1,1) rectangle +(1,1) (0,2) rectangle +(1,1);
+\draw (4,0) grid (8,4);
+\filldraw[fill=gray!70] (10,2) rectangle +(1,1) (11,2) rectangle +(1,1) (11,1) rectangle +(1,1);
+\path[font=\small] (1,-.5)node{\textit{Puzzle} Nala} (6,-.5)node{Papan Bidak} (11,-.5)node{\textit{Puzzle} Ria};
+\end{tikzpicture}
+
+Jika orang pertama yang bermain adalah Ria, maka manakah pilihan berikut yang merupakan posisi \textit{puzzle} pertamanya agar ia menang?
+
+\begin{tikzpicture}[thick,scale=.42]
+\foreach \s/\x/\y/\t in {0/2/3/A,6/0/2/B,12/1/2/C,18/0/1/D}{\begin{scope}[shift={(\s,0)}]\fill[gray!70] (\x,\y) rectangle +(2,1) (\x+1,\y-1) rectangle +(1,1);\draw (0,0) grid (4,4);\node at (2,-.7){\t};\end{scope}}
+\end{tikzpicture}
+\choices{Posisi A}{Posisi B}{Posisi C}{Posisi D}
+\end{problem}

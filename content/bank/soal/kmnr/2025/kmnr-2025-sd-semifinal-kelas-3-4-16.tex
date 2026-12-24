@@ -1,0 +1,31 @@
+% ---
+% id: kmnr-2025-sd-semifinal-kelas-3-4-16
+% status: terbit
+% sumber:
+%   label: KMNR 2025 SD Semifinal Kelas 3-4/16
+%   kompetisi: KMNR
+%   tahun: 2025
+%   jenjang: SD
+%   babak: Semifinal Kelas 3-4
+%   nomor: '16'
+%   negara: Indonesia
+%   atribusi: KMNR 2025 SD Semifinal Kelas 3-4
+%   asal: wp_documents.zip (ns-semifinal-kmnr-20_3-4.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: B
+% ---
+\begin{problem}
+Nala sedang menyusuri jalan lurus yang berisi beberapa pertokoan. Dia menjumpai sebuah penunjuk arah berisi informasi $3$ toko seperti pada gambar A. Tak lama berjalan, ia kembali menemukan penunjuk arah lain seperti pada gambar B namun salah satu tandanya sudah rusak. Informasi yang tepat pada penunjuk arah yang rusak tersebut adalah \ldots
+
+\begin{tikzpicture}[thick,scale=.62,font=\scriptsize]
+\foreach \s/\a/\b/\c/\t in {0/Toko Mainan 200 m/Toko Alat Tulis 100 m/Toko Olahraga 100 m/A,7/Toko Mainan 50 m/Toko Alat Tulis/Toko Olahraga 250 m/B}{
+\begin{scope}[shift={(\s,0)}]
+\fill[gray] (-.2,-.6) rectangle (.2,4.6);\node at (0,-1){Gambar \t};
+\filldraw[fill=white] (-2.4,3.5)--(1.9,3.5)--(1.9,3.2)--(2.7,3.9)--(1.9,4.6)--(1.9,4.3)--(-2.4,4.3)--cycle;\node at (-.1,3.9){\a};
+\filldraw[fill=white] (2.4,.1)--(-1.9,.1)--(-1.9,-.2)--(-2.7,.5)--(-1.9,1.2)--(-1.9,.9)--(2.4,.9)--cycle;\node at (.1,.5){\c};
+\end{scope}}
+\filldraw[fill=white] (-2.4,1.8)--(1.9,1.8)--(1.9,1.5)--(2.7,2.2)--(1.9,2.9)--(1.9,2.6)--(-2.4,2.6)--cycle;\node at (-.1,2.2){Toko Alat Tulis 100 m};
+\begin{scope}[shift={(7,0)}]\filldraw[fill=white] (1.6,1.8)--(-1.9,1.8)--(-1.9,1.5)--(-2.7,2.2)--(-1.9,2.9)--(-1.9,2.6)--(1.6,2.6)--(1.3,2.35)--(1.7,2.15)--cycle;\node at (-.3,2.2){Toko Alat Tulis};\end{scope}
+\end{tikzpicture}
+\choices{$100$ m}{$50$ m}{$150$ m}{$200$ m}
+\end{problem}

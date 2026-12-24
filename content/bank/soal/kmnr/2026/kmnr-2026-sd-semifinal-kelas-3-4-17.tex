@@ -1,0 +1,26 @@
+% ---
+% id: kmnr-2026-sd-semifinal-kelas-3-4-17
+% status: terbit
+% sumber:
+%   label: KMNR 2026 SD Semifinal Kelas 3-4/17
+%   kompetisi: KMNR
+%   tahun: 2026
+%   jenjang: SD
+%   babak: Semifinal Kelas 3-4
+%   nomor: '17'
+%   negara: Indonesia
+%   atribusi: KMNR 2026 SD Semifinal Kelas 3-4
+%   asal: wp_documents.zip (kelas-3-4-soal-babak-semifinal-kmnr-21-2526.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: C
+% ---
+\begin{problem}
+Perhatikan pola berikut.
+
+\begin{tikzpicture}[thick,scale=.42]
+\foreach \n/\s in {1/0,2/5,3/11}{\foreach \r in {-\n,...,\n}{\pgfmathtruncatemacro\k{\n+1-abs(\r)}\foreach \c in {1,...,\k}\draw (\s+\c-\k/2-1,\r) rectangle +(1,1);}\node[font=\small] at (\s,-4){Pola \n};}
+\end{tikzpicture}
+
+Banyak persegi panjang kecil pada pola ke-29 adalah \ldots
+\choices{$676$}{$784$}{$900$}{$961$}
+\end{problem}

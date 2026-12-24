@@ -185,7 +185,32 @@
   alias: [PHI UNISMA, PHI]
   negara: Indonesia
   jenis: isian
-  tingkat: { Penyisihan: 2, Final: 3, "*": 3 }
+  # SD sejak 2021 terbagi menjadi Level 2 (kelas 3-4) dan Level 3 (kelas 5-6)
+  tingkat: { "Penyisihan Level 2": 1, "Penyisihan Level 3": 1, "Final Level 2": 2, "Final Level 3": 2, Penyisihan: 2, Final: 3, "*": 3 }
+- kode: OMVN
+  nama: Olimpiade Matematika Vektor Nasional, Universitas Negeri Malang
+  jenjang: [SD, SMP, SMA]
+  alias: [OMVN, Olimpiade Matematika Vektor Nasional]
+  negara: Indonesia
+  jenis: isian
+  tingkat: { Penyisihan: { "1-25": 1, "*": 2 }, "*": 2 }
+- kode: KMNR
+  nama: Kompetisi Matematika Nalaria Realistik
+  jenjang: [SD, SMP, SMA]
+  alias: [KMNR, Kompetisi Matematika Nalaria Realistik]
+  negara: Indonesia
+  jenis: isian
+  # babak ditulis bersama kelasnya, misalnya "Semifinal Kelas 5-6"
+  tingkat:
+    Penyisihan Kelas 3-4: 1
+    Penyisihan Kelas 5-6: { "1-15": 1, "*": 2 }
+    Penyisihan Kelas 7-8: { "1-15": 1, "*": 2 }
+    Semifinal Kelas 3-4: { "1-15": 1, "*": 2 }
+    Semifinal Kelas 5-6: { "1-10": 1, "*": 2 }
+    Semifinal Kelas 7-8: 2
+    Semifinal Kelas 9-10: 2
+    Semifinal Kelas 11-12: { "1-15": 2, "*": 3 }
+    "*": 2
 - kode: PEMNAS UB
   nama: PEMNAS Universitas Brawijaya
   jenjang: SMA

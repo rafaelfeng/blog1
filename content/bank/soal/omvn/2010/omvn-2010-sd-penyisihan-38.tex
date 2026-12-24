@@ -1,0 +1,31 @@
+% ---
+% id: omvn-2010-sd-penyisihan-38
+% status: terbit
+% sumber:
+%   label: OMVN 2010 SD Penyisihan/38
+%   kompetisi: OMVN
+%   tahun: 2010
+%   jenjang: SD
+%   babak: Penyisihan
+%   nomor: '38'
+%   negara: Indonesia
+%   atribusi: OMVN 2010 SD Penyisihan
+%   asal: wp_documents.zip (soal-penyisihan-omvn-sd-2010.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: '5'
+% catatan: Huruf baris bawah di naskah dimulai lagi dari E setelah kotak pojok; ditulis menurut urutan huruf (pojok E, lalu K, T, O, ...).
+% ---
+\begin{problem}
+Defi menuliskan huruf-huruf V, E, K, T, O, R mulai dari kotak pojok kiri atas ke bawah kemudian ke kanan dan seterusnya sesuai urutan mengikuti garis anak panah seperti pada gambar kemudian berakhir di kotak yang berarsir.
+
+\begin{tikzpicture}[scale=.5]
+\draw[thick] (0,0) grid (17,8);
+\foreach \x in {1,...,17} \node at (\x-.5,8.5) {\scriptsize\x};
+\foreach \l [count=\i] in {V,E,K,T,O,R,V,E} \node at (.5,8.5-\i) {\footnotesize\l};
+\foreach \l [count=\i] in {K,T,O,R,V,E,K,T,O,R} \node at (\i+.5,.5) {\footnotesize\l};
+\fill[black!70] (4,4) rectangle (5,5);
+\draw[->] (11.5,.5) -- (16.5,.5) -- (16.5,7.5) -- (1.5,7.5) -- (1.5,1.5) -- (15.5,1.5) -- (15.5,6.5) -- (2.5,6.5) -- (2.5,2.5) -- (14.5,2.5) -- (14.5,5.5) -- (3.5,5.5) -- (3.5,3.5) -- (13.5,3.5) -- (13.5,4.5) -- (5.1,4.5);
+\end{tikzpicture}
+
+Di antara $17$ kolom (termasuk kolom yang memuat kotak berarsir), banyaknya kolom yang memuat semua huruf V, E, K, T, O, dan R ada sebanyak \ldots{} kolom.
+\end{problem}

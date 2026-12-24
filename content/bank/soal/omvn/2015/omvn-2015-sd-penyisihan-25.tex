@@ -1,0 +1,27 @@
+% ---
+% id: omvn-2015-sd-penyisihan-25
+% status: terbit
+% sumber:
+%   label: OMVN 2015 SD Penyisihan/25
+%   kompetisi: OMVN
+%   tahun: 2015
+%   jenjang: SD
+%   babak: Penyisihan
+%   nomor: '25'
+%   negara: Indonesia
+%   atribusi: OMVN 2015 SD Penyisihan
+%   asal: wp_documents.zip (soal-penyisihan-2015-omvn-sd.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: $\frac{\pi\sqrt3}6\times100\%$ (sekitar $90{,}7\%$)
+% ---
+\begin{problem}
+Pada gambar di bawah ini, koin dengan ukuran sama disusun pada sebuah bidang yang tak terbatas sehingga setiap koin menyinggung $6$ koin lainnya.
+
+\begin{tikzpicture}[scale=.3]
+\foreach \y in {0,2,4} \foreach \x in {0,...,11} \draw (2*\x,1.732*\y) circle (1);
+\foreach \y in {1,3} \foreach \x in {0,...,10} \draw (2*\x+1,1.732*\y) circle (1);
+\foreach \a in {0,60,...,300} \draw[->,thick] (12,3.464) -- +(\a:2);
+\end{tikzpicture}
+
+Berapakah persentase daerah yang tertutupi koin?
+\end{problem}

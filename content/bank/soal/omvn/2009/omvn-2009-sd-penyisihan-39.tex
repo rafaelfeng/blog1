@@ -1,0 +1,30 @@
+% ---
+% id: omvn-2009-sd-penyisihan-39
+% status: tinjau
+% sumber:
+%   label: OMVN 2009 SD Penyisihan/39
+%   kompetisi: OMVN
+%   tahun: 2009
+%   jenjang: SD
+%   babak: Penyisihan
+%   nomor: '39'
+%   negara: Indonesia
+%   atribusi: OMVN 2009 SD Penyisihan
+%   asal: wp_documents.zip (soal-penyisihan-omvn-sd-2009.pdf)
+%   ditambahkan: '2026-12-24'
+% catatan: Jaring-jaring dengan 8 persegi tidak menutup bangun pada gambar (a), jadi kunci naskah (2, 1, dan 8) tidak bisa dipastikan.
+% ---
+\begin{problem}
+Perhatikan gambar berikut:
+
+\begin{tikzpicture}[thick,scale=.75]
+\draw (0,0) rectangle (2,2) (0,2) -- (1,2.9) -- (3,2.9) -- (2,2) (2,0) -- (3,.9) -- (3,2.9) -- (5,2.9) -- (5,.9) -- (3,.9) (5,.9) -- (4,0) -- (2,0);
+\path (1,1) node{\Large O} (2.5,1.45) node{\Large M} (4,1.9) node{\Large V} (2.5,-.6) node{Gambar (a)};
+\begin{scope}[xshift=7cm]
+\foreach \x/\y/\n in {0/0/1,1/0/2,2/0/3,2/1/4,3/1/5,4/1/6,2/2/7,3/2/8} \draw (\x,\y) rectangle +(1,1) +(.5,.5) node{\n};
+\node at (2.5,-.6) {Gambar (b)};
+\end{scope}
+\end{tikzpicture}
+
+Gambar (b) merupakan jaring-jaring untuk membentuk bangun pada Gambar (a). Angka-angka pada sisi jaring-jaring di Gambar (b) yang bersesuaian dengan huruf-huruf O, M, dan V pada bangun Gambar (a), secara berturut-turut adalah \ldots
+\end{problem}

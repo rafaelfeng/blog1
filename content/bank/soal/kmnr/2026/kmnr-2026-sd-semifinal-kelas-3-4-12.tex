@@ -1,0 +1,29 @@
+% ---
+% id: kmnr-2026-sd-semifinal-kelas-3-4-12
+% status: terbit
+% sumber:
+%   label: KMNR 2026 SD Semifinal Kelas 3-4/12
+%   kompetisi: KMNR
+%   tahun: 2026
+%   jenjang: SD
+%   babak: Semifinal Kelas 3-4
+%   nomor: '12'
+%   negara: Indonesia
+%   atribusi: KMNR 2026 SD Semifinal Kelas 3-4
+%   asal: wp_documents.zip (kelas-3-4-soal-babak-semifinal-kmnr-21-2526.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: B
+% ---
+\begin{problem}
+Nilai $x$ pada gambar berikut adalah \ldots
+
+\begin{tikzpicture}[thick,scale=1.1]
+\coordinate(P)at(0,0);\coordinate(Q)at(2,0);\coordinate(R)at(2,3.464);
+\coordinate(U)at(2,2.35);\coordinate(V)at(-.61,0);
+\draw (V)--(Q)--(R)--(P) (V)--(U) (1.8,0)--(1.8,.2)--(2,.2) (.35,0) arc(0:60:.35);
+\path[name path=p](P)--(R);\path[name path=q](V)--(U);\path[name intersections={of=p and q,by=X}];
+\path (.55,.28)node[font=\scriptsize]{$60^\circ$} (1.78,1.83)node[font=\scriptsize]{$48^\circ$} ($(X)+(51:1.12)$)node[font=\scriptsize]{$x^\circ$};
+\draw ($(X)+(60:.85)$) arc(60:42:.85);
+\end{tikzpicture}
+\choices{$12$}{$18$}{$24$}{$30$}
+\end{problem}
