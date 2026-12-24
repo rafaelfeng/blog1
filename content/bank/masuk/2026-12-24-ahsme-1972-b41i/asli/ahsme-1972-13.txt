@@ -1,0 +1,26 @@
+% === Soal 13 | Topik: geometri | Sumber: AHSME 1972 | Tipe: mcq ===
+% \begin{tikzpicture}[scale=5]
+% \draw[line width=0.8pt] (0,0) rectangle (1,1);
+% \draw[line width=0.8pt] (0,0)--(0.4,1);
+% \draw[line width=0.8pt] (0,0.6)--(1,0.2);
+% \node[above left] at (0,1) {D};
+% \node[above] at (0.4,1) {E};
+% \node[above right] at (1,1) {C};
+% \node[left] at (0,0.6) {P};
+% \node[right] at (0.25,0.55) {M};
+% \node[right] at (1,0.2) {Q};
+% \node[below left] at (0,0) {A};
+% \node[below right] at (1,0) {B};
+% \end{tikzpicture}
+
+Di dalam persegi $ABCD$ (Lihat gambar) dengan sisi-sisi yang panjangnya $12$ inci, ruas $AE$ ditarik dengan $E$ adalah titik pada $DC$ yang berjarak $5$ inci dari $D$.
+Garis bagi tegak lurus dari $AE$ ditarik dan memotong $AE, AD$, dan $BC$ berturut-turut di titik-titik $M, P$, dan $Q$. Perbandingan ruas $PM$ terhadap $MQ$ adalah
+(A) $5:12$
+(B) $5:13$
+(C) $5:19$
+(D) $1:4$
+(E) $5:21$
+% images: /uploads/diagrams/68e2a046fed5b7d2ce51c5f01c1ed406.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 13](https://artofproblemsolving.com/wiki/index.php?title=1972_AHSME_Problems/Problem_13)

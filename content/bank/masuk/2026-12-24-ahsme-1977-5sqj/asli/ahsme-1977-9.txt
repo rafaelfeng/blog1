@@ -1,0 +1,23 @@
+% === Soal 9 | Topik: geometri | Sumber: AHSME 1977 | Tipe: mcq ===
+% \begin{tikzpicture}[scale=1.3]
+% \draw (0,0) circle (2);
+% \draw ({2*cos(285)},{2*sin(285)})--({2*cos(175)},{2*sin(175)})--({2*cos(65)},{2*sin(65)})--({2*cos(315)},{2*sin(315)})--cycle;
+% \draw ({2*0.839},{2*-1.453})--({2*cos(175)},{2*sin(175)});
+% \draw ({2*0.839},{2*-1.453})--({2*cos(65)},{2*sin(65)});
+% \fill ({2*cos(285)},{2*sin(285)}) circle (1.5pt); \node[below right] at ({2*cos(285)},{2*sin(285)}) {$A$};
+% \fill ({2*cos(175)},{2*sin(175)}) circle (1.5pt); \node[left] at ({2*cos(175)},{2*sin(175)}) {$B$};
+% \fill ({2*cos(65)},{2*sin(65)}) circle (1.5pt); \node[above right] at ({2*cos(65)},{2*sin(65)}) {$C$};
+% \fill ({2*cos(315)},{2*sin(315)}) circle (1.5pt); \node[below right] at ({2*cos(315)},{2*sin(315)}) {$D$};
+% \fill ({2*0.839},{2*-1.453}) circle (1.5pt); \node[below right] at ({2*0.839},{2*-1.453}) {$E$};
+% \end{tikzpicture}
+
+Pada gambar di samping, $\measuredangle E=40^\circ$ dan busur $AB$, busur $BC$, dan busur $CD$ semuanya sama panjang. Tentukan besar $\measuredangle ACD$.
+(A) $10^\circ$
+(B) $15^\circ$
+(C) $20^\circ$
+(D) $\left(\frac{45}{2}\right)^\circ$
+(E) $30^\circ$
+% images: /uploads/diagrams/b740af68b0312fdcafabc8d57e1a46d9.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 9](https://artofproblemsolving.com/wiki/index.php?title=1977_AHSME_Problems/Problem_9)

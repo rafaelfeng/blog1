@@ -148,6 +148,16 @@ function checkBatch(dir) {
   return { dicek: mine.length, gagal: out };
 }
 
+// similarity() compares words only: "Jika $x = ...$, maka $1/x$ sama dengan" of two papers is not
+// one problem, unless the formulas are the same too
+function samePaper(e, d) {
+  const a = e.sumber, b = d.meta.sumber;
+  const differs = (k) => a[k] && b[k] && String(a[k]) !== String(b[k]);
+  if (!differs('kompetisi') && !differs('tahun')) return true;
+  const flat = (s) => String(s).replace(/\s+/g, '');
+  return flat(e.statement) === flat(d.statement);
+}
+
 async function processBatch(dir, { again, terbit, gemini }) {
   const batch = path.basename(dir);
   const sheetFile = path.join(dir, 'sumber.yml');
@@ -164,7 +174,7 @@ async function processBatch(dir, { again, terbit, gemini }) {
   const edited = again && terbit ? editedFiles(mine.map((p) => p.file)) : new Set();
   const replaced = again ? mine.filter((p) => (p.status === 'tinjau' || terbit) && !edited.has(p.file)) : [];
   const kept = mine.filter((p) => edited.has(p.file));
-  const existing = all.filter((p) => !replaced.includes(p) && !kept.includes(p)).map((p) => ({ id: p.meta.id, statement: p.statement }));
+  const existing = all.filter((p) => !replaced.includes(p) && !kept.includes(p)).map((p) => ({ id: p.meta.id, statement: p.statement, sumber: p.meta.sumber || {} }));
   report.ganti = {};
   const results = [];
   for (const name of fs.readdirSync(dir).sort()) {
@@ -211,7 +221,7 @@ async function processBatch(dir, { again, terbit, gemini }) {
   report.lewati = [];
   for (const d of drafts) {
     // the same problem uploaded again (same PDF in two batches): not a new draft
-    const twin = existing.find((e) => e.statement && Intake.similarity(e.statement, d.statement) >= 0.95);
+    const twin = existing.find((e) => e.statement && Intake.similarity(e.statement, d.statement) >= 0.95 && samePaper(e, d));
     if (twin) { report.lewati.push(`${d.meta.sumber.label}: sama dengan ${twin.id}`); continue; }
     const o = match(d);
     if (o && kept.includes(o)) {

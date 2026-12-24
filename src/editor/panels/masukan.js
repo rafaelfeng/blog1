@@ -47,7 +47,7 @@
           return h('label.field', null, h('span.field-label', null, label + (opts.req ? ' *' : '')), i);
         }
         var files = h('input', { type: 'file', multiple: true, accept: '.tex,.txt,.md,.pdf' });
-        var paste = h('textarea.tex', { rows: 9, placeholder: 'Atau tempel teks soal di sini (TeX atau teks biasa). Boleh berisi banyak kompetisi sekaligus: beri judul di atas tiap bagian, misalnya "OMITS 2021 SMP Penyisihan" atau \\section*{LMNas 33 UGM Semifinal (SMA)}. Soal dipisah menurut nomornya: "1.", "Problem 2", "Soal 3", \\begin{problem}, \\item…' });
+        var paste = h('textarea.tex', { rows: 9, placeholder: 'Atau tempel teks soal di sini (TeX atau teks biasa). Boleh berisi banyak kompetisi sekaligus: beri judul di atas tiap bagian, misalnya "OMITS 2021 SMP Penyisihan" atau \\section*{LMNas 33 UGM Semifinal (SMA)}. Soal dipisah menurut nomornya: "1.", "Problem 2", "Soal 3", \\begin{problem}, \\item…, atau "% === Soal 4 | Topik: … | Sumber: AHSME 1983 ===".' });
         var bahasa = h('select', null, h('option', { value: '' }, 'Bahasa: otomatis'), h('option', { value: 'id' }, 'Indonesia'), h('option', { value: 'en' }, 'Inggris'));
         bahasa.value = sheet.bahasa || '';
         bahasa.addEventListener('change', function () { sheet.bahasa = bahasa.value; keepSheet(); });

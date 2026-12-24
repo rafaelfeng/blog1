@@ -1,0 +1,24 @@
+% === Soal 35 | Topik: geometri | Sumber: AHSME 1972 | Tipe: mcq ===
+% \begin{tikzpicture}[scale=5]
+% \draw[line width=0.8pt] (0,0) rectangle (1,1);
+% \draw[line width=0.8pt] (0,0)--(0.25,0.433)--(0.5,0);
+% \node[above left] at (0,1) {Z};
+% \node[above right] at (1,1) {Y};
+% \node[below left] at (0,0) {A};
+% \node[below right] at (1,0) {X};
+% \node[below] at (0.5,0) {B};
+% \node[above] at (0.25,0.433) {P};
+% \end{tikzpicture}
+
+Segitiga sama sisi $ABP$ (lihat gambar) dengan sisi $AB$ yang panjangnya $2$ inci diletakkan di dalam persegi $AXYZ$ dengan sisi yang panjangnya $4$
+inci sehingga $B$ terletak pada sisi $AX$. Segitiga diputar searah jarum jam terhadap $B$, lalu $P$, dan seterusnya sepanjang sisi-sisi persegi
+hingga $P$ kembali ke posisi semula. Panjang lintasan dalam inci yang dilalui oleh titik sudut $P$ sama dengan
+(A) $20\pi/3$
+(B) $32\pi/3$
+(C) $12\pi$
+(D) $40\pi/3$
+(E) $15\pi$
+% images: /uploads/diagrams/5c1bc1fa21befaa4cfe3b94505cd2f3d.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 35](https://artofproblemsolving.com/wiki/index.php?title=1972_AHSME_Problems/Problem_35)
