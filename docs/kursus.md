@@ -15,6 +15,10 @@ Before step 1 the public page stays as it is, and the pages behind the login say
 (24 December 2026) added syllabus, questions, homework, absence, notices, invoices and parents. Until the file is run
 again, the pages work with what the first version gives and the manager reads a line that says so.
 
+The third version (also 24 December 2026) added the drawing of a class, the place at the top of `kursus/` and the text of
+the pop-up. Until the file is run again, the pop-up promotes every class that takes pupils, and the part *Tampilan dan
+promosi* is missing in *Ubah kelas*.
+
 ## The rooms
 
 The course area has its own frame instead of the header and footer of the site: a menu on the left (on a phone a bar
@@ -47,6 +51,30 @@ Around a quiz: `susun` (write, or read a `.tex` file, see docs/import-tex.md), `
 | Help | question, problem, private class | question | asks for a substitute | answers, assigns the substitute |
 | Teaching | | | free hours, profile, sessions and fee per month | marks fees as paid, CSV |
 
+## Promoting a class
+
+In *Kelas* → *Ubah kelas* → *Tampilan dan promosi*, for each class:
+
+| Field | What it does |
+| --- | --- |
+| Drawing | one of six; *Otomatis* takes one that fits the name |
+| *Tampilkan besar di bagian atas halaman Kursus* | the big card at the top of `kursus/`, up to four classes in turn. Without a choice the first open class is there |
+| *Promosikan di pop-up* | on by default; off keeps the class in the list only |
+| *Kalimat promosi* | the sentence in the pop-up and in the big card; empty takes the start of the description |
+| *Pop-up sampai* | the last day of the pop-up (WIB) |
+
+A test class that takes pupils and is in the list is promoted too: leave it as *Draf*, or switch the pop-up off.
+*Lihat pop-up* in the row of a class shows it at once, whatever the rules below say (`index.html?promo=<class>`).
+
+The pop-up is a card in the corner (on a phone at the bottom). It does not lock the page or take the focus.
+
+- One class at a time that takes pupils and has a place. The level that the reader chose comes first, then the order of `kursus/`.
+- After 30 seconds on the first page of a new reader, after 8 seconds on later pages, and at most once a week.
+- A class that was closed stays away for 30 days; *Jangan tampilkan lagi* stops all of them for a year. This is kept in the browser (`pb.promo`).
+- Only on the front page, the collection, the list of the bank, training plans, the contest list and similar pages. Never
+  on a problem, a paper, in a contest, at login, in the course area, on pages for managers, and never for tutors, markers,
+  organizers and managers.
+
 ## Rules that are easy to forget
 
 - The site moves no money. Prices, invoices and fees are numbers the manager types; transfers are done by hand.
@@ -74,6 +102,8 @@ local Postgres only: `supabase/uji-kursus.sql`. Frame and menus: `scripts/lib/ku
 `src/assets/js/ruang-awal.js` (role before the first drawing) and `ruang-rangka.js`; pages
 `scripts/lib/kursus-ruang-templates.js`; scripts `src/assets/js/kursus*.js` and `kelola-kursus*.js`, all on
 `kursus-alat.js` (calls, times, `K.layar` for the parts of a room) and `kursus-papan.js` (week ruler, lists, invoices).
+Promotion: `src/assets/js/kelas-kartu.js` (`PBKelas`: drawings, price, places, choice of the class; shared by the course
+area and the pop-up), `promo.js`, `src/assets/css/kelas-kartu.css`; `promosi` in `scripts/lib/templates.js` lists the pages.
 Looks: `src/assets/css/ruang-kelas.css` (frame, ruler, rooms; classes `rk-`) over `kursus.css`.
 The script of a room needs a part for each entry of its menu; a test checks it.
 Texts written by tutors and pupils go through `KontesAlat.html` or text nodes, never `innerHTML`.
