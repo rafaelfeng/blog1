@@ -335,6 +335,10 @@ td.al-l .st-cell { text-align: left; } td.al-c .st-cell { text-align: center; } 
 .item-list li input[type=checkbox] { align-self: center; margin: 0; width: 16px; height: 16px; }
 .bank-sel { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 6px 0; font-size: .9rem; }
 .bank-sel.on { position: sticky; top: 46px; z-index: 4; background: var(--manila); padding: 6px 10px; border-radius: 4px; }
+.terbit-dialog input[type="checkbox"] { width: auto; margin: 0 .3rem 0 0; }
+.btn.terbit-semua[hidden] { display: none; }
+.terbit-dialog summary { cursor: pointer; color: var(--slate); margin: .4rem 0; }
+.terbit-daftar { max-height: 40vh; overflow: auto; font-size: .88rem; padding-left: 1.2rem; }
 .bank-undo { font-size: .9rem; }
 .bank-undo > div { background: #fff6e0; border-left: 3px solid #b58a2b; padding: 6px 10px; margin: 4px 0; }
 .bank-undo summary { cursor: pointer; color: var(--slate); }

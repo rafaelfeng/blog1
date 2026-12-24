@@ -138,7 +138,14 @@ ditebak di dalam bidang itu. Bila jumlah soal berbeda dari `% Item`, pratinjau m
 **Hapus**. Satu penghapusan adalah satu commit; "Urungkan" mengembalikan berkas yang sama persis.
 
 **Tinjau sebelum terbit.** Di daftar kiriman, "Tinjau" membuka soal di samping teks aslinya.
-Perbaiki teks dan klasifikasinya, lalu tekan **Terbitkan**. Dari baris perintah:
+Perbaiki teks dan klasifikasinya, lalu tekan **Terbitkan**.
+
+**Semua draf sekaligus.** Tombol "Terbitkan semua draf" (tab Bank soal dan Masukan) membaca semua
+draf, lalu menanyakan berapa yang terbit. Draf yang masih punya `periksa` atau `catatan` hanya ikut
+bila dicentang. Satu kali terbit adalah satu commit; "Kembalikan jadi draf" di tab Bank soal
+mengurungkannya tanpa menimpa soal yang sudah diubah sejak itu.
+
+Dari baris perintah:
 
 ```sh
 node scripts/intake.js                  # konversi kiriman baru di content/bank/masuk/

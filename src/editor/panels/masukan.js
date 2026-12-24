@@ -83,7 +83,9 @@
             h('span.muted', null, 'Pratinjau muncul otomatis di atas, sebelum apa pun disimpan.'))));
         el.appendChild(out);
         var batchList = h('div.intake-batches');
-        el.appendChild(h('h3', null, 'Kiriman'));
+        // every draft of the bank, not only those of one batch
+        var pubAll = E.Bank.publishButton(function () { seen = {}; review.innerHTML = ''; loadBatches(); });
+        el.appendChild(h('div.panel-head', null, h('h3', null, 'Kiriman'), h('div.actions', null, pubAll)));
         el.appendChild(batchList);
         el.appendChild(review);
 
@@ -431,6 +433,7 @@
         }
 
         function loadBatches(waitFor) {
+          pubAll.refresh();
           batchList.innerHTML = '';
           batchList.appendChild(h('p.muted', null, 'Memuat…'));
           E.Store.list(DIR).then(function (items) {
