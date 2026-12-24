@@ -1,0 +1,44 @@
+% === Soal 9 | Topik: aljabar | Tipe: fillinblank ===
+The puzzle below is composed of circles and arrows. A dashed arrow indicates addition, while a solid arrow indicates multiplication. For example, the solution to the diagram on the left is a number whose sum is $5+9$, which is 14. The solution to the diagram on the right is a number that, when multiplied by 6, gives us 12, which by working backwards, leads us to a solution of 2. Note that there could be more than 2 arrows pointing to a circle, in which case there is one operation (addition or multiplication) with more than 2 numbers involved.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[>=stealth, circ/.style={circle, draw, thick, minimum size=1cm, font=\large}]
+%         \node[circ] (a5) at (0,0) {5};
+%         \node[circ] (a9) at (2.4,0) {9};
+%         \node[circ] (aq) at (1.2,2.2) {?};
+%         \draw[->, thick, dashed] (a5) -- (aq);
+%         \draw[->, thick, dashed] (a9) -- (aq);
+%         \node[circ] (bq) at (4.8,0) {?};
+%         \node[circ] (b6) at (7.2,0) {6};
+%         \node[circ] (b12) at (6,2.2) {12};
+%         \draw[->, thick] (bq) -- (b12);
+%         \draw[->, thick] (b6) -- (b12);
+%     \end{tikzpicture}
+
+In the following puzzle below, if all the circles must contain positive integers, what number must be placed in the circle with the question mark?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[>=stealth, circ/.style={circle, draw, thick, minimum size=1.1cm, font=\large}]
+%         \node[circ] (c) at (0,0) {41};
+%         \node[circ] (top) at (0,2.6) {};
+%         \node[circ] (ur) at (2.25,1.3) {10};
+%         \node[circ] (lr) at (2.25,-1.3) {};
+%         \node[circ] (bot) at (0,-2.6) {};
+%         \node[circ] (ll) at (-2.25,-1.3) {?};
+%         \node[circ] (ul) at (-2.25,1.3) {};
+%         \draw[->, thick] (top) -- (ul);
+%         \draw[->, thick] (top) -- (ur);
+%         \draw[->, thick, dashed] (top) -- (c);
+%         \draw[->, thick, dashed] (ul) -- (c);
+%         \draw[->, thick, dashed] (ur) -- (c);
+%         \draw[->, thick] (ll) -- (ul);
+%         \draw[->, thick, dashed] (ll) -- (c);
+%         \draw[->, thick] (ll) -- (bot);
+%         \draw[->, thick] (lr) -- (ur);
+%         \draw[->, thick, dashed] (lr) -- (c);
+%         \draw[->, thick] (lr) -- (bot);
+%         \draw[->, thick, dashed] (bot) -- (c);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/93e0406572cb79de0ba4adcab393b5f3.png
+% images: /uploads/diagrams/a9c94b35d7496e1a33212d1b2560b416.png
+% Kunci: 3 (computed; the answer key file in the source folder is empty)

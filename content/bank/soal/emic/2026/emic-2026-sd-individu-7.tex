@@ -1,0 +1,29 @@
+% ---
+% id: emic-2026-sd-individu-7
+% status: tinjau
+% sumber:
+%   label: EMIC 2026 SD Individu/7
+%   kompetisi: EMIC
+%   tahun: 2026
+%   jenjang: SD
+%   peserta: individu
+%   nomor: '7'
+%   negara: International
+%   bidang: ko
+%   atribusi: EMIC 2026 SD
+%   asal: masuk/2026-12-24-emic-2026-sd-individu-767g/EMIC_2026_Individual_Contest.txt
+%   ditambahkan: '2026-12-24'
+% klasifikasi:
+%   bahasa: en
+% jawaban: '126'
+% asli: content/bank/masuk/2026-12-24-emic-2026-sd-individu-767g/asli/emic-2026-sd-individu-7.txt
+% ---
+\begin{problem}
+How many different rectangles (including squares) in different locations in the diagram below can be formed using the grid lines? Note: For example, the unit squares count as 21 different rectangles.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+ \foreach \c in {1,...,6} { \foreach \r in {1,...,\the\numexpr7-\c\relax} { \draw (\c-1,\r-1) rectangle (\c,\r); } }
+\end{tikzpicture}
+\end{center}
+\end{problem}

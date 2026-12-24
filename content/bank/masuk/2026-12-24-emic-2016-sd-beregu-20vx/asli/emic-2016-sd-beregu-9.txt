@@ -1,0 +1,63 @@
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+The 6 by 6 table in the diagram below is divided into 17 regions, each containing a number. Each of the 36 squares contains one of the numbers 1, 2, 3, 4, 5 and 6. All six numbers appear in every row and every column. The number in a white region is the number in the only square of the region. The number in a yellow region is the difference when the number in one of the squares is subtracted from the number in the other square. The number in a green region is the quotient when the number in one of the squares is divided by the number in the other square. The number in a red region is the sum of the numbers in all the squares of the region. The number in a blue region is the product of the numbers in all the squares of the region. Fill in the 36 numbers.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=1cm, y=-1cm]
+%         \fill[green] (0,0) rectangle (1,1);
+%         \fill[cageblue] (1,0) rectangle (3,1);
+%         \fill[white] (3,0) rectangle (4,1);
+%         \fill[yellow] (4,0) rectangle (6,1);
+%         \fill[green] (0,1) rectangle (1,2);
+%         \fill[cageblue] (1,1) rectangle (4,2);
+%         \fill[white] (4,1) rectangle (5,2);
+%         \fill[cageblue] (5,1) rectangle (6,2);
+%         \fill[yellow] (0,2) rectangle (1,3);
+%         \fill[white] (1,2) rectangle (2,3);
+%         \fill[cageblue] (2,2) rectangle (6,3);
+%         \fill[yellow] (0,3) rectangle (1,4);
+%         \fill[cageblue] (1,3) rectangle (2,4);
+%         \fill[cagepink] (2,3) rectangle (4,4);
+%         \fill[cageblue] (4,3) rectangle (6,4);
+%         \fill[yellow] (0,4) rectangle (1,5);
+%         \fill[cageblue] (1,4) rectangle (2,5);
+%         \fill[cagepink] (2,4) rectangle (6,5);
+%         \fill[yellow] (0,5) rectangle (1,6);
+%         \fill[cagepink] (1,5) rectangle (5,6);
+%         \fill[white] (5,5) rectangle (6,6);
+%         \draw[line width=0.4pt] (0,0) grid (6,6);
+%         \draw[line width=2pt] (0,0) rectangle (1,2);
+%         \draw[line width=2pt] (1,0) -- (3,0) -- (3,1) -- (2,1) -- (2,2) -- (1,2) -- cycle;
+%         \draw[line width=2pt] (3,0) rectangle (4,1);
+%         \draw[line width=2pt] (4,0) rectangle (6,1);
+%         \draw[line width=2pt] (2,1) rectangle (4,3);
+%         \draw[line width=2pt] (4,1) rectangle (5,2);
+%         \draw[line width=2pt] (5,1) rectangle (6,3);
+%         \draw[line width=2pt] (0,2) rectangle (1,4);
+%         \draw[line width=2pt] (1,2) rectangle (2,3);
+%         \draw[line width=2pt] (4,2) -- (5,2) -- (5,3) -- (6,3) -- (6,4) -- (4,4) -- cycle;
+%         \draw[line width=2pt] (1,3) rectangle (2,5);
+%         \draw[line width=2pt] (2,3) rectangle (4,4);
+%         \draw[line width=2pt] (0,4) rectangle (1,6);
+%         \draw[line width=2pt] (2,4) -- (4,4) -- (4,6) -- (3,6) -- (3,5) -- (2,5) -- cycle;
+%         \draw[line width=2pt] (4,4) -- (6,4) -- (6,5) -- (5,5) -- (5,6) -- (4,6) -- cycle;
+%         \draw[line width=2pt] (1,5) rectangle (3,6);
+%         \draw[line width=2pt] (5,5) rectangle (6,6);
+%         \node[anchor=north west, font=\tiny] at (0,0) {3};
+%         \node[anchor=north west, font=\tiny] at (1,0) {24};
+%         \node[anchor=north west, font=\tiny] at (3,0) {5};
+%         \node[anchor=north west, font=\tiny] at (4,0) {5};
+%         \node[anchor=north west, font=\tiny] at (2,1) {60};
+%         \node[anchor=north west, font=\tiny] at (4,1) {3};
+%         \node[anchor=north west, font=\tiny] at (5,1) {12};
+%         \node[anchor=north west, font=\tiny] at (0,2) {1};
+%         \node[anchor=north west, font=\tiny] at (1,2) {1};
+%         \node[anchor=north west, font=\tiny] at (4,2) {150};
+%         \node[anchor=north west, font=\tiny] at (1,3) {24};
+%         \node[anchor=north west, font=\tiny] at (2,3) {3};
+%         \node[anchor=north west, font=\tiny] at (0,4) {4};
+%         \node[anchor=north west, font=\tiny] at (2,4) {10};
+%         \node[anchor=north west, font=\tiny] at (4,4) {7};
+%         \node[anchor=north west, font=\tiny] at (1,5) {11};
+%         \node[anchor=north west, font=\tiny] at (5,5) {2};
+%     \end{tikzpicture}
+% Kunci: rows from top: 2 3 4 5 1 6 / 6 2 5 1 3 4 / 4 1 2 6 5 3 / 3 4 1 2 6 5 / 5 6 3 4 2 1 / 1 5 6 3 4 2

@@ -1,0 +1,17 @@
+% === Soal 6 | Topik: kombinatorika | Tipe: fillinblank ===
+The diagram below on the left is made by five copies of the token on the right and one unit triangle. In how many positions can we place the unit triangle on the board such that the rest of the board can be fully covered by the remaining 5 tokens? (Note: the tokens can be rotated or flipped.)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.8]
+%         \draw (0,0) -- (4,0) -- (2,{2*sqrt(3)}) -- cycle;
+%         \foreach \k in {1,2,3} {
+%             \draw ({\k/2},{\k*sqrt(3)/2}) -- ({4-\k/2},{\k*sqrt(3)/2});
+%             \draw (\k,0) -- ({(4+\k)/2},{(4-\k)*sqrt(3)/2});
+%             \draw (\k,0) -- ({\k/2},{\k*sqrt(3)/2});
+%         }
+%         \draw (6.75,1.1) -- (8.75,1.1) -- (7.75,{1.1+sqrt(3)/2}) -- (7.25,{1.1+sqrt(3)/2}) -- cycle;
+%         \draw (7.75,1.1) -- (7.25,{1.1+sqrt(3)/2});
+%         \draw (7.75,1.1) -- (7.75,{1.1+sqrt(3)/2});
+%     \end{tikzpicture}
+% images: /uploads/diagrams/28fb820e78a8a52b260994159ecc842f.png
+% Kunci: 12

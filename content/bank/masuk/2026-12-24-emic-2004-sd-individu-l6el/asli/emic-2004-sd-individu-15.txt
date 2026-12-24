@@ -1,0 +1,39 @@
+% === Soal 15 | Topik: geometri | Tipe: fillinblank ===
+In the following figure, if $CA=CE$, what is the value of $x$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1]
+%         \coordinate (C) at (0,0);
+%         \coordinate (D) at (5,0);
+%         \path[name path=CEray] (C) -- ++(32:6);
+%         \path[name path=DEray] (D) -- ++(144:6);
+%         \path[name intersections={of=CEray and DEray, by=E}];
+%         \path[name path=CAray] (C) -- ++(76:6);
+%         \path[name path=ADline] (D) -- ($(D)!2!(E)$);
+%         \path[name intersections={of=CAray and ADline, by=A}];
+%         \coordinate (B) at ($(A)+(3.8,0)$);
+%         \coordinate (baseR) at (6.8,0);
+%         \draw[very thick] (C) -- (baseR);
+%         \draw[very thick] (A) -- (B);
+%         \draw[very thick] (C) -- (A);
+%         \draw[very thick] (A) -- (D);
+%         \draw[very thick] (C) -- (E);
+%         \draw (C) ++(0:0.9) arc (0:32:0.9);
+%         \draw (C) ++(32:0.9) arc (32:76:0.9);
+%         \draw (D) ++(144:0.8) arc (144:180:0.8);
+%         \node at ($(C)+(16:1.3)$) {$32^\circ$};
+%         \node at ($(C)+(54:1.35)$) {$x^\circ$};
+%         \node at ($(D)+(162:1.2)$) {$36^\circ$};
+%         \fill (A) circle (1.5pt);
+%         \node[above left] at (A) {$A$};
+%         \fill (B) circle (1.5pt);
+%         \node[above] at (B) {$B$};
+%         \fill (C) circle (1.5pt);
+%         \node[below left] at (C) {$C$};
+%         \fill (D) circle (1.5pt);
+%         \node[below] at (D) {$D$};
+%         \fill (E) circle (1.2pt);
+%         \node[above right] at (E) {$E$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/6475c51e2da4db073caab0dd9e89ce56.png
+% Kunci: 44^\circ

@@ -1,0 +1,47 @@
+% === Soal 5 | Topik: geometri | Tipe: fillinblank ===
+As shown in the diagram below, the area of rectangle $ABCD$ is $408\text{ cm}^2$. Points $M$ and $N$ lie on side $CD$, such that $DN:NM:MC=2:3:1$. Points $P$ and $Q$ are the midpoints of sides $BC$ and $AD$, respectively. If the areas of the four shaded regions are $a$, $b$, $c$ and $d$ $\text{cm}^2$, respectively, what is the value of $(a+d)-(b+c)$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.9]
+%         \coordinate (D) at (0,3);
+%         \coordinate (C) at (6,3);
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (6,0);
+%         \coordinate (N) at (2,3);
+%         \coordinate (M) at (5,3);
+%         \coordinate (Q) at (0,1.5);
+%         \coordinate (P) at (6,1.5);
+%         \path[name path=NB] (N) -- (B);
+%         \path[name path=MA] (M) -- (A);
+%         \path[name path=QB] (Q) -- (B);
+%         \path[name path=PA] (P) -- (A);
+%         \path[name intersections={of=NB and MA, by=Xup}];
+%         \path[name intersections={of=MA and QB, by=L}];
+%         \path[name intersections={of=NB and PA, by=R}];
+%         \path[name intersections={of=QB and PA, by=Xlow}];
+%         \draw (A) rectangle (C);
+%         \fill[gray!60,draw=black,line width=0.6pt] (N) -- (Xup) -- (L) -- (Q) -- cycle;
+%         \fill[gray!60,draw=black,line width=0.6pt] (M) -- (Xup) -- (R) -- (P) -- cycle;
+%         \fill[gray!60,draw=black,line width=0.6pt] (A) -- (L) -- (Xlow) -- cycle;
+%         \fill[gray!60,draw=black,line width=0.6pt] (B) -- (R) -- (Xlow) -- cycle;
+%         \draw (N) -- (Q);
+%         \draw (N) -- (B);
+%         \draw (M) -- (P);
+%         \draw (M) -- (A);
+%         \draw (Q) -- (B);
+%         \draw (P) -- (A);
+%         \node[above left] at (D) {$D$};
+%         \node[above] at (N) {$N$};
+%         \node[above] at (M) {$M$};
+%         \node[above right] at (C) {$C$};
+%         \node[left] at (Q) {$Q$};
+%         \node[right] at (P) {$P$};
+%         \node[below left] at (A) {$A$};
+%         \node[below right] at (B) {$B$};
+%         \node at (1.7,1.9) {$a$};
+%         \node at (4.7,1.9) {$b$};
+%         \node at (1.6,0.62) {$c$};
+%         \node at (4.5,0.62) {$d$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/055f4333e477d93fe2c930597eb62f37.png
+% Kunci: 17

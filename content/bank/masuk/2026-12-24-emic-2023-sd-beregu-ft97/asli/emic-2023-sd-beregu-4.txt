@@ -1,0 +1,10 @@
+% === Soal 4 | Topik: kombinatorika | Tipe: fillinblank ===
+There are 8 circles on a rectangular board as shown in the diagram below. The distances between any pair of adjacent circles, horizontally or vertically, are all equal. Boris wants to colour some circles in red. How many ways can Boris colour some of the circles so that the resulting board has no line of symmetry?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.8]
+%     \draw (-0.6,-0.6) rectangle (3.6,1.6);
+%     \foreach \x in {0,...,3} { \foreach \y in {0,1} { \draw (\x,\y) circle (0.25); } }
+% \end{tikzpicture}
+% images: /uploads/diagrams/44b433c5c7208ec84f01b02736d28770.png
+% Kunci: 228

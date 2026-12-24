@@ -1,0 +1,26 @@
+% === Soal 8 | Topik: geometri | Tipe: fillinblank ===
+As shown in the diagram below, $ABCD$ is a convex quadrilateral where points $M$, $N$, $P$ and $Q$ lie on sides $AB$, $BC$, $CD$ and $AD$, respectively, such that $\dfrac{AM}{MB}=\dfrac35$, $\dfrac{BN}{NC}=\dfrac13$, $\dfrac{CP}{PD}=\dfrac45$ and $\dfrac{DQ}{QA}=\dfrac18$. If the area of $ABCD$ is $45\text{ cm}^2$, what is the area, in $\text{cm}^2$, of hexagon $MBNPDQ$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.7]
+%     \coordinate (A) at (0,0);
+%     \coordinate (B) at (8,0);
+%     \coordinate (C) at (7,5.4);
+%     \coordinate (D) at (0.8,3.2);
+%     \coordinate (M) at ($(A)!3/8!(B)$);
+%     \coordinate (N) at ($(B)!1/4!(C)$);
+%     \coordinate (P) at ($(C)!4/9!(D)$);
+%     \coordinate (Q) at ($(D)!1/9!(A)$);
+%     \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%     \draw (Q) -- (M) (N) -- (P);
+%     \node[below left] at (A) {$A$};
+%     \node[below right] at (B) {$B$};
+%     \node[above right] at (C) {$C$};
+%     \node[above left] at (D) {$D$};
+%     \node[below] at (M) {$M$};
+%     \node[right] at (N) {$N$};
+%     \node[above] at (P) {$P$};
+%     \node[left] at (Q) {$Q$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/0f1a612c4044ec4b186ee0e14ebf2fb7.png
+% Kunci: 30

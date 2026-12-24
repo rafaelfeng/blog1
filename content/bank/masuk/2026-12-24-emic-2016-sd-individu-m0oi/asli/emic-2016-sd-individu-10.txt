@@ -1,0 +1,20 @@
+% === Soal 10 | Topik: geometri | Tipe: fillinblank ===
+$ABCD$ is a rectangle where $AB=12$ cm and $BC=5$ cm. $E$ is a point on the opposite side of $AB$ to $C$, as shown in the diagram below. If $AE=BE$ and the area of triangle $AEB$ is $36\text{ cm}^2$, find the area, in $\text{cm}^2$, of triangle $AEC$.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.3]
+%     \coordinate (D) at (0,0);
+%     \coordinate (A) at (5,0);
+%     \coordinate (B) at (5,12);
+%     \coordinate (C) at (0,12);
+%     \coordinate (E) at (11,6);
+%     \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%     \draw (A) -- (E) -- (B) (E) -- (C) (A) -- (C);
+%     \node[below] at (A) {$A$};
+%     \node[above] at (B) {$B$};
+%     \node[above] at (C) {$C$};
+%     \node[below] at (D) {$D$};
+%     \node[right] at (E) {$E$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/f0d788af1ee6d83bda2b6cd7d53cb49f.png
+% Kunci: 51

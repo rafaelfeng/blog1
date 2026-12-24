@@ -1,0 +1,25 @@
+% === Soal 5 | Topik: geometri | Tipe: fillinblank ===
+In the diagram below, $ABCD$ is a quadrilateral of area $675\text{ cm}^2$, where $AB$ and $CD$ are parallel and $AB=20$ cm, $CD=25$ cm. Points $M$, $R$ and $T$ are on segments $BD$, $AB$ and $AC$, respectively, such that $\dfrac{MD}{MB}=\dfrac16$ and $\dfrac{TC}{TA}=\dfrac14$. If the area of the triangle $MRT$ is $216\text{ cm}^2$, what is the length, in cm, of $AR$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.18]
+%     \coordinate (D) at (0,0);
+%     \coordinate (C) at (25,0);
+%     \coordinate (A) at (2,30);
+%     \coordinate (B) at (22,30);
+%     \coordinate (M) at (3.143,4.286);
+%     \coordinate (T) at (20.4,6);
+%     \coordinate (R) at (10,30);
+%     \fill[gray!40] (M) -- (R) -- (T) -- cycle;
+%     \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%     \draw (B) -- (D) (A) -- (C) (M) -- (R) -- (T) -- cycle;
+%     \node[above] at (A) {$A$};
+%     \node[above] at (B) {$B$};
+%     \node[below] at (C) {$C$};
+%     \node[below] at (D) {$D$};
+%     \node[above] at (R) {$R$};
+%     \node[right] at (T) {$T$};
+%     \node[left] at (M) {$M$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/c687a953291e620c85f9274829cf34b6.png
+% Kunci: 8

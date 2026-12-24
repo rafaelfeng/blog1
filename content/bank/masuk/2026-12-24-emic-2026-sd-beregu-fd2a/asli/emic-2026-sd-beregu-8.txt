@@ -1,0 +1,21 @@
+% === Soal 8 | Topik: geometri | Tipe: fillinblank ===
+As shown in the diagram below, triangle $ABC$ is acute and $AH$ is the altitude from $A$ to side $BC$. Point $D$ lies on segment $AH$, where $\angle DBA=\angle DAC=20^\circ$ and $\angle DBC=10^\circ$. What is the measure, in degrees, of $\angle DCB$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1.5]
+%     \coordinate (B) at (0,0);
+%     \coordinate (C) at (4,0);
+%     \coordinate (A) at (3.305,1.908);
+%     \coordinate (H) at (3.305,0);
+%     \coordinate (D) at (3.305,0.583);
+%     \draw (A) -- (B) -- (C) -- cycle;
+%     \draw (A) -- (H) (B) -- (D) -- (C);
+%     \draw (3.305,0.12) -- (3.425,0.12) -- (3.425,0);
+%     \node[above] at (A) {$A$};
+%     \node[left] at (B) {$B$};
+%     \node[right] at (C) {$C$};
+%     \node[below] at (H) {$H$};
+%     \node[above left] at (D) {$D$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/06b8569e88bc9cabf84b823dc248f16c.png
+% Kunci: 40

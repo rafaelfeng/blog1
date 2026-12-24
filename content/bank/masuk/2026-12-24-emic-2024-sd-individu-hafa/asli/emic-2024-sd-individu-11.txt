@@ -1,0 +1,26 @@
+% === Soal 11 | Topik: kombinatorika | Tipe: fillinblank ===
+The $4\times6$ rectangle is formed by using 3 pieces of $1\times1$ square tiles, 2 pieces of $2\times2$ square tiles, 1 piece of $2\times1$ rectangle tile, 4 pieces of $1\times2$ rectangle tiles and 1 piece of $3\times1$ rectangle tile as shown in the diagram below. In how many different ways can we paint one or more pieces of tile so that the total area of the painted tile(s) is 4 units? (Note: when painting a piece of tile, all of its unit squares must be fully painted.)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.75cm,y=0.75cm]
+%         \draw[line width=2pt] (0,0) rectangle (6,4);
+%         \draw[line width=2pt] (2,1) -- (2,4);
+%         \draw[line width=2pt] (4,3) -- (4,4);
+%         \draw[line width=2pt] (3,0) -- (3,3);
+%         \draw[line width=2pt] (5,0) -- (5,3);
+%         \draw[line width=2pt] (1,0) -- (1,2);
+%         \draw[line width=2pt] (2,3) -- (6,3);
+%         \draw[line width=2pt] (0,2) -- (3,2);
+%         \draw[line width=2pt] (1,1) -- (5,1);
+%         \draw[thin,dashed] (1,2) -- (1,4);
+%         \draw[thin,dashed] (3,3) -- (3,4);
+%         \draw[thin,dashed] (5,3) -- (5,4);
+%         \draw[thin,dashed] (4,0) -- (4,3);
+%         \draw[thin,dashed] (2,0) -- (2,1);
+%         \draw[thin,dashed] (0,3) -- (2,3);
+%         \draw[thin,dashed] (3,2) -- (6,2);
+%         \draw[thin,dashed] (0,1) -- (1,1);
+%         \draw[thin,dashed] (5,1) -- (6,1);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/dc22a6b546b24957deb9e65a94992c26.png
+% Kunci: 30

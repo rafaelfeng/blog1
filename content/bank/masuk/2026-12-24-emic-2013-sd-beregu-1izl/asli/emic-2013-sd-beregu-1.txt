@@ -1,0 +1,11 @@
+% === Soal 1 | Topik: kombinatorika | Tipe: fillinblank ===
+A $5\times5$ farm contains the houses of six farmers $A$, $B$, $C$, $D$, $E$ and $F$, as shown in the diagram below. The remaining 19 squares are to be distributed among them. Farmer $D$ will get 5 of these squares, farmers $A$ and $F$ will get 4 each and farmers $B$, $C$ and $E$ will get 2 each. The farmers can only take squares that are in the same row or column as their houses, and their squares must be connected either directly to their houses or via other squares which they get. Enter $A$, $B$, $C$, $D$, $E$ or $F$ in each blank square to indicate which farmer gets that square.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.9]
+%       \draw (0,0) grid (5,5);
+%       \foreach \c/\r/\L in {2/1/A, 5/2/B, 1/3/C, 3/3/D, 5/4/E, 2/5/F}
+%         \node[draw,circle,fill=white,minimum size=0.62cm,inner sep=0pt] at (\c-0.5,5.5-\r) {\L};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/efc55641db9478c8352c10e63f56fffb.png
+% Kunci: rows from top (houses in brackets): A (A) A A B / C A D B (B) / (C) D (D) D D / C F D E (E) / F (F) F F E (unique)

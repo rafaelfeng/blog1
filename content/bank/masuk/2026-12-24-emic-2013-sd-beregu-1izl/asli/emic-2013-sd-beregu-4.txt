@@ -1,0 +1,25 @@
+% === Soal 4 | Topik: geometri | Tipe: fillinblank ===
+In the diagram below, triangles $ABC$ and $CDE$ have the same area, and $F$ is the point of intersection of $CA$ and $DE$. Moreover, $AB$ is parallel to $DE$, $AB=9$ cm and $EF=6$ cm. What is the length, in cm, of $DF$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}
+%       \coordinate (B) at (0,0);
+%       \coordinate (E) at (2.2,0);
+%       \coordinate (C) at (6,0);
+%       \coordinate (A) at (0.7,2.7);
+%       \coordinate (D) at (3.11,3.51);
+%       \draw (A) -- (B) -- (C) -- cycle;
+%       \draw (D) -- (E);
+%       \draw (D) -- (C);
+%       \path[name path=AC] (A) -- (C);
+%       \path[name path=DE] (D) -- (E);
+%       \path[name intersections={of=AC and DE, by=F}];
+%       \node[above left] at (A) {$A$};
+%       \node[below left] at (B) {$B$};
+%       \node[below right] at (C) {$C$};
+%       \node[above] at (D) {$D$};
+%       \node[below] at (E) {$E$};
+%       \node[left=1pt,above=1pt] at (F) {$F$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/04ff2902aceb6aa0ce247c7eccebadca.png
+% Kunci: 7.5

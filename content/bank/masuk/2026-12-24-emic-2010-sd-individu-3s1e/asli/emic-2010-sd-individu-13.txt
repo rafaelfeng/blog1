@@ -1,0 +1,14 @@
+% === Soal 13 | Topik: kombinatorika | Tipe: fillinblank ===
+The digits 1, 2, 3, 4, 5, 6, 7, 8 and 9 are to be written in the squares so that every row and every column with three numbers has a total of 13. Two numbers have already been entered. What is the number in the square marked $*$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.9,thick]
+%         \foreach \x/\y in {0/4,0/3,0/2,1/2,2/2,2/1,2/0,3/0,4/0} {
+%             \draw (\x,\y) rectangle (\x+1,\y+1);
+%         }
+%         \node at (0.5,4.5) {\large 9};
+%         \node at (2.5,2.5) {\large $*$};
+%         \node at (4.5,0.5) {\large 5};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/b52c3e1beb93167f05ec137ef7638019.png
+% Kunci: 4

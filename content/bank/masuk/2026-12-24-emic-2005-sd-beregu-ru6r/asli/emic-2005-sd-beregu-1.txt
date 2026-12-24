@@ -1,0 +1,22 @@
+% === Soal 1 | Topik: geometri | Tipe: fillinblank ===
+In parallelogram $ABCD$, $BE=EC$. The area of the shaded region is 2 cm$^2$. What is the area of parallelogram $ABCD$, in cm$^2$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.8]
+%     \coordinate (B) at (0,0);
+%     \coordinate (C) at (4,0);
+%     \coordinate (A) at (1.5,2);
+%     \coordinate (D) at (5.5,2);
+%     \coordinate (E) at (2,0);
+%     \fill[pattern=north east lines] (E) -- (C) -- (D) -- cycle;
+%     \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%     \draw (E) -- (D);
+%     \fill (E) circle (2pt);
+%     \node[above left] at (A) {$A$};
+%     \node[below left] at (B) {$B$};
+%     \node[below right] at (C) {$C$};
+%     \node[above right] at (D) {$D$};
+%     \node[below] at (E) {$E$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/62940bdbca8041fc41dddad6a024c8e8.png
+% Kunci: 8

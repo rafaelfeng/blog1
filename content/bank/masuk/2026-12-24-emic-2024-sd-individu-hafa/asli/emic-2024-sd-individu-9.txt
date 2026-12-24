@@ -1,0 +1,42 @@
+% === Soal 9 | Topik: geometri | Tipe: fillinblank ===
+In the diagram below, $ABCD$ is a parallelogram of area $60\text{ cm}^2$ and $X_j$ are points on the sides such that $AX_1=X_1X_2=X_2X_3=X_3X_4=X_4D=DX_5=X_5X_6=X_6C=CX_7=X_7X_8=X_8X_9=X_9X_{10}=X_{10}B=BX_{11}=X_{11}X_{12}=X_{12}A$. What is the area, in $\text{cm}^2$, of triangle $X_4X_8X_{12}$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1.1,dot/.style={circle,fill=black,inner sep=1.5pt}]
+%         \coordinate (A) at (0,3);
+%         \coordinate (D) at (6,3);
+%         \coordinate (B) at (-1,0);
+%         \coordinate (C) at (5,0);
+%         \coordinate (X1) at ($(A)!0.2!(D)$);
+%         \coordinate (X2) at ($(A)!0.4!(D)$);
+%         \coordinate (X3) at ($(A)!0.6!(D)$);
+%         \coordinate (X4) at ($(A)!0.8!(D)$);
+%         \coordinate (X5) at ($(D)!0.3333!(C)$);
+%         \coordinate (X6) at ($(D)!0.6667!(C)$);
+%         \coordinate (X7) at ($(C)!0.2!(B)$);
+%         \coordinate (X8) at ($(C)!0.4!(B)$);
+%         \coordinate (X9) at ($(C)!0.6!(B)$);
+%         \coordinate (X10) at ($(C)!0.8!(B)$);
+%         \coordinate (X11) at ($(B)!0.3333!(A)$);
+%         \coordinate (X12) at ($(B)!0.6667!(A)$);
+%         \draw[thick] (A) -- (D) -- (C) -- (B) -- cycle;
+%         \draw[thick] (X4) -- (X8) -- (X12) -- cycle;
+%         \node[dot,label=above:$A$] at (A) {};
+%         \node[dot,label=above:$X_1$] at (X1) {};
+%         \node[dot,label=above:$X_2$] at (X2) {};
+%         \node[dot,label=above:$X_3$] at (X3) {};
+%         \node[dot,label=above:$X_4$] at (X4) {};
+%         \node[dot,label=right:$D$] at (D) {};
+%         \node[dot,label=right:$X_5$] at (X5) {};
+%         \node[dot,label=right:$X_6$] at (X6) {};
+%         \node[dot,label=below:$C$] at (C) {};
+%         \node[dot,label=below:$X_7$] at (X7) {};
+%         \node[dot,label=below:$X_8$] at (X8) {};
+%         \node[dot,label=below:$X_9$] at (X9) {};
+%         \node[dot,label=below:$X_{10}$] at (X10) {};
+%         \node[dot,label=below:$B$] at (B) {};
+%         \node[dot,label=left:$X_{11}$] at (X11) {};
+%         \node[dot,label=left:$X_{12}$] at (X12) {};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/82dcc20d403e88a98ecc0e13940412a0.png
+% Kunci: 22

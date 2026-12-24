@@ -1,0 +1,210 @@
+% Judul  : EMIC 2018 Team Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2018-team-contest-w40odp
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: kombinatorika | Tipe: fillinblank ===
+There are four contestants and 25 questions in a television quiz show. Each question is attempted by only one contestant, and several points, from 0 to 150, are awarded according to how it is answered. The results for the 25 questions are shown in the table below, without indicating which contestants receive the points.
+
+\begin{tabular}{|c|c|c|c|c|}
+    \hline
+    80 & 0 & 40 & 0 & 35 \\ \hline
+    50 & 40 & 90 & 60 & 25 \\ \hline
+    100 & 30 & 10 & 100 & 0 \\ \hline
+    50 & 75 & 150 & 15 & 30 \\ \hline
+    30 & 0 & 35 & 0 & 10 \\ \hline
+\end{tabular}
+
+The first contestant gets twice as many points as the third while the second gets three times as many points as the third. The fourth contestant attempts only one question. How many points does he get on that question?
+% Kunci: 35
+
+% === Soal 2 | Topik: geometri | Tipe: fillinblank ===
+In the diagram, $ABCD$ and $EFGH$ are both unit squares, with a common centre at $O$. If the length of $PW$ is equal to $\frac{45}{101}$ units, find the area, in square units, of the octagon $PQRSTUVW$.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1.6]
+%         \pgfmathsetmacro{\c}{cos(15)}
+%         \pgfmathsetmacro{\s}{sin(15)}
+%         \coordinate (A) at (-1,1);
+%         \coordinate (B) at (-1,-1);
+%         \coordinate (C) at (1,-1);
+%         \coordinate (D) at (1,1);
+%         \coordinate (E) at ({-\c+\s},{\s+\c});
+%         \coordinate (F) at ({-\c-\s},{\s-\c});
+%         \coordinate (G) at ({\c-\s},{-\s-\c});
+%         \coordinate (H) at ({\c+\s},{-\s+\c});
+%         \draw[name path=AD, thick] (A) -- (D);
+%         \draw[name path=DC, thick] (D) -- (C);
+%         \draw[name path=CB, thick] (C) -- (B);
+%         \draw[name path=BA, thick] (B) -- (A);
+%         \draw[name path=EF, thick] (E) -- (F);
+%         \draw[name path=FG, thick] (F) -- (G);
+%         \draw[name path=GH, thick] (G) -- (H);
+%         \draw[name path=HE, thick] (H) -- (E);
+%         \path[name intersections={of=AD and EF, by=P}];
+%         \path[name intersections={of=AD and HE, by=W}];
+%         \path[name intersections={of=DC and HE, by=V}];
+%         \path[name intersections={of=DC and GH, by=U}];
+%         \path[name intersections={of=CB and GH, by=T}];
+%         \path[name intersections={of=CB and FG, by=S}];
+%         \path[name intersections={of=BA and FG, by=R}];
+%         \path[name intersections={of=BA and EF, by=Q}];
+%         \node[below right] at (P) {$P$};
+%         \node[below] at (W) {$W$};
+%         \node[below left] at (V) {$V$};
+%         \node[left] at (U) {$U$};
+%         \node[above left] at (T) {$T$};
+%         \node[above] at (S) {$S$};
+%         \node[above right] at (R) {$R$};
+%         \node[right] at (Q) {$Q$};
+%         \node[above left] at (A) {$A$};
+%         \node[below left] at (B) {$B$};
+%         \node[below right] at (C) {$C$};
+%         \node[above right] at (D) {$D$};
+%         \node[above left] at (E) {$E$};
+%         \node[left] at (F) {$F$};
+%         \node[below] at (G) {$G$};
+%         \node[right] at (H) {$H$};
+%         \fill (0,0) circle (1.5pt);
+%         \node[below] at (0,0) {$O$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/4245fe811df7d43a954615dd7b7f284e.png
+% Kunci: \frac{90}{101}
+
+% === Soal 3 | Topik: aljabar | Tipe: fillinblank ===
+Four positive integers are arranged to form a $2\times2$ table. The product of the two numbers in each row and in each column is computed. These four products are added to the sum of the four numbers in the table, and the result is 2018. What is the sum of the four numbers in the table?
+% Kunci: 674
+
+% === Soal 4 | Topik: geometri | Tipe: fillinblank ===
+In quadrilateral $ABCD$, $\angle ABC=\angle BAD=90^\circ$. Point $E$ is on $AB$ such that $BE\times(BC-AD)=AE\times BC$. If $BC-AD=1$ cm and $\angle ADB=2\angle BCE$, find the length of $BD$ in cm.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1.1]
+%         \coordinate (A) at (0,3);
+%         \coordinate (B) at (0,0);
+%         \coordinate (C) at (3.6,0);
+%         \coordinate (D) at (1.7,3);
+%         \coordinate (E) at (0,1.7);
+%         \draw[thick] (A) -- (D) -- (C) -- (B) -- cycle;
+%         \draw[thick] (B) -- (D);
+%         \draw[thick] (E) -- (C);
+%         \node[left] at (A) {$A$};
+%         \node[below left] at (B) {$B$};
+%         \node[below right] at (C) {$C$};
+%         \node[above] at (D) {$D$};
+%         \node[left] at (E) {$E$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/f422f15550c70724333b11e816ce9162.png
+% Kunci: 2
+
+% === Soal 5 | Topik: kombinatorika | Tipe: fillinblank ===
+A magic crystal is in the shape of a shaded square. On the first day, it grows a white head in the shape of an isosceles right triangle whose hypotenuse is a side of the square, and two shaded ears in the shape of squares each with a leg of the white triangle as a side.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.9, thick]
+%         \filldraw[fill=gray!40, draw=black] (0,0) rectangle (1,1);
+%         \begin{scope}[xshift=2.2cm]
+%             \filldraw[fill=gray!40, draw=black] (0,0) rectangle (1,1);
+%             \filldraw[fill=white, draw=black] (0,1) -- (1,1) -- (0.5,1.5) -- cycle;
+%         \end{scope}
+%         \begin{scope}[xshift=4.9cm]
+%             \filldraw[fill=gray!40, draw=black] (0,0) rectangle (1,1);
+%             \filldraw[fill=white, draw=black] (0,1) -- (1,1) -- (0.5,1.5) -- cycle;
+%             \filldraw[fill=gray!40, draw=black] (0,1) -- (0.5,1.5) -- (0,2) -- (-0.5,1.5) -- cycle;
+%             \filldraw[fill=gray!40, draw=black] (1,1) -- (0.5,1.5) -- (1,2) -- (1.5,1.5) -- cycle;
+%         \end{scope}
+%     \end{tikzpicture}
+
+The diagram above shows what it looks like after the first day. On the second day, each ear grows a head and two ears like in the first day. The diagram below shows what it looks like after the second and third day. Note that the new head always grows on the side of the ear opposite to the head of the day before.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.85, thick]
+%         \filldraw[fill=gray!40, draw=black] (0,0) rectangle (1,1);
+%         \filldraw[fill=gray!40, draw=black] (0,1) -- (0.5,1.5) -- (0,2) -- (-0.5,1.5) -- cycle;
+%         \filldraw[fill=gray!40, draw=black] (1,1) -- (0.5,1.5) -- (1,2) -- (1.5,1.5) -- cycle;
+%         \filldraw[fill=gray!40, draw=black] (-1,1.5) rectangle (-0.5,2);
+%         \filldraw[fill=gray!40, draw=black] (-0.5,2) rectangle (0,2.5);
+%         \filldraw[fill=gray!40, draw=black] (1.5,1.5) rectangle (2,2);
+%         \filldraw[fill=gray!40, draw=black] (1,2) rectangle (1.5,2.5);
+%         \filldraw[fill=white, draw=black] (0,1) -- (1,1) -- (0.5,1.5) -- cycle;
+%         \filldraw[fill=white, draw=black] (-0.5,1.5) -- (0,2) -- (-0.5,2) -- cycle;
+%         \filldraw[fill=white, draw=black] (1,2) -- (1.5,1.5) -- (1.5,2) -- cycle;
+%         \begin{scope}[xshift=5cm]
+%             \filldraw[fill=gray!40, draw=black] (0,0) rectangle (1,1);
+%             \filldraw[fill=gray!40, draw=black] (0,1) -- (0.5,1.5) -- (0,2) -- (-0.5,1.5) -- cycle;
+%             \filldraw[fill=gray!40, draw=black] (1,1) -- (0.5,1.5) -- (1,2) -- (1.5,1.5) -- cycle;
+%             \filldraw[fill=gray!40, draw=black] (-1,1.5) rectangle (-0.5,2);
+%             \filldraw[fill=gray!40, draw=black] (-0.5,2) rectangle (0,2.5);
+%             \filldraw[fill=gray!40, draw=black] (1.5,1.5) rectangle (2,2);
+%             \filldraw[fill=gray!40, draw=black] (1,2) rectangle (1.5,2.5);
+%             \filldraw[fill=gray!40, draw=black] (-1,1.5) -- (-1.25,1.75) -- (-1.5,1.5) -- (-1.25,1.25) -- cycle;
+%             \filldraw[fill=gray!40, draw=black] (-1.25,1.75) -- (-1,2) -- (-1.25,2.25) -- (-1.5,2) -- cycle;
+%             \filldraw[fill=gray!40, draw=black] (-0.5,2.5) -- (-0.25,2.75) -- (-0.5,3) -- (-0.75,2.75) -- cycle;
+%             \filldraw[fill=gray!40, draw=black] (-0.25,2.75) -- (0,2.5) -- (0.25,2.75) -- (0,3) -- cycle;
+%             \filldraw[fill=gray!40, draw=black] (1,2.5) -- (1.25,2.75) -- (1,3) -- (0.75,2.75) -- cycle;
+%             \filldraw[fill=gray!40, draw=black] (1.25,2.75) -- (1.5,2.5) -- (1.75,2.75) -- (1.5,3) -- cycle;
+%             \filldraw[fill=gray!40, draw=black] (2,1.5) -- (2.25,1.75) -- (2.5,1.5) -- (2.25,1.25) -- cycle;
+%             \filldraw[fill=gray!40, draw=black] (2.25,1.75) -- (2,2) -- (2.25,2.25) -- (2.5,2) -- cycle;
+%             \filldraw[fill=white, draw=black] (0,1) -- (1,1) -- (0.5,1.5) -- cycle;
+%             \filldraw[fill=white, draw=black] (-0.5,1.5) -- (0,2) -- (-0.5,2) -- cycle;
+%             \filldraw[fill=white, draw=black] (1,2) -- (1.5,1.5) -- (1.5,2) -- cycle;
+%             \filldraw[fill=white, draw=black] (-1,1.5) -- (-1,2) -- (-1.25,1.75) -- cycle;
+%             \filldraw[fill=white, draw=black] (-0.5,2.5) -- (0,2.5) -- (-0.25,2.75) -- cycle;
+%             \filldraw[fill=white, draw=black] (1,2.5) -- (1.5,2.5) -- (1.25,2.75) -- cycle;
+%             \filldraw[fill=white, draw=black] (2,1.5) -- (2,2) -- (2.25,1.75) -- cycle;
+%         \end{scope}
+%     \end{tikzpicture}
+
+The crystal explodes whenever two of its ears touch. After how many days will this happen?
+% images: /uploads/diagrams/980f265d9279ce2203860491f3660424.png
+% images: /uploads/diagrams/6112cf1fded34e3e0545072c29038165.png
+% Kunci: 4
+
+% === Soal 6 | Topik: teori-bilangan | Tipe: fillinblank ===
+Four different three-digit numbers have the same hundreds digit. Their sum is divisible by three of them. Find the remainder when the sum is divided by the fourth number.
+% Kunci: 72
+
+% === Soal 7 | Topik: geometri | Tipe: fillinblank ===
+Use each of the two pieces below exactly once to form a shape which can be divided into two parts by a line such that the two parts are mirror images of each other across the line. The pieces may be rotated and/or reflected multiple times, but they may not overlap. Find two solutions.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1.0]
+%         \draw[very thick] (0,0) -- (0,2) -- (1,2) -- (1,1) -- (3,1) -- (3,0) -- cycle;
+%         \draw[dotted, very thick] (0,1) -- (1,1);
+%         \draw[dotted, very thick] (1,0) -- (1,1);
+%         \draw[dotted, very thick] (2,0) -- (2,1);
+%         \begin{scope}[xshift=4.5cm]
+%             \draw[very thick] (0,0) -- (0,2) -- (1,2) -- (1,1) -- (2,1) -- (2,2) -- (3,2) -- (3,1) -- (4,1) -- (4,0) -- cycle;
+%             \draw[dotted, very thick] (0,1) -- (1,1);
+%             \draw[dotted, very thick] (2,1) -- (3,1);
+%             \draw[dotted, very thick] (1,0) -- (1,1);
+%             \draw[dotted, very thick] (2,0) -- (2,1);
+%             \draw[dotted, very thick] (3,0) -- (3,1);
+%         \end{scope}
+%     \end{tikzpicture}
+% images: /uploads/diagrams/e81dbb8500da85aa7744de42f6ccdcbb.png
+% Kunci: construction (two solutions, see official solution figure)
+
+% === Soal 8 | Topik: lainnya | Tipe: fillinblank ===
+At noon, Donny and Ronny started from Burgas towards Varna while Lonny started from Varna towards Burgas. The three boys are riding their bicycles at different constant speeds. At 13:00, Ronny was midway between Donny and Lonny, and at 13:20, Lonny was midway between Donny and Ronny. At what time will Donny be midway between Ronny and Lonny?
+% Kunci: 14:00
+
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+A town has 25 building blocks in a $5\times5$ arrangement. Each block has a height from 1 to 5. There is a block of each height in every row and every column. Twenty observers are standing outside looking in. Each observer records the number of blocks he can see, which are blocks not hidden behind a taller block. Determine the height of each block.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.6]
+%     \draw (0,0) grid (5,5);
+%     \foreach \v [count=\i] in {4,3,2,2,1} { \node at (\i-0.5,5.5) {\v}; }
+%     \foreach \v [count=\i] in {1,2,4,2,2} { \node at (\i-0.5,-0.5) {\v}; }
+%     \foreach \v [count=\i] in {4,3,4,2,1} { \node at (-0.5,5.5-\i) {\v}; }
+%     \foreach \v [count=\i] in {1,3,2,2,2} { \node at (5.5,5.5-\i) {\v}; }
+% \end{tikzpicture}
+% images: /uploads/diagrams/7640abd0f8da131a11c67576ae43dce1.png
+% Kunci: rows 2 1 3 4 5 / 3 4 5 2 1 / 1 3 4 5 2 / 4 5 2 1 3 / 5 2 1 3 4
+
+% === Soal 10 | Topik: teori-bilangan | Tipe: fillinblank ===
+The greatest common divisor of four positive integers, not necessarily distinct, is equal to 1. Their least common multiple is equal to their sum. Find the number of possible values of the sum of these four numbers.
+% Kunci: 7

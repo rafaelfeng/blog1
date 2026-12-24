@@ -1,0 +1,20 @@
+% === Soal 5 | Topik: kombinatorika | Tipe: fillinblank ===
+The boys in Key Stage II, wearing white, are playing a soccer match against the boys in Key Stage III, wearing black. At one point, the positions of the players on the field are as shown in the diagram below. The ball may be passed from one team member, in any of the eight directions along a row, a column or a diagonal, to the first team member in line. The ball may not pass through an opposing team member. The goalkeeper of Stage II, standing in front of his goal on the right, has the ball. Pass the ball so that each member of the white team touches the ball once, and the last team member shoots the ball into the black team's net.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns,arrows.meta}
+% \begin{tikzpicture}[x=3.3mm, y=3.3mm]
+%         \draw[thick, step=3.3mm] (0,0) grid (20,15);
+%         \draw[thick] (-1,6) rectangle (0,9);
+%         \draw[thick] (20,6) rectangle (21,9);
+%         \draw[thick] (10,7.5) circle (1.5);
+%         \draw[thick] (4,6) arc[start angle=-90, end angle=90, radius=1.5];
+%         \draw[thick] (16,9) arc[start angle=90, end angle=270, radius=1.5];
+%         \foreach \x/\y in {8.5/14.5, 5.5/11.5, 15.5/11.5, 5.5/9.5, 13.5/9.5, 7.5/7.5, 15.5/7.5, 7.5/2.5, 14.5/2.5, 8.5/0.5}
+%             \fill (\x,\y) circle (0.28);
+%         \fill (1.5,7.5) circle (0.41);
+%         \foreach \x/\y in {9.5/14.5, 6.5/12.5, 12.5/11.5, 5.5/10.5, 12.5/8.5, 6.5/5.5, 9.5/5.5, 10.5/5.5, 16.5/2.5, 18.5/2.5}
+%             \draw[line width=1pt, fill=white] (\x,\y) circle (0.23);
+%         \draw[line width=1pt, fill=white] (18.5,7.5) circle (0.36);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/b0563b13458f7574ff1debbbca39a95a.png
+% Kunci: construction (see official solution figure)

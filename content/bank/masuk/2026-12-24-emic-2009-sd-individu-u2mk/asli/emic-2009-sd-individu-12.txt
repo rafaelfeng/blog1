@@ -1,0 +1,28 @@
+% === Soal 12 | Topik: geometri | Tipe: fillinblank ===
+In the figure, the centres of the five circles, of the same radius 1 cm, are the vertices of the triangles. What is the total area, in $\text{cm}^2$, of the shaded regions? (Use $\pi=\frac{22}{7}$)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.011cm, y=0.011cm, line width=0.7pt]
+%         \fill[gray!25] (298,-59) circle (51);
+%         \fill[white] (298,-59) -- +(244.1:51) arc (244.1:296.7:51) -- cycle;
+%         \fill[white] (60,-179) circle (51);
+%         \fill[gray!25] (60,-179) -- +(-40:51) arc (-40:-0.9:51) -- cycle;
+%         \fill[white] (501,-186) circle (51);
+%         \fill[gray!25] (501,-186) -- +(179.1:51) arc (179.1:240.4:51) -- cycle;
+%         \fill[white] (187.5,-286) circle (51);
+%         \fill[gray!25] (187.5,-286) -- +(64.1:51) arc (64.1:140:51) -- cycle;
+%         \fill[white] (427,-316) circle (51);
+%         \fill[gray!25] (427,-316) -- +(60.4:51) arc (60.4:116.7:51) -- cycle;
+%         \draw (298,-59) -- (187.5,-286);
+%         \draw (298,-59) -- (427,-316);
+%         \draw (60,-179) -- (501,-186);
+%         \draw (60,-179) -- (187.5,-286);
+%         \draw (501,-186) -- (427,-316);
+%         \draw (298,-59) circle (51);
+%         \draw (60,-179) circle (51);
+%         \draw (501,-186) circle (51);
+%         \draw (187.5,-286) circle (51);
+%         \draw (427,-316) circle (51);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/6465f6236c5a3c371edcb349eee12c19.png
+% Kunci: 3\frac{3}{7}

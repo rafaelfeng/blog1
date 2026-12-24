@@ -1,0 +1,157 @@
+% Judul  : EMIC 2025 Individual Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2025-individual-contest-abibgr
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 15
+%====================================================================
+
+% === Soal 1 | Topik: geometri | Tipe: fillinblank ===
+In the diagram below, both diagonals of the rectangle $ABCD$ are divided into 12 equal segments. If the total area of all the white regions inside the rectangle $ABCD$ is $10\text{ cm}^2$, then what is the total area, in $\text{cm}^2$, of the shaded regions?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.017cm, y=-0.017cm, line width=0.8pt]
+%         \fill[gray!40] (42,29) rectangle (400,279);
+%         \fill[white] (72,50) rectangle (370,258);
+%         \fill[gray!40] (102,71) rectangle (340,237);
+%         \fill[white] (131,92) rectangle (311,216);
+%         \fill[gray!40] (161,113) rectangle (281,195);
+%         \fill[white] (192,133) rectangle (250,175);
+%         \draw (42,29) rectangle (400,279);
+%         \draw (72,50) rectangle (370,258);
+%         \draw (102,71) rectangle (340,237);
+%         \draw (131,92) rectangle (311,216);
+%         \draw (161,113) rectangle (281,195);
+%         \draw (192,133) rectangle (250,175);
+%         \draw (42,29) -- (400,279);
+%         \draw (400,29) -- (42,279);
+%         \node[left] at (42,29) {$A$};
+%         \node[right] at (400,29) {$D$};
+%         \node[left] at (42,279) {$B$};
+%         \node[right] at (400,279) {$C$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/202a404933378dcf95ae43afc00e4a84.png
+% Kunci: 14
+
+% === Soal 2 | Topik: aljabar | Tipe: fillinblank ===
+Ten friends were sitting at a round table. Following the clockwise direction, each of them was asked: ``What is the sum of the ages of your two neighbours?'' The answers (given in the same order) were: 20, 22, 24, 26, 28, 30, 32, 34, 36 and 38. How old is the person who answered 26?
+% Kunci: 18
+
+% === Soal 3 | Topik: aljabar | Tipe: fillinblank ===
+Alvin and Bob take turns taking marbles from a bag. Alvin starts by taking one marble, then Bob takes two marbles, then Alvin takes three marbles, then Bob takes four marbles, and so on. If, during a turn, one of them doesn't find enough marbles in the bag, then he takes all the marbles that are left. In the end, Alvin has 101 marbles. How many marbles were in the bag at the beginning?
+% Kunci: 211
+
+% === Soal 4 | Topik: geometri | Tipe: fillinblank ===
+Four straight lines are to be drawn on a plane. What is the maximum number of $60^\circ$ angles that can be formed by these four lines?
+% Kunci: 10
+
+% === Soal 5 | Topik: lainnya | Tipe: fillinblank ===
+In a mathematics class, students' grades are based solely on exams, all of which carry the same weight. When Eva scored 98 on a certain exam, the average of her exam scores up to that moment increased by 1 point. However, when she scored 70 on the next exam, her average dropped by 2 points. Including these two exams, how many exams had she taken?
+% Kunci: 10
+
+% === Soal 6 | Topik: teori-bilangan | Tipe: fillinblank ===
+What is the sum of the three largest four-digit numbers in the form $\overline{VIMC}$ such that $V$, $I$, $M$ and $C$ are all distinct, $V$ is even, and $\overline{VI}$, $\overline{IM}$ and $\overline{MC}$ are all two-digit prime numbers?
+% Kunci: 26323
+
+% === Soal 7 | Topik: teori-bilangan | Tipe: fillinblank ===
+For each of the first 2025 positive integers, Tom calculated the product of its digits. What is the sum of all the products Tom calculated?
+% Kunci: 184320
+
+% === Soal 8 | Topik: geometri | Tipe: fillinblank ===
+Five squares are drawn next to each other, as shown in the diagram below. If the area of each smallest square is $30\text{ cm}^2$, what is the area, in $\text{cm}^2$, of the shaded triangle?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.011cm, y=-0.011cm, line width=0.8pt]
+%         \fill[gray!40] (9,9) -- (651,155) -- (735,236) -- cycle;
+%         \draw (9,9) rectangle (403,403);
+%         \draw (403,155) rectangle (651,403);
+%         \draw (651,155) rectangle (735,403);
+%         \draw (651,236) -- (735,236);
+%         \draw (651,319) -- (735,319);
+%         \draw (9,9) -- (651,155);
+%         \draw (9,9) -- (735,236);
+%         \draw (651,155) -- (735,236);
+%         \node at (693,361) {\textbf{30}};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/f41f344272ceee09a6e7dceaef0d394b.png
+% Kunci: 90
+
+% === Soal 9 | Topik: lainnya | Tipe: fillinblank ===
+The following (incomplete) table records the numbers of students with a given number of marbles:
+
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+    \hline
+    $c$ & 0 & 1 & 2 & 3 & $\cdots$ & 13 & 14 & 15 \\ \hline
+    Number of students with $c$ marbles & 9 & 5 & 7 & 23 & $\cdots$ & 5 & 2 & 1 \\ \hline
+\end{tabular}
+
+In addition, we also know the following:
+\begin{itemize}
+    \item The maximum number of marbles that a student has is 15.
+    \item The students with 3 or more marbles have an average of 6 marbles.
+    \item The students with 12 or fewer marbles have an average of 5 marbles.
+\end{itemize}
+What is the total number of marbles combined across all the students?
+% Kunci: 943
+
+% === Soal 10 | Topik: kombinatorika | Tipe: fillinblank ===
+Ms.\ Dao has to place each of the digits 1, 3, 4, 6, 7, 8 and 9 into one of the boxes below, using each digit exactly once, to make a correct equality.
+\[\square+\square-\square-\square+\square+\square-\square=2\]
+In how many different ways can she do it? (Note: Two solutions are considered different if the numbers they filled in differ in at least one box.)
+% Kunci: 576
+
+% === Soal 11 | Topik: geometri | Tipe: fillinblank ===
+In the diagram below, $ABC$ is a right triangle with $\angle A=90^\circ$, $AB=15$ cm and $AC=36$ cm. Let $D$ and $E$ be points on $BC$ such that $BD=DE=EC$. What is the value, in $\text{cm}^2$, of $AD^2+AE^2$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.2]
+%     \coordinate (B) at (0,0);
+%     \coordinate (C) at (39,0);
+%     \coordinate (A) at (5.769,13.846);
+%     \coordinate (D) at (13,0);
+%     \coordinate (E) at (26,0);
+%     \draw (A) -- (B) -- (C) -- cycle;
+%     \draw (A) -- (D) (A) -- (E);
+%     \node[above] at (A) {$A$};
+%     \node[below left] at (B) {$B$};
+%     \node[below right] at (C) {$C$};
+%     \node[below] at (D) {$D$};
+%     \node[below] at (E) {$E$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/b55bff43825c8e56b2b3dccbd7453727.png
+% Kunci: 845
+
+% === Soal 12 | Topik: kombinatorika | Tipe: fillinblank ===
+Five children, Alice, Bob, Carter, David and Emily, and three adults, Frank, Gary and Henry, are to be seated in a row with eight seats so that:
+\begin{itemize}
+    \item No two adults sit in adjacent seats;
+    \item Bob sits to the left of Alice and to the right of Carter;
+    \item David sits to the right of Emily.
+\end{itemize}
+In how many ways can these eight people be seated?
+% Kunci: 1200
+
+% === Soal 13 | Topik: kombinatorika | Tipe: fillinblank ===
+In how many different ways can the shape below be divided along the grid lines into two identical whole parts (each part has seven unit squares, connected by sides)? (Note: Two parts are identical if they can be obtained from each other by a finite number of reflections and/or rotations.)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.6]
+%     \draw (0,2) grid (5,3);
+%     \draw (1,1) grid (5,2);
+%     \draw (1,0) grid (6,1);
+% \end{tikzpicture}
+% images: /uploads/diagrams/b95402c1360d4da2ca1b05211fa3c2cc.png
+% Kunci: 9
+
+% === Soal 14 | Topik: kombinatorika | Tipe: fillinblank ===
+A 7-digit number $\overline{abcdefg}$ is said to be V-shaped if it has the following properties:
+\begin{itemize}
+    \item No two digits among $a$, $b$, $c$, $d$, $e$, $f$ and $g$ have the same value;
+    \item $a>b>c>d$;
+    \item $d<e<f<g$.
+\end{itemize}
+How many V-shaped 7-digit numbers are there?
+% Kunci: 2400
+
+% === Soal 15 | Topik: teori-bilangan | Tipe: fillinblank ===
+If $p$, $q$ and $r$ are prime numbers less than 20 satisfying $p^2+q^2=r^3$, what is the largest possible value of $p+q+r$?
+% Kunci: 18

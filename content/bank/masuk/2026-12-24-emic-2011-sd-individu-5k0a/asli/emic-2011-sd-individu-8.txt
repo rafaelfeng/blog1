@@ -1,0 +1,29 @@
+% === Soal 8 | Topik: geometri | Tipe: fillinblank ===
+In the figure below, $\dfrac{AM}{MB}=\dfrac{BN}{NC}=\dfrac{CP}{PA}=\dfrac12$ and $\dfrac{MQ}{QN}=\dfrac{NR}{RP}=\dfrac{PS}{SM}=\dfrac12$. If the area of $\triangle ABC$ is $360\text{ cm}^2$, what is the area of $\triangle QRS$, in $\text{cm}^2$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.8]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (6,0);
+%         \coordinate (C) at (2.4,4.8);
+%         \coordinate (M) at ($(A)!0.3333!(B)$);
+%         \coordinate (N) at ($(B)!0.3333!(C)$);
+%         \coordinate (P) at ($(C)!0.3333!(A)$);
+%         \coordinate (Q) at ($(M)!0.3333!(N)$);
+%         \coordinate (R) at ($(N)!0.3333!(P)$);
+%         \coordinate (S) at ($(P)!0.3333!(M)$);
+%         \draw[thick] (A) -- (B) -- (C) -- cycle;
+%         \draw[thick] (M) -- (N) -- (P) -- cycle;
+%         \draw[thick] (Q) -- (R) -- (S) -- cycle;
+%         \node[left] at (A) {$A$};
+%         \node[right] at (B) {$B$};
+%         \node[above] at (C) {$C$};
+%         \node[below] at (M) {$M$};
+%         \node[right] at (N) {$N$};
+%         \node[left] at (P) {$P$};
+%         \node[below right] at (Q) {$Q$};
+%         \node[above] at (R) {$R$};
+%         \node[left] at (S) {$S$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/2f3e8092d97e81f04f376601b3fd7a08.png
+% Kunci: 40 (computed; no answer key in the source folder)

@@ -1,0 +1,11 @@
+% === Soal 8 | Topik: kombinatorika | Tipe: fillinblank ===
+A special calculator has three commands ($A$, $B$ and $C$) that can be used to modify the number that is displayed on the calculator. The three commands are as follows:
+\begin{itemize}
+    \item Command $A$: Insert 2 as the rightmost digit of the number.
+    \item Command $B$: Replace the number with the sum of all its digits.
+    \item Command $C$: Replace each digit $d$ of the number with the digit $10-d$, except that 0 is replaced with 0. (For example, 1085 would become 9025.)
+\end{itemize}
+For example, this is how one can arrive at 82 from 20 in 3 steps:
+\[20\xrightarrow{\ C\ }80\xrightarrow{\ B\ }8\xrightarrow{\ A\ }82.\]
+If the calculator initially displays the number 26, show the step by step process on how to get the calculator to display 99 by using exactly six commands.
+% Kunci: 26 -A-> 262 -B-> 10 -C-> 90 -A-> 902 -B-> 11 -C-> 99

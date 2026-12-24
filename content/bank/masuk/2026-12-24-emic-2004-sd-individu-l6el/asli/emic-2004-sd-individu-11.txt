@@ -1,0 +1,18 @@
+% === Soal 11 | Topik: teori-bilangan | Tipe: fillinblank ===
+In the following figure, the black ball moves one position at a time clockwise. The white ball moves two positions at a time counterclockwise. In how many moves will they meet again?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1]
+%         \foreach \i/\lab/\pos in {0/A/left,1/B/above left,2/C/above,3/D/right,4/E/right,5/F/below,6/G/below left} {
+%             \coordinate (V\i) at ({180-\i*360/7}:2.5);
+%         }
+%         \draw[very thick] (V0) -- (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- (V6) -- cycle;
+%         \foreach \i/\lab/\pos in {0/A/left,1/B/above left,2/C/above,3/D/right,4/E/right,5/F/below,6/G/below left} {
+%             \fill (V\i) circle (1.5pt);
+%             \node[\pos] at (V\i) {$\lab$};
+%         }
+%         \draw[thick, fill=white] (-1.88,0) circle (0.22);
+%         \draw[thick, fill=gray] (-1.15,0) circle (0.22);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/358c3f47f46817258ea9fc0887aea346.png
+% Kunci: 7

@@ -1,0 +1,101 @@
+% Judul  : EMIC 2010 Team Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2010-team-contest-ktrfle
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Tipe: fillinblank ===
+Pat is building a number triangle so that the first row has only one number, and each subsequent row has two more numbers than the preceding one. Starting from 1, the odd numbers are used in order in the odd-numbered rows. Starting from 2, the even numbers are used in order in the even-numbered rows. Thus her triangle starts off as follows.
+
+Determine the row number in which the number 2010 will appear in Pat's number triangle.
+% Kunci: 46
+
+% === Soal 2 | Topik: kombinatorika | Tipe: fillinblank ===
+In a faulty calculator, only the keys 7, $-$, $\times$, $\div$ and $=$ work. If you press 7 after 7, you will get 77, and so on. As soon as an operation key is pressed, the preceding operation, if any, will be performed. When the $=$ key is pressed, the final answer will appear. Find a sequence of key pressing which produces the final answer 34.
+% Kunci: for example 777 \div 7 - 77 = 34
+
+% === Soal 3 | Topik: geometri | Tipe: fillinblank ===
+A square is divided into three parts of equal area by two parallel lines drawn from opposite vertices, as shown in the diagram below. Determine the area of the square, in $\text{cm}^2$, if the distance between the two parallel lines is 1 cm.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}
+%         \draw[thick] (0,0) rectangle (3,3);
+%         \draw (0,0) -- (2,3);
+%         \draw (1,0) -- (3,3);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/ab5b7ca505941d39c6057c180ac0fffa.png
+% Kunci: 13
+
+% === Soal 4 | Topik: teori-bilangan | Tipe: fillinblank ===
+John and Mary live in the same building which has ten apartments on each floor. The apartments are numbered consecutively, with 1 to 10 on the first floor, 11 to 20 on the second floor, 21 to 30 on the third floor, and so on. The number of Mary's apartment is equal to John's floor number, and the sum of their apartment numbers is 239. Determine the number of John's apartment.
+% Kunci: 217
+
+% === Soal 5 | Topik: aljabar | Tipe: fillinblank ===
+Three couples went shopping in a mall. The following facts were known.
+\begin{itemize}
+    \item[(1)] Each person spent a whole number of dollars.
+    \item[(2)] The three wives spent \$2408 among them.
+    \item[(3)] Lady $A$ spent \$400 plus half of what Lady $B$ spent.
+    \item[(4)] Lady $C$ spent \$204 more than Lady $A$.
+    \item[(5)] Mr.\ $X$ spent four times as much as his wife.
+    \item[(6)] Mr.\ $Y$ spent \$8 more than his wife.
+    \item[(7)] Mr.\ $Z$ spent one and a half times as much as his wife.
+    \item[(8)] The three couples spent altogether \$8040.
+\end{itemize}
+Determine the three husband and wife pairs.
+% Kunci: Mr. X with Lady C, Mr. Y with Lady A, Mr. Z with Lady B
+
+% === Soal 6 | Topik: teori-bilangan | Tipe: fillinblank ===
+A nine-digit number contains each of the digits 1, 2, 3, 4, 5, 6, 7, 8 and 9 exactly once, and every two adjacent digits of this nine-digit number form a two-digit number which is the product of two one-digit numbers. Determine this nine-digit number.
+% Kunci: 728163549
+
+% === Soal 7 | Topik: kombinatorika | Tipe: fillinblank ===
+Sixteen students, labelled $A$ to $P$, are writing a five-day examination. On each day, they write in four rooms, with four of them in a room. No two students are to be in the same room for more than one day. The published schedule, as shown in the diagram below, contains smudges, and unreadable entries are replaced by Xs. Replace each X by the correct letter.
+% Kunci: rooms 1 to 4 on each day. Day 1: ABCD, EFGH, IJKL, MNOP. Day 2: BGIP, AFJN, CELO, DHKM. Day 3: CGJM, DFIO, AHLP, BEKN. Day 4: CHIN, DEJP, AGKO, BFLM. Day 5: DGLN, BHJO, AEIM, CFKP
+
+% === Soal 8 | Topik: kombinatorika | Tipe: fillinblank ===
+A $1\times4$ alien spaceship is going to land on a $7\times7$ airfield, occupying 4 of the 49 squares in a row or a column. Mines are placed in some of the squares, and if the alien spaceship lands on a square with a mine, it will blow up. Determine the smallest number of mines required to guarantee that the alien spaceship will be blown up, wherever it lands on this airfield. Show where the mines should be placed.
+% Kunci: 12
+
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+All but one of the numbers from 1 to 21 are to be filled into the squares of a $4\times5$ table, one number in each square, such that the sum of all the numbers in each row is equal to a number, and the sum of all the numbers in each column is equal to another number. Find all possible values of the number which is deleted, and find a way of filling in the table for each number that was deleted.
+% Kunci: 11; for example rows 21 4 5 15 10 / 20 3 6 14 12 / 1 18 16 7 13 / 2 19 17 8 9
+
+% === Soal 10 | Topik: geometri | Tipe: fillinblank ===
+Each of the six pieces shown in the diagram below consists of two to five isosceles right triangles of the same size. A square is to be constructed, without overlap, using $n$ of the six pieces. For each possible value of $n$, give a construction.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.7]
+%         \begin{scope}[shift={(0,0)}]
+%             \draw[thick] (1,2) -- (0,1) -- (1,0) -- (2,0) -- (2,1) -- cycle;
+%             \draw[dashed] (0,1) -- (2,1);
+%             \draw[dashed] (1,2) -- (1,0);
+%             \draw[dashed] (1,0) -- (2,1);
+%         \end{scope}
+%         \begin{scope}[shift={(2.7,0)}]
+%             \draw[thick] (0,0) -- (0,2) -- (2,0) -- cycle;
+%             \draw[dashed] (0,1) -- (1,1);
+%             \draw[dashed] (1,1) -- (1,0);
+%             \draw[dashed] (0,0) -- (1,1);
+%         \end{scope}
+%         \begin{scope}[shift={(5.4,0)}]
+%             \draw[thick] (0,0) -- (0,2) -- (1,1) -- (1,0) -- cycle;
+%             \draw[dashed] (0,1) -- (1,1);
+%             \draw[dashed] (0,0) -- (1,1);
+%         \end{scope}
+%         \begin{scope}[shift={(7.1,0)}]
+%             \draw[thick] (0,0) rectangle (1,1);
+%             \draw[dashed] (0,0) -- (1,1);
+%         \end{scope}
+%         \begin{scope}[shift={(8.8,0)}]
+%             \draw[thick] (0,0) -- (0,2) -- (1,1) -- cycle;
+%             \draw[dashed] (0,1) -- (1,1);
+%         \end{scope}
+%         \begin{scope}[shift={(10.5,0)}]
+%             \draw[thick] (0,0) -- (0,2) -- (1,1) -- cycle;
+%             \draw[dashed] (0,1) -- (1,1);
+%         \end{scope}
+%     \end{tikzpicture}
+% images: /uploads/diagrams/0adcc94a1fb1ad38e9bde2211ba19b8a.png
+% Kunci: n = 1, 2, 3, 5 and 6 (see official solution figure for the constructions)

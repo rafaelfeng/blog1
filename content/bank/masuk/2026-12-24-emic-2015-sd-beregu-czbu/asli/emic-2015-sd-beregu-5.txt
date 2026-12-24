@@ -1,0 +1,18 @@
+% === Soal 5 | Topik: geometri | Tipe: fillinblank ===
+The diagram below shows ten circles each of radius 1 cm. The four circles in the front row are tangent to their neighbours and their centres lie on the same line. For each of the six circles behind, the top semicircle runs between the highest points of two circles in the row in front. Calculate the area, in $\text{cm}^2$, of the figure excluding the four circles in the front row. You may take $\pi$ to be 3.14.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.75]
+%         \filldraw[fill=gray!25] (3,3) circle (1);
+%         \filldraw[fill=gray!25] (2,2) circle (1);
+%         \filldraw[fill=gray!25] (4,2) circle (1);
+%         \filldraw[fill=gray!25] (1,1) circle (1);
+%         \filldraw[fill=gray!25] (3,1) circle (1);
+%         \filldraw[fill=gray!25] (5,1) circle (1);
+%         \filldraw[fill=white] (0,0) circle (1);
+%         \filldraw[fill=white] (2,0) circle (1);
+%         \filldraw[fill=white] (4,0) circle (1);
+%         \filldraw[fill=white] (6,0) circle (1);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/0a097d5653d7241aa5f0725fde3853f8.png
+% Kunci: 12 (computed; the answer key file in the source folder is empty)

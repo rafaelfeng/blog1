@@ -1,0 +1,20 @@
+% === Soal 8 | Topik: geometri | Tipe: fillinblank ===
+A rectangular sheet of paper is cut into two pieces as shown in the diagram below, where one region is shaded. The eight sides of the shaded region have lengths of 1 cm, 2 cm, 3 cm, 4 cm, 5 cm, 6 cm, 7 cm and 8 cm, in some order. What are the maximum and the minimum possible areas, in $\text{cm}^2$, of the unshaded region?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.012cm, y=-0.012cm, line width=0.8pt]
+%         \fill[gray!25] (39,47) -- (537,47) -- (537,366) -- (455,366) -- (455,89) -- (205,89) -- (205,245) -- (39,245) -- cycle;
+%         \draw (39,47) rectangle (537,366);
+%         \draw (39,245) -- (205,245) -- (205,89) -- (455,89) -- (455,366);
+%         \node[above left] at (39,47) {$A$};
+%         \node[above right] at (537,47) {$B$};
+%         \node[below right] at (537,366) {$C$};
+%         \node[below left] at (39,366) {$D$};
+%         \node[left] at (39,245) {$E$};
+%         \node[below right] at (205,245) {$F$};
+%         \node[below left] at (205,89) {$G$};
+%         \node[below right] at (455,89) {$H$};
+%         \node[below] at (455,366) {$M$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/d2221de09d89bc7ab28a47157d9f82e3.png
+% Kunci: maximum 36, minimum 6

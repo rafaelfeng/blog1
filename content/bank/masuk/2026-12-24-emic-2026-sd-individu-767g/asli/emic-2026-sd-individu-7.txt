@@ -1,0 +1,9 @@
+% === Soal 7 | Topik: kombinatorika | Tipe: fillinblank ===
+How many different rectangles (including squares) in different locations in the diagram below can be formed using the grid lines? Note: For example, the unit squares count as 21 different rectangles.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.5]
+%     \foreach \c in {1,...,6} { \foreach \r in {1,...,\the\numexpr7-\c\relax} { \draw (\c-1,\r-1) rectangle (\c,\r); } }
+% \end{tikzpicture}
+% images: /uploads/diagrams/d8ab83f95112e6f30198f01f85f78573.png
+% Kunci: 126

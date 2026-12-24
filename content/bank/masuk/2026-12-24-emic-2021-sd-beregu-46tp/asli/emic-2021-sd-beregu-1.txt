@@ -1,0 +1,13 @@
+% === Soal 1 | Topik: kombinatorika | Tipe: fillinblank ===
+In the diagram below, a $9\times9$ chessboard is shown where each unit square is alternately coloured in black or white and each of its four corners is coloured in black. Now, a lame bishop starts on any black square. If in each move it can go to any diagonally adjacent black square without visiting any white squares, what is the minimum number of moves required to be able to visit all the black squares, not necessarily returning to its starting square? Draw the path.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.4]
+%     \foreach \x in {0,...,8} { \foreach \y in {0,...,8} {
+%         \pgfmathtruncatemacro{\s}{mod(\x+\y,2)}
+%         \ifnum\s=0 \fill[black!80] (\x,\y) rectangle (\x+1,\y+1); \fi
+%     } }
+%     \draw (0,0) grid (9,9);
+% \end{tikzpicture}
+% images: /uploads/diagrams/431b9e47e5080b0122f03bb36d87bbc9.png
+% Kunci: 48 (computed; the answer key file in the source folder is empty); the 25 black squares in odd rows (counting from 1) must each be visited and the walk alternates between them and the other 16, so at least 48 moves are needed

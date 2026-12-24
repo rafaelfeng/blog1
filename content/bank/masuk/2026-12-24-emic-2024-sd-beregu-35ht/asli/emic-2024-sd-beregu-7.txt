@@ -1,0 +1,29 @@
+% === Soal 7 | Topik: geometri | Tipe: fillinblank ===
+There is a regular hexagon-shaped kiosk in the middle of a garden. To get to the kiosk, there is a spiral path that leads right up to one of the sides of the hexagon. To create the path, the builder used an interesting technique. He tied a rope counterclockwise around the kiosk and used a pencil attached to the end of the rope to draw the outer edge of the path starting from one vertex of the hexagon. After that, he untangled the rope clockwise to draw the inside border. The same process was repeated, starting from the next vertex of the hexagon, as shown in the diagram below. What is the total area (shaded area in the diagram not including the kiosk), in $\text{m}^2$, of the path to the kiosk if the kiosk measures 6 meters on each side? (Take $\pi=\frac{22}{7}$)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1]
+%         \filldraw[fill=gray!40,draw=black,line width=0.8pt]
+%             (30:3.2) arc (30:330:3.2)
+%             -- plot[domain=0:1,samples=50] ({(3.2-2.2*\x)*cos(330+30*\x)},{(3.2-2.2*\x)*sin(330+30*\x)})
+%             -- (0:0.4)
+%             -- plot[domain=1:0,samples=50] ({(2.6-2.2*\x)*cos(330+30*\x)},{(2.6-2.2*\x)*sin(330+30*\x)})
+%             arc (330:30:2.6) -- cycle;
+%         \draw[dashed,thick] (90:0.7) -- (90:4.1);
+%         \draw[dashed,thick] (270:0.7) -- (270:4.1);
+%         \draw[dashed,thick] (150:0.7) -- (150:4.1);
+%         \draw[dashed,thick] (330:0.7) -- (330:4.1);
+%         \draw[dashed,thick] (210:0.7) -- (210:4.1);
+%         \draw[dashed,thick] (30:3.2) -- (30:4.6);
+%         \draw[dashed,thick] (30:0.7) -- (30:2.6);
+%         \filldraw[fill=black,draw=black] (90:0.7) -- (30:0.7) -- (-30:0.7) -- (-90:0.7) -- (-150:0.7) -- (150:0.7) -- cycle;
+%         \node[white,font=\small\bfseries] at (0,0) {Kiosk};
+%         \node[font=\footnotesize,align=center,anchor=east] at (-0.15,1.9) {5\textsuperscript{th}\\vertex};
+%         \node[font=\footnotesize,align=center,anchor=south] at (1.4,0.8) {6\textsuperscript{th}\\vertex};
+%         \node[font=\footnotesize,align=center,anchor=north] at (1.4,-0.8) {1\textsuperscript{st}\\vertex};
+%         \node[font=\footnotesize,align=center,anchor=west] at (0.15,-2.05) {2\textsuperscript{nd}\\vertex};
+%         \node[font=\footnotesize,align=center,anchor=north] at (-1.4,-0.8) {3\textsuperscript{rd}\\vertex};
+%         \node[font=\footnotesize,align=center,anchor=south] at (-1.4,0.8) {4\textsuperscript{th}\\vertex};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/02512f0304ff0921046dbc3b9675b653.png
+% Kunci: 924

@@ -1,0 +1,10 @@
+% === Soal 4 | Topik: kombinatorika | Tipe: fillinblank ===
+The diagram below shows a $4\times4$ board made of 16 unit squares, which contains one star in each corner cell. The board is to be partitioned, by cutting along the grid lines, into non-overlapping regions, where each region is connected by sides. A partition is said to be valid if the regions all have the same area and contain exactly one star each. Draw all the valid partitions of the board. (Note: Two partitions are considered the same if they can be obtained from each other by a finite number of reflections and/or rotations.)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.7]
+%     \draw (0,0) grid (4,4);
+%     \foreach \x/\y in {0.5/0.5,3.5/0.5,0.5/3.5,3.5/3.5} { \node at (\x,\y) {$\bigstar$}; }
+% \end{tikzpicture}
+% images: /uploads/diagrams/f01cb6019e1fe598d68855470efbac65.png
+% Kunci: construction (see official solution diagrams)

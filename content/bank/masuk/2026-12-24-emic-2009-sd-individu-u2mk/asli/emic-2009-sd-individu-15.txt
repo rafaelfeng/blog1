@@ -1,0 +1,27 @@
+% === Soal 15 | Topik: kombinatorika | Tipe: fillinblank ===
+The figure shows five circles $A$, $B$, $C$, $D$ and $E$. They are to be painted, each in one colour. Two circles joined by a line segment must have different colours. If five colours are available, how many different ways of painting are there?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.011cm, y=-0.011cm, line width=0.8pt]
+%         \draw (218,50) -- (53,185);
+%         \draw (218,50) -- (131,365);
+%         \draw (218,50) -- (307,365);
+%         \draw (218,50) -- (385,185);
+%         \draw (53,185) -- (131,365);
+%         \draw (53,185) -- (307,365);
+%         \draw (131,365) -- (307,365);
+%         \draw (131,365) -- (385,185);
+%         \draw (307,365) -- (385,185);
+%         \filldraw[fill=white] (218,50) circle (42);
+%         \filldraw[fill=white] (53,185) circle (42);
+%         \filldraw[fill=white] (131,365) circle (42);
+%         \filldraw[fill=white] (307,365) circle (42);
+%         \filldraw[fill=white] (385,185) circle (42);
+%         \node at (218,50) {$A$};
+%         \node at (53,185) {$B$};
+%         \node at (131,365) {$C$};
+%         \node at (307,365) {$D$};
+%         \node at (385,185) {$E$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/47fe6fb55ffb12cdd2f2f852c1fbb875.png
+% Kunci: 240

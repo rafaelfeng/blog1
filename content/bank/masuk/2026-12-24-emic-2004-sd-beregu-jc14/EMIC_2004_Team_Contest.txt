@@ -1,0 +1,79 @@
+% Judul  : EMIC 2004 Team Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2004-team-contest-x96wwh
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Tipe: fillinblank ===
+There are three people: grandfather, father and son. The grandfather's age is an even number. If you invert the order of the digits of the grandfather's age, you get the father's age. When adding the digits of the father's age together, you get the son's age. The sum of the three people's ages is 144. The grandfather's age is less than 100. How old is the grandfather?
+% Kunci: 84
+
+% === Soal 2 | Topik: geometri | Tipe: fillinblank ===
+Three cubes of volume 1 cm$^3$, 8 cm$^3$ and 27 cm$^3$ are glued together at their faces. Find the smallest possible surface area of the resulting configuration, in cm$^2$.
+% Kunci: 72
+
+% === Soal 3 | Topik: teori-bilangan | Tipe: fillinblank ===
+A rectangle is 324 m in length and 141 m in width. Divide it into squares with sides of 141 m, and leave one rectangle with a side less than 141 m. Then divide this new rectangle into smaller squares with sides of the new rectangle's width, leaving a smaller rectangle as before. Repeat until all the figures are squares. What is the length of the side of the smallest square?
+% Kunci: 3
+
+% === Soal 4 | Topik: teori-bilangan | Tipe: fillinblank ===
+We have assigned different whole numbers to different letters and then multiplied their values together to make the values of words. For example, if $F=5$, $O=3$ and $X=2$, then $FOX=30$. Given that $TEEN=52$, $TILT=77$ and $TALL=363$, what is the value of $TATTLE$?
+% Kunci: 66
+
+% === Soal 5 | Topik: aljabar | Tipe: fillinblank ===
+If $A=1\times2+2\times3+3\times4+\cdots+98\times99$ and $B=1^2+2^2+3^2+\cdots+97^2+98^2$, what is the value of $A+B$?
+% Kunci: 641949
+
+% === Soal 6 | Topik: kombinatorika | Tipe: fillinblank ===
+Nine chairs in a row are to be occupied by six students and Professors Alpha, Beta and Gamma. These three professors arrive before the six students and decide to choose their chairs so that each professor will be between two students. In how many ways can Professors Alpha, Beta and Gamma choose their chairs?
+% Kunci: 60
+
+% === Soal 7 | Topik: aljabar | Tipe: fillinblank ===
+Compute:
+\[\frac{3}{1}+\frac{3}{1+2}+\frac{3}{1+2+3}+\cdots+\frac{3}{1+2+3+\cdots+100}.\]
+% Kunci: 5\frac{95}{101}
+
+% === Soal 8 | Topik: teori-bilangan | Tipe: fillinblank ===
+How many different three-digit numbers can satisfy the following multiplication problem?
+% Kunci: 4
+
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+There are 16 containers of various shapes in the $4\times4$ array below. Each container has a capacity of 5 litres, but only contains the number of litres as shown in the diagram. The numbers on the sides indicate the total amount of water in the corresponding line of containers. Redistribute the water from only one container to make all the totals equal. Show your answer by writing the new number of litres in each of the containers.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[cell/.style={draw, thick, circle, minimum size=0.9cm, inner sep=0pt}, >=stealth, thick]
+%         \foreach \x/\y/\v in {0/0/1, 1.2/0/2, 2.4/0/3, 3.6/0/2, 0/-1.2/2, 1.2/-1.2/2, 2.4/-1.2/3, 3.6/-1.2/1, 0/-2.4/3, 1.2/-2.4/1, 2.4/-2.4/2, 3.6/-2.4/4, 0/-3.6/2, 1.2/-3.6/4, 2.4/-3.6/5, 3.6/-3.6/3} {
+%             \node[cell] at (\x,\y) {\v};
+%         }
+%         \foreach \x/\t in {0/8, 1.2/9, 2.4/13, 3.6/10} {
+%             \node at (\x,1.0) {\textbf{\t}};
+%             \draw[->] (\x,0.78) -- (\x,0.5);
+%         }
+%         \foreach \y/\t in {0/8, -1.2/8, -2.4/10, -3.6/14} {
+%             \node at (-0.95,\y) {\textbf{\t}};
+%             \draw[->] (-0.72,\y) -- (-0.48,\y);
+%         }
+%         \foreach \y/\t in {0/1, -1.2/2, -2.4/3, -3.6/4} {
+%             \node at (4.35,\y) {\textbf{\t}};
+%         }
+%         \foreach \x/\t in {0/A, 1.2/B, 2.4/C, 3.6/D} {
+%             \node at (\x,-4.45) {\textbf{\t}};
+%         }
+%         \node at (-1.0,0.95) {\textbf{8}};
+%         \draw[->] (-0.82,0.78) -- (-0.33,0.33);
+%         \node at (-1.0,-4.75) {\textbf{8}};
+%         \draw[->] (-0.82,-4.58) -- (-0.33,-3.93);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/53f1e0ba8c049132a06d3991d66f17ba.png
+% Kunci: pour the 5 litres of C4 away; rows 1 to 4 (columns A to D): 2 2 4 2 / 2 3 4 1 / 3 1 2 4 / 3 4 0 3, or 3 2 3 2 / 2 2 5 1 / 3 1 2 4 / 2 5 0 3 (every line totals 10)
+
+% === Soal 10 | Topik: kombinatorika | Tipe: fillinblank ===
+How many possible solutions are there in arranging the digits 1 to 9 into each closed area so that the sum of the digits inside every circle is the same? Each closed area contains only one digit and no digits are repeated. Draw all the possible solutions.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}
+%         \draw[thick] (0,0) circle (1) (2,0) circle (1) (4,0) circle (1) (1,-1) circle (1) (3,-1) circle (1);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/d0262178df55acdb8b7c2bbffe411d97.png
+% Kunci: 8 solutions (4 up to reflection); listing the regions from left to right, e.g. 4, 9, 1, 3, 8, 2, 5, 6, 7 (computed; the answer key text is garbled)

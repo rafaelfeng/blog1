@@ -1,0 +1,48 @@
+% ---
+% id: emic-2026-sd-individu-8
+% status: tinjau
+% sumber:
+%   label: EMIC 2026 SD Individu/8
+%   kompetisi: EMIC
+%   tahun: 2026
+%   jenjang: SD
+%   peserta: individu
+%   nomor: '8'
+%   negara: International
+%   bidang: ge
+%   atribusi: EMIC 2026 SD
+%   asal: masuk/2026-12-24-emic-2026-sd-individu-767g/EMIC_2026_Individual_Contest.txt
+%   ditambahkan: '2026-12-24'
+% klasifikasi:
+%   bahasa: en
+% jawaban: '30'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-24-emic-2026-sd-individu-767g/asli/emic-2026-sd-individu-8.txt
+% ---
+\begin{problem}
+As shown in the diagram below, $ABCD$ is a convex quadrilateral where points $M$, $N$, $P$ and $Q$ lie on sides $AB$, $BC$, $CD$ and $AD$, respectively, such that $\dfrac{AM}{MB}=\dfrac35$, $\dfrac{BN}{NC}=\dfrac13$, $\dfrac{CP}{PD}=\dfrac45$ and $\dfrac{DQ}{QA}=\dfrac18$. If the area of $ABCD$ is $45\text{ cm}^2$, what is the area, in $\text{cm}^2$, of hexagon $MBNPDQ$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (8,0);
+ \coordinate (C) at (7,5.4);
+ \coordinate (D) at (0.8,3.2);
+ \coordinate (M) at ($(A)!3/8!(B)$);
+ \coordinate (N) at ($(B)!1/4!(C)$);
+ \coordinate (P) at ($(C)!4/9!(D)$);
+ \coordinate (Q) at ($(D)!1/9!(A)$);
+ \draw (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw (Q) -- (M) (N) -- (P);
+ \node[below left] at (A) {$A$};
+ \node[below right] at (B) {$B$};
+ \node[above right] at (C) {$C$};
+ \node[above left] at (D) {$D$};
+ \node[below] at (M) {$M$};
+ \node[right] at (N) {$N$};
+ \node[above] at (P) {$P$};
+ \node[left] at (Q) {$Q$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

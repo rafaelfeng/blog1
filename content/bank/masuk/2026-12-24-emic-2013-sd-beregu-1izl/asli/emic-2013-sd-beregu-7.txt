@@ -1,0 +1,12 @@
+% === Soal 7 | Topik: kombinatorika | Tipe: fillinblank ===
+The number 16 is placed in the top left corner square of a $4\times4$ table. The remaining 15 squares are to be filled in using exactly once each of the numbers $1, 2, \ldots, 15$, so that the sum of the four numbers in each row, each column and each diagonal is the same. What is the maximum value of the sum of the six numbers in the shaded squares shown in the diagram below?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.8]
+%       \foreach \c/\r in {3/2, 4/2, 2/3, 4/3, 2/4, 3/4}
+%         \fill[gray!50] (\c-1,4-\r) rectangle (\c,5-\r);
+%       \draw (0,0) grid (4,4);
+%       \node at (0.5,3.5) {\Large 16};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/349a1efa4e4fa36d2c87d8ccbb7f7fb4.png
+% Kunci: 66

@@ -1,0 +1,20 @@
+% === Soal 4 | Topik: geometri | Tipe: fillinblank ===
+In triangle $ABC$, $AB=7$ cm and $AC=9$ cm. $D$ is a point on $AB$ such that $BD=3$ cm. $E$ is a point on $AC$ such that the area of the quadrilateral $BCED$ is $\frac57$ of the area of triangle $ABC$. Find the length, in cm, of $CE$.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.9, line width=0.7pt]
+%         \coordinate (A) at (0,4.2);
+%         \coordinate (B) at (-0.4,0);
+%         \coordinate (C) at (4.2,1);
+%         \coordinate (D) at (-0.229,1.8);
+%         \coordinate (E) at (2.1,2.6);
+%         \draw (A) -- (B) -- (C) -- cycle;
+%         \draw (D) -- (E);
+%         \node[above] at (A) {$A$};
+%         \node[below] at (B) {$B$};
+%         \node[right] at (C) {$C$};
+%         \node[left] at (D) {$D$};
+%         \node[above right] at (E) {$E$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/2f7498d52ef216fa4bdabd2930cfb062.png
+% Kunci: 4\frac{1}{2}

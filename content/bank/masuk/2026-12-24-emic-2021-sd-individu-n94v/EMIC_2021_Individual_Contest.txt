@@ -1,0 +1,173 @@
+% Judul  : EMIC 2021 Individual Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2021-individual-contest-l8k9b6
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 15
+%====================================================================
+
+% === Soal 1 | Topik: kombinatorika | Tipe: fillinblank ===
+The numbers $1, 2, 3, \ldots, 20$ are written in a line, in some random order. If there are 18 sums that are obtained by adding each number (except the first number and the last number) with both its neighbouring numbers (that is, three consecutive numbers), what is the largest possible number of odd sums that could be obtained?
+% Kunci: 17 (computed; the answer key file in the source folder is empty)
+
+% === Soal 2 | Topik: kombinatorika | Tipe: fillinblank ===
+Monika has 5 different kinds of tiles, called tetrominoes, which look like this:
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.55, line width=1.2pt]
+%         \foreach \x in {0,1,2,3} { \draw (\x,1) rectangle (\x+1,2); }
+%         \begin{scope}[shift={(5,0)}]
+%             \foreach \x in {0,1,2} { \draw (\x,1) rectangle (\x+1,2); }
+%             \draw (1,0) rectangle (2,1);
+%         \end{scope}
+%         \begin{scope}[shift={(9,0)}]
+%             \draw (0,0) rectangle (2,2);
+%             \draw (1,0) -- (1,2);
+%             \draw (0,1) -- (2,1);
+%         \end{scope}
+%         \begin{scope}[shift={(12,0)}]
+%             \foreach \x in {0,1,2} { \draw (\x,0) rectangle (\x+1,1); }
+%             \draw (0,1) rectangle (1,2);
+%         \end{scope}
+%         \begin{scope}[shift={(16,0)}]
+%             \foreach \x in {0,1} { \draw (\x,0) rectangle (\x+1,1); }
+%             \foreach \x in {1,2} { \draw (\x,1) rectangle (\x+1,2); }
+%         \end{scope}
+%     \end{tikzpicture}
+
+Each tile is composed of four identical squares with side length of 1 cm. Using the same number of tiles of each kind, Monika wants to form a rectangle. What is the smallest possible perimeter, in cm, of the rectangle?
+% images: /uploads/diagrams/9ba869539b9ca0fc9b2e629e0f955bb0.png
+% Kunci: 26 (computed; the answer key file in the source folder is empty)
+
+% === Soal 3 | Topik: teori-bilangan | Tipe: fillinblank ===
+Two digits are to be added to the number 2021, one on the left and one on the right, to form a six-digit number $N$. For example, we obtain the number 820219 if we add 8 to the left and 9 to the right. If we know that $N$ is a multiple of 28, what is the smallest possible value of the sum of the digits of $N$?
+% Kunci: 12 (computed; the answer key file in the source folder is empty)
+
+% === Soal 4 | Topik: aljabar | Tipe: fillinblank ===
+A fraction is in its simplest form. If 22 is added to its numerator, then the fraction becomes $\frac{1}{47}$. If 5 is subtracted from its denominator, then the fraction becomes $\frac{1}{96}$. What is the value of the original fraction?
+% Kunci: \frac{21}{2021} (computed; the answer key file in the source folder is empty)
+
+% === Soal 5 | Topik: lainnya | Tipe: fillinblank ===
+Town $A$ and Town $B$ are connected by a single road. A red bus departs from Town $A$ at 6:20 am and arrives in Town $B$ at 11:50 am. A blue bus departs from Town $B$ at 3:35 am and arrives in Town $A$ at 9:20 am. If each bus moves at a constant speed without stopping, at what time will the two buses meet?
+% Kunci: 7:48 am (computed; the answer key file in the source folder is empty)
+
+% === Soal 6 | Topik: lainnya | Tipe: fillinblank ===
+A nature photographer is walking through the jungle when she sees a rare fox that is 100 meters away. Immediately, the fox starts running away from the photographer at a speed of 6 meters per second, while the photographer starts running towards the fox at a speed of 10 meters per second. The photographer can stop and get out her camera at any time, but it will take her 5 seconds after stopping to set up her camera and take a photo (during which the fox will continue running). If she must be within 50 meters of the fox when she takes the photo to get a good shot, then what is the shortest amount of time, in seconds, after which she can take a good photo of the fox?
+% Kunci: 25 (computed; the answer key file in the source folder is empty)
+
+% === Soal 7 | Topik: aljabar | Tipe: fillinblank ===
+A tour group of 48 members are about to check in at a hotel. Apart from the 5 rooms that are booked by a different party, all the other rooms were vacant. By taking all the remaining rooms, it was possible to assign no more than 5 members in any room. Suddenly, the other party cancelled their booking and the 5 rooms are now made available to the group. However, it was still necessary to assign at least 4 members in some room(s). How many rooms did the hotel have altogether?
+% Kunci: 15 (computed; the answer key file in the source folder is empty)
+
+% === Soal 8 | Topik: geometri | Tipe: fillinblank ===
+In the diagram below, $WXYZ$ is a rectangle where point $R$ is on $XY$ such that $XR=RY=7$ cm and point $B$ is on $YZ$ such that $YB=4$ cm and $BZ=2$ cm. If point $O$ is the intersection of $RB$ and $YW$, then what is the area, in $\text{cm}^2$, of triangle $ROW$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.5]
+%     \coordinate (W) at (0,0);
+%     \coordinate (Z) at (14,0);
+%     \coordinate (Y) at (14,6);
+%     \coordinate (X) at (0,6);
+%     \coordinate (R) at (7,6);
+%     \coordinate (B) at (14,2);
+%     \coordinate (O) at (10,4.286);
+%     \draw (W) -- (X) -- (Y) -- (Z) -- cycle;
+%     \draw (R) -- (B) (Y) -- (W) (R) -- (W);
+%     \node[above left] at (X) {$X$};
+%     \node[above right] at (Y) {$Y$};
+%     \node[below right] at (Z) {$Z$};
+%     \node[below left] at (W) {$W$};
+%     \node[above] at (R) {$R$};
+%     \node[right] at (B) {$B$};
+%     \node[below] at (O) {$O$};
+%     \node[above] at (3.5,6) {\small 7 cm};
+%     \node[above] at (10.5,6) {\small 7 cm};
+%     \node[right] at (14,4) {\small 4 cm};
+%     \node[right] at (14,1) {\small 2 cm};
+% \end{tikzpicture}
+% images: /uploads/diagrams/9ddc7bb06514671d28609ba8d9f52f05.png
+% Kunci: 15 (computed; the answer key file in the source folder is empty)
+
+% === Soal 9 | Topik: aljabar | Tipe: fillinblank ===
+The puzzle below is composed of circles and arrows. A dashed arrow indicates addition, while a solid arrow indicates multiplication. For example, the solution to the diagram on the left is a number whose sum is $5+9$, which is 14. The solution to the diagram on the right is a number that, when multiplied by 6, gives us 12, which by working backwards, leads us to a solution of 2. Note that there could be more than 2 arrows pointing to a circle, in which case there is one operation (addition or multiplication) with more than 2 numbers involved.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[>=stealth, circ/.style={circle, draw, thick, minimum size=1cm, font=\large}]
+%         \node[circ] (a5) at (0,0) {5};
+%         \node[circ] (a9) at (2.4,0) {9};
+%         \node[circ] (aq) at (1.2,2.2) {?};
+%         \draw[->, thick, dashed] (a5) -- (aq);
+%         \draw[->, thick, dashed] (a9) -- (aq);
+%         \node[circ] (bq) at (4.8,0) {?};
+%         \node[circ] (b6) at (7.2,0) {6};
+%         \node[circ] (b12) at (6,2.2) {12};
+%         \draw[->, thick] (bq) -- (b12);
+%         \draw[->, thick] (b6) -- (b12);
+%     \end{tikzpicture}
+
+In the following puzzle below, if all the circles must contain positive integers, what number must be placed in the circle with the question mark?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[>=stealth, circ/.style={circle, draw, thick, minimum size=1.1cm, font=\large}]
+%         \node[circ] (c) at (0,0) {41};
+%         \node[circ] (top) at (0,2.6) {};
+%         \node[circ] (ur) at (2.25,1.3) {10};
+%         \node[circ] (lr) at (2.25,-1.3) {};
+%         \node[circ] (bot) at (0,-2.6) {};
+%         \node[circ] (ll) at (-2.25,-1.3) {?};
+%         \node[circ] (ul) at (-2.25,1.3) {};
+%         \draw[->, thick] (top) -- (ul);
+%         \draw[->, thick] (top) -- (ur);
+%         \draw[->, thick, dashed] (top) -- (c);
+%         \draw[->, thick, dashed] (ul) -- (c);
+%         \draw[->, thick, dashed] (ur) -- (c);
+%         \draw[->, thick] (ll) -- (ul);
+%         \draw[->, thick, dashed] (ll) -- (c);
+%         \draw[->, thick] (ll) -- (bot);
+%         \draw[->, thick] (lr) -- (ur);
+%         \draw[->, thick, dashed] (lr) -- (c);
+%         \draw[->, thick] (lr) -- (bot);
+%         \draw[->, thick, dashed] (bot) -- (c);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/93e0406572cb79de0ba4adcab393b5f3.png
+% images: /uploads/diagrams/a9c94b35d7496e1a33212d1b2560b416.png
+% Kunci: 3 (computed; the answer key file in the source folder is empty)
+
+% === Soal 10 | Topik: teori-bilangan | Tipe: fillinblank ===
+The number 11 has a curious property where it can be expressed as the sum of a positive integer power of 2 and a positive integer power of 3 in two different ways, namely $11=2^3+3^1=8+3$ and $11=2^1+3^2=2+9$. What is the smallest three-digit integer that has this curious property? (Note: the positive integer powers of 2 are $2^1=2$, $2^2=4$, $2^3=8$, \ldots, while the positive integer powers of 3 are $3^1=3$, $3^2=9$, $3^3=27$, \ldots)
+% Kunci: 259 (computed; the answer key file in the source folder is empty)
+
+% === Soal 11 | Topik: kombinatorika | Tipe: fillinblank ===
+A $24\times60$ rectangle is divided into unit squares by drawing the grid lines. If one of its diagonals is also drawn into the figure, then how many parts will the resulting figure have?
+% Kunci: 1512 (computed; the answer key file in the source folder is empty)
+
+% === Soal 12 | Topik: kombinatorika | Tipe: fillinblank ===
+There are 55 students that participated in a math competition which has rules that state that every participant gets a $\divideontimes$'' for each correct answer, a $\star$'' for each incorrect answer and a $\circ$'' for each unanswered problem. Assuming no two participants have the same number of $\divideontimes$''s as well as the same number of $\star$''s, what is the minimum number of problems that this competition can have?
+% Kunci: 9 (computed; the answer key file in the source folder is empty)
+
+% === Soal 13 | Topik: geometri | Tipe: fillinblank ===
+In the diagram below, $ABCD$ is a parallelogram where its perimeter is 54 cm, $\angle DAB=60^\circ$ and $\angle DBC=90^\circ$. What is the length, in cm, of $AB$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.3]
+%     \coordinate (A) at (0,7.794);
+%     \coordinate (B) at (18,7.794);
+%     \coordinate (D) at (4.5,0);
+%     \coordinate (C) at (22.5,0);
+%     \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%     \draw (B) -- (D);
+%     \node[above left] at (A) {$A$};
+%     \node[above right] at (B) {$B$};
+%     \node[below right] at (C) {$C$};
+%     \node[below left] at (D) {$D$};
+%     \node at (1.6,6.6) {\small $60^\circ$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/309dbacf5cc39827f80c7bbfb77e2172.png
+% Kunci: 18 (computed; the answer key file in the source folder is empty)
+
+% === Soal 14 | Topik: geometri | Tipe: fillinblank ===
+A regular $n$-gon $A_1A_2A_3\cdots A_n$ is inscribed in a circle with centre $O$. If $\angle A_1OA_{16}=135^\circ$, what is the sum of all the possible values of $n$?
+% Kunci: 64 (computed; the answer key file in the source folder is empty)
+
+% === Soal 15 | Topik: kombinatorika | Tipe: fillinblank ===
+Starting from a positive integer $I$, we first rearrange its digits and then subtract 1 from it to get $M$. Now, we again rearrange the digits of $M$ and add 1 to it to get $C$. For example, if $I=2358$, we may have $C=2259$, 2358 and 4284 among other values. How many different integers $C$ can be obtained if $I=2267$?
+% Kunci: 42 (computed; the answer key file in the source folder is empty)

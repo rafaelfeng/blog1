@@ -1,0 +1,17 @@
+% === Soal 8 | Topik: kombinatorika | Tipe: fillinblank ===
+In the following $3\times3$ board, some cells are already filled in with positive integers:
+
+\begin{tabular}{|c|c|c|}
+    \hline
+    1 & 8 & \phantom{10} \\ \hline
+     & & 10 \\ \hline
+    4 & & \\ \hline
+\end{tabular}
+
+Our goal is to write a positive integer in each of the remaining empty cells in such a way that the following conditions are met:
+\begin{itemize}
+    \item All nine integers written on the board must be different from each other.
+    \item The sum of the four integers in any $2\times2$ square is always the same.
+\end{itemize}
+Find the smallest possible value for the sum of the nine integers on the board.
+% Kunci: 51

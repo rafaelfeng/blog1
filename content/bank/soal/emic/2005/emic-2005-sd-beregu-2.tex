@@ -1,0 +1,48 @@
+% ---
+% id: emic-2005-sd-beregu-2
+% status: tinjau
+% sumber:
+%   label: EMIC 2005 SD Beregu/2
+%   kompetisi: EMIC
+%   tahun: 2005
+%   jenjang: SD
+%   peserta: beregu
+%   nomor: '2'
+%   negara: International
+%   bidang: ge
+%   atribusi: EMIC 2005 SD
+%   asal: masuk/2026-12-24-emic-2005-sd-beregu-ru6r/EMIC_2005_Team_Contest.txt
+%   ditambahkan: '2026-12-24'
+% klasifikasi:
+%   bahasa: en
+% jawaban: '12'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-24-emic-2005-sd-beregu-ru6r/asli/emic-2005-sd-beregu-2.txt
+% ---
+\begin{problem}
+Refer to the diagram below. The length of one side of the large square is 4 cm and the length of one side of the small square is 3 cm. Find the area of the shaded region, in cm$^2$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (4,0);
+ \coordinate (D) at (4,4);
+ \coordinate (A) at (0,4);
+ \coordinate (E) at (7,0);
+ \coordinate (F) at (7,3);
+ \coordinate (G) at (4,3);
+ \fill[pattern=north east lines] (A) -- (C) -- (F) -- cycle;
+ \draw (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw (C) -- (E) -- (F) -- (G);
+ \draw (A) -- (C) -- (F) -- cycle;
+ \node[above left] at (A) {$A$};
+ \node[below left] at (B) {$B$};
+ \node[below] at (C) {$C$};
+ \node[above] at (D) {$D$};
+ \node[below right] at (E) {$E$};
+ \node[above right] at (F) {$F$};
+ \node[above right] at (G) {$G$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

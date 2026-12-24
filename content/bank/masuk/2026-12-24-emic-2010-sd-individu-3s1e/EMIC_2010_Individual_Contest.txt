@@ -1,0 +1,140 @@
+% Judul  : EMIC 2010 Individual Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2010-individual-contest-xbenzh
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 15
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Tipe: fillinblank ===
+A computer billboard is displaying the three ``words'': IMC 2010 INCHEON. A malfunction causes the initial ``letter'' of each of the three words to be shifted to the end of that word every minute. Thus after 1 minute, the billboard reads MCI 0102 NCHEONI, and after 2 minutes, it reads CIM 1020 CHEONIN. After how many minutes will the original three words reappear for the first time?
+% Kunci: 84
+
+% === Soal 2 | Topik: teori-bilangan | Tipe: fillinblank ===
+What is the sum of the digits of the number $10^{2010}-2010$?
+% Kunci: 18079
+
+% === Soal 3 | Topik: teori-bilangan | Tipe: fillinblank ===
+By the notation $d_n$, we mean an $n$-digit number consisting of $n$ times of the digit $d$. Thus $5_3=555$ and $4_39_58_13_6=444999998333333$. If $2_w3_x5_y+3_y5_w2_x=5_37_28_z5_17_3$ for some integers $w$, $x$, $y$ and $z$, what is the value of $w+x+y+z$?
+% Kunci: 15
+
+% === Soal 4 | Topik: aljabar | Tipe: fillinblank ===
+A man weighs 60 kg plus one quarter of his weight. His wife weighs 64 kg plus one fifth of her weight. What is the absolute difference between the weights of the man and his wife in kg?
+% Kunci: 0
+
+% === Soal 5 | Topik: geometri | Tipe: fillinblank ===
+In quadrilateral $ABCD$, $AB=6$ cm, $AD=4$ cm, $BC=7$ cm and $CD=15$ cm. If the length of $AC$ is an integer number of cm, what is this number?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.9,thick]
+%         \coordinate (A) at (0,2);
+%         \coordinate (B) at (3,2);
+%         \coordinate (C) at (7,0);
+%         \coordinate (D) at (-1.5,0);
+%         \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%         \draw (A) -- (C);
+%         \node[above] at (A) {$A$};
+%         \node[above] at (B) {$B$};
+%         \node[right] at (C) {$C$};
+%         \node[below left] at (D) {$D$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/20063d572fd5ee3666b8d1370f474791.png
+% Kunci: 12
+
+% === Soal 6 | Topik: lainnya | Tipe: fillinblank ===
+The speed of the current in the river is 1 km per hour. A man rows a boat at constant speed. He rows upstream for 3 hours, and rows downstream for 2 hours to return to his starting point. What is the distance, in km, between the starting point of the boat and the point at which the boat turns around?
+% Kunci: 12
+
+% === Soal 7 | Topik: geometri | Tipe: fillinblank ===
+In the quadrilateral $ABCD$, $AB$ is parallel to $DC$ and $AD=BC$. If eight copies of this quadrilateral can be used to form a hollow regular octagon as shown in the diagram below, what is the measure of $\angle BAD$, in degrees?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1,thick]
+%         \draw (67.5:2) \foreach \k in {1,...,7} { -- ({67.5+45*\k}:2) } -- cycle;
+%         \draw (67.5:1.2) \foreach \k in {1,...,7} { -- ({67.5+45*\k}:1.2) } -- cycle;
+%         \foreach \k in {0,...,7} { \draw ({67.5+45*\k}:2) -- ({67.5+45*\k}:1.2); }
+%         \node[above right=1pt] at (247.5:1.2) {$A$};
+%         \node[above left=1pt] at (292.5:1.2) {$B$};
+%         \node[below left=1pt] at (247.5:2) {$D$};
+%         \node[below right=1pt] at (292.5:2) {$C$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/f2e0b6559c5e9d32196c062050c4aa71.png
+% Kunci: 112.5^\circ
+
+% === Soal 8 | Topik: teori-bilangan | Tipe: fillinblank ===
+Let $\overline{abc}$ and $\overline{def}$ be two different 3-digit numbers. If the difference $\overline{abcdef}-\overline{defabc}$ is divisible by 2010, what is the largest possible sum of these two 3-digit numbers?
+% Kunci: 1328
+
+% === Soal 9 | Topik: teori-bilangan | Tipe: fillinblank ===
+What is the average of all different 9-digit numbers where each consists of the digit 5 five times and the digit 4 four times?
+% Kunci: 506172839
+
+% === Soal 10 | Topik: geometri | Tipe: fillinblank ===
+$ABCD$ is a rectangle with $AB=4$ cm and $BC=6$ cm. $E$, $F$, $G$ and $H$ are points on the sides $AB$, $BC$, $CD$ and $DA$ respectively, such that $AE=CG=3$ cm and $BF=DH=4$ cm. If $P$ is a point inside $ABCD$ such that the area of the quadrilateral $AEPH$ is $5\text{ cm}^2$, what is the area of the quadrilateral $PFCG$, in $\text{cm}^2$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.9,thick]
+%         \coordinate (A) at (0,4);
+%         \coordinate (B) at (0,0);
+%         \coordinate (C) at (6,0);
+%         \coordinate (D) at (6,4);
+%         \coordinate (E) at (0,1);
+%         \coordinate (F) at (4,0);
+%         \coordinate (G) at (6,3);
+%         \coordinate (H) at (2,4);
+%         \coordinate (P) at (3,2);
+%         \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%         \draw (E) -- (G);
+%         \draw (H) -- (F);
+%         \node[above left] at (A) {$A$};
+%         \node[below left] at (B) {$B$};
+%         \node[below right] at (C) {$C$};
+%         \node[above right] at (D) {$D$};
+%         \node[left] at (E) {$E$};
+%         \node[below] at (F) {$F$};
+%         \node[right] at (G) {$G$};
+%         \node[above] at (H) {$H$};
+%         \node[below left] at (P) {$P$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/930baa848936a5858eddd06b603377f1.png
+% Kunci: 8
+
+% === Soal 11 | Topik: geometri | Tipe: fillinblank ===
+Narrow vegetable spring rolls of length 8 cm are supposed to be made by rolling 8 cm bean sprouts inside $6\text{ cm}\times8\text{ cm}$ rice papers into cylinders. Instead, the workers are provided with 6 cm bean sprouts. So they roll the rice paper the other way and get wide cylinders of length 6 cm. For either kind of spring rolls, there is an overlap of 1 cm in order for the rice paper to stick. What is the ratio of the volume of the 8 cm spring roll to the volume of the 6 cm spring roll?
+% Kunci: 100:147
+
+% === Soal 12 | Topik: aljabar | Tipe: fillinblank ===
+The largest of 23 consecutive odd numbers is 5 times the smallest. What is the average of these 23 numbers?
+% Kunci: 33
+
+% === Soal 13 | Topik: kombinatorika | Tipe: fillinblank ===
+The digits 1, 2, 3, 4, 5, 6, 7, 8 and 9 are to be written in the squares so that every row and every column with three numbers has a total of 13. Two numbers have already been entered. What is the number in the square marked $*$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.9,thick]
+%         \foreach \x/\y in {0/4,0/3,0/2,1/2,2/2,2/1,2/0,3/0,4/0} {
+%             \draw (\x,\y) rectangle (\x+1,\y+1);
+%         }
+%         \node at (0.5,4.5) {\large 9};
+%         \node at (2.5,2.5) {\large $*$};
+%         \node at (4.5,0.5) {\large 5};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/b52c3e1beb93167f05ec137ef7638019.png
+% Kunci: 4
+
+% === Soal 14 | Topik: aljabar | Tipe: fillinblank ===
+In a test given in four subjects, each of five students obtained a score of $w$, $x$, $y$ or $z$ in each individual subject, as shown in the table below. The total score of each student had been computed, as well as the class total for each subject except for one. What was the class total for Biology?
+
+\begin{tabular}{|c|c|c|c|c|c|c|}
+    \hline
+    Students & Anna & Gail & Mary & Patty & Susie & Class Total \\ \hline
+    Algebra & $w$ & $z$ & $w$ & $z$ & $y$ & 416 \\ \hline
+    Biology & $w$ & $x$ & $y$ & $y$ & $z$ & ? \\ \hline
+    Chemistry & $x$ & $y$ & $y$ & $w$ & $x$ & 428 \\ \hline
+    Dictation & $y$ & $w$ & $z$ & $z$ & $x$ & 401 \\ \hline
+    Individual Total & 349 & 330 & 349 & 326 & 315 & \\ \hline
+\end{tabular}
+% Kunci: 424
+
+% === Soal 15 | Topik: teori-bilangan | Tipe: fillinblank ===
+What is the largest positive integer $n$ which does not contain the digit 0, such that the sum of its digits is 15 and the sum of the digits of $2n$ is less than 20?
+% Kunci: 5511111

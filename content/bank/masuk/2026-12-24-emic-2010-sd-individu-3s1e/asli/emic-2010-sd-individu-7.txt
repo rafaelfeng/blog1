@@ -1,0 +1,15 @@
+% === Soal 7 | Topik: geometri | Tipe: fillinblank ===
+In the quadrilateral $ABCD$, $AB$ is parallel to $DC$ and $AD=BC$. If eight copies of this quadrilateral can be used to form a hollow regular octagon as shown in the diagram below, what is the measure of $\angle BAD$, in degrees?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1,thick]
+%         \draw (67.5:2) \foreach \k in {1,...,7} { -- ({67.5+45*\k}:2) } -- cycle;
+%         \draw (67.5:1.2) \foreach \k in {1,...,7} { -- ({67.5+45*\k}:1.2) } -- cycle;
+%         \foreach \k in {0,...,7} { \draw ({67.5+45*\k}:2) -- ({67.5+45*\k}:1.2); }
+%         \node[above right=1pt] at (247.5:1.2) {$A$};
+%         \node[above left=1pt] at (292.5:1.2) {$B$};
+%         \node[below left=1pt] at (247.5:2) {$D$};
+%         \node[below right=1pt] at (292.5:2) {$C$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/f2e0b6559c5e9d32196c062050c4aa71.png
+% Kunci: 112.5^\circ

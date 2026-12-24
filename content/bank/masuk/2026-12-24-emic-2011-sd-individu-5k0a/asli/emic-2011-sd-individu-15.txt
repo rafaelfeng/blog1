@@ -1,0 +1,21 @@
+% === Soal 15 | Topik: kombinatorika | Tipe: fillinblank ===
+The rows of a $2011\times4024$ chessboard are numbered from 1 to 2011 from bottom to top, and the columns from 1 to 4024 from left to right. A snail starts crawling from the cell on row 1 and column 1 along row 1. Whenever it is about to crawl off the chessboard or onto a cell which it has already visited, it will make a left turn and then crawl forwards in a straight line. Thus it follows a spiralling path until it has visited every cell. Find the sum of the row number and the column number of the cell where the path ends. (The answer is $3+2=5$ for a $4\times5$ table.)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}
+%         \draw[step=0.9] (0,0) grid (4.5,3.6);
+%         \node at (-0.35,0.45) {1};
+%         \node at (-0.35,1.35) {2};
+%         \node at (-0.35,2.25) {3};
+%         \node at (-0.35,3.15) {4};
+%         \node at (0.45,-0.4) {1};
+%         \node at (1.35,-0.4) {2};
+%         \node at (2.25,-0.4) {3};
+%         \node at (3.15,-0.4) {4};
+%         \node at (4.05,-0.4) {5};
+%         \draw[line width=2.2pt] (0.45,0.45) -- (4.05,0.45) -- (4.05,3.15) -- (0.45,3.15) -- (0.45,1.35) -- (3.15,1.35) -- (3.15,2.25) -- (1.35,2.25);
+%         \fill (0.45,0.45) circle (0.1);
+%         \fill (1.35,2.25) circle (0.1);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/96fb5910465a923a433d0075edeebfa0.png
+% Kunci: 4025 (the path ends at row 1006, column 3019) (computed; no answer key in the source folder)

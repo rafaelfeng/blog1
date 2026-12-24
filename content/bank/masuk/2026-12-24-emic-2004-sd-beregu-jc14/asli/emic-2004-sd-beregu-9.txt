@@ -1,0 +1,29 @@
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+There are 16 containers of various shapes in the $4\times4$ array below. Each container has a capacity of 5 litres, but only contains the number of litres as shown in the diagram. The numbers on the sides indicate the total amount of water in the corresponding line of containers. Redistribute the water from only one container to make all the totals equal. Show your answer by writing the new number of litres in each of the containers.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[cell/.style={draw, thick, circle, minimum size=0.9cm, inner sep=0pt}, >=stealth, thick]
+%         \foreach \x/\y/\v in {0/0/1, 1.2/0/2, 2.4/0/3, 3.6/0/2, 0/-1.2/2, 1.2/-1.2/2, 2.4/-1.2/3, 3.6/-1.2/1, 0/-2.4/3, 1.2/-2.4/1, 2.4/-2.4/2, 3.6/-2.4/4, 0/-3.6/2, 1.2/-3.6/4, 2.4/-3.6/5, 3.6/-3.6/3} {
+%             \node[cell] at (\x,\y) {\v};
+%         }
+%         \foreach \x/\t in {0/8, 1.2/9, 2.4/13, 3.6/10} {
+%             \node at (\x,1.0) {\textbf{\t}};
+%             \draw[->] (\x,0.78) -- (\x,0.5);
+%         }
+%         \foreach \y/\t in {0/8, -1.2/8, -2.4/10, -3.6/14} {
+%             \node at (-0.95,\y) {\textbf{\t}};
+%             \draw[->] (-0.72,\y) -- (-0.48,\y);
+%         }
+%         \foreach \y/\t in {0/1, -1.2/2, -2.4/3, -3.6/4} {
+%             \node at (4.35,\y) {\textbf{\t}};
+%         }
+%         \foreach \x/\t in {0/A, 1.2/B, 2.4/C, 3.6/D} {
+%             \node at (\x,-4.45) {\textbf{\t}};
+%         }
+%         \node at (-1.0,0.95) {\textbf{8}};
+%         \draw[->] (-0.82,0.78) -- (-0.33,0.33);
+%         \node at (-1.0,-4.75) {\textbf{8}};
+%         \draw[->] (-0.82,-4.58) -- (-0.33,-3.93);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/53f1e0ba8c049132a06d3991d66f17ba.png
+% Kunci: pour the 5 litres of C4 away; rows 1 to 4 (columns A to D): 2 2 4 2 / 2 3 4 1 / 3 1 2 4 / 3 4 0 3, or 3 2 3 2 / 2 2 5 1 / 3 1 2 4 / 2 5 0 3 (every line totals 10)

@@ -1,0 +1,196 @@
+% Judul  : EMIC 2011 Team Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2011-team-contest-v9cidt
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: kombinatorika | Tipe: fillinblank ===
+There are 18 bags of candies. The first bag contains 1 piece. The second bag contains 4 pieces. In general, the $k$-th bag contains $k^2$ pieces. The bags are to be divided into three piles, each consisting of 6 bags, such that the total number of pieces inside the bags in each pile is the same. Find one way of doing so.
+% Kunci: for example bags {1,2,3,12,16,17}, {4,5,7,8,15,18}, {6,9,10,11,13,14}, each pile totalling 703 pieces (computed; no answer key in the source folder)
+
+% === Soal 2 | Topik: aljabar | Tipe: fillinblank ===
+There are eight positive integers in a row. Starting from the third, each is the sum of the preceding two numbers. If the eighth number is 2011, what is the largest possible value of the first one?
+% Kunci: 240 (computed; no answer key in the source folder)
+
+% === Soal 3 | Topik: geometri | Tipe: fillinblank ===
+$O$ is the centre of a circle. A light beam starts from a point $A_0$ on the circle, hits a point $A_1$ on the circle and then reflects to hit another point $A_2$ on the circle, where $\angle A_0A_1O=\angle A_2A_1O$. Then it reflects to hit another point $A_3$, and so on. If $A_{95}$ is the first point to coincide with $A_0$, how many different choices of the point $A_1$ can there be?
+% Kunci: 72 (computed; no answer key in the source folder)
+
+% === Soal 4 | Topik: lainnya | Tipe: fillinblank ===
+The capacities of a large pipe and four identical small pipes, in $\text{m}^3$ per hour, are positive integers. The large pipe has a capacity of 6 $\text{m}^3$ per hour more than a small pipe. The four small pipes together can fill a pool 2 hours faster than the large pipe. What is the maximum volume of the pool, in $\text{m}^3$?
+% Kunci: 198 (small pipe 66, large pipe 72 m^3 per hour, assuming an integer volume) (computed; no answer key in the source folder)
+
+% === Soal 5 | Topik: kombinatorika | Tipe: fillinblank ===
+The boys in Key Stage II, wearing white, are playing a soccer match against the boys in Key Stage III, wearing black. At one point, the positions of the players on the field are as shown in the diagram below. The ball may be passed from one team member, in any of the eight directions along a row, a column or a diagonal, to the first team member in line. The ball may not pass through an opposing team member. The goalkeeper of Stage II, standing in front of his goal on the right, has the ball. Pass the ball so that each member of the white team touches the ball once, and the last team member shoots the ball into the black team's net.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns,arrows.meta}
+% \begin{tikzpicture}[x=3.3mm, y=3.3mm]
+%         \draw[thick, step=3.3mm] (0,0) grid (20,15);
+%         \draw[thick] (-1,6) rectangle (0,9);
+%         \draw[thick] (20,6) rectangle (21,9);
+%         \draw[thick] (10,7.5) circle (1.5);
+%         \draw[thick] (4,6) arc[start angle=-90, end angle=90, radius=1.5];
+%         \draw[thick] (16,9) arc[start angle=90, end angle=270, radius=1.5];
+%         \foreach \x/\y in {8.5/14.5, 5.5/11.5, 15.5/11.5, 5.5/9.5, 13.5/9.5, 7.5/7.5, 15.5/7.5, 7.5/2.5, 14.5/2.5, 8.5/0.5}
+%             \fill (\x,\y) circle (0.28);
+%         \fill (1.5,7.5) circle (0.41);
+%         \foreach \x/\y in {9.5/14.5, 6.5/12.5, 12.5/11.5, 5.5/10.5, 12.5/8.5, 6.5/5.5, 9.5/5.5, 10.5/5.5, 16.5/2.5, 18.5/2.5}
+%             \draw[line width=1pt, fill=white] (\x,\y) circle (0.23);
+%         \draw[line width=1pt, fill=white] (18.5,7.5) circle (0.36);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/b0563b13458f7574ff1debbbca39a95a.png
+% Kunci: construction (see official solution figure)
+
+% === Soal 6 | Topik: teori-bilangan | Tipe: fillinblank ===
+A palindrome is a positive integer which is the same when its digits are read in reverse order. In the addition $2882+9339=12221$, all three numbers are palindromes. How many pairs of four-digit palindromes are there such that their sum is a five-digit palindrome? The pair (9339, 2882) is not considered different from the pair (2882, 9339).
+% Kunci: 36 (computed; no answer key in the source folder)
+
+% === Soal 7 | Topik: kombinatorika | Tipe: fillinblank ===
+Place each of 1, 2, 3, 4, 5, 6 and 7 into a different vacant box in the diagram below, so that the arrows of the box containing 0 point to the box containing 1. For instance, 1 is in box $A$ or $B$. Similarly, the arrows of the box containing 1 point to the box containing 2, and so on.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns,arrows.meta}
+% \begin{tikzpicture}[arr/.style={thick,-{Latex[length=1.7mm,width=1.4mm]}}, edge/.style={thick}]
+%         \def\s{1.4}
+%         \begin{scope}[shift={(0,3.9)}]
+%             \draw[edge] (0,0) -- (0,\s) (\s,0) -- (\s,\s);
+%             \draw[arr] (0,\s) -- (\s,\s);
+%             \draw[arr] (0,0) -- (\s,0);
+%             \node at (0.7,0.7) {\fontsize{23}{23}\selectfont 0};
+%         \end{scope}
+%         \begin{scope}[shift={(1.95,3.9)}]
+%             \draw[edge] (0,0) -- (\s,0) (0,\s) -- (\s,\s);
+%             \draw[arr] (0,\s) -- (0,0);
+%             \draw[arr] (\s,\s) -- (\s,0);
+%         \end{scope}
+%         \begin{scope}[shift={(3.9,3.9)}]
+%             \draw[edge] (0,0) -- (\s,0) (0,\s) -- (\s,\s);
+%             \draw[arr] (0,\s) -- (0,0);
+%             \draw[arr] (\s,\s) -- (\s,0);
+%         \end{scope}
+%         \begin{scope}[shift={(0,1.95)}]
+%             \draw[edge] (0,0) -- (0,\s) (\s,0) -- (\s,\s);
+%             \draw[arr] (0,\s) -- (\s,\s);
+%             \draw[arr] (0,0) -- (\s,0);
+%         \end{scope}
+%         \begin{scope}[shift={(1.95,1.95)}]
+%             \draw[edge] (0,0) -- (\s,0) (0,\s) -- (\s,\s);
+%             \draw[arr] (0,0) -- (0,\s);
+%             \draw[arr] (\s,0) -- (\s,\s);
+%         \end{scope}
+%         \begin{scope}[shift={(3.9,1.95)}]
+%             \draw[edge] (0,0) -- (0,\s) (\s,0) -- (\s,\s);
+%             \draw[arr] (\s,\s) -- (0,\s);
+%             \draw[arr] (\s,0) -- (0,0);
+%         \end{scope}
+%         \begin{scope}[shift={(0,0)}]
+%             \draw[edge] (0,0) -- (0,\s) (\s,0) -- (\s,\s);
+%             \draw[arr] (0,\s) -- (\s,\s);
+%             \draw[arr] (0,0) -- (\s,0);
+%         \end{scope}
+%         \begin{scope}[shift={(1.95,0)}]
+%             \draw[edge] (0,0) -- (0,\s) (\s,0) -- (\s,\s);
+%             \draw[arr] (\s,\s) -- (0,\s);
+%             \draw[arr] (\s,0) -- (0,0);
+%         \end{scope}
+%         \begin{scope}[shift={(3.9,0)}]
+%             \draw[edge] (0,0) rectangle (\s,\s);
+%             \node at (0.7,0.7) {\fontsize{23}{23}\selectfont 8};
+%         \end{scope}
+%     \end{tikzpicture}
+% images: /uploads/diagrams/cc81af192b559d21808d8e6feee15a89.png
+% Kunci: rows 0 5 1 / 3 4 2 / 7 6 8 (unique) (computed; no answer key in the source folder)
+
+% === Soal 8 | Topik: teori-bilangan | Tipe: fillinblank ===
+On calculators, the ten digits are displayed as shown in the diagram below, each consisting of six panels in a $3\times2$ configuration.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns,arrows.meta}
+% \begin{tikzpicture}[x=5mm, y=5mm, seg/.style={line width=1.6pt}]
+%         \foreach \d in {0,...,9} {
+%             \begin{scope}[shift={(2.36*\d,0)}]
+%                 \draw[thin] (0,0) rectangle (2,3);
+%                 \draw[thin] (1,0) -- (1,3) (0,1) -- (2,1) (0,2) -- (2,2);
+%             \end{scope}
+%         }
+%         \begin{scope}[shift={(0,0)}]
+%             \draw[seg] (0.5,2.5) -- (1.5,2.5) (0.5,0.5) -- (1.5,0.5)
+%                 (0.5,0.5) -- (0.5,2.5) (1.5,0.5) -- (1.5,2.5);
+%         \end{scope}
+%         \begin{scope}[shift={(2.36,0)}]
+%             \draw[seg] (1.5,0.5) -- (1.5,2.5);
+%         \end{scope}
+%         \begin{scope}[shift={(4.72,0)}]
+%             \draw[seg] (0.5,2.5) -- (1.5,2.5) (0.5,1.5) -- (1.5,1.5) (0.5,0.5) -- (1.5,0.5)
+%                 (1.5,1.5) -- (1.5,2.5) (0.5,0.5) -- (0.5,1.5);
+%         \end{scope}
+%         \begin{scope}[shift={(7.08,0)}]
+%             \draw[seg] (0.5,2.5) -- (1.5,2.5) (0.5,1.5) -- (1.5,1.5) (0.5,0.5) -- (1.5,0.5)
+%                 (1.5,0.5) -- (1.5,2.5);
+%         \end{scope}
+%         \begin{scope}[shift={(9.44,0)}]
+%             \draw[seg] (0.5,1.5) -- (1.5,1.5)
+%                 (0.5,1.5) -- (0.5,2.5) (1.5,0.5) -- (1.5,2.5);
+%         \end{scope}
+%         \begin{scope}[shift={(11.8,0)}]
+%             \draw[seg] (0.5,2.5) -- (1.5,2.5) (0.5,1.5) -- (1.5,1.5) (0.5,0.5) -- (1.5,0.5)
+%                 (0.5,1.5) -- (0.5,2.5) (1.5,0.5) -- (1.5,1.5);
+%         \end{scope}
+%         \begin{scope}[shift={(14.16,0)}]
+%             \draw[seg] (0.5,2.5) -- (1.5,2.5) (0.5,1.5) -- (1.5,1.5) (0.5,0.5) -- (1.5,0.5)
+%                 (0.5,0.5) -- (0.5,2.5) (1.5,0.5) -- (1.5,1.5);
+%         \end{scope}
+%         \begin{scope}[shift={(16.52,0)}]
+%             \draw[seg] (0.5,2.5) -- (1.5,2.5) (1.5,0.5) -- (1.5,2.5);
+%         \end{scope}
+%         \begin{scope}[shift={(18.88,0)}]
+%             \draw[seg] (0.5,2.5) -- (1.5,2.5) (0.5,1.5) -- (1.5,1.5) (0.5,0.5) -- (1.5,0.5)
+%                 (0.5,0.5) -- (0.5,2.5) (1.5,0.5) -- (1.5,2.5);
+%         \end{scope}
+%         \begin{scope}[shift={(21.24,0)}]
+%             \draw[seg] (0.5,2.5) -- (1.5,2.5) (0.5,1.5) -- (1.5,1.5) (0.5,0.5) -- (1.5,0.5)
+%                 (0.5,1.5) -- (0.5,2.5) (1.5,0.5) -- (1.5,2.5);
+%         \end{scope}
+%     \end{tikzpicture}
+
+A calculator with a two-dimensional display was showing the subtraction of a three-digit number from another three-digit number, but the screen was malfunctioning so that only one panel of each digit was visible. What is the maximum value of the three-digit difference?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns,arrows.meta}
+% \begin{tikzpicture}[x=5.5mm, y=5.5mm, seg/.style={line width=1.8pt}]
+%         \foreach \cx in {0, 2.38, 4.76} {
+%             \foreach \ry in {0, -3.38, -7.11} {
+%                 \begin{scope}[shift={(\cx,\ry)}]
+%                     \draw[thin] (0,-3) rectangle (2,0);
+%                     \draw[thin] (1,-3) -- (1,0) (0,-1) -- (2,-1) (0,-2) -- (2,-2);
+%                 \end{scope}
+%             }
+%         }
+%         \draw[seg] (0.5,-2.5) -- (1,-2.5);
+%         \draw[seg] (2.88,-0.5) -- (3.38,-0.5);
+%         \draw[seg] (6.26,-2) -- (6.26,-1) (5.76,-1.5) -- (6.26,-1.5);
+%         \draw[seg] (0.5,-3.88) -- (1,-3.88);
+%         \draw[seg] (2.88,-5.88) -- (3.38,-5.88);
+%         \draw[seg] (6.26,-5.88) -- (6.26,-5.38);
+%         \draw[seg] (0.5,-8.61) -- (0.5,-8.11) (0.5,-8.61) -- (1,-8.61);
+%         \draw[seg] (3.38,-9.61) -- (3.88,-9.61);
+%         \draw[seg] (5.26,-8.61) -- (5.26,-8.11) (5.26,-8.61) -- (5.76,-8.61);
+%         \draw[thick] (-1.81,-5.44) -- (-0.80,-5.44);
+%         \draw[line width=0.6pt] (-1.98,-6.73) -- (6.93,-6.73);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/a599c76727f60b3512e969176b0d0da7.png
+% images: /uploads/diagrams/4b7ca939f1b1951a5644b0fe74430a42.png
+% Kunci: not available (no answer key in the source folder)
+
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+Six villages are evenly spaced along a country road. It takes one hour to ride on a bicycle from one village to the next. Mail delivery is once a day. There are six packets of letters, one for each village. The mailman's instructions are as follows:
+\begin{itemize}
+    \item[(1)] Ask the Post Office van to drop you off at the village on the first packet and deliver it.
+    \item[(2)] Ride the bicycle non-stop to the village on the second packet and deliver it.
+    \item[(3)] Repeat the last step until all packets have been delivered.
+    \item[(4)] Phone the Post Office van to pick you up.
+\end{itemize}
+The mailman is paid 20000 rupiahs an hour on the bicycle. Taking advantage of the fact that the Post Office has no instructions on how the packets are to be ordered, what is the maximum amount of money he can earn in a day?
+% Kunci: 340000 (17 hours on the bicycle) (computed; no answer key in the source folder)
+
+% === Soal 10 | Topik: teori-bilangan | Tipe: fillinblank ===
+How many different ways can 90 be expressed as the sum of at least two consecutive positive integers?
+% Kunci: 5 (computed; no answer key in the source folder)

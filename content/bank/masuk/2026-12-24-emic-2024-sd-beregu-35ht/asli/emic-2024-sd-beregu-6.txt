@@ -1,0 +1,25 @@
+% === Soal 6 | Topik: geometri | Tipe: fillinblank ===
+In the diagram below, triangle $ABC$ is a right triangle at $A$ with $AC<AB$. Let point $M$ be on ray $BA$ such that $BM=AC$. Let point $N$ be outside triangle $ABC$ and on the ray $AC$ such that $CN=AM$. If ray $MC$ intersects $BN$ at $P$, what is the measure, in degrees, of $\angle MPB$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1]
+%         \coordinate (B) at (0,0);
+%         \coordinate (C) at (3,0);
+%         \coordinate (A) at (0.6,1.2);
+%         \coordinate (M) at (1.5,3);
+%         \coordinate (N) at (6,-1.5);
+%         \coordinate (P) at (3.4286,-0.8571);
+%         \draw[thick] (B) -- (M);
+%         \draw[thick] (B) -- (C);
+%         \draw[thick] (B) -- (N);
+%         \draw[thick] (A) -- (N);
+%         \draw[thick] (M) -- (P);
+%         \node[above] at (M) {$M$};
+%         \node[left] at (A) {$A$};
+%         \node[left] at (B) {$B$};
+%         \node[above right] at (C) {$C$};
+%         \node[right] at (N) {$N$};
+%         \node[below] at (P) {$P$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/7f79f8b1466f680a0d18b0b4e5bb908e.png
+% Kunci: 45

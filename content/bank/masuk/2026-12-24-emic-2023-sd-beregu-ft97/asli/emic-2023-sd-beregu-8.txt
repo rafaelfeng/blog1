@@ -1,0 +1,26 @@
+% === Soal 8 | Topik: geometri | Tipe: fillinblank ===
+In triangle $ABC$, $\angle BAC=120^\circ$ and $\angle ABC=40^\circ$. Let $N$ be a point on $AC$ such that $AN=AB$. Let $M$ be a point on the line $BA$ such that $\angle ANM=40^\circ$, as shown in the diagram below. What is the measure, in degrees, of $\angle BMC$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.62, line width=0.7pt]
+%         \coordinate (B) at (0,0);
+%         \coordinate (C) at (10,0);
+%         \coordinate (A) at (3.026,2.539);
+%         \coordinate (N) at (6.739,1.187);
+%         \coordinate (M) at (5.002,4.199);
+%         \draw (B) -- (M);
+%         \draw (B) -- (C);
+%         \draw (A) -- (C);
+%         \draw (N) -- (M);
+%         \draw (M) -- (C);
+%         \node[above] at (M) {$M$};
+%         \node[left] at (A) {$A$};
+%         \node[below left] at (B) {$B$};
+%         \node[right] at (N) {$N$};
+%         \node[below right] at (C) {$C$};
+%         \node at (2.35,1.95) {$120^{\circ}$};
+%         \node at (1.05,0.45) {$40^{\circ}$};
+%         \node at (5.85,1.95) {$40^{\circ}$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/14ae780d830a2275ed12054dbf57eace.png
+% Kunci: 100

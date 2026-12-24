@@ -1,0 +1,223 @@
+% Judul  : EMIC 2018 Individual Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2018-individual-contest-xyjehr
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 15
+%====================================================================
+
+% === Soal 1 | Topik: lainnya | Tipe: fillinblank ===
+Mark went to a movie which started at 19:00. He went to the toilet after watching one third of the movie. When he came back, the rest of the movie was seven times as long as the time he was in the toilet. At 21:12, the time from his return from the toilet was six times the rest of the movie. At what time did the movie end?
+% Kunci: 21:24
+
+% === Soal 2 | Topik: teori-bilangan | Tipe: fillinblank ===
+Peter, Anna and Andria bought three identical cars at the same price. Peter initially paid EUR~1300, Anna EUR~1000 and Andria EUR~600. Every month after that, Peter paid EUR~180, Anna EUR~240 and Andria EUR~280 until the price of each car had been exactly paid by the respective person. What is the lowest possible price, in Euros, of the car?
+% Kunci: 5080
+
+% === Soal 3 | Topik: kombinatorika | Tipe: fillinblank ===
+The eight empty circles in the diagram below are to be filled in, using each of the integers 3, 4, 5, 6, 7, 9, 10 and 11 exactly once, to make the sums of the four numbers at the corners of each square the same. Find the number inside the circle marked with a ``?''.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=1.5cm, y=1.5cm, line width=0.7pt]
+%         \draw (2,3) -- (3,3);
+%         \draw (0,2) -- (3,2);
+%         \draw (0,1) -- (3,1);
+%         \draw (2,0) -- (3,0);
+%         \draw (0,1) -- (0,2);
+%         \draw (1,1) -- (1,2);
+%         \draw (2,0) -- (2,3);
+%         \draw (3,0) -- (3,3);
+%         \foreach \p in {(2,3),(3,3),(0,2),(1,2),(2,2),(3,2),(0,1),(1,1),(2,1),(3,1),(2,0),(3,0)} {
+%             \filldraw[fill=white] \p circle (0.27);
+%         }
+%         \node[font=\large] at (0,2) {2};
+%         \node[font=\large] at (1,2) {0};
+%         \node[font=\large] at (2,2) {1};
+%         \node[font=\large] at (3,2) {8};
+%         \node[font=\large] at (3,1) {?};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/b65c1ecb699a6363d8705ccc14970e43.png
+% Kunci: 3
+
+% === Soal 4 | Topik: teori-bilangan | Tipe: fillinblank ===
+Using the same two digits, Andrei and Natalie write down different six-digit numbers. For each of these numbers, the three digits in odd places are the same and the three digits in even places are also the same. If 5 times Andrei's number is equal to 6 times Natalie's number, what is Andrei's number?
+% Kunci: 545454
+
+% === Soal 5 | Topik: geometri | Tipe: fillinblank ===
+In quadrilateral $ABCD$, $AB$ is parallel to $CD$, and the diagonals $AC$ and $BD$ are perpendicular and intersect at point $O$. If $AO=p$ cm, $CO=q$ cm, $BO=r$ cm, $DO=s$ cm, $AB=7$ cm and $CD=3$ cm, what is the value of $pq+rs$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.8, line width=0.7pt]
+%         \coordinate (D) at (0.3,2.5);
+%         \coordinate (C) at (2.5,2.5);
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (7,0);
+%         \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%         \draw (A) -- (C);
+%         \draw (B) -- (D);
+%         \node[left] at (D) {$D$};
+%         \node[above] at (C) {$C$};
+%         \node[below left] at (A) {$A$};
+%         \node[below right] at (B) {$B$};
+%         \node[below right] at (1.9,1.9) {$O$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/0217ab2314e63900ee504be5696d0fb5.png
+% Kunci: 21
+
+% === Soal 6 | Topik: teori-bilangan | Tipe: fillinblank ===
+The sum of three 3-digit numbers is 2418. All nine digits of those numbers are different, and two of those numbers are multiples of nine. What is the smallest possible value of the third number?
+% Kunci: 645
+
+% === Soal 7 | Topik: teori-bilangan | Tipe: fillinblank ===
+Given that $\overline{BIMC}+\overline{BI}+\overline{MC}+B+I+M+C-1=2018$, where $B$, $I$, $M$ and $C$ are distinct digits, what is the largest possible value of the 4-digit number $\overline{BIMC}$?
+% Kunci: 1942
+
+% === Soal 8 | Topik: teori-bilangan | Tipe: fillinblank ===
+Using each of four distinct non-zero digits once, we can construct 24 different four-digit numbers. The second smallest of the numbers is a multiple of 5. The second largest is even but not divisible by 4. The positive difference between the fifth smallest number and the fifth largest number lies between 3000 and 4000. What is the maximum value of the largest of the 24 numbers?
+% Kunci: 7543
+
+% === Soal 9 | Topik: geometri | Tipe: fillinblank ===
+In quadrilateral $ABCD$, $AD=30$ cm, $BC=17$ cm, $\angle ADC=45^\circ$ and $\angle BAD=\angle BCD=90^\circ$. What is the area, in $\text{cm}^2$, of $ABCD$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=1.1cm, y=1.1cm, line width=0.7pt]
+%         \draw (0,3) -- (0.59,3) -- (1.796,1.796) -- (0,0) -- cycle;
+%         \draw (0.25,3) -- (0.25,2.75) -- (0,2.75);
+%         \draw (1.619,1.973) -- (1.442,1.796) -- (1.619,1.619);
+%         \draw (0,0) ++(90:0.5) arc (90:45:0.5);
+%         \node[left] at (0,3) {$A$};
+%         \node[above] at (0.59,3) {$B$};
+%         \node[right] at (1.796,1.796) {$C$};
+%         \node[below] at (0,0) {$D$};
+%         \node[above] at (1.19,2.55) {$17$};
+%         \node[left] at (0,1.5) {$30$};
+%         \node at (0.33,0.78) {$45^{\circ}$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/aa55d9b1dc37de7456297f135728e065.png
+% Kunci: 305.5
+
+% === Soal 10 | Topik: teori-bilangan | Tipe: fillinblank ===
+The sum of the ages of the three boys in a family is 25 and the product of the three ages is 360. This is also true about the ages of the three girls in the same family. The middle boy is older than the middle girl. How much older is the middle boy than the middle girl?
+% Kunci: 4
+
+% === Soal 11 | Topik: kombinatorika | Tipe: fillinblank ===
+The diagram below shows a hexagonal room. Its floor is covered with 19 numbered rugs of four different colours. Two rugs with a common segment along their borders must have different colours. Only two colours are used in the middle layer, and at most one rug in the outer layer has the same colour as the central rug. Two colouring patterns are different if the colour of at least one rug has changed. How many different colouring patterns are there?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.54cm, y=0.54cm, line width=0.8pt]
+%         \draw (0,1) -- (0.866,0.5) -- (0.866,-0.5) -- (0,-1) -- (-0.866,-0.5) -- (-0.866,0.5) -- cycle;
+%         \foreach \a in {0,60,120,180,240,300} {
+%             \draw[shift={({1.732*cos(\a)},{1.732*sin(\a)})}] (0,1) -- (0.866,0.5) -- (0.866,-0.5) -- (0,-1) -- (-0.866,-0.5) -- (-0.866,0.5) -- cycle;
+%         }
+%         \draw (0,3.9) -- (3.378,1.95) -- (3.378,-1.95) -- (0,-3.9) -- (-3.378,-1.95) -- (-3.378,1.95) -- cycle;
+%         \foreach \a in {30,90,150,210,270,330} {
+%             \draw ({2*cos(\a)},{2*sin(\a)}) -- ({3.9*cos(\a)},{3.9*sin(\a)});
+%         }
+%         \draw (2.598,0) -- (3.378,0);
+%         \draw (1.299,2.25) -- (1.689,2.925);
+%         \draw (-1.299,2.25) -- (-1.689,2.925);
+%         \draw (-2.598,0) -- (-3.378,0);
+%         \draw (-1.299,-2.25) -- (-1.689,-2.925);
+%         \draw (1.299,-2.25) -- (1.689,-2.925);
+%         \node at (0,0) {19};
+%         \node at (-0.866,1.5) {16};
+%         \node at (0.866,1.5) {15};
+%         \node at (1.732,0) {14};
+%         \node at (0.866,-1.5) {13};
+%         \node at (-0.866,-1.5) {18};
+%         \node at (-1.732,0) {17};
+%         \node at (-0.776,2.898) {7};
+%         \node at (0.776,2.898) {6};
+%         \node at (2.121,2.121) {5};
+%         \node at (2.898,0.776) {4};
+%         \node at (2.898,-0.776) {3};
+%         \node at (2.121,-2.121) {2};
+%         \node at (0.776,-2.898) {1};
+%         \node at (-0.776,-2.898) {12};
+%         \node at (-2.121,-2.121) {11};
+%         \node at (-2.898,-0.776) {10};
+%         \node at (-2.898,0.776) {9};
+%         \node at (-2.121,2.121) {8};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/6888457deff43137d6ed98a67792d070.png
+% Kunci: 2064
+
+% === Soal 12 | Topik: kombinatorika | Tipe: fillinblank ===
+How many rectangles are there in the figure below?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.75cm, y=-0.75cm, line width=0.8pt]
+%         \draw (1,0) -- (3,0);
+%         \draw (4,0) -- (6,0);
+%         \draw (0,1) -- (8,1);
+%         \draw (0,2) -- (8,2);
+%         \draw (0,3) -- (8,3);
+%         \draw (0,4) -- (8,4);
+%         \draw (0,5) -- (8,5);
+%         \draw (1,6) -- (3,6);
+%         \draw (4,6) -- (6,6);
+%         \draw (0,1) -- (0,5);
+%         \draw (1,0) -- (1,6);
+%         \draw (2,0) -- (2,6);
+%         \draw (3,0) -- (3,6);
+%         \draw (4,0) -- (4,6);
+%         \draw (5,0) -- (5,6);
+%         \draw (6,0) -- (6,6);
+%         \draw (7,1) -- (7,5);
+%         \draw (8,1) -- (8,5);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/d532c995857549e2c4637878df213e89.png
+% Kunci: 459
+
+% === Soal 13 | Topik: geometri | Tipe: fillinblank ===
+In parallelogram $ABCD$, $E$ is the midpoint of $AD$ and $H$ is the midpoint of $AB$. $G$, $F$ and $K$ are points on $BC$, $CD$ and $CA$ respectively such that $BG=2GC$, $DF=3FC$ and $2CK=3KA$. The area of parallelogram $ABCD$ is $240\text{ cm}^2$. What is the difference between the areas, in $\text{cm}^2$, of triangles $EFK$ and $HKG$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=1.2cm, y=1.2cm, line width=0.7pt]
+%         \coordinate (D) at (0,0);
+%         \coordinate (C) at (6.4,0);
+%         \coordinate (A) at (1.2,2.2);
+%         \coordinate (B) at (7.6,2.2);
+%         \coordinate (E) at (0.6,1.1);
+%         \coordinate (H) at (4.4,2.2);
+%         \coordinate (G) at (6.8,0.733);
+%         \coordinate (F) at (4.8,0);
+%         \coordinate (K) at (4.32,0.88);
+%         \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%         \draw (A) -- (C);
+%         \draw (E) -- (K);
+%         \draw (E) -- (F);
+%         \draw (H) -- (K);
+%         \draw (H) -- (G);
+%         \draw (K) -- (F);
+%         \draw (K) -- (G);
+%         \node[above] at (A) {$A$};
+%         \node[above] at (B) {$B$};
+%         \node[below] at (C) {$C$};
+%         \node[below] at (D) {$D$};
+%         \node[left] at (E) {$E$};
+%         \node[above] at (H) {$H$};
+%         \node[right] at (G) {$G$};
+%         \node[below] at (F) {$F$};
+%         \node[above left] at (K) {$K$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/1ed2c422aee32982b01703f02e07b01f.png
+% Kunci: 1
+
+% === Soal 14 | Topik: kombinatorika | Tipe: fillinblank ===
+The unit squares of an $8\times8$ table are to be filled in with the integers from 1 to 64, using each exactly once. You can choose where to put the number 1. Then the number 2 must be in an adjacent square in the same row or the same column as the square containing the number 1, the number 3 must be adjacent to the number 2, and so on. What is the maximum number of prime numbers you can get in the same row?
+% Kunci: 5
+
+% === Soal 15 | Topik: teori-bilangan | Tipe: fillinblank ===
+How many rectangular regions (including square regions) of the table below have the property that the sum of the numbers in them is divisible by 49?
+
+\begin{tabular}{|c|c|c|c|c|c|c|}
+    \hline
+    1 & 2 & 3 & 4 & 5 & 6 & 7 \\ \hline
+    8 & 9 & 10 & 11 & 12 & 13 & 14 \\ \hline
+    15 & 16 & 17 & 18 & 19 & 20 & 21 \\ \hline
+    22 & 23 & 24 & 25 & 26 & 27 & 28 \\ \hline
+    29 & 30 & 31 & 32 & 33 & 34 & 35 \\ \hline
+    36 & 37 & 38 & 39 & 40 & 41 & 42 \\ \hline
+    43 & 44 & 45 & 46 & 47 & 48 & 49 \\ \hline
+\end{tabular}
+% Kunci: 18

@@ -1,0 +1,26 @@
+% === Soal 7 | Topik: geometri | Tipe: fillinblank ===
+The diagram shows eight isosceles right triangles placed around a point so that the hypotenuse of each triangle coincides with the leg of the next triangle. If the total area of all eight triangles is $637.5\text{ cm}^2$, find the area, in $\text{cm}^2$, of the shaded triangle.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1]
+%         \coordinate (O) at (0,0);
+%         \coordinate (P0) at (0.35,0);
+%         \coordinate (P1) at (0.35,0.35);
+%         \coordinate (P2) at (0,0.7);
+%         \coordinate (P3) at (-0.7,0.7);
+%         \coordinate (P4) at (-1.4,0);
+%         \coordinate (P5) at (-1.4,-1.4);
+%         \coordinate (P6) at (0,-2.8);
+%         \coordinate (P7) at (2.8,-2.8);
+%         \coordinate (P8) at (5.6,0);
+%         \draw (O) -- (P0) -- (P1) -- cycle;
+%         \draw (O) -- (P1) -- (P2) -- cycle;
+%         \draw (O) -- (P2) -- (P3) -- cycle;
+%         \draw (O) -- (P3) -- (P4) -- cycle;
+%         \draw[fill=gray!40] (O) -- (P4) -- (P5) -- cycle;
+%         \draw (O) -- (P5) -- (P6) -- cycle;
+%         \draw (O) -- (P6) -- (P7) -- cycle;
+%         \draw (O) -- (P7) -- (P8) -- cycle;
+%     \end{tikzpicture}
+% images: /uploads/diagrams/8facffa21a7d1ff39a9225066f2d41a0.png
+% Kunci: 40

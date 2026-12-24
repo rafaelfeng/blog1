@@ -1,0 +1,12 @@
+% === Soal 10 | Topik: geometri | Tipe: fillinblank ===
+The diagram below shows an evenly spaced $4\times4$ grid with the four central points removed. What is the total number of distinct circles that pass through at least 3 of the grid points shown?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.8]
+%     \foreach \x in {0,...,3} { \foreach \y in {0,...,3} {
+%         \pgfmathparse{(\x==1||\x==2)&&(\y==1||\y==2)?0:1}
+%         \ifnum\pgfmathresult>0 \fill (\x,\y) circle (2.5pt); \fi
+%     } }
+% \end{tikzpicture}
+% images: /uploads/diagrams/0bbc73d701e6dcf618b164e30669b2b2.png
+% Kunci: 86

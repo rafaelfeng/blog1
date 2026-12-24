@@ -1,0 +1,18 @@
+% === Soal 5 | Topik: kombinatorika | Tipe: fillinblank ===
+A merchant had ten barrels of oil which he arranged as a pyramid, as shown. Every barrel bore a different number. You can see that he had accidentally arranged them so that for each side the numbers add up to 16. Rearrange them so that for each side, the numbers add up to the smallest sum possible. The sum must be the same for all three sides.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[barrel/.style={circle, draw, thick, minimum size=1.1cm, font=\Large}]
+%         \node[barrel] at (0,0) {1};
+%         \node[barrel] at (-0.55,-0.95) {8};
+%         \node[barrel] at (0.55,-0.95) {9};
+%         \node[barrel] at (-1.1,-1.9) {4};
+%         \node[barrel] at (0,-1.9) {7};
+%         \node[barrel] at (1.1,-1.9) {0};
+%         \node[barrel] at (-1.65,-2.85) {3};
+%         \node[barrel] at (-0.55,-2.85) {5};
+%         \node[barrel] at (0.55,-2.85) {2};
+%         \node[barrel] at (1.65,-2.85) {6};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/a15d058d308e244bcd228a1061e1331f.png
+% Kunci: smallest sum 13, e.g. rows from the top: 0 / 3 5 / 8 9 7 / 2 4 6 1 (computed; the answer key text is garbled)

@@ -1,0 +1,27 @@
+% === Soal 8 | Topik: geometri | Tipe: fillinblank ===
+In the figure, the diameter $AB$ of semicircle $O$ is 12 cm long. Points $C$ and $D$ trisect line segment $AB$. An arc centred at $C$ and with $CA$ as radius meets another arc centred at $D$ and with $DB$ as radius at point $M$. Take the distance from point $M$ to $AB$ as 3.464 cm. Using $C$ as centre and $CO$ as radius, a semicircle is constructed to meet $AB$ at point $E$. Using $D$ as centre and $DO$ as radius, another semicircle is constructed to meet $AB$ at point $F$. Find the area of the shaded region. (Use $\pi=3.14$ and give your answer correct to 3 decimal places.)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[line width=0.8pt]
+%         \fill[gray!40] (-3,0) arc (180:0:3) arc (0:120:2) arc (60:180:2) -- cycle;
+%         \fill[gray!40] (-2,0) arc (180:0:1) -- cycle;
+%         \fill[gray!40] (0,0) arc (180:0:1) -- cycle;
+%         \draw (-3,0) arc (180:0:3);
+%         \draw (-3,0) arc (180:60:2);
+%         \draw (0,1.732) arc (120:0:2);
+%         \draw (-2,0) arc (180:0:1);
+%         \draw (0,0) arc (180:0:1);
+%         \draw[line width=1pt] (-3,0) -- (3,0);
+%         \fill (-1,0) circle (2pt);
+%         \fill (1,0) circle (2pt);
+%         \node at (-3,0) [below=3pt] {$A$};
+%         \node at (-2,0) [below=3pt] {$E$};
+%         \node at (-1,0) [below=3pt] {$C$};
+%         \node at (0,0) [below=3pt] {$O$};
+%         \node at (1,0) [below=3pt] {$D$};
+%         \node at (2,0) [below=3pt] {$F$};
+%         \node at (3,0) [below=3pt] {$B$};
+%         \node at (0,1.1) {$M$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/7a40e8d314f14f9db1aefea3e560d57d.png
+% Kunci: 28.659

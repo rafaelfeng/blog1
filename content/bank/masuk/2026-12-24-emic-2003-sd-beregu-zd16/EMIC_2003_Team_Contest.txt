@@ -1,0 +1,66 @@
+% Judul  : EMIC 2003 Team Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2003-team-contest-brzfpp
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: geometri | Tipe: fillinblank ===
+On quadrilateral $ABCD$, points $M$, $N$, $P$ and $Q$ are located on $AB$, $BC$, $CD$ and $DA$, respectively. The ratios of distance are as follows:
+\[AM:MB=3:5,\quad BN:NC=1:3,\quad CP:PD=4:5,\quad DQ:QA=1:8.\]
+What is the ratio of the area of $MBNPDQ$ to the area of $ABCD$?
+% Kunci: 2:3 (computed; no answer key in the source folder)
+
+% === Soal 2 | Topik: aljabar | Tipe: fillinblank ===
+Peter had 144 books and donated them to four schools. When Peter checked the number of books given to each school, he found out that the difference of the number of books between School $A$ and School $B$ was 4; between School $B$ and School $C$ was 3; between School $C$ and School $D$ was 2. School $A$ had the most books, but received fewer than 40 books.
+\begin{itemize}
+    \item[(a)] In how many ways could Peter allot the books to School $B$ and School $D$, according to all conditions?
+    \item[(b)] How many books will School $B$ and School $D$ each get?
+\end{itemize}
+% Kunci: (a) 1 way; (b) School B gets 34 and School D gets 35 (A = 38, C = 37) (computed; no answer key in the source folder)
+
+% === Soal 3 | Topik: geometri | Tipe: fillinblank ===
+The area of quadrilateral $ABCD$ is 6174 cm$^2$. Points $E$ and $F$ are the midpoints of $AB$ and $CD$, while $G$ and $H$ are the points on $BC$ and $AD$ respectively, such that $CG=2GB$ and $AH=2HD$. What is the area of $EGFH$?
+% Kunci: 3087 (computed; no answer key in the source folder)
+
+% === Soal 4 | Topik: teori-bilangan | Tipe: fillinblank ===
+How many trailing zeros are there in the product $1\times2\times3\times4\times5\times\cdots\times2003$? (Example: 10200000 has 5 trailing zeros.)
+% Kunci: 499 (computed; no answer key in the source folder)
+
+% === Soal 5 | Topik: lainnya | Tipe: fillinblank ===
+Alloy $M$ is composed of 95\% bronze, 4\% tin and 1\% zinc. Alloy $N$ is composed of bronze and tin only. If alloy $M$ is mixed with alloy $N$ in equal proportion, a new alloy is formed, which has 86\% bronze, 13.6\% tin and 0.4\% zinc. What is the percentage of bronze in alloy $N$? (An alloy is a mixture of metals.)
+% Kunci: 77\% (computed; no answer key in the source folder)
+
+% === Soal 6 | Topik: geometri | Tipe: fillinblank ===
+An uncovered tank of water has the capacity 43.12 m$^3$. The inner diameter of the tank is 2.8 metres. The walls and the base of the tank have a uniform thickness of 10 cm. If it costs 80 baht per square metre to paint the tank, calculate the cost of painting the total surface area. (Take $\pi=\dfrac{22}{7}$ and give the answer to 2 decimal places. Hint: remember to include all surfaces.)
+% Kunci: 11414.86 baht, painting the outer and inner walls, both bases and the top rim (computed; no answer key in the source folder)
+
+% === Soal 7 | Topik: teori-bilangan | Tipe: fillinblank ===
+There are three numbers: 3945, 4686 and 5598. When they are divided by $X$, the remainder is the same for each. What is the sum of $X$ and the common remainder?
+% Kunci: 69 (X = 57, remainder 12) (computed; no answer key in the source folder)
+
+% === Soal 8 | Topik: geometri | Tipe: fillinblank ===
+$ABCD$ is a rectangle, with $AB=4$ cm. The area of rectangle $ABCD$ is equal to the area of the semicircle with radius $AB$. Find the length $EG$. ($\pi=3.14$)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.016cm, y=-0.016cm, line width=0.8pt]
+%         \draw (67.5,33.5) rectangle (564.5,371.5);
+%         \draw plot[smooth] coordinates {(67.5,33.5) (95,35) (124,40) (193,60) (264,100) (277,110) (289,120) (300,130) (314,145) (319.5,152) (314,160) (307,170) (301,180) (296,190) (291,200) (270,250) (258,300) (252,340) (251,360) (251,371.5)};
+%         \draw plot[smooth] coordinates {(564.5,33.5) (537,35) (484,40) (425,60) (366,100) (355,110) (346,120) (337,130) (325,145) (319.5,152) (327,160) (334,170) (341,180) (348,190) (354,200) (377,250) (390,300) (395,340) (396,360) (396,371.5)};
+%         \node[left] at (67.5,33.5) {$B$};
+%         \node[right] at (564.5,33.5) {$C$};
+%         \node[left] at (67.5,371.5) {$A$};
+%         \node[right] at (564.5,371.5) {$D$};
+%         \node[below] at (251,371.5) {$E$};
+%         \node[below] at (396,371.5) {$G$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/9271db381cf3e2df0a40c75b35d97476.png
+% Kunci: 1.72 cm (computed; no answer key in the source folder)
+
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+In a box of 12 different coloured crayons, one of them is black. In how many different ways can the teacher give these crayons to a student so that the student receives at least one black? (A student may receive from 1 to 12 crayons.)
+% Kunci: 2048 (computed; no answer key in the source folder)
+
+% === Soal 10 | Topik: kombinatorika | Tipe: fillinblank ===
+How many seven-digit numbers contain the digit 7 at least once?
+% Kunci: 4748472 (computed; no answer key in the source folder)

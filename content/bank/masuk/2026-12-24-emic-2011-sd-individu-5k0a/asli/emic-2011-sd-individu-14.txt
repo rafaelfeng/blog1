@@ -1,0 +1,19 @@
+% === Soal 14 | Topik: kombinatorika | Tipe: fillinblank ===
+Squares on an infinite chessboard are being painted. As shown in the diagram below, three squares (lightly shaded) are initially painted. In the first step, we paint all squares (darkly shaded) which share at least one edge with squares already painted. The same rule applies in all subsequent steps. Find the number of painted squares after one hundred steps.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}
+%         \fill[pattern=dots] (1.3,1.95) rectangle (1.95,2.6);
+%         \fill[pattern=dots] (1.3,1.3) rectangle (1.95,1.95);
+%         \fill[pattern=dots] (1.95,1.3) rectangle (2.6,1.95);
+%         \fill[gray!60] (1.3,2.6) rectangle (1.95,3.25);
+%         \fill[gray!60] (0.65,1.95) rectangle (1.3,2.6);
+%         \fill[gray!60] (1.95,1.95) rectangle (2.6,2.6);
+%         \fill[gray!60] (0.65,1.3) rectangle (1.3,1.95);
+%         \fill[gray!60] (2.6,1.3) rectangle (3.25,1.95);
+%         \fill[gray!60] (1.3,0.65) rectangle (1.95,1.3);
+%         \fill[gray!60] (1.95,0.65) rectangle (2.6,1.3);
+%         \draw[thick,step=0.65] (0,0) grid (3.9,3.9);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/60c0fa4f8a869fc2e5a13853e50651f1.png
+% Kunci: 20503 (computed; no answer key in the source folder)

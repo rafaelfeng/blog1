@@ -1,0 +1,310 @@
+% Judul  : EMIC 2024 Individual Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2024-individual-contest-kmfsz8
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 15
+%====================================================================
+
+% === Soal 1 | Topik: lainnya | Tipe: fillinblank ===
+There are some closed boxes, each box containing either a silver coin or a gold coin. It is known that $\frac25$ of all the coins inside the boxes are silver and the rest are gold. After opening $\frac14$ of the closed boxes, we observed that $\frac13$ of them contain silver coins. What fraction of the remaining closed boxes contain silver coins?
+% Kunci: \frac{19}{45}
+
+% === Soal 2 | Topik: teori-bilangan | Tipe: fillinblank ===
+A number is called primalistic if it can be expressed in the form of $pqr+1$, where $p$, $q$ and $r$ are three different prime numbers. What is the primalistic number that is closest to 360?
+% Kunci: 358
+
+% === Soal 3 | Topik: teori-bilangan | Tipe: fillinblank ===
+A box contains a sufficient amount of red, blue and yellow balls, each of which has a value of 3, 5 and 6 points, respectively. Larry draws some balls from the box such that the number of yellow balls he draws is less than both the number of red balls drawn and the number of blue balls drawn. If Larry draws the smallest possible number of balls from the box, such that at least one ball of each colour is drawn and the total value of the drawn balls is 66 points, what is the number of red balls drawn by Larry?
+% Kunci: 3
+
+% === Soal 4 | Topik: teori-bilangan | Tipe: fillinblank ===
+When a positive integer is divided by a positive integer divisor, the remainder is 26. When the same positive integer is doubled and then is divided by the same divisor, the remainder is 7. What is the value of the divisor?
+% Kunci: 45
+
+% === Soal 5 | Topik: aljabar | Tipe: fillinblank ===
+What is the value of $x$ in the following equation:
+\[\frac{x}{4\times9}+\frac{x}{9\times14}+\frac{x}{14\times19}+\cdots+\frac{x}{2019\times2024}=\frac{5^2\times101}{5+10+15+\cdots+200}?\]
+% Kunci: \frac{506}{41}=12\frac{14}{41}
+
+% === Soal 6 | Topik: kombinatorika | Tipe: fillinblank ===
+Fill in each of the fifteen circles with the numbers from 1 to 15, where each number can be used exactly once, so that the sums of all the numbers on each side of the pentagon are all equal. Let $S$ be the greatest possible sum of each side and $T$ be the least possible sum of each side. What is the value of $S+T$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}
+%         \foreach \i in {0,...,4} { \coordinate (V\i) at ({90-\i*72}:2.2); }
+%         \draw[thick] (V0) -- (V1) -- (V2) -- (V3) -- (V4) -- cycle;
+%         \foreach \i/\j in {0/1,1/2,2/3,3/4,4/0} {
+%             \foreach \t in {0,0.3333,0.6667} {
+%                 \node[draw,thick,circle,fill=white,minimum size=0.55cm,inner sep=0pt] at ($(V\i)!\t!(V\j)$) {};
+%             }
+%         }
+%     \end{tikzpicture}
+% images: /uploads/diagrams/0cfbd9428c3561d38b55bb1dac5c572c.png
+% Kunci: 64
+
+% === Soal 7 | Topik: teori-bilangan | Tipe: fillinblank ===
+Let $a$, $b$ and $c$ be three different digits such that
+\[\frac{1}{\overline{ab}\times\overline{bc}}+\frac{1}{\overline{bc}\times\overline{ca}}+\frac{1}{\overline{ca}\times\overline{ab}}=\frac{11}{3321}.\]
+What is the numerical value of $\overline{ab}+\overline{bc}+\overline{ca}$?
+% Kunci: 110
+
+% === Soal 8 | Topik: teori-bilangan | Tipe: fillinblank ===
+Let $A$, $B$, $C$ and $D$ be four positive two-digit integers: $A=\overline{\square5}$, $B=\overline{\square3}$, $C=\overline{7\square}$ and $D=\overline{2\square}$, where the $\square$ symbol does not necessarily represent the same digit in each of the numbers. Given that:
+\begin{itemize}
+    \item The sum of $A$, $B$, $C$ and $D$ is 180.
+    \item The unit digits of $A$, $B$, $C$ and $D$ are all distinct.
+    \item The unit digit of $D$ is greater than the unit digit of $C$.
+    \item $D<A<B<C$.
+\end{itemize}
+What is the largest possible value of $A\times B$?
+% Kunci: 1855
+
+% === Soal 9 | Topik: geometri | Tipe: fillinblank ===
+In the diagram below, $ABCD$ is a parallelogram of area $60\text{ cm}^2$ and $X_j$ are points on the sides such that $AX_1=X_1X_2=X_2X_3=X_3X_4=X_4D=DX_5=X_5X_6=X_6C=CX_7=X_7X_8=X_8X_9=X_9X_{10}=X_{10}B=BX_{11}=X_{11}X_{12}=X_{12}A$. What is the area, in $\text{cm}^2$, of triangle $X_4X_8X_{12}$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1.1,dot/.style={circle,fill=black,inner sep=1.5pt}]
+%         \coordinate (A) at (0,3);
+%         \coordinate (D) at (6,3);
+%         \coordinate (B) at (-1,0);
+%         \coordinate (C) at (5,0);
+%         \coordinate (X1) at ($(A)!0.2!(D)$);
+%         \coordinate (X2) at ($(A)!0.4!(D)$);
+%         \coordinate (X3) at ($(A)!0.6!(D)$);
+%         \coordinate (X4) at ($(A)!0.8!(D)$);
+%         \coordinate (X5) at ($(D)!0.3333!(C)$);
+%         \coordinate (X6) at ($(D)!0.6667!(C)$);
+%         \coordinate (X7) at ($(C)!0.2!(B)$);
+%         \coordinate (X8) at ($(C)!0.4!(B)$);
+%         \coordinate (X9) at ($(C)!0.6!(B)$);
+%         \coordinate (X10) at ($(C)!0.8!(B)$);
+%         \coordinate (X11) at ($(B)!0.3333!(A)$);
+%         \coordinate (X12) at ($(B)!0.6667!(A)$);
+%         \draw[thick] (A) -- (D) -- (C) -- (B) -- cycle;
+%         \draw[thick] (X4) -- (X8) -- (X12) -- cycle;
+%         \node[dot,label=above:$A$] at (A) {};
+%         \node[dot,label=above:$X_1$] at (X1) {};
+%         \node[dot,label=above:$X_2$] at (X2) {};
+%         \node[dot,label=above:$X_3$] at (X3) {};
+%         \node[dot,label=above:$X_4$] at (X4) {};
+%         \node[dot,label=right:$D$] at (D) {};
+%         \node[dot,label=right:$X_5$] at (X5) {};
+%         \node[dot,label=right:$X_6$] at (X6) {};
+%         \node[dot,label=below:$C$] at (C) {};
+%         \node[dot,label=below:$X_7$] at (X7) {};
+%         \node[dot,label=below:$X_8$] at (X8) {};
+%         \node[dot,label=below:$X_9$] at (X9) {};
+%         \node[dot,label=below:$X_{10}$] at (X10) {};
+%         \node[dot,label=below:$B$] at (B) {};
+%         \node[dot,label=left:$X_{11}$] at (X11) {};
+%         \node[dot,label=left:$X_{12}$] at (X12) {};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/82dcc20d403e88a98ecc0e13940412a0.png
+% Kunci: 22
+
+% === Soal 10 | Topik: geometri | Tipe: fillinblank ===
+In the diagram below, $ABCD$ is a quadrilateral, where $AB=AC$ and $CD\perp BC$. The area of $ABCD$ is $54\text{ cm}^2$ and the area of triangle $ACD$ is $17\text{ cm}^2$. What is the area, in $\text{cm}^2$, of triangle $ABD$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1.1]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (4.5,0);
+%         \coordinate (C) at (5.4,2.8);
+%         \coordinate (D) at (0.9,1.7);
+%         \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+%         \draw[thick] (A) -- (C);
+%         \draw[thick] (D) -- (B);
+%         \node[below left] at (A) {$A$};
+%         \node[below right] at (B) {$B$};
+%         \node[above right] at (C) {$C$};
+%         \node[left] at (D) {$D$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/e85108c378022ebc41a35b91a24ded82.png
+% Kunci: 20
+
+% === Soal 11 | Topik: kombinatorika | Tipe: fillinblank ===
+The $4\times6$ rectangle is formed by using 3 pieces of $1\times1$ square tiles, 2 pieces of $2\times2$ square tiles, 1 piece of $2\times1$ rectangle tile, 4 pieces of $1\times2$ rectangle tiles and 1 piece of $3\times1$ rectangle tile as shown in the diagram below. In how many different ways can we paint one or more pieces of tile so that the total area of the painted tile(s) is 4 units? (Note: when painting a piece of tile, all of its unit squares must be fully painted.)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.75cm,y=0.75cm]
+%         \draw[line width=2pt] (0,0) rectangle (6,4);
+%         \draw[line width=2pt] (2,1) -- (2,4);
+%         \draw[line width=2pt] (4,3) -- (4,4);
+%         \draw[line width=2pt] (3,0) -- (3,3);
+%         \draw[line width=2pt] (5,0) -- (5,3);
+%         \draw[line width=2pt] (1,0) -- (1,2);
+%         \draw[line width=2pt] (2,3) -- (6,3);
+%         \draw[line width=2pt] (0,2) -- (3,2);
+%         \draw[line width=2pt] (1,1) -- (5,1);
+%         \draw[thin,dashed] (1,2) -- (1,4);
+%         \draw[thin,dashed] (3,3) -- (3,4);
+%         \draw[thin,dashed] (5,3) -- (5,4);
+%         \draw[thin,dashed] (4,0) -- (4,3);
+%         \draw[thin,dashed] (2,0) -- (2,1);
+%         \draw[thin,dashed] (0,3) -- (2,3);
+%         \draw[thin,dashed] (3,2) -- (6,2);
+%         \draw[thin,dashed] (0,1) -- (1,1);
+%         \draw[thin,dashed] (5,1) -- (6,1);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/dc22a6b546b24957deb9e65a94992c26.png
+% Kunci: 30
+
+% === Soal 12 | Topik: geometri | Tipe: fillinblank ===
+A horse-shaped diagram is drawn inside a circle on a grid composed of unit squares, where $A$ and $B$ lie on grid points situated on the diameter of the big circle, as shown below. What is the area, in $\text{cm}^2$, of the shaded region, given that the arcs $a$, $b$, $c$, $d$, $e$, $f$, $g$ and $h$ are all identical and each is contained in a $1\times3$ region, and the arcs $x$ and $y$ are identical, and each is contained in a $2\times6$ region? (Take $\pi=\frac{22}{7}$)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.34cm,y=0.34cm]
+%         \coordinate (A) at (9,7.2);
+%         \coordinate (Hf) at (6.3,6.6);
+%         \coordinate (JawBack) at (5.0,4.9);
+%         \coordinate (With) at (3.2,2.6);
+%         \coordinate (Croup) at (-4.5,1.2);
+%         \coordinate (TailTip) at (-10.2,-0.2);
+%         \coordinate (TailTop) at (-10.2,0.8);
+%         \coordinate (TailBase) at (-4.8,0.4);
+%         \coordinate (Rump1) at (-5.4,-2.2);
+%         \coordinate (Rump2) at (-5.8,-4.8);
+%         \coordinate (Hock) at (-7.6,-5.8);
+%         \coordinate (HindBack) at (-6.6,-7.4);
+%         \coordinate (B) at (-5.5,-10.1);
+%         \coordinate (HoofR) at (-3.6,-10.1);
+%         \coordinate (HindFront) at (-4.6,-7.2);
+%         \coordinate (BellyR) at (-3.5,-4.2);
+%         \coordinate (Czero) at (2.8,-3.0);
+%         \coordinate (ForeFet) at (5.2,-3.8);
+%         \coordinate (ForeHoof) at (4.9,-5.6);
+%         \coordinate (Chest) at (4.2,-0.6);
+%         \coordinate (Dmid) at (4.5,1.7);
+%         \coordinate (Etop) at (4.9,4.2);
+%         \coordinate (Groove) at (6.1,4.9);
+%         \def\horsepath{(A) to[bend right=15] (Hf) -- (JawBack) -- (With) to[bend left=10] (Croup) -- (TailTip) -- (TailTop) -- (TailBase) to[bend right=20] (Rump1) to[bend right=20] (Rump2) -- (Hock) -- (HindBack) to[bend right=12] (B) -- (HoofR) -- (HindFront) to[bend right=15] (BellyR) to[bend right=10] (Czero) to[bend left=12] (ForeFet) -- (ForeHoof) -- (Chest) to[bend right=18] (Dmid) to[bend right=18] (Etop) -- (Groove) -- cycle}
+%         \fill[gray!60] (0,0) circle (11.5);
+%         \path[fill=white] \horsepath;
+%         \draw[step=1,color=black!35,thin] (-12,-12) grid (12,12);
+%         \draw[line width=1.2pt] (0,0) circle (11.5);
+%         \draw[line width=1.2pt] \horsepath;
+%         \fill (A) circle (1.6pt);
+%         \fill (B) circle (1.6pt);
+%         \node at (9.7,7.9) {$A$};
+%         \node at (-6.4,-10.9) {$B$};
+%         \node at (7.4,7.5) {$f$};
+%         \node at (5.8,3.0) {$e$};
+%         \node at (5.6,0.6) {$d$};
+%         \node at (5.9,-2.3) {$c$};
+%         \node at (-0.3,-4.9) {$x$};
+%         \node at (-2.7,-5.8) {$b$};
+%         \node at (-7.0,-8.6) {$a$};
+%         \node at (-6.4,-1.0) {$g$};
+%         \node at (-6.7,-3.5) {$h$};
+%         \node at (-0.8,2.9) {$y$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/6f3b49c37934e9ec8b1387bf7d9d1664.png
+% Kunci: \frac{4239}{14}=302\frac{11}{14}
+
+% === Soal 13 | Topik: kombinatorika | Tipe: fillinblank ===
+We define one village as bordering another village if they share a common border, not just a common point. For example, in the diagram below, village $X$ borders villages $Y$ and $Z$, but it does not border village $W$.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.7]
+%         \draw[thick] (-2.5,0) .. controls (-1.5,0.6) and (-0.5,-0.4) .. (0.5,0) .. controls (1.2,0.3) and (1.8,0.1) .. (2.5,-0.2);
+%         \draw[thick] (0.3,-1.5) .. controls (0.6,-0.5) and (1.0,0.3) .. (0.5,1.5);
+%         \node at (-1.2,0.8) {$X$};
+%         \node at (1.8,0.8) {$Y$};
+%         \node at (-1.2,-0.7) {$Z$};
+%         \node at (1.1,-0.7) {$W$};
+%     \end{tikzpicture}
+
+Meghan resides in town $A$, which comprises several villages. Each village borders exactly three other villages in town $A$. Consider the situations when the number of villages in town $A$ is either 4, 5, 6, 7, 8, 9 or 10. List all situations that can possibly fit our condition.
+% images: /uploads/diagrams/117456a680d7f6d953a5ee0f7716fa1c.png
+% Kunci: 4, 6, 8, 10
+
+% === Soal 14 | Topik: aljabar | Tipe: fillinblank ===
+The diagram below shows three towers made by using different numbers of cards. The one-storey tower uses 2 cards, the two-storey tower uses 7 cards, and the three-storey tower uses 15 cards. If 2024 cards are available, what is the number of storeys on the tallest tower that can be constructed?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[card/.style={fill=gray!50,draw=black,line width=0.8pt},slab/.style={fill=gray!35,draw=black,line width=0.8pt}]
+%         \begin{scope}[shift={(-0.25,0)},rotate=-10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(0.25,0)},rotate=10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \node[below] at (0,-0.15) {one-storey tower};
+%         \begin{scope}[xshift=0.8cm]
+%         \begin{scope}[shift={(2.30,0)},rotate=-10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(2.80,0)},rotate=10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(3.20,0)},rotate=-10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(3.70,0)},rotate=10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \draw[slab] (2.4,1.377) rectangle (3.6,1.517);
+%         \begin{scope}[shift={(2.75,1.517)},rotate=-10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(3.25,1.517)},rotate=10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \node[below] at (3.0,-0.15) {two-storey tower};
+%         \end{scope}
+%         \begin{scope}[xshift=1.6cm]
+%         \begin{scope}[shift={(5.45,0)},rotate=-10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(5.95,0)},rotate=10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(6.35,0)},rotate=-10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(6.85,0)},rotate=10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(7.25,0)},rotate=-10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(7.75,0)},rotate=10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \draw[slab] (5.55,1.377) rectangle (7.65,1.517);
+%         \begin{scope}[shift={(5.90,1.517)},rotate=-10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(6.40,1.517)},rotate=10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(6.80,1.517)},rotate=-10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(7.30,1.517)},rotate=10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \draw[slab] (6.0,2.894) rectangle (7.2,3.034);
+%         \begin{scope}[shift={(6.35,3.034)},rotate=-10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(6.85,3.034)},rotate=10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \node[below] at (6.6,-0.15) {three-storey tower};
+%         \end{scope}
+%         \node at (10.0,1.8) {$\cdots$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/4c12fd70c27a0995df825b6aea625c17.png
+% Kunci: 36
+
+% === Soal 15 | Topik: kombinatorika | Tipe: fillinblank ===
+In the diagram below, there are 6 points on a circle, where the distances between adjacent points are not necessarily the same. In how many different ways can we draw at least one segment using these 6 points as its endpoints so that each point is the endpoint of at most one segment and that all the segments drawn do not intersect each other?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1]
+%     \draw (0,0) circle (1.2);
+%     \foreach \a in {80,25,-35,-100,-160,140} { \fill (\a:1.2) circle (2pt); }
+% \end{tikzpicture}
+% images: /uploads/diagrams/02013330aefd803d2c2583fee8a291d1.png
+% Kunci: 50

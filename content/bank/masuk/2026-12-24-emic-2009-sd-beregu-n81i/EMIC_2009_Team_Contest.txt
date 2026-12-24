@@ -1,0 +1,184 @@
+% Judul  : EMIC 2009 Team Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2009-team-contest-bwn4ic
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Tipe: fillinblank ===
+Below is a $3\times60$ table. Each row is filled with digits following its own particular sequence. For each column, a sum is obtained by adding the three digits in each column. How many times is the most frequent sum obtained?
+% Kunci: 12
+
+% === Soal 2 | Topik: geometri | Tipe: fillinblank ===
+All surfaces of the T-shape block below are painted red. It is then cut into $1\text{ cm}\times1\text{ cm}\times1\text{ cm}$ cubes. Find the number of $1\text{ cm}\times1\text{ cm}\times1\text{ cm}$ cubes with all six faces unpainted.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[line width=0.8pt]
+%         \draw (0,3.36) -- (4.41,3.36) -- (4.41,1.68) -- (2.73,1.68) -- (2.73,0) -- (1.26,0) -- (1.26,1.68) -- (0,1.68) -- cycle;
+%         \draw (0,3.36) -- (1.0,3.96) -- (5.41,3.96) -- (4.41,3.36);
+%         \draw (5.41,3.96) -- (5.41,2.28) -- (4.41,1.68);
+%         \draw (2.73,0) -- (3.73,0.6) -- (3.73,1.68);
+%         \node at (0.63,2.2) {3 cm};
+%         \node at (3.57,2.2) {4 cm};
+%         \node at (5.75,3.1) {4 cm};
+%         \node at (5.72,1.85) {5 cm};
+%         \node at (1.06,0.84) [anchor=east] {4 cm};
+%         \node at (4.2,0.2) {5 cm};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/0a86b60c2918134beb333a9d1b68ebc6.png
+% Kunci: 66
+
+% === Soal 3 | Topik: teori-bilangan | Tipe: fillinblank ===
+Kiran and his younger brother Babu are walking on a beach with Babu walking in front. Each of Kiran's steps measures 0.8 meter while each of Babu's steps measures 0.6 meter. If both of them begin their walk along a straight line from the same starting point (where the first footprint is marked) and cover a 100 meter stretch, how many footprints are left along the path? (If a footprint is imprinted on the 100 meter point, it should be counted. Consider two footprints as recognizable and distinct if one does not overlap exactly on top of the other.)
+% Kunci: 251
+
+% === Soal 4 | Topik: kombinatorika | Tipe: fillinblank ===
+Four $2\times1$ cards, shown on the right in the following figure, are to be placed on the board shown on the left below, without overlapping and such that the marked diagonals of any two cards do not meet at a corner. The cards may not be rotated nor flipped over. Find all the ways of arranging these cards that satisfy the given conditions.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[line width=0.8pt]
+%         \foreach \cx/\ry in {0/0,1/0,2/0,-1/1,0/1,1/1,2/1,3/1,0/2,1/2,2/2} {
+%             \draw (\cx*0.8,\ry*0.8+0.8) rectangle +(0.8,0.8);
+%         }
+%         \draw (6,3.2) rectangle +(1.6,0.8);
+%         \draw (6,3.2) -- (7.6,4.0);
+%         \node at (5.8,3.6) {\textbf{1}};
+%         \draw (8.0,2.4) rectangle +(0.8,1.6);
+%         \draw (8.0,4.0) -- (8.8,2.4);
+%         \node at (7.75,3.7) {\textbf{4}};
+%         \draw (6,0) rectangle +(0.8,1.6);
+%         \draw (6,0) -- (6.8,1.6);
+%         \node at (5.8,1.35) {\textbf{2}};
+%         \draw (7.2,0) rectangle +(1.6,0.8);
+%         \draw (7.2,0.8) -- (8.8,0);
+%         \node at (6.95,0.55) {\textbf{3}};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/a23829fb0da200d0f4b116f4ea0c8cd0.png
+% Kunci: 4 ways (see official solution figure)
+
+% === Soal 5 | Topik: aljabar | Tipe: fillinblank ===
+Water is leaking out continuously from a large reservoir at a constant rate. To facilitate repair, the workers have to first drain off the water in the reservoir with the help of water pumps. If 20 pumps are used, it takes 5 full hours to completely drain off the water from the reservoir. If only 15 pumps are used, it will take an hour longer. If the workers are given 10 hours to complete the job of draining off the water, what is the minimum number of water pumps required for the job?
+% Kunci: 5
+
+% === Soal 6 | Topik: aljabar | Tipe: fillinblank ===
+As shown in the following figure, we arranged the positive integers into a triangular shape so that the numbers above or on the left must be less than the numbers below or on the right and each line has one more number than those above. Let us suppose $a_{ij}$ stands for the number which is in the $i$-th line from the top and $j$ is the count from the left in the triangular figure (e.g.\ $a_{43}=9$). If $a_{ij}$ is 2009, what is the value of $i+j$?
+
+\begin{tabular}{ccccccc}
+     & & & 1 & & & \\
+     & & 2 & & 3 & & \\
+     & 4 & & 5 & & 6 & \\
+    7 & & 8 & & 9 & & 10 \\
+     & & & $\vdots$ & & &
+\end{tabular}
+% Kunci: 119
+
+% === Soal 7 | Topik: geometri | Tipe: fillinblank ===
+In the figure below, the area of triangle $ABC$ is $12\text{ cm}^2$. $DCFE$ is a parallelogram with vertex $D$ on the line segment $AC$ and $F$ is on the extension of line segment $BC$. If $BC=3CF$, find the area of the shaded region, in $\text{cm}^2$.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.85, line width=0.8pt]
+%         \coordinate (A) at (0.5,5);
+%         \coordinate (B) at (0,0);
+%         \coordinate (C) at (4.5,0);
+%         \coordinate (F) at (6,0);
+%         \coordinate (D) at (2.74,2.2);
+%         \coordinate (E) at (4.24,2.2);
+%         \fill[gray!40] (A) -- (D) -- (E) -- cycle;
+%         \fill[gray!40] (B) -- (D) -- (E) -- cycle;
+%         \draw (A) -- (B) -- (F);
+%         \draw (A) -- (C);
+%         \draw (A) -- (E);
+%         \draw (B) -- (E);
+%         \draw (D) -- (E);
+%         \draw (E) -- (F);
+%         \node at (A) [above=2pt] {$A$};
+%         \node at (B) [below left=1pt] {$B$};
+%         \node at (C) [below=2pt] {$C$};
+%         \node at (F) [below right=1pt] {$F$};
+%         \node at (D) [left=2pt] {$D$};
+%         \node at (E) [above right=1pt] {$E$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/66a157070987cf818277812569095935.png
+% Kunci: 4
+
+% === Soal 8 | Topik: geometri | Tipe: fillinblank ===
+In the figure, the diameter $AB$ of semicircle $O$ is 12 cm long. Points $C$ and $D$ trisect line segment $AB$. An arc centred at $C$ and with $CA$ as radius meets another arc centred at $D$ and with $DB$ as radius at point $M$. Take the distance from point $M$ to $AB$ as 3.464 cm. Using $C$ as centre and $CO$ as radius, a semicircle is constructed to meet $AB$ at point $E$. Using $D$ as centre and $DO$ as radius, another semicircle is constructed to meet $AB$ at point $F$. Find the area of the shaded region. (Use $\pi=3.14$ and give your answer correct to 3 decimal places.)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[line width=0.8pt]
+%         \fill[gray!40] (-3,0) arc (180:0:3) arc (0:120:2) arc (60:180:2) -- cycle;
+%         \fill[gray!40] (-2,0) arc (180:0:1) -- cycle;
+%         \fill[gray!40] (0,0) arc (180:0:1) -- cycle;
+%         \draw (-3,0) arc (180:0:3);
+%         \draw (-3,0) arc (180:60:2);
+%         \draw (0,1.732) arc (120:0:2);
+%         \draw (-2,0) arc (180:0:1);
+%         \draw (0,0) arc (180:0:1);
+%         \draw[line width=1pt] (-3,0) -- (3,0);
+%         \fill (-1,0) circle (2pt);
+%         \fill (1,0) circle (2pt);
+%         \node at (-3,0) [below=3pt] {$A$};
+%         \node at (-2,0) [below=3pt] {$E$};
+%         \node at (-1,0) [below=3pt] {$C$};
+%         \node at (0,0) [below=3pt] {$O$};
+%         \node at (1,0) [below=3pt] {$D$};
+%         \node at (2,0) [below=3pt] {$F$};
+%         \node at (3,0) [below=3pt] {$B$};
+%         \node at (0,1.1) {$M$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/7a40e8d314f14f9db1aefea3e560d57d.png
+% Kunci: 28.659
+
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+The following figure shows a famous model, designed by Galton, a British biostatistician, to test the stability of frequency. Some wooden blocks with cross-sections in the shape of isosceles triangles are affixed to a wooden board. There are 7 bottles below the board and a small ball on top of the highest block. As the small ball falls down, it hits the top vertices of some wooden blocks below and rolls down the left or right side of a block with the same chance, until it falls into a bottle. How many different paths are there for the small ball to fall from the top of the highest block to a bottle?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[line width=0.6pt]
+%         \foreach \r in {0,...,4} {
+%             \foreach \i in {0,...,\r} {
+%                 \pgfmathsetmacro{\tx}{\i - \r/2}
+%                 \pgfmathsetmacro{\ty}{(5-\r)*0.75}
+%                 \filldraw[fill=gray!50,draw=black] (\tx-0.25,\ty) -- (\tx+0.25,\ty) -- (\tx,\ty+0.3) -- cycle;
+%             }
+%         }
+%         \foreach \i in {0,...,5} {
+%             \pgfmathsetmacro{\tx}{\i - 2.5}
+%             \filldraw[fill=gray!50,draw=black] (\tx-0.25,0) -- (\tx+0.25,0) -- (\tx,0.3) -- cycle;
+%         }
+%         \draw (-3.5,0) -- (-3.5,-3) -- (3.5,-3) -- (3.5,0);
+%         \foreach \x in {-2.5,...,2.5} {
+%             \draw (\x,0) -- (\x,-3);
+%         }
+%         \fill[black!80] (0,4.45) circle (0.18);
+%         \fill[black!80] (-1,-2.55) circle (0.18);
+%         \fill[black!80] (0,-2.3) circle (0.18);
+%         \fill[black!80] (0,-2.7) circle (0.18);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/6d160e94a496261573693408a2d802ec.png
+% Kunci: 64
+
+% === Soal 10 | Topik: kombinatorika | Tipe: fillinblank ===
+In the following figure, assign each of the numbers 1, 2, 3, 4, 5, 6, 7 to one of the six vertices of the regular hexagon $ABCDEF$ and its centre $O$ so that the sums of the numbers at the vertices of the rhombuses $ABOF$, $BCDO$ and $DEFO$ are equal. If solutions obtained by flipping or rotating the hexagon are regarded as identical, how many different solutions are there?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[line width=0.8pt]
+%         \coordinate (A) at (-1,1.732);
+%         \coordinate (F) at (1,1.732);
+%         \coordinate (E) at (2,0);
+%         \coordinate (D) at (1,-1.732);
+%         \coordinate (C) at (-1,-1.732);
+%         \coordinate (B) at (-2,0);
+%         \coordinate (O) at (0,0);
+%         \draw (A) -- (F) -- (E) -- (D) -- (C) -- (B) -- cycle;
+%         \draw (B) -- (O) -- (F);
+%         \draw (O) -- (D);
+%         \node at (A) [above=2pt] {$A$};
+%         \node at (F) [above=2pt] {$F$};
+%         \node at (E) [right=2pt] {$E$};
+%         \node at (D) [below=2pt] {$D$};
+%         \node at (C) [below=2pt] {$C$};
+%         \node at (B) [left=2pt] {$B$};
+%         \node at (O) [below left=2pt] {$O$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/da4aa7aa6bb71fb20388e97d3d8549e2.png
+% Kunci: 18

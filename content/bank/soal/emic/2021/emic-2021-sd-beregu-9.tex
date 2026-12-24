@@ -1,0 +1,35 @@
+% ---
+% id: emic-2021-sd-beregu-9
+% status: tinjau
+% sumber:
+%   label: EMIC 2021 SD Beregu/9
+%   kompetisi: EMIC
+%   tahun: 2021
+%   jenjang: SD
+%   peserta: beregu
+%   nomor: '9'
+%   negara: International
+%   bidang: tb
+%   atribusi: EMIC 2021 SD
+%   asal: masuk/2026-12-24-emic-2021-sd-beregu-46tp/EMIC_2021_Team_Contest.txt
+%   ditambahkan: '2026-12-24'
+% klasifikasi:
+%   bahasa: en
+% jawaban: '11 labellings (B, C, D, E, G, H, I, J): 2,1,4,3,7,6,5,8; 2,3,4,1,7,6,5,8; 2,5,6,1,7,4,3,8; 2,5,8,3,7,6,1,4; 4,1,2,3,7,6,5,8; 4,3,2,1,7,6,5,8; 4,7,6,1,3,2,5,8; 4,7,6,1,3,8,5,2; 8,3,4,1,7,6,5,2; 8,5,2,3,7,6,1,4; 8,5,6,1,7,4,3,2 (computed; the answer key file in the source folder is empty)'
+% asli: content/bank/masuk/2026-12-24-emic-2021-sd-beregu-46tp/asli/emic-2021-sd-beregu-9.txt
+% ---
+\begin{problem}
+In the diagram below, ten beads labelled as $A$, $B$, $C$, $D$, $E$, $F$, $G$, $H$, $I$ and $J$ are arranged in clockwise order on a circle, where bead $A$ is labelled 9 and bead $F$ is labelled 10. The remaining eight beads are to be labelled with the numbers 1, 2, 3, 4, 5, 6, 7 and 8, using each number exactly once. If the number on $G$ must be greater than the number on $E$ and the sum of the numbers of any two adjacent beads must be a prime number, list all different possible labellings.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+ \draw (0,0) circle (1);
+ \foreach \l [count=\i from 0] in {A,B,C,D,E,F,G,H,I,J} {
+ \fill (90-36*\i:1) circle (2pt);
+ \node at (90-36*\i:1.3) {$\l$};
+ }
+ \node at (90:0.7) {\small 9};
+ \node at (-90:0.7) {\small 10};
+\end{tikzpicture}
+\end{center}
+\end{problem}

@@ -1,0 +1,178 @@
+% Judul  : EMIC 2006 Team Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2006-team-contest-tryhrf
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: kombinatorika | Tipe: fillinblank ===
+Four different natural numbers, all larger than 3, are placed in the four boxes below.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.7]
+%     \foreach \i in {0,1,2,3} { \draw (2*\i,0) rectangle (2*\i+1,1); }
+%     \foreach \i in {0,1,2} { \node at (2*\i+1.5,0.5) {$+$}; }
+%     \node at (7.6,0.5) {$=$};
+%     \node at (8.4,0.5) {27};
+% \end{tikzpicture}
+
+The four numbers are arranged from the smallest to the largest. How many different ways can we fill the four boxes?
+% images: /uploads/diagrams/1489c1cac5dccb0f19fedc9547bd955a.png
+% Kunci: 6 (computed; no answer key in the source folder)
+
+% === Soal 2 | Topik: teori-bilangan | Tipe: fillinblank ===
+The number 22 has the following property: the sum of its digits is equal to the product of its digits. Find the smallest 8-digit natural number that satisfies the given condition.
+% Kunci: 11111128 (computed; no answer key in the source folder)
+
+% === Soal 3 | Topik: teori-bilangan | Tipe: fillinblank ===
+A number $X$ consists of 4 non-zero digits. A number $Y$ is obtained from $X$ by reversing the order of its digits. If the sum of $X$ and $Y$ is 14773 and the difference between them is 3177, determine the larger of these two numbers.
+% Kunci: 8975 (computed; no answer key in the source folder)
+
+% === Soal 4 | Topik: geometri | Tipe: fillinblank ===
+$ABCD$ is a parallelogram. $P$, $Q$, $R$ and $S$ are points on the sides $AB$, $BC$, $CD$ and $DA$ respectively so that $AP=DR$. The area of parallelogram $ABCD$ is 16 cm$^2$. Find the area of the quadrilateral $PQRS$.
+% Kunci: 8 (computed; no answer key in the source folder)
+
+% === Soal 5 | Topik: lainnya | Tipe: fillinblank ===
+Adi has written a number of mathematical exams. In order to obtain an overall average of 90 points, he needed to score 100 points in the final exam. Unfortunately, he achieved only 75 points in the final exam, resulting in an overall average of 85 points. How many exams did he write altogether?
+% Kunci: 5 (computed; no answer key in the source folder)
+
+% === Soal 6 | Topik: geometri | Tipe: fillinblank ===
+Annisa used 120 unit cubes to make a parallelepiped (rectangular prism). She painted all six faces of the parallelepiped. Once the paint had dried, she disassembled the cubes and found that 24 of the cubes had not been painted on any face. What is the surface area of the parallelepiped?
+% Kunci: 148 (computed; no answer key in the source folder)
+
+% === Soal 7 | Topik: geometri | Tipe: fillinblank ===
+A number of unit cubes are arranged to build a tower-like shape as shown in the figure below. Note that there is a hole across from the left to the right, from the top to the bottom, and from the front to the back. How many unit cubes are there altogether?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x={(0.55cm,0cm)}, y={(0.24cm,0.20cm)}, z={(0cm,0.55cm)}]
+%         \filldraw[fill=white,draw=black,line width=0.6pt] (-1.5,1.5,1.5) -- (1.5,1.5,1.5) -- (1.5,4.5,1.5) -- (-1.5,4.5,1.5) -- cycle;
+%         \draw[line width=0.5pt] (-0.5,1.5,1.5) -- (-0.5,4.5,1.5);
+%         \draw[line width=0.5pt] (0.5,1.5,1.5) -- (0.5,4.5,1.5);
+%         \draw[line width=0.5pt] (-1.5,2.5,1.5) -- (1.5,2.5,1.5);
+%         \draw[line width=0.5pt] (-1.5,3.5,1.5) -- (1.5,3.5,1.5);
+%         \filldraw[fill=black!12,draw=black,line width=0.6pt] (1.5,1.5,-1.5) -- (1.5,4.5,-1.5) -- (1.5,4.5,1.5) -- (1.5,1.5,1.5) -- cycle;
+%         \draw[line width=0.5pt] (1.5,2.5,-1.5) -- (1.5,2.5,1.5);
+%         \draw[line width=0.5pt] (1.5,3.5,-1.5) -- (1.5,3.5,1.5);
+%         \draw[line width=0.5pt] (1.5,1.5,-0.5) -- (1.5,4.5,-0.5);
+%         \draw[line width=0.5pt] (1.5,1.5,0.5) -- (1.5,4.5,0.5);
+%         \filldraw[fill=white,draw=black,line width=0.6pt] (-4.5,-1.5,-1.5) -- (-1.5,-1.5,-1.5) -- (-1.5,-1.5,1.5) -- (-4.5,-1.5,1.5) -- cycle;
+%         \draw[line width=0.5pt] (-3.5,-1.5,-1.5) -- (-3.5,-1.5,1.5);
+%         \draw[line width=0.5pt] (-2.5,-1.5,-1.5) -- (-2.5,-1.5,1.5);
+%         \draw[line width=0.5pt] (-4.5,-1.5,-0.5) -- (-1.5,-1.5,-0.5);
+%         \draw[line width=0.5pt] (-4.5,-1.5,0.5) -- (-1.5,-1.5,0.5);
+%         \filldraw[fill=white,draw=black,line width=0.6pt] (-4.5,-1.5,1.5) -- (-1.5,-1.5,1.5) -- (-1.5,1.5,1.5) -- (-4.5,1.5,1.5) -- cycle;
+%         \draw[line width=0.5pt] (-3.5,-1.5,1.5) -- (-3.5,1.5,1.5);
+%         \draw[line width=0.5pt] (-2.5,-1.5,1.5) -- (-2.5,1.5,1.5);
+%         \draw[line width=0.5pt] (-4.5,-0.5,1.5) -- (-1.5,-0.5,1.5);
+%         \draw[line width=0.5pt] (-4.5,0.5,1.5) -- (-1.5,0.5,1.5);
+%         \filldraw[fill=white,draw=black,line width=0.6pt] (-1.5,-1.5,-4.5) -- (1.5,-1.5,-4.5) -- (1.5,-1.5,-1.5) -- (-1.5,-1.5,-1.5) -- cycle;
+%         \draw[line width=0.5pt] (-0.5,-1.5,-4.5) -- (-0.5,-1.5,-1.5);
+%         \draw[line width=0.5pt] (0.5,-1.5,-4.5) -- (0.5,-1.5,-1.5);
+%         \draw[line width=0.5pt] (-1.5,-1.5,-3.5) -- (1.5,-1.5,-3.5);
+%         \draw[line width=0.5pt] (-1.5,-1.5,-2.5) -- (1.5,-1.5,-2.5);
+%         \filldraw[fill=black!12,draw=black,line width=0.6pt] (1.5,-1.5,-4.5) -- (1.5,1.5,-4.5) -- (1.5,1.5,-1.5) -- (1.5,-1.5,-1.5) -- cycle;
+%         \draw[line width=0.5pt] (1.5,-0.5,-4.5) -- (1.5,-0.5,-1.5);
+%         \draw[line width=0.5pt] (1.5,0.5,-4.5) -- (1.5,0.5,-1.5);
+%         \draw[line width=0.5pt] (1.5,-1.5,-3.5) -- (1.5,1.5,-3.5);
+%         \draw[line width=0.5pt] (1.5,-1.5,-2.5) -- (1.5,1.5,-2.5);
+%         \filldraw[fill=white,draw=black,line width=0.6pt] (1.5,-1.5,-1.5) -- (4.5,-1.5,-1.5) -- (4.5,-1.5,1.5) -- (1.5,-1.5,1.5) -- cycle;
+%         \draw[line width=0.5pt] (2.5,-1.5,-1.5) -- (2.5,-1.5,1.5);
+%         \draw[line width=0.5pt] (3.5,-1.5,-1.5) -- (3.5,-1.5,1.5);
+%         \draw[line width=0.5pt] (1.5,-1.5,-0.5) -- (4.5,-1.5,-0.5);
+%         \draw[line width=0.5pt] (1.5,-1.5,0.5) -- (4.5,-1.5,0.5);
+%         \filldraw[fill=white,draw=black,line width=0.6pt] (1.5,-1.5,1.5) -- (4.5,-1.5,1.5) -- (4.5,1.5,1.5) -- (1.5,1.5,1.5) -- cycle;
+%         \draw[line width=0.5pt] (2.5,-1.5,1.5) -- (2.5,1.5,1.5);
+%         \draw[line width=0.5pt] (3.5,-1.5,1.5) -- (3.5,1.5,1.5);
+%         \draw[line width=0.5pt] (1.5,-0.5,1.5) -- (4.5,-0.5,1.5);
+%         \draw[line width=0.5pt] (1.5,0.5,1.5) -- (4.5,0.5,1.5);
+%         \filldraw[fill=black!12,draw=black,line width=0.6pt] (4.5,-1.5,-1.5) -- (4.5,1.5,-1.5) -- (4.5,1.5,1.5) -- (4.5,-1.5,1.5) -- cycle;
+%         \draw[line width=0.5pt] (4.5,-0.5,-1.5) -- (4.5,-0.5,1.5);
+%         \draw[line width=0.5pt] (4.5,0.5,-1.5) -- (4.5,0.5,1.5);
+%         \draw[line width=0.5pt] (4.5,-1.5,-0.5) -- (4.5,1.5,-0.5);
+%         \draw[line width=0.5pt] (4.5,-1.5,0.5) -- (4.5,1.5,0.5);
+%         \begin{scope}
+%             \clip (4.5,-0.5,-0.5) -- (4.5,0.5,-0.5) -- (4.5,0.5,0.5) -- (4.5,-0.5,0.5) -- cycle;
+%             \filldraw[fill=white,draw=black,line width=0.5pt] (4.05,-0.5,-0.5) -- (4.05,0.5,-0.5) -- (4.05,0.5,0.5) -- (4.05,-0.5,0.5) -- cycle;
+%             \filldraw[fill=white,draw=black,line width=0.5pt] (4.05,0.5,-0.5) -- (4.5,0.5,-0.5) -- (4.5,0.5,0.5) -- (4.05,0.5,0.5) -- cycle;
+%             \filldraw[fill=white,draw=black,line width=0.5pt] (4.05,-0.5,-0.5) -- (4.05,0.5,-0.5) -- (4.5,0.5,-0.5) -- (4.5,-0.5,-0.5) -- cycle;
+%         \end{scope}
+%         \draw[line width=0.6pt] (4.5,-0.5,-0.5) -- (4.5,0.5,-0.5) -- (4.5,0.5,0.5) -- (4.5,-0.5,0.5) -- cycle;
+%         \filldraw[fill=white,draw=black,line width=0.6pt] (-1.5,-1.5,1.5) -- (1.5,-1.5,1.5) -- (1.5,-1.5,4.5) -- (-1.5,-1.5,4.5) -- cycle;
+%         \draw[line width=0.5pt] (-0.5,-1.5,1.5) -- (-0.5,-1.5,4.5);
+%         \draw[line width=0.5pt] (0.5,-1.5,1.5) -- (0.5,-1.5,4.5);
+%         \draw[line width=0.5pt] (-1.5,-1.5,2.5) -- (1.5,-1.5,2.5);
+%         \draw[line width=0.5pt] (-1.5,-1.5,3.5) -- (1.5,-1.5,3.5);
+%         \filldraw[fill=black!12,draw=black,line width=0.6pt] (1.5,-1.5,1.5) -- (1.5,1.5,1.5) -- (1.5,1.5,4.5) -- (1.5,-1.5,4.5) -- cycle;
+%         \draw[line width=0.5pt] (1.5,-0.5,1.5) -- (1.5,-0.5,4.5);
+%         \draw[line width=0.5pt] (1.5,0.5,1.5) -- (1.5,0.5,4.5);
+%         \draw[line width=0.5pt] (1.5,-1.5,2.5) -- (1.5,1.5,2.5);
+%         \draw[line width=0.5pt] (1.5,-1.5,3.5) -- (1.5,1.5,3.5);
+%         \filldraw[fill=white,draw=black,line width=0.6pt] (-1.5,-1.5,4.5) -- (1.5,-1.5,4.5) -- (1.5,1.5,4.5) -- (-1.5,1.5,4.5) -- cycle;
+%         \draw[line width=0.5pt] (-0.5,-1.5,4.5) -- (-0.5,1.5,4.5);
+%         \draw[line width=0.5pt] (0.5,-1.5,4.5) -- (0.5,1.5,4.5);
+%         \draw[line width=0.5pt] (-1.5,-0.5,4.5) -- (1.5,-0.5,4.5);
+%         \draw[line width=0.5pt] (-1.5,0.5,4.5) -- (1.5,0.5,4.5);
+%         \begin{scope}
+%             \clip (-0.5,-0.5,4.5) -- (0.5,-0.5,4.5) -- (0.5,0.5,4.5) -- (-0.5,0.5,4.5) -- cycle;
+%             \filldraw[fill=white,draw=black,line width=0.5pt] (-0.5,-0.5,4.05) -- (0.5,-0.5,4.05) -- (0.5,0.5,4.05) -- (-0.5,0.5,4.05) -- cycle;
+%             \filldraw[fill=white,draw=black,line width=0.5pt] (-0.5,0.5,4.05) -- (0.5,0.5,4.05) -- (0.5,0.5,4.5) -- (-0.5,0.5,4.5) -- cycle;
+%             \filldraw[fill=black!25,draw=black,line width=0.5pt] (-0.5,-0.5,4.05) -- (-0.5,0.5,4.05) -- (-0.5,0.5,4.5) -- (-0.5,-0.5,4.5) -- cycle;
+%         \end{scope}
+%         \draw[line width=0.6pt] (-0.5,-0.5,4.5) -- (0.5,-0.5,4.5) -- (0.5,0.5,4.5) -- (-0.5,0.5,4.5) -- cycle;
+%         \filldraw[fill=white,draw=black,line width=0.6pt] (-1.5,-4.5,1.5) -- (1.5,-4.5,1.5) -- (1.5,-1.5,1.5) -- (-1.5,-1.5,1.5) -- cycle;
+%         \draw[line width=0.5pt] (-0.5,-4.5,1.5) -- (-0.5,-1.5,1.5);
+%         \draw[line width=0.5pt] (0.5,-4.5,1.5) -- (0.5,-1.5,1.5);
+%         \draw[line width=0.5pt] (-1.5,-3.5,1.5) -- (1.5,-3.5,1.5);
+%         \draw[line width=0.5pt] (-1.5,-2.5,1.5) -- (1.5,-2.5,1.5);
+%         \filldraw[fill=black!12,draw=black,line width=0.6pt] (1.5,-4.5,-1.5) -- (1.5,-1.5,-1.5) -- (1.5,-1.5,1.5) -- (1.5,-4.5,1.5) -- cycle;
+%         \draw[line width=0.5pt] (1.5,-3.5,-1.5) -- (1.5,-3.5,1.5);
+%         \draw[line width=0.5pt] (1.5,-2.5,-1.5) -- (1.5,-2.5,1.5);
+%         \draw[line width=0.5pt] (1.5,-4.5,-0.5) -- (1.5,-1.5,-0.5);
+%         \draw[line width=0.5pt] (1.5,-4.5,0.5) -- (1.5,-1.5,0.5);
+%         \filldraw[fill=white,draw=black,line width=0.6pt] (-1.5,-4.5,-1.5) -- (1.5,-4.5,-1.5) -- (1.5,-4.5,1.5) -- (-1.5,-4.5,1.5) -- cycle;
+%         \draw[line width=0.5pt] (-0.5,-4.5,-1.5) -- (-0.5,-4.5,1.5);
+%         \draw[line width=0.5pt] (0.5,-4.5,-1.5) -- (0.5,-4.5,1.5);
+%         \draw[line width=0.5pt] (-1.5,-4.5,-0.5) -- (1.5,-4.5,-0.5);
+%         \draw[line width=0.5pt] (-1.5,-4.5,0.5) -- (1.5,-4.5,0.5);
+%         \begin{scope}
+%             \clip (-0.5,-4.5,-0.5) -- (0.5,-4.5,-0.5) -- (0.5,-4.5,0.5) -- (-0.5,-4.5,0.5) -- cycle;
+%             \filldraw[fill=white,draw=black,line width=0.5pt] (-0.5,-4.05,-0.5) -- (0.5,-4.05,-0.5) -- (0.5,-4.05,0.5) -- (-0.5,-4.05,0.5) -- cycle;
+%             \filldraw[fill=white,draw=black,line width=0.5pt] (-0.5,-4.5,-0.5) -- (0.5,-4.5,-0.5) -- (0.5,-4.05,-0.5) -- (-0.5,-4.05,-0.5) -- cycle;
+%             \filldraw[fill=black!25,draw=black,line width=0.5pt] (-0.5,-4.5,-0.5) -- (-0.5,-4.05,-0.5) -- (-0.5,-4.05,0.5) -- (-0.5,-4.5,0.5) -- cycle;
+%         \end{scope}
+%         \draw[line width=0.6pt] (-0.5,-4.5,-0.5) -- (0.5,-4.5,-0.5) -- (0.5,-4.5,0.5) -- (-0.5,-4.5,0.5) -- cycle;
+%     \end{tikzpicture}
+% images: /uploads/diagrams/e9ffb7cbbca95e3ef4a2f93e01644ade.png
+% Kunci: 164 (computed; no answer key in the source folder)
+
+% === Soal 8 | Topik: teori-bilangan | Tipe: fillinblank ===
+When 31513 and 34369 are divided by the same three-digit number, the remainders are equal. What is the remainder?
+% Kunci: 97 (computed; no answer key in the source folder)
+
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+Place any four digits from 1 to 5 in a $2\times2$ square so that:
+\begin{itemize}
+    \item[(a)] in the same row, the digit on the left is greater than that on the right, and
+    \item[(b)] in the same column, the digit in the top is greater than that at the bottom.
+\end{itemize}
+The diagrams below show two different ways of arranging the digits. How many different ways are there in total?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.9]
+%     \draw (0,0) grid (2,2);
+%     \node at (0.5,1.5) {\Large\textbf{5}}; \node at (1.5,1.5) {\Large\textbf{3}};
+%     \node at (0.5,0.5) {\Large\textbf{4}}; \node at (1.5,0.5) {\Large\textbf{2}};
+%     \node at (1,-0.4) {\small\textbf{EXAMPLE 1}};
+%     \begin{scope}[shift={(4,0)}]
+%         \draw (0,0) grid (2,2);
+%         \node at (0.5,1.5) {\Large\textbf{5}}; \node at (1.5,1.5) {\Large\textbf{3}};
+%         \node at (0.5,0.5) {\Large\textbf{2}}; \node at (1.5,0.5) {\Large\textbf{1}};
+%         \node at (1,-0.4) {\small\textbf{EXAMPLE 2}};
+%     \end{scope}
+% \end{tikzpicture}
+% images: /uploads/diagrams/808575c1ce17aa0c0c673d9246be550c.png
+% Kunci: 10 (computed; no answer key in the source folder)
+
+% === Soal 10 | Topik: kombinatorika | Tipe: fillinblank ===
+Peter uses a remote control to move his robot. The remote control has 3 buttons on it. One button moves the robot 1 step forward, another button moves it 2 steps forward and the third button moves it 3 steps forward. How many different ways are possible to move the robot 8 steps forward?
+% Kunci: 81 (computed; no answer key in the source folder)

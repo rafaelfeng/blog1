@@ -1,0 +1,50 @@
+% === Soal 1 | Topik: geometri | Tipe: fillinblank ===
+As shown in Figure 1, there are three different slopes which are formed from three mutually tangent circular arcs: a quarter circle of radius 21 cm, followed by a quarter circle of radius 35 cm, followed by a semicircle of radius 21 cm. As shown in Figure 2, a disk of radius 7 cm rolls along the slope from the left endpoint to the right endpoint, without slipping and always remaining tangent to the slope. What is the total area, in $\text{cm}^2$, of the region covered by the disk as it rolls along the slope? (Note: Take $\pi=\frac{22}{7}$)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.35]
+%         \filldraw[fill=gray!60,draw=black,line width=0.6pt] (0,0) -- (0,13)
+%             arc [start angle=180, end angle=270, radius=3]
+%             arc [start angle=90, end angle=0, radius=5]
+%             arc [start angle=180, end angle=360, radius=3]
+%             -- (14,0) -- cycle;
+%         \draw[line width=1.2pt] (0,13)
+%             arc [start angle=180, end angle=270, radius=3]
+%             arc [start angle=90, end angle=0, radius=5]
+%             arc [start angle=180, end angle=360, radius=3];
+%         \draw[dashed] (3,13) circle [radius=3];
+%         \draw[dashed] (3,5) circle [radius=5];
+%         \draw[dashed] (11,5) circle [radius=3];
+%         \draw[dashed] (0,13) -- (6,13);
+%         \draw[dashed] (3,16) -- (3,0);
+%         \draw[dashed] (-2,5) -- (14.5,5);
+%         \draw[dashed] (11,8) -- (11,2);
+%         \node at (6.5,-1.5) {Figure 1};
+%         \begin{scope}[shift={(19,0)}]
+%             \filldraw[fill=gray!60,draw=black,line width=0.6pt] (0,0) -- (0,13)
+%                 arc [start angle=180, end angle=270, radius=3]
+%                 arc [start angle=90, end angle=0, radius=5]
+%                 arc [start angle=180, end angle=360, radius=3]
+%                 -- (14,0) -- cycle;
+%             \draw[line width=1.2pt] (0,13)
+%                 arc [start angle=180, end angle=270, radius=3]
+%                 arc [start angle=90, end angle=0, radius=5]
+%                 arc [start angle=180, end angle=360, radius=3];
+%             \fill (0.5,13.7) circle [radius=1];
+%             \draw[dotted,line width=0.8pt] (1.9,11.3) circle [radius=1];
+%             \draw[dotted,line width=0.8pt] (7.2,9.2) circle [radius=1];
+%             \draw[dotted,line width=0.8pt] (8.9,6.0) circle [radius=1];
+%             \draw[dotted,line width=0.8pt] (11.7,3.1) circle [radius=1];
+%             \fill (13.5,5.8) circle [radius=1];
+%             \draw[->,>=stealth,shorten >=0.38cm,shorten <=0.38cm] (0.5,13.7) -- (1.9,11.3);
+%             \draw[->,>=stealth,shorten >=0.38cm,shorten <=0.38cm] (1.9,11.3) -- (7.2,9.2);
+%             \draw[->,>=stealth,shorten >=0.38cm,shorten <=0.38cm] (7.2,9.2) -- (8.9,6.0);
+%             \draw[->,>=stealth,shorten >=0.38cm,shorten <=0.38cm] (8.9,6.0) -- (11.7,3.1);
+%             \draw[->,>=stealth,shorten >=0.38cm,shorten <=0.38cm] (11.7,3.1) -- (13.5,5.8);
+%             \node[anchor=south west] at (-1.2,14.6) {starting positions};
+%             \node[anchor=south] at (12.8,7.0) {ending positions};
+%             \node at (7,-1.5) {Figure 2};
+%         \end{scope}
+%     \end{tikzpicture}
+% images: /uploads/diagrams/2f03a54c6da407ec7009a73a30937581.png
+% Kunci: 2002

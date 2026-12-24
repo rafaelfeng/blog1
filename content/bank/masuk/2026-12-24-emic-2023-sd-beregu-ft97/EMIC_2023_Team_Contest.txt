@@ -1,0 +1,131 @@
+% Judul  : EMIC 2023 Team Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2023-team-contest-tjg8t8
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: kombinatorika | Tipe: fillinblank ===
+Given a regular hexagon, we construct all possible triangles from its vertices. We find that:
+\begin{itemize}
+    \item There are $L$ possible acute triangles.
+    \item There are $M$ possible right triangles.
+    \item There are $N$ possible obtuse triangles.
+\end{itemize}
+Triangles are considered distinct if they have at least one different vertex, even if the triangles are congruent. What is the value of $L\times M\times N$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1]
+%     \foreach \l/\a in {A/120,B/60,C/0,D/-60,E/-120,F/180} { \coordinate (\l) at (\a:1.2); \node at (\a:1.5) {$\l$}; }
+%     \draw (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+% \end{tikzpicture}
+% images: /uploads/diagrams/60806710ee42bb8750e4d7c6a43b7aef.png
+% Kunci: 144
+
+% === Soal 2 | Topik: aljabar | Tipe: fillinblank ===
+Alex, having only one 20-dollar bill, went to buy lunch. While giving him back change, the cashier got distracted and mixed up the dollars and cents, paying dollars instead of cents and cents instead of dollars. Alex put the change in his wallet without looking at it. After a while he decided to buy a slice of bread as an addition to his lunch. He paid 15 cents for it and then noticed that the amount he had with him now was double of what he should have had after paying for the lunch and the slice of bread (if the cashier had not made a mistake). How many dollars and how many cents is the correct change that Alex should have received after buying lunch? (Note: 1 dollar = 100 cents)
+% Kunci: 5 dollars and 10 cents
+
+% === Soal 3 | Topik: lainnya | Tipe: fillinblank ===
+Two couriers, Alice and Bob, travel at different constant speeds. Alice departs from village $A$ towards village $B$ and Bob departs from village $B$ towards village $A$ at the same time. When they meet at point $C$, both turn around and return to their starting points. After some time, Alice realizes that she has forgotten to give Bob a package, so she turns around again and catches up with Bob halfway between $C$ and $B$. After delivering the package, Alice turns around to go back to $A$ and Bob continues to $B$. If the distance between $A$ and $B$ is 24 km, when Bob arrives at $B$, what is the distance, in km, of Alice from $A$?
+% Kunci: 12
+
+% === Soal 4 | Topik: kombinatorika | Tipe: fillinblank ===
+There are 8 circles on a rectangular board as shown in the diagram below. The distances between any pair of adjacent circles, horizontally or vertically, are all equal. Boris wants to colour some circles in red. How many ways can Boris colour some of the circles so that the resulting board has no line of symmetry?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.8]
+%     \draw (-0.6,-0.6) rectangle (3.6,1.6);
+%     \foreach \x in {0,...,3} { \foreach \y in {0,1} { \draw (\x,\y) circle (0.25); } }
+% \end{tikzpicture}
+% images: /uploads/diagrams/44b433c5c7208ec84f01b02736d28770.png
+% Kunci: 228
+
+% === Soal 5 | Topik: teori-bilangan | Tipe: fillinblank ===
+What is the smallest positive integer $n$ such that $n^2$ ends with 9009?
+% Kunci: 1503
+
+% === Soal 6 | Topik: teori-bilangan | Tipe: fillinblank ===
+The number 3 has the following properties: it is one less than a square number, and five times of it is also one less than a square number:
+\[3=4-1=2^2-1,\qquad 5\times3=16-1=4^2-1.\]
+24 is another number with the same properties:
+\[24=25-1=5^2-1,\qquad 5\times24=121-1=11^2-1.\]
+What is the smallest number with the same properties that is greater than 25?
+% Kunci: 168
+
+% === Soal 7 | Topik: geometri | Tipe: fillinblank ===
+An $a\times b\times c$ rectangular block with $a\le b\le c\le20$ is made from unit cubes. When it is viewed from one vertex, such that the three faces intersecting at this vertex can be entirely seen, exactly 487 cubes are visible. What is the number of the unit cubes not visible? List all possible answers. For example, the diagram on the right is a $3\times4\times5$ rectangular block. When it is viewed from vertex $A$, 36 cubes are visible.
+% images: /uploads/questions/1795930420998-y07s0llqi58.png
+% Kunci: 1536
+
+% === Soal 8 | Topik: geometri | Tipe: fillinblank ===
+In triangle $ABC$, $\angle BAC=120^\circ$ and $\angle ABC=40^\circ$. Let $N$ be a point on $AC$ such that $AN=AB$. Let $M$ be a point on the line $BA$ such that $\angle ANM=40^\circ$, as shown in the diagram below. What is the measure, in degrees, of $\angle BMC$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.62, line width=0.7pt]
+%         \coordinate (B) at (0,0);
+%         \coordinate (C) at (10,0);
+%         \coordinate (A) at (3.026,2.539);
+%         \coordinate (N) at (6.739,1.187);
+%         \coordinate (M) at (5.002,4.199);
+%         \draw (B) -- (M);
+%         \draw (B) -- (C);
+%         \draw (A) -- (C);
+%         \draw (N) -- (M);
+%         \draw (M) -- (C);
+%         \node[above] at (M) {$M$};
+%         \node[left] at (A) {$A$};
+%         \node[below left] at (B) {$B$};
+%         \node[right] at (N) {$N$};
+%         \node[below right] at (C) {$C$};
+%         \node at (2.35,1.95) {$120^{\circ}$};
+%         \node at (1.05,0.45) {$40^{\circ}$};
+%         \node at (5.85,1.95) {$40^{\circ}$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/14ae780d830a2275ed12054dbf57eace.png
+% Kunci: 100
+
+% === Soal 9 | Topik: aljabar | Tipe: fillinblank ===
+A wizard paints in grey four squares of an infinite grid table, as shown in the diagram below on the left (start). Then he casts a spell so that, at every second, each square that has at least one common side with those grey squares becomes also grey. For example, after 1 second, there will be 18 grey squares as shown in the diagram below on the right. What is the number of grey squares after 60 seconds?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.5cm, y=-0.5cm]
+%         \fill[gray!35] (2,2) rectangle (3,3);
+%         \fill[gray!35] (4,2) rectangle (5,3);
+%         \fill[gray!35] (2,5) rectangle (3,6);
+%         \fill[gray!35] (4,5) rectangle (5,6);
+%         \fill[gray!35] (16.636,1) rectangle (17.636,2);
+%         \fill[gray!35] (18.636,1) rectangle (19.636,2);
+%         \fill[gray!35] (15.636,2) rectangle (16.636,3);
+%         \fill[gray!35] (16.636,2) rectangle (17.636,3);
+%         \fill[gray!35] (17.636,2) rectangle (18.636,3);
+%         \fill[gray!35] (18.636,2) rectangle (19.636,3);
+%         \fill[gray!35] (19.636,2) rectangle (20.636,3);
+%         \fill[gray!35] (16.636,3) rectangle (17.636,4);
+%         \fill[gray!35] (18.636,3) rectangle (19.636,4);
+%         \fill[gray!35] (16.636,4) rectangle (17.636,5);
+%         \fill[gray!35] (18.636,4) rectangle (19.636,5);
+%         \fill[gray!35] (15.636,5) rectangle (16.636,6);
+%         \fill[gray!35] (16.636,5) rectangle (17.636,6);
+%         \fill[gray!35] (17.636,5) rectangle (18.636,6);
+%         \fill[gray!35] (18.636,5) rectangle (19.636,6);
+%         \fill[gray!35] (19.636,5) rectangle (20.636,6);
+%         \fill[gray!35] (16.636,6) rectangle (17.636,7);
+%         \fill[gray!35] (18.636,6) rectangle (19.636,7);
+%         \draw[line width=0.5pt, step=0.5cm] (0,0) grid (8,8);
+%         \draw[line width=0.5pt, step=0.5cm] (14.636,0) grid (22.636,8);
+%         \filldraw[line width=0.7pt, fill=white] (9.77,3.32) -- (11.19,3.32) -- (11.19,3.14) -- (12.04,3.5) -- (11.19,3.86) -- (11.19,3.68) -- (9.77,3.68) -- cycle;
+%         \node at (11.33,5.1) {After 1 second};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/25d3d503b3f53bdb2ddf35cbc9811ab8.png
+% Kunci: 7926
+
+% === Soal 10 | Topik: kombinatorika | Tipe: fillinblank ===
+The rhombus shape below is formed by using 25 dots arranged in a triangular grid. The distances between any two adjacent dots are equal. What is the number of equilateral triangles that can be drawn with 3 dots from these 25 dots as vertices?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.8]
+%     \foreach \i in {0,...,4} { \foreach \j in {0,...,4} { \fill ({\i+0.5*\j},{0.866*\j}) circle (2.5pt); } }
+% \end{tikzpicture}
+% images: /uploads/diagrams/0f434412f48e718c72fbb72b5ec00943.png
+% Kunci: 100

@@ -1,0 +1,52 @@
+% === Soal 2 | Topik: geometri | Tipe: fillinblank ===
+In the diagram, $ABCD$ and $EFGH$ are both unit squares, with a common centre at $O$. If the length of $PW$ is equal to $\frac{45}{101}$ units, find the area, in square units, of the octagon $PQRSTUVW$.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1.6]
+%         \pgfmathsetmacro{\c}{cos(15)}
+%         \pgfmathsetmacro{\s}{sin(15)}
+%         \coordinate (A) at (-1,1);
+%         \coordinate (B) at (-1,-1);
+%         \coordinate (C) at (1,-1);
+%         \coordinate (D) at (1,1);
+%         \coordinate (E) at ({-\c+\s},{\s+\c});
+%         \coordinate (F) at ({-\c-\s},{\s-\c});
+%         \coordinate (G) at ({\c-\s},{-\s-\c});
+%         \coordinate (H) at ({\c+\s},{-\s+\c});
+%         \draw[name path=AD, thick] (A) -- (D);
+%         \draw[name path=DC, thick] (D) -- (C);
+%         \draw[name path=CB, thick] (C) -- (B);
+%         \draw[name path=BA, thick] (B) -- (A);
+%         \draw[name path=EF, thick] (E) -- (F);
+%         \draw[name path=FG, thick] (F) -- (G);
+%         \draw[name path=GH, thick] (G) -- (H);
+%         \draw[name path=HE, thick] (H) -- (E);
+%         \path[name intersections={of=AD and EF, by=P}];
+%         \path[name intersections={of=AD and HE, by=W}];
+%         \path[name intersections={of=DC and HE, by=V}];
+%         \path[name intersections={of=DC and GH, by=U}];
+%         \path[name intersections={of=CB and GH, by=T}];
+%         \path[name intersections={of=CB and FG, by=S}];
+%         \path[name intersections={of=BA and FG, by=R}];
+%         \path[name intersections={of=BA and EF, by=Q}];
+%         \node[below right] at (P) {$P$};
+%         \node[below] at (W) {$W$};
+%         \node[below left] at (V) {$V$};
+%         \node[left] at (U) {$U$};
+%         \node[above left] at (T) {$T$};
+%         \node[above] at (S) {$S$};
+%         \node[above right] at (R) {$R$};
+%         \node[right] at (Q) {$Q$};
+%         \node[above left] at (A) {$A$};
+%         \node[below left] at (B) {$B$};
+%         \node[below right] at (C) {$C$};
+%         \node[above right] at (D) {$D$};
+%         \node[above left] at (E) {$E$};
+%         \node[left] at (F) {$F$};
+%         \node[below] at (G) {$G$};
+%         \node[right] at (H) {$H$};
+%         \fill (0,0) circle (1.5pt);
+%         \node[below] at (0,0) {$O$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/4245fe811df7d43a954615dd7b7f284e.png
+% Kunci: \frac{90}{101}

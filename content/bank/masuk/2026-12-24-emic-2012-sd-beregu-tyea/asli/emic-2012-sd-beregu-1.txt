@@ -1,0 +1,33 @@
+% === Soal 1 | Topik: kombinatorika | Tipe: fillinblank ===
+Each of the nine circles in the diagram below contains a different positive integer. These integers are consecutive and the sum of numbers in all the circles on each of the seven lines is 23. The number in the circle at the top right corner is less than the number in the circle at the bottom right corner. Eight of the numbers have been erased. Restore them.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=1.6cm,y=1.6cm]
+%         \coordinate (TL) at (0,2);
+%         \coordinate (TM) at (2,2);
+%         \coordinate (TR) at (4,2);
+%         \coordinate (L6) at (0,1);
+%         \coordinate (CC) at (1,1);
+%         \coordinate (RC) at (3,1);
+%         \coordinate (BL) at (0,0);
+%         \coordinate (BM) at (2,0);
+%         \coordinate (BR) at (4,0);
+%         \draw (TL) -- (BL);
+%         \draw (L6) -- (RC);
+%         \draw (TL) -- (BM);
+%         \draw (TM) -- (BL);
+%         \draw (TM) -- (BR);
+%         \draw (TR) -- (BM);
+%         \draw (TR) -- (BR);
+%         \node[circle,draw,fill=white,minimum size=1cm] at (TL) {};
+%         \node[circle,draw,fill=white,minimum size=1cm] at (TM) {};
+%         \node[circle,draw,fill=white,minimum size=1cm] at (TR) {};
+%         \node[circle,draw,fill=white,minimum size=1cm] at (L6) {\Large 6};
+%         \node[circle,draw,fill=white,minimum size=1cm] at (CC) {};
+%         \node[circle,draw,fill=white,minimum size=1cm] at (RC) {};
+%         \node[circle,draw,fill=white,minimum size=1cm] at (BL) {};
+%         \node[circle,draw,fill=white,minimum size=1cm] at (BM) {};
+%         \node[circle,draw,fill=white,minimum size=1cm] at (BR) {};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/79fa6f2a1c5b200e772ae22eec8abac2.png
+% Kunci: left column 8, 6, 9 (top to bottom); left centre 10; middle top 4, middle bottom 5; right centre 7; right column 11 (top), 12 (bottom) (computed; no answer key in the source folder)

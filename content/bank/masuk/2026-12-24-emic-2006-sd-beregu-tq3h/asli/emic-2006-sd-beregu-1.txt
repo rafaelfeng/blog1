@@ -1,0 +1,14 @@
+% === Soal 1 | Topik: kombinatorika | Tipe: fillinblank ===
+Four different natural numbers, all larger than 3, are placed in the four boxes below.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.7]
+%     \foreach \i in {0,1,2,3} { \draw (2*\i,0) rectangle (2*\i+1,1); }
+%     \foreach \i in {0,1,2} { \node at (2*\i+1.5,0.5) {$+$}; }
+%     \node at (7.6,0.5) {$=$};
+%     \node at (8.4,0.5) {27};
+% \end{tikzpicture}
+
+The four numbers are arranged from the smallest to the largest. How many different ways can we fill the four boxes?
+% images: /uploads/diagrams/1489c1cac5dccb0f19fedc9547bd955a.png
+% Kunci: 6 (computed; no answer key in the source folder)

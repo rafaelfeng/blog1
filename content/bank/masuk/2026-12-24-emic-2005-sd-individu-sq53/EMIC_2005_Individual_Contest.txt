@@ -1,0 +1,178 @@
+% Judul  : EMIC 2005 Individual Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2005-individual-contest-urvxei
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 15
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Tipe: fillinblank ===
+The numbers $4, 7, 10, 13, 16, \ldots$, where each number is three greater than the number preceding it, are written in order in a book, one hundred to a page. The first group of one hundred numbers begins on page 526. On which page will the number 2005 be located?
+% Kunci: 532
+
+% === Soal 2 | Topik: teori-bilangan | Tipe: fillinblank ===
+The numbers $a$, $b$, $c$, $d$, $e$, $f$ and $g$ are consecutive non-zero whole numbers arranged in increasing order. If $a+b+c+d+e+f+g$ is a perfect cube and $c+d+e$ is a perfect square, find the smallest possible value of $d$. (An example of a perfect cube is 8 because $8=2^3$. An example of a perfect square is 9 because $9=3^2$.)
+% Kunci: 1323
+
+% === Soal 3 | Topik: aljabar | Tipe: fillinblank ===
+If each large ball weighs $1\frac13$ times the weight of each little ball, what is the minimum number of balls that need to be added to the right-hand side to make the scale balance? You may not remove balls, but only add small and/or large balls to the right-hand side.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.9,
+%         sball/.pic={\draw[fill=white] (0,0) circle (0.16);
+%             \draw (-0.10,0.06) .. controls (0,0.14) .. (0.10,0.06);
+%             \draw (-0.10,-0.06) .. controls (0,-0.14) .. (0.10,-0.06);},
+%         bball/.pic={\draw[fill=white] (0,0) circle (0.24);
+%             \draw (-0.15,0.09) .. controls (0,0.21) .. (0.15,0.09);
+%             \draw (-0.15,-0.09) .. controls (0,-0.21) .. (0.15,-0.09);}]
+%         \draw[fill=gray!30] (-3.1,0) rectangle (-1.1,0.15);
+%         \draw (-3.1,0.15) -- (-3.1,0.32) (-1.1,0.15) -- (-1.1,0.32);
+%         \pic at (-2.75,0.31) {sball}; \pic at (-2.35,0.31) {sball};
+%         \pic at (-1.95,0.31) {sball}; \pic at (-1.55,0.31) {sball};
+%         \pic at (-2.55,0.61) {sball}; \pic at (-2.15,0.61) {sball};
+%         \pic at (-1.75,0.61) {sball};
+%         \pic at (-2.35,0.91) {sball}; \pic at (-1.95,0.91) {sball};
+%         \draw[fill=gray!30] (1.1,0) rectangle (3.1,0.15);
+%         \draw (1.1,0.15) -- (1.1,0.32) (3.1,0.15) -- (3.1,0.32);
+%         \pic at (1.7,0.39) {bball}; \pic at (2.5,0.39) {bball};
+%         \node at (2.1,1.35) {\Large\bfseries ?};
+%         \draw[fill=gray!30] (-0.75,0) rectangle (0.75,0.2);
+%         \draw[fill=gray!30] (-0.55,0.2) rectangle (0.55,0.35);
+%         \draw[fill=gray!30] (-0.4,0.35) rectangle (0.4,0.6);
+%         \draw[fill=gray!30] (-0.15,0.6) rectangle (0.15,3.2);
+%         \begin{scope}[rotate around={12:(0,3.35)}]
+%             \draw[fill=gray!30] (-2.2,3.21) rectangle (2.2,3.49);
+%         \end{scope}
+%         \draw[fill=gray!30] (-2.151,2.893) circle (0.22);
+%         \draw[fill=gray!30] (2.151,3.807) circle (0.22);
+%         \draw[fill=white,thick] (0,3.35) circle (0.24);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/d03dcf9efdd7d8f2d2e3a616061ad1ef.png
+% Kunci: 5
+
+% === Soal 4 | Topik: teori-bilangan | Tipe: fillinblank ===
+The different triangular symbols represent different digits from 1 to 9. The symbols represent the same digits in both examples. Find the two-digit number represented by ??.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[
+%         tP/.pic={\draw (0,0.25)--(-0.25,-0.18)--(0.25,-0.18)--cycle;},
+%         tX/.pic={\draw (0,0.25)--(-0.25,-0.18)--(0.25,-0.18)--cycle;
+%             \draw (-0.125,0.035)--(0.25,-0.18); \draw (0.125,0.035)--(-0.25,-0.18);},
+%         tVX/.pic={\draw (0,0.25)--(-0.25,-0.18)--(0.25,-0.18)--cycle;
+%             \draw (0,0.25)--(0,-0.18);
+%             \draw (-0.125,0.035)--(0.25,-0.18); \draw (0.125,0.035)--(-0.25,-0.18);},
+%         tVH/.pic={\draw (0,0.25)--(-0.25,-0.18)--(0.25,-0.18)--cycle;
+%             \draw (0,0.25)--(0,-0.18); \draw (-0.099,0.08)--(0.099,0.08);},
+%         tD/.pic={\draw (0,0.25)--(-0.25,-0.18)--(0.25,-0.18)--cycle;
+%             \draw (-0.175,-0.051)--(0.1125,0.0565);},
+%         tVDr/.pic={\draw (0,0.25)--(-0.25,-0.18)--(0.25,-0.18)--cycle;
+%             \draw (0,0.25)--(0,-0.18); \draw (-0.25,-0.18)--(0.125,0.035);},
+%         tVDf/.pic={\draw (0,0.25)--(-0.25,-0.18)--(0.25,-0.18)--cycle;
+%             \draw (0,0.25)--(0,-0.18); \draw (-0.125,0.035)--(0.25,-0.18);}]
+%         \pic at (1.24,0) {tVX}; \pic at (1.86,0) {tVH}; \pic at (2.48,0) {tP};
+%         \node at (0.62,-0.8) {$\times$};
+%         \pic at (1.86,-0.8) {tX}; \pic at (2.48,-0.8) {tVDr};
+%         \draw (-0.35,-1.28) -- (2.83,-1.28);
+%         \pic at (0.62,-1.78) {tD}; \pic at (1.24,-1.78) {tD};
+%         \pic at (1.86,-1.78) {tVDr}; \pic at (2.48,-1.78) {tP};
+%         \pic at (0,-2.58) {tP}; \pic at (0.62,-2.58) {tVDf};
+%         \pic at (1.24,-2.58) {tX}; \pic at (1.86,-2.58) {tVDr};
+%         \draw (-0.35,-3.06) -- (2.83,-3.06);
+%         \foreach \x/\d in {0/3,0.62/2,1.24/8,1.86/3,2.48/2} {\node at (\x,-3.5) {\large\d};}
+%         \draw (-0.5,0.55) rectangle (2.93,-3.9);
+%         \pic at (5.24,0) {tVX}; \pic at (5.86,0) {tP}; \pic at (6.48,0) {tVH};
+%         \node at (4.62,-0.8) {$\times$};
+%         \node at (5.86,-0.8) {\large ?}; \node at (6.48,-0.8) {\large ?};
+%         \draw (3.65,-1.28) -- (6.83,-1.28);
+%         \pic at (4.62,-1.78) {tD}; \pic at (5.24,-1.78) {tD};
+%         \pic at (5.86,-1.78) {tP}; \pic at (6.48,-1.78) {tVDr};
+%         \pic at (4.0,-2.58) {tP}; \pic at (4.62,-2.58) {tVDf};
+%         \pic at (5.24,-2.58) {tVDf}; \pic at (5.86,-2.58) {tX};
+%         \draw (3.65,-3.06) -- (6.83,-3.06);
+%         \foreach \x/\d in {4.0/3,4.62/3,5.24/1,5.86/5,6.48/6} {\node at (\x,-3.5) {\large\d};}
+%         \draw (3.5,0.55) rectangle (6.93,-3.9);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/1911c54dfe4ae273d448b0f0158d3142.png
+% Kunci: 86
+
+% === Soal 5 | Topik: aljabar | Tipe: fillinblank ===
+The following table shows the number of mathematics books sold over a period of five days. Find the number of books sold on Tuesday.
+
+\begin{tabular}{|l|c|}
+    \hline
+    Monday, Tuesday \& Wednesday & 115 \\ \hline
+    Wednesday \& Thursday & 85 \\ \hline
+    Tuesday \& Thursday & 90 \\ \hline
+    Monday \& Friday & 70 \\ \hline
+    Thursday \& Friday & 80 \\ \hline
+\end{tabular}
+% Kunci: 40
+
+% === Soal 6 | Topik: teori-bilangan | Tipe: fillinblank ===
+Fractions in the form $\dfrac ab$ are created such that $a$ and $b$ are positive whole numbers and $a+b=333$. How many such fractions are less than one and cannot be simplified? (Cannot be simplified means that the numerator and denominator have no common factor.)
+% Kunci: 108
+
+% === Soal 7 | Topik: teori-bilangan | Tipe: fillinblank ===
+Four friends were racing side by side down a dusty staircase. Peter went down two steps at a time, Bruce three steps at a time, Jessica four steps at a time, and Maitreyi five steps at a time. If the only steps with all four footprints were at the top and the bottom, how many steps had only one person's footprint?
+% Kunci: 20
+
+% === Soal 8 | Topik: geometri | Tipe: fillinblank ===
+In the diagram, there are two touching circles, each of radius 2 cm. An ant starts at point $A$ and walks around the figure 8 path $ABCDEFCGA$ in that order. The ant repeats the figure 8 walk, again and again. After the ant has walked a distance of $2005\pi$ cm it becomes tired and stops. The ant stops at a point in the path. What letter point is it?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.6]
+%     \draw (0,2) circle (2) (0,-2) circle (2);
+%     \foreach \p/\l/\a in {(0,4)/A/above,(2,2)/B/right,(0,0)/C/right,(-2,-2)/D/left,(0,-4)/E/below,(2,-2)/F/right,(-2,2)/G/left} {
+%         \fill \p circle (2.5pt);
+%         \node[\a] at \p {$\l$};
+%     }
+% \end{tikzpicture}
+% images: /uploads/diagrams/7475aef36faa2ae52e0d5e636f98ce8d.png
+% Kunci: F
+
+% === Soal 9 | Topik: lainnya | Tipe: fillinblank ===
+A basket and 16 potatoes are placed in a straight line at equal intervals of 6 metres, with the basket fixed at one end. What is the shortest possible time, in seconds, for Jose to bring the potatoes one by one into the basket, if he starts from where the basket is and runs at an average speed of 3 metres per second?
+% Kunci: 544
+
+% === Soal 10 | Topik: teori-bilangan | Tipe: fillinblank ===
+A sequence of digits is formed by writing the digits from the natural numbers in the order that they appear. The sequence starts:
+\[123456789101112\ldots\]
+What is the 2005th digit in the sequence?
+% Kunci: 7
+
+% === Soal 11 | Topik: lainnya | Tipe: fillinblank ===
+While $B$ is riding a bicycle from Point $X$ to Point $Y$, $C$ is driving a car from Point $Y$ to Point $X$, each at a steady speed along the same road. They start at the same time and, after passing each other, $B$ takes 25 times longer to complete the journey than $C$. Find the ratio of the speed of the bicycle to the speed of the car.
+% Kunci: 1:5
+
+% === Soal 12 | Topik: aljabar | Tipe: fillinblank ===
+Ten whole numbers (not necessarily all different) have the property that if all but one of them are added, the possible sums (depending on which one is omitted) are: 82, 83, 84, 85, 87, 89, 90, 91, 92. The 10th sum is a repetition of one of these. What is the sum of the ten whole numbers?
+% Kunci: 97
+
+% === Soal 13 | Topik: aljabar | Tipe: fillinblank ===
+A sequence of squares is made of identical square tiles. The edge of each square is one tile length longer than the edge of the previous square. The first three squares are shown. How many more tiles does the 2005th square have than the 2004th?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.45]
+%     \draw (0,0) grid (1,1);
+%     \draw (2,0) grid (4,2);
+%     \draw (5,0) grid (8,3);
+% \end{tikzpicture}
+% images: /uploads/diagrams/1a29c8ed8ac6c808e20849abe3a6e608.png
+% Kunci: 4009
+
+% === Soal 14 | Topik: lainnya | Tipe: fillinblank ===
+Lucky, Michael, Nelson and Obet were good friends. Obet had no money. Michael gave one fifth of his money to Obet. Lucky gave one fourth of his money to Obet. Finally, Nelson gave one third of his money to Obet. Obet received the same amount of money from each of them. What fraction of the group's total money did Obet have at the end?
+% Kunci: \frac{1}{4}
+
+% === Soal 15 | Topik: kombinatorika | Tipe: fillinblank ===
+Each of the numbers from 1 to 9 is placed, one per circle, into the pattern shown. The sums along each of the four sides are equal. How many different numbers can be placed in the middle circle to satisfy these conditions?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.9]
+%         \draw[thick] (0,0) rectangle (4,4);
+%         \foreach \p in {(1.33,4),(2.67,4),(1.33,0),(2.67,0),
+%             (0,1.33),(0,2.67),(4,1.33),(4,2.67),(2,2)} {
+%             \draw[thick,fill=white] \p circle (0.45);
+%         }
+%     \end{tikzpicture}
+% images: /uploads/diagrams/057928e1d90a3ca5599725c2b9b8fa7d.png
+% Kunci: 3

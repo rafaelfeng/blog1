@@ -1,0 +1,21 @@
+% === Soal 4 | Topik: geometri | Tipe: fillinblank ===
+In quadrilateral $ABCD$, $\angle ABC=\angle BAD=90^\circ$. Point $E$ is on $AB$ such that $BE\times(BC-AD)=AE\times BC$. If $BC-AD=1$ cm and $\angle ADB=2\angle BCE$, find the length of $BD$ in cm.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1.1]
+%         \coordinate (A) at (0,3);
+%         \coordinate (B) at (0,0);
+%         \coordinate (C) at (3.6,0);
+%         \coordinate (D) at (1.7,3);
+%         \coordinate (E) at (0,1.7);
+%         \draw[thick] (A) -- (D) -- (C) -- (B) -- cycle;
+%         \draw[thick] (B) -- (D);
+%         \draw[thick] (E) -- (C);
+%         \node[left] at (A) {$A$};
+%         \node[below left] at (B) {$B$};
+%         \node[below right] at (C) {$C$};
+%         \node[above] at (D) {$D$};
+%         \node[left] at (E) {$E$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/f422f15550c70724333b11e816ce9162.png
+% Kunci: 2

@@ -1,0 +1,78 @@
+% === Soal 8 | Topik: teori-bilangan | Tipe: fillinblank ===
+On calculators, the ten digits are displayed as shown in the diagram below, each consisting of six panels in a $3\times2$ configuration.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns,arrows.meta}
+% \begin{tikzpicture}[x=5mm, y=5mm, seg/.style={line width=1.6pt}]
+%         \foreach \d in {0,...,9} {
+%             \begin{scope}[shift={(2.36*\d,0)}]
+%                 \draw[thin] (0,0) rectangle (2,3);
+%                 \draw[thin] (1,0) -- (1,3) (0,1) -- (2,1) (0,2) -- (2,2);
+%             \end{scope}
+%         }
+%         \begin{scope}[shift={(0,0)}]
+%             \draw[seg] (0.5,2.5) -- (1.5,2.5) (0.5,0.5) -- (1.5,0.5)
+%                 (0.5,0.5) -- (0.5,2.5) (1.5,0.5) -- (1.5,2.5);
+%         \end{scope}
+%         \begin{scope}[shift={(2.36,0)}]
+%             \draw[seg] (1.5,0.5) -- (1.5,2.5);
+%         \end{scope}
+%         \begin{scope}[shift={(4.72,0)}]
+%             \draw[seg] (0.5,2.5) -- (1.5,2.5) (0.5,1.5) -- (1.5,1.5) (0.5,0.5) -- (1.5,0.5)
+%                 (1.5,1.5) -- (1.5,2.5) (0.5,0.5) -- (0.5,1.5);
+%         \end{scope}
+%         \begin{scope}[shift={(7.08,0)}]
+%             \draw[seg] (0.5,2.5) -- (1.5,2.5) (0.5,1.5) -- (1.5,1.5) (0.5,0.5) -- (1.5,0.5)
+%                 (1.5,0.5) -- (1.5,2.5);
+%         \end{scope}
+%         \begin{scope}[shift={(9.44,0)}]
+%             \draw[seg] (0.5,1.5) -- (1.5,1.5)
+%                 (0.5,1.5) -- (0.5,2.5) (1.5,0.5) -- (1.5,2.5);
+%         \end{scope}
+%         \begin{scope}[shift={(11.8,0)}]
+%             \draw[seg] (0.5,2.5) -- (1.5,2.5) (0.5,1.5) -- (1.5,1.5) (0.5,0.5) -- (1.5,0.5)
+%                 (0.5,1.5) -- (0.5,2.5) (1.5,0.5) -- (1.5,1.5);
+%         \end{scope}
+%         \begin{scope}[shift={(14.16,0)}]
+%             \draw[seg] (0.5,2.5) -- (1.5,2.5) (0.5,1.5) -- (1.5,1.5) (0.5,0.5) -- (1.5,0.5)
+%                 (0.5,0.5) -- (0.5,2.5) (1.5,0.5) -- (1.5,1.5);
+%         \end{scope}
+%         \begin{scope}[shift={(16.52,0)}]
+%             \draw[seg] (0.5,2.5) -- (1.5,2.5) (1.5,0.5) -- (1.5,2.5);
+%         \end{scope}
+%         \begin{scope}[shift={(18.88,0)}]
+%             \draw[seg] (0.5,2.5) -- (1.5,2.5) (0.5,1.5) -- (1.5,1.5) (0.5,0.5) -- (1.5,0.5)
+%                 (0.5,0.5) -- (0.5,2.5) (1.5,0.5) -- (1.5,2.5);
+%         \end{scope}
+%         \begin{scope}[shift={(21.24,0)}]
+%             \draw[seg] (0.5,2.5) -- (1.5,2.5) (0.5,1.5) -- (1.5,1.5) (0.5,0.5) -- (1.5,0.5)
+%                 (0.5,1.5) -- (0.5,2.5) (1.5,0.5) -- (1.5,2.5);
+%         \end{scope}
+%     \end{tikzpicture}
+
+A calculator with a two-dimensional display was showing the subtraction of a three-digit number from another three-digit number, but the screen was malfunctioning so that only one panel of each digit was visible. What is the maximum value of the three-digit difference?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns,arrows.meta}
+% \begin{tikzpicture}[x=5.5mm, y=5.5mm, seg/.style={line width=1.8pt}]
+%         \foreach \cx in {0, 2.38, 4.76} {
+%             \foreach \ry in {0, -3.38, -7.11} {
+%                 \begin{scope}[shift={(\cx,\ry)}]
+%                     \draw[thin] (0,-3) rectangle (2,0);
+%                     \draw[thin] (1,-3) -- (1,0) (0,-1) -- (2,-1) (0,-2) -- (2,-2);
+%                 \end{scope}
+%             }
+%         }
+%         \draw[seg] (0.5,-2.5) -- (1,-2.5);
+%         \draw[seg] (2.88,-0.5) -- (3.38,-0.5);
+%         \draw[seg] (6.26,-2) -- (6.26,-1) (5.76,-1.5) -- (6.26,-1.5);
+%         \draw[seg] (0.5,-3.88) -- (1,-3.88);
+%         \draw[seg] (2.88,-5.88) -- (3.38,-5.88);
+%         \draw[seg] (6.26,-5.88) -- (6.26,-5.38);
+%         \draw[seg] (0.5,-8.61) -- (0.5,-8.11) (0.5,-8.61) -- (1,-8.61);
+%         \draw[seg] (3.38,-9.61) -- (3.88,-9.61);
+%         \draw[seg] (5.26,-8.61) -- (5.26,-8.11) (5.26,-8.61) -- (5.76,-8.61);
+%         \draw[thick] (-1.81,-5.44) -- (-0.80,-5.44);
+%         \draw[line width=0.6pt] (-1.98,-6.73) -- (6.93,-6.73);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/a599c76727f60b3512e969176b0d0da7.png
+% images: /uploads/diagrams/4b7ca939f1b1951a5644b0fe74430a42.png
+% Kunci: not available (no answer key in the source folder)

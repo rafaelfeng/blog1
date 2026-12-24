@@ -1,0 +1,27 @@
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+The following figure shows a famous model, designed by Galton, a British biostatistician, to test the stability of frequency. Some wooden blocks with cross-sections in the shape of isosceles triangles are affixed to a wooden board. There are 7 bottles below the board and a small ball on top of the highest block. As the small ball falls down, it hits the top vertices of some wooden blocks below and rolls down the left or right side of a block with the same chance, until it falls into a bottle. How many different paths are there for the small ball to fall from the top of the highest block to a bottle?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[line width=0.6pt]
+%         \foreach \r in {0,...,4} {
+%             \foreach \i in {0,...,\r} {
+%                 \pgfmathsetmacro{\tx}{\i - \r/2}
+%                 \pgfmathsetmacro{\ty}{(5-\r)*0.75}
+%                 \filldraw[fill=gray!50,draw=black] (\tx-0.25,\ty) -- (\tx+0.25,\ty) -- (\tx,\ty+0.3) -- cycle;
+%             }
+%         }
+%         \foreach \i in {0,...,5} {
+%             \pgfmathsetmacro{\tx}{\i - 2.5}
+%             \filldraw[fill=gray!50,draw=black] (\tx-0.25,0) -- (\tx+0.25,0) -- (\tx,0.3) -- cycle;
+%         }
+%         \draw (-3.5,0) -- (-3.5,-3) -- (3.5,-3) -- (3.5,0);
+%         \foreach \x in {-2.5,...,2.5} {
+%             \draw (\x,0) -- (\x,-3);
+%         }
+%         \fill[black!80] (0,4.45) circle (0.18);
+%         \fill[black!80] (-1,-2.55) circle (0.18);
+%         \fill[black!80] (0,-2.3) circle (0.18);
+%         \fill[black!80] (0,-2.7) circle (0.18);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/6d160e94a496261573693408a2d802ec.png
+% Kunci: 64

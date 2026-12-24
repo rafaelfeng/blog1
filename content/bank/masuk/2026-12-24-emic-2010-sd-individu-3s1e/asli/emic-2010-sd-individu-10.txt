@@ -1,0 +1,29 @@
+% === Soal 10 | Topik: geometri | Tipe: fillinblank ===
+$ABCD$ is a rectangle with $AB=4$ cm and $BC=6$ cm. $E$, $F$, $G$ and $H$ are points on the sides $AB$, $BC$, $CD$ and $DA$ respectively, such that $AE=CG=3$ cm and $BF=DH=4$ cm. If $P$ is a point inside $ABCD$ such that the area of the quadrilateral $AEPH$ is $5\text{ cm}^2$, what is the area of the quadrilateral $PFCG$, in $\text{cm}^2$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.9,thick]
+%         \coordinate (A) at (0,4);
+%         \coordinate (B) at (0,0);
+%         \coordinate (C) at (6,0);
+%         \coordinate (D) at (6,4);
+%         \coordinate (E) at (0,1);
+%         \coordinate (F) at (4,0);
+%         \coordinate (G) at (6,3);
+%         \coordinate (H) at (2,4);
+%         \coordinate (P) at (3,2);
+%         \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%         \draw (E) -- (G);
+%         \draw (H) -- (F);
+%         \node[above left] at (A) {$A$};
+%         \node[below left] at (B) {$B$};
+%         \node[below right] at (C) {$C$};
+%         \node[above right] at (D) {$D$};
+%         \node[left] at (E) {$E$};
+%         \node[below] at (F) {$F$};
+%         \node[right] at (G) {$G$};
+%         \node[above] at (H) {$H$};
+%         \node[below left] at (P) {$P$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/930baa848936a5858eddd06b603377f1.png
+% Kunci: 8

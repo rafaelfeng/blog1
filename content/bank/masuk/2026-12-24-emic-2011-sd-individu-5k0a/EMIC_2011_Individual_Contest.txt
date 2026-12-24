@@ -1,0 +1,212 @@
+% Judul  : EMIC 2011 Individual Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2011-individual-contest-1aamnr
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 15
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Tipe: fillinblank ===
+For any two numbers $a$ and $b$, $a*b$ means $a+b-\dfrac{2011}{2}$. Calculate $1*2*3*\cdots*2010*2011$.
+% Kunci: 2011 (computed; no answer key in the source folder)
+
+% === Soal 2 | Topik: lainnya | Tipe: fillinblank ===
+Suppose 11 coconuts have the same cost as 14 pineapples, 22 mangoes have the same cost as 21 pineapples, 10 mangoes have the same cost as 3 bananas, and 5 oranges have the same cost as 2 bananas. How many coconuts have the same cost as 13 oranges?
+% Kunci: 13 (computed; no answer key in the source folder)
+
+% === Soal 3 | Topik: aljabar | Tipe: fillinblank ===
+A girl calculates $\dfrac{1+2}{3}+\dfrac{4+5}{6}+\cdots+\dfrac{2011+2012}{2013}$ and a boy calculates $1+\dfrac12+\dfrac13+\cdots+\dfrac{1}{671}$. What is the sum of their answers?
+% Kunci: 1342 (computed; no answer key in the source folder)
+
+% === Soal 4 | Topik: geometri | Tipe: fillinblank ===
+What is the first time between 4:00 and 5:00 that the hour hand and the minute hand are exactly $10^\circ$ apart?
+% Kunci: 4:20 (computed; no answer key in the source folder)
+
+% === Soal 5 | Topik: aljabar | Tipe: fillinblank ===
+Two squirrels, Tim and Kim, are dividing a pile of hazelnuts. Tim starts by taking 5 hazelnuts. Thereafter, they take alternate turns, each time taking 1 more hazelnut than the other in the preceding turn. If the number of hazelnuts to be taken is larger than what remains in the pile, then all remaining hazelnuts are taken. At the end, Tim has taken 101 hazelnuts. What is the exact number of hazelnuts at the beginning?
+% Kunci: 205 (computed; no answer key in the source folder)
+
+% === Soal 6 | Topik: teori-bilangan | Tipe: fillinblank ===
+In how many ways can we pay a bill of \$500 by a combination of \$10, \$20 and \$50 notes?
+% Kunci: 146 (computed; no answer key in the source folder)
+
+% === Soal 7 | Topik: teori-bilangan | Tipe: fillinblank ===
+The least common multiple of the numbers 16, 50 and $A$ is 1200. How many positive integers $A$ have this property?
+% Kunci: 15 (computed; no answer key in the source folder)
+
+% === Soal 8 | Topik: geometri | Tipe: fillinblank ===
+In the figure below, $\dfrac{AM}{MB}=\dfrac{BN}{NC}=\dfrac{CP}{PA}=\dfrac12$ and $\dfrac{MQ}{QN}=\dfrac{NR}{RP}=\dfrac{PS}{SM}=\dfrac12$. If the area of $\triangle ABC$ is $360\text{ cm}^2$, what is the area of $\triangle QRS$, in $\text{cm}^2$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.8]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (6,0);
+%         \coordinate (C) at (2.4,4.8);
+%         \coordinate (M) at ($(A)!0.3333!(B)$);
+%         \coordinate (N) at ($(B)!0.3333!(C)$);
+%         \coordinate (P) at ($(C)!0.3333!(A)$);
+%         \coordinate (Q) at ($(M)!0.3333!(N)$);
+%         \coordinate (R) at ($(N)!0.3333!(P)$);
+%         \coordinate (S) at ($(P)!0.3333!(M)$);
+%         \draw[thick] (A) -- (B) -- (C) -- cycle;
+%         \draw[thick] (M) -- (N) -- (P) -- cycle;
+%         \draw[thick] (Q) -- (R) -- (S) -- cycle;
+%         \node[left] at (A) {$A$};
+%         \node[right] at (B) {$B$};
+%         \node[above] at (C) {$C$};
+%         \node[below] at (M) {$M$};
+%         \node[right] at (N) {$N$};
+%         \node[left] at (P) {$P$};
+%         \node[below right] at (Q) {$Q$};
+%         \node[above] at (R) {$R$};
+%         \node[left] at (S) {$S$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/2f3e8092d97e81f04f376601b3fd7a08.png
+% Kunci: 40 (computed; no answer key in the source folder)
+
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+In a $2\times3$ table, there are 10 rectangles which consist of an even number of unit squares.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[font=\small]
+%         \draw[step=0.42] (0,0) grid (1.26,0.84);
+%         \node at (0.21,1.06) {1}; \node at (0.63,1.06) {2}; \node at (1.05,1.06) {3};
+%         \node at (-0.28,0.63) {$a$}; \node at (-0.28,0.21) {$b$};
+%         \draw[step=0.42] (2.36,0) grid (3.20,0.84);
+%         \node at (2.57,1.06) {1}; \node at (2.99,1.06) {2};
+%         \node at (2.08,0.63) {$a$}; \node at (2.08,0.21) {$b$};
+%         \draw[step=0.42] (4.30,0) grid (5.14,0.84);
+%         \node at (4.51,1.06) {2}; \node at (4.93,1.06) {3};
+%         \node at (4.02,0.63) {$a$}; \node at (4.02,0.21) {$b$};
+%         \draw[step=0.42] (0,-1.59) grid (0.42,-0.75);
+%         \node at (0.21,-0.53) {1};
+%         \node at (-0.28,-0.96) {$a$}; \node at (-0.28,-1.38) {$b$};
+%         \draw[step=0.42] (1.17,-1.59) grid (1.59,-0.75);
+%         \node at (1.38,-0.53) {2};
+%         \node at (0.89,-0.96) {$a$}; \node at (0.89,-1.38) {$b$};
+%         \draw[step=0.42] (2.34,-1.59) grid (2.76,-0.75);
+%         \node at (2.55,-0.53) {3};
+%         \node at (2.06,-0.96) {$a$}; \node at (2.06,-1.38) {$b$};
+%         \draw[step=0.42] (3.61,-1.17) grid (4.45,-0.75);
+%         \node at (3.82,-0.53) {1}; \node at (4.24,-0.53) {2};
+%         \node at (3.33,-0.96) {$a$};
+%         \draw[step=0.42] (3.61,-2.02) grid (4.45,-1.60);
+%         \node at (3.82,-1.38) {1}; \node at (4.24,-1.38) {2};
+%         \node at (3.33,-1.81) {$b$};
+%         \draw[step=0.42] (5.30,-1.17) grid (6.14,-0.75);
+%         \node at (5.51,-0.53) {2}; \node at (5.93,-0.53) {3};
+%         \node at (5.02,-0.96) {$a$};
+%         \draw[step=0.42] (5.30,-2.02) grid (6.14,-1.60);
+%         \node at (5.51,-1.38) {2}; \node at (5.93,-1.38) {3};
+%         \node at (5.02,-1.81) {$b$};
+%     \end{tikzpicture}
+
+How many rectangles are there in a $6\times9$ table which consist of an even number of unit squares?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}
+%         \draw[thick,step=0.5] (0,0) grid (4.5,3);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/8baaf1b35b2d638134d6545e58764383.png
+% images: /uploads/diagrams/ba3f05ecc94fd756bf178c5705ded958.png
+% Kunci: 645 (computed; no answer key in the source folder)
+
+% === Soal 10 | Topik: teori-bilangan | Tipe: fillinblank ===
+Find the smallest positive common multiple of 4 and 6 such that each digit is either 4 or 6, there is at least one 4 and there is at least one 6.
+% Kunci: 4464 (computed; no answer key in the source folder)
+
+% === Soal 11 | Topik: geometri | Tipe: fillinblank ===
+We have two kinds of isosceles triangles each with two sides of length 1. The acute triangle has a $30^\circ$ angle between the two equal sides, and the right triangle has a right angle between the two equal sides. We place a sequence of isosceles triangles around a point according to the following rules. The $n$-th isosceles triangle is a right isosceles triangle if $n$ is a multiple of 3, and an acute isosceles triangle if it is not. Moreover, the $n$-th and $(n+1)$-st isosceles triangles share a common side, as shown in the diagram below. What is the smallest value of $n>1$ such that the $n$-th isosceles triangle coincides with the first one?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}
+%         \coordinate (O) at (0,0);
+%         \coordinate (V) at (-50:2.3);
+%         \coordinate (U) at (-80:2.3);
+%         \coordinate (BL) at (-110:2.3);
+%         \coordinate (LB) at (160:2.3);
+%         \coordinate (L) at (130:2.3);
+%         \coordinate (T) at (100:2.3);
+%         \coordinate (TR) at (10:2.3);
+%         \coordinate (RR) at (-20:2.3);
+%         \coordinate (W) at (-140:2.3);
+%         \foreach \p in {V,U,BL,LB,L,T,TR,RR} { \draw[thick] (O) -- (\p); }
+%         \draw[thick] (V) -- (U) -- (BL) -- (LB) -- (L) -- (T) -- (TR) -- (RR) -- cycle;
+%         \draw[thick,dashed] (O) -- (W) -- (V);
+%         \coordinate (M9) at ($(V)!0.5!(W)$);
+%         \node at (-65:2.68) {1};
+%         \node at (-95:2.68) {2};
+%         \node at (-155:2.05) {3};
+%         \node at (145:2.68) {4};
+%         \node at (115:2.68) {5};
+%         \node at (55:2.05) {6};
+%         \node at (-5:2.68) {7};
+%         \node at (-35:2.68) {8};
+%         \node at ($(M9)!0.32!(O)$) {9};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/b26f841cb90d71116a914bde5fe176ca.png
+% Kunci: 23 (computed; no answer key in the source folder)
+
+% === Soal 12 | Topik: teori-bilangan | Tipe: fillinblank ===
+When the digits of a two-digit number are reversed, the new number is at least 3 times as large as the original number. How many such two-digit numbers are there?
+% Kunci: 6 (computed; no answer key in the source folder)
+
+% === Soal 13 | Topik: geometri | Tipe: fillinblank ===
+In the quadrilateral $ABCD$, $AB=CD$, $\angle BCD=57^\circ$, and $\angle ADB+\angle CBD=180^\circ$. Find the value of $\angle BAD$.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}
+%         \coordinate (A) at (0,0.9);
+%         \coordinate (B) at (3.2,0);
+%         \coordinate (C) at (4.6,0.7);
+%         \coordinate (D) at (2.1,2.4);
+%         \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%         \draw (D) -- (B);
+%         \node[left] at (A) {$A$};
+%         \node[below] at (B) {$B$};
+%         \node[right] at (C) {$C$};
+%         \node[above] at (D) {$D$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/ffc8aa08b4bf39247e24899543cbafc8.png
+% Kunci: 57^\circ (computed; no answer key in the source folder)
+
+% === Soal 14 | Topik: kombinatorika | Tipe: fillinblank ===
+Squares on an infinite chessboard are being painted. As shown in the diagram below, three squares (lightly shaded) are initially painted. In the first step, we paint all squares (darkly shaded) which share at least one edge with squares already painted. The same rule applies in all subsequent steps. Find the number of painted squares after one hundred steps.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}
+%         \fill[pattern=dots] (1.3,1.95) rectangle (1.95,2.6);
+%         \fill[pattern=dots] (1.3,1.3) rectangle (1.95,1.95);
+%         \fill[pattern=dots] (1.95,1.3) rectangle (2.6,1.95);
+%         \fill[gray!60] (1.3,2.6) rectangle (1.95,3.25);
+%         \fill[gray!60] (0.65,1.95) rectangle (1.3,2.6);
+%         \fill[gray!60] (1.95,1.95) rectangle (2.6,2.6);
+%         \fill[gray!60] (0.65,1.3) rectangle (1.3,1.95);
+%         \fill[gray!60] (2.6,1.3) rectangle (3.25,1.95);
+%         \fill[gray!60] (1.3,0.65) rectangle (1.95,1.3);
+%         \fill[gray!60] (1.95,0.65) rectangle (2.6,1.3);
+%         \draw[thick,step=0.65] (0,0) grid (3.9,3.9);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/60c0fa4f8a869fc2e5a13853e50651f1.png
+% Kunci: 20503 (computed; no answer key in the source folder)
+
+% === Soal 15 | Topik: kombinatorika | Tipe: fillinblank ===
+The rows of a $2011\times4024$ chessboard are numbered from 1 to 2011 from bottom to top, and the columns from 1 to 4024 from left to right. A snail starts crawling from the cell on row 1 and column 1 along row 1. Whenever it is about to crawl off the chessboard or onto a cell which it has already visited, it will make a left turn and then crawl forwards in a straight line. Thus it follows a spiralling path until it has visited every cell. Find the sum of the row number and the column number of the cell where the path ends. (The answer is $3+2=5$ for a $4\times5$ table.)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}
+%         \draw[step=0.9] (0,0) grid (4.5,3.6);
+%         \node at (-0.35,0.45) {1};
+%         \node at (-0.35,1.35) {2};
+%         \node at (-0.35,2.25) {3};
+%         \node at (-0.35,3.15) {4};
+%         \node at (0.45,-0.4) {1};
+%         \node at (1.35,-0.4) {2};
+%         \node at (2.25,-0.4) {3};
+%         \node at (3.15,-0.4) {4};
+%         \node at (4.05,-0.4) {5};
+%         \draw[line width=2.2pt] (0.45,0.45) -- (4.05,0.45) -- (4.05,3.15) -- (0.45,3.15) -- (0.45,1.35) -- (3.15,1.35) -- (3.15,2.25) -- (1.35,2.25);
+%         \fill (0.45,0.45) circle (0.1);
+%         \fill (1.35,2.25) circle (0.1);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/96fb5910465a923a433d0075edeebfa0.png
+% Kunci: 4025 (the path ends at row 1006, column 3019) (computed; no answer key in the source folder)

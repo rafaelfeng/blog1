@@ -1,0 +1,41 @@
+% === Soal 11 | Topik: kombinatorika | Tipe: fillinblank ===
+The diagram below shows a hexagonal room. Its floor is covered with 19 numbered rugs of four different colours. Two rugs with a common segment along their borders must have different colours. Only two colours are used in the middle layer, and at most one rug in the outer layer has the same colour as the central rug. Two colouring patterns are different if the colour of at least one rug has changed. How many different colouring patterns are there?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.54cm, y=0.54cm, line width=0.8pt]
+%         \draw (0,1) -- (0.866,0.5) -- (0.866,-0.5) -- (0,-1) -- (-0.866,-0.5) -- (-0.866,0.5) -- cycle;
+%         \foreach \a in {0,60,120,180,240,300} {
+%             \draw[shift={({1.732*cos(\a)},{1.732*sin(\a)})}] (0,1) -- (0.866,0.5) -- (0.866,-0.5) -- (0,-1) -- (-0.866,-0.5) -- (-0.866,0.5) -- cycle;
+%         }
+%         \draw (0,3.9) -- (3.378,1.95) -- (3.378,-1.95) -- (0,-3.9) -- (-3.378,-1.95) -- (-3.378,1.95) -- cycle;
+%         \foreach \a in {30,90,150,210,270,330} {
+%             \draw ({2*cos(\a)},{2*sin(\a)}) -- ({3.9*cos(\a)},{3.9*sin(\a)});
+%         }
+%         \draw (2.598,0) -- (3.378,0);
+%         \draw (1.299,2.25) -- (1.689,2.925);
+%         \draw (-1.299,2.25) -- (-1.689,2.925);
+%         \draw (-2.598,0) -- (-3.378,0);
+%         \draw (-1.299,-2.25) -- (-1.689,-2.925);
+%         \draw (1.299,-2.25) -- (1.689,-2.925);
+%         \node at (0,0) {19};
+%         \node at (-0.866,1.5) {16};
+%         \node at (0.866,1.5) {15};
+%         \node at (1.732,0) {14};
+%         \node at (0.866,-1.5) {13};
+%         \node at (-0.866,-1.5) {18};
+%         \node at (-1.732,0) {17};
+%         \node at (-0.776,2.898) {7};
+%         \node at (0.776,2.898) {6};
+%         \node at (2.121,2.121) {5};
+%         \node at (2.898,0.776) {4};
+%         \node at (2.898,-0.776) {3};
+%         \node at (2.121,-2.121) {2};
+%         \node at (0.776,-2.898) {1};
+%         \node at (-0.776,-2.898) {12};
+%         \node at (-2.121,-2.121) {11};
+%         \node at (-2.898,-0.776) {10};
+%         \node at (-2.898,0.776) {9};
+%         \node at (-2.121,2.121) {8};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/6888457deff43137d6ed98a67792d070.png
+% Kunci: 2064

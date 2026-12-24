@@ -1,0 +1,30 @@
+% === Soal 6 | Topik: geometri | Tipe: fillinblank ===
+The diagram below shows a square $MNPQ$ inside a rectangle $ABCD$ where $AB-BC=7$ cm. The sides of the rectangle are parallel to the sides of the square. If the total area of $ABNM$ and $CDQP$ is $123\text{ cm}^2$ and the total area of $ADQM$ and $BCPN$ is $312\text{ cm}^2$, what is the area of $MNPQ$ in $\text{cm}^2$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.9]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (7,0);
+%         \coordinate (C) at (7,5);
+%         \coordinate (D) at (0,5);
+%         \coordinate (M) at (2,0.5);
+%         \coordinate (N) at (6,0.5);
+%         \coordinate (P) at (6,4.5);
+%         \coordinate (Q) at (2,4.5);
+%         \draw (A) rectangle (C);
+%         \draw (M) rectangle (P);
+%         \draw (A) -- (M);
+%         \draw (B) -- (N);
+%         \draw (C) -- (P);
+%         \draw (D) -- (Q);
+%         \node[below left] at (A) {$A$};
+%         \node[below right] at (B) {$B$};
+%         \node[above right] at (C) {$C$};
+%         \node[above left] at (D) {$D$};
+%         \node[above left] at (M) {$M$};
+%         \node[above left] at (N) {$N$};
+%         \node[below left] at (P) {$P$};
+%         \node[below left] at (Q) {$Q$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/b008e3185a4dfd9a278b68e34b0cfa1c.png
+% Kunci: 729 (computed; no answer key in the source folder)

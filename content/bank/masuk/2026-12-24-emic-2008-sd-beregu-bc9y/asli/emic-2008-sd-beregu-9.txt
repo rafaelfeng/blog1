@@ -1,0 +1,23 @@
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+Place the numbers 0 through 9 in the circles in the diagram below without repetitions, so that for each of the six small triangles which are pointing up (shaded triangles), the sum of the numbers in its vertices is the same.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=1.7cm, y=1.7cm, line width=0.5pt]
+%         \fill[gray!25] (0,0) -- (-0.5,-0.866) -- (0.5,-0.866) -- cycle;
+%         \fill[gray!25] (-0.5,-0.866) -- (-1,-1.732) -- (0,-1.732) -- cycle;
+%         \fill[gray!25] (0.5,-0.866) -- (0,-1.732) -- (1,-1.732) -- cycle;
+%         \fill[gray!25] (-1,-1.732) -- (-1.5,-2.598) -- (-0.5,-2.598) -- cycle;
+%         \fill[gray!25] (0,-1.732) -- (-0.5,-2.598) -- (0.5,-2.598) -- cycle;
+%         \fill[gray!25] (1,-1.732) -- (0.5,-2.598) -- (1.5,-2.598) -- cycle;
+%         \draw (0,0) -- (-0.5,-0.866) -- (0.5,-0.866) -- cycle;
+%         \draw (-0.5,-0.866) -- (-1,-1.732) -- (0,-1.732) -- cycle;
+%         \draw (0.5,-0.866) -- (0,-1.732) -- (1,-1.732) -- cycle;
+%         \draw (-1,-1.732) -- (-1.5,-2.598) -- (-0.5,-2.598) -- cycle;
+%         \draw (0,-1.732) -- (-0.5,-2.598) -- (0.5,-2.598) -- cycle;
+%         \draw (1,-1.732) -- (0.5,-2.598) -- (1.5,-2.598) -- cycle;
+%         \foreach \p in {(0,0),(-0.5,-0.866),(0.5,-0.866),(-1,-1.732),(0,-1.732),(1,-1.732),(-1.5,-2.598),(-0.5,-2.598),(0.5,-2.598),(1.5,-2.598)} {
+%             \filldraw[fill=white] \p circle (0.246);
+%         }
+%     \end{tikzpicture}
+% images: /uploads/diagrams/b98054dce79b62dfcbd40d3ecd41536d.png
+% Kunci: for example, rows from the top: 0 / 9 5 / 2 3 6 / 8 4 7 1 (every shaded triangle sums to 14)

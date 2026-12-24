@@ -1,0 +1,32 @@
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+Ann and Bob are playing a game where they take turns moving a counter on a grid. Ann goes first. The goal is to move the counter to the bottom left corner. In a single move, a player must perform exactly one of the following two actions:
+\begin{itemize}
+    \item Move the counter one or more cells to the left.
+    \item Move the counter one or more cells down.
+\end{itemize}
+However, the counter cannot be moved onto or across a shaded cell. Ann has a ``winning cell'' if, when the game starts with the counter on that cell and Ann and Bob both play optimally, Ann has a winning strategy. Otherwise, the cell is known as a ``losing cell''. For example, in the diagram below, cell $L$ is a losing cell for Ann since her only option is to move the counter down 1 cell, after which Bob can win by moving the counter 3 cells to the left. Cell $W$ is a winning cell for Ann because Ann can move the counter 1 cell to the left, causing Bob to move the counter down 1 cell. Ann can then win by moving the counter 3 cells to the left.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.7]
+%         \fill[gray!60] (2,1) rectangle (3,2);
+%         \draw (0,0) grid (5,3);
+%         \node at (3.5,1.5) {L};
+%         \node at (4.5,1.5) {W};
+%         \draw[line width=1.5pt] (0.25,0.15) -- (0.25,0.85);
+%         \draw (0.25,0.8) .. controls (0.4,0.75) and (0.5,0.85) .. (0.7,0.8) -- (0.7,0.55) .. controls (0.5,0.6) and (0.4,0.5) .. (0.25,0.55);
+%     \end{tikzpicture}
+
+In the $8\times8$ grid below, how many winning cells does Ann have?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.6]
+%         \foreach \x/\y in {4/7,5/7,1/6,2/6,1/5,6/5,7/5,3/4,4/4,6/4,1/3,4/3,6/3,1/2,6/2,1/1,3/1} {
+%             \fill[gray!60] (\x,\y) rectangle (\x+1,\y+1);
+%         }
+%         \draw (0,0) grid (8,8);
+%         \draw[line width=1.5pt] (0.25,0.15) -- (0.25,0.85);
+%         \draw (0.25,0.8) .. controls (0.4,0.75) and (0.5,0.85) .. (0.7,0.8) -- (0.7,0.55) .. controls (0.5,0.6) and (0.4,0.5) .. (0.25,0.55);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/c50348ad1a32ba447124b21de46afb5c.png
+% images: /uploads/diagrams/90fe3555369d97e297c3dc294052be41.png
+% Kunci: 36

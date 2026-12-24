@@ -1,0 +1,181 @@
+% Judul  : EMIC 2026 Team Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2026-team-contest-7gqqwn
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: geometri | Tipe: fillinblank ===
+As shown in Figure 1, there are three different slopes which are formed from three mutually tangent circular arcs: a quarter circle of radius 21 cm, followed by a quarter circle of radius 35 cm, followed by a semicircle of radius 21 cm. As shown in Figure 2, a disk of radius 7 cm rolls along the slope from the left endpoint to the right endpoint, without slipping and always remaining tangent to the slope. What is the total area, in $\text{cm}^2$, of the region covered by the disk as it rolls along the slope? (Note: Take $\pi=\frac{22}{7}$)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.35]
+%         \filldraw[fill=gray!60,draw=black,line width=0.6pt] (0,0) -- (0,13)
+%             arc [start angle=180, end angle=270, radius=3]
+%             arc [start angle=90, end angle=0, radius=5]
+%             arc [start angle=180, end angle=360, radius=3]
+%             -- (14,0) -- cycle;
+%         \draw[line width=1.2pt] (0,13)
+%             arc [start angle=180, end angle=270, radius=3]
+%             arc [start angle=90, end angle=0, radius=5]
+%             arc [start angle=180, end angle=360, radius=3];
+%         \draw[dashed] (3,13) circle [radius=3];
+%         \draw[dashed] (3,5) circle [radius=5];
+%         \draw[dashed] (11,5) circle [radius=3];
+%         \draw[dashed] (0,13) -- (6,13);
+%         \draw[dashed] (3,16) -- (3,0);
+%         \draw[dashed] (-2,5) -- (14.5,5);
+%         \draw[dashed] (11,8) -- (11,2);
+%         \node at (6.5,-1.5) {Figure 1};
+%         \begin{scope}[shift={(19,0)}]
+%             \filldraw[fill=gray!60,draw=black,line width=0.6pt] (0,0) -- (0,13)
+%                 arc [start angle=180, end angle=270, radius=3]
+%                 arc [start angle=90, end angle=0, radius=5]
+%                 arc [start angle=180, end angle=360, radius=3]
+%                 -- (14,0) -- cycle;
+%             \draw[line width=1.2pt] (0,13)
+%                 arc [start angle=180, end angle=270, radius=3]
+%                 arc [start angle=90, end angle=0, radius=5]
+%                 arc [start angle=180, end angle=360, radius=3];
+%             \fill (0.5,13.7) circle [radius=1];
+%             \draw[dotted,line width=0.8pt] (1.9,11.3) circle [radius=1];
+%             \draw[dotted,line width=0.8pt] (7.2,9.2) circle [radius=1];
+%             \draw[dotted,line width=0.8pt] (8.9,6.0) circle [radius=1];
+%             \draw[dotted,line width=0.8pt] (11.7,3.1) circle [radius=1];
+%             \fill (13.5,5.8) circle [radius=1];
+%             \draw[->,>=stealth,shorten >=0.38cm,shorten <=0.38cm] (0.5,13.7) -- (1.9,11.3);
+%             \draw[->,>=stealth,shorten >=0.38cm,shorten <=0.38cm] (1.9,11.3) -- (7.2,9.2);
+%             \draw[->,>=stealth,shorten >=0.38cm,shorten <=0.38cm] (7.2,9.2) -- (8.9,6.0);
+%             \draw[->,>=stealth,shorten >=0.38cm,shorten <=0.38cm] (8.9,6.0) -- (11.7,3.1);
+%             \draw[->,>=stealth,shorten >=0.38cm,shorten <=0.38cm] (11.7,3.1) -- (13.5,5.8);
+%             \node[anchor=south west] at (-1.2,14.6) {starting positions};
+%             \node[anchor=south] at (12.8,7.0) {ending positions};
+%             \node at (7,-1.5) {Figure 2};
+%         \end{scope}
+%     \end{tikzpicture}
+% images: /uploads/diagrams/2f03a54c6da407ec7009a73a30937581.png
+% Kunci: 2002
+
+% === Soal 2 | Topik: teori-bilangan | Tipe: fillinblank ===
+What is the smallest prime number $p$ such that $p^3+3p^2$ has exactly 18 positive divisors?
+% Kunci: 17
+
+% === Soal 3 | Topik: teori-bilangan | Tipe: fillinblank ===
+Alex begins by writing down the number 100 on a piece of paper. Starting from the second number onward, each number written on the paper is the sum of the previous number and its largest prime factor. For example, the second number is $100+5=105$ since the largest prime factor of 100 is 5, and the third number is $105+7=112$ since the largest prime factor of 105 is 7. What is the smallest possible number written by Alex that is greater than or equal to 2026?
+% Kunci: 2068
+
+% === Soal 4 | Topik: kombinatorika | Tipe: fillinblank ===
+A palindrome is a word that is spelled the same forwards and backwards. When using the letters from the word NAADAM, nine different palindromes can be formed, which are:
+
+A, D, M, N, AA, AAA, ADA, AMA, ANA.
+
+How many different palindromes can be formed by using the 11 letters of MONGOLIA IMC?
+% Kunci: 110
+
+% === Soal 5 | Topik: geometri | Tipe: fillinblank ===
+As shown in the diagram below, the area of rectangle $ABCD$ is $408\text{ cm}^2$. Points $M$ and $N$ lie on side $CD$, such that $DN:NM:MC=2:3:1$. Points $P$ and $Q$ are the midpoints of sides $BC$ and $AD$, respectively. If the areas of the four shaded regions are $a$, $b$, $c$ and $d$ $\text{cm}^2$, respectively, what is the value of $(a+d)-(b+c)$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.9]
+%         \coordinate (D) at (0,3);
+%         \coordinate (C) at (6,3);
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (6,0);
+%         \coordinate (N) at (2,3);
+%         \coordinate (M) at (5,3);
+%         \coordinate (Q) at (0,1.5);
+%         \coordinate (P) at (6,1.5);
+%         \path[name path=NB] (N) -- (B);
+%         \path[name path=MA] (M) -- (A);
+%         \path[name path=QB] (Q) -- (B);
+%         \path[name path=PA] (P) -- (A);
+%         \path[name intersections={of=NB and MA, by=Xup}];
+%         \path[name intersections={of=MA and QB, by=L}];
+%         \path[name intersections={of=NB and PA, by=R}];
+%         \path[name intersections={of=QB and PA, by=Xlow}];
+%         \draw (A) rectangle (C);
+%         \fill[gray!60,draw=black,line width=0.6pt] (N) -- (Xup) -- (L) -- (Q) -- cycle;
+%         \fill[gray!60,draw=black,line width=0.6pt] (M) -- (Xup) -- (R) -- (P) -- cycle;
+%         \fill[gray!60,draw=black,line width=0.6pt] (A) -- (L) -- (Xlow) -- cycle;
+%         \fill[gray!60,draw=black,line width=0.6pt] (B) -- (R) -- (Xlow) -- cycle;
+%         \draw (N) -- (Q);
+%         \draw (N) -- (B);
+%         \draw (M) -- (P);
+%         \draw (M) -- (A);
+%         \draw (Q) -- (B);
+%         \draw (P) -- (A);
+%         \node[above left] at (D) {$D$};
+%         \node[above] at (N) {$N$};
+%         \node[above] at (M) {$M$};
+%         \node[above right] at (C) {$C$};
+%         \node[left] at (Q) {$Q$};
+%         \node[right] at (P) {$P$};
+%         \node[below left] at (A) {$A$};
+%         \node[below right] at (B) {$B$};
+%         \node at (1.7,1.9) {$a$};
+%         \node at (4.7,1.9) {$b$};
+%         \node at (1.6,0.62) {$c$};
+%         \node at (4.5,0.62) {$d$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/055f4333e477d93fe2c930597eb62f37.png
+% Kunci: 17
+
+% === Soal 6 | Topik: teori-bilangan | Tipe: fillinblank ===
+Let $A$, $B$, $C$ and $D$ be four distinct positive integers such that
+\[\frac1A+\frac1B+\frac1C+\frac1D=\frac{21}{22}.\]
+What are all possible values of $A+B+C+D$?
+% Kunci: 49, 113 and 231
+
+% === Soal 7 | Topik: kombinatorika | Tipe: fillinblank ===
+Place the digits 1, 2, 3, 4, 5, 6, 7, 8, 9 into each of the nine squares shown in the diagram below, using each digit exactly once. The digit in each shaded square must be at least 3 greater than the digit in every square sharing a side with it. For example, if a shaded square contains the digit 9, all squares sharing a side with it may contain any of the digits 1, 2, 3, 4, 5 or 6 but not 7 or 8. In how many ways can the digits be placed in the diagram?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.7]
+%     \foreach \x in {1,3,5} { \fill[gray!50] (\x,0) rectangle (\x+1,1); }
+%     \draw (0,0) grid (7,1);
+%     \draw (5,1) rectangle (6,2) (1,-1) rectangle (2,0);
+% \end{tikzpicture}
+% images: /uploads/diagrams/43356725ae34c3d70de087148e70be33.png
+% Kunci: 480
+
+% === Soal 8 | Topik: geometri | Tipe: fillinblank ===
+As shown in the diagram below, triangle $ABC$ is acute and $AH$ is the altitude from $A$ to side $BC$. Point $D$ lies on segment $AH$, where $\angle DBA=\angle DAC=20^\circ$ and $\angle DBC=10^\circ$. What is the measure, in degrees, of $\angle DCB$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1.5]
+%     \coordinate (B) at (0,0);
+%     \coordinate (C) at (4,0);
+%     \coordinate (A) at (3.305,1.908);
+%     \coordinate (H) at (3.305,0);
+%     \coordinate (D) at (3.305,0.583);
+%     \draw (A) -- (B) -- (C) -- cycle;
+%     \draw (A) -- (H) (B) -- (D) -- (C);
+%     \draw (3.305,0.12) -- (3.425,0.12) -- (3.425,0);
+%     \node[above] at (A) {$A$};
+%     \node[left] at (B) {$B$};
+%     \node[right] at (C) {$C$};
+%     \node[below] at (H) {$H$};
+%     \node[above left] at (D) {$D$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/06b8569e88bc9cabf84b823dc248f16c.png
+% Kunci: 40
+
+% === Soal 9 | Topik: aljabar | Tipe: fillinblank ===
+A Mongolian yak herdsman manages two different grazing areas: Pasture A and Pasture B. In each pasture, the grass grows at a constant daily rate, although the growth rates may differ between the two pastures. Each yak consumes grass at the same constant rate. Through years of experience, the herdsman has made the following observations.
+
+For Pasture A:
+\begin{itemize}
+    \item 29 yaks can completely consume all the grass in exactly 7 days,
+    \item 17 yaks can completely consume all the grass in exactly 28 days.
+\end{itemize}
+For Pasture B:
+\begin{itemize}
+    \item 41 yaks can completely consume all the grass in exactly 6 days,
+    \item 21 yaks can completely consume all the grass in exactly 26 days.
+\end{itemize}
+The herdsman currently owns 32 yaks, all of which must graze every day. On any given day, he may divide the yaks between the two pastures in any way he chooses, and the allocation of yaks may vary from day to day. What is the maximum number of days the 32 yaks can continue grazing before the grass in both pastures is completely consumed?
+% Kunci: 67
+
+% === Soal 10 | Topik: kombinatorika | Tipe: fillinblank ===
+In a $3\times3$ grid, at least one cell is to be shaded. In how many ways can the grid be shaded such that no two shaded cells have a common side? (Note: Shaded cells are allowed to meet at corners.)
+% Kunci: 62

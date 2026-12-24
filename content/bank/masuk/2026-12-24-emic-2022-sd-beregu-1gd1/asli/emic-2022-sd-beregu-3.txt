@@ -1,0 +1,62 @@
+% === Soal 3 | Topik: kombinatorika | Tipe: fillinblank ===
+Fill up the infinite grid with the numbers $1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, \ldots$ (numbers from 1 to 7, repeatedly) in a counterclockwise spiral-like manner starting at the shaded cell as shown in the diagram below. Which number is written in the cell that is located 2022 cells below the shaded cell?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.7cm, y=-0.7cm]
+%         \fill[gray!25] (4,4) rectangle (5,5);
+%         \draw[line width=0.4pt] (0,0) grid (9,9);
+%         \draw[line width=1.6pt] (0,0) rectangle (9,9);
+%         \draw[line width=1.6pt] (9,8) -- (1,8) -- (1,1) -- (8,1) -- (8,7) -- (2,7) -- (2,2) -- (7,2) -- (7,6) -- (3,6) -- (3,3) -- (6,3) -- (6,5) -- (4,5) -- (4,4) -- (5,4);
+%         \node at (1.5,1.5) {2};
+%         \node at (2.5,1.5) {1};
+%         \node at (3.5,1.5) {7};
+%         \node at (4.5,1.5) {6};
+%         \node at (5.5,1.5) {5};
+%         \node at (6.5,1.5) {4};
+%         \node at (7.5,1.5) {3};
+%         \node at (1.5,2.5) {3};
+%         \node at (2.5,2.5) {3};
+%         \node at (3.5,2.5) {2};
+%         \node at (4.5,2.5) {1};
+%         \node at (5.5,2.5) {7};
+%         \node at (6.5,2.5) {6};
+%         \node at (7.5,2.5) {2};
+%         \node at (1.5,3.5) {4};
+%         \node at (2.5,3.5) {4};
+%         \node at (3.5,3.5) {5};
+%         \node at (4.5,3.5) {4};
+%         \node at (5.5,3.5) {3};
+%         \node at (6.5,3.5) {5};
+%         \node at (7.5,3.5) {1};
+%         \node at (1.5,4.5) {5};
+%         \node at (2.5,4.5) {5};
+%         \node at (3.5,4.5) {6};
+%         \node at (4.5,4.5) {1};
+%         \node at (5.5,4.5) {2};
+%         \node at (6.5,4.5) {4};
+%         \node at (7.5,4.5) {7};
+%         \node at (1.5,5.5) {6};
+%         \node at (2.5,5.5) {6};
+%         \node at (3.5,5.5) {7};
+%         \node at (4.5,5.5) {1};
+%         \node at (5.5,5.5) {2};
+%         \node at (6.5,5.5) {3};
+%         \node at (7.5,5.5) {6};
+%         \node at (1.5,6.5) {7};
+%         \node at (2.5,6.5) {7};
+%         \node at (3.5,6.5) {1};
+%         \node at (4.5,6.5) {2};
+%         \node at (5.5,6.5) {3};
+%         \node at (6.5,6.5) {4};
+%         \node at (7.5,6.5) {5};
+%         \node at (1.5,7.5) {1};
+%         \node at (2.5,7.5) {2};
+%         \node at (3.5,7.5) {3};
+%         \node at (4.5,7.5) {4};
+%         \node at (5.5,7.5) {5};
+%         \node at (6.5,7.5) {6};
+%         \node at (7.5,7.5) {7};
+%         \node at (8.5,7.5) {...};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/726807973b0a0c96507df15af000bfbe.png
+% Kunci: 2

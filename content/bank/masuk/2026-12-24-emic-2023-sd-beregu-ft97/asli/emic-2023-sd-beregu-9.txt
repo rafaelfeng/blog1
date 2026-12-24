@@ -1,0 +1,34 @@
+% === Soal 9 | Topik: aljabar | Tipe: fillinblank ===
+A wizard paints in grey four squares of an infinite grid table, as shown in the diagram below on the left (start). Then he casts a spell so that, at every second, each square that has at least one common side with those grey squares becomes also grey. For example, after 1 second, there will be 18 grey squares as shown in the diagram below on the right. What is the number of grey squares after 60 seconds?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.5cm, y=-0.5cm]
+%         \fill[gray!35] (2,2) rectangle (3,3);
+%         \fill[gray!35] (4,2) rectangle (5,3);
+%         \fill[gray!35] (2,5) rectangle (3,6);
+%         \fill[gray!35] (4,5) rectangle (5,6);
+%         \fill[gray!35] (16.636,1) rectangle (17.636,2);
+%         \fill[gray!35] (18.636,1) rectangle (19.636,2);
+%         \fill[gray!35] (15.636,2) rectangle (16.636,3);
+%         \fill[gray!35] (16.636,2) rectangle (17.636,3);
+%         \fill[gray!35] (17.636,2) rectangle (18.636,3);
+%         \fill[gray!35] (18.636,2) rectangle (19.636,3);
+%         \fill[gray!35] (19.636,2) rectangle (20.636,3);
+%         \fill[gray!35] (16.636,3) rectangle (17.636,4);
+%         \fill[gray!35] (18.636,3) rectangle (19.636,4);
+%         \fill[gray!35] (16.636,4) rectangle (17.636,5);
+%         \fill[gray!35] (18.636,4) rectangle (19.636,5);
+%         \fill[gray!35] (15.636,5) rectangle (16.636,6);
+%         \fill[gray!35] (16.636,5) rectangle (17.636,6);
+%         \fill[gray!35] (17.636,5) rectangle (18.636,6);
+%         \fill[gray!35] (18.636,5) rectangle (19.636,6);
+%         \fill[gray!35] (19.636,5) rectangle (20.636,6);
+%         \fill[gray!35] (16.636,6) rectangle (17.636,7);
+%         \fill[gray!35] (18.636,6) rectangle (19.636,7);
+%         \draw[line width=0.5pt, step=0.5cm] (0,0) grid (8,8);
+%         \draw[line width=0.5pt, step=0.5cm] (14.636,0) grid (22.636,8);
+%         \filldraw[line width=0.7pt, fill=white] (9.77,3.32) -- (11.19,3.32) -- (11.19,3.14) -- (12.04,3.5) -- (11.19,3.86) -- (11.19,3.68) -- (9.77,3.68) -- cycle;
+%         \node at (11.33,5.1) {After 1 second};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/25d3d503b3f53bdb2ddf35cbc9811ab8.png
+% Kunci: 7926

@@ -1,0 +1,25 @@
+% === Soal 9 | Topik: geometri | Tipe: fillinblank ===
+There are five parallel horizontal dashed lines and the distance between two adjacent dashed lines is 8 cm, as shown in the diagram below. If the length of the segment on the middle dashed line is 10 cm, what is the area, in $\text{cm}^2$, of the shaded region?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.09cm,y=0.09cm]
+%         \foreach \px in {-25,-15,-5,5,15,25} {
+%             \fill[gray!25] (\px,16) -- (-5,0) -- (5,0) -- cycle;
+%             \fill[gray!25] (\px,-16) -- (-5,0) -- (5,0) -- cycle;
+%         }
+%         \foreach \px in {-25,-15,-5,5,15,25} {
+%             \draw (\px,16) -- (-5,0) -- (5,0) -- cycle;
+%             \draw (\px,-16) -- (-5,0) -- (5,0) -- cycle;
+%         }
+%         \foreach \yy in {-16,-8,0,8,16} {
+%             \draw[dashed] (-37,\yy) -- (37,\yy);
+%         }
+%         \draw (-5,0) -- (5,0);
+%         \node[above] at (0,0) {10};
+%         \foreach \yy in {-12,-4,4,12} {
+%             \draw[<->] (33.3,{\yy-4}) -- (33.3,{\yy+4});
+%             \node[right] at (33.3,\yy) {8};
+%         }
+%     \end{tikzpicture}
+% images: /uploads/diagrams/f22f270390893dbe3b97bec6b26e9d63.png
+% Kunci: 560

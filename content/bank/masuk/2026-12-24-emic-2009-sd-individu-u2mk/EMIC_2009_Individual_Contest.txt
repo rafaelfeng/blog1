@@ -1,0 +1,154 @@
+% Judul  : EMIC 2009 Individual Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2009-individual-contest-ran4ub
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 15
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Tipe: fillinblank ===
+Find the smallest positive integer whose product after multiplication by 543 ends in 2009.
+% Kunci: 4663
+
+% === Soal 2 | Topik: teori-bilangan | Tipe: fillinblank ===
+Linda was delighted on her tenth birthday, 13 July 1991 (13/7/91), when she realized that the product of the day of the month together with the month in the year was equal to the year in the century: $13\times7=91$. She started thinking about other occasions in the century when such an event might occur, and imagine her surprise when she realized that the numbers in her two younger brothers' tenth birthdays would also have a similar relationship. Given that the birthdays of the two boys are on consecutive days, when was Linda's youngest brother born?
+% Kunci: 24/4/1986
+
+% === Soal 3 | Topik: teori-bilangan | Tipe: fillinblank ===
+Philip arranged the numbers $1, 2, 3, \ldots, 11, 12$ into six pairs so that the sum of the numbers in any pair is prime and no two of these primes are equal. Find the largest of these primes.
+% Kunci: 23
+
+% === Soal 4 | Topik: geometri | Tipe: fillinblank ===
+In the figure, $\frac34$ of the larger square is shaded and $\frac57$ of the smaller square is shaded. What is the ratio of the shaded area of the larger square to the shaded area of the smaller square?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.016cm, y=-0.016cm, line width=0.8pt]
+%         \fill[gray!25] (111,8) rectangle (333,230);
+%         \fill[gray!25] (123,100) -- (232,215) -- (118,324) -- (9,209) -- cycle;
+%         \fill[white] (123,100) -- (232,215) -- (216,230) -- (111,230) -- (111,111.5) -- cycle;
+%         \draw (111,8) rectangle (333,230);
+%         \draw (123,100) -- (232,215) -- (118,324) -- (9,209) -- cycle;
+%     \end{tikzpicture}
+% images: /uploads/diagrams/9e608621fa65c8469fc174ea03b14c14.png
+% Kunci: 6:5
+
+% === Soal 5 | Topik: teori-bilangan | Tipe: fillinblank ===
+Observe the sequence $1, 1, 2, 3, 5, 8, 13, \ldots$. Starting from the third number, each number is the sum of the two previous numbers. What is the remainder when the 2009th number in this sequence is divided by 8?
+% Kunci: 5
+
+% === Soal 6 | Topik: teori-bilangan | Tipe: fillinblank ===
+Ampang Street has no more than 15 houses, numbered 1, 2, 3 and so on. Mrs.\ Lau lives in one of the houses, but not in the first house. The product of all the house numbers before Mrs.\ Lau's house is the same as that of the house numbers after her house. How many houses are on Ampang Street?
+% Kunci: 10
+
+% === Soal 7 | Topik: geometri | Tipe: fillinblank ===
+In the given figure, $ABC$ is a right-angled triangle, where $\angle B=90^\circ$, $BC=42$ cm and $AB=56$ cm. A semicircle with $AC$ as a diameter and a quarter circle with $BC$ as radius are drawn. Find the area of the shaded portion, in $\text{cm}^2$. (Use $\pi=\frac{22}{7}$)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.11cm, y=0.11cm, line width=0.7pt]
+%         \fill[gray!25] (0,56) arc (126.87:-53.13:35) -- cycle;
+%         \fill[white] (0,42) arc (90:0:42) -- (0,0) -- cycle;
+%         \draw (0,0) -- (0,56) -- (42,0) -- cycle;
+%         \draw (0,56) arc (126.87:-53.13:35);
+%         \draw (0,42) arc (90:0:42);
+%         \draw (0,0) -- (4,0) -- (4,4) -- (0,4);
+%         \node[left] at (0,56) {$A$};
+%         \node[below left] at (0,0) {$B$};
+%         \node[below right] at (42,0) {$C$};
+%         \node[left] at (0,42) {$D$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/df7c37ad2b567aa78f8a87b8b0fa2c2f.png
+% Kunci: 1715
+
+% === Soal 8 | Topik: teori-bilangan | Tipe: fillinblank ===
+A number consists of three different digits. If the difference between the largest and the smallest numbers obtained by rearranging these three digits is equal to the original number, what is the original three-digit number?
+% Kunci: 495
+
+% === Soal 9 | Topik: teori-bilangan | Tipe: fillinblank ===
+The last 3 digits of some perfect squares are the same and non-zero. What is the smallest possible value of such a perfect square?
+% Kunci: 1444
+
+% === Soal 10 | Topik: lainnya | Tipe: fillinblank ===
+Lynn is walking from town $A$ to town $B$, and Mike is riding a bike from town $B$ to town $A$ along the same road. They started out at the same time and met 1 hour after. When Mike reaches town $A$, he turns around immediately. Forty minutes after they first met, he catches up with Lynn, still on her way to town $B$. When Mike reaches town $B$, he turns around immediately. Find the ratio of the distances between their third meeting point and the towns $A$ and $B$.
+% Kunci: 3:2
+
+% === Soal 11 | Topik: geometri | Tipe: fillinblank ===
+The figure shows the net of a polyhedron. How many edges does this polyhedron have?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.016cm, y=-0.016cm, line width=0.8pt]
+%         \draw (86,8) -- (86,290);
+%         \draw (180,8) -- (180,245);
+%         \draw (86,8) -- (180,8);
+%         \draw (86,102) -- (275,102);
+%         \draw (86,196) -- (229,196);
+%         \draw (86,290) -- (135,290);
+%         \draw (275,102) -- (275,151);
+%         \draw (275,151) -- (229,196);
+%         \draw (180,245) -- (135,290);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/31e7fbc3b99e8622ce288ea57f00063f.png
+% Kunci: 15
+
+% === Soal 12 | Topik: geometri | Tipe: fillinblank ===
+In the figure, the centres of the five circles, of the same radius 1 cm, are the vertices of the triangles. What is the total area, in $\text{cm}^2$, of the shaded regions? (Use $\pi=\frac{22}{7}$)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.011cm, y=0.011cm, line width=0.7pt]
+%         \fill[gray!25] (298,-59) circle (51);
+%         \fill[white] (298,-59) -- +(244.1:51) arc (244.1:296.7:51) -- cycle;
+%         \fill[white] (60,-179) circle (51);
+%         \fill[gray!25] (60,-179) -- +(-40:51) arc (-40:-0.9:51) -- cycle;
+%         \fill[white] (501,-186) circle (51);
+%         \fill[gray!25] (501,-186) -- +(179.1:51) arc (179.1:240.4:51) -- cycle;
+%         \fill[white] (187.5,-286) circle (51);
+%         \fill[gray!25] (187.5,-286) -- +(64.1:51) arc (64.1:140:51) -- cycle;
+%         \fill[white] (427,-316) circle (51);
+%         \fill[gray!25] (427,-316) -- +(60.4:51) arc (60.4:116.7:51) -- cycle;
+%         \draw (298,-59) -- (187.5,-286);
+%         \draw (298,-59) -- (427,-316);
+%         \draw (60,-179) -- (501,-186);
+%         \draw (60,-179) -- (187.5,-286);
+%         \draw (501,-186) -- (427,-316);
+%         \draw (298,-59) circle (51);
+%         \draw (60,-179) circle (51);
+%         \draw (501,-186) circle (51);
+%         \draw (187.5,-286) circle (51);
+%         \draw (427,-316) circle (51);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/6465f6236c5a3c371edcb349eee12c19.png
+% Kunci: 3\frac{3}{7}
+
+% === Soal 13 | Topik: kombinatorika | Tipe: fillinblank ===
+There are 10 steps from the ground level to the top of a platform. The 6th step is under repair and can only be crossed over but not stepped on. Michael walks up the steps with one or two steps only at a time. How many different ways can he use to walk up to the top of the platform?
+% Kunci: 24
+
+% === Soal 14 | Topik: teori-bilangan | Tipe: fillinblank ===
+For four different positive integers $a$, $b$, $c$ and $d$, where $a<b<c<d$, if the product $(d-c)\times(c-b)\times(b-a)$ is divisible by 2009, then we call this group of four integers a ``friendly group''. How many ``friendly groups'' are there from 1 to 60?
+% Kunci: 15
+
+% === Soal 15 | Topik: kombinatorika | Tipe: fillinblank ===
+The figure shows five circles $A$, $B$, $C$, $D$ and $E$. They are to be painted, each in one colour. Two circles joined by a line segment must have different colours. If five colours are available, how many different ways of painting are there?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.011cm, y=-0.011cm, line width=0.8pt]
+%         \draw (218,50) -- (53,185);
+%         \draw (218,50) -- (131,365);
+%         \draw (218,50) -- (307,365);
+%         \draw (218,50) -- (385,185);
+%         \draw (53,185) -- (131,365);
+%         \draw (53,185) -- (307,365);
+%         \draw (131,365) -- (307,365);
+%         \draw (131,365) -- (385,185);
+%         \draw (307,365) -- (385,185);
+%         \filldraw[fill=white] (218,50) circle (42);
+%         \filldraw[fill=white] (53,185) circle (42);
+%         \filldraw[fill=white] (131,365) circle (42);
+%         \filldraw[fill=white] (307,365) circle (42);
+%         \filldraw[fill=white] (385,185) circle (42);
+%         \node at (218,50) {$A$};
+%         \node at (53,185) {$B$};
+%         \node at (131,365) {$C$};
+%         \node at (307,365) {$D$};
+%         \node at (385,185) {$E$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/47fe6fb55ffb12cdd2f2f852c1fbb875.png
+% Kunci: 240

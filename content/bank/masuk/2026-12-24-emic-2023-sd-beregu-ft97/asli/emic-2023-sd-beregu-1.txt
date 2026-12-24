@@ -1,0 +1,16 @@
+% === Soal 1 | Topik: kombinatorika | Tipe: fillinblank ===
+Given a regular hexagon, we construct all possible triangles from its vertices. We find that:
+\begin{itemize}
+    \item There are $L$ possible acute triangles.
+    \item There are $M$ possible right triangles.
+    \item There are $N$ possible obtuse triangles.
+\end{itemize}
+Triangles are considered distinct if they have at least one different vertex, even if the triangles are congruent. What is the value of $L\times M\times N$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1]
+%     \foreach \l/\a in {A/120,B/60,C/0,D/-60,E/-120,F/180} { \coordinate (\l) at (\a:1.2); \node at (\a:1.5) {$\l$}; }
+%     \draw (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+% \end{tikzpicture}
+% images: /uploads/diagrams/60806710ee42bb8750e4d7c6a43b7aef.png
+% Kunci: 144

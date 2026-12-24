@@ -1,0 +1,32 @@
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+The numbers 1 and 8 have been put into two squares of a $3\times3$ table, as shown in the diagram below. The remaining seven squares are to be filled with the numbers 2, 3, 4, 5, 6, 7 and 9, using each exactly once, such that the sum of the numbers is the same in any of the four $2\times2$ subtables shaded in the diagram below. Find all possible solutions.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.8]
+%         \begin{scope}
+%             \fill[gray!50] (0,1) rectangle (2,3);
+%             \draw (0,0) grid (3,3);
+%             \node at (0.5,2.5) {1};
+%             \node at (2.5,1.5) {8};
+%         \end{scope}
+%         \begin{scope}[xshift=3.1cm]
+%             \fill[gray!50] (1,1) rectangle (3,3);
+%             \draw (0,0) grid (3,3);
+%             \node at (0.5,2.5) {1};
+%             \node at (2.5,1.5) {8};
+%         \end{scope}
+%         \begin{scope}[xshift=6.2cm]
+%             \fill[gray!50] (1,0) rectangle (3,2);
+%             \draw (0,0) grid (3,3);
+%             \node at (0.5,2.5) {1};
+%             \node at (2.5,1.5) {8};
+%         \end{scope}
+%         \begin{scope}[xshift=9.3cm]
+%             \fill[gray!50] (0,0) rectangle (2,2);
+%             \draw (0,0) grid (3,3);
+%             \node at (0.5,2.5) {1};
+%             \node at (2.5,1.5) {8};
+%         \end{scope}
+%     \end{tikzpicture}
+% images: /uploads/diagrams/a80490b24240496dde4763ec1b94a6ee.png
+% Kunci: 3 solutions (rows): 1 6 2 / 9 7 8 / 4 3 5; 1 7 2 / 9 4 8 / 5 3 6; 1 7 2 / 9 6 8 / 3 5 4 (computed; no answer key in the source folder)

@@ -1,0 +1,25 @@
+% === Soal 10 | Topik: kombinatorika | Tipe: fillinblank ===
+In the following figure, assign each of the numbers 1, 2, 3, 4, 5, 6, 7 to one of the six vertices of the regular hexagon $ABCDEF$ and its centre $O$ so that the sums of the numbers at the vertices of the rhombuses $ABOF$, $BCDO$ and $DEFO$ are equal. If solutions obtained by flipping or rotating the hexagon are regarded as identical, how many different solutions are there?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[line width=0.8pt]
+%         \coordinate (A) at (-1,1.732);
+%         \coordinate (F) at (1,1.732);
+%         \coordinate (E) at (2,0);
+%         \coordinate (D) at (1,-1.732);
+%         \coordinate (C) at (-1,-1.732);
+%         \coordinate (B) at (-2,0);
+%         \coordinate (O) at (0,0);
+%         \draw (A) -- (F) -- (E) -- (D) -- (C) -- (B) -- cycle;
+%         \draw (B) -- (O) -- (F);
+%         \draw (O) -- (D);
+%         \node at (A) [above=2pt] {$A$};
+%         \node at (F) [above=2pt] {$F$};
+%         \node at (E) [right=2pt] {$E$};
+%         \node at (D) [below=2pt] {$D$};
+%         \node at (C) [below=2pt] {$C$};
+%         \node at (B) [left=2pt] {$B$};
+%         \node at (O) [below left=2pt] {$O$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/da4aa7aa6bb71fb20388e97d3d8549e2.png
+% Kunci: 18

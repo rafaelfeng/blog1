@@ -1,0 +1,166 @@
+% Judul  : EMIC 2005 Team Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2005-team-contest-vp9gv0
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: geometri | Tipe: fillinblank ===
+In parallelogram $ABCD$, $BE=EC$. The area of the shaded region is 2 cm$^2$. What is the area of parallelogram $ABCD$, in cm$^2$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.8]
+%     \coordinate (B) at (0,0);
+%     \coordinate (C) at (4,0);
+%     \coordinate (A) at (1.5,2);
+%     \coordinate (D) at (5.5,2);
+%     \coordinate (E) at (2,0);
+%     \fill[pattern=north east lines] (E) -- (C) -- (D) -- cycle;
+%     \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%     \draw (E) -- (D);
+%     \fill (E) circle (2pt);
+%     \node[above left] at (A) {$A$};
+%     \node[below left] at (B) {$B$};
+%     \node[below right] at (C) {$C$};
+%     \node[above right] at (D) {$D$};
+%     \node[below] at (E) {$E$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/62940bdbca8041fc41dddad6a024c8e8.png
+% Kunci: 8
+
+% === Soal 2 | Topik: geometri | Tipe: fillinblank ===
+Refer to the diagram below. The length of one side of the large square is 4 cm and the length of one side of the small square is 3 cm. Find the area of the shaded region, in cm$^2$.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.6]
+%     \coordinate (B) at (0,0);
+%     \coordinate (C) at (4,0);
+%     \coordinate (D) at (4,4);
+%     \coordinate (A) at (0,4);
+%     \coordinate (E) at (7,0);
+%     \coordinate (F) at (7,3);
+%     \coordinate (G) at (4,3);
+%     \fill[pattern=north east lines] (A) -- (C) -- (F) -- cycle;
+%     \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%     \draw (C) -- (E) -- (F) -- (G);
+%     \draw (A) -- (C) -- (F) -- cycle;
+%     \node[above left] at (A) {$A$};
+%     \node[below left] at (B) {$B$};
+%     \node[below] at (C) {$C$};
+%     \node[above] at (D) {$D$};
+%     \node[below right] at (E) {$E$};
+%     \node[above right] at (F) {$F$};
+%     \node[above right] at (G) {$G$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/5b90aa210e07e89e9f038f40edca533b.png
+% Kunci: 12
+
+% === Soal 3 | Topik: kombinatorika | Tipe: fillinblank ===
+The circle below is divided into six equal parts.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.8]
+%     \draw (0,0) circle (1.3);
+%     \foreach \a in {0,60,120} { \draw (\a:1.3) -- (\a+180:1.3); }
+% \end{tikzpicture}
+
+Suppose you paint one or more of these parts black. How many different patterns can you form? Any rotation of a pattern will be counted once.
+% images: /uploads/diagrams/14f0ded6d961e0783ed8fff8239f8ecf.png
+% Kunci: 13
+
+% === Soal 4 | Topik: teori-bilangan | Tipe: fillinblank ===
+Let $n=9+99+999+\cdots+\underbrace{99\ldots9}_{2005}$, where the last number to be added consists of 2005 digits of 9. How many times will the digit 1 appear in $n$?
+% Kunci: 2002
+
+% === Soal 5 | Topik: kombinatorika | Tipe: fillinblank ===
+A merchant had ten barrels of oil which he arranged as a pyramid, as shown. Every barrel bore a different number. You can see that he had accidentally arranged them so that for each side the numbers add up to 16. Rearrange them so that for each side, the numbers add up to the smallest sum possible. The sum must be the same for all three sides.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[barrel/.style={circle, draw, thick, minimum size=1.1cm, font=\Large}]
+%         \node[barrel] at (0,0) {1};
+%         \node[barrel] at (-0.55,-0.95) {8};
+%         \node[barrel] at (0.55,-0.95) {9};
+%         \node[barrel] at (-1.1,-1.9) {4};
+%         \node[barrel] at (0,-1.9) {7};
+%         \node[barrel] at (1.1,-1.9) {0};
+%         \node[barrel] at (-1.65,-2.85) {3};
+%         \node[barrel] at (-0.55,-2.85) {5};
+%         \node[barrel] at (0.55,-2.85) {2};
+%         \node[barrel] at (1.65,-2.85) {6};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/a15d058d308e244bcd228a1061e1331f.png
+% Kunci: smallest sum 13, e.g. rows from the top: 0 / 3 5 / 8 9 7 / 2 4 6 1 (computed; the answer key text is garbled)
+
+% === Soal 6 | Topik: kombinatorika | Tipe: fillinblank ===
+Find a route from a top cell to a bottom cell of this puzzle that gives 175 as a total. When your route passes any cell adjacent to zero, your total reduces to zero. Each cell may be used only once.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[font=\small]
+%         \def\s{0.32}
+%         \def\isB{B}
+%         \def\whex(#1,#2,#3){
+%             \draw (#1+\s,#2) -- (#1+0.5*\s,#2+0.8660254*\s) -- (#1-0.5*\s,#2+0.8660254*\s) -- (#1-\s,#2) -- (#1-0.5*\s,#2-0.8660254*\s) -- (#1+0.5*\s,#2-0.8660254*\s) -- cycle;
+%             \node at (#1,#2) {#3};
+%         }
+%         \def\bhex(#1,#2){
+%             \filldraw[fill=black] (#1+\s,#2) -- (#1+0.5*\s,#2+0.8660254*\s) -- (#1-0.5*\s,#2+0.8660254*\s) -- (#1-\s,#2) -- (#1-0.5*\s,#2-0.8660254*\s) -- (#1+0.5*\s,#2-0.8660254*\s) -- cycle;
+%         }
+%         \foreach \elist [count=\r from 0] in {{1,8,B,B,6,8,B},{7,2,6,5,3,B,B},{2,7,B,5,0,B,5},{B,4,6,1,B,B,1},{B,0,7,7,2,0,7},{4,B,0,9,B,1,9},{3,5,2,0,0,5,B},{5,1,0,3,1,1,B},{1,2,1,4,3,2,B},{0,B,2,B,0,7,7},{5,6,B,B,1,6,9}} {
+%             \foreach \v [count=\k from 0] in \elist {
+%                 \pgfmathsetmacro{\hx}{(2*\k)*1.5*\s}
+%                 \pgfmathsetmacro{\hy}{-(\r)*1.7320508*\s}
+%                 \ifx\v\isB \bhex(\hx,\hy) \else \whex(\hx,\hy,\v) \fi
+%             }
+%         }
+%         \foreach \olist [count=\r from 0] in {{5,9,B,9,3,5},{0,8,B,6,6,5},{9,9,B,5,B,2},{B,4,4,B,6,2},{B,8,9,1,7,5},{9,5,7,0,0,4},{3,9,2,9,2,B},{B,0,1,6,2,5},{8,8,2,8,1,1},{3,8,B,0,B,0}} {
+%             \foreach \v [count=\k from 0] in \olist {
+%                 \pgfmathsetmacro{\hx}{(2*\k+1)*1.5*\s}
+%                 \pgfmathsetmacro{\hy}{-(\r*1.7320508+0.8660254)*\s}
+%                 \ifx\v\isB \bhex(\hx,\hy) \else \whex(\hx,\hy,\v) \fi
+%             }
+%         }
+%     \end{tikzpicture}
+% images: /uploads/diagrams/aea4d587783aadffa5d14d6b3c7c021d.png
+% Kunci: a route (see the official solution figure)
+
+% === Soal 7 | Topik: kombinatorika | Tipe: fillinblank ===
+Arrange the digits 1 to 9 in the circles in such a way that:
+\begin{itemize}
+    \item 1 and 2 and all the digits between them add up to 9;
+    \item 2 and 3 and all the digits between them add up to 19;
+    \item 3 and 4 and all the digits between them add up to 45;
+    \item 4 and 5 and all the digits between them add up to 18.
+\end{itemize}
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.8]
+%     \foreach \i in {0,...,8} { \draw (1.2*\i,0) circle (0.45); }
+% \end{tikzpicture}
+% images: /uploads/diagrams/8f0468a43a50d3fc721fd3933db65019.png
+% Kunci: 3, 7, 1, 6, 2, 8, 5, 9, 4 or 4, 9, 5, 8, 2, 6, 1, 7, 3
+
+% === Soal 8 | Topik: kombinatorika | Tipe: fillinblank ===
+During a recent census, a man told the census taker that he had three children all having their birthdays today. When asked about their ages, he replied, ``The product of their ages is 72. The sum of their ages is the same as my house number.'' The census taker ran towards the door and looked at the house number. ``I still can't tell,'' the census taker complained. The man replied, ``Oh, that's right. I forgot to tell you that the oldest one likes ice cream.'' The census taker promptly wrote down the ages of the three children. How old were they?
+% Kunci: 3, 3 and 8
+
+% === Soal 9 | Topik: teori-bilangan | Tipe: fillinblank ===
+Digits of the multiplication operation below have been replaced by either a circle or a square. Circles hide odd digits, and squares hide even digits. Fill in the squares and the circles with the missing digits.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.55]
+%     \def\c(#1,#2){\draw (#1+0.5,#2+0.5) circle (0.42);}
+%     \def\s(#1,#2){\draw (#1+0.08,#2+0.08) rectangle (#1+0.92,#2+0.92);}
+%     \c(2,4) \s(3,4)
+%     \node at (0,3.5) {$\times$}; \s(2,3) \c(3,3)
+%     \draw (-0.5,2.85) -- (4.2,2.85);
+%     \c(1,1.7) \c(2,1.7) \s(3,1.7)
+%     \node at (-0.3,1.2) {$+$}; \c(1,0.6) \s(2,0.6)
+%     \draw (-0.5,0.45) -- (4.2,0.45);
+%     \c(0,-0.7) \s(1,-0.7) \c(2,-0.7) \s(3,-0.7)
+% \end{tikzpicture}
+% images: /uploads/diagrams/3b854f8a5c85b166393b9c1598ff7a6e.png
+% Kunci: 16 \times 67: partial products 112 and 96, product 1072
+
+% === Soal 10 | Topik: teori-bilangan | Tipe: fillinblank ===
+Donuts are sold only in boxes of 7, 13 or 25. To buy 14 donuts you must order two boxes of 7, but you cannot buy exactly 15 since no combination of boxes contains 15 donuts. What is the largest number of donuts that cannot be ordered using combinations of these boxes?
+% Kunci: 44

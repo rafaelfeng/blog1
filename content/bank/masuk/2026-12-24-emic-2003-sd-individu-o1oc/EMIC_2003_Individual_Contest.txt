@@ -1,0 +1,150 @@
+% Judul  : EMIC 2003 Individual Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2003-individual-contest-vf7msw
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 15
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Tipe: fillinblank ===
+$M$ sold some apples and received an amount of money. If $M$ had sold 10 more apples for the same amount of money, the price of one apple would be 2 baht less than the original price. If $M$ had sold 10 fewer apples for the same amount of money, the price of one apple would be 4 baht more than the original price. (Baht is the Thai currency.)
+\begin{itemize}
+    \item[(a)] How many apples did $M$ sell?
+    \item[(b)] What was the price of one apple?
+\end{itemize}
+% Kunci: (a) 30 apples; (b) 8 baht (computed; no answer key in the source folder)
+
+% === Soal 2 | Topik: lainnya | Tipe: fillinblank ===
+Bag $A$ has twice the number of beads in bag $B$. 12\% of the beads in bag $A$ are removed and transferred to bag $C$. 20\% of the beads in bag $B$ are removed and transferred to bag $C$. After removing and transferring beads, there are now 488 beads in bag $C$, which is 22\% more than the original number of beads in bag $C$. How many beads were there in bag $A$ at the beginning?
+% Kunci: 400 (computed; no answer key in the source folder)
+
+% === Soal 3 | Topik: lainnya | Tipe: fillinblank ===
+City $P$ is 625 kilometres from City $Q$. $M$ departed from City $P$ at 5:30 a.m. travelling at 100 kilometres per hour, and arrived at City $Q$. Fifteen minutes after $M$ left, $N$ departed from City $Q$ and arrived at City $P$ travelling at 80 kilometres per hour. At what time did $M$ and $N$ meet?
+% Kunci: 9:05 a.m. (computed; no answer key in the source folder)
+
+% === Soal 4 | Topik: lainnya | Tipe: fillinblank ===
+Alan has 80\% more stamps than Billy. Billy has $\dfrac35$ of the number of Charlie's stamps. If Billy gave 150 stamps to Charlie, then Charlie would have three times the number of Billy's remaining stamps. What is the total number of stamps they have altogether?
+% Kunci: 2010 (computed; no answer key in the source folder)
+
+% === Soal 5 | Topik: lainnya | Tipe: fillinblank ===
+A boat is 50 kilometres away from the port. The boat is leaky, so water flows into the boat at the rate of 2 tons per 5 minutes. If there were 90 tons of water in the boat, the boat would sink. If there is a pump in the boat, pumping out 12 tons of water per hour, what should be the minimum speed of the boat in km/h to keep the boat from sinking?
+% Kunci: \frac{20}{3} km/h (computed; no answer key in the source folder)
+
+% === Soal 6 | Topik: teori-bilangan | Tipe: fillinblank ===
+$X$ is a 2-digit number whose value is $\dfrac{13}{4}$ of the sum of its digits. If 36 is added to $X$, the result will contain the same digits but in reverse order. Find $X$.
+% Kunci: 26 (computed; no answer key in the source folder)
+
+% === Soal 7 | Topik: geometri | Tipe: fillinblank ===
+Given: $ABCD$ is a rectangle, $BF=FC$ and $DE=6EC$. What is the ratio between the unshaded area and the shaded area?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1]
+%         \coordinate (Apt) at (0,3);
+%         \coordinate (Bpt) at (7,3);
+%         \coordinate (Cpt) at (7,0);
+%         \coordinate (Dpt) at (0,0);
+%         \coordinate (Fpt) at (7,1.5);
+%         \coordinate (Ept) at (6,0);
+%         \fill[gray!40] (Apt) -- (Bpt) -- (Cpt) -- (Dpt) -- cycle;
+%         \fill[white] (Apt) -- (Fpt) -- (Ept) -- cycle;
+%         \draw[very thick] (Apt) -- (Bpt) -- (Cpt) -- (Dpt) -- cycle;
+%         \draw[very thick] (Apt) -- (Fpt);
+%         \draw[very thick] (Apt) -- (Ept);
+%         \fill (Apt) circle (1.5pt);
+%         \node[left] at (Apt) {$A$};
+%         \fill (Bpt) circle (1.5pt);
+%         \node[right] at (Bpt) {$B$};
+%         \fill (Cpt) circle (1.5pt);
+%         \node[below right] at (Cpt) {$C$};
+%         \fill (Dpt) circle (1.5pt);
+%         \node[below left] at (Dpt) {$D$};
+%         \fill (Fpt) circle (1.5pt);
+%         \node[right] at (Fpt) {$F$};
+%         \fill (Ept) circle (1.5pt);
+%         \node[below] at (Ept) {$E$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/49ce1f0df9ca716239f9721e93d3b956.png
+% Kunci: 9:19 (computed; no answer key in the source folder)
+
+% === Soal 8 | Topik: teori-bilangan | Tipe: fillinblank ===
+Find all 2-digit numbers such that when the number is divided by the sum of its digits the quotient is 4 with a remainder of 3.
+% Kunci: 23, 35, 47, 59 (computed; no answer key in the source folder)
+
+% === Soal 9 | Topik: aljabar | Tipe: fillinblank ===
+Calculate the result of $1^2-2^2+3^2-4^2+\cdots+2001^2-2002^2+2003^2$.
+% Kunci: 2007006 (computed; no answer key in the source folder)
+
+% === Soal 10 | Topik: geometri | Tipe: fillinblank ===
+In the figure below, $\dfrac{EB}{BD}=\dfrac12$ and the area of the shaded part is 42 cm$^2$. Find the area of $\triangle ABC$.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1]
+%         \coordinate (Apt) at (0,4);
+%         \coordinate (Cpt) at (-1.8,0);
+%         \coordinate (Dpt) at (1.8,0);
+%         \coordinate (Ept) at ($(Apt)!0.5!(Cpt)$);
+%         \coordinate (Bpt) at ($(Ept)!0.3333!(Dpt)$);
+%         \fill[gray!40] (Apt) -- (Bpt) -- (Dpt) -- cycle;
+%         \fill[gray!40] (Cpt) -- (Bpt) -- (Dpt) -- cycle;
+%         \draw[very thick] (Apt) -- (Cpt) -- (Dpt) -- cycle;
+%         \draw[very thick] (Apt) -- (Bpt);
+%         \draw[very thick] (Cpt) -- (Bpt);
+%         \draw[very thick] (Ept) -- (Dpt);
+%         \fill (Apt) circle (1.5pt);
+%         \node[above] at (Apt) {$A$};
+%         \fill (Cpt) circle (1.5pt);
+%         \node[below left] at (Cpt) {$C$};
+%         \fill (Dpt) circle (1.5pt);
+%         \node[below right] at (Dpt) {$D$};
+%         \fill (Ept) circle (1.5pt);
+%         \node[left] at (Ept) {$E$};
+%         \fill (Bpt) circle (1.5pt);
+%         \node[above right] at (Bpt) {$B$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/b6f7812a8c9975dcefa392e324da5c47.png
+% Kunci: 21 (computed; no answer key in the source folder)
+
+% === Soal 11 | Topik: lainnya | Tipe: fillinblank ===
+$A$, $B$ and $C$ worked together and received a total wage of 52400 baht. $A$ received 125\% of $B$'s wage, but 90\% of $C$'s wage.
+\begin{itemize}
+    \item[(a)] Determine who received more: $B$ or $C$?
+    \item[(b)] What is the difference between the wages of $B$ and $C$?
+\end{itemize}
+% Kunci: (a) C; (b) 5600 baht (computed; no answer key in the source folder)
+
+% === Soal 12 | Topik: kombinatorika | Tipe: fillinblank ===
+There are 20 red marbles, 30 white marbles and some blue marbles in a box. If you draw one marble from the box, the probability of drawing one blue marble is $\dfrac{9}{11}$. How many blue marbles are there in the box?
+% Kunci: 225 (computed; no answer key in the source folder)
+
+% === Soal 13 | Topik: teori-bilangan | Tipe: fillinblank ===
+When 31513 and 34369 are each divided by a certain three-digit number, the remainders are equal. Find this remainder.
+% Kunci: 97 (computed; no answer key in the source folder)
+
+% === Soal 14 | Topik: teori-bilangan | Tipe: fillinblank ===
+Fill in all the numbers below into circles $A$, $B$, $C$, such that all numbers in circle $A$ are divisible by 5, all numbers in circle $B$ are divisible by 2, and all numbers in circle $C$ are divisible by 3.
+\[1749,\ 3250,\ 7893,\ 2025,\ 1348,\ 2001,\ 112,\ 102,\ 48,\ 2030,\ 930,\ 207,\ 750,\ 1605\]
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1]
+%         \draw[thick] (-1.3,0.9) circle (1.9);
+%         \draw[thick] (1.3,0.9) circle (1.9);
+%         \draw[thick] (0,-1.1) circle (1.9);
+%         \node at (-3.55,2.55) {A};
+%         \node at (3.55,2.55) {B};
+%         \node at (0,-3.35) {C};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/bb9044eae1e93dd9d3fafd5dfd02f980.png
+% Kunci: A only: none; B only: 1348, 112; C only: 1749, 7893, 2001, 207; A and B only: 3250, 2030; A and C only: 2025, 1605; B and C only: 102, 48; all three: 930, 750 (computed; no answer key in the source folder)
+
+% === Soal 15 | Topik: teori-bilangan | Tipe: fillinblank ===
+Fill the digits 1, 2, 3, 4, 5, 6, 7, 8, 9 into the boxes so that the expression will produce the largest product. (Each digit can be used only once.)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.55]
+%     \foreach \i in {0,...,4} { \draw (\i,0) rectangle (\i+0.85,0.85); }
+%     \node at (5.45,0.42) {$\times$};
+%     \foreach \i in {6,7,8} { \draw (\i,0) rectangle (\i+0.85,0.85); }
+%     \node at (9.45,0.42) {$\times$};
+%     \draw (10,0) rectangle (10.85,0.85);
+% \end{tikzpicture}
+% images: /uploads/diagrams/3ac357a54713bb08d63f699d4cf7f3b5.png
+% Kunci: 76421 \times 853 \times 9 = 586684017 (computed; no answer key in the source folder)

@@ -1,0 +1,13 @@
+% === Soal 6 | Topik: kombinatorika | Tipe: fillinblank ===
+The diagram below shows a $7\times7$ checkerboard with black squares at the corners. How many ways can we place 6 checkers on squares of the same colour, so that no two checkers are in the same row or the same column?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.5]
+%     \foreach \x in {0,...,6} { \foreach \y in {0,...,6} {
+%         \pgfmathparse{int(mod(\x+\y,2))}
+%         \ifnum\pgfmathresult=0 \fill (\x,\y) rectangle (\x+1,\y+1); \fi
+%     } }
+%     \draw (0,0) grid (7,7);
+% \end{tikzpicture}
+% images: /uploads/diagrams/cff77901e43fb3c439a79c3d5dd227f1.png
+% Kunci: 1584

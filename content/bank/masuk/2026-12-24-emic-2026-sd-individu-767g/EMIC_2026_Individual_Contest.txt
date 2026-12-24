@@ -1,0 +1,182 @@
+% Judul  : EMIC 2026 Individual Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2026-individual-contest-fxmuga
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 15
+%====================================================================
+
+% === Soal 1 | Topik: lainnya | Tipe: fillinblank ===
+During the Naadam festival, three warriors namely Andy, Ben and Charlie, competed in a 1 km horse race across the vast Mongolian grasslands. Each of their horses ran at a constant speed throughout the race. When Andy crossed the finish line, Ben was 40 meters behind him. When Ben crossed the finish line, Charlie was 25 meters behind him. How many meters behind Andy was Charlie at the exact moment Andy crossed the finish line?
+% Kunci: 64
+
+% === Soal 2 | Topik: kombinatorika | Tipe: fillinblank ===
+At a party, there are 200 people, each of whom is either a liar (a person who always tells a lie) or a truth teller (a person who always tells the truth). During the party, some of them shake hands with each other. However, the room is too dark, so it is impossible to determine which pairs of people shook hands. After the party, each person was asked:
+
+``How many truth tellers did you shake hands with?''
+
+The answer the $n$th person gives is $n-1$, where $n=1, 2, 3, \ldots, 200$. How many liars were at the party?
+% Kunci: 199
+
+% === Soal 3 | Topik: aljabar | Tipe: fillinblank ===
+Given that $A=\dfrac{4051\times4051}{2026\times2025}-\dfrac{2025\times2025}{2026\times4051}-\dfrac{2026\times2026}{2025\times4051}$. What is the numerical value of $A$?
+% Kunci: 3
+
+% === Soal 4 | Topik: kombinatorika | Tipe: fillinblank ===
+There are 20 students at the MIMC Cultural Night, where all the boys shake hands exactly once with each student. If all the girls don't shake hands with each other and there are exactly 145 handshakes in total, how many girls are attending this Cultural Night?
+% Kunci: 10
+
+% === Soal 5 | Topik: geometri | Tipe: fillinblank ===
+A 6 by 6 grid is shown in the diagram below, where each unit square has a side length of 7 cm. Each curve is a quarter of a circle, where the radius of this circle is equal to one or more side lengths of a unit square. What is the area, in $\text{cm}^2$, of the shaded region? (Note: Take $\pi=\frac{22}{7}$)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.72]
+%         \foreach \r in {0,-90,-180,-270} {
+%             \begin{scope}[rotate around={\r:(3,3)}]
+%                 \fill[gray!50] (1,5) arc (90:0:1) arc (270:180:2) arc (180:270:3) arc (0:90:2) -- cycle;
+%                 \fill[gray!50] (0,6) arc (180:270:1) arc (0:90:1) -- cycle;
+%                 \fill[white] (0,6) arc (180:270:2) arc (0:90:1) arc (270:180:1) -- cycle;
+%             \end{scope}
+%         }
+%         \draw[black!35, thin] (0,0) grid (6,6);
+%         \foreach \r in {0,-90,-180,-270} {
+%             \begin{scope}[rotate around={\r:(3,3)}]
+%                 \draw[thick] (0,6) arc (180:270:3);
+%                 \draw[thick] (0,6) arc (180:270:2);
+%                 \draw[thick] (0,6) arc (180:270:1);
+%                 \draw[thick] (0,6) arc (90:0:1);
+%                 \draw[thick] (1,5) arc (90:0:1);
+%                 \draw[thick] (1,5) arc (90:0:2);
+%             \end{scope}
+%         }
+%     \end{tikzpicture}
+% images: /uploads/diagrams/1cae0075256d7a141309ac4cddd5a0e6.png
+% Kunci: 560
+
+% === Soal 6 | Topik: kombinatorika | Tipe: fillinblank ===
+The 2026 FIFA World Cup consists of 48 teams divided into 12 groups of 4 teams each. In every group, each team plays every other team exactly once. A win earns 3 points, a draw earns 1 point, and a loss earns 0 points. After all group matches have been played, exactly $k$ teams finish with 6 points. What is the largest possible value of $k$?
+% Kunci: 36
+
+% === Soal 7 | Topik: kombinatorika | Tipe: fillinblank ===
+How many different rectangles (including squares) in different locations in the diagram below can be formed using the grid lines? Note: For example, the unit squares count as 21 different rectangles.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.5]
+%     \foreach \c in {1,...,6} { \foreach \r in {1,...,\the\numexpr7-\c\relax} { \draw (\c-1,\r-1) rectangle (\c,\r); } }
+% \end{tikzpicture}
+% images: /uploads/diagrams/d8ab83f95112e6f30198f01f85f78573.png
+% Kunci: 126
+
+% === Soal 8 | Topik: geometri | Tipe: fillinblank ===
+As shown in the diagram below, $ABCD$ is a convex quadrilateral where points $M$, $N$, $P$ and $Q$ lie on sides $AB$, $BC$, $CD$ and $AD$, respectively, such that $\dfrac{AM}{MB}=\dfrac35$, $\dfrac{BN}{NC}=\dfrac13$, $\dfrac{CP}{PD}=\dfrac45$ and $\dfrac{DQ}{QA}=\dfrac18$. If the area of $ABCD$ is $45\text{ cm}^2$, what is the area, in $\text{cm}^2$, of hexagon $MBNPDQ$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.7]
+%     \coordinate (A) at (0,0);
+%     \coordinate (B) at (8,0);
+%     \coordinate (C) at (7,5.4);
+%     \coordinate (D) at (0.8,3.2);
+%     \coordinate (M) at ($(A)!3/8!(B)$);
+%     \coordinate (N) at ($(B)!1/4!(C)$);
+%     \coordinate (P) at ($(C)!4/9!(D)$);
+%     \coordinate (Q) at ($(D)!1/9!(A)$);
+%     \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%     \draw (Q) -- (M) (N) -- (P);
+%     \node[below left] at (A) {$A$};
+%     \node[below right] at (B) {$B$};
+%     \node[above right] at (C) {$C$};
+%     \node[above left] at (D) {$D$};
+%     \node[below] at (M) {$M$};
+%     \node[right] at (N) {$N$};
+%     \node[above] at (P) {$P$};
+%     \node[left] at (Q) {$Q$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/0f1a612c4044ec4b186ee0e14ebf2fb7.png
+% Kunci: 30
+
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+At the beginning, there are 5051 jars, each containing exactly one candy. In each turn, one candy is removed from each non-empty jar, then a new empty jar is added, and all the candies collected during this turn are placed into the newly added jar. After 5051 turns, what is the largest number of candies in any jar?
+% Kunci: 100
+
+% === Soal 10 | Topik: kombinatorika | Tipe: fillinblank ===
+During a 40-day period, Andy saved money every day except on 4 skipped days. On day $n$, where $1\le n\le40$, if he did not skip that day, he saved $n$ dollars. Otherwise, he saved nothing. The four skipped days formed two disjoint pairs of consecutive days, with at least one day between the two pairs. Andy never skipped more than two consecutive days. If Andy's total savings over the 40 days were 766 dollars, how many possible patterns of skipped days are there?
+% Kunci: 11
+
+% === Soal 11 | Topik: aljabar | Tipe: fillinblank ===
+As shown in the diagram below, a frog jumps along a triangular spiral path, starting at point $P_0$ (which represents the number 0). The path consists of straight segments whose lengths increase by 1 unit after each turn: the first segment has length 1, the second has length 2, the third has length 3, and so on. Each jump moves the frog by exactly 1 unit along the path to the next numbered point (e.g. jump 1 lands on 1, jump 2 lands on 2, jump 3 lands on 3, and so on). Following this pattern, the frog reaches point $P_1$ (position 6) after 6 jumps and point $P_2$ (position 21) after 21 jumps. Let $P_n$ denote the $n$-th point along the vertical line shown. How many jumps must the frog make to travel starting from $P_0$ to point $P_{14}$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.7, dot/.style={circle, fill=black, inner sep=1.5pt}]
+%         \coordinate (p0) at (0,0);
+%         \coordinate (p1) at (-0.5,-0.866);
+%         \coordinate (p2) at (0.5,-0.866);
+%         \coordinate (p3) at (1.5,-0.866);
+%         \coordinate (p4) at (1.0,0);
+%         \coordinate (p5) at (0.5,0.866);
+%         \coordinate (p6) at (0,1.732);
+%         \coordinate (p7) at (-0.5,0.866);
+%         \coordinate (p8) at (-1,0);
+%         \coordinate (p9) at (-1.5,-0.866);
+%         \coordinate (p10) at (-2,-1.732);
+%         \coordinate (p11) at (-1,-1.732);
+%         \coordinate (p12) at (0,-1.732);
+%         \coordinate (p13) at (1,-1.732);
+%         \coordinate (p14) at (2,-1.732);
+%         \coordinate (p15) at (3,-1.732);
+%         \coordinate (p16) at (2.5,-0.866);
+%         \coordinate (p17) at (2,0);
+%         \coordinate (p18) at (1.5,0.866);
+%         \coordinate (p19) at (1,1.732);
+%         \coordinate (p20) at (0.5,2.598);
+%         \coordinate (p21) at (0,3.464);
+%         \coordinate (p22) at (-0.5,2.598);
+%         \draw[semithick, dashed] (0,4.0) -- (p0);
+%         \draw[thick, ->] (p0) -- (p1) -- (p2) -- (p3) -- (p4) -- (p5) -- (p6) -- (p7) -- (p8) -- (p9) -- (p10) -- (p11) -- (p12) -- (p13) -- (p14) -- (p15) -- (p16) -- (p17) -- (p18) -- (p19) -- (p20) -- (p21) -- (p22) -- (-1.0,1.732);
+%         \foreach \i in {0,...,22} {
+%             \node[dot] at (p\i) {};
+%         }
+%         \node[right] at (p0) {0};
+%         \node[left] at (p0) {$P_0$};
+%         \node[below] at (p1) {1};
+%         \node[below] at (p2) {2};
+%         \node[below] at (p3) {3};
+%         \node[right] at (p4) {4};
+%         \node[right] at (p5) {5};
+%         \node[right] at (p6) {6};
+%         \node[left] at (p6) {$P_1$};
+%         \node[left] at (p7) {7};
+%         \node[left] at (p8) {8};
+%         \node[left] at (p9) {9};
+%         \node[below] at (p10) {10};
+%         \node[below] at (p11) {11};
+%         \node[below] at (p12) {12};
+%         \node[below] at (p13) {13};
+%         \node[below] at (p14) {14};
+%         \node[below] at (p15) {15};
+%         \node[right] at (p16) {16};
+%         \node[right] at (p17) {17};
+%         \node[right] at (p18) {18};
+%         \node[right] at (p19) {19};
+%         \node[right] at (p20) {20};
+%         \node[right] at (p21) {21};
+%         \node[left] at (p21) {$P_2$};
+%         \node[left] at (p22) {22};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/8424d2fd8f36c66dc54fe95e1ff6af4f.png
+% Kunci: 903
+
+% === Soal 12 | Topik: teori-bilangan | Tipe: fillinblank ===
+Consider all five-digit palindromic numbers $\overline{abcba}$, where $a\neq0$, which are divisible by 99. Let $M$ and $m$ be the largest and the smallest of these numbers. What is the value of $M+m$?
+% Kunci: 154044
+
+% === Soal 13 | Topik: teori-bilangan | Tipe: fillinblank ===
+Three four-digit positive integers are written on a board. If every digit 2 written in the three numbers is replaced with 3, then the sum of the resulting numbers is 15301. If every digit 4 in the three original numbers is replaced with 7, then the sum of the resulting numbers is 16176. What is the sum of the three original numbers?
+% Kunci: 15270
+
+% === Soal 14 | Topik: teori-bilangan | Tipe: fillinblank ===
+What is the fifth smallest positive integer $N$ such that $2026\times N$ has exactly 100 positive integer divisors?
+% Kunci: 11016
+
+% === Soal 15 | Topik: kombinatorika | Tipe: fillinblank ===
+Let $x_1, x_2, \ldots, x_{10}$ be a permutation of the numbers $1, 2, 3, \ldots, 10$. How many different permutations satisfy the following conditions?
+\[x_1<x_2<x_3<x_4<x_5,\qquad x_6<x_7<x_8<x_9<x_{10},\qquad x_1+x_2+x_3+x_4+x_5<x_6+x_7+x_8+x_9+x_{10}.\]
+% Kunci: 126

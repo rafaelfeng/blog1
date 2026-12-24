@@ -1,0 +1,144 @@
+% Judul  : EMIC 2014 Team Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2014-team-contest-k5gjet
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Tipe: fillinblank ===
+Exactly one pair of brackets is to be inserted into the expression
+\[2\times2-2\times2-2\times2-2\times2-2\times2.\]
+The left bracket must come before a 2 and the right bracket after a 2. Determine the largest possible value of the resulting expression.
+% Kunci: 36 (computed; no answer key in the source folder)
+
+% === Soal 2 | Topik: teori-bilangan | Tipe: fillinblank ===
+Divide the 18 numbers $1, 2, \ldots, 18$ into nine pairs such that the sum of the two numbers in each pair is the square of an integer.
+% Kunci: (1,15), (2,14), (3,13), (4,12), (5,11), (6,10), (7,18), (8,17), (9,16) (unique) (computed; no answer key in the source folder)
+
+% === Soal 3 | Topik: geometri | Tipe: fillinblank ===
+The diagram below shows a right isosceles triangle partitioned into four shaded right isosceles triangles and a number of squares. The side lengths of all the squares are positive integers. The smallest ten squares are of side length 1 cm. Determine the total area, in $\text{cm}^2$, of the four shaded triangles.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.7, thick]
+%         \filldraw[fill=white, draw=black] (6,6) -- (7.6,4.4) -- (6,2.8) -- (4.4,4.4) -- cycle;
+%         \filldraw[fill=white, draw=black] (4.4,4.4) -- (5.2,3.6) -- (4.4,2.8) -- (3.6,3.6) -- cycle;
+%         \filldraw[fill=white, draw=black] (7.6,4.4) -- (8.4,3.6) -- (7.6,2.8) -- (6.8,3.6) -- cycle;
+%         \filldraw[fill=white, draw=black] (3.3,3.3) -- (4.2,2.4) -- (3.3,1.5) -- (2.4,2.4) -- cycle;
+%         \filldraw[fill=white, draw=black] (4.8,3.0) -- (6.3,1.5) -- (4.8,0) -- (3.3,1.5) -- cycle;
+%         \filldraw[fill=white, draw=black] (6.6,1.8) -- (7.5,0.9) -- (6.6,0) -- (5.7,0.9) -- cycle;
+%         \filldraw[fill=white, draw=black] (8.4,3.6) -- (10.2,1.8) -- (8.4,0) -- (6.6,1.8) -- cycle;
+%         \filldraw[fill=white, draw=black] (6.3,3.1) -- (7.1,2.3) -- (6.3,1.5) -- (5.5,2.3) -- cycle;
+%         \filldraw[fill=white, draw=black] (5.2,3.6) -- (5.7,3.1) -- (5.2,2.6) -- (4.7,3.1) -- cycle;
+%         \filldraw[fill=white, draw=black] (3.85,3.35) -- (4.15,3.05) -- (3.85,2.75) -- (3.55,3.05) -- cycle;
+%         \filldraw[fill=white, draw=black] (7.25,3.05) -- (7.55,2.75) -- (7.25,2.45) -- (6.95,2.75) -- cycle;
+%         \filldraw[fill=white, draw=black] (3.6,3.6) -- (3.75,3.45) -- (3.6,3.3) -- (3.45,3.45) -- cycle;
+%         \filldraw[fill=white, draw=black] (3.45,3.45) -- (3.6,3.3) -- (3.45,3.15) -- (3.3,3.3) -- cycle;
+%         \filldraw[fill=white, draw=black] (4.5,2.95) -- (4.65,2.8) -- (4.5,2.65) -- (4.35,2.8) -- cycle;
+%         \filldraw[fill=white, draw=black] (4.7,3.15) -- (4.85,3.0) -- (4.7,2.85) -- (4.55,3.0) -- cycle;
+%         \filldraw[fill=white, draw=black] (5.35,2.75) -- (5.5,2.6) -- (5.35,2.45) -- (5.2,2.6) -- cycle;
+%         \filldraw[fill=white, draw=black] (5.5,2.6) -- (5.65,2.45) -- (5.5,2.3) -- (5.35,2.45) -- cycle;
+%         \filldraw[fill=white, draw=black] (7.1,2.6) -- (7.25,2.45) -- (7.1,2.3) -- (6.95,2.45) -- cycle;
+%         \filldraw[fill=white, draw=black] (5.9,2.35) -- (6.05,2.2) -- (5.9,2.05) -- (5.75,2.2) -- cycle;
+%         \filldraw[fill=white, draw=black] (6.1,2.15) -- (6.25,2.0) -- (6.1,1.85) -- (5.95,2.0) -- cycle;
+%         \filldraw[fill=white, draw=black] (6.35,1.95) -- (6.5,1.8) -- (6.35,1.65) -- (6.2,1.8) -- cycle;
+%         \filldraw[fill=gray!60, draw=black] (0,0) -- (4.8,0) -- (2.4,2.4) -- cycle;
+%         \filldraw[fill=gray!60, draw=black] (4.8,0) -- (6.6,0) -- (5.7,0.9) -- cycle;
+%         \filldraw[fill=gray!60, draw=black] (6.6,0) -- (8.4,0) -- (7.5,0.9) -- cycle;
+%         \filldraw[fill=gray!60, draw=black] (8.4,0) -- (12,0) -- (10.2,1.8) -- cycle;
+%         \draw[very thick] (6,6) -- (0,0) -- (12,0) -- cycle;
+%     \end{tikzpicture}
+% images: /uploads/diagrams/2f81308c9d9f1908566ddc599fe250a1.png
+% Kunci: not available (no answer key in the source folder)
+
+% === Soal 4 | Topik: kombinatorika | Tipe: fillinblank ===
+Each of the five families living in apartments 2, 3, 4, 6 and 12 in a building will adopt one of five cats, whose ages are 1, 2, 3, 4 and 6. The adopting family's apartment number must be divisible by the age of the cat. Find all possible adoption schemes.
+% Kunci: 8 schemes; apartments for the cats aged (1,2,3,4,6): (2,4,3,12,6), (2,6,3,4,12), (2,12,3,4,6), (3,2,6,4,12), (3,2,12,4,6), (4,2,3,12,6), (6,2,3,4,12), (12,2,3,4,6) (computed; no answer key in the source folder)
+
+% === Soal 5 | Topik: teori-bilangan | Tipe: fillinblank ===
+The positive integers $1, 2, \ldots, 2014$ strung together form a very long multi-digit number $12345678910111213\cdots201220132014$. A seven-digit multiple of 11 is obtained by erasing all the digits before it and all the digits after it. Determine the smallest possible value of this seven-digit number, which may not start with the digit 0.
+% Kunci: 1001011 (computed; no answer key in the source folder)
+
+% === Soal 6 | Topik: kombinatorika | Tipe: fillinblank ===
+The diagram below shows a hexagonal configuration of 19 dots in an equilateral triangular grid.
+\begin{itemize}
+    \item[(a)] Determine the number of equilateral triangles of different sizes with all three vertices among the 19 dots. Draw an equilateral triangle of each size on the diagram.
+    \item[(b)] Determine the number of equilateral triangles of each size.
+\end{itemize}
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1.1, thick]
+%         \pgfmathsetmacro{\dy}{0.866}
+%         \coordinate (A0) at (-1,2*\dy);
+%         \coordinate (A1) at (0,2*\dy);
+%         \coordinate (A2) at (1,2*\dy);
+%         \coordinate (B0) at (-1.5,\dy);
+%         \coordinate (B1) at (-0.5,\dy);
+%         \coordinate (B2) at (0.5,\dy);
+%         \coordinate (B3) at (1.5,\dy);
+%         \coordinate (C0) at (-2,0);
+%         \coordinate (C1) at (-1,0);
+%         \coordinate (C2) at (0,0);
+%         \coordinate (C3) at (1,0);
+%         \coordinate (C4) at (2,0);
+%         \coordinate (D0) at (-1.5,-\dy);
+%         \coordinate (D1) at (-0.5,-\dy);
+%         \coordinate (D2) at (0.5,-\dy);
+%         \coordinate (D3) at (1.5,-\dy);
+%         \coordinate (E0) at (-1,-2*\dy);
+%         \coordinate (E1) at (0,-2*\dy);
+%         \coordinate (E2) at (1,-2*\dy);
+%         \draw[dashed] (A0) -- (A1) -- (A2);
+%         \draw[dashed] (B0) -- (B1) -- (B2) -- (B3);
+%         \draw[dashed] (C0) -- (C1) -- (C2) -- (C3) -- (C4);
+%         \draw[dashed] (D0) -- (D1) -- (D2) -- (D3);
+%         \draw[dashed] (E0) -- (E1) -- (E2);
+%         \draw[dashed] (A0) -- (B0);
+%         \draw[dashed] (A0) -- (B1);
+%         \draw[dashed] (A1) -- (B1);
+%         \draw[dashed] (A1) -- (B2);
+%         \draw[dashed] (A2) -- (B2);
+%         \draw[dashed] (A2) -- (B3);
+%         \draw[dashed] (B0) -- (C0);
+%         \draw[dashed] (B0) -- (C1);
+%         \draw[dashed] (B1) -- (C1);
+%         \draw[dashed] (B1) -- (C2);
+%         \draw[dashed] (B2) -- (C2);
+%         \draw[dashed] (B2) -- (C3);
+%         \draw[dashed] (B3) -- (C3);
+%         \draw[dashed] (B3) -- (C4);
+%         \draw[dashed] (C0) -- (D0);
+%         \draw[dashed] (C1) -- (D0);
+%         \draw[dashed] (C1) -- (D1);
+%         \draw[dashed] (C2) -- (D1);
+%         \draw[dashed] (C2) -- (D2);
+%         \draw[dashed] (C3) -- (D2);
+%         \draw[dashed] (C3) -- (D3);
+%         \draw[dashed] (C4) -- (D3);
+%         \draw[dashed] (D0) -- (E0);
+%         \draw[dashed] (D1) -- (E0);
+%         \draw[dashed] (D1) -- (E1);
+%         \draw[dashed] (D2) -- (E1);
+%         \draw[dashed] (D2) -- (E2);
+%         \draw[dashed] (D3) -- (E2);
+%         \foreach \p in {A0,A1,A2,B0,B1,B2,B3,C0,C1,C2,C3,C4,D0,D1,D2,D3,E0,E1,E2} {
+%             \fill (\p) circle (3pt);
+%         }
+%     \end{tikzpicture}
+% images: /uploads/diagrams/8f8aa7054502667397c5a28aede0d93c.png
+% Kunci: (a) 6 sizes, with sides 1, \sqrt3, 2, \sqrt7, 3, 2\sqrt3; (b) 24, 14, 12, 12, 2, 2 triangles respectively (computed; no answer key in the source folder)
+
+% === Soal 7 | Topik: kombinatorika | Tipe: fillinblank ===
+Each of teams $A$, $B$, $C$, $D$ and $E$ plays against every other team exactly once. A win is worth 3 points, a draw 1 point and a loss 0 points. At the end of the tournament, no two teams have the same number of points. $A$ has the highest number of points despite losing to $B$. Neither $B$ nor $C$ loses any game, but $C$ has fewer points than $D$. How many points does $E$ have?
+% Kunci: 2 (computed; no answer key in the source folder)
+
+% === Soal 8 | Topik: geometri | Tipe: fillinblank ===
+$P$ is a point inside a square $ABCD$ of side length 8 cm. What is the largest possible value of the area, in $\text{cm}^2$, of the smallest one among the six triangles $PAB$, $PBC$, $PCD$, $PDA$, $PAC$ and $PBD$?
+% Kunci: 8 (computed; no answer key in the source folder)
+
+% === Soal 9 | Topik: aljabar | Tipe: fillinblank ===
+A sequence of 2014 two-digit numbers is such that each is a multiple of 19 or 23, and the tens digit of any number starting from the second is equal to the units digit of the preceding number. If the last number in the sequence is 23, determine the first number in the sequence.
+% Kunci: 95 (computed; no answer key in the source folder)
+
+% === Soal 10 | Topik: kombinatorika | Tipe: fillinblank ===
+There are ten real coins all of the same weight. There is a fake coin which is heavier than a real coin, and another fake coin which is lighter than a real coin. You cannot tell the coins apart. Explain how, in four weighings using a balance, you may determine whether the total weight of the two fake coins is greater than, equal to or less than the total weight of two real coins.
+% Kunci: proof (weighing procedure)

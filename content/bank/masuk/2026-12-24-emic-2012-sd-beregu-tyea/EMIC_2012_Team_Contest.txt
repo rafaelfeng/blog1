@@ -1,0 +1,166 @@
+% Judul  : EMIC 2012 Team Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2012-team-contest-bvsigb
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: kombinatorika | Tipe: fillinblank ===
+Each of the nine circles in the diagram below contains a different positive integer. These integers are consecutive and the sum of numbers in all the circles on each of the seven lines is 23. The number in the circle at the top right corner is less than the number in the circle at the bottom right corner. Eight of the numbers have been erased. Restore them.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=1.6cm,y=1.6cm]
+%         \coordinate (TL) at (0,2);
+%         \coordinate (TM) at (2,2);
+%         \coordinate (TR) at (4,2);
+%         \coordinate (L6) at (0,1);
+%         \coordinate (CC) at (1,1);
+%         \coordinate (RC) at (3,1);
+%         \coordinate (BL) at (0,0);
+%         \coordinate (BM) at (2,0);
+%         \coordinate (BR) at (4,0);
+%         \draw (TL) -- (BL);
+%         \draw (L6) -- (RC);
+%         \draw (TL) -- (BM);
+%         \draw (TM) -- (BL);
+%         \draw (TM) -- (BR);
+%         \draw (TR) -- (BM);
+%         \draw (TR) -- (BR);
+%         \node[circle,draw,fill=white,minimum size=1cm] at (TL) {};
+%         \node[circle,draw,fill=white,minimum size=1cm] at (TM) {};
+%         \node[circle,draw,fill=white,minimum size=1cm] at (TR) {};
+%         \node[circle,draw,fill=white,minimum size=1cm] at (L6) {\Large 6};
+%         \node[circle,draw,fill=white,minimum size=1cm] at (CC) {};
+%         \node[circle,draw,fill=white,minimum size=1cm] at (RC) {};
+%         \node[circle,draw,fill=white,minimum size=1cm] at (BL) {};
+%         \node[circle,draw,fill=white,minimum size=1cm] at (BM) {};
+%         \node[circle,draw,fill=white,minimum size=1cm] at (BR) {};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/79fa6f2a1c5b200e772ae22eec8abac2.png
+% Kunci: left column 8, 6, 9 (top to bottom); left centre 10; middle top 4, middle bottom 5; right centre 7; right column 11 (top), 12 (bottom) (computed; no answer key in the source folder)
+
+% === Soal 2 | Topik: aljabar | Tipe: fillinblank ===
+A clay tablet consists of a table of numbers, part of which is shown in the diagram below on the left. The first column consists of consecutive numbers starting from 0. In the first row, each subsequent number is obtained from the preceding one by adding 1. In the second row, each subsequent number is obtained from the preceding one by adding 2. In the third row, each subsequent number is obtained from the preceding one by adding 3, and so on. The tablet falls down and breaks up into pieces, which are swept away except for the two shown in the diagram below on the right in magnified forms, each with a smudged square. What is the sum of the two numbers on these two squares?
+% Kunci: 5355 (the two smudged numbers are 2001 and 3354) (computed; no answer key in the source folder)
+
+% === Soal 3 | Topik: aljabar | Tipe: fillinblank ===
+In a row of numbers, each is either 2012 or 1. The first number is 2012. There is exactly one 1 between the first 2012 and the second 2012. There are exactly two 1s between the second 2012 and the third 2012. There are exactly three 1s between the third 2012 and the fourth 2012, and so on. What is the sum of the first 2012 numbers in the row?
+% Kunci: 126694 (computed; no answer key in the source folder)
+
+% === Soal 4 | Topik: kombinatorika | Tipe: fillinblank ===
+In a test, one third of the questions were answered incorrectly by Andrea and 7 questions were answered incorrectly by Barbara. One fifth of the questions were answered incorrectly by both of them. What was the maximum number of questions which were answered correctly by both of them?
+% Kunci: 19 (computed; no answer key in the source folder)
+
+% === Soal 5 | Topik: teori-bilangan | Tipe: fillinblank ===
+Five different positive integers are multiplied two at a time, yielding ten products. The smallest product is 28, the largest product is 240 and 128 is also one of the products. What is the sum of these five numbers?
+% Kunci: 50 (the numbers are 4, 7, 8, 15, 16) (computed; no answer key in the source folder)
+
+% === Soal 6 | Topik: geometri | Tipe: fillinblank ===
+The diagram below shows a square $MNPQ$ inside a rectangle $ABCD$ where $AB-BC=7$ cm. The sides of the rectangle are parallel to the sides of the square. If the total area of $ABNM$ and $CDQP$ is $123\text{ cm}^2$ and the total area of $ADQM$ and $BCPN$ is $312\text{ cm}^2$, what is the area of $MNPQ$ in $\text{cm}^2$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.9]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (7,0);
+%         \coordinate (C) at (7,5);
+%         \coordinate (D) at (0,5);
+%         \coordinate (M) at (2,0.5);
+%         \coordinate (N) at (6,0.5);
+%         \coordinate (P) at (6,4.5);
+%         \coordinate (Q) at (2,4.5);
+%         \draw (A) rectangle (C);
+%         \draw (M) rectangle (P);
+%         \draw (A) -- (M);
+%         \draw (B) -- (N);
+%         \draw (C) -- (P);
+%         \draw (D) -- (Q);
+%         \node[below left] at (A) {$A$};
+%         \node[below right] at (B) {$B$};
+%         \node[above right] at (C) {$C$};
+%         \node[above left] at (D) {$D$};
+%         \node[above left] at (M) {$M$};
+%         \node[above left] at (N) {$N$};
+%         \node[below left] at (P) {$P$};
+%         \node[below left] at (Q) {$Q$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/b008e3185a4dfd9a278b68e34b0cfa1c.png
+% Kunci: 729 (computed; no answer key in the source folder)
+
+% === Soal 7 | Topik: teori-bilangan | Tipe: fillinblank ===
+Two companies have the same number of employees. The first company hires new employees so that its workforce is 11 times its original size. The second company lays off 11 employees. After the change, the number of employees in the first company is a multiple of the number of employees in the second company. What is the maximum number of employees in each company before the change?
+% Kunci: 132 (computed; no answer key in the source folder)
+
+% === Soal 8 | Topik: geometri | Tipe: fillinblank ===
+$ABCD$ is a square. $K$, $L$, $M$ and $N$ are points on $BC$ such that $BK=KL=LM=MN=NC$. $E$ is the point on $AD$ such that $AE=BK$. In degrees, what is the measure of $\angle AKE+\angle ALE+\angle AME+\angle ANE+\angle ACE$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1.0]
+%         \coordinate (A) at (0,5);
+%         \coordinate (B) at (5,5);
+%         \coordinate (C) at (5,0);
+%         \coordinate (D) at (0,0);
+%         \coordinate (E) at (0,4);
+%         \coordinate (K) at (5,4);
+%         \coordinate (L) at (5,3);
+%         \coordinate (M) at (5,2);
+%         \coordinate (Npt) at (5,1);
+%         \draw (A) rectangle (C);
+%         \draw (A) -- (K);
+%         \draw (A) -- (L);
+%         \draw (A) -- (M);
+%         \draw (A) -- (Npt);
+%         \draw (A) -- (C);
+%         \draw (E) -- (K);
+%         \draw (E) -- (L);
+%         \draw (E) -- (M);
+%         \draw (E) -- (Npt);
+%         \draw (E) -- (C);
+%         \node[above left] at (A) {$A$};
+%         \node[above right] at (B) {$B$};
+%         \node[below right] at (C) {$C$};
+%         \node[below left] at (D) {$D$};
+%         \node[left] at (E) {$E$};
+%         \node[right] at (K) {$K$};
+%         \node[right] at (L) {$L$};
+%         \node[right] at (M) {$M$};
+%         \node[right] at (Npt) {$N$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/7135f66128aae3aa97be235c03df7a64.png
+% Kunci: 45 (computed; no answer key in the source folder)
+
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+The numbers 1 and 8 have been put into two squares of a $3\times3$ table, as shown in the diagram below. The remaining seven squares are to be filled with the numbers 2, 3, 4, 5, 6, 7 and 9, using each exactly once, such that the sum of the numbers is the same in any of the four $2\times2$ subtables shaded in the diagram below. Find all possible solutions.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.8]
+%         \begin{scope}
+%             \fill[gray!50] (0,1) rectangle (2,3);
+%             \draw (0,0) grid (3,3);
+%             \node at (0.5,2.5) {1};
+%             \node at (2.5,1.5) {8};
+%         \end{scope}
+%         \begin{scope}[xshift=3.1cm]
+%             \fill[gray!50] (1,1) rectangle (3,3);
+%             \draw (0,0) grid (3,3);
+%             \node at (0.5,2.5) {1};
+%             \node at (2.5,1.5) {8};
+%         \end{scope}
+%         \begin{scope}[xshift=6.2cm]
+%             \fill[gray!50] (1,0) rectangle (3,2);
+%             \draw (0,0) grid (3,3);
+%             \node at (0.5,2.5) {1};
+%             \node at (2.5,1.5) {8};
+%         \end{scope}
+%         \begin{scope}[xshift=9.3cm]
+%             \fill[gray!50] (0,0) rectangle (2,2);
+%             \draw (0,0) grid (3,3);
+%             \node at (0.5,2.5) {1};
+%             \node at (2.5,1.5) {8};
+%         \end{scope}
+%     \end{tikzpicture}
+% images: /uploads/diagrams/a80490b24240496dde4763ec1b94a6ee.png
+% Kunci: 3 solutions (rows): 1 6 2 / 9 7 8 / 4 3 5; 1 7 2 / 9 4 8 / 5 3 6; 1 7 2 / 9 6 8 / 3 5 4 (computed; no answer key in the source folder)
+
+% === Soal 10 | Topik: aljabar | Tipe: fillinblank ===
+At the beginning of each month, an adult red ant gives birth to three baby black ants. An adult black ant eats one baby black ant, gives birth to three baby red ants, and then dies (it is known that there are always enough baby black ants to be eaten). During the month, baby ants become adult ants, and the cycle continues. If there are 9000000 red ants and 1000000 black ants on Christmas day, what was the difference between the number of red ants and the number of black ants on Christmas day a year ago?
+% Kunci: 8 (one year earlier there were 9 red ants and 1 black ant) (computed; no answer key in the source folder)

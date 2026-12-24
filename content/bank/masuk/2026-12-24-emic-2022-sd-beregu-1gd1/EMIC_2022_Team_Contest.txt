@@ -1,0 +1,148 @@
+% Judul  : EMIC 2022 Team Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2022-team-contest-x1m8fc
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Tipe: fillinblank ===
+On New Year's Eve, a group of kids gathered together to play a simple math game. The first kid writes 2022 on a blackboard. The second kid and every kid thereafter replaces the number written by the previous kid with the product of the digits of that number plus 12. What number does the 59th kid write?
+% Kunci: 16
+
+% === Soal 2 | Topik: kombinatorika | Tipe: fillinblank ===
+In each cell in the grid below, write exactly one of the numbers 1, 2, 3, or 4 such that:
+\begin{itemize}
+    \item[(a)] In each row and column, the four written numbers are distinct;
+    \item[(b)] For each region highlighted in bold, either the sum or the product of the written numbers is equal to 12.
+\end{itemize}
+Explain your reasoning.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=1.1cm, y=-1.1cm]
+%         \draw[line width=0.5pt] (0,0) grid (4,4);
+%         \draw[line width=2pt] (0,0) rectangle (4,4);
+%         \draw[line width=2pt] (0,0) rectangle (3,1);
+%         \draw[line width=2pt] (0,1) -- (1,1) -- (1,2) -- (2,2) -- (2,3) -- (1,3) -- (1,4) -- (0,4) -- cycle;
+%         \draw[line width=2pt] (3,0) -- (4,0) -- (4,3) -- (2,3) -- (2,2) -- (1,2) -- (1,1) -- (3,1) -- cycle;
+%         \draw[line width=2pt] (1,3) rectangle (4,4);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/21c319523c28523438f65f42bbb4db22.png
+% Kunci: rows 1 4 3 2 / 3 2 1 4 / 4 3 2 1 / 2 1 4 3
+
+% === Soal 3 | Topik: kombinatorika | Tipe: fillinblank ===
+Fill up the infinite grid with the numbers $1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, \ldots$ (numbers from 1 to 7, repeatedly) in a counterclockwise spiral-like manner starting at the shaded cell as shown in the diagram below. Which number is written in the cell that is located 2022 cells below the shaded cell?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.7cm, y=-0.7cm]
+%         \fill[gray!25] (4,4) rectangle (5,5);
+%         \draw[line width=0.4pt] (0,0) grid (9,9);
+%         \draw[line width=1.6pt] (0,0) rectangle (9,9);
+%         \draw[line width=1.6pt] (9,8) -- (1,8) -- (1,1) -- (8,1) -- (8,7) -- (2,7) -- (2,2) -- (7,2) -- (7,6) -- (3,6) -- (3,3) -- (6,3) -- (6,5) -- (4,5) -- (4,4) -- (5,4);
+%         \node at (1.5,1.5) {2};
+%         \node at (2.5,1.5) {1};
+%         \node at (3.5,1.5) {7};
+%         \node at (4.5,1.5) {6};
+%         \node at (5.5,1.5) {5};
+%         \node at (6.5,1.5) {4};
+%         \node at (7.5,1.5) {3};
+%         \node at (1.5,2.5) {3};
+%         \node at (2.5,2.5) {3};
+%         \node at (3.5,2.5) {2};
+%         \node at (4.5,2.5) {1};
+%         \node at (5.5,2.5) {7};
+%         \node at (6.5,2.5) {6};
+%         \node at (7.5,2.5) {2};
+%         \node at (1.5,3.5) {4};
+%         \node at (2.5,3.5) {4};
+%         \node at (3.5,3.5) {5};
+%         \node at (4.5,3.5) {4};
+%         \node at (5.5,3.5) {3};
+%         \node at (6.5,3.5) {5};
+%         \node at (7.5,3.5) {1};
+%         \node at (1.5,4.5) {5};
+%         \node at (2.5,4.5) {5};
+%         \node at (3.5,4.5) {6};
+%         \node at (4.5,4.5) {1};
+%         \node at (5.5,4.5) {2};
+%         \node at (6.5,4.5) {4};
+%         \node at (7.5,4.5) {7};
+%         \node at (1.5,5.5) {6};
+%         \node at (2.5,5.5) {6};
+%         \node at (3.5,5.5) {7};
+%         \node at (4.5,5.5) {1};
+%         \node at (5.5,5.5) {2};
+%         \node at (6.5,5.5) {3};
+%         \node at (7.5,5.5) {6};
+%         \node at (1.5,6.5) {7};
+%         \node at (2.5,6.5) {7};
+%         \node at (3.5,6.5) {1};
+%         \node at (4.5,6.5) {2};
+%         \node at (5.5,6.5) {3};
+%         \node at (6.5,6.5) {4};
+%         \node at (7.5,6.5) {5};
+%         \node at (1.5,7.5) {1};
+%         \node at (2.5,7.5) {2};
+%         \node at (3.5,7.5) {3};
+%         \node at (4.5,7.5) {4};
+%         \node at (5.5,7.5) {5};
+%         \node at (6.5,7.5) {6};
+%         \node at (7.5,7.5) {7};
+%         \node at (8.5,7.5) {...};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/726807973b0a0c96507df15af000bfbe.png
+% Kunci: 2
+
+% === Soal 4 | Topik: teori-bilangan | Tipe: fillinblank ===
+Select any positive integer $n$ and write down the integers from 0 to $n$, inclusive, in some order with no spaces. What is the minimum value of $n$ for which the resulting string can have the same value when read forwards and backwards? What is the resulting string?
+% Kunci: n=19; for example 918716514312110011213415617819 (the string is not unique)
+
+% === Soal 5 | Topik: teori-bilangan | Tipe: fillinblank ===
+A four-digit positive integer is called ``good'' if it consists of two pairs of same digits in some order but not all four digits are the same. For example, the numbers 2211, 2424 and 7007 are good, while 5555 and 3111 are not. Find the total number of ``good'' four-digit positive integers which are divisible by 7 or 101, but not divisible by both.
+% Kunci: 97
+
+% === Soal 6 | Topik: lainnya | Tipe: fillinblank ===
+In a group of five people, the ages of four of them are known to be 21, 53, 19 and 60. It is known that the average of the five people is an odd number. If we arrange the ages of these five people in an increasing order, then the middle age is a multiple of 3. Find the sum of all possible values for the fifth age.
+% Kunci: 56
+
+% === Soal 7 | Topik: kombinatorika | Tipe: fillinblank ===
+Five chess players, Andy, Boris, Clark, Dick and Eric played in a tournament, where every two participants played against each other exactly once. For each game, a player will get 2 points for a win, 1 point for a draw, and 0 points for a loss. At the end of the tournament, one noticed that: Boris drew all his games, Clark won exactly two games, Dick is ahead of Andy by 1 point, Eric is not in last place and he lost only to the only player who accumulated the lowest number of points. If their total scores are $a$, $b$, $c$, $d$, $e$, respectively, then what is the five-digit number $\overline{abcde}$?
+
+\begin{tabular}{|c|c|c|c|c|c|c|}
+    \hline
+     & Andy & Boris & Clark & Dick & Eric & Total \\ \hline
+    Andy & & & & & & $a$ \\ \hline
+    Boris & & & & & & $b$ \\ \hline
+    Clark & & & & & & $c$ \\ \hline
+    Dick & & & & & & $d$ \\ \hline
+    Eric & & & & & & $e$ \\ \hline
+\end{tabular}
+% Kunci: 34544
+
+% === Soal 8 | Topik: geometri | Tipe: fillinblank ===
+A rectangular sheet of paper is cut into two pieces as shown in the diagram below, where one region is shaded. The eight sides of the shaded region have lengths of 1 cm, 2 cm, 3 cm, 4 cm, 5 cm, 6 cm, 7 cm and 8 cm, in some order. What are the maximum and the minimum possible areas, in $\text{cm}^2$, of the unshaded region?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.012cm, y=-0.012cm, line width=0.8pt]
+%         \fill[gray!25] (39,47) -- (537,47) -- (537,366) -- (455,366) -- (455,89) -- (205,89) -- (205,245) -- (39,245) -- cycle;
+%         \draw (39,47) rectangle (537,366);
+%         \draw (39,245) -- (205,245) -- (205,89) -- (455,89) -- (455,366);
+%         \node[above left] at (39,47) {$A$};
+%         \node[above right] at (537,47) {$B$};
+%         \node[below right] at (537,366) {$C$};
+%         \node[below left] at (39,366) {$D$};
+%         \node[left] at (39,245) {$E$};
+%         \node[below right] at (205,245) {$F$};
+%         \node[below left] at (205,89) {$G$};
+%         \node[below right] at (455,89) {$H$};
+%         \node[below] at (455,366) {$M$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/d2221de09d89bc7ab28a47157d9f82e3.png
+% Kunci: maximum 36, minimum 6
+
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+In an $8\times8$ board, each cell has a bug. After a bell rings, all bugs jump to an adjacent cell in the same row or in the same column, and do not jump out of the board. Each cell can be empty, or contain more than one bug. What is the maximum number of empty cells after the bell rings?
+% Kunci: 44
+
+% === Soal 10 | Topik: kombinatorika | Tipe: fillinblank ===
+We arrange the following seven 4-digit numbers: 2021, 2022, 2023, 2024, 2025, 2026 and 2027 in a row, in such a way that any two adjacent numbers are relatively prime. For example: 2027, 2022, 2023, 2024, 2025, 2026, 2021 is one such arrangement. How many different such arrangements are there?
+% Kunci: 864

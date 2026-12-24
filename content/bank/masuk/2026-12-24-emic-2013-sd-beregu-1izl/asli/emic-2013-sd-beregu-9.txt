@@ -1,0 +1,14 @@
+% === Soal 9 | Topik: teori-bilangan | Tipe: fillinblank ===
+The 9 squares in the diagram below are to be filled in using exactly once each of the digits $0, 1, \ldots, 8$, so that the equation is correct. What is the minimum value of the positive difference of the two three-digit numbers on the left side of the equation?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}
+%       \def\s{0.55}
+%       \foreach \x in {0, 1.1, 1.65, 2.75, 3.3, 3.85, 4.95, 5.5, 6.05, 7.15, 7.7, 8.25}
+%         \draw (\x,0) rectangle (\x+\s,\s);
+%       \foreach \x in {0.825, 2.475, 4.675} \node at (\x,0.275) {$+$};
+%       \node at (6.875,0.275) {$=$};
+%       \foreach \x in {7.425, 7.975, 8.525} \node at (\x,0.275) {\Large 9};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/6d8d3ec810d91477d6a98df4fbe81e34.png
+% Kunci: 24

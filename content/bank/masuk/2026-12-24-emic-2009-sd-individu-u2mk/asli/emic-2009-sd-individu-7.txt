@@ -1,0 +1,18 @@
+% === Soal 7 | Topik: geometri | Tipe: fillinblank ===
+In the given figure, $ABC$ is a right-angled triangle, where $\angle B=90^\circ$, $BC=42$ cm and $AB=56$ cm. A semicircle with $AC$ as a diameter and a quarter circle with $BC$ as radius are drawn. Find the area of the shaded portion, in $\text{cm}^2$. (Use $\pi=\frac{22}{7}$)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.11cm, y=0.11cm, line width=0.7pt]
+%         \fill[gray!25] (0,56) arc (126.87:-53.13:35) -- cycle;
+%         \fill[white] (0,42) arc (90:0:42) -- (0,0) -- cycle;
+%         \draw (0,0) -- (0,56) -- (42,0) -- cycle;
+%         \draw (0,56) arc (126.87:-53.13:35);
+%         \draw (0,42) arc (90:0:42);
+%         \draw (0,0) -- (4,0) -- (4,4) -- (0,4);
+%         \node[left] at (0,56) {$A$};
+%         \node[below left] at (0,0) {$B$};
+%         \node[below right] at (42,0) {$C$};
+%         \node[left] at (0,42) {$D$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/df7c37ad2b567aa78f8a87b8b0fa2c2f.png
+% Kunci: 1715

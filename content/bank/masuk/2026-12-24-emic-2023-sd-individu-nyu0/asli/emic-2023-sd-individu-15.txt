@@ -1,0 +1,20 @@
+% === Soal 15 | Topik: geometri | Tipe: fillinblank ===
+A circular cone with vertex $C$ has point $A$ on the circumference of its base and point $B$ on the segment $AC$, as shown in the diagram below. The shortest possible rope is wrapped once around the cone such that it starts at point $A$ and ends at point $B$. Assume that the base diameter and the slant height of this cone are 6 cm and 12 cm, respectively. If $AB=3$ cm and $D$ is the point on the rope that is closest to $C$, what is the length, in cm, of $CD$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[thick]
+%         \draw[dashed] (0.68,0.48) arc[start angle=180, end angle=0, x radius=1.19, y radius=0.17];
+%         \draw (1.87,4.53) -- (0.68,0.48);
+%         \draw (1.87,4.53) -- (3.06,0.48);
+%         \draw (0.68,0.48) arc[start angle=180, end angle=360, x radius=1.19, y radius=0.40];
+%         \draw[very thick, dashed, dash pattern=on 5pt off 3.5pt] plot[smooth, tension=0.6] coordinates {(0.96,1.40) (1.33,1.41) (1.65,1.39) (2.30,1.27) (2.50,1.21) (2.80,1.08) (2.89,1.04)};
+%         \draw[ultra thick] plot[smooth, tension=0.6] coordinates {(0.68,0.48) (1.00,0.37) (1.50,0.40) (1.87,0.45) (2.20,0.51) (2.40,0.57) (2.55,0.59) (2.70,0.67) (2.89,1.04)};
+%         \fill (0.96,1.40) circle (1.3pt);
+%         \draw[densely dotted, <->, >=angle 90] (0.58,0.68) -- (1.78,4.68);
+%         \node[above] at (1.87,4.53) {$C$};
+%         \node[left, yshift=0.1cm] at (0.96,1.40) {$B$};
+%         \node[left] at (0.68,0.48) {$A$};
+%         \node[rotate=73, font=\footnotesize] at (0.82,2.79) {slant height};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/e2907008bbeb41d51871b3ecba89fc51.png
+% Kunci: 7.2

@@ -1,0 +1,28 @@
+% === Soal 13 | Topik: geometri | Tipe: fillinblank ===
+Let $ABCD$ be a square, where point $E$ lies on the extension of $CB$ such that $\angle BAE=30^\circ$, and point $G$ lies on $AD$ such that $\angle BCG=60^\circ$, as shown in the diagram below. If the area of triangle $CGF$ is $X$ and the area of triangle $BEF$ is $Y$, what is the ratio of $X:Y$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.9cm,y=0.9cm, thick]
+%         \coordinate (C) at (0,0);
+%         \coordinate (B) at (4,0);
+%         \coordinate (A) at (4,4);
+%         \coordinate (D) at (0,4);
+%         \coordinate (E) at ({4+4*tan(30)},0);
+%         \coordinate (G) at ({4/sqrt(3)},4);
+%         \coordinate (F) at (4,{4/sqrt(3)});
+%         \draw (D) -- (A) -- (B) -- (C) -- cycle;
+%         \draw (B) -- (E);
+%         \draw (C) -- (G);
+%         \draw (G) -- (E);
+%         \draw (C) -- (F);
+%         \draw (A) -- (E);
+%         \node[above left, font=\large] at (D) {$D$};
+%         \node[above, font=\large] at (G) {$G$};
+%         \node[above right, font=\large] at (A) {$A$};
+%         \node[right, font=\large] at (F) {$F$};
+%         \node[below left, font=\large] at (C) {$C$};
+%         \node[below, font=\large] at (B) {$B$};
+%         \node[below right, font=\large] at (E) {$E$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/6f02fbb4ea85d27ebf0a51304494df22.png
+% Kunci: 2:1

@@ -1,0 +1,62 @@
+% === Soal 11 | Topik: aljabar | Tipe: fillinblank ===
+As shown in the diagram below, a frog jumps along a triangular spiral path, starting at point $P_0$ (which represents the number 0). The path consists of straight segments whose lengths increase by 1 unit after each turn: the first segment has length 1, the second has length 2, the third has length 3, and so on. Each jump moves the frog by exactly 1 unit along the path to the next numbered point (e.g. jump 1 lands on 1, jump 2 lands on 2, jump 3 lands on 3, and so on). Following this pattern, the frog reaches point $P_1$ (position 6) after 6 jumps and point $P_2$ (position 21) after 21 jumps. Let $P_n$ denote the $n$-th point along the vertical line shown. How many jumps must the frog make to travel starting from $P_0$ to point $P_{14}$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.7, dot/.style={circle, fill=black, inner sep=1.5pt}]
+%         \coordinate (p0) at (0,0);
+%         \coordinate (p1) at (-0.5,-0.866);
+%         \coordinate (p2) at (0.5,-0.866);
+%         \coordinate (p3) at (1.5,-0.866);
+%         \coordinate (p4) at (1.0,0);
+%         \coordinate (p5) at (0.5,0.866);
+%         \coordinate (p6) at (0,1.732);
+%         \coordinate (p7) at (-0.5,0.866);
+%         \coordinate (p8) at (-1,0);
+%         \coordinate (p9) at (-1.5,-0.866);
+%         \coordinate (p10) at (-2,-1.732);
+%         \coordinate (p11) at (-1,-1.732);
+%         \coordinate (p12) at (0,-1.732);
+%         \coordinate (p13) at (1,-1.732);
+%         \coordinate (p14) at (2,-1.732);
+%         \coordinate (p15) at (3,-1.732);
+%         \coordinate (p16) at (2.5,-0.866);
+%         \coordinate (p17) at (2,0);
+%         \coordinate (p18) at (1.5,0.866);
+%         \coordinate (p19) at (1,1.732);
+%         \coordinate (p20) at (0.5,2.598);
+%         \coordinate (p21) at (0,3.464);
+%         \coordinate (p22) at (-0.5,2.598);
+%         \draw[semithick, dashed] (0,4.0) -- (p0);
+%         \draw[thick, ->] (p0) -- (p1) -- (p2) -- (p3) -- (p4) -- (p5) -- (p6) -- (p7) -- (p8) -- (p9) -- (p10) -- (p11) -- (p12) -- (p13) -- (p14) -- (p15) -- (p16) -- (p17) -- (p18) -- (p19) -- (p20) -- (p21) -- (p22) -- (-1.0,1.732);
+%         \foreach \i in {0,...,22} {
+%             \node[dot] at (p\i) {};
+%         }
+%         \node[right] at (p0) {0};
+%         \node[left] at (p0) {$P_0$};
+%         \node[below] at (p1) {1};
+%         \node[below] at (p2) {2};
+%         \node[below] at (p3) {3};
+%         \node[right] at (p4) {4};
+%         \node[right] at (p5) {5};
+%         \node[right] at (p6) {6};
+%         \node[left] at (p6) {$P_1$};
+%         \node[left] at (p7) {7};
+%         \node[left] at (p8) {8};
+%         \node[left] at (p9) {9};
+%         \node[below] at (p10) {10};
+%         \node[below] at (p11) {11};
+%         \node[below] at (p12) {12};
+%         \node[below] at (p13) {13};
+%         \node[below] at (p14) {14};
+%         \node[below] at (p15) {15};
+%         \node[right] at (p16) {16};
+%         \node[right] at (p17) {17};
+%         \node[right] at (p18) {18};
+%         \node[right] at (p19) {19};
+%         \node[right] at (p20) {20};
+%         \node[right] at (p21) {21};
+%         \node[left] at (p21) {$P_2$};
+%         \node[left] at (p22) {22};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/8424d2fd8f36c66dc54fe95e1ff6af4f.png
+% Kunci: 903

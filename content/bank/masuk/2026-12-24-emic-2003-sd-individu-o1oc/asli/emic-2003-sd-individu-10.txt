@@ -1,0 +1,29 @@
+% === Soal 10 | Topik: geometri | Tipe: fillinblank ===
+In the figure below, $\dfrac{EB}{BD}=\dfrac12$ and the area of the shaded part is 42 cm$^2$. Find the area of $\triangle ABC$.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1]
+%         \coordinate (Apt) at (0,4);
+%         \coordinate (Cpt) at (-1.8,0);
+%         \coordinate (Dpt) at (1.8,0);
+%         \coordinate (Ept) at ($(Apt)!0.5!(Cpt)$);
+%         \coordinate (Bpt) at ($(Ept)!0.3333!(Dpt)$);
+%         \fill[gray!40] (Apt) -- (Bpt) -- (Dpt) -- cycle;
+%         \fill[gray!40] (Cpt) -- (Bpt) -- (Dpt) -- cycle;
+%         \draw[very thick] (Apt) -- (Cpt) -- (Dpt) -- cycle;
+%         \draw[very thick] (Apt) -- (Bpt);
+%         \draw[very thick] (Cpt) -- (Bpt);
+%         \draw[very thick] (Ept) -- (Dpt);
+%         \fill (Apt) circle (1.5pt);
+%         \node[above] at (Apt) {$A$};
+%         \fill (Cpt) circle (1.5pt);
+%         \node[below left] at (Cpt) {$C$};
+%         \fill (Dpt) circle (1.5pt);
+%         \node[below right] at (Dpt) {$D$};
+%         \fill (Ept) circle (1.5pt);
+%         \node[left] at (Ept) {$E$};
+%         \fill (Bpt) circle (1.5pt);
+%         \node[above right] at (Bpt) {$B$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/b6f7812a8c9975dcefa392e324da5c47.png
+% Kunci: 21 (computed; no answer key in the source folder)

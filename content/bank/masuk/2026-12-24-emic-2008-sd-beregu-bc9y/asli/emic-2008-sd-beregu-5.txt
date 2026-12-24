@@ -1,0 +1,93 @@
+% === Soal 5 | Topik: kombinatorika | Tipe: fillinblank ===
+On the following $8\times8$ board, draw a single path going between squares with common sides so that
+\begin{itemize}
+    \item[(a)] it is closed and not self-intersecting;
+    \item[(b)] it passes through every square with a circle, though not necessarily every square;
+    \item[(c)] it turns (left or right) at every square with a black circle, but does not do so on either the square before or the one after;
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.01cm, y=-0.01cm]
+%         \foreach \ox in {19,368,719,1035} {
+%             \begin{scope}[shift={(\ox,12)}]
+%                 \draw[line width=0.6pt, step=0.55cm] (0,0) grid (165,165);
+%                 \draw[line width=1.1pt, ->] (-19,82.5) -- (65,82.5);
+%             \end{scope}
+%         }
+%         \begin{scope}[shift={(19,12)}]
+%             \draw[line width=0.9pt, gray!40, dashed, <->] (82.5,8) -- (82.5,157);
+%             \fill (82.5,82.5) circle (15);
+%         \end{scope}
+%         \begin{scope}[shift={(368,12)}]
+%             \draw[line width=0.9pt, gray!40, dashed, <-] (82.5,5) -- (82.5,50);
+%             \draw[line width=0.9pt, gray!40, dashed, <-] (82.5,160) -- (82.5,115);
+%             \fill (82.5,82.5) circle (15);
+%         \end{scope}
+%         \begin{scope}[shift={(719,12)}]
+%             \draw[line width=1.1pt, ->] (82.5,65) -- (82.5,10);
+%             \draw[line width=0.9pt, gray!40, dashed, <->] (20,27.5) -- (145,27.5);
+%             \fill (82.5,82.5) circle (15);
+%         \end{scope}
+%         \begin{scope}[shift={(1035,12)}]
+%             \draw[line width=1.1pt, ->] (82.5,100) -- (82.5,155);
+%             \draw[line width=0.9pt, gray!40, dashed, <->] (20,137.5) -- (145,137.5);
+%             \fill (82.5,82.5) circle (15);
+%         \end{scope}
+%         \draw[line width=2.3pt, gray!40] (205,90) -- (218,118) -- (260,62);
+%         \draw[line width=2.3pt, gray!70] (551,59) -- (609,118);
+%         \draw[line width=2.3pt, gray!70] (609,59) -- (551,118);
+%         \draw[line width=2.3pt, gray!70] (896,62) -- (954,121);
+%         \draw[line width=2.3pt, gray!70] (954,62) -- (896,121);
+%         \draw[line width=2.3pt, gray!70] (1211,57) -- (1269,116);
+%         \draw[line width=2.3pt, gray!70] (1269,57) -- (1211,116);
+%     \end{tikzpicture}
+
+    \item[(d)] it does not turn (left or right) at any square with a white circle, but must do so on either the square before or the one after, or both.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.01cm, y=-0.01cm]
+%         \foreach \ox in {19,366,718,1042} {
+%             \begin{scope}[shift={(\ox,12)}]
+%                 \draw[line width=0.6pt, step=0.55cm] (0,0) grid (165,165);
+%             \end{scope}
+%         }
+%         \begin{scope}[shift={(19,12)}]
+%             \draw[line width=1.1pt, ->] (-19,82.5) -- (65,82.5);
+%             \draw[line width=0.9pt, gray!40, dashed, <->] (82.5,8) -- (82.5,157);
+%             \filldraw[line width=0.6pt, fill=white] (82.5,82.5) circle (15);
+%         \end{scope}
+%         \begin{scope}[shift={(366,12)}]
+%             \draw[line width=1.1pt, ->] (-19,82.5) -- (184,82.5);
+%             \draw[line width=0.9pt, gray!40, dashed, <-] (82.5,5) -- (82.5,50);
+%             \draw[line width=0.9pt, gray!40, dashed, <-] (82.5,160) -- (82.5,115);
+%             \filldraw[line width=0.6pt, fill=white] (82.5,82.5) circle (15);
+%         \end{scope}
+%         \begin{scope}[shift={(718,12)}]
+%             \draw[line width=1.1pt, ->] (27.5,135) -- (27.5,82.5) -- (184,82.5);
+%             \draw[line width=0.9pt, gray!40, dashed, ->] (27.5,165) -- (27.5,140);
+%             \filldraw[line width=0.6pt, fill=white] (82.5,82.5) circle (15);
+%         \end{scope}
+%         \begin{scope}[shift={(1042,12)}]
+%             \draw[line width=1.1pt, ->] (27.5,5) -- (27.5,40);
+%             \draw[line width=1.1pt, ->] (27.5,40) -- (27.5,82.5) -- (184,82.5);
+%             \draw[line width=0.9pt, gray!40, dashed, <->] (137.5,8) -- (137.5,157);
+%             \filldraw[line width=0.6pt, fill=white] (82.5,82.5) circle (15);
+%         \end{scope}
+%         \draw[line width=2.3pt, gray!70] (246,59) -- (304,118);
+%         \draw[line width=2.3pt, gray!70] (304,59) -- (246,118);
+%         \draw[line width=2.3pt, gray!40] (596,90) -- (609,118) -- (651,62);
+%         \draw[line width=2.3pt, gray!40] (927,90) -- (940,118) -- (982,62);
+%         \draw[line width=2.3pt, gray!40] (1217,90) -- (1230,118) -- (1272,62);
+%     \end{tikzpicture}
+
+\end{itemize}
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.6]
+%     \draw (0,0) grid (8,8);
+%     \foreach \r/\c in {2/1,2/3,2/4,3/0,3/5} { \fill (\c+0.5,7.5-\r) circle (0.27); }
+%     \foreach \r/\c in {1/6,1/7,3/7,4/1,4/3,5/1,6/1,6/5,6/6,7/6} { \draw (\c+0.5,7.5-\r) circle (0.27); }
+% \end{tikzpicture}
+% images: /uploads/diagrams/967fb5ffa9c77440a74e461bd046a9e4.png
+% images: /uploads/diagrams/437467c1e85ed9d41b7d10b212d3f6ed.png
+% images: /uploads/diagrams/5ff620246926d8a1c4994be8e44f615c.png
+% Kunci: unique loop (computed; the answer key gives no figure). Rows from the top, B = black, W = white, - and | are path edges:

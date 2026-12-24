@@ -1,0 +1,31 @@
+% === Soal 7 | Topik: geometri | Tipe: fillinblank ===
+Given: $ABCD$ is a rectangle, $BF=FC$ and $DE=6EC$. What is the ratio between the unshaded area and the shaded area?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1]
+%         \coordinate (Apt) at (0,3);
+%         \coordinate (Bpt) at (7,3);
+%         \coordinate (Cpt) at (7,0);
+%         \coordinate (Dpt) at (0,0);
+%         \coordinate (Fpt) at (7,1.5);
+%         \coordinate (Ept) at (6,0);
+%         \fill[gray!40] (Apt) -- (Bpt) -- (Cpt) -- (Dpt) -- cycle;
+%         \fill[white] (Apt) -- (Fpt) -- (Ept) -- cycle;
+%         \draw[very thick] (Apt) -- (Bpt) -- (Cpt) -- (Dpt) -- cycle;
+%         \draw[very thick] (Apt) -- (Fpt);
+%         \draw[very thick] (Apt) -- (Ept);
+%         \fill (Apt) circle (1.5pt);
+%         \node[left] at (Apt) {$A$};
+%         \fill (Bpt) circle (1.5pt);
+%         \node[right] at (Bpt) {$B$};
+%         \fill (Cpt) circle (1.5pt);
+%         \node[below right] at (Cpt) {$C$};
+%         \fill (Dpt) circle (1.5pt);
+%         \node[below left] at (Dpt) {$D$};
+%         \fill (Fpt) circle (1.5pt);
+%         \node[right] at (Fpt) {$F$};
+%         \fill (Ept) circle (1.5pt);
+%         \node[below] at (Ept) {$E$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/49ce1f0df9ca716239f9721e93d3b956.png
+% Kunci: 9:19 (computed; no answer key in the source folder)

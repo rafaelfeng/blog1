@@ -1,0 +1,37 @@
+% === Soal 8 | Topik: geometri | Tipe: fillinblank ===
+$ABCD$ is a square. $K$, $L$, $M$ and $N$ are points on $BC$ such that $BK=KL=LM=MN=NC$. $E$ is the point on $AD$ such that $AE=BK$. In degrees, what is the measure of $\angle AKE+\angle ALE+\angle AME+\angle ANE+\angle ACE$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1.0]
+%         \coordinate (A) at (0,5);
+%         \coordinate (B) at (5,5);
+%         \coordinate (C) at (5,0);
+%         \coordinate (D) at (0,0);
+%         \coordinate (E) at (0,4);
+%         \coordinate (K) at (5,4);
+%         \coordinate (L) at (5,3);
+%         \coordinate (M) at (5,2);
+%         \coordinate (Npt) at (5,1);
+%         \draw (A) rectangle (C);
+%         \draw (A) -- (K);
+%         \draw (A) -- (L);
+%         \draw (A) -- (M);
+%         \draw (A) -- (Npt);
+%         \draw (A) -- (C);
+%         \draw (E) -- (K);
+%         \draw (E) -- (L);
+%         \draw (E) -- (M);
+%         \draw (E) -- (Npt);
+%         \draw (E) -- (C);
+%         \node[above left] at (A) {$A$};
+%         \node[above right] at (B) {$B$};
+%         \node[below right] at (C) {$C$};
+%         \node[below left] at (D) {$D$};
+%         \node[left] at (E) {$E$};
+%         \node[right] at (K) {$K$};
+%         \node[right] at (L) {$L$};
+%         \node[right] at (M) {$M$};
+%         \node[right] at (Npt) {$N$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/7135f66128aae3aa97be235c03df7a64.png
+% Kunci: 45 (computed; no answer key in the source folder)

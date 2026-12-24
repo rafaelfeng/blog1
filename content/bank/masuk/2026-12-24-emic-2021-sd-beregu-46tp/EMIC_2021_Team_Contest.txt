@@ -1,0 +1,68 @@
+% Judul  : EMIC 2021 Team Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2021-team-contest-qvyxth
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: kombinatorika | Tipe: fillinblank ===
+In the diagram below, a $9\times9$ chessboard is shown where each unit square is alternately coloured in black or white and each of its four corners is coloured in black. Now, a lame bishop starts on any black square. If in each move it can go to any diagonally adjacent black square without visiting any white squares, what is the minimum number of moves required to be able to visit all the black squares, not necessarily returning to its starting square? Draw the path.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.4]
+%     \foreach \x in {0,...,8} { \foreach \y in {0,...,8} {
+%         \pgfmathtruncatemacro{\s}{mod(\x+\y,2)}
+%         \ifnum\s=0 \fill[black!80] (\x,\y) rectangle (\x+1,\y+1); \fi
+%     } }
+%     \draw (0,0) grid (9,9);
+% \end{tikzpicture}
+% images: /uploads/diagrams/431b9e47e5080b0122f03bb36d87bbc9.png
+% Kunci: 48 (computed; the answer key file in the source folder is empty); the 25 black squares in odd rows (counting from 1) must each be visited and the walk alternates between them and the other 16, so at least 48 moves are needed
+
+% === Soal 2 | Topik: kombinatorika | Tipe: fillinblank ===
+A $1\times2021$ plank is to be cut into 2021 unit squares. In each move, we can either cut through a single plank, dividing it into two (not necessarily equal), or through a stack of planks of equal length, dividing each of them into two in the same way. Your task is to achieve this goal using as few cuts as you can. How many cuts do you need? Describe your process in full detail.
+% Kunci: 11 (computed; the answer key file in the source folder is empty)
+
+% === Soal 3 | Topik: teori-bilangan | Tipe: fillinblank ===
+How many positive integers from 1 to 2021 inclusive are divisible by either 2 or 5 but not by any other prime numbers?
+% Kunci: 33 (computed; the answer key file in the source folder is empty)
+
+% === Soal 4 | Topik: lainnya | Tipe: fillinblank ===
+The first few positive integers starting from 1 were written on a board. If one of the numbers was erased, then the average of the remaining numbers becomes $\frac{45}{4}$. Which number was erased?
+% Kunci: 6 (computed; the answer key file in the source folder is empty)
+
+% === Soal 5 | Topik: geometri | Tipe: fillinblank ===
+A thin plastic triangle that is lying on a flat surface may be flipped over any of its edges repeatedly. Whenever its new position shares an interior point with its initial position after several flips, the two triangles must coincide perfectly. If triangles with equal angles are viewed as the same triangle, find the angles of all possible triangles with this property.
+% Kunci: (60,60,60), (45,45,90), (30,60,90), (30,30,120) (computed; the answer key file in the source folder is empty)
+
+% === Soal 6 | Topik: geometri | Tipe: fillinblank ===
+A cube, with side length 6 cm, is to be dissected into 49 smaller cubes. If the sizes of the smaller cubes do not need to be all the same but the side length, in cm, of each smaller cube must be an integer, then how many types of cubes of different sizes do we have? What is the number of cubes of each type?
+% Kunci: 3 types: 36 cubes of side 1 cm, 9 cubes of side 2 cm, 4 cubes of side 3 cm (computed; the answer key file in the source folder is empty)
+
+% === Soal 7 | Topik: lainnya | Tipe: fillinblank ===
+Satya has some number of apples and oranges. It is known that the total number of those fruits that he has initially is between 100 and 300 and the ratio between the number of apples to the number of oranges is $7:4$. Then, each day, he randomly eats two of them, but not necessarily of the same kind. On the 10th day, after he eats two of them, the ratio becomes $8:5$. How many apples and oranges in total does Satya initially have?
+% Kunci: 176 (computed; the answer key file in the source folder is empty)
+
+% === Soal 8 | Topik: teori-bilangan | Tipe: fillinblank ===
+How many ten-digit positive integer multiples of 11111 do not contain two identical digits?
+% Kunci: 3456 (computed; the answer key file in the source folder is empty)
+
+% === Soal 9 | Topik: teori-bilangan | Tipe: fillinblank ===
+In the diagram below, ten beads labelled as $A$, $B$, $C$, $D$, $E$, $F$, $G$, $H$, $I$ and $J$ are arranged in clockwise order on a circle, where bead $A$ is labelled 9 and bead $F$ is labelled 10. The remaining eight beads are to be labelled with the numbers 1, 2, 3, 4, 5, 6, 7 and 8, using each number exactly once. If the number on $G$ must be greater than the number on $E$ and the sum of the numbers of any two adjacent beads must be a prime number, list all different possible labellings.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1.3]
+%     \draw (0,0) circle (1);
+%     \foreach \l [count=\i from 0] in {A,B,C,D,E,F,G,H,I,J} {
+%         \fill (90-36*\i:1) circle (2pt);
+%         \node at (90-36*\i:1.3) {$\l$};
+%     }
+%     \node at (90:0.7) {\small 9};
+%     \node at (-90:0.7) {\small 10};
+% \end{tikzpicture}
+% images: /uploads/diagrams/eac1af8bad2a45cfa85f5d5b68989556.png
+% Kunci: 11 labellings (B, C, D, E, G, H, I, J): 2,1,4,3,7,6,5,8; 2,3,4,1,7,6,5,8; 2,5,6,1,7,4,3,8; 2,5,8,3,7,6,1,4; 4,1,2,3,7,6,5,8; 4,3,2,1,7,6,5,8; 4,7,6,1,3,2,5,8; 4,7,6,1,3,8,5,2; 8,3,4,1,7,6,5,2; 8,5,2,3,7,6,1,4; 8,5,6,1,7,4,3,2 (computed; the answer key file in the source folder is empty)
+
+% === Soal 10 | Topik: lainnya | Tipe: fillinblank ===
+The road between Town $M$ and Town $S$ is 15 km long. Anna and Boris both leave Town $M$ at noon, where Anna walks and Boris is riding a bike. Meanwhile, their friend Olga walks starting from Town $S$ to Town $M$ and all three of them are travelling on the same road. When Boris meets Olga, he gives Olga the bike and walks the rest of the way, while Olga travels by bike until she meets Anna and gives Anna the bike. Anna then bikes the rest of the way, arriving in Town $S$ at the same time as Boris. If the walking speed of each person is 6 km/h and their biking speed is 15 km/h, how many hours before noon did Olga leave Town $S$?
+% Kunci: \frac{3}{11} hours (computed; the answer key file in the source folder is empty)

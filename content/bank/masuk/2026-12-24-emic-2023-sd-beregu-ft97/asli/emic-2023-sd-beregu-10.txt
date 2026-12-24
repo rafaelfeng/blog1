@@ -1,0 +1,9 @@
+% === Soal 10 | Topik: kombinatorika | Tipe: fillinblank ===
+The rhombus shape below is formed by using 25 dots arranged in a triangular grid. The distances between any two adjacent dots are equal. What is the number of equilateral triangles that can be drawn with 3 dots from these 25 dots as vertices?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.8]
+%     \foreach \i in {0,...,4} { \foreach \j in {0,...,4} { \fill ({\i+0.5*\j},{0.866*\j}) circle (2.5pt); } }
+% \end{tikzpicture}
+% images: /uploads/diagrams/0f434412f48e718c72fbb72b5ec00943.png
+% Kunci: 100

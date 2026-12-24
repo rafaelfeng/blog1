@@ -1,0 +1,28 @@
+% === Soal 7 | Topik: geometri | Tipe: fillinblank ===
+In the figure below, the area of triangle $ABC$ is $12\text{ cm}^2$. $DCFE$ is a parallelogram with vertex $D$ on the line segment $AC$ and $F$ is on the extension of line segment $BC$. If $BC=3CF$, find the area of the shaded region, in $\text{cm}^2$.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.85, line width=0.8pt]
+%         \coordinate (A) at (0.5,5);
+%         \coordinate (B) at (0,0);
+%         \coordinate (C) at (4.5,0);
+%         \coordinate (F) at (6,0);
+%         \coordinate (D) at (2.74,2.2);
+%         \coordinate (E) at (4.24,2.2);
+%         \fill[gray!40] (A) -- (D) -- (E) -- cycle;
+%         \fill[gray!40] (B) -- (D) -- (E) -- cycle;
+%         \draw (A) -- (B) -- (F);
+%         \draw (A) -- (C);
+%         \draw (A) -- (E);
+%         \draw (B) -- (E);
+%         \draw (D) -- (E);
+%         \draw (E) -- (F);
+%         \node at (A) [above=2pt] {$A$};
+%         \node at (B) [below left=1pt] {$B$};
+%         \node at (C) [below=2pt] {$C$};
+%         \node at (F) [below right=1pt] {$F$};
+%         \node at (D) [left=2pt] {$D$};
+%         \node at (E) [above right=1pt] {$E$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/66a157070987cf818277812569095935.png
+% Kunci: 4

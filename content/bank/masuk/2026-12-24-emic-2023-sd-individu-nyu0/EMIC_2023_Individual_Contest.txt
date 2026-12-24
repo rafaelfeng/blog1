@@ -1,0 +1,234 @@
+% Judul  : EMIC 2023 Individual Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2023-individual-contest-ohtb4u
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 15
+%====================================================================
+
+% === Soal 1 | Topik: geometri | Tipe: fillinblank ===
+What is the area, in $\text{cm}^2$, of the shaded diagram (bull shape) formed by six identical arcs (namely $a$, $b$, $c$, $d$, $e$, $f$) and fifteen segments, given that the side length of each unit square is 1 cm and all six arcs are in $1\times3$ or $3\times1$ rectangles?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.5cm,y=0.5cm]
+%         \fill[black!41] (0,8)
+%             .. controls (1.555,7.782) and (2.378,7.591) .. (3,7)
+%             -- (4,8)
+%             .. controls (5.204,8.867) and (5.796,8.88) .. (7,9)
+%             .. controls (8.204,8.88) and (8.796,8.867) .. (10,8)
+%             -- (16,7) -- (20,5) -- (16.17,5.8) -- (17,4) -- (17,0)
+%             .. controls (16.657,1.714) and (16.823,1.286) .. (16,3)
+%             -- (13.8,4) -- (9.2,4) -- (7,3)
+%             .. controls (6.177,1.286) and (6.343,1.714) .. (6,0)
+%             -- (6,5) -- (5,4) -- (5,3) -- (3,5)
+%             .. controls (1.58,5.71) and (1.42,5.716) .. (0,6)
+%             -- (3,6) -- cycle;
+%         \draw[line width=0.9pt] (0,0) grid (20,9);
+%         \draw[line width=1.3pt] (0,8)
+%             .. controls (1.555,7.782) and (2.378,7.591) .. (3,7)
+%             -- (4,8)
+%             .. controls (5.204,8.867) and (5.796,8.88) .. (7,9)
+%             .. controls (8.204,8.88) and (8.796,8.867) .. (10,8)
+%             -- (16,7) -- (20,5) -- (16.17,5.8) -- (17,4) -- (17,0)
+%             .. controls (16.657,1.714) and (16.823,1.286) .. (16,3)
+%             -- (13.8,4) -- (9.2,4) -- (7,3)
+%             .. controls (6.177,1.286) and (6.343,1.714) .. (6,0)
+%             -- (6,5) -- (5,4) -- (5,3) -- (3,5)
+%             .. controls (1.58,5.71) and (1.42,5.716) .. (0,6)
+%             -- (3,6) -- cycle;
+%         \node at (1.2,5.22) {$a$};
+%         \node at (2.42,7.65) {$b$};
+%         \node at (4.4,8.68) {$c$};
+%         \node at (9.52,8.53) {$d$};
+%         \node at (16.55,1.4) {$e$};
+%         \node at (6.58,1.45) {$f$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/f9ca6555cb40af2e9b134ca4435161c4.png
+% Kunci: 64
+
+% === Soal 2 | Topik: teori-bilangan | Tipe: fillinblank ===
+Thirty students from five classes in one school decided to join the ``Donate a book'' initiative and brought a total of 40 books for the library. Students from the same class brought the same number of books, and students from different classes brought different numbers of books. If every student donated at least one book, how many students donated exactly one book?
+% Kunci: 26
+
+% === Soal 3 | Topik: teori-bilangan | Tipe: fillinblank ===
+The product of five consecutive positive integers is 120 times greater than $\overline{ABABAB}$, where $A$ and $B$ are non-zero digits. What is the largest of those five numbers?
+% Kunci: 39
+
+% === Soal 4 | Topik: teori-bilangan | Tipe: fillinblank ===
+A perfect square is the square of an integer. How many integers from 1 to 2023 are not perfect squares but all their digits are perfect squares?
+% Kunci: 117
+
+% === Soal 5 | Topik: lainnya | Tipe: fillinblank ===
+Mr.\ Sun was traveling in an old bus that was moving at a constant speed on a road with kilometre markers, which indicate the distance in kilometres from the road's start. Two examples of such kilometre markers are given below. A moment before falling asleep, he saw that the bus was passing a kilometre marker labelled with a two-digit number. After exactly one hour, Mr.\ Sun opened his eyes and saw the bus passing a kilometre marker labelled with a three-digit number, and he remembered that: its first digit was equal to the second digit of the number he saw before falling asleep, the second digit of the three-digit number was 0, and the third digit of the three-digit number was equal to the first digit of the number he saw before falling asleep. Mr.\ Sun then slept for exactly two more hours before waking up, when he saw the bus passing a kilometre marker with a number that was almost the same as the second number, except that the second digit had been replaced by another digit. What was the speed, in km/h, of the bus?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}
+%         \draw[line width=1pt, rounded corners=0.24cm] (0,0) rectangle (1.75,1.75);
+%         \draw[line width=1pt, rounded corners=0.15cm] (0.09,0.09) rectangle (1.66,1.66);
+%         \node at (0.875,1.28) {\fontsize{18}{18}\selectfont\textbf{\scalebox{0.82}[1]{KM}}};
+%         \draw[line width=1.2pt] (0.33,0.94) -- (1.42,0.94);
+%         \node at (0.875,0.42) {\fontsize{23}{23}\selectfont\textbf{73}};
+%         \begin{scope}[xshift=3.45cm]
+%             \draw[line width=1pt, rounded corners=0.24cm] (0,0) rectangle (1.75,1.75);
+%             \draw[line width=1pt, rounded corners=0.15cm] (0.09,0.09) rectangle (1.66,1.66);
+%             \node at (0.875,1.28) {\fontsize{18}{18}\selectfont\textbf{\scalebox{0.82}[1]{KM}}};
+%             \draw[line width=1.2pt] (0.33,0.94) -- (1.42,0.94);
+%             \node at (0.875,0.42) {\fontsize{23}{23}\selectfont\textbf{152}};
+%         \end{scope}
+%     \end{tikzpicture}
+% images: /uploads/diagrams/d2da2d7b2acd9ee0c12d3c11b404dc76.png
+% Kunci: 45
+
+% === Soal 6 | Topik: teori-bilangan | Tipe: fillinblank ===
+What is the sum of all possible 4-digit numbers $\overline{abcd}$, where $a\neq0$, satisfying $\overline{abcd}+a+b+c+d=2023$?
+% Kunci: 4012
+
+% === Soal 7 | Topik: geometri | Tipe: fillinblank ===
+Alex has a large piece of paper of width 6 cm and length 94 cm. He wants to cut as many rectangles as possible from this paper such that each rectangle has integer side lengths in cm and perimeter 20 cm. What is the largest possible number of rectangles he can get?
+% Kunci: 61
+
+% === Soal 8 | Topik: lainnya | Tipe: fillinblank ===
+Allen, Bob and Cindy are walking around a circular lake trail. They start walking from the same location at the same time. Bob is walking clockwise, while Cindy and Allen are walking counterclockwise. They all walk at constant speeds. After a while, Bob meets Cindy for the first time. Then 3 minutes later, Bob meets Allen. Finally, another 14 minutes later, Bob meets Cindy for the second time. It is known that Cindy's speed is $\frac34$ of Bob's speed and the lake trail is 2023 metres long. How many minutes after Bob meets Cindy for the first time will Bob meet Allen for the second time?
+% Kunci: 23
+
+% === Soal 9 | Topik: geometri | Tipe: fillinblank ===
+Two perpendicular chords of a circle, $AB$ and $CD$, intersect each other at point $E$, as shown in the diagram below. If $AE=28$ cm, $EB=84$ cm and $CE=42$ cm, what is the area, in $\text{cm}^2$, of the circle? (Take $\pi=\frac{22}{7}$.)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.038cm,y=0.038cm]
+%         \draw[thick] (28,7) circle (56.44);
+%         \draw[thick] (-28,0) -- (84,0);
+%         \draw[thick] (0,-42) -- (0,56);
+%         \draw[thick] (0,0) rectangle (4,4);
+%         \node[left] at (-28,0) {$A$};
+%         \node[right] at (84,0) {$B$};
+%         \node[above left] at (0,56) {$D$};
+%         \node[below left] at (0,-42) {$C$};
+%         \node[below left] at (0,0) {$E$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/2b260e5196335dcb1bb98f1633702ed7.png
+% Kunci: 10010
+
+% === Soal 10 | Topik: kombinatorika | Tipe: fillinblank ===
+The diagram below is a map of all roads in a city. What is the shortest distance from $A$ to $B$, in km, traveling only along these roads?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[very thick]
+%         \coordinate (A) at (1.93,6.89);
+%         \coordinate (T) at (4.62,6.91);
+%         \coordinate (L) at (0.74,5.27);
+%         \coordinate (M1) at (2.16,5.28);
+%         \coordinate (C) at (3.95,5.61);
+%         \coordinate (M2) at (3.09,4.81);
+%         \coordinate (R1) at (4.90,4.70);
+%         \coordinate (R2) at (6.75,5.42);
+%         \coordinate (L2) at (1.08,3.98);
+%         \coordinate (S) at (1.93,0.73);
+%         \coordinate (B) at (6.25,2.26);
+%         \draw (A) -- (T);
+%         \draw (A) -- (L);
+%         \draw (L) -- (M1);
+%         \draw (L) -- (L2);
+%         \draw (L2) -- (M2);
+%         \draw (L2) -- (S);
+%         \draw (M1) -- (C);
+%         \draw (C) -- (T);
+%         \draw (R1) -- (R2);
+%         \draw (R1) -- (B);
+%         \draw (R1) -- (S);
+%         \draw plot[smooth, tension=0.6] coordinates {(3.95,5.61) (4.60,5.64) (5.30,5.60) (6.00,5.53) (6.75,5.42)};
+%         \draw plot[smooth, tension=0.6] coordinates {(3.95,5.61) (3.93,5.49) (3.79,5.29) (3.70,5.17) (3.60,5.07) (3.48,4.97) (3.33,4.89) (3.23,4.85) (3.09,4.81)};
+%         \draw plot[smooth, tension=0.6] coordinates {(3.09,4.81) (3.40,4.88) (3.70,4.93) (4.00,4.93) (4.30,4.90) (4.60,4.82) (4.90,4.70)};
+%         \draw plot[smooth, tension=0.5] coordinates {(1.93,6.89) (2.40,6.79) (2.85,6.72) (3.03,6.64) (3.04,6.56) (2.80,6.50) (2.40,6.46) (1.95,6.38) (1.90,6.32) (2.03,6.32) (2.34,6.24) (2.64,6.16) (2.82,6.08) (2.75,6.00) (2.45,5.92) (2.08,5.84) (1.81,5.76) (1.71,5.68) (1.74,5.60) (1.81,5.52) (1.92,5.44) (2.05,5.36) (2.16,5.28)};
+%         \draw plot[smooth, tension=0.6] coordinates {(2.16,5.28) (2.31,5.22) (2.40,5.18) (2.51,5.14) (2.72,5.08) (2.90,5.10) (3.10,5.20) (3.25,5.31) (3.22,5.19) (3.18,5.04) (3.12,4.92) (3.09,4.81)};
+%         \draw plot[smooth, tension=0.6] coordinates {(3.95,5.61) (4.30,5.57) (4.45,5.51) (4.55,5.44) (4.65,5.36) (4.70,5.29)} -- (4.37,5.23) plot[smooth, tension=0.6] coordinates {(4.37,5.23) (4.45,5.16) (4.65,5.10) (4.85,5.02) (4.92,4.92) (4.92,4.79) (4.90,4.70)};
+%         \draw[rounded corners=3pt] (4.62,6.91) -- (4.90,7.09) -- (5.15,7.22) -- (5.30,7.26) -- (5.18,6.79) -- (5.05,6.44) -- (4.95,6.26) -- (5.15,6.46) -- (5.30,6.59) -- (5.45,6.64) -- (5.60,6.74) -- (5.75,6.84) -- (5.90,6.96) -- (6.07,7.06) -- (6.15,6.79) -- (6.22,6.49) -- (6.30,6.34) -- (6.40,6.49) -- (6.52,6.64) -- (6.60,6.39) -- (6.68,6.12) -- (6.80,6.06) -- (6.92,6.12) -- (6.96,5.94) -- (6.88,5.69) -- (6.75,5.42);
+%         \draw[rounded corners=3pt] (6.75,5.42) -- (6.72,5.29) -- (6.57,5.22) -- (6.46,5.10) -- (6.36,4.98) -- (6.30,4.86) -- (6.25,4.74) -- (6.27,4.62) -- (6.42,4.50) -- (6.65,4.38) -- (6.83,4.26) -- (6.60,4.20) -- (6.33,4.14) -- (6.46,4.02) -- (6.62,3.90) -- (6.78,3.78) -- (6.94,3.66) -- (7.06,3.54) -- (6.50,3.52) -- (5.92,3.51) -- (5.98,3.39) -- (6.18,3.28) -- (6.36,3.16) -- (6.53,3.04) -- (6.68,2.92) -- (6.77,2.79) -- (6.70,2.64) -- (6.50,2.49) -- (6.28,2.34) -- (6.25,2.26);
+%         \draw plot[smooth, tension=0.6] coordinates {(6.25,2.26) (5.90,2.30) (5.60,2.31) (5.30,2.31) (5.00,2.29) (4.75,2.31) (4.57,2.34) (4.43,2.22) (4.32,2.10) (4.28,1.98) (4.27,1.74) (4.30,1.49) (4.25,1.34) (4.00,1.30) (3.70,1.30) (3.45,1.24) (3.33,1.12) (3.31,0.89) (3.31,0.59) (3.28,0.34) (3.22,0.14) (3.15,0.34) (3.05,0.54) (2.95,0.69) (2.87,0.79) (2.60,0.84) (2.30,0.84) (2.05,0.87) (1.92,0.86) (1.87,0.79) (1.93,0.73)};
+%         \node[font=\scriptsize] at (3.45,7.16) {4 km};
+%         \node[font=\scriptsize] at (0.88,6.29) {3 km};
+%         \node[font=\scriptsize] at (1.58,5.03) {2 km};
+%         \node[font=\scriptsize] at (0.40,4.64) {2 km};
+%         \node[font=\scriptsize] at (2.56,4.25) {4 km};
+%         \node[font=\scriptsize] at (1.04,2.44) {5 km};
+%         \node[font=\scriptsize] at (3.15,5.73) {3 km};
+%         \node[font=\scriptsize] at (3.96,6.52) {2 km};
+%         \node[font=\scriptsize] at (5.16,5.79) {5 km};
+%         \node[font=\scriptsize] at (4.18,5.32) {\scalebox{0.78}[1]{1 km}};
+%         \node[font=\scriptsize] at (4.10,4.62) {2 km};
+%         \node[font=\scriptsize] at (5.78,4.72) {3 km};
+%         \node[font=\scriptsize] at (5.00,3.60) {4 km};
+%         \node[font=\scriptsize] at (3.08,3.01) {6 km};
+%         \node[font=\scriptsize] at (2.10,6.07) {6 km};
+%         \node[font=\scriptsize] at (2.68,4.92) {3 km};
+%         \node[font=\scriptsize] at (5.15,5.24) {4 km};
+%         \node[font=\scriptsize] at (6.58,6.93) {7 km};
+%         \node[font=\scriptsize] at (7.24,3.91) {8 km};
+%         \node[font=\scriptsize] at (5.02,2.14) {9 km};
+%         \foreach \p in {A,T,L,M1,C,M2,R1,R2,L2,S,B} \filldraw[fill=white,draw=black,semithick] (\p) circle (2pt);
+%         \node[font=\small] at (1.80,7.16) {\textbf{\textit{A}}};
+%         \node[font=\small] at (6.29,2.06) {\textbf{\textit{B}}};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/39dbf2a6426f5cfd32f035db56c69787.png
+% Kunci: 13
+
+% === Soal 11 | Topik: teori-bilangan | Tipe: fillinblank ===
+Each passenger on the train has a ticket. The tickets are numbered with consecutive 6-digit numbers, starting from some number greater than or equal to 100000. It is known that the number of passengers whose ticket number ends with 23 is exactly $\frac{1}{108}$ of the number of all passengers. What is the largest possible number of passengers on the train?
+% Kunci: 1296
+
+% === Soal 12 | Topik: aljabar | Tipe: fillinblank ===
+There is a sequence of positive integers. The first term of the sequence is 1, the second term is 2, the third term is 3 and the square of each number starting from the second one equals the sum of the two neighbouring terms. For example, for the second term we have that $2^2=1+3$. What is the remainder when the 2023rd term is divided by 11?
+% Kunci: 2
+
+% === Soal 13 | Topik: geometri | Tipe: fillinblank ===
+Let $ABCD$ be a square, where point $E$ lies on the extension of $CB$ such that $\angle BAE=30^\circ$, and point $G$ lies on $AD$ such that $\angle BCG=60^\circ$, as shown in the diagram below. If the area of triangle $CGF$ is $X$ and the area of triangle $BEF$ is $Y$, what is the ratio of $X:Y$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.9cm,y=0.9cm, thick]
+%         \coordinate (C) at (0,0);
+%         \coordinate (B) at (4,0);
+%         \coordinate (A) at (4,4);
+%         \coordinate (D) at (0,4);
+%         \coordinate (E) at ({4+4*tan(30)},0);
+%         \coordinate (G) at ({4/sqrt(3)},4);
+%         \coordinate (F) at (4,{4/sqrt(3)});
+%         \draw (D) -- (A) -- (B) -- (C) -- cycle;
+%         \draw (B) -- (E);
+%         \draw (C) -- (G);
+%         \draw (G) -- (E);
+%         \draw (C) -- (F);
+%         \draw (A) -- (E);
+%         \node[above left, font=\large] at (D) {$D$};
+%         \node[above, font=\large] at (G) {$G$};
+%         \node[above right, font=\large] at (A) {$A$};
+%         \node[right, font=\large] at (F) {$F$};
+%         \node[below left, font=\large] at (C) {$C$};
+%         \node[below, font=\large] at (B) {$B$};
+%         \node[below right, font=\large] at (E) {$E$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/6f02fbb4ea85d27ebf0a51304494df22.png
+% Kunci: 2:1
+
+% === Soal 14 | Topik: kombinatorika | Tipe: fillinblank ===
+Each cell of a $100\times100$ grid is painted in one of 20 colours. A cell is said to be lonely if its colour is different from the colour of every other cell in the same row and different from the colour of every other cell in the same column. What is the largest possible number of lonely cells in the grid?
+% Kunci: 1900
+
+% === Soal 15 | Topik: geometri | Tipe: fillinblank ===
+A circular cone with vertex $C$ has point $A$ on the circumference of its base and point $B$ on the segment $AC$, as shown in the diagram below. The shortest possible rope is wrapped once around the cone such that it starts at point $A$ and ends at point $B$. Assume that the base diameter and the slant height of this cone are 6 cm and 12 cm, respectively. If $AB=3$ cm and $D$ is the point on the rope that is closest to $C$, what is the length, in cm, of $CD$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[thick]
+%         \draw[dashed] (0.68,0.48) arc[start angle=180, end angle=0, x radius=1.19, y radius=0.17];
+%         \draw (1.87,4.53) -- (0.68,0.48);
+%         \draw (1.87,4.53) -- (3.06,0.48);
+%         \draw (0.68,0.48) arc[start angle=180, end angle=360, x radius=1.19, y radius=0.40];
+%         \draw[very thick, dashed, dash pattern=on 5pt off 3.5pt] plot[smooth, tension=0.6] coordinates {(0.96,1.40) (1.33,1.41) (1.65,1.39) (2.30,1.27) (2.50,1.21) (2.80,1.08) (2.89,1.04)};
+%         \draw[ultra thick] plot[smooth, tension=0.6] coordinates {(0.68,0.48) (1.00,0.37) (1.50,0.40) (1.87,0.45) (2.20,0.51) (2.40,0.57) (2.55,0.59) (2.70,0.67) (2.89,1.04)};
+%         \fill (0.96,1.40) circle (1.3pt);
+%         \draw[densely dotted, <->, >=angle 90] (0.58,0.68) -- (1.78,4.68);
+%         \node[above] at (1.87,4.53) {$C$};
+%         \node[left, yshift=0.1cm] at (0.96,1.40) {$B$};
+%         \node[left] at (0.68,0.48) {$A$};
+%         \node[rotate=73, font=\footnotesize] at (0.82,2.79) {slant height};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/e2907008bbeb41d51871b3ecba89fc51.png
+% Kunci: 7.2

@@ -1,0 +1,17 @@
+% === Soal 9 | Topik: teori-bilangan | Tipe: fillinblank ===
+Digits of the multiplication operation below have been replaced by either a circle or a square. Circles hide odd digits, and squares hide even digits. Fill in the squares and the circles with the missing digits.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.55]
+%     \def\c(#1,#2){\draw (#1+0.5,#2+0.5) circle (0.42);}
+%     \def\s(#1,#2){\draw (#1+0.08,#2+0.08) rectangle (#1+0.92,#2+0.92);}
+%     \c(2,4) \s(3,4)
+%     \node at (0,3.5) {$\times$}; \s(2,3) \c(3,3)
+%     \draw (-0.5,2.85) -- (4.2,2.85);
+%     \c(1,1.7) \c(2,1.7) \s(3,1.7)
+%     \node at (-0.3,1.2) {$+$}; \c(1,0.6) \s(2,0.6)
+%     \draw (-0.5,0.45) -- (4.2,0.45);
+%     \c(0,-0.7) \s(1,-0.7) \c(2,-0.7) \s(3,-0.7)
+% \end{tikzpicture}
+% images: /uploads/diagrams/3b854f8a5c85b166393b9c1598ff7a6e.png
+% Kunci: 16 \times 67: partial products 112 and 96, product 1072

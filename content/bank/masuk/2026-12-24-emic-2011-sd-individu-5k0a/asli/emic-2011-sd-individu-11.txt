@@ -1,0 +1,31 @@
+% === Soal 11 | Topik: geometri | Tipe: fillinblank ===
+We have two kinds of isosceles triangles each with two sides of length 1. The acute triangle has a $30^\circ$ angle between the two equal sides, and the right triangle has a right angle between the two equal sides. We place a sequence of isosceles triangles around a point according to the following rules. The $n$-th isosceles triangle is a right isosceles triangle if $n$ is a multiple of 3, and an acute isosceles triangle if it is not. Moreover, the $n$-th and $(n+1)$-st isosceles triangles share a common side, as shown in the diagram below. What is the smallest value of $n>1$ such that the $n$-th isosceles triangle coincides with the first one?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}
+%         \coordinate (O) at (0,0);
+%         \coordinate (V) at (-50:2.3);
+%         \coordinate (U) at (-80:2.3);
+%         \coordinate (BL) at (-110:2.3);
+%         \coordinate (LB) at (160:2.3);
+%         \coordinate (L) at (130:2.3);
+%         \coordinate (T) at (100:2.3);
+%         \coordinate (TR) at (10:2.3);
+%         \coordinate (RR) at (-20:2.3);
+%         \coordinate (W) at (-140:2.3);
+%         \foreach \p in {V,U,BL,LB,L,T,TR,RR} { \draw[thick] (O) -- (\p); }
+%         \draw[thick] (V) -- (U) -- (BL) -- (LB) -- (L) -- (T) -- (TR) -- (RR) -- cycle;
+%         \draw[thick,dashed] (O) -- (W) -- (V);
+%         \coordinate (M9) at ($(V)!0.5!(W)$);
+%         \node at (-65:2.68) {1};
+%         \node at (-95:2.68) {2};
+%         \node at (-155:2.05) {3};
+%         \node at (145:2.68) {4};
+%         \node at (115:2.68) {5};
+%         \node at (55:2.05) {6};
+%         \node at (-5:2.68) {7};
+%         \node at (-35:2.68) {8};
+%         \node at ($(M9)!0.32!(O)$) {9};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/b26f841cb90d71116a914bde5fe176ca.png
+% Kunci: 23 (computed; no answer key in the source folder)

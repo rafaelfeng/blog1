@@ -1,0 +1,25 @@
+% === Soal 10 | Topik: kombinatorika | Tipe: fillinblank ===
+Each square of an infinite grid has been filled with exactly one digit. Elsa places an O-tetromino on this grid covering four squares along the grid lines. The minimum number of different digits used to fill the infinite grid so that the four squares will have different digits, regardless of the position of the O-tetromino, is 4. The grid on the right is an example of such filling.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.45]
+%     \draw (0,0) grid (2,2);
+%     \node at (1,-0.7) {\small O-tetromino};
+%     \begin{scope}[xshift=5cm,yshift=-3cm]
+%         \foreach \r in {0,...,7} { \foreach \c in {0,...,7} {
+%             \pgfmathtruncatemacro{\v}{mod(\c,2)+1+2*mod(\r,2)}
+%             \node at (\c+0.5,7.5-\r) {\v};
+%         } }
+%     \end{scope}
+% \end{tikzpicture}
+
+When Elsa places a T-tetromino on this grid covering four squares along the grid lines, what is the minimum number $n$ of different digits that must be used for the infinite grid so that the four squares covered by the tetromino will always have different digits? The T-tetromino can be flipped or rotated. (Note: You must explain why using $n-1$ different digits is insufficient and give a filling example to show that using $n$ digits is sufficient.)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.45]
+%     \draw (0,1) grid (3,2) (1,0) grid (2,1);
+%     \node at (1.5,-0.7) {\small T-tetromino};
+% \end{tikzpicture}
+% images: /uploads/diagrams/6d041cfbfd4ab2aee27e956a87b622ca.png
+% images: /uploads/diagrams/c12e6a68907ba520a84954dacfcc3f77.png
+% Kunci: 5

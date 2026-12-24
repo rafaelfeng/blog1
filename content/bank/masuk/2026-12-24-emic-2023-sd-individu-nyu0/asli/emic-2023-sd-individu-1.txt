@@ -1,0 +1,39 @@
+% === Soal 1 | Topik: geometri | Tipe: fillinblank ===
+What is the area, in $\text{cm}^2$, of the shaded diagram (bull shape) formed by six identical arcs (namely $a$, $b$, $c$, $d$, $e$, $f$) and fifteen segments, given that the side length of each unit square is 1 cm and all six arcs are in $1\times3$ or $3\times1$ rectangles?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.5cm,y=0.5cm]
+%         \fill[black!41] (0,8)
+%             .. controls (1.555,7.782) and (2.378,7.591) .. (3,7)
+%             -- (4,8)
+%             .. controls (5.204,8.867) and (5.796,8.88) .. (7,9)
+%             .. controls (8.204,8.88) and (8.796,8.867) .. (10,8)
+%             -- (16,7) -- (20,5) -- (16.17,5.8) -- (17,4) -- (17,0)
+%             .. controls (16.657,1.714) and (16.823,1.286) .. (16,3)
+%             -- (13.8,4) -- (9.2,4) -- (7,3)
+%             .. controls (6.177,1.286) and (6.343,1.714) .. (6,0)
+%             -- (6,5) -- (5,4) -- (5,3) -- (3,5)
+%             .. controls (1.58,5.71) and (1.42,5.716) .. (0,6)
+%             -- (3,6) -- cycle;
+%         \draw[line width=0.9pt] (0,0) grid (20,9);
+%         \draw[line width=1.3pt] (0,8)
+%             .. controls (1.555,7.782) and (2.378,7.591) .. (3,7)
+%             -- (4,8)
+%             .. controls (5.204,8.867) and (5.796,8.88) .. (7,9)
+%             .. controls (8.204,8.88) and (8.796,8.867) .. (10,8)
+%             -- (16,7) -- (20,5) -- (16.17,5.8) -- (17,4) -- (17,0)
+%             .. controls (16.657,1.714) and (16.823,1.286) .. (16,3)
+%             -- (13.8,4) -- (9.2,4) -- (7,3)
+%             .. controls (6.177,1.286) and (6.343,1.714) .. (6,0)
+%             -- (6,5) -- (5,4) -- (5,3) -- (3,5)
+%             .. controls (1.58,5.71) and (1.42,5.716) .. (0,6)
+%             -- (3,6) -- cycle;
+%         \node at (1.2,5.22) {$a$};
+%         \node at (2.42,7.65) {$b$};
+%         \node at (4.4,8.68) {$c$};
+%         \node at (9.52,8.53) {$d$};
+%         \node at (16.55,1.4) {$e$};
+%         \node at (6.58,1.45) {$f$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/f9ca6555cb40af2e9b134ca4435161c4.png
+% Kunci: 64

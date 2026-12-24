@@ -1,0 +1,15 @@
+% === Soal 1 | Topik: geometri | Tipe: fillinblank ===
+The diagram on the right is composed of six identical equilateral triangles and one regular hexagon, where the ratio of the side length of the equilateral triangle to the side length of the regular hexagon is $2:1$. If the area of the whole diagram is $45\text{ cm}^2$, then what is the area, in $\text{cm}^2$, of the regular hexagon?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.7]
+%         \fill[gray!25] (1,0) -- (0.5,{0.5*sqrt(3)}) -- (-0.5,{0.5*sqrt(3)}) -- (-1,0) -- (-0.5,{-0.5*sqrt(3)}) -- (0.5,{-0.5*sqrt(3)}) -- cycle;
+%         \draw (1,0) -- (0.5,{0.5*sqrt(3)}) -- (-0.5,{0.5*sqrt(3)}) -- (-1,0) -- (-0.5,{-0.5*sqrt(3)}) -- (0.5,{-0.5*sqrt(3)}) -- cycle;
+%         \foreach \a in {0,60,120,180,240,300} {
+%             \begin{scope}[rotate=\a]
+%                 \draw (-0.5,{0.5*sqrt(3)}) -- (1.5,{0.5*sqrt(3)}) -- (0.5,{1.5*sqrt(3)}) -- cycle;
+%             \end{scope}
+%         }
+%     \end{tikzpicture}
+% images: /uploads/diagrams/a30caaeedc52a116fb4889d6e04b00c4.png
+% Kunci: 9

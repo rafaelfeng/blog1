@@ -1,0 +1,20 @@
+% === Soal 3 | Topik: geometri | Tipe: fillinblank ===
+Suppose a rectangle $ABCD$ has area $2016\text{ cm}^2$. $E$ is a point on $CD$ and $F$ is a point on $AB$ such that $EF$ is parallel to $AD$. The distance from $X$ to $CD$ is twice the distance from $X$ to $AB$. The distance from $Y$ or $Z$ to $AB$ is twice the distance from $Y$ or $Z$ to $CD$. The distance from $Y$ to $EF$ is twice the distance from $Y$ to $BC$. The distance from $Z$ to $EF$ is twice the distance from $Z$ to $AD$. Find the area, in $\text{cm}^2$, of triangle $XYZ$.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1]
+%         \draw (0,0) rectangle (6,3.5);
+%         \draw (1.5,0) -- (1.5,3.5);
+%         \draw (0.6,1.1) -- (2.8,2.2) -- (5.0,1.1) -- cycle;
+%         \node[above left] at (0,3.5) {$A$};
+%         \node[above right] at (6,3.5) {$B$};
+%         \node[below right] at (6,0) {$C$};
+%         \node[below left] at (0,0) {$D$};
+%         \node[above] at (1.5,3.5) {$F$};
+%         \node[below] at (1.5,0) {$E$};
+%         \node[above] at (2.8,2.2) {$X$};
+%         \node[below left] at (0.6,1.1) {$Z$};
+%         \node[below right] at (5.0,1.1) {$Y$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/d7a7a09ea265b58c23eb20315dc766d6.png
+% Kunci: 224

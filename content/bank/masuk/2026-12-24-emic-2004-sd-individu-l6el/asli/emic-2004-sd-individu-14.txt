@@ -1,0 +1,32 @@
+% === Soal 14 | Topik: geometri | Tipe: fillinblank ===
+In the figure below, $PQRS$ is a rectangle. What is the value of $a+b+c$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1]
+%         \coordinate (P) at (0,4.5);
+%         \coordinate (Q) at (6,4.5);
+%         \coordinate (R) at (6,0);
+%         \coordinate (S) at (0,0);
+%         \coordinate (T) at ($(P)!0.36!(R)$);
+%         \draw[very thick] (P) -- (Q) -- (R) -- (S) -- cycle;
+%         \draw[very thick] (P) -- (R);
+%         \draw[very thick] (S) -- (T);
+%         \pic[draw, angle radius=3mm] {right angle=S--T--R};
+%         \fill (P) circle (1.5pt);
+%         \node[above left] at (P) {$P$};
+%         \fill (Q) circle (1.5pt);
+%         \node[above right] at (Q) {$Q$};
+%         \fill (R) circle (1.5pt);
+%         \node[right] at (R) {$R$};
+%         \fill (S) circle (1.5pt);
+%         \node[below left] at (S) {$S$};
+%         \fill (T) circle (1.5pt);
+%         \node at ($(T)+(0.2,0.38)$) {$T$};
+%         \node at ($(P)!0.5!(T)+(-0.4,0.15)$) {\textbf{9}};
+%         \node at ($(T)!0.5!(R)+(0.4,-0.15)$) {\textbf{16}};
+%         \node at ($(P)!0.5!(S)+(-0.35,0)$) {\textbf{a}};
+%         \node at ($(S)!0.5!(T)+(-0.35,0.05)$) {\textbf{b}};
+%         \node at ($(S)!0.5!(R)+(0,0.35)$) {\textbf{c}};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/89a1bc444c3b78258badd2cec1380724.png
+% Kunci: 47

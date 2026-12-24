@@ -1,0 +1,51 @@
+% === Soal 12 | Topik: geometri | Tipe: fillinblank ===
+A horse-shaped diagram is drawn inside a circle on a grid composed of unit squares, where $A$ and $B$ lie on grid points situated on the diameter of the big circle, as shown below. What is the area, in $\text{cm}^2$, of the shaded region, given that the arcs $a$, $b$, $c$, $d$, $e$, $f$, $g$ and $h$ are all identical and each is contained in a $1\times3$ region, and the arcs $x$ and $y$ are identical, and each is contained in a $2\times6$ region? (Take $\pi=\frac{22}{7}$)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.34cm,y=0.34cm]
+%         \coordinate (A) at (9,7.2);
+%         \coordinate (Hf) at (6.3,6.6);
+%         \coordinate (JawBack) at (5.0,4.9);
+%         \coordinate (With) at (3.2,2.6);
+%         \coordinate (Croup) at (-4.5,1.2);
+%         \coordinate (TailTip) at (-10.2,-0.2);
+%         \coordinate (TailTop) at (-10.2,0.8);
+%         \coordinate (TailBase) at (-4.8,0.4);
+%         \coordinate (Rump1) at (-5.4,-2.2);
+%         \coordinate (Rump2) at (-5.8,-4.8);
+%         \coordinate (Hock) at (-7.6,-5.8);
+%         \coordinate (HindBack) at (-6.6,-7.4);
+%         \coordinate (B) at (-5.5,-10.1);
+%         \coordinate (HoofR) at (-3.6,-10.1);
+%         \coordinate (HindFront) at (-4.6,-7.2);
+%         \coordinate (BellyR) at (-3.5,-4.2);
+%         \coordinate (Czero) at (2.8,-3.0);
+%         \coordinate (ForeFet) at (5.2,-3.8);
+%         \coordinate (ForeHoof) at (4.9,-5.6);
+%         \coordinate (Chest) at (4.2,-0.6);
+%         \coordinate (Dmid) at (4.5,1.7);
+%         \coordinate (Etop) at (4.9,4.2);
+%         \coordinate (Groove) at (6.1,4.9);
+%         \def\horsepath{(A) to[bend right=15] (Hf) -- (JawBack) -- (With) to[bend left=10] (Croup) -- (TailTip) -- (TailTop) -- (TailBase) to[bend right=20] (Rump1) to[bend right=20] (Rump2) -- (Hock) -- (HindBack) to[bend right=12] (B) -- (HoofR) -- (HindFront) to[bend right=15] (BellyR) to[bend right=10] (Czero) to[bend left=12] (ForeFet) -- (ForeHoof) -- (Chest) to[bend right=18] (Dmid) to[bend right=18] (Etop) -- (Groove) -- cycle}
+%         \fill[gray!60] (0,0) circle (11.5);
+%         \path[fill=white] \horsepath;
+%         \draw[step=1,color=black!35,thin] (-12,-12) grid (12,12);
+%         \draw[line width=1.2pt] (0,0) circle (11.5);
+%         \draw[line width=1.2pt] \horsepath;
+%         \fill (A) circle (1.6pt);
+%         \fill (B) circle (1.6pt);
+%         \node at (9.7,7.9) {$A$};
+%         \node at (-6.4,-10.9) {$B$};
+%         \node at (7.4,7.5) {$f$};
+%         \node at (5.8,3.0) {$e$};
+%         \node at (5.6,0.6) {$d$};
+%         \node at (5.9,-2.3) {$c$};
+%         \node at (-0.3,-4.9) {$x$};
+%         \node at (-2.7,-5.8) {$b$};
+%         \node at (-7.0,-8.6) {$a$};
+%         \node at (-6.4,-1.0) {$g$};
+%         \node at (-6.7,-3.5) {$h$};
+%         \node at (-0.8,2.9) {$y$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/6f3b49c37934e9ec8b1387bf7d9d1664.png
+% Kunci: \frac{4239}{14}=302\frac{11}{14}

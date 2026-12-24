@@ -1,0 +1,79 @@
+% === Soal 14 | Topik: aljabar | Tipe: fillinblank ===
+The diagram below shows three towers made by using different numbers of cards. The one-storey tower uses 2 cards, the two-storey tower uses 7 cards, and the three-storey tower uses 15 cards. If 2024 cards are available, what is the number of storeys on the tallest tower that can be constructed?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[card/.style={fill=gray!50,draw=black,line width=0.8pt},slab/.style={fill=gray!35,draw=black,line width=0.8pt}]
+%         \begin{scope}[shift={(-0.25,0)},rotate=-10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(0.25,0)},rotate=10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \node[below] at (0,-0.15) {one-storey tower};
+%         \begin{scope}[xshift=0.8cm]
+%         \begin{scope}[shift={(2.30,0)},rotate=-10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(2.80,0)},rotate=10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(3.20,0)},rotate=-10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(3.70,0)},rotate=10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \draw[slab] (2.4,1.377) rectangle (3.6,1.517);
+%         \begin{scope}[shift={(2.75,1.517)},rotate=-10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(3.25,1.517)},rotate=10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \node[below] at (3.0,-0.15) {two-storey tower};
+%         \end{scope}
+%         \begin{scope}[xshift=1.6cm]
+%         \begin{scope}[shift={(5.45,0)},rotate=-10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(5.95,0)},rotate=10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(6.35,0)},rotate=-10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(6.85,0)},rotate=10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(7.25,0)},rotate=-10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(7.75,0)},rotate=10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \draw[slab] (5.55,1.377) rectangle (7.65,1.517);
+%         \begin{scope}[shift={(5.90,1.517)},rotate=-10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(6.40,1.517)},rotate=10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(6.80,1.517)},rotate=-10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(7.30,1.517)},rotate=10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \draw[slab] (6.0,2.894) rectangle (7.2,3.034);
+%         \begin{scope}[shift={(6.35,3.034)},rotate=-10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \begin{scope}[shift={(6.85,3.034)},rotate=10.3]
+%             \draw[card] (-0.08,0) rectangle (0.08,1.4);
+%         \end{scope}
+%         \node[below] at (6.6,-0.15) {three-storey tower};
+%         \end{scope}
+%         \node at (10.0,1.8) {$\cdots$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/4c12fd70c27a0995df825b6aea625c17.png
+% Kunci: 36

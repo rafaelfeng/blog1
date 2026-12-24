@@ -1,0 +1,26 @@
+% === Soal 3 | Topik: geometri | Tipe: fillinblank ===
+How many moments in a day (from 00:00 to 23:59) will the hour and the minute hands of an analog clock (12 hours system) form an angle of $15k$ degrees, where $k$ is an integer so that $0\le k\le24$? (The diagram shown is one moment at 04:30, having an angle of $15\times3=45^\circ$.)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.9]
+%         \filldraw[fill=gray!50,draw=black,line width=1pt] (0,0) circle (2);
+%         \filldraw[fill=white,draw=black,line width=1pt] (0,0) circle (1.8);
+%         \foreach \a in {0,...,59} {
+%             \pgfmathsetmacro{\ang}{90-\a*6}
+%             \draw (\ang:1.68) -- (\ang:1.8);
+%         }
+%         \foreach \k in {0,...,11} {
+%             \pgfmathsetmacro{\ang}{90-\k*30}
+%             \draw[line width=1.5pt] (\ang:1.55) -- (\ang:1.8);
+%         }
+%         \foreach \n/\ang in {12/90,1/60,2/30,3/0,4/-30,5/-60,6/-90,7/-120,8/-150,9/180,10/150,11/120} {
+%             \node[font=\bfseries] at (\ang:1.28) {\n};
+%         }
+%         \draw[->,>=stealth,thick] (0,0) -- (-90:1.25);
+%         \draw[->,>=stealth,thick] (0,0) -- (-45:0.9);
+%         \draw (0,0) ++(-90:0.55) arc (-90:-45:0.55);
+%         \node at (-67.5:0.78) {\small $45^\circ$};
+%         \fill (0,0) circle (1.5pt);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/fb8a5546aefcb98e7778035b68e6deba.png
+% Kunci: 528

@@ -1,0 +1,102 @@
+% Judul  : EMIC 2016 Individual Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2016-individual-contest-ydule2
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 15
+%====================================================================
+
+% === Soal 1 | Topik: kombinatorika | Tipe: fillinblank ===
+$ABCDE$ is a regular pentagon of side length 1 m. There are 5, 15, 14, 9 and 17 students at the vertices $A$, $B$, $C$, $D$ and $E$ respectively. The teacher wants the same number of students at each vertex, so some of the students have to walk to other vertices. They may only walk along the sides. What is the minimum total length, in m, the students have to walk?
+% Kunci: 10
+
+% === Soal 2 | Topik: lainnya | Tipe: fillinblank ===
+$A$, $B$ and $C$ run a 200-m race at constant speeds. When $A$ finishes the race, $B$ is 40 m behind $A$ and $C$ is 10 m behind $B$. When $B$ finishes, $C$ still has to run another 2 seconds. How many seconds does $B$ still have to run when $A$ finishes?
+% Kunci: 6
+
+% === Soal 3 | Topik: geometri | Tipe: fillinblank ===
+With each vertex of a 1 cm by 1 cm square as centre, circles of radius 1 cm are drawn, as shown in the diagram below. How much larger, in $\text{cm}^2$, is the area of the shaded region than the area of a circle of radius 1 cm? (Take $\pi=3.14$)
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=1.3cm, y=1.3cm, line width=0.7pt]
+%         \fill[gray!25] (0,0) circle (1);
+%         \fill[gray!25] (1,0) circle (1);
+%         \fill[gray!25] (0,1) circle (1);
+%         \fill[gray!25] (1,1) circle (1);
+%         \fill[white] (0,0) rectangle (1,1);
+%         \fill[gray!25] (0,1) arc (90:60:1) arc (120:90:1) -- cycle;
+%         \fill[gray!25] (0,0) arc (270:300:1) arc (240:270:1) -- cycle;
+%         \fill[gray!25] (0,0) -- (0,1) arc (180:210:1) arc (150:180:1) -- cycle;
+%         \fill[gray!25] (1,0) -- (1,1) arc (0:-30:1) arc (30:0:1) -- cycle;
+%         \draw (0,0) rectangle (1,1);
+%         \draw (0,0) circle (1);
+%         \draw (1,0) circle (1);
+%         \draw (0,1) circle (1);
+%         \draw (1,1) circle (1);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/f61ffb912822f8fd9636abd4850abd06.png
+% Kunci: 4
+
+% === Soal 4 | Topik: teori-bilangan | Tipe: fillinblank ===
+How many multiples of 18 are there between 8142016 and 8202016?
+% Kunci: 3333
+
+% === Soal 5 | Topik: aljabar | Tipe: fillinblank ===
+In a basketball game, a foul shot is worth 1 point, a field shot is worth 2 points and a long-range shot is worth 3 points. Stephen makes 8 foul shots and 14 others. If he had made twice as many field shots and half as many long-range shots, he would have scored 7 extra points. How many points has Stephen actually scored?
+% Kunci: 42
+
+% === Soal 6 | Topik: lainnya | Tipe: fillinblank ===
+John's running speed is twice his walking speed. Both are constant. On his way to school one day, John walks for twice as long as he runs, and the trip takes 30 minutes. The next day, he runs for twice as long as he walks. How many minutes does the same trip take on the second day?
+% Kunci: 24
+
+% === Soal 7 | Topik: aljabar | Tipe: fillinblank ===
+Jimmy has some peanuts. On the first day, he eats 13 peanuts in the morning and one tenth of the rest in the afternoon. On the second day, he eats 16 peanuts in the morning and one tenth of the rest in the afternoon. If he has eaten the same number of peanuts on both days, how many peanuts will he have left?
+% Kunci: 99
+
+% === Soal 8 | Topik: teori-bilangan | Tipe: fillinblank ===
+The sum of 49 different positive integers is 2016. What is the minimum number of these integers which are odd?
+% Kunci: 6
+
+% === Soal 9 | Topik: teori-bilangan | Tipe: fillinblank ===
+The sum of 25 positive integers is 2016. Find the maximum possible value of their greatest common divisor.
+% Kunci: 72
+
+% === Soal 10 | Topik: geometri | Tipe: fillinblank ===
+$ABCD$ is a rectangle where $AB=12$ cm and $BC=5$ cm. $E$ is a point on the opposite side of $AB$ to $C$, as shown in the diagram below. If $AE=BE$ and the area of triangle $AEB$ is $36\text{ cm}^2$, find the area, in $\text{cm}^2$, of triangle $AEC$.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.3]
+%     \coordinate (D) at (0,0);
+%     \coordinate (A) at (5,0);
+%     \coordinate (B) at (5,12);
+%     \coordinate (C) at (0,12);
+%     \coordinate (E) at (11,6);
+%     \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%     \draw (A) -- (E) -- (B) (E) -- (C) (A) -- (C);
+%     \node[below] at (A) {$A$};
+%     \node[above] at (B) {$B$};
+%     \node[above] at (C) {$C$};
+%     \node[below] at (D) {$D$};
+%     \node[right] at (E) {$E$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/f0d788af1ee6d83bda2b6cd7d53cb49f.png
+% Kunci: 51
+
+% === Soal 11 | Topik: teori-bilangan | Tipe: fillinblank ===
+Anna starts writing down all the prime numbers in order, $235711\ldots$. She stops after she has written down ten prime numbers. She now removes 7 of the digits, and treats what is left as a 9-digit number. What is the maximum value of this number?
+% Kunci: 737192329
+
+% === Soal 12 | Topik: teori-bilangan | Tipe: fillinblank ===
+Three two-digit numbers are such that the sum of any two is formed of the same digits as the third number but in reverse order. Find the sum of all three numbers.
+% Kunci: 99
+
+% === Soal 13 | Topik: teori-bilangan | Tipe: fillinblank ===
+The sum of two four-digit numbers is a five-digit number. If each of these three numbers reads the same in both directions, how many different four-digit numbers can appear in such an addition?
+% Kunci: 72
+
+% === Soal 14 | Topik: teori-bilangan | Tipe: fillinblank ===
+When 2016 is divided by 3, 5 and 11, the respective remainders are 0, 1 and 3. Find the smallest number with the same properties that can be made from the digits 2, 0, 1 and 6, using each at most once.
+% Kunci: 201
+
+% === Soal 15 | Topik: kombinatorika | Tipe: fillinblank ===
+Each student writes down six positive integers, not necessarily distinct, such that their product is less than or equal to their sum, and their sum is less than or equal to 12. If no two students write down the same six numbers, at most how many students are there?
+% Kunci: 14

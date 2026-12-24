@@ -1,0 +1,16 @@
+% === Soal 8 | Topik: kombinatorika | Tipe: fillinblank ===
+Two corner squares are removed from a $7\times8$ rectangle in the three ways shown in the diagram below. We wish to dissect the remaining part of the rectangle into 18 copies of either the $1\times3$ or the $3\times1$ rectangle. For each of the three cases, either give such a dissection or prove that the task is impossible.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.4]
+%       \foreach \r in {1,...,7} \foreach \c in {1,...,7} \draw (\c-1,8-\r) rectangle (\c,9-\r);
+%       \foreach \c in {2,...,6} \draw (\c-1,0) rectangle (\c,1);
+%       \foreach \c in {1,...,6} \draw (\c+8,7) rectangle (\c+9,8);
+%       \foreach \r in {2,...,7} \foreach \c in {1,...,7} \draw (\c+8,8-\r) rectangle (\c+9,9-\r);
+%       \foreach \c in {1,...,6} \draw (\c+8,0) rectangle (\c+9,1);
+%       \foreach \c in {1,...,6} \draw (\c+17,7) rectangle (\c+18,8);
+%       \foreach \r in {2,...,7} \foreach \c in {1,...,7} \draw (\c+17,8-\r) rectangle (\c+18,9-\r);
+%       \foreach \c in {2,...,7} \draw (\c+17,0) rectangle (\c+18,1);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/fce4deea3c64628caa1a64d6297e6fc0.png
+% Kunci: impossible in the first case, possible in the last two cases (see official solution figure)

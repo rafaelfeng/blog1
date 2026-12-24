@@ -1,0 +1,10 @@
+% === Soal 2 | Topik: geometri | Tipe: fillinblank ===
+A $14\times23$ piece of paper is divided by grid lines into $1\times1$ squares. We wish to cut out square pieces of paper of different sizes along the grid lines. What is the largest number of pieces we can get? Prove that no larger value can work, and give an example to show that your answer can be realized.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.33]
+%         \draw[step=1] (0,0) grid (23,14);
+%         \draw (0,0) rectangle (23,14);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/902910683255528700261c9bdac51f64.png
+% Kunci: 8 (squares of sides 1 to 8 fit; nine different sizes need area at least 285 and an exhaustive placement search shows sides 1 to 9 do not fit) (computed; the answer key file in the source folder is empty)

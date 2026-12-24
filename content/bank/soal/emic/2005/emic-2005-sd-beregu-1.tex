@@ -1,0 +1,44 @@
+% ---
+% id: emic-2005-sd-beregu-1
+% status: tinjau
+% sumber:
+%   label: EMIC 2005 SD Beregu/1
+%   kompetisi: EMIC
+%   tahun: 2005
+%   jenjang: SD
+%   peserta: beregu
+%   nomor: '1'
+%   negara: International
+%   bidang: ge
+%   atribusi: EMIC 2005 SD
+%   asal: masuk/2026-12-24-emic-2005-sd-beregu-ru6r/EMIC_2005_Team_Contest.txt
+%   ditambahkan: '2026-12-24'
+% klasifikasi:
+%   bahasa: en
+% jawaban: '8'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-24-emic-2005-sd-beregu-ru6r/asli/emic-2005-sd-beregu-1.txt
+% ---
+\begin{problem}
+In parallelogram $ABCD$, $BE=EC$. The area of the shaded region is 2 cm$^2$. What is the area of parallelogram $ABCD$, in cm$^2$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (4,0);
+ \coordinate (A) at (1.5,2);
+ \coordinate (D) at (5.5,2);
+ \coordinate (E) at (2,0);
+ \fill[pattern=north east lines] (E) -- (C) -- (D) -- cycle;
+ \draw (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw (E) -- (D);
+ \fill (E) circle (2pt);
+ \node[above left] at (A) {$A$};
+ \node[below left] at (B) {$B$};
+ \node[below right] at (C) {$C$};
+ \node[above right] at (D) {$D$};
+ \node[below] at (E) {$E$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

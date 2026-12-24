@@ -1,0 +1,31 @@
+% === Soal 6 | Topik: kombinatorika | Tipe: fillinblank ===
+Find a route from a top cell to a bottom cell of this puzzle that gives 175 as a total. When your route passes any cell adjacent to zero, your total reduces to zero. Each cell may be used only once.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[font=\small]
+%         \def\s{0.32}
+%         \def\isB{B}
+%         \def\whex(#1,#2,#3){
+%             \draw (#1+\s,#2) -- (#1+0.5*\s,#2+0.8660254*\s) -- (#1-0.5*\s,#2+0.8660254*\s) -- (#1-\s,#2) -- (#1-0.5*\s,#2-0.8660254*\s) -- (#1+0.5*\s,#2-0.8660254*\s) -- cycle;
+%             \node at (#1,#2) {#3};
+%         }
+%         \def\bhex(#1,#2){
+%             \filldraw[fill=black] (#1+\s,#2) -- (#1+0.5*\s,#2+0.8660254*\s) -- (#1-0.5*\s,#2+0.8660254*\s) -- (#1-\s,#2) -- (#1-0.5*\s,#2-0.8660254*\s) -- (#1+0.5*\s,#2-0.8660254*\s) -- cycle;
+%         }
+%         \foreach \elist [count=\r from 0] in {{1,8,B,B,6,8,B},{7,2,6,5,3,B,B},{2,7,B,5,0,B,5},{B,4,6,1,B,B,1},{B,0,7,7,2,0,7},{4,B,0,9,B,1,9},{3,5,2,0,0,5,B},{5,1,0,3,1,1,B},{1,2,1,4,3,2,B},{0,B,2,B,0,7,7},{5,6,B,B,1,6,9}} {
+%             \foreach \v [count=\k from 0] in \elist {
+%                 \pgfmathsetmacro{\hx}{(2*\k)*1.5*\s}
+%                 \pgfmathsetmacro{\hy}{-(\r)*1.7320508*\s}
+%                 \ifx\v\isB \bhex(\hx,\hy) \else \whex(\hx,\hy,\v) \fi
+%             }
+%         }
+%         \foreach \olist [count=\r from 0] in {{5,9,B,9,3,5},{0,8,B,6,6,5},{9,9,B,5,B,2},{B,4,4,B,6,2},{B,8,9,1,7,5},{9,5,7,0,0,4},{3,9,2,9,2,B},{B,0,1,6,2,5},{8,8,2,8,1,1},{3,8,B,0,B,0}} {
+%             \foreach \v [count=\k from 0] in \olist {
+%                 \pgfmathsetmacro{\hx}{(2*\k+1)*1.5*\s}
+%                 \pgfmathsetmacro{\hy}{-(\r*1.7320508+0.8660254)*\s}
+%                 \ifx\v\isB \bhex(\hx,\hy) \else \whex(\hx,\hy,\v) \fi
+%             }
+%         }
+%     \end{tikzpicture}
+% images: /uploads/diagrams/aea4d587783aadffa5d14d6b3c7c021d.png
+% Kunci: a route (see the official solution figure)

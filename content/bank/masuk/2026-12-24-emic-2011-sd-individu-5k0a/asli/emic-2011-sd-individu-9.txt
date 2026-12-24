@@ -1,0 +1,46 @@
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+In a $2\times3$ table, there are 10 rectangles which consist of an even number of unit squares.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[font=\small]
+%         \draw[step=0.42] (0,0) grid (1.26,0.84);
+%         \node at (0.21,1.06) {1}; \node at (0.63,1.06) {2}; \node at (1.05,1.06) {3};
+%         \node at (-0.28,0.63) {$a$}; \node at (-0.28,0.21) {$b$};
+%         \draw[step=0.42] (2.36,0) grid (3.20,0.84);
+%         \node at (2.57,1.06) {1}; \node at (2.99,1.06) {2};
+%         \node at (2.08,0.63) {$a$}; \node at (2.08,0.21) {$b$};
+%         \draw[step=0.42] (4.30,0) grid (5.14,0.84);
+%         \node at (4.51,1.06) {2}; \node at (4.93,1.06) {3};
+%         \node at (4.02,0.63) {$a$}; \node at (4.02,0.21) {$b$};
+%         \draw[step=0.42] (0,-1.59) grid (0.42,-0.75);
+%         \node at (0.21,-0.53) {1};
+%         \node at (-0.28,-0.96) {$a$}; \node at (-0.28,-1.38) {$b$};
+%         \draw[step=0.42] (1.17,-1.59) grid (1.59,-0.75);
+%         \node at (1.38,-0.53) {2};
+%         \node at (0.89,-0.96) {$a$}; \node at (0.89,-1.38) {$b$};
+%         \draw[step=0.42] (2.34,-1.59) grid (2.76,-0.75);
+%         \node at (2.55,-0.53) {3};
+%         \node at (2.06,-0.96) {$a$}; \node at (2.06,-1.38) {$b$};
+%         \draw[step=0.42] (3.61,-1.17) grid (4.45,-0.75);
+%         \node at (3.82,-0.53) {1}; \node at (4.24,-0.53) {2};
+%         \node at (3.33,-0.96) {$a$};
+%         \draw[step=0.42] (3.61,-2.02) grid (4.45,-1.60);
+%         \node at (3.82,-1.38) {1}; \node at (4.24,-1.38) {2};
+%         \node at (3.33,-1.81) {$b$};
+%         \draw[step=0.42] (5.30,-1.17) grid (6.14,-0.75);
+%         \node at (5.51,-0.53) {2}; \node at (5.93,-0.53) {3};
+%         \node at (5.02,-0.96) {$a$};
+%         \draw[step=0.42] (5.30,-2.02) grid (6.14,-1.60);
+%         \node at (5.51,-1.38) {2}; \node at (5.93,-1.38) {3};
+%         \node at (5.02,-1.81) {$b$};
+%     \end{tikzpicture}
+
+How many rectangles are there in a $6\times9$ table which consist of an even number of unit squares?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}
+%         \draw[thick,step=0.5] (0,0) grid (4.5,3);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/8baaf1b35b2d638134d6545e58764383.png
+% images: /uploads/diagrams/ba3f05ecc94fd756bf178c5705ded958.png
+% Kunci: 645 (computed; no answer key in the source folder)

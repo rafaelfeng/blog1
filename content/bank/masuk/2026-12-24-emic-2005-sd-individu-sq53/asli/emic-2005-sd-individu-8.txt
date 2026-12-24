@@ -1,0 +1,13 @@
+% === Soal 8 | Topik: geometri | Tipe: fillinblank ===
+In the diagram, there are two touching circles, each of radius 2 cm. An ant starts at point $A$ and walks around the figure 8 path $ABCDEFCGA$ in that order. The ant repeats the figure 8 walk, again and again. After the ant has walked a distance of $2005\pi$ cm it becomes tired and stops. The ant stops at a point in the path. What letter point is it?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.6]
+%     \draw (0,2) circle (2) (0,-2) circle (2);
+%     \foreach \p/\l/\a in {(0,4)/A/above,(2,2)/B/right,(0,0)/C/right,(-2,-2)/D/left,(0,-4)/E/below,(2,-2)/F/right,(-2,2)/G/left} {
+%         \fill \p circle (2.5pt);
+%         \node[\a] at \p {$\l$};
+%     }
+% \end{tikzpicture}
+% images: /uploads/diagrams/7475aef36faa2ae52e0d5e636f98ce8d.png
+% Kunci: F

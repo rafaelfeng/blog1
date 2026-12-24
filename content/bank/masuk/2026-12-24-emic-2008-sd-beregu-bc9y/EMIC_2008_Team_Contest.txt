@@ -1,0 +1,185 @@
+% Judul  : EMIC 2008 Team Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2008-team-contest-ihaepv
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Tipe: fillinblank ===
+$N$ is a five-digit positive integer. $P$ is a six-digit integer constructed by placing a digit 1 at the right-hand end of $N$. $Q$ is a six-digit integer constructed by placing a digit 1 at the left-hand end of $N$. If $P=3Q$, find the five-digit number $N$.
+% Kunci: 42857
+
+% === Soal 2 | Topik: geometri | Tipe: fillinblank ===
+In a triangle $ABC$, $X$ is a point on $AC$ such that $AX=15$ cm, $XC=5$ cm, $\angle AXB=60^\circ$ and $\angle ABC=2\angle AXB$. Find the length of $BC$, in cm.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.3]
+%     \coordinate (A) at (0,0);
+%     \coordinate (X) at (15,0);
+%     \coordinate (C) at (20,0);
+%     \coordinate (B) at (12.5,4.330);
+%     \draw (A) -- (B) -- (C) -- cycle;
+%     \draw (B) -- (X);
+%     \node[below left] at (A) {$A$};
+%     \node[above] at (B) {$B$};
+%     \node[below right] at (C) {$C$};
+%     \node[below] at (X) {$X$};
+%     \node[below] at (7.5,0) {15};
+%     \node[below] at (17.5,0) {5};
+%     \node at (13.9,0.9) {\scriptsize $60^\circ$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/faa8ce3538de91e7a5746491f1d8584f.png
+% Kunci: 10
+
+% === Soal 3 | Topik: lainnya | Tipe: fillinblank ===
+A track $AB$ is of length 950 metres. Todd and Steven run for 90 minutes on this track, starting from $A$ at the same time. Todd's speed is 40 metres per minute while Steven's speed is 150 metres per minute. They meet a number of times, running towards each other from opposite directions. At which meeting are they closest to $B$?
+% Kunci: 7
+
+% === Soal 4 | Topik: aljabar | Tipe: fillinblank ===
+The numbers in group $A$ are $\dfrac16$, $\dfrac1{12}$, $\dfrac1{20}$, $\dfrac1{30}$ and $\dfrac1{42}$. The numbers in group $B$ are $\dfrac18$, $\dfrac1{24}$, $\dfrac1{48}$ and $\dfrac1{80}$. The numbers in group $C$ are 2.82, 2.76, 2.18 and 2.24. One number from each group is chosen and their product is computed. What is the sum of all 80 products?
+% Kunci: \frac{5}{7}
+
+% === Soal 5 | Topik: kombinatorika | Tipe: fillinblank ===
+On the following $8\times8$ board, draw a single path going between squares with common sides so that
+\begin{itemize}
+    \item[(a)] it is closed and not self-intersecting;
+    \item[(b)] it passes through every square with a circle, though not necessarily every square;
+    \item[(c)] it turns (left or right) at every square with a black circle, but does not do so on either the square before or the one after;
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.01cm, y=-0.01cm]
+%         \foreach \ox in {19,368,719,1035} {
+%             \begin{scope}[shift={(\ox,12)}]
+%                 \draw[line width=0.6pt, step=0.55cm] (0,0) grid (165,165);
+%                 \draw[line width=1.1pt, ->] (-19,82.5) -- (65,82.5);
+%             \end{scope}
+%         }
+%         \begin{scope}[shift={(19,12)}]
+%             \draw[line width=0.9pt, gray!40, dashed, <->] (82.5,8) -- (82.5,157);
+%             \fill (82.5,82.5) circle (15);
+%         \end{scope}
+%         \begin{scope}[shift={(368,12)}]
+%             \draw[line width=0.9pt, gray!40, dashed, <-] (82.5,5) -- (82.5,50);
+%             \draw[line width=0.9pt, gray!40, dashed, <-] (82.5,160) -- (82.5,115);
+%             \fill (82.5,82.5) circle (15);
+%         \end{scope}
+%         \begin{scope}[shift={(719,12)}]
+%             \draw[line width=1.1pt, ->] (82.5,65) -- (82.5,10);
+%             \draw[line width=0.9pt, gray!40, dashed, <->] (20,27.5) -- (145,27.5);
+%             \fill (82.5,82.5) circle (15);
+%         \end{scope}
+%         \begin{scope}[shift={(1035,12)}]
+%             \draw[line width=1.1pt, ->] (82.5,100) -- (82.5,155);
+%             \draw[line width=0.9pt, gray!40, dashed, <->] (20,137.5) -- (145,137.5);
+%             \fill (82.5,82.5) circle (15);
+%         \end{scope}
+%         \draw[line width=2.3pt, gray!40] (205,90) -- (218,118) -- (260,62);
+%         \draw[line width=2.3pt, gray!70] (551,59) -- (609,118);
+%         \draw[line width=2.3pt, gray!70] (609,59) -- (551,118);
+%         \draw[line width=2.3pt, gray!70] (896,62) -- (954,121);
+%         \draw[line width=2.3pt, gray!70] (954,62) -- (896,121);
+%         \draw[line width=2.3pt, gray!70] (1211,57) -- (1269,116);
+%         \draw[line width=2.3pt, gray!70] (1269,57) -- (1211,116);
+%     \end{tikzpicture}
+
+    \item[(d)] it does not turn (left or right) at any square with a white circle, but must do so on either the square before or the one after, or both.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=0.01cm, y=-0.01cm]
+%         \foreach \ox in {19,366,718,1042} {
+%             \begin{scope}[shift={(\ox,12)}]
+%                 \draw[line width=0.6pt, step=0.55cm] (0,0) grid (165,165);
+%             \end{scope}
+%         }
+%         \begin{scope}[shift={(19,12)}]
+%             \draw[line width=1.1pt, ->] (-19,82.5) -- (65,82.5);
+%             \draw[line width=0.9pt, gray!40, dashed, <->] (82.5,8) -- (82.5,157);
+%             \filldraw[line width=0.6pt, fill=white] (82.5,82.5) circle (15);
+%         \end{scope}
+%         \begin{scope}[shift={(366,12)}]
+%             \draw[line width=1.1pt, ->] (-19,82.5) -- (184,82.5);
+%             \draw[line width=0.9pt, gray!40, dashed, <-] (82.5,5) -- (82.5,50);
+%             \draw[line width=0.9pt, gray!40, dashed, <-] (82.5,160) -- (82.5,115);
+%             \filldraw[line width=0.6pt, fill=white] (82.5,82.5) circle (15);
+%         \end{scope}
+%         \begin{scope}[shift={(718,12)}]
+%             \draw[line width=1.1pt, ->] (27.5,135) -- (27.5,82.5) -- (184,82.5);
+%             \draw[line width=0.9pt, gray!40, dashed, ->] (27.5,165) -- (27.5,140);
+%             \filldraw[line width=0.6pt, fill=white] (82.5,82.5) circle (15);
+%         \end{scope}
+%         \begin{scope}[shift={(1042,12)}]
+%             \draw[line width=1.1pt, ->] (27.5,5) -- (27.5,40);
+%             \draw[line width=1.1pt, ->] (27.5,40) -- (27.5,82.5) -- (184,82.5);
+%             \draw[line width=0.9pt, gray!40, dashed, <->] (137.5,8) -- (137.5,157);
+%             \filldraw[line width=0.6pt, fill=white] (82.5,82.5) circle (15);
+%         \end{scope}
+%         \draw[line width=2.3pt, gray!70] (246,59) -- (304,118);
+%         \draw[line width=2.3pt, gray!70] (304,59) -- (246,118);
+%         \draw[line width=2.3pt, gray!40] (596,90) -- (609,118) -- (651,62);
+%         \draw[line width=2.3pt, gray!40] (927,90) -- (940,118) -- (982,62);
+%         \draw[line width=2.3pt, gray!40] (1217,90) -- (1230,118) -- (1272,62);
+%     \end{tikzpicture}
+
+\end{itemize}
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.6]
+%     \draw (0,0) grid (8,8);
+%     \foreach \r/\c in {2/1,2/3,2/4,3/0,3/5} { \fill (\c+0.5,7.5-\r) circle (0.27); }
+%     \foreach \r/\c in {1/6,1/7,3/7,4/1,4/3,5/1,6/1,6/5,6/6,7/6} { \draw (\c+0.5,7.5-\r) circle (0.27); }
+% \end{tikzpicture}
+% images: /uploads/diagrams/967fb5ffa9c77440a74e461bd046a9e4.png
+% images: /uploads/diagrams/437467c1e85ed9d41b7d10b212d3f6ed.png
+% images: /uploads/diagrams/5ff620246926d8a1c4994be8e44f615c.png
+% Kunci: unique loop (computed; the answer key gives no figure). Rows from the top, B = black, W = white, - and | are path edges:
+
+% === Soal 6 | Topik: kombinatorika | Tipe: fillinblank ===
+The diagram below shows a $7\times7$ checkerboard with black squares at the corners. How many ways can we place 6 checkers on squares of the same colour, so that no two checkers are in the same row or the same column?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.5]
+%     \foreach \x in {0,...,6} { \foreach \y in {0,...,6} {
+%         \pgfmathparse{int(mod(\x+\y,2))}
+%         \ifnum\pgfmathresult=0 \fill (\x,\y) rectangle (\x+1,\y+1); \fi
+%     } }
+%     \draw (0,0) grid (7,7);
+% \end{tikzpicture}
+% images: /uploads/diagrams/cff77901e43fb3c439a79c3d5dd227f1.png
+% Kunci: 1584
+
+% === Soal 7 | Topik: teori-bilangan | Tipe: fillinblank ===
+How many different positive integers not exceeding 2008 can be chosen at most such that the sum of any two of them is not divisible by their difference?
+% Kunci: 670
+
+% === Soal 8 | Topik: kombinatorika | Tipe: fillinblank ===
+A $7\times7\times7$ cube is cut into $4\times4\times4$, $3\times3\times3$, $2\times2\times2$ or $1\times1\times1$ cubes. What is the minimum number of cubes which must be cut out?
+% Kunci: 71
+
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+Place the numbers 0 through 9 in the circles in the diagram below without repetitions, so that for each of the six small triangles which are pointing up (shaded triangles), the sum of the numbers in its vertices is the same.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=1.7cm, y=1.7cm, line width=0.5pt]
+%         \fill[gray!25] (0,0) -- (-0.5,-0.866) -- (0.5,-0.866) -- cycle;
+%         \fill[gray!25] (-0.5,-0.866) -- (-1,-1.732) -- (0,-1.732) -- cycle;
+%         \fill[gray!25] (0.5,-0.866) -- (0,-1.732) -- (1,-1.732) -- cycle;
+%         \fill[gray!25] (-1,-1.732) -- (-1.5,-2.598) -- (-0.5,-2.598) -- cycle;
+%         \fill[gray!25] (0,-1.732) -- (-0.5,-2.598) -- (0.5,-2.598) -- cycle;
+%         \fill[gray!25] (1,-1.732) -- (0.5,-2.598) -- (1.5,-2.598) -- cycle;
+%         \draw (0,0) -- (-0.5,-0.866) -- (0.5,-0.866) -- cycle;
+%         \draw (-0.5,-0.866) -- (-1,-1.732) -- (0,-1.732) -- cycle;
+%         \draw (0.5,-0.866) -- (0,-1.732) -- (1,-1.732) -- cycle;
+%         \draw (-1,-1.732) -- (-1.5,-2.598) -- (-0.5,-2.598) -- cycle;
+%         \draw (0,-1.732) -- (-0.5,-2.598) -- (0.5,-2.598) -- cycle;
+%         \draw (1,-1.732) -- (0.5,-2.598) -- (1.5,-2.598) -- cycle;
+%         \foreach \p in {(0,0),(-0.5,-0.866),(0.5,-0.866),(-1,-1.732),(0,-1.732),(1,-1.732),(-1.5,-2.598),(-0.5,-2.598),(0.5,-2.598),(1.5,-2.598)} {
+%             \filldraw[fill=white] \p circle (0.246);
+%         }
+%     \end{tikzpicture}
+% images: /uploads/diagrams/b98054dce79b62dfcbd40d3ecd41536d.png
+% Kunci: for example, rows from the top: 0 / 9 5 / 2 3 6 / 8 4 7 1 (every shaded triangle sums to 14)
+
+% === Soal 10 | Topik: aljabar | Tipe: fillinblank ===
+A frog is positioned at the origin (labelled 0) of a straight line. He can move in either the positive ($+$) or the negative ($-$) direction. Starting from 0, the frog must get to 2008 in exactly 19 jumps. The lengths of his jumps are $1^2, 2^2, \ldots, 19^2$ respectively (i.e.\ 1st jump $=1^2$, 2nd jump $=2^2$, \ldots, and so on). At which jump, at the earliest, can his last negative jump occur?
+% images: /uploads/questions/1795930408642-ov1kzixwo6.png
+% Kunci: 9

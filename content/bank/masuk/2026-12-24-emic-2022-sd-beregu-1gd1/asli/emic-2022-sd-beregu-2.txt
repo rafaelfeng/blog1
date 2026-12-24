@@ -1,0 +1,19 @@
+% === Soal 2 | Topik: kombinatorika | Tipe: fillinblank ===
+In each cell in the grid below, write exactly one of the numbers 1, 2, 3, or 4 such that:
+\begin{itemize}
+    \item[(a)] In each row and column, the four written numbers are distinct;
+    \item[(b)] For each region highlighted in bold, either the sum or the product of the written numbers is equal to 12.
+\end{itemize}
+Explain your reasoning.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[x=1.1cm, y=-1.1cm]
+%         \draw[line width=0.5pt] (0,0) grid (4,4);
+%         \draw[line width=2pt] (0,0) rectangle (4,4);
+%         \draw[line width=2pt] (0,0) rectangle (3,1);
+%         \draw[line width=2pt] (0,1) -- (1,1) -- (1,2) -- (2,2) -- (2,3) -- (1,3) -- (1,4) -- (0,4) -- cycle;
+%         \draw[line width=2pt] (3,0) -- (4,0) -- (4,3) -- (2,3) -- (2,2) -- (1,2) -- (1,1) -- (3,1) -- cycle;
+%         \draw[line width=2pt] (1,3) rectangle (4,4);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/21c319523c28523438f65f42bbb4db22.png
+% Kunci: rows 1 4 3 2 / 3 2 1 4 / 4 3 2 1 / 2 1 4 3

@@ -1,0 +1,156 @@
+% Judul  : EMIC 2004 Individual Contest
+% Bundle : EMIC (IMC)
+% Set ID : emic-2004-individual-contest-xyvxjd
+% Desk   : EMIC: Elementary Mathematics International Contest, bagian dari IMC (International Mathematics Competition), untuk tingkat SD.
+% Item   : 15
+%====================================================================
+
+% === Soal 1 | Topik: lainnya | Tipe: fillinblank ===
+There are 5 trucks. Trucks $A$ and $B$ each carry 3 tons. Trucks $C$ and $D$ each carry 4.5 tons. Truck $E$ carries 1 ton more than the average load of all the trucks. How many tons does truck $E$ carry?
+% Kunci: 5
+
+% === Soal 2 | Topik: aljabar | Tipe: fillinblank ===
+Let $A=200320032003\times2004200420042004$ and $B=200420042004\times2003200320032003$. Find $A-B$.
+% Kunci: 0
+
+% === Soal 3 | Topik: teori-bilangan | Tipe: fillinblank ===
+There are 5 boxes. Each box contains either green or red marbles only. The numbers of marbles in the boxes are 110, 105, 100, 115 and 130 respectively. If one box is taken away, the number of green marbles in the remaining boxes will be 3 times the number of red marbles. How many marbles are there in the box that is taken away?
+% Kunci: 100
+
+% === Soal 4 | Topik: teori-bilangan | Tipe: fillinblank ===
+Find the smallest natural number which when multiplied by 123 will yield a product that ends in 2004.
+% Kunci: 748
+
+% === Soal 5 | Topik: kombinatorika | Tipe: fillinblank ===
+Peter has a weigh balance with two pans. He also has one 200 g weight and one 1000 g weight. He wants to take 600 g of sugar out of a pack containing 2000 g of sugar. What is the minimum number of moves to accomplish this task?
+% Kunci: 1
+
+% === Soal 6 | Topik: kombinatorika | Tipe: fillinblank ===
+It takes 6 minutes to fry each side of a fish in a frying pan. Only 4 fish can be fried at a time. What is the minimum number of minutes needed to fry 5 fish on both sides?
+% Kunci: 18 (the answer key prints "15 or 18"; 10 sides at 4 per round need 3 rounds of 6 minutes)
+
+% === Soal 7 | Topik: aljabar | Tipe: fillinblank ===
+John and Carlson take turns to pick candies from a bag. John picks 1 candy, Carlson 2 candies, John 3, Carlson 4 and so forth. After a while there are too few candies to continue and so the boy whose turn it is takes all the remaining candies. When all the candies are picked, John has 1012 candies in total. What was the original number of candies in the bag?
+% Kunci: 2004
+
+% === Soal 8 | Topik: aljabar | Tipe: fillinblank ===
+There are five positive numbers. The sum of the first and the fifth number is 13. The second number is one third of the sum of these five numbers, the third number is one fourth of this sum and the fourth number is one fifth of this sum. What is the value of the largest number?
+% Kunci: 20
+
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+In a class of students, 80\% participated in basketball, 85\% participated in football, 74\% participated in baseball and 68\% participated in volleyball. What is the minimum percent of the students who participated in all the four sports events?
+% Kunci: 7
+
+% === Soal 10 | Topik: kombinatorika | Tipe: fillinblank ===
+Three-digit numbers such as 986, 852 and 741 have digits in decreasing order. But 342, 551 and 622 are not in decreasing order. Each number in the following sequence is composed of three digits:
+\[100, 101, 102, 103, \ldots, 997, 998, 999.\]
+How many three-digit numbers in the given sequence have digits in decreasing order?
+% Kunci: 120
+
+% === Soal 11 | Topik: teori-bilangan | Tipe: fillinblank ===
+In the following figure, the black ball moves one position at a time clockwise. The white ball moves two positions at a time counterclockwise. In how many moves will they meet again?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1]
+%         \foreach \i/\lab/\pos in {0/A/left,1/B/above left,2/C/above,3/D/right,4/E/right,5/F/below,6/G/below left} {
+%             \coordinate (V\i) at ({180-\i*360/7}:2.5);
+%         }
+%         \draw[very thick] (V0) -- (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- (V6) -- cycle;
+%         \foreach \i/\lab/\pos in {0/A/left,1/B/above left,2/C/above,3/D/right,4/E/right,5/F/below,6/G/below left} {
+%             \fill (V\i) circle (1.5pt);
+%             \node[\pos] at (V\i) {$\lab$};
+%         }
+%         \draw[thick, fill=white] (-1.88,0) circle (0.22);
+%         \draw[thick, fill=gray] (-1.15,0) circle (0.22);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/358c3f47f46817258ea9fc0887aea346.png
+% Kunci: 7
+
+% === Soal 12 | Topik: aljabar | Tipe: fillinblank ===
+Compute: $1^2-2^2+3^2-4^2+\cdots-2002^2+2003^2-2004^2+2005^2$.
+% Kunci: 2011015
+
+% === Soal 13 | Topik: kombinatorika | Tipe: fillinblank ===
+During recess one of the five pupils wrote something nasty on the blackboard. When questioned by the class teacher, they answered in the following order:
+\begin{itemize}
+    \item $A$: ``It was $B$ and $C$.''
+    \item $B$: ``Neither $E$ nor I did it.''
+    \item $C$: ``$A$ and $B$ are both lying.''
+    \item $D$: ``Either $A$ or $B$ is telling the truth.''
+    \item $E$: ``$D$ is not telling the truth.''
+\end{itemize}
+The class teacher knows that three of them never lie while the other two may lie. Who wrote it?
+% Kunci: C
+
+% === Soal 14 | Topik: geometri | Tipe: fillinblank ===
+In the figure below, $PQRS$ is a rectangle. What is the value of $a+b+c$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1]
+%         \coordinate (P) at (0,4.5);
+%         \coordinate (Q) at (6,4.5);
+%         \coordinate (R) at (6,0);
+%         \coordinate (S) at (0,0);
+%         \coordinate (T) at ($(P)!0.36!(R)$);
+%         \draw[very thick] (P) -- (Q) -- (R) -- (S) -- cycle;
+%         \draw[very thick] (P) -- (R);
+%         \draw[very thick] (S) -- (T);
+%         \pic[draw, angle radius=3mm] {right angle=S--T--R};
+%         \fill (P) circle (1.5pt);
+%         \node[above left] at (P) {$P$};
+%         \fill (Q) circle (1.5pt);
+%         \node[above right] at (Q) {$Q$};
+%         \fill (R) circle (1.5pt);
+%         \node[right] at (R) {$R$};
+%         \fill (S) circle (1.5pt);
+%         \node[below left] at (S) {$S$};
+%         \fill (T) circle (1.5pt);
+%         \node at ($(T)+(0.2,0.38)$) {$T$};
+%         \node at ($(P)!0.5!(T)+(-0.4,0.15)$) {\textbf{9}};
+%         \node at ($(T)!0.5!(R)+(0.4,-0.15)$) {\textbf{16}};
+%         \node at ($(P)!0.5!(S)+(-0.35,0)$) {\textbf{a}};
+%         \node at ($(S)!0.5!(T)+(-0.35,0.05)$) {\textbf{b}};
+%         \node at ($(S)!0.5!(R)+(0,0.35)$) {\textbf{c}};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/89a1bc444c3b78258badd2cec1380724.png
+% Kunci: 47
+
+% === Soal 15 | Topik: geometri | Tipe: fillinblank ===
+In the following figure, if $CA=CE$, what is the value of $x$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=1]
+%         \coordinate (C) at (0,0);
+%         \coordinate (D) at (5,0);
+%         \path[name path=CEray] (C) -- ++(32:6);
+%         \path[name path=DEray] (D) -- ++(144:6);
+%         \path[name intersections={of=CEray and DEray, by=E}];
+%         \path[name path=CAray] (C) -- ++(76:6);
+%         \path[name path=ADline] (D) -- ($(D)!2!(E)$);
+%         \path[name intersections={of=CAray and ADline, by=A}];
+%         \coordinate (B) at ($(A)+(3.8,0)$);
+%         \coordinate (baseR) at (6.8,0);
+%         \draw[very thick] (C) -- (baseR);
+%         \draw[very thick] (A) -- (B);
+%         \draw[very thick] (C) -- (A);
+%         \draw[very thick] (A) -- (D);
+%         \draw[very thick] (C) -- (E);
+%         \draw (C) ++(0:0.9) arc (0:32:0.9);
+%         \draw (C) ++(32:0.9) arc (32:76:0.9);
+%         \draw (D) ++(144:0.8) arc (144:180:0.8);
+%         \node at ($(C)+(16:1.3)$) {$32^\circ$};
+%         \node at ($(C)+(54:1.35)$) {$x^\circ$};
+%         \node at ($(D)+(162:1.2)$) {$36^\circ$};
+%         \fill (A) circle (1.5pt);
+%         \node[above left] at (A) {$A$};
+%         \fill (B) circle (1.5pt);
+%         \node[above] at (B) {$B$};
+%         \fill (C) circle (1.5pt);
+%         \node[below left] at (C) {$C$};
+%         \fill (D) circle (1.5pt);
+%         \node[below] at (D) {$D$};
+%         \fill (E) circle (1.2pt);
+%         \node[above right] at (E) {$E$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/6475c51e2da4db073caab0dd9e89ce56.png
+% Kunci: 44^\circ

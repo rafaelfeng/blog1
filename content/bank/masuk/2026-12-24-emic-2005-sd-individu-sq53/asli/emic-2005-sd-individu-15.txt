@@ -1,0 +1,13 @@
+% === Soal 15 | Topik: kombinatorika | Tipe: fillinblank ===
+Each of the numbers from 1 to 9 is placed, one per circle, into the pattern shown. The sums along each of the four sides are equal. How many different numbers can be placed in the middle circle to satisfy these conditions?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[scale=0.9]
+%         \draw[thick] (0,0) rectangle (4,4);
+%         \foreach \p in {(1.33,4),(2.67,4),(1.33,0),(2.67,0),
+%             (0,1.33),(0,2.67),(4,1.33),(4,2.67),(2,2)} {
+%             \draw[thick,fill=white] \p circle (0.45);
+%         }
+%     \end{tikzpicture}
+% images: /uploads/diagrams/057928e1d90a3ca5599725c2b9b8fa7d.png
+% Kunci: 3

@@ -1,0 +1,23 @@
+% === Soal 4 | Topik: kombinatorika | Tipe: fillinblank ===
+Four $2\times1$ cards, shown on the right in the following figure, are to be placed on the board shown on the left below, without overlapping and such that the marked diagonals of any two cards do not meet at a corner. The cards may not be rotated nor flipped over. Find all the ways of arranging these cards that satisfy the given conditions.
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}[line width=0.8pt]
+%         \foreach \cx/\ry in {0/0,1/0,2/0,-1/1,0/1,1/1,2/1,3/1,0/2,1/2,2/2} {
+%             \draw (\cx*0.8,\ry*0.8+0.8) rectangle +(0.8,0.8);
+%         }
+%         \draw (6,3.2) rectangle +(1.6,0.8);
+%         \draw (6,3.2) -- (7.6,4.0);
+%         \node at (5.8,3.6) {\textbf{1}};
+%         \draw (8.0,2.4) rectangle +(0.8,1.6);
+%         \draw (8.0,4.0) -- (8.8,2.4);
+%         \node at (7.75,3.7) {\textbf{4}};
+%         \draw (6,0) rectangle +(0.8,1.6);
+%         \draw (6,0) -- (6.8,1.6);
+%         \node at (5.8,1.35) {\textbf{2}};
+%         \draw (7.2,0) rectangle +(1.6,0.8);
+%         \draw (7.2,0.8) -- (8.8,0);
+%         \node at (6.95,0.55) {\textbf{3}};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/a23829fb0da200d0f4b116f4ea0c8cd0.png
+% Kunci: 4 ways (see official solution figure)

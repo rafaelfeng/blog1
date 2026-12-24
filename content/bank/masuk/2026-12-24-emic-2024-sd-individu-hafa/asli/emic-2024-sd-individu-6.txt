@@ -1,0 +1,15 @@
+% === Soal 6 | Topik: kombinatorika | Tipe: fillinblank ===
+Fill in each of the fifteen circles with the numbers from 1 to 15, where each number can be used exactly once, so that the sums of all the numbers on each side of the pentagon are all equal. Let $S$ be the greatest possible sum of each side and $T$ be the least possible sum of each side. What is the value of $S+T$?
+
+% \usetikzlibrary{calc,intersections,angles,quotes,patterns}
+% \begin{tikzpicture}
+%         \foreach \i in {0,...,4} { \coordinate (V\i) at ({90-\i*72}:2.2); }
+%         \draw[thick] (V0) -- (V1) -- (V2) -- (V3) -- (V4) -- cycle;
+%         \foreach \i/\j in {0/1,1/2,2/3,3/4,4/0} {
+%             \foreach \t in {0,0.3333,0.6667} {
+%                 \node[draw,thick,circle,fill=white,minimum size=0.55cm,inner sep=0pt] at ($(V\i)!\t!(V\j)$) {};
+%             }
+%         }
+%     \end{tikzpicture}
+% images: /uploads/diagrams/0cfbd9428c3561d38b55bb1dac5c572c.png
+% Kunci: 64
