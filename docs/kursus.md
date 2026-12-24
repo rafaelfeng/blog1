@@ -109,7 +109,8 @@ The pop-up is a card in the corner (on a phone at the bottom). It does not lock 
 - A parent is connected by a code that the pupil makes; it works once, for three days. Either side can end it. A
   parent does not see questions, answers in quizzes, the private notes of tutors, or the meeting link.
 - Classmates see each other as "Budi W." A private question is read by its writer, the tutors and the managers.
-- The rating of a session is read by managers only.
+- What a pupil writes with a rating is read by managers only. A tutor sees just the average on the dashboard, once there are
+  five ratings from three pupils.
 - Notices appear behind the bell on the site; nothing is sent by email or WhatsApp. They are kept for 120 days.
 - The fee of a session is fixed when its logbook is filled in. A new fee of the class counts from then on.
 - A pupil whose last paid day is over keeps the reports, but the class is closed until the manager extends it.
