@@ -56,6 +56,8 @@ A new menu entry goes in `scripts/lib/kerangka.js`, with a class such as `u-masu
 
 Halaman kursus punya kerangka sendiri, tanpa header dan footer situs: satu warna per peran (murid biru, pengajar hijau, orang tua ungu tua, pengelola tinta), huruf judul Gabarito, dan penggaris kuning sebagai jadwal sepekan dan ukuran kemajuan. Gayanya di `src/assets/css/ruang-kelas.css` dengan awalan `rk-`. Warna yang harus tetap di latar gelap ditulis lewat `--rk-tinta` dan `--rk-putih`.
 
+Setiap kelas punya gambar geometri sendiri di atas satu warna, digambar oleh `src/assets/js/kelas-kartu.js`, dan sisa tempat ditunjukkan dengan penggaris. Kartu, halaman kelas, dan pop-up promosi memakai gambar yang sama. Warnanya ditulis lewat `--kl-putih`, `--kl-tinta`, dan `--kl-kuning`.
+
 ## Gerak
 
 Semua gerak ada di `src/assets/js/gerak.js` dan `src/assets/css/gerak.css`. Aturannya: hanya `transform`, `opacity`, dan `clip-path` (halaman tidak bergeser), tiap bagian bergerak satu kali, dan semuanya diam bagi pembaca yang meminta gerak dikurangi. Angka dengan `data-naik` menghitung naik sampai angka yang tertulis di halaman.

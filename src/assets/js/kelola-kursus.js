@@ -38,6 +38,21 @@
 
   // ---------------------------------------------------------------- classes
   var STATUS = [['draf', 'Draf, hanya pengelola'], ['buka', 'Buka pendaftaran'], ['jalan', 'Berjalan, pendaftaran ditutup'], ['selesai', 'Selesai']], ARTI = { draf: ['Draf', ''], buka: ['Pendaftaran dibuka', 'beres'], jalan: ['Berjalan', 'jalan'], selesai: ['Selesai', 'batal'] };
+  // how the class looks and where it is shown: the drawing, the place at the top of kursus/, the pop-up
+  function promosi(k, nama) {
+    var X = window.PBKelas, pilih = el('div', null, { 'class': 'kp-sampul', role: 'radiogroup', 'aria-label': 'Gambar' }), nilai = String(k.sampul || 0), lihat = {};
+    function lukis() { var x = X.sampul({ slug: k.slug || 'kelas', nama: nama.masukan.value }); if (lihat.k) lihat.k.replaceWith(x); lihat.k = x; return x; }
+    ['Otomatis'].concat(X.GAMBAR).forEach(function (t, i) {
+      var r = el('input', null, { type: 'radio', name: 'sampul', value: i });
+      r.checked = String(i) === nilai;
+      pilih.appendChild(el('label', [r, i ? X.sampul({ slug: k.slug || 'kelas', sampul: i }) : lukis(), el('span', t)]));
+    });
+    nama.masukan.addEventListener('change', lukis);
+    var unggulan = K.centang('Tampilkan besar di bagian atas halaman Kursus', k.unggulan), promo = K.centang('Promosikan di pop-up', k.promo !== false);
+    var teks = A.isian('Kalimat promosi', { maxlength: 160, nilai: k.promo_teks || '', placeholder: 'Delapan pertemuan untuk menguasai ketaksamaan sebelum OSN-K' }, 'Satu kalimat. Kalau kosong, dipakai awal keterangan kelas.'), sampai = A.isian('Pop-up sampai', { type: 'date', nilai: k.promo_sampai || '' }, 'Boleh kosong. Pop-up berhenti sendiri kalau kelas penuh atau pendaftarannya ditutup.');
+    return { isi: el('fieldset', [el('legend', 'Tampilan dan promosi'), pilih, unggulan, promo, teks, sampai]),
+      nilai: function () { return { sampul: Number(A.$('input:checked', pilih).value), unggulan: unggulan.masukan.checked, promo: promo.masukan.checked, promo_teks: teks.masukan.value, promo_sampai: sampai.masukan.value }; } };
+  }
   function kelasBaru(k) {
     var lama = !!k; k = k || { jenis: 'kelompok', jenjang: '', satuan: 'bulan', status: 'draf', tampil: true, guru: [], harga: 0, kuota: 0, honor: 0 };
     var nama = A.isian('Nama kelas', { maxlength: 120, required: true, nilai: k.nama || '' }), alamat = A.isian('Alamat halaman', { maxlength: 60, required: !lama, pattern: '[a-z0-9][a-z0-9\\-]*[a-z0-9]', nilai: k.slug || '', placeholder: 'osn-k-sma-2027', disabled: lama }, lama ? 'Tidak bisa diubah.' : 'Huruf kecil, angka, dan tanda hubung. Tidak bisa diubah nanti.');
@@ -48,11 +63,11 @@
     var mulai = A.isian('Tanggal mulai', { type: 'date', nilai: k.mulai || '' }), selesai = A.isian('Tanggal selesai', { type: 'date', nilai: k.selesai || '' });
     var harga = A.isian('Harga (rupiah)', { type: 'number', min: 0, step: 1000, nilai: k.harga }, '0 berarti gratis.'), satuan = K.pilihan('Dihitung', [['paket', 'Sekali bayar'], ['bulan', 'Per bulan'], ['sesi', 'Per sesi']], k.satuan), kuota = A.isian('Kuota murid', { type: 'number', min: 0, nilai: k.kuota }, '0 berarti tanpa batas.');
     var honor = A.isian('Honor pengajar per sesi', { type: 'number', min: 0, step: 1000, nilai: k.honor }, 'Hanya terlihat olehmu dan pengajarnya. Berlaku untuk jurnal yang diisi setelah ini.'), tempat = A.isian('Tempat biasa', { maxlength: 300, nilai: k.tempat || '', placeholder: 'https://… atau alamat' });
-    var tampil = K.centang('Tampilkan di daftar kelas', k.tampil), guru = d.pengajar.filter(function (g) { return g.status === 'aktif'; }).map(function (g) { var c = K.centang(g.nama + (g.bidang ? ', ' + g.bidang : ''), k.guru.indexOf(g.id) >= 0); c.dataset.id = g.id; return c; });
-    dialog(lama ? 'Ubah kelas' : 'Buat kelas', [nama, alamat, K.baris(jenis, jenjang), status, ket, d.versi ? untuk : '', d.versi ? capaian : '', jadwal, K.baris(mulai, selesai), K.baris(harga, satuan), K.baris(kuota, honor), tempat, tampil,
+    var tampil = K.centang('Tampilkan di daftar kelas', k.tampil), pro = d.versi >= 3 ? promosi(k, nama) : null, guru = d.pengajar.filter(function (g) { return g.status === 'aktif'; }).map(function (g) { var c = K.centang(g.nama + (g.bidang ? ', ' + g.bidang : ''), k.guru.indexOf(g.id) >= 0); c.dataset.id = g.id; return c; });
+    dialog(lama ? 'Ubah kelas' : 'Buat kelas', [nama, alamat, K.baris(jenis, jenjang), status, ket, d.versi ? untuk : '', d.versi ? capaian : '', jadwal, K.baris(mulai, selesai), K.baris(harga, satuan), K.baris(kuota, honor), tempat, tampil, pro ? pro.isi : '',
       el('fieldset', [el('legend', 'Pengajar')].concat(guru.length ? guru : [el('p', 'Belum ada pengajar aktif. Setujui lamaran dulu, lalu pasangkan di sini.', { 'class': 'muted' })]))], lama ? 'Simpan' : 'Buat kelas', function () {
-      return K.rpc('kelola_kursus_simpan', { kode: alamat.masukan.value, p: { baru: !lama, untuk: untuk.masukan.value, capaian: capaian.masukan.value, nama: nama.masukan.value, jenis: jenis.masukan.value, jenjang: jenjang.masukan.value, status: status.masukan.value, ket: ket.masukan.value, jadwal: jadwal.masukan.value, mulai: mulai.masukan.value, selesai: selesai.masukan.value,
-        harga: Number(harga.masukan.value), satuan: satuan.masukan.value, kuota: Number(kuota.masukan.value), honor: Number(honor.masukan.value), tempat: tempat.masukan.value, tampil: tampil.masukan.checked, pengajar: guru.filter(function (c) { return c.masukan.checked; }).map(function (c) { return c.dataset.id; }) } });
+      return K.rpc('kelola_kursus_simpan', { kode: alamat.masukan.value, p: Object.assign({ baru: !lama, untuk: untuk.masukan.value, capaian: capaian.masukan.value, nama: nama.masukan.value, jenis: jenis.masukan.value, jenjang: jenjang.masukan.value, status: status.masukan.value, ket: ket.masukan.value, jadwal: jadwal.masukan.value, mulai: mulai.masukan.value, selesai: selesai.masukan.value,
+        harga: Number(harga.masukan.value), satuan: satuan.masukan.value, kuota: Number(kuota.masukan.value), honor: Number(honor.masukan.value), tempat: tempat.masukan.value, tampil: tampil.masukan.checked, pengajar: guru.filter(function (c) { return c.masukan.checked; }).map(function (c) { return c.dataset.id; }) }, pro ? pro.nilai() : {}) });
     }, lama ? 'Kelas disimpan.' : 'Kelas dibuat.').then(function (ya) { if (ya) terbuka[alamat.masukan.value] = true; });
   }
   var terbuka = {};
@@ -71,6 +86,8 @@
       el('span', [k.telat ? K.pil(k.telat + ' jurnal terlambat', 'tunggu') : '', K.pil(k.terisi + (k.kuota ? '/' + k.kuota : '') + ' murid'), K.pil(a[0], a[1])], { 'class': 'ks-pil-baris' })]),
     el('div', [el('p', [el('a', 'Buka ruang kelas', { 'class': 'btn', href: 'kursus/ruang.html?k=' + k.slug }), A.tombol('Ubah kelas', function () { kelasBaru(k); }, true), A.tombol('Tambah murid', function () { tambahMurid(k); }, true), d.versi ? A.tombol('Salin', function () { salin(k); }, true) : '',
       A.tombol('Hapus', function () { dialog('Hapus ' + k.nama + '?', el('p', 'Hanya kelas tanpa murid dan tanpa jurnal yang bisa dihapus. Sesi, materi, dan tugasnya ikut terhapus.'), 'Hapus kelas', function () { return K.rpc('kelola_kursus_hapus', { kode: k.slug }); }, 'Kelas dihapus.', true); }, true)], { 'class': 'akun-actions' }),
+      k.tampil && k.jenis !== 'privat' && (k.status === 'buka' || k.status === 'jalan') ? el('p', [el('a', 'Halaman kelas', { href: 'kursus/kelas.html?k=' + k.slug }), k.status === 'buka' ? el('a', 'Lihat pop-up', { href: 'index.html?promo=' + k.slug, target: '_blank' }) : '', el('button', 'Salin tautan', { type: 'button', onclick: function () { A.salin(new URL('kursus/kelas.html?k=' + k.slug, location.href).href, 'Tautan kelas disalin.'); } }),
+        k.unggulan ? K.pil('Di bagian atas', 'beres') : '', k.promo && k.status === 'buka' && window.PBKelas.sisa(k) && !(k.promo_sampai && k.promo_sampai < hariIni) ? K.pil('Di pop-up', 'beres') : ''], { 'class': 'kp-tautan' }) : '',
       k.berikut ? el('p', 'Sesi berikutnya ' + K.tanggal(k.berikut) + ', ' + K.jam(k.berikut) + ' WIB.') : k.status === 'jalan' ? el('p', 'Belum ada sesi berikutnya yang dijadwalkan.', { 'class': 'muted' }) : '',
       d.versi && !k.bab && k.status !== 'selesai' ? el('p', 'Silabusnya belum ditulis. Pengajar atau kamu bisa mengisinya di ruang kelas.', { 'class': 'muted' }) : '',
       murid.length ? el('ul', murid.map(function (m) {

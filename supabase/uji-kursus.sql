@@ -74,6 +74,14 @@ select uji.coba('brian', '', format($$select public.kelola_kursus_simpan('geomet
 select uji.sama(uji.nilai('', 'select jsonb_array_length(public.kursus_daftar())'), '1', 'kelas privat tidak ada di daftar');
 select uji.tanpa(uji.nilai('', 'select public.kursus_daftar()'), 'rahasia', 'tautan kelas di daftar umum');
 select uji.tanpa(uji.nilai('', 'select public.kursus_daftar()'), 'honor', 'honor di daftar umum');
+-- the pop-up and the place at the top: on for a new class, saved, over after its last day, kept when an older page saves
+select uji.sama(uji.nilai('', 'select public.kursus_daftar() -> 0 -> ''promo'''), 'true', 'kelas baru boleh dipromosikan');
+select uji.coba('brian', '', $$select public.kelola_kursus_simpan('aljabar', '{"nama":"Aljabar","jenis":"kelompok","jenjang":"SMA","harga":300000,"satuan":"bulan","kuota":1,"status":"buka","honor":100000,"tempat":"https://ruang.rahasia/1","sampul":3,"unggulan":true,"promo_teks":"Belajar ketaksamaan","promo_sampai":"2020-01-01"}')$$);
+select uji.sama(uji.nilai('', 'select jsonb_build_array(d -> ''promo'', d -> ''unggulan'', d -> ''sampul'', d -> ''promo_teks'') from (select public.kursus_daftar() -> 0 as d) x'), '[false, true, 3, "Belajar ketaksamaan"]', 'promosi yang sudah lewat');
+select uji.coba('brian', '', $$select public.kelola_kursus_simpan('aljabar', '{"nama":"Aljabar","jenis":"kelompok","jenjang":"SMA","harga":300000,"satuan":"bulan","kuota":1,"status":"buka","honor":100000,"tempat":"https://ruang.rahasia/1"}')$$);
+select uji.sama(uji.nilai('', 'select public.kursus_daftar() -> 0 -> ''sampul'''), '3', 'halaman lama tidak menghapus sampul');
+select uji.coba('brian', '', $$select public.kelola_kursus_simpan('aljabar', '{"nama":"Aljabar","jenis":"kelompok","jenjang":"SMA","harga":300000,"satuan":"bulan","kuota":1,"status":"buka","honor":100000,"tempat":"https://ruang.rahasia/1","unggulan":false,"promo_sampai":""}')$$);
+select uji.sama(uji.nilai('', 'select public.kursus_daftar() -> 0 -> ''promo'''), 'true', 'tanpa hari terakhir promosi jalan terus');
 select uji.coba('ani', 'tutup', $$select public.kursus_ikut('geometri')$$);
 select uji.coba('guru', 'pengajar sendiri', $$select public.kursus_ikut('aljabar')$$);
 select uji.coba(e, '', $$select public.kursus_ikut('aljabar', '{"pesan":"mau ikut"}')$$) from unnest(array['ani', 'budi']) e;

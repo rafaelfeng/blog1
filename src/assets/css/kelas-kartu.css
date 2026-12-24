@@ -1,0 +1,52 @@
+/* How a class looks everywhere (src/assets/js/kelas-kartu.js): colour, drawing, seats; and the pop-up
+   on the pages of the site (src/assets/js/promo.js). The colours of a class stay the same in every
+   look, so they are written through custom properties, which scripts/lib/tema.js leaves alone. */
+@font-face { font-family: "Gabarito"; src: url(../font/gabarito-1.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+[data-w="0"] { --w: #2340D6; } [data-w="1"] { --w: #0E7A5C; } [data-w="2"] { --w: #C24A0C; }
+[data-w="3"] { --w: #8A3B72; } [data-w="4"] { --w: #0B6E8C; } [data-w="5"] { --w: #7C5410; }
+
+.kl-sampul, .kl-poster, .kl-promo, .kl-kursi { --kl-putih: #fff; --kl-tinta: #121A3E; --kl-kuning: #FFCF33; }
+.kl-sampul { overflow: hidden; background: var(--w); }
+.kl-sampul svg { display: block; width: 100%; height: 100%; }
+.kl-sampul .g { fill: none; stroke: var(--kl-putih); stroke-width: 3; stroke-linejoin: round; }
+.kl-sampul .t { fill: none; stroke: var(--kl-putih); stroke-width: 1.6; opacity: .55; }
+.kl-sampul .k { fill: var(--kl-kuning); }
+.kl-sampul .p { fill: var(--kl-putih); }
+.kl-sampul .r { fill: var(--kl-putih); opacity: .16; }
+
+/* the seats of a class on a piece of the ruler: yellow is taken */
+.kl-kursi { display: grid; gap: 5px; margin: 0; font-size: .9rem; font-weight: 600; }
+.kl-kursi i { position: relative; display: block; height: 16px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, currentColor 14%, transparent); }
+.kl-kursi i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--isi); background: var(--kl-kuning); }
+.kl-kursi i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, currentColor 1.5px, transparent 1.5px) -1px 0 / calc(100% / var(--n)) 9px repeat-x; opacity: .55; }
+
+/* ---------- the pop-up: a card in the corner, on a phone a sheet at the bottom. The page stays usable */
+.kl-promo { position: fixed; right: 24px; bottom: 24px; z-index: 55; width: min(372px, calc(100vw - 32px)); max-height: calc(100vh - 100px); overflow: auto; border-radius: 20px; background: var(--w); color: var(--kl-putih); box-shadow: 0 18px 50px rgba(18, 26, 62, .34); font-size: .98rem; line-height: 1.5; }
+.kl-promo .kl-sampul { height: 156px; }
+.kl-promo-isi { padding: 16px 22px 18px; }
+.kl-promo h2 { margin: 0 0 6px; padding: 0; border: 0; color: var(--kl-putih); font: 700 1.62rem/1.08 "Gabarito", var(--font); letter-spacing: -.012em; text-wrap: balance; }
+.kl-promo p { margin: 0 0 10px; color: var(--kl-putih); }
+.kl-promo .kl-fakta { font-weight: 600; }
+.kl-promo .kl-harga { margin: 14px 0 12px; font: 700 1.3rem/1.1 "Gabarito", var(--font); }
+.kl-promo .kl-harga small { margin-left: 8px; font: 600 .92rem/1.2 var(--font); }
+.kl-promo-aksi { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.kl-promo :is(.kl-ya, .kl-nanti) { margin: 0; padding: 11px 16px; border: 0; border-radius: 11px; font: 700 1rem/1.3 var(--font); text-align: center; text-decoration: none; cursor: pointer; }
+.kl-promo .kl-ya { background: var(--kl-kuning); color: var(--kl-tinta); }
+.kl-promo .kl-ya:hover { background: var(--kl-putih); }
+.kl-promo .kl-nanti { background: none; color: var(--kl-putih); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .6); }
+.kl-promo .kl-nanti:hover { box-shadow: inset 0 0 0 2px var(--kl-putih); }
+.kl-promo-kaki { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; margin-top: 12px; font-size: .88rem; }
+.kl-promo-kaki :is(a, button) { margin: 0; padding: 4px 0; border: 0; background: none; color: var(--kl-putih); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.kl-promo .kl-tutup { position: absolute; margin: 0; top: 10px; right: 10px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--kl-tinta); color: var(--kl-putih); font: 400 1.5rem/1 var(--font); cursor: pointer; }
+.kl-promo .kl-tutup:hover { background: var(--kl-putih); color: var(--kl-tinta); }
+.kl-promo :is(a, button):focus-visible { outline: 3px solid var(--kl-kuning); outline-offset: 2px; }
+.kl-promo .kl-ya:focus-visible { outline-color: var(--kl-putih); }
+@media (prefers-reduced-motion: no-preference) {
+  .kl-promo { animation: kl-masuk .5s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes kl-masuk { from { transform: translateY(calc(100% + 30px)); } }
+}
+@media (max-width: 560px) {
+  .kl-promo { inset: auto 0 0; width: auto; max-height: 82vh; border-radius: 20px 20px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+  .kl-promo .kl-sampul { height: 104px; }
+}
+@media print { .kl-promo { display: none; } }

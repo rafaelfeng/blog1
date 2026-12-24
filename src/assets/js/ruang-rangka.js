@@ -6,8 +6,6 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function $all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function buat(tag, teks, kelas) { var x = document.createElement(tag); if (teks != null) x.textContent = teks; if (kelas) x.className = kelas; return x; }
-  // each class keeps one of six colours, so it is recognised on the ruler, in the calendar and in the menu
-  window.PBWarna = function (k) { for (var i = 0, n = 7; i < String(k).length; i++) n = (n * 31 + String(k).charCodeAt(i)) % 9973; return n % 6; };
 
   function simpanan() { var a = Akun && Akun.get(), p = null; try { p = JSON.parse(localStorage.getItem('pb.peran')); } catch (e) {} return a && p && p.u === a.id ? p : {}; }
   function mode() { return H.getAttribute('data-mode'); }
