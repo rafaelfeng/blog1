@@ -1,0 +1,27 @@
+% === Soal 5 | Topik: geometri | Sumber: AHSME 1991 | Tipe: mcq ===
+% \begin{tikzpicture}[scale=1.2]
+% \draw (0,0)--(2,2)--(2,1)--(5,1)--(5,-1)--(2,-1)--(2,-2)--cycle;
+% \node at (0,0) [left] {$A$};
+% \node at (2,2) [above] {$B$};
+% \node at (2,1) [below] {$C$};
+% \node at (5,1) [above right] {$D$};
+% \node at (5,-1) [below right] {$E$};
+% \node at (2,-1) [above left] {$F$};
+% \node at (2,-2) [below] {$G$};
+% \node at (2,1.5) [right] {$5$};
+% \node at (2,-1.5) [right] {$5$};
+% \node at (3.5,1) [above] {$20$};
+% \node at (3.5,-1) [below] {$20$};
+% \node at (5,0) [right] {$10$};
+% \end{tikzpicture}
+
+Pada poligon berbentuk panah [lihat gambar], sudut-sudut pada titik sudut $A,C,D,E$ dan $F$ siku-siku, $BC=FG=5, CD=FE=20, DE=10$, dan $AB=AG$. Berapakah luas poligon?
+(A) $288$
+(B) $291$
+(C) $294$
+(D) $297$
+(E) $300$
+% images: /uploads/diagrams/367bf31b8f375103f4468dd3b76b2b42.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 5](https://artofproblemsolving.com/wiki/index.php?title=1991_AHSME_Problems/Problem_5)

@@ -1,0 +1,28 @@
+% === Soal 36 | Topik: geometri | Sumber: AHSME 1964 | Tipe: mcq ===
+Pada gambar ini jari-jari lingkaran sama dengan tinggi segitiga sama sisi $ABC$.
+Lingkaran dibuat menggelinding sepanjang sisi $AB$, tetap menyinggungnya di titik berubah $T$
+dan memotong garis-garis $AC$ dan $BC$ berturut-turut di titik-titik berubah $M$ dan $N$.
+Misalkan $n$ adalah banyaknya derajat dalam busur $MTN$. Maka $n$, untuk semua posisi lingkaran yang dimungkinkan:
+
+% \begin{tikzpicture}[scale=0.85]
+% \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (2,{2*sqrt(3)});
+% \coordinate (T) at (2,0); \coordinate (M) at (0.268,0.464); \coordinate (N) at (3.732,0.464);
+% \draw (A)--(B)--(C)--cycle;
+% \draw (C) circle ({2*sqrt(3)});
+% \fill (M) circle (1.5pt); \fill (N) circle (1.5pt); \fill (T) circle (1.5pt);
+% \node at (A) [below left] {$A$};
+% \node at (B) [below right] {$B$};
+% \node at (C) [above] {$C$};
+% \node at (M) [left] {$M$};
+% \node at (N) [right] {$N$};
+% \node at (T) [below] {$T$};
+% \end{tikzpicture}
+(A) $\text{berubah dari }30^{\circ}\text{ hingga }90^{\circ}$
+(B) $\text{berubah dari }30^{\circ}\text{ hingga }60^{\circ}$
+(C) $\text{berubah dari }60^{\circ}\text{ hingga }90^{\circ}$
+(D) $\text{tetap sebesar }30^{\circ}$
+(E) $\text{tetap sebesar }60^{\circ}$
+% images: /uploads/diagrams/b55b42bf3163cbe360e43b0ac150337c.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 36](https://artofproblemsolving.com/wiki/index.php?title=1964_AHSME_Problems/Problem_36)

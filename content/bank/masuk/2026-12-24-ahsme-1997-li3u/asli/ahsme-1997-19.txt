@@ -1,0 +1,21 @@
+% === Soal 19 | Topik: geometri | Sumber: AHSME 1997 | Tipe: mcq ===
+Lingkaran berpusat $O$ menyinggung sumbu-sumbu koordinat dan sisi miring segitiga $ 30^\circ $-$ 60^\circ $-$ 90^\circ $ $ABC$ seperti ditunjukkan, dengan $AB=1$. Sampai seperseratus terdekat, berapakah jari-jari lingkaran?
+
+% \begin{tikzpicture}[scale=1.2]
+% \foreach \p in {(0,0),(1,0),(0,{sqrt(3)}),(2.33,2.33)} { \fill \p circle (2pt); }
+% \node[below left] at (0,0) {$A$}; \node[below right] at (1,0) {$B$};
+% \node[left] at (0,{sqrt(3)}) {$C$}; \node[above left] at (2.33,2.33) {$O$};
+% \node[below] at (0.5,0) {$1$}; \node at (0.72,0.12) {$60^\circ$};
+% \draw[thick] (3,0)--(0,0)--(0,3);
+% \draw[thick] (1,0)--(0,{sqrt(3)});
+% \draw[thick] ({2.33+2.33*cos(163)},{2.33+2.33*sin(163)}) arc (163:288.5:2.33);
+% \end{tikzpicture}
+(A) $2.18$
+(B) $2.24$
+(C) $2.31$
+(D) $2.37$
+(E) $2.41$
+% images: /uploads/diagrams/9f4aecbefffa421feceb6ed40fa42687.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 19](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_19)

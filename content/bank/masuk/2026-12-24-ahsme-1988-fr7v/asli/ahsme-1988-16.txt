@@ -1,0 +1,26 @@
+% === Soal 16 | Topik: geometri | Sumber: AHSME 1988 | Tipe: mcq ===
+% \begin{tikzpicture}[scale=1.5]
+% \coordinate (B) at (1,{-1/sqrt(3)}); \coordinate (C) at (-1,{-1/sqrt(3)}); \coordinate (A) at (0,{2/sqrt(3)});
+% \coordinate (E) at (2,{-2/sqrt(3)}); \coordinate (F) at (-2,{-2/sqrt(3)}); \coordinate (D) at (0,{4/sqrt(3)});
+% \draw[line width=0.7pt] (A)--(B)--(C)--(A);
+% \draw[line width=0.7pt] (D)--(E)--(F)--(D);
+% \node at (A) [above] {A'};
+% \node at (B) [below right] {B'};
+% \node at (C) [below left] {C'};
+% \node at (D) [right] {A};
+% \node at (E) [right] {B};
+% \node at (F) [left] {C};
+% \end{tikzpicture}
+
+$ABC$ dan $A'B'C'$ adalah segitiga sama sisi dengan sisi-sisi sejajar dan pusat yang sama,
+seperti pada gambar. Jarak antara sisi $BC$ dan sisi $B'C'$ adalah $\frac{1}{6}$ dari garis tinggi $\triangle ABC$.
+Perbandingan luas $\triangle A'B'C'$ terhadap luas $\triangle ABC$ adalah
+(A) $\frac{1}{36}$
+(B) $\frac{1}{6}$
+(C) $\frac{1}{4}$
+(D) $\frac{\sqrt{3}}{4}$
+(E) $\frac{9+8\sqrt{3}}{36}$
+% images: /uploads/diagrams/7b042126c4153eb6bf28a44940b55c95.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 16](https://artofproblemsolving.com/wiki/index.php?title=1988_AHSME_Problems/Problem_16)

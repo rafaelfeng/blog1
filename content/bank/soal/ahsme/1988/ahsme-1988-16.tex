@@ -1,0 +1,39 @@
+% ---
+% id: ahsme-1988-16
+% status: tinjau
+% sumber:
+%   label: AHSME 1988/16
+%   kompetisi: AHSME
+%   tahun: 1988
+%   nomor: '16'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1988_AHSME_Problems/Problem_16
+%   atribusi: AHSME 1988
+%   asal: masuk/2026-12-24-ahsme-1988-fr7v/AHSME_1988.txt
+%   ditambahkan: '2026-12-24'
+% jawaban: C
+% asli: content/bank/masuk/2026-12-24-ahsme-1988-fr7v/asli/ahsme-1988-16.txt
+% ---
+\begin{problem}
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\coordinate (B) at (1,{-1/sqrt(3)}); \coordinate (C) at (-1,{-1/sqrt(3)}); \coordinate (A) at (0,{2/sqrt(3)});
+\coordinate (E) at (2,{-2/sqrt(3)}); \coordinate (F) at (-2,{-2/sqrt(3)}); \coordinate (D) at (0,{4/sqrt(3)});
+\draw[line width=0.7pt] (A)--(B)--(C)--(A);
+\draw[line width=0.7pt] (D)--(E)--(F)--(D);
+\node at (A) [above] {A'};
+\node at (B) [below right] {B'};
+\node at (C) [below left] {C'};
+\node at (D) [right] {A};
+\node at (E) [right] {B};
+\node at (F) [left] {C};
+\end{tikzpicture}
+\end{center}
+
+$ABC$ dan $A'B'C'$ adalah segitiga sama sisi dengan sisi-sisi sejajar dan pusat yang sama,
+seperti pada gambar. Jarak antara sisi $BC$ dan sisi $B'C'$ adalah $\frac{1}{6}$ dari garis tinggi $\triangle ABC$.
+Perbandingan luas $\triangle A'B'C'$ terhadap luas $\triangle ABC$ adalah
+
+\choices{$\frac{1}{36}$}{$\frac{1}{6}$}{$\frac{1}{4}$}{$\frac{\sqrt{3}}{4}$}{$\frac{9+8\sqrt{3}}{36}$}
+\end{problem}

@@ -1,0 +1,51 @@
+% ---
+% id: ahsme-1981-20
+% status: tinjau
+% sumber:
+%   label: AHSME 1981/20
+%   kompetisi: AHSME
+%   tahun: 1981
+%   nomor: '20'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_20
+%   atribusi: AHSME 1981
+%   asal: masuk/2026-12-24-ahsme-1981-ta9g/AHSME_1981.txt
+%   ditambahkan: '2026-12-24'
+% jawaban: B
+% asli: content/bank/masuk/2026-12-24-ahsme-1981-ta9g/asli/ahsme-1981-20.txt
+% ---
+\begin{problem}
+Sinar cahaya berasal dari titik $A$ dan merambat pada bidang, dipantulkan $n$ kali antara garis $AD$ dan $CD$ sebelum mengenai titik $B$ (yang mungkin pada $AD$ atau $CD$) secara tegak lurus dan menelusuri kembali lintasannya ke $A$ (Pada setiap titik pantul, cahaya membentuk dua sudut yang sama seperti ditunjukkan pada gambar di samping. Gambar tersebut menunjukkan lintasan cahaya untuk $n=3$). Jika $\measuredangle CDA=8^\circ$, berapakah nilai terbesar yang mungkin dimiliki $n$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\coordinate (D) at (0,0); \coordinate (A) at (-6,0); \coordinate (C) at (-5.638,2.052);
+\coordinate (E) at (-3.007,1.094); \coordinate (F) at (-2.1,0); \coordinate (G) at (-1.410,0.513); \coordinate (B) at (-1.4095,0);
+\draw (-6.5,0)--(D)--(C);
+\draw (A)--(E)--(F)--(G)--(B);
+\fill (A) circle (2pt); \node at (A) [below] {$A$};
+\fill (C) circle (2pt); \node at (C) [above] {$C$};
+\fill (E) circle (2pt); \node at (E) [above] {$R_1$};
+\fill (F) circle (2pt); \node at (F) [below] {$R_2$};
+\fill (G) circle (2pt); \node at (G) [above] {$R_3$};
+\fill (B) circle (2pt); \node at (B) [below] {$B$};
+\node at (D) [below right] {$D$};
+\tkzMarkRightAngle(G,B,D)
+\tkzMarkAngle[size=0.35](C,E,A)
+\tkzMarkAngle[size=0.35](F,E,G)
+\tkzMarkAngle[size=0.28](E,F,A)
+\tkzMarkAngle[size=0.4](E,F,A)
+\tkzMarkAngle[size=0.28](B,F,G)
+\tkzMarkAngle[size=0.4](B,F,G)
+\tkzMarkAngle[size=0.22](E,G,F)
+\tkzMarkAngle[size=0.32](E,G,F)
+\tkzMarkAngle[size=0.42](E,G,F)
+\tkzMarkAngle[size=0.22](B,G,D)
+\tkzMarkAngle[size=0.32](B,G,D)
+\tkzMarkAngle[size=0.42](B,G,D)
+\end{tikzpicture}
+\end{center}
+
+\choices{$6$}{$10$}{$38$}{$98$}{$\text{Tidak ada nilai terbesar.}$}
+\end{problem}

@@ -1,0 +1,26 @@
+% === Soal 30 | Topik: geometri | Sumber: AHSME 1995 | Tipe: mcq ===
+Kubus besar dibentuk dengan menumpuk 27 kubus satuan. Bidang tegak lurus salah satu diagonal dalam kubus besar dan membagi dua diagonal itu. Banyak kubus satuan yang dipotong bidang adalah
+
+% \begin{tikzpicture}[scale=1.2]
+% \foreach \i [evaluate=\i as \j using int(\i+1), evaluate=\i as \k using int(\i+2)] in {0,1,2,3} {
+%   \draw[line width=0.7pt] (0,\i)--(3,\i);
+%   \draw[line width=0.7pt] (\i,0)--(\i,3);
+%   \draw[line width=0.7pt] (3,\i)--(5,\j);
+%   \draw[line width=0.7pt] (\i,3)--(\k,4);
+% }
+% \draw[line width=0.7pt] (0.6667,3.3333)--(3.6667,3.3333);
+% \draw[line width=0.7pt] (3.6667,0.3333)--(3.6667,3.3333);
+% \draw[line width=0.7pt] (1.3333,3.6667)--(4.3333,3.6667);
+% \draw[line width=0.7pt] (4.3333,0.6667)--(4.3333,3.6667);
+% \draw[line width=0.7pt] (2,4)--(5,4);
+% \draw[line width=0.7pt] (5,1)--(5,4);
+% \end{tikzpicture}
+(A) $16$
+(B) $17$
+(C) $18$
+(D) $19$
+(E) $20$
+% images: /uploads/diagrams/9730b3dff15943fccaf3a9db99511dd7.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 30](https://artofproblemsolving.com/wiki/index.php?title=1995_AHSME_Problems/Problem_30)

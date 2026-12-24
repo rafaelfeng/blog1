@@ -1,0 +1,30 @@
+% === Soal 8 | Topik: kombinatorika | Sumber: AHSME 1992 | Tipe: mcq ===
+% \begin{tikzpicture}[scale=0.32]
+% \draw[dashed,thick] (-10,-10) rectangle (10,10);
+% \draw[dashed,thick] (-7,-7) rectangle (7,7);
+% \draw[dashed,thick] (-10,-10)--(10,10);
+% \draw[dashed,thick] (-10,10)--(10,-10);
+% \fill (9,9) rectangle (10,10);
+% \fill (8,8) rectangle (9,9);
+% \fill (7,7) rectangle (8,8);
+% \fill (-10,-10) rectangle (-9,-9);
+% \fill (-9,-9) rectangle (-8,-8);
+% \fill (-8,-8) rectangle (-7,-7);
+% \fill (9,-10) rectangle (10,-9);
+% \fill (8,-9) rectangle (9,-8);
+% \fill (7,-8) rectangle (8,-7);
+% \fill (-10,9) rectangle (-9,10);
+% \fill (-9,8) rectangle (-8,9);
+% \fill (-8,7) rectangle (-7,8);
+% \end{tikzpicture}
+
+Lantai persegi dipasangi ubin persegi yang kongruen. Ubin-ubin pada kedua diagonal lantai berwarna hitam. Sisanya berwarna putih. Jika ada 101 ubin hitam, maka total banyak ubin adalah
+(A) $121$
+(B) $625$
+(C) $676$
+(D) $2500$
+(E) $2601$
+% images: /uploads/diagrams/36a0be65997cfbce28cc98065c6c9840.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 8](https://artofproblemsolving.com/wiki/index.php?title=1992_AHSME_Problems/Problem_8)

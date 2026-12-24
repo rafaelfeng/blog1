@@ -1,0 +1,38 @@
+% === Soal 20 | Topik: geometri | Sumber: AHSME 1981 | Tipe: mcq ===
+Sinar cahaya berasal dari titik $A$ dan merambat pada bidang, dipantulkan $n$ kali antara garis $AD$ dan $CD$ sebelum mengenai titik $B$ (yang mungkin pada $AD$ atau $CD$) secara tegak lurus dan menelusuri kembali lintasannya ke $A$ (Pada setiap titik pantul, cahaya membentuk dua sudut yang sama seperti ditunjukkan pada gambar di samping. Gambar tersebut menunjukkan lintasan cahaya untuk $n=3$). Jika $\measuredangle CDA=8^\circ$, berapakah nilai terbesar yang mungkin dimiliki $n$?
+
+% \begin{tikzpicture}[scale=1.5]
+% \coordinate (D) at (0,0); \coordinate (A) at (-6,0); \coordinate (C) at (-5.638,2.052);
+% \coordinate (E) at (-3.007,1.094); \coordinate (F) at (-2.1,0); \coordinate (G) at (-1.410,0.513); \coordinate (B) at (-1.4095,0);
+% \draw (-6.5,0)--(D)--(C);
+% \draw (A)--(E)--(F)--(G)--(B);
+% \fill (A) circle (2pt); \node at (A) [below] {$A$};
+% \fill (C) circle (2pt); \node at (C) [above] {$C$};
+% \fill (E) circle (2pt); \node at (E) [above] {$R_1$};
+% \fill (F) circle (2pt); \node at (F) [below] {$R_2$};
+% \fill (G) circle (2pt); \node at (G) [above] {$R_3$};
+% \fill (B) circle (2pt); \node at (B) [below] {$B$};
+% \node at (D) [below right] {$D$};
+% \tkzMarkRightAngle(G,B,D)
+% \tkzMarkAngle[size=0.35](C,E,A)
+% \tkzMarkAngle[size=0.35](F,E,G)
+% \tkzMarkAngle[size=0.28](E,F,A)
+% \tkzMarkAngle[size=0.4](E,F,A)
+% \tkzMarkAngle[size=0.28](B,F,G)
+% \tkzMarkAngle[size=0.4](B,F,G)
+% \tkzMarkAngle[size=0.22](E,G,F)
+% \tkzMarkAngle[size=0.32](E,G,F)
+% \tkzMarkAngle[size=0.42](E,G,F)
+% \tkzMarkAngle[size=0.22](B,G,D)
+% \tkzMarkAngle[size=0.32](B,G,D)
+% \tkzMarkAngle[size=0.42](B,G,D)
+% \end{tikzpicture}
+(A) $6$
+(B) $10$
+(C) $38$
+(D) $98$
+(E) $\text{Tidak ada nilai terbesar.}$
+% images: /uploads/diagrams/6b6e35985d31cda0a5458b58d6697fe6.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 20](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_20)

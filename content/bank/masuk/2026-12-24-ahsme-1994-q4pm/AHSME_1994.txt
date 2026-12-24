@@ -1,0 +1,451 @@
+% Judul  : AHSME 1994
+% Bundle : MAA - AMC AIME A(J)HSME USA(J)MO / AHSME
+% Set ID : ahsme-1994-loap0q
+% Desk   : AHSME: American High School Mathematics Examination, pendahulu AMC 12 (sampai 1999).
+% Sumber : Soal & pembahasan AoPS — https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems
+% Item   : 30
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: AHSME 1994 | Tipe: mcq ===
+$4^4 \cdot 9^4 \cdot 4^9 \cdot 9^9=$
+(A) $13^{13}$
+(B) $13^{36}$
+(C) $36^{13}$
+(D) $36^{36}$
+(E) $1296^{26}$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 1](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_1)
+
+% === Soal 2 | Topik: geometri | Sumber: AHSME 1994 | Tipe: mcq ===
+Persegi panjang besar dipartisi menjadi empat persegi panjang oleh dua ruas yang sejajar sisi-sisinya. Luas tiga dari persegi panjang yang dihasilkan ditunjukkan. Berapakah luas persegi panjang keempat?
+
+% \begin{tikzpicture}[scale=0.6]
+% \draw[line width=0.8pt] (0,0) rectangle (10,7);
+% \draw[line width=0.8pt] (0,5)--(10,5);
+% \draw[line width=0.8pt] (3,0)--(3,7);
+% \node at (1.5,6) {6};
+% \node at (1.5,2.5) {?};
+% \node at (6.5,6) {14};
+% \node at (6.5,2.5) {35};
+% \end{tikzpicture}
+(A) $10$
+(B) $15$
+(C) $20$
+(D) $21$
+(E) $25$
+% images: /uploads/diagrams/744c7f5cbfe22580fc22dddb2d772427.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 2](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_2)
+
+% === Soal 3 | Topik: aljabar | Sumber: AHSME 1994 | Tipe: mcq ===
+Berapa banyak dari berikut ini yang sama dengan $x^x+x^x$ untuk semua $x>0$?
+
+$I:\ 2x^x \qquadII:\ x^{2x} \qquadIII:\ (2x)^x \qquadIV:\ (2x)^{2x}$
+(A) $0$
+(B) $1$
+(C) $2$
+(D) $3$
+(E) $4$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 3](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_3)
+
+% === Soal 4 | Topik: geometri | Sumber: AHSME 1994 | Tipe: mcq ===
+Pada bidang $xy$, ruas dengan titik-titik ujung $(-5,0)$ dan $(25,0)$ adalah diameter lingkaran. Jika titik $(x,15)$ terletak pada lingkaran, maka $x=$
+(A) $10$
+(B) $12.5$
+(C) $15$
+(D) $17.5$
+(E) $20$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 4](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_4)
+
+% === Soal 5 | Topik: aljabar | Sumber: AHSME 1994 | Tipe: mcq ===
+Pat bermaksud mengalikan bilangan dengan $6$ tetapi malah membagi dengan $6$. Pat kemudian bermaksud menambah $14$ tetapi malah mengurang $14$. Setelah kesalahan-kesalahan ini, hasilnya adalah $16$. Jika operasi-operasi yang benar digunakan, nilai yang dihasilkan adalah
+(A) $\text{kurang dari 400}$
+(B) $\text{di antara 400 dan 600}$
+(C) $\text{di antara 600 dan 800}$
+(D) $\text{di antara 800 dan 1000}$
+(E) $\text{lebih dari 1000}$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 5](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_5)
+
+% === Soal 6 | Topik: aljabar | Sumber: AHSME 1994 | Tipe: mcq ===
+Dalam barisan
+\[ ..., a, b, c, d, 0, 1, 1, 2, 3, 5, 8,... \]
+setiap suku adalah jumlah dari dua suku di kirinya. Tentukan $a$.
+(A) $-3$
+(B) $-1$
+(C) $0$
+(D) $1$
+(E) $3$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 6](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_6)
+
+% === Soal 7 | Topik: geometri | Sumber: AHSME 1994 | Tipe: mcq ===
+Persegi $ABCD$ dan $EFGH$ kongruen, $AB=10$, dan $G$ adalah pusat persegi $ABCD$. Luas daerah pada bidang yang tertutup oleh persegi-persegi ini adalah
+
+% \begin{tikzpicture}[scale=0.4]
+% \draw[line width=0.8pt] (0,0) rectangle (10,10);
+% \draw[line width=0.8pt] (5,5)--(12,-2)--(5,-9)--(-2,-2)--cycle;
+% \node[left] at (0,0) {A};
+% \node[right] at (10,0) {B};
+% \node[above right] at (10,10) {C};
+% \node[above left] at (0,10) {D};
+% \node[above] at (5,5) {G};
+% \node[right] at (12,-2) {F};
+% \node[below] at (5,-9) {E};
+% \node[left] at (-2,-2) {H};
+% \fill (-2,-2) circle (2pt);
+% \fill (5,-9) circle (2pt);
+% \fill (12,-2) circle (2pt);
+% \fill (0,0) circle (2pt);
+% \fill (10,0) circle (2pt);
+% \fill (10,10) circle (2pt);
+% \fill (0,10) circle (2pt);
+% \fill (5,5) circle (2pt);
+% \end{tikzpicture}
+(A) $75$
+(B) $100$
+(C) $125$
+(D) $150$
+(E) $175$
+% images: /uploads/diagrams/19093c31e0e7bcb739d2e56697d0fe99.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 7](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_7)
+
+% === Soal 8 | Topik: geometri | Sumber: AHSME 1994 | Tipe: mcq ===
+Pada poligon yang ditunjukkan, setiap sisi tegak lurus sisi-sisi bersebelahannya, dan semua 28 sisi kongruen. Keliling poligon adalah $56$. Luas daerah yang dibatasi oleh poligon adalah
+
+% \begin{tikzpicture}[scale=0.7]
+% \draw[line width=0.8pt] (0,0)--(1,0)--(1,-1)--(2,-1)--(2,-2)--(3,-2)--(3,-3)--(4,-3)--(4,-2)--(5,-2)--(5,-1)--(6,-1)--(6,0)--(7,0)--(7,1)--(6,1)--(6,2)--(5,2)--(5,3)--(4,3)--(4,4)--(3,4)--(3,3)--(2,3)--(2,2)--(1,2)--(1,1)--(0,1)--cycle;
+% \end{tikzpicture}
+(A) $84$
+(B) $96$
+(C) $100$
+(D) $112$
+(E) $196$
+% images: /uploads/diagrams/b824f5555894c2d680d89a86536b6e4b.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 8](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_8)
+
+% === Soal 9 | Topik: geometri | Sumber: AHSME 1994 | Tipe: mcq ===
+Jika $\angle A$ empat kali $\angle B$, dan penyiku $\angle B$ empat kali penyiku $\angle A$, maka $\angle B=$
+(A) $10^{\circ}$
+(B) $12^{\circ}$
+(C) $15^{\circ}$
+(D) $18^{\circ}$
+(E) $22.5^{\circ}$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 9](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_9)
+
+% === Soal 10 | Topik: aljabar | Sumber: AHSME 1994 | Tipe: mcq ===
+Untuk bilangan real berbeda $x$ dan $y$, misalkan $M(x,y)$ adalah yang lebih besar dari $x$ dan $y$ dan misalkan $m(x,y)$ adalah yang lebih kecil dari $x$ dan $y$. Jika $a<b<c<d<e$, maka
+\[ M(M(a,m(b,c)),m(d,m(a,e)))= \]
+(A) $a$
+(B) $b$
+(C) $c$
+(D) $d$
+(E) $e$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 10](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_10)
+
+% === Soal 11 | Topik: geometri | Sumber: AHSME 1994 | Tipe: mcq ===
+Tiga kubus bervolume $1, 8$ dan $27$ dilem satu sama lain pada sisi-sisinya. Luas permukaan terkecil yang mungkin dari konfigurasi yang dihasilkan adalah
+(A) $36$
+(B) $56$
+(C) $70$
+(D) $72$
+(E) $74$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 11](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_11)
+
+% === Soal 12 | Topik: aljabar | Sumber: AHSME 1994 | Tipe: mcq ===
+Jika $i^2=-1$, maka $(i-i^{-1})^{-1}=$
+(A) $0$
+(B) $-2i$
+(C) $2i$
+(D) $-\frac{i}{2}$
+(E) $\frac{i}{2}$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 12](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_12)
+
+% === Soal 13 | Topik: geometri | Sumber: AHSME 1994 | Tipe: mcq ===
+Pada segitiga $ABC$, $AB=AC$. Jika ada titik $P$ yang tepat di antara $A$ dan $B$ sehingga $AP=PC=CB$, maka $\angle A =$
+
+% \begin{tikzpicture}[scale=0.5]
+% \draw[line width=0.8pt] (0,0)--(8,0)--(4,12)--cycle;
+% \draw[line width=0.8pt] (8,0)--(1.6,4.8);
+% \node[above] at (4,12) {A};
+% \node[left] at (0,0) {B};
+% \node[right] at (8,0) {C};
+% \node[above left] at (1.6,4.8) {P};
+% \fill (0,0) circle (2pt);
+% \fill (4,12) circle (2pt);
+% \fill (8,0) circle (2pt);
+% \fill (1.6,4.8) circle (2pt);
+% \end{tikzpicture}
+(A) $30^{\circ}$
+(B) $36^{\circ}$
+(C) $48^{\circ}$
+(D) $60^{\circ}$
+(E) $72^{\circ}$
+% images: /uploads/diagrams/b96ad94e4e66a187ab810eb0fbd1e635.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 13](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_13)
+
+% === Soal 14 | Topik: aljabar | Sumber: AHSME 1994 | Tipe: mcq ===
+Tentukan jumlah deret aritmetika
+\[ 20+20\frac{1}{5}+20\frac{2}{5}+\cdots+40 \]
+(A) $3000$
+(B) $3030$
+(C) $3150$
+(D) $4100$
+(E) $6000$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 14](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_14)
+
+% === Soal 15 | Topik: teori-bilangan | Sumber: AHSME 1994 | Tipe: mcq ===
+Untuk berapa banyak $n$ dalam $\{1, 2, 3, ..., 100 \}$, digit puluhan dari $n^2$ ganjil?
+(A) $10$
+(B) $20$
+(C) $30$
+(D) $40$
+(E) $50$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 15](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_15)
+
+% === Soal 16 | Topik: aljabar | Sumber: AHSME 1994 | Tipe: mcq ===
+Beberapa kelereng dalam kantung berwarna merah dan sisanya biru. Jika satu kelereng merah diambil, maka sepertujuh dari kelereng yang tersisa berwarna merah. Jika dua kelereng biru diambil alih-alih satu merah, maka seperlima dari kelereng yang tersisa berwarna merah. Berapa banyak kelereng dalam kantung semula?
+(A) $8$
+(B) $22$
+(C) $36$
+(D) $57$
+(E) $71$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 16](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_16)
+
+% === Soal 17 | Topik: geometri | Sumber: AHSME 1994 | Tipe: mcq ===
+Persegi panjang $8$ kali $2\sqrt{2}$ memiliki pusat yang sama dengan lingkaran berjari-jari $2$. Luas daerah yang sama pada persegi panjang dan lingkaran adalah
+(A) $2\pi$
+(B) $2\pi+2$
+(C) $4\pi-4$
+(D) $2\pi+4$
+(E) $4\pi-2$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 17](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_17)
+
+% === Soal 18 | Topik: geometri | Sumber: AHSME 1994 | Tipe: mcq ===
+Segitiga $ABC$ terletak dalam lingkaran, dan $\angle B = \angle C = 4\angle A$. Jika $B$ dan $C$ adalah titik-titik sudut bersebelahan dari poligon beraturan $n$ sisi yang terletak dalam lingkaran ini, maka $n=$
+
+% \begin{tikzpicture}[scale=0.6]
+% \draw[line width=0.8pt] (0,0) circle (5);
+% \draw[line width=0.8pt] (0,5)--(3,-4)--(-3,-4)--cycle;
+% \node[above] at (0,5) {A};
+% \node[below left] at (-3,-4) {B};
+% \node[below right] at (3,-4) {C};
+% \fill (0,5) circle (2pt);
+% \fill (3,-4) circle (2pt);
+% \fill (-3,-4) circle (2pt);
+% \end{tikzpicture}
+(A) $5$
+(B) $7$
+(C) $9$
+(D) $15$
+(E) $18$
+% images: /uploads/diagrams/c95b65a6a43c1847e48978a9e90049d5.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 18](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_18)
+
+% === Soal 19 | Topik: kombinatorika | Sumber: AHSME 1994 | Tipe: mcq ===
+Labeli satu cakram "$1$", dua cakram "$2$", tiga cakram "$3$"$, ...,$ lima puluh cakram "$50$". Masukkan $1+2+3+ \cdots+50=1275$ cakram berlabel ini ke kotak. Cakram kemudian diambil dari kotak secara acak tanpa pengembalian. Banyak minimum cakram yang harus diambil untuk menjamin terambilnya paling sedikit sepuluh cakram dengan label yang sama adalah
+(A) $10$
+(B) $51$
+(C) $415$
+(D) $451$
+(E) $501$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 19](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_19)
+
+% === Soal 20 | Topik: aljabar | Sumber: AHSME 1994 | Tipe: mcq ===
+Misalkan $x,y,z$ barisan geometri dengan rasio suku $r$ dan $x \neq y$. Jika $x, 2y, 3z$ barisan aritmetika, maka $r$ adalah
+(A) $\frac{1}{4}$
+(B) $\frac{1}{3}$
+(C) $\frac{1}{2}$
+(D) $2$
+(E) $4$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 20](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_20)
+
+% === Soal 21 | Topik: teori-bilangan | Sumber: AHSME 1994 | Tipe: mcq ===
+Tentukan banyak contoh penyangkal dari pernyataan:
+\[``\text{Jika N bilangan asli ganjil yang jumlah digit-digitnya 4 dan tidak ada digitnya yang 0, maka N prima}."\]
+(A) $0$
+(B) $1$
+(C) $2$
+(D) $3$
+(E) $4$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 21](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_21)
+
+% === Soal 22 | Topik: kombinatorika | Sumber: AHSME 1994 | Tipe: mcq ===
+Sembilan kursi dalam barisan akan diduduki oleh enam siswa dan Profesor Alpha, Beta, dan Gamma. Ketiga profesor ini tiba sebelum keenam siswa dan memutuskan memilih kursi mereka sehingga setiap profesor berada di antara dua siswa. Dalam berapa banyak cara Profesor Alpha, Beta, dan Gamma dapat memilih kursi mereka?
+(A) $12$
+(B) $36$
+(C) $60$
+(D) $84$
+(E) $630$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 22](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_22)
+
+% === Soal 23 | Topik: geometri | Sumber: AHSME 1994 | Tipe: mcq ===
+Pada bidang $xy$, perhatikan daerah berbentuk L yang dibatasi oleh ruas horizontal dan vertikal dengan titik-titik sudut di $(0,0), (0,3), (3,3), (3,1), (5,1)$ dan $(5,0)$. Kemiringan garis melalui titik asal yang membagi luas daerah ini tepat menjadi dua adalah
+
+% \begin{tikzpicture}[scale=0.9]
+% \draw[->,line width=0.8pt] (0,0)--(6.4,0) node[right] {$x$};
+% \draw[->,line width=0.8pt] (0,0)--(0,4.4) node[above] {$y$};
+% \foreach \x in {1,2,3,4,5,6} {
+%     \draw[line width=0.6pt] (\x,0.09)--(\x,-0.09);
+%     \node[below] at (\x,-0.09) {\scriptsize \x};
+% }
+% \foreach \x in {0.5,1.5,2.5,3.5,4.5,5.5} {
+%     \draw (\x,0.05)--(\x,-0.05);
+% }
+% \foreach \y in {1,2,3,4} {
+%     \draw[line width=0.6pt] (0.09,\y)--(-0.09,\y);
+%     \node[left] at (-0.09,\y) {\scriptsize \y};
+% }
+% \foreach \y in {0.5,1.5,2.5,3.5} {
+%     \draw (0.05,\y)--(-0.05,\y);
+% }
+% \draw[line width=1.6pt] (0,3)--(3,3)--(3,1)--(5,1)--(5,0)--(0,0)--cycle;
+% \end{tikzpicture}
+(A) $\frac{2}{7}$
+(B) $\frac{1}{3}$
+(C) $\frac{2}{3}$
+(D) $\frac{3}{4}$
+(E) $\frac{7}{9}$
+% images: /uploads/diagrams/742ef7df5057fa5b1585b6ff93c06e75.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 23](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_23)
+
+% === Soal 24 | Topik: aljabar | Sumber: AHSME 1994 | Tipe: mcq ===
+Sampel yang terdiri dari lima pengamatan memiliki rerata aritmetika $10$ dan median $12$. Nilai terkecil yang dapat diambil oleh jangkauan (pengamatan terbesar dikurangi terkecil) untuk sampel semacam itu adalah
+(A) $2$
+(B) $3$
+(C) $5$
+(D) $7$
+(E) $10$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 24](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_24)
+
+% === Soal 25 | Topik: aljabar | Sumber: AHSME 1994 | Tipe: mcq ===
+Jika $x$ dan $y$ bilangan real taknol sehingga
+\[ |x|+y=3 \qquad \text{dan} \qquad |x|y+x^3=0, \]
+maka bilangan bulat terdekat ke $x-y$ adalah
+(A) $-3$
+(B) $-1$
+(C) $2$
+(D) $3$
+(E) $5$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 25](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_25)
+
+% === Soal 26 | Topik: geometri | Sumber: AHSME 1994 | Tipe: mcq ===
+Poligon beraturan $m$ sisi dilingkupi tepat (tanpa tumpuk, tanpa celah) oleh $m$ poligon beraturan yang masing-masing $n$ sisi. (Ditunjukkan di sini untuk $m=4, n=8$.) Jika $m=10$, berapakah nilai $n$?
+
+% \begin{tikzpicture}[scale=0.9]
+% \draw[line width=0.8pt] (0,0) rectangle (1,1);
+% \foreach \sx/\sy in {0/0, 1.7071/-1.7071, 0/-3.4142, -1.7071/-1.7071} {
+%     \draw[line width=0.8pt, shift={(\sx,\sy)}] (0,1)--(1,1)--(1.7071,1.7071)--(1.7071,2.7071)--(1,3.4142)--(0,3.4142)--(-0.7071,2.7071)--(-0.7071,1.7071)--cycle;
+% }
+% \end{tikzpicture}
+(A) $5$
+(B) $6$
+(C) $14$
+(D) $20$
+(E) $26$
+% images: /uploads/diagrams/31d629c2f5b3a8b13d7f5b880948899b.png
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 26](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_26)
+
+% === Soal 27 | Topik: kombinatorika | Sumber: AHSME 1994 | Tipe: mcq ===
+Kantung jagung berondong memuat $\frac{2}{3}$ biji putih dan $\frac{1}{3}$ biji kuning. Hanya $\frac{1}{2}$ dari biji putih yang akan meletus, sedangkan $\frac{2}{3}$ dari biji kuning akan meletus. Biji dipilih secara acak dari kantung, dan meletus ketika dimasukkan ke pemletus. Berapakah peluang bahwa biji yang dipilih berwarna putih?
+(A) $\frac{1}{2}$
+(B) $\frac{5}{9}$
+(C) $\frac{4}{7}$
+(D) $\frac{3}{5}$
+(E) $\frac{2}{3}$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 27](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_27)
+
+% === Soal 28 | Topik: geometri | Sumber: AHSME 1994 | Tipe: mcq ===
+Pada bidang $xy$, berapa banyak garis yang perpotongan $x$nya bilangan prima positif dan perpotongan $y$nya bilangan bulat positif yang melalui titik $(4,3)$?
+(A) $0$
+(B) $1$
+(C) $2$
+(D) $3$
+(E) $4$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 28](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_28)
+
+% === Soal 29 | Topik: aljabar | Sumber: AHSME 1994 | Tipe: mcq ===
+Titik $A, B$ dan $C$ pada lingkaran berjari-jari $r$ terletak sehingga $AB=AC, AB>r$, dan panjang busur minor $BC$ adalah $r$. Jika sudut-sudut diukur dalam radian, maka $AB/BC=$
+
+% \begin{tikzpicture}[scale=0.3]
+% \draw[line width=0.8pt] (0,0) circle (13);
+% \draw[line width=0.8pt] (-13,0)--(12,5)--(12,-5)--cycle;
+% \fill (-13,0) circle (2pt);
+% \fill (12,5) circle (2pt);
+% \fill (12,-5) circle (2pt);
+% \node[left] at (-13,0) {A};
+% \node[above right] at (12,5) {B};
+% \node[below right] at (12,-5) {C};
+% \end{tikzpicture}
+(A) $\frac{1}{2}\csc{\frac{1}{4}}$
+(B) $2\cos{\frac{1}{2}}$
+(C) $4\sin{\frac{1}{2}}$
+(D) $\csc{\frac{1}{2}}$
+(E) $2\sec{\frac{1}{2}}$
+% images: /uploads/diagrams/bea8e69fe825c3a7c88a6cd6f8455a50.png
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 29](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_29)
+
+% === Soal 30 | Topik: kombinatorika | Sumber: AHSME 1994 | Tipe: mcq ===
+Ketika $n$ dadu standar bersisi 6 dilempar, peluang mendapatkan jumlah 1994 lebih dari nol dan sama dengan peluang mendapatkan jumlah $S$. Nilai terkecil yang mungkin dari $S$ adalah
+(A) $333$
+(B) $335$
+(C) $337$
+(D) $339$
+(E) $341$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 30](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_30)

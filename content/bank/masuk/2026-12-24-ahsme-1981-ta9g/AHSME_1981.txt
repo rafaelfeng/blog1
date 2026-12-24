@@ -1,0 +1,484 @@
+% Judul  : AHSME 1981
+% Bundle : MAA - AMC AIME A(J)HSME USA(J)MO / AHSME
+% Set ID : ahsme-1981-fvclfi
+% Desk   : AHSME: American High School Mathematics Examination, pendahulu AMC 12 (sampai 1999).
+% Sumber : Soal & pembahasan AoPS — https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems
+% Item   : 30
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: AHSME 1981 | Tipe: mcq ===
+Jika $\sqrt{x+2}=2$, maka $(x+2)^{2}$ sama dengan
+(A) $\sqrt{2}$
+(B) $2$
+(C) $4$
+(D) $8$
+(E) $16$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 1](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_1)
+
+% === Soal 2 | Topik: geometri | Sumber: AHSME 1981 | Tipe: mcq ===
+Titik $E$ terletak pada sisi $AB$ dari persegi $ABCD$. Jika $EB$ panjangnya satu dan $EC$ panjangnya dua, maka luas persegi tersebut adalah
+
+% \begin{tikzpicture}[scale=2]
+% \coordinate (A) at (0,0); \coordinate (B) at (1.732,0); \coordinate (C) at (1.732,1.732); \coordinate (D) at (0,1.732); \coordinate (E) at (0.732,0);
+% \draw (A)--(B)--(C)--(D)--cycle;
+% \draw (C)--(E);
+% \node at (A) [below left] {$A$};
+% \node at (B) [below right] {$B$};
+% \node at (C) [above right] {$C$};
+% \node at (D) [above left] {$D$};
+% \node at (E) [below] {$E$};
+% \node at ($(C)!0.5!(E)$) [above left] {$2$};
+% \node at ($(B)!0.5!(E)$) [below] {$1$};
+% \end{tikzpicture}
+(A) $\sqrt{3}$
+(B) $\sqrt{5}$
+(C) $3$
+(D) $2\sqrt{3}$
+(E) $5$
+% images: /uploads/diagrams/5b52eb8a87bd999060733f91923635ba.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 2](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_2)
+
+% === Soal 3 | Topik: aljabar | Sumber: AHSME 1981 | Tipe: mcq ===
+Untuk $x\neq0$, $\dfrac{1}{x}+\dfrac{1}{2x}+\dfrac{1}{3x}$ sama dengan
+(A) $\dfrac{1}{2x}$
+(B) $\dfrac{1}{6x}$
+(C) $\dfrac{5}{6x}$
+(D) $\dfrac{11}{6x}$
+(E) $\dfrac{1}{6x^3}$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 3](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_3)
+
+% === Soal 4 | Topik: aljabar | Sumber: AHSME 1981 | Tipe: mcq ===
+Jika tiga kali bilangan yang lebih besar dari dua bilangan sama dengan empat kali bilangan yang lebih kecil dan selisih kedua bilangan tersebut adalah $8$, maka bilangan yang lebih besar dari dua bilangan tersebut adalah
+(A) $16$
+(B) $24$
+(C) $32$
+(D) $44$
+(E) $52$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 4](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_4)
+
+% === Soal 5 | Topik: geometri | Sumber: AHSME 1981 | Tipe: mcq ===
+Pada trapesium $ABCD$, sisi $AB$ dan $CD$ sejajar, dan diagonal $BD$ dan sisi $AD$ sama panjang. Jika $\angle DCB=110^\circ $ dan $ \angle CBD=30^\circ $, maka $ \angle ADB=$
+
+% \begin{tikzpicture}[scale=2]
+% \coordinate (A) at (0,0); \coordinate (D) at (1.1918,1); \coordinate (B) at (2.3835,0); \coordinate (C) at (2.0195,1);
+% \draw (A)--(B)--(C)--(D)--cycle;
+% \draw (B)--(D);
+% \tkzMarkSegment[mark=|](A,D)
+% \tkzMarkSegment[mark=|](D,B)
+% \node at (A) [below left] {$A$};
+% \node at (B) [below right] {$B$};
+% \node at (C) [above right] {$C$};
+% \node at (D) [above left] {$D$};
+% \node at (1.82,0.71) {$110^\circ$};
+% \node at (1.1918,0.6) {$?$};
+% \node at (2.13,0.37) {$30^\circ$};
+% \end{tikzpicture}
+(A) $80^\circ$
+(B) $90^\circ$
+(C) $100^\circ$
+(D) $110^\circ$
+(E) $120^\circ$
+% images: /uploads/diagrams/b42530d2e18259594b6534746a5a2f5b.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 5](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_5)
+
+% === Soal 6 | Topik: aljabar | Sumber: AHSME 1981 | Tipe: mcq ===
+Jika $ \dfrac{x}{x-1}=\dfrac{y^2+2y-1}{y^2+2y-2} $, maka $x$ sama dengan
+(A) $y^2+2y-1$
+(B) $y^2+2y-2$
+(C) $y^2+2y+2$
+(D) $y^2+2y+1$
+(E) $-y^2-2y+1$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 6](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_6)
+
+% === Soal 7 | Topik: teori-bilangan | Sumber: AHSME 1981 | Tipe: mcq ===
+Berapa banyak dari seratus bilangan asli pertama yang habis dibagi oleh semua bilangan $2$, $3$, $4$, dan $5$?
+(A) $0$
+(B) $1$
+(C) $2$
+(D) $3$
+(E) $4$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 7](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_7)
+
+% === Soal 8 | Topik: aljabar | Sumber: AHSME 1981 | Tipe: mcq ===
+Untuk semua bilangan positif $x$, $y$, $z$, hasil kali $ (x+y+z)^{-1}(x^{-1}+y^{-1}+z^{-1})(xy+yz+xz)^{-1}[(xy)^{-1}+(yz)^{-1}+(xz)^{-1}] $ sama dengan
+(A) $x^{-2}y^{-2}z^{-2}$
+(B) $x^{-2}+y^{-2}+z^{-2}$
+(C) $(x+y+z)^{-1}$
+(D) $\dfrac{1}{xyz}$
+(E) $\dfrac{1}{xy+yz+xz}$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 8](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_8)
+
+% === Soal 9 | Topik: geometri | Sumber: AHSME 1981 | Tipe: mcq ===
+Pada gambar di samping, $PQ$ adalah diagonal kubus. Jika $PQ$ panjangnya $a$, maka luas permukaan kubus adalah
+
+% \begin{tikzpicture}[scale=1.5]
+% \draw (0,0)--(2,0)--(2,2)--(0,2)--cycle;
+% \draw (2,0)--(3,1)--(3,3)--(1,3)--(0,2);
+% \draw (2,2)--(3,3);
+% \draw (0,0)--(1,1);
+% \draw (0,0)--(3,3);
+% \node at (0,0) [below left] {$P$};
+% \node at (3,3) [above right] {$Q$};
+% \end{tikzpicture}
+(A) $2a^2$
+(B) $2\sqrt{2}a^2$
+(C) $2\sqrt{3}a^2$
+(D) $3\sqrt{3}a^2$
+(E) $6a^2$
+% images: /uploads/diagrams/4dc4034326a9b0e094e342b0adc400e6.png
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 9](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_9)
+
+% === Soal 10 | Topik: geometri | Sumber: AHSME 1981 | Tipe: mcq ===
+Garis $L$ dan $K$ simetris satu sama lain terhadap garis $y=x$. Jika persamaan garis $L$ adalah $y=ax+b$ dengan $a\neq 0$ dan $b\neq 0$, maka persamaan $K$ adalah $y=$
+(A) $\dfrac{1}{a}x+b$
+(B) $-\dfrac{1}{a}x+b$
+(C) $-\dfrac{1}{a}x-\dfrac{b}{a}$
+(D) $\dfrac{1}{a}x+\dfrac{b}{a}$
+(E) $\dfrac{1}{a}x-\dfrac{b}{a}$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 10](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_10)
+
+% === Soal 11 | Topik: geometri | Sumber: AHSME 1981 | Tipe: mcq ===
+Ketiga sisi segitiga siku-siku panjangnya bulat dan membentuk barisan aritmetika. Salah satu sisinya mungkin panjangnya
+(A) $22$
+(B) $58$
+(C) $81$
+(D) $91$
+(E) $361$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 11](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_11)
+
+% === Soal 12 | Topik: aljabar | Sumber: AHSME 1981 | Tipe: mcq ===
+Jika $p$, $q$, dan $M$ bilangan positif dan $q<100$, maka bilangan yang diperoleh dengan menaikkan $M$ sebesar $p\%$ dan menurunkan hasilnya sebesar $q\%$ melebihi $M$ jika dan hanya jika
+(A) $p>q$
+(B) $p>\dfrac{q}{100-q}$
+(C) $p>\dfrac{q}{1-q}$
+(D) $p>\dfrac{100q}{100+q}$
+(E) $p>\dfrac{100q}{100-q}$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 12](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_12)
+
+% === Soal 13 | Topik: aljabar | Sumber: AHSME 1981 | Tipe: mcq ===
+Misalkan pada akhir setiap tahun, satu satuan uang telah kehilangan $10\%$ dari nilainya pada awal tahun tersebut. Tentukan bilangan bulat terkecil $n$ sehingga setelah $n$ tahun, uang tersebut akan kehilangan paling sedikit $90\%$ dari nilainya (Sampai ketelitian seperseribu terdekat $\log_{10} 3 = 0.477$).
+(A) $14$
+(B) $16$
+(C) $18$
+(D) $20$
+(E) $22$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 13](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_13)
+
+% === Soal 14 | Topik: aljabar | Sumber: AHSME 1981 | Tipe: mcq ===
+Dalam barisan geometri dari bilangan real, jumlah $2$ suku pertama adalah $7$, dan jumlah $6$ suku pertama adalah $91$. Jumlah $4$ suku pertama adalah
+(A) $28$
+(B) $32$
+(C) $35$
+(D) $49$
+(E) $84$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 14](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_14)
+
+% === Soal 15 | Topik: aljabar | Sumber: AHSME 1981 | Tipe: mcq ===
+Jika $b>1$, $x>0$, dan $ (2x)^{\log_b 2}-(3x)^{\log_b 3}=0 $, maka $x$ adalah
+(A) $\dfrac{1}{216}$
+(B) $\dfrac{1}{6}$
+(C) $1$
+(D) $6$
+(E) $\text{tidak ditentukan secara tunggal}$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 15](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_15)
+
+% === Soal 16 | Topik: teori-bilangan | Sumber: AHSME 1981 | Tipe: mcq ===
+Representasi basis tiga dari $x$ adalah
+\[12112211122211112222\]
+Digit pertama (di kiri) dari representasi basis sembilan dari $x$ adalah
+(A) $1$
+(B) $2$
+(C) $3$
+(D) $4$
+(E) $5$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 16](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_16)
+
+% === Soal 17 | Topik: aljabar | Sumber: AHSME 1981 | Tipe: mcq ===
+Fungsi $f$ tidak terdefinisi untuk $x=0$, tetapi, untuk semua bilangan real taknol $x$, $ f(x)+2f\left(\dfrac{1}x\right)=3x $. Persamaan $ f(x)=f(-x) $ dipenuhi oleh
+(A) $\text{tepat satu bilangan real}$
+(B) $\text{tepat dua bilangan real}$
+(C) $\text{tidak ada bilangan real}$
+(D) $\text{takhingga banyak, tetapi tidak semua, bilangan real taknol}$
+(E) $\text{semua bilangan real taknol}$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 17](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_17)
+
+% === Soal 18 | Topik: aljabar | Sumber: AHSME 1981 | Tipe: mcq ===
+Banyak penyelesaian real dari persamaan
+\[\dfrac{x}{100}=\sin x\]
+adalah
+(A) $61$
+(B) $62$
+(C) $63$
+(D) $64$
+(E) $65$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 18](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_18)
+
+% === Soal 19 | Topik: geometri | Sumber: AHSME 1981 | Tipe: mcq ===
+Pada $\triangle ABC$, $M$ adalah titik tengah sisi $BC$, $AN$ membagi dua $\angle BAC$, $BN\perp AN$, dan $\theta$ adalah besar $\angle BAC$. Jika sisi $AB$ dan $AC$ berturut-turut panjangnya $14$ dan $19$, maka tentukan $MN$.
+
+% \begin{tikzpicture}[scale=0.5]
+% \coordinate (B) at (0,0); \coordinate (A) at (10.404,9.368); \coordinate (C) at (26.933,0);
+% \coordinate (M) at (13.466,0); \coordinate (N) at (11.292,1.233);
+% \draw[line width=0.7pt] (N)--(B)--(A)--(N)--(M)--(C)--(A);
+% \draw[line width=0.7pt] (B)--(M);
+% \tkzMarkRightAngle(B,N,A)
+% \node at (A) [above] {$A$};
+% \node at (B) [left] {$B$};
+% \node at (C) [right] {$C$};
+% \node at (M) [below] {$M$};
+% \node at (N) [above right] {$N$};
+% \draw (A)--(C) node[midway, sloped, above] {$19$};
+% \draw (A)--(B) node[midway, sloped, below] {$14$};
+% \end{tikzpicture}
+(A) $2$
+(B) $\dfrac{5}{2}$
+(C) $\dfrac{5}{2}-\sin\theta$
+(D) $\dfrac{5}{2}-\dfrac{1}{2}\sin\theta$
+(E) $\dfrac{5}{2}-\dfrac{1}{2}\sin\left(\dfrac{1}{2}\theta\right)$
+% images: /uploads/diagrams/d39bc1d976d5a11c96d2ab00449f9aca.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 19](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_19)
+
+% === Soal 20 | Topik: geometri | Sumber: AHSME 1981 | Tipe: mcq ===
+Sinar cahaya berasal dari titik $A$ dan merambat pada bidang, dipantulkan $n$ kali antara garis $AD$ dan $CD$ sebelum mengenai titik $B$ (yang mungkin pada $AD$ atau $CD$) secara tegak lurus dan menelusuri kembali lintasannya ke $A$ (Pada setiap titik pantul, cahaya membentuk dua sudut yang sama seperti ditunjukkan pada gambar di samping. Gambar tersebut menunjukkan lintasan cahaya untuk $n=3$). Jika $\measuredangle CDA=8^\circ$, berapakah nilai terbesar yang mungkin dimiliki $n$?
+
+% \begin{tikzpicture}[scale=1.5]
+% \coordinate (D) at (0,0); \coordinate (A) at (-6,0); \coordinate (C) at (-5.638,2.052);
+% \coordinate (E) at (-3.007,1.094); \coordinate (F) at (-2.1,0); \coordinate (G) at (-1.410,0.513); \coordinate (B) at (-1.4095,0);
+% \draw (-6.5,0)--(D)--(C);
+% \draw (A)--(E)--(F)--(G)--(B);
+% \fill (A) circle (2pt); \node at (A) [below] {$A$};
+% \fill (C) circle (2pt); \node at (C) [above] {$C$};
+% \fill (E) circle (2pt); \node at (E) [above] {$R_1$};
+% \fill (F) circle (2pt); \node at (F) [below] {$R_2$};
+% \fill (G) circle (2pt); \node at (G) [above] {$R_3$};
+% \fill (B) circle (2pt); \node at (B) [below] {$B$};
+% \node at (D) [below right] {$D$};
+% \tkzMarkRightAngle(G,B,D)
+% \tkzMarkAngle[size=0.35](C,E,A)
+% \tkzMarkAngle[size=0.35](F,E,G)
+% \tkzMarkAngle[size=0.28](E,F,A)
+% \tkzMarkAngle[size=0.4](E,F,A)
+% \tkzMarkAngle[size=0.28](B,F,G)
+% \tkzMarkAngle[size=0.4](B,F,G)
+% \tkzMarkAngle[size=0.22](E,G,F)
+% \tkzMarkAngle[size=0.32](E,G,F)
+% \tkzMarkAngle[size=0.42](E,G,F)
+% \tkzMarkAngle[size=0.22](B,G,D)
+% \tkzMarkAngle[size=0.32](B,G,D)
+% \tkzMarkAngle[size=0.42](B,G,D)
+% \end{tikzpicture}
+(A) $6$
+(B) $10$
+(C) $38$
+(D) $98$
+(E) $\text{Tidak ada nilai terbesar.}$
+% images: /uploads/diagrams/6b6e35985d31cda0a5458b58d6697fe6.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 20](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_20)
+
+% === Soal 21 | Topik: geometri | Sumber: AHSME 1981 | Tipe: mcq ===
+Pada segitiga dengan sisi-sisi yang panjangnya $a$, $b$, dan $c$, $ (a+b+c)(a+b-c) = 3ab $. Besar sudut di hadapan sisi yang panjangnya $c$ adalah
+(A) $15^\circ$
+(B) $30^\circ$
+(C) $45^\circ$
+(D) $60^\circ$
+(E) $150^\circ$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 21](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_21)
+
+% === Soal 22 | Topik: kombinatorika | Sumber: AHSME 1981 | Tipe: mcq ===
+Berapa banyak garis dalam sistem koordinat Kartesius tiga dimensi yang melalui empat titik berbeda berbentuk $(i,j,k)$, dengan $i$, $j$, dan $k$ bilangan asli yang tidak melebihi empat?
+(A) $60$
+(B) $64$
+(C) $72$
+(D) $76$
+(E) $100$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 22](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_22)
+
+% === Soal 23 | Topik: geometri | Sumber: AHSME 1981 | Tipe: mcq ===
+$\triangle ABC$ sama sisi terletak dalam lingkaran. Lingkaran kedua menyinggung lingkaran luar di $T$ dari dalam dan menyinggung sisi $AB$ dan $AC$ berturut-turut di titik $P$ dan $Q$. Jika sisi $BC$ panjangnya $12$, maka ruas garis $PQ$ panjangnya
+
+% \begin{tikzpicture}[scale=4]
+% \coordinate (B) at (0,0); \coordinate (A) at (0.5,0.866); \coordinate (C) at (1,0);
+% \coordinate (O) at (0.5,0.2887);
+% \coordinate (P) at (0.1667,0.2887); \coordinate (Q) at (0.8333,0.2887);
+% \draw[line width=0.8pt] (A)--(B)--(C)--cycle;
+% \draw[line width=0.8pt] (O) circle (0.5774);
+% \draw[line width=0.8pt] (P)--(Q);
+% \draw[line width=0.8pt] (0.5,0.09) circle (0.385);
+% \node at (A) [above] {$A$};
+% \node at (B) [below left] {$B$};
+% \node at (C) [below right] {$C$};
+% \node at (P) [above left] {$P$};
+% \node at (Q) [above right] {$Q$};
+% \node at (0.5,-0.3) [below] {$T$};
+% \end{tikzpicture}
+(A) $6$
+(B) $6\sqrt{3}$
+(C) $8$
+(D) $8\sqrt{3}$
+(E) $9$
+% images: /uploads/diagrams/e24cd22313ca1cbbd5aed1d164ab4859.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 23](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_23)
+
+% === Soal 24 | Topik: aljabar | Sumber: AHSME 1981 | Tipe: mcq ===
+Jika $ \theta$ konstanta sehingga $ 0 < \theta < \pi$ dan $ x + \dfrac{1}{x} = 2\cos{\theta}$, maka untuk setiap bilangan asli $ n$, $ x^n + \dfrac{1}{x^n}$ sama dengan
+(A) $2\cos\theta$
+(B) $2^n\cos\theta$
+(C) $2\cos^n\theta$
+(D) $2\cos n\theta$
+(E) $2^n\cos^n\theta$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 24](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_24)
+
+% === Soal 25 | Topik: geometri | Sumber: AHSME 1981 | Tipe: mcq ===
+Pada $\triangle ABC$ dalam gambar di samping, $ AD$ dan $ AE$ membagi tiga $ \angle BAC$. Panjang $ BD$, $ DE$ dan $ EC$ berturut-turut adalah $ 2$, $ 3$, dan $ 6$. Panjang sisi terpendek dari $ \triangle ABC$ adalah
+
+% \begin{tikzpicture}[scale=0.85]
+% \coordinate (A) at (0,11); \coordinate (B) at (2,0); \coordinate (D) at (4,0); \coordinate (E) at (7,0); \coordinate (C) at (13,0);
+% \draw[line width=0.8pt] (A)--(B)--(C)--cycle;
+% \draw[line width=0.8pt] (A)--(D);
+% \draw[line width=0.8pt] (A)--(E);
+% \node at (A) [above] {$A$};
+% \node at (B) [below left] {$B$};
+% \node at (C) [below right] {$C$};
+% \node at (D) [below] {$D$};
+% \node at (E) [below] {$E$};
+% \node at (3,0) [above] {$2$};
+% \node at (5.5,0) [above left] {$3$};
+% \node at (10,0) [above left] {$6$};
+% \end{tikzpicture}
+(A) $2\sqrt{10}$
+(B) $11$
+(C) $6\sqrt{6}$
+(D) $6$
+(E) $\text{tidak ditentukan secara tunggal oleh informasi yang diberikan}$
+% images: /uploads/diagrams/e5756d879253081b100561f2c68147da.png
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 25](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_25)
+
+% === Soal 26 | Topik: kombinatorika | Sumber: AHSME 1981 | Tipe: mcq ===
+Alice, Bob, dan Carol bergiliran melempar dadu berulang kali. Alice mulai; Bob selalu setelah Alice; Carol selalu setelah Bob; dan Alice selalu setelah Carol. Tentukan peluang bahwa Carol akan menjadi yang pertama melempar enam. (Peluang mendapatkan enam pada lemparan manapun adalah $ \dfrac{1}{6}$, tidak bergantung pada hasil lemparan lainnya.)
+(A) $\dfrac{1}{3}$
+(B) $\dfrac{2}{9}$
+(C) $\dfrac{5}{18}$
+(D) $\dfrac{25}{91}$
+(E) $\dfrac{36}{91}$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 26](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_26)
+
+% === Soal 27 | Topik: geometri | Sumber: AHSME 1981 | Tipe: mcq ===
+Pada gambar di samping, segitiga $ ABC$ terletak dalam lingkaran. Titik $ D$ terletak pada $ \stackrel{\frown}{AC}$ dengan $ \stackrel{\frown}{DC} = 30^\circ$, dan titik $ G$ terletak pada $ \stackrel{\frown}{BA}$ dengan $ \stackrel{\frown}{BG}\, > \, \stackrel{\frown}{GA}$. Sisi $ AB$ dan sisi $ AC$ masing-masing panjangnya sama dengan panjang tali busur $ DG$, dan $ \angle CAB = 30^\circ$. Tali busur $ DG$ memotong sisi $ AC$ dan $ AB$ berturut-turut di $ E$ dan $ F$. Perbandingan luas $ \triangle AFE$ terhadap luas $ \triangle ABC$ adalah
+
+% \begin{tikzpicture}[scale=2.2]
+% \coordinate (C) at (0,0); \coordinate (A) at (0.647048,2.414815); \coordinate (B) at (1.294095,0);
+% \coordinate (O) at (0.647048,1.120731);
+% \coordinate (D) at (-0.473683,0.473681); \coordinate (G) at (1.294098,2.241463);
+% \coordinate (E) at (0.346759,1.294123); \coordinate (F) at (0.820439,1.767803);
+% \draw[line width=0.8pt] (A)--(B)--(C)--cycle;
+% \draw[line width=0.8pt] (O) circle (1.294099);
+% \draw[line width=0.8pt] ($(A)+(-75:0.25)$) arc (-75:-105:0.25);
+% \draw[line width=0.8pt] (D)--(G);
+% \node at (A) [above] {$A$};
+% \node at (B) [below right] {$B$};
+% \node at (C) [below left] {$C$};
+% \node at (D) [below left] {$D$};
+% \node at (G) [above right] {$G$};
+% \node at (E) [above left] {$E$};
+% \node at (F) [left] {$F$};
+% \node at (0.72,2.05) [below] {\scriptsize $30^\circ$};
+% \end{tikzpicture}
+(A) $\dfrac {2 - \sqrt {3}}{3}$
+(B) $\dfrac {2\sqrt {3} - 3}{3}$
+(C) $7\sqrt {3}-12$
+(D) $3\sqrt {3}-5$
+(E) $\dfrac {9-5\sqrt {3}}{3}$
+% images: /uploads/diagrams/6f2ef67dd967b66575a71360e0c3b580.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 27](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_27)
+
+% === Soal 28 | Topik: aljabar | Sumber: AHSME 1981 | Tipe: mcq ===
+Perhatikan himpunan semua persamaan $ x^3 + a_2x^2 + a_1x + a_0 = 0$, dengan $ a_2$, $ a_1$, $ a_0$ konstanta real dan $ |a_i| \leq 2$ untuk $ i = 0,1,2$. Misalkan $ r$ bilangan real positif terbesar yang memenuhi paling sedikit satu dari persamaan-persamaan ini. Maka
+(A) $1 \leq r < \dfrac{3}{2}$
+(B) $\dfrac{3}{2} \leq r < 2$
+(C) $2 \leq r < \dfrac{5}{2}$
+(D) $\dfrac{5}{2} \leq r < 3$
+(E) $3 \leq r < \dfrac{7}{2}$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 28](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_28)
+
+% === Soal 29 | Topik: aljabar | Sumber: AHSME 1981 | Tipe: mcq ===
+Jika $ a \geq 1$, maka jumlah penyelesaian real dari
+
+$ \sqrt{a - \sqrt{a + x}} = x$
+
+sama dengan
+(A) $\sqrt{a} - 1$
+(B) $\dfrac{\sqrt{a}- 1}{2}$
+(C) $\sqrt{a - 1}$
+(D) $\dfrac{\sqrt{a - 1}}{2}$
+(E) $\dfrac{\sqrt{4a- 3} - 1}{2}$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 29](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_29)
+
+% === Soal 30 | Topik: aljabar | Sumber: AHSME 1981 | Tipe: mcq ===
+Jika $ a$, $ b$, $ c$, dan $ d$ adalah penyelesaian dari persamaan $ x^4 - bx - 3 = 0$, maka persamaan yang penyelesaian-penyelesaiannya adalah
+\[\dfrac {a + b + c}{d^2}, \dfrac {a + b + d}{c^2}, \dfrac {a + c + d}{b^2}, \dfrac {b + c + d}{a^2}\]adalah
+(A) $3x^4 + bx + 1 = 0$
+(B) $3x^4 - bx + 1 = 0$
+(C) $3x^4 + bx^3 - 1 = 0$
+(D) $3x^4 - bx^3 - 1 = 0$
+(E) $\text{tidak satu pun dari pilihan ini}$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 30](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_30)

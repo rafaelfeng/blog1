@@ -1,0 +1,25 @@
+% === Soal 26 | Topik: geometri | Sumber: AHSME 1992 | Tipe: mcq ===
+% \begin{tikzpicture}[scale=1.5]
+% \fill[gray] (1,0)--(-1,0) arc (180:225:2)--cycle;
+% \fill[gray] (-1,0)--({-1+2*cos(315)},{2*sin(315)}) arc (315:360:2)--cycle;
+% \fill[gray] (0,-1)--({(2-sqrt(2))*cos(225)},{-1+(2-sqrt(2))*sin(225)}) arc (225:315:{2-sqrt(2)})--cycle;
+% \fill[white] (0,0)--(-1,0) arc (180:360:1)--cycle;
+% \draw[thick] (1,0)--(-1,0) arc (180:225:2)--(1,0);
+% \draw[thick] (-1,0)--({-1+2*cos(315)},{2*sin(315)}) arc (315:360:2)--(-1,0);
+% \draw[thick] (0,0)--(-1,0) arc (180:360:1)--(0,0);
+% \draw[thick] ({(2-sqrt(2))*cos(225)},{-1+(2-sqrt(2))*sin(225)}) arc (225:315:{2-sqrt(2)});
+% \draw[thick] (0,0)--(0,-1);
+% \node[above] at (0,0) {$C$}; \node[above] at (-1,0) {$A$}; \node[above] at (1,0) {$B$};
+% \node[above left] at (0,-0.8) {$D$}; \node[below left] at ({1-sqrt(2)},{-sqrt(2)}) {$E$}; \node[below right] at ({-1+sqrt(2)},{-sqrt(2)}) {$F$};
+% \end{tikzpicture}
+
+Setengah lingkaran $\widehat{AB}$ berpusat $C$ dan berjari-jari $1$. Titik $D$ terletak pada $\widehat{AB}$ dan $\overline{CD}\perp\overline{AB}$. Perpanjang $\overline{BD}$ dan $\overline{AD}$ berturut-turut ke $E$ dan $F$, sehingga busur lingkaran $\widehat{AE}$ dan $\widehat{BF}$ berturut-turut berpusat $B$ dan $A$. Busur lingkaran $\widehat{EF}$ berpusat $D$. Luas "senyum" berbayang $AEFBDA$, adalah
+(A) $\left(2-\sqrt{2}\right)\pi$
+(B) $2\pi-\pi \sqrt{2}-1$
+(C) $\left(1-\frac{\sqrt{2}}{2}\right)\pi$
+(D) $\frac{5\pi}{2}-\pi\sqrt{2}-1$
+(E) $\left(3-2\sqrt{2}\right)\pi$
+% images: /uploads/diagrams/7ede2fdc92da4e048dd1e9ff89b88fe1.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 26](https://artofproblemsolving.com/wiki/index.php?title=1992_AHSME_Problems/Problem_26)

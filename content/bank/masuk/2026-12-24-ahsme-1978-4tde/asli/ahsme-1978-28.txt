@@ -1,0 +1,26 @@
+% === Soal 28 | Topik: geometri | Sumber: AHSME 1978 | Tipe: mcq ===
+% \begin{tikzpicture}[scale=5]
+% \coordinate (A1) at (0,0); \coordinate (A2) at (1,0); \coordinate (A3) at (0.5,{sqrt(3)/2});
+% \coordinate (A4) at (0.5,0); \coordinate (A5) at (0.75,{sqrt(3)/4}); \coordinate (A6) at (0.5,{sqrt(3)/4});
+% \draw (A1)--(A2)--(A3)--cycle;
+% \draw (A4)--(A6)--(A3);
+% \draw (A6)--(A5)--(A4);
+% \node at (A1) [above right] {$A_1$};
+% \node at (A2) [above right] {$A_2$};
+% \node at (A3) [above] {$A_3$};
+% \node at (A4) [below] {$A_4$};
+% \node at (A6) [left] {$A_6$};
+% \node at (A5) [above right] {$A_5$};
+% \end{tikzpicture}
+
+Jika $\triangle A_1A_2A_3$ sama sisi dan $A_{n+3}$ adalah titik tengah ruas garis $A_nA_{n+1}$ untuk semua bilangan asli $n$,
+maka besar $\measuredangle A_{44}A_{45}A_{43}$ sama dengan
+(A) $30^\circ$
+(B) $45^\circ$
+(C) $60^\circ$
+(D) $90^\circ$
+(E) $120^\circ$
+% images: /uploads/diagrams/f0a1b416e1f200ff82e6c2f4d303fcbb.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 28](https://artofproblemsolving.com/wiki/index.php?title=1978_AHSME_Problems/Problem_28)

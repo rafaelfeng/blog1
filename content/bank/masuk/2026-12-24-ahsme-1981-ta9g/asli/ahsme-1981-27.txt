@@ -1,0 +1,30 @@
+% === Soal 27 | Topik: geometri | Sumber: AHSME 1981 | Tipe: mcq ===
+Pada gambar di samping, segitiga $ ABC$ terletak dalam lingkaran. Titik $ D$ terletak pada $ \stackrel{\frown}{AC}$ dengan $ \stackrel{\frown}{DC} = 30^\circ$, dan titik $ G$ terletak pada $ \stackrel{\frown}{BA}$ dengan $ \stackrel{\frown}{BG}\, > \, \stackrel{\frown}{GA}$. Sisi $ AB$ dan sisi $ AC$ masing-masing panjangnya sama dengan panjang tali busur $ DG$, dan $ \angle CAB = 30^\circ$. Tali busur $ DG$ memotong sisi $ AC$ dan $ AB$ berturut-turut di $ E$ dan $ F$. Perbandingan luas $ \triangle AFE$ terhadap luas $ \triangle ABC$ adalah
+
+% \begin{tikzpicture}[scale=2.2]
+% \coordinate (C) at (0,0); \coordinate (A) at (0.647048,2.414815); \coordinate (B) at (1.294095,0);
+% \coordinate (O) at (0.647048,1.120731);
+% \coordinate (D) at (-0.473683,0.473681); \coordinate (G) at (1.294098,2.241463);
+% \coordinate (E) at (0.346759,1.294123); \coordinate (F) at (0.820439,1.767803);
+% \draw[line width=0.8pt] (A)--(B)--(C)--cycle;
+% \draw[line width=0.8pt] (O) circle (1.294099);
+% \draw[line width=0.8pt] ($(A)+(-75:0.25)$) arc (-75:-105:0.25);
+% \draw[line width=0.8pt] (D)--(G);
+% \node at (A) [above] {$A$};
+% \node at (B) [below right] {$B$};
+% \node at (C) [below left] {$C$};
+% \node at (D) [below left] {$D$};
+% \node at (G) [above right] {$G$};
+% \node at (E) [above left] {$E$};
+% \node at (F) [left] {$F$};
+% \node at (0.72,2.05) [below] {\scriptsize $30^\circ$};
+% \end{tikzpicture}
+(A) $\dfrac {2 - \sqrt {3}}{3}$
+(B) $\dfrac {2\sqrt {3} - 3}{3}$
+(C) $7\sqrt {3}-12$
+(D) $3\sqrt {3}-5$
+(E) $\dfrac {9-5\sqrt {3}}{3}$
+% images: /uploads/diagrams/6f2ef67dd967b66575a71360e0c3b580.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 27](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_27)

@@ -1,0 +1,46 @@
+% ---
+% id: ahsme-1995-26
+% status: tinjau
+% sumber:
+%   label: AHSME 1995/26
+%   kompetisi: AHSME
+%   tahun: 1995
+%   nomor: '26'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1995_AHSME_Problems/Problem_26
+%   atribusi: AHSME 1995
+%   asal: masuk/2026-12-24-ahsme-1995-zggl/AHSME_1995.txt
+%   ditambahkan: '2026-12-24'
+% jawaban: C
+% asli: content/bank/masuk/2026-12-24-ahsme-1995-zggl/asli/ahsme-1995-26.txt
+% ---
+\begin{problem}
+Pada gambar, $\overline{AB}$ dan $\overline{CD}$ adalah diameter lingkaran berpusat $O$, $\overline{AB} \perp \overline{CD}$, dan tali busur $\overline{DF}$ memotong $\overline{AB}$ di $E$. Jika $DE = 6$ dan $EF = 2$, maka luas lingkaran adalah
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\coordinate (O) at (0,0);
+\coordinate (A) at (-5,0);
+\coordinate (B) at (5,0);
+\coordinate (C) at (0,5);
+\coordinate (D) at (0,-5);
+\coordinate (F) at (3.830,3.214);
+\coordinate (E) at (2.331,0);
+\draw[line width=0.7pt] (O) circle (5);
+\draw[line width=0.7pt] (A)--(B);
+\draw[line width=0.7pt] (C)--(D)--(F);
+\draw[line width=0.7pt] (0.35,0)--(0.35,-0.35)--(0,-0.35);
+\fill (O) circle (2pt) (A) circle (2pt) (B) circle (2pt) (C) circle (2pt) (D) circle (2pt) (E) circle (2pt) (F) circle (2pt);
+\node[left] at (A) {$A$};
+\node[right] at (B) {$B$};
+\node[above] at (C) {$C$};
+\node[below] at (D) {$D$};
+\node[above right] at (F) {$F$};
+\node[above left] at (O) {$O$};
+\node[below right] at (E) {$E$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$23 \pi$}{$\frac {47}{2} \pi$}{$24 \pi$}{$\frac {49}{2} \pi$}{$25 \pi$}
+\end{problem}

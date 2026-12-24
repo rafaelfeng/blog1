@@ -1,0 +1,35 @@
+% ---
+% id: ahsme-1996-19
+% status: tinjau
+% sumber:
+%   label: AHSME 1996/19
+%   kompetisi: AHSME
+%   tahun: 1996
+%   nomor: '19'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1996_AHSME_Problems/Problem_19
+%   atribusi: AHSME 1996
+%   asal: masuk/2026-12-24-ahsme-1996-tadd/AHSME_1996.txt
+%   ditambahkan: '2026-12-24'
+% jawaban: D
+% asli: content/bank/masuk/2026-12-24-ahsme-1996-tadd/asli/ahsme-1996-19.txt
+% ---
+\begin{problem}
+Titik-titik tengah sisi-sisi heksagon beraturan $ABCDEF$ dihubungkan membentuk heksagon yang lebih kecil. Berapa pecahan dari luas $ABCDEF$ yang dilingkupi oleh heksagon yang lebih kecil?
+
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\draw ({cos(30)},{sin(30)})--({cos(90)},{sin(90)})--({cos(150)},{sin(150)})--({cos(210)},{sin(210)})--({cos(270)},{sin(270)})--({cos(330)},{sin(330)})--cycle;
+\draw ({2/sqrt(3)},0)--({2/sqrt(3)*cos(60)},{2/sqrt(3)*sin(60)})--({2/sqrt(3)*cos(120)},{2/sqrt(3)*sin(120)})--({-2/sqrt(3)},0)--({2/sqrt(3)*cos(240)},{2/sqrt(3)*sin(240)})--({2/sqrt(3)*cos(300)},{2/sqrt(3)*sin(300)})--cycle;
+\fill ({2/sqrt(3)*cos(120)},{2/sqrt(3)*sin(120)}) circle (1.5pt); \node[above left] at ({2/sqrt(3)*cos(120)},{2/sqrt(3)*sin(120)}) {$A$};
+\fill ({-2/sqrt(3)},0) circle (1.5pt); \node[left] at ({-2/sqrt(3)},0) {$B$};
+\fill ({2/sqrt(3)*cos(240)},{2/sqrt(3)*sin(240)}) circle (1.5pt); \node[below left] at ({2/sqrt(3)*cos(240)},{2/sqrt(3)*sin(240)}) {$C$};
+\fill ({2/sqrt(3)*cos(300)},{2/sqrt(3)*sin(300)}) circle (1.5pt); \node[below right] at ({2/sqrt(3)*cos(300)},{2/sqrt(3)*sin(300)}) {$D$};
+\fill ({2/sqrt(3)},0) circle (1.5pt); \node[right] at ({2/sqrt(3)},0) {$E$};
+\fill ({2/sqrt(3)*cos(60)},{2/sqrt(3)*sin(60)}) circle (1.5pt); \node[above right] at ({2/sqrt(3)*cos(60)},{2/sqrt(3)*sin(60)}) {$F$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{1}{2}$}{$\frac{\sqrt 3}{3}$}{$\frac{2}{3}$}{$\frac{3}{4}$}{$\frac{\sqrt 3}{2}$}
+\end{problem}

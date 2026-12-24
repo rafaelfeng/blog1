@@ -1,0 +1,25 @@
+% === Soal 14 | Topik: geometri | Sumber: AHSME 1990 | Tipe: mcq ===
+% \begin{tikzpicture}[scale=0.45]
+% \coordinate (O) at (0,0);
+% \coordinate (A) at (0,4); \coordinate (B) at (3.8998,-0.8901); \coordinate (C) at (-3.8998,-0.8901);
+% \coordinate (D) at (0,-17.976);
+% \draw (O) circle (4);
+% \draw (A)--(B)--(C)--cycle;
+% \draw (B)--(D)--(C);
+% \node at (0,3.1) {$x$};
+% \node at (A) [above] {$A$};
+% \node at (B) [right] {$B$};
+% \node at (C) [left] {$C$};
+% \node at (D) [below] {$D$};
+% \end{tikzpicture}
+
+Segitiga sama kaki lancip, $ABC$, terletak dalam lingkaran. Melalui $B$ dan $C$, garis singgung lingkaran digambar, bertemu di titik $D$. Jika $\angle{ABC}=\angle{ACB}=2\angle{D}$ dan $x$ adalah besar radian dari $\angle{A}$, maka $x=$
+(A) $\frac{3\pi}{7}$
+(B) $\frac{4\pi}{9}$
+(C) $\frac{5\pi}{11}$
+(D) $\frac{6\pi}{13}$
+(E) $\frac{7\pi}{15}$
+% images: /uploads/diagrams/3c9ae55e44496cca075da8aaba283cce.png
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 14](https://artofproblemsolving.com/wiki/index.php?title=1990_AHSME_Problems/Problem_14)

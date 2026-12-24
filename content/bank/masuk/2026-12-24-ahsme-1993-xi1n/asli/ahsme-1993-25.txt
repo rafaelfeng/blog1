@@ -1,0 +1,22 @@
+% === Soal 25 | Topik: geometri | Sumber: AHSME 1993 | Tipe: mcq ===
+% \begin{tikzpicture}[scale=3]
+% \draw[line width=0.75pt,->,>=stealth] (0,0)--(1,1.732);
+% \draw[line width=0.75pt,->,>=stealth] (0,0)--(1,-1.732);
+% \draw[line width=0.75pt,dashed] (0,0)--(1,0);
+% \fill (1,0) circle (1pt);
+% \node[right] at (1,0) {P};
+% \end{tikzpicture}
+
+Misalkan $S$ himpunan titik pada sinar-sinar yang membentuk sisi-sisi sudut $120^{\circ}$, dan misalkan $P$ titik tetap di dalam sudut
+pada garis bagi sudut. Perhatikan semua segitiga sama sisi $PQR$ yang berbeda dengan $Q$ dan $R$ di $S$.
+(Titik $Q$ dan $R$ boleh pada sinar yang sama, dan menukar nama $Q$ dan $R$ tidak menciptakan segitiga yang berbeda.)
+Ada
+(A) tepat 2 segitiga semacam itu
+(B) tepat 3 segitiga semacam itu
+(C) tepat 7 segitiga semacam itu
+(D) tepat 15 segitiga semacam itu
+(E) lebih dari 15 segitiga semacam itu
+% images: /uploads/diagrams/37406e3e507faa229ef3950ec12adde2.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 25](https://artofproblemsolving.com/wiki/index.php?title=1993_AHSME_Problems/Problem_25)

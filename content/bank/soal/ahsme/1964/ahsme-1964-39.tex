@@ -1,0 +1,45 @@
+% ---
+% id: ahsme-1964-39
+% status: tinjau
+% sumber:
+%   label: AHSME 1964/39
+%   kompetisi: AHSME
+%   tahun: 1964
+%   nomor: '39'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1964_AHSME_Problems/Problem_39
+%   atribusi: AHSME 1964
+%   asal: masuk/2026-12-24-ahsme-1964-j4wa/AHSME_1964.txt
+%   ditambahkan: '2026-12-24'
+% jawaban: A
+% asli: content/bank/masuk/2026-12-24-ahsme-1964-j4wa/asli/ahsme-1964-39.txt
+% ---
+\begin{problem}
+Besar sisi-sisi dari $\triangle ABC$ adalah $a, b$, dan $c$, sebagaimana ditunjukkan, dengan $c\le b\le a$.
+Melalui titik dalam $P$ dan titik-titik sudut $A, B, C$, garis-garis ditarik bertemu sisi-sisi di hadapannya berturut-turut di $A', B', C'$.
+Misalkan $s=AA'+BB'+CC'$. Maka, untuk semua posisi titik $P$, $s$ kurang dari:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+\coordinate (A) at (0,0); \coordinate (B) at (2,4.5); \coordinate (C) at (6,0);
+\coordinate (P) at (2.8,1.8);
+\coordinate (Ap) at (3.818,2.455); \coordinate (Bp) at (3.333,0); \coordinate (Cp) at (1.2,2.7);
+\draw (A)--(B)--(C)--cycle;
+\draw (A)--(Ap); \draw (B)--(Bp); \draw (C)--(Cp);
+\fill (P) circle (1.5pt);
+\node at (4.4,1.8) [right] {$a$};
+\node at (3,0) [below] {$b$};
+\node at (1,2.25) [left] {$c$};
+\node at (A) [below left] {$A$};
+\node at (B) [above] {$B$};
+\node at (C) [below right] {$C$};
+\node at (P) [right] {$P$};
+\node at (Ap) [right] {$A'$};
+\node at (Bp) [below] {$B'$};
+\node at (Cp) [left] {$C'$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$2a+b$}{$2a+c$}{$2b+c$}{$a+2b$}{$a+b+c$}
+\end{problem}

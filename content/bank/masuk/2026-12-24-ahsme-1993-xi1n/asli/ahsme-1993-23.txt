@@ -1,0 +1,27 @@
+% === Soal 23 | Topik: aljabar | Sumber: AHSME 1993 | Tipe: mcq ===
+% \begin{tikzpicture}[scale=0.5]
+% \draw[line width=0.75pt] (0,0) circle (10);
+% \draw[line width=0.75pt] (-10,0)--(10,0);
+% \draw[line width=0.75pt] (-10,0)--(9,4.3589);
+% \draw[line width=0.75pt] (-10,0)--(9,-4.3589);
+% \draw[line width=0.75pt] (2,0)--(9,4.3589);
+% \draw[line width=0.75pt] (2,0)--(9,-4.3589);
+% \node[above] at (2,0) {X};
+% \node[left] at (-10,0) {A};
+% \node[right] at (10,0) {D};
+% \node[right] at (9,4.3589) {B};
+% \node[right] at (9,-4.3589) {C};
+% \end{tikzpicture}
+
+Titik $A,B,C$ dan $D$ terletak pada lingkaran berdiameter $1$, dan $X$ terletak pada diameter $\overline{AD}.$
+
+Jika $BX=CX$ dan $3\angle{BAC}=\angle{BXC}=36^\circ$, maka $AX=$
+(A) $\cos(6^\circ)\cos(12^\circ)\sec(18^\circ)$
+(B) $\cos(6^\circ)\sin(12^\circ)\csc(18^\circ)$
+(C) $\cos(6^\circ)\sin(12^\circ)\sec(18^\circ)$
+(D) $\sin(6^\circ)\sin(12^\circ)\csc(18^\circ)$
+(E) $\sin(6^\circ)\sin(12^\circ)\sec(18^\circ)$
+% images: /uploads/diagrams/963064bbfecd751e71427f6c01b83990.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 23](https://artofproblemsolving.com/wiki/index.php?title=1993_AHSME_Problems/Problem_23)

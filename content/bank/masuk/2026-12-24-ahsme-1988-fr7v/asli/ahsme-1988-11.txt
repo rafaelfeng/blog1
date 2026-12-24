@@ -1,0 +1,28 @@
+% === Soal 11 | Topik: aljabar | Sumber: AHSME 1988 | Tipe: mcq ===
+% \begin{tikzpicture}[scale=0.7]
+% \foreach \p/\l in {5/A,7/B,10/C,13/D,16/E} {\fill (\p,0) circle (2pt); \node at (\p,0) [below] {\l};}
+% \foreach \p/\l in {4/A,5/B,7/C,10/D,12/E} {\fill (\p,3) circle (2pt); \node at (\p,3) [above] {\l};}
+% \draw[line width=0.7pt] (0,0)--(18,0);
+% \draw[line width=0.7pt] (0,3)--(18,3);
+% \foreach \t in {0,5,10,15} {\draw[line width=0.7pt] (\t,0)--(\t,0.5); \draw[line width=0.7pt] (\t,3)--(\t,2.5);}
+% \foreach \t in {1,2,3,4,6,7,8,9,10,11,12,13,14,16,17,18} {\draw[line width=0.7pt] (\t,0)--(\t,0.2); \draw[line width=0.7pt] (\t,3)--(\t,2.8);}
+% \node at (0,3) [left] {1970};
+% \node at (0,0) [left] {1980};
+% \node at (0,1.5) {0};
+% \node at (5,1.5) {50};
+% \node at (10,1.5) {100};
+% \node at (15,1.5) {150};
+% \node at (9,-3) {Population in thousands};
+% \end{tikzpicture}
+
+Pada setiap garis horizontal dalam gambar di bawah, lima titik besar menunjukkan populasi kota $A, B, C, D$ dan $E$ pada tahun yang ditunjukkan.
+Kota manakah yang mengalami peningkatan populasi persentase terbesar dari $1970$ sampai $1980$?
+(A) $A$
+(B) $B$
+(C) $C$
+(D) $D$
+(E) $E$
+% images: /uploads/diagrams/f71d396fc4db18ecd07d4cfae97b0c3e.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 11](https://artofproblemsolving.com/wiki/index.php?title=1988_AHSME_Problems/Problem_11)

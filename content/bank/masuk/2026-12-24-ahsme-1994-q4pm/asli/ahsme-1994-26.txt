@@ -1,0 +1,18 @@
+% === Soal 26 | Topik: geometri | Sumber: AHSME 1994 | Tipe: mcq ===
+Poligon beraturan $m$ sisi dilingkupi tepat (tanpa tumpuk, tanpa celah) oleh $m$ poligon beraturan yang masing-masing $n$ sisi. (Ditunjukkan di sini untuk $m=4, n=8$.) Jika $m=10$, berapakah nilai $n$?
+
+% \begin{tikzpicture}[scale=0.9]
+% \draw[line width=0.8pt] (0,0) rectangle (1,1);
+% \foreach \sx/\sy in {0/0, 1.7071/-1.7071, 0/-3.4142, -1.7071/-1.7071} {
+%     \draw[line width=0.8pt, shift={(\sx,\sy)}] (0,1)--(1,1)--(1.7071,1.7071)--(1.7071,2.7071)--(1,3.4142)--(0,3.4142)--(-0.7071,2.7071)--(-0.7071,1.7071)--cycle;
+% }
+% \end{tikzpicture}
+(A) $5$
+(B) $6$
+(C) $14$
+(D) $20$
+(E) $26$
+% images: /uploads/diagrams/31d629c2f5b3a8b13d7f5b880948899b.png
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 26](https://artofproblemsolving.com/wiki/index.php?title=1994_AHSME_Problems/Problem_26)

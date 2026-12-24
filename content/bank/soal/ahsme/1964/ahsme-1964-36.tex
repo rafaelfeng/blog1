@@ -1,0 +1,41 @@
+% ---
+% id: ahsme-1964-36
+% status: tinjau
+% sumber:
+%   label: AHSME 1964/36
+%   kompetisi: AHSME
+%   tahun: 1964
+%   nomor: '36'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1964_AHSME_Problems/Problem_36
+%   atribusi: AHSME 1964
+%   asal: masuk/2026-12-24-ahsme-1964-j4wa/AHSME_1964.txt
+%   ditambahkan: '2026-12-24'
+% jawaban: E
+% asli: content/bank/masuk/2026-12-24-ahsme-1964-j4wa/asli/ahsme-1964-36.txt
+% ---
+\begin{problem}
+Pada gambar ini jari-jari lingkaran sama dengan tinggi segitiga sama sisi $ABC$.
+Lingkaran dibuat menggelinding sepanjang sisi $AB$, tetap menyinggungnya di titik berubah $T$
+dan memotong garis-garis $AC$ dan $BC$ berturut-turut di titik-titik berubah $M$ dan $N$.
+Misalkan $n$ adalah banyaknya derajat dalam busur $MTN$. Maka $n$, untuk semua posisi lingkaran yang dimungkinkan:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (2,{2*sqrt(3)});
+\coordinate (T) at (2,0); \coordinate (M) at (0.268,0.464); \coordinate (N) at (3.732,0.464);
+\draw (A)--(B)--(C)--cycle;
+\draw (C) circle ({2*sqrt(3)});
+\fill (M) circle (1.5pt); \fill (N) circle (1.5pt); \fill (T) circle (1.5pt);
+\node at (A) [below left] {$A$};
+\node at (B) [below right] {$B$};
+\node at (C) [above] {$C$};
+\node at (M) [left] {$M$};
+\node at (N) [right] {$N$};
+\node at (T) [below] {$T$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\text{berubah dari }30^{\circ}\text{ hingga }90^{\circ}$}{$\text{berubah dari }30^{\circ}\text{ hingga }60^{\circ}$}{$\text{berubah dari }60^{\circ}\text{ hingga }90^{\circ}$}{$\text{tetap sebesar }30^{\circ}$}{$\text{tetap sebesar }60^{\circ}$}
+\end{problem}

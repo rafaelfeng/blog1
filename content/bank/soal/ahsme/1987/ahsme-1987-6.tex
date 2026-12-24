@@ -1,0 +1,44 @@
+% ---
+% id: ahsme-1987-6
+% status: tinjau
+% sumber:
+%   label: AHSME 1987/6
+%   kompetisi: AHSME
+%   tahun: 1987
+%   nomor: '6'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_6
+%   atribusi: AHSME 1987
+%   asal: masuk/2026-12-24-ahsme-1987-ikc9/AHSME_1987.txt
+%   ditambahkan: '2026-12-24'
+% jawaban: A
+% asli: content/bank/masuk/2026-12-24-ahsme-1987-ikc9/asli/ahsme-1987-6.txt
+% ---
+\begin{problem}
+Pada $\triangle ABC$ yang ditunjukkan, $D$ adalah titik dalam sebarang, dan $x, y, z, w$ adalah besar sudut-sudut
+dalam derajat. Selesaikan $x$ dalam $y, z$ dan $w$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\coordinate (A) at (0,0); \coordinate (B) at (8,0); \coordinate (C) at (1.5,5);
+\coordinate (D) at (3.5,1.8);
+\draw (A)--(B)--(C)--cycle;
+\draw (A)--(D)--(B);
+\draw ($(C)+(253.3:0.7)$) arc (253.3:322.43:0.7);
+\draw ($(A)+(27.22:0.8)$) arc (27.22:73.3:0.8);
+\draw ($(B)+(142.43:0.9)$) arc (142.43:158.2:0.9);
+\draw ($(D)+(207.8:0.55)$) arc (207.8:338.2:0.55);
+\node at (1.809,4.049) {$x$};
+\node at (0.703,0.845) {$y$};
+\node at (6.958,0.595) {$z$};
+\node at (3.544,0.951) {$w$};
+\node at (A) [below left] {$A$};
+\node at (B) [below right] {$B$};
+\node at (C) [above left] {$C$};
+\node at (D) [above] {$D$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$w-y-z$}{$w-2y-2z$}{$180-w-y-z$}{$2w-y-z$}{$180-w+y+z$}
+\end{problem}

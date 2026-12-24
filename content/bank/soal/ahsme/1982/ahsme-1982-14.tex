@@ -1,0 +1,50 @@
+% ---
+% id: ahsme-1982-14
+% status: tinjau
+% sumber:
+%   label: AHSME 1982/14
+%   kompetisi: AHSME
+%   tahun: 1982
+%   nomor: '14'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1982_AHSME_Problems/Problem_14
+%   atribusi: AHSME 1982
+%   asal: masuk/2026-12-24-ahsme-1982-bcys/AHSME_1982.txt
+%   ditambahkan: '2026-12-24'
+% jawaban: C
+% asli: content/bank/masuk/2026-12-24-ahsme-1982-bcys/asli/ahsme-1982-14.txt
+% ---
+\begin{problem}
+Pada gambar di samping, titik $B$ dan $C$ terletak pada ruas garis $AD$, dan $AB, BC$, dan $CD$ berturut-turut adalah diameter lingkaran
+$O, N$, dan $P$. Lingkaran $O, N$, dan $P$ semuanya berjari-jari $15$ dan garis $AG$ menyinggung lingkaran $P$ di $G$.
+Jika $AG$ memotong lingkaran $N$ di titik $E$ dan $F$, maka tali busur $EF$ panjangnya
+
+\begin{center}
+\begin{tikzpicture}[scale=0.15]
+\coordinate (A) at (0,0); \coordinate (O) at (15,0); \coordinate (B) at (30,0);
+\coordinate (N) at (45,0); \coordinate (C) at (60,0); \coordinate (P) at (75,0); \coordinate (D) at (90,0);
+\coordinate (G) at (72,14.697); \coordinate (E) at (31.444,6.418); \coordinate (F) at (54.958,11.218);
+\draw (A)--(D);
+\draw (O) circle (15); \draw (N) circle (15); \draw (P) circle (15);
+\draw (A)--(G);
+\draw[dashed] (P)--(G);
+\draw (70.04,14.297)--(70.44,12.337)--(72.4,12.737);
+\fill (A) circle (4pt);
+\fill (O) circle (3pt); \fill (N) circle (3pt); \fill (P) circle (3pt);
+\fill (E) circle (3pt); \fill (F) circle (3pt); \fill (G) circle (3pt);
+\node at (A) [below left] {$A$};
+\node at (B) [below] {$B$};
+\node at (C) [below] {$C$};
+\node at (D) [below right] {$D$};
+\node at (O) [below] {$O$};
+\node at (N) [below] {$N$};
+\node at (P) [below] {$P$};
+\node at (E) [above left] {$E$};
+\node at (F) [above] {$F$};
+\node at (G) [above right] {$G$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$20$}{$15\sqrt{2}$}{$24$}{$25$}{$\text{tidak satu pun dari pilihan ini}$}
+\end{problem}

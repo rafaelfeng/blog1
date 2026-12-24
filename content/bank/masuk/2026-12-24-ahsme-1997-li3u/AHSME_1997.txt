@@ -1,0 +1,443 @@
+% Judul  : AHSME 1997
+% Bundle : MAA - AMC AIME A(J)HSME USA(J)MO / AHSME
+% Set ID : ahsme-1997-bd6ixv
+% Desk   : AHSME: American High School Mathematics Examination, pendahulu AMC 12 (sampai 1999).
+% Sumber : Soal & pembahasan AoPS — https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems
+% Item   : 30
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Sumber: AHSME 1997 | Tipe: mcq ===
+Jika $\texttt{a}$ dan $\texttt{b}$ adalah digit sehingga
+
+$ \begin{array}{ccc}& 2 & a\\ \times & b & 3\\ \hline & 6 & 9\\ 9 & 2\\ \hline 9 & 8 & 9\end{array} $
+
+maka $\texttt{a+b =}$
+(A) $3$
+(B) $4$
+(C) $7$
+(D) $9$
+(E) $12$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 1](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_1)
+
+% === Soal 2 | Topik: geometri | Sumber: AHSME 1997 | Tipe: mcq ===
+Sisi-sisi bersebelahan dari dekagon yang ditunjukkan bertemu pada sudut siku-siku. Berapakah kelilingnya?
+
+% \begin{tikzpicture}[scale=0.6]
+% \foreach \p in {(0,0),(12,0),(12,1),(9,1),(9,7),(7,7),(7,10),(3,10),(3,8),(0,8)} { \fill \p circle (2pt); }
+% \draw[thick] (0,0)--(12,0)--(12,1)--(9,1)--(9,7)--(7,7)--(7,10)--(3,10)--(3,8)--(0,8)--cycle;
+% \node[left] at (0,4) {$8$};
+% \node[left] at (3,9) {$2$};
+% \node[below] at (6,0) {$12$};
+% \end{tikzpicture}
+(A) $22$
+(B) $32$
+(C) $34$
+(D) $44$
+(E) $50$
+% images: /uploads/diagrams/0e91a306d7e1f6e821e1a5b2f47db357.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 2](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_2)
+
+% === Soal 3 | Topik: aljabar | Sumber: AHSME 1997 | Tipe: mcq ===
+Jika $x$, $y$, dan $z$ bilangan real sehingga
+
+\[(x-3)^2 + (y-4)^2 + (z-5)^2 = 0\]
+
+maka $x + y + z =$
+(A) $-12$
+(B) $0$
+(C) $8$
+(D) $12$
+(E) $50$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 3](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_3)
+
+% === Soal 4 | Topik: aljabar | Sumber: AHSME 1997 | Tipe: mcq ===
+Jika $a$ $50\%$ lebih besar daripada $c$, dan $b$ $25\%$ lebih besar daripada $c$, maka $a$ berapa persen lebih besar daripada $b$?
+(A) $20\%$
+(B) $25\%$
+(C) $50\%$
+(D) $100\%$
+(E) $200\%$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 4](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_4)
+
+% === Soal 5 | Topik: geometri | Sumber: AHSME 1997 | Tipe: mcq ===
+Persegi panjang berkeliling $176$ dibagi menjadi lima persegi panjang kongruen seperti ditunjukkan pada diagram. Berapakah keliling salah satu dari lima persegi panjang kongruen?
+
+% \begin{tikzpicture}[scale=1]
+% \draw[thick] (0,0)--(0,3)--(4,3)--(4,0)--cycle;
+% \draw[thick] (0,1)--(4,1);
+% \draw[thick] (2,0)--(2,1);
+% \draw[thick] ({4/3},3)--({4/3},1);
+% \draw[thick] ({8/3},3)--({8/3},1);
+% \end{tikzpicture}
+(A) $35.2$
+(B) $76$
+(C) $80$
+(D) $84$
+(E) $86$
+% images: /uploads/diagrams/8482825d6a6828f592537f18bcfd0355.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 5](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_5)
+
+% === Soal 6 | Topik: aljabar | Sumber: AHSME 1997 | Tipe: mcq ===
+Perhatikan barisan
+
+$ 1,-2,3,-4,5,-6,\ldots, $
+
+yang suku ke-$n$nya adalah $ (-1)^{n+1}\cdot n $. Berapakah rata-rata dari $200$ suku pertama barisan tersebut?
+(A) $-\!1$
+(B) $-\!0.5$
+(C) $0$
+(D) $0.5$
+(E) $1$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 6](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_6)
+
+% === Soal 7 | Topik: aljabar | Sumber: AHSME 1997 | Tipe: mcq ===
+Jumlah tujuh bilangan bulat adalah $-1$. Berapakah banyak maksimum dari tujuh bilangan bulat yang dapat lebih dari $13$?
+(A) $1$
+(B) $4$
+(C) $5$
+(D) $6$
+(E) $7$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 7](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_7)
+
+% === Soal 8 | Topik: aljabar | Sumber: AHSME 1997 | Tipe: mcq ===
+Perusahaan Penerbit Mientka memberi harga buku terlarisnya Where's Walter? sebagai berikut:
+
+$ C(n) =\left\{\begin{matrix}12n, &\text{jika }1\le n\le 24\\ 11n, &\text{jika }25\le n\le 48\\ 10n, &\text{jika }49\le n\end{matrix}\right. $
+
+dengan $n$ banyak buku yang dipesan, dan $C(n)$ biaya dalam dollars untuk $n$ buku. Perhatikan bahwa $25$ buku lebih murah daripada $24$ buku. Untuk berapa banyak nilai $n$, lebih murah membeli lebih dari $n$ buku daripada membeli tepat $n$ buku?
+(A) $3$
+(B) $4$
+(C) $5$
+(D) $6$
+(E) $8$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 8](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_8)
+
+% === Soal 9 | Topik: geometri | Sumber: AHSME 1997 | Tipe: mcq ===
+Pada gambar, $ABCD$ adalah persegi $2 \times 2$, $E$ adalah titik tengah $\overline{AD}$, dan $F$ terletak pada $\overline{BE}$. Jika $\overline{CF}$ tegak lurus $\overline{BE}$, maka luas segiempat $CDEF$ adalah
+
+% \begin{tikzpicture}[scale=1.5]
+% \foreach \p in {(0,2),(0,0),(2,0),(2,2),(1,2),(0.4,0.8)} { \fill \p circle (2pt); }
+% \node[above] at (0,2) {$A$}; \node[below] at (0,0) {$B$}; \node[below] at (2,0) {$C$};
+% \node[above] at (2,2) {$D$}; \node[above] at (1,2) {$E$}; \node[above left] at (0.4,0.8) {$F$};
+% \draw[thick] (0,2)--(0,0)--(2,0)--(2,2)--cycle;
+% \draw[thick] (0,0)--(1,2);
+% \draw[thick] (2,0)--(0.4,0.8);
+% \draw[thick] (0.333,0.666)--(0.467,0.599)--(0.534,0.733);
+% \end{tikzpicture}
+(A) $2$
+(B) $3-\frac{\sqrt{3}}{2}$
+(C) $\frac{11}{5}$
+(D) $\sqrt{5}$
+(E) $\frac{9}{4}$
+% images: /uploads/diagrams/ea35d11f61a0020614cb8796b2448ca9.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 9](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_9)
+
+% === Soal 10 | Topik: kombinatorika | Sumber: AHSME 1997 | Tipe: mcq ===
+Dua dadu enam sisi setimbang dalam arti setiap sisi berpeluang sama untuk muncul. Namun, salah satu dadu memiliki $4$ yang diganti $3$ dan dadu lainnya memiliki $3$ yang diganti $4$ . Ketika dadu-dadu ini dilempar, berapakah peluang bahwa jumlahnya bilangan ganjil?
+(A) $\frac{1}{3}$
+(B) $\frac{4}{9}$
+(C) $\frac{1}{2}$
+(D) $\frac{5}{9}$
+(E) $\frac{11}{18}$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 10](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_10)
+
+% === Soal 11 | Topik: aljabar | Sumber: AHSME 1997 | Tipe: mcq ===
+Pada pertandingan basket keenam, ketujuh, kedelapan, dan kesembilan musim ini, seorang pemain mencetak berturut-turut $23$,$14$, $11$, dan $20$ poin. Rata-rata poin per pertandingannya lebih tinggi setelah sembilan pertandingan daripada setelah lima pertandingan pertama. Jika rata-ratanya setelah sepuluh pertandingan lebih dari $18$, berapakah banyak poin paling sedikit yang mungkin ia cetak pada pertandingan kesepuluh?
+(A) $26$
+(B) $27$
+(C) $28$
+(D) $29$
+(E) $30$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 11](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_11)
+
+% === Soal 12 | Topik: geometri | Sumber: AHSME 1997 | Tipe: mcq ===
+Jika $m$ dan $b$ bilangan real dan $mb>0$, maka garis yang persamaannya $y=mx+b$ tidak mungkin memuat titik
+(A) $(0,1997)$
+(B) $(0,-1997)$
+(C) $(19,97)$
+(D) $(19,-97)$
+(E) $(1997,0)$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 12](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_12)
+
+% === Soal 13 | Topik: teori-bilangan | Sumber: AHSME 1997 | Tipe: mcq ===
+Berapa banyak bilangan asli dua digit $N$ yang memiliki sifat bahwa jumlah dari $N$ dan bilangan yang diperoleh dengan membalik urutan digit-digit dari $N$ adalah kuadrat sempurna?
+(A) $4$
+(B) $5$
+(C) $6$
+(D) $7$
+(E) $8$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 13](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_13)
+
+% === Soal 14 | Topik: aljabar | Sumber: AHSME 1997 | Tipe: mcq ===
+Banyak angsa dalam kawanan bertambah sehingga selisih antara populasi pada tahun $n+2$ dan tahun $n$ berbanding lurus dengan populasi pada tahun $n+1$. Jika populasi pada tahun $1994$, $1995$, dan $1997$ berturut-turut adalah $39$, $60$, dan $123$, maka populasi pada tahun $1996$ adalah
+(A) $81$
+(B) $84$
+(C) $87$
+(D) $90$
+(E) $102$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 14](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_14)
+
+% === Soal 15 | Topik: geometri | Sumber: AHSME 1997 | Tipe: mcq ===
+Median $BD$ dan $CE$ dari segitiga $ABC$ saling tegak lurus, $BD=8$, dan $CE=12$. Luas segitiga $ABC$ adalah
+
+% \begin{tikzpicture}[scale=2]
+% \foreach \p in {(0,0),(1.25,1),(2,0),(1,0),(0.625,0.5),(1.0833,0.3333)} { \fill \p circle (2pt); }
+% \node[below] at (0,0) {$A$}; \node[above] at (1.25,1) {$B$}; \node[below] at (2,0) {$C$};
+% \node[below] at (1,0) {$D$}; \node[above left] at (0.625,0.5) {$E$}; \node[above right] at (1.0833,0.3333) {$G$};
+% \draw[thick] (0,0)--(1.25,1)--(2,0)--cycle;
+% \draw[thick] (1.25,1)--(1,0);
+% \draw[thick] (0.625,0.5)--(2,0);
+% \draw[thick] (1.1585,0.306)--(1.1391,0.2284)--(1.0639,0.2557);
+% \end{tikzpicture}
+(A) $24$
+(B) $32$
+(C) $48$
+(D) $64$
+(E) $96$
+% images: /uploads/diagrams/e54be47d01ca2d81383b46eaf22f85ba.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 15](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_15)
+
+% === Soal 16 | Topik: kombinatorika | Sumber: AHSME 1997 | Tipe: mcq ===
+Ketiga jumlah baris dan ketiga jumlah kolom dari larik
+
+\[ \left[\begin{matrix}4 & 9 & 2\\ 8 & 1 & 6\\ 3 & 5 & 7\end{matrix}\right] \]
+
+adalah sama. Berapakah banyak entri paling sedikit yang harus diubah agar keenam jumlah tersebut berbeda satu sama lain?
+(A) $1$
+(B) $2$
+(C) $3$
+(D) $4$
+(E) $5$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 16](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_16)
+
+% === Soal 17 | Topik: aljabar | Sumber: AHSME 1997 | Tipe: mcq ===
+Garis $x=k$ memotong grafik $y=\log_5 x$ dan grafik $y=\log_5 (x + 4)$. Jarak antara titik-titik potong adalah 0,5. Diketahui $k = a + \sqrt{b}$, dengan $a$ dan $b$ bilangan bulat, berapakah $a+b$?
+(A) $6$
+(B) $7$
+(C) $8$
+(D) $9$
+(E) $10$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 17](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_17)
+
+% === Soal 18 | Topik: aljabar | Sumber: AHSME 1997 | Tipe: mcq ===
+Daftar bilangan bulat memiliki modus $32$ dan rerata $22$. Bilangan terkecil dalam daftar adalah $10$. Median $m$ dari daftar adalah anggota daftar. Jika anggota daftar $m$ diganti $m+10$, rerata dan median dari daftar baru berturut-turut adalah $24$ dan $m+10$. Jika $m$ malah diganti $m-8$, median dari daftar baru adalah $m-4$. Berapakah $m$?
+(A) $16$
+(B) $17$
+(C) $18$
+(D) $19$
+(E) $20$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 18](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_18)
+
+% === Soal 19 | Topik: geometri | Sumber: AHSME 1997 | Tipe: mcq ===
+Lingkaran berpusat $O$ menyinggung sumbu-sumbu koordinat dan sisi miring segitiga $ 30^\circ $-$ 60^\circ $-$ 90^\circ $ $ABC$ seperti ditunjukkan, dengan $AB=1$. Sampai seperseratus terdekat, berapakah jari-jari lingkaran?
+
+% \begin{tikzpicture}[scale=1.2]
+% \foreach \p in {(0,0),(1,0),(0,{sqrt(3)}),(2.33,2.33)} { \fill \p circle (2pt); }
+% \node[below left] at (0,0) {$A$}; \node[below right] at (1,0) {$B$};
+% \node[left] at (0,{sqrt(3)}) {$C$}; \node[above left] at (2.33,2.33) {$O$};
+% \node[below] at (0.5,0) {$1$}; \node at (0.72,0.12) {$60^\circ$};
+% \draw[thick] (3,0)--(0,0)--(0,3);
+% \draw[thick] (1,0)--(0,{sqrt(3)});
+% \draw[thick] ({2.33+2.33*cos(163)},{2.33+2.33*sin(163)}) arc (163:288.5:2.33);
+% \end{tikzpicture}
+(A) $2.18$
+(B) $2.24$
+(C) $2.31$
+(D) $2.37$
+(E) $2.41$
+% images: /uploads/diagrams/9f4aecbefffa421feceb6ed40fa42687.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 19](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_19)
+
+% === Soal 20 | Topik: teori-bilangan | Sumber: AHSME 1997 | Tipe: mcq ===
+Manakah dari bilangan bulat berikut yang dapat dinyatakan sebagai jumlah dari $100$ bilangan asli berurutan?
+(A) $1,\!627,\!384,\!950$
+(B) $2,\!345,\!678,\!910$
+(C) $3,\!579,\!111,\!300$
+(D) $4,\!692,\!581,\!470$
+(E) $5,\!815,\!937,\!260$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 20](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_20)
+
+% === Soal 21 | Topik: aljabar | Sumber: AHSME 1997 | Tipe: mcq ===
+Untuk setiap bilangan asli $n$, misalkan
+
+$ f(n) =\left\{\begin{matrix}\log_{8}{n}, &\text{jika }\log_{8}{n}\text{ rasional,}\\ 0, &\text{selainnya.}\end{matrix}\right. $
+
+Berapakah $ \sum_{n = 1}^{1997}{f(n)} $?
+(A) $\log_{8}{2047}$
+(B) $6$
+(C) $\frac{55}{3}$
+(D) $\frac{58}{3}$
+(E) $585$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 21](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_21)
+
+% === Soal 22 | Topik: aljabar | Sumber: AHSME 1997 | Tipe: mcq ===
+Ashley, Betty, Carlos, Dick, dan Elgin pergi berbelanja. Masing-masing memiliki bilangan bulat dollars untuk dibelanjakan, dan bersama-sama mereka memiliki $56$ dollars. Selisih mutlak antara jumlah yang dimiliki Ashley dan Betty untuk dibelanjakan adalah $19$ dollars. Selisih mutlak antara jumlah yang dimiliki Betty dan Carlos adalah $7$ dollars, antara Carlos dan Dick adalah $5$ dollars, antara Dick dan Elgin adalah $4$ dollars, dan antara Elgin dan Ashley adalah $11$ dollars. Berapa dollars yang dimiliki Elgin?
+(A) $6$
+(B) $7$
+(C) $8$
+(D) $9$
+(E) $10$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 22](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_22)
+
+% === Soal 23 | Topik: geometri | Sumber: AHSME 1997 | Tipe: mcq ===
+% \begin{tikzpicture}[scale=1.2]
+% \draw[thick] (-1,1)--(2,1);
+% \draw[thick] (-1,0)--(1,0);
+% \draw[thick] (-1,1)--(-1,0);
+% \draw[thick] (0,-1)--(0,3);
+% \draw[thick] (1,2)--(1,0);
+% \draw[thick] (-1,1)--(1,1);
+% \draw[thick] (0,2)--(1,2);
+% \draw[thick] (0,3)--(1,2);
+% \draw[thick] (0,-1)--(2,1);
+% \draw[thick] (0,-1)--({sqrt(2)*cos(-15)},{-1+sqrt(2)*sin(-15)});
+% \draw[thick] ({sqrt(2)*cos(-15)},{-1+sqrt(2)*sin(-15)})--(1,0);
+% \node[below left] at (0.5,2.5) {$\textbf{A}$};
+% \node at (0.5,1.5) {$\textbf{B}$};
+% \node at (-0.5,0.5) {$\textbf{C}$};
+% \node at (0.5,0.5) {$\textbf{D}$};
+% \node[above left] at (1.5,0.5) {$\textbf{E}$};
+% \node[above left] at (0.5,-0.5) {$\textbf{F}$};
+% \node[below right] at (0.5,-0.5) {$\textbf{G}$};
+% \end{tikzpicture}
+
+Pada gambar, poligon $A$, $E$, dan $F$ adalah segitiga siku-siku sama kaki; $B$, $C$, dan $D$ adalah persegi dengan sisi-sisi yang panjangnya $1$; dan $G$ adalah segitiga sama sisi. Gambar dapat dilipat di sepanjang rusuk-rusuknya membentuk polihedron yang memiliki poligon-poligon sebagai sisi. Volume polihedron ini adalah
+(A) $1/2$
+(B) $2/3$
+(C) $3/4$
+(D) $5/6$
+(E) $4/3$
+% images: /uploads/diagrams/4759350f0e3932e3e43200bc968e7722.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 23](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_23)
+
+% === Soal 24 | Topik: kombinatorika | Sumber: AHSME 1997 | Tipe: mcq ===
+Bilangan naik, seperti $34689$, adalah bilangan asli yang setiap digitnya lebih besar daripada setiap digit di kirinya. Ada $\binom{9}{5} = 126$ bilangan naik lima digit. Ketika bilangan-bilangan ini disusun dari terkecil ke terbesar, bilangan ke-$97$ dalam daftar tidak memuat digit
+(A) $4$
+(B) $5$
+(C) $6$
+(D) $7$
+(E) $8$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 24](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_24)
+
+% === Soal 25 | Topik: geometri | Sumber: AHSME 1997 | Tipe: mcq ===
+Misalkan $ABCD$ jajar genjang dan misalkan $\overrightarrow{AA^\prime}$, $\overrightarrow{BB^\prime}$, $\overrightarrow{CC^\prime}$, dan $\overrightarrow{DD^\prime}$ sinar-sinar sejajar dalam ruang pada sisi yang sama dari bidang yang ditentukan oleh $ABCD$. Jika $AA^\prime = 10$, $BB^\prime = 8$, $CC^\prime = 18$, dan $DD^\prime = 22$ dan $M$ dan $N$ berturut-turut adalah titik tengah $A^\prime C^\prime$ dan $B^\prime D^\prime$, maka $MN = $
+(A) $0$
+(B) $1$
+(C) $2$
+(D) $3$
+(E) $4$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 25](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_25)
+
+% === Soal 26 | Topik: geometri | Sumber: AHSME 1997 | Tipe: mcq ===
+Diberikan segitiga $ABC$ dan titik $P$ pada bidang yang sama. Titik $P$ berjarak sama dari $A$ dan $B$, sudut $APB$ dua kali sudut $ACB$, dan $\overline{AC}$ memotong $\overline{BP}$ di titik $D$. Jika $PB = 3$ dan $PD= 2$, maka $AD\cdot CD =$
+
+% \begin{tikzpicture}[scale=1.3]
+% \foreach \p in {(0,0),(2,0),(3,1),(1,2.25),(1.7419,0.5806)} { \fill \p circle (2pt); }
+% \node[below left] at (0,0) {$A$}; \node[below right] at (2,0) {$B$}; \node[above] at (3,1) {$C$};
+% \node[above right] at (1.7419,0.5806) {$D$}; \node[above] at (1,2.25) {$P$};
+% \draw[thick] (0,0)--(2,0)--(1,2.25)--cycle;
+% \draw[thick] (0,0)--(3,1)--(2,0)--cycle;
+% \end{tikzpicture}
+(A) $5$
+(B) $6$
+(C) $7$
+(D) $8$
+(E) $9$
+% images: /uploads/diagrams/788ab7eab6b83282b75899ad3b4f2447.png
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 26](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_26)
+
+% === Soal 27 | Topik: aljabar | Sumber: AHSME 1997 | Tipe: mcq ===
+Perhatikan fungsi-fungsi $f$ yang memenuhi $ f(x+4)+f(x-4) = f(x) $ untuk semua real $x$. Setiap fungsi semacam itu periodik, dan ada periode positif persekutuan terkecil $p$ untuk semuanya. Tentukan $p$.
+(A) $8$
+(B) $12$
+(C) $16$
+(D) $24$
+(E) $32$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 27](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_27)
+
+% === Soal 28 | Topik: teori-bilangan | Sumber: AHSME 1997 | Tipe: mcq ===
+Berapa banyak pasangan tiga berurutan dari bilangan bulat $(a,b,c)$ yang memenuhi $ |a+b|+c = 19 $ dan $ ab+|c| = 97 $?
+(A) $0$
+(B) $4$
+(C) $6$
+(D) $10$
+(E) $12$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 28](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_28)
+
+% === Soal 29 | Topik: teori-bilangan | Sumber: AHSME 1997 | Tipe: mcq ===
+Sebut bilangan real positif istimewa jika ia memiliki representasi desimal yang seluruhnya terdiri dari digit $0$ dan $7$. Misalnya, $ \frac{700}{99}= 7.\overline{07}= 7.070707\cdots $ dan $ 77.007 $ adalah bilangan istimewa. Berapakah $n$ terkecil sehingga $1$ dapat ditulis sebagai jumlah dari $n$ bilangan istimewa?
+(A) $7$
+(B) $8$
+(C) $9$
+(D) $10$
+(E) $\text{Bilangan 1 tidak dapat dinyatakan sebagai jumlah dari berhingga banyak bilangan istimewa.}$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 29](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_29)
+
+% === Soal 30 | Topik: teori-bilangan | Sumber: AHSME 1997 | Tipe: mcq ===
+Untuk bilangan asli $n$, nyatakan $D(n)$ sebagai banyak pasangan digit bersebelahan yang berbeda dalam representasi biner (basis dua) dari $n$. Misalnya, $ D(3) = D(11_{2}) = 0 $, $ D(21) = D(10101_{2}) = 4 $, dan $ D(97) = D(1100001_{2}) = 2 $. Untuk berapa banyak bilangan asli kurang dari atau sama dengan $97$, $D(n) = 2$?
+(A) $16$
+(B) $20$
+(C) $26$
+(D) $30$
+(E) $35$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 30](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_30)

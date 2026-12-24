@@ -1,0 +1,24 @@
+% === Soal 30 | Topik: geometri | Sumber: AHSME 1970 | Tipe: mcq ===
+% \begin{tikzpicture}[scale=1.1]
+% \coordinate (A) at (0,0); \coordinate (B) at (4.0174,4.7877); \coordinate (C) at (5.607,1.915); \coordinate (D) at (4,0);
+% \draw[line width=0.8pt] (A)--(B)--(C)--(D)--cycle;
+% \node at (A) [below left] {$A$};
+% \node at (B) [above] {$B$};
+% \node at (C) [right] {$C$};
+% \node at (D) [below] {$D$};
+% \node at (2,0) [above] {$a$};
+% \node at (4.8035,0.9575) [above left] {$b$};
+% \end{tikzpicture}
+
+Pada gambar di samping, ruas-ruas $AB$ dan $CD$ sejajar,
+ukuran $\angle{D}$ adalah dua kali ukuran $\angle{B}$, dan ukuran ruas-ruas $AD$ dan $CD$
+adalah $a$ dan $b$ berturut-turut. Maka ukuran $AB$ sama dengan
+(A) $\dfrac{1}{2}a+2b$
+(B) $\dfrac{3}{2}b+\dfrac{3}{4}a$
+(C) $2a-b$
+(D) $4b-\frac{1}{2}a$
+(E) $a+b$
+% images: /uploads/diagrams/742955d6cd132bf4ba9b2f52cc062a34.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 30](https://artofproblemsolving.com/wiki/index.php?title=1970_AHSME_Problems/Problem_30)

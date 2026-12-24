@@ -1,0 +1,39 @@
+% ---
+% id: ahsme-1981-5
+% status: tinjau
+% sumber:
+%   label: AHSME 1981/5
+%   kompetisi: AHSME
+%   tahun: 1981
+%   nomor: '5'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_5
+%   atribusi: AHSME 1981
+%   asal: masuk/2026-12-24-ahsme-1981-ta9g/AHSME_1981.txt
+%   ditambahkan: '2026-12-24'
+% jawaban: C
+% asli: content/bank/masuk/2026-12-24-ahsme-1981-ta9g/asli/ahsme-1981-5.txt
+% ---
+\begin{problem}
+Pada trapesium $ABCD$, sisi $AB$ dan $CD$ sejajar, dan diagonal $BD$ dan sisi $AD$ sama panjang. Jika $\angle DCB=110^\circ $ dan $ \angle CBD=30^\circ $, maka $ \angle ADB=$
+
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\coordinate (A) at (0,0); \coordinate (D) at (1.1918,1); \coordinate (B) at (2.3835,0); \coordinate (C) at (2.0195,1);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (B)--(D);
+\tkzMarkSegment[mark=|](A,D)
+\tkzMarkSegment[mark=|](D,B)
+\node at (A) [below left] {$A$};
+\node at (B) [below right] {$B$};
+\node at (C) [above right] {$C$};
+\node at (D) [above left] {$D$};
+\node at (1.82,0.71) {$110^\circ$};
+\node at (1.1918,0.6) {$?$};
+\node at (2.13,0.37) {$30^\circ$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$80^\circ$}{$90^\circ$}{$100^\circ$}{$110^\circ$}{$120^\circ$}
+\end{problem}

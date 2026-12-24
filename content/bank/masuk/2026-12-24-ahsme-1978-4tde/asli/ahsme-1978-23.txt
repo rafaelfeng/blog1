@@ -1,0 +1,24 @@
+% === Soal 23 | Topik: geometri | Sumber: AHSME 1978 | Tipe: mcq ===
+% \begin{tikzpicture}[scale=4]
+% \draw (0,0)--(1,0)--(1,1)--(0,1)--cycle;
+% \draw (0,1)--(1,0);
+% \draw (0,0)--(0.5,{sqrt(3)/2})--(1,0);
+% \node at (0,0) [below left] {$A$};
+% \node at (1,0) [below right] {$B$};
+% \node at (1,1) [above right] {$C$};
+% \node at (0,1) [above left] {$D$};
+% \node at (0.5,{sqrt(3)/2}) [right] {$E$};
+% \node at (0.366,0.634) [left] {$F$};
+% \end{tikzpicture}
+
+Titik sudut $E$ dari $\triangle ABE$ sama sisi berada di dalam persegi $ABCD$, dan $F$ adalah titik potong
+diagonal $BD$ dan ruas garis $AE$. Jika panjang $AB$ adalah $\sqrt{1+\sqrt{3}}$ maka luas $\triangle ABF$ adalah
+(A) $1$
+(B) $\frac{\sqrt{2}}{2}$
+(C) $\frac{\sqrt{3}}{2}$
+(D) $4-2\sqrt{3}$
+(E) $\frac{1}{2}+\frac{\sqrt{3}}{4}$
+% images: /uploads/diagrams/f272bed6dc5aceda19b56cc3aae4c19a.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 23](https://artofproblemsolving.com/wiki/index.php?title=1978_AHSME_Problems/Problem_23)

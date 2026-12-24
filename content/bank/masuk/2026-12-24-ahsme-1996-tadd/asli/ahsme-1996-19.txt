@@ -1,0 +1,22 @@
+% === Soal 19 | Topik: geometri | Sumber: AHSME 1996 | Tipe: mcq ===
+Titik-titik tengah sisi-sisi heksagon beraturan $ABCDEF$ dihubungkan membentuk heksagon yang lebih kecil. Berapa pecahan dari luas $ABCDEF$ yang dilingkupi oleh heksagon yang lebih kecil?
+
+% \begin{tikzpicture}[scale=2]
+% \draw ({cos(30)},{sin(30)})--({cos(90)},{sin(90)})--({cos(150)},{sin(150)})--({cos(210)},{sin(210)})--({cos(270)},{sin(270)})--({cos(330)},{sin(330)})--cycle;
+% \draw ({2/sqrt(3)},0)--({2/sqrt(3)*cos(60)},{2/sqrt(3)*sin(60)})--({2/sqrt(3)*cos(120)},{2/sqrt(3)*sin(120)})--({-2/sqrt(3)},0)--({2/sqrt(3)*cos(240)},{2/sqrt(3)*sin(240)})--({2/sqrt(3)*cos(300)},{2/sqrt(3)*sin(300)})--cycle;
+% \fill ({2/sqrt(3)*cos(120)},{2/sqrt(3)*sin(120)}) circle (1.5pt); \node[above left] at ({2/sqrt(3)*cos(120)},{2/sqrt(3)*sin(120)}) {$A$};
+% \fill ({-2/sqrt(3)},0) circle (1.5pt); \node[left] at ({-2/sqrt(3)},0) {$B$};
+% \fill ({2/sqrt(3)*cos(240)},{2/sqrt(3)*sin(240)}) circle (1.5pt); \node[below left] at ({2/sqrt(3)*cos(240)},{2/sqrt(3)*sin(240)}) {$C$};
+% \fill ({2/sqrt(3)*cos(300)},{2/sqrt(3)*sin(300)}) circle (1.5pt); \node[below right] at ({2/sqrt(3)*cos(300)},{2/sqrt(3)*sin(300)}) {$D$};
+% \fill ({2/sqrt(3)},0) circle (1.5pt); \node[right] at ({2/sqrt(3)},0) {$E$};
+% \fill ({2/sqrt(3)*cos(60)},{2/sqrt(3)*sin(60)}) circle (1.5pt); \node[above right] at ({2/sqrt(3)*cos(60)},{2/sqrt(3)*sin(60)}) {$F$};
+% \end{tikzpicture}
+(A) $\frac{1}{2}$
+(B) $\frac{\sqrt 3}{3}$
+(C) $\frac{2}{3}$
+(D) $\frac{3}{4}$
+(E) $\frac{\sqrt 3}{2}$
+% images: /uploads/diagrams/1fcde30ec3eeb99e0f059ccc9b719b87.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 19](https://artofproblemsolving.com/wiki/index.php?title=1996_AHSME_Problems/Problem_19)

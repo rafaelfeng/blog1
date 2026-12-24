@@ -1,0 +1,34 @@
+% ---
+% id: ahsme-1997-9
+% status: tinjau
+% sumber:
+%   label: AHSME 1997/9
+%   kompetisi: AHSME
+%   tahun: 1997
+%   nomor: '9'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_9
+%   atribusi: AHSME 1997
+%   asal: masuk/2026-12-24-ahsme-1997-li3u/AHSME_1997.txt
+%   ditambahkan: '2026-12-24'
+% jawaban: C
+% asli: content/bank/masuk/2026-12-24-ahsme-1997-li3u/asli/ahsme-1997-9.txt
+% ---
+\begin{problem}
+Pada gambar, $ABCD$ adalah persegi $2 \times 2$, $E$ adalah titik tengah $\overline{AD}$, dan $F$ terletak pada $\overline{BE}$. Jika $\overline{CF}$ tegak lurus $\overline{BE}$, maka luas segiempat $CDEF$ adalah
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\foreach \p in {(0,2),(0,0),(2,0),(2,2),(1,2),(0.4,0.8)} { \fill \p circle (2pt); }
+\node[above] at (0,2) {$A$}; \node[below] at (0,0) {$B$}; \node[below] at (2,0) {$C$};
+\node[above] at (2,2) {$D$}; \node[above] at (1,2) {$E$}; \node[above left] at (0.4,0.8) {$F$};
+\draw[thick] (0,2)--(0,0)--(2,0)--(2,2)--cycle;
+\draw[thick] (0,0)--(1,2);
+\draw[thick] (2,0)--(0.4,0.8);
+\draw[thick] (0.333,0.666)--(0.467,0.599)--(0.534,0.733);
+\end{tikzpicture}
+\end{center}
+
+\choices{$2$}{$3-\frac{\sqrt{3}}{2}$}{$\frac{11}{5}$}{$\sqrt{5}$}{$\frac{9}{4}$}
+\end{problem}

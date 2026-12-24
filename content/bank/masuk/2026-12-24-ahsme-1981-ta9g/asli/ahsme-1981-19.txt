@@ -1,0 +1,26 @@
+% === Soal 19 | Topik: geometri | Sumber: AHSME 1981 | Tipe: mcq ===
+Pada $\triangle ABC$, $M$ adalah titik tengah sisi $BC$, $AN$ membagi dua $\angle BAC$, $BN\perp AN$, dan $\theta$ adalah besar $\angle BAC$. Jika sisi $AB$ dan $AC$ berturut-turut panjangnya $14$ dan $19$, maka tentukan $MN$.
+
+% \begin{tikzpicture}[scale=0.5]
+% \coordinate (B) at (0,0); \coordinate (A) at (10.404,9.368); \coordinate (C) at (26.933,0);
+% \coordinate (M) at (13.466,0); \coordinate (N) at (11.292,1.233);
+% \draw[line width=0.7pt] (N)--(B)--(A)--(N)--(M)--(C)--(A);
+% \draw[line width=0.7pt] (B)--(M);
+% \tkzMarkRightAngle(B,N,A)
+% \node at (A) [above] {$A$};
+% \node at (B) [left] {$B$};
+% \node at (C) [right] {$C$};
+% \node at (M) [below] {$M$};
+% \node at (N) [above right] {$N$};
+% \draw (A)--(C) node[midway, sloped, above] {$19$};
+% \draw (A)--(B) node[midway, sloped, below] {$14$};
+% \end{tikzpicture}
+(A) $2$
+(B) $\dfrac{5}{2}$
+(C) $\dfrac{5}{2}-\sin\theta$
+(D) $\dfrac{5}{2}-\dfrac{1}{2}\sin\theta$
+(E) $\dfrac{5}{2}-\dfrac{1}{2}\sin\left(\dfrac{1}{2}\theta\right)$
+% images: /uploads/diagrams/d39bc1d976d5a11c96d2ab00449f9aca.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 19](https://artofproblemsolving.com/wiki/index.php?title=1981_AHSME_Problems/Problem_19)

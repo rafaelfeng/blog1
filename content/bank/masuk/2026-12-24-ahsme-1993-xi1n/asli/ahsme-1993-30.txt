@@ -1,0 +1,17 @@
+% === Soal 30 | Topik: teori-bilangan | Sumber: AHSME 1993 | Tipe: mcq ===
+Diketahui $0\le x_0<1$, misalkan
+\[
+x_n=\left\{ \begin{array}{ll}
+2x_{n-1} &\text{ jika }2x_{n-1}<1 \\
+2x_{n-1}-1 &\text{ jika }2x_{n-1}\ge 1
+\end{array}\right.
+\]
+untuk semua bilangan bulat $n>0$. Untuk berapa banyak $x_0$, benar bahwa $x_0=x_5$?
+(A) 0
+(B) 1
+(C) 5
+(D) 31
+(E) $\infty$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 30](https://artofproblemsolving.com/wiki/index.php?title=1993_AHSME_Problems/Problem_30)

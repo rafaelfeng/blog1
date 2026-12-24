@@ -1,0 +1,39 @@
+% ---
+% id: ahsme-1995-30
+% status: tinjau
+% sumber:
+%   label: AHSME 1995/30
+%   kompetisi: AHSME
+%   tahun: 1995
+%   nomor: '30'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1995_AHSME_Problems/Problem_30
+%   atribusi: AHSME 1995
+%   asal: masuk/2026-12-24-ahsme-1995-zggl/AHSME_1995.txt
+%   ditambahkan: '2026-12-24'
+% jawaban: D
+% asli: content/bank/masuk/2026-12-24-ahsme-1995-zggl/asli/ahsme-1995-30.txt
+% ---
+\begin{problem}
+Kubus besar dibentuk dengan menumpuk 27 kubus satuan. Bidang tegak lurus salah satu diagonal dalam kubus besar dan membagi dua diagonal itu. Banyak kubus satuan yang dipotong bidang adalah
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\foreach \i [evaluate=\i as \j using int(\i+1), evaluate=\i as \k using int(\i+2)] in {0,1,2,3} {
+ \draw[line width=0.7pt] (0,\i)--(3,\i);
+ \draw[line width=0.7pt] (\i,0)--(\i,3);
+ \draw[line width=0.7pt] (3,\i)--(5,\j);
+ \draw[line width=0.7pt] (\i,3)--(\k,4);
+}
+\draw[line width=0.7pt] (0.6667,3.3333)--(3.6667,3.3333);
+\draw[line width=0.7pt] (3.6667,0.3333)--(3.6667,3.3333);
+\draw[line width=0.7pt] (1.3333,3.6667)--(4.3333,3.6667);
+\draw[line width=0.7pt] (4.3333,0.6667)--(4.3333,3.6667);
+\draw[line width=0.7pt] (2,4)--(5,4);
+\draw[line width=0.7pt] (5,1)--(5,4);
+\end{tikzpicture}
+\end{center}
+
+\choices{$16$}{$17$}{$18$}{$19$}{$20$}
+\end{problem}

@@ -1,0 +1,28 @@
+% === Soal 31 | Topik: geometri | Sumber: AHSME 1966 | Tipe: mcq ===
+% \begin{tikzpicture}[scale=0.45]
+% \draw[line width=1pt] (0,0) circle (10);
+% \draw[line width=1pt] (-1.25,2.5) circle (4.5);
+% \fill (0,0) circle (2pt);
+% \fill (-1.25,2.5) circle (2pt);
+% \draw[line width=0.5pt] (-9.798,-2)--(-2,9.798);
+% \draw[line width=0.5pt] (-2,9.798)--(9.798,-2);
+% \draw[line width=0.5pt] (-9.798,-2)--(7.298,7);
+% \draw[line width=0.5pt] (-9.798,-2)--(9.798,-2);
+% \node[left] at (0,0) {O'};
+% \node[left] at (-2,2) {O};
+% \node[left] at (-10,-2) {A};
+% \node[right] at (10,-2) {B};
+% \node[above] at (-2,9.798) {C};
+% \node[above right] at (7.298,7) {D};
+% \end{tikzpicture}
+
+Segitiga $ABC$ terletak di dalam sebuah lingkaran berpusat $O'$. Sebuah lingkaran berpusat $O$ dibuat di dalam segitiga $ABC$. $AO$ ditarik, dan diperpanjang hingga memotong lingkaran yang lebih besar di $D$. Maka kita harus memiliki:
+(A) $CD=BD=O'D$
+(B) $AO=CO=OD$
+(C) $CD=CO=BD$
+(D) $CD=OD=BD$
+(E) $O'B=O'C=OD$
+% images: /uploads/diagrams/88f4ff4bf185aee3ec183f11d4f2421f.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 31](https://artofproblemsolving.com/wiki/index.php?title=1966_AHSME_Problems/Problem_31)

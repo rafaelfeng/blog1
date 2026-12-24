@@ -1,0 +1,26 @@
+% === Soal 26 | Topik: geometri | Sumber: AHSME 1978 | Tipe: mcq ===
+% \begin{tikzpicture}[scale=1.5]
+% \coordinate (A) at (4,0); \coordinate (B) at (0,3); \coordinate (C) at (0,0);
+% \coordinate (R) at (0,1.92); \coordinate (Q) at (1.44,0);
+% \draw (A)--(B)--(C)--cycle;
+% \draw (0.72,0.96) circle (1.2);
+% \draw (R)--(Q);
+% \node at (A) [above right] {$A$};
+% \node at (B) [above] {$B$};
+% \node at (C) [below left] {$C$};
+% \node at (R) [above left] {$R$};
+% \node at (Q) [above right] {$Q$};
+% \end{tikzpicture}
+
+Pada $\triangle ABC, AB = 10~ AC = 8$ dan $BC = 6$. Lingkaran $P$ adalah lingkaran berjari-jari terkecil yang melalui $C$
+dan menyinggung $AB$. Misalkan $Q$ dan $R$ berturut-turut adalah titik-titik potong, yang berbeda dari $C$, dari lingkaran $P$ dengan sisi $AC$
+dan $BC$. Panjang ruas garis $QR$ adalah
+(A) $4.75$
+(B) $4.8$
+(C) $5$
+(D) $4\sqrt{2}$
+(E) $3\sqrt{3}$
+% images: /uploads/diagrams/1b2825f9b71232f387225881dfa62c07.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 26](https://artofproblemsolving.com/wiki/index.php?title=1978_AHSME_Problems/Problem_26)

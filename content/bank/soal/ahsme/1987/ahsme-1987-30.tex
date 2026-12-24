@@ -1,0 +1,45 @@
+% ---
+% id: ahsme-1987-30
+% status: tinjau
+% sumber:
+%   label: AHSME 1987/30
+%   kompetisi: AHSME
+%   tahun: 1987
+%   nomor: '30'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_30
+%   atribusi: AHSME 1987
+%   asal: masuk/2026-12-24-ahsme-1987-ikc9/AHSME_1987.txt
+%   ditambahkan: '2026-12-24'
+% jawaban: E
+% asli: content/bank/masuk/2026-12-24-ahsme-1987-ikc9/asli/ahsme-1987-30.txt
+% ---
+\begin{problem}
+Pada gambar, $\triangle ABC$ memiliki $\angle A =45^{\circ}$ dan $\angle B =30^{\circ}$. Garis $DE$, dengan $D$ pada $AB$
+dan $\angle ADE =60^{\circ}$, membagi $\triangle ABC$ menjadi dua potong yang sama luas.
+(Catatan: gambar mungkin tidak akurat; mungkin $E$ terletak pada $CB$ bukan $AC$.)
+Perbandingan $\frac{AD}{AB}$ adalah
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\coordinate (A) at (0,0); \coordinate (B) at (10,0); \coordinate (C) at (3.66,3.66);
+\coordinate (D) at (5.3724,0); \coordinate (E) at (3.4059,3.4059);
+\draw (A)--(B)--(C)--cycle;
+\draw (D)--(E);
+\draw ($(A)+(0:1.2)$) arc (0:45:1.2);
+\draw ($(B)+(150:1.2)$) arc (150:180:1.2);
+\draw ($(D)+(120:1.0)$) arc (120:180:1.0);
+\node at (1.571,0.651) {$45^\circ$};
+\node at (8.358,0.44) {$30^\circ$};
+\node at (4.116,0.725) {$60^\circ$};
+\node at (A) [below left] {$A$};
+\node at (B) [below right] {$B$};
+\node at (C) [above] {$C$};
+\node at (D) [below] {$D$};
+\node at (E) [above left] {$E$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{1}{\sqrt{2}}$}{$\frac{2}{2+\sqrt{2}}$}{$\frac{1}{\sqrt{3}}$}{$\frac{1}{\sqrt[3]{6}}$}{$\frac{1}{\sqrt[4]{12}}$}
+\end{problem}

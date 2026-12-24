@@ -1,0 +1,20 @@
+% === Soal 15 | Topik: geometri | Sumber: AHSME 1996 | Tipe: mcq ===
+Dua sisi berhadapan dari persegi panjang masing-masing dibagi menjadi $n$ ruas kongruen, dan titik-titik ujung dari satu ruas dihubungkan ke pusat membentuk segitiga $A$. Sisi-sisi lainnya masing-masing dibagi menjadi $m$ ruas kongruen, dan titik-titik ujung dari salah satu ruas ini dihubungkan ke pusat membentuk segitiga $B$. [Lihat gambar untuk $n=5, m=7$.] Berapakah perbandingan luas segitiga $A$ terhadap luas segitiga $B$?
+
+% \begin{tikzpicture}[scale=0.8]
+% \foreach \i in {0,...,7} { \fill (\i,0) circle (2pt); \fill (\i,5) circle (2pt); }
+% \foreach \i in {1,...,4} { \fill (0,\i) circle (2pt); \fill (7,\i) circle (2pt); }
+% \draw[thick] (0,0)--(7,0)--(7,5)--(0,5)--cycle;
+% \draw (0,4)--(3.5,2.5)--(0,3); \draw (2,0)--(3.5,2.5)--(3,0);
+% \node[above right] at (2.3,0) {$B$};
+% \node[below right] at (0,3.7) {$A$};
+% \end{tikzpicture}
+(A) $1$
+(B) $m/n$
+(C) $n/m$
+(D) $2m/n$
+(E) $2n/m$
+% images: /uploads/diagrams/cecfc4f1db4849af3910ff4a6d141d0f.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 15](https://artofproblemsolving.com/wiki/index.php?title=1996_AHSME_Problems/Problem_15)

@@ -1,0 +1,465 @@
+% Judul  : AHSME 1987
+% Bundle : MAA - AMC AIME A(J)HSME USA(J)MO / AHSME
+% Set ID : ahsme-1987-4zicc7
+% Desk   : AHSME: American High School Mathematics Examination, pendahulu AMC 12 (sampai 1999).
+% Sumber : Soal & pembahasan AoPS — https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems
+% Item   : 30
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: AHSME 1987 | Tipe: mcq ===
+$(1+x^2)(1-x^3)$ sama dengan
+(A) $1 - x^5$
+(B) $1 - x^6$
+(C) $1+ x^2 -x^3$
+(D) $1+x^2-x^3-x^5$
+(E) $1+x^2-x^3-x^6$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 1](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_1)
+
+% === Soal 2 | Topik: geometri | Sumber: AHSME 1987 | Tipe: mcq ===
+Sudut segitiga dengan panjang sisi $DB=EB=1$ dipotong dari segitiga sama sisi ABC dengan panjang sisi $3$.
+Keliling segiempat yang tersisa adalah
+(A) $6$
+(B) $6\frac{1}{2}$
+(C) $7$
+(D) $7\frac{1}{2}$
+(E) $8$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 2](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_2)
+
+% === Soal 3 | Topik: teori-bilangan | Sumber: AHSME 1987 | Tipe: mcq ===
+Berapa banyak bilangan prima kurang dari $100$ yang memiliki $7$ sebagai digit satuan? (Anggap representasi basis sepuluh biasa)
+(A) $4$
+(B) $5$
+(C) $6$
+(D) $7$
+(E) $8$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 3](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_3)
+
+% === Soal 4 | Topik: aljabar | Sumber: AHSME 1987 | Tipe: mcq ===
+$\frac{2^1+2^0+2^{-1}}{2^{-2}+2^{-3}+2^{-4}}$ sama dengan
+(A) $6$
+(B) $8$
+(C) $\frac{31}{2}$
+(D) $24$
+(E) $512$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 4](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_4)
+
+% === Soal 5 | Topik: teori-bilangan | Sumber: AHSME 1987 | Tipe: mcq ===
+Seorang siswa mencatat distribusi frekuensi persentase yang tepat untuk sekumpulan pengukuran, seperti ditunjukkan di bawah.
+Namun, siswa tersebut lupa menunjukkan $N$, total banyak pengukuran. Berapakah nilai terkecil yang mungkin dari $N$?
+\[
+\begin{tabular}{c c}\text{nilai terukur}&\text{frekuensi persen}\\ \hline 0 & 12.5\\ 1 & 0\\ 2 & 50\\ 3 & 25\\ 4 & 12.5\\ \hline\ & 100\\ \end{tabular}
+\]
+(A) $5$
+(B) $8$
+(C) $16$
+(D) $25$
+(E) $50$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 5](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_5)
+
+% === Soal 6 | Topik: geometri | Sumber: AHSME 1987 | Tipe: mcq ===
+Pada $\triangle ABC$ yang ditunjukkan, $D$ adalah titik dalam sebarang, dan $x, y, z, w$ adalah besar sudut-sudut
+dalam derajat. Selesaikan $x$ dalam $y, z$ dan $w$.
+
+% \begin{tikzpicture}[scale=1.1]
+% \coordinate (A) at (0,0); \coordinate (B) at (8,0); \coordinate (C) at (1.5,5);
+% \coordinate (D) at (3.5,1.8);
+% \draw (A)--(B)--(C)--cycle;
+% \draw (A)--(D)--(B);
+% \draw ($(C)+(253.3:0.7)$) arc (253.3:322.43:0.7);
+% \draw ($(A)+(27.22:0.8)$) arc (27.22:73.3:0.8);
+% \draw ($(B)+(142.43:0.9)$) arc (142.43:158.2:0.9);
+% \draw ($(D)+(207.8:0.55)$) arc (207.8:338.2:0.55);
+% \node at (1.809,4.049) {$x$};
+% \node at (0.703,0.845) {$y$};
+% \node at (6.958,0.595) {$z$};
+% \node at (3.544,0.951) {$w$};
+% \node at (A) [below left] {$A$};
+% \node at (B) [below right] {$B$};
+% \node at (C) [above left] {$C$};
+% \node at (D) [above] {$D$};
+% \end{tikzpicture}
+(A) $w-y-z$
+(B) $w-2y-2z$
+(C) $180-w-y-z$
+(D) $2w-y-z$
+(E) $180-w+y+z$
+% images: /uploads/diagrams/576a62fbdd93c9e724ee4db71df8c87e.png
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 6](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_6)
+
+% === Soal 7 | Topik: aljabar | Sumber: AHSME 1987 | Tipe: mcq ===
+Jika $a-1=b+2=c-3=d+4$, manakah dari keempat besaran $a,b,c,d$ yang terbesar?
+(A) $a$
+(B) $b$
+(C) $c$
+(D) $d$
+(E) $\text{tidak ada yang selalu terbesar}$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 7](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_7)
+
+% === Soal 8 | Topik: geometri | Sumber: AHSME 1987 | Tipe: mcq ===
+Pada gambar, jumlah jarak $AD$ dan $BD$ adalah
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (A) at (0,0); \coordinate (B) at (13,0); \coordinate (C) at (13,4); \coordinate (D) at (10,4);
+% \draw (A)--(B)--(C)--(D);
+% \draw (12.5,0)--(12.5,0.5)--(13,0.5);
+% \draw (13,3.5)--(12.5,3.5)--(12.5,4);
+% \node at (A) [below left] {$A$};
+% \node at (B) [below right] {$B$};
+% \node at (C) [above right] {$C$};
+% \node at (D) [above left] {$D$};
+% \node at (6.5,0) [below] {$13$};
+% \node at (13,2) [right] {$4$};
+% \node at (11.5,4) [above] {$3$};
+% \end{tikzpicture}
+(A) $\text{di antara 10 dan 11}$
+(B) $12$
+(C) $\text{di antara 15 dan 16}$
+(D) $\text{di antara 16 dan 17}$
+(E) $17$
+% images: /uploads/diagrams/718ab29c0449f30db584425e5024fc11.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 8](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_8)
+
+% === Soal 9 | Topik: aljabar | Sumber: AHSME 1987 | Tipe: mcq ===
+Empat suku pertama barisan aritmetika adalah $a, x, b, 2x$. Perbandingan $a$ terhadap $b$ adalah
+(A) $\frac{1}{4}$
+(B) $\frac{1}{3}$
+(C) $\frac{1}{2}$
+(D) $\frac{2}{3}$
+(E) $2$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 9](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_9)
+
+% === Soal 10 | Topik: aljabar | Sumber: AHSME 1987 | Tipe: mcq ===
+Berapa banyak pasangan tiga berurutan $(a, b, c)$ dari bilangan real taknol yang memiliki sifat bahwa setiap bilangan adalah hasil kali dari dua lainnya?
+(A) $1$
+(B) $2$
+(C) $3$
+(D) $4$
+(E) $5$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 10](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_10)
+
+% === Soal 11 | Topik: aljabar | Sumber: AHSME 1987 | Tipe: mcq ===
+Misalkan $c$ konstanta. Persamaan simultan
+\[
+\begin{aligned}x-y = &\ 2 \\ cx+y = &\ 3 \\ \end{aligned}
+\]
+memiliki penyelesaian $(x, y)$ di dalam Kuadran I jika dan hanya jika
+(A) $c=-1$
+(B) $c>-1$
+(C) $c<\frac{3}{2}$
+(D) $0<c<\frac{3}{2}$
+(E) $-1<c<\frac{3}{2}$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 11](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_11)
+
+% === Soal 12 | Topik: kombinatorika | Sumber: AHSME 1987 | Tipe: mcq ===
+Di kantor, pada berbagai waktu sepanjang hari, bos memberikan surat kepada sekretaris untuk diketik, setiap kali meletakkan surat di atas tumpukan dalam kotak masuk sekretaris. Ketika ada waktu, sekretaris mengambil surat teratas dari tumpukan dan mengetiknya. Jika ada lima surat seluruhnya, dan bos menyerahkannya dalam urutan $1\ 2\ 3\ 4\ 5$, manakah dari berikut ini yang tidak mungkin menjadi urutan sekretaris mengetiknya?
+(A) $1\ 2\ 3\ 4\ 5$
+(B) $2\ 4\ 3\ 5\ 1$
+(C) $3\ 2\ 4\ 1\ 5$
+(D) $4\ 5\ 2\ 3\ 1$
+(E) $5\ 4\ 3\ 2\ 1$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 12](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_12)
+
+% === Soal 13 | Topik: geometri | Sumber: AHSME 1987 | Tipe: mcq ===
+Selembar kertas panjang selebar $5$ cm dibuat menjadi gulungan untuk mesin kasir dengan melilitkannya $600$ kali mengelilingi tabung karton berdiameter $2$ cm,
+membentuk gulungan berdiameter $10$ cm. Hampirilah panjang kertas dalam meters.
+(Anggap kertas membentuk $600$ lingkaran sepusat dengan diameter berjarak merata dari $2$ cm sampai $10$ cm.)
+(A) $36\pi$
+(B) $45\pi$
+(C) $60\pi$
+(D) $72\pi$
+(E) $90\pi$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 13](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_13)
+
+% === Soal 14 | Topik: aljabar | Sumber: AHSME 1987 | Tipe: mcq ===
+$ABCD$ adalah persegi dan $M$ dan $N$ berturut-turut adalah titik tengah $BC$ dan $CD$. Maka $\sin \theta=$
+
+% \begin{tikzpicture}[scale=1.2]
+% \coordinate (A) at (0,0); \coordinate (B) at (0,4); \coordinate (C) at (4,4); \coordinate (D) at (4,0);
+% \coordinate (M) at (2,4); \coordinate (N) at (4,2);
+% \draw (A)--(B)--(C)--(D)--cycle;
+% \draw (A)--(M); \draw (A)--(N);
+% \draw ($(A)+(26.565:1.2)$) arc (26.565:63.435:1.2);
+% \node at (1.131,1.131) {$\theta$};
+% \node at (A) [below left] {$A$};
+% \node at (B) [above left] {$B$};
+% \node at (C) [above right] {$C$};
+% \node at (D) [below right] {$D$};
+% \node at (M) [above] {$M$};
+% \node at (N) [right] {$N$};
+% \end{tikzpicture}
+(A) $\frac{\sqrt{5}}{5}$
+(B) $\frac{3}{5}$
+(C) $\frac{\sqrt{10}}{5}$
+(D) $\frac{4}{5}$
+(E) $\text{tidak satu pun dari pilihan ini}$
+% images: /uploads/diagrams/485b0c7ceda2a5414a318fa707fd6ccb.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 14](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_14)
+
+% === Soal 15 | Topik: aljabar | Sumber: AHSME 1987 | Tipe: mcq ===
+Jika $(x, y)$ penyelesaian dari sistem
+$xy=6$ dan $x^2y+xy^2+x+y=63$,
+tentukan $x^2+y^2$.
+(A) $13$
+(B) $\frac{1173}{32}$
+(C) $55$
+(D) $69$
+(E) $81$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 15](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_15)
+
+% === Soal 16 | Topik: teori-bilangan | Sumber: AHSME 1987 | Tipe: mcq ===
+Seorang kriptografer merancang metode berikut untuk menyandikan bilangan asli. Pertama, bilangan dinyatakan dalam basis $5$.
+Kedua, korespondensi 1-ke-1 dibuat antara digit-digit yang muncul dalam ungkapan basis $5$ dan anggota-anggota himpunan
+$\{V, W, X, Y, Z\}$. Menggunakan korespondensi ini, kriptografer mendapati bahwa tiga bilangan bulat berurutan dalam urutan
+naik disandikan berturut-turut sebagai $VYZ, VYX, VVW$. Apakah ungkapan basis $10$ untuk bilangan bulat yang disandikan sebagai $XYZ$?
+(A) $48$
+(B) $71$
+(C) $82$
+(D) $108$
+(E) $113$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 16](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_16)
+
+% === Soal 17 | Topik: kombinatorika | Sumber: AHSME 1987 | Tipe: mcq ===
+Dalam kompetisi matematika, jumlah skor Bill dan Dick sama dengan jumlah skor Ann dan Carol.
+Jika skor Bill dan Carol dipertukarkan, maka jumlah skor Ann dan Carol akan melebihi
+jumlah skor dua lainnya. Juga, skor Dick melebihi jumlah skor Bill dan Carol.
+Tentukan urutan keempat peserta menyelesaikan lomba, dari tertinggi ke terendah. Anggap semua skor tak negatif.
+(A) $\text{Dick, Ann, Carol, Bill}$
+(B) $\text{Dick, Ann, Bill, Carol}$
+(C) $\text{Dick, Carol, Bill, Ann}$
+(D) $\text{Ann, Dick, Carol, Bill}$
+(E) $\text{Ann, Dick, Bill, Carol}$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 17](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_17)
+
+% === Soal 18 | Topik: aljabar | Sumber: AHSME 1987 | Tipe: mcq ===
+Dibutuhkan $A$ buku aljabar (semuanya sama tebal) dan $H$ buku geometri (semuanya sama tebal,
+yang lebih tebal daripada buku aljabar) untuk sepenuhnya memenuhi rak tertentu.
+Juga, $S$ dari buku aljabar dan $M$ dari buku geometri akan memenuhi rak yang sama.
+Terakhir, $E$ dari buku aljabar saja akan memenuhi rak ini. Diketahui $A, H, S, M, E$ bilangan asli berbeda,
+maka $E$ adalah
+(A) $\frac{AM+SH}{M+H}$
+(B) $\frac{AM^2+SH^2}{M^2+H^2}$
+(C) $\frac{AH-SM}{M-H}$
+(D) $\frac{AM-SH}{M-H}$
+(E) $\frac{AM^2-SH^2}{M^2-H^2}$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 18](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_18)
+
+% === Soal 19 | Topik: aljabar | Sumber: AHSME 1987 | Tipe: mcq ===
+Manakah dari berikut ini yang paling dekat ke $\sqrt{65}-\sqrt{63}$?
+(A) $.12$
+(B) $.13$
+(C) $.14$
+(D) $.15$
+(E) $.16$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 19](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_19)
+
+% === Soal 20 | Topik: aljabar | Sumber: AHSME 1987 | Tipe: mcq ===
+Hitunglah
+\[
+\log_{10}(\tan 1^{\circ})+\log_{10}(\tan 2^{\circ})+\log_{10}(\tan 3^{\circ})+\cdots+\log_{10}(\tan 88^{\circ})+\log_{10}(\tan 89^{\circ}).
+\]
+(A) $0$
+(B) $\frac{1}{2}\log_{10}(\frac{\sqrt{3}}{2})$
+(C) $\frac{1}{2}\log_{10}2$
+(D) $1$
+(E) $\text{tidak satu pun dari pilihan ini}$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 20](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_20)
+
+% === Soal 21 | Topik: geometri | Sumber: AHSME 1987 | Tipe: mcq ===
+Ada dua cara alami untuk menempatkan persegi dalam segitiga siku-siku sama kaki yang diberikan.
+Jika dilakukan seperti pada Gambar 1 di bawah, maka didapati luas persegi adalah $441 \text{cm}^2$.
+Berapakah luas (dalam $\text{cm}^2$) persegi yang ditempatkan dalam $\triangle ABC$ yang sama seperti ditunjukkan pada Gambar 2 di bawah?
+
+% \begin{tikzpicture}[scale=0.85]
+% \coordinate (A) at (0,6); \coordinate (B) at (0,0); \coordinate (C) at (6,0);
+% \draw (A)--(B)--(C)--cycle;
+% \draw (0,0) rectangle (3,3);
+% \node at (A) [above] {$A$};
+% \node at (B) [below left] {$B$};
+% \node at (C) [below right] {$C$};
+% \node at (3,-1.3) {Figure 1};
+% \coordinate (A2) at (9,6); \coordinate (B2) at (9,0); \coordinate (C2) at (15,0);
+% \draw (A2)--(B2)--(C2)--cycle;
+% \draw (9,2)--(11,4)--(13,2)--(11,0)--cycle;
+% \node at (A2) [above] {$A$};
+% \node at (B2) [below left] {$B$};
+% \node at (C2) [below right] {$C$};
+% \node at (12,-1.3) {Figure 2};
+% \end{tikzpicture}
+(A) $378$
+(B) $392$
+(C) $400$
+(D) $441$
+(E) $484$
+% images: /uploads/diagrams/1279951eb871edb2b6f3489f0a7ee6b9.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 21](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_21)
+
+% === Soal 22 | Topik: geometri | Sumber: AHSME 1987 | Tipe: mcq ===
+Bola mengapung di danau ketika danau membeku. Bola diambil (tanpa memecahkan es),
+meninggalkan lubang selebar $24$ cm di atas dan sedalam $8$ cm. Berapakah jari-jari bola (dalam centimeters)?
+(A) $8$
+(B) $12$
+(C) $13$
+(D) $8\sqrt{3}$
+(E) $6\sqrt{6}$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 22](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_22)
+
+% === Soal 23 | Topik: teori-bilangan | Sumber: AHSME 1987 | Tipe: mcq ===
+Jika $p$ bilangan prima dan kedua akar dari $x^2+px-444p=0$ adalah bilangan bulat, maka
+(A) $1<p\le 11$
+(B) $11<p \le 21$
+(C) $21< p \le 31$
+(D) $31< p\le 41$
+(E) $41< p\le 51$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 23](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_23)
+
+% === Soal 24 | Topik: aljabar | Sumber: AHSME 1987 | Tipe: mcq ===
+Berapa banyak fungsi polinomial $f$ berderajat $\ge 1$ yang memenuhi
+$f(x^2)=[f(x)]^2=f(f(x))$  ?
+(A) $0$
+(B) $1$
+(C) $2$
+(D) $\text{berhingga banyak tetapi lebih dari 2}$
+(E) $\infty$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 24](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_24)
+
+% === Soal 25 | Topik: geometri | Sumber: AHSME 1987 | Tipe: mcq ===
+$ABC$ adalah segitiga: $A=(0,0), B=(36,15)$ dan kedua koordinat $C$ adalah bilangan bulat. Berapakah luas minimum yang mungkin dimiliki $\triangle ABC$?
+(A) $\frac{1}{2}$
+(B) $1$
+(C) $\frac{3}{2}$
+(D) $\frac{13}{2}$
+(E) $\text{tidak ada minimum}$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 25](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_25)
+
+% === Soal 26 | Topik: kombinatorika | Sumber: AHSME 1987 | Tipe: mcq ===
+Besaran 2,5 dibagi menjadi dua bilangan real tak negatif secara acak seragam,
+misalnya, menjadi 2,143 dan 0,357, atau menjadi $\sqrt{3}$ dan $2.5-\sqrt{3}$.
+Kemudian setiap bilangan dibulatkan ke bilangan bulat terdekatnya, misalnya, $2$ dan $0$ pada kasus pertama di atas,
+$2$ dan $1$ pada kasus kedua. Berapakah peluang bahwa kedua bilangan bulat berjumlah $3$?
+(A) $\frac{1}{4}$
+(B) $\frac{2}{5}$
+(C) $\frac{1}{2}$
+(D) $\frac{3}{5}$
+(E) $\frac{3}{4}$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 26](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_26)
+
+% === Soal 27 | Topik: geometri | Sumber: AHSME 1987 | Tipe: mcq ===
+Kubus keju $C=\{(x, y, z)| 0 \le x, y, z \le 1\}$ dipotong sepanjang bidang $x=y, y=z$ dan $z=x$. Berapa banyak potongan yang ada?
+(Tidak ada keju yang dipindahkan sampai ketiga potongan dibuat.)
+(A) $5$
+(B) $6$
+(C) $7$
+(D) $8$
+(E) $9$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 27](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_27)
+
+% === Soal 28 | Topik: aljabar | Sumber: AHSME 1987 | Tipe: mcq ===
+Misalkan $a, b, c, d$ bilangan real. Misalkan semua akar dari $z^4+az^3+bz^2+cz+d=0$ adalah bilangan kompleks yang terletak pada lingkaran
+pada bidang kompleks berpusat di $0+0i$ dan berjari-jari $1$. Jumlah kebalikan dari akar-akarnya pastilah
+(A) $a$
+(B) $b$
+(C) $c$
+(D) $-a$
+(E) $-b$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 28](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_28)
+
+% === Soal 29 | Topik: aljabar | Sumber: AHSME 1987 | Tipe: mcq ===
+Perhatikan barisan bilangan yang didefinisikan secara rekursif oleh $t_1=1$ dan untuk $n>1$ oleh $t_n=1+t_{(n/2)}$ ketika $n$ genap
+dan oleh $t_n=\frac{1}{t_{(n-1)}}$ ketika $n$ ganjil. Diketahui $t_n=\frac{19}{87}$, jumlah digit-digit dari $n$ adalah
+(A) $15$
+(B) $17$
+(C) $19$
+(D) $21$
+(E) $23$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 29](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_29)
+
+% === Soal 30 | Topik: geometri | Sumber: AHSME 1987 | Tipe: mcq ===
+Pada gambar, $\triangle ABC$ memiliki $\angle A =45^{\circ}$ dan $\angle B =30^{\circ}$. Garis $DE$, dengan $D$ pada $AB$
+dan $\angle ADE =60^{\circ}$, membagi $\triangle ABC$ menjadi dua potong yang sama luas.
+(Catatan: gambar mungkin tidak akurat; mungkin $E$ terletak pada $CB$ bukan $AC$.)
+Perbandingan $\frac{AD}{AB}$ adalah
+
+% \begin{tikzpicture}[scale=1.1]
+% \coordinate (A) at (0,0); \coordinate (B) at (10,0); \coordinate (C) at (3.66,3.66);
+% \coordinate (D) at (5.3724,0); \coordinate (E) at (3.4059,3.4059);
+% \draw (A)--(B)--(C)--cycle;
+% \draw (D)--(E);
+% \draw ($(A)+(0:1.2)$) arc (0:45:1.2);
+% \draw ($(B)+(150:1.2)$) arc (150:180:1.2);
+% \draw ($(D)+(120:1.0)$) arc (120:180:1.0);
+% \node at (1.571,0.651) {$45^\circ$};
+% \node at (8.358,0.44) {$30^\circ$};
+% \node at (4.116,0.725) {$60^\circ$};
+% \node at (A) [below left] {$A$};
+% \node at (B) [below right] {$B$};
+% \node at (C) [above] {$C$};
+% \node at (D) [below] {$D$};
+% \node at (E) [above left] {$E$};
+% \end{tikzpicture}
+(A) $\frac{1}{\sqrt{2}}$
+(B) $\frac{2}{2+\sqrt{2}}$
+(C) $\frac{1}{\sqrt{3}}$
+(D) $\frac{1}{\sqrt[3]{6}}$
+(E) $\frac{1}{\sqrt[4]{12}}$
+% images: /uploads/diagrams/688474c1d3d2cd4e4e2bd151b3414db1.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 30](https://artofproblemsolving.com/wiki/index.php?title=1987_AHSME_Problems/Problem_30)

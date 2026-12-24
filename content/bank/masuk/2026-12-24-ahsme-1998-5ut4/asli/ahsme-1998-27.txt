@@ -1,0 +1,32 @@
+% === Soal 27 | Topik: geometri | Sumber: AHSME 1998 | Tipe: mcq ===
+Kubus $9 \times 9 \times 9$ tersusun dari dua puluh tujuh kubus $3 \times 3 \times 3$. Kubus besar `diterowongi' sebagai berikut: Pertama enam kubus $3 \times 3 \times 3$ yang membentuk pusat setiap sisi serta kubus pusat $3 \times 3 \times 3$ dihilangkan seperti ditunjukkan. Kedua, masing-masing dari dua puluh kubus $3 \times 3 \times 3$ yang tersisa dikurangi dengan cara yang sama. Yakni, kubus satuan pusat sisi serta setiap kubus pusat dihilangkan. Luas permukaan bangun akhir adalah
+
+% \begin{tikzpicture}[scale=1.2]
+% \fill[gray!70] (1,1) rectangle (2,2);
+% \draw[line width=0.8pt] (0,0) grid (3,3);
+% \fill[gray!70] (1.267,3.2)--(2.267,3.2)--(2.533,3.4)--(1.533,3.4)--cycle;
+% \foreach \k in {0,1,2,3} {
+%     \draw[line width=0.8pt] (\k,3)--(\k+0.8,3.6);
+% }
+% \draw[line width=0.8pt] (0,3)--(3,3);
+% \draw[line width=0.8pt] (0.267,3.2)--(3.267,3.2);
+% \draw[line width=0.8pt] (0.533,3.4)--(3.533,3.4);
+% \draw[line width=0.8pt] (0.8,3.6)--(3.8,3.6);
+% \fill[gray!70] (3.267,1.2)--(3.267,2.2)--(3.533,2.4)--(3.533,1.4)--cycle;
+% \foreach \j in {0,1,2,3} {
+%     \draw[line width=0.8pt] (3,\j)--(3.8,\j+0.6);
+% }
+% \draw[line width=0.8pt] (3,0)--(3,3);
+% \draw[line width=0.8pt] (3.267,0.2)--(3.267,3.2);
+% \draw[line width=0.8pt] (3.533,0.4)--(3.533,3.4);
+% \draw[line width=0.8pt] (3.8,0.6)--(3.8,3.6);
+% \end{tikzpicture}
+(A) $384$
+(B) $729$
+(C) $864$
+(D) $1024$
+(E) $1056$
+% images: /uploads/diagrams/91e42752fcf7e19e5135a3145185af1e.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 27](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_27)

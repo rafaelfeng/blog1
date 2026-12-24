@@ -1,0 +1,443 @@
+% Judul  : AHSME 1985
+% Bundle : MAA - AMC AIME A(J)HSME USA(J)MO / AHSME
+% Set ID : ahsme-1985-jtupmu
+% Desk   : AHSME: American High School Mathematics Examination, pendahulu AMC 12 (sampai 1999).
+% Sumber : Soal & pembahasan AoPS — https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems
+% Item   : 30
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: AHSME 1985 | Tipe: mcq ===
+Jika $ 2x+1=8 $, maka $ 4x+1= $
+(A) $15$
+(B) $16$
+(C) $17$
+(D) $18$
+(E) $19$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 1](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_1)
+
+% === Soal 2 | Topik: geometri | Sumber: AHSME 1985 | Tipe: mcq ===
+Dalam permainan arkade, "monster" adalah juring berbayang dari lingkaran berjari-jari $1$ cm, seperti ditunjukkan pada gambar. Potongan yang hilang (mulut) memiliki sudut pusat $60^\circ$. Berapakah keliling monster dalam cm?
+
+% \begin{tikzpicture}[scale=2.5]
+% \filldraw[fill=yellow,draw=black] ({cos(30)},{sin(30)}) arc (30:330:1)--(0,0)--cycle;
+% \node at ({sqrt(3)/4},{1/4}) [above left] {1};
+% \node at (1,0) {$60^\circ$};
+% \end{tikzpicture}
+(A) $\pi+2$
+(B) $2\pi$
+(C) $\frac{5}{3}\pi$
+(D) $\frac{5}{6}\pi+2$
+(E) $\frac{5}{3}\pi+2$
+% images: /uploads/diagrams/dbf4a1e0a69910b44062c90bbc61439f.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 2](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_2)
+
+% === Soal 3 | Topik: geometri | Sumber: AHSME 1985 | Tipe: mcq ===
+Pada $\triangle ABC$ siku-siku dengan sisi siku-siku $5$ dan $12$, busur-busur lingkaran digambar, satu berpusat $A$ dengan jari-jari $12$, yang lain berpusat $B$ dengan jari-jari $5$. Keduanya memotong sisi miring di $M$ dan $N$. Maka $MN$ panjangnya
+
+% \begin{tikzpicture}[scale=0.5]
+% \coordinate (A) at (0,0); \coordinate (B) at (12,5); \coordinate (C) at (12,0);
+% \coordinate (M) at (11.0769,4.6154); \coordinate (N) at (7.3846,3.0769);
+% \draw[line width=0.7pt] (A)--(B)--(C)--cycle;
+% \draw[line width=0.7pt] (12,0) arc (0:22.62:12);
+% \draw[line width=0.7pt] (7.3846,3.0769) arc (202.62:270:5);
+% \node at (A) [left] {$A$};
+% \node at (B) [above right] {$B$};
+% \node at (C) [below right] {$C$};
+% \node at (M) [above left] {$M$};
+% \node at (N) [above left] {$N$};
+% \node at (6,0) [below] {$12$};
+% \node at (12,2.5) [right] {$5$};
+% \end{tikzpicture}
+(A) $2$
+(B) $\frac{13}{5}$
+(C) $3$
+(D) $4$
+(E) $\frac{24}{5}$
+% images: /uploads/diagrams/f260934ce9da8da5a6b791fa60a04cb7.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 3](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_3)
+
+% === Soal 4 | Topik: teori-bilangan | Sumber: AHSME 1985 | Tipe: mcq ===
+Kantung besar berisi koin penny, dime, dan quarter. Banyak dime dua kali banyak penny dan banyak quarter tiga kali banyak dime. Jumlah uang yang mungkin ada di kantung adalah
+(A) $\$306$
+(B) $\$333$
+(C) $\$342$
+(D) $\$348$
+(E) $\$360$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 4](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_4)
+
+% === Soal 5 | Topik: aljabar | Sumber: AHSME 1985 | Tipe: mcq ===
+Suku-suku manakah yang harus dihapus dari jumlah
+
+\[\frac{1}{2}+\frac{1}{4}+\frac{1}{6}+\frac{1}{8}+\frac{1}{10}+\frac{1}{12}\]
+
+jika jumlah suku-suku yang tersisa harus sama dengan $1$?
+(A) $\frac{1}{4}\text{ dan }\frac{1}{8}$
+(B) $\frac{1}{4}\text{ dan }\frac{1}{12}$
+(C) $\frac{1}{8}\text{ dan }\frac{1}{12}$
+(D) $\frac{1}{6}\text{ dan }\frac{1}{10}$
+(E) $\frac{1}{8}\text{ dan }\frac{1}{10}$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 5](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_5)
+
+% === Soal 6 | Topik: aljabar | Sumber: AHSME 1985 | Tipe: mcq ===
+Satu siswa di kelas yang terdiri dari anak laki-laki dan perempuan dipilih untuk mewakili kelas. Setiap siswa berpeluang sama untuk dipilih dan peluang bahwa anak laki-laki terpilih adalah $\frac{2}{3}$ dari peluang bahwa anak perempuan terpilih. Perbandingan banyak anak laki-laki terhadap total banyak anak laki-laki dan perempuan adalah
+(A) $\frac{1}{3}$
+(B) $\frac{2}{5}$
+(C) $\frac{1}{2}$
+(D) $\frac{3}{5}$
+(E) $\frac{2}{3}$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 6](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_6)
+
+% === Soal 7 | Topik: aljabar | Sumber: AHSME 1985 | Tipe: mcq ===
+Dalam beberapa bahasa komputer (seperti APL), ketika tidak ada tanda kurung dalam ungkapan aljabar, operasi-operasi dikelompokkan dari kanan ke kiri. Jadi, $a \times b - c$ dalam bahasa-bahasa tersebut berarti sama dengan $a(b-c)$ dalam notasi aljabar biasa. Jika $a\div b-c+d$ dievaluasi dalam bahasa semacam itu, hasilnya dalam notasi aljabar biasa adalah
+(A) $\frac{a}{b}-c+d$
+(B) $\frac{a}{b}-c-d$
+(C) $\frac{d+c-b}{a}$
+(D) $\frac{a}{b-c+d}$
+(E) $\frac{a}{b-c-d}$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 7](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_7)
+
+% === Soal 8 | Topik: aljabar | Sumber: AHSME 1985 | Tipe: mcq ===
+Misalkan $a,a',b,b'$ bilangan real dengan $a$ dan $a'$ taknol. Penyelesaian dari $ax+b=0$ kurang dari penyelesaian dari $a'x+b'=0$ jika dan hanya jika
+(A) $a'b < ab'$
+(B) $ab' < a'b$
+(C) $ab < a'b'$
+(D) $\frac{b}{a} < \frac{b'}{a'}$
+(E) $\frac{b'}{a'} < \frac{b}{a}$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 8](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_8)
+
+% === Soal 9 | Topik: teori-bilangan | Sumber: AHSME 1985 | Tipe: mcq ===
+Bilangan asli ganjil $1, 3, 5, 7, \ldots$, disusun ke lima kolom melanjutkan pola yang ditunjukkan di kanan. Dihitung dari kiri, kolom tempat $1985$ muncul adalah yang
+
+% \begin{tikzpicture}[scale=0.8]
+% \node at (2,0) {1}; \node at (4,0) {3}; \node at (6,0) {5}; \node at (8,0) {7};
+% \node at (0,-1) {15}; \node at (2,-1) {13}; \node at (4,-1) {11}; \node at (6,-1) {9};
+% \node at (2,-2) {17}; \node at (4,-2) {19}; \node at (6,-2) {21}; \node at (8,-2) {23};
+% \node at (0,-3) {31}; \node at (2,-3) {29}; \node at (4,-3) {27}; \node at (6,-3) {25};
+% \node at (2,-4) {33}; \node at (4,-4) {35}; \node at (6,-4) {37}; \node at (8,-4) {39};
+% \node at (0,-5) {47}; \node at (2,-5) {45}; \node at (4,-5) {43}; \node at (6,-5) {41};
+% \node at (2,-6) {49}; \node at (4,-6) {51}; \node at (6,-6) {53}; \node at (8,-6) {55};
+% \fill (0,-7) circle (1.5pt); \fill (0,-9) circle (1.5pt);
+% \fill (8,-8) circle (1.5pt); \fill (8,-10) circle (1.5pt);
+% \foreach \j in {1,2,3} {\foreach \i in {-10,-9,-8,-7} {\fill (2*\j,\i) circle (1.5pt);}}
+% \end{tikzpicture}
+(A) $\text{pertama}$
+(B) $\text{kedua}$
+(C) $\text{ketiga}$
+(D) $\text{keempat}$
+(E) $\text{kelima}$
+% images: /uploads/diagrams/077427e79e4994093bb4205ed985bcdd.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 9](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_9)
+
+% === Soal 10 | Topik: aljabar | Sumber: AHSME 1985 | Tipe: mcq ===
+Lingkaran sebarang dapat memotong grafik $y = \sin x$ di
+(A) $\text{paling banyak }2\text{ titik}$
+(B) $\text{paling banyak }4\text{ titik}$
+(C) $\text{paling banyak }6\text{ titik}$
+(D) $\text{paling banyak }8\text{ titik}$
+(E) $\text{lebih dari }16\text{ titik}$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 10](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_10)
+
+% === Soal 11 | Topik: kombinatorika | Sumber: AHSME 1985 | Tipe: mcq ===
+Berapa banyak susunan ulang yang dapat dibedakan dari huruf-huruf dalam $CONTEST$ yang kedua vokalnya di depan? (Misalnya, $OETCNST$ adalah salah satu susunan semacam itu, tetapi $OTETSNC$ bukan.)
+(A) $60$
+(B) $120$
+(C) $240$
+(D) $720$
+(E) $2520$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 11](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_11)
+
+% === Soal 12 | Topik: teori-bilangan | Sumber: AHSME 1985 | Tipe: mcq ===
+Misalkan $p$, $q$ dan $r$ bilangan prima berbeda, dengan $1$ tidak dianggap prima. Manakah dari berikut ini kubus sempurna positif terkecil yang memiliki $n = pq^2r^4$ sebagai pembagi?
+(A) $p^8q^8r^8$
+(B) $\left(pq^2r^2\right)^3$
+(C) $\left(p^2q^2r^2\right)^3$
+(D) $\left(pqr^2\right)^3$
+(E) $4p^3q^3r^3$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 12](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_12)
+
+% === Soal 13 | Topik: geometri | Sumber: AHSME 1985 | Tipe: mcq ===
+Pasak-pasak ditancapkan pada papan yang berjarak $1$ satuan baik horizontal maupun vertikal. Karet gelang direntangkan melingkupi $4$ pasak seperti ditunjukkan pada gambar, membentuk segiempat. Luasnya dalam satuan persegi adalah
+
+% \begin{tikzpicture}[scale=1.2]
+% \foreach \i in {0,...,4} {\foreach \j in {0,...,3} {\fill (\i,\j) circle (1.5pt);}}
+% \draw[line width=0.7pt] (0,1)--(1,3)--(4,1)--(3,0)--cycle;
+% \end{tikzpicture}
+(A) $4$
+(B) $4.5$
+(C) $5$
+(D) $5.5$
+(E) $6$
+% images: /uploads/diagrams/e7e2af0287301f7f54902d65f23bf4b4.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 13](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_13)
+
+% === Soal 14 | Topik: geometri | Sumber: AHSME 1985 | Tipe: mcq ===
+Tepat tiga dari sudut-sudut dalam poligon cembung tumpul. Berapakah banyak sisi maksimum dari poligon semacam itu?
+(A) $4$
+(B) $5$
+(C) $6$
+(D) $7$
+(E) $8$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 14](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_14)
+
+% === Soal 15 | Topik: aljabar | Sumber: AHSME 1985 | Tipe: mcq ===
+Jika $a$ dan $b$ bilangan positif sehingga $a^b = b^a$ dan $b = 9a$, maka nilai $a$ adalah
+(A) $9$
+(B) $\frac{1}{9}$
+(C) $\sqrt[9]{9}$
+(D) $\sqrt[3]{9}$
+(E) $\sqrt[4]{3}$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 15](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_15)
+
+% === Soal 16 | Topik: aljabar | Sumber: AHSME 1985 | Tipe: mcq ===
+Jika $ A = 20 ^\circ$ dan $ B = 25 ^\circ$, maka nilai dari $\left(1+\tan A\right)\left(1+\tan B\right)$ adalah
+(A) $\sqrt{3}$
+(B) $2$
+(C) $1+\sqrt{2}$
+(D) $2\left(\tan A+\tan B\right)$
+(E) $\text{tidak satu pun dari pilihan ini}$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 16](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_16)
+
+% === Soal 17 | Topik: geometri | Sumber: AHSME 1985 | Tipe: mcq ===
+Diagonal $DB$ dari persegi panjang $ABCD$ dibagi menjadi tiga ruas yang panjangnya $1$ oleh garis sejajar $L$ dan $L'$ yang melalui $A$ dan $C$ dan tegak lurus $DB$. Luas $ABCD$, dibulatkan ke satu tempat desimal, adalah
+
+% \begin{tikzpicture}[scale=2]
+% \coordinate (D) at (0,0); \coordinate (A) at (0,{sqrt(3)}); \coordinate (B) at ({sqrt(6)},{sqrt(3)}); \coordinate (C) at ({sqrt(6)},0);
+% \coordinate (F) at ({sqrt(6)/3},{sqrt(3)/3}); \coordinate (E) at ({2*sqrt(6)/3},{2*sqrt(3)/3});
+% \coordinate (N1) at (-0.099,3.604);
+% \draw[line width=0.7pt] (B)--(C)--(D)--(A)--(B)--(D);
+% \begin{scope}
+% \clip (-0.283,-0.283) rectangle (2.732,2.015);
+% \draw[line width=0.7pt] (-0.9155,3.0269)--(2.5485,-1.8721);
+% \draw[line width=0.7pt] (-0.099,3.604)--(3.365,-1.295);
+% \end{scope}
+% \tkzMarkRightAngle(A,F,B)
+% \tkzMarkRightAngle(N1,E,B)
+% \node at (A) [above right] {A};
+% \node at (B) [above right] {B};
+% \node at (C) [right] {C};
+% \node at (D) [left] {D};
+% \node at (1.2247,0) [below left] {$L$};
+% \node at (C) [below left] {$L^\prime$};
+% \node at (0.4082,0.2887) [above left] {1};
+% \node at (1.2247,0.866) [below right] {1};
+% \node at (2.0408,1.4434) [below right] {1};
+% \end{tikzpicture}
+(A) $4.1$
+(B) $4.2$
+(C) $4.3$
+(D) $4.4$
+(E) $4.5$
+% images: /uploads/diagrams/a0f79db4bd9dc57904da1a0df6224d48.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 17](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_17)
+
+% === Soal 18 | Topik: teori-bilangan | Sumber: AHSME 1985 | Tipe: mcq ===
+Enam kantung kelereng berturut-turut memuat $18$, $19$, $21$, $23$, $25$ dan $34$ kelereng. Satu kantung hanya memuat kelereng yang sompel. $5$ kantung lainnya tidak memuat kelereng sompel. Jane mengambil tiga kantung dan George mengambil dua dari yang lain. Hanya kantung berisi kelereng sompel yang tersisa. Jika Jane mendapat kelereng dua kali lebih banyak daripada George, berapa banyak kelereng sompel?
+(A) $18$
+(B) $19$
+(C) $21$
+(D) $23$
+(E) $25$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 18](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_18)
+
+% === Soal 19 | Topik: geometri | Sumber: AHSME 1985 | Tipe: mcq ===
+Perhatikan grafik $y = Ax^2$ dan $y^2+3 = x^2+4y$, dengan $A$ konstanta positif dan $x$ dan $y$ variabel real. Di berapa banyak titik kedua grafik berpotongan?
+(A) $\text{tepat }4$
+(B) $\text{tepat }2$
+(C) $\text{paling sedikit }1,\text{ tetapi banyaknya bervariasi untuk nilai positif }A\text{ yang berbeda}$
+(D) $0\text{ untuk paling sedikit satu nilai positif }A$
+(E) $\text{tidak satu pun dari pilihan ini}$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 19](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_19)
+
+% === Soal 20 | Topik: geometri | Sumber: AHSME 1985 | Tipe: mcq ===
+Kubus kayu dengan rusuk yang panjangnya $n$ satuan (dengan $n$ bilangan bulat $>2$) dicat hitam seluruhnya. Dengan irisan sejajar sisi-sisinya, kubus dipotong menjadi $n^3$ kubus kecil yang masing-masing rusuknya bersatuan panjang. Jika banyak kubus kecil dengan tepat satu sisi dicat hitam sama dengan banyak kubus kecil yang sepenuhnya bebas cat, berapakah $n$?
+(A) $5$
+(B) $6$
+(C) $7$
+(D) $8$
+(E) $\text{tidak satu pun dari pilihan ini}$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 20](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_20)
+
+% === Soal 21 | Topik: teori-bilangan | Sumber: AHSME 1985 | Tipe: mcq ===
+Berapa banyak bilangan bulat $x$ yang memenuhi persamaan \[\left(x^2-x-1\right)^{x+2} = 1?\]
+(A) $2$
+(B) $3$
+(C) $4$
+(D) $5$
+(E) $\text{tidak satu pun dari pilihan ini}$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 21](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_21)
+
+% === Soal 22 | Topik: geometri | Sumber: AHSME 1985 | Tipe: mcq ===
+Pada lingkaran berpusat $O$, $AD$ adalah diameter, $ABC$ adalah tali busur, $BO = 5$ dan $\angle ABO = \ \stackrel{\frown}{CD} \ = 60^{\circ}$. Maka panjang $BC$ adalah
+
+% \begin{tikzpicture}[scale=3]
+% \coordinate (O) at (0,0);
+% \coordinate (A) at (0.8192,0.5736); \coordinate (C) at (-0.9063,0.4226); \coordinate (D) at (-0.8192,-0.5736);
+% \coordinate (B) at (-0.3312,0.473);
+% \draw[line width=0.7pt] (C)--(A)--(D);
+% \draw[line width=0.7pt] (B)--(O);
+% \draw[line width=0.7pt] (O) circle (1);
+% \node at (A) [above right] {$A$};
+% \node at (B) [above left] {$B$};
+% \node at (C) [above left] {$C$};
+% \node at (D) [below left] {$D$};
+% \node at (O) [below right] {$O$};
+% \node at (-0.1656,0.2365) [below left] {$5$};
+% \node at (-0.9962,-0.0872) [left] {$60^\circ$};
+% \node at (-0.2859,0.4519) [below right] {$60^\circ$};
+% \end{tikzpicture}
+(A) $3$
+(B) $3+\sqrt{3}$
+(C) $5-\frac{\sqrt{3}}{2}$
+(D) $5$
+(E) $\text{tidak satu pun dari di atas}$
+% images: /uploads/diagrams/de83b8829edd40c6825429adec1122b4.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 22](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_22)
+
+% === Soal 23 | Topik: aljabar | Sumber: AHSME 1985 | Tipe: mcq ===
+Jika \[x = \frac{-1+i\sqrt{3}}{2} \qquad\text{dan}\qquad y = \frac{-1-i\sqrt{3}}{2},\] dengan $i^2 = -1$, maka manakah dari berikut ini yang tidak benar?
+(A) $x^5+y^5 = -1$
+(B) $x^7+y^7 = -1$
+(C) $x^9+y^9 = -1$
+(D) $x^{11}+y^{11} = -1$
+(E) $x^{13}+y^{13} = -1$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 23](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_23)
+
+% === Soal 24 | Topik: kombinatorika | Sumber: AHSME 1985 | Tipe: mcq ===
+Digit taknol dipilih sedemikian rupa sehingga peluang terpilihnya digit $d$ adalah $\log_{10}{(d+1)}-\log_{10}{d}$. Peluang bahwa digit $2$ terpilih tepat $1/2$ dari peluang bahwa digit yang terpilih berada dalam himpunan
+(A) $\{2,3\}$
+(B) $\{3,4\}$
+(C) $\{4,5,6,7,8\}$
+(D) $\{5,6,7,8,9\}$
+(E) $\{4,5,6,7,8,9\}$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 24](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_24)
+
+% === Soal 25 | Topik: aljabar | Sumber: AHSME 1985 | Tipe: mcq ===
+Volume balok tertentu adalah $8$ cm$^3$, total luas permukaannya adalah $32$ cm$^2$, dan ketiga dimensinya membentuk barisan geometri. Jumlah panjang dalam cm dari semua rusuk balok ini adalah
+(A) $28$
+(B) $32$
+(C) $36$
+(D) $40$
+(E) $44$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 25](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_25)
+
+% === Soal 26 | Topik: teori-bilangan | Sumber: AHSME 1985 | Tipe: mcq ===
+Tentukan bilangan asli terkecil $n$ sehingga $\frac{n-13}{5n+6}$ adalah pecahan taknol yang dapat disederhanakan.
+(A) $45$
+(B) $68$
+(C) $155$
+(D) $226$
+(E) $\text{tidak satu pun dari pilihan ini}$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 26](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_26)
+
+% === Soal 27 | Topik: aljabar | Sumber: AHSME 1985 | Tipe: mcq ===
+Perhatikan barisan $x_1,x_2,x_3,\dotsc$ yang didefinisikan oleh:
+\begin{align*}&x_1 = \sqrt[3]{3}, \\ &x_2 = \left(\sqrt[3]{3}\right)^{\sqrt[3]{3}},\end{align*}
+dan secara umum
+\[x_n = \left(x_{n-1}\right)^{\sqrt[3]{3}} \text{ untuk } n > 1.\]
+
+Berapakah nilai terkecil dari $n$ sehingga $x_n$ bilangan bulat?
+(A) $2$
+(B) $3$
+(C) $4$
+(D) $9$
+(E) $27$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 27](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_27)
+
+% === Soal 28 | Topik: geometri | Sumber: AHSME 1985 | Tipe: mcq ===
+Pada $\triangle ABC$, diketahui $\angle C = 3\angle A$, $a = 27$ dan $c = 48$. Berapakah $b$?
+
+% \begin{tikzpicture}[scale=0.85]
+% \coordinate (A) at (0,0); \coordinate (B) at (14,0); \coordinate (C) at (10,6);
+% \draw[line width=0.7pt] (A)--(B)--(C)--cycle;
+% \node at (A) [below left] {$A$};
+% \node at (B) [below right] {$B$};
+% \node at (C) [above] {$C$};
+% \node at (12,3) [above right] {$a$};
+% \node at (5,3) [above left] {$b$};
+% \node at (7,0) [below] {$c$};
+% \end{tikzpicture}
+(A) $33$
+(B) $35$
+(C) $37$
+(D) $39$
+(E) $\text{tidak ditentukan secara tunggal}$
+% images: /uploads/diagrams/0d4f50151970f296315d4a866cca1f17.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 28](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_28)
+
+% === Soal 29 | Topik: teori-bilangan | Sumber: AHSME 1985 | Tipe: mcq ===
+Dalam representasi basis $10$nya, bilangan bulat $a$ terdiri dari rangkaian $1985$ angka delapan dan bilangan bulat $b$ terdiri dari rangkaian $1985$ angka lima. Berapakah jumlah digit-digit dari representasi basis $10$ dari bilangan bulat $9ab$?
+(A) $15880$
+(B) $17856$
+(C) $17865$
+(D) $17874$
+(E) $19851$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 29](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_29)
+
+% === Soal 30 | Topik: aljabar | Sumber: AHSME 1985 | Tipe: mcq ===
+Misalkan $\left\lfloor x\right\rfloor$ adalah bilangan bulat terbesar yang kurang dari atau sama dengan $x$. Maka banyak penyelesaian real dari $4x^2-40\left\lfloor x\right\rfloor+51 = 0$ adalah
+(A) $0$
+(B) $1$
+(C) $2$
+(D) $3$
+(E) $4$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 30](https://artofproblemsolving.com/wiki/index.php?title=1985_AHSME_Problems/Problem_30)

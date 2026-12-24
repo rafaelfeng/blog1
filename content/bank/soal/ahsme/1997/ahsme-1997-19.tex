@@ -1,0 +1,34 @@
+% ---
+% id: ahsme-1997-19
+% status: tinjau
+% sumber:
+%   label: AHSME 1997/19
+%   kompetisi: AHSME
+%   tahun: 1997
+%   nomor: '19'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_19
+%   atribusi: AHSME 1997
+%   asal: masuk/2026-12-24-ahsme-1997-li3u/AHSME_1997.txt
+%   ditambahkan: '2026-12-24'
+% jawaban: D
+% asli: content/bank/masuk/2026-12-24-ahsme-1997-li3u/asli/ahsme-1997-19.txt
+% ---
+\begin{problem}
+Lingkaran berpusat $O$ menyinggung sumbu-sumbu koordinat dan sisi miring segitiga $ 30^\circ $-$ 60^\circ $-$ 90^\circ $ $ABC$ seperti ditunjukkan, dengan $AB=1$. Sampai seperseratus terdekat, berapakah jari-jari lingkaran?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\foreach \p in {(0,0),(1,0),(0,{sqrt(3)}),(2.33,2.33)} { \fill \p circle (2pt); }
+\node[below left] at (0,0) {$A$}; \node[below right] at (1,0) {$B$};
+\node[left] at (0,{sqrt(3)}) {$C$}; \node[above left] at (2.33,2.33) {$O$};
+\node[below] at (0.5,0) {$1$}; \node at (0.72,0.12) {$60^\circ$};
+\draw[thick] (3,0)--(0,0)--(0,3);
+\draw[thick] (1,0)--(0,{sqrt(3)});
+\draw[thick] ({2.33+2.33*cos(163)},{2.33+2.33*sin(163)}) arc (163:288.5:2.33);
+\end{tikzpicture}
+\end{center}
+
+\choices{$2.18$}{$2.24$}{$2.31$}{$2.37$}{$2.41$}
+\end{problem}

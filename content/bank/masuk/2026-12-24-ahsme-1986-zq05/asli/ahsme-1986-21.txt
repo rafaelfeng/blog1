@@ -1,0 +1,28 @@
+% === Soal 21 | Topik: aljabar | Sumber: AHSME 1986 | Tipe: mcq ===
+Pada konfigurasi di bawah, $\theta$ diukur dalam radian, $C$ adalah pusat lingkaran,
+$BCD$ dan $ACE$ adalah ruas garis, dan $AB$ menyinggung lingkaran di $A$.
+
+% \begin{tikzpicture}[scale=1.4]
+% \fill[gray!50] (0,0)--(0.9848,0.1736) arc (10:90:1)--cycle;
+% \fill[gray!50] (-0.9848,-0.1736) arc (190:270:1)--(-5.6713,-1)--cycle;
+% \draw[line width=0.8pt] (0,0) circle (1);
+% \draw[line width=0.8pt] (0,-1)--(-5.6713,-1)--(0.9848,0.1736);
+% \draw[line width=0.8pt] (0,-1)--(0,1);
+% \node[below] at (0,-1) {$A$};
+% \node[left] at (-5.6713,-1) {$B$};
+% \node[below right] at (0,0) {$C$};
+% \node[below left] at (0,0) {$\theta$};
+% \node[above right] at (0.9848,0.1736) {$D$};
+% \node[above] at (0,1) {$E$};
+% \end{tikzpicture}
+
+Syarat perlu dan cukup untuk kesamaan kedua luas berbayang, dengan $0 < \theta < \frac{\pi}{2}$, adalah
+(A) $\tan \theta = \theta$
+(B) $\tan \theta = 2\theta$
+(C) $\tan\theta = 4\theta$
+(D) $\tan 2\theta =\theta$
+(E) $\tan\frac{\theta}{2}=\theta$
+% images: /uploads/diagrams/669e314163fc57cd7205d897e79197a2.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 21](https://artofproblemsolving.com/wiki/index.php?title=1986_AHSME_Problems/Problem_21)

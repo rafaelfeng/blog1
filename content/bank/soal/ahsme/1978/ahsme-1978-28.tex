@@ -1,0 +1,39 @@
+% ---
+% id: ahsme-1978-28
+% status: tinjau
+% sumber:
+%   label: AHSME 1978/28
+%   kompetisi: AHSME
+%   tahun: 1978
+%   nomor: '28'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1978_AHSME_Problems/Problem_28
+%   atribusi: AHSME 1978
+%   asal: masuk/2026-12-24-ahsme-1978-4tde/AHSME_1978.txt
+%   ditambahkan: '2026-12-24'
+% jawaban: E
+% asli: content/bank/masuk/2026-12-24-ahsme-1978-4tde/asli/ahsme-1978-28.txt
+% ---
+\begin{problem}
+\begin{center}
+\begin{tikzpicture}[scale=5]
+\coordinate (A1) at (0,0); \coordinate (A2) at (1,0); \coordinate (A3) at (0.5,{sqrt(3)/2});
+\coordinate (A4) at (0.5,0); \coordinate (A5) at (0.75,{sqrt(3)/4}); \coordinate (A6) at (0.5,{sqrt(3)/4});
+\draw (A1)--(A2)--(A3)--cycle;
+\draw (A4)--(A6)--(A3);
+\draw (A6)--(A5)--(A4);
+\node at (A1) [above right] {$A_1$};
+\node at (A2) [above right] {$A_2$};
+\node at (A3) [above] {$A_3$};
+\node at (A4) [below] {$A_4$};
+\node at (A6) [left] {$A_6$};
+\node at (A5) [above right] {$A_5$};
+\end{tikzpicture}
+\end{center}
+
+Jika $\triangle A_1A_2A_3$ sama sisi dan $A_{n+3}$ adalah titik tengah ruas garis $A_nA_{n+1}$ untuk semua bilangan asli $n$,
+maka besar $\measuredangle A_{44}A_{45}A_{43}$ sama dengan
+
+\choices{$30^\circ$}{$45^\circ$}{$60^\circ$}{$90^\circ$}{$120^\circ$}
+\end{problem}

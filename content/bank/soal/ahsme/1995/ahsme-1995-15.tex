@@ -1,0 +1,32 @@
+% ---
+% id: ahsme-1995-15
+% status: tinjau
+% sumber:
+%   label: AHSME 1995/15
+%   kompetisi: AHSME
+%   tahun: 1995
+%   nomor: '15'
+%   negara: Amerika Serikat
+%   bidang: tb
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1995_AHSME_Problems/Problem_15
+%   atribusi: AHSME 1995
+%   asal: masuk/2026-12-24-ahsme-1995-zggl/AHSME_1995.txt
+%   ditambahkan: '2026-12-24'
+% jawaban: D
+% asli: content/bank/masuk/2026-12-24-ahsme-1995-zggl/asli/ahsme-1995-15.txt
+% ---
+\begin{problem}
+Lima titik pada lingkaran dinomori 1,2,3,4, dan 5 dalam urutan searah jarum jam. Serangga melompat searah jarum jam dari satu titik ke titik lain mengelilingi lingkaran; jika ia berada pada titik bernomor ganjil, ia bergerak satu titik, dan jika ia berada pada titik bernomor genap, ia bergerak dua titik. Jika serangga mulai pada titik 5, setelah 1995 lompatan ia akan berada pada titik
+
+\begin{center}
+\begin{tikzpicture}[scale=1.6]
+\draw[line width=0.7pt] (0,0) circle (1);
+\foreach \a/\n in {90/1,18/2,-54/3,-126/4,162/5} {
+ \fill (\a:1) circle (2pt);
+ \node at (\a:1.45) {$\n$};
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$1$}{$2$}{$3$}{$4$}{$5$}
+\end{problem}

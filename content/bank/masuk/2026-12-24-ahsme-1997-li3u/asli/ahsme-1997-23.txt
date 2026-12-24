@@ -1,0 +1,32 @@
+% === Soal 23 | Topik: geometri | Sumber: AHSME 1997 | Tipe: mcq ===
+% \begin{tikzpicture}[scale=1.2]
+% \draw[thick] (-1,1)--(2,1);
+% \draw[thick] (-1,0)--(1,0);
+% \draw[thick] (-1,1)--(-1,0);
+% \draw[thick] (0,-1)--(0,3);
+% \draw[thick] (1,2)--(1,0);
+% \draw[thick] (-1,1)--(1,1);
+% \draw[thick] (0,2)--(1,2);
+% \draw[thick] (0,3)--(1,2);
+% \draw[thick] (0,-1)--(2,1);
+% \draw[thick] (0,-1)--({sqrt(2)*cos(-15)},{-1+sqrt(2)*sin(-15)});
+% \draw[thick] ({sqrt(2)*cos(-15)},{-1+sqrt(2)*sin(-15)})--(1,0);
+% \node[below left] at (0.5,2.5) {$\textbf{A}$};
+% \node at (0.5,1.5) {$\textbf{B}$};
+% \node at (-0.5,0.5) {$\textbf{C}$};
+% \node at (0.5,0.5) {$\textbf{D}$};
+% \node[above left] at (1.5,0.5) {$\textbf{E}$};
+% \node[above left] at (0.5,-0.5) {$\textbf{F}$};
+% \node[below right] at (0.5,-0.5) {$\textbf{G}$};
+% \end{tikzpicture}
+
+Pada gambar, poligon $A$, $E$, dan $F$ adalah segitiga siku-siku sama kaki; $B$, $C$, dan $D$ adalah persegi dengan sisi-sisi yang panjangnya $1$; dan $G$ adalah segitiga sama sisi. Gambar dapat dilipat di sepanjang rusuk-rusuknya membentuk polihedron yang memiliki poligon-poligon sebagai sisi. Volume polihedron ini adalah
+(A) $1/2$
+(B) $2/3$
+(C) $3/4$
+(D) $5/6$
+(E) $4/3$
+% images: /uploads/diagrams/4759350f0e3932e3e43200bc968e7722.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 23](https://artofproblemsolving.com/wiki/index.php?title=1997_AHSME_Problems/Problem_23)

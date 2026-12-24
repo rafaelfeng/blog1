@@ -1,0 +1,37 @@
+% ---
+% id: ahsme-1995-17
+% status: tinjau
+% sumber:
+%   label: AHSME 1995/17
+%   kompetisi: AHSME
+%   tahun: 1995
+%   nomor: '17'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1995_AHSME_Problems/Problem_17
+%   atribusi: AHSME 1995
+%   asal: masuk/2026-12-24-ahsme-1995-zggl/AHSME_1995.txt
+%   ditambahkan: '2026-12-24'
+% jawaban: E
+% asli: content/bank/masuk/2026-12-24-ahsme-1995-zggl/asli/ahsme-1995-17.txt
+% ---
+\begin{problem}
+Diberikan pentagon beraturan $ABCDE$, lingkaran dapat digambar yang menyinggung $\overline{DC}$ di $D$ dan $\overline{AB}$ di $A$. Banyak derajat dalam busur minor $AD$ adalah
+
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\draw[line width=0.7pt] (36:1)--(108:1)--(180:1)--(252:1)--(324:1)--cycle;
+\draw[line width=0.7pt] (-0.618,0) circle (1);
+\foreach \a in {36,108,180,252,324} {
+ \fill (\a:1) circle (1.5pt);
+}
+\node at (36:1.25) {$B$};
+\node at (108:1.25) {$A$};
+\node at (180:1.25) {$E$};
+\node at (252:1.25) {$D$};
+\node at (324:1.25) {$C$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$72$}{$108$}{$120$}{$135$}{$144$}
+\end{problem}

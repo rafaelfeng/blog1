@@ -1,0 +1,34 @@
+% === Soal 9 | Topik: geometri | Sumber: AHSME 1988 | Tipe: mcq ===
+% \begin{tikzpicture}[scale=0.28]
+% \coordinate (A) at (0,0); \coordinate (B) at (16,0); \coordinate (C) at (16,16); \coordinate (D) at (0,16);
+% \coordinate (E) at (32,0); \coordinate (F) at (48,0); \coordinate (G) at (48,16); \coordinate (H) at (32,16);
+% \coordinate (I) at (0,8); \coordinate (J) at (10,8); \coordinate (K) at (10,16);
+% \coordinate (L) at (32,6); \coordinate (M) at (40,6); \coordinate (N) at (40,16);
+% \draw[line width=0.7pt] (A)--(B)--(C)--(D)--(A);
+% \draw[line width=0.7pt] (E)--(F)--(G)--(H)--(E);
+% \draw[line width=0.7pt] (I)--(J)--(K);
+% \draw[line width=0.7pt] (L)--(M)--(N);
+% \node at (18,8) {S};
+% \node at (50,8) {S};
+% \node at (8,0) [below] {Figure 1};
+% \node at (40,0) [below] {Figure 2};
+% \node at (5,8) [below] {10'};
+% \node at (12,12) {8'};
+% \node at (36,6) [below] {8'};
+% \node at (42,11) {10'};
+% \node at (5,12) {table};
+% \node at (36,11) {table};
+% \end{tikzpicture}
+
+Meja $8' \times 10'$ terletak di sudut ruangan persegi, seperti pada Gambar $1$ di bawah.
+Pemilik ingin memindahkan meja ke posisi yang ditunjukkan pada Gambar $2$.
+Sisi ruangan adalah $S$ feet. Berapakah nilai bulat terkecil dari $S$ sehingga meja dapat dipindahkan seperti diinginkan tanpa memiringkannya atau membongkarnya?
+(A) $11$
+(B) $12$
+(C) $13$
+(D) $14$
+(E) $15$
+% images: /uploads/diagrams/e526f1d9c5d0489d7d8966f4ed72d748.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 9](https://artofproblemsolving.com/wiki/index.php?title=1988_AHSME_Problems/Problem_9)

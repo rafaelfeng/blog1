@@ -1,0 +1,24 @@
+% === Soal 19 | Topik: geometri | Sumber: AHSME 1991 | Tipe: mcq ===
+% \begin{tikzpicture}[scale=0.9]
+% \draw (0,0)--(0,3)--(4,0)--cycle;
+% \draw (4,0)--(7,0)--(7,10)--cycle;
+% \draw (0,3)--(7,10);
+% \node at (0,0) [below left] {$C$};
+% \node at (0,3) [above left] {$A$};
+% \node at (4,0) [below] {$B$};
+% \node at (7,0) [below right] {$E$};
+% \node at (7,10) [above right] {$D$};
+% \end{tikzpicture}
+
+Segitiga $ABC$ siku-siku di $C, AC=3$ dan $BC=4$. Segitiga $ABD$ siku-siku di $A$ dan $AD=12$. Titik $C$ dan $D$ berada pada sisi berlawanan dari $\overline{AB}$. Garis melalui $D$ yang sejajar $\overline{AC}$ memotong $\overline{CB}$ yang diperpanjang di $E$. Jika
+\[\frac{DE}{DB}=\frac{m}{n},\]
+dengan $m$ dan $n$ bilangan asli yang relatif prima, maka $m+n$ adalah
+(A) $25$
+(B) $128$
+(C) $153$
+(D) $243$
+(E) $256$
+% images: /uploads/diagrams/807016e9a85ef0e05d7c43b6a69942fe.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 19](https://artofproblemsolving.com/wiki/index.php?title=1991_AHSME_Problems/Problem_19)

@@ -1,0 +1,41 @@
+% ---
+% id: ahsme-1986-21
+% status: tinjau
+% sumber:
+%   label: AHSME 1986/21
+%   kompetisi: AHSME
+%   tahun: 1986
+%   nomor: '21'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1986_AHSME_Problems/Problem_21
+%   atribusi: AHSME 1986
+%   asal: masuk/2026-12-24-ahsme-1986-zq05/AHSME_1986.txt
+%   ditambahkan: '2026-12-24'
+% jawaban: B
+% asli: content/bank/masuk/2026-12-24-ahsme-1986-zq05/asli/ahsme-1986-21.txt
+% ---
+\begin{problem}
+Pada konfigurasi di bawah, $\theta$ diukur dalam radian, $C$ adalah pusat lingkaran,
+$BCD$ dan $ACE$ adalah ruas garis, dan $AB$ menyinggung lingkaran di $A$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+\fill[gray!50] (0,0)--(0.9848,0.1736) arc (10:90:1)--cycle;
+\fill[gray!50] (-0.9848,-0.1736) arc (190:270:1)--(-5.6713,-1)--cycle;
+\draw[line width=0.8pt] (0,0) circle (1);
+\draw[line width=0.8pt] (0,-1)--(-5.6713,-1)--(0.9848,0.1736);
+\draw[line width=0.8pt] (0,-1)--(0,1);
+\node[below] at (0,-1) {$A$};
+\node[left] at (-5.6713,-1) {$B$};
+\node[below right] at (0,0) {$C$};
+\node[below left] at (0,0) {$\theta$};
+\node[above right] at (0.9848,0.1736) {$D$};
+\node[above] at (0,1) {$E$};
+\end{tikzpicture}
+\end{center}
+
+Syarat perlu dan cukup untuk kesamaan kedua luas berbayang, dengan $0 < \theta < \frac{\pi}{2}$, adalah
+
+\choices{$\tan \theta = \theta$}{$\tan \theta = 2\theta$}{$\tan\theta = 4\theta$}{$\tan 2\theta =\theta$}{$\tan\frac{\theta}{2}=\theta$}
+\end{problem}

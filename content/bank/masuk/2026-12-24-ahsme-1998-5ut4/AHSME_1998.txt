@@ -1,0 +1,441 @@
+% Judul  : AHSME 1998
+% Bundle : MAA - AMC AIME A(J)HSME USA(J)MO / AHSME
+% Set ID : ahsme-1998-fpm4uj
+% Desk   : AHSME: American High School Mathematics Examination, pendahulu AMC 12 (sampai 1999).
+% Sumber : Soal & pembahasan AoPS — https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems
+% Item   : 30
+%====================================================================
+
+% === Soal 1 | Topik: kombinatorika | Sumber: AHSME 1998 | Tipe: mcq ===
+Setiap sisi dari lima persegi panjang yang kongruen dilabeli bilangan bulat. Pada persegi panjang A, $w = 4, x = 1, y = 6, z = 9$. Pada persegi panjang B, $w = 1, x = 0, y = 3, z = 6$. Pada persegi panjang C, $w = 3, x = 8, y = 5, z = 2$. Pada persegi panjang D, $w = 7, x = 5, y = 4, z = 8$. Pada persegi panjang E, $w = 9, x = 2, y = 7, z = 0$. Kelima persegi panjang ini diletakkan, tanpa diputar atau dicerminkan, pada posisi seperti di bawah. Persegi panjang manakah yang paling kiri atas?
+
+% \begin{tikzpicture}[scale=0.7]
+% \draw[line width=0.8pt] (0,5) rectangle (3,7);
+% \draw[line width=0.8pt] (0,4)--(9,4)--(9,2)--(6,2)--(6,0)--(0,0)--cycle;
+% \draw[line width=0.8pt] (3,0)--(3,4);
+% \draw[line width=0.8pt] (6,2)--(6,4);
+% \draw[line width=0.8pt] (0,2)--(6,2);
+% \node[left] at (0,6) {$w$};
+% \node[above] at (1.5,7) {$x$};
+% \node[right] at (3,6) {$y$};
+% \node[below] at (1.5,5) {$z$};
+% \end{tikzpicture}
+(A) $A$
+(B) $B$
+(C) $C$
+(D) $D$
+(E) $E$
+% images: /uploads/diagrams/3454044010183458fee29f9ba400766e.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 1](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_1)
+
+% === Soal 2 | Topik: teori-bilangan | Sumber: AHSME 1998 | Tipe: mcq ===
+Huruf $A,B,C,$ dan $D$ menyatakan empat digit berbeda yang dipilih dari $0,1,2,\ldots ,9.$ Jika $(A+B)/(C+D)$ bilangan bulat yang sebesar mungkin, berapakah nilai dari $A+B$?
+(A) $13$
+(B) $14$
+(C) $15$
+(D) $16$
+(E) $17$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 2](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_2)
+
+% === Soal 3 | Topik: teori-bilangan | Sumber: AHSME 1998 | Tipe: mcq ===
+Jika $\texttt{a,b,}$ dan $\texttt{c}$ adalah digit sehingga
+
+\[\begin{array}{rccc}&\ \texttt{7}& \texttt{a}&\texttt{2}\\ -&\ \texttt{4}&\texttt{8}&\texttt{b} \\
+\hline
+&\ \texttt{c}&\texttt{7}& \texttt{3} \end{array}\]
+
+maka $\texttt{a+b+c =}$
+(A) $14$
+(B) $15$
+(C) $16$
+(D) $17$
+(E) $18$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 3](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_3)
+
+% === Soal 4 | Topik: aljabar | Sumber: AHSME 1998 | Tipe: mcq ===
+Didefinisikan $[a,b,c]$ berarti $\frac {a+b}c$, dengan $c \neq 0$. Berapakah nilai dari
+
+$\left[[60,30,90],[2,1,3],[10,5,15]\right]?$
+(A) $0$
+(B) $0.5$
+(C) $1$
+(D) $1.5$
+(E) $2$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 4](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_4)
+
+% === Soal 5 | Topik: aljabar | Sumber: AHSME 1998 | Tipe: mcq ===
+Jika $2^{1998}-2^{1997}-2^{1996}+2^{1995} = k \cdot 2^{1995},$ berapakah nilai dari $k$?
+(A) $1$
+(B) $2$
+(C) $3$
+(D) $4$
+(E) $5$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 5](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_5)
+
+% === Soal 6 | Topik: teori-bilangan | Sumber: AHSME 1998 | Tipe: mcq ===
+Jika $1998$ ditulis sebagai hasil kali dua bilangan asli yang selisihnya sekecil mungkin, maka selisihnya adalah
+(A) $8$
+(B) $15$
+(C) $17$
+(D) $47$
+(E) $93$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 6](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_6)
+
+% === Soal 7 | Topik: aljabar | Sumber: AHSME 1998 | Tipe: mcq ===
+Jika $N > 1$, maka $\sqrt[3]{N\sqrt[3]{N\sqrt[3]{N}}} =$
+(A) $N^{\frac 1{27}}$
+(B) $N^{\frac 1{9}}$
+(C) $N^{\frac 1{3}}$
+(D) $N^{\frac {13}{27}}$
+(E) $N$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 7](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_7)
+
+% === Soal 8 | Topik: geometri | Sumber: AHSME 1998 | Tipe: mcq ===
+Persegi dengan sisi-sisi yang panjangnya $1$ dibagi menjadi dua trapesium kongruen dan sebuah pentagon, yang sama luasnya, dengan menghubungkan pusat persegi dengan titik-titik pada tiga sisinya, seperti ditunjukkan. Tentukan $x$, panjang sisi sejajar yang lebih panjang dari setiap trapesium.
+
+% \begin{tikzpicture}[scale=5]
+% \draw[line width=0.7pt] (0,0) rectangle (1,1);
+% \draw[line width=0.7pt] (0.5,0.5)--(1,0.5);
+% \draw[line width=0.7pt] (0.17,1)--(0.5,0.5)--(0.17,0);
+% \fill (0,0) circle (1.5pt);
+% \fill (1,0) circle (1.5pt);
+% \fill (1,1) circle (1.5pt);
+% \fill (0,1) circle (1.5pt);
+% \fill (0.5,0.5) circle (1.5pt);
+% \fill (1,0.5) circle (1.5pt);
+% \fill (0.17,1) circle (1.5pt);
+% \fill (0.17,0) circle (1.5pt);
+% \node[above] at (0.58,1) {x};
+% \end{tikzpicture}
+(A) $\frac 35$
+(B) $\frac 23$
+(C) $\frac 34$
+(D) $\frac 56$
+(E) $\frac 78$
+% images: /uploads/diagrams/49705c50c19161dedb53c43a50b9abd0.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 8](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_8)
+
+% === Soal 9 | Topik: aljabar | Sumber: AHSME 1998 | Tipe: mcq ===
+Pembicara berbicara selama enam puluh minutes di hadapan auditorium yang penuh. Dua puluh persen dari penonton mendengar seluruh ceramah dan sepuluh persen tertidur sepanjang ceramah. Setengah dari sisanya mendengar sepertiga ceramah dan setengah lainnya mendengar dua pertiga ceramah. Berapakah rata-rata banyak minutes dari ceramah yang didengar oleh anggota penonton?
+(A) $24$
+(B) $27$
+(C) $30$
+(D) $33$
+(E) $36$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 9](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_9)
+
+% === Soal 10 | Topik: geometri | Sumber: AHSME 1998 | Tipe: mcq ===
+Persegi besar dibagi menjadi persegi kecil yang dikelilingi oleh empat persegi panjang kongruen seperti ditunjukkan. Keliling masing-masing persegi panjang kongruen adalah $14$. Berapakah luas persegi besar?
+
+% \begin{tikzpicture}[scale=0.7]
+% \draw[line width=0.7pt] (0,0) rectangle (7,7);
+% \draw[line width=0.7pt] (1,0)--(1,6);
+% \draw[line width=0.7pt] (0,6)--(6,6);
+% \draw[line width=0.7pt] (1,1)--(7,1);
+% \draw[line width=0.7pt] (6,7)--(6,1);
+% \end{tikzpicture}
+(A) $49$
+(B) $64$
+(C) $100$
+(D) $121$
+(E) $196$
+% images: /uploads/diagrams/fdd6505b72fa37f60072952c010d49a6.png
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 10](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_10)
+
+% === Soal 11 | Topik: geometri | Sumber: AHSME 1998 | Tipe: mcq ===
+Misalkan $R$ persegi panjang. Berapa banyak lingkaran pada bidang $R$ yang memiliki diameter yang kedua titik ujungnya adalah titik-titik sudut dari $R$?
+(A) $1$
+(B) $2$
+(C) $4$
+(D) $5$
+(E) $6$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 11](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_11)
+
+% === Soal 12 | Topik: aljabar | Sumber: AHSME 1998 | Tipe: mcq ===
+Berapa banyak bilangan prima berbeda yang merupakan faktor dari $N$ jika
+
+$\log_2 ( \log_3 ( \log_5 (\log_ 7 N))) = 11?$
+(A) $1$
+(B) $2$
+(C) $3$
+(D) $4$
+(E) $7$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 12](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_12)
+
+% === Soal 13 | Topik: kombinatorika | Sumber: AHSME 1998 | Tipe: mcq ===
+Walter melempar empat dadu standar enam sisi dan mendapati bahwa hasil kali bilangan-bilangan pada sisi atas adalah $144$. Manakah dari berikut ini yang tidak mungkin menjadi jumlah dari keempat sisi atas?
+(A) $14$
+(B) $15$
+(C) $16$
+(D) $17$
+(E) $18$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 13](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_13)
+
+% === Soal 14 | Topik: aljabar | Sumber: AHSME 1998 | Tipe: mcq ===
+Parabola memiliki titik puncak $(4,-5)$ dan memiliki dua perpotongan $x$, satu positif, dan satu negatif. Jika parabola ini adalah grafik dari $y = ax^2 + bx + c,$ manakah dari $a,b,$ dan $c$ yang pasti positif?
+(A) $\text{hanya}\ a$
+(B) $\text{hanya}\ b$
+(C) $\text{hanya}\ c$
+(D) $a\ \text{dan}\ b\ \text{saja}$
+(E) $\text{tidak ada}$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 14](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_14)
+
+% === Soal 15 | Topik: geometri | Sumber: AHSME 1998 | Tipe: mcq ===
+Heksagon beraturan dan segitiga sama sisi memiliki luas yang sama. Berapakah perbandingan panjang sisi segitiga terhadap panjang sisi heksagon?
+(A) $\sqrt{3}$
+(B) $2$
+(C) $\sqrt{6}$
+(D) $3$
+(E) $6$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 15](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_15)
+
+% === Soal 16 | Topik: geometri | Sumber: AHSME 1998 | Tipe: mcq ===
+Gambar yang ditunjukkan adalah gabungan lingkaran dan dua setengah lingkaran berdiameter $a$ dan $b$, yang semua pusatnya segaris. Perbandingan luas daerah berbayang terhadap luas daerah tak berbayang adalah
+
+% \begin{tikzpicture}[scale=1.1]
+% \fill[gray!50] (0,0) arc (180:360:2.5)--cycle;
+% \fill[white] (3,0) arc (180:360:1)--cycle;
+% \fill[gray!50] (3,0) arc (0:180:1.5)--cycle;
+% \draw[line width=0.8pt] (2.5,0) circle (2.5);
+% \draw[line width=0.8pt] (0,0)--(5,0);
+% \draw[line width=0.8pt] (3,0) arc (0:180:1.5);
+% \draw[line width=0.8pt] (3,0) arc (180:360:1);
+% \node at (1.5,-0.45) {$a$};
+% \node at (4,-0.45) {$b$};
+% \end{tikzpicture}
+(A) $\sqrt{\frac ab}$
+(B) $\frac ab$
+(C) $\frac{a^2}{b^2}$
+(D) $\frac{a+b}{2b}$
+(E) $\frac{a^2 + 2ab}{b^2 + 2ab}$
+% images: /uploads/diagrams/a6754474b8b7298ae42979295f549e11.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 16](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_16)
+
+% === Soal 17 | Topik: aljabar | Sumber: AHSME 1998 | Tipe: mcq ===
+Misalkan $f(x)$ fungsi dengan dua sifat:
+
+\begin{itemize}
+\item[(a)] untuk sebarang dua bilangan real $x$ dan $y$, $f(x+y) = x + f(y)$, dan
+\item[(b)] $f(0) = 2.$
+\end{itemize}
+
+Berapakah nilai dari $f(1998)?$
+(A) $0$
+(B) $2$
+(C) $1996$
+(D) $1998$
+(E) $2000$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 17](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_17)
+
+% === Soal 18 | Topik: geometri | Sumber: AHSME 1998 | Tipe: mcq ===
+Kerucut lingkaran tegak bervolume $A$, tabung lingkaran tegak bervolume $M$, dan bola bervolume $C$ semuanya memiliki jari-jari yang sama, dan tinggi bersama dari kerucut dan tabung sama dengan diameter bola. Maka
+(A) $A-M+C = 0$
+(B) $A+M=C$
+(C) $2A = M+C$
+(D) $A^2 - M^2 + C^2 = 0$
+(E) $2A + 2M = 3C$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 18](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_18)
+
+% === Soal 19 | Topik: geometri | Sumber: AHSME 1998 | Tipe: mcq ===
+Berapa banyak segitiga yang luasnya $10$ dan titik-titik sudutnya di $(-5,0),(5,0)$ dan $(5\cos \theta, 5\sin \theta)$ untuk suatu sudut $\theta$?
+(A) $0$
+(B) $2$
+(C) $4$
+(D) $6$
+(E) $8$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 19](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_19)
+
+% === Soal 20 | Topik: kombinatorika | Sumber: AHSME 1998 | Tipe: mcq ===
+Tiga kartu, masing-masing dengan bilangan asli tertulis di atasnya, terletak tertelungkup di meja. Casey, Stacy, dan Tracy diberi tahu bahwa
+
+\begin{itemize}
+\item[(a)] bilangan-bilangannya semuanya berbeda,
+\item[(b)] jumlahnya $13$, dan
+\item[(c)] berurutan naik, dari kiri ke kanan.
+\end{itemize}
+
+Pertama, Casey melihat bilangan pada kartu paling kiri dan berkata, "Saya tidak memiliki cukup informasi untuk menentukan dua bilangan lainnya." Kemudian Tracy melihat bilangan pada kartu paling kanan dan berkata, "Saya tidak memiliki cukup informasi untuk menentukan dua bilangan lainnya." Terakhir, Stacy melihat bilangan pada kartu tengah dan berkata, "Saya tidak memiliki cukup informasi untuk menentukan dua bilangan lainnya." Anggap setiap orang tahu bahwa dua lainnya bernalar sempurna dan mendengar komentar mereka. Bilangan berapakah pada kartu tengah?
+(A) $2$
+(B) $3$
+(C) $4$
+(D) $5$
+(E) $\text{Tidak ada cukup informasi untuk menentukan bilangan tersebut.}$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 20](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_20)
+
+% === Soal 21 | Topik: aljabar | Sumber: AHSME 1998 | Tipe: mcq ===
+Dalam lomba $h$-meter, Sunny tepat $d$ meters di depan Windy ketika Sunny menyelesaikan lomba. Kali berikutnya mereka berlomba, Sunny secara sportif mulai $d$ meters di belakang Windy, yang berada di garis start. Kedua pelari berlari dengan kecepatan tetap yang sama seperti pada lomba pertama. Berapa meters di depan Sunny ketika Sunny menyelesaikan lomba kedua?
+(A) $\frac dh$
+(B) $0$
+(C) $\frac {d^2}h$
+(D) $\frac {h^2}d$
+(E) $\frac{d^2}{h-d}$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 21](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_21)
+
+% === Soal 22 | Topik: aljabar | Sumber: AHSME 1998 | Tipe: mcq ===
+Berapakah nilai dari ungkapan
+
+$\frac {1}{\log_{2}100!} + \frac {1}{\log_{3}100!} + \frac {1}{\log_{4}100!} + \cdots + \frac {1}{\log_{100}100!}$
+(A) $0.01$
+(B) $0.1$
+(C) $1$
+(D) $2$
+(E) $10$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 22](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_22)
+
+% === Soal 23 | Topik: geometri | Sumber: AHSME 1998 | Tipe: mcq ===
+Grafik $x^2 + y^2 = 4 + 12x + 6y$ dan $x^2 + y^2 = k + 4x + 12y$ berpotongan ketika $k$ memenuhi $a \le k \le b$, dan untuk tidak ada nilai $k$ lainnya. Tentukan $b-a$.
+(A) $5$
+(B) $68$
+(C) $104$
+(D) $140$
+(E) $144$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 23](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_23)
+
+% === Soal 24 | Topik: kombinatorika | Sumber: AHSME 1998 | Tipe: mcq ===
+Sebut nomor telepon $7$-digit $d_1d_2d_3-d_4d_5d_6d_7$ mudah diingat jika rangkaian awalan $d_1d_2d_3$ tepat sama dengan salah satu dari rangkaian $d_4d_5d_6$ atau $d_5d_6d_7$ (mungkin keduanya). Dengan menganggap setiap $d_i$ dapat berupa sebarang dari sepuluh digit desimal $0,1,2, \ldots 9$, banyak nomor telepon mudah diingat yang berbeda adalah
+(A) $19,810$
+(B) $19,910$
+(C) $19,990$
+(D) $20,000$
+(E) $20,100$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 24](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_24)
+
+% === Soal 25 | Topik: geometri | Sumber: AHSME 1998 | Tipe: mcq ===
+Selembar kertas grafik dilipat sekali sehingga $(0,2)$ berimpit dengan $(4,0)$, dan $(7,3)$ berimpit dengan $(m,n)$. Tentukan $m+n$.
+(A) $6.7$
+(B) $6.8$
+(C) $6.9$
+(D) $7.0$
+(E) $8.0$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 25](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_25)
+
+% === Soal 26 | Topik: geometri | Sumber: AHSME 1998 | Tipe: mcq ===
+Pada segiempat $ABCD$, diketahui $\angle A = 120^{\circ}$, sudut $B$ dan $D$ siku-siku, $AB = 13$, dan $AD = 46$. Maka $AC=$
+(A) $60$
+(B) $62$
+(C) $64$
+(D) $65$
+(E) $72$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 26](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_26)
+
+% === Soal 27 | Topik: geometri | Sumber: AHSME 1998 | Tipe: mcq ===
+Kubus $9 \times 9 \times 9$ tersusun dari dua puluh tujuh kubus $3 \times 3 \times 3$. Kubus besar `diterowongi' sebagai berikut: Pertama enam kubus $3 \times 3 \times 3$ yang membentuk pusat setiap sisi serta kubus pusat $3 \times 3 \times 3$ dihilangkan seperti ditunjukkan. Kedua, masing-masing dari dua puluh kubus $3 \times 3 \times 3$ yang tersisa dikurangi dengan cara yang sama. Yakni, kubus satuan pusat sisi serta setiap kubus pusat dihilangkan. Luas permukaan bangun akhir adalah
+
+% \begin{tikzpicture}[scale=1.2]
+% \fill[gray!70] (1,1) rectangle (2,2);
+% \draw[line width=0.8pt] (0,0) grid (3,3);
+% \fill[gray!70] (1.267,3.2)--(2.267,3.2)--(2.533,3.4)--(1.533,3.4)--cycle;
+% \foreach \k in {0,1,2,3} {
+%     \draw[line width=0.8pt] (\k,3)--(\k+0.8,3.6);
+% }
+% \draw[line width=0.8pt] (0,3)--(3,3);
+% \draw[line width=0.8pt] (0.267,3.2)--(3.267,3.2);
+% \draw[line width=0.8pt] (0.533,3.4)--(3.533,3.4);
+% \draw[line width=0.8pt] (0.8,3.6)--(3.8,3.6);
+% \fill[gray!70] (3.267,1.2)--(3.267,2.2)--(3.533,2.4)--(3.533,1.4)--cycle;
+% \foreach \j in {0,1,2,3} {
+%     \draw[line width=0.8pt] (3,\j)--(3.8,\j+0.6);
+% }
+% \draw[line width=0.8pt] (3,0)--(3,3);
+% \draw[line width=0.8pt] (3.267,0.2)--(3.267,3.2);
+% \draw[line width=0.8pt] (3.533,0.4)--(3.533,3.4);
+% \draw[line width=0.8pt] (3.8,0.6)--(3.8,3.6);
+% \end{tikzpicture}
+(A) $384$
+(B) $729$
+(C) $864$
+(D) $1024$
+(E) $1056$
+% images: /uploads/diagrams/91e42752fcf7e19e5135a3145185af1e.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 27](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_27)
+
+% === Soal 28 | Topik: aljabar | Sumber: AHSME 1998 | Tipe: mcq ===
+Pada segitiga $ABC$, sudut $C$ siku-siku dan $CB > CA$. Titik $D$ terletak pada $\overline{BC}$ sehingga sudut $CAD$ dua kali sudut $DAB$. Jika $AC/AD = 2/3$, maka $CD/BD = m/n$, dengan $m$ dan $n$ bilangan asli yang relatif prima. Tentukan $m+n$.
+(A) $10$
+(B) $14$
+(C) $18$
+(D) $22$
+(E) $26$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 28](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_28)
+
+% === Soal 29 | Topik: geometri | Sumber: AHSME 1998 | Tipe: mcq ===
+Titik $(x,y)$ pada bidang disebut titik kisi jika $x$ dan $y$ keduanya bilangan bulat. Luas persegi terbesar yang memuat tepat tiga titik kisi di dalamnya paling dekat ke
+(A) $4.0$
+(B) $4.2$
+(C) $4.5$
+(D) $5.0$
+(E) $5.6$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 29](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_29)
+
+% === Soal 30 | Topik: teori-bilangan | Sumber: AHSME 1998 | Tipe: mcq ===
+Untuk setiap bilangan asli $n$, misalkan
+
+$a_n = \frac{(n+9)!}{(n-1)!}$
+
+Misalkan $k$ menyatakan bilangan asli terkecil sehingga digit taknol paling kanan dari $a_k$ ganjil. Digit taknol paling kanan dari $a_k$ adalah
+(A) $1$
+(B) $3$
+(C) $5$
+(D) $7$
+(E) $9$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 30](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_30)

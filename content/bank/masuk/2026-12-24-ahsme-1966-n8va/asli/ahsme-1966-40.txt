@@ -1,0 +1,28 @@
+% === Soal 40 | Topik: geometri | Sumber: AHSME 1966 | Tipe: mcq ===
+% \begin{tikzpicture}[scale=0.4]
+% \draw[line width=1pt] (0,0) circle (10);
+% \node[below] at (0,0) {O};
+% \node[left] at (-10,0) {A};
+% \node[right] at (10,0) {B};
+% \node[right] at (10,10) {C};
+% \node[above] at (6,8) {D};
+% \node[below] at (-5,0) {a};
+% \node[above] at (-6,3) {E};
+% \fill (0,0) circle (2.5pt);
+% \fill (-6,2) circle (2.5pt);
+% \draw[line width=1pt] (-10,0)--(10,0);
+% \draw[line width=1pt] (-10,0)--(10,10);
+% \draw[line width=1pt] (-10,-12)--(-10,12);
+% \draw[line width=1pt] (10,-12)--(10,12);
+% \end{tikzpicture}
+
+Pada gambar ini $AB$ adalah diameter sebuah lingkaran, berpusat di $O$, dengan jari-jari $a$. Sebuah tali busur $AD$ ditarik dan diperpanjang hingga bertemu garis singgung lingkaran di $B$ pada titik $C$. Titik $E$ diambil pada $AC$ sehingga $AE=DC$. Dengan menyatakan jarak-jarak $E$ dari garis singgung melalui $A$ dan dari diameter $AB$ berturut-turut dengan $x$ dan $y$, kita dapat menyimpulkan hubungan:
+(A) $y^2=\frac{x^3}{2a-x}$
+(B) $y^2=\frac{x^3}{2a+x}$
+(C) $y^4=\frac{x^2}{2a-x}$
+(D) $x^2=\frac{y^2}{2a-x}$
+(E) $x^2=\frac{y^2}{2a+x}$
+% images: /uploads/diagrams/4f182e08e0eb1c792bd9db732276bb6d.png
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 40](https://artofproblemsolving.com/wiki/index.php?title=1966_AHSME_Problems/Problem_40)

@@ -1,0 +1,23 @@
+% === Soal 1 | Topik: kombinatorika | Sumber: AHSME 1998 | Tipe: mcq ===
+Setiap sisi dari lima persegi panjang yang kongruen dilabeli bilangan bulat. Pada persegi panjang A, $w = 4, x = 1, y = 6, z = 9$. Pada persegi panjang B, $w = 1, x = 0, y = 3, z = 6$. Pada persegi panjang C, $w = 3, x = 8, y = 5, z = 2$. Pada persegi panjang D, $w = 7, x = 5, y = 4, z = 8$. Pada persegi panjang E, $w = 9, x = 2, y = 7, z = 0$. Kelima persegi panjang ini diletakkan, tanpa diputar atau dicerminkan, pada posisi seperti di bawah. Persegi panjang manakah yang paling kiri atas?
+
+% \begin{tikzpicture}[scale=0.7]
+% \draw[line width=0.8pt] (0,5) rectangle (3,7);
+% \draw[line width=0.8pt] (0,4)--(9,4)--(9,2)--(6,2)--(6,0)--(0,0)--cycle;
+% \draw[line width=0.8pt] (3,0)--(3,4);
+% \draw[line width=0.8pt] (6,2)--(6,4);
+% \draw[line width=0.8pt] (0,2)--(6,2);
+% \node[left] at (0,6) {$w$};
+% \node[above] at (1.5,7) {$x$};
+% \node[right] at (3,6) {$y$};
+% \node[below] at (1.5,5) {$z$};
+% \end{tikzpicture}
+(A) $A$
+(B) $B$
+(C) $C$
+(D) $D$
+(E) $E$
+% images: /uploads/diagrams/3454044010183458fee29f9ba400766e.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 1](https://artofproblemsolving.com/wiki/index.php?title=1998_AHSME_Problems/Problem_1)

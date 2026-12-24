@@ -1,0 +1,381 @@
+% Judul  : AHSME 1980
+% Bundle : MAA - AMC AIME A(J)HSME USA(J)MO / AHSME
+% Set ID : ahsme-1980-jxazbe
+% Desk   : AHSME: American High School Mathematics Examination, pendahulu AMC 12 (sampai 1999).
+% Sumber : Soal & pembahasan AoPS — https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems
+% Item   : 30
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: AHSME 1980 | Tipe: mcq ===
+Bilangan cacah terbesar sehingga tujuh kali bilangan tersebut kurang dari $100$ adalah
+(A) $12$
+(B) $13$
+(C) $14$
+(D) $15$
+(E) $16$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 1](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_1)
+
+% === Soal 2 | Topik: aljabar | Sumber: AHSME 1980 | Tipe: mcq ===
+Derajat dari $(x^2+1)^4 (x^3+1)^3$ sebagai polinomial dalam $x$ adalah
+(A) $5$
+(B) $7$
+(C) $12$
+(D) $17$
+(E) $72$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 2](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_2)
+
+% === Soal 3 | Topik: aljabar | Sumber: AHSME 1980 | Tipe: mcq ===
+Jika perbandingan $2x-y$ terhadap $x+y$ adalah $\frac{2}{3}$, berapakah perbandingan $x$ terhadap $y$?
+(A) $\frac{1}{5}$
+(B) $\frac{4}{5}$
+(C) $1$
+(D) $\frac{6}{5}$
+(E) $\frac{5}{4}$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 3](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_3)
+
+% === Soal 4 | Topik: geometri | Sumber: AHSME 1980 | Tipe: mcq ===
+Pada gambar di samping, $CDE$ segitiga sama sisi dan $ABCD$ dan $DEFG$ adalah persegi. Besar $\angle GDA$ adalah
+
+% \begin{tikzpicture}[scale=1.0]
+% \draw[line width=0.8pt] (0,0)--(2,0)--(2,2)--(0,2)--cycle;
+% \draw[line width=0.8pt] (2,0)--(0,0)--(1,-1.732)--cycle;
+% \draw[line width=0.8pt] (0,0)--(1,-1.732)--(-0.732,-2.732)--(-1.732,-1)--cycle;
+% \node[above left] at (0,2) {$A$};
+% \node[above right] at (2,2) {$B$};
+% \node[right] at (2,0) {$C$};
+% \node[left] at (0,0) {$D$};
+% \node[below] at (1,-1.732) {$E$};
+% \node[below left] at (-0.732,-2.732) {$F$};
+% \node[left] at (-1.732,-1) {$G$};
+% \end{tikzpicture}
+(A) $90^\circ$
+(B) $105^\circ$
+(C) $120^\circ$
+(D) $135^\circ$
+(E) $150^\circ$
+% images: /uploads/diagrams/5bf582eac6acc9c9f975cbfcdaf52793.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 4](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_4)
+
+% === Soal 5 | Topik: geometri | Sumber: AHSME 1980 | Tipe: mcq ===
+Jika $AB$ dan $CD$ adalah diameter yang saling tegak lurus dari lingkaran $Q$, dan $\measuredangle QPC = 60^\circ$, maka panjang $PQ$ dibagi panjang $AQ$ adalah
+
+% \begin{tikzpicture}[scale=1.2]
+% \draw[line width=0.8pt] (0,0) circle (2);
+% \draw[line width=0.8pt] (-2,0)--(2,0);
+% \draw[line width=0.8pt] (0,-2)--(0,2);
+% \draw[line width=0.8pt] (1.1547,0)--(0,2);
+% \draw[line width=0.8pt] (0.9547,0.3464) arc (120:180:0.4);
+% \node[below left] at (0,0) {$Q$};
+% \node[left] at (-2,0) {$A$};
+% \node[right] at (2,0) {$B$};
+% \node[above] at (0,2) {$C$};
+% \node[below] at (0,-2) {$D$};
+% \node[below] at (1.1547,0) {$P$};
+% \node at (0.55,0.33) {$60^\circ$};
+% \end{tikzpicture}
+(A) $\frac{\sqrt{3}}{2}$
+(B) $\frac{\sqrt{3}}{3}$
+(C) $\frac{\sqrt{2}}{2}$
+(D) $\frac12$
+(E) $\frac23$
+% images: /uploads/diagrams/219ae30a6cc0fbb8d3970ed0a23973e8.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 5](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_5)
+
+% === Soal 6 | Topik: aljabar | Sumber: AHSME 1980 | Tipe: mcq ===
+Bilangan positif $x$ memenuhi ketaksamaan $\sqrt{x} < 2x$ jika dan hanya jika
+(A) $x > \frac{1}{4}$
+(B) $x > 2$
+(C) $x > 4$
+(D) $x < \frac{1}{4}$
+(E) $x < 4$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 6](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_6)
+
+% === Soal 7 | Topik: geometri | Sumber: AHSME 1980 | Tipe: mcq ===
+Sisi $AB,BC,CD$ dan $DA$ dari poligon cembung $ABCD$ berturut-turut panjangnya $3$, $4$, $12$, dan $13$, dan $\measuredangle CBA$ siku-siku. Luas segiempat tersebut adalah
+(A) $32$
+(B) $36$
+(C) $39$
+(D) $42$
+(E) $48$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 7](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_7)
+
+% === Soal 8 | Topik: aljabar | Sumber: AHSME 1980 | Tipe: mcq ===
+Berapa banyak pasangan $(a,b)$ dari bilangan real taknol yang memenuhi persamaan
+
+\[ \frac{1}{a} + \frac{1}{b} = \frac{1}{a+b}  \]
+(A) $\text{tidak ada}$
+(B) $1$
+(C) $2$
+(D) $\text{satu pasangan untuk setiap} ~b \neq 0$
+(E) $\text{dua pasangan untuk setiap} ~b \neq 0$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 8](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_8)
+
+% === Soal 9 | Topik: geometri | Sumber: AHSME 1980 | Tipe: mcq ===
+Seorang pria berjalan $x$ miles tepat ke barat, berbelok $150^\circ$ ke kiri dan berjalan $3$ miles ke arah yang baru. Jika ia berakhir pada titik yang berjarak $\sqrt{3}$ dari titik awalnya, maka $x$ adalah
+(A) $\sqrt 3$
+(B) $2\sqrt{5}$
+(C) $\frac 32$
+(D) $3$
+(E) $\text{tidak ditentukan secara tunggal}$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 9](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_9)
+
+% === Soal 10 | Topik: aljabar | Sumber: AHSME 1980 | Tipe: mcq ===
+Banyak gigi pada tiga gir lingkaran $A$, $B$, dan $C$ yang saling bertaut berturut-turut adalah $x$, $y$, dan $z$. (Gigi-gigi pada semua gir berukuran sama dan berjarak beraturan.) Kecepatan sudut, dalam putaran per menit, dari $A$, $B$, dan $C$ berbanding sebagai
+(A) $x: y: z$
+(B) $z: y: x$
+(C) $y: z: x$
+(D) $yz: xz: xy$
+(E) $xz: yx: zy$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 10](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_10)
+
+% === Soal 11 | Topik: aljabar | Sumber: AHSME 1980 | Tipe: mcq ===
+Jika jumlah $10$ suku pertama dan jumlah $100$ suku pertama dari suatu barisan aritmetika berturut-turut adalah $100$ dan $10$, maka jumlah $110$ suku pertama adalah
+(A) $90$
+(B) $-90$
+(C) $110$
+(D) $-110$
+(E) $-100$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 11](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_11)
+
+% === Soal 12 | Topik: aljabar | Sumber: AHSME 1980 | Tipe: mcq ===
+Persamaan $L_1$ dan $L_2$ berturut-turut adalah $y=mx$ dan $y=nx$. Misalkan $L_1$ membentuk sudut dua kali lebih besar terhadap horizontal (diukur berlawanan arah jarum jam dari sumbu x positif ) daripada $L_2$, dan $L_1$ memiliki kemiringan 4 kali dari $L_2$. Jika $L_1$ tidak horizontal, maka $mn$ adalah
+(A) $\frac{\sqrt{2}}{2}$
+(B) $-\frac{\sqrt{2}}{2}$
+(C) $2$
+(D) $-2$
+(E) $\text{tidak ditentukan secara tunggal}$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 12](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_12)
+
+% === Soal 13 | Topik: aljabar | Sumber: AHSME 1980 | Tipe: mcq ===
+Seekor serangga (berukuran dapat diabaikan) mulai dari titik asal pada bidang koordinat. Pertama, ia bergerak $1$ satuan ke kanan ke $(1,0)$. Kemudian ia berbelok $90^\circ$ berlawanan arah jarum jam dan berjalan $\frac 12$ satuan ke $\left(1, \frac 12 \right)$. Jika ia melanjutkan dengan cara ini, setiap kali berbelok $90^\circ$ berlawanan arah jarum jam dan berjalan setengah dari jarak gerakan sebelumnya, ke titik manakah dari berikut ini ia akan paling dekat?
+(A) $\left(\frac 23, \frac 23 \right)$
+(B) $\left( \frac 45, \frac 25 \right)$
+(C) $\left( \frac 23, \frac 45 \right)$
+(D) $\left(\frac 23, \frac 13 \right)$
+(E) $\left(\frac 25, \frac 45 \right)$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 13](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_13)
+
+% === Soal 14 | Topik: aljabar | Sumber: AHSME 1980 | Tipe: mcq ===
+Jika fungsi $f$ yang didefinisikan oleh
+\[ f(x)=\frac{cx}{2x+3} ,\quad x\neq -\frac{3}{2} ,  \]
+memenuhi $x=f(f(x))$ untuk semua bilangan real $x$ kecuali $-\frac{3}{2}$, maka $c$ adalah
+(A) $-3$
+(B) $- \frac{3}{2}$
+(C) $\frac{3}{2}$
+(D) $3$
+(E) $\text{tidak ditentukan secara tunggal}$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 14](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_14)
+
+% === Soal 15 | Topik: teori-bilangan | Sumber: AHSME 1980 | Tipe: mcq ===
+Sebuah toko memberi harga suatu barang dalam dolar dan sen sehingga ketika pajak penjualan $4\%$ ditambahkan, tidak diperlukan pembulatan karena hasilnya tepat $n$ dolar dengan $n$ bilangan asli. Nilai terkecil dari $n$ adalah
+(A) $1$
+(B) $13$
+(C) $25$
+(D) $26$
+(E) $100$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 15](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_15)
+
+% === Soal 16 | Topik: geometri | Sumber: AHSME 1980 | Tipe: mcq ===
+Empat dari delapan titik sudut kubus merupakan titik-titik sudut tetrahedron beraturan. Tentukan perbandingan luas permukaan kubus terhadap luas permukaan tetrahedron.
+(A) $2\sqrt 2$
+(B) $\sqrt 3$
+(C) $\sqrt{\frac{3}{2}}$
+(D) $\frac{2}{\sqrt{3}}$
+(E) $2$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 16](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_16)
+
+% === Soal 17 | Topik: aljabar | Sumber: AHSME 1980 | Tipe: mcq ===
+Diketahui $i^2=-1$, untuk berapa banyak bilangan bulat $n$, $(n+i)^4$ merupakan bilangan bulat?
+(A) $\text{tidak ada}$
+(B) $1$
+(C) $2$
+(D) $3$
+(E) $4$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 17](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_17)
+
+% === Soal 18 | Topik: aljabar | Sumber: AHSME 1980 | Tipe: mcq ===
+Jika $b>1$, $\sin x>0$, $\cos x>0$, dan $\log_b \sin x = a$, maka $\log_b \cos x$ sama dengan
+(A) $2\log_b(1-b^{a/2})$
+(B) $\sqrt{1-a^2}$
+(C) $b^{a^2}$
+(D) $\frac 12 \log_b(1-b^{2a})$
+(E) $\text{tidak satu pun dari pilihan ini}$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 18](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_18)
+
+% === Soal 19 | Topik: geometri | Sumber: AHSME 1980 | Tipe: mcq ===
+Misalkan $C_1, C_2$ dan $C_3$ tiga tali busur sejajar dari lingkaran yang terletak pada sisi yang sama dari pusat. Jarak antara $C_1$ dan $C_2$ sama dengan jarak antara $C_2$ dan $C_3$. Panjang tali-tali busur tersebut adalah $20, 16$, dan $8$. Jari-jari lingkaran tersebut adalah
+(A) $12$
+(B) $4\sqrt{7}$
+(C) $\frac{5\sqrt{65}}{3}$
+(D) $\frac{5\sqrt{22}}{2}$
+(E) $\text{tidak ditentukan secara tunggal}$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 19](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_19)
+
+% === Soal 20 | Topik: kombinatorika | Sumber: AHSME 1980 | Tipe: mcq ===
+Sebuah kotak memuat $2$ penny, $4$ nikel, dan $6$ dime. Enam koin diambil tanpa pengembalian, dengan setiap koin memiliki peluang yang sama untuk dipilih. Berapakah peluang bahwa nilai koin yang diambil paling sedikit $50$ cents?
+(A) $\frac{37}{924}$
+(B) $\frac{91}{924}$
+(C) $\frac{127}{924}$
+(D) $\frac{132}{924}$
+(E) $\text{tidak satu pun dari pilihan ini}$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 20](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_20)
+
+% === Soal 21 | Topik: geometri | Sumber: AHSME 1980 | Tipe: mcq ===
+Pada segitiga $ABC$, $\measuredangle CBA=72^\circ$, $E$ adalah titik tengah sisi $AC$, dan $D$ titik pada sisi $BC$ sehingga $2BD=DC$; $AD$ dan $BE$ berpotongan di $F$. Perbandingan luas $\triangle BDF$ terhadap luas segiempat $FDCE$ adalah
+(A) $\frac 15$
+(B) $\frac 14$
+(C) $\frac 13$
+(D) $\frac{2}{5}$
+(E) $\text{tidak satu pun dari pilihan ini}$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 21](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_21)
+
+% === Soal 22 | Topik: aljabar | Sumber: AHSME 1980 | Tipe: mcq ===
+Untuk setiap bilangan real $x$, misalkan $f(x)$ adalah minimum dari bilangan $4x+1, x+2$, dan $-2x+4$. Maka nilai maksimum dari $f(x)$ adalah
+(A) $\frac{1}{3}$
+(B) $\frac{1}{2}$
+(C) $\frac{2}{3}$
+(D) $\frac{5}{2}$
+(E) $\frac{8}{3}$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 22](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_22)
+
+% === Soal 23 | Topik: aljabar | Sumber: AHSME 1980 | Tipe: mcq ===
+Ruas garis yang ditarik dari titik sudut di hadapan sisi miring segitiga siku-siku ke titik-titik yang membagi tiga sisi miring tersebut panjangnya $\sin x$ dan $\cos x$, dengan $x$ bilangan real sehingga $0<x<\frac{\pi}{2}$. Panjang sisi miring tersebut adalah
+(A) $\frac{4}{3}$
+(B) $\frac{3}{2}$
+(C) $\frac{3\sqrt{5}}{5}$
+(D) $\frac{2\sqrt{5}}{3}$
+(E) $\text{tidak ditentukan secara tunggal}$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 23](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_23)
+
+% === Soal 24 | Topik: aljabar | Sumber: AHSME 1980 | Tipe: mcq ===
+Untuk suatu bilangan real $r$, polinomial $8x^3-4x^2-42x+45$ habis dibagi $(x-r)^2$. Manakah dari bilangan berikut yang paling dekat ke $r$?
+(A) $1.22$
+(B) $1.32$
+(C) $1.42$
+(D) $1.52$
+(E) $1.62$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 24](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_24)
+
+% === Soal 25 | Topik: aljabar | Sumber: AHSME 1980 | Tipe: mcq ===
+Dalam barisan tak turun dari bilangan bulat ganjil $\{a_1,a_2,a_3,\ldots \}=\{1,3,3,3,5,5,5,5,5,\ldots \}$ setiap bilangan asli ganjil $k$ muncul $k$ kali. Diketahui ada bilangan bulat $b, c$, dan $d$ sehingga untuk semua bilangan asli $n$, $a_n=b\lfloor \sqrt{n+c} \rfloor +d$, dengan $\lfloor x \rfloor$ menyatakan bilangan bulat terbesar yang tidak melebihi $x$. Jumlah $b+c+d$ sama dengan
+(A) $0$
+(B) $1$
+(C) $2$
+(D) $3$
+(E) $4$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 25](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_25)
+
+% === Soal 26 | Topik: geometri | Sumber: AHSME 1980 | Tipe: mcq ===
+Empat bola berjari-jari $1$ saling bersinggungan, tiga terletak di lantai dan yang keempat terletak di atas yang lain. Sebuah tetrahedron, yang setiap rusuknya panjangnya $s$, dilingkupi mengelilingi bola-bola tersebut. Maka $s$ sama dengan
+(A) $4\sqrt 2$
+(B) $4\sqrt 3$
+(C) $2\sqrt 6$
+(D) $1+2\sqrt 6$
+(E) $2+2\sqrt 6$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 26](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_26)
+
+% === Soal 27 | Topik: aljabar | Sumber: AHSME 1980 | Tipe: mcq ===
+Jumlah $\sqrt[3] {5+2\sqrt{13}}+\sqrt[3]{5-2\sqrt{13}}$ sama dengan
+(A) $\frac 32$
+(B) $\frac{\sqrt[3]{65}}{4}$
+(C) $\frac{1+\sqrt[6]{13}}{2}$
+(D) $\sqrt[3]{2}$
+(E) $\text{tidak satu pun dari pilihan ini}$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 27](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_27)
+
+% === Soal 28 | Topik: aljabar | Sumber: AHSME 1980 | Tipe: mcq ===
+Polinomial $x^{2n}+1+(x+1)^{2n}$ tidak habis dibagi $x^2+x+1$ jika $n$ sama dengan
+(A) $17$
+(B) $20$
+(C) $21$
+(D) $64$
+(E) $65$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 28](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_28)
+
+% === Soal 29 | Topik: teori-bilangan | Sumber: AHSME 1980 | Tipe: mcq ===
+Berapa banyak pasangan tiga berurutan $(x,y,z)$ dari bilangan bulat yang memenuhi sistem persamaan berikut?
+
+\[\begin{array}{l} x^2-3xy+2y^2-z^2=31 \\ -x^2+6yz+2z^2=44 \\ x^2+xy+8z^2=100\\ \end{array} \]
+(A) $0$
+(B) $1$
+(C) $2$
+(D) $\text{bilangan berhingga yang lebih dari 2}$
+(E) $\text{takhingga banyak}$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 29](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_29)
+
+% === Soal 30 | Topik: teori-bilangan | Sumber: AHSME 1980 | Tipe: mcq ===
+Bilangan enam digit (basis $10$) disebut squarish jika memenuhi syarat-syarat berikut:
+
+\begin{itemize}
+\item[(i)] tidak ada digitnya yang nol;
+\item[(ii)] bilangan tersebut kuadrat sempurna; dan
+\item[(iii)] dua digit pertama, dua digit tengah, dan dua digit terakhir dari bilangan tersebut semuanya kuadrat sempurna ketika dipandang sebagai bilangan dua digit.
+\end{itemize}
+
+Berapa banyak bilangan squarish?
+(A) $0$
+(B) $2$
+(C) $3$
+(D) $8$
+(E) $9$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 30](https://artofproblemsolving.com/wiki/index.php?title=1980_AHSME_Problems/Problem_30)

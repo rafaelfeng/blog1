@@ -1,0 +1,40 @@
+% === Soal 20 | Topik: geometri | Sumber: AHSME 1988 | Tipe: mcq ===
+Pada salah satu gambar di samping, persegi bersisi $2$ dipotong menjadi empat potong sehingga $E$ dan $F$ adalah titik tengah
+dari sisi-sisi berhadapan dan $AG$ tegak lurus $BF$. Keempat potong ini kemudian dapat disusun ulang menjadi persegi panjang seperti ditunjukkan
+pada gambar kedua. Perbandingan tinggi terhadap alas, $XY / YZ$, pada persegi panjang ini adalah
+
+% \begin{tikzpicture}[scale=1.4]
+% \coordinate (A) at (0,1); \coordinate (B) at (0,-1); \coordinate (C) at (2,-1); \coordinate (D) at (2,1);
+% \coordinate (E) at (1,-1); \coordinate (F) at (1,1); \coordinate (G) at (0.8,0.6);
+% \coordinate (X) at (4,{sqrt(5)}); \coordinate (Y) at (4,{-sqrt(5)});
+% \coordinate (Z) at ({4+2/sqrt(5)},{-sqrt(5)}); \coordinate (W) at ({4+2/sqrt(5)},{sqrt(5)});
+% \coordinate (T) at (4,0); \coordinate (U) at ({4+2/sqrt(5)},{-4/sqrt(5)}); \coordinate (V) at ({4+2/sqrt(5)},{1/sqrt(5)});
+% \draw[line width=0.7pt] (A)--(B)--(C)--(D)--(A);
+% \draw[line width=0.7pt] (B)--(F);
+% \draw[line width=0.7pt] (E)--(D);
+% \draw[line width=0.7pt] (A)--(G);
+% \tkzMarkRightAngle(A,G,F)
+% \draw[line width=0.7pt] (X)--(Y)--(Z)--(W)--(X);
+% \draw[line width=0.7pt] (T)--(V)--(X);
+% \draw[line width=0.7pt] (Y)--(U);
+% \node at (A) [above left] {A};
+% \node at (B) [below left] {B};
+% \node at (C) [below right] {C};
+% \node at (D) [above right] {D};
+% \node at (E) [below] {E};
+% \node at (F) [above] {F};
+% \node at (G) [right] {G};
+% \node at (X) [above left] {X};
+% \node at (Y) [below left] {Y};
+% \node at (Z) [below right] {Z};
+% \node at (W) [above right] {W};
+% \end{tikzpicture}
+(A) $4$
+(B) $1+2\sqrt{3}$
+(C) $2\sqrt{5}$
+(D) $\frac{8+4\sqrt{3}}{3}$
+(E) $5$
+% images: /uploads/diagrams/3070b1966988ec592e8aafa19090d892.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 20](https://artofproblemsolving.com/wiki/index.php?title=1988_AHSME_Problems/Problem_20)

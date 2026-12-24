@@ -1,0 +1,39 @@
+% ---
+% id: ahsme-1982-21
+% status: tinjau
+% sumber:
+%   label: AHSME 1982/21
+%   kompetisi: AHSME
+%   tahun: 1982
+%   nomor: '21'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1982_AHSME_Problems/Problem_21
+%   atribusi: AHSME 1982
+%   asal: masuk/2026-12-24-ahsme-1982-bcys/AHSME_1982.txt
+%   ditambahkan: '2026-12-24'
+% jawaban: E
+% asli: content/bank/masuk/2026-12-24-ahsme-1982-bcys/asli/ahsme-1982-21.txt
+% ---
+\begin{problem}
+Pada gambar di samping, segitiga $ABC$ siku-siku dengan $\angle BCA=90^\circ$. Median $CM$ tegak lurus median $BN$,
+dan sisi $BC=s$. Panjang $BN$ adalah
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\coordinate (C) at (0,0); \coordinate (B) at (2,0); \coordinate (A) at (0,{2*sqrt(2)});
+\coordinate (M) at (1,{sqrt(2)}); \coordinate (N) at (0,{sqrt(2)});
+\draw (A)--(B)--(C)--cycle;
+\draw (C)--(M);
+\draw (B)--(N);
+\draw (0.5628,0.7958)--(0.7097,0.6919)--(0.8136,0.8389);
+\node at (A) [above] {$A$};
+\node at (B) [below right] {$B$};
+\node at (C) [below left] {$C$};
+\node at (M) [right] {$M$};
+\node at (N) [left] {$N$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$s\sqrt 2$}{$\frac 32s\sqrt2$}{$2s\sqrt2$}{$\frac{s\sqrt5}{2}$}{$\frac{s\sqrt6}{2}$}
+\end{problem}
