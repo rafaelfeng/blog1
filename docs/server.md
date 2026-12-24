@@ -36,6 +36,12 @@ nothing changes for visitors**, so this can be merged first and switched on late
    `select situs.jadikan_pengelola('your@email');`. The page *Akun* now has a button to the
    manager's page (`kelola.html`).
 
+   The pages for managers (`kelola*.html`) stay closed for everyone else (`scripts/lib/gerbang.js`):
+   visitors go to the login, other accounts see only that the page is for managers. A new page of
+   this kind needs `pengelola: true` in its `layout({...})`, and each of its functions in the
+   database begins with `perform situs.wajib_pengelola();`. To take the right away again:
+   `delete from situs.pengelola where id = (select id from auth.users where email = 'their@email');`
+
 The content keys now come from the database. The secrets `CONTENT_KEY` and `CONTENT_KEY_2` are no
 longer used. `TEACHERS` and the older buyers keep working with their user names.
 

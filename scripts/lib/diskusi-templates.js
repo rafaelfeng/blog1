@@ -32,7 +32,7 @@ const kelolaBagian = () => `<h2>Diskusi dan laporan</h2>
 
 function kelolaDiskusiPage({ site }) {
   return layout({
-    site, rel: '', title: 'Kelola diskusi', bodyClass: 'tool-page kelola-page', skrip: ['tulisan.js', 'kelola-diskusi.js'],
+    site, rel: '', title: 'Kelola diskusi', pengelola: true, bodyClass: 'tool-page kelola-page', skrip: ['tulisan.js', 'kelola-diskusi.js'],
     body: `${css('')}
     <nav class="crumbs"><a href="index.html">Beranda</a> › <a href="kelola.html">Kelola</a> › Diskusi</nav>
     <h1>Kelola diskusi</h1>

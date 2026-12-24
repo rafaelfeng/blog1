@@ -31,9 +31,9 @@ function config(site) {
 
 const lama = (hari) => (hari % 365 === 0 ? `${hari / 365} tahun` : hari % 30 === 0 ? `${hari / 30} bulan` : `${hari} hari`);
 
-function halaman({ site, rel = '', title, cls = '', body, nav = '' }) {
+function halaman({ site, rel = '', title, cls = '', body, nav = '', pengelola = false }) {
   return layout({
-    site, rel, title, nav, bodyClass: `tool-page sewa-page ${cls}`, skrip: ['merek.js', 'sewa.js'],
+    site, rel, title, nav, pengelola, bodyClass: `tool-page sewa-page ${cls}`, skrip: ['merek.js', 'sewa.js'],
     body: `<link rel="stylesheet" href="${rel}assets/css/sewa.css">
     ${body}
     <script type="application/json" data-sewa>${JSON.stringify({ paket: site.sewa.paket, wa: String((site.kelas || {}).whatsapp || (site.jual || {}).whatsapp || '').replace(/\D/g, '').replace(/^0/, '62') }).replace(/</g, '\\u003c')}</script>`,
@@ -95,7 +95,7 @@ function ruangPage({ site }) {
 }
 function kelolaSewaPage({ site }) {
   return halaman({
-    site, title: 'Penyewa', cls: 'kelola-page sewa-kelola',
+    site, title: 'Penyewa', pengelola: true, cls: 'kelola-page sewa-kelola',
     body: `<nav class="crumbs"><a href="index.html">Beranda</a> › <a href="kelola.html">Kelola</a> › Penyewa</nav>
     <h1>Penyewa</h1>
     <p class="login-msg" data-kabar role="status">Memuat…</p>
