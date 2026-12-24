@@ -1,0 +1,46 @@
+% Judul  : Philippine Mathematical Olympiad 2024 National Stage Written Phase
+% Bundle : Philippine / National Stage Written
+% Set ID : philippine-mathematical-olympiad-2024-na-c0urua
+% Desk   : PMO: Philippine Mathematical Olympiad. Babak nasional, ujian tertulis.
+% Item   : 8
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Tipe: fillinblank ===
+Let $f : \mathbb{Z}^2 \to \mathbb{Z}$ be a function satisfying
+\[ f(x + 1, y) + f(x, y + 1) + 1 = f(x, y) + f(x + 1, y + 1) \]
+for all integers $x$ and $y$. Can it happen that $|f(x, y)| \le 2024$ for all $x, y \in \mathbb{Z}$?
+% Kunci: No, it cannot happen
+
+% === Soal 2 | Topik: teori-bilangan | Tipe: fillinblank ===
+Let $0!! = 1!! = 1$ and $n!! = n \cdot (n - 2)!!$ for all integers $n \ge 2$. Find all positive integers $n$ such that
+\[ \frac{(2n + 1)!! - 1}{2^{n+1}} \]
+is a positive integer.
+% Kunci: all integers $n \ge 3$
+
+% === Soal 3 | Topik: geometri | Tipe: fillinblank ===
+Given triangle $ABC$ with orthocenter $H$, the lines through points $B$ and $C$ that are perpendicular to lines $AB$ and $AC$ respectively, intersect line $AH$ at points $X$ and $Y$ respectively. The circle with diameter $XY$ intersects lines $BX$ and $CY$ a second time at points $K$ and $L$ respectively. Prove that points $H$, $K$, and $L$ are collinear.
+% Kunci: proof
+
+% === Soal 4 | Topik: kombinatorika | Tipe: fillinblank ===
+Let $n$ be a positive integer. For any $S \subseteq \{1, 2, \dots, n\}$, let $f(S)$ be the set containing all positive integers at most $n$ that have an odd number of factors in $S$. How many subsets of $\{1, 2, \dots, n\}$ can be turned into $\{1\}$ after finitely many (possibly zero) applications of $f$?
+
+\subsubsection*{Day 2}
+% Kunci: $2^{\lceil \log_2(\log_2(n+1)) \rceil}$
+
+% === Soal 5 | Topik: kombinatorika | Tipe: fillinblank ===
+Find the largest positive integer $k$ so that any binary string of length 2024 contains a palindromic substring of length at least $k$.
+% Kunci: $4$
+
+% === Soal 6 | Topik: aljabar | Tipe: fillinblank ===
+For a real number $x$, let $\lfloor x \rfloor$ be the greatest integer not exceeding $x$. The sequence $\{a_n\}_{n \ge 1}$ of real numbers is defined as follows:
+\[ a_1 = 1, \text{ and } a_{n+1} = \frac{1}{2\lfloor a_n \rfloor - a_n + 1} \text{ for all } n \ge 1. \]
+Find, with proof, the value of $a_{2024}$.
+% Kunci: $\frac{13}{46}$
+
+% === Soal 7 | Topik: geometri | Tipe: fillinblank ===
+Let $ABC$ be an acute triangle with orthocenter $H$, circumcenter $O$, and circumcircle $\Omega$. Points $E$ and $F$ are the feet of the altitudes from $B$ to $AC$ and $C$ to $AB$, respectively. Let line $AH$ intersect $\Omega$ again at point $D \ne A$. The circumcircle of $DEF$ intersects $\Omega$ again at $X$, and $AX$ intersects $BC$ at $I$. The circumcircle of triangle $IEF$ intersects $BC$ again at $G$. If $M$ is the midpoint of $BC$, prove that lines $MX$ and $OG$ intersect at a point on $\Omega$.
+% Kunci: proof
+
+% === Soal 8 | Topik: teori-bilangan | Tipe: fillinblank ===
+Let $\varphi(n)$ denote the number of positive integers $m \le n$ satisfying $\gcd(m, n) = 1$. Find all positive integers $n$ for which $\varphi(\varphi(n))$ divides $n$.
+% Kunci: $n = 1, 3, 2^a, 2^a 3^b, 2^a p$ with $p \in \{5, 7\}$, $a, b \ge 1$

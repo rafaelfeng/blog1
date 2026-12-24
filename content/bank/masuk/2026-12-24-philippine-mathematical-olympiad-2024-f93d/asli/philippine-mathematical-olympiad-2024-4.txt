@@ -1,0 +1,5 @@
+% === Soal 4 | Topik: kombinatorika | Tipe: fillinblank ===
+Let $n$ be a positive integer. For any $S \subseteq \{1, 2, \dots, n\}$, let $f(S)$ be the set containing all positive integers at most $n$ that have an odd number of factors in $S$. How many subsets of $\{1, 2, \dots, n\}$ can be turned into $\{1\}$ after finitely many (possibly zero) applications of $f$?
+
+\subsubsection*{Day 2}
+% Kunci: $2^{\lceil \log_2(\log_2(n+1)) \rceil}$

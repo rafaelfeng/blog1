@@ -1,0 +1,9 @@
+% === Soal 3 | Topik: teori-bilangan | Tipe: fillinblank ===
+Find all triples $(a, b, c)$ of positive integers such that
+\begin{align*}
+a^2 + b^2 &= n \operatorname{lcm}(a, b) + n^2 \\
+b^2 + c^2 &= n \operatorname{lcm}(b, c) + n^2 \\
+c^2 + a^2 &= n \operatorname{lcm}(c, a) + n^2
+\end{align*}
+for some positive integer $n$.
+% Kunci: $(k, k, k)$ for any positive integer $k$ (with $n = k$)

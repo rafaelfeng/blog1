@@ -1,0 +1,37 @@
+% Judul  : 10th Philippine Mathematical Olympiad National Stage Written Competition
+% Bundle : Philippine / National Stage Written
+% Set ID : 10th-philippine-mathematical-olympiad-na-clzcgm
+% Desk   : PMO: Philippine Mathematical Olympiad. Babak nasional, ujian tertulis.
+% Item   : 4
+%====================================================================
+
+% === Soal 1 | Topik: kombinatorika | Tipe: fillinblank ===
+Prove that the set $\{1, 2, \ldots, 2007\}$ can be expressed as the union of disjoint subsets $A_i$ ($i = 1, 2, \ldots, 223$) such that
+\begin{itemize}
+    \item each $A_i$ contains 9 elements, and
+    \item the sum of all the elements in each $A_i$ is the same.
+\end{itemize}
+% Kunci: proof
+
+% === Soal 2 | Topik: teori-bilangan | Tipe: fillinblank ===
+Find the largest integer $n$ such that
+\begin{align*}
+\frac{n^{2007} + n^{2006} + \cdots + n^2 + n + 1}{n + 2007}
+\end{align*}
+is an integer.
+% Kunci: $\frac{2007^{2008}-1}{2008} - 2007$
+
+% === Soal 3 | Topik: geometri | Tipe: fillinblank ===
+Let $P$ be a point outside a circle, and let the two tangent lines through $P$ touch the circle at $A$ and $B$. Let $C$ be a point on the minor arc $AB$, and let $\overrightarrow{PC}$ intersect the circle again at another point $D$. Let $L$ be the line that passes through $B$ and is parallel to $PA$, and let $L$ intersect $\overrightarrow{AC}$ and $\overrightarrow{AD}$ at points $E$ and $F$, respectively. Prove that $B$ is the midpoint of $EF$.
+% Kunci: proof
+
+% === Soal 4 | Topik: aljabar | Tipe: fillinblank ===
+Let $f$ be the function defined by
+\begin{align*}
+f(x) = \frac{2008^{2x}}{2008 + 2008^{2x}}, \quad x \in \mathbb{R}.
+\end{align*}
+Prove that
+\begin{align*}
+f\left(\frac{1}{2007}\right) + f\left(\frac{2}{2007}\right) + \cdots + f\left(\frac{2005}{2007}\right) + f\left(\frac{2006}{2007}\right) = 1003.
+\end{align*}
+% Kunci: proof

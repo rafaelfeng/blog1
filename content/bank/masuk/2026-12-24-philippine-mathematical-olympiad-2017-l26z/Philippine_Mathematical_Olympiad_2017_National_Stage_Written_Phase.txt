@@ -1,0 +1,28 @@
+% Judul  : Philippine Mathematical Olympiad 2017 National Stage Written Phase
+% Bundle : Philippine / National Stage Written
+% Set ID : philippine-mathematical-olympiad-2017-na-bkwa7j
+% Desk   : PMO: Philippine Mathematical Olympiad. Babak nasional, ujian tertulis.
+% Item   : 4
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Tipe: fillinblank ===
+Given $n \in \mathbb{N}$, let $\sigma(n)$ denote the sum of the divisors of $n$ and $\varphi(n)$ denote the number of positive integers $m \le n$ for which $\gcd(m, n) = 1$. Show that for all $n \in \mathbb{N}$,
+\[ \frac{1}{\varphi(n)} + \frac{1}{\sigma(n)} \ge \frac{2}{n} \]
+and determine when equality holds.
+% Kunci: equality holds iff $n = 1$
+
+% === Soal 2 | Topik: aljabar | Tipe: fillinblank ===
+Find all positive real numbers $a, b, c \le 1$ such that
+\[ \min\left\{\sqrt{\frac{ab + 1}{abc}}, \sqrt{\frac{bc + 1}{abc}}, \sqrt{\frac{ac + 1}{abc}}\right\} = \sqrt{\frac{1-a}{a}} + \sqrt{\frac{1-b}{b}} + \sqrt{\frac{1-c}{c}}. \]
+Modified from Problem 4 of the 2013 USA Math Olympiad.
+% Kunci: $(a, b, c) = \left(\frac{1}{1+r^2}, \frac{r^2}{1+r^2}, \frac{(r+1/r)^2}{1+(r+1/r)^2}\right)$ and permutations, $r > 0$
+
+% === Soal 3 | Topik: kombinatorika | Tipe: fillinblank ===
+Each of the numbers in the set $A = \{1, 2, \dots, 2017\}$ is colored either red or white. Prove that for $n \ge 18$, there exists a coloring of the numbers in $A$ such that any of its $n$-term arithmetic sequences contains both colors.
+
+Inspired by Problem 891 from Putnam and Beyond, T. Andreescu and R. Gelca, Springer (2007).
+% Kunci: proof
+
+% === Soal 4 | Topik: geometri | Tipe: fillinblank ===
+Circles $C_1$ and $C_2$ with centers at $O_1$ and $O_2$, respectively, intersect at two distinct points $A$ and $B$. Points $P$ and $Q$ are varying points on $C_1$ and $C_2$, respectively, such that $P$, $Q$ and $B$ are collinear and $B$ is always between $P$ and $Q$. Let lines $PO_1$ and $QO_2$ intersect at $R$, let $I$ be the incenter of $\triangle PQR$, and let $S$ be the circumcenter of $\triangle PIQ$. Show that as $P$ and $Q$ vary, $S$ traces an arc of a circle whose center is concyclic with $A$, $O_1$ and $O_2$.
+% Kunci: proof

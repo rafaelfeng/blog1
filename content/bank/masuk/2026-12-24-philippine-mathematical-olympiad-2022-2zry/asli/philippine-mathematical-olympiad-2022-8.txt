@@ -1,0 +1,8 @@
+% === Soal 8 | Topik: teori-bilangan | Tipe: fillinblank ===
+The set $S = \{1, 2, \dots, 2022\}$ is to be partitioned into $n$ disjoint subsets $S_1, S_2, \dots, S_n$ such that for each $i \in \{1, 2, \dots, n\}$, exactly one of the following statements is true:
+\begin{itemize}
+    \item[(a)] For all $x, y \in S_i$ with $x \ne y$, $\gcd(x, y) > 1$.
+    \item[(b)] For all $x, y \in S_i$ with $x \ne y$, $\gcd(x, y) = 1$.
+\end{itemize}
+Find the smallest value of $n$ for which this is possible.
+% Kunci: $15$

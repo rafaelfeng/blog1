@@ -1,0 +1,5 @@
+% === Soal 2 | Topik: aljabar | Tipe: fillinblank ===
+Find all positive real numbers $a, b, c \le 1$ such that
+\[ \min\left\{\sqrt{\frac{ab + 1}{abc}}, \sqrt{\frac{bc + 1}{abc}}, \sqrt{\frac{ac + 1}{abc}}\right\} = \sqrt{\frac{1-a}{a}} + \sqrt{\frac{1-b}{b}} + \sqrt{\frac{1-c}{c}}. \]
+Modified from Problem 4 of the 2013 USA Math Olympiad.
+% Kunci: $(a, b, c) = \left(\frac{1}{1+r^2}, \frac{r^2}{1+r^2}, \frac{(r+1/r)^2}{1+(r+1/r)^2}\right)$ and permutations, $r > 0$

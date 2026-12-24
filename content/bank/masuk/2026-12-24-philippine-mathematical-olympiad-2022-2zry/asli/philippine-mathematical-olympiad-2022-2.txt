@@ -1,0 +1,9 @@
+% === Soal 2 | Topik: kombinatorika | Tipe: fillinblank ===
+The PMO Magician has a special party game. There are $n$ chairs, labelled $1$ to $n$. There are $n$ sheets of paper, labelled $1$ to $n$.
+\begin{itemize}
+    \item On each chair, she attaches exactly one sheet whose number does not match the number on the chair.
+    \item She then asks $n$ party guests to sit on the chairs so that each chair has exactly one occupant.
+    \item Whenever she claps her hands, each guest looks at the number on the sheet attached to their current chair, and moves to the chair labelled with that number.
+\end{itemize}
+Show that if $1 < m \le n$, where $m$ is not a prime power, it is always possible for the PMO Magician to choose which sheet to attach to each chair so that everyone returns to their original seats after exactly $m$ claps.
+% Kunci: proof

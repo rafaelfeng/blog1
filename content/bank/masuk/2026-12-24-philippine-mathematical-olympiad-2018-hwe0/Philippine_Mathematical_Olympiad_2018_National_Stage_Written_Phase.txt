@@ -1,0 +1,38 @@
+% Judul  : Philippine Mathematical Olympiad 2018 National Stage Written Phase
+% Bundle : Philippine / National Stage Written
+% Set ID : philippine-mathematical-olympiad-2018-na-rcvses
+% Desk   : PMO: Philippine Mathematical Olympiad. Babak nasional, ujian tertulis.
+% Item   : 4
+%====================================================================
+
+% === Soal 1 | Topik: geometri | Tipe: fillinblank ===
+In triangle $ABC$ with $\angle ABC = 60^\circ$ and $5AB = 4BC$, points $D$ and $E$ are the feet of the altitudes from $B$ and $C$, respectively. $M$ is the midpoint of $BD$ and the circumcircle of triangle $BMC$ meets line $AC$ again at $N$. Lines $BN$ and $CM$ meet at $P$. Prove that $\angle EDP = 90^\circ$.
+% Kunci: proof
+
+% === Soal 2 | Topik: teori-bilangan | Tipe: fillinblank ===
+Suppose $a_1, a_2, \dots$ is a sequence of integers, and $d$ is some integer. For all natural numbers $n$,
+\begin{itemize}
+    \item[(i)] $|a_n|$ is prime;
+    \item[(ii)] $a_{n+2} = a_{n+1} + a_n + d$.
+\end{itemize}
+Show that the sequence is constant.
+% Kunci: proof
+
+% === Soal 3 | Topik: kombinatorika | Tipe: fillinblank ===
+Let $n$ be a positive integer. An $n \times n$ matrix (a rectangular array of numbers with $n$ rows and $n$ columns) is said to be a platinum matrix if
+\begin{itemize}
+    \item[(i)] the $n^2$ entries are integers from $1$ to $n$;
+    \item[(ii)] each row, each column, and the main diagonal (from the upper left corner to the lower right corner) contains each integer from $1$ to $n$ exactly once; and
+    \item[(iii)] there exists a collection of $n$ entries containing each of the numbers from $1$ to $n$, such that no two entries lie on the same row or column, and none of which lie on the main diagonal of the matrix.
+\end{itemize}
+Determine all values of $n$ for which there exists an $n \times n$ platinum matrix.
+
+This is based on the paper A Simple Method for Constructing Doubly Diagonalized Latin Squares by Ervin Gergely, Journal of Combinatorial Theory (A) 16, 266-272 (1974).
+% Kunci: all integers $n \ge 3$
+
+% === Soal 4 | Topik: teori-bilangan | Tipe: fillinblank ===
+Determine all ordered pairs $(x, y)$ of nonnegative integers that satisfy the equation
+\[ 3x^2 + 2 \cdot 9^y = x(4^{y+1} - 1). \]
+
+This is a modified version of Problem N2 from the 2010 IMO shortlist.
+% Kunci: $(2, 1)$, $(3, 1)$, $(3, 2)$, $(18, 2)$

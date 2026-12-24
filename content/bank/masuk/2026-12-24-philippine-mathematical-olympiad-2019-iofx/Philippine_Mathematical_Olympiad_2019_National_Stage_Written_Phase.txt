@@ -1,0 +1,30 @@
+% Judul  : Philippine Mathematical Olympiad 2019 National Stage Written Phase
+% Bundle : Philippine / National Stage Written
+% Set ID : philippine-mathematical-olympiad-2019-na-tijjab
+% Desk   : PMO: Philippine Mathematical Olympiad. Babak nasional, ujian tertulis.
+% Item   : 4
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Tipe: fillinblank ===
+Find all functions $f : \mathbb{R} \to \mathbb{R}$ such that
+\[ f(2xy) + f(f(x + y)) = xf(y) + yf(x) + f(x + y) \]
+for all real numbers $x$ and $y$.
+% Kunci: $f(x) = 0$, $f(x) = x$, $f(x) = 2 - x$
+
+% === Soal 2 | Topik: kombinatorika | Tipe: fillinblank ===
+Twelve students participated in a theater festival consisting of $n$ different performances. Suppose there were six students in each performance, and each pair of performances had at most two students in common. Determine the largest possible value of $n$.
+% Kunci: $4$
+
+% === Soal 3 | Topik: teori-bilangan | Tipe: fillinblank ===
+Find all triples $(a, b, c)$ of positive integers such that
+\begin{align*}
+a^2 + b^2 &= n \operatorname{lcm}(a, b) + n^2 \\
+b^2 + c^2 &= n \operatorname{lcm}(b, c) + n^2 \\
+c^2 + a^2 &= n \operatorname{lcm}(c, a) + n^2
+\end{align*}
+for some positive integer $n$.
+% Kunci: $(k, k, k)$ for any positive integer $k$ (with $n = k$)
+
+% === Soal 4 | Topik: geometri | Tipe: fillinblank ===
+In acute triangle $ABC$ with $\angle BAC > \angle BCA$, let $P$ be the point on side $BC$ such that $\angle PAB = \angle BCA$. The circumcircle of triangle $APB$ meets side $AC$ again at $Q$. Point $D$ lies on segment $AP$ such that $\angle QDC = \angle CAP$. Point $E$ lies on line $BD$ such that $CE = CD$. The circumcircle of triangle $CQE$ meets segment $CD$ again at $F$, and line $QF$ meets side $BC$ at $G$. Show that $B$, $D$, $F$, and $G$ are concyclic.
+% Kunci: proof

@@ -1,0 +1,39 @@
+% Judul  : Philippine Mathematical Olympiad 2016 National Stage Written Phase
+% Bundle : Philippine / National Stage Written
+% Set ID : philippine-mathematical-olympiad-2016-na-tkebqw
+% Desk   : PMO: Philippine Mathematical Olympiad. Babak nasional, ujian tertulis.
+% Item   : 5
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Tipe: fillinblank ===
+The operations below can be applied on any expression of the form $ax^2 + bx + c$.
+\begin{itemize}
+    \item[(I)] If $c \ne 0$, replace $a$ by $4a - \frac{3}{c}$ and $c$ by $\frac{c}{4}$.
+    \item[(II)] If $a \ne 0$, replace $a$ by $-\frac{a}{2}$ and $c$ by $-2c + \frac{3}{a}$.
+    \item[(III$_t$)] Replace $x$ by $x - t$, where $t$ is an integer. (Different values of $t$ can be used.)
+\end{itemize}
+Is it possible to transform $x^2 - x - 6$ into each of the following by applying some sequence of the above operations?
+\begin{itemize}
+    \item[(a)] $5x^2 + 5x - 1$
+    \item[(b)] $x^2 + 6x + 2$
+\end{itemize}
+% Kunci: neither (a) nor (b) is possible
+
+% === Soal 2 | Topik: teori-bilangan | Tipe: fillinblank ===
+Prove that the arithmetic sequence $5, 11, 17, 23, 29, \dots$ contains infinitely many primes.
+% Kunci: proof
+
+% === Soal 3 | Topik: aljabar | Tipe: fillinblank ===
+Let $n$ be any positive integer. Prove that
+\[ \sum_{i=1}^{n} \frac{1}{(i^2 + i)^{3/4}} > 2 - \frac{2}{\sqrt{n+1}}. \]
+% Kunci: proof
+
+% === Soal 4 | Topik: kombinatorika | Tipe: fillinblank ===
+Two players, A (first player) and B, take alternate turns in playing a game using 2016 chips as follows: the player whose turn it is, must remove $s$ chips from the remaining pile of chips, where $s \in \{2, 4, 5\}$. No one can skip a turn. The player who at some point is unable to make a move (cannot remove chips from the pile) loses the game. Who among the two players can force a win on this game?
+% Kunci: the second player (B) can force a win
+
+% === Soal 5 | Topik: geometri | Tipe: fillinblank ===
+Pentagon $ABCDE$ is inscribed in a circle. Its diagonals $AC$ and $BD$ intersect at $F$. The bisectors of $\angle BAC$ and $\angle CDB$ intersect at $G$. Let $AG$ intersect $BD$ at $H$, let $DG$ intersect $AC$ at $I$, and let $EG$ intersect $AD$ at $J$. If $FHGI$ is cyclic and
+\[ JA \cdot FC \cdot GH = JD \cdot FB \cdot GI, \]
+prove that $G$, $F$ and $E$ are collinear.
+% Kunci: proof

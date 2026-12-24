@@ -1,0 +1,5 @@
+% === Soal 1 | Topik: teori-bilangan | Tipe: fillinblank ===
+Given $n \in \mathbb{N}$, let $\sigma(n)$ denote the sum of the divisors of $n$ and $\varphi(n)$ denote the number of positive integers $m \le n$ for which $\gcd(m, n) = 1$. Show that for all $n \in \mathbb{N}$,
+\[ \frac{1}{\varphi(n)} + \frac{1}{\sigma(n)} \ge \frac{2}{n} \]
+and determine when equality holds.
+% Kunci: equality holds iff $n = 1$
