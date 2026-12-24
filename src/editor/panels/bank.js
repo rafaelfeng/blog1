@@ -83,6 +83,144 @@
       });
     }).catch(function (e) { E.setBusy(null); E.toast('Gagal mengembalikan: ' + e.message, 'error'); });
   }
+
+  // ---- publish every draft of the bank in ONE commit, and take that back
+  // The drafts are read from GitHub first: notes to check (periksa, catatan) are not in the index,
+  // and a draft sent after the last build may not be there either.
+  var TERBIT_KEY = 'bank-terbit';      // the last "publish all" sends: { t, files: [{ path, sha: draft, baru: published }] }
+  var terbitMem = null;
+  function terbitList() {
+    if (!terbitMem) { try { terbitMem = JSON.parse(localStorage.getItem(TERBIT_KEY) || '[]'); } catch (e) { terbitMem = []; } }
+    return terbitMem;
+  }
+  function saveTerbit(list) {
+    terbitMem = list.slice(0, 3);
+    try { localStorage.setItem(TERBIT_KEY, JSON.stringify(terbitMem)); } catch (e) { /* full: kept for this visit only */ }
+  }
+  function treeNow() {
+    return E.Store.tree(SOAL).then(function (now) {
+      if (!now) throw new Error('daftar berkas tidak bisa dibaca');
+      FILES = now; filesAt = Date.now();
+      return now;
+    });
+  }
+  function draftCount() { return (INDEX || []).filter(function (x) { return x.status !== 'terbit'; }).length; }
+  function notesOf(m) {
+    return (m.periksa || []).map(function (f) {
+      var d = /^duplikat:(.+)$/.exec(f);
+      return d ? 'Mungkin sama dengan soal ' + d[1] : Intake.FLAG_TEXT[f] || f;
+    }).concat(m.catatan ? [String(m.catatan)] : []);
+  }
+  // every draft in the repository now: { siap: [], catatan: [], gagal: [] } of { path, sha, text, d, label, notes }
+  function readDrafts() {
+    return treeNow().then(function (now) {
+      var known = {};
+      INDEX.forEach(function (x) { known[x.file] = x.status; });
+      var paths = Object.keys(now).filter(function (f) { return /\.tex$/.test(f) && known[f] !== 'terbit'; });
+      return E.Store.readMany(paths).then(function (texts) {
+        var out = { siap: [], catatan: [], gagal: [] }, fresh = [];
+        paths.forEach(function (f) {
+          var x = { path: f, sha: now[f], label: f };
+          try {
+            var d = x.d = BankLib.parseFile(texts[f]), m = d.meta;
+            x.label = (m.sumber && m.sumber.label) || m.id;
+            if (!known[f]) fresh.push({ d: d, file: f });
+            if (m.status === 'terbit') { E.Bank.noteStatus(m.id, 'terbit'); return; }
+            x.notes = notesOf(m);
+            var pub = BankLib.parseFile(texts[f]);
+            pub.meta.status = 'terbit'; delete pub.meta.periksa;
+            var errs = BankLib.validate(pub, RULES.tax);
+            if (errs.length) { x.notes = errs; out.gagal.push(x); return; }
+            x.text = BankLib.serializeFile(pub);
+            out[x.notes.length ? 'catatan' : 'siap'].push(x);
+          } catch (e) { x.notes = [e.message]; out.gagal.push(x); }
+        });
+        E.Bank.addDrafts(fresh);
+        return out;
+      });
+    });
+  }
+  // asks how many to publish; resolves to the chosen drafts, or null when closed
+  function askPublish(r) {
+    return new Promise(function (resolve) {
+      function names(list) { return h('ul.terbit-daftar', null, list.map(function (x) { return h('li', null, h('strong', null, x.label), ': ' + x.notes.join('; ')); })); }
+      var also = h('input', { type: 'checkbox' });
+      var ok = h('button.btn', { type: 'button', onclick: function () { close(chosen()); } });
+      function chosen() { return r.siap.concat(also.checked ? r.catatan : []); }
+      function count() { var n = chosen().length; ok.disabled = !n; ok.textContent = 'Terbitkan ' + n + ' soal'; }
+      also.addEventListener('change', count);
+      var box = h('dialog.token-dialog.terbit-dialog', { 'aria-label': 'Terbitkan semua draf' },
+        h('h2', null, 'Terbitkan semua draf'),
+        h('p', null, h('strong', null, r.siap.length + ' draf'), ' tanpa catatan siap terbit.'),
+        r.catatan.length ? h('div', null,
+          h('label', null, also, ' Sertakan juga ' + r.catatan.length + ' draf yang masih punya catatan'),
+          h('details', null, h('summary', null, 'Lihat catatannya'), names(r.catatan))) : null,
+        r.gagal.length ? h('details', null, h('summary', null, r.gagal.length + ' draf tidak bisa terbit karena datanya belum lengkap'), names(r.gagal)) : null,
+        h('p.muted', null, 'Semua dikirim sekaligus. Bisa diurungkan di tab Bank soal.'),
+        h('div.actions', null, ok, h('button.btn.btn-ghost', { type: 'button', onclick: function () { close(null); } }, 'Batal')));
+      function close(v) { box.remove(); resolve(v); }
+      box.addEventListener('cancel', function (e) { e.preventDefault(); close(null); });
+      count();
+      document.body.appendChild(box);
+      if (box.showModal) box.showModal(); else box.setAttribute('open', '');
+    });
+  }
+  // resolves to true when something was published
+  function publishDrafts() {
+    E.setBusy('Membaca semua draf…');
+    return readDrafts().then(function (r) {
+      E.setBusy(null);
+      if (!r.siap.length && !r.catatan.length && !r.gagal.length) { E.toast('Tidak ada draf: semua soal sudah terbit.'); return false; }
+      return askPublish(r).then(function (list) {
+        if (!list) return false;
+        E.setBusy('Menerbitkan ' + list.length + ' soal…');
+        return treeNow().then(function (now) {
+          // changed or deleted while the question was open: leave that one alone
+          var same = list.filter(function (x) { return now[x.path] === x.sha; });
+          if (!same.length) throw new Error('semua draf ini baru saja berubah, coba lagi');
+          return E.Store.commitFiles(same.map(function (x) { return { path: x.path, text: x.text }; }), 'Bank soal: terbitkan ' + same.length + ' soal').then(function () {
+            same.forEach(function (x) { E.Bank.noteStatus(x.d.meta.id, 'terbit'); });
+            var left = list.length - same.length;
+            var done = same.length + ' soal terbit.' + (left ? ' ' + left + ' dilewati karena baru saja berubah.' : '') + ' Situs diperbarui dalam beberapa menit.';
+            // the published versions, so that undoing never overwrites a later edit
+            return treeNow().then(function (after) {
+              saveTerbit([{ t: Date.now(), files: same.map(function (x) { return { path: x.path, sha: x.sha, baru: after[x.path] }; }) }].concat(terbitList()));
+            }).catch(function () { done += ' Daftar untuk mengurungkan tidak bisa disimpan.'; }).then(function () {
+              E.setBusy(null);
+              E.toast(done, 'ok');
+              return true;
+            });
+          });
+        });
+      });
+    }).catch(function (e) { E.setBusy(null); E.toast('Gagal menerbitkan: ' + e.message, 'error'); return false; });
+  }
+  function undoPublish(entry) {
+    E.setBusy('Mengembalikan ' + entry.files.length + ' soal menjadi draf…');
+    return treeNow().then(function (now) {
+      // edited or deleted since then: keep it as it is
+      var back = entry.files.filter(function (f) { return f.baru && now[f.path] === f.baru; });
+      return (back.length ? E.Store.commitFiles(back.map(function (f) { return { path: f.path, sha: f.sha }; }), 'Bank soal: kembalikan ' + back.length + ' soal menjadi draf') : Promise.resolve()).then(function () {
+        E.setBusy(null);
+        var gone = {};
+        back.forEach(function (f) { gone[f.path] = 1; FILES[f.path] = f.sha; });
+        INDEX.forEach(function (x) { if (gone[x.file]) x.status = 'tinjau'; });
+        saveTerbit(terbitList().filter(function (x) { return x !== entry; }));
+        var left = entry.files.length - back.length;
+        E.toast(back.length + ' soal kembali menjadi draf.' + (left ? ' ' + left + ' sudah diubah atau dihapus sejak itu, tidak disentuh.' : ''), 'ok');
+      });
+    }).catch(function (e) { E.setBusy(null); E.toast('Gagal mengembalikan: ' + e.message, 'error'); });
+  }
+  // the one button, for this tab and for Masukan; done() runs after something was published
+  function publishButton(done) {
+    var b = h('button.btn.terbit-semua', { type: 'button', onclick: function () {
+      b.disabled = true;
+      publishDrafts().then(function (ok) { b.disabled = false; b.refresh(); if (ok) done(); });
+    } });
+    b.refresh = function () { var n = draftCount(); b.hidden = !n; b.textContent = 'Terbitkan semua draf (' + n + ')'; };
+    b.refresh();
+    return b;
+  }
   var JENJANG = ['SD', 'SMP', 'SMA'];
   function topicName(id) { var t = BankLib.topicById(RULES.tax, id); return t ? t.nama : id; }
   var STATUS_NAMA = { draf: 'Draf', tinjau: 'Perlu ditinjau', terbit: 'Terbit' };
@@ -98,9 +236,10 @@
         var fBidang = h('select', null, h('option', { value: '' }, 'Semua bidang'), RULES.tax.bidang.map(function (b) { return h('option', { value: b.id }, b.nama); }));
         var listEl = h('ol.item-list');
         var formEl = h('div.item-form');
+        var pubAll = publishButton(function () { if (paketFilter) openPaket(paketFilter); else { formEl.innerHTML = ''; draw(); } });
         el.appendChild(h('div.panel-head', null,
           h('h2', null, 'Bank soal'),
-          h('div.actions', null, h('button.btn', { onclick: function () { openForm(null); } }, '+ Soal baru'))));
+          h('div.actions', null, pubAll, h('button.btn', { onclick: function () { openForm(null); } }, '+ Soal baru'))));
         el.appendChild(h('p.muted', null, 'Daftar dari build situs terakhir (' + INDEX.length + ' soal). Klasifikasi abu-abu = otomatis; pilih nilai lain untuk menimpanya. Hanya soal berstatus Terbit yang tampil di situs.'));
         // two ways to look at the bank: grouped by paket (competition, year, round) with
         // actions for the whole paket, or one flat list of problems
@@ -150,6 +289,11 @@
         }
         function drawUndo() {
           undoBar.innerHTML = '';
+          pubAll.refresh();
+          terbitList().forEach(function (x) {
+            undoBar.appendChild(h('div', null, x.files.length + ' draf diterbitkan sekaligus ' + new Date(x.t).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' ',
+              h('button.btn.btn-ghost', { onclick: function () { undoPublish(x).then(function () { if (paketFilter) openPaket(paketFilter); else draw(); }); } }, 'Kembalikan jadi draf')));
+          });
           var list = hapusList();
           if (!list.length) return;
           function line(x) {
@@ -598,6 +742,7 @@
       });
     },
     remove: removeProblems,
+    publishButton: publishButton,
     // is this file in the repository? null = not known (the list could not be read)
     hasFile: function (file) { return FILES ? !!FILES[file] : null; },
     // read the list again, unless it is only seconds old
