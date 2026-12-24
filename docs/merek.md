@@ -64,6 +64,8 @@ Halaman kursus punya kerangka sendiri, tanpa header dan footer situs: satu warna
 
 Setiap kelas punya gambar geometri sendiri di atas satu warna, digambar oleh `src/assets/js/kelas-kartu.js`, dan sisa tempat ditunjukkan dengan penggaris. Kartu, halaman kelas, dan pop-up promosi memakai gambar yang sama. Warnanya ditulis lewat `--kl-putih`, `--kl-tinta`, dan `--kl-kuning`.
 
+Dasbor, jendela jurnal, dan halaman terbuka kursus memakai `src/assets/css/ruang-alat.css` (`ra-`): gradasi dari warna peran atau warna kelas, kisi tipis di bidang gelap, dan bayangan yang jatuh ke bawah. Warna tetapnya `--kt-putih`, `--kt-kuning` (kontes) dan `--sm-putih` (simulasi).
+
 ## Gerak
 
 Semua gerak ada di `src/assets/js/gerak.js` dan `src/assets/css/gerak.css`. Aturannya: hanya `transform`, `opacity`, dan `clip-path` (halaman tidak bergeser), tiap bagian bergerak satu kali, dan semuanya diam bagi pembaca yang meminta gerak dikurangi. Angka dengan `data-naik` menghitung naik sampai angka yang tertulis di halaman.

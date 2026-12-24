@@ -27,6 +27,11 @@ joining; a contest without a level shows up under every level.
 time limit. The answers stay in the browser, the score is compared with the real participants, and the
 scoreboard and the season do not change.
 
+**Tools in the room.** Scratch paper per problem, larger text, hiding the clock and full screen come from
+`alat-ujian.js` and are the same in `simulasi/` and in the quizzes of a class. Scratches stay on the device
+and are not handed in. *Periksa perangkatmu* on a contest page (`kontes-siap.js`) tests storage, login,
+connection and the clock of the device before the start.
+
 After a change of `supabase/skema.sql` run it again in the Supabase SQL Editor. Until then the season
 table says that it is being prepared, and the button for doing a contest again stays hidden.
 
@@ -162,6 +167,8 @@ Limits that remain:
 | `scripts/lib/kontes-muat.js` | Reads and checks the contest files, decides what may be published. |
 | `scripts/lib/kontes-templates.js` | The pages. A `data-*` hook here must not be one of `anggota.js`, `app.js` or `kelas.js`, which run on every page (a test checks this). |
 | `src/assets/js/kontes.js` | A contest page and the room. All participant data goes through `Simpanan`. |
+| `src/assets/js/alat-ujian.js` | `PBUjian`: exam tools, shared with `simulasi/` and the quizzes of a class. |
+| `src/assets/js/kontes-siap.js` | The check of the device before a contest. |
 | `src/assets/js/kontes-hasil.js` | After the results: tabs, scoreboard, statistics. |
 | `src/assets/js/kontes-daftar.js` | *Jadwal* and *Sebelumnya*. |
 | `src/assets/js/kontes-saya.js` | *Peringkat* and *Kontesku*. |

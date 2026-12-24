@@ -109,7 +109,8 @@ function paketPage({ site, set, comp, tax, near = {} }) {
       <div class="ps-head-title">${Logos.html(set.k, rel, 'komp-logo-md')}<h1 class="bk-title">${e(title)}</h1></div>
       <p class="kk-facts">${[multi && set.jenjang, `${set.list.length} soal`, levelRange(set.list), comp && comp.negara].filter(Boolean).map(e).join(', ')}</p>
       <div class="ps-actions">
-        <a class="btn" href="cetak.html">${ICON_PRINT} PDF</a>
+        <a class="btn" href="${rel}simulasi/index.html#p=${e(set.key)}">Kerjakan sebagai simulasi</a>
+        <a class="btn btn-ghost" href="cetak.html">${ICON_PRINT} PDF</a>
         ${langs ? `<div class="lang-switch" role="group" aria-label="Bahasa soal"><button type="button" data-lang="id" aria-pressed="true">ID</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="both" aria-pressed="false">Dua-duanya</button></div>` : ''}
       </div>
     </div>

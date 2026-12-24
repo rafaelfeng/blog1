@@ -44,6 +44,10 @@ const ISI = [
     '<div class="ku-tanya"><p>Kenapa titik beratnya membagi garis berat 2 : 1?</p><p>Bandingkan luas keenam segitiga kecilnya. Semuanya sama besar.</p></div>'],
   ['Catatan setiap pertemuan', 'Ringkasan, pekerjaan rumah, dan materi tersimpan, juga kalau kamu berhalangan hadir.',
     '<div class="ku-catatan"><p><b>Pertemuan 4</b>Prinsip sarang merpati</p><ul><li data-ya>Baca ringkasan</li><li data-ya>Soal 1 sampai 3</li><li>Soal 4, tulis buktinya</li></ul></div>'],
+  ['Simulasi dengan waktu', 'Kerjakan paket ujian seperti hari aslinya. Setelah dinilai, kamu melihat soal mana yang perlu diulang.',
+    '<div class="ku-simulasi"><p><b>58.12</b><span>14 dari 20 terisi</span></p><ol>' + Array.from({ length: 20 }, (_, i) => `<li${i === 6 ? ' data-r' : i < 15 ? ' data-ya' : ''}>${i + 1}</li>`).join('') + '</ol></div>'],
+  ['Materi dan rekaman di satu folder', 'Rekaman, catatan, dan lembar soal kelas dikumpulkan di Google Drive dan bisa dibuka lagi kapan saja.',
+    '<ul class="ku-berkas"><li><b>Rekaman</b>Pertemuan 1 sampai 4</li><li><b>Catatan</b>Prinsip sarang merpati</li><li><b>Lembar soal</b>Pekan ke-4</li></ul>'],
   ['Rapor yang terukur', 'Kehadiran dan nilai dihitung dari kelas. Pengajarmu menambahkan catatan tentang langkah berikutnya.',
     '<dl class="ku-rapor"><div><dt>Hadir</dt><dd style="--isi:92%"></dd></div><div><dt>Tugas</dt><dd style="--isi:78%"></dd></div><div><dt>Kuis</dt><dd style="--isi:64%"></dd></div></dl>'],
 ];
@@ -55,7 +59,8 @@ const TANYA = [
   ['Apakah ada kelas privat?', 'Kamu bisa memintanya dari halaman Bantuan. Ceritakan materi dan waktu yang kamu inginkan.'],
 ];
 
-function kursusPage({ site }) {
+// numbers of the site itself: { soal, naskah }
+function kursusPage({ site, jumlah = {} }) {
   const rel = '../', { kelas } = site.kursus, sv = !!site.server, B = require('./kursus-bingkai');
   const wa = String((site.jual && site.jual.whatsapp) || '').replace(/\D/g, '').replace(/^0/, '62');
   const kabari = (j) => (wa ? `https://wa.me/${wa}?text=${encodeURIComponent(`Halo, saya ingin dikabari kalau kelas olimpiade matematika${j ? ` ${j}` : ''} di ${site.title} dibuka.`)}` : '');
@@ -65,10 +70,11 @@ function kursusPage({ site }) {
   const gambar = `<div class="kl-sampul" data-w="0">${Kartu.svg({ slug: 'kursus', sampul: 2 })}</div>`;
   return layout({
     site, rel, title: 'Kursus', skrip: sv ? [...require('./kursus-ruang-templates').ALAT, 'kursus.js'] : [], nav: 'kursus', bodyClass: 'tool-page kursus-page rk rk-buka', bingkai: B.umum({ site, rel }),
-    body: `<header class="rk-pembuka ku-atas"><div>
+    body: `<link rel="stylesheet" href="${rel}assets/css/ruang-alat.css"><header class="rk-pembuka ku-atas"><div>
       <h1>Kelas olimpiade matematika online</h1>
       <p class="lead">Belajar bersama pengajar, dengan soal dari bank soal yang sama. Jadwal, catatan, tugas, dan rapor ada di satu tempat.</p>
       <p class="akun-actions">${sv || kelas.length ? '<a class="btn" href="#kelas">Lihat semua kelas</a>' : kabari('') ? `<a class="btn" href="${e(kabari(''))}" rel="noopener" target="_blank">Kabari saya</a>` : ''}${sv ? '<a class="btn btn-ghost u-masuk" href="saya.html" data-ruangku>Buka ruang belajar</a>' : ''}</p>
+      ${jumlah.soal ? `<dl class="ku-angka"><div><dd>${jumlah.soal.toLocaleString('id-ID')}</dd><dt>soal di bank soal</dt></div><div><dd>${jumlah.naskah.toLocaleString('id-ID')}</dd><dt>naskah untuk simulasi</dt></div><div data-kursus-angka hidden><dd></dd><dt>kelas sedang dibuka</dt></div></dl>` : ''}
     </div><div class="ku-unggulan"${sv ? ' data-kursus-unggulan' : ''}>${gambar}</div></header>
     <section id="kelas" aria-labelledby="j-kelas"><h2 id="j-kelas">Pilihan kelas</h2>
       ${sv ? '<p class="ka-muat" role="status" data-kursus-muat>Memuat kelas…</p><div data-kursus-ada hidden><div class="ku-saring" data-kursus-saring></div><ul class="ku-daftar" data-kursus-daftar></ul></div>' : ''}
@@ -76,6 +82,8 @@ function kursusPage({ site }) {
     </section>
     ${sv ? `<section class="ku-isi" aria-labelledby="j-isi"><h2 id="j-isi">Yang kamu dapat di setiap kelas</h2>
       <ul>${ISI.map(([t, d, g]) => `<li><div class="ku-contoh" aria-hidden="true">${g}</div><h3>${t}</h3><p>${d}</p></li>`).join('')}</ul></section>` : ''}
+    <section class="ku-coba" aria-labelledby="j-coba"><div><h2 id="j-coba">Coba dulu, gratis</h2><p>Belum yakin mulai dari mana? Ukur kemampuanmu, lalu pilih kelas yang cocok.</p></div>
+      <ul><li><a href="${rel}simulasi/index.html"><strong>Simulasi ujian</strong><span>Naskah asli dengan batas waktu</span></a></li><li><a href="${rel}bank/latihan/index.html"><strong>Buat latihan</strong><span>Susun paket soal sendiri</span></a></li><li><a href="${rel}kontes/index.html"><strong>Kontes online</strong><span>Bandingkan dengan peserta lain</span></a></li></ul></section>
     <section class="rk-cara" id="cara" aria-labelledby="j-cara"><h2 id="j-cara">Cara ikut</h2><ol>${CARA.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></section>
     ${sv ? `<section class="ku-faq" id="tanya" aria-labelledby="j-faq"><h2 id="j-faq">Yang sering ditanyakan</h2><div>${TANYA.map(([t, d]) => `<details><summary>${t}</summary><p>${d}</p></details>`).join('')}
       ${wa ? `<p>Ada pertanyaan lain? <a href="https://wa.me/${wa}?text=${encodeURIComponent(`Halo, saya ingin bertanya tentang kelas di ${site.title}.`)}" rel="noopener" target="_blank">Tanya lewat WhatsApp</a></p>` : ''}</div></section>
@@ -87,7 +95,7 @@ function kelasPage({ site }) {
   const rel = '../', B = require('./kursus-bingkai');
   return layout({
     site, rel, title: 'Kelas', skrip: [...require('./kursus-ruang-templates').ALAT, 'kursus.js'], nav: 'kursus', bodyClass: 'tool-page kursus-page rk rk-buka', bingkai: B.umum({ site, rel }),
-    body: '<div data-kursus-info><p class="ka-muat" role="status">Memuat…</p></div><section class="ku-lain" data-kursus-lain hidden><h2>Kelas lain</h2><ul class="ku-daftar"></ul></section>'
+    body: `<link rel="stylesheet" href="${rel}assets/css/ruang-alat.css">` + '<div data-kursus-info><p class="ka-muat" role="status">Memuat…</p></div><section class="ku-lain" data-kursus-lain hidden><h2>Kelas lain</h2><ul class="ku-daftar"></ul></section>'
       + `<template data-kursus-isi><section class="ku-ringkas"><h2>Yang kamu dapat di kelas ini</h2><ul>${ISI.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ul></section></template>`,
   });
 }
