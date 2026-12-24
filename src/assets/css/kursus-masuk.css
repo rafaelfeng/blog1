@@ -1,0 +1,9 @@
+/* kursus/mengajar.html: the strip above "Hari ini" (src/assets/js/kursus-masuk.js) */
+.km { display: grid; gap: 14px; margin-bottom: 30px; }
+.km-sesi { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; padding: 20px 24px; border-radius: 18px; color: #fff; background: radial-gradient(120% 180% at 100% 0, #1C8F72, transparent 60%), linear-gradient(120deg, #0D6650, #084A39); box-shadow: 0 1px 2px rgba(8, 40, 30, .3), 0 16px 32px -18px rgba(8, 74, 57, .7); }
+.situs.rk main .km-sesi h2 { margin: 0 0 2px; color: #fff; font-size: 1.5rem; }
+.km-sesi p { margin: 0; }
+.situs .km-sesi .btn { padding: 12px 24px; background: #FFC531; color: #121A3E; font-size: 1.05rem; }
+.situs .km-sesi .btn:hover { background: #FFD25E; }
+.km-sesi .btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.km-sesi[data-jalan] { background: linear-gradient(120deg, #0B5544, #084A39); }

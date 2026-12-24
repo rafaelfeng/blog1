@@ -12,15 +12,15 @@ const AKAR = path.join(__dirname, '../..'), JS = path.join(AKAR, 'src/assets/js'
 const baca = (f) => fs.readFileSync(path.join(AKAR, f), 'utf8');
 const berkas = fs.readdirSync(JS).filter((f) => /kursus/.test(f)), skrip = Object.fromEntries(berkas.map((f) => [f, fs.readFileSync(path.join(JS, f), 'utf8')]));
 const semua = Object.values(skrip).join('\n') + baca('src/assets/js/peran.js') + baca('src/assets/js/ruang-rangka.js');
-const sql = baca('supabase/kursus.sql');
+const sql = baca('supabase/kursus.sql'), konsol = baca('supabase/konsol.sql');
 const site = { title: 'Situs Uji', url: 'https://x.co', server: { url: 'https://x.co', kunci: 'k' }, kursus: { kelas: [] }, jual: { whatsapp: '628</script>', rekening: { bank: 'B', nomor: 1, nama: 'N' } } };
 
 test('every function that a page calls exists in kursus.sql with these parameters', () => {
   const punya = {};
-  for (const m of sql.matchAll(/create or replace function public\.(\w+)\(([^)]*)\)/g)) punya[m[1]] = m[2].split(',').map((p) => p.trim()).filter(Boolean).map((p) => ({ nama: p.split(/\s+/)[0], wajib: !/ default /.test(p) }));
+  for (const m of (sql + konsol).matchAll(/create or replace function public\.((?:kelola_)?kursus\w*|(?!kelola_konsol)\w+)\(([^)]*)\)/g)) punya[m[1]] = m[2].split(',').map((p) => p.trim()).filter(Boolean).map((p) => ({ nama: p.split(/\s+/)[0], wajib: !/ default /.test(p) }));
   const dipanggil = new Set([...semua.matchAll(/'((?:kelola_)?kursus(?:_[a-z]+)*)'/g)].map((m) => m[1]).filter((n) => /_/.test(n)));
   assert.ok(dipanggil.size > 55);
-  for (const n of dipanggil) assert.ok(punya[n], `${n} is not in kursus.sql`);
+  for (const n of dipanggil) assert.ok(punya[n], `${n} is not in kursus.sql or konsol.sql`);
   for (const n of Object.keys(punya)) assert.ok(dipanggil.has(n), `no page uses ${n}`);
   for (const [, n, isi] of semua.matchAll(/(?:rpc|simpan|lakukan)\('((?:kelola_)?kursus_\w+)', \{ (\w[^\n]*)/g)) {
     // the names before a colon on the first level of the object
@@ -78,7 +78,7 @@ test('the frame: every entry of a menu has its part in the script of that page, 
   for (const p of PERAN) {
     const [, hal, isi] = MENU[p], js = R.HALAMAN[hal].skrip.map((s) => skrip[s]).join('\n'), layar = js.slice(js.indexOf('K.layar(akar, {'));
     for (const [id] of isi) assert.match(layar, new RegExp(`[{ ]'?${id}'?: \\[`), `${hal}#${id}`);
-    for (const [, h] of Object.entries(html)) assert.ok(h.includes(`data-untuk="${p}"`));
+    for (const [f, h] of Object.entries(html)) if (f !== 'kelola-kursus.html') assert.ok(h.includes(`data-untuk="${p}"`)); // that one stands in the console
     assert.ok(R.HALAMAN[hal].mode.includes(p));
   }
   for (const [f, h] of Object.entries(html)) { assert.doesNotMatch(h, /class="site-header|class="site-footer/, f); assert.match(h, /href="[./]*index\.html"/, `${f}: a way back to the site`); }

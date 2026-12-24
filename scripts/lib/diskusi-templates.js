@@ -4,6 +4,7 @@
 
 const { escapeHtml: e } = require('./tex');
 const { layout } = require('./templates');
+const { bingkai } = require('./konsol-bingkai');
 
 const css = (rel) => `<link rel="stylesheet" href="${rel}assets/css/diskusi.css">`;
 
@@ -25,17 +26,11 @@ const pengaturanSurel = (site) => (site.server && site.server.pengingat ? `<deta
           <label class="ag-setuju"><input type="checkbox" name="kontes"> <span><strong>Kontes.</strong> Sehari sebelum kontes dimulai, dan sekali lagi menjelang mulai.</span></label>
           <button class="btn" type="submit" disabled>Simpan</button><p class="login-msg" data-kabar role="status"></p></form></details>` : '');
 
-// one more part of kelola.html
-const kelolaBagian = () => `<h2>Diskusi dan laporan</h2>
-        <p class="muted" data-kd-ringkas>Laporan kesalahan soal, komentar yang dilaporkan, dan anggota yang diblokir.</p>
-        <p><a class="btn" href="kelola-diskusi.html">Kelola diskusi</a></p>`;
-
 function kelolaDiskusiPage({ site }) {
   return layout({
-    site, rel: '', title: 'Kelola diskusi', pengelola: true, bodyClass: 'tool-page kelola-page', skrip: ['tulisan.js', 'kelola-diskusi.js'],
+    site, rel: '', title: 'Kelola diskusi', pengelola: true, bingkai: bingkai({ site, judul: 'Diskusi dan laporan' }), bodyClass: 'tool-page kelola-page kn', skrip: ['tulisan.js', 'kelola-diskusi.js'],
     body: `${css('')}
-    <nav class="crumbs"><a href="index.html">Beranda</a> › <a href="kelola.html">Kelola</a> › Diskusi</nav>
-    <h1>Kelola diskusi</h1>
+    <h1>Diskusi dan laporan</h1>
     <p class="login-msg" data-kabar role="status">Memuat…</p>
     <div data-kd hidden></div>`,
   });
@@ -54,4 +49,4 @@ function berhentiPage({ site }) {
   });
 }
 
-module.exports = { tombolLapor, diskusi, pengaturanSurel, kelolaBagian, kelolaDiskusiPage, berhentiPage };
+module.exports = { tombolLapor, diskusi, pengaturanSurel, kelolaDiskusiPage, berhentiPage };
