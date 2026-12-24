@@ -1,36 +1,13 @@
-// kursus/saya.html (pupils) and kursus/mengajar.html (tutors): the next session, work that waits,
-// classes and the calendar. One answer of the server serves both (kursus_saya).
+// kursus/saya.html, the room of a pupil: today, calendar, tasks, progress, invoices, parents.
+// Everything comes from one answer of the server (kursus_saya); d.versi 2 has the newer parts.
 (function () {
   'use strict';
-  var K = window.Kursus, akar = document.querySelector('[data-kelasku], [data-mengajar]');
+  var K = window.Kursus, akar = document.querySelector('[data-kelasku]');
   if (!K || !akar || !K.wajibMasuk()) return;
-  var A = K.A, el = A.el, mengajar = akar.hasAttribute('data-mengajar');
+  var A = K.A, el = A.el, P = K.papan, d = null, kerja = [], aktif = [], sesi = [], pr = [];
+  var TUGAS = { belum: ['Belum dikerjakan', 'tunggu'], jalan: ['Sedang dikerjakan', 'jalan'], nanti: ['Belum dibuka', ''], lewat: ['Tidak dikerjakan', 'batal'], dikoreksi: ['Sedang dinilai', ''], selesai: ['Selesai', 'beres'] };
+  function lama() { return K.kosong('Bagian ini belum tersedia', 'Pengelola perlu memperbarui basis data situs dulu.'); }
 
-  function bagian(judul, isi, sisi) { return el('section', [el('div', [el('h2', judul), sisi || ''], { 'class': 'ka-antara' })].concat(isi)); }
-  function berikut(sesi) {
-    var s = sesi.filter(function (x) { return x.status === 'jadwal' && x.mulai + x.menit * 60000 > Date.now(); })[0];
-    if (!s) return '';
-    var hitung = el('strong', '', { 'class': 'ks-hitung' });
-    (function detak() {
-      var t = s.mulai - Date.now();
-      hitung.textContent = t <= 0 ? 'Sedang berlangsung' : 'Mulai ' + A.sisa(t) + ' lagi';
-      if (document.contains(hitung) || t > 0) setTimeout(detak, 1000);
-    })();
-    return el('section', [el('div', [el('p', s.judul ? s.nama : 'Sesi berikutnya'), el('h2', s.judul || s.nama), el('p', K.kapan(s.mulai) + ', ' + K.rentang(s)), s.siapkan ? K.berTautan('Siapkan: ' + s.siapkan) : '', s.tempat && !K.tautan(s.tempat) ? el('p', 'Tempat: ' + s.tempat) : '']),
-      el('div', [hitung, el('p', [K.masukSesi(s), el('a', 'Buka kelas', { 'class': 'btn btn-ghost', href: 'ruang.html?k=' + s.kursus + '#sesi-' + s.no })], { 'class': 'akun-actions' })])], { 'class': 'ks-berikut' });
-  }
-  function agenda(s) {
-    var st = K.statusSesi(s);
-    return el('a', [el('span', K.jam(s.mulai)), el('span', [el('strong', s.nama), el('span', [K.kapan(s.mulai), s.judul].filter(Boolean).join(' · '))]), st[1] ? K.pil(st[0], st[1]) : ''], { href: 'ruang.html?k=' + s.kursus + '#sesi-' + s.no, 'data-batal': s.status === 'batal' ? '1' : null });
-  }
-  function kalender(sesi) {
-    return bagian('Kalender', K.kalender(sesi, agenda), sesi.some(function (s) { return s.status === 'jadwal' && s.mulai > Date.now(); }) ? A.tombol('Simpan ke kalender', function () { K.ics(sesi); }, true) : '');
-  }
-  function kelas(k, href, ket) {
-    return el('li', el('a', [el('span', [K.pil(K.JENIS[k.jenis], k.jenis), k.jenjang ? K.pil(k.jenjang) : ''], { 'class': 'ks-pil-baris' }), el('strong', k.nama), el('span', ket)], { href: href }));
-  }
-
-  // ---------------------------------------------------------------- pupils
   function pendaftaran(k) {
     var r = K.cfg.rekening, bayar = k.harga > 0;
     return el('li', [el('div', [el('h3', k.nama), el('p', 'Pendaftaran nomor ' + k.no + '. ' + K.harga(k) + '.'),
@@ -38,50 +15,87 @@
     el('p', [K.wa(K.cfg.wa, 'Halo, saya mendaftar kelas "' + k.nama + '", nomor pendaftaran ' + k.no + (bayar ? ', ' + K.harga(k) + '. Ini bukti transfernya:' : '. Mohon diperiksa.'), bayar ? 'Kirim bukti transfer' : 'Kabari pengelola', 'btn'),
       A.tombol('Batalkan', function () { A.dialog('Batalkan pendaftaran?', el('p', 'Pendaftaranmu di ' + k.nama + ' dihapus. Kalau sudah transfer, hubungi pengelola dulu.'), 'Batalkan pendaftaran', function () { return K.rpc('kursus_ikut_batal', { kode: k.slug }); }, true).then(function (ya) { if (ya) muat(); }); }, true)], { 'class': 'akun-actions' })], { id: 'daftar-' + k.no });
   }
-  var TUGAS = { belum: ['Belum dikerjakan', 'tunggu'], jalan: ['Sedang dikerjakan', 'jalan'], nanti: ['Belum dibuka', ''] };
-  function tugas(t) {
-    var s = TUGAS[t.status];
-    return el('li', [el('div', [el('a', t.judul, { href: 'tugas.html?t=' + t.no }), el('span', [t.nama, t.status === 'nanti' ? 'dibuka ' + A.jamPendek(t.buka) : t.tutup ? 'tenggat ' + A.jamPendek(t.tutup) : 'tanpa tenggat'].join(' · '), { 'class': 'muted' })]), K.pil(s[0], s[1])]);
+  function kelas(L) { return P.daftarKelas(L.map(function (k) { return P.kelas(k, 'ruang.html?k=' + k.slug, k.jadwal || k.pengajar.map(function (g) { return g.nama; }).join(', ')); })); }
+  function ingatPr(s) { return { judul: 'Pekerjaan rumah ' + (s.judul || s.nama), ket: s.pr.length > 110 ? s.pr.slice(0, 108) + '…' : s.pr, href: P.ruang(s), k: s.kursus, kotak: P.pr(s), urut: s.mulai + 7 * 86400000 }; }
+
+  // ---------------------------------------------------------------- today
+  function hariIni() {
+    var tunggu = d.kelas.filter(function (k) { return k.ikut === 'menunggu'; }), kini = K.hariKe(Date.now()), hari = sesi.filter(function (s) { return s.status === 'jadwal' && K.hariKe(s.mulai) === kini; }).length;
+    if (!d.kelas.length) return [el('h1', P.sapa(P.namaku())), K.kosong('Kamu belum ikut kelas', 'Setelah terdaftar, jadwal, materi, tugas, dan catatan setiap pertemuan muncul di sini.', [el('a', 'Lihat kelas yang dibuka', { 'class': 'btn', href: 'index.html#kelas' }), el('a', 'Minta kelas privat', { 'class': 'btn btn-ghost', href: 'bantuan.html#privat' })])];
+    var bayar = (d.tagihan || []).filter(function (t) { return t.status === 'belum'; });
+    var L = kerja.filter(function (t) { return t.status !== 'nanti'; }).map(function (t) { return { judul: t.judul, ket: t.nama + (t.status === 'jalan' ? ', sedang kamu kerjakan' : ''), href: 'tugas.html?t=' + t.no, k: t.kursus, tanda: t.tutup ? P.tenggat(t.tutup) : '', dekat: t.tutup && t.tutup - Date.now() < 2 * 86400000, urut: t.tutup || Infinity }; })
+      .concat(pr.filter(function (s) { return !s.prBeres; }).map(ingatPr), bayar.map(function (t) { return { judul: 'Bayar ' + t.judul, ket: K.rupiah(t.jumlah) + ', ' + t.nama, href: '#tagihan', tanda: t.tenggat ? K.tglIso(t.tenggat) : '', dekat: t.tenggat && t.tenggat <= K.isoHari(Date.now()), urut: t.tenggat ? Date.parse(t.tenggat) : Infinity }; }))
+      .sort(function (a, b) { return a.urut - b.urut; });
+    var ringkas = P.kalimat([hari ? hari + ' kelas hari ini' : '', kerja.length ? kerja.length + ' tugas yang menunggu' : '', bayar.length ? bayar.length + ' tagihan' : '']);
+    return [el('header', [el('h1', P.sapa(P.namaku())), aktif.length ? el('p', ringkas ? 'Ada ' + ringkas + '.' : 'Tidak ada kelas atau tugas yang menunggu hari ini.') : ''], { 'class': 'rk-sapa' }),
+      tunggu.length ? P.bagian('Menunggu persetujuan', el('ul', tunggu.map(pendaftaran), { 'class': 'ks-tunggu' })) : '',
+      aktif.length ? P.penggaris({ sesi: sesi, tugas: kerja }) : '',
+      aktif.length ? el('div', [el('div', [P.berikut(sesi, function (s) { return [K.masukSesi(s), el('a', 'Buka kelas', { 'class': 'btn btn-ghost', href: P.ruang(s) }), s.izin ? el('span', 'Kamu izin untuk sesi ini.') : P.tombolIzin(s, muat)]; }), P.bagian('Kelasmu', kelas(aktif))]),
+        el('div', P.bagian('Perlu dikerjakan', P.perlu(L.slice(0, 8), 'Semua tugas dan pekerjaan rumah sudah beres.'), L.length > 8 ? el('a', 'Semua ' + L.length, { href: '#tugas' }) : ''))], { 'class': 'rk-dua' }) : '',
+      kelasLain()];
   }
-  function murid(d) {
-    var aktif = d.kelas.filter(function (k) { return k.terbuka; }), tunggu = d.kelas.filter(function (k) { return k.ikut === 'menunggu'; }), lain = d.kelas.filter(function (k) { return !k.terbuka && k.ikut !== 'menunggu'; });
-    var kerja = d.tugas.filter(function (t) { return TUGAS[t.status]; }), sesi = d.sesi.filter(function (s) { return !s.ajar; });
-    if (!d.kelas.length) {
-      akar.replaceChildren(K.kosong('Kamu belum ikut kelas', 'Setelah terdaftar, jadwal, materi, tugas, dan catatan setiap pertemuan muncul di sini.', [el('a', 'Lihat kelas yang dibuka', { 'class': 'btn', href: 'index.html' }), el('a', 'Minta kelas privat', { 'class': 'btn btn-ghost', href: 'bantuan.html#privat' })]));
-      return;
+  function kelasLain() {
+    var L = d.kelas.filter(function (k) { return !k.terbuka && k.ikut !== 'menunggu'; });
+    return L.length ? P.bagian('Kelas sebelumnya', el('ul', L.map(function (k) {
+      return el('li', [el('div', [el('strong', k.nama), k.catatan ? el('span', 'Catatan: ' + k.catatan, { 'class': 'muted' }) : '']), K.pil(k.ikut === 'ditolak' ? 'Tidak diterima' : k.ikut === 'berhenti' ? 'Berhenti' : k.sampai ? 'Masa kelas sampai ' + K.tglIso(k.sampai) : 'Belum dibuka', 'batal')]);
+    }), { 'class': 'ks-baris' })) : '';
+  }
+
+  function jadwal() {
+    var depan = sesi.some(function (s) { return s.status === 'jadwal' && s.mulai > Date.now(); });
+    return [depan ? el('p', A.tombol('Simpan ke kalender ponsel', function () { K.ics(sesi); }, true), { 'class': 'akun-actions' }) : '', P.penggaris({ sesi: sesi, tugas: d.tugas }), P.bagian('Sebulan', K.kalender(sesi, P.agenda()))];
+  }
+
+  // ---------------------------------------------------------------- tasks
+  function tugasBaris(t) {
+    var s = TUGAS[t.status];
+    return el('li', [el('div', [el('a', t.judul, { href: 'tugas.html?t=' + t.no }), el('span', [t.nama, t.status === 'nanti' ? 'dibuka ' + A.jamPendek(t.buka) : t.tutup ? 'tenggat ' + A.jamPendek(t.tutup) : 'tanpa tenggat'].join(', '), { 'class': 'muted' })]),
+      t.hasil ? el('strong', A.angka(t.hasil.nilai) + ' / ' + A.angka(t.hasil.maks), { 'class': 'ks-nilai' }) : K.pil(s[0], s[1])]);
+  }
+  function tugas() {
+    var isi = el('div'), B = { belum: kerja, selesai: d.tugas.filter(function (t) { return kerja.indexOf(t) < 0; }).reverse() };
+    function lukis(j) {
+      isi.replaceChildren();
+      A.tambah(isi, j === 'pr' ? P.perlu(pr.map(ingatPr), 'Belum ada pekerjaan rumah dalam dua bulan terakhir.') : B[j].length ? el('ul', B[j].map(tugasBaris), { 'class': 'ks-baris' }) : el('p', j === 'belum' ? 'Tidak ada tugas yang menunggu.' : 'Tugas yang sudah selesai atau lewat tenggat muncul di sini.', { 'class': 'ka-info' }));
     }
-    A.tambah((akar.replaceChildren(), akar), [
-      tunggu.length ? bagian('Menunggu persetujuan', el('ul', tunggu.map(pendaftaran), { 'class': 'ks-tunggu' })) : '',
-      berikut(sesi),
-      aktif.length ? el('div', [el('div', [
-        bagian('Tugas', kerja.length ? el('ul', kerja.map(tugas), { 'class': 'ks-baris' }) : el('p', 'Tidak ada tugas yang menunggu.', { 'class': 'muted' })),
-        bagian('Kelasmu', el('ul', aktif.map(function (k) { return kelas(k, 'ruang.html?k=' + k.slug, k.jadwal || k.pengajar.map(function (g) { return g.nama; }).join(', ')); }), { 'class': 'ks-kelas' })),
-        d.rapor.length ? bagian('Rapor', el('ul', d.rapor.map(function (r) { return el('li', [el('div', [el('a', r.periode, { href: 'rapor.html?n=' + r.no }), el('span', r.nama + ' · terbit ' + K.tglPendek(r.terbit), { 'class': 'muted' })])]); }), { 'class': 'ks-baris' })) : '',
-      ]), kalender(sesi)], { 'class': 'ks-dua' }) : '',
-      lain.length ? bagian('Kelas lain', el('ul', lain.map(function (k) {
-        return el('li', [el('div', [el('strong', k.nama), k.catatan ? el('span', 'Catatan: ' + k.catatan, { 'class': 'muted' }) : '']), K.pil(k.ikut === 'ditolak' ? 'Tidak diterima' : k.ikut === 'berhenti' ? 'Berhenti' : k.sampai ? 'Masa kelas sampai ' + K.tglIso(k.sampai) : 'Belum dibuka', 'batal')]);
-      }), { 'class': 'ks-baris' })) : '',
-      el('p', [el('a', 'Cari kelas lain', { href: 'index.html' }), el('a', 'Minta kelas privat', { href: 'bantuan.html#privat' }), el('a', 'Bantuan', { href: 'bantuan.html' })], { 'class': 'ks-kaki' }),
-    ]);
+    lukis('belum');
+    return [K.saring([['belum', 'Perlu dikerjakan (' + kerja.length + ')'], ['selesai', 'Selesai']].concat(d.versi ? [['pr', 'Pekerjaan rumah (' + pr.filter(function (s) { return !s.prBeres; }).length + ')']] : []), 'belum', lukis, 'Tugas'), isi];
+  }
+
+  // ---------------------------------------------------------------- progress
+  function kemajuan() {
+    var isi = el('div'), ikut = d.kelas.filter(function (k) { return k.terbuka; });
+    function lukis(k) {
+      var S = sesi.filter(function (s) { return !k || s.kursus === k; }), h = P.hadir(S), N = P.persen(d.tugas.filter(function (t) { return !k || t.kursus === k; }).slice().sort(function (a, b) { return a.no - b.no; })), rata = N.length ? N.reduce(function (a, x) { return a + x.v; }, 0) / N.length : 0;
+      isi.replaceChildren(); A.tambah(isi, [
+        P.angka([['kehadiran', h.total ? Math.round(100 * (h.hadir || 0) / h.total) + '%' : '–'], ['rata-rata nilai tugas', N.length ? A.angka(Math.round(rata)) : '–'], ['tugas dinilai', String(N.length)]]),
+        el('div', [P.bagian('Nilai tugas', N.length ? P.grafik(N) : el('p', 'Grafik muncul setelah ada tugas yang dinilai.', { 'class': 'ka-info' })),
+          P.bagian('Kehadiran', h.total ? [P.jejak(S), el('p', 'Hadir ' + (h.hadir || 0) + ' dari ' + h.total + ' sesi dalam dua bulan terakhir.')] : el('p', 'Belum ada sesi yang tercatat.', { 'class': 'ka-info' }))], { 'class': 'rk-dua' })]);
+    }
+    lukis('');
+    return [ikut.length > 1 ? K.saring([['', 'Semua kelas']].concat(ikut.map(function (k) { return [k.slug, k.nama]; })), '', lukis, 'Kelas') : '', isi,
+      P.bagian('Rapor', d.rapor.length ? el('ul', d.rapor.map(function (r) { return el('li', [el('div', [el('a', r.periode, { href: 'rapor.html?n=' + r.no }), el('span', r.nama + ', terbit ' + K.tglPendek(r.terbit), { 'class': 'muted' })]), el('a', 'Buka', { 'class': 'btn btn-ghost', href: 'rapor.html?n=' + r.no })]); }), { 'class': 'ks-baris' }) : el('p', 'Rapor muncul di sini setelah diterbitkan pengajar.', { 'class': 'ka-info' }))];
+  }
+
+  // ---------------------------------------------------------------- parents
+  function keluarga() {
+    if (!d.versi) return lama();
+    var kotak = el('div');
+    function kode() { K.rpc('kursus_wali_kode').then(function (x) { kotak.replaceChildren(el('p', [el('span', x.kode.slice(0, 4) + '-' + x.kode.slice(4), { 'class': 'rk-kode' })]), el('p', 'Berlaku untuk satu orang sampai ' + A.jamPendek(x.sampai) + ' WIB. Berikan hanya ke orang tua atau walimu.'), el('p', A.tombol('Salin kode', function () { A.salin(x.kode, 'Kode disalin.'); }, true), { 'class': 'akun-actions' })); }, A.gagal); }
+    return [el('p', 'Orang tua bisa melihat jadwal, kehadiran, nilai, rapor, dan tagihanmu dari akun mereka sendiri. Mereka tidak bisa melihat pertanyaanmu di kelas atau jawabanmu di tugas.', { 'class': 'lead' }),
+      d.wali.length ? P.bagian('Yang mengikuti kelasmu', el('ul', d.wali.map(function (w) { return el('li', [el('strong', w.nama), A.tombol('Putuskan', function () { A.dialog('Putuskan ' + w.nama + '?', el('p', 'Akun ini tidak bisa lagi melihat kelasmu.'), 'Putuskan', function () { return K.rpc('kursus_wali_lepas', { siapa: w.id }); }, true).then(function (ya) { if (ya) muat(); }); }, true)]); }), { 'class': 'ks-baris' })) : '',
+      P.bagian(d.wali.length ? 'Tambah orang tua' : 'Undang orang tua', [el('ol', [el('li', 'Buat kode di bawah ini.'), el('li', ['Minta orang tuamu masuk dengan akunnya sendiri, lalu buka ', el('strong', 'Untuk orang tua'), ' di menu Kursus.']), el('li', 'Mereka memasukkan kodenya di sana.')]), el('p', A.tombol('Buat kode', kode), { 'class': 'akun-actions' }), kotak])];
+  }
+
+  function gambar() {
+    aktif = d.kelas.filter(function (k) { return k.terbuka; }); sesi = d.sesi.filter(function (s) { return !s.ajar; });
+    kerja = d.tugas.filter(function (t) { return /^(belum|jalan|nanti)$/.test(t.status); });
+    pr = d.versi ? sesi.filter(function (s) { return s.status === 'selesai' && s.pr; }).reverse() : [];
+    K.layar(akar, { 'hari-ini': ['Hari ini', hariIni, true], jadwal: ['Jadwal', jadwal], tugas: ['Tugas', tugas], kemajuan: ['Kemajuan', kemajuan], tagihan: ['Tagihan', function () { return d.versi ? P.tagihan(d.tagihan, muat) : lama(); }], keluarga: ['Orang tua', keluarga] });
     // the enrollment that was just made
     var h = /^#daftar-\d+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
     if (h) { A.bilang('Pendaftaran terkirim.', 'ok'); h.scrollIntoView({ block: 'center' }); }
   }
-
-  // ---------------------------------------------------------------- tutors
-  function guru(d) {
-    var g = d.pengajar;
-    if (!g || g.status !== 'aktif') { if (window.KursusLamar) window.KursusLamar(akar, g, muat); else akar.replaceChildren(K.kosong('Akun ini belum terdaftar sebagai pengajar', 'Hubungi pengelola situs untuk mulai mengajar di sini.')); return; }
-    var sesi = d.sesi.filter(function (s) { return s.ajar; }), jurnal = sesi.filter(function (s) { return s.status === 'jadwal' && s.mulai + s.menit * 60000 < Date.now(); });
-    var perlu = jurnal.map(function (s) { return el('li', [el('div', [el('a', 'Isi jurnal ' + s.nama, { href: 'ruang.html?k=' + s.kursus + '#sesi-' + s.no }), el('span', K.kapan(s.mulai) + ', ' + K.rentang(s), { 'class': 'muted' })]), K.pil('Jurnal', 'tunggu')]); })
-      .concat(d.periksa.map(function (t) { return el('li', [el('div', [el('a', 'Nilai ' + t.judul, { href: 'periksa.html?t=' + t.no }), el('span', t.nama, { 'class': 'muted' })]), K.pil(t.lembar + ' lembar', 'tunggu')]); }));
-    A.tambah((akar.replaceChildren(), akar), [berikut(sesi), el('div', [el('div', [
-      bagian('Perlu dikerjakan', perlu.length ? el('ul', perlu, { 'class': 'ks-baris' }) : el('p', 'Semua jurnal terisi dan semua tugas sudah dinilai.', { 'class': 'muted' })),
-      bagian('Kelas yang kamu ajar', d.mengajar.length ? el('ul', d.mengajar.map(function (k) { return kelas(k, 'ruang.html?k=' + k.slug, k.ganti ? 'Kamu pengganti' : k.terisi + ' murid' + (k.jadwal ? ' · ' + k.jadwal : '')); }), { 'class': 'ks-kelas' }) : el('p', 'Belum ada kelas. Pengelola akan memasangkanmu dengan kelas.', { 'class': 'muted' })),
-      el('div', null, { 'data-alat-pengajar': '' }),
-    ]), kalender(sesi)], { 'class': 'ks-dua' })]);
-    if (window.KursusPengajar) window.KursusPengajar(akar.querySelector('[data-alat-pengajar]'), g);
-  }
-  function muat() { return K.rpc('kursus_saya').then(mengajar ? guru : murid).catch(K.galatHalaman(akar, muat)); }
+  function muat() { return K.rpc('kursus_saya').then(function (x) { d = x; gambar(); }).catch(K.galatHalaman(akar, muat)); }
   muat();
 })();

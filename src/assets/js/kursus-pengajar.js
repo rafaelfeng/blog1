@@ -4,8 +4,8 @@
   'use strict';
   var K = window.Kursus, A = K.A, el = A.el, HARI = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
 
-  window.KursusLamar = function (akar, g, muat) {
-    if (g && g.status === 'henti') return akar.replaceChildren(K.kosong('Akun pengajarmu sedang dihentikan', g.catatan || 'Hubungi pengelola lewat halaman Bantuan.', el('a', 'Bantuan', { 'class': 'btn', href: 'bantuan.html' })), el('div', null, { 'data-rekap': '' })), rekap(A.$('[data-rekap]', akar));
+  function lamar(akar, g, muat) {
+    if (g && g.status === 'henti') return A.tambah((akar.replaceChildren(), akar), [K.kosong('Akun pengajarmu sedang dihentikan', g.catatan || 'Hubungi pengelola lewat halaman Bantuan.', el('a', 'Bantuan', { 'class': 'btn', href: 'bantuan.html' })), el('h2', 'Honor')].concat(rekap()));
     g = g || { jenjang: [], bidang: '', pengalaman: '', bio: '', status: '' };
     var jenjang = ['SD', 'SMP', 'SMA'].map(function (j) { var c = K.centang(j, g.jenjang.indexOf(j) >= 0); c.dataset.j = j; return c; });
     var bidang = A.isian('Bidang', { maxlength: 200, required: true, nilai: g.bidang, placeholder: 'Aljabar, kombinatorika' }), alami = A.isian('Pengalaman', { rows: 6, minlength: 20, maxlength: 3000, required: true, nilai: g.pengalaman }, 'Prestasi, pengalaman mengajar, dan tautan yang bisa dilihat. Hanya dibaca pengelola.');
@@ -15,12 +15,12 @@
       ev.preventDefault(); b.disabled = true;
       K.rpc('kursus_lamar', { p: { jenjang: jenjang.filter(function (c) { return c.masukan.checked; }).map(function (c) { return c.dataset.j; }), bidang: bidang.masukan.value, pengalaman: alami.masukan.value, bio: bio.masukan.value } }).then(muat).then(function () { A.bilang('Lamaranmu terkirim.', 'ok'); }, function (e) { b.disabled = false; A.gagal(e); });
     });
-    akar.replaceChildren(el('p', g.status === 'menunggu' ? 'Lamaranmu sedang dibaca pengelola. Kamu masih bisa mengubahnya di bawah.' : g.status === 'ditolak' ? 'Lamaranmu belum diterima.' + (g.catatan ? ' Catatan pengelola: ' + g.catatan : '') + ' Kamu boleh memperbaikinya dan mengirim ulang.' : 'Ingin mengajar di sini? Isi lamaran singkat ini. Setelah disetujui, kelas, jadwal, dan rekap mengajarmu ada di halaman ini.', { 'class': g.status ? 'ka-info' : 'lead' }), f);
-  };
+    akar.replaceChildren(el('h1', g.status === 'menunggu' ? 'Lamaranmu sedang dibaca' : 'Mengajar di sini'), el('p', g.status === 'menunggu' ? 'Pengelola memeriksa lamaranmu. Kamu masih bisa mengubahnya di bawah.' : g.status === 'ditolak' ? 'Lamaranmu belum diterima.' + (g.catatan ? ' Catatan pengelola: ' + g.catatan : '') + ' Kamu boleh memperbaikinya dan mengirim ulang.' : 'Ingin mengajar di sini? Isi lamaran singkat ini. Setelah disetujui, kelas, jadwal, dan rekap mengajarmu ada di halaman ini.', { 'class': g.status ? 'ka-info' : 'lead' }), f);
+  }
 
   // ---------------------------------------------------------------- free hours
-  function jadwal(tempat, g) {
-    var judul = el('summary', 'Waktu luang dan profil' + (g.waktu.length ? '' : ' (belum diisi)')), luang = {}, meja = el('table', null, { 'class': 'ks-luang' }), ganti = K.centang('Saya bersedia menggantikan pengajar lain', g.ganti), status = el('span', '', { 'class': 'muted', role: 'status' });
+  function jadwal(g) {
+    var luang = {}, meja = el('table', null, { 'class': 'ks-luang' }), ganti = K.centang('Saya bersedia menggantikan pengajar lain', g.ganti), status = el('span', '', { 'class': 'muted', role: 'status' });
     g.waktu.forEach(function (w) { luang[w] = true; });
     var cat = null;
     function lukis(b, on) { var w = b.dataset.w; if (on) luang[w] = true; else delete luang[w]; b.setAttribute('aria-pressed', String(!!on)); status.textContent = Object.keys(luang).length + ' jam per minggu, belum disimpan'; }
@@ -37,9 +37,10 @@
     var bidang = A.isian('Bidang', { maxlength: 200, nilai: g.bidang }), bio = A.isian('Perkenalan singkat', { rows: 3, maxlength: 500, nilai: g.bio }, 'Dibaca murid di daftar kelas.');
     var simpan = A.tombol('Simpan', function () {
       simpan.disabled = true;
-      K.rpc('kursus_profil', { p: { bio: bio.masukan.value, bidang: bidang.masukan.value, ganti: ganti.masukan.checked, waktu: Object.keys(luang) } }).then(function () { status.textContent = ''; judul.textContent = 'Waktu luang dan profil'; A.bilang('Tersimpan.', 'ok'); }, A.gagal).then(function () { simpan.disabled = false; });
+      K.rpc('kursus_profil', { p: { bio: bio.masukan.value, bidang: bidang.masukan.value, ganti: ganti.masukan.checked, waktu: Object.keys(luang) } }).then(function () { status.textContent = ''; g.waktu = Object.keys(luang).map(Number); g.bio = bio.masukan.value; g.bidang = bidang.masukan.value; g.ganti = ganti.masukan.checked; A.bilang('Tersimpan.', 'ok'); }, A.gagal).then(function () { simpan.disabled = false; });
     });
-    A.tambah(tempat, el('details', [judul, el('p', 'Tandai jam kamu bisa mengajar dalam seminggu, waktu WIB. Pengelola memakainya untuk mencari pengajar dan pengganti.', { 'class': 'muted' }), el('div', meja, { 'class': 'ks-luang-kotak' }), ganti, bidang, bio, el('p', [simpan, status], { 'class': 'akun-actions' })], { 'class': 'ks-kotak' }));
+    return [el('p', 'Tandai jam kamu bisa mengajar dalam seminggu, waktu WIB. Pengelola memakainya untuk mencari pengajar dan pengganti.', { 'class': 'lead' }), el('div', meja, { 'class': 'ks-luang-kotak' }), ganti,
+      el('h2', 'Yang dibaca murid'), el('div', [bidang, bio], { 'class': 'ks-sempit' }), el('p', [simpan, status], { 'class': 'akun-actions' })];
   }
 
   // ---------------------------------------------------------------- the month
@@ -58,13 +59,13 @@
     x.segar = segar;
     return x;
   };
-  function rekap(tempat) {
+  function rekap() {
     var isi = el('div'), minta = 0, bulan = K.pilihBulan(function (b) {
       var ini = ++minta;
       K.rpc('kursus_rekap', { bulan: b }).then(function (L) { if (ini === minta) isi.replaceChildren(L.length ? K.tabelHonor(L) : el('p', 'Belum ada jurnal yang terisi di bulan ini.', { 'class': 'muted' })); }, function (e) { if (ini === minta) isi.replaceChildren(el('p', A.pesan(e), { 'class': 'login-msg no' })); });
     });
-    A.tambah(tempat, el('section', [el('div', [el('h2', 'Rekap mengajar'), bulan], { 'class': 'ka-antara' }), isi]));
     bulan.segar();
+    return [el('p', 'Dihitung dari jurnal yang sudah kamu isi. Pengelola yang mentransfer dan menandainya sudah dibayar.', { 'class': 'muted' }), bulan, isi];
   }
-  window.KursusPengajar = function (tempat, g) { rekap(tempat); jadwal(tempat, g); };
+  window.KursusPengajar = { lamar: lamar, luang: jadwal, rekap: rekap };
 })();

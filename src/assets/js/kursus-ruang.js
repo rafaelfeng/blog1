@@ -1,12 +1,17 @@
-// kursus/ruang.html?k=<class>: sessions with the logbook, materials, quizzes, pupils, reports.
+// kursus/ruang.html?k=<class>: sessions with the logbook, materials; the other tabs are in kursus-silabus,
+// kursus-tugas, kursus-tanya, kursus-nilai and kursus-rapor.
 // The same page for pupils and tutors; tutors get the buttons to write. d.peran: murid, guru,
 // ganti (stands in for one session) or kelola (manager of the site).
 (function () {
   'use strict';
   var K = window.Kursus, akar = document.querySelector('[data-kelas-ruang]');
   if (!K || !akar || !K.wajibMasuk()) return;
-  var A = K.A, el = A.el, kode = K.param('k'), d = null, atur = false, terbuka = {}, tuju = /^#sesi-(\d+)$/.exec(location.hash);
-  if (tuju) { terbuka[tuju[1]] = true; history.replaceState(null, '', '#sesi'); }
+  var A = K.A, el = A.el, P = K.papan, kode = K.param('k'), d = null, atur = false, terbuka = {}, tuju = null;
+  // #sesi-12 opens that session, also when a notice or the syllabus leads there on the open page
+  function alamat() { var m = /^#sesi-(\d+)$/.exec(location.hash); if (m) { tuju = m[1]; terbuka[tuju] = true; } }
+  function gulir() { var x = tuju && document.getElementById('sesi-' + tuju); tuju = null; if (x) { x.open = true; x.scrollIntoView({ block: 'center' }); } }
+  alamat();
+  window.addEventListener('hashchange', function () { alamat(); setTimeout(gulir); });
   var HADIR = [['hadir', 'Hadir'], ['izin', 'Izin'], ['sakit', 'Sakit'], ['alpa', 'Alpa']];
   function nama(kodeHadir) { return HADIR.filter(function (h) { return h[0] === kodeHadir; })[0][1]; }
   function simpan(n, x, kabar) { return K.rpc(n, x).then(function () { return muat(); }).then(function () { A.bilang(kabar, 'ok'); }); }
@@ -22,10 +27,13 @@
     var ulang = K.pilihan('Ulangi', [[1, 'Sekali saja']].concat([4, 8, 12, 16, 20, 24].map(function (n) { return [n, 'Setiap minggu, ' + n + ' kali']; })), 1, 'Judul dan persiapan di atas hanya untuk sesi pertama.');
     var tempat = A.isian('Tautan atau tempat', { maxlength: 300, nilai: lama && s.tempat !== d.tempat ? s.tempat : '', placeholder: d.tempat || 'https://…' }, d.tempat ? 'Kosongkan untuk memakai tempat biasa kelas ini.' : 'Tempat biasa bisa diatur di papan kelas.');
     var siap = A.isian('Yang perlu disiapkan murid', { rows: 3, maxlength: 2000, nilai: s.siapkan || '' });
-    dialog(lama ? 'Ubah sesi' : 'Jadwalkan sesi', [judul, K.baris(mulai, menit), lama ? '' : ulang, tempat, siap], lama ? 'Simpan' : 'Jadwalkan', function () {
+    // a new session belongs to the chapter that is being taught
+    var B = d.bab || [], jalan = B.filter(function (b) { return !b.selesai; })[0], bab = B.length ? K.pilihan('Bab', [['', 'Tanpa bab']].concat(B.map(function (b, i) { return [b.no, (i + 1) + '. ' + b.judul]; })), lama ? s.bab || '' : jalan ? jalan.no : '') : null;
+    dialog(lama ? 'Ubah sesi' : 'Jadwalkan sesi', [judul, bab || '', K.baris(mulai, menit), lama ? '' : ulang, tempat, siap], lama ? 'Simpan' : 'Jadwalkan', function () {
       var t = K.dariInput(mulai.masukan.value), L = [];
       for (var i = 0; i < (lama ? 1 : Number(ulang.masukan.value)); i++) L.push(t + i * 7 * 86400000);
       var p = { judul: judul.masukan.value, mulai: L, menit: Number(menit.masukan.value), tempat: tempat.masukan.value, siapkan: siap.masukan.value };
+      if (bab && bab.masukan.value) p.bab = Number(bab.masukan.value);
       if (lama) p.no = s.no;
       return K.rpc('kursus_sesi_simpan', { kode: kode, p: p });
     }, lama ? 'Sesi diperbarui.' : 'Sesi dijadwalkan.');
@@ -34,10 +42,10 @@
     var judul = A.isian('Topik', { maxlength: 160, nilai: s.judul || '' }), ringkas = A.isian('Yang dipelajari', { rows: 4, maxlength: 4000, required: true, nilai: s.ringkas || '' }, 'Dibaca semua murid kelas ini.');
     var pr = A.isian('Pekerjaan rumah', { rows: 2, maxlength: 2000, nilai: s.pr || '' }), rekam = A.isian('Tautan rekaman', { type: 'url', maxlength: 600, nilai: s.rekaman || '', placeholder: 'https://…' });
     var baris = d.murid.map(function (m) {
-      var h = s.hadir[m.id] || {}, catatan = el('input', null, { maxlength: 1000, 'aria-label': 'Catatan untuk ' + m.nama, placeholder: 'Catatan pribadi (boleh kosong)' });
+      var minta = (s.izin || {})[m.id], h = s.hadir[m.id] || (minta ? { s: 'izin' } : {}), catatan = el('input', null, { maxlength: 1000, 'aria-label': 'Catatan untuk ' + m.nama, placeholder: 'Catatan pribadi (boleh kosong)' });
       catatan.value = h.c || '';
       var pilih = HADIR.map(function (x) { var r = el('input', null, { type: 'radio', name: 'h-' + m.id, value: x[0], required: true }); r.checked = h.s === x[0]; return el('label', [r, el('span', x[1])]); });
-      return { id: m.id, catatan: catatan, el: el('li', [el('strong', m.nama), el('div', pilih, { 'class': 'ks-pilih', role: 'radiogroup', 'aria-label': 'Kehadiran ' + m.nama }), catatan]) };
+      return { id: m.id, catatan: catatan, el: el('li', [el('span', [el('strong', m.nama), minta ? el('small', ' Izin: ' + minta) : '']), el('div', pilih, { 'class': 'ks-pilih', role: 'radiogroup', 'aria-label': 'Kehadiran ' + m.nama }), catatan]) };
     });
     var daftar = el('ul', baris.map(function (b) { return b.el; }), { 'class': 'ks-absen' });
     dialog('Jurnal ' + K.tanggal(s.mulai), [judul, ringkas, pr, rekam, baris.length ? el('div', [el('strong', 'Kehadiran'), A.tombol('Semua hadir', function () { A.$all('input[value="hadir"]', daftar).forEach(function (r) { r.checked = true; }); }, true)], { 'class': 'ka-antara' }) : el('p', 'Kelas ini belum punya murid.', { 'class': 'muted' }), baris.length ? el('p', 'Catatan pribadi hanya dibaca murid itu dan pengajar.', { 'class': 'muted' }) : '', daftar], 'Simpan jurnal', function () {
@@ -88,6 +96,14 @@
     }, 'Materi ditambahkan.');
   }
 
+  // how the session was: five numbers and a line, read by the managers only
+  function umpan(s) {
+    var K5 = ['Sulit diikuti', 'Kurang jelas', 'Cukup', 'Jelas', 'Sangat jelas'];
+    return el('p', [s.umpan ? 'Penilaianmu: ' + K5[s.umpan - 1] + '. ' : '', A.tombol(s.umpan ? 'Ubah' : 'Beri penilaian untuk sesi ini', function () {
+      var pilih = K5.map(function (t, i) { var r = el('input', null, { type: 'radio', name: 'umpan', value: i + 1, required: true }); r.checked = s.umpan === i + 1; return el('label', [r, el('span', t)]); }), kotak = el('div', pilih, { 'class': 'ks-pilih', role: 'radiogroup', 'aria-label': 'Penilaian' }), ket = A.isian('Yang bisa lebih baik', { rows: 3, maxlength: 1000 }, 'Boleh kosong.');
+      dialog('Bagaimana sesi ini?', [el('p', 'Hanya dibaca pengelola situs. Pengajar tidak melihatnya.'), kotak, ket], 'Kirim', function () { return K.rpc('kursus_umpan', { nomor: s.no, p: { nilai: Number(A.$('input:checked', kotak).value), isi: ket.masukan.value } }); }, 'Terima kasih, penilaianmu terkirim.');
+    }, true, { 'class': 'ks-tautan' })]);
+  }
   function sesiItem(s) {
     var st = K.statusSesi(s), materi = d.materi.filter(function (m) { return m.sesi === s.no; }), t = new Date(s.mulai + 7 * 3600000), murid = d.peran === 'murid', h = murid ? s.hadir : null, isi = [];
     if (s.status === 'batal') isi.push(K.paragraf('Dibatalkan: ' + s.alasan));
@@ -98,6 +114,12 @@
     if (h && h.c) isi.push(el('h4', 'Catatan untukmu'), K.paragraf(h.c, 'ks-catatan'));
     if (materi.length) isi.push(el('h4', 'Materi'), el('ul', materi.map(materiItem), { 'class': 'ks-baris' }));
     if (!murid && s.status === 'selesai' && d.murid.length) isi.push(el('h4', 'Kehadiran'), el('ul', d.murid.filter(function (m) { return s.hadir[m.id]; }).map(function (m) { var x = s.hadir[m.id]; return el('li', [el('div', [el('strong', m.nama), x.c ? el('span', x.c, { 'class': 'muted' }) : '']), K.pil(nama(x.s), x.s === 'hadir' ? 'beres' : 'tunggu')]); }), { 'class': 'ks-baris' }));
+    if (murid && s.pr && s.prBeres !== undefined) isi.push(el('label', [P.pr(s), el('span', 'Pekerjaan rumah sudah selesai')], { 'class': 'ka-centang' }));
+    if (murid && s.izin) isi.push(el('p', 'Kamu izin: ' + s.izin));
+    if (murid && s.umpan !== undefined && s.status === 'selesai') isi.push(umpan(s));
+    if (murid && P.tombolIzin(s, muat)) isi.push(el('p', P.tombolIzin(Object.assign({ nama: d.nama }, s), muat), { 'class': 'akun-actions' }));
+    if (!murid && s.izin && Object.keys(s.izin).length) isi.push(el('h4', 'Izin tidak hadir'), el('ul', d.murid.filter(function (m) { return s.izin[m.id]; }).map(function (m) { return el('li', el('div', [el('strong', m.nama), el('span', s.izin[m.id], { 'class': 'muted' })])); }), { 'class': 'ks-baris' }));
+    if (!murid && s.pr && s.prBeres) isi.push(el('p', s.prBeres.length + ' dari ' + d.murid.length + ' murid sudah mengerjakan pekerjaan rumah' + (s.prBeres.length ? ': ' + d.murid.filter(function (m) { return s.prBeres.indexOf(m.id) >= 0; }).map(function (m) { return m.nama; }).join(', ') : '') + '.', { 'class': 'muted' }));
     if (s.atur) isi.push(el('p', [
       s.status !== 'batal' && s.mulai < Date.now() ? A.tombol(s.status === 'selesai' ? 'Ubah jurnal' : 'Isi jurnal', function () { jurnal(s); }, s.status === 'selesai') : '',
       A.tombol('Tambah materi', function () { materiBaru(s.no); }, true), A.tombol('Ubah sesi', function () { sesiBaru(s); }, true),
@@ -133,17 +155,6 @@
       return el('div', [el('h2', (s.judul || 'Sesi') + ', ' + K.tglPendek(s.mulai)), el('ul', d.materi.filter(function (m) { return m.sesi === s.no; }).map(materiItem), { 'class': 'ks-baris' })]);
     }), d.materi.length ? [] : [K.kosong('Belum ada materi', 'Berkas, tautan, dan paket latihan dari pengajar dikumpulkan di sini.')]);
   }
-  function tabMurid() {
-    var sesi = d.sesi.filter(function (s) { return s.status === 'selesai'; });
-    if (!d.murid.length) return K.kosong('Belum ada murid', 'Murid muncul di sini setelah pendaftarannya disetujui pengelola.');
-    return el('ul', d.murid.map(function (m) {
-      var n = {}, total = 0;
-      sesi.forEach(function (s) { var h = s.hadir[m.id]; if (h) { n[h.s] = (n[h.s] || 0) + 1; total++; } });
-      return el('li', [el('div', [el('strong', m.nama), el('span', [m.kelas.replace(/,.*/, ''), m.sekolah].filter(Boolean).join(' · '), { 'class': 'muted' }), m.pesan ? K.paragraf('“' + m.pesan + '”', 'muted') : '']),
-        el('div', [el('div', sesi.slice(-20).map(function (s) { var h = s.hadir[m.id]; return el('i', null, { 'data-h': h ? h.s : '', title: K.tglPendek(s.mulai) + ': ' + (h ? nama(h.s) : 'tidak tercatat') }); }), { 'class': 'ks-jejak', 'aria-hidden': 'true' }),
-          el('span', total ? 'Hadir ' + (n.hadir || 0) + ' dari ' + total + ' sesi' : 'Belum ada kehadiran')], { 'class': 'ks-murid-kanan' })]);
-    }), { 'class': 'ks-baris' });
-  }
 
   // ---------------------------------------------------------------- the page
   function papan() {
@@ -158,19 +169,15 @@
   function gambar() {
     atur = d.peran === 'guru' || d.peran === 'kelola';
     var hidup = d.sesi.filter(function (s) { return s.status !== 'batal'; }), beres = hidup.filter(function (s) { return s.status === 'selesai'; }).length, isi = el('div');
-    document.title = d.nama + document.title.replace(/^[^·]*/, ' ');
-    A.$('[data-remah]').textContent = d.nama;
-    var induk = A.$('.crumbs a[href="saya.html"]');
-    if (induk && d.peran !== 'murid') { induk.href = d.peran === 'kelola' ? K.ROOT + 'kelola-kursus.html' : 'mengajar.html'; induk.textContent = d.peran === 'kelola' ? 'Kelola kursus' : 'Mengajar'; }
-    akar.replaceChildren(el('header', [el('div', [el('p', [K.pil(K.JENIS[d.jenis], d.jenis), d.jenjang ? K.pil(d.jenjang) : '', d.status === 'selesai' ? K.pil('Kelas selesai') : ''], { 'class': 'ks-pil-baris' }), el('h1', d.nama),
-      el('p', [d.pengajar.map(function (g) { return g.nama; }).join(', '), d.jadwal].filter(Boolean).join(' · ')),
+    K.judul(d.nama); K.remah(d.nama);
+    window.PBModeGanti(d.peran === 'murid' ? 'murid' : d.peran === 'kelola' ? 'pengelola' : 'pengajar');
+    akar.replaceChildren(el('header', [el('div', [el('h1', d.nama), el('p', [d.pengajar.map(function (g) { return g.nama; }).join(', '), d.jadwal, K.JENIS[d.jenis] + (d.jenjang ? ' ' + d.jenjang : ''), d.status === 'selesai' ? 'kelas selesai' : ''].filter(Boolean).join(', ')),
       el('p', [K.tautan(d.tempat, 'Masuk kelas', 'btn'), atur ? A.tombol('Papan dan tempat', papan, true) : '', d.peran === 'murid' ? A.tombol('Laporkan masalah', lapor, true) : ''], { 'class': 'akun-actions' })]),
-    hidup.length ? el('div', [K.sudut(beres, hidup.length, beres + ' dari ' + hidup.length + ' sesi selesai'), el('p', [el('strong', beres + ' dari ' + hidup.length), ' sesi selesai'])], { 'class': 'ks-kepala-kanan' }) : ''], { 'class': 'ks-kepala' }),
+    hidup.length ? el('div', [el('p', ['Sesi selesai', el('span', beres + ' dari ' + hidup.length)]), K.ukur(beres, hidup.length, beres + ' dari ' + hidup.length + ' sesi selesai')], { 'class': 'rk-kepala-ukur' }) : ''], { 'class': 'rk-kepala' }),
     d.papan ? el('aside', [el('h2', 'Papan kelas'), K.berTautan(d.papan)], { 'class': 'ks-papan' }) : '', isi);
-    var perlu = d.sesi.filter(function (s) { return s.atur && s.status === 'jadwal' && s.mulai + s.menit * 60000 < Date.now(); }).length, X = window.KursusTab || {}, ctx = { d: d, kode: kode, atur: atur, muat: muat, dialog: dialog, simpan: simpan };
-    K.tab(isi, [['sesi', 'Sesi', perlu || '', tabSesi, true], ['materi', 'Materi', d.materi.length || '', tabMateri]].concat(
-      X.tugas && d.peran !== 'ganti' ? [X.tugas(ctx)] : [], atur || d.peran === 'ganti' ? [['murid', 'Murid', d.murid.length || '', tabMurid]] : [], X.rapor && d.peran !== 'ganti' ? [X.rapor(ctx)] : []), 'Bagian kelas');
-    if (tuju) { var x = document.getElementById('sesi-' + tuju[1]); tuju = null; if (x) x.scrollIntoView({ block: 'center' }); }
+    var perlu = d.sesi.filter(function (s) { return s.atur && s.status === 'jadwal' && s.mulai + s.menit * 60000 < Date.now(); }).length, X = window.KursusTab || {}, ctx = { d: d, kode: kode, atur: atur, muat: muat, dialog: dialog, simpan: simpan, buka: function (n) { terbuka[n] = true; } }, utuh = d.peran !== 'ganti';
+    K.tab(isi, [['sesi', 'Sesi', perlu || '', tabSesi, true]].concat(d.bab && (atur || d.bab.length) ? [X.silabus(ctx)] : [], [['materi', 'Materi', d.materi.length || '', tabMateri]], utuh ? [X.tugas(ctx)] : [], d.versi ? [X.tanya(ctx)] : [], d.peran === 'murid' ? [] : [X.murid(ctx)], utuh ? [X.rapor(ctx)] : []), 'Bagian kelas');
+    gulir();
   }
   function muat() { return K.rpc('kursus_ruang', { kode: kode }).then(function (x) { d = x; gambar(); }); }
   function awal() { muat().catch(K.galatHalaman(akar, awal)); }

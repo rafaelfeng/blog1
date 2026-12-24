@@ -4,7 +4,7 @@
   'use strict';
   var K = window.Kursus, A = K.A, el = A.el;
   var STATUS = { nanti: ['Belum dibuka', ''], belum: ['Belum dikerjakan', 'tunggu'], jalan: ['Sedang dikerjakan', 'jalan'], lewat: ['Tidak dikerjakan', 'batal'], dikoreksi: ['Sedang dinilai', ''], selesai: ['Selesai', 'beres'] };
-  function waktu(t) { return [t.soal + ' soal', t.menit ? t.menit + ' menit' : '', t.buka > Date.now() ? 'dibuka ' + A.jamPendek(t.buka) : '', t.tutup ? 'tenggat ' + A.jamPendek(t.tutup) : 'tanpa tenggat'].filter(Boolean).join(' · '); }
+  function waktu(t) { return [t.soal + ' soal', t.menit ? t.menit + ' menit' : '', t.buka > Date.now() ? 'dibuka ' + A.jamPendek(t.buka) : '', t.tutup ? 'tenggat ' + A.jamPendek(t.tutup) : 'tanpa tenggat'].filter(Boolean).join(', '); }
 
   function murid(t) {
     var s = STATUS[t.status];
@@ -23,7 +23,7 @@
     function atur(p, kabar) { return function () { c.simpan('kursus_tugas_atur', { nomor: t.no, p: p }, kabar).catch(A.gagal); }; }
     return el('li', [el('div', [el('a', t.judul, { href: 'periksa.html?t=' + t.no }), el('span', waktu(t), { 'class': 'muted' }), el('span', t.kumpul + ' lembar terkumpul' + (t.mulai > t.kumpul ? ', ' + (t.mulai - t.kumpul) + ' masih mengerjakan' : ''), { 'class': 'muted' }),
       el('span', [t.tampil ? K.pil('Tampil', 'beres') : K.pil('Tersembunyi'), t.perlu ? K.pil(t.perlu + ' perlu dinilai', 'tunggu') : '', t.nilaiTampil ? '' : K.pil('Nilai belum dibagikan')], { 'class': 'ks-pil-baris' })]),
-    el('p', [t.mulai ? el('a', t.perlu ? 'Nilai' : 'Lihat hasil', { 'class': 'btn' + (t.perlu ? '' : ' btn-ghost'), href: 'periksa.html?t=' + t.no }) : '',
+    el('p', [t.tampil && c.d.versi && t.buka <= Date.now() && !(t.tutup <= Date.now() && t.tutup) && t.kumpul < c.d.murid.length ? A.tombol('Ingatkan', function (ev) { var b = ev.currentTarget; b.disabled = true; K.rpc('kursus_ingatkan', { nomor: t.no }).then(function (n) { A.bilang(n + ' murid yang belum mengumpulkan mendapat kabar.', 'ok'); }, function (e) { b.disabled = false; A.gagal(e); }); }, true) : '', t.mulai ? el('a', t.perlu ? 'Nilai' : 'Lihat hasil', { 'class': 'btn' + (t.perlu ? '' : ' btn-ghost'), href: 'periksa.html?t=' + t.no }) : '',
       t.tampil ? A.tombol('Sembunyikan', atur({ tampil: false }, 'Tugas disembunyikan dari murid.'), true) : A.tombol('Tampilkan', atur({ tampil: true }, 'Murid sekarang bisa melihat tugas ini.')),
       A.tombol(t.nilaiTampil ? 'Tahan nilai' : 'Bagikan nilai', atur({ nilaiTampil: !t.nilaiTampil }, t.nilaiTampil ? 'Nilai disembunyikan dari murid.' : 'Murid sekarang bisa melihat nilainya.'), true),
       el('a', 'Ubah', { 'class': 'btn btn-ghost', href: 'susun.html?k=' + c.kode + '&t=' + t.no }), A.tombol('Salin', function () { salin(c, t); }, true),

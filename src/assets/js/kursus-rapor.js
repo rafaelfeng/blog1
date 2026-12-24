@@ -42,16 +42,16 @@
   if (!akar || !K.wajibMasuk()) return;
   function gambar(r) {
     var h = r.angka.hadir, total = h.hadir + h.izin + h.sakit + h.alpa, T = r.angka.tugas, i = r.isi;
-    document.title = 'Rapor ' + r.murid + ', ' + r.periode;
+    document.title = 'Rapor ' + r.murid + ', ' + r.periode; K.remah('Rapor ' + r.murid);
     akar.replaceChildren(el('article', [
-      el('header', [el('div', [el('p', K.cfg.nama), el('h1', 'Rapor ' + r.murid), el('p', [r.kursus, r.periode, K.tglIso(r.dari) + ' sampai ' + K.tglIso(r.hingga)].join(' · '))]), r.terbit ? '' : K.pil('Draf, belum terbit', 'tunggu')]),
+      el('header', [el('div', [el('p', K.cfg.nama), el('h1', 'Rapor ' + r.murid), el('p', [r.kursus, r.periode, K.tglIso(r.dari) + ' sampai ' + K.tglIso(r.hingga)].join(', '))]), r.terbit ? '' : K.pil('Draf, belum terbit', 'tunggu')]),
       el('div', ASPEK.map(function (a) { var n = Number(i[a[0]] || 0); return el('div', [K.sudut(n, 4, a[1] + ': ' + (NILAI[n] || 'belum dinilai')), el('strong', a[1]), el('span', NILAI[n] || 'Belum dinilai')]); }), { 'class': 'ks-rapor-aspek' }),
       el('section', [el('h2', 'Kehadiran'), el('p', total ? [el('strong', 'Hadir ' + h.hadir + ' dari ' + total + ' sesi'), [['izin', h.izin], ['sakit', h.sakit], ['tanpa kabar', h.alpa]].filter(function (x) { return x[1]; }).map(function (x) { return ', ' + x[0] + ' ' + x[1]; }).join('') + '.'] : 'Belum ada sesi yang tercatat di periode ini.')]),
       r.angka.materi.length ? el('section', [el('h2', 'Yang dipelajari'), el('ul', r.angka.materi.map(function (m) { return el('li', m); }))]) : '',
       T.length ? el('section', [el('h2', 'Nilai tugas'), el('table', [el('tbody', T.map(function (t) { return el('tr', [el('th', t.judul, { scope: 'row' }), el('td', A.angka(t.nilai) + ' / ' + A.angka(t.maks)), el('td', el('div', el('span', null, { style: 'width:' + (t.maks ? Math.round(100 * t.nilai / t.maks) : 0) + '%' }), { 'class': 'ka-maju' }))]); }))])]) : '',
       ['kuat', 'tingkatkan', 'saran'].map(function (k, n) { return i[k] ? el('section', [el('h2', ['Yang sudah kuat', 'Yang perlu ditingkatkan', 'Saran untuk belajar di rumah'][n]), K.paragraf(i[k])]) : ''; }),
       el('footer', ['Ditulis oleh ' + r.pengajar, r.terbit ? ', ' + K.tglPendek(r.terbit) : '', '.']),
-    ].flat(), { 'class': 'ks-rapor' }), el('p', [A.tombol('Cetak atau simpan PDF', function () { window.print(); }), el('a', 'Ke kelasku', { 'class': 'btn btn-ghost', href: 'saya.html' })], { 'class': 'akun-actions ks-atas' }));
+    ].flat(), { 'class': 'ks-rapor' }), el('p', [A.tombol('Cetak atau simpan PDF', function () { window.print(); }), A.tombol('Kembali', function () { if (history.length > 1) history.back(); else location.href = 'saya.html'; }, true)], { 'class': 'akun-actions ks-atas' }));
   }
   function awal() { K.rpc('kursus_rapor', { nomor: Number(K.param('n')) }).then(gambar).catch(K.galatHalaman(akar, awal)); }
   awal();
