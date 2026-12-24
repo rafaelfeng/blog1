@@ -7,6 +7,7 @@
 const { escapeHtml } = require('./tex');
 const e = (x) => escapeHtml(x === undefined || x === null ? '' : String(x));
 const { layout, stars } = require('./templates');
+const { ajakKelas } = require('./kerangka');
 
 const json = (x) => JSON.stringify(x).replace(/</g, '\\u003c');
 const gaya = (rel) => `<link rel="stylesheet" href="${rel}assets/css/belajar.css">\n`;
@@ -66,6 +67,7 @@ function rencanaIndexPage({ site }) {
     <h1 class="bk-title">Rencana latihan</h1>
     <p class="bk-lead">Satu tema setiap minggu, enam soal dari yang mudah ke yang sulit. Kerjakan satu soal sehari, lalu pakai hari ketujuh untuk mengulang yang belum bisa.</p>
     <ul class="rc-daftar">${kartu}</ul>
+    ${ajakKelas(site, rel, 'Ingin didampingi?', 'Di kelas, pengajar membahas soalnya bersamamu dan mengoreksi jawabanmu.')}
     <script type="application/json" data-rencana-isi>${json(ringkas(site.rencana))}</script>`,
   });
 }
@@ -108,6 +110,7 @@ function rencanaPage({ site, r, tax, books }) {
       <p class="akun-actions" data-rc-anggota hidden><button type="button" class="btn" data-rc-ikut>Ikuti rencana ini</button><a class="btn" href="#minggu-1" data-rc-lanjut hidden>Lanjutkan</a><button type="button" class="btn btn-ghost" data-rc-ulang hidden>Atur ulang tanggal mulai</button><button type="button" class="btn btn-ghost" data-rc-henti hidden>Berhenti mengikuti</button></p>
     </div>
     ${minggu}
+    ${ajakKelas(site, rel, 'Ada soal yang belum terpecahkan?', 'Di kelas, kamu bisa menanyakannya ke pengajar, juga di luar jam pertemuan.')}
     <nav class="rc-lain" aria-label="Rencana lain">${site.rencana.filter((x) => x !== r).map((x) => `<a href="${e(x.id)}.html">Rencana ${e(x.jenjang)}</a>`).join('')}</nav>
     <script type="application/json" data-rencana-isi>${json(ringkas([r]))}</script>`,
   });

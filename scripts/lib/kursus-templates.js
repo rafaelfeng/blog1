@@ -1,4 +1,5 @@
-// kursus/index.html: the courses, for members only like everything in kursus/ (scripts/lib/gerbang.js). site.yml `kursus` holds the list; while it is empty the page says
+// kelas-olimpiade.html: what a class is, for visitors (kelasUmumPage at the end; no names, dates or prices).
+// kursus/index.html: the courses, behind the gate like everything in kursus/ (gerbang.js). site.yml `kursus` holds the list; while it is empty the page says
 // openly that the courses are being prepared, and what can be used until then.
 // With the server, classes made on kelola-kursus.html take the place of this list in the browser
 // (src/assets/js/kursus.js). The pages behind a login are in kursus-ruang-templates.js; docs/kursus.md.
@@ -52,12 +53,14 @@ const ISI = [
     '<dl class="ku-rapor"><div><dt>Hadir</dt><dd style="--isi:92%"></dd></div><div><dt>Tugas</dt><dd style="--isi:78%"></dd></div><div><dt>Kuis</dt><dd style="--isi:64%"></dd></div></dl>'],
 ];
 const TANYA = [
-  ['Apakah aku perlu akun?', 'Perlu, dan gratis. Jadwal, tugas, dan rapor tersimpan di akun itu.'],
   ['Bagaimana cara membayarnya?', 'Lewat transfer. Setelah mendaftar, nomor rekening dan nomor pendaftaranmu muncul di ruang belajar. Kirim bukti transfernya lewat WhatsApp, dan kelasnya terbuka setelah diperiksa pengelola.'],
   ['Bagaimana kalau aku tidak bisa hadir?', 'Tekan "Tidak bisa hadir" di jadwalmu supaya pengajar tahu. Catatan, materi, dan pekerjaan rumahnya tetap ada di ruang kelas.'],
   ['Apakah orang tua bisa memantau?', 'Bisa. Kamu membuat kode, orang tuamu memasukkannya di akun sendiri, lalu melihat jadwal, kehadiran, nilai, rapor, dan tagihan.'],
   ['Apakah ada kelas privat?', 'Kamu bisa memintanya dari halaman Bantuan. Ceritakan materi dan waktu yang kamu inginkan.'],
 ];
+
+const contoh = (daftar) => daftar.map(([t, d, g]) => `<li><div class="ku-contoh" aria-hidden="true">${g}</div><h3>${t}</h3><p>${d}</p></li>`).join('');
+const caraIkut = (langkah = CARA) => `<ol>${langkah.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>`;
 
 // numbers of the site itself: { soal, naskah }
 function kursusPage({ site, jumlah = {} }) {
@@ -81,10 +84,10 @@ function kursusPage({ site, jumlah = {} }) {
       <div${sv ? ' data-kursus-kosong hidden' : ''}>${kelas.length ? '' : '<p class="lead">Segera hadir. Jadwal, pengajar, dan biayanya diumumkan di halaman ini.</p>'}<ul class="rk-daftar">${ada || nanti}</ul></div>
     </section>
     ${sv ? `<section class="ku-isi" aria-labelledby="j-isi"><h2 id="j-isi">Yang kamu dapat di setiap kelas</h2>
-      <ul>${ISI.map(([t, d, g]) => `<li><div class="ku-contoh" aria-hidden="true">${g}</div><h3>${t}</h3><p>${d}</p></li>`).join('')}</ul></section>` : ''}
+      <ul>${contoh(ISI)}</ul></section>` : ''}
     <section class="ku-coba" aria-labelledby="j-coba"><div><h2 id="j-coba">Coba dulu, gratis</h2><p>Belum yakin mulai dari mana? Ukur kemampuanmu, lalu pilih kelas yang cocok.</p></div>
       <ul><li><a href="${rel}simulasi/index.html"><strong>Simulasi ujian</strong><span>Naskah asli dengan batas waktu</span></a></li><li><a href="${rel}bank/latihan/index.html"><strong>Buat latihan</strong><span>Susun paket soal sendiri</span></a></li><li><a href="${rel}kontes/index.html"><strong>Kontes online</strong><span>Bandingkan dengan peserta lain</span></a></li></ul></section>
-    <section class="rk-cara" id="cara" aria-labelledby="j-cara"><h2 id="j-cara">Cara ikut</h2><ol>${CARA.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></section>
+    <section class="rk-cara" id="cara" aria-labelledby="j-cara"><h2 id="j-cara">Cara ikut</h2>${caraIkut()}</section>
     ${sv ? `<section class="ku-faq" id="tanya" aria-labelledby="j-faq"><h2 id="j-faq">Yang sering ditanyakan</h2><div>${TANYA.map(([t, d]) => `<details><summary>${t}</summary><p>${d}</p></details>`).join('')}
       ${wa ? `<p>Ada pertanyaan lain? <a href="https://wa.me/${wa}?text=${encodeURIComponent(`Halo, saya ingin bertanya tentang kelas di ${site.title}.`)}" rel="noopener" target="_blank">Tanya lewat WhatsApp</a></p>` : ''}</div></section>
     <div class="rk-untuk" id="peran"><section><h2>Untuk orang tua</h2><p>Ikuti jadwal, kehadiran, nilai, rapor, dan tagihan anakmu dari akunmu sendiri. Minta kode dari anakmu, lalu masukkan di sini.</p><a class="btn" href="keluarga.html">Buka ruang orang tua</a></section></div>` : ''}`,
@@ -100,4 +103,47 @@ function kelasPage({ site }) {
   });
 }
 
-module.exports = { config, kursusPage, kelasPage, derajat };
+
+// ---------------------------------------------------------------- for visitors
+const CARA_TAMU = [['Buat akun', 'Gratis. Setelah masuk, kamu melihat kelas yang dibuka, jadwal, dan biayanya.'], ...CARA.slice(0, 1), ['Bayar', 'Transfer biayanya dan kirim buktinya. Kelas gratis tidak perlu langkah ini.'], ...CARA.slice(2, 3)];
+const TANYA_TAMU = [
+  ['Di mana aku melihat jadwal dan biayanya?', 'Di daftar kelas, setelah kamu masuk dengan akunmu. Akunnya gratis, dan melihat daftar kelas tidak mengikat apa pun.'],
+  ...TANYA,
+];
+const PERTEMUAN = [
+  ['Sebelum', 'Jadwal dan tautan kelas ada di ruang belajarmu, bersama hal yang perlu disiapkan. Kalau berhalangan, cukup tekan satu tombol.'],
+  ['Saat kelas', 'Pengajar membahas teori dan soalnya bersamamu. Kamu boleh bertanya di langkah mana pun.'],
+  ['Sesudah', 'Ringkasan, materi, dan pekerjaan rumahnya tersimpan di ruang kelas. Yang belum jelas bisa ditanyakan di sana juga.'],
+  ['Secara berkala', 'Kuis dan simulasi mengukur hasilnya. Rapor menunjukkan apa yang sudah kuat dan apa yang perlu diulang.'],
+];
+const daftarKelas = (rel, teks = 'Daftar gratis') => `<a class="btn u-tamu" href="${rel}daftar.html" data-lalu-ke="kursus/index.html">${teks}</a>`;
+
+// kelas-olimpiade.html. The classes themselves open after login, so this page holds nothing about a real
+// class: what is said here is true for every class. Looks: depan.css (ko-) and kelas-kartu.css.
+function kelasUmumPage({ site, jumlah = {} }) {
+  const wa = String((site.jual && site.jual.whatsapp) || '').replace(/\D/g, '').replace(/^0/, '62');
+  const aksi = `${daftarKelas('')}<a class="btn u-masuk" href="kursus/index.html">Lihat kelas</a>`;
+  const coba = [site.hasBank && ['simulasi/index.html', 'Simulasi ujian', 'Naskah asli dengan batas waktu'], site.rencana && ['rencana/index.html', 'Rencana latihan', '12 minggu, enam soal setiap minggu'], site.kontes && ['kontes/index.html', 'Kontes online', 'Bandingkan dengan peserta lain']].filter(Boolean);
+  return layout({
+    site, rel: '', title: 'Kelas olimpiade matematika online', nav: 'kursus', bodyClass: 'kelas-umum clean', wide: true,
+    body: `<link rel="stylesheet" href="assets/css/kelas-kartu.css"><link rel="stylesheet" href="assets/css/depan.css">
+    <section class="ld-hero is-malam ko-hero"><div class="container ld-hero-inner">
+      <div class="ld-intro"><h1>Kelas olimpiade matematika online</h1>
+        <p class="ld-lead">Belajar bersama pengajar dari rumah. Kamu tahu apa yang dipelajari minggu ini, soal mana yang perlu diulang, dan kepada siapa bertanya.</p>
+        <p class="ld-cta">${aksi}<a href="#isi-kelas">Lihat isi kelasnya</a></p>
+        <p class="ld-catatan u-tamu">Kelas yang dibuka, jadwal, dan biayanya terlihat setelah kamu masuk.</p></div>
+      <div class="ko-gambar">${Kartu.svg({ slug: 'kursus', sampul: 1 })}</div>
+    </div></section>
+    <section class="container ld-section" id="isi-kelas" aria-labelledby="ko-isi"><header class="ld-head"><h2 id="ko-isi">Yang kamu dapat di setiap kelas</h2></header>
+      <ul class="ko-isi">${contoh(ISI)}</ul></section>
+    <section class="container ld-section ko-temu" aria-labelledby="ko-temu"><h2 id="ko-temu">Belajarnya tidak berhenti saat kelas selesai</h2>
+      <dl>${PERTEMUAN.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></section>
+    <section class="container ld-section rk-cara" id="cara" aria-labelledby="ko-cara"><header class="ld-head"><h2 id="ko-cara">Cara ikut</h2></header>${caraIkut(CARA_TAMU)}</section>
+    ${coba.length ? `<section class="container ld-section" aria-labelledby="ko-coba"><header class="ld-head"><h2 id="ko-coba">Coba dulu, gratis</h2><p>${jumlah.soal ? `Kelas memakai bank soal yang sama: ${jumlah.soal.toLocaleString('id-ID')} soal dan ${jumlah.naskah.toLocaleString('id-ID')} naskah lomba.` : 'Ukur kemampuanmu sebelum memilih kelas.'}</p></header>
+      <div class="ld-kegiatan">${coba.map(([h, t, d]) => `<section><h3>${t}</h3><p>${d}</p><a href="${h}">Buka</a></section>`).join('')}</div></section>` : ''}
+    <section class="container ld-section ko-tanya" id="tanya" aria-labelledby="ko-tanya"><h2 id="ko-tanya">Yang sering ditanyakan</h2><div>${TANYA_TAMU.map(([t, d]) => `<details><summary>${t}</summary><p>${d}</p></details>`).join('')}
+      ${wa ? `<p>Ada pertanyaan lain? <a href="https://wa.me/${wa}?text=${encodeURIComponent(`Halo, saya ingin bertanya tentang kelas di ${site.title}.`)}" rel="noopener" target="_blank">Tanya lewat WhatsApp</a></p>` : ''}</div></section>`,
+  });
+}
+
+module.exports = { config, kursusPage, kelasPage, kelasUmumPage, daftarKelas, contoh, caraIkut, ISI, CARA_TAMU, derajat };

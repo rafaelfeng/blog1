@@ -54,7 +54,8 @@
     };
   }
 
-  function html() {
+  // sebelum: something between the drawing and its explanation
+  function html(sebelum) {
     var g = gambar(AWAL);
     var t = function (k, q, isi, cls) { return '<text fill="currentColor" stroke="none" text-anchor="middle" data-l="' + k + '" class="' + cls + '" x="' + n(q.x) + '" y="' + n(q.y) + '">' + isi + '</text>'; };
     var titik = function (k) {
@@ -70,7 +71,7 @@
       t('c', g.label.c, g.keliling, 'sdt-nilai') + t('o', g.label.o, g.pusat, 'sdt-nilai sdt-kecil') +
       ['A', 'B', 'C'].map(function (k) { return t(k, g.label[k], k, 'sdt-huruf'); }).join('') +
       ['A', 'B', 'C'].map(titik).join('') +
-      '</svg><figcaption><strong>Geser titik C.</strong> <span data-teks>' + g.teks + '</span></figcaption></figure>';
+      '</svg>' + (sebelum || '') + '<figcaption><strong>Geser titik C.</strong> <span data-teks>' + g.teks + '</span></figcaption></figure>';
   }
 
   function pasang(el) {

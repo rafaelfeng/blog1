@@ -8,7 +8,7 @@ const umum = (rel) => Bot.halamanUmum(rel, books);
 
 test('public pages can be found, all others stay out of search engines', () => {
   for (const p of ['index.html', 'buku.html', 'beli.html', 'beli-osn-sma.html', 'koleksi/index.html', 'koleksi/imso/index.html', 'bank/index.html',
-    'bank/imso-2010/index.html', 'soal-harian/index.html', 'kontes/index.html', 'osn-sma/index.html',
+    'bank/imso-2010/index.html', 'soal-harian/index.html', 'kontes/index.html', 'kelas-olimpiade.html', 'osn-sma/index.html',
     'osn-sma/gratis/index.html', 'osn-sma/gratis/materi.html', 'osn-sma/gratis/1/index.html']) assert.ok(umum(p), p);
   for (const p of ['kelola.html', 'kelola-kontes.html', 'akun.html', 'belajar.html', 'login.html', 'forum/index.html', 'editor/index.html',
     'kontes/peringkat.html', 'kontes/saya.html', 'kontes/uji/index.html', 'kontes/uji/ruang.html', 'kursus/index.html', 'kursus/kelas.html', 'kursus/saya.html', 'kursus/ruang.html',
