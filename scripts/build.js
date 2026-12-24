@@ -708,7 +708,7 @@ async function main() {
   if (site.rencana) for (const [rel, html] of belajarTpl.halaman({ site, tax: bank.rules.tax, books })) write(rel, html);
   write('index.html', platformTpl.landingPage({ site, books, data }));
   if (site.kursus) write('kursus/index.html', kursusTpl.kursusPage({ site }));
-  if (site.kursus && site.server) for (const [rel, html] of require('./lib/kursus-ruang-templates').halaman({ site })) write(rel, html);
+  if (site.kursus && site.server) for (const [rel, html] of [['kursus/kelas.html', kursusTpl.kelasPage({ site })], ...require('./lib/kursus-ruang-templates').halaman({ site })]) write(rel, html);
   for (const book of books) write(kelasLib.urlBuku(site, book.slug), tpl.bookFeaturePage({ site, book }));
   if (books.length !== 1) write('buku.html', tpl.bookListPage({ site, books }));
   for (const book of books) {

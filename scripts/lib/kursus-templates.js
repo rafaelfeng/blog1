@@ -28,33 +28,42 @@ function config(site) {
   return { kelas };
 }
 
+const CARA = [
+  ['Pilih kelas', 'Baca silabus, jadwal, dan pengajarnya, lalu kirim pendaftaran.'],
+  ['Bayar', 'Transfer biayanya dan kirim buktinya. Kelas gratis langsung ke langkah berikutnya.'],
+  ['Masuk kelas', 'Setelah diperiksa, jadwal dan tautan kelas muncul di ruang belajarmu.'],
+  ['Belajar dan ukur', 'Setiap pertemuan punya catatan, materi, dan tugas. Rapor merangkum kemajuanmu.'],
+];
+
 function kursusPage({ site }) {
-  const rel = '../', { kelas } = site.kursus;
+  const rel = '../', { kelas } = site.kursus, sv = !!site.server, B = require('./kursus-bingkai');
   const wa = String((site.jual && site.jual.whatsapp) || '').replace(/\D/g, '').replace(/^0/, '62');
   const kabari = (j) => (wa ? `https://wa.me/${wa}?text=${encodeURIComponent(`Halo, saya ingin dikabari kalau kelas olimpiade matematika${j ? ` ${j}` : ''} di ${site.title} dibuka.`)}` : '');
-  const ada = kelas.map((x) => `<li>${derajat(x.jenjang)}<h2>${e(x.judul)}</h2>${x.jenjang ? `<p class="ku-status">${e(x.jenjang)}</p>` : ''}${x.ket ? `<p>${e(x.ket)}</p>` : ''}${x.jadwal ? `<p>${e(x.jadwal)}</p>` : ''}${x.harga ? `<p><strong>Rp${Number(x.harga).toLocaleString('id-ID')}</strong></p>` : ''}${x.tautan ? `<a class="btn" href="${/^https:/.test(x.tautan) ? '' : rel}${e(x.tautan)}">Lihat kelas</a>` : ''}</li>`).join('');
-  const nanti = Bank.JENJANG.map((j) => `<li>${derajat(j)}<h2>Kelas ${j}</h2><p class="ku-status">Segera hadir</p>${kabari(j) ? `<a class="btn btn-ghost" href="${e(kabari(j))}" rel="noopener" target="_blank">Kabari saya</a>` : ''}</li>`).join('');
-  const sekarang = [
-    site.rencana && ['Rencana latihan', 'Jadwal 12 minggu untuk SD, SMP, dan SMA, dengan soal pilihan dari bank soal.', 'rencana/index.html', 'Pilih rencana'],
-    site.kontes && ['Kontes online', 'Ukur kemampuanmu dengan waktu terbatas, lalu pelajari pembahasannya.', 'kontes/index.html', 'Lihat kontes'],
-    site.bukuSlug && ['Buku', 'Materi per bab dengan contoh soal dan latihan berpetunjuk.', 'buku.html', 'Lihat buku'],
-  ].filter(Boolean).map(([t, d, href, cta]) => `<section><h3>${t}</h3><p>${d}</p><a href="${rel}${href}">${cta}</a></section>`).join('');
-  const sv = !!site.server, K = sv ? require('./kursus-ruang-templates') : null;
+  const ada = kelas.map((x) => `<li>${derajat(x.jenjang)}<div><h3>${e(x.judul)}</h3>${x.ket ? `<p>${e(x.ket)}</p>` : ''}${x.jenjang || x.jadwal ? `<p class="rk-fakta">${[x.jenjang, x.jadwal].filter(Boolean).map(e).join(', ')}</p>` : ''}</div><div class="rk-harga">${x.harga ? `<strong>Rp${Number(x.harga).toLocaleString('id-ID')}</strong>` : ''}${x.tautan ? `<a class="btn" href="${/^https:/.test(x.tautan) ? '' : rel}${e(x.tautan)}">Lihat kelas</a>` : ''}</div></li>`).join('');
+  const nanti = Bank.JENJANG.map((j) => `<li>${derajat(j)}<div><h3>Kelas ${j}</h3><p>Segera hadir</p></div><div class="rk-harga">${kabari(j) ? `<a class="btn btn-ghost" href="${e(kabari(j))}" rel="noopener" target="_blank">Kabari saya</a>` : ''}</div></li>`).join('');
   return layout({
-    site, rel, title: 'Kursus', skrip: sv ? [...K.ALAT, 'kursus.js'] : [], nav: 'kursus', bodyClass: 'tool-page kursus-page',
-    body: `<link rel="stylesheet" href="${rel}assets/css/depan.css">
-    <nav class="crumbs"><a href="${rel}index.html">Beranda</a> › Kursus</nav>
-    <header class="ku-kepala"${sv ? ' data-kursus-kosong' : ''}>
-      ${kelas.length ? '' : '<span class="ld-segera">Segera hadir</span>'}
+    site, rel, title: 'Kursus', skrip: sv ? [...require('./kursus-ruang-templates').ALAT, 'kursus.js'] : [], nav: 'kursus', bodyClass: 'tool-page kursus-page rk rk-buka', bingkai: B.umum({ site, rel }),
+    body: `<header class="rk-pembuka">
       <h1>Kelas olimpiade matematika online</h1>
-      <p class="ld-lead">${kelas.length ? 'Belajar bersama pengajar, dengan soal dari bank soal yang sama.' : 'Kelasnya sedang kami siapkan. Jadwal, pengajar, dan biayanya diumumkan di halaman ini.'}</p>
-      ${!kelas.length && kabari('') ? `<p class="ld-cta"><a class="btn" href="${e(kabari(''))}" rel="noopener" target="_blank">Kabari saya lewat WhatsApp</a></p>` : ''}
+      <p class="lead">Belajar bersama pengajar, dengan soal dari bank soal yang sama. Jadwal, catatan, tugas, dan rapor ada di satu tempat.</p>
+      <p class="akun-actions">${sv || kelas.length ? '<a class="btn" href="#kelas">Lihat kelas</a>' : kabari('') ? `<a class="btn" href="${e(kabari(''))}" rel="noopener" target="_blank">Kabari saya</a>` : ''}${sv ? '<a class="btn btn-ghost u-masuk" href="saya.html" data-ruangku>Buka ruang belajar</a>' : ''}</p>
     </header>
-    ${sv ? `${K.kepala(rel, site)}<header class="ku-kepala" data-kursus-ada hidden><h1>Kelas olimpiade matematika online</h1><p class="ld-lead">Belajar bersama pengajar, dengan soal dari bank soal yang sama. Setiap pertemuan punya catatan, materi, dan tugasnya sendiri.</p></header>` : ''}
-    <ul class="ku-daftar"${sv ? ' data-kursus-daftar' : ''}>${ada || nanti}</ul>
-    ${sv ? `<p class="ks-kaki"><a class="u-masuk" href="saya.html">Buka kelasku</a><a href="bantuan.html#privat">Minta kelas privat</a><a class="u-bukan-pengajar" href="mengajar.html">Jadi pengajar</a></p>` : ''}
-    ${sekarang ? `<section class="ku-sekarang" aria-labelledby="ku-sekarang"><header class="ld-head"><h2 id="ku-sekarang">Yang sudah bisa kamu pakai</h2></header><div class="ld-kegiatan">${sekarang}</div></section>` : ''}`,
+    <section class="rk-cara" id="cara" aria-label="Cara ikut"><ol>${CARA.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></section>
+    <section id="kelas" aria-labelledby="j-kelas"><h2 id="j-kelas">Kelas</h2>
+      ${sv ? '<p class="ka-muat" role="status" data-kursus-muat>Memuat kelas…</p><div data-kursus-ada hidden><div class="rk-saring" data-kursus-saring role="group" aria-label="Jenjang"></div><ul class="rk-daftar" data-kursus-daftar></ul></div>' : ''}
+      <div${sv ? ' data-kursus-kosong hidden' : ''}>${kelas.length ? '' : '<p class="lead">Segera hadir. Jadwal, pengajar, dan biayanya diumumkan di halaman ini.</p>'}<ul class="rk-daftar">${ada || nanti}</ul></div>
+    </section>
+    ${sv ? `<div class="rk-untuk" id="peran"><section><h2>Untuk orang tua</h2><p>Ikuti jadwal, kehadiran, nilai, rapor, dan tagihan anakmu dari akunmu sendiri. Minta kode dari anakmu, lalu masukkan di sini.</p><a class="btn" href="keluarga.html">Buka ruang orang tua</a></section>
+    <section><h2>Untuk pengajar</h2><p>Kirim lamaran singkat. Setelah diterima, kamu mendapat ruang untuk jadwal, jurnal, tugas, dan rekap honor.</p><a class="btn" href="mengajar.html"><span class="u-bukan-pengajar">Jadi pengajar</span><span class="u-pengajar">Buka ruang pengajar</span></a></section></div>` : ''}`,
+  });
+}
+// kursus/kelas.html?k=<class>: everything about one class, for everyone. Filled by src/assets/js/kursus.js.
+function kelasPage({ site }) {
+  const rel = '../', B = require('./kursus-bingkai');
+  return layout({
+    site, rel, title: 'Kelas', skrip: [...require('./kursus-ruang-templates').ALAT, 'kursus.js'], nav: 'kursus', bodyClass: 'tool-page kursus-page rk rk-buka', bingkai: B.umum({ site, rel }),
+    body: '<div data-kursus-info><p class="ka-muat" role="status">Memuat…</p></div>',
   });
 }
 
-module.exports = { config, kursusPage, derajat };
+module.exports = { config, kursusPage, kelasPage, derajat };

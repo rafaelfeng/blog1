@@ -8,31 +8,54 @@ manager. It needs the server (docs/server.md). Until there is a class, `kursus/`
 1. In Supabase, **SQL Editor** → New query: paste all of `supabase/kursus.sql` → **Run**. Run
    `supabase/skema.sql` first if that has not been done. Running it again is safe, and needed after each change of the file.
 2. Log in as manager and open `kelola-kursus.html` (the blue bar, *Kursus*).
-3. Tutors make a normal account and send the form on `kursus/mengajar.html`. Accept them in the tab *Permintaan*.
-4. Tab *Kelas* → *Buat kelas*. As *Draf* only you see it; *Buka pendaftaran* puts it on `kursus/`.
+3. Tutors make a normal account and send the form on `kursus/mengajar.html`. Accept them under *Permintaan*.
+4. *Kelas* → *Buat kelas*. As *Draf* only you see it; *Buka pendaftaran* puts it on `kursus/`.
 
-Before step 1 the public page stays as it is, and the pages behind the login say what to run.
+Before step 1 the public page stays as it is, and the pages behind the login say what to run. The second version
+(24 December 2026) added syllabus, questions, homework, absence, notices, invoices and parents. Until the file is run
+again, the pages work with what the first version gives and the manager reads a line that says so.
+
+## The rooms
+
+The course area has its own frame instead of the header and footer of the site: a menu on the left (on a phone a bar
+below), a bell with notices, and the way back to the site. Each role has a colour and a menu of its own. Someone with
+several roles changes between them at the top of the menu.
+
+| Room | Page | Parts |
+| --- | --- | --- |
+| Pupil, blue | `kursus/saya.html` | today, calendar, tasks, progress, invoices, parents |
+| Tutor, green | `kursus/mengajar.html` | today, calendar, classes, fee, free hours and profile |
+| Parent, plum | `kursus/keluarga.html` | overview, calendar, marks, invoices, for each child |
+| Manager, ink | `kelola-kursus.html` | overview, requests, classes, calendar, pupils, tutors, invoices, fees, messages, announcements |
+
+One class is `kursus/ruang.html?k=`: sessions, syllabus, materials, quizzes, questions, pupils with the mark book, reports.
+Open to everyone: `kursus/index.html` (list) and `kursus/kelas.html?k=` (syllabus, tutor, next sessions, price, enrollment).
+Around a quiz: `susun` (write), `tugas` (do), `periksa` (mark); also `rapor` (report) and `bantuan` (messages to the manager).
 
 ## Who does what
 
-| | Pupil | Tutor | Manager |
-| --- | --- | --- | --- |
-| Enrollment | asks for a place, transfers, sends the proof by WhatsApp | | checks the transfer, accepts, sets the last paid day |
-| Sessions | calendar, meeting link, `.ics` file | plans them, also weekly; cancels with a reason | sees overdue logbooks |
-| Logbook | reads it, with a private note | summary, homework, recording, attendance | |
-| Materials | PDF, picture, link, set from the problem bank | adds them to a session or the class | |
-| Quizzes | works with a timer, photos for essays, result | writes, shows, marks, copies to another class | |
-| Reports | reads, prints | writes per period; numbers are counted | |
-| Help | question, problem, private class | asks for a substitute | answers, assigns the substitute |
-| Teaching | | free hours, profile, sessions and fee per month | marks fees as paid, CSV |
-
-Pages: `kursus/index.html` (list), `saya` (pupil), `mengajar` (tutor), `ruang?k=` (one class), `susun`
-(write a quiz), `tugas` (do a quiz), `periksa` (mark), `rapor` (report), `bantuan` (tickets), and
-`kelola-kursus.html`.
+| | Pupil | Parent | Tutor | Manager |
+| --- | --- | --- | --- | --- |
+| Enrollment | asks for a place, sends the proof by WhatsApp | | | checks the transfer, accepts, notes the payment |
+| Syllabus | reads it, sees where the class is | sees the current chapter | writes chapters, ticks them off | copies a class with syllabus and quizzes |
+| Sessions | calendar, meeting link, `.ics`; says "cannot come" | calendar; says it for the child | plans them, also weekly; cancels with a reason | calendar of all classes, overdue logbooks |
+| Logbook | reads it, ticks off homework, rates the session | reads it with the note for the child | summary, homework, recording, attendance, private note about a pupil | reads the ratings |
+| Questions | asks, also only to the tutor; answers classmates | | answers, closes, deletes | the same |
+| Quizzes | timer, photos for essays, result, graph | results | writes, shows, marks, reminds, copies; mark book as CSV | |
+| Invoices | sees them, sends a photo of the transfer | the same for the child | | sends to a class at once, checks the proof, CSV |
+| Reports | reads, prints | reads, prints | writes per period; numbers are counted | |
+| Help | question, problem, private class | question | asks for a substitute | answers, assigns the substitute |
+| Teaching | | | free hours, profile, sessions and fee per month | marks fees as paid, CSV |
 
 ## Rules that are easy to forget
 
-- The site moves no money. Prices and fees are numbers the manager types; transfers are done by hand.
+- The site moves no money. Prices, invoices and fees are numbers the manager types; transfers are done by hand.
+- An invoice with *Kelas terbuka sampai* moves the last day of the pupil when it is marked as paid. It never shortens it.
+- A parent is connected by a code that the pupil makes; it works once, for three days. Either side can end it. A
+  parent does not see questions, answers in quizzes, the private notes of tutors, or the meeting link.
+- Classmates see each other as "Budi W." A private question is read by its writer, the tutors and the managers.
+- The rating of a session is read by managers only.
+- Notices appear behind the bell on the site; nothing is sent by email or WhatsApp. They are kept for 120 days.
 - The fee of a session is fixed when its logbook is filled in. A new fee of the class counts from then on.
 - A pupil whose last paid day is over keeps the reports, but the class is closed until the manager extends it.
 - A substitute sees the class and writes only the one session. A report of a problem is read by managers, not by the tutor.
@@ -47,7 +70,11 @@ Pages: `kursus/index.html` (list), `saya` (pupil), `mengajar` (tutor), `ruang?k=
 ## For developers
 
 Database: `supabase/kursus.sql`; `situs.peran_kursus` is the one place that decides a role. Access test, on an empty
-local Postgres only: `supabase/uji-kursus.sql`. Pages: `scripts/lib/kursus-ruang-templates.js`; scripts
-`src/assets/js/kursus*.js` and `kelola-kursus*.js`, all on `kursus-alat.js`; looks `src/assets/css/kursus.css`.
-Texts written by tutors go through `KontesAlat.html` or text nodes, never `innerHTML`.
+local Postgres only: `supabase/uji-kursus.sql`. Frame and menus: `scripts/lib/kursus-bingkai.js`, with
+`src/assets/js/ruang-awal.js` (role before the first drawing) and `ruang-rangka.js`; pages
+`scripts/lib/kursus-ruang-templates.js`; scripts `src/assets/js/kursus*.js` and `kelola-kursus*.js`, all on
+`kursus-alat.js` (calls, times, `K.layar` for the parts of a room) and `kursus-papan.js` (week ruler, lists, invoices).
+Looks: `src/assets/css/ruang-kelas.css` (frame, ruler, rooms; classes `rk-`) over `kursus.css`.
+The script of a room needs a part for each entry of its menu; a test checks it.
+Texts written by tutors and pupils go through `KontesAlat.html` or text nodes, never `innerHTML`.
 `rapor.html` is the only normal page that may be printed (`boleh-cetak`).

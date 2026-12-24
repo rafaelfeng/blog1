@@ -21,10 +21,11 @@
       if (r[1]) p.ruang = r[1].filter(function (x) { return x.status === 'aktif'; }).map(function (x) { return { slug: x.slug, nama: x.nama }; });
       if (r[2]) t.pesanan = r[2].pesanan.length;
       if (r[3]) t.sewa = r[3].lembaga.filter(function (x) { return x.status === 'menunggu'; }).length;
-      if (r[4]) { p.murid = r[4].murid; p.pengajar = r[4].pengajar; t.mengajar = r[4].mengajar; t.kursus = r[4].kelola; }
+      if (r[4]) { p.murid = r[4].murid; p.pengajar = r[4].pengajar; p.wali = !!r[4].wali; p.kelas = r[4].kelas || []; t.kabar = r[4].kabar || 0; t.mengajar = r[4].mengajar; t.kursus = r[4].kelola; }
       p.t = Date.now();
       var kini = Akun.get();
       if (kini && kini.id === p.u) try { localStorage.setItem(KUNCI, JSON.stringify(p)); } catch (e) {}
+      window.dispatchEvent(new Event('pb-peran')); // for the menu of the course area
     });
   }
   // for the login form: the first page after it already has the right header, unless the server is slow

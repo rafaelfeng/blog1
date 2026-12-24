@@ -106,6 +106,7 @@
     }
     return t.butir.length ? null : [0, 'Tambahkan minimal satu soal.'];
   }
+  var namaKelas = '';
   function mulai() {
     var judul = A.isian('Judul', { maxlength: 160, required: true, nilai: t.judul, placeholder: 'Kuis 1: ketaksamaan' }), petunjuk = A.isian('Petunjuk', { rows: 2, maxlength: 2000, nilai: t.petunjuk }, 'Dibaca murid sebelum mulai.');
     var buka = A.isian('Dibuka (WIB)', { type: 'datetime-local', nilai: K.keInput(t.buka) }, 'Kosong berarti sekarang.'), tutup = A.isian('Tenggat (WIB)', { type: 'datetime-local', nilai: K.keInput(t.tutup) }, 'Kosong berarti tanpa tenggat.');
@@ -133,17 +134,18 @@
         kabar.textContent = 'Tersimpan.'; A.bilang(t.tampil ? 'Tugas tersimpan dan terlihat oleh murid.' : 'Tugas tersimpan, masih tersembunyi dari murid.', 'ok');
       }).catch(A.gagal).then(function () { kirim.disabled = false; });
     });
-    akar.replaceChildren(f); gambar();
+    akar.replaceChildren(el('h1', nomor ? 'Ubah tugas' : 'Tugas baru'), f); K.remah([el('a', namaKelas || 'Kelas', { href: 'ruang.html?k=' + kode + '#tugas' }), ' / ' + (nomor ? 'Ubah tugas' : 'Tugas baru')]); gambar();
   }
   function awal() {
     var draf = null;
     try { draf = JSON.parse(localStorage.getItem(SIMPAN)); } catch (e) {}
     (nomor ? K.rpc('kursus_tugas_guru', { nomor: nomor }) : K.rpc('kursus_ruang', { kode: kode }).then(function (d) {
       if (d.peran !== 'guru' && d.peran !== 'kelola') throw { kode: 'bukan pengajar' , teks: 'Hanya pengajar kelas ini yang bisa membuat tugas.' };
+      namaKelas = d.nama;
       return { judul: '', petunjuk: '', buka: null, tutup: null, menit: 0, tampil: false, nilaiTampil: true, butir: [baru()], murid: [] };
     })).then(function (d) {
       terkunci = d.murid.some(function (m) { return m.mulai; });
-      if (nomor) kode = d.kursus;
+      if (nomor) { kode = d.kursus; namaKelas = d.nama || ''; }
       t = { judul: d.judul, petunjuk: d.petunjuk, buka: d.buka, tutup: d.tutup, menit: d.menit, tampil: d.tampil, nilaiTampil: d.nilaiTampil, butir: d.butir.map(function (b) { return { jenis: b.jenis, isi: b.isi, bank: b.bank, opsi: b.opsi.length ? b.opsi : ['', '', '', ''], poin: b.poin, salah: b.salah, kunci: b.kunci, bahas: b.bahas }; }) };
       if (draf && draf.butir && (!terkunci || draf.butir.length === t.butir.length)) {
         var asli = t; t = draf;

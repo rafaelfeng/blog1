@@ -54,6 +54,8 @@ A new menu entry goes in `scripts/lib/kerangka.js`, with a class such as `u-masu
 
 `kursus/index.html` dibuat dari `kursus` di `site.yml`. Selama `kelas` kosong, halaman itu menulis "Segera hadir". Isi satu kelas dan kartunya muncul; `aktif: false` menyembunyikan halaman dan menunya. Dengan server, kelas dibuat di `kelola-kursus.html` dan menggantikan daftar ini; lihat `docs/kursus.md`.
 
+Halaman kursus punya kerangka sendiri, tanpa header dan footer situs: satu warna per peran (murid biru, pengajar hijau, orang tua ungu tua, pengelola tinta), huruf judul Gabarito, dan penggaris kuning sebagai jadwal sepekan dan ukuran kemajuan. Gayanya di `src/assets/css/ruang-kelas.css` dengan awalan `rk-`. Warna yang harus tetap di latar gelap ditulis lewat `--rk-tinta` dan `--rk-putih`.
+
 ## Gerak
 
 Semua gerak ada di `src/assets/js/gerak.js` dan `src/assets/css/gerak.css`. Aturannya: hanya `transform`, `opacity`, dan `clip-path` (halaman tidak bergeser), tiap bagian bergerak satu kali, dan semuanya diam bagi pembaca yang meminta gerak dikurangi. Angka dengan `data-naik` menghitung naik sampai angka yang tertulis di halaman.
