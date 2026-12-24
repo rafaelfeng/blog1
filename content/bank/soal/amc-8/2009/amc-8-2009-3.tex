@@ -18,15 +18,15 @@
 \begin{problem}
 The graph shows the constant rate at which Suzanna rides her bike. If she rides a total of a half an hour at the same speed, how many miles would she have ridden?
 \begin{center}
-\begin{tikzpicture}[scale=0.55]
+\begin{tikzpicture}[x=0.3cm,y=0.6cm]
  \draw[->,thick] (0,0)--(31,0);
  \draw[->,thick] (0,0)--(0,7);
  \foreach \x in {5,10,15,20,25,30} \node[below,font=\small] at (\x,0) {$\x$};
  \foreach \y in {1,...,6} \node[left,font=\small] at (0,\y) {$\y$};
  \draw[thick] (0,0)--(30,6);
  \foreach \x in {5,10,15,20} \fill (\x,{\x/5}) circle (1.6pt);
- \node at (15,-1) {\small MINUTES};
- \node[rotate=90] at (-1,3) {\small MILES};
+ \node at (15,-1.2) {\small MINUTES};
+ \node[rotate=90] at (-2.4,3) {\small MILES};
 \end{tikzpicture}
 \end{center}
 \choices{$5$}{$5.5$}{$6$}{$6.5$}{$7$}

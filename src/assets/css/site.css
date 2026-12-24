@@ -170,6 +170,10 @@ html { scroll-padding-top: 88px; }
 .math-display { overflow-x: auto; overflow-y: hidden; margin: 8px 0; }
 .tikz-figure, .img-figure, .tex-figure { margin: 12px auto; text-align: center; }
 .tikz-figure svg { max-width: 100%; height: auto; }
+/* a wide picture on a phone shrinks to 60% at most, so its letters stay readable; then it scrolls
+   (--l: width in TeX points, scripts/lib/tikz.js; full size is 1.867px per point) */
+.tikz-figure:has(> svg[style*="--l"]) { overflow-x: auto; }
+.tikz-figure > svg[style*="--l"] { min-width: calc(var(--l) * 1.12px); }
 .img-figure img { max-width: 100%; }
 figcaption { font-size: .88rem; color: #3f3f3f; margin-top: 4px; }
 .tikz-missing, .img-missing, .tex-error { color: var(--c-oxblood); font-weight: 700; }

@@ -3,6 +3,7 @@
 // Every picture is cached in tikz-cache/<hash>.svg (committed to git), so a
 // build on a machine without LaTeX still works for pictures that did not change.
 // Glyphs are converted to paths (--no-fonts), so the SVG holds no TeX source.
+// The cache holds the files after svg-kecil.js, which makes them less than half as large.
 
 'use strict';
 
@@ -11,6 +12,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 const TikzJax = require('./tikzjax');
+const { kecil } = require('./svg-kecil');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const CACHE_DIR = path.join(ROOT, 'tikz-cache');
@@ -39,7 +41,10 @@ function compile(code, warn) {
   const pre = preamble();
   const hash = crypto.createHash('sha256').update(pre).update('\0').update(code).digest('hex').slice(0, 20);
   const cached = path.join(CACHE_DIR, `${hash}.svg`);
-  if (fs.existsSync(cached)) return { hash, svg: fs.readFileSync(cached, 'utf8') };
+  if (fs.existsSync(cached)) {
+    const svg = fs.readFileSync(cached, 'utf8');
+    return { hash, svg: svg.startsWith('<?xml') ? simpan(cached, svg) : svg }; // a file of an older build
+  }
 
   if (!latexAvailable()) {
     warn('TikZ picture is not in tikz-cache/ and LaTeX is not installed: showing a placeholder');
@@ -62,10 +67,18 @@ function compile(code, warn) {
     warn(`TikZ compile failed: ${err || e.message}`);
     return { hash, svg: null };
   }
-  return { hash, svg: fs.readFileSync(cached, 'utf8') };
+  return { hash, svg: simpan(cached, fs.readFileSync(cached, 'utf8')) };
+}
+
+// puts the small form of a picture in the cache
+function simpan(file, svg) {
+  const s = kecil(svg);
+  fs.writeFileSync(file, s);
+  return s;
 }
 
 // Strip the XML prolog and generator comment so the SVG can be inlined.
+// --l is the width of the picture in TeX points; the stylesheets size prints and phones with it.
 function inlineSvg(svg, hash) {
   return svg
     .replace(/<\?xml[^>]*>\s*/, '')
@@ -74,9 +87,10 @@ function inlineSvg(svg, hash) {
     .replace(/id='([^']+)'/g, `id='t${hash}-$1'`)
     .replace(/href='#([^']+)'/g, `href='#t${hash}-$1'`)
     .replace(/url\(#([^)]+)\)/g, `url(#t${hash}-$1)`)
+    .replace(/ xmlns='[^']*'/, '') // not needed inside HTML
     .replace(/<svg /, `<svg class="tikz" role="img" aria-label="diagram" `)
     // pictures in pt look small on screen: show them 1.4x larger (still vector)
-    .replace(/(<svg[^>]*?)width='([\d.]+)pt' height='([\d.]+)pt'/, (m, a, w, h) => `${a}width='${(w * 1.4).toFixed(2)}pt' height='${(h * 1.4).toFixed(2)}pt'`);
+    .replace(/(<svg[^>]*?)width='([\d.]+)pt' height='([\d.]+)pt'/, (m, a, w, h) => `${a}style='--l:${Math.round(w)}' width='${+(w * 1.4).toFixed(2)}pt' height='${+(h * 1.4).toFixed(2)}pt'`);
 }
 
 function usedHashes() {

@@ -77,6 +77,9 @@ body.print-view {
 .sheet :is(.tikz-figure, .img-figure, .tex-figure) { margin: 10px auto; }
 .sheet .img-figure img { max-width: 78%; max-height: 260px; object-fit: contain; }
 .sheet .tikz-figure svg { max-width: 78%; max-height: 260px; }
+/* letters in a picture as large as the letters of the sheet: 15.4px for 10pt */
+.sheet .tikz-figure:has(> svg[style*="--l"]) { overflow: visible; }
+.sheet .tikz-figure > svg[style*="--l"] { width: calc(var(--l) * 1.54px); min-width: 0; max-width: 100%; max-height: 720px; }
 .sheet .tex-table { overflow: visible; font-size: inherit; }
 .sheet .tex-table td { border-color: #8C96BC; }
 
