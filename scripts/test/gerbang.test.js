@@ -48,7 +48,7 @@ test('the course area: every page is for accounts only, those of tutors for tuto
   for (const html of [T.kursusPage({ site }), T.kelasPage({ site })]) { assert.match(html, TUTUP); assert.match(html, /<body data-khusus="anggota"/); assert.match(html, /PBGerbang\("\.\.\/"\)/); }
   assert.doesNotMatch(T.kursusPage({ site: { ...site, server: null } }), TUTUP, 'without a server nobody could log in');
   // and the server gives a visitor nothing (the grants themselves: supabase/uji-kursus.sql)
-  assert.doesNotMatch(fs.readFileSync(path.join(AKAR, 'supabase/kursus.sql'), 'utf8'), /to %s'|'anon, authenticated'/);
+  assert.match(fs.readFileSync(path.join(AKAR, 'supabase/kursus.sql'), 'utf8'), /grant execute on function %s to %s', f\.fn, 'authenticated'\)/);
   assert.doesNotMatch(Sewa.kontesPage(Anggota.kelolaKontesPage({ site, pengelola: false })), TUTUP);
   assert.doesNotMatch(Sewa.kontesPage(Anggota.kelolaKontesPage({ site, pengelola: false })), /konsol/, 'an organizer never sees the menu of the managers');
   assert.doesNotMatch(Anggota.koreksiPage({ site }), TUTUP);

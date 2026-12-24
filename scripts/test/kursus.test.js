@@ -91,7 +91,7 @@ test('jadi-pengajar.html: a page of its own whose fields the script finds', () =
   const { PILIHAN, BAGIAN } = require('../lib/lamaran-templates'), rapi = /function situs\.rapi_lamaran[^]*?\$\$([^]*?)\$\$/.exec(sql)[1];
   for (const n of ['jenjang', 'bidang', 'lain', 'pengalaman', 'bio', ...['TEKS', 'BANYAK', 'SATU'].flatMap((v) => eval(new RegExp(`\\b${v} = (\\[[^\\]]*\\])`).exec(js)[1]))]) { assert.ok(html.includes(`name="${n}"`), n); assert.ok(html.includes(`data-isian="${n}"`), n); }
   // each question of the page is kept by the server, with the same choices and at least the same length
-  for (const [, n] of rapi.matchAll(/'(\w+)', /g)) if (n !== 'kelas_nama' && !Object.values(PILIHAN).flat().includes(n)) assert.ok(html.includes(`name="${n}"`), `${n} is not in the form`);
+  for (const [, n] of rapi.matchAll(/p ->>? '(\w+)'/g)) assert.ok(html.includes(`name="${n}"`), `${n} is not in the form`);
   for (const x of Object.values(PILIHAN).flat()) assert.ok(rapi.includes(`'${x}'`), x);
   for (const [, n, m] of rapi.matchAll(/situs\.(?:teks|rapi)\(p ->> '(\w+)', (\d+)\)/g)) assert.equal(+new RegExp(`name="${n}"[^>]*maxlength="(\\d+)"`).exec(html)[1], +m, n);
   for (const [id] of BAGIAN) assert.ok(html.includes(`data-lm-bagian="${id}"`), id);
