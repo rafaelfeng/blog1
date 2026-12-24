@@ -276,15 +276,15 @@
       barisan();
     }
     function menuOrang(p) {
-      var m = el('details', [el('summary', 'Atur', { 'class': 'btn btn-ghost', 'aria-label': 'Atur ' + p.nama }), el('div', [
-        ['Tambah waktu', function () { waktu(p); }], [p.gugur ? 'Batalkan diskualifikasi' : 'Diskualifikasi…', function () { gugur(p); }, !p.gugur], ['Ulangi dari awal…', function () { ulang(p); }, true],
-      ].map(function (x) { return el('button', x[0], { type: 'button', 'class': x[2] ? 'bahaya' : '', onclick: function () { m.open = false; x[1](); } }); }))], { 'class': 'ka-menu' });
+      var keluar = d.kontes.rilis && kini() >= d.kontes.hasil, m = el('details', [el('summary', 'Atur', { 'class': 'btn btn-ghost', 'aria-label': 'Atur ' + p.nama }), el('div', [
+        keluar ? null : ['Tambah waktu', function () { waktu(p); }], [p.gugur ? 'Batalkan diskualifikasi' : 'Diskualifikasi…', function () { gugur(p); }, !p.gugur], ['Ulangi dari awal…', function () { ulang(p); }, true],
+      ].filter(Boolean).map(function (x) { return el('button', x[0], { type: 'button', 'class': x[2] ? 'bahaya' : '', onclick: function () { m.open = false; x[1](); } }); }))], { 'class': 'ka-menu' });
       return m;
     }
     function selesai(t) { return function (ya) { if (ya) { bilang(t, 'ok'); segar(true); } }; }
     function waktu(p) {
       var x = A.isian('Tambahan waktu (menit)', { type: 'number', min: 1, max: 600, step: 1, nilai: 10, required: true });
-      A.dialog(p ? 'Tambah waktu untuk ' + p.nama : 'Tambah waktu untuk semua', [el('p', p ? (p.kumpul ? 'Dia sudah mengumpulkan. Dengan waktu tambahan, dia bisa melanjutkan mengerjakan mulai sekarang.' : 'Hanya batas waktu peserta ini yang berubah.') : 'Batas semua peserta yang masih mengerjakan dan waktu tutup kontes mundur. Waktu di layar mereka ikut berubah dalam setengah menit.'), x], 'Tambah waktu',
+      A.dialog(p ? 'Tambah waktu untuk ' + p.nama : 'Tambah waktu untuk semua', [el('p', p ? (p.kumpul ? 'Dia sudah mengumpulkan. Dengan waktu tambahan, dia bisa melanjutkan mengerjakan mulai sekarang.' : 'Hanya batas waktu peserta ini yang berubah.') + ' Waktu hasil ikut mundur kalau batas barunya lebih malam.' : 'Batas semua peserta yang masih mengerjakan dan waktu tutup kontes mundur. Waktu di layar mereka ikut berubah dalam setengah menit.'), x], 'Tambah waktu',
         function () { return rpc('kelola_waktu', { slug: slug, peserta: p ? p.id : null, menit: Number(x.masukan.value) }); }).then(selesai('Waktu ditambah.'));
     }
     function gugur(p) {

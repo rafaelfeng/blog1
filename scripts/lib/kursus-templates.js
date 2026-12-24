@@ -72,7 +72,7 @@ function kursusPage({ site, jumlah = {} }) {
   // the drawing at the top; with the server the class that is promoted takes its place (kursus.js)
   const gambar = `<div class="kl-sampul" data-w="0">${Kartu.svg({ slug: 'kursus', sampul: 2 })}</div>`;
   return layout({
-    site, rel, title: 'Kursus', skrip: sv ? [...require('./kursus-ruang-templates').ALAT, 'kursus.js'] : [], nav: 'kursus', khusus: 'anggota', bodyClass: 'tool-page kursus-page rk rk-buka', bingkai: B.umum({ site, rel }),
+    site, rel, title: 'Kelas', skrip: sv ? [...require('./kursus-ruang-templates').ALAT, 'kursus.js'] : [], nav: 'kursus', khusus: 'anggota', bodyClass: 'tool-page kursus-page rk rk-buka', bingkai: B.umum({ site, rel }),
     body: `<link rel="stylesheet" href="${rel}assets/css/ruang-alat.css"><header class="rk-pembuka ku-atas"><div>
       <h1>Kelas olimpiade matematika online</h1>
       <p class="lead">Belajar bersama pengajar, dengan soal dari bank soal yang sama. Jadwal, catatan, tugas, dan rapor ada di satu tempat.</p>

@@ -126,6 +126,13 @@ select uji.coba('cadangan', 'bukan anggota kelas', $$select public.kursus_ruang(
 select uji.coba('guru', 'bukan pengelola', $$select public.kelola_kursus_ganti(2, uji.id('cadangan'))$$);
 select uji.coba('brian', '', $$select public.kelola_kursus_ganti(2, uji.id('cadangan'))$$);
 select uji.sama(uji.nilai('cadangan', $$select public.kursus_ruang('aljabar') ->> 'peran'$$), 'ganti', 'peran pengganti');
+do $$ begin -- who stands in helps with questions, but private ones are for the tutors of the class
+  perform uji.coba('ani', '', $q$select public.kursus_tanya_buat('aljabar', '{"judul":"HANYAGURU","isi":"x","pribadi":true}')$q$);
+  perform uji.tanpa(uji.nilai('cadangan', $q$select public.kursus_tanya('aljabar')$q$), 'HANYAGURU', 'pertanyaan pribadi untuk pengganti');
+  perform uji.coba('cadangan', 'tidak ada', format('select public.kursus_tanya_jawab(%s, %L)', (select no from situs.kursus_tanya where pribadi), '{"isi":"x"}'));
+  perform uji.sama((position('HANYAGURU' in uji.nilai('guru', $q$select public.kursus_tanya('aljabar')$q$)) > 0)::text, 'true', 'pertanyaan pribadi untuk pengajar');
+  delete from situs.kursus_tanya; delete from situs.kursus_kabar where jenis = 'tanya';
+end $$;
 select uji.coba('cadangan', 'bukan pengajar', $$select public.kursus_jurnal(1, '{"ringkas":"x"}')$$);
 select uji.coba('cadangan', 'bukan pengajar', $$select public.kursus_papan('aljabar', '{}')$$);
 select uji.coba('cadangan', 'bukan pengajar', $$select public.kursus_sesi_hapus(2)$$);
@@ -301,6 +308,22 @@ select uji.coba('budi', 'tidak ada', $$select public.kursus_wali_lepas(uji.id('a
 delete from situs.kursus_kabar where jenis = 'batal';
 select uji.coba('guru', '', format($$select public.kursus_sesi_batal(%s, 'Banjir')$$, uji.s()));
 select uji.sama((select count(*)::text from situs.kursus_kabar where jenis = 'batal' and id in (uji.id('ani'), uji.id('budi'), uji.id('orang'), uji.id('guru'))), '3', 'kabar sesi batal, tidak untuk yang membatalkan');
+do $$ declare s bigint; j text; begin -- planned again, moved, given to another tutor and back, removed: everyone concerned is told
+  delete from situs.kursus_kabar where jenis = 'jadwal';
+  insert into situs.kursus_sesi (kursus, judul, mulai, menit) values ('aljabar', 'Kabar', now() + interval '5 days', 90) returning no into s;
+  perform uji.coba('brian', '', format('select public.kelola_kursus_ganti(%s, uji.id(%L))', s, 'cadangan'));
+  perform uji.coba('guru', '', format('select public.kursus_sesi_batal(%s, %L)', s, 'Banjir'));
+  foreach j in array array['jadi diadakan', 'pindah ke', 'dihapus dari jadwal'] loop
+    perform uji.coba('guru', '', case j when 'jadi diadakan' then format('select public.kursus_sesi_batal(%s, %L, false)', s, '')
+      when 'pindah ke' then format('select public.kursus_sesi_simpan(%L, %L)', 'aljabar', jsonb_build_object('no', s, 'judul', 'Kabar', 'menit', 90, 'mulai', jsonb_build_array(situs.ms(now() + interval '6 days'))))
+      else format('select public.kursus_sesi_hapus(%s)', s) end);
+    perform uji.sama((select string_agg(split_part(u.email, '@', 1), ',' order by u.email) from situs.kursus_kabar k join auth.users u on u.id = k.id where k.judul like '%' || j || '%'), 'ani,budi,cadangan,orang', 'kabar sesi ' || j);
+  end loop;
+  insert into situs.kursus_sesi (kursus, judul, mulai, menit, pengajar, ganti) values ('aljabar', 'Kabar', now() + interval '5 days', 90, uji.id('cadangan'), true) returning no into s;
+  perform uji.coba('brian', '', format('select public.kelola_kursus_ganti(%s, null)', s));
+  perform uji.sama(uji.nilai('cadangan', $q$select left(public.kursus_kabar() -> 0 ->> 'judul', 21)$q$), 'Kamu tidak jadi mengg', 'pengganti tahu batal');
+  delete from situs.kursus_sesi where no = s;
+end $$;
 select uji.sama(uji.nilai('orang', $$select public.kursus_kabar() -> 0 ->> 'jenis'$$), 'batal', 'kabar terbaru');
 select uji.coba('orang', '', 'select public.kursus_kabar_baca(999999)');
 select uji.sama(uji.nilai('orang', $$select public.kursus_peran() ->> 'kabar'$$), '0', 'kabar terbaca');

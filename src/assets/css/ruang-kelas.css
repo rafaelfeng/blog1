@@ -203,6 +203,7 @@ body.situs.rk > main { max-width: 1240px; margin: 0; padding: 32px 40px 96px; }
 :is([data-tema="malam"], [data-tema="papan"]) .rk .ka-tab[aria-selected="true"] { background: var(--kuning); color: var(--rk-tinta); }
 .rk .ka-kosong { padding: 34px 28px; text-align: left; border: 0; background: var(--rk-muda); }
 .rk .ka-kosong strong { font-family: var(--judul-huruf); font-size: 1.4rem; }
+.rk .ka-kosong h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2rem); }
 .rk .ka-kosong p { margin: 6px 0 16px; }
 .rk .ka-kosong .akun-actions { justify-content: flex-start; }
 .rk .ks-pil { border-radius: 7px; padding: 3px 9px; }

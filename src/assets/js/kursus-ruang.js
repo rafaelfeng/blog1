@@ -75,7 +75,7 @@
       if (s.umpan !== undefined && s.status === 'selesai') isi.push(umpan(s));
       var izin = P.tombolIzin(Object.assign({ nama: d.nama }, s), muat); if (izin) isi.push(el('p', izin, { 'class': 'akun-actions' }));
     } else if (G) isi = isi.concat(G.sesi(c, s));
-    if (!isi.length) isi.push(el('p', st[1] === 'tunggu' ? 'Pengajar belum mengisi jurnal sesi ini.' : 'Belum ada catatan untuk sesi ini.', { 'class': 'muted' }));
+    if (!isi.length) isi.push(el('p', s.status === 'jadwal' && s.mulai + s.menit * 60000 < Date.now() ? 'Pengajar belum mengisi jurnal sesi ini.' : 'Belum ada catatan untuk sesi ini.', { 'class': 'muted' }));
     var x = el('details', [el('summary', [el('span', [el('b', String(t.getUTCDate())), el('small', new Intl.DateTimeFormat('id-ID', { month: 'short', timeZone: 'UTC' }).format(t))], { 'class': 'ks-tgl' }),
       el('span', [el('strong', s.judul || 'Sesi ' + (d.sesi.indexOf(s) + 1)), el('span', new Intl.DateTimeFormat('id-ID', { weekday: 'long', timeZone: 'UTC' }).format(t) + ', ' + K.rentang(s))], { 'class': 'ks-sesi-nama' }),
       el('span', [materi.length ? K.pil(materi.length + ' materi') : '', s.rekaman ? K.pil('Rekaman') : '', G ? G.tanda(c, s) : '', h ? K.pil(HADIR[h.s], h.s === 'hadir' ? 'beres' : 'tunggu') : K.pil(st[0], st[1])], { 'class': 'ks-pil-baris' })]), el('div', isi, { 'class': 'ks-sesi-isi' })], { id: 'sesi-' + s.no, 'data-s': st[1] });
@@ -135,6 +135,19 @@
       return murid() ? null : skripGuru();
     }).then(gambar);
   }
-  function awal() { muat().catch(K.galatHalaman(akar, awal)); }
+  // the room is closed for this account: say why and what helps
+  function tertutup() {
+    return K.rpc('kursus_saya').then(function (x) {
+      var k = x.kelas.filter(function (y) { return y.slug === kode; })[0], ke = function (t, h, ghost) { return el('a', t, { 'class': 'btn' + (ghost ? ' btn-ghost' : ''), href: h }); }, daftar = ke('Lihat kelas lain', 'index.html', true);
+      var S = !k ? null : k.ikut === 'menunggu' ? ['Pendaftaranmu sedang diperiksa', 'Ruang ' + k.nama + ' terbuka setelah pengelola menerima pendaftaranmu.', [ke('Lihat pendaftaranku', 'saya.html#hari-ini')]]
+        : k.ikut === 'ditolak' ? ['Pendaftaranmu belum diterima', k.catatan || 'Hubungi pengelola untuk mengetahui alasannya.', [ke('Tanya pengelola', 'bantuan.html'), daftar]]
+        : k.ikut === 'berhenti' ? ['Kamu tidak lagi terdaftar di kelas ini', k.catatan || 'Hubungi pengelola kalau kamu ingin ikut lagi.', [ke('Tanya pengelola', 'bantuan.html'), daftar]]
+        : k.sampai && k.sampai < K.isoHari(Date.now()) ? ['Masa kelasmu sudah berakhir', 'Masa kelasmu di ' + k.nama + ' sampai ' + K.tglIso(k.sampai) + '. Setelah iurannya diperpanjang, ruang kelas terbuka lagi dengan semua materinya.', [ke('Lihat tagihan', 'saya.html#tagihan'), ke('Tanya pengelola', 'bantuan.html', true)]]
+        : ['Kelas ini belum dibuka', k.nama + ' sedang disiapkan. Coba lagi nanti.', [ke('Ke kelasku', 'saya.html')]];
+      S = S || ['Kamu belum terdaftar di kelas ini', 'Ruang kelas hanya untuk murid dan pengajarnya.', [ke('Tentang kelas ini', 'kelas.html?k=' + encodeURIComponent(kode)), ke('Ke kelasku', 'saya.html', true)]];
+      K.judul(S[0]); K.remah(k ? k.nama : 'Kelas'); akar.replaceChildren(K.kosongHalaman(S[0], S[1], S[2]));
+    });
+  }
+  function awal() { muat().catch(function (e) { var galat = K.galatHalaman(akar, awal); return e.kode === 'bukan anggota kelas' || e.message === 'bukan anggota kelas' ? tertutup().catch(galat) : galat(e); }); }
   awal();
 })();

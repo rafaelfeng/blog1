@@ -48,7 +48,7 @@
       pilih.appendChild(el('label', [r, i ? X.sampul({ slug: k.slug || 'kelas', sampul: i }) : lukis(), el('span', t)]));
     });
     nama.masukan.addEventListener('change', lukis);
-    var unggulan = K.centang('Tampilkan besar di bagian atas halaman Kursus', k.unggulan), promo = K.centang('Promosikan di pop-up', k.promo !== false);
+    var unggulan = K.centang('Tampilkan besar di bagian atas halaman Kelas', k.unggulan), promo = K.centang('Promosikan di pop-up', k.promo !== false);
     var teks = A.isian('Kalimat promosi', { maxlength: 160, nilai: k.promo_teks || '', placeholder: 'Delapan pertemuan untuk menguasai ketaksamaan sebelum OSN-K' }, 'Satu kalimat. Kalau kosong, dipakai awal keterangan kelas.'), sampai = A.isian('Pop-up sampai', { type: 'date', nilai: k.promo_sampai || '' }, 'Boleh kosong. Pop-up berhenti sendiri kalau kelas penuh atau pendaftarannya ditutup.');
     return { isi: el('fieldset', [el('legend', 'Tampilan dan promosi'), pilih, unggulan, promo, teks, sampai]),
       nilai: function () { return { sampul: Number(A.$('input:checked', pilih).value), unggulan: unggulan.masukan.checked, promo: promo.masukan.checked, promo_teks: teks.masukan.value, promo_sampai: sampai.masukan.value }; } };
@@ -100,7 +100,7 @@
     return x;
   }
   function tabKelas() {
-    if (!d.kelas.length) return [K.kosong('Belum ada kelas', 'Buat kelas pertama sebagai draf, pasangkan pengajarnya, lalu buka pendaftarannya kalau sudah siap. Sampai saat itu halaman Kursus tetap bertuliskan "Segera hadir".', A.tombol('Buat kelas', function () { kelasBaru(); }))];
+    if (!d.kelas.length) return [K.kosong('Belum ada kelas', 'Buat kelas pertama sebagai draf, pasangkan pengajarnya, lalu buka pendaftarannya kalau sudah siap. Sampai saat itu halaman Kelas tetap bertuliskan "Segera hadir".', A.tombol('Buat kelas', function () { kelasBaru(); }))];
     var kotak = el('div', null, { 'class': 'ks-sesi' }), B = { aktif: d.kelas.filter(function (k) { return k.status !== 'selesai'; }), selesai: d.kelas.filter(function (k) { return k.status === 'selesai'; }) };
     function lukis(v) { saringKelas = v; kotak.replaceChildren.apply(kotak, B[v].length ? B[v].map(kelas) : [el('p', 'Tidak ada kelas di sini.', { 'class': 'ka-info' })]); }
     lukis(saringKelas);

@@ -112,6 +112,6 @@
       ul.dataset.jumlah = '3'; ul.append.apply(ul, L.map(kartu)); lain.hidden = false;
     }).catch(function () {});
   }).catch(function (e) {
-    satu.replaceChildren(el('div', K.kosong(/PGRST202|schema cache/.test(e.kode + e.message) ? 'Halaman kelas belum tersedia' : e.message === 'tidak ada' ? 'Kelas ini tidak ada di daftar' : 'Kelas belum bisa dimuat', e.message === 'tidak ada' ? 'Mungkin sudah selesai, atau kelas privat.' : A.pesan(e), el('a', 'Lihat semua kelas', { 'class': 'btn', href: 'index.html#kelas' })), { style: 'padding-top:40px' }));
+    satu.replaceChildren(el('div', K.kosongHalaman(/PGRST202|schema cache/.test(e.kode + e.message) ? 'Halaman kelas belum tersedia' : e.message === 'tidak ada' ? 'Kelas ini tidak ada di daftar' : 'Kelas belum bisa dimuat', e.message === 'tidak ada' ? 'Mungkin sudah selesai, atau kelas privat.' : A.pesan(e), el('a', 'Lihat semua kelas', { 'class': 'btn', href: 'index.html#kelas' })), { style: 'padding-top:40px' }));
   });
 })();

@@ -106,7 +106,7 @@ In *Kelas* → *Ubah kelas* → *Tampilan dan promosi*, for each class:
 | Field | What it does |
 | --- | --- |
 | Drawing | one of six; *Otomatis* takes one that fits the name |
-| *Tampilkan besar di bagian atas halaman Kursus* | the big card at the top of `kursus/`, up to four classes in turn. Without a choice the first open class is there |
+| *Tampilkan besar di bagian atas halaman Kelas* | the big card at the top of `kursus/`, up to four classes in turn. Without a choice the first open class is there |
 | *Promosikan di pop-up* | on by default; off keeps the class in the list only |
 | *Kalimat promosi* | the sentence in the pop-up and in the big card; empty takes the start of the description |
 | *Pop-up sampai* | the last day of the pop-up (WIB) |
@@ -132,12 +132,15 @@ The pop-up is a card in the corner (on a phone at the bottom). It does not lock 
 - An invoice with *Kelas terbuka sampai* moves the last day of the pupil when it is marked as paid. It never shortens it.
 - A parent is connected by a code that the pupil makes; it works once, for three days. Either side can end it. A
   parent does not see questions, answers in quizzes, the private notes of tutors, or the meeting link.
-- Classmates see each other as "Budi W." A private question is read by its writer, the tutors and the managers.
+- Classmates see each other as "Budi W." A private question is read by its writer, the tutors of the class and the managers, not by a substitute.
 - What a pupil writes with a rating is read by managers only. A tutor sees just the average on the dashboard, once there are
   five ratings from three pupils.
 - Notices appear behind the bell on the site; nothing is sent by email or WhatsApp. They are kept for 120 days.
 - The fee of a session is fixed when its logbook is filled in. A new fee of the class counts from then on.
 - A pupil whose last paid day is over keeps the reports, but the class is closed until the manager extends it.
+- A session that is cancelled, planned again, moved or removed is told to the pupils, their parents, the tutors and the
+  substitute; a substitute who is no longer needed hears it too. A new deadline of a quiz is told to the pupils.
+- Whoever opens a class room without access reads why: waiting, not accepted, stopped, paid time over, or not in the class.
 - A substitute sees the class and writes only the one session. A report of a problem is read by managers, not by the tutor.
 - After the first pupil starts a quiz, texts, keys, points and the deadline can change (marks follow by
   themselves), but not the number or kind of questions.

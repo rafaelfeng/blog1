@@ -325,3 +325,4 @@ details[data-s="batal"] :is(.ks-tgl b, .ks-sesi-nama strong) { text-decoration: 
   .ks-rapor-aspek { grid-template-columns: 1fr 1fr; }
   .ks-sesi-isi > .ks-baris > li { padding: 12px; }
 }
+@media (max-width: 760px) { .ks-luang button { height: 36px; } .rk .ku-bagi button { min-height: 40px; } }

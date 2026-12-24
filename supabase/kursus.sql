@@ -341,6 +341,13 @@ create or replace function situs.kabari_wali(v uuid, j text, t text, i text, a t
   select situs.kabari(array(select w.wali from situs.kursus_wali w where w.anak = v), j, split_part(situs.nama_anggota(v), ' ', 1) || ': ' || t, i, a)
 $$;
 -- Triggers and not calls in the functions below, so that no way of changing a row forgets the notice.
+-- news about one session, for pupils, tutors, who stands in, and parents
+create or replace function situs.kabari_sesi(s situs.kursus_sesi, j text, t text, i text, a text) returns void language plpgsql set search_path = '' as $$
+declare m uuid[] := situs.semua_murid(s.kursus);
+begin
+  perform situs.kabari(m || situs.semua_guru(s.kursus) || case when s.ganti then s.pengajar end, j, upper(left(t, 1)) || substr(t, 2), i, a);
+  perform situs.kabari_wali(x, j, t, i, 'keluarga.html#jadwal') from unnest(m) x;
+end $$;
 create or replace function situs.kabar_kursus() returns trigger language plpgsql set search_path = '' as $$
 declare n text; k text; r text; w record;
 begin
@@ -350,7 +357,8 @@ begin
   when 'kursus_murid' then
     select c.nama into n from situs.kursus c where c.slug = new.kursus;
     if new.status = 'aktif' and (tg_op = 'INSERT' or old.status <> 'aktif') then perform situs.kabari(array[new.id], 'kelas', 'Kamu diterima di ' || n, new.catatan, 'ruang.html?k=' || new.kursus);
-    elsif new.status = 'ditolak' and (tg_op = 'INSERT' or old.status <> 'ditolak') then perform situs.kabari(array[new.id], 'kelas', 'Pendaftaranmu di ' || n || ' belum diterima', new.catatan, 'saya.html#kelas'); end if;
+    elsif new.status = 'ditolak' and (tg_op = 'INSERT' or old.status <> 'ditolak') then perform situs.kabari(array[new.id], 'kelas', 'Pendaftaranmu di ' || n || ' belum diterima', new.catatan, 'saya.html#kelas');
+    elsif tg_op = 'UPDATE' and new.status = 'berhenti' and old.status = 'aktif' then perform situs.kabari(array[new.id], 'kelas', 'Kamu tidak lagi terdaftar di ' || n, new.catatan, 'saya.html'); end if;
   when 'kursus_materi' then
     select c.nama into n from situs.kursus c where c.slug = new.kursus;
     perform situs.kabari(situs.semua_murid(new.kursus), 'materi', 'Materi baru: ' || new.judul, n, 'ruang.html?k=' || new.kursus || '#materi');
@@ -358,11 +366,12 @@ begin
     select c.nama into n from situs.kursus c where c.slug = new.kursus;
     r := 'ruang.html?k=' || new.kursus || '#sesi-' || new.no;
     if new.status = 'batal' and old.status <> 'batal' then
-      perform situs.kabari(situs.semua_murid(new.kursus) || situs.semua_guru(new.kursus), 'batal', 'Sesi ' || situs.waktu_teks(new.mulai) || ' dibatalkan', n || case when new.alasan <> '' then ': ' || new.alasan else '' end, r);
-      for w in select unnest(situs.semua_murid(new.kursus)) id loop perform situs.kabari_wali(w.id, 'batal', 'sesi ' || situs.waktu_teks(new.mulai) || ' dibatalkan', n, 'keluarga.html#jadwal'); end loop;
-    elsif new.status = 'jadwal' and new.mulai <> old.mulai and new.mulai > now() then perform situs.kabari(situs.semua_murid(new.kursus), 'jadwal', 'Jadwal berubah menjadi ' || situs.waktu_teks(new.mulai), n, r);
+      perform situs.kabari_sesi(new, 'batal', 'sesi ' || situs.waktu_teks(new.mulai) || ' dibatalkan', n || case when new.alasan <> '' then ': ' || new.alasan else '' end, r);
+    elsif new.status = 'jadwal' and old.status = 'batal' and new.mulai > now() then perform situs.kabari_sesi(new, 'jadwal', 'sesi ' || situs.waktu_teks(new.mulai) || ' jadi diadakan', n, r);
+    elsif new.status = 'jadwal' and new.mulai <> old.mulai and new.mulai > now() then perform situs.kabari_sesi(new, 'jadwal', 'sesi ' || situs.waktu_teks(old.mulai) || ' pindah ke ' || situs.waktu_teks(new.mulai), n, r);
     elsif new.status = 'selesai' and old.status <> 'selesai' then perform situs.kabari(situs.semua_murid(new.kursus), 'jurnal', 'Catatan sesi ' || coalesce(nullif(new.judul, ''), 'terakhir') || ' sudah ada', n || case when new.pr <> '' then ', ada pekerjaan rumah' else '' end, r); end if;
     if new.ganti and new.pengajar is not null and new.pengajar is distinct from old.pengajar then perform situs.kabari(array[new.pengajar], 'jadwal', 'Kamu menggantikan sesi ' || situs.waktu_teks(new.mulai), n, r); end if;
+    if old.ganti and new.status = 'jadwal' and new.mulai > now() and new.pengajar is distinct from old.pengajar then perform situs.kabari(array[old.pengajar], 'jadwal', 'Kamu tidak jadi menggantikan sesi ' || situs.waktu_teks(new.mulai), n, 'mengajar.html#jadwal'); end if;
   when 'kursus_hadir' then
     if new.status = 'alpa' and (tg_op = 'INSERT' or old.status <> 'alpa') then
       select c.nama, situs.waktu_teks(s.mulai) into n, k from situs.kursus_sesi s join situs.kursus c on c.slug = s.kursus where s.no = new.sesi;
@@ -370,7 +379,8 @@ begin
     end if;
   when 'kursus_tugas' then
     select c.nama into n from situs.kursus c where c.slug = new.kursus;
-    if new.tampil and (tg_op = 'INSERT' or not old.tampil) then perform situs.kabari(situs.semua_murid(new.kursus), 'tugas', 'Tugas baru: ' || new.judul, n || case when new.tutup is not null then ', tenggat ' || situs.waktu_teks(new.tutup) else '' end, 'tugas.html?t=' || new.no); end if;
+    if new.tampil and (tg_op = 'INSERT' or not old.tampil) then perform situs.kabari(situs.semua_murid(new.kursus), 'tugas', 'Tugas baru: ' || new.judul, n || case when new.tutup is not null then ', tenggat ' || situs.waktu_teks(new.tutup) else '' end, 'tugas.html?t=' || new.no);
+    elsif tg_op = 'UPDATE' and new.tampil and new.tutup > now() and new.tutup is distinct from old.tutup then perform situs.kabari(situs.semua_murid(new.kursus), 'tugas', 'Tenggat ' || new.judul || ' menjadi ' || situs.waktu_teks(new.tutup), n, 'tugas.html?t=' || new.no); end if;
     if tg_op = 'UPDATE' and new.nilai_tampil and not old.nilai_tampil then
       perform situs.kabari(array(select x.id from situs.kursus_kerja x where x.tugas = new.no and situs.kerja_beres(x)), 'nilai', 'Nilai ' || new.judul || ' sudah dibagikan', n, 'tugas.html?t=' || new.no);
     end if;
@@ -669,6 +679,9 @@ declare s situs.kursus_sesi := situs.wajib_sesi(nomor);
 begin
   perform situs.wajib_guru(s.kursus);
   if s.status = 'selesai' then raise exception 'sudah diisi'; end if;
+  if s.status = 'jadwal' and s.mulai > now() then
+    perform situs.kabari_sesi(s, 'batal', 'sesi ' || situs.waktu_teks(s.mulai) || ' dihapus dari jadwal', (select c.nama from situs.kursus c where c.slug = s.kursus), 'ruang.html?k=' || s.kursus || '#sesi');
+  end if;
   delete from situs.kursus_sesi x where x.no = s.no;
 end $$;
 -- The logbook of a session: what was done, homework, recording, attendance [{ id, s, c }].
@@ -1040,13 +1053,13 @@ begin
   return u;
 end $$;
 create or replace function public.kursus_tanya(kode text) returns jsonb language plpgsql stable security definer set search_path = '' as $$
-declare u uuid := situs.wajib_kelas(kode); g boolean := situs.peran_kursus(kode) <> 'murid';
+declare u uuid := situs.wajib_kelas(kode); g boolean := situs.peran_kursus(kode) <> 'murid'; p boolean := situs.peran_kursus(kode) in ('kelola', 'guru');
 begin
   return (select coalesce(jsonb_agg(jsonb_build_object('no', q.no, 'judul', q.judul, 'isi', q.isi, 'berkas', q.berkas, 'pribadi', q.pribadi, 'beres', q.beres, 'waktu', situs.ms(q.waktu), 'berubah', situs.ms(q.berubah), 'milik', q.id = u,
       'nama', case when g or q.id = u then situs.nama_anggota(q.id) else situs.nama_murid(q.id) end,
       'balas', (select coalesce(jsonb_agg(jsonb_build_object('no', b.no, 'isi', b.isi, 'berkas', b.berkas, 'guru', b.guru, 'milik', b.id = u, 'waktu', situs.ms(b.waktu), 'nama', case when g or b.guru or b.id = u then situs.nama_anggota(b.id) else situs.nama_murid(b.id) end) order by b.no), '[]'::jsonb) from situs.kursus_tanya_balas b where b.tanya = q.no))
       order by q.berubah desc), '[]'::jsonb)
-    from (select * from situs.kursus_tanya x where x.kursus = kode and (g or not x.pribadi or x.id = u) order by x.berubah desc limit 200) q);
+    from (select * from situs.kursus_tanya x where x.kursus = kode and (p or not x.pribadi or x.id = u) order by x.berubah desc limit 200) q);
 end $$;
 create or replace function public.kursus_tanya_buat(kode text, p jsonb) returns bigint language plpgsql security definer set search_path = '' as $$
 declare u uuid := situs.wajib_kelas(kode); n bigint;
@@ -1060,7 +1073,7 @@ create or replace function situs.tanya_saya(n bigint) returns situs.kursus_tanya
 declare u uuid := situs.saya(); q situs.kursus_tanya;
 begin
   select * into q from situs.kursus_tanya x where x.no = n;
-  if not found or situs.peran_kursus(q.kursus) is null or (q.pribadi and q.id <> u and situs.peran_kursus(q.kursus) = 'murid') then raise exception 'tidak ada'; end if;
+  if not found or situs.peran_kursus(q.kursus) is null or (q.pribadi and q.id <> u and situs.peran_kursus(q.kursus) not in ('kelola', 'guru')) then raise exception 'tidak ada'; end if;
   return q;
 end $$;
 create or replace function public.kursus_tanya_jawab(nomor bigint, p jsonb) returns void language plpgsql security definer set search_path = '' as $$
