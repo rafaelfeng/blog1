@@ -1,6 +1,6 @@
 % ---
 % id: iwymic-2016-individu-12
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: IWYMIC 2016 Individu/12
 %   kompetisi: IWYMIC
@@ -18,4 +18,32 @@
 % ---
 \begin{problem}
 The diagram below shows a square $ABCD$ of side length $234$ cm. The rectangles $CDPQ$ and $MNST$ are congruent. Find the length, in cm, of $CM$.
+\begin{center}
+\begin{tikzpicture}[thick,scale=0.8]
+
+% Outer square ABCD (5x5) and horizontal segment PQ
+\draw (0,0) coordinate (D) node[below] {$D$} --
+(5,0) coordinate (C) node[below] {$C$} --
+(5,5) coordinate (B) node[above] {$B$} --
+(0,5) coordinate (A) node[above] {$A$} -- cycle;
+
+\draw (0,1.4) coordinate (P) node[left] {$P$} --
+(5,1.4) coordinate (Q) node[right] {$Q$};
+
+% Inner tilted rectangle SNMT (30-60-90 triangle ratios)
+\coordinate (S) at (0, 2.6);
+\coordinate (N) at (0.693, 1.4);
+\coordinate (T) at (4.307, 5);
+\coordinate (M) at (5, 3.8);
+
+\draw (S) -- (N) -- (M) -- (T) -- cycle;
+
+% Labels for the inner rectangle vertices
+\node[left]  at (S) {$S$};
+\node[below] at (N) {$N$};
+\node[above] at (T) {$T$};
+\node[right] at (M) {$M$};
+
+\end{tikzpicture}
+\end{center}
 \end{problem}
