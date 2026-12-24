@@ -44,7 +44,7 @@
   function siapa(x) { return el('span', [[x.dari, x.email].filter(Boolean).join(', '), x.wa ? ', ' : '', K.wa(x.wa, 'Halo ' + x.dari + ', tentang pembayaran ' + x.judul + ': ', x.wa)], { 'class': 'muted' }); }
   function baris(b) {
     var s = B.STATUS[b.status];
-    return el('li', [el('div', [el('strong', b.judul), siapa(b), el('span', [JENIS[b.jenis], 'nomor ' + b.no, 'ditransfer ' + B.tgl(b.tanggal), b.status === 'menunggu' ? 'dikirim ' + A.lalu(d.sekarang - b.dibuat) : CARA[b.cara].toLowerCase(), b.oleh ? 'oleh ' + b.oleh : ''].filter(Boolean).join(', '), { 'class': 'muted' }), b.catatan ? el('span', 'Catatan: ' + b.catatan) : '']),
+    return el('li', [el('div', [el('strong', b.judul), siapa(b), el('span', [JENIS[b.jenis], 'nomor ' + b.no, 'ditransfer ' + B.tgl(b.tanggal), b.status === 'menunggu' ? 'dikirim ' + A.lalu(d.sekarang - b.dibuat) : CARA[b.cara].charAt(0).toLowerCase() + CARA[b.cara].slice(1), b.oleh ? 'oleh ' + b.oleh : ''].filter(Boolean).join(', '), { 'class': 'muted' }), b.catatan ? el('span', 'Catatan: ' + b.catatan) : '']),
       el('p', [el('strong', K.rupiah(b.jumlah), { 'class': 'ks-nilai' }), selisih(b) ? K.pil('Diminta ' + K.rupiah(b.harga), 'tunggu') : '', b.status === 'menunggu' ? '' : K.pil(s[0], s[1]),
         b.status === 'menunggu' ? A.tombol('Periksa', function () { periksa(b); }) : b.foto ? A.tombol('Lihat bukti', function () { B.lihat(b); }, true) : '',
         b.status === 'diterima' && b.jenis === 'sewa' ? el('a', 'Buka penyewa', { href: 'kelola-sewa.html', 'class': 'btn btn-ghost' }) : '', b.status === 'diterima' && b.cara !== 'lama' ? A.tombol('Batalkan', function () { batalkan(b); }, true) : ''], { 'class': 'akun-actions' })]);

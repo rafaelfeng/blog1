@@ -157,6 +157,8 @@ select uji.coba('guru', '', $$select public.sewa_ajukan('{"nama":"Klub Uji","slu
 select uji.coba('guru', '', 'select public.bayar_kirim(' || uji.p('{"jenis":"sewa","rujuk":"klub-uji"}') || ')');
 select uji.coba('budi', 'tidak ada', 'select public.bayar_kirim(' || uji.p('{"jenis":"sewa","rujuk":"klub-uji"}') || ')');
 select uji.coba('brian', '', format('select public.kelola_bayar_putus(%s, ''{"status":"diterima"}'')', uji.b('sewa')));
+-- paid once: no second proof until the period is given and ends again
+select uji.coba('guru', 'tidak ada', 'select public.bayar_kirim(' || uji.p('{"jenis":"sewa","rujuk":"klub-uji"}') || ')');
 select uji.sama((select status from situs.lembaga where slug = 'klub-uji'), 'menunggu', 'ruang disetujui di halaman penyewa');
 select uji.coba('guru', 'judul', 'select public.bayar_kirim(' || uji.p('{"jenis":"kontes","judul":" "}') || ')');
 select uji.coba('guru', '', 'select public.bayar_kirim(' || uji.p('{"jenis":"kontes","judul":"Januari 2027","rujuk":"palsu"}') || ')');

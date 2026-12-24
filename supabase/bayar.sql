@@ -55,7 +55,9 @@ create or replace function situs.bayar_terbuka(u uuid) returns table (jenis text
   union all select 'sewa', l.slug, w.id, 'Ruang kontes ' || l.nama,
       (select nullif((x ->> 'harga')::integer, 0) from situs.pengaturan g, jsonb_array_elements(g.nilai) x where g.kunci = 'sewa' and x ->> 'kode' = l.paket limit 1), situs.hari_wib(l.sampai), l.dibuat
     from situs.lembaga l join lateral (select t.id from situs.lembaga_tim t where t.lembaga = l.slug and t.peran = 'pemilik' and (u is null or t.id = u) order by t.id limit 1) w on true
-    where l.status = 'menunggu' or (l.status = 'aktif' and l.sampai < now() + interval '30 days')
+    where (l.status = 'menunggu' or (l.status = 'aktif' and l.sampai < now() + interval '30 days'))
+      -- paid already, and only waits for the approval or the longer period on kelola-sewa.html
+      and not exists (select 1 from situs.pembayaran b where b.jenis = 'sewa' and b.rujuk = l.slug and b.status = 'diterima' and b.diputus > coalesce(l.sejak, l.dibuat))
 $$;
 -- may the caller read this payment? Its member, who sent it, a parent, a manager
 create or replace function situs.boleh_bayar(b situs.pembayaran) returns boolean language sql stable set search_path = '' as $$
@@ -107,7 +109,7 @@ begin
   if j in ('kontes', 'lain') then
     r := ''; nama := situs.rapi(p ->> 'judul', 120);
     if length(nama) < 3 then raise exception 'judul'; end if;
-    if j = 'kontes' then nama := 'Kontes ' || nama; end if;
+    if j = 'kontes' and nama !~* '^kontes' then nama := 'Kontes ' || nama; end if;
   else
     select x.* into t from (select u id union select w.anak from situs.kursus_wali w where w.wali = u) o cross join lateral situs.bayar_terbuka(o.id) x where x.jenis = j and x.rujuk = r limit 1;
     if not found then raise exception 'tidak ada'; end if;
@@ -219,7 +221,7 @@ begin
     if j not in ('kontes', 'lain') then raise exception 'tidak ada'; end if;
     nama := situs.rapi(p ->> 'judul', 120);
     if length(nama) < 3 then raise exception 'judul'; end if;
-    if j = 'kontes' then nama := 'Kontes ' || nama; end if;
+    if j = 'kontes' and nama !~* '^kontes' then nama := 'Kontes ' || nama; end if;
     select a.id into siapa from situs.anggota a join auth.users x on x.id = a.id where lower(x.email) = lower(btrim(p ->> 'surel'));
     if siapa is null then raise exception 'email tidak ada'; end if;
   end if;

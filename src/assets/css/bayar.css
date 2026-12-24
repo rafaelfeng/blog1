@@ -24,6 +24,7 @@
 .by-angka dd { margin: 0; font: 700 1.5rem/1.3 "Gabarito", var(--font); color: var(--ink); }
 .by-angka small { font-size: .84rem; color: var(--ink-3); }
 .kn .rk-saring { margin-bottom: 14px; }
+.kn-kepala .kn-aksi { display: flex; flex-wrap: wrap; gap: 10px; }
 .by-ruang { margin-top: 18px; }
 @media (max-width: 700px) {
   .by-angka { grid-template-columns: 1fr; gap: 10px; }
