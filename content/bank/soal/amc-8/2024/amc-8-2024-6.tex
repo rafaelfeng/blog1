@@ -19,15 +19,25 @@
 % ---
 \begin{problem}
 Sergei skated around an ice rink, gliding along different paths. The gray lines in the figures below show four of the paths labeled $P$, $Q$, $R$, and $S$. What is the sorted order of the four paths from shortest to longest?
-
 \begin{center}
-\begin{tikzpicture}[scale=0.8]
- \foreach \x/\lbl in {0/P, 3.6/Q, 7.2/R, 10.8/S}{
- \draw[rounded corners=6pt, dashed] (\x,0) rectangle (\x+2.8,1.9);
- \node[below] at (\x+1.4,-0.1) {$\lbl$};
- }
+\begin{tikzpicture}[scale=0.5]
+\def\h{6.5}
+\def\off{0.13}
+
+% Loop over (x-offset, label, path)
+\foreach \x/\name/\p in {
+0/{Path P}/{(0,0) arc(180:360:2) -- (4,\h) arc(0:180:2) -- cycle},
+6.4/{Path Q}/{(0,0) arc(180:360:2) -- (0,\h/2) -- (4,\h) arc(0:180:2) -- (4,\h/2) -- cycle},
+12.8/{Path R}/{(0,0) -- (1,-1.732) -- (4,0) -- (4,\h) -- (3,\h+1.732) -- (0,\h) -- cycle},
+19.2/{Path S}/{(0,0) arc(180:360:2) -- (0,\h) arc(180:0:2) -- cycle}
+}{
+\begin{scope}[xshift=\x cm]
+\draw[black!20, line width=8pt, line join=round] \p;
+\draw[line width=0.8pt] (-\off,0) arc(180:360:2+\off) -- (4+\off,\h) arc(0:180:2+\off) -- cycle;
+\node at (2,-3) {\name};
+\end{scope}
+}
 \end{tikzpicture}
 \end{center}
-
 \choices{$P, Q, R, S$}{$P, R, S, Q$}{$Q, S, P, R$}{$R, P, S, Q$}{$R, S, P, Q$}
 \end{problem}
