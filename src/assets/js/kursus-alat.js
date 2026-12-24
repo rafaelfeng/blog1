@@ -70,6 +70,8 @@
   function centang(label, nyala) { var x = el('input', null, { type: 'checkbox' }); x.checked = !!nyala; var l = el('label', [x, el('span', label)], { 'class': 'ka-centang' }); l.masukan = x; return l; }
   function baris() { return el('div', Array.prototype.slice.call(arguments), { 'class': 'kk-baris' }); }
   function kosong(judul, ket, aksi) { return el('div', [el('strong', judul), ket ? el('p', ket) : '', aksi ? el('p', aksi, { 'class': 'akun-actions' }) : ''], { 'class': 'ka-kosong' }); }
+  // the same in place of a whole page, where its title is the heading
+  function kosongHalaman(judul, ket, aksi) { var x = kosong(judul, ket, aksi); x.replaceChild(el('h1', judul), x.firstChild); return x; }
   function pil(teks, s) { return el('span', teks, { 'class': 'ks-pil', 'data-s': s || '' }); }
   function paragraf(t, kelas) { return el('p', t, { 'class': 'ks-teks' + (kelas ? ' ' + kelas : '') }); }
   function tautan(t, label, kelas) { return /^https:\/\//i.test(t || '') ? el('a', label || t, { href: t, target: '_blank', rel: 'noopener noreferrer', 'class': kelas }) : ''; }
@@ -100,8 +102,8 @@
   }
   function galatHalaman(akar, lagi) {
     return function (e) {
-      if (e.kode === 'habis' || e.kode === 'masuk') { wajibMasuk(); if (S.ada()) akar.replaceChildren(kosong('Sesimu berakhir', 'Masuk lagi untuk melanjutkan.', el('a', 'Masuk', { 'class': 'btn', href: ROOT + 'login.html' + window.PBAkun.sini() }))); return; }
-      akar.replaceChildren(kosong('Halaman ini belum bisa dibuka', A.pesan(e), [lagi ? A.tombol('Coba lagi', lagi) : '', el('a', 'Ke kelasku', { 'class': 'btn btn-ghost', href: ROOT + 'kursus/saya.html' })]));
+      if (e.kode === 'habis' || e.kode === 'masuk') { wajibMasuk(); if (S.ada()) akar.replaceChildren(kosongHalaman('Sesimu berakhir', 'Masuk lagi untuk melanjutkan.', el('a', 'Masuk', { 'class': 'btn', href: ROOT + 'login.html' + window.PBAkun.sini() }))); return; }
+      akar.replaceChildren(kosongHalaman('Halaman ini belum bisa dibuka', A.pesan(e), [lagi ? A.tombol('Coba lagi', lagi) : '', el('a', 'Ke kelasku', { 'class': 'btn btn-ghost', href: ROOT + 'kursus/saya.html' })]));
     };
   }
   function param(n) { return new URLSearchParams(location.search).get(n) || ''; }
@@ -243,7 +245,7 @@
   }
   function statusSesi(s) {
     var akhir = s.mulai + s.menit * 60000, t = Date.now();
-    return s.status === 'batal' ? ['Dibatalkan', 'batal'] : s.status === 'selesai' ? ['Jurnal terisi', 'beres'] : t < s.mulai ? ['Akan datang', ''] : t < akhir ? ['Sedang berlangsung', 'jalan'] : ['Menunggu jurnal', 'tunggu'];
+    return s.status === 'batal' ? ['Dibatalkan', 'batal'] : s.status === 'selesai' ? ['Jurnal terisi', 'beres'] : t < s.mulai ? ['Akan datang', ''] : t < akhir ? ['Sedang berlangsung', 'jalan'] : /^(murid|wali)$/.test(document.documentElement.getAttribute('data-mode')) ? ['Belum ada catatan', ''] : ['Menunggu jurnal', 'tunggu'];
   }
   // "join" from a quarter of an hour before a session until its end
   function masukSesi(s) { return s.status === 'jadwal' && Date.now() < s.mulai + s.menit * 60000 ? tautan(s.tempat, 'Masuk kelas', 'btn') : ''; }
@@ -262,6 +264,6 @@
   }
 
   window.Kursus = { kenali: kenali, lihatTautan: lihatTautan, A: A, ROOT: ROOT, cfg: cfg, rpc: rpc, tanggal: tanggal, tglPendek: tglPendek, tglIso: tglIso, bulan: bulan, jam: jam, rentang: rentang, hariKe: hariKe, isoHari: isoHari, keInput: keInput, dariInput: dariInput, kapan: kapan, rupiah: rupiah, JENIS: JENIS, SATUAN: SATUAN, harga: harga,
-    pilihan: pilihan, centang: centang, baris: baris, kosong: kosong, pil: pil, paragraf: paragraf, tautan: tautan, berTautan: berTautan, wa: wa, sudut: sudut, wajibMasuk: wajibMasuk, galatHalaman: galatHalaman, param: param, tab: tab, layar: layar, remah: remah, judul: judul, ukur: ukur, saring: saring, warna: window.PBWarna, latex: latex, isiSoal: isiSoal, jawaban: jawaban, percakapan: percakapan,
+    pilihan: pilihan, centang: centang, baris: baris, kosong: kosong, kosongHalaman: kosongHalaman, pil: pil, paragraf: paragraf, tautan: tautan, berTautan: berTautan, wa: wa, sudut: sudut, wajibMasuk: wajibMasuk, galatHalaman: galatHalaman, param: param, tab: tab, layar: layar, remah: remah, judul: judul, ukur: ukur, saring: saring, warna: window.PBWarna, latex: latex, isiSoal: isiSoal, jawaban: jawaban, percakapan: percakapan,
     bacaBerkas: bacaBerkas, kecilkan: kecilkan, unduh: unduh, foto: foto, kalender: kalender, ics: ics, statusSesi: statusSesi, masukSesi: masukSesi };
 })();

@@ -380,6 +380,15 @@ create or replace function situs.hasil_keluar(s text) returns boolean language s
   select exists (select 1 from situs.kontes k where k.slug = s and k.terbit and k.rilis and now() >= k.hasil)
 $$;
 
+-- The results never come out while someone is still working or sending photos: their time moves back
+-- to the last deadline, in the form of the editor (naskah) too.
+create or replace function situs.tunda_hasil(s text) returns void language sql set search_path = '' as $$
+  update situs.kontes k set hasil = x.t, naskah = k.naskah || jsonb_build_object('hasil', to_char(x.t at time zone 'Asia/Jakarta', 'YYYY-MM-DD"T"HH24:MI'))
+  from (select date_trunc('minute', max(i.batas) + make_interval(mins => max(case when exists (select 1 from situs.soal q where q.slug = s and q.jenis = 'uraian') then c.unggah else 0 end)) + interval '59 seconds') t
+    from situs.ikut i join situs.kontes c on c.slug = i.slug where i.slug = s and i.kumpul is null and i.batas > now()) x
+  where k.slug = s and x.t > k.hasil
+$$;
+
 -- ------------------------------------------------------------------ members
 create or replace function public.akun_saya() returns jsonb language plpgsql stable security definer set search_path = '' as $$
 declare u uuid := situs.saya(); a situs.anggota; k integer := situs.kelas(situs.saya(), 'osn-sma'); surel text;
@@ -567,7 +576,8 @@ create or replace function public.kontes_simpan(slug text, jawab jsonb) returns 
 declare u uuid := situs.saya(); i situs.ikut;
 begin
   select * into i from situs.ikut where ikut.slug = kontes_simpan.slug and ikut.id = u for update;
-  if not found or i.kumpul is not null or clock_timestamp() > i.batas + interval '5 seconds' then raise exception 'tutup'; end if;
+  if not found or i.kumpul is not null or clock_timestamp() > i.batas + interval '5 seconds'
+    or (situs.hasil_keluar(i.slug) and exists (select 1 from situs.kontes k where k.slug = i.slug and clock_timestamp() > k.hasil + interval '5 seconds')) then raise exception 'tutup'; end if;
   insert into situs.jawaban as j (slug, id, no, isi, kanon)
   select i.slug, u, q.no, situs.rapi(x.value ->> 'isi', 80), left(coalesce(x.value ->> 'kanon', ''), 200)
   from jsonb_each(kontes_simpan.jawab) x join situs.soal q on q.slug = i.slug and q.no::text = x.key
@@ -792,6 +802,12 @@ begin
       full join jsonb_to_recordset(p -> 'soal') baru (no integer, jenis text) on baru.no = lama.no
       where baru.jenis is distinct from lama.jenis)) then raise exception 'sudah ada peserta'; end if;
   end if;
+  -- corrected times also count for those who are working, except for whoever got extra time
+  if mulai_ada then
+    update situs.ikut i set batas = case when (p ->> 'durasi')::integer > 0 then least(i.mulai + make_interval(mins => (p ->> 'durasi')::integer), to_timestamp((p ->> 'selesai')::numeric / 1000)) else to_timestamp((p ->> 'selesai')::numeric / 1000) end
+    where i.slug = s and i.kumpul is null and i.batas > now()
+      and abs(extract(epoch from i.batas - case when ada.durasi > 0 then least(i.mulai + make_interval(mins => ada.durasi), ada.selesai) else ada.selesai end)) < 60;
+  end if;
   insert into situs.kontes (slug, asal, terbit, rilis, nama, deskripsi, mulai, selesai, hasil, durasi, unggah, medali, aturan, naskah, penyelenggara, sertifikat, jenjang)
   values (s, 'kelola', t, not exists (select 1 from jsonb_array_elements(p -> 'soal') x where x ->> 'jenis' = 'uraian'),
     situs.rapi(p ->> 'nama', 100), situs.rapi(p ->> 'deskripsi', 400),
@@ -812,6 +828,7 @@ begin
   select s, x.no, coalesce(x.kanon, ''), coalesce(x.jawaban, ''), coalesce(x.bahas, '')
   from jsonb_to_recordset(p -> 'soal') x (no integer, kanon text, jawaban text, bahas text)
   on conflict on constraint kunci_pkey do update set kanon = excluded.kanon, jawaban = excluded.jawaban, bahas = excluded.bahas;
+  if mulai_ada then perform situs.tunda_hasil(s); end if;
   return s;
 end $$;
 
@@ -994,6 +1011,9 @@ create or replace function public.kelola_waktu(slug text, peserta uuid, menit in
 begin
   perform situs.wajib_kelola(kelola_waktu.slug);
   if menit is null or menit not between 1 and 600 then raise exception 'menit'; end if;
+  perform 1 from situs.kontes k where k.slug = kelola_waktu.slug for update;
+  -- once the results are out the answers can be read, so nobody may work on
+  if situs.hasil_keluar(kelola_waktu.slug) then raise exception 'sudah diumumkan'; end if;
   if peserta is not null then
     update situs.ikut i set batas = greatest(case when i.kumpul is not null then now() else i.batas end, now()) + make_interval(mins => menit), kumpul = null
     where i.slug = kelola_waktu.slug and i.id = peserta;
@@ -1004,6 +1024,7 @@ begin
         'hasil', to_char(greatest(k.hasil, k.selesai + make_interval(mins => menit + k.unggah)) at time zone 'Asia/Jakarta', 'YYYY-MM-DD"T"HH24:MI'))
     where k.slug = kelola_waktu.slug;
   end if;
+  perform situs.tunda_hasil(kelola_waktu.slug);
 end $$;
 create or replace function public.kelola_gugur(slug text, peserta uuid, ya boolean, alasan text default '') returns void language plpgsql security definer set search_path = '' as $$
 begin

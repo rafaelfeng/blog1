@@ -219,3 +219,5 @@
   .ka-tik { display: none; }
   .ka-orang-tabel td:empty { display: none; }
 }
+/* fingers need more room than a mouse */
+@media (max-width: 760px) { :is(.ka-lembar, .ka-meja, .kk-form, main) .btn { min-height: 40px; } }

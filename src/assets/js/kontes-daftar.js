@@ -141,7 +141,8 @@
       try { localStorage.setItem(SIMPAN, JSON.stringify(d)); } catch (e) {}
       gambar();
     }, function (e) {
-      menunggu = false; kabar.hidden = false; kabar.className = 'kt-muat no';
+      menunggu = !ada; // without a list nobody knows whether there is a contest
+      kabar.hidden = false; kabar.className = 'kt-muat no';
       kabar.textContent = (e.net ? 'Server tidak terjangkau.' : 'Kontes terbaru belum bisa dimuat.') + (ada ? ' Daftar di bawah mungkin belum terbaru. ' : ' ');
       var b = el('button', 'btn btn-ghost', 'Coba lagi'); b.type = 'button'; b.addEventListener('click', ambil); kabar.appendChild(b);
       gambar();

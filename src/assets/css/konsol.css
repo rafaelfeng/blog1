@@ -297,3 +297,8 @@ body.situs.kn:not(#x) > main { width: auto; max-width: 1360px; margin: 0; paddin
   @keyframes kn-busur { from { stroke-dashoffset: 264; } }
 }
 @media print { .kn-sisi, .kn-atas { display: none; } body.situs.kn:not(#x) { padding: 0; } }
+/* fingers need more room than a mouse */
+@media (max-width: 760px) {
+  .kn-isi .btn { min-height: 40px; }
+  .kn-tabel tbody th a { display: inline-flex; align-items: center; min-height: 36px; }
+}

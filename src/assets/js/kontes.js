@@ -149,12 +149,13 @@
   function perluMasuk() { var a = window.PBAkun && window.PBAkun.get(); return K.server ? !(a && a.server) : K.perluAkun && !a; }
   function keLogin(ke) { return ROOT + 'login.html?next=' + encodeURIComponent(new URL(ke, location.href).pathname + Q); }
 
+  function kerangka(sembunyi) { ['.kt-aturan', '[data-jalur]'].forEach(function (s) { var x = $(s); if (x) x.hidden = sembunyi; }); }
   // name, times and rules of a contest that is not in the page
   var kenal = '';
   function kenalkan(r) {
     var baru = JSON.stringify([r.nama, r.deskripsi, r.aturan, r.mulai, r.selesai, r.hasil, r.durasi, r.unggah, r.isian, r.uraian, r.penyelenggara, r.pendaftar, r.jenjang]);
     if (baru === kenal) return;
-    kenal = baru; K.nama = r.nama;
+    kenal = baru; K.nama = r.nama; kerangka(false);
     document.title = document.title.replace(/^[^·]*/, r.nama + ' ');
     $all('[data-k-nama]').forEach(function (x) { x.textContent = r.nama; });
     var ket = $('[data-k-deskripsi]'), f = $('[data-k-fakta]'), at = $('[data-k-aturan]');
@@ -319,6 +320,9 @@
         gambar = g;
         pil.setAttribute('data-status', s); pil.textContent = STATUS[s];
         var lewat = { mulai: now >= K.mulai, selesai: now >= K.selesai, hasil: now >= K.hasil && K.rilis !== false };
+        var siap = $('[data-siap]'); if (siap) siap.hidden = s === 'selesai' || !!(p && p.kumpul);
+        // the time of the results has passed but the committee has not announced them
+        var th = $('[data-tahap="hasil"] span'); if (th) th.textContent = now >= K.hasil && K.rilis === false ? 'Menunggu pengumuman panitia' : Lib.waktu(K.hasil);
         $all('[data-tahap]').forEach(function (x) { x.classList.toggle('lewat', !!lewat[x.getAttribute('data-tahap')]); });
         if (p && p.gugur) isi(el('p', 'kt-galat', 'Kamu didiskualifikasi dari kontes ini.'), p.alasan ? el('p', null, 'Alasan panitia: ' + p.alasan) : null);
         else if (p && !p.kumpul) isi(hitung('Sisa waktumu', p.batas), tautan('Lanjutkan mengerjakan', 'ruang.html' + Q));
@@ -498,7 +502,12 @@
     // the page still shows schedule and rules when the server cannot be reached
     (function awal() {
       Simpanan.ambil(K).then(function (x) { p = x; tampil(); setInterval(tampil, 500); }, function (e) {
-        if (K.dinamis && e.kode === 'tidak ada') { $all('[data-k-nama]').forEach(function (x) { x.textContent = 'Kontes tidak ditemukan'; }); isi(tautan('Lihat semua kontes', '../index.html')); return; }
+        if (K.dinamis && e.kode === 'tidak ada') { $all('[data-k-nama]').forEach(function (x) { x.textContent = 'Kontes tidak ditemukan'; }); 
+          document.title = document.title.replace(/^[^·]*/, 'Kontes tidak ditemukan '); pil.hidden = true;
+          ['.kt-aturan', '[data-jalur]', '[data-k-fakta]', '[data-siap]', '.kt-card-top'].forEach(function (s) { var x = $(s); if (x) x.hidden = true; });
+          isi(el('p', null, 'Alamatnya salah, atau kontesnya sudah dihapus.'), tautan('Lihat semua kontes', '../index.html')); return;
+        }
+        if (K.dinamis && !kenal) kerangka(true); // nothing to show in the rules and the times yet
         isi(el('p', 'kt-galat', e.message === 'tidak ada' ? 'Kontes ini belum tersedia di server.' : 'Server tidak terjangkau. Mencoba lagi…'));
         setTimeout(awal, 5000);
       });

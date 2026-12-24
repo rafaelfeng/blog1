@@ -64,7 +64,7 @@ function bingkai({ site, rel = '', judul, kepala = '' }) {
 <header class="kn-atas">
   ${tombolSisi}
   <p class="kn-judul" data-remah>${e(judul)}</p>
-  <button type="button" class="kn-cari" data-kn-cari>${ikon('cari')}<span>Cari kelas, orang, kontes</span><kbd>Ctrl K</kbd></button>
+  <button type="button" class="kn-cari" data-kn-cari aria-label="Cari kelas, orang, kontes">${ikon('cari')}<span>Cari kelas, orang, kontes</span><kbd>Ctrl K</kbd></button>
   <p class="kn-jam" data-kn-jam aria-label="Waktu Indonesia Barat"></p>
   ${tampilan(site)}
   <details class="nav-menu akun-menu" name="nav"><summary class="akun-tombol" aria-label="Menu akun"><span class="akun-bulat" data-akun-inisial aria-hidden="true"></span></summary><div class="nav-panel"><div>

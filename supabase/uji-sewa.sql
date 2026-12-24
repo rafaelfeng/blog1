@@ -148,6 +148,19 @@ select uji.coba('ani@uji', 'pemilik', $$select public.sewa_tim('klub-a', 'ani@uj
 select uji.coba('ani@uji', '', $$select public.sewa_tim('klub-a', 'staf@uji', false)$$);
 select uji.coba('staf@uji', 'bukan pengelola', $$select public.sewa_ruang('klub-a')$$);
 
+-- times: extra time moves the results back, corrected times reach those who work, nothing after the results
+select uji.coba('siswi@uji', '', $$select public.kontes_mulai('kontes-situs')$$);
+select uji.coba('brian@uji', '', $$select public.kelola_kontes_simpan(uji.kontes('Kontes Situs', '-1 hour', '1 day', 'kontes-situs') || '{"durasi":90}')$$);
+select uji.sama((select extract(epoch from batas - mulai)::integer::text from situs.ikut where slug = 'kontes-situs'), '5400', 'a corrected duration reaches who is working');
+select uji.coba('brian@uji', '', format('select public.kelola_waktu(%L, %L, 600)', 'kontes-situs', id)) from auth.users, generate_series(1, 3) where email = 'siswi@uji';
+select uji.sama((select (k.hasil >= i.batas + interval '10 minutes')::text || (k.naskah ? 'hasil')::text from situs.kontes k join situs.ikut i using (slug) where k.slug = 'kontes-situs'), 'truetrue', 'results wait for the last participant and the photos');
+select uji.coba('brian@uji', '', $$select public.kelola_kontes_simpan(uji.kontes('Kontes Situs', '-1 hour', '1 day', 'kontes-situs') || '{"durasi":60}')$$);
+select uji.sama((select (batas > mulai + interval '20 hours')::text from situs.ikut where slug = 'kontes-situs'), 'true', 'extra time of one person stays');
+update situs.kontes set selesai = now() - interval '2 minutes', hasil = now() - interval '1 minute', rilis = true where slug = 'kontes-situs';
+select uji.coba('brian@uji', 'sudah diumumkan', format('select public.kelola_waktu(%L, %L, 10)', 'kontes-situs', id)) from auth.users where email = 'siswi@uji';
+select uji.coba('siswi@uji', 'tutup', $$select public.kontes_simpan('kontes-situs', '{"1":{"isi":"1","kanon":"1"}}')$$);
+delete from situs.ikut where slug = 'kontes-situs'; update situs.kontes set selesai = now() + interval '1 day', hasil = now() + interval '2 days', rilis = false where slug = 'kontes-situs';
+
 -- stopped by the site manager
 select uji.coba('brian@uji', '', $$select public.kelola_sewa_atur('klub-b', '{"status":"henti"}')$$);
 select uji.coba('budi@uji', 'bukan pengelola', $$select public.kelola_pantau('lomba-b')$$);

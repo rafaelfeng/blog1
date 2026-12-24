@@ -64,6 +64,9 @@ After someone has started, texts, answers, marks and times can be corrected, but
 added or removed. Photos are in the database (350 MB together, of the 500 MB of the free plan).
 *Hapus foto* on an old contest makes room; the marks stay. *Arsipkan* hides a contest from the public
 lists and the season table, *Hapus* removes it with all its results and asks for its name first.
+Corrected times also reach those who are working, except whoever got extra time. The results never come out
+before the last deadline (and the minutes for photos): extra time moves the results time back by itself. Once
+the results are out nobody can get extra time, because the answers can be read then.
 
 ### Correctors
 

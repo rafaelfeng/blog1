@@ -375,6 +375,8 @@ details.kt-kotak { margin: 24px 0 0; padding: 16px 22px; }
 .kt-bekal a:hover { border-color: var(--biru); }
 .kt-bekal a:hover strong { color: var(--biru); }
 .kt-bekal a:focus-visible { outline: 2px solid var(--biru); outline-offset: 2px; }
+:is(.kt-siap-cek, .kt-jalur, .kt-facts, .kt-aturan, .kt-card-top, .kt-status)[hidden] { display: none; }
+.kt-head:has(> .kt-card-top[hidden]) { margin-bottom: 22px; }
 .kt-siap-cek { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--rule); }
 .situs .kt-siap-cek h2 { margin: 0 0 4px; font-size: 1.08rem; }
 .kt-siap-cek p { margin: 0 0 12px; font-size: .94rem; }
