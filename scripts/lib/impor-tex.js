@@ -261,7 +261,7 @@
     }
     soal = soal.map(function (q, i) { return { no: i + 1, bagian: q.bagian, isi: kembali(rapi(q.isi)), opsi: q.opsi.map(function (o) { return kembali(rapi(rumus && q.rumus && o.indexOf('$') < 0 && !/gambarimpor/.test(o) ? '$' + o + '$' : o)); }), jawaban: q.jawaban, bahas: kembali(rapi(q.bahas)) }; }).filter(function (q) { return q.isi || q.opsi.length; });
     var berkas = soal.filter(function (q) { return /\\includegraphics/.test(q.isi + q.opsi.join('') + q.bahas); });
-    if (berkas.length) catatan.push('Soal ' + berkas.map(function (q) { return q.no; }).join(', ') + ' memakai berkas gambar (\\includegraphics). Gambar seperti itu tidak ikut terbawa. Gambar ulang dengan TikZ atau Asymptote.');
+    if (berkas.length) catatan.push('Soal ' + berkas.map(function (q) { return q.no; }).join(', ') + ' memakai berkas gambar (\\includegraphics). Unggah berkasnya dengan tombol di pratinjau soal itu.');
     if (s.gambar.length) catatan.push(s.gambar.length + ' gambar TikZ atau Asymptote ditemukan.');
     return { soal: soal, catatan: catatan };
   }

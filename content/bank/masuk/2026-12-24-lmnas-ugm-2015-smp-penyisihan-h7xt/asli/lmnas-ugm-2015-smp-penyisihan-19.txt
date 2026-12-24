@@ -1,0 +1,12 @@
+Diperhatikan gambar berikut
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+  \draw[gbA] (0,4) grid (3,7);
+  \draw[gbA] (2,2) grid (5,5);
+  \draw[gbA] (4,0) grid (7,3);
+  \fill (0,7) circle (2.4pt) node[above left] {$A$};
+  \fill (7,0) circle (2.4pt) node[below right] {$B$};
+\end{tikzpicture}
+\end{center}
+Sebuah partikel akan berjalan dari titik $A$ samapai $B$ dengan ketentuan sekali melangkah hanya boleh melangkah satu satuan ke kanan atau ke bawah. Banyak cara partikel tersebut berpindah dari $A$ ke $B$ adalah \dots
+\choices{$1600$}{$1700$}{$1800$}{$1900$}{$2000$}
