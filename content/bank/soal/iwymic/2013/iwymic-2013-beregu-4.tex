@@ -1,0 +1,42 @@
+% ---
+% id: iwymic-2013-beregu-4
+% status: terbit
+% sumber:
+%   ditambahkan: '2026-12-24'
+%   asal: editor
+%   kompetisi: IWYMIC
+%   tahun: 2013
+%   jenjang: SMP
+%   peserta: beregu
+%   nomor: '4'
+%   label: IWYMIC 2013 Beregu/4
+%   atribusi: IWYMIC 2013
+% ---
+\begin{problem}
+In triangle $ABC$, $\angle A = 40^\circ$ and $\angle B = 60^\circ$. The bisector of $\angle A$ cuts $BC$ at $D$, and $F$ is the point on the line $AB$ such that $\angle ADF = 30^\circ$. What is the measure, in degrees, of $\angle DFC$?
+
+\begin{center}
+\begin{tikzpicture}[thick]
+% Main triangle vertices
+\coordinate (B) at (0,0);
+\coordinate (C) at (3.5,0);
+\coordinate (A) at (2.5,5.2);
+
+% Points D on BC and F on AB
+\coordinate (D) at ($(B)!0.48!(C)$);
+\coordinate (F) at ($(B)!0.45!(A)$);
+
+% Draw lines
+\draw (A) -- (B) -- (C) -- cycle;
+\draw (A) -- (D);
+\draw (D) -- (F) -- (C);
+
+% Labels
+\node[above] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[below] at (D) {$D$};
+\node[left] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
