@@ -12,29 +12,28 @@ const R = require('../lib/kursus-ruang-templates');
 
 const AKAR = path.join(__dirname, '../..');
 const baca = (f) => fs.readFileSync(path.join(AKAR, f), 'utf8');
-const JS = Object.fromEntries([...T.SKRIP, 'konsol-rangka.js', 'kursus-masuk.js'].map((f) => [f, baca(`src/assets/js/${f}`)]));
+const JS = Object.fromEntries([...T.SKRIP, 'konsol-rangka.js', 'kursus-diminta.js'].map((f) => [f, baca(`src/assets/js/${f}`)]));
 const sql = baca('supabase/konsol.sql');
 const site = { title: 'Situs Uji', url: 'https://x.co', server: { url: 'https://x.co', kunci: 'k' }, kursus: { kelas: [] }, jual: {}, sewa: { paket: [] }, kontes: true, hasBank: true };
 
-const M = 60000, J = 60 * M, T0 = Date.UTC(2027, 0, 9, 2), A = { masuk: 5, materi: 2, jurnal: 24, rekaman: 48, wajib_materi: true, wajib_rekaman: true, sejak: 0 };
-const sesi = (x) => ({ mulai: T0, menit: 90, status: 'selesai', masuk: null, materi: { jumlah: 0, pertama: null }, diisi: null, rekaman: '', direkam: null, guru: [{ id: 'a', nama: 'A' }], ...x });
+const M = 60000, J = 60 * M, T0 = Date.UTC(2027, 0, 9, 2), A = { materi: 2, jurnal: 24, rekaman: 48, wajib_materi: true, wajib_rekaman: true };
+const sesi = (x) => ({ mulai: T0, menit: 90, status: 'selesai', materi: { jumlah: 0, pertama: null }, diisi: null, rekaman: '', direkam: null, guru: [{ id: 'a', nama: 'A' }], ...x });
 
-test('on time: the limits of start, material, logbook and recording', () => {
+test('on time: the limits of material, logbook and recording', () => {
   const kini = T0 + 200 * J, akhir = T0 + 90 * M;
-  const p = H.periksa(sesi({ masuk: T0 + 5 * M, materi: { jumlah: 1, pertama: T0 - 2 * J }, diisi: akhir + 24 * J, rekaman: 'https://x', direkam: akhir + 48 * J }), A, kini);
-  assert.deepEqual(H.HAL.map((h) => p[h].s), ['tepat', 'tepat', 'tepat', 'tepat']);
-  const q = H.periksa(sesi({ masuk: T0 + 7 * M, materi: { jumlah: 1, pertama: T0 - J }, diisi: akhir + 25 * J }), A, kini);
-  assert.deepEqual(H.HAL.map((h) => q[h].s), ['telat', 'telat', 'telat', 'lewat']);
-  assert.equal(q.masuk.lama, 7 * M, 'late is counted from the start of the session');
+  const p = H.periksa(sesi({ materi: { jumlah: 1, pertama: T0 - 2 * J }, diisi: akhir + 24 * J, rekaman: 'https://x', direkam: akhir + 48 * J }), A, kini);
+  assert.deepEqual(H.HAL.map((h) => p[h].s), ['tepat', 'tepat', 'tepat']);
+  const q = H.periksa(sesi({ materi: { jumlah: 1, pertama: T0 - J }, diisi: akhir + 25 * J }), A, kini);
+  assert.deepEqual(H.HAL.map((h) => q[h].s), ['telat', 'telat', 'lewat']);
+  assert.equal(q.jurnal.lama, J, 'late is counted from the limit');
   assert.deepEqual(H.kurang(q), ['rekaman']);
 });
 
-test('on time: nobody is blamed too early, for a cancelled session, or for a button that did not exist', () => {
+test('on time: nobody is blamed too early or for a cancelled session', () => {
   const s = sesi({ status: 'jadwal' });
-  assert.deepEqual(H.HAL.map((h) => H.periksa(s, A, T0 - 3 * J)[h].s), ['nanti', 'nanti', 'nanti', 'nanti']);
-  assert.deepEqual(H.HAL.map((h) => H.periksa(s, A, T0 + J)[h].s), ['lewat', 'lewat', 'nanti', 'nanti']);
-  assert.deepEqual(H.HAL.map((h) => H.periksa(sesi({ status: 'batal' }), A, T0 + J)[h].s), ['tanpa', 'tanpa', 'tanpa', 'tanpa']);
-  assert.equal(H.periksa(s, { ...A, sejak: T0 + J }, T0 + 2 * J).masuk.s, 'tanpa');
+  assert.deepEqual(H.HAL.map((h) => H.periksa(s, A, T0 - 3 * J)[h].s), ['nanti', 'nanti', 'nanti']);
+  assert.deepEqual(H.HAL.map((h) => H.periksa(s, A, T0 + J)[h].s), ['lewat', 'nanti', 'nanti']);
+  assert.deepEqual(H.HAL.map((h) => H.periksa(sesi({ status: 'batal' }), A, T0 + J)[h].s), ['tanpa', 'tanpa', 'tanpa']);
   const longgar = H.periksa(sesi({ diisi: T0 + 3 * J }), { ...A, wajib_materi: false, wajib_rekaman: false }, T0 + 900 * J);
   assert.deepEqual([longgar.materi.s, longgar.rekaman.s], ['tanpa', 'tanpa']);
   assert.equal(H.periksa(sesi({ materi: { jumlah: 0, tunggu: 1, pertama: T0 - 3 * J } }), A, T0 + J).materi.s, 'tepat', 'material that waits for a yes was handed in');
@@ -43,7 +42,7 @@ test('on time: nobody is blamed too early, for a cancelled session, or for a but
 test('shares count only what was due, and the tutor who needs help comes first', () => {
   assert.equal(H.persen({ tepat: 0, telat: 0, lewat: 0, nanti: 4, tanpa: 1 }), null);
   assert.equal(H.persen({ tepat: 3, telat: 1, lewat: 0, nanti: 9, tanpa: 9 }), 75);
-  const kini = T0 + 500 * J, baik = sesi({ masuk: T0, materi: { jumlah: 1, pertama: T0 - 9 * J }, diisi: T0 + 2 * J, rekaman: 'x', direkam: T0 + 3 * J });
+  const kini = T0 + 500 * J, baik = sesi({ materi: { jumlah: 1, pertama: T0 - 9 * J }, diisi: T0 + 2 * J, rekaman: 'x', direkam: T0 + 3 * J });
   const G = H.perGuru([baik, sesi({ guru: [{ id: 'b', nama: 'B' }] }), sesi({ guru: [{ id: 'b', nama: 'B' }], mulai: kini + J })], A, kini);
   assert.deepEqual(G.map((g) => [g.nama, g.sesi, g.persen, g.kurang]), [['B', 1, 0, 3], ['A', 1, 100, 0]]);
   assert.ok(H.drive('https://drive.google.com/file/d/1/view') && H.drive('https://docs.google.com/document/d/1') && !H.drive('https://drive.google.com.example.org/x'));

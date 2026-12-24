@@ -173,7 +173,7 @@ body.situs.kn:not(#x) > main { width: auto; max-width: 1360px; margin: 0; paddin
 .kn-tanda[data-s="telat"] i { background: var(--kn-emas); color: var(--kn-gelap); }
 .kn-tanda[data-s="lewat"] { color: var(--kn-buruk); }
 .kn-tanda[data-s="lewat"] i { background: #C42C20; color: #fff; }
-.kn-skor { display: grid; grid-template-columns: 210px repeat(4, minmax(0, 1fr)); gap: 16px 30px; align-items: center; }
+.kn-skor { display: grid; grid-template-columns: 210px repeat(3, minmax(0, 1fr)); gap: 16px 30px; align-items: center; }
 .kn-skor > div:not(.kn-busur) { display: grid; }
 .situs.kn main .kn-skor h2 { margin: 0; font: 600 .92rem var(--font); letter-spacing: 0; color: var(--ink-2); }
 .kn-skor > div:not(.kn-busur) > strong { font: 700 1.9rem/1.2 "Gabarito", var(--font); }
@@ -200,7 +200,7 @@ body.situs.kn:not(#x) > main { width: auto; max-width: 1360px; margin: 0; paddin
 .kn-tombol { white-space: nowrap; }
 .situs.kn .kn-tabel .btn { padding: 5px 11px; font-size: .84rem; border-radius: 8px; }
 .kn-tombol .btn + .btn { margin-left: 6px; }
-.kn-pantau table { min-width: 940px; }
+.kn-pantau table { min-width: 800px; }
 .kn-pantau td:nth-child(2) { white-space: nowrap; }
 .kn-tautan { padding: 0; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; text-align: left; }
 .kn-tautan:hover { color: var(--biru); text-decoration: underline; }
@@ -267,7 +267,7 @@ body.situs.kn:not(#x) > main { width: auto; max-width: 1360px; margin: 0; paddin
 .kn:is(.kelola-page):not(.rk) main > h1 { margin-bottom: 14px; }
 
 @media (max-width: 1390px) { .kn-ubin { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 1180px) { .kn-skor { grid-template-columns: repeat(4, minmax(0, 1fr)); } .kn-skor > .kn-busur { grid-column: 1 / -1; justify-self: center; } .kn-jurnal > dl { grid-template-columns: 1fr 1fr; } .kn-jurnal > dl > :first-child { grid-column: 1 / -1; } }
+@media (max-width: 1180px) { .kn-skor { grid-template-columns: repeat(3, minmax(0, 1fr)); } .kn-skor > .kn-busur { grid-column: 1 / -1; justify-self: center; } .kn-jurnal > dl { grid-template-columns: 1fr 1fr; } .kn-jurnal > dl > :first-child { grid-column: 1 / -1; } }
 @media (max-width: 860px) { .kn-dua { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) {
   .kn-kartu { padding: 16px 16px 18px; border-radius: 14px; }

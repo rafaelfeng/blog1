@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var K = window.Kursus, A = K.A, el = A.el, H = window.KonsolHitung, G = window.KonsolGrafik, X = window.Konsol = {}, HARI = 86400000;
-  X.NAMA = { masuk: 'Mulai sesi', materi: 'Materi', jurnal: 'Jurnal', rekaman: 'Rekaman' };
+  X.NAMA = { materi: 'Materi', jurnal: 'Jurnal', rekaman: 'Rekaman' };
 
   // ---- shared by all parts of the console
   X.iso = function (n) { return K.isoHari(Date.now() + (n || 0) * HARI); };
@@ -67,7 +67,7 @@
   // ---- one state: a sign and words, never only a colour
   var TANDA = { tepat: '✓', telat: '!', lewat: '✕', nanti: '…', tanpa: '–' };
   X.tanda = function (h, p, s, bernama) {
-    var t = { tepat: h === 'masuk' ? K.jam(p.waktu || 0) : 'Tepat', telat: 'Telat ' + H.lama(p.lama || 0), lewat: h === 'masuk' ? 'Tidak ditekan' : 'Belum ada', nanti: 'Menunggu', tanpa: s.status === 'batal' ? 'Batal' : 'Tidak dihitung' }[p.s];
+    var t = { tepat: 'Tepat', telat: 'Telat ' + H.lama(p.lama || 0), lewat: 'Belum ada', nanti: 'Menunggu', tanpa: s.status === 'batal' ? 'Batal' : 'Tidak dihitung' }[p.s];
     return el('span', [el('i', TANDA[p.s], { 'aria-hidden': 'true' }), bernama ? X.NAMA[h] + ': ' + t.toLowerCase() : t], { 'class': 'kn-tanda', 'data-s': p.s, title: X.NAMA[h] + (p.waktu ? ': ' + A.jamPendek(p.waktu) + ' WIB' : '') + (p.batas && p.s !== 'tanpa' ? ', batas ' + A.jamPendek(p.batas) + ' WIB' : '') });
   };
   function rentangJam(s) { return K.jam(s.mulai) + '–' + K.jam(s.mulai + s.menit * 60000); }
@@ -78,15 +78,11 @@
       el('p', s.guru.map(function (g) { return K.wa(g.wa, 'Halo ' + g.nama + ', mohon lengkapi ' + hal.join(', ') + ' untuk ' + X.topik(s) + ' (' + s.nama + ', ' + K.tanggal(s.mulai) + '). Berkasnya lewat tautan Google Drive, ya. Terima kasih.', 'WhatsApp ' + g.nama, 'btn btn-ghost'); }), { 'class': 'akun-actions' })], 'Kirim pengingat', function () { return X.rpc('kelola_konsol_ingatkan', { nomor: s.no, p: hal }); })
       .then(function (ya) { if (ya) { A.bilang('Pengingat terkirim.', 'ok'); segar(); } });
   }
-  function catatMasuk(s, segar) {
-    var x = A.isian('Pengajar mulai pada', { type: 'datetime-local', nilai: K.keInput(s.masuk || s.mulai) }, 'Waktu WIB. Kosongkan untuk menghapus catatannya.');
-    A.dialog('Waktu mulai ' + X.topik(s), [el('p', 'Untuk pengajar yang lupa menekan tombol. Di daftar ini akan tertulis bahwa kamu yang mencatatnya.'), x], 'Simpan', function () { return X.rpc('kelola_konsol_masuk', { nomor: s.no, waktu: K.dariInput(x.masukan.value) }); }).then(function (ya) { if (ya) { A.bilang('Waktu mulai disimpan.', 'ok'); segar(); } });
-  }
   function baris(s, a, segar) {
     var p = H.periksa(s, a, Date.now()), k = H.kurang(p);
     return el('tr', [el('th', [el('a', X.topik(s), { href: X.ruang(s) }), el('small', s.nama + ', ' + siapa(s) + (s.ganti ? ' (pengganti)' : ''))], { scope: 'row' }), el('td', [K.tglPendek(s.mulai), el('small', rentangJam(s))], { 'data-judul': 'Waktu' })].concat(H.HAL.map(function (h) {
-      return el('td', [X.tanda(h, p[h], s), h === 'masuk' && s.dicatat ? el('small', 'dicatat pengelola') : '', h === 'materi' && s.materi.tunggu ? el('small', s.materi.tunggu + ' menunggu persetujuan') : '', h === 'materi' && s.materi.jumlah ? el('small', s.materi.jumlah + ' tautan' + (s.materi.drive < s.materi.jumlah ? ', ' + (s.materi.jumlah - s.materi.drive) + ' bukan Drive' : '')) : ''], { 'data-judul': X.NAMA[h] });
-    }), el('td', [k.length ? A.tombol('Ingatkan', function () { ingatkan(s, k, segar); }) : '', s.status !== 'batal' && s.mulai < Date.now() && (s.dicatat || p.masuk.s !== 'tepat') ? A.tombol('Catat mulai', function () { catatMasuk(s, segar); }, true) : '', s.ingat ? el('small', 'diingatkan ' + A.lalu(Date.now() - s.ingat)) : ''], { 'class': 'kn-tombol' })), { 'data-batal': s.status === 'batal' ? '1' : null });
+      return el('td', [X.tanda(h, p[h], s), h === 'materi' && s.materi.tunggu ? el('small', s.materi.tunggu + ' menunggu persetujuan') : '', h === 'materi' && s.materi.jumlah ? el('small', s.materi.jumlah + ' tautan' + (s.materi.drive < s.materi.jumlah ? ', ' + (s.materi.jumlah - s.materi.drive) + ' bukan Drive' : '')) : ''], { 'data-judul': X.NAMA[h] });
+    }), el('td', [k.length ? A.tombol('Ingatkan', function () { ingatkan(s, k, segar); }) : '', s.ingat ? el('small', 'diingatkan ' + A.lalu(Date.now() - s.ingat)) : ''], { 'class': 'kn-tombol' })), { 'data-batal': s.status === 'batal' ? '1' : null });
   }
 
   // ---------------------------------------------------------------- on time
@@ -118,8 +114,8 @@
       el('section', [el('header', [el('h2', 'Sesi'), X.csv('ketepatan-sesi', function () { return [['Tanggal', 'Jam', 'Kelas', 'Topik', 'Pengajar', 'Status'].concat(H.HAL.map(function (h) { return X.NAMA[h]; }), 'Hadir', 'Murid')].concat(L.map(function (s) { var p = H.periksa(s, aturan, kini); return [K.isoHari(s.mulai), K.jam(s.mulai), s.nama, s.judul, siapa(s), s.status].concat(H.HAL.map(function (h) { return X.tanda(h, p[h], s).lastChild.textContent; }), s.hadir, s.dicek); })); })]),
         K.saring([['semua', 'Semua (' + L.length + ')'], ['masalah', 'Ada yang telat atau kurang (' + masalah.length + ')'], ['kurang', 'Belum lengkap (' + kurang.length + ')']], tampil, lukisDaftar, 'Sesi'), daftar], { 'class': 'kn-kartu' })]);
     }
-    var isi = X.kotak(function () { var h = X.hari(); return Promise.all([X.rpc('kelola_konsol_tepat', h), X.aturanKini()]); }, function (r) { S = r[0]; aturan = r[1]; saring.isi(S); gambar(); return [hasil, el('p', ['Batas waktunya: mulai sesi paling lambat ' + aturan.masuk + ' menit setelah jadwal, materi ' + (aturan.materi ? aturan.materi + ' jam' : 'tepat') + ' sebelum sesi, jurnal ' + aturan.jurnal + ' jam dan rekaman ' + aturan.rekaman + ' jam sesudahnya. ', el('a', 'Ubah aturan', { href: '#aturan' })], { 'class': 'muted' })]; });
-    return [X.kepala('Ketepatan pengajar', 'Siapa yang mulai tepat waktu, membagikan materi, dan mengisi jurnalnya.'), saring, isi];
+    var isi = X.kotak(function () { var h = X.hari(); return Promise.all([X.rpc('kelola_konsol_tepat', h), X.aturanKini()]); }, function (r) { S = r[0]; aturan = r[1]; saring.isi(S); gambar(); return [hasil, el('p', ['Batas waktunya: materi ' + (aturan.materi ? aturan.materi + ' jam' : 'tepat') + ' sebelum sesi, jurnal ' + aturan.jurnal + ' jam dan rekaman ' + aturan.rekaman + ' jam sesudahnya. ', el('a', 'Ubah aturan', { href: '#aturan' })], { 'class': 'muted' })]; });
+    return [X.kepala('Ketepatan pengajar', 'Siapa yang membagikan materi, mengisi jurnal, dan menautkan rekaman tepat waktu.'), saring, isi];
   };
   function jalur(x) {
     var d = x.tepat + x.telat + x.lewat, L = el('span', null, { 'class': 'kn-bagi', 'aria-hidden': 'true' });
@@ -142,7 +138,7 @@
         el('section', [ubin('Murid aktif', A.angka(a.murid), 'di ' + a.kelas + ' kelas', 'kelola-kursus.html#murid'), ubin('Pengajar aktif', A.angka(a.pengajar), ini.length + ' sesi hari ini', 'kelola-kursus.html#pengajar'), ubin('Anggota situs', A.angka(a.anggota), A.angka(a.anggota_baru) + ' baru dalam 30 hari', 'kelola.html'), ubin('Uang masuk', K.rupiah(a.masuk), 'bulan ini', '#statistik'), ubin('Tagihan terbuka', K.rupiah(a.piutang), 'belum dibayar murid', 'kelola-kursus.html#tagihan'), ubin('Honor terutang', K.rupiah(a.honor), 'belum ditransfer', 'kelola-kursus.html#honor')], { 'class': 'kn-ubin', 'aria-label': 'Angka utama' }),
         el('div', [el('section', [el('header', [el('div', [el('h2', 'Sesi hari ini'), el('p', besok ? besok + ' sesi lagi besok.' : 'Tidak ada sesi besok.')]), el('a', 'Jadwal', { href: 'kelola-kursus.html#jadwal' })]), ini.length ? el('ol', ini.map(function (s) {
           var p = H.periksa(s, d.aturan, kini), jalan = s.status === 'jadwal' && kini >= s.mulai && kini < s.mulai + s.menit * 60000;
-          return el('li', [el('time', K.jam(s.mulai)), el('div', [el('a', X.topik(s), { href: X.ruang(s) }), el('span', s.nama + ', ' + siapa(s))]), el('div', s.status === 'batal' ? K.pil('Dibatalkan', 'batal') : [kini >= s.mulai ? X.tanda('masuk', p.masuk, s, true) : '', X.tanda('materi', p.materi, s, true)])], { 'data-jalan': jalan ? '1' : null });
+          return el('li', [el('time', K.jam(s.mulai)), el('div', [el('a', X.topik(s), { href: X.ruang(s) }), el('span', s.nama + ', ' + siapa(s))]), el('div', s.status === 'batal' ? K.pil('Dibatalkan', 'batal') : [X.tanda('materi', p.materi, s, true), kini >= s.mulai + s.menit * 60000 ? X.tanda('jurnal', p.jurnal, s, true) : ''])], { 'data-jalan': jalan ? '1' : null });
         }), { 'class': 'kn-hari' }) : el('p', 'Tidak ada sesi hari ini.', { 'class': 'kn-kosong' })], { 'class': 'kn-kartu' }),
         el('section', [el('header', el('h2', 'Menunggu keputusanmu')), L.length ? el('ul', L.map(function (x) { return el('li', el('a', [el('b', A.angka(d.antre[x[0]])), el('span', [el('strong', x[1]), x[2]])], { href: x[3] })); }), { 'class': 'kn-antre' }) : el('p', 'Tidak ada yang menunggu.', { 'class': 'kn-kosong' })], { 'class': 'kn-kartu' })], { 'class': 'kn-dua' }),
         el('div', [G.grafik({ judul: 'Uang masuk', ket: 'Tagihan kelas yang lunas dan buku yang diaktifkan', bulan: st.bulan, uang: true, format: K.rupiah, deret: [{ nama: 'Kelas', nilai: deret('kursus') }, { nama: 'Buku', nilai: deret('buku') }] }), G.grafik({ judul: 'Sesi yang diajar', ket: 'Dihitung dari jurnal yang terisi', bulan: st.bulan, deret: [{ nama: 'Sesi', nilai: deret('sesi') }] })], { 'class': 'kn-dua kn-rata' }),

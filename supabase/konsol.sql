@@ -7,19 +7,12 @@
 --
 -- Files are kept in Google Drive: this file only stores and counts links.
 -- As everywhere, the browser reads no table. The functions kelola_konsol_* are for managers only
--- (situs.wajib_pengelola); kursus_masuk and kursus_pantau are for the tutor of the session.
+-- (situs.wajib_pengelola); kursus_pantau is for the tutor of the session.
 
 do $$ begin
   if to_regprocedure('situs.wajib_sesi(bigint)') is null then raise exception 'Jalankan supabase/skema.sql dan supabase/kursus.sql dulu, lalu berkas ini.'; end if;
 end $$;
 
--- ------------------------------------------------------------------ tables
--- a tutor started a session. dicatat: the manager who wrote the time by hand
-create table if not exists situs.kursus_masuk (
-  sesi bigint primary key references situs.kursus_sesi (no) on delete cascade,
-  id uuid references situs.anggota (id) on delete set null, waktu timestamptz not null default now(),
-  dicatat uuid references situs.anggota (id) on delete set null
-);
 -- what a manager says about a logbook. diperbarui: the tutor changed it after that
 create table if not exists situs.konsol_tinjau (
   sesi bigint primary key references situs.kursus_sesi (no) on delete cascade,
@@ -49,16 +42,15 @@ do $$ begin
 end $$;
 
 do $$ declare t text; begin
-  foreach t in array array['kursus_masuk', 'konsol_tinjau', 'kursus_ingat', 'konsol_jejak'] loop
+  foreach t in array array['konsol_tinjau', 'kursus_ingat', 'konsol_jejak'] loop
     execute format('alter table situs.%I enable row level security', t);
     execute format('revoke all on situs.%I from public, anon, authenticated', t);
   end loop;
 end $$;
 
 -- ------------------------------------------------------------------ the rules of "on time"
--- masuk: minutes after the start. materi: hours before the start. jurnal, rekaman: hours after the end.
--- sejak: sessions from before this file was run are not blamed for a start that nobody could press.
-insert into situs.pengaturan (kunci, nilai) values ('konsol', jsonb_build_object('masuk', 5, 'materi', 0, 'jurnal', 24, 'rekaman', 48, 'wajib_materi', true, 'wajib_rekaman', true, 'sejak', situs.ms(now()))) on conflict (kunci) do nothing;
+-- materi: hours before the start. jurnal, rekaman: hours after the end.
+insert into situs.pengaturan (kunci, nilai) values ('konsol', jsonb_build_object('materi', 0, 'jurnal', 24, 'rekaman', 48, 'wajib_materi', true, 'wajib_rekaman', true)) on conflict (kunci) do nothing;
 create or replace function situs.aturan_konsol() returns jsonb language sql stable set search_path = '' as $$ select p.nilai from situs.pengaturan p where p.kunci = 'konsol' $$;
 create or replace function situs.di_drive(t text) returns boolean language sql immutable set search_path = '' as $$ select t ~* '^https://(drive|docs)\.google\.com/' $$;
 create or replace function situs.bulan_wib(t timestamptz) returns text language sql stable set search_path = '' as $$ select to_char(t at time zone 'Asia/Jakarta', 'YYYY-MM') $$;
@@ -78,7 +70,6 @@ begin
 end $$;
 create or replace function situs.pantau_json(s situs.kursus_sesi) returns jsonb language sql stable set search_path = '' as $$
   select jsonb_build_object('no', s.no, 'kursus', s.kursus, 'nama', c.nama, 'judul', s.judul, 'mulai', situs.ms(s.mulai), 'menit', s.menit, 'status', s.status, 'alasan', s.alasan, 'ganti', s.ganti,
-    'masuk', (select situs.ms(m.waktu) from situs.kursus_masuk m where m.sesi = s.no), 'dicatat', (select m.dicatat is not null from situs.kursus_masuk m where m.sesi = s.no),
     'materi', (select jsonb_build_object('jumlah', count(x.no), 'pertama', situs.ms(least(min(x.dibuat), (t ->> 'pertama')::timestamptz)), 'drive', count(*) filter (where situs.di_drive(x.tautan)), 'tunggu', (t ->> 'jumlah')::int)
       from situs.materi_tunggu(s.no) t left join situs.kursus_materi x on x.sesi = s.no group by t),
     'diisi', situs.ms(s.diisi), 'rekaman', s.rekaman, 'direkam', situs.ms(s.direkam),
@@ -87,17 +78,6 @@ create or replace function situs.pantau_json(s situs.kursus_sesi) returns jsonb 
 $$;
 
 -- ------------------------------------------------------------------ the tutor
--- "start the session": from half an hour before until the end. The first one counts.
-create or replace function public.kursus_masuk(nomor bigint) returns bigint language plpgsql security definer set search_path = '' as $$
-declare s situs.kursus_sesi := situs.wajib_sesi(nomor); u uuid := auth.uid();
-begin
-  if not situs.pengajar_aktif(u) or not u = any (situs.guru_sesi(s)) then raise exception 'bukan pengajar'; end if;
-  if s.status = 'batal' then raise exception 'batal'; end if;
-  if now() < s.mulai - interval '30 minutes' then raise exception 'belum mulai'; end if;
-  if now() > s.mulai + make_interval(mins => s.menit) then raise exception 'tutup'; end if;
-  insert into situs.kursus_masuk (sesi, id) values (s.no, u) on conflict (sesi) do nothing;
-  return (select situs.ms(m.waktu) from situs.kursus_masuk m where m.sesi = s.no);
-end $$;
 -- the own sessions of the last three weeks and the next day, with what is still missing
 create or replace function public.kursus_pantau() returns jsonb language plpgsql stable security definer set search_path = '' as $$
 declare u uuid := situs.saya();
@@ -148,7 +128,7 @@ end $$;
 do $$ declare t text; x text[]; begin
   foreach x slice 1 in array array[
     ['kursus', 'nama,status,harga,honor,kuota,mulai,selesai,tampil'], ['kursus_murid', 'status,sampai'], ['pengajar', 'status'], ['kursus_tagihan', 'jumlah,status,tenggat'],
-    ['kursus_sesi', 'status,mulai,pengajar,dibayar'], ['konsol_tinjau', 'status,catatan'], ['kursus_ingat', 'hal'], ['kursus_masuk', 'waktu'], ['keanggotaan', 'kelas,sampai'], ['pesanan', 'status'],
+    ['kursus_sesi', 'status,mulai,pengajar,dibayar'], ['konsol_tinjau', 'status,catatan'], ['kursus_ingat', 'hal'], ['keanggotaan', 'kelas,sampai'], ['pesanan', 'status'],
     ['kontes', 'terbit,rilis,arsip,mulai,selesai'], ['lembaga', 'status,paket,sampai'], ['blokir', 'alasan,sampai'], ['laporan_soal', 'status'], ['komentar', 'status'], ['pengaturan', 'nilai']] loop
     t := x[1];
     if to_regclass('situs.' || t) is null then continue; end if;
@@ -249,16 +229,6 @@ begin
   perform situs.kabari(situs.guru_sesi(s), 'jurnal', 'Mohon lengkapi ' || array_to_string(h, ', ') || ': ' || coalesce(nullif(s.judul, ''), 'sesi ' || situs.waktu_teks(s.mulai)), (select c.nama from situs.kursus c where c.slug = s.kursus) || ', ' || situs.waktu_teks(s.mulai), 'ruang.html?k=' || s.kursus || '#sesi-' || s.no);
   return cardinality(situs.guru_sesi(s));
 end $$;
--- the start of a session written by hand, for a tutor who forgot to press; null takes it away
-create or replace function public.kelola_konsol_masuk(nomor bigint, waktu bigint) returns void language plpgsql security definer set search_path = '' as $$
-declare u uuid := situs.wajib_pengelola(); s situs.kursus_sesi; w timestamptz := situs.dari_ms(kelola_konsol_masuk.waktu::text);
-begin
-  select * into s from situs.kursus_sesi x where x.no = nomor;
-  if not found or s.status = 'batal' then raise exception 'tidak ada'; end if;
-  if w is null then delete from situs.kursus_masuk m where m.sesi = nomor; return; end if;
-  if w > now() or w < s.mulai - interval '3 hours' or w > s.mulai + make_interval(mins => s.menit) then raise exception 'waktu'; end if;
-  insert into situs.kursus_masuk as m (sesi, id, waktu, dicatat) values (nomor, (situs.guru_sesi(s))[1], w, u) on conflict (sesi) do update set waktu = excluded.waktu, dicatat = excluded.dicatat;
-end $$;
 
 -- materials that were shared in these days, and the Drive folder of each class when that table is there
 create or replace function public.kelola_konsol_materi(dari date, hingga date) returns jsonb language plpgsql stable security definer set search_path = '' as $$
@@ -338,17 +308,17 @@ begin
     'kontes', (select coalesce(jsonb_agg(jsonb_build_object('slug', x.slug, 'nama', x.nama)), '[]'::jsonb) from (select * from situs.kontes k where strpos(lower(k.nama || ' ' || k.slug), c) > 0 order by k.mulai desc limit 6) x));
 end $$;
 create or replace function public.kelola_konsol_aturan(p jsonb) returns void language plpgsql security definer set search_path = '' as $$
-declare m integer := (p ->> 'masuk')::integer; t integer := (p ->> 'materi')::integer; j integer := (p ->> 'jurnal')::integer; r integer := (p ->> 'rekaman')::integer;
+declare t integer := (p ->> 'materi')::integer; j integer := (p ->> 'jurnal')::integer; r integer := (p ->> 'rekaman')::integer;
 begin
   perform situs.wajib_pengelola();
-  if m is null or t is null or j is null or r is null or m not between 0 and 60 or t not between 0 and 168 or j not between 1 and 336 or r not between 1 and 336 then raise exception 'aturan'; end if;
-  update situs.pengaturan x set nilai = x.nilai || jsonb_build_object('masuk', m, 'materi', t, 'jurnal', j, 'rekaman', r, 'wajib_materi', coalesce((p ->> 'wajib_materi')::boolean, true), 'wajib_rekaman', coalesce((p ->> 'wajib_rekaman')::boolean, true)) where x.kunci = 'konsol';
+  if t is null or j is null or r is null or t not between 0 and 168 or j not between 1 and 336 or r not between 1 and 336 then raise exception 'aturan'; end if;
+  update situs.pengaturan x set nilai = x.nilai || jsonb_build_object('materi', t, 'jurnal', j, 'rekaman', r, 'wajib_materi', coalesce((p ->> 'wajib_materi')::boolean, true), 'wajib_rekaman', coalesce((p ->> 'wajib_rekaman')::boolean, true)) where x.kunci = 'konsol';
 end $$;
 
 -- ------------------------------------------------------------------ who may call what
 do $$ declare f record; begin
   for f in select p.oid::regprocedure as fn, n.nspname as s from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-    where n.nspname = 'situs' or (n.nspname = 'public' and (p.proname like 'kelola\_konsol%' or p.proname in ('kursus_masuk', 'kursus_pantau')))
+    where n.nspname = 'situs' or (n.nspname = 'public' and (p.proname like 'kelola\_konsol%' or p.proname in ('kursus_pantau')))
   loop
     execute format('revoke all on function %s from public, anon, authenticated', f.fn);
     if f.s = 'public' then execute format('grant execute on function %s to authenticated', f.fn); end if;

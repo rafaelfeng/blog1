@@ -10,11 +10,11 @@ const ALAT = ['aman.js', 'konteslib.js', 'kontes-alat.js', 'kelas-kartu.js', 'ru
 const TEX = (rel) => `<script src="${rel}assets/katex/katex.min.js"></script><script src="${rel}assets/js/tex.js"></script>`;
 const IMPOR = (rel) => `<script src="${rel}assets/js/intake.js"></script><script src="${rel}assets/js/impor-tex.js"></script><link rel="stylesheet" href="${rel}assets/css/impor-soal.css">`;
 
-// gaya: a stylesheet of its own. kelas 'kn': stands in the console of the managers (konsol-bingkai.js)
+// kelas 'kn': stands in the console of the managers (konsol-bingkai.js)
 // file: { judul, kait: hook of the script, mode: the roles it is for, skrip, bagian: entry of the menu, tex, impor: the window "Impor dari TeX" }
 const HALAMAN = {
   'kursus/saya.html': { judul: 'Ruang belajar', kait: 'data-kelasku', mode: ['murid'], skrip: ['kursus-saya.js'] },
-  'kursus/mengajar.html': { judul: 'Ruang pengajar', kait: 'data-mengajar', mode: ['pengajar'], skrip: ['kursus-pengajar.js', 'kursus-mengajar.js', 'konsol-hitung.js', 'kursus-masuk.js'], gaya: 'kursus-masuk.css' },
+  'kursus/mengajar.html': { judul: 'Ruang pengajar', kait: 'data-mengajar', mode: ['pengajar'], skrip: ['kursus-pengajar.js', 'kursus-mengajar.js', 'konsol-hitung.js', 'kursus-diminta.js'] },
   'kursus/keluarga.html': { judul: 'Ruang orang tua', kait: 'data-keluarga', mode: ['wali'], skrip: ['kursus-keluarga.js'] },
   'kursus/ruang.html': { judul: 'Kelas', kait: 'data-kelas-ruang', mode: ['murid', 'pengajar', 'pengelola'], skrip: ['kursus-tugas.js', 'kursus-rapor.js', 'kursus-silabus.js', 'kursus-tanya.js', 'kursus-nilai.js', 'kursus-ruang.js'], tex: true },
   'kursus/susun.html': { judul: 'Susun tugas', kait: 'data-susun', mode: ['pengajar', 'pengelola'], skrip: ['daftar.js', 'impor-soal.js', 'kursus-susun.js'], tex: true, impor: true },
@@ -32,7 +32,7 @@ function halaman({ site }) {
       site, rel, title: h.judul, nav: 'kursus', khusus: h.mode.every((m) => /^peng/.test(m)) ? h.mode.join(' ') : '', bodyClass: `tool-page kelola-page kursus-kerja rk${h.kelas ? ` ${h.kelas}` : ''}`, skrip: [...ALAT, ...(h.tex ? ['kempis.js', 'gambar-tex.js'] : []), ...h.skrip],
       bingkai: h.kelas === 'kn' ? Konsol.bingkai({ site, rel, judul: h.judul, kepala: ruang.kepala }) : ruang,
       body: `<div ${h.kait}><p class="ka-muat" role="status">Memuat…</p></div>
-    ${h.tex ? TEX(rel) : ''}${h.impor ? IMPOR(rel) : ''}${h.gaya ? `<link rel="stylesheet" href="${rel}assets/css/${h.gaya}">` : ''}`,
+    ${h.tex ? TEX(rel) : ''}${h.impor ? IMPOR(rel) : ''}`,
     })];
   });
 }

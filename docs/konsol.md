@@ -19,7 +19,7 @@ Until step 1 the console shows which file to run, and the older pages work as be
 | Part | Contents |
 | --- | --- |
 | Ringkasan | what waits for a decision, today's sessions, main figures, last changes |
-| Ketepatan pengajar | per tutor and per session: start, material, logbook, recording; reminders, CSV |
+| Ketepatan pengajar | per tutor and per session: material, logbook, recording; reminders, CSV |
 | Jurnal sesi | read, approve, or send back with a note; approve many at once; CSV |
 | Persetujuan materi | materials and simulations of tutors before pupils see them |
 | Materi dan rekaman | the Google Drive folders of the classes and every shared link |
@@ -31,14 +31,12 @@ Until step 1 the console shows which file to run, and the older pages work as be
 
 | | Measured | Limit at the start |
 | --- | --- | --- |
-| Mulai sesi | the tutor presses **Mulai sesi** on `kursus/mengajar.html`, from 30 minutes before until the end | 5 minutes after the start |
 | Materi | the first material of the session, also while it waits for approval | the start |
 | Jurnal | the logbook is saved | 24 hours after the end |
 | Rekaman | the link of the recording is in the logbook | 48 hours after the end |
 
 The limits are changed in the console and count for all sessions, also past ones. The share counts only what was
-due. Cancelled sessions do not count, and neither do starts from before `konsol.sql` was run, because nobody could
-press the button then. A manager can note a start for a tutor who forgot; the table then says so.
+due. Cancelled sessions do not count. Whether a tutor began a session on time is not measured.
 
 When a tutor changes a logbook that was reviewed, it waits for a review again. A reminder goes to the bell of the
 tutor, at most once in 6 hours per session; a WhatsApp link stands next to it. Nothing is sent by email.
@@ -53,7 +51,7 @@ not known to the site.
 `scripts/lib/konsol-bingkai.js` (frame and menu), `scripts/lib/konsol-templates.js`, `src/assets/css/konsol.css`,
 `src/assets/js/konsol-rangka.js` (menu, search), `konsol-hitung.js` (the rule of on time, no DOM),
 `konsol-grafik.js` (charts), `konsol-pantau.js`, `konsol-jurnal.js`, `konsol-statistik.js`, `konsol.js`, and for tutors
-`kursus-masuk.js`. A new page for managers takes `bingkai: bingkai({ site, judul })` and the class `kn`.
+`kursus-diminta.js`. A new page for managers takes `bingkai: bingkai({ site, judul })` and the class `kn`.
 
 Access test, on an empty local Postgres only: `supabase/uji-konsol.sql`. Every function that begins with
 `kelola_konsol` calls `situs.wajib_pengelola()`; the tables cannot be read from outside.

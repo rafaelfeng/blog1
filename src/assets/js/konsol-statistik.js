@@ -49,7 +49,7 @@
   };
 
   // ---------------------------------------------------------------- the record of changes
-  var BENDA = { kursus: 'kelas', kursus_murid: 'murid', pengajar: 'pengajar', kursus_tagihan: 'tagihan', kursus_sesi: 'sesi', konsol_tinjau: 'tinjauan jurnal', kursus_ingat: 'pengingat', kursus_masuk: 'waktu mulai', keanggotaan: 'keanggotaan buku', pesanan: 'pesanan buku', kontes: 'kontes', lembaga: 'penyewa', blokir: 'blokir diskusi', laporan_soal: 'laporan soal', komentar: 'komentar', pengaturan: 'aturan ketepatan' };
+  var BENDA = { kursus: 'kelas', kursus_murid: 'murid', pengajar: 'pengajar', kursus_tagihan: 'tagihan', kursus_sesi: 'sesi', konsol_tinjau: 'tinjauan jurnal', kursus_ingat: 'pengingat', keanggotaan: 'keanggotaan buku', pesanan: 'pesanan buku', kontes: 'kontes', lembaga: 'penyewa', blokir: 'blokir diskusi', laporan_soal: 'laporan soal', komentar: 'komentar', pengaturan: 'aturan ketepatan' };
   var AKSI = { buat: 'Menambah', ubah: 'Mengubah', hapus: 'Menghapus' }, KOLOM = { nama: 'nama', status: 'status', harga: 'harga', honor: 'honor', kuota: 'kuota', mulai: 'mulai', selesai: 'selesai', tampil: 'tampil di daftar', sampai: 'berlaku sampai', jumlah: 'jumlah', tenggat: 'tenggat', pengajar: 'pengajar', dibayar: 'honor ditransfer', catatan: 'catatan', kelas: 'kelas buku', terbit: 'terbit', rilis: 'hasil dibuka', arsip: 'arsip', paket: 'paket', alasan: 'alasan', hal: 'tentang', waktu: 'waktu' };
   function rupa(k, v) {
     if (v === null || v === '' || v === '-') return 'kosong';
@@ -85,7 +85,7 @@
     return [X.kepala('Aturan ketepatan', 'Batas waktu yang dipakai di halaman Ketepatan pengajar. Perubahan berlaku untuk semua sesi, juga yang sudah lewat.'), X.kotak(function () { return X.rpc('kelola_konsol'); }, function (d) {
       var a = d.aturan; X.simpanAturan(a);
       function angka(t, k, min, maks, ket) { var x = A.isian(t, { type: 'number', min: min, max: maks, required: true, nilai: a[k] }, ket); x.k = k; return x; }
-      var F = [angka('Mulai sesi, menit setelah jadwal', 'masuk', 0, 60, 'Pengajar menekan Mulai sesi di halaman Mengajar.'), angka('Materi, jam sebelum sesi', 'materi', 0, 168, '0 berarti paling lambat saat sesi dimulai.'), angka('Jurnal, jam setelah sesi', 'jurnal', 1, 336), angka('Rekaman, jam setelah sesi', 'rekaman', 1, 336, 'Tautan Google Drive di jurnal sesi.')];
+      var F = [angka('Materi, jam sebelum sesi', 'materi', 0, 168, '0 berarti paling lambat saat sesi dimulai.'), angka('Jurnal, jam setelah sesi', 'jurnal', 1, 336), angka('Rekaman, jam setelah sesi', 'rekaman', 1, 336, 'Tautan Google Drive di jurnal sesi.')];
       var wm = K.centang('Setiap sesi harus punya materi', a.wajib_materi), wr = K.centang('Setiap sesi harus punya rekaman', a.wajib_rekaman), b = el('button', 'Simpan aturan', { type: 'submit', 'class': 'btn' });
       var f = el('form', [el('div', F, { 'class': 'kn-form' }), wm, wr, el('p', b, { 'class': 'akun-actions' })], { 'class': 'kn-kartu' });
       f.addEventListener('submit', function (ev) {

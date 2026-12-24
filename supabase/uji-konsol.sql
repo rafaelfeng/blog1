@@ -53,7 +53,7 @@ insert into situs.kursus_sesi (kursus, judul, mulai, menit, pengajar, ganti) val
 -- only managers open the console, whatever is called
 do $$ declare q text; e text; begin
   foreach q in array array['kelola_konsol()', 'kelola_konsol_tepat(current_date - 7, current_date)', 'kelola_konsol_jurnal(current_date - 7, current_date)', 'kelola_konsol_materi(current_date - 7, current_date)', 'kelola_konsol_statistik(6)',
-    'kelola_konsol_jejak()', $q$kelola_konsol_cari('ani')$q$, $q$kelola_konsol_tinjau(1, '{"status":"disetujui"}')$q$, $q$kelola_konsol_setujui('[1]')$q$, $q$kelola_konsol_ingatkan(1, '["jurnal"]')$q$, 'kelola_konsol_masuk(1, null)', $q$kelola_konsol_aturan('{}')$q$] loop
+    'kelola_konsol_jejak()', $q$kelola_konsol_cari('ani')$q$, $q$kelola_konsol_tinjau(1, '{"status":"disetujui"}')$q$, $q$kelola_konsol_setujui('[1]')$q$, $q$kelola_konsol_ingatkan(1, '["jurnal"]')$q$, $q$kelola_konsol_aturan('{}')$q$] loop
     foreach e in array array['guru', 'ani'] loop perform uji.coba(e, 'bukan pengelola', 'select public.' || q); end loop;
     perform uji.coba('', '*', 'select public.' || q);
   end loop;
@@ -61,21 +61,9 @@ end $$;
 select uji.coba('ani', '*', 'select * from situs.konsol_jejak');
 select uji.coba('guru', '*', 'select * from situs.konsol_tinjau');
 
--- the start of a session
-select uji.coba('ani', 'bukan pengajar', $$select public.kursus_masuk(uji.sesi('kini'))$$);
-select uji.coba('lain', 'bukan pengajar', $$select public.kursus_masuk(uji.sesi('kini'))$$);
-select uji.coba('brian', 'bukan pengajar', $$select public.kursus_masuk(uji.sesi('kini'))$$);
-select uji.coba('guru', 'belum mulai', $$select public.kursus_masuk(uji.sesi('nanti'))$$);
-select uji.coba('guru', 'tutup', $$select public.kursus_masuk(uji.sesi('lewat'))$$);
-select uji.coba('guru', 'bukan pengajar', $$select public.kursus_masuk(uji.sesi('digantikan'))$$);
-select uji.coba('ganti', '', $$select public.kursus_masuk(uji.sesi('digantikan'))$$);
-select uji.coba('guru', '', $$select public.kursus_masuk(uji.sesi('kini'))$$);
-update situs.kursus_masuk set waktu = waktu - interval '1 minute';
-select uji.coba('guru', '', $$select public.kursus_masuk(uji.sesi('kini'))$$);
-select uji.sama((select (waktu < now() - interval '50 seconds')::text from situs.kursus_masuk where sesi = uji.sesi('kini')), 'true', 'yang pertama dihitung');
+-- what is asked of a tutor
 select uji.coba('ani', 'bukan pengajar', 'select public.kursus_pantau()');
 select uji.sama(uji.nilai('guru', $$select jsonb_array_length(public.kursus_pantau() -> 'sesi')$$), '3', 'sesi sendiri saja');
-select uji.coba('brian', 'waktu', $$select public.kelola_konsol_masuk(uji.sesi('lewat'), (extract(epoch from now()) * 1000)::bigint)$$);
 
 -- materials know who shared them; the logbook, its review and the change after it
 select uji.coba('guru', '', $$select public.kursus_materi_simpan('aljabar', jsonb_build_object('sesi', uji.sesi('lewat'), 'judul', 'Catatan', 'tautan', 'https://drive.google.com/file/d/abc/view'))$$);
@@ -110,9 +98,9 @@ select uji.coba('brian', '', $$select public.kelola_kursus_pengajar(uji.id('lain
 select uji.sama((select orang || ubah::text from situs.konsol_jejak where tabel = 'pengajar'), 'Lain Uji{"status": ["aktif", "henti"]}', 'jejak');
 select uji.sama((select count(*)::text from situs.konsol_jejak where oleh is distinct from uji.id('brian')), '0', 'hanya pengelola');
 select uji.sama((select count(*)::text from situs.konsol_jejak where tabel = 'konsol_tinjau' and aksi = 'buat'), '1', 'jejak tinjauan');
-select uji.coba('brian', 'aturan', $$select public.kelola_konsol_aturan('{"masuk":999,"materi":0,"jurnal":24,"rekaman":48}')$$);
-select uji.coba('brian', '', $$select public.kelola_konsol_aturan('{"masuk":10,"materi":2,"jurnal":12,"rekaman":24,"wajib_rekaman":false}')$$);
-select uji.sama((select nilai ->> 'masuk' || (nilai ->> 'wajib_rekaman') || (nilai ? 'sejak') from situs.pengaturan where kunci = 'konsol'), '10falsetrue', 'aturan');
+select uji.coba('brian', 'aturan', $$select public.kelola_konsol_aturan('{"materi":999,"jurnal":24,"rekaman":48}')$$);
+select uji.coba('brian', '', $$select public.kelola_konsol_aturan('{"materi":2,"jurnal":12,"rekaman":24,"wajib_rekaman":false}')$$);
+select uji.sama((select nilai ->> 'jurnal' || (nilai ->> 'wajib_rekaman') from situs.pengaturan where kunci = 'konsol'), '12false', 'aturan');
 
 -- figures and search
 select uji.coba('brian', '', 'select public.kelola_konsol()');
