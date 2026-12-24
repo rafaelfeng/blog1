@@ -17,5 +17,8 @@
 \begin{problem}
 Square $ABCD$ has sides of length $12$ cm. The centre of the square is $O$, and $P, Q, R$ and $S$ are the midpoints of $OA, OB, OC$ and $OD$ respectively. Find the area, in $\text{cm}^2$, of the shaded region.
 
-\includegraphics{masuk/imso-2017/imso-2017-essay-7.svg}
+\begin{tikzpicture}[thick,scale=.4]
+\draw (-6,-6) node[below left]{$D$} rectangle (6,6) node[above right]{$B$}; \fill[gray!50] (-3,3) -- (0,4) -- (3,3) -- (4,0) -- (3,-3) -- (0,-4) -- (-3,-3) -- (-4,0);
+\draw (-6,6) node[above left]{$A$} -- (6,-6) node[below right]{$C$} (-6,-6) -- (6,6) (.3,0) node[right]{$O$}; \draw[very thick] (-6,6) -- (3,3) node[above]{$Q$} -- (6,-6) -- (-3,-3) node[below]{$S$} -- cycle (6,6) -- (-3,3) node[above]{$P$} -- (-6,-6) -- (3,-3) node[below]{$R$} -- cycle;
+\end{tikzpicture}
 \end{problem}

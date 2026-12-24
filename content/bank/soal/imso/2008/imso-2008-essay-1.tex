@@ -17,5 +17,7 @@
 \begin{problem}
 Find the measure of angle $ABC$ as shown in the following figure, where $AC = CB = CD$, and the measure of angle $ADC$ is $29^\circ$.
 
-\includegraphics{masuk/imso-2008/imso-2008-essay-1.svg}
+\begin{tikzpicture}[thick,angle radius=.45cm]
+\draw (-2.5,0) coordinate(B) node[below]{$B$} -- node[sloped]{$|$} (0,0) coordinate(C) node[below]{$C$} -- node[sloped]{$|$} (2.5,0) coordinate(D) node[below]{$D$} -- (122:2.5) coordinate(A) node[above]{$A$} -- cycle (A) -- node[sloped]{$|$} (C) pic["$x$",draw,angle eccentricity=1.6]{angle=C--B--A} pic["$y$",draw,angle eccentricity=1.7]{angle=A--D--C} pic[draw]{angle=D--C--A};
+\end{tikzpicture}
 \end{problem}

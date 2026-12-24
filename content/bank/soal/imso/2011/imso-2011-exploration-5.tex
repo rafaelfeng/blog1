@@ -28,7 +28,12 @@ double the number by a wedge if it lands in the outer grey ring of the wedge;
 
 triple the number by a wedge if it lands in the middle grey ring of the wedge.
 
-\includegraphics{masuk/imso-2011/imso-2011-explo-5.svg}
+\begin{tikzpicture}[scale=.72]
+\fill[black!85] (0,0) circle (3.95); \draw[line width=4pt,gray!70,fill=white] (0,0) circle (2.95); \foreach \i in {1,...,20} \draw[very thin] (18*\i-9:.3) -- (18*\i-9:2.85); \draw[line width=4pt,gray!70] (0,0) circle (1.8); \draw[line width=4pt,gray!70,fill=white] (0,0) circle (.24);
+\foreach \n [count=\i from 0] in {20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5} \node[white] at (90-18*\i:3.48){\n};
+\foreach \x/\y in {-1.43/1.8,1.7/.58,.17/.17} \draw[-latex,line width=1.6pt,red!80!black] (\x+.85,\y+.85) -- (\x,\y);
+\draw (52:2.95) -- (3.6,3.3) node[right]{double score} (32:1.8) -- (4.3,2) node[right]{triple score} (-12:3.6) -- (4.3,-.9) node[right,align=left]{black area\\scores 0};
+\end{tikzpicture}
 
 Example: The three darts above score a total of $25 + (3 \times 13) + 12 = 76$.
 

@@ -17,7 +17,11 @@
 \begin{problem}
 The diagram below shows two $3 \times 4$ pieces of paper, part of which is shaded. A student copies both figures on the same $3 \times 4$ piece of paper. What is the fraction of this piece of paper which is shaded?
 
-\includegraphics{masuk/imso-2014/imso-2014-short-9-1.svg}
+\begin{tikzpicture}[thick]
+\fill[gray!50] (0,1) -- (1,0) -- (1,1) -- (3,1) -- (3,0) -- (4,1) -- (4,2) -- (3,3) -- (3,2) -- (1,2) -- (1,3) -- (0,2); \draw (0,0) grid (4,3) (0,1) -- (1,0) (3,0) -- (4,1) (4,2) -- (3,3) (1,3) -- (0,2);
+\end{tikzpicture}
 
-\includegraphics{masuk/imso-2014/imso-2014-short-9-2.svg}
+\begin{tikzpicture}[thick]
+\filldraw[fill=gray!50] (1,0) -- (3,0) -- (4,1) -- (2,3) -- (0,1) -- cycle; \draw (0,0) grid (4,3);
+\end{tikzpicture}
 \end{problem}

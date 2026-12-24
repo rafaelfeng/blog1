@@ -17,7 +17,9 @@
 \begin{problem}
 Consider the following pattern:
 
-\includegraphics{masuk/imso-2012/imso-2012-short-22.svg}
+\begin{tikzpicture}[scale=.42]
+\foreach \n/\o/\t in {1/0/6,2/5.3/15,3/14/28} {\foreach \r in {0,...,\n} \foreach \x in {\r,...,\numexpr3*\n-\r\relax} \fill (\o+\x,\r) circle (.15); \node at (\o+1.5*\n,-1.1){$Y_{\n}=\t$};}
+\end{tikzpicture}
 
 Find $Y_{199}$.
 \end{problem}

@@ -17,5 +17,8 @@
 \begin{problem}
 If we move from point $A$ to $B$ along the directed lines shown in the figure, then the number of different routes is $\ldots$
 
-\includegraphics{masuk/imso-2010/imso-2010-short-7.svg}
+\begin{tikzpicture}[thick,scale=2.1,d/.style={postaction=decorate,decoration={markings,mark=at position .55 with {\arrow[scale=1.3]{>}}}}]
+\foreach \i in {0,...,3}{\draw[d] (\i,0) -- +(1,0); \draw[d] (\i,0) -- +(60:1); \draw[d] (\i,0) +(60:1) -- +(1,0); \ifnum\i<3 \draw[d] (\i,0) +(60:1) -- +(1.5,.866);\fi}
+\node[left] at (0,0){$A$}; \node[right] at (4,0){$B$};
+\end{tikzpicture}
 \end{problem}

@@ -18,7 +18,10 @@
 \begin{problem}
 The sides of a trapezoid touch the circle of radius $10$ cm as shown in the figure below. The non parallel sides are of lengths $23$ cm and $27$ cm respectively. Find the area of trapezoid.
 
-\includegraphics{masuk/imso-2006/imso-2006-short-22.svg}
+\begin{tikzpicture}[thick,scale=.15]
+\draw[fill=gray!40] (0,0) -- (39.75,0) -- (21.61,20) -- (11.36,20) -- cycle; \draw[fill=white] (17.18,10) circle (10); \draw[->] (17.18,10) -- node[above right,inner sep=1pt]{10} +(140:10);
+\draw[thin,|<->|] (-2.6,1.5) -- node[left]{23} (8.76,21.5); \draw[thin,|<->|] (23.8,22) -- node[above right]{27} (41.94,2);
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

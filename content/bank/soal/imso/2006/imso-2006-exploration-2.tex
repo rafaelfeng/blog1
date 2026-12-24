@@ -18,7 +18,10 @@
 \begin{problem}
 Three concentric circular tracks, denoted by $A$, $B$ and $C$ are shown in the following figure. The diameter of the innermost circle is $1$ unit, and the width of each track is also $1$ unit. Circles with $1$ unit length in diameter are put to fill the tracks so that in each track no circles are overlapping each other (an example is shown in the figure below, where two non-overlapping circles are placed in each track).
 
-\includegraphics{masuk/imso-2006/imso-2006-explo-2.svg}
+\begin{tikzpicture}[thick,scale=.9]
+\draw (0,0) circle (.5) circle (1.5) circle (2.5) circle (3.5); \draw[fill=gray!50] (0:1) circle (.5) (60:1) circle (.5) (195:2) circle (.5) (224:2) circle (.5) (3:3) circle (.5) (22.3:3) circle (.5);
+\node at (-1,.4){$A$}; \node at (-2,.4){$B$}; \node at (-3,.4){$C$};
+\end{tikzpicture}
 
 (a) What is the total number of circles, at most, that can fill the three tracks $A$, $B$, and $C$?
 

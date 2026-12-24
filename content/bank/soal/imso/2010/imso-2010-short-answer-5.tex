@@ -17,7 +17,9 @@
 \begin{problem}
 A number of cubes are stacked as shown in the figure below. The highest level consists of one cube, the second highest level consists of $3 \times 3$ cubes, the third highest level consists of $5 \times 5$ cubes, and so on.
 
-\includegraphics{masuk/imso-2010/imso-2010-short-5.svg}
+\begin{tikzpicture}[thick,scale=.95,z={(0cm,1cm)},y={(.42cm,.21cm)}]
+\foreach \l/\n in {0/4,1/3,2/2} \foreach \y in {\n,...,\l} \foreach \x in {\l,...,\n} {\draw[fill=white] (\x,\y,\l) -- +(1,0,0) -- +(1,0,1) -- +(0,0,1) -- cycle; \draw[fill=gray!15] (\x,\y,\l+1) -- +(1,0,0) -- +(1,1,0) -- +(0,1,0) -- cycle; \draw[fill=gray!45] (\x+1,\y,\l) -- +(0,1,0) -- +(0,1,1) -- +(0,0,1) -- cycle;}
+\end{tikzpicture}
 
 If there are $2010$ cubes to be stacked in this way, such that all levels are complete, some cubes may not be used. There can be as many as $\ldots$ levels.
 \end{problem}

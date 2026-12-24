@@ -17,5 +17,8 @@
 \begin{problem}
 What is the maximum number of different triangles that can be formed by using the points $A, B, C, D, E, F, G,$ and $H$?
 
-\includegraphics{masuk/imso-2004/imso-2004-short-21.svg}
+\begin{tikzpicture}[thick]
+\draw (0,0) node[below left]{$A$} -- (3,0) node[below right]{$B$} -- (3,1.7) node[below right]{$F$} -- (0,1.7) node[left]{$E$} -- cycle (0,1.7) -- (.6,2.5) node[above]{$H$} -- (3.6,2.5) node[above]{$G$} -- (3.6,.8) node[right]{$C$} -- (3,0) (3,1.7) -- (3.6,2.5);
+\draw[dashed] (0,0) -- (.6,.8) node[above left]{$D$} -- (3.6,.8) (.6,.8) -- (.6,2.5);
+\end{tikzpicture}
 \end{problem}

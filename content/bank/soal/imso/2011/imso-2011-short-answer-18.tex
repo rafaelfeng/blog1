@@ -17,5 +17,7 @@
 \begin{problem}
 Six points $A, B, C, D, E$ and $F$ are arranged as shown. How many triangles can be formed with any $3$ of the $6$ points as vertices?
 
-\includegraphics{masuk/imso-2011/imso-2011-short-18.svg}
+\begin{tikzpicture}[thick]
+\draw (0,0) -- (3.6,0) (1.8,0) -- (1.8,-2.9); \foreach \x/\y/\p/\l in {0/0/above/A,.9/0/above/B,3.6/0/above/C,1.8/-1/right/D,1.8/-1.7/right/E,1.8/-2.4/right/F} \fill (\x,\y) circle (2.5pt) node[\p]{$\l$};
+\end{tikzpicture}
 \end{problem}

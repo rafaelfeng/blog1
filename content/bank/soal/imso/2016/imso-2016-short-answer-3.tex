@@ -18,7 +18,9 @@
 \begin{problem}
 In the diagram below, $C$, $D$ and $E$ are points on the line $AB$. Given $AB = 9.2$ cm and $CE = 4.7$ cm, find the sum of the lengths of all ten line segments determined by these five points.
 
-\includegraphics{masuk/imso-2016/imso-2016-short-3.svg}
+\begin{tikzpicture}[thick]
+\draw (0,0) -- (9.2,0); \fill \foreach \x/\l in {0/A,2.8/C,5.9/D,7.5/E,9.2/B} {(\x,0) circle (2.5pt) node[above=2pt]{$\l$}};
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

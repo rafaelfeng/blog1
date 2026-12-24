@@ -18,7 +18,9 @@
 \begin{problem}
 In the figure below, three $6$ cm $\times$ $3$ cm rectangles are placed together in a row. Find the area of the shaded region.
 
-\includegraphics{masuk/imso-2013/imso-2013-essay-2.svg}
+\begin{tikzpicture}[thick,scale=.6]
+\draw[fill=gray!50] (0,0) -- (3,6) -- (3.5,3.65) -- (9,6) -- (6,0) -- (3.5,3.65) -- cycle; \draw (0,0) rectangle (9,6); \draw[dashed] (3,0) -- (3,6) (6,0) -- (6,6); \path (0,3) node[left]{6 cm} \foreach \x in {1.5,4.5,7.5} {(\x,6) node[above]{3 cm}};
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

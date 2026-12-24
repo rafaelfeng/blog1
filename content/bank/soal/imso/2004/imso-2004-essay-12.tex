@@ -17,5 +17,9 @@
 \begin{problem}
 In the figure below, find the area of the shaded region, in $\text{cm}^2$?
 
-\includegraphics{masuk/imso-2004/imso-2004-essay-12.svg}
+\begin{tikzpicture}[thick,scale=.1]
+\fill[gray!50] (0,0) -- (30,30) -- (50,30); \draw (0,0) -- (30,30) (0,0) -- (50,30);
+\draw (0,0) rectangle (20,20) (20,0) rectangle (50,30);
+\path (0,10) node[left]{20 cm} (10,20) node[above]{20 cm} (50,15) node[right]{30 cm} (35,0) node[below]{30 cm};
+\end{tikzpicture}
 \end{problem}

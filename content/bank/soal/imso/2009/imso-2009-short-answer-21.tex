@@ -17,5 +17,7 @@
 \begin{problem}
 In the diagram below, $BC=5$, $DE=1$ and $DC=20$, where $D$ lies on $AC$ and $E$ lies on $AB$. Both $ED$ and $BC$ are perpendicular to $AC$. The length of $AD$ is $\ldots$ (Note: the figure is not in proportional scale)
 
-\includegraphics{masuk/imso-2009/imso-2009-short-21.svg}
+\begin{tikzpicture}[thick]
+\draw (0,0) node[left]{$A$} -- (5,0) node[right]{$C$} -- node[right]{5} (5,2.2) node[right]{$B$} -- cycle (1.25,0) node[below]{$D$} -- node[right]{1} (1.25,.55) node[above]{$E$}; \node[below] at (3.1,0){20};
+\end{tikzpicture}
 \end{problem}

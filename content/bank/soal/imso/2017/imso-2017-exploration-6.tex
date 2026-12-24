@@ -18,11 +18,15 @@
 \begin{problem}
 The Battleship game is played on a $10 \times 10$ board, with one $1 \times 4$ battleship, two $1 \times 3$ cruisers, three $1 \times 2$ destroyers and four $1 \times 1$ submarines. The ships are placed on the board so that no two ships share common sides or common vertices. However, the ships may touch the edges of the board. Shade a possible position of two $1 \times 3$ cruisers, three $1 \times 2$ destroyers and four $1 \times 1$ submarines on the board such that a $1 \times 4$ battleship cannot be fitted onto the board.
 
-\includegraphics{masuk/imso-2017/imso-2017-explo-6.svg}
+\begin{tikzpicture}[scale=.46]
+\draw (0,0) grid (10,10); \draw[fill=gray!50] \foreach \x/\y/\n in {12/6/3,15/6/2,17/6/2,12/3/1,14/3/1,16/3/1,12/1/0,14/1/0,16/1/0,18/1/0} \foreach \k in {0,...,\n} {(\x,\y+\k) rectangle +(1,1)}; \path[every node/.style={below}] (12.5,6) node{battleship} (16.6,6) node{cruiser} (14.5,3) node{destroyer} (15.5,1) node{submarine};
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}
 One possible position:
 
-\includegraphics{masuk/imso-2017/imso-2017-explo-6-s1.svg}
+\begin{tikzpicture}[scale=.5]
+\fill[gray!70] (1,7) rectangle (2,10) (5,0) rectangle (6,3) (4,5) rectangle (5,7) (1,4) rectangle (2,6) (7,2) rectangle (9,3) (4,9) rectangle (5,10) (7,8) rectangle (8,9) (8,5) rectangle (9,6) (2,1) rectangle (3,2); \draw (0,0) grid (10,10);
+\end{tikzpicture}
 \end{solution}

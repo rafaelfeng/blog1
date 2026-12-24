@@ -18,17 +18,25 @@
 \begin{problem}
 Consider the $5 \times 5$ geo-board shown below. Two ways are shown on how to form a cross surrounding five pins.
 
-\includegraphics{masuk/imso-2008/imso-2008-explo-5-1.svg}
+\begin{tikzpicture}[thick,scale=.75]
+\foreach \x in {0,...,4,6,7,...,10} \foreach \y in {0,...,4} \fill (\x,\y) circle (3pt);
+\draw (1,4) -| (3,3) -| (4,1) -| (3,0) -| (1,1) -| (0,3) -| (1,4) (7,4) -- (8,3) -- (9,4) -- (10,3) -- (9,2) -- (10,1) -- (9,0) -- (8,1) -- (7,0) -- (6,1) -- (7,2) -- (6,3) -- cycle;
+\end{tikzpicture}
 
 Question A: Find all possible ways of forming a square surrounding $9$ pins.
 
 We also can form a certain shape using $24$ pins starting from one pin, moving to the next pin horizontally or vertically, visiting a pin at most once, and ending up at the starting pin. Two examples of the desired shape are shown in the following figure.
 
-\includegraphics{masuk/imso-2008/imso-2008-explo-5-2.svg}
+\begin{tikzpicture}[thick,scale=.75]
+\foreach \x in {0,...,4,6,7,...,10} \foreach \y in {0,...,4} \fill (\x,\y) circle (3pt);
+\draw (0,4) -| (2,3) -| (3,4) -| (4,2) -| (3,1) -| (4,0) -| (2,1) -| (1,0) -| (0,2) -| (1,3) -| (0,4) (6,4) -| (10,0) -| (9,1) -| (8,0) -| (6,1) -| (7,2) -| (9,3) -| (6,4);
+\end{tikzpicture}
 
 Using the above rule, there are pins that are always part of whatever shape formed by $24$ pins, as seen in the following figure.
 
-\includegraphics{masuk/imso-2008/imso-2008-explo-5-3.svg}
+\begin{tikzpicture}[thick,scale=.75]
+\foreach \x in {0,...,4} \foreach \y in {0,...,4} \fill (\x,\y) circle (3pt); \draw (-.25,.75) -- (.25,1.25) (-.25,1.25) -- (.25,.75);
+\end{tikzpicture}
 
 Question B: Find all such pins.
 \end{problem}
@@ -36,9 +44,14 @@ Question B: Find all such pins.
 \begin{solution}
 Question A:
 
-\includegraphics{masuk/imso-2008/imso-2008-explo-5-s1.svg}
+\begin{tikzpicture}[thick,scale=.85]
+\foreach \x in {0,...,4} \foreach \y in {0,...,4} \fill (\x,\y) circle (3pt); \draw (0,0) rectangle (4,4); \draw[densely dashed] (0,3) -- (3,4) -- (4,1) -- (1,0) -- cycle; \draw[gray] (1,4) -- (4,3) -- (3,0) -- (0,1) -- cycle;
+\end{tikzpicture}
 
 Question B:
 
-\includegraphics{masuk/imso-2008/imso-2008-explo-5-s2.svg}
+\begin{tikzpicture}[thick,scale=.75]
+\foreach \x in {0,...,4} \foreach \y in {0,...,4} {\fill (\x,\y) circle (3pt); \ifodd\numexpr\x+\y\relax \draw (\x-.2,\y-.2) -- +(.4,.4) (\x-.2,\y+.2) -- +(.4,-.4);\fi}
+\draw[<-] (1,-.35) -- +(0,-.5) node[below]{Type 1}; \draw[<-] (3.3,2.15) -- (4.6,2.6) node[right]{Type 2};
+\end{tikzpicture}
 \end{solution}

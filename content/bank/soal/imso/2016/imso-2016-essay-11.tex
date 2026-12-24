@@ -17,5 +17,7 @@
 \begin{problem}
 The diagram below shows a sequence of towers made from toothpicks. How many toothpicks will the $10^{\text{th}}$ tower require?
 
-\includegraphics{masuk/imso-2016/imso-2016-essay-11.svg}
+\begin{tikzpicture}[thick,scale=.5]
+\foreach \n/\o/\t in {1/0/st,2/2.6/nd,3/6.2/rd,4/10.8/th} {\foreach \r in {1,...,\n} \foreach \k in {\r,...,\n} \draw (\o+\k-.5-\r/2,\r*1.866-1.866) -- ++(1,0) -- ++(0,1) -- ++(-.5,.866) -- ++(-.5,-.866) -- cycle; \node at (\o+\n/2-.0,-.7){\n\textsuperscript{\t}};}
+\end{tikzpicture}
 \end{problem}

@@ -18,7 +18,10 @@
 \begin{problem}
 The triangles inside the equal circles (in Figure A and Figure B) below are both equilateral. The area of the triangle in Figure A is $1$ $\text{cm}^2$. Find the area of the triangle in Figure B.
 
-\includegraphics{masuk/imso-2005/imso-2005-essay-10.svg}
+\begin{tikzpicture}[thick]
+\draw (0,0) circle (1.6) (0:1.6) -- (60:1.6) -- (120:1.6) -- (180:1.6) -- (240:1.6) -- (300:1.6) -- cycle; \draw[fill=gray!60] (0,0) -- (0:1.6) -- (60:1.6) -- cycle; \node at (0,-2){Figure A};
+\begin{scope}[xshift=4.4cm] \draw (0,0) circle (1.6); \draw[fill=gray!60] (90:1.6) -- (210:1.6) -- (330:1.6) -- cycle; \node at (0,-2){Figure B}; \end{scope}
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

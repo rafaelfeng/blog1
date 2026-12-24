@@ -17,5 +17,12 @@
 \begin{problem}
 Peter arranges $5$ poker cards on the table as shown in Figure 1. Then he rotates one of them $180^\circ$. Now the five cards are as shown in Figure 2. Which card, $A, B, C, D$ or $E$, has been rotated?
 
-\includegraphics{masuk/imso-2012/imso-2012-short-24.svg}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \a/\b in {0.0/0,5.7/-4} {\begin{scope}[shift={(\a,\b)}] \draw[rounded corners=3pt] (-.85,-1.2) rectangle (.85,1.2); \foreach \x/\y/\r in {-0.4/0.8/0,0.4/0.8/0,-0.4/0.3/0,0.4/0.3/0,-0.4/-0.3/180,0.4/-0.3/180,-0.4/-0.8/180,0.4/-0.8/180,0/0.02/0} \node[rotate=\r] at (\x*.9,\y*1.15){$\heartsuit$}; \foreach \r in {0,180} \node[rotate=\r,font=\tiny] at (\r+124:1.23){9}; \end{scope}}
+\foreach \a/\b in {1.9/0,3.8/-4} {\begin{scope}[shift={(\a,\b)}] \draw[rounded corners=3pt] (-.85,-1.2) rectangle (.85,1.2); \foreach \x/\y/\r in {-0.4/0.8/0,0.4/0.8/0,-0.4/0.02/0,0.4/0.02/0,-0.4/-0.8/180,0.4/-0.8/180,0/0.4/0,0/-0.4/180} \node[rotate=\r] at (\x*.9,\y*1.15){$\spadesuit$}; \foreach \r in {0,180} \node[rotate=\r,font=\tiny] at (\r+124:1.23){8}; \end{scope}}
+\foreach \a/\b in {3.8/0,7.6/-4} {\begin{scope}[shift={(\a,\b)}] \draw[rounded corners=3pt] (-.85,-1.2) rectangle (.85,1.2); \foreach \x/\y/\r in {-0.4/0.8/0,0.4/0.8/0,-0.4/0.02/0,0.4/0.02/0,-0.4/-0.8/180,0.4/-0.8/180,0/0.4/0} \node[rotate=\r] at (\x*.9,\y*1.15){$\diamondsuit$}; \foreach \r in {0,180} \node[rotate=\r,font=\tiny] at (\r+124:1.23){7}; \end{scope}}
+\foreach \a/\b in {5.7/0,1.9/-4} {\begin{scope}[shift={(\a,\b)}] \draw[rounded corners=3pt] (-.85,-1.2) rectangle (.85,1.2); \foreach \x/\y/\r in {-0.4/0.8/0,0.4/0.8/0,-0.4/0.3/0,0.4/0.3/0,-0.4/-0.3/180,0.4/-0.3/180,-0.4/-0.8/180,0.4/-0.8/180,0/0.02/0} \node[rotate=\r] at (\x*.9,\y*1.15){$\clubsuit$}; \foreach \r in {0,180} \node[rotate=\r,font=\tiny] at (\r+124:1.23){9}; \end{scope}}
+\foreach \a/\b in {7.6/0,0.0/-4} {\begin{scope}[shift={(\a,\b)}] \draw[rounded corners=3pt] (-.85,-1.2) rectangle (.85,1.2); \foreach \x/\y/\r in {-0.4/0.8/0,0.4/0.8/0,-0.4/0.3/0,0.4/0.3/0,-0.4/-0.3/180,0.4/-0.3/180,-0.4/-0.8/180,0.4/-0.8/180,0/0.55/0,0/-0.55/180} \node[rotate=\r] at (\x*.9,\y*1.15){$\clubsuit$}; \foreach \r in {0,180} \node[rotate=\r,font=\tiny] at (\r+124:1.23){10}; \end{scope}}
+\foreach \l [count=\i from 0] in {A,...,E} \node at (1.9*\i,-2.5){$\l$}; \node at (3.8,-1.55){Fig.~1}; \node at (3.8,-5.55){Fig.~2};
+\end{tikzpicture}
 \end{problem}

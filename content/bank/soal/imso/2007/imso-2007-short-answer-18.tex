@@ -17,5 +17,8 @@
 \begin{problem}
 In the figure below, what is the value of $x$, in degrees?
 
-\includegraphics{masuk/imso-2007/imso-2007-short-18.svg}
+\begin{tikzpicture}[thick,scale=.9,angle radius=.85cm,angle eccentricity=.65]
+\draw (0,1.94) coordinate(P) -- (2.1,0) coordinate(Q) -- (2.58,4.52) coordinate(T) -- (7.48,.3) coordinate(U) -- (9.2,1.94) coordinate(V) -- cycle
+pic["$3x$",draw]{angle=Q--P--V} pic["$4x$",draw]{angle=T--Q--P} pic["$5x$",draw]{angle=Q--T--U} pic["$6x$",draw]{angle=V--U--T} pic["$7x$",draw]{angle=P--V--U};
+\end{tikzpicture}
 \end{problem}

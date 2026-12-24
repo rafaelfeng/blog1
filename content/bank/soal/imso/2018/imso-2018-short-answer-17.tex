@@ -17,5 +17,7 @@
 \begin{problem}
 In the following $5 \times 5$ square grid, the numbers $1, 2, 3, 4$ and $5$ are filled in, such that each number appears only once in each row and only once in each column. Find the number filled in the shaded square.
 
-\includegraphics{masuk/imso-2018/imso-2018-short-17.svg}
+\begin{tikzpicture}[thick,scale=.8]
+\fill[gray!50] (1,2) rectangle (2,3); \draw (0,0) grid (5,5); \foreach \x/\y/\n in {0/4/1,1/4/2,4/3/1,2/2/4,0/1/2,2/1/5,1/0/5,4/0/4} \node at (\x+.5,\y+.5){\n};
+\end{tikzpicture}
 \end{problem}

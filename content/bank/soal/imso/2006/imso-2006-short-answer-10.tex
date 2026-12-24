@@ -18,7 +18,11 @@
 \begin{problem}
 In the following figures, the area of the biggest equilateral triangle is $16$ $\text{cm}^2$. A new triangle is formed by connecting the midpoints of the sides of the previous triangle. If the pattern continues, find the area of the smallest triangle in Figure 5.
 
-\includegraphics{masuk/imso-2006/imso-2006-short-10.svg}
+\begin{tikzpicture}[thick,scale=1.25]
+\foreach \x/\n in {0/1,2.4/2,4.8/3}{\begin{scope}[shift={(\x,0)}] \draw (0,0) -- (2,0) -- (60:2) -- cycle; \node[below] at (1,0){Figure \n};
+\ifnum\n=2 \draw[fill=gray!40] (1,0) -- (60:1) -- +(1,0) -- cycle;\fi \ifnum\n=3 \draw (1,0) -- (60:1) -- +(1,0) -- cycle; \draw[fill=gray!40] (.75,.433) -- +(.5,0) -- (1,.866) -- cycle;\fi \end{scope}}
+\node at (7.2,.6){$\cdots$};
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

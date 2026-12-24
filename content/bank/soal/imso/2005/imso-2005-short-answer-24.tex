@@ -17,5 +17,9 @@
 \begin{problem}
 An ant sits at a vertex of a dodecahedron with edge length $1$ meter. The ant moves along the edges of the dodecahedron and comes back to the original vertex without visiting any other vertex more than once. How many meters is the longest journey? (This dodecahedron has $12$ faces and $30$ equal edges.)
 
-\includegraphics{masuk/imso-2005/imso-2005-short-24.svg}
+\begin{tikzpicture}[thick,scale=1.3]
+\draw (0,3) node[above]{$A$} -- (-1.25,2.77) node[above left]{$B$} -- (-2,2.1) node[left]{$F$} -- (-1.92,1.2) node[left]{$K$} -- (-1.2,.27) node[below left]{$P$} -- (0,0) node[below]{$Q$} -- (1.2,.27) node[below right]{$R$} -- (1.92,1.2) node[right]{$M$} -- (2,2.1) node[right]{$I$} -- (1.25,2.77) node[above right]{$E$} -- cycle
+(-1.25,2.77) -- (-.68,2.35) node[above right]{$C$} -- (.68,2.35) node[above left]{$D$} -- (1.25,2.77) (-.68,2.35) -- (-1,1.5) node[below right,xshift=2pt,yshift=4pt]{$G$} -- (0,.8) node[above]{$L$} -- (1,1.5) node[below left,xshift=-2pt,yshift=4pt]{$H$} -- (.68,2.35) (-1,1.5) -- (-1.92,1.2) (1,1.5) -- (1.92,1.2) (0,0) -- (0,.8);
+\draw[dashed] (0,3) -- (0,2) node[below]{$J$} -- (-1.2,1.65) node[above]{$O$} -- (-.72,.5) node[above right]{$T$} -- (.72,.5) node[above left]{$S$} -- (1.2,1.65) node[above]{$N$} -- (0,2) (-1.2,1.65) -- (-2,2.1) (1.2,1.65) -- (2,2.1) (-.72,.5) -- (-1.2,.27) (.72,.5) -- (1.2,.27);
+\end{tikzpicture}
 \end{problem}

@@ -18,7 +18,12 @@
 \begin{problem}
 The following figures show a triangular pyramid and some of its nets.
 
-\includegraphics{masuk/imso-2004/imso-2004-explo-6.svg}
+\begin{tikzpicture}[thick,line join=round]
+\draw (0,.4) -- (.8,2) -- (1.6,.9) -- (1.25,.1) -- cycle (.8,2) -- (1.25,.1); \draw[dashed] (0,.4) -- (1.6,.9);
+\draw[->] (2.1,1) -- (2.8,1);
+\draw (3.9,-.35) -- (3.3,.7) -- (4.5,2.77) -- (5.1,1.73) -- cycle (3.3,.7) -- (4.5,.7) -- (3.9,1.73) -- (5.1,1.73);
+\draw (5.8,.7) -- (8.2,.7) -- (7,2.77) -- cycle (7,.7) -- (6.4,1.73) -- (7.6,1.73) -- cycle;
+\end{tikzpicture}
 
 You are given $3$ sheets of graph paper to work on (you may not use them all), and one sheet of pink paper. You are asked to draw the largest cube net on the graph paper, such that the cube net fits the pink paper.
 \end{problem}

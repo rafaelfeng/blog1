@@ -17,5 +17,8 @@
 \begin{problem}
 In the figure, $A$, $B$ and $C$ are circles of area of $60$ $\text{cm}^2$. One-half the area of $A$ is shaded, $\frac13$ area of $B$ is shaded, and $\frac14$ area of $C$ is shaded. The total area of the shaded regions is $\ldots$ $\text{cm}^2$.
 
-\includegraphics{masuk/imso-2010/imso-2010-short-18.svg}
+\begin{tikzpicture}[thick,scale=1.3]
+\begin{scope} \clip (0,0) circle (1); \fill[gray!50] (-1,0) circle (1) (0,-1.2) circle (1); \end{scope} \begin{scope} \clip (-1,0) circle (1); \fill[gray!50] (0,-1.2) circle (1); \clip (0,0) circle (1); \fill[white] (0,-1.2) circle (1); \end{scope}
+\draw (0,0) circle (1) (-1,0) circle (1) (0,-1.2) circle (1); \node[right] at (1,0){$A$}; \node[above] at (-1,1){$B$}; \node[below] at (0,-2.2){$C$};
+\end{tikzpicture}
 \end{problem}

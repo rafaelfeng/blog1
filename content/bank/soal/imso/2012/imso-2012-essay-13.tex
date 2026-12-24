@@ -18,11 +18,15 @@
 \begin{problem}
 The diagram below shows six distinct positive integers in a ring and the sum of any two neighboring numbers is a perfect square.
 
-\includegraphics{masuk/imso-2012/imso-2012-essay-13-1.svg}
+\begin{tikzpicture}[thick,every node/.style={draw,fill=white,minimum size=.95cm}]
+\draw (0,0) circle (1.95); \foreach \n [count=\i] in {23,26,55,9,7,2} \node at (180-60*\i:1.95){\n};
+\end{tikzpicture}
 
 The below diagram is to be filled with six different positive integers such that it has the same property. If $X \le 20$, find all possible values of $X$.
 
-\includegraphics{masuk/imso-2012/imso-2012-essay-13-2.svg}
+\begin{tikzpicture}[thick,every node/.style={draw,fill=white,minimum size=.95cm}]
+\draw (0,0) circle (1.95); \foreach \n [count=\i] in {23,,$X$,,34,2} \node at (180-60*\i:1.95){\n};
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

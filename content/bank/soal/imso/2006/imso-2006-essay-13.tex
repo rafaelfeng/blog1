@@ -18,11 +18,16 @@
 \begin{problem}
 Three squares are to be connected in a certain way. Two squares are connected when there is an edge in each square that coincides fully or at exactly half of their lengths. For example, see the figures below.
 
-\includegraphics{masuk/imso-2006/imso-2006-essay-13.svg}
+\begin{tikzpicture}[thick,scale=.9]
+\foreach \x/\y in {0/0,1/0,2/-.5,4/0,5/0,6/.5,8.5/1,8.5/0,8/-1} \draw (\x,\y) rectangle +(1,1);
+\foreach \x/\n in {1.5/1,5.5/2,8.75/3} \node at (\x,-1.5){Figure \n};
+\end{tikzpicture}
 
 We consider that Figure 1 and Figure 2 are different, while Figure 1 and Figure 3 are the same. Draw all the possible different figures.
 \end{problem}
 
 \begin{solution}
-\includegraphics{masuk/imso-2006/imso-2006-essay-13-s1.svg}
+\begin{tikzpicture}[thick,scale=.55]
+\foreach \x/\y in {0/3,1/3,2/3,3.7/3.5,4.7/3.5,4.7/2.5,6.4/3.5,7.4/3.5,8.4/3,10.1/4,11.1/3.5,12.1/3,13.8/3,14.8/3.5,15.8/3,1/1,2/1,2.5/0,5/1,6/1,5.5/0,8.9/1,9.9/.5,8.4/0,12/1.5,13/1,13.5/0} \draw (\x,\y) rectangle +(1,1);
+\end{tikzpicture}
 \end{solution}

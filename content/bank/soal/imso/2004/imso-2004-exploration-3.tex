@@ -18,19 +18,28 @@
 \begin{problem}
 There are $96$ distinct ways an I-tromino ($1 \times 3$ rectangular tile) can be positioned on squares of an $8 \times 8$ chessboard, along the lines of the chessboard. There are $48$ vertical positions and $48$ horizontal positions (see picture).
 
-\includegraphics{masuk/imso-2004/imso-2004-explo-3-1.svg}
+\begin{tikzpicture}[scale=.5]
+\foreach \i in {0,...,7} \foreach \j in {0,...,7} \fill[black!\ifodd\numexpr\i+\j\relax 0\else 65\fi] (\i,\j) rectangle +(1,1);
+\draw[thick] (0,0) rectangle (8,8); \draw[thick,fill=red!75] (2,3) rectangle +(1,3) (4,4) rectangle +(3,1);
+\end{tikzpicture}
 
 (a) In how many distinct ways can an V-tromino (see picture) be positioned on squares of the chessboard?
 
-\includegraphics{masuk/imso-2004/imso-2004-explo-3-2.svg}
+\begin{tikzpicture}[thick,scale=.8]
+\draw[fill=gray!50,rotate=45] (0,0) rectangle (1,1) (0,1) rectangle (1,2) (1,0) rectangle (2,1);
+\end{tikzpicture}
 
 (b) In how many distinct ways can a T-tetramino (see picture) be positioned on squares of the chessboard?
 
-\includegraphics{masuk/imso-2004/imso-2004-explo-3-3.svg}
+\begin{tikzpicture}[thick,scale=.8]
+\draw[fill=gray!50] (0,0) rectangle (1,1) (1,0) rectangle (2,1) (2,0) rectangle (3,1) (1,0) rectangle (2,-1);
+\end{tikzpicture}
 
 (c) In how many distinct ways can an L-tetramino (see picture) be positioned on squares of the chessboard?
 
-\includegraphics{masuk/imso-2004/imso-2004-explo-3-4.svg}
+\begin{tikzpicture}[thick,scale=.8]
+\draw[fill=gray!50] (0,0) rectangle (1,1) (0,1) rectangle (1,2) (0,2) rectangle (1,3) (1,0) rectangle (2,1);
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

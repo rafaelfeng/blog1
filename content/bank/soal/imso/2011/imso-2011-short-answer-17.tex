@@ -17,5 +17,8 @@
 \begin{problem}
 Chords $EF$ and $GH$ are perpendicular to each other. $A$ and $B$ are centers of circle $A$ and circle $B$ respectively. Circle $A$ and circle $B$ are tangent to the chords, as shown in the diagram. If the radius of circle $A$ is $12$ and the radius of circle $B$ is $5$, find the length of line segment $AB$.
 
-\includegraphics{masuk/imso-2011/imso-2011-short-17.svg}
+\begin{tikzpicture}[thick,scale=.055]
+\draw (17.8,-25.9) circle (45) (-12,-12) circle (12) (5,5) circle (5) (0,15.4) node[above]{$E$} -- (0,-67.2) node[below]{$F$} (-19,0) node[left]{$G$} -- (54.6,0) node[right]{$H$};
+\draw[very thick] (-12,-12) node[left]{$A$} -- (5,5) node[right=2pt,yshift=5pt]{$B$} -- (5,-12) node[right]{$C$} -- cycle;
+\end{tikzpicture}
 \end{problem}

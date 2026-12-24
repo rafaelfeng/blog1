@@ -18,7 +18,10 @@
 \begin{problem}
 The figure below shows a square and $12$ congruent semicircles. In particular, points $C$ and $D$ are endpoints while points $A$ and $B$ are the centers of the semicircles. If the length of $\overline{AB}$ is $2011$, find the total area of all the regions that are shaded.
 
-\includegraphics{masuk/imso-2011/imso-2011-essay-13.svg}
+\begin{tikzpicture}[thick,scale=.78,rotate=-45]
+\foreach \a in {0,90,180,270} \draw[rotate=\a,fill=gray!50] (0,3) circle (1); \foreach \a in {0,90,180,270} \draw[rotate=\a,fill=white] (-2,2) arc(180:0:1) arc(180:0:1);
+\draw[fill=gray!50] (-2,-2) rectangle (2,2); \begin{scope}[shift={(0,2)}] \draw (-1,0) node[below left]{$A$} -- (-1,1) node[above]{$D$} -- (1,1) node[right]{$C$} -- (1,0) node[below]{$B$} (0,0) node[below left]{$E$} -- (0,1) node[above,yshift=2pt]{$G$} -- (0,2) node[right]{$F$}; \fill \foreach \x/\y in {-1/0,-1/1,1/1,1/0,0/0,0/1,0/2} {(\x,\y) circle (2pt)}; \end{scope}
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

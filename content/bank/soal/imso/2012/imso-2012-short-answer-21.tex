@@ -17,5 +17,7 @@
 \begin{problem}
 In the diagram below, $ABCD$ is a square, $E$ is a point on $AD$ and $F$ a point on $AB$ such that $DE = 2AE$ and $AF = 2BF$. What is the ratio of the area of triangle $CEF$ to that of square $ABCD$?
 
-\includegraphics{masuk/imso-2012/imso-2012-short-21.svg}
+\begin{tikzpicture}[thick]
+\draw (0,0) node[below left]{$D$} rectangle (3,3) node[above right]{$B$} (0,3) node[above left]{$A$}; \draw[fill=gray!50] (0,2) node[left]{$E$} -- (2,3) node[above]{$F$} -- (3,0) node[below right]{$C$} -- cycle;
+\end{tikzpicture}
 \end{problem}

@@ -17,5 +17,8 @@
 \begin{problem}
 The figure below shows five circles touching each other at points $B$, $C$, $D$ and $E$. Points $A$ and $B$ are two different points on the leftmost circle. Points $E$ and $F$ are two different points on the rightmost circle. An ant wants to crawl from $A$ to $F$ along part of the circumference of the circles. If the ant is only allowed to crawl along any parts of the circumference of the circles at most once, how many possible paths can the ant take to crawl from $A$ to $F$?
 
-\includegraphics{masuk/imso-2017/imso-2017-short-2.svg}
+\begin{tikzpicture}[thick]
+\draw (1.5,1.5) circle (1.4) (3.35,2.77) circle (.855) (4.47,1.88) circle (.575) (6.05,2.2) circle (1.035) (7.37,1.04) circle (.715);
+\fill \foreach \x/\y/\p/\l in {.51/.51/below left/A,2.65/2.29/below left/B,4.02/2.24/above left/C,5.02/2.06/right/D,6.83/1.5/above left/E,7.95/.62/below right/F} {(\x,\y) circle (1.5pt) node[\p,inner sep=2pt]{$\l$}};
+\end{tikzpicture}
 \end{problem}

@@ -19,11 +19,16 @@
 \begin{problem}
 Twelve blocks, numbered from $1$ to $12$, are given.
 
-\includegraphics{masuk/imso-2008/imso-2008-explo-4-1.svg}
+\begin{tikzpicture}[thick]
+\foreach \r/\l in {0/{1,2,3},1/{4,...,7},2/{8,...,12}}{\foreach \n [count=\i] in \l {\draw (1.2*\i,-1.3*\r) rectangle node{\n} +(.75,.75) ++(0,.75) -- ++(.22,.22) -- ++(.75,0) -- +(-.22,-.22); \draw[fill=gray!40] (1.2*\i+.75,-1.3*\r) -- ++(.22,.22) -- ++(0,.75) -- ++(-.22,-.22) -- cycle;} \draw (.8,-1.3*\r) -- (7.4,-1.3*\r);}
+\end{tikzpicture}
 
 We arrange these blocks into three stacks of equal heights, so that the sum of the numbers in each stack are equal and the numbers are in increasing order from the top to the bottom. Three examples of the arrangement are given in the following figure. These three arrangements are considered the same.
 
-\includegraphics{masuk/imso-2008/imso-2008-explo-4-2.svg}
+\begin{tikzpicture}[semithick,scale=.6]
+\foreach \l [count=\i from 0] in {{1,2,11,12},{3,4,9,10},{5,6,7,8},{5,6,7,8},{1,2,11,12},{3,4,9,10},{3,4,9,10},{5,6,7,8},{1,2,11,12}}{\pgfmathsetmacro\x{1.55*\i+1.1*floor(\i/3)} \foreach \n [count=\r] in \l {\draw (\x,-\r) rectangle node{\n} +(1,1); \draw[fill=gray!40] (\x+1,-\r) -- ++(.3,.3) -- ++(0,1) -- ++(-.3,-.3) -- cycle;} \draw (\x,0) -- ++(.3,.3) -- +(1,0);}
+\foreach \x in {0,5.75,11.5} \draw (\x-.3,-4) -- +(4.9,0);
+\end{tikzpicture}
 
 List as many arrangements as possible.
 \end{problem}

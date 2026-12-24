@@ -18,7 +18,9 @@
 \begin{problem}
 In the hexagon below, $1$ is placed in the top triangle. In how many different ways can we place $2, 3, 4, 5$ and $6$ in the remaining empty triangles, such that the sum of the numbers in opposite triangles is $5, 7$ or $9$?
 
-\includegraphics{masuk/imso-2015/imso-2015-short-12.svg}
+\begin{tikzpicture}[thick]
+\draw (0:1.6) \foreach \a in {60,120,...,300} {-- (\a:1.6)} -- cycle \foreach \a in {0,60,120} {(\a:1.6) -- (\a+180:1.6)}; \node at (90:.95){1};
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

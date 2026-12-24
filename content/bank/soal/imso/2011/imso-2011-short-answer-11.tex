@@ -17,5 +17,8 @@
 \begin{problem}
 In the diagram shown, find the measure of $\angle a + \angle b + \angle c + \angle d + \angle e$.
 
-\includegraphics{masuk/imso-2011/imso-2011-short-11.svg}
+\begin{tikzpicture}[thick,scale=.8]
+\draw (3.45,6.4) -- (5.2,.75) -- (.25,3.55) -- (6.1,3.95) -- (1.15,.25) -- cycle; \foreach \x/\y in {3.45/6.4,5.2/.75,.25/3.55,6.1/3.95,1.15/.25} \fill (\x,\y) circle (2pt);
+\path (3.45,5.65) node{$a$} (5.4,3.7) node{$b$} (4.85,1.3) node{$c$} (1.7,.95) node{$d$} (1,3.4) node{$e$};
+\end{tikzpicture}
 \end{problem}

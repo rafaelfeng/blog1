@@ -17,5 +17,8 @@
 \begin{problem}
 Each vertex of a regular pentagon is connected to the other vertices as shown in the figure below so that the pentagon is divided into $11$ non-overlapping regions. How many non-overlapping regions can be obtained if we do the same procedure to a regular hexagon?
 
-\includegraphics{masuk/imso-2006/imso-2006-short-11.svg}
+\begin{tikzpicture}[thick]
+\draw (18:2.7) -- (90:2.7) -- (162:2.7) -- (234:2.7) -- (306:2.7) -- cycle -- (162:2.7) -- (306:2.7) -- (90:2.7) -- (234:2.7) -- cycle;
+\foreach \x/\y [count=\n] in {-1.2/1.35,0/1.35,1.2/1.35,1.15/.45,1.6/-.45,.9/-.85,0/-1.75,-.9/-.85,-1.6/-.45,-1.15/.45,0/0} \node at (\x,\y){\n};
+\end{tikzpicture}
 \end{problem}

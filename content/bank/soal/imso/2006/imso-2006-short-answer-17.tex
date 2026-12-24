@@ -17,5 +17,9 @@
 \begin{problem}
 The faces of a dice are marked with dots from $1$ to $6$. The total number of dots on two opposite faces (top-bottom, left-right, front-back) is $7$. Four dices are arranged as shown below. The faces of two dices that touch each other have the same number of dots. What is the total number of dots on the faces that touch each other?
 
-\includegraphics{masuk/imso-2006/imso-2006-short-17.svg}
+\begin{tikzpicture}[thick,scale=1.8]
+\foreach \x/\y in {0/0,1/0,2/0,.67/-.33} \draw[fill=white] (\x,\y) rectangle +(1,1) +(0,1) -- +(.33,1.33) -- +(1.33,1.33) -- +(1,1) (\x+1,\y) -- +(.33,.33) -- +(.33,1.33) -- +(0,1);
+\foreach \x/\y in {.2/.2,.5/.5,.69/.77,.87/-.13,1.17/.17,1.47/.47,2.25/.25,2.75/.25,2.25/.75,2.75/.75,.5/1.25,.83/1.08,1.33/1.08,1.83/1.08,1.5/1.25,2/1.25,1.67/1.17,1.17/.92,1.5/.75,2.33/1.08,3/1.25} \fill (\x,\y) circle (1.8pt);
+\foreach \x/\y in {1.67/-.33,3/0} \foreach \w/\z in {.08/.28,.08/.58,.08/.88,.25/.45,.25/.75,.25/1.05} \fill (\x+\w,\y+\z) circle (1.5pt);
+\end{tikzpicture}
 \end{problem}

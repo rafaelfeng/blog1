@@ -18,13 +18,19 @@
 \begin{problem}
 The figure shown first can be formed using some or all the nets shown below it. The distinct net can be rotated and reversed. Each net can only be used once. Which combination of distinct nets will form the figure shown? Use crayons to show the colored nets in the figure provided in the answer sheet.
 
-\includegraphics{masuk/imso-2011/imso-2011-explo-4-1.svg}
+\begin{tikzpicture}[scale=.5]
+\foreach \r/\l in {1/{1,2,3,4,6,7,8,9},2/{1,2,4,5,6,8,9},3/{0,1,2,3,4,5,6,7,8,9,10},4/{0,1,2,3,4,5,6,7,8,9,10},5/{0,1,2,8,9,10},6/{0,1,2,3,7,8,9,10},7/{1,2,3,4,5,6,7,8,9}} \foreach \x in \l \draw[fill=gray!50] (\x,-\r) rectangle +(1,1);
+\end{tikzpicture}
 
-\includegraphics{masuk/imso-2011/imso-2011-explo-4-2.svg}
+\begin{tikzpicture}[scale=.52,a/.style={fill=cyan!25},b/.style={fill=lime},c/.style={fill=violet!70},d/.style={fill=magenta!70},e/.style={fill=brown!80!black},f/.style={fill=blue!55},g/.style={fill=black!75},h/.style={fill=orange!80},i/.style={fill=red!75},j/.style={fill=green!50!black},k/.style={fill=pink!50},l/.style={fill=yellow}]
+\foreach \c/\x/\y/\s in {a/0/8/{0/0,0/1,1/1,2/1,2/2},b/4.5/8/{0/0,1/0,2/0,0/1,0/2},c/9/8/{1/0,1/1,0/2,1/2,2/2},d/13.5/8/{1/0,0/1,1/1,2/1,1/2},e/0/4/{0/0,1/0,2/0,3/0,2/1},f/5/4/{0/0,1/0,2/0,0/1,1/1},g/9/4/{0/1,1/1,2/1,0/2,1/0},h/12.5/4/{0/0,1/0,2/0,3/0,4/0},i/0/0/{0/0,1/0,2/0,3/0,0/1},j/5.5/0/{0/0,1/0,1/1,0/2,1/2},k/9/0/{0/0,1/0,1/1,2/1,2/2},l/13/0/{0/0,1/0,2/0,2/1,3/1}} \foreach \p/\q in \s \draw[\c] (\x+\p,\y+\q) rectangle +(1,1);
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}
 All twelve nets are used:
 
-\includegraphics{masuk/imso-2011/imso-2011-explo-4-s1.svg}
+\begin{tikzpicture}[scale=.55,a/.style={fill=cyan!25},b/.style={fill=lime},c/.style={fill=violet!70},d/.style={fill=magenta!70},e/.style={fill=brown!80!black},f/.style={fill=blue!55},g/.style={fill=black!75},h/.style={fill=orange!80},i/.style={fill=red!75},j/.style={fill=green!50!black},k/.style={fill=pink!50},l/.style={fill=yellow}]
+\foreach \l [count=\r] in {{,e,e,e,e,,b,b,b,l},{,a,e,,j,j,d,,b,l},{c,a,a,a,j,d,d,d,b,l,l},{c,c,c,a,j,j,d,f,f,f,l},{c,g,k,,,,,,f,f,i},{g,g,k,k,,,,i,i,i,i},{,g,g,k,k,h,h,h,h,h}} \foreach \c [count=\x] in \l {\ifx\c\empty\else\draw[\c] (\x,-\r) rectangle +(1,1);\fi}
+\end{tikzpicture}
 \end{solution}

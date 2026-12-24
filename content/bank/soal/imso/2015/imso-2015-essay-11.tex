@@ -17,5 +17,7 @@
 \begin{problem}
 Sixteen points are on the sides of a $4 \times 4$ grid so that the center portion of $2 \times 2$ are removed. How many triangles are there in total that have vertices chosen from those remaining points and at least $1$ interior angle equal to $45^\circ$?
 
-\includegraphics{masuk/imso-2015/imso-2015-essay-11.svg}
+\begin{tikzpicture}[scale=.9]
+\fill \foreach \k in {0,...,3} \foreach \p in {(\k,0),(\k,3),(0,\k),(3,\k)} {\p circle (2pt)};
+\end{tikzpicture}
 \end{problem}

@@ -18,7 +18,10 @@
 \begin{problem}
 For a meeting, equilateral triangular tables are arranged in a row as shown. Only one person can sit at each open edge of a table.
 
-\includegraphics{masuk/imso-2006/imso-2006-explo-1.svg}
+\begin{tikzpicture}[thick,scale=1.6,p/.pic={\draw[fill=white] (-.25,-.3) arc(180:0:.25) -- cycle (0,.1) circle (.17);}]
+\foreach \i in {0,1,2,3} \draw[fill=gray!50] (\i,0) -- +(1,0) -- +(60:1) -- cycle; \draw (.5,.866) -- (3.5,.866);
+\foreach \x/\y in {0/.65,4/.65,1/1.25,2/1.25,3/1.25,.5/-.22,1.5/-.22,2.5/-.22,3.5/-.22} \pic at (\x,\y){p};
+\end{tikzpicture}
 
 (a) How many people can be seated when $20$ tables are assembled in this manner?
 

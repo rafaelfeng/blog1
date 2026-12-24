@@ -18,7 +18,9 @@
 \begin{problem}
 Five scientists, Ms. Anna, Mr. Bill, Ms. Chelsea, Mr. Danny, and Mr. Ewing sit at a round table. Determine where each person sits and what his or her profession is, if:
 
-\includegraphics{masuk/imso-2010/imso-2010-explo-2.svg}
+\begin{tikzpicture}[thick]
+\draw (0,0) circle (1.6); \foreach \n in {1,...,5} \node[draw,rotate=72-72*\n] at (162-72*\n:2.1){Seat \n};
+\end{tikzpicture}
 
 Ms. Anna sits in Seat 1.
 

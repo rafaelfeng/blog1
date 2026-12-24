@@ -18,11 +18,17 @@
 \begin{problem}
 In the figure below, the number assigned to the edge connecting two circles describes the sum of two numbers in the circles.
 
-\includegraphics{masuk/imso-2004/imso-2004-short-9-1.svg}
+\begin{tikzpicture}[thick,c/.style={circle,draw,fill=manila,minimum size=1.1cm}]
+\node[c] (a) at (0,0){5}; \node[c] (b) at (5.6,0){20}; \node[c] (c) at (2.8,2.9){10};
+\draw (a) -- node[below]{25} (b) -- node[above right]{30} (c) -- node[above left]{15} (a);
+\end{tikzpicture}
 
 Fill all circles with the appropriate numbers following the above rule.
 
-\includegraphics{masuk/imso-2004/imso-2004-short-9-2.svg}
+\begin{tikzpicture}[thick,c/.style={circle,draw,fill=manila,minimum size=1.1cm}]
+\node[c] (a) at (0,0){}; \node[c] (b) at (5.6,0){}; \node[c] (c) at (2.8,2.9){};
+\draw (a) -- node[below]{27} (b) -- node[above right]{25} (c) -- node[above left]{22} (a);
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

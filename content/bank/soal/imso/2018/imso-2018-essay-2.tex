@@ -17,5 +17,7 @@
 \begin{problem}
 A $9 \times 9 \times 9$ cube is formed by using $729$ unit cubes, each of size $1 \times 1 \times 1$. How many different cubes of different sizes can we find in this $9 \times 9 \times 9$ cube? (Note: Two cubes having the same size but located at different positions must be counted as two different cubes.)
 
-\includegraphics{masuk/imso-2018/imso-2018-essay-2.svg}
+\begin{tikzpicture}[scale=.5]
+\fill[gray!30] (9,0) -- (12,3) -- (12,12) -- (9,9); \draw (0,0) grid (9,9) \foreach \k in {0,...,9} {(\k,9) -- +(3,3) (9,\k) -- +(3,3) (\k/3,9+\k/3) -- +(9,0) (9+\k/3,\k/3) -- +(0,9)};
+\end{tikzpicture}
 \end{problem}

@@ -18,7 +18,9 @@
 \begin{problem}
 If you read the picture on the left below, it says there are $3$ ones, $1$ two and $1$ four, which is correct. Fill in the four boxes in the picture on the right to make it correct too. Write down the four digits from left to right as a $4$-digit number.
 
-\includegraphics{masuk/imso-2006/imso-2006-short-25.svg}
+\begin{tikzpicture}[thick]
+\foreach \x/\w/\l in {0/3.6/{3/1,1/2,1/4},4.4/4.4/{/1,/2,/3,/4}}{\draw (\x,0) rectangle +(\w,2.4); \foreach \t/\n [count=\i] in \l {\draw (\x-.1+.9*\i-.25,1) rectangle +(.5,1); \node at (\x-.1+.9*\i,1.5){\t}; \node at (\x-.1+.9*\i,.6){\n};}}
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}
