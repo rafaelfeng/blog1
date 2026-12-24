@@ -496,7 +496,7 @@ function loginPage({ site }) {
     body: denganSisi(site, `<section class="login-card">
       <h1>Masuk</h1>
       <p>${site.server ? 'Dengan akun gratis kamu bisa membuka seluruh bank soal, melihat solusinya, dan ikut kontes.' : jual ? 'Untuk pemilik buku (Kelas 1 dan Kelas 2) dan guru. Setelah masuk, isi buku sesuai kelasmu langsung terbuka.' : 'Jawaban dan penyelesaian terbuka setelah kamu masuk dengan akun guru.'}</p>
-      ${site.server && site.kursus ? '<p class="login-kelas" data-untuk-kelas hidden>Halaman kelas hanya terbuka untuk anggota. Masuk dulu, atau <a href="daftar.html" data-bawa-next>daftar gratis</a>.</p>\n      ' : ''}<div class="login-sudah" data-login-sudah hidden>
+      ${site.server && site.kursus ? '<p class="login-sudah" data-untuk-kelas hidden>Halaman kelas hanya terbuka untuk anggota. Masuk dulu, atau <a href="daftar.html" data-bawa-next>daftar gratis</a>.</p>\n      ' : ''}<div class="login-sudah" data-login-sudah hidden>
         <p>Kamu sudah masuk sebagai <strong data-login-siapa></strong>.</p>
         <p class="akun-actions"><a class="btn" href="akun.html">Buka akun</a><button type="button" class="btn btn-ghost" data-logout>Keluar</button></p>
         <p class="muted">Atau masuk dengan akun lain di bawah.</p>

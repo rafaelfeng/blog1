@@ -33,8 +33,29 @@ several roles changes between them at the top of the menu.
 | Manager, ink | `kelola-kursus.html` | overview, requests, classes, calendar, pupils, tutors, invoices, fees, messages, announcements |
 
 One class is `kursus/ruang.html?k=`: sessions, syllabus, materials, quizzes, questions, pupils with the mark book, reports.
-Open to everyone: `kursus/index.html` (list) and `kursus/kelas.html?k=` (syllabus, tutor, next sessions, price, enrollment).
+For every account, also without a class: `kursus/index.html` (list) and `kursus/kelas.html?k=` (syllabus, tutor, next sessions, price, enrollment).
 Around a quiz: `susun` (write, or read a `.tex` file, see docs/import-tex.md), `tugas` (do), `periksa` (mark); also `rapor` (report) and `bantuan` (messages to the manager).
+
+## Members only
+
+Nothing in `kursus/` opens for a visitor, not even a page without a class. The gate (`scripts/lib/gerbang.js`,
+`khusus: 'anggota'` in `layout`) hides each page before it is drawn and asks the server on every visit who is logged in;
+visitors go to the login page, which says why, and come back after it. The server gives them nothing either:
+`kursus_daftar` and `kursus_info` need a login since the version of 24 December 2026 with `situs.rapi_lamaran`. Until
+that version of `kursus.sql` is run, the pages are closed but the two functions still answer a visitor.
+The site is made of files, so the empty frame of a page can be fetched by its address. It holds general text only.
+
+## Applying as a tutor
+
+`jadi-pengajar.html` explains the work to visitors and asks for an account first. With an account the form has five
+groups: class and reason, background and experience, what they bring, time and contact, introduction for pupils. Only the
+introduction is ever shown to pupils. After sending, the page becomes a green waiting room, apart from the blue room of
+pupils: where the application stands, the answers, a button to change them. A bar on the other pages leads back to it.
+
+Managers read it in the console under *Permintaan*, *Baca lamaran*. Opening it tells the applicant that it was read.
+*Terima* and *Tolak* send a notice behind the bell; the note of *Tolak* is shown to the applicant, who can improve the
+answers and send them again. The choices of the form stand in `scripts/lib/lamaran-templates.js` and again in
+`situs.rapi_lamaran`; a test compares them. Applications from before stay readable.
 
 ## Who does what
 

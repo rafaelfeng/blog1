@@ -182,3 +182,15 @@ returned by one function, and only after the results time. Files: `supabase/skem
 `scripts/lib/server.js` and `scripts/sinkron.js` (deploy), `src/assets/js/server.js` (session and
 calls), `src/assets/js/akun.js` (login, keys), `src/assets/js/anggota.js` (member pages, visitor
 limit), `src/assets/js/kontes.js` (contest pages).
+
+## One account per email
+
+An email address belongs to one account, whatever the capitals. `skema.sql` also refuses another way to write the same
+mailbox: at Gmail dots and `+words` (`rina.putri@gmail.com`, `rinaputri+2@gmail.com`), at Outlook, Hotmail, iCloud and Proton
+`+words`. At other addresses every spelling counts as its own, because there they can be different people. The rule
+is `situs.kunci_surel`; it is checked on sign-up and when an address changes.
+
+Accounts from before the rule keep working. If one mailbox has more than one, *Pesanan dan anggota* lists them with what
+each holds. Nothing is merged or deleted by itself.
+
+The rule cannot tell whether an address belongs to the person who types it. For that, turn on *Confirm email* (part D).

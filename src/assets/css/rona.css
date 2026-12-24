@@ -26,7 +26,7 @@ body.situs::before { background: radial-gradient(52% 88% at 84% 0%, var(--cahaya
 .situs .akun-bulat { background-image: linear-gradient(145deg, rgba(255, 255, 255, .24), rgba(9, 18, 74, .24)); }
 
 /* sheets of paper: a slope of light and a soft shadow; cards that lead somewhere come up */
-.situs :is(.ld-sheet, .ld-jenjang a, .ld-jenjang div, .ld-kontes a, .ld-dk a, .kelas-ajak, .kl-list a, .kk-tile, .ps-card, .bk-card, .chapter-card, .rb-daftar a, .ps-near a, .lt-form, .bj-panel, .bj-kotak, .bj-saran > li, .rc-kartu, .rc-atas, .ak-buku, .ak-jalan a, .login-card, .kunci-bab, .dk-tamu, .sw-kartu > li, .lm-dapat li, .lm-form, .lm-kartu, .lm-status) { background-image: var(--lereng); box-shadow: var(--angkat); }
+.situs :is(.ld-sheet, .ld-jenjang a, .ld-jenjang div, .ld-kontes a, .ld-dk a, .kelas-ajak, .kl-list a, .kk-tile, .ps-card, .bk-card, .chapter-card, .rb-daftar a, .ps-near a, .lt-form, .bj-panel, .bj-kotak, .bj-saran > li, .rc-kartu, .rc-atas, .ak-buku, .ak-jalan a, .login-card, .kunci-bab, .dk-tamu, .sw-kartu > li, .lm-dapat li, .lm-form > section, .lm-akundulu, .lm-tunggu-isi aside section, .lm-kartu, .lm-status) { background-image: var(--lereng); box-shadow: var(--angkat); }
 .bank-problem-page .soal-statement { box-shadow: var(--angkat); }
 .situs :is(.ld-jenjang a, .ld-kontes a, .ld-dk a, .kl-list a, .kk-tile, .chapter-card, .rb-daftar a, .ps-near a, .ak-jalan a):is(:hover, :focus-visible) { box-shadow: var(--angkat-2); }
 .situs .ld-jenjang a:is(:hover, :focus-visible) { background-image: linear-gradient(150deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0) 45%, rgba(9, 18, 74, .32)); }
