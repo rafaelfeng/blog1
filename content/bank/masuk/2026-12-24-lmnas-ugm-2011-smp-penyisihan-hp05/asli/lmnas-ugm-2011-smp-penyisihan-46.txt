@@ -1,0 +1,20 @@
+Perhatikan susunan tiga persegi berikut
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (2,1);
+  \coordinate (C) at (3,1);
+  \coordinate (X) at (3,0);
+  \draw[thick] (0,0) rectangle (1,1);
+  \draw[thick] (1,0) rectangle (2,1);
+  \draw[thick] (2,0) rectangle (3,1);
+  \draw[thick] (A) -- (B);
+  \draw[thick] (A) -- (C);
+  \node[below left] at (A) {$A$};
+  \node[above] at (B) {$B$};
+  \node[above right] at (C) {$C$};
+  \node[below right] at (X) {$X$};
+\end{tikzpicture}
+\end{center}
+Berapakah $\angle BAX+\angle CAX$?
+\choices{$15^\circ$}{$30^\circ$}{$45^\circ$}{$60^\circ$}{$75^\circ$}

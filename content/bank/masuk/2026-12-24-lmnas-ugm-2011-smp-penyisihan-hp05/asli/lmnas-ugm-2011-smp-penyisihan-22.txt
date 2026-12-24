@@ -1,0 +1,16 @@
+Sebuah lingkaran besar dengan jari-jari $10$ satuan panjang mempunyai dua garis singgung dari titik $O$ yang saling tegak lurus. Sebuah lingkaran kecil berada di antara lingkaran besar dan titik $O$, serta menyinggung lingkaran besar dan kedua garis singgung lingkaran besar. Carilah jari-jari lingkaran kecil.
+\begin{center}
+\begin{tikzpicture}[scale=0.22]
+  \coordinate (O) at (0,0);
+  \coordinate (C1) at (10,10);
+  \coordinate (C2) at ({10*(3-2*sqrt(2))},{10*(3-2*sqrt(2))});
+  \draw[thick] (-3,0) -- (24,0);
+  \draw[thick] (0,-3) -- (0,24);
+  \draw[thick] (C1) circle (10);
+  \draw[thick] (C2) circle ({10*(3-2*sqrt(2))});
+  \draw[thick] (0,10) -- (C1) -- (10,0);
+  \draw[thick] (O) -- (C1);
+  \node[below left] at (O) {$O$};
+\end{tikzpicture}
+\end{center}
+\choices{$5(3-2\sqrt{2})$}{$5(5-3\sqrt{2})$}{$10(3-2\sqrt{2})$}{$10(5-3\sqrt{2})$}{$5(10-7\sqrt{2})$}
