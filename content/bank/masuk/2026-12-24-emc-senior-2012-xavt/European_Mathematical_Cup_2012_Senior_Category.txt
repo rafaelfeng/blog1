@@ -1,0 +1,24 @@
+% Judul  : European Mathematical Cup 2012 Senior Category
+% Bundle : EMC - European Mathematical Cup
+% Set ID : european-mathematical-cup-2012-senior-ca-wlj5dz
+% Desk   : EMC: European Mathematical Cup.
+% Item   : 4
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Sumber: EMC Senior 2012 | Tipe: fillinblank ===
+Find all positive integers $a, b, n$ and prime numbers $p$ that satisfy
+$$a^{2013} + b^{2013} = p^n.$$
+% Kunci: $a = b = 2^k$, $n = 2013k + 1$, $p = 2$ for $k \in \mathbb{N}_0$
+
+% === Soal 2 | Topik: geometri | Sumber: EMC Senior 2012 | Tipe: fillinblank ===
+Let $ABC$ be an acute triangle with orthocenter $H$. Segments $AH$ and $CH$ intersect segments $BC$ and $AB$ in points $A_1$ and $C_1$ respectively. The segments $BH$ and $A_1C_1$ meet at point $D$. Let $P$ be the midpoint of the segment $BH$. Let $D_0$ be the reflection of the point $D$ in $AC$. Prove that quadrilateral $APCD_0$ is cyclic.
+% Kunci: Proved that quadrilateral $APCD_0$ is cyclic
+
+% === Soal 3 | Topik: aljabar | Sumber: EMC Senior 2012 | Tipe: fillinblank ===
+Prove that the following inequality holds for all positive real numbers $a, b, c, d, e$ and $f$:
+$$\sqrt[3]{\frac{abc}{a+b+d}} + \sqrt[3]{\frac{def}{c+e+f}} < \sqrt[3]{(a+b+d)(c+e+f)}.$$
+% Kunci: Proved the inequality
+
+% === Soal 4 | Topik: teori-bilangan | Sumber: EMC Senior 2012 | Tipe: fillinblank ===
+Olja writes down $n$ positive integers $a_1, a_2, \dots, a_n$ smaller than $p_n$ where $p_n$ denotes the $n$-th prime number. Oleg can choose two (not necessarily different) numbers $x$ and $y$ and replace one of them with their product $xy$. If there are two equal numbers Oleg wins. Can Oleg guarantee a win?
+% Kunci: Yes, Oleg can guarantee a win for every $n > 1$ (impossible for $n = 1$)

@@ -1,0 +1,35 @@
+% Judul  : European Mathematical Cup 2015 Junior Category
+% Bundle : EMC - European Mathematical Cup
+% Set ID : european-mathematical-cup-2015-junior-ca-ewivl0
+% Desk   : EMC: European Mathematical Cup.
+% Item   : 4
+%====================================================================
+
+% === Soal 1 | Topik: kombinatorika | Sumber: EMC Junior 2015 | Tipe: mcq ===
+We are given an $n \times n$ board. Rows are labeled with numbers $1$ to $n$ downwards and columns are labeled with numbers $1$ to $n$ from left to right. On each field we write the number $x^2 + y^2$ where $(x, y)$ are its coordinates. We are given a figure and can initially place it on any field. In every step we can move the figure from one field to another if the other field has not already been visited and if at least one of the following conditions is satisfied:
+\begin{itemize}
+    \item the numbers in those $2$ fields give the same remainders when divided by $n$,
+    \item those fields are point reflected with respect to the center of the board.
+\end{itemize}
+Can all the fields be visited in case:
+(A) [a)] $n = 4$,
+(B) [b)] $n = 5$?
+% Kunci: (a) No, (b) Yes
+
+% === Soal 2 | Topik: aljabar | Sumber: EMC Junior 2015 | Tipe: mcq ===
+Let $m, n, p$ be fixed positive real numbers which satisfy $mnp = 8$. Depending on these constants, find the minimum of
+$$x^2 + y^2 + z^2 + mxy + nxz + pyz,$$
+where $x, y, z$ are arbitrary positive real numbers satisfying $xyz = 8$. When is the equality attained? Solve the problem for:
+(A) [a)] $m = n = p = 2$,
+(B) [b)] arbitrary (but fixed) positive real numbers $m, n, p$.
+% Kunci: (a) minimum $36$ attained at $x = y = z = 2$; (b) minimum $6(\sqrt[3]{2m^2} + \sqrt[3]{2n^2} + \sqrt[3]{2p^2})$ attained at $x = \sqrt[3]{4p}$, $y = \sqrt[3]{4n}$, $z = \sqrt[3]{4m}$
+
+% === Soal 3 | Topik: teori-bilangan | Sumber: EMC Junior 2015 | Tipe: fillinblank ===
+Let $d(n)$ denote the number of positive divisors of $n$. For a positive integer $n$ we define $f(n)$ as
+$$f(n) = d(k_1) + d(k_2) + \dots + d(k_m),$$
+where $1 = k_1 < k_2 < \dots < k_m = n$ are all divisors of the number $n$. We call an integer $n > 1$ almost perfect if $f(n) = n$. Find all almost perfect numbers.
+% Kunci: $n \in \{3, 18, 36\}$
+
+% === Soal 4 | Topik: geometri | Sumber: EMC Junior 2015 | Tipe: fillinblank ===
+Let $ABC$ be an acute angled triangle. Let $B'$, $A'$ be points on the perpendicular bisectors of $AC$, $BC$ respectively such that $B'A \perp AB$ and $A'B \perp AB$. Let $P$ be a point on the segment $AB$ and $O$ the circumcenter of the triangle $ABC$. Let $D$, $E$ be points on $BC$, $AC$ respectively such that $DP \perp BO$ and $EP \perp AO$. Let $O'$ be the circumcenter of the triangle $CDE$. Prove that $B'$, $A'$ and $O'$ are collinear.
+% Kunci: Proved that $B'$, $A'$ and $O'$ are collinear

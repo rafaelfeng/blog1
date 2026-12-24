@@ -1,0 +1,32 @@
+% Judul  : European Mathematical Cup 2024 Senior Category
+% Bundle : EMC - European Mathematical Cup
+% Set ID : european-mathematical-cup-2024-senior-ca-shoseg
+% Desk   : EMC: European Mathematical Cup.
+% Item   : 4
+%====================================================================
+
+% === Soal 1 | Topik: kombinatorika | Sumber: EMC Senior 2024 | Tipe: fillinblank ===
+We call a pair of distinct numbers $(a, b)$ a binary pair if $ab + 1$ is a power of two. Given a set $S$ of $n$ positive integers, what is the maximum possible number of binary pairs in $S$?
+(Oleksii Masalitin)
+% Kunci: $n - 1$
+
+% === Soal 2 | Topik: kombinatorika | Sumber: EMC Senior 2024 | Tipe: mcq ===
+Let $n$ be a positive integer. The numbers $1, 2, \dots, 2n + 1$ are arranged in a circle in that order, and some of them are marked.
+We define, for each $k$ such that $1 \le k \le 2n + 1$, the interval $I_k$ to be the closed circular interval starting at $k$ and ending at $k + n$ (taking remainders modulo $2n + 1$ if $k + n > 2n + 1$). We call an interval $I_k$ magical if it contains strictly more than half of all the marked elements.
+Prove that the following two statements are equivalent:
+(A) At least $n + 1$ of the intervals $I_1, I_2, \dots, I_{2n+1}$ are magical.
+(B) The number of marked numbers is odd.
+% Kunci: Proved that the two statements are equivalent
+
+% === Soal 3 | Topik: geometri | Sumber: EMC Senior 2024 | Tipe: fillinblank ===
+Let $\omega$ be a semicircle with diameter $AB$ and let $M$ be the midpoint of $AB$. Let $X, Y$ be points in the same half-plane as $\omega$ with respect to the line $AB$ such that $AMXY$ is a parallelogram. Let $I$ be the incenter of the triangle $MXY$. Lines $MX, MY$ intersect $\omega$ in points $C, D$ respectively. Let $T$ be the intersection of $AC$ and $BD$. The line $MT$ intersects $XY$ in $E$. If $P$ is the intersection of $EI$ and $AB$, and $Q$ is the projection of $E$ onto the line $AB$, show that $M$ is the midpoint of $PQ$.
+(Michal Pecho)
+% Kunci: Proved that $M$ is the midpoint of $PQ$
+
+% === Soal 4 | Topik: aljabar | Sumber: EMC Senior 2024 | Tipe: fillinblank ===
+Find all functions $f : \mathbb{R}^+ \to \mathbb{R}^+$ such that
+$$f(x + yf(x)) = xf(1 + y)$$
+for all $x, y \in \mathbb{R}^+$.
+Remark. We denote by $\mathbb{R}^+$ the set of all positive real numbers.
+(Ioannis Galamatis)
+% Kunci: $f(x) = x$

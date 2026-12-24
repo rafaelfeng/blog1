@@ -1,0 +1,31 @@
+% Judul  : European Mathematical Cup 2023 Senior Category
+% Bundle : EMC - European Mathematical Cup
+% Set ID : european-mathematical-cup-2023-senior-ca-s7nubb
+% Desk   : EMC: European Mathematical Cup.
+% Item   : 4
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Sumber: EMC Senior 2023 | Tipe: fillinblank ===
+Determine all sets of real numbers $S$ such that:
+\begin{itemize}
+    \item $1$ is the smallest element of $S$,
+    \item for all $x, y \in S$ such that $x > y$,
+    $$\sqrt{x^2 - y^2} \in S.$$
+\end{itemize}
+% Kunci: $S = \{\sqrt{n} : n \in \mathbb{N}\}$ or $S = \{\sqrt{1}, \sqrt{2}, \dots, \sqrt{n}\}$ for some $n \in \mathbb{N}$
+
+% === Soal 2 | Topik: geometri | Sumber: EMC Senior 2023 | Tipe: fillinblank ===
+Let $ABC$ be a triangle such that $\angle BAC = 90^\circ$. The incircle of triangle $ABC$ is tangent to the sides $BC, CA, AB$ at $D, E, F$ respectively. Let $M$ be the midpoint of $EF$. Let $P$ be the projection of $A$ onto $BC$ and let $K$ be the intersection of $MP$ and $AD$. Prove that the circumcircles of triangles $AFE$ and $PDK$ have equal radius.
+% Kunci: Proved that the circumcircles of $AFE$ and $PDK$ have equal radius
+
+% === Soal 3 | Topik: kombinatorika | Sumber: EMC Senior 2023 | Tipe: fillinblank ===
+Let $n$ be a positive integer. Let $B_n$ be the set of all binary strings of length $n$. For a binary string $s_1s_2\dots s_n$, we define its twist in the following way. First, we count how many blocks of consecutive digits it has. Denote this number by $b$. Then, we replace $s_b$ with $1 - s_b$. A string $a$ is said to be a descendant of $b$ if $a$ can be obtained from $b$ through a finite number of twists. A subset of $B_n$ is called divided if no two of its members have a common descendant. Find the largest possible cardinality of a divided subset of $B_n$.
+
+Remark: Here is an example of a twist: $10110 \to 10100$ because $1|0|11|0$ has $4$ blocks of consecutive digits.
+% Kunci: $2^{n-2}$
+
+% === Soal 4 | Topik: teori-bilangan | Sumber: EMC Senior 2023 | Tipe: fillinblank ===
+Let $f : \mathbb{N} \to \mathbb{N}$ be a function such that for all positive integers $x$ and $y$, the number $f(x) + y$ is a perfect square if and only if $x + f(y)$ is a perfect square. Prove that $f$ is injective.
+
+Remark: A function $f : \mathbb{N} \to \mathbb{N}$ is injective if for all pairs $(x, y)$ of distinct positive integers, $f(x) \ne f(y)$ holds.
+% Kunci: Proved that $f$ is injective

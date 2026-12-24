@@ -1,0 +1,10 @@
+% === Soal 1 | Topik: kombinatorika | Sumber: EMC Junior 2015 | Tipe: mcq ===
+We are given an $n \times n$ board. Rows are labeled with numbers $1$ to $n$ downwards and columns are labeled with numbers $1$ to $n$ from left to right. On each field we write the number $x^2 + y^2$ where $(x, y)$ are its coordinates. We are given a figure and can initially place it on any field. In every step we can move the figure from one field to another if the other field has not already been visited and if at least one of the following conditions is satisfied:
+\begin{itemize}
+    \item the numbers in those $2$ fields give the same remainders when divided by $n$,
+    \item those fields are point reflected with respect to the center of the board.
+\end{itemize}
+Can all the fields be visited in case:
+(A) [a)] $n = 4$,
+(B) [b)] $n = 5$?
+% Kunci: (a) No, (b) Yes

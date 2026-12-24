@@ -1,0 +1,28 @@
+% Judul  : European Mathematical Cup 2014 Senior Category
+% Bundle : EMC - European Mathematical Cup
+% Set ID : european-mathematical-cup-2014-senior-ca-fsjxbx
+% Desk   : EMC: European Mathematical Cup.
+% Item   : 4
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Sumber: EMC Senior 2014 | Tipe: fillinblank ===
+Prove that there are infinitely many positive integers which cannot be expressed as $ad(a) + bd(b)$ where $a$ and $b$ are positive integers. For a positive integer $a$, the expression $d(a)$ denotes the number of positive divisors of $a$.
+% Kunci: Proved that infinitely many such positive integers exist
+
+% === Soal 2 | Topik: kombinatorika | Sumber: EMC Senior 2014 | Tipe: fillinblank ===
+Jeck and Lisa are playing a game on an $m \times n$ board, with $m, n > 2$. Lisa starts by putting a knight onto the board. Then in turn Jeck and Lisa put a new piece onto the board according to the following rules:
+\begin{itemize}
+    \item Jeck puts a queen on an empty square that is two squares horizontally and one square vertically, or alternatively one square horizontally and two squares vertically, away from Lisa's last knight.
+    \item Lisa puts a knight on an empty square that is on the same row, column or diagonal as Jeck's last queen.
+\end{itemize}
+The one who is unable to put a piece on the board loses the game. For which pairs $(m, n)$ does Lisa have a winning strategy?
+% Kunci: Lisa has a winning strategy if and only if $m$ and $n$ are both odd
+
+% === Soal 3 | Topik: geometri | Sumber: EMC Senior 2014 | Tipe: fillinblank ===
+Let $ABCD$ be a cyclic quadrilateral with the intersection of the internal angle bisectors of $\angle ABC$ and $\angle ADC$ lying on the diagonal $AC$. Let $M$ be the midpoint of $AC$. The line parallel to $BC$ that passes through $D$ intersects the line $BM$ in $E$ and the circumcircle of $ABCD$ at $F$ where $F \ne D$. Prove that $BCEF$ is a parallelogram.
+% Kunci: Proved that $BCEF$ is a parallelogram
+
+% === Soal 4 | Topik: aljabar | Sumber: EMC Senior 2014 | Tipe: fillinblank ===
+Find all functions $f : \mathbb{R} \to \mathbb{R}$ such that for all $x, y \in \mathbb{R}$ the following holds:
+$$f(x^2) + f(2y^2) = (f(x + y) + f(y))(f(x - y) + f(y)).$$
+% Kunci: $f \equiv 0$, $f \equiv \frac{1}{2}$, $f(x) = x^2$

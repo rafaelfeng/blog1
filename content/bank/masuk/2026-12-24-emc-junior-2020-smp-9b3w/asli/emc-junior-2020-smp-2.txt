@@ -1,0 +1,9 @@
+% === Soal 2 | Topik: teori-bilangan | Sumber: EMC Junior 2020 | Tipe: fillinblank ===
+A positive integer $k \geqslant 3$ is called fibby if there exists a positive integer $n$ and positive integers $d_1 < d_2 < \dots < d_k$ with the following properties:
+\begin{itemize}
+    \item $d_{j+2} = d_{j+1} + d_j$ for every $j$ satisfying $1 \leqslant j \leqslant k - 2$,
+    \item $d_1, d_2, \dots, d_k$ are divisors of $n$,
+    \item any other divisor of $n$ is either less than $d_1$ or greater than $d_k$.
+\end{itemize}
+Find all fibby numbers.
+% Kunci: $k \in \{3, 4\}$

@@ -1,0 +1,5 @@
+% === Soal 2 | Topik: kombinatorika | Sumber: EMC Senior 2020 | Tipe: fillinblank ===
+Let $n$ and $k$ be positive integers. An $n$-tuple $(a_1, a_2, \dots, a_n)$ is called a permutation if every number from the set $\{1, 2, \dots, n\}$ occurs in it exactly once. For a permutation $(p_1, p_2, \dots, p_n)$, we define its $k$-mutation to be the $n$-tuple
+\[(p_1 + p_{1+k}, p_2 + p_{2+k}, \dots, p_n + p_{n+k}),\]
+where indices are taken modulo $n$. Find all pairs $(n, k)$ such that every two distinct permutations have distinct $k$-mutations.
+% Kunci: All pairs $(n, k)$ with $n/\gcd(n,k)$ odd

@@ -1,0 +1,5 @@
+% === Soal 3 | Topik: kombinatorika | Sumber: EMC Senior 2023 | Tipe: fillinblank ===
+Let $n$ be a positive integer. Let $B_n$ be the set of all binary strings of length $n$. For a binary string $s_1s_2\dots s_n$, we define its twist in the following way. First, we count how many blocks of consecutive digits it has. Denote this number by $b$. Then, we replace $s_b$ with $1 - s_b$. A string $a$ is said to be a descendant of $b$ if $a$ can be obtained from $b$ through a finite number of twists. A subset of $B_n$ is called divided if no two of its members have a common descendant. Find the largest possible cardinality of a divided subset of $B_n$.
+
+Remark: Here is an example of a twist: $10110 \to 10100$ because $1|0|11|0$ has $4$ blocks of consecutive digits.
+% Kunci: $2^{n-2}$

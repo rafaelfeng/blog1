@@ -1,0 +1,7 @@
+% === Soal 2 | Topik: kombinatorika | Sumber: EMC Senior 2024 | Tipe: mcq ===
+Let $n$ be a positive integer. The numbers $1, 2, \dots, 2n + 1$ are arranged in a circle in that order, and some of them are marked.
+We define, for each $k$ such that $1 \le k \le 2n + 1$, the interval $I_k$ to be the closed circular interval starting at $k$ and ending at $k + n$ (taking remainders modulo $2n + 1$ if $k + n > 2n + 1$). We call an interval $I_k$ magical if it contains strictly more than half of all the marked elements.
+Prove that the following two statements are equivalent:
+(A) At least $n + 1$ of the intervals $I_1, I_2, \dots, I_{2n+1}$ are magical.
+(B) The number of marked numbers is odd.
+% Kunci: Proved that the two statements are equivalent

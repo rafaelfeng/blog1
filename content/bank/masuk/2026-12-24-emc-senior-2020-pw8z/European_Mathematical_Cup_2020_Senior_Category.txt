@@ -1,0 +1,30 @@
+% Judul  : European Mathematical Cup 2020 Senior Category
+% Bundle : EMC - European Mathematical Cup
+% Set ID : european-mathematical-cup-2020-senior-ca-pruork
+% Desk   : EMC: European Mathematical Cup.
+% Item   : 4
+%====================================================================
+
+% === Soal 1 | Topik: geometri | Sumber: EMC Senior 2020 | Tipe: fillinblank ===
+Let $ABCD$ be a parallelogram such that $|AB| > |BC|$. Let $O$ be a point on the line $CD$ such that $|OB| = |OD|$. Let $\omega$ be a circle with center $O$ and radius $|OC|$. If $T$ is the second intersection of $\omega$ and $CD$, prove that $AT$, $BO$ and $\omega$ are concurrent.
+% Kunci: Proved that $AT$, $BO$ and $\omega$ are concurrent
+
+% === Soal 2 | Topik: kombinatorika | Sumber: EMC Senior 2020 | Tipe: fillinblank ===
+Let $n$ and $k$ be positive integers. An $n$-tuple $(a_1, a_2, \dots, a_n)$ is called a permutation if every number from the set $\{1, 2, \dots, n\}$ occurs in it exactly once. For a permutation $(p_1, p_2, \dots, p_n)$, we define its $k$-mutation to be the $n$-tuple
+\[(p_1 + p_{1+k}, p_2 + p_{2+k}, \dots, p_n + p_{n+k}),\]
+where indices are taken modulo $n$. Find all pairs $(n, k)$ such that every two distinct permutations have distinct $k$-mutations.
+% Kunci: All pairs $(n, k)$ with $n/\gcd(n,k)$ odd
+
+% === Soal 3 | Topik: teori-bilangan | Sumber: EMC Senior 2020 | Tipe: fillinblank ===
+Let $p$ be a prime number. Troy and Abed are playing a game. Troy writes a positive integer $X$ on the board, and gives a sequence $(a_n)_{n \in \mathbb{N}}$ of positive integers to Abed. Abed now makes a sequence of moves. The $n$-th move is the following: replace $Y$ currently written on the board with either $Y + a_n$ or $Y \cdot a_n$. Abed wins if at some point the number on the board is a multiple of $p$. Determine whether Abed can win, regardless of Troy's choices, if
+\begin{itemize}
+\item $p = 10^9 + 7$;
+\item $p = 10^9 + 9$.
+\end{itemize}
+% Kunci: Abed cannot win in either case
+
+% === Soal 4 | Topik: aljabar | Sumber: EMC Senior 2020 | Tipe: fillinblank ===
+Let $\mathbb{R}^+$ denote the set of all positive real numbers. Find all functions $f : \mathbb{R}^+ \to \mathbb{R}^+$ such that
+\[xf(x + y) + f(xf(y) + 1) = f(xf(x))\]
+for all $x, y \in \mathbb{R}^+$.
+% Kunci: $f(x) = \frac{1}{x}$

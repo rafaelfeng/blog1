@@ -1,0 +1,29 @@
+% Judul  : European Mathematical Cup 2022 Junior Category
+% Bundle : EMC - European Mathematical Cup
+% Set ID : european-mathematical-cup-2022-junior-ca-nt8iuu
+% Desk   : EMC: European Mathematical Cup.
+% Item   : 4
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Sumber: EMC Junior 2022 | Tipe: fillinblank ===
+Find all positive integers $n$ for which there exist three positive divisors $a, b, c$ of $n$ such that $a > b > c$ and
+$$a^2 - b^2, \quad b^2 - c^2, \quad a^2 - c^2$$
+are also divisors of $n$.
+% Kunci: All positive integers $n$ divisible by $60$
+
+% === Soal 2 | Topik: aljabar | Sumber: EMC Junior 2022 | Tipe: fillinblank ===
+Find all pairs of positive real numbers $(x, y)$ such that $xy$ is an integer and
+$$x + y = \lfloor x^2 - y^2 \rfloor.$$
+Remark: For a real number $z$, we denote by $\lfloor z \rfloor$ the greatest integer not greater than $z$. Some examples are $\lfloor 17 \rfloor = 17$, $\lfloor 8.2 \rfloor = 8$ and $\lfloor -5.4 \rfloor = -6$.
+% Kunci: $(x, y) = (n+1, n)$ for every positive integer $n$
+
+% === Soal 3 | Topik: geometri | Sumber: EMC Junior 2022 | Tipe: fillinblank ===
+Let $ABC$ be an acute-angled triangle with $|BC| < |AC|$. Let $I$ be the incenter and $\tau$ the incircle of $ABC$, which touches $BC$ and $AC$ at points $D$ and $E$, respectively. The point $M$ is on $\tau$ such that $BM$ is parallel to $DE$ and $M$ and $B$ are on the same side of the angle bisector of $\angle BCA$. Let $F$ and $H$ be the intersections of $\tau$ with $BM$ and $CM$ different from $M$, respectively. Let $J$ be a point on the line $AC$ such that $JM$ is parallel to $EH$. Let $K$ be the intersection of $JF$ and $\tau$ different from $F$. Prove that the lines $ME$ and $KH$ are parallel.
+% Kunci: Proved that the lines $ME$ and $KH$ are parallel
+
+% === Soal 4 | Topik: kombinatorika | Sumber: EMC Junior 2022 | Tipe: fillinblank ===
+Let $X = \{1, 2, 3, \dots, 300\}$. A collection $\mathcal{F}$ of distinct (not necessarily non-empty) subsets of $X$ is lovely if for any three (not necessarily distinct) sets $A, B, C$ in $\mathcal{F}$, at most three out of the following eight sets are non-empty:
+$$A \cap B \cap C, \quad A \cap B \cap \overline{C}, \quad A \cap \overline{B} \cap C, \quad A \cap \overline{B} \cap \overline{C},$$
+$$ \overline{A} \cap B \cap C, \quad \overline{A} \cap B \cap \overline{C}, \quad \overline{A} \cap \overline{B} \cap C, \quad \overline{A} \cap \overline{B} \cap \overline{C},$$
+where $\overline{S}$ denotes the set of all elements of $X$ that are not in $S$. What is the greatest possible number of sets in a lovely collection?
+% Kunci: $8$

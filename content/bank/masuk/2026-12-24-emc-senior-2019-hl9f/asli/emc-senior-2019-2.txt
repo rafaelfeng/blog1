@@ -1,0 +1,3 @@
+% === Soal 2 | Topik: kombinatorika | Sumber: EMC Senior 2019 | Tipe: fillinblank ===
+Let $n$ be a positive integer. An $n \times n$ board consisting of $n^2$ cells, each being a unit square coloured either black or white, is called convex if for every black coloured cell, both the cell directly to the left of it (if it exists) and the cell directly above it (if it exists) are also coloured black. We define the beauty of a board as the number of pairs of its cells $(u, v)$ such that $u$ is black, $v$ is white and $u$ and $v$ are in the same row or column. Determine the maximum possible beauty of a convex $n \times n$ board.
+% Kunci: $\frac{n^3-n}{3}$

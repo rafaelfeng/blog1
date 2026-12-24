@@ -1,0 +1,28 @@
+% Judul  : European Mathematical Cup 2013 Senior Category
+% Bundle : EMC - European Mathematical Cup
+% Set ID : european-mathematical-cup-2013-senior-ca-5wobed
+% Desk   : EMC: European Mathematical Cup.
+% Item   : 4
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: EMC Senior 2013 | Tipe: mcq ===
+In each field of a table there is a real number. We call such $n \times n$ table silly if each entry equals the product of all the numbers in the neighbouring fields.
+(A) Find all $2 \times 2$ silly tables.
+(B) Find all $3 \times 3$ silly tables.
+% Kunci: all entries equal to $0$ or all entries equal to $1$ (both parts)
+
+% === Soal 2 | Topik: teori-bilangan | Sumber: EMC Senior 2013 | Tipe: fillinblank ===
+Palindrome is a sequence of digits which doesn't change if we reverse the order of its digits. Prove that a sequence $(x_n)_{n=0}^{\infty}$ defined as
+$$x_n = 2013 + 317n$$
+contains infinitely many numbers with their decimal expansions being palindromes.
+% Kunci: Proved that the sequence contains infinitely many palindromes
+
+% === Soal 3 | Topik: kombinatorika | Sumber: EMC Senior 2013 | Tipe: mcq ===
+We call a sequence of $n$ digits one or zero a code. Subsequence of a code is a palindrome if it is the same after we reverse the order of its digits. A palindrome is called nice if its digits occur consecutively in the code. (Code $(1101)$ contains $10$ palindromes, of which $6$ are nice.)
+(A) What is the least number of palindromes in a code?
+(B) What is the least number of nice palindromes in a code?
+% Kunci: a) $2^{m+1} - 2$ for $n = 2m$, $2^m + 2^{m+1} - 2$ for $n = 2m+1$; b) $1$ for $n = 1$, $2n - 2$ for $n \ge 2$
+
+% === Soal 4 | Topik: geometri | Sumber: EMC Senior 2013 | Tipe: fillinblank ===
+Given a triangle $ABC$ let $D$, $E$, $F$ be orthogonal projections from $A$, $B$, $C$ to the opposite sides respectively. Let $X$, $Y$, $Z$ denote midpoints of $AD$, $BE$, $CF$ respectively. Prove that perpendiculars from $D$ to $YZ$, from $E$ to $XZ$ and from $F$ to $XY$ are concurrent.
+% Kunci: Proved that the three perpendiculars are concurrent

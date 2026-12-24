@@ -1,0 +1,28 @@
+% Judul  : European Mathematical Cup 2022 Senior Category
+% Bundle : EMC - European Mathematical Cup
+% Set ID : european-mathematical-cup-2022-senior-ca-xsge5k
+% Desk   : EMC: European Mathematical Cup.
+% Item   : 4
+%====================================================================
+
+% === Soal 1 | Topik: kombinatorika | Sumber: EMC Senior 2022 | Tipe: fillinblank ===
+Let $n \ge 3$ be a positive integer. Alice and Bob are playing a game in which they take turns colouring the vertices of a regular $n$-gon. Alice plays the first move. Initially, no vertex is coloured. Both players start the game with $0$ points. On their turn, the player colours a vertex $V$ which hasn't been coloured and gains $k$ points, where $k$ is the number of neighbouring vertices of $V$ which have already been coloured. (Thus, $k$ is either $0$, $1$ or $2$.) The game ends when all vertices have been coloured, and the player with more points wins. If the players have the same number of points, no one wins. Determine all $n \ge 3$ for which Alice has a winning strategy, and all $n \ge 3$ for which Bob has a winning strategy.
+% Kunci: Alice has a winning strategy for odd $n$, Bob has a winning strategy for even $n$
+
+% === Soal 2 | Topik: teori-bilangan | Sumber: EMC Senior 2022 | Tipe: mcq ===
+We say a positive integer $n$ is lovely if there exist a positive integer $k$ and (not necessarily distinct) positive integers $d_1, d_2, \dots, d_k$ such that $n = d_1 d_2 \dots d_k$ and
+$$d_i^2 \mid n + d_i$$
+for all $i \in \{1, \dots, k\}$.
+(A) Are there infinitely many lovely numbers?
+(B) Does there exist a lovely number greater than $1$ which is a square of an integer?
+% Kunci: a) Yes, infinitely many; b) No, no such square exists
+
+% === Soal 3 | Topik: aljabar | Sumber: EMC Senior 2022 | Tipe: fillinblank ===
+Let $\mathbb{R}$ denote the set of all real numbers. Find all functions $f : \mathbb{R} \to \mathbb{R}$ such that
+$$f(x^3) + f(y)^3 + f(z)^3 = 3xyz$$
+for all $x, y, z \in \mathbb{R}$ such that $x + y + z = 0$.
+% Kunci: $f(x) = x$ for all $x$
+
+% === Soal 4 | Topik: geometri | Sumber: EMC Senior 2022 | Tipe: fillinblank ===
+Five points $A$, $B$, $C$, $D$ and $E$ lie on a circle $\tau$ clockwise in that order such that $AB$ is parallel to $CE$ and $\angle ABC > 90^{\circ}$. Let $k$ be a circle tangent to $AD$, $CE$ and $\tau$ such that the circles $k$ and $\tau$ touch on the arc $ED$ which doesn't contain $A$, $B$ and $C$. Let $F \ne A$ be the intersection of $\tau$ and the line tangent to $k$ passing through $A$ different from $AD$. Prove that there exists a circle tangent to $BD$, $BF$, $CE$ and $\tau$.
+% Kunci: Proved that such a circle exists

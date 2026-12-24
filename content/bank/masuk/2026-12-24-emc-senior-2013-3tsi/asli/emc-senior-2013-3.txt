@@ -1,0 +1,5 @@
+% === Soal 3 | Topik: kombinatorika | Sumber: EMC Senior 2013 | Tipe: mcq ===
+We call a sequence of $n$ digits one or zero a code. Subsequence of a code is a palindrome if it is the same after we reverse the order of its digits. A palindrome is called nice if its digits occur consecutively in the code. (Code $(1101)$ contains $10$ palindromes, of which $6$ are nice.)
+(A) What is the least number of palindromes in a code?
+(B) What is the least number of nice palindromes in a code?
+% Kunci: a) $2^{m+1} - 2$ for $n = 2m$, $2^m + 2^{m+1} - 2$ for $n = 2m+1$; b) $1$ for $n = 1$, $2n - 2$ for $n \ge 2$

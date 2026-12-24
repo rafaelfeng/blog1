@@ -1,0 +1,5 @@
+% === Soal 3 | Topik: teori-bilangan | Sumber: EMC Junior 2015 | Tipe: fillinblank ===
+Let $d(n)$ denote the number of positive divisors of $n$. For a positive integer $n$ we define $f(n)$ as
+$$f(n) = d(k_1) + d(k_2) + \dots + d(k_m),$$
+where $1 = k_1 < k_2 < \dots < k_m = n$ are all divisors of the number $n$. We call an integer $n > 1$ almost perfect if $f(n) = n$. Find all almost perfect numbers.
+% Kunci: $n \in \{3, 18, 36\}$

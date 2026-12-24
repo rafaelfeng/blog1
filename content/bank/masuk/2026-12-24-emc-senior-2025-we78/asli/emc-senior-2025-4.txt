@@ -1,0 +1,6 @@
+% === Soal 4 | Topik: aljabar | Sumber: EMC Senior 2025 | Tipe: fillinblank ===
+Determine all sequences of positive real numbers $a_1, a_2, a_3, \dots$, such that for each positive integer
+$n$ the following equality holds:
+$$a_n + \max(a_{n+1}, a_{n+2}) = \frac{1}{\min(a_n, a_{n+1})}.$$
+(Ivan Novak)
+% Kunci: $a_n = \frac{1}{\sqrt{2}}$ constant, and $3$-periodic $\left(\frac{1}{x} - x, x, x\right)$ with $x < \frac{1}{\sqrt{2}}$

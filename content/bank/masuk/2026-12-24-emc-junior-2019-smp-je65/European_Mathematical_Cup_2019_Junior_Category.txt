@@ -1,0 +1,33 @@
+% Judul  : European Mathematical Cup 2019 Junior Category
+% Bundle : EMC - European Mathematical Cup
+% Set ID : european-mathematical-cup-2019-junior-ca-k2kybt
+% Desk   : EMC: European Mathematical Cup.
+% Item   : 4
+%====================================================================
+
+% === Soal 1 | Topik: kombinatorika | Sumber: EMC Junior 2019 | Tipe: fillinblank ===
+Every positive integer is marked with a number from the set $\{0, 1, 2\}$, according to the following rule:
+
+if a positive integer $k$ is marked with $j$, then the integer $k + j$ is marked with $0$.
+
+Let $S$ denote the sum of marks of the first $2019$ positive integers. Determine the maximum possible value of $S$.
+% Kunci: $2021$
+
+% === Soal 2 | Topik: aljabar | Sumber: EMC Junior 2019 | Tipe: fillinblank ===
+Define a sequence $x_1, x_2, x_3, \dots$ such that $x_1 = \sqrt{2}$ and
+$$x_{n+1} = x_n + \frac{1}{x_n} \text{ for } n \in \mathbb{N}.$$
+Prove that the following inequality holds:
+$$\frac{x_1^2}{2x_1x_2 - 1} + \frac{x_2^2}{2x_2x_3 - 1} + \dots + \frac{x_{2018}^2}{2x_{2018}x_{2019} - 1} + \frac{x_{2019}^2}{2x_{2019}x_{2020} - 1} > \frac{2019^2}{x_{2019}^2 + \frac{1}{x_{2019}^2}}.$$
+% Kunci: Proved the stated inequality
+
+% === Soal 3 | Topik: geometri | Sumber: EMC Junior 2019 | Tipe: fillinblank ===
+Let $ABC$ be a triangle with circumcircle $\omega$. Let $l_B$ and $l_C$ be two lines through the points $B$ and $C$, respectively, such that $l_B \parallel l_C$. The second intersections of $l_B$ and $l_C$ with $\omega$ are $D$ and $E$, respectively. Assume that $D$ and $E$ are on the same side of $BC$ as $A$. Let $DA$ intersect $l_C$ at $F$ and let $EA$ intersect $l_B$ at $G$. If $O$, $O_1$ and $O_2$ are circumcenters of the triangles $ABC$, $ADG$ and $AEF$, respectively, and $P$ is the circumcenter of the triangle $OO_1O_2$, prove that $l_B \parallel OP \parallel l_C$.
+% Kunci: Proved that $l_B \parallel OP \parallel l_C$
+
+% === Soal 4 | Topik: teori-bilangan | Sumber: EMC Junior 2019 | Tipe: fillinblank ===
+Let $u$ be a positive rational number and $m$ be a positive integer. Define a sequence $q_1, q_2, q_3, \dots$ such that $q_1 = u$ and for $n \geqslant 2$:
+$$\text{if } q_{n-1} = \frac{a}{b} \text{ for some relatively prime positive integers } a \text{ and } b, \text{ then } q_n = \frac{a + mb}{b + 1}.$$
+Determine all positive integers $m$ such that the sequence $q_1, q_2, q_3, \dots$ is eventually periodic for any positive rational number $u$.
+
+Remark: A sequence $x_1, x_2, x_3, \dots$ is eventually periodic if there are positive integers $c$ and $t$ such that $x_n = x_{n+t}$ for all $n \geqslant c$.
+% Kunci: all odd positive integers $m$

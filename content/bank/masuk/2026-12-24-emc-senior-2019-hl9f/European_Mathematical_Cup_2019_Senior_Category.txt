@@ -1,0 +1,25 @@
+% Judul  : European Mathematical Cup 2019 Senior Category
+% Bundle : EMC - European Mathematical Cup
+% Set ID : european-mathematical-cup-2019-senior-ca-ywagqp
+% Desk   : EMC: European Mathematical Cup.
+% Item   : 4
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Sumber: EMC Senior 2019 | Tipe: fillinblank ===
+For positive integers $a$ and $b$, let $\gcd(a, b)$ denote their greatest common divisor. Determine all pairs of positive integers $(m, n)$ such that for any two positive integers $x$ and $y$ such that $x \mid m$ and $y \mid n$,
+\[\gcd(x + y, mn) > 1.\]
+% Kunci: No such pairs $(m, n)$ exist
+
+% === Soal 2 | Topik: kombinatorika | Sumber: EMC Senior 2019 | Tipe: fillinblank ===
+Let $n$ be a positive integer. An $n \times n$ board consisting of $n^2$ cells, each being a unit square coloured either black or white, is called convex if for every black coloured cell, both the cell directly to the left of it (if it exists) and the cell directly above it (if it exists) are also coloured black. We define the beauty of a board as the number of pairs of its cells $(u, v)$ such that $u$ is black, $v$ is white and $u$ and $v$ are in the same row or column. Determine the maximum possible beauty of a convex $n \times n$ board.
+% Kunci: $\frac{n^3-n}{3}$
+
+% === Soal 3 | Topik: geometri | Sumber: EMC Senior 2019 | Tipe: fillinblank ===
+In an acute triangle $ABC$ with $|AB| \ne |AC|$, let $I$ be the incenter and $O$ the circumcenter. The incircle is tangent to $BC$, $CA$ and $AB$ in $D$, $E$ and $F$ respectively. Prove that if the line parallel to $EF$ passing through $I$, the line parallel to $AO$ passing through $D$ and the altitude from $A$ are concurrent, then the point of concurrence is the orthocenter of the triangle $ABC$.
+% Kunci: Proved that the point of concurrence is the orthocenter of the triangle $ABC$
+
+% === Soal 4 | Topik: aljabar | Sumber: EMC Senior 2019 | Tipe: fillinblank ===
+Find all functions $f : \mathbb{R} \to \mathbb{R}$ such that
+\[f(x) + f(yf(x) + f(y)) = f(x + 2f(y)) + xy\]
+for all $x, y \in \mathbb{R}$.
+% Kunci: $f(x) = x + 1$

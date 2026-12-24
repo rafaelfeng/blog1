@@ -1,0 +1,8 @@
+% === Soal 1 | Topik: teori-bilangan | Sumber: EMC Senior 2023 | Tipe: fillinblank ===
+Determine all sets of real numbers $S$ such that:
+\begin{itemize}
+    \item $1$ is the smallest element of $S$,
+    \item for all $x, y \in S$ such that $x > y$,
+    $$\sqrt{x^2 - y^2} \in S.$$
+\end{itemize}
+% Kunci: $S = \{\sqrt{n} : n \in \mathbb{N}\}$ or $S = \{\sqrt{1}, \sqrt{2}, \dots, \sqrt{n}\}$ for some $n \in \mathbb{N}$

@@ -1,0 +1,26 @@
+% Judul  : European Mathematical Cup 2024 Junior Category
+% Bundle : EMC - European Mathematical Cup
+% Set ID : european-mathematical-cup-2024-junior-ca-6v5h3c
+% Desk   : EMC: European Mathematical Cup.
+% Item   : 4
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Sumber: EMC Junior 2024 | Tipe: fillinblank ===
+Wiske wrote a 2024-digit positive integer on the blackboard. In each round of the game she erases the last digit of the integer, let this digit be $d$, and writes down the sum of the remaining number and $2d$ in place of the old number. She repeats the same steps with the newly obtained number. After a certain number of rounds, Wiske found that the new number obtained was the same as the number in the last round and she stopped the game. What is the smallest possible 2024-digit integer that Wiske started with in this game?
+% Kunci: $10^{2023} + 4$
+
+% === Soal 2 | Topik: aljabar | Sumber: EMC Junior 2024 | Tipe: fillinblank ===
+Let $X$ be the largest possible value of the expression
+$$\min\{bc, 2 - a^2\} + \min\{ac, 2 - b^2\} + \min\{ab, 2 - c^2\},$$
+where $a$, $b$ and $c$ are positive real numbers. Similarly, let $Y$ be the smallest possible value of the expression
+$$\max\{a^2, 2 - bc\} + \max\{b^2, 2 - ac\} + \max\{c^2, 2 - ab\},$$
+where $a$, $b$ and $c$ are positive real numbers. Prove that $X = Y$.
+% Kunci: Proved that $X = Y$
+
+% === Soal 3 | Topik: geometri | Sumber: EMC Junior 2024 | Tipe: fillinblank ===
+Let $ABC$ be a triangle with incenter $I$ and incircle $\omega$. Let $\ell$ be the tangent to $\omega$ parallel to $BC$ and distinct from $BC$. Let $D$ be the intersection of $\ell$ and $AC$, and let $M$ be the midpoint of $ID$. Prove that $\angle AMD = \angle DBC$.
+% Kunci: Proved that $\angle AMD = \angle DBC$
+
+% === Soal 4 | Topik: kombinatorika | Sumber: EMC Junior 2024 | Tipe: fillinblank ===
+Let $\mathcal{F}$ be a family of (distinct) subsets of the set $\{1, 2, \dots, n\}$ such that for all $A, B \in \mathcal{F}$ we have that $A^c \cup B \in \mathcal{F}$, where $A^c$ is the set of all members of $\{1, 2, \dots, n\}$ that are not in $A$. Prove that every $k \in \{1, 2, \dots, n\}$ appears in at least half of the sets in $\mathcal{F}$.
+% Kunci: Proved that every $k$ appears in at least half of the sets in $\mathcal{F}$

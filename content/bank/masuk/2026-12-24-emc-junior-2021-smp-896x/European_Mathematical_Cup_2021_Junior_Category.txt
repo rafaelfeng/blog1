@@ -1,0 +1,26 @@
+% Judul  : European Mathematical Cup 2021 Junior Category
+% Bundle : EMC - European Mathematical Cup
+% Set ID : european-mathematical-cup-2021-junior-ca-9xz6gp
+% Desk   : EMC: European Mathematical Cup.
+% Item   : 4
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: EMC Junior 2021 | Tipe: fillinblank ===
+We say that a quadruple of nonnegative real numbers $(a, b, c, d)$ is balanced if
+\[a + b + c + d = a^2 + b^2 + c^2 + d^2.\]
+Find all positive real numbers $x$ such that
+\[(x - a)(x - b)(x - c)(x - d) \ge 0\]
+for every balanced quadruple $(a, b, c, d)$.
+% Kunci: $x \ge \frac{3}{2}$
+
+% === Soal 2 | Topik: geometri | Sumber: EMC Junior 2021 | Tipe: fillinblank ===
+Let $ABC$ be an acute-angled triangle such that $|AB| < |AC|$. Let $X$ and $Y$ be points on the minor arc $BC$ of the circumcircle of $ABC$ such that $|BX| = |XY| = |YC|$. Suppose that there exists a point $N$ on the segment $AY$ such that $|AB| = |AN| = |NC|$. Prove that the line $NC$ passes through the midpoint of the segment $AX$.
+% Kunci: Proved that the line $NC$ passes through the midpoint of the segment $AX$
+
+% === Soal 3 | Topik: teori-bilangan | Sumber: EMC Junior 2021 | Tipe: fillinblank ===
+Let $\ell$ be a positive integer. We say that a positive integer $k$ is nice if $k! + \ell$ is a square of an integer. Prove that for every positive integer $n \ge \ell$, the set $\{1, 2, \dots, n^2\}$ contains at most $n^2 - n + \ell$ nice integers.
+% Kunci: Proved that $\{1, 2, \dots, n^2\}$ contains at most $n^2 - n + \ell$ nice integers
+
+% === Soal 4 | Topik: kombinatorika | Sumber: EMC Junior 2021 | Tipe: fillinblank ===
+Let $n$ be a positive integer. Morgane has coloured the integers $1, 2, \dots, n$. Each of them is coloured in exactly one colour. It turned out that for all positive integers $a$ and $b$ such that $a < b$ and $a + b \le n$, at least two of the integers among $a$, $b$ and $a + b$ are of the same colour. Prove that there exists a colour that has been used for at least $2n/5$ integers.
+% Kunci: Proved that some colour is used at least $2n/5$ times

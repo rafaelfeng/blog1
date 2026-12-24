@@ -1,0 +1,12 @@
+% === Soal 4 | Topik: kombinatorika | Sumber: EMC Junior 2016 | Tipe: fillinblank ===
+We will call a pair of positive integers $(n, k)$ with $k > 1$ a lovely couple if there exists a table $n \times n$ consisting of ones and zeros with following properties:
+\begin{itemize}
+\item In every row there are exactly $k$ ones.
+\item For each two rows there is exactly one column such that on both intersections of that column with the mentioned rows, number one is written.
+\end{itemize}
+Solve the following subproblems:
+\begin{itemize}
+\item Let $d \ne 1$ be a divisor of $n$. Determine all remainders that $d$ can give when divided by $6$.
+\item Prove that there exist infinitely many lovely couples.
+\end{itemize}
+% Kunci: a) $1$ or $3$; b) Proved that infinitely many lovely couples exist

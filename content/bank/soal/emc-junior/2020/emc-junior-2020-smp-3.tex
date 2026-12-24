@@ -1,0 +1,38 @@
+% ---
+% id: emc-junior-2020-smp-3
+% status: tinjau
+% sumber:
+%   label: EMC Junior 2020 SMP/3
+%   kompetisi: EMC Junior
+%   tahun: 2020
+%   jenjang: SMP
+%   nomor: '3'
+%   negara: Europe
+%   bidang: ko
+%   atribusi: EMC Junior 2020 SMP
+%   asal: masuk/2026-12-24-emc-junior-2020-smp-9b3w/European_Mathematical_Cup_2020_Junior_Category.txt
+%   ditambahkan: '2026-12-24'
+% klasifikasi:
+%   bahasa: en
+% jawaban: all positive integers $n$ divisible by $4$ with $n > 4$
+% asli: content/bank/masuk/2026-12-24-emc-junior-2020-smp-9b3w/asli/emc-junior-2020-smp-3.txt
+% ---
+\begin{problem}
+Two types of tiles, depicted on the figure below, are given.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+\draw (0,0) grid (1,4);
+\draw (1,2) -- (2,2) -- (2,3) -- (1,3);
+\draw (1,0) -- (2,0) -- (2,1) -- (1,1);
+\node at (-1.5,2) {Tile F:};
+\begin{scope}[shift={(5,1)}]
+\draw (0,1) grid (2,2);
+\draw (1,0) grid (3,1);
+\end{scope}
+\node at (3.5,2) {Tile Z:};
+\end{tikzpicture}
+\end{center}
+
+Find all positive integers $n$ such that an $n \times n$ board consisting of $n^2$ unit squares can be covered without gaps with these two types of tiles (rotations and reflections are allowed) so that no two tiles overlap and no part of any tile covers an area outside the $n \times n$ board.
+\end{problem}

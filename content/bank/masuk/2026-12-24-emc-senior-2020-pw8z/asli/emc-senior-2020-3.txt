@@ -1,0 +1,7 @@
+% === Soal 3 | Topik: teori-bilangan | Sumber: EMC Senior 2020 | Tipe: fillinblank ===
+Let $p$ be a prime number. Troy and Abed are playing a game. Troy writes a positive integer $X$ on the board, and gives a sequence $(a_n)_{n \in \mathbb{N}}$ of positive integers to Abed. Abed now makes a sequence of moves. The $n$-th move is the following: replace $Y$ currently written on the board with either $Y + a_n$ or $Y \cdot a_n$. Abed wins if at some point the number on the board is a multiple of $p$. Determine whether Abed can win, regardless of Troy's choices, if
+\begin{itemize}
+\item $p = 10^9 + 7$;
+\item $p = 10^9 + 9$.
+\end{itemize}
+% Kunci: Abed cannot win in either case
