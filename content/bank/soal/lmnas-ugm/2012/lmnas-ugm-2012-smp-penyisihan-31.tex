@@ -1,0 +1,41 @@
+% ---
+% id: lmnas-ugm-2012-smp-penyisihan-31
+% status: tinjau
+% sumber:
+%   label: LMNas UGM 2012 SMP Penyisihan/31
+%   kompetisi: LMNas UGM
+%   tahun: 2012
+%   jenjang: SMP
+%   babak: Penyisihan
+%   nomor: '31'
+%   negara: Indonesia
+%   atribusi: LMNas UGM 2012 SMP Penyisihan
+%   asal: masuk/2026-12-24-lmnas-ugm-2012-smp-penyisihan-ekmk/tempel.tex
+%   ditambahkan: '2026-12-24'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-24-lmnas-ugm-2012-smp-penyisihan-ekmk/asli/lmnas-ugm-2012-smp-penyisihan-31.txt
+% ---
+\begin{problem}
+Pada gambar di samping, jika $AB=AC$, $\angle BAD=25^\circ$ dan $AE=AD$, maka $\angle CDE=\cdots$
+\begin{center}
+\begin{tikzpicture}[scale=1]
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (6,0);
+ \coordinate (A) at (3,{3*tan(40)});
+ \pgfmathsetmacro{\xD}{3 - 3*tan(40)/tan(65)}
+ \coordinate (D) at (\xD,0);
+ \pgfmathsetmacro{\tE}{(3*tan(40)/sin(65))/(3/cos(40))}
+ \coordinate (E) at ($(A)!\tE!(C)$);
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (A) -- (D) -- (E);
+ \pic[draw, angle radius=0.85cm, angle eccentricity=1.35, "$25^\circ$"] {angle=B--A--D};
+ \node[above] at (A) {$A$};
+ \node[below left] at (B) {$B$};
+ \node[below] at (D) {$D$};
+ \node[below right] at (C) {$C$};
+ \node[above right] at (E) {$E$};
+\end{tikzpicture}
+\end{center}
+\choices{$7,5^\circ$}{$10^\circ$}{$12,5^\circ$}{$15^\circ$}{$17,5^\circ$}
+\end{problem}
