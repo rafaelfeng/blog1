@@ -9,6 +9,7 @@ const vm = require('vm');
 const Impor = require('../lib/impor-tex');
 const Tex = require('../lib/tex');
 const Tikz = require('../lib/tikzjax');
+const Inti = require('../lib/inti-tikz');
 const akar = path.join(__dirname, '..', '..');
 const baca = (f) => fs.readFileSync(path.join(akar, f), 'utf8');
 
@@ -90,10 +91,24 @@ test('names that a picture sets itself are not replaced by commands of the file'
   assert.match(soal[0].isi, /mathbb\{R\}/);
   assert.match(soal[0].isi, /\\def\\w\{3\}\\pgfmathsetmacro\{\\R\}\{2\}\\draw \(0,0\) circle \(\\R\)/);
 });
+test('GeoGebra colors that are not defined in the copied code are added', () => {
+  const t = Tikz.tag('\\draw[color=cqcqcq,fill=ududff] (0,0) circle(1);', '', true);
+  assert.match(t, /definecolor\{cqcqcq\}\{HTML\}\{C0C0C0\}/);
+  assert.match(t, /definecolor\{ududff\}\{HTML\}\{4D4DFF\}/);
+});
+test('an uploaded picture travels behind the text; a file name only is replaced once it is chosen', () => {
+  const G = gambar(), data = 'data:image/png;base64,iVBORw0KGgo=', teks = 'Lihat \\includegraphics[width=0.5\\textwidth]{foto-abc1}', simpan = `${teks}\n%%GAMBAR ${JSON.stringify({ 'foto-abc1': data })}`;
+  assert.equal(G.buka(simpan), teks);
+  assert.match(G.render(teks), /<img alt="Gambar soal" src="data:image\/png;base64,iVBORw0KGgo=" style="width:50%">/);
+  assert.equal(G.kemas(teks), simpan);
+  const H = gambar();
+  assert.doesNotMatch(H.render(`${teks}\n%%GAMBAR ${JSON.stringify({ 'foto-abc1': 'data:image/svg+xml,<svg onload=x>' })}`), /<img/);
+  assert.equal(G.ganti('\\includegraphics[scale=2]{a b.png} \\includegraphics{c.png}', 'a b.png', 'foto-1'), '\\includegraphics[scale=2]{foto-1} \\includegraphics{c.png}');
+});
 test('the folders of the picture compilers carry the installed version', () => {
   const v = (n) => JSON.parse(baca(`node_modules/${n}/package.json`)).version;
-  for (const f of ['scripts/lib/tikzjax.js', 'src/assets/js/aman.js']) assert.ok(baca(f).includes(`vendor/tikzjax-${v('@drgrice1/tikzjax')}/`), f);
-  assert.ok(baca('src/assets/asymptote/pekerja.js').includes(`vendor/asymptote-${v('asymptote-web')}/`));
+  for (const f of ['scripts/lib/tikzjax.js', 'src/assets/js/aman.js']) assert.ok(baca(f).includes(`vendor/tikzjax-${v('@drgrice1/tikzjax')}.${Inti.REVISI}/`), f);
+  assert.ok(baca('src/assets/asymptote/pekerja.js').includes(`vendor/asymptote-${v('asymptote-web')}.${Inti.REVISI}/`));
 });
 
 test('the package asymptote-web is the tested version and has the line that pekerja.js replaces', () => {

@@ -651,18 +651,19 @@ async function main() {
   });
   // TikZ in the browser (editor preview; pages built without LaTeX): loader + TikZJax itself
   fs.copyFileSync(path.join(__dirname, 'lib', 'tikzjax.js'), path.join(DIST, 'assets', 'js', 'tikzjax-loader.js'));
-  fs.cpSync(path.join(ROOT, 'node_modules', '@drgrice1', 'tikzjax', 'dist'), path.join(DIST, 'assets', 'vendor', `tikzjax-${versiPaket('@drgrice1/tikzjax')}`), {
-    recursive: true, filter: (f) => !f.endsWith('.map'),
-  });
+  const IntiTikz = require('./lib/inti-tikz');
+  IntiTikz.buat(path.join(ROOT, 'node_modules', '@drgrice1', 'tikzjax', 'dist'), path.join(DIST, 'assets', 'vendor', `tikzjax-${versiPaket('@drgrice1/tikzjax')}.${IntiTikz.REVISI}`));
   fs.mkdirSync(path.join(DIST, 'assets', 'vendor'), { recursive: true });
   fs.copyFileSync(path.join(__dirname, 'lib', 'impor-tex.js'), path.join(DIST, 'assets', 'js', 'impor-tex.js'));
-  // Asymptote as WebAssembly (LGPL-3.0) for pictures in contests and quizzes. Stored compressed: the
-  // program is 33 MB, and Cloudflare Pages takes files up to 25 MB. src/assets/asymptote/pekerja.js unpacks it.
+  // Asymptote as WebAssembly (LGPL-3.0) for pictures in contests and quizzes, without its notes for a
+  // debugger (33 MB become 4 MB), compressed and in parts. src/assets/asymptote/pekerja.js unpacks it.
   {
-    const dari = path.join(ROOT, 'node_modules', 'asymptote-web', 'dist'), ke = path.join(DIST, 'assets', 'vendor', `asymptote-${versiPaket('asymptote-web')}`);
+    const dari = path.join(ROOT, 'node_modules', 'asymptote-web', 'dist'), ke = path.join(DIST, 'assets', 'vendor', `asymptote-${versiPaket('asymptote-web')}.${IntiTikz.REVISI}`);
     fs.mkdirSync(ke, { recursive: true });
     for (const f of ['asymptote.js', 'asymptote-web.js', 'utils.js']) fs.copyFileSync(path.join(dari, f), path.join(ke, f));
-    for (const f of ['asymptote.wasm', 'asy.data']) fs.writeFileSync(path.join(ke, `${f}.gz`), require('zlib').gzipSync(fs.readFileSync(path.join(dari, f)), { level: 9 }));
+    const wasm = IntiTikz.tanpaCatatan(fs.readFileSync(path.join(dari, 'asymptote.wasm'))), data = fs.readFileSync(path.join(dari, 'asy.data'));
+    const peta = Object.assign(IntiTikz.potong(ke, 'inti', require('zlib').gzipSync(Buffer.concat([wasm, data]), { level: 9, memLevel: 9 })), { wasm: wasm.length });
+    fs.writeFileSync(path.join(ke, 'peta.js'), `export default ${JSON.stringify(peta)};\n`);
   }
   fs.copyFileSync(path.join(ROOT, 'node_modules', 'js-yaml', 'dist', 'browser', 'js-yaml.umd.min.js'), path.join(DIST, 'assets', 'vendor', 'js-yaml.min.js'));
   // html-to-image (MIT): print pages are drawn as images

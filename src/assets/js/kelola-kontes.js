@@ -462,6 +462,7 @@
     return rpc('kelola_kontes_isi', { slug: slug || asal }).then(function (k) {
       if (!k) throw { teks: 'Kontes ini tidak ditemukan.' };
       var d = Object.assign(baru(), k.naskah);
+      d.a.concat(d.b).forEach(function (q) { q.isi = G.buka(q.isi); q.bahas = G.buka(q.bahas); });
       if (slug) { formulir(k, d); return; }
       var b = baru();
       Object.assign(d, { nama: (d.nama + ' (salinan)').slice(0, 100), mulai: b.mulai, selesai: b.selesai, hasil: b.hasil });
@@ -503,7 +504,8 @@
             baca_.className = 'ka-terbaca' + (b.jenis === 'teks' ? ' no' : '');
             baca_.textContent = !b.jenis ? '' : b.jenis !== 'teks' ? 'Terbaca: ' + b.teks : b.teks ? 'Ini terbaca sebagai teks, bukan angka. Peserta harus menulisnya persis sama.' : 'Tidak terbaca. Tulis angka eksak atau pilihan A sampai E.';
           }
-          var isi = masukan('Soal (LaTeX, gambar dengan TikZ atau Asymptote)', q, 'isi', { rows: 5, spellcheck: 'false', 'data-isi': huruf + (i + 1) });
+          var isi = masukan('Soal (LaTeX, gambar dengan TikZ, Asymptote, atau berkas PNG dan JPG)', q, 'isi', { rows: 5, spellcheck: 'false', 'data-isi': huruf + (i + 1) });
+          var bahas = masukan('Pembahasan (LaTeX), tampil setelah hasil diumumkan', q, 'bahas', { rows: 5, spellcheck: 'false' });
           isi.addEventListener('input', function () { clearTimeout(jeda); jeda = setTimeout(segar, 300); });
           var jawab = huruf === 'A' ? masukan('Jawaban', q, 'jawaban', { type: 'text', maxlength: 80, autocomplete: 'off', 'data-jawaban': i + 1 }) : null;
           if (jawab) { jawab.appendChild(baca_); jawab.addEventListener('input', terbaca); terbaca(); }
@@ -513,8 +515,8 @@
             el('p', [el('strong', 'Soal ' + (awal + i + 1)),
               i > 0 && tombol('Naik', geser_(-1), true), i < daftarSoal.length - 1 && tombol('Turun', geser_(1), true),
               !terkunci && tombol('Hapus', function () { if (q.isi && !tanyaDulu(this, 'Yakin hapus?')) return; daftarSoal.splice(i, 1); ubah(); gambarSemua(); }, true)], { 'class': 'kk-kepala' }),
-            el('div', [isi, lihat], { 'class': 'kk-dua' }), jawab,
-            el('details', [el('summary', 'Pembahasan' + (q.bahas ? '' : ' (belum ada)')), masukan('Pembahasan (LaTeX), tampil setelah hasil diumumkan', q, 'bahas', { rows: 5, spellcheck: 'false' })]),
+            el('div', [el('div', [isi, G.alatFoto(isi.masukan, lihat)]), lihat], { 'class': 'kk-dua' }), jawab,
+            el('details', [el('summary', 'Pembahasan' + (q.bahas ? '' : ' (belum ada)')), bahas, G.alatFoto(bahas.masukan)]),
           ]);
         }));
         if (!daftarSoal.length) ol.replaceChildren(el('li', el('p', 'Belum ada soal di bagian ini.', { 'class': 'muted' })));
@@ -568,7 +570,7 @@
       ['emas', 'perak', 'perunggu'].forEach(function (n) { if (d.medali[n] !== '' && d.medali[n] != null) md[n] = Number(d.medali[n]); });
       if ((md.emas != null && md.perak != null && md.emas < md.perak) || (md.perak != null && md.perunggu != null && md.perak < md.perunggu)) s_(4, 'Batas nilai emas harus paling tinggi, lalu perak, lalu perunggu.');
       return { salah: salah, p: { slug: slug, terbit: untukTerbit, nama: d.nama, deskripsi: d.deskripsi, jenjang: d.jenjang, penyelenggara: d.penyelenggara, sertifikat: !!d.sertifikat, mulai: m, selesai: s, hasil: h, durasi: Number(d.durasi) || 0, unggah: Number(d.unggah) || 0,
-        medali: Object.keys(md).length ? md : null, aturan: String(d.aturan).split('\n').map(function (t) { return t.trim(); }).filter(Boolean), naskah: d, soal: soal } };
+        medali: Object.keys(md).length ? md : null, aturan: String(d.aturan).split('\n').map(function (t) { return t.trim(); }).filter(Boolean), naskah: denganFoto(d), soal: soal } };
     }
     var tanda = el('span', terbit ? 'Sudah terbit' : ada ? 'Draf' : 'Belum disimpan', { 'class': 'muted', role: 'status' });
     function keadaanSimpan(t) { tanda.textContent = t; }
@@ -577,8 +579,16 @@
         var b = ev.currentTarget, semua = [].concat.apply([], d.a.concat(d.b).map(function (q) { return [q.isi, q.bahas]; }));
         b.disabled = true;
         // the pictures first: participants get them finished
-        G.siapkan(semua, function (n, dari) { keadaanSimpan('Menggambar ' + n + ' dari ' + dari + ' gambar…'); }).then(function (r) { b.disabled = false; lanjutSimpan(untukTerbit, b, r.putus && G.kurang(semua)); });
+        // a draft does not wait longer than 8 seconds for them; publishing does
+        var selesai = false, jam = untukTerbit ? 0 : setTimeout(function () { maju({ putus: false }); }, 8000);
+        function maju(r) { if (selesai) return; selesai = true; clearTimeout(jam); b.disabled = false; lanjutSimpan(untukTerbit, b, r.putus && G.kurang(semua)); }
+        G.siapkan(semua, function (n, dari) { if (!selesai) keadaanSimpan('Menggambar ' + n + ' dari ' + dari + ' gambar…'); }).then(maju);
       };
+    }
+    // the source keeps the uploaded pictures, so the form can be opened in another browser
+    function denganFoto(d) {
+      function satu(q) { return Object.assign({}, q, { isi: G.kemas(q.isi, [], true), bahas: G.kemas(q.bahas, [], true) }); }
+      return Object.assign({}, d, { a: d.a.map(satu), b: d.b.map(satu) });
     }
     function lanjutSimpan(untukTerbit, b, kurang) {
       var x = susun(untukTerbit);

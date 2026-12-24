@@ -170,6 +170,11 @@ html { scroll-padding-top: 88px; }
 .math-display { overflow-x: auto; overflow-y: hidden; margin: 8px 0; }
 .tikz-figure, .img-figure, .tex-figure { margin: 12px auto; text-align: center; }
 .tikz-figure svg { max-width: 100%; height: auto; }
+.tikz-browser { margin: 12px auto; text-align: center; }
+.gambar-tex img { display: inline-block; max-width: 100%; max-height: 460px; height: auto; object-fit: contain; }
+.gambar-gagal { display: grid; gap: 8px; justify-items: center; padding: 12px; color: #8F2F2F; }
+.gambar-gagal p { margin: 0; font-weight: 400; white-space: pre-wrap; overflow-wrap: anywhere; }
+.gambar-tombol { display: flex; flex-wrap: wrap; gap: 8px; }
 .img-figure img { max-width: 100%; }
 figcaption { font-size: .88rem; color: #3f3f3f; margin-top: 4px; }
 .tikz-missing, .img-missing, .tex-error { color: var(--c-oxblood); font-weight: 700; }
