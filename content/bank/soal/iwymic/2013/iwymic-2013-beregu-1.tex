@@ -18,4 +18,35 @@
 % ---
 \begin{problem}
 Each of the numbers $0$, $1$, $2$, $3$, $4$, $5$, $6$, $7$, $8$ and $9$ is to be put into a different circle in the diagram below. Consecutive numbers may not be put into two circles connected directly by a line segment. The sum of the numbers in the circles on the perimeter of each rectangle is equal to the number indicated inside. On the diagram provided for you to record your answer, put the numbers into the circles.
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+% Define coordinates for the 10 circles
+\coordinate (L)  at (0, 1);
+\coordinate (T1) at (1, 2);
+\coordinate (T2) at (2, 2);
+\coordinate (T3) at (3, 2);
+\coordinate (M1) at (1, 1);
+\coordinate (M2) at (2, 1);
+\coordinate (R)  at (3, 1);
+\coordinate (B1) at (1, 0);
+\coordinate (B2) at (2, 0);
+\coordinate (B3) at (3, 0);
+
+% Draw connecting line segments
+\draw (L) -- (T1) -- (T2) -- (T3) -- (R) -- (B3) -- (B2) -- (B1) -- (L);
+\draw (T1) -- (M1) -- (B1);
+\draw (T2) -- (M2) -- (B2);
+\draw (M1) -- (M2);
+
+% Draw white-filled circles on top of the lines
+\foreach \p in {L, T1, T2, T3, M1, M2, R, B1, B2, B3} {
+\filldraw[fill=white, draw=black] (\p) circle (0.25);
+}
+
+% Place the target sums inside the rectangles
+\node at (1.5, 1.5) {$10$};
+\node at (1.5, 0.5) {$14$};
+\node at (2.5, 1.0) {$37$};
+\end{tikzpicture}
+\end{center}
 \end{problem}
