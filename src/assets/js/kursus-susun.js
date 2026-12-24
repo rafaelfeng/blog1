@@ -14,10 +14,10 @@
   function lupa() { try { localStorage.removeItem(SIMPAN); } catch (e) {} }
   var kabar = el('span', '', { 'class': 'muted', role: 'status' }), daftar = el('ol', null, { 'class': 'ks-susun' }), jumlah = el('strong');
 
-  function area(label, nilai, rows, ubah, ket) {
+  function area(label, nilai, rows, ubah, ket, lihat) {
     var x = A.isian(label, { rows: rows, maxlength: 8000, nilai: nilai, spellcheck: 'false' }, ket);
     x.masukan.addEventListener('input', function () { ubah(x.masukan.value); ingat(); });
-    return x;
+    return lihat ? el('div', [x, G.alatFoto(x.masukan, lihat)]) : x;
   }
   // the text as pupils will see it, a moment after typing stops
   function pratinjau(ambil) {
@@ -46,7 +46,7 @@
       x.appendChild(el('div', [K.isiSoal({ bank: b.bank }), el('p', [el('a', 'Lihat soal dan pembahasannya di bank soal', { href: K.ROOT + 'bank/' + b.bank + '/index.html', target: '_blank' })], { 'class': 'muted' })], { 'class': 'ks-pratinjau' }));
     }
     var lihat = pratinjau(function () { return b.isi; });
-    A.tambah(x, [area(b.bank ? 'Tambahan sebelum soal (boleh kosong)' : 'Soal', b.isi, b.bank ? 2 : 4, function (v) { b.isi = v; lihat.segar(); }, b.bank ? '' : 'Rumus ditulis dengan LaTeX di antara tanda $, misalnya $x^2+1$. Gambar bisa memakai TikZ atau Asymptote.'), lihat]);
+    A.tambah(x, [area(b.bank ? 'Tambahan sebelum soal (boleh kosong)' : 'Soal', b.isi, b.bank ? 2 : 4, function (v) { b.isi = v; lihat.segar(); }, b.bank ? '' : 'Rumus ditulis dengan LaTeX di antara tanda $, misalnya $x^2+1$. Gambar bisa memakai TikZ, Asymptote, atau berkas PNG dan JPG.', lihat), lihat]);
 
     if (b.jenis === 'pilihan' || b.jenis === 'ganda') {
       var satu = b.jenis === 'pilihan';
@@ -68,7 +68,7 @@
       kunci.masukan.addEventListener('input', function () { b.kunci = kunci.masukan.value; segar(); ingat(); });
       x.appendChild(kunci);
     }
-    var bahas = pratinjau(function () { return b.bahas; }), d = el('details', [el('summary', 'Pembahasan' + (b.bahas ? '' : ' (boleh kosong)')), area('Dibaca murid setelah nilainya keluar dan tugas ditutup', b.bahas, 4, function (v) { b.bahas = v; bahas.segar(); }), bahas]);
+    var bahas = pratinjau(function () { return b.bahas; }), d = el('details', [el('summary', 'Pembahasan' + (b.bahas ? '' : ' (boleh kosong)')), area('Dibaca murid setelah nilainya keluar dan tugas ditutup', b.bahas, 4, function (v) { b.bahas = v; bahas.segar(); }, '', bahas), bahas]);
     x.appendChild(d);
     return x;
   }
@@ -182,13 +182,23 @@
         return { jenis: b.jenis, isi: G.kemas(b.isi, /^(pilihan|ganda)$/.test(b.jenis) ? b.opsi : []), bank: b.bank, opsi: b.opsi, poin: b.poin, salah: b.jenis === 'uraian' ? 0 : b.salah || 0, kunci: String(b.kunci).trim(), kanon: b.jenis === 'singkat' ? window.KontesLib.kanon(b.kunci) : '', bahas: G.kemas(b.bahas) };
       }) };
       sedang = sedang.then(function () {
-      if (nomor) p.no = nomor;
-      return K.rpc('kursus_tugas_simpan', { kode: kode, p: p }).then(function (n) {
-        tersimpan = naskah; if (JSON.stringify(t) === naskah) lupa();
-        if (!nomor) { nomor = n; SIMPAN = 'pb.susun.' + kode + '.' + n; history.replaceState(null, '', '?k=' + kode + '&t=' + n); }
-        kabar.textContent = tanpa ? 'Tersimpan. Gambarnya menyusul sendiri, biarkan halaman ini terbuka.' : 'Tersimpan.'; A.bilang(t.tampil ? 'Tugas tersimpan dan terlihat oleh murid.' : 'Tugas tersimpan, masih tersembunyi dari murid.', 'ok');
-      }).catch(A.gagal).then(function () { kirim.disabled = false; });
+        if (nomor) p.no = nomor;
+        return K.rpc('kursus_tugas_simpan', { kode: kode, p: p }).then(function (n) {
+          tersimpan = naskah; if (JSON.stringify(t) === naskah) lupa();
+          if (!nomor) { nomor = n; SIMPAN = 'pb.susun.' + kode + '.' + n; history.replaceState(null, '', '?k=' + kode + '&t=' + n); }
+          kabar.textContent = tanpa ? 'Tersimpan. Gambarnya menyusul sendiri, biarkan halaman ini terbuka.' : 'Tersimpan.'; A.bilang(t.tampil ? 'Tugas tersimpan dan terlihat oleh murid.' : 'Tugas tersimpan, masih tersembunyi dari murid.', 'ok');
+          return utuh(p);
+        }).catch(A.gagal).then(function () { kirim.disabled = false; });
       });
+    }
+    // An older supabase/kursus.sql cuts long texts off without a word. Drawings are then made again
+    // from their code, but an uploaded picture would be lost, so look at what the server has.
+    function utuh(p) {
+      if (!p.butir.some(function (b) { return /"foto-/.test(b.isi + b.bahas); })) return;
+      return K.rpc('kursus_tugas_guru', { nomor: nomor }).then(function (d) {
+        if (d.butir.every(function (b, i) { return !p.butir[i] || (b.isi.length >= p.butir[i].isi.trim().length && b.bahas.length >= p.butir[i].bahas.trim().length); })) return;
+        kabar.textContent = 'Teks tersimpan, tetapi gambar yang diunggah terpotong oleh server. Jalankan supabase/kursus.sql yang terbaru, lalu simpan lagi.'; A.bilang(kabar.textContent, 'no');
+      }, function () {});
     }
     akar.replaceChildren(el('h1', nomor ? 'Ubah tugas' : 'Tugas baru'), f); K.remah([el('a', namaKelas || 'Kelas', { href: 'ruang.html?k=' + kode + '#tugas' }), ' / ' + (nomor ? 'Ubah tugas' : 'Tugas baru')]); gambar();
   }

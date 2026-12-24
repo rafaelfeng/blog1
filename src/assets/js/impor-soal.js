@@ -43,7 +43,13 @@
       var x = el('li', [el('div', [el('label', [cek, el('strong', 'Soal ' + s.no)]), jenis, kunci], { 'class': 'is-atas' }), isi]);
       x.tata = tata;
       // drawn when it comes into view: a problem book can hold hundreds
-      x.lukis = function () {
+      // \includegraphics{a.png}: the file is chosen in the preview (gambar-tex.js)
+      isi.addEventListener('gambar-foto', function (ev) {
+        function g(t) { return G.ganti(t, ev.detail.nama, ev.detail.k); }
+        s.isi = g(s.isi); s.bahas = g(s.bahas); s.opsi = s.opsi.map(g); isi.replaceChildren(); lukisIsi();
+      });
+      x.lukis = lukisIsi;
+      function lukisIsi() {
         x.lukis = null;
         isi.appendChild(A.html(aman(denganOpsi(s))));
         if (s.bahas) isi.appendChild(el('details', [el('summary', 'Pembahasan')], { ontoggle: function () { if (this.childNodes.length === 1) this.appendChild(A.html(aman(s.bahas))); } }));
