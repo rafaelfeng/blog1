@@ -1,0 +1,34 @@
+% ---
+% id: ahsme-1977-30
+% status: tinjau
+% sumber:
+%   label: AHSME 1977/30
+%   kompetisi: AHSME
+%   tahun: 1977
+%   nomor: '30'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1977_AHSME_Problems/Problem_30
+%   atribusi: AHSME 1977
+%   asal: masuk/2026-12-24-ahsme-1977-5sqj/AHSME_1977.txt
+%   ditambahkan: '2026-12-24'
+% jawaban: A
+% asli: content/bank/masuk/2026-12-24-ahsme-1977-5sqj/asli/ahsme-1977-30.txt
+% ---
+\begin{problem}
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\foreach \k in {0,...,8} { \draw ({2*cos(90+40*\k)},{2*sin(90+40*\k)})--({2*cos(90+40*\k+40)},{2*sin(90+40*\k+40)}); }
+\draw ({2*cos(90)},{2*sin(90)})--({2*cos(170)},{2*sin(170)});
+\draw ({2*cos(90)},{2*sin(90)})--({2*cos(250)},{2*sin(250)});
+\node[above left] at (-0.73,2.0) {$a$};
+\node[above left] at (-1.18,1.4) {$b$};
+\node[left] at (-0.55,0.15) {$d$};
+\end{tikzpicture}
+\end{center}
+
+Jika $a,b$, dan $d$ berturut-turut adalah panjang sisi, diagonal terpendek, dan diagonal terpanjang
+dari nonagon beraturan (lihat gambar di samping), maka
+
+\choices{$d=a+b$}{$d^2=a^2+b^2$}{$d^2=a^2+ab+b^2$}{$b=\frac{a+d}{2}$}{$b^2=ad$}
+\end{problem}

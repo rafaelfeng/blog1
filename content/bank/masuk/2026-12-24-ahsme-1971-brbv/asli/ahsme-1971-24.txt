@@ -1,0 +1,23 @@
+% === Soal 24 | Topik: aljabar | Sumber: AHSME 1971 | Tipe: mcq ===
+Segitiga Pascal adalah susunan bilangan-bilangan asli(Lihat gambar), dengan baris pertama adalah $1$, baris kedua adalah dua $1$,
+setiap baris diawali dan diakhiri dengan $1$, dan bilangan $k^\text{th}$ dalam sebarang baris ketika bukan $1$, adalah jumlah dari bilangan $k^\text{th} $
+dan bilangan $(k-1)^\text{th}$ dalam baris tepat sebelumnya. Hasil bagi dari banyaknya bilangan dalam $n$ baris pertama
+yang bukan $1$ dan banyaknya $1$ adalah
+
+% \begin{tikzpicture}[scale=1.0]
+% \node at (0,0) {1};
+% \node at (-0.5,-0.7) {1}; \node at (0.5,-0.7) {1};
+% \node at (-1,-1.4) {1}; \node at (0,-1.4) {2}; \node at (1,-1.4) {1};
+% \node at (-1.5,-2.1) {1}; \node at (-0.5,-2.1) {3}; \node at (0.5,-2.1) {3}; \node at (1.5,-2.1) {1};
+% \node at (-2,-2.8) {1}; \node at (-1,-2.8) {4}; \node at (0,-2.8) {6}; \node at (1,-2.8) {4}; \node at (2,-2.8) {1};
+% \node at (-2.5,-3.5) {1}; \node at (-1.5,-3.5) {5}; \node at (-0.5,-3.5) {10}; \node at (0.5,-3.5) {10}; \node at (1.5,-3.5) {5}; \node at (2.5,-3.5) {1};
+% \end{tikzpicture}
+(A) $\dfrac{n^2-n}{2n-1}$
+(B) $\dfrac{n^2-n}{4n-2}$
+(C) $\dfrac{n^2-2n}{2n-1}$
+(D) $\frac{n^2-3n+2}{4n-2}$
+(E) $\text{Bukan salah satu dari ini}$
+% images: /uploads/diagrams/d7ab5d2b2d2a9d4f9875681e3895a78f.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 24](https://artofproblemsolving.com/wiki/index.php?title=1971_AHSME_Problems/Problem_24)

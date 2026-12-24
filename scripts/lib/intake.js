@@ -83,6 +83,11 @@
     RR: '\\mathbb{R}', NN: '\\mathbb{N}', ZZ: '\\mathbb{Z}', QQ: '\\mathbb{Q}', CC: '\\mathbb{C}',
     leq: '\\le', geq: '\\ge', leqslant: '\\le', geqslant: '\\ge', neq: '\\ne',
   };
+  function knownMacros() {
+    var out = {};
+    Object.keys(KNOWN).forEach(function (k) { out[k] = { n: 0, body: KNOWN[k] }; });
+    return out;
+  }
   function expandMacros(s, macros) {
     var names = Object.keys(macros).sort(function (a, b) { return b.length - a.length; });
     for (var pass = 0; pass < 3; pass++) {
@@ -290,6 +295,135 @@
     if (!m) return { statement: chunk.trim(), solution: '' };
     var at = m.index - 1 < 0 ? 0 : m.index - 1;
     return { statement: chunk.slice(0, at).trim(), solution: chunk.slice(at + m[0].length - 1).trim() };
+  }
+
+  // ------------------------------------------------------------------ bundle files ("% === Soal 7 | ... ===")
+  // One paper per file, everything about a problem in comment lines:
+  //   % Judul  : AHSME 1983                                 header of the file (also Bundle, Item, ...)
+  //   % === Soal 4 | Topik: geometri | Sumber: AHSME 1983 | Tipe: mcq ===
+  //   statement, then "% \\begin{tikzpicture}" ... "% \\end{tikzpicture}" for its picture
+  //   (A) ... to (E) ...
+  //   % images: /uploads/...png                             the original picture; the TikZ replaces it
+  //   % Kunci: D
+  //   % --- solution ---
+  //   Pembahasan lengkap: [AoPS Problem 4](https://...)     a link only: goes to sumber.diskusi
+  var BUNDLE_HEAD = /^[ \t]*%[ \t]*={2,}[ \t]*Soal[ \t]+([A-Z]?\d+)\b[ \t]*(.*?)[ \t]*={2,}[ \t]*$/i;
+  var BUNDLE_META = /^[ \t]*%[ \t]*(Judul|Bundle|Set ID|Desk|Sumber|Item)[ \t]*:[ \t]*(.*?)[ \t]*$/i;
+  // topic names of these files -> bidang in taksonomi.yml
+  var BUNDLE_TOPIK = { aljabar: 'al', algebra: 'al', kombinatorika: 'ko', combinatorics: 'ko', geometri: 'ge', geometry: 'ge', 'teori-bilangan': 'tb', 'number-theory': 'tb' };
+  // -> [{ nomor, topik, sumber, tipe, judul, item, head, lines }], or null when the text is no bundle
+  function bundleBlocks(text) {
+    var blocks = [], cur = null, file = {};
+    String(text || '').replace(/^\ufeff/, '').replace(/\r\n?/g, '\n').split('\n').forEach(function (l) {
+      var m = BUNDLE_HEAD.exec(l);
+      if (m) {
+        var f = {};
+        m[2].split('|').forEach(function (x) { var i = x.indexOf(':'); if (i > 0) f[x.slice(0, i).trim().toLowerCase()] = x.slice(i + 1).trim(); });
+        cur = { nomor: m[1].toUpperCase(), topik: f.topik || '', sumber: f.sumber || file.judul || '', tipe: f.tipe || '', judul: file.judul || '', item: Number(file.item) || 0, head: l, lines: [] };
+        blocks.push(cur);
+        return;
+      }
+      var h = BUNDLE_META.exec(l);
+      if (h) {
+        // "% Judul" starts the next file of a paste with several files
+        if (/^judul$/i.test(h[1])) { file = {}; cur = null; }
+        file[h[1].toLowerCase()] = h[2];
+      } else if (cur) cur.lines.push(l);
+    });
+    return blocks.length ? blocks : null;
+  }
+  // "AHSME 1983" -> { kompetisi, tahun, babak, ... }; a name the bank does not know yet is
+  // the text before the year
+  function bundleSource(sumber, opts) {
+    var i = headingInfo(sumber, opts);
+    if (!i.kompetisi) {
+      var m = /^\s*(.*?\S)\s+(?:19|20)\d\d\b/.exec(sumber || '');
+      if (m) i.kompetisi = m[1];
+    }
+    return i;
+  }
+  // the options at the end of a statement: lines "(A) ...", one or several on a line
+  function bundleChoices(lines) {
+    var first = -1;
+    lines.forEach(function (l, i) { if (/^\s*\(A\)/.test(l)) first = i; });
+    if (first < 0) return null;
+    var out = [], want = 'A';
+    lines.slice(first).forEach(function (l) {
+      for (var at; ; l = l.slice(at + 3)) {
+        at = l.search(new RegExp('(?:^|\\s)\\(' + want + '\\)'));
+        if (at >= 0 && l[at] !== '(') at++;
+        if (out.length) out[out.length - 1] += '\n' + (at < 0 ? l : l.slice(0, at));
+        if (at < 0) return;
+        out.push('');
+        want = String.fromCharCode(want.charCodeAt(0) + 1);
+      }
+    });
+    return out.length >= 2 ? { lines: lines.slice(0, first), choices: out.map(function (c) { return c.trim(); }) } : null;
+  }
+  // \textdollar, \mbox and a table are LaTeX that KaTeX does not draw inside $...$: \$, \text and array are
+  function bundleTex(s) {
+    return houseStyleTex(expandMacros(String(s).replace(/\\textdollar(?![A-Za-z])[ \t]*/g, '\\$$').replace(/\\mbox(?=\s*\{)/g, '\\text')
+      .replace(/\$\s*\\begin\{tabular\}([\s\S]*?)\\end\{tabular\}\s*\$/g, function (_, t) { return '\\[\\begin{array}' + t + '\\end{array}\\]'; }), knownMacros()));
+  }
+  function fromBundle(text) {
+    var blocks = bundleBlocks(text), notes = ['dipisah menurut baris "% === Soal N ===" (' + blocks.length + ' soal)'];
+    // the header says how many problems the file has: tell when some did not come along
+    var files = {};
+    blocks.forEach(function (b) { var f = files[b.judul] = files[b.judul] || { item: b.item, n: 0 }; f.n++; });
+    Object.keys(files).forEach(function (k) { if (files[k].item && files[k].item !== files[k].n) notes.push((k ? k + ': ' : '') + 'berkas menyebut ' + files[k].item + ' soal, terbaca ' + files[k].n); });
+    var problems = blocks.map(function (b) {
+      var body = uncommentPictures(b.lines.join('\n')).split('\n');
+      var st = [], so = [], inSol = false, kunci = '', images = false;
+      body.forEach(function (l) {
+        var m;
+        if (/^\s*%\s*-{2,}\s*(?:solution|solusi|pembahasan)\s*-{2,}\s*$/i.test(l)) inSol = true;
+        else if ((m = /^\s*%\s*(?:Kunci|Jawaban)\s*:\s*(.*?)\s*$/i.exec(l))) kunci = m[1];
+        else if (/^\s*%\s*images\s*:\s*\S/i.test(l)) images = true;
+        else (inSol ? so : st).push(l);
+      });
+      st = stripCommentLines(st); so = stripCommentLines(so);
+      var ch = bundleChoices(st), statement = (ch ? ch.lines : st).join('\n');
+      var choices = ch && ch.choices.map(function (c) {
+        // a picture written between or after the options belongs to the statement, unless it is the option
+        var rest = c.replace(PICTURE, '').trim();
+        if (!rest || rest === c) return c;
+        (c.match(PICTURE) || []).forEach(function (g) { statement += '\n\n' + g; });
+        return rest;
+      });
+      // a solution that is only a link is no solution text: the link goes under the problem
+      var diskusi = '';
+      var solution = so.join('\n').replace(/^[ \t]*Pembahasan lengkap[ \t]*:[ \t]*\[[^\]\n]*\]\((https?:\/\/\S+)\)[ \t]*$/gim, function (_, u) { if (!diskusi) diskusi = u; return ''; });
+      var stTex = bundleTex(statement);
+      var fin = finish({ nomor: b.nomor, statement: stTex, solution: bundleTex(solution), original: [b.head].concat(b.lines).join('\n').trim(), tex: true });
+      var flag = function (f) { if (fin.flags.indexOf(f) < 0) fin.flags.push(f); };
+      if (choices) fin.statement += '\n\n\\choices' + choices.map(function (c) { return '{' + bundleTex(c) + '}'; }).join('');
+      // finish() looks for "(A) ... (D)" in the text, which here can only be points of a picture
+      if (choices) fin.flags = fin.flags.filter(function (f) { return f !== 'pendek' && f !== 'pilihan'; });
+      // "the diagram above" is the table in the text
+      if (!images && /\\begin\{array\}/.test(fin.statement)) fin.flags = fin.flags.filter(function (f) { return f !== 'gambar'; });
+      if (choices && !balanced(fin.statement)) flag('kurung');
+      if (images && !/\\begin\{tikzpicture\}/.test(fin.statement)) flag('gambar');
+      kunci = kunci.replace(/^\$([^$]*)\$\.?$/, '$1').replace(/^\(?([A-E])\)?\.?$/i, function (_, c) { return c.toUpperCase(); });
+      if (/^[-?]*$/.test(kunci)) kunci = '';
+      // multiple choice needs its five options and a key among them
+      if (/^(?:mcq|pilihan)/i.test(b.tipe) || choices) {
+        if (!choices || choices.length < 4 || choices.some(function (c) { return !c; }) || !/^[A-E]$/.test(kunci) || kunci.charCodeAt(0) - 65 >= choices.length) flag('pilihan');
+      }
+      if (kunci) fin.answer = kunci;
+      if (diskusi) fin.diskusi = diskusi;
+      fin.bidang = BUNDLE_TOPIK[b.topik.toLowerCase().replace(/[\s_]+/g, '-')] || undefined;
+      var src = bundleSource(b.sumber);
+      fin.section = { tahun: src.tahun || null, babak: src.babak || null, bagian: null, peserta: src.peserta || null, judul: b.sumber };
+      return fin;
+    });
+    // one language for the file: a short problem ("Simplify $...$") says too little by itself
+    var en = looksEnglish(problems.map(function (p) { return p.statement; }).join(' '));
+    return { problems: problems, notes: notes, bahasa: en ? 'en' : undefined };
+  }
+  var PICTURE = /\\begin\{center\}\s*\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}\s*\\end\{center\}/g;
+  // whole comment lines go, and what follows a % on a line of text
+  function stripCommentLines(lines) {
+    return stripComments(lines.filter(function (l) { return !/^\s*%/.test(l); }).join('\n')).split('\n');
   }
 
   // ------------------------------------------------------------------ plain text (PDF, pasted)
@@ -642,7 +776,7 @@
     if (/(gambar|figure|diagram|pictured|shown below|di bawah ini|berikut ini)/i.test(plain) && !/\\begin\{tikzpicture\}|\\includegraphics/.test(p.statement)) flags.push('gambar');
     if (p.statement.replace(/\s/g, '').length < 25) flags.push('pendek');
     if (!balanced(p.statement) || !balanced(p.solution)) flags.push('kurung');
-    if (/\\(?!(?:frac|dfrac|tfrac|sqrt|le|ge|ne|cdot|times|div|angle|triangle|pi|infty|in|notin|sum|prod|equiv|pmod|bmod|mod|lfloor|rfloor|lceil|rceil|cap|cup|subset|subseteq|to|forall|exists|pm|mp|dots|ldots|cdots|parallel|perp|sim|cong|approx|mid|nmid|circ|mathbb|mathrm|text|textbf|textit|emph|left|right|big|Big|alpha|beta|gamma|delta|varepsilon|epsilon|theta|lambda|mu|sigma|tau|varphi|phi|omega|Gamma|Delta|Omega|rho|psi|chi|xi|eta|zeta|kappa|nu|emptyset|Rightarrow|Leftrightarrow|implies|iff|overline|underline|binom|gcd|lcm|log|ln|sin|cos|tan|max|min|operatorname|quad|qquad|item|begin|end|label|ref|cdotp|vdots|ddots|hat|bar|vec|dot|ell|prime|neq|leq|geq|over|choose|displaystyle|tfrac|boxed|square|blacksquare|qed|not|setminus|times|oplus|otimes|Box|lvert|rvert|lVert|rVert|langle|rangle|backslash|mathcal|mathfrak|mathbf|textrm|hline|hfill|qquad|par|choices|hint|phantom|vphantom|hphantom|dfrac|widehat|overrightarrow|overleftrightarrow|cdotp|lt|gt|leqslant|geqslant|nleq|ngeq|varnothing|triangleq|measuredangle|square|aligned|\\|,|;|!|\{|\}|\[|\]|\(|\)|\s))[A-Za-z]+/.test((p.statement + p.solution).replace(/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g, ''))) flags.push('makro');
+    if (/\\(?!(?:frac|dfrac|tfrac|sqrt|le|ge|ne|cdot|times|div|angle|triangle|pi|infty|in|notin|sum|prod|equiv|pmod|bmod|mod|lfloor|rfloor|lceil|rceil|cap|cup|subset|subseteq|to|forall|exists|pm|mp|dots|ldots|cdots|parallel|perp|sim|cong|approx|mid|nmid|circ|mathbb|mathrm|text|textbf|textit|emph|left|right|big|Big|alpha|beta|gamma|delta|varepsilon|epsilon|theta|lambda|mu|sigma|tau|varphi|phi|omega|Gamma|Delta|Omega|rho|psi|chi|xi|eta|zeta|kappa|nu|emptyset|Rightarrow|Leftrightarrow|implies|iff|overline|underline|binom|gcd|lcm|log|ln|sin|cos|tan|cot|sec|csc|stackrel|frown|ast|textstyle|hbox|textsuperscript|max|min|operatorname|quad|qquad|item|begin|end|label|ref|cdotp|vdots|ddots|hat|bar|vec|dot|ell|prime|neq|leq|geq|over|choose|displaystyle|tfrac|boxed|square|blacksquare|qed|not|setminus|times|oplus|otimes|Box|lvert|rvert|lVert|rVert|langle|rangle|backslash|mathcal|mathfrak|mathbf|textrm|hline|hfill|qquad|par|choices|hint|phantom|vphantom|hphantom|dfrac|widehat|overrightarrow|overleftrightarrow|cdotp|lt|gt|leqslant|geqslant|nleq|ngeq|varnothing|triangleq|measuredangle|square|aligned|\\|,|;|!|\{|\}|\[|\]|\(|\)|\s))[A-Za-z]+/.test((p.statement + p.solution).replace(/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g, ''))) flags.push('makro');
     if (/\(A\)[\s\S]*\(B\)[\s\S]*\(C\)[\s\S]*\(D\)/.test(p.statement)) flags.push('pilihan');
     var answer = '';
     var am = /(?:^|\n)\s*(?:Answer|Jawaban)\s*[:.]\s*(.+)$/i.exec(p.solution);
@@ -653,6 +787,7 @@
   function convert(input) {
     // text copied from a chat answer: drop the ```latex fences around each code block
     input = Object.assign({}, input, { text: String(input.text || '').replace(/^[ \t]*```[a-zA-Z]*[ \t]*$/gm, '') });
+    if (bundleBlocks(input.text)) return Object.assign(fromBundle(input.text), { kind: 'tex' });
     var kind = input.kind || (/\.tex$/i.test(input.name || '') || /\\begin\{|\\documentclass|\\item\b/.test(input.text) ? 'tex' : 'text');
     var res = kind === 'tex' ? fromTex(input.text) : fromText(input.text);
     res.kind = kind;
@@ -725,11 +860,11 @@
         (opts.existing || []).forEach(function (e) { if (e.statement && similarity(e.statement, p.statement) >= 0.8) flags.push('duplikat:' + e.id); });
         var sumber = {
           label: draftLabel(sh, nomor, k), kompetisi: sh.kompetisi, tahun: sh.tahun ? Number(sh.tahun) : undefined,
-          jenjang: sh.jenjang || undefined, babak: sh.babak, peserta: sh.peserta || undefined, nomor: nomor || undefined, negara: sheet.negara, url: sheet.url, diskusi: p.diskusi || undefined, penulis: sheet.penulis,
+          jenjang: sh.jenjang || undefined, babak: sh.babak, peserta: sh.peserta || undefined, nomor: nomor || undefined, negara: sheet.negara, url: sheet.url, bidang: p.bidang, diskusi: p.diskusi || undefined, penulis: sheet.penulis,
           atribusi: sec.tahun && sheet.tahun && sec.tahun !== Number(sheet.tahun) ? String(sheet.atribusi || '').replace(String(sheet.tahun), String(sec.tahun)) : sheet.atribusi, lisensi: sheet.lisensi, asal: 'masuk/' + opts.batch + (res.file ? '/' + res.file : ''), ditambahkan: opts.today,
         };
         drafts.push({
-          meta: { id: id, status: 'tinjau', sumber: sumber, klasifikasi: sheet.bahasa ? { bahasa: sheet.bahasa } : undefined, jawaban: p.answer || undefined, periksa: flags.length ? flags : undefined },
+          meta: { id: id, status: 'tinjau', sumber: sumber, klasifikasi: sheet.bahasa || res.bahasa ? { bahasa: sheet.bahasa || res.bahasa } : undefined, jawaban: p.answer || undefined, periksa: flags.length ? flags : undefined },
           statement: p.statement, english: p.english, hints: p.hints, solution: p.solution, original: p.original,
         });
         k++;
@@ -745,6 +880,14 @@
   // "2024 AMC 8" -> AMC 8, 2024;  "AIME 2019 I" -> AIME, 2019, I
   function guessSheet(name, text, opts) {
     var src = String(text || '');
+    var bundle = bundleBlocks(src);
+    if (bundle) {
+      var b = bundleSource(bundle[0].sumber, opts), sh = {};
+      FIELDS.concat('negara').forEach(function (f) { if (b[f]) sh[f] = b[f]; });
+      if (sh.kompetisi) sh.atribusi = atribusiOf(sh);
+      sh.judul = bundle[0].sumber;
+      return sh;
+    }
     var title = '';
     var m = /\\(?:section|title|chapter)\*?\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}/.exec(src) || /\\textbf\{([^{}]{8,})\}/.exec(src) || /\{\\(?:Large|LARGE|large|huge)\s*\\textbf\{([^{}]+)\}/.exec(src);
     if (m) title = m[1];
@@ -986,6 +1129,8 @@
 
   function splitContests(name, text, opts) {
     var src = String(text || '').replace(/\r\n?/g, '\n').replace(/^[ \t]*```[a-zA-Z]*[ \t]*$/gm, '');
+    var bundle = bundleBlocks(src);
+    if (bundle) return splitBundle(name, text, bundle, opts);
     var fname = String(name || '').replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' ');
     var base = /^tempel$/i.test(fname) ? {} : headingInfo(fname, opts);
     var ctx = base.kompetisi ? inherit({}, base) : {};
@@ -1082,6 +1227,25 @@
     if (parts.length > 1 || (parts[0] && parts[0].solusi)) return parts;
     var one = parts[0] || { sheet: {}, judul: '' };
     return [{ name: name, key: name, text: text, sheet: one.sheet, judul: one.judul, edisi: one.edisi, whole: true }];
+  }
+  // bundle files pasted together: each problem names its paper ("Sumber: AHSME 1983")
+  function splitBundle(name, text, blocks, opts) {
+    var parts = [], byKey = {};
+    blocks.forEach(function (b) {
+      var c = bundleSource(b.sumber, opts), k = keyOf(c), p = byKey[k];
+      if (!p) {
+        var sheet = {};
+        FIELDS.concat('negara').forEach(function (f) { if (c[f]) sheet[f] = c[f]; });
+        if (sheet.kompetisi) sheet.atribusi = atribusiOf(sheet);
+        p = byKey[k] = { name: /^tempel\./i.test(name || '') ? 'tempel.txt' : name, key: name + '#' + k, sheet: sheet, judul: b.sumber, edisi: c.dariEdisi || undefined, lines: b.item ? ['% Judul  : ' + b.judul, '% Item   : ' + b.item, ''] : [] };
+        parts.push(p);
+      }
+      p.lines.push(b.head);
+      p.lines = p.lines.concat(b.lines);
+    });
+    if (parts.length === 1) return [{ name: name, key: name, text: text, sheet: parts[0].sheet, judul: parts[0].judul, edisi: parts[0].edisi, whole: true }];
+    parts.forEach(function (p) { p.text = p.lines.join('\n').trim() + '\n'; delete p.lines; });
+    return parts;
   }
   // an answer key: every line is "3. C" or "1. C  2. A  3. 15" -> [{ nomor, statement }], else null
   function keyLines(t) {

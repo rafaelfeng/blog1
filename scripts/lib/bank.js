@@ -15,6 +15,7 @@
 //   %   tahun: 2019
 //   %   jenjang: SMA              SD | SMP | SMA, for competitions held at several school levels
 //   %   nomor: 1
+//   %   bidang: ge                  al | ko | ge | tb, when the source names the field
 //   %   url: https://...
 //   %   diskusi: https://...         discussion thread (e.g. AoPS), linked under the problem
 //   %   penulis: ...                 author or proposer, when known
@@ -332,7 +333,10 @@
   // and on the editor's own choices. Each topic weighs (0.1 + probability) x (1 + keyword score)^1.5;
   // the field (bidang) is the one with the largest total. The two constants were chosen by
   // cross-validation on checked problems.
-  function guessTopics(statement, tax, hintBidang) {
+  // hintBidang: the field is known, from the problem's code (ISL "A3") or from the source file
+  // (dariBerkas). Those files count trigonometry as algebra, here it is a topic of geometry.
+  function guessTopics(statement, tax, hintBidang, dariBerkas) {
+    var fits = function (t) { return t.bidang === hintBidang || (dariBerkas && hintBidang === 'al' && t.id === 'ge.trigonometri'); };
     var text = normalize(withoutChoices(statement));
     var model = modelScores(statement, tax);
     var scored = topics(tax).map(function (t) {
@@ -341,13 +345,14 @@
       (t.kata || []).forEach(function (k) { if (hasKey(text, k)) { score += 1; hits.push(k); } });
       var m = model && model[t.id];
       if (m) m.why.forEach(function (w) { if (hits.length < 4 && hits.indexOf(w) < 0) hits.push(w); });
-      return { t: t, key: score, hits: hits, w: (m ? 0.1 + m.p : 1) * Math.pow(1 + score, 1.5) * (hintBidang && t.bidang !== hintBidang ? 0 : 1) };
+      return { t: t, key: score, hits: hits, w: (m ? 0.1 + m.p : 1) * Math.pow(1 + score, 1.5) * (hintBidang && !fits(t) ? 0 : 1) };
     });
     var total = scored.reduce(function (s, x) { return s + x.w; }, 0) || 1;
     var byBidang = {};
     scored.forEach(function (x) { x.w /= total; byBidang[x.t.bidang] = (byBidang[x.t.bidang] || 0) + x.w; });
     if (!hintBidang && !model && !scored.some(function (x) { return x.key; })) return { bidang: null, topik: [], yakin: 0, alasan: 'tidak ada kata kunci yang cocok' };
-    var best = hintBidang || Object.keys(byBidang).sort(function (a, b) { return byBidang[b] - byBidang[a]; })[0];
+    var best = Object.keys(byBidang).sort(function (a, b) { return byBidang[b] - byBidang[a]; })[0];
+    if (hintBidang && !(dariBerkas && byBidang[best])) best = hintBidang;
     var inField = scored.filter(function (x) { return x.t.bidang === best && x.w > 0; }).sort(function (a, b) { return b.w - a.w; });
     var top = inField.length ? inField[0].w : 0;
     var chosen = inField.filter(function (x, i) { return i === 0 || (i === 1 && x.w >= top * 0.5); });
@@ -358,7 +363,7 @@
       bidang: best,
       topik: chosen.map(function (x) { return x.t.id; }),
       yakin: yakin,
-      alasan: (b ? b.nama : best) + (hintBidang ? ' (kode soal)' : '') + (chosen.length ? ': ' + chosen.map(function (x) { return x.t.nama + ' [' + x.hits.slice(0, 4).join(', ') + ']'; }).join('; ') : '') + '; yakin ' + yakin + '%',
+      alasan: (b ? b.nama : best) + (hintBidang ? (dariBerkas ? ' (dari berkas)' : ' (kode soal)') : '') + (chosen.length ? ': ' + chosen.map(function (x) { return x.t.nama + ' [' + x.hits.slice(0, 4).join(', ') + ']'; }).join('; ') : '') + '; yakin ' + yakin + '%',
     };
   }
   function guessJenis(statement) {
@@ -419,7 +424,7 @@
     var tahun = s.tahun || parsed.tahun || null;
     var nomor = s.nomor !== undefined && s.nomor !== null && s.nomor !== '' ? String(s.nomor) : parsed.nomor;
     var letter = comp && comp.kode_bidang && /^[ACGN]/.test(String(nomor || '')) ? ISL_LETTER[String(nomor).charAt(0)] : null;
-    var tg = guessTopics(p.statement, tax, letter);
+    var tg = guessTopics(p.statement, tax, letter || (bidangById(tax, s.bidang) ? s.bidang : null), !letter);
     var babak = s.babak || parsed.babak || '';
     var peserta = s.peserta || (/\b(beregu|team|tim)\b/i.test(babak) ? 'beregu' : /\b(individu|individual)\b/i.test(babak) ? 'individu' : null);
     var tingkat = difficultyFor(comp, nomor, [babak, PESERTA[peserta] || ''].join(' ').trim());

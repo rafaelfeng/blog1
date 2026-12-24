@@ -16,6 +16,7 @@ di baris komentar:
 %   jenjang: SMA             # SD | SMP | SMA, untuk kompetisi yang punya beberapa jenjang
 %   babak: Final             # babak, bila ada (Penyisihan, Final, Hari 1, ...)
 %   peserta: beregu          # individu | beregu: kontes perorangan dan beregu dari kompetisi yang sama
+%   bidang: ge               # al | ko | ge | tb, bila berkas sumber menyebut bidangnya; topik ditebak di dalamnya
 %   url: https://...         # tautan ke sumber asli
 %   penulis: ...             # penulis atau pengusul soal, bila diketahui
 %   atribusi: ...            # wajib, tampil di bawah soal
@@ -114,6 +115,24 @@ Jawaban ..." dan "Solusi ..." dipasang ke soal bernomor sama. Semua paket tampil
 bisa diubah sebelum dikirim; paket yang sudah ada di bank tidak ikut kecuali dicentang. Id dan
 label memuat jenjang hanya untuk SD dan SMP (`omits-its-2021-smp-penyisihan-3`). `tetap: true` di
 `sumber.yml` berarti isian lembar sumber menang atas judul di dalam teks.
+
+**Berkas bundel.** Berkas `.txt` dengan kepala `% Judul : AHSME 1983` dan satu blok komentar per soal
+dibaca lengkap (`Intake.fromBundle`):
+
+```tex
+% === Soal 4 | Topik: geometri | Sumber: AHSME 1983 | Tipe: mcq ===
+Teks soal
+% \begin{tikzpicture} ... % \end{tikzpicture}   -> gambar soal
+(A) ... sampai (E) ...                          -> \choices
+% images: /uploads/...png                       -> diabaikan; tanpa TikZ, soal ditandai "gambar"
+% Kunci: D                                      -> jawaban
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 4](https://...)   -> sumber.diskusi (tautan di bawah soal)
+```
+
+`Sumber` menentukan kompetisi, tahun, dan babak; beberapa berkas boleh ditempel atau dipilih sekaligus.
+`Topik` (aljabar, geometri, kombinatorika, teori-bilangan) menjadi `sumber.bidang`, dan topik rincinya
+ditebak di dalam bidang itu. Bila jumlah soal berbeda dari `% Item`, pratinjau menyebutkannya.
 
 **Menghapus.** Di tab *Bank soal*, centang soal atau paket (Shift+klik untuk satu rentang), lalu
 **Hapus**. Satu penghapusan adalah satu commit; "Urungkan" mengembalikan berkas yang sama persis.

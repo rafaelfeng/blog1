@@ -1,0 +1,49 @@
+% ---
+% id: ahsme-1973-11
+% status: tinjau
+% sumber:
+%   label: AHSME 1973/11
+%   kompetisi: AHSME
+%   tahun: 1973
+%   nomor: '11'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1973_AHSME_Problems/Problem_11
+%   atribusi: AHSME 1973
+%   asal: masuk/2026-12-24-ahsme-1973-yukx/AHSME_1973.txt
+%   ditambahkan: '2026-12-24'
+% jawaban: B
+% asli: content/bank/masuk/2026-12-24-ahsme-1973-yukx/asli/ahsme-1973-11.txt
+% ---
+\begin{problem}
+Sebuah lingkaran dengan persegi luar dan persegi dalam yang berpusat di titik asal sistem koordinat kartesius dengan sumbu-sumbu $x$ dan $y$ positif ditunjukkan pada masing-masing gambar I hingga IV di bawah.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\draw (-1.5,0)--(0,1.5)--(1.5,0)--(0,-1.5)--cycle;
+\draw (0,0) circle (1.5);
+\draw (-1.5,-1.5) rectangle (1.5,1.5);
+\node[below] at (0,-2.5) {I};
+\draw (5.5,0) circle (1.5);
+\draw ({5.5-1.0607},{-1.0607}) rectangle ({5.5+1.0607},{1.0607});
+\draw ({5.5-2.121},0)--(5.5,2.121)--({5.5+2.121},0)--(5.5,-2.121)--cycle;
+\node[below] at (5.5,-2.5) {II};
+\draw (11,0) circle (1.5);
+\draw ({11-2.121},0)--(11,2.121)--({11+2.121},0)--(11,-2.121)--cycle;
+\draw ({11-2.121},{-2.121}) rectangle ({11+2.121},{2.121});
+\node[below] at (11,-2.5) {III};
+\draw (17.5,0) circle (1.5);
+\draw ({17.5-1.5},{-1.5}) rectangle ({17.5+1.5},{1.5});
+\draw ({17.5-3},0)--(17.5,3)--({17.5+3},0)--(17.5,-3)--cycle;
+\node[below] at (17.5,-3.3) {IV};
+\end{tikzpicture}
+\end{center}
+
+Pertidaksamaan-pertidaksamaan
+
+\[ |x|+|y|\le\sqrt{2(x^{2}+y^{2})}\le 2\text{Max}(|x|, |y|) \]
+
+dinyatakan secara geometris* oleh gambar bernomor
+
+\choices{$I$}{$II$}{$III$}{$IV$}{$\text{bukan salah satu dari ini}$ *Ketidaksamaan berbentuk $ f(x, y) \le g(x, y)$, untuk semua $x$ dan $y$ dinyatakan secara geometris oleh gambar yang menunjukkan keterkandungan $\{\text{Himpunan titik-titik }(x, y)\text{ sehingga }g(x, y) \le a\} \subset \{\text{Himpunan titik-titik }(x, y)\text{ sehingga }f(x, y) \le a\}$ untuk bilangan real $a$ yang khas.}
+\end{problem}

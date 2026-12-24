@@ -1,0 +1,36 @@
+% === Soal 11 | Topik: geometri | Sumber: AHSME 1973 | Tipe: mcq ===
+Sebuah lingkaran dengan persegi luar dan persegi dalam yang berpusat di titik asal sistem koordinat kartesius dengan sumbu-sumbu $x$ dan $y$ positif ditunjukkan pada masing-masing gambar I hingga IV di bawah.
+
+% \begin{tikzpicture}[scale=0.5]
+% \draw (-1.5,0)--(0,1.5)--(1.5,0)--(0,-1.5)--cycle;
+% \draw (0,0) circle (1.5);
+% \draw (-1.5,-1.5) rectangle (1.5,1.5);
+% \node[below] at (0,-2.5) {I};
+% \draw (5.5,0) circle (1.5);
+% \draw ({5.5-1.0607},{-1.0607}) rectangle ({5.5+1.0607},{1.0607});
+% \draw ({5.5-2.121},0)--(5.5,2.121)--({5.5+2.121},0)--(5.5,-2.121)--cycle;
+% \node[below] at (5.5,-2.5) {II};
+% \draw (11,0) circle (1.5);
+% \draw ({11-2.121},0)--(11,2.121)--({11+2.121},0)--(11,-2.121)--cycle;
+% \draw ({11-2.121},{-2.121}) rectangle ({11+2.121},{2.121});
+% \node[below] at (11,-2.5) {III};
+% \draw (17.5,0) circle (1.5);
+% \draw ({17.5-1.5},{-1.5}) rectangle ({17.5+1.5},{1.5});
+% \draw ({17.5-3},0)--(17.5,3)--({17.5+3},0)--(17.5,-3)--cycle;
+% \node[below] at (17.5,-3.3) {IV};
+% \end{tikzpicture}
+
+Pertidaksamaan-pertidaksamaan
+
+\[ |x|+|y|\leq\sqrt{2(x^{2}+y^{2})}\leq 2\mbox{Max}(|x|, |y|) \]
+
+dinyatakan secara geometris* oleh gambar bernomor
+(A) $I$
+(B) $II$
+(C) $III$
+(D) $IV$
+(E) $\mbox{bukan salah satu dari ini}$ *Ketidaksamaan berbentuk $ f(x, y) \leq g(x, y)$, untuk semua $x$ dan $y$ dinyatakan secara geometris oleh gambar yang menunjukkan keterkandungan $\{\mbox{Himpunan titik-titik }(x, y)\mbox{ sehingga }g(x, y) \leq a\} \subset \{\mbox{Himpunan titik-titik }(x, y)\mbox{ sehingga }f(x, y) \leq a\}$ untuk bilangan real $a$ yang khas.
+% images: /uploads/diagrams/7d30aeac387a344275380805cc94de75.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 11](https://artofproblemsolving.com/wiki/index.php?title=1973_AHSME_Problems/Problem_11)

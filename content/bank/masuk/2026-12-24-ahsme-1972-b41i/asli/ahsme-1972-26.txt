@@ -1,0 +1,23 @@
+% === Soal 26 | Topik: geometri | Sumber: AHSME 1972 | Tipe: mcq ===
+% \begin{tikzpicture}[scale=3]
+% \draw[line width=0.8pt] (0,0) circle (1);
+% \draw[line width=0.8pt] (0.9239,0.3827)--(-0.9239,0.3827)--(-0.9659,-0.2588);
+% \draw[line width=0.8pt] (-0.2588,0.9659)--(-0.2588,0.3827);
+% \node[left] at (-0.9239,0.3827) {A};
+% \node[right] at (0.9239,0.3827) {B};
+% \node[above] at (-0.2588,0.9659) {M};
+% \node[below] at (-0.2588,0.3827) {P};
+% \node[left] at (-0.9659,-0.2588) {C};
+% \end{tikzpicture}
+
+Pada lingkaran di atas, $M$ adalah titik tengah busur $CAB$ dan ruas $MP$ tegak lurus tali busur $AB$ di $P$.
+Jika ukuran tali busur $AC$ adalah $x$ dan ukuran ruas $AP$ adalah $(x+1)$, maka ruas $PB$ memiliki ukuran sama dengan
+(A) $3x+2$
+(B) $3x+1$
+(C) $2x+3$
+(D) $2x+2$
+(E) $2x+1$
+% images: /uploads/diagrams/38b690307ffa5b202b2f48026b8e4555.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 26](https://artofproblemsolving.com/wiki/index.php?title=1972_AHSME_Problems/Problem_26)

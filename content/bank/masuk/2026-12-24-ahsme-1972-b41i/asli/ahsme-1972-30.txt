@@ -1,0 +1,25 @@
+% === Soal 30 | Topik: aljabar | Sumber: AHSME 1972 | Tipe: mcq ===
+% \begin{tikzpicture}[scale=0.7]
+% \draw[line width=0.8pt] (0,0)--(0,7)--(6,7)--(2.04,0)--cycle;
+% \draw[line width=0.8pt] (2.04,0)--(0,3.40)--(6,7);
+% \draw[dotted,line width=0.8pt] (6,7)--(6,0)--(2.04,0);
+% \node[left] at (3.75,3.5) {L};
+% \node[left] at (6,5.5) {$\theta$};
+% \draw[->,line width=0.8pt] (6,5) arc (270:240.5:2);
+% \node[below] at (3,0) {6''};
+% \draw[->,line width=0.8pt] (2.5,-0.5)--(0,-0.5);
+% \draw[->,line width=0.8pt] (3.5,-0.5)--(6,-0.5);
+% \draw (0,-0.25)--(0,-0.75);
+% \draw (6,-0.25)--(6,-0.75);
+% \end{tikzpicture}
+
+Sepotong kertas persegi panjang yang lebarnya 6 inci dilipat sebagaimana pada gambar sehingga satu sudut menyentuh sisi di hadapannya. Panjang dalam inci dari lipatan L dalam sudut $\theta$ adalah
+(A) $3\sec ^2\theta\csc\theta$
+(B) $6\sin\theta\sec\theta$
+(C) $3\sec\theta\csc\theta$
+(D) $6\sec\theta\csc^2\theta$
+(E) $\text{Bukan salah satu dari ini}$
+% images: /uploads/diagrams/bf426188c7f2a6dd372065eb164e8f13.png
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 30](https://artofproblemsolving.com/wiki/index.php?title=1972_AHSME_Problems/Problem_30)
