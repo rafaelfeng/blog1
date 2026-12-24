@@ -8,7 +8,7 @@ manager. It needs the server (docs/server.md). Until there is a class, `kursus/`
 1. In Supabase, **SQL Editor** → New query: paste all of `supabase/kursus.sql` → **Run**. Run
    `supabase/skema.sql` first if that has not been done. Running it again is safe, and needed after each change of the file.
 2. Log in as manager and open `kelola-kursus.html` (the blue bar, *Kursus*).
-3. Tutors make a normal account and send the form on `kursus/mengajar.html`. Accept them under *Permintaan*.
+3. Tutors make a normal account and send the form on `jadi-pengajar.html` (linked from the front page for visitors only; send the address to people you want to invite). Accept them under *Permintaan*.
 4. *Kelas* → *Buat kelas*. As *Draf* only you see it; *Buka pendaftaran* puts it on `kursus/`.
 
 Before step 1 the public page stays as it is, and the pages behind the login say what to run. The second version
@@ -28,7 +28,7 @@ several roles changes between them at the top of the menu.
 | Room | Page | Parts |
 | --- | --- | --- |
 | Pupil, blue | `kursus/saya.html` | today, calendar, tasks, progress, invoices, parents |
-| Tutor, green | `kursus/mengajar.html` | today, calendar, classes, fee, free hours and profile |
+| Tutor, green | `kursus/mengajar.html` | closed to other accounts; today, calendar, classes, fee, free hours and profile |
 | Parent, plum | `kursus/keluarga.html` | overview, calendar, marks, invoices, for each child |
 | Manager, ink | `kelola-kursus.html` | overview, requests, classes, calendar, pupils, tutors, invoices, fees, messages, announcements |
 

@@ -58,10 +58,9 @@ test('level of the reader: every kind of account', () => {
   assert.equal(level({ ...a, buku: {} }, { u: 'X', murid: true }).level, 'masuk murid'); // a pupil gets no bar with tools
   const g = level({ ...a, buku: {} }, { u: 'X', murid: true, pengajar: true });
   assert.equal(g.level, 'masuk murid pengajar alat');
-  assert.equal(g.el['[data-akun-level]'].textContent, 'Pengajar');
+  assert.equal(g.el['[data-akun-level]'].textContent, 'Anggota'); // alat-kerja.js puts the name of the job there
   const k = level({ ...a, buku: { b: { kelas: 2 } } }, { u: 'X', korektor: 1, tunggu: { korektor: 120 } });
   assert.equal(k.level, 'masuk buku korektor alat');
-  assert.equal(k.el['[data-akun-level]'].textContent, 'Korektor');
   assert.equal(k.el['[data-hitung]'].textContent, '99+');
   assert.equal(k.el['[data-akun-inisial]'].textContent, 'SA');
   const o = level(a, { u: 'X', ruang: [{ slug: 'klub' }] });
@@ -72,14 +71,9 @@ test('level of the reader: every kind of account', () => {
   assert.equal(level(a, { u: 'Y', korektor: 1, ruang: [{ slug: 'klub' }] }).level, 'masuk');
 });
 
-test('header and footer hold the parts of every level, and links to work only for those who have it', () => {
+test('header and footer hold no link to work; the level is known before the first drawing', () => {
   const html = T.layout({ site: { ...full, server: { url: 'https://x.co', kunci: 'k' }, rencana: {}, sewa: {} }, rel: '', title: 'x', body: '' }).replace(/\{\{ROOT\}\}/g, '');
-  for (const u of ['kelola.html', 'kelola-kontes.html', 'kelola-diskusi.html', 'kelola-sewa.html', 'koreksi.html', 'editor/index.html']) {
-    const n = html.split(`href="${u}"`).length - 1;
-    const aman = html.match(new RegExp(`<(a|li) class="u-(pengelola|korektor)">?(<a )?[^>]*href="${u.replace(/[.]/g, '\\.')}"`, 'g')) || [];
-    assert.ok(n >= 2, u);
-    assert.equal(aman.length, n, u);
-  }
+  assert.doesNotMatch(html, /href="(kelola|koreksi|editor|penyelenggara|kursus\/mengajar)/);
   assert.ok(html.indexOf('PBPeran()') < html.indexOf('<link rel="stylesheet"'), 'the level is known before the first drawing');
 });
 

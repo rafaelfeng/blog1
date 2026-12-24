@@ -41,6 +41,9 @@ const Server = require('./lib/server');
 const belajarTpl = require('./lib/belajar-templates');
 const versi = require('./lib/versi');
 const Bot = require('./lib/bot');
+const Galat = require('./lib/galat-templates');
+const AlatKerja = require('./lib/alat-kerja');
+const lamaranTpl = require('./lib/lamaran-templates');
 const Daftar = require('../src/assets/js/daftar');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -630,6 +633,9 @@ async function main() {
 
   fs.rmSync(DIST, { recursive: true, force: true });
   copyDir(path.join(SRC, 'assets'), path.join(DIST, 'assets'));
+  // the menus of people who work here, before the first page is written: its name carries its hash
+  if (site.server) fs.writeFileSync(path.join(DIST, 'assets', 'js', 'alat-kerja.js'), AlatKerja.isi(site));
+  else fs.rmSync(path.join(DIST, 'assets', 'js', 'alat-kerja.js'));
   const katexDist = path.join(path.dirname(require.resolve('katex/package.json')), 'dist');
   fs.mkdirSync(path.join(DIST, 'assets', 'katex'), { recursive: true });
   fs.copyFileSync(path.join(katexDist, 'katex.min.css'), path.join(DIST, 'assets', 'katex', 'katex.min.css'));
@@ -694,7 +700,7 @@ async function main() {
 
   write('login.html', tpl.loginPage({ site }));
   fs.copyFileSync(path.join(SRC, '_headers'), path.join(DIST, '_headers')); // Cloudflare Pages
-  fs.writeFileSync(path.join(DIST, '404.html'), anggotaTpl.halaman404({ site }));
+  for (const [f, isi] of [['404.html', Galat.halaman404({ site })], ['galat.html', Galat.halamanGalat({ site })]]) fs.writeFileSync(path.join(DIST, f), isi);
   fs.writeFileSync(path.join(DIST, 'robots.txt'), Bot.robotsTxt());
   fs.rmSync(path.join(ROOT, Server.BERKAS), { force: true });
   if (site.server) {
@@ -708,7 +714,8 @@ async function main() {
   // pdf-lib (MIT): stamps the reader's name on downloaded book PDFs
   fs.copyFileSync(path.join(ROOT, 'node_modules', 'pdf-lib', 'dist', 'pdf-lib.min.js'), path.join(DIST, 'assets', 'vendor', 'pdf-lib.min.js'));
   fs.copyFileSync(path.join(ROOT, 'node_modules', 'fflate', 'umd', 'index.js'), path.join(DIST, 'assets', 'vendor', 'fflate.js')); // akun.js, old browsers
-  fs.copyFileSync(path.join(SRC, 'sw.js'), path.join(DIST, 'sw.js'));
+  // the name of the kept error page follows its content, so a new one reaches every browser
+  fs.writeFileSync(path.join(DIST, 'sw.js'), fs.readFileSync(path.join(SRC, 'sw.js'), 'utf8').replace('{{GALAT}}', versi.hash(fs.readFileSync(path.join(DIST, 'galat.html'), 'utf8'))));
   for (const book of books) for (const f of book.kelasFiles || []) {
     fs.mkdirSync(path.dirname(path.join(DIST, f.rel)), { recursive: true });
     fs.writeFileSync(path.join(DIST, f.rel), f.data);
@@ -731,6 +738,7 @@ async function main() {
   write('index.html', platformTpl.landingPage({ site, books, data }));
   if (site.kursus) write('kursus/index.html', kursusTpl.kursusPage({ site }));
   if (site.kursus && site.server) for (const [rel, html] of [['kursus/kelas.html', kursusTpl.kelasPage({ site })], ...require('./lib/kursus-ruang-templates').halaman({ site })]) write(rel, html);
+  if (site.kursus && site.server) write('jadi-pengajar.html', lamaranTpl.lamaranPage({ site }));
   for (const book of books) write(kelasLib.urlBuku(site, book.slug), tpl.bookFeaturePage({ site, book }));
   if (books.length !== 1) write('buku.html', tpl.bookListPage({ site, books }));
   for (const book of books) {

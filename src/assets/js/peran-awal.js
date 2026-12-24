@@ -41,7 +41,7 @@ window.PBPeran = function (isi) {
   tulis('[data-akun-inisial]', kata.slice(0, 2).map(function (k) { return k.charAt(0); }).join('').toUpperCase());
   tulis('[data-akun-nama]', nama);
   tulis('[data-akun-email]', a.email || '');
-  tulis('[data-akun-level]', a.pengelola ? 'Pengelola' : l.indexOf('penyelenggara') > 0 ? 'Penyelenggara' : p.pengajar ? 'Pengajar' : p.korektor ? 'Korektor' : l.indexOf('buku') > 0 ? 'Pemilik buku' : 'Anggota');
+  tulis('[data-akun-level]', window.PBAlat && window.PBAlat.jabatan(l) || (l.indexOf('buku') > 0 ? 'Pemilik buku' : 'Anggota'));
   // work that waits: [data-hitung="korektor"] and so on
   semua('[data-hitung]', function (x) {
     var n = (p.tunggu || {})[x.getAttribute('data-hitung')] || 0;

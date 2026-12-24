@@ -32,10 +32,49 @@ test('a new page whose address begins with kelola gets the gate too', () => {
   assert.deepEqual([...nama].sort(), ['kelola-diskusi.html', 'kelola-kontes.html', 'kelola-kursus.html', 'kelola-sewa.html', 'kelola.html'], 'add the page to the test above');
 });
 
-test('pages of pupils, tutors, parents and organizers stay open to them', () => {
-  for (const [file, html] of Kursus.halaman({ site })) if (file !== 'kelola-kursus.html') assert.doesNotMatch(html, TUTUP, file);
+test('pages of tutors are closed to pupils, pages of pupils, parents and organizers stay open', () => {
+  for (const [file, html] of Kursus.halaman({ site })) {
+    const mode = Kursus.HALAMAN[file].mode;
+    if (mode.some((m) => m === 'murid' || m === 'wali')) { assert.doesNotMatch(html, TUTUP, file); continue; }
+    assert.match(html, TUTUP, file);
+    assert.match(html, new RegExp(`<body data-khusus="${mode.join(' ')}"`), file);
+  }
   assert.doesNotMatch(Sewa.kontesPage(Anggota.kelolaKontesPage({ site, pengelola: false })), TUTUP);
   assert.doesNotMatch(Anggota.koreksiPage({ site }), TUTUP);
+});
+
+// Pupils and visitors get no text about the work of tutors and managers, not even hidden in the file.
+test('pages of pupils and visitors hold nothing of the rooms of tutors and managers', () => {
+  const T = require('../lib/templates');
+  const penuh = { ...site, kontes: true, hasBank: true, rencana: {}, author: 'A' };
+  const DILARANG = /kelola[\w-]*\.html|mengajar\.html|koreksi\.html|editor\/index|Jadi pengajar|jadi-pengajar|kursus_lamar|Honor|Waktu luang|u-pengajar|u-pengelola|class="alat/;
+  const halaman = [...Kursus.halaman({ site: penuh }).filter(([f]) => Kursus.HALAMAN[f].mode.some((m) => m === 'murid' || m === 'wali')), ['akun', Anggota.akunPage({ site: penuh, books: [] })], ['kursus', require('../lib/kursus-templates').kursusPage({ site: penuh })], ['biasa', T.layout({ site: penuh, rel: '', title: 'x', body: '' })]];
+  assert.ok(halaman.length > 6);
+  for (const [f, html] of halaman) assert.doesNotMatch(html, DILARANG, f);
+  // the front page tells visitors, and only them, where to apply
+  assert.match(T.layout({ site: penuh, rel: '', title: 'x', body: '', bodyClass: 'landing' }), /<li class="u-tamu"><a href="[^"]*jadi-pengajar\.html">/);
+  // scripts that these pages always load
+  for (const f of ['peran-awal', 'peran', 'ruang-rangka', 'app', 'anggota', 'kursus-saya']) assert.doesNotMatch(fs.readFileSync(path.join(AKAR, `src/assets/js/${f}.js`), 'utf8'), /jadi-pengajar|kursus_lamar|'Mengajar'|Lamar/, f);
+});
+
+test('alat-kerja.js: each link only for the role it belongs to, asked for only by accounts with such a job', () => {
+  const Alat = require('../lib/alat-kerja'), penuh = { ...site, kontes: true, hasBank: true };
+  const d = Alat.data(penuh);
+  for (const [bagian, wadah] of [['bar', 'a'], ['akun', 'a'], ['kaki', 'li']]) for (const m of d[bagian].matchAll(/<a [^>]*href="([^"]+)"/g)) {
+    const awal = d[bagian].slice(0, m.index + m[0].length), tanda = wadah === 'a' ? m[0] : awal.slice(awal.lastIndexOf('<li'));
+    const u = (/class="u-(\w+)"/.exec(tanda) || [])[1];
+    assert.ok(/kelola|editor/.test(m[1]) ? u === 'pengelola' : ['pengajar', 'korektor', 'penyelenggara'].includes(u), `${bagian}: ${m[1]}`);
+  }
+  assert.deepEqual(Object.keys(d.menu), ['pengajar', 'pengelola']);
+  new Function(Alat.isi(penuh)); // valid script
+  assert.deepEqual(Alat.data({ ...penuh, kursus: null }).menu, {});
+  const muat = require('../lib/kerangka').muatAlat(penuh, '../'), kode = /<script>([^]*)<\/script>$/.exec(muat)[1];
+  for (const [level, n] of [['tamu', 0], ['masuk murid', 0], ['masuk pengajar alat', 1]]) {
+    const tulis = [];
+    new Function('document', kode)({ documentElement: { getAttribute: () => level }, write: (t) => tulis.push(t) });
+    assert.equal(tulis.length, n, level);
+    if (n) assert.equal(tulis[0], '<script src="../assets/js/alat-kerja.js"></script>');
+  }
 });
 
 test('every kelola_ function on the server asks who is calling', () => {
