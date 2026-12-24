@@ -1,0 +1,42 @@
+% ---
+% id: lmnas-ugm-2011-smp-penyisihan-2
+% status: tinjau
+% sumber:
+%   label: LMNas UGM 2011 SMP Penyisihan/2
+%   kompetisi: LMNas UGM
+%   tahun: 2011
+%   jenjang: SMP
+%   babak: Penyisihan
+%   nomor: '2'
+%   negara: Indonesia
+%   atribusi: LMNas UGM 2011 SMP Penyisihan
+%   asal: masuk/2026-12-24-lmnas-ugm-2011-smp-penyisihan-uek8/tempel.tex
+%   ditambahkan: '2026-12-24'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-24-lmnas-ugm-2011-smp-penyisihan-uek8/asli/lmnas-ugm-2011-smp-penyisihan-2.txt
+% ---
+\begin{problem}
+Dari selembar kertas karton yang berbentuk persegi panjang $ABCD$, akan dibuat empat buah segitiga, yaitu $\triangle BPC$, $\triangle APB$, $\triangle APD$, dan $\triangle CPD$ yang masing-masing luasnya $x\text{ cm}^2$, $25\text{ cm}^2$, $36\text{ cm}^2$, $42\text{ cm}^2$. Nilai $x$ yang paling tepat adalah \ldots
+\begin{center}
+\begin{tikzpicture}[scale=1]
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (5.4,0);
+ \coordinate (D) at (5.4,3.2);
+ \coordinate (A) at (0,3.2);
+ \coordinate (P) at (2.492,2.174);
+ \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw[thick] (P) -- (A) (P) -- (B) (P) -- (C) (P) -- (D);
+ \node[left] at (A) {$A$};
+ \node[below left] at (B) {$B$};
+ \node[below right] at (C) {$C$};
+ \node[right] at (D) {$D$};
+ \node[below=2pt] at (P) {$P$};
+ \node at (2.3,2.8) {$25$};
+ \node at (0.9,1.75) {$36$};
+ \node at (4.15,1.65) {$42$};
+ \node at (2.35,0.85) {$x$};
+\end{tikzpicture}
+\end{center}
+\choices{$53$}{$64$}{$42$}{$26$}{$35$}
+\end{problem}

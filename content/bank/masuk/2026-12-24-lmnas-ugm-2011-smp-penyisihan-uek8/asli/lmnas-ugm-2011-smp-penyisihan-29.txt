@@ -1,0 +1,33 @@
+Perhatikan gambar di bawah ini.
+
+Diketahui:
+
+$AF=FB$
+
+$AD=\frac{2}{3}DC$
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (5.6,0);
+  \coordinate (A) at (2.2,4.4);
+  \coordinate (F) at ($(A)!0.5!(B)$);
+  \coordinate (D) at ($(A)!0.4!(C)$);
+  \coordinate (E) at ($(A)!0.4!(F)$);
+  \coordinate (H) at (intersection of B--D and F--C);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (B) -- (D);
+  \draw[thick] (F) -- (C);
+  \draw[thick] (E) -- (D);
+  \draw[thick, postaction={decorate}, decoration={markings, mark=at position 0.5 with {\arrow{Stealth[length=6pt]}}}] (E) -- (D);
+  \draw[thick, postaction={decorate}, decoration={markings, mark=at position 0.5 with {\arrow{Stealth[length=6pt]}}}] (F) -- (H);
+  \node[above] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[right] at (D) {$D$};
+  \node[left] at (E) {$E$};
+  \node[left] at (F) {$F$};
+  \node[below=2pt] at (H) {$H$};
+\end{tikzpicture}
+\end{center}
+Berapakah perbandingan panjang $HD$ dan $BH$?
+\choices{$3/5$}{$2/5$}{$2/3$}{$3/7$}{$4/7$}

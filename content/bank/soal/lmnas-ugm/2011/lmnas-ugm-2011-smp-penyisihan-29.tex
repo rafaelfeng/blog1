@@ -1,0 +1,53 @@
+% ---
+% id: lmnas-ugm-2011-smp-penyisihan-29
+% status: tinjau
+% sumber:
+%   label: LMNas UGM 2011 SMP Penyisihan/29
+%   kompetisi: LMNas UGM
+%   tahun: 2011
+%   jenjang: SMP
+%   babak: Penyisihan
+%   nomor: '29'
+%   negara: Indonesia
+%   atribusi: LMNas UGM 2011 SMP Penyisihan
+%   asal: masuk/2026-12-24-lmnas-ugm-2011-smp-penyisihan-uek8/tempel.tex
+%   ditambahkan: '2026-12-24'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-24-lmnas-ugm-2011-smp-penyisihan-uek8/asli/lmnas-ugm-2011-smp-penyisihan-29.txt
+% ---
+\begin{problem}
+Perhatikan gambar di bawah ini.
+
+Diketahui:
+
+$AF=FB$
+
+$AD=\frac{2}{3}DC$
+\begin{center}
+\begin{tikzpicture}[scale=1]
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (5.6,0);
+ \coordinate (A) at (2.2,4.4);
+ \coordinate (F) at ($(A)!0.5!(B)$);
+ \coordinate (D) at ($(A)!0.4!(C)$);
+ \coordinate (E) at ($(A)!0.4!(F)$);
+ \coordinate (H) at (intersection of B--D and F--C);
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (B) -- (D);
+ \draw[thick] (F) -- (C);
+ \draw[thick] (E) -- (D);
+ \draw[thick, postaction={decorate}, decoration={markings, mark=at position 0.5 with {\arrow{Stealth[length=6pt]}}}] (E) -- (D);
+ \draw[thick, postaction={decorate}, decoration={markings, mark=at position 0.5 with {\arrow{Stealth[length=6pt]}}}] (F) -- (H);
+ \node[above] at (A) {$A$};
+ \node[below left] at (B) {$B$};
+ \node[below right] at (C) {$C$};
+ \node[right] at (D) {$D$};
+ \node[left] at (E) {$E$};
+ \node[left] at (F) {$F$};
+ \node[below=2pt] at (H) {$H$};
+\end{tikzpicture}
+\end{center}
+Berapakah perbandingan panjang $HD$ dan $BH$?
+\choices{$3/5$}{$2/5$}{$2/3$}{$3/7$}{$4/7$}
+\end{problem}

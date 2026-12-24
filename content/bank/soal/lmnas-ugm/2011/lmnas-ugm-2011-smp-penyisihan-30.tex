@@ -1,0 +1,41 @@
+% ---
+% id: lmnas-ugm-2011-smp-penyisihan-30
+% status: tinjau
+% sumber:
+%   label: LMNas UGM 2011 SMP Penyisihan/30
+%   kompetisi: LMNas UGM
+%   tahun: 2011
+%   jenjang: SMP
+%   babak: Penyisihan
+%   nomor: '30'
+%   negara: Indonesia
+%   atribusi: LMNas UGM 2011 SMP Penyisihan
+%   asal: masuk/2026-12-24-lmnas-ugm-2011-smp-penyisihan-uek8/tempel.tex
+%   ditambahkan: '2026-12-24'
+% asli: content/bank/masuk/2026-12-24-lmnas-ugm-2011-smp-penyisihan-uek8/asli/lmnas-ugm-2011-smp-penyisihan-30.txt
+% ---
+\begin{problem}
+Segitiga samasisi $XYZ$ berada di dalam segitiga samasisi $ABC$ sedemikian sehingga luas $XYZ$ $75\%$ dari luas $ABC$. Jika segitiga $ABC$ memiliki sisi $2$, dan $Z$ lebih dekat dengan $A$ daripada dengan $C$, maka panjang $AZ$ adalah \ldots
+\begin{center}
+\begin{tikzpicture}[scale=1]
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (4.8,0);
+ \coordinate (A) at (2.4,{2.4*sqrt(3)});
+ \pgfmathsetmacro{\t}{(3-sqrt(6))/6}
+ \coordinate (Z) at ($(A)!\t!(C)$);
+ \coordinate (X) at ($(B)!\t!(A)$);
+ \coordinate (Y) at ($(C)!\t!(B)$);
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick, postaction={decorate}, decoration={markings, mark=at position 0.5 with {\arrow{|}}}] (X) -- (Y);
+ \draw[thick, postaction={decorate}, decoration={markings, mark=at position 0.5 with {\arrow{|}}}] (Y) -- (Z);
+ \draw[thick, postaction={decorate}, decoration={markings, mark=at position 0.5 with {\arrow{|}}}] (Z) -- (X);
+ \node[above] at (A) {$A$};
+ \node[below left] at (B) {$B$};
+ \node[below right] at (C) {$C$};
+ \node[left] at (X) {$X$};
+ \node[below] at (Y) {$Y$};
+ \node[right] at (Z) {$Z$};
+\end{tikzpicture}
+\end{center}
+\choices{$\frac{1}{24}$}{$\frac{\sqrt{3}}{8}$}{$\frac{3-\sqrt{6}}{3}$}{$\frac{2-\sqrt{3}}{2}$}{$\frac{\sqrt{2}}{6}$}
+\end{problem}
