@@ -1,0 +1,29 @@
+% ---
+% id: jmsc-2024-sd-penyisihan-level-3-23
+% status: terbit
+% sumber:
+%   label: JMSC 2024 SD Penyisihan Level 3/23
+%   kompetisi: JMSC
+%   tahun: 2024
+%   jenjang: SD
+%   babak: Penyisihan Level 3
+%   nomor: '23'
+%   negara: Indonesia
+%   atribusi: JMSC 2024 SD Penyisihan Level 3
+%   asal: wp_documents.zip (penyisihan-jmsc-mtk-level-3-2024.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: B
+% ---
+\begin{problem}
+Aufa mengikuti sayembara logo untuk Ibu Kota Negara (IKN). Aufa membuat sketsa pada grid berukuran $5$ cm $\times$ $9$ cm, seperti pada gambar di bawah ini. Aufa membuat logo tersebut dengan mengombinasikan bangun datar yakni persegi panjang dan bagian dari lingkaran. Berapakah luas daerah dari logo IKN yang dibuat Aufa dalam cm$^2$? Gunakan $\pi=3{,}14$.
+
+\begin{tikzpicture}[scale=.6]
+\fill[black!55] (0,5)--(1,5) arc(0:-90:1)--cycle (0,0)--(0,3) arc(180:90:1)--(1,0)--cycle (2,0)--(2,4) arc(180:90:1)--(3,0)--cycle (3,2) arc(180:90:2) arc(0:-90:2) (3,2) arc(90:0:2) arc(270:180:2) (6,0)--(6,3) arc(180:90:1)--(8,4) arc(90:0:1)--(9,0) arc(270:180:1)--(8,3)--(7,3)--(7,0)--cycle;
+\draw[thin] (0,0) grid (9,5);
+\end{tikzpicture}
+\choices{$22{,}24$}{$22{,}27$}{$22{,}42$}{$22{,}72$}
+\end{problem}
+
+\begin{solution}
+Ada $13$ kotak penuh, $6$ seperempat lingkaran berjari-jari $1$ ($6\cdot0{,}785=4{,}71$), dan $2$ daun yang masing-masing luasnya $2\cdot\frac14\cdot3{,}14\cdot4-4=2{,}28$. Jumlahnya $13+4{,}71+4{,}56=22{,}27$ cm$^2$.
+\end{solution}

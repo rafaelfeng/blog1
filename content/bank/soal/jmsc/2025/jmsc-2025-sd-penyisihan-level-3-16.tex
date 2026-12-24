@@ -1,0 +1,30 @@
+% ---
+% id: jmsc-2025-sd-penyisihan-level-3-16
+% status: terbit
+% sumber:
+%   label: JMSC 2025 SD Penyisihan Level 3/16
+%   kompetisi: JMSC
+%   tahun: 2025
+%   jenjang: SD
+%   babak: Penyisihan Level 3
+%   nomor: '16'
+%   negara: Indonesia
+%   atribusi: JMSC 2025 SD Penyisihan Level 3
+%   asal: wp_documents.zip (2025-jmsc-mtk-level-3-unlocked.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: B
+% ---
+\begin{problem}
+Arga menggambar pola yang ditunjukkan pada gambar berikut. Jarak horizontal antara titik $M$ dan $N$ adalah $a$ dan jarak vertikal antara titik $M$ dan $N$ adalah $b$. Pola ini digambar dari $1$ hingga $2025$. Temukan nilai dari $\dfrac ba$.
+
+\begin{tikzpicture}[thick,scale=.36]
+\draw (0,0)node[left]{$M$}--(1,0)--(1,-2)--(-2,-2)--(-2,-6)--(3,-6)--(3,-12)--(-4,-12)node[above right]{$N$};
+\path[font=\small] (.5,0)node[above]{1} (1,-1)node[right]{2} (-.4,-2)node[above]{3} (-2,-4)node[right]{4} (.7,-6)node[above]{5} (3,-9)node[right]{6} (-.5,-12)node[above]{7};
+\draw[<->,thin] (-4,1.3)--node[above]{$a$}(0,1.3);\draw[<->,thin] (-5,0)--node[left]{$b$}(-5,-12);
+\end{tikzpicture}
+\choices{$1011$}{$1012$}{$1013$}{$1014$}
+\end{problem}
+
+\begin{solution}
+Setelah ruas ke-$1,3,5,7,\ldots$ posisi mendatarnya $1,-2,3,-4,\ldots$, jadi setelah ruas ke-2025 $a=1013$. Jarak tegaknya $b=2+4+\cdots+2024=1012\cdot1013$. Maka $\frac ba=1012$.
+\end{solution}

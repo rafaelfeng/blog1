@@ -1,0 +1,31 @@
+% ---
+% id: jmsc-2023-sd-penyisihan-level-3-29
+% status: terbit
+% sumber:
+%   label: JMSC 2023 SD Penyisihan Level 3/29
+%   kompetisi: JMSC
+%   tahun: 2023
+%   jenjang: SD
+%   babak: Penyisihan Level 3
+%   nomor: '29'
+%   negara: Indonesia
+%   atribusi: JMSC 2023 SD Penyisihan Level 3
+%   asal: wp_documents.zip (2023-jmsc-mtk-level-3-1.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: C
+% catatan: Naskah menulis ``garis $AF$ dan garis $BC$ berpotongan di $E$''; gambarnya menunjukkan garis $BD$.
+% ---
+\begin{problem}
+$BCDF$ adalah persegi panjang, titik $A$ pada sisi $BC$, garis $AF$ dan garis $BD$ berpotongan di $E$. Tentukan luas daerah yang diarsir pada gambar berikut!
+
+\begin{tikzpicture}[thick,scale=1.1]
+\filldraw[fill=black!25] (0,0)--(0,1.7)--(1.6,1.7)--(2.12,1.12)--cycle;
+\draw (0,0)--(3.2,0)--(3.2,1.7)--(1.6,1.7) (1.6,1.7)--(3.2,0) (0,0)--(3.2,1.7);
+\path (0,0)node[below left]{$D$} (3.2,0)node[below right]{$F$} (3.2,1.7)node[above right]{$B$} (0,1.7)node[above left]{$C$} (1.6,1.7)node[above]{$A$} (2.13,1.13)node[below=2pt]{$E$} (2.38,1.5)node{\scriptsize 2 cm$^2$} (2.86,1.0)node{\scriptsize 3 cm$^2$};
+\end{tikzpicture}
+\choices{$4{,}5$}{$5$}{$5{,}5$}{$7$}
+\end{problem}
+
+\begin{solution}
+$AE:EF=2:3$, jadi $\triangle DEF$ luasnya $3\cdot\frac32=4{,}5$. Setengah persegi panjang $=3+4{,}5=7{,}5$, jadi daerah yang diarsir $7{,}5-2=5{,}5$ cm$^2$.
+\end{solution}

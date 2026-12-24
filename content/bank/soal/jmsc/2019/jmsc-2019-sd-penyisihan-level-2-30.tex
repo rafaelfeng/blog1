@@ -1,0 +1,28 @@
+% ---
+% id: jmsc-2019-sd-penyisihan-level-2-30
+% status: terbit
+% sumber:
+%   label: JMSC 2019 SD Penyisihan Level 2/30
+%   kompetisi: JMSC
+%   tahun: 2019
+%   jenjang: SD
+%   babak: Penyisihan Level 2
+%   nomor: '30'
+%   negara: Indonesia
+%   atribusi: JMSC 2019 SD Penyisihan Level 2
+%   asal: wp_documents.zip (penyisihan_math_jmsc_2019.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: Segitiga kecil yang dipakai bersama diisi 3
+% ---
+\begin{problem}
+Isilah setiap segitiga kecil dengan bilangan $1$, $2$, $3$, $4$, atau $5$ agar jumlah seluruh bilangan pada setiap sudut segitiga besar sama dengan $9$. (Setiap bilangan hanya digunakan sekali.)
+
+\begin{tikzpicture}[thick]
+\foreach \s in {0,1.75} \draw[shift={(\s,0)}] (0,0)--(2.5,0)--(60:2.5)--cycle (60:1.75)--++(.75,0);
+\draw (.75,0)--(60:.75) (3.5,0)--++(60:.75);
+\end{tikzpicture}
+\end{problem}
+
+\begin{solution}
+Jumlah kedua segitiga besar $9+9=18$ menghitung segitiga kecil di tengah dua kali, sedangkan $1+2+3+4+5=15$. Jadi yang di tengah $18-15=3$. Dua sudut lain segitiga pertama diisi $1$ dan $5$, segitiga kedua $2$ dan $4$ (atau sebaliknya).
+\end{solution}

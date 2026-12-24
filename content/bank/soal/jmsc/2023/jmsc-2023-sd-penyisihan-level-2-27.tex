@@ -1,0 +1,31 @@
+% ---
+% id: jmsc-2023-sd-penyisihan-level-2-27
+% status: terbit
+% sumber:
+%   label: JMSC 2023 SD Penyisihan Level 2/27
+%   kompetisi: JMSC
+%   tahun: 2023
+%   jenjang: SD
+%   babak: Penyisihan Level 2
+%   nomor: '27'
+%   negara: Indonesia
+%   atribusi: JMSC 2023 SD Penyisihan Level 2
+%   asal: wp_documents.zip (2023-jmsc-mtk-level-2-1.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: C
+% ---
+\begin{problem}
+Andi suka bermain timbangan, seperti pada gambar di bawah ini. Jika berat total adalah $72$ gram, huruf apakah yang paling ringan dari timbangan Andi?
+
+\begin{tikzpicture}[font=\small,b/.style={draw,minimum size=.48cm,inner sep=0}]
+\node[draw,minimum width=.9cm] at (1.5,1.45){72};
+\draw (.5,.8)--(.5,1.0)--(2.5,1.0)--(2.5,.8) (1.5,1.2)--(1.5,1.0) (0,.24)--(0,.8)--(1,.8)--(1,.24) (2,.24)--(2,.8)--(3,.8)--(3,.24);
+\foreach \x/\y in {0/0,1/0,2/0,3/0,0/1,1/1,2/1,3/1,3/2} \draw (\x,-.8*\y-.24)--(\x,-.8*\y-.56);
+\foreach \x/\y/\n in {0/0/Q,0/1/Q,0/2/R,1/0/P,1/1/P,1/2/P,2/0/P,2/1/S,2/2/Q,3/0/R,3/1/R,3/2/P,3/3/Q} \node[b] at (\x,-.8*\y){\n};
+\end{tikzpicture}
+\choices{P}{Q}{R}{S}
+\end{problem}
+
+\begin{solution}
+Setiap lengan setimbang, jadi tiap untaian beratnya $18$ gram. $3P=18$ memberi $P=6$; $2Q+R=18$ dan $2R+Q=12$ memberi $Q=8$, $R=2$; lalu $S=18-6-8=4$. Yang paling ringan $R$.
+\end{solution}

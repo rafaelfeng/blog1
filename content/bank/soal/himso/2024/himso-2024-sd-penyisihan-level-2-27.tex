@@ -1,0 +1,27 @@
+% ---
+% id: himso-2024-sd-penyisihan-level-2-27
+% status: tinjau
+% sumber:
+%   label: HIMSO 2024 SD Penyisihan Level 2/27
+%   kompetisi: HIMSO
+%   tahun: 2024
+%   jenjang: SD
+%   babak: Penyisihan Level 2
+%   nomor: '27'
+%   negara: Indonesia
+%   atribusi: HIMSO 2024 SD Penyisihan Level 2
+%   asal: wp_documents.zip (mtk-level-2.pdf)
+%   ditambahkan: '2026-12-24'
+% catatan: 'Ada dua jawaban: sel kiri atas pada gambar kanan tidak bersebelahan dengan sel berangka, jadi boleh diarsir (5 sel) atau tidak (4 sel). Kunci resmi tidak ada.'
+% ---
+\begin{problem}
+Perhatikan gambar di bawah ini. Pada gambar sebelah kiri angka yang berada di dalam sel menyatakan banyak sel yang diarsir di sekelilingnya. Berapa banyak sel yang diarsir pada gambar sebelah kanan?
+
+\begin{tikzpicture}[thick,scale=.36,font=\footnotesize]
+\newcommand\sel[3]{\filldraw[fill=#3] (#1,#2) +(1,0)--+(.5,.866)--+(-.5,.866)--+(-1,0)--+(-.5,-.866)--+(.5,-.866)--cycle;}
+\foreach \s in {0,10}{\foreach \y in {0,1,2,3,4} {\sel{\s}{1.732*\y}{white}}\foreach \y in {.5,1.5,2.5,3.5} {\sel{\s+1.5}{1.732*\y}{white}}\foreach \y in {1,2,3} {\sel{\s+3}{1.732*\y}{white}}\foreach \y in {1.5,2.5} {\sel{\s+4.5}{1.732*\y}{white}}}
+\sel{1.5}{.866}{black!35}\sel{1.5}{2.598}{black!35}\sel{1.5}{6.062}{black!35}\sel{4.5}{2.598}{black!35}\sel{4.5}{4.33}{black!35}
+\foreach \x/\y/\n in {0/0/1,0/1/2,0/2/1,3/1/3,3/2/3,3/3/2,10/0/1,10/2/1,11.5/1.5/3,13/1/2,13/3/3,14.5/1.5/1} \node at (\x,1.732*\y){\n};
+\end{tikzpicture}
+\choices{$4$}{$5$}{$6$}{$7$}
+\end{problem}
