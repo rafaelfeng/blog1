@@ -238,10 +238,34 @@ create or replace function situs.kunci_buku(b text, n text) returns text languag
     else encode(sha256(convert_to((select nilai from situs.kunci_isi where nama = 'induk') || ':' || n || ':' || b, 'UTF8')), 'base64') end
 $$;
 
+-- ---- One account for one mailbox. The login server already refuses the same address twice, whatever
+-- the capitals. This also sees through the other ways to write one mailbox: dots and +words at Gmail,
+-- +words at a few other providers. Accounts from before this rule keep working; kelola.html lists them.
+create or replace function situs.kunci_surel(t text) returns text language sql immutable set search_path = '' as $$
+  select case when d in ('gmail.com', 'googlemail.com') then replace(split_part(n, '+', 1), '.', '') || '@gmail.com'
+    when d in ('outlook.com', 'hotmail.com', 'live.com', 'icloud.com', 'proton.me', 'protonmail.com') then split_part(n, '+', 1) || '@' || d
+    else n || '@' || d end
+  from (select regexp_replace(x, '@[^@]*$', '') n, substring(x from '[^@]*$') d from (select lower(btrim(t)) x) a) b
+$$;
+-- PT409: the login server passes a code of this form on to the page (src/assets/js/server.js)
+create or replace function situs.jaga_surel(u uuid, surel text) returns void language plpgsql set search_path = '' as $$
+declare k text := situs.kunci_surel(surel);
+begin
+  if coalesce(k, '') = '' then return; end if;
+  perform pg_advisory_xact_lock(hashtextextended('surel:' || k, 0)); -- two sign-ups at the same moment
+  if exists (select 1 from auth.users x where x.id <> u and situs.kunci_surel(x.email) = k) then raise sqlstate 'PT409' using message = 'surel dipakai'; end if;
+end $$;
+create or replace function situs.anggota_surel() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if situs.kunci_surel(new.email) is distinct from situs.kunci_surel(old.email) then perform situs.jaga_surel(new.id, new.email); end if;
+  return new;
+end $$;
+
 -- a member row for every new account, from the data of the signup form
 create or replace function situs.anggota_baru() returns trigger language plpgsql security definer set search_path = '' as $$
 declare d jsonb := coalesce(new.raw_user_meta_data, '{}'::jsonb);
 begin
+  perform situs.jaga_surel(new.id, new.email);
   insert into situs.anggota (id, nama, peran, sekolah, provinsi, wa) values (
     new.id, coalesce(nullif(situs.rapi(d ->> 'nama', 80), ''), split_part(coalesce(new.email, 'anggota'), '@', 1)),
     situs.rapi(d ->> 'peran', 30), situs.rapi(d ->> 'sekolah', 100), situs.rapi(d ->> 'provinsi', 60), situs.rapi(d ->> 'wa', 20)
@@ -252,6 +276,9 @@ end $$;
 do $$ begin
   if not exists (select 1 from pg_trigger where tgname = 'situs_anggota_baru' and tgrelid = 'auth.users'::regclass) then
     create trigger situs_anggota_baru after insert on auth.users for each row execute function situs.anggota_baru();
+  end if;
+  if not exists (select 1 from pg_trigger where tgname = 'situs_anggota_surel' and tgrelid = 'auth.users'::regclass) then
+    create trigger situs_anggota_surel after update of email on auth.users for each row execute function situs.anggota_surel();
   end if;
 end $$;
 
@@ -662,6 +689,11 @@ begin
   perform situs.wajib_pengelola();
   return jsonb_build_object(
     'jumlah', (select count(*) from situs.anggota),
+    -- accounts of one mailbox, from before jaga_surel, with what each of them holds
+    'kembar', (select coalesce(jsonb_agg(y.isi order by y.awal), '[]'::jsonb) from (
+      select min(a.dibuat) awal, jsonb_agg(jsonb_build_object('id', a.id, 'nama', a.nama, 'email', us.email, 'wa', a.wa, 'dibuat', situs.ms(a.dibuat),
+        'buku', (select count(*) from situs.keanggotaan z where z.id = a.id), 'kontes', (select count(*) from situs.ikut i where i.id = a.id)) order by a.dibuat) isi
+      from auth.users us join situs.anggota a on a.id = us.id where coalesce(us.email, '') <> '' group by situs.kunci_surel(us.email) having count(*) > 1) y),
     'buku', (select coalesce(jsonb_agg(jsonb_build_object('slug', b.slug, 'judul', b.judul) order by b.judul), '[]'::jsonb) from situs.buku b),
     'pesanan', (select coalesce(jsonb_agg(jsonb_build_object('no', p.no, 'id', p.id, 'buku', p.buku, 'kelas', p.kelas, 'harga', p.harga, 'dibuat', situs.ms(p.dibuat),
         'nama', a.nama, 'sekolah', a.sekolah, 'wa', a.wa, 'email', us.email) order by p.no), '[]'::jsonb)

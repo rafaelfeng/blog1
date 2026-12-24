@@ -1,4 +1,4 @@
-// kursus/index.html: the courses. site.yml `kursus` holds the list; while it is empty the page says
+// kursus/index.html: the courses, for members only like everything in kursus/ (scripts/lib/gerbang.js). site.yml `kursus` holds the list; while it is empty the page says
 // openly that the courses are being prepared, and what can be used until then.
 // With the server, classes made on kelola-kursus.html take the place of this list in the browser
 // (src/assets/js/kursus.js). The pages behind a login are in kursus-ruang-templates.js; docs/kursus.md.
@@ -69,7 +69,7 @@ function kursusPage({ site, jumlah = {} }) {
   // the drawing at the top; with the server the class that is promoted takes its place (kursus.js)
   const gambar = `<div class="kl-sampul" data-w="0">${Kartu.svg({ slug: 'kursus', sampul: 2 })}</div>`;
   return layout({
-    site, rel, title: 'Kursus', skrip: sv ? [...require('./kursus-ruang-templates').ALAT, 'kursus.js'] : [], nav: 'kursus', bodyClass: 'tool-page kursus-page rk rk-buka', bingkai: B.umum({ site, rel }),
+    site, rel, title: 'Kursus', skrip: sv ? [...require('./kursus-ruang-templates').ALAT, 'kursus.js'] : [], nav: 'kursus', khusus: 'anggota', bodyClass: 'tool-page kursus-page rk rk-buka', bingkai: B.umum({ site, rel }),
     body: `<link rel="stylesheet" href="${rel}assets/css/ruang-alat.css"><header class="rk-pembuka ku-atas"><div>
       <h1>Kelas olimpiade matematika online</h1>
       <p class="lead">Belajar bersama pengajar, dengan soal dari bank soal yang sama. Jadwal, catatan, tugas, dan rapor ada di satu tempat.</p>
@@ -90,11 +90,11 @@ function kursusPage({ site, jumlah = {} }) {
     <div class="rk-untuk" id="peran"><section><h2>Untuk orang tua</h2><p>Ikuti jadwal, kehadiran, nilai, rapor, dan tagihan anakmu dari akunmu sendiri. Minta kode dari anakmu, lalu masukkan di sini.</p><a class="btn" href="keluarga.html">Buka ruang orang tua</a></section></div>` : ''}`,
   });
 }
-// kursus/kelas.html?k=<class>: everything about one class, for everyone. Filled by src/assets/js/kursus.js.
+// kursus/kelas.html?k=<class>: everything about one class, for every member. Filled by src/assets/js/kursus.js.
 function kelasPage({ site }) {
   const rel = '../', B = require('./kursus-bingkai');
   return layout({
-    site, rel, title: 'Kelas', skrip: [...require('./kursus-ruang-templates').ALAT, 'kursus.js'], nav: 'kursus', bodyClass: 'tool-page kursus-page rk rk-buka', bingkai: B.umum({ site, rel }),
+    site, rel, title: 'Kelas', skrip: [...require('./kursus-ruang-templates').ALAT, 'kursus.js'], nav: 'kursus', khusus: 'anggota', bodyClass: 'tool-page kursus-page rk rk-buka', bingkai: B.umum({ site, rel }),
     body: `<link rel="stylesheet" href="${rel}assets/css/ruang-alat.css">` + '<div data-kursus-info><p class="ka-muat" role="status">Memuat…</p></div><section class="ku-lain" data-kursus-lain hidden><h2>Kelas lain</h2><ul class="ku-daftar"></ul></section>'
       + `<template data-kursus-isi><section class="ku-ringkas"><h2>Yang kamu dapat di kelas ini</h2><ul>${ISI.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ul></section></template>`,
   });

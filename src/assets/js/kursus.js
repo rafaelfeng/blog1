@@ -5,7 +5,7 @@
   'use strict';
   var K = window.Kursus, daftar = document.querySelector('[data-kursus-daftar]'), satu = document.querySelector('[data-kursus-info]');
   if (!K || !(daftar || satu)) return;
-  var A = K.A, el = A.el, S = window.PBServer, X = window.PBKelas, sisa = X.sisa;
+  var A = K.A, el = A.el, X = window.PBKelas, sisa = X.sisa;
   function ikut(k) {
     var pesan = A.isian('Ceritakan sedikit tentang dirimu', { rows: 4, maxlength: 600, placeholder: 'Pengalaman olimpiade, target, atau hal yang ingin ditanyakan' }, 'Boleh kosong. Dibaca pengelola dan pengajarmu.'), jadi;
     A.dialog('Daftar ' + k.nama, [el('p', K.harga(k) + '. ' + (k.harga ? 'Tempatmu dibuka setelah pembayaran diperiksa.' : 'Tempatmu dibuka setelah pendaftaran diperiksa.')), pesan], 'Kirim pendaftaran', function () {
@@ -17,7 +17,7 @@
     if (k.saya === 'menunggu') return el('a', 'Lihat pendaftaranmu', { 'class': 'btn btn-ghost', href: 'saya.html' });
     if (k.status !== 'buka') return el('small', 'Pendaftaran ditutup');
     if (sisa(k) < 1) return el('small', 'Kelas penuh');
-    return S.ada() ? A.tombol('Daftar kelas ini', function () { ikut(k); }) : el('a', 'Masuk untuk mendaftar', { 'class': 'btn', href: '../login.html?next=' + encodeURIComponent(location.pathname + location.search) });
+    return A.tombol('Daftar kelas ini', function () { ikut(k); });
   }
   function tanggal(k) { return k.mulai ? 'Mulai ' + K.tglIso(k.mulai) + (k.selesai ? ' sampai ' + K.tglIso(k.selesai) : '') : ''; }
   function alamat(k) { return 'kelas.html?k=' + k.slug; }
@@ -55,7 +55,7 @@
     if (U.length > 1) tempat.appendChild(K.saring(U.map(function (k) { return [k.slug, k.nama]; }), U[0].slug, function (s) { lukis(U.filter(function (k) { return k.slug === s; })[0]); }, 'Kelas pilihan'));
   }
   function buka(ada) { A.$('[data-kursus-muat]').hidden = true; A.$('[data-kursus-kosong]').hidden = ada; A.$('[data-kursus-ada]').hidden = !ada; }
-  if (daftar) K.rpc('kursus_daftar', {}, { tamu: true }).then(function (d) {
+  if (daftar) K.rpc('kursus_daftar').then(function (d) {
     if (!d.length) return buka(false);
     var ada = ['SD', 'SMP', 'SMA'].filter(function (j) { return d.some(function (k) { return k.jenjang === j; }); }), fokus = window.PBFokus && window.PBFokus.get().j, saring = A.$('[data-kursus-saring]');
     // the school level that the reader chose for the whole site
@@ -82,9 +82,9 @@
   // before the new kursus.sql is run, the list still has enough of a class to enroll
   function satuKelas() {
     var kode = K.param('k');
-    return K.rpc('kursus_info', { kode: kode }, { tamu: true }).catch(function (e) {
+    return K.rpc('kursus_info', { kode: kode }).catch(function (e) {
       if (!/PGRST202|schema cache/.test(e.kode + e.message)) throw e;
-      return K.rpc('kursus_daftar', {}, { tamu: true }).then(function (d) { var k = d.filter(function (x) { return x.slug === kode; })[0]; if (!k) throw e; return Object.assign({ bab: [], sesi: [], untuk: '', capaian: '' }, k); });
+      return K.rpc('kursus_daftar').then(function (d) { var k = d.filter(function (x) { return x.slug === kode; })[0]; if (!k) throw e; return Object.assign({ bab: [], sesi: [], untuk: '', capaian: '' }, k); });
     });
   }
   if (satu) satuKelas().then(function (k) {
@@ -106,7 +106,7 @@
     el('aside', [el('strong', K.harga(k)), kursi(k), el('dl', fakta.filter(function (f) { return f[1]; }).map(function (f) { return el('div', [el('dt', f[0]), el('dd', f[1])]); })), daftarkan, el('p', [el('span', 'Bagikan kelas ini'), el('a', 'WhatsApp', { href: 'https://wa.me/?text=' + encodeURIComponent(k.nama + ' di ' + (K.cfg.nama || document.title) + ': ' + url), target: '_blank', rel: 'noopener' }), el('button', 'Salin tautan', { type: 'button', onclick: function () { A.salin(url, 'Tautan kelas disalin.'); } })], { 'class': 'ku-bagi' })], { id: 'daftar', 'aria-label': 'Harga dan pendaftaran' })], { 'class': 'rk-satu' }));
     if (pita) { satu.appendChild(pita); if ('IntersectionObserver' in window) new IntersectionObserver(function (E) { pita.hidden = E[0].isIntersecting; }).observe(A.$('#daftar')); }
     // other classes, the same level first
-    K.rpc('kursus_daftar', {}, { tamu: true }).then(function (d) {
+    K.rpc('kursus_daftar').then(function (d) {
       var L = d.filter(function (x) { return x.slug !== k.slug && X.buka(x) && !x.saya; }).sort(function (a, b) { return (b.jenjang === k.jenjang) - (a.jenjang === k.jenjang); }).slice(0, 3), lain = A.$('[data-kursus-lain]'), ul = A.$('ul', lain);
       if (!L.length) return;
       ul.dataset.jumlah = '3'; ul.append.apply(ul, L.map(kartu)); lain.hidden = false;

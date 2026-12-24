@@ -169,6 +169,10 @@ create index if not exists kursus_tiket_pesan_tiket on situs.kursus_tiket_pesan 
 -- ---- added with the course area (December 2026); "if not exists" so that an older database gets them too
 alter table situs.kursus add column if not exists untuk text not null default '';   -- who the class is meant for
 alter table situs.kursus add column if not exists capaian text not null default ''; -- what a pupil can do afterwards, one per line
+-- the application of a tutor: the answers in groups (situs.rapi_lamaran), when a manager opened it, when it was decided
+alter table situs.pengajar add column if not exists lamaran jsonb not null default '{}'::jsonb;
+alter table situs.pengajar add column if not exists dibaca timestamptz;
+alter table situs.pengajar add column if not exists diputus timestamptz;
 -- how a class is shown and promoted: sampul 0 = the drawing is chosen by the name (src/assets/js/kelas-kartu.js),
 -- unggulan = large at the top of kursus/, promo = may appear in the pop-up (src/assets/js/promo.js), until promo_sampai
 alter table situs.kursus add column if not exists sampul smallint not null default 0 check (sampul between 0 and 6);
@@ -492,16 +496,18 @@ create or replace function situs.silabus(k text) returns jsonb language sql stab
   select coalesce(jsonb_agg(jsonb_build_object('no', b.no, 'judul', b.judul, 'ket', b.ket, 'selesai', situs.ms(b.selesai), 'sesi', (select count(*) from situs.kursus_sesi s where s.bab = b.no and s.status <> 'batal')) order by b.urutan), '[]'::jsonb)
   from situs.kursus_bab b where b.kursus = k
 $$;
+-- both lists are for accounts only: a visitor may not call them (the last part of this file)
 create or replace function public.kursus_daftar() returns jsonb language sql stable security definer set search_path = '' as $$
   select coalesce(jsonb_agg(situs.kursus_json(c) || jsonb_build_object('unggulan', c.unggulan, 'promo', c.promo and (c.promo_sampai is null or c.promo_sampai >= (now() at time zone 'Asia/Jakarta')::date), 'promo_teks', c.promo_teks,
-      'saya', (select m.status from situs.kursus_murid m where m.kursus = c.slug and m.id = auth.uid()))
+      'saya', (select m.status from situs.kursus_murid m where m.kursus = c.slug and m.id = s.u))
     order by c.status <> 'buka', not c.unggulan, c.mulai nulls last, c.nama), '[]'::jsonb)
-  from situs.kursus c where c.status in ('buka', 'jalan') and c.tampil and c.jenis <> 'privat'
+  from (select situs.saya() u) s cross join situs.kursus c where c.status in ('buka', 'jalan') and c.tampil and c.jenis <> 'privat'
 $$;
--- the public page of one class: no meeting link, no names of pupils
+-- the page of one class for members who are not in it: no meeting link, no names of pupils
 create or replace function public.kursus_info(kode text) returns jsonb language plpgsql stable security definer set search_path = '' as $$
 declare c situs.kursus;
 begin
+  perform situs.saya();
   select * into c from situs.kursus x where x.slug = kode and x.status in ('buka', 'jalan') and x.tampil and x.jenis <> 'privat';
   if not found then raise exception 'tidak ada'; end if;
   return situs.kursus_json(c) || jsonb_build_object('untuk', c.untuk, 'capaian', c.capaian, 'bab', situs.silabus(kode), 'saya', (select m.status from situs.kursus_murid m where m.kursus = kode and m.id = auth.uid()),
@@ -551,12 +557,13 @@ create or replace function public.kursus_saya() returns jsonb language plpgsql s
 declare u uuid := situs.saya(); g situs.pengajar;
 begin
   select * into g from situs.pengajar x where x.id = u;
-  return jsonb_build_object('versi', 2, 'sekarang', situs.ms(now()), 'tagihan', situs.tagihan_murid(u),
+  return jsonb_build_object('versi', 2, 'lamar', 2, 'sekarang', situs.ms(now()), 'tagihan', situs.tagihan_murid(u),
     'wali', (select coalesce(jsonb_agg(jsonb_build_object('id', w.wali, 'nama', situs.nama_anggota(w.wali)) order by w.dibuat), '[]'::jsonb) from situs.kursus_wali w where w.anak = u),
     -- questions that no tutor has answered
     'tanya', case when g.status = 'aktif' then (select coalesce(jsonb_agg(jsonb_build_object('no', q.no, 'kursus', q.kursus, 'judul', q.judul, 'nama', c.nama, 'dari', situs.nama_anggota(q.id), 'waktu', situs.ms(q.waktu)) order by q.no), '[]'::jsonb)
       from situs.kursus_tanya q join situs.kursus c on c.slug = q.kursus join situs.kursus_pengajar k on k.kursus = q.kursus and k.id = u where not q.beres and not exists (select 1 from situs.kursus_tanya_balas b where b.tanya = q.no and b.guru)) else '[]'::jsonb end,
-    'pengajar', case when g.id is not null then jsonb_build_object('status', g.status, 'jenjang', g.jenjang, 'bidang', g.bidang, 'pengalaman', g.pengalaman, 'bio', g.bio, 'waktu', g.waktu, 'ganti', g.ganti, 'catatan', g.catatan) end,
+    'pengajar', case when g.id is not null then jsonb_build_object('status', g.status, 'jenjang', g.jenjang, 'bidang', g.bidang, 'pengalaman', g.pengalaman, 'bio', g.bio, 'waktu', g.waktu, 'ganti', g.ganti, 'catatan', g.catatan,
+      'lamaran', g.lamaran, 'dikirim', situs.ms(g.dibuat), 'dibaca', situs.ms(g.dibaca), 'diputus', situs.ms(g.diputus)) end,
     'kelas', (select coalesce(jsonb_agg(situs.kursus_json(c) || jsonb_build_object('no', m.urut, 'ikut', m.status, 'catatan', m.catatan, 'sampai', m.sampai, 'terbuka', case when m.status = 'aktif' and c.status <> 'draf' and (m.sampai is null or m.sampai >= situs.hari_ini()) then true else false end)
         order by c.status = 'selesai', c.nama), '[]'::jsonb) from situs.kursus_murid m join situs.kursus c on c.slug = m.kursus where m.id = u),
     'mengajar', case when g.status = 'aktif' then (select coalesce(jsonb_agg(situs.kursus_json(c) || jsonb_build_object('ganti', x.ganti) order by c.status = 'selesai', c.nama), '[]'::jsonb)
@@ -581,7 +588,7 @@ end $$;
 create or replace function public.kursus_peran() returns jsonb language plpgsql stable security definer set search_path = '' as $$
 declare u uuid := situs.saya(); a boolean := situs.pengajar_aktif(situs.saya());
 begin
-  return jsonb_build_object('pengajar', a, 'murid', exists (select 1 from situs.kursus_murid m where m.id = u and m.status = 'aktif'),
+  return jsonb_build_object('pengajar', a, 'pelamar', exists (select 1 from situs.pengajar g where g.id = u and g.status = 'menunggu'), 'murid', exists (select 1 from situs.kursus_murid m where m.id = u and m.status = 'aktif'),
     'wali', exists (select 1 from situs.kursus_wali w where w.wali = u), 'kabar', (select count(*) from situs.kursus_kabar x where x.id = u and x.dibaca is null),
     -- the classes for the menu of the course area
     'kelas', (select coalesce(jsonb_agg(jsonb_build_object('k', c.slug, 'n', c.nama, 'p', y.p) order by c.nama), '[]'::jsonb) from (select m.kursus, 'murid' p from situs.kursus_murid m where m.id = u and situs.murid_aktif(m.kursus, u)
@@ -1136,14 +1143,34 @@ begin
 end $$;
 
 -- ------------------------------------------------------------------ tutors
+-- the answers that only managers read. The choices are the same as in scripts/lib/lamaran-templates.js
+create or replace function situs.rapi_lamaran(p jsonb) returns jsonb language sql stable set search_path = '' as $$
+  select jsonb_build_object(
+    'kelas', coalesce(c.slug, ''), 'kelas_nama', coalesce(c.nama, ''), 'alasan', situs.teks(p ->> 'alasan', 1000),
+    'status', case when p ->> 'status' in ('Mahasiswa', 'Guru sekolah', 'Pengajar les atau lepas', 'Lulusan, bekerja di bidang lain', 'Lainnya') then p ->> 'status' else '' end,
+    'pendidikan', situs.rapi(p ->> 'pendidikan', 160), 'kota', situs.rapi(p ->> 'kota', 60),
+    'lama', case when p ->> 'lama' in ('Belum pernah', 'Kurang dari 1 tahun', '1 sampai 3 tahun', 'Lebih dari 3 tahun') then p ->> 'lama' else '' end,
+    'prestasi', situs.teks(p ->> 'prestasi', 1000), 'bawaan', situs.teks(p ->> 'bawaan', 1200),
+    'alat', (select coalesce(jsonb_agg(x), '[]'::jsonb) from unnest(array['Modul sendiri', 'Kumpulan soal', 'Rekaman mengajar', 'Tablet atau papan tulis digital', 'Kamera dan mikrofon']) x where coalesce(p -> 'alat', '[]') ? x),
+    'tautan', situs.tautan(left(p ->> 'tautan', 400)),
+    'jam', case when p ->> 'jam' in ('1 sampai 3 jam', '4 sampai 6 jam', '7 sampai 10 jam', 'Lebih dari 10 jam') then p ->> 'jam' else '' end,
+    'mulai', case when p ->> 'mulai' ~ '^20[0-9]{2}-[01][0-9]-[0-3][0-9]$' then p ->> 'mulai' else '' end, 'wa', situs.rapi(p ->> 'wa', 20))
+  from (select 1) satu left join situs.kursus c on c.slug = p ->> 'kelas' and c.status in ('buka', 'jalan') and c.tampil and c.jenis <> 'privat'
+$$;
+-- p.lamaran: the answers above. A page from before them sends none and what is stored stays
 create or replace function public.kursus_lamar(p jsonb) returns void language plpgsql security definer set search_path = '' as $$
-declare u uuid := situs.saya(); j text[] := array(select x from jsonb_array_elements_text(coalesce(p -> 'jenjang', '[]')) x where x in ('SD', 'SMP', 'SMA'));
+declare u uuid := situs.saya(); l jsonb := case when jsonb_typeof(p -> 'lamaran') = 'object' then situs.rapi_lamaran(p -> 'lamaran') end;
+  j text[] := array(select x from jsonb_array_elements_text(coalesce(p -> 'jenjang', '[]')) x where x in ('SD', 'SMP', 'SMA'));
 begin
   if j = '{}' or situs.rapi(p ->> 'bidang', 200) = '' or length(situs.teks(p ->> 'pengalaman', 3000)) < 20 then raise exception 'lamaran'; end if;
-  insert into situs.pengajar as g (id, jenjang, bidang, pengalaman, bio) values (u, j, situs.rapi(p ->> 'bidang', 200), situs.teks(p ->> 'pengalaman', 3000), situs.teks(p ->> 'bio', 500))
-  on conflict (id) do update set jenjang = excluded.jenjang, bidang = excluded.bidang, pengalaman = excluded.pengalaman, bio = excluded.bio, status = 'menunggu', dibuat = now()
+  if l is not null and (length(l ->> 'alasan') < 20 or length(l ->> 'bawaan') < 20 or '' in (l ->> 'status', l ->> 'lama', l ->> 'jam') or length(regexp_replace(l ->> 'wa', '[^0-9]', '', 'g')) < 8) then raise exception 'lamaran'; end if;
+  insert into situs.pengajar as g (id, jenjang, bidang, pengalaman, bio, lamaran) values (u, j, situs.rapi(p ->> 'bidang', 200), situs.teks(p ->> 'pengalaman', 3000), situs.teks(p ->> 'bio', 500), coalesce(l, '{}'))
+  on conflict (id) do update set jenjang = excluded.jenjang, bidang = excluded.bidang, pengalaman = excluded.pengalaman, bio = excluded.bio, lamaran = coalesce(l, g.lamaran),
+    -- a change while it waits keeps its place in the queue, but has to be read again
+    dibuat = case when g.status = 'ditolak' then now() else g.dibuat end, status = 'menunggu', dibaca = null, diputus = null, catatan = ''
   where g.status in ('menunggu', 'ditolak');
   if not found then raise exception 'sudah pengajar'; end if;
+  if l is not null then update situs.anggota a set wa = l ->> 'wa' where a.id = u and a.wa = ''; end if;
 end $$;
 create or replace function public.kursus_profil(p jsonb) returns void language plpgsql security definer set search_path = '' as $$
 declare u uuid := situs.saya();
@@ -1219,7 +1246,7 @@ begin
         'sesi', (select count(*) from situs.kursus_sesi s where s.kursus = c.slug), 'berikut', (select situs.ms(min(s.mulai)) from situs.kursus_sesi s where s.kursus = c.slug and s.status = 'jadwal' and s.mulai > now()),
         'telat', (select count(*) from situs.kursus_sesi s where s.kursus = c.slug and s.status = 'jadwal' and s.mulai + make_interval(mins => s.menit) < now() - interval '1 day'))
       order by c.status = 'selesai', c.nama), '[]'::jsonb) from situs.kursus c),
-    'pengajar', (select coalesce(jsonb_agg(situs.kontak_json(g.id) || jsonb_build_object('status', g.status, 'jenjang', g.jenjang, 'bidang', g.bidang, 'pengalaman', g.pengalaman, 'bio', g.bio, 'waktu', g.waktu, 'ganti', g.ganti, 'catatan', g.catatan, 'dibuat', situs.ms(g.dibuat))
+    'pengajar', (select coalesce(jsonb_agg(situs.kontak_json(g.id) || jsonb_build_object('status', g.status, 'jenjang', g.jenjang, 'bidang', g.bidang, 'pengalaman', g.pengalaman, 'bio', g.bio, 'waktu', g.waktu, 'ganti', g.ganti, 'catatan', g.catatan, 'dibuat', situs.ms(g.dibuat), 'lamaran', g.lamaran, 'dibaca', situs.ms(g.dibaca))
       order by g.status <> 'menunggu', g.dibuat desc), '[]'::jsonb) from situs.pengajar g),
     'tiket', (select coalesce(jsonb_agg(situs.tiket_json(t) || jsonb_build_object('dari', situs.kontak_json(t.id), 'nosesi', t.sesi) order by t.status = 'selesai', t.berubah desc), '[]'::jsonb)
       from (select * from situs.kursus_tiket x where x.status <> 'selesai' or x.berubah > now() - interval '60 days') y join situs.kursus_tiket t on t.no = y.no),
@@ -1331,10 +1358,20 @@ begin
   return (select count(distinct x) from unnest(v) x);
 end $$;
 create or replace function public.kelola_kursus_pengajar(siapa uuid, p jsonb) returns void language plpgsql security definer set search_path = '' as $$
+declare lama text;
 begin
   perform situs.wajib_pengelola();
-  update situs.pengajar g set status = p ->> 'status', catatan = situs.rapi(p ->> 'catatan', 400) where g.id = siapa;
+  select g.status into lama from situs.pengajar g where g.id = siapa for update;
   if not found then raise exception 'tidak ada'; end if;
+  update situs.pengajar g set status = p ->> 'status', catatan = situs.rapi(p ->> 'catatan', 400), diputus = now(), dibaca = coalesce(g.dibaca, now()) where g.id = siapa;
+  if lama <> 'aktif' and p ->> 'status' = 'aktif' then perform situs.kabari(array[siapa], 'lamaran', 'Kamu diterima sebagai pengajar', p ->> 'catatan', 'mengajar.html');
+  elsif lama = 'menunggu' and p ->> 'status' = 'ditolak' then perform situs.kabari(array[siapa], 'lamaran', 'Lamaran pengajarmu belum diterima', p ->> 'catatan', '../jadi-pengajar.html'); end if;
+end $$;
+-- a manager opened this application: the applicant sees that it is being read
+create or replace function public.kelola_kursus_lamaran_baca(siapa uuid) returns void language plpgsql security definer set search_path = '' as $$
+begin
+  perform situs.wajib_pengelola();
+  update situs.pengajar g set dibaca = now() where g.id = siapa and g.status = 'menunggu' and g.dibaca is null;
 end $$;
 -- who stands in for a session that has not been taught yet; siapa null: the class's own tutor again
 create or replace function public.kelola_kursus_ganti(nomor bigint, siapa uuid) returns void language plpgsql security definer set search_path = '' as $$
@@ -1367,7 +1404,7 @@ do $$ declare f record; begin
     where n.nspname = 'situs' or (n.nspname = 'public' and (p.proname like 'kursus\_%' or p.proname like 'kelola\_kursus%'))
   loop
     execute format('revoke all on function %s from public, anon, authenticated', f.fn);
-    if f.s = 'public' then execute format('grant execute on function %s to %s', f.fn, case when f.nama in ('kursus_daftar', 'kursus_info') then 'anon, authenticated' else 'authenticated' end); end if;
+    if f.s = 'public' then execute format('grant execute on function %s to %s', f.fn, 'authenticated'); end if;
   end loop;
 end $$;
 

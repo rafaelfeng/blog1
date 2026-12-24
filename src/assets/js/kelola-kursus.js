@@ -159,11 +159,17 @@
     var catatan = A.isian('Catatan untuk ' + g.nama, { maxlength: 400 });
     return A.tombol(kata, function () { dialog(kata + ' ' + g.nama + '?', [status === 'henti' ? el('p', 'Aksesnya ke semua kelas ditutup. Rekap mengajarnya tetap bisa dibuka.') : '', catatan], kata, function () { return K.rpc('kelola_kursus_pengajar', { siapa: g.id, p: { status: status, catatan: catatan.masukan.value } }); }, 'Tersimpan.', status !== 'aktif'); }, status !== 'aktif');
   }
+  // the whole application in groups; opening it tells the applicant that it is being read
+  function lamaran(g) {
+    var x = el('details', [el('summary', g.status === 'menunggu' ? 'Baca lamaran' : 'Lamaran dan perkenalan'), el('div', window.PBLamaran.lukis(g), { 'class': 'ks-lamaran-isi' })], { 'class': 'ks-lamaran' });
+    x.addEventListener('toggle', function () { if (x.open && g.status === 'menunggu' && !g.dibaca && g.lamaran) { g.dibaca = Date.now(); K.rpc('kelola_kursus_lamaran_baca', { siapa: g.id }).catch(function () { g.dibaca = null; }); } });
+    return x;
+  }
   function pelamar(g) {
+    var l = g.lamaran || {}, tunggu = g.status === 'menunggu';
     var kls = d.kelas.filter(function (k) { return k.guru.indexOf(g.id) >= 0; });
-    return el('li', [el('div', [el('strong', g.nama), kontak(g), el('span', g.jenjang.join(', ') + ': ' + g.bidang), kls.length ? el('span', 'Mengajar ' + kls.map(function (k) { return k.nama; }).join(', ')) : '', g.status === 'aktif' ? el('span', (g.waktu.length ? g.waktu.length + ' jam luang per minggu' : 'Belum mengisi waktu luang') + (g.ganti ? ', bersedia menggantikan' : ''), { 'class': 'muted' }) : '', X.rataPengajar(c, g.nama) ? el('span', X.rataPengajar(c, g.nama)) : '',
-      el('details', [el('summary', 'Pengalaman'), K.paragraf(g.pengalaman), g.bio ? K.paragraf('Perkenalan: ' + g.bio) : ''])]),
-    el('p', [K.pil(GURU[g.status][0], GURU[g.status][1]), g.status !== 'aktif' ? aturGuru(g, 'aktif', g.status === 'henti' ? 'Aktifkan lagi' : 'Terima') : '', g.status === 'menunggu' ? aturGuru(g, 'ditolak', 'Tolak') : '', g.status === 'aktif' ? aturGuru(g, 'henti', 'Hentikan') : ''], { 'class': 'akun-actions' })]);
+    return el('li', [el('div', [el('strong', g.nama), kontak(g), el('span', g.jenjang.join(', ') + ': ' + g.bidang), tunggu && l.lama ? el('span', ['Mengajar: ' + l.lama.toLowerCase(), l.jam + ' per minggu', l.kelas_nama ? 'melamar ' + l.kelas_nama : ''].filter(Boolean).join(', ')) : '', tunggu ? el('span', 'Dikirim ' + K.tglPendek(g.dibuat) + (g.dibaca ? ', sudah dibaca' : g.lamaran ? ', belum dibaca' : ''), { 'class': 'muted' }) : '', kls.length ? el('span', 'Mengajar ' + kls.map(function (k) { return k.nama; }).join(', ')) : '', g.status === 'aktif' ? el('span', (g.waktu.length ? g.waktu.length + ' jam luang per minggu' : 'Belum mengisi waktu luang') + (g.ganti ? ', bersedia menggantikan' : ''), { 'class': 'muted' }) : '', X.rataPengajar(c, g.nama) ? el('span', X.rataPengajar(c, g.nama)) : '']),
+    el('p', [K.pil(GURU[g.status][0], GURU[g.status][1]), g.status !== 'aktif' ? aturGuru(g, 'aktif', g.status === 'henti' ? 'Aktifkan lagi' : 'Terima') : '', g.status === 'menunggu' ? aturGuru(g, 'ditolak', 'Tolak') : '', g.status === 'aktif' ? aturGuru(g, 'henti', 'Hentikan') : ''], { 'class': 'akun-actions' }), lamaran(g)]);
   }
   function tabPengajar() {
     return [d.pengajar.length ? el('ul', d.pengajar.map(pelamar), { 'class': 'ks-baris' }) : K.kosong('Belum ada pengajar', 'Calon pengajar mendaftar akun biasa, lalu mengisi lamaran di halaman Jadi pengajar. Bagikan tautan halaman itu kepada mereka.', A.tombol('Salin tautan lamaran', function () { A.salin(new URL('jadi-pengajar.html', location.href).href, 'Tautan disalin.'); }))];

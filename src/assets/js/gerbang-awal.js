@@ -1,4 +1,4 @@
-// The gate of the manager's pages, first half (scripts/lib/gerbang.js). Written into the head and run
+// The gate of the pages that are not for everyone, first half (scripts/lib/gerbang.js). Written into the head and run
 // before anything is drawn: without an account it goes to the login right away. The page itself is
 // hidden by the style next to this script until gerbang.js opens it.
 window.PBGerbang = function (rel) {

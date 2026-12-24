@@ -44,8 +44,42 @@
 .lamaran-page main .lm-status h2 { margin: 0 0 6px; font-size: 1.35rem; }
 .lm-status p { margin: 0; color: var(--ink-2); }
 .lm-status .akun-actions { margin-top: 16px; }
-.lm-dua { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 28px; align-items: start; }
-.lm-form { padding: 32px 34px; border: 1px solid var(--rule); border-radius: 24px; background: var(--card); }
+/* which face the page has: scripts/lib/lamaran-templates.js */
+.lm-muat { display: none; padding-top: 80px; color: var(--ink-3); }
+[data-tahap="muat"] .lm-muat { display: block; }
+[data-tahap="muat"] main > :not(.lm-muat), body:is([data-tahap="tunggu"], [data-tahap="ubah"], [data-tahap="selesai"]) .lm-umum, [data-tahap="tunggu"] .lm-lamaran { display: none; }
+body:not([data-tahap="tulis"], [data-tahap="ubah"]) .lm-dua, body:is([data-tahap="tulis"], [data-tahap="ubah"], [data-tahap="selesai"]) .lm-akundulu { display: none; }
+body:is([data-tahap="ubah"], [data-tahap="selesai"]) .lm-lamaran { padding-top: 40px; }
+
+.lm-akundulu { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 36px 60px; padding: 40px 44px; border-radius: 24px; border: 1px solid var(--rule); background: var(--card); }
+.lamaran-page main .lm-akundulu h2 { margin-bottom: 12px; }
+.lm-akundulu p { color: var(--ink-2); }
+.lm-akundulu ol { list-style: none; margin: 0; padding: 0; counter-reset: b; }
+.lm-akundulu li { position: relative; padding: 12px 0 12px 42px; counter-increment: b; }
+.lm-akundulu li + li { border-top: 1px solid var(--rule); }
+.lm-akundulu li::before { content: counter(b); position: absolute; left: 0; top: 11px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--kuning); color: var(--tinta-tetap, #121A3E); font-weight: 800; font-size: .9rem; }
+.lm-akundulu li > * { display: block; }
+.lm-akundulu li span { color: var(--ink-3); font-size: .94rem; }
+
+.lm-dua { display: grid; grid-template-columns: 236px minmax(0, 760px); gap: 40px; align-items: start; }
+.lm-daftar { position: sticky; top: 96px; }
+.lm-daftar ol { list-style: none; margin: 0; padding: 0; counter-reset: b; }
+.lm-daftar li { counter-increment: b; }
+.lm-daftar a { display: flex; align-items: center; gap: 12px; padding: 9px 0; color: var(--ink-2); font-weight: 600; text-decoration: none; }
+.lm-daftar a:hover { color: var(--biru); }
+.lm-daftar a::before { content: counter(b); flex: none; display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid var(--rule); border-radius: 50%; font-size: .82rem; font-weight: 800; }
+.lm-daftar .beres a::before { content: '✓'; border-color: transparent; background: #1F7A4D; color: #fff; }
+.lm-daftar p { margin: 14px 0 0; font-size: .9rem; }
+.lm-form > section { margin-bottom: 20px; padding: 28px 32px; border: 1px solid var(--rule); border-radius: 22px; background: var(--card); scroll-margin-top: 90px; }
+.lm-form > section > :last-child { margin-bottom: 0; }
+.lm-form header { display: flex; gap: 16px; margin-bottom: 22px; }
+.lm-form header b { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--kuning); color: var(--tinta-tetap, #121A3E); }
+.lamaran-page main .lm-form header h2 { margin: 2px 0 2px; font-size: 1.32rem; letter-spacing: -.02em; }
+.lm-form header p { margin: 0; color: var(--ink-3); }
+.lm-duaan { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+[data-salah] :is(input, textarea, select, .lm-pilih span) { border-color: #B4372B !important; }
+[data-salah]::after { content: attr(data-salah); display: block; margin-top: 6px; color: #B4372B; font-weight: 600; font-size: .92rem; }
+:is([data-tema="malam"], [data-tema="papan"]) [data-salah]::after { color: #FFB4A8; }
 .lm-form fieldset { margin: 0 0 22px; padding: 0; border: 0; min-width: 0; }
 .lm-form legend, .lm-isian > span { padding: 0; margin: 0 0 8px; font-weight: 700; color: var(--ink); }
 .lm-pilih { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -56,14 +90,12 @@
 .lm-pilih input:checked + span { border-color: var(--biru); background: var(--biru); color: #fff; }
 .lm-pilih input:focus-visible + span { outline: 3px solid var(--kuning); outline-offset: 2px; }
 .lm-isian { display: block; margin: 0 0 20px; }
-fieldset .lm-isian { margin: 14px 0 0; }
 .lm-isian > span { display: block; }
-.situs .lm-isian :is(input, textarea) { display: block; width: 100%; padding: 11px 14px; border: 1.5px solid #97A3CC; border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; resize: vertical; }
-.lm-isian :is(input, textarea):focus-visible { outline: 3px solid var(--kuning); outline-offset: 1px; border-color: var(--biru); }
+.situs .lm-isian :is(input, textarea, select) { display: block; width: 100%; padding: 11px 14px; border: 1.5px solid #97A3CC; border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; resize: vertical; }
+.lm-isian :is(input, textarea, select):focus-visible { outline: 3px solid var(--kuning); outline-offset: 1px; border-color: var(--biru); }
 .lm-isian small { display: block; margin-top: 6px; color: var(--ink-3); font-size: .88rem; }
 .lm-form .akun-actions { margin: 0; gap: 10px 16px; }
-.lm-samping { position: sticky; top: 94px; }
-.lm-kartu { display: grid; justify-items: center; gap: 4px; padding: 26px 26px 30px; border: 1px solid var(--rule); border-radius: 24px; background: var(--card); text-align: center; overflow-wrap: anywhere; }
+.lm-kartu { display: grid; justify-items: center; gap: 4px; max-width: 340px; padding: 22px 26px 26px; border: 1px dashed #97A3CC; border-radius: 20px; text-align: center; overflow-wrap: anywhere; }
 .lm-kartu > * { min-width: 0; max-width: 100%; }
 .lm-kartu p { margin: 0 0 16px; color: var(--ink-3); font-size: .9rem; }
 .lm-foto { display: grid; place-items: center; width: 84px; height: 84px; margin-bottom: 10px; border-radius: 50%; background: linear-gradient(145deg, #4B66F0, #162C9E); color: #fff; font-weight: 800; font-size: 1.7rem; }
@@ -76,12 +108,50 @@ fieldset .lm-isian { margin: 14px 0 0; }
 .lm-tanya summary { padding: 16px 0; font-weight: 700; cursor: pointer; }
 .lm-tanya p { margin: 0 0 18px; color: var(--ink-2); max-width: 62ch; }
 
+/* the waiting room: green like the room of tutors, so that nobody takes it for the blue one of pupils */
+.lm-tunggu-atas { padding: 46px 0 44px; color: #fff; background: radial-gradient(50% 90% at 88% 0%, rgba(120, 214, 164, .35), transparent 70%), var(--petak-gelap), linear-gradient(140deg, #17603D, #0E4029 60%, #0A2E1E); }
+.lm-tunggu-atas > div > p:first-child { margin: 0 0 10px; color: #BFE8D1; font-weight: 700; }
+.lamaran-page main .lm-tunggu-atas h1 { margin: 0 0 12px; color: #fff; font-size: clamp(1.9rem, 3.8vw, 2.9rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.1; outline: none; }
+.lm-tunggu-atas .lm-lead { color: #D9F0E3; }
+.lm-tunggu-atas ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); margin: 34px 0 0; padding: 0; }
+.lm-tunggu-atas li { position: relative; display: grid; gap: 2px; align-content: start; padding: 32px 18px 0 0; }
+.lm-tunggu-atas li::before { content: ''; position: absolute; z-index: 1; top: 0; left: 0; width: 20px; height: 20px; box-sizing: border-box; border: 3px solid #7FB797; border-radius: 50%; background: #10452D; }
+.lm-tunggu-atas li::after { content: ''; position: absolute; top: 9px; left: 20px; right: 0; height: 2px; background: #4D8F6C; }
+.lm-tunggu-atas li:last-child::after { display: none; }
+.lm-tunggu-atas li.selesai::before { border-color: #fff; background: #fff; }
+.lm-tunggu-atas li.selesai::after { background: #fff; }
+.lm-tunggu-atas li.kini::before { border-color: #FFCF33; background: #FFCF33; box-shadow: 0 0 0 6px rgba(255, 207, 51, .25); }
+.lm-tunggu-atas li span { color: #CBE8D8; font-size: .93rem; }
+.lm-tunggu-isi { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 44px; align-items: start; padding-top: 44px; }
+.lamaran-page main .lm-tunggu-isi h2 { margin-bottom: 14px; font-size: 1.35rem; letter-spacing: -.02em; }
+.lm-jawaban section { padding: 22px 0; border-top: 1px solid var(--rule); }
+.lm-jawaban h3 { margin: 0 0 12px; font-size: 1.05rem; color: #1F7A4D; }
+:is([data-tema="malam"], [data-tema="papan"]) .lm-jawaban h3 { color: #8FDDB4; }
+.lm-jawaban dl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; margin: 0; }
+.lm-jawaban .panjang { grid-column: 1 / -1; }
+.lm-jawaban dt { color: var(--ink-3); font-size: .9rem; font-weight: 600; }
+.lm-jawaban dd { margin: 2px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+.lm-tunggu-isi aside section { margin-bottom: 18px; padding: 22px 24px; border: 1px solid var(--rule); border-radius: 20px; background: var(--card); }
+.lm-tunggu-isi aside p { margin: 0 0 14px; color: var(--ink-2); }
+.lm-tunggu-isi aside p:last-child { margin: 0; }
+.lm-tunggu-isi aside ul { list-style: none; margin: 0; padding: 0; }
+.lm-tunggu-isi aside li { display: grid; gap: 2px; padding: 11px 0; border-top: 1px solid var(--rule); }
+.lm-tunggu-isi aside li:last-child { padding-bottom: 0; }
+.lm-tunggu-isi aside li :is(a, strong) { font-weight: 700; }
+.lm-tunggu-isi aside li span { color: var(--ink-3); font-size: .93rem; }
+
 @media (max-width: 900px) {
-  .lm-buka > div, .lm-dua { grid-template-columns: minmax(0, 1fr); }
+  .lm-buka > div, .lm-dua, .lm-akundulu, .lm-tunggu-isi { grid-template-columns: minmax(0, 1fr); }
   .lm-buka > div { padding-top: 46px; gap: 0; }
   .lm-buka > div > div { padding-bottom: 34px; }
   .lm-busur { max-width: 360px; justify-self: center; }
-  .lm-samping { position: static; }
+  .lm-dua { gap: 18px; }
+  .lm-daftar { position: static; }
+  .lm-daftar ol { display: flex; flex-wrap: wrap; gap: 0 18px; }
+  .lm-akundulu { padding: 28px 24px; }
+  .lm-tunggu-atas ol { grid-template-columns: 1fr; }
+  .lm-tunggu-atas li { padding: 0 0 20px 36px; }
+  .lm-tunggu-atas li::after { top: 20px; bottom: 0; left: 9px; right: auto; width: 2px; height: auto; }
   .lm-alur ol { grid-template-columns: 1fr; }
   .lm-alur li { padding: 4px 0 28px 54px; }
   .lm-alur li::after { top: 38px; bottom: -2px; left: 19px; right: auto; width: 2px; height: auto; }
@@ -89,7 +159,8 @@ fieldset .lm-isian { margin: 14px 0 0; }
 @media (max-width: 640px) {
   .lm-dapat, .lm-alur, .lm-lamaran, .lm-tanya { padding-top: 54px; }
   .lm-dapat ul { grid-template-columns: 1fr; }
-  .lm-form { padding: 24px 18px; border-radius: 20px; }
+  .lm-form > section { padding: 22px 18px; border-radius: 18px; }
+  .lm-duaan, .lm-jawaban dl { grid-template-columns: minmax(0, 1fr); }
   .lm-atas .brand-text { font-size: 1.02rem; }
   .lm-akun > [data-akun-label] { display: none; }
 }

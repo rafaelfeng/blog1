@@ -3,7 +3,7 @@
 // All parts are in the page; src/assets/js/peran-awal.js marks <html> with the level before the
 // first drawing and src/assets/css/kerangka.css shows the parts for it. That way nothing jumps
 // while the login is checked, and one page file serves everyone. docs/merek.md lists who sees what.
-//   u-tamu, u-masuk, u-buku, u-tanpa-buku, u-murid; in alat-kerja.js: u-pengajar, u-korektor, u-penyelenggara, u-pengelola
+//   u-tamu, u-masuk, u-buku, u-tanpa-buku, u-murid; in alat-kerja.js: u-pelamar, u-pengajar, u-korektor, u-penyelenggara, u-pengelola
 'use strict';
 const fs = require('fs');
 const path = require('path');

@@ -21,7 +21,7 @@
   var PESAN = {
     net: 'Server tidak terjangkau. Periksa koneksi lalu coba lagi.', ramai: 'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.',
     habis: 'Sesimu berakhir. Masuk lagi.', masuk: 'Sesimu berakhir. Masuk lagi.',
-    user_already_exists: 'Email ini sudah terdaftar. Masuk saja, atau pakai "Lupa kata sandi".', email_exists: 'Email ini sudah terdaftar. Masuk saja, atau pakai "Lupa kata sandi".',
+    user_already_exists: 'Email ini sudah terdaftar. Masuk saja, atau pakai "Lupa kata sandi".', 'surel dipakai': 'Kotak email ini sudah punya akun, dengan penulisan yang sedikit berbeda. Satu email hanya untuk satu akun. Masuk dengan alamat yang dulu kamu pakai, atau hubungi kami.', email_exists: 'Email ini sudah terdaftar. Masuk saja, atau pakai "Lupa kata sandi".',
     weak_password: 'Kata sandi terlalu lemah. Pakai minimal 8 karakter.', same_password: 'Kata sandi baru harus berbeda dari yang lama.',
     email_address_invalid: 'Alamat email ini tidak diterima. Periksa penulisannya.', validation_failed: 'Alamat email belum benar.',
     signup_disabled: 'Pendaftaran sedang ditutup.', nama: 'Isi nama lengkap.', 'sudah punya': 'Akunmu sudah memiliki kelas ini.',
@@ -67,6 +67,7 @@
 
   // ---------------------------------------------------------------- forms
   $all('[data-bawa-next]').forEach(function (a) { if (tujuan()) a.href = a.getAttribute('href') + '?next=' + encodeURIComponent(tujuan()); });
+  if (/\/kursus\//.test(tujuan() || '') && $('[data-untuk-kelas]')) $('[data-untuk-kelas]').hidden = false; // sent here by the gate of the course area
   // kirim(form) -> promise; the button is off meanwhile and errors are shown in the form
   function formulir(sel, kirim) {
     var f = $(sel);
@@ -306,6 +307,12 @@
             tombol('Aktifkan', function (ev) { ev.currentTarget.disabled = true; setKelas(p, p.buku, p.kelas).catch(gagal); }),
             yakin('Batalkan', function () { return S.rpc('kelola_batal', { pesanan: p.no }).then(muat); }), wa(p, 'Halo ' + p.nama + ', tentang pesanan nomor ' + p.no + ': ')], { 'class': 'ag-atur' })];
         }), 'Tidak ada pesanan yang menunggu.'));
+        // two accounts of one mailbox, from before that was refused (situs.jaga_surel)
+        var kembar = d.kembar || [];
+        $('[data-kembar]').hidden = !kembar.length;
+        $('[data-daftar-kembar]').replaceChildren(tabel(['Akun', 'Terdaftar', 'Isi', ''], kembar.reduce(function (L, g) { return L.concat(g); }, []).map(function (x) {
+          return [siapa(x), tanggal(x.dibuat), x.buku + ' buku, ' + x.kontes + ' kontes', wa(x, 'Halo ' + x.nama + ', emailmu dipakai di lebih dari satu akun. Akun mana yang ingin kamu pakai?')];
+        }), ''));
         $('[data-daftar-anggota]').replaceChildren(tabel(['Anggota', 'Data', 'Terdaftar', 'Buku', ''], d.anggota.map(anggota), 'Tidak ada anggota yang cocok.'));
         $('[data-sebelum]').hidden = !mulai; $('[data-sesudah]').hidden = d.anggota.length < 50;
       });

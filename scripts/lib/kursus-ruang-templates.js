@@ -23,14 +23,14 @@ const HALAMAN = {
   'kursus/periksa.html': { judul: 'Nilai tugas', kait: 'data-periksa', mode: ['pengajar', 'pengelola'], skrip: ['kursus-periksa.js'], tex: true },
   'kursus/rapor.html': { judul: 'Rapor', kait: 'data-rapor', mode: ['murid', 'wali', 'pengajar', 'pengelola'], skrip: ['kursus-rapor.js'], kelas: 'boleh-cetak' },
   'kursus/bantuan.html': { judul: 'Bantuan', kait: 'data-bantuan', mode: ['murid', 'wali', 'pengajar'], skrip: ['kursus-bantuan.js'] },
-  'kelola-kursus.html': { judul: 'Ruang pengelola', kait: 'data-kelola-kursus', mode: ['pengelola'], kelas: 'kn', skrip: ['kursus-pengajar.js', 'kelola-kursus-lain.js', 'kelola-kursus-uang.js', 'kelola-kursus.js'] },
+  'kelola-kursus.html': { judul: 'Ruang pengelola', kait: 'data-kelola-kursus', mode: ['pengelola'], kelas: 'kn', skrip: ['lamaran-isi.js', 'kursus-pengajar.js', 'kelola-kursus-lain.js', 'kelola-kursus-uang.js', 'kelola-kursus.js'] },
 };
 
 function halaman({ site }) {
   return Object.entries(HALAMAN).map(([file, h]) => {
     const rel = '../'.repeat(file.split('/').length - 1), ruang = B.ruang({ site, rel, judul: h.judul, mode: h.mode });
     return [file, layout({
-      site, rel, title: h.judul, nav: 'kursus', khusus: h.mode.every((m) => /^peng/.test(m)) ? h.mode.join(' ') : '', bodyClass: `tool-page kelola-page kursus-kerja rk${h.kelas ? ` ${h.kelas}` : ''}`, skrip: [...ALAT, ...(h.tex ? ['kempis.js', 'gambar-tex.js'] : []), ...h.skrip],
+      site, rel, title: h.judul, nav: 'kursus', khusus: h.mode.every((m) => /^peng/.test(m)) ? h.mode.join(' ') : 'anggota', bodyClass: `tool-page kelola-page kursus-kerja rk${h.kelas ? ` ${h.kelas}` : ''}`, skrip: [...ALAT, ...(h.tex ? ['kempis.js', 'gambar-tex.js'] : []), ...h.skrip],
       bingkai: h.kelas === 'kn' ? Konsol.bingkai({ site, rel, judul: h.judul, kepala: ruang.kepala }) : ruang,
       body: `<link rel="stylesheet" href="${rel}assets/css/ruang-alat.css">${(h.gaya || []).map((f) => `<link rel="stylesheet" href="${rel}assets/css/${f}">`).join('')}<div ${h.kait}><p class="ka-muat" role="status">Memuat…</p></div>
     ${h.tex ? TEX(rel) : ''}${h.impor ? IMPOR(rel) : ''}${h.guru ? `<template data-skrip-guru>${h.guru.map((f) => `<script src="${rel}assets/js/${f}"></script>`).join('')}</template>` : ''}`,
