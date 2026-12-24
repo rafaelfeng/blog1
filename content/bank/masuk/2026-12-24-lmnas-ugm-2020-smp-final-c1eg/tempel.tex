@@ -1,0 +1,70 @@
+\documentclass{article}
+\begin{document}
+\section*{LMNas SMP 2020 Final}
+
+\begin{problem}[1]
+ISBN adalah nomor identifikasi buku yang terdiri dari $13$ digit $d_{1}d_{2}d_{3}d_{4}d_{5}d_{6}d_{7}d_{8}d_{9}d_{10}d_{11}d_{12}d_{13}$ dan memenuhi
+\[
+\sum_{i=1}^{13} a_{i}d_{i} \equiv 0 \pmod{10}
+\]
+dengan
+\[
+a_{i} = \begin{cases} 1, & i\text{ ganjil} \\ 3, & i\text{ genap} \end{cases}
+\]
+Sebuah buku rusak sehingga digit pertama dan terakhir tidak terbaca. Sisa digit yang terbaca adalah
+\[
+78602386118
+\]
+Tentukan semua kemungkinan ISBN dari buku tersebut!
+\end{problem}
+
+\begin{problem}[2]
+Pada $\triangle ABC$ diketahui $EC=5$, $AD=AB$ serta
+\[
+EA \cdot CD - DB^{2} = CD \cdot DB
+\]
+Tunjukkan bahwa $\triangle ABC \sim \triangle DEC$.
+
+(Catatan: $AD$ adalah garis bagi sudut $\angle CAB$ dan $DE$ adalah garis bagi sudut $\angle CDA$)
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (A) at (0.0000,0.0000);
+  \coordinate (B) at (5.5966,0.1954);
+  \coordinate (C) at (4.1607,5.6082);
+  \coordinate (D) at (4.9576,2.6044);
+  \coordinate (E) at (2.6758,3.6067);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (A) -- (D) -- (E);
+  \pic[draw, angle radius=0.9cm, angle eccentricity=1.28, "$\alpha$"] {angle=B--A--D};
+  \pic[draw, angle radius=0.9cm, angle eccentricity=1.28, "$\alpha$"] {angle=D--A--C};
+  \pic[draw, angle radius=0.62cm, angle eccentricity=1.35, "$\beta$"] {angle=C--D--E};
+  \pic[draw, angle radius=0.62cm, angle eccentricity=1.35, "$\beta$"] {angle=E--D--A};
+  \foreach \p/\a in {A/below left, B/below right, C/above, D/right, E/left} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem}[3]
+Suatu susunan huruf-angka dikatakan cantik jika memenuhi kondisi-kondisi berikut:
+
+1. terdiri dari $7$ huruf-angka diambil dari huruf-angka: A, L, M, N, S, $1$, $3$.
+
+2. memuat setidaknya dua angka.
+
+3. setiap huruf maksimal muncul dua kali.
+
+4. banyak huruf lebih besar dari banyak angka.
+
+(Contoh: LMNAS31 dan LM313ML merupakan susunan huruf-angka cantik)
+
+Tentukan banyaknya susunan huruf-angka cantik.
+\end{problem}
+
+\begin{problem}[4]
+Diketahui $x$ dan $y$ bilangan real lebih dari sama dengan $-1$. Tunjukkan bahwa
+\[
+(x^{3}+1)(y^{3}+1) \ge 2(x+y)(x^{2}-1)(y^{2}-1).
+\]
+\end{problem}
+
+\end{document}

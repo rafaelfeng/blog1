@@ -1,0 +1,13 @@
+ISBN adalah nomor identifikasi buku yang terdiri dari $13$ digit $d_{1}d_{2}d_{3}d_{4}d_{5}d_{6}d_{7}d_{8}d_{9}d_{10}d_{11}d_{12}d_{13}$ dan memenuhi
+\[
+\sum_{i=1}^{13} a_{i}d_{i} \equiv 0 \pmod{10}
+\]
+dengan
+\[
+a_{i} = \begin{cases} 1, & i\text{ ganjil} \\ 3, & i\text{ genap} \end{cases}
+\]
+Sebuah buku rusak sehingga digit pertama dan terakhir tidak terbaca. Sisa digit yang terbaca adalah
+\[
+78602386118
+\]
+Tentukan semua kemungkinan ISBN dari buku tersebut!
