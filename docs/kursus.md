@@ -7,7 +7,7 @@ manager. It needs the server (docs/server.md). Until there is a class, `kursus/`
 
 1. In Supabase, **SQL Editor** → New query: paste all of `supabase/kursus.sql` → **Run**. Run
    `supabase/skema.sql` first if that has not been done. Running it again is safe, and needed after each change of the file.
-2. Log in as manager and open `kelola-kursus.html` (the blue bar, *Kursus*).
+2. Log in as manager and open the console (the blue bar, *Konsol pengelola*, docs/konsol.md), *Atur kelas*.
 3. Tutors make a normal account and send the form on `jadi-pengajar.html` (linked from the front page for visitors only; send the address to people you want to invite). Accept them under *Permintaan*.
 4. *Kelas* → *Buat kelas*. As *Draf* only you see it; *Buka pendaftaran* puts it on `kursus/`.
 

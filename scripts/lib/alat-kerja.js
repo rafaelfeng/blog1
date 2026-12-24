@@ -15,11 +15,8 @@ function tautan(site) {
   const ruang = (hal) => ` data-peran-ruang="${R}${hal}"`;
   return [
     site.kursus && { u: 'pengajar', ke: 'kursus/mengajar.html', bar: 'Mengajar', n: 'mengajar', akun: 'Mengajar' },
-    { u: 'pengelola', ke: 'kelola.html', bar: 'Pesanan dan anggota', kaki: 'Kelola situs', n: 'pesanan', akun: 'Kelola situs' },
-    site.kursus && { u: 'pengelola', ke: 'kelola-kursus.html', bar: 'Kursus', kaki: 'Kelola kursus', n: 'kursus' },
-    site.kontes && { u: 'pengelola', ke: 'kelola-kontes.html', bar: 'Kelola kontes' },
-    site.hasBank && { u: 'pengelola', ke: 'kelola-diskusi.html', bar: 'Diskusi dan laporan' },
-    site.sewa && { u: 'pengelola', ke: 'kelola-sewa.html', bar: 'Penyewa', n: 'sewa' },
+    // everything for managers stands in the console (konsol-bingkai.js), so the site only has the door to it
+    { u: 'pengelola', ke: site.kursus ? 'konsol.html' : 'kelola.html', bar: 'Konsol pengelola', n: 'pesanan', akun: 'Konsol pengelola' },
     { u: 'pengelola', ke: 'editor/index.html', bar: 'Editor soal' },
     site.sewa && { u: 'penyelenggara', ke: 'penyelenggara.html', bar: 'Ruangku', kaki: 'Ruang penyelenggara', akun: 'Ruang penyelenggara', attr: ruang('penyelenggara.html') },
     site.sewa && { u: 'penyelenggara', ke: 'penyelenggara.html', bar: 'Kontes di ruangku', kaki: '', attr: ruang('sewa-kontes.html') },

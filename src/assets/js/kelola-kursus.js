@@ -166,7 +166,7 @@
     el('p', [K.pil(GURU[g.status][0], GURU[g.status][1]), g.status !== 'aktif' ? aturGuru(g, 'aktif', g.status === 'henti' ? 'Aktifkan lagi' : 'Terima') : '', g.status === 'menunggu' ? aturGuru(g, 'ditolak', 'Tolak') : '', g.status === 'aktif' ? aturGuru(g, 'henti', 'Hentikan') : ''], { 'class': 'akun-actions' })]);
   }
   function tabPengajar() {
-    return [d.pengajar.length ? el('ul', d.pengajar.map(pelamar), { 'class': 'ks-baris' }) : K.kosong('Belum ada pengajar', 'Calon pengajar mendaftar akun biasa, lalu mengisi lamaran di halaman Mengajar. Bagikan tautan halaman itu kepada mereka.', A.tombol('Salin tautan lamaran', function () { A.salin(new URL('kursus/mengajar.html', location.href).href, 'Tautan disalin.'); }))];
+    return [d.pengajar.length ? el('ul', d.pengajar.map(pelamar), { 'class': 'ks-baris' }) : K.kosong('Belum ada pengajar', 'Calon pengajar mendaftar akun biasa, lalu mengisi lamaran di halaman Jadi pengajar. Bagikan tautan halaman itu kepada mereka.', A.tombol('Salin tautan lamaran', function () { A.salin(new URL('jadi-pengajar.html', location.href).href, 'Tautan disalin.'); }))];
   }
 
   function muat() {
