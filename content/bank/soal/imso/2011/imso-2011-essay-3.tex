@@ -1,6 +1,6 @@
 % ---
 % id: imso-2011-essay-3
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: IMSO 2011 Essay/3
 %   kompetisi: IMSO
@@ -14,8 +14,6 @@
 %   ditambahkan: '2026-12-23'
 % klasifikasi:
 %   jenis: uraian
-% periksa:
-%   - sumber
 % catatan: Gambar pada PDF tidak menandai toko A (tidak ada yang diarsir). Kunci resmi memberi nilai bonus untuk soal ini karena gambarnya tidak ada.
 % ---
 \begin{problem}
@@ -35,7 +33,25 @@ There are six business establishments located on both sides of a certain street 
 
 What kind of establishment is shop $A$?
 
-\begin{tikzpicture}[thick,h/.pic={\draw[fill=white] (-.5,0) rectangle (.5,1.2) (-.75,1.2) -- (0,1.6) -- (.75,1.2) -- cycle (0,0) rectangle (.35,.8); \fill (.27,.35) circle (.03);}]
-\fill[gray!25] (-1.2,-1.6) rectangle (5.2,-.1); \foreach \x in {0,2,4} {\pic at (\x,0){h}; \pic at (\x,-1.8){h};} \node[right] at (5.2,-.85){the street};
+\begin{tikzpicture}[thick]
+
+\fill[pattern=dots, black!20] (-0.8, 0) rectangle (6.6, 1.5);
+\node[right] at (6.7, 0.75) {The street};
+
+% Draw the 6 houses (3 bottom, 3 top)
+\foreach \y in {-0.2, 1.5} {
+\foreach \x in {0, 2.2, 4.4} {
+% House body
+\draw[fill=white] (\x, \y) rectangle ++(1.4, 1.2);
+% Roof
+\draw[fill=white] (\x-0.2, \y+1.2) -- (\x+0.7, \y+1.65) -- (\x+1.6, \y+1.2) -- cycle;
+% Door frame & door
+\draw (\x+0.65, \y) rectangle ++(0.55, 0.9);
+\draw (\x+0.73, \y) rectangle ++(0.4, 0.82);
+% Doorknob
+\fill (\x+1.06, \y+0.4) circle (1pt);
+}
+}
+
 \end{tikzpicture}
 \end{problem}
