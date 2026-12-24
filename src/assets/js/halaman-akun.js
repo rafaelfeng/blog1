@@ -49,7 +49,9 @@
     var kotak = $('[data-ak-pesanan]');
     kotak.replaceChildren.apply(kotak, (a.daftar_pesanan || []).map(function (o) {
       var h3 = $('[data-rak="' + o.buku + '"] h3');
-      return teks('p', 'Pesanan nomor ' + o.no + ' (' + (h3 ? h3.textContent : o.buku) + ', Kelas ' + o.kelas + ', Rp' + angka(o.harga) + ') menunggu pemeriksaan pembayaran.', 'beli-sudah');
+      var p = teks('p', 'Pesanan nomor ' + o.no + ' (' + (h3 ? h3.textContent : o.buku) + ', Kelas ' + o.kelas + ', Rp' + angka(o.harga) + ') menunggu pembayaran atau pemeriksaannya. ', 'beli-sudah'), l = teks('a', 'Kirim bukti transfer');
+      l.href = 'bayar.html?untuk=buku-' + o.no; p.append(l);
+      return p;
     }));
   }
   function tampil() {

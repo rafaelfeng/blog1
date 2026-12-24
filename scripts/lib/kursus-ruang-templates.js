@@ -14,9 +14,9 @@ const IMPOR = (rel) => `<script src="${rel}assets/js/intake.js"></script><script
 // file: { judul, kait: hook of the script, mode: the roles it is for, skrip, bagian: entry of the menu, tex, impor: the window "Impor dari TeX",
 // guru: scripts for tutors only. A template is not run by the browser; kursus-ruang.js loads them after the server has named the role }
 const HALAMAN = {
-  'kursus/saya.html': { judul: 'Ruang belajar', kait: 'data-kelasku', mode: ['murid'], skrip: ['kursus-saya.js'] },
+  'kursus/saya.html': { judul: 'Ruang belajar', kait: 'data-kelasku', mode: ['murid'], skrip: ['bayar.js', 'kursus-saya.js'], gaya: ['bayar.css'] },
   'kursus/mengajar.html': { judul: 'Ruang pengajar', kait: 'data-mengajar', mode: ['pengajar'], skrip: ['kursus-pengajar.js', 'kursus-mengajar.js', 'konsol-hitung.js', 'kursus-diminta.js'] },
-  'kursus/keluarga.html': { judul: 'Ruang orang tua', kait: 'data-keluarga', mode: ['wali'], skrip: ['kursus-keluarga.js'] },
+  'kursus/keluarga.html': { judul: 'Ruang orang tua', kait: 'data-keluarga', mode: ['wali'], skrip: ['bayar.js', 'kursus-keluarga.js'], gaya: ['bayar.css'] },
   'kursus/ruang.html': { judul: 'Kelas', kait: 'data-kelas-ruang', mode: ['murid', 'pengajar', 'pengelola'], skrip: ['kursus-tugas.js', 'kursus-rapor.js', 'kursus-silabus.js', 'kursus-tanya.js', 'kursus-ruang.js'], guru: ['kursus-nilai.js', 'kursus-guru-sesi.js', 'kursus-guru-tab.js'], tex: true },
   'kursus/susun.html': { judul: 'Susun tugas', kait: 'data-susun', mode: ['pengajar', 'pengelola'], skrip: ['daftar.js', 'impor-soal.js', 'kursus-susun.js'], tex: true, impor: true },
   'kursus/tugas.html': { judul: 'Tugas', kait: 'data-kerja', mode: ['murid'], skrip: ['alat-ujian.js', 'kursus-kerja.js'], tex: true, gaya: ['alat-ujian.css'] },

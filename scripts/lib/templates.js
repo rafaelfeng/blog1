@@ -652,10 +652,10 @@ function buyPage({ site, book }) {
     </div>
     <ol class="beli-lalu">
       <li>Transfer sesuai jumlah di atas.</li>
-      <li>Tekan <strong>Kirim lewat WhatsApp</strong>. Pesannya sudah terisi dengan datamu. Lampirkan foto bukti transfer, lalu kirim.</li>
+      ${sv ? '<li>Tekan <strong>Unggah bukti transfer</strong>, pilih fotonya, lalu kirim. Kalau lebih mudah, kirim buktinya lewat WhatsApp.</li>' : '<li>Tekan <strong>Kirim lewat WhatsApp</strong>. Pesannya sudah terisi dengan datamu. Lampirkan foto bukti transfer, lalu kirim.</li>'}
       ${sv ? '<li>Setelah diperiksa, buku terbuka di akunmu. Tidak perlu akun baru; cukup buka lagi situs ini.</li>' : `<li>Setelah diperiksa, nama pengguna dan kata sandi dikirim ke WhatsApp-mu. Masuk di halaman <a href="login.html">Masuk</a>.</li>`}
     </ol>
-    <p class="beli-aksi"><a class="btn beli-wa" data-beli-wa href="https://wa.me/${e(wa)}" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>
+    <p class="beli-aksi">${sv ? '<a class="btn" data-beli-unggah href="bayar.html">Unggah bukti transfer</a>' : ''}<a class="btn beli-wa${sv ? ' btn-ghost' : ''}" data-beli-wa href="https://wa.me/${e(wa)}" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>
       <button type="button" class="btn btn-ghost" data-salin-pesan>Salin pesan</button>
       <button type="button" class="linklike" data-ubah>Ubah data</button></p>
     <p class="muted">WhatsApp tidak terbuka? Salin pesannya dan kirim ke ${e(waShown)}.</p>

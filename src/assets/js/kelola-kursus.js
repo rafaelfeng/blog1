@@ -12,7 +12,7 @@
 
   // ---------------------------------------------------------------- enrollment
   function terima(k, m) {
-    var baru = m.status !== 'aktif' && d.versi, bayar = A.isian('Sudah dibayar (rupiah)', { type: 'number', min: 0, step: 500, nilai: k.harga || 0 }, 'Dicatat sebagai tagihan lunas. Isi 0 kalau belum ada pembayaran.'), untuk = A.isian('Untuk', { maxlength: 120, nilai: k.satuan === 'bulan' ? 'Iuran ' + K.bulan(Date.now()) : 'Pendaftaran' });
+    var baru = m.status !== 'aktif' && d.versi, bayar = A.isian('Sudah dibayar (rupiah)', { type: 'number', min: 0, step: 500, nilai: k.harga || 0 }, 'Dicatat sebagai tagihan lunas dan masuk ke halaman Pembayaran. Isi 0 kalau belum ada pembayaran.'), untuk = A.isian('Untuk', { maxlength: 120, nilai: k.satuan === 'bulan' ? 'Iuran ' + K.bulan(Date.now()) : 'Pendaftaran' });
     var sampai = A.isian('Terbuka sampai', { type: 'date', nilai: m.sampai || '' }, 'Kosongkan jika terbuka sampai kelas selesai. Untuk kelas bulanan, isi hari terakhir yang sudah dibayar.'), catatan = A.isian('Catatan untuk murid', { maxlength: 400, nilai: m.catatan || '' });
     dialog((m.status === 'aktif' ? 'Ubah masa kelas ' : 'Terima ') + m.nama, [el('p', k.nama + ', ' + K.harga(k) + '. Nomor pendaftaran ' + m.no + '.'), baru ? K.baris(bayar, untuk) : '', sampai, catatan], m.status === 'aktif' ? 'Simpan' : 'Terima di kelas', function () {
       return K.rpc('kelola_kursus_murid', { kode: k.slug, p: Object.assign({ id: m.id, status: 'aktif', sampai: sampai.masukan.value, catatan: catatan.masukan.value }, baru ? { bayar: Number(bayar.masukan.value), judul: untuk.masukan.value } : {}) });
@@ -27,11 +27,11 @@
     d.kelas.forEach(function (k) { k.murid.forEach(function (m) { if (m.status === 'menunggu') L.push([k, m]); }); });
     var lamar = d.pengajar.filter(function (g) { return g.status === 'menunggu'; });
     var bukti = d.versi ? X.bukti(c) : [];
-    return [bukti.length ? P.bagian('Bukti transfer', el('ul', bukti, { 'class': 'ks-baris' })) : '', el('h2', 'Pendaftaran kelas'), el('p', 'Periksa transfernya, lalu terima. Kelas langsung terbuka di akun murid.', { 'class': 'muted' }),
+    return [bukti.length ? P.bagian('Bukti transfer', el('ul', bukti, { 'class': 'ks-baris' })) : '', el('h2', 'Pendaftaran kelas'), el('p', 'Tekan Periksa pembayaran untuk melihat bukti transfer atau mencatat konfirmasi WhatsApp; setelah diterima, murid langsung masuk kelas. Terima dipakai kalau kelasnya gratis atau dibayar nanti.', { 'class': 'muted' }),
       L.length ? el('ul', L.map(function (x) {
         var k = x[0], m = x[1];
         return el('li', [el('div', [el('strong', m.nama), kontak(m), el('span', 'Nomor ' + m.no + ', ' + k.nama + ', ' + K.harga(k) + (k.kuota ? ', terisi ' + k.terisi + ' dari ' + k.kuota : '')), m.pesan ? K.paragraf('“' + m.pesan + '”', 'muted') : '']),
-          el('p', [A.tombol('Terima', function () { terima(k, m); }), A.tombol('Tolak', function () { tolak(k, m, 'ditolak', 'Tolak'); }, true)], { 'class': 'akun-actions' })]);
+          el('p', [k.harga ? el('a', 'Periksa pembayaran', { href: 'kelola-bayar.html?catat=daftar-' + m.no, 'class': 'btn' }) : '', A.tombol('Terima', function () { terima(k, m); }, !!k.harga), A.tombol('Tolak', function () { tolak(k, m, 'ditolak', 'Tolak'); }, true)], { 'class': 'akun-actions' })]);
       }), { 'class': 'ks-baris' }) : el('p', 'Tidak ada pendaftaran yang menunggu.', { 'class': 'ka-info' }),
       el('h2', 'Lamaran pengajar'), lamar.length ? el('ul', lamar.map(pelamar), { 'class': 'ks-baris' }) : el('p', 'Tidak ada lamaran baru.', { 'class': 'ka-info' })];
   }

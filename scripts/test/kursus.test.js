@@ -11,7 +11,7 @@ const K = require('../lib/kursus-templates');
 const AKAR = path.join(__dirname, '../..'), JS = path.join(AKAR, 'src/assets/js');
 const baca = (f) => fs.readFileSync(path.join(AKAR, f), 'utf8');
 const berkas = fs.readdirSync(JS).filter((f) => /kursus/.test(f)), skrip = Object.fromEntries(berkas.map((f) => [f, fs.readFileSync(path.join(JS, f), 'utf8')]));
-const semua = Object.values(skrip).join('\n') + baca('src/assets/js/peran.js') + baca('src/assets/js/ruang-rangka.js') + ['lamaran', 'simulasi', 'konsol-jurnal'].map((f) => baca(`src/assets/js/${f}.js`)).join('\n');
+const semua = Object.values(skrip).join('\n') + baca('src/assets/js/peran.js') + baca('src/assets/js/ruang-rangka.js') + ['lamaran', 'simulasi', 'konsol-jurnal', 'bayar'].map((f) => baca(`src/assets/js/${f}.js`)).join('\n');
 const sql = baca('supabase/kursus.sql') + baca('supabase/alat-kursus.sql'), konsol = baca('supabase/konsol.sql');
 const site = { title: 'Situs Uji', url: 'https://x.co', server: { url: 'https://x.co', kunci: 'k' }, kursus: { kelas: [] }, jual: { whatsapp: '628</script>', rekening: { bank: 'B', nomor: 1, nama: 'N' } } };
 

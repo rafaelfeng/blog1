@@ -61,7 +61,7 @@ answers and send them again. The choices of the form stand in `scripts/lib/lamar
 
 | | Pupil | Parent | Tutor | Manager |
 | --- | --- | --- | --- | --- |
-| Enrollment | asks for a place, sends the proof by WhatsApp | | | checks the transfer, accepts, notes the payment |
+| Enrollment | asks for a place, uploads the proof ([pembayaran.md](pembayaran.md)) or sends it by WhatsApp | | | checks the transfer, accepts, notes the payment |
 | Syllabus | reads it, sees where the class is | sees the current chapter | writes chapters, ticks them off | copies a class with syllabus and quizzes |
 | Sessions | calendar, meeting link, `.ics`; says "cannot come" | calendar; says it for the child | plans them, also weekly; cancels with a reason | calendar of all classes, overdue logbooks |
 | Logbook | reads it, ticks off homework, rates the session | reads it with the note for the child | summary, homework, recording, attendance, private note about a pupil | reads the ratings |

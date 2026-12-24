@@ -11,8 +11,8 @@
   function pendaftaran(k) {
     var r = K.cfg.rekening, bayar = k.harga > 0;
     return el('li', [el('div', [el('h3', k.nama), el('p', 'Pendaftaran nomor ' + k.no + '. ' + K.harga(k) + '.'),
-      bayar && r ? el('p', ['Transfer ke ' + r.bank + ' ', el('strong', r.nomor), ' a.n. ' + r.nama + ', lalu kirim buktinya lewat WhatsApp.']) : el('p', 'Pengelola akan memeriksa pendaftaranmu.')]),
-    el('p', [K.wa(K.cfg.wa, 'Halo, saya mendaftar kelas "' + k.nama + '", nomor pendaftaran ' + k.no + (bayar ? ', ' + K.harga(k) + '. Ini bukti transfernya:' : '. Mohon diperiksa.'), bayar ? 'Kirim bukti transfer' : 'Kabari pengelola', 'btn'),
+      bayar && r ? el('p', ['Transfer ke ' + r.bank + ' ', el('strong', r.nomor), ' a.n. ' + r.nama + ', lalu kirim buktinya di sini atau lewat WhatsApp.']) : el('p', 'Pengelola akan memeriksa pendaftaranmu.')]),
+    el('p', [bayar ? window.PBBayar.tombol({ jenis: 'daftar', rujuk: k.no, judul: 'Pendaftaran ' + k.nama, harga: k.harga }) : '', K.wa(K.cfg.wa, 'Halo, saya mendaftar kelas "' + k.nama + '", nomor pendaftaran ' + k.no + (bayar ? ', ' + K.harga(k) + '. Ini bukti transfernya:' : '. Mohon diperiksa.'), bayar ? 'Lewat WhatsApp' : 'Kabari pengelola', bayar ? 'btn btn-ghost' : 'btn'),
       A.tombol('Batalkan', function () { A.dialog('Batalkan pendaftaran?', el('p', 'Pendaftaranmu di ' + k.nama + ' dihapus. Kalau sudah transfer, hubungi pengelola dulu.'), 'Batalkan pendaftaran', function () { return K.rpc('kursus_ikut_batal', { kode: k.slug }); }, true).then(function (ya) { if (ya) muat(); }); }, true)], { 'class': 'akun-actions' })], { id: 'daftar-' + k.no });
   }
   function kelas(L) {

@@ -91,16 +91,13 @@
   // ---- invoices of a pupil: the account to pay to, and the photo of the transfer
   var BAYAR = { belum: ['Belum dibayar', 'tunggu'], diperiksa: ['Sedang diperiksa', 'jalan'], lunas: ['Lunas', 'beres'], batal: ['Dibatalkan', 'batal'] };
   function kirimBukti(t, muat) {
-    var f = A.isian('Foto atau tangkapan layar bukti transfer', { type: 'file', accept: 'image/*', required: true }, 'JPG atau PNG. Pastikan tanggal dan jumlahnya terbaca.');
-    return A.dialog('Kirim bukti ' + t.judul, [el('p', K.rupiah(t.jumlah) + ' untuk ' + t.nama + '.'), f], 'Kirim bukti', function () {
-      if (!f.masukan.files[0]) throw { teks: 'Pilih fotonya dulu.' };
-      return K.kecilkan(f.masukan.files[0]).then(function (d) { return K.rpc('kursus_bukti', { nomor: t.no, data: d }); });
-    }).then(function (ya) { if (ya) return muat().then(function () { A.bilang('Bukti terkirim. Pengelola akan memeriksanya.', 'ok'); }); });
+    // the window for every payment (bayar.js)
+    return window.PBBayar.kirim({ jenis: 'tagihan', rujuk: t.no, judul: t.judul + ', ' + t.nama, harga: t.jumlah }).then(function (ya) { if (ya) return muat().then(function () { A.bilang('Bukti terkirim. Pengelola akan memeriksanya.', 'ok'); }); });
   }
   function tagihan(L, muat) {
     var r = K.cfg.rekening, buka = L.filter(function (t) { return t.status === 'belum' || t.status === 'diperiksa'; });
     if (!L.length) return [K.kosong('Belum ada tagihan', 'Tagihan dari pengelola muncul di sini, lengkap dengan tenggat dan cara membayarnya.')];
-    return [buka.length && r ? el('p', ['Transfer ke ' + r.bank + ' ', el('strong', r.nomor), ' a.n. ' + r.nama + ', lalu kirim buktinya di bawah. ', A.tombol('Salin nomor rekening', function () { A.salin(r.nomor, 'Nomor rekening disalin.'); }, true, { 'class': 'ks-tautan' })], { 'class': 'ka-info' }) : '',
+    return [buka.length && r ? el('p', ['Transfer ke ' + r.bank + ' ', el('strong', r.nomor), ' a.n. ' + r.nama + ', lalu kirim buktinya di bawah. ', A.tombol('Salin nomor rekening', function () { A.salin(r.nomor, 'Nomor rekening disalin.'); }, true, { 'class': 'ks-tautan' }), ' ', el('a', 'Riwayat pembayaran', { href: K.ROOT + 'bayar.html' })], { 'class': 'ka-info' }) : '',
       el('ul', L.map(function (t) {
         var s = BAYAR[t.status], telat = t.status === 'belum' && t.tenggat && t.tenggat < K.isoHari(Date.now());
         return el('li', [el('div', [el('strong', t.judul), el('span', [t.nama, t.status === 'lunas' ? 'dibayar ' + K.tglPendek(t.lunas) : t.tenggat ? 'paling lambat ' + K.tglIso(t.tenggat) : ''].filter(Boolean).join(', '), { 'class': 'muted' }), t.catatan ? el('span', 'Catatan: ' + t.catatan) : '']),

@@ -1,0 +1,32 @@
+/* Payments (docs/pembayaran.md): bayar.html, kelola-bayar.html and the window that sends a proof. */
+.by-rekening { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 16px; border-radius: 12px; background: color-mix(in srgb, var(--card) 88%, var(--biru)); color: var(--ink); }
+.situs .by-rekening { margin: 0 0 18px; }
+.by-rekening strong { font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.situs .by-rekening .btn { padding: 6px 13px; font-size: .88rem; }
+.by-pratinjau { display: block; max-width: 100%; max-height: 220px; margin-top: 8px; border: 1px solid var(--rule); border-radius: 10px; }
+.by-pratinjau[hidden] { display: none; }
+.by-foto img { display: block; max-width: 100%; max-height: 52vh; border: 1px solid var(--rule); border-radius: 10px; }
+.by-foto { display: inline-block; }
+.by-lain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.by-tolak { color: #8F2F2F; }
+.by-tombol { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.bayar-page .ks-baris { margin-bottom: 8px; }
+.bayar-page .ks-baris > li > p { margin: 0; align-items: center; }
+.by-rinci { display: grid; gap: 6px; margin: 0 0 14px; }
+.by-rinci > div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; }
+.by-rinci dt { color: var(--ink-3); }
+.by-rinci dd { margin: 0; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+.by-beda { padding: 10px 14px; border-radius: 10px; background: #F5E7D3; color: #7A4710; }
+.by-bukti { margin: 0 0 14px; }
+.by-angka { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0 0 20px; }
+.by-angka > div { padding: 14px 16px 15px; border: 1px solid var(--rule); border-radius: 14px; background: var(--card); box-shadow: var(--bayang); }
+.by-angka dt { font-size: .9rem; font-weight: 600; color: var(--ink-2); }
+.by-angka dd { margin: 0; font: 700 1.5rem/1.3 "Gabarito", var(--font); color: var(--ink); }
+.by-angka small { font-size: .84rem; color: var(--ink-3); }
+.kn .rk-saring { margin-bottom: 14px; }
+.kn-kepala .kn-aksi { display: flex; flex-wrap: wrap; gap: 10px; }
+.by-ruang { margin-top: 18px; }
+@media (max-width: 700px) {
+  .by-angka { grid-template-columns: 1fr; gap: 10px; }
+  .by-rinci > div { grid-template-columns: 1fr; gap: 0; }
+}

@@ -63,7 +63,8 @@ test('every entry of the menu leads to a part that exists', () => {
 
 test('the functions that the console calls exist, and what may be missing is handled', () => {
   const ada = baca('supabase/kursus.sql') + sql, punya = new Set([...ada.matchAll(/create or replace function public\.(\w+)\(/g)].map((m) => m[1]));
-  const LUAR = ['kursus_tinjau_daftar', 'kursus_tinjau_putus', 'kursus_jurnal_pesan', 'kursus_jurnal_balas']; // supabase/alat-kursus.sql
+  const LUAR = ['kursus_tinjau_daftar', 'kursus_tinjau_putus', 'kursus_jurnal_pesan', 'kursus_jurnal_balas', // supabase/alat-kursus.sql
+    'kelola_bayar_tunggu']; // supabase/bayar.sql
   const semua = Object.values(JS).join('\n');
   for (const [, n] of semua.matchAll(/rpc\('(\w+)'/g)) assert.ok(punya.has(n) || LUAR.includes(n), n);
   for (const n of [...sql.matchAll(/create or replace function public\.(\w+)\(/g)].map((m) => m[1])) assert.ok(semua.includes(`'${n}'`), `no page uses ${n}`);
