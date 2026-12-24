@@ -147,7 +147,7 @@ function akunPage({ site, books }) {
       <header class="ak-kepala" data-akun-segar>
         <span class="ak-inisial" data-ak-inisial aria-hidden="true"></span>
         <div class="ak-siapa"><h1 data-ak-nama></h1><p data-ak-ket></p></div>
-        <p class="akun-actions"><a class="btn" href="kelola.html" data-pengelola hidden>Kelola situs</a><a class="btn" href="koreksi.html" data-korektor hidden>Koreksi uraian</a><button type="button" class="btn btn-ghost" data-logout>Keluar</button></p>
+        <p class="akun-actions"><button type="button" class="btn btn-ghost" data-logout>Keluar</button></p>
       </header>
       <div data-ak-pesanan></div>
       <dl class="ak-angka">

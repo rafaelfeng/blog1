@@ -6,12 +6,16 @@
   var S = window.PBServer, Akun = window.PBAkun, KUNCI = 'pb.peran', UMUR = 20 * 60000;
   if (!S || !Akun) return;
   function lama() { try { return JSON.parse(localStorage.getItem(KUNCI)); } catch (e) { return null; } }
-  function tanya(nama, isi) { return S.rpc(nama, isi || {}).catch(function () { return null; }); } // null: no answer, keep what we know
+  // null: no answer, keep what we know. Without a connection, and also when somebody clicks on while the
+  // question is still out, the answer does not count as given: the next page asks again
+  var putus = false;
+  function tanya(nama, isi) { return S.rpc(nama, isi || {}).catch(function (e) { if (e.kode === 'net') putus = true; return null; }); }
   function ambil() {
     var a = Akun.get();
     if (!a || !a.server) return Promise.resolve();
     var p = lama();
     if (!p || p.u !== a.id) p = { u: a.id, tunggu: {} };
+    putus = false;
     return Promise.all([tanya('kontes_periksa'), tanya('sewa_saya'), a.pengelola ? tanya('kelola_anggota', { cari: '', mulai: 0 }) : null, a.pengelola ? tanya('kelola_sewa') : null, tanya('kursus_peran')]).then(function (r) {
       var t = p.tunggu = p.tunggu || {};
       if (r[0]) {
@@ -22,7 +26,7 @@
       if (r[2]) t.pesanan = r[2].pesanan.length;
       if (r[3]) t.sewa = r[3].lembaga.filter(function (x) { return x.status === 'menunggu'; }).length;
       if (r[4]) { p.murid = r[4].murid; p.pengajar = r[4].pengajar; p.wali = !!r[4].wali; p.kelas = r[4].kelas || []; t.kabar = r[4].kabar || 0; t.mengajar = r[4].mengajar; t.kursus = r[4].kelola; }
-      p.t = Date.now();
+      if (!putus) p.t = Date.now();
       var kini = Akun.get();
       if (kini && kini.id === p.u) try { localStorage.setItem(KUNCI, JSON.stringify(p)); } catch (e) {}
       window.dispatchEvent(new Event('pb-peran')); // for the menu of the course area
@@ -32,6 +36,6 @@
   window.PBPeranAmbil = function () { return Promise.race([ambil(), new Promise(function (ok) { setTimeout(ok, 1500); })]).catch(function () {}); };
 
   var a = Akun.get(), p = lama();
-  if (!a || !a.server || p && p.u === a.id && Date.now() - p.t < UMUR && !document.querySelector('[data-akun-segar], .kelola-page')) return;
+  if (!a || !a.server || p && p.u === a.id && Date.now() - (p.t || 0) < UMUR && !document.querySelector('[data-akun-segar], .kelola-page')) return;
   Akun.segar.then(function () { (window.requestIdleCallback || setTimeout)(function () { ambil().catch(function () {}); }); });
 })();

@@ -61,7 +61,6 @@
     tulis('[data-ak-nama]', nama);
     tulis('[data-ak-inisial]', nama.split(/\s+/).slice(0, 2).map(function (k) { return k.charAt(0); }).join('').toUpperCase());
     tulis('[data-ak-ket]', [window.PBFokus.namaPeran(a.peran), a.sekolah, a.provinsi, a.email].filter(Boolean).join(' · '));
-    $all('[data-pengelola]').forEach(function (x) { x.hidden = !a.pengelola; });
     $all('[data-anggota]').forEach(function (x) { x.hidden = !a.server; });
     tulis('[data-ak-bank]', angka(bank));
     rak(a); pesanan(a);
@@ -87,13 +86,7 @@
     }).catch(function () {}); // the rest of the page does not need it
   }
 
-  // correctors of a contest get the way to their marking queue
-  function korektor() {
-    var a = Akun.get(), b = $('[data-korektor]');
-    if (S && b && a && a.server) S.rpc('kontes_periksa').then(function (d) { b.hidden = !d.length; }, function () {});
-  }
-
-  tampil(); isiForm(); riwayat(); korektor();
+  tampil(); isiForm(); riwayat();
   Akun.segar.then(tampil);
   document.addEventListener('pb-akun', tampil);
 })();

@@ -48,7 +48,7 @@ test('pages of pupils and visitors hold nothing of the rooms of tutors and manag
   const T = require('../lib/templates');
   const penuh = { ...site, kontes: true, hasBank: true, rencana: {}, author: 'A' };
   const DILARANG = /kelola[\w-]*\.html|mengajar\.html|koreksi\.html|editor\/index|Jadi pengajar|jadi-pengajar|kursus_lamar|Honor|Waktu luang|u-pengajar|u-pengelola|class="alat/;
-  const halaman = [...Kursus.halaman({ site: penuh }).filter(([f]) => Kursus.HALAMAN[f].mode.some((m) => m === 'murid' || m === 'wali')), ['kursus', require('../lib/kursus-templates').kursusPage({ site: penuh })], ['biasa', T.layout({ site: penuh, rel: '', title: 'x', body: '' })]];
+  const halaman = [...Kursus.halaman({ site: penuh }).filter(([f]) => Kursus.HALAMAN[f].mode.some((m) => m === 'murid' || m === 'wali')), ['akun', Anggota.akunPage({ site: penuh, books: [] })], ['kursus', require('../lib/kursus-templates').kursusPage({ site: penuh })], ['biasa', T.layout({ site: penuh, rel: '', title: 'x', body: '' })]];
   assert.ok(halaman.length > 6);
   for (const [f, html] of halaman) assert.doesNotMatch(html, DILARANG, f);
   // the front page tells visitors, and only them, where to apply
