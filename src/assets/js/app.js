@@ -84,11 +84,15 @@
     if (ev.key === Akun.STORE || ev.key === null) updateTeacherUi();
   });
   $all('[data-logout]').forEach(function (b) {
-    b.addEventListener('click', function () { b.disabled = true; Promise.resolve(Akun.logout()).then(function () { location.reload(); }); });
+    b.addEventListener('click', function () { b.disabled = true; Promise.resolve(Akun.logout()).then(function () { if (document.body.classList.contains('login-page')) location.reload(); else location.href = ROOT + 'index.html'; }); });
   });
-  $all('[data-login-return]').forEach(function (a) {
-    a.href = a.getAttribute('href') + '?next=' + encodeURIComponent(location.pathname + location.search + location.hash);
-  });
+  // the back button after logging out: a kept page must not show the account again
+  var siapa = (Akun.get() || {}).id;
+  window.addEventListener('pageshow', function (ev) { if (ev.persisted && siapa && (Akun.get() || {}).id !== siapa) location.reload(); });
+  $all('[data-login-return]').forEach(function (a) { a.href = a.getAttribute('href') + Akun.sini(); });
+  // The header: back to the problem, contest or book that is open. From the front page and the page
+  // about the classes there is nothing to go back to, so the login chooses the page.
+  if (!document.body.matches('.landing, .login-page, .kelas-umum, .akun-page')) $all('[data-login-link]').forEach(function (a) { a.href = a.getAttribute('href') + Akun.sini(); });
 
   // after signing up here the reader goes on to this page of the site, not back to where they were
   $all('[data-lalu-ke]').forEach(function (a) {
@@ -115,10 +119,14 @@
       login(form.username.value, form.password.value).then(function () {
         msg.className = 'login-msg ok';
         msg.textContent = 'Berhasil masuk.';
-        var next = new URLSearchParams(location.search).get('next');
-        // only same-site paths
-        // replace: the back button must not return to the login form
-        return (window.PBPeranAmbil ? window.PBPeranAmbil() : Promise.resolve()).then(function () { location.replace(next && /^\/(?![\/\\])/.test(next) ? next : ROOT + 'akun.html'); });
+        var next = Akun.aman(new URLSearchParams(location.search).get('next')), baru = false;
+        // the first login after confirming the email, perhaps on another device
+        try {
+          var k = JSON.parse(localStorage.getItem('pb.konfirmasi') || 'null');
+          if (k && Akun.sama(k.email, form.username.value)) { baru = true; next = next || Akun.aman(k.next); localStorage.removeItem('pb.konfirmasi'); }
+        } catch (e) {}
+        if (!next) msg.textContent = 'Berhasil masuk. Menyiapkan halamanmu…';
+        return window.PBTujuan.pergi(next, baru);
       }, function (e) {
         msg.className = 'login-msg no';
         msg.textContent = e && e.net || (e instanceof TypeError) ? 'Tidak bisa menghubungi situs. Periksa koneksi lalu coba lagi.' : e && e.pesan || 'Nama pengguna atau kata sandi salah. Perhatikan huruf besar-kecil kata sandi.';
@@ -394,7 +402,7 @@
       var kunci = $all('.pp-list .kunci-kelas[data-src]');
       if (kunci.length && kunci.length === $all('.pp-soal').length && !Akun.kelas(BUKU)) {
         var bab = $('.ct-kembali').getAttribute('href'), beli = $('a[href]:not([data-login-return])', kunci[0]), A = [{ teks: 'Kembali ke bab', ke: bab }];
-        if (!me) A.unshift({ teks: 'Masuk', ke: ROOT + 'login.html?next=' + encodeURIComponent(location.pathname) });
+        if (!me) A.unshift({ teks: 'Masuk', ke: ROOT + 'login.html' + Akun.sini() });
         if (beli) A.unshift({ teks: 'Lihat keanggotaan', ke: beli.getAttribute('href') });
         window.PBGalat.layar({ jenis: 'kunci', judul: 'Lembar ini untuk anggota buku', isi: 'Soal bab ini bisa dibaca dan dicetak setelah kamu punya bukunya. Kalau sudah punya, masuk dengan akunmu.', aksi: A });
         return;

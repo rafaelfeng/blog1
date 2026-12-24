@@ -124,3 +124,16 @@ body[data-tamu] .footer { padding-bottom: 96px; }
   .masuk-sisi ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; color: #D5DCF7; font-size: .95rem; }
   .masuk-sisi strong { display: block; color: #fff; font-size: 1.02rem; }
 }
+
+/* ---------- mulai.html, the first page of a new member ---------- */
+.mulai-page [data-mulai] { padding: 36px 0 24px; }
+.mulai-page .ak-jalan { margin: 24px 0 44px; }
+.situs.mulai-page .ld-kelasmu { margin: 0; padding: 0; }
+.situs.mulai-page .ld-head h2 { font-size: 1.5rem; }
+@media (max-width: 640px) { .mulai-page [data-mulai] { padding-top: 22px; } .mulai-page .ak-jalan { grid-template-columns: 1fr; } }
+.ml-ortu { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; margin: 24px 0 0; padding: 24px 28px; background: var(--board); color: #D5DCF7; border-radius: var(--r); }
+.ml-ortu[hidden] { display: none; }
+.ml-ortu > div { flex: 1 1 320px; }
+.situs .ml-ortu h2 { margin: 0 0 6px; color: #fff; }
+.ml-ortu p { margin: 0; max-width: 56ch; }
+.situs .ml-ortu .btn { background: #fff; color: var(--ink); }

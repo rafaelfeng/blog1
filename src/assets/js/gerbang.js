@@ -6,9 +6,10 @@
   'use strict';
   var S = window.PBServer, Akun = window.PBAkun, H = document.documentElement, ROOT = document.body.getAttribute('data-root') || '', siapa = null;
   var khusus = ' ' + (document.body.getAttribute('data-khusus') || 'pengelola') + ' ', guru = khusus.indexOf(' pengajar ') >= 0, kelola = khusus.indexOf(' pengelola ') >= 0, anggota = khusus.indexOf(' anggota ') >= 0;
-  function masuk() { location.replace(ROOT + 'login.html?next=' + encodeURIComponent(location.pathname + location.search + location.hash)); }
+  function masuk() { location.replace(ROOT + 'login.html' + Akun.sini()); }
   // the account is forgotten first: the login page sends a known account straight back here
   function ulang() { Promise.resolve(Akun.logout()).then(masuk, masuk); }
+  function berakhir() { try { sessionStorage.setItem('pb.habis', '1'); } catch (e) {} ulang(); } // the login page says why
   function papan(o) {
     var lama = document.querySelector('.gerbang'), x = document.createElement('div');
     if (lama) lama.remove();
@@ -36,7 +37,7 @@
   // an account of the book from before the server: there is no class it could be in
   function tolakLama(a) {
     papan({ jenis: 'kunci', judul: 'Kelas memerlukan akun dengan email', isi: 'Kamu masuk dengan akun lama (' + (a.nama || a.u) + '). Buat akun gratis dengan emailmu, atau masuk dengan akun itu.',
-      aksi: [{ teks: 'Daftar gratis', klik: function () { Akun.logout(); location.href = ROOT + 'daftar.html?next=' + encodeURIComponent(location.pathname + location.search); } }, { teks: 'Masuk dengan akun lain', klik: ulang }] });
+      aksi: [{ teks: 'Daftar gratis', klik: function () { Akun.logout(); location.href = ROOT + 'daftar.html' + Akun.sini(); } }, { teks: 'Masuk dengan akun lain', klik: ulang }] });
   }
   function periksa() {
     var lama = Akun.get();
@@ -49,7 +50,7 @@
       window.PBPeran(1);
       H.setAttribute('data-gerbang', 'buka');
     }, function (e) {
-      if (e.kode === 'habis' || e.kode === 'masuk') { ulang(); return; }
+      if (e.kode === 'habis' || e.kode === 'masuk') { berakhir(); return; }
       papan({ jenis: 'putus', judul: 'Akunmu belum bisa diperiksa', isi: 'Periksa koneksi internetmu, lalu coba lagi.', aksi: [{ teks: 'Coba lagi', klik: function () { document.querySelector('.gerbang').remove(); periksa(); } }] });
     });
   }

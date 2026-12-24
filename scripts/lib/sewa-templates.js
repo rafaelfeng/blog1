@@ -78,7 +78,7 @@ function sewaPage({ site }) {
     <section class="login-card sw-form" data-minta-masuk hidden>
       <h2>Masuk untuk mengajukan ruang</h2>
       <p>Ruang penyelenggara menempel pada akunmu. Daftar dulu (gratis), lalu kamu kembali ke halaman ini.</p>
-      <p class="akun-actions"><a class="btn" href="daftar.html">Daftar gratis</a><a class="btn btn-ghost" href="login.html">Masuk</a></p>
+      <p class="akun-actions"><a class="btn" href="daftar.html" data-login-return>Daftar gratis</a><a class="btn btn-ghost" href="login.html" data-login-return>Masuk</a></p>
     </section>`,
   });
 }

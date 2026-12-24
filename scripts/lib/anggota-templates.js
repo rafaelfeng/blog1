@@ -3,7 +3,7 @@
 'use strict';
 
 const { escapeHtml: e } = require('./tex');
-const { layout, pdfButton, denganSisi } = require('./templates');
+const { layout, pdfButton, denganSisi, tujuanTag } = require('./templates');
 const { bingkai } = require('./konsol-bingkai');
 const { urlBeli } = require('./kelas');
 const Diskusi = require('./diskusi-templates');
@@ -31,8 +31,8 @@ const kabar = '<p class="login-msg" data-kabar role="status"></p>';
 function daftarPage({ site }) {
   const wa = waSitus(site);
   return layout({
-    site, rel: '', title: 'Daftar', bodyClass: 'login-page',
-    body: denganSisi(site, `<section class="login-card ag-lebar">
+    site, rel: '', title: 'Daftar', bodyClass: 'login-page', skrip: ['tujuan.js'],
+    body: tujuanTag(site) + denganSisi(site, `<section class="login-card ag-lebar">
       <h1>Daftar gratis</h1>
       <p>Akun gratis membuka seluruh bank soal, solusinya, dan kontes. <span data-pakai-email hidden>Setelah mendaftar, kami kirim email untuk mengaktifkan akunmu.</span> Sudah punya akun? <a href="login.html" data-bawa-next>Masuk</a></p>
       <form data-daftar method="post">
@@ -53,8 +53,8 @@ function daftarPage({ site }) {
 function sandiPage({ site }) {
   const wa = waSitus(site);
   return layout({
-    site, rel: '', title: 'Kata sandi', bodyClass: 'login-page',
-    body: `<section class="login-card" data-sandi>
+    site, rel: '', title: 'Kata sandi', bodyClass: 'login-page', skrip: ['tujuan.js'],
+    body: `${tujuanTag(site)}<section class="login-card" data-sandi>
       <div data-sandi-minta>
         <h1>Lupa kata sandi</h1>
         <p class="login-msg no" data-sandi-galat hidden>Tautan itu sudah dipakai atau kedaluwarsa. Minta tautan baru.</p>
@@ -66,7 +66,7 @@ function sandiPage({ site }) {
         <h1>Buat kata sandi baru</h1>
         <form data-ganti method="post">${sandiBaru('Kata sandi baru')}<button class="btn" type="submit">Simpan</button>${kabar}</form>
       </div>
-      <p class="login-note"><a href="login.html">Kembali ke halaman masuk</a></p>
+      <p class="login-note"><a href="login.html" data-bawa-next>Kembali ke halaman masuk</a></p>
     </section>`,
   });
 }
@@ -76,8 +76,8 @@ function konfirmasiPage({ site }) {
   const wa = waSitus(site);
   const ulang = (label) => `<form data-ulang method="post"><label>Email <input name="email" type="email" autocomplete="email" maxlength="120" required></label><button class="btn btn-ghost" type="submit">${label}</button>${kabar}</form>`;
   return layout({
-    site, rel: '', title: 'Aktifkan akun', bodyClass: 'login-page',
-    body: `<section class="login-card" data-konfirmasi>
+    site, rel: '', title: 'Aktifkan akun', bodyClass: 'login-page', skrip: ['tujuan.js'],
+    body: `${tujuanTag(site)}<section class="login-card" data-konfirmasi>
       <div data-layar="tunggu"><h1>Sebentar…</h1><p>Kami sedang memeriksa tautanmu.</p></div>
       <div data-layar="periksa" hidden>
         <h1>Periksa emailmu</h1>
@@ -103,9 +103,41 @@ function konfirmasiPage({ site }) {
       <div data-layar="siap" hidden>
         <h1>Akunmu aktif</h1>
         <p>Bank soal, solusinya, dan kontes sudah terbuka untukmu.</p>
-        <p class="akun-actions"><a class="btn" href="akun.html" data-lanjut-ke>Buka akun</a><a class="btn btn-ghost" href="bank/index.html">Lihat bank soal</a></p>
+        <p class="akun-actions"><a class="btn" href="mulai.html">Lanjutkan</a></p>
       </div>
     </section>`,
+  });
+}
+
+// The first page of a new member: what they can do here, in the order that fits who they are (the
+// choice "Kelas atau pekerjaan" of the form). src/assets/js/mulai.js sends everyone who has a class
+// or work here on to that page.
+function mulaiPage({ site }) {
+  const pilihan = [
+    site.kursus && ['siswa guru', 'kursus/index.html', 'Ikut kelas', 'Lihat jadwal dan biayanya'],
+    site.rencana && ['siswa guru', 'belajar.html', 'Berlatih sendiri', 'Soal dan rencana untuk jenjangmu'],
+    site.kontes && ['siswa guru', 'kontes/index.html', 'Ikut kontes', 'Jadwal kontes berikutnya'],
+    site.hasBank && ['guru', 'koleksi/index.html', 'Cari bahan mengajar', 'Naskah lomba menurut jenjang'],
+    site.kursus && ['ortu', 'kursus/index.html', 'Lihat kelas', 'Kelas untuk anakmu dan biayanya'],
+    site.kursus && ['ortu', 'kursus/bantuan.html', 'Tanya pengelola', 'Soal kelas, jadwal, atau pembayaran'],
+    site.hasBank && ['ortu', 'koleksi/index.html', 'Lihat bank soal', 'Soal yang dipakai anakmu berlatih'],
+  ].filter(Boolean);
+  return layout({
+    site, rel: '', title: 'Mulai', khusus: 'anggota', bodyClass: 'tool-page mulai-page clean', skrip: ['tujuan.js', 'mulai.js', ...(site.kursus ? ['kelas-kartu.js', 'kelas-depan.js'] : [])],
+    body: `${tujuanTag(site)}<link rel="stylesheet" href="assets/css/kelas-kartu.css"><link rel="stylesheet" href="assets/css/depan.css">
+    <div data-mulai>
+      <p class="muted" data-mulai-muat role="status">Menyiapkan halamanmu…</p>
+      <div data-mulai-isi hidden>
+        <h1>Selamat datang, <span data-mulai-nama></span></h1>
+        <p class="bk-lead">Akunmu aktif. Mau mulai dari mana?</p>
+        ${site.kursus ? `<section class="ml-ortu" data-untuk="ortu" hidden><div><h2>Hubungkan akun anakmu</h2>
+          <p>Jadwal, kehadiran, nilai, dan tagihan kelasnya muncul di akunmu. Kamu perlu kode dari akun anakmu.</p></div><p><a class="btn" href="kursus/keluarga.html">Masukkan kode</a></p></section>` : ''}
+        <ul class="ak-jalan">${pilihan.map(([u, h, j, k]) => `<li data-untuk="${u}" hidden><a href="${h}"><strong>${j}</strong>${k}</a></li>`).join('')}</ul>
+        ${site.kursus ? `<section class="ld-kelasmu" data-depan-kelas aria-labelledby="ml-kelas">
+          <header class="ld-head"><h2 id="ml-kelas" data-dk-judul>Kelas yang sedang dibuka</h2><a href="kursus/index.html">Semua kelas</a></header>
+          <div data-dk-isi><p class="ld-dk-muat" role="status">Memuat kelas…</p></div></section>` : ''}
+      </div>
+    </div>`,
   });
 }
 
@@ -172,7 +204,7 @@ function akunPage({ site, books }) {
     <section class="login-card" data-akun-out>
       <h1>Akun</h1>
       <p>Kamu belum masuk.</p>
-      <p class="akun-actions"><a class="btn" href="login.html">Masuk</a>${sv ? '<a class="btn btn-ghost" href="daftar.html">Daftar gratis</a>' : books.some((b) => b.jual.aktif) ? '<a class="btn btn-ghost" href="beli.html">Beli buku</a>' : ''}</p>
+      <p class="akun-actions"><a class="btn" href="login.html" data-login-return>Masuk</a>${sv ? '<a class="btn btn-ghost" href="daftar.html" data-login-return>Daftar gratis</a>' : books.some((b) => b.jual.aktif) ? '<a class="btn btn-ghost" href="beli.html">Beli buku</a>' : ''}</p>
     </section>`,
   });
 }
@@ -238,4 +270,4 @@ function sertifikatPage({ site }) {
   });
 }
 
-module.exports = { konfirmasiPage, daftarPage, sandiPage, akunPage, kelolaPage, kelolaKontesPage, koreksiPage, sertifikatPage };
+module.exports = { mulaiPage, konfirmasiPage, daftarPage, sandiPage, akunPage, kelolaPage, kelolaKontesPage, koreksiPage, sertifikatPage };

@@ -486,6 +486,9 @@ function denganSisi(site, kartu) {
     ${kartu}</div>`;
 }
 
+// For src/assets/js/tujuan.js: the pages of this site where an account may go after the login.
+const tujuanTag = (site) => `<script>window.PB_RUMAH = ${JSON.stringify({ kelola: site.kursus ? 'konsol.html' : 'kelola.html', kursus: site.kursus ? 1 : 0, anggota: site.rencana ? 'belajar.html' : 'akun.html', baru: site.server ? 'mulai.html' : '' })};</script>`;
+
 function loginPage({ site }) {
   const jual = site.kelas && site.kelas.aktif;
   return layout({
@@ -493,12 +496,13 @@ function loginPage({ site }) {
     rel: '',
     title: 'Masuk',
     bodyClass: 'login-page',
-    body: denganSisi(site, `<section class="login-card">
+    skrip: ['tujuan.js'],
+    body: tujuanTag(site) + denganSisi(site, `<section class="login-card">
       <h1>Masuk</h1>
       <p>${site.server ? 'Dengan akun gratis kamu bisa membuka seluruh bank soal, melihat solusinya, dan ikut kontes.' : jual ? 'Untuk pemilik buku (Kelas 1 dan Kelas 2) dan guru. Setelah masuk, isi buku sesuai kelasmu langsung terbuka.' : 'Jawaban dan penyelesaian terbuka setelah kamu masuk dengan akun guru.'}</p>
-      ${site.server && site.kursus ? '<p class="login-sudah" data-untuk-kelas hidden>Halaman kelas hanya terbuka untuk anggota. Masuk dulu, atau <a href="daftar.html" data-bawa-next>daftar gratis</a>.</p>\n      ' : ''}<div class="login-sudah" data-login-sudah hidden>
+      ${site.server ? '<p class="login-sudah" data-habis role="status" hidden>Sesimu berakhir. Masuk lagi untuk melanjutkan.</p>\n      ' : ''}${site.server && site.kursus ? '<p class="login-sudah" data-untuk-kelas hidden>Halaman kelas hanya terbuka untuk anggota. Masuk dulu, atau <a href="daftar.html" data-bawa-next>daftar gratis</a>.</p>\n      ' : ''}<div class="login-sudah" data-login-sudah hidden>
         <p>Kamu sudah masuk sebagai <strong data-login-siapa></strong>.</p>
-        <p class="akun-actions"><a class="btn" href="akun.html">Buka akun</a><button type="button" class="btn btn-ghost" data-logout>Keluar</button></p>
+        <p class="akun-actions"><a class="btn" href="akun.html" data-login-buka>Buka akun</a><button type="button" class="btn btn-ghost" data-logout>Keluar</button></p>
         <p class="muted">Atau masuk dengan akun lain di bawah.</p>
       </div>
       <script>(function () {
@@ -508,8 +512,11 @@ function loginPage({ site }) {
         if (!a || a.v !== 2) return;
 ${site.server ? `        // the pages that need the server send everyone without a session here: never straight back
         if (!localStorage.getItem('pb.sesi')) { if (a.server) return; next = null; }
-` : ''}        if (next && /^\\/(?![\\/\\\\])/.test(next)) { location.replace(next); return; }
-        document.querySelector('[data-login-siapa]').textContent = a.nama || a.u || '';
+` : ''}        // only addresses of this site (the same rule as aman() in akun.js)
+        try { next = /^\\//.test(next || '') ? new URL(next, location.href) : null; } catch (e) { next = null; }
+        if (next && next.origin === location.origin && !/\\/(login|daftar|sandi|konfirmasi)(\\.html)?$/.test(next.pathname)) { location.replace(next.href); return; }
+${site.server ? `        if (a.server) { var b = document.querySelector('[data-login-buka]'); b.href = 'mulai.html'; b.textContent = 'Ke halamanku'; }
+` : ''}        document.querySelector('[data-login-siapa]').textContent = a.nama || a.u || '';
         document.querySelector('[data-login-sudah]').hidden = false;
       })();</script>
       <form data-login-form method="post" onsubmit="return false">
@@ -518,7 +525,7 @@ ${site.server ? `        // the pages that need the server send everyone without
         <button class="btn" type="submit">Masuk</button>
         <p class="login-msg" data-login-msg aria-live="polite"></p>
       </form>
-      ${site.server ? `<p class="akun-actions"><a class="btn btn-ghost" href="daftar.html" data-bawa-next>Daftar gratis</a> <a href="sandi.html">Lupa kata sandi?</a></p>
+      ${site.server ? `<p class="akun-actions"><a class="btn btn-ghost" href="daftar.html" data-bawa-next>Daftar gratis</a> <a href="sandi.html" data-bawa-next>Lupa kata sandi?</a></p>
       <p class="login-note">Guru dan pembeli buku lama bisa tetap masuk dengan nama penggunanya. Kamu tetap masuk di perangkat ini sampai menekan Keluar; di komputer bersama, jangan lupa keluar.</p>` : `<p class="login-note">Akun dibuat oleh admin setelah pembayaran diperiksa${jual ? '. Belum punya? <a href="beli.html">Beli buku</a>' : ''}. Kamu tetap masuk di perangkat ini sampai kamu keluar; di komputer bersama, jangan lupa keluar.</p>`}
     </section>`),
   });
@@ -743,7 +750,7 @@ function practicePage({ site, book }) {
   });
 }
 
-module.exports = { denganSisi,
+module.exports = { denganSisi, tujuanTag,
   pdfBlock,
   buyPage,
   pdfButton, bookListPage,

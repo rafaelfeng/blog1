@@ -25,7 +25,7 @@
     ganti(e.kode === 'habis' || e.kode === 'masuk' ? masuk() : e.kode === 'PGRST202' ? hampa('Peringkat musim sedang disiapkan.', 'Sementara itu, papan skor tiap kontes bisa dibuka di halaman kontesnya.') : hampa(e.net ? 'Server tidak terjangkau.' : 'Belum bisa dimuat.', 'Periksa koneksimu lalu coba lagi.', b));
   }
   function masuk() {
-    var next = '?next=' + encodeURIComponent(location.pathname);
+    var next = window.PBAkun.sini();
     return hampa('Masuk untuk melihat halaman ini.', 'Nilai, peringkat, dan sertifikat tersimpan di akunmu. Akun gratis.', [tautan('Masuk', ROOT + 'login.html' + next, 'btn'), tautan('Daftar gratis', ROOT + 'daftar.html' + next, 'btn btn-ghost')]);
   }
 

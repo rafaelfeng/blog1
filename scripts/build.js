@@ -710,6 +710,7 @@ async function main() {
     write('daftar.html', anggotaTpl.daftarPage({ site }));
     write('sandi.html', anggotaTpl.sandiPage({ site }));
     write('konfirmasi.html', anggotaTpl.konfirmasiPage({ site }));
+    write('mulai.html', anggotaTpl.mulaiPage({ site }));
     write('kelola.html', anggotaTpl.kelolaPage({ site }));
     write('kelola-diskusi.html', diskusiTpl.kelolaDiskusiPage({ site }));
     write('berhenti.html', diskusiTpl.berhentiPage({ site }));
