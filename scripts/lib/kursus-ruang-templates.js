@@ -19,7 +19,7 @@ const HALAMAN = {
   'kursus/periksa.html': { judul: 'Nilai tugas', kait: 'data-periksa', mode: ['pengajar', 'pengelola'], skrip: ['kursus-periksa.js'], tex: true },
   'kursus/rapor.html': { judul: 'Rapor', kait: 'data-rapor', mode: ['murid', 'wali', 'pengajar', 'pengelola'], skrip: ['kursus-rapor.js'], kelas: 'boleh-cetak' },
   'kursus/bantuan.html': { judul: 'Bantuan', kait: 'data-bantuan', mode: ['murid', 'wali', 'pengajar'], skrip: ['kursus-bantuan.js'] },
-  'kelola-kursus.html': { judul: 'Ruang pengelola', kait: 'data-kelola-kursus', mode: ['pengelola'], skrip: ['kursus-pengajar.js', 'kelola-kursus-lain.js', 'kelola-kursus.js'] },
+  'kelola-kursus.html': { judul: 'Ruang pengelola', kait: 'data-kelola-kursus', mode: ['pengelola'], skrip: ['kursus-pengajar.js', 'kelola-kursus-lain.js', 'kelola-kursus-uang.js', 'kelola-kursus.js'] },
 };
 
 function halaman({ site }) {

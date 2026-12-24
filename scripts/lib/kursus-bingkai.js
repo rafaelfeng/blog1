@@ -35,7 +35,7 @@ const MENU = {
   murid: ['Belajar', 'kursus/saya.html', [['hari-ini', 'Hari ini', 'hari'], ['jadwal', 'Jadwal', 'jadwal'], ['tugas', 'Tugas', 'tugas'], ['kemajuan', 'Kemajuan', 'maju'], ['tagihan', 'Tagihan', 'uang'], ['keluarga', 'Orang tua', 'orang']]],
   pengajar: ['Mengajar', 'kursus/mengajar.html', [['hari-ini', 'Hari ini', 'hari', 'mengajar'], ['jadwal', 'Jadwal', 'jadwal'], ['kelas', 'Kelas', 'kelas'], ['honor', 'Honor', 'uang'], ['profil', 'Waktu luang', 'jam']]],
   wali: ['Orang tua', 'kursus/keluarga.html', [['ringkasan', 'Ringkasan', 'hari'], ['jadwal', 'Jadwal', 'jadwal'], ['nilai', 'Nilai', 'maju'], ['tagihan', 'Tagihan', 'uang']]],
-  pengelola: ['Kelola', 'kelola-kursus.html', [['permintaan', 'Permintaan', 'masuk', 'kursus'], ['kelas', 'Kelas', 'kelas'], ['pengajar', 'Pengajar', 'tugas'], ['tiket', 'Tiket', 'tanya'], ['honor', 'Honor', 'jam']]],
+  pengelola: ['Kelola', 'kelola-kursus.html', [['ringkasan', 'Ringkasan', 'hari', 'kursus'], ['permintaan', 'Permintaan', 'masuk'], ['kelas', 'Kelas', 'kelas'], ['jadwal', 'Jadwal', 'jadwal'], ['murid', 'Murid', 'orang'], ['pengajar', 'Pengajar', 'tugas'], ['tagihan', 'Tagihan', 'uang'], ['honor', 'Honor', 'jam'], ['tiket', 'Pesan masuk', 'tanya'], ['kabar', 'Pengumuman', 'siar']]],
 };
 const PERAN = Object.keys(MENU);
 
