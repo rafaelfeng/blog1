@@ -1,0 +1,31 @@
+% Judul  : SMO 2014 Senior Section Round 2
+% Bundle : Singapore / Senior Round 2
+% Set ID : smo-2014-senior-section-round-2-jxflbd
+% Desk   : SMO: Singapore Mathematical Olympiad, diselenggarakan Singapore Mathematical Society. Bagian Senior, babak 2.
+% Item   : 5
+%====================================================================
+
+% === Soal 1 | Topik: geometri | Sumber: SMO Senior Round 2 2014 | Tipe: fillinblank ===
+In the triangle $ABC$, the excircle opposite to the vertex $A$ with centre at $I$ touches the side $BC$ at $D$. (The circle also touches the sides $AB$, $AC$ extended.) Let $M$ be the midpoint of $BC$ and $N$ the midpoint of $AD$. Prove that $I$, $M$, $N$ are collinear.
+% Kunci: proof
+
+% === Soal 2 | Topik: aljabar | Sumber: SMO Senior Round 2 2014 | Tipe: fillinblank ===
+Find, with justification, all positive real numbers $a, b, c$ satisfying the system of equations:
+\[ a\sqrt{b} = a + c, \quad b\sqrt{c} = b + a, \quad c\sqrt{a} = c + b. \]
+% Kunci: a=b=c=4
+
+% === Soal 3 | Topik: kombinatorika | Sumber: SMO Senior Round 2 2014 | Tipe: fillinblank ===
+Some blue and red circular disks of identical size are packed together to form a triangle. The top level has one disk and each level has $1$ more disk than the level above it. Each disk not at the bottom level touches two disks below it and its colour is blue if these two disks are of the same colour. Otherwise its colour is red.
+
+Suppose the bottom level has $2048$ disks of which $2014$ are red. What is the colour of the disk at the top?
+% Kunci: blue
+
+% === Soal 4 | Topik: teori-bilangan | Sumber: SMO Senior Round 2 2014 | Tipe: fillinblank ===
+For each positive integer $n$, let
+\[ x_n = p_1 + \dots + p_n \]
+where $p_1, \dots, p_n$ are the first $n$ primes. Prove that for each positive integer $n$, there is an integer $k_n$ such that $x_n < k_n^2 < x_{n+1}$.
+% Kunci: proof
+
+% === Soal 5 | Topik: kombinatorika | Sumber: SMO Senior Round 2 2014 | Tipe: fillinblank ===
+Alice and Bob play a number game. Starting with a positive integer $n$, they take turns changing the number with Alice going first. Each player may change the current number $k$ to either $k - 1$ or $\lceil k/2 \rceil$. The person who changes $1$ to $0$ wins. Determine all $n$ such that Alice has a winning strategy. (For each real number $x$, its ceiling $\lceil x \rceil$ is the smallest integer $\ge x$.)
+% Kunci: All n except n=2 and odd n>=5 with v2(n-1) odd XOR (n-1) a power of 2

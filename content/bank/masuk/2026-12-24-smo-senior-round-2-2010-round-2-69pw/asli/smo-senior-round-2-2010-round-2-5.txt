@@ -1,0 +1,9 @@
+% === Soal 5 | Topik: teori-bilangan | Sumber: SMO Senior Round 2 2010 | Tipe: fillinblank ===
+Let $p$ be a prime number and let $a_{1}, a_{2}, \dots, a_{k}$ be distinct integers chosen from
+$1, 2, \dots, p - 1$. For $1 \le i \le k$, let $r_{i}^{(n)}$ denote the remainder of the integer $na_{i}$ upon
+division by $p$, so $0 \le r_{i}^{(n)} < p$. Define
+\[
+S = \{n : 1 \le n \le p - 1,\ r_{1}^{(n)} < \cdots < r_{k}^{(n)}\}.
+\]
+Show that $S$ has less than $\frac{2p}{k+1}$ elements.
+% Kunci: proof

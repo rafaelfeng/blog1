@@ -1,0 +1,10 @@
+% === Soal 4 | Topik: aljabar | Sumber: SMO Senior Round 2 2012 | Tipe: fillinblank ===
+Let $a_0, a_1, \ldots, a_n, a_{n+1}$ be a finite sequence of real numbers satisfying
+\[
+a_0 = a_{n+1} = 0 \quad \text{and} \quad a_{k-1} - 2a_k + a_{k+1} \le 1 \quad \text{for } k = 1, 2, \ldots, n
+\]
+Prove that for $k = 0, 1, \ldots, n + 1$,
+\[
+a_k \le \frac{k(n + 1 - k)}{2}
+\]
+% Kunci: proof

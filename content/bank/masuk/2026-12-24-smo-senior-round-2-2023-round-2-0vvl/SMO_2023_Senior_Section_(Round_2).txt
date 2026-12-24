@@ -1,0 +1,29 @@
+% Judul  : SMO 2023 Senior Section (Round 2)
+% Bundle : Singapore / Senior Round 2
+% Set ID : smo-2023-senior-section-round-2-vuxv9a
+% Desk   : SMO: Singapore Mathematical Olympiad, diselenggarakan Singapore Mathematical Society. Bagian Senior, babak 2.
+% Item   : 5
+%====================================================================
+
+% === Soal 1 | Topik: geometri | Sumber: SMO Senior Round 2 2023 | Tipe: fillinblank ===
+Let $ABCD$ be a square, $E$ be a point on the side $DC$, $F$ and $G$ be the feet of the altitudes from $B$ to $AE$ and from $A$ to $BE$, respectively. Suppose $DF$ and $CG$ intersect at $H$. Prove that $\angle AHB = 90^\circ$.
+% Kunci: proof
+
+% === Soal 2 | Topik: teori-bilangan | Sumber: SMO Senior Round 2 2023 | Tipe: fillinblank ===
+Find all positive integers $k$ such that there exist positive integers $a$, $b$ such that
+\[
+a^2 + 4 = (k^2 - 4)b^2.
+\]
+% Kunci: 3
+
+% === Soal 3 | Topik: kombinatorika | Sumber: SMO Senior Round 2 2023 | Tipe: fillinblank ===
+Let $n$ be a positive integer. There are $n$ islands with $n - 1$ bridges connecting them such that one can travel from any island to another. One afternoon, a fire breaks out in one of the islands. Every morning, it spreads to all neighbouring islands. (Two islands are neighbours if they are connected by a bridge.) To control the spread, one bridge is destroyed every night until the fire has nowhere to spread the next day. Let $X$ be the minimum possible number of bridges one has to destroy before the fire stops spreading. Find the maximum possible value of $X$ over all possible configurations of bridges and islands where the fire starts at.
+% Kunci: largest $k$ with $k(k-1)\le n-1$
+
+% === Soal 4 | Topik: teori-bilangan | Sumber: SMO Senior Round 2 2023 | Tipe: fillinblank ===
+Find all positive integers $m$, $n$ satisfying $n! + 2^{n-1} = 2^m$.
+% Kunci: (m,n) = (1,1), (2,2), (5,4)
+
+% === Soal 5 | Topik: kombinatorika | Sumber: SMO Senior Round 2 2023 | Tipe: fillinblank ===
+Colour a $20000 \times 20000$ square grid using 2000 different colours with 1 colour in each square. Two squares are neighbours if they share a vertex. A path is a sequence of squares so that 2 successive squares are neighbours. Mark $k$ of the squares. For each unmarked square $x$, there is exactly 1 marked square $y$ of the same colour so that $x$ and $y$ are connected by a path of squares of the same colour. For any 2 marked squares of the same colour, any path connecting them must pass through squares of all the colours. Find the maximum value of $k$.
+% Kunci: 2002
