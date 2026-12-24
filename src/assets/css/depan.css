@@ -131,20 +131,6 @@
 .ld-buku p { max-width: 40em; }
 .ld-buku .ld-buku-sub { margin: 6px 0 16px; color: var(--ink-3); font-weight: 600; }
 
-/* ---------- kursus/index.html ---------- */
-.ku-kepala { max-width: 760px; padding: 44px 0 12px; }
-.situs .ku-kepala h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1.06; letter-spacing: -.045em; margin: 16px 0 16px; }
-.ku-kepala .ld-segera { background: var(--kuning); color: var(--ink); }
-.ku-daftar { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 20px; }
-.ku-daftar > li { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 26px; background: var(--card); border: 1px solid var(--rule); border-radius: 24px; }
-.ku-daftar h2 { margin: 0; font-size: 1.45rem; font-weight: 800; }
-.ku-daftar p { margin: 0; color: var(--ink-2); }
-.ku-daftar .btn { align-self: flex-start; margin-top: auto; }
-.ku-daftar .ld-derajat { position: static; margin: 0 0 6px -8px; }
-.ku-daftar .btn + .btn { margin-top: 0; }
-.ku-status { font-weight: 700; color: var(--ink-3); }
-.ku-sekarang { margin-top: 72px; }
-
 @media (max-width: 960px) {
   .ld-hero-inner { grid-template-columns: 1fr; gap: 36px; padding-top: 40px; padding-bottom: 40px; }
   .sdt { max-width: 520px; width: 100%; justify-self: center; }

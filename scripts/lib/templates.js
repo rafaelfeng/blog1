@@ -25,6 +25,10 @@ function typeMark(p) {
 // problems of the bank and their print pages. Lists of contests and the daily problem stay open.
 const terbatas = (bodyClass) => /\b(bank-problem-page|bank-print|lt-print)\b/.test(bodyClass) || (/\bbank-page\b/.test(bodyClass) && !/\bkoleksi-page\b/.test(bodyClass));
 
+// Pages where people look around: the pop-up of the classes may come here (src/assets/js/promo.js).
+// Not where someone thinks (a problem, a paper, a contest) or fills in something.
+const promosi = (site, bodyClass) => !!(site.server && site.kursus) && /\b(front|landing|koleksi-page|bank-page|belajar-page|kontes-daftar)\b/.test(bodyClass) && !/\bpaket-do\b/.test(bodyClass);
+
 // bingkai: { kepala, atas, bawah } another frame than the header and the footer of the site
 // (the course area, scripts/lib/kursus-bingkai.js).
 // pengelola: only for managers of the site (scripts/lib/gerbang.js).
@@ -75,7 +79,10 @@ ${print ? '' : `<script src="${rel}assets/js/gerak.js"></script>
 <script src="${rel}assets/js/anggota.js"></script>
 <script src="${rel}assets/js/belajar-hitung.js"></script>
 <script src="${rel}assets/js/belajar.js"></script>` : ''}
-${skrip.map((s) => `<script src="${rel}assets/js/${s}"></script>`).join('\n')}
+${promosi(site, bodyClass) ? `<link rel="stylesheet" href="${rel}assets/css/kelas-kartu.css">
+<script src="${rel}assets/js/kelas-kartu.js" defer></script>
+<script src="${rel}assets/js/promo.js" defer></script>
+` : ''}${skrip.map((s) => `<script src="${rel}assets/js/${s}"></script>`).join('\n')}
 </body>
 </html>
 `;

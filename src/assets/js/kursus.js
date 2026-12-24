@@ -5,14 +5,7 @@
   'use strict';
   var K = window.Kursus, daftar = document.querySelector('[data-kursus-daftar]'), satu = document.querySelector('[data-kursus-info]');
   if (!K || !(daftar || satu)) return;
-  var A = K.A, el = A.el, S = window.PBServer, SUDUT = { SD: 30, SMP: 60, SMA: 90 };
-  function sisa(k) { return k.kuota ? Math.max(0, k.kuota - k.terisi) : Infinity; }
-  // the angle of a school level, as in scripts/lib/kursus-templates.js
-  function derajat(j) {
-    var t = (SUDUT[j] || 45) * Math.PI / 180, x = function (r) { return (14 + r * Math.cos(t)).toFixed(1); }, y = function (r) { return (92 - r * Math.sin(t)).toFixed(1); }, w = el('div');
-    window.PBAman.isi(w, '<svg class="ld-derajat" viewBox="0 0 124 104" width="124" height="104" aria-hidden="true"><path class="j" d="M14 92L74 92A60 60 0 0 0 ' + x(60) + ' ' + y(60) + 'Z"/><path d="M' + x(82) + ' ' + y(82) + 'L14 92H110"/></svg>');
-    return w;
-  }
+  var A = K.A, el = A.el, S = window.PBServer, X = window.PBKelas, sisa = X.sisa;
   function ikut(k) {
     var pesan = A.isian('Ceritakan sedikit tentang dirimu', { rows: 4, maxlength: 600, placeholder: 'Pengalaman olimpiade, target, atau hal yang ingin ditanyakan' }, 'Boleh kosong. Dibaca pengelola dan pengajarmu.'), jadi;
     A.dialog('Daftar ' + k.nama, [el('p', K.harga(k) + '. ' + (k.harga ? 'Tempatmu dibuka setelah pembayaran diperiksa.' : 'Tempatmu dibuka setelah pendaftaran diperiksa.')), pesan], 'Kirim pendaftaran', function () {
@@ -26,26 +19,61 @@
     if (sisa(k) < 1) return el('small', 'Kelas penuh');
     return S.ada() ? A.tombol('Daftar kelas ini', function () { ikut(k); }) : el('a', 'Masuk untuk mendaftar', { 'class': 'btn', href: '../login.html?next=' + encodeURIComponent(location.pathname + location.search) });
   }
-  function tempat(k) { var n = sisa(k); return k.status !== 'buka' || !k.kuota ? '' : n ? 'Sisa ' + n + ' dari ' + k.kuota + ' tempat' : ''; }
   function tanggal(k) { return k.mulai ? 'Mulai ' + K.tglIso(k.mulai) + (k.selesai ? ' sampai ' + K.tglIso(k.selesai) : '') : ''; }
-  function guru(k) { return k.pengajar.map(function (g) { return g.nama; }).join(', '); }
+  function alamat(k) { return 'kelas.html?k=' + k.slug; }
+  // the seats on a piece of the ruler; nothing for a class without a limit
+  function kursi(k) {
+    var n = sisa(k);
+    if (!k.kuota || k.status !== 'buka') return '';
+    return el('p', [el('i', null, { style: '--isi:' + Math.min(100, 100 * k.terisi / k.kuota) + '%;--n:' + (k.kuota > 40 ? 20 : k.kuota), 'aria-hidden': 'true' }), el('span', n ? 'Sisa ' + n + ' dari ' + k.kuota + ' tempat' : 'Semua ' + k.kuota + ' tempat sudah terisi')], { 'class': 'kl-kursi' });
+  }
 
   // ---------------------------------------------------------------- the list
-  function baris(k) {
-    var href = 'kelas.html?k=' + k.slug;
-    return el('li', [derajat(k.jenjang), el('div', [el('h3', el('a', k.nama, { href: href })), k.ket ? el('p', k.ket.length > 170 ? k.ket.slice(0, 168).replace(/\s+\S*$/, '') + '…' : k.ket) : '',
-      el('p', [k.jenjang, K.JENIS[k.jenis], k.jadwal, guru(k) && 'bersama ' + guru(k)].filter(Boolean).join(', '), { 'class': 'rk-fakta' })]),
-    el('div', [el('strong', K.harga(k)), tempat(k) ? el('small', tempat(k)) : tanggal(k) ? el('small', tanggal(k)) : '', el('a', 'Lihat kelas', { 'class': 'btn' + (k.saya === 'aktif' ? ' btn-ghost' : ''), href: href, 'aria-label': 'Lihat kelas ' + k.nama })], { 'class': 'rk-harga' })]);
+  function kartu(k) {
+    var href = alamat(k), punya = k.saya === 'aktif', status = punya ? 'Kelasmu' : k.saya === 'menunggu' ? 'Pendaftaranmu sedang diperiksa' : k.status !== 'buka' ? 'Pendaftaran ditutup' : '';
+    var gambar = X.sampul(k);
+    if (k.jenjang) gambar.appendChild(el('span', k.jenjang));
+    return el('li', [gambar, el('div', [el('h3', el('a', k.nama, { href: punya ? 'ruang.html?k=' + k.slug : href })), k.ket ? el('p', X.ringkas(k.ket, 130)) : '',
+      el('ul', [k.jadwal, k.status === 'buka' ? X.mulai(k) : tanggal(k), X.guru(k) && 'Bersama ' + X.guru(k), k.jenis === 'kelompok' ? '' : 'Kelas ' + K.JENIS[k.jenis].toLowerCase()].filter(Boolean).map(function (t) { return el('li', t); }), { 'class': 'ku-fakta' }),
+      kursi(k), el('p', [el('strong', K.harga(k)), status ? el('span', status) : ''], { 'class': 'ku-harga' })])], { 'data-tutup': X.buka(k) || k.saya ? null : '1' });
+  }
+  // the class at the top: those the manager marked, otherwise the first that takes pupils. Several share
+  // the place; the reader changes between them, nothing moves by itself.
+  function poster(k) {
+    return [X.sampul(k), el('div', [el('h2', el('a', k.nama, { href: alamat(k) })), el('p', k.promo_teks || X.ringkas(k.ket, 150) || 'Pendaftaran sedang dibuka.'),
+      el('dl', [['Jadwal', k.jadwal], ['Mulai', k.mulai ? X.mulai(k).replace(/^Mulai /, '').replace(/^./, function (c) { return c.toUpperCase(); }) : ''], ['Pengajar', X.guru(k)], ['Biaya', K.harga(k)]].filter(function (f) { return f[1]; }).map(function (f) { return el('div', [el('dt', f[0]), el('dd', f[1])]); })),
+      kursi(k), el('a', k.saya === 'aktif' ? 'Masuk ke kelas' : 'Lihat kelas ini', { 'class': 'btn', href: k.saya === 'aktif' ? 'ruang.html?k=' + k.slug : alamat(k), 'aria-label': 'Lihat kelas ' + k.nama })])];
+  }
+  function atas(D) {
+    var U = D.filter(function (k) { return k.unggulan && X.buka(k); }).slice(0, 4), tempat = A.$('[data-kursus-unggulan]');
+    if (!U.length) U = D.filter(X.buka).slice(0, 1);
+    if (!U.length || !tempat) return;
+    var isi = el('div', null, { 'class': 'kl-poster', 'aria-live': U.length > 1 ? 'polite' : null });
+    function lukis(k) { isi.dataset.w = X.warna(k.slug); isi.replaceChildren.apply(isi, poster(k)); }
+    lukis(U[0]);
+    tempat.replaceChildren(isi);
+    if (U.length > 1) tempat.appendChild(K.saring(U.map(function (k) { return [k.slug, k.nama]; }), U[0].slug, function (s) { lukis(U.filter(function (k) { return k.slug === s; })[0]); }, 'Kelas pilihan'));
   }
   function buka(ada) { A.$('[data-kursus-muat]').hidden = true; A.$('[data-kursus-kosong]').hidden = ada; A.$('[data-kursus-ada]').hidden = !ada; }
   if (daftar) K.rpc('kursus_daftar', {}, { tamu: true }).then(function (d) {
     if (!d.length) return buka(false);
-    var ada = ['SD', 'SMP', 'SMA'].filter(function (j) { return d.some(function (k) { return k.jenjang === j; }); }), fokus = window.PBFokus && window.PBFokus.get().j;
-    function lukis(j) { daftar.replaceChildren.apply(daftar, d.filter(function (k) { return !j || !k.jenjang || k.jenjang === j; }).map(baris)); }
+    var ada = ['SD', 'SMP', 'SMA'].filter(function (j) { return d.some(function (k) { return k.jenjang === j; }); }), fokus = window.PBFokus && window.PBFokus.get().j, saring = A.$('[data-kursus-saring]');
     // the school level that the reader chose for the whole site
-    var j0 = ada.length > 1 && ada.indexOf(fokus) >= 0 ? fokus : '';
-    if (ada.length > 1) A.$('[data-kursus-saring]').replaceChildren.apply(A.$('[data-kursus-saring]'), Array.prototype.slice.call(K.saring([['', 'Semua']].concat(ada.map(function (j) { return [j, j]; })), j0, lukis, 'Jenjang').childNodes));
-    lukis(j0); buka(true);
+    var mau = { j: ada.length > 1 && ada.indexOf(fokus) >= 0 ? fokus : '', cari: '', buka: false }, hasil = el('p', '', { 'class': 'muted', role: 'status' });
+    function lukis() {
+      var kata = mau.cari.toLowerCase().split(/\s+/).filter(Boolean), L = d.filter(function (k) {
+        var t = [k.nama, k.ket, k.jadwal, X.guru(k), k.jenjang, K.JENIS[k.jenis]].join(' ').toLowerCase();
+        return (!mau.j || !k.jenjang || k.jenjang === mau.j) && (!mau.buka || X.buka(k)) && kata.every(function (w) { return t.indexOf(w) >= 0; });
+      });
+      daftar.dataset.jumlah = Math.min(d.length, 3);
+      daftar.replaceChildren.apply(daftar, L.map(kartu));
+      hasil.textContent = L.length ? (L.length < d.length ? L.length + ' dari ' + d.length + ' kelas' : '') : 'Tidak ada kelas yang cocok. Ubah pilihan atau katanya.';
+    }
+    if (ada.length > 1) saring.appendChild(K.saring([['', 'Semua']].concat(ada.map(function (j) { return [j, j]; })), mau.j, function (j) { mau.j = j; lukis(); }, 'Jenjang'));
+    if (d.some(X.buka) && !d.every(X.buka) && d.length > 2) { var c = K.centang('Masih menerima murid'); c.masukan.addEventListener('change', function () { mau.buka = c.masukan.checked; lukis(); }); saring.appendChild(c); }
+    if (d.length > 6) saring.appendChild(el('input', null, { type: 'search', placeholder: 'Cari materi, pengajar, atau hari', 'aria-label': 'Cari kelas', oninput: function (ev) { mau.cari = ev.target.value; lukis(); } }));
+    if (saring.firstChild) saring.appendChild(hasil);
+    lukis(); atas(d); buka(true);
   }).catch(function () { buka(false); });
 
   // ---------------------------------------------------------------- one class
@@ -59,16 +87,28 @@
   }
   if (satu) satuKelas().then(function (k) {
     K.judul(k.nama);
-    var fakta = [['Jenjang', k.jenjang || 'Semua jenjang'], ['Bentuk', 'Kelas ' + K.JENIS[k.jenis].toLowerCase()], ['Jadwal', k.jadwal], ['Tanggal', tanggal(k).replace(/^Mulai /, '')], ['Tempat', tempat(k)]];
+    var fakta = [['Jenjang', k.jenjang || 'Semua jenjang'], ['Bentuk', 'Kelas ' + K.JENIS[k.jenis].toLowerCase()], ['Jadwal', k.jadwal], ['Tanggal', tanggal(k).replace(/^Mulai /, '')], ['Pengajar', X.guru(k)]];
     function bagian(judul, isi) { return el('section', [el('h2', judul)].concat(isi)); }
     var bio = k.pengajar.filter(function (g) { return g.bio; });
-    satu.replaceChildren(el('div', [el('div', [el('p', el('a', 'Semua kelas', { href: 'index.html#kelas' })), el('h1', k.nama), k.ket ? K.paragraf(k.ket, 'lead') : '',
+    var url = location.origin + location.pathname + '?k=' + k.slug, daftarkan = aksi(k);
+    // on a phone the price stays in sight below, until the box with the button is on the screen
+    var pita = X.buka(k) && !k.saya ? el('div', [el('strong', K.harga(k)), el('a', 'Daftar', { 'class': 'btn', href: '#daftar' })], { 'class': 'ku-pita' }) : '';
+    satu.replaceChildren(el('header', [el('div', [el('p', el('a', 'Semua kelas', { href: 'index.html#kelas' })), el('h1', k.nama), k.ket ? K.paragraf(k.ket, 'lead') : '', k.status === 'buka' && k.mulai ? el('p', X.mulai(k), { 'class': 'ku-mulai' }) : '']), X.sampul(k)], { 'class': 'ku-kepala', 'data-w': X.warna(k.slug) }), el('div', [el('div', [
       k.untuk ? bagian('Cocok untuk', K.paragraf(k.untuk)) : '',
       k.capaian ? bagian('Setelah kelas ini kamu bisa', el('ul', k.capaian.split('\n').filter(Boolean).map(function (x) { return el('li', x); }), { 'class': 'rk-capaian' })) : '',
       k.bab.length ? bagian('Silabus', el('ol', k.bab.map(function (b) { return el('li', [el('h3', b.judul), b.ket ? el('p', b.ket) : '', b.sesi ? el('p', b.sesi + ' pertemuan', { 'class': 'muted' }) : '']); }), { 'class': 'rk-silabus' })) : '',
-      k.pengajar.length ? bagian('Pengajar', bio.length ? bio.map(function (g) { return K.paragraf([el('strong', g.nama + '. '), g.bio]); }).concat(k.pengajar.length > bio.length ? el('p', 'Juga ' + k.pengajar.filter(function (g) { return !g.bio; }).map(function (g) { return g.nama; }).join(', ') + '.') : '') : el('p', guru(k))) : '',
+      // a class without a description yet still says what a pupil gets
+      k.untuk || k.capaian || k.bab.length ? '' : A.$('[data-kursus-isi]').content.cloneNode(true),
+      k.pengajar.length ? bagian('Pengajar', bio.length ? bio.map(function (g) { return K.paragraf([el('strong', g.nama + '. '), g.bio]); }).concat(k.pengajar.length > bio.length ? el('p', 'Juga ' + k.pengajar.filter(function (g) { return !g.bio; }).map(function (g) { return g.nama; }).join(', ') + '.') : '') : el('p', X.guru(k))) : '',
       k.sesi.length ? bagian('Pertemuan terdekat', el('ul', k.sesi.map(function (s) { return el('li', [el('div', [el('strong', K.tanggal(s.mulai)), s.judul ? el('span', s.judul, { 'class': 'muted' }) : '']), el('span', K.rentang(s))]); }), { 'class': 'ks-baris' })) : '']),
-    el('aside', [el('strong', K.harga(k)), el('dl', fakta.filter(function (f) { return f[1]; }).map(function (f) { return el('div', [el('dt', f[0]), el('dd', f[1])]); })), aksi(k)], { 'aria-label': 'Harga dan pendaftaran' })], { 'class': 'rk-satu' }));
+    el('aside', [el('strong', K.harga(k)), kursi(k), el('dl', fakta.filter(function (f) { return f[1]; }).map(function (f) { return el('div', [el('dt', f[0]), el('dd', f[1])]); })), daftarkan, el('p', [el('span', 'Bagikan kelas ini'), el('a', 'WhatsApp', { href: 'https://wa.me/?text=' + encodeURIComponent(k.nama + ' di ' + (K.cfg.nama || document.title) + ': ' + url), target: '_blank', rel: 'noopener' }), el('button', 'Salin tautan', { type: 'button', onclick: function () { A.salin(url, 'Tautan kelas disalin.'); } })], { 'class': 'ku-bagi' })], { id: 'daftar', 'aria-label': 'Harga dan pendaftaran' })], { 'class': 'rk-satu' }));
+    if (pita) { satu.appendChild(pita); if ('IntersectionObserver' in window) new IntersectionObserver(function (E) { pita.hidden = E[0].isIntersecting; }).observe(A.$('#daftar')); }
+    // other classes, the same level first
+    K.rpc('kursus_daftar', {}, { tamu: true }).then(function (d) {
+      var L = d.filter(function (x) { return x.slug !== k.slug && X.buka(x) && !x.saya; }).sort(function (a, b) { return (b.jenjang === k.jenjang) - (a.jenjang === k.jenjang); }).slice(0, 3), lain = A.$('[data-kursus-lain]'), ul = A.$('ul', lain);
+      if (!L.length) return;
+      ul.dataset.jumlah = '3'; ul.append.apply(ul, L.map(kartu)); lain.hidden = false;
+    }).catch(function () {});
   }).catch(function (e) {
     satu.replaceChildren(el('div', K.kosong(/PGRST202|schema cache/.test(e.kode + e.message) ? 'Halaman kelas belum tersedia' : e.message === 'tidak ada' ? 'Kelas ini tidak ada di daftar' : 'Kelas belum bisa dimuat', e.message === 'tidak ada' ? 'Mungkin sudah selesai, atau kelas privat.' : A.pesan(e), el('a', 'Lihat semua kelas', { 'class': 'btn', href: 'index.html#kelas' })), { style: 'padding-top:40px' }));
   });
