@@ -17,5 +17,8 @@
 \begin{problem}
 $PQRSTU$ is a regular hexagon with side $2$ cm. The polygon $ABCDEFGHIJKL$ is obtained by drawing the equilateral triangles of side $4$ cm, producing the sides of the hexagon. Find $\dfrac{\text{area of } ABCDEFGHIJKL}{\text{area of } PQRSTU}$.
 
-\includegraphics{masuk/imso-2013/imso-2013-short-11.svg}
+\begin{tikzpicture}[thick,x=1.05cm,y=.909cm]
+\draw (-2,0) node[left]{$A$} -- (1,0) (-1,2) node[left]{$L$} -- (-2,0) (0,0) -- (-1.5,3) node[left]{$K$} -- (.5,3) node[above left,inner sep=2pt]{$J$} (-.5,1) -- (1,4) node[above]{$I$} -- (2,2) node[above right,inner sep=2pt]{$H$} (0,2) -- (3,2) node[right]{$G$} -- (2,0) node[right]{$F$} (1,2) -- (2.5,-1) node[right]{$E$} -- (.5,-1) node[below right,inner sep=2pt]{$D$} (1.5,1) -- (0,-2) node[below]{$C$} -- (-1,0) node[below left,inner sep=2pt]{$B$};
+\path (0,0) node[below]{$P$} (1,0) node[below right,inner sep=2pt]{$Q$} (1.5,1) node[right]{$R$} (1,2) node[above]{$S$} (0,2) node[left]{$T$} (-.5,1) node[below left,inner sep=2pt]{$U$};
+\end{tikzpicture}
 \end{problem}

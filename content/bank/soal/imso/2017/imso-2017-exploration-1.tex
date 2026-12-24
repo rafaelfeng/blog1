@@ -18,11 +18,15 @@
 \begin{problem}
 Colour four vertices of a cube white and four vertices black so that for any plane passing through three vertices of the same colour, the plane must have a fourth vertex of the other colour.
 
-\includegraphics{masuk/imso-2017/imso-2017-explo-1.svg}
+\begin{tikzpicture}[thick]
+\foreach \n/\x/\y in {A/.95/3.4,B/0/2.45,C/2.45/2.45,D/3.4/3.4,E/.95/.95,F/0/0,G/2.45/0,H/3.4/.95} \node[draw,circle,minimum size=.55cm](\n) at (\x,\y){}; \draw (B) -- (C) -- (G) -- (F) -- (B) -- (A) -- (D) -- (H) -- (G) (C) -- (D); \draw[dashed] (A) -- (E) -- (H) (E) -- (F);
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}
 One way: $A, C, D, G$ are white and $B, E, F, H$ are black.
 
-\includegraphics{masuk/imso-2017/imso-2017-explo-1-s1.svg}
+\begin{tikzpicture}[thick]
+\foreach \n/\x/\y in {A/.95/3.4,B/0/2.45,C/2.45/2.45,D/3.4/3.4,E/.95/.95,F/0/0,G/2.45/0,H/3.4/.95} \node[draw,circle,minimum size=.55cm](\n) at (\x,\y){}; \draw (B) -- (C) -- (G) -- (F) -- (B) -- (A) -- (D) -- (H) -- (G) (C) -- (D); \draw[dashed] (A) -- (E) -- (H) (E) -- (F); \foreach \n in {B,E,F,H} \fill (\n) circle (.275); \foreach \n/\p in {A/above,B/left,C/above left,D/above,E/above right,F/below,G/below,H/right} \node[\p,inner sep=0,outer sep=11pt] at (\n){$\n$};
+\end{tikzpicture}
 \end{solution}

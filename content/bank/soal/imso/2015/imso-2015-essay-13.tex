@@ -17,5 +17,8 @@
 \begin{problem}
 From a $16$ cm by $18$ cm piece of paper, a $3$ cm by $3$ cm square is cut off from each corner. At most how many $3$ cm by $4$ cm rectangles can be cut off from the remaining part of this piece of paper?
 
-\includegraphics{masuk/imso-2015/imso-2015-essay-13.svg}
+\begin{tikzpicture}[scale=.42]
+\draw[densely dotted] (3,0) grid (15,16) (0,3) grid (18,13); \draw[thick] (3,0) |- (0,3) |- (3,13) |- (15,16) |- (18,13) |- (15,3) |- cycle; \draw[dashed] (3,0) -| (0,3) (15,0) -| (18,3) (0,13) |- (3,16) (18,13) |- (15,16);
+\path (9,16) node[above]{12} (0,8) node[left]{10} \foreach \y in {1.5,14.5} {(0,\y) node[left]{3} (18,\y) node[right]{3}} \foreach \x in {1.5,16.5} {(\x,0) node[below]{3} (\x,16) node[above]{3}};
+\end{tikzpicture}
 \end{problem}

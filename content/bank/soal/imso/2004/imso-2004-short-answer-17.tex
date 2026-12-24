@@ -17,5 +17,10 @@
 \begin{problem}
 The graph below shows the revenue from selling products $A, B, C,$ and $D$. If the revenue from selling the product $A$ is $400{,}000$ rupiahs and the unit price of the product $D$ is $10{,}000$ rupiahs, find the number of product $D$ sold.
 
-\includegraphics{masuk/imso-2004/imso-2004-short-17.svg}
+\begin{tikzpicture}[thick]
+\foreach \i/\l/\h in {1/A/20,2/B/25,3/C/45,4/D/10}{\draw[fill=gray!50] (1.2*\i-.35,0) rectangle +(.7,\h/15); \node[below] at (1.2*\i,0){$\l$};}
+\draw (0,4.4) -- (0,0) -- (5.6,0);
+\foreach \y in {10,20,...,60} \draw (.08,\y/15) -- (-.08,\y/15) node[left]{\y};
+\node[rotate=90] at (-1.1,2.2){\% of revenue};
+\end{tikzpicture}
 \end{problem}

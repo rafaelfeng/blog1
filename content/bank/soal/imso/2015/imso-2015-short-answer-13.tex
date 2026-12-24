@@ -17,5 +17,8 @@
 \begin{problem}
 Six identical pyramids with square bases are assembled to make a cube which has a volume $2744$ $\text{cm}^3$ (refer to Figure 2). What is the length $OH$, which is the height from the vertex to the base square $ABCD$ of each pyramid, in cm? (Refer to Figure 1.)
 
-\includegraphics{masuk/imso-2015/imso-2015-short-13.svg}
+\begin{tikzpicture}[thick,line join=round]
+\draw (0,0) node[left]{$B$} -- (2.95,-.6) node[below]{$C$} -- (4.05,.8) node[right]{$D$} -- (2.025,1.725) node[above]{$O$} -- (0,0) -- (1.1,1.4) node[left]{$A$} -- (2.025,1.725) -- (2.95,-.6); \draw[dashed] (1.1,1.4) -- (4.05,.8) (2.025,1.725) -- (2.025,.4) node[below]{$H$};
+\begin{scope}[xshift=5.4cm] \draw (0,0) -- (2.95,-.6) -- (2.95,2.05) -- (0,2.65) -- cycle -- (4.05,3.45) -- (2.95,2.05) (0,2.65) -- (1.1,4.05) -- (4.05,3.45) -- (4.05,.8) -- (2.95,-.6) -- (1.1,4.05) (0,2.65) -- (4.05,.8) (2.95,2.05) -- (1.1,1.4); \draw[dashed] (0,0) -- (1.1,1.4) -- (4.05,.8) (1.1,1.4) -- (1.1,4.05); \end{scope} \path (2,-1.4) node{Figure 1} (7.4,-1.4) node{Figure 2};
+\end{tikzpicture}
 \end{problem}

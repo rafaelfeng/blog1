@@ -18,7 +18,9 @@
 \begin{problem}
 In a $4 \times 4$ table, there is a symbol in each square, a white circle, a black circle, a triangle right side up or a triangle upside down. There is exactly one symbol of each kind in each row, each column and each of the two long diagonals. The symbols in four of the squares are shown in the diagram below. What is the symbol in the square marked with a question mark?
 
-\includegraphics{masuk/imso-2013/imso-2013-short-18.svg}
+\begin{tikzpicture}[thick,scale=.9]
+\draw (0,0) grid (4,4) (.5,2.5) circle (.2) \foreach \x/\y in {1.5/2.5,3.5/3.5} {(\x,\y) +(90:.25) -- +(210:.25) -- +(330:.25) -- cycle}; \fill (2.5,1.5) circle (.2); \node at (1.5,.5){?};
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

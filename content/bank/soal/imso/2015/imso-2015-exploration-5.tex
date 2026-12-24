@@ -18,9 +18,13 @@
 \begin{problem}
 The diagram shows nine circles joined by five solid lines and two dashed lines. Fill in the circles using each of the numbers $1, 2, 3, 4, 5, 6, 7, 8$ and $9$ once, such that the number in the middle circle of a solid line is equal to the sum of the numbers in the other circles on the line, and the number in the middle circle of a dashed line is equal to the difference of the numbers in the other circles on the line. Find all solutions.
 
-\includegraphics{masuk/imso-2015/imso-2015-explo-5.svg}
+\begin{tikzpicture}[thick,scale=.95,n/.style={draw,circle,minimum size=.8cm}]
+\foreach \o/\l in {0.0/{a/0/5/,b/1/3/,c/0/2.5/,d/0/0/,e/2.5/0/,f/3.333/0.833/,g/5/0/,h/5/2.5/,i/5/5/}} {\foreach \m/\x/\y/\n in \l \node[n](\m) at (\o+\x,\y){\n}; \draw (a) -- (b) -- (e) -- (f) -- (h) (c) -- (b) -- (i) -- (h) -- (g) -- (f) -- (c); \draw[dashed] (a) -- (c) -- (d) -- (e) -- (g);}
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}
-\includegraphics{masuk/imso-2015/imso-2015-explo-5-s1.svg}
+\begin{tikzpicture}[thick,scale=.5,n/.style={draw,circle,minimum size=.5cm,inner sep=0,font=\small}]
+\foreach \o/\l in {0.0/{a/0/5/2,b/1/3/7,c/0/2.5/6,d/0/0/8,e/2.5/0/5,f/3.333/0.833/9,g/5/0/3,h/5/2.5/4,i/5/5/1},6.6/{a/0/5/4,b/1/3/5,c/0/2.5/3,d/0/0/7,e/2.5/0/1,f/3.333/0.833/9,g/5/0/6,h/5/2.5/8,i/5/5/2},13.2/{a/0/5/8,b/1/3/9,c/0/2.5/5,d/0/0/3,e/2.5/0/1,f/3.333/0.833/7,g/5/0/2,h/5/2.5/6,i/5/5/4}} {\foreach \m/\x/\y/\n in \l \node[n](\m) at (\o+\x,\y){\n}; \draw (a) -- (b) -- (e) -- (f) -- (h) (c) -- (b) -- (i) -- (h) -- (g) -- (f) -- (c); \draw[dashed] (a) -- (c) -- (d) -- (e) -- (g);}
+\end{tikzpicture}
 \end{solution}

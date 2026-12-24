@@ -17,5 +17,7 @@
 \begin{problem}
 Four rods are connected together with flexible joints at their ends to make a quadrilateral as shown. If $PQ = 40$ cm, $RS = 20$ cm, $PS = 60$ cm and $\angle QPS = \angle RSP = 60^\circ$. Find $\angle QRS$.
 
-\includegraphics{masuk/imso-2013/imso-2013-essay-6.svg}
+\begin{tikzpicture}[thick,scale=.85]
+\draw (0,0) node[left]{$P$} -- node[left]{40} (60:4) node[above]{$Q$} -- (5,1.732) node[right]{$R$} -- node[right]{20} (6,0) node[right]{$S$} -- node[below]{60} cycle; \path (.75,.32) node{$60^\circ$} (5.25,.32) node{$60^\circ$};
+\end{tikzpicture}
 \end{problem}

@@ -17,5 +17,7 @@
 \begin{problem}
 In triangle $ABC$, let $X$ and $Y$ be the midpoints of side $AB$ and $BC$ respectively. Let $AY$ and $CX$ intersect at $G$. If $AG = 12$, $CG = 16$ and $XY = 10$, what is the area of triangle $GXY$?
 
-\includegraphics{masuk/imso-2011/imso-2011-essay-12.svg}
+\begin{tikzpicture}[thick,scale=.17,rotate=14]
+\draw (0,12) node[above]{$A$} -- (-16,0) node[left]{$C$} -- (16,-12) node[right]{$B$} -- cycle (0,12) -- node[right]{12} (0,0) node[above left,inner sep=2pt]{$G$} -- (0,-6) node[below]{$Y$} -- node[right]{10} (8,0) node[above right]{$X$} -- (0,0) -- node[above]{16} (-16,0);
+\end{tikzpicture}
 \end{problem}

@@ -18,7 +18,9 @@
 \begin{problem}
 Write the numbers $1, 2, 3, \ldots, 9$ on the circumference of a circle in such a way that no two neighboring numbers would give a sum that is divisible by either $3$ or $5$ or $7$.
 
-\includegraphics{masuk/imso-2016/imso-2016-essay-1.svg}
+\begin{tikzpicture}[thick]
+\draw (0,0) circle (1.6) \foreach \a in {10,50,...,330} {(\a:2) circle (.4)};
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

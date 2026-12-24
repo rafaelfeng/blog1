@@ -17,5 +17,9 @@
 \begin{problem}
 If the pattern continues in the following figures, how many shaded circles are there in the $20^{\text{th}}$ figure?
 
-\includegraphics{masuk/imso-2004/imso-2004-essay-11.svg}
+\begin{tikzpicture}[thick,scale=.5]
+\foreach \n/\x/\t in {3/0/1st,4/5/2nd,5/11/3rd}{
+\foreach \i in {0,...,\n} \foreach \j in {0,...,\i} \draw[fill={\ifnum\j=0 gray!60\else\ifnum\j=\i\space gray!60\else\ifnum\i=\n\space gray!60\else white\fi\fi\fi}] (\x+\j-\i/2,{(\n-\i)*.866}) circle (.5);
+\node at (\x,-1.2){\t{} figure};}
+\end{tikzpicture}
 \end{problem}

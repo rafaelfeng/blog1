@@ -18,7 +18,9 @@
 \begin{problem}
 In the figures below, chord $AB$ is called base. Fixing a point on the circle above the base and drawing straight lines to connect the point to the two endpoints of the base, we can construct a triangle. For example, Figure (a) shows one triangle constructed from the base and one point on the circle, Figure (b) shows $5$ triangles constructed from the base and two points on the circle.
 
-\includegraphics{masuk/imso-2007/imso-2007-explo-6.svg}
+\begin{tikzpicture}[thick]
+\foreach \x/\n/\t in {0/a/1 point,4.9/b/2 points}{\begin{scope}[shift={(\x,0)}] \draw (0,0) circle (2) (214:2) node[below left]{$A$} -- (319:2) node[below right]{$B$} -- (104:2) -- cycle; \if b\n \draw (214:2) -- (52:2) -- (319:2);\fi \node[align=center] at (0,-2.8){Figure (\n)\\The base + \t};\end{scope}}
+\end{tikzpicture}
 
 (a) How many triangles can be constructed from the base and $3$ points?
 

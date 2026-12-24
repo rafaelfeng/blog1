@@ -18,7 +18,10 @@
 \begin{problem}
 Six circles in the figure are tied with a string. If the radius of each circle is $7$ cm, find the length of the string. (Use $\pi = \frac{22}{7}$.)
 
-\includegraphics{masuk/imso-2005/imso-2005-essay-8.svg}
+\begin{tikzpicture}[thick,scale=.7]
+\draw \foreach \x/\y in {0/0,2/0,4/0,1/1.732,3/1.732,2/3.464} {(\x,\y) circle (1)};
+\draw[very thick] (0,-1) -- (4,-1) arc(-90:30:1) -- (2.866,3.964) arc(30:150:1) -- (-.866,.5) arc(150:270:1);
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

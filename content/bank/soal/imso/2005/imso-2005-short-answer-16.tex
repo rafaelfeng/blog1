@@ -18,7 +18,10 @@
 \begin{problem}
 The figure below shows an arrow, with length $14$ cm, in its starting position. The arrow is turned clockwise and makes $7$ complete rounds plus $202.5^\circ$. Find the length of the path passed by the tip of the arrow. (Use $\pi = \frac{22}{7}$.)
 
-\includegraphics{masuk/imso-2005/imso-2005-short-16.svg}
+\begin{tikzpicture}[thick]
+\draw (0,0) circle (2.3); \draw[thin] (45:2.3) -- (225:2.3) (135:2.3) -- (315:2.3); \draw[-latex,line width=2pt] (0,0) -- (0,1.5);
+\foreach \a/\x/\y in {1/0/1.8,2/1.4/0,3/0/-1.4,4/-1.4/0} \node at (\x,\y){Region \a};
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

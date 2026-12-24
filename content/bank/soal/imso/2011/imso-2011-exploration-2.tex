@@ -18,9 +18,15 @@
 \begin{problem}
 The diagram below has nine circles connected by six line segments. One of the circles is already filled in by the integer $6$. Choose nine consecutive positive integers ($6$ is included) and place each integer in an empty circle such that the sum of the integers in the circles located along each line segment equals $23$.
 
-\includegraphics{masuk/imso-2011/imso-2011-explo-2.svg}
+\begin{tikzpicture}[thick,x=1.7cm,y=1.3cm,every node/.style={draw,circle,minimum size=.95cm}]
+\foreach \x/\y/\n in {0/2/,0/1/6,0/0/,1/1/,2/2/,2/0/,3/1/,4/2/,4/0/} \node(\x\y) at (\x,\y){\n};
+\draw (02) -- (01) -- (00) -- (11) -- (22) -- (31) -- (42) -- (40) -- (31) -- (20) -- (11) -- (02);
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}
-\includegraphics{masuk/imso-2011/imso-2011-explo-2-s1.svg}
+\begin{tikzpicture}[thick,x=1.7cm,y=1.3cm,every node/.style={draw,circle,minimum size=.95cm}]
+\foreach \x/\y/\n in {0/2/8,0/1/6,0/0/9,1/1/10,2/2/4,2/0/5,3/1/7,4/2/11,4/0/12} \node(\x\y) at (\x,\y){\n};
+\draw (02) -- (01) -- (00) -- (11) -- (22) -- (31) -- (42) -- (40) -- (31) -- (20) -- (11) -- (02);
+\end{tikzpicture}
 \end{solution}

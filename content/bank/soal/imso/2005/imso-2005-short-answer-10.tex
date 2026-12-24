@@ -18,7 +18,9 @@
 \begin{problem}
 $A, B$ and $C$ are nonnegative whole numbers less than $10$ and satisfying the following multiplication: Find one set of values for $A$, $B$ and $C$.
 
-\includegraphics{masuk/imso-2005/imso-2005-short-10.svg}
+\begin{tikzpicture}[thick,every node/.style={minimum size=.8cm}]
+\foreach \x/\t in {0/5,1/$A$,3/$B$,5/1,6/$C$,7/4} \node[draw] at (\x,0){\t}; \node at (2,0){$\times$}; \node at (4,0){$=$};
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

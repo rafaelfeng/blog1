@@ -17,5 +17,7 @@
 \begin{problem}
 Find the sum of all the shaded angles, in degrees, of the figure shown below.
 
-\includegraphics{masuk/imso-2018/imso-2018-short-16.svg}
+\begin{tikzpicture}[thick,scale=1.1,angle radius=.5cm]
+\foreach \n/\x/\y in {1/1.95/3.6,2/3.72/1.85,3/5.25/3.7,4/1/.55,5/6.65/1.7,6/.22/1.63,7/7.35/.25} \coordinate (\n) at (\x,\y); \foreach \a/\b/\c in {2/1/7,3/2/1,4/3/2,5/4/3,6/5/4,7/6/5,1/7/6} \pic[fill=gray!50]{angle=\a--\b--\c}; \draw (1) -- (2) -- (3) -- (4) -- (5) -- (6) -- (7) -- cycle;
+\end{tikzpicture}
 \end{problem}

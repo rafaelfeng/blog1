@@ -18,7 +18,10 @@
 \begin{problem}
 The figure below shows four equal circles. Each circle touches two adjacent circles. If the radius of each circle is $10$ cm, find the area of the shaded region.
 
-\includegraphics{masuk/imso-2005/imso-2005-short-8.svg}
+\begin{tikzpicture}[thick]
+\fill[gray!50] (0,0) rectangle (2,-2) (2,-2) circle (1);
+\draw[fill=white] (0,0) circle (1) (2,0) circle (1) (0,-2) circle (1); \draw (2,-2) circle (1);
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

@@ -35,5 +35,7 @@ There are six business establishments located on both sides of a certain street 
 
 What kind of establishment is shop $A$?
 
-\includegraphics{masuk/imso-2011/imso-2011-essay-3.svg}
+\begin{tikzpicture}[thick,h/.pic={\draw[fill=white] (-.5,0) rectangle (.5,1.2) (-.75,1.2) -- (0,1.6) -- (.75,1.2) -- cycle (0,0) rectangle (.35,.8); \fill (.27,.35) circle (.03);}]
+\fill[gray!25] (-1.2,-1.6) rectangle (5.2,-.1); \foreach \x in {0,2,4} {\pic at (\x,0){h}; \pic at (\x,-1.8){h};} \node[right] at (5.2,-.85){the street};
+\end{tikzpicture}
 \end{problem}

@@ -18,7 +18,9 @@
 \begin{problem}
 The figure as shown below is made up of three squares of sides $3$ cm, $5$ cm and $7$ cm respectively. Find the area of the shaded triangle.
 
-\includegraphics{masuk/imso-2006/imso-2006-essay-12.svg}
+\begin{tikzpicture}[thick,scale=.42]
+\fill[gray!60] (0,0) -- (8,5) -- (15,7); \draw (0,0) -- (8,5) -- (15,7) -- cycle; \draw (0,0) rectangle node[below=19pt]{3 cm} (3,3) (3,0) rectangle (8,5) (8,0) rectangle (15,7) (5.5,0) node[below]{5 cm} (11.5,0) node[below]{7 cm};
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

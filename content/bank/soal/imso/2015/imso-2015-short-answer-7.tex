@@ -17,5 +17,7 @@
 \begin{problem}
 In the arrangement below, each number is the non-negative difference of the two numbers above it. What is the average of the eight possible values of $z$?
 
-\includegraphics{masuk/imso-2015/imso-2015-short-7.svg}
+\begin{tikzpicture}[scale=1.15]
+\foreach \l [count=\r from 0] in {{o,o,o,o,o,76,z},{o,o,o,o,36,y},{o,o,o,28,x},{o,o,6,w},{o,o,0}} \foreach \v [count=\c from 0] in \l {\if o\v \draw (\c+\r/2,-\r) circle (.15) circle (.09);\else \node at (\c+\r/2,-\r){$\v$};\fi \ifnum\r>0 \draw[thick] (\c+\r/2-.42,-\r+.78) -- (\c+\r/2,-\r+.3) -- (\c+\r/2+.42,-\r+.78);\fi}
+\end{tikzpicture}
 \end{problem}

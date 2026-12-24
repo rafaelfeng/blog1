@@ -17,5 +17,7 @@
 \begin{problem}
 How many equilateral triangles are in the figure below, in all possible sizes and directions?
 
-\includegraphics{masuk/imso-2016/imso-2016-short-22.svg}
+\begin{tikzpicture}[thick]
+\draw \foreach \a in {0,60,120} {[rotate=\a] (-1,1.732) -- (1,1.732) (-1.5,.866) -- (1.5,.866) (-2,0) -- (2,0) (-1.5,-.866) -- (1.5,-.866) (-1,-1.732) -- (1,-1.732)};
+\end{tikzpicture}
 \end{problem}

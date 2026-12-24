@@ -17,5 +17,7 @@
 \begin{problem}
 In the figure, every vertex of a smaller square is the middle of a side of the larger square. The total area of the shaded parts is $21$ $\text{cm}^2$. What is the total area (in $\text{cm}^2$) of the unshaded parts?
 
-\includegraphics{masuk/imso-2007/imso-2007-essay-6.svg}
+\begin{tikzpicture}[thick]
+\foreach \r in {2,1,.5}{\fill (-\r,-\r) rectangle (\r,\r); \fill[white] (\r,0) -- (0,\r) -- (-\r,0) -- (0,-\r);} \draw[thin] (-.25,-.25) rectangle (.25,.25);
+\end{tikzpicture}
 \end{problem}

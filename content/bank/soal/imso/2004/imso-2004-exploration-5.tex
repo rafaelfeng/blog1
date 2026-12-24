@@ -20,11 +20,22 @@ Popon is to deliver newspapers along the streets in his neighborhood. He is paid
 
 For example, in a neighborhood which looks like this, Popon is to start from $K$ and to finish at $O$. To get the highest payment, he takes the longest possible route. One possibility is indicated by 1-2-3-4-5-6-7-8 in the figure below.
 
-\includegraphics{masuk/imso-2004/imso-2004-explo-5-1.svg}
+\begin{tikzpicture}[scale=1.2]
+\draw[gray] (0,0) grid (2,2);
+\draw[very thick] (0,2) -- node[above]{1} (1,2) -- node[right]{2} (1,1) -- node[above]{3} (0,1) -- node[left]{4} (0,0) -- node[above]{5} (1,0) -- node[right]{6} (1,1) -- node[above]{7} (2,1) -- node[right]{8} (2,2);
+\foreach \x in {0,1,2} \foreach \y in {0,1,2} \fill (\x,\y) circle (2pt);
+\node[above] at (0,2){$K$}; \node[above] at (2,2){$O$};
+\end{tikzpicture}
 
 If the neighborhood looks like the following picture, what is the longest possible route from $A$ to $B$? Trace and indicate the route by writing numbers $1, 2, 3, \ldots$ on the streets of the route.
 
-\includegraphics{masuk/imso-2004/imso-2004-explo-5-2.svg}
+\begin{tikzpicture}[thick,x=1.8cm,y=1.08cm]
+\draw[xstep=1.8cm,ystep=1.08cm] (0,0) grid (4,5);
+\foreach \x in {0,...,4} \foreach \y in {0,...,5} \fill (\x,\y) circle (2.5pt);
+\foreach \x in {0,...,3} \node[above] at (\x+.5,5){50 m};
+\foreach \y in {0,...,4} \node[left] at (0,\y+.5){30 m};
+\node[above left] at (0,5){$A$}; \node[above right] at (4,5){$B$};
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

@@ -17,7 +17,9 @@
 \begin{problem}
 A rectangle intersects a circle of radius $5$, as shown in the figure.
 
-\includegraphics{masuk/imso-2008/imso-2008-short-16.svg}
+\begin{tikzpicture}[thick,scale=.4]
+\draw (12,0) circle (5) (0,0) node[below left]{$D$} rectangle (19,4); \foreach \x/\y/\p/\l in {0/4/above left/A,9/4/above left/B,15/4/above right/C,7/0/below left/E,12/0/below/,0/0/below/} \fill (\x,\y) circle (4pt) node[\p]{$\l$};
+\end{tikzpicture}
 
 $BC = 6$ and $DE = 7$. The length of $AC$ is $\ldots$
 \end{problem}

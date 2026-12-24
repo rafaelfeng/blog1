@@ -18,7 +18,9 @@
 \begin{problem}
 An ant moves on the surface of a cube from vertex $A$ to vertex $B$. Draw the shortest path from $A$ to $B$ passed by the ant.
 
-\includegraphics{masuk/imso-2005/imso-2005-essay-5.svg}
+\begin{tikzpicture}[thick]
+\draw (0,0) node[below left]{$B$} rectangle (2.4,2.4) -- (3,3.2) node[above right]{$A$} -- (.6,3.2) -- (0,2.4) (2.4,0) -- (3,.8) -- (3,3.2); \draw[dashed] (0,0) -- (.6,.8) -- (3,.8) (.6,.8) -- (.6,3.2);
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

@@ -17,5 +17,7 @@
 \begin{problem}
 In the following $5 \times 7$ grid, the area of the shaded region is $\ldots$ unit square.
 
-\includegraphics{masuk/imso-2009/imso-2009-short-5.svg}
+\begin{tikzpicture}[scale=.75]
+\draw[thick,fill=gray!50] (0,4) arc(180:360:1.5 and 1) -- (4,5) -- (7,3) -- (7,0) -- (4,2) -- (3,1) arc(360:180:1.5 and 1) -- cycle; \draw[gray] (0,0) grid (7,5);
+\end{tikzpicture}
 \end{problem}

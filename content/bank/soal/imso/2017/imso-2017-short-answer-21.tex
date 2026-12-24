@@ -17,5 +17,7 @@
 \begin{problem}
 In the figure below, $AB$ is the diameter of the circle with centre $O$. Two circles are drawn with $AO$ and $OB$ as diameters. In the region between the circumferences, a circle with centre $D$ is inscribed to touch the other three circles. If the length of the radius of the circle $D$ is $8$ cm, find the length, in cm, of $AB$.
 
-\includegraphics{masuk/imso-2017/imso-2017-short-21.svg}
+\begin{tikzpicture}[thick,scale=.1]
+\draw (0,0) circle (24) (-12,0) circle (12) (12,0) circle (12) (0,16) circle (8) (-24,0) node[left]{$A$} -- (24,0) node[right]{$B$}; \fill (0,16) circle (.5) node[right]{$D$} (0,0) circle (.5) node[below right]{$O$};
+\end{tikzpicture}
 \end{problem}

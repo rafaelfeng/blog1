@@ -18,7 +18,9 @@
 \begin{problem}
 The hands of the clock shown below form a right angle. The estimated time, to the nearest minute, is 12:16.
 
-\includegraphics{masuk/imso-2005/imso-2005-explo-6.svg}
+\begin{tikzpicture}[thick]
+\draw (0,0) circle (2); \foreach \h in {1,...,12} \node at (90-30*\h:1.65){\h}; \draw[-latex] (0,0) -- (82:.9); \draw[-latex] (0,0) -- (-6:1.35);
+\end{tikzpicture}
 
 (a) When will the clock hands form a right angle for the first time after 12:16? Estimate the time to the nearest minute.
 

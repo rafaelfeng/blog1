@@ -17,5 +17,7 @@
 \begin{problem}
 The following figure shows a regular hexagon. On each side of the hexagon, there is an isosceles right triangle. One side forming a right angle is a side of the hexagon. Determine the angle $x$.
 
-\includegraphics{masuk/imso-2009/imso-2009-essay-6.svg}
+\begin{tikzpicture}[thick,scale=1.2]
+\foreach \i in {0,60,...,300} \draw[fill=gray!50,rotate=\i] (60:1) -- (120:1) -- +(0,1) -- cycle; \node at (62:1.4){$x$};
+\end{tikzpicture}
 \end{problem}

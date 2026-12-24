@@ -17,5 +17,8 @@
 \begin{problem}
 In the figure, three circles $a$, $b$ and $c$ touch at the point $P$. The center of circle $c$ is on circle $b$, and the center of circle $b$ is on circle $a$. What is the ratio of the shaded area to the unshaded area of circle $c$?
 
-\includegraphics{masuk/imso-2007/imso-2007-short-12.svg}
+\begin{tikzpicture}[thick,scale=.55]
+\draw (0,0) circle (4); \draw[fill=gray!50] (0,2) circle (2); \draw[fill=white] (0,3) circle (1);
+\path (0,4) node[above]{$P$} (0,2) node[above,inner sep=1pt]{$a$} (0,0) node[above]{$b$} (0,-4) node[above]{$c$};
+\end{tikzpicture}
 \end{problem}

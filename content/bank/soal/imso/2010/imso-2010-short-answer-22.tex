@@ -17,5 +17,8 @@
 \begin{problem}
 A rectangle intersects a circle as shown: $AB = 8$ cm, $BC = 9$ cm and $DE = 6$ cm. The length of $EF$ is $\ldots$ cm.
 
-\includegraphics{masuk/imso-2010/imso-2010-short-22.svg}
+\begin{tikzpicture}[thick,scale=.25]
+\draw (0,0) node[left]{$D$} rectangle (23,2) (12.5,-4.5) circle (7.906); \fill (12.5,-4.5) circle (.2);
+\path (0,2) node[left]{$A$} (8,2) node[above left,inner sep=1pt]{$B$} (17,2) node[above right,inner sep=1pt]{$C$} (4,2) node[above]{8} (12.5,1.9) node[above]{9} (3,0) node[below]{6} (6,0) node[below right]{$E$} (19,0) node[below left]{$F$};
+\end{tikzpicture}
 \end{problem}

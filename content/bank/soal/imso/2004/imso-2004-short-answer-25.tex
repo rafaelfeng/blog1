@@ -17,5 +17,10 @@
 \begin{problem}
 In the following figures, the area of each large squares is $1$ $\text{cm}^2$. The area of smaller square in the $2^{\text{nd}}$ figure is $\frac14$ of the larger square's area. The area of the smallest square in the $3^{\text{rd}}$ figure is $\frac1{16}$ of the largest square's area. We continue with this pattern. Find the area, in $\text{cm}^2$, of the shaded circle in the $5^{\text{th}}$ figure.
 
-\includegraphics{masuk/imso-2004/imso-2004-short-25.svg}
+\begin{tikzpicture}[thick,scale=1.4]
+\foreach \n/\t in {1/1st,2/2nd,3/3rd}{\begin{scope}[shift={(2.2*\n,0)}]
+\foreach \k in {1,...,\n} \draw (0,0) circle ({2^(1-\k)}) ({-2^(1-\k)},{-2^(1-\k)}) rectangle ({2^(1-\k)},{2^(1-\k)});
+\draw[fill=gray!50] (0,0) circle ({2^(1-\n)});
+\node at (0,-1.25){\t{} figure};\end{scope}}
+\end{tikzpicture}
 \end{problem}

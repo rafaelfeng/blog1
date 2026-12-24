@@ -18,7 +18,10 @@
 \begin{problem}
 There were $50$ students who attended a summer camp and they were assigned to five rooms. The details are indicated in the diagram below:
 
-\includegraphics{masuk/imso-2013/imso-2013-essay-1.svg}
+\begin{tikzpicture}[thick,decoration={brace,amplitude=5pt}]
+\foreach \l [count=\i] in {A,...,E} \node[draw,minimum width=1.9cm,minimum height=.75cm] at (0,-\i){Room $\l$};
+\draw[decorate] (-1.1,-2.3) -- node[left=6pt]{total of 27} (-1.1,-.7); \draw[decorate] (-1.1,-4.3) -- node[left=6pt]{total of 18} (-1.1,-2.7); \draw[decorate] (1.1,-1.7) -- node[right=6pt]{total of 23} (1.1,-3.3); \draw[decorate] (1.1,-3.7) -- node[right=6pt]{total of 13} (1.1,-5.3);
+\end{tikzpicture}
 
 How many students are there in each room?
 \end{problem}

@@ -17,5 +17,7 @@
 \begin{problem}
 In the diagram below, $ABC$ is an equilateral triangle of side length $7$ cm. The arcs $AB$, $BC$ and $CA$ are drawn with centres $C$, $A$ and $B$ respectively. Find the total length, in cm, of the three arcs. (Using $\pi = \frac{22}{7}$)
 
-\includegraphics{masuk/imso-2012/imso-2012-short-5.svg}
+\begin{tikzpicture}[thick,scale=1.1]
+\draw (0,0) node[below left]{$C$} -- (3,0) node[below right]{$B$} -- (60:3) node[above]{$A$} -- cycle (0,0) arc(180:120:3) arc(60:0:3) arc(-60:-120:3);
+\end{tikzpicture}
 \end{problem}

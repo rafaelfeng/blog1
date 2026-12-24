@@ -17,5 +17,7 @@
 \begin{problem}
 In the figure, $AB$ is a diameter of the circle, $BD = BE$ and $\angle DAC = 27^\circ$. What is the measure of $\angle ACD$ (in degrees)?
 
-\includegraphics{masuk/imso-2007/imso-2007-essay-12.svg}
+\begin{tikzpicture}[thick,angle radius=.9cm,angle eccentricity=1.4]
+\draw (0,0) circle (2) (-2,0) coordinate(A) node[left]{$A$} -- (4.973,0) node[right]{$E$} -- (96:2) coordinate(D) node[above]{$D$} -- (A) -- (42:2) coordinate(C) node[above right]{$C$} (D) -- (2,0) node[below right]{$B$} pic["$27^\circ$",draw,<->]{angle=C--A--D};
+\end{tikzpicture}
 \end{problem}

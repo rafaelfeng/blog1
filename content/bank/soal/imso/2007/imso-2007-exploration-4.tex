@@ -18,17 +18,29 @@
 \begin{problem}
 A puzzle consists of fifteen pieces of domino. They can be arranged as follows.
 
-\includegraphics{masuk/imso-2007/imso-2007-explo-4-1.svg}
+\begin{tikzpicture}[thick,scale=.8,b/.pic={\fill (0,0) circle (.2);},o/.pic={\draw (0,0) circle (.2);},p/.pic={\draw[thin] (0,0) circle (.2) (-.2,0) -- (.2,0) (0,-.2) -- (0,.2);},t/.pic={\draw[thin,rotate=45] (0,0) circle (.2) (-.2,0) -- (.2,0) (0,-.2) -- (0,.2);},d/.pic={\draw[thin] (0,0) circle (.2); \fill (0,0) circle (.04);}]
+\foreach \l [count=\r] in {{b,b,b,p,b,t},{o,o,o,b,o,p},{d,d,d,o,d,b},{t,t,t,d,t,o},{p,p,p,t,p,d}} \foreach \s [count=\c] in \l \pic at (\c-.5,.5-\r){\s};
+\draw (0,-5) rectangle (6,0) (2,0) -- (2,-5) (4,0) -- (4,-5) (3,-1) -- (3,-3) (0,-1) -- (6,-1) (0,-2) -- (2,-2) (4,-2) -- (6,-2) (0,-3) -- (6,-3) (0,-4) -- (6,-4);
+\end{tikzpicture}
 
 The same configuration can be drawn without boundaries of the individual domino pieces to form a $5 \times 6$ array as shown in the diagram below.
 
-\includegraphics{masuk/imso-2007/imso-2007-explo-4-2.svg}
+\begin{tikzpicture}[thick,scale=.8,b/.pic={\fill (0,0) circle (.2);},o/.pic={\draw (0,0) circle (.2);},p/.pic={\draw[thin] (0,0) circle (.2) (-.2,0) -- (.2,0) (0,-.2) -- (0,.2);},t/.pic={\draw[thin,rotate=45] (0,0) circle (.2) (-.2,0) -- (.2,0) (0,-.2) -- (0,.2);},d/.pic={\draw[thin] (0,0) circle (.2); \fill (0,0) circle (.04);}]
+\foreach \l [count=\r] in {{b,b,b,p,b,t},{o,o,o,b,o,p},{d,d,d,o,d,b},{t,t,t,d,t,o},{p,p,p,t,p,d}} \foreach \s [count=\c] in \l \pic at (\c-.5,.5-\r){\s};
+\draw (0,-5) rectangle (6,0);
+\end{tikzpicture}
 
 Determine the location of each domino piece in the following configuration by drawing the boundaries of the individual domino pieces.
 
-\includegraphics{masuk/imso-2007/imso-2007-explo-4-3.svg}
+\begin{tikzpicture}[thick,scale=.8,b/.pic={\fill (0,0) circle (.2);},o/.pic={\draw (0,0) circle (.2);},p/.pic={\draw[thin] (0,0) circle (.2) (-.2,0) -- (.2,0) (0,-.2) -- (0,.2);},t/.pic={\draw[thin,rotate=45] (0,0) circle (.2) (-.2,0) -- (.2,0) (0,-.2) -- (0,.2);},d/.pic={\draw[thin] (0,0) circle (.2); \fill (0,0) circle (.04);}]
+\foreach \l [count=\r] in {{o,b,p,b,t,o},{p,o,p,t,b,d},{p,o,p,t,t,b},{p,d,o,b,d,b},{t,o,t,d,d,d}} \foreach \s [count=\c] in \l \pic at (\c-.5,.5-\r){\s};
+\draw (0,-5) rectangle (6,0);
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}
-\includegraphics{masuk/imso-2007/imso-2007-explo-4-s1.svg}
+\begin{tikzpicture}[thick,scale=.8,b/.pic={\fill (0,0) circle (.2);},o/.pic={\draw (0,0) circle (.2);},p/.pic={\draw[thin] (0,0) circle (.2) (-.2,0) -- (.2,0) (0,-.2) -- (0,.2);},t/.pic={\draw[thin,rotate=45] (0,0) circle (.2) (-.2,0) -- (.2,0) (0,-.2) -- (0,.2);},d/.pic={\draw[thin] (0,0) circle (.2); \fill (0,0) circle (.04);}]
+\foreach \l [count=\r] in {{o,b,p,b,t,o},{p,o,p,t,b,d},{p,o,p,t,t,b},{p,d,o,b,d,b},{t,o,t,d,d,d}} \foreach \s [count=\c] in \l \pic at (\c-.5,.5-\r){\s};
+\draw (0,-5) rectangle (6,0) (0,-1) -- (4,-1) (2,0) -- (2,-4) (4,0) -- (4,-2) (5,0) -- (5,-4) (1,-1) -- (1,-3) (2,-2) -- (6,-2) (0,-3) -- (2,-3) (3,-2) -- (3,-4) (3,-3) -- (5,-3) (0,-4) -- (6,-4) (2,-4) -- (2,-5) (4,-4) -- (4,-5);
+\end{tikzpicture}
 \end{solution}
