@@ -40,8 +40,7 @@
   function tglIso(v) { return v ? tglPendek(Date.parse(v + 'T12:00:00+07:00')) : ''; }
   function kapan(t) { var d = hariKe(t) - hariKe(Date.now()); return d === 0 ? 'Hari ini' : d === 1 ? 'Besok' : d === -1 ? 'Kemarin' : tanggal(t); }
   function rupiah(n) { return 'Rp' + Number(n || 0).toLocaleString('id-ID'); }
-  var JENIS = { privat: 'Privat', kelompok: 'Kelompok', intensif: 'Intensif' }, SATUAN = { paket: '', bulan: ' per bulan', sesi: ' per sesi' };
-  function harga(k) { return k.harga ? rupiah(k.harga) + SATUAN[k.satuan] : 'Gratis'; }
+  var JENIS = window.PBKelas.JENIS, SATUAN = window.PBKelas.SATUAN, harga = window.PBKelas.harga;
 
   // ---- form parts next to A.isian
   function pilihan(label, opsi, nilai, ket) {

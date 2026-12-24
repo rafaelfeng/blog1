@@ -6,7 +6,7 @@ const { layout } = require('./templates');
 const B = require('./kursus-bingkai');
 const Konsol = require('./konsol-bingkai');
 
-const ALAT = ['aman.js', 'konteslib.js', 'kontes-alat.js', 'ruang-rangka.js', 'kursus-alat.js', 'kursus-papan.js'];
+const ALAT = ['aman.js', 'konteslib.js', 'kontes-alat.js', 'kelas-kartu.js', 'ruang-rangka.js', 'kursus-alat.js', 'kursus-papan.js'];
 const TEX = (rel) => `<script src="${rel}assets/katex/katex.min.js"></script><script src="${rel}assets/js/tex.js"></script>`;
 const IMPOR = (rel) => `<script src="${rel}assets/js/intake.js"></script><script src="${rel}assets/js/impor-tex.js"></script><link rel="stylesheet" href="${rel}assets/css/impor-soal.css">`;
 
