@@ -1,0 +1,36 @@
+% ---
+% id: osc-sd-2014-44
+% status: tinjau
+% sumber:
+%   label: OSC SD 2014/44
+%   kompetisi: OSC SD
+%   tahun: 2014
+%   jenjang: SD
+%   nomor: '44'
+%   negara: International
+%   bidang: ge
+%   atribusi: OSC SD 2014
+%   asal: masuk/2026-12-24-osc-sd-2014-8n1v/Soal_OSN_tingkat_Kecamatan_Matematika_SD_2014_(Lumajang).txt
+%   ditambahkan: '2026-12-24'
+% jawaban: A
+% asli: content/bank/masuk/2026-12-24-osc-sd-2014-8n1v/asli/osc-sd-2014-44.txt
+% ---
+\begin{problem}
+Look at the figure beside! If the length of the radius is 7 cm, then the area of shaded region is \dots\ ($\pi = \frac{22}{7}$).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5, thick]
+\draw (0,0) -- (0,7);
+\draw (0,0) -- (14,0);
+\draw (0,7) arc (90:0:7);
+\draw (0,0) arc (180:0:7);
+\begin{scope}
+\clip (0,7) arc (90:0:7) -- (0,0) -- cycle;
+\fill[gray!60] (0,0) arc (180:0:7) -- cycle;
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+A. 28 cm$^2$ \quad C. 35 cm$^2$ \\
+B. 34 cm$^2$ \quad D. 42 cm$^2$
+\end{problem}

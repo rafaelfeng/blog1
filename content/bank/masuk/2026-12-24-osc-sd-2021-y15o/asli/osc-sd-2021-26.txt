@@ -1,0 +1,34 @@
+% === Soal 26 | Topik: lainnya | Sumber: OSC SD 2021 | Tipe: fillinblank ===
+Diagram batang di atas menunjukkan perolehan nilai ulangan harian matematika siswa kelas V. Berapa selisih persentase perolehan nilai 8 dan 6?
+
+% \begin{tikzpicture}[scale=0.7, thick]
+% \draw[->] (0,0) -- (0,8.5);
+% \draw[->] (0,0) -- (6.5,0);
+% \node[left] at (0,8.5) {siswa};
+% \node[below] at (3.2,-1.2) {Nilai};
+% \foreach \y in {1,2,3,4,5,6,7,8} {
+%   \draw (-0.1,\y) -- (0.1,\y);
+%   \node[left] at (-0.1,\y) {\y};
+% }
+% \node[left] at (-0.1,0) {0};
+% \fill[gray!50] (0.5,0) rectangle (1.3,4);
+% \fill[gray!50] (1.7,0) rectangle (2.5,5);
+% \fill[gray!50] (2.9,0) rectangle (3.7,6);
+% \fill[gray!50] (4.1,0) rectangle (4.9,8);
+% \fill[gray!50] (5.3,0) rectangle (6.1,2);
+% \draw (0.5,0) rectangle (1.3,4);
+% \draw (1.7,0) rectangle (2.5,5);
+% \draw (2.9,0) rectangle (3.7,6);
+% \draw (4.1,0) rectangle (4.9,8);
+% \draw (5.3,0) rectangle (6.1,2);
+% \draw[dashed] (2.5,5) -- (0,5);
+% \draw[dashed] (3.7,6) -- (0,6);
+% \draw[dashed] (4.9,8) -- (0,8);
+% \node[below] at (0.9,-0.2) {5};
+% \node[below] at (2.1,-0.2) {6};
+% \node[below] at (3.3,-0.2) {7};
+% \node[below] at (4.5,-0.2) {8};
+% \node[below] at (5.7,-0.2) {9};
+% \end{tikzpicture}
+% images: /uploads/diagrams/a07945ce3f006e6cda88ef3bdacb1ed2.png
+% Kunci: 12

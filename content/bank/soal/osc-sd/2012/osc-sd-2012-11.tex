@@ -1,0 +1,46 @@
+% ---
+% id: osc-sd-2012-11
+% status: tinjau
+% sumber:
+%   label: OSC SD 2012/11
+%   kompetisi: OSC SD
+%   tahun: 2012
+%   jenjang: SD
+%   nomor: '11'
+%   negara: International
+%   bidang: ge
+%   atribusi: OSC SD 2012
+%   asal: masuk/2026-12-24-osc-sd-2012-rfns/Soal_OSN_tingkat_Kecamatan_Matematika_SD_2012_(Denpasar_Timur).txt
+%   ditambahkan: '2026-12-24'
+% jawaban: A
+% asli: content/bank/masuk/2026-12-24-osc-sd-2012-rfns/asli/osc-sd-2012-11.txt
+% ---
+\begin{problem}
+Seekor semut berjalan dari titik P ke titik Q pada permukaan kubus seperti tampak pada gambar di bawah. Bila panjang lintasan yang ditempuh semut sejauh 2 m, maka luas daerah permukaan kubus adalah \dots\ m$^2$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (a) at (0,0);
+\coordinate (b) at (2.5,0);
+\coordinate (c) at (2.5,2.5);
+\coordinate (d) at (0,2.5);
+\coordinate (a2) at (1,1);
+\coordinate (b2) at (3.5,1);
+\coordinate (c2) at (3.5,3.5);
+\coordinate (d2) at (1,3.5);
+\draw[thick] (a) -- (b) -- (c) -- (d) -- cycle;
+\draw[thick] (d) -- (d2) -- (c2) -- (c);
+\draw[thick] (b) -- (b2) -- (c2);
+\draw[thick] (a) -- (a2);
+\draw[thick,red,->] (d) -- (0.2,2.5);
+\draw[thick,red] (0.2,2.5) -- (0.2,0.2);
+\draw[thick,red,->] (0.2,0.2) -- (2.3,0.2);
+\draw[thick,red,->] (2.3,0.2) -- (2.3,2.7);
+\draw[thick,red,->] (2.3,2.7) -- (3.3,3.3);
+\node[blue,left] at (d) {P};
+\node[blue,above] at (c2) {Q};
+\end{tikzpicture}
+\end{center}
+
+\choices{1,5}{6}{13,5}{24}
+\end{problem}

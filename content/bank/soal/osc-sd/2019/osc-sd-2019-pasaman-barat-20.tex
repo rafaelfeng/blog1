@@ -1,0 +1,38 @@
+% ---
+% id: osc-sd-2019-pasaman-barat-20
+% status: tinjau
+% sumber:
+%   label: OSC SD 2019 Pasaman Barat/20
+%   kompetisi: OSC SD
+%   tahun: 2019
+%   jenjang: SD
+%   babak: Pasaman Barat
+%   nomor: '20'
+%   negara: International
+%   atribusi: OSC SD 2019 Pasaman Barat
+%   asal: masuk/2026-12-24-osc-sd-2019-pasaman-barat-4m7p/Soal_OSN_tingkat_Kecamatan_Matematika_SD_2019_(Pasaman_Barat).txt
+%   ditambahkan: '2026-12-24'
+% jawaban: '40'
+% asli: content/bank/masuk/2026-12-24-osc-sd-2019-pasaman-barat-4m7p/asli/osc-sd-2019-pasaman-barat-20.txt
+% ---
+\begin{problem}
+Vida mengumpulkan data tentang rasa es krim kesukaan teman-teman sekelasnya. Hasilnya ditampilkan seperti berikut:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55, thick]
+\draw (0,0) -- (0,10.5);
+\draw (0,0) -- (13,0);
+\foreach \y/\v in {0/0,2/2,4/4,6/6,8/8,10/10} {
+ \draw (-0.15,\y) -- (0.15,\y);
+ \node[left] at (-0.2,\y) {\v};
+}
+\foreach \x/\h/\l in {1/7/Vanila, 3.2/8/Coklat, 5.4/6/Stroberi, 7.6/5/Mangga, 9.8/4/Durian} {
+ \fill[blue!60] (\x,\h) rectangle + (1.4,-\h);
+ \node[below, rotate=0, font=\small] at (\x + 0.7,-0.3) {\l};
+}
+\node at (6.5,11.3) {\textbf{Rasa Es Krim Kesukaan}};
+\end{tikzpicture}
+\end{center}
+
+Persentase banyak teman Vida yang menyukai es krim rasa coklat dan rasa durian adalah \dots.
+\end{problem}

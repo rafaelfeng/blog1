@@ -1,0 +1,19 @@
+% === Soal 4 | Topik: geometri | Sumber: OSC SD 2015 | Tipe: fillinblank ===
+Sisi-sisi dari 6 kubus masing-masing diberi angka 1, 2, 3, 4, 5, dan 6. Angka 1 berseberangan dengan 6, angka 2 berseberangan dengan angka 5, dan angka 3 berseberangan dengan 4. Selanjutnya kubus-kubus satuan disusun sebagai berikut.
+
+% \begin{tikzpicture}[scale=0.55, thick]
+% \foreach \x/\y/\z in {0/0/0, 1/0/0, 2/0/0, 0/0/1, 1/1/0, 1/1/1, 1/1/2} {
+%     \pgfmathsetmacro{\px}{(\x-\y)*0.9}
+%     \pgfmathsetmacro{\py}{(\x+\y)*0.45+\z*0.9}
+%     \begin{scope}[shift={(\px,\py)}]
+%     \draw[fill=white] (0,0) -- (0.9,0) -- (0.9,0.9) -- (0,0.9) -- cycle;
+%     \draw[fill=gray!15] (0.9,0) -- (1.35,0.25) -- (1.35,1.15) -- (0.9,0.9) -- cycle;
+%     \draw[fill=gray!30] (0,0.9) -- (0.9,0.9) -- (1.35,1.15) -- (0.45,1.15) -- cycle;
+%     \end{scope}
+% }
+% \end{tikzpicture}
+
+Jumlah terbesar yang mungkin dari angka-angka pada 21 sisi yang tampak (sisi-sisi atas, samping, depan, dan belakang) pada susunan kubus tersebut adalah \dots. \\
+A). 12 \quad B). 89 \quad C). 6 \quad D). 99
+% images: /uploads/diagrams/dccfe7f3ed0262e60651cacbf6ea918f.png
+% Kunci: B

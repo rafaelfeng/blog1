@@ -1,0 +1,17 @@
+% === Soal 29 | Topik: geometri | Sumber: OSC SD 2022 | Tipe: fillinblank ===
+Inside a 60 cm x 20 cm rectangle, there are six squares. What is the area of the shaded region? ($\pi = 3,14$)
+
+% \begin{tikzpicture}[scale=0.9, thick]
+% \fill[gray!60] (4,1) -- (6,1) -- (6,2) -- (4,1.333) -- cycle;
+% \fill[gray!60] (2,0) rectangle (4,1);
+% \fill[gray!60] (0,0) -- (2,0) -- (2,0.667) -- cycle;
+% \foreach \x in {0,2,4} {
+%   \foreach \y in {0,1} {
+%     \draw (\x,\y) rectangle (\x+2,\y+1);
+%     \draw (\x+1,\y+0.5) circle (0.5);
+%   }
+% }
+% \draw (0,0) -- (6,2);
+% \end{tikzpicture}
+% images: /uploads/diagrams/9be1c0630a76b9448cc74226e3c001fd.png
+% Kunci: $\frac{1000}{3}$

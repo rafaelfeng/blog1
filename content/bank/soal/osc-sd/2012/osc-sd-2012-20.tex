@@ -1,0 +1,42 @@
+% ---
+% id: osc-sd-2012-20
+% status: tinjau
+% sumber:
+%   label: OSC SD 2012/20
+%   kompetisi: OSC SD
+%   tahun: 2012
+%   jenjang: SD
+%   nomor: '20'
+%   negara: International
+%   bidang: ge
+%   atribusi: OSC SD 2012
+%   asal: masuk/2026-12-24-osc-sd-2012-rfns/Soal_OSN_tingkat_Kecamatan_Matematika_SD_2012_(Denpasar_Timur).txt
+%   ditambahkan: '2026-12-24'
+% jawaban: B
+% asli: content/bank/masuk/2026-12-24-osc-sd-2012-rfns/asli/osc-sd-2012-20.txt
+% ---
+\begin{problem}
+In the following figure, a wooden cube is cut off from its corner. If the lost corner is a cube with volume 8 cm$^3$, what is the total surface area of the figure, in cm$^2$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\coordinate (a) at (0,0);
+\coordinate (b) at (4,0);
+\coordinate (c) at (4,4);
+\coordinate (d) at (0,4);
+\coordinate (a2) at (1,1.2);
+\coordinate (b2) at (5,1.2);
+\coordinate (c2) at (5,5.2);
+\coordinate (d2) at (1,5.2);
+\draw[thick] (a) -- (b) -- (c) -- (d) -- cycle;
+\draw[thick] (d) -- (d2) -- (c2) -- (c);
+\draw[thick] (b) -- (b2) -- (c2);
+\draw[thick] (a) -- (a2);
+\draw[thick] (b2) -- (4,1.2) -- (4,2.6) -- (2.6,2.6) -- (2.6,4) -- (4,4);
+\node[below] at (2,0) {8 cm};
+\node[right] at (4,2) {8 cm};
+\end{tikzpicture}
+\end{center}
+
+\choices{512}{384}{320}{325}
+\end{problem}
