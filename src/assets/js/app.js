@@ -90,6 +90,11 @@
     a.href = a.getAttribute('href') + '?next=' + encodeURIComponent(location.pathname + location.search + location.hash);
   });
 
+  // after signing up here the reader goes on to this page of the site, not back to where they were
+  $all('[data-lalu-ke]').forEach(function (a) {
+    a.href = a.getAttribute('href') + '?next=' + encodeURIComponent(new URL(ROOT + a.getAttribute('data-lalu-ke'), location.href).pathname);
+  });
+
   // ---------------------------------------------------------------- login page
   var form = $('[data-login-form]');
   if (form) {

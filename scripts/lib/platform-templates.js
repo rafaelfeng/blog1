@@ -1,5 +1,6 @@
-// index.html: the front page of the whole site. Contest collections come first; practice, the
-// daily problem, online contests and the book are the parts next to it.
+// index.html: the front page of the whole site. The classes come first, then the problem bank that
+// they use; practice, the daily problem, online contests and the book follow. Members see the open classes
+// here (src/assets/js/kelas-depan.js); visitors never get data of a class.
 //   data = { items, kontes, tax, byId }  from writeBank in scripts/build.js, or null without a database
 'use strict';
 const { escapeHtml } = require('./tex');
@@ -10,7 +11,8 @@ const Logos = require('./logos');
 const Bank = require('./bank');
 const Sudut = require('../../src/assets/js/sudut-keliling');
 const { grafikTahun } = require('./koleksi-templates');
-const { derajat } = require('./kursus-templates');
+const { urlKelas } = require('./kerangka');
+const { derajat, daftarKelas, contoh, caraIkut, ISI, CARA_TAMU } = require('./kursus-templates');
 
 const fmt = (n) => Number(n).toLocaleString('id-ID');
 const BIDANG_KET = {
@@ -74,6 +76,7 @@ function landingPage({ site, books, data }) {
   const kegiatan = [
     site.kontes && ['Kontes online', 'Kerjakan soal dengan waktu terbatas, kirim jawaban, lalu pelajari pembahasannya.', 'kontes/index.html', 'Lihat kontes'],
     items.length && ['Buat latihan', 'Pilih topik, tingkat, dan kompetisi. Lembar latihannya langsung jadi dan bisa dicetak.', 'bank/latihan/index.html', 'Buat latihan'],
+    site.rencana && ['Rencana latihan', '12 minggu untuk SD, SMP, dan SMA, dengan enam soal setiap minggu.', 'rencana/index.html', 'Pilih rencana'],
     site.harian && ['Soal harian', 'Satu soal baru setiap hari pukul 09.00 WIB, dan satu soal yang lebih menantang setiap Senin.', 'soal-harian/index.html', 'Lihat arsipnya'],
   ].filter(Boolean).map(([t, d, href, cta]) => `<section><h3>${t}</h3><p>${d}</p><a href="${href}">${cta}</a></section>`).join('');
 
@@ -86,22 +89,45 @@ function landingPage({ site, books, data }) {
   const tahun = kontes.filter((c) => c.tahun).flatMap((c) => c.tahun);
   const angka = (n, teks) => `<li><strong data-naik>${fmt(n)}</strong> ${teks}</li>`;
 
-  const body = `<link rel="stylesheet" href="assets/css/depan.css">
-  <section class="ld-hero">
-    <div class="container ld-hero-inner">
-      <div class="ld-intro">
-        <h1>${items.length ? 'Satu sudut untuk semua soal olimpiade' : e(site.title)}</h1>
-        ${items.length ? `<p class="ld-lead">${fmt(items.length)} soal dari ${kontes.length} kompetisi matematika, tersusun menurut jenjang, tahun, dan babak. Cari satu soal, kerjakan satu naskah, atau ikuti rencana latihan.</p>
-        <form class="ld-search" action="bank/index.html" method="get" role="search">
+  const cari = `<form class="ld-search" action="bank/index.html" method="get" role="search">
           <input type="search" name="q" placeholder="Cari soal, topik, atau kompetisi" aria-label="Cari soal">
           <button class="btn" type="submit">Cari</button>
-        </form>
-        <p class="ld-cta">${site.server ? '<a class="btn u-tamu" href="daftar.html">Daftar gratis</a>' : ''}${site.rencana ? '<a class="btn u-masuk" href="belajar.html">Buka dasbor</a>' : ''}<a class="btn btn-ghost" href="koleksi/index.html">Buka koleksi kontes</a><a href="bank/index.html?acak=1">Beri aku soal acak</a></p>` : `<p class="ld-lead">${e(site.tagline || '')}</p>`}
+        </form>`;
+  const ketBank = `${fmt(items.length)} soal dari ${kontes.length} kompetisi matematika, tersusun menurut jenjang, tahun, dan babak.`;
+  const kursus = site.kursus, sv = !!site.server;
+  // the figure as a moment in a class: a pupil asks, the figure answers (made up, and it says so)
+  const papan = `<div class="ld-papan"><p class="ld-papan-atas"><strong>Sudut keliling</strong><span>Contoh tanya jawab di kelas</span></p>${Sudut.html('<p class="ld-murid">Kak, kenapa sudut di C tidak berubah waktu titiknya digeser?</p>')}</div>`;
+  const pembuka = kursus ? `<div class="ld-intro">
+        <h1>Belajar olimpiade matematika <mark>bersama pengajar</mark></h1>
+        <p class="ld-lead">Kelas online dengan jadwal yang jelas, tugas yang dikoreksi, dan tempat bertanya. ${items.length ? `Latihannya dari bank soal berisi ${fmt(items.length)} soal lomba.` : ''}</p>
+        <p class="ld-cta">${sv ? `${daftarKelas('')}<a class="btn btn-ghost u-tamu" href="${urlKelas(site)}">Lihat isi kelasnya</a><a class="btn u-masuk u-murid" href="kursus/saya.html">Buka kelasku</a><a class="btn u-masuk u-bukan-murid" href="kursus/index.html">Lihat kelas</a>${site.rencana ? '<a class="btn btn-ghost u-masuk" href="belajar.html">Buka dasbor</a>' : ''}` : `<a class="btn" href="${urlKelas(site)}">Lihat kelas</a>`}${items.length ? '<a href="#bank-soal">Cari soal</a>' : ''}</p>
+        ${sv ? '<p class="ld-catatan u-tamu">Akunnya gratis. Kelas, jadwal, dan biayanya terlihat setelah kamu masuk.</p>' : ''}
       </div>
-      ${Sudut.html()}
+      ${papan}` : `<div class="ld-intro">
+        <h1>${items.length ? 'Satu sudut untuk semua soal olimpiade' : e(site.title)}</h1>
+        ${items.length ? `<p class="ld-lead">${ketBank}</p>` : `<p class="ld-lead">${e(site.tagline || '')}</p>`}
+      </div>
+      ${Sudut.html()}`;
+
+  const body = `<link rel="stylesheet" href="assets/css/kelas-kartu.css"><link rel="stylesheet" href="assets/css/depan.css">
+  <section class="ld-hero${kursus ? ' is-malam' : ''}">
+    <div class="container ld-hero-inner">
+      ${pembuka}
     </div>
-    ${items.length ? `<div class="container"><ul class="ld-isi">${angka(items.length, 'soal')}${angka(papers, 'naskah')}${angka(kontes.length, 'kompetisi')}${tahun.length ? `<li><strong>${Math.min(...tahun)}–${Math.max(...tahun)}</strong> tahun lomba</li>` : ''}</ul></div>` : ''}
   </section>
+  ${kursus && sv ? `<section class="container ld-kelasmu u-masuk" data-depan-kelas aria-labelledby="ld-kelasmu" hidden>
+    <header class="ld-head"><h2 id="ld-kelasmu" data-dk-judul>Kelas yang sedang dibuka</h2><a href="kursus/index.html">Semua kelas</a></header>
+    <div data-dk-isi><p class="ld-dk-muat" role="status">Memuat kelas…</p></div>
+  </section><script>try{localStorage.getItem('pb.sesi')&&(document.querySelector('[data-depan-kelas]').hidden=false)}catch(e){}</script>` : ''}
+  ${kursus ? `<section class="container ld-section ld-kelas" aria-labelledby="ld-kelas">
+    <header class="ld-head"><h2 id="ld-kelas">Yang kamu dapat di kelas</h2>${sv ? `<a href="${urlKelas(site)}">Semua isi kelas</a>` : ''}</header>
+    <ul class="ko-isi ko-tiga">${contoh([ISI[0], ISI[2], ISI[5]])}</ul>
+    ${sv ? `<div class="rk-cara u-tamu"><h3 class="ld-anak">Cara ikut</h3>${caraIkut(CARA_TAMU).replace(/<(\/?)h3>/g, '<$1h4>')}</div>` : ''}
+  </section>` : ''}
+  ${items.length ? `<section class="ld-bank" id="bank-soal" aria-labelledby="ld-bank"><div class="container">
+    <div class="ld-bank-atas"><div><h2 id="ld-bank">Bank soal untuk latihanmu</h2><p>${ketBank}</p></div><div>${cari}<p class="ld-cta"><a href="koleksi/index.html">Buka koleksi kontes</a><a href="bank/index.html?acak=1">Beri aku soal acak</a></p></div></div>
+    <ul class="ld-isi">${angka(items.length, 'soal')}${angka(papers, 'naskah')}${angka(kontes.length, 'kompetisi')}${tahun.length ? `<li><strong>${Math.min(...tahun)}–${Math.max(...tahun)}</strong> tahun lomba</li>` : ''}</ul>
+  </div></section>` : ''}
   ${kertas || items.length ? `<section class="container ld-hari" aria-label="Soal hari ini">
     <div class="ld-lanjut" data-lanjut hidden><div><span class="ld-n">Terakhir kamu buka</span><strong data-lanjut-judul></strong><span class="ld-n" data-lanjut-n></span></div><span class="kl-bar" aria-hidden="true"><span data-lanjut-bar></span></span><a class="btn" href="koleksi/index.html">Lanjutkan</a></div>
     ${kertas ? `<div class="ld-sheets">${kertas}</div>` : ''}
@@ -121,14 +147,6 @@ function landingPage({ site, books, data }) {
     <header class="ld-head"><h2 id="ld-bidang">Cari menurut topik</h2><p>Pilih topiknya, langsung ke soalnya.</p></header>
     <div class="ld-bidangs">${bidang}</div>
   </section>` : ''}
-  ${site.kursus ? `
-  <div class="container"><section class="ld-kelas" aria-labelledby="ld-kelas">
-    <div>${site.kursus.kelas.length ? '' : '<span class="ld-segera">Segera hadir</span>'}
-      <h2 id="ld-kelas">Kelas olimpiade online</h2>
-      <p>${site.kursus.kelas.length ? 'Belajar bersama pengajar, dengan soal dari bank soal yang sama.' : 'Kelas bersama pengajar sedang kami siapkan. Sambil menunggu, rencana latihan 12 minggu sudah bisa kamu ikuti.'}</p>
-      <p><a class="btn" href="kursus/index.html">${site.kursus.kelas.length ? 'Lihat kelas' : 'Tentang kelas online'}</a></p></div>
-    ${site.rencana ? `<ul>${Bank.JENJANG.map((j) => `<li><a href="rencana/${j.toLowerCase()}.html">Rencana latihan ${j}<small>12 minggu</small></a></li>`).join('')}</ul>` : ''}
-  </section></div>` : ''}
   ${kegiatan ? `
   <section class="container ld-section" aria-labelledby="ld-latihan">
     <header class="ld-head"><h2 id="ld-latihan">Berlatih rutin</h2></header>
@@ -148,7 +166,7 @@ function landingPage({ site, books, data }) {
   </section>` : ''}
   <script src="assets/js/sudut-keliling.js"></script>
   <script src="assets/js/jejak.js"></script>`;
-  return layout({ site, rel: '', title: site.title, bodyClass: 'home landing clean', body, wide: true });
+  return layout({ site, rel: '', title: site.title, bodyClass: 'home landing clean', body, wide: true, skrip: site.kursus && site.server ? ['kelas-kartu.js', 'kelas-depan.js'] : [] });
 }
 
 module.exports = { landingPage };

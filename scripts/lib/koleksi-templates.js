@@ -7,6 +7,7 @@
 const { escapeHtml } = require('./tex');
 const e = (x) => escapeHtml(x === undefined || x === null ? '' : String(x));
 const { layout } = require('./templates');
+const { ajakKelas } = require('./kerangka');
 const Logos = require('./logos');
 const Bank = require('./bank');
 const { tabs } = require('./bank-paket');
@@ -99,6 +100,7 @@ function collectionPage({ site, kol, list, reg, items }) {
       </section>`).join('\n')}
     </div>
     <p class="kl-empty" data-kl-empty hidden>Tidak ada kompetisi yang cocok.</p>
+    ${ajakKelas(site, rel, 'Bahas soalnya bersama pengajar', 'Kelas olimpiade memakai soal dari koleksi ini, lengkap dengan tugas dan kuisnya.')}
     <script src="${rel}assets/js/koleksi.js"></script>
     <script src="${rel}assets/js/jejak.js"></script>`;
   return layout({ site, rel, title: 'Koleksi kontes', nav: 'koleksi', bodyClass: 'tool-page bank-page koleksi-page clean', body });

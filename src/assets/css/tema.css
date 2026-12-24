@@ -24,9 +24,8 @@ html[data-tema="papan"] body.situs { --paper: #12241C; --card: #1C3329; --rule: 
   --t-biru: #FFE08A; --t-biru-tua: #FFEBB0; --t-c-navy: #FFEBB0; --t-c-oxblood: #FFE08A; --t-c-slate: #A9C0B2; --t-c-zaitun: #9BE0B8; --t-c-oker: #F0C06A; --t-c-grafit: #CFDDD2;
   --petak: linear-gradient(rgba(243, 247, 238, .05) 1px, transparent 1px) 0 -1px / 26px 26px, linear-gradient(90deg, rgba(243, 247, 238, .05) 1px, transparent 1px) -1px 0 / 26px 26px; }
 
-/* the yellow blocks keep dark letters */
-html:is([data-tema="malam"], [data-tema="papan"]) .situs :is(.ld-kelas, .fp-closing) { --ink: #121A3E; --ink-2: #2B3560; --ink-3: #46507A; --judul: #121A3E; --l-ink: #121A3E; --card: #FFFFFF; --w2-fff: #FFFFFF; color: var(--tinta-tetap); }
-html:is([data-tema="malam"], [data-tema="papan"]) .situs .ld-kelas > div > p { color: var(--tinta-tetap); }
+/* the yellow block keeps dark letters */
+html:is([data-tema="malam"], [data-tema="papan"]) .situs .fp-closing { --ink: #121A3E; --ink-2: #2B3560; --ink-3: #46507A; --judul: #121A3E; --l-ink: #121A3E; --card: #FFFFFF; --w2-fff: #FFFFFF; color: var(--tinta-tetap); }
 html:is([data-tema="malam"], [data-tema="papan"]) .situs .sdt-nilai:not(.sdt-kecil) { fill: var(--tinta-tetap); }
 html:is([data-tema="malam"], [data-tema="papan"]) .situs .bk-opt.on .n { color: #fff; }
 

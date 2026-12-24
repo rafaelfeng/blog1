@@ -93,6 +93,9 @@ In *Kelas* → *Ubah kelas* → *Tampilan dan promosi*, for each class:
 A test class that takes pupils and is in the list is promoted too: leave it as *Draf*, or switch the pop-up off.
 *Lihat pop-up* in the row of a class shows it at once, whatever the rules below say (`index.html?promo=<class>`).
 
+A visitor without an account sees a general card that leads to `kelas-olimpiade.html`, without data of a class; the rules below hold for
+it too. Members see the class.
+
 The pop-up is a card in the corner (on a phone at the bottom). It does not lock the page or take the focus.
 
 - One class at a time that takes pupils and has a place. The level that the reader chose comes first, then the order of `kursus/`.

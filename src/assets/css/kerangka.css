@@ -2,7 +2,7 @@
    <html data-level> says who is looking (src/assets/js/peran-awal.js); parts for others are hidden. */
 html[data-level~="masuk"] .u-tamu, html:not([data-level~="masuk"]) .u-masuk,
 html:not([data-level~="buku"]) .u-buku, html[data-level~="buku"] .u-tanpa-buku,
-html:not([data-level~="murid"]) .u-murid, html:not([data-level~="wali"]) .u-wali, html:not([data-level~="pengajar"]) .u-pengajar,
+html:not([data-level~="murid"]) .u-murid, html[data-level~="murid"] .u-bukan-murid, html:not([data-level~="wali"]) .u-wali, html:not([data-level~="pengajar"]) .u-pengajar,
 html:not([data-level~="korektor"]) .u-korektor, html:not([data-level~="penyelenggara"]) .u-penyelenggara,
 html[data-level~="penyelenggara"] .u-bukan-penyelenggara, html:not([data-level~="pengelola"]) .u-pengelola,
 html:not([data-level~="alat"]) .u-alat, html[data-level~="alat"] .u-tanpa-alat { display: none !important; }
@@ -29,6 +29,9 @@ html:not([data-level~="alat"]) .u-alat, html[data-level~="alat"] .u-tanpa-alat {
 .nav-top[aria-current]:hover { background-color: #E9EEFD; }
 .nav-top:focus-visible, .topnav a:focus-visible, .nav-toggle:focus-visible, .brand:focus-visible { outline: 2px solid var(--biru); outline-offset: 2px; border-radius: 10px; }
 .nav-menu { position: relative; }
+/* the classes stand out: first in the menu, on a light chip */
+.nav-top.nav-utama:not([aria-current]), .nav-utama > .nav-top:not([aria-current]) { background: #E9EEFD; color: var(--biru); font-weight: 700; }
+.nav-top.nav-utama:not([aria-current]):hover, .nav-utama > .nav-top:not([aria-current]):hover { background: #D7DFF5; }
 .nav-menu > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; }
 .nav-menu > summary::-webkit-details-marker { display: none; }
 .nav-menu > summary svg { transition: transform .18s; }
@@ -110,6 +113,11 @@ html:not([data-level~="alat"]) .u-alat, html[data-level~="alat"] .u-tanpa-alat {
   .akun-kartu { max-width: none; }
   .akun-menu .nav-panel a, .akun-keluar { padding: 11px 14px; }
 }
+/* the strip that leads to the classes (ajakKelas): it stands on a piece of the ruler */
+.kelas-ajak { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; margin: 44px 0 0; padding: 24px 28px 38px; border: 1px solid var(--rule); border-radius: 20px; background: var(--card); overflow: hidden; }
+.kelas-ajak::after { content: ''; position: absolute; inset: auto 0 0; height: 14px; background: linear-gradient(90deg, rgba(18, 26, 62, .7) 1.5px, transparent 1.5px) 0 0 / 60px 10px repeat-x, linear-gradient(90deg, rgba(18, 26, 62, .45) 1px, transparent 1px) 0 0 / 12px 6px repeat-x, var(--kuning); }
+.kelas-ajak p { margin: 0; max-width: 44em; color: var(--ink-2); }
+.kelas-ajak strong { display: block; margin-bottom: 2px; font-size: 1.25rem; font-weight: 800; letter-spacing: -.025em; line-height: 1.25; color: var(--ink); }
 /* footer: the cover of the exercise book */
 .footer { position: relative; margin-top: 80px; padding: 56px 0 32px; color: #B9C5EC; font-size: .92rem; background: var(--petak-gelap), var(--board); }
 .footer a { color: #D7DFF5; text-decoration: none; }
