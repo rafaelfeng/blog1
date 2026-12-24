@@ -95,12 +95,12 @@
   // ---- pages behind a login
   function wajibMasuk() {
     if (S && S.ada()) return true;
-    location.replace(ROOT + 'login.html?next=' + encodeURIComponent(location.pathname + location.search + location.hash));
+    location.replace(ROOT + 'login.html' + window.PBAkun.sini());
     return false;
   }
   function galatHalaman(akar, lagi) {
     return function (e) {
-      if (e.kode === 'habis' || e.kode === 'masuk') { wajibMasuk(); if (S.ada()) akar.replaceChildren(kosong('Sesimu berakhir', 'Masuk lagi untuk melanjutkan.', el('a', 'Masuk', { 'class': 'btn', href: ROOT + 'login.html' }))); return; }
+      if (e.kode === 'habis' || e.kode === 'masuk') { wajibMasuk(); if (S.ada()) akar.replaceChildren(kosong('Sesimu berakhir', 'Masuk lagi untuk melanjutkan.', el('a', 'Masuk', { 'class': 'btn', href: ROOT + 'login.html' + window.PBAkun.sini() }))); return; }
       akar.replaceChildren(kosong('Halaman ini belum bisa dibuka', A.pesan(e), [lagi ? A.tombol('Coba lagi', lagi) : '', el('a', 'Ke kelasku', { 'class': 'btn btn-ghost', href: ROOT + 'kursus/saya.html' })]));
     };
   }

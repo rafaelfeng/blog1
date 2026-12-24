@@ -33,7 +33,7 @@
     });
   }
   // for the login form: the first page after it already has the right header, unless the server is slow
-  window.PBPeranAmbil = function () { return Promise.race([ambil(), new Promise(function (ok) { setTimeout(ok, 1500); })]).catch(function () {}); };
+  window.PBPeranAmbil = function (ms) { return Promise.race([ambil(), new Promise(function (ok) { setTimeout(ok, ms || 1500); })]).catch(function () {}); };
 
   var a = Akun.get(), p = lama();
   if (!a || !a.server || p && p.u === a.id && Date.now() - (p.t || 0) < UMUR && !document.querySelector('[data-akun-segar], .kelola-page')) return;

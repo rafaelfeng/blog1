@@ -45,7 +45,7 @@
   function pesan(e) { if (e.kode === 'maksimal') return $('[data-minta]') ? 'Kamu masih punya tiga permintaan yang belum disetujui.' : 'Satu ruang paling banyak 20 orang.'; return PESAN[e.kode] || (/schema cache/.test(e.message) ? PESAN.PGRST202 : 'Belum berhasil (' + (e.kode || e.message) + '). Coba lagi.'); }
   function gagal(e) { bilang(pesan(e), 'no'); }
   function bilang(t, jenis) { kabar.className = 'login-msg' + (jenis ? ' ' + jenis : ''); kabar.textContent = t; if (jenis) kabar.scrollIntoView({ block: 'nearest' }); }
-  function keLogin(hal) { return ROOT + hal + '?next=' + encodeURIComponent(location.pathname + location.search); }
+  function keLogin(hal) { return ROOT + hal + '?next=' + encodeURIComponent(location.pathname + location.search + location.hash); }
   function isian(label, x, ket) { return el('label', [label + ' ', ket ? el('small', ket) : '', x]); }
   function input(nilai, sifat) { var x = el(sifat && sifat.rows ? 'textarea' : 'input', null, sifat); x.value = nilai == null ? '' : nilai; return x; }
   function meteran(label, n, maks, satuan) {

@@ -194,3 +194,20 @@ Accounts from before the rule keep working. If one mailbox has more than one, *P
 each holds. Nothing is merged or deleted by itself.
 
 The rule cannot tell whether an address belongs to the person who types it. For that, turn on *Confirm email* (part D).
+
+## After login
+
+`src/assets/js/tujuan.js` chooses the page after signing up, logging in, confirming the email and making
+a new password, in this order:
+
+1. The page they wanted. A page that needs a login adds `?next=` with its full address (`PBAkun.sini()`), and
+   login, sign-up, the email link and the password link keep it. Only addresses of this site count (`PBAkun.aman()`).
+2. The page of the account: manager `konsol.html`; tutor `kursus/mengajar.html`; pupil, also while the enrolment
+   waits, `kursus/saya.html`; parent `kursus/keluarga.html`; applicant `jadi-pengajar.html` (also for two weeks after
+   a "no"); organizer `penyelenggara.html`; corrector `koreksi.html`; old account by user name `akun.html`.
+3. A new member without any of these: `mulai.html`, with choices that fit what they filled in. Later logins:
+   `belajar.html`, or `kursus/keluarga.html` for someone who signed up as a parent.
+
+`mulai.html` sends everyone of step 2 on, so it can be used as a link to "my page". Logging out leads to the
+front page. When a session has ended, private pages go to the login, which says so and leads back; open pages
+show a note.

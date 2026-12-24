@@ -15,8 +15,8 @@
   }
   function rupiah(n) { return 'Rp' + Number(n).toLocaleString('id-ID'); }
   function tanggal(ms, jam) { return new Date(ms).toLocaleString('id-ID', jam ? { dateStyle: 'medium', timeStyle: 'short' } : { dateStyle: 'medium' }); }
-  // same rule as the login form: only paths of this site
-  function tujuan() { var n = new URLSearchParams(location.search).get('next'); return n && /^\/(?![\/\\])/.test(n) ? n : null; }
+  // the page to go to afterwards, only of this site (akun.js)
+  function tujuan() { return Akun.aman(new URLSearchParams(location.search).get('next')); }
   function sekarangJalur() { return encodeURIComponent(location.pathname + location.search + location.hash); }
   var PESAN = {
     net: 'Server tidak terjangkau. Periksa koneksi lalu coba lagi.', ramai: 'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.',
@@ -66,8 +66,9 @@
   })();
 
   // ---------------------------------------------------------------- forms
-  $all('[data-bawa-next]').forEach(function (a) { if (tujuan()) a.href = a.getAttribute('href') + '?next=' + encodeURIComponent(tujuan()); });
-  if (/\/kursus\//.test(tujuan() || '') && $('[data-untuk-kelas]')) $('[data-untuk-kelas]').hidden = false; // sent here by the gate of the course area
+  $all('[data-bawa-next]').forEach(function (a) { if (tujuan()) a.href = a.getAttribute('href') + '?next=' + encodeURIComponent(new URLSearchParams(location.search).get('next')); });
+  if ($('[data-habis]')) try { if (sessionStorage.getItem('pb.habis')) { sessionStorage.removeItem('pb.habis'); $('[data-habis]').hidden = false; } } catch (e) {}
+  if ((!$('[data-habis]') || $('[data-habis]').hidden) && /\/kursus\//.test(tujuan() || '') && $('[data-untuk-kelas]')) $('[data-untuk-kelas]').hidden = false; // sent here by the gate of the course area
   // kirim(form) -> promise; the button is off meanwhile and errors are shown in the form
   function formulir(sel, kirim) {
     var f = $(sel);
@@ -88,14 +89,15 @@
   var daftar = formulir('[data-daftar]', function (f) {
     return S.daftar(f.email.value, f.sandi.value, data(f)).then(function (langsung) {
       if (!langsung) {
-        try { localStorage.setItem('pb.konfirmasi', JSON.stringify({ email: f.email.value.trim(), next: tujuan() })); } catch (e) {}
+        try { localStorage.setItem('pb.konfirmasi', JSON.stringify({ email: f.email.value.trim(), next: new URLSearchParams(location.search).get('next') })); } catch (e) {}
         location.href = ROOT + 'konfirmasi.html';
         return 'Periksa emailmu.';
       }
-      return Akun.ambilAnggota().then(function () { location.replace(tujuan() || ROOT + 'akun.html'); return 'Akunmu siap.'; });
+      return Akun.ambilAnggota().then(function () { window.PBTujuan.pergi(tujuan(), true); return 'Akunmu siap. Menyiapkan halamanmu…'; });
     });
   });
-  if (daftar && Akun.get()) location.replace(tujuan() || ROOT + 'akun.html');
+  // tujuan.js comes after this file. An old account by user name may make one with an email here
+  if (daftar && (Akun.get() || {}).server && S.ada()) document.addEventListener('DOMContentLoaded', function () { window.PBTujuan.pergi(tujuan(), true); });
 
   // sandi.html: ask for the email, or (from the link in it) type the new password
   if ($('[data-sandi]')) {
@@ -121,9 +123,8 @@
     function selesai() {
       return Akun.ambilAnggota().then(function () {
         try { localStorage.removeItem('pb.konfirmasi'); } catch (e) {}
-        var ke = ingat.next && /^\/(?![\/\\])/.test(ingat.next) ? ingat.next : null;
-        if (ke) { $('[data-lanjut-ke]', k).href = ke; $('[data-lanjut-ke]', k).textContent = 'Lanjutkan'; }
         layar('siap');
+        return window.PBTujuan.pergi(Akun.aman(ingat.next), true);
       });
     }
     function kadaluwarsa() { layar('habis'); }
@@ -176,14 +177,22 @@
     $all('[data-tanpa-email]').forEach(function (x) { x.hidden = ya; });
   }).catch(function () {});
 
-  formulir('[data-lupa]', function (f) { return S.lupa(f.email.value).then(function () { return 'Jika email itu terdaftar, tautan untuk membuat kata sandi baru sudah dikirim. Periksa juga folder spam.'; }); });
+  // the link of the email opens a new tab: the page they wanted is kept here meanwhile
+  formulir('[data-lupa]', function (f) { return S.lupa(f.email.value).then(function () { try { localStorage.setItem('pb.lupa', new URLSearchParams(location.search).get('next') || ''); } catch (e) {} return 'Jika email itu terdaftar, tautan untuk membuat kata sandi baru sudah dikirim. Periksa juga folder spam.'; }); });
   formulir('[data-ganti]', function (f) {
     // the token of the email is used only now, so a mail program that opens the link does no harm
     var bukti = !hashSandi ? Promise.resolve() : S.buktikan('recovery', { token_hash: hashSandi }).then(function () { hashSandi = null; history.replaceState(null, '', location.pathname); }, function (e) {
       if (!e.net && e.kode !== 'ramai') { hashSandi = null; $('[data-sandi-galat]').hidden = false; $('[data-sandi-baru]').hidden = true; $('[data-sandi-minta]').hidden = false; }
       throw e;
     });
-    return bukti.then(function () { return S.gantiSandi(f.sandi.value); }).then(Akun.ambilAnggota).then(function () { if ($('[data-sandi]')) location.replace(ROOT + 'akun.html'); f.reset(); return 'Kata sandi diganti.'; });
+    return bukti.then(function () { return S.gantiSandi(f.sandi.value); }).then(Akun.ambilAnggota).then(function () {
+      f.reset();
+      if (!$('[data-sandi]')) return 'Kata sandi diganti.';
+      var n = null;
+      try { n = localStorage.getItem('pb.lupa'); localStorage.removeItem('pb.lupa'); } catch (e) {}
+      window.PBTujuan.pergi(Akun.aman(n), false);
+      return 'Kata sandi diganti. Menyiapkan halamanmu…';
+    });
   });
 
   // the account page itself is in halaman-akun.js

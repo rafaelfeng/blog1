@@ -139,7 +139,7 @@
       var a = Akun.get();
       if (b.hasAttribute('data-only-allowed')) b.hidden = !allowed(k, buku);
       b.addEventListener('click', function () {
-        if (!Akun.get()) { location.href = ROOT + 'login.html?next=' + encodeURIComponent(location.pathname); return; }
+        if (!Akun.get()) { location.href = ROOT + 'login.html' + Akun.sini(); return; }
         if (!allowed(k, buku)) { location.href = ROOT + (b.getAttribute('data-beli') || 'beli.html') + '?kelas=' + k; return; }
         a = Akun.get();
         var label = b.textContent;

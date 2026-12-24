@@ -24,7 +24,19 @@
   function get() {
     try { var a = JSON.parse(localStorage.getItem(STORE) || 'null'); return a && a.v === 2 ? a : null; } catch (e) { return null; }
   }
-  function set(a) { try { if (a) localStorage.setItem(STORE, JSON.stringify(a)); else { localStorage.removeItem(STORE); localStorage.removeItem('pb.peran'); } } catch (e) {} }
+  function set(a) { try { if (a) localStorage.setItem(STORE, JSON.stringify(a)); else ['pb.peran', 'pb.mode', STORE].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {} }
+
+  // An address from ?next= as a full address of this site, or null. Never another site, and never
+  // the pages for logging in themselves.
+  function aman(next) {
+    if (!/^\//.test(next || '')) return null;
+    try {
+      var u = new URL(next, location.href);
+      return u.origin === location.origin && !/\/(login|daftar|sandi|konfirmasi)(\.html)?$/.test(u.pathname) ? u.href : null;
+    } catch (e) { return null; }
+  }
+  // this page, to come back to it after the login
+  function sini() { return '?next=' + encodeURIComponent(location.pathname + location.search + location.hash); }
 
   function toB64(u) { var s = ''; u = new Uint8Array(u); for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
 
@@ -66,12 +78,17 @@
       return b;
     });
   }
+  function sama(x, y) { return String(x || '').trim().toLowerCase() === String(y || '').trim().toLowerCase(); }
   function login(username, password) {
     if (window.PBServer && String(username).indexOf('@') > 0) {
       return window.PBServer.masuk(username, password).then(ambilAnggota).catch(function (e) {
         e.pesan = { invalid_credentials: 'Email atau kata sandi salah. Perhatikan huruf besar-kecil kata sandi.', email_not_confirmed: 'Email ini belum dikonfirmasi. Buka tautan di email pendaftaranmu dulu.', ramai: 'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.' }[e.kode] || 'Belum bisa masuk (' + e.kode + '). Coba lagi.';
         if (e.kode === 'email_not_confirmed') {
-          try { localStorage.setItem('pb.konfirmasi', JSON.stringify({ email: String(username).trim(), next: new URLSearchParams(location.search).get('next') })); } catch (x) {}
+          // the page that they wanted when they signed up is kept
+          try {
+            var surel = String(username).trim(), lama = JSON.parse(localStorage.getItem('pb.konfirmasi') || '{}') || {};
+            localStorage.setItem('pb.konfirmasi', JSON.stringify({ email: surel, next: new URLSearchParams(location.search).get('next') || (sama(lama.email, surel) ? lama.next : null) }));
+          } catch (x) {}
           location.href = (document.body.getAttribute('data-root') || '') + 'konfirmasi.html?belum=1';
         }
         throw e;
@@ -146,6 +163,7 @@
     }, function () { return 'same'; });
   }
 
+  function esc(s) { return s.replace(/[&"<>]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function notice(html) {
     if (document.querySelector('.akun-stale')) return;
     var n = document.createElement('div');
@@ -167,7 +185,7 @@
       if (r !== 'gone') return true;
       logout();
       if (window.PBPeran) window.PBPeran(1);
-      notice('Sesimu berakhir (kata sandi diganti atau akun dinonaktifkan). <a href="' + ROOT + 'login.html?next=' + encodeURIComponent(location.pathname) + '">Masuk lagi</a>');
+      notice('Sesimu berakhir (kata sandi diganti atau akun dinonaktifkan). <a href="' + ROOT + 'login.html' + esc(sini()) + '">Masuk lagi</a>');
       return false;
     });
     return recoverRun;
@@ -183,6 +201,15 @@
   // this the solutions of the problem bank stay closed for it.
   var segar = (function () {
     var a = get();
+    // the session ended on an earlier page: the account goes too, or the header would still show it.
+    // The login page says it in its own words, the gate (gerbang.js) goes to the login by itself.
+    if (a && a.server && window.PBServer && !window.PBServer.ada()) {
+      set(null);
+      if (window.PBPeran) window.PBPeran(1);
+      try { sessionStorage.setItem('pb.habis', '1'); } catch (e) {}
+      if (!document.querySelector('[data-login-form], [data-daftar], [data-sandi], [data-konfirmasi]') && !document.body.hasAttribute('data-khusus')) notice('Sesimu berakhir. <a href="' + ROOT + 'login.html' + esc(sini()) + '">Masuk lagi</a>');
+      return Promise.resolve();
+    }
     if (!a || !a.server && a.k3 && a.buku) return Promise.resolve();
     if (a.server && !document.querySelector('[data-akun-segar]') && Date.now() - (a.diambil || 0) < 900000) return Promise.resolve();
     return refresh().then(function (r) {
@@ -213,7 +240,7 @@
 
   window.PBAkun = {
     STORE: STORE, BUKU_LAMA: BUKU_LAMA,
-    get: get, login: login, ambilAnggota: ambilAnggota, segar: segar, logout: logout, key: key, stale: stale, recover: recover, refresh: refresh, decryptText: decryptText, fromB64: fromB64,
+    get: get, login: login, aman: aman, sini: sini, sama: sama, ambilAnggota: ambilAnggota, segar: segar, logout: logout, key: key, stale: stale, recover: recover, refresh: refresh, decryptText: decryptText, fromB64: fromB64,
     kelas: kelas, boleh: boleh, buku: function () { return buku(get()); },
     // label for the header: the first name (the same as SESI_AWAL in scripts/lib/templates.js)
     label: function () { var a = get(); return a ? String(a.nama || a.u || 'Akun').trim().split(/\s+/)[0].slice(0, 14) : ''; },

@@ -12,7 +12,7 @@
   function namaJenis(j) { return JENIS.filter(function (x) { return x[0] === j; })[0][1]; }
   var lapor = $('[data-lapor-soal]');
   if (lapor) lapor.addEventListener('click', function () {
-    if (!D.anggota()) { location.href = D.ROOT + 'login.html?next=' + encodeURIComponent(location.pathname + location.search); return; }
+    if (!D.anggota()) { location.href = D.ROOT + 'login.html' + Akun.sini(); return; }
     D.dialog('Laporkan kesalahan', [
       D.isian('Yang salah', el('select', JENIS.map(function (j) { return el('option', j[1], { value: j[0] }); }), { name: 'jenis' })),
       D.isian('Jelaskan kesalahannya', el('textarea', null, { name: 'teks', rows: 5, minlength: 5, maxlength: 2000, required: true, placeholder: 'Misalnya: seharusnya $x^2+1$, bukan $x^2-1$' })),
@@ -26,7 +26,7 @@
 
   if (!D.anggota()) {
     var a = Akun.get();
-    if (a) wadah.replaceChildren(el('p', a.server ? ['Sesimu berakhir. ', el('a', 'Masuk lagi', { href: D.ROOT + 'login.html?next=' + encodeURIComponent(location.pathname) }), ' untuk membuka diskusi.'] : 'Diskusi terbuka untuk akun yang masuk dengan email. Akun lama dengan nama pengguna belum bisa ikut.', { 'class': 'dk-tamu' }));
+    if (a) wadah.replaceChildren(el('p', a.server ? ['Sesimu berakhir. ', el('a', 'Masuk lagi', { href: D.ROOT + 'login.html' + Akun.sini() }), ' untuk membuka diskusi.'] : 'Diskusi terbuka untuk akun yang masuk dengan email. Akun lama dengan nama pengguna belum bisa ikut.', { 'class': 'dk-tamu' }));
     return;
   }
 

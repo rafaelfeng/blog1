@@ -19,7 +19,7 @@ window.PBPeran = function (isi) {
   var a = null, p = {}, h = document.documentElement, l = ['tamu'];
   function baca(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   a = baca('pb.akun');
-  if (!a || a.v !== 2) a = null;
+  if (!a || a.v !== 2 || a.server && !baca('pb.sesi')) a = null; // without a session nobody is logged in
   if (a) {
     p = baca('pb.peran') || {};
     if (p.u !== a.id) p = {};
