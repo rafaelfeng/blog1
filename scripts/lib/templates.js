@@ -6,6 +6,7 @@ const Cetak = require('./cetak-templates');
 const { laci } = require('./laci');
 const { urlBuku, urlBeli } = require('./kelas');
 const { header, footer, sectionOf, PERAN_AWAL, PERAN_ISI } = require('./kerangka');
+const Gerbang = require('./gerbang');
 
 const LEVEL_NAME = { 1: 'Dasar', 2: 'Menengah', 3: 'Lanjut' };
 const LEVEL_HINT = { 1: 'setara OSK', 2: 'setara OSP', 3: 'setara OSN' };
@@ -26,16 +27,17 @@ const terbatas = (bodyClass) => /\b(bank-problem-page|bank-print|lt-print)\b/.te
 
 // bingkai: { kepala, atas, bawah } another frame than the header and the footer of the site
 // (the course area, scripts/lib/kursus-bingkai.js).
+// pengelola: only for managers of the site (scripts/lib/gerbang.js).
 // Address and public key of the server, for src/assets/js/server.js
 const serverTag = (site) => (site.server ? `<script>window.PB_SERVER = ${JSON.stringify({ url: site.server.url, kunci: site.server.kunci }).replace(/</g, '\\u003c')};</script>` : '');
 
-function layout({ site, rel, title, body, bodyClass = '', print = false, book = null, wide = false, nav = '', skrip = [], bingkai = null }) {
+function layout({ site, rel, title, body, bodyClass = '', print = false, book = null, wide = false, nav = '', skrip = [], bingkai = null, pengelola = false }) {
   return `<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${print ? '' : `${PERAN_AWAL}
+${pengelola && site.server ? Gerbang.kepala(rel) : ''}${print ? '' : `${PERAN_AWAL}
 `}<title>${e(title)}${title === site.title ? '' : ` · ${e(site.title)}`}</title>
 <meta name="robots" content="noai, noimageai">
 ${print ? '' : `<link rel="preload" href="${rel}assets/font/jakarta-1.woff2" as="font" type="font/woff2" crossorigin>
@@ -65,7 +67,7 @@ ${print ? `<script src="${rel}assets/vendor/html-to-image.js"></script>
 ${site.server ? `${serverTag(site)}
 <script src="${rel}assets/js/server.js"></script>
 ` : ''}<script src="${rel}assets/js/akun.js"></script>
-<script src="${rel}assets/js/kelas.js"></script>
+${pengelola && site.server ? Gerbang.skrip(rel) : ''}<script src="${rel}assets/js/kelas.js"></script>
 <script src="${rel}assets/js/app.js"></script>
 ${print ? '' : `<script src="${rel}assets/js/gerak.js"></script>
 <script src="${rel}assets/js/tampilan.js"></script>
@@ -495,7 +497,9 @@ function loginPage({ site }) {
         var a = null, next = new URLSearchParams(location.search).get('next');
         try { a = JSON.parse(localStorage.getItem('pb.akun')); } catch (e) {}
         if (!a || a.v !== 2) return;
-        if (next && /^\\/(?![\\/\\\\])/.test(next)) { location.replace(next); return; }
+${site.server ? `        // the pages that need the server send everyone without a session here: never straight back
+        if (!localStorage.getItem('pb.sesi')) { if (a.server) return; next = null; }
+` : ''}        if (next && /^\\/(?![\\/\\\\])/.test(next)) { location.replace(next); return; }
         document.querySelector('[data-login-siapa]').textContent = a.nama || a.u || '';
         document.querySelector('[data-login-sudah]').hidden = false;
       })();</script>

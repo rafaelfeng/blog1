@@ -486,7 +486,7 @@ function writeKontes(site, daftar, now) {
     if (site.sewa) {
       write('sewa.html', sewaTpl.sewaPage({ site }));
       write('penyelenggara.html', sewaTpl.ruangPage({ site }));
-      write('sewa-kontes.html', sewaTpl.kontesPage(anggotaTpl.kelolaKontesPage({ site })));
+      write('sewa-kontes.html', sewaTpl.kontesPage(anggotaTpl.kelolaKontesPage({ site, pengelola: false })));
       write('kelola-sewa.html', sewaTpl.kelolaSewaPage({ site }));
       write('kontes/oleh/index.html', sewaTpl.olehPage({ site }));
     }

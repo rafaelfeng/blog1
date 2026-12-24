@@ -179,7 +179,7 @@ function akunPage({ site, books }) {
 // Only a shell: the server gives the data to managers and to nobody else
 function kelolaPage({ site }) {
   return layout({
-    site, rel: '', title: 'Kelola', bodyClass: 'tool-page kelola-page', skrip: ['kelola-diskusi.js'],
+    site, rel: '', title: 'Kelola', pengelola: true, bodyClass: 'tool-page kelola-page', skrip: ['kelola-diskusi.js'],
     body: `<nav class="crumbs"><a href="index.html">Beranda</a> › <a href="akun.html">Akun</a> › Kelola</nav>
     <h1>Kelola situs</h1>
     <div data-kelola>
@@ -208,9 +208,10 @@ function kelolaPage({ site }) {
 // The pages behind a contest. Everything on them is made by the scripts; aman.js comes first and
 // cleans the text of problems.
 const ALAT = ['aman.js', 'konteslib.js', 'kontes-alat.js'];
-function kelolaKontesPage({ site }) {
+// pengelola: false for the same page in the space of an organizer (sewa-templates.js)
+function kelolaKontesPage({ site, pengelola = true }) {
   return layout({
-    site, rel: '', title: 'Kelola kontes', bodyClass: 'tool-page kelola-page kelola-kontes-page', skrip: [...ALAT, 'kelola-kontes.js'],
+    site, rel: '', title: 'Kelola kontes', pengelola, bodyClass: 'tool-page kelola-page kelola-kontes-page', skrip: [...ALAT, 'kelola-kontes.js'],
     body: `<link rel="stylesheet" href="assets/css/kontes.css"><link rel="stylesheet" href="assets/css/kelola-kontes.css">
     <nav class="crumbs"><a href="index.html">Beranda</a> › <a href="akun.html">Akun</a> › Kelola kontes</nav>
     <h1 class="kk-judul">Kelola kontes</h1>
