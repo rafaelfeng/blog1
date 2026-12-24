@@ -1,0 +1,43 @@
+% ---
+% id: smo-senior-round-1-2009-round-1-10
+% status: tinjau
+% sumber:
+%   label: SMO Senior Round 1 2009 Round 1/10
+%   kompetisi: SMO Senior Round 1
+%   tahun: 2009
+%   jenjang: SMA
+%   babak: Round 1
+%   nomor: '10'
+%   negara: Singapore
+%   bidang: ge
+%   atribusi: SMO Senior Round 1 2009 Round 1
+%   asal: masuk/2026-12-24-smo-senior-round-1-2009-round-1-dndt/SMO_2009_Senior_Section_Round_1.txt
+%   ditambahkan: '2026-12-24'
+% klasifikasi:
+%   bahasa: en
+% jawaban: B
+% asli: content/bank/masuk/2026-12-24-smo-senior-round-1-2009-round-1-dndt/asli/smo-senior-round-1-2009-round-1-10.txt
+% ---
+\begin{problem}
+Let $ABCD$ be a quadrilateral inscribed in a circle with diameter $AC$, and let $E$ be the foot of perpendicular from $D$ onto $AB$, as shown in the figure below. If $AD = DC$ and the area of quadrilateral $ABCD$ is 24 cm$^2$, find the length of $DE$ in cm.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(-3,0){A}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(0.52,2.95){D}
+\tkzDefPoint(1.72,-2.46){B}
+\tkzDefPointBy[projection=onto A--B](D) \tkzGetPoint{E}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B B,C C,D D,A A,C D,E)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[below left](E){$E$}
+\end{tikzpicture}
+\end{center}
+
+\choices{$3\sqrt{2}$}{$2\sqrt{6}$}{$2\sqrt{7}$}{$4\sqrt{2}$}{$6$}
+\end{problem}

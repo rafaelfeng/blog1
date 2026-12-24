@@ -1,0 +1,9 @@
+% === Soal 16 | Topik: aljabar | Sumber: SMO Senior Round 1 2025 | Tipe: fillinblank ===
+Let
+\[ A_{m,n} = \frac{1}{\log_2 2025 \log_3 2 \log_4 3 \dots \log_{99} 98 \log_{2025^{mn}} 99} \]
+and let
+\[ S_k = A_{2025,2} + A_{2025,3} + \dots + A_{2025,k} \]
+If
+\[ T = \sum_{k=2}^{\infty} \frac{1}{S_k} \]
+Find the value of $\left\lceil \dfrac{1}{T} \right\rceil$.
+% Kunci: 1657

@@ -1,0 +1,175 @@
+% Judul  : SMO 2022 Senior Section (Round 1)
+% Bundle : Singapore / Senior Round 1
+% Set ID : smo-2022-senior-section-round-1-mbn6gu
+% Desk   : SMO: Singapore Mathematical Olympiad, diselenggarakan Singapore Mathematical Society. Bagian Senior, babak 1.
+% Item   : 25
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: SMO Senior Round 1 2022 | Tipe: mcq ===
+Suppose the roots of $\frac{x^2}{2} + mx + n = 0$ are $\frac{m}{2}$ and $\frac{n}{3}$. Find the smallest value of $mn$.
+(A) $-1080$
+(B) $-90$
+(C) 0
+(D) 90
+(E) 1080
+% Kunci: A
+
+% === Soal 2 | Topik: aljabar | Sumber: SMO Senior Round 1 2022 | Tipe: mcq ===
+Which of the following is true?
+(A) $\sqrt[6]{\frac{1}{333}} < \sqrt[3]{\frac{1}{18}} < \sqrt{\frac{1}{7}}$
+(B) $\sqrt[3]{\frac{1}{18}} < \sqrt[6]{\frac{1}{333}} < \sqrt{\frac{1}{7}}$
+(C) $\sqrt[3]{\frac{1}{18}} < \sqrt{\frac{1}{7}} < \sqrt[6]{\frac{1}{333}}$
+(D) $\sqrt{\frac{1}{7}} < \sqrt[6]{\frac{1}{333}} < \sqrt[3]{\frac{1}{18}}$
+(E) None of the above.
+% Kunci: D
+
+% === Soal 3 | Topik: aljabar | Sumber: SMO Senior Round 1 2022 | Tipe: mcq ===
+Suppose $\sqrt{(\log_{377 \times 377} 2022)(\log_{377} 2022)} = \log_k 2022$. Find $k$.
+(A) $\sqrt{337}$
+(B) $337^{\sqrt{2}}$
+(C) $337\sqrt{2}$
+(D) $\sqrt{337}^{\sqrt{2}}$
+(E) $\sqrt{337 \times 2}$
+% Kunci: B
+
+% === Soal 4 | Topik: aljabar | Sumber: SMO Senior Round 1 2022 | Tipe: mcq ===
+Suppose $y = \cos^2 x - 7\cos x + 25$, where $x$ is any real number. Find the range of $y$.
+(A) $17 \le y \le 33$
+(B) $18 \le y \le 33$
+(C) $19 \le y \le 33$
+(D) $20 \le y \le 33$
+(E) None of the above
+% Kunci: C
+
+% === Soal 5 | Topik: aljabar | Sumber: SMO Senior Round 1 2022 | Tipe: mcq ===
+Suppose $\sin(180^{\circ} + x) = -\frac{7}{9}$, where $450^{\circ} < x < 540^{\circ}$. Find $\sin(2x)$.
+(A) $\frac{49}{81}\sqrt{2}$
+(B) $\frac{56}{81}\sqrt{2}$
+(C) $-\frac{56}{81}$
+(D) $-\frac{49}{81}\sqrt{2}$
+(E) $-\frac{56}{81}\sqrt{2}$
+% Kunci: E
+
+% === Soal 6 | Topik: aljabar | Sumber: SMO Senior Round 1 2022 | Tipe: fillinblank ===
+Find the value of
+$$\left(\frac{\cos 10^{\circ} + \cos 50^{\circ} + \cos 70^{\circ} + \cos 110^{\circ}}{\cos 20^{\circ}}\right)^8.$$
+% Kunci: 81
+
+% === Soal 7 | Topik: aljabar | Sumber: SMO Senior Round 1 2022 | Tipe: fillinblank ===
+Suppose $x^{20} + \frac{x^{10}}{2} - \frac{3^{2x}}{9} + \frac{1}{16} = 0$ for some positive real number $x$. Find the value of $4 \cdot 3^x - 12x^{10}$.
+% Kunci: 3
+
+% === Soal 8 | Topik: aljabar | Sumber: SMO Senior Round 1 2022 | Tipe: fillinblank ===
+How many positive integers less than or equal to 2022 cannot be expressed as
+$$\lfloor 2x + 1 \rfloor + \lfloor 5x + 1 \rfloor$$
+for some real number $x$? Here, $\lfloor x \rfloor$ denotes the greatest integer less than or equal to $x$. For example, $\lfloor -2.1 \rfloor = -3$, $\lfloor 3.9 \rfloor = 3$.
+% Kunci: 1
+
+% === Soal 9 | Topik: aljabar | Sumber: SMO Senior Round 1 2022 | Tipe: fillinblank ===
+Suppose
+$$y = \frac{\tan^2 x - \tan x + \sqrt{33}}{\tan^2 x + \tan x + 1},$$
+where $-90^{\circ} < x < 90^{\circ}$. Find the maximum possible value of $\sqrt{33}(y-5)$.
+% Kunci: 22
+
+% === Soal 10 | Topik: geometri | Sumber: SMO Senior Round 1 2022 | Tipe: fillinblank ===
+In the figure below, $PQRS$ is a square inscribed in a circle. Let $W$ be a point on the arc $PQ$ such that $WS = \sqrt{20}$. Find $(WP + WR)^2$.
+
+% \begin{tikzpicture}[scale=1.1]
+% \draw[thick] (0,0) circle (2);
+% \draw[thick] (-1.414,1.414) -- (1.414,1.414) -- (1.414,-1.414) -- (-1.414,-1.414) -- cycle;
+% \draw[thick] (-0.347,1.970) -- (-1.414,-1.414);
+% \draw[thick] (-0.347,1.970) -- (1.414,-1.414);
+% \fill (0,0) circle (0.05);
+% \node[left] at (-1.414,1.414) {$P$};
+% \node[right] at (1.414,1.414) {$Q$};
+% \node[below right] at (1.414,-1.414) {$R$};
+% \node[below left] at (-1.414,-1.414) {$S$};
+% \node[above] at (-0.347,1.970) {$W$};
+% \node[below] at (0,-0.05) {$O$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/c3d2df7c8a0a1ff263a04330a7a29ee2.png
+% Kunci: 40
+
+% === Soal 11 | Topik: geometri | Sumber: SMO Senior Round 1 2022 | Tipe: fillinblank ===
+The figure below shows a quadrilateral $ABCD$ such that $AC = BD$ and $P$ and $Q$ are the midpoints of the sides $AD$ and $BC$ respectively. The lines $PQ$ and $AC$ meet at $R$ and the lines $BD$ and $AC$ meet at $S$. If $\angle PRC = 130^{\circ}$, find the angle $\angle DSC$ (in $^{\circ}$).
+
+% \begin{tikzpicture}[scale=1.1]
+% \draw[thick] (0,0) -- (4.5,0.3) -- (3.6,2.6) -- (2.2,3.6) -- cycle;
+% \draw[thin] (0,0) -- (3.6,2.6);
+% \draw[thin] (4.5,0.3) -- (2.2,3.6);
+% \draw[thin] (1.1,1.8) -- (4.05,1.45);
+% \node[below left] at (0,0) {$A$};
+% \node[right] at (4.5,0.3) {$B$};
+% \node[above right] at (3.6,2.6) {$C$};
+% \node[above] at (2.2,3.6) {$D$};
+% \node[left] at (1.1,1.8) {$P$};
+% \node[right] at (4.05,1.45) {$Q$};
+% \node[above right] at (3.132,2.262) {$S$};
+% \node[below] at (2.296,1.658) {$R$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/6eb35991049ca02dcf974f52c847e37a.png
+% Kunci: 80
+
+% === Soal 12 | Topik: aljabar | Sumber: SMO Senior Round 1 2022 | Tipe: fillinblank ===
+How many distinct terms are there if $(x^2 + y^2)^{11}(x^{11} + y^{11})^9$ is algebraically expanded and simplified?
+% Kunci: 112
+
+% === Soal 13 | Topik: aljabar | Sumber: SMO Senior Round 1 2022 | Tipe: fillinblank ===
+If $\sqrt{x^2+7x-4} + \sqrt{x^2-x+4} = x - 1$, find the value of $3x^2 + 14x$.
+% Kunci: 65
+
+% === Soal 14 | Topik: aljabar | Sumber: SMO Senior Round 1 2022 | Tipe: fillinblank ===
+Let $k = -1 + \sqrt{2022^{1/5} - 1}$, and let $f(x) = (k^2 + 2k + 2)^{10x}$. Find the value of $\log_{2022} f(2022)$.
+% Kunci: 4044
+
+% === Soal 15 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2022 | Tipe: fillinblank ===
+Find the smallest odd integer $N$, where $N > 2022$, such that when 1808, 2022 and $N$ are each divided by a positive integer $p$, where $p > 1$, they all leave the same remainder.
+% Kunci: 2129
+
+% === Soal 16 | Topik: aljabar | Sumber: SMO Senior Round 1 2022 | Tipe: fillinblank ===
+If $\frac{12}{x} + \frac{48}{y} = 1$, where $x$ and $y$ are positive real numbers, find the smallest possible value of $x + y$.
+% Kunci: 108
+
+% === Soal 17 | Topik: aljabar | Sumber: SMO Senior Round 1 2022 | Tipe: fillinblank ===
+Find the largest value of $40x + 60y$ if $x - y \le 2$, $5x + y \ge 5$ and $5x + 3y \le 15$.
+% Kunci: 300
+
+% === Soal 18 | Topik: aljabar | Sumber: SMO Senior Round 1 2022 | Tipe: fillinblank ===
+Suppose
+$$\cos x - \cos y = \frac{1}{2},$$
+$$\sin x - \sin y = -\frac{1}{3}.$$
+If $\sin(x+y) = \frac{m}{n}$, where $\frac{m}{n}$ is expressed as a fraction in its lowest terms, find the value of $m + n$.
+% Kunci: 25
+
+% === Soal 19 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2022 | Tipe: fillinblank ===
+For some positive integer $n$, the number $n^3 - 3n^2 + 3n$ has a units digit of 6. Find the product of the last two digits of the number $7(n-1)^{12} + 1$.
+% Kunci: 42
+
+% === Soal 20 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2022 | Tipe: fillinblank ===
+Find the largest positive integer $n$ for which $\frac{20n+2020}{3n-6}$ is a positive integer.
+% Kunci: 2062
+
+% === Soal 21 | Topik: geometri | Sumber: SMO Senior Round 1 2022 | Tipe: fillinblank ===
+In the $xy$-coordinate system, there are two circles passing through the point $(11, 3\sqrt{3})$, and each of these circles is tangent to both the $x$-axis and the line $y = \sqrt{3}x$. Let $S$ be the sum of the radii of the two circles. Find $\sqrt{3}S$.
+% Kunci: 28
+
+% === Soal 22 | Topik: geometri | Sumber: SMO Senior Round 1 2022 | Tipe: fillinblank ===
+Let $P$ and $Q$ be the points $(20(\sqrt{5}-1), 0)$ and $(0, 10(\sqrt{5}-1))$ on the $xy$-plane. Let $R$ be the point $(a, b)$. If $\angle PRQ$ is a right angle, find the maximum possible value of $b$.
+% Kunci: 20
+
+% === Soal 23 | Topik: aljabar | Sumber: SMO Senior Round 1 2022 | Tipe: fillinblank ===
+How many positive integers $n$ do not satisfy the inequality
+$$n^{\frac{1}{3}\log_{20} n} > \sqrt{n} \ ?$$
+% Kunci: 89
+
+% === Soal 24 | Topik: aljabar | Sumber: SMO Senior Round 1 2022 | Tipe: fillinblank ===
+Let $f(x)$ be a function such that
+$$3f(x^2) + f(13-4x) = 3x^2 - 4x + 293$$
+for all real number $x$. Find the value of $f(1)$.
+% Kunci: 71
+
+% === Soal 25 | Topik: aljabar | Sumber: SMO Senior Round 1 2022 | Tipe: fillinblank ===
+Find the largest positive integer $M$ such that
+$$\cos^2 x - \sin^2 x + \sin x = \frac{M}{888}$$
+has a real solution.
+% Kunci: 999

@@ -1,0 +1,7 @@
+% === Soal 22 | Topik: kombinatorika | Sumber: SMO Senior Round 1 2023 | Tipe: fillinblank ===
+Find the number of possible ways of arranging $m$ ones and $n$ zeros in a row such that there are in total $2k + 1$ strings of ones and zeros. For example,
+\[
+1110001001110001
+\]
+consists of 4 strings of ones and 3 strings of zeros.
+% Kunci: \binom{m-1}{k}\binom{n-1}{k-1}+\binom{m-1}{k-1}\binom{n-1}{k}

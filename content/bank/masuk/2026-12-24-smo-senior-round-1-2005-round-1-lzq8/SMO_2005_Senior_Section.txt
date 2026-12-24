@@ -1,0 +1,269 @@
+% Judul  : SMO 2005 Senior Section
+% Bundle : Singapore / Senior Round 1
+% Set ID : smo-2005-senior-section-occ08c
+% Desk   : SMO: Singapore Mathematical Olympiad, diselenggarakan Singapore Mathematical Society. Bagian Senior, babak 1.
+% Item   : 35
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2005 | Tipe: mcq ===
+What is the smallest positive prime factor of the integer $2005^{2007} + 2007^{2005}$?
+(A) $5$
+(B) $7$
+(C) $2$
+(D) $11$
+(E) $3$
+% Kunci: C
+
+% === Soal 2 | Topik: aljabar | Sumber: SMO Senior Round 1 2005 | Tipe: mcq ===
+What is the value of
+\[ \frac{2005^2 + 2 \times 2005 \times 1995 + 1995^2}{800}? \]
+(A) $20000$
+(B) $2000$
+(C) $200000$
+(D) $2000000$
+(E) None of the above
+% Kunci: A
+
+% === Soal 3 | Topik: aljabar | Sumber: SMO Senior Round 1 2005 | Tipe: mcq ===
+Let $p$ be a real number such that the equation $2y^2 - 8y = p$ has only one solution. Then
+(A) $p < 8$
+(B) $p = 8$
+(C) $p > -8$
+(D) $p = -8$
+(E) $p < -8$
+% Kunci: D
+
+% === Soal 4 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2005 | Tipe: mcq ===
+What is the sum of the last two digits of the integer $1! + 2! + 3! + \cdots + 2005!$?
+(A) $3$
+(B) $4$
+(C) $5$
+(D) $6$
+(E) $7$
+% Kunci: B
+
+% === Soal 5 | Topik: aljabar | Sumber: SMO Senior Round 1 2005 | Tipe: mcq ===
+$5002^{2005 \log_{5002} 2005}$ is equal to
+(A) $1$
+(B) $2005^{2005}$
+(C) $5002^{2005}$
+(D) $2005^{5002}$
+(E) $5002^{5002}$
+% Kunci: B
+
+% === Soal 6 | Topik: geometri | Sumber: SMO Senior Round 1 2005 | Tipe: mcq ===
+In the diagram, $P$, $Q$ and $R$ are three points on the circle whose centre is $O$. The lines $PO$ and $QR$ are produced to meet at $S$. Suppose that $RS = OP$, and $\angle PSQ = 12^\circ$ and $\angle POQ = x^\circ$. Find the value of $x$.
+(A) $36$
+(B) $42$
+(C) $48$
+(D) $54$
+(E) $60$ 
+
+% \begin{tikzpicture}[scale=0.75]
+% \coordinate (O) at (0,0);
+% \coordinate (P) at (150:1.5);
+% \coordinate (Q) at (200:1.5);
+% \coordinate (R) at (305:1.5);
+% \coordinate (S) at (3.68,-2.12);
+% \draw (O) circle (1.5);
+% \draw (P) -- (S);
+% \draw (Q) -- (S);
+% \draw (O) -- (Q);
+% \node[left] at (P) {P};
+% \node[above right] at (O) {O};
+% \node[left] at (Q) {Q};
+% \node[below] at (R) {R};
+% \node[right] at (S) {S};
+% \end{tikzpicture}
+% images: /uploads/diagrams/59191724d051168ded5deee3e8fe3a37.png
+% Kunci: E
+
+% === Soal 7 | Topik: aljabar | Sumber: SMO Senior Round 1 2005 | Tipe: mcq ===
+Let $x$ and $y$ be positive real numbers. What is the smallest possible value of $\frac{16}{x} + \frac{108}{y} + xy$?
+(A) $16$
+(B) $18$
+(C) $24$
+(D) $30$
+(E) $36$
+% Kunci: E
+
+% === Soal 8 | Topik: geometri | Sumber: SMO Senior Round 1 2005 | Tipe: mcq ===
+In the Cartesian plane, the graph of the function $y = \frac{2x - 1}{x - 1}$ is reflected about the line $y = -x$. What is the equation for the graph of the image of the reflection?
+(A) $y = \frac{x - 1}{2x + 1}$
+(B) $y = \frac{x - 1}{x + 2}$
+(C) $y = \frac{2x - 1}{x + 1}$
+(D) $y = \frac{x + 1}{x - 2}$
+(E) $y = \frac{-1 - x}{2 + x}$
+% Kunci: E
+
+% === Soal 9 | Topik: aljabar | Sumber: SMO Senior Round 1 2005 | Tipe: mcq ===
+Simplify $\sqrt{2\left(1+\sqrt{1+\left(\frac{x^4-1}{2x^2}\right)^2}\right)}$, where $x$ is any positive real number.
+(A) $\frac{x^2 + 1}{\sqrt{2}x}$
+(B) $\frac{x^2 + 1}{x}$
+(C) $\sqrt{\frac{x^2 + 1}{2x^2}}$
+(D) $x^2 + 1$
+(E) $\frac{x^2 - 1}{\sqrt{2}x}$
+% Kunci: B
+
+% === Soal 10 | Topik: geometri | Sumber: SMO Senior Round 1 2005 | Tipe: mcq ===
+Let $x$ and $y$ be real numbers such that
+\[ x^2 + y^2 = 2x - 2y + 2. \]
+What is the largest possible value of $x^2 + y^2$?
+(A) $10 + 8\sqrt{2}$
+(B) $8 + 6\sqrt{2}$
+(C) $6 + 4\sqrt{2}$
+(D) $4 + 2\sqrt{2}$
+(E) None of the above
+% Kunci: C
+
+% === Soal 11 | Topik: aljabar | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+Find the greatest integer less than $(2 + \sqrt{3})^4$.
+% Kunci: 193
+
+% === Soal 12 | Topik: geometri | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+$\triangle ABC$ is a triangle such that $\angle C = 90^\circ$. Suppose $AC = 156$ cm, $AB = 169$ cm and the perpendicular distance from $C$ to $AB$ is $x$ cm. Find the value of $x$.
+% Kunci: 60
+
+% === Soal 13 | Topik: aljabar | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+Find the sum of all the real numbers $x$ that satisfy the equation
+\[ (3^x - 27)^2 + (5^x - 625)^2 = (3^x + 5^x - 652)^2. \]
+% Kunci: 7
+
+% === Soal 14 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+Three positive integers are such that they differ from each other by at most $6$. It is also known that the product of these three integers is $2808$. What is the smallest integer among them?
+% Kunci: 12
+
+% === Soal 15 | Topik: aljabar | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+Simplify $\frac{2005^2(2004^2 - 2003)}{(2004^2 - 1)(2004^3 + 1)} \times \frac{2003^2(2004^2 + 2005)}{2004^3 - 1}$.
+% Kunci: 1
+
+% === Soal 16 | Topik: aljabar | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+Consider the function $f(x) = \frac{1}{3^x + \sqrt{3}}$. Find the value of
+\[ \sqrt{3}\bigl[f(-5) + f(-4) + f(-3) + f(-2) + f(-1) + f(0) + f(1) + f(2) + f(3) + f(4) + f(5) + f(6)\bigr]. \]
+% Kunci: 6
+
+% === Soal 17 | Topik: aljabar | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+Let $A$ and $B$ be two positive four-digit integers such that $A \times B = 16^5 + 2^{10}$. Find the value of $A + B$.
+% Kunci: 2049
+
+% === Soal 18 | Topik: geometri | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+A triangle $\triangle ABC$ is inscribed in a circle of radius $4$ cm. Suppose that $\angle A = 60^\circ$, $AC - AB = 4$ cm, and the area of $\triangle ABC$ is $x$ cm$^2$. Find the value of $x^2$.
+% Kunci: 192
+
+% === Soal 19 | Topik: aljabar | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+Let $a$, $b$ and $c$ be real numbers such that
+\[ a = 8 - b \text{ and } c^2 = ab - 16. \]
+Find the value of $a + c$.
+% Kunci: 4
+
+% === Soal 20 | Topik: aljabar | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+Let $a_1, a_2, a_3, a_4, a_5, a_6, a_7, a_8$ be positive integers such that
+\[ a_1^2 + (2a_2)^2 + (3a_3)^2 + (4a_4)^2 + (5a_5)^2 + (6a_6)^2 + (7a_7)^2 + (8a_8)^2 = 204. \]
+Find the value of $a_1 + a_2 + a_3 + a_4 + a_5 + a_6 + a_7 + a_8$.
+% Kunci: 8
+
+% === Soal 21 | Topik: aljabar | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+Find the value of the positive integer $n$ if
+\[ \frac{1}{\sqrt{4} + \sqrt{5}} + \frac{1}{\sqrt{5} + \sqrt{6}} + \frac{1}{\sqrt{6} + \sqrt{7}} + \cdots + \frac{1}{\sqrt{n} + \sqrt{n+1}} = 10. \]
+% Kunci: 143
+
+% === Soal 22 | Topik: aljabar | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+Let $A$ and $B$ be two positive prime integers such that
+\[ \frac{1}{A} - \frac{1}{B} = \frac{192}{2005^2 - 2004^2}. \]
+Find the value of $B$.
+% Kunci: 211
+
+% === Soal 23 | Topik: geometri | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+In $\triangle ABC$, $AB : AC = 4 : 3$ and $M$ is the midpoint of $BC$. $E$ is a point on $AB$ and $F$ is a point on $AC$ such that $AE : AF = 2 : 1$. It is also given that $EF$ and $AM$ intersect at $G$ with $GF = 72$ cm and $GE = x$ cm. Find the value of $x$.
+
+% \begin{tikzpicture}[scale=1.1]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (4,0);
+% \coordinate (C) at (1.8,2.4);
+% \coordinate (M) at (2.9,1.2);
+% \coordinate (F) at (0.54,0.72);
+% \coordinate (E) at (1.8,0);
+% \coordinate (G) at (1.044,0.432);
+% \draw (A) -- (B) -- (C) -- cycle;
+% \draw (A) -- (M);
+% \draw (E) -- (F);
+% \node[left] at (A) {A};
+% \node[right] at (B) {B};
+% \node[above] at (C) {C};
+% \node[right] at (M) {M};
+% \node[left] at (F) {F};
+% \node[below] at (E) {E};
+% \node[above right] at (G) {G};
+% \end{tikzpicture}
+% images: /uploads/diagrams/73c726fb666e07470c7d4ff728f1ba63.png
+% Kunci: 108
+
+% === Soal 24 | Topik: aljabar | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+It is given that $x = \frac{1}{2 - \sqrt{3}}$. Find the value of
+\[ x^6 - 2\sqrt{3}x^5 - x^4 + x^3 - 4x^2 + 2x - \sqrt{3}. \]
+% Kunci: 2
+
+% === Soal 25 | Topik: geometri | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+Let $a$, $b$ and $c$ be the lengths of the three sides of a triangle. Suppose $a$ and $b$ are the roots of the equation
+\[ x^2 + 4(c + 2) = (c + 4)x, \]
+and the largest angle of the triangle is $x^\circ$. Find the value of $x$.
+% Kunci: 90
+
+% === Soal 26 | Topik: aljabar | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+Find the largest real number $x$ such that
+\[ \frac{x^2 + x - 1 + |x^2 - (x - 1)|}{2} = 35x - 250. \]
+% Kunci: 25
+
+% === Soal 27 | Topik: kombinatorika | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+How many ways can the word MATHEMATICS be partitioned so that each part contains at least one vowel? For example, MA-THE-MATICS, MATHE-MATICS, MATHEM-A-TICS and MATHEMATICS are such partitions.
+% Kunci: 36
+
+% === Soal 28 | Topik: aljabar | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+Consider a sequence of real numbers $\{a_n\}$ defined by
+\[ a_1 = 1 \text{ and } a_{n+1} = \frac{a_n}{1 + na_n} \text{ for } n \ge 1. \]
+Find the value of $\frac{1}{a_{2005}} - 2000000$.
+% Kunci: 9011
+
+% === Soal 29 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+For a positive integer $k$, we write
+\[ (1 + x)(1 + 2x)(1 + 3x) \cdots (1 + kx) = a_0 + a_1x + a_2x^2 + \cdots + a_kx^k, \]
+where $a_0, a_1, \dots, a_k$ are the coefficients of the polynomial. Find the smallest possible value of $k$ if $a_0 + a_1 + a_2 + \cdots + a_{k-1}$ is divisible by $2005$.
+% Kunci: 401
+
+% === Soal 30 | Topik: aljabar | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+Find the largest positive number $x$ such that
+\[ (2x^3 - x^2 - x + 1)^{1 + \frac{1}{2x+1}} = 1. \]
+% Kunci: 1
+
+% === Soal 31 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+How many ordered pairs of integers $(x, y)$ satisfy the equation
+\[ x^2 + y^2 = 2(x + y) + xy? \]
+% Kunci: 6
+
+% === Soal 32 | Topik: aljabar | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+Find the number of ordered $7$-tuples of positive integers $(a_1, a_2, a_3, a_4, a_5, a_6, a_7)$ that have both of the following properties:
+\begin{itemize}
+\item[(i)] $a_n + a_{n+1} = a_{n+2}$ for $1 \le n \le 5$, and
+\item[(ii)] $a_6 = 2005$.
+\end{itemize}
+% Kunci: 133
+
+% === Soal 33 | Topik: aljabar | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+Let $n$ be a positive integer such that one of the roots of the quadratic equation
+\[ 4x^2 - (4\sqrt{3} + 4)x + \sqrt{3}n - 24 = 0 \]
+is an integer. Find the value of $n$.
+% Kunci: 12
+
+% === Soal 34 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+Consider the simultaneous equations
+\[ \left\{ \begin{aligned} xy + xz &= 255 \\ xz - yz &= 224. \end{aligned} \right. \]
+Find the number of ordered triples of positive integers $(x, y, z)$ that satisfy the above system of equations.
+% Kunci: 2
+
+% === Soal 35 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2005 | Tipe: fillinblank ===
+Find the total number of positive four-digit integers $N$ satisfying both of the following properties:
+\begin{itemize}
+\item[(i)] $N$ is divisible by $7$, and
+\item[(ii)] when the first and last digits of $N$ are interchanged, the resulting positive integer is also divisible by $7$. (Note that the resulting integer need not be a four-digit number.)
+\end{itemize}
+% Kunci: 210

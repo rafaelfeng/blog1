@@ -1,0 +1,26 @@
+% === Soal 10 | Topik: geometri | Sumber: SMO Senior Round 1 2009 | Tipe: mcq ===
+Let $ABCD$ be a quadrilateral inscribed in a circle with diameter $AC$, and let $E$ be the foot of perpendicular from $D$ onto $AB$, as shown in the figure below. If $AD = DC$ and the area of quadrilateral $ABCD$ is 24 cm$^2$, find the length of $DE$ in cm.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9]
+% \tkzDefPoint(-3,0){A}
+% \tkzDefPoint(3,0){C}
+% \tkzDefPoint(0.52,2.95){D}
+% \tkzDefPoint(1.72,-2.46){B}
+% \tkzDefPointBy[projection=onto A--B](D) \tkzGetPoint{E}
+% \tkzDefPoint(0,0){O}
+% \tkzDrawCircle(O,A)
+% \tkzDrawSegments(A,B B,C C,D D,A A,C D,E)
+% \tkzLabelPoint[left](A){$A$}
+% \tkzLabelPoint[right](C){$C$}
+% \tkzLabelPoint[above](D){$D$}
+% \tkzLabelPoint[below right](B){$B$}
+% \tkzLabelPoint[below left](E){$E$}
+% \end{tikzpicture}
+(A) $3\sqrt{2}$
+(B) $2\sqrt{6}$
+(C) $2\sqrt{7}$
+(D) $4\sqrt{2}$
+(E) $6$
+% images: /uploads/diagrams/6a455331a872fcdf547837c392f30c2f.png
+% Kunci: B

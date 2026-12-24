@@ -1,0 +1,45 @@
+% ---
+% id: smo-senior-round-1-2012-round-1-4
+% status: tinjau
+% sumber:
+%   label: SMO Senior Round 1 2012 Round 1/4
+%   kompetisi: SMO Senior Round 1
+%   tahun: 2012
+%   jenjang: SMA
+%   babak: Round 1
+%   nomor: '4'
+%   negara: Singapore
+%   bidang: ge
+%   atribusi: SMO Senior Round 1 2012 Round 1
+%   asal: masuk/2026-12-24-smo-senior-round-1-2012-round-1-2nsa/SMO_2012_Senior_Section_(First_Round).txt
+%   ditambahkan: '2026-12-24'
+% klasifikasi:
+%   bahasa: en
+% jawaban: C
+% asli: content/bank/masuk/2026-12-24-smo-senior-round-1-2012-round-1-2nsa/asli/smo-senior-round-1-2012-round-1-4.txt
+% ---
+\begin{problem}
+Let $O$ be the center of the inscribed circle of triangle $\triangle ABC$ and $D$ be the point on $AC$ with $OD \perp AC$. If $AB = 10$, $AC = 9$, $BC = 11$, find $CD$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\coordinate (B) at (0,0);
+\coordinate (C) at (11,0);
+\coordinate (A) at (6.36,7.71);
+\coordinate (O) at (6,2.83);
+\coordinate (D) at (8.42,4.29);
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\draw (O) circle (2.83);
+\draw (O) -- (D);
+\fill (O) circle (2pt);
+\fill (D) circle (2pt);
+\node[above] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[left] at (O) {$O$};
+\node[right] at (D) {$D$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$4$}{$4.5$}{$5$}{$5.5$}{$6$}
+\end{problem}

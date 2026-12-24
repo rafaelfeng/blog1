@@ -1,0 +1,36 @@
+% === Soal 7 | Topik: geometri | Sumber: SMO Senior Round 1 2013 | Tipe: mcq ===
+$ABCD$ is a trapezium inscribed in a circle centred at $O$. It is given that $AB \parallel CD$, $\angle COD = 3\angle AOB$, and $\dfrac{AB}{CD} = \dfrac{2}{5}$.
+
+% \usetikzlibrary{lindenmayersystems}
+% \begin{tikzpicture}[scale=1.0]
+% \coordinate (O) at (0,0.3);
+% \coordinate (A) at (-0.9,2.6);
+% \coordinate (B) at (0.9,2.6);
+% \coordinate (D) at (-2.25,-0.7);
+% \coordinate (C) at (2.25,-0.7);
+% \draw[thick] (O) circle (2.6);
+% \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw (O) -- (A);
+% \draw (O) -- (B);
+% \draw (O) -- (C);
+% \draw (O) -- (D);
+% \draw (O) ++(100:0.5) arc (100:80:0.5);
+% \draw (O) ++(195:0.55) arc (195:345:0.55);
+% \node[above left] at (A) {$A$};
+% \node[above right] at (B) {$B$};
+% \node[below right] at (C) {$C$};
+% \node[below left] at (D) {$D$};
+% \node[right] at (O) {$O$};
+% \end{tikzpicture}
+
+Find the ratio
+\[
+\frac{\text{area of } \triangle BOC}{\text{area of } \triangle AOB}.
+\]
+(A) $\dfrac{3}{2}$;
+(B) $\dfrac{7}{4}$;
+(C) $\dfrac{\sqrt{3}}{\sqrt{2}}$;
+(D) $\dfrac{\sqrt{5}}{2}$;
+(E) $\dfrac{\sqrt{7}}{\sqrt{2}}$.
+% images: /uploads/diagrams/8a8e42963bce4a561ad719813a92750f.png
+% Kunci: A

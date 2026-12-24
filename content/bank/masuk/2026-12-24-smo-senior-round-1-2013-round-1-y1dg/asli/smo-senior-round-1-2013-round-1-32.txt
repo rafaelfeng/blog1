@@ -1,0 +1,14 @@
+% === Soal 32 | Topik: aljabar | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+Given an equilateral triangle of side $10$, divide each side into three equal parts, construct an equilateral triangle on the middle part, and then delete the middle part. Repeat this step for each side of the resulting polygon. Find $S^2$, where $S$ is the area of region obtained by repeating this procedure infinitely many times.
+
+% \usetikzlibrary{lindenmayersystems}
+% \begin{tikzpicture}[scale=0.62]
+% \foreach \o in {0,...,5} {
+%   \pgfmathsetmacro{\st}{1.5/(3^\o)}
+%   \begin{scope}[xshift=\o*3.1cm]
+%   \draw [l-system={Koch snowflake, axiom=F++F++F, order=\o, step=\st cm, angle=60}] lindenmayer system -- cycle;
+%   \node at (0.75,0.5) {\o};
+%   \end{scope}
+% }
+% \end{tikzpicture}
+% Kunci: 4800

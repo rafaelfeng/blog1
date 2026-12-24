@@ -1,0 +1,259 @@
+% Judul  : SMO 2021 Senior Section (Round 1)
+% Bundle : Singapore / Senior Round 1
+% Set ID : smo-2021-senior-section-round-1-mr4pxc
+% Desk   : SMO: Singapore Mathematical Olympiad, diselenggarakan Singapore Mathematical Society. Bagian Senior, babak 1.
+% Item   : 25
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: SMO Senior Round 1 2021 | Tipe: mcq ===
+Let $p$ be a real number such that the equation $x^2 - 10x = p$ has no real solution. Which of the following is true?
+(A) $0 < p < 25$
+(B) $p = 25$
+(C) $p > 25$
+(D) $p < -25$
+(E) $-25 < p < 0$
+% Kunci: D
+
+% === Soal 2 | Topik: aljabar | Sumber: SMO Senior Round 1 2021 | Tipe: mcq ===
+Which of the following is the largest?
+(A) $\tan 50^\circ + \sin 50^\circ$
+(B) $\tan 50^\circ + \cos 50^\circ$
+(C) $\sin 50^\circ + \cos 50^\circ$
+(D) $\tan 50^\circ + \sin^2 50^\circ$
+(E) $\sin^2 50^\circ + \cos^2 50^\circ$
+% Kunci: A
+
+% === Soal 3 | Topik: aljabar | Sumber: SMO Senior Round 1 2021 | Tipe: mcq ===
+Find the value of $2021^{(\log_{2021} 2020)(\log_{2020} 2019)(\log_{2019} 2018)}$.
+(A) $2018$
+(B) $2019$
+(C) $2020$
+(D) $2021$
+(E) None of the above
+% Kunci: A
+
+% === Soal 4 | Topik: aljabar | Sumber: SMO Senior Round 1 2021 | Tipe: mcq ===
+Suppose $\sin \theta = \dfrac{n - 3}{n + 5}$ and $\cos \theta = \dfrac{4 - 2n}{n + 5}$ for some integer $n$. Find the maximum value of $160 \tan^2 \theta$.
+(A) $80$
+(B) $90$
+(C) $100$
+(D) $120$
+(E) None of the above
+% Kunci: B
+
+% === Soal 5 | Topik: aljabar | Sumber: SMO Senior Round 1 2021 | Tipe: mcq ===
+Select all the inequalities which hold for all real values of $x$ and $y$.
+\begin{itemize}
+\item[(i)] $x \le x^2 + y^2$
+\item[(ii)] $xy \le x^2 + y^2$
+\item[(iii)] $x - y \le x^2 + y^2$
+\item[(iv)] $y + xy \le x^2 + y^2$
+\item[(v)] $x + y - 1 \le x^2 + y^2$
+\end{itemize}
+(A) (i)
+(B) (i) \& (iii)
+(C) (iii) \& (iv)
+(D) (ii)
+(E) (ii) \& (v)
+% Kunci: E
+
+% === Soal 6 | Topik: aljabar | Sumber: SMO Senior Round 1 2021 | Tipe: fillinblank ===
+Let $x$ be the integer such that $x = 5^{\sqrt{2 + 4\log_6 5}}$. Determine the value of $x$.
+% Kunci: 45
+
+% === Soal 7 | Topik: aljabar | Sumber: SMO Senior Round 1 2021 | Tipe: fillinblank ===
+If $\cos A - \cos B = \dfrac{1}{2}$ and $\sin A - \sin B = -\dfrac{1}{4}$, find the value of $100\sin(A + B)$.
+% Kunci: 80
+
+% === Soal 8 | Topik: aljabar | Sumber: SMO Senior Round 1 2021 | Tipe: fillinblank ===
+Find the constant in the expansion of $\left(\sqrt[3]{x} + \dfrac{1}{\sqrt{x}}\right)^6 \left(\sqrt{x} + \dfrac{1}{x}\right)^{10}$.
+% Kunci: 2400
+
+% === Soal 9 | Topik: aljabar | Sumber: SMO Senior Round 1 2021 | Tipe: fillinblank ===
+A quadratic polynomial $P(x) = ax^2 + bx + c$, where $a \ne 0$, has the following properties:
+$$P(n) = \frac{1}{n^2} \text{ for all } n = -1, 2, 3.$$
+Determine the smallest positive value of $k$, where $k \ne 2, 3$, such that $P(k) = \dfrac{1}{k^2}$.
+% Kunci: 6
+
+% === Soal 10 | Topik: geometri | Sumber: SMO Senior Round 1 2021 | Tipe: fillinblank ===
+The figure below shows a triangle $ABC$ such that $AD$ and $BE$ are altitudes to the sides $BC$ and $CA$ respectively. The lines $AD$ and $BE$ intersect at $H$. Determine the area (in cm$^2$) of the triangle $ABC$ if $AH = 50$ cm, $DH = 18$ cm and $BH = EH$.
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (B) at (0,0);
+% \coordinate (C) at (4,0);
+% \coordinate (D) at (1.2,0);
+% \coordinate (A) at (1.2,3.5);
+% \coordinate (E) at (2.44,1.95);
+% \coordinate (H) at (1.2,0.96);
+% \draw[thick] (A) -- (B) -- (C) -- cycle;
+% \draw[thick] (A) -- (D);
+% \draw[thick] (B) -- (E);
+% \node[above] at (A) {$A$};
+% \node[left] at (B) {$B$};
+% \node[right] at (C) {$C$};
+% \node[below] at (D) {$D$};
+% \node[right] at (E) {$E$};
+% \node[right] at (H) {$H$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/315c7894a0f0f04479361fc4a6f0db08.png
+% Kunci: 2550
+
+% === Soal 11 | Topik: geometri | Sumber: SMO Senior Round 1 2021 | Tipe: fillinblank ===
+In the figure below, $\angle GCB = \angle ACE = \angle DFE = 90^\circ$, and $\angle GBC = \angle EAC = \angle EDF = \theta^\circ$. Also, $GB = 6$ cm, $AE = 10$ cm and $DE = 8$ cm. Let $S$ denote the sum of the areas of the triangles $ABC$ and $CDE$. Find the maximum possible value of $S$ (in cm$^2$).
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (A) at (0,3);
+% \coordinate (C) at (0,0);
+% \coordinate (B) at (-2,0);
+% \coordinate (E) at (3,0);
+% \coordinate (G) at (0,1.5);
+% \coordinate (F) at (1,0);
+% \coordinate (D) at (1,-2);
+% \draw[thick] (A) -- (B);
+% \draw[thick] (B) -- (E);
+% \draw[thick] (A) -- (C);
+% \draw[thick] (A) -- (E);
+% \draw[thick] (B) -- (G);
+% \draw[thick] (C) -- (D);
+% \draw[thick] (E) -- (D);
+% \draw[thick] (F) -- (D);
+% \node[above] at (A) {$A$};
+% \node[below left] at (B) {$B$};
+% \node[below left] at (C) {$C$};
+% \node[right] at (G) {$G$};
+% \node[above] at (F) {$F$};
+% \node[right] at (E) {$E$};
+% \node[below] at (D) {$D$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/dd1047577e339edda63cede58a4aeb91.png
+% Kunci: 40
+
+% === Soal 12 | Topik: aljabar | Sumber: SMO Senior Round 1 2021 | Tipe: fillinblank ===
+Find the sum of all the solutions to the equation
+$$\sqrt[3]{x - 110} - \sqrt[3]{x - 381} = 1.$$
+% Kunci: 491
+
+% === Soal 13 | Topik: aljabar | Sumber: SMO Senior Round 1 2021 | Tipe: fillinblank ===
+If $f(x) = \left(2x + 4 + \dfrac{x - 2}{x + 3}\right)^2$, where $-2 \le x \le 2$, find the maximum value of $f(x)$.
+% Kunci: 64
+
+% === Soal 14 | Topik: geometri | Sumber: SMO Senior Round 1 2021 | Tipe: fillinblank ===
+Given that
+$$D = \sqrt{\sqrt{x^2 + (y - 1)^2} + \sqrt{(x - 1)^2 + y^2}}$$
+for real values of $x$ and $y$, find the minimum value of $D^8$.
+% Kunci: 4
+
+% === Soal 15 | Topik: aljabar | Sumber: SMO Senior Round 1 2021 | Tipe: fillinblank ===
+Find the minimum value of $\dfrac{8}{\sin 2\theta} + 12\tan \theta$, where $0 < \theta < \dfrac{\pi}{2}$.
+% Kunci: 16
+
+% === Soal 16 | Topik: aljabar | Sumber: SMO Senior Round 1 2021 | Tipe: fillinblank ===
+Determine the largest angle $\theta$ (in degree), where $0^\circ \le \theta \le 360^\circ$, such that
+$$\sin(\theta + 18^\circ) + \sin(\theta + 162^\circ) + \sin(\theta + 234^\circ) + \sin(\theta + 306^\circ) = 1 + \cos(\theta + 60^\circ) + \cos(\theta + 300^\circ).$$
+% Kunci: 240
+
+% === Soal 17 | Topik: geometri | Sumber: SMO Senior Round 1 2021 | Tipe: fillinblank ===
+Let $O$ be the circumcentre of the triangle $ABC$ and that $\angle ABC = 30^\circ$. Let $D$ be a point on the side $BC$ such that the length of $AD$ is the same as the radius of the circle. Determine the value of $\angle ADO$ (in degree) if $\angle OAB = 10^\circ$.
+
+% \begin{tikzpicture}[scale=1.0]
+% \coordinate (O) at (0,0);
+% \draw[thick] (O) circle (2);
+% \coordinate (A) at (-1.908,-0.6);
+% \coordinate (B) at (1.908,-0.6);
+% \coordinate (C) at (-1.286,1.532);
+% \coordinate (D) at (0.518,1.932);
+% \draw[thick] (A) -- (B);
+% \draw[thick] (A) -- (C);
+% \draw[thick] (A) -- (D);
+% \draw[thick] (C) -- (D);
+% \draw[thick] (D) -- (B);
+% \draw[thick] (A) -- (O);
+% \fill (O) circle (1.5pt);
+% \node[left] at (A) {$A$};
+% \node[right] at (B) {$B$};
+% \node[above left] at (C) {$C$};
+% \node[above right] at (D) {$D$};
+% \node[below right] at (O) {$O$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/fe00fcbfc2459aca51bd88274f280e4d.png
+% Kunci: 70
+
+% === Soal 18 | Topik: aljabar | Sumber: SMO Senior Round 1 2021 | Tipe: fillinblank ===
+A function $f$ satisfies $f(x)f(x + 1) = x^2 + 3x$ for all real numbers $x$. If $f(1) + f(2) = \dfrac{25}{6}$ and $0 < f(1) < 2$, determine the value of $11 \times f(10)$.
+% Kunci: 120
+
+% === Soal 19 | Topik: aljabar | Sumber: SMO Senior Round 1 2021 | Tipe: fillinblank ===
+Find the value of
+$$\frac{1}{\sin^2 0.5^\circ} - \tan^2 0.5^\circ + \frac{1}{\sin^2 1.5^\circ} - \tan^2 1.5^\circ + \frac{1}{\sin^2 2.5^\circ} - \tan^2 2.5^\circ + \cdots + \frac{1}{\sin^2 179.5^\circ} - \tan^2 179.5^\circ.$$
+% Kunci: 180
+
+% === Soal 20 | Topik: aljabar | Sumber: SMO Senior Round 1 2021 | Tipe: fillinblank ===
+Let $a_1, a_2, a_3$ be three distinct integers where $1000 > a_1 > a_2 > a_3 > 0$. Suppose there exist real numbers $x, y, z$ such that
+\begin{align*}
+(a_1 - a_2)y + (a_1 - a_3)z &= a_1 + a_2 + a_3 \\
+(a_1 - a_2)x + (a_2 - a_3)z &= a_1 + a_2 + a_3 \\
+(a_1 - a_3)x + (a_2 - a_3)y &= a_1 + a_2 + a_3.
+\end{align*}
+Find the largest possible value of $x + y + z$.
+% Kunci: 2994
+
+% === Soal 21 | Topik: geometri | Sumber: SMO Senior Round 1 2021 | Tipe: fillinblank ===
+The figure below shows a circle centred at $O$ with radius 555 cm. If $OA = OB$ and $\dfrac{RA}{AS} + \dfrac{RB}{BT} = \dfrac{13}{6}$, find $OA$ (in cm).
+
+% \begin{tikzpicture}[scale=1.1]
+% \coordinate (O) at (0,0);
+% \draw[thick] (O) circle (2);
+% \coordinate (Q) at (-2,0);
+% \coordinate (P) at (2,0);
+% \coordinate (A) at (-0.7,0);
+% \coordinate (B) at (0.7,0);
+% \coordinate (R) at (0.5,1.936);
+% \coordinate (S) at (-1.512,-1.31);
+% \coordinate (T) at (0.885,-1.793);
+% \draw[thick] (Q) -- (P);
+% \draw[thick] (R) -- (S);
+% \draw[thick] (R) -- (T);
+% \fill (O) circle (1.5pt);
+% \node[left] at (Q) {$Q$};
+% \node[right] at (P) {$P$};
+% \node[above left] at (A) {$A$};
+% \node[above right] at (B) {$B$};
+% \node[above] at (R) {$R$};
+% \node[below left] at (S) {$S$};
+% \node[below right] at (T) {$T$};
+% \node[below] at (O) {$O$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/b514da6a6d20c61d063e40e1dee373ec.png
+% Kunci: 111
+
+% === Soal 22 | Topik: aljabar | Sumber: SMO Senior Round 1 2021 | Tipe: fillinblank ===
+Find the number of real solutions $(x, y)$ of the system of equations
+\begin{align*}
+x^3 + y^3 + y^2 &= 0, \\
+x^2 + x^2y + xy^2 &= 0.
+\end{align*}
+% Kunci: 3
+
+% === Soal 23 | Topik: kombinatorika | Sumber: SMO Senior Round 1 2021 | Tipe: fillinblank ===
+The following $3 \times 5$ rectangle consists of 15 $1 \times 1$ squares. Determine the number of ways in which 9 out of the 15 squares are to be coloured in black such that every row and every column has an odd number of black squares.
+
+% \begin{tikzpicture}[scale=0.7]
+% \draw[thick] (0,0) grid (5,3);
+% \end{tikzpicture}
+% images: /uploads/diagrams/b5864127c3074faf66f313f18115e298.png
+% Kunci: 60
+
+% === Soal 24 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2021 | Tipe: fillinblank ===
+Let $n$ be a positive integer such that
+$$\frac{2021n}{2021 + n}$$
+is also a positive integer. Determine the smallest possible value of $n$.
+% Kunci: 188
+
+% === Soal 25 | Topik: kombinatorika | Sumber: SMO Senior Round 1 2021 | Tipe: fillinblank ===
+Determine the number of 5-digit numbers with the following properties:
+\begin{itemize}
+\item[(i)] All the digits are non-zero;
+\item[(ii)] The digits can be repeated;
+\item[(iii)] The difference between consecutive digits is exactly 1.
+\end{itemize}
+% Kunci: 106

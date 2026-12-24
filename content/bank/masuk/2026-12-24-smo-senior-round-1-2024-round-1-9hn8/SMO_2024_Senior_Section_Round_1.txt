@@ -1,0 +1,257 @@
+% Judul  : SMO 2024 Senior Section Round 1
+% Bundle : Singapore / Senior Round 1
+% Set ID : smo-2024-senior-section-round-1-iyrlrk
+% Desk   : SMO: Singapore Mathematical Olympiad, diselenggarakan Singapore Mathematical Society. Bagian Senior, babak 1.
+% Item   : 25
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: SMO Senior Round 1 2024 | Tipe: mcq ===
+Find the largest positive integer $A$ such that $2^x + \dfrac{2025}{2^x} - A > 0$ for all real number $x$.
+(A) $59$
+(B) $69$
+(C) $79$
+(D) $89$
+(E) $99$
+% Kunci: D
+
+% === Soal 2 | Topik: aljabar | Sumber: SMO Senior Round 1 2024 | Tipe: mcq ===
+If $x = \dfrac{1}{\log_{\frac{2024}{2023}} 7} + \dfrac{1}{\log_{\frac{2023}{2022}} 7} + \dfrac{1}{\log_{\frac{2022}{2021}} 7}$, find $7^x$.
+(A) $\dfrac{2021}{2024}$
+(B) $\dfrac{2024}{2021}$
+(C) $\dfrac{2022}{2024}$
+(D) $\dfrac{2024}{2022}$
+(E) $2024$
+% Kunci: B
+
+% === Soal 3 | Topik: aljabar | Sumber: SMO Senior Round 1 2024 | Tipe: mcq ===
+Simplify $\dfrac{2024}{\sqrt{4+\sqrt{12}}} + \dfrac{2024}{\sqrt{4-\sqrt{12}}}$.
+(A) $1012$
+(B) $1012\sqrt{3}$
+(C) $2024$
+(D) $2024\sqrt{3}$
+(E) $1012 + 1012\sqrt{3}$
+% Kunci: D
+
+% === Soal 4 | Topik: aljabar | Sumber: SMO Senior Round 1 2024 | Tipe: mcq ===
+Suppose $x^{\frac{1}{3}} + 12 = y^{\frac{1}{3}}$ for some real numbers $x$ and $y$. Find the minimum possible value of $y - x$.
+(A) $432$
+(B) $532$
+(C) $632$
+(D) $732$
+(E) None of the above
+% Kunci: A
+
+% === Soal 5 | Topik: aljabar | Sumber: SMO Senior Round 1 2024 | Tipe: mcq ===
+Find the largest possible value of $\dfrac{\sqrt{2}\cos(2x)}{\sin(x) + \cos(x)}$.
+(A) $\dfrac{1}{2}$
+(B) $1$
+(C) $\dfrac{3}{2}$
+(D) $2$
+(E) $\dfrac{5}{2}$
+% Kunci: D
+
+% === Soal 6 | Topik: aljabar | Sumber: SMO Senior Round 1 2024 | Tipe: fillinblank ===
+If $\sqrt{x + \sqrt{x}} + \sqrt{x - \sqrt{x}} = 4$, find the value of $15x$.
+% Kunci: 64
+
+% === Soal 7 | Topik: geometri | Sumber: SMO Senior Round 1 2024 | Tipe: fillinblank ===
+Find the smallest positive integer $K$ such that
+\[ x^2 - 200x + y^2 = 0 \text{ and } x + y \le K. \]
+% Kunci: 242
+
+% === Soal 8 | Topik: aljabar | Sumber: SMO Senior Round 1 2024 | Tipe: fillinblank ===
+Given that $\dfrac{\cos(x)}{\sin(3x)} - \dfrac{\sin(x)}{\cos(3x)} - 2 \cdot \dfrac{\sin(4x)}{\cos(6x)} = 2024$. Find the value of $\dfrac{\cos(10x)}{\sin(12x)}$.
+% Kunci: 506
+
+% === Soal 9 | Topik: aljabar | Sumber: SMO Senior Round 1 2024 | Tipe: fillinblank ===
+Find the smallest positive integer $k$ such that the coefficient of $x^k$ in the expansion of $\left(5x^3 + \dfrac{1}{\sqrt{x}}\right)^{2024}$ is not zero.
+% Kunci: 3
+
+% === Soal 10 | Topik: aljabar | Sumber: SMO Senior Round 1 2024 | Tipe: fillinblank ===
+Let
+\[ P = (2024^2 + 1)\left(2024^{2^2} + 1\right)\left(2024^{2^3} + 1\right) \cdots \left(2024^{2^{10}} + 1\right) \times 2025 + \frac{1}{2023}. \]
+Find the smallest positive integer $N$ such that $N > \log_{2024} P$.
+% Kunci: 2048
+
+% === Soal 11 | Topik: geometri | Sumber: SMO Senior Round 1 2024 | Tipe: fillinblank ===
+Let $\triangle ABC$ be a triangle with area 1000. Let $M$ and $N$ be points on $AB$ and $AC$ respectively such that
+\[ AM : MB = 3 : 2 \text{ and } AN : NC = 7 : 3. \]
+Let $X$ and $Y$ be the midpoints of $BN$ and $CM$ respectively. Find the area of $\triangle AXY$.
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (A) at (3,5);
+% \coordinate (B) at (0,0);
+% \coordinate (C) at (6,0);
+% \coordinate (M) at (1.2,2);
+% \coordinate (N) at (5.1,1.5);
+% \coordinate (X) at (2.55,0.75);
+% \coordinate (Y) at (3.6,1);
+% \draw (A) -- (B) -- (C) -- cycle;
+% \draw (B) -- (N);
+% \draw (C) -- (M);
+% \draw (A) -- (X);
+% \draw (A) -- (Y);
+% \node[above] at (A) {A};
+% \node[below left] at (B) {B};
+% \node[below right] at (C) {C};
+% \node[left] at (M) {M};
+% \node[right] at (N) {N};
+% \node[below left] at (X) {X};
+% \node[below right] at (Y) {Y};
+% \end{tikzpicture}
+% images: /uploads/diagrams/e06557ed90d556ec64d746d2d177c633.png
+% Kunci: 145
+
+% === Soal 12 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2024 | Tipe: fillinblank ===
+Find the largest positive integer $n \le 10000$ such that $1 + 2024n^2$ is a perfect square.
+% Kunci: 8099
+
+% === Soal 13 | Topik: geometri | Sumber: SMO Senior Round 1 2024 | Tipe: fillinblank ===
+In a tetrahedron $SABC$, the faces $SBC$ and $ABC$ are perpendicular to each other. The angles $\angle ASB$, $\angle BSC$, $\angle ASC$ are all $60^\circ$, and $SB = SC = 4$. Find the square of the volume of the tetrahedron.
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (S) at (3,4.5);
+% \coordinate (A) at (0.8,1);
+% \coordinate (C) at (5.5,1);
+% \coordinate (B) at (2.5,-0.5);
+% \draw (S) -- (A);
+% \draw (S) -- (B);
+% \draw (S) -- (C);
+% \draw (A) -- (B);
+% \draw (B) -- (C);
+% \draw[dotted] (A) -- (C);
+% \node[above] at (S) {S};
+% \node[left] at (A) {A};
+% \node[right] at (C) {C};
+% \node[below] at (B) {B};
+% \end{tikzpicture}
+% images: /uploads/diagrams/4fa42dc245ea8559e7d5491577af9512.png
+% Kunci: 128
+
+% === Soal 14 | Topik: aljabar | Sumber: SMO Senior Round 1 2024 | Tipe: fillinblank ===
+Let $a, b, c$ be the three real roots of the cubic equation
+\[ 2x^3 - 4x^2 - 21x - 8 = 0 \]
+Given that
+\[ S = \frac{1}{ab + c - 1} + \frac{1}{bc + a - 1} + \frac{1}{ca + b - 1} \]
+is a rational number that can be expressed as a fraction in the lowest form $\frac{m}{n}$, find the value of $m^2 + n^2$.
+% Kunci: 965
+
+% === Soal 15 | Topik: aljabar | Sumber: SMO Senior Round 1 2024 | Tipe: fillinblank ===
+Consider the equation
+\[ \frac{\sqrt{3}-1}{\sin x} + \frac{\sqrt{3}+1}{\cos x} = 4\sqrt{2}. \]
+For the range $0 < x < \pi/2$, the sum of the solutions of the equation can be expressed in the form $\frac{m\pi}{n}$, where $\frac{m}{n}$ is a fraction in the lowest form. Find $m + n$.
+% Kunci: 25
+
+% === Soal 16 | Topik: geometri | Sumber: SMO Senior Round 1 2024 | Tipe: fillinblank ===
+An engineer constructs a circle with centre $O$ and diamater $CD$ on level ground, and builds a vertical tower of height 20 at the centre. $B$ is another point on the circumference and $P$ is on $CD$ produced such that $PB$ is a secant line of the circle. Given that $PB = 33$, $PC = 77$, and $CD = 74$, find the minimum possible distance of any point on $PB$ to the top of the tower.
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (O) at (0,0);
+% \coordinate (C) at (-2,0);
+% \coordinate (D) at (2,0);
+% \coordinate (P) at (2.7,0);
+% \coordinate (B) at (1,1.73);
+% \draw (O) circle (2);
+% \draw (C) -- (P);
+% \draw (B) -- (P);
+% \fill (O) circle (2.5pt);
+% \node[above] at (O) {O};
+% \node[below left] at (C) {C};
+% \node[below] at (D) {D};
+% \node[right] at (P) {P};
+% \node[above right] at (B) {B};
+% \end{tikzpicture}
+% images: /uploads/diagrams/27f995c3b13eeb87e0091077ce59befe.png
+% Kunci: 40
+
+% === Soal 17 | Topik: geometri | Sumber: SMO Senior Round 1 2024 | Tipe: fillinblank ===
+$P$ is a common point of tangency of two circles. $BA$ is a chord of the larger circle which is tangent to the smaller circle at a point $C$. $PB$ and $PA$ intersect the smaller circle at points $E$ and $D$ respectively. If $BA = 15$, $PE = 2$, and $PD = 3$, find the length $CA$.
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (P) at (-1,2);
+% \draw (0.5,0) circle (2.5);
+% \draw (-0.4,1.2) circle (1);
+% \draw (-1.99,0.2) -- (2.99,0.2);
+% \draw (P) -- (-1.99,0.2);
+% \draw (P) -- (2.99,0.2);
+% \fill (P) circle (2.5pt);
+% \fill (-0.4,0.2) circle (2.5pt);
+% \node[above left] at (P) {P};
+% \node[below left] at (-1.99,0.2) {B};
+% \node[right] at (2.99,0.2) {A};
+% \node[below] at (-0.4,0.2) {C};
+% \node[left] at (-1.397,1.278) {E};
+% \node[right] at (0.597,1.28) {D};
+% \end{tikzpicture}
+% images: /uploads/diagrams/e3cf212676851ed6dc6447bbaf76cfd1.png
+% Kunci: 9
+
+% === Soal 18 | Topik: kombinatorika | Sumber: SMO Senior Round 1 2024 | Tipe: fillinblank ===
+On each face of a cube, an integer greater than 2 is written. Each vertex of the cube is the intersection of three unique faces, and each edge is the intersection of two unique faces. Assign to each vertex the product of the numbers written on the faces intersecting the vertex, and assign to each edge the product of the numbers written on the faces intersecting the edge. The sum of the numbers assigned to the eight vertices is equal to 2024. Find the maximum possible value of an edge.
+% Kunci: 160
+
+% === Soal 19 | Topik: aljabar | Sumber: SMO Senior Round 1 2024 | Tipe: fillinblank ===
+Find the sum of the squares of each of the roots of the equation
+\[ x^2 - 4\lfloor x \rfloor - 12 = 0, \]
+where $\lfloor x \rfloor$ denotes the greatest integer less than or equal to $x$.
+% Kunci: 72
+
+% === Soal 20 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2024 | Tipe: fillinblank ===
+Calculate the remainder when $1901^{2024}$ is divided by 1216.
+% Kunci: 609
+
+% === Soal 21 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2024 | Tipe: fillinblank ===
+Let $P(x) = a_0 + a_1x + a_2x^2 + \dots + a_nx^n$ be a polynomial with non-negative integer coefficients satisfying $0 \le a_i \le 17$ for all $i$. If $P(18) = 367616$, find the value of $P(3)$.
+% Kunci: 521
+
+% === Soal 22 | Topik: aljabar | Sumber: SMO Senior Round 1 2024 | Tipe: fillinblank ===
+Evaluate the sum
+\[ \frac{2}{1 + \tan\left(\frac{\pi}{260}\right)} + \frac{2}{1 + \tan\left(\frac{2\pi}{260}\right)} + \frac{2}{1 + \tan\left(\frac{3\pi}{260}\right)} + \cdots + \frac{2}{1 + \tan\left(\frac{129\pi}{260}\right)}. \]
+% Kunci: 129
+
+% === Soal 23 | Topik: geometri | Sumber: SMO Senior Round 1 2024 | Tipe: fillinblank ===
+An equilateral triangle $ABC$ is inscribed in a circle and $P$ is a point on the minor arc $BC$. Point $D$ is the intersection of $AP$ and $BC$.
+
+% \begin{tikzpicture}[scale=1.1]
+% \coordinate (A) at (0,2);
+% \coordinate (B) at (-1.73,-1);
+% \coordinate (C) at (1.73,-1);
+% \coordinate (P) at (-0.5,-1.936);
+% \coordinate (D) at (-0.381,-1);
+% \draw (0,0) circle (2);
+% \draw (A) -- (B) -- (C) -- cycle;
+% \draw (A) -- (P);
+% \draw (B) -- (P);
+% \draw (C) -- (P);
+% \node[above] at (A) {A};
+% \node[left] at (B) {B};
+% \node[right] at (C) {C};
+% \node[below left] at (P) {P};
+% \node[above left] at (D) {D};
+% \end{tikzpicture}
+
+Suppose that $BP = 5$, $CP = 20$. Find the length of $AD$.
+% images: /uploads/diagrams/c3403f97af40eb77d167330a44d307eb.png
+% Kunci: 21
+
+% === Soal 24 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2024 | Tipe: fillinblank ===
+Find the number of positive integers $x < 9000$ such that $x^3 + 95$ is divisible by 96.
+% Kunci: 94
+
+% === Soal 25 | Topik: geometri | Sumber: SMO Senior Round 1 2024 | Tipe: fillinblank ===
+A scalene triangle $\triangle ABC$ has sides $AB = 7$, $AC = 12$, and $BC = 13$. Write $\tan \frac{A-B}{2} \tan \frac{C}{2}$ as a fraction $\frac{m}{n}$ in its lowest form and find $m + n$.
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (B) at (0,0);
+% \coordinate (C) at (5.2,0);
+% \coordinate (A) at (1.138,2.558);
+% \draw (A) -- (B) -- (C) -- cycle;
+% \node[above] at (A) {A};
+% \node[below left] at (B) {B};
+% \node[right] at (C) {C};
+% \node[left] at (0.57,1.28) {7};
+% \node[above right] at (3.17,1.28) {12};
+% \node[below] at (2.6,0) {13};
+% \end{tikzpicture}
+% images: /uploads/diagrams/f1cdda3f9489d134ccd2542c39c2a665.png
+% Kunci: 26

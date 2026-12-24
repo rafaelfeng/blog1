@@ -1,0 +1,53 @@
+% ---
+% id: smo-senior-round-1-2013-round-1-10
+% status: tinjau
+% sumber:
+%   label: SMO Senior Round 1 2013 Round 1/10
+%   kompetisi: SMO Senior Round 1
+%   tahun: 2013
+%   jenjang: SMA
+%   babak: Round 1
+%   nomor: '10'
+%   negara: Singapore
+%   bidang: ge
+%   atribusi: SMO Senior Round 1 2013 Round 1
+%   asal: masuk/2026-12-24-smo-senior-round-1-2013-round-1-y1dg/SMO_2013_Senior_Section_(First_Round).txt
+%   ditambahkan: '2026-12-24'
+% klasifikasi:
+%   bahasa: en
+% jawaban: D
+% asli: content/bank/masuk/2026-12-24-smo-senior-round-1-2013-round-1-y1dg/asli/smo-senior-round-1-2013-round-1-10.txt
+% ---
+\begin{problem}
+Given a triangle $\triangle ABC$, let $B'$ and $C'$ be points on the sides $AB$ and $AC$ such that $BB' = CC'$. Let $O$ and $O'$ be the circumcentres (i.e., the centre of the circumscribed circle) of $\triangle ABC$ and $\triangle AB'C'$, respectively. Suppose $OO'$ intersect lines $AB'$ and $AC'$ at $B''$ and $C''$, respectively. If $AB = \frac{1}{2}AC$, then
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\coordinate (A) at (1.2,3.4);
+\coordinate (B) at (0.4,0);
+\coordinate (C) at (5.6,0);
+\coordinate (Bp) at (0.75,1.5);
+\coordinate (Cp) at (3.14,1.9);
+\coordinate (Bpp) at (1.43,4.39);
+\coordinate (Cpp) at (2.0,2.79);
+\coordinate (O) at (2.55,1.2);
+\coordinate (Op) at (2.2,2.2);
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\draw (Bp) -- (Cp);
+\draw (Bpp) -- (O);
+\fill (O) circle (1.8pt);
+\fill (Op) circle (1.5pt);
+\node[left] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[left] at (Bp) {$B'$};
+\node[right] at (Cp) {$C'$};
+\node[above right] at (Bpp) {$B''$};
+\node[above right] at (Cpp) {$C''$};
+\node[below right] at (O) {$O$};
+\node[left] at (Op) {$O'$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$AB'' < \frac{1}{2}AC''$;}{$AB'' = \frac{1}{2}AC''$;}{$\frac{1}{2}AC'' < AB'' < AC''$;}{$AB'' = AC''$;}{$AB'' > AC''$.}
+\end{problem}

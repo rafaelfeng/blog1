@@ -1,0 +1,47 @@
+% ---
+% id: smo-senior-round-1-2008-round-1-6
+% status: tinjau
+% sumber:
+%   label: SMO Senior Round 1 2008 Round 1/6
+%   kompetisi: SMO Senior Round 1
+%   tahun: 2008
+%   jenjang: SMA
+%   babak: Round 1
+%   nomor: '6'
+%   negara: Singapore
+%   bidang: ge
+%   atribusi: SMO Senior Round 1 2008 Round 1
+%   asal: masuk/2026-12-24-smo-senior-round-1-2008-round-1-sa14/SMO_2008_Senior_Section_Round_1.txt
+%   ditambahkan: '2026-12-24'
+% klasifikasi:
+%   bahasa: en
+% jawaban: E
+% asli: content/bank/masuk/2026-12-24-smo-senior-round-1-2008-round-1-sa14/asli/smo-senior-round-1-2008-round-1-6.txt
+% ---
+\begin{problem}
+$ABCD$ is a square with AB $=a$, and AEFG is a rectangle such that E lies on side BC and D lies on side FG. If AE $=b$, what is the length of side EF?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (A) at (0,0);
+\coordinate (B) at (0,3);
+\coordinate (C) at (3,3);
+\coordinate (D) at (3,0);
+\coordinate (E) at (2,3);
+\coordinate (F) at (4.08,1.62);
+\coordinate (G) at (2.08,-1.38);
+\draw (A) -- node[midway,left] {$a$} (B) -- (C) -- (D) -- cycle;
+\draw (A) -- node[midway,right] {$b$} (E);
+\draw (E) -- (F) -- (G) -- cycle;
+\node[below left] at (A) {A};
+\node[above left] at (B) {B};
+\node[above right] at (C) {C};
+\node[below right] at (D) {D};
+\node[above] at (E) {E};
+\node[right] at (F) {F};
+\node[below] at (G) {G};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{b}{a}$}{$\frac{3a^2}{2b}$}{$\frac{4a^2}{3b}$}{$\frac{\sqrt2\,a^2}{b}$}{$\frac{a^2}{b}$}
+\end{problem}

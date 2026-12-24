@@ -1,0 +1,29 @@
+% === Soal 33 | Topik: aljabar | Sumber: SMO Senior Round 1 2016 | Tipe: fillinblank ===
+In the following diagram, $ABCD$ is a square with $AB = 10$ cm. Let $A_1, B_1, C_1, D_1$ be points on the sides of $ABCD$ such that $AA_1 = BB_1 = CC_1 = DD_1 = \dfrac{1}{6}AB$. Similarly, let $A_2, B_2, C_2, D_2$ be points on the sides of $A_1B_1C_1D_1$ such that $A_1A_2 = B_1B_2 = C_1C_2 = D_1D_2 = \dfrac{1}{6}A_1B_1$. Repeat this procedure to construct infinitely many squares
+\[
+ABCD, A_1B_1C_1D_1, A_2B_2C_2D_2, \ldots.
+\]
+Find the sum of their areas in cm$^2$.
+
+% \begin{tikzpicture}[scale=0.85]
+% \draw[thick] (6.000,6.000) -- (0.000,6.000) -- (0.000,0.000) -- (6.000,0.000) -- cycle;
+% \draw (6.000,5.000) -- (1.000,6.000) -- (0.000,1.000) -- (5.000,0.000) -- cycle;
+% \draw (5.833,4.167) -- (1.833,5.833) -- (0.167,1.833) -- (4.167,0.167) -- cycle;
+% \draw (5.556,3.500) -- (2.500,5.556) -- (0.444,2.500) -- (3.500,0.444) -- cycle;
+% \draw (5.213,2.991) -- (3.009,5.213) -- (0.787,3.009) -- (2.991,0.787) -- cycle;
+% \draw (4.843,2.623) -- (3.377,4.843) -- (1.157,3.377) -- (2.623,1.157) -- cycle;
+% \draw (4.473,2.379) -- (3.621,4.473) -- (1.527,3.621) -- (2.379,1.527) -- cycle;
+% \draw (4.124,2.237) -- (3.763,4.124) -- (1.876,3.763) -- (2.237,1.876) -- cycle;
+% \draw (3.809,2.177) -- (3.823,3.809) -- (2.191,3.823) -- (2.177,2.191) -- cycle;
+% \draw (3.537,2.179) -- (3.821,3.537) -- (2.463,3.821) -- (2.179,2.463) -- cycle;
+% \node[above left] at (0,6) {$B$};
+% \node[above right] at (6,6) {$A$};
+% \node[below left] at (0,0) {$C$};
+% \node[below right] at (6,0) {$D$};
+% \node[above] at (1,6) {$B_1$};
+% \node[right] at (6,5) {$A_1$};
+% \node[left] at (0,1) {$C_1$};
+% \node[below] at (5,0) {$D_1$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/f0fca544b93b91bbc7aa61406b5fad76.png
+% Kunci: 360

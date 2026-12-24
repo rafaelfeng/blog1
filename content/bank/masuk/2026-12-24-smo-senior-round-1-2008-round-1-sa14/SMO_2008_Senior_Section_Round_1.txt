@@ -1,0 +1,275 @@
+% Judul  : SMO 2008 Senior Section Round 1
+% Bundle : Singapore / Senior Round 1
+% Set ID : smo-2008-senior-section-round-1-jasvmz
+% Desk   : SMO: Singapore Mathematical Olympiad, diselenggarakan Singapore Mathematical Society. Bagian Senior, babak 1.
+% Item   : 35
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: SMO Senior Round 1 2008 | Tipe: mcq ===
+Find the value of $\dfrac{1+3+5+7+\ldots+99}{2+4+6+8+\ldots+100}$.
+(A) $\frac{48}{49}$
+(B) $\frac{49}{50}$
+(C) $\frac{50}{51}$
+(D) $\frac{98}{99}$
+(E) $\frac{100}{101}$
+% Kunci: C
+
+% === Soal 2 | Topik: aljabar | Sumber: SMO Senior Round 1 2008 | Tipe: mcq ===
+Suppose that $x$ and $y$ are real numbers that satisfy all the following three conditions: $3x-2y=4-p$; $4x-3y=2+p$; $x>y$. What are the possible values of $p$?
+(A) $p>-1$
+(B) $p<1$
+(C) $p<-1$
+(D) $p>1$
+(E) $p$ can be any real number
+% Kunci: A
+
+% === Soal 3 | Topik: aljabar | Sumber: SMO Senior Round 1 2008 | Tipe: mcq ===
+If $f(x)=x^2+\sqrt{1-x^2}$ where $-1\le x\le 1$, find the range of $f(x)$.
+(A) $\frac12\le f(x)\le 1$
+(B) $1\le f(x)\le\frac54$
+(C) $1\le f(x)\le\frac{1+2\sqrt3}{4}$
+(D) $\frac{\sqrt3}{2}\le f(x)\le 1$
+(E) $\frac12\le f(x)\le\frac{\sqrt3}{2}$
+% Kunci: B
+
+% === Soal 4 | Topik: aljabar | Sumber: SMO Senior Round 1 2008 | Tipe: mcq ===
+If $a$ and $b$ are integers and $\sqrt{7-4\sqrt3}$ is one of the roots of the equation $x^2+ax+b=0$, find the value of $a+b$.
+(A) $-3$
+(B) $-2$
+(C) $0$
+(D) $2$
+(E) $3$
+% Kunci: A
+
+% === Soal 5 | Topik: kombinatorika | Sumber: SMO Senior Round 1 2008 | Tipe: mcq ===
+A bag contains 30 balls that are numbered 1, 2, \ldots, 30. Two balls are randomly chosen from the bag. Find the probability that the sum of the two numbers is divisible by 3.
+(A) $\frac12$
+(B) $\frac13$
+(C) $\frac7{29}$
+(D) $\frac9{29}$
+(E) $\frac{11}{87}$
+% Kunci: B
+
+% === Soal 6 | Topik: geometri | Sumber: SMO Senior Round 1 2008 | Tipe: mcq ===
+$ABCD$ is a square with AB $=a$, and AEFG is a rectangle such that E lies on side BC and D lies on side FG. If AE $=b$, what is the length of side EF?
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (0,3);
+% \coordinate (C) at (3,3);
+% \coordinate (D) at (3,0);
+% \coordinate (E) at (2,3);
+% \coordinate (F) at (4.08,1.62);
+% \coordinate (G) at (2.08,-1.38);
+% \draw (A) -- node[midway,left] {$a$} (B) -- (C) -- (D) -- cycle;
+% \draw (A) -- node[midway,right] {$b$} (E);
+% \draw (E) -- (F) -- (G) -- cycle;
+% \node[below left] at (A) {A};
+% \node[above left] at (B) {B};
+% \node[above right] at (C) {C};
+% \node[below right] at (D) {D};
+% \node[above] at (E) {E};
+% \node[right] at (F) {F};
+% \node[below] at (G) {G};
+% \end{tikzpicture}
+(A) $\frac{b}{a}$
+(B) $\frac{3a^2}{2b}$
+(C) $\frac{4a^2}{3b}$
+(D) $\frac{\sqrt2\,a^2}{b}$
+(E) $\frac{a^2}{b}$
+% images: /uploads/diagrams/008ad392de638e5c88ae3a762d7b9933.png
+% Kunci: E
+
+% === Soal 7 | Topik: aljabar | Sumber: SMO Senior Round 1 2008 | Tipe: mcq ===
+Find the value of $\sin^4\frac{\pi}{8}+\sin^4\frac{3\pi}{8}+\sin^4\frac{5\pi}{8}+\sin^4\frac{7\pi}{8}$.
+(A) $1$
+(B) $\frac32$
+(C) $\frac74$
+(D) $2$
+(E) $\frac52$
+% Kunci: B
+
+% === Soal 8 | Topik: geometri | Sumber: SMO Senior Round 1 2008 | Tipe: mcq ===
+A circle with radius $x$ cm is inscribed inside a triangle ABC, where $\angle$ ACB is a right angle. If AB $=9$ cm and the area of the triangle ABC is 36 cm$^2$, find the value of $x$.
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (A) at (0,0);
+% \coordinate (C) at (4,0);
+% \coordinate (B) at (4,2.5);
+% \draw (A) -- (C) -- (B) -- cycle;
+% \draw (3.11,0.89) circle (0.89);
+% \node[left] at (A) {A};
+% \node[below right] at (C) {C};
+% \node[above right] at (B) {B};
+% \end{tikzpicture}
+(A) $2.2$
+(B) $2.6$
+(C) $3$
+(D) $3.4$
+(E) $3.8$
+% images: /uploads/diagrams/e7cbfc95bc87a1bbb69e652c10b6a7be.png
+% Kunci: C
+
+% === Soal 9 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2008 | Tipe: mcq ===
+How many positive integers $n$ are there such that $7n+1$ is a perfect square and $3n+1<2008$?
+(A) $6$
+(B) $9$
+(C) $12$
+(D) $15$
+(E) $18$
+% Kunci: E
+
+% === Soal 10 | Topik: aljabar | Sumber: SMO Senior Round 1 2008 | Tipe: mcq ===
+Find the minimum value of $(a+b)\left(\frac1a+\frac4b\right)$, where $a$ and $b$ range over all positive real numbers.
+(A) $3$
+(B) $6$
+(C) $9$
+(D) $12$
+(E) $15$
+% Kunci: C
+
+% === Soal 11 | Topik: aljabar | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+Find the smallest integer $n$ such that $n(\sqrt{101}-10)>1$.
+% Kunci: 21
+
+% === Soal 12 | Topik: aljabar | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+Given that $x$ and $y$ are positive real numbers such that $(x+y)^2=2500$ and $xy=500$, find the exact value of $x^3+y^3$.
+% Kunci: 50000
+
+% === Soal 13 | Topik: aljabar | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+Find the smallest positive integer $N$ such that $2^n>n^2$ for every integer $n$ in $\{N,N+1,N+2,N+3,N+4\}$.
+% Kunci: 5
+
+% === Soal 14 | Topik: geometri | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+The lengths of the sides of a quadrilateral are 2006 cm, 2007 cm, 2008 cm and $x$ cm. If $x$ is an integer, find the largest possible value of $x$.
+% Kunci: 6020
+
+% === Soal 15 | Topik: aljabar | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+Find the number of positive integers $x$ that satisfy the inequality $\left|3+\log_x\frac13\right|<\frac83$.
+% Kunci: 25
+
+% === Soal 16 | Topik: kombinatorika | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+Two bullets are placed in two consecutive chambers of a 6-chamber pistol. The cylinder is then spun. The pistol is fired but the first shot is a blank. Let $p$ denote the probability that the second shot is also a blank if the cylinder is spun after the first shot and let q denote the probability that the second shot is also a blank if the cylinder is not spun after the first shot. Find the smallest integer $N$ such that $N\ge\dfrac{100p}{q}$.
+% Kunci: 89
+
+% === Soal 17 | Topik: aljabar | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+Find the value of $\left(\log_{\sqrt2}(\cos 20^\circ)+\log_{\sqrt2}(\cos 40^\circ)+\log_{\sqrt2}(\cos 80^\circ)\right)^2$.
+% Kunci: 36
+
+% === Soal 18 | Topik: kombinatorika | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+Find the number of ways for 5 persons to be seated at a rectangular table with 6 seats, 2 each on the longer sides and 1 each on the shorter sides. The seats are not numbered.
+% Kunci: 360
+
+% === Soal 19 | Topik: aljabar | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+Find the remainder when $(x-1)^{100}+(x-2)^{200}$ is divided by $x^2-3x+2$.
+% Kunci: 1
+
+% === Soal 20 | Topik: geometri | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+Suppose that ABC is a triangle and D is a point on side AB with AD $=$ BD $=$ CD. If $\angle$ ACB $=x^\circ$, find the value of $x$.
+% Kunci: 90
+
+% === Soal 21 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+If $x$, $y$ and $z$ are positive integers such that $27x+28y+29z=363$, find the value of $10(x+y+z)$.
+% Kunci: 130
+
+% === Soal 22 | Topik: aljabar | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+Find the value of $\dfrac{\tan 40^\circ\tan 60^\circ\tan 80^\circ}{\tan 40^\circ+\tan 60^\circ+\tan 80^\circ}$.
+% Kunci: 1
+
+% === Soal 23 | Topik: geometri | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+In the figure below, ADE is a triangle with $\angle$ AED $=120^\circ$, and B and C are points on side AD such that BCE is an equilateral triangle. If AB $=4$ cm, CD $=16$ cm and BC $=x$ cm, find the value of $x$.
+
+% \begin{tikzpicture}[scale=0.7]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (1,0);
+% \coordinate (C) at (3,0);
+% \coordinate (D) at (8,0);
+% \coordinate (E) at (2,1.73);
+% \draw (A) -- (D);
+% \draw (A) -- (E) -- (B);
+% \draw (E) -- (C);
+% \draw (E) -- (D);
+% \node[below] at (A) {A};
+% \node[below] at (B) {B};
+% \node[below] at (C) {C};
+% \node[below] at (D) {D};
+% \node[above] at (E) {E};
+% \end{tikzpicture}
+% images: /uploads/diagrams/a24eaea788cdb2881cb63d0b84854c86.png
+% Kunci: 8
+
+% === Soal 24 | Topik: aljabar | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+Suppose that $x$ and $y$ are positive integers such that $x+2y=2008$ and $xy$ has the maximum value. Find the value of $x-y$.
+% Kunci: 502
+
+% === Soal 25 | Topik: aljabar | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+If $\cos(2A)=-\dfrac{\sqrt5}{3}$, find the value of $6\sin^6 A+6\cos^6 A$.
+% Kunci: 4
+
+% === Soal 26 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+Let $N$ be the positive integer for which the sum of its two smallest factors is 4 and the sum of its two largest factors is 204. Find the value of $N$.
+% Kunci: 153
+
+% === Soal 27 | Topik: aljabar | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+If $S=\displaystyle\sum_{k=1}^{99}\frac{(-1)^{k+1}}{\sqrt{k(k+1)}\,(\sqrt{k+1}-\sqrt{k})}$, find the value of $1000S$.
+% Kunci: 1100
+
+% === Soal 28 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+A teacher wrote down three positive integers on the whiteboard: 1125, 2925, $N$, and asked her class to compute the least common multiple of the three numbers. One student misread 1125 as 1725 and computed the least common multiple of 1725, 2925 and $N$ instead. The answer he obtained was the same as the correct answer. Find the least possible value of $N$.
+% Kunci: 2875
+
+% === Soal 29 | Topik: geometri | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+The figure below shows a triangle ABC where AB $=$ AC. D and E are points on sides AB and AC, respectively, such that AB $=4$DB and AC $=4$AE. If the area of the quadrilateral BCED is 52 cm$^2$ and the area of the triangle $ADE$ is $x$ cm$^2$, find $x$.
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (A) at (2,4);
+% \coordinate (B) at (0,0);
+% \coordinate (C) at (4,0);
+% \coordinate (D) at (0.5,1);
+% \coordinate (E) at (2.5,3);
+% \draw (A) -- (B) -- (C) -- cycle;
+% \draw (D) -- (E);
+% \node[above] at (A) {A};
+% \node[below left] at (B) {B};
+% \node[below right] at (C) {C};
+% \node[left] at (D) {D};
+% \node[right] at (E) {E};
+% \end{tikzpicture}
+% images: /uploads/diagrams/164e4e2365aa6aa5f4046e357a999efd.png
+% Kunci: 12
+
+% === Soal 30 | Topik: geometri | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+The figure below shows two circles with centres A and B, and a line L which is a tangent to the circles at X and Y. Suppose that XY $=40$ cm, AB $=41$ cm and the area of the quadrilateral ABYX is 300 cm$^2$. If $a$ and $b$ denote the areas of the circles with centre A and centre B respectively, find the value of $\dfrac{b}{a}$.
+
+% \begin{tikzpicture}[scale=0.8]
+% \draw (0,0) circle (1);
+% \draw (3.6,0.2) circle (1.3);
+% \draw (-1.3,0.82) -- (5.3,1.74);
+% \node at (0,0) {A};
+% \node at (3.6,0.2) {B};
+% \node[above] at (0,1.05) {X};
+% \node[above] at (3.6,1.55) {Y};
+% \node[right] at (5.3,1.74) {L};
+% \end{tikzpicture}
+% images: /uploads/diagrams/e1bd3413277a6c8d7e7c888f696dc1e0.png
+% Kunci: 16
+
+% === Soal 31 | Topik: aljabar | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+Find the maximum value of $3\sin\left(x+\frac{\pi}{9}\right)+5\sin\left(x+\frac{4\pi}{9}\right)$, where $x$ ranges over all real numbers.
+% Kunci: 7
+
+% === Soal 32 | Topik: kombinatorika | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+Find the number of 11-digit positive integers such that the digits from left to right are non-decreasing. (For example, 12345678999, 55555555555, 23345557889.)
+% Kunci: 75582
+
+% === Soal 33 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+Find the largest positive integer $n$ such that $\sqrt{n-100}+\sqrt{n+100}$ is a rational number.
+% Kunci: 2501
+
+% === Soal 34 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+Let $S=\{1,2,3,\ldots,20\}$ be the set of all positive integers from 1 to 20. Suppose that $N$ is the smallest positive integer such that exactly eighteen numbers from $S$ are factors of $N$, and the only two numbers from $S$ that are not factors of $N$ are consecutive integers. Find the sum of the digits of $N$.
+% Kunci: 36
+
+% === Soal 35 | Topik: aljabar | Sumber: SMO Senior Round 1 2008 | Tipe: fillinblank ===
+Let $a_1,a_2,a_3,\ldots$ be the sequence of all positive integers that are relatively prime to 75, where $a_1<a_2<a_3<\cdots$. (The first five terms of the sequence are: $a_1=1$, $a_2=2$, $a_3=4$, $a_4=7$, $a_5=8$.) Find the value of $a_{2008}$.
+% Kunci: 3764

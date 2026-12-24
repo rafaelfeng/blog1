@@ -1,0 +1,20 @@
+% === Soal 29 | Topik: geometri | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+A triangular box is to be cut from an equilateral triangle of length $30\,\text{cm}$. Find the largest possible volume of the box (in $\text{cm}^3$).
+
+% \usetikzlibrary{lindenmayersystems}
+% \begin{tikzpicture}[scale=0.85]
+% \coordinate (L) at (0,0);
+% \coordinate (R) at (6,0);
+% \coordinate (T) at (3,5.196);
+% \draw[dashed] (L) -- (R) -- (T) -- cycle;
+% \coordinate (t1) at (2.3,0.9);
+% \coordinate (t2) at (3.7,0.9);
+% \coordinate (t3) at (3,2.1);
+% \draw[thick] (t1) -- (t2) -- (t3) -- cycle;
+% \draw[thick] (2.3,0.2) -- (3.7,0.2) -- (t2) -- (t1) -- cycle;
+% \draw[thick] (t1) -- (t3) -- (2.39,2.45) -- (1.69,1.25) -- cycle;
+% \draw[thick] (t2) -- (t3) -- (3.61,2.45) -- (4.31,1.25) -- cycle;
+% \draw[|<->|] (0,-0.5) -- (6,-0.5) node[midway,fill=white] {\small $30$ cm};
+% \end{tikzpicture}
+% images: /uploads/diagrams/cc5c1c26973d705b6f4afc6947b74d88.png
+% Kunci: 500

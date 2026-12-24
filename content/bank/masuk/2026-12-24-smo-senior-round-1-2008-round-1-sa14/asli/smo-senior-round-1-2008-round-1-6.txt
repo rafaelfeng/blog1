@@ -1,0 +1,29 @@
+% === Soal 6 | Topik: geometri | Sumber: SMO Senior Round 1 2008 | Tipe: mcq ===
+$ABCD$ is a square with AB $=a$, and AEFG is a rectangle such that E lies on side BC and D lies on side FG. If AE $=b$, what is the length of side EF?
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (0,3);
+% \coordinate (C) at (3,3);
+% \coordinate (D) at (3,0);
+% \coordinate (E) at (2,3);
+% \coordinate (F) at (4.08,1.62);
+% \coordinate (G) at (2.08,-1.38);
+% \draw (A) -- node[midway,left] {$a$} (B) -- (C) -- (D) -- cycle;
+% \draw (A) -- node[midway,right] {$b$} (E);
+% \draw (E) -- (F) -- (G) -- cycle;
+% \node[below left] at (A) {A};
+% \node[above left] at (B) {B};
+% \node[above right] at (C) {C};
+% \node[below right] at (D) {D};
+% \node[above] at (E) {E};
+% \node[right] at (F) {F};
+% \node[below] at (G) {G};
+% \end{tikzpicture}
+(A) $\frac{b}{a}$
+(B) $\frac{3a^2}{2b}$
+(C) $\frac{4a^2}{3b}$
+(D) $\frac{\sqrt2\,a^2}{b}$
+(E) $\frac{a^2}{b}$
+% images: /uploads/diagrams/008ad392de638e5c88ae3a762d7b9933.png
+% Kunci: E

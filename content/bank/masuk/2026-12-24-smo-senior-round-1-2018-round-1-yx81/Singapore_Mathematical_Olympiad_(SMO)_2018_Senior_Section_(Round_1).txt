@@ -1,0 +1,225 @@
+% Judul  : Singapore Mathematical Olympiad (SMO) 2018 Senior Section (Round 1)
+% Bundle : Singapore / Senior Round 1
+% Set ID : singapore-mathematical-olympiad-smo-2018-pg3b1i
+% Desk   : SMO: Singapore Mathematical Olympiad, diselenggarakan Singapore Mathematical Society. Bagian Senior, babak 1.
+% Item   : 25
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: SMO Senior Round 1 2018 | Tipe: mcq ===
+The roots of the quadratic equation $x^2 - 3x + 1 = 0$ are $\alpha$ and $\beta$. Find a quadratic equation whose roots are $\alpha^2 + \alpha$ and $\beta^2 + \beta$.
+(A) $x^2 + 10x - 5 = 0$
+(B) $x^2 - 10x + 5 = 0$
+(C) $x^2 - 5x - 10 = 0$
+(D) $x^2 + 5x - 10 = 0$
+(E) $x^2 - 5x - 5 = 0$
+% Kunci: B
+
+% === Soal 2 | Topik: aljabar | Sumber: SMO Senior Round 1 2018 | Tipe: mcq ===
+Simplify
+\[\sqrt{2 + \sqrt{3}} + \sqrt{2 - \sqrt{3}}.\]
+(A) $\sqrt{5}$
+(B) $\sqrt{6}$
+(C) $\sqrt{7}$
+(D) $\sqrt{8}$
+(E) $\sqrt{10}$
+% Kunci: B
+
+% === Soal 3 | Topik: aljabar | Sumber: SMO Senior Round 1 2018 | Tipe: mcq ===
+Which of the following is true?
+(A) $10^{30} > 40^{15} > 30^{20}$
+(B) $30^{20} > 10^{30} > 40^{15}$
+(C) $10^{30} > 30^{20} > 40^{15}$
+(D) $30^{20} > 40^{15} > 10^{30}$
+(E) $40^{15} > 30^{20} > 10^{30}$
+% Kunci: C
+
+% === Soal 4 | Topik: aljabar | Sumber: SMO Senior Round 1 2018 | Tipe: mcq ===
+Which of the following is the largest?
+(A) $\log_5 7 - \log_5 6$
+(B) $\log_6 8 - \log_6 7$
+(C) $\log_7 9 - \log_7 8$
+(D) $\log_8 10 - \log_8 9$
+(E) $\log_9 11 - \log_9 10$
+% Kunci: A
+
+% === Soal 5 | Topik: aljabar | Sumber: SMO Senior Round 1 2018 | Tipe: mcq ===
+In the expansion of $\left(x^2 + \dfrac{1}{x}\right)^9$, find the coefficient of $x^{15}$.
+(A) $9$
+(B) $36$
+(C) $84$
+(D) $126$
+(E) None of the above
+% Kunci: A
+
+% === Soal 6 | Topik: geometri | Sumber: SMO Senior Round 1 2018 | Tipe: fillinblank ===
+The line $y = 5x - 10$ meets the curve $x^2 - 4x + y^2 - 32 = 0$ at two points $P$ and $Q$. Find the length of the line segment $PQ$ in meters, assuming that both the $x$ and $y$ axis are measured in meters.
+% Kunci: 12
+
+% === Soal 7 | Topik: aljabar | Sumber: SMO Senior Round 1 2018 | Tipe: fillinblank ===
+Suppose $n$ is a positive integer, and $x$ is measured in radians. If the equation $2\pi \sin nx = 2\pi - x$, where $0 \le x < 2\pi$, has exactly 2018 different solutions, find $n$.
+% Kunci: 1009
+
+% === Soal 8 | Topik: aljabar | Sumber: SMO Senior Round 1 2018 | Tipe: fillinblank ===
+The polynomial $p(x) = x^3 + Ax^2 + Bx - 3$ has a factor of $x^2 + 7x + 1$. Find the remainder when the polynomial $p(x)$ is divided by $x - 4$.
+% Kunci: 45
+
+% === Soal 9 | Topik: geometri | Sumber: SMO Senior Round 1 2018 | Tipe: fillinblank ===
+In the figure below, the angles indicated at the vertex $A, B, C, D, E, F, G$ are given by $a^\circ, b^\circ, c^\circ, d^\circ, e^\circ, f^\circ, g^\circ$ respectively. Find $a + b + c + d + e + f + g$.
+
+% \begin{tikzpicture}[scale=0.85]
+% \tkzDefPoint(4,0){A}
+% \tkzDefPoint(0.5,0){B}
+% \tkzDefPoint(0,2.5){C}
+% \tkzDefPoint(5.5,2.8){D}
+% \tkzDefPoint(5.2,1.5){E}
+% \tkzDefPoint(2.2,1.8){F}
+% \tkzDefPoint(3.3,3.8){G}
+% \tkzDrawPolygon[thick](A,B,C,D,E,F,G)
+% \tkzMarkAngle[size=0.5](G,A,B)
+% \tkzMarkAngle[size=0.5](A,B,C)
+% \tkzMarkAngle[size=0.45](B,C,D)
+% \tkzMarkAngle[size=0.5](C,D,E)
+% \tkzMarkAngle[size=0.45](D,E,F)
+% \tkzMarkAngle[size=0.45](E,F,G)
+% \tkzMarkAngle[size=0.4](F,G,A)
+% \node at (3.5,0.42) {$a^\circ$};
+% \node at (0.92,0.32) {$b^\circ$};
+% \node at (0.5,2.05) {$c^\circ$};
+% \node at (4.95,2.4) {$d^\circ$};
+% \node at (4.9,1.82) {$e^\circ$};
+% \node at (2.65,1.95) {$f^\circ$};
+% \node at (3.2,3.12) {$g^\circ$};
+% \tkzLabelPoint[right](A){$A$}
+% \tkzLabelPoint[below left](B){$B$}
+% \tkzLabelPoint[above left](C){$C$}
+% \tkzLabelPoint[above](D){$D$}
+% \tkzLabelPoint[right](E){$E$}
+% \tkzLabelPoint[left](F){$F$}
+% \tkzLabelPoint[above](G){$G$}
+% \end{tikzpicture}
+% images: /uploads/diagrams/716e37d668e8064a271c8231d14a7c1b.png
+% Kunci: 900
+
+% === Soal 10 | Topik: aljabar | Sumber: SMO Senior Round 1 2018 | Tipe: fillinblank ===
+Find $x$, where $0^\circ \le x^\circ \le 90^\circ$, such that $\cos x^\circ = \cos 49^\circ + \cos 71^\circ$.
+% Kunci: 11
+
+% === Soal 11 | Topik: aljabar | Sumber: SMO Senior Round 1 2018 | Tipe: fillinblank ===
+Let $x$ and $y$ be real numbers. Find the maximum value of $2x^2 - 3xy - 2y^2$ subject to the condition that
+\[25x^2 - 20xy + 40y^2 = 36.\]
+% Kunci: 3
+
+% === Soal 12 | Topik: aljabar | Sumber: SMO Senior Round 1 2018 | Tipe: fillinblank ===
+Suppose $\sin 2x = \dfrac{7}{9}$. Find $108(\sin^6 x + \cos^6 x)$.
+% Kunci: 59
+
+% === Soal 13 | Topik: aljabar | Sumber: SMO Senior Round 1 2018 | Tipe: fillinblank ===
+Find the sum of all the positive integers $x$ satisfying
+\[(4 \log_2(\log_{16} x)) \,(3 \log_{16}(\log_2 x) - 1) = 1.\]
+% Kunci: 4
+
+% === Soal 14 | Topik: aljabar | Sumber: SMO Senior Round 1 2018 | Tipe: fillinblank ===
+Consider the function $f(x) = ax^2 - c$, where $a$ and $c$ are some constants. Suppose that $-3 \le f(1) \le -2$ and $1 \le f(2) \le 6$. Find the largest possible value of $f(4)$.
+% Kunci: 42
+
+% === Soal 15 | Topik: aljabar | Sumber: SMO Senior Round 1 2018 | Tipe: fillinblank ===
+Suppose $a$ is the smallest number satisfying the inequality
+\[\left|\frac{|x + 9|}{10} - \frac{|x - 9|}{10}\right| \le x - 1.\]
+If $a = \dfrac{m}{n}$, where $m$ and $n$ are positive integers having no common factors larger than 1, find the value of $m + n$.
+% Kunci: 9
+
+% === Soal 16 | Topik: aljabar | Sumber: SMO Senior Round 1 2018 | Tipe: fillinblank ===
+Let $P(x)$ be a polynomial of degree 4 such that $P(n) = \dfrac{120}{n}$ for $n = 1, 2, 3, 4, 5$. Determine the value of $P(6)$.
+% Kunci: 40
+
+% === Soal 17 | Topik: aljabar | Sumber: SMO Senior Round 1 2018 | Tipe: fillinblank ===
+Let
+\[L = \sum_{k=7}^{16} (1 + \tan(15k^\circ + 15^\circ) \tan 15k^\circ).\]
+Find the largest integer which is smaller than or equal to $L$.
+% Kunci: 27
+
+% === Soal 18 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2018 | Tipe: fillinblank ===
+Find the smallest three-digit positive integer whose square ends in the digits 129.
+% Kunci: 123
+
+% === Soal 19 | Topik: geometri | Sumber: SMO Senior Round 1 2018 | Tipe: fillinblank ===
+In the figure below, the points $A, B, C$ and $D$ lie on the circle such that the lines $AD$ and $BC$ intersect at the point $P$. The line $AF$ is tangent to the circle. The point $E$ lies on the line $AF$ such that the lines $DE$ and $PF$ intersect at $C$.
+
+If the line $AP$ bisects the angle $\angle BAC$, and $\angle CEA = (22 + y)^\circ$ where $y^\circ = \angle BAP$, find the angle $\angle APC$ (in $^\circ$).
+
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (O) at (0,0);
+% \coordinate (A) at (0,-2);
+% \coordinate (B) at (-1.7,1.05);
+% \coordinate (C) at (1.87,-0.71);
+% \coordinate (D) at (0.9,1.785);
+% \coordinate (E) at (2.371,-2);
+% \coordinate (F) at (4.5,-2);
+% \coordinate (P) at (0.471,-0.018);
+% \draw[thick] (O) circle (2);
+% \draw[thick] (A) -- (F);
+% \draw[thick] (B) -- (F);
+% \draw[thick] (A) -- (D);
+% \draw[thick] (D) -- (E);
+% \draw[thick] (A) -- (B);
+% \draw[thick] (A) -- (C);
+% \node[above left] at (B) {$B$};
+% \node[above] at (D) {$D$};
+% \node[right] at (P) {$P$};
+% \node[above right] at (C) {$C$};
+% \node[below] at (A) {$A$};
+% \node[below] at (E) {$E$};
+% \node[below] at (F) {$F$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/a7b4a679d8bfe7dea6acfadc699f1573.png
+% Kunci: 79
+
+% === Soal 20 | Topik: kombinatorika | Sumber: SMO Senior Round 1 2018 | Tipe: fillinblank ===
+Eleven identical boxes are arranged in a row. In how many ways can eight identical balls be put into the boxes if each box can hold at most one ball and no three empty boxes can appear consecutively next to each other?
+% Kunci: 156
+
+% === Soal 21 | Topik: kombinatorika | Sumber: SMO Senior Round 1 2018 | Tipe: fillinblank ===
+Find the minimum positive integer $N$ such that among any $N$ distinct positive integers, there always exist two distinct positive integers such that either their sum or their difference is a multiple of 2018.
+% Kunci: 1011
+
+% === Soal 22 | Topik: aljabar | Sumber: SMO Senior Round 1 2018 | Tipe: fillinblank ===
+Suppose $f(x)$ is defined for all positive numbers $x$, and $2f(x - x^{-1}) + f(x^{-1} - x) = 3(x + x^{-1})^2$. Find $f(99)$.
+% Kunci: 9805
+
+% === Soal 23 | Topik: aljabar | Sumber: SMO Senior Round 1 2018 | Tipe: fillinblank ===
+Suppose $x$, $y$ and $z$ are positive real numbers satisfying the following system of equations:
+\[\frac{\sqrt{xyz}}{x + y} = 3, \qquad \frac{\sqrt{xyz}}{y + z} = \frac{5}{2}, \qquad \frac{\sqrt{xyz}}{z + x} = \frac{15}{7}.\]
+If $\dfrac{1}{x} + \dfrac{1}{y} + \dfrac{1}{z} = \dfrac{N}{900}$, find $N$.
+% Kunci: 104
+
+% === Soal 24 | Topik: geometri | Sumber: SMO Senior Round 1 2018 | Tipe: fillinblank ===
+In the figure below, the lines $AB$ and $CE$ are parallel to each other. The point $F$ is the midpoint of the line $AC$, and $AB = 3AG$. If the area of the triangle $\triangle ABC$ is 666 cm$^2$, find the area of the triangle $\triangle CDE$ (in cm$^2$).
+
+% \begin{tikzpicture}[scale=0.8]
+% \coordinate (B) at (0,0);
+% \coordinate (C) at (4,0);
+% \coordinate (D) at (8,0);
+% \coordinate (A) at (2.5,3);
+% \coordinate (G) at (1.667,2);
+% \coordinate (F) at (3.25,1.5);
+% \coordinate (E) at (4.833,1);
+% \draw[thick] (A) -- (B) -- (D);
+% \draw[thick] (A) -- (C);
+% \draw[thick] (G) -- (D);
+% \draw[thick] (C) -- (E);
+% \node[above] at (A) {$A$};
+% \node[left] at (G) {$G$};
+% \node[below left] at (B) {$B$};
+% \node[above right] at (F) {$F$};
+% \node[above] at (E) {$E$};
+% \node[below] at (C) {$C$};
+% \node[below right] at (D) {$D$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/8342b7188170541b51c6bbdbab5c54be.png
+% Kunci: 222
+
+% === Soal 25 | Topik: aljabar | Sumber: SMO Senior Round 1 2018 | Tipe: fillinblank ===
+For any real number $x$, let $[x]$ denote the largest integer smaller than or equal to $x$. For example, $[3] = 3$, $[2.8] = 2$, $[-2.3] = -3$. Suppose that $R$ is a real number such that
+\[\left[R - \frac{1}{200}\right] + \left[R - \frac{2}{200}\right] + \left[R - \frac{3}{200}\right] + \cdots \left[R - \frac{99}{200}\right] = 2018.\]
+Find $[20R]$.
+% Kunci: 423

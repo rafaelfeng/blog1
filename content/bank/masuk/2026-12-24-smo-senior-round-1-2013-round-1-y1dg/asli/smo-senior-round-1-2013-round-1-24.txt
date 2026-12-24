@@ -1,0 +1,26 @@
+% === Soal 24 | Topik: geometri | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+$\triangle ABC$ is an equilateral triangle of side length $30$. Fold the triangle so that $A$ touches a point $X$ on $BC$. If $BX = 6$, find the value of $k$, where $\sqrt{k}$ is the length of the crease obtained from folding.
+
+% \usetikzlibrary{lindenmayersystems}
+% \begin{tikzpicture}[scale=0.85]
+% \coordinate (B) at (0,0);
+% \coordinate (C) at (6,0);
+% \coordinate (A) at (3,5.196);
+% \coordinate (P) at (1.65,2.858);
+% \coordinate (Q) at (4.65,2.338);
+% \coordinate (X) at (1.2,0);
+% \draw[thick] (B) -- (C) -- (A) -- cycle;
+% \draw[dashed,thick] (A) -- (P);
+% \draw[dashed,thick] (A) -- (Q);
+% \draw[thick] (P) -- (Q);
+% \draw[thick] (P) -- (X) -- (Q);
+% \draw[|<->|] (0,-0.45) -- (1.2,-0.45) node[midway,fill=white] {\small $6$};
+% \node[below left] at (B) {$B$};
+% \node[below right] at (C) {$C$};
+% \node[above] at (A) {$A$};
+% \node[below] at (X) {$X$};
+% \node[above] at (3.15,2.75) {$\sqrt{k}$};
+% \node[left] at (0.9,2.6) {\small $30$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/a35438de134ecc478acd877ded7e5265.png
+% Kunci: 343

@@ -1,0 +1,36 @@
+% === Soal 10 | Topik: geometri | Sumber: SMO Senior Round 1 2013 | Tipe: mcq ===
+Given a triangle $\triangle ABC$, let $B'$ and $C'$ be points on the sides $AB$ and $AC$ such that $BB' = CC'$. Let $O$ and $O'$ be the circumcentres (i.e., the centre of the circumscribed circle) of $\triangle ABC$ and $\triangle AB'C'$, respectively. Suppose $OO'$ intersect lines $AB'$ and $AC'$ at $B''$ and $C''$, respectively. If $AB = \frac{1}{2}AC$, then
+(A) $AB'' < \frac{1}{2}AC''$;
+(B) $AB'' = \frac{1}{2}AC''$;
+(C) $\frac{1}{2}AC'' < AB'' < AC''$;
+(D) $AB'' = AC''$;
+(E) $AB'' > AC''$. 
+
+% \usetikzlibrary{lindenmayersystems}
+% \begin{tikzpicture}[scale=0.95]
+% \coordinate (A) at (1.2,3.4);
+% \coordinate (B) at (0.4,0);
+% \coordinate (C) at (5.6,0);
+% \coordinate (Bp) at (0.75,1.5);
+% \coordinate (Cp) at (3.14,1.9);
+% \coordinate (Bpp) at (1.43,4.39);
+% \coordinate (Cpp) at (2.0,2.79);
+% \coordinate (O) at (2.55,1.2);
+% \coordinate (Op) at (2.2,2.2);
+% \draw[thick] (A) -- (B) -- (C) -- cycle;
+% \draw (Bp) -- (Cp);
+% \draw (Bpp) -- (O);
+% \fill (O) circle (1.8pt);
+% \fill (Op) circle (1.5pt);
+% \node[left] at (A) {$A$};
+% \node[below left] at (B) {$B$};
+% \node[below right] at (C) {$C$};
+% \node[left] at (Bp) {$B'$};
+% \node[right] at (Cp) {$C'$};
+% \node[above right] at (Bpp) {$B''$};
+% \node[above right] at (Cpp) {$C''$};
+% \node[below right] at (O) {$O$};
+% \node[left] at (Op) {$O'$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/202ff048301791d197af2c7d8a5d7a3b.png
+% Kunci: D

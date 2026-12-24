@@ -1,0 +1,17 @@
+% === Soal 33 | Topik: geometri | Sumber: SMO Senior Round 1 2017 | Tipe: fillinblank ===
+Two lines $PQ$ and $RS$ connect the vertices of a regular decagon (10-sided polygon) and intersect at the point $T$. Suppose $\angle PTS = x^\circ$. Find $x$.
+
+% \begin{tikzpicture}[scale=1.4]
+% \foreach \k in {0,...,9} { \coordinate (V\k) at ({90+36*\k}:1.5); }
+% \draw (V0) \foreach \k in {1,...,9} { -- (V\k) } -- cycle;
+% \coordinate[label=above left:$Q$] (Q) at (V1);
+% \coordinate[label=left:$S$] (S) at (V3);
+% \coordinate[label=right:$P$] (P) at (V7);
+% \coordinate[label=right:$R$] (R) at (V9);
+% \draw (P) -- (Q);
+% \draw (R) -- (S);
+% \coordinate[label=above right:$T$] (T) at (0,0.573);
+% \fill (T) circle (1pt);
+% \end{tikzpicture}
+% images: /uploads/diagrams/62e15489125d89072cde52c25081763d.png
+% Kunci: 108

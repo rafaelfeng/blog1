@@ -1,0 +1,405 @@
+% Judul  : SMO 2013 Senior Section (First Round)
+% Bundle : Singapore / Senior Round 1
+% Set ID : smo-2013-senior-section-first-round-hotkjk
+% Desk   : SMO: Singapore Mathematical Olympiad, diselenggarakan Singapore Mathematical Society. Bagian Senior, babak 1.
+% Item   : 35
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: SMO Senior Round 1 2013 | Tipe: mcq ===
+A shop sells two kinds of products $A$ and $B$. One day, a salesman sold both $A$ and $B$ at the same price \$2100 to a customer. Suppose product $A$ makes a profit of $20\%$ but product $B$ makes a loss of $20\%$. Then this deal
+(A) make a profit of \$70;
+(B) make a loss of \$70;
+(C) make a profit of \$175;
+(D) make a loss of \$175;
+(E) makes no profit or loss.
+% Kunci: D
+
+% === Soal 2 | Topik: aljabar | Sumber: SMO Senior Round 1 2013 | Tipe: mcq ===
+How many integer solutions does the equation $(x^3 - x - 1)^{x + 2013} = 1$ have?
+(A) $0$;
+(B) $1$;
+(C) $2$;
+(D) $3$;
+(E) More than $3$.
+% Kunci: D
+
+% === Soal 3 | Topik: geometri | Sumber: SMO Senior Round 1 2013 | Tipe: mcq ===
+In the $xy$-plane, which of the following is the reflection of the graph of
+\[
+y = \frac{1 + x}{1 + x^2}
+\]
+about the line $y = 2x$?
+(A) $x = \dfrac{1 + y}{1 + y^2}$;
+(B) $x = \dfrac{-1 + y}{1 + y^2}$;
+(C) $x = -\dfrac{1 + y}{1 + y^2}$;
+(D) $x = \dfrac{1 - y}{1 + y^2}$;
+(E) None of the above.
+% Kunci: E
+
+% === Soal 4 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2013 | Tipe: mcq ===
+Let $n$ be a positive integer. Find the number of possible remainders when
+\[
+2013^n - 1803^n - 1781^n + 1774^n
+\]
+is divided by $203$.
+(A) $1$;
+(B) $2$;
+(C) $3$;
+(D) $4$;
+(E) More than $4$.
+% Kunci: A
+
+% === Soal 5 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2013 | Tipe: mcq ===
+Find the number of integers $n$ such that the equation
+\[
+xy^2 + y^2 - x - y = n
+\]
+has an infinite number of integer solutions $(x, y)$.
+(A) $0$;
+(B) $1$;
+(C) $2$;
+(D) $3$;
+(E) More than $3$.
+% Kunci: C
+
+% === Soal 6 | Topik: aljabar | Sumber: SMO Senior Round 1 2013 | Tipe: mcq ===
+If $0 < \theta < \dfrac{\pi}{4}$ is such that $\operatorname{cosec} \theta - \sec \theta = \dfrac{\sqrt{13}}{6}$, then $\cot \theta - \tan \theta$ equals
+(A) $\dfrac{\sqrt{13}}{6}$;
+(B) $\dfrac{\sqrt{12}}{6}$;
+(C) $\dfrac{\sqrt{5}}{6}$;
+(D) $\dfrac{13}{6}$;
+(E) $\dfrac{5}{6}$.
+% Kunci: E
+
+% === Soal 7 | Topik: geometri | Sumber: SMO Senior Round 1 2013 | Tipe: mcq ===
+$ABCD$ is a trapezium inscribed in a circle centred at $O$. It is given that $AB \parallel CD$, $\angle COD = 3\angle AOB$, and $\dfrac{AB}{CD} = \dfrac{2}{5}$.
+
+% \usetikzlibrary{lindenmayersystems}
+% \begin{tikzpicture}[scale=1.0]
+% \coordinate (O) at (0,0.3);
+% \coordinate (A) at (-0.9,2.6);
+% \coordinate (B) at (0.9,2.6);
+% \coordinate (D) at (-2.25,-0.7);
+% \coordinate (C) at (2.25,-0.7);
+% \draw[thick] (O) circle (2.6);
+% \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw (O) -- (A);
+% \draw (O) -- (B);
+% \draw (O) -- (C);
+% \draw (O) -- (D);
+% \draw (O) ++(100:0.5) arc (100:80:0.5);
+% \draw (O) ++(195:0.55) arc (195:345:0.55);
+% \node[above left] at (A) {$A$};
+% \node[above right] at (B) {$B$};
+% \node[below right] at (C) {$C$};
+% \node[below left] at (D) {$D$};
+% \node[right] at (O) {$O$};
+% \end{tikzpicture}
+
+Find the ratio
+\[
+\frac{\text{area of } \triangle BOC}{\text{area of } \triangle AOB}.
+\]
+(A) $\dfrac{3}{2}$;
+(B) $\dfrac{7}{4}$;
+(C) $\dfrac{\sqrt{3}}{\sqrt{2}}$;
+(D) $\dfrac{\sqrt{5}}{2}$;
+(E) $\dfrac{\sqrt{7}}{\sqrt{2}}$.
+% images: /uploads/diagrams/8a8e42963bce4a561ad719813a92750f.png
+% Kunci: A
+
+% === Soal 8 | Topik: geometri | Sumber: SMO Senior Round 1 2013 | Tipe: mcq ===
+A square $ABCD$ and an equilateral triangle $PQR$ are inscribed in a circle centred at $O$ in such a way that $AB \parallel QR$. The sides $PQ$ and $PR$ of the triangle meet the side $AB$ of the square at $X$ and $Y$ respectively.
+
+% \usetikzlibrary{lindenmayersystems}
+% \begin{tikzpicture}[scale=1.0]
+% \coordinate (O) at (0,0);
+% \coordinate (A) at (-1.5,2.0);
+% \coordinate (B) at (1.5,2.0);
+% \coordinate (C) at (1.5,-2.0);
+% \coordinate (D) at (-1.5,-2.0);
+% \coordinate (P) at (0,2.5);
+% \coordinate (Q) at (2.165,-1.25);
+% \coordinate (R) at (-2.165,-1.25);
+% \coordinate (X) at (-0.289,2.0);
+% \coordinate (Y) at (0.289,2.0);
+% \draw[thick] (O) circle (2.5);
+% \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw[thick] (P) -- (Q) -- (R) -- cycle;
+% \draw (O) -- (X);
+% \draw (O) -- (Y);
+% \draw (O) ++(85:0.9) arc (85:95:0.9);
+% \node[above left] at (A) {$A$};
+% \node[above right] at (B) {$B$};
+% \node[below right] at (C) {$C$};
+% \node[below left] at (D) {$D$};
+% \node[above] at (P) {$P$};
+% \node[right] at (Q) {$Q$};
+% \node[left] at (R) {$R$};
+% \node[above left] at (X) {$X$};
+% \node[above right] at (Y) {$Y$};
+% \node[below] at (O) {$O$};
+% \end{tikzpicture}
+
+The value of $\tan \angle XOY$ is
+(A) $\dfrac{1}{\sqrt{3}}$;
+(B) $1$;
+(C) $\dfrac{\sqrt{6} - \sqrt{3}}{\sqrt{2}}$;
+(D) $\dfrac{2\sqrt{2} - 2}{\sqrt{3}}$;
+(E) $\sqrt{3}$.
+% images: /uploads/diagrams/7fb459dfbd7d6e7203ae2cd9989234f1.png
+% Kunci: C
+
+% === Soal 9 | Topik: kombinatorika | Sumber: SMO Senior Round 1 2013 | Tipe: mcq ===
+Two people go to the same swimming pool between 2:00p.m.\ and 5:00p.m.\ at random time and each swims for one hour. What is the chance that they meet?
+(A) $\dfrac{1}{9}$;
+(B) $\dfrac{2}{9}$;
+(C) $\dfrac{1}{3}$;
+(D) $\dfrac{4}{9}$;
+(E) $\dfrac{5}{9}$.
+% Kunci: E
+
+% === Soal 10 | Topik: geometri | Sumber: SMO Senior Round 1 2013 | Tipe: mcq ===
+Given a triangle $\triangle ABC$, let $B'$ and $C'$ be points on the sides $AB$ and $AC$ such that $BB' = CC'$. Let $O$ and $O'$ be the circumcentres (i.e., the centre of the circumscribed circle) of $\triangle ABC$ and $\triangle AB'C'$, respectively. Suppose $OO'$ intersect lines $AB'$ and $AC'$ at $B''$ and $C''$, respectively. If $AB = \frac{1}{2}AC$, then
+(A) $AB'' < \frac{1}{2}AC''$;
+(B) $AB'' = \frac{1}{2}AC''$;
+(C) $\frac{1}{2}AC'' < AB'' < AC''$;
+(D) $AB'' = AC''$;
+(E) $AB'' > AC''$. 
+
+% \usetikzlibrary{lindenmayersystems}
+% \begin{tikzpicture}[scale=0.95]
+% \coordinate (A) at (1.2,3.4);
+% \coordinate (B) at (0.4,0);
+% \coordinate (C) at (5.6,0);
+% \coordinate (Bp) at (0.75,1.5);
+% \coordinate (Cp) at (3.14,1.9);
+% \coordinate (Bpp) at (1.43,4.39);
+% \coordinate (Cpp) at (2.0,2.79);
+% \coordinate (O) at (2.55,1.2);
+% \coordinate (Op) at (2.2,2.2);
+% \draw[thick] (A) -- (B) -- (C) -- cycle;
+% \draw (Bp) -- (Cp);
+% \draw (Bpp) -- (O);
+% \fill (O) circle (1.8pt);
+% \fill (Op) circle (1.5pt);
+% \node[left] at (A) {$A$};
+% \node[below left] at (B) {$B$};
+% \node[below right] at (C) {$C$};
+% \node[left] at (Bp) {$B'$};
+% \node[right] at (Cp) {$C'$};
+% \node[above right] at (Bpp) {$B''$};
+% \node[above right] at (Cpp) {$C''$};
+% \node[below right] at (O) {$O$};
+% \node[left] at (Op) {$O'$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/202ff048301791d197af2c7d8a5d7a3b.png
+% Kunci: D
+
+% === Soal 11 | Topik: geometri | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+Suppose a right-angled triangle is inscribed in a circle of radius $100$. Let $\alpha$ and $\beta$ be its acute angles. If $\tan \alpha = 4\tan \beta$, find the area of the triangle.
+% Kunci: 8000
+
+% === Soal 12 | Topik: aljabar | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+Let $f(x) = \dfrac{1 + 10x}{10 - 100x}$. Set $f^n = \overbrace{f \circ f \circ \cdots \circ f}^{n \text{ terms}}$. Find the value of
+\[
+f\left(\frac{1}{2}\right) + f^2\left(\frac{1}{2}\right) + f^3\left(\frac{1}{2}\right) + \cdots + f^{6000}\left(\frac{1}{2}\right).
+\]
+% Kunci: 595
+
+% === Soal 13 | Topik: geometri | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+Let $AB$ and $CD$ be perpendicular segments intersecting at point $P$. Suppose that $AP = 2$, $BP = 3$ and $CP = 1$. If all the points $A$, $B$, $C$, $D$ lie on a circle, find the length of $DP$.
+% Kunci: 6
+
+% === Soal 14 | Topik: geometri | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+On the $xy$-plane, let $S$ denote the region consisting of all points $(x, y)$ for which
+\[
+\left|x + \frac{1}{2}y\right| \le 10, \quad |x| \le 10 \quad \text{and} \quad |y| \le 10.
+\]
+The largest circle centred at $(0, 0)$ that can be fitted in the region $S$ has area $k\pi$. Find the value of $k$.
+% Kunci: 80
+
+% === Soal 15 | Topik: aljabar | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+Given that $\sqrt[3]{17 - \dfrac{27}{4}\sqrt{6}}$ and $\sqrt[3]{17 + \dfrac{27}{4}\sqrt{6}}$ are the roots of the equation
+\[
+x^2 - ax + b = 0,
+\]
+find the value of $ab$.
+% Kunci: 10
+
+% === Soal 16 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+Find the number of integers between $1$ and $2013$ with the property that the sum of its digits equals $9$.
+% Kunci: 101
+
+% === Soal 17 | Topik: aljabar | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+Let $p(x)$ be a polynomial with integer coefficients such that $p(m) - p(n)$ divides $m^2 - n^2$ for all integers $m$ and $n$. If $p(0) = 1$ and $p(1) = 2$, find the largest possible value of $p(100)$.
+% Kunci: 10001
+
+% === Soal 18 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+Find the number of positive integer pairs $(a, b)$ satisfying $a^2 + b^2 < 2013$ and $a^2b \mid (b^3 - a^3)$.
+% Kunci: 31
+
+% === Soal 19 | Topik: aljabar | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+Let $f$ and $g$ be functions such that for all real numbers $x$ and $y$,
+\[
+g(f(x + y)) = f(x) + (x + y)g(y).
+\]
+Find the value of $g(0) + g(1) + \cdots + g(2013)$.
+% Kunci: 0
+
+% === Soal 20 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+Each chocolate costs $1$ dollar, each licorice stick costs $50$ cents and each lolly costs $40$ cents. How many different combinations of these three items cost a total of $10$ dollars?
+% Kunci: 36
+
+% === Soal 21 | Topik: kombinatorika | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+Let $A = \{1, 2, 3, 4, 5, 6\}$. Find the number of distinct functions $f : A \to A$ such that $f(f(f(n))) = n$ for all $n \in A$.
+% Kunci: 41
+
+% === Soal 22 | Topik: kombinatorika | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+Find the number of triangles whose sides are formed by the sides and the diagonals of a regular heptagon ($7$-sided polygon). (Note: The vertices of triangles need not be the vertices of the heptagon.)
+% Kunci: 287
+
+% === Soal 23 | Topik: kombinatorika | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+Six seats are arranged in a circular table. Each seat is to be painted in red, blue or green such that any two adjacent seats have different colours. How many ways are there to paint the seats?
+% Kunci: 66
+
+% === Soal 24 | Topik: geometri | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+$\triangle ABC$ is an equilateral triangle of side length $30$. Fold the triangle so that $A$ touches a point $X$ on $BC$. If $BX = 6$, find the value of $k$, where $\sqrt{k}$ is the length of the crease obtained from folding.
+
+% \usetikzlibrary{lindenmayersystems}
+% \begin{tikzpicture}[scale=0.85]
+% \coordinate (B) at (0,0);
+% \coordinate (C) at (6,0);
+% \coordinate (A) at (3,5.196);
+% \coordinate (P) at (1.65,2.858);
+% \coordinate (Q) at (4.65,2.338);
+% \coordinate (X) at (1.2,0);
+% \draw[thick] (B) -- (C) -- (A) -- cycle;
+% \draw[dashed,thick] (A) -- (P);
+% \draw[dashed,thick] (A) -- (Q);
+% \draw[thick] (P) -- (Q);
+% \draw[thick] (P) -- (X) -- (Q);
+% \draw[|<->|] (0,-0.45) -- (1.2,-0.45) node[midway,fill=white] {\small $6$};
+% \node[below left] at (B) {$B$};
+% \node[below right] at (C) {$C$};
+% \node[above] at (A) {$A$};
+% \node[below] at (X) {$X$};
+% \node[above] at (3.15,2.75) {$\sqrt{k}$};
+% \node[left] at (0.9,2.6) {\small $30$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/a35438de134ecc478acd877ded7e5265.png
+% Kunci: 343
+
+% === Soal 25 | Topik: geometri | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+As shown in the figure below, circles $C_1$ and $C_2$ of radius $360$ are tangent to each other, and both tangent to straight line $\ell$. If circle $C_3$ is tangent to $C_1$, $C_2$ and $\ell$, and circle $C_4$ is tangent to $C_1$, $C_3$ and $\ell$, find the radius of $C_4$.
+
+% \usetikzlibrary{lindenmayersystems}
+% \begin{tikzpicture}[scale=1.1]
+% \draw[thick] (-3.6,0) -- (3.9,0) node[below] {$\ell$};
+% \draw[thick] (-1.8,1.8) circle (1.8);
+% \draw[thick] (1.8,1.8) circle (1.8);
+% \draw[thick] (0,0.45) circle (0.45);
+% \draw[thick] (-0.6,0.2) circle (0.2);
+% \fill (-1.8,1.8) circle (1pt);
+% \fill (1.8,1.8) circle (1pt);
+% \fill (0,0.45) circle (1pt);
+% \fill (-0.6,0.2) circle (1pt);
+% \node[above right] at (-1.8,1.8) {$C_1$};
+% \node[above right] at (1.8,1.8) {$C_2$};
+% \node[below right] at (0.35,0.1) {$C_3$};
+% \node[below left] at (-0.75,0.0) {$C_4$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/d3e75826f184013759d72a52390c0ec9.png
+% Kunci: 40
+
+% === Soal 26 | Topik: aljabar | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+Set $\{x\} = x - \lfloor x \rfloor$, where $\lfloor x \rfloor$ denotes the largest integer less than or equal to $x$. Find the number of real solutions to the equation
+\[
+\{x\} + \{x^2\} = 1, \quad |x| \le 10.
+\]
+% Kunci: 181
+
+% === Soal 27 | Topik: aljabar | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+Find the value of $\left\lfloor \left(\dfrac{3 + \sqrt{17}}{2}\right)^6 \right\rfloor$.
+% Kunci: 2040
+
+% === Soal 28 | Topik: geometri | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+A regular dodecagon ($12$-sided polygon) is inscribed in a circle of radius $10$. Find its area.
+% Kunci: 300
+
+% === Soal 29 | Topik: geometri | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+A triangular box is to be cut from an equilateral triangle of length $30\,\text{cm}$. Find the largest possible volume of the box (in $\text{cm}^3$).
+
+% \usetikzlibrary{lindenmayersystems}
+% \begin{tikzpicture}[scale=0.85]
+% \coordinate (L) at (0,0);
+% \coordinate (R) at (6,0);
+% \coordinate (T) at (3,5.196);
+% \draw[dashed] (L) -- (R) -- (T) -- cycle;
+% \coordinate (t1) at (2.3,0.9);
+% \coordinate (t2) at (3.7,0.9);
+% \coordinate (t3) at (3,2.1);
+% \draw[thick] (t1) -- (t2) -- (t3) -- cycle;
+% \draw[thick] (2.3,0.2) -- (3.7,0.2) -- (t2) -- (t1) -- cycle;
+% \draw[thick] (t1) -- (t3) -- (2.39,2.45) -- (1.69,1.25) -- cycle;
+% \draw[thick] (t2) -- (t3) -- (3.61,2.45) -- (4.31,1.25) -- cycle;
+% \draw[|<->|] (0,-0.5) -- (6,-0.5) node[midway,fill=white] {\small $30$ cm};
+% \end{tikzpicture}
+% images: /uploads/diagrams/cc5c1c26973d705b6f4afc6947b74d88.png
+% Kunci: 500
+
+% === Soal 30 | Topik: geometri | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+A hemisphere is placed on a sphere of radius $100\,\text{cm}$. The second hemisphere is placed on the first one, and the third hemisphere is placed on the second one (as shown below). Find the maximum height of the tower (in cm).
+
+% \usetikzlibrary{lindenmayersystems}
+% \begin{tikzpicture}[scale=0.9]
+% \draw[thick] (0,0) circle (1.5);
+% \draw[thick] (-1.1,1.0) -- (1.1,1.0);
+% \draw[thick] (-1.1,1.0) arc (180:0:1.1);
+% \draw[thick] (-0.75,1.75) -- (0.75,1.75);
+% \draw[thick] (-0.75,1.75) arc (180:0:0.75);
+% \draw[thick] (-0.5,2.3) -- (0.5,2.3);
+% \draw[thick] (-0.5,2.3) arc (180:0:0.5);
+% \draw[|<->|] (2.2,-1.5) -- (2.2,2.8) node[midway,fill=white] {$h$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/5d65462becb9487f20047d2be1c091e7.png
+% Kunci: 300
+
+% === Soal 31 | Topik: aljabar | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+Let $x, y, z$ be real numbers such that
+\[
+x + y + z = 1 \quad \text{and} \quad x^2 + y^2 + z^2 = 1.
+\]
+Let $m$ denote the minimum value of $x^3 + y^3 + z^3$. Find $9m$.
+% Kunci: 5
+
+% === Soal 32 | Topik: aljabar | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+Given an equilateral triangle of side $10$, divide each side into three equal parts, construct an equilateral triangle on the middle part, and then delete the middle part. Repeat this step for each side of the resulting polygon. Find $S^2$, where $S$ is the area of region obtained by repeating this procedure infinitely many times.
+
+% \usetikzlibrary{lindenmayersystems}
+% \begin{tikzpicture}[scale=0.62]
+% \foreach \o in {0,...,5} {
+%   \pgfmathsetmacro{\st}{1.5/(3^\o)}
+%   \begin{scope}[xshift=\o*3.1cm]
+%   \draw [l-system={Koch snowflake, axiom=F++F++F, order=\o, step=\st cm, angle=60}] lindenmayer system -- cycle;
+%   \node at (0.75,0.5) {\o};
+%   \end{scope}
+% }
+% \end{tikzpicture}
+% Kunci: 4800
+
+% === Soal 33 | Topik: teori-bilangan | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+Suppose
+\[
+\frac{1}{2013^{1000}} = a_1 + \frac{a_2}{2!} + \frac{a_3}{3!} + \cdots + \frac{a_n}{n!},
+\]
+where $n$ is a positive integer, $a_1, \ldots, a_n$ are nonnegative integers such that $a_k < k$ for $k = 2, \ldots, n$ and $a_n > 0$. Find the value of $n$.
+% Kunci: 60024
+
+% === Soal 34 | Topik: aljabar | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+Let $M$ be a positive integer. It is known that whenever $|ax^2 + bx + c| \le 1$ for all $|x| \le 1$, then $|2ax + b| \le M$ for all $|x| \le 1$. Find the smallest possible value of $M$.
+% Kunci: 4
+
+% === Soal 35 | Topik: kombinatorika | Sumber: SMO Senior Round 1 2013 | Tipe: fillinblank ===
+Consider integers $\{1, 2, \ldots, 10\}$. A particle is initially at $1$. It moves to an adjacent integer in the next step. What is the expected number of steps it will take to reach $10$ for the first time?
+% Kunci: 81

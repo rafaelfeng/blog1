@@ -1,0 +1,52 @@
+% ---
+% id: smo-senior-round-1-2010-round-1-5
+% status: tinjau
+% sumber:
+%   label: SMO Senior Round 1 2010 Round 1/5
+%   kompetisi: SMO Senior Round 1
+%   tahun: 2010
+%   jenjang: SMA
+%   babak: Round 1
+%   nomor: '5'
+%   negara: Singapore
+%   bidang: ge
+%   atribusi: SMO Senior Round 1 2010 Round 1
+%   asal: masuk/2026-12-24-smo-senior-round-1-2010-round-1-usbd/Singapore_Mathematical_Olympiad_(SMO)_2010_Senior_Section,_Round_1.txt
+%   ditambahkan: '2026-12-24'
+% klasifikasi:
+%   bahasa: en
+% jawaban: B
+% asli: content/bank/masuk/2026-12-24-smo-senior-round-1-2010-round-1-usbd/asli/smo-senior-round-1-2010-round-1-5.txt
+% ---
+\begin{problem}
+In the figure below, $ABC$ is an isosceles triangle inscribed in a circle with centre
+$O$ and diameter $AD$, with $AB = AC$. $AD$ intersects $BC$ at $E$, and $F$ is the midpoint
+of $OE$. Given that $BD$ is parallel to $FC$ and $BC = 2\sqrt{5}$ cm, find the length of $CD$
+in cm.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (O) at (0,0);
+\coordinate (A) at (-2,0);
+\coordinate (D) at (2,0);
+\coordinate (B) at (1.2,1.6);
+\coordinate (C) at (1.2,-1.6);
+\coordinate (E) at (1.2,0);
+\coordinate (F) at (0.6,0);
+\draw (O) circle (2);
+\draw (A) -- (D);
+\draw (A) -- (B) -- (E) -- (C) -- cycle;
+\draw (B) -- (D);
+\draw (F) -- (C);
+\node[left] at (A) {$A$};
+\node[right] at (D) {$D$};
+\node[above right] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[below] at (O) {$O$};
+\node[below] at (F) {$F$};
+\node[above right] at (E) {$E$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\dfrac{3\sqrt{5}}{2}$}{$\sqrt{6}$}{$2\sqrt{3}$}{$\sqrt{7}$}{$2\sqrt{6}$}
+\end{problem}

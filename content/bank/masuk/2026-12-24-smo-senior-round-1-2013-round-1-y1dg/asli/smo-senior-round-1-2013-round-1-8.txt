@@ -1,0 +1,41 @@
+% === Soal 8 | Topik: geometri | Sumber: SMO Senior Round 1 2013 | Tipe: mcq ===
+A square $ABCD$ and an equilateral triangle $PQR$ are inscribed in a circle centred at $O$ in such a way that $AB \parallel QR$. The sides $PQ$ and $PR$ of the triangle meet the side $AB$ of the square at $X$ and $Y$ respectively.
+
+% \usetikzlibrary{lindenmayersystems}
+% \begin{tikzpicture}[scale=1.0]
+% \coordinate (O) at (0,0);
+% \coordinate (A) at (-1.5,2.0);
+% \coordinate (B) at (1.5,2.0);
+% \coordinate (C) at (1.5,-2.0);
+% \coordinate (D) at (-1.5,-2.0);
+% \coordinate (P) at (0,2.5);
+% \coordinate (Q) at (2.165,-1.25);
+% \coordinate (R) at (-2.165,-1.25);
+% \coordinate (X) at (-0.289,2.0);
+% \coordinate (Y) at (0.289,2.0);
+% \draw[thick] (O) circle (2.5);
+% \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw[thick] (P) -- (Q) -- (R) -- cycle;
+% \draw (O) -- (X);
+% \draw (O) -- (Y);
+% \draw (O) ++(85:0.9) arc (85:95:0.9);
+% \node[above left] at (A) {$A$};
+% \node[above right] at (B) {$B$};
+% \node[below right] at (C) {$C$};
+% \node[below left] at (D) {$D$};
+% \node[above] at (P) {$P$};
+% \node[right] at (Q) {$Q$};
+% \node[left] at (R) {$R$};
+% \node[above left] at (X) {$X$};
+% \node[above right] at (Y) {$Y$};
+% \node[below] at (O) {$O$};
+% \end{tikzpicture}
+
+The value of $\tan \angle XOY$ is
+(A) $\dfrac{1}{\sqrt{3}}$;
+(B) $1$;
+(C) $\dfrac{\sqrt{6} - \sqrt{3}}{\sqrt{2}}$;
+(D) $\dfrac{2\sqrt{2} - 2}{\sqrt{3}}$;
+(E) $\sqrt{3}$.
+% images: /uploads/diagrams/7fb459dfbd7d6e7203ae2cd9989234f1.png
+% Kunci: C

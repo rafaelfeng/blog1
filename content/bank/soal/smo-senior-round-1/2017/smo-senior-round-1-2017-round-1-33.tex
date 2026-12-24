@@ -1,0 +1,38 @@
+% ---
+% id: smo-senior-round-1-2017-round-1-33
+% status: tinjau
+% sumber:
+%   label: SMO Senior Round 1 2017 Round 1/33
+%   kompetisi: SMO Senior Round 1
+%   tahun: 2017
+%   jenjang: SMA
+%   babak: Round 1
+%   nomor: '33'
+%   negara: Singapore
+%   bidang: ge
+%   atribusi: SMO Senior Round 1 2017 Round 1
+%   asal: masuk/2026-12-24-smo-senior-round-1-2017-round-1-0azz/SMO_2017_Senior_Section_(Round_1).txt
+%   ditambahkan: '2026-12-24'
+% klasifikasi:
+%   bahasa: en
+% jawaban: '108'
+% asli: content/bank/masuk/2026-12-24-smo-senior-round-1-2017-round-1-0azz/asli/smo-senior-round-1-2017-round-1-33.txt
+% ---
+\begin{problem}
+Two lines $PQ$ and $RS$ connect the vertices of a regular decagon (10-sided polygon) and intersect at the point $T$. Suppose $\angle PTS = x^\circ$. Find $x$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+\foreach \k in {0,...,9} { \coordinate (V\k) at ({90+36*\k}:1.5); }
+\draw (V0) \foreach \k in {1,...,9} { -- (V\k) } -- cycle;
+\coordinate[label=above left:$Q$] (Q) at (V1);
+\coordinate[label=left:$S$] (S) at (V3);
+\coordinate[label=right:$P$] (P) at (V7);
+\coordinate[label=right:$R$] (R) at (V9);
+\draw (P) -- (Q);
+\draw (R) -- (S);
+\coordinate[label=above right:$T$] (T) at (0,0.573);
+\fill (T) circle (1pt);
+\end{tikzpicture}
+\end{center}
+\end{problem}
