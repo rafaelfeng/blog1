@@ -1,6 +1,6 @@
 % ---
 % id: lmnas-ugm-2021-penyisihan-4
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: LMNas UGM 2021 Penyisihan/4
 %   kompetisi: LMNas UGM
@@ -12,17 +12,54 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-lmnas-ugm-2021-penyisihan-2ryc/tempel.tex
 %   ditambahkan: '2026-12-21'
-% periksa:
-%   - sumber
 % asli: content/bank/masuk/2026-12-21-lmnas-ugm-2021-penyisihan-2ryc/asli/lmnas-ugm-2021-penyisihan-4.txt
 % ---
 \begin{problem}
 Diberikan segilima beraturan dan $3$ buah segitiga identik seperti pada gambar. Jika $O$ adalah titik tengah segilima beraturan, maka perbandingan luas $\triangle AOB : \triangle BOC$ adalah \dots
+
+\begin{tikzpicture}[thick, dot/.style={circle, fill, inner sep=1.2pt},scale=0.8]
+
+    % Main vertices
+    \coordinate (A) at (0, 4);
+    \coordinate (B) at (-1.5, 0);
+    \coordinate (C) at (1.5, 0);
+
+    % Points along sides AB and AC
+    \coordinate (D) at ($(A)!0.32!(B)$); % Upper point on AB
+    \coordinate (E) at ($(A)!0.32!(C)$); % Upper point on AC
+    \coordinate (F) at ($(A)!0.60!(B)$); % Lower point on AB
+    \coordinate (G) at ($(A)!0.60!(C)$); % Lower point on AC
+
+    % Center point O
+    \coordinate (O) at (0, 1.85);
+
+    % Draw the lines
+    \draw (A) -- (B);
+    \draw (A) -- (C);
+    \draw (D) -- (E);
+    \draw[name path=CF] (C) -- (F);
+    \draw[name path=BG] (B) -- (G);
+
+    % Find intersection of BG and CF
+    \path[name intersections={of=CF and BG, by=I}];
+
+    % Draw dots at all key points
+    \foreach \p in {A, B, C, D, E, F, G, I, O} {
+        \node[dot] at (\p) {};
+    }
+
+    % Add labels
+    \node[above] at (A) {$A$};
+    \node[below left] at (B) {$B$};
+    \node[below right] at (C) {$C$};
+    \node[above] at (O) {$O$};
+
+\end{tikzpicture}
 \begin{enumerate}[label=\alph*.]
- \item $(2\sin 72^\circ) : 1$
- \item $(2\cos 72^\circ) : 1$
- \item $(\cos 72^\circ) : 2$
- \item $(\sin 72^\circ) : 2$
- \item $(\sin 72^\circ \cos 72^\circ) : 2$
+\item $(2\sin 72^\circ) : 1$
+\item $(2\cos 72^\circ) : 1$
+\item $(\cos 72^\circ) : 2$
+\item $(\sin 72^\circ) : 2$
+\item $(\sin 72^\circ \cos 72^\circ) : 2$
 \end{enumerate}
 \end{problem}
