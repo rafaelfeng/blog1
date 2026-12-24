@@ -30,7 +30,7 @@ several roles changes between them at the top of the menu.
 
 One class is `kursus/ruang.html?k=`: sessions, syllabus, materials, quizzes, questions, pupils with the mark book, reports.
 Open to everyone: `kursus/index.html` (list) and `kursus/kelas.html?k=` (syllabus, tutor, next sessions, price, enrollment).
-Around a quiz: `susun` (write), `tugas` (do), `periksa` (mark); also `rapor` (report) and `bantuan` (messages to the manager).
+Around a quiz: `susun` (write, or read a `.tex` file, see docs/import-tex.md), `tugas` (do), `periksa` (mark); also `rapor` (report) and `bantuan` (messages to the manager).
 
 ## Who does what
 

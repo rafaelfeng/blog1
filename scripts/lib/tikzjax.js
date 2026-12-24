@@ -17,6 +17,10 @@
 
   // the libraries of latex/tikz-preamble.tex that TikZJax ships
   var LIBS = 'calc,angles,positioning,intersections,quotes,decorations.markings,decorations.pathreplacing,patterns,arrows,arrows.meta,shapes.geometric,through,trees,fadings';
+  // others that it ships, loaded only for a picture that uses them
+  var LAIN = [[/snake|zigzag|coil|random steps|\bbumps\b/, 'decorations.pathmorphing'], [/cross out|strike out|rounded rectangle|chamfered/, 'shapes.misc'], [/on background layer|background rectangle/, 'backgrounds'],
+    [/\bfit\s*=/, 'fit'], [/\\matrix\b|matrix of/, 'matrix'], [/shadow/, 'shadows'], [/\bshading\s*=|ball color/, 'shadings'], [/callout/, 'shapes.callouts'], [/rectangle split|circle split/, 'shapes.multipart'],
+    [/\bstate\b|automaton/, 'automata'], [/canvas is [xyz]{2}/, '3d'], [/start chain/, 'chains'], [/text along path/, 'decorations.text'], [/\bbend\b.*flex|\bbending\b/, 'bending'], [/\bspy\b/, 'spy'], [/cloud|starburst|signal/, 'shapes.symbols'], [/single arrow|double arrow/, 'shapes.arrows'], [/Dots\[|Lines\[|Stars\[/, 'patterns.meta']];
 
   // The site's preamble without what TikZJax cannot load itself (packages and libraries are
   // passed as attributes; fonts and tkz-euclide are not available in the browser).
@@ -30,6 +34,10 @@
     s = s.split('\n').filter(function (l) { return !/\\tkz/.test(l); }).join('\n');
     return s.replace(/\n{2,}/g, '\n').trim();
   }
+
+  // TikZJax has no place for the definition of a hatch pattern and typesets it as text in an empty
+  // font, so the area stays white. Written into the drawing itself, the definition works.
+  var ARSIR = '\\makeatletter\\def\\pgf@sys@svg@make@defs#1#2{\\pgfsysprotocol@literal{#2}}\\def\\pgf@sys@svg@ref@defs#1{}\\makeatother';
 
   function supported(code) {
     return !/\\tkz[A-Z]|\\usepackage|\\begin\{(?:circuitikz|forest)\}/.test(code || '');
@@ -46,7 +54,7 @@
     if (/\\begin\{tikzcd\}/.test(code)) pk['tikz-cd'] = '';
     var body = String(code).trim().replace(/<\/script/gi, '<\\/script');
     return '<script type="text/tikz" data-show-console="false" data-tex-packages="' + escAttr(JSON.stringify(pk)) +
-      '" data-tikz-libraries="' + LIBS + '" data-add-to-preamble="' + escAttr(safePreamble(preamble, plots)) + '">' + body + '</script>';
+      '" data-tikz-libraries="' + LAIN.reduce(function (s, l) { return l[0].test(code) ? s + ',' + l[1] : s; }, LIBS) + '" data-add-to-preamble="' + escAttr(safePreamble(preamble, plots) + (/pattern/.test(code) ? '\n' + ARSIR : '')) + '">' + body + '</script>';
   }
 
   // ---------------------------------------------------------------- browser only

@@ -644,6 +644,15 @@ async function main() {
     recursive: true, filter: (f) => !f.endsWith('.map'),
   });
   fs.mkdirSync(path.join(DIST, 'assets', 'vendor'), { recursive: true });
+  fs.copyFileSync(path.join(__dirname, 'lib', 'impor-tex.js'), path.join(DIST, 'assets', 'js', 'impor-tex.js'));
+  // Asymptote as WebAssembly (LGPL-3.0) for pictures in contests and quizzes. Stored compressed: the
+  // program is 33 MB, and Cloudflare Pages takes files up to 25 MB. src/assets/asymptote/pekerja.js unpacks it.
+  {
+    const dari = path.join(ROOT, 'node_modules', 'asymptote-web', 'dist'), ke = path.join(DIST, 'assets', 'vendor', 'asymptote');
+    fs.mkdirSync(ke, { recursive: true });
+    for (const f of ['asymptote.js', 'asymptote-web.js', 'utils.js']) fs.copyFileSync(path.join(dari, f), path.join(ke, f));
+    for (const f of ['asymptote.wasm', 'asy.data']) fs.writeFileSync(path.join(ke, `${f}.gz`), require('zlib').gzipSync(fs.readFileSync(path.join(dari, f)), { level: 9 }));
+  }
   fs.copyFileSync(path.join(ROOT, 'node_modules', 'js-yaml', 'dist', 'browser', 'js-yaml.umd.min.js'), path.join(DIST, 'assets', 'vendor', 'js-yaml.min.js'));
   // html-to-image (MIT): print pages are drawn as images
   fs.copyFileSync(path.join(ROOT, 'node_modules', 'html-to-image', 'dist', 'html-to-image.js'), path.join(DIST, 'assets', 'vendor', 'html-to-image.js'));

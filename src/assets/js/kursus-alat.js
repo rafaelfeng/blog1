@@ -128,18 +128,8 @@
     return { buka: buka };
   }
 
-  // ---- text of problems: LaTeX, always cleaned by aman.js
-  var tikzPre = '';
-  if (window.PBTikz && window.OSNTex) window.PBTikz.preamble().then(function (t) { tikzPre = t; }, function () {});
-  function latex(src) {
-    var T = window.OSNTex;
-    try {
-      return T.renderBlocks(T.stripComments(String(src || '')), {
-        warn: function () {}, ref: function (k) { return T.escapeHtml(k); }, image: function (f) { return '<p>[gambar ' + T.escapeHtml(f) + ' tidak didukung, pakai TikZ]</p>'; },
-        tikz: function (kode) { return window.PBTikz && window.PBTikz.supported(kode) ? '<div class="tikz-browser">' + window.PBTikz.tag(kode, tikzPre) + '</div>' : '<p>[gambar ini tidak didukung]</p>'; },
-      });
-    } catch (e) { return '<p class="kt-galat">' + T.escapeHtml(e.message) + '</p>'; }
-  }
+  // ---- text of problems: LaTeX with pictures (gambar-tex.js), always cleaned by aman.js
+  function latex(src) { try { return window.PBGambar.render(src); } catch (e) { return '<p class="kt-galat">' + window.OSNTex.escapeHtml(e.message) + '</p>'; } }
   // a problem of the bank by its id; its pictures stand one folder up from bank/<id>/
   function dariBank(id) {
     return fetch(ROOT + 'bank/' + encodeURIComponent(id) + '/soal.html').then(function (r) { if (!r.ok) throw new Error('soal bank'); return r.text(); })
