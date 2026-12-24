@@ -125,10 +125,12 @@
   }
 
   // ---------------------------------------------------------------- overview
-  var ANTRE = [['pesanan', 'pesanan buku', 'Cek transfernya, lalu aktifkan.', 'kelola.html'], ['daftar', 'pendaftaran kelas', 'Terima atau tolak.', 'kelola-kursus.html#permintaan'], ['bukti', 'bukti transfer', 'Cocokkan dengan mutasi rekening.', 'kelola-kursus.html#permintaan'], ['lamaran', 'lamaran pengajar', 'Baca pengalamannya.', 'kelola-kursus.html#permintaan'],
+  var ANTRE = [['pesanan', 'pesanan buku', 'Cek transfernya, lalu aktifkan.', 'kelola.html'], ['daftar', 'pendaftaran kelas', 'Terima atau tolak.', 'kelola-kursus.html#permintaan'], ['bukti', 'bukti pembayaran', 'Cocokkan dengan mutasi rekening.', 'kelola-bayar.html'], ['lamaran', 'lamaran pengajar', 'Baca pengalamannya.', 'kelola-kursus.html#permintaan'],
     ['setuju', 'materi atau simulasi', 'Tampil ke murid setelah kamu setujui.', '#persetujuan'], ['jurnal', 'jurnal belum ditinjau', 'Baca, lalu setujui atau minta dilengkapi.', '#jurnal'], ['tiket', 'pesan baru', 'Pertanyaan dan permintaan pengganti.', 'kelola-kursus.html#tiket'], ['tanya', 'pertanyaan peserta kontes', 'Jawab dari halaman kontesnya.', 'kelola-kontes.html'], ['laporan', 'laporan soal', 'Soal atau kunci yang dianggap keliru.', 'kelola-diskusi.html'], ['komentar', 'komentar dilaporkan', 'Sembunyikan atau biarkan.', 'kelola-diskusi.html'], ['sewa', 'permintaan sewa', 'Penyelenggara baru menunggu.', 'kelola-sewa.html']];
   X.ringkasan = function () {
-    return [X.kotak(function () { return Promise.all([X.rpc('kelola_konsol'), X.rpc('kelola_konsol_tepat', { dari: X.iso(-29), hingga: X.iso(1) }), X.rpc('kelola_konsol_statistik', { bulan: 6 }), X.rpc('kelola_konsol_jejak')]); }, function (r) {
+    return [X.kotak(function () { return Promise.all([X.rpc('kelola_konsol'), X.rpc('kelola_konsol_tepat', { dari: X.iso(-29), hingga: X.iso(1) }), X.rpc('kelola_konsol_statistik', { bulan: 6 }), X.rpc('kelola_konsol_jejak'), K.rpc('kelola_bayar_tunggu').catch(function () { return null; })]); }, function (r) {
+      if (r[4] != null) r[0].antre.bukti = r[4]; // proofs of every kind (supabase/bayar.sql)
+
       var d = r[0], S = r[1], st = r[2], a = d.angka, kini = Date.now(), hari = K.hariKe(kini), n = H.jumlah(S.filter(function (s) { return s.mulai <= kini; }).map(function (s) { return H.periksa(s, d.aturan, kini); })), L = ANTRE.filter(function (x) { return d.antre[x[0]]; }), jum = L.reduce(function (t, x) { return t + d.antre[x[0]]; }, 0);
       var kurang = S.filter(function (s) { return H.kurang(H.periksa(s, d.aturan, kini)).length; }), ini = S.filter(function (s) { return K.hariKe(s.mulai) === hari; }).reverse(), besok = S.filter(function (s) { return K.hariKe(s.mulai) === hari + 1 && s.status === 'jadwal'; }).length;
       X.simpanAturan(d.aturan);

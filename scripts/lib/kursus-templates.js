@@ -53,7 +53,7 @@ const ISI = [
     '<dl class="ku-rapor"><div><dt>Hadir</dt><dd style="--isi:92%"></dd></div><div><dt>Tugas</dt><dd style="--isi:78%"></dd></div><div><dt>Kuis</dt><dd style="--isi:64%"></dd></div></dl>'],
 ];
 const TANYA = [
-  ['Bagaimana cara membayarnya?', 'Lewat transfer. Setelah mendaftar, nomor rekening dan nomor pendaftaranmu muncul di ruang belajar. Kirim bukti transfernya lewat WhatsApp, dan kelasnya terbuka setelah diperiksa pengelola.'],
+  ['Bagaimana cara membayarnya?', 'Lewat transfer. Setelah mendaftar, nomor rekening dan nomor pendaftaranmu muncul di ruang belajar. Unggah bukti transfernya di sana atau kirim lewat WhatsApp, dan kelasnya terbuka setelah diperiksa pengelola.'],
   ['Bagaimana kalau aku tidak bisa hadir?', 'Tekan "Tidak bisa hadir" di jadwalmu supaya pengajar tahu. Catatan, materi, dan pekerjaan rumahnya tetap ada di ruang kelas.'],
   ['Apakah orang tua bisa memantau?', 'Bisa. Kamu membuat kode, orang tuamu memasukkannya di akun sendiri, lalu melihat jadwal, kehadiran, nilai, rapor, dan tagihan.'],
   ['Apakah ada kelas privat?', 'Kamu bisa memintanya dari halaman Bantuan. Ceritakan materi dan waktu yang kamu inginkan.'],
