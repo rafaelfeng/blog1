@@ -9,7 +9,7 @@
 'use strict';
 const { escapeHtml: e } = require('./tex');
 const { layout } = require('./templates');
-const { LOGO, tampilan, PERAN_ISI } = require('./kerangka');
+const { LOGO, namaMerek, tampilan, PERAN_ISI } = require('./kerangka');
 
 const DAPAT = [
   ['Jadwal dan jurnal', 'Rencanakan pertemuan mingguan sekaligus, lalu catat materi, pekerjaan rumah, dan kehadiran setelah mengajar.'],
@@ -50,7 +50,7 @@ function bingkai(site) {
     kepala: '<link rel="stylesheet" href="assets/css/lamaran.css">\n',
     // before the first drawing: somebody with a session does not see the advertising flash by
     atas: `<script>try{if(localStorage.getItem('pb.sesi'))document.body.dataset.tahap='muat'}catch(e){}</script><header class="lm-atas"><a class="skip-link" href="#isi">Langsung ke isi</a><div class="container">
-  <a class="brand" href="index.html">${LOGO}<span class="brand-text">${e(site.title)}<small>Lamaran pengajar</small></span></a>
+  <a class="brand" href="index.html">${LOGO}<span class="brand-text">${namaMerek(site)}<small>Lamaran pengajar</small></span></a>
   <div class="lm-atas-kanan">${tampilan(site)}<a class="btn btn-ghost u-tamu" href="login.html" data-login-return>Masuk</a><span class="lm-akun u-masuk"><span class="akun-bulat" data-akun-inisial aria-hidden="true"></span><span data-akun-label></span></span></div>
 </div></header>${PERAN_ISI}`,
     bawah: `<footer class="lm-kaki"><div class="container"><p>© ${new Date().getFullYear()} ${e(site.author || site.organization || site.title)}</p><a href="index.html">Ke ${e(site.title)}</a></div></footer>`,

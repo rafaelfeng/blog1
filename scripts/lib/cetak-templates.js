@@ -28,12 +28,12 @@ function bilah({ rel, kembali, judul, opsi, nama, tip }) {
     </div>`;
 }
 
-// The angle of the logo, drawn large; the title stands above it.
+// The two curves of the logo, drawn large; the title stands above them.
 function sampul({ rel, site, jenis, judul, sub, logo }) {
   return `<template data-print-cover>
-      <svg class="pp-cover-sudut" viewBox="0 0 794 640" width="794" height="640" aria-hidden="true">
-        <path d="M430 70 L250 381.8 A360 360 0 0 0 610 381.8 Z" fill="#FFCF33"/>
-        <path d="M70 693.5 L430 70 L790 693.5" fill="none" stroke="#2340D6" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/>
+      <svg class="pp-cover-lambang" viewBox="0 0 794 640" width="794" height="640" aria-hidden="true">
+        <path d="M0 130 H40 C450 130 450 540 860 540" fill="none" stroke="#2340D6" stroke-width="100"/>
+        <path d="M0 540 H40 C450 540 450 130 860 130" fill="none" stroke="#FFCF33" stroke-width="100"/>
       </svg>
       <div class="pp-cover-merek">${LOGO(rel)}<span>${e(site.title)}</span></div>
       <div class="pp-cover-isi">

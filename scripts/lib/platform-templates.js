@@ -14,6 +14,12 @@ const { grafikTahun } = require('./koleksi-templates');
 const { urlKelas } = require('./kerangka');
 const { derajat, daftarKelas, contoh, caraIkut, ISI, CARA_TAMU } = require('./kursus-templates');
 
+// The logo as a figure of a paper, in the manner of TikZ: y = f(x) = (12x - x^3)/8 and y = g(x) = -f(x).
+const GRAFIK = `<svg class="ld-grafik" viewBox="0 0 280 240" width="280" height="240" role="img" aria-label="Grafik dua fungsi f dan g yang berpotongan, seperti logo">
+      <path class="p" d="M52 223.4V16.6M96 223.4V16.6M184 223.4V16.6M228 223.4V16.6M21.2 208H258.8M21.2 164H258.8M21.2 76H258.8M21.2 32H258.8"/><path class="s" d="M14.6 120H263.2M140 230.0V12.2"/><path class="u" d="M271.1 120l-13 -5 3.5 5 -3.5 5zM140 4.3l-5 13 5 -3.5 5 3.5z"/>
+      <path class="g" d="M52 32C110.7 32 169.3 208 228 208"/><path class="f" d="M52 208C110.7 208 169.3 32 228 32"/><circle class="u" cx="140" cy="120" r="4.5"/>
+      <g class="h"><text x="262" y="140">x</text><text x="120" y="16">y</text><text x="234" y="38">f</text><text x="234" y="214">g</text></g></svg>`;
+
 const fmt = (n) => Number(n).toLocaleString('id-ID');
 const BIDANG_KET = {
   al: 'Persamaan, pertidaksamaan, fungsi, dan barisan', ko: 'Pencacahan, peluang, dan strategi',
@@ -104,7 +110,7 @@ function landingPage({ site, books, data }) {
         ${sv ? '<p class="ld-catatan u-tamu">Akunnya gratis. Kelas, jadwal, dan biayanya terlihat setelah kamu masuk.</p>' : ''}
       </div>
       ${papan}` : `<div class="ld-intro">
-        <h1>${items.length ? 'Satu sudut untuk semua soal olimpiade' : e(site.title)}</h1>
+        <h1>${items.length ? 'Semua soal olimpiade, selangkah demi selangkah' : e(site.title)}</h1>
         ${items.length ? `<p class="ld-lead">${ketBank}</p>` : `<p class="ld-lead">${e(site.tagline || '')}</p>`}
       </div>
       ${Sudut.html()}`;
@@ -151,6 +157,10 @@ function landingPage({ site, books, data }) {
   <section class="container ld-section" aria-labelledby="ld-latihan">
     <header class="ld-head"><h2 id="ld-latihan">Berlatih rutin</h2></header>
     <div class="ld-kegiatan">${kegiatan}</div>
+  </section>` : ''}
+  ${site.filosofi ? `
+  <section class="container ld-section ld-filosofi" aria-labelledby="ld-filosofi">
+    ${GRAFIK}<div><h2 id="ld-filosofi">${e(site.filosofi.judul)}</h2><p>${e(site.filosofi.isi)}</p></div>
   </section>` : ''}
   ${book ? `
   <section class="ld-buku" aria-labelledby="ld-buku">

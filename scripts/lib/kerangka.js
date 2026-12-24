@@ -19,7 +19,9 @@ const PERAN_ISI = '<script>PBPeran(1)</script>';
 // the logo: src/assets/img/logo.svg, drawn inside the page so that it can move (docs/merek.md)
 const LOGO = fs.readFileSync(path.join(SRC, 'img', 'logo.svg'), 'utf8').trim()
   .replace(/<svg [^>]*viewBox="([^"]+)"[^>]*>/, '<svg class="brand-logo" viewBox="$1" width="40" height="40" aria-hidden="true">');
-const brand = (site, rel) => `<a class="brand" href="${rel}index.html">${LOGO}<span class="brand-text">${e(site.title)}${site.subtitle ? `<small>${e(site.subtitle)}</small>` : ''}</span></a>`;
+// the name with the x of the logo in color; one element, so screen readers and search read one word
+const namaMerek = (site) => `<span>${e(site.title).replace(/x/i, '<i class="merek-x">$&</i>')}</span>`;
+const brand = (site, rel) => `<a class="brand" href="${rel}index.html">${LOGO}<span class="brand-text">${namaMerek(site)}${site.subtitle ? `<small>${e(site.subtitle)}</small>` : ''}</span></a>`;
 
 const PANAH = '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const hitung = (id) => ` <b class="k-hitung" data-hitung="${id}" hidden></b>`;
@@ -140,4 +142,4 @@ function footer(site, { depan = false } = {}) {
   </div></footer>`;
 }
 
-module.exports = { LOGO, urlKelas, ajakKelas, muatAlat, PASANG_LAGI, tampilan, header, footer, sectionOf, PERAN_AWAL, PERAN_ISI };
+module.exports = { LOGO, namaMerek, urlKelas, ajakKelas, muatAlat, PASANG_LAGI, tampilan, header, footer, sectionOf, PERAN_AWAL, PERAN_ISI };

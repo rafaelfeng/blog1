@@ -121,9 +121,9 @@ body.print-view {
 .pp-img { width: 794px; max-width: 100%; height: auto; background: #fff; box-shadow: 0 1px 3px rgba(18, 26, 62, .18); user-select: none; -webkit-user-drag: none; }
 body.print-view:not(.pp-ready) .sheet:not(.pp-page) { opacity: .55; }
 
-/* ---------- cover: the angle of the logo on white paper ---------- */
+/* ---------- cover: the curves of the logo on white paper ---------- */
 .sheet.pp-cover { display: block; padding: 0; }
-.pp-cover-sudut { position: absolute; left: 130px; bottom: 0; }
+.pp-cover-lambang { position: absolute; left: 0; bottom: 0; }
 .pp-cover-merek { position: absolute; left: 68px; top: 60px; display: flex; align-items: center; gap: 11px; font-size: 17px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
 .pp-cover-merek img { width: 36px; height: 36px; }
 .pp-cover-isi { position: absolute; left: 68px; right: 68px; top: 160px; }
