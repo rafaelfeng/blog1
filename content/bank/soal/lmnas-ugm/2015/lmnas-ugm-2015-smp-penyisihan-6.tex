@@ -1,0 +1,37 @@
+% ---
+% id: lmnas-ugm-2015-smp-penyisihan-6
+% status: tinjau
+% sumber:
+%   label: LMNas UGM 2015 SMP Penyisihan/6
+%   kompetisi: LMNas UGM
+%   tahun: 2015
+%   jenjang: SMP
+%   babak: Penyisihan
+%   nomor: '6'
+%   negara: Indonesia
+%   atribusi: LMNas UGM 2015 SMP Penyisihan
+%   asal: masuk/2026-12-24-lmnas-ugm-2015-smp-penyisihan-0psr/tempel.tex
+%   ditambahkan: '2026-12-24'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-24-lmnas-ugm-2015-smp-penyisihan-0psr/asli/lmnas-ugm-2015-smp-penyisihan-6.txt
+% ---
+\begin{problem}
+Diperhatikan gambar berikut
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+ \coordinate (O) at (0,0);
+ \coordinate (A) at (60:2);
+ \coordinate (B) at (240:2);
+ \coordinate (C) at (0:2);
+ \coordinate (D) at (-60:2);
+ \coordinate (E) at (1,0);
+ \draw[thick] (O) circle (2);
+ \draw[thick] (A) -- (B) (O) -- (C) (A) -- (D) (B) -- (C);
+ \pic[draw, angle radius=0.25cm] {right angle=A--E--C};
+ \foreach \p/\a in {O/left, A/above right, B/below left, C/right, D/below right, E/below left} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+Diketahui $O$ adalah titik pusat lingkaran. Jika luas $AOE =$ luas $BEC$ dan panjang $AD=1$, maka luas lingkaran diatas adalah \dots
+\choices{$\frac{\pi}{2}$}{$\frac{\pi}{3}$}{$\frac{\pi}{4}$}{$\frac{\pi}{5}$}{$\frac{\pi}{6}$}
+\end{problem}
