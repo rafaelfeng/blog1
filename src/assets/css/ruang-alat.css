@@ -228,21 +228,6 @@
 :is(.kl-poster, .ku-kepala) .kl-sampul { background: none; }
 .ku-daftar .kl-sampul { background: linear-gradient(140deg, color-mix(in srgb, var(--w) 80%, #fff), var(--w) 45%, color-mix(in srgb, var(--w) 64%, #000)); }
 .ku-daftar > li { box-shadow: var(--ra-teduh); border-width: 1px; }
-.ku-contoh { background: radial-gradient(90% 120% at 100% 0, var(--biru-muda), transparent 60%), var(--rk-muda); }
-.ku-contoh > * { box-shadow: 0 18px 34px -24px rgba(18, 26, 62, .5); }
-.ku-contoh > .ku-rapor, .ku-contoh > .ku-tanya { box-shadow: none; }
-.ku-simulasi, .ku-berkas { width: min(100%, 340px); padding: 18px 20px; border-radius: 14px; background: var(--card); border: 1.5px solid var(--rule); }
-.ku-simulasi p { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 12px; }
-.ku-simulasi b { font: 700 1.4rem/1 var(--judul-huruf); font-variant-numeric: tabular-nums; }
-.ku-simulasi span { font-size: .9rem; color: var(--ink-3); }
-.ku-simulasi ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; }
-.ku-simulasi li { display: grid; place-items: center; aspect-ratio: 1; border-radius: 6px; border: 1.5px solid var(--rule); font-size: .76rem; font-weight: 700; }
-.ku-simulasi li[data-ya] { background: var(--biru); border-color: var(--biru); color: #fff; }
-.ku-simulasi li[data-r] { background: var(--kuning); border-color: var(--kuning); color: var(--rk-tinta); }
-.ku-isi .ku-berkas { display: grid; gap: 0; padding: 6px 20px; }
-.ku-berkas li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; padding: 12px 0; font-size: .92rem; color: var(--ink-3); border-bottom: 1px solid var(--rule); }
-.ku-berkas li:last-child { border: 0; }
-.ku-berkas b { color: var(--ink); font-size: 1rem; }
 .ku-coba { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 24px 44px; align-items: center; margin: 64px 0 0; padding: 36px 40px; border-radius: 26px; border: 1px solid var(--rule); background: linear-gradient(120deg, color-mix(in srgb, var(--kuning) 26%, var(--card)), var(--card) 60%); box-shadow: var(--ra-teduh); }
 .situs.rk main .ku-coba h2 { margin: 0 0 6px; font-size: clamp(1.7rem, 3vw, 2.2rem); }
 .ku-coba p { margin: 0; }

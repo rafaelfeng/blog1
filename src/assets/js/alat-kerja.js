@@ -23,9 +23,10 @@
       sekali(menu, '[data-untuk="' + m + '"]', isi.rel);
       sekali(jari, '[data-untuk="' + m + '"]', isi.jari, jari && jari.querySelector('[data-rel-buka]'));
     });
+    sekali(pilih, '[data-peran="pelamar"]', X.lamaran);
     window.PBPeran(1);
   }
-  var JABATAN = [['pengelola', 'Pengelola'], ['penyelenggara', 'Penyelenggara'], ['pengajar', 'Pengajar'], ['korektor', 'Korektor']];
+  var JABATAN = [['pengelola', 'Pengelola'], ['penyelenggara', 'Penyelenggara'], ['pengajar', 'Pengajar'], ['korektor', 'Korektor'], ['pelamar', 'Calon pengajar']];
   window.PBAlat = {
     pasang: pasang,
     jabatan: function (l) { return (JABATAN.filter(function (j) { return l.indexOf(j[0]) >= 0; })[0] || [])[1]; },

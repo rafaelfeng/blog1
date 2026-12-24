@@ -88,11 +88,19 @@ test('jadi-pengajar.html: a page of its own whose fields the script finds', () =
   const { lamaranPage } = require('../lib/lamaran-templates'), html = lamaranPage({ site }), js = baca('src/assets/js/lamaran.js');
   assert.doesNotMatch(html, /class="topbar"|rk-rel|rk-umum/);
   for (const [, k] of js.matchAll(/\$\('\[(data-lm-[a-z]+)\]'\)/g)) assert.ok(html.includes(` ${k}`), k);
-  for (const n of ['jenjang', 'bidang', 'lain', 'pendidikan', 'pengalaman', 'tautan', 'bio']) assert.ok(html.includes(`name="${n}"`), n);
-  assert.doesNotMatch(js, /innerHTML|insertAdjacentHTML/);
+  const { PILIHAN, BAGIAN } = require('../lib/lamaran-templates'), rapi = /function situs\.rapi_lamaran[^]*?\$\$([^]*?)\$\$/.exec(sql)[1];
+  for (const n of ['jenjang', 'bidang', 'lain', 'pengalaman', 'bio', ...['TEKS', 'BANYAK', 'SATU'].flatMap((v) => eval(new RegExp(`\\b${v} = (\\[[^\\]]*\\])`).exec(js)[1]))]) { assert.ok(html.includes(`name="${n}"`), n); assert.ok(html.includes(`data-isian="${n}"`), n); }
+  // each question of the page is kept by the server, with the same choices and at least the same length
+  for (const [, n] of rapi.matchAll(/p ->>? '(\w+)'/g)) assert.ok(html.includes(`name="${n}"`), `${n} is not in the form`);
+  for (const x of Object.values(PILIHAN).flat()) assert.ok(rapi.includes(`'${x}'`), x);
+  for (const [, n, m] of rapi.matchAll(/situs\.(?:teks|rapi)\(p ->> '(\w+)', (\d+)\)/g)) assert.equal(+new RegExp(`name="${n}"[^>]*maxlength="(\\d+)"`).exec(html)[1], +m, n);
+  for (const [id] of BAGIAN) assert.ok(html.includes(`data-lm-bagian="${id}"`), id);
+  // a visitor makes an account first: the form is hidden until the script has seen a session
+  assert.match(baca('src/assets/css/lamaran.css'), /body:not\(\[data-tahap="tulis"\], \[data-tahap="ubah"\]\) \.lm-dua/);
+  assert.doesNotMatch(js + baca('src/assets/js/lamaran-isi.js'), /innerHTML|insertAdjacentHTML/);
   // the longest answer still fits what the server keeps
   const panjang = (n) => +new RegExp(`name="${n}"[^>]*maxlength="(\\d+)"`).exec(html)[1];
-  assert.ok(panjang('pendidikan') + panjang('tautan') + panjang('pengalaman') + 24 <= 3000);
+  assert.ok(panjang('pengalaman') <= 3000);
   assert.ok(html.includes('assets/js/lamaran.js'));
 });
 

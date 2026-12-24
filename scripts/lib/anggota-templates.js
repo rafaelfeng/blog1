@@ -188,6 +188,9 @@ function kelolaPage({ site }) {
         <h2>Pesanan buku</h2>
         <p class="muted">Periksa transfernya, lalu tekan Aktifkan. Buku langsung terbuka di akun anggota.</p>
         <div data-daftar-pesanan></div>
+        <section data-kembar hidden><h2>Satu email, lebih dari satu akun</h2>
+          <p class="muted">Akun ini dibuat sebelum satu email dibatasi untuk satu akun. Semuanya tetap berfungsi. Tanyakan pemiliknya akun mana yang dipakai, lalu hapus yang lain di Supabase (Authentication, Users).</p>
+          <div data-daftar-kembar></div></section>
         <h2>Anggota</h2>
         <p class="muted" data-jumlah></p>
         <input class="ag-cari" type="search" data-cari placeholder="Cari nama, sekolah, email, atau nomor" aria-label="Cari anggota">

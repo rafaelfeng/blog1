@@ -31,7 +31,7 @@ const promosi = (site, bodyClass) => !!(site.server && site.kursus) && /\b(front
 
 // bingkai: { kepala, atas, bawah } another frame than the header and the footer of the site
 // (the course area, scripts/lib/kursus-bingkai.js).
-// pengelola: only for managers of the site (scripts/lib/gerbang.js).
+// pengelola: only for managers of the site; khusus: 'anggota' for any account, or other roles (scripts/lib/gerbang.js).
 // Address and public key of the server, for src/assets/js/server.js
 const serverTag = (site) => (site.server ? `<script>window.PB_SERVER = ${JSON.stringify({ url: site.server.url, kunci: site.server.kunci }).replace(/</g, '\\u003c')};</script>` : '');
 
@@ -496,7 +496,7 @@ function loginPage({ site }) {
     body: denganSisi(site, `<section class="login-card">
       <h1>Masuk</h1>
       <p>${site.server ? 'Dengan akun gratis kamu bisa membuka seluruh bank soal, melihat solusinya, dan ikut kontes.' : jual ? 'Untuk pemilik buku (Kelas 1 dan Kelas 2) dan guru. Setelah masuk, isi buku sesuai kelasmu langsung terbuka.' : 'Jawaban dan penyelesaian terbuka setelah kamu masuk dengan akun guru.'}</p>
-      <div class="login-sudah" data-login-sudah hidden>
+      ${site.server && site.kursus ? '<p class="login-sudah" data-untuk-kelas hidden>Halaman kelas hanya terbuka untuk anggota. Masuk dulu, atau <a href="daftar.html" data-bawa-next>daftar gratis</a>.</p>\n      ' : ''}<div class="login-sudah" data-login-sudah hidden>
         <p>Kamu sudah masuk sebagai <strong data-login-siapa></strong>.</p>
         <p class="akun-actions"><a class="btn" href="akun.html">Buka akun</a><button type="button" class="btn btn-ghost" data-logout>Keluar</button></p>
         <p class="muted">Atau masuk dengan akun lain di bawah.</p>

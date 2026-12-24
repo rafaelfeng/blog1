@@ -29,8 +29,8 @@ const config = (site) => ({ cari: !(site.bot && site.bot.mesin_pencari === false
 
 // Open pages; everything else is closed, so a new page stays out of search engines until it is added here.
 const UMUM = [
-  /^index\.html$/, /^(buku|beli)(-[^/]+)?\.html$/, /^(daftar|sewa)\.html$/,
-  /^koleksi\//, /^soal-harian\//, /^rencana\//, /^(kontes|kursus)\/index\.html$/,
+  /^index\.html$/, /^(buku|beli)(-[^/]+)?\.html$/, /^(daftar|sewa|kelas-olimpiade)\.html$/,
+  /^koleksi\//, /^soal-harian\//, /^rencana\//, /^kontes\/index\.html$/,
   /^bank\/(?!.*(cetak|print|soal)\.html$)/,
 ];
 

@@ -11,7 +11,7 @@
   function langkah(akhir, u) { return angka(akhir * (1 - Math.pow(1 - Math.max(0, Math.min(1, u)), 4))); }
 
   // what comes in when it is scrolled into sight: groups come one after the other
-  var MASUK = 'main h2, .ld-sheet, .ld-jenjang > li, .ld-kontes > li, .ld-bidang, .ld-kelas, .ld-kegiatan > section, .ld-buku-inner > *, .ku-daftar > li, .kl-list > li, .chapter-card, .fp-part, .fp-feature, .fp-steps > li, .beli-card, .harian-card, .rc-kartu > *, .kt-kartu';
+  var MASUK = 'main h2, .ld-sheet, .ld-jenjang > li, .ld-kontes > li, .ld-bidang, .ko-isi > li, .ko-temu dl > div, .ld-kegiatan > section, .ld-buku-inner > *, .ku-daftar > li, .kl-list > li, .chapter-card, .fp-part, .fp-feature, .fp-steps > li, .beli-card, .harian-card, .rc-kartu > *, .kt-kartu';
   var HANYA = '.kl-tahun, .ld-derajat, .ld-bidang ul'; // their own movement: bars grow, angles open
 
   function hitung(el) {

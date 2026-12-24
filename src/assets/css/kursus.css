@@ -37,6 +37,14 @@
 .ks-baris .muted { font-size: .92rem; }
 .ks-baris .ks-teks { margin: 4px 0 0; }
 .ks-baris summary { font-weight: 600; cursor: pointer; }
+.ks-lamaran { flex: 1 0 100%; }
+.ks-lamaran-isi { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; margin-top: 10px; }
+.ks-lamaran-isi section { padding: 14px 0; border-top: 1px solid var(--rule); }
+.ks-lamaran-isi h3 { margin: 0 0 10px; font-size: 1.02rem; }
+.ks-lamaran-isi dl { display: grid; gap: 10px; margin: 0; }
+.ks-lamaran-isi dt { color: var(--ink-3); font-size: .88rem; font-weight: 600; }
+.ks-lamaran-isi dd { margin: 1px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .ks-lamaran-isi { grid-template-columns: minmax(0, 1fr); } }
 .ks-sesi .ks-baris > li { padding: 12px 16px; }
 .ks-tunggu { display: grid; gap: 12px; }
 .ks-tunggu > li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 18px 22px; background: #FFF6D8; border: 1px solid var(--kuning); border-radius: var(--r); }

@@ -49,14 +49,20 @@ insert into auth.users (email, raw_user_meta_data) select e || '@uji', jsonb_bui
   from unnest(array['brian', 'guru', 'guru2', 'cadangan', 'ani', 'budi', 'orang']) e;
 insert into situs.pengelola values (uji.id('brian'));
 
--- no table is open, and every function needs a login except the list
+-- no table is open, and every function needs a login, the list of classes too
 select uji.coba('ani', '*', 'select * from situs.kursus');
 select uji.coba('', '*', $$select public.kursus_saya()$$);
 select uji.coba('', '*', $$select public.kelola_kursus()$$);
 select uji.coba('ani', 'bukan pengelola', $$select public.kelola_kursus()$$);
 select uji.coba('ani', 'bukan pengelola', $$select public.kelola_kursus_simpan('a-kelas', '{"baru":true,"nama":"x"}')$$);
 select uji.coba('ani', '*', $$select situs.kontak_json(uji.id('budi'))$$);
-select uji.sama(uji.nilai('', 'select public.kursus_daftar()'), '[]', 'daftar kosong');
+select uji.sama(uji.nilai('orang', 'select public.kursus_daftar()'), '[]', 'daftar kosong');
+select uji.coba('', 'permission denied for function kursus_daftar', 'select public.kursus_daftar()');
+select uji.coba('', 'permission denied for function kursus_info', $$select public.kursus_info('aljabar')$$);
+do $$ declare n text; begin
+  select string_agg(p.proname, ', ') into n from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname ~ 'kursus' and has_function_privilege('anon', p.oid, 'execute');
+  if n is not null then raise exception 'GAGAL terbuka untuk pengunjung: %', n; end if;
+end $$;
 
 -- a tutor applies, and can do nothing before the approval
 select uji.coba(e, 'lamaran', $$select public.kursus_lamar('{"jenjang":["SMA"],"bidang":"Aljabar"}')$$) from unnest(array['guru']) e;
@@ -71,17 +77,17 @@ select uji.sama((select waktu::text from situs.pengajar where id = uji.id('guru'
 select uji.coba('brian', '', format($$select public.kelola_kursus_simpan('aljabar', '{"baru":true,"nama":"Aljabar","jenis":"kelompok","jenjang":"SMA","harga":300000,"satuan":"bulan","kuota":1,"status":"buka","honor":100000,"mulai":"","selesai":"","tempat":"https://ruang.rahasia/1","pengajar":["%s"]}')$$, uji.id('guru')));
 select uji.coba('brian', 'alamat dipakai', $$select public.kelola_kursus_simpan('aljabar', '{"baru":true,"nama":"B","jenis":"kelompok","satuan":"bulan","status":"draf"}')$$);
 select uji.coba('brian', '', format($$select public.kelola_kursus_simpan('geometri', '{"baru":true,"nama":"Geometri","jenis":"privat","satuan":"sesi","status":"buka","pengajar":["%s"]}')$$, uji.id('guru2')));
-select uji.sama(uji.nilai('', 'select jsonb_array_length(public.kursus_daftar())'), '1', 'kelas privat tidak ada di daftar');
-select uji.tanpa(uji.nilai('', 'select public.kursus_daftar()'), 'rahasia', 'tautan kelas di daftar umum');
-select uji.tanpa(uji.nilai('', 'select public.kursus_daftar()'), 'honor', 'honor di daftar umum');
+select uji.sama(uji.nilai('orang', 'select jsonb_array_length(public.kursus_daftar())'), '1', 'kelas privat tidak ada di daftar');
+select uji.tanpa(uji.nilai('orang', 'select public.kursus_daftar()'), 'rahasia', 'tautan kelas di daftar umum');
+select uji.tanpa(uji.nilai('orang', 'select public.kursus_daftar()'), 'honor', 'honor di daftar umum');
 -- the pop-up and the place at the top: on for a new class, saved, over after its last day, kept when an older page saves
-select uji.sama(uji.nilai('', 'select public.kursus_daftar() -> 0 -> ''promo'''), 'true', 'kelas baru boleh dipromosikan');
+select uji.sama(uji.nilai('orang', 'select public.kursus_daftar() -> 0 -> ''promo'''), 'true', 'kelas baru boleh dipromosikan');
 select uji.coba('brian', '', $$select public.kelola_kursus_simpan('aljabar', '{"nama":"Aljabar","jenis":"kelompok","jenjang":"SMA","harga":300000,"satuan":"bulan","kuota":1,"status":"buka","honor":100000,"tempat":"https://ruang.rahasia/1","sampul":3,"unggulan":true,"promo_teks":"Belajar ketaksamaan","promo_sampai":"2020-01-01"}')$$);
-select uji.sama(uji.nilai('', 'select jsonb_build_array(d -> ''promo'', d -> ''unggulan'', d -> ''sampul'', d -> ''promo_teks'') from (select public.kursus_daftar() -> 0 as d) x'), '[false, true, 3, "Belajar ketaksamaan"]', 'promosi yang sudah lewat');
+select uji.sama(uji.nilai('orang', 'select jsonb_build_array(d -> ''promo'', d -> ''unggulan'', d -> ''sampul'', d -> ''promo_teks'') from (select public.kursus_daftar() -> 0 as d) x'), '[false, true, 3, "Belajar ketaksamaan"]', 'promosi yang sudah lewat');
 select uji.coba('brian', '', $$select public.kelola_kursus_simpan('aljabar', '{"nama":"Aljabar","jenis":"kelompok","jenjang":"SMA","harga":300000,"satuan":"bulan","kuota":1,"status":"buka","honor":100000,"tempat":"https://ruang.rahasia/1"}')$$);
-select uji.sama(uji.nilai('', 'select public.kursus_daftar() -> 0 -> ''sampul'''), '3', 'halaman lama tidak menghapus sampul');
+select uji.sama(uji.nilai('orang', 'select public.kursus_daftar() -> 0 -> ''sampul'''), '3', 'halaman lama tidak menghapus sampul');
 select uji.coba('brian', '', $$select public.kelola_kursus_simpan('aljabar', '{"nama":"Aljabar","jenis":"kelompok","jenjang":"SMA","harga":300000,"satuan":"bulan","kuota":1,"status":"buka","honor":100000,"tempat":"https://ruang.rahasia/1","unggulan":false,"promo_sampai":""}')$$);
-select uji.sama(uji.nilai('', 'select public.kursus_daftar() -> 0 -> ''promo'''), 'true', 'tanpa hari terakhir promosi jalan terus');
+select uji.sama(uji.nilai('orang', 'select public.kursus_daftar() -> 0 -> ''promo'''), 'true', 'tanpa hari terakhir promosi jalan terus');
 select uji.coba('ani', 'tutup', $$select public.kursus_ikut('geometri')$$);
 select uji.coba('guru', 'pengajar sendiri', $$select public.kursus_ikut('aljabar')$$);
 select uji.coba(e, '', $$select public.kursus_ikut('aljabar', '{"pesan":"mau ikut"}')$$) from unnest(array['ani', 'budi']) e;
@@ -217,9 +223,9 @@ select uji.coba('guru2', 'bukan pengajar', format('select public.kursus_bab_bere
 select uji.coba('guru', '', format('select public.kursus_bab_beres(%s, true)', (select min(no) from situs.kursus_bab)));
 select uji.coba('guru', '', format($$select public.kursus_silabus('aljabar', '{"bab":[{"judul":"Baru"},{"no":%s,"judul":"Vieta lanjut"}]}')$$, (select min(no) from situs.kursus_bab)));
 select uji.sama((select string_agg(judul || (selesai is not null), ',' order by urutan) from situs.kursus_bab), 'Barufalse,Vieta lanjuttrue', 'silabus diganti');
-select uji.sama(uji.nilai('', $$select jsonb_array_length(public.kursus_info('aljabar') -> 'bab')$$), '2', 'silabus di halaman umum');
-select uji.tanpa(uji.nilai('', $$select public.kursus_info('aljabar')$$), k, 'halaman umum kelas') from unnest(array['rahasia', 'honor', 'Ani', 'catatan']) k;
-select uji.coba('', 'tidak ada', $$select public.kursus_info('geometri')$$);
+select uji.sama(uji.nilai('orang', $$select jsonb_array_length(public.kursus_info('aljabar') -> 'bab')$$), '2', 'silabus di halaman umum');
+select uji.tanpa(uji.nilai('orang', $$select public.kursus_info('aljabar')$$), k, 'halaman umum kelas') from unnest(array['rahasia', 'honor', 'Ani', 'catatan']) k;
+select uji.coba('orang', 'tidak ada', $$select public.kursus_info('geometri')$$);
 
 -- absence, homework, feedback
 select uji.coba('guru', '', format($$select public.kursus_sesi_simpan('aljabar', '{"judul":"Nanti","menit":90,"mulai":[%s]}')$$, (extract(epoch from now() + interval '2 days') * 1000)::bigint));
@@ -317,6 +323,56 @@ select uji.coba('ani', '', $$select public.kursus_rapor(uji.r())$$);
 select uji.coba('brian', '', $$select public.kelola_kursus_pengajar(uji.id('guru'), '{"status":"henti"}')$$);
 select uji.coba('guru', 'bukan anggota kelas', $$select public.kursus_ruang('aljabar')$$);
 select uji.coba('guru', '', $$select public.kursus_rekap('2027-01')$$);
+-- the application of a tutor: grouped answers, who reads them, and the way to a decision
+create function uji.lamar(l text) returns text language sql as $f$ select format($$select public.kursus_lamar('{"jenjang":["SMP"],"bidang":"Geometri","pengalaman":"Membimbing klub matematika di sekolah","lamaran":%s}')$$, l) $f$;
+create function uji.isi(x jsonb default '{}') returns text language sql as $f$ select ('{"alasan":"RAHASIA ingin membimbing murid daerah","bawaan":"Modul geometri dua belas pertemuan","status":"Mahasiswa","lama":"Belum pernah","jam":"4 sampai 6 jam","wa":"0812 0000 111","kelas":"aljabar","alat":["Modul sendiri","palsu"],"admin":true}'::jsonb || x)::text $f$;
+grant execute on all functions in schema uji to anon, authenticated;
+select uji.coba('', '*', uji.lamar(uji.isi()));
+select uji.coba('budi', 'lamaran', uji.lamar(uji.isi(x))) from unnest(array['{"alasan":"pendek"}', '{"bawaan":""}', '{"status":"Raja"}', '{"lama":""}', '{"jam":null}', '{"wa":"12"}']::jsonb[]) x;
+select uji.coba('budi', 'tautan', uji.lamar(uji.isi('{"tautan":"javascript:alert(1)"}')));
+select uji.coba('budi', '', uji.lamar(uji.isi()));
+select uji.sama(uji.nilai('budi', $$select public.kursus_peran() ->> 'pelamar'$$), 'true', 'pelamar');
+select uji.sama(uji.nilai('budi', $$select public.kursus_saya() #> '{pengajar,lamaran,alat}'$$), '["Modul sendiri"]', 'pilihan di luar daftar dibuang');
+select uji.tanpa(uji.nilai('budi', $$select public.kursus_saya() #> '{pengajar,lamaran}'$$), 'admin', 'kunci asing');
+select uji.tanpa(uji.nilai(e, $$select public.kursus_daftar()::text || public.kursus_saya()::text$$), 'RAHASIA', 'lamaran dibaca ' || e) from unnest(array['orang', 'guru', 'ani']) e;
+select uji.coba('orang', 'bukan pengelola', $$select public.kelola_kursus_lamaran_baca(uji.id('budi'))$$);
+select uji.coba('brian', '', $$select public.kelola_kursus_lamaran_baca(uji.id('budi'))$$);
+select uji.sama(uji.nilai('budi', $$select (public.kursus_saya() #>> '{pengajar,dibaca}') is not null$$), 'true', 'terlihat sudah dibuka');
+select uji.coba('budi', '', $$select public.kursus_lamar('{"jenjang":["SMP"],"bidang":"Geometri","pengalaman":"Membimbing klub matematika di sekolah"}')$$); -- a page from before the new questions
+select uji.sama(uji.nilai('budi', $$select public.kursus_saya() #>> '{pengajar,lamaran,jam}'$$), '4 sampai 6 jam', 'halaman lama tidak menghapus jawaban');
+select uji.sama(uji.nilai('budi', $$select public.kursus_saya() #>> '{pengajar,dibaca}'$$), null, 'perubahan perlu dibaca lagi');
+select uji.coba('budi', 'bukan pengajar', $$select public.kursus_profil('{}')$$);
+select uji.coba('brian', '', $$select public.kelola_kursus_pengajar(uji.id('budi'), '{"status":"ditolak","catatan":"Lengkapi contoh materi"}')$$);
+select uji.sama(uji.nilai('budi', $$select public.kursus_peran() ->> 'pelamar'$$), 'false', 'bukan pelamar lagi');
+select uji.sama(uji.nilai('budi', $$select public.kursus_kabar() -> 0 ->> 'judul'$$), 'Lamaran pengajarmu belum diterima', 'kabar penolakan');
+select uji.coba('budi', '', uji.lamar(uji.isi()));
+select uji.coba('brian', '', $$select public.kelola_kursus_pengajar(uji.id('budi'), '{"status":"aktif"}')$$);
+select uji.sama(uji.nilai('budi', $$select public.kursus_kabar() -> 0 ->> 'judul'$$), 'Kamu diterima sebagai pengajar', 'kabar diterima');
+select uji.coba('brian', '', $$select public.kelola_kursus_pengajar(uji.id('budi'), '{"status":"henti"}')$$);
+
+-- one account for one mailbox
+create function uji.baru(e text, harap text) returns void language plpgsql as $$
+declare g text := '';
+begin
+  begin insert into auth.users (email) values (e); exception when others then g := sqlerrm; end;
+  if g <> harap then raise exception 'GAGAL email %: "%" harus "%"', e, g, harap; end if;
+end $$;
+select uji.baru('Rina.Putri@gmail.com', '');
+select uji.baru(e, 'surel dipakai') from unnest(array['rina.putri@gmail.com', 'RINAPUTRI@gmail.com', 'rinaputri+2@googlemail.com', ' r.i.n.aputri@GMAIL.com']) e;
+select uji.baru(e, '') from unnest(array['rina.putri@sekolah.sch.id', 'rinaputri@sekolah.sch.id', 'rinaputri+a@sekolah.sch.id', 'rinaputri2@gmail.com']) e;
+insert into auth.users (email) values (null), (null); -- accounts without an address
+do $$ begin
+  begin update auth.users set email = 'rina.putri+x@gmail.com' where email = 'rinaputri2@gmail.com'; raise exception 'GAGAL ganti email ke milik orang lain'; exception when sqlstate 'PT409' then null; end;
+  update auth.users set email = 'Rina.Putri2@gmail.com' where email = 'rinaputri2@gmail.com';
+end $$;
+-- accounts from before the rule stay as they are and are shown to the manager
+alter table auth.users disable trigger user;
+insert into auth.users (id, email) values ('00000000-0000-4000-8000-0000000000aa', 'rinaputri+lama@gmail.com');
+alter table auth.users enable trigger user;
+insert into situs.anggota (id, nama) values ('00000000-0000-4000-8000-0000000000aa', 'Rina lama');
+update auth.users set updated_at = now(), email = email where email = 'rinaputri+lama@gmail.com';
+select uji.sama(uji.nilai('brian', $$select jsonb_array_length(public.kelola_anggota() -> 'kembar') || ' ' || jsonb_array_length(public.kelola_anggota() #> '{kembar,0}')$$), '1 2', 'akun kembar');
+
 select uji.coba('guru', 'sudah pengajar', $$select public.kursus_lamar('{"jenjang":["SMA"],"bidang":"Aljabar","pengalaman":"Mengajar olimpiade sejak lama sekali"}')$$);
 select uji.coba('brian', 'kelas terpakai', $$select public.kelola_kursus_hapus('aljabar')$$);
 select uji.coba('brian', '', $$select public.kelola_kursus()$$);

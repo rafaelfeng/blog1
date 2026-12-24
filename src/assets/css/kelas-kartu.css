@@ -5,7 +5,7 @@
 [data-w="0"] { --w: #2340D6; } [data-w="1"] { --w: #0E7A5C; } [data-w="2"] { --w: #C24A0C; }
 [data-w="3"] { --w: #8A3B72; } [data-w="4"] { --w: #0B6E8C; } [data-w="5"] { --w: #7C5410; }
 
-.kl-sampul, .kl-poster, .kl-promo, .kl-kursi { --kl-putih: #fff; --kl-tinta: #121A3E; --kl-kuning: #FFCF33; }
+.kl-sampul, .kl-poster, .kl-promo, .kl-kursi, .ku-contoh, .rk-cara { --kl-putih: #fff; --kl-tinta: #121A3E; --kl-kuning: #FFCF33; }
 .kl-sampul { overflow: hidden; background: var(--w); }
 .kl-sampul svg { display: block; width: 100%; height: 100%; }
 .kl-sampul .g { fill: none; stroke: var(--kl-putih); stroke-width: 3; stroke-linejoin: round; }
@@ -19,6 +19,60 @@
 .kl-kursi i { position: relative; display: block; height: 16px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, currentColor 14%, transparent); }
 .kl-kursi i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--isi); background: var(--kl-kuning); }
 .kl-kursi i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, currentColor 1.5px, transparent 1.5px) -1px 0 / calc(100% / var(--n)) 9px repeat-x; opacity: .55; }
+
+/* ---------- what a class has, in small pieces of the real rooms, and the ruler with the steps to join.
+   On kelas-olimpiade.html, the front page and kursus/index.html (kursus-templates.js) */
+.ku-contoh :is(ul, ol) { list-style: none; margin: 0; padding: 0; }
+.ku-contoh { display: grid; place-items: center; height: 236px; padding: 20px; border-radius: 20px; background: var(--rk-muda, var(--biru-muda)); overflow: hidden; color: var(--ink); }
+.ku-contoh p { margin: 0; }
+.ku-contoh > :is(.ku-kuis, .ku-catatan) { width: min(100%, 340px); padding: 18px 20px; border-radius: 14px; background: var(--card); border: 1.5px solid var(--rule); }
+.ku-kuis > p:first-child { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 700; }
+.ku-kuis > p:first-child span { font-family: "Gabarito", var(--font); font-variant-numeric: tabular-nums; color: var(--biru); }
+.ku-contoh .ku-kuis ul { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; }
+.ku-kuis li { padding: 6px 12px; border: 1.5px solid var(--rule); border-radius: 9px; font-weight: 600; }
+.ku-kuis li[data-ya] { border-color: var(--biru); box-shadow: inset 0 0 0 1px var(--biru); color: var(--biru); }
+.ku-tanya { display: grid; gap: 10px; width: min(100%, 350px); }
+.ku-tanya p { justify-self: end; max-width: 88%; padding: 11px 15px; border-radius: 16px 16px 4px 16px; background: #2340D6; color: #fff; font-size: .96rem; line-height: 1.4; }
+.ku-tanya p + p { justify-self: start; border-radius: 16px 16px 16px 4px; background: var(--card); color: var(--ink); border: 1.5px solid var(--rule); }
+.ku-catatan > p { font: 700 1.16rem/1.2 "Gabarito", var(--font); }
+.ku-catatan > p b { display: block; font: 600 .9rem/1.5 var(--font); color: var(--ink-3); }
+.ku-contoh .ku-catatan ul { display: grid; gap: 7px; margin-top: 14px; font-size: .96rem; }
+.ku-catatan li { display: flex; align-items: center; gap: 10px; }
+.ku-catatan li::before { content: ""; flex: none; width: 17px; height: 17px; border: 2px solid var(--ink-3); border-radius: 5px; }
+.ku-catatan li[data-ya]::before { border-color: var(--kl-tinta); background: linear-gradient(var(--kl-tinta), var(--kl-tinta)) center / 7px 7px no-repeat, var(--kuning); }
+.ku-rapor { display: grid; gap: 16px; width: min(100%, 440px); margin: 0; }
+.ku-rapor div { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 12px; }
+.ku-rapor dt { font-weight: 700; }
+.ku-rapor dd { position: relative; height: 32px; margin: 0; border-radius: 6px; background: linear-gradient(90deg, rgba(18, 26, 62, .6) 1.5px, transparent 1.5px) 0 0 / 10% 14px repeat-x, linear-gradient(90deg, rgba(18, 26, 62, .4) 1px, transparent 1px) 0 0 / 2% 8px repeat-x, linear-gradient(90deg, var(--kuning) var(--isi), var(--kl-putih) var(--isi)); }
+.ku-rapor dd::after { content: ""; position: absolute; left: var(--isi); top: -5px; bottom: -5px; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--ink); }
+.rk-cara { margin-block: 0 20px; scroll-margin-top: 100px; }
+.rk-cara ol { list-style: none; margin: 0; padding: 0 0 72px; position: relative; display: grid; grid-template-columns: repeat(4, 1fr); }
+.rk-cara ol::after { content: ""; position: absolute; inset: auto 0 0; height: 72px; border-radius: 6px; background: linear-gradient(90deg, rgba(18, 26, 62, .75) 2px, transparent 2px) 0 0 / 25% 34px repeat-x, linear-gradient(90deg, rgba(18, 26, 62, .6) 1px, transparent 1px) 0 0 / 5% 20px repeat-x, linear-gradient(90deg, rgba(18, 26, 62, .4) 1px, transparent 1px) 0 0 / 1% 11px repeat-x, var(--kuning); }
+.rk-cara li { counter-increment: cara; position: relative; display: flex; flex-direction: column; padding: 0 22px 22px 14px; border-left: 3px solid var(--ink); }
+.rk-cara li::after { content: counter(cara); position: absolute; z-index: 1; bottom: -66px; left: 10px; font: 700 1.9rem/1 "Gabarito", var(--font); color: var(--kl-tinta); }
+.rk-cara li p { margin: 0; color: var(--ink-2); }
+.ku-contoh { background: radial-gradient(90% 120% at 100% 0, var(--biru-muda), transparent 60%), var(--rk-muda, var(--biru-muda)); }
+.ku-contoh > * { box-shadow: 0 18px 34px -24px rgba(18, 26, 62, .5); }
+.ku-contoh > .ku-rapor, .ku-contoh > .ku-tanya { box-shadow: none; }
+.ku-simulasi, .ku-berkas { width: min(100%, 340px); padding: 18px 20px; border-radius: 14px; background: var(--card); border: 1.5px solid var(--rule); }
+.ku-simulasi p { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 12px; }
+.ku-simulasi b { font: 700 1.4rem/1 "Gabarito", var(--font); font-variant-numeric: tabular-nums; }
+.ku-simulasi span { font-size: .9rem; color: var(--ink-3); }
+.ku-simulasi ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; }
+.ku-simulasi li { display: grid; place-items: center; aspect-ratio: 1; border-radius: 6px; border: 1.5px solid var(--rule); font-size: .76rem; font-weight: 700; }
+.ku-simulasi li[data-ya] { background: var(--biru); border-color: var(--biru); color: #fff; }
+.ku-simulasi li[data-r] { background: var(--kuning); border-color: var(--kuning); color: var(--kl-tinta); }
+.ku-contoh .ku-berkas { display: grid; gap: 0; padding: 6px 20px; }
+.ku-berkas li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; padding: 12px 0; font-size: .92rem; color: var(--ink-3); border-bottom: 1px solid var(--rule); }
+.ku-berkas li:last-child { border: 0; }
+.ku-berkas b { color: var(--ink); font-size: 1rem; }
+@media (max-width: 900px) {
+  .rk-cara ol { grid-template-columns: 1fr; padding: 0 0 0 54px; gap: 0; }
+  .rk-cara ol::after { inset: 0 auto 0 0; width: 46px; height: auto; background: linear-gradient(rgba(18, 26, 62, .75) 2px, transparent 2px) 100% 0 / 24px 25% repeat-y, linear-gradient(rgba(18, 26, 62, .5) 1px, transparent 1px) 100% 0 / 13px 5% repeat-y, var(--kuning); }
+  .rk-cara li { padding: 0 0 26px 14px; border-left: 0; min-height: 92px; }
+  .rk-cara li::after { left: -44px; bottom: auto; top: 6px; font-size: 1.4rem; }
+  .ku-contoh { height: 220px; padding: 16px; }
+}
 
 /* ---------- the pop-up: a card in the corner, on a phone a sheet at the bottom. The page stays usable */
 .kl-promo { position: fixed; right: 24px; bottom: 24px; z-index: 55; width: min(372px, calc(100vw - 32px)); max-height: calc(100vh - 100px); overflow: auto; border-radius: 20px; background: var(--w); color: var(--kl-putih); box-shadow: 0 18px 50px rgba(18, 26, 62, .34); font-size: .98rem; line-height: 1.5; }

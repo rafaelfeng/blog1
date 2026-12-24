@@ -99,6 +99,29 @@ test('courses: says openly that they are coming, shows a real course once site.y
   assert.doesNotMatch(landingPage({ site: full, books: [], data: { items, kontes, tax } }), /ld-kelas|kursus\/index/);
 });
 
+// The classes come first, but a visitor gets no data of a class: they open after login (docs/kursus.md).
+test('visitors: the front page and kelas-olimpiade.html lead to the classes and never ask for one', () => {
+  const K = require('../lib/kursus-templates');
+  const site = { ...full, server: { url: 'https://x.co', kunci: 'k' }, kursus: { kelas: [] }, rencana: [], jual: {} };
+  const depan = landingPage({ site, books: [], data: { items, kontes, tax } }), umum = K.kelasUmumPage({ site, jumlah: { soal: 2, naskah: 1 } });
+  assert.ok(depan.indexOf('bersama pengajar') < depan.indexOf('id="bank-soal"'), 'the classes stand above the bank');
+  for (const h of [depan, umum]) {
+    // every link into kursus/ is for members; the sign-up leads there afterwards
+    for (const m of h.matchAll(/<a [^>]*href="(?:\{\{ROOT\}\})?kursus\/[^>]*>/g)) {
+      const awal = h.slice(0, m.index), wadah = awal.slice(Math.max(awal.lastIndexOf('<li'), awal.lastIndexOf('<details'), awal.lastIndexOf('<section'), awal.lastIndexOf('<div class="kaki-ajak')));
+      assert.match(m[0] + wadah.slice(0, wadah.indexOf('>')), /u-masuk|u-murid/, m[0]);
+    }
+    assert.match(h, /class="btn u-tamu" href="daftar\.html" data-lalu-ke="kursus\/index\.html"/);
+    assert.match(h, /class="nav-top nav-utama u-tamu" href="kelas-olimpiade\.html"/);
+  }
+  assert.doesNotMatch(umum, /kursus\.js|kursus-alat|Rp\d|data-kursus|promo\.js/);
+  assert.match(depan, /data-depan-kelas[^>]* hidden>/);
+  const js = (f) => fs.readFileSync(path.join(__dirname, `../../src/assets/js/${f}.js`), 'utf8');
+  for (const f of ['kelas-depan', 'promo']) { const s = js(f); assert.ok(s.indexOf('S.ada()') > 0 && s.indexOf('S.ada()') < s.indexOf("S.rpc('kursus_daftar'"), f); }
+  // without a server there is no such page
+  assert.doesNotMatch(landingPage({ site: { ...site, server: null }, books: [], data: { items, kontes, tax } }), /kelas-olimpiade|data-depan-kelas/);
+});
+
 test('header and footer use no hook that a page script looks for on its own page', () => {
   const kerangka = fs.readFileSync(path.join(__dirname, '../lib/kerangka.js'), 'utf8');
   // the header is on every page: data-ruang there made each contest page think it was the contest room

@@ -1,7 +1,8 @@
 // The pop-up that promotes a class, on pages where people look around: front page, collections,
 // search, contests, training plans (promosi() in scripts/lib/templates.js). Never on a problem, in a
 // contest or quiz, on the login or in the rooms for work. Texts and switch: the class itself, on
-// kelola-kursus.html. The rules, so that it stays welcome:
+// kelola-kursus.html. A visitor gets
+// a general card without data of a class: the classes open after login. The rules, so that it stays welcome:
 // - it waits: on the first page for half a minute, later for some seconds;
 // - once a week at most; a class that was closed stays away for a month; "Jangan tampilkan lagi"
 //   stops all of them for a year;
@@ -31,12 +32,12 @@
     function esc(ev) { if (ev.key === 'Escape' && !document.querySelector('dialog[open]')) nanti(); }
     function nanti() { if (!paksa) simpan(function (x) { x.tutup = x.tutup || {}; x.tutup[k.slug] = Date.now() + 30 * HARI; }); tutup(); }
     function tombol(teks, kelas, f, label) { var b = buat('button', teks, { type: 'button', 'class': kelas }); if (label) b.setAttribute('aria-label', label); b.addEventListener('click', f); return b; }
-    var ya = buat('a', 'Lihat kelas', { 'class': 'kl-ya', href: asal + 'kelas.html?k=' + encodeURIComponent(k.slug) }), teks = k.promo_teks || X.ringkas(k.ket, 120), sisa = X.sisa(k);
+    var ya = buat('a', k.ajak || 'Lihat kelas', { 'class': 'kl-ya', href: k.ke ? ROOT + k.ke : asal + 'kelas.html?k=' + encodeURIComponent(k.slug) }), teks = k.promo_teks || X.ringkas(k.ket, 120), sisa = X.sisa(k);
     ya.addEventListener('click', nanti);
     kotak = buat('section', [X.sampul(k), tombol('×', 'kl-tutup', nanti, 'Tutup'), buat('div', [
       buat('h2', k.nama, { id: 'kl-promo-j' }), teks ? buat('p', teks) : '',
-      buat('p', [k.jenjang, k.jadwal, X.mulai(k)].filter(Boolean).join(', ') || 'Pendaftaran dibuka', { 'class': 'kl-fakta' }),
-      buat('p', [X.harga(k), sisa <= 5 ? buat('small', 'Sisa ' + sisa + ' tempat') : ''], { 'class': 'kl-harga' }),
+      buat('p', k.fakta || [k.jenjang, k.jadwal, X.mulai(k)].filter(Boolean).join(', ') || 'Pendaftaran dibuka', { 'class': 'kl-fakta' }),
+      k.ke ? '' : buat('p', [X.harga(k), sisa <= 5 ? buat('small', 'Sisa ' + sisa + ' tempat') : ''], { 'class': 'kl-harga' }),
       buat('div', [ya, tombol('Nanti saja', 'kl-nanti', nanti)], { 'class': 'kl-promo-aksi' }),
       buat('div', [lain ? buat('a', 'Lihat ' + lain + ' kelas lain', { href: asal + 'index.html#kelas' }) : '', tombol('Jangan tampilkan lagi', '', function () { if (!paksa) simpan(function (x) { x.berhenti = Date.now() + 365 * HARI; }); tutup(); })], { 'class': 'kl-promo-kaki' }),
     ], { 'class': 'kl-promo-isi' })], { 'class': 'kl-promo', 'data-w': X.warna(k.slug), role: 'complementary', 'aria-labelledby': 'kl-promo-j' });
@@ -44,8 +45,15 @@
     document.addEventListener('keydown', esc);
     if (!paksa) simpan(function (x) { x.tampil = Date.now(); });
   }
+  // for visitors: true for every class, so it needs nothing from the server
+  var UMUM = { slug: '_umum', sampul: 2, nama: 'Belajar olimpiade bersama pengajar', ajak: 'Lihat isi kelasnya', ke: 'kelas-olimpiade.html', fakta: 'Akunnya gratis',
+    promo_teks: 'Kelas online dengan tugas yang dikoreksi, tempat bertanya, dan rapor kemajuan. Masuk untuk melihat kelas yang dibuka.' };
   function ambil() {
-    S.rpc('kursus_daftar', {}, { tamu: true }).then(function (D) {
+    if (!S.ada()) {
+      if (!document.documentElement.matches('[data-level~="masuk"]') && !((ingat.tutup || {})._umum > kini) && !(baca().tampil > kini - 7 * HARI)) pasang(UMUM, 0);
+      return;
+    }
+    S.rpc('kursus_daftar', {}).then(function (D) {
       var fokus = window.PBFokus && window.PBFokus.get().j, k = paksa ? D.filter(function (x) { return x.slug === paksa; })[0] : X.pilihPromo(D, { kini: Date.now(), tutup: ingat.tutup, jenjang: fokus });
       if (k && (paksa || !(baca().tampil > kini - 7 * HARI))) pasang(k, D.filter(function (x) { return x !== k && X.buka(x); }).length); // or shown in another tab meanwhile
     }).catch(function () {}); // no server, no pop-up

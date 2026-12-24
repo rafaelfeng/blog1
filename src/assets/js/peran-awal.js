@@ -8,11 +8,12 @@
 //   buku           owns a book
 //   murid          is in a class                (from the server, kept in pb.peran by peran.js)
 //   wali           follows the classes of a child   (the same)
+//   pelamar        applied to be a tutor and waits    (the same)
 //   pengajar       teaches a class              (the same)
 //   korektor       marks essays of a contest       (the same)
 //   penyelenggara  has a space for own contests    (the same)
 //   pengelola      runs the site
-//   alat           one of the last four, not murid or wali: gets the bar with tools
+//   alat           one of the last five, not murid or wali: gets the bar with tools
 // This only decides what is shown. What someone may do is checked by the server.
 window.PBPeran = function (isi) {
   var a = null, p = {}, h = document.documentElement, l = ['tamu'];
@@ -26,11 +27,12 @@ window.PBPeran = function (isi) {
     if (a.kelas || Object.keys(a.buku || {}).length) l.push('buku');
     if (p.murid) l.push('murid');
     if (p.wali) l.push('wali');
+    if (p.pelamar) l.push('pelamar');
     if (p.pengajar) l.push('pengajar');
     if (p.korektor) l.push('korektor');
     if (p.ruang && p.ruang.length) l.push('penyelenggara');
     if (a.pengelola) l.push('pengelola');
-    if (/^(pengajar|korektor|penyelenggara|pengelola)$/.test(l[l.length - 1])) l.push('alat');
+    if (/^(pelamar|pengajar|korektor|penyelenggara|pengelola)$/.test(l[l.length - 1])) l.push('alat');
   }
   h.setAttribute('data-level', l.join(' '));
   if (!isi || !a) return;

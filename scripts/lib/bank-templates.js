@@ -3,6 +3,7 @@
 
 const { escapeHtml: e } = require('./tex');
 const { layout, stars } = require('./templates');
+const { ajakKelas } = require('./kerangka');
 const Logos = require('./logos');
 const Bank = require('./bank');
 const Terjemah = require('./terjemah');
@@ -202,6 +203,7 @@ function harianPage({ site, tax, now, byId }) {
     <h1>Soal harian</h1>
     <p class="tool-lead">Satu soal baru setiap hari pukul 09.00 WIB, dan satu soal yang lebih menantang setiap Senin untuk dikerjakan selama sepekan. Terbuka untuk siapa saja.</p>
     ${now.hari || now.pekan ? `<div class="harian-grid">${card('hari', now.hari)}${card('pekan', now.pekan)}</div>` : '<p>Soal pertama akan muncul besok pukul 09.00 WIB.</p>'}
+    ${ajakKelas(site, rel, 'Buntu di soal hari ini?', 'Di kelas, pengajar menunjukkan cara memulainya, bukan hanya jawabannya.')}
     ${olderDays.length ? `<section class="harian-arsip"><h2>Soal sebelumnya</h2><ol>${olderDays.map(row).join('')}</ol></section>` : ''}
     ${olderWeeks.length ? `<section class="harian-arsip"><h2>Soal pekan sebelumnya</h2><ol>${olderWeeks.map(row).join('')}</ol></section>` : ''}
     <p class="harian-more"><a href="${rel}bank/index.html">Buka bank soal</a></p>`;

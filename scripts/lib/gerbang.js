@@ -1,5 +1,6 @@
-// The gate of the pages that are for managers or tutors only (layout({ khusus: 'pengelola' }), also
-// 'pengajar' or 'pengajar pengelola'): closed until the server has said that this account is one. Halves: src/assets/js/gerbang-awal.js in the head,
+// The gate of the pages that are not for everyone (layout({ khusus: 'pengelola' }), also 'pengajar',
+// 'pengajar pengelola', or 'anggota' for the whole course area: any account of the server): closed until
+// the server has said that this account is one. Halves: src/assets/js/gerbang-awal.js in the head,
 // src/assets/js/gerbang.js after the scripts of the account.
 'use strict';
 const fs = require('fs');

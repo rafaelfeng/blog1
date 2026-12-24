@@ -37,13 +37,18 @@ test('a new page whose address begins with kelola gets the gate too', () => {
   assert.deepEqual([...nama].sort(), ['kelola-diskusi.html', 'kelola-kontes.html', 'kelola-kursus.html', 'kelola-sewa.html', 'kelola.html'], 'add the page to the test above');
 });
 
-test('pages of tutors are closed to pupils, pages of pupils, parents and organizers stay open', () => {
+test('the course area: every page is for accounts only, those of tutors for tutors only', () => {
   for (const [file, html] of Kursus.halaman({ site })) {
     const mode = Kursus.HALAMAN[file].mode;
-    if (mode.some((m) => m === 'murid' || m === 'wali')) { assert.doesNotMatch(html, TUTUP, file); continue; }
     assert.match(html, TUTUP, file);
-    assert.match(html, new RegExp(`<body data-khusus="${mode.join(' ')}"`), file);
+    assert.match(html, new RegExp(`<body data-khusus="${mode.some((m) => m === 'murid' || m === 'wali') ? 'anggota' : mode.join(' ')}"`), file);
   }
+  // the list of classes and the page of one class too: a visitor sees neither, also when there is no class
+  const T = require('../lib/kursus-templates');
+  for (const html of [T.kursusPage({ site }), T.kelasPage({ site })]) { assert.match(html, TUTUP); assert.match(html, /<body data-khusus="anggota"/); assert.match(html, /PBGerbang\("\.\.\/"\)/); }
+  assert.doesNotMatch(T.kursusPage({ site: { ...site, server: null } }), TUTUP, 'without a server nobody could log in');
+  // and the server gives a visitor nothing (the grants themselves: supabase/uji-kursus.sql)
+  assert.match(fs.readFileSync(path.join(AKAR, 'supabase/kursus.sql'), 'utf8'), /grant execute on function %s to %s', f\.fn, 'authenticated'\)/);
   assert.doesNotMatch(Sewa.kontesPage(Anggota.kelolaKontesPage({ site, pengelola: false })), TUTUP);
   assert.doesNotMatch(Sewa.kontesPage(Anggota.kelolaKontesPage({ site, pengelola: false })), /konsol/, 'an organizer never sees the menu of the managers');
   assert.doesNotMatch(Anggota.koreksiPage({ site }), TUTUP);
@@ -69,7 +74,7 @@ test('alat-kerja.js: each link only for the role it belongs to, asked for only b
   for (const [bagian, wadah] of [['bar', 'a'], ['akun', 'a'], ['kaki', 'li']]) for (const m of d[bagian].matchAll(/<a [^>]*href="([^"]+)"/g)) {
     const awal = d[bagian].slice(0, m.index + m[0].length), tanda = wadah === 'a' ? m[0] : awal.slice(awal.lastIndexOf('<li'));
     const u = (/class="u-(\w+)"/.exec(tanda) || [])[1];
-    assert.ok(/kelola|konsol|editor/.test(m[1]) ? u === 'pengelola' : ['pengajar', 'korektor', 'penyelenggara'].includes(u), `${bagian}: ${m[1]}`);
+    assert.ok(/kelola|konsol|editor/.test(m[1]) ? u === 'pengelola' : ['pelamar', 'pengajar', 'korektor', 'penyelenggara'].includes(u), `${bagian}: ${m[1]}`);
   }
   assert.deepEqual(Object.keys(d.menu), ['pengajar', 'pengelola']);
   new Function(Alat.isi(penuh)); // valid script

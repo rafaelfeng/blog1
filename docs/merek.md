@@ -38,8 +38,8 @@ browser has such a job.
 
 | Level | Header | Footer |
 | --- | --- | --- |
-| Visitor | Koleksi, Latihan, Kontes, Buku; *Masuk*, *Daftar gratis* | invitation to sign up |
-| Member | *Dasbor* first; menu with initials: account, bookmarks, contests, *Keluar* | on with the dashboard |
+| Visitor | *Kelas* first (to `kelas-olimpiade.html`), Koleksi, Latihan, Kontes, Buku; *Masuk*, *Daftar gratis* | invitation to the classes |
+| Member | *Dasbor*, then the menu *Kelas* (to `kursus/`); menu with initials: account, bookmarks, contests, *Keluar* | on with the dashboard |
 | Book owner | the same, *Buku saya* with the way back to reading and the PDF; yellow ring | book links without the offer to buy |
 | Pupil of a class | the same as a member; *Kelasku* in the account menu | |
 | Tutor | extra dark bar: *Mengajar* with the number of waiting logbooks and quizzes | column *Alat kerja* |
@@ -65,6 +65,15 @@ Halaman kursus punya kerangka sendiri, tanpa header dan footer situs: satu warna
 Setiap kelas punya gambar geometri sendiri di atas satu warna, digambar oleh `src/assets/js/kelas-kartu.js`, dan sisa tempat ditunjukkan dengan penggaris. Kartu, halaman kelas, dan pop-up promosi memakai gambar yang sama. Warnanya ditulis lewat `--kl-putih`, `--kl-tinta`, dan `--kl-kuning`.
 
 Dasbor, jendela jurnal, dan halaman terbuka kursus memakai `src/assets/css/ruang-alat.css` (`ra-`): gradasi dari warna peran atau warna kelas, kisi tipis di bidang gelap, dan bayangan yang jatuh ke bawah. Warna tetapnya `--kt-putih`, `--kt-kuning` (kontes) dan `--sm-putih` (simulasi).
+
+## Kelas di depan
+
+Kelas adalah hal pertama di situs: menu *Kelas* di depan, bagian atas halaman depan, footer, dan garis penggaris `ajakKelas()` (`scripts/lib/kerangka.js`) di koleksi, soal harian, dan rencana latihan. Aturannya:
+
+- Pengunjung tanpa akun tidak pernah menerima data kelas, juga tidak kabar bahwa belum ada kelas. Tautan mereka (`u-tamu`) menuju `kelas-olimpiade.html`, yang hanya berisi hal yang berlaku untuk setiap kelas. Tautan anggota (`u-masuk`) menuju `kursus/`.
+- `data-lalu-ke="kursus/index.html"` pada tautan *Daftar gratis* membawa pembaca ke daftar kelas setelah mendaftar.
+- Anggota melihat sampai tiga kelas di halaman depan (`src/assets/js/kelas-depan.js`): kelasnya sendiri dulu, lalu yang masih menerima murid.
+- Contoh di halaman terbuka dibuat-buat dan diberi keterangan begitu. Jangan menulis nama kelas, harga, pengajar, atau jumlah murid di sana.
 
 ## Gerak
 
