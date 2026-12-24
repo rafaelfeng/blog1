@@ -18,4 +18,38 @@
 % ---
 \begin{problem}
 Each of the numbers $2$, $3$, $4$, $5$, $6$, $7$, $8$ and $9$ is used once to fill in one of the boxes in the equation below to make it correct. Of the three fractions being added, what is the value of the largest one?
+\begin{center}
+\begin{tikzpicture}[
+box/.style={draw, thick, minimum size=7mm}
+]
+
+% First fraction
+\node at (0, 0.6) {$1$};
+\draw[thick] (-1, 0) -- (1, 0);
+\node[box] at (-0.55, -0.6) {};
+\node at (0, -0.6) {$\times$};
+\node[box] at (0.55, -0.6) {};
+
+\node at (1.5, 0) {$+$};
+
+% Second fraction
+\node[box] at (3, 0.6) {};
+\draw[thick] (2, 0) -- (4, 0);
+\node[box] at (2.45, -0.6) {};
+\node at (3, -0.6) {$\times$};
+\node[box] at (3.55, -0.6) {};
+
+\node at (4.5, 0) {$+$};
+
+% Third fraction
+\node[box] at (6, 0.6) {};
+\draw[thick] (5, 0) -- (7, 0);
+\node[box] at (5.45, -0.6) {};
+\node at (6, -0.6) {$\times$};
+\node[box] at (6.55, -0.6) {};
+
+\node at (7.6, 0) {$= 1$};
+
+\end{tikzpicture}
+\end{center}
 \end{problem}
