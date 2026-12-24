@@ -469,6 +469,7 @@
     });
   }
   function formulir(ada, d) {
+    G.panaskan();
     var terkunci = !!ada && ada.peserta > 0, slug = ada ? ada.slug : null, terbit = !!ada && ada.terbit, simpanan = kunciCadangan(slug), tunda = 0, langkahKini = 0;
     kotor = false;
     jaga = function () {

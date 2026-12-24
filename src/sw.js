@@ -1,13 +1,13 @@
 // Service worker of the whole site, registered by app.js. It keeps only files that never change
 // under their name: stylesheets, scripts and paid content with a hash in the name
-// (scripts/lib/versi.js, scripts/lib/kelas.js) and the fonts (a new font file gets a new name). Hosts such as GitHub
+// (scripts/lib/versi.js, scripts/lib/kelas.js) the picture compilers (version in the folder name) and the fonts (a new font file gets a new name). Hosts such as GitHub
 // Pages let the browser keep a file for only 10 minutes; with this it is downloaded once.
 // Pages, lists and calls to the server are never touched, so new content shows at once.
 // The paid content is kept as it was downloaded, encrypted.
 'use strict';
 const SIMPANAN = 'pb-berkas-1';
-const TETAP = /\.[0-9a-f]{10}\.(?:css|js|json)$|\/assets\/(?:katex\/fonts|font)\/[^/]+\.woff2$/;
-const MAKS = 300; // files; the oldest go first
+const TETAP = /\.[0-9a-f]{10}\.(?:css|js|json)$|\/assets\/vendor\/(?:tikzjax|asymptote)-\d[^/]*\/|\/assets\/(?:katex\/fonts|font)\/[^/]+\.woff2$/;
+const MAKS = 400; // files; the oldest go first
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (ev) => ev.waitUntil(self.clients.claim()));

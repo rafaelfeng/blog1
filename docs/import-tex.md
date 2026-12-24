@@ -32,9 +32,22 @@ its own files with the usual names (`src/assets/asymptote/`). A name that is mis
 
 A picture with an error shows the message of the compiler and stops *Terbitkan* (contest) or *Simpan*
 (quiz). Contests keep the SVG in the saved HTML. Quizzes keep the LaTeX, with the pictures behind it
-in one comment line `%%GAMBAR {...}`, which the form takes off again. This needs the larger limits in
-`situs.isi_butir` (`supabase/kursus.sql`). With the older SQL large pictures are cut off, and
+in one comment line `%%GAMBAR {...}`, which the form takes off again. The larger limits in
+`situs.isi_butir` (`supabase/kursus.sql`) are for very large pictures. With the older SQL those are cut off, and
 pupils then see the button *Tampilkan gambar*, which compiles the picture in their browser.
+
+### Fast and small
+
+- The form starts the download of TikZJax when it opens. The service worker keeps the compilers for
+  good, so the folder name has their version (`vendor/tikzjax-<version>/`).
+- A picture is first tried with only the TikZ libraries that its code seems to use (`PBTikz.tag(.., true)`),
+  after an error with all of them.
+- *Simpan* in a quiz waits at most 6 seconds for pictures. Then the quiz is saved without them, and once more
+  when they are ready.
+- `ringkas()` in `gambar-tex.js` writes a picture as flat elements: real arcs, relative steps of
+  0.01pt, neighbors of one style merged. Pictures with clipping or patterns are only cleaned.
+- Behind a quiz question the picture is deflated with a fixed dictionary (mark `1`). Never change that
+  dictionary; add a new mark. The last 200 pictures also stay in the browser of the writer.
 
 ## Files
 

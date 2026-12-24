@@ -6,7 +6,7 @@
   var K = window.Kursus, akar = document.querySelector('[data-susun]');
   if (!K || !akar || !K.wajibMasuk()) return;
   var A = K.A, el = A.el, kode = K.param('k'), nomor = Number(K.param('t')) || null, t = null, terkunci = false, SIMPAN = 'pb.susun.' + kode + '.' + (nomor || 'baru');
-  var G = window.PBGambar; G.penulis = true;
+  var G = window.PBGambar; G.penulis = true; G.panaskan();
   var JENIS = [['pilihan', 'Pilihan ganda'], ['ganda', 'Pilihan ganda, beberapa jawaban'], ['bs', 'Benar atau salah'], ['singkat', 'Isian singkat'], ['uraian', 'Uraian, dinilai pengajar']];
   function huruf(i) { return String.fromCharCode(65 + i); }
   function baru(jenis) { return { jenis: jenis || 'pilihan', isi: '', bank: '', opsi: ['', '', '', ''], poin: jenis === 'uraian' ? 7 : 1, salah: 0, kunci: '', bahas: '' }; }
@@ -143,7 +143,7 @@
     for (var i = 0; i < t.butir.length; i++) { var g = G.salah([t.butir[i].isi].concat(t.butir[i].opsi).join('\n\n')).concat(G.salah(t.butir[i].bahas)); if (g.length) return [i, 'Soal ' + (i + 1) + ': ada gambar yang tidak bisa dibuat. Pesannya ada di pratinjau soal itu.']; }
     return null;
   }
-  var namaKelas = '';
+  var namaKelas = '', tersimpan = '', sedang = Promise.resolve();
   function mulai() {
     var judul = A.isian('Judul', { maxlength: 160, required: true, nilai: t.judul, placeholder: 'Kuis 1: ketaksamaan' }), petunjuk = A.isian('Petunjuk', { rows: 2, maxlength: 2000, nilai: t.petunjuk }, 'Dibaca murid sebelum mulai.');
     var buka = A.isian('Dibuka (WIB)', { type: 'datetime-local', nilai: K.keInput(t.buka) }, 'Kosong berarti sekarang.'), tutup = A.isian('Tenggat (WIB)', { type: 'datetime-local', nilai: K.keInput(t.tutup) }, 'Kosong berarti tanpa tenggat.');
@@ -162,22 +162,33 @@
       if (x) { A.bilang(x[1], 'no'); if (daftar.children[x[0]]) daftar.children[x[0]].scrollIntoView({ block: 'center' }); return; }
       kirim.disabled = true;
       // pupils get finished pictures; a picture that could not be loaded now is drawn on their side
-      G.siapkan([].concat.apply([], t.butir.map(function (b) { return [b.isi, b.bahas].concat(b.opsi); })), function (n, dari) { kabar.textContent = 'Menggambar ' + n + ' dari ' + dari + ' gambar…'; }).then(function () {
+      var lama = false, jam = setTimeout(function () { lama = true; simpan(true); }, 6000);
+      G.siapkan([].concat.apply([], t.butir.map(function (b) { return [b.isi, b.bahas].concat(b.opsi); })), function (n, dari) { if (!lama) kabar.textContent = 'Menggambar ' + n + ' dari ' + dari + ' gambar…'; }).then(function (r) {
+        clearTimeout(jam);
         var g = gambarSalah();
-        if (!g) { simpan(); return; }
-        kirim.disabled = false; kabar.textContent = 'Belum disimpan.'; gambar(); A.bilang(g[1], 'no'); daftar.children[g[0]].scrollIntoView({ block: 'center' });
+        if (g) {
+          kirim.disabled = false; if (!lama) kabar.textContent = 'Belum disimpan.';
+          gambar(); A.bilang(g[1], 'no'); daftar.children[g[0]].scrollIntoView({ block: 'center' });
+        } else if (!lama) simpan();
+        // saved without them after 6 seconds: once more, with the pictures, if nothing changed since
+        else if (r.putus) kabar.textContent = 'Tersimpan, tetapi program gambar belum bisa diunduh. Muat ulang halaman ini lalu simpan lagi.';
+        else if (tersimpan === JSON.stringify(t)) simpan();
       });
     });
-    function simpan() {
+    // tanpa: the pictures are still being made. The quiz is safe already; they follow by themselves
+    function simpan(tanpa) {
+      var naskah = JSON.stringify(t);
       var p = { judul: t.judul, petunjuk: t.petunjuk, buka: t.buka, tutup: t.tutup, menit: t.menit || 0, tampil: t.tampil, nilaiTampil: t.nilaiTampil, butir: t.butir.map(function (b) {
         return { jenis: b.jenis, isi: G.kemas(b.isi, /^(pilihan|ganda)$/.test(b.jenis) ? b.opsi : []), bank: b.bank, opsi: b.opsi, poin: b.poin, salah: b.jenis === 'uraian' ? 0 : b.salah || 0, kunci: String(b.kunci).trim(), kanon: b.jenis === 'singkat' ? window.KontesLib.kanon(b.kunci) : '', bahas: G.kemas(b.bahas) };
       }) };
+      sedang = sedang.then(function () {
       if (nomor) p.no = nomor;
-      K.rpc('kursus_tugas_simpan', { kode: kode, p: p }).then(function (n) {
-        lupa();
+      return K.rpc('kursus_tugas_simpan', { kode: kode, p: p }).then(function (n) {
+        tersimpan = naskah; if (JSON.stringify(t) === naskah) lupa();
         if (!nomor) { nomor = n; SIMPAN = 'pb.susun.' + kode + '.' + n; history.replaceState(null, '', '?k=' + kode + '&t=' + n); }
-        kabar.textContent = 'Tersimpan.'; A.bilang(t.tampil ? 'Tugas tersimpan dan terlihat oleh murid.' : 'Tugas tersimpan, masih tersembunyi dari murid.', 'ok');
+        kabar.textContent = tanpa ? 'Tersimpan. Gambarnya menyusul sendiri, biarkan halaman ini terbuka.' : 'Tersimpan.'; A.bilang(t.tampil ? 'Tugas tersimpan dan terlihat oleh murid.' : 'Tugas tersimpan, masih tersembunyi dari murid.', 'ok');
       }).catch(A.gagal).then(function () { kirim.disabled = false; });
+      });
     }
     akar.replaceChildren(el('h1', nomor ? 'Ubah tugas' : 'Tugas baru'), f); K.remah([el('a', namaKelas || 'Kelas', { href: 'ruang.html?k=' + kode + '#tugas' }), ' / ' + (nomor ? 'Ubah tugas' : 'Tugas baru')]); gambar();
   }

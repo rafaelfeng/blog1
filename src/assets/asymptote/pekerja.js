@@ -2,12 +2,12 @@
 //   in:  { nomor, kode, label: [[text, width, height, depth], ...] }
 //   out: { nomor, svg, label: [[number, r, g, b, text], ...] } or { nomor, salah }
 // The compiler is the package asymptote-web (Asymptote 3.15 as WebAssembly, LGPL-3.0), copied by
-// scripts/build.js to assets/vendor/asymptote/. The page stops this worker when a drawing never
+// scripts/build.js to assets/vendor/asymptote-<version>/. The page stops this worker when a drawing never
 // ends. Every drawing gets a new copy of the compiler: after an error the old one is unusable.
-import buat from '../vendor/asymptote/asymptote.js';
-import { epsToSvg } from '../vendor/asymptote/asymptote-web.js';
+import buat from '../vendor/asymptote-0.3.3/asymptote.js';
+import { epsToSvg } from '../vendor/asymptote-0.3.3/asymptote-web.js';
 
-const VENDOR = new URL('../vendor/asymptote/', import.meta.url), PUSTAKA = '/usr/local/share/asymptote/';
+const VENDOR = new URL('../vendor/asymptote-0.3.3/', import.meta.url), PUSTAKA = '/usr/local/share/asymptote/';
 // the files are stored compressed: a host such as Cloudflare Pages takes no file over 25 MB
 async function gz(nama) {
   const r = await fetch(new URL(`${nama}.gz`, VENDOR));

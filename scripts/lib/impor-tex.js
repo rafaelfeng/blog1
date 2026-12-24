@@ -246,7 +246,11 @@
       return x.replace(/\\begin\{center\}\s*((?:\\gambarimpor\{\d+\}\s*)+)\\end\{center\}/g, '$1').replace(/\s*\\gambarimpor\{(\d+)\}\s*/g, function (_, n) {
         var k = s.gambar[n];
         if (/^\\begin\{asy\}/.test(k)) return '\n\n' + k + '\n\n';
-        k = Intake.expandMacros(Tex.stripComments(k), milik);
+        // a name that the picture sets itself (\def\r{..}, \foreach \x, \pgfmathsetmacro{\R}) is not the
+        // command of the file with that name
+        k = Tex.stripComments(k);
+        var punya = Object.assign({}, milik); (k.match(/(?:\\(?:def|let|edef|gdef|xdef|foreach|newcommand\*?|renewcommand\*?|pgfmathsetmacro|pgfmathtruncatemacro|pgfmathsetlengthmacro)\s*\{?|[\/,]\s*|evaluate\s*=\s*|as\s*|count\s*=\s*)\\[A-Za-z]+/g) || []).forEach(function (y) { delete punya[/\\([A-Za-z]+)$/.exec(y)[1]]; });
+        k = Intake.expandMacros(k, punya);
         // the settings it uses: named styles and colors, "every ..." and arrow tips for all
         var perlu = atas.filter(function (h) {
           if (h.nama === 'tikzset') return /every |>=|\/\.default/.test(h.kode) || (h.kode.match(/([\w -]+?)\/\.style/g) || []).some(function (y) { return k.indexOf(y.replace(/\/\.style$/, '').trim()) >= 0; });
