@@ -29,14 +29,17 @@
       P.bagian('Sejak awal', P.angka([['jam mengajar', A.angka(Math.round(kinerja.total.menit / 6) / 10)], ['sesi selesai', String(kinerja.total.sesi)], ['murid aktif', String(kinerja.murid)]]))], { 'class': 'rk-dua ra-honor' });
   }
 
+  // the list of kursus-diminta.js stands between the greeting and the figures
+  var diminta = null;
   function hariIni() {
+    diminta = diminta || document.querySelector('[data-diminta]');
     var kini = K.hariKe(Date.now()), hari = sesi.filter(function (s) { return s.status === 'jadwal' && K.hariKe(s.mulai) === kini && !telat(s); }).length, jurnal = sesi.filter(telat), lembar = d.periksa.reduce(function (a, t) { return a + t.lembar; }, 0), tanya = d.tanya || [];
     var L = jurnal.map(function (s) { return { judul: 'Isi jurnal ' + (s.judul || s.nama), ket: s.nama + ', ' + K.kapan(s.mulai).toLowerCase(), href: P.ruang(s), k: s.kursus, tanda: K.hariKe(s.mulai) < kini ? 'terlambat' : 'hari ini', dekat: K.hariKe(s.mulai) < kini }; })
       .concat(tanya.map(function (q) { return { judul: q.judul, ket: 'Pertanyaan ' + q.dari + ', ' + q.nama, href: 'ruang.html?k=' + q.kursus + '#tanya-' + q.no, k: q.kursus, tanda: A.lalu(Date.now() - q.waktu), dekat: Date.now() - q.waktu > 2 * 86400000 }; }),
         d.periksa.map(function (t) { return { judul: 'Nilai ' + t.judul, ket: t.nama, href: 'periksa.html?t=' + t.no, k: t.kursus, tanda: t.lembar + ' lembar' }; }));
     var ringkas = P.kalimat([hari ? hari + ' kelas untuk diajar' : '', jurnal.length ? jurnal.length + ' jurnal yang belum diisi' : '', tanya.length ? tanya.length + ' pertanyaan' : '', lembar ? lembar + ' lembar untuk dinilai' : '']), aktif = d.mengajar.filter(function (k) { return k.status !== 'selesai'; });
     return [P.sambut(P.sapa(P.namaku()), ringkas ? 'Ada ' + ringkas + '.' : 'Tidak ada yang menunggu hari ini.', P.berikut(sesi, function (s) { return [K.masukSesi(s), el('a', 'Buka kelas', { 'class': 'btn btn-ghost', href: P.ruang(s) })]; })),
-      angka(), sesi.length ? P.penggaris({ sesi: sesi }) : '',
+      diminta || '', angka(), sesi.length ? P.penggaris({ sesi: sesi }) : '',
       el('div', [el('div', [P.bagian('Perlu dikerjakan', P.perlu(L, 'Jurnal, pertanyaan, dan penilaian sudah beres.')), P.bagian('Kelas yang kamu ajar', aktif.length ? P.kartuDaftar(aktif.map(kelas)) : el('p', 'Belum ada kelas. Pengelola akan memasangkanmu dengan kelas. Sambil menunggu, isi waktu luangmu supaya mudah dicocokkan.', { 'class': 'ka-info' }))]),
         el('aside', [el('section', [el('h2', 'Kalender'), K.kalender(sesi, P.agenda())])], { 'class': 'ra-sisi', 'aria-label': 'Kalender' })], { 'class': 'ra-ruang' })];
   }
