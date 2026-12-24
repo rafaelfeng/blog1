@@ -17,5 +17,7 @@
 \begin{problem}
 $ABC$ is a right triangle with $\angle C = 90^\circ$. The bisector of $\angle A$ intersects $CB$ at $D$. If $CD = 3$ cm and $BD = 5$ cm, what is the length of $AB$, in cm?
 
-\includegraphics{masuk/imso-2015/imso-2015-short-17.svg}
+\begin{tikzpicture}[thick,scale=.65]
+\draw (0,0) node[below left]{$C$} -- node[below]{3} (3,0) node[below]{$D$} -- node[below]{5} (8,0) node[right]{$B$} -- (0,6) node[above]{$A$} -- cycle (3,0) -- (0,6) (.35,0) |- (0,.35);
+\end{tikzpicture}
 \end{problem}

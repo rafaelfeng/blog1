@@ -17,5 +17,7 @@
 \begin{problem}
 A rectangular cross section of a can $ABCD$ with base $AB$ of length $40$ cm and the height $BC$ is filled by water of depth two third of $BC$. When $AB$ is tilted at $45^\circ$ (see figure), the water just came up to $C$. The height $BC$ is $\ldots$ cm.
 
-\includegraphics{masuk/imso-2008/imso-2008-short-24.svg}
+\begin{tikzpicture}[thick,scale=.045]
+\draw[fill=gray!40] (0,0) -- (-28.3,28.3) -- (-14.1,42.4) -- (42.4,42.4) -- cycle; \draw (0,0) node[below]{$B$} -- (-28.3,28.3) node[left]{$A$} -- (14.1,70.7) node[above]{$D$} -- (42.4,42.4) node[right]{$C$} -- cycle (-45,0) -- (65,0); \draw[->] (-26,0) arc(180:135:26); \node at (157:34){$45^\circ$};
+\end{tikzpicture}
 \end{problem}

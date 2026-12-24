@@ -17,5 +17,8 @@
 \begin{problem}
 The square $ABCD$ is drawn with points $E, F, G$ and $H$ as the midpoints of each side as shown in the figure below. If the total area of the shaded region is $15$ $\text{cm}^2$, what is the area of the square $ABCD$, in $\text{cm}^2$?
 
-\includegraphics{masuk/imso-2015/imso-2015-short-19.svg}
+\begin{tikzpicture}[thick,scale=3.6]
+\fill[gray!60] (0,1) -- (.333,.667) -- (.25,.5) (.333,.667) -- (.5,.75) -- (.667,.667) -- (.5,.5) (.667,.667) -- (1,.5) -- (.8,.4);
+\draw (0,0) node[below left]{$A$} rectangle (1,1) node[above right]{$C$} -- (0,0) -- (.5,1) node[above]{$G$} -- (1,0) node[below right]{$B$} -- (0,1) node[above left]{$D$} -- (.5,0) node[below]{$E$} -- (1,1) -- (0,.5) node[left]{$H$} -- (1,0) (0,1) -- (1,.5) node[right]{$F$} -- (0,0);
+\end{tikzpicture}
 \end{problem}

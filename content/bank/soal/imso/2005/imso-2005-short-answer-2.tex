@@ -17,5 +17,8 @@
 \begin{problem}
 The height of the ground floor of a building is $4$ m. The height of each of the other floors is $3$ m. The total height of this building is $61$ m. Inclusive of the ground floor, how many floors does the building have?
 
-\includegraphics{masuk/imso-2005/imso-2005-short-2.svg}
+\begin{tikzpicture}[thick]
+\draw (0,0) rectangle (1.8,.6) (.6,0) rectangle (1.2,.6) (.6,.6) rectangle (1.2,1.2) rectangle (.6,1.8) rectangle (1.2,2.4) (.75,2.4) rectangle (1.05,3) rectangle (.75,3.6) rectangle (1.05,4.2);
+\node[right] at (1.8,.3){4 m}; \draw[decorate,decoration={brace,amplitude=8pt}] (2.8,4.2) -- node[right=9pt]{61 m} (2.8,0);
+\end{tikzpicture}
 \end{problem}

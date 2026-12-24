@@ -18,7 +18,9 @@
 \begin{problem}
 In the figure below each of the interior angles of hexagon $PQRSTU$ is $120^\circ$. Given that $PQ = 1$ cm, $QR = RS = 4$ cm and $ST = 3$ cm. Find the perimeter of the hexagon $PQRSTU$.
 
-\includegraphics{masuk/imso-2013/imso-2013-short-10.svg}
+\begin{tikzpicture}[thick,scale=.65]
+\draw (0,0) node[below]{$T$} -- node[below]{3} (3,0) node[below]{$S$} -- node[right]{4} ++(60:4) node[right]{$R$} -- node[right]{4} ++(120:4) node[above right]{$Q$} -- node[above]{1} ++(-1,0) node[above left]{$P$} -- (120:2) node[left]{$U$} -- cycle;
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

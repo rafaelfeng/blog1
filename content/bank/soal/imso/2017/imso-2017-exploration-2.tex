@@ -18,11 +18,15 @@
 \begin{problem}
 The figure below shows four intersecting circles enclosing $8$ regions. The numbers $1, 2, 3, 4, 5, 6, 7$ and $8$ are placed in each of the regions with each number being used exactly once. Each region should contain a number such that the sum of the three numbers within each of the four circles is the same. Solutions obtained by reflecting or rotating the figure are considered the same. Find all possible solutions.
 
-\includegraphics{masuk/imso-2017/imso-2017-explo-2.svg}
+\begin{tikzpicture}[thick]
+\draw \foreach \a in {0,90,180,270} {(\a:1.35) circle (1.35)};
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}
 There are six solutions:
 
-\includegraphics{masuk/imso-2017/imso-2017-explo-2-s1.svg}
+\begin{tikzpicture}[thick,scale=.72]
+\foreach \u/\v/\l in {0/0/{8,3,7,2,4,6,5,1},4.5/0/{8,4,3,6,2,5,7,1},9/0/{7,5,6,2,3,8,4,1},0/-4.5/{5,1,6,7,3,4,2,8},4.5/-4.5/{1,5,6,3,7,4,2,8},9/-4.5/{1,8,4,3,5,7,2,6}} {\begin{scope}[shift={(\u,\v)}] \draw \foreach \a in {0,90,180,270} {(\a:1) circle (1)}; \foreach \n [count=\k from 0] in \l \node at (90-45*\k:{\ifodd\k .75\else 1.2\fi}){\n}; \end{scope}}
+\end{tikzpicture}
 \end{solution}

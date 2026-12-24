@@ -17,5 +17,7 @@
 \begin{problem}
 In the diagram below, the regular octagon $ABCDEFGH$ and the regular hexagon $IJKLMN$ are centered around the same point $O$ such that $AB \parallel IJ$. If the measure of $\angle CBJ = 56^\circ$, find the measure of $\angle BJK$, in degrees.
 
-\includegraphics{masuk/imso-2015/imso-2015-short-4.svg}
+\begin{tikzpicture}[thick,scale=2.1]
+\draw \foreach \a/\l in {67.5/A,112.5/B,157.5/C,202.5/D,247.5/E,292.5/F,337.5/G} {(\a:1) node[label=\a:$\l$,inner sep=0]{} -- (\a+45:1)} (22.5:1) node[label=22.5:$H$,inner sep=0]{} -- (67.5:1) (112.5:1) -- (120:.612); \draw \foreach \a/\l in {60/I,120/J,180/K,240/L,300/M,0/N} {(\a:.612) node[label=\a+180:$\l$,inner sep=0]{} -- (\a+60:.612)}; \fill (0,0) circle (.02) node[above]{$O$};
+\end{tikzpicture}
 \end{problem}

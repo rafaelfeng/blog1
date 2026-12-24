@@ -18,9 +18,13 @@
 \begin{problem}
 From a $4$ cm $\times$ $4$ cm piece of paper shown below, cut out two pieces that do not overlap. Each of them may be folded into a hollow $1$ cm $\times$ $1$ cm $\times$ $1$ cm cube.
 
-\includegraphics{masuk/imso-2013/imso-2013-explo-1.svg}
+\begin{tikzpicture}[thick,scale=.85,decoration={brace,amplitude=4pt}]
+\draw (0,0) grid (4,4); \draw[decorate] (0,4.1) -- node[above=4pt]{1 cm} +(1,0); \draw[decorate] (-.1,3) -- node[left=4pt]{1 cm} +(0,1); \foreach \x in {5.2,7.2} \draw (\x,1.5) rectangle +(1,1) ++(0,1) -- ++(.35,.35) -- ++(1,0) -- ++(0,-1) -- ++(-.35,-.35) ++(0,1) -- ++(.35,.35);
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}
-\includegraphics{masuk/imso-2013/imso-2013-explo-1-s1.svg}
+\begin{tikzpicture}[scale=.85]
+\fill[gray!40] (5,3) -| (6,2) -| (8,1) -| (9,0) -| (7,1) -| cycle; \draw (0,0) grid (4,4) (5,0) grid (9,4); \draw[very thick,red!80!black] \foreach \x in {0,5} {(\x,4) -| ++(2,-1) -| ++(2,-2) -| ++(-1,1) -| ++(-2,1) -| cycle} (5,3) -| (6,2) -| (8,1) -| (9,0) -| (7,1) -| cycle; \path (2,4) node[above]{first piece} (7,4) node[above]{second piece};
+\end{tikzpicture}
 \end{solution}

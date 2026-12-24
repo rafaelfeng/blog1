@@ -17,5 +17,7 @@
 \begin{problem}
 In the figure shown, the distance between adjacent dots in each row and each column is $1$ cm. What is the area of the shaded region, in $\text{cm}^2$?
 
-\includegraphics{masuk/imso-2018/imso-2018-short-4.svg}
+\begin{tikzpicture}[thick,scale=.8]
+\draw[fill=gray!50] (0,4) -- (1,5) -- (2,4) -- (3,5) -- (4,5) -- (5,5) -- (4,4) -- (4,3) -- (5,1) -- (4,0) -- (2,1) -- (1,0) -- cycle; \fill \foreach \x in {0,...,5} \foreach \y in {0,...,5} {(\x,\y) circle (2.2pt)};
+\end{tikzpicture}
 \end{problem}

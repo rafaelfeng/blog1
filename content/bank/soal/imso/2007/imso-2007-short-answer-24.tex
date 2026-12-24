@@ -17,5 +17,7 @@
 \begin{problem}
 In the figure below, $ABC$ and $PQR$ are two equilateral triangles of area $1$ unit each. If $CY = AX = 2YB = 2XB$ and $RY = PX = 2YQ = 2QX$, what is the area of $ACYRPX$?
 
-\includegraphics{masuk/imso-2007/imso-2007-short-24.svg}
+\begin{tikzpicture}[thick]
+\draw (0,0) node[left]{$A$} -- (0,3.1) node[left]{$C$} -- (2.68,1.55) node[right]{$B$} -- cycle (3.58,0) node[right]{$P$} -- (3.58,3.1) node[right]{$R$} -- (.9,1.55) -- cycle; \node[above] at (1.79,2.07){$Y$}; \node[below] at (1.79,1.03){$X$};
+\end{tikzpicture}
 \end{problem}

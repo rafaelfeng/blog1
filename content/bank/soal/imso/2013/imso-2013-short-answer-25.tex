@@ -17,5 +17,7 @@
 \begin{problem}
 In a game, Alvin and Benny take turns painting a rectangle in the diagram below. When a rectangle is painted, then all rectangles adjacent to it can no longer be painted. The player who cannot make a move loses the game. For example, if Alvin paints the rectangle $a$ first and Benny paints the rectangle $e$, then Alvin cannot paint any other rectangle. Thus Alvin loses. If Alvin wants to win the game, then what rectangle must he paint first?
 
-\includegraphics{masuk/imso-2013/imso-2013-short-25.svg}
+\begin{tikzpicture}[thick,scale=.9]
+\foreach \l/\x/\y/\u/\v in {a/0/0/1/2,b/1/1/2/1,c/1/0/2/1,d/3/1/2/1,e/3/-1/1/2,f/4/-1/1/2,g/3/-2/2/1} \draw (\x,\y) rectangle node{$\l$} +(\u,\v);
+\end{tikzpicture}
 \end{problem}

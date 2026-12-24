@@ -17,5 +17,7 @@
 \begin{problem}
 In the grid below, each letter represents a different integer from $1$ to $7$. When comparing the sum of the numbers in any row or column to that of any other rows or columns, the two sums must be of the same parity (either both even or both odd) and differ by at most $2$. Find the sum of all possible values of $a$.
 
-\includegraphics{masuk/imso-2018/imso-2018-short-20.svg}
+\begin{tikzpicture}[thick,scale=.8]
+\fill[gray!90] (0,0) rectangle (1,1) (2,2) rectangle (3,3); \draw (0,0) grid (3,3); \foreach \x/\y/\s in {0/2/a,1/2/b,0/1/c,1/1/d,2/1/e,1/0/f,2/0/g} \node at (\x+.5,\y+.5){$\s$};
+\end{tikzpicture}
 \end{problem}

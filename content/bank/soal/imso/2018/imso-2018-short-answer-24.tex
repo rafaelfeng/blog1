@@ -17,5 +17,7 @@
 \begin{problem}
 Each hexagon is coloured either red, yellow or blue, such that no two hexagons connected by a line segment have the same colour. In how many different ways can we colour the figure?
 
-\includegraphics{masuk/imso-2018/imso-2018-short-24.svg}
+\begin{tikzpicture}[thick,scale=1.05]
+\draw (-2.7,0) -- (-1.2,0) -- (0,.75) -- (1.2,0) -- (2.7,0) (-1.2,0) -- (0,-.75) -- (1.2,0) (0,.75) -- (0,2.1) (0,-.75) -- (0,-2.1); \draw[fill=white] \foreach \x/\y in {-2.7/0,-1.2/0,1.2/0,2.7/0,0/2.1,0/.75,0/-.75,0/-2.1} {(\x,\y) +(0:.48) \foreach \a in {60,120,...,300} {-- +(\a:.48)} -- cycle};
+\end{tikzpicture}
 \end{problem}

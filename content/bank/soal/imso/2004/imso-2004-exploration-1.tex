@@ -18,7 +18,12 @@
 \begin{problem}
 We are given a number of equilateral triangles with lateral length $1$ cm. They come in two colors, yellow and blue. Three blue and one yellow triangles can be arranged to make an equilateral triangle of lateral size $2$ cm (see 1st Pattern below). Six blue and three yellow triangles are arranged to form an equilateral triangle of lateral size $3$ cm (see 2nd Pattern below).
 
-\includegraphics{masuk/imso-2004/imso-2004-explo-1.svg}
+\begin{tikzpicture}[x={(.8cm,0)},y={(.4cm,.69cm)}]
+\foreach \n/\s/\t in {2/0/1st,3/2.7/2nd,4/6.1/3rd}{\begin{scope}[shift={(\s,0)}]
+\fill[blue!60!black] (0,0) -- (\n,0) -- (0,\n);
+\foreach \i in {2,...,\n} \foreach \j in {2,...,\i} \fill[yellow] (\j-1,\n-\i) -- (\j-1,\n-\i+1) -- (\j-2,\n-\i+1);
+\node[below] at (\n/2,0){\t{} pattern};\end{scope}}
+\end{tikzpicture}
 
 (a) How many blue triangles and yellow triangles are required in the arrangement with lateral length $6$ cm?
 

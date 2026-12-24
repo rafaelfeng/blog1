@@ -18,7 +18,12 @@
 \begin{problem}
 What is the volume of the concrete foot bridge shown below? (Use $\pi = \frac{22}{7}$.)
 
-\includegraphics{masuk/imso-2006/imso-2006-short-21.svg}
+\begin{tikzpicture}[thick,scale=1.1]
+\draw[fill=gray!60] (-2.1,0) -- (-2.9,.5) arc(180:58:2.1) -- (58:2.1) -- cycle;
+\begin{scope} \clip (1.2,0) arc(0:180:1.2); \fill[gray!80] (0,0) circle (1.2); \draw[fill=white] (-1.2,0) -- (1.2,0) -- (.4,.5) arc(0:180:1.2); \end{scope}
+\draw[fill=gray!30] (2.1,0) arc(0:180:2.1) -- (-1.2,0) arc(180:0:1.2) -- cycle;
+\draw[<-] (-2.5,.2) -- (-3,-.5) node[below]{7 m}; \draw[<-] (-1.65,-.05) -- (-1.5,-.5) node[below]{3 m}; \draw[->] (0,0) node[below]{Radius 4 m} -- (125:1.2);
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

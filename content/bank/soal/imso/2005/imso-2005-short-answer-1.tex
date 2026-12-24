@@ -18,7 +18,9 @@
 \begin{problem}
 Complete this magic triangle so that the numbers along each side give the same sum. Use each of the numbers $5, 6, 7, 8, 9$ and $10$ only once. (You are required to give only one solution.)
 
-\includegraphics{masuk/imso-2005/imso-2005-short-1.svg}
+\begin{tikzpicture}[thick,every node/.style={circle,draw,minimum size=.7cm}]
+\draw (90:2) node(a){} (210:2) node(b){} (330:2) node(c){} (a) -- node[fill=white]{} (b) -- node[fill=white]{} (c) -- node[fill=white]{} (a);
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

@@ -18,11 +18,15 @@
 \begin{problem}
 Give three different ways in order to divide the figure below into two parts of the same areas using one straight line.
 
-\includegraphics{masuk/imso-2014/imso-2014-essay-11.svg}
+\begin{tikzpicture}[thick,scale=.7]
+\begin{scope} \clip (0,0) -| (6,4) -| (8,6) -| cycle; \draw[dashed,gray] (0,0) grid (8,6); \end{scope} \draw (0,0) -| (6,4) -| (8,6) -| cycle;
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}
 Cut the figure into two rectangles (or complete it to a rectangle) and draw the line through the centers of the two rectangles:
 
-\includegraphics{masuk/imso-2014/imso-2014-essay-11-s1.svg}
+\begin{tikzpicture}[thick,scale=.37]
+\foreach \x/\a/\b/\p/\q/\r/\s/\d in {0/0/1.5/8/5.5/{3,3}/{7,5}/{(6,4) -- (6,6)},9.2/2.333/0/4.333/6/{3,2}/{4,5}/{(0,4) -- (6,4)},18.4/0/4.333/8/1.667/{4,3}/{7,2}/{(6,0) -- (8,0) -- (8,4)}} {\begin{scope}[xshift=\x cm] \draw[thin,gray!60] (0,0) grid (8,6); \fill[white] (6.03,-.05) rectangle (8.05,3.97); \draw[dashed] \d; \draw (0,0) -| (6,4) -| (8,6) -| cycle; \draw[very thick,red!80!black] (\a,\b) -- (\p,\q); \fill[red!80!black] (\r) circle (.18) (\s) circle (.18); \end{scope}}
+\end{tikzpicture}
 \end{solution}

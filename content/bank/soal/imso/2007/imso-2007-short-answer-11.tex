@@ -17,5 +17,8 @@
 \begin{problem}
 Sixteen matchsticks are used to construct Figure 1, thirty-six matchsticks for Figure 2, and so on. With this gradual increase (the middle row of Figure $n$ contains $2n+1$ squares), how many matchsticks are needed to construct the Figure 10?
 
-\includegraphics{masuk/imso-2007/imso-2007-short-11.svg}
+\begin{tikzpicture}[thick,scale=.48]
+\foreach \n/\x in {1/0,2/5,3/12}{\foreach \r in {-\n,...,\n} {\pgfmathtruncatemacro\k{\n-abs(\r)} \draw (\x-\k-.5,\r-.5) \foreach \c in {-\k,...,\k} {(\x+\c-.5,\r-.5) rectangle +(1,1)};} \node at (\x,-4.4){Figure \n};}
+\node at (17,0){$\cdots$};
+\end{tikzpicture}
 \end{problem}

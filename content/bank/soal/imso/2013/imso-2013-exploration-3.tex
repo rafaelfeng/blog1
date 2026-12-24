@@ -18,7 +18,9 @@
 \begin{problem}
 A family tree is a diagram that shows relationships among family members.
 
-\includegraphics{masuk/imso-2013/imso-2013-explo-3.svg}
+\begin{tikzpicture}[thick,x=1.3cm,y=1.6cm,every node/.style={draw,minimum width=1.4cm,minimum height=.8cm}]
+\path (0,0) node{$F1$} (2,0) node{$M1$} (1,-1) node{$M2$} (3,-1) node{$F2$} (2,-2) node{$M3$}; \foreach \x/\y in {1/0,2/-1} {\draw (\x-.12,\y) -- +(.24,0) (\x,\y-.1) -- +(0,.2); \draw[->] (\x,\y-.2) -- +(0,-.5);}
+\end{tikzpicture}
 
 In the diagram above with two females ($F1$ and $F2$) and three males ($M1$, $M2$, and $M3$), we can see there are at least one grandfather and one father in law ($M1$), one grandmother and one mother in law ($F1$), two fathers ($M1$ and $M2$), two mothers ($F1$ and $F2$), two sons ($M2$, $M3$), one daughter in law ($F2$), and one grandson ($M3$).
 
@@ -26,5 +28,7 @@ Make a family tree with the least number of family members that contains at leas
 \end{problem}
 
 \begin{solution}
-\includegraphics{masuk/imso-2013/imso-2013-explo-3-s1.svg}
+\begin{tikzpicture}[thick,x=1.3cm,y=1.6cm,every node/.style={draw,minimum width=1.4cm,minimum height=.8cm}]
+\path (0,0) node{$F1$} (2,0) node{$M1$} (1,-1) node{$M2$} (3,-1) node{$F2$} (.923,-2) node{$M3$} (2,-2) node{$F3$} (3.077,-2) node{$F4$}; \foreach \x/\y in {1/0,2/-1} {\draw (\x-.12,\y) -- +(.24,0) (\x,\y-.1) -- +(0,.2); \draw[->] (\x,\y-.2) -- +(0,-.5);}
+\end{tikzpicture}
 \end{solution}

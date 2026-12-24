@@ -17,5 +17,8 @@
 \begin{problem}
 If $AB=BC$, and the area of $P$ is $3$ $\text{cm}^2$, shown as in the figure below, what is the area of the shaded region, in $\text{cm}^2$?
 
-\includegraphics{masuk/imso-2004/imso-2004-essay-2.svg}
+\begin{tikzpicture}[thick]
+\draw[fill=gray!50] (42:1.8) arc(42:138:1.8) -- (138:3.6) arc(138:42:3.6) -- cycle;
+\draw (42:1.8) -- (0,0) node[below]{$A$} -- (138:1.8) (42:1.8) node[below right]{$B$} (42:3.6) node[below right]{$C$} (0,1.1) node{$P$};
+\end{tikzpicture}
 \end{problem}

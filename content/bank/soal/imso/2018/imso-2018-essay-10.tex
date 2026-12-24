@@ -17,7 +17,10 @@
 \begin{problem}
 A regular octahedron is shown in the diagram below.
 
-\includegraphics{masuk/imso-2018/imso-2018-essay-10.svg}
+\begin{tikzpicture}[thick,line join=round]
+\fill[gray!55] (0,2.35) -- (1.75,.5) -- (1.85,-.7) -- (0,-2.35) -- (-1.85,-.7) -- (-1.75,.5); \fill[gray!25] (0,2.35) -- (1.85,-.7) -- (-1.85,-.7);
+\draw (0,2.35) node[above]{$A$} -- (1.75,.5) node[right]{$E$} -- (1.85,-.7) node[right]{$D$} -- (0,-2.35) node[below]{$B$} -- (-1.85,-.7) node[left]{$C$} -- (-1.75,.5) node[left]{$F$} -- (0,2.35) -- (1.85,-.7) -- (-1.85,-.7) -- (0,2.35); \draw[dashed] (-1.75,.5) -- (1.75,.5) -- (0,-2.35) -- (-1.75,.5);
+\end{tikzpicture}
 
 There are $6$ vertices altogether connected by a total of $12$ edges. An ant starts from vertex $A$ and moves along any edge but cannot go through any edge more than once. If the ant visits each vertex exactly once before it returns to vertex $A$, how many different routes are there?
 \end{problem}

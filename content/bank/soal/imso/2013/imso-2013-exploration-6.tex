@@ -18,11 +18,15 @@
 \begin{problem}
 Arrange the positive integers $1$ to $10$ in the triangular array so that apart from the top row of four numbers, each number in a subsequent row is the absolute difference of the two numbers immediately above it. Below are two solutions which are mirror images of each other. We require that the number in the top left corner to be less than the number in the top right corner, so that the second solution does not count. Find $3$ other solutions.
 
-\includegraphics{masuk/imso-2013/imso-2013-explo-6.svg}
+\begin{tikzpicture}[thick,scale=.95,n/.style={draw,circle,minimum size=.72cm,inner sep=0}]
+\foreach \o/\l in {0/{0/0/6,2/0/1,4/0/10,6/0/8,1/1/5,3/1/9,5/1/2,2/2/4,4/2/7,3/3/3},5/{0/0/8,2/0/10,4/0/1,6/0/6,1/1/2,3/1/9,5/1/5,2/2/7,4/2/4,3/3/3}} {\foreach \x/\y/\n in \l \node[n](\x\y) at (\o+\x/2,-\y){\n}; \foreach \a/\b in {00/11,20/11,20/31,40/31,40/51,60/51,11/22,31/22,31/42,51/42,22/33,42/33} \draw (\a) -- (\b);}
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}
 The top rows of the three other solutions are $8, 10, 3, 9$; $6, 10, 1, 8$; and $8, 3, 10, 9$.
 
-\includegraphics{masuk/imso-2013/imso-2013-explo-6-s1.svg}
+\begin{tikzpicture}[thick,scale=.88,transform shape,n/.style={draw,circle,minimum size=.72cm,inner sep=0}]
+\foreach \o/\l in {0/{0/0/8,2/0/10,4/0/3,6/0/9,1/1/2,3/1/7,5/1/6,2/2/5,4/2/1,3/3/4},3.9/{0/0/6,2/0/10,4/0/1,6/0/8,1/1/4,3/1/9,5/1/7,2/2/5,4/2/2,3/3/3},7.8/{0/0/8,2/0/3,4/0/10,6/0/9,1/1/5,3/1/7,5/1/1,2/2/2,4/2/6,3/3/4}} {\foreach \x/\y/\n in \l \node[n](\x\y) at (\o+\x/2,-\y){\n}; \foreach \a/\b in {00/11,20/11,20/31,40/31,40/51,60/51,11/22,31/22,31/42,51/42,22/33,42/33} \draw (\a) -- (\b);}
+\end{tikzpicture}
 \end{solution}

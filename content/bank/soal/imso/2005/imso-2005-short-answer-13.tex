@@ -17,5 +17,7 @@
 \begin{problem}
 Each letter represents a non-zero whole number less than $10$. Different letters represent different numbers. Find the four-digit number $STNA$.
 
-\includegraphics{masuk/imso-2005/imso-2005-short-13.svg}
+\begin{tikzpicture}[thick,x=.88cm,every node/.style={minimum size=.75cm,inner sep=0}]
+\foreach \x/\t in {0/4,1.8/$A$,2.8/$N$,3.8/$T$,4.8/$S$,6.6/$S$,7.6/$T$,8.6/$N$,9.6/$A$} \node[draw] at (\x,0){\t}; \node at (.9,0){$\times$}; \node at (5.7,0){$=$};
+\end{tikzpicture}
 \end{problem}

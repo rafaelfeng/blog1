@@ -24,7 +24,12 @@ Right-isosceles triangles are used to make various arrangements, so that the arr
 
 3rd illustration: Using eight triangles, we have six squares: $ABEF$, $BCDE$, $EDIH$, $FEHG$, $BDHF$ and $ACIG$.
 
-\includegraphics{masuk/imso-2004/imso-2004-explo-4.svg}
+\begin{tikzpicture}[thick,scale=1.6]
+\draw[fill=gray!30] (0,2.1) rectangle +(1,1) (0,0) rectangle +(1,1) +(1,0) rectangle +(2,1) (3,.6) rectangle +(2,2);
+\draw (0,3.1) -- (1,2.1) (0,1) -- (1,0) (1,1) -- (2,0) (3,1.6) -- (4,2.6) -- (5,1.6) -- (4,.6) -- cycle (3,1.6) -- (5,1.6) (4,.6) -- (4,2.6);
+\foreach \x/\y/\p/\l in {0/3.1/above/A,1/3.1/above/B,1/2.1/below/C,0/2.1/below/D,0/1/above/A,1/1/above/B,2/1/above/C,2/0/below/D,1/0/below/E,0/0/below/F,3/2.6/above/A,4/2.6/above/B,5/2.6/above/C,5/1.6/right/D,4/1.6/below right/E,3/1.6/left/F,3/.6/below/G,4/.6/below/H,5/.6/below/I} \node[\p] at (\x,\y){$\l$};
+\path (.5,1.65) node{1st illustration} (1,-.5) node{2nd illustration} (4,.1) node{3rd illustration};
+\end{tikzpicture}
 
 (a) Using $10$ of such triangles, how many squares at most can we find?
 

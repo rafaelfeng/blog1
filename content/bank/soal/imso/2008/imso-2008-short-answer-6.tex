@@ -18,7 +18,10 @@
 \begin{problem}
 In the following figure, two points that must be connected to the point $A$ to form two lines that will divide the region $ABCD$ into three parts of equal area are $\ldots$
 
-\includegraphics{masuk/imso-2008/imso-2008-short-6.svg}
+\begin{tikzpicture}[scale=.65]
+\draw (0,0) grid (6,6);
+\foreach \x/\y/\p/\l in {0/0/below/A,6/0/below/B,0/6/above/D,1/6/above/E,2/6/above/F,3/6/above/G,4/6/above/H,5/6/above/I,6/6/above/C,6/5/right/J,6/4/right/K,6/3/right/L,6/2/right/M,6/1/right/N} \fill (\x,\y) circle (3pt) node[\p]{$\l$};
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

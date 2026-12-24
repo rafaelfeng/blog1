@@ -17,5 +17,7 @@
 \begin{problem}
 Helen has a string of black beads and white beads which follows a certain pattern. She put a portion of the string beads inside the box as shown in the diagram below. How many black beads are there in the portion of the string inside the box?
 
-\includegraphics{masuk/imso-2012/imso-2012-essay-4.svg}
+\begin{tikzpicture}[thick,scale=1.4,b/.style={fill=gray!80},w/.style={fill=white}]
+\foreach \x/\y/\c in {0.41/2.02/w,0.64/2.15/b,0.89/2.11/b,1.09/1.94/b,1.24/1.71/b,1.46/1.57/w,0.28/1.79/b,0.27/1.54/b,0.30/1.29/b,0.43/1.05/w,0.57/0.84/b,0.73/0.64/b,0.90/0.43/w,1.10/0.24/b,1.34/0.12/w,3.54/1.51/b,3.78/1.61/b,3.98/1.77/w,4.22/1.88/b,4.49/1.89/b,4.70/1.75/b,4.78/1.50/b,4.73/1.25/b,4.62/1.01/b,4.49/0.78/b,4.40/0.53/b,4.20/0.36/b,3.94/0.27/w} \draw[\c] (\x,\y) circle (.13); \draw[fill=white] (1.53,1.05) rectangle node{BOX} (3.36,2.09);
+\end{tikzpicture}
 \end{problem}

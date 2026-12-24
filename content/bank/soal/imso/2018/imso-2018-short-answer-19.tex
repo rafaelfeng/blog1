@@ -18,7 +18,9 @@
 \begin{problem}
 In the figure shown below, each empty white cell is filled with an integer from $1$ to $9$. Each number is used at most once. The gray cell is filled with a sign among $\times, \div, +$ or $-$. In each line with $3$ numbers, the calculation is from left to right. In the last column, the calculation is from top to bottom. Show one possible solution.
 
-\includegraphics{masuk/imso-2018/imso-2018-short-19.svg}
+\begin{tikzpicture}[thick,scale=.85]
+\fill[gray!90] (0,1) rectangle (4,2) (0,3) rectangle (4,4); \fill[gray!50] (1,0) rectangle (2,1); \draw (0,0) grid (5,5); \foreach \x/\y/\s in {1/4/-,3/4/=,4/3/\times,1/2/\div,3/2/=,4/1/=,3/0/=} \node at (\x+.5,\y+.5){$\s$};
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

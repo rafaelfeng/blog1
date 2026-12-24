@@ -18,11 +18,17 @@
 \begin{problem}
 The diagram below shows seven pieces on the left and a board on the right. On the pieces are black circles which represent the binary digit $1$, and white circles which represent the binary digit $0$. Use the seven pieces to cover the board so that the resulting configuration is a correct multiplication in binary numbers. The pieces may be rotated or reflected.
 
-\includegraphics{masuk/imso-2016/imso-2016-explo-6.svg}
+\begin{tikzpicture}[scale=.53]
+\draw[fill=yellow!35] (0,5) rectangle +(1,1) (1,5) rectangle +(1,1) (0,4) rectangle +(1,1) (1,4) rectangle +(1,1);\draw[fill=green!20] (4,5) rectangle +(1,1) (3,4) rectangle +(1,1) (4,4) rectangle +(1,1) (5,4) rectangle +(1,1);\draw[fill=cyan!20] (7,5) rectangle +(1,1) (8,5) rectangle +(1,1) (8,4) rectangle +(1,1);\draw[fill=orange!35] (0,2) rectangle +(1,1) (1,2) rectangle +(1,1) (2,2) rectangle +(1,1);\draw[fill=gray!50] (4,2) rectangle +(1,1) (5,2) rectangle +(1,1) (5,1) rectangle +(1,1) (5,0) rectangle +(1,1);\draw[fill=white] (7,2) rectangle +(1,1) (7,1) rectangle +(1,1) (8,1) rectangle +(1,1) (8,0) rectangle +(1,1);\draw[fill=magenta!30] (0,0) rectangle +(1,1) (1,0) rectangle +(1,1) (2,0) rectangle +(1,1) (3,0) rectangle +(1,1);
+\fill \foreach \x/\y in {0/5,1/4,4/5,5/4,7/5,8/4,0/2,1/2,2/2,4/2,5/2,5/0,7/2,7/1,8/1,8/0,0/0,2/0,3/0} {(\x+.5,\y+.5) circle (.22)}; \draw \foreach \x/\y in {1/5,0/4,3/4,4/4,8/5,5/1,1/0} {(\x+.5,\y+.5) circle (.22)};
+\draw (14,5) grid (18,6) (15,4) grid (18,5) (14,3) grid (18,4) (13,2) grid (17,3) (12,1) grid (16,2) (11,0) grid (18,1) (10,4) -- (18,4) (10,1) -- (18,1); \node at (10.7,4.5){$\times$};
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}
 The multiplication is $1011 \times 111 = 1001101$ in binary, that is $11 \times 7 = 77$.
 
-\includegraphics{masuk/imso-2016/imso-2016-explo-6-s1.svg}
+\begin{tikzpicture}[scale=.7]
+\fill[gray!50] (3,5) rectangle (6,6) (5,4) rectangle (6,5); \fill[orange!35] (6,5) rectangle (7,6) (6,4) rectangle (7,5) (6,3) rectangle (7,4); \fill[cyan!20] (4,4) rectangle (5,5) (3,3) rectangle (5,4); \fill[yellow!35] (2,2) rectangle (4,3) (2,1) rectangle (4,2); \fill[green!20] (1,1) rectangle (2,2) (0,0) rectangle (3,1); \fill[magenta!30] (3,0) rectangle (7,1); \draw (3,5) grid (7,6) (4,4) grid (7,5) (3,3) grid (7,4) (2,2) grid (6,3) (1,1) grid (5,2) (0,0) grid (7,1) (-1,4) -- (7,4) (-1,1) -- (7,1); \draw[very thick] (0,0) -- (7,0) (0,1) -- (1,1) (2,1) -- (7,1) (1,2) -- (2,2) (5,2) -- (6,2) (2,3) -- (5,3) (6,3) -- (7,3) (3,4) -- (4,4) (5,4) -- (6,4) (3,5) -- (5,5) (3,6) -- (7,6) (0,0) -- (0,1) (1,1) -- (1,2) (2,1) -- (2,3) (3,0) -- (3,1) (3,3) -- (3,4) (3,5) -- (3,6) (4,1) -- (4,3) (4,4) -- (4,5) (5,1) -- (5,2) (5,3) -- (5,5) (6,2) -- (6,6) (7,0) -- (7,1) (7,3) -- (7,6); \node at (-.4,4.5){$\times$}; \fill \foreach \x/\y in {3/5,5/5,6/5,4/4,5/4,6/4,3/3,5/3,6/3,2/2,4/2,5/2,1/1,3/1,4/1,0/0,3/0,4/0,6/0} {(\x+.5,\y+.5) circle (.22)}; \draw \foreach \x/\y in {4/5,4/3,3/2,2/1,1/0,2/0,5/0} {(\x+.5,\y+.5) circle (.22)};
+\end{tikzpicture}
 \end{solution}

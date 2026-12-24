@@ -18,7 +18,13 @@
 \begin{problem}
 A cube can be rotated about any of its three axes, $a$, $b$, or $c$ (see the figure). We name particular moves as follows:
 
-\includegraphics{masuk/imso-2007/imso-2007-explo-3.svg}
+\begin{tikzpicture}[thick,r/.style={->,very thick}]
+\draw (0,0) rectangle (2.6,2.6) -- (1.3,3.8) -- (-1.3,3.8) -- (0,2.6) (-1.3,3.8) -- (-1.3,1.2) -- (0,0);
+\draw[dashed,gray] (-.65,1.9) -- (2.6,1.9) (1.3,1.3) -- (-1.3,3.7) (.65,3.2) -- (.65,0);
+\draw (-2.6,1.9) node[left]{$a$} -- (-.65,1.9) (2.6,1.9) -- (4.2,1.9) (1.3,1.3) -- (3,-.27) node[below right]{$b$} (-1.3,3.7) -- (-2,4.35) (.65,3.2) -- (.65,4.8) node[above]{$c$} (.65,0) -- (.65,-1);
+\draw[r,cm={.4,-.37,0,.65,(-1.7,1.9)}] (-20:1) arc(-20:200:1); \draw[r] (2.5,.19) +(-110:.5) arc(-110:140:.5); \draw[r,cm={.65,0,-.35,.32,(.65,3.9)}] (60:1) arc(60:300:1);
+\path (2,2.25) node{front} (-1.8,.9) node{left} (3.5,2.2) node{right} (1.5,3.1) node{top} (.65,-.6) node[left]{bottom} (-1.6,4.4) node[right]{back};
+\end{tikzpicture}
 
 (i) The rotation of the cube $90^\circ$ about $a$-axis in the direction of the arrow is called $A$.
 

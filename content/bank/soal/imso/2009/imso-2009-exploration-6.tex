@@ -18,7 +18,10 @@
 \begin{problem}
 There are many kinds of nets of a rectangular box of size $2 \times 1 \times 1$ units. An example of such a net is given in the figure below.
 
-\includegraphics{masuk/imso-2009/imso-2009-explo-6.svg}
+\begin{tikzpicture}[thick,scale=.85]
+\draw (0,0) rectangle (2,1) -- (2.5,1.5) -- (.5,1.5) -- (0,1) (1,0) -- (1,1) -- (1.5,1.5) (2,0) -- (2.5,.5) -- (2.5,1.5); \draw[dashed] (0,0) -- (.5,.5) -- (2.5,.5) (.5,.5) -- (.5,1.5) (1,0) -- (1.5,.5) -- (1.5,1.5);
+\draw[fill=gray!30] \foreach \x/\y in {0/3,1/3,2/3,1/2,2/2,1/1,2/1,1/0,2/0,3/0} {(4+\x,\y-1) rectangle +(1,1)};
+\end{tikzpicture}
 
 A rectangular box of size $2 \times 1 \times 1$ units and one of its nets.
 
@@ -28,5 +31,9 @@ Construct as many nets of a rectangular box of size $2 \times 1 \times 1$ units 
 \begin{solution}
 A sheet with $16$ nets:
 
-\includegraphics{masuk/imso-2009/imso-2009-explo-6-s1.svg}
+\begin{tikzpicture}[scale=.55,R/.style={fill=red!75},G/.style={fill=green!55!black!75},B/.style={fill=blue!65},Y/.style={fill=yellow!85},X/.style={}]
+\foreach \l [count=\r] in {{R,X,X,X,G,G,G,B},{R,R,R,R,G,G,G,B},{R,R,R,R,Y,G,B,B},{R,Y,Y,Y,Y,G,B,B},{G,Y,Y,Y,Y,G,X,B},{G,G,G,G,Y,G,X,B},{G,G,G,G,R,B,X,R},{G,R,R,R,R,B,X,R},{Y,R,R,R,R,B,R,R},{Y,Y,Y,Y,R,B,R,R},{Y,Y,Y,Y,B,B,B,R},{Y,X,X,X,B,B,B,R}} {\node at (0,-\r){\r}; \foreach \c [count=\i] in \l \path[\c] (\i-.5,-\r-.5) rectangle +(1,1) (15.5-\i,-\r-.5) rectangle +(1,1);}
+\draw[shift={(.5,-.5)}] (0,0) grid (15,-12); \foreach \i in {1,...,15} \node at (\i,0){\i};
+\foreach \x/\y in {2/1,3/1,4/1,12/1,13/1,14/1,2/12,3/12,4/12,12/12,13/12,14/12,7/5,7/6,7/7,7/8,9/5,9/6,9/7,9/8} \draw (\x-.5,-\y-.5) -- +(1,1) (\x-.5,-\y+.5) -- +(1,-1);
+\end{tikzpicture}
 \end{solution}

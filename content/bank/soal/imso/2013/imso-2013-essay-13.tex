@@ -17,5 +17,8 @@
 \begin{problem}
 Isosceles triangle $ABC$ has been dissected into thirteen isosceles acute triangles, as shown in the two following figures, where all segments of the same length are marked the same way, and the second figure shows the details of the dissection of $\triangle EFG$. Given that $\angle CAB$ is an integral number of degrees, what is the size of $\angle CAB$?
 
-\includegraphics{masuk/imso-2013/imso-2013-essay-13.svg}
+\begin{tikzpicture}[thick,t/.style={sloped,inner sep=0,font=\small}]
+\foreach \s/\y/\px/\py/\gx/\gy/\cy in {2.8/0/.8746/.4848/1.4776/.1506/.819,3.7/-3.2/.9537/.3007/1.2104/.2198/.3816} \foreach \m in {-1,1} \draw[shift={(0,\y)},scale=\s] (0,\cy) -- (0,\gy) (-\m*\gx,0) -- node[t]{$|$} (\m-\m*\gx,0) -- (0,0) (-\m*\gx,0) -- node[t]{$|$} (\m*\px-\m*\gx,\py) -- node[t]{$|\!|\!|$} (0,\cy) (\m-\m*\gx,0) -- node[t]{$|\!|$} (\m*\px-\m*\gx,\py) -- node[t]{$|\!|\!|$} (0,\gy) -- node[t]{$|\!|$} (\m-\m*\gx,0);
+\fill[gray!50,opacity=.5] (-1.337,0) -- (0,.42) -- (1.337,0); \draw[->,dashed,very thick] (0,-.15) -- (0,-1.2); \path (-4.14,0) node[left]{$A$} (4.14,0) node[right]{$B$} (0,2.3) node[above]{$C$} (-1.34,0) node[below]{$E$} (1.34,0) node[below]{$F$} (.05,.5) node[above right]{$G$} (0,-1.75) node[above]{$G$} (-4.48,-3.2) node[left]{$E$} (4.48,-3.2) node[right]{$F$};
+\end{tikzpicture}
 \end{problem}

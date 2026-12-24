@@ -17,5 +17,8 @@
 \begin{problem}
 Figure $A$ is a kite with diagonals $10$ cm and $4$ cm. Figure $B$ is constructed from a number of figure $A$. Find the area of the shaded region in figure $B$, in $\text{cm}^2$.
 
-\includegraphics{masuk/imso-2004/imso-2004-essay-5.svg}
+\begin{tikzpicture}[k/.pic={\draw[fill=gray!60] (0,0) -- (0,1.85) -- (.5,1.85) -- cycle (0,1.85) -- (-.5,1.85) -- (0,2.3) -- cycle; \draw (.5,1.85) -- (0,2.3) (0,0) -- (-.5,1.85);}]
+\pic at (-3.6,-1.2){k}; \foreach \a in {0,30,...,330} \pic[rotate=\a]{k};
+\node at (-3.6,-2.7){$A$}; \node at (0,-2.7){$B$};
+\end{tikzpicture}
 \end{problem}

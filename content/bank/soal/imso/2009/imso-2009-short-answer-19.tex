@@ -17,5 +17,7 @@
 \begin{problem}
 Nine dots are arranged as shown in the figure below, where $ABCD$ is a square. $AT=TD$, $DS=SC$, $CR=BR$, and $AP=PQ=QB$. A triangle can be constructed by lining from dot to dot. At most, there are $\ldots$ different right triangles that one can construct so that at least one of the dots $P, Q, R, S$, and $T$ is its vertex.
 
-\includegraphics{masuk/imso-2009/imso-2009-short-19.svg}
+\begin{tikzpicture}[thick,scale=.9]
+\draw (0,0) rectangle (3,3); \foreach \x/\y/\p/\l in {0/0/below left/A,0/1/left/P,0/2/left/Q,0/3/above left/B,1.5/3/above/R,3/3/above right/C,3/1.5/right/S,3/0/below right/D,1.5/0/below/T} \fill (\x,\y) circle (2pt) node[\p]{$\l$};
+\end{tikzpicture}
 \end{problem}

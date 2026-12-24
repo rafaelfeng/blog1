@@ -17,5 +17,7 @@
 \begin{problem}
 A big square is formed from twenty five small squares. Some of the small squares are black. To make the big square symmetric about both diagonals, at least $\ldots$ additional small squares are needed to be colored black.
 
-\includegraphics{masuk/imso-2009/imso-2009-short-1.svg}
+\begin{tikzpicture}[thick,scale=.7]
+\draw (0,0) grid (5,-5); \foreach \x/\y in {1/1,2/1,4/1,5/2,3/3,2/5,4/5} \fill (\x,-\y) rectangle +(-1,1);
+\end{tikzpicture}
 \end{problem}

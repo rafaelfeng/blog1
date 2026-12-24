@@ -18,7 +18,13 @@
 \begin{problem}
 Four teams $A, B, C, D$ have a one week two-round robin game. Every two teams will play against each other twice. Each team can only play one game each day. The diagram below shows a part of the final scoreboard. The remaining part was split into four fragments (or pieces), with scores written on one side of each fragment (or piece). A black circle indicates winning of the team in the game, while the white circle indicates the lost of the team in the game. Show the arrangement of the fragments in the scoreboard. Which is the Champion Team?
 
-\includegraphics{masuk/imso-2011/imso-2011-explo-3.svg}
+\begin{tikzpicture}[x=1.15cm,y=.85cm,b/.style={fill},w/.style={}]
+\draw[dashed,gray] (0,0) grid[xstep=1.15cm,ystep=.85cm] (7,-5);
+\draw[thick] (0,0) rectangle (7,-5) (0,0) -- (1,-1) (0,-1) -- (1,-1) -- (1,-5) (2,0) -- (2,-3) -- (3,-3) -- (3,-4) -- (2,-4) -- (2,-5) \foreach \y in {2,3,4} {(0,-\y) -- (1,-\y)} \foreach \x in {3,...,6} {(\x,0) -- (\x,-1)};
+\foreach \d [count=\i] in {Mon,Tue,Wed,Thu,Fri,Sat} \node at (\i+.5,-.5){\d}; \foreach \t [count=\i] in {A,B,C,D} \node at (.5,-\i-.5){$\t$}; \node[font=\scriptsize] at (.65,-.2){day}; \node[font=\scriptsize] at (.35,-.8){team};
+\foreach \x/\y/\c in {1/1/w,1/2/w,1/3/b,1/4/b,2/3/w} \draw[thick,\c] (\x+.5,-\y-.5) circle (.14cm);
+\foreach \x/\l in {0/{0/1/b,0/0/w,1/0/w,2/0/b},3.6/{0/1/w,0/0/b,1/0/w,2/0/w},7.2/{0/1/b,1/1/b,2/1/w,0/0/b,1/0/w,2/0/w},10.8/{0/1/b,2/1/b,0/0/w,1/0/b,2/0/b}} \foreach \a/\y/\c in \l {\draw[shift={(\x*.58cm,-6cm+\y*.62cm)}] (\a*.62cm,0) rectangle +(.62cm,.62cm); \draw[thick,\c,shift={(\x*.58cm,-6cm+\y*.62cm)}] (\a*.62cm+.31cm,.31cm) circle (.14cm);}
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

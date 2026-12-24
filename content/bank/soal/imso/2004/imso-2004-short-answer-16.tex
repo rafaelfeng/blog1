@@ -17,5 +17,10 @@
 \begin{problem}
 The following are different views of the same cube. What is the letter on the opposite side of the letter $H$?
 
-\includegraphics{masuk/imso-2004/imso-2004-short-16.svg}
+\begin{tikzpicture}[thick,scale=1.2,font=\Large\bfseries,every node/.style={transform shape}]
+\foreach \s/\t/\l/\r/\u/\v in {0/H/E/S/90/0,2.5/S/O/P/0/0,5/H/S/P/0/180}{\begin{scope}[shift={(\s,0)}]
+\draw[fill=manila!40] (0,0) -- (.87,.5) -- (0,1) -- (-.87,.5) -- cycle; \draw[fill=manila] (0,0) -- (-.87,.5) -- (-.87,-.5) -- (0,-1) -- cycle; \draw[fill=manila!70] (0,0) -- (.87,.5) -- (.87,-.5) -- (0,-1) -- cycle;
+\node[cm={.87,.5,-.87,.5,(0,.5)}]{\t}; \node[cm={.87,-.5,0,1,(-.43,-.25)},rotate=\u]{\l}; \node[cm={.87,.5,0,1,(.43,-.25)},rotate=\v]{\r};
+\end{scope}}
+\end{tikzpicture}
 \end{problem}

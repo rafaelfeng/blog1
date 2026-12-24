@@ -17,5 +17,8 @@
 \begin{problem}
 The entries to the table below are whole numbers $1, 2, 3, \ldots, 9$. Each number appears only once in the table. The numbers written to the right and below the table are products of numbers in the respective rows and columns. Find the number represented by "*".
 
-\includegraphics{masuk/imso-2005/imso-2005-short-14.svg}
+\begin{tikzpicture}[thick]
+\draw[step=.9] (0,0) grid (2.7,2.7); \node at (.45,1.35){9}; \node at (2.25,.45){*};
+\foreach \i/\r/\c in {0/20/72,1/126/105,2/144/48}{\draw[->] (2.8,.9*\i+.45) -- +(.5,0) node[right]{\r}; \draw[->] (.9*\i+.45,-.1) -- +(0,-.5) node[below]{\c};}
+\end{tikzpicture}
 \end{problem}

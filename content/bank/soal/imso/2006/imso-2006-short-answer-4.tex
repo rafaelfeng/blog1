@@ -18,7 +18,10 @@
 \begin{problem}
 The area of the shaded region shown in the figure below is $98$ $\text{cm}^2$. Find the length of $a$.
 
-\includegraphics{masuk/imso-2006/imso-2006-short-4.svg}
+\begin{tikzpicture}[thick,scale=.36]
+\draw[fill=gray!30] (0,0) -- (0,9) -- (14,9) -- (14,0) -- (10,0) -- (10,6) -- (3,6) -- (3,0) -- cycle;
+\begin{scope}[thin,<->] \draw (0,10) -- node[above]{14 cm} (14,10); \draw (15,0) -- node[right]{9 cm} (15,9); \draw (4.5,0) -- node[right]{$a$} (4.5,6); \draw (0,-1) -- node[below]{3 cm} (3,-1); \draw (10,-1) -- node[below]{4 cm} (14,-1); \end{scope}
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

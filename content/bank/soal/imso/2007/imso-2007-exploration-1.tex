@@ -18,7 +18,10 @@
 \begin{problem}
 Positive numbers are written in order beginning with $1$ in a certain pattern as shown in the figure. A cross can be drawn to enclose five numbers. For example, one such cross with center $25$ is shown.
 
-\includegraphics{masuk/imso-2007/imso-2007-explo-1.svg}
+\begin{tikzpicture}[x=.85cm,y=.65cm]
+\foreach \r in {1,...,9} \foreach \c in {1,...,\r} {\draw[gray!60] (\c,-\r) rectangle +(1,1); \node at (\c+.5,.5-\r){\pgfmathparse{int(\r*(\r-1)/2+\c)}\pgfmathresult};} \node at (1.5,-9.5){$\cdots$};
+\draw[very thick,fill=gray,fill opacity=.25] (4,-5) -- (5,-5) -- (5,-6) -- (6,-6) -- (6,-7) -- (5,-7) -- (5,-8) -- (4,-8) -- (4,-7) -- (3,-7) -- (3,-6) -- (4,-6) -- cycle;
+\end{tikzpicture}
 
 (a) The sum of numbers enclosed by a cross with center $72$ is $361$. What is the sum of numbers enclosed by a cross with center $75$?
 

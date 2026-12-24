@@ -18,7 +18,10 @@
 \begin{problem}
 We define a trapezoid as a quadrilateral, which has a pair of parallel laterals; another pair of laterals are not parallel. In the rectangular arrangement below, there are exactly three noncongruent trapezoids. One of them is $BCIG$.
 
-\includegraphics{masuk/imso-2004/imso-2004-explo-2.svg}
+\begin{tikzpicture}[thick,x=1.8cm,y=1.5cm]
+\draw (0,0) -- (2,0) -- (2,2) -- (1,2) -- cycle;
+\foreach \x/\y/\l in {0/2/A,1/2/B,2/2/C,0/1/D,1/1/E,2/1/F,0/0/G,1/0/H,2/0/I} \fill (\x,\y) circle (2pt) node[above left]{$\l$};
+\end{tikzpicture}
 
 (a) Find the other two non-congruent trapezoids.
 

@@ -17,5 +17,7 @@
 \begin{problem}
 In the grid shown, how many paths are there from corner $A$ to corner $B$ that only have steps to the right or up and pass through neither $C$ nor $D$?
 
-\includegraphics{masuk/imso-2011/imso-2011-short-16.svg}
+\begin{tikzpicture}[thick,scale=.9]
+\draw (0,0) grid (4,4); \fill (1,2) circle (3pt) node[below right]{$C$} (3,3) circle (3pt) node[below right]{$D$}; \node[below left] at (0,0){$A$}; \node[above right] at (4,4){$B$};
+\end{tikzpicture}
 \end{problem}

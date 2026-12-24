@@ -17,5 +17,7 @@
 \begin{problem}
 The figure shows a cube net in which each side is numbered from $1$ to $6$. The product of all numbers on the sides adjacent to the side numbered $1$ is $\ldots$
 
-\includegraphics{masuk/imso-2008/imso-2008-short-12.svg}
+\begin{tikzpicture}[thick,scale=.85]
+\foreach \x/\y/\n in {2/3/1,2/2/2,1/2/3,0/1/4,1/1/5,1/0/6} \draw (\x,\y) rectangle +(1,1) +(.5,.5) node{\n};
+\end{tikzpicture}
 \end{problem}

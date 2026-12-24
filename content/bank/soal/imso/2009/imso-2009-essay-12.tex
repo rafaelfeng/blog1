@@ -18,7 +18,9 @@
 \begin{problem}
 In the figure, $BC = 25$ cm, $BE = 8$ cm, and $AD = 4$ cm. What is the area of the triangle $CDF$?
 
-\includegraphics{masuk/imso-2009/imso-2009-essay-12.svg}
+\begin{tikzpicture}[thick,scale=.2]
+\draw (0,0) node[below left]{$B$} -- (25,0) node[below right]{$C$} -- (0,13) node[above left]{$A$} -- cycle (25,0) -- (0,9) node[left]{$D$} -- (8,8.84) node[above right]{$F$} (0,1) -| (1,0) (8,1) -| (9,0); \draw[dashed] (8,8.84) -- (8,0) node[below]{$E$};
+\end{tikzpicture}
 \end{problem}
 
 \begin{solution}

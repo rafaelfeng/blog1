@@ -17,5 +17,7 @@
 \begin{problem}
 In the figure below, square $AEJH$ and square $FCGL$ overlap to form the shaded square $KJIL$. The area of $KJIL$ is $\frac14$ the area of $FCGL$ and $\frac49$ the area of $AEJH$. What fraction of the square $ABCD$ is shaded?
 
-\includegraphics{masuk/imso-2017/imso-2017-short-17.svg}
+\begin{tikzpicture}[thick]
+\fill[gray!50] (1,2) rectangle (3,4); \draw (0,0) node[below left]{$D$} rectangle (5,5) node[above right]{$B$} (0,2) node[left]{$H$} -| (3,5) node[above]{$E$} (5,4) node[right]{$F$} -| (1,0) node[below]{$G$}; \path (0,5) node[above left]{$A$} (5,0) node[below right]{$C$} (3,4) node[above left]{$I$} (3,2) node[below right]{$J$} (1,2) node[below left]{$K$} (1,4) node[above left]{$L$};
+\end{tikzpicture}
 \end{problem}
