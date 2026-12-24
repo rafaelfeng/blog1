@@ -1,0 +1,27 @@
+% ---
+% id: kmnr-2024-semifinal-kelas-9-10-15
+% status: terbit
+% sumber:
+%   label: KMNR 2024 Semifinal Kelas 9-10/15
+%   kompetisi: KMNR
+%   tahun: 2024
+%   jenjang: SMA
+%   babak: Semifinal Kelas 9-10
+%   nomor: '15'
+%   negara: Indonesia
+%   atribusi: KMNR 2024 Semifinal Kelas 9-10 SMA
+%   asal: wp_documents.zip (pastpaper-semifinal-kelas-9-10_kmnr-19.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: C
+% ---
+\begin{problem}
+Pada $\triangle ABC$, titik $D$ dan $E$ berturut-turut berada pada sisi $AB$ dan $AC$ sehingga $AD:DB=3:7$ dan $AE:EC=5:7$. Titik $F$ adalah titik potong $CD$ dan $BE$. Diketahui luas $\triangle ABC$ adalah $120$ cm$^2$. Selisih luas $\triangle BDF$ dan $\triangle CEF$ adalah \ldots
+
+\begin{tikzpicture}[thick,scale=.9]
+\coordinate(B)at(0,0);\coordinate(C)at(2.6,0);\coordinate(A)at(1,2.6);\coordinate(D)at($(A)!.3!(B)$);\coordinate(E)at($(A)!.4167!(C)$);
+\path[name path=p](B)--(E);\path[name path=q](C)--(D);\path[name intersections={of=p and q,by=F}];
+\fill[gray!50] (B)--(D)--(F)--cycle (C)--(E)--(F)--cycle;\draw (A)--(B)--(C)--cycle (B)--(E) (C)--(D);
+\path (A)node[above]{$A$} (B)node[below left]{$B$} (C)node[below right]{$C$} (D)node[left]{$D$} (E)node[right]{$E$} (F)node[above]{$F$};
+\end{tikzpicture}
+\choices{$10$ cm$^2$}{$12$ cm$^2$}{$14$ cm$^2$}{$15$ cm$^2$}{$18$ cm$^2$}
+\end{problem}

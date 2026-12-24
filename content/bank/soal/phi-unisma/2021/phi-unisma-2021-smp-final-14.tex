@@ -1,0 +1,34 @@
+% ---
+% id: phi-unisma-2021-smp-final-14
+% status: terbit
+% sumber:
+%   label: PHI UNISMA 2021 SMP Final/14
+%   kompetisi: PHI UNISMA
+%   tahun: 2021
+%   jenjang: SMP
+%   babak: Final
+%   nomor: '14'
+%   negara: Indonesia
+%   atribusi: PHI UNISMA 2021 SMP Final
+%   asal: wp_documents.zip (soal-babak-perebutan-juara-phi-xx-jenjang-smp-2021.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: $\frac{4R\sqrt{R^2-Rr}}{2R-r}$
+% ---
+\begin{problem}
+Pipa radius $r$ ditangguhkan dalam palung berbentuk $v$ yang berada di dalam pipa yang lebih besar dengan jari-jari $R$. Jika $AB=BC$, maka panjang $AB$ dalam bentuk $r$ dan $R$ adalah \ldots
+
+\begin{tikzpicture}[thick,scale=1.4]
+\draw (0,0) circle (1) (0,.25) circle (.75);
+\coordinate (B) at (0,-1);
+\draw ({90+2*36.87}:1) node[left]{$A$} -- (B) node[below]{$B$} -- ({90-2*36.87}:1) node[right]{$C$};
+\fill (0,0) circle (1pt) (0,.25) circle (1pt);
+\draw[->] (0,.25) -- node[above]{$r$} +(-36.87:.75);
+\draw[->] (0,0) -- node[below,pos=.8]{$R$} (220:1);
+\end{tikzpicture}
+\end{problem}
+
+\begin{solution}
+Misalkan $BQ$ diameter lingkaran besar, $O$ pusat lingkaran kecil, dan $E$ titik singgung pada $AB$. Segitiga $QAB$ dan $OEB$ siku-siku dan sebangun, sehingga $\frac{QA}{2R}=\frac{r}{2R-r}$. Maka
+$$AB^2=(2R)^2-\frac{4R^2r^2}{(2R-r)^2}=\frac{16R^2(R^2-Rr)}{(2R-r)^2},$$
+jadi $AB=\frac{4R\sqrt{R^2-Rr}}{2R-r}$.
+\end{solution}

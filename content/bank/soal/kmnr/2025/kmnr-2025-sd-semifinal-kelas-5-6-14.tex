@@ -1,0 +1,29 @@
+% ---
+% id: kmnr-2025-sd-semifinal-kelas-5-6-14
+% status: terbit
+% sumber:
+%   label: KMNR 2025 SD Semifinal Kelas 5-6/14
+%   kompetisi: KMNR
+%   tahun: 2025
+%   jenjang: SD
+%   babak: Semifinal Kelas 5-6
+%   nomor: '14'
+%   negara: Indonesia
+%   atribusi: KMNR 2025 SD Semifinal Kelas 5-6
+%   asal: wp_documents.zip (ns-semifinal-kmnr-20_5-6.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: B
+% ---
+\begin{problem}
+Gambar berikut ini merupakan sebuah lingkaran yang berpusat di $P$ dan empat buah persegi. $AC$ dan $BD$ merupakan diameter lingkaran. Jika keliling bangun yang diarsir adalah $56$ cm, berapakah keliling lingkaran? (Gunakan $\pi=\frac{22}7$)
+
+\begin{tikzpicture}[thick,scale=1.1]
+\begin{scope}[rotate=45]
+\filldraw[fill=gray!45] (0,0)--(0,1)--(-1,1)--(-1,0)--cycle (0,0)--(1,0)--(1,-1)--(0,-1)--cycle;
+\filldraw[fill=gray!45] (0,0) rectangle (.35,.35) (0,0) rectangle (-.65,-.65);
+\end{scope}
+\draw (0,0) circle(1);\fill (0,0)circle(1.6pt);
+\path (135:1)node[above left]{$A$} (45:1)node[above right]{$B$} (-45:1)node[below right]{$C$} (225:1)node[below left]{$D$} (0,0)node[right]{$P$};
+\end{tikzpicture}
+\choices{$22$}{$44$}{$33$}{$66$}
+\end{problem}

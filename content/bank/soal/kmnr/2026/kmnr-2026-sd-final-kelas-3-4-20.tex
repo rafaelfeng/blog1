@@ -1,0 +1,27 @@
+% ---
+% id: kmnr-2026-sd-final-kelas-3-4-20
+% status: terbit
+% sumber:
+%   label: KMNR 2026 SD Final Kelas 3-4/20
+%   kompetisi: KMNR
+%   tahun: 2026
+%   jenjang: SD
+%   babak: Final Kelas 3-4
+%   nomor: '20'
+%   negara: Indonesia
+%   atribusi: KMNR 2026 SD Final Kelas 3-4
+%   asal: wp_documents.zip (final-kmnr-21-kls-3-4.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: $17:33$
+% catatan: Uraian nomor 2 di naskah.
+% ---
+\begin{problem}
+Sebuah persegi besar berukuran $10$ cm $\times$ $10$ cm dibagi menjadi sejumlah bagian dan beberapa bagian diarsir seperti pada gambar berikut. Jika $a$ merupakan total luas bagian yang diarsir dan $b$ merupakan total luas bagian yang tidak diarsir, maka berapa perbandingan paling sederhana dari $a:b$?
+
+\begin{tikzpicture}[thick,scale=.42,font=\scriptsize]
+\fill[gray!75] (3.8,8)--(4,10)--(7,10)--(6.8,8)--cycle (1.6,6)--(1.8,8)--(3.8,8)--(3.6,6)--cycle (6.6,6)--(6.8,8)--(8.8,8)--(8.6,6)--cycle (0,3)--(1.3,3)--(1.6,6)--(0,6)--cycle (10,3)--(8.3,3)--(8.6,6)--(10,6)--cycle (1.1,1)--(1.3,3)--(3.3,3)--(3.1,1)--cycle (6.1,1)--(6.3,3)--(8.3,3)--(8.1,1)--cycle (3,0)--(3.1,1)--(6.1,1)--(6,0)--cycle;
+\draw (0,0) rectangle (10,10) (1,0)--(2,10) (3,0)--(4,10) (6,0)--(7,10) (8,0)--(9,10);\foreach \y in {1,3,6,8} \draw (0,\y)--(10,\y);
+\foreach \x/\t in {1/2,3/2,5.5/3,8/2,9.5/1} \node[above] at (\x,10){\t};\foreach \x/\t in {.5/1,2/2,4.5/3,7/2,9/2} \node[below] at (\x,0){\t};
+\foreach \y/\t in {.5/1,2/2,4.5/3,7/2,9/2}{\node[left] at (0,\y){\t};\node[right] at (10,\y){\t};}
+\end{tikzpicture}
+\end{problem}

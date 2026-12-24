@@ -1,0 +1,25 @@
+% ---
+% id: kmnr-2025-contoh-final-kelas-11-12-9
+% status: terbit
+% sumber:
+%   label: KMNR 2025 Contoh Final Kelas 11-12/9
+%   kompetisi: KMNR
+%   tahun: 2025
+%   jenjang: SMA
+%   babak: Contoh Final Kelas 11-12
+%   nomor: '9'
+%   negara: Indonesia
+%   atribusi: KMNR 2025 Contoh Final Kelas 11-12 SMA
+%   asal: wp_documents.zip (contoh-soal-final-kmnr-11-12.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: '5340'
+% ---
+\begin{problem}
+Perhatikan pola berikut:
+
+\begin{tikzpicture}[thick,scale=.42,font=\small]
+\foreach \n/\s in {1/0,2/2.6,3/7,4/13.2}{\pgfmathtruncatemacro\m{\n-1}\foreach \r in {-\m,...,\m}{\pgfmathtruncatemacro\k{\n-abs(\r)}\foreach \c in {1,...,\k}\node at (\s+2*\c-\k-1,-\r){\k};}\draw (\s-\n+.3,-\n+.4) rectangle (\s+\n-.3,\n-.4);\node at (\s,-4.2){Pola \n};}
+\end{tikzpicture}
+
+Jumlah semua bilangan pada pola ke-20 adalah \ldots
+\end{problem}

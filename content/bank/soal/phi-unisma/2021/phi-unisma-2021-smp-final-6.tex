@@ -1,0 +1,36 @@
+% ---
+% id: phi-unisma-2021-smp-final-6
+% status: terbit
+% sumber:
+%   label: PHI UNISMA 2021 SMP Final/6
+%   kompetisi: PHI UNISMA
+%   tahun: 2021
+%   jenjang: SMP
+%   babak: Final
+%   nomor: '6'
+%   negara: Indonesia
+%   atribusi: PHI UNISMA 2021 SMP Final
+%   asal: wp_documents.zip (soal-babak-perebutan-juara-phi-xx-jenjang-smp-2021.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: $46\pi+20$
+% ---
+\begin{problem}
+Seorang \emph{designer} sedang menggambar sebuah \emph{headphone} di sebuah kertas. Setelah digambar, tampak \emph{headphone} seperti pada gambar berikut.
+
+\begin{tikzpicture}[thick,scale=.2]
+\filldraw[fill=black!35] (125:10) arc(125:55:10) -- (55:14) arc(55:125:14) -- cycle;
+\filldraw[fill=black!35] (-30:11) arc(-30:55:11) -- (55:13) arc(55:-30:13) -- cycle (125:11) arc(125:210:11) -- (210:13) arc(210:125:13) -- cycle;
+\filldraw[fill=black!35] (210:13) -- (210:11) -- (-9.5,-11) -- cycle (-30:13) -- (-30:11) -- (9.5,-11) -- cycle;
+\foreach \s in {-1,1} {\filldraw[fill=black!35] (\s*7.5-2,-2) arc(180:0:2) -- (\s*7.5+2,-10) arc(0:-180:2) -- cycle; \draw[dashed] (\s*7.5-2,-2) -- +(4,0) (\s*7.5-2,-10) -- +(4,0);}
+\draw[dashed] (125:10) -- (0,0) -- (55:10) (210:11) -- (0,0) -- (-30:11);
+\path (0,2.6) node{$30^\circ$} (0,-2.3) node{$60^\circ$} (55:12) node[rotate=-35]{4 cm} (40:6.8) node[right]{10 cm} (-3.4,-4.6) node{11 cm} (201:15.6) node{2 cm} (5.4,-6) node[left]{4 cm} (7.5,-8.8) node{2 cm};
+\draw (17,-10.5) -- node[below]{2 cm} (21,-10.5) -- node[right]{2 cm} (21,-5) -- cycle (20,-10.5) |- (21,-9.5);
+\draw[->] (11.2,-6.5) -- (16.5,-6.5);
+\end{tikzpicture}
+
+Dari gambar tersebut, tentukan luas daerah yang diarsir! Nyatakan jawaban Anda dalam bentuk $\pi$. (Gambar tidak menurut skala.)
+\end{problem}
+
+\begin{solution}
+Luas bagian atas $\frac{30}{360}\pi(14^2-10^2)=8\pi$. Luas pita $\frac{270}{360}\pi(13^2-11^2)=36\pi$. Luas dua segitiga kecil $2\cdot\frac12\cdot2\cdot2=4$. Luas dua persegi panjang $2(4\times2)=16$. Luas empat setengah lingkaran $2\pi\cdot1^2=2\pi$. Jumlahnya $(46\pi+20)$ cm$^2$.
+\end{solution}

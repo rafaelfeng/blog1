@@ -1,0 +1,30 @@
+% ---
+% id: omvn-2016-sd-penyisihan-31
+% status: terbit
+% sumber:
+%   label: OMVN 2016 SD Penyisihan/31
+%   kompetisi: OMVN
+%   tahun: 2016
+%   jenjang: SD
+%   babak: Penyisihan
+%   nomor: '31'
+%   negara: Indonesia
+%   atribusi: OMVN 2016 SD Penyisihan
+%   asal: wp_documents.zip (soal-penyisihan-2016-omvn-sd.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: '26'
+% ---
+\begin{problem}
+Diagram berikut menunjukkan persegi panjang $ABLJ$, dengan luas $ACD$, $BCEF$, $DEIJ$, dan $FGH$ berturut-turut $22$ cm$^2$, $500$ cm$^2$, $482$ cm$^2$, dan $22$ cm$^2$.
+
+\begin{tikzpicture}[thick,scale=.016]
+\draw (0,0) node[below]{$J$} rectangle (352,267) node[above]{$B$} (0,267) node[above]{$A$} (352,0) node[below]{$L$} (0,267) -- (252,0) node[below]{$K$} -- (352,267) -- (0,210) node[left]{$D$} -- (352,82) node[right]{$G$} -- (0,0);
+\path (55,238) node{\small$C$} (72,166) node{\small$E$} (274,92) node{\small$F$} (290,44) node{\small$H$} (196,34) node{\small$I$};
+\end{tikzpicture}
+
+Berapakah luas $HIK$ (dalam cm$^2$)?
+\end{problem}
+
+\begin{solution}
+Luas segitiga $ABK$ setengah luas persegi panjang. Segitiga $ABD$ dan $DGJ$ bersama-sama juga setengah luas persegi panjang, karena alasnya $AD$ dan $DJ$ dan tingginya sama. Hapus daerah yang sama ($ABC$ dan $EFHI$) dari keduanya: $[BCEF]+[HIK]=[ACD]+[DEIJ]+[FGH]$. Jadi $[HIK]=22+482+22-500=26$ cm$^2$.
+\end{solution}

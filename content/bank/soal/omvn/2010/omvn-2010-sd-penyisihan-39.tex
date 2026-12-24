@@ -1,0 +1,28 @@
+% ---
+% id: omvn-2010-sd-penyisihan-39
+% status: terbit
+% sumber:
+%   label: OMVN 2010 SD Penyisihan/39
+%   kompetisi: OMVN
+%   tahun: 2010
+%   jenjang: SD
+%   babak: Penyisihan
+%   nomor: '39'
+%   negara: Indonesia
+%   atribusi: OMVN 2010 SD Penyisihan
+%   asal: wp_documents.zip (soal-penyisihan-omvn-sd-2010.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: '14'
+% ---
+\begin{problem}
+The diagram represents a map with roads connecting some cities. Distances are indicated by the numbers given and travel is only possible in the direction of the arrows.
+
+\begin{tikzpicture}[thick,>=stealth]
+\foreach \n/\x/\y/\p in {A/1.8/3.2/above,B/0/2.6/left,C/3.6/2.6/right,D/0/1.5/left,E/3.6/1.5/right,F/0/.4/left,G/3.6/.4/right} \fill (\x,\y) coordinate(\n) circle (.07) node[\p]{$\n$};
+\begin{scope}[->,shorten >=2pt]
+\draw (A) -- node[above]{5} (B); \draw (A) -- node[above]{6} (C); \draw (B) -- node[left]{5} (D); \draw (C) -- node[above]{3} (D); \draw (C) -- node[right]{7} (E); \draw (D) -- node[left]{1} (F); \draw (F) -- node[above]{2} (E); \draw (E) -- node[right]{3} (G); \draw (F) -- node[below]{4} (G);
+\end{scope}
+\end{tikzpicture}
+
+What is the length of the shortest path from city $A$ to city $G$?
+\end{problem}

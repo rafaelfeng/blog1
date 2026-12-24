@@ -1,0 +1,30 @@
+% ---
+% id: phi-unisma-2023-sd-penyisihan-level-2-22
+% status: terbit
+% sumber:
+%   label: PHI UNISMA 2023 SD Penyisihan Level 2/22
+%   kompetisi: PHI UNISMA
+%   tahun: 2023
+%   jenjang: SD
+%   babak: Penyisihan Level 2
+%   nomor: '22'
+%   negara: Indonesia
+%   atribusi: PHI UNISMA 2023 SD Penyisihan Level 2
+%   asal: wp_documents.zip (fasilitas-soal-sd-level-2-phi-2024-1.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: '44'
+% catatan: 'Kunci di naskah: 36, karena persegi panjang yang diarsir dihitung 12 x 2 = 24. Tingginya 12 - 4 = 8, jadi luasnya 16 dan jawabannya 44.'
+% ---
+\begin{problem}
+Luas daerah yang tidak diarsir pada gambar di bawah ini adalah \ldots
+
+\begin{tikzpicture}[thick,scale=.3]
+\fill[pattern=north east lines] (0,8) -- (0,12) -- (6,12) -- cycle (0,0) rectangle (2,8);
+\draw (0,0) rectangle (6,12) (6,12) -- (0,8) -- (2,8) -- (2,0);
+\path (3,12) node[above]{6 cm} (0,10) node[left]{4 cm} (6,6) node[right]{12 cm} (1,0) node[below]{2 cm};
+\end{tikzpicture}
+\end{problem}
+
+\begin{solution}
+Luas seluruhnya $6\times12=72$. Luas segitiga yang diarsir $\frac12\times6\times4=12$ dan luas persegi panjang yang diarsir $2\times8=16$. Jadi yang tidak diarsir $72-12-16=44$ cm$^2$.
+\end{solution}

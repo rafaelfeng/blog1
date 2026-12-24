@@ -1,0 +1,30 @@
+% ---
+% id: phi-unisma-2021-smp-final-12
+% status: terbit
+% sumber:
+%   label: PHI UNISMA 2021 SMP Final/12
+%   kompetisi: PHI UNISMA
+%   tahun: 2021
+%   jenjang: SMP
+%   babak: Final
+%   nomor: '12'
+%   negara: Indonesia
+%   atribusi: PHI UNISMA 2021 SMP Final
+%   asal: wp_documents.zip (soal-babak-perebutan-juara-phi-xx-jenjang-smp-2021.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: 72,62
+% ---
+\begin{problem}
+Sebuah menara air berbentuk silinder dengan jari-jari $10$ m dan tinggi $30$ m. Jika di sekitar menara air dibuat sebuah tangga spiral yang melingkar sekali dengan kemiringan konstan kemudian dilanjutkan dengan tangga vertikal menuju puncak setinggi $5$ m. Maka jarak paling dekat yang bisa dilalui dari bawah menara air menuju puncak menara air adalah \ldots
+
+\begin{tikzpicture}[thick,scale=.9]
+\draw (0,3) ellipse (1 and .25) (-1,3) -- (-1,0) arc(180:360:1 and .25) -- node[right]{30 m} (1,3) (0,3) -- node[above]{10 m} (.85,3.13);
+\draw[dashed] (-1,0) arc(180:0:1 and .25);
+\draw (0,2.75) -- node[right]{5 m} (0,2.35) .. controls (-.3,2.25) and (-.8,2.2) .. (-1,2.15) (1,1.2) .. controls (.9,.7) and (.4,.1) .. (0,-.25);
+\draw[dashed] (-1,2.15) .. controls (-.2,2.1) and (.8,1.6) .. (1,1.2);
+\end{tikzpicture}
+\end{problem}
+
+\begin{solution}
+Bila dinding menara dibuka, tangga spiral menjadi diagonal persegi panjang $20\pi\times25$ m. Panjangnya $\sqrt{(20\pi)^2+25^2}\approx67{,}62$ m. Ditambah tangga tegak $5$ m, jaraknya sekitar $72{,}62$ m.
+\end{solution}

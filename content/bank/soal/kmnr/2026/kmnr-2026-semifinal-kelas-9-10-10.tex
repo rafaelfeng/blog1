@@ -1,0 +1,27 @@
+% ---
+% id: kmnr-2026-semifinal-kelas-9-10-10
+% status: terbit
+% sumber:
+%   label: KMNR 2026 Semifinal Kelas 9-10/10
+%   kompetisi: KMNR
+%   tahun: 2026
+%   jenjang: SMA
+%   babak: Semifinal Kelas 9-10
+%   nomor: '10'
+%   negara: Indonesia
+%   atribusi: KMNR 2026 Semifinal Kelas 9-10 SMA
+%   asal: wp_documents.zip (kelas-9-10-soal-babak-semifinal-kmnr-21-2526.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: B
+% ---
+\begin{problem}
+Pada gambar berikut, $\angle BEG=2\times\angle DGF$. Berapakah besar $\angle DGE$?
+
+\begin{tikzpicture}[thick,scale=1.1]
+\coordinate(C)at(0,0);\coordinate(E)at(1,0);\coordinate(G)at($(C)+(-64:1)$);
+\path[name path=p](C)--(-64:3);\path[name path=q](E)--+(232:3);\path[name intersections={of=p and q,by=G}];
+\draw (-1.2,0)--(2,0) (C)--(-64:2) (E)--+(232:2);
+\path (-1.2,0)node[left]{$A$} (2,0)node[right]{$B$} (C)node[above]{$C$} (E)node[above]{$E$} (G)node[right]{$G$} (-64:2)node[right]{$D$} ($(E)+(232:2)$)node[left]{$F$} (-.3,-.2)node[font=\scriptsize]{$116^\circ$};
+\end{tikzpicture}
+\choices{$106^\circ$}{$116^\circ$}{$118^\circ$}{$124^\circ$}{$126^\circ$}
+\end{problem}

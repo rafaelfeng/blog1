@@ -1,0 +1,26 @@
+% ---
+% id: kmnr-2024-sd-penyisihan-kelas-3-4-23
+% status: terbit
+% sumber:
+%   label: KMNR 2024 SD Penyisihan Kelas 3-4/23
+%   kompetisi: KMNR
+%   tahun: 2024
+%   jenjang: SD
+%   babak: Penyisihan Kelas 3-4
+%   nomor: '23'
+%   negara: Indonesia
+%   atribusi: KMNR 2024 SD Penyisihan Kelas 3-4
+%   asal: wp_documents.zip (contoh-soal-penyisihan-kelas-3-4_kmnr-19.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: A
+% ---
+\begin{problem}
+Terdapat lima kertas berbentuk persegi panjang berukuran $7$ cm $\times$ $4$ cm. Kertas-kertas tersebut kemudian disusun bertumpuk sejajar seperti pada gambar di bawah ini. Berapakah luas daerah tumpukan kertas yang tampak?
+
+\begin{tikzpicture}[thick,scale=.4]
+\foreach \i in {0,...,4}{\pgfmathtruncatemacro\w{25+15*mod(\i,2)}\filldraw[fill=gray!\w] (3*\i,-\i) rectangle +(7,-4);}
+\foreach \i in {0,...,3}{\node[right,font=\scriptsize,inner sep=2pt] at (3*\i+7,-\i-.5){1 cm};\node[below,font=\scriptsize,inner sep=2pt] at (3*\i+1.5,-\i-4){3 cm};}
+\node[right,font=\scriptsize] at (19,-6){4 cm};\node[below,font=\scriptsize] at (15.5,-8){7 cm};
+\end{tikzpicture}
+\choices{$92$ cm$^2$}{$94$ cm$^2$}{$96$ cm$^2$}{$98$ cm$^2$}
+\end{problem}

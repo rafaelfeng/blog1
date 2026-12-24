@@ -1,0 +1,30 @@
+% ---
+% id: phi-unisma-2021-smp-final-8
+% status: terbit
+% sumber:
+%   label: PHI UNISMA 2021 SMP Final/8
+%   kompetisi: PHI UNISMA
+%   tahun: 2021
+%   jenjang: SMP
+%   babak: Final
+%   nomor: '8'
+%   negara: Indonesia
+%   atribusi: PHI UNISMA 2021 SMP Final
+%   asal: wp_documents.zip (soal-babak-perebutan-juara-phi-xx-jenjang-smp-2021.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: $7\pi$
+% ---
+\begin{problem}
+Diketahui sebuah lingkaran berada di dalam persegi, kemudian di dalamnya terdapat lingkaran, kemudian di dalamnya terdapat persegi, dan seterusnya seperti pada gambar.
+
+\begin{tikzpicture}[thick,scale=1.3]
+\filldraw[fill=black!40] (0,0) circle (.5);
+\draw (0,0) circle (1) circle (.7071) (-1,-1) rectangle (1,1) (-.7071,-.7071) rectangle (.7071,.7071) (-.5,-.5) rectangle (.5,.5);
+\end{tikzpicture}
+
+Jika persegi paling besar memiliki luas $112$ cm$^2$, maka luas lingkaran paling kecil adalah \ldots{} Nyatakan jawaban Anda dalam $\pi$.
+\end{problem}
+
+\begin{solution}
+Luas setiap persegi setengah luas persegi di luarnya: $112$, $56$, $28$. Sisi persegi terkecil $2\sqrt7$, jadi jari-jari lingkaran terkecil $\sqrt7$ dan luasnya $7\pi$ cm$^2$.
+\end{solution}

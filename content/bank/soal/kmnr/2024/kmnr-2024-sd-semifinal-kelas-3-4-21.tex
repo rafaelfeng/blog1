@@ -1,0 +1,27 @@
+% ---
+% id: kmnr-2024-sd-semifinal-kelas-3-4-21
+% status: terbit
+% sumber:
+%   label: KMNR 2024 SD Semifinal Kelas 3-4/21
+%   kompetisi: KMNR
+%   tahun: 2024
+%   jenjang: SD
+%   babak: Semifinal Kelas 3-4
+%   nomor: '21'
+%   negara: Indonesia
+%   atribusi: KMNR 2024 SD Semifinal Kelas 3-4
+%   asal: wp_documents.zip (pastpaper-semifinal-kelas-3-4_kmnr-19.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: B
+% catatan: 'Dihitung untuk semua bentuk ke-1 sampai ke-25: 1 + 3 + ... + 49 = 625.'
+% ---
+\begin{problem}
+Nala mengikuti BISA MIPA (Belajar Itu Sangat Asyik Matematika dan IPA) yang diselenggarakan KPM Cabang Surabaya. Pada acara tersebut terdapat sesi eksplorasi berupa membuat bentuk bangun tertentu menggunakan kertas persegi yang berwarna putih dan hitam seperti gambar berikut.
+
+\begin{tikzpicture}[thick,scale=.5]
+\foreach \n/\s in {1/0,2/2.5,3/7}{\foreach \r in {1,...,\n}{\pgfmathtruncatemacro\w{2*(\n-\r)}\foreach \c in {0,...,\w}{\pgfmathtruncatemacro\k{(\c==0||\c==\w)?55:0}\filldraw[fill=gray!\k] (\s+\r-1+\c,\r-1) rectangle +(1,1);}}\node[font=\small] at (\s+\n-.5,-.5){Bentuk ke-\n};}
+\end{tikzpicture}
+
+Jika Nala membuat bentuk bangun berpola hingga bentuk ke-25, maka jumlah kertas persegi hitam yang dibutuhkan Nala adalah \ldots{} buah.
+\choices{$676$}{$625$}{$576$}{$567$}
+\end{problem}

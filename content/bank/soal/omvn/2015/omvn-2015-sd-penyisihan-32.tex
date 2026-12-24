@@ -1,0 +1,30 @@
+% ---
+% id: omvn-2015-sd-penyisihan-32
+% status: terbit
+% sumber:
+%   label: OMVN 2015 SD Penyisihan/32
+%   kompetisi: OMVN
+%   tahun: 2015
+%   jenjang: SD
+%   babak: Penyisihan
+%   nomor: '32'
+%   negara: Indonesia
+%   atribusi: OMVN 2015 SD Penyisihan
+%   asal: wp_documents.zip (soal-penyisihan-2015-omvn-sd.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: '14'
+% ---
+\begin{problem}
+Bilangan $1$ sampai $8$ harus ditempatkan di kotak-kotak yang tersedia sehingga setiap bilangan tidak mempunyai tetangga di kanan dan di bawahnya yang nilainya lebih kecil dari bilangan itu sendiri. Sebagai contoh, penempatan di bawah ini memenuhi aturan tersebut.
+
+\begin{tikzpicture}[thick,scale=.7]
+\draw (0,0) grid (4,2);
+\foreach \n in {1,...,8} \node at ({mod(\n-1,4)+.5},{1.5-int((\n-1)/4)}) {\n};
+\end{tikzpicture}
+
+Tuliskan semua penempatan yang memenuhi aturan di atas! (Jawaban: banyaknya penempatan.)
+\end{problem}
+
+\begin{solution}
+Tuliskan isi baris atas; baris bawah berisi sisanya dalam urutan naik. Bilangan ke-$k$ di baris atas harus lebih kecil dari bilangan ke-$k$ di baris bawah. Baris atas yang memenuhi: $1234$, $1235$, $1236$, $1237$, $1245$, $1246$, $1247$, $1256$, $1257$, $1345$, $1346$, $1347$, $1356$, $1357$. Jadi ada $14$ penempatan.
+\end{solution}

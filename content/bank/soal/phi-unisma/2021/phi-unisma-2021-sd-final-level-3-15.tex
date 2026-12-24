@@ -1,0 +1,32 @@
+% ---
+% id: phi-unisma-2021-sd-final-level-3-15
+% status: terbit
+% sumber:
+%   label: PHI UNISMA 2021 SD Final Level 3/15
+%   kompetisi: PHI UNISMA
+%   tahun: 2021
+%   jenjang: SD
+%   babak: Final Level 3
+%   nomor: '15'
+%   negara: Indonesia
+%   atribusi: PHI UNISMA 2021 SD Final Level 3
+%   asal: wp_documents.zip (soal-babak-perebutan-juara-phi-xx-jenjang-sd-level-3-2021.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: '969'
+% ---
+\begin{problem}
+Perhatikan pola berikut!
+
+\begin{tikzpicture}[thick,scale=.55]
+\foreach \s/\n in {0/1,2.8/2,6.6/3} {\begin{scope}[xshift=\s cm]
+\foreach \i in {1,...,\n} \draw (\i-1,0) -- (\i-.5,.87) -- (\i,0) -- cycle (\i-.5,.87) -- (\i+.5,.87) -- (\i,0);
+\path (\n/2+.25,0) node[below]{Pola ke-\n};
+\end{scope}}
+\end{tikzpicture}
+
+Banyak korek api pada pola ke-$242$ adalah \ldots
+\end{problem}
+
+\begin{solution}
+Banyak korek api membentuk barisan $5,9,13,\ldots$ Jadi $U_{242}=5+241\times4=969$.
+\end{solution}

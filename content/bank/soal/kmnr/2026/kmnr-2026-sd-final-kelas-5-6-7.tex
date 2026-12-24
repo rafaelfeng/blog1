@@ -1,0 +1,27 @@
+% ---
+% id: kmnr-2026-sd-final-kelas-5-6-7
+% status: terbit
+% sumber:
+%   label: KMNR 2026 SD Final Kelas 5-6/7
+%   kompetisi: KMNR
+%   tahun: 2026
+%   jenjang: SD
+%   babak: Final Kelas 5-6
+%   nomor: '7'
+%   negara: Indonesia
+%   atribusi: KMNR 2026 SD Final Kelas 5-6
+%   asal: wp_documents.zip (final-kmnr-21-kelas-5-6.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: '488'
+% ---
+\begin{problem}
+Berapa nilai $x^2$ pada gambar berikut?
+
+\begin{tikzpicture}[thick,scale=.21]
+\coordinate(Q)at(10,0);\coordinate(T)at(10,15);\coordinate(P)at($(T)+(-19.47:5)$);\coordinate(X)at($(P)+(-19.47:16.97)$);
+\draw (Q)--(0,0)--(0,15)--(T)--(X)--(Q)--(P) (5,0)--(5,15) (0,5)--(5,5) (0,10)--(5,10);
+\foreach \x in {2.5,7.5}{\draw (\x,-.5)--(\x,.5) (\x,14.5)--(\x,15.5);}\foreach \y in {2.5,7.5,12.5}\draw (-.5,\y)--(.5,\y);
+\draw ($(T)!.5!(P)+(70.53:.5)$)--($(T)!.5!(P)+(250.53:.5)$);\draw[shift={(P)},rotate=-19.47](1,0)--(1,-1)--(0,-1);\draw (0,14)--(1,14)--(1,15) (4,0)--(4,1)--(5,1);
+\path (2.5,7.5)node[font=\scriptsize]{25 cm$^2$} (16,8.2)node[font=\small]{120 cm$^2$} ($(Q)!.5!(X)$)node[below right]{$x$ cm};
+\end{tikzpicture}
+\end{problem}

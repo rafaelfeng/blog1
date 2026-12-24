@@ -1,0 +1,29 @@
+% ---
+% id: omvn-2013-sd-penyisihan-31
+% status: terbit
+% sumber:
+%   label: OMVN 2013 SD Penyisihan/31
+%   kompetisi: OMVN
+%   tahun: 2013
+%   jenjang: SD
+%   babak: Penyisihan
+%   nomor: '31'
+%   negara: Indonesia
+%   atribusi: OMVN 2013 SD Penyisihan
+%   asal: wp_documents.zip (soal-penyisihan-omvn-sd-2013.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: Mungkin
+% ---
+\begin{problem}
+Perhatikan kotak-kotak yang tersusun sebagai berikut.
+
+\begin{tikzpicture}[thick,scale=.65]
+\foreach \x/\y in {0/0,1/0,2/0,3/0,3/-1,3/-2,3/-3} \draw (\x,\y) rectangle +(1,1);
+\end{tikzpicture}
+
+Isi kotak-kotak tersebut dengan bilangan-bilangan $1,2,3,4,\ldots,7$ tepat sekali. Apakah mungkin jumlah bilangan pada kotak-kotak mendatar sama dengan jumlah bilangan pada kotak-kotak yang menurun? Berikan penjelasan.
+\end{problem}
+
+\begin{solution}
+Misalkan kotak pojok berisi $x$ dan jumlah setiap lajur $S$. Maka $2S=1+2+\cdots+7+x=28+x$, jadi $x$ harus genap. Contohnya $x=4$ dan $S=16$: kotak mendatar $1,5,6,4$ dan kotak menurun $4,2,3,7$. Kedua jumlahnya $16$.
+\end{solution}

@@ -1,0 +1,25 @@
+% ---
+% id: omvn-2010-sd-penyisihan-37
+% status: terbit
+% sumber:
+%   label: OMVN 2010 SD Penyisihan/37
+%   kompetisi: OMVN
+%   tahun: 2010
+%   jenjang: SD
+%   babak: Penyisihan
+%   nomor: '37'
+%   negara: Indonesia
+%   atribusi: OMVN 2010 SD Penyisihan
+%   asal: wp_documents.zip (soal-penyisihan-omvn-sd-2010.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: '8'
+% ---
+\begin{problem}
+Penempatan tulisan angka-angka $1$, $2$, $3$, $4$, $5$, dan $6$ pada tiga dadu dibuat persis sama antara dadu yang satu dengan yang lain. Gias melemparkan ketiga dadu tersebut, ternyata angka-angka yang muncul pada sisi atas dadu adalah $5$, $6$, dan $2$ seperti yang terlihat pada gambar.
+
+\begin{tikzpicture}[thick,line join=round]
+\foreach \x/\a/\b/\c in {0/1/5/2,2.2/4/6/5,4.4/3/2/6} {\draw[shift={(\x,0)}] (0,0) rectangle (1.2,1.2) (0,1.2) -- (.5,1.7) -- (1.7,1.7) -- (1.2,1.2) (1.7,1.7) -- (1.7,.5) -- (1.2,0); \path[shift={(\x,0)}] (.6,.6) node{\Large\a} (.85,1.45) node[xslant=1,yscale=.5]{\Large\b} (1.45,.85) node[yslant=1,xscale=.5]{\Large\c};}
+\end{tikzpicture}
+
+Berapakah jumlah angka-angka yang menempel pada papan pelemparan?
+\end{problem}

@@ -1,0 +1,25 @@
+% ---
+% id: omvn-2011-sd-penyisihan-5b
+% status: terbit
+% sumber:
+%   label: OMVN 2011 SD Penyisihan/5b
+%   kompetisi: OMVN
+%   tahun: 2011
+%   jenjang: SD
+%   babak: Penyisihan
+%   nomor: 5b
+%   negara: Indonesia
+%   atribusi: OMVN 2011 SD Penyisihan
+%   asal: wp_documents.zip (soal-penyisihan-omvn-sd-2011.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: D
+% catatan: Naskah punya dua soal nomor 5. Susunan kubusnya sama dengan OMVN 2010 nomor 5 yang diputar; digambar dalam posisi tegak.
+% ---
+\begin{problem}
+Paling sedikit berapa banyak kubus satuan yang harus ditambahkan ke dalam susunan seperti pada gambar berikut sehingga diperoleh sebuah kubus pejal?
+
+\begin{tikzpicture}[scale=.6,line join=round]
+\foreach \x/\y/\z in {0/2/0,0/2/1,0/2/2,1/2/0,2/2/0,3/2/0,3/2/1,3/2/2,4/2/0,4/2/1,0/1/0,0/1/1,1/1/0,2/1/0,4/1/0,4/1/1,0/0/0,1/0/0,1/0/1,4/0/0} \filldraw[fill=white,shift={(\x+.5*\y,\z+.5*\y)}] (0,0) rectangle (1,1) (0,1) -- (.5,1.5) -- (1.5,1.5) -- (1,1) -- cycle (1,0) -- (1.5,.5) -- (1.5,1.5) -- (1,1) -- cycle;
+\end{tikzpicture}
+\choices{$55$}{$85$}{$100$}{$105$}
+\end{problem}

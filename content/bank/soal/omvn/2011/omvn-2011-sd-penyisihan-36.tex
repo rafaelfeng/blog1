@@ -1,0 +1,26 @@
+% ---
+% id: omvn-2011-sd-penyisihan-36
+% status: tinjau
+% sumber:
+%   label: OMVN 2011 SD Penyisihan/36
+%   kompetisi: OMVN
+%   tahun: 2011
+%   jenjang: SD
+%   babak: Penyisihan
+%   nomor: '36'
+%   negara: Indonesia
+%   atribusi: OMVN 2011 SD Penyisihan
+%   asal: wp_documents.zip (soal-penyisihan-omvn-sd-2011.pdf)
+%   ditambahkan: '2026-12-24'
+% catatan: '"Berurutan" bisa berarti hanya naik (2 susunan) atau naik maupun turun (16 susunan); naskah tidak punya kunci.'
+% ---
+\begin{problem}
+Umumnya, angka-angka \emph{keypad} \emph{handphone} tersusun atas tiga baris dan tiga kolom dimana tiga angka pada setiap baris selalu berurutan seperti pada gambar.
+
+\begin{tikzpicture}[thick]
+\filldraw[fill=black!20,rounded corners=6pt] (-.2,-.2) rectangle (3.8,2.6);
+\foreach \n in {1,...,9} \filldraw[fill=white] ({mod(\n-1,3)*1.25},{1.7-int((\n-1)/3)*.85}) rectangle +(1.1,.7) +(.55,.35) node{\n};
+\end{tikzpicture}
+
+Rindu mendesain angka-angka \emph{keypad} \emph{handphone} dengan syarat yang sama, yaitu tersusun atas tiga baris dan tiga kolom dimana tiga angka pada setiap baris selalu berurutan. Jika semua \emph{keypad} yang didesain oleh Rindu selalu menempatkan angka $5$ di tengah-tengah, maka banyak \emph{keypad} berbeda (termasuk contoh pada gambar) yang didesain oleh Rindu adalah \ldots{} (angka $0$ tidak digunakan).
+\end{problem}

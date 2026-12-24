@@ -1,0 +1,27 @@
+% ---
+% id: kmnr-2025-sd-semifinal-kelas-3-4-12
+% status: terbit
+% sumber:
+%   label: KMNR 2025 SD Semifinal Kelas 3-4/12
+%   kompetisi: KMNR
+%   tahun: 2025
+%   jenjang: SD
+%   babak: Semifinal Kelas 3-4
+%   nomor: '12'
+%   negara: Indonesia
+%   atribusi: KMNR 2025 SD Semifinal Kelas 3-4
+%   asal: wp_documents.zip (ns-semifinal-kmnr-20_3-4.pdf)
+%   ditambahkan: '2026-12-24'
+% jawaban: C
+% catatan: 'Hitungan: 6 segitiga dan 6 segi empat (termasuk gabungan dua bagian badan).'
+% ---
+\begin{problem}
+Jumlah segitiga dan segi empat yang terlihat pada gambar berikut adalah \ldots
+
+\begin{tikzpicture}[thick,scale=1]
+\draw (-.6,1)--(.6,1)--(1.1,.55)--(.55,-.25)--(-.55,-.25)--(-1.1,.55)--cycle (-1.1,.55)--(1.1,.55) (0,1)--(0,-.25);
+\foreach \s in {1,-1}{\begin{scope}[xscale=\s]\draw (.6,1)--(.95,1)--(.6,1.45)--(.7,1) (.95,1)--(.75,.865) (1.1,.55)--(.92,-.35)--(.73,.01);\end{scope}}
+\fill (-.22,.87) circle(1.4pt) (.22,.87) circle(1.4pt);
+\end{tikzpicture}
+\choices{$8$}{$10$}{$12$}{$14$}
+\end{problem}
