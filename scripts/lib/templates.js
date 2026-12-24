@@ -5,7 +5,7 @@ const { escapeHtml: e } = require('./tex');
 const Cetak = require('./cetak-templates');
 const { laci } = require('./laci');
 const { urlBuku, urlBeli } = require('./kelas');
-const { header, footer, sectionOf, PERAN_AWAL, PERAN_ISI } = require('./kerangka');
+const { header, footer, sectionOf, PERAN_AWAL, PERAN_ISI, muatAlat, PASANG_LAGI } = require('./kerangka');
 const Gerbang = require('./gerbang');
 
 const LEVEL_NAME = { 1: 'Dasar', 2: 'Menengah', 3: 'Lanjut' };
@@ -35,13 +35,13 @@ const promosi = (site, bodyClass) => !!(site.server && site.kursus) && /\b(front
 // Address and public key of the server, for src/assets/js/server.js
 const serverTag = (site) => (site.server ? `<script>window.PB_SERVER = ${JSON.stringify({ url: site.server.url, kunci: site.server.kunci }).replace(/</g, '\\u003c')};</script>` : '');
 
-function layout({ site, rel, title, body, bodyClass = '', print = false, book = null, wide = false, nav = '', skrip = [], bingkai = null, pengelola = false }) {
+function layout({ site, rel, title, body, bodyClass = '', print = false, book = null, wide = false, nav = '', skrip = [], bingkai = null, pengelola = false, khusus = pengelola ? 'pengelola' : '' }) {
   return `<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${pengelola && site.server ? Gerbang.kepala(rel) : ''}${print ? '' : `${PERAN_AWAL}
+${khusus && site.server ? Gerbang.kepala(rel) : ''}${print ? '' : `${PERAN_AWAL}
 `}<title>${e(title)}${title === site.title ? '' : ` · ${e(site.title)}`}</title>
 <meta name="robots" content="noai, noimageai">
 ${print ? '' : `<link rel="preload" href="${rel}assets/font/jakarta-1.woff2" as="font" type="font/woff2" crossorigin>
@@ -51,27 +51,29 @@ ${print ? '' : `<link rel="stylesheet" href="${rel}assets/css/kerangka.css">
 <link rel="stylesheet" href="${rel}assets/css/gerak.css">
 <link rel="stylesheet" href="${rel}assets/css/tema.css">
 `}<link rel="stylesheet" href="${rel}assets/css/akun.css">
-${bingkai ? bingkai.kepala : ''}${print ? `<link rel="stylesheet" href="${rel}assets/css/print-page.css">` : ''}
+${print || /\brk\b/.test(bodyClass) ? '' : `<link rel="stylesheet" href="${rel}assets/css/rona.css">
+`}${bingkai ? bingkai.kepala : ''}${print ? `<link rel="stylesheet" href="${rel}assets/css/print-page.css">` : ''}
 <link rel="icon" href="${rel}assets/img/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${rel}assets/img/logo-180.png">
 <meta name="theme-color" content="#F7F9FF">${site.server && /\b(kontes-page|akun-page|kelola-page)\b/.test(bodyClass) ? `
 <link rel="preconnect" href="${e(new URL(site.server.url).origin)}" crossorigin>` : ''}
 </head>
-<body class="${print ? '' : 'situs '}${bodyClass}${site.protect_content ? ' protect' : ''}" data-root="${rel}" data-site-name="${e(site.organization || site.title)}"${book ? ` data-book="${e(book.slug)}"` : ''}${site.server && site.server.tamu && terbatas(bodyClass) ? ` data-tamu="${site.server.tamu}"` : ''}>
-${bingkai ? bingkai.atas : print ? '' : header(site, rel, book, nav || sectionOf(bodyClass, book)) + PERAN_ISI}
+<body${khusus ? ` data-khusus="${khusus}"` : ''} class="${print ? '' : 'situs '}${bodyClass}${site.protect_content ? ' protect' : ''}" data-root="${rel}" data-site-name="${e(site.organization || site.title)}"${book ? ` data-book="${e(book.slug)}"` : ''}${site.server && site.server.tamu && terbatas(bodyClass) ? ` data-tamu="${site.server.tamu}"` : ''}>
+${bingkai ? bingkai.atas : print ? '' : header(site, rel, book, nav || sectionOf(bodyClass, book)) + PERAN_ISI + muatAlat(site, rel)}
 ${print ? '' : '<div class="print-blocked">Halaman ini tidak dicetak langsung. Gunakan tombol “Cetak / PDF” di situs: halamannya dibuat sebagai gambar dengan tanda air.</div>'}
 <main id="isi" class="${print ? 'print-main' : wide ? 'wide' : 'container'}">
 ${body}
 </main>
-${bingkai ? bingkai.bawah : print ? '' : footer(site)}
+${bingkai ? bingkai.bawah : print ? '' : footer(site, { depan: /\blanding\b/.test(bodyClass) })}${!print && site.server ? PASANG_LAGI : ''}
 ${print ? `<script src="${rel}assets/vendor/html-to-image.js"></script>
 <script src="${rel}assets/js/print-image.js"></script>` : ''}
+<script src="${rel}assets/js/galat.js"></script>
 <script src="${rel}assets/js/tikzjax-loader.js"></script>
 <script src="${rel}assets/js/answers.js"></script>
 ${site.server ? `${serverTag(site)}
 <script src="${rel}assets/js/server.js"></script>
 ` : ''}<script src="${rel}assets/js/akun.js"></script>
-${pengelola && site.server ? Gerbang.skrip(rel) : ''}<script src="${rel}assets/js/kelas.js"></script>
+${khusus && site.server ? Gerbang.skrip(rel) : ''}<script src="${rel}assets/js/kelas.js"></script>
 <script src="${rel}assets/js/app.js"></script>
 ${print ? '' : `<script src="${rel}assets/js/gerak.js"></script>
 <script src="${rel}assets/js/tampilan.js"></script>

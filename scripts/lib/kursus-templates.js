@@ -79,8 +79,7 @@ function kursusPage({ site }) {
     <section class="rk-cara" id="cara" aria-labelledby="j-cara"><h2 id="j-cara">Cara ikut</h2><ol>${CARA.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></section>
     ${sv ? `<section class="ku-faq" id="tanya" aria-labelledby="j-faq"><h2 id="j-faq">Yang sering ditanyakan</h2><div>${TANYA.map(([t, d]) => `<details><summary>${t}</summary><p>${d}</p></details>`).join('')}
       ${wa ? `<p>Ada pertanyaan lain? <a href="https://wa.me/${wa}?text=${encodeURIComponent(`Halo, saya ingin bertanya tentang kelas di ${site.title}.`)}" rel="noopener" target="_blank">Tanya lewat WhatsApp</a></p>` : ''}</div></section>
-    <div class="rk-untuk" id="peran"><section><h2>Untuk orang tua</h2><p>Ikuti jadwal, kehadiran, nilai, rapor, dan tagihan anakmu dari akunmu sendiri. Minta kode dari anakmu, lalu masukkan di sini.</p><a class="btn" href="keluarga.html">Buka ruang orang tua</a></section>
-    <section><h2>Untuk pengajar</h2><p>Kirim lamaran singkat. Setelah diterima, kamu mendapat ruang untuk jadwal, jurnal, tugas, dan rekap honor.</p><a class="btn" href="mengajar.html"><span class="u-bukan-pengajar">Jadi pengajar</span><span class="u-pengajar">Buka ruang pengajar</span></a></section></div>` : ''}`,
+    <div class="rk-untuk" id="peran"><section><h2>Untuk orang tua</h2><p>Ikuti jadwal, kehadiran, nilai, rapor, dan tagihan anakmu dari akunmu sendiri. Minta kode dari anakmu, lalu masukkan di sini.</p><a class="btn" href="keluarga.html">Buka ruang orang tua</a></section></div>` : ''}`,
   });
 }
 // kursus/kelas.html?k=<class>: everything about one class, for everyone. Filled by src/assets/js/kursus.js.

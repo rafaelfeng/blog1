@@ -137,6 +137,9 @@ A manager of the site can open every book without a membership.
 Classes, tutors, quizzes and reports need one more file in the SQL Editor, `supabase/kursus.sql`:
 docs/kursus.md.
 
+The console of the managers (on-time checks, logbook review, statistics) needs `supabase/konsol.sql` after it:
+[konsol.md](konsol.md).
+
 ## Dashboard, training plans and bookmarks
 
 `belajar.html` (days in a row, results per topic, next problems), `rencana/` (12-week plans) and

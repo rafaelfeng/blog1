@@ -384,7 +384,18 @@
     });
     sync();
     // paid problems are filled in by kelas.js first
-    (window.PBKelas ? window.PBKelas.ready : Promise.resolve()).then(revealSolutions).then(function () { sync(); rerender(); });
+    (window.PBKelas ? window.PBKelas.ready : Promise.resolve()).then(function () {
+      // nothing on this sheet is open to this reader: one clear screen instead of a page of locks
+      var kunci = $all('.pp-list .kunci-kelas[data-src]');
+      if (kunci.length && kunci.length === $all('.pp-soal').length && !Akun.kelas(BUKU)) {
+        var bab = $('.ct-kembali').getAttribute('href'), beli = $('a[href]:not([data-login-return])', kunci[0]), A = [{ teks: 'Kembali ke bab', ke: bab }];
+        if (!me) A.unshift({ teks: 'Masuk', ke: ROOT + 'login.html?next=' + encodeURIComponent(location.pathname) });
+        if (beli) A.unshift({ teks: 'Lihat keanggotaan', ke: beli.getAttribute('href') });
+        window.PBGalat.layar({ jenis: 'kunci', judul: 'Lembar ini untuk anggota buku', isi: 'Soal bab ini bisa dibaca dan dicetak setelah kamu punya bukunya. Kalau sudah punya, masuk dengan akunmu.', aksi: A });
+        return;
+      }
+      return revealSolutions().then(function () { sync(); rerender(); });
+    });
   } else {
     revealSolutions();
   }

@@ -30,8 +30,11 @@ file name, because browsers keep fonts for a year.
 
 ## Header and footer per level
 
-Every page holds all parts; `src/assets/js/peran-awal.js` sets the level on `<html>` before the first
-drawing and `src/assets/css/kerangka.css` hides the rest, so nothing jumps while the login loads.
+A page holds the parts for visitors, members and pupils; `src/assets/js/peran-awal.js` sets the level on
+`<html>` before the first drawing and `src/assets/css/kerangka.css` hides the rest, so nothing jumps
+while the login loads. The parts of tutors, correctors, organizers and managers are **not in the page**:
+`assets/js/alat-kerja.js` holds them, and a page asks for that file only when the account in this
+browser has such a job.
 
 | Level | Header | Footer |
 | --- | --- | --- |
@@ -48,7 +51,10 @@ Somebody with several jobs gets the links of all. Corrector, organizer and the n
 server after login and then every 20 minutes (`src/assets/js/peran.js`); a new job shows on the next
 page. This decides only what is shown: the database checks what someone may do.
 
-A new menu entry goes in `scripts/lib/kerangka.js`, with a class such as `u-masuk` for who sees it.
+A new menu entry for everybody goes in `scripts/lib/kerangka.js`, with a class such as `u-masuk` for who
+sees it. One for people who work here goes in `scripts/lib/alat-kerja.js`; a test keeps such words out
+of the pages of pupils. Somebody who knows the address can still download that file or the bare frame of
+a tutor's page. It holds menu names only: the data comes from the server, which checks the account.
 
 ## Kursus
 
@@ -61,6 +67,28 @@ Setiap kelas punya gambar geometri sendiri di atas satu warna, digambar oleh `sr
 ## Gerak
 
 Semua gerak ada di `src/assets/js/gerak.js` dan `src/assets/css/gerak.css`. Aturannya: hanya `transform`, `opacity`, dan `clip-path` (halaman tidak bergeser), tiap bagian bergerak satu kali, dan semuanya diam bagi pembaca yang meminta gerak dikurangi. Angka dengan `data-naik` menghitung naik sampai angka yang tertulis di halaman.
+
+## Light and shading
+
+`src/assets/css/rona.css`, for every page of the site except print pages and the course area. One lamp,
+top left: a glow behind the head of a page, a slope of light and a soft shadow on cards, buttons lit from
+above, a light in the corner of dark blocks. A new card joins by adding its class to the list there.
+
+- Only gradients and plain shadows. No filters, no `backdrop-filter`, no fixed backgrounds, no pictures.
+- Strengths are the tokens `--cahaya-1`, `--cahaya-2`, `--lereng`, `--angkat`, `--angkat-2`, set per look.
+  "Polos" stays plain on purpose.
+- A white veil has an opacity below .5, otherwise `scripts/lib/tema.js` turns it dark in the dark looks.
+
+## Error screens
+
+`src/assets/js/galat.js` draws every message that takes the place of a page: `hilang` (404), `putus` (no
+connection), `rusak`, `waktu` (time for visitors is used up), `kunci` (no access). Call
+`PBGalat.layar({ jenis, judul, isi, aksi })`; it works on print pages too, which load no site styles. Say
+what happened and what to do next, and give one button for it.
+
+`404.html` and `galat.html` (`scripts/lib/galat-templates.js`) are made from the same drawing and need no
+other file, because GitHub Pages serves the first at any depth and the service worker the second without a
+connection. The second is the only page that the service worker keeps.
 
 ## Looks and level focus
 

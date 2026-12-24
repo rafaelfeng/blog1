@@ -29,7 +29,7 @@ function halaman({ site }) {
   return Object.entries(HALAMAN).map(([file, h]) => {
     const rel = '../'.repeat(file.split('/').length - 1), ruang = B.ruang({ site, rel, judul: h.judul, mode: h.mode });
     return [file, layout({
-      site, rel, title: h.judul, nav: 'kursus', pengelola: h.mode.join() === 'pengelola', bodyClass: `tool-page kelola-page kursus-kerja rk${h.kelas ? ` ${h.kelas}` : ''}`, skrip: [...ALAT, ...(h.tex ? ['kempis.js', 'gambar-tex.js'] : []), ...h.skrip],
+      site, rel, title: h.judul, nav: 'kursus', khusus: h.mode.every((m) => /^peng/.test(m)) ? h.mode.join(' ') : '', bodyClass: `tool-page kelola-page kursus-kerja rk${h.kelas ? ` ${h.kelas}` : ''}`, skrip: [...ALAT, ...(h.tex ? ['kempis.js', 'gambar-tex.js'] : []), ...h.skrip],
       bingkai: h.kelas === 'kn' ? Konsol.bingkai({ site, rel, judul: h.judul, kepala: ruang.kepala }) : ruang,
       body: `<div ${h.kait}><p class="ka-muat" role="status">Memuat…</p></div>
     ${h.tex ? TEX(rel) : ''}${h.impor ? IMPOR(rel) : ''}${h.gaya ? `<link rel="stylesheet" href="${rel}assets/css/${h.gaya}">` : ''}`,

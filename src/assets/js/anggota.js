@@ -47,14 +47,8 @@
     function tutup() {
       clearInterval(timer);
       pita.remove();
-      var judul = el('h1', 'Waktu melihat tanpa akun sudah habis', { tabindex: '-1' });
-      var m = $('main');
-      m.className = 'container';
-      m.replaceChildren(el('section', [judul,
-        el('p', 'Daftar gratis untuk membuka seluruh bank soal tanpa batas waktu, melihat solusinya, dan ikut kontes. Tanpa akun, kamu bisa melihat soal lagi besok.'),
-        el('p', [ajak('Daftar gratis', 'btn'), masuk()], { 'class': 'akun-actions' })], { 'class': 'login-card' }));
-      document.body.classList.remove('print-view');
-      judul.focus({ preventScroll: true }); window.scrollTo(0, 0);
+      window.PBGalat.layar({ jenis: 'waktu', isi: 'Daftar gratis untuk membuka seluruh bank soal tanpa batas waktu, melihat solusinya, dan ikut kontes. Tanpa akun, kamu bisa melihat soal lagi besok.',
+        aksi: [{ teks: 'Daftar gratis', ke: ROOT + 'daftar.html?next=' + sekarangJalur() }, { teks: 'Masuk', ke: ROOT + 'login.html?next=' + sekarangJalur() }] });
     }
     function tampil(n) {
       if (n >= batas) return tutup();

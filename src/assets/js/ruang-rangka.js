@@ -26,7 +26,7 @@
     var x = $('[data-rel-kelas]'), L = (simpanan().kelas || []).filter(function (k) { return k.p === mode(); });
     if (!x) return;
     x.hidden = !L.length;
-    x.replaceChildren(buat('p', mode() === 'pengajar' ? 'Kelas yang kamu ajar' : 'Kelasmu'));
+    x.replaceChildren(buat('p', window.PBAlat && window.PBAlat.namaKelas(mode()) || 'Kelasmu'));
     L.forEach(function (k) { var a = buat('a'), t = buat('i'); t.dataset.w = window.PBWarna(k.k); a.href = ROOT + 'kursus/ruang.html?k=' + k.k; a.dataset.k = k.k; a.append(t, buat('span', k.n)); x.appendChild(a); });
   }
   function hitungan() { var t = simpanan().tunggu || {}; $all('[data-hitung]').forEach(function (x) { var n = t[x.dataset.hitung] || 0; x.hidden = !n; x.textContent = n > 99 ? '99+' : n; }); }
@@ -65,7 +65,7 @@
 
   // ---- the open pages: "Ruang belajar" goes to the room of the highest role
   var ruangku = $('[data-ruangku]'), l = ' ' + H.getAttribute('data-level') + ' ';
-  if (ruangku) { if (/ pengelola /.test(l)) ruangku.href = ROOT + 'kelola-kursus.html'; else if (/ pengajar /.test(l)) ruangku.href = ROOT + 'kursus/mengajar.html'; else if (/ wali /.test(l) && !/ murid /.test(l)) ruangku.href = ROOT + 'kursus/keluarga.html'; }
+  if (ruangku) { if (window.PBAlat && window.PBAlat.ruang(l)) ruangku.href = ROOT + window.PBAlat.ruang(l); else if (/ wali /.test(l) && !/ murid /.test(l)) ruangku.href = ROOT + 'kursus/keluarga.html'; }
 
   window.addEventListener('hashchange', tandai);
   window.addEventListener('pb-peran', function () { kelas(); hitungan(); tandai(); });
