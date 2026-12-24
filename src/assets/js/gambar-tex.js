@@ -5,17 +5,20 @@
 //   PBGambar.render(src)        LaTeX -> HTML. A picture that is not compiled yet becomes a
 //                               <script type="text/tikz | text/asymptote"> with its code
 //   PBGambar.render(src, true)  the same for saving: what is not compiled stays a live picture
-//   PBGambar.lukis(el)          compiles the pictures of that kind inside el and shows them. On pages
-//                               for writers (PBGambar.penulis = true) at once, elsewhere Asymptote
-//                               only after a press on a button (9 MB)
+//   PBGambar.lukis(el)          compiles the pictures of that kind inside el and shows them, with the
+//                               part that is downloaded, or the fault and a button to try again
+//   PBGambar.alatFoto(area, el) button to add a PNG or JPG to a text field; el is its preview. The
+//                               text gets \includegraphics{foto-<hash>}, the picture travels like a
+//                               finished drawing
 //   PBGambar.siapkan([src])     compiles all pictures of these texts; call it before saving
 //   PBGambar.panaskan()         starts the download of TikZJax, for pages where pictures are written
 //   PBGambar.kurang([src])      true if an Asymptote picture in them has no result yet
 //   PBGambar.salah(src)         messages of the pictures in src that could not be compiled
-//   PBGambar.kemas(src, more)   src plus one comment line with the finished pictures of src and more
+//   PBGambar.kemas(src, more, p) src plus one comment line with the finished pictures of src and more
+//                               (p: only the uploaded ones)
 //   PBGambar.buka(src)          takes that line off again and remembers its pictures
 //
-// TikZ: TikZJax (scripts/lib/tikzjax.js). Asymptote: assets/asymptote/pekerja.js, a Web Worker.
+// TikZ: PBTikz.gambar, TikZJax in a worker (scripts/lib/tikzjax.js). Asymptote: assets/asymptote/pekerja.js, a Web Worker.
 // The labels of an Asymptote picture are set by TikZJax too: one sheet with all labels, measured,
 // cut up, and put on the places that the compiler left for them.
 //
@@ -23,13 +26,15 @@
 // the text, and kept in this browser, so the same code is not compiled twice.
 (function () {
   'use strict';
-  var jadi = {}, gagal = {}, antre = {}, SVG = 'http://www.w3.org/2000/svg';
+  var FOTO = /^foto-[0-9a-z]+$/, DATA = /^data:image\/(?:webp|png|jpeg);base64,[A-Za-z0-9+\/]+=*$/;
+  var jadi = {}, gagal = {}, catat = {}, antre = {}, SVG = 'http://www.w3.org/2000/svg';
   var skrip = document.currentScript, DASAR = skrip ? skrip.src.replace(/js\/[^\/]+$/, '') : 'assets/';
   var pre = '', preSiap = window.PBTikz ? window.PBTikz.preamble().then(function (t) { pre = t; }, function () {}) : Promise.resolve();
   function aman(t) { return window.OSNTex ? window.OSNTex.escapeHtml(t) : String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
   // a short name for a piece of code (cyrb53)
   function kunci(jenis, kode) {
+    if (jenis === 'foto') return kode; // the name of an uploaded picture is made from its content
     var t = jenis + '\n' + kode.replace(/\r/g, '').trim(), a = 0xdeadbeef, b = 0x41c6ce57;
     for (var i = 0; i < t.length; i++) { var c = t.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
     a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
@@ -49,17 +54,19 @@
       warn: function () {}, ref: function (k) { return T.escapeHtml(k); },
       addTikzPrefix: function (k) { hias += k + '\n'; }, tikzPrefix: function () { return hias; },
       tikz: function (kode) { return f('tikz', kode.trim()); },
-      image: function (n) { var m = /^asy:(\d+)$/.exec(n); return m && s.asy[m[1]] != null ? f('asy', s.asy[m[1]]) : '<p>[gambar ' + T.escapeHtml(n) + ' tidak ada di sini, pakai TikZ atau Asymptote]</p>'; },
+      image: function (n, opsi) { var m = /^asy:(\d+)$/.exec(n); return m && s.asy[m[1]] != null ? f('asy', s.asy[m[1]]) : f(FOTO.test(n) ? 'foto' : 'berkas', n, opsi); },
     });
   }
   function render(src, simpan) {
     src = buka(src);
     if (!src.trim()) return '';
     // \choices are buttons on the pages of the problem bank; aman.js lets no button through
-    return proses(src, function (jenis, kode) {
+    return proses(src, function (jenis, kode, opsi) {
+      if (jenis === 'berkas') return window.PBGambar.penulis && !simpan ? '<div class="gambar-kurang" title="' + aman(kode) + '"></div>' : '<p>[gambar ' + aman(kode) + ' belum diunggah]</p>';
       var k = kunci(jenis, kode);
+      if (jenis === 'foto') { var f = foto(k); return f ? bungkus(k, '<img alt="Gambar soal" src="' + f + '"' + lebar(opsi) + '>') : '<p class="kt-galat">Gambar ' + aman(kode) + ' tidak ditemukan. Unggah lagi gambarnya.</p>'; }
       if (jadi[k]) return bungkus(k, jadi[k]);
-      if (gagal[k]) return '<p class="kt-galat">Gambar tidak bisa dibuat: ' + aman(gagal[k]) + '</p>';
+      if (gagal[k] && (simpan || !window.PBGambar.penulis)) return '<p class="kt-galat">Gambar tidak bisa dibuat: ' + aman(gagal[k]) + '</p>';
       // a writer sees mistakes in the code, so there both kinds are compiled by lukis()
       if (jenis === 'asy' || (window.PBGambar.penulis && !simpan)) return '<figure class="tikz-figure"><script type="text/asymptote" data-jenis="' + jenis + '">' + kode.replace(/<\/script/gi, '<\\/script') + '</script></figure>';
       return window.PBTikz && window.PBTikz.supported(kode) ? '<div class="tikz-browser">' + window.PBTikz.tag(kode, pre) + '</div>' : '<p>[gambar ini tidak didukung]</p>';
@@ -67,7 +74,7 @@
   }
   function daftar(src) {
     var x = [];
-    try { proses(buka(src), function (jenis, kode) { x.push({ jenis: jenis, kode: kode, k: kunci(jenis, kode) }); return ''; }); } catch (e) { /* the form shows errors in the text itself */ }
+    try { proses(buka(src), function (jenis, kode) { if (jenis !== 'berkas') x.push({ jenis: jenis, kode: kode, k: kunci(jenis, kode) }); return ''; }); } catch (e) { /* the form shows errors in the text itself */ }
     return x;
   }
 
@@ -84,22 +91,22 @@
   // The dictionary belongs to the mark "1": to change it, add a "2" and keep reading "1".
   var Z = window.PBKempis, KAMUS = Z && Z.teks('0123456789.-,cmsy10cmmi7cmmi5cmr5cmr7cmex10cmmi10cmr10msbm10<g transform="matrix(<path fill="url(#" clip-path="url(#asy-clip-1)"/><path fill="#3b3b3b" stroke="none"/><text fill="#3b3b3b" font-size="7" stroke-dasharray="3 3" stroke-width=".4"/><path fill="none" stroke="#3b3b3b" d="M</text><text font-family="cmmi10" font-size="10" x="" y="<svg viewBox="0 0  width="pt" height="pt" role="img" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width=".5"><path fill="none" stroke="#000" d="M"/></text></svg>');
   function kecil(svg) {
-    if (!Z) return svg;
+    if (!Z || DATA.test(svg)) return svg;
     var b = Z.kecil(Z.teks(svg), KAMUS), t = '';
     for (var i = 0; i < b.length; i++) t += String.fromCharCode(b[i]);
     t = '1' + btoa(t);
     return t.length < svg.length ? t : svg;
   }
   function besar(t) {
-    if (t.charAt(0) === '<') return t;
+    if (t.charAt(0) === '<' || DATA.test(t)) return t;
     if (!Z || t.charAt(0) !== '1') throw new Error('gambar');
     var s = atob(t.slice(1)), b = new Uint8Array(s.length);
     for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
     return Z.baca(Z.besar(b, KAMUS));
   }
-  function kemas(src, lagi) {
+  function kemas(src, lagi, hanyaFoto) {
     var x = {}, ada = false; src = buka(src);
-    [src].concat(lagi || []).forEach(function (s) { daftar(s).forEach(function (g) { if (jadi[g.k]) { x[g.k] = kecil(jadi[g.k]); ada = true; } }); });
+    [src].concat(lagi || []).forEach(function (s) { daftar(s).forEach(function (g) { if (g.jenis === 'foto') foto(g.k); if (jadi[g.k] && (!hanyaFoto || g.jenis === 'foto')) { x[g.k] = kecil(jadi[g.k]); ada = true; } }); });
     return ada ? src.replace(/\s+$/, '') + TANDA + JSON.stringify(x) : src;
   }
 
@@ -257,31 +264,22 @@
     }
     return { arah: arah > 0 ? 1 : 0, ke: ke, akhir: i + akhir - 1 };
   }
-  var giliran = Promise.resolve(), siap = { tikz: false, asy: false }; // siap: downloaded and running
-  function tikzMentah(tag) {
-    function mulai() {
-      return window.PBTikz.load().then(null, function () { throw { muat: true }; }).then(function () {
-        return new Promise(function (ok, no) {
-          var d = document.createElement('div'), beres = false, jam = setTimeout(function () { selesai(no, siap.tikz ? { teks: 'Terlalu lama. Sederhanakan gambarnya.' } : { muat: true }); }, siap.tikz ? 30000 : 240000); // the first one waits for 6 MB
-          d.setAttribute('aria-hidden', 'true'); d.style.cssText = 'position:absolute;left:-9999px;top:0;width:10px;height:10px;overflow:hidden';
-          function selesai(f, x) { if (beres) return; beres = true; clearTimeout(jam); lihat.disconnect(); d.remove(); f(x); }
-          // TikZJax puts a picture of a broken link in place of a drawing with an error
-          var lihat = new MutationObserver(function () { if (d.querySelector('img')) { siap.tikz = true; selesai(no, { teks: 'LaTeX menolak kode TikZ ini. Periksa perintah, titik koma, dan pustakanya.' }); } });
-          d.addEventListener('tikzjax-load-finished', function () { var s = d.querySelector('svg'); siap.tikz = true; if (s) selesai(ok, s.cloneNode(true)); });
-          lihat.observe(d, { childList: true, subtree: true });
-          // filled first: TikZJax takes a script twice, and loses it, when it is added after its box
-          d.innerHTML = tag; document.body.appendChild(d); // text/tikz is not a script to the browser
-        });
-      });
-    }
-    var x = giliran.then(mulai, mulai); giliran = x.then(null, function () {});
-    return x;
+  var siap = { asy: false }; // downloaded and running
+  function tikzMentah(kode, o) {
+    return window.PBTikz.gambar(kode, pre, o).then(function (t) {
+      // names inside the drawing are the same in every drawing of TikZ
+      var n = 'g' + kunci('tikz', kode), d = document.createElement('div');
+      window.PBAman.isi(d, t.replace(/(\bid="|url\(#|href="#)(?=pgf)/g, '$1' + n));
+      var s = d.querySelector('svg');
+      if (!s) throw { teks: 'Kode ini tidak menggambar apa pun.' };
+      return s;
+    });
   }
   function tikz(kode) {
     if (!window.PBTikz.supported(kode)) return Promise.reject({ teks: 'Kode ini memakai paket yang tidak ada di situs ini, misalnya tkz-euclide. Tulis dengan perintah TikZ biasa.' });
     return preSiap.then(function () {
       // every library costs time for every picture: first only what the code seems to use, then all
-      return tikzMentah(window.PBTikz.tag(kode, pre, true)).catch(function (e) { if (e.muat) throw e; return tikzMentah(window.PBTikz.tag(kode, pre)); });
+      return tikzMentah(kode, { hemat: true }).catch(function (e) { if (e.muat) throw e; return tikzMentah(kode); });
     }).then(function (s) {
       // a symbol is cut at the size of the whole picture, too small for the long lines of some hatches
       return bersih(s.outerHTML.replace(/<symbol /g, '<symbol overflow="visible" '));
@@ -292,7 +290,7 @@
   var ukuran = {}; // text -> { w, t, d, isi: [SVG text], x, y } measured at 10pt, or { salah }
   function lembar(L) {
     var isi = L.map(function (t, i) { return '\\node[anchor=base west] (n) at (0,' + -3 * i + ') {' + t + '};\\draw[line width=.1pt] (n.south west) rectangle (n.north east);\\draw[line width=.1pt] (n.base west) -- (n.base east);'; }).join('\n');
-    return '<script type="text/tikz" data-show-console="false" data-tex-packages="{&quot;amsmath&quot;:&quot;&quot;,&quot;amssymb&quot;:&quot;&quot;}">\\begin{tikzpicture}[inner sep=0pt,outer sep=0pt]' + isi.replace(/<\/script/gi, '') + '\\end{tikzpicture}</script>';
+return '\\begin{tikzpicture}[inner sep=0pt,outer sep=0pt]' + isi + '\\end{tikzpicture}';
   }
   function matriks(x, akar) {
     var m = akar.createSVGMatrix();
@@ -325,7 +323,7 @@
   function ukur(L) {
     L = L.filter(function (t) { return !ukuran[t]; });
     if (!L.length) return Promise.resolve();
-    return tikzMentah(lembar(L)).then(function (s) { gunting(s, L); }).catch(function (e) {
+    return tikzMentah(lembar(L), { sheet: true }).then(function (s) { gunting(s, L); }).catch(function (e) {
       if (e && e.muat) throw e;
       if (L.length === 1) { ukuran[L[0]] = { salah: true }; return; }
       // one bad label spoils the sheet: find it
@@ -339,13 +337,15 @@
     return new Promise(function (ok, no) {
       if (!pekerja) {
         pekerja = new Worker(DASAR + 'asymptote/pekerja.js', { type: 'module' });
-        pekerja.onmessage = function (ev) { var t = tunggu[ev.data.nomor]; delete tunggu[ev.data.nomor]; if (!ev.data.muat) siap.asy = true; if (!Object.keys(tunggu).length) clearTimeout(jamKerja); if (t) { if (ev.data.svg) t.ok(ev.data); else t.no({ muat: ev.data.muat, teks: /out of memory/.test(ev.data.salah) ? 'Kodenya memakai terlalu banyak memori. Periksa perulangannya.' : ev.data.salah }); } };
-        pekerja.onerror = function () { bubar({ muat: true }); };
+        pekerja.onmessage = function (ev) {
+          if (ev.data.type === 'unduh') { clearTimeout(jamKerja); jamKerja = setTimeout(function () { bubar({ muat: true, teks: 'tidak ada jawaban' }); }, 150000); kemajuan('asy', ev.data.n / ev.data.dari); return; }
+          var t = tunggu[ev.data.nomor]; delete tunggu[ev.data.nomor]; if (!ev.data.muat) siap.asy = true; if (!Object.keys(tunggu).length) clearTimeout(jamKerja); if (t) { if (ev.data.svg) t.ok(ev.data); else t.no({ muat: ev.data.muat, log: ev.data.salah, teks: /out of memory/.test(ev.data.salah) ? 'Kodenya memakai terlalu banyak memori. Periksa perulangannya.' : ev.data.salah }); } };
+        pekerja.onerror = function (ev) { bubar({ muat: true, teks: (ev && ev.message) || 'pekerja.js tidak termuat' }); };
       }
       tunggu[++nomor] = { ok: ok, no: no };
       clearTimeout(jamKerja);
       // the first drawing also waits for the download; an endless loop must not go on for ever
-      jamKerja = setTimeout(function () { bubar({ teks: 'Terlalu lama. Periksa perulangan di kodenya, atau coba lagi kalau koneksinya lambat.' }); }, siap.asy ? 30000 : 240000);
+      jamKerja = setTimeout(function () { bubar({ teks: 'Terlalu lama. Periksa perulangan di kodenya, atau coba lagi kalau koneksinya lambat.' }); }, siap.asy ? 30000 : 150000);
       pekerja.postMessage({ nomor: nomor, kode: kode, label: label || [] });
     });
   }
@@ -405,7 +405,7 @@
     n = Object.keys(x); n.slice(0, Math.max(0, n.length - 200)).forEach(function (y) { delete x[y]; });
     try { localStorage.setItem(LACI, JSON.stringify(x)); } catch (e) { try { laci = {}; localStorage.removeItem(LACI); } catch (e2) { /* storage is off */ } }
   }
-  function panaskan() { if (window.PBTikz) window.PBTikz.load().catch(function () {}); }
+  function panaskan() { if (window.PBTikz) window.PBTikz.panaskan(); }
 
   // ---- compile once, Asymptote one after the other: an endless loop then stops only itself
   var giliranAsy = Promise.resolve();
@@ -413,11 +413,13 @@
   function buat(jenis, kode) {
     var k = kunci(jenis, kode);
     if (jadi[k]) return Promise.resolve(jadi[k]);
+    if (jenis === 'foto') return foto(k) ? Promise.resolve(foto(k)) : Promise.reject({ teks: gagal[k] = 'Gambar yang diunggah tidak ditemukan. Unggah lagi gambarnya.' });
+    if (gagal[k]) return Promise.reject({ teks: gagal[k], log: catat[k] }); // until "Coba lagi"
     if (simpanan()[k]) { try { jadi[k] = besar(simpanan()[k]); return Promise.resolve(jadi[k]); } catch (e) { /* made anew */ } }
     // the names inside a picture (clip paths) must be unique in the page
     if (!antre[k]) antre[k] = (jenis === 'asy' ? asyGiliran(kode).then(function (s) { return s.replace(/(\bid="|url\(#)(?=asy)/g, '$1' + k + '-'); }) : tikz(kode)).then(function (s) { jadi[k] = s; titip(k, s); delete gagal[k]; delete antre[k]; return s; }, function (e) {
       delete antre[k];
-      if (!e || !e.muat) gagal[k] = (e && e.teks) || String((e && e.message) || e); // no connection is not a fault in the code
+      if (!e || !e.muat) { catat[k] = (e && e.log) || ''; gagal[k] = (e && e.teks) || String((e && e.message) || e); } // no connection is not a fault in the code
       throw e;
     });
     return antre[k];
@@ -431,23 +433,128 @@
   function kurang(teks) { return [].concat(teks).some(function (t) { return daftar(t).some(function (g) { return g.jenis === 'asy' && !jadi[g.k]; }); }); }
   function salah(src) { return daftar(src).filter(function (g) { return gagal[g.k]; }).map(function (g) { return gagal[g.k]; }); }
 
-  var UNDUH = 'Mengunduh program gambar. Hanya sekali, bisa setengah menit kalau koneksinya lambat.';
+  // ---- pictures from a file: PNG, JPG and so on, made small, named by their content
+  var RAK = 'pb.foto.1'; // in this browser until the text is saved
+  function rak() { try { return JSON.parse(localStorage.getItem(RAK)) || {}; } catch (e) { return {}; } }
+  function foto(k) {
+    if (!jadi[k]) { var x = rak()[k]; if (typeof x === 'string') jadi[k] = x; }
+    if (jadi[k] && !DATA.test(jadi[k])) delete jadi[k];
+    return jadi[k] || '';
+  }
+  function simpanFoto(k, uri) {
+    var x = rak(); delete x[k]; x[k] = uri;
+    for (var n = Object.keys(x); n.length; n.shift()) { if (n.length <= 40) { try { localStorage.setItem(RAK, JSON.stringify(x)); return; } catch (e) { /* full: without the oldest */ } } delete x[n[0]]; }
+  }
+  function lebar(opsi) {
+    var m = /(?:^|,)\s*width\s*=\s*([\d.]*)\s*(\\(?:text|line|column)width|cm|mm|in|pt)/.exec(opsi || '');
+    if (!m || (m[2].charAt(0) !== '\\' && !Number(m[1]))) return '';
+    return ' style="width:' + (m[2].charAt(0) === '\\' ? Math.min(100, Math.round(100 * (m[1] === '' ? 1 : Number(m[1]) || 1))) + '%' : Math.min(40, Number(m[1])) + m[2]) + '"';
+  }
+  function unggah(berkas) {
+    if (!berkas || !/^image\//.test(berkas.type)) return Promise.reject({ teks: 'Pilih gambar PNG, JPG, atau WebP.' });
+    return new Promise(function (ok, no) {
+      var u = URL.createObjectURL(berkas), g = new Image();
+      g.onload = function () { ok(g); setTimeout(function () { URL.revokeObjectURL(u); }, 5000); };
+      g.onerror = function () { URL.revokeObjectURL(u); no({ teks: 'Gambar ini tidak bisa dibaca peramban. Simpan sebagai PNG atau JPG dulu.' }); };
+      g.src = u;
+    }).then(function (g) {
+      var W = g.naturalWidth || 800, H = g.naturalHeight || 600, z = Math.min(1, 1200 / Math.max(W, H)), mutu = 0.82, uri = '';
+      for (var i = 0; i < 8; i++) {
+        var c = document.createElement('canvas'), x = c.getContext('2d');
+        c.width = Math.max(1, Math.round(W * z)); c.height = Math.max(1, Math.round(H * z));
+        x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(g, 0, 0, c.width, c.height);
+        // a drawing with few colors is often smallest as PNG; a browser without WebP answers with PNG
+        [c.toDataURL('image/webp', mutu), c.toDataURL('image/png'), c.toDataURL('image/jpeg', mutu)].forEach(function (t) { if (DATA.test(t) && (!uri || t.length < uri.length)) uri = t; });
+        if (uri.length < 70000) break;
+        z *= 0.82; mutu = Math.max(0.5, mutu - 0.06);
+      }
+      if (!uri) throw { teks: 'Gambar ini tidak bisa diolah.' };
+      var k = 'foto-' + kunci('data', uri);
+      jadi[k] = uri; delete gagal[k]; simpanFoto(k, uri);
+      return k;
+    });
+  }
+  function ganti(teks, nama, k) {
+    return String(teks).replace(/(\\includegraphics\s*(?:\[[^\]]*\])?\s*\{)([^{}]*)\}/g, function (semua, a, n) { return n.trim() === nama ? a + k + '}' : semua; });
+  }
+  function buatEl(tag, kelas, teks) { var x = document.createElement(tag); if (kelas) x.className = kelas; if (teks) x.textContent = teks; return x; }
+  function pilihFoto(teks, siapkah, kelas) { // a button that opens the choice of a file
+    var l = buatEl('label', kelas || 'btn btn-ghost gambar-pilih'), s = buatEl('span', '', teks), i = buatEl('input');
+    i.type = 'file'; i.accept = 'image/*'; l.append(s, i);
+    i.addEventListener('change', function (ev) { ev.stopPropagation(); var f = i.files[0]; i.value = ''; if (f) siapkah(f, function (t) { s.textContent = t || teks; }); });
+    i.addEventListener('input', function (ev) { ev.stopPropagation(); });
+    return l;
+  }
+  // the button under a text field, pasting a picture into the field, and names of files that the
+  // text asks for (\includegraphics{a.png}) in its preview
+  function alatFoto(area, pratinjau) {
+    var kotak = buatEl('div', 'gambar-alat'), kabar = buatEl('small');
+    kabar.setAttribute('role', 'status');
+    function ubah(t) { area.value = t; area.dispatchEvent(new Event('input', { bubbles: true })); }
+    function masuk(f) {
+      kabar.textContent = 'Mengecilkan gambar…';
+      unggah(f).then(function (k) {
+        var a = area.selectionStart, t = area.value; if (a == null || document.activeElement !== area && a === 0) a = t.length;
+        ubah(t.slice(0, a).replace(/\s*$/, '') + (t.slice(0, a).trim() ? '\n\n' : '') + '\\includegraphics{' + k + '}\n\n' + t.slice(area.selectionEnd > a ? area.selectionEnd : a).replace(/^\s+/, ''));
+        kabar.textContent = 'Gambar masuk, ' + Math.max(1, Math.round(jadi[k].length / 1024)) + ' KB.';
+      }).catch(function (e) { kabar.textContent = e.teks || String(e); });
+    }
+    area.addEventListener('paste', function (ev) {
+      var f = ev.clipboardData && Array.prototype.find.call(ev.clipboardData.files || [], function (x) { return /^image\//.test(x.type); });
+      if (f && !ev.clipboardData.getData('text/plain')) { ev.preventDefault(); masuk(f); }
+    });
+    if (pratinjau) pratinjau.addEventListener('gambar-foto', function (ev) { ubah(ganti(area.value, ev.detail.nama, ev.detail.k)); });
+    kotak.append(pilihFoto('Tambah gambar', masuk), kabar);
+    return kotak;
+  }
+
+  // ---- showing
+  var bagian = { tikz: 0, asy: 0 };
+  function tulisTunggu(w, jenis) {
+    var b = bagian[jenis], s = jenis === 'tikz' ? window.PBTikz.siap() : siap.asy;
+    w.textContent = s || b >= 1 ? 'Menggambar…' : 'Mengunduh program gambar' + (b ? ', ' + Math.floor(100 * b) + '%' : '…') + (b ? '. Hanya sekali.' : '');
+  }
+  function kemajuan(jenis, b) {
+    bagian[jenis] = b;
+    document.querySelectorAll('.gambar-tunggu[data-jenis="' + jenis + '"]').forEach(function (w) { tulisTunggu(w, jenis); });
+  }
+  if (window.PBTikz) window.PBTikz.kemajuan = function (b) { kemajuan('tikz', b); };
+  function tampilGagal(w, e, jenis, kode, lagi) {
+    var muat = e && e.muat, teks = (e && e.teks) || String((e && e.message) || e), penulis = window.PBGambar.penulis;
+    w.className = 'kt-galat gambar-gagal'; w.removeAttribute('role');
+    w.replaceChildren(buatEl('strong', '', muat ? 'Program gambar belum bisa diunduh.' : penulis ? 'Gambar ini tidak bisa dibuat.' : 'Gambar ini belum bisa ditampilkan.'),
+      buatEl('p', '', muat ? 'Periksa koneksi lalu coba lagi. Bagian yang sudah terunduh tidak diulang.' : penulis ? teks : 'Coba lagi. Kalau tetap gagal, beri tahu pengajar atau panitia.'));
+    var b = buatEl('span', 'gambar-tombol'), u = buatEl('button', 'btn btn-ghost', 'Coba lagi');
+    u.type = 'button'; u.onclick = lagi; b.appendChild(u);
+    if (penulis) {
+      var s = buatEl('button', 'btn btn-ghost', 'Salin laporan'); s.type = 'button';
+      s.onclick = function () { navigator.clipboard.writeText('Jenis: ' + jenis + '\nPesan: ' + teks + '\nPeramban: ' + navigator.userAgent + '\n\n' + kode + '\n\n' + ((e && e.log) || '')).then(function () { s.textContent = 'Tersalin'; }, function () { s.textContent = 'Tidak bisa disalin'; }); };
+      b.appendChild(s);
+    }
+    w.appendChild(b);
+  }
   function lukis(x) {
-    Array.prototype.forEach.call(x.querySelectorAll('script[type="text/asymptote"]'), function (s) {
-      var kode = s.textContent, jenis = s.getAttribute('data-jenis') === 'tikz' ? 'tikz' : 'asy', w = document.createElement('div');
-      w.className = 'gambar-tunggu';
+    Array.prototype.forEach.call(x.querySelectorAll('script[type="text/asymptote"],script[type="text/tikz"]'), function (s) {
+      var kode = s.textContent.trim(), jenis = s.type === 'text/tikz' || s.getAttribute('data-jenis') === 'tikz' ? 'tikz' : 'asy', w = document.createElement('div');
       s.replaceWith(w);
       function mulai() {
-        w.textContent = siap[jenis] ? 'Menggambar…' : UNDUH; w.setAttribute('role', 'status');
+        w.className = 'gambar-tunggu'; w.setAttribute('data-jenis', jenis); w.setAttribute('role', 'status'); tulisTunggu(w, jenis);
         buat(jenis, kode).then(function (h) { window.PBAman.isi(w, h); w.className = 'gambar-tex'; w.removeAttribute('role'); }, function (e) {
-          w.className = 'kt-galat'; w.textContent = e && e.muat ? 'Gambar belum bisa dimuat. Periksa koneksi lalu coba lagi.' : 'Gambar tidak bisa dibuat: ' + ((e && e.teks) || e);
+          tampilGagal(w, e, jenis, kode, function () { delete gagal[kunci(jenis, kode)]; mulai(); });
         });
       }
       // wait until typing stops: every change of the text makes this element anew
-      if (window.PBGambar.penulis) { var ketik = document.activeElement && document.activeElement.tagName === 'TEXTAREA'; w.textContent = siap[jenis] ? 'Menggambar…' : UNDUH; setTimeout(function () { if (document.contains(w)) mulai(); }, ketik ? 700 : 0); return; }
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-ghost'; b.textContent = 'Tampilkan gambar (mengunduh 9 MB)'; b.onclick = mulai; w.appendChild(b);
+      var ketik = window.PBGambar.penulis && document.activeElement && document.activeElement.tagName === 'TEXTAREA';
+      if (!ketik) { mulai(); return; }
+      w.className = 'gambar-tunggu'; w.setAttribute('data-jenis', jenis); tulisTunggu(w, jenis);
+      setTimeout(function () { if (document.contains(w)) mulai(); }, 700);
     });
-    if (window.PBTikz && x.querySelector('script[type="text/tikz"]')) window.PBTikz.load().catch(function () {});
+    Array.prototype.forEach.call(x.querySelectorAll('.gambar-kurang'), function (w) {
+      var nama = w.getAttribute('title') || ''; w.removeAttribute('title');
+      w.replaceChildren(buatEl('span', '', 'Gambar ' + nama + ' ada di berkas terpisah.'), pilihFoto('Unggah ' + nama, function (f, kabar) {
+        unggah(f).then(function (k) { w.dispatchEvent(new CustomEvent('gambar-foto', { bubbles: true, detail: { nama: nama, k: k } })); }, function (e) { kabar(e.teks || String(e)); });
+      }));
+    });
   }
-  window.PBGambar = { penulis: false, panaskan: panaskan, ringkas: ringkas, render: render, lukis: lukis, siapkan: siapkan, salah: salah, kurang: kurang, kemas: kemas, buka: buka, buat: buat, kunci: kunci };
+  window.PBGambar = { penulis: false, panaskan: panaskan, ringkas: ringkas, render: render, lukis: lukis, siapkan: siapkan, salah: salah, kurang: kurang, kemas: kemas, buka: buka, buat: buat, kunci: kunci, unggah: unggah, ganti: ganti, alatFoto: alatFoto };
 })();
