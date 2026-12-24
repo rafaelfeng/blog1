@@ -12,6 +12,12 @@ author: Rafael Feng
 # Printing (and "Save as PDF") still works.
 protect_content: true
 
+# Bots (docs/bot.md). robots.txt refuses AI and scraper bots. mesin_pencari true: Google and Bing may
+# list the public pages (front page, problem bank, contests, book page); members' pages never.
+# false: no page at all appears in search engines.
+bot:
+  mesin_pencari: true
+
 # Web editor (/editor/): where the book source lives on GitHub.
 # The editor saves every change as a commit there, and GitHub Actions rebuilds
 # the site and the PDFs.

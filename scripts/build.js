@@ -40,6 +40,7 @@ const sewaTpl = require('./lib/sewa-templates');
 const Server = require('./lib/server');
 const belajarTpl = require('./lib/belajar-templates');
 const versi = require('./lib/versi');
+const Bot = require('./lib/bot');
 const Daftar = require('../src/assets/js/daftar');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -564,7 +565,9 @@ function readTeachers() {
 // ---------------------------------------------------------------------------
 
 const berversi = versi(DIST, (m) => log('error', m, 'this file is not in the site'));
+let bot = { cari: true, books: [] }; // set in main()
 function write(rel, html) {
+  html = Bot.tandai(html, rel, bot);
   const file = path.join(DIST, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const depth = rel.split('/').length - 1;
@@ -595,6 +598,7 @@ async function main() {
   // the other books' keys are made from this one; without a server a new one per build is enough
   const induk = site.server && kunci ? kunci.induk : randomUUID();
   const books = await loadBooks({ k1: ck, k2, induk }, site);
+  bot = { ...Bot.config(site), books };
   const bank = await loadBank(k3);
   site.hasBank = !!(bank && bank.published.length);
   if (bank) {
@@ -674,6 +678,7 @@ async function main() {
   write('login.html', tpl.loginPage({ site }));
   fs.copyFileSync(path.join(SRC, '_headers'), path.join(DIST, '_headers')); // Cloudflare Pages
   fs.writeFileSync(path.join(DIST, '404.html'), anggotaTpl.halaman404({ site }));
+  fs.writeFileSync(path.join(DIST, 'robots.txt'), Bot.robotsTxt());
   fs.rmSync(path.join(ROOT, Server.BERKAS), { force: true });
   if (site.server) {
     write('daftar.html', anggotaTpl.daftarPage({ site }));
