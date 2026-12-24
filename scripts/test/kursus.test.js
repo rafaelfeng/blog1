@@ -11,7 +11,7 @@ const K = require('../lib/kursus-templates');
 const AKAR = path.join(__dirname, '../..'), JS = path.join(AKAR, 'src/assets/js');
 const baca = (f) => fs.readFileSync(path.join(AKAR, f), 'utf8');
 const berkas = fs.readdirSync(JS).filter((f) => /kursus/.test(f)), skrip = Object.fromEntries(berkas.map((f) => [f, fs.readFileSync(path.join(JS, f), 'utf8')]));
-const semua = Object.values(skrip).join('\n') + baca('src/assets/js/peran.js') + baca('src/assets/js/ruang-rangka.js');
+const semua = Object.values(skrip).join('\n') + baca('src/assets/js/peran.js') + baca('src/assets/js/ruang-rangka.js') + baca('src/assets/js/lamaran.js');
 const sql = baca('supabase/kursus.sql');
 const site = { title: 'Situs Uji', url: 'https://x.co', server: { url: 'https://x.co', kunci: 'k' }, kursus: { kelas: [] }, jual: { whatsapp: '628</script>', rekening: { bank: 'B', nomor: 1, nama: 'N' } } };
 
@@ -78,10 +78,22 @@ test('the frame: every entry of a menu has its part in the script of that page, 
   for (const p of PERAN) {
     const [, hal, isi] = MENU[p], js = R.HALAMAN[hal].skrip.map((s) => skrip[s]).join('\n'), layar = js.slice(js.indexOf('K.layar(akar, {'));
     for (const [id] of isi) assert.match(layar, new RegExp(`[{ ]'?${id}'?: \\[`), `${hal}#${id}`);
-    for (const [, h] of Object.entries(html)) assert.ok(h.includes(`data-untuk="${p}"`));
+    assert.ok(html[hal].includes(`data-untuk="${p}"`), `${hal}: its own menu`);
     assert.ok(R.HALAMAN[hal].mode.includes(p));
   }
   for (const [f, h] of Object.entries(html)) { assert.doesNotMatch(h, /class="site-header|class="site-footer/, f); assert.match(h, /href="[./]*index\.html"/, `${f}: a way back to the site`); }
+});
+
+test('jadi-pengajar.html: a page of its own whose fields the script finds', () => {
+  const { lamaranPage } = require('../lib/lamaran-templates'), html = lamaranPage({ site }), js = baca('src/assets/js/lamaran.js');
+  assert.doesNotMatch(html, /class="topbar"|rk-rel|rk-umum/);
+  for (const [, k] of js.matchAll(/\$\('\[(data-lm-[a-z]+)\]'\)/g)) assert.ok(html.includes(` ${k}`), k);
+  for (const n of ['jenjang', 'bidang', 'lain', 'pendidikan', 'pengalaman', 'tautan', 'bio']) assert.ok(html.includes(`name="${n}"`), n);
+  assert.doesNotMatch(js, /innerHTML|insertAdjacentHTML/);
+  // the longest answer still fits what the server keeps
+  const panjang = (n) => +new RegExp(`name="${n}"[^>]*maxlength="(\\d+)"`).exec(html)[1];
+  assert.ok(panjang('pendidikan') + panjang('tautan') + panjang('pengalaman') + 24 <= 3000);
+  assert.ok(html.includes('assets/js/lamaran.js'));
 });
 
 test('the pages keep working while the database still has the first version of kursus.sql', () => {

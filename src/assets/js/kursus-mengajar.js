@@ -1,5 +1,5 @@
 // kursus/mengajar.html, the room of a tutor: today, calendar, classes, fee, free hours and profile.
-// Someone who is not a tutor yet sees the application (kursus-pengajar.js).
+// Others do not get here: the gate (gerbang.js) opens only for tutors.
 (function () {
   'use strict';
   var K = window.Kursus, akar = document.querySelector('[data-mengajar]');
@@ -33,7 +33,7 @@
 
   function gambar() {
     var g = d.pengajar, X = window.KursusPengajar;
-    if (!g || g.status !== 'aktif') { window.onhashchange = null; K.judul('Mengajar'); K.remah('Mengajar'); return X.lamar(akar, g, muat); }
+    if (!g || g.status !== 'aktif') { window.onhashchange = null; K.judul('Mengajar'); K.remah('Mengajar'); if (g) X.henti(akar, g); return; }
     sesi = d.sesi.filter(function (s) { return s.ajar; });
     K.layar(akar, { 'hari-ini': ['Hari ini', hariIni, true], jadwal: ['Jadwal', jadwal], kelas: ['Kelas', semuaKelas], honor: ['Honor', function () { return X.rekap(); }], profil: ['Waktu luang dan profil', function () { return X.luang(g); }] });
   }

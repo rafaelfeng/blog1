@@ -1,5 +1,6 @@
 // The frame of the course area: not the header and footer of the site, but a room of its own with a
-// menu for one role at a time (docs/kursus.md). The menus of all roles are in every page;
+// menu for one role at a time (docs/kursus.md). A page holds the menus of pupils and parents, or, behind
+// the gate, the one of tutors; alat-kerja.js adds the others for those who have them.
 // src/assets/js/ruang-awal.js marks <html data-mode> before the first drawing and
 // src/assets/css/ruang-kelas.css shows the right one. src/assets/js/ruang-rangka.js does the rest.
 'use strict';
@@ -7,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const { transformSync } = require('esbuild');
 const { escapeHtml: e } = require('./tex');
-const { LOGO, tampilan, PERAN_ISI } = require('./kerangka');
+const { LOGO, tampilan, PERAN_ISI, muatAlat } = require('./kerangka');
 
 const AWAL = transformSync(fs.readFileSync(path.join(__dirname, '../../src/assets/js/ruang-awal.js'), 'utf8'), { minify: true, charset: 'utf8' }).code.trim();
 const CSS = ['kontes', 'kelola-kontes', 'kursus', 'kelas-kartu', 'ruang-kelas'];
@@ -53,13 +54,14 @@ const akunMenu = (rel) => `<details class="nav-menu akun-menu u-masuk" name="nav
       <p class="akun-kartu"><strong data-akun-nama></strong><span data-akun-email></span></p>
       <a href="${rel}akun.html">Akun saya</a><a href="${rel}index.html">Halaman depan situs</a><button type="button" class="akun-keluar" data-logout>Keluar</button></div></div></details>`;
 
+const isiMenu = (m, rel, maks) => { const [, hal, isi] = MENU[m]; return `<ul data-untuk="${m}">${isi.slice(0, maks).map(([id, t, g, n]) => `<li><a href="${rel}${hal}#${id}" data-bagian="${id}">${ikon(g)}<span>${t}</span>${n ? `<b class="k-hitung" data-hitung="${n}" hidden></b>` : ''}</a></li>`).join('')}</ul>`; };
+const KELAS_PERAN = { murid: '', wali: 'u-wali', pengajar: 'u-pengajar', pengelola: 'u-pengelola' };
+const pilihPeran = (m, rel) => `<a class="${KELAS_PERAN[m]}" href="${rel}${MENU[m][1]}" data-peran="${m}">${MENU[m][0]}</a>`;
+
 // a page behind the login. mode: the roles it is for
 function ruang({ site, rel, judul, mode }) {
-  const menu = PERAN.map((m) => {
-    const [, hal, isi] = MENU[m];
-    return `<ul data-untuk="${m}">${isi.map(([id, t, g, n]) => `<li><a href="${rel}${hal}#${id}" data-bagian="${id}">${ikon(g)}<span>${t}</span>${n ? `<b class="k-hitung" data-hitung="${n}" hidden></b>` : ''}</a></li>`).join('')}</ul>`;
-  }).join('\n      ');
-  const kelas = { murid: '', wali: 'u-wali', pengajar: 'u-pengajar', pengelola: 'u-pengelola' };
+  // the roles whose menu may stand in the file itself
+  const ada = mode.some((m) => m === 'murid' || m === 'wali') ? mode.filter((m) => m === 'murid' || m === 'wali') : [mode[0]];
   return {
     kepala: `<script>${AWAL}PBMode(${JSON.stringify(mode)})</script>
 ${kepala(rel, site)}`,
@@ -67,10 +69,8 @@ ${kepala(rel, site)}`,
 <aside class="rk-rel" id="rk-rel" data-rel>
   <div class="rk-rel-isi">
     ${merek(rel, site)}
-    <nav class="rk-peran" aria-label="Pilih ruang">${PERAN.map((m) => `<a class="${kelas[m]}" href="${rel}${MENU[m][1]}" data-peran="${m}">${MENU[m][0]}</a>`).join('')}</nav>
-    <nav class="rk-menu" aria-label="Menu kelas">
-      ${menu}
-    </nav>
+    <nav class="rk-peran" aria-label="Pilih ruang">${PERAN.filter((m) => m === 'murid' || m === 'wali' || ada.includes(m)).map((m) => pilihPeran(m, rel)).join('')}</nav>
+    <nav class="rk-menu" aria-label="Menu kelas">${ada.map((m) => isiMenu(m, rel)).join('')}</nav>
     <nav class="rk-kelasku" data-rel-kelas aria-label="Kelas" hidden></nav>
     <nav class="rk-bawah" aria-label="Lainnya"><a class="rk-bukan-kelola" href="${rel}kursus/bantuan.html">${ikon('tanya')}<span>Bantuan</span></a><a href="${rel}kursus/index.html">${ikon('kelas')}<span>Semua kelas</span></a>${keSitus(rel, site)}</nav>
   </div>
@@ -82,9 +82,9 @@ ${kepala(rel, site)}`,
     ${tampilan(site)}
     ${akunMenu(rel)}
   </div>
-</header>${PERAN_ISI}`,
+</header>${PERAN_ISI}${muatAlat(site, rel)}`,
     bawah: `<nav class="rk-jari" aria-label="Menu cepat">
-  ${PERAN.map((m) => `<ul data-untuk="${m}">${MENU[m][2].slice(0, 4).map(([id, t, g, n]) => `<li><a href="${rel}${MENU[m][1]}#${id}" data-bagian="${id}">${ikon(g)}<span>${t}</span>${n ? `<b class="k-hitung" data-hitung="${n}" hidden></b>` : ''}</a></li>`).join('')}</ul>`).join('\n  ')}
+  ${ada.map((m) => isiMenu(m, rel, 4)).join('')}
   <button type="button" data-rel-buka aria-expanded="false" aria-controls="rk-rel">${ikon('menu')}<span>Menu</span></button>
 </nav>`,
   };
@@ -98,11 +98,11 @@ function umum({ site, rel }) {
 ${kepala(rel, site)}`,
     atas: `<header class="rk-umum"><a class="skip-link" href="#isi">Langsung ke isi</a><div>
   ${merek(rel, site)}
-  <nav aria-label="Menu kelas"><a href="${rel}kursus/index.html#kelas">Kelas</a><a href="${rel}kursus/index.html#cara">Cara ikut</a>${sv ? `<a href="${rel}kursus/index.html#tanya">Tanya jawab</a><a href="${rel}kursus/index.html#peran">Orang tua dan pengajar</a>` : ''}</nav>
+  <nav aria-label="Menu kelas"><a href="${rel}kursus/index.html#kelas">Kelas</a><a href="${rel}kursus/index.html#cara">Cara ikut</a>${sv ? `<a href="${rel}kursus/index.html#tanya">Tanya jawab</a><a href="${rel}kursus/index.html#peran">Orang tua</a>` : ''}</nav>
   <div class="rk-atas-kanan">${tampilan(site)}${sv ? `<a class="btn btn-ghost u-tamu" href="${rel}login.html" data-login-link>Masuk</a><a class="btn u-masuk" href="${rel}kursus/saya.html" data-ruangku>Ruang belajar</a>` : ''}${akunMenu(rel)}</div>
-</div></header>${PERAN_ISI}`,
+</div></header>${PERAN_ISI}${muatAlat(site, rel)}`,
     bawah: `<footer class="rk-kaki"><p>${keSitus(rel, site)}</p><nav aria-label="Bagian lain situs">${[site.hasBank && ['bank/index.html', 'Bank soal'], site.rencana && ['rencana/index.html', 'Rencana latihan'], site.kontes && ['kontes/index.html', 'Kontes'], site.bukuSlug && ['buku.html', 'Buku']].filter(Boolean).map(([h, t]) => `<a href="${rel}${h}">${t}</a>`).join('')}</nav><p>© ${new Date().getFullYear()} ${e(site.author || site.organization || site.title)}</p></footer>`,
   };
 }
 
-module.exports = { ruang, umum, ikon, MENU, PERAN };
+module.exports = { ruang, umum, ikon, isiMenu, pilihPeran, MENU, PERAN };

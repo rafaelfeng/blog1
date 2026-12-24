@@ -27,7 +27,7 @@ function halaman({ site }) {
   return Object.entries(HALAMAN).map(([file, h]) => {
     const rel = '../'.repeat(file.split('/').length - 1);
     return [file, layout({
-      site, rel, title: h.judul, nav: 'kursus', pengelola: h.mode.join() === 'pengelola', bodyClass: `tool-page kelola-page kursus-kerja rk${h.kelas ? ` ${h.kelas}` : ''}`, skrip: [...ALAT, ...(h.tex ? ['kempis.js', 'gambar-tex.js'] : []), ...h.skrip],
+      site, rel, title: h.judul, nav: 'kursus', khusus: h.mode.every((m) => /^peng/.test(m)) ? h.mode.join(' ') : '', bodyClass: `tool-page kelola-page kursus-kerja rk${h.kelas ? ` ${h.kelas}` : ''}`, skrip: [...ALAT, ...(h.tex ? ['kempis.js', 'gambar-tex.js'] : []), ...h.skrip],
       bingkai: B.ruang({ site, rel, judul: h.judul, mode: h.mode }),
       body: `<div ${h.kait}><p class="ka-muat" role="status">Memuat…</p></div>
     ${h.tex ? TEX(rel) : ''}${h.impor ? IMPOR(rel) : ''}`,

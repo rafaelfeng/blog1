@@ -2,15 +2,25 @@
 // under their name: stylesheets, scripts and paid content with a hash in the name
 // (scripts/lib/versi.js, scripts/lib/kelas.js) the picture compilers (version in the folder name) and the fonts (a new font file gets a new name). Hosts such as GitHub
 // Pages let the browser keep a file for only 10 minutes; with this it is downloaded once.
-// Pages, lists and calls to the server are never touched, so new content shows at once.
+// Pages, lists and calls to the server are never kept, so new content shows at once. Only when a page
+// cannot be fetched because there is no connection, galat.html stands in for it.
 // The paid content is kept as it was downloaded, encrypted.
 'use strict';
 const SIMPANAN = 'pb-berkas-1';
 const TETAP = /\.[0-9a-f]{10}\.(?:css|js|json)$|\/assets\/vendor\/(?:tikzjax|asymptote)-\d[^/]*\/|\/assets\/(?:katex\/fonts|font)\/[^/]+\.woff2$/;
 const MAKS = 400; // files; the oldest go first
+const GALAT = 'pb-galat-{{GALAT}}'; // the build writes the hash of galat.html here
 
-self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (ev) => ev.waitUntil(self.clients.claim()));
+self.addEventListener('install', (ev) => {
+  self.skipWaiting();
+  ev.waitUntil(caches.open(GALAT).then((c) => c.add(new Request('galat.html', { cache: 'reload' }))).catch(() => {}));
+});
+self.addEventListener('activate', (ev) => ev.waitUntil((async () => {
+  // the browser asks for the page while this worker starts, so opening a page does not become slower
+  if (self.registration.navigationPreload) await self.registration.navigationPreload.enable().catch(() => {});
+  for (const n of await caches.keys().catch(() => [])) if (n.startsWith('pb-galat-') && n !== GALAT) await caches.delete(n);
+  await self.clients.claim();
+})()));
 
 async function simpan(cache, minta, jawab) {
   await cache.put(minta, jawab);
@@ -20,6 +30,16 @@ async function simpan(cache, minta, jawab) {
 
 self.addEventListener('fetch', (ev) => {
   const r = ev.request, u = new URL(r.url);
+  if (r.mode === 'navigate' && r.method === 'GET' && u.origin === location.origin) {
+    ev.respondWith((async () => {
+      try { return (await ev.preloadResponse) || await fetch(r); } catch (x) {
+        const ada = await caches.match('galat.html', { cacheName: GALAT }).catch(() => null);
+        if (ada) return ada;
+        throw x;
+      }
+    })());
+    return;
+  }
   if (r.method !== 'GET' || u.origin !== location.origin || !TETAP.test(u.pathname)) return;
   ev.respondWith((async () => {
     // storage can be full or forbidden: then the file simply comes from the network

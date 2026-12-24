@@ -1,0 +1,53 @@
+/* Light and depth of every page of the site: glows behind the head of a page, shaded cards, buttons
+   and dark blocks. Loaded after the other stylesheets of the layout; not on print pages and not in the
+   course area, which has its own. Rules: docs/merek.md, "Light and shading".
+   One lamp, top left. Only gradients and plain shadows: no filters, no fixed backgrounds, so that
+   scrolling stays smooth on an old phone. Colors come from the tokens, so every look follows. */
+body.situs {
+  --cahaya-1: rgba(84, 116, 255, .2); --cahaya-2: rgba(255, 207, 51, .17);
+  --kilau: rgba(255, 255, 255, .19); --teduh: rgba(9, 18, 74, .17);
+  --lereng: linear-gradient(168deg, rgba(35, 64, 214, 0) 45%, rgba(35, 64, 214, .055));
+  --angkat: 0 1px 2px rgba(18, 26, 62, .05), 0 14px 28px -20px rgba(18, 26, 62, .32);
+  --angkat-2: 0 2px 4px rgba(18, 26, 62, .06), 0 26px 44px -24px rgba(24, 44, 150, .5);
+}
+/* "polos" is the plain look: shading on buttons and dark blocks only */
+html[data-tema="polos"] body.situs { --cahaya-1: transparent; --cahaya-2: transparent; --lereng: none; --angkat: none; --angkat-2: 0 10px 24px -16px rgba(18, 26, 62, .4); }
+html[data-tema="krem"] body.situs { --cahaya-1: rgba(255, 190, 70, .24); --cahaya-2: rgba(214, 140, 60, .13); --lereng: linear-gradient(168deg, rgba(140, 104, 30, 0) 45%, rgba(140, 104, 30, .07)); --angkat: 0 1px 2px rgba(70, 48, 8, .06), 0 14px 28px -20px rgba(70, 48, 8, .36); --angkat-2: 0 2px 4px rgba(70, 48, 8, .07), 0 26px 44px -24px rgba(70, 48, 8, .5); }
+html[data-tema="malam"] body.situs { --cahaya-1: rgba(84, 110, 255, .24); --cahaya-2: rgba(150, 90, 255, .13); }
+html[data-tema="papan"] body.situs { --cahaya-1: rgba(120, 210, 160, .15); --cahaya-2: rgba(255, 224, 138, .09); }
+html:is([data-tema="malam"], [data-tema="papan"]) body.situs { --lereng: linear-gradient(168deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, 0) 55%); --angkat: 0 1px 2px rgba(0, 0, 0, .3), 0 16px 30px -18px rgba(0, 0, 0, .7); --angkat-2: 0 2px 4px rgba(0, 0, 0, .35), 0 26px 44px -20px rgba(0, 0, 0, .85); }
+
+/* behind the head of a page */
+body.situs::before { background: radial-gradient(52% 88% at 84% 0%, var(--cahaya-1), transparent), radial-gradient(38% 62% at 4% 6%, var(--cahaya-2), transparent), var(--petak); }
+
+/* buttons: lit from above */
+.situs .btn:not(.btn-ghost, .fp-btn-light, .is-done, :disabled) { background-image: linear-gradient(180deg, var(--kilau), rgba(255, 255, 255, 0) 52%, var(--teduh)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 1px 2px rgba(18, 26, 62, .18), 0 9px 16px -11px rgba(18, 26, 62, .7); }
+.situs .btn:not(.btn-ghost, .fp-btn-light, .is-done, :disabled):active { background-image: linear-gradient(180deg, var(--teduh), rgba(255, 255, 255, 0) 60%); box-shadow: inset 0 1px 3px rgba(9, 18, 74, .35); }
+.situs .akun-bulat { background-image: linear-gradient(145deg, rgba(255, 255, 255, .24), rgba(9, 18, 74, .24)); }
+
+/* sheets of paper: a slope of light and a soft shadow; cards that lead somewhere come up */
+.situs :is(.ld-sheet, .ld-jenjang a, .ld-jenjang div, .ld-kontes a, .kl-list a, .kk-tile, .ps-card, .bk-card, .chapter-card, .rb-daftar a, .ps-near a, .lt-form, .bj-panel, .bj-kotak, .bj-saran > li, .rc-kartu, .rc-atas, .ak-buku, .ak-jalan a, .login-card, .kunci-bab, .dk-tamu, .sw-kartu > li, .lm-dapat li, .lm-form, .lm-kartu, .lm-status) { background-image: var(--lereng); box-shadow: var(--angkat); }
+.bank-problem-page .soal-statement { box-shadow: var(--angkat); }
+.situs :is(.ld-jenjang a, .ld-kontes a, .kl-list a, .kk-tile, .chapter-card, .rb-daftar a, .ps-near a, .ak-jalan a):is(:hover, :focus-visible) { box-shadow: var(--angkat-2); }
+.situs .ld-jenjang a:is(:hover, :focus-visible) { background-image: linear-gradient(150deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0) 45%, rgba(9, 18, 74, .32)); }
+.situs .nav-panel { background-image: var(--lereng); }
+
+/* front page: the numbers, the bars of the years, the topics */
+.situs .sdt { background-image: radial-gradient(75% 65% at 50% 42%, rgba(84, 116, 255, .1), rgba(84, 116, 255, 0)); }
+.situs .ld-derajat .j { fill-opacity: .92; }
+.situs .kl-tahun i:not(.k) { background-image: linear-gradient(180deg, rgba(35, 64, 214, .32), rgba(35, 64, 214, 0)); }
+.situs .ld-bidang li a::after { background-image: linear-gradient(90deg, rgba(35, 64, 214, 0), rgba(35, 64, 214, .5)); }
+.situs .ld-kelas { background-image: radial-gradient(60% 110% at 0% 0%, rgba(255, 255, 255, .49), rgba(255, 255, 255, 0)), linear-gradient(135deg, rgba(255, 170, 0, 0) 40%, rgba(255, 158, 0, .42)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 34px 54px -38px rgba(168, 106, 0, .75); }
+.situs .ld-kelas li a { box-shadow: 0 10px 20px -14px rgba(110, 66, 0, .6); }
+.situs .ld-buku { background-image: radial-gradient(48% 95% at 16% 52%, rgba(255, 255, 255, .75), rgba(255, 255, 255, 0)), linear-gradient(180deg, rgba(35, 64, 214, 0), rgba(35, 64, 214, .1)); }
+html:is([data-tema="malam"], [data-tema="papan"]) .situs .ld-buku { background-image: radial-gradient(48% 95% at 16% 52%, rgba(255, 255, 255, .1), rgba(255, 255, 255, 0)); }
+.situs .fp-closing { background-image: radial-gradient(60% 120% at 0% 0%, rgba(255, 255, 255, .49), rgba(255, 255, 255, 0)), linear-gradient(135deg, rgba(255, 170, 0, 0) 40%, rgba(255, 158, 0, .42)); }
+
+/* dark blocks: night blue with a light in one corner */
+.situs :is(.footer, .fp-hero, .book-banner) { background: radial-gradient(52% 85% at 88% 0%, rgba(92, 122, 255, .4), rgba(92, 122, 255, 0)), var(--petak-gelap), linear-gradient(165deg, rgba(60, 86, 220, .22), rgba(0, 0, 0, .3)), var(--board); }
+.situs .alat { background-image: linear-gradient(90deg, rgba(92, 122, 255, .28), rgba(92, 122, 255, 0) 60%); }
+html[data-tema="polos"] .situs :is(.footer, .fp-hero, .book-banner) { background: linear-gradient(165deg, rgba(60, 86, 220, .16), rgba(0, 0, 0, .28)), var(--board); }
+html[data-tema="krem"] .situs :is(.footer, .fp-hero, .book-banner) { background: radial-gradient(52% 85% at 88% 0%, rgba(255, 196, 92, .24), rgba(255, 196, 92, 0)), var(--petak-gelap), var(--board); }
+html[data-tema="papan"] .situs :is(.footer, .fp-hero, .book-banner) { background: radial-gradient(52% 85% at 88% 0%, rgba(120, 210, 160, .2), rgba(120, 210, 160, 0)), var(--petak-gelap), var(--board); }
+
+@media print { .situs :is(.btn, .login-card, .ld-sheet, .soal-statement) { box-shadow: none; } }
