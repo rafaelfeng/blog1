@@ -36,9 +36,8 @@ A site manager opens *Kelola*, then *Kelola kontes* (`kelola-kontes.html`). Noth
 GitHub, so the problems of a coming contest stay secret although the repository is public.
 
 1. **Buat kontes** is a form in six steps: information, schedule (WIB), Part A (short answers), Part B
-   (essays), marking and medals, review. Problems are typed in LaTeX with a preview; many can be pasted
-   at once (`\item` or `\begin{problem}`, with lines `Jawaban: ...` and `Pembahasan: ...`). Pictures
-   only as TikZ. Under each answer the page shows how it was understood. What is typed stays in the
+   (essays), marking and medals, review. Problems are typed in LaTeX with a preview, or a
+   whole `.tex` file is read with *Impor dari TeX*. Pictures are TikZ or Asymptote (docs/import-tex.md). Under each answer the page shows how it was understood. What is typed stays in the
    browser until it is saved, also after closing the page. *Duplikat* starts from an older contest.
 2. **Simpan draf** keeps it for managers only. **Terbitkan** puts it in the list of contests at once,
    without a deploy. The problems stay closed until a participant starts.

@@ -211,13 +211,13 @@ const ALAT = ['aman.js', 'konteslib.js', 'kontes-alat.js'];
 // pengelola: false for the same page in the space of an organizer (sewa-templates.js)
 function kelolaKontesPage({ site, pengelola = true }) {
   return layout({
-    site, rel: '', title: 'Kelola kontes', pengelola, bodyClass: 'tool-page kelola-page kelola-kontes-page', skrip: [...ALAT, 'kelola-kontes.js'],
-    body: `<link rel="stylesheet" href="assets/css/kontes.css"><link rel="stylesheet" href="assets/css/kelola-kontes.css">
+    site, rel: '', title: 'Kelola kontes', pengelola, bodyClass: 'tool-page kelola-page kelola-kontes-page', skrip: [...ALAT, 'gambar-tex.js', 'impor-soal.js', 'kelola-kontes.js'],
+    body: `<link rel="stylesheet" href="assets/css/kontes.css"><link rel="stylesheet" href="assets/css/kelola-kontes.css"><link rel="stylesheet" href="assets/css/impor-soal.css">
     <nav class="crumbs"><a href="index.html">Beranda</a> › <a href="akun.html">Akun</a> › Kelola kontes</nav>
     <h1 class="kk-judul">Kelola kontes</h1>
     <div data-kk><p class="ka-muat" role="status">Memuat…</p></div>
     <script src="assets/katex/katex.min.js"></script>
-    <script src="assets/js/tex.js"></script>`,
+    <script src="assets/js/tex.js"></script><script src="assets/js/intake.js"></script><script src="assets/js/impor-tex.js"></script>`,
   });
 }
 function koreksiPage({ site }) {

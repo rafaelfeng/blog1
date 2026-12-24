@@ -720,6 +720,8 @@ begin
 end $$;
 
 -- ------------------------------------------------------------------ quizzes: the tutor
+-- isi and bahas: up to 8000 letters of LaTeX, and behind them a comment line with the finished pictures
+-- (src/assets/js/gambar-tex.js)
 create or replace function situs.isi_butir(t bigint, d jsonb) returns void language plpgsql set search_path = '' as $$
 declare b jsonb; i integer := 0; o jsonb; j text; k text;
 begin
@@ -730,10 +732,10 @@ begin
     if j in ('pilihan', 'ganda') and (jsonb_array_length(o) not between 2 and 8 or k !~ '^[A-H]+$' or (j = 'pilihan' and length(k) <> 1)
       or ascii(right(k, 1)) - 64 > jsonb_array_length(o)) then raise exception 'soal belum lengkap'; end if;
     if (j = 'bs' and k not in ('B', 'S')) or (j = 'singkat' and coalesce(b ->> 'kanon', '') = '') then raise exception 'soal belum lengkap'; end if;
-    insert into situs.kursus_butir (tugas, urutan, jenis, isi, bank, opsi, poin, salah) values (t, i, j, situs.teks(b ->> 'isi', 8000), coalesce(b ->> 'bank', ''),
+    insert into situs.kursus_butir (tugas, urutan, jenis, isi, bank, opsi, poin, salah) values (t, i, j, situs.teks(b ->> 'isi', 400000), coalesce(b ->> 'bank', ''),
       (select coalesce(jsonb_agg(situs.teks(x, 1000)), '[]'::jsonb) from jsonb_array_elements_text(o) x), coalesce((b ->> 'poin')::numeric, 1), coalesce((b ->> 'salah')::numeric, 0))
     on conflict (tugas, urutan) do update set isi = excluded.isi, bank = excluded.bank, opsi = excluded.opsi, poin = excluded.poin, salah = excluded.salah, jenis = excluded.jenis;
-    insert into situs.kursus_kunci (tugas, urutan, kunci, kanon, bahas) values (t, i, left(k, 2000), left(coalesce(b ->> 'kanon', ''), 300), situs.teks(b ->> 'bahas', 8000))
+    insert into situs.kursus_kunci (tugas, urutan, kunci, kanon, bahas) values (t, i, left(k, 2000), left(coalesce(b ->> 'kanon', ''), 300), situs.teks(b ->> 'bahas', 400000))
     on conflict (tugas, urutan) do update set kunci = excluded.kunci, kanon = excluded.kanon, bahas = excluded.bahas;
   end loop;
 end $$;

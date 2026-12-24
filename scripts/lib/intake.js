@@ -1117,5 +1117,5 @@
     return [sheet.kompetisi, sheet.tahun, jenjangName(sheet), /^(Provinsi|Nasional|Kabupaten\/Kota)$/.test(sheet.babak || '') ? '' : sheet.babak].filter(Boolean).join(' ');
   }
 
-  return { splitContests: splitContests, convertPart: convertPart, headingInfo: headingInfo, jenjangOf: jenjangOf, jenjangName: jenjangName, atribusiOf: atribusiOf, draftHead: draftHead, guessSheet: guessSheet, makeDrafts: makeDrafts, similarity: similarity, convert: convert, fromTex: fromTex, fromText: fromText, unicodeToTex: unicodeToTex, wrapMath: wrapMath, houseStyleTex: houseStyleTex, draftId: draftId, draftLabel: draftLabel, pesertaOf: pesertaOf, PESERTA: PESERTA, FLAG_TEXT: FLAG_TEXT };
+  return { splitContests: splitContests, convertPart: convertPart, headingInfo: headingInfo, jenjangOf: jenjangOf, jenjangName: jenjangName, atribusiOf: atribusiOf, draftHead: draftHead, guessSheet: guessSheet, makeDrafts: makeDrafts, similarity: similarity, convert: convert, fromTex: fromTex, fromText: fromText, unicodeToTex: unicodeToTex, wrapMath: wrapMath, houseStyleTex: houseStyleTex, collectMacros: collectMacros, expandMacros: expandMacros, KNOWN: KNOWN, uncommentPictures: uncommentPictures, keyLines: keyLines, draftId: draftId, draftLabel: draftLabel, pesertaOf: pesertaOf, PESERTA: PESERTA, FLAG_TEXT: FLAG_TEXT };
 });

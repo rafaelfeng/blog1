@@ -90,7 +90,7 @@
   function salin(t, kabar) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { bilang(kabar || 'Disalin.', 'ok'); }, function () { window.prompt('Salin teks ini:', t); }); }
 
   // ---- text of problems: always cleaned (aman.js), whoever wrote it
-  function gambarTikz(x) { if (window.PBTikz && $('script[type="text/tikz"]', x)) window.PBTikz.load().catch(function () {}); }
+  function gambarTikz(x) { if (window.PBGambar) window.PBGambar.lukis(x); else if (window.PBTikz && $('script[type="text/tikz"]', x)) window.PBTikz.load().catch(function () {}); }
   function html(h, kelas) { var x = el('div', null, { 'class': kelas || 'kt-isi' }); window.PBAman.isi(x, h); gambarTikz(x); return x; }
   function pil(status, teks) { return el('span', teks, { 'class': 'kt-status', 'data-status': status }); }
   function maju(n, dari, label) {

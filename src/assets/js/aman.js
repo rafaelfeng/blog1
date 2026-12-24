@@ -50,9 +50,9 @@
     });
     if (tag === 'a') { x.setAttribute('rel', 'noopener nofollow'); x.setAttribute('target', '_blank'); }
   }
-  // TeX source of a picture: the browser does not run a script of this type, TikZJax draws it
+  // Source of a picture: the browser does not run a script of this type, TikZJax or gambar-tex.js draws it
   function tikz(x) {
-    if (x.localName !== 'script' || x.namespaceURI !== 'http://www.w3.org/1999/xhtml' || x.getAttribute('type') !== 'text/tikz') return false;
+    if (x.localName !== 'script' || x.namespaceURI !== 'http://www.w3.org/1999/xhtml' || !/^text\/(?:tikz|asymptote)$/.test(x.getAttribute('type'))) return false;
     Array.prototype.slice.call(x.attributes).forEach(function (a) { if (a.name !== 'type' && !/^data-[a-z-]+$/.test(a.name)) x.removeAttribute(a.name); });
     return true;
   }
@@ -74,7 +74,13 @@
     while (b.firstChild) f.appendChild(doc.adoptNode(b.firstChild));
     return f;
   }
-  function isi(x, t) { x.replaceChildren(pecahan(t, true)); return x; }
+  // Finished pictures keep their labels as text in the fonts of TeX.
+  var skrip = doc.currentScript, HURUF = skrip && skrip.src ? skrip.src.replace(/js\/[^\/]+$/, 'vendor/tikzjax/fonts.css') : '', huruf = false;
+  function isi(x, t) {
+    x.replaceChildren(pecahan(t, true));
+    if (HURUF && !huruf && x.querySelector('svg text[font-family]')) { huruf = true; var l = doc.createElement('link'); l.rel = 'stylesheet'; l.href = HURUF; doc.head.appendChild(l); }
+    return x;
+  }
 
   // TikZJax turns the finished drawing into elements with createContextualFragment, and raw HTML can
   // be written from TeX (\special). So on pages with this file its output is cleaned as well.

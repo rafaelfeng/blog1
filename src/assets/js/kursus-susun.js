@@ -6,6 +6,7 @@
   var K = window.Kursus, akar = document.querySelector('[data-susun]');
   if (!K || !akar || !K.wajibMasuk()) return;
   var A = K.A, el = A.el, kode = K.param('k'), nomor = Number(K.param('t')) || null, t = null, terkunci = false, SIMPAN = 'pb.susun.' + kode + '.' + (nomor || 'baru');
+  var G = window.PBGambar; G.penulis = true;
   var JENIS = [['pilihan', 'Pilihan ganda'], ['ganda', 'Pilihan ganda, beberapa jawaban'], ['bs', 'Benar atau salah'], ['singkat', 'Isian singkat'], ['uraian', 'Uraian, dinilai pengajar']];
   function huruf(i) { return String.fromCharCode(65 + i); }
   function baru(jenis) { return { jenis: jenis || 'pilihan', isi: '', bank: '', opsi: ['', '', '', ''], poin: jenis === 'uraian' ? 7 : 1, salah: 0, kunci: '', bahas: '' }; }
@@ -45,7 +46,7 @@
       x.appendChild(el('div', [K.isiSoal({ bank: b.bank }), el('p', [el('a', 'Lihat soal dan pembahasannya di bank soal', { href: K.ROOT + 'bank/' + b.bank + '/index.html', target: '_blank' })], { 'class': 'muted' })], { 'class': 'ks-pratinjau' }));
     }
     var lihat = pratinjau(function () { return b.isi; });
-    A.tambah(x, [area(b.bank ? 'Tambahan sebelum soal (boleh kosong)' : 'Soal', b.isi, b.bank ? 2 : 4, function (v) { b.isi = v; lihat.segar(); }, b.bank ? '' : 'Rumus ditulis dengan LaTeX di antara tanda $, misalnya $x^2+1$. Gambar bisa memakai TikZ.'), lihat]);
+    A.tambah(x, [area(b.bank ? 'Tambahan sebelum soal (boleh kosong)' : 'Soal', b.isi, b.bank ? 2 : 4, function (v) { b.isi = v; lihat.segar(); }, b.bank ? '' : 'Rumus ditulis dengan LaTeX di antara tanda $, misalnya $x^2+1$. Gambar bisa memakai TikZ atau Asymptote.'), lihat]);
 
     if (b.jenis === 'pilihan' || b.jenis === 'ganda') {
       var satu = b.jenis === 'pilihan';
@@ -94,10 +95,41 @@
       .then(function (ya) { if (!ya) return; if (t.butir.length === 1 && !t.butir[0].isi && !t.butir[0].bank) t.butir = []; pilih.forEach(function (id) { var b = baru(jenis.masukan.value); b.bank = id; t.butir.push(b); }); ingat(); gambar(); daftar.lastChild.scrollIntoView({ block: 'center' }); });
   }
 
+  // ---- problems of a .tex file
+  function tebak(s) {
+    var j = s.jawaban.trim();
+    if (s.opsi.length > 1 && s.opsi.length < 9) return /^[A-H](?:\s*,?\s*[A-H])+$/.test(j) ? 'ganda' : 'pilihan';
+    if (/^(?:benar|salah|true|false)$/i.test(j)) return 'bs';
+    return j && window.KontesLib.kanon(j) ? 'singkat' : 'uraian';
+  }
+  function impor() {
+    var kosong = t.butir.length === 1 && !t.butir[0].isi && !t.butir[0].bank;
+    window.ImporSoal.buka({ ruang: 100 - (kosong ? 0 : t.butir.length), jenis: JENIS, tebak: tebak }).then(function (L) {
+      if (!L) return;
+      if (kosong) t.butir = [];
+      var pertama = t.butir.length;
+      L.forEach(function (s) {
+        var b = baru(s.jenis), pilihan = /^(pilihan|ganda)$/.test(s.jenis), j = s.jawaban.trim();
+        b.bahas = s.bahas; b.kunci = s.jenis === 'uraian' ? '' : j;
+        if (pilihan && s.opsi.length > 1 && s.opsi.length < 9) {
+          // options that are long pictures stand in the question; what is ticked is then only the letter
+          var panjang = s.opsi.some(function (o) { return o.length > 1000; });
+          b.isi = panjang ? window.ImporSoal.denganOpsi(s) : s.isi;
+          b.opsi = panjang ? s.opsi.map(function (_, i) { return 'Pilihan ' + huruf(i); }) : s.opsi;
+        } else b.isi = window.ImporSoal.denganOpsi(s);
+        if (pilihan) b.kunci = j.toUpperCase().split('').filter(function (h, i, a) { return h >= 'A' && h < huruf(b.opsi.length) && a.indexOf(h) === i; }).sort().join('').slice(0, s.jenis === 'ganda' ? 8 : 1);
+        if (s.jenis === 'bs') b.kunci = /^(?:b|benar|true)$/i.test(j) ? 'B' : /^(?:s|salah|false)$/i.test(j) ? 'S' : '';
+        t.butir.push(b);
+      });
+      ingat(); gambar(); A.bilang(L.length + ' soal dimasukkan.', 'ok'); daftar.children[pertama].scrollIntoView({ block: 'start' });
+    });
+  }
+
   // ---- saving
   function kurang() {
     for (var i = 0; i < t.butir.length; i++) {
       var b = t.butir[i], p = 'Soal ' + (i + 1) + ': ';
+      if (b.isi.length > 8000 || b.bahas.length > 8000) return [i, p + 'teksnya terlalu panjang. Soal dan pembahasan paling panjang 8.000 karakter.'];
       if (!b.isi.trim() && !b.bank) return [i, p + 'isinya masih kosong.'];
       if (/^(pilihan|ganda)$/.test(b.jenis) && b.opsi.some(function (o) { return !o.trim(); })) return [i, p + 'ada pilihan yang masih kosong.'];
       if (b.jenis !== 'uraian' && !String(b.kunci).trim()) return [i, p + 'tentukan jawaban benarnya.'];
@@ -105,6 +137,11 @@
       if (!(b.poin >= 0) || b.salah > 0) return [i, p + 'periksa poinnya. Nilai jika salah harus 0 atau negatif.'];
     }
     return t.butir.length ? null : [0, 'Tambahkan minimal satu soal.'];
+  }
+  // after the pictures are compiled
+  function gambarSalah() {
+    for (var i = 0; i < t.butir.length; i++) { var g = G.salah([t.butir[i].isi].concat(t.butir[i].opsi).join('\n\n')).concat(G.salah(t.butir[i].bahas)); if (g.length) return [i, 'Soal ' + (i + 1) + ': ada gambar yang tidak bisa dibuat. Pesannya ada di pratinjau soal itu.']; }
+    return null;
   }
   var namaKelas = '';
   function mulai() {
@@ -117,15 +154,23 @@
     var kirim = el('button', 'Simpan', { type: 'submit', 'class': 'btn' });
     var f = el('form', [el('section', [judul, petunjuk, K.baris(buka, tutup, menit), tampil, nilai], { 'class': 'ks-kotak' }),
       terkunci ? el('p', 'Sudah ada murid yang mengerjakan. Teks, kunci, poin, dan tenggat masih bisa diubah, dan nilai dihitung ulang sendiri. Soal tidak bisa ditambah atau dihapus.', { 'class': 'ka-info' }) : '', daftar,
-      terkunci ? '' : el('p', [A.tombol('Tambah soal', function () { var a = t.butir[t.butir.length - 1]; t.butir.push(baru(a && a.jenis)); ingat(); gambar(); A.$('textarea', daftar.lastChild).focus(); }), A.tombol('Ambil dari bank soal', dariBank, true)], { 'class': 'akun-actions ks-atas' }),
+      terkunci ? '' : el('p', [A.tombol('Tambah soal', function () { var a = t.butir[t.butir.length - 1]; t.butir.push(baru(a && a.jenis)); ingat(); gambar(); A.$('textarea', daftar.lastChild).focus(); }), A.tombol('Impor dari TeX', impor, true, { 'data-impor': '' }), A.tombol('Ambil dari bank soal', dariBank, true)], { 'class': 'akun-actions ks-atas' }),
       el('div', [jumlah, kabar, el('span', [el('a', 'Kembali ke kelas', { 'class': 'btn btn-ghost', href: 'ruang.html?k=' + kode + '#tugas' }), kirim], { 'class': 'akun-actions' })], { 'class': 'ks-bar' })]);
     f.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var x = kurang();
       if (x) { A.bilang(x[1], 'no'); if (daftar.children[x[0]]) daftar.children[x[0]].scrollIntoView({ block: 'center' }); return; }
       kirim.disabled = true;
+      // pupils get finished pictures; a picture that could not be loaded now is drawn on their side
+      G.siapkan([].concat.apply([], t.butir.map(function (b) { return [b.isi, b.bahas].concat(b.opsi); })), function (n, dari) { kabar.textContent = 'Menggambar ' + n + ' dari ' + dari + ' gambar…'; }).then(function () {
+        var g = gambarSalah();
+        if (!g) { simpan(); return; }
+        kirim.disabled = false; kabar.textContent = 'Belum disimpan.'; gambar(); A.bilang(g[1], 'no'); daftar.children[g[0]].scrollIntoView({ block: 'center' });
+      });
+    });
+    function simpan() {
       var p = { judul: t.judul, petunjuk: t.petunjuk, buka: t.buka, tutup: t.tutup, menit: t.menit || 0, tampil: t.tampil, nilaiTampil: t.nilaiTampil, butir: t.butir.map(function (b) {
-        return { jenis: b.jenis, isi: b.isi, bank: b.bank, opsi: b.opsi, poin: b.poin, salah: b.jenis === 'uraian' ? 0 : b.salah || 0, kunci: String(b.kunci).trim(), kanon: b.jenis === 'singkat' ? window.KontesLib.kanon(b.kunci) : '', bahas: b.bahas };
+        return { jenis: b.jenis, isi: G.kemas(b.isi, /^(pilihan|ganda)$/.test(b.jenis) ? b.opsi : []), bank: b.bank, opsi: b.opsi, poin: b.poin, salah: b.jenis === 'uraian' ? 0 : b.salah || 0, kunci: String(b.kunci).trim(), kanon: b.jenis === 'singkat' ? window.KontesLib.kanon(b.kunci) : '', bahas: G.kemas(b.bahas) };
       }) };
       if (nomor) p.no = nomor;
       K.rpc('kursus_tugas_simpan', { kode: kode, p: p }).then(function (n) {
@@ -133,7 +178,7 @@
         if (!nomor) { nomor = n; SIMPAN = 'pb.susun.' + kode + '.' + n; history.replaceState(null, '', '?k=' + kode + '&t=' + n); }
         kabar.textContent = 'Tersimpan.'; A.bilang(t.tampil ? 'Tugas tersimpan dan terlihat oleh murid.' : 'Tugas tersimpan, masih tersembunyi dari murid.', 'ok');
       }).catch(A.gagal).then(function () { kirim.disabled = false; });
-    });
+    }
     akar.replaceChildren(el('h1', nomor ? 'Ubah tugas' : 'Tugas baru'), f); K.remah([el('a', namaKelas || 'Kelas', { href: 'ruang.html?k=' + kode + '#tugas' }), ' / ' + (nomor ? 'Ubah tugas' : 'Tugas baru')]); gambar();
   }
   function awal() {
@@ -146,7 +191,7 @@
     })).then(function (d) {
       terkunci = d.murid.some(function (m) { return m.mulai; });
       if (nomor) { kode = d.kursus; namaKelas = d.nama || ''; }
-      t = { judul: d.judul, petunjuk: d.petunjuk, buka: d.buka, tutup: d.tutup, menit: d.menit, tampil: d.tampil, nilaiTampil: d.nilaiTampil, butir: d.butir.map(function (b) { return { jenis: b.jenis, isi: b.isi, bank: b.bank, opsi: b.opsi.length ? b.opsi : ['', '', '', ''], poin: b.poin, salah: b.salah, kunci: b.kunci, bahas: b.bahas }; }) };
+      t = { judul: d.judul, petunjuk: d.petunjuk, buka: d.buka, tutup: d.tutup, menit: d.menit, tampil: d.tampil, nilaiTampil: d.nilaiTampil, butir: d.butir.map(function (b) { return { jenis: b.jenis, isi: G.buka(b.isi), bank: b.bank, opsi: b.opsi.length ? b.opsi : ['', '', '', ''], poin: b.poin, salah: b.salah, kunci: b.kunci, bahas: G.buka(b.bahas) }; }) };
       if (draf && draf.butir && (!terkunci || draf.butir.length === t.butir.length)) {
         var asli = t; t = draf;
         mulai();
