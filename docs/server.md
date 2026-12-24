@@ -122,8 +122,9 @@ A manager of the site can open every book without a membership.
 ## Daily use
 
 - **Book orders.** A member picks a class on `beli.html`; the order appears on the manager's page and
-  they send the transfer proof by WhatsApp with the order number. Check the transfer, press
-  **Aktifkan**: the book opens in their account. A membership can also get an end date there.
+  they upload the transfer proof on `bayar.html` (WhatsApp still works). Check the transfer on
+  `kelola-bayar.html` and press **Terima**: the book opens in their account. All kinds of payments and
+  the database file they need (`supabase/bayar.sql`): [`pembayaran.md`](pembayaran.md). A membership can also get an end date there.
 - **Contests.** Made on `kelola-kontes.html`, see [`contest-system.md`](contest-system.md). Or one file in `content/kontes/` with `jenis: resmi`, see
   [`contest-system.md`](contest-system.md). Start, end and results follow the database's clock; no
   deploy is needed at those moments. The scores can be downloaded as CSV on the manager's page.

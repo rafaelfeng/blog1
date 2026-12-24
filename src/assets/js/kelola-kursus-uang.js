@@ -1,21 +1,15 @@
-// kelola-kursus.html: invoices with the proofs of payment, the list of all pupils, announcements,
+// kelola-kursus.html: invoices (their payments: kelola-bayar.js), the list of all pupils, announcements,
 // and what pupils say about the sessions.
 (function () {
   'use strict';
   var K = window.Kursus, A = K.A, el = A.el, KK = window.KursusKelola = window.KursusKelola || {}, saring = 'diperiksa', kelasPilih = '';
 
-  // the photo of a transfer next to the decision
-  function periksa(c, t) {
-    var catatan = A.isian('Catatan untuk murid', { maxlength: 300, nilai: t.catatan || '' }, 'Isi alasannya kalau bukti ditolak.'), kotak = el('div', K.foto(t.bukti, 'Bukti transfer'), { 'class': 'rk-bukti' });
-    function putus(status) { return K.rpc('kelola_kursus_tagihan', { nomor: t.no, p: { status: status, catatan: catatan.masukan.value } }); }
-    var tolak = A.tombol('Bukti belum cocok', function () { tolak.disabled = true; putus('belum').then(function () { var x = tolak.closest('dialog'); if (x) x.close(); return c.muat(); }).then(function () { A.bilang('Dikembalikan ke murid.', 'ok'); }).catch(function (e) { tolak.disabled = false; A.gagal(e); }); }, true);
-    c.dialog('Periksa transfer ' + t.dari, [el('p', t.judul + ', ' + t.nama + '. Jumlahnya ' + K.rupiah(t.jumlah) + '. Cocokkan dengan mutasi rekeningmu.'), kotak, catatan, el('p', tolak, { 'class': 'akun-actions' })], 'Tandai lunas', function () { return putus('lunas'); }, 'Tagihan lunas.');
-  }
+  // proofs are checked, and payments by WhatsApp written down, on kelola-bayar.html
   function baris(c, t) {
     var s = K.papan.BAYAR[t.status], telat = t.status === 'belum' && t.tenggat && t.tenggat < K.isoHari(Date.now());
     return el('li', [el('div', [el('strong', t.dari), el('span', t.judul + ', ' + t.nama), el('span', t.status === 'lunas' ? 'Lunas ' + K.tglPendek(t.lunas) : t.tenggat ? 'Paling lambat ' + K.tglIso(t.tenggat) : 'Dibuat ' + K.tglPendek(t.dibuat), { 'class': 'muted' })]),
       el('p', [el('strong', K.rupiah(t.jumlah), { 'class': 'ks-nilai' }), telat ? K.pil('Lewat tenggat', 'batal') : K.pil(s[0], s[1]),
-        t.status === 'diperiksa' ? A.tombol('Periksa bukti', function () { periksa(c, t); }) : t.status === 'belum' ? A.tombol('Tandai lunas', c.lakukan('kelola_kursus_tagihan', { nomor: t.no, p: { status: 'lunas', catatan: t.catatan } }, 'Tagihan lunas.'), true) : t.status === 'lunas' && t.bukti ? A.tombol('Lihat bukti', function () { A.dialog('Bukti transfer ' + t.dari, el('div', K.foto(t.bukti, 'Bukti transfer'), { 'class': 'rk-bukti' }), 'Tutup', function () { return Promise.resolve(); }); }, true) : '',
+        t.status === 'diperiksa' || t.status === 'belum' ? el('a', t.status === 'belum' ? 'Konfirmasi lewat WhatsApp' : 'Periksa bukti', { href: 'kelola-bayar.html?catat=tagihan-' + t.no, 'class': 'btn' + (t.status === 'belum' ? ' btn-ghost' : '') }) : t.status === 'lunas' && t.bukti ? A.tombol('Lihat bukti', function () { A.dialog('Bukti transfer ' + t.dari, el('div', K.foto(t.bukti, 'Bukti transfer'), { 'class': 'rk-bukti' }), 'Tutup', function () { return Promise.resolve(); }); }, true) : '',
         t.status === 'belum' ? K.wa(t.wa, 'Halo ' + t.dari + ', mengingatkan ' + t.judul + ' untuk ' + t.nama + ' sebesar ' + K.rupiah(t.jumlah) + (t.tenggat ? ', paling lambat ' + K.tglIso(t.tenggat) : '') + '.', 'Ingatkan', 'btn btn-ghost') : '',
         t.status === 'belum' ? A.tombol('Batalkan', function () { c.dialog('Batalkan tagihan ini?', el('p', t.judul + ' untuk ' + t.dari + ' tidak perlu dibayar lagi.'), 'Batalkan tagihan', function () { return K.rpc('kelola_kursus_tagihan', { nomor: t.no, p: { status: 'batal', catatan: t.catatan } }); }, 'Tagihan dibatalkan.', true); }, true) : ''], { 'class': 'akun-actions' })]);
   }

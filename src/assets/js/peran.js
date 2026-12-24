@@ -16,7 +16,7 @@
     var p = lama();
     if (!p || p.u !== a.id) p = { u: a.id, tunggu: {} };
     putus = false;
-    return Promise.all([tanya('kontes_periksa'), tanya('sewa_saya'), a.pengelola ? tanya('kelola_anggota', { cari: '', mulai: 0 }) : null, a.pengelola ? tanya('kelola_sewa') : null, tanya('kursus_peran')]).then(function (r) {
+    return Promise.all([tanya('kontes_periksa'), tanya('sewa_saya'), a.pengelola ? tanya('kelola_anggota', { cari: '', mulai: 0 }) : null, a.pengelola ? tanya('kelola_sewa') : null, tanya('kursus_peran'), a.pengelola ? tanya('kelola_bayar_tunggu') : null]).then(function (r) {
       var t = p.tunggu = p.tunggu || {};
       if (r[0]) {
         p.korektor = r[0].length;
@@ -26,6 +26,7 @@
       if (r[2]) t.pesanan = r[2].pesanan.length;
       if (r[3]) t.sewa = r[3].lembaga.filter(function (x) { return x.status === 'menunggu'; }).length;
       if (r[4]) { p.murid = r[4].murid; p.pengajar = r[4].pengajar; p.pelamar = !!r[4].pelamar; p.wali = !!r[4].wali; p.kelas = r[4].kelas || []; t.kabar = r[4].kabar || 0; t.mengajar = r[4].mengajar; t.kursus = r[4].kelola; }
+      if (r[5] != null) t.bayar = r[5];
       if (!putus) p.t = Date.now();
       var kini = Akun.get();
       if (kini && kini.id === p.u) try { localStorage.setItem(KUNCI, JSON.stringify(p)); } catch (e) {}

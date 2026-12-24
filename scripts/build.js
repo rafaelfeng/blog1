@@ -24,6 +24,7 @@ const paketTpl = require('./lib/bank-paket');
 const simulasiTpl = require('./lib/simulasi-templates');
 const koleksiTpl = require('./lib/koleksi-templates');
 const kursusTpl = require('./lib/kursus-templates');
+const bayarTpl = require('./lib/bayar-templates');
 const platformTpl = require('./lib/platform-templates');
 const bankTpl = require('./lib/bank-templates');
 const bankTools = require('./bank');
@@ -742,6 +743,7 @@ async function main() {
   if (site.kursus) write('kursus/index.html', kursusTpl.kursusPage({ site, jumlah: data ? { soal: data.items.length, naskah: data.papan } : {} }));
   if (site.kursus && site.server) for (const [rel, html] of [['kursus/kelas.html', kursusTpl.kelasPage({ site })], ...require('./lib/kursus-ruang-templates').halaman({ site })]) write(rel, html);
   if (site.kursus && site.server) write('kelas-olimpiade.html', kursusTpl.kelasUmumPage({ site, jumlah: data ? { soal: data.items.length, naskah: data.papan } : {} }));
+  if (site.kursus && site.server) { write('bayar.html', bayarTpl.bayarPage({ site })); write('kelola-bayar.html', bayarTpl.kelolaBayarPage({ site })); }
   if (site.kursus && site.server) write('jadi-pengajar.html', lamaranTpl.lamaranPage({ site }));
   for (const book of books) write(kelasLib.urlBuku(site, book.slug), tpl.bookFeaturePage({ site, book }));
   if (books.length !== 1) write('buku.html', tpl.bookListPage({ site, books }));

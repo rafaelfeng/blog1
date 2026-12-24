@@ -49,7 +49,7 @@
   };
 
   // ---------------------------------------------------------------- the record of changes
-  var BENDA = { kursus: 'kelas', kursus_murid: 'murid', pengajar: 'pengajar', kursus_tagihan: 'tagihan', kursus_sesi: 'sesi', konsol_tinjau: 'tinjauan jurnal', kursus_ingat: 'pengingat', keanggotaan: 'keanggotaan buku', pesanan: 'pesanan buku', kontes: 'kontes', lembaga: 'penyewa', blokir: 'blokir diskusi', laporan_soal: 'laporan soal', komentar: 'komentar', pengaturan: 'aturan ketepatan' };
+  var BENDA = { pembayaran: 'pembayaran', kursus: 'kelas', kursus_murid: 'murid', pengajar: 'pengajar', kursus_tagihan: 'tagihan', kursus_sesi: 'sesi', konsol_tinjau: 'tinjauan jurnal', kursus_ingat: 'pengingat', keanggotaan: 'keanggotaan buku', pesanan: 'pesanan buku', kontes: 'kontes', lembaga: 'penyewa', blokir: 'blokir diskusi', laporan_soal: 'laporan soal', komentar: 'komentar', pengaturan: 'aturan ketepatan' };
   var AKSI = { buat: 'Menambah', ubah: 'Mengubah', hapus: 'Menghapus' }, KOLOM = { nama: 'nama', status: 'status', harga: 'harga', honor: 'honor', kuota: 'kuota', mulai: 'mulai', selesai: 'selesai', tampil: 'tampil di daftar', sampai: 'berlaku sampai', jumlah: 'jumlah', tenggat: 'tenggat', pengajar: 'pengajar', dibayar: 'honor ditransfer', catatan: 'catatan', kelas: 'kelas buku', terbit: 'terbit', rilis: 'hasil dibuka', arsip: 'arsip', paket: 'paket', alasan: 'alasan', hal: 'tentang', waktu: 'waktu' };
   function rupa(k, v) {
     if (v === null || v === '' || v === '-') return 'kosong';

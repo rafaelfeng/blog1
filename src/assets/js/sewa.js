@@ -83,6 +83,7 @@
         punya.replaceChildren(el('section', [el('h2', 'Ruangmu'), el('ul', d.map(function (x) {
           return el('li', [el('strong', x.nama), status(x),
             x.status === 'menunggu' ? wa(cfg.wa, 'Halo, saya mengajukan ruang penyelenggara "' + x.nama + '" (' + x.slug + '), paket ' + namaPaket(x.paket) + '. Mohon disetujui.', 'Kabari pengelola lewat WhatsApp') : '',
+            x.status === 'menunggu' ? el('a', 'Kirim bukti pembayaran', { href: 'bayar.html?untuk=sewa-' + x.slug }) : '',
             x.catatan ? el('span', 'Catatan: ' + x.catatan, { 'class': 'muted' }) : '',
             x.status === 'aktif' ? el('a', 'Buka ruang', { href: 'penyelenggara.html?o=' + x.slug }) : '']);
         }), { 'class': 'sw-punya' })]));
@@ -154,7 +155,7 @@
       var kini = Date.now();
       akar.replaceChildren.apply(akar, [
         kepala(x, true),
-        habis || dekat ? el('p', [habis ? 'Masa sewa habis pada ' + tanggal(x.sampai) + '. Kamu masih bisa menilai dan mengumumkan hasil, tetapi belum bisa membuat kontes baru.' : 'Masa sewa berakhir pada ' + tanggal(x.sampai) + '. Kontes harus ditutup sebelum tanggal itu.', perpanjang], { 'class': 'sw-ingat' }) : '',
+        habis || dekat ? el('p', [habis ? 'Masa sewa habis pada ' + tanggal(x.sampai) + '. Kamu masih bisa menilai dan mengumumkan hasil, tetapi belum bisa membuat kontes baru.' : 'Masa sewa berakhir pada ' + tanggal(x.sampai) + '. Kontes harus ditutup sebelum tanggal itu.', perpanjang, x.sampai - Date.now() < 30 * 86400000 ? el('a', 'Kirim bukti pembayaran', { href: 'bayar.html?untuk=sewa-' + x.slug, 'class': 'btn btn-ghost' }) : ''], { 'class': 'sw-ingat' }) : '',
         el('p', [el('a', 'Kelola kontes', { href: 'sewa-kontes.html?o=' + x.slug, 'class': 'btn' }), el('a', 'Lihat halaman umum', { href: tautan, 'class': 'btn btn-ghost' }), salin], { 'class': 'akun-actions' }),
         el('section', [el('h2', 'Paket ' + namaPaket(x.paket)), el('dl', [
           meteran('Kontes dibuat', p.terpakai, x.maks_kontes), meteran('Peserta di kontes teramai', p.terbanyak, x.maks_peserta), meteran('Foto jawaban', p.foto, x.maks_foto * 1048576, ' MB'),
@@ -230,7 +231,7 @@
       var p = cfg.paket.filter(function (q) { return q.kode === x.paket; })[0], alasan = input('', { maxlength: 400, placeholder: 'Alasan penolakan (dilihat pemohon)', 'aria-label': 'Alasan penolakan untuk ' + x.nama });
       var setuju = tombol('Setujui', function () { kerjakan(setuju, function () { return atur(x, { status: 'aktif' }, x.nama + ' disetujui. Ruangnya langsung terbuka di akun pemiliknya.'); }); });
       return el('li', [el('h3', x.nama), pemilik(x), el('p', 'Paket ' + namaPaket(x.paket) + (p ? ': ' + angka(p.kontes) + ' kontes, ' + angka(p.peserta) + ' peserta, ' + angka(p.hari) + ' hari' + (p.harga ? ', Rp' + angka(p.harga) : '') : '') + '. Diajukan ' + tanggal(x.dibuat) + '. Alamat: ' + x.slug),
-        x.keperluan ? el('blockquote', x.keperluan) : '', el('div', [setuju, alasan, yakin('Tolak', function () { return atur(x, { status: 'ditolak', catatan: alasan.value || ' ' }, x.nama + ' ditolak.'); })], { 'class': 'ag-atur' })]);
+        x.keperluan ? el('blockquote', x.keperluan) : '', el('div', [setuju, el('a', 'Periksa pembayaran', { href: 'kelola-bayar.html?catat=sewa-' + x.slug, 'class': 'btn btn-ghost' }), alasan, yakin('Tolak', function () { return atur(x, { status: 'ditolak', catatan: alasan.value || ' ' }, x.nama + ' ditolak.'); })], { 'class': 'ag-atur' })]);
     }
     function sewa(x) {
       var d = {}, p = x.pakai;

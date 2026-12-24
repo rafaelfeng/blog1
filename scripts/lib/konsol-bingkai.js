@@ -39,7 +39,7 @@ const ikon = (n) => `<svg viewBox="0 0 24 24" width="21" height="21" fill="none"
 const MENU = [
   ['Pantau', [['konsol.html#ringkasan', 'Ringkasan', 'ringkas'], ['konsol.html#ketepatan', 'Ketepatan pengajar', 'tepat'], ['konsol.html#jurnal', 'Jurnal sesi', 'jurnal'], ['konsol.html#persetujuan', 'Persetujuan materi', 'setuju'], ['konsol.html#materi', 'Materi dan rekaman', 'materi'], ['konsol.html#statistik', 'Statistik', 'angka']], 'kursus'],
   ['Kelas', [['kelola-kursus.html#ringkasan', 'Ringkasan kelas', 'kelas'], ['kelola-kursus.html#permintaan', 'Permintaan', 'masuk', 'kursus'], ['kelola-kursus.html#kelas', 'Atur kelas', 'editor'], ['kelola-kursus.html#jadwal', 'Jadwal', 'jadwal'], ['kelola-kursus.html#murid', 'Murid', 'orang'], ['kelola-kursus.html#pengajar', 'Pengajar', 'guru'], ['kelola-kursus.html#tiket', 'Pesan masuk', 'tanya'], ['kelola-kursus.html#kabar', 'Pengumuman', 'siar']], 'kursus'],
-  ['Uang', [['kelola-kursus.html#tagihan', 'Tagihan', 'uang'], ['kelola-kursus.html#honor', 'Honor pengajar', 'honor']], 'kursus'],
+  ['Uang', [['kelola-bayar.html', 'Pembayaran', 'masuk', 'bayar'], ['kelola-kursus.html#tagihan', 'Tagihan', 'uang'], ['kelola-kursus.html#honor', 'Honor pengajar', 'honor']], 'kursus'],
   ['Situs', [['kelola.html', 'Pesanan dan anggota', 'anggota', 'pesanan'], ['kelola-kontes.html', 'Kontes', 'piala', '', 'kontes'], ['kelola-sewa.html', 'Penyewa', 'gedung', 'sewa', 'sewa'], ['kelola-diskusi.html', 'Diskusi dan laporan', 'bendera', '', 'hasBank'], ['editor/index.html', 'Editor soal', 'editor', '', 'hasBank'], ['konsol.html#jejak', 'Catatan perubahan', 'jejak', '', 'kursus'], ['konsol.html#aturan', 'Aturan ketepatan', 'atur', '', 'kursus']]],
 ];
 

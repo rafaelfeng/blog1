@@ -233,12 +233,13 @@
         hasil.hidden = false;
         $('[data-beli-harga]').textContent = rupiah(p.harga);
         $('[data-salin-harga]').onclick = function (e) { salin(String(p.harga), e.currentTarget); };
+        $('[data-beli-unggah]').href = ROOT + 'bayar.html?untuk=buku-' + p.no;
         $('[data-beli-wa]').href = 'https://wa.me/' + cfg.whatsapp + '?text=' + encodeURIComponent(teks);
         posisi(2);
         hasil.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }).catch(function (e) { err.textContent = pesan(e); err.hidden = false; }).then(function () { kirim.disabled = false; });
     });
-    $('[data-beli-wa]').addEventListener('click', function () { posisi(3); });
+    $all('[data-beli-wa], [data-beli-unggah]').forEach(function (b) { b.addEventListener('click', function () { posisi(3); }); });
     $('[data-salin-pesan]').addEventListener('click', function (e) { salin(teks, e.currentTarget); });
     $('[data-ubah]').addEventListener('click', function () { hasil.hidden = true; tampil(); $('#pilih').scrollIntoView({ behavior: 'smooth' }); });
     $all('[data-salin]').forEach(function (b) { b.addEventListener('click', function () { salin(b.getAttribute('data-salin'), b); }); });
@@ -304,7 +305,7 @@
         $('[data-jumlah]').textContent = d.jumlah.toLocaleString('id-ID') + ' anggota terdaftar.';
         $('[data-daftar-pesanan]').replaceChildren(tabel(['Nomor', 'Pemesan', 'Pesanan', 'Tanggal', ''], d.pesanan.map(function (p) {
           return [p.no, siapa(p), judul(p.buku) + ', Kelas ' + p.kelas + ', ' + rupiah(p.harga), tanggal(p.dibuat, true), el('div', [
-            tombol('Aktifkan', function (ev) { ev.currentTarget.disabled = true; setKelas(p, p.buku, p.kelas).catch(gagal); }),
+            el('a', 'Periksa pembayaran', { 'class': 'btn', href: 'kelola-bayar.html?catat=buku-' + p.no }),
             yakin('Batalkan', function () { return S.rpc('kelola_batal', { pesanan: p.no }).then(muat); }), wa(p, 'Halo ' + p.nama + ', tentang pesanan nomor ' + p.no + ': ')], { 'class': 'ag-atur' })];
         }), 'Tidak ada pesanan yang menunggu.'));
         // two accounts of one mailbox, from before that was refused (situs.jaga_surel)

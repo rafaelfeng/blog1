@@ -140,6 +140,7 @@ function akunPage({ site, books }) {
     site.hasBank && ['bank/latihan/index.html', 'Buat latihan', 'Paket soal sesuai pilihanmu'],
     site.harian && ['soal-harian/index.html', 'Soal harian', 'Satu soal baru setiap hari'],
     site.kontes && ['kontes/index.html', 'Kontes online', 'Berlatih dengan waktu terbatas'],
+    sv && site.kursus && ['bayar.html', 'Pembayaran', 'Kirim bukti transfer dan lihat riwayatnya'],
   ].filter(Boolean).map(([href, t, d]) => `<li><a href="${href}"><strong>${t}</strong><span>${d}</span></a></li>`).join('');
   return layout({
     site, rel: '', title: 'Akun', bodyClass: 'tool-page akun-page', skrip: ['jejak.js', 'halaman-akun.js', ...(sv && site.server.pengingat ? ['pengingat.js'] : [])],
@@ -186,7 +187,7 @@ function kelolaPage({ site }) {
       <p class="login-msg" data-kabar role="status">Memuat…</p>
       <div data-isi hidden>
         <h2>Pesanan buku</h2>
-        <p class="muted">Periksa transfernya, lalu tekan Aktifkan. Buku langsung terbuka di akun anggota.</p>
+        <p class="muted">Tekan Periksa pembayaran untuk melihat bukti transfer atau mencatat konfirmasi WhatsApp. Setelah diterima, buku langsung terbuka di akun anggota.</p>
         <div data-daftar-pesanan></div>
         <section data-kembar hidden><h2>Satu email, lebih dari satu akun</h2>
           <p class="muted">Akun ini dibuat sebelum satu email dibatasi untuk satu akun. Semuanya tetap berfungsi. Tanyakan pemiliknya akun mana yang dipakai, lalu hapus yang lain di Supabase (Authentication, Users).</p>
