@@ -1,0 +1,205 @@
+% Judul  : IMO Shortlist 2009
+% Bundle : IMO / IMO Shortlist
+% Set ID : imo-shortlist-2009-gju4wb
+% Desk   : IMO Shortlist: kumpulan calon soal International Mathematical Olympiad.
+% Item   : 30
+%====================================================================
+
+% === Soal 1 | Topik: kombinatorika | Tipe: fillinblank ===
+(A1) Find the largest possible integer $k$, such that the following statement is true:
+
+Let $2009$ arbitrary non-degenerated triangles be given. In every triangle the three sides are colored, such that one is blue, one is red and one is white. Now, for every color separately, let us sort the lengths of the sides. We obtain
+\begin{align*}
+b_1 \leq b_2 \leq \dots \leq b_{2009} \quad \text{the lengths of the blue sides,} \\
+r_1 \leq r_2 \leq \dots \leq r_{2009} \quad \text{the lengths of the red sides,} \\
+w_1 \leq w_2 \leq \dots \leq w_{2009} \quad \text{the lengths of the white sides.}
+\end{align*}
+Then there exist $k$ indices $j$ such that we can form a non-degenerated triangle with side lengths $b_j$, $r_j$, $w_j$.
+% Kunci: proof
+
+% === Soal 2 | Topik: aljabar | Tipe: fillinblank ===
+(A2) Let $a$, $b$, $c$ be positive real numbers such that $\frac{1}{a} + \frac{1}{b} + \frac{1}{c} = a + b + c$. Prove that
+\begin{align*}
+\frac{1}{(2a + b + c)^2} + \frac{1}{(2b + c + a)^2} + \frac{1}{(2c + a + b)^2} \leq \frac{3}{16}.
+\end{align*}
+% Kunci: proof
+
+% === Soal 3 | Topik: teori-bilangan | Tipe: fillinblank ===
+(A3) Determine all functions $f$ from the set of positive integers into the set of positive integers such that for all $x$ and $y$ there exists a non degenerated triangle with sides of lengths
+\begin{align*}
+x, \quad f(y) \quad \text{and} \quad f(y + f(x) - 1).
+\end{align*}
+% Kunci: proof
+
+% === Soal 4 | Topik: aljabar | Tipe: fillinblank ===
+(A4) Let $a$, $b$, $c$ be positive real numbers such that $ab + bc + ca \leq 3abc$. Prove that
+\begin{align*}
+\sqrt{\frac{a^2 + b^2}{a + b}} + \sqrt{\frac{b^2 + c^2}{b + c}} + \sqrt{\frac{c^2 + a^2}{c + a}} + 3 \leq \sqrt{2}\left(\sqrt{a + b} + \sqrt{b + c} + \sqrt{c + a}\right).
+\end{align*}
+% Kunci: proof
+
+% === Soal 5 | Topik: aljabar | Tipe: fillinblank ===
+(A5) Let $f$ be any function that maps the set of real numbers into the set of real numbers. Prove that there exist real numbers $x$ and $y$ such that
+\begin{align*}
+f(x - f(y)) > yf(x) + x.
+\end{align*}
+% Kunci: proof
+
+% === Soal 6 | Topik: aljabar | Tipe: fillinblank ===
+(A6) Suppose that $s_1, s_2, s_3, \dots$ is a strictly increasing sequence of positive integers such that the subsequences
+\begin{align*}
+s_{s_1}, s_{s_2}, s_{s_3}, \dots \quad \text{and} \quad s_{s_1+1}, s_{s_2+1}, s_{s_3+1}, \dots
+\end{align*}
+are both arithmetic progressions. Prove that $s_1, s_2, s_3, \dots$ is itself an arithmetic progression.
+% Kunci: proof
+
+% === Soal 7 | Topik: aljabar | Tipe: fillinblank ===
+(A7) Find all functions $f$ from the set of real numbers into the set of real numbers which satisfy for all real $x$, $y$ the identity
+\begin{align*}
+f(xf(x + y)) = f(yf(x)) + x^2.
+\end{align*}
+
+\subsubsection*{Combinatorics}
+% Kunci: proof
+
+% === Soal 8 | Topik: kombinatorika | Tipe: fillinblank ===
+(C1) Consider $2009$ cards, each having one gold side and one black side, lying in parallel on a long table. Initially all cards show their gold sides. Two players, standing by the same long side of the table, play a game with alternating moves. Each move consists of choosing a block of $50$ consecutive cards, the leftmost of which is showing gold, and turning them all over, so those which showed gold now show black and vice versa. The last player who can make a legal move wins.
+\begin{itemize}
+\item[(a)] Does the game necessarily end?
+\item[(b)] Does there exist a winning strategy for the starting player?
+\end{itemize}
+% Kunci: proof
+
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+(C2) For any integer $n \geq 2$, let $N(n)$ be the maximal number of triples $(a_i, b_i, c_i)$, $i = 1, \dots, N(n)$, consisting of nonnegative integers $a_i$, $b_i$ and $c_i$ such that the following two conditions are satisfied:
+\begin{itemize}
+\item[(1)] $a_i + b_i + c_i = n$ for all $i = 1, \dots, N(n)$,
+\item[(2)] If $i \neq j$, then $a_i \neq a_j$, $b_i \neq b_j$ and $c_i \neq c_j$.
+\end{itemize}
+Determine $N(n)$ for all $n \geq 2$.
+% Kunci: proof
+
+% === Soal 10 | Topik: aljabar | Tipe: fillinblank ===
+(C3) Let $n$ be a positive integer. Given a sequence $\varepsilon_1, \dots, \varepsilon_{n-1}$ with $\varepsilon_i = 0$ or $\varepsilon_i = 1$ for each $i = 1, \dots, n - 1$, the sequences $a_0, \dots, a_n$ and $b_0, \dots, b_n$ are constructed by the following rules:
+\begin{align*}
+a_0 = b_0 = 1, \quad a_1 = b_1 = 7, \\
+a_{i+1} = \begin{cases} 2a_{i-1} + 3a_i, & \text{if } \varepsilon_i = 0, \\ 3a_{i-1} + a_i, & \text{if } \varepsilon_i = 1, \end{cases} \quad \text{for each } i = 1, \dots, n - 1, \\
+b_{i+1} = \begin{cases} 2b_{i-1} + 3b_i, & \text{if } \varepsilon_{n-i} = 0, \\ 3b_{i-1} + b_i, & \text{if } \varepsilon_{n-i} = 1, \end{cases} \quad \text{for each } i = 1, \dots, n - 1.
+\end{align*}
+Prove that $a_n = b_n$.
+% Kunci: proof
+
+% === Soal 11 | Topik: kombinatorika | Tipe: fillinblank ===
+(C4) For an integer $m \geq 1$, we consider partitions of a $2m \times 2m$ chessboard into rectangles consisting of cells of the chessboard, in which each of the $2m$ cells along one diagonal forms a separate rectangle of side length $1$. Determine the smallest possible sum of rectangle perimeters in such a partition.
+% Kunci: proof
+
+% === Soal 12 | Topik: kombinatorika | Tipe: fillinblank ===
+(C5) Five identical empty buckets of $2$-liter capacity stand at the vertices of a regular pentagon. Cinderella and her wicked Stepmother go through a sequence of rounds: At the beginning of every round, the Stepmother takes one liter of water from the nearby river and distributes it arbitrarily over the five buckets. Then Cinderella chooses a pair of neighboring buckets, empties them into the river, and puts them back. Then the next round begins. The Stepmother's goal is to make one of these buckets overflow. Cinderella's goal is to prevent this. Can the wicked Stepmother enforce a bucket overflow?
+% Kunci: proof
+
+% === Soal 13 | Topik: kombinatorika | Tipe: fillinblank ===
+(C6) On a $999 \times 999$ board a limp rook can move in the following way: From any square it can move to any of its adjacent squares, i.e. a square having a common side with it, and every move must be a turn, i.e. the directions of any two consecutive moves must be perpendicular. A non-intersecting route of the limp rook consists of a sequence of pairwise different squares that the limp rook can visit in that order by an admissible sequence of moves. Such a non-intersecting route is called cyclic, if the limp rook can, after reaching the last square of the route, move directly to the first square of the route and start over.
+
+How many squares does the longest possible cyclic, non-intersecting route of a limp rook visit?
+% Kunci: proof
+
+% === Soal 14 | Topik: kombinatorika | Tipe: fillinblank ===
+(C7) Variant 1. A grasshopper jumps along the real axis. He starts at point $0$ and makes $2009$ jumps to the right with lengths $1, 2, \dots, 2009$ in an arbitrary order. Let $M$ be a set of $2008$ positive integers less than $1005 \cdot 2009$. Prove that the grasshopper can arrange his jumps in such a way that he never lands on a point from $M$.
+
+Variant 2. Let $n$ be a nonnegative integer. A grasshopper jumps along the real axis. He starts at point $0$ and makes $n + 1$ jumps to the right with pairwise different positive integral lengths $a_1, a_2, \dots, a_{n+1}$ in an arbitrary order. Let $M$ be a set of $n$ positive integers in the interval $(0, s)$, where $s = a_1 + a_2 + \cdots + a_{n+1}$. Prove that the grasshopper can arrange his jumps in such a way that he never lands on a point from $M$.
+% Kunci: proof
+
+% === Soal 15 | Topik: kombinatorika | Tipe: fillinblank ===
+(C8) For any integer $n \geq 2$, we compute the integer $h(n)$ by applying the following procedure to its decimal representation. Let $r$ be the rightmost digit of $n$.
+\begin{itemize}
+\item[(1)] If $r = 0$, then the decimal representation of $h(n)$ results from the decimal representation of $n$ by removing this rightmost digit $0$.
+\item[(2)] If $1 \leq r \leq 9$ we split the decimal representation of $n$ into a maximal right part $R$ that solely consists of digits not less than $r$ and into a left part $L$ that either is empty or ends with a digit strictly smaller than $r$. Then the decimal representation of $h(n)$ consists of the decimal representation of $L$, followed by two copies of the decimal representation of $R - 1$. For instance, for the number $n = 17{,}151{,}345{,}543$, we will have $L = 17{,}151$, $R = 345{,}543$ and $h(n) = 17{,}151{,}345{,}542{,}345{,}542$.
+\end{itemize}
+Prove that, starting with an arbitrary integer $n \geq 2$, iterated application of $h$ produces the integer $1$ after finitely many steps.
+
+\subsubsection*{Geometry}
+% Kunci: proof
+
+% === Soal 16 | Topik: geometri | Tipe: fillinblank ===
+(G1) Let $ABC$ be a triangle with $AB = AC$. The angle bisectors of $A$ and $B$ meet the sides $BC$ and $AC$ in $D$ and $E$, respectively. Let $K$ be the incenter of triangle $ADC$. Suppose that $\angle BEK = 45^\circ$. Find all possible values of $\angle BAC$.
+% Kunci: proof
+
+% === Soal 17 | Topik: geometri | Tipe: fillinblank ===
+(G2) Let $ABC$ be a triangle with circumcenter $O$. The points $P$ and $Q$ are interior points of the sides $CA$ and $AB$, respectively. The circle $k$ passes through the midpoints of the segments $BP$, $CQ$, and $PQ$. Prove that if the line $PQ$ is tangent to circle $k$ then $OP = OQ$.
+% Kunci: proof
+
+% === Soal 18 | Topik: geometri | Tipe: fillinblank ===
+(G3) Let $ABC$ be a triangle. The incircle of $ABC$ touches the sides $AB$ and $AC$ at the points $Z$ and $Y$, respectively. Let $G$ be the point where the lines $BY$ and $CZ$ meet, and let $R$ and $S$ be points such that the two quadrilaterals $BCYR$ and $BCSZ$ are parallelograms. Prove that $GR = GS$.
+% Kunci: proof
+
+% === Soal 19 | Topik: geometri | Tipe: fillinblank ===
+(G4) Given a cyclic quadrilateral $ABCD$, let the diagonals $AC$ and $BD$ meet at $E$ and the lines $AD$ and $BC$ meet at $F$. The midpoints of $AB$ and $CD$ are $G$ and $H$, respectively. Show that $EF$ is tangent at $E$ to the circle through the points $E$, $G$, and $H$.
+% Kunci: proof
+
+% === Soal 20 | Topik: geometri | Tipe: fillinblank ===
+(G5) Let $P$ be a polygon that is convex and symmetric to some point $O$. Prove that for some parallelogram $R$ satisfying $P \subset R$ we have
+\begin{align*}
+\frac{|R|}{|P|} \leq \sqrt{2}
+\end{align*}
+where $|R|$ and $|P|$ denote the area of the sets $R$ and $P$, respectively.
+% Kunci: proof
+
+% === Soal 21 | Topik: geometri | Tipe: fillinblank ===
+(G6) Let the sides $AD$ and $BC$ of the quadrilateral $ABCD$ (such that $AB$ is not parallel to $CD$) intersect at point $P$. Points $O_1$ and $O_2$ are the circumcenters and points $H_1$ and $H_2$ are the orthocenters of triangles $ABP$ and $DCP$, respectively. Denote the midpoints of segments $O_1H_1$ and $O_2H_2$ by $E_1$ and $E_2$, respectively. Prove that the perpendicular from $E_1$ on $CD$, the perpendicular from $E_2$ on $AB$ and the line $H_1H_2$ are concurrent.
+% Kunci: proof
+
+% === Soal 22 | Topik: geometri | Tipe: fillinblank ===
+(G7) Let $ABC$ be a triangle with incenter $I$ and let $X$, $Y$ and $Z$ be the incenters of the triangles $BIC$, $CIA$ and $AIB$, respectively. Let the triangle $XYZ$ be equilateral. Prove that $ABC$ is equilateral too.
+% Kunci: proof
+
+% === Soal 23 | Topik: geometri | Tipe: fillinblank ===
+(G8) Let $ABCD$ be a circumscribed quadrilateral. Let $g$ be a line through $A$ which meets the segment $BC$ in $M$ and the line $CD$ in $N$. Denote by $I_1$, $I_2$, and $I_3$ the incenters of $ABM$, $MNC$, and $NDA$, respectively. Show that the orthocenter of $I_1I_2I_3$ lies on $g$.
+
+\subsubsection*{Number Theory}
+% Kunci: proof
+
+% === Soal 24 | Topik: kombinatorika | Tipe: fillinblank ===
+(N1) A social club has $n$ members. They have the membership numbers $1, 2, \dots, n$, respectively. From time to time members send presents to other members, including items they have already received as presents from other members. In order to avoid the embarrassing situation that a member might receive a present that he or she has sent to other members, the club adds the following rule to its statutes at one of its annual general meetings:
+
+``A member with membership number $a$ is permitted to send a present to a member with membership number $b$ if and only if $a(b - 1)$ is a multiple of $n$.''
+
+Prove that, if each member follows this rule, none will receive a present from another member that he or she has already sent to other members.
+
+Alternative formulation: Let $G$ be a directed graph with $n$ vertices $v_1, v_2, \dots, v_n$, such that there is an edge going from $v_a$ to $v_b$ if and only if $a$ and $b$ are distinct and $a(b - 1)$ is a multiple of $n$. Prove that this graph does not contain a directed cycle.
+% Kunci: proof
+
+% === Soal 25 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N2) A positive integer $N$ is called balanced, if $N = 1$ or if $N$ can be written as a product of an even number of not necessarily distinct primes. Given positive integers $a$ and $b$, consider the polynomial $P$ defined by $P(x) = (x + a)(x + b)$.
+\begin{itemize}
+\item[(a)] Prove that there exist distinct positive integers $a$ and $b$ such that all the numbers $P(1), P(2), \dots, P(50)$ are balanced.
+\item[(b)] Prove that if $P(n)$ is balanced for all positive integers $n$, then $a = b$.
+\end{itemize}
+% Kunci: proof
+
+% === Soal 26 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N3) Let $f$ be a non-constant function from the set of positive integers into the set of positive integers, such that $a - b$ divides $f(a) - f(b)$ for all distinct positive integers $a$, $b$. Prove that there exist infinitely many primes $p$ such that $p$ divides $f(c)$ for some positive integer $c$.
+% Kunci: proof
+
+% === Soal 27 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N4) Find all positive integers $n$ such that there exists a sequence of positive integers $a_1, a_2, \dots, a_n$ satisfying
+\begin{align*}
+a_{k+1} = \frac{a_k^2 + 1}{a_{k-1} + 1} - 1
+\end{align*}
+for every $k$ with $2 \leq k \leq n - 1$.
+% Kunci: proof
+
+% === Soal 28 | Topik: kombinatorika | Tipe: fillinblank ===
+(N5) Let $P(x)$ be a non-constant polynomial with integer coefficients. Prove that there is no function $T$ from the set of integers into the set of integers such that the number of integers $x$ with $T^n(x) = x$ is equal to $P(n)$ for every $n \geq 1$, where $T^n$ denotes the $n$-fold application of $T$.
+% Kunci: proof
+
+% === Soal 29 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N6) Let $k$ be a positive integer. Show that if there exists a sequence $a_0, a_1, \dots$ of integers satisfying the condition
+\begin{align*}
+a_n = \frac{a_{n-1} + n^k}{n} \quad \text{for all } n \geq 1,
+\end{align*}
+then $k - 2$ is divisible by $3$.
+% Kunci: proof
+
+% === Soal 30 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N7) Let $a$ and $b$ be distinct integers greater than $1$. Prove that there exists a positive integer $n$ such that $(a^n - 1)(b^n - 1)$ is not a perfect square.
+% Kunci: proof

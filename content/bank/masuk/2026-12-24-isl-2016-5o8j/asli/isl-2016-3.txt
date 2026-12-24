@@ -1,0 +1,6 @@
+% === Soal 3 | Topik: kombinatorika | Tipe: fillinblank ===
+(A3) Find all integers $n \geq 3$ with the following property: for all real numbers $a_1, a_2, \dots, a_n$ and $b_1, b_2, \dots, b_n$ satisfying $|a_k| + |b_k| = 1$ for $1 \leq k \leq n$, there exist $x_1, x_2, \dots, x_n$, each of which is either $-1$ or $1$, such that
+\begin{align*}
+\left| \sum_{k=1}^n x_ka_k \right| + \left| \sum_{k=1}^n x_kb_k \right| \leq 1.
+\end{align*}
+% Kunci: proof

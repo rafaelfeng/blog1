@@ -1,0 +1,7 @@
+% === Soal 7 | Topik: teori-bilangan | Tipe: fillinblank ===
+(A7) For each integer $k \geq 3$, prove that there exists a unique tuple $(x_1, x_2, \dots, x_k)$ of positive real numbers such that $x_1 \geq x_2 \geq \dots \geq x_k$ and
+\begin{align*}
+\left\lfloor nx_1 + \frac{1}{2} \right\rfloor + \left\lfloor nx_2 + \frac{1}{2} \right\rfloor + \dots + \left\lfloor nx_k + \frac{1}{2} \right\rfloor = n
+\end{align*}
+for every integer $n$. Here $\lfloor z \rfloor$ denotes the greatest integer less than or equal to $z$. For example, $\lfloor -\pi \rfloor = -4$ and $\lfloor 2 \rfloor = \lfloor 2.9 \rfloor = 2$.
+% Kunci: proof

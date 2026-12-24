@@ -1,0 +1,18 @@
+% === Soal 7 | Topik: aljabar | Tipe: fillinblank ===
+(A7) Let $\mathbb{Z}$ be the set of integers. We consider functions $f : \mathbb{Z} \to \mathbb{Z}$ satisfying
+\begin{align*}
+f(f(x + y) + y) = f(f(x) + y)
+\end{align*}
+for all integers $x$ and $y$. For such a function, we say that an integer $v$ is $f$-rare if the set
+\begin{align*}
+X_v = \{x \in \mathbb{Z} : f(x) = v\}
+\end{align*}
+is finite and nonempty.
+
+\begin{itemize}
+\item[(a)] Prove that there exists such a function $f$ for which there is an $f$-rare integer.
+\item[(b)] Prove that no such function $f$ can have more than one $f$-rare integer.
+\end{itemize}
+
+\subsubsection*{Combinatorics}
+% Kunci: proof

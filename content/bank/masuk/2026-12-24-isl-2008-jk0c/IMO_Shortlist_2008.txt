@@ -1,0 +1,189 @@
+% Judul  : IMO Shortlist 2008
+% Bundle : IMO / IMO Shortlist
+% Set ID : imo-shortlist-2008-cpszy1
+% Desk   : IMO Shortlist: kumpulan calon soal International Mathematical Olympiad.
+% Item   : 26
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Tipe: fillinblank ===
+(A1) Find all functions $f : (0, \infty) \to (0, \infty)$ such that
+\begin{align*}
+\frac{f(p)^2 + f(q)^2}{f(r^2) + f(s^2)} = \frac{p^2 + q^2}{r^2 + s^2}
+\end{align*}
+for all $p, q, r, s > 0$ with $pq = rs$.
+% Kunci: proof
+
+% === Soal 2 | Topik: aljabar | Tipe: fillinblank ===
+(A2) (a) Prove the inequality
+\begin{align*}
+\frac{x^2}{(x - 1)^2} + \frac{y^2}{(y - 1)^2} + \frac{z^2}{(z - 1)^2} \geq 1
+\end{align*}
+for real numbers $x, y, z \neq 1$ satisfying the condition $xyz = 1$.
+
+(b) Show that there are infinitely many triples of rational numbers $x$, $y$, $z$ for which this inequality turns into equality.
+% Kunci: proof
+
+% === Soal 3 | Topik: aljabar | Tipe: fillinblank ===
+(A3) Let $S \subseteq \mathbb{R}$ be a set of real numbers. We say that a pair $(f, g)$ of functions from $S$ into $S$ is a Spanish Couple on $S$, if they satisfy the following conditions:
+\begin{itemize}
+\item[(i)] Both functions are strictly increasing, i.e. $f(x) < f(y)$ and $g(x) < g(y)$ for all $x, y \in S$ with $x < y$;
+\item[(ii)] The inequality $f(g(g(x))) < g(f(x))$ holds for all $x \in S$.
+\end{itemize}
+Decide whether there exists a Spanish Couple
+\begin{itemize}
+\item[(a)] on the set $S = \mathbb{N}$ of positive integers;
+\item[(b)] on the set $S = \{a - 1/b : a, b \in \mathbb{N}\}$.
+\end{itemize}
+% Kunci: proof
+
+% === Soal 4 | Topik: aljabar | Tipe: fillinblank ===
+(A4) For an integer $m$, denote by $t(m)$ the unique number in $\{1, 2, 3\}$ such that $m + t(m)$ is a multiple of $3$. A function $f : \mathbb{Z} \to \mathbb{Z}$ satisfies $f(-1) = 0$, $f(0) = 1$, $f(1) = -1$ and
+\begin{align*}
+f(2n + m) = f(2n - t(m)) - f(m) \text{ for all integers } m, n \geq 0 \text{ with } 2n > m.
+\end{align*}
+Prove that $f(3p) \geq 0$ holds for all integers $p \geq 0$.
+% Kunci: proof
+
+% === Soal 5 | Topik: aljabar | Tipe: fillinblank ===
+(A5) Let $a$, $b$, $c$, $d$ be positive real numbers such that
+\begin{align*}
+abcd = 1 \text{ and } a + b + c + d > \frac{a}{b} + \frac{b}{c} + \frac{c}{d} + \frac{d}{a}.
+\end{align*}
+Prove that
+\begin{align*}
+a + b + c + d < \frac{b}{a} + \frac{c}{b} + \frac{d}{c} + \frac{a}{d}.
+\end{align*}
+% Kunci: proof
+
+% === Soal 6 | Topik: aljabar | Tipe: fillinblank ===
+(A6) Let $f : \mathbb{R} \to \mathbb{N}$ be a function which satisfies
+\begin{align*}
+f\left(x + \frac{1}{f(y)}\right) = f\left(y + \frac{1}{f(x)}\right) \text{ for all } x, y \in \mathbb{R}. \tag{1}
+\end{align*}
+Prove that there is a positive integer which is not a value of $f$.
+% Kunci: proof
+
+% === Soal 7 | Topik: aljabar | Tipe: fillinblank ===
+(A7) Prove that for any four positive real numbers $a$, $b$, $c$, $d$ the inequality
+\begin{align*}
+\frac{(a - b)(a - c)}{a + b + c} + \frac{(b - c)(b - d)}{b + c + d} + \frac{(c - d)(c - a)}{c + d + a} + \frac{(d - a)(d - b)}{d + a + b} \geq 0
+\end{align*}
+holds. Determine all cases of equality.
+
+\subsubsection*{Combinatorics}
+% Kunci: proof
+
+% === Soal 8 | Topik: kombinatorika | Tipe: fillinblank ===
+(C1) In the plane we consider rectangles whose sides are parallel to the coordinate axes and have positive length. Such a rectangle will be called a box. Two boxes intersect if they have a common point in their interior or on their boundary.
+
+Find the largest $n$ for which there exist $n$ boxes $B_1, \dots, B_n$ such that $B_i$ and $B_j$ intersect if and only if $i \not\equiv j \pm 1 \pmod n$.
+% Kunci: proof
+
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+(C2) For every positive integer $n$ determine the number of permutations $(a_1, a_2, \dots, a_n)$ of the set $\{1, 2, \dots, n\}$ with the following property:
+\begin{align*}
+2(a_1 + a_2 + \cdots + a_k) \text{ is divisible by } k \quad \text{for } k = 1, 2, \dots, n.
+\end{align*}
+% Kunci: proof
+
+% === Soal 10 | Topik: kombinatorika | Tipe: fillinblank ===
+(C3) In the coordinate plane consider the set $S$ of all points with integer coordinates. For a positive integer $k$, two distinct points $A, B \in S$ will be called $k$-friends if there is a point $C \in S$ such that the area of the triangle $ABC$ is equal to $k$. A set $T \subset S$ will be called a $k$-clique if every two points in $T$ are $k$-friends. Find the least positive integer $k$ for which there exists a $k$-clique with more than $200$ elements.
+% Kunci: proof
+
+% === Soal 11 | Topik: kombinatorika | Tipe: fillinblank ===
+(C4) Let $n$ and $k$ be fixed positive integers of the same parity, $k \geq n$. We are given $2n$ lamps numbered $1$ through $2n$; each of them can be on or off. At the beginning all lamps are off. We consider sequences of $k$ steps. At each step one of the lamps is switched (from off to on or from on to off).
+
+Let $N$ be the number of $k$-step sequences ending in the state: lamps $1, \dots, n$ on, lamps $n+1, \dots, 2n$ off.
+
+Let $M$ be the number of $k$-step sequences leading to the same state and not touching lamps $n+1, \dots, 2n$ at all.
+
+Find the ratio $N/M$.
+% Kunci: proof
+
+% === Soal 12 | Topik: kombinatorika | Tipe: fillinblank ===
+(C5) Let $S = \{x_1, x_2, \dots, x_{k+\ell}\}$ be a $(k + \ell)$-element set of real numbers contained in the interval $[0, 1]$; $k$ and $\ell$ are positive integers. A $k$-element subset $A \subset S$ is called nice if
+\begin{align*}
+\left|\frac{1}{k}\sum_{x_i \in A} x_i - \frac{1}{\ell}\sum_{x_j \in S \setminus A} x_j\right| \leq \frac{k + \ell}{2k\ell}.
+\end{align*}
+Prove that the number of nice subsets is at least $\frac{2}{k + \ell}\binom{k + \ell}{k}$.
+% Kunci: proof
+
+% === Soal 13 | Topik: kombinatorika | Tipe: fillinblank ===
+(C6) For $n \geq 2$, let $S_1, S_2, \dots, S_{2n}$ be $2n$ subsets of $A = \{1, 2, 3, \dots, 2^{n+1}\}$ that satisfy the following property: There do not exist indices $a$ and $b$ with $a < b$ and elements $x, y, z \in A$ with $x < y < z$ such that $y, z \in S_a$ and $x, z \in S_b$. Prove that at least one of the sets $S_1, S_2, \dots, S_{2n}$ contains no more than $4n$ elements.
+
+\subsubsection*{Geometry}
+% Kunci: proof
+
+% === Soal 14 | Topik: geometri | Tipe: fillinblank ===
+(G1) In an acute-angled triangle $ABC$, point $H$ is the orthocentre and $A'$, $B'$, $C'$ are the midpoints of the sides $BC$, $CA$, $AB$, respectively. Consider three circles passing through $H$: $\omega_a$ around $A'$, $\omega_b$ around $B'$ and $\omega_c$ around $C'$. The circle $\omega_a$ intersects the line $BC$ at $A_1$ and $A_2$; $\omega_b$ intersects $CA$ at $B_1$ and $B_2$; $\omega_c$ intersects $AB$ at $C_1$ and $C_2$. Show that the points $A_1, A_2, B_1, B_2, C_1, C_2$ lie on a circle.
+% Kunci: proof
+
+% === Soal 15 | Topik: geometri | Tipe: fillinblank ===
+(G2) Given trapezoid $ABCD$ with parallel sides $AB$ and $CD$, assume that there exist points $E$ on line $BC$ outside segment $BC$, and $F$ inside segment $AD$, such that $\angle DAE = \angle CBF$. Denote by $I$ the point of intersection of $CD$ and $EF$, and by $J$ the point of intersection of $AB$ and $EF$. Let $K$ be the midpoint of segment $EF$; assume it does not lie on line $AB$.
+
+Prove that $I$ belongs to the circumcircle of $ABK$ if and only if $K$ belongs to the circumcircle of $CDJ$.
+% Kunci: proof
+
+% === Soal 16 | Topik: geometri | Tipe: fillinblank ===
+(G3) Let $ABCD$ be a convex quadrilateral and let $P$ and $Q$ be points in $ABCD$ such that $PQDA$ and $QPBC$ are cyclic quadrilaterals. Suppose that there exists a point $E$ on the line segment $PQ$ such that $\angle PAE = \angle QDE$ and $\angle PBE = \angle QCE$. Show that the quadrilateral $ABCD$ is cyclic.
+% Kunci: proof
+
+% === Soal 17 | Topik: geometri | Tipe: fillinblank ===
+(G4) In an acute triangle $ABC$ segments $BE$ and $CF$ are altitudes. Two circles passing through the points $A$ and $F$ are tangent to the line $BC$ at the points $P$ and $Q$ so that $B$ lies between $C$ and $Q$. Prove that the lines $PE$ and $QF$ intersect on the circumcircle of triangle $AEF$.
+% Kunci: proof
+
+% === Soal 18 | Topik: geometri | Tipe: fillinblank ===
+(G5) Let $k$ and $n$ be integers with $0 \leq k \leq n - 2$. Consider a set $\mathcal{L}$ of $n$ lines in the plane such that no two of them are parallel and no three have a common point. Denote by $I$ the set of intersection points of lines in $\mathcal{L}$. Let $O$ be a point in the plane not lying on any line of $\mathcal{L}$.
+
+A point $X \in I$ is colored red if the open line segment $OX$ intersects at most $k$ lines in $\mathcal{L}$. Prove that $I$ contains at least $\frac{1}{2}(k + 1)(k + 2)$ red points.
+% Kunci: proof
+
+% === Soal 19 | Topik: geometri | Tipe: fillinblank ===
+(G6) There is given a convex quadrilateral $ABCD$. Prove that there exists a point $P$ inside the quadrilateral such that
+\begin{align*}
+\angle PAB + \angle PDC = \angle PBC + \angle PAD = \angle PCD + \angle PBA = \angle PDA + \angle PCB = 90^\circ \tag{1}
+\end{align*}
+if and only if the diagonals $AC$ and $BD$ are perpendicular.
+% Kunci: proof
+
+% === Soal 20 | Topik: geometri | Tipe: fillinblank ===
+(G7) Let $ABCD$ be a convex quadrilateral with $AB \neq BC$. Denote by $\omega_1$ and $\omega_2$ the incircles of triangles $ABC$ and $ADC$. Suppose that there exists a circle $\omega$ inscribed in angle $ABC$, tangent to the extensions of line segments $AD$ and $CD$. Prove that the common external tangents of $\omega_1$ and $\omega_2$ intersect on $\omega$.
+
+\subsubsection*{Number Theory}
+% Kunci: proof
+
+% === Soal 21 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N1) Let $n$ be a positive integer and let $p$ be a prime number. Prove that if $a$, $b$, $c$ are integers (not necessarily positive) satisfying the equations
+\begin{align*}
+a^n + pb = b^n + pc = c^n + pa,
+\end{align*}
+then $a = b = c$.
+% Kunci: proof
+
+% === Soal 22 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N2) Let $a_1, a_2, \dots, a_n$ be distinct positive integers, $n \geq 3$. Prove that there exist distinct indices $i$ and $j$ such that $a_i + a_j$ does not divide any of the numbers $3a_1, 3a_2, \dots, 3a_n$.
+% Kunci: proof
+
+% === Soal 23 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N3) Let $a_0, a_1, a_2, \dots$ be a sequence of positive integers such that the greatest common divisor of any two consecutive terms is greater than the preceding term; in symbols, $\gcd(a_i, a_{i+1}) > a_{i-1}$. Prove that $a_n \geq 2^n$ for all $n \geq 0$.
+% Kunci: proof
+
+% === Soal 24 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N4) Let $n$ be a positive integer. Show that the numbers
+\begin{align*}
+\binom{2^n - 1}{0}, \binom{2^n - 1}{1}, \binom{2^n - 1}{2}, \dots, \binom{2^n - 1}{2^{n-1} - 1}
+\end{align*}
+are congruent modulo $2^n$ to $1, 3, 5, \dots, 2^n - 1$ in some order.
+% Kunci: proof
+
+% === Soal 25 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N5) For every $n \in \mathbb{N}$ let $d(n)$ denote the number of (positive) divisors of $n$. Find all functions $f : \mathbb{N} \to \mathbb{N}$ with the following properties:
+\begin{itemize}
+\item[(i)] $d(f(x)) = x$ for all $x \in \mathbb{N}$;
+\item[(ii)] $f(xy)$ divides $(x - 1)^yy^{xy-1}f(x)$ for all $x, y \in \mathbb{N}$.
+\end{itemize}
+% Kunci: proof
+
+% === Soal 26 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N6) Prove that there exist infinitely many positive integers $n$ such that $n^2 + 1$ has a prime divisor greater than $2n + \sqrt{2n}$.
+% Kunci: proof

@@ -1,0 +1,12 @@
+% === Soal 6 | Topik: aljabar | Tipe: fillinblank ===
+(A6) Let $n$ be a positive integer and let $(x_1, \dots, x_n)$, $(y_1, \dots, y_n)$ be two sequences of positive real numbers. Suppose $(z_2, \dots, z_{2n})$ is a sequence of positive real numbers such that
+\begin{align*}
+z_{i+j}^2 \geq x_iy_j \quad \text{for all } 1 \leq i, j \leq n.
+\end{align*}
+Let $M = \max\{z_2, \dots, z_{2n}\}$. Prove that
+\begin{align*}
+\left(\frac{M + z_2 + \cdots + z_{2n}}{2n}\right)^2 \geq \left(\frac{x_1 + \cdots + x_n}{n}\right)\left(\frac{y_1 + \cdots + y_n}{n}\right).
+\end{align*}
+
+\subsubsection*{Combinatorics}
+% Kunci: proof

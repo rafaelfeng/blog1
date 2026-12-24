@@ -1,0 +1,238 @@
+% Judul  : IMO Shortlist 2025
+% Bundle : IMO / IMO Shortlist
+% Set ID : imo-shortlist-2025-bv03ys
+% Desk   : IMO Shortlist: kumpulan calon soal International Mathematical Olympiad.
+% Item   : 31
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Tipe: fillinblank ===
+(A1) Quadratic solitaire is a single-player game. To start the game, the player chooses two distinct nonzero integers $a$ and $b$ and writes the equation $x^2 + ax + b = 0$ on a blackboard. On each turn, if the equation currently written on the blackboard has two distinct nonzero integer solutions $x = u$ and $x = v$, then the player erases the equation and replaces it by one of the equations $x^2 + ux + v = 0$ or $x^2 + vx + u = 0$ of their choosing. Otherwise, the game ends. Determine all initial choices of $a$ and $b$ such that quadratic solitaire can be played forever.
+% Kunci: proof
+
+% === Soal 2 | Topik: kombinatorika | Tipe: fillinblank ===
+(A2) The sunshine cost of a sequence $a_1, a_2, \dots, a_{100}$ of integers is the largest possible value of
+\begin{align*}
+|(a_1 + a_2 + \dots + a_i) - a_j|
+\end{align*}
+as $i$ and $j$ vary over all integers $1, 2, \dots, 100$. Determine the smallest possible sunshine cost over all sequences $a_1, a_2, \dots, a_{100}$ of pairwise distinct integers.
+% Kunci: proof
+
+% === Soal 3 | Topik: kombinatorika | Tipe: fillinblank ===
+(A3) Coral and Joey are playing the inekoalaty game, a two-player game whose rules depend on a positive real number $\lambda$ which is known to both players. On the $n$th turn of the game, the following happens:
+
+\begin{itemize}
+\item If $n$ is odd, Coral chooses a nonnegative real number $x_n$ such that
+\begin{align*}
+x_1 + x_2 + \dots + x_n \leq \lambda n.
+\end{align*}
+\item If $n$ is even, Joey chooses a nonnegative real number $x_n$ such that
+\begin{align*}
+x_1^2 + x_2^2 + \dots + x_n^2 \leq n.
+\end{align*}
+\end{itemize}
+
+All chosen numbers are known to both players. If a player cannot make a move, the game ends and the other player wins. Determine all values of $\lambda$ for which Coral has a winning strategy and all those for which Joey has a winning strategy.
+% Kunci: proof
+
+% === Soal 4 | Topik: teori-bilangan | Tipe: fillinblank ===
+(A4) Let $\mathbb{Z}_{\geq 0}$ be the set of all nonnegative integers. Let $f : \mathbb{Z}_{\geq 0} \to \mathbb{Z}_{\geq 0}$ be an unbounded function such that, if $m$ and $n$ are nonnegative integers satisfying
+\begin{align*}
+f(m + n) = \max\{f(0), f(1), \dots, f(m + n)\},
+\end{align*}
+then
+\begin{align*}
+f(m + n) = f(m) + f(n).
+\end{align*}
+Prove that there exist positive integers $A$, $B$, $C$ and $D$ such that for all nonnegative integers $n$, $f(An + B) = Cn + D$. We say that $f$ is unbounded if for each nonnegative integer $N$, there exists some nonnegative integer $n$ such that $f(n) \geq N$.
+% Kunci: proof
+
+% === Soal 5 | Topik: aljabar | Tipe: fillinblank ===
+(A5) Determine all integers $n \geq 2$ such that the polynomial
+\begin{align*}
+P(x, y, z) = x^n + y^n + z^n - x^{n-2}yz - xy^{n-2}z - xyz^{n-2}
+\end{align*}
+can be written as $P(x, y, z) = Q(x, y, z)R(x, y, z)$, where $Q(x, y, z)$ and $R(x, y, z)$ are nonconstant polynomials with integer coefficients.
+% Kunci: proof
+
+% === Soal 6 | Topik: aljabar | Tipe: fillinblank ===
+(A6) Let $S$ be a set of positive integers, possibly infinite, such that no positive integer greater than $1$ divides all elements of $S$. Determine all non-periodic infinite sequences $a_1, a_2, a_3, \dots$ of positive integers such that, for all positive integers $n$,
+
+\begin{itemize}
+\item $a_n \leq |a_{n+\ell} - \ell|$ for all $\ell$ in $S$, and
+\item $a_n = |a_{n+\ell} - \ell|$ for at least one $\ell$ in $S$.
+\end{itemize}
+
+We say that an infinite sequence $a_1, a_2, a_3, \dots$ is periodic if there exists a positive integer $t$ such that $a_n = a_{n+t}$ for all positive integers $n$.
+% Kunci: proof
+
+% === Soal 7 | Topik: teori-bilangan | Tipe: fillinblank ===
+(A7) For each integer $k \geq 3$, prove that there exists a unique tuple $(x_1, x_2, \dots, x_k)$ of positive real numbers such that $x_1 \geq x_2 \geq \dots \geq x_k$ and
+\begin{align*}
+\left\lfloor nx_1 + \frac{1}{2} \right\rfloor + \left\lfloor nx_2 + \frac{1}{2} \right\rfloor + \dots + \left\lfloor nx_k + \frac{1}{2} \right\rfloor = n
+\end{align*}
+for every integer $n$. Here $\lfloor z \rfloor$ denotes the greatest integer less than or equal to $z$. For example, $\lfloor -\pi \rfloor = -4$ and $\lfloor 2 \rfloor = \lfloor 2.9 \rfloor = 2$.
+% Kunci: proof
+
+% === Soal 8 | Topik: kombinatorika | Tipe: fillinblank ===
+(A8) Tim and Tam play a game. To start the game, Tim writes some nonzero real numbers, not necessarily distinct, on a blackboard. In each round, the following happens:
+
+\begin{itemize}
+\item First, Tam chooses a polynomial $P_k(x) = a_kx^k + a_{k-1}x^{k-1} + \dots + a_1x + a_0$ whose coefficients $a_k, a_{k-1}, \dots, a_1, a_0$ are all of the numbers currently written on the blackboard in some order. (For example, if the numbers on the blackboard are $4$, $-3$, $4$, then $k = 2$ and Tam may choose the polynomial $4x^2 - 3x + 4$ or $-3x^2 + 4x + 4$ but not $4x - 3$ or $-3x^2 - 3x + 4$.)
+\item Then, if the equation $P_k(x) = 0$ has no real solutions, the game is stopped. Otherwise, Tim chooses a real number $r$ such that $P_k(r) = 0$ and writes it on the blackboard, so there is now one more number on the blackboard.
+\end{itemize}
+
+Determine whether Tim can ensure that the game is never stopped, no matter what Tam does.
+
+\subsubsection*{Combinatorics}
+% Kunci: proof
+
+% === Soal 9 | Topik: geometri | Tipe: fillinblank ===
+(C1) Let $n \geq 3$ be an integer, and let $S_n$ be the set of points $(x, y)$ in the plane such that $x$ and $y$ are nonnegative integers and $x + y < n$. A line in the plane is called interesting if it is not parallel to the $x$-axis, the $y$-axis, or the line $x + y = 0$. Determine all nonnegative integers $k$ such that there exist $n$ lines satisfying both of the following:
+
+\begin{itemize}
+\item the union of the $n$ lines contains every point of $S_n$, and
+\item exactly $k$ of the lines are interesting.
+\end{itemize}
+% Kunci: proof
+
+% === Soal 10 | Topik: kombinatorika | Tipe: fillinblank ===
+(C2) There is a row of $n$ paddocks, labelled from left to right with the integers $1$ to $n$, where $n \geq 3$. Skippy the Kangaroo grazes in the paddocks according to the following rule: If Skippy is grazing in paddock $k$, then she makes a sequence of $k$ hops from a paddock to an adjacent paddock. The first of the $k$ hops is always to the right, unless Skippy is in paddock $n$, in which case it is to the left. Each of the following $k - 1$ hops is in the same direction as the previous hop, unless Skippy is in paddock $1$ or $n$. Skippy grazes in the paddock that she is in after the $k$th hop. For example, if $n = 8$ and Skippy is grazing in paddock $3$, then the next four paddocks she grazes in are $6$, $4$, $8$ and $2$, in this order. Skippy continues grazing in this way indefinitely. A paddock is overgrazed if Skippy eventually grazes in it, regardless of the paddock that she starts in. Determine all $n \geq 3$ for which there is exactly one overgrazed paddock.
+% Kunci: proof
+
+% === Soal 11 | Topik: kombinatorika | Tipe: fillinblank ===
+(C3) There are $2025$ white balls and $2025$ black balls arranged in a row. A balanced segment is a contiguous nonempty segment of balls that contains the same number of white balls as black balls. A balanced removal is the operation of selecting a balanced segment $S$, removing all the balls in $S$, and shifting left the balls that were to the right of $S$ so that the remaining balls form a contiguous row. Determine the smallest positive integer $N$ satisfying the following property: for every configuration of balls and for every integer $k$ satisfying $0 \leq k \leq 2025$, there exists a sequence of at most $N$ balanced removals after which there are exactly $2k$ remaining balls.
+% Kunci: proof
+
+% === Soal 12 | Topik: kombinatorika | Tipe: fillinblank ===
+(C4) Bluey is placing lollies on a $1000 \times 1000$ grid. Initially, every cell of the grid is empty. At each step, Bluey chooses a row or column in which the total number of lollies is a multiple of $3$, chooses an empty cell in this row or column, and places a lolly in it. If there is no such row or column, Bluey stops. Determine the maximum number of lollies that Bluey can place.
+% Kunci: proof
+
+% === Soal 13 | Topik: kombinatorika | Tipe: fillinblank ===
+(C5) Let $n$ be a positive integer, and let $(a_1, a_2, \dots, a_n)$ be any $n$-tuple of distinct integers. An inversion is a pair $(i, j)$ of integers satisfying $1 \leq i < j \leq n$ and $a_i > a_j$. An inversion $(i, j)$ is called odd if $j - i$ is odd. Let $A$ be the number of all inversions, and let $B$ be the number of odd inversions.
+
+\begin{itemize}
+\item[(a)] Prove that $A \leq 5B$ for all $n$ and all $n$-tuples $(a_1, a_2, \dots, a_n)$.
+\item[(b)] Prove that there exist an $n$ and an $n$-tuple $(a_1, a_2, \dots, a_n)$ for which $A > 4.99B$.
+\end{itemize}
+% Kunci: proof
+
+% === Soal 14 | Topik: kombinatorika | Tipe: fillinblank ===
+(C6) On a $45 \times 45$ square grid there is an echidna. From any cell, the echidna can move to any other cell that shares a side. The echidna makes a sequence of $2024$ moves, after which it has visited each cell exactly once. Prove that it is possible to write the numbers from $1$ to $2025$, one in each cell, in such a way that:
+
+\begin{itemize}
+\item For any pair of adjacent cells in the same row, the cell containing the larger number was visited earlier.
+\item For any pair of adjacent cells in the same column, the cell containing the larger number was visited later.
+\end{itemize}
+% Kunci: proof
+
+% === Soal 15 | Topik: geometri | Tipe: fillinblank ===
+(C7) Let $P$ be a regular $100$-gon. An Aussie triangulation is formed by dividing $P$ into a set $T$ of non-overlapping triangles such that:
+
+\begin{itemize}
+\item there are exactly $2025$ different points, including the $100$ vertices of $P$, that are a vertex of at least one triangle in $T$, and
+\item no three of these $2025$ points are collinear.
+\end{itemize}
+
+A quokkalateral is a convex quadrilateral that consists of two triangles in $T$ sharing a common side. Two quokkalaterals may share a triangle in $T$. Determine the minimum number of quokkalaterals among all Aussie triangulations.
+% Kunci: proof
+
+% === Soal 16 | Topik: kombinatorika | Tipe: fillinblank ===
+(C8) Consider a $2025 \times 2025$ grid of unit squares. We place on the grid some number of rectangular tiles, possibly of different sizes, such that each side of every tile lies on a grid line and every unit square is covered by at most one tile. Determine the minimum number of tiles we need to place so that each row and each column has exactly one unit square that is not covered by any tile.
+
+\subsubsection*{Geometry}
+% Kunci: proof
+
+% === Soal 17 | Topik: geometri | Tipe: fillinblank ===
+(G1) Let $ABC$ be a triangle such that $\angle A$ is obtuse. Let $D$ and $E$ be points on sides $AB$ and $AC$, respectively, such that $BDEC$ is cyclic. Suppose the circumcircle of triangle $ADE$ intersects side $BC$ at two points $X$ and $Y$, where $B$, $X$, $Y$ and $C$ lie in that order. Let the circumcircles of triangles $BDX$ and $CEY$ be $\Omega$ and $\Gamma$, respectively. Let $P$ be a point such that $PD$ is tangent to $\Omega$ and $PE$ is tangent to $\Gamma$. Let $Q$ be a point such that $QB$ is tangent to $\Omega$ and $QC$ is tangent to $\Gamma$. Prove that points $A$, $P$ and $Q$ are collinear.
+% Kunci: proof
+
+% === Soal 18 | Topik: geometri | Tipe: fillinblank ===
+(G2) Let $ABC$ be an acute-angled triangle. Let $I_B$ and $I_C$ be the excentres of triangle $ABC$ opposite $B$ and $C$, respectively. Let $E$ be a point on line $BA$ such that $\angle EI_BB = 90^{\circ}$. Let $F$ be a point on line $CA$ such that $\angle CI_CF = 90^{\circ}$. Let the circle with centre $I_B$ and radius $I_BE$ intersect the segment $I_BB$ at $X$. Let the circle with centre $I_C$ and radius $I_CF$ intersect the segment $I_CC$ at $Y$. Prove that $BY$ is perpendicular to $CX$. The excentre of a triangle $ABC$ opposite vertex $B$ is the centre of the circle that is tangent to line segment $AC$, to ray $BA$ beyond $A$, and to ray $BC$ beyond $C$. The excentre opposite $C$ is similarly defined.
+% Kunci: proof
+
+% === Soal 19 | Topik: geometri | Tipe: fillinblank ===
+(G3) Let $ABC$ be an acute-angled triangle with $AB < AC$. Let $\Gamma$ be the circumcircle of triangle $ABC$. The perpendicular from $B$ to $AC$ intersects $\Gamma$ again at $D \neq B$. Let $Q$ be the point on $\Gamma$ such that $Q \neq B$ and $AB = AQ$. Lines $BQ$ and $AC$ intersect at $R$. Line $DR$ intersects $\Gamma$ again at $S \neq D$. Segment $BC$ intersects the circumcircle of triangle $QRS$ at $T$. Lines $TQ$ and $RS$ intersect at $X$. Prove that $CX$ is perpendicular to $AB$.
+% Kunci: proof
+
+% === Soal 20 | Topik: geometri | Tipe: fillinblank ===
+(G4) Let $\Omega$ and $\Gamma$ be circles centred at $M$ and $N$, respectively, such that the radius of $\Omega$ is smaller than the radius of $\Gamma$. Suppose circles $\Omega$ and $\Gamma$ intersect at two distinct points $A$ and $B$. Line $MN$ intersects $\Omega$ at $C$ and $\Gamma$ at $D$, such that points $C$, $M$, $N$ and $D$ lie on the line in that order. Let $P$ be the circumcentre of triangle $ACD$. Line $AP$ intersects $\Omega$ again at $E \neq A$. Line $AP$ intersects $\Gamma$ again at $F \neq A$. Let $H$ be the orthocentre of triangle $PMN$. Prove that the line passing through $H$ parallel to $AP$ is tangent to the circumcircle of triangle $BEF$.
+% Kunci: proof
+
+% === Soal 21 | Topik: geometri | Tipe: fillinblank ===
+(G5) Let $ABCD$ be a convex quadrilateral with $\angle ADC > 90^{\circ}$. Suppose that points $X$ and $Y$ lie on diagonal $AC$ such that
+\begin{align*}
+\angle ADX = \angle YDC = 90^{\circ}, \qquad \angle CAD = \angle CBX, \qquad \text{and} \qquad \angle DCA = \angle YBA.
+\end{align*}
+Let $O$ be the circumcentre of triangle $BXY$. Suppose point $R \neq O$ lies on the perpendicular bisector of $AC$ such that lines $OR$ and $AC$ are parallel. Prove that line $RO$ bisects angle $\angle DRB$.
+% Kunci: proof
+
+% === Soal 22 | Topik: geometri | Tipe: fillinblank ===
+(G6) Let $ABC$ be a triangle with $\angle B > \angle A > \angle C$. Let $\Omega$ be the circumcircle of triangle $ABC$. The lines tangent to $\Omega$ at points $B$ and $C$ intersect at $P$. Lines $BP$ and $AC$ intersect at $E$. Lines $CP$ and $AB$ intersect at $F$. Let $D$ be the reflection of point $A$ in line $EF$. The circumcircles of triangles $DEB$ and $DFC$ intersect again at $Q \neq D$. Lines $DP$ and $BC$ intersect at $Z$. Prove that points $A$, $Z$ and $Q$ are collinear.
+% Kunci: proof
+
+% === Soal 23 | Topik: geometri | Tipe: fillinblank ===
+(G7) Let $ABCD$ be a cyclic quadrilateral with circumcircle $\Omega$ such that $CD > BD > BC$. The tangents to $\Omega$ at $B$ and $C$ meet at a point $S$. A line $\ell$ is called coastal if:
+
+\begin{itemize}
+\item $\ell$ does not pass through $A$,
+\item $\ell$ intersects ray $SD$ at a point $X_{\ell}$ beyond $D$, and
+\item there is a circle tangent to line $\ell$, line $X_{\ell}A$, segment $SB$ and segment $SC$.
+\end{itemize}
+
+Prove that there is a circle that is tangent to $\Omega$ and all coastal lines.
+
+\subsubsection*{Number Theory}
+% Kunci: proof
+
+% === Soal 24 | Topik: kombinatorika | Tipe: fillinblank ===
+(N1) Let $n$ and $k$ be positive integers such that $n < k < 2n$. Suppose $a_1, a_2, \dots, a_k$ are positive integers such that $2^{a_1} + 2^{a_2} + \dots + 2^{a_k}$ is divisible by $2^n - 1$. Show that at least three of $a_1, a_2, \dots, a_k$ have the same remainder when divided by $n$.
+% Kunci: proof
+
+% === Soal 25 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N2) In an $n \times n$ board, for each $1 \leq i \leq n$ and $1 \leq j \leq n$, the cell in the $i$th row from the bottom and $j$th column from the left contains $\gcd(i, j)$ leaves. A koala travels from the bottom left corner to the top right corner. At each step, the koala moves up or to the right by a single cell. The koala eats the leaves in each cell it visits, including the bottom left and top right cells. Determine the maximum number of leaves that the koala can eat. Here $\gcd(x, y)$ denotes the greatest common divisor of integers $x$ and $y$.
+% Kunci: proof
+
+% === Soal 26 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N3) An infinite sequence $a_1, a_2, \dots$ consists of positive integers, each of which has at least four positive divisors. For each $n \geq 1$, $a_{n+1}$ is the sum of the three largest proper divisors of $a_n$. Determine all possible values of $a_1$. A proper divisor of a positive integer $N$ is a divisor of $N$ other than $N$.
+% Kunci: proof
+
+% === Soal 27 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N4) Let $\mathbb{Z}_{>0}$ be the set of positive integers. Determine all functions $f : \mathbb{Z}_{>0} \to \mathbb{Z}$ such that for every $n \in \mathbb{Z}_{>0}$, and every positive divisor $d$ of $n$, there exists a positive divisor $e$ of $n$ such that $n$ divides $d + f(e)$.
+% Kunci: proof
+
+% === Soal 28 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N5) The sequence of triples of positive integers $(a_0, b_0, c_0), (a_1, b_1, c_1), \dots, (a_{2025}, b_{2025}, c_{2025})$ satisfies
+\begin{align*}
+(a_{i+1}, b_{i+1}, c_{i+1}) = (a_i + \gcd(b_i, c_i), b_i + \gcd(c_i, a_i), c_i + \gcd(a_i, b_i))
+\end{align*}
+for $0 \leq i \leq 2024$. Determine the smallest possible value of $a_{2025}$. Here $\gcd(x, y)$ denotes the greatest common divisor of integers $x$ and $y$.
+% Kunci: proof
+
+% === Soal 29 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N6) For positive integers $n$ and $k$, let $f_k(n)$ denote the remainder when $n$ is divided by $2^k - 1$. A positive integer $n$ is grouse if
+\begin{align*}
+f_1(n) \leq f_2(n) \leq f_3(n) \leq f_4(n) \leq \dots.
+\end{align*}
+
+\begin{itemize}
+\item[(a)] Prove that there are infinitely many grouse numbers.
+\item[(b)] Prove that there exists a positive integer $M$ such that there are at most $M/2025^{2025}$ grouse numbers less than $M$.
+\end{itemize}
+% Kunci: proof
+
+% === Soal 30 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N7) Let $\mathbb{Z}_{>0}$ denote the set of positive integers. A function $f : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$ is said to be bonza if
+\begin{align*}
+f(a) \text{ divides } b^a - f(b)^{f(a)}
+\end{align*}
+for all positive integers $a$ and $b$. Determine the smallest constant $c$ such that $f(n) \leq cn$ for any bonza function $f$ and any positive integer $n$.
+% Kunci: proof
+
+% === Soal 31 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N8) Prove that there are finitely many prime numbers $p$ such that
+
+\begin{itemize}
+\item $p - 8$ is a perfect square, and
+\item for all odd positive integers $k < \sqrt{p}$, the number $p - k^2$ has at most two distinct prime factors.
+\end{itemize}
+% Kunci: proof

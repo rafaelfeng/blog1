@@ -1,0 +1,7 @@
+% === Soal 26 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N4) For each positive integer $k$, let $t(k)$ be the largest odd divisor of $k$. Determine all positive integers $a$ for which there exists a positive integer $n$ such that all the differences
+\begin{align*}
+t(n + a) - t(n), \quad t(n + a + 1) - t(n + 1), \quad \dots, \quad t(n + 2a - 1) - t(n + a - 1)
+\end{align*}
+are divisible by $4$.
+% Kunci: proof

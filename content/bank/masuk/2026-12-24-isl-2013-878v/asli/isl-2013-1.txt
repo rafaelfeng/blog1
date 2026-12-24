@@ -1,0 +1,7 @@
+% === Soal 1 | Topik: aljabar | Tipe: fillinblank ===
+(A1) Let $n$ be a positive integer and let $a_1, \dots, a_{n-1}$ be arbitrary real numbers. Define the sequences $u_0, \dots, u_n$ and $v_0, \dots, v_n$ inductively by $u_0 = u_1 = v_0 = v_1 = 1$, and
+\begin{align*}
+u_{k+1} = u_k + a_k u_{k-1}, \quad v_{k+1} = v_k + a_{n-k} v_{k-1} \quad \text{for } k = 1, \dots, n - 1.
+\end{align*}
+Prove that $u_n = v_n$.
+% Kunci: proof

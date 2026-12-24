@@ -1,0 +1,232 @@
+% Judul  : IMO Shortlist 2017
+% Bundle : IMO / IMO Shortlist
+% Set ID : imo-shortlist-2017-qatvjr
+% Desk   : IMO Shortlist: kumpulan calon soal International Mathematical Olympiad.
+% Item   : 32
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Tipe: fillinblank ===
+(A1) Let $a_1, a_2, \dots, a_n, k$, and $M$ be positive integers such that
+\begin{align*}
+\frac{1}{a_1} + \frac{1}{a_2} + \dots + \frac{1}{a_n} = k \qquad \text{and} \qquad a_1a_2\dots a_n = M.
+\end{align*}
+If $M > 1$, prove that the polynomial
+\begin{align*}
+P(x) = M(x + 1)^k - (x + a_1)(x + a_2)\dots(x + a_n)
+\end{align*}
+has no positive roots.
+% Kunci: proof
+
+% === Soal 2 | Topik: aljabar | Tipe: fillinblank ===
+(A2) Let $q$ be a real number. Gugu has a napkin with ten distinct real numbers written on it, and he writes the following three lines of real numbers on the blackboard:
+
+\begin{itemize}
+\item In the first line, Gugu writes down every number of the form $a - b$, where $a$ and $b$ are two (not necessarily distinct) numbers on his napkin.
+\item In the second line, Gugu writes down every number of the form $qab$, where $a$ and $b$ are two (not necessarily distinct) numbers from the first line.
+\item In the third line, Gugu writes down every number of the form $a^2 + b^2 - c^2 - d^2$, where $a$, $b$, $c$, $d$ are four (not necessarily distinct) numbers from the first line.
+\end{itemize}
+
+Determine all values of $q$ such that, regardless of the numbers on Gugu's napkin, every number in the second line is also a number in the third line.
+% Kunci: proof
+
+% === Soal 3 | Topik: kombinatorika | Tipe: fillinblank ===
+(A3) Let $S$ be a finite set, and let $A$ be the set of all functions from $S$ to $S$. Let $f$ be an element of $A$, and let $T = f(S)$ be the image of $S$ under $f$. Suppose that $f \circ g \circ f \neq g \circ f \circ g$ for every $g$ in $A$ with $g \neq f$. Show that $f(T) = T$.
+% Kunci: proof
+
+% === Soal 4 | Topik: aljabar | Tipe: fillinblank ===
+(A4) A sequence of real numbers $a_1, a_2, \dots$ satisfies the relation
+\begin{align*}
+a_n = -\max_{i+j=n}(a_i + a_j) \qquad \text{for all } n > 2017.
+\end{align*}
+Prove that this sequence is bounded, i.e., there is a constant $M$ such that $|a_n| \leq M$ for all positive integers $n$.
+% Kunci: proof
+
+% === Soal 5 | Topik: aljabar | Tipe: fillinblank ===
+(A5) An integer $n \geq 3$ is given. We call an $n$-tuple of real numbers $(x_1, x_2, \dots, x_n)$ Shiny if for each permutation $y_1, y_2, \dots, y_n$ of these numbers we have
+\begin{align*}
+\sum_{i=1}^{n-1} y_iy_{i+1} = y_1y_2 + y_2y_3 + y_3y_4 + \dots + y_{n-1}y_n \geq -1.
+\end{align*}
+Find the largest constant $K = K(n)$ such that
+\begin{align*}
+\sum_{1 \leq i < j \leq n} x_ix_j \geq K
+\end{align*}
+holds for every Shiny $n$-tuple $(x_1, x_2, \dots, x_n)$.
+% Kunci: proof
+
+% === Soal 6 | Topik: aljabar | Tipe: fillinblank ===
+(A6) Find all functions $f : \mathbb{R} \to \mathbb{R}$ such that
+\begin{align*}
+f(f(x)f(y)) + f(x + y) = f(xy)
+\end{align*}
+for all $x, y \in \mathbb{R}$.
+% Kunci: proof
+
+% === Soal 7 | Topik: aljabar | Tipe: fillinblank ===
+(A7) Let $a_0, a_1, a_2, \dots$ be a sequence of integers and $b_0, b_1, b_2, \dots$ be a sequence of positive integers such that $a_0 = 0$, $a_1 = 1$, and
+\begin{align*}
+a_{n+1} = \begin{cases} a_nb_n + a_{n-1}, & \text{if } b_{n-1} = 1 \\ a_nb_n - a_{n-1}, & \text{if } b_{n-1} > 1 \end{cases} \qquad \text{for } n = 1, 2, \dots.
+\end{align*}
+Prove that at least one of the two numbers $a_{2017}$ and $a_{2018}$ must be greater than or equal to $2017$.
+% Kunci: proof
+
+% === Soal 8 | Topik: aljabar | Tipe: fillinblank ===
+(A8) Assume that a function $f : \mathbb{R} \to \mathbb{R}$ satisfies the following condition: for every $x, y \in \mathbb{R}$ such that $(f(x) + y)(f(y) + x) > 0$, we have $f(x) + y = f(y) + x$. Prove that $f(x) + y \leq f(y) + x$ whenever $x > y$.
+
+\subsubsection*{Combinatorics}
+% Kunci: proof
+
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+(C1) A rectangle $R$ with odd integer side lengths is divided into small rectangles with integer side lengths. Prove that there is at least one among the small rectangles whose distances from the four sides of $R$ are either all odd or all even.
+% Kunci: proof
+
+% === Soal 10 | Topik: kombinatorika | Tipe: fillinblank ===
+(C2) Let $n$ be a positive integer. Define a chameleon to be any sequence of $3n$ letters, with exactly $n$ occurrences of each of the letters $a$, $b$, and $c$. Define a swap to be the transposition of two adjacent letters in a chameleon. Prove that for any chameleon $X$, there exists a chameleon $Y$ such that $X$ cannot be changed to $Y$ using fewer than $3n^2/2$ swaps.
+% Kunci: proof
+
+% === Soal 11 | Topik: kombinatorika | Tipe: fillinblank ===
+(C3) Sir Alex plays the following game on a row of $9$ cells. Initially, all cells are empty. In each move, Sir Alex is allowed to perform exactly one of the following two operations:
+
+\begin{itemize}
+\item[(1)] Choose any number of the form $2^j$, where $j$ is a non-negative integer, and put it into an empty cell.
+\item[(2)] Choose two (not necessarily adjacent) cells with the same number in them; denote that number by $2^j$. Replace the number in one of the cells with $2^{j+1}$ and erase the number in the other cell.
+\end{itemize}
+
+At the end of the game, one cell contains the number $2^n$, where $n$ is a given positive integer, while the other cells are empty. Determine the maximum number of moves that Sir Alex could have made, in terms of $n$.
+% Kunci: proof
+
+% === Soal 12 | Topik: kombinatorika | Tipe: fillinblank ===
+(C4) Let $N \geq 2$ be an integer. $N(N + 1)$ soccer players, no two of the same height, stand in a row in some order. Coach Ralph wants to remove $N(N - 1)$ people from this row so that in the remaining row of $2N$ players, no one stands between the two tallest ones, no one stands between the third and the fourth tallest ones, $\dots$, and finally no one stands between the two shortest ones. Show that this is always possible.
+% Kunci: proof
+
+% === Soal 13 | Topik: kombinatorika | Tipe: fillinblank ===
+(C5) A hunter and an invisible rabbit play a game in the Euclidean plane. The hunter's starting point $H_0$ coincides with the rabbit's starting point $R_0$. In the $n$th round of the game ($n \geq 1$), the following happens.
+
+\begin{itemize}
+\item[(1)] First the invisible rabbit moves secretly and unobserved from its current point $R_{n-1}$ to some new point $R_n$ with $R_{n-1}R_n = 1$.
+\item[(2)] The hunter has a tracking device (e.g. dog) that returns an approximate position $R'_n$ of the rabbit, so that $R_nR'_n \leq 1$.
+\item[(3)] The hunter then visibly moves from point $H_{n-1}$ to a new point $H_n$ with $H_{n-1}H_n = 1$.
+\end{itemize}
+
+Is there a strategy for the hunter that guarantees that after $10^9$ such rounds the distance between the hunter and the rabbit is below $100$?
+% Kunci: proof
+
+% === Soal 14 | Topik: kombinatorika | Tipe: fillinblank ===
+(C6) Let $n > 1$ be an integer. An $n \times n \times n$ cube is composed of $n^3$ unit cubes. Each unit cube is painted with one color. For each $n \times n \times 1$ box consisting of $n^2$ unit cubes (of any of the three possible orientations), we consider the set of the colors present in that box (each color is listed only once). This way, we get $3n$ sets of colors, split into three groups according to the orientation. It happens that for every set in any group, the same set appears in both of the other groups. Determine, in terms of $n$, the maximal possible number of colors that are present.
+% Kunci: proof
+
+% === Soal 15 | Topik: kombinatorika | Tipe: fillinblank ===
+(C7) For any finite sets $X$ and $Y$ of positive integers, denote by $f_X(k)$ the $k$th smallest positive integer not in $X$, and let
+\begin{align*}
+X \star Y = X \cup \{f_X(y) : y \in Y\}.
+\end{align*}
+Let $A$ be a set of $a > 0$ positive integers, and let $B$ be a set of $b > 0$ positive integers. Prove that if $A \star B = B \star A$, then
+\begin{align*}
+\underbrace{A \star (A \star \dots \star (A \star (A \star A))\dots)}_{\text{$A$ appears $b$ times}} = \underbrace{B \star (B \star \dots \star (B \star (B \star B))\dots)}_{\text{$B$ appears $a$ times}}.
+\end{align*}
+% Kunci: proof
+
+% === Soal 16 | Topik: kombinatorika | Tipe: fillinblank ===
+(C8) Let $n$ be a given positive integer. In the Cartesian plane, each lattice point with nonnegative coordinates initially contains a butterfly, and there are no other butterflies. The neighborhood of a lattice point consists of all lattice points within the axis-aligned $(2n + 1) \times (2n + 1)$ square centered at $c$, apart from $c$ itself. We call a butterfly lonely, crowded, or comfortable, depending on whether the number of butterflies in its neighborhood $N$ is respectively less than, greater than, or equal to half of the number of lattice points in $N$. Every minute, all lonely butterflies fly away simultaneously. This process goes on for as long as there are any lonely butterflies. Assuming that the process eventually stops, determine the number of comfortable butterflies at the final state.
+
+\subsubsection*{Geometry}
+% Kunci: proof
+
+% === Soal 17 | Topik: geometri | Tipe: fillinblank ===
+(G1) Let $ABCDE$ be a convex pentagon such that $AB = BC = CD$, $\angle EAB = \angle BCD$, and $\angle EDC = \angle CBA$. Prove that the perpendicular line from $E$ to $BC$ and the line segments $AC$ and $BD$ are concurrent.
+% Kunci: proof
+
+% === Soal 18 | Topik: geometri | Tipe: fillinblank ===
+(G2) Let $R$ and $S$ be distinct points on circle $\Omega$, and let $t$ denote the tangent line to $\Omega$ at $R$. Point $R_1$ is the reflection of $R$ with respect to $S$. A point $I$ is chosen on the smaller arc $RS$ of $\Omega$ so that the circumcircle $\Gamma$ of triangle $ISR_1$ intersects $t$ at two different points. Denote by $A$ the common point of $\Gamma$ and $t$ that is closest to $R$. Line $AI$ meets $\Omega$ again at $J$. Show that $JR_1$ is tangent to $\Gamma$.
+% Kunci: proof
+
+% === Soal 19 | Topik: geometri | Tipe: fillinblank ===
+(G3) Let $O$ be the circumcenter of an acute scalene triangle $ABC$. Line $OA$ intersects the altitudes of $ABC$ through $B$ and $C$ at $P$ and $Q$, respectively. The altitudes meet at $H$. Prove that the circumcenter of triangle $PQH$ lies on a median of triangle $ABC$.
+% Kunci: proof
+
+% === Soal 20 | Topik: geometri | Tipe: fillinblank ===
+(G4) In triangle $ABC$, let $\omega$ be the excircle opposite $A$. Let $D$, $E$, and $F$ be the points where $\omega$ is tangent to lines $BC$, $CA$, and $AB$, respectively. The circle $AEF$ intersects line $BC$ at $P$ and $Q$. Let $M$ be the midpoint of $AD$. Prove that the circle $MPQ$ is tangent to $\omega$.
+% Kunci: proof
+
+% === Soal 21 | Topik: geometri | Tipe: fillinblank ===
+(G5) Let $ABCC_1B_1A_1$ be a convex hexagon such that $AB = BC$, and suppose that the line segments $AA_1$, $BB_1$, and $CC_1$ have the same perpendicular bisector. Let the diagonals $AC_1$ and $A_1C$ meet at $D$, and denote by $\omega$ the circle $ABC$. Let $\omega$ intersect the circle $A_1BC_1$ again at $E \neq B$. Prove that the lines $BB_1$ and $DE$ intersect on $\omega$.
+% Kunci: proof
+
+% === Soal 22 | Topik: geometri | Tipe: fillinblank ===
+(G6) Let $n \geq 3$ be an integer. Two regular $n$-gons $A$ and $B$ are given in the plane. Prove that the vertices of $A$ that lie inside $B$ or on its boundary are consecutive. (That is, prove that there exists a line separating those vertices of $A$ that lie inside $B$ or on its boundary from the other vertices of $A$.)
+% Kunci: proof
+
+% === Soal 23 | Topik: geometri | Tipe: fillinblank ===
+(G7) A convex quadrilateral $ABCD$ has an inscribed circle with center $I$. Let $I_a$, $I_b$, $I_c$, and $I_d$ be the incenters of the triangles $DAB$, $ABC$, $BCD$, and $CDA$, respectively. Suppose that the common external tangents of the circles $AI_bI_d$ and $CI_bI_d$ meet at $X$, and the common external tangents of the circles $BI_aI_c$ and $DI_aI_c$ meet at $Y$. Prove that $\angle XIY = 90^{\circ}$.
+% Kunci: proof
+
+% === Soal 24 | Topik: geometri | Tipe: fillinblank ===
+(G8) There are $2017$ mutually external circles drawn on a blackboard, such that no two are tangent and no three share a common tangent. A tangent segment is a line segment that is a common tangent to two circles, starting at one tangent point and ending at the other one. Luciano is drawing tangent segments on the blackboard, one at a time, so that no tangent segment intersects any other circles or previously drawn tangent segments. Luciano keeps drawing tangent segments until no more can be drawn. Find all possible numbers of tangent segments when he stops drawing.
+
+\subsubsection*{Number Theory}
+% Kunci: proof
+
+% === Soal 25 | Topik: kombinatorika | Tipe: fillinblank ===
+(N1) The sequence $a_0, a_1, a_2, \dots$ of positive integers satisfies
+\begin{align*}
+a_{n+1} = \begin{cases} \sqrt{a_n}, & \text{if $\sqrt{a_n}$ is an integer} \\ a_n + 3, & \text{otherwise} \end{cases} \qquad \text{for every } n \geq 0.
+\end{align*}
+Determine all values of $a_0 > 1$ for which there is at least one number $a$ such that $a_n = a$ for infinitely many values of $n$.
+% Kunci: proof
+
+% === Soal 26 | Topik: kombinatorika | Tipe: fillinblank ===
+(N2) Let $p \geq 2$ be a prime number. Eduardo and Fernando play the following game making moves alternately: in each move, the current player chooses an index $i$ in the set $\{0, 1, \dots, p-1\}$ that was not chosen before by either of the two players and then chooses an element $a_i$ of the set $\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}$. Eduardo has the first move. The game ends after all the indices $i \in \{0, 1, \dots, p - 1\}$ have been chosen. Then the following number is computed:
+\begin{align*}
+M = a_0 + 10 \cdot a_1 + \dots + 10^{p-1} \cdot a_{p-1} = \sum_{j=0}^{p-1} a_j \cdot 10^j.
+\end{align*}
+The goal of Eduardo is to make the number $M$ divisible by $p$, and the goal of Fernando is to prevent this. Prove that Eduardo has a winning strategy.
+% Kunci: proof
+
+% === Soal 27 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N3) Determine all integers $n \geq 2$ with the following property: for any integers $a_1, a_2, \dots, a_n$ whose sum is not divisible by $n$, there exists an index $1 \leq i \leq n$ such that none of the numbers
+\begin{align*}
+a_i, a_i + a_{i+1}, \dots, a_i + a_{i+1} + \dots + a_{i+n-1}
+\end{align*}
+is divisible by $n$. (We let $a_i = a_{i-n}$ when $i > n$.)
+% Kunci: proof
+
+% === Soal 28 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N4) Call a rational number short if it has finitely many digits in its decimal expansion. For a positive integer $m$, we say that a positive integer $t$ is $m$-tastic if there exists a number $c \in \{1, 2, 3, \dots, 2017\}$ such that $\frac{10^t - 1}{c \cdot m}$ is short, and such that $\frac{10^k - 1}{c \cdot m}$ is not short for any $1 \leq k < t$. Let $S(m)$ be the set of $m$-tastic numbers. Consider $S(m)$ for $m = 1, 2, \dots$. What is the maximum number of elements in $S(m)$?
+% Kunci: proof
+
+% === Soal 29 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N5) Find all pairs $(p, q)$ of prime numbers with $p > q$ for which the number
+\begin{align*}
+\frac{(p + q)^{p+q}(p - q)^{p-q} - 1}{(p + q)^{p-q}(p - q)^{p+q} - 1}
+\end{align*}
+is an integer.
+% Kunci: proof
+
+% === Soal 30 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N6) Find the smallest positive integer $n$, or show that no such $n$ exists, with the following property: there are infinitely many distinct $n$-tuples of positive rational numbers $(a_1, a_2, \dots, a_n)$ such that both
+\begin{align*}
+a_1 + a_2 + \dots + a_n \qquad \text{and} \qquad \frac{1}{a_1} + \frac{1}{a_2} + \dots + \frac{1}{a_n}
+\end{align*}
+are integers.
+% Kunci: proof
+
+% === Soal 31 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N7) Say that an ordered pair $(x, y)$ of integers is an irreducible lattice point if $x$ and $y$ are relatively prime. For any finite set $S$ of irreducible lattice points, show that there is a homogenous polynomial in two variables, $f(x, y)$, with integer coefficients, of degree at least $1$, such that $f(x, y) = 1$ for each $(x, y)$ in the set $S$. Note: A homogenous polynomial of degree $n$ is any nonzero polynomial of the form
+\begin{align*}
+f(x, y) = a_0x^n + a_1x^{n-1}y + a_2x^{n-2}y^2 + \dots + a_{n-1}xy^{n-1} + a_ny^n.
+\end{align*}
+% Kunci: proof
+
+% === Soal 32 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N8) Let $p$ be an odd prime number and $\mathbb{Z}_{>0}$ be the set of positive integers. Suppose that a function $f : \mathbb{Z}_{>0} \times \mathbb{Z}_{>0} \to \{0, 1\}$ satisfies the following properties:
+
+\begin{itemize}
+\item $f(1, 1) = 0$;
+\item $f(a, b) + f(b, a) = 1$ for any pair of relatively prime positive integers $(a, b)$ not both equal to $1$;
+\item $f(a + b, b) = f(a, b)$ for any pair of relatively prime positive integers $(a, b)$.
+\end{itemize}
+
+Prove that
+\begin{align*}
+\sum_{n=1}^{p-1} f(n^2, p) \geq \sqrt{2p} - 2.
+\end{align*}
+% Kunci: proof

@@ -1,0 +1,11 @@
+% === Soal 20 | Topik: geometri | Tipe: fillinblank ===
+(G5) Let $A_1A_2\dots A_n$ be a regular $n$-gon. The points $B_1, \dots, B_{n-1}$ are defined as follows:
+\begin{itemize}
+\item[(i)] If $i = 1$ or $i = n - 1$, then $B_i$ is the midpoint of the side $A_iA_{i+1}$.
+\item[(ii)] If $i \neq 1$, $i \neq n - 1$, and $S$ is the intersection point of $A_1A_{i+1}$ and $A_nA_i$, then $B_i$ is the intersection point of the bisector of the angle $A_iSA_{i+1}$ with $A_iA_{i+1}$.
+\end{itemize}
+Prove the equality
+\begin{align*}
+\angle A_1B_1A_n + \angle A_1B_2A_n + \cdots + \angle A_1B_{n-1}A_n = 180^\circ.
+\end{align*}
+% Kunci: proof

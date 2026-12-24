@@ -1,0 +1,7 @@
+% === Soal 4 | Topik: aljabar | Tipe: fillinblank ===
+(A4) For an integer $m$, denote by $t(m)$ the unique number in $\{1, 2, 3\}$ such that $m + t(m)$ is a multiple of $3$. A function $f : \mathbb{Z} \to \mathbb{Z}$ satisfies $f(-1) = 0$, $f(0) = 1$, $f(1) = -1$ and
+\begin{align*}
+f(2n + m) = f(2n - t(m)) - f(m) \text{ for all integers } m, n \geq 0 \text{ with } 2n > m.
+\end{align*}
+Prove that $f(3p) \geq 0$ holds for all integers $p \geq 0$.
+% Kunci: proof

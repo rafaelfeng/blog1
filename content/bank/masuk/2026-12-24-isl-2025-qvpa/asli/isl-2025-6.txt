@@ -1,0 +1,10 @@
+% === Soal 6 | Topik: aljabar | Tipe: fillinblank ===
+(A6) Let $S$ be a set of positive integers, possibly infinite, such that no positive integer greater than $1$ divides all elements of $S$. Determine all non-periodic infinite sequences $a_1, a_2, a_3, \dots$ of positive integers such that, for all positive integers $n$,
+
+\begin{itemize}
+\item $a_n \leq |a_{n+\ell} - \ell|$ for all $\ell$ in $S$, and
+\item $a_n = |a_{n+\ell} - \ell|$ for at least one $\ell$ in $S$.
+\end{itemize}
+
+We say that an infinite sequence $a_1, a_2, a_3, \dots$ is periodic if there exists a positive integer $t$ such that $a_n = a_{n+t}$ for all positive integers $n$.
+% Kunci: proof

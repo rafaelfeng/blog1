@@ -1,0 +1,6 @@
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+(C1) A $\pm 1$-sequence is a sequence of $2022$ numbers $a_1, \dots, a_{2022}$, each equal to either $+1$ or $-1$. Determine the largest $C$ so that, for any $\pm 1$-sequence, there exists an integer $k$ and indices $1 \leq t_1 < \dots < t_k \leq 2022$ so that $t_{i+1} - t_i \leq 2$ for all $i$, and
+\begin{align*}
+\sum_{i=1}^k a_{t_i} \geq C.
+\end{align*}
+% Kunci: proof

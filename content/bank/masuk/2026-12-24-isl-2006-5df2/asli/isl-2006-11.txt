@@ -1,0 +1,8 @@
+% === Soal 11 | Topik: kombinatorika | Tipe: fillinblank ===
+(C5) An $(n, k)$-tournament is a contest with $n$ players held in $k$ rounds such that:
+\begin{itemize}
+\item[(i)] Each player plays in each round, and every two players meet at most once.
+\item[(ii)] If player $A$ meets player $B$ in round $i$, player $C$ meets player $D$ in round $i$, and player $A$ meets player $C$ in round $j$, then player $B$ meets player $D$ in round $j$.
+\end{itemize}
+Determine all pairs $(n, k)$ for which there exists an $(n, k)$-tournament.
+% Kunci: proof

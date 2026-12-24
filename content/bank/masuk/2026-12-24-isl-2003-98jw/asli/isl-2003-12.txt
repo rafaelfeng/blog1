@@ -1,0 +1,10 @@
+% === Soal 12 | Topik: teori-bilangan | Tipe: fillinblank ===
+(C6) Let $f(k)$ be the number of integers $n$ that satisfy the following conditions:
+\begin{itemize}
+\item[(i)] $0 \leq n < 10^k$, so $n$ has exactly $k$ digits (in decimal notation), with leading zeroes allowed;
+\item[(ii)] the digits of $n$ can be permuted in such a way that they yield an integer divisible by $11$.
+\end{itemize}
+Prove that $f(2m) = 10f(2m - 1)$ for every positive integer $m$.
+
+\subsubsection*{Geometry}
+% Kunci: proof

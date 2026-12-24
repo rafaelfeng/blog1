@@ -1,0 +1,7 @@
+% === Soal 28 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N3) Let $a > 1$ be a positive integer, and let $d > 1$ be a positive integer coprime to $a$. Let $x_1 = 1$ and, for $k \geq 1$, define
+\begin{align*}
+x_{k+1} = \begin{cases} x_k + d & \text{if $a$ doesn't divide $x_k$}, \\ x_k/a & \text{if $a$ divides $x_k$}. \end{cases}
+\end{align*}
+Find the greatest positive integer $n$ for which there exists an index $k$ such that $x_k$ is divisible by $a^n$.
+% Kunci: proof

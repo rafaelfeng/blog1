@@ -1,0 +1,7 @@
+% === Soal 13 | Topik: kombinatorika | Tipe: fillinblank ===
+(C5) Let $m, n \geq 2$ be integers, let $X$ be a set with $n$ elements, and let $X_1, X_2, \dots, X_m$ be pairwise distinct non-empty, not necessary disjoint subsets of $X$. A function $f : X \to \{1, 2, \dots, n + 1\}$ is called nice if there exists an index $k$ such that
+\begin{align*}
+\sum_{x \in X_k} f(x) > \sum_{x \in X_i} f(x) \text{ for all } i \neq k.
+\end{align*}
+Prove that the number of nice functions is at least $n^n$.
+% Kunci: proof

@@ -1,0 +1,16 @@
+% === Soal 3 | Topik: kombinatorika | Tipe: fillinblank ===
+(A3) Coral and Joey are playing the inekoalaty game, a two-player game whose rules depend on a positive real number $\lambda$ which is known to both players. On the $n$th turn of the game, the following happens:
+
+\begin{itemize}
+\item If $n$ is odd, Coral chooses a nonnegative real number $x_n$ such that
+\begin{align*}
+x_1 + x_2 + \dots + x_n \leq \lambda n.
+\end{align*}
+\item If $n$ is even, Joey chooses a nonnegative real number $x_n$ such that
+\begin{align*}
+x_1^2 + x_2^2 + \dots + x_n^2 \leq n.
+\end{align*}
+\end{itemize}
+
+All chosen numbers are known to both players. If a player cannot make a move, the game ends and the other player wins. Determine all values of $\lambda$ for which Coral has a winning strategy and all those for which Joey has a winning strategy.
+% Kunci: proof

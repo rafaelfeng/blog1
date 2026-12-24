@@ -1,0 +1,7 @@
+% === Soal 30 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N7) Let $\mathbb{Z}_{>0}$ denote the set of positive integers. A function $f : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$ is said to be bonza if
+\begin{align*}
+f(a) \text{ divides } b^a - f(b)^{f(a)}
+\end{align*}
+for all positive integers $a$ and $b$. Determine the smallest constant $c$ such that $f(n) \leq cn$ for any bonza function $f$ and any positive integer $n$.
+% Kunci: proof

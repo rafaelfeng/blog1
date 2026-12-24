@@ -1,0 +1,7 @@
+% === Soal 25 | Topik: kombinatorika | Tipe: fillinblank ===
+(N1) The sequence $a_0, a_1, a_2, \dots$ of positive integers satisfies
+\begin{align*}
+a_{n+1} = \begin{cases} \sqrt{a_n}, & \text{if $\sqrt{a_n}$ is an integer} \\ a_n + 3, & \text{otherwise} \end{cases} \qquad \text{for every } n \geq 0.
+\end{align*}
+Determine all values of $a_0 > 1$ for which there is at least one number $a$ such that $a_n = a$ for infinitely many values of $n$.
+% Kunci: proof

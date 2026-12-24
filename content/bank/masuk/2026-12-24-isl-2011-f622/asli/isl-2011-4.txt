@@ -1,0 +1,7 @@
+% === Soal 4 | Topik: teori-bilangan | Tipe: fillinblank ===
+(A4) Determine all pairs $(f, g)$ of functions from the set of positive integers to itself that satisfy
+\begin{align*}
+f^{g(n)+1}(n) + g^{f(n)}(n) = f(n + 1) - g(n + 1) + 1
+\end{align*}
+for every positive integer $n$. Here, $f^k(n)$ means $f(f(\dots f(n)\dots))$ ($k$ times).
+% Kunci: proof

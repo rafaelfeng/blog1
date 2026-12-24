@@ -1,0 +1,11 @@
+% === Soal 26 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N3) The sequence $f(1), f(2), f(3), \dots$ is defined by
+\begin{align*}
+f(n) = \frac{1}{n}\left(\left\lfloor\frac{n}{1}\right\rfloor + \left\lfloor\frac{n}{2}\right\rfloor + \cdots + \left\lfloor\frac{n}{n}\right\rfloor\right),
+\end{align*}
+where $\lfloor x \rfloor$ denotes the integer part of $x$.
+\begin{itemize}
+\item[(a)] Prove that $f(n + 1) > f(n)$ infinitely often.
+\item[(b)] Prove that $f(n + 1) < f(n)$ infinitely often.
+\end{itemize}
+% Kunci: proof

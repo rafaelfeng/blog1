@@ -1,0 +1,7 @@
+% === Soal 20 | Topik: aljabar | Tipe: fillinblank ===
+(N1) Let $m$ be a fixed integer greater than $1$. The sequence $x_0, x_1, x_2, \dots$ is defined as follows:
+\begin{align*}
+x_i = \begin{cases} 2^i, & \text{if } 0 \leq i \leq m - 1; \\ \sum_{j=1}^m x_{i-j}, & \text{if } i \geq m. \end{cases}
+\end{align*}
+Find the greatest $k$ for which the sequence contains $k$ consecutive terms divisible by $m$.
+% Kunci: proof

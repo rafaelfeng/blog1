@@ -1,0 +1,14 @@
+% === Soal 6 | Topik: aljabar | Tipe: fillinblank ===
+(A6) Let $n$ be a fixed integer with $n \geq 2$. We say that two polynomials $P$ and $Q$ with real coefficients are block-similar if for each $i \in \{1, 2, \dots, n\}$ the sequences
+\begin{align*}
+P(2015i), P(2015i - 1), \dots, P(2015i - 2014) \quad \text{and} \quad Q(2015i), Q(2015i - 1), \dots, Q(2015i - 2014)
+\end{align*}
+are permutations of each other.
+
+\begin{itemize}
+\item[(a)] Prove that there exist distinct block-similar polynomials of degree $n + 1$.
+\item[(b)] Prove that there do not exist distinct block-similar polynomials of degree $n$.
+\end{itemize}
+
+\subsubsection*{Combinatorics}
+% Kunci: proof

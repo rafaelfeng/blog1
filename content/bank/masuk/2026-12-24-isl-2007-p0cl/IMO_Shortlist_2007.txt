@@ -1,0 +1,201 @@
+% Judul  : IMO Shortlist 2007
+% Bundle : IMO / IMO Shortlist
+% Set ID : imo-shortlist-2007-1ita2x
+% Desk   : IMO Shortlist: kumpulan calon soal International Mathematical Olympiad.
+% Item   : 30
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Tipe: fillinblank ===
+(A1) Given a sequence $a_1, a_2, \dots, a_n$ of real numbers. For each $i$ ($1 \leq i \leq n$) define
+\begin{align*}
+d_i = \max\{a_j : 1 \leq j \leq i\} - \min\{a_j : i \leq j \leq n\}
+\end{align*}
+and let
+\begin{align*}
+d = \max\{d_i : 1 \leq i \leq n\}.
+\end{align*}
+\begin{itemize}
+\item[(a)] Prove that for arbitrary real numbers $x_1 \leq x_2 \leq \dots \leq x_n$,
+\begin{align*}
+\max\{|x_i - a_i| : 1 \leq i \leq n\} \geq \frac{d}{2}. \tag{1}
+\end{align*}
+\item[(b)] Show that there exists a sequence $x_1 \leq x_2 \leq \dots \leq x_n$ of real numbers such that we have equality in (1).
+\end{itemize}
+% Kunci: proof
+
+% === Soal 2 | Topik: teori-bilangan | Tipe: fillinblank ===
+(A2) Consider those functions $f : \mathbb{N} \to \mathbb{N}$ which satisfy the condition
+\begin{align*}
+f(m + n) \geq f(m) + f(f(n)) - 1 \tag{1}
+\end{align*}
+for all $m, n \in \mathbb{N}$. Find all possible values of $f(2007)$.
+
+($\mathbb{N}$ denotes the set of all positive integers.)
+% Kunci: proof
+
+% === Soal 3 | Topik: aljabar | Tipe: fillinblank ===
+(A3) Let $n$ be a positive integer, and let $x$ and $y$ be positive real numbers such that $x^n + y^n = 1$. Prove that
+\begin{align*}
+\left(\sum_{k=1}^n \frac{1 + x^{2k}}{1 + x^{4k}}\right)\left(\sum_{k=1}^n \frac{1 + y^{2k}}{1 + y^{4k}}\right) < \frac{1}{(1 - x)(1 - y)}.
+\end{align*}
+% Kunci: proof
+
+% === Soal 4 | Topik: aljabar | Tipe: fillinblank ===
+(A4) Find all functions $f : \mathbb{R}^+ \to \mathbb{R}^+$ such that
+\begin{align*}
+f(x + f(y)) = f(x + y) + f(y) \tag{1}
+\end{align*}
+for all $x, y \in \mathbb{R}^+$. (Symbol $\mathbb{R}^+$ denotes the set of all positive real numbers.)
+% Kunci: proof
+
+% === Soal 5 | Topik: aljabar | Tipe: fillinblank ===
+(A5) Let $c > 2$, and let $a(1), a(2), \dots$ be a sequence of nonnegative real numbers such that
+\begin{align*}
+a(m + n) \leq 2a(m) + 2a(n) \text{ for all } m, n \geq 1, \tag{1}
+\end{align*}
+and
+\begin{align*}
+a(2^k) \leq \frac{1}{(k + 1)^c} \text{ for all } k \geq 0. \tag{2}
+\end{align*}
+Prove that the sequence $a(n)$ is bounded.
+% Kunci: proof
+
+% === Soal 6 | Topik: aljabar | Tipe: fillinblank ===
+(A6) Let $a_1, a_2, \dots, a_{100}$ be nonnegative real numbers such that $a_1^2 + a_2^2 + \cdots + a_{100}^2 = 1$. Prove that
+\begin{align*}
+a_1^2a_2 + a_2^2a_3 + \cdots + a_{100}^2a_1 < \frac{12}{25}.
+\end{align*}
+% Kunci: proof
+
+% === Soal 7 | Topik: kombinatorika | Tipe: fillinblank ===
+(A7) Let $n > 1$ be an integer. In the space, consider the set
+\begin{align*}
+S = \{(x, y, z) \mid x, y, z \in \{0, 1, \dots, n\}, x + y + z > 0\}.
+\end{align*}
+Find the smallest number of planes that jointly contain all $(n + 1)^3 - 1$ points of $S$ but none of them passes through the origin.
+
+\subsubsection*{Combinatorics}
+% Kunci: proof
+
+% === Soal 8 | Topik: kombinatorika | Tipe: fillinblank ===
+(C1) Let $n > 1$ be an integer. Find all sequences $a_1, a_2, \dots, a_{n^2+n}$ satisfying the following conditions:
+\begin{itemize}
+\item[(a)] $a_i \in \{0, 1\}$ for all $1 \leq i \leq n^2 + n$;
+\item[(b)] $a_{i+1} + a_{i+2} + \cdots + a_{i+n} < a_{i+n+1} + a_{i+n+2} + \cdots + a_{i+2n}$ for all $0 \leq i \leq n^2 - n$.
+\end{itemize}
+% Kunci: proof
+
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+(C2) A unit square is dissected into $n > 1$ rectangles such that their sides are parallel to the sides of the square. Any line, parallel to a side of the square and intersecting its interior, also intersects the interior of some rectangle. Prove that in this dissection, there exists a rectangle having no point on the boundary of the square.
+% Kunci: proof
+
+% === Soal 10 | Topik: kombinatorika | Tipe: fillinblank ===
+(C3) Find all positive integers $n$, for which the numbers in the set $S = \{1, 2, \dots, n\}$ can be colored red and blue, with the following condition being satisfied: the set $S \times S \times S$ contains exactly $2007$ ordered triples $(x, y, z)$ such that (i) $x$, $y$, $z$ are of the same color and (ii) $x + y + z$ is divisible by $n$.
+% Kunci: proof
+
+% === Soal 11 | Topik: kombinatorika | Tipe: fillinblank ===
+(C4) Let $A_0 = (a_1, \dots, a_n)$ be a finite sequence of real numbers. For each $k \geq 0$, from the sequence $A_k = (x_1, \dots, x_n)$ we construct a new sequence $A_{k+1}$ in the following way.
+\begin{itemize}
+\item[1.] We choose a partition $\{1, \dots, n\} = I \cup J$, where $I$ and $J$ are two disjoint sets, such that the expression
+\begin{align*}
+\sum_{i\in I} x_i - \sum_{j\in J} x_j
+\end{align*}
+attains the smallest possible value. (We allow the sets $I$ or $J$ to be empty; in this case the corresponding sum is $0$.) If there are several such partitions, one is chosen arbitrarily.
+\item[2.] We set $A_{k+1} = (y_1, \dots, y_n)$, where $y_i = x_i + 1$ if $i \in I$, and $y_i = x_i - 1$ if $i \in J$.
+\end{itemize}
+Prove that for some $k$, the sequence $A_k$ contains an element $x$ such that $|x| \geq n/2$.
+% Kunci: proof
+
+% === Soal 12 | Topik: kombinatorika | Tipe: fillinblank ===
+(C5) In the Cartesian coordinate plane define the strip $S_n = \{(x, y) \mid n \leq x < n + 1\}$ for every integer $n$. Assume that each strip $S_n$ is colored either red or blue, and let $a$ and $b$ be two distinct positive integers. Prove that there exists a rectangle with side lengths $a$ and $b$ such that its vertices have the same color.
+% Kunci: proof
+
+% === Soal 13 | Topik: kombinatorika | Tipe: fillinblank ===
+(C6) In a mathematical competition some competitors are friends; friendship is always mutual. Call a group of competitors a clique if each two of them are friends. The number of members in a clique is called its size.
+
+It is known that the largest size of cliques is even. Prove that the competitors can be arranged in two rooms such that the largest size of cliques in one room is the same as the largest size of cliques in the other room.
+% Kunci: proof
+
+% === Soal 14 | Topik: kombinatorika | Tipe: fillinblank ===
+(C7) Let $\alpha < \frac{3 - \sqrt{5}}{2}$ be a positive real number. Prove that there exist positive integers $n$ and $p > \alpha \cdot 2^n$ for which one can select $2p$ pairwise distinct subsets $S_1, \dots, S_p, T_1, \dots, T_p$ of the set $\{1, 2, \dots, n\}$ such that $S_i \cap T_j \neq \emptyset$ for all $1 \leq i, j \leq p$.
+% Kunci: proof
+
+% === Soal 15 | Topik: geometri | Tipe: fillinblank ===
+(C8) Given a convex $n$-gon $P$ in the plane. For every three vertices of $P$, consider the triangle determined by them. Call such a triangle good if all its sides are of unit length.
+
+Prove that there are not more than $\frac{2}{3}n$ good triangles.
+
+\subsubsection*{Geometry}
+% Kunci: proof
+
+% === Soal 16 | Topik: geometri | Tipe: fillinblank ===
+(G1) In triangle $ABC$, the angle bisector at vertex $C$ intersects the circumcircle and the perpendicular bisectors of sides $BC$ and $CA$ at points $R$, $P$, and $Q$, respectively. The midpoints of $BC$ and $CA$ are $S$ and $T$, respectively. Prove that triangles $RQT$ and $RPS$ have the same area.
+% Kunci: proof
+
+% === Soal 17 | Topik: geometri | Tipe: fillinblank ===
+(G2) Given an isosceles triangle $ABC$ with $AB = AC$. The midpoint of side $BC$ is denoted by $M$. Let $X$ be a variable point on the shorter arc $MA$ of the circumcircle of triangle $ABM$. Let $T$ be the point in the angle domain $BMA$, for which $\angle TMX = 90^\circ$ and $TX = BX$. Prove that $\angle MTB - \angle CTM$ does not depend on $X$.
+% Kunci: proof
+
+% === Soal 18 | Topik: geometri | Tipe: fillinblank ===
+(G3) The diagonals of a trapezoid $ABCD$ intersect at point $P$. Point $Q$ lies between the parallel lines $BC$ and $AD$ such that $\angle AQD = \angle CQB$, and line $CD$ separates points $P$ and $Q$. Prove that $\angle BQP = \angle DAQ$.
+% Kunci: proof
+
+% === Soal 19 | Topik: geometri | Tipe: fillinblank ===
+(G4) Consider five points $A$, $B$, $C$, $D$, $E$ such that $ABCD$ is a parallelogram and $BCED$ is a cyclic quadrilateral. Let $\ell$ be a line passing through $A$, and let $\ell$ intersect segment $DC$ and line $BC$ at points $F$ and $G$, respectively. Suppose that $EF = EG = EC$. Prove that $\ell$ is the bisector of angle $DAB$.
+% Kunci: proof
+
+% === Soal 20 | Topik: geometri | Tipe: fillinblank ===
+(G5) Let $ABC$ be a fixed triangle, and let $A_1$, $B_1$, $C_1$ be the midpoints of sides $BC$, $CA$, $AB$, respectively. Let $P$ be a variable point on the circumcircle. Let lines $PA_1$, $PB_1$, $PC_1$ meet the circumcircle again at $A'$, $B'$, $C'$ respectively. Assume that the points $A$, $B$, $C$, $A'$, $B'$, $C'$ are distinct, and lines $AA'$, $BB'$, $CC'$ form a triangle. Prove that the area of this triangle does not depend on $P$.
+% Kunci: proof
+
+% === Soal 21 | Topik: geometri | Tipe: fillinblank ===
+(G6) Determine the smallest positive real number $k$ with the following property.
+
+Let $ABCD$ be a convex quadrilateral, and let points $A_1$, $B_1$, $C_1$ and $D_1$ lie on sides $AB$, $BC$, $CD$ and $DA$, respectively. Consider the areas of triangles $AA_1D_1$, $BB_1A_1$, $CC_1B_1$, and $DD_1C_1$; let $S$ be the sum of the two smallest ones, and let $S_1$ be the area of quadrilateral $A_1B_1C_1D_1$. Then we always have $kS_1 \geq S$.
+% Kunci: proof
+
+% === Soal 22 | Topik: geometri | Tipe: fillinblank ===
+(G7) Given an acute triangle $ABC$ with angles $\alpha$, $\beta$ and $\gamma$ at vertices $A$, $B$ and $C$, respectively, such that $\beta > \gamma$. Point $I$ is the incenter, and $R$ is the circumradius. Point $D$ is the foot of the altitude from vertex $A$. Point $K$ lies on line $AD$ such that $AK = 2R$, and $D$ separates $A$ and $K$. Finally, lines $DI$ and $KI$ meet sides $AC$ and $BC$ at $E$ and $F$, respectively.
+
+Prove that if $IE = IF$ then $\beta \leq 3\gamma$.
+% Kunci: proof
+
+% === Soal 23 | Topik: geometri | Tipe: fillinblank ===
+(G8) Point $P$ lies on side $AB$ of a convex quadrilateral $ABCD$. Let $\omega$ be the incircle of triangle $CPD$, and let $I$ be its incenter. Suppose that $\omega$ is tangent to the incircles of triangles $APD$ and $BPC$ at points $K$ and $L$, respectively. Let lines $AC$ and $BD$ meet at $E$, and let lines $AK$ and $BL$ meet at $F$. Prove that points $E$, $I$, and $F$ are collinear.
+
+\subsubsection*{Number Theory}
+% Kunci: proof
+
+% === Soal 24 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N1) Find all pairs $(k, n)$ of positive integers for which $7^k - 3^n$ divides $k^4 + n^2$.
+% Kunci: proof
+
+% === Soal 25 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N2) Let $b, n > 1$ be integers. Suppose that for each $k > 1$ there exists an integer $a_k$ such that $b - a_k^n$ is divisible by $k$. Prove that $b = A^n$ for some integer $A$.
+% Kunci: proof
+
+% === Soal 26 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N3) Let $X$ be a set of $10\,000$ integers, none of them is divisible by $47$. Prove that there exists a $2007$-element subset $Y$ of $X$ such that $a - b + c - d + e$ is not divisible by $47$ for any $a, b, c, d, e \in Y$.
+% Kunci: proof
+
+% === Soal 27 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N4) For every integer $k \geq 2$, prove that $2^{3k}$ divides the number
+\begin{align*}
+\binom{2^{k+1}}{2^k} - \binom{2^k}{2^{k-1}} \tag{1}
+\end{align*}
+but $2^{3k+1}$ does not.
+% Kunci: proof
+
+% === Soal 28 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N5) Find all surjective functions $f : \mathbb{N} \to \mathbb{N}$ such that for every $m, n \in \mathbb{N}$ and every prime $p$, the number $f(m + n)$ is divisible by $p$ if and only if $f(m) + f(n)$ is divisible by $p$.
+
+($\mathbb{N}$ is the set of all positive integers.)
+% Kunci: proof
+
+% === Soal 29 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N6) Let $k$ be a positive integer. Prove that the number $(4k^2 - 1)^2$ has a positive divisor of the form $8kn - 1$ if and only if $k$ is even.
+% Kunci: proof
+
+% === Soal 30 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N7) For a prime $p$ and a positive integer $n$, denote by $\nu_p(n)$ the exponent of $p$ in the prime factorization of $n!$. Given a positive integer $d$ and a finite set $\{p_1, \dots, p_k\}$ of primes. Show that there are infinitely many positive integers $n$ such that $d \mid \nu_{p_i}(n)$ for all $1 \leq i \leq k$.
+% Kunci: proof

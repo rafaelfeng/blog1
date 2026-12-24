@@ -1,0 +1,12 @@
+% === Soal 16 | Topik: kombinatorika | Tipe: fillinblank ===
+(C8) Determine the largest $N$ for which there exists a table $T$ of integers with $N$ rows and $100$ columns that has the following properties:
+
+\begin{itemize}
+\item[(i)] Every row contains the numbers $1, 2, \dots, 100$ in some order.
+\item[(ii)] For any two distinct rows $r$ and $s$, there is a column $c$ such that $|T(r, c) - T(s, c)| \geq 2$.
+\end{itemize}
+
+Here $T(r, c)$ means the number at the intersection of the row $r$ and the column $c$.
+
+\subsubsection*{Geometry}
+% Kunci: proof

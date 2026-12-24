@@ -1,0 +1,205 @@
+% Judul  : IMO Shortlist 2004
+% Bundle : IMO / IMO Shortlist
+% Set ID : imo-shortlist-2004-s6tzi8
+% Desk   : IMO Shortlist: kumpulan calon soal International Mathematical Olympiad.
+% Item   : 30
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Tipe: fillinblank ===
+(A1) Let $n \geq 3$ be an integer and $t_1, t_2, \dots, t_n$ positive real numbers such that
+\begin{align*}
+n^2 + 1 > (t_1 + t_2 + \cdots + t_n)\left(\frac{1}{t_1} + \frac{1}{t_2} + \cdots + \frac{1}{t_n}\right).
+\end{align*}
+Show that $t_i$, $t_j$, $t_k$ are the side lengths of a triangle for all $i$, $j$, $k$ with $1 \leq i < j < k \leq n$.
+% Kunci: proof
+
+% === Soal 2 | Topik: aljabar | Tipe: fillinblank ===
+(A2) An infinite sequence $a_0, a_1, a_2, \dots$ of real numbers satisfies the condition
+\begin{align*}
+a_n = |a_{n+1} - a_{n+2}| \text{ for every } n \geq 0
+\end{align*}
+with $a_0$ and $a_1$ positive and distinct. Can this sequence be bounded?
+% Kunci: proof
+
+% === Soal 3 | Topik: aljabar | Tipe: fillinblank ===
+(A3) Does there exist a function $s : \mathbb{Q} \to \{-1, 1\}$ such that if $x$ and $y$ are distinct rational numbers satisfying $xy = 1$ or $x + y \in \{0, 1\}$, then $s(x)s(y) = -1$? Justify your answer.
+% Kunci: proof
+
+% === Soal 4 | Topik: aljabar | Tipe: fillinblank ===
+(A4) Find all polynomials $P(x)$ with real coefficients that satisfy the equality
+\begin{align*}
+P(a - b) + P(b - c) + P(c - a) = 2P(a + b + c)
+\end{align*}
+for all triples $a$, $b$, $c$ of real numbers such that $ab + bc + ca = 0$.
+% Kunci: proof
+
+% === Soal 5 | Topik: aljabar | Tipe: fillinblank ===
+(A5) Let $a, b, c > 0$ and $ab + bc + ca = 1$. Prove the inequality
+\begin{align*}
+\sqrt[3]{\frac{1}{a} + 6b} + \sqrt[3]{\frac{1}{b} + 6c} + \sqrt[3]{\frac{1}{c} + 6a} \leq \frac{1}{abc}.
+\end{align*}
+% Kunci: proof
+
+% === Soal 6 | Topik: aljabar | Tipe: fillinblank ===
+(A6) Find all functions $f : \mathbb{R} \to \mathbb{R}$ satisfying the equation
+\begin{align*}
+f(x^2 + y^2) + 2f(xy) = (f(x + y))^2 \text{ for all } x, y \in \mathbb{R}.
+\end{align*}
+% Kunci: proof
+
+% === Soal 7 | Topik: aljabar | Tipe: fillinblank ===
+(A7) Let $a_1, a_2, \dots, a_n$ be positive real numbers, $n > 1$. Denote by $g_n$ their geometric mean, and by $A_1, A_2, \dots, A_n$ the sequence of arithmetic means defined by $A_k = \frac{a_1 + a_2 + \cdots + a_k}{k}$, $k = 1, 2, \dots, n$. Let $G_n$ be the geometric mean of $A_1, A_2, \dots, A_n$. Prove the inequality
+\begin{align*}
+n\sqrt[n]{\frac{G_n}{A_n}} + \frac{g_n}{G_n} \leq n + 1
+\end{align*}
+and establish the cases of equality.
+
+\subsubsection*{Combinatorics}
+% Kunci: proof
+
+% === Soal 8 | Topik: kombinatorika | Tipe: fillinblank ===
+(C1) There are $10001$ students at a university. Some students join together to form several clubs (a student may belong to different clubs). Some clubs join together to form several societies (a club may belong to different societies). There are a total of $k$ societies. Suppose that the following conditions hold:
+\begin{itemize}
+\item[(i)] Each pair of students are in exactly one club.
+\item[(ii)] For each student and each society, the student is in exactly one club of the society.
+\item[(iii)] Each club has an odd number of students. In addition, a club with $2m + 1$ students ($m$ is a positive integer) is in exactly $m$ societies.
+\end{itemize}
+Find all possible values of $k$.
+% Kunci: proof
+
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+(C2) Let $n$ and $k$ be positive integers. There are given $n$ circles in the plane. Every two of them intersect at two distinct points, and all points of intersection they determine are distinct. Each intersection point must be colored with one of $n$ distinct colors so that each color is used at least once, and exactly $k$ distinct colors occur on each circle. Find all values of $n \geq 2$ and $k$ for which such a coloring is possible.
+% Kunci: proof
+
+% === Soal 10 | Topik: kombinatorika | Tipe: fillinblank ===
+(C3) The following operation is allowed on a finite graph: Choose an arbitrary cycle of length $4$ (if there is any), choose an arbitrary edge in that cycle, and delete it from the graph. For a fixed integer $n \geq 4$, find the least number of edges of a graph that can be obtained by repeated applications of this operation from the complete graph on $n$ vertices (where each pair of vertices are joined by an edge).
+% Kunci: proof
+
+% === Soal 11 | Topik: kombinatorika | Tipe: fillinblank ===
+(C4) Consider a matrix of size $n \times n$ whose entries are real numbers of absolute value not exceeding $1$, and the sum of all entries is $0$. Let $n$ be an even positive integer. Determine the least number $C$ such that every such matrix necessarily has a row or a column with the sum of its entries not exceeding $C$ in absolute value.
+% Kunci: proof
+
+% === Soal 12 | Topik: kombinatorika | Tipe: fillinblank ===
+(C5) Let $N$ be a positive integer. Two players $A$ and $B$, taking turns, write numbers from the set $\{1, \dots, N\}$ on a blackboard. $A$ begins the game by writing $1$ on his first move. Then, if a player has written $n$ on a certain move, his adversary is allowed to write $n + 1$ or $2n$ (provided the number he writes does not exceed $N$). The player who writes $N$ wins. We say that $N$ is of type $A$ or of type $B$ according as $A$ or $B$ has a winning strategy.
+\begin{itemize}
+\item[(a)] Determine whether $N = 2004$ is of type $A$ or of type $B$.
+\item[(b)] Find the least $N > 2004$ whose type is different from that of $2004$.
+\end{itemize}
+% Kunci: proof
+
+% === Soal 13 | Topik: kombinatorika | Tipe: fillinblank ===
+(C6) For an $n \times n$ matrix $A$, let $X_i$ be the set of entries in row $i$, and $Y_j$ the set of entries in column $j$, $1 \leq i, j \leq n$. We say that $A$ is golden if $X_1, \dots, X_n, Y_1, \dots, Y_n$ are distinct sets. Find the least integer $n$ such that there exists a $2004 \times 2004$ golden matrix with entries in the set $\{1, 2, \dots, n\}$.
+% Kunci: proof
+
+% === Soal 14 | Topik: kombinatorika | Tipe: fillinblank ===
+(C7) Determine all $m \times n$ rectangles that can be covered with hooks made up of $6$ unit squares, as in the figure:
+
+% \begin{tikzpicture}[scale=0.5]
+% \draw (0,0) grid (3,-1);
+% \draw (0,-1) grid (1,-3);
+% \draw (2,-1) grid (3,-2);
+% \end{tikzpicture}
+
+Rotations and reflections of hooks are allowed. The rectangle must be covered without gaps and overlaps. No part of a hook may cover area outside the rectangle.
+% images: /uploads/diagrams/2e0cf3df4776c1d8a88d3372e93ca837.png
+% Kunci: proof
+
+% === Soal 15 | Topik: kombinatorika | Tipe: fillinblank ===
+(C8) For a finite graph $G$, let $f(G)$ be the number of triangles and $g(G)$ the number of tetrahedra formed by edges of $G$. Find the least constant $c$ such that
+\begin{align*}
+g(G)^3 \leq c \cdot f(G)^4 \text{ for every graph } G.
+\end{align*}
+
+\subsubsection*{Geometry}
+% Kunci: proof
+
+% === Soal 16 | Topik: geometri | Tipe: fillinblank ===
+(G1) Let $ABC$ be an acute-angled triangle with $AB \neq AC$. The circle with diameter $BC$ intersects the sides $AB$ and $AC$ at $M$ and $N$, respectively. Denote by $O$ the midpoint of $BC$. The bisectors of the angles $BAC$ and $MON$ intersect at $R$. Prove that the circumcircles of the triangles $BMR$ and $CNR$ have a common point lying on the line segment $BC$.
+% Kunci: proof
+
+% === Soal 17 | Topik: geometri | Tipe: fillinblank ===
+(G2) The circle $\Gamma$ and the line $\ell$ do not intersect. Let $AB$ be the diameter of $\Gamma$ perpendicular to $\ell$, with $B$ closer to $\ell$ than $A$. An arbitrary point $C \neq A, B$ is chosen on $\Gamma$. The line $AC$ intersects $\ell$ at $D$. The line $DE$ is tangent to $\Gamma$ at $E$, with $B$ and $E$ on the same side of $AC$. Let $BE$ intersect $\ell$ at $F$, and let $AF$ intersect $\Gamma$ at $G \neq A$. Prove that the reflection of $G$ in $AB$ lies on the line $CF$.
+% Kunci: proof
+
+% === Soal 18 | Topik: geometri | Tipe: fillinblank ===
+(G3) Let $O$ be the circumcenter of an acute-angled triangle $ABC$ with $\angle B < \angle C$. The line $AO$ meets the side $BC$ at $D$. The circumcenters of the triangles $ABD$ and $ACD$ are $E$ and $F$, respectively. Extend the sides $BA$ and $CA$ beyond $A$, and choose on the respective extension points $G$ and $H$ such that $AG = AC$ and $AH = AB$. Prove that the quadrilateral $EFGH$ is a rectangle if and only if $\angle ACB - \angle ABC = 60^\circ$.
+% Kunci: proof
+
+% === Soal 19 | Topik: geometri | Tipe: fillinblank ===
+(G4) In a convex quadrilateral $ABCD$ the diagonal $BD$ does not bisect the angles $ABC$ and $CDA$. The point $P$ lies inside $ABCD$ and satisfies
+\begin{align*}
+\angle PBC = \angle DBA \text{ and } \angle PDC = \angle BDA.
+\end{align*}
+Prove that $ABCD$ is a cyclic quadrilateral if and only if $AP = CP$.
+% Kunci: proof
+
+% === Soal 20 | Topik: geometri | Tipe: fillinblank ===
+(G5) Let $A_1A_2\dots A_n$ be a regular $n$-gon. The points $B_1, \dots, B_{n-1}$ are defined as follows:
+\begin{itemize}
+\item[(i)] If $i = 1$ or $i = n - 1$, then $B_i$ is the midpoint of the side $A_iA_{i+1}$.
+\item[(ii)] If $i \neq 1$, $i \neq n - 1$, and $S$ is the intersection point of $A_1A_{i+1}$ and $A_nA_i$, then $B_i$ is the intersection point of the bisector of the angle $A_iSA_{i+1}$ with $A_iA_{i+1}$.
+\end{itemize}
+Prove the equality
+\begin{align*}
+\angle A_1B_1A_n + \angle A_1B_2A_n + \cdots + \angle A_1B_{n-1}A_n = 180^\circ.
+\end{align*}
+% Kunci: proof
+
+% === Soal 21 | Topik: geometri | Tipe: fillinblank ===
+(G6) Let $P$ be a convex polygon. Prove that there is a convex hexagon that is contained in $P$ and that occupies at least $75$ percent of the area of $P$.
+% Kunci: proof
+
+% === Soal 22 | Topik: geometri | Tipe: fillinblank ===
+(G7) For a given triangle $ABC$, let $X$ be a variable point on the line $BC$ such that $C$ lies between $B$ and $X$ and the incircles of the triangles $ABX$ and $ACX$ intersect at two distinct points $P$ and $Q$. Prove that the line $PQ$ passes through a point independent of $X$.
+% Kunci: proof
+
+% === Soal 23 | Topik: geometri | Tipe: fillinblank ===
+(G8) A cyclic quadrilateral $ABCD$ is given. The lines $AD$ and $BC$ intersect at $E$, with $C$ between $B$ and $E$; the diagonals $AC$ and $BD$ intersect at $F$. Let $M$ be the midpoint of the side $CD$, and let $N \neq M$ be a point on the circumcircle of the triangle $ABM$ such that $AN/BN = AM/BM$. Prove that the points $E$, $F$, and $N$ are collinear.
+
+\subsubsection*{Number Theory}
+% Kunci: proof
+
+% === Soal 24 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N1) Let $\tau(n)$ denote the number of positive divisors of the positive integer $n$. Prove that there exist infinitely many positive integers $a$ such that the equation
+\begin{align*}
+\tau(an) = n
+\end{align*}
+does not have a positive integer solution $n$.
+% Kunci: proof
+
+% === Soal 25 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N2) The function $\psi$ from the set $\mathbb{N}$ of positive integers into itself is defined by the equality
+\begin{align*}
+\psi(n) = \sum_{k=1}^n (k, n), \quad n \in \mathbb{N},
+\end{align*}
+where $(k, n)$ denotes the greatest common divisor of $k$ and $n$.
+\begin{itemize}
+\item[(a)] Prove that $\psi(mn) = \psi(m)\psi(n)$ for every two relatively prime $m, n \in \mathbb{N}$.
+\item[(b)] Prove that for each $a \in \mathbb{N}$ the equation $\psi(x) = ax$ has a solution.
+\item[(c)] Find all $a \in \mathbb{N}$ such that the equation $\psi(x) = ax$ has a unique solution.
+\end{itemize}
+% Kunci: proof
+
+% === Soal 26 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N3) A function $f$ from the set of positive integers $\mathbb{N}$ into itself is such that for all $m, n \in \mathbb{N}$ the number $(m^2 + n)^2$ is divisible by $f^2(m) + f(n)$. Prove that $f(n) = n$ for each $n \in \mathbb{N}$.
+% Kunci: proof
+
+% === Soal 27 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N4) Let $k$ be a fixed integer greater than $1$, and let $m = 4k^2 - 5$. Show that there exist positive integers $a$ and $b$ such that the sequence $(x_n)$ defined by
+\begin{align*}
+x_0 = a, \quad x_1 = b, \quad x_{n+2} = x_{n+1} + x_n \quad \text{for } n = 0, 1, 2, \dots
+\end{align*}
+has all of its terms relatively prime to $m$.
+% Kunci: proof
+
+% === Soal 28 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N5) We call a positive integer alternate if its decimal digits are alternately odd and even. Find all positive integers $n$ such that $n$ has an alternate multiple.
+% Kunci: proof
+
+% === Soal 29 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N6) Given an integer $n > 1$, denote by $P_n$ the product of all positive integers $x$ less than $n$ and such that $n$ divides $x^2 - 1$. For each $n > 1$, find the remainder of $P_n$ on division by $n$.
+% Kunci: proof
+
+% === Soal 30 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N7) Let $p$ be an odd prime and $n$ a positive integer. In the coordinate plane, eight distinct points with integer coordinates lie on a circle with diameter of length $p^n$. Prove that there exists a triangle with vertices at three of the given points such that the squares of its side lengths are integers divisible by $p^{n+1}$.
+% Kunci: proof

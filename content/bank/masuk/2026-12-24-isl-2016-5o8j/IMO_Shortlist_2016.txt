@@ -1,0 +1,221 @@
+% Judul  : IMO Shortlist 2016
+% Bundle : IMO / IMO Shortlist
+% Set ID : imo-shortlist-2016-pmqgqj
+% Desk   : IMO Shortlist: kumpulan calon soal International Mathematical Olympiad.
+% Item   : 32
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Tipe: fillinblank ===
+(A1) Let $a$, $b$ and $c$ be positive real numbers such that $\min\{ab, bc, ca\} \geq 1$. Prove that
+\begin{align*}
+\sqrt[3]{(a^2 + 1)(b^2 + 1)(c^2 + 1)} \leq \left(\frac{a+b+c}{3}\right)^2 + 1.
+\end{align*}
+% Kunci: proof
+
+% === Soal 2 | Topik: kombinatorika | Tipe: fillinblank ===
+(A2) Find the smallest real constant $C$ such that for any positive real numbers $a_1, a_2, a_3, a_4$ and $a_5$ (not necessarily distinct), one can always choose distinct subscripts $i, j, k$ and $l$ such that
+\begin{align*}
+\left| \frac{a_i}{a_j} - \frac{a_k}{a_l} \right| \leq C.
+\end{align*}
+% Kunci: proof
+
+% === Soal 3 | Topik: kombinatorika | Tipe: fillinblank ===
+(A3) Find all integers $n \geq 3$ with the following property: for all real numbers $a_1, a_2, \dots, a_n$ and $b_1, b_2, \dots, b_n$ satisfying $|a_k| + |b_k| = 1$ for $1 \leq k \leq n$, there exist $x_1, x_2, \dots, x_n$, each of which is either $-1$ or $1$, such that
+\begin{align*}
+\left| \sum_{k=1}^n x_ka_k \right| + \left| \sum_{k=1}^n x_kb_k \right| \leq 1.
+\end{align*}
+% Kunci: proof
+
+% === Soal 4 | Topik: aljabar | Tipe: fillinblank ===
+(A4) Denote by $\mathbb{R}^+$ the set of all positive real numbers. Find all functions $f : \mathbb{R}^+ \to \mathbb{R}^+$ such that
+\begin{align*}
+xf(x^2)f(f(y)) + f(yf(x)) = f(xy)(f(f(x^2)) + f(f(y^2)))
+\end{align*}
+for all positive real numbers $x$ and $y$.
+% Kunci: proof
+
+% === Soal 5 | Topik: teori-bilangan | Tipe: fillinblank ===
+(A5)
+
+\begin{itemize}
+\item[(a)] Prove that for every positive integer $n$, there exists a fraction $\frac{a}{b}$ where $a$ and $b$ are integers satisfying $0 < b \leq \sqrt{n} + 1$ and $\sqrt{n} \leq \frac{a}{b} \leq \sqrt{n} + 1$.
+\item[(b)] Prove that there are infinitely many positive integers $n$ such that there is no fraction $\frac{a}{b}$ where $a$ and $b$ are integers satisfying $0 < b \leq \sqrt{n}$ and $\sqrt{n} \leq \frac{a}{b} \leq \sqrt{n} + 1$.
+\end{itemize}
+% Kunci: proof
+
+% === Soal 6 | Topik: aljabar | Tipe: fillinblank ===
+(A6) The equation
+\begin{align*}
+(x - 1)(x - 2)\cdots(x - 2016) = (x - 1)(x - 2)\cdots(x - 2016)
+\end{align*}
+is written on the board. One tries to erase some linear factors from both sides so that each side still has at least one factor, and the resulting equation has no real roots. Find the least number of linear factors one needs to erase to achieve this.
+% Kunci: proof
+
+% === Soal 7 | Topik: aljabar | Tipe: fillinblank ===
+(A7) Denote by $\mathbb{R}$ the set of all real numbers. Find all functions $f : \mathbb{R} \to \mathbb{R}$ such that $f(0) \neq 0$ and
+\begin{align*}
+f(x + y)^2 = 2f(x)f(y) + \max\{f(x^2) + f(y^2), f(x^2 + y^2)\}
+\end{align*}
+for all real numbers $x$ and $y$.
+% Kunci: proof
+
+% === Soal 8 | Topik: aljabar | Tipe: fillinblank ===
+(A8) Determine the largest real number $a$ such that for all $n \geq 1$ and for all real numbers $x_0, x_1, \dots, x_n$ satisfying $0 = x_0 < x_1 < x_2 < \dots < x_n$, we have
+\begin{align*}
+\frac{1}{x_1 - x_0} + \frac{1}{x_2 - x_1} + \dots + \frac{1}{x_n - x_{n-1}} \geq a\left(\frac{2}{x_1} + \frac{3}{x_2} + \dots + \frac{n+1}{x_n}\right).
+\end{align*}
+
+\subsubsection*{Combinatorics}
+% Kunci: proof
+
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+(C1) The leader of an IMO team chooses positive integers $n$ and $k$ with $n > k$, and announces them to the deputy leader and a contestant. The leader then secretly tells the deputy leader an $n$-digit binary string, and the deputy leader writes down all $n$-digit binary strings which differ from the leader's in exactly $k$ positions. (For example, if $n = 3$ and $k = 1$, and if the leader chooses $101$, the deputy leader would write down $001$, $111$ and $100$.) The contestant is allowed to look at the strings written by the deputy leader and guess the leader's string. What is the minimum number of guesses (in terms of $n$ and $k$) needed to guarantee the correct answer?
+% Kunci: proof
+
+% === Soal 10 | Topik: teori-bilangan | Tipe: fillinblank ===
+(C2) Find all positive integers $n$ for which all positive divisors of $n$ can be put into the cells of a rectangular table under the following constraints:
+
+\begin{itemize}
+\item each cell contains a distinct divisor;
+\item the sums of all rows are equal; and
+\item the sums of all columns are equal.
+\end{itemize}
+% Kunci: proof
+
+% === Soal 11 | Topik: kombinatorika | Tipe: fillinblank ===
+(C3) Let $n$ be a positive integer relatively prime to $6$. We paint the vertices of a regular $n$-gon with three colours so that there is an odd number of vertices of each colour. Show that there exists an isosceles triangle whose three vertices are of different colours.
+% Kunci: proof
+
+% === Soal 12 | Topik: kombinatorika | Tipe: fillinblank ===
+(C4) Find all positive integers $n$ for which we can fill in the entries of an $n \times n$ table with the following properties:
+
+\begin{itemize}
+\item each entry can be one of $I$, $M$ and $O$;
+\item in each row and each column, the letters $I$, $M$ and $O$ occur the same number of times; and
+\item in any diagonal whose number of entries is a multiple of three, the letters $I$, $M$ and $O$ occur the same number of times.
+\end{itemize}
+% Kunci: proof
+
+% === Soal 13 | Topik: geometri | Tipe: fillinblank ===
+(C5) Let $n \geq 3$ be a positive integer. Find the maximum number of diagonals of a regular $n$-gon one can select, so that any two of them do not intersect in the interior or they are perpendicular to each other.
+% Kunci: proof
+
+% === Soal 14 | Topik: kombinatorika | Tipe: fillinblank ===
+(C6) There are $n \geq 3$ islands in a city. Initially, the ferry company offers some routes between some pairs of islands so that it is impossible to divide the islands into two groups such that no two islands in different groups are connected by a ferry route. After each year, the ferry company will close a ferry route between some two islands $X$ and $Y$. At the same time, in order to maintain its service, the company will open new routes according to the following rule: for any island which is connected by a ferry route to exactly one of $X$ and $Y$, a new route between this island and the other of $X$ and $Y$ is added. Suppose at any moment, if we partition all islands into two nonempty groups in any way, then it is known that the ferry company will close a certain route connecting two islands from the two groups after some years. Prove that after some years there will be an island which is connected to all other islands by ferry routes.
+% Kunci: proof
+
+% === Soal 15 | Topik: kombinatorika | Tipe: fillinblank ===
+(C7) Let $n \geq 2$ be an integer. In the plane, there are $n$ segments given in such a way that any two segments have an intersection point in the interior, and no three segments intersect at a single point. Jeff places a snail at one of the endpoints of each of the segments and claps his hands $n - 1$ times. Each time when he claps his hands, all the snails move along their own segments and stay at the next intersection points until the next clap. Since there are $n - 1$ intersection points on each segment, all snails will reach the furthest intersection points from their starting points after $n - 1$ claps.
+
+\begin{itemize}
+\item[(a)] Prove that if $n$ is odd then Jeff can always place the snails so that no two of them ever occupy the same intersection point.
+\item[(b)] Prove that if $n$ is even then there must be a moment when some two snails occupy the same intersection point no matter how Jeff places the snails.
+\end{itemize}
+% Kunci: proof
+
+% === Soal 16 | Topik: kombinatorika | Tipe: fillinblank ===
+(C8) Let $n$ be a positive integer. Determine the smallest positive integer $k$ with the following property: it is possible to mark $k$ cells on a $2n \times 2n$ board so that there exists a unique partition of the board into $1 \times 2$ and $2 \times 1$ dominoes, none of which contains two marked cells.
+
+\subsubsection*{Geometry}
+% Kunci: proof
+
+% === Soal 17 | Topik: geometri | Tipe: fillinblank ===
+(G1) In a convex pentagon $ABCDE$, let $F$ be a point on $AC$ such that $\angle FBC = 90^{\circ}$. Suppose triangles $ABF$, $ACD$ and $ADE$ are similar isosceles triangles with
+\begin{align*}
+\angle FAB = \angle FBA = \angle DAC = \angle DCA = \angle EAD = \angle EDA.
+\end{align*}
+Let $M$ be the midpoint of $CF$. Point $X$ is chosen such that $AMXE$ is a parallelogram. Show that $BD$, $EM$ and $FX$ are concurrent.
+% Kunci: proof
+
+% === Soal 18 | Topik: geometri | Tipe: fillinblank ===
+(G2) Let $ABC$ be a triangle with circumcircle $\Gamma$ and incentre $I$. Let $M$ be the midpoint of side $BC$. Denote by $D$ the foot of perpendicular from $I$ to side $BC$. The line through $I$ perpendicular to $AI$ meets sides $AB$ and $AC$ at $F$ and $E$ respectively. Suppose the circumcircle of triangle $AEF$ intersects $\Gamma$ at a point $X$ other than $A$. Prove that lines $XD$ and $AM$ meet on $\Gamma$.
+% Kunci: proof
+
+% === Soal 19 | Topik: geometri | Tipe: fillinblank ===
+(G3) Let $B = (-1, 0)$ and $C = (1, 0)$ be fixed points on the coordinate plane. A nonempty, bounded subset $S$ of the plane is said to be nice if
+
+\begin{itemize}
+\item[(i)] there is a point $T$ in $S$ such that for every point $Q$ in $S$, the segment $TQ$ lies entirely in $S$; and
+\item[(ii)] for any triangle $P_1P_2P_3$, there exists a unique point $A$ in $S$ and a permutation $\sigma$ of the indices $\{1, 2, 3\}$ for which triangles $ABC$ and $P_{\sigma(1)}P_{\sigma(2)}P_{\sigma(3)}$ are similar.
+\end{itemize}
+
+Prove that there exist two distinct nice subsets $S$ and $S'$ of the set $\{(x, y) : x \geq 0, y \geq 0\}$ such that if $A \in S$ and $A' \in S'$ are the unique choices of points in (ii), then the product $BA \cdot BA'$ is a constant independent of the triangle $P_1P_2P_3$.
+% Kunci: proof
+
+% === Soal 20 | Topik: geometri | Tipe: fillinblank ===
+(G4) Let $ABC$ be a triangle with $AB = AC \neq BC$ and let $I$ be its incentre. The line $BI$ meets $AC$ at $D$, and the line through $D$ perpendicular to $AC$ meets $AI$ at $E$. Prove that the reflection of $I$ in $AC$ lies on the circumcircle of triangle $BDE$.
+% Kunci: proof
+
+% === Soal 21 | Topik: geometri | Tipe: fillinblank ===
+(G5) Let $D$ be the foot of perpendicular from $A$ to the Euler line (the line passing through the circumcentre and the orthocentre) of an acute scalene triangle $ABC$. A circle $\omega$ with centre $S$ passes through $A$ and $D$, and it intersects sides $AB$ and $AC$ at $X$ and $Y$ respectively. Let $P$ be the foot of altitude from $A$ to $BC$, and let $M$ be the midpoint of $BC$. Prove that the circumcentre of triangle $XSY$ is equidistant from $P$ and $M$.
+% Kunci: proof
+
+% === Soal 22 | Topik: geometri | Tipe: fillinblank ===
+(G6) Let $ABCD$ be a convex quadrilateral with $\angle ABC = \angle ADC < 90^{\circ}$. The internal angle bisectors of $\angle ABC$ and $\angle ADC$ meet $AC$ at $E$ and $F$ respectively, and meet each other at point $P$. Let $M$ be the midpoint of $AC$ and let $\omega$ be the circumcircle of triangle $BPD$. Segments $BM$ and $DM$ intersect $\omega$ again at $X$ and $Y$ respectively. Denote by $Q$ the intersection point of lines $XE$ and $YF$. Prove that $PQ \perp AC$.
+% Kunci: proof
+
+% === Soal 23 | Topik: geometri | Tipe: fillinblank ===
+(G7) Let $I$ be the incentre of a non-equilateral triangle $ABC$, $I_A$ be the $A$-excentre, $I_A'$ be the reflection of $I_A$ in $BC$, and $l_A$ be the reflection of line $AI_AA'$ in $AI$. Define points $I_B$, $I_B'$ and line $l_B$ analogously. Let $P$ be the intersection point of $l_A$ and $l_B$.
+
+\begin{itemize}
+\item[(a)] Prove that $P$ lies on line $OI$ where $O$ is the circumcentre of triangle $ABC$.
+\item[(b)] Let one of the tangents from $P$ to the incircle of triangle $ABC$ meet the circumcircle at points $X$ and $Y$. Show that $\angle XIY = 120^{\circ}$.
+\end{itemize}
+% Kunci: proof
+
+% === Soal 24 | Topik: geometri | Tipe: fillinblank ===
+(G8) Let $A_1$, $B_1$ and $C_1$ be points on sides $BC$, $CA$ and $AB$ of an acute triangle $ABC$ respectively, such that $AA_1$, $BB_1$ and $CC_1$ are the internal angle bisectors of triangle $ABC$. Let $I$ be the incentre of triangle $ABC$, and $H$ be the orthocentre of triangle $A_1B_1C_1$. Show that
+\begin{align*}
+AH + BH + CH \geq AI + BI + CI.
+\end{align*}
+
+\subsubsection*{Number Theory}
+% Kunci: proof
+
+% === Soal 25 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N1) For any positive integer $k$, denote the sum of digits of $k$ in its decimal representation by $S(k)$. Find all polynomials $P(x)$ with integer coefficients such that for any positive integer $n \geq 2016$, the integer $P(n)$ is positive and
+\begin{align*}
+S(P(n)) = P(S(n)).
+\end{align*}
+% Kunci: proof
+
+% === Soal 26 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N2) Let $\tau(n)$ be the number of positive divisors of $n$. Let $\tau_1(n)$ be the number of positive divisors of $n$ which have remainders $1$ when divided by $3$. Find all possible integral values of the fraction $\frac{\tau(10n)}{\tau_1(10n)}$.
+% Kunci: proof
+
+% === Soal 27 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N3) Define $P(n) = n^2 + n + 1$. For any positive integers $a$ and $b$, the set
+\begin{align*}
+\{P(a), P(a + 1), P(a + 2), \dots, P(a + b)\}
+\end{align*}
+is said to be fragrant if none of its elements is relatively prime to the product of the other elements. Determine the smallest size of a fragrant set.
+% Kunci: proof
+
+% === Soal 28 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N4) Let $n$, $m$, $k$ and $l$ be positive integers with $n \neq 1$ such that $n^k + mn^l + 1$ divides $n^{k+l} - 1$. Prove that
+
+\begin{itemize}
+\item $m = 1$ and $l = 2k$; or
+\item $l \mid k$ and $m = \frac{n^{k-l} - 1}{n^l - 1}$.
+\end{itemize}
+% Kunci: proof
+
+% === Soal 29 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N5) Let $a$ be a positive integer which is not a square number. Denote by $A$ the set of all positive integers $k$ such that
+\begin{align*}
+k = \frac{x^2 - a}{x^2 - y^2} \tag{1}
+\end{align*}
+for some integers $x$ and $y$ with $x > \sqrt{a}$. Denote by $B$ the set of all positive integers $k$ such that (1) is satisfied for some integers $x$ and $y$ with $0 \leq x < \sqrt{a}$. Prove that $A = B$.
+% Kunci: proof
+
+% === Soal 30 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N6) Denote by $\mathbb{N}$ the set of all positive integers. Find all functions $f : \mathbb{N} \to \mathbb{N}$ such that for all positive integers $m$ and $n$, the integer $f(m) + f(n) - mn$ is nonzero and divides $mf(m) + nf(n)$.
+% Kunci: proof
+
+% === Soal 31 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N7) Let $n$ be an odd positive integer. In the Cartesian plane, a cyclic polygon $P$ with area $S$ is chosen. All its vertices have integral coordinates, and all squares of its side lengths are divisible by $n$. Prove that $2S$ is an integer divisible by $n$.
+% Kunci: proof
+
+% === Soal 32 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N8) Find all polynomials $P(x)$ of odd degree $d$ and with integer coefficients satisfying the following property: for each positive integer $n$, there exist $n$ positive integers $x_1, x_2, \dots, x_n$ such that $\frac{1}{2} < \frac{P(x_i)}{P(x_j)} < 2$ and $\frac{P(x_i)}{P(x_j)}$ is the $d$-th power of a rational number for every pair of indices $i$ and $j$ with $1 \leq i, j \leq n$.
+% Kunci: proof

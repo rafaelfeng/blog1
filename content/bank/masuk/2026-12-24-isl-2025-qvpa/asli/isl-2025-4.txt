@@ -1,0 +1,11 @@
+% === Soal 4 | Topik: teori-bilangan | Tipe: fillinblank ===
+(A4) Let $\mathbb{Z}_{\geq 0}$ be the set of all nonnegative integers. Let $f : \mathbb{Z}_{\geq 0} \to \mathbb{Z}_{\geq 0}$ be an unbounded function such that, if $m$ and $n$ are nonnegative integers satisfying
+\begin{align*}
+f(m + n) = \max\{f(0), f(1), \dots, f(m + n)\},
+\end{align*}
+then
+\begin{align*}
+f(m + n) = f(m) + f(n).
+\end{align*}
+Prove that there exist positive integers $A$, $B$, $C$ and $D$ such that for all nonnegative integers $n$, $f(An + B) = Cn + D$. We say that $f$ is unbounded if for each nonnegative integer $N$, there exists some nonnegative integer $n$ such that $f(n) \geq N$.
+% Kunci: proof

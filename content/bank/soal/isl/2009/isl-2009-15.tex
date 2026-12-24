@@ -1,0 +1,27 @@
+% ---
+% id: isl-2009-15
+% status: tinjau
+% sumber:
+%   label: ISL 2009/15
+%   kompetisi: ISL
+%   tahun: 2009
+%   jenjang: SMA
+%   nomor: '15'
+%   negara: Internasional
+%   bidang: ko
+%   atribusi: ISL 2009
+%   asal: masuk/2026-12-24-isl-2009-63y5/IMO_Shortlist_2009.txt
+%   ditambahkan: '2026-12-24'
+% klasifikasi:
+%   bahasa: en
+% jawaban: proof
+% asli: content/bank/masuk/2026-12-24-isl-2009-63y5/asli/isl-2009-15.txt
+% ---
+\begin{problem}
+(C8) For any integer $n \ge 2$, we compute the integer $h(n)$ by applying the following procedure to its decimal representation. Let $r$ be the rightmost digit of $n$.
+\begin{itemize}
+\item[(1)] If $r = 0$, then the decimal representation of $h(n)$ results from the decimal representation of $n$ by removing this rightmost digit $0$.
+\item[(2)] If $1 \le r \le 9$ we split the decimal representation of $n$ into a maximal right part $R$ that solely consists of digits not less than $r$ and into a left part $L$ that either is empty or ends with a digit strictly smaller than $r$. Then the decimal representation of $h(n)$ consists of the decimal representation of $L$, followed by two copies of the decimal representation of $R - 1$. For instance, for the number $n = 17{,}151{,}345{,}543$, we will have $L = 17{,}151$, $R = 345{,}543$ and $h(n) = 17{,}151{,}345{,}542{,}345{,}542$.
+\end{itemize}
+Prove that, starting with an arbitrary integer $n \ge 2$, iterated application of $h$ produces the integer $1$ after finitely many steps.
+\end{problem}

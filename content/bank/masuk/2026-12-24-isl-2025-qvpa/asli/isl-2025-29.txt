@@ -1,0 +1,11 @@
+% === Soal 29 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N6) For positive integers $n$ and $k$, let $f_k(n)$ denote the remainder when $n$ is divided by $2^k - 1$. A positive integer $n$ is grouse if
+\begin{align*}
+f_1(n) \leq f_2(n) \leq f_3(n) \leq f_4(n) \leq \dots.
+\end{align*}
+
+\begin{itemize}
+\item[(a)] Prove that there are infinitely many grouse numbers.
+\item[(b)] Prove that there exists a positive integer $M$ such that there are at most $M/2025^{2025}$ grouse numbers less than $M$.
+\end{itemize}
+% Kunci: proof

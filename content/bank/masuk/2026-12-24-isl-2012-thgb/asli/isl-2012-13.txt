@@ -1,0 +1,7 @@
+% === Soal 13 | Topik: kombinatorika | Tipe: fillinblank ===
+(C6) Let $k$ and $n$ be fixed positive integers. In the liar's guessing game, Amy chooses integers $x$ and $N$ with $1 \leq x \leq N$. She tells Ben what $N$ is, but not what $x$ is. Ben may then repeatedly ask Amy whether $x \in S$ for arbitrary sets $S$ of integers. Amy will always answer with yes or no, but she might lie. The only restriction is that she can lie at most $k$ times in a row. After he has asked as many questions as he wants, Ben must specify a set of at most $n$ positive integers. If $x$ is in this set he wins; otherwise, he loses. Prove that:
+\begin{itemize}
+\item[a)] If $n \geq 2^k$ then Ben can always win.
+\item[b)] For sufficiently large $k$ there exist $n \geq 1.99^k$ such that Ben cannot guarantee a win.
+\end{itemize}
+% Kunci: proof

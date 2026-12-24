@@ -1,0 +1,11 @@
+% === Soal 6 | Topik: aljabar | Tipe: fillinblank ===
+(A6) Let $a_0, a_1, a_2, \dots$ be an infinite strictly increasing sequence of positive integers such that for each $n \geq 1$ we have
+\begin{align*}
+a_n \in \left\{ \frac{a_{n-1} + a_{n+1}}{2}, \sqrt{a_{n-1} \cdot a_{n+1}} \right\}.
+\end{align*}
+Let $b_1, b_2, \dots$ be an infinite sequence of letters defined as
+\begin{align*}
+b_n = \begin{cases} A, & \text{if $a_n = \frac{1}{2}(a_{n-1} + a_{n+1})$;} \\ G, & \text{otherwise.} \end{cases}
+\end{align*}
+Prove that there exist positive integers $n_0$ and $d$ such that for all $n \geq n_0$ we have $b_{n+d} = b_n$.
+% Kunci: proof

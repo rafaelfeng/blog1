@@ -1,0 +1,152 @@
+% Judul  : IMO Shortlist 2005
+% Bundle : IMO / IMO Shortlist
+% Set ID : imo-shortlist-2005-yljcws
+% Desk   : IMO Shortlist: kumpulan calon soal International Mathematical Olympiad.
+% Item   : 27
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Tipe: fillinblank ===
+(A1) Find all monic polynomials $p(x)$ with integer coefficients of degree two for which there exists a polynomial $q(x)$ with integer coefficients such that $p(x)q(x)$ is a polynomial having all coefficients $\pm 1$.
+% Kunci: proof
+
+% === Soal 2 | Topik: aljabar | Tipe: fillinblank ===
+(A2) Let $\mathbb{R}^+$ denote the set of positive real numbers. Determine all functions $f : \mathbb{R}^+ \to \mathbb{R}^+$ such that
+\begin{align*}
+f(x)f(y) = 2f(x + yf(x))
+\end{align*}
+for all positive real numbers $x$ and $y$.
+% Kunci: proof
+
+% === Soal 3 | Topik: aljabar | Tipe: fillinblank ===
+(A3) Four real numbers $p$, $q$, $r$, $s$ satisfy
+\begin{align*}
+p + q + r + s = 9 \text{ and } p^2 + q^2 + r^2 + s^2 = 21.
+\end{align*}
+Prove that $ab - cd \geq 2$ holds for some permutation $(a, b, c, d)$ of $(p, q, r, s)$.
+% Kunci: proof
+
+% === Soal 4 | Topik: aljabar | Tipe: fillinblank ===
+(A4) Find all functions $f : \mathbb{R} \to \mathbb{R}$ satisfying the equation
+\begin{align*}
+f(x + y) + f(x)f(y) = f(xy) + 2xy + 1
+\end{align*}
+for all real $x$ and $y$.
+% Kunci: proof
+
+% === Soal 5 | Topik: aljabar | Tipe: fillinblank ===
+(A5) Let $x$, $y$ and $z$ be positive real numbers such that $xyz \geq 1$. Prove that
+\begin{align*}
+\frac{x^5 - x^2}{x^5 + y^2 + z^2} + \frac{y^5 - y^2}{y^5 + z^2 + x^2} + \frac{z^5 - z^2}{z^5 + x^2 + y^2} \geq 0.
+\end{align*}
+
+\subsubsection*{Combinatorics}
+% Kunci: proof
+
+% === Soal 6 | Topik: kombinatorika | Tipe: fillinblank ===
+(C1) A house has an even number of lamps distributed among its rooms in such a way that there are at least three lamps in every room. Each lamp shares a switch with exactly one other lamp, not necessarily from the same room. Each change in the switch shared by two lamps changes their states simultaneously. Prove that for every initial state of the lamps there exists a sequence of changes in some of the switches at the end of which each room contains lamps which are on as well as lamps which are off.
+% Kunci: proof
+
+% === Soal 7 | Topik: kombinatorika | Tipe: fillinblank ===
+(C2) Let $k$ be a fixed positive integer. A company has a special method to sell sombreros. Each customer can convince two persons to buy a sombrero after he/she buys one; convincing someone already convinced does not count. Each of these new customers can convince two others and so on. If each one of the two customers convinced by someone makes at least $k$ persons buy sombreros (directly or indirectly), then that someone wins a free instructional video. Prove that if $n$ persons bought sombreros, then at most $n/(k + 2)$ of them got videos.
+% Kunci: proof
+
+% === Soal 8 | Topik: kombinatorika | Tipe: fillinblank ===
+(C3) In an $m \times n$ rectangular board of $mn$ unit squares, adjacent squares are ones with a common edge, and a path is a sequence of squares in which any two consecutive squares are adjacent. Each square of the board can be colored black or white. Let $N$ denote the number of colorings of the board such that there exists at least one black path from the left edge of the board to its right edge, and let $M$ denote the number of colorings in which there exist at least two non-intersecting black paths from the left edge to the right edge. Prove that $N^2 \geq 2^{mn}M$.
+% Kunci: proof
+
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+(C4) Let $n \geq 3$ be a given positive integer. We wish to label each side and each diagonal of a regular $n$-gon $P_1\dots P_n$ with a positive integer less than or equal to $r$ so that:
+\begin{itemize}
+\item[(i)] every integer between $1$ and $r$ occurs as a label;
+\item[(ii)] in each triangle $P_iP_jP_k$ two of the labels are equal and greater than the third.
+\end{itemize}
+Given these conditions:
+\begin{itemize}
+\item[(a)] Determine the largest positive integer $r$ for which this can be done.
+\item[(b)] For that value of $r$, how many such labellings are there?
+\end{itemize}
+% Kunci: proof
+
+% === Soal 10 | Topik: kombinatorika | Tipe: fillinblank ===
+(C5) There are $n$ markers, each with one side white and the other side black, aligned in a row so that their white sides are up. In each step, if possible, we choose a marker with the white side up (but not one of outermost markers), remove it and reverse the closest marker to the left and the closest marker to the right of it. Prove that one can achieve the state with only two markers remaining if and only if $n - 1$ is not divisible by $3$.
+% Kunci: proof
+
+% === Soal 11 | Topik: kombinatorika | Tipe: fillinblank ===
+(C6) In a mathematical competition $6$ problems were posed to the contestants. Each pair of problems was solved by more than $2/5$ of the contestants. Nobody solved all $6$ problems. Show that there were at least $2$ contestants who each solved exactly $5$ problems.
+% Kunci: proof
+
+% === Soal 12 | Topik: kombinatorika | Tipe: fillinblank ===
+(C7) Let $n \geq 1$ be a given integer, and let $a_1, \dots, a_n$ be a sequence of integers such that $n$ divides the sum $a_1 + \cdots + a_n$. Show that there exist permutations $\sigma$ and $\tau$ of $1, 2, \dots, n$ such that $\sigma(i) + \tau(i) \equiv a_i \pmod n$ for all $i = 1, \dots, n$.
+% Kunci: proof
+
+% === Soal 13 | Topik: kombinatorika | Tipe: fillinblank ===
+(C8) Let $M$ be a convex $n$-gon, $n \geq 4$. Some $n - 3$ of its diagonals are colored green and some other $n - 3$ diagonals are colored red, so that no two diagonals of the same color meet inside $M$. Find the maximum possible number of intersection points of green and red diagonals inside $M$.
+
+\subsubsection*{Geometry}
+% Kunci: proof
+
+% === Soal 14 | Topik: geometri | Tipe: fillinblank ===
+(G1) In a triangle $ABC$ satisfying $AB + BC = 3AC$ the incircle has center $I$ and touches the sides $AB$ and $BC$ at $D$ and $E$, respectively. Let $K$ and $L$ be the symmetric points of $D$ and $E$ with respect to $I$. Prove that the quadrilateral $ACKL$ is cyclic.
+% Kunci: proof
+
+% === Soal 15 | Topik: geometri | Tipe: fillinblank ===
+(G2) Six points are chosen on the sides of an equilateral triangle $ABC$: $A_1$, $A_2$ on $BC$; $B_1$, $B_2$ on $CA$; $C_1$, $C_2$ on $AB$. These points are vertices of a convex hexagon $A_1A_2B_1B_2C_1C_2$ with equal side lengths. Prove that the lines $A_1B_2$, $B_1C_2$ and $C_1A_2$ are concurrent.
+% Kunci: proof
+
+% === Soal 16 | Topik: geometri | Tipe: fillinblank ===
+(G3) Let $ABCD$ be a parallelogram. A variable line $l$ passing through the point $A$ intersects the rays $BC$ and $DC$ at points $X$ and $Y$, respectively. Let $K$ and $L$ be the centers of the excircles of triangles $ABX$ and $ADY$, touching the sides $BX$ and $DY$, respectively. Prove that the size of angle $KCL$ does not depend on the choice of the line $l$.
+% Kunci: proof
+
+% === Soal 17 | Topik: geometri | Tipe: fillinblank ===
+(G4) Let $ABCD$ be a given convex quadrilateral with sides $BC$ and $AD$ equal in length and not parallel. Let $E$ and $F$ be interior points of the sides $BC$ and $AD$ respectively such that $BE = DF$. The lines $AC$ and $BD$ meet at $P$, the lines $BD$ and $EF$ meet at $Q$, the lines $EF$ and $AC$ meet at $R$. Consider all the triangles $PQR$ as $E$ and $F$ vary. Show that the circumcircles of these triangles have a common point other than $P$.
+% Kunci: proof
+
+% === Soal 18 | Topik: geometri | Tipe: fillinblank ===
+(G5) Let $ABC$ be an acute-angled triangle with $AB \neq AC$, let $H$ be its orthocenter and $M$ the midpoint of $BC$. Points $D$ on $AB$ and $E$ on $AC$ are such that $AE = AD$ and $D$, $H$, $E$ are collinear. Prove that $HM$ is orthogonal to the common chord of the circumcircles of triangles $ABC$ and $ADE$.
+% Kunci: proof
+
+% === Soal 19 | Topik: geometri | Tipe: fillinblank ===
+(G6) The median $AM$ of a triangle $ABC$ intersects its incircle $\omega$ at $K$ and $L$. The lines through $K$ and $L$ parallel to $BC$ intersect $\omega$ again at $X$ and $Y$. The lines $AX$ and $AY$ intersect $BC$ at $P$ and $Q$. Prove that $BP = CQ$.
+% Kunci: proof
+
+% === Soal 20 | Topik: geometri | Tipe: fillinblank ===
+(G7) In an acute triangle $ABC$, let $D$, $E$, $F$, $P$, $Q$, $R$ be the feet of perpendiculars from $A$, $B$, $C$, $A$, $B$, $C$ to $BC$, $CA$, $AB$, $EF$, $FD$, $DE$, respectively. Prove that $p(ABC)p(PQR) \geq p(DEF)^2$, where $p(T)$ denotes the perimeter of triangle $T$.
+
+\subsubsection*{Number Theory}
+% Kunci: proof
+
+% === Soal 21 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N1) Consider the sequence $a_1, a_2, \dots$ defined by
+\begin{align*}
+a_n = 2^n + 3^n + 6^n - 1 \quad (n = 1, 2, \dots).
+\end{align*}
+Determine all positive integers that are relatively prime to every term of the sequence.
+% Kunci: proof
+
+% === Soal 22 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N2) Let $a_1, a_2, \dots$ be a sequence of integers with infinitely many positive terms and infinitely many negative terms. Suppose that for each positive integer $n$, the numbers $a_1, a_2, \dots, a_n$ leave $n$ different remainders on division by $n$. Prove that each integer occurs exactly once in the sequence.
+% Kunci: proof
+
+% === Soal 23 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N3) Let $a$, $b$, $c$, $d$, $e$ and $f$ be positive integers. Suppose that the sum $S = a + b + c + d + e + f$ divides both $abc + def$ and $ab + bc + ca - de - ef - fd$. Prove that $S$ is composite.
+% Kunci: proof
+
+% === Soal 24 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N4) Find all positive integers $n > 1$ for which there exists a unique integer $a$ with $0 < a \leq n!$ such that $a^n + 1$ is divisible by $n!$.
+% Kunci: proof
+
+% === Soal 25 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N5) Denote by $d(n)$ the number of divisors of the positive integer $n$. A positive integer $n$ is called highly divisible if $d(n) > d(m)$ for all positive integers $m < n$. Two highly divisible integers $m$ and $n$ with $m < n$ are called consecutive if there exists no highly divisible integer $s$ satisfying $m < s < n$.
+\begin{itemize}
+\item[(a)] Show that there are only finitely many pairs of consecutive highly divisible integers of the form $(a, b)$ with $a \mid b$.
+\item[(b)] Show that for every prime number $p$ there exist infinitely many positive highly divisible integers $r$ such that $pr$ is also highly divisible.
+\end{itemize}
+% Kunci: proof
+
+% === Soal 26 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N6) Let $a$ and $b$ be positive integers such that $a^n + n$ divides $b^n + n$ for every positive integer $n$. Show that $a = b$.
+% Kunci: proof
+
+% === Soal 27 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N7) Let $P(x) = a_nx^n + a_{n-1}x^{n-1} + \cdots + a_0$, where $a_0, \dots, a_n$ are integers, $a_n > 0$, $n \geq 2$. Prove that there exists a positive integer $m$ such that $P(m!)$ is a composite number.
+% Kunci: proof

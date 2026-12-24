@@ -1,0 +1,202 @@
+% Judul  : IMO Shortlist 2023
+% Bundle : IMO / IMO Shortlist
+% Set ID : imo-shortlist-2023-pvayl7
+% Desk   : IMO Shortlist: kumpulan calon soal International Mathematical Olympiad.
+% Item   : 30
+%====================================================================
+
+% === Soal 1 | Topik: kombinatorika | Tipe: fillinblank ===
+(A1) Professor Oak is feeding his $100$ Pok\'emon. Each Pok\'emon has a bowl whose capacity is a positive real number of kilograms. These capacities are known to Professor Oak. The total capacity of all the bowls is $100$ kilograms. Professor Oak distributes $100$ kilograms of food in such a way that each Pok\'emon receives a non-negative integer number of kilograms of food (which may be larger than the capacity of their bowl). The dissatisfaction level of a Pok\'emon who received $N$ kilograms of food and whose bowl has a capacity of $C$ kilograms is equal to $|N - C|$. Find the smallest real number $D$ such that, regardless of the capacities of the bowls, Professor Oak can distribute the food in a way that the sum of the dissatisfaction levels over all the $100$ Pok\'emon is at most $D$.
+% Kunci: proof
+
+% === Soal 2 | Topik: aljabar | Tipe: fillinblank ===
+(A2) Let $\mathbb{R}$ be the set of real numbers. Let $f : \mathbb{R} \to \mathbb{R}$ be a function such that
+\begin{align*}
+f(x + y)f(x - y) \geq f(x)^2 - f(y)^2
+\end{align*}
+for every $x, y \in \mathbb{R}$. Assume that the inequality is strict for some $x_0, y_0 \in \mathbb{R}$. Prove that $f(x) \geq 0$ for every $x \in \mathbb{R}$ or $f(x) \leq 0$ for every $x \in \mathbb{R}$.
+% Kunci: proof
+
+% === Soal 3 | Topik: teori-bilangan | Tipe: fillinblank ===
+(A3) Let $x_1, x_2, \dots, x_{2023}$ be distinct real positive numbers such that
+\begin{align*}
+a_n = \sqrt{(x_1 + x_2 + \dots + x_n)\left(\frac{1}{x_1} + \frac{1}{x_2} + \dots + \frac{1}{x_n}\right)}
+\end{align*}
+is an integer for every $n = 1, 2, \dots, 2023$. Prove that $a_{2023} \geq 3034$.
+% Kunci: proof
+
+% === Soal 4 | Topik: aljabar | Tipe: fillinblank ===
+(A4) Let $\mathbb{R}_{>0}$ be the set of positive real numbers. Determine all functions $f : \mathbb{R}_{>0} \to \mathbb{R}_{>0}$ such that
+\begin{align*}
+x(f(x) + f(y)) \geq (f(f(x)) + y)f(y)
+\end{align*}
+for every $x, y \in \mathbb{R}_{>0}$.
+% Kunci: proof
+
+% === Soal 5 | Topik: kombinatorika | Tipe: fillinblank ===
+(A5) Let $a_1, a_2, \dots, a_{2023}$ be positive integers such that
+
+\begin{itemize}
+\item $a_1, a_2, \dots, a_{2023}$ is a permutation of $1, 2, \dots, 2023$, and
+\item $|a_1 - a_2|, |a_2 - a_3|, \dots, |a_{2022} - a_{2023}|$ is a permutation of $1, 2, \dots, 2022$.
+\end{itemize}
+
+Prove that $\max(a_1, a_{2023}) \geq 507$.
+% Kunci: proof
+
+% === Soal 6 | Topik: aljabar | Tipe: fillinblank ===
+(A6) Let $k \geq 2$ be an integer. Determine all sequences of positive integers $a_1, a_2, \dots$ for which there exists a monic polynomial $P$ of degree $k$ with non-negative integer coefficients such that
+\begin{align*}
+P(a_n) = a_{n+1}a_{n+2}\dots a_{n+k}
+\end{align*}
+for every integer $n \geq 1$.
+% Kunci: proof
+
+% === Soal 7 | Topik: kombinatorika | Tipe: fillinblank ===
+(A7) Let $N$ be a positive integer. Prove that there exist three permutations $a_1, a_2, \dots, a_N$; $b_1, b_2, \dots, b_N$; and $c_1, c_2, \dots, c_N$ of $1, 2, \dots, N$ such that
+\begin{align*}
+\left| \sqrt{a_k} + \sqrt{b_k} + \sqrt{c_k} - 2\sqrt{N} \right| < 2023
+\end{align*}
+for every $k = 1, 2, \dots, N$.
+
+\subsubsection*{Combinatorics}
+% Kunci: proof
+
+% === Soal 8 | Topik: kombinatorika | Tipe: fillinblank ===
+(C1) Let $m$ and $n$ be positive integers greater than $1$. In each unit square of an $m \times n$ grid lies a coin with its tail-side up. A move consists of the following steps:
+
+\begin{itemize}
+\item[1.] select a $2 \times 2$ square in the grid;
+\item[2.] flip the coins in the top-left and bottom-right unit squares;
+\item[3.] flip the coin in either the top-right or bottom-left unit square.
+\end{itemize}
+
+Determine all pairs $(m, n)$ for which it is possible that every coin shows head-side up after a finite number of moves.
+% Kunci: proof
+
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+(C2) Determine the maximal length $L$ of a sequence $a_1, \dots, a_L$ of positive integers satisfying both the following properties:
+
+\begin{itemize}
+\item every term in the sequence is less than or equal to $2^{2023}$, and
+\item there does not exist a consecutive subsequence $a_i, a_{i+1}, \dots, a_j$ (where $1 \leq i \leq j \leq L$) with a choice of signs $s_i, s_{i+1}, \dots, s_j \in \{1, -1\}$ for which
+\begin{align*}
+s_ia_i + s_{i+1}a_{i+1} + \dots + s_ja_j = 0.
+\end{align*}
+\end{itemize}
+% Kunci: proof
+
+% === Soal 10 | Topik: kombinatorika | Tipe: fillinblank ===
+(C3) Let $n$ be a positive integer. We arrange $1 + 2 + \dots + n$ circles in a triangle with $n$ rows, such that the $i$th row contains exactly $i$ circles. In this triangle, a ninja-path is a sequence of circles obtained by repeatedly going from a circle to one of the two circles directly below it. In terms of $n$, find the largest value of $k$ such that if one circle from every row is coloured red, we can always find a ninja-path in which at least $k$ of the circles are red.
+% Kunci: proof
+
+% === Soal 11 | Topik: kombinatorika | Tipe: fillinblank ===
+(C4) Let $n \geq 2$ be a positive integer. Paul has a $1 \times n^2$ rectangular strip consisting of $n^2$ unit squares, where the $i$th square is labelled with $i$ for all $1 \leq i \leq n^2$. He wishes to cut the strip into several pieces, where each piece consists of a number of consecutive unit squares, and then translate (without rotating or flipping) the pieces to obtain an $n \times n$ square satisfying the following property: if the unit square in the $i$th row and $j$th column is labelled with $a_{ij}$, then $a_{ij} - (i + j - 1)$ is divisible by $n$. Determine the smallest number of pieces Paul needs to make in order to accomplish this.
+% Kunci: proof
+
+% === Soal 12 | Topik: kombinatorika | Tipe: fillinblank ===
+(C5) Elisa has $2023$ treasure chests, all of which are unlocked and empty at first. Each day, Elisa adds a new gem to one of the unlocked chests of her choice, and afterwards, a fairy acts according to the following rules:
+
+\begin{itemize}
+\item if more than one chests are unlocked, it locks one of them, or
+\item if there is only one unlocked chest, it unlocks all the chests.
+\end{itemize}
+
+Given that this process goes on forever, prove that there is a constant $C$ with the following property: Elisa can ensure that the difference between the numbers of gems in any two chests never exceeds $C$, regardless of how the fairy chooses the chests to lock.
+% Kunci: proof
+
+% === Soal 13 | Topik: kombinatorika | Tipe: fillinblank ===
+(C6) Let $N$ be a positive integer, and consider an $N \times N$ grid. A right-down path is a sequence of grid cells such that each cell is either one cell to the right of or one cell below the previous cell in the sequence. A right-up path is a sequence of grid cells such that each cell is either one cell to the right of or one cell above the previous cell in the sequence. Prove that the cells of the $N \times N$ grid cannot be partitioned into less than $N$ right-down or right-up paths.
+% Kunci: proof
+
+% === Soal 14 | Topik: kombinatorika | Tipe: fillinblank ===
+(C7) The Imomi archipelago consists of $n \geq 2$ islands. Between each pair of distinct islands is a unique ferry line that runs in both directions, and each ferry line is operated by one of $k$ companies. It is known that if any one of the $k$ companies closes all its ferry lines, then it becomes impossible for a traveller, no matter where the traveller starts at, to visit all the islands exactly once (in particular, not returning to the island the traveller started at). Determine the maximal possible value of $k$ in terms of $n$.
+
+\subsubsection*{Geometry}
+% Kunci: proof
+
+% === Soal 15 | Topik: geometri | Tipe: fillinblank ===
+(G1) Let $ABCDE$ be a convex pentagon such that $\angle ABC = \angle AED = 90^{\circ}$. Suppose that the midpoint of $CD$ is the circumcentre of triangle $ABE$. Let $O$ be the circumcentre of triangle $ACD$. Prove that line $AO$ passes through the midpoint of segment $BE$.
+% Kunci: proof
+
+% === Soal 16 | Topik: geometri | Tipe: fillinblank ===
+(G2) Let $ABC$ be a triangle with $AC > BC$. Let $\omega$ be the circumcircle of triangle $ABC$ and let $r$ be the radius of $\omega$. Point $P$ lies on segment $AC$ such that $BC = CP$ and point $S$ is the foot of the perpendicular from $P$ to line $AB$. Let ray $BP$ intersect $\omega$ again at $D$ and let $Q$ lie on line $SP$ such that $PQ = r$ and $S$, $P$, $Q$ lie on the line in that order. Finally, let the line perpendicular to $CQ$ from $A$ intersect the line perpendicular to $DQ$ from $B$ at $E$. Prove that $E$ lies on $\omega$.
+% Kunci: proof
+
+% === Soal 17 | Topik: geometri | Tipe: fillinblank ===
+(G3) Let $ABCD$ be a cyclic quadrilateral with $\angle BAD < \angle ADC$. Let $M$ be the midpoint of the arc $CD$ not containing $A$. Suppose there is a point $P$ inside $ABCD$ such that $\angle ADB = \angle CPD$ and $\angle ADP = \angle PCB$. Prove that lines $AD$, $PM$, $BC$ are concurrent.
+% Kunci: proof
+
+% === Soal 18 | Topik: geometri | Tipe: fillinblank ===
+(G4) Let $ABC$ be an acute-angled triangle with $AB < AC$. Denote its circumcircle by $\Omega$ and denote the midpoint of arc $CAB$ by $S$. Let the perpendicular from $A$ to $BC$ meet $BS$ and $\Omega$ at $D$ and $E \neq A$ respectively. Let the line through $D$ parallel to $BC$ meet line $BE$ at $L$ and denote the circumcircle of triangle $BDL$ by $\omega$. Let $\omega$ meet $\Omega$ again at $P \neq B$. Prove that the line tangent to $\omega$ at $P$, and line $BS$ intersect on the internal bisector of $\angle BAC$.
+% Kunci: proof
+
+% === Soal 19 | Topik: geometri | Tipe: fillinblank ===
+(G5) Let $ABC$ be an acute-angled triangle with circumcircle $\omega$ and circumcentre $O$. Points $D \neq B$ and $E \neq C$ lie on $\omega$ such that $BD \perp AC$ and $CE \perp AB$. Let $CO$ meet $AB$ at $X$, and $BO$ meet $AC$ at $Y$. Prove that the circumcircles of triangles $BXD$ and $CYE$ have an intersection on line $AO$.
+% Kunci: proof
+
+% === Soal 20 | Topik: geometri | Tipe: fillinblank ===
+(G6) Let $ABC$ be an acute-angled triangle with circumcircle $\omega$. A circle $\Gamma$ is internally tangent to $\omega$ at $A$ and also tangent to $BC$ at $D$. Let $AB$ and $AC$ intersect $\Gamma$ at $P$ and $Q$ respectively. Let $M$ and $N$ be points on line $BC$ such that $B$ is the midpoint of $DM$ and $C$ is the midpoint of $DN$. Lines $MP$ and $NQ$ meet at $K$ and intersect $\Gamma$ again at $I$ and $J$ respectively. The ray $KA$ meets the circumcircle of triangle $IJK$ at $X \neq K$. Prove that $\angle BXP = \angle CXQ$.
+% Kunci: proof
+
+% === Soal 21 | Topik: geometri | Tipe: fillinblank ===
+(G7) Let $ABC$ be an acute, scalene triangle with orthocentre $H$. Let $\ell_a$ be the line through the reflection of $B$ with respect to $CH$ and the reflection of $C$ with respect to $BH$. Lines $\ell_b$ and $\ell_c$ are defined similarly. Suppose lines $\ell_a$, $\ell_b$, and $\ell_c$ determine a triangle $T$. Prove that the orthocentre of $T$, the circumcentre of $T$ and $H$ are collinear.
+% Kunci: proof
+
+% === Soal 22 | Topik: geometri | Tipe: fillinblank ===
+(G8) Let $ABC$ be an equilateral triangle. Points $A_1$, $B_1$, $C_1$ lie inside triangle $ABC$ such that triangle $A_1B_1C_1$ is scalene, $BA_1 = A_1C$, $CB_1 = B_1A$, $AC_1 = C_1B$ and
+\begin{align*}
+\angle BA_1C + \angle CB_1A + \angle AC_1B = 480^{\circ}.
+\end{align*}
+Lines $BC_1$ and $CB_1$ intersect at $A_2$; lines $CA_1$ and $AC_1$ intersect at $B_2$; and lines $AB_1$ and $BA_1$ intersect at $C_2$. Prove that the circumcircles of triangles $AA_1A_2$, $BB_1B_2$, $CC_1C_2$ have two common points.
+
+\subsubsection*{Number Theory}
+% Kunci: proof
+
+% === Soal 23 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N1) Determine all positive, composite integers $n$ that satisfy the following property: if the positive divisors of $n$ are $1 = d_1 < d_2 < \dots < d_k = n$, then $d_i$ divides $d_{i+1} + d_{i+2}$ for every $1 \leq i \leq k - 2$.
+% Kunci: proof
+
+% === Soal 24 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N2) Determine all pairs $(a, p)$ of positive integers with $p$ prime such that $p^a + a^4$ is a perfect square.
+% Kunci: proof
+
+% === Soal 25 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N3) For positive integers $n$ and $k \geq 2$ define $E_k(n)$ as the greatest exponent $r$ such that $k^r$ divides $n!$. Prove that there are infinitely many $n$ such that $E_{10}(n) > E_9(n)$ and infinitely many $m$ such that $E_{10}(m) < E_9(m)$.
+% Kunci: proof
+
+% === Soal 26 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N4) Let $a_1, a_2, \dots, a_n, b_1, b_2, \dots, b_n$ be $2n$ positive integers such that the $n + 1$ products
+\begin{align*}
+a_1a_2a_3\dots a_n, \quad b_1a_2a_3\dots a_n, \quad b_1b_2a_3\dots a_n, \quad \dots, \quad b_1b_2b_3\dots b_n
+\end{align*}
+form a strictly increasing arithmetic progression in that order. Determine the smallest positive integer that could be the common difference of such an arithmetic progression.
+% Kunci: proof
+
+% === Soal 27 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N5) Let $a_1 < a_2 < a_3 < \dots$ be positive integers such that $a_{k+1}$ divides $2(a_1 + a_2 + \dots + a_k)$ for every $k \geq 1$. Suppose that for infinitely many primes $p$, there exists $k$ such that $p$ divides $a_k$. Prove that for every positive integer $n$, there exists $k$ such that $n$ divides $a_k$.
+% Kunci: proof
+
+% === Soal 28 | Topik: aljabar | Tipe: fillinblank ===
+(N6) A sequence of integers $a_0, a_1, a_2, \dots$ is called kawaii, if $a_0 = 0$, $a_1 = 1$, and, for any positive integer $n$, we have
+\begin{align*}
+(a_{n+1} - 3a_n + 2a_{n-1})(a_{n+1} - 4a_n + 3a_{n-1}) = 0.
+\end{align*}
+An integer is called kawaii if it belongs to a kawaii sequence. Suppose that two consecutive positive integers $m$ and $m + 1$ are both kawaii (not necessarily belonging to the same kawaii sequence). Prove that $3$ divides $m$, and that $m/3$ is kawaii.
+% Kunci: proof
+
+% === Soal 29 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N7) Let $a, b, c, d$ be positive integers satisfying
+\begin{align*}
+\frac{ab}{a+b} + \frac{cd}{c+d} = \frac{(a+b)(c+d)}{a+b+c+d}.
+\end{align*}
+Determine all possible values of $a + b + c + d$.
+% Kunci: proof
+
+% === Soal 30 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N8) Let $\mathbb{Z}_{>0}$ be the set of positive integers. Determine all functions $f : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$ such that
+\begin{align*}
+f^{bf(a)}(a + 1) = (a + 1)f(b)
+\end{align*}
+holds for all $a, b \in \mathbb{Z}_{>0}$, where $f^k(n) = f(f(\dots f(n)\dots))$ denotes the composition of $f$ with itself $k$ times.
+% Kunci: proof

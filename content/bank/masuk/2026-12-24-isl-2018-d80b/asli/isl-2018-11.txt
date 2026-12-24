@@ -1,0 +1,10 @@
+% === Soal 11 | Topik: kombinatorika | Tipe: fillinblank ===
+(C4) An anti-Pascal pyramid is a finite set of numbers, placed in a triangle-shaped array so that the first row of the array contains one number, the second row contains two numbers, the third row contains three numbers and so on; and, except for the numbers in the bottom row, each number equals the absolute value of the difference of the two numbers below it. For instance, the triangle below is an anti-Pascal pyramid with four rows, in which every integer from $1$ to $1 + 2 + 3 + 4 = 10$ occurs exactly once:
+
+4 \\
+2 \qquad 6 \\
+5 \qquad 7 \qquad 1 \\
+8 \qquad 3 \qquad 10 \qquad 9.
+
+Is it possible to form an anti-Pascal pyramid with $2018$ rows, using every integer from $1$ to $1 + 2 + \dots + 2018$ exactly once?
+% Kunci: proof

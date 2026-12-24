@@ -1,0 +1,7 @@
+% === Soal 11 | Topik: kombinatorika | Tipe: fillinblank ===
+(C5) Consider an infinite sequence $a_1, a_2, \dots$ of positive integers with $a_i \leq 2015$ for all $i \geq 1$. Suppose that for any two distinct indices $i$ and $j$ we have $i + a_i \neq j + a_j$. Prove that there exist two positive integers $b$ and $N$ such that
+\begin{align*}
+\left| \sum_{i=m+1}^n (a_i - b) \right| \leq 1007^2
+\end{align*}
+whenever $n > m \geq N$.
+% Kunci: proof

@@ -1,0 +1,6 @@
+% === Soal 31 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N7) Say that an ordered pair $(x, y)$ of integers is an irreducible lattice point if $x$ and $y$ are relatively prime. For any finite set $S$ of irreducible lattice points, show that there is a homogenous polynomial in two variables, $f(x, y)$, with integer coefficients, of degree at least $1$, such that $f(x, y) = 1$ for each $(x, y)$ in the set $S$. Note: A homogenous polynomial of degree $n$ is any nonzero polynomial of the form
+\begin{align*}
+f(x, y) = a_0x^n + a_1x^{n-1}y + a_2x^{n-2}y^2 + \dots + a_{n-1}xy^{n-1} + a_ny^n.
+\end{align*}
+% Kunci: proof

@@ -1,0 +1,10 @@
+% === Soal 29 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N8) For every positive integer $n$ with prime factorization $n = \prod_{i=1}^k p_i^{\alpha_i}$, define
+\begin{align*}
+\mho(n) = \sum_{i : p_i > 10^{100}} \alpha_i.
+\end{align*}
+That is, $\mho(n)$ is the number of prime factors of $n$ greater than $10^{100}$, counted with multiplicity. Find all strictly increasing functions $f : \mathbb{Z} \to \mathbb{Z}$ such that
+\begin{align*}
+\mho(f(a) - f(b)) \leq \mho(a - b) \qquad \text{for all integers } a \text{ and } b \text{ with } a > b.
+\end{align*}
+% Kunci: proof

@@ -1,0 +1,7 @@
+% === Soal 8 | Topik: kombinatorika | Tipe: fillinblank ===
+(C1) Let $n > 1$ be an integer. Find all sequences $a_1, a_2, \dots, a_{n^2+n}$ satisfying the following conditions:
+\begin{itemize}
+\item[(a)] $a_i \in \{0, 1\}$ for all $1 \leq i \leq n^2 + n$;
+\item[(b)] $a_{i+1} + a_{i+2} + \cdots + a_{i+n} < a_{i+n+1} + a_{i+n+2} + \cdots + a_{i+2n}$ for all $0 \leq i \leq n^2 - n$.
+\end{itemize}
+% Kunci: proof

@@ -1,0 +1,11 @@
+% === Soal 5 | Topik: aljabar | Tipe: fillinblank ===
+(A5) An integer $n \geq 3$ is given. We call an $n$-tuple of real numbers $(x_1, x_2, \dots, x_n)$ Shiny if for each permutation $y_1, y_2, \dots, y_n$ of these numbers we have
+\begin{align*}
+\sum_{i=1}^{n-1} y_iy_{i+1} = y_1y_2 + y_2y_3 + y_3y_4 + \dots + y_{n-1}y_n \geq -1.
+\end{align*}
+Find the largest constant $K = K(n)$ such that
+\begin{align*}
+\sum_{1 \leq i < j \leq n} x_ix_j \geq K
+\end{align*}
+holds for every Shiny $n$-tuple $(x_1, x_2, \dots, x_n)$.
+% Kunci: proof

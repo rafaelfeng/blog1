@@ -1,0 +1,13 @@
+% === Soal 6 | Topik: kombinatorika | Tipe: fillinblank ===
+(A6) Let $A$ be a non-empty set of positive integers. Suppose that there are positive integers $b_1, \dots, b_n$ and $c_1, \dots, c_n$ such that
+\begin{itemize}
+\item[(i)] for each $i$ the set $b_iA + c_i = \{b_ia + c_i : a \in A\}$ is a subset of $A$, and
+\item[(ii)] the sets $b_iA + c_i$ and $b_jA + c_j$ are disjoint whenever $i \neq j$.
+\end{itemize}
+Prove that
+\begin{align*}
+\frac{1}{b_1} + \cdots + \frac{1}{b_n} \leq 1.
+\end{align*}
+
+\subsubsection*{Combinatorics}
+% Kunci: proof

@@ -1,0 +1,203 @@
+% Judul  : IMO Shortlist 2022
+% Bundle : IMO / IMO Shortlist
+% Set ID : imo-shortlist-2022-4w9eul
+% Desk   : IMO Shortlist: kumpulan calon soal International Mathematical Olympiad.
+% Item   : 33
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Tipe: fillinblank ===
+(A1) Let $(a_n)_{n \geq 1}$ be a sequence of positive real numbers with the property that
+\begin{align*}
+(a_{n+1})^2 + a_na_{n+2} \leq a_n + a_{n+2}
+\end{align*}
+for all positive integers $n$. Show that $a_{2022} \leq 1$.
+% Kunci: proof
+
+% === Soal 2 | Topik: aljabar | Tipe: fillinblank ===
+(A2) Let $k \geq 2$ be an integer. Find the smallest integer $n \geq k + 1$ with the property that there exists a set of $n$ distinct real numbers such that each of its elements can be written as a sum of $k$ other distinct elements of the set.
+% Kunci: proof
+
+% === Soal 3 | Topik: aljabar | Tipe: fillinblank ===
+(A3) Let $\mathbb{R}_{>0}$ be the set of positive real numbers. Find all functions $f : \mathbb{R}_{>0} \to \mathbb{R}_{>0}$ such that, for every $x \in \mathbb{R}_{>0}$, there exists a unique $y \in \mathbb{R}_{>0}$ satisfying
+\begin{align*}
+xf(y) + yf(x) \leq 2.
+\end{align*}
+% Kunci: proof
+
+% === Soal 4 | Topik: aljabar | Tipe: fillinblank ===
+(A4) Let $n \geq 3$ be an integer, and let $x_1, x_2, \dots, x_n$ be real numbers in the interval $[0, 1]$. Let $s = x_1 + x_2 + \dots + x_n$, and assume that $s \geq 3$. Prove that there exist integers $i$ and $j$ with $1 \leq i < j \leq n$ such that
+\begin{align*}
+2^{j-i}x_ix_j > 2^{s-3}.
+\end{align*}
+% Kunci: proof
+
+% === Soal 5 | Topik: aljabar | Tipe: fillinblank ===
+(A5) Find all positive integers $n \geq 2$ for which there exist $n$ real numbers $a_1 < \dots < a_n$ and a real number $r > 0$ such that the $\frac{1}{2}n(n - 1)$ differences $a_j - a_i$ for $1 \leq i < j \leq n$ are equal, in some order, to the numbers $r^1, r^2, \dots, r^{\frac{1}{2}n(n-1)}$.
+% Kunci: proof
+
+% === Soal 6 | Topik: aljabar | Tipe: fillinblank ===
+(A6) Let $\mathbb{R}$ be the set of real numbers. We denote by $F$ the set of all functions $f : \mathbb{R} \to \mathbb{R}$ such that
+\begin{align*}
+f(x + f(y)) = f(x) + f(y)
+\end{align*}
+for every $x, y \in \mathbb{R}$. Find all rational numbers $q$ such that for every function $f \in F$, there exists some $z \in \mathbb{R}$ satisfying $f(z) = qz$.
+% Kunci: proof
+
+% === Soal 7 | Topik: teori-bilangan | Tipe: fillinblank ===
+(A7) For a positive integer $n$ we denote by $s(n)$ the sum of the digits of $n$. Let $P(x) = x^n + a_{n-1}x^{n-1} + \dots + a_1x + a_0$ be a polynomial, where $n \geq 2$ and $a_i$ is a positive integer for all $0 \leq i \leq n - 1$. Could it be the case that, for all positive integers $k$, $s(k)$ and $s(P(k))$ have the same parity?
+% Kunci: proof
+
+% === Soal 8 | Topik: kombinatorika | Tipe: fillinblank ===
+(A8) For a positive integer $n$, an $n$-sequence is a sequence $(a_0, \dots, a_n)$ of non-negative integers satisfying the following condition: if $i$ and $j$ are non-negative integers with $i + j \leq n$, then $a_i + a_j \leq n$ and $a_{a_i+a_j} = a_{i+j}$. Let $f(n)$ be the number of $n$-sequences. Prove that there exist positive real numbers $c_1$, $c_2$ and $\lambda$ such that
+\begin{align*}
+c_1\lambda^n < f(n) < c_2\lambda^n
+\end{align*}
+for all positive integers $n$.
+
+\subsubsection*{Combinatorics}
+% Kunci: proof
+
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+(C1) A $\pm 1$-sequence is a sequence of $2022$ numbers $a_1, \dots, a_{2022}$, each equal to either $+1$ or $-1$. Determine the largest $C$ so that, for any $\pm 1$-sequence, there exists an integer $k$ and indices $1 \leq t_1 < \dots < t_k \leq 2022$ so that $t_{i+1} - t_i \leq 2$ for all $i$, and
+\begin{align*}
+\sum_{i=1}^k a_{t_i} \geq C.
+\end{align*}
+% Kunci: proof
+
+% === Soal 10 | Topik: kombinatorika | Tipe: fillinblank ===
+(C2) The Bank of Oslo issues coins made out of two types of metal: aluminium (denoted $A$) and copper (denoted $C$). Morgane has $n$ aluminium coins, and $n$ copper coins, and arranges her $2n$ coins in a row in some arbitrary initial order. Given a fixed positive integer $k \leq 2n$, she repeatedly performs the following operation: identify the largest subsequence containing the $k$-th coin from the left which consists of consecutive coins made of the same metal, and move all coins in that subsequence to the left end of the row. For example, if $n = 4$ and $k = 4$, the process starting from the configuration $AACCCACA$ would be
+
+$AACCCACA \to CCCAAACA \to AAACCCCA \to CCCCAAAA \to \dots$.
+
+Find all pairs $(n, k)$ with $1 \leq k \leq 2n$ such that for every initial configuration, at some point of the process there will be at most one aluminium coin adjacent to a copper coin.
+% Kunci: proof
+
+% === Soal 11 | Topik: kombinatorika | Tipe: fillinblank ===
+(C3) In each square of a garden shaped like a $2022 \times 2022$ board, there is initially a tree of height $0$. A gardener and a lumberjack alternate turns playing the following game, with the gardener taking the first turn:
+
+\begin{itemize}
+\item The gardener chooses a square in the garden. Each tree on that square and all the surrounding squares (of which there are at most eight) then becomes one unit taller.
+\item The lumberjack then chooses four different squares on the board. Each tree of positive height on those squares then becomes one unit shorter.
+\end{itemize}
+
+We say that a tree is majestic if its height is at least $10^6$. Determine the largest number $K$ such that the gardener can ensure there are eventually $K$ majestic trees on the board, no matter how the lumberjack plays.
+% Kunci: proof
+
+% === Soal 12 | Topik: kombinatorika | Tipe: fillinblank ===
+(C4) Let $n > 3$ be a positive integer. Suppose that $n$ children are arranged in a circle, and $n$ coins are distributed between them (some children may have no coins). At every step, a child with at least $2$ coins may give $1$ coin to each of their immediate neighbours on the right and left. Determine all initial distributions of coins from which it is possible that, after a finite number of steps, each child has exactly one coin.
+% Kunci: proof
+
+% === Soal 13 | Topik: kombinatorika | Tipe: fillinblank ===
+(C5) Let $m, n \geq 2$ be integers, let $X$ be a set with $n$ elements, and let $X_1, X_2, \dots, X_m$ be pairwise distinct non-empty, not necessary disjoint subsets of $X$. A function $f : X \to \{1, 2, \dots, n + 1\}$ is called nice if there exists an index $k$ such that
+\begin{align*}
+\sum_{x \in X_k} f(x) > \sum_{x \in X_i} f(x) \text{ for all } i \neq k.
+\end{align*}
+Prove that the number of nice functions is at least $n^n$.
+% Kunci: proof
+
+% === Soal 14 | Topik: kombinatorika | Tipe: fillinblank ===
+(C6) Let $n$ be a positive integer. We start with $n$ piles of pebbles, each initially containing a single pebble. One can perform moves of the following form: choose two piles, take an equal number of pebbles from each pile and form a new pile out of these pebbles. For each positive integer $n$, find the smallest number of non-empty piles that one can obtain by performing a finite sequence of moves of this form.
+% Kunci: proof
+
+% === Soal 15 | Topik: kombinatorika | Tipe: fillinblank ===
+(C7) Lucy starts by writing $s$ integer-valued $2022$-tuples on a blackboard. After doing that, she can take any two (not necessarily distinct) tuples $v = (v_1, \dots, v_{2022})$ and $w = (w_1, \dots, w_{2022})$ that she has already written, and apply one of the following operations to obtain a new tuple:
+\begin{align*}
+v + w = (v_1 + w_1, \dots, v_{2022} + w_{2022}) \\
+v \vee w = (\max(v_1, w_1), \dots, \max(v_{2022}, w_{2022}))
+\end{align*}
+and then write this tuple on the blackboard. It turns out that, in this way, Lucy can write any integer-valued $2022$-tuple on the blackboard after finitely many steps. What is the smallest possible number $s$ of tuples that she initially wrote?
+% Kunci: proof
+
+% === Soal 16 | Topik: kombinatorika | Tipe: fillinblank ===
+(C8) Alice fills the fields of an $n \times n$ board with numbers from $1$ to $n^2$, each number being used exactly once. She then counts the total number of good paths on the board. A good path is a sequence of fields of arbitrary length (including $1$) such that:
+
+\begin{itemize}
+\item[(i)] The first field in the sequence is one that is only adjacent to fields with larger numbers,
+\item[(ii)] Each subsequent field in the sequence is adjacent to the previous field,
+\item[(iii)] The numbers written on the fields in the sequence are in increasing order.
+\end{itemize}
+
+Two fields are considered adjacent if they share a common side. Find the smallest possible number of good paths Alice can obtain, as a function of $n$.
+% Kunci: proof
+
+% === Soal 17 | Topik: kombinatorika | Tipe: fillinblank ===
+(C9) Let $\mathbb{Z}_{\geq 0}$ be the set of non-negative integers, and let $f : \mathbb{Z}_{\geq 0} \times \mathbb{Z}_{\geq 0} \to \mathbb{Z}_{\geq 0}$ be a bijection such that whenever $f(x_1, y_1) > f(x_2, y_2)$, we have $f(x_1 + 1, y_1) > f(x_2 + 1, y_2)$ and $f(x_1, y_1 + 1) > f(x_2, y_2 + 1)$. Let $N$ be the number of pairs of integers $(x, y)$, with $0 \leq x, y < 100$, such that $f(x, y)$ is odd. Find the smallest and largest possible value of $N$.
+
+\subsubsection*{Geometry}
+% Kunci: proof
+
+% === Soal 18 | Topik: geometri | Tipe: fillinblank ===
+(G1) Let $ABCDE$ be a convex pentagon such that $BC = DE$. Assume there is a point $T$ inside $ABCDE$ with $TB = TD$, $TC = TE$ and $\angle TBA = \angle AET$. Let lines $CD$ and $CT$ intersect line $AB$ at points $P$ and $Q$, respectively, and let lines $CD$ and $DT$ intersect line $AE$ at points $R$ and $S$, respectively. Assume that points $P, B, A, Q$ and $R, E, A, S$ respectively, are collinear and occur on their lines in this order. Prove that the points $P$, $S$, $Q$, $R$ are concyclic.
+% Kunci: proof
+
+% === Soal 19 | Topik: geometri | Tipe: fillinblank ===
+(G2) In the acute-angled triangle $ABC$, the point $F$ is the foot of the altitude from $A$, and $P$ is a point on the segment $AF$. The lines through $P$ parallel to $AC$ and $AB$ meet $BC$ at $D$ and $E$, respectively. Points $X \neq A$ and $Y \neq A$ lie on the circles $ABD$ and $ACE$, respectively, such that $DA = DX$ and $EA = EY$. Prove that $B$, $C$, $X$ and $Y$ are concyclic.
+% Kunci: proof
+
+% === Soal 20 | Topik: geometri | Tipe: fillinblank ===
+(G3) Let $ABCD$ be a cyclic quadrilateral. Assume that the points $Q, A, B, P$ are collinear in this order, in such a way that the line $AC$ is tangent to the circle $ADQ$, and the line $BD$ is tangent to the circle $BCP$. Let $M$ and $N$ be the midpoints of $BC$ and $AD$, respectively. Prove that the following three lines are concurrent: line $CD$, the tangent of circle $ANQ$ at point $A$, and the tangent to circle $BMP$ at point $B$.
+% Kunci: proof
+
+% === Soal 21 | Topik: geometri | Tipe: fillinblank ===
+(G4) Let $ABC$ be an acute-angled triangle with $AC > AB$, let $O$ be its circumcentre, and let $D$ be a point on the segment $BC$. The line through $D$ perpendicular to $BC$ intersects the lines $AO$, $AC$ and $AB$ at $W$, $X$ and $Y$, respectively. The circumcircles of triangles $AXY$ and $ABC$ intersect again at $Z \neq A$. Prove that if $OW = OD$, then $DZ$ is tangent to the circle $AXY$.
+% Kunci: proof
+
+% === Soal 22 | Topik: geometri | Tipe: fillinblank ===
+(G5) Let $ABC$ be a triangle, and let $\ell_1$ and $\ell_2$ be two parallel lines. For $i = 1, 2$, let $\ell_i$ meet the lines $BC$, $CA$, and $AB$ at $X_i$, $Y_i$, and $Z_i$, respectively. Suppose that the line through $X_i$ perpendicular to $BC$, the line through $Y_i$ perpendicular to $CA$, and finally the line through $Z_i$ perpendicular to $AB$, determine a non-degenerate triangle $\Delta_i$. Show that the circumcircles of $\Delta_1$ and $\Delta_2$ are tangent to each other.
+% Kunci: proof
+
+% === Soal 23 | Topik: geometri | Tipe: fillinblank ===
+(G6) In an acute-angled triangle $ABC$, point $H$ is the foot of the altitude from $A$. Let $P$ be a moving point such that the bisectors $k$ and $\ell$ of angles $PBC$ and $PCB$, respectively, intersect each other on the line segment $AH$. Let $k$ and $AC$ meet at $E$, let $\ell$ and $AB$ meet at $F$, and let $EF$ and $AH$ meet at $Q$. Prove that, as $P$ varies, the line $PQ$ passes through a fixed point.
+% Kunci: proof
+
+% === Soal 24 | Topik: geometri | Tipe: fillinblank ===
+(G7) Let $ABC$ and $A_1B_1C_1$ be two triangles having the same circumcircle $\omega$, and the same orthocentre $H$. Let $\Omega$ be the circumcircle of the triangle determined by the lines $AA_1$, $BB_1$ and $CC_1$. Prove that $H$, the centre of $\omega$, and the centre of $\Omega$ are collinear.
+% Kunci: proof
+
+% === Soal 25 | Topik: geometri | Tipe: fillinblank ===
+(G8) Let $AA_1BCC_1B_1$ be a convex cyclic hexagon such that $AC$ is tangent to the incircle of the triangle $A_1B_1C_1$, and $A_1C_1$ is tangent to the incircle of the triangle $ABC$. Let the lines $AB$ and $A_1B_1$ meet at $X$ and let the lines $BC$ and $B_1C_1$ meet at $Y$. Prove that if $XBYB_1$ is a convex quadrilateral, then it has an incircle.
+
+\subsubsection*{Number Theory}
+% Kunci: proof
+
+% === Soal 26 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N1) A number is called Norwegian if it has three distinct positive divisors whose sum is equal to $2022$. Determine the smallest Norwegian number. (Note: The total number of positive divisors of a Norwegian number is allowed to be larger than $3$.)
+% Kunci: proof
+
+% === Soal 27 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N2) Find all positive integers $n > 2$ such that
+\begin{align*}
+n! \mid \prod_{\substack{p < q \leq n, \\ p, q \text{ primes}}} (p + q).
+\end{align*}
+% Kunci: proof
+
+% === Soal 28 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N3) Let $a > 1$ be a positive integer, and let $d > 1$ be a positive integer coprime to $a$. Let $x_1 = 1$ and, for $k \geq 1$, define
+\begin{align*}
+x_{k+1} = \begin{cases} x_k + d & \text{if $a$ doesn't divide $x_k$}, \\ x_k/a & \text{if $a$ divides $x_k$}. \end{cases}
+\end{align*}
+Find the greatest positive integer $n$ for which there exists an index $k$ such that $x_k$ is divisible by $a^n$.
+% Kunci: proof
+
+% === Soal 29 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N4) Find all triples of positive integers $(a, b, p)$ with $p$ prime and
+\begin{align*}
+a^p = b! + p.
+\end{align*}
+% Kunci: proof
+
+% === Soal 30 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N5) For each $1 \leq i \leq 9$ and $T \in \mathbb{N}$, define $d_i(T)$ to be the total number of times the digit $i$ appears when all the multiples of $1829$ between $1$ and $T$ inclusive are written out in base $10$. Show that there are infinitely many $T \in \mathbb{N}$ such that there are precisely two distinct values among $d_1(T), d_2(T), \dots, d_9(T)$.
+% Kunci: proof
+
+% === Soal 31 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N6) Let $Q$ be a set of prime numbers, not necessarily finite. For a positive integer $n$ consider its prime factorisation; define $p(n)$ to be the sum of all the exponents and $q(n)$ to be the sum of the exponents corresponding only to primes in $Q$. A positive integer $n$ is called special if $p(n) + p(n + 1)$ and $q(n) + q(n + 1)$ are both even integers. Prove that there is a constant $c > 0$ independent of the set $Q$ such that for any positive integer $N > 100$, the number of special integers in $[1, N]$ is at least $cN$. (For example, if $Q = \{3, 7\}$, then $p(42) = 3$, $q(42) = 2$, $p(63) = 3$, $q(63) = 3$, $p(2022) = 3$, $q(2022) = 1$.)
+% Kunci: proof
+
+% === Soal 32 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N7) Let $k$ be a positive integer and let $S$ be a finite set of odd prime numbers. Prove that there is at most one way (modulo rotation and reflection) to place the elements of $S$ around a circle such that the product of any two neighbors is of the form $x^2 + x + k$ for some positive integer $x$.
+% Kunci: proof
+
+% === Soal 33 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N8) Prove that $5^n - 3^n$ is not divisible by $2^n + 65$ for any positive integer $n$.
+% Kunci: proof

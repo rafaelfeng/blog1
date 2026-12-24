@@ -1,0 +1,10 @@
+% === Soal 27 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N6) Let $\mathbb{Z}_{>0}$ denote the set of positive integers. Consider a function $f : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$. For any $m, n \in \mathbb{Z}_{>0}$ we write $f^n(m) = f(f(\dots f(m)\dots))$ ($n$ times). Suppose that $f$ has the following two properties:
+
+\begin{itemize}
+\item[(i)] If $m, n \in \mathbb{Z}_{>0}$, then $\frac{f^n(m) - m}{n} \in \mathbb{Z}_{>0}$;
+\item[(ii)] The set $\mathbb{Z}_{>0} \setminus \{f(n) \mid n \in \mathbb{Z}_{>0}\}$ is finite.
+\end{itemize}
+
+Prove that the sequence $f(1) - 1, f(2) - 2, f(3) - 3, \dots$ is periodic.
+% Kunci: proof

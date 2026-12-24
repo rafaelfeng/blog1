@@ -1,0 +1,8 @@
+% === Soal 13 | Topik: kombinatorika | Tipe: fillinblank ===
+(C5) Let $n$ be a positive integer, and let $(a_1, a_2, \dots, a_n)$ be any $n$-tuple of distinct integers. An inversion is a pair $(i, j)$ of integers satisfying $1 \leq i < j \leq n$ and $a_i > a_j$. An inversion $(i, j)$ is called odd if $j - i$ is odd. Let $A$ be the number of all inversions, and let $B$ be the number of odd inversions.
+
+\begin{itemize}
+\item[(a)] Prove that $A \leq 5B$ for all $n$ and all $n$-tuples $(a_1, a_2, \dots, a_n)$.
+\item[(b)] Prove that there exist an $n$ and an $n$-tuple $(a_1, a_2, \dots, a_n)$ for which $A > 4.99B$.
+\end{itemize}
+% Kunci: proof

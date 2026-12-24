@@ -1,0 +1,223 @@
+% Judul  : IMO Shortlist 2006
+% Bundle : IMO / IMO Shortlist
+% Set ID : imo-shortlist-2006-saqwa5
+% Desk   : IMO Shortlist: kumpulan calon soal International Mathematical Olympiad.
+% Item   : 30
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Tipe: fillinblank ===
+(A1) A sequence of real numbers $a_0, a_1, a_2, \dots$ is defined by the formula
+\begin{align*}
+a_{i+1} = \lfloor a_i \rfloor \cdot \{a_i\} \quad \text{for } i \geq 0;
+\end{align*}
+here $a_0$ is an arbitrary real number, $\lfloor a_i \rfloor$ denotes the greatest integer not exceeding $a_i$, and $\{a_i\} = a_i - \lfloor a_i \rfloor$. Prove that $a_i = a_{i+2}$ for $i$ sufficiently large.
+% Kunci: proof
+
+% === Soal 2 | Topik: aljabar | Tipe: fillinblank ===
+(A2) The sequence of real numbers $a_0, a_1, a_2, \dots$ is defined recursively by
+\begin{align*}
+a_0 = -1, \qquad \sum_{k=0}^n \frac{a_{n-k}}{k+1} = 0 \text{ for } n \geq 1.
+\end{align*}
+Show that $a_n > 0$ for $n \geq 1$.
+% Kunci: proof
+
+% === Soal 3 | Topik: aljabar | Tipe: fillinblank ===
+(A3) The sequence $c_0, c_1, \dots, c_n, \dots$ is defined by $c_0 = 1$, $c_1 = 0$ and $c_{n+2} = c_{n+1} + c_n$ for $n \geq 0$. Consider the set $S$ of ordered pairs $(x, y)$ for which there is a finite set $J$ of positive integers such that $x = \sum_{j\in J} c_j$, $y = \sum_{j\in J} c_{j-1}$. Prove that there exist real numbers $\alpha$, $\beta$ and $m$, $M$ with the following property: An ordered pair of nonnegative integers $(x, y)$ satisfies the inequality
+\begin{align*}
+m < \alpha x + \beta y < M
+\end{align*}
+if and only if $(x, y) \in S$.
+
+N.B. A sum over the elements of the empty set is assumed to be $0$.
+% Kunci: proof
+
+% === Soal 4 | Topik: aljabar | Tipe: fillinblank ===
+(A4) Prove the inequality
+\begin{align*}
+\sum_{i<j} \frac{a_ia_j}{a_i + a_j} \leq \frac{n}{2(a_1 + a_2 + \cdots + a_n)}\sum_{i<j} a_ia_j
+\end{align*}
+for positive real numbers $a_1, a_2, \dots, a_n$.
+% Kunci: proof
+
+% === Soal 5 | Topik: aljabar | Tipe: fillinblank ===
+(A5) Let $a$, $b$, $c$ be the sides of a triangle. Prove that
+\begin{align*}
+\frac{\sqrt{b+c-a}}{\sqrt{b} + \sqrt{c} - \sqrt{a}} + \frac{\sqrt{c+a-b}}{\sqrt{c} + \sqrt{a} - \sqrt{b}} + \frac{\sqrt{a+b-c}}{\sqrt{a} + \sqrt{b} - \sqrt{c}} \leq 3.
+\end{align*}
+% Kunci: proof
+
+% === Soal 6 | Topik: aljabar | Tipe: fillinblank ===
+(A6) Determine the smallest number $M$ such that the inequality
+\begin{align*}
+ab(a^2 - b^2) + bc(b^2 - c^2) + ca(c^2 - a^2) \leq M(a^2 + b^2 + c^2)^2
+\end{align*}
+holds for all real numbers $a$, $b$, $c$.
+
+\subsubsection*{Combinatorics}
+% Kunci: proof
+
+% === Soal 7 | Topik: kombinatorika | Tipe: fillinblank ===
+(C1) We have $n \geq 2$ lamps $L_1, \dots, L_n$ in a row, each of them being either on or off. Every second we simultaneously modify the state of each lamp as follows:
+\begin{itemize}
+\item if the lamp $L_i$ and its neighbours (only one neighbour for $i = 1$ or $i = n$, two neighbours for other $i$) are in the same state, then $L_i$ is switched off;
+\item otherwise, $L_i$ is switched on.
+\end{itemize}
+Initially all the lamps are off except the leftmost one which is on.
+\begin{itemize}
+\item[(a)] Prove that there are infinitely many integers $n$ for which all the lamps will eventually be off.
+\item[(b)] Prove that there are infinitely many integers $n$ for which the lamps will never be all off.
+\end{itemize}
+% Kunci: proof
+
+% === Soal 8 | Topik: kombinatorika | Tipe: fillinblank ===
+(C2) A diagonal of a regular $2006$-gon is called odd if its endpoints divide the boundary into two parts, each composed of an odd number of sides. Sides are also regarded as odd diagonals.
+
+Suppose the $2006$-gon has been dissected into triangles by $2003$ nonintersecting diagonals. Find the maximum possible number of isosceles triangles with two odd sides.
+% Kunci: proof
+
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+(C3) Let $S$ be a finite set of points in the plane such that no three of them are on a line. For each convex polygon $P$ whose vertices are in $S$, let $a(P)$ be the number of vertices of $P$, and let $b(P)$ be the number of points of $S$ which are outside $P$. Prove that for every real number $x$
+\begin{align*}
+\sum_P x^{a(P)}(1 - x)^{b(P)} = 1,
+\end{align*}
+where the sum is taken over all convex polygons with vertices in $S$.
+
+NB. A line segment, a point and the empty set are considered as convex polygons of $2$, $1$ and $0$ vertices, respectively.
+% Kunci: proof
+
+% === Soal 10 | Topik: kombinatorika | Tipe: fillinblank ===
+(C4) A cake has the form of an $n \times n$ square composed of $n^2$ unit squares. Strawberries lie on some of the unit squares so that each row or column contains exactly one strawberry; call this arrangement $A$.
+
+Let $B$ be another such arrangement. Suppose that every grid rectangle with one vertex at the top left corner of the cake contains no fewer strawberries of arrangement $B$ than of arrangement $A$. Prove that arrangement $B$ can be obtained from $A$ by performing a number of switches, defined as follows:
+
+A switch consists in selecting a grid rectangle with only two strawberries, situated at its top right corner and bottom left corner, and moving these two strawberries to the other two corners of that rectangle.
+% Kunci: proof
+
+% === Soal 11 | Topik: kombinatorika | Tipe: fillinblank ===
+(C5) An $(n, k)$-tournament is a contest with $n$ players held in $k$ rounds such that:
+\begin{itemize}
+\item[(i)] Each player plays in each round, and every two players meet at most once.
+\item[(ii)] If player $A$ meets player $B$ in round $i$, player $C$ meets player $D$ in round $i$, and player $A$ meets player $C$ in round $j$, then player $B$ meets player $D$ in round $j$.
+\end{itemize}
+Determine all pairs $(n, k)$ for which there exists an $(n, k)$-tournament.
+% Kunci: proof
+
+% === Soal 12 | Topik: kombinatorika | Tipe: fillinblank ===
+(C6) A holey triangle is an upward equilateral triangle of side length $n$ with $n$ upward unit triangular holes cut out. A diamond is a $60^\circ$-$120^\circ$ unit rhombus. Prove that a holey triangle $T$ can be tiled with diamonds if and only if the following condition holds: Every upward equilateral triangle of side length $k$ in $T$ contains at most $k$ holes, for $1 \leq k \leq n$.
+% Kunci: proof
+
+% === Soal 13 | Topik: geometri | Tipe: fillinblank ===
+(C7) Consider a convex polyhedron without parallel edges and without an edge parallel to any face other than the two faces adjacent to it.
+
+Call a pair of points of the polyhedron antipodal if there exist two parallel planes passing through these points and such that the polyhedron is contained between these planes.
+
+Let $A$ be the number of antipodal pairs of vertices, and let $B$ be the number of antipodal pairs of midpoints of edges. Determine the difference $A - B$ in terms of the numbers of vertices, edges and faces.
+
+\subsubsection*{Geometry}
+% Kunci: proof
+
+% === Soal 14 | Topik: geometri | Tipe: fillinblank ===
+(G1) Let $ABC$ be a triangle with incentre $I$. A point $P$ in the interior of the triangle satisfies
+\begin{align*}
+\angle PBA + \angle PCA = \angle PBC + \angle PCB.
+\end{align*}
+Show that $AP \geq AI$ and that equality holds if and only if $P$ coincides with $I$.
+% Kunci: proof
+
+% === Soal 15 | Topik: geometri | Tipe: fillinblank ===
+(G2) Let $ABCD$ be a trapezoid with parallel sides $AB > CD$. Points $K$ and $L$ lie on the line segments $AB$ and $CD$, respectively, so that $AK/KB = DL/LC$. Suppose that there are points $P$ and $Q$ on the line segment $KL$ satisfying
+\begin{align*}
+\angle APB = \angle BCD \quad \text{and} \quad \angle CQD = \angle ABC.
+\end{align*}
+Prove that the points $P$, $Q$, $B$ and $C$ are concyclic.
+% Kunci: proof
+
+% === Soal 16 | Topik: geometri | Tipe: fillinblank ===
+(G3) Let $ABCDE$ be a convex pentagon such that
+\begin{align*}
+\angle BAC = \angle CAD = \angle DAE \quad \text{and} \quad \angle ABC = \angle ACD = \angle ADE.
+\end{align*}
+The diagonals $BD$ and $CE$ meet at $P$. Prove that the line $AP$ bisects the side $CD$.
+% Kunci: proof
+
+% === Soal 17 | Topik: geometri | Tipe: fillinblank ===
+(G4) A point $D$ is chosen on the side $AC$ of a triangle $ABC$ with $\angle C < \angle A < 90^\circ$ in such a way that $BD = BA$. The incircle of $ABC$ is tangent to $AB$ and $AC$ at points $K$ and $L$, respectively. Let $J$ be the incentre of triangle $BCD$. Prove that the line $KL$ intersects the line segment $AJ$ at its midpoint.
+% Kunci: proof
+
+% === Soal 18 | Topik: geometri | Tipe: fillinblank ===
+(G5) In triangle $ABC$, let $J$ be the centre of the excircle tangent to side $BC$ at $A_1$ and to the extensions of sides $AC$ and $AB$ at $B_1$ and $C_1$, respectively. Suppose that the lines $A_1B_1$ and $AB$ are perpendicular and intersect at $D$. Let $E$ be the foot of the perpendicular from $C_1$ to line $DJ$. Determine the angles $\angle BEA_1$ and $\angle AEB_1$.
+% Kunci: proof
+
+% === Soal 19 | Topik: geometri | Tipe: fillinblank ===
+(G6) Circles $\omega_1$ and $\omega_2$ with centres $O_1$ and $O_2$ are externally tangent at point $D$ and internally tangent to a circle $\omega$ at points $E$ and $F$, respectively. Line $t$ is the common tangent of $\omega_1$ and $\omega_2$ at $D$. Let $AB$ be the diameter of $\omega$ perpendicular to $t$, so that $A$, $E$ and $O_1$ are on the same side of $t$. Prove that lines $AO_1$, $BO_2$, $EF$ and $t$ are concurrent.
+% Kunci: proof
+
+% === Soal 20 | Topik: geometri | Tipe: fillinblank ===
+(G7) In a triangle $ABC$, let $M_a$, $M_b$, $M_c$ be respectively the midpoints of the sides $BC$, $CA$, $AB$ and $T_a$, $T_b$, $T_c$ be the midpoints of the arcs $BC$, $CA$, $AB$ of the circumcircle of $ABC$, not containing the opposite vertices. For $i \in \{a, b, c\}$, let $\omega_i$ be the circle with $M_iT_i$ as diameter. Let $p_i$ be the common external tangent to $\omega_j$, $\omega_k$ ($\{i, j, k\} = \{a, b, c\}$) such that $\omega_i$ lies on the opposite side of $p_i$ than $\omega_j$, $\omega_k$ do. Prove that the lines $p_a$, $p_b$, $p_c$ form a triangle similar to $ABC$ and find the ratio of similitude.
+% Kunci: proof
+
+% === Soal 21 | Topik: geometri | Tipe: fillinblank ===
+(G8) Let $ABCD$ be a convex quadrilateral. A circle passing through the points $A$ and $D$ and a circle passing through the points $B$ and $C$ are externally tangent at a point $P$ inside the quadrilateral. Suppose that
+\begin{align*}
+\angle PAB + \angle PDC \leq 90^\circ \quad \text{and} \quad \angle PBA + \angle PCD \leq 90^\circ.
+\end{align*}
+Prove that $AB + CD \geq BC + AD$.
+% Kunci: proof
+
+% === Soal 22 | Topik: geometri | Tipe: fillinblank ===
+(G9) Points $A_1$, $B_1$, $C_1$ are chosen on the sides $BC$, $CA$, $AB$ of a triangle $ABC$, respectively. The circumcircles of triangles $AB_1C_1$, $BC_1A_1$, $CA_1B_1$ intersect the circumcircle of triangle $ABC$ again at points $A_2$, $B_2$, $C_2$, respectively ($A_2 \neq A$, $B_2 \neq B$, $C_2 \neq C$). Points $A_3$, $B_3$, $C_3$ are symmetric to $A_1$, $B_1$, $C_1$ with respect to the midpoints of the sides $BC$, $CA$, $AB$ respectively. Prove that the triangles $A_2B_2C_2$ and $A_3B_3C_3$ are similar.
+% Kunci: proof
+
+% === Soal 23 | Topik: geometri | Tipe: fillinblank ===
+(G10) To each side $a$ of a convex polygon we assign the maximum area of a triangle contained in the polygon and having $a$ as one of its sides. Show that the sum of the areas assigned to all sides of the polygon is not less than twice the area of the polygon.
+
+\subsubsection*{Number Theory}
+% Kunci: proof
+
+% === Soal 24 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N1) Determine all pairs $(x, y)$ of integers satisfying the equation
+\begin{align*}
+1 + 2^x + 2^{2x+1} = y^2.
+\end{align*}
+% Kunci: proof
+
+% === Soal 25 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N2) For $x \in (0, 1)$ let $y \in (0, 1)$ be the number whose $n$th digit after the decimal point is the $(2^n)$th digit after the decimal point of $x$. Show that if $x$ is rational then so is $y$.
+% Kunci: proof
+
+% === Soal 26 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N3) The sequence $f(1), f(2), f(3), \dots$ is defined by
+\begin{align*}
+f(n) = \frac{1}{n}\left(\left\lfloor\frac{n}{1}\right\rfloor + \left\lfloor\frac{n}{2}\right\rfloor + \cdots + \left\lfloor\frac{n}{n}\right\rfloor\right),
+\end{align*}
+where $\lfloor x \rfloor$ denotes the integer part of $x$.
+\begin{itemize}
+\item[(a)] Prove that $f(n + 1) > f(n)$ infinitely often.
+\item[(b)] Prove that $f(n + 1) < f(n)$ infinitely often.
+\end{itemize}
+% Kunci: proof
+
+% === Soal 27 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N4) Let $P$ be a polynomial of degree $n > 1$ with integer coefficients and let $k$ be any positive integer. Consider the polynomial $Q(x) = P(P(\dots P(P(x))\dots))$, with $k$ pairs of parentheses. Prove that $Q$ has no more than $n$ integer fixed points, i.e. integers satisfying the equation $Q(x) = x$.
+% Kunci: proof
+
+% === Soal 28 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N5) Find all integer solutions of the equation
+\begin{align*}
+\frac{x^7 - 1}{x - 1} = y^5 - 1.
+\end{align*}
+% Kunci: proof
+
+% === Soal 29 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N6) Let $a > b > 1$ be relatively prime positive integers. Define the weight of an integer $c$, denoted by $w(c)$, to be the minimal possible value of $|x| + |y|$ taken over all pairs of integers $x$ and $y$ such that
+\begin{align*}
+ax + by = c.
+\end{align*}
+An integer $c$ is called a local champion if $w(c) \geq w(c \pm a)$ and $w(c) \geq w(c \pm b)$.
+
+Find all local champions and determine their number.
+% Kunci: proof
+
+% === Soal 30 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N7) Prove that, for every positive integer $n$, there exists an integer $m$ such that $2^m + m$ is divisible by $n$.
+% Kunci: proof

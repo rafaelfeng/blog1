@@ -1,0 +1,14 @@
+% === Soal 4 | Topik: aljabar | Tipe: fillinblank ===
+(A4) Let $n$ be a positive integer, and consider a sequence $a_1, a_2, \dots, a_n$ of positive integers. Extend it periodically to an infinite sequence $a_1, a_2, \dots$ by defining $a_{n+i} = a_i$ for all $i \geq 1$. If
+\begin{align*}
+a_1 \leq a_2 \leq \cdots \leq a_n \leq a_1 + n
+\end{align*}
+and
+\begin{align*}
+a_{a_i} \leq n + i - 1 \quad \text{for } i = 1, 2, \dots, n,
+\end{align*}
+prove that
+\begin{align*}
+a_1 + \cdots + a_n \leq n^2.
+\end{align*}
+% Kunci: proof

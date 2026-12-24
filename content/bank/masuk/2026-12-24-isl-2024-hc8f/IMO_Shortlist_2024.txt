@@ -1,0 +1,181 @@
+% Judul  : IMO Shortlist 2024
+% Bundle : IMO / IMO Shortlist
+% Set ID : imo-shortlist-2024-ayz0el
+% Desk   : IMO Shortlist: kumpulan calon soal International Mathematical Olympiad.
+% Item   : 31
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Tipe: fillinblank ===
+(A1) Determine all real numbers $\alpha$ such that the number
+\begin{align*}
+\lfloor \alpha \rfloor + \lfloor 2\alpha \rfloor + \dots + \lfloor n\alpha \rfloor
+\end{align*}
+is a multiple of $n$ for every positive integer $n$. (Here $\lfloor z \rfloor$ denotes the greatest integer less than or equal to $z$.)
+% Kunci: proof
+
+% === Soal 2 | Topik: aljabar | Tipe: fillinblank ===
+(A2) Let $n$ be a positive integer. Find the minimum possible value of
+\begin{align*}
+S = 2^0x_0^2 + 2^1x_1^2 + \dots + 2^nx_n^2,
+\end{align*}
+where $x_0, x_1, \dots, x_n$ are nonnegative integers such that $x_0 + x_1 + \dots + x_n = n$.
+% Kunci: proof
+
+% === Soal 3 | Topik: aljabar | Tipe: fillinblank ===
+(A3) Decide whether for every sequence $(a_n)$ of positive real numbers,
+\begin{align*}
+\frac{3^{a_1} + 3^{a_2} + \dots + 3^{a_n}}{(2^{a_1} + 2^{a_2} + \dots + 2^{a_n})^2} < \frac{1}{2024}
+\end{align*}
+is true for at least one positive integer $n$.
+% Kunci: proof
+
+% === Soal 4 | Topik: aljabar | Tipe: fillinblank ===
+(A4) Let $\mathbb{Z}_{>0}$ be the set of all positive integers. Determine all subsets $S$ of $\{2^0, 2^1, 2^2, \dots\}$ for which there exists a function $f : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$ such that
+\begin{align*}
+S = \{f(a + b) - f(a) - f(b) \mid a, b \in \mathbb{Z}_{>0}\}.
+\end{align*}
+% Kunci: proof
+
+% === Soal 5 | Topik: aljabar | Tipe: fillinblank ===
+(A5) Find all periodic sequences $a_1, a_2, \dots$ of real numbers such that the following conditions hold for all $n \geq 1$:
+\begin{align*}
+a_{n+2} + a_n^2 = a_n + a_{n+1}^2 \qquad \text{and} \qquad |a_{n+1} - a_n| \leq 1.
+\end{align*}
+% Kunci: proof
+
+% === Soal 6 | Topik: aljabar | Tipe: fillinblank ===
+(A6) Let $a_0, a_1, a_2, \dots$ be an infinite strictly increasing sequence of positive integers such that for each $n \geq 1$ we have
+\begin{align*}
+a_n \in \left\{ \frac{a_{n-1} + a_{n+1}}{2}, \sqrt{a_{n-1} \cdot a_{n+1}} \right\}.
+\end{align*}
+Let $b_1, b_2, \dots$ be an infinite sequence of letters defined as
+\begin{align*}
+b_n = \begin{cases} A, & \text{if $a_n = \frac{1}{2}(a_{n-1} + a_{n+1})$;} \\ G, & \text{otherwise.} \end{cases}
+\end{align*}
+Prove that there exist positive integers $n_0$ and $d$ such that for all $n \geq n_0$ we have $b_{n+d} = b_n$.
+% Kunci: proof
+
+% === Soal 7 | Topik: aljabar | Tipe: fillinblank ===
+(A7) Let $\mathbb{Q}$ be the set of rational numbers. Let $f : \mathbb{Q} \to \mathbb{Q}$ be a function such that the following property holds: for all $x, y \in \mathbb{Q}$,
+\begin{align*}
+f(x + f(y)) = f(x) + y \qquad \text{or} \qquad f(f(x) + y) = x + f(y).
+\end{align*}
+Determine the maximum possible number of elements of $\{f(x) + f(-x) \mid x \in \mathbb{Q}\}$.
+% Kunci: proof
+
+% === Soal 8 | Topik: aljabar | Tipe: fillinblank ===
+(A8) Let $p \neq q$ be coprime positive integers. Determine all infinite sequences $a_1, a_2, \dots$ of positive integers such that the following conditions hold for all $n \geq 1$:
+\begin{align*}
+\max(a_n, a_{n+1}, \dots, a_{n+p}) - \min(a_n, a_{n+1}, \dots, a_{n+p}) = p \quad \text{and} \\
+\max(a_n, a_{n+1}, \dots, a_{n+q}) - \min(a_n, a_{n+1}, \dots, a_{n+q}) = q.
+\end{align*}
+
+\subsubsection*{Combinatorics}
+% Kunci: proof
+
+% === Soal 9 | Topik: kombinatorika | Tipe: fillinblank ===
+(C1) Let $n$ be a positive integer. A class of $n$ students run $n$ races, in each of which they are ranked with no draws. A student is eligible for a rating $(a, b)$ for positive integers $a$ and $b$ if they come in the top $b$ places in at least $a$ of the races. Their final score is the maximum possible value of $a - b$ across all ratings for which they are eligible. Find the maximum possible sum of all the scores of the $n$ students.
+% Kunci: proof
+
+% === Soal 10 | Topik: teori-bilangan | Tipe: fillinblank ===
+(C2) Let $n$ be a positive integer. The integers $1, 2, 3, \dots, n^2$ are to be written in the cells of an $n \times n$ board such that each integer is written in exactly one cell and each cell contains exactly one integer. For every integer $d$ with $d \mid n$, the $d$-division of the board is the division of the board into $(n/d)^2$ nonoverlapping sub-boards, each of size $d \times d$, such that each cell is contained in exactly one $d \times d$ sub-board. We say that $n$ is a cool number if the integers can be written on the $n \times n$ board such that, for each integer $d$ with $d \mid n$ and $1 < d < n$, in the $d$-division of the board, the sum of the integers written in each $d \times d$ sub-board is not a multiple of $d$. Determine all even cool numbers.
+% Kunci: proof
+
+% === Soal 11 | Topik: kombinatorika | Tipe: fillinblank ===
+(C3) Let $n$ be a positive integer. There are $2n$ knights sitting at a round table. They consist of $n$ pairs of partners, each pair of which wishes to shake hands. A pair can shake hands only when next to each other. Every minute, one pair of adjacent knights swaps places. Find the minimum number of exchanges of adjacent knights such that, regardless of the initial arrangement, every knight can meet her partner and shake hands at some time.
+% Kunci: proof
+
+% === Soal 12 | Topik: kombinatorika | Tipe: fillinblank ===
+(C4) On a board with $2024$ rows and $2023$ columns, Turbo the snail tries to move from the first row to the last row. On each attempt, he chooses to start on any cell in the first row, then moves one step at a time to an adjacent cell sharing a common side. He wins if he reaches any cell in the last row. However, there are $2022$ predetermined, hidden monsters in $2022$ of the cells, one in each row except the first and last rows, such that no two monsters share the same column. If Turbo unfortunately reaches a cell with a monster, his attempt ends and he is transported back to the first row to start a new attempt. The monsters do not move. Suppose Turbo is allowed to take $n$ attempts. Determine the minimum value of $n$ for which he has a strategy that guarantees reaching the last row, regardless of the locations of the monsters.
+% Kunci: proof
+
+% === Soal 13 | Topik: kombinatorika | Tipe: fillinblank ===
+(C5) Let $N$ be a positive integer. Geoff and Ceri play a game in which they start by writing the numbers $1, 2, \dots, N$ on a board. They then take turns to make a move, starting with Geoff. Each move consists of choosing a pair of integers $(k, n)$, where $k \geq 0$ and $n$ is one of the integers on the board, and then erasing every integer $s$ on the board such that $2^k \mid n - s$. The game continues until the board is empty. The player who erases the last integer on the board loses. Determine all values of $N$ for which Geoff can ensure that he wins, no matter how Ceri plays.
+% Kunci: proof
+
+% === Soal 14 | Topik: kombinatorika | Tipe: fillinblank ===
+(C6) Let $n$ and $T$ be positive integers. James has $4n$ marbles with weights $1, 2, \dots, 4n$. He places them on a balance scale, so that both sides have equal weight. Andrew may move a marble from one side of the scale to the other, so that the absolute difference in weights of the two sides remains at most $T$. Find, in terms of $n$, the minimum positive integer $T$ such that Andrew may make a sequence of moves such that each marble ends up on the opposite side of the scale, regardless of how James initially placed the marbles.
+% Kunci: proof
+
+% === Soal 15 | Topik: kombinatorika | Tipe: fillinblank ===
+(C7) Let $N$ be a positive integer and let $a_1, a_2, \dots$ be an infinite sequence of positive integers. Suppose that, for each $n > N$, $a_n$ is equal to the number of times $a_{n-1}$ appears in the list $a_1, a_2, \dots, a_{n-1}$. Prove that at least one of the sequences $a_1, a_3, a_5, \dots$ and $a_2, a_4, a_6, \dots$ is eventually periodic.
+% Kunci: proof
+
+% === Soal 16 | Topik: kombinatorika | Tipe: fillinblank ===
+(C8) Let $n$ be a positive integer. Given an $n \times n$ board, the unit cell in the top left corner is initially coloured black, and the other cells are coloured white. We then apply a series of colouring operations to the board. In each operation, we choose a $2 \times 2$ square with exactly one cell coloured black and we colour the remaining three cells of that $2 \times 2$ square black. Determine all values of $n$ such that we can colour the whole board black.
+
+\subsubsection*{Geometry}
+% Kunci: proof
+
+% === Soal 17 | Topik: geometri | Tipe: fillinblank ===
+(G1) Let $ABCD$ be a cyclic quadrilateral such that $AC < BD < AD$ and $\angle DBA < 90^{\circ}$. Point $E$ lies on the line through $D$ parallel to $AB$ such that $E$ and $C$ lie on opposite sides of line $AD$, and $AC = DE$. Point $F$ lies on the line through $A$ parallel to $CD$ such that $F$ and $C$ lie on opposite sides of line $AD$, and $BD = AF$. Prove that the perpendicular bisectors of segments $BC$ and $EF$ intersect on the circumcircle of $ABCD$.
+% Kunci: proof
+
+% === Soal 18 | Topik: geometri | Tipe: fillinblank ===
+(G2) Let $ABC$ be a triangle with $AB < AC < BC$, incentre $I$ and incircle $\omega$. Let $X$ be the point in the interior of side $BC$ such that the line through $X$ parallel to $AC$ is tangent to $\omega$. Similarly, let $Y$ be the point in the interior of side $BC$ such that the line through $Y$ parallel to $AB$ is tangent to $\omega$. Let $AI$ intersect the circumcircle of triangle $ABC$ again at $P \neq A$. Let $K$ and $L$ be the midpoints of $AB$ and $AC$, respectively. Prove that $\angle KIL + \angle YPX = 180^{\circ}$.
+% Kunci: proof
+
+% === Soal 19 | Topik: geometri | Tipe: fillinblank ===
+(G3) Let $ABCDE$ be a convex pentagon and let $M$ be the midpoint of $AB$. Suppose that segment $AB$ is tangent to the circumcircle of triangle $CME$ at $M$ and that $D$ lies on the circumcircles of triangles $AME$ and $BMC$. Lines $AD$ and $ME$ intersect at $K$, and lines $BD$ and $MC$ intersect at $L$. Points $P$ and $Q$ lie on line $EC$ so that $\angle PDC = \angle EDQ = \angle ADB$. Prove that lines $KP$, $LQ$, and $MD$ are concurrent.
+% Kunci: proof
+
+% === Soal 20 | Topik: geometri | Tipe: fillinblank ===
+(G4) Let $ABCD$ be a quadrilateral with $AB$ parallel to $CD$ and $AB < CD$. Lines $AD$ and $BC$ intersect at a point $P$. Point $X \neq C$ on the circumcircle of triangle $ABC$ is such that $PC = PX$. Point $Y \neq D$ on the circumcircle of triangle $ABD$ is such that $PD = PY$. Lines $AX$ and $BY$ intersect at $Q$. Prove that $PQ$ is parallel to $AB$.
+% Kunci: proof
+
+% === Soal 21 | Topik: geometri | Tipe: fillinblank ===
+(G5) Let $ABC$ be a triangle with incentre $I$, and let $\Omega$ be the circumcircle of triangle $BIC$. Let $K$ be a point in the interior of segment $BC$ such that $\angle BAK < \angle KAC$. The angle bisector of $\angle BKA$ intersects $\Omega$ at points $W$ and $X$ such that $A$ and $W$ lie on the same side of $BC$, and the angle bisector of $\angle CKA$ intersects $\Omega$ at points $Y$ and $Z$ such that $A$ and $Y$ lie on the same side of $BC$. Prove that $\angle WAY = \angle ZAX$.
+% Kunci: proof
+
+% === Soal 22 | Topik: geometri | Tipe: fillinblank ===
+(G6) Let $ABC$ be an acute triangle with $AB < AC$, and let $\Gamma$ be the circumcircle of $ABC$. Points $X$ and $Y$ lie on $\Gamma$ so that $XY$ and $BC$ intersect on the external angle bisector of $\angle BAC$. Suppose that the tangents to $\Gamma$ at $X$ and $Y$ intersect at a point $T$ on the same side of $BC$ as $A$, and that $TX$ and $TY$ intersect $BC$ at $U$ and $V$, respectively. Let $J$ be the centre of the excircle of triangle $TUV$ opposite the vertex $T$. Prove that $AJ$ bisects $\angle BAC$.
+% Kunci: proof
+
+% === Soal 23 | Topik: geometri | Tipe: fillinblank ===
+(G7) Let $ABC$ be a triangle with incentre $I$ such that $AB < AC < BC$. The second intersections of $AI$, $BI$, and $CI$ with the circumcircle of triangle $ABC$ are $M_A$, $M_B$, and $M_C$, respectively. Lines $AI$ and $BC$ intersect at $D$ and lines $BM_C$ and $CM_B$ intersect at $X$. Suppose the circumcircles of triangles $XM_BM_C$ and $XBC$ intersect again at $S \neq X$. Lines $BX$ and $CX$ intersect the circumcircle of triangle $SXM_A$ again at $P \neq X$ and $Q \neq X$, respectively. Prove that the circumcentre of triangle $SID$ lies on $PQ$.
+% Kunci: proof
+
+% === Soal 24 | Topik: geometri | Tipe: fillinblank ===
+(G8) Let $ABC$ be a triangle with $AB < AC < BC$, and let $D$ be a point in the interior of segment $BC$. Let $E$ be a point on the circumcircle of triangle $ABC$ such that $A$ and $E$ lie on opposite sides of line $BC$ and $\angle BAD = \angle EAC$. Let $I$, $I_B$, $I_C$, $J_B$, and $J_C$ be the incentres of triangles $ABC$, $ABD$, $ADC$, $ABE$, and $AEC$, respectively. Prove that $I_B$, $I_C$, $J_B$, and $J_C$ are concyclic if and only if $AI$, $I_BJ_C$, and $J_BI_C$ concur.
+
+\subsubsection*{Number Theory}
+% Kunci: proof
+
+% === Soal 25 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N1) Find all positive integers $n$ with the following property: for all positive divisors $d$ of $n$, we have that $d + 1 \mid n$ or $d + 1$ is prime.
+% Kunci: proof
+
+% === Soal 26 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N2) Determine all finite, nonempty sets $S$ of positive integers such that for every $a, b \in S$ there exists $c \in S$ with $a \mid b + 2c$.
+% Kunci: proof
+
+% === Soal 27 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N3) Determine all sequences $a_1, a_2, \dots$ of positive integers such that, for any pair of positive integers $m \leq n$, the arithmetic and geometric means
+\begin{align*}
+\frac{a_m + a_{m+1} + \dots + a_n}{n-m+1} \qquad \text{and} \qquad (a_ma_{m+1}\dots a_n)^{\frac{1}{n-m+1}}
+\end{align*}
+are both integers.
+% Kunci: proof
+
+% === Soal 28 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N4) Determine all positive integers $a$ and $b$ such that there exists a positive integer $g$ such that $\gcd(a^n + b, b^n + a) = g$ for all sufficiently large $n$.
+% Kunci: proof
+
+% === Soal 29 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N5) Let $S$ be a finite nonempty set of prime numbers. Let $1 = b_1 < b_2 < \dots$ be the sequence of all positive integers whose prime divisors all belong to $S$. Prove that, for all but finitely many positive integers $n$, there exist positive integers $a_1, a_2, \dots, a_n$ such that
+\begin{align*}
+\frac{a_1}{b_1} + \frac{a_2}{b_2} + \dots + \frac{a_n}{b_n} = \left\lceil \frac{1}{b_1} + \frac{1}{b_2} + \dots + \frac{1}{b_n} \right\rceil.
+\end{align*}
+% Kunci: proof
+
+% === Soal 30 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N6) Let $n$ be a positive integer. We say that a polynomial $P$ with integer coefficients is $n$-good if there exists a polynomial $Q$ of degree $2$ with integer coefficients such that $Q(k)(P(k) + Q(k))$ is never divisible by $n$ for any integer $k$. Determine all integers $n$ such that every polynomial with integer coefficients is an $n$-good polynomial.
+% Kunci: proof
+
+% === Soal 31 | Topik: teori-bilangan | Tipe: fillinblank ===
+(N7) Let $\mathbb{Z}_{>0}$ denote the set of positive integers. Let $f : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$ be a function satisfying the following property: for $m, n \in \mathbb{Z}_{>0}$, the equation
+\begin{align*}
+f(mn)^2 = f(m^2)f(f(n))f(mf(n))
+\end{align*}
+holds if and only if $m$ and $n$ are coprime. For each positive integer $n$, determine all the possible values of $f(n)$.
+% Kunci: proof
