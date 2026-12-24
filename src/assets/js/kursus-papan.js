@@ -127,8 +127,31 @@
   }
   function jejak(sesi) { var N = { hadir: 'hadir', izin: 'izin', sakit: 'sakit', alpa: 'tanpa kabar' }; return el('div', sesi.filter(function (s) { return s.hadir; }).slice(-30).map(function (s) { return el('i', null, { 'data-h': s.hadir, title: K.tglPendek(s.mulai) + ': ' + N[s.hadir] }); }), { 'class': 'ks-jejak', 'aria-hidden': 'true' }); }
   function sapa(nama) { var j = new Date(Date.now() + WIB).getUTCHours(); return 'Selamat ' + (j < 11 ? 'pagi' : j < 15 ? 'siang' : j < 18 ? 'sore' : 'malam') + ', ' + nama; }
+  // the next session inside a sentence: "berikutnya besok 09.00"
+  function nanti(s) { var k = K.kapan(s.mulai); return 'berikutnya ' + (/^(Hari|Besok)/.test(k) ? k.toLowerCase() : k) + ' ' + K.jam(s.mulai); }
   function namaku() { var a = window.PBAkun && window.PBAkun.get(); return a ? String(a.nama || '').trim().split(/\s+/)[0] : ''; }
   function kalimat(L) { L = L.filter(Boolean); return L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + (L.length > 2 ? ',' : '') + ' dan ' + L[L.length - 1]; }
 
-  K.papan = { ruang: ruang, bagian: bagian, penggaris: penggaris, berikut: berikut, perlu: perlu, tenggat: tenggat, pr: pr, kelas: kelas, daftarKelas: daftarKelas, agenda: agenda, tombolIzin: tombolIzin, tagihan: tagihan, BAYAR: BAYAR, grafik: grafik, persen: persen, angka: angka, hadir: hadir, jejak: jejak, sapa: sapa, namaku: namaku, kalimat: kalimat };
+  // ---- cards of a dashboard. The colours come from src/assets/css/ruang-alat.css
+  function sampul(k) { var x = el('span', null, { 'class': 'kl-sampul ra-motif', 'data-w': K.warna(k.slug || k.kursus), 'aria-hidden': 'true' }); window.PBAman.isi(x, window.PBKelas.svg(k.slug ? k : { slug: k.kursus, nama: k.nama })); return x; }
+  // the greeting: what waits today, on a coloured band. isi: more elements
+  function sambut(judul, teks, isi) { return el('header', [el('div', [el('p', K.tanggal(Date.now()), { 'class': 'ra-tanggal' }), el('h1', judul), teks ? el('p', teks) : ''].concat(isi || []))], { 'class': 'rk-sapa ra-sambut' }); }
+  // a ring for a share of 100, with the number inside
+  function donat(persen, label) { var x = el('span', persen == null ? '–' : Math.round(persen) + '%', { 'class': 'ra-donat', role: 'img', 'aria-label': label + ': ' + (persen == null ? 'belum ada' : Math.round(persen) + ' persen') }); x.style.setProperty('--p', persen || 0); return x; }
+  // L: [{ nama, isi (text or element), ket, sisi: element at the right, href }]
+  function kartu(L) { return el('ul', L.filter(Boolean).map(function (x) { return el('li', el(x.href ? 'a' : 'div', [el('span', [el('span', x.nama, { 'class': 'ra-nama' }), x.isi == null ? '' : el('strong', x.isi), x.ket ? el('small', x.ket) : '']), x.sisi || ''], { href: x.href || null })); }), { 'class': 'ra-kartu' }); }
+  // a class as a card: its colour and drawing, what comes next, how far it is
+  function kartuKelas(k, href, ket, tanda) {
+    var m = k.maju || {};
+    return el('li', el('a', [sampul(k), el('span', [K.JENIS[k.jenis], k.jenjang].filter(Boolean).join(' '), { 'class': 'ra-jenis' }), el('strong', k.nama), el('span', ket, { 'class': 'ra-ket' }), tanda || '',
+      m.dari ? el('span', [K.ukur(m.sesi, m.dari, m.sesi + ' dari ' + m.dari + ' sesi selesai'), el('small', m.sesi + ' dari ' + m.dari + ' sesi')], { 'class': 'ra-maju' }) : el('small', 'Belum ada sesi')], { href: href }));
+  }
+  function kartuDaftar(L) { return el('ul', L, { 'class': 'ra-kelas' }); }
+  // columns for a few months. L: [{ nama, n, teks }]
+  function kolom(L, label) {
+    var maks = Math.max.apply(null, L.map(function (x) { return x.n; }).concat(1));
+    return el('div', L.map(function (x) { var b = el('i'); b.style.height = (x.n ? Math.max(3, 100 * x.n / maks) : 0) + '%'; return el('div', [el('b', x.teks), el('span', b), el('small', x.nama)], { title: x.nama + ': ' + x.teks }); }), { 'class': 'ra-kolom', role: 'img', 'aria-label': label + ': ' + L.map(function (x) { return x.nama + ' ' + x.teks; }).join(', ') });
+  }
+
+  K.papan = { sampul: sampul, sambut: sambut, donat: donat, kartu: kartu, kartuKelas: kartuKelas, kartuDaftar: kartuDaftar, kolom: kolom, ruang: ruang, bagian: bagian, penggaris: penggaris, berikut: berikut, perlu: perlu, tenggat: tenggat, pr: pr, kelas: kelas, daftarKelas: daftarKelas, agenda: agenda, tombolIzin: tombolIzin, tagihan: tagihan, BAYAR: BAYAR, grafik: grafik, persen: persen, angka: angka, hadir: hadir, jejak: jejak, sapa: sapa, namaku: namaku, nanti: nanti, kalimat: kalimat };
 })();

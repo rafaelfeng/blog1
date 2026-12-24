@@ -11,8 +11,8 @@
     PGRST202: / pengelola( |$)/.test(document.documentElement.getAttribute('data-level')) ? 'Basis data situs belum diperbarui. Jalankan supabase/kursus.sql di Supabase.' : 'Bagian ini belum menyala di situs ini. Coba lagi nanti.',
     'bukan anggota kelas': 'Kelas ini hanya bisa dibuka oleh murid dan pengajarnya.', 'bukan pengajar': 'Hanya pengajar kelas ini yang bisa melakukannya.', 'bukan pengelola': 'Halaman ini hanya untuk pengelola situs.',
     'tidak ada': 'Tidak ditemukan. Mungkin sudah dihapus, atau akunmu tidak punya akses.', 'penuh kelas': 'Kelas ini sudah penuh.', 'sudah ikut': 'Kamu sudah terdaftar di kelas ini.', 'pengajar sendiri': 'Pengajar kelas tidak bisa sekaligus menjadi muridnya.',
-    maksimal: 'Jumlahnya sudah mencapai batas.', menit: 'Durasi harus antara 15 dan 600 menit.', waktu: 'Periksa lagi waktunya. Akhir harus setelah awal.', 'sudah diisi': 'Jurnal sesi ini sudah diisi.', 'belum mulai': 'Belum waktunya.', batal: 'Sesi ini dibatalkan.',
-    ringkas: 'Tulis dulu apa yang dipelajari.', tautan: 'Tautan harus diawali https://', judul: 'Isi judulnya.', 'soal bank': 'Alamat soal tidak dikenali.', materi: 'Pilih berkas atau isi tautannya.', berkas: 'Berkas tidak bisa dibaca. Pakai PDF, JPG, atau PNG.',
+    'perlu persetujuan': 'Pengelola perlu menyetujuinya dulu. Kirim lewat tombol Minta persetujuan.', drive: 'Folder harus berupa tautan Google Drive.', alasan: 'Tulis dulu apa yang perlu diperbaiki.', 'sudah disetujui': 'Ini sudah disetujui.', maksimal: 'Jumlahnya sudah mencapai batas.', menit: 'Durasi harus antara 15 dan 600 menit.', waktu: 'Periksa lagi waktunya. Akhir harus setelah awal.', 'sudah diisi': 'Jurnal sesi ini sudah diisi.', 'belum mulai': 'Belum waktunya.', batal: 'Sesi ini dibatalkan.',
+    ringkas: 'Tulis dulu apa yang dipelajari.', tautan: 'Tautan harus diawali https://', judul: 'Isi judulnya.', 'soal bank': 'Alamat soal tidak dikenali.', materi: 'Isi tautannya.', berkas: 'Berkas tidak bisa dibaca. Pakai PDF, JPG, atau PNG.',
     'terlalu besar': 'Berkas terlalu besar. Batasnya 3 MB; untuk yang lebih besar, bagikan tautannya.', penuh: 'Ruang berkas situs sudah penuh. Pakai tautan, atau hubungi pengelola.', 'soal belum lengkap': 'Masih ada soal tanpa isi, pilihan, atau kunci.',
     'sudah dikerjakan': 'Sudah ada murid yang mengerjakan. Teks, kunci, dan poin masih bisa diubah, tetapi soal tidak bisa ditambah, dihapus, atau diganti jenisnya.', nilai: 'Nilai di luar batas soal ini.', 'belum selesai': 'Murid ini masih mengerjakan.',
     'uraian belum dinilai': 'Masih ada jawaban uraian yang belum dinilai.', tutup: 'Waktunya sudah habis atau sudah ditutup.', periode: 'Isi nama periode dan tanggalnya.', penilaian: 'Isi keempat penilaian sebelum menerbitkan.', 'rapor ada': 'Murid ini sudah punya rapor dengan nama periode itu.',
@@ -25,6 +25,23 @@
       e.teks = PESAN[e.kode] || PESAN[e.message] || (/schema cache/.test(e.message) ? PESAN.PGRST202 : e.teks);
       throw e;
     });
+  }
+
+  // ---- what stands behind a link, and the address that may be shown inside a page (Google Drive, YouTube)
+  function kenali(t) {
+    var u; try { u = new URL(t); } catch (e) { return { n: 'Tautan', j: 'lain' }; }
+    var h = u.hostname.replace(/^www\./, ''), m;
+    if (h === 'docs.google.com' && (m = /^\/(document|spreadsheets|presentation|forms)\/(?:u\/\d+\/)?d\/([\w-]+)/.exec(u.pathname))) return { n: { document: 'Google Docs', spreadsheets: 'Google Sheets', presentation: 'Google Slides', forms: 'Google Forms' }[m[1]], j: 'dokumen', lihat: m[1] === 'forms' || m[2] === 'e' ? '' : 'https://docs.google.com/' + m[1] + '/d/' + m[2] + '/preview' };
+    if (h === 'drive.google.com' && (m = /^\/file\/(?:u\/\d+\/)?d\/([\w-]+)/.exec(u.pathname) || /^\/open$/.test(u.pathname) && [0, u.searchParams.get('id')])) return { n: 'Berkas Google Drive', j: 'drive', lihat: /^[\w-]+$/.test(m[1] || '') ? 'https://drive.google.com/file/d/' + m[1] + '/preview' : '' };
+    if (h === 'drive.google.com' && (m = /^\/drive\/(?:u\/\d+\/)?folders\/([\w-]+)/.exec(u.pathname))) return { n: 'Folder Google Drive', j: 'folder', lihat: 'https://drive.google.com/embeddedfolderview?id=' + m[1] + '#list' };
+    if ((h === 'youtube.com' || h === 'm.youtube.com' || h === 'youtu.be') && (m = /(?:^\/|[?&]v=|\/live\/|\/shorts\/)([\w-]{11})(?=$|[?&/])/.exec(h === 'youtu.be' ? u.pathname : u.pathname + u.search))) return { n: 'Video YouTube', j: 'video', lihat: 'https://www.youtube-nocookie.com/embed/' + m[1] };
+    return { n: 'Tautan ' + h, j: 'lain' };
+  }
+  // the file in a window over the page; whoever may not open it in Drive sees that from Google
+  function lihatTautan(t, judul) {
+    var x = kenali(t), d = el('dialog', [el('div', [el('h2', judul), el('a', 'Buka di tab baru', { 'class': 'btn btn-ghost', href: t, target: '_blank', rel: 'noopener noreferrer' }), A.tombol('Tutup', function () { d.close(); })], { 'class': 'ra-lihat-atas' }),
+      el('iframe', null, { src: x.lihat, title: judul, allow: 'fullscreen', referrerpolicy: 'no-referrer', sandbox: 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms' }), el('p', 'Kosong atau diminta izin? Buka di tab baru dengan akun Google yang diberi akses.', { 'class': 'muted' })], { 'class': 'kt-dialog ra-lihat', 'aria-label': judul });
+    d.addEventListener('close', function () { d.remove(); }); document.body.appendChild(d); d.showModal();
   }
 
   // ---- times: always WIB, whatever the clock of the device says
@@ -244,7 +261,7 @@
     return x;
   }
 
-  window.Kursus = { A: A, ROOT: ROOT, cfg: cfg, rpc: rpc, tanggal: tanggal, tglPendek: tglPendek, tglIso: tglIso, bulan: bulan, jam: jam, rentang: rentang, hariKe: hariKe, isoHari: isoHari, keInput: keInput, dariInput: dariInput, kapan: kapan, rupiah: rupiah, JENIS: JENIS, SATUAN: SATUAN, harga: harga,
+  window.Kursus = { kenali: kenali, lihatTautan: lihatTautan, A: A, ROOT: ROOT, cfg: cfg, rpc: rpc, tanggal: tanggal, tglPendek: tglPendek, tglIso: tglIso, bulan: bulan, jam: jam, rentang: rentang, hariKe: hariKe, isoHari: isoHari, keInput: keInput, dariInput: dariInput, kapan: kapan, rupiah: rupiah, JENIS: JENIS, SATUAN: SATUAN, harga: harga,
     pilihan: pilihan, centang: centang, baris: baris, kosong: kosong, pil: pil, paragraf: paragraf, tautan: tautan, berTautan: berTautan, wa: wa, sudut: sudut, wajibMasuk: wajibMasuk, galatHalaman: galatHalaman, param: param, tab: tab, layar: layar, remah: remah, judul: judul, ukur: ukur, saring: saring, warna: window.PBWarna, latex: latex, isiSoal: isiSoal, jawaban: jawaban, percakapan: percakapan,
     bacaBerkas: bacaBerkas, kecilkan: kecilkan, unduh: unduh, foto: foto, kalender: kalender, ics: ics, statusSesi: statusSesi, masukSesi: masukSesi };
 })();

@@ -355,3 +355,39 @@ details.kt-kotak { margin: 24px 0 0; padding: 16px 22px; }
 .kt-ringkas { margin: 0 0 12px; padding-left: 1.2em; }
 .kt-ringkas a { display: inline-block; min-width: 1.6em; text-align: center; font-weight: 700; }
 @media (max-width: 700px) { .kt-panitia-isi { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- head of the lists, preparation, check of the device ---------- */
+.kt-hero { --kt-putih: #fff; --kt-kuning: #FFCF33; position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 0 0 22px; padding: 36px 44px; border-radius: 26px; overflow: hidden; color: var(--kt-putih); background: var(--petak-gelap), radial-gradient(60% 150% at 92% 10%, rgba(255, 207, 51, .3), transparent 60%), linear-gradient(118deg, #0E1A5E, #2340D6 78%); box-shadow: 0 24px 50px -30px rgba(18, 26, 62, .7); }
+.situs.kontes-page main .kt-hero h1 { margin: 0 0 8px; font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.05; color: var(--kt-putih); }
+.situs.kontes-page main .kt-hero .bk-lead { margin: 0; max-width: 46ch; color: var(--kt-putih); }
+.kt-hero-jam { flex: none; width: 168px; margin: -14px 0; }
+.kt-hero-jam path, .kt-hero-jam circle { fill: none; stroke: var(--kt-putih); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.kt-hero-jam .l { opacity: .45; }
+.kt-hero-jam .g { opacity: .7; }
+.kt-hero-jam .k { fill: var(--kt-kuning); stroke: none; }
+.kt-hero-jam .j { stroke-width: 7; }
+.kt-hero-jam .p { fill: var(--kt-putih); }
+.kt-bekal { margin: 0 0 40px; }
+.situs .kt-bekal h2 { margin: 0 0 14px; font-size: 1.5rem; }
+.kt-bekal ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.kt-bekal a { display: grid; align-content: start; gap: 4px; height: 100%; padding: 22px 24px; border: 1px solid var(--rule); border-radius: 18px; color: var(--ink-2); text-decoration: none; background: linear-gradient(160deg, var(--card) 45%, var(--biru-muda)); box-shadow: 0 14px 30px -24px rgba(18, 26, 62, .5); }
+.kt-bekal strong { font-size: 1.14rem; color: var(--ink); }
+.kt-bekal a:hover { border-color: var(--biru); }
+.kt-bekal a:hover strong { color: var(--biru); }
+.kt-bekal a:focus-visible { outline: 2px solid var(--biru); outline-offset: 2px; }
+.kt-siap-cek { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.situs .kt-siap-cek h2 { margin: 0 0 4px; font-size: 1.08rem; }
+.kt-siap-cek p { margin: 0 0 12px; font-size: .94rem; }
+.kt-siap-cek ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; font-size: .94rem; }
+.kt-siap-cek ul:empty { display: none; }
+.kt-siap-cek li { position: relative; padding-left: 28px; }
+.kt-siap-cek li::before { content: "✓"; position: absolute; left: 0; font-weight: 800; color: #2E6B3A; }
+.kt-siap-cek li[data-ok="0"]::before { content: "!"; left: 5px; color: #8F2F2F; }
+.kontes-hasil-tampil .kt-siap-cek { display: none; }
+@media (max-width: 760px) {
+  .kt-hero { padding: 26px 22px; border-radius: 20px; }
+  .kt-hero-jam { width: 92px; align-self: flex-start; margin: 0; }
+  .kt-bekal ul { grid-template-columns: 1fr; gap: 10px; }
+  .kt-bar:has(.au-bilah) { flex-wrap: wrap; gap: 6px 12px; }
+  .kt-bar .au-bilah .au-tombol { min-width: 38px; padding: 0 8px; }
+}

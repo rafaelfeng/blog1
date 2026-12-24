@@ -21,6 +21,7 @@ const cry = require('./lib/crypto');
 const loadOsnBook = require('./lib/osnbook');
 const answersLib = require('./lib/answers');
 const paketTpl = require('./lib/bank-paket');
+const simulasiTpl = require('./lib/simulasi-templates');
 const koleksiTpl = require('./lib/koleksi-templates');
 const kursusTpl = require('./lib/kursus-templates');
 const platformTpl = require('./lib/platform-templates');
@@ -428,6 +429,7 @@ function writeBank(site, bank, books) {
     write(`bank/paket/${set.key}/cetak.html`, paketTpl.paketPrintPage({ site, set, comp: compOf(set.k) }));
   }
   write('bank/latihan/index.html', paketTpl.latihanPage({ site, tax: rules.tax, reg: rules.reg, items }));
+  write('simulasi/index.html', simulasiTpl.simulasiPage({ site, tax: rules.tax, reg: rules.reg, items, papan: setList.length }));
   write('bank/latihan/cetak.html', paketTpl.latihanPrintPage({ site }));
   const daftar = Daftar.kemas(items);
   if (site.forum) {
@@ -454,7 +456,7 @@ function writeBank(site, bank, books) {
   fs.writeFileSync(path.join(dir, 'aturan.json'), JSON.stringify({ tax: rules.tax, reg: rules.reg, logo: Logos.all() }));
   // daily and weekly problem (content/bank/harian.yml, picked by scripts/harian.js)
   if (site.harian) write('soal-harian/index.html', bankTpl.harianPage({ site, tax: rules.tax, now: site.harian.now, byId: site.harian.byId }));
-  return { items, kontes, tax: rules.tax };
+  return { items, kontes, tax: rules.tax, papan: setList.length };
 }
 
 // today's (WIB) daily and weekly problem, for the front page and soal-harian/
@@ -479,7 +481,6 @@ function loadKontes(site, bank, now) {
   });
 }
 function writeKontes(site, daftar, now) {
-  fs.copyFileSync(path.join(__dirname, 'lib', 'kontes.js'), path.join(DIST, 'assets', 'js', 'konteslib.js'));
   if (site.server) {
     const merek = (html) => (site.sewa ? sewaTpl.denganMerek(html) : html);
     write('kontes/ikut/index.html', merek(kontesTpl.ikutPage({ site })));
@@ -645,6 +646,7 @@ async function main() {
   copyDir(path.join(SRC, 'editor'), path.join(DIST, 'editor'));
   fs.copyFileSync(path.join(ROOT, 'latex', 'tikz-preamble.tex'), path.join(DIST, 'editor', 'tikz-preamble.tex'));
   for (const f of ['tex.js', 'osnparse.js', 'answers.js']) fs.copyFileSync(path.join(__dirname, 'lib', f), path.join(DIST, 'assets', 'js', f));
+  fs.copyFileSync(path.join(__dirname, 'lib', 'kontes.js'), path.join(DIST, 'assets', 'js', 'konteslib.js'));
   // problem database: the same classifier in the editor, with js-yaml (MIT) for the file header
   fs.copyFileSync(path.join(__dirname, 'lib', 'bank.js'), path.join(DIST, 'assets', 'js', 'banklib.js'));
   fs.copyFileSync(path.join(__dirname, 'lib', 'intake.js'), path.join(DIST, 'assets', 'js', 'intake.js'));
@@ -736,7 +738,7 @@ async function main() {
   if (site.kontes) writeKontes(site, kontes, now);
   if (site.rencana) for (const [rel, html] of belajarTpl.halaman({ site, tax: bank.rules.tax, books })) write(rel, html);
   write('index.html', platformTpl.landingPage({ site, books, data }));
-  if (site.kursus) write('kursus/index.html', kursusTpl.kursusPage({ site }));
+  if (site.kursus) write('kursus/index.html', kursusTpl.kursusPage({ site, jumlah: data ? { soal: data.items.length, naskah: data.papan } : {} }));
   if (site.kursus && site.server) for (const [rel, html] of [['kursus/kelas.html', kursusTpl.kelasPage({ site })], ...require('./lib/kursus-ruang-templates').halaman({ site })]) write(rel, html);
   if (site.kursus && site.server) write('jadi-pengajar.html', lamaranTpl.lamaranPage({ site }));
   for (const book of books) write(kelasLib.urlBuku(site, book.slug), tpl.bookFeaturePage({ site, book }));

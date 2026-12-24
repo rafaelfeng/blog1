@@ -51,6 +51,33 @@ Around a quiz: `susun` (write, or read a `.tex` file, see docs/import-tex.md), `
 | Help | question, problem, private class | question | asks for a substitute | answers, assigns the substitute |
 | Teaching | | | free hours, profile, sessions and fee per month | marks fees as paid, CSV |
 
+## Tools
+
+Run `supabase/alat-kursus.sql` once in the SQL Editor, after `kursus.sql`. Without it the pages work and hide what
+is marked with a star here.
+
+| Tool | Where | What it does |
+| --- | --- | --- |
+| Logbook window | *Sesi dan jurnal*, *Jurnal* in the dashboard | preparation, journal and attendance, material and recording, and messages with the manager*. A draft stays in the browser until it is saved |
+| Google Drive folder* | *Materi* → *Folder Drive* | one folder for recordings, notes and sheets. Nothing is uploaded to the site: tutors add links, the site shows a preview |
+| Approval* | *Materi*, *Tugas* | what a tutor shares, and each quiz with a time limit, waits for a manager. "Perlu diperbaiki" comes back with a remark. A manager can switch this off per class in the window of the Drive folder |
+| Table of tasks | *Tugas dan kuis* of a tutor | state, dates, who has handed in, statistics per question, printing on paper, reminder, copy |
+| Figures of a tutor* | dashboard and *Honor* | logbooks on time, material on time, attendance, six months of sessions |
+| Timed simulation | *Tugas* → *Simulasi* | a quiz that starts with 90 minutes |
+
+A folder in Drive must be shared as "anyone with the link" (or with the accounts of the pupils), otherwise pupils see
+a request for access. The site cannot check this.
+
+**Pupils and the tools of tutors.** The page of a class is one page for both, so the scripts of the tutor
+(`kursus-guru-*.js`) are named only inside `<template data-skrip-guru>` and are loaded after the server has said that
+the reader teaches this class. That keeps the tools out of the page of a pupil; what protects the data are the
+checks in the SQL functions. A test keeps the names out of the rest of the page.
+
+**`simulasi/`** is open to everybody: a real paper or a mix of problems, with a clock, an answer sheet, scratch paper, larger text and
+a result per topic. Problems without an answer key are marked by the pupil next to the solution, and the result says how many
+those are. A running simulation is kept in the browser; results go to the account of a member* (at most 200).
+`alat-ujian.js` (`PBUjian`) holds the exam tools; quizzes of a class and the contest room use the same ones.
+
 ## Promoting a class
 
 In *Kelas* → *Ubah kelas* → *Tampilan dan promosi*, for each class:
@@ -104,7 +131,8 @@ local Postgres only: `supabase/uji-kursus.sql`. Frame and menus: `scripts/lib/ku
 `kursus-alat.js` (calls, times, `K.layar` for the parts of a room) and `kursus-papan.js` (week ruler, lists, invoices).
 Promotion: `src/assets/js/kelas-kartu.js` (`PBKelas`: drawings, price, places, choice of the class; shared by the course
 area and the pop-up), `promo.js`, `src/assets/css/kelas-kartu.css`; `promosi` in `scripts/lib/templates.js` lists the pages.
-Looks: `src/assets/css/ruang-kelas.css` (frame, ruler, rooms; classes `rk-`) over `kursus.css`.
+Tools: `supabase/alat-kursus.sql` with the access test `supabase/uji-alat-kursus.sql`; `kursus-guru-sesi.js` and `kursus-guru-tab.js` (`KursusGuru`).
+Looks: `src/assets/css/ruang-kelas.css` (frame, ruler, rooms; classes `rk-`) over `kursus.css`; `ruang-alat.css` (dashboards, logbook window, tables, public pages; `ra-`).
 The script of a room needs a part for each entry of its menu; a test checks it.
 Texts written by tutors and pupils go through `KontesAlat.html` or text nodes, never `innerHTML`.
 `rapor.html` is the only normal page that may be printed (`boleh-cetak`).

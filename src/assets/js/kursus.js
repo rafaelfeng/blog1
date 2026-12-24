@@ -73,6 +73,8 @@
     if (d.some(X.buka) && !d.every(X.buka) && d.length > 2) { var c = K.centang('Masih menerima murid'); c.masukan.addEventListener('change', function () { mau.buka = c.masukan.checked; lukis(); }); saring.appendChild(c); }
     if (d.length > 6) saring.appendChild(el('input', null, { type: 'search', placeholder: 'Cari materi, pengajar, atau hari', 'aria-label': 'Cari kelas', oninput: function (ev) { mau.cari = ev.target.value; lukis(); } }));
     if (saring.firstChild) saring.appendChild(hasil);
+    var n = d.filter(X.buka).length, angka = A.$('[data-kursus-angka]');
+    if (n && angka) { A.$('dd', angka).textContent = n; angka.hidden = false; }
     lukis(); atas(d); buka(true);
   }).catch(function () { buka(false); });
 

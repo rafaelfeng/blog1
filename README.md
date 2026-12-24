@@ -138,6 +138,11 @@ or change a line in `content/bank/harian.yml`. Locally: `node scripts/harian.js 
 `/kontes/` holds timed contests, one file each in `content/kontes/`. Practice contests work on the
 static site; official contests use the server. How to add a contest and how it works: [`docs/contest-system.md`](docs/contest-system.md).
 
+## Mock exams
+
+`/simulasi/` gives the real papers of the problem bank, or a mix of problems, with a clock, an answer sheet and a
+result per topic. It is built from the bank by itself; [`docs/kursus.md`](docs/kursus.md), "Tools", describes it.
+
 ## Members, official contests, Cloudflare Pages
 
 With a Supabase project in `site.yml` (`server`), visitors sign up themselves, see the solutions of the

@@ -147,7 +147,7 @@
   function mulai() {
     var judul = A.isian('Judul', { maxlength: 160, required: true, nilai: t.judul, placeholder: 'Kuis 1: ketaksamaan' }), petunjuk = A.isian('Petunjuk', { rows: 2, maxlength: 2000, nilai: t.petunjuk }, 'Dibaca murid sebelum mulai.');
     var buka = A.isian('Dibuka (WIB)', { type: 'datetime-local', nilai: K.keInput(t.buka) }, 'Kosong berarti sekarang.'), tutup = A.isian('Tenggat (WIB)', { type: 'datetime-local', nilai: K.keInput(t.tutup) }, 'Kosong berarti tanpa tenggat.');
-    var menit = A.isian('Batas waktu (menit)', { type: 'number', min: 0, max: 600, nilai: t.menit, disabled: terkunci }, '0 berarti bebas. Dihitung sejak murid menekan mulai.');
+    var menit = A.isian('Batas waktu (menit)', { type: 'number', min: 0, max: 600, nilai: t.menit, disabled: terkunci }, '0 berarti tugas biasa. Dengan batas waktu, ini menjadi simulasi yang waktunya dihitung sejak murid menekan mulai.');
     var tampil = K.centang('Tampilkan ke murid', t.tampil), nilai = K.centang('Bagikan nilai begitu selesai dinilai', t.nilaiTampil);
     [[judul, 'judul'], [petunjuk, 'petunjuk'], [menit, 'menit', Number], [buka, 'buka', K.dariInput], [tutup, 'tutup', K.dariInput]].forEach(function (x) { x[0].masukan.addEventListener('input', function () { t[x[1]] = x[2] ? x[2](x[0].masukan.value) : x[0].masukan.value; ingat(); }); });
     tampil.masukan.addEventListener('change', function () { t.tampil = tampil.masukan.checked; ingat(); }); nilai.masukan.addEventListener('change', function () { t.nilaiTampil = nilai.masukan.checked; ingat(); });
@@ -188,7 +188,16 @@
           if (!nomor) { nomor = n; SIMPAN = 'pb.susun.' + kode + '.' + n; history.replaceState(null, '', '?k=' + kode + '&t=' + n); }
           kabar.textContent = tanpa ? 'Tersimpan. Gambarnya menyusul sendiri, biarkan halaman ini terbuka.' : 'Tersimpan.'; A.bilang(t.tampil ? 'Tugas tersimpan dan terlihat oleh murid.' : 'Tugas tersimpan, masih tersembunyi dari murid.', 'ok');
           return utuh(p);
-        }).catch(A.gagal).then(function () { kirim.disabled = false; });
+        }).catch(function (e) {
+          // a simulation waits for the manager: keep the work, hidden, and ask
+          if (e.kode !== 'perlu persetujuan' || !p.tampil) return A.gagal(e);
+          p.tampil = false; t.tampil = false; naskah = JSON.stringify(t); tampil.masukan.checked = false;
+          return K.rpc('kursus_tugas_simpan', { kode: kode, p: p }).then(function (n) {
+            tersimpan = naskah; if (JSON.stringify(t) === naskah) lupa();
+            if (!nomor) { nomor = n; SIMPAN = 'pb.susun.' + kode + '.' + n; history.replaceState(null, '', '?k=' + kode + '&t=' + n); }
+            return K.rpc('kursus_simulasi_usul', { nomor: nomor });
+          }).then(function () { kabar.textContent = 'Tersimpan dan dikirim ke pengelola. Setelah disetujui, tekan Tampilkan di halaman kelas.'; A.bilang('Simulasi tersimpan. Pengelola memeriksanya dulu sebelum murid bisa melihatnya.', 'ok'); }, A.gagal);
+        }).then(function () { kirim.disabled = false; });
       });
     }
     // An older supabase/kursus.sql cuts long texts off without a word. Drawings are then made again
@@ -208,7 +217,7 @@
     (nomor ? K.rpc('kursus_tugas_guru', { nomor: nomor }) : K.rpc('kursus_ruang', { kode: kode }).then(function (d) {
       if (d.peran !== 'guru' && d.peran !== 'kelola') throw { kode: 'bukan pengajar' , teks: 'Hanya pengajar kelas ini yang bisa membuat tugas.' };
       namaKelas = d.nama;
-      return { judul: '', petunjuk: '', buka: null, tutup: null, menit: 0, tampil: false, nilaiTampil: true, butir: [baru()], murid: [] };
+      return { judul: '', petunjuk: '', buka: null, tutup: null, menit: K.param('jenis') === 'simulasi' ? 90 : 0, tampil: false, nilaiTampil: true, butir: [baru()], murid: [] };
     })).then(function (d) {
       terkunci = d.murid.some(function (m) { return m.mulai; });
       if (nomor) { kode = d.kursus; namaKelas = d.nama || ''; }

@@ -34,6 +34,7 @@ function halaman({ site, rel, title, cls = '', body, data = null }) {
     ${data ? `<script type="application/json" data-kontes>${json(data)}</script>` : ''}
     <script src="${rel}assets/js/aman.js" defer></script>
     <script src="${rel}assets/js/konteslib.js" defer></script>
+    ${cls === 'kontes-ruang' ? `<link rel="stylesheet" href="${rel}assets/css/alat-ujian.css"><script src="${rel}assets/js/alat-ujian.js" defer></script>` : `<script src="${rel}assets/js/kontes-siap.js" defer></script>`}
     <script src="${rel}assets/js/kontes-hasil.js" defer></script>
     <script src="${rel}assets/js/kontes.js" defer></script>`,
   });
@@ -63,8 +64,8 @@ function halamanDaftar({ site, daftar, kini, judul, lead, isi, cls = '' }) {
     site, rel: '../', title: judul, bodyClass: `tool-page kontes-page kontes-daftar ${cls} clean`,
     body: `<link rel="stylesheet" href="../assets/css/kontes.css">
     ${remah('../', kini === 'index.html' ? '<span class="here">Kontes</span>' : `<a href="index.html">Kontes</a><span>/</span><span class="here">${judul}</span>`)}
-    <h1 class="bk-title">${judul}</h1>
-    <p class="bk-lead">${lead}</p>
+    <header class="kt-hero"><div><h1 class="bk-title">${judul}</h1>
+    <p class="bk-lead">${lead}</p></div>${JAM}</header>
     ${menu(site, '../', kini)}
     ${isi}
     <noscript><ul>${data.map((k) => `<li><a href="${e(k.slug)}/index.html">${e(k.nama)}</a>, ${waktu(k.mulai)}</li>`).join('')}</ul></noscript>
@@ -73,6 +74,8 @@ function halamanDaftar({ site, daftar, kini, judul, lead, isi, cls = '' }) {
     <script src="../assets/js/kontes-daftar.js" defer></script>`,
   });
 }
+// a clock whose hand opens the angle of the logo
+const JAM = '<svg class="kt-hero-jam" viewBox="0 0 220 220" aria-hidden="true"><circle class="l" cx="110" cy="110" r="96"/><path class="k" d="M110 110V26A84 84 0 0 1 182.7 68Z"/><path class="g" d="M110 26v-8M110 202v-8M26 110h-8M202 110h-8M68 37.3l-4-7M152 37.3l4-7M37.3 68l-7-4M182.7 68l7-4M37.3 152l-7 4M182.7 152l7 4M68 182.7l-4 7M152 182.7l4 7"/><path class="j" d="M110 26V110L182.7 68"/><circle class="p" cx="110" cy="110" r="7"/></svg>';
 const saring = (cari) => `<div class="kt-saring" data-saring hidden>
       <div class="kt-chips" data-jenjang role="group" aria-label="Saring menurut jenjang"></div>
       ${cari ? '<label class="kt-pilihan"><span>Tahun</span><select data-tahun></select></label><label class="kt-cari"><span class="kt-sr">Cari nama kontes</span><input type="search" placeholder="Cari nama kontes" data-kt-cari></label>' : ''}
@@ -91,6 +94,10 @@ function indexPage({ site, daftar }) {
     <div data-utama></div>
     ${saring(false)}
     <div data-kt-daftar="jadwal"></div>
+    <section class="kt-bekal" aria-labelledby="kt-bekal"><h2 id="kt-bekal">Berlatih sebelum kontes</h2><ul>
+      <li><a href="../simulasi/index.html"><strong>Simulasi ujian</strong><span>Kerjakan naskah asli dengan batas waktu, kertas coretan, dan hasil per soal.</span></a></li>
+      <li><a href="../simulasi/index.html#racik"><strong>Racik naskahmu</strong><span>Pilih jenjang, bidang, tingkat kesulitan, dan waktunya sendiri.</span></a></li>
+      <li><a href="lalu.html"><strong>Ulangi kontes lama</strong><span>Bandingkan nilaimu dengan peserta yang dulu mengerjakannya.</span></a></li></ul></section>
     <section class="kt-cara" aria-labelledby="kt-cara"><h2 id="kt-cara">Cara ikut</h2><ol>${langkah.map(([a, b]) => `<li><strong>${a}</strong><p>${b}</p></li>`).join('')}</ol></section>
     ${site.server ? `<p class="muted">Punya sertifikat kontes? <a href="../sertifikat.html">Periksa keasliannya</a>.${site.sewa ? ' Ingin mengadakan kontes? <a href="../sewa.html">Pakai ruang kontes kami</a>.' : ''}</p>` : ''}`,
   });
@@ -166,6 +173,7 @@ const badan = ({ k, aturan, fakta }) => `<div data-k-tab></div>
         <div class="kt-tombol" data-aksi><noscript>Kontes memerlukan JavaScript.</noscript></div>
         ${jalur(k)}
         <dl class="kt-facts" data-k-fakta>${fakta}</dl>
+        <div class="kt-siap-cek" data-siap><h2>Periksa perangkatmu</h2><p>Pastikan jawabanmu bisa tersimpan sebelum waktunya mulai.</p><button type="button" class="btn btn-ghost">Periksa sekarang</button><ul role="status"></ul></div>
       </aside>
     </div>`;
 function detailPage({ site, k, now }) {
@@ -197,6 +205,7 @@ function ruangPage({ site, k }) {
         <a class="kt-bar-nama" href="index.html" data-k-nama>${e(k.nama)}</a>
         <span class="kt-simpan mono-dim" data-simpan role="status"></span>
         <span class="kt-terisi mono-dim" data-terisi></span>
+        <span data-alat></span>
         <span class="kt-jam" role="timer" aria-label="Sisa waktu" data-jam></span>
         <button type="button" class="btn" data-kumpul>Kumpulkan</button>
       </div>

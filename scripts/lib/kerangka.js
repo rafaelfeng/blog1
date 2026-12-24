@@ -57,6 +57,7 @@ function header(site, rel, book, nav = '') {
   const isiLatihan = [
     site.harian && link('soal-harian/index.html', 'Soal harian', 'Satu soal baru setiap pukul 09.00 WIB'),
     site.rencana && link('rencana/index.html', 'Rencana latihan', '12 minggu untuk SD, SMP, dan SMA'),
+    site.hasBank && link('simulasi/index.html', 'Simulasi ujian', 'Naskah asli dengan jam dan hasilnya'),
     site.hasBank && link('bank/latihan/index.html', 'Buat latihan', 'Paket soal menurut topik dan tingkat'),
     site.rencana && link('simpanan.html', 'Soal tersimpan', 'Soal dan catatan pribadimu', 'u-masuk'),
   ].filter(Boolean);

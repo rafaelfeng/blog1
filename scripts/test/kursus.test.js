@@ -12,15 +12,15 @@ const AKAR = path.join(__dirname, '../..'), JS = path.join(AKAR, 'src/assets/js'
 const baca = (f) => fs.readFileSync(path.join(AKAR, f), 'utf8');
 const berkas = fs.readdirSync(JS).filter((f) => /kursus/.test(f)), skrip = Object.fromEntries(berkas.map((f) => [f, fs.readFileSync(path.join(JS, f), 'utf8')]));
 const semua = Object.values(skrip).join('\n') + baca('src/assets/js/peran.js') + baca('src/assets/js/ruang-rangka.js') + baca('src/assets/js/lamaran.js');
-const sql = baca('supabase/kursus.sql');
+const sql = baca('supabase/kursus.sql') + baca('supabase/alat-kursus.sql');
 const site = { title: 'Situs Uji', url: 'https://x.co', server: { url: 'https://x.co', kunci: 'k' }, kursus: { kelas: [] }, jual: { whatsapp: '628</script>', rekening: { bank: 'B', nomor: 1, nama: 'N' } } };
 
-test('every function that a page calls exists in kursus.sql with these parameters', () => {
+test('every function that a page calls exists in the SQL files with these parameters', () => {
   const punya = {};
   for (const m of sql.matchAll(/create or replace function public\.(\w+)\(([^)]*)\)/g)) punya[m[1]] = m[2].split(',').map((p) => p.trim()).filter(Boolean).map((p) => ({ nama: p.split(/\s+/)[0], wajib: !/ default /.test(p) }));
   const dipanggil = new Set([...semua.matchAll(/'((?:kelola_)?kursus(?:_[a-z]+)*)'/g)].map((m) => m[1]).filter((n) => /_/.test(n)));
   assert.ok(dipanggil.size > 55);
-  for (const n of dipanggil) assert.ok(punya[n], `${n} is not in kursus.sql`);
+  for (const n of dipanggil) assert.ok(punya[n], `${n} is not in the SQL files`);
   for (const n of Object.keys(punya)) assert.ok(dipanggil.has(n), `no page uses ${n}`);
   for (const [, n, isi] of semua.matchAll(/(?:rpc|simpan|lakukan)\('((?:kelola_)?kursus_\w+)', \{ (\w[^\n]*)/g)) {
     // the names before a colon on the first level of the object
@@ -55,7 +55,7 @@ test('pages: each has its hook, its scripts exist, and settings cannot leave the
   for (const [file, html] of daftar) {
     const h = R.HALAMAN[file];
     assert.match(html, new RegExp(`<div ${h.kait}>`), file);
-    for (const s of [...R.ALAT, ...h.skrip]) { assert.ok(html.includes(`assets/js/${s}`), `${file}: ${s}`); if (s !== 'konteslib.js') assert.ok(fs.existsSync(path.join(JS, s)), s); }
+    for (const s of [...R.ALAT, ...h.skrip, ...(h.guru || [])]) { assert.ok(html.includes(`assets/js/${s}`), `${file}: ${s}`); if (s !== 'konteslib.js') assert.ok(fs.existsSync(path.join(JS, s)), s); }
     assert.ok(h.skrip.some((s) => skrip[s] && skrip[s].includes(`[${h.kait}]`)), `${file}: no script looks for ${h.kait}`);
     assert.ok(!kerangka.includes(h.kait) && !umum.includes(`[${h.kait}]`), h.kait);
     assert.ok(!html.includes('628</script>'), file);
@@ -106,4 +106,13 @@ test('the pages keep working while the database still has the first version of k
 test('the font of the course area is there with its licence', () => {
   assert.ok(fs.statSync(path.join(AKAR, 'src/assets/font/gabarito-1.woff2')).size > 5000);
   assert.match(baca('src/assets/font/LICENSE-gabarito.txt'), /SIL OPEN FONT LICENSE/i);
+});
+
+test('ruang.html: the tools of the tutor are named only in the template, and pupils load none of them', () => {
+  const html = Object.fromEntries(R.halaman({ site }))['kursus/ruang.html'], T = /<template data-skrip-guru>([^]*?)<\/template>/.exec(html);
+  assert.ok(T, 'the template');
+  for (const s of R.HALAMAN['kursus/ruang.html'].guru) assert.ok(T[1].includes(`assets/js/${s}`), s);
+  assert.doesNotMatch(html.replace(T[0], ''), /kursus-guru/);
+  assert.match(skrip['kursus-ruang.js'], /peran !== 'murid'/);
+  assert.doesNotMatch(skrip['kursus-ruang.js'], /kursus_(jurnal_simpan|materi_usul|drive_simpan|simulasi_usul)/);
 });
