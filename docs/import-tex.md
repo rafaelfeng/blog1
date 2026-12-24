@@ -39,7 +39,12 @@ pupils then see the button *Tampilkan gambar*, which compiles the picture in the
 ### Fast and small
 
 - The form starts the download of TikZJax when it opens. The service worker keeps the compilers for
-  good, so the folder name has their version (`vendor/tikzjax-<version>/`).
+  good, so the folder name has their version (`vendor/tikzjax-<version>.<revision>/`).
+- `scripts/lib/inti-tikz.js` makes the downloads small: TikZJax 2.5 MB in place of 6.1 MB, Asymptote
+  1.5 MB in place of 9 MB. They are cut in parts of 256 KB (`src/assets/unduh/unduh.js`). A part
+  that breaks or stalls is asked for again, and the page shows how much is there.
+- `PBTikz.gambar()` talks to the worker of TikZJax itself. The original `tikzjax.js` waits for ever,
+  without a message, when IndexedDB of the browser does not answer. Only the editor still uses it.
 - A picture is first tried with only the TikZ libraries that its code seems to use (`PBTikz.tag(.., true)`),
   after an error with all of them.
 - *Simpan* in a quiz waits at most 6 seconds for pictures. Then the quiz is saved without them, and once more
@@ -48,6 +53,14 @@ pupils then see the button *Tampilkan gambar*, which compiles the picture in the
   0.01pt, neighbors of one style merged. Pictures with clipping or patterns are only cleaned.
 - Behind a quiz question the picture is deflated with a fixed dictionary (mark `1`). Never change that
   dictionary; add a new mark. The last 200 pictures also stay in the browser of the writer.
+
+### Pictures from a file
+
+*Tambah gambar* under a text field takes a PNG, JPG or WebP; pasting works too. The browser makes it
+at most 1200 pixels wide and about 50 KB. The text gets `\includegraphics{foto-<hash>}` and the picture
+travels in the `%%GAMBAR` line. For `\includegraphics{a.png}` in an imported file, the preview has a
+button to choose that file. Uploaded pictures need the newest `supabase/kursus.sql`: the older one
+cuts the line off, and the form says so after saving.
 
 ## Files
 

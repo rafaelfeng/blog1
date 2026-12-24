@@ -4,30 +4,30 @@
 // The compiler is the package asymptote-web (Asymptote 3.15 as WebAssembly, LGPL-3.0), copied by
 // scripts/build.js to assets/vendor/asymptote-<version>/. The page stops this worker when a drawing never
 // ends. Every drawing gets a new copy of the compiler: after an error the old one is unusable.
-import buat from '../vendor/asymptote-0.3.3/asymptote.js';
-import { epsToSvg } from '../vendor/asymptote-0.3.3/asymptote-web.js';
+import buat from '../vendor/asymptote-0.3.3.b2/asymptote.js';
+import '../unduh/unduh.js';
+import PETA from '../vendor/asymptote-0.3.3.b2/peta.js';
+import { epsToSvg } from '../vendor/asymptote-0.3.3.b2/asymptote-web.js';
 
-const VENDOR = new URL('../vendor/asymptote-0.3.3/', import.meta.url), PUSTAKA = '/usr/local/share/asymptote/';
-// the files are stored compressed: a host such as Cloudflare Pages takes no file over 25 MB
-async function gz(nama) {
-  const r = await fetch(new URL(`${nama}.gz`, VENDOR));
-  if (!r.ok) throw new Error('muat');
-  // a server may have unpacked it on the way (Content-Encoding: gzip)
-  const isi = new Uint8Array(await r.arrayBuffer());
-  if (isi[0] !== 0x1f || isi[1] !== 0x8b) return isi.buffer;
-  return new Response(new Blob([isi]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+const VENDOR = new URL('../vendor/asymptote-0.3.3.b2/', import.meta.url), PUSTAKA = '/usr/local/share/asymptote/';
+// program and library are one compressed file in parts (scripts/build.js)
+async function inti() {
+  const isi = await self.PBUnduh.ambil(VENDOR.href, PETA);
+  const b = typeof DecompressionStream === 'function' ? await new Response(new Blob([isi]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : null;
+  if (!b) throw new Error('Peramban ini terlalu lama untuk Asymptote. Perbarui dulu, atau gambar dengan TikZ.');
+  return [await WebAssembly.compile(b.slice(0, PETA.wasm)), b.slice(PETA.wasm)];
 }
-const teks = async (nama) => { const r = await fetch(new URL(nama, import.meta.url)); if (!r.ok) throw new Error('muat'); return r.text(); };
+const teks = async (nama) => { const r = await fetch(new URL(nama, import.meta.url)); if (!r.ok) throw new Error(`muat: ${nama}`); return r.text(); };
 let bahan = null;
 function muat() {
-  bahan = bahan || Promise.all([gz('asymptote.wasm').then((b) => WebAssembly.compile(b)), gz('asy.data'), teks('label.asy'), teks('olympiad.asy'), teks('cse5.asy')]);
+  bahan = bahan || Promise.all([inti(), teks('label.asy'), teks('olympiad.asy'), teks('cse5.asy')]);
   bahan.catch(() => { bahan = null; });
   return bahan;
 }
 const kutip = (t) => `'${t.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 
 async function gambar({ kode, label }) {
-  const [wasm, data, polaLabel, olympiad, cse5] = await muat(), keluar = [], galat = [];
+  const [[wasm, data], polaLabel, olympiad, cse5] = await muat(), keluar = [], galat = [];
   const M = await buat({
     print: (t) => keluar.push(t), printErr: (t) => galat.push(t),
     instantiateWasm: (impor, jadi) => { WebAssembly.instantiate(wasm, impor).then((i) => jadi(i, wasm)); return {}; },
@@ -50,5 +50,5 @@ async function gambar({ kode, label }) {
 }
 self.onmessage = async (ev) => {
   const { nomor } = ev.data;
-  try { self.postMessage(Object.assign({ nomor }, await gambar(ev.data))); } catch (e) { self.postMessage({ nomor, muat: e && e.message === 'muat', salah: String((e && e.message) || e) }); }
+  try { self.postMessage(Object.assign({ nomor }, await gambar(ev.data))); } catch (e) { self.postMessage({ nomor, muat: e && /^muat|Failed to fetch|NetworkError|Load failed/.test(e.message), salah: String((e && e.message) || e) }); }
 };
