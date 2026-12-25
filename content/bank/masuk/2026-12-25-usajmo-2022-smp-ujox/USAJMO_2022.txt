@@ -1,0 +1,85 @@
+% Judul  : USAJMO 2022
+% Bundle : MAA - AMC AIME A(J)HSME USA(J)MO / USAJMO
+% Set ID : usajmo-2022-yezsql
+% Desk   : USAJMO: United States of America Junior Mathematical Olympiad.
+% Sumber : Soal & pembahasan AoPS — https://artofproblemsolving.com/wiki/index.php?title=2022_USAJMO_Problems
+% Item   : 6
+%====================================================================
+
+% === Soal 1 | Sumber: AIME 2022 | Tipe: fillinblank ===
+For which positive integers $m$ does there exist an infinite arithmetic sequence of integers $a_1,a_2,\cdots$ and an infinite geometric sequence of integers $g_1,g_2,\cdots$ satisfying the following properties?
+$\bullet$ $a_n-g_n$ is divisible by $m$ for all integers $n>1$;
+$\bullet$ $a_2-a_1$ is not divisible by $m$.
+% Kunci: proof
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 1](https://artofproblemsolving.com/wiki/index.php?title=2022_USAJMO_Problems/Problem_1)
+
+% === Soal 2 | Sumber: AIME 2022 | Tipe: fillinblank ===
+Let $a$ and $b$ be positive integers. The cells of an $(a + b + 1)\times (a + b + 1)$ grid are colored amber and bronze such that there are at least $a^2+ab-b$ amber cells and at least $b^2+ab-a$ bronze cells. Prove that it is possible to choose $a$ amber cells and $b$ bronze cells such that no two of the $a+b$ chosen cells lie in the same row or column.
+% Kunci: proof
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 2](https://artofproblemsolving.com/wiki/index.php?title=2022_USAJMO_Problems/Problem_2)
+
+% === Soal 3 | Sumber: AIME 2022 | Tipe: fillinblank ===
+Let $b\geq2$ and $w\geq2$ be fixed integers, and $n=b+w$. Given are $2b$ identical black rods and $2w$ identical white rods, each of side length $1$.
+We assemble a regular $2n$-gon using these rods so that parallel sides are the same color. Then, a convex $2b$-gon $B$ is formed by translating the black rods, and a convex $2w$-gon $W$ is formed by translating the white rods. An example of one way of doing the assembly when $b=3$ and $w=2$ is shown below, as well as the resulting polygons $B$ and $W$.
+
+% \begin{tikzpicture}[scale=2.5]
+% \foreach \sh/\rot in {108/0, 72/324, 0/252, 288/180, 252/144, 180/72} {
+%   \begin{scope}[shift={({cos(\sh)},{sin(\sh)})}, rotate=\rot]
+%   \fill[black] (0,0) -- (0.618034,0) -- (0.638429,0.061803) -- (-0.020395,0.061803) -- cycle;
+%   \end{scope}
+% }
+% \foreach \sh/\rot in {36/288, 324/216, 216/108, 144/36} {
+%   \begin{scope}[shift={({cos(\sh)},{sin(\sh)})}, rotate=\rot]
+%   \draw (0,0) -- (0.618034,0) -- (0.638429,0.061803) -- (-0.020395,0.061803) -- cycle;
+%   \end{scope}
+% }
+% \draw (1.8,0.1) -- (2.3,0.463271) -- (2.109017,1.051056) -- (1.609017,0.687785) -- cycle;
+% \begin{scope}[shift={(1.954509,0.575528)}, scale=1.2, shift={(-1.954509,-0.575528)}]
+% \draw (1.8,0.1) -- (2.3,0.463271) -- (2.109017,1.051056) -- (1.609017,0.687785) -- cycle;
+% \end{scope}
+% \node at (1.954509,0.575528) {$W$};
+% \begin{scope}[shift={(1.963526,-0.575528)}, scale=1.1, shift={(-1.963526,0.575528)}]
+% \fill[black] (1.5,-0.1) -- (2.118034,-0.1) -- (2.618034,-0.463271) -- (2.427051,-1.051056) -- (1.809017,-1.051056) -- (1.309017,-0.687785) -- cycle;
+% \end{scope}
+% \fill[white] (1.5,-0.1) -- (2.118034,-0.1) -- (2.618034,-0.463271) -- (2.427051,-1.051056) -- (1.809017,-1.051056) -- (1.309017,-0.687785) -- cycle;
+% \node at (1.963526,-0.575528) {$B$};
+% \end{tikzpicture}
+
+Prove that the difference of the areas of $B$ and $W$ depends only on the numbers $b$ and $w$, and not on how the $2n$-gon was assembled.
+
+\subsubsection*{Day 2}
+% images: /uploads/diagrams/9c500dcd659a068f5b1db71281345c5c.png
+% Kunci: proof
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 3](https://artofproblemsolving.com/wiki/index.php?title=2022_USAJMO_Problems/Problem_3)
+
+% === Soal 4 | Sumber: AIME 2022 | Tipe: fillinblank ===
+$(*)$ Let $ABCD$ be a rhombus, and let $K$ and $L$ be points such that $K$ lies inside the rhombus, $L$ lies outside the rhombus, and $KA=KB=LC=LD$. Prove that there exist points $X$ and $Y$ on lines $AC$ and $BD$ such that $KXLY$ is also a rhombus.
+% Kunci: proof
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 4](https://artofproblemsolving.com/wiki/index.php?title=2022_USAJMO_Problems/Problem_4)
+
+% === Soal 5 | Sumber: AIME 2022 | Tipe: fillinblank ===
+Find all pairs of primes $(p,q)$ for which $p-q$ and $pq-q$ are both perfect squares.
+% Kunci: proof
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 5](https://artofproblemsolving.com/wiki/index.php?title=2022_USAJMO_Problems/Problem_5)
+
+% === Soal 6 | Sumber: AIME 2022 | Tipe: fillinblank ===
+Let $a_0,b_0,c_0$ be complex numbers, and define
+
+\[a_{n+1}=a_n^2+2b_nc_n\]
+
+\[b_{n+1}=b_n^2+2c_na_n\]
+
+\[c_{n+1}=c_n^2+2a_nb_n\]
+
+for all nonnegative integers $n$.
+Suppose that $\max{(|a_n|,|b_n|,|c_n|)}\leq2022$ for all $n$. Prove that
+
+\[|a_0|^2+|b_0|^2+|c_0|^2\leq 1.\]
+% Kunci: proof
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 6](https://artofproblemsolving.com/wiki/index.php?title=2022_USAJMO_Problems/Problem_6)

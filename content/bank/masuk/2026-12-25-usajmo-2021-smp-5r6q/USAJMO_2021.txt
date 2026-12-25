@@ -1,0 +1,66 @@
+% Judul  : USAJMO 2021
+% Bundle : MAA - AMC AIME A(J)HSME USA(J)MO / USAJMO
+% Set ID : usajmo-2021-xhti4r
+% Desk   : USAJMO: United States of America Junior Mathematical Olympiad.
+% Sumber : Soal & pembahasan AoPS — https://artofproblemsolving.com/wiki/index.php?title=2021_USAJMO_Problems
+% Item   : 6
+%====================================================================
+
+% === Soal 1 | Sumber: AIME 2021 | Tipe: fillinblank ===
+Let $\mathbb{N}$ denote the set of positive integers. Find all functions $f : \mathbb{N} \rightarrow \mathbb{N}$ such that for positive integers $a$ and $b,$
+
+\[f(a^2 + b^2) = f(a)f(b) \text{ and } f(a^2) = f(a)^2.\]
+% Kunci: proof
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 1](https://artofproblemsolving.com/wiki/index.php?title=2021_USAJMO_Problems/Problem_1)
+
+% === Soal 2 | Sumber: AIME 2021 | Tipe: fillinblank ===
+Rectangles $BCC_1B_2,$ $CAA_1C_2,$ and $ABB_1A_2$ are erected outside an acute triangle $ABC.$ Suppose that
+
+\[\angle BC_1C+\angle
+CA_1A+\angle AB_1B=180^{\circ}.\]
+
+Prove that lines $B_1C_2,$ $C_1A_2,$ and $A_1B_2$ are concurrent.
+% Kunci: proof
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 2](https://artofproblemsolving.com/wiki/index.php?title=2021_USAJMO_Problems/Problem_2)
+
+% === Soal 3 | Sumber: AIME 2021 | Tipe: fillinblank ===
+An equilateral triangle $\Delta$ of side length $L>0$ is given. Suppose that $n$ equilateral triangles with side length 1 and with non-overlapping interiors are drawn inside $\Delta$, such that each unit equilateral triangle has sides parallel to $\Delta$, but with opposite orientation. (An example with $n=2$ is drawn below.)
+
+% \begin{tikzpicture}[scale=6, line width=0.5pt]
+% \draw (0,0) -- (1,0) -- (0.5,0.866025) -- cycle;
+% \filldraw[fill=gray!50] (0.45,0.55) -- (0.65,0.55) -- (0.55,0.376795) -- cycle;
+% \filldraw[fill=gray!50] (0.54,0.3) -- (0.34,0.3) -- (0.44,0.126795) -- cycle;
+% \end{tikzpicture}
+
+Prove that
+
+\[n \leq \frac{2}{3} L^{2}.\]
+
+\subsubsection*{Day 2}
+% images: /uploads/diagrams/6f28f78b04238f8c43a8f217a6ed00cf.png
+% Kunci: proof
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 3](https://artofproblemsolving.com/wiki/index.php?title=2021_USAJMO_Problems/Problem_3)
+
+% === Soal 4 | Sumber: AIME 2021 | Tipe: fillinblank ===
+Carina has three pins, labeled $A, B$, and $C$, respectively, located at the origin of the coordinate plane. In a move, Carina may move a pin to an adjacent lattice point at distance $1$ away. What is the least number of moves that Carina can make in order for triangle $ABC$ to have area 2021?
+(A lattice point is a point $(x, y)$ in the coordinate plane where $x$ and $y$ are both integers, not necessarily positive.)
+% Kunci: proof
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 4](https://artofproblemsolving.com/wiki/index.php?title=2021_USAJMO_Problems/Problem_4)
+
+% === Soal 5 | Sumber: AIME 2021 | Tipe: fillinblank ===
+A finite set $S$ of positive integers has the property that, for each $s \in S,$ and each positive integer divisor $d$ of $s$, there exists a unique element $t \in S$ satisfying $\text{gcd}(s, t) = d$. (The elements $s$ and $t$ could be equal.) Given this information, find all possible values for the number of elements of $S$.
+% Kunci: proof
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 5](https://artofproblemsolving.com/wiki/index.php?title=2021_USAJMO_Problems/Problem_5)
+
+% === Soal 6 | Sumber: AIME 2021 | Tipe: fillinblank ===
+Let $n \geq 4$ be an integer. Find all positive real solutions to the following system of $2n$ equations: 
+
+\begin{align*} a_{1} &=\frac{1}{a_{2 n}}+\frac{1}{a_{2}}, & a_{2}&=a_{1}+a_{3}, \\ a_{3}&=\frac{1}{a_{2}}+\frac{1}{a_{4}}, & a_{4}&=a_{3}+a_{5}, \\ a_{5}&=\frac{1}{a_{4}}+\frac{1}{a_{6}}, & a_{6}&=a_{5}+a_{7}, \\ &\vdots \\ a_{2 n-1}&=\frac{1}{a_{2 n-2}}+\frac{1}{a_{2 n}}, & a_{2 n}&=a_{2 n-1}+a_{1} \end{align*}
+% Kunci: proof
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 6](https://artofproblemsolving.com/wiki/index.php?title=2021_USAJMO_Problems/Problem_6)
