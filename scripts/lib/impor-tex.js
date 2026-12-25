@@ -140,7 +140,7 @@
     var q = { isi: '', opsi: [], jawaban: '', bahas: '' }, p, m, bahas = [];
     s = s.replace(/^\s*(?:\[[^\]]{0,40}\]|\((?:\d+)\s*(?:poin|points?|marks?)\))\s*/i, '');
     s += sesudah ? '\n' + sesudah : '';
-    ['petunjuk', 'hint'].forEach(function (n) { while ((p = perintah(s, n))) s = potong(s, p.awal, p.akhir); });
+    ['petunjuk', 'hint', 'ruang', 'khususguru'].forEach(function (n) { while ((p = perintah(s, n))) s = potong(s, p.awal, p.akhir); });
     if ((m = /\\answer\s*\{([^{}]*)\}\s*\{/.exec(s))) { p = grup(s, s.indexOf('{', m.index + m[0].length - 1)); if (p) { q.jawaban = m[1].trim() || p[0]; s = potong(s, m.index, p[1]); } }
     ['kunci', 'jawaban', 'answer', 'ans'].forEach(function (n) { if ((p = perintah(s, n))) { q.jawaban = q.jawaban || p.isi; s = potong(s, p.awal, p.akhir); } });
     ['sol', 'solusi', 'pembahasan'].forEach(function (n) { while ((p = perintah(s, n))) { bahas.push(p.isi.trim()); s = potong(s, p.awal, p.akhir); } });

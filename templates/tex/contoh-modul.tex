@@ -1,0 +1,99 @@
+% Contoh modul NexStep. Ganti "guru" menjadi "siswa" untuk edisi tanpa petunjuk dan pembahasan.
+\documentclass[11pt,guru]{nexstep}
+
+\judul{Prinsip Sarang Merpati}
+\subjudul{Kombinatorika dasar}
+\kelas{SMP, tingkat OSN-K}
+\pertemuan{Pertemuan 1}
+\pengajar{Nama pengajar}
+
+\begin{document}
+\buatjudul
+
+\begin{tujuan}
+\begin{itemize}
+  \item mengenali benda dan kotak dalam sebuah soal,
+  \item menulis bukti dengan prinsip sarang merpati, langkah demi langkah,
+  \item memilih kotak sendiri untuk soal geometri dan bilangan.
+\end{itemize}
+\end{tujuan}
+
+\section{Gagasan utama}
+Tiga merpati masuk ke dua sarang. Pasti ada sarang yang berisi paling sedikit dua merpati. Kita tidak tahu
+sarang yang mana, tetapi kita yakin sarang itu ada.
+
+\begin{definisi}[Pembagian ke dalam kotak]
+Membagi $N$ benda ke dalam $n$ kotak berarti menaruh setiap benda di \emph{tepat satu} kotak. Sebuah kotak boleh kosong.
+\end{definisi}
+
+\begin{teorema}[Prinsip sarang merpati]
+Jika $N$ benda dibagi ke dalam $n$ kotak, ada kotak yang berisi paling sedikit $\ceil*{\dfrac{N}{n}}$ benda.
+\end{teorema}
+
+\begin{langkahbukti}
+  \langkah{Andaikan setiap kotak berisi kurang dari $\ceil*{\frac Nn}$ benda.}{Kita memakai bukti dengan kontradiksi.}
+  \langkah{Setiap kotak berisi kurang dari $\frac Nn$ benda.}{Banyak benda bilangan bulat, dan bilangan bulat yang
+    kurang dari $\ceil{x}$ juga kurang dari $x$.}
+  \langkah{Banyak semua benda kurang dari $n\cdot\frac Nn=N$.}{Jumlahkan isi $n$ kotak.}
+  \langkah{Ini mustahil, jadi pengandaian tadi salah.}{Banyak semua benda tepat $N$.}
+\end{langkahbukti}
+
+\begin{strategi}
+Tanyakan dua hal: apa \emph{benda}nya, dan apa \emph{kotak}nya? Biasanya benda sudah ada di soal, sedangkan kotak harus
+kamu buat sendiri.
+\end{strategi}
+
+\section{Contoh}
+\begin{contoh}[Lima titik di dalam persegi]
+Lima titik terletak di dalam persegi dengan panjang sisi $2$. Buktikan bahwa ada dua titik yang jaraknya paling
+jauh $\sqrt2$.
+\end{contoh}
+
+\begin{solusi}
+Bagi persegi itu menjadi empat persegi satuan. Ada lima titik dan empat persegi, jadi ada persegi satuan yang memuat
+paling sedikit dua titik, karena $\ceil*{\frac54}=2$. Titik pada garis batas kita masukkan ke salah satu persegi di sebelahnya. Jarak dua
+titik di dalam satu persegi satuan paling jauh sama dengan diagonalnya, yaitu $\sqrt{1^2+1^2}=\sqrt2$.
+\end{solusi}
+
+\begin{center}
+\begin{tikzpicture}[nsgambar,scale=1.5]
+  \fill[nsisi] (1,1) rectangle (2,2);
+  \draw (0,0) rectangle (2,2) (1,0)--(1,2) (0,1)--(2,1);
+  \draw[nssorot] (1.25,1.3)--(1.75,1.8);
+  \foreach \p in {(.3,.6),(.55,1.55),(1.6,.35),(1.25,1.3),(1.75,1.8)} \node[nstitik] at \p {};
+  \draw[<->,>=Stealth,nsredup,line width=.5pt] (0,-.18)--node[below,font=\small]{$2$}(2,-.18);
+\end{tikzpicture}
+\end{center}
+
+\begin{catatan}
+Lima titik memang diperlukan. Empat titik di dekat keempat sudut persegi berjarak hampir $2$ satu sama lain.
+\end{catatan}
+
+\section{Latihan}
+\begin{soal}
+Sebuah laci berisi banyak kaus kaki berwarna merah, biru, dan putih. Paling sedikit berapa kaus kaki yang harus diambil
+tanpa melihat supaya pasti ada dua yang warnanya sama?
+\choices{$2$}{$3$}{$4$}{$5$}{$6$}
+\petunjuk{Apa kotaknya?}
+\kunci{C}
+\sol{Kotaknya adalah tiga warna. Tiga kaus kaki bisa berbeda warna semua, sedangkan empat kaus kaki pasti memuat
+dua yang sewarna.}
+\end{soal}
+
+\begin{soal}
+Enam bilangan berbeda dipilih dari $1,2,3,\dots,10$. Buktikan bahwa ada dua di antaranya yang jumlahnya $11$.
+\petunjuk{Pasangkan bilangan yang jumlahnya $11$.}
+\sol{Kotaknya adalah lima pasangan $\{1,10\},\{2,9\},\{3,8\},\{4,7\},\{5,6\}$. Enam bilangan masuk ke lima
+pasangan, jadi ada pasangan yang kedua anggotanya terpilih.}
+\end{soal}
+\ruang{3cm}
+
+\begin{soal}
+Dari $1,2,3,\dots,100$ dipilih $51$ bilangan berbeda. Buktikan bahwa ada dua di antaranya yang FPB-nya $1$.
+\petunjuk{Bilangan yang berurutan selalu mempunyai FPB $1$.}
+\sol{Kotaknya adalah $50$ pasangan $\{1,2\},\{3,4\},\dots,\{99,100\}$. Ada pasangan yang kedua anggotanya terpilih.
+Keduanya berurutan, dan pembagi bersama dua bilangan berurutan juga membagi selisihnya, yaitu $1$.}
+\end{soal}
+\ruang{4cm}
+
+\end{document}
