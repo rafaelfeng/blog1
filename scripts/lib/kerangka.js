@@ -59,6 +59,12 @@ function ajakKelas(site, rel, judul, isi) {
   return `<aside class="kelas-ajak u-bukan-murid u-tanpa-alat" aria-label="Kelas olimpiade"><p><strong>${judul}</strong>${isi}</p><p>${site.server ? a(urlKelas(site), 'Lihat isi kelasnya', 'u-tamu') + a('kursus/index.html', 'Lihat kelas', 'u-masuk') : a(urlKelas(site), 'Lihat kelas')}</p></aside>`;
 }
 
+// On the pages about the classes: the premium feature that comes with every class (docs/langkah.md).
+function termasukLangkah(site, rel) {
+  if (!site.rencana || !site.langkah.untuk.includes('kelas')) return '';
+  return `<aside class="kelas-ajak" aria-label="${e(site.langkah.nama)}"><p><strong>Termasuk ${e(site.langkah.nama)}</strong>Selama kelasmu berjalan, semua 12 minggu latihan terpandu terbuka: soal lomba yang dipecah menjadi langkah kecil, dan setiap langkah ada alasannya.</p><p><a class="btn btn-ghost" href="${rel}rencana/index.html">${site.langkah.gratis ? 'Coba minggu pertama' : 'Lihat isinya'}</a></p></aside>`;
+}
+
 function header(site, rel, book, nav = '') {
   const jual = site.kelas && site.kelas.aktif;
   const link = (href, text, note = '', kelas = '', attrs = '') => `<a href="${rel}${href}"${kelas ? ` class="${kelas}"` : ''}${attrs}>${e(text)}${note ? `<small>${e(note)}</small>` : ''}</a>`;
@@ -71,7 +77,7 @@ function header(site, rel, book, nav = '') {
         <div>${link('bank/index.html', 'Cari soal', 'Menurut topik dan tingkat kesulitan')}${['SD', 'SMP', 'SMA'].map((j) => link(`koleksi/index.html?jenjang=${j}`, `Jenjang ${j}`)).join('')}</div>`) : '';
   const isiLatihan = [
     site.harian && link('soal-harian/index.html', 'Soal harian', 'Satu soal baru setiap pukul 09.00 WIB'),
-    site.rencana && link('rencana/index.html', 'Rencana latihan', '12 minggu untuk SD, SMP, dan SMA'),
+    site.rencana && link('rencana/index.html', site.langkah.nama, 'Soal lomba dengan langkah dan alasannya'),
     site.hasBank && link('simulasi/index.html', 'Simulasi ujian', 'Naskah asli dengan jam dan hasilnya'),
     site.hasBank && link('bank/latihan/index.html', 'Buat latihan', 'Paket soal menurut topik dan tingkat'),
     site.rencana && link('simpanan.html', 'Soal tersimpan', 'Soal dan catatan pribadimu', 'u-masuk'),
@@ -136,7 +142,7 @@ function footer(site, { depan = false } = {}) {
     <nav class="footer-cols" aria-label="Peta situs">
       ${col('Kelas', !site.kursus ? [] : !site.server ? [link(urlKelas(site), 'Daftar kelas')] : [link(urlKelas(site), 'Kelas olimpiade', 'u-tamu'), link(`${urlKelas(site)}#cara`, 'Cara ikut', 'u-tamu'), link(`${urlKelas(site)}#tanya`, 'Tanya jawab', 'u-tamu'), link('kursus/index.html', 'Daftar kelas', 'u-masuk'), link('kursus/saya.html', 'Kelasku', 'u-masuk'), link('kursus/keluarga.html', 'Untuk orang tua', 'u-masuk'), link('kursus/bantuan.html', 'Bantuan kelas', 'u-masuk'), depan && link('jadi-pengajar.html', 'Jadi pengajar', 'u-tamu')])}
       ${col('Koleksi soal', site.hasBank ? [link('koleksi/index.html', 'Semua kontes'), ...(site.koleksi || []).map((g) => link(`koleksi/index.html#${encodeURIComponent(g.id)}`, e(g.nama)))] : [])}
-      ${col('Belajar', [site.rencana && link('belajar.html', 'Dasbor belajar', 'u-masuk'), site.rencana && link('simpanan.html', 'Soal tersimpan', 'u-masuk'), site.hasBank && link('bank/index.html', 'Cari soal'), site.rencana && link('rencana/index.html', 'Rencana latihan'), site.hasBank && link('bank/latihan/index.html', 'Buat latihan'), site.harian && link('soal-harian/index.html', 'Soal harian'), site.kontes && link('kontes/index.html', 'Kontes online'), site.forum && link('forum/index.html', 'Diskusi')])}
+      ${col('Belajar', [site.rencana && link('belajar.html', 'Dasbor belajar', 'u-masuk'), site.rencana && link('simpanan.html', 'Soal tersimpan', 'u-masuk'), site.hasBank && link('bank/index.html', 'Cari soal'), site.rencana && link('rencana/index.html', e(site.langkah.nama)), site.hasBank && link('bank/latihan/index.html', 'Buat latihan'), site.harian && link('soal-harian/index.html', 'Soal harian'), site.kontes && link('kontes/index.html', 'Kontes online'), site.forum && link('forum/index.html', 'Diskusi')])}
       ${col('Buku', site.bukuSlug ? [...(site.banyakBuku ? [link('buku.html', 'Semua buku'), ...(site.buku || []).map((x) => link(urlBuku(site, x.slug), e(x.title)))] : [link('buku.html', 'Tentang buku'), link(`${site.bukuSlug}/index.html`, 'Daftar bab')]), link('akun.html#ak-buku', 'Unduh PDF', 'u-buku'), jual && link('beli.html', site.server ? 'Keanggotaan buku' : 'Beli buku', 'u-tanpa-buku')] : [])}
       ${col('Akun', [site.server && link('daftar.html', 'Daftar gratis', 'u-tamu'), link('login.html', 'Masuk', 'u-tamu'), site.server && link('sandi.html', 'Lupa kata sandi', 'u-tamu'), link('akun.html', 'Akun saya', 'u-masuk'), site.server && link('kontes/saya.html', 'Kontesku', 'u-masuk'), site.server && link('sertifikat.html', 'Periksa sertifikat'), site.sewa && link('sewa.html', 'Adakan kontesmu sendiri', 'u-bukan-penyelenggara')])}
     </nav></div>
@@ -155,4 +161,4 @@ window.PBKerangka=function(n){var r=document.body.getAttribute('data-root')||'';
 const kepalaSoal = (rel) => `<script src="${rel}assets/js/${BERKAS_SOAL}"></script>`;
 const bagian = (n, rel) => `<script>window.PBKerangka&&PBKerangka(${n})</script>${n ? '' : `<noscript><a href="${rel}index.html">Beranda</a></noscript>`}`;
 
-module.exports = { BERKAS_SOAL, skripSoal, kepalaSoal, bagian, LOGO, namaMerek, klaim, urlKelas, ajakKelas, muatAlat, PASANG_LAGI, tampilan, header, footer, sectionOf, PERAN_AWAL, PERAN_ISI };
+module.exports = { BERKAS_SOAL, skripSoal, kepalaSoal, bagian, LOGO, namaMerek, klaim, urlKelas, ajakKelas, termasukLangkah, muatAlat, PASANG_LAGI, tampilan, header, footer, sectionOf, PERAN_AWAL, PERAN_ISI };

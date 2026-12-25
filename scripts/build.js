@@ -22,6 +22,7 @@ const loadOsnBook = require('./lib/osnbook');
 const answersLib = require('./lib/answers');
 const paketTpl = require('./lib/bank-paket');
 const simulasiTpl = require('./lib/simulasi-templates');
+const Langkah = require('./lib/langkah');
 const koleksiTpl = require('./lib/koleksi-templates');
 const kursusTpl = require('./lib/kursus-templates');
 const bayarTpl = require('./lib/bayar-templates');
@@ -371,6 +372,19 @@ function loadRencana(bank) {
   const daftar = belajarTpl.rencana(isi, new Map(bank.published.map((p) => [p.meta.id, p])), (m) => log('warn', 'content/bank/rencana.yml', m));
   return daftar.length ? daftar : null;
 }
+// the steps of these problems (content/bank/langkah.yml) and the file of every week, encrypted after the free ones
+async function siapkanLangkah(site, bank, books, induk) {
+  const file = path.join(CONTENT, 'bank', 'langkah.yml');
+  const tulis = Langkah.baca(fs.existsSync(file) ? yaml.load(fs.readFileSync(file, 'utf8')) : {}, (m) => log('warn', 'content/bank/langkah.yml', m));
+  const ada = new Set(bank.all.map((p) => p.meta.id));
+  for (const id of tulis.keys()) if (!ada.has(id)) log('warn', 'content/bank/langkah.yml', `${id} is not a problem of the bank`);
+  const ctx = makeCtx('content/bank/langkah.yml', path.join(CONTENT, 'bank', 'gambar'));
+  const render = (t) => tex.renderInline(t, ctx);
+  site.langkahFiles = await Langkah.susun({ rencana: site.rencana, tulis, render, key: await Langkah.kunci(induk), gratis: site.langkah.gratis, materi: belajarTpl.materiMinggu({ tax: bank.rules.tax, books }) });
+  // the example on the first page: a problem of a free week with steps
+  const p = site.rencana.flatMap((r) => r.minggu.filter((m) => m.buka).flatMap((m) => m.soal)).find((x) => tulis.has(x.meta.id));
+  site.langkahContoh = p ? { label: p.meta.sumber.label, html: p.statementHtml, langkah: tulis.get(p.meta.id).langkah.map((s) => s.map(render)) } : null;
+}
 // writes every page of the problem database; returns what the front page shows of it
 function writeBank(site, bank, books) {
   const { rules, all, published } = bank;
@@ -621,6 +635,8 @@ async function main() {
   // training plans, dashboard and bookmarks belong to accounts, so they need the server
   site.forum = !!(site.server && site.hasBank);
   site.rencana = site.server && site.hasBank ? loadRencana(bank) : null;
+  site.langkah = Langkah.config(site);
+  if (site.rencana) await siapkanLangkah(site, bank, books, induk);
   site.bukuSlug = books.length ? books[0].slug : '';
   site.buku = books.map((b) => ({ slug: b.slug, title: b.cover.title }));
   site.harian = loadHarian(bank);
@@ -706,7 +722,7 @@ async function main() {
 
   // accounts: teachers (TEACHERS secret, Kelas 1) and buyers (content/akun/pembeli.yml)
   const buyers = akunLib.readBuyers(ROOT);
-  const wrapped = await akunLib.buildAccounts({ teachers, buyers, keys: { k3: k3.raw, buku: Object.fromEntries(books.map((b) => [b.slug, { k1: b.keys.k1.raw, k2: b.keys.k2.raw }])) }, warn: (m) => log('warn', 'akun', m) });
+  const wrapped = await akunLib.buildAccounts({ teachers, buyers, keys: { k3: k3.raw, ...(site.rencana && site.langkah.untuk.includes('buku') ? { kl: (await Langkah.kunci(induk)).raw } : {}), buku: Object.fromEntries(books.map((b) => [b.slug, { k1: b.keys.k1.raw, k2: b.keys.k2.raw }])) }, warn: (m) => log('warn', 'akun', m) });
   fs.writeFileSync(path.join(DIST, 'assets', 'akun.json'), JSON.stringify(wrapped));
   fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 
@@ -747,7 +763,8 @@ async function main() {
   // what the deploy sends to the database (scripts/sinkron.js); never published. After the bank: it lists its problems
   if (site.server) Server.tulisSinkron(ROOT, { site, kontes, books });
   if (site.kontes) writeKontes(site, kontes, now);
-  if (site.rencana) for (const [rel, html] of belajarTpl.halaman({ site, tax: bank.rules.tax, books })) write(rel, html);
+  if (site.rencana) for (const [rel, html] of belajarTpl.halaman({ site, tax: bank.rules.tax })) write(rel, html);
+  for (const f of site.langkahFiles || []) { fs.mkdirSync(path.dirname(path.join(DIST, f.rel)), { recursive: true }); fs.writeFileSync(path.join(DIST, f.rel), f.data); }
   write('index.html', platformTpl.landingPage({ site, books, data }));
   if (site.kursus) write('kursus/index.html', kursusTpl.kursusPage({ site, jumlah: data ? { soal: data.items.length, naskah: data.papan } : {} }));
   if (site.kursus && site.server) for (const [rel, html] of [['kursus/kelas.html', kursusTpl.kelasPage({ site })], ...require('./lib/kursus-ruang-templates').halaman({ site })]) write(rel, html);

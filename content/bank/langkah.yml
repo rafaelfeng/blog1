@@ -1,0 +1,463 @@
+# Langkah demi Langkah: soal rencana latihan (rencana.yml) yang dipecah menjadi langkah kecil.
+#
+# <id soal bank>:
+#   jawab    jawaban pendek untuk diperiksa di halaman, atau huruf pilihannya. Hanya sidiknya yang
+#            terbit. Tidak perlu ditulis kalau soalnya sudah punya `jawaban` di bank.
+#   langkah  dua sampai lima langkah, masing-masing ['yang dilakukan', 'alasannya'].
+#
+# Siswa membuka langkahnya satu per satu, jadi langkah pertama jangan langsung memberi jawaban.
+# Tulis rumus di antara $...$ dan apit setiap teks dengan tanda kutip tunggal.
+# Soal yang belum ada di sini tetap muncul di rencana, dengan keterangan bahwa langkahnya belum ditulis.
+
+# ---------------------------------------------------------------- SD, minggu 1
+osn-p-sd-2015-provinsi-35:
+  jawab: '29'
+  langkah:
+    - ['Cari bilangan yang berada tepat di tengah.', 'Jarak antarbilangannya sama, jadi rata-rata sama dengan bilangan tengah. Dari 15 bilangan, yang tengah adalah bilangan ke-8, yaitu 15.']
+    - ['Hitung ada berapa bilangan sesudah yang tengah.', 'Dari bilangan ke-8 sampai ke-15 ada $15-8=7$ lompatan.']
+    - ['Melompat dari tengah ke bilangan terakhir.', 'Bilangan ganjil berurutan berselisih 2, jadi yang terbesar $15+7\times 2=29$.']
+osn-p-sd-2010-provinsi-29:
+  jawab: '39000'
+  langkah:
+    - ['Kurangkan belanja kedua dari belanja pertama.', 'Selisihnya tepat satu buku dan satu pensil, karena keduanya sama-sama memuat satu penghapus. Jadi satu buku dan satu pensil berharga $15.000-9.000=6.000$ rupiah.']
+    - ['Cari harga satu penghapus.', 'Belanja kedua adalah satu pasang buku dan pensil ditambah satu penghapus, jadi penghapusnya $9.000-6.000=3.000$ rupiah.']
+    - ['Susun belanja yang ditanyakan dari kedua harga itu.', 'Lima buku dan lima pensil adalah lima pasang: $5\times 6.000+3\times 3.000=39.000$ rupiah. Harga satu buku saja tidak pernah diperlukan.']
+imso-2010-short-answer-11:
+  langkah:
+    - ['Pikirkan letak rata-rata di antara 2010 bilangan itu.', 'Banyaknya genap, jadi rata-rata berada tepat di antara dua bilangan tengah, yaitu 1123 dan 1124.']
+    - ['Tentukan 1123 itu bilangan ke berapa.', 'Setengah dari 2010 bilangan ada di bawah rata-rata, jadi 1123 adalah bilangan ke-1005.']
+    - ['Mundur dari bilangan ke-1005 ke bilangan pertama.', 'Ada 1004 langkah mundur, masing-masing sebesar 1, jadi yang terkecil $1123-1004=119$.']
+imso-2015-short-answer-1:
+  langkah:
+    - ['Tulis semua bilangan kuadrat di antara 20 dan 65.', 'Umurnya sekarang bilangan kuadrat, jadi pilihannya tinggal 25, 36, 49, dan 64.']
+    - ['Tambahkan 1 pada setiap pilihan.', 'Setelah ulang tahun umurnya bertambah satu: 26, 37, 50, dan 65.']
+    - ['Pilih yang prima.', '26 dan 50 habis dibagi 2, 65 habis dibagi 5, sedangkan 37 prima. Jadi umurnya sekarang 36 tahun.']
+imso-2008-essay-3:
+  langkah:
+    - ['Cari dua bilangan yang mengapit rata-rata.', 'Ada 10 bilangan, jadi rata-rata 120 berada di tengah bilangan ke-5 dan ke-6. Dua bilangan ganjil di sekitar 120 adalah 119 dan 121.']
+    - ['Tulis lima bilangan terbesarnya.', 'Lima yang terbesar dimulai dari bilangan ke-6: 121, 123, 125, 127, 129.']
+    - ['Ambil bilangan tengahnya.', 'Lima bilangan itu berjarak sama, jadi rata-ratanya adalah yang tengah, 125.']
+imso-2007-essay-11:
+  langkah:
+    - ['Sebut ketiga bilangan $a$, $b$, $c$, lalu tulis ketiga hasilnya.', 'Hasilnya $a+\frac{b+c}{2}$, $b+\frac{a+c}{2}$, dan $c+\frac{a+b}{2}$. Bentuknya mirip, jadi menjumlahkan lebih mudah daripada mencari satu per satu.']
+    - ['Jumlahkan ketiga hasil itu.', 'Setiap bilangan muncul satu kali utuh dan dua kali sebagai setengah, jadi jumlahnya $2(a+b+c)$.']
+    - ['Hitung jumlah ketiga bilangan, lalu rata-ratanya.', '$65+69+76=210$, sehingga $a+b+c=105$ dan rata-ratanya $105:3=35$.']
+
+# ---------------------------------------------------------------- SD, minggu 2
+osn-p-sd-2016-provinsi-50:
+  jawab: 'D'
+  langkah:
+    - ['Hitung lama perjalanannya.', 'Dari pukul 06.30 sampai 10.30 tepat 4 jam.']
+    - ['Bagi jarak dengan waktu.', 'Kecepatan adalah jarak yang ditempuh dalam satu jam: $240:4=60$ km/jam, pilihan D.']
+osn-p-sd-2010-provinsi-65:
+  jawab: '3:2'
+  langkah:
+    - ['Hitung selisih rata-rata setiap kelompok dari rata-rata semuanya.', 'Setiap buruh laki-laki 4 tahun di atas 36, setiap buruh perempuan 6 tahun di bawahnya.']
+    - ['Samakan kelebihan dan kekurangannya.', 'Rata-ratanya tetap 36 hanya kalau kelebihan kelompok laki-laki menutup kekurangan kelompok perempuan: $4\times L=6\times P$.']
+    - ['Ubah menjadi perbandingan.', 'Dari $4\times L=6\times P$ didapat $L:P=6:4=3:2$. Periksa: $(3\times 40+2\times 30):5=36$.']
+imso-2007-essay-4:
+  langkah:
+    - ['Mulai dari akhir cerita: berapa permen yang diterima John?', 'John menyimpan 8 dan memberikan sisanya, 10, jadi ia menerima $8+10=18$.']
+    - ['Mundur satu langkah ke Sita.', 'John menerima setengah dari permen Sita, jadi Sita menerima $2\times 18=36$ dari David.']
+    - ['Mundur sekali lagi ke David.', 'Sita menerima setengah dari permen David, jadi mula-mula David punya $2\times 36=72$.']
+imso-2004-essay-3:
+  langkah:
+    - ['Cari banyak mangga yang cocok untuk kedua harga.', 'Harga beli berlaku untuk setiap 7 mangga dan harga jual untuk setiap 3. Supaya tidak ada pecahan, pakai kelompok berisi 21 mangga.']
+    - ['Hitung untung dari 21 mangga.', 'Modalnya $3\times 13.000=39.000$ dan hasil jualnya $7\times 7.000=49.000$, jadi untungnya 10.000 rupiah.']
+    - ['Hitung ada berapa kelompok.', 'Untung 50.000 berarti 5 kelompok, jadi $5\times 21=105$ mangga.']
+imso-2010-essay-7:
+  langkah:
+    - ['Bandingkan lama kedua perjalanan.', 'Yang pertama terlambat 2 menit, yang kedua lebih awal 1 menit. Jadi waktunya berselisih 3 menit.']
+    - ['Cari selisih waktu untuk setiap 1 km.', 'Dengan 50 km/jam, 1 km memerlukan $60:50=1{,}2$ menit. Dengan 60 km/jam, 1 menit. Selisihnya $0{,}2$ menit.']
+    - ['Bagi selisih seluruhnya dengan selisih per km.', 'Setiap km menyumbang selisih yang sama, jadi jaraknya $3:0{,}2=15$ km.']
+imso-2009-essay-13:
+  langkah:
+    - ['Tulis pekerjaan setiap mesin dalam satu hari.', 'Mesin Tom mengerjakan $\frac{1}{50}$ bagian sehari dan mesin besar $\frac{1}{21}$ bagian. Dengan satuan yang sama keduanya bisa dijumlahkan.']
+    - ['Hitung kekurangannya kalau Tom memakai mesinnya selama 30 hari.', 'Yang selesai $\frac{30}{50}=\frac35$, jadi kurang $\frac25$ bagian.']
+    - ['Hitung tambahan setiap kali satu hari diganti mesin besar.', 'Hanya satu mesin yang bisa bekerja, jadi satu hari pergantian menambah $\frac{1}{21}-\frac{1}{50}=\frac{29}{1050}$ bagian.']
+    - ['Cari banyak hari paling sedikit yang menutup kekurangannya.', '$\frac25:\frac{29}{1050}=\frac{420}{29}\approx 14{,}5$. Empat belas hari belum cukup, jadi mesin besar disewa 15 hari.']
+
+# ---------------------------------------------------------------- SD, minggu 3
+osn-p-sd-2008-provinsi-5:
+  jawab: '7'
+  langkah:
+    - ['Jumlahkan angka-angkanya.', 'Bilangan habis dibagi 9 tepat ketika jumlah angkanya habis dibagi 9. Di sini jumlahnya $3+A+A+1=4+2A$.']
+    - ['Tentukan kelipatan 9 yang mungkin.', '$A$ paling besar 9, jadi $4+2A$ paling besar 22. Pilihannya 9 atau 18.']
+    - ['Buang yang tidak cocok.', '$4+2A$ selalu genap, jadi harus 18. Maka $2A=14$ dan $A=7$. Periksa: $3771=9\times 419$.']
+osn-p-sd-2024-provinsi-4:
+  jawab: '36792'
+  langkah:
+    - ['Pecah 72 menjadi $8\times 9$.', '8 dan 9 tidak punya faktor bersama, jadi habis dibagi 72 sama artinya dengan habis dibagi 8 dan 9.']
+    - ['Pakai ciri habis dibagi 8 untuk mencari $b$.', 'Cukup lihat tiga angka terakhir, $79b$. Kelipatan 8 di antara 790 dan 799 hanya 792, jadi $b=2$.']
+    - ['Pakai ciri habis dibagi 9 untuk mencari $a$.', 'Jumlah angkanya $a+6+7+9+2=a+24$. Agar menjadi kelipatan 9, $a=3$. Bilangannya 36792.']
+imso-2015-short-answer-14:
+  langkah:
+    - ['Hitung kebalikannya: hasil kali yang tidak habis dibagi 3 dan juga tidak habis dibagi 5.', 'Kata "atau" membuat banyak kasus yang bertumpuk. Kebalikannya hanya satu syarat yang jelas. Seluruhnya ada 29 hasil kali.']
+    - ['Terjemahkan syaratnya ke bilangan pertama, $k$, dari $k\times(k+1)$.', '$k$ dan $k+1$ keduanya bukan kelipatan 3, jadi $k$ bersisa 1 kalau dibagi 3. Keduanya bukan kelipatan 5, jadi $k$ bersisa 1, 2, atau 3 kalau dibagi 5.']
+    - ['Daftarkan $k$ yang memenuhi.', 'Dari 1, 4, 7, 10, 13, 16, 19, 22, 25, 28, yang bersisa 1, 2, atau 3 kalau dibagi 5 adalah 1, 7, 13, 16, 22, 28. Ada 6.']
+    - ['Kurangkan dari seluruhnya.', '$29-6=23$ hasil kali habis dibagi 3 atau 5.']
+imso-2008-essay-7:
+  langkah:
+    - ['Tulis beberapa bilangan pertamanya.', 'Kelipatan 5 yang tidak habis dibagi 2 berakhiran 5: 5, 15, 25, sampai 495.']
+    - ['Hitung banyaknya.', 'Setiap sepuluh bilangan berurutan memuat tepat satu, jadi dari 1 sampai 500 ada 50 bilangan.']
+    - ['Pasangkan yang pertama dengan yang terakhir.', '$5+495=500$, $15+485=500$, dan seterusnya. Ada 25 pasang, jadi jumlahnya $25\times 500=12.500$.']
+imso-2012-short-answer-19:
+  langkah:
+    - ['Periksa apakah 2 boleh menjadi salah satu yang tidak membagi $n$.', 'Kalau 2 tidak membagi $n$, maka 4 dan 6 juga tidak. Itu sudah tiga bilangan, padahal hanya boleh dua. Jadi 2 membagi $n$.']
+    - ['Periksa 3 dengan cara yang sama.', 'Kalau 3 tidak membagi $n$, maka 6 juga tidak, padahal 3 dan 6 tidak berurutan. Jadi 3 membagi $n$, dan karena 2 juga, 6 pun membagi $n$.']
+    - ['Pilih pasangan berurutan dari yang tersisa.', 'Tinggal 4, 5, dan 7. Yang berurutan hanya 4 dan 5, jadi 7 harus membagi $n$.']
+    - ['Ambil bilangan terkecil yang habis dibagi 2, 3, 6, dan 7.', 'KPK-nya 42, dan 42 memang tidak habis dibagi 4 maupun 5.']
+imso-2014-short-answer-17:
+  langkah:
+    - ['Hubungkan sepuluh pembagi dengan pangkat prima.', 'Banyak pembagi adalah hasil kali dari (pangkat $+1$). Bilangannya kelipatan 6, jadi punya sedikitnya dua faktor prima, yaitu 2 dan 3.']
+    - ['Tulis 10 sebagai hasil kali.', '$10=2\times 5$ satu-satunya cara dengan dua faktor yang lebih dari 1. Jadi pangkatnya 1 dan 4, dan faktor primanya hanya 2 dan 3.']
+    - ['Tulis kedua bilangannya dan jumlahkan.', '$2^4\times 3=48$ dan $2\times 3^4=162$. Jumlahnya $48+162=210$.']
+
+# ---------------------------------------------------------------- SD, minggu 4
+osn-p-sd-2008-provinsi-12:
+  jawab: '3'
+  langkah:
+    - ['Mulai dari syarat yang paling ketat.', 'Bersisa 3 kalau dibagi 4: 3, 7, 11, 15, dan seterusnya. Semuanya ganjil, jadi syarat bersisa 1 kalau dibagi 2 sudah terpenuhi.']
+    - ['Cari yang pertama habis dibagi 3.', '3 sendiri habis dibagi 3. Untuk 3 dibagi 4, hasilnya 0 dan sisanya 3, jadi 3 memenuhi semua syarat.']
+osn-p-sd-2009-provinsi-7:
+  jawab: '9'
+  langkah:
+    - ['Batasi angka yang boleh muncul.', 'Kedua angka akan menjadi satuan, sekali di bilangan asal dan sekali di bilangan yang dibalik. Bilangan prima dua angka tidak berakhiran 0, 2, 4, 5, 6, atau 8, jadi hanya 1, 3, 7, 9 yang tersisa.']
+    - ['Tulis bilangan prima dari angka-angka itu.', 'Yang prima: 11, 13, 17, 19, 31, 37, 71, 73, 79, 97. Yang lain bukan, misalnya $91=7\times 13$ dan $39=3\times 13$.']
+    - ['Balik satu per satu.', '19 menjadi 91 yang bukan prima, jadi 19 dibuang. Sisanya 11, 13, 17, 31, 37, 71, 73, 79, 97, ada 9.']
+imso-2006-short-answer-1:
+  langkah:
+    - ['Ubah pertanyaannya menjadi KPK.', 'Setiap lampu menyala pada kelipatan waktunya sendiri. Ketiganya menyala bersama pada kelipatan bersama yang pertama.']
+    - ['Uraikan menjadi faktor prima.', '$12=2^2\times 3$, $30=2\times 3\times 5$, $66=2\times 3\times 11$. KPK mengambil pangkat terbesar: $2^2\times 3\times 5\times 11=660$ detik.']
+    - ['Ubah ke menit dan tambahkan.', '660 detik adalah 11 menit, jadi ketiganya menyala bersama lagi pukul 8.41 pagi.']
+imso-2011-short-answer-1:
+  langkah:
+    - ['Tulis tiga bilangan prima terkecil.', 'Ketiganya 2, 3, dan 5. Bilangan 1 bukan prima. Jumlahnya 10.']
+    - ['Kurangkan dari 2021.', '$n=2021-10=2011$. Bilangan 2011 memang prima.']
+imso-2011-short-answer-7:
+  langkah:
+    - ['Tulis 30 sebagai hasil kali beberapa bilangan.', 'Banyak pembagi adalah hasil kali dari (pangkat $+1$). Pilihannya antara lain $30$, $15\times 2$, $10\times 3$, $6\times 5$, dan $5\times 3\times 2$.']
+    - ['Pasangkan pangkat terbesar dengan prima terkecil.', 'Agar bilangannya kecil, prima yang besar harus berpangkat kecil. Dari $5\times 3\times 2$ didapat pangkat 4, 2, 1, yaitu $2^4\times 3^2\times 5=720$.']
+    - ['Bandingkan dengan pilihan lain.', 'Yang terdekat adalah $6\times 5$, yaitu $2^5\times 3^4=2592$. Itu lebih besar, jadi jawabannya 720.']
+imso-2004-short-answer-23:
+  langkah:
+    - ['Cari prima $A$ yang mungkin.', '$A$ membagi $2000=2^4\times 5^3$, jadi $A$ adalah 2 atau 5.']
+    - ['Coba $A=5$.', 'Maka $B\times C\times D-1=400$, sehingga $B\times C\times D=401$. Bilangan 401 prima, jadi tidak bisa menjadi hasil kali tiga prima.']
+    - ['Coba $A=2$.', 'Maka $B\times C\times D=1001=7\times 11\times 13$, tepat tiga prima yang berbeda.']
+    - ['Jumlahkan keempatnya.', '$2+7+11+13=33$.']
+
+# ---------------------------------------------------------------- SMP, minggu 1
+amc-8-2024-9:
+  jawab: 'E'
+  langkah:
+    - ['Nyatakan semuanya dengan warna yang paling sedikit.', 'Yang merah setengah dari yang hijau, jadi merah paling sedikit. Misalkan merah $m$, maka hijau $2m$ dan tidak ada pecahan.']
+    - ['Tulis yang biru dan jumlahkan.', 'Biru dua kali hijau, yaitu $4m$. Seluruhnya $m+2m+4m=7m$.']
+    - ['Cocokkan dengan pilihan.', 'Jumlahnya harus kelipatan 7, dan hanya 28 yang memenuhi. Jawabannya E.']
+amc-8-2012-8:
+  jawab: 'D'
+  langkah:
+    - ['Misalkan harga semula 100.', 'Yang ditanyakan persen, jadi harga awalnya bebas dipilih. Dengan 100, sisa harga langsung terbaca sebagai persen.']
+    - ['Terapkan kedua potongan berurutan.', 'Setengah harga menjadi 50. Kupon memotong 20% dari 50, bukan dari 100, jadi yang dibayar $50\times 0{,}8=40$.']
+    - ['Hitung potongan dari harga semula.', 'Dari 100 menjadi 40 berarti dipotong 60%, pilihan D.']
+amc-8-2018-6:
+  jawab: 'C'
+  langkah:
+    - ['Pakai jalan pantai untuk mencari kecepatannya.', 'Hanya di jalan pantai jarak dan waktunya sama-sama diketahui: 10 mil dalam 30 menit, jadi 3 menit untuk setiap mil.']
+    - ['Cari waktu per mil di jalan tol.', 'Tiga kali lebih cepat berarti waktunya sepertiga, jadi 1 menit untuk setiap mil.']
+    - ['Jumlahkan waktunya.', 'Jalan tol 50 mil memerlukan 50 menit. Seluruhnya $50+30=80$ menit, pilihan C.']
+amc-8-2013-3:
+  jawab: 'E'
+  langkah:
+    - ['Kelompokkan dua-dua dari depan.', '$(-1+2)+(-3+4)+\cdots+(-999+1000)$. Setiap kelompok bernilai 1.']
+    - ['Hitung banyak kelompoknya.', 'Ada 1000 bilangan, jadi 500 kelompok dan jumlahnya 500.']
+    - ['Kalikan dengan 4.', '$4\times 500=2000$, pilihan E.']
+amc-8-2019-23:
+  jawab: 'B'
+  langkah:
+    - ['Tentukan sifat jumlah poin tim, $T$.', 'Seperempat dan dua per tujuh dari $T$ harus bilangan bulat, jadi $T$ kelipatan 28.']
+    - ['Tulis poin ketujuh pemain lain.', '$T-\frac14T-\frac27T-15=\frac{13}{28}T-15$.']
+    - ['Pakai batas 2 poin setiap pemain.', 'Tujuh pemain mencetak paling banyak 14 poin, jadi $0\le\frac{13}{28}T-15\le 14$.']
+    - ['Coba kelipatan 28.', '$T=28$ memberi $-2$, $T=56$ memberi $11$, dan $T=84$ memberi $24$. Hanya 11 yang di antara 0 dan 14, pilihan B.']
+iwymic-2009-individu-6:
+  jawab: '3/133'
+  langkah:
+    - ['Faktorkan $n^4+n^2+1$.', 'Lengkapkan kuadratnya: $(n^2+1)^2-n^2=(n^2+n+1)(n^2-n+1)$.']
+    - ['Beri nama $f(n)=n^2+n+1$ dan perhatikan faktor keduanya.', '$n^2-n+1=(n-1)^2+(n-1)+1=f(n-1)$. Jadi setiap faktor soal adalah $f(n-1)\,f(n)$, dan faktor yang bertetangga akan sama.']
+    - ['Tulis ulang pembilang dan penyebut.', 'Pembilang untuk $n=2,4,6,8,10$ adalah $f(1)f(2)f(3)\cdots f(10)$. Penyebut untuk $n=3,5,7,9,11$ adalah $f(2)f(3)\cdots f(11)$.']
+    - ['Coret yang sama.', 'Tersisa $\frac{f(1)}{f(11)}=\frac{3}{133}$. Karena $133=7\times 19$, pecahannya sudah paling sederhana.']
+
+# ---------------------------------------------------------------- SMP, minggu 2
+amc-8-2016-10:
+  jawab: 'D'
+  langkah:
+    - ['Kerjakan yang di dalam kurung dulu.', '$5*x=3\cdot 5-x=15-x$. Operasi baru dihitung persis menurut aturannya, bilangan pertama yang dikali 3.']
+    - ['Masukkan hasilnya ke operasi luar.', '$2*(15-x)=3\cdot 2-(15-x)=x-9$. Hati-hati, tanda di dalam kurung berubah.']
+    - ['Selesaikan persamaannya.', '$x-9=1$ memberi $x=10$, pilihan D.']
+amc-8-2020-12:
+  jawab: 'A'
+  langkah:
+    - ['Hitung hanya faktorial yang kecil.', '$5!=120$. Biarkan $9!$ seperti adanya, karena ruas kanan juga berbentuk faktorial.']
+    - ['Bagi kedua ruas dengan 12.', '$\frac{120}{12}\cdot 9!=10\cdot 9!=N!$.']
+    - ['Kenali bentuk faktorialnya.', '$10\cdot 9!=10!$, jadi $N=10$, pilihan A.']
+amc-8-2011-17:
+  jawab: 'A'
+  langkah:
+    - ['Faktorkan 588.', '$588=4\cdot 147=2^2\cdot 3\cdot 7^2$. Faktorisasi prima hanya ada satu, jadi pangkatnya bisa langsung dicocokkan.']
+    - ['Baca pangkatnya.', '$w=2$, $x=1$, $z=2$. Bilangan 5 tidak muncul, jadi $y=0$.']
+    - ['Hitung yang ditanyakan.', '$2\cdot 2+3\cdot 1+5\cdot 0+7\cdot 2=21$, pilihan A.']
+amc-8-2017-21:
+  jawab: 'A'
+  langkah:
+    - ['Sederhanakan arti $\frac{a}{|a|}$.', 'Nilainya 1 kalau $a$ positif dan $-1$ kalau $a$ negatif. Jadi yang penting hanya tandanya.']
+    - ['Tentukan susunan tanda yang mungkin.', 'Jumlahnya nol, jadi ketiganya tidak mungkin bertanda sama. Pilihannya dua positif satu negatif, atau satu positif dua negatif.']
+    - ['Hitung setiap kasus.', 'Dua positif: $1+1-1=1$ dan $abc<0$ memberi $-1$. Dua negatif: $1-1-1=-1$ dan $abc>0$ memberi $1$. Keduanya berjumlah 0, pilihan A.']
+iwymic-2001-individu-9:
+  jawab: '-4'
+  langkah:
+    - ['Duga bahwa setiap ekspresi di bawah akar adalah kuadrat dari tiga suku.', '$(p+q+r)^2=p^2+q^2+r^2+2pq+2pr+2qr$ memuat tiga akar, sama seperti $12+\sqrt{24}+\sqrt{39}+\sqrt{104}$.']
+    - ['Cocokkan suku-sukunya.', 'Ambil $2pq=\sqrt{24}$, $2pr=\sqrt{39}$, $2qr=\sqrt{104}$. Maka $p^2q^2=6$, $p^2r^2=\frac{39}{4}$, $q^2r^2=26$.']
+    - ['Cari $p^2$, $q^2$, $r^2$.', '$q^4=\frac{6\cdot 26}{39/4}=16$, jadi $q^2=4$. Lalu $p^2=\frac32$ dan $r^2=\frac{13}{2}$. Jumlahnya $\frac32+4+\frac{13}{2}=12$, cocok.']
+    - ['Tulis kedua akarnya.', 'Pada akar pertama, suku yang memuat $q$ bertanda negatif, jadi nilainya $p-q+r$, yang positif. Akar kedua $p+q+r$.']
+    - ['Kurangkan.', '$(p-q+r)-(p+q+r)=-2q=-4$.']
+iwymic-2017-individu-11:
+  jawab: '2'
+  langkah:
+    - ['Jabarkan jumlah kuadratnya.', '$a^2=x^2+2+\frac{1}{x^2}$, jadi $a^2+b^2+c^2=6+S$ dengan $S=x^2+y^2+z^2+\frac{1}{x^2}+\frac{1}{y^2}+\frac{1}{z^2}$.']
+    - ['Jabarkan $abc$.', 'Hasilnya $xyz+\frac{1}{xyz}$ ditambah suku seperti $\frac{xy}{z}$ dan $\frac{x}{yz}$.']
+    - ['Pakai $xyz=-1$ pada setiap suku.', '$xyz+\frac{1}{xyz}=-2$, $\frac{xy}{z}=\frac{xyz}{z^2}=-\frac{1}{z^2}$, dan $\frac{x}{yz}=\frac{x^2}{xyz}=-x^2$. Jadi $abc=-2-S$.']
+    - ['Jumlahkan.', '$6+S-2-S=4$, jadi akarnya 2. Periksa dengan $x=y=1$, $z=-1$: $4+4+4-8=4$.']
+
+# ---------------------------------------------------------------- SMP, minggu 3
+iwymic-2022-individu-1:
+  jawab: '36'
+  langkah:
+    - ['Tulis $p$ dan $q$ dengan akar-akarnya.', 'Kalau akarnya $r$ dan $s$, maka $p=-(r+s)$ dan $q=rs$.']
+    - ['Masukkan ke $p+q=16$ dan faktorkan.', '$rs-r-s=16$. Tambahkan 1 pada kedua ruas supaya bisa difaktorkan: $(r-1)(s-1)=17$.']
+    - ['Pakai sifat bilangan prima.', '17 prima dan akarnya bulat positif, jadi $r-1=1$ dan $s-1=17$. Faktor negatif tidak mungkin, karena $r-1\ge 0$.']
+    - ['Hitung $q$.', 'Akarnya 2 dan 18, jadi $q=36$. Periksa: $p=-20$ dan $-20+36=16$.']
+iwymic-2021-individu-3:
+  jawab: '14'
+  langkah:
+    - ['Beri nama koefisiennya.', '$P(x)=x^2+ax+c$ dan $Q(x)=x^2+bx+d$. Maka $P(0)=c$, $Q(0)=d$, dan $c+d=2$.']
+    - ['Tulis syarat $P(d)=1$ hanya dengan $d$.', '$d^2+ad+c=1$ dengan $c=2-d$ menjadi $d^2+(a-1)d+1=0$.']
+    - ['Pakai koefisien bulat.', '$d$ membagi $d^2+(a-1)d$, jadi $d$ membagi 1. Maka $d=\pm1$, dan dengan cara yang sama $c=\pm1$. Karena $c+d=2$, keduanya 1.']
+    - ['Cari $a$ dan $b$, lalu hitung.', '$P(1)=1+a+1=1$ memberi $a=-1$, begitu juga $b=-1$. Jadi $P(3)+Q(3)=2(9-3+1)=14$.']
+iwymic-2014-individu-10:
+  jawab: '-7'
+  langkah:
+    - ['Sederhanakan ruas kiri.', 'Misalkan $t=\frac{21}{n}$. Ruas kiri $(t-2)^2-2(t-2)=t^2-6t+8$.']
+    - ['Kalikan dengan $n^2$ agar pecahannya hilang.', '$441-126n+8n^2=n^3+42n^2$, yaitu $n^3+34n^2+126n-441=0$.']
+    - ['Batasi akar bulatnya.', 'Akar bulat harus membagi 441. Untuk $n\ge 3$ ruas kirinya positif, dan $n=1$ memberi $-280$. Jadi tidak ada akar bulat positif.']
+    - ['Coba pembagi negatif.', '$n=-7$ memberi $-343+1666-882-441=0$. Faktornya $(n+7)(n^2+27n-63)$, dan diskriminan 981 bukan kuadrat, jadi $-7$ satu-satunya akar bulat.']
+iwymic-2021-beregu-2:
+  jawab: '31/3'
+  langkah:
+    - ['Pakai $s=x+y$ dan $p=xy$.', 'Kedua persamaan tidak berubah kalau $x$ dan $y$ ditukar, jadi bisa ditulis dengan $s$ dan $p$: $s^2+3p=7$ dan $ps=2$.']
+    - ['Hilangkan $p$.', '$p=\frac2s$ memberi $s^3-7s+6=0$, yaitu $(s-1)(s-2)(s+3)=0$.']
+    - ['Buang $s$ yang tidak boleh.', '$s\ne 2$ dari soal. Untuk $s=1$, $p=2$ dan $s^2-4p=-7<0$, jadi $x$ dan $y$ tidak real.']
+    - ['Hitung untuk $s=-3$.', '$p=-\frac23$, dan $s^2-4p>0$ sehingga $x,y$ real. Nilainya $s^2-2p=9+\frac43=\frac{31}{3}$, satu-satunya yang mungkin.']
+iwymic-2018-7:
+  jawab: '1202'
+  langkah:
+    - ['Cari pola dari nilai yang diberikan.', '7, 52, 97 naik 45 setiap kali. Jadi garis $L(x)=45x-38$ melewati ketiganya.']
+    - ['Lihat selisih $P(x)-L(x)$.', 'Selisih ini nol di 1, 2, dan 3, berderajat 4 dengan koefisien utama 1. Jadi $P(x)=(x-1)(x-2)(x-3)(x-r)+45x-38$.']
+    - ['Hitung kedua nilai.', '$P(9)=336(9-r)+367$ dan $P(-5)=(-6)(-7)(-8)(-5-r)-263=336(5+r)-263$.']
+    - ['Jumlahkan, $r$ akan hilang.', '$336\cdot 14+104=4808$, dibagi 4 menjadi 1202. Karena itulah soal memilih 9 dan $-5$.']
+iwymic-2002-individu-14:
+  langkah:
+    - ['Beri nama jumlah pasangannya.', '$A=x+y$, $B=y+z$, $C=z+x$. Persamaannya menjadi $AC=15$, $AB=18$, $BC=30$.']
+    - ['Kalikan ketiga persamaan.', '$(ABC)^2=15\cdot 18\cdot 30=8100$, jadi $ABC=\pm 90$.']
+    - ['Bagi dengan setiap persamaan.', 'Untuk $ABC=90$: $B=6$, $C=5$, $A=3$. Untuk $-90$ semuanya berubah tanda.']
+    - ['Cari $x$, $y$, $z$.', '$x+y+z=\frac{A+B+C}{2}=7$, jadi $x=7-B=1$, $y=7-C=2$, $z=7-A=4$. Jawaban lainnya $(-1,-2,-4)$.']
+
+# ---------------------------------------------------------------- SMP, minggu 4
+amc-8-2016-9:
+  jawab: 'B'
+  langkah:
+    - ['Faktorkan 2016 dengan membagi 2 berulang-ulang.', '$2016=2^5\cdot 63$, dan $63=3^2\cdot 7$.']
+    - ['Ambil setiap prima satu kali.', 'Yang diminta prima yang berbeda, jadi pangkatnya tidak dihitung: $2+3+7=12$, pilihan B.']
+amc-8-2024-4:
+  jawab: 'E'
+  langkah:
+    - ['Hitung jumlah yang benar.', '$1+2+\cdots+9=45$.']
+    - ['Batasi jumlah yang salah.', 'Yang dilewatkan antara 1 dan 9, jadi jumlahnya antara 36 dan 44.']
+    - ['Cari bilangan kuadratnya.', 'Di antara 36 dan 44 hanya 36 yang kuadrat, jadi yang dilewatkan $45-36=9$, pilihan E.']
+amc-8-2016-20:
+  jawab: 'A'
+  langkah:
+    - ['Batasi $b$ lebih dulu.', '$b$ membagi 12 dan 15, jadi $b$ membagi FPB-nya, 3. Pilihannya $b=1$ atau $b=3$.']
+    - ['Tentukan faktor yang harus dimiliki $a$ dan $c$.', '$b$ tidak punya faktor 2 atau 5. Faktor 4 dari 12 harus berasal dari $a$, dan faktor 5 dari 15 harus berasal dari $c$.']
+    - ['Ambil yang terkecil dan beri contoh.', 'KPK $a$ dan $c$ sedikitnya $4\cdot 5=20$. Nilai ini tercapai dengan $a=4$, $b=3$, $c=5$, pilihan A.']
+amc-8-2024-16:
+  jawab: 'D'
+  langkah:
+    - ['Hitung bilangan yang penting.', 'Hasil kali habis dibagi 3 tepat ketika barisnya memuat kelipatan 3. Dari 1 sampai 81 ada 27 kelipatan 3.']
+    - ['Lihat tempat ke-27 bilangan itu.', 'Misalkan ada $r$ baris dan $k$ kolom yang memuatnya. Semua kelipatan 3 berada di perpotongan baris dan kolom itu, jadi $rk\ge 27$.']
+    - ['Cari $r+k$ terkecil.', 'Kalau $r+k=10$, hasil kalinya paling besar $5\cdot 5=25$, belum cukup. Kalau $r+k=11$, $5\cdot 6=30$ cukup.']
+    - ['Pastikan bisa dicapai.', 'Letakkan ke-27 kelipatan 3 di kotak $5\times 6$. Jumlahnya 11, pilihan D.']
+iwymic-2022-individu-2:
+  jawab: '2'
+  langkah:
+    - ['Faktorkan $n^2+n$.', '$n^2+n=n(n+1)$. Dua bilangan berurutan tidak punya faktor bersama, jadi banyak pembaginya adalah hasil kali banyak pembagi $n$ dan $n+1$.']
+    - ['Bagi 6 menjadi dua faktor.', '$6=2\cdot 3$ atau $1\cdot 6$. Yang kedua berarti $n=1$, tetapi $1\cdot 2$ hanya punya 2 pembagi.']
+    - ['Terjemahkan $2\cdot 3$.', 'Dua pembagi berarti prima, tiga pembagi berarti kuadrat prima. Jadi satu bilangan prima bertetangga dengan kuadrat prima $q^2$.']
+    - ['Periksa kedua tetangga $q^2$.', 'Untuk $q$ ganjil, $q^2\pm1$ genap dan lebih dari 2, jadi bukan prima. Untuk $q=2$, tetangganya 3 dan 5, keduanya prima.']
+    - ['Hitung $n$.', '$n=3$ memberi 12 dan $n=4$ memberi 20, masing-masing punya 6 pembagi. Jadi ada 2 bilangan.']
+iwymic-2001-individu-4:
+  langkah:
+    - ['Tulis syaratnya dengan $n$ sebagai yang terkecil.', '$n$, $n+1$, $n+2$, $n+3$ berturut-turut habis dibagi 5, 7, 9, 11.']
+    - ['Kalikan semuanya dengan 2.', '$2n$, $2n+2$, $2n+4$, $2n+6$ tetap habis dibagi 5, 7, 9, 11. Pembaginya juga naik 2 setiap kali, dan itulah yang dimanfaatkan.']
+    - ['Kurangkan setiap bilangan dengan pembaginya.', '$2n-5$, $(2n+2)-7$, $(2n+4)-9$, dan $(2n+6)-11$ semuanya sama dengan $2n-5$. Jadi $2n-5$ habis dibagi 5, 7, 9, dan 11.']
+    - ['Pilih kelipatan yang cocok.', 'KPK-nya 3465. Dari $2n-5=3465$ didapat $n=1735$. Bilangannya 1735, 1736, 1737, 1738.']
+
+# ---------------------------------------------------------------- SMA, minggu 1
+osn-k-sma-2006-kabupaten-kota-2:
+  jawab: 'A'
+  langkah:
+    - ['Tulis syaratnya memakai definisi operasinya.', '$a*p=a+p+1$, dan ini harus sama dengan $a$.']
+    - ['Selesaikan untuk $p$.', '$a+p+1=a$ memberi $p=-1$. Huruf $a$ hilang, jadi nilai ini berlaku untuk setiap $a$. Pilihan A.']
+osn-k-sma-2003-kabupaten-kota-1:
+  jawab: 'B'
+  langkah:
+    - ['Masukkan persamaan pertama ke yang kedua.', '$4^b=5$ dan $4=3^a$, jadi $3^{ab}=5$. Pangkatnya berkalian, sama seperti yang ditanyakan.']
+    - ['Teruskan sampai akhir.', '$3^{abc}=6$, $3^{abcd}=7$, $3^{abcde}=8$, dan $3^{abcdef}=9$.']
+    - ['Bandingkan pangkatnya.', '$9=3^2$, jadi $abcdef=2$, pilihan B.']
+osn-k-sma-2007-kabupaten-kota-1:
+  jawab: 'B'
+  langkah:
+    - ['Misalkan $u=\sqrt[3]{\sqrt5+2}$, $v=\sqrt[3]{\sqrt5-2}$, dan $x=u-v$.', 'Pangkat tiga akan menghapus akarnya, dan $uv=\sqrt[3]{5-4}=1$.']
+    - ['Pangkatkan tiga.', '$x^3=u^3-v^3-3uv(u-v)=4-3x$.']
+    - ['Selesaikan $x^3+3x-4=0$.', '$(x-1)(x^2+x+4)=0$. Faktor kuadratnya tidak punya akar real, jadi $x=1$, bulat positif. Pilihan B.']
+logika-ui-2011-penyisihan-11:
+  jawab: 'C'
+  langkah:
+    - ['Kurangkan kedua persamaan.', '$a^2-b^2=3b-3a$, yaitu $(a-b)(a+b)=-3(a-b)$. Pengurangan menghapus 77 dan memunculkan faktor $a-b$.']
+    - ['Bagi dengan $a-b$.', 'Boleh, karena $a\ne b$. Hasilnya $a+b=-3$.']
+    - ['Jumlahkan kedua persamaan.', '$a^2+b^2=3(a+b)+154=145$.']
+    - ['Hubungkan dengan $ab$.', '$(a+b)^2=a^2+b^2+2ab$ memberi $9=145+2ab$, jadi $ab=-68$, pilihan C.']
+seamo-2024-final-4:
+  langkah:
+    - ['Balik semua logaritmanya.', '$\log_w x=\frac{1}{24}$, $\log_w y=\frac{1}{40}$, $\log_w xyz=\frac{1}{12}$. Dengan basis yang sama, logaritma bisa dijumlahkan.']
+    - ['Pecah logaritma hasil kali.', '$\log_w x+\log_w y+\log_w z=\frac{1}{12}$.']
+    - ['Cari $\log_w z$ dan balik lagi.', '$\frac{1}{12}-\frac{1}{24}-\frac{1}{40}=\frac{10-5-3}{120}=\frac{1}{60}$, jadi $\log_z w=60$.']
+logika-ui-2011-penyisihan-31:
+  jawab: 'D'
+  langkah:
+    - ['Ubah $x$ menjadi persamaan tanpa akar.', '$2x+1=\sqrt{111}$. Kuadratkan: $4x^2+4x=110$, jadi $2x^2+2x-55=0$.']
+    - ['Bagi polinom di dalam kurung dengan $2x^2+2x-55$.', 'Bagian yang memuat faktor itu bernilai nol, jadi hanya sisanya yang perlu dihitung.']
+    - ['Tulis hasil baginya.', '$2x^5+2x^4-53x^3-57x+54=(x^3+x-1)(2x^2+2x-55)-1$, jadi nilainya $-1$.']
+    - ['Pangkatkan.', '2011 ganjil, jadi $(-1)^{2011}=-1$, pilihan D.']
+
+# ---------------------------------------------------------------- SMA, minggu 2
+osn-k-sma-2013-kabupaten-kota-2:
+  jawab: '20'
+  langkah:
+    - ['Samakan penyebut pada persamaan pertama.', '$\frac{2(y-x)}{xy}=1$. Bentuk $y-x$ muncul, dan nilainya sudah diketahui.']
+    - ['Cari $xy$.', '$y-x=2$ memberi $xy=4$.']
+    - ['Hubungkan jumlah dengan selisih.', '$(x+y)^2=(y-x)^2+4xy=4+16=20$. Nilai $x$ dan $y$ tidak perlu dicari.']
+osn-k-sma-2011-kabupaten-kota-5:
+  jawab: '337'
+  langkah:
+    - ['Misalkan $t=\sqrt[4]{x}$.', 'Persamaannya menjadi $t=\frac{12}{7-t}$, tanpa akar.']
+    - ['Selesaikan persamaan kuadratnya.', '$t(7-t)=12$, yaitu $(t-3)(t-4)=0$. Keduanya taknegatif dan bukan 7, jadi keduanya boleh.']
+    - ['Kembali ke $x$ dan jumlahkan.', 'Yang ditanyakan $x=t^4$: $3^4+4^4=81+256=337$.']
+osn-k-sma-2026-kabupaten-kota-3:
+  jawab: '40'
+  langkah:
+    - ['Tulis $P(x)$ sebagai hasil kali.', '$P$ berderajat 3 dan $Q$ berderajat 2, keduanya berkoefisien utama 1. Jadi $P(x)=\left(x^2+\frac{1}{40}\right)(x+k)$.']
+    - ['Jabarkan dan cocokkan koefisiennya.', '$P(x)=x^3+kx^2+\frac{1}{40}x+\frac{k}{40}$, jadi $a=k$ dan $c=\frac{k}{40}$.']
+    - ['Bagi.', '$\frac ac=k:\frac{k}{40}=40$, asalkan $c\ne 0$ seperti yang dianggap soal.']
+osn-k-sma-2021-kabupaten-kota-5:
+  jawab: '37'
+  langkah:
+    - ['Pahami dari mana $x^7$ berasal.', 'Dari setiap kurung dipilih konstanta atau pangkat $x$. Pangkat yang dipilih harus berjumlah 7.']
+    - ['Cari semua pilihan dari 1, 2, 3, 4, 5 yang berjumlah 7.', 'Pilihannya $2+5$, $3+4$, dan $1+2+4$.']
+    - ['Kalikan konstanta dari kurung yang tidak dipilih.', '$2+5$: $1\cdot 3\cdot 4=12$. $3+4$: $1\cdot 2\cdot 5=10$. $1+2+4$: $3\cdot 5=15$.']
+    - ['Jumlahkan.', '$12+10+15=37$.']
+logika-ui-2011-penyisihan-29:
+  jawab: 'B'
+  langkah:
+    - ['Kalikan persamaan dengan $x-1$.', 'Deret geometri menyusut menjadi $x^8-1=0$.']
+    - ['Ambil akar yang benar.', 'Akar real dari $x^8=1$ adalah $1$ dan $-1$. Tetapi $x=1$ memberi $8\ne 0$ pada persamaan semula, jadi $x=-1$.']
+    - ['Hitung jumlahnya.', 'Dari pangkat 2005 sampai 2011 ada empat pangkat ganjil dan tiga genap: $-4+3=-1$, pilihan B.']
+logika-ui-2011-penyisihan-30:
+  jawab: 'D'
+  langkah:
+    - ['Beri nama $S(n)=n^2x_1+(n+1)^2x_2+\cdots+(n+6)^2x_7$.', 'Ketiga persamaan adalah $S(1)=1$, $S(2)=12$, $S(3)=123$, dan yang ditanyakan $S(4)$.']
+    - ['Kenali jenis fungsinya.', 'Untuk $x_1,\dots,x_7$ yang tetap, $S(n)$ polinom berderajat paling tinggi dua dalam $n$. Selisih kedua polinom seperti itu tetap.']
+    - ['Hitung selisihnya.', 'Selisih pertama $11$ dan $111$, jadi selisih keduanya $100$.']
+    - ['Teruskan satu langkah.', 'Selisih berikutnya $111+100=211$, jadi $S(4)=123+211=334$, pilihan D.']
+
+# ---------------------------------------------------------------- SMA, minggu 3
+osn-k-sma-2006-kabupaten-kota-7:
+  jawab: '7'
+  langkah:
+    - ['Tulis syaratnya dengan suku pertama $a$ dan beda $d$.', 'Suku ke-25 adalah $a+24d$ dan suku ke-5 adalah $a+4d$, jadi $a+24d=3(a+4d)$.']
+    - ['Cari hubungan $a$ dan $d$.', '$2a=12d$, jadi $a=6d$.']
+    - ['Cari suku yang bernilai $2a$.', '$2a=a+6d$. Itu enam langkah dari suku pertama, jadi suku ke-7.']
+osn-k-sma-2022-kabupaten-kota-6:
+  jawab: '57'
+  langkah:
+    - ['Pecah menjadi dua deret.', '$\frac13\left(2\sum\frac{k}{3^k}+B\sum\frac{1}{3^k}\right)=10$. Faktor $\frac13$ keluar dari $3^{k+1}$.']
+    - ['Hitung deret geometrinya.', '$\sum_{k\ge1}\frac{1}{3^k}=\frac{1/3}{1-1/3}=\frac12$.']
+    - ['Hitung $T=\sum\frac{k}{3^k}$ dengan menggeser.', '$T-\frac13T=\sum\frac{1}{3^k}=\frac12$, karena setiap suku berselisih satu. Jadi $T=\frac34$.']
+    - ['Selesaikan untuk $B$.', '$\frac32+\frac B2=30$, jadi $B=57$.']
+osn-k-sma-2020-kabupaten-kota-5:
+  jawab: '1348'
+  langkah:
+    - ['Misalkan $b_n=\frac{1}{a_n}$.', 'Aturannya menjadi $b_n=2b_{n-1}-b_{n-2}$, tanpa pecahan.']
+    - ['Kenali barisannya.', '$b_n-b_{n-1}=b_{n-1}-b_{n-2}$, jadi $b_n$ barisan aritmetika dengan $b_1=1$, $b_2=\frac53$, dan beda $\frac23$.']
+    - ['Hitung suku ke-2020.', '$b_{2020}=1+2019\cdot\frac23=1347$, jadi $a_{2020}=\frac{1}{1347}$ dan $p+q=1348$.']
+osn-k-sma-2023-kabupaten-kota-5:
+  jawab: '340'
+  langkah:
+    - ['Jumlahkan aturan untuk $n$ dan $n+1$.', 'Suku $a_{n+1}$ dan $a_{n+2}$ saling menghapus: $a_{n+3}+a_n=\frac{(n+2)+(n+3)}{6}=\frac{2n+5}{6}$.']
+    - ['Bandingkan dengan tiga langkah berikutnya.', '$a_{n+6}+a_{n+3}=\frac{2n+11}{6}$. Kurangkan yang tadi: $a_{n+6}-a_n=1$.']
+    - ['Melompat enam-enam.', '$2023=1+6\cdot 337$, jadi $a_{2023}=a_1+337=340$.']
+osn-p-sma-2011-provinsi-13:
+  jawab: '-1/2'
+  langkah:
+    - ['Hitung beberapa suku pertama.', '$a_1=2$, $a_2=\frac13$, $a_3=-\frac12$, $a_4=-3$, $a_5=2$.']
+    - ['Kenali periodenya.', 'Setiap suku ditentukan oleh suku sebelumnya. Karena $a_5=a_1$, barisannya berulang setiap 4 suku.']
+    - ['Cari posisi 2011.', '$2011=4\cdot 502+3$, jadi $a_{2011}=a_3=-\frac12$.']
+osn-p-sma-2016-provinsi-18:
+  jawab: '51'
+  langkah:
+    - ['Kalikan aturannya dengan $x_k$.', '$x_{k+1}x_k=x_kx_{k-1}-1$. Hasil kali dua suku bertetangga berkurang 1 setiap langkah.']
+    - ['Tulis hasil kali itu secara umum.', 'Mulai dari $x_1x_0=50$, didapat $x_{k+1}x_k=50-k$.']
+    - ['Pakai $x_n=0$.', '$x_nx_{n-1}=50-(n-1)=0$, jadi $n=51$.']
+
+# ---------------------------------------------------------------- SMA, minggu 4
+osn-k-sma-2007-kabupaten-kota-2:
+  jawab: '4'
+  langkah:
+    - ['Tulis $f(g(x))$.', 'Ganti $x$ pada $f$ dengan $\sqrt x$: $f(g(x))=2\sqrt x-1$.']
+    - ['Selesaikan.', '$2\sqrt x-1=3$ memberi $\sqrt x=2$, jadi $x=4$.']
+osn-k-sma-2009-kabupaten-kota-6:
+  jawab: '1006'
+  langkah:
+    - ['Pecah pecahannya.', '$F(n+1)=F(n)+\frac12$. Jadi nilainya naik $\frac12$ setiap langkah.']
+    - ['Hitung banyak langkah.', 'Dari 1 ke 2009 ada 2008 langkah, jadi $F(2009)=2+2008\cdot\frac12=1006$.']
+osn-k-sma-2013-kabupaten-kota-3:
+  jawab: '-3'
+  langkah:
+    - ['Hitung $f(f(x))$.', 'Kalikan pembilang dan penyebut dengan $2x+3$: $f(f(x))=\frac{k^2x}{2kx+3(2x+3)}=\frac{k^2x}{(2k+6)x+9}$.']
+    - ['Samakan dengan $x$.', 'Untuk $x\ne 0$ didapat $k^2=(2k+6)x+9$.']
+    - ['Pakai "untuk setiap $x$".', 'Ruas kiri tidak bergantung pada $x$, jadi $2k+6=0$ dan $k^2=9$. Keduanya terpenuhi hanya oleh $k=-3$.']
+osn-p-sma-2016-provinsi-2:
+  jawab: '931'
+  langkah:
+    - ['Cari $x$ yang membuat isi kurungnya 2016.', '$65x+1=2016$ memberi $x=31$. Rumus $f$ sendiri tidak perlu dicari.']
+    - ['Masukkan ke ruas kanan.', '$31^2-31+1=961-30=931$.']
+osn-p-sma-2009-provinsi-8:
+  jawab: '1/3'
+  langkah:
+    - ['Hitung beberapa nilai mulai dari $f(2)$.', '$f(3)=\frac{1+2}{1-2}=-3$, $f(4)=\frac{1-3}{1+3}=-\frac12$, $f(5)=\frac{1/2}{3/2}=\frac13$, $f(6)=\frac{4/3}{2/3}=2$.']
+    - ['Kenali periodenya.', '$f(6)=f(2)$, jadi nilainya berulang setiap 4.']
+    - ['Cari posisi 2009.', '$2009-2=2007=4\cdot 501+3$, jadi $f(2009)=f(2+3)=f(5)=\frac13$.']
+osn-p-sma-2004-provinsi-18:
+  jawab: '2005'
+  langkah:
+    - ['Coba nilai khusus $x=y=0$.', '$f(0)^2-f(0)=0$, jadi $f(0)$ adalah 0 atau 1.']
+    - ['Pakai $y=0$ dengan $x$ bebas.', '$f(x)f(0)-f(0)=x$. Kalau $f(0)=0$, ruas kirinya selalu 0, padahal $x$ bebas. Jadi $f(0)=1$.']
+    - ['Baca rumusnya.', '$f(x)-1=x$, jadi $f(x)=x+1$ dan $f(2004)=2005$. Periksa: $(x+1)(y+1)-(xy+1)=x+y$.']

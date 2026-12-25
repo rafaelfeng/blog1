@@ -1,18 +1,17 @@
 // Pages of the learning record: belajar.html (dashboard), simpanan.html (bookmarks and notes) and
-// rencana/ (training plans from content/bank/rencana.yml), and the parts of a problem page that
+// rencana/ (Langkah demi Langkah: the plans of content/bank/rencana.yml as guided sessions, premium after
+// the first weeks, see langkah.js and docs/langkah.md), and the parts of a problem page that
 // belong to it. Behaviour: src/assets/js/belajar.js (record and sync), belajar-hitung.js,
-// soal-saya.js, dasbor.js, rencana.js, simpanan.js. Looks: src/assets/css/belajar.css.
+// soal-saya.js, dasbor.js, rencana.js, sesi.js, simpanan.js. Looks: src/assets/css/belajar.css, langkah.css.
 'use strict';
 
 const { escapeHtml } = require('./tex');
 const e = (x) => escapeHtml(x === undefined || x === null ? '' : String(x));
-const { layout, stars } = require('./templates');
-const { ajakKelas } = require('./kerangka');
+const { layout } = require('./templates');
+const { urlKelas } = require('./kerangka');
 
 const json = (x) => JSON.stringify(x).replace(/</g, '\\u003c');
 const gaya = (rel) => `<link rel="stylesheet" href="${rel}assets/css/belajar.css">\n`;
-const punyaJawaban = (p) => !!(p.solutionEnc && Object.keys(p.solutionEnc).length);
-const ringan = (p) => (p.klas.bahasa || '') !== 'en' || (!!p.englishHtml);
 
 // ------------------------------------------------------------------ on a problem page
 const ICON_SIMPAN = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 2.75h10v14.5l-5-3.6-5 3.6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
@@ -48,72 +47,118 @@ function rencana(isi, terbit, warn = () => {}) {
 }
 const semuaSoal = (r) => r.minggu.flatMap((m) => m.soal);
 const setHash = (ids, judul) => `#ids=${ids.join(',')}&amp;judul=${encodeURIComponent(judul)}`;
-// "Kunci atau solusi untuk 47 dari 72 soal"
-const ketJawaban = (r) => { const s = semuaSoal(r), n = s.filter(punyaJawaban).length; return n ? `${n} dari ${s.length} soal sudah punya kunci atau solusi` : 'Kunci dan solusinya belum tersedia'; };
+const gayaLangkah = (rel) => `${gaya(rel)}<link rel="stylesheet" href="${rel}assets/css/langkah.css">\n`;
+const tertulis = (r) => r.minggu.reduce((n, m) => n + (m.tertulis || 0), 0);
+const ketTertulis = (r) => `${tertulis(r)} dari ${semuaSoal(r).length} soal sudah punya langkah tertulis`;
+const gratisKata = (n) => (n === 1 ? 'Minggu pertama' : `${n} minggu pertama`);
+
+// The stairs: one bar per week. rencana.js fills them; a locked week has a hatched bar.
+const tangga = (r, href = '') => `<ol class="lk-tangga" data-tangga="${e(r.id)}" style="--n:${r.minggu.length}">${r.minggu.map((m, i) => `<li style="--i:${i + 1}"${m.buka ? '' : ' class="is-kunci"'}><a href="${href}sesi.html#${e(r.id)}-${i + 1}" title="Minggu ${i + 1}: ${e(m.judul)}"><span class="sr-only">Minggu ${i + 1}: ${e(m.judul)}</span><i></i></a></li>`).join('')}</ol>`;
+
+// What opens the premium weeks, with the button for each way. Only the ways of site.yml `langkah.untuk`.
+function caraBuka(site, rel) {
+  const kelas = site.langkah.untuk.includes('kelas') && site.kursus, buku = site.langkah.untuk.includes('buku') && site.kelas && site.kelas.aktif;
+  const kata = [kelas && 'murid kelas', buku && 'pemilik buku'].filter(Boolean).join(' dan ');
+  const tombol = [
+    kelas && `<a class="btn u-tamu" href="${rel}${urlKelas(site)}">Lihat isi kelasnya</a><a class="btn u-masuk" href="${rel}kursus/index.html">Lihat kelas</a>`,
+    buku && `<a class="btn${kelas ? ' btn-ghost' : ''}" href="${rel}beli.html">Lihat keanggotaan buku</a>`,
+  ].filter(Boolean).join('');
+  return { kata, tombol };
+}
+// The offer; langkah.js hides it for who has access ([data-lk-belum]) and shows [data-lk-punya] instead.
+function penawaran(site, rel) {
+  const { kata, tombol } = caraBuka(site, rel), n = site.langkah.gratis;
+  if (!kata) return '';
+  return `<section class="lk-tawar" data-lk-belum aria-labelledby="lk-tawar">
+      <div><p class="lk-premium">Premium</p><h2 id="lk-tawar">Terbuka penuh untuk ${kata}</h2>
+        <p>Tidak ada biaya tambahan. Begitu kelas atau bukumu aktif, semua minggu terbuka di akun yang sama.</p>
+        <p class="akun-actions">${tombol}</p></div>
+      <dl><div><dt>Semua orang</dt><dd>${n ? `${gratisKata(n)} di setiap jenjang, lengkap dengan langkah dan alasannya` : 'Daftar tema setiap minggu'}</dd></div>
+        <div><dt>Premium</dt><dd>Semua 12 minggu di jenjang SD, SMP, dan SMA</dd></div></dl>
+    </section>
+    <p class="lk-punya" data-lk-punya hidden role="status"></p>`;
+}
 
 function rencanaIndexPage({ site }) {
-  const rel = '../';
+  const rel = '../', L = site.langkah;
   const kartu = site.rencana.map((r) => `<li class="rc-kartu" data-rencana="${e(r.id)}">
         <h2><a href="${e(r.id)}.html">${e(r.jenjang)}</a></h2>
+        ${tangga(r)}
         <p>${e(r.ket)}</p>
-        <ol>${r.minggu.map((m) => `<li>${e(m.judul)}</li>`).join('')}</ol>
-        <p class="rc-angka">${r.minggu.length} minggu, ${semuaSoal(r).length} soal. ${ketJawaban(r)}.</p>
+        <p class="rc-angka">${r.minggu.length} minggu, ${semuaSoal(r).length} soal. ${ketTertulis(r)}.</p>
         <div class="rc-maju" data-rc-maju hidden><span class="kl-bar" aria-hidden="true"><span></span></span><span></span></div>
-        <a class="btn" href="${e(r.id)}.html" data-rc-buka>Lihat rencana ${e(r.jenjang)}</a>
+        <a class="btn" href="${e(r.id)}.html" data-rc-buka>Lihat ${r.minggu.length} minggunya</a>
       </li>`).join('\n');
+  const c = site.langkahContoh;
+  const contoh = c ? `<div class="lk-contoh" aria-label="Contoh"><p class="lk-contoh-atas"><strong>Coba satu soal</strong><span>${e(c.label)}</span></p>
+        <div class="lk-contoh-soal">${c.html}</div>
+        ${c.langkah.map(([a, b], i) => `<details><summary><span class="lk-no">${i + 1}</span><span class="lk-buka">Buka langkah ${i + 1}</span><span class="lk-apa">${a}</span></summary><p><b>Alasannya.</b> ${b}</p></details>`).join('')}</div>` : '';
   return layout({
-    site, rel, title: 'Rencana latihan', nav: 'latihan', bodyClass: 'tool-page belajar-page clean', skrip: ['rencana.js'],
-    body: `${gaya(rel)}<nav class="mono-crumbs"><a href="${rel}index.html">Beranda</a><span>/</span><span class="here">Rencana latihan</span></nav>
-    <h1 class="bk-title">Rencana latihan</h1>
-    <p class="bk-lead">Satu tema setiap minggu, enam soal dari yang mudah ke yang sulit. Kerjakan satu soal sehari, lalu pakai hari ketujuh untuk mengulang yang belum bisa.</p>
-    <ul class="rc-daftar">${kartu}</ul>
-    ${ajakKelas(site, rel, 'Ingin didampingi?', 'Di kelas, pengajar membahas soalnya bersamamu dan mengoreksi jawabanmu.')}
+    site, rel, title: L.nama, nav: 'latihan', bodyClass: 'tool-page belajar-page langkah-page clean', skrip: ['langkah.js', 'rencana.js'],
+    body: `${gayaLangkah(rel)}<nav class="mono-crumbs"><a href="${rel}index.html">Beranda</a><span>/</span><span class="here">${e(L.nama)}</span></nav>
+    <header class="lk-atas"><div><h1 class="bk-title">${e(L.nama)}</h1>
+      <p class="bk-lead">Soal olimpiade dipecah menjadi langkah kecil, dan setiap langkah ada alasannya. Coba sendiri dulu, lalu buka satu langkah saat kamu buntu.</p>
+      <p class="akun-actions"><a class="btn" href="#jenjang">Pilih jenjang</a>${L.gratis ? `<span class="muted">${gratisKata(L.gratis)} gratis.</span>` : ''}</p></div>
+      ${contoh}</header>
+    <ol class="lk-alur"><li><h2>Pegang ide kuncinya</h2><p>Setiap minggu punya satu tema. Kamu membaca idenya sebelum melihat soal pertama.</p></li>
+      <li><h2>Kerjakan enam soal</h2><p>Dari yang mudah ke yang sulit. Jawabanmu diperiksa di tempat, dan langkahnya terbuka satu per satu.</p></li>
+      <li><h2>Ulangi yang belum bisa</h2><p>Di akhir minggu kamu melihat soal mana yang bisa sendiri dan mana yang perlu dicoba lagi.</p></li></ol>
+    <section id="jenjang" aria-label="Jenjang"><ul class="rc-daftar">${kartu}</ul></section>
+    ${penawaran(site, rel)}
     <script type="application/json" data-rencana-isi>${json(ringkas(site.rencana))}</script>`,
   });
 }
 // ids only, for the browser
-const ringkas = (daftar) => daftar.map((r) => ({ id: r.id, jenjang: r.jenjang, nama: r.nama, minggu: r.minggu.map((m) => ({ judul: m.judul, soal: m.soal.map((p) => p.meta.id) })) }));
+const ringkas = (daftar) => daftar.map((r) => ({ id: r.id, jenjang: r.jenjang, nama: r.nama, minggu: r.minggu.map((m) => ({ judul: m.judul, soal: m.soal.map((p) => p.meta.id), ...(m.buka ? { buka: 1 } : {}) })) }));
 
-function rencanaPage({ site, r, tax, books }) {
-  const rel = '../';
-  const topik = new Map((tax.bidang || []).flatMap((b) => (b.topik || []).map((t) => [t.id, t])));
-  const book = books.find((b) => b.source) || null;
-  const bab = new Map(book && r.jenjang === 'SMA' ? book.parts.flatMap((x) => x.chapters).map((c) => [c.slug, c]) : []);
-  const soal = (p, i) => {
-    const s = p.meta.sumber || {};
-    const t = topik.get(p.klas.topik[0]);
-    return `<li data-pid="${e(p.pageId)}"><a href="${rel}bank/${e(p.meta.id)}/index.html"><span class="rc-no">${i + 1}</span><span class="rc-isi"><strong>${e(s.label)}</strong><span>${[t && e(t.nama), !ringan(p) && 'bahasa Inggris'].filter(Boolean).join(', ')}</span></span></a><span class="rc-sisi">${stars(p.klas.bintang)}${punyaJawaban(p) ? `<a href="${rel}bank/${e(p.meta.id)}/index.html#solusi">Solusi</a>` : '<span class="muted">Belum ada solusi</span>'}</span></li>`;
-  };
-  const minggu = r.minggu.map((m, i) => {
-    const ids = m.soal.map((p) => p.meta.id);
-    const hash = setHash(ids, `${r.jenjang} minggu ${i + 1}: ${m.judul}`);
-    const materi = [...new Set(m.topik.flatMap((t) => (topik.get(t) || {}).bab || []))].map((x) => bab.get(x)).filter(Boolean);
-    return `<details class="rc-minggu" id="minggu-${i + 1}" data-minggu="${i}"${i ? '' : ' open'}>
-      <summary><span class="rc-ke">Minggu ${i + 1}</span><span class="rc-judul">${e(m.judul)}</span><span class="rc-tanda" data-rc-tanda>${m.soal.length} soal</span></summary>
-      <div class="rc-badan">
-        <p>${e(m.fokus)}</p>
-        ${materi.length ? `<p class="rc-materi">Baca dulu di buku: ${materi.map((c) => `<a href="${rel}${book.slug}/${c.slug}/${c.materiHtml ? 'materi' : 'index'}.html">Bab ${c.number}, ${e(c.title)}</a>`).join('; ')}</p>` : ''}
-        <ol class="rc-soal">${m.soal.map(soal).join('')}</ol>
-        <p class="akun-actions"><a class="btn" href="${rel}bank/latihan/index.html${hash}">Kerjakan minggu ini</a><a class="btn btn-ghost" href="${rel}bank/latihan/cetak.html${hash}">Cetak PDF</a></p>
-      </div>
-    </details>`;
-  }).join('\n');
+function rencanaPage({ site, r }) {
+  const rel = '../', L = site.langkah;
+  const minggu = r.minggu.map((m, i) => `<li class="lk-minggu${m.buka ? '' : ' is-kunci'}" id="minggu-${i + 1}" data-minggu="${i}"><a href="sesi.html#${e(r.id)}-${i + 1}">
+        <span class="lk-ke">${i + 1}</span><span class="lk-judul"><strong>${e(m.judul)}</strong><span>${m.soal.length} soal${m.tertulis ? `, ${m.tertulis === m.soal.length ? 'semua' : m.tertulis} dengan langkah tertulis` : ''}</span></span>
+        <span class="lk-tanda" data-rc-tanda>${m.buka ? 'Gratis' : 'Premium'}</span></a></li>`).join('');
   return layout({
-    site, rel, title: r.nama, nav: 'latihan', bodyClass: 'tool-page belajar-page clean', skrip: ['rencana.js'],
-    body: `${gaya(rel)}<nav class="mono-crumbs"><a href="${rel}index.html">Beranda</a><span>/</span><a href="index.html">Rencana latihan</a><span>/</span><span class="here">${e(r.jenjang)}</span></nav>
-    <h1 class="bk-title">${e(r.nama)}</h1>
+    site, rel, title: `${L.nama} ${r.jenjang}`, nav: 'latihan', bodyClass: 'tool-page belajar-page langkah-page clean', skrip: ['langkah.js', 'rencana.js'],
+    body: `${gayaLangkah(rel)}<nav class="mono-crumbs"><a href="${rel}index.html">Beranda</a><span>/</span><a href="index.html">${e(L.nama)}</a><span>/</span><span class="here">${e(r.jenjang)}</span></nav>
+    <h1 class="bk-title">${e(L.nama)} ${e(r.jenjang)}</h1>
     <p class="bk-lead">${e(r.ket)}</p>
     <div class="rc-atas" data-rencana="${e(r.id)}">
+      ${tangga(r)}
       <div class="rc-maju" data-rc-maju hidden><span class="kl-bar" aria-hidden="true"><span></span></span><span></span></div>
-      <p data-rc-ket>${r.minggu.length} minggu, ${semuaSoal(r).length} soal. ${ketJawaban(r)}.</p>
-      <p class="akun-actions" data-rc-tamu><a class="btn" href="${rel}daftar.html" data-login-return>Daftar gratis untuk mengikuti</a><a class="btn btn-ghost" href="${rel}login.html" data-login-return>Masuk</a></p>
-      <p class="akun-actions" data-rc-anggota hidden><button type="button" class="btn" data-rc-ikut>Ikuti rencana ini</button><a class="btn" href="#minggu-1" data-rc-lanjut hidden>Lanjutkan</a><button type="button" class="btn btn-ghost" data-rc-ulang hidden>Atur ulang tanggal mulai</button><button type="button" class="btn btn-ghost" data-rc-henti hidden>Berhenti mengikuti</button></p>
+      <p data-rc-ket>${r.minggu.length} minggu, ${semuaSoal(r).length} soal. ${ketTertulis(r)}.</p>
+      <p class="akun-actions" data-rc-tamu>${L.gratis ? `<a class="btn" href="sesi.html#${e(r.id)}-1">Mulai minggu 1</a>` : ''}<a class="btn btn-ghost" href="${rel}daftar.html" data-login-return>Daftar gratis supaya kemajuanmu tersimpan</a></p>
+      <p class="akun-actions" data-rc-anggota hidden><a class="btn" href="sesi.html#${e(r.id)}-1" data-rc-lanjut>Mulai minggu 1</a><button type="button" class="btn btn-ghost" data-rc-ikut>Ikuti jadwal mingguan</button><button type="button" class="btn btn-ghost" data-rc-ulang hidden>Atur ulang tanggal mulai</button><button type="button" class="btn btn-ghost" data-rc-henti hidden>Berhenti mengikuti</button></p>
     </div>
-    ${minggu}
-    ${ajakKelas(site, rel, 'Ada soal yang belum terpecahkan?', 'Di kelas, kamu bisa menanyakannya ke pengajar, juga di luar jam pertemuan.')}
-    <nav class="rc-lain" aria-label="Rencana lain">${site.rencana.filter((x) => x !== r).map((x) => `<a href="${e(x.id)}.html">Rencana ${e(x.jenjang)}</a>`).join('')}</nav>
+    <ol class="lk-daftar">${minggu}</ol>
+    ${penawaran(site, rel)}
+    <nav class="rc-lain" aria-label="Jenjang lain">${site.rencana.filter((x) => x !== r).map((x) => `<a href="${e(x.id)}.html">Jenjang ${e(x.jenjang)}</a>`).join('')}</nav>
     <script type="application/json" data-rencana-isi>${json(ringkas([r]))}</script>`,
   });
+}
+
+// One week as a session, #sd-3 or #sd-3-2 (its second problem). sesi.js draws it.
+function sesiPage({ site }) {
+  const rel = '../', L = site.langkah, { kata, tombol } = caraBuka(site, rel);
+  return layout({
+    site, rel, title: L.nama, nav: 'latihan', bodyClass: 'tool-page belajar-page langkah-page sesi-page clean', skrip: ['langkah.js', 'sesi.js'],
+    body: `${gayaLangkah(rel)}<nav class="mono-crumbs"><a href="${rel}index.html">Beranda</a><span>/</span><a href="index.html">${e(L.nama)}</a><span>/</span><a href="index.html" data-ss-jenjang></a></nav>
+    <div data-sesi><p class="muted" role="status">Menyiapkan soal…</p></div>
+    <template data-ss-kunci><section class="lk-kunci"><p class="lk-premium">Premium</p><h1 data-ss-judul></h1>
+      <p data-ss-alasan>${kata ? `Minggu ini terbuka untuk ${kata}.` : 'Minggu ini belum dibuka.'}</p>
+      <ul><li data-ss-isi></li><li>Jawaban diperiksa di tempat, dan langkahnya terbuka satu per satu</li><li>Semua minggu di jenjang SD, SMP, dan SMA</li></ul>
+      <p class="akun-actions">${tombol}</p>
+      <p class="u-tamu">Sudah punya kelas atau buku? <a href="${rel}login.html" data-ss-masuk>Masuk</a></p>
+      ${L.gratis ? '<p><a data-ss-gratis>Coba minggu 1, gratis</a></p>' : ''}</section></template>
+    <script type="application/json" data-rencana-isi>${json(site.rencana.map((r) => ({ id: r.id, jenjang: r.jenjang, nama: r.nama, minggu: r.minggu.map((m) => ({ judul: m.judul, soal: m.soal.map((p) => p.meta.id), buka: m.buka ? 1 : 0, berkas: m.berkas, n: m.tertulis })) })))}</script>`,
+  });
+}
+
+// links to the chapters of the book that belong to a week
+function materiMinggu({ tax, books }) {
+  const topik = new Map((tax.bidang || []).flatMap((b) => (b.topik || []).map((t) => [t.id, t])));
+  const book = books.find((b) => b.source) || null;
+  const bab = new Map(book ? book.parts.flatMap((x) => x.chapters).map((c) => [c.slug, c]) : []);
+  return (r, m) => (r.jenjang !== 'SMA' ? [] : [...new Set(m.topik.flatMap((t) => (topik.get(t) || {}).bab || []))].map((x) => bab.get(x)).filter(Boolean)
+    .map((c) => ({ t: `Bab ${c.number}, ${c.title}`, h: `../${book.slug}/${c.slug}/${c.materiHtml ? 'materi' : 'index'}.html` })));
 }
 
 // ------------------------------------------------------------------ dashboard and bookmarks
@@ -132,7 +177,7 @@ const tautan = (href, t) => `<a href="${href}">${t}</a>`;
 
 function dasborPage({ site, tax }) {
   return layout({
-    site, rel: '', title: 'Dasbor belajar', nav: 'dasbor', bodyClass: 'tool-page belajar-page clean', skrip: ['daftar.js', 'dasbor.js'],
+    site, rel: '', title: 'Dasbor belajar', nav: 'dasbor', bodyClass: 'tool-page belajar-page clean', skrip: ['daftar.js', 'langkah.js', 'dasbor.js'],
     body: `${gaya('')}<nav class="mono-crumbs"><a href="index.html">Beranda</a><span>/</span><span class="here">Dasbor belajar</span></nav>
     ${perluMasuk('Dasbor belajar')}
     <div data-bj-isi data-belajar-segar hidden>
@@ -141,7 +186,7 @@ function dasborPage({ site, tax }) {
         <section class="bj-kotak bj-runtut" aria-labelledby="bj-runtut"><h2 id="bj-runtut">Hari berturut-turut</h2><p class="bj-besar" data-bj-runtut>0</p><p class="muted" data-bj-terpanjang></p></section>
         <section class="bj-kotak" aria-labelledby="bj-target"><h2 id="bj-target">Target hari ini</h2><p class="bj-besar"><span data-bj-hari>0</span><small data-bj-dari></small></p><span class="kl-bar" aria-hidden="true"><span data-bj-hari-bar></span></span>
           <label class="bj-target">Ubah target <select data-bj-target>${[1, 2, 3, 4, 5, 6, 8, 10, 15, 20].map((n) => `<option value="${n}">${n} soal</option>`).join('')}</select></label></section>
-        <section class="bj-kotak" aria-labelledby="bj-rencana"><h2 id="bj-rencana">Rencana latihan</h2><div data-bj-rencana></div></section>
+        <section class="bj-kotak" aria-labelledby="bj-rencana"><h2 id="bj-rencana">${e(site.langkah.nama)}</h2><div data-bj-rencana></div></section>
       </div>
       <section class="bj-kotak bj-kalender" aria-labelledby="bj-kal"><header><h2 id="bj-kal">Hari latihan</h2><p class="muted" data-bj-kal-ket aria-live="polite"></p></header>
         <div class="bj-kal" data-bj-kal></div>
@@ -152,7 +197,7 @@ function dasborPage({ site, tax }) {
       <section aria-labelledby="bj-lemah" data-bj-lemah-kotak><h2 id="bj-lemah">Topik yang perlu diperkuat</h2><div data-bj-lemah></div></section>
       <section aria-labelledby="bj-topik"><header class="bj-judul"><h2 id="bj-topik">Kemajuan per topik</h2><p class="bj-legenda"><span class="r3">Bisa sendiri</span><span class="r2">Dengan bantuan</span><span class="r1">Belum bisa</span></p></header>
         <div class="bj-bidang" data-bj-topik></div></section>
-      <p class="bj-kaki">${tautan('simpanan.html', 'Soal tersimpan dan catatan')}${tautan('rencana/index.html', 'Semua rencana latihan')}${tautan('bank/latihan/index.html', 'Buat latihan sendiri')}</p>
+      <p class="bj-kaki">${tautan('simpanan.html', 'Soal tersimpan dan catatan')}${tautan('rencana/index.html', e(site.langkah.nama))}${tautan('bank/latihan/index.html', 'Buat latihan sendiri')}</p>
     </div>
     ${nama(tax, { rencana: ringkas(site.rencana) })}`,
   });
@@ -183,13 +228,14 @@ function simpananPage({ site, tax }) {
   });
 }
 
-function halaman({ site, tax, books }) {
+function halaman({ site, tax }) {
   return [
     ['belajar.html', dasborPage({ site, tax })],
     ['simpanan.html', simpananPage({ site, tax })],
     ['rencana/index.html', rencanaIndexPage({ site })],
-    ...site.rencana.map((r) => [`rencana/${r.id}.html`, rencanaPage({ site, r, tax, books })]),
+    ...site.rencana.map((r) => [`rencana/${r.id}.html`, rencanaPage({ site, r })]),
+    ['rencana/sesi.html', sesiPage({ site })],
   ];
 }
 
-module.exports = { gaya, tombolSimpan, panelSoal, rencana, ringkas, halaman };
+module.exports = { gaya, tombolSimpan, panelSoal, rencana, ringkas, materiMinggu, halaman };

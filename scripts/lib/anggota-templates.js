@@ -115,7 +115,7 @@ function konfirmasiPage({ site }) {
 function mulaiPage({ site }) {
   const pilihan = [
     site.kursus && ['siswa guru', 'kursus/index.html', 'Ikut kelas', 'Lihat jadwal dan biayanya'],
-    site.rencana && ['siswa guru', 'belajar.html', 'Berlatih sendiri', 'Soal dan rencana untuk jenjangmu'],
+    site.rencana && ['siswa guru', 'belajar.html', 'Berlatih sendiri', 'Dasbor dan soal untuk jenjangmu'],
     site.kontes && ['siswa guru', 'kontes/index.html', 'Ikut kontes', 'Jadwal kontes berikutnya'],
     site.hasBank && ['guru', 'koleksi/index.html', 'Cari bahan mengajar', 'Naskah lomba menurut jenjang'],
     site.kursus && ['ortu', 'kursus/index.html', 'Lihat kelas', 'Kelas untuk anakmu dan biayanya'],
@@ -166,7 +166,7 @@ function akunPage({ site, books }) {
   }).join('');
   const jalan = [
     site.rencana && ['belajar.html', 'Dasbor belajar', 'Kemajuan dan soal berikutnya'],
-    site.rencana && ['rencana/index.html', 'Rencana latihan', '12 minggu per jenjang'],
+    site.rencana && ['rencana/index.html', e(site.langkah.nama), 'Soal lomba dengan langkahnya'],
     site.rencana && ['simpanan.html', 'Soal tersimpan', 'Soal dan catatan pribadimu'],
     site.hasBank && ['bank/index.html', 'Cari soal', 'Menurut topik dan tingkat'],
     site.hasBank && ['bank/latihan/index.html', 'Buat latihan', 'Paket soal sesuai pilihanmu'],

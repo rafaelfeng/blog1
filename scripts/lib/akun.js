@@ -63,6 +63,7 @@ async function payloadFor(kelasBuku, keys, who) {
     p.buku[slug] = { kelas, k2: b64(k.k2), ...(kelas === 1 ? { k1: b64(k.k1) } : {}) };
   }
   if (keys.k3) p.k3 = b64(keys.k3); // solutions of the problem bank
+  if (keys.kl) p.kl = b64(keys.kl); // premium weeks of Langkah demi Langkah (langkah.js), when books open them
   return p;
 }
 

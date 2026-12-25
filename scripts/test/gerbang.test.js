@@ -58,7 +58,7 @@ test('the course area: every page is for accounts only, those of tutors for tuto
 // Pupils and visitors get no text about the work of tutors and managers, not even hidden in the file.
 test('pages of pupils and visitors hold nothing of the rooms of tutors and managers', () => {
   const T = require('../lib/templates');
-  const penuh = { ...site, kontes: true, hasBank: true, rencana: {}, author: 'A' };
+  const penuh = { ...site, kontes: true, hasBank: true, rencana: {}, langkah: { nama: 'Langkah demi Langkah', gratis: 1, untuk: ['kelas', 'buku'] }, author: 'A' };
   const DILARANG = /kelola[\w-]*\.html|mengajar\.html|koreksi\.html|editor\/index|Jadi pengajar|jadi-pengajar|kursus_lamar|Honor|Waktu luang|u-pengajar|u-pengelola|class="alat/;
   const halaman = [...Kursus.halaman({ site: penuh }).filter(([f]) => Kursus.HALAMAN[f].mode.some((m) => m === 'murid' || m === 'wali')), ['akun', Anggota.akunPage({ site: penuh, books: [] })], ['kursus', require('../lib/kursus-templates').kursusPage({ site: penuh })], ['biasa', T.layout({ site: penuh, rel: '', title: 'x', body: '' })]];
   assert.ok(halaman.length > 6);

@@ -46,7 +46,7 @@ test('?next= never leaves the site and never leads back to the login', () => {
 });
 
 test('the pages for logging in load tujuan.js, and mulai.html is behind the gate without text for tutors', () => {
-  const site = { title: 'S', url: 'https://x.co', server: { url: 'https://x.co', kunci: 'k' }, kursus: { kelas: [] }, jual: {}, kontes: true, hasBank: true, rencana: [] };
+  const site = { title: 'S', url: 'https://x.co', server: { url: 'https://x.co', kunci: 'k' }, kursus: { kelas: [] }, jual: {}, kontes: true, hasBank: true, rencana: [], langkah: { nama: 'Langkah demi Langkah', gratis: 1, untuk: ['kelas', 'buku'] } };
   for (const html of [T.loginPage({ site }), Anggota.daftarPage({ site }), Anggota.sandiPage({ site }), Anggota.konfirmasiPage({ site }), Anggota.mulaiPage({ site })]) { assert.match(html, /js\/tujuan\.js/); assert.match(html, /PB_RUMAH = \{"kelola":"konsol\.html"/); }
   const mulai = Anggota.mulaiPage({ site });
   assert.match(mulai, /<body data-khusus="anggota"/);

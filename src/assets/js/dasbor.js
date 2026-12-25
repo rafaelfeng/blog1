@@ -42,14 +42,17 @@
   function kotakRencana() {
     var k = $('[data-bj-rencana]'), r = rencanaku();
     if (!r) {
-      k.innerHTML = '<p>Belum mengikuti rencana. Pilih jenjangmu dan kerjakan enam soal setiap minggu.</p><p><a class="btn btn-ghost" href="rencana/index.html">Pilih rencana</a></p>';
+      k.innerHTML = '<p>Pilih jenjangmu dan kerjakan enam soal setiap minggu, dengan langkah dan alasannya.</p><p><a class="btn btn-ghost" href="rencana/index.html">Pilih jenjang</a></p>';
       return;
     }
-    var p = posisi(r), m = r.minggu[p.minggu], n = p.per[p.minggu];
-    k.innerHTML = p.tamat ? '<p><strong>' + esc(r.jenjang) + ' selesai</strong></p><p>Semua ' + p.total + ' soal sudah kamu kerjakan.</p><p><a class="btn btn-ghost" href="rencana/index.html">Pilih rencana lain</a></p>'
+    var p = posisi(r), m = r.minggu[p.minggu], n = p.per[p.minggu], kunci = !terbuka(m);
+    k.innerHTML = p.tamat ? '<p><strong>' + esc(r.jenjang) + ' selesai</strong></p><p>Semua ' + p.total + ' soal sudah kamu kerjakan.</p><p><a class="btn btn-ghost" href="rencana/index.html">Pilih jenjang lain</a></p>'
       : '<p class="bj-minggu"><strong>Minggu ' + (p.minggu + 1) + ': ' + esc(m.judul) + '</strong><span class="muted">' + esc(r.jenjang) + ', ' + n + ' dari ' + m.soal.length + ' soal minggu ini' + (p.minggu < p.jadwal ? ', jadwalnya minggu ' + (p.jadwal + 1) : '') + '</span></p>' +
-        '<span class="kl-bar" aria-hidden="true"><span style="width:' + 100 * n / m.soal.length + '%"></span></span><p><a class="btn" href="rencana/' + esc(r.id) + '.html#minggu-' + (p.minggu + 1) + '">Lanjutkan</a></p>';
+        '<span class="kl-bar" aria-hidden="true"><span style="width:' + 100 * n / m.soal.length + '%"></span></span>' + (kunci ? '<p class="muted">Minggu ini termasuk Premium.</p>' : '') + '<p><a class="btn' + (kunci ? ' btn-ghost' : '') + '" href="rencana/sesi.html#' + esc(r.id) + '-' + (p.minggu + 1) + '">' + (kunci ? 'Lihat cara membukanya' : 'Lanjutkan') + '</a></p>';
   }
+  // the free weeks, and every week with access (langkah.js)
+  function terbuka(m) { return !!m.buka || !!(window.PBLangkah.simpanan() || {}).boleh; }
+  document.addEventListener('pb-langkah', function () { if (B) { kotakRencana(); saran(); } });
 
   // ---------------------------------------------------------------- calendar: weeks from left to right
   var kolomLama = 0;
@@ -106,11 +109,11 @@
     $all('[data-bj-jenjang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-bj-jenjang') === j)); });
     if (!items) { if (gagalMuat) ol.innerHTML = '<li class="bk-empty">Daftar soal gagal dimuat. Periksa koneksimu, lalu muat ulang halaman ini.</li>'; return; }
     var r = rencanaku(), minggu = r && r.jenjang === j ? r.minggu[posisi(r).minggu] : null;
-    var list = H.saran({ soal: B.semua(), items: items, jenjang: j, kini: kini(), rencana: minggu ? minggu.soal : [], n: 6 });
+    var list = H.saran({ soal: B.semua(), items: items, jenjang: j, kini: kini(), rencana: minggu && terbuka(minggu) ? minggu.soal : [], n: 6 });
     var tanda = list.map(function (x) { return x.d.id + x.sebab; }).join();
     if (tanda === tampil) return; // nothing new: leave the page where it is
     tampil = tanda;
-    var SEBAB = { ulang: 'Coba lagi', rencana: 'Rencana minggu ini', lemah: 'Perlu diperkuat', baru: 'Jarang kamu latih' };
+    var SEBAB = { ulang: 'Coba lagi', rencana: 'Latihan minggu ini', lemah: 'Perlu diperkuat', baru: 'Jarang kamu latih' };
     ol.innerHTML = list.length ? list.map(function (x) {
       var d = x.d, href = 'bank/' + esc(d.id) + '/index.html';
       return '<li><p class="bj-sebab"><strong>' + SEBAB[x.sebab] + '</strong><span>' + esc(N.t[(d.t || [])[0]] || '') + '</span></p><a class="bj-label" href="' + href + '">' + esc(d.l) + '</a>' +

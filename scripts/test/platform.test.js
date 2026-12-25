@@ -72,7 +72,7 @@ test('level of the reader: every kind of account', () => {
 });
 
 test('header and footer hold no link to work; the level is known before the first drawing', () => {
-  const html = T.layout({ site: { ...full, server: { url: 'https://x.co', kunci: 'k' }, rencana: {}, sewa: {} }, rel: '', title: 'x', body: '' }).replace(/\{\{ROOT\}\}/g, '');
+  const html = T.layout({ site: { ...full, server: { url: 'https://x.co', kunci: 'k' }, rencana: {}, langkah: { nama: 'Langkah demi Langkah', gratis: 1, untuk: ['kelas', 'buku'] }, sewa: {} }, rel: '', title: 'x', body: '' }).replace(/\{\{ROOT\}\}/g, '');
   assert.doesNotMatch(html, /href="(kelola|koreksi|editor|penyelenggara|kursus\/mengajar)/);
   assert.ok(html.indexOf('PBPeran()') < html.indexOf('<link rel="stylesheet"'), 'the level is known before the first drawing');
 });
@@ -102,7 +102,7 @@ test('courses: says openly that they are coming, shows a real course once site.y
 // The classes come first, but a visitor gets no data of a class: they open after login (docs/kursus.md).
 test('visitors: the front page and kelas-olimpiade.html lead to the classes and never ask for one', () => {
   const K = require('../lib/kursus-templates');
-  const site = { ...full, server: { url: 'https://x.co', kunci: 'k' }, kursus: { kelas: [] }, rencana: [], jual: {} };
+  const site = { ...full, server: { url: 'https://x.co', kunci: 'k' }, kursus: { kelas: [] }, rencana: [], langkah: { nama: 'Langkah demi Langkah', gratis: 1, untuk: ['kelas', 'buku'] }, jual: {} };
   const depan = landingPage({ site, books: [], data: { items, kontes, tax } }), umum = K.kelasUmumPage({ site, jumlah: { soal: 2, naskah: 1 } });
   assert.ok(depan.indexOf('bersama pengajar') < depan.indexOf('id="bank-soal"'), 'the classes stand above the bank');
   for (const h of [depan, umum]) {
