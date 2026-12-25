@@ -7,6 +7,13 @@
 .au-tombol:focus-visible { outline: 2px solid var(--biru); outline-offset: 2px; }
 .au-bilah .au-tombol span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .au-tutup { filter: blur(7px); user-select: none; }
+.au-kertas { position: fixed; z-index: 60; right: 18px; bottom: 18px; width: min(520px, calc(100vw - 24px)); height: min(440px, 58vh); display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--rule); border-radius: 18px; box-shadow: 0 24px 60px -18px rgba(18, 26, 62, .45); overflow: hidden; }
+.au-kertas[hidden] { display: none; }
+.au-kertas-atas { display: flex; align-items: center; gap: 2px; padding: 6px 8px 6px 16px; border-bottom: 1px solid var(--rule); }
+.au-kertas-atas strong { margin-right: auto; font-size: .94rem; }
+.au-kertas-atas .au-tombol { padding: 0; }
+.au-kertas-atas .au-tombol span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.au-kertas canvas { flex: 1; min-height: 0; width: 100%; color: var(--ink); touch-action: none; cursor: crosshair; background: var(--petak); }
 .au-pintasan dl { margin: 0 0 18px; display: grid; gap: 8px; }
 .au-pintasan dl div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: baseline; }
 .au-pintasan dd { margin: 0; }
@@ -14,4 +21,5 @@
 [data-au-teks="1"] :is(.sm-soal, .kt-isi, .ks-soal) { font-size: 1.16em; }
 [data-au-teks="2"] :is(.sm-soal, .kt-isi, .ks-soal) { font-size: 1.34em; }
 @media (hover: none) { .au-lebar { display: none; } }
-@media print { .au-bilah { display: none !important; } }
+@media (max-width: 700px) { .au-kertas { right: 12px; bottom: 12px; height: 46vh; } }
+@media print { .au-kertas, .au-bilah { display: none !important; } }

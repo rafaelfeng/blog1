@@ -95,7 +95,7 @@ function indexPage({ site, daftar }) {
     ${saring(false)}
     <div data-kt-daftar="jadwal"></div>
     <section class="kt-bekal" aria-labelledby="kt-bekal"><h2 id="kt-bekal">Berlatih sebelum kontes</h2><ul>
-      <li><a href="../simulasi/index.html"><strong>Simulasi ujian</strong><span>Kerjakan naskah asli dengan batas waktu dan hasil per soal.</span></a></li>
+      <li><a href="../simulasi/index.html"><strong>Simulasi ujian</strong><span>Kerjakan naskah asli dengan batas waktu, kertas coretan, dan hasil per soal.</span></a></li>
       <li><a href="../simulasi/index.html#racik"><strong>Racik naskahmu</strong><span>Pilih jenjang, bidang, tingkat kesulitan, dan waktunya sendiri.</span></a></li>
       <li><a href="lalu.html"><strong>Ulangi kontes lama</strong><span>Bandingkan nilaimu dengan peserta yang dulu mengerjakannya.</span></a></li></ul></section>
     <section class="kt-cara" aria-labelledby="kt-cara"><h2 id="kt-cara">Cara ikut</h2><ol>${langkah.map(([a, b]) => `<li><strong>${a}</strong><p>${b}</p></li>`).join('')}</ol></section>

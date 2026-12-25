@@ -165,6 +165,7 @@
           function () { if (s.kini === no) badan.replaceChildren(el('p', 'Soal ini belum bisa dimuat. Periksa koneksimu.'), tombol('Coba lagi', muat, true)); });
       })();
       if (L[no + 1]) isiSoal(L[no + 1].id).catch(function () {});
+      if (alat) alat.segar();
       var b = petak.children[no]; if (b) petak.scrollTo({ left: b.offsetLeft - petak.clientWidth / 2, top: b.offsetTop - petak.clientHeight / 2 });
       scrollTo(0, 0);
     }
@@ -193,7 +194,7 @@
     L.forEach(function (d, i) { petak.appendChild(el('button', String(i + 1), { type: 'button', onclick: function () { buka(i); } })); });
     history.replaceState(null, '', location.pathname);
     ganti();
-    alat = U.pasang({ jam: waktu, tombol: [['← →', 'Pindah soal'], ['A sampai E', 'Pilih jawaban'], ['R', 'Tandai ragu-ragu']] });
+    alat = U.pasang({ kini: function () { return s.kini + 1; }, jam: waktu, tombol: [['← →', 'Pindah soal'], ['A sampai E', 'Pilih jawaban'], ['R', 'Tandai ragu-ragu'], ['C', 'Buka kertas coretan']] });
     A.tambah(akar, [el('header', [el('div', [el('strong', s.judul), hitungan], { 'class': 'sm-judul' }), alat.bilah, waktu, jeda, tombol('Kumpulkan', akhir)], { 'class': 'sm-atas' }), el('div', garis, { 'class': 'sm-garis', 'aria-hidden': 'true' }),
       el('div', [kotak, el('aside', [el('h3', 'Nomor soal'), petak, el('p', [el('i', null, { 'data-s': 'isi' }), 'Terisi ', el('i'), 'Kosong ', el('i', null, { 'data-ragu': '1' }), 'Ragu-ragu'], { 'class': 'sm-kunci' })], { 'class': 'sm-sisi' })], { 'class': 'sm-meja' }), el('p', ['Simulasi dijeda. ', tombol('Lanjutkan', function () { jeda.click(); })], { 'class': 'sm-tirai' })]);
     document.body.classList.add('sm-ujian');
@@ -202,7 +203,7 @@
     document.onkeydown = function (ev) {
       if (ev.ctrlKey || ev.metaKey || ev.altKey || s.jeda || A.$('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName)) return;
       var h = ev.key.toUpperCase(), bar = A.$('.sm-huruf', kotak);
-      if (ev.key === 'ArrowRight') buka(s.kini + 1); else if (ev.key === 'ArrowLeft') buka(s.kini - 1); else if (h === 'R') A.$('.sm-ragu', kotak).click();
+      if (ev.key === 'ArrowRight') buka(s.kini + 1); else if (ev.key === 'ArrowLeft') buka(s.kini - 1); else if (h === 'R') A.$('.sm-ragu', kotak).click(); else if (h === 'C' && !bar) alat.coret();
       else if (bar && /^[A-H]$/.test(h) && h.charCodeAt(0) - 65 < bar.children.length) bar.tekan(h); else return;
       ev.preventDefault();
     };

@@ -103,7 +103,7 @@
       })), el('p', [A.tombol('Kumpulkan', kumpulkan), kembali()], { 'class': 'akun-actions' }));
     lukisNomor();
     if (alat) alat.lepas();
-    alat = window.PBUjian.gulung({ bar: A.$('.ks-kerja-alat', akar), jam: d.batas ? waktu : null });
+    alat = window.PBUjian.gulung({ bar: A.$('.ks-kerja-alat', akar), jam: d.batas ? waktu : null, soal: function () { return A.$all('section.ks-kotak', akar); }, nomor: function (x) { return x.id.slice(1); } });
     status.textContent = 'Jawaban tersimpan otomatis.';
     if (Object.keys(titip.j).length) kirim();
     var habis = false;

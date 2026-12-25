@@ -727,7 +727,7 @@
           isian.forEach(baca); tampilRagu();
           $all('[data-ragu]').forEach(function (b) { b.addEventListener('click', function () { var n = b.getAttribute('data-ragu'); if (ragu[n]) delete ragu[n]; else ragu[n] = 1; try { localStorage.setItem(RAGU, JSON.stringify(ragu)); } catch (e) {} tampilRagu(); }); });
           simpanDiam();
-          if (window.PBUjian) window.PBUjian.gulung({ bar: $('[data-alat]'), jam: jam });
+          if (window.PBUjian) window.PBUjian.gulung({ bar: $('[data-alat]'), jam: jam, soal: function () { return $all('.kt-soal'); }, nomor: function (x) { return x.id.slice(5); } });
           detak(); setInterval(detak, 250);
           if (Simpanan.denyut) setInterval(denyut, 30000);
         });
