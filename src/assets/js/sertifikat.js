@@ -5,7 +5,7 @@
   var A = window.KontesAlat, Lib = window.KontesLib, el = A.el, kotak = A.$('[data-sertifikat]'), form = A.$('[data-kode-sertifikat]');
   if (!kotak || !window.PBServer) return;
   // the logo (assets/img/logo.svg), drawn by hand because a PDF cannot hold an SVG file
-  var TURUN = 'M11 15.5 H15 C32 15.5 32 48.5 49 48.5 H53', NAIK = 'M11 48.5 H15 C32 48.5 32 15.5 49 15.5 H53';
+  var TURUN = 'M9 14C42 14 37 50 55 50C22 50 27 14 9 14Z', NAIK = 'M12 50C34 50 30 14.5 49.5 14.5', TITIK = { x: 50, y: 14.5, r: 5.2 };
   var LEBAR = 842, TINGGI = 595; // A4 on its side, in points
   function alamat(kode) { return new URL('sertifikat.html?kode=' + encodeURIComponent(kode), location.href).href; }
   function tanggal(t) { return new Date(t).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' }); }
@@ -50,8 +50,9 @@
       else if (x.j === 'logo') {
         u('rect', { x: x.x, y: x.y, width: x.s, height: x.s, rx: x.s * 0.234, fill: '#2340D6' });
         var z = x.s / 64, p = 'translate(' + x.x + ' ' + x.y + ') scale(' + z + ')';
-        u('path', { d: TURUN, fill: 'none', stroke: '#fff', 'stroke-width': 9, transform: p });
-        u('path', { d: NAIK, fill: 'none', stroke: '#FFCF33', 'stroke-width': 9, transform: p });
+        u('path', { d: TURUN, fill: '#fff', transform: p });
+        u('path', { d: NAIK, fill: 'none', stroke: '#FFCF33', 'stroke-width': 3.6, 'stroke-linecap': 'round', transform: p });
+        u('circle', { cx: TITIK.x, cy: TITIK.y, r: TITIK.r, fill: '#FFCF33', transform: p });
       } else {
         var h = HURUF[x.f]; ukur.font = h[0] + ' 100px ' + h[1];
         var w = ukur.measureText(x.t).width / 100, ukuran = Math.min(x.s, x.w / w);
@@ -91,8 +92,9 @@
             else if (x.j === 'logo') {
               var z = x.s / 64, o = { x: x.x, y: TINGGI - x.y, scale: z };
               hal.drawSvgPath('M15 0 H49 A15 15 0 0 1 64 15 V49 A15 15 0 0 1 49 64 H15 A15 15 0 0 1 0 49 V15 A15 15 0 0 1 15 0 Z', Object.assign({ color: warna('#2340D6') }, o));
-              hal.drawSvgPath(TURUN, Object.assign({ borderColor: P.rgb(1, 1, 1), borderWidth: 9 }, o));
-              hal.drawSvgPath(NAIK, Object.assign({ borderColor: warna('#FFCF33'), borderWidth: 9 }, o));
+              hal.drawSvgPath(TURUN, Object.assign({ color: P.rgb(1, 1, 1) }, o));
+              hal.drawSvgPath(NAIK, Object.assign({ borderColor: warna('#FFCF33'), borderWidth: 3.6, borderLineCap: P.LineCapStyle.Round }, o));
+              hal.drawCircle({ x: x.x + TITIK.x * z, y: TINGGI - x.y - TITIK.y * z, size: TITIK.r * z, color: warna('#FFCF33') });
             } else if (barat(x.t)) {
               var f = huruf[x.f], s = Math.min(x.s, x.w / f.widthOfTextAtSize(x.t, 1)), w = f.widthOfTextAtSize(x.t, s);
               hal.drawText(x.t, { x: x.a === 'middle' ? x.x - w / 2 : x.x, y: TINGGI - x.y, size: s, font: f, color: warna(x.c) });
