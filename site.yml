@@ -87,3 +87,12 @@ sewa:
 kursus:
   aktif: true
   kelas: []
+# Langkah demi Langkah (rencana/): the training plans as guided sessions, the premium feature. Everything
+# about it: docs/langkah.md.
+# gratis: how many weeks of every level are open to everyone, also without an account.
+# untuk: who opens the rest. kelas = active pupils of a class, buku = members of any book. Tutors and
+# managers always can. A change works after the next deploy.
+langkah:
+  nama: Langkah demi Langkah
+  gratis: 1
+  untuk: [kelas, buku]

@@ -64,6 +64,7 @@ function dataSinkron({ site, kontes, books = [] }) {
   const harga = (site.kelas || {}).harga || {};
   return {
     pengaturan: { harga: { 1: harga[1] || 0, 2: harga[2] || 0 }, kelas_anggota_baru: site.server.kelasBaru, ...(site.harian && site.harian.now.hari ? { soal_harian: soalHarian(site.harian.now, site.harian.byId) } : {}), ...(site.sewa ? { sewa: site.sewa.paket } : {}),
+      ...(site.langkah ? { langkah: { untuk: site.langkah.untuk } } : {}), // who may open the premium weeks (supabase/langkah.sql)
       ...(site.bankSoal ? { bank_soal: site.bankSoal } : {}) }, // titles and tags for the forum (supabase/forum.sql)
     buku: books.filter((b) => b.jual && b.jual.aktif).map((b) => ({ slug: b.slug, judul: b.cover.title, harga: b.jual.harga })),
     kontes: kontes.filter((k) => k.untukServer).map((k) => ({

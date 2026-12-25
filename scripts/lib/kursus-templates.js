@@ -8,6 +8,7 @@
 const { escapeHtml } = require('./tex');
 const e = (x) => escapeHtml(x === undefined || x === null ? '' : String(x));
 const { layout } = require('./templates');
+const { termasukLangkah } = require('./kerangka');
 const Bank = require('./bank');
 const Kartu = require('../../src/assets/js/kelas-kartu.js');
 
@@ -84,7 +85,7 @@ function kursusPage({ site, jumlah = {} }) {
       <div${sv ? ' data-kursus-kosong hidden' : ''}>${kelas.length ? '' : '<p class="lead">Segera hadir. Jadwal, pengajar, dan biayanya diumumkan di halaman ini.</p>'}<ul class="rk-daftar">${ada || nanti}</ul></div>
     </section>
     ${sv ? `<section class="ku-isi" aria-labelledby="j-isi"><h2 id="j-isi">Yang kamu dapat di setiap kelas</h2>
-      <ul>${contoh(ISI)}</ul></section>` : ''}
+      <ul>${contoh(ISI)}</ul>${termasukLangkah(site, rel)}</section>` : ''}
     <section class="ku-coba" aria-labelledby="j-coba"><div><h2 id="j-coba">Coba dulu, gratis</h2><p>Belum yakin mulai dari mana? Ukur kemampuanmu, lalu pilih kelas yang cocok.</p></div>
       <ul><li><a href="${rel}simulasi/index.html"><strong>Simulasi ujian</strong><span>Naskah asli dengan batas waktu</span></a></li><li><a href="${rel}bank/latihan/index.html"><strong>Buat latihan</strong><span>Susun paket soal sendiri</span></a></li><li><a href="${rel}kontes/index.html"><strong>Kontes online</strong><span>Bandingkan dengan peserta lain</span></a></li></ul></section>
     <section class="rk-cara" id="cara" aria-labelledby="j-cara"><h2 id="j-cara">Cara ikut</h2>${caraIkut()}</section>
@@ -123,7 +124,7 @@ const daftarKelas = (rel, teks = 'Daftar gratis') => `<a class="btn u-tamu" href
 function kelasUmumPage({ site, jumlah = {} }) {
   const wa = String((site.jual && site.jual.whatsapp) || '').replace(/\D/g, '').replace(/^0/, '62');
   const aksi = `${daftarKelas('')}<a class="btn u-masuk" href="kursus/index.html">Lihat kelas</a>`;
-  const coba = [site.hasBank && ['simulasi/index.html', 'Simulasi ujian', 'Naskah asli dengan batas waktu'], site.rencana && ['rencana/index.html', 'Rencana latihan', '12 minggu, enam soal setiap minggu'], site.kontes && ['kontes/index.html', 'Kontes online', 'Bandingkan dengan peserta lain']].filter(Boolean);
+  const coba = [site.hasBank && ['simulasi/index.html', 'Simulasi ujian', 'Naskah asli dengan batas waktu'], site.rencana && ['rencana/index.html', e(site.langkah.nama), site.langkah.untuk.includes('kelas') ? 'Minggu berikutnya terbuka untuk murid kelas' : 'Soal lomba dengan langkah dan alasannya'], site.kontes && ['kontes/index.html', 'Kontes online', 'Bandingkan dengan peserta lain']].filter(Boolean);
   return layout({
     site, rel: '', title: 'Kelas olimpiade matematika online', nav: 'kursus', bodyClass: 'kelas-umum clean', wide: true,
     body: `<link rel="stylesheet" href="assets/css/kelas-kartu.css"><link rel="stylesheet" href="assets/css/depan.css">
@@ -135,7 +136,7 @@ function kelasUmumPage({ site, jumlah = {} }) {
       <div class="ko-gambar">${Kartu.svg({ slug: 'kursus', sampul: 1 })}</div>
     </div></section>
     <section class="container ld-section" id="isi-kelas" aria-labelledby="ko-isi"><header class="ld-head"><h2 id="ko-isi">Yang kamu dapat di setiap kelas</h2></header>
-      <ul class="ko-isi">${contoh(ISI)}</ul></section>
+      <ul class="ko-isi">${contoh(ISI)}</ul>${termasukLangkah(site, '')}</section>
     <section class="container ld-section ko-temu" aria-labelledby="ko-temu"><h2 id="ko-temu">Belajarnya tidak berhenti saat kelas selesai</h2>
       <dl>${PERTEMUAN.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></section>
     <section class="container ld-section rk-cara" id="cara" aria-labelledby="ko-cara"><header class="ld-head"><h2 id="ko-cara">Cara ikut</h2></header>${caraIkut(CARA_TAMU)}</section>

@@ -101,7 +101,7 @@ ${kepala(rel, site)}`,
   <nav aria-label="Menu kelas"><a href="${rel}kursus/index.html#kelas">Kelas</a><a href="${rel}kursus/index.html#cara">Cara ikut</a>${sv ? `<a href="${rel}kursus/index.html#tanya">Tanya jawab</a><a href="${rel}kursus/index.html#peran">Orang tua</a>` : ''}</nav>
   <div class="rk-atas-kanan">${tampilan(site)}${sv ? `<a class="btn u-masuk" href="${rel}kursus/saya.html" data-ruangku>Ruang belajar</a>` : ''}${akunMenu(rel)}</div>
 </div></header>${PERAN_ISI}${muatAlat(site, rel)}`,
-    bawah: `<footer class="rk-kaki"><p>${keSitus(rel, site)}</p><nav aria-label="Bagian lain situs">${[site.hasBank && ['bank/index.html', 'Bank soal'], site.rencana && ['rencana/index.html', 'Rencana latihan'], site.kontes && ['kontes/index.html', 'Kontes'], site.bukuSlug && ['buku.html', 'Buku']].filter(Boolean).map(([h, t]) => `<a href="${rel}${h}">${t}</a>`).join('')}</nav><p>© ${new Date().getFullYear()} ${e(site.author || site.organization || site.title)}</p></footer>`,
+    bawah: `<footer class="rk-kaki"><p>${keSitus(rel, site)}</p><nav aria-label="Bagian lain situs">${[site.hasBank && ['bank/index.html', 'Bank soal'], site.rencana && ['rencana/index.html', site.langkah.nama], site.kontes && ['kontes/index.html', 'Kontes'], site.bukuSlug && ['buku.html', 'Buku']].filter(Boolean).map(([h, t]) => `<a href="${rel}${h}">${t}</a>`).join('')}</nav><p>© ${new Date().getFullYear()} ${e(site.author || site.organization || site.title)}</p></footer>`,
   };
 }
 

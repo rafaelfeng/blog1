@@ -23,7 +23,7 @@ function typeMark(p) {
 
 // Pages that a visitor without an account may use only for a while (site.yml tamu_menit): the
 // problems of the bank and their print pages. Lists of contests and the daily problem stay open.
-const terbatas = (bodyClass) => /\b(bank-problem-page|bank-print|lt-print)\b/.test(bodyClass) || (/\bbank-page\b/.test(bodyClass) && !/\bkoleksi-page\b/.test(bodyClass));
+const terbatas = (bodyClass) => /\b(bank-problem-page|bank-print|lt-print|sesi-page)\b/.test(bodyClass) || (/\bbank-page\b/.test(bodyClass) && !/\bkoleksi-page\b/.test(bodyClass));
 
 // Pages where people look around: the pop-up of the classes may come here (src/assets/js/promo.js).
 // Not where someone thinks (a problem, a paper, a contest) or fills in something.
@@ -478,7 +478,7 @@ function denganSisi(site, kartu) {
   const isi = [
     ['Seluruh bank soal', 'tanpa batas waktu harian'],
     ['Solusi dan penyelesaian', 'terbuka di setiap soal yang sudah ada solusinya'],
-    site.rencana && ['Dasbor dan rencana 12 minggu', 'kemajuanmu tersimpan di semua perangkat'],
+    site.rencana && ['Dasbor belajar', 'kemajuanmu tersimpan di semua perangkat'],
     site.kontes && ['Kontes online', 'dengan papan skor dan sertifikat'],
   ].filter(Boolean).map(([a, b]) => `<li><strong>${a}</strong> ${b}</li>`).join('');
   return `<div class="masuk-tata"><aside class="masuk-sisi">
@@ -554,7 +554,7 @@ function buyPage({ site, book }) {
   const waShown = String((site.jual || {}).whatsapp || wa);
   const rp = (n) => `Rp${fmt(n)}`;
   const fitur = {
-    2: ['Materi semua bab, teorema, dan contoh soal', `${fmt(totalSoal)} soal latihan bertingkat`, 'Petunjuk bertahap', 'PDF edisi siswa, diberi nama pemilik', 'Cetak lembar latihan per bab'],
+    2: [...(site.rencana && site.langkah.untuk.includes('buku') ? [`${e(site.langkah.nama)}, semua minggu`] : []), 'Materi semua bab, teorema, dan contoh soal', `${fmt(totalSoal)} soal latihan bertingkat`, 'Petunjuk bertahap', 'PDF edisi siswa, diberi nama pemilik', 'Cetak lembar latihan per bab'],
     1: ['Semua isi Kelas 2', 'Jawaban dan penyelesaian lengkap', 'PDF edisi guru (dengan penyelesaian)', 'Lembar cetak dengan solusi', 'Cocok untuk pembina dan sekolah'],
   };
   const card = (n, sub, desc, main) => `<label class="beli-card${main ? ' beli-utama' : ''}" data-kartu="${n}">

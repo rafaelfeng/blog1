@@ -82,7 +82,7 @@ function landingPage({ site, books, data }) {
   const kegiatan = [
     site.kontes && ['Kontes online', 'Kerjakan soal dengan waktu terbatas, kirim jawaban, lalu pelajari pembahasannya.', 'kontes/index.html', 'Lihat kontes'],
     items.length && ['Buat latihan', 'Pilih topik, tingkat, dan kompetisi. Lembar latihannya langsung jadi dan bisa dicetak.', 'bank/latihan/index.html', 'Buat latihan'],
-    site.rencana && ['Rencana latihan', '12 minggu untuk SD, SMP, dan SMA, dengan enam soal setiap minggu.', 'rencana/index.html', 'Pilih rencana'],
+    site.rencana && [e(site.langkah.nama), 'Soal lomba dipecah menjadi langkah kecil, dan setiap langkah ada alasannya. 12 minggu untuk SD, SMP, dan SMA.', 'rencana/index.html', site.langkah.gratis ? 'Coba gratis' : 'Lihat isinya'],
     site.harian && ['Soal harian', 'Satu soal baru setiap hari pukul 09.00 WIB, dan satu soal yang lebih menantang setiap Senin.', 'soal-harian/index.html', 'Lihat arsipnya'],
   ].filter(Boolean).map(([t, d, href, cta]) => `<section><h3>${t}</h3><p>${d}</p><a href="${href}">${cta}</a></section>`).join('');
 
