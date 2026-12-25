@@ -1,6 +1,6 @@
 % ---
 % id: amc-12-2019-b-10
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: AMC 12 2019 B/10
 %   kompetisi: AMC 12
@@ -14,8 +14,6 @@
 %   asal: masuk/2026-12-25-amc-12-2019-b-hwpk/AMC_12B_2019.txt
 %   ditambahkan: '2026-12-25'
 % jawaban: E
-% periksa:
-%   - gambar
 % asli: content/bank/masuk/2026-12-25-amc-12-2019-b-hwpk/asli/amc-12-2019-b-10.txt
 % ---
 \begin{problem}
@@ -23,6 +21,23 @@ Gambar di bawah adalah sebuah peta yang menunjukkan $12$ kota dan $17$ jalan yan
 
 Ada berapa banyak rute berbeda yang dapat ditempuh Paula?
 
+\begin{tikzpicture}[scale=1.5]
+
+  % Draw the 3x2 grid (4 columns, 3 rows)
+  \draw[line width=0.6pt] (0,0) grid (3,2);
+
+  % Draw dots at all 12 intersections
+  \foreach \x in {0,1,2,3} {
+    \foreach \y in {0,1,2} {
+      \fill (\x,\y) circle (1.8pt);
+    }
+  }
+
+  % Labels A and L
+  \node[left] at (0,2) {$A$};
+  \node[right] at (3,0) {$L$};
+
+\end{tikzpicture}
 \choices{$0$}{$1$}{$2$}{$3$}{$4$}
 \end{problem}
 
@@ -30,6 +45,23 @@ Ada berapa banyak rute berbeda yang dapat ditempuh Paula?
 The figure below is a map showing $12$ cities and $17$ roads connecting certain pairs of cities. Paula wishes to travel along exactly $13$ of those roads, starting at city $A$ and ending at city $L,$ without traveling along any portion of a road more than once. (Paula is allowed to visit a city more than once.)
 
 How many different routes can Paula take?
+\begin{tikzpicture}[scale=1.5]
+
+  % Draw the 3x2 grid (4 columns, 3 rows)
+  \draw[line width=0.6pt] (0,0) grid (3,2);
+
+  % Draw dots at all 12 intersections
+  \foreach \x in {0,1,2,3} {
+    \foreach \y in {0,1,2} {
+      \fill (\x,\y) circle (1.8pt);
+    }
+  }
+
+  % Labels A and L
+  \node[left] at (0,2) {$A$};
+  \node[right] at (3,0) {$L$};
+
+\end{tikzpicture}
 
 \choices{$0$}{$1$}{$2$}{$3$}{$4$}
 \end{problem-en}
