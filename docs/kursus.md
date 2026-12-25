@@ -97,7 +97,8 @@ checks in the SQL functions. A test keeps the names out of the rest of the page.
 **`simulasi/`** is open to everybody: a real paper or a mix of problems, with a clock, an answer sheet, scratch paper, larger text and
 a result per topic. Problems without an answer key are marked by the pupil next to the solution, and the result says how many
 those are. A running simulation is kept in the browser; results go to the account of a member* (at most 200).
-`alat-ujian.js` (`PBUjian`) holds the exam tools; quizzes of a class and the contest room use the same ones.
+`alat-ujian.js` (`PBUjian`) holds the exam tools; quizzes of a class and the contest room use the same ones,
+but quizzes have no scratch paper (`coretan: false`).
 
 ## Promoting a class
 
