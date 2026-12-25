@@ -1,6 +1,6 @@
 % ---
 % id: amc-12-2003-b-20
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: AMC 12 2003 B/20
 %   kompetisi: AMC 12
@@ -14,18 +14,32 @@
 %   asal: masuk/2026-12-25-amc-12-2003-b-zpf1/AMC_12B_2003.txt
 %   ditambahkan: '2026-12-25'
 % jawaban: B
-% periksa:
-%   - gambar
 % asli: content/bank/masuk/2026-12-25-amc-12-2003-b-zpf1/asli/amc-12-2003-b-20.txt
 % ---
 \begin{problem}
 Sebagian grafik $f(x) = ax^3 + bx^2 + cx + d$ ditunjukkan. Berapakah $b$?
-
+\begin{tikzpicture}[scale=1.1]
+\draw[->] (-1.6,0) -- (1.8,0);
+\draw[->] (0,-2.5) -- (0,2.7);
+\draw (-1,0.07) -- (-1,-0.07) node[below] {$-1$};
+\draw (1,0.07) -- (1,-0.07) node[below] {$1$};
+\draw (-0.07,2) -- (0.07,2) node[left=2pt] {$2$};
+\node at (0,0) [below left] {$0$};
+\draw[thick,smooth,domain=-1.25:1.55] plot (\x, {1.5*\x^3 - 2*\x^2 - 1.5*\x + 2});
+\end{tikzpicture}
 \choices{$-4$}{$-2$}{$0$}{$2$}{$4$}
 \end{problem}
 
 \begin{problem-en}
 Part of the graph of $f(x) = ax^3 + bx^2 + cx + d$ is shown. What is $b$?
-
+\begin{tikzpicture}[scale=1.1]
+\draw[->] (-1.6,0) -- (1.8,0);
+\draw[->] (0,-2.5) -- (0,2.7);
+\draw (-1,0.07) -- (-1,-0.07) node[below] {$-1$};
+\draw (1,0.07) -- (1,-0.07) node[below] {$1$};
+\draw (-0.07,2) -- (0.07,2) node[left=2pt] {$2$};
+\node at (0,0) [below left] {$0$};
+\draw[thick,smooth,domain=-1.25:1.55] plot (\x, {1.5*\x^3 - 2*\x^2 - 1.5*\x + 2});
+\end{tikzpicture}
 \choices{$-4$}{$-2$}{$0$}{$2$}{$4$}
 \end{problem-en}
