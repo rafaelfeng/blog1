@@ -17,6 +17,4 @@ test('certificates draw the curves of logo.svg', () => {
   const kurva = [...baca('img/logo.svg').matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(kurva.length, 2);
   for (const d of kurva) assert.ok(baca('js/sertifikat.js').includes(`'${d}'`), d);
-  const [, x, y, r] = baca('img/logo.svg').match(/<circle [^>]*cx="([^"]+)" cy="([^"]+)" r="([^"]+)"/);
-  assert.ok(baca('js/sertifikat.js').includes(`TITIK = { x: ${x}, y: ${y}, r: ${r} }`));
 });

@@ -201,8 +201,7 @@
 .ld-grafik .u, .ld-grafik .h { fill: var(--ink); }
 .ld-grafik .h { font: 400 20px "TeX Merek", serif; }
 .ld-grafik .g { stroke: var(--biru); stroke-width: 7; }
-.ld-grafik .f { stroke: var(--kuning); stroke-width: 4; stroke-linecap: round; }
-.ld-grafik .t { fill: var(--kuning); }
+.ld-grafik .f { stroke: var(--kuning); stroke-width: 7; }
 .ld-filosofi h2 { font-weight: 800; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.12; letter-spacing: -.04em; margin: 0; text-wrap: balance; }
 .ld-filosofi p { max-width: 42em; margin: 12px 0 0; color: var(--ink-2); }
 .ld-buku { margin-top: 84px; background: var(--biru-muda); }
