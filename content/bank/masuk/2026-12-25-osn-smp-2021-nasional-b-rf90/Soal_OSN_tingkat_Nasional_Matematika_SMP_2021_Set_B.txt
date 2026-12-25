@@ -1,0 +1,93 @@
+% Judul  : Soal OSN tingkat Nasional Matematika SMP 2021 Set B
+% Bundle : SMP / OSN SMP
+% Set ID : soal-osn-tingkat-nasional-matematika-smp-kodghk
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SMP.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Sumber: OSN B SMP 2021 | Tipe: essay ===
+Diketahui $k$ adalah penyelesaian dari persamaan berikut ini:
+$$\sqrt{\underbrace{11\cdots 1}_{2n}\underbrace{00\cdots 0}_{4n+3} + \underbrace{77\cdots 7}_{2n+1}\underbrace{00\cdots 0}_{2n+1} + \underbrace{11\cdots 1}_{2n+2}} = 9k^{\frac{3}{2}}.$$
+Jika banyaknya digit dari $k$ adalah $(a-b)^2n + a - 1$, tentukan semua kemungkinan nilai $a + b$.
+
+% === Soal 2 | Topik: aljabar | Sumber: OSN B SMP 2021 | Tipe: essay ===
+Perhatikan proses penyusunan segitiga bilangan berikut.
+
+\begin{tabular}{c @{} c @{} c}
+$1$ & $1$ & $1$ \\
+$3 \quad 5 \quad 7$ & $3 \quad 5 \quad 7$ & $3 \quad 5 \quad 7$ \\
+& $9 \quad 11 \quad 13 \quad 15 \quad 17$ & $9 \quad 11 \quad 13 \quad 15 \quad 17$ \\
+& & $19 \quad 21 \quad 23 \quad 25 \quad \mathbf{27} \quad 29 \quad 31$ \\
+\end{tabular}
+
+Untuk menyusun segitiga bilangan yang mengandung $27$ diperlukan minimal $4$ baris. Posisi dari $27$ dapat dinyatakan dengan $p(27) = [4, 5]$ yang mana menunjukkan $27$ terletak di baris ke-$4$ dan urutan ke-$5$ di baris tersebut. Bilangan yang berada di tengah baris ke-$4$ adalah $25$ dan dapat dinyatakan dengan $t(4) = 25$. Jika $p(2021) = [n, m]$, maka tentukan nilai dari $t(m \times n)$.
+
+% === Soal 3 | Topik: geometri | Sumber: OSN B SMP 2021 | Tipe: essay ===
+Pada alas kubus $ABCD.EFGH$ disusun empat buah koin yang memiliki jari-jari yang sama. Pada alas tersebut terdapat sebuah garis $l$ yang memotong titik pusat alas dan memotong titik singgung lingkaran dengan sisi alas. Diketahui jari-jari lingkaran adalah $25$ cm. Jika akan dibuat empat persegi panjang dengan syarat salah satu titik sudut setiap persegi panjang terletak di $l$ dan salah satu sisi setiap persegi panjang adalah rusuk kubus $ABCD.EFGH$ yang berbeda, tentukan akar dari jumlah kuadrat luas keempat persegi panjang agar menghasilkan luas yang minimum.
+
+% === Soal 4 | Topik: kombinatorika | Sumber: OSN B SMP 2021 | Tipe: essay ===
+Diketahui $8$ siswa laki-laki dan $12$ siswa perempuan berbaris dalam suatu acara. Misalkan S adalah banyak posisi di mana laki-laki dan perempuan berdiri bersebelahan. Sebagai contoh, jika barisannya berbentuk LPPLPLPLLPPPLLPPPPPL, maka S = 10. Jika barisan berbentuk LLLLLLLLPPPPPPPPPPPP, maka S = 1. Tentukan rata-rata nilai S jika kemungkinan susunan $20$ orang tersebut hanya mempertimbangkan jenis kelamin.
+
+% === Soal 5 | Topik: kombinatorika | Sumber: OSN B SMP 2021 | Tipe: essay ===
+Penentuan hadiah suatu permainan dilakukan dengan menembak sasaran pada sejumlah $n$ lingkaran identik $L_1, L_2, \cdots$ atau $L_n$ berdiameter $1$ satuan yang digambar secara bebas tanpa saling bertumpang-tindih pada suatu bidang segiempat berdimensi lebar $n$ dan panjang $(n + 1)$ satuan. Lihat ilustrasi berikut.
+
+% \begin{tikzpicture}[scale=0.8]
+%         \draw[thick] (0,0) rectangle (5,4);
+%         \fill[blue!70] (1,3) circle (0.5);
+%         \fill[blue!70] (2.5,1) circle (0.5);
+%         \fill[blue!70] (4,3) circle (0.5);
+%         \node at (2.5,3) {$\cdots$};
+%     \end{tikzpicture}
+
+Seorang pemain akan mendapatkan hadiah bila tembakan tepat jatuh pada salah satu daerah lingkaran. Tentukan nilai $n$ terbesar yang mungkin agar peluang menang adalah setidaknya $\frac{1}{4}$.
+
+\subsubsection*{Hari Kedua}
+% images: /uploads/diagrams/9e2405a0b65fb21164ad16d313cefd85.png
+
+% === Soal 6 | Topik: aljabar | Sumber: OSN B SMP 2021 | Tipe: essay ===
+Suatu fungsi suku banyak berderajat $n$ dapat dinyatakan dalam $f(x) = a_{n}x^{n} + a_{n-1}x^{n-1} + \dots + a_{0}$ dengan $a_{n} \neq 0$. Diketahui fungsi suku banyak $U(x)$ memenuhi persamaan
+$$U(U(x) - 2021) - 32x^{16} - 2021 = 0.$$
+Tentukan $U(2)$.
+
+% === Soal 7 | Topik: teori-bilangan | Sumber: OSN B SMP 2021 | Tipe: essay ===
+Diketahui $pqp$ adalah bilangan tiga digit dengan $p \times q = 18$. Koleksi($a$) adalah barisan bilangan bulat positif yang jumlah dan hasil kali semua sukunya sama dengan $a$. Sebagai ilustrasi, dua contoh Koleksi(8) adalah 1,1,2,4 dan 1,1,2,2,2. Jika $s$ adalah banyak suku dari Koleksi($pqp$), tentukan nilai terkecil $s$ yang mungkin dengan $s > 1$.
+
+% === Soal 8 | Topik: geometri | Sumber: OSN B SMP 2021 | Tipe: essay ===
+Perhatikan gambar berikut
+
+% \begin{tikzpicture}[scale=0.9]
+%         \fill (0,0) circle (3);
+%         \fill[white] (0,0.6) circle (2);
+%         \fill (0,1.4) circle (1);
+%         \draw[white, thick] (0,3.4) -- (-2.95,-1.45) -- (2.95,-1.45) -- cycle;
+%         \fill[white] (0,3.4) circle (2pt) node[above] {$P$};
+%         \fill[white] (-2.95,-1.45) circle (2pt) node[left] {$R$};
+%         \fill[white] (2.95,-1.45) circle (2pt) node[right] {$Q$};
+%         \node[white] at (0,1.4) {$A$};
+%         \node at (0,0.1) {$B$};
+%         \node[white] at (0,-2.4) {$C$};
+%     \end{tikzpicture}
+
+Diketahui tiga buah lingkaran kecil, sedang dan besar yang masing-masing memiliki titik pusat di $A$, $B$ dan $C$. Titik $P$, $Q$ dan $R$ adalah titik sudut suatu segitiga sama sisi yang berada di lingkaran $C$. Jari-jari lingkaran $A$, $B$ dan $C$ berturut turut adalah $1$, $2$, dan $3$. Jika luas daerah yang diarsir adalah $a\pi + b\sqrt{3}$, maka tentukan nilai $a + b$.
+% images: /uploads/diagrams/bbb8cdadafd6cca34cb281b9b1da8097.png
+
+% === Soal 9 | Topik: kombinatorika | Sumber: OSN B SMP 2021 | Tipe: essay ===
+Dalam sebuah wadah terdapat $100$ lembar uang kertas. Satu lembar bernilai $100$ ribu, $3$ lembar bernilai masing $50$ ribu, $6$ lembar bernilai masing-masing $10$ ribu, dan $15$ lembar masing bernilai $5$ ribu, sisanya bernilai $2$ ribu. Uang tersebut digulung dan dimasukkan dalam sedotan sehingga masing-masing uang kertas tersebut memiliki kesempatan yang sama untuk dipilih. Dua lembar uang kertas diambil secara acak. Jika $X$ menyatakan nilai terkecil yang diperoleh, tentukan probabilitas untuk semua nilai $X$ yang mungkin.
+
+% === Soal 10 | Topik: lainnya | Sumber: OSN B SMP 2021 | Tipe: essay ===
+Manajemen Rumah Sakit $X$ meninjau ulang biaya pengobatan pasien Covid-19 selama seminggu terakhir. Jumlah pasien tanpa komorbid (tanpa penyakit penyerta) Covid-19 dari hari ke-$1$ hingga hari ke-$5$ mengikuti suatu pola tertentu, namun jumlah pasien tanpa komorbid yang diketahui untuk hari ke-$1$ hingga hari ke-$4$ secara berturut-turut adalah $12$, $15$, $19$, dan $24$. Data pasien komorbid dan tanpa komorbid pada hari ke-$6$ dan ke-$7$ mengikuti ketentuan berikut:
+\begin{itemize}
+    \item Ketersediaan dana sebesar $Rp$ 100.000.000,-- untuk masing-masing hari ke-$6$ dan ke-$7$.
+    \item Diasumsikan bahwa setidaknya terdapat $1$ pasien komorbid dan tanpa komorbid untuk masing-masing hari ke-$6$ dan ke-$7$.
+    \item Jumlah pasien tanpa komorbid hari ke-$6$ dan ke-$7$ merupakan dua data terbesar yang mungkin, sedangkan jumlah pasien komorbid hari ke-$6$ dan ke-$7$ mengikuti kemungkinan yang ada.
+    \item Jumlah pasien tanpa komorbid lebih besar daripada jumlah pasien komorbid untuk masing-masing hari ke-$6$ dan ke-$7$.
+    \item Jumlah pasien tanpa komorbid di hari ke-$6$ lebih kecil atau sama dengan hari ke-$7$.
+\end{itemize}
+Untuk jumlah pasien komorbid ke-$1$ hingga ke $5$ mengikuti aturan berikut:
+\begin{itemize}
+    \item Jumlah pasien komorbid di hari ke-$1$ dan ke-$5$ secara berturut-turut merupakan nilai terkecil dan terbesar pada jumlah pasien tanpa komorbid dalam seminggu.
+    \item Jumlah pasien komorbid di hari ke-$3$ merupakan jangkauan pada data pasien tanpa komorbid dalam seminggu.
+    \item Rata-rata jumlah pasien komorbid pada hari ke-$2$ dan ke-$4$ adalah sebesar $13$.
+    \item Rata-rata jumlah pasien komorbid pada hari ke-$1$ hingga ke-$6$ adalah sebesar $20$.
+\end{itemize}
+Biaya perawatan pasien tanpa komorbid per hari sebesar $Rp$ 2.000.000,-- sedangkan biaya perawatan pasien komorbid per hari sebesar $Rp$ 5.000.000,--. Rumah sakit akan mendapatkan keuntungan dari Pemerintah sebesar total biaya perawatan dalam seminggu. Setelah seminggu tersebut, bunga yang berlaku adalah bunga majemuk sebesar $10\%$. Tentukan besarnya pendapatan rumah sakit di hari ke-$9$?

@@ -1,0 +1,104 @@
+% Judul  : Soal OSN tingkat Nasional Matematika SMP 2018
+% Bundle : SMP / OSN SMP
+% Set ID : soal-osn-tingkat-nasional-matematika-smp-jjszca
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SMP.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Sumber: OSN SMP 2018 | Tipe: fillinblank ===
+Diketahui dua bilangan bulat positif m dan n dengan $10n-9m=7$ dan $m\le2018$. Bilangan $k=20-\frac{18m}{n}$ merupakan suatu pecahan sederhana.
+a). tentukan bilangan pecahan terkecil k yang mungkin.
+b). jika penyebut bilangan terkecil k tersebut adalah N, tentukan semua faktor positif dari N.
+c). pada pengambilan satu dari faktor positif dari N, tentukan peluang terambilanya satu faktor kelipatan 4.
+% Kunci: a) 7/908, b) 1, 2, 4, 227, 454, 908, c) 1/3
+
+% === Soal 2 | Topik: aljabar | Sumber: OSN SMP 2018 | Tipe: fillinblank ===
+Misalkan fungsi $f,g:\mathbb{R}\rightarrow\mathbb{R}$ diberikan dalam bentuk grafik berikut.
+
+% \begin{tikzpicture}[scale=0.8, line cap=round, line join=round]
+%     \begin{scope}
+%         \draw[->] (-3,0) -- (5,0) node[right] {$x$};
+%         \draw[->] (0,-1) -- (0,5.5) node[above] {$y$};
+%         \draw[thick, domain=-2.2:4.2, samples=100] plot (\x, {-0.5*(\x+2)*(\x-4)}) node[right] {$f$};
+%         \node[below] at (-2,0) {$-2$};
+%         \node[below left] at (0,0) {$0$};
+%         \node[below] at (4,0) {$4$};
+%         \node[left] at (0,2) {$2$};
+%         \node[left] at (0,4) {$4$};
+%     \end{scope}
+% 
+%     \begin{scope}[xshift=8cm]
+%         \draw[->] (-3,0) -- (6,0) node[right] {$x$};
+%         \draw[->] (0,-3) -- (0,3) node[above] {$y$};
+%         \draw[thick, ->] (0,-2) -- (-2.5, 0.5);
+%         \draw[thick, ->] (0,-2) -- (5, 0.5) node[below right] {$g$};
+%         \node[below] at (-2,0) {$-2$};
+%         \node[below left] at (0,0) {$0$};
+%         \node[below] at (2,0) {$2$};
+%         \node[below] at (4,0) {$4$};
+%         \node[left] at (0,2) {$2$};
+%         \node[left] at (0,-2) {$-2$};
+%     \end{scope}
+% \end{tikzpicture}
+
+Didefinisikan fungsi $gof$ dengan $(gof)(x)=g(f(x))$ untuk semua $x\in D_{f}$ dengan $D_{f}$ adalah daerah asal $f$.
+a). gambarlah grafik fungsi $gof$.
+b). tentukan semua bilangan $x$ agar $-\frac{1}{2}\le(gof)(x)\le6$
+% images: /uploads/diagrams/a0280e63b27ea01c3cdb558171c037f3.png
+% Kunci: b) [-4, 1-2\sqrt{3}] \cup [1-\sqrt{3}, 1+\sqrt{3}] \cup [1+2\sqrt{3}, 6]
+
+% === Soal 3 | Topik: geometri | Sumber: OSN SMP 2018 | Tipe: fillinblank ===
+Segiempat ABCD memiliki panjang sisi $AB=BC=4\sqrt{3}$ cm dan $CD=DA=4$ cm. semua titik sudut segiempat tersebut terletak pada sebuah lingkaran. Hitunglah luas daerah segiempat ABCD.
+% Kunci: 16\sqrt{3} \text{ cm}^2
+
+% === Soal 4 | Topik: teori-bilangan | Sumber: OSN SMP 2018 | Tipe: fillinblank ===
+Terdapat bilangan bulat positif x dan y, dengan $x<100$ dan $y>9$ Diketahui bahwa $y=\frac{p}{777}x$, dengan p berupa bilangan tiga digit yang memiliki digit puluhan angka 5. Tentukan banyaknya nilai y berbeda yang mungkin.
+% Kunci: 39
+
+% === Soal 5 | Topik: kombinatorika | Sumber: OSN SMP 2018 | Tipe: fillinblank ===
+Bilangan 8 digit berbeda $\overline{abcdefgh}$ disusun dari anggota himpunan $\{1, 2, 3, 4, 5, 6, 7, 8\}$. Bilangan tersebut memenuhi $a+c+e+g\ge b+d+f+h.$ Tentukan banyaknya bilangan yang mungkin.
+
+\subsubsection*{Hari Kedua}
+% Kunci: 22464
+
+% === Soal 6 | Topik: teori-bilangan | Sumber: OSN SMP 2018 | Tipe: fillinblank ===
+Diberikan bilangan bulat Y yang dengan
+$$Y=2018+20118+201018+2010018+\cdots+201\underbrace{00\ldots00}_{100 \text{ digit } 0}18.$$
+Hitunglah jumlah dari semua digit pada bilangan Y tersebut.
+% Kunci: 323
+
+% === Soal 7 | Topik: kombinatorika | Sumber: OSN SMP 2018 | Tipe: fillinblank ===
+Tiga kelompok garis membagi sebuah bidang menjadi D daerah. Masing-masing garis dalam satu kelompok adalah sejajar. Misalkan x, y, dan z berturut-turut merupakan banyak garis pada kelompok garis ke-1, ke-2, dan ke-3. Jika tidak ada garis pada kelompok 3 yang melalui titik potong dua garis, maka paling sedikit jumlah garis yang dibutuhkan sehingga terdapat lebih dari 2018 daerah adalah ...?
+% Kunci: 77
+
+% === Soal 8 | Topik: geometri | Sumber: OSN SMP 2018 | Tipe: fillinblank ===
+Diketahui limas terpancung ABCD.EFGH dengan ABCD dan EFGH berbentuk persegi yang merupakan dua bidang sejajar. Panjang rusuk persegi ABCD dan EFGH berturut-turut 6a dan 3a serta tinggi limas adalah 3t. Titik M dan N berturut-turut adalah titik potong diagonal ABCD dan EFGH serta MN tegak lurus bidang EFGH. Lukislah limas M.EFGH dan N.ABCD serta hitung volume bangun ruang yang merupakan irisan antara limas N.ABCD dan M.EFGH.
+% Kunci: 4a^2t
+
+% === Soal 9 | Topik: aljabar | Sumber: OSN SMP 2018 | Tipe: fillinblank ===
+Perhatikan susunan bilangan asli pada tabel berikut. Posisi dari bilangan tersebut ditentukan dengan nomor baris dan kolom, serta diagonal (yaitu barisan bilangan yang dibaca dari kiri bawah ke kanan atas). Sebagai contoh, posisi bilangan 19 pada baris ke 3, kolom ke-4, dan diagonal ke-6. Sementara posisi dari bilangan 26 adalah pada baris ke-3, kolom ke-5, dan diagonal ke-7.
+
+\begin{table}[H]
+    
+    \begin{tabular}{c c c c c c c c c}
+        Baris ke- & \multicolumn{8}{c}{Kolom ke-} \\
+        & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+        1 & 1 & 3 & 6 & 10 & 15 & 21 & 28 & \\
+        2 & 2 & 5 & 9 & 14 & 20 & 27 & & \\
+        3 & 4 & 8 & 13 & 19 & 26 & & & \\
+        4 & 7 & 12 & 18 & 25 & & & & \\
+        5 & 11 & 17 & 24 & & & & & \\
+        6 & 16 & 23 & & & & & & \\
+        7 & 22 & & & & & & & $\cdots$ \\
+        8 & & & & & & & & $\cdots$ \\
+        $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\ddots$ \\
+    \end{tabular}
+\end{table}
+
+a. Tentukan posisi baris, kolom, dan diagonal dari bilangan 2018.
+b. Tentukan rata-rata dari barisan bilangan-bilangan yang terletak pada diagonal utama, yaitu barisan bilangan yang dibaca dari ujung kiri atas ke kanan bawah: 1, 5, 13, 25, ...., dengan suku terakhir adalah bilangan terbesar yang kurang dari atau sama dengan 2018.
+% Kunci: a) Baris 63, Kolom 2, Diagonal 64. b) 683
+
+% === Soal 10 | Topik: kombinatorika | Sumber: OSN SMP 2018 | Tipe: fillinblank ===
+Diketahui A adalah himpunan bilangan bulat tiga digit yang tidak memuat angka nol. Didefinisikan bilangan gadang yaitu anggota A yang digitnya berbeda dan penyusunnya bukan bilangan prima serta memberi sisa 5 jika dibagi 7. Jika dipilih secara acak anggota A, berapakah peluang untuk mendapatkan bilangan gadang?
+% Kunci: \frac{10}{729}

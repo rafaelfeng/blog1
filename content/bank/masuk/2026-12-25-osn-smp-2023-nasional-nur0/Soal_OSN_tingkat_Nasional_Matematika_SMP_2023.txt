@@ -1,0 +1,128 @@
+% Judul  : Soal OSN tingkat Nasional Matematika SMP 2023
+% Bundle : SMP / OSN SMP
+% Set ID : soal-osn-tingkat-nasional-matematika-smp-kbrali
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SMP.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: geometri | Sumber: OSN SMP 2023 | Tipe: fillinblank ===
+Diberikan sebuah segienam ABCDEF dengan panjang sisi 8 cm. pada setiap sisi, dibuat setengah lingkaran seperti pada gambar. 
+Tentukan total luas daerah yang diarsir?
+
+% \begin{tikzpicture}[scale=1]
+%         \coordinate (A) at (-1.2,2.0785);
+%         \coordinate (B) at (1.2,2.0785);
+%         \coordinate (C) at (2.4,0);
+%         \coordinate (D) at (1.2,-2.0785);
+%         \coordinate (E) at (-1.2,-2.0785);
+%         \coordinate (F) at (-2.4,0);
+%         \coordinate (MAB) at (0,2.0785);
+%         \coordinate (MBC) at (1.8,1.0392);
+%         \coordinate (MCD) at (1.8,-1.0392);
+%         \coordinate (MDE) at (0,-2.0785);
+%         \coordinate (MEF) at (-1.8,-1.0392);
+%         \coordinate (MFA) at (-1.8,1.0392);
+%         \begin{scope}
+%             \clip (MAB) circle (1.2);
+%             \fill[blue!15] (MFA) circle (1.2);
+%         \end{scope}
+%         \begin{scope}
+%             \clip (MAB) circle (1.2);
+%             \fill[blue!15] (MBC) circle (1.2);
+%         \end{scope}
+%         \begin{scope}
+%             \clip (MBC) circle (1.2);
+%             \fill[blue!15] (MCD) circle (1.2);
+%         \end{scope}
+%         \begin{scope}
+%             \clip (MCD) circle (1.2);
+%             \fill[blue!15] (MDE) circle (1.2);
+%         \end{scope}
+%         \begin{scope}
+%             \clip (MDE) circle (1.2);
+%             \fill[blue!15] (MEF) circle (1.2);
+%         \end{scope}
+%         \begin{scope}
+%             \clip (MEF) circle (1.2);
+%             \fill[blue!15] (MFA) circle (1.2);
+%         \end{scope}
+%         \draw[blue!70!black, thick] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+%         \draw[blue!70!black, thick] (A) arc (180:360:1.2);
+%         \draw[blue!70!black, thick] (B) arc (120:300:1.2);
+%         \draw[blue!70!black, thick] (C) arc (60:240:1.2);
+%         \draw[blue!70!black, thick] (D) arc (0:180:1.2);
+%         \draw[blue!70!black, thick] (E) arc (300:480:1.2);
+%         \draw[blue!70!black, thick] (F) arc (240:420:1.2);
+%         \node[above left] at (A) {$A$};
+%         \node[above right] at (B) {$B$};
+%         \node[right] at (C) {$C$};
+%         \node[below right] at (D) {$D$};
+%         \node[below left] at (E) {$E$};
+%         \node[left] at (F) {$F$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/17b90839e0dff42b38d5d7515f48e890.png
+% Kunci: 32\pi-48\sqrt{3} \text{ cm}^2
+
+% === Soal 2 | Topik: kombinatorika | Sumber: OSN SMP 2023 | Tipe: fillinblank ===
+Sebuah segitiga pada koordinat kartesius dikatakan PAS jika titik beratnya berada pada titik letis. Tentukan nilai $k$ terkecil sehingga jika dipilih $k$ titik letis dengan syarat tidak ada tiga titik yang segaris agar pasti terdapat tiga titik yang membentuk segitiga PAS.
+% Kunci: 9
+
+% === Soal 3 | Topik: aljabar | Sumber: OSN SMP 2023 | Tipe: fillinblank ===
+Bilangan $f_n$ didefinisikan sebagai berikut:
+$f_1 = 2, f_2 = 5$, dan $f_n = \frac{1}{2}(f_{n-1} + f_{n-2})$ untuk setiap $n \ge 3$.
+Tentukan nilai $f_{2023} + 2f_{2024}$.
+% Kunci: 12
+
+% === Soal 4 | Topik: lainnya | Sumber: OSN SMP 2023 | Tipe: fillinblank ===
+Terdapat dua kelompok bilangan bulat tak negatif berbeda. Setiap kelompoknya terdiri dari 2023 bilangan. Kedua kelompok memiliki bilangan pertama $a$, kuartil pertama $b$, median 2023, kuartil ketiga $c$, jangkauan 2023. Kelompok pertama memiliki rata-rata terbesar $2383 \frac{5}{7}$ dan kelompok kedua memiliki rata-rata terkecil $d$ dengan $d$ merupakan bilangan bulat. Tentukan nilai $a, b, c$, dan $d$, jika $b$ merupakan kelipatan 289.
+% Kunci: a=1156,\ b=1445,\ c=2890,\ d=1879
+
+% === Soal 5 | Topik: aljabar | Sumber: OSN SMP 2023 | Tipe: fillinblank ===
+Didefinisikan sebuah fungsi $g$ dengan $g(x) = \frac{x}{1-2^{x}} - \frac{x}{2}$ untuk setiap $x$ merupakan bilangan real tak nol. Tentukan semua nilai yang mungkin dari $\frac{g(-x)-g(x)}{g(23)}$.
+
+\subsubsection*{Hari Kedua}
+% Kunci: -2
+
+% === Soal 6 | Topik: aljabar | Sumber: OSN SMP 2023 | Tipe: fillinblank ===
+Diketahui $p$ dan $q$ merupakan bilangan asli yang memenuhi persamaan:
+$$\frac{(10^3 - 1)(11^3 - 1)(12^3 - 1) \dots (2023^3 - 1)}{(10^3 + 1)(11^3 + 1)(12^3 + 1) \dots (2023^3 + 1)} = \frac{p(q + 1)}{(p + 1)q}.$$
+Tentukan nilai dari $p$ dan $q$?
+% Kunci: p = 90, q = 4094552
+
+% === Soal 7 | Topik: aljabar | Sumber: OSN SMP 2023 | Tipe: fillinblank ===
+Diketahui bilangan real $x, y$, dan $z$ sehingga memenuhi sistem persamaan berikut:
+$$yz = 2 - x, \quad xz = \sqrt{2}-\frac{1}{2}y, \quad \text{dan} \quad xy = -1 - \frac{1}{4}z.$$
+Tentukan semua bilangan $x, y$, dan $z$ yang memenuhi.
+% Kunci: (x,y,z)=\left(\frac{2+\sqrt{7}}{2},-\frac{1}{2},-2+\sqrt{7}\right) \text{ atau } \left(\frac{2-\sqrt{7}}{2},-\frac{1}{2},-2-\sqrt{7}\right)
+
+% === Soal 8 | Topik: kombinatorika | Sumber: OSN SMP 2023 | Tipe: fillinblank ===
+Perhatikan gambar di bawah.
+Dipilih lima bilangan dari $\{1, 2, 3, 4, 5, 6, 7, 8\}$ dan diletakkan pada lima persegi di baris paling atas pada gambar. Pada setiap persegi di bawahnya, ditulis bilangan yang merupakan hasil perkalian dari dua persegi di atasnya. Misalkan $x$ merupakan bilangan pada persegi paling bawah. Diketahui 
+$$y = \sqrt{\frac{x}{3} \times 10^{-4}}$$
+dan $y$ ditulis pada lingkaran paling bawah. Tentukan peluang $y = 576$. 
+
+% \begin{tikzpicture}[scale=0.8, transform shape]
+%     \foreach \y/\n in {5/5, 4/4, 3/3, 2/2, 1/1} {
+%         \foreach \x in {1,...,\n} {
+%             \draw[green!50!black, fill=yellow!20] ({(\x-(\n+1)/2)*1.15-0.45}, \y*1.1) rectangle ++(0.9,0.9);
+%         }
+%     }
+%     \draw[green!50!black, fill=yellow!10] (0, 0.55) circle (0.45);
+% \end{tikzpicture}
+% images: /uploads/diagrams/62c2a95ec421d7c537b76e8c4753fa23.png
+% Kunci: \frac{1}{840}
+
+% === Soal 9 | Topik: geometri | Sumber: OSN SMP 2023 | Tipe: fillinblank ===
+Terdapat sebuah kubus ABCD.EFGH yang diletakkan dengan sisi ABCD berada di lantai. Kubus itu diangkat sehingga posisi titik A tetap dan diagonal bidang ABGH tegak lurus lantai. Jarak titik B dan titik H ke lantai adalah 4 dan 12 berturut-turut. Kubus itu dipotong menjadi tiga bagian oleh dua bidang sejajar lantai dengan bidang pertama melalui B dan bidang kedua berjarak 14 ke lantai. Tentukan volume terbesar dari ketiga bagian tersebut.
+% Kunci: \frac{484}{3}\sqrt{22}
+
+% === Soal 10 | Topik: kombinatorika | Sumber: OSN SMP 2023 | Tipe: fillinblank ===
+Seorang memainkan sebuah permainan menggunakan dua buah dadu dengan aturan berikut: 
+a. Pada Langkah pertama, kedua dadu dilempar bersamaan.
+b. Jika jumlah mata dadu bernilai 7 atau 11, maka dia menang.
+c. Jika jumlah mata dadu bernilai 2, 3, atau 12, maka dia kalah.
+d. Jika jumlah mata dadu tidak bernilai 2, 3, 7, 11, atau 12, maka dia melakukan langkah selanjutnya dengan melempar kedua dadu lagi.
+e. Jika jumlah mata dadu bernilai 7 atau sama dengan jumlah mata dadu pada pelemparan pertama, maka dia menang. 
+f. Jika jumlah mata dadu tidak bernilai 7 dan berbeda dengan jumlah mata dadu pada pelemparan pertama, maka lempar kembali kedua dadu dan ulangi lagi mulai pada poin (e).
+Tentukan peluang dia memenangkan permainan tersebut.
+% Kunci: \frac{8}{9}

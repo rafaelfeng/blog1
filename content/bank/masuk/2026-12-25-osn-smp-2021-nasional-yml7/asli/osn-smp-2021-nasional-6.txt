@@ -1,0 +1,44 @@
+% === Soal 6 | Topik: kombinatorika | Sumber: OSN SMP 2021 | Tipe: fillinblank ===
+Diketahui himpunan A dan B dengan
+$$A = \{a, e, i, o, u, x, y, z\}$$
+$$B = \{-2, -1, 0, 1, 2, 3, 4\}$$
+Fungsi $f$ dari A ke B disebut fungsi asyik jika memenuhi tiga syarat berikut.
+
+1. Untuk setiap $n \in B$ terdapat $m \in A$ sedemikian sehingga $f(m) = n$.
+2. Huruf vokal hanya dipetakan ke bilangan genap.
+3. Huruf konsonan hanya dipetakan ke bilangan ganjil.
+Berikut ini adalah salah satu contoh fungsi asyik yang disajikan dalam bentuk diagram panah.
+
+% \begin{tikzpicture}[>=stealth, line join=round]
+%     \fill[blue!10] (0,0) ellipse (1 and 2.8);
+%     \fill[blue!10] (5,0) ellipse (1 and 2.8);
+%     \node at (0,3.1) {$A$};
+%     \node at (5,3.1) {$B$};
+%     \node (a) at (0,2.2) {$a$};
+%     \node (e) at (0,1.57) {$e$};
+%     \node (i) at (0,0.94) {$i$};
+%     \node (o) at (0,0.31) {$o$};
+%     \node (u) at (0,-0.31) {$u$};
+%     \node (x) at (0,-0.94) {$x$};
+%     \node (yy) at (0,-1.57) {$y$};
+%     \node (z) at (0,-2.2) {$z$};
+%     \node (m2) at (5,1.9) {$-2$};
+%     \node (m1) at (5,1.27) {$-1$};
+%     \node (z0) at (5,0.63) {$0$};
+%     \node (p1) at (5,0) {$1$};
+%     \node (p2) at (5,-0.63) {$2$};
+%     \node (p3) at (5,-1.27) {$3$};
+%     \node (p4) at (5,-1.9) {$4$};
+%     \draw[->] (a) -- (z0);
+%     \draw[->] (e) -- (m2);
+%     \draw[->] (i) -- (p2);
+%     \draw[->] (o) -- (p4);
+%     \draw[->] (u) -- (z0);
+%     \draw[->] (x) -- (p1);
+%     \draw[->] (yy) -- (p3);
+%     \draw[->] (z) -- (m1);
+% \end{tikzpicture}
+
+Jika diambil satu fungsi A ke B secara acak, tentukan peluang bahwa yang terambil adalah fungsi asyik.
+% images: /uploads/diagrams/a2844b42a690c307808c02dad5c583e5.png
+% Kunci: \frac{1440}{5764801}

@@ -1,0 +1,59 @@
+% === Soal 5 | Topik: kombinatorika | Sumber: OSN SMP 2026 | Tipe: fillinblank ===
+Suatu hari, Liam mengikuti sebuah permainan tebak kartu yang dipandu oleh Adam sebagai pembawa acara. Adam terlebih dahulu menunjukkan kartu-kartu bergambar yang akan digunakan dalam permainan tersebut.
+
+% \begin{tikzpicture}[scale=0.85]
+%         \tikzset{card/.style={draw=gray!60, fill=gray!10, rounded corners=4pt, minimum width=1.2cm, minimum height=1.6cm, font=\Large\bfseries, text=blue!50!black}}
+%         \node[card] at (0,0) {1};
+%         \node[card] at (1.5,0) {2};
+%         \node[card] at (3,0) {3};
+%         \node[card] at (4.5,0) {4};
+%         \node[card] at (6,0) {5};
+%         \node[card] at (7.5,0) {6};
+%         \begin{scope}[shift={(0,-2)}]
+%             \node[card] at (0,0) {};
+%             \fill[blue!50!black] (0,-0.3) .. controls (-0.1,-0.15) and (-0.33,0) .. (-0.33,0.12) .. controls (-0.33,0.32) and (-0.05,0.36) .. (0,0.18) .. controls (0.05,0.36) and (0.33,0.32) .. (0.33,0.12) .. controls (0.33,0) and (0.1,-0.15) .. cycle;
+%         \end{scope}
+%         \begin{scope}[shift={(1.5,-2)}]
+%             \node[card] at (0,0) {};
+%             \fill[blue!50!black] (0,0.36) -- (0.24,0) -- (0,-0.36) -- (-0.24,0) -- cycle;
+%         \end{scope}
+%         \node[card] at (3,-2) {$\clubsuit$};
+%         \node[card] at (4.5,-2) {$\spadesuit$};
+%         \begin{scope}[shift={(6,-2)}]
+%             \node[card] at (0,0) {};
+%             \fill[blue!50!black] (0,0.35) .. controls (0.06,0.06) .. (0.35,0) .. controls (0.06,-0.06) .. (0,-0.35) .. controls (-0.06,-0.06) .. (-0.35,0) .. controls (-0.06,0.06) .. cycle;
+%         \end{scope}
+%         \begin{scope}[shift={(7.5,-2)}]
+%             \node[card] at (0,0) {};
+%             \fill[blue!50!black] (-0.05,-0.15) ellipse (0.13 and 0.1);
+%             \draw[blue!50!black, line width=1.5pt] (0.08,-0.12) -- (0.08,0.4);
+%             \draw[blue!50!black, line width=1.5pt] (0.08,0.4) .. controls (0.25,0.35) .. (0.3,0.15);
+%         \end{scope}
+%     \end{tikzpicture}
+
+Setelah itu, Adam mengocok kartu-kartu tersebut dan meletakkannya dalam posisi tertutup secara berurutan dari kartu pertama hingga kartu keenam.
+
+% \begin{tikzpicture}[scale=0.85]
+%         \tikzset{card/.style={draw=gray!60, fill=gray!10, rounded corners=4pt, minimum width=1.2cm, minimum height=1.6cm, font=\Large\bfseries, text=blue!50!black}, facedown/.style={draw=gray!60, fill=gray!30, rounded corners=4pt, minimum width=1.2cm, minimum height=1.6cm}}
+%         \node[card] at (0,0) {1};
+%         \node[card] at (1.5,0) {2};
+%         \node[card] at (3,0) {3};
+%         \node[card] at (4.5,0) {4};
+%         \node[card] at (6,0) {5};
+%         \node[card] at (7.5,0) {6};
+%         \node[facedown] at (0,-2) {};
+%         \node[facedown] at (1.5,-2) {};
+%         \node[facedown] at (3,-2) {};
+%         \node[facedown] at (4.5,-2) {};
+%         \node[facedown] at (6,-2) {};
+%         \node[facedown] at (7.5,-2) {};
+%     \end{tikzpicture}
+
+Liam diminta untuk menebak kartu pertama hingga kartu keenam secara berurutan. Jika tebakannya benar, ia dapat melanjutkan ke kartu berikutnya. Namun, jika tebakannya salah, ia harus mengulang tebakan pada kartu yang sama hingga benar. Liam dinyatakan gugur jika total kesalahan tebakannya mencapai 6 kali.
+
+Peluang Liam dapat memenangkan permainan tersebut dengan total kesalahan kurang dari 6 kali adalah $\dots$.
+
+\subsubsection*{Hari Kedua Sesi 1}
+% images: /uploads/diagrams/f6b922f8f8364fd85edac7541f4e63b8.png
+% images: /uploads/diagrams/58b988bd7ae52c7bc240da5ff3c2e1f1.png
+% Kunci: 169/720

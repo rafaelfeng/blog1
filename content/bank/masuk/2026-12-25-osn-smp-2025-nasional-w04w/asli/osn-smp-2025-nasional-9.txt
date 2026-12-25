@@ -1,0 +1,35 @@
+% === Soal 9 | Topik: kombinatorika | Sumber: OSN SMP 2025 | Tipe: fillinblank ===
+Perhatikan gambar berikut.
+
+% \begin{tikzpicture}[scale=1.0, line join=round]
+%         \fill[gray!65] (0.000,2.100) -- (-2.300,1.050) -- (0.000,0.000) -- (2.300,1.050) -- cycle;
+%         \fill[gray!25] (0.000,0.000) -- (2.300,1.050) -- (2.300,-1.880) -- (0.000,-2.930) -- cycle;
+%         \draw[gray] (-0.767,1.750) -- (1.533,0.700);
+%         \draw[gray] (0.767,1.750) -- (-1.533,0.700);
+%         \draw[gray] (-1.533,1.400) -- (0.767,0.350);
+%         \draw[gray] (1.533,1.400) -- (-0.767,0.350);
+%         \draw[gray] (-1.533,0.700) -- (-1.533,-2.230);
+%         \draw[gray] (-2.300,0.073) -- (0.000,-0.977);
+%         \draw[gray] (-0.767,0.350) -- (-0.767,-2.580);
+%         \draw[gray] (-2.300,-0.903) -- (0.000,-1.953);
+%         \draw[gray] (0.767,0.350) -- (0.767,-2.580);
+%         \draw[gray] (0.000,-0.977) -- (2.300,0.073);
+%         \draw[gray] (1.533,0.700) -- (1.533,-2.230);
+%         \draw[gray] (0.000,-1.953) -- (2.300,-0.903);
+%         \draw[thick] (0.000,2.100) -- (-2.300,1.050) -- (-2.300,-1.880) -- (0.000,-2.930) -- (2.300,-1.880) -- (2.300,1.050) -- cycle;
+%         \draw[thick] (-2.300,1.050) -- (0.000,0.000) -- (2.300,1.050);
+%         \draw[thick] (0.000,0.000) -- (0.000,-2.930);
+%         \node[above] at (0.000,2.100) {$H$};
+%         \node[left] at (-2.300,1.050) {$E$};
+%         \node[right] at (2.300,1.050) {$G$};
+%         \node[below right] at (0.000,0.000) {$F$};
+%         \node[left] at (-2.300,-1.880) {$A$};
+%         \node[right] at (2.300,-1.880) {$C$};
+%         \node[below] at (0.000,-2.930) {$B$};
+%     \end{tikzpicture}
+
+Sebanyak 27 kubus kecil yang kongruen disusun menjadi sebuah kubus besar $ABCD.EFGH$. Kubus kecil $A'B'C'D'.E'F'G'H'$ berada tepat di tengah-tengah kubus besar dengan $A'$ merupakan titik terdekat dengan titik $A$, dan $G'$ merupakan titik terdekat dengan titik $G$.
+
+Jika akan dibuat lintasan dari titik $A$ ke $G$ yang hanya melalui rusuk kubus-kubus kecil, tentukan banyaknya lintasan terpendek yang tidak melalui titik $A'$ maupun $G'$.
+% images: /uploads/diagrams/886c70b1fd3cfd971d8e642ffaa26281.png
+% Kunci: 814

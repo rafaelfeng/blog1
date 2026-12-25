@@ -1,0 +1,15 @@
+% === Soal 7 | Topik: kombinatorika | Sumber: OSN SMP 2011 | Tipe: fillinblank ===
+Ipin dan Upin melakukan permainan Tic Tac Toe dengan sebuah papan berukuran $3\times3$ Ipin mendapat giliran pertama dengan memainkan X. Upin memainkan O. Mereka harus mengisi tanda X atau O pada papan catur secara bergantian. Pemenang pada permainan ini adalah orang pertama yang berhasil menyusun tanda secara horizontal, vertical, atau diagonal. Tentukan banyak posisi akhir yang mungkin, jika Ipin menang pada langkah ke-4. Sebagai contoh, salah satu posisi akhir adalah seperti gambar di samping.
+
+% \begin{tikzpicture}[scale=0.8]
+%         \draw[thick] (0,0) grid (3,3);
+%         \node at (0.5, 2.5) {X};
+%         \node at (1.5, 2.5) {O};
+%         \node at (2.5, 2.5) {X};
+%         \node at (0.5, 1.5) {O};
+%         \node at (1.5, 1.5) {X};
+%         \node at (0.5, 0.5) {X};
+%         \node at (2.5, 0.5) {O};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/c7de3752c1dbc76e85f6a54bc76cbbb8.png
+% Kunci: 456

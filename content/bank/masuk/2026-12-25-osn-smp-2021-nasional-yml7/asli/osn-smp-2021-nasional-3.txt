@@ -1,0 +1,42 @@
+% === Soal 3 | Topik: kombinatorika | Sumber: OSN SMP 2021 | Tipe: fillinblank ===
+Penentuan pemenang suatu permainan dilakukan dengan memutar anak panah pada suatu bidang lingkaran yang dibagi menjadi daerah bernomor seperti pada gambar berikut.
+Penyusunan nomor diatur dengan ketentuan berikut:
+\begin{itemize}
+    \item Lingkaran pertama dibagi dalam 2 daerah seimbang dan diberi nomor 1 dan 2;
+    \item Lingkaran kedua dibagi dalam 3 daerah seimbang dengan nomor 3, 4, dan 5;
+    \item Lingkaran ketiga dibagi dalam 4 daerah seimbang dengan nomor 6, 7, 8, dan 9;
+    \item Lingkaran keempat dibagi dalam 5 daerah seimbang dengan nomor 11, 12, 13, 14, dan 15.
+\end{itemize}
+Permainan dilakukan dengan memutar tanda panah (dengan arah bebas). Kemudian pada saat anak panah berhenti, diamati jumlah nomor semua daerah yang dilewati oleh tanda panah tersebut. Asumsikan bahwa anak panah berhenti secara acak di setiap kemungkinan posisi dan tidak berhenti di ruas garis penyekat antar bagian pada lingkaran tersebut. Seorang pemain dinyatakan sebagai pemenang jika jumlah semua nomor yang dilalui anak panah adalah ganjil. Tentukan peluang pemain tersebut menjadi pemenang.
+
+% \begin{tikzpicture}[scale=0.85, font=\footnotesize]
+%         \fill[lime!70] (0,0) circle (2.8);
+%         \fill[orange!70] (0,0) circle (2.1);
+%         \fill[brown!20] (0,0) circle (1.5);
+%         \fill[yellow!80] (0,0) circle (0.9);
+%         \draw (0,0) circle (0.9);
+%         \draw (0,0) circle (1.5);
+%         \draw (0,0) circle (2.1);
+%         \draw (0,0) circle (2.8);
+%         \draw (-0.9,0) -- (0.9,0);
+%         \foreach \a in {90,210,330} { \draw (\a:0.9) -- (\a:1.5); }
+%         \foreach \a in {0,90,180,270} { \draw (\a:1.5) -- (\a:2.1); }
+%         \foreach \a in {54,126,198,270,342} { \draw (\a:2.1) -- (\a:2.8); }
+%         \node at (0,0.45) {1};
+%         \node at (0,-0.45) {2};
+%         \node at (30:1.2) {3};
+%         \node at (150:1.2) {4};
+%         \node at (270:1.2) {5};
+%         \node at (135:1.8) {6};
+%         \node at (225:1.8) {7};
+%         \node at (315:1.8) {8};
+%         \node at (30:1.8) {9};
+%         \node at (18:2.45) {11};
+%         \node at (90:2.45) {12};
+%         \node at (162:2.45) {13};
+%         \node at (234:2.45) {14};
+%         \node at (306:2.45) {15};
+%         \draw[->, >=stealth, very thick] (0,0) -- (-40:3.6);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/66aa095c315aae85f75accb3a070fd44.png
+% Kunci: \frac{23}{30}

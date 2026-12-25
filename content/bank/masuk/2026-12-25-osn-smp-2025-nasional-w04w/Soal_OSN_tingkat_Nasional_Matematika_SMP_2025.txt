@@ -1,0 +1,160 @@
+% Judul  : Soal OSN tingkat Nasional Matematika SMP 2025
+% Bundle : SMP / OSN SMP
+% Set ID : soal-osn-tingkat-nasional-matematika-smp-ryrzjp
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SMP.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: OSN SMP 2025 | Tipe: fillinblank ===
+Diketahui $V=\frac{p}{q}$ dengan $p$ dan $q$ adalah dua bilangan bulat positif yang faktor persekutuan terbesarnya adalah 1 dan $q\le10$. Jika terdapat tepat 41 bilangan bulat positif $n$ berbeda yang memenuhi
+$$\sqrt{V}<n<V,$$
+tentukan jumlah semua nilai $V$ yang mungkin.
+% Kunci: 1569,5
+
+% === Soal 2 | Topik: aljabar | Sumber: OSN SMP 2025 | Tipe: fillinblank ===
+Misalkan $A_{n}$ adalah suku ke-$n$ dari barisan geometri untuk $n=1,2,3,\dots$ dengan $A_{1}=2025$ dan rasio $r>0$. Jika untuk setiap bilangan bulat positif $n<2025$ suku-suku barisan tersebut memenuhi pertidaksamaan
+$$2025\cdot(A_{n})^{2}<2025+A_{2025-n}\cdot A_{2025+n},$$
+tentukan semua nilai $r$ yang mungkin.
+% Kunci: r \ge 45
+
+% === Soal 3 | Topik: geometri | Sumber: OSN SMP 2025 | Tipe: fillinblank ===
+Perhatikan gambar bangun ruang berikut.
+
+% \begin{tikzpicture}[scale=0.55, line join=round]
+%         \draw (0,2.1) ellipse (2 and 0.5);
+%         \draw (-2,2.1) -- (-1.5,1.575);
+%         \draw (2,2.1) -- (1.5,1.575);
+%         \draw (0,1.575) ellipse (1.5 and 0.375);
+%         \draw (-1.5,1.575) -- (-1.5,-2);
+%         \draw (1.5,1.575) -- (1.5,-2);
+%         \draw (0,-2) ellipse (1.5 and 0.375);
+%         \draw (-1.5,-2) -- (-3,-4);
+%         \draw (1.5,-2) -- (3,-4);
+%         \draw (0,-4) ellipse (3 and 0.75);
+%         \draw[dashed] (-1.5,1.575) -- (0,0) -- (1.5,-2);
+%         \draw[dashed] (1.5,1.575) -- (0,0) -- (-1.5,-2);
+%     \end{tikzpicture}
+
+Bangun ruang tersebut terdiri dari gabungan dua kerucut terpancung saling terbalik, dan sebuah tabung yang menghubungkan kedua kerucut terpancung tersebut. Alas tabung sama dengan alas terkecil dari masing-masing kerucut terpancung.
+
+Kedua kerucut sebelum dipancung mempunyai titik puncak yang sama. Tinggi kerucut atas sebelum dipancung adalah 84 cm dan tinggi kerucut bawah sebelum dipancung adalah 160 cm. Panjang jari-jari alas tabung adalah 60 cm dan tinggi tabung adalah 143 cm. Perbandingan jari-jari alas kerucut atas dan alas kerucut bawah adalah $2:3$.
+
+Tentukan luas permukaan bangun ruang tersebut.
+% images: /uploads/diagrams/c1484d4e87cdaa1712503b39fe740ad1.png
+% Kunci: 60020\pi \text{ cm}^2
+
+% === Soal 4 | Topik: kombinatorika | Sumber: OSN SMP 2025 | Tipe: fillinblank ===
+Blok warna akan ditancapkan ke tiang yang sudah berisi keterangan warna, seperti yang terlihat pada gambar berikut.
+
+% \begin{tikzpicture}[scale=0.8]
+%         \draw (-0.6,-0.6) rectangle (11.4,3.2);
+%         \foreach \i/\nama in {0/Merah,2/Kuning,4/Hijau,6/Biru,8/Putih,10/Ungu}{
+%             \draw[fill=yellow!55] (\i-0.09,0) rectangle (\i+0.09,2.8);
+%             \node[font=\small\bfseries] at (\i,-0.3) {\nama};
+%         }
+%     \end{tikzpicture}
+
+Susunan dikatakan baik jika untuk setiap tiang, ada setidaknya satu blok yang sudah ditancapkan. Berikut adalah contoh susunan baik.
+
+% \begin{tikzpicture}[scale=0.8]
+%         \draw (-0.75,-0.6) rectangle (11.4,3.2);
+%         \foreach \i/\nama/\warna/\k in {0/Merah/red/2,2/Kuning/orange!40/1,4/Hijau/green!60/1,
+%                                      6/Biru/cyan!70/2,8/Putih/white/2,10/Ungu/violet!60/1}{
+%             \foreach \j in {1,...,\k} \draw[fill=\warna] (\i-0.68,{(\j-1)*0.3}) rectangle (\i+0.68,{\j*0.3});
+%             \draw[fill=yellow!55] (\i-0.09,\k*0.3) rectangle (\i+0.09,2.8);
+%             \node[font=\small\bfseries] at (\i,-0.3) {\nama};
+%         }
+%     \end{tikzpicture}
+
+Blok warna dibeli dalam kemasan. Setiap kemasan berisi setidaknya satu blok dan tidak memuat blok berwarna sama.
+
+Jika Alma akan membeli sekaligus dua kemasan, tentukan banyaknya kombinasi pembelian yang dapat menghasilkan susunan baik.
+% images: /uploads/diagrams/37825ec2891ca2dca6e8d12279962014.png
+% images: /uploads/diagrams/9a78f616c5d06aadedc85a28b2779f9c.png
+% Kunci: 364
+
+% === Soal 5 | Topik: kombinatorika | Sumber: OSN SMP 2025 | Tipe: fillinblank ===
+Diberikan susunan 25 lampu berbentuk persegi di suatu dinding dengan jarak antar lampu terdekat baik secara tegak ataupun mendatar adalah satu satuan, seperti terlihat pada gambar berikut.
+
+% \begin{tikzpicture}[scale=0.8]
+%         \draw[<->, thick] (-0.8,-0.4) -- (-0.8,4.4) node[pos=1, left] {tegak};
+%         \draw[<->, thick] (-0.8,-1) -- (4.6,-1) node[midway, above] {mendatar};
+%         \foreach \x in {0,1,2,3,4} {
+%             \foreach \y in {0,1,2,3,4} {
+%                 \filldraw[fill=yellow, draw=black] (\x,\y) circle (0.15);
+%             }
+%         }
+%     \end{tikzpicture}
+
+Setiap sekali menekan tombol, akan menyala secara acak tiga lampu yang jika dihubungkan membentuk suatu segitiga dengan luas $p$ satuan luas. Tentukan peluang salah satu sisinya adalah mendatar atau tegak dan $p$ merupakan suatu faktor prima dari 2025.
+
+\subsubsection*{Hari Kedua}
+% images: /uploads/diagrams/c86dc394f64836aea9df720a62fbfe22.png
+% Kunci: \frac{16}{179}
+
+% === Soal 6 | Topik: teori-bilangan | Sumber: OSN SMP 2025 | Tipe: fillinblank ===
+Tentukan tripel bilangan bulat positif $(x,y,z)$ yang memenuhi
+$$(x-y)^{2}+(y-z)^{2}+(z-x)^{2}=xyz+783$$
+dan
+$$x^{2}+y^{2}+z^{2} \text{ habis dibagi } 251.$$
+% Kunci: (3, 15, 45)
+
+% === Soal 7 | Topik: aljabar | Sumber: OSN SMP 2025 | Tipe: fillinblank ===
+Perhatikan barisan bilangan berikut.
+$$1, 2, 3, 5, 8, 13, \dots$$
+Setiap suku berikutnya diperoleh dengan menjumlahkan dua suku sebelumnya. Misalkan $a,b,c$ adalah tiga suku berbeda dari barisan tersebut yang semuanya lebih besar dari 2025 dan membentuk barisan aritmetika. Misalkan $A$ adalah jumlah terkecil yang mungkin dari ketiga suku tersebut, dan $X$ merupakan sisa hasil bagi $A$ oleh 2025.
+
+Terdapat barisan lain yang suku-sukunya dibentuk dengan cara menyisipkan selisih antara setiap pasangan suku yang berdekatan. Barisan ini dimulai dengan dua suku, yaitu 1 dan 2025. Setelah penyisipan pertama, diperoleh barisan $1, 2024, 2025$. Setelah penyisipan kedua, diperoleh barisan $1, 2023, 2024, 1, 2025$ dan setelah penyisipan ketiga, diperoleh barisan $1, 2022, 2023, 1, 2024, 2023, 1, 2024, 2025$. Proses penyisipan ini diulangi terus sampai penyisipan ke-2025. Jika bilangan $2(22X+21)$ muncul sebanyak $B$ kali pada barisan ini dan $Y$ adalah sisa hasil bagi $B$ oleh 2025, nilai $r$ didefinisikan sebagai bilangan positif yang memenuhi persamaan berikut.
+$$3r^{2}+Yr+Y=90r\sqrt{r+1}$$
+Tentukan bilangan bulat positif terbesar yang kurang dari $r$.
+% Kunci: 225
+
+% === Soal 8 | Topik: geometri | Sumber: OSN SMP 2025 | Tipe: fillinblank ===
+Limas tegak $T.PQRS$ memiliki alas persegi $PQRS$ dan volume $675 \text{ cm}^{3}$. Titik $A$ dan $B$ berturut-turut berada pada rusuk $TQ$ dan $TR$ sehingga $\frac{TA}{TQ}=\frac{1}{3}$ dan $\frac{TB}{TR}=\frac{2}{3}$, serta $BS$ adalah garis tinggi segitiga $TSR$.
+
+Tentukan volume $T.PABS$.
+% Kunci: 1,875
+
+% === Soal 9 | Topik: kombinatorika | Sumber: OSN SMP 2025 | Tipe: fillinblank ===
+Perhatikan gambar berikut.
+
+% \begin{tikzpicture}[scale=1.0, line join=round]
+%         \fill[gray!65] (0.000,2.100) -- (-2.300,1.050) -- (0.000,0.000) -- (2.300,1.050) -- cycle;
+%         \fill[gray!25] (0.000,0.000) -- (2.300,1.050) -- (2.300,-1.880) -- (0.000,-2.930) -- cycle;
+%         \draw[gray] (-0.767,1.750) -- (1.533,0.700);
+%         \draw[gray] (0.767,1.750) -- (-1.533,0.700);
+%         \draw[gray] (-1.533,1.400) -- (0.767,0.350);
+%         \draw[gray] (1.533,1.400) -- (-0.767,0.350);
+%         \draw[gray] (-1.533,0.700) -- (-1.533,-2.230);
+%         \draw[gray] (-2.300,0.073) -- (0.000,-0.977);
+%         \draw[gray] (-0.767,0.350) -- (-0.767,-2.580);
+%         \draw[gray] (-2.300,-0.903) -- (0.000,-1.953);
+%         \draw[gray] (0.767,0.350) -- (0.767,-2.580);
+%         \draw[gray] (0.000,-0.977) -- (2.300,0.073);
+%         \draw[gray] (1.533,0.700) -- (1.533,-2.230);
+%         \draw[gray] (0.000,-1.953) -- (2.300,-0.903);
+%         \draw[thick] (0.000,2.100) -- (-2.300,1.050) -- (-2.300,-1.880) -- (0.000,-2.930) -- (2.300,-1.880) -- (2.300,1.050) -- cycle;
+%         \draw[thick] (-2.300,1.050) -- (0.000,0.000) -- (2.300,1.050);
+%         \draw[thick] (0.000,0.000) -- (0.000,-2.930);
+%         \node[above] at (0.000,2.100) {$H$};
+%         \node[left] at (-2.300,1.050) {$E$};
+%         \node[right] at (2.300,1.050) {$G$};
+%         \node[below right] at (0.000,0.000) {$F$};
+%         \node[left] at (-2.300,-1.880) {$A$};
+%         \node[right] at (2.300,-1.880) {$C$};
+%         \node[below] at (0.000,-2.930) {$B$};
+%     \end{tikzpicture}
+
+Sebanyak 27 kubus kecil yang kongruen disusun menjadi sebuah kubus besar $ABCD.EFGH$. Kubus kecil $A'B'C'D'.E'F'G'H'$ berada tepat di tengah-tengah kubus besar dengan $A'$ merupakan titik terdekat dengan titik $A$, dan $G'$ merupakan titik terdekat dengan titik $G$.
+
+Jika akan dibuat lintasan dari titik $A$ ke $G$ yang hanya melalui rusuk kubus-kubus kecil, tentukan banyaknya lintasan terpendek yang tidak melalui titik $A'$ maupun $G'$.
+% images: /uploads/diagrams/886c70b1fd3cfd971d8e642ffaa26281.png
+% Kunci: 814
+
+% === Soal 10 | Topik: kombinatorika | Sumber: OSN SMP 2025 | Tipe: fillinblank ===
+Permukaan suatu kue pizza yang berbentuk lingkaran akan diberi beberapa taburan (topping) berbeda mengikuti aturan berikut.
+
+Suatu taburan hanya akan diberikan pada seluruh daerah setengah lingkaran, taburan berikutnya akan diberikan secara acak pada seluruh daerah setengah lingkaran yang mungkin berbeda, dan demikian seterusnya.
+
+Misalkan permukaan kue pizza tersebut akan diberi 3 taburan berbeda dengan cara tersebut. Tentukan peluang terdapat bagian dari permukaan kue pizza yang memiliki 3 taburan berbeda.
+% Kunci: \frac{3}{4}

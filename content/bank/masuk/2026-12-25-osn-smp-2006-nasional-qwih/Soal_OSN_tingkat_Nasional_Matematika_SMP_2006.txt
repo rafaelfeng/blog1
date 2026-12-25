@@ -1,0 +1,141 @@
+% Judul  : Soal OSN tingkat Nasional Matematika SMP 2006
+% Bundle : SMP / OSN SMP
+% Set ID : soal-osn-tingkat-nasional-matematika-smp-iy5h1q
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SMP.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: OSN SMP 2006 | Tipe: fillinblank ===
+Diketahui $N=9+99+999+\cdots+\underbrace{999\ldots9}_{121\text{ angka}}$. Tentukan nilai $N$.
+% Kunci: \frac{10^{122}-1099}{9}
+
+% === Soal 2 | Topik: geometri | Sumber: OSN SMP 2006 | Tipe: fillinblank ===
+Segitiga ABC pada gambar berikut ini adalah samakaki, dengan $AB=AC=90$ cm dan $BC=108$ cm. Titik P dan Q masing-masing terletak pada BC sedemikian sehingga $BP:PQ:QC=1:2:1$. Titik S dan R berturut-turut terletak tepat di tengah AB dan AC. Dari kedua titik ini masing-masing ditarik garis tegaklurus terhadap PR sehingga memotong PR di titik M dan N. Tentukan panjang MN.
+
+% \begin{tikzpicture}[scale=0.9]
+%         \coordinate (B) at (0,0);
+%         \coordinate (C) at (5.4,0);
+%         \coordinate (A) at (2.7,3.6);
+%         \coordinate (P) at (1.35,0);
+%         \coordinate (Q) at (4.05,0);
+%         \coordinate (S) at (1.35,1.8);
+%         \coordinate (R) at (4.05,1.8);
+%         \draw[thick] (A) -- (B) -- (C) -- cycle;
+%         \draw[thick] (P) -- (R);
+%         \draw[thick] (S) -- (2.18,0.55);
+%         \draw[thick] (Q) -- (3.22,1.25);
+%         \coordinate (M) at (2.18,0.55);
+%         \coordinate (N) at (3.22,1.25);
+%         \draw (M) ++(0.12,0.05) -- ++(-0.05,0.12) -- ++(-0.12,-0.05);
+%         \draw (N) ++(0.12,0.05) -- ++(-0.05,0.12) -- ++(-0.12,-0.05);
+%         \node[below left] at (B) {$B$};
+%         \node[below right] at (C) {$C$};
+%         \node[above] at (A) {$A$};
+%         \node[below] at (P) {$P$};
+%         \node[below] at (Q) {$Q$};
+%         \node[left] at (S) {$S$};
+%         \node[right] at (R) {$R$};
+%         \node[below left] at (M) {$M$};
+%         \node[above] at (N) {$N$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/4761ce14d64d8f9a63862eb9173bb72b.png
+% Kunci: 54 cm
+
+% === Soal 3 | Topik: geometri | Sumber: OSN SMP 2006 | Tipe: fillinblank ===
+Apabila delapan segitiga samasisi yang sisinya 12 cm disusun seperti pada gambar di samping, diperoleh suatu jaring-jaring oktahedron. Tentukan volume dari oktahedron tersebut.
+
+% \begin{tikzpicture}[scale=0.55]
+%         \draw[thick] (0,0) -- (2,0) -- (1,1.732) -- cycle;
+%         \draw[thick] (2,0) -- (4,0) -- (3,1.732) -- cycle;
+%         \draw[thick] (4,0) -- (6,0) -- (5,1.732) -- cycle;
+%         \draw[thick] (1,1.732) -- (3,1.732) -- (2,0) -- cycle;
+%         \draw[thick] (3,1.732) -- (5,1.732) -- (4,0) -- cycle;
+%         \draw[thick] (5,1.732) -- (7,1.732) -- (6,0) -- cycle;
+%         \draw[thick] (5,1.732) -- (6,3.464) -- (7,1.732) -- cycle;
+%         \draw[thick] (0,0) -- (1,-1.732) -- (2,0) -- cycle;
+%     \end{tikzpicture}
+% images: /uploads/diagrams/8b1b7ae551f6897a4feb0c977b9dd94c.png
+% Kunci: 576\sqrt{2} cm^3
+
+% === Soal 4 | Topik: aljabar | Sumber: OSN SMP 2006 | Tipe: fillinblank ===
+Diketahui $a^{2}+b^{2}=1~dan~x^{2}+y^{2}=1$ Lanjutkan proses aljabar berikut.
+$(a^{2}+b^{2})(x^{2}+y^{2})-(ax+by)^{2}=...$
+a. Hubungan apakah yang bisa disimpulkan antara $ax+by$ dengan 1?
+b. Mengapa?
+% Kunci: a. -1 \le ax+by \le 1, b. Karena (ay-bx)^2 \ge 0
+
+% === Soal 5 | Topik: kombinatorika | Sumber: OSN SMP 2006 | Tipe: fillinblank ===
+Satu set soal terdiri dari 3 soal dengan pilihan jawaban Benar (B) atau Salah (S), serta 3 soal pilihan ganda dengan jawaban A, B, C, atau D. Seseorang menjawab semua soal secara acak. Berapa peluang ia hanya benar 2 soal?
+
+\subsubsection*{Hari Kedua}
+% Kunci: \frac{171}{512}
+
+% === Soal 6 | Topik: teori-bilangan | Sumber: OSN SMP 2006 | Tipe: fillinblank ===
+Dua bilangan bulat m dan n dikatakan relatif prima jika ada bilangan bulat a dan b sedemikian sehingga $am+bn=1$ Tunjukkan bahwa untuk setiap bilangan bulat p, pasangan bilangan yang dibentuk oleh $21p+4$ dan $14p+3$ senantiasa relatif prima.
+% Kunci: terbukti
+
+% === Soal 7 | Topik: geometri | Sumber: OSN SMP 2006 | Tipe: fillinblank ===
+Dua orang petani, Si A dan Si B bermaksud mengubah batas tanah mereka sehingga menjadi seperti garis lurus, tidak berbelok-belok seperti pada gambar di bawah. Mereka tidak ingin luas daerah asalnya berkurang. Coba tentukan garis batas yang seharusnya mereka sepakati, dan jelaskan mengapa batas baru tersebut tidak mengurangi luas daerah asalnya masing-masing.
+
+% \begin{tikzpicture}[scale=0.9]
+%         \draw[thick,fill=gray!60] (0,2.13) -- (2.95,2.6) -- (4.33,0) -- (0,0.18) -- cycle;
+%         \draw[ultra thick, white] (1.75,2.3) -- (2.65,1.83) -- (1.65,0.88) -- (2.45,0.13);
+%         \node[white] at (0.85,1.2) {\textbf{Si A}};
+%         \node[white] at (2.75,1.05) {\textbf{Si B}};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/a11544b74068350287cb605aaed94795.png
+% Kunci: Dibuat garis sejajar dengan garis yang menghubungkan ujung-ujung batas lama, lalu dibuat segitiga dengan luas yang sama.
+
+% === Soal 8 | Topik: aljabar | Sumber: OSN SMP 2006 | Tipe: fillinblank ===
+Diketahui sistem persamaan empat variabel:
+$23x+47y-3z=434$
+$47x-23y-4w=183$
+$19z+17w=91$
+dengan x, y, z, dan w adalah bilangan bulat positif.
+Tentukan nilai dari $(13x-14y)^{3}-(15z+16w)^{3}$
+% Kunci: -456190
+
+% === Soal 9 | Topik: lainnya | Sumber: OSN SMP 2006 | Tipe: fillinblank ===
+Seseorang mengendarai kendaraan bermotor sehingga diperoleh grafik bahan bakar yang digunakannya sebagai berikut.
+Mula-mula kendaraannya berisi 3 liter bahan bakar. Setelah dua jam perjalanan bahan bakarnya tersisa 1 liter,
+a. Jika dalam 1 liter dia bisa menempuh jarak sejauh 32 km, berapakah jarak yang ditempuhnya secara keseluruhan. Jelaskan mengapa Anda menjawab seperti itu?
+b. Sesudah dua jam perjalanan, apakah terjadi percepatan atau perlambatan? Jelaskan jawab Anda!
+c. Tentukan berapa kecepatan rata-rata kendaraan tersebut!
+
+% \begin{tikzpicture}[scale=0.8]
+%         \draw[->,thick] (0,0) -- (7.5,0) node[below] {Lama perjalanan dalam jam};
+%         \draw[->,thick] (0,0) -- (0,5) node[left,above] {Sisa Bahan Bakar};
+%         \draw[thick] (0,1.5) -- (2,0.5);
+%         \draw[thick] (2,0.5) -- (2,3.5);
+%         \draw[thick] (2,3.5) -- (6,0.5);
+%         \draw[dashed] (0,3.5) -- (2,3.5);
+%         \draw[dashed] (0,0.5) -- (6,0.5);
+%         \draw[dashed] (2,0) -- (2,0.5);
+%         \draw[dashed] (6,0) -- (6,0.5);
+%         \node[left] at (0,3.5) {7};
+%         \node[left] at (0,2.5) {5};
+%         \node[left] at (0,1.5) {3};
+%         \node[left] at (0,0.5) {1};
+%         \node[below] at (0,0) {0};
+%         \node[below] at (2,0) {2};
+%         \node[below] at (6,0) {6};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/9d01401d432b6b231b38161037656d7b.png
+% Kunci: a. 256 km, b. Percepatan, c. 42.67 km/jam
+
+% === Soal 10 | Topik: kombinatorika | Sumber: OSN SMP 2006 | Tipe: fillinblank ===
+Amir akan membuat lukisan dari lingkaran-lingkaran yang setiap lingkarannya diisi dengan bilangan. Lukisan lingkaran tersebut disusun mengikuti pola berikut.
+Dia membuat aturan bahwa empat lingkaran terbawah akan diisi dengan bilangan-bilangan positif kurang dari 10 yang dapat diambil dari angka-angka pada tanggal kelahirannya, yakni 2612 1961 tanpa berulang. Sementara itu, lingkaran-lingkaran di atasnya akan diisikan dengan bilangan-bilangan yang merupakan hasil kali dua bilangan pada lingkaran-lingkaran di bawahnya.
+a. Ada berapa carakah dia menempatkan bilangan-bilangan itu dari kiri ke kanan pada lingkaran-lingkaran terbawah agar diperoleh nilai terbesar pada lingkaran yang paling atas? Jelaskan!
+b. Pada kesempatan yang lain, dia berencana memasukkan semua angka pada tanggal kelahirannya tersebut sehingga jumlah lingkaran terbawah sekarang harus sebanyak 8 lingkaran. Dia tidak lagi memperhatikan berulang tidaknya bilangan-bilangan itu.
+i. Agar diperoleh nilai terkecil pada lingkaran yang paling atas, bagaimanakah bilangan-bilangan itu disusun?
+ii. Ada berapa susunan yang patut dipertimbangkan untuk menghasilkan nilai terkecil?
+
+% \begin{tikzpicture}[scale=0.8]
+%         \draw[thick] (0,0) circle (0.5); \draw[thick] (1.2,0) circle (0.5); \draw[thick] (2.4,0) circle (0.5); \draw[thick] (3.6,0) circle (0.5);
+%         \draw[thick] (0.6,1.0) circle (0.5); \draw[thick] (1.8,1.0) circle (0.5); \draw[thick] (3.0,1.0) circle (0.5);
+%         \draw[thick] (1.2,2.0) circle (0.5); \draw[thick] (2.4,2.0) circle (0.5);
+%         \draw[thick] (1.8,3.0) circle (0.5);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/e33af3761715eedb047860f31f36643b.png
+% Kunci: a. 4 cara, b. i. Angka terkecil diletakkan di tengah, ii. Tergantung kombinasi posisi 1 di tengah

@@ -1,0 +1,25 @@
+% === Soal 8 | Topik: teori-bilangan | Sumber: OSN SMP 2022 | Tipe: fillinblank ===
+Di suatu semesta alternatif (SA), bilangan ditulis dengan sistem yang berbeda dengan aturan yang selama ini digunakan di Indonesia. Berikut diberikan beberapa contoh hasil konversi bilangan di Indonesia ke sistem SA tersebut.
+\begin{table}[H]
+    
+    \begin{tabular}{|c|c|}
+        \hline
+        Indonesia & SA \\
+        \hline
+        1 & 1 \\
+        2 & 1.0 \\
+        3 & 1.1 \\
+        4 & 2.0 \\
+        5 & 2.1 \\
+        6 & 1.0.0 \\
+        7 & 1.0.1 \\
+        $\dots$ & $\dots$ \\
+        123 & 1.0.0.1.1 \\
+        1234 & 1.4.1.1.2.0 \\
+        12345 & 2.3.0.4.1.1.1 \\
+        1234567 & 3.3.4.6.4.0.1.0.1 \\
+        \hline
+    \end{tabular}
+\end{table}
+Jika $a(n!)$ adalah hasil konversi bilangan bulat $n! = n \times (n - 1) \times (n - 2) \times \dots \times 3 \times 2 \times 1$ ke sistem SA, maka tentukan bilangan bulat terkecil $n$ setelah $n = 1$ yang mengakibatkan banyak digit $n!$ lebih banyak dari banyaknya titik di $a(n!)$.
+% Kunci: 22

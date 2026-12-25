@@ -1,0 +1,85 @@
+% Judul  : Soal OSN tingkat Nasional Matematika SMP 2015
+% Bundle : SMP / OSN SMP
+% Set ID : soal-osn-tingkat-nasional-matematika-smp-iszv50
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SMP.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Sumber: OSN SMP 2015 | Tipe: fillinblank ===
+Tentukan bilangan bulat terbesar yang memiliki sifat-sifat berikut.
+(a) Setiap dua angka (digit) bersebelahan pada bilangan tersebut adalah prima.
+(b) Semua bilangan prima yang dimaksudkan pada butir (a) di atas adalah berbeda.
+[Bilangan 31737 dan 2973179 adalah dua contoh bilangan bulat yang memenuhi sifat (a) dan (b) di atas].
+% Kunci: 619737131179
+
+% === Soal 2 | Topik: aljabar | Sumber: OSN SMP 2015 | Tipe: fillinblank ===
+Tentukan semua bilangan bulat n sehingga nilai $\sqrt{50+\sqrt{n}}+\sqrt{50-\sqrt{n}}$ merupakan bilangan bulat.
+% Kunci: 196, 2016, 2500
+
+% === Soal 3 | Topik: kombinatorika | Sumber: OSN SMP 2015 | Tipe: fillinblank ===
+Gambar berikut menunjukkan jalur untuk membentuk rangkaian huruf-angka "OSN2015". Tentukan banyak jalur berbeda yang mungkin untuk membentuk rangkaian huruf-angka tersebut dengan mengikuti arah panah.
+
+% \begin{tikzpicture}[scale=0.85, every node/.style={draw, thick, minimum size=0.65cm, inner sep=1pt}]
+%     \tikzset{gelap/.style={fill=gray!60}}
+%     \node (O1) at (-0.75, 0) {O}; \node (O2) at (0.75, 0) {O};
+%     \node[gelap] (S1) at (-1.9, -1.3) {S}; \node[gelap] (S2) at (0, -1.3) {S}; \node[gelap] (S3) at (1.9, -1.3) {S};
+%     \node (N1) at (-2.85, -2.6) {N}; \node (N2) at (-0.95, -2.6) {N}; \node (N3) at (0.95, -2.6) {N}; \node (N4) at (2.85, -2.6) {N};
+%     \node[gelap] (D1) at (-1.9, -3.9) {2}; \node[gelap] (D2) at (0, -3.9) {2}; \node[gelap] (D3) at (1.9, -3.9) {2};
+%     \node (E1) at (-0.95, -5.2) {0}; \node (E2) at (0.95, -5.2) {0};
+%     \node (F1) at (-0.95, -6.5) {1}; \node (F2) at (0.95, -6.5) {1};
+%     \node[gelap] (G1) at (-1.9, -7.8) {5}; \node[gelap] (G2) at (0, -7.8) {5}; \node[gelap] (G3) at (1.9, -7.8) {5};
+% 
+%     \draw[->, thick] (O1) -- (S1); \draw[->, thick] (O1) -- (S2);
+%     \draw[->, thick] (O2) -- (S2); \draw[->, thick] (O2) -- (S3);
+%     \draw[->, thick] (S1) -- (N1); \draw[->, thick] (S1) -- (N2);
+%     \draw[->, thick] (S2) -- (N2); \draw[->, thick] (S2) -- (N3);
+%     \draw[->, thick] (S3) -- (N3); \draw[->, thick] (S3) -- (N4);
+%     \draw[->, thick] (N1) -- (D1);
+%     \draw[->, thick] (N2) -- (D1); \draw[->, thick] (N2) -- (D2);
+%     \draw[->, thick] (N3) -- (D2); \draw[->, thick] (N3) -- (D3);
+%     \draw[->, thick] (N4) -- (D3);
+%     \draw[->, thick] (D1) -- (E1);
+%     \draw[->, thick] (D2) -- (E1); \draw[->, thick] (D2) -- (E2);
+%     \draw[->, thick] (D3) -- (E2);
+%     \draw[->, thick] (E1) -- (F1);
+%     \draw[->, thick] (E2) -- (F1); \draw[->, thick] (E2) -- (F2);
+%     \draw[->, thick] (F1) -- (G1); \draw[->, thick] (F1) -- (G2);
+%     \draw[->, thick] (F2) -- (G2); \draw[->, thick] (F2) -- (G3);
+% \end{tikzpicture}
+% images: /uploads/diagrams/157bfb5b430eb9b2d43df1083209d1ab.png
+% Kunci: 60
+
+% === Soal 4 | Topik: geometri | Sumber: OSN SMP 2015 | Tipe: fillinblank ===
+Diberikan segitiga lancip ABC dengan L sebagai lingkaran luarnya. Dari titik A dibuat garis tinggi pada ruas garis BC sehingga memotong lingkaran L di titik X. Dengan cara serupa, dibuat garis tinggi dari titik B dan titik C sehingga memotong lingkaran L, berturut-turut di titik Y dan titik Z. Apakah panjang busur AY = panjang busur AZ?
+% Kunci: Ya
+
+% === Soal 5 | Topik: kombinatorika | Sumber: OSN SMP 2015 | Tipe: fillinblank ===
+Siswa kelas VII.3 dibagi menjadi lima kelompok: A, B, C, D, dan E. Setiap kelompok melakukan lima percobaan IPA selama lima minggu. Setiap minggu masing-masing kelompok melakukan satu percobaan yang berbeda dengan percobaan yang dilakukan oleh kelompok lain. Tentukan paling sedikit dua jadwal percobaan yang mungkin pada minggu kelima, berdasarkan informasi berikut.
+Pada minggu pertama, Kelompok D mengerjakan Percobaan 4.
+Pada minggu kedua, Kelompok C mengerjakan Percobaan 5.
+Pada minggu ketiga, Kelompok E mengerjakan Percobaan 5.
+Pada minggu keempat, Kelompok A mengerjakan Percobaan 4 dan Kelompok D mengerjakan Percobaan 2.
+
+\subsubsection*{Hari Kedua}
+\setcounter{enumi}{5}
+% Kunci: Jadwal 1: (3, 1, 4, 5, 2) dan Jadwal 2: (2, 1, 3, 5, 4)
+
+% === Soal 6 | Topik: teori-bilangan | Sumber: OSN SMP 2015 | Tipe: fillinblank ===
+Diketahui m dan n adalah dua bilangan positif yang berturut-turut terdiri dari empat angka (digit) dan tiga angka. Kedua bilangan tersebut memuat angka 4 dan angka 5. Bilangan 59 adalah faktor prima dari m. Sisa pembagian n oleh 38 adalah 1. Jika selisih m dan n tidak lebih dari pada 2015, tentukan semua pasangan bilangan (m, n) yang mungkin.
+% Kunci: (1475, 457), (1475, 495), (1534, 457), dan (1534, 495)
+
+% === Soal 7 | Topik: aljabar | Sumber: OSN SMP 2015 | Tipe: fillinblank ===
+Diketahui persamaan $ax^{2}+bx+c=0$ dengan $a>0$ mempunyai dua akar real yang berbeda dan persamaan $ac^{2}x^{4}+2acdx^{3}+(bc+ad^{2})x^{2}+bdx+c=0$ tidak mempunyai akar real. Apakah $ad^{4}+2ad^{2}<4bc+16c^{3}?$
+% Kunci: Terbukti
+
+% === Soal 8 | Topik: kombinatorika | Sumber: OSN SMP 2015 | Tipe: fillinblank ===
+Suatu kompetisi bola basket diikuti oleh 6 tim. Setiap tim membawa satu bendera tim yang dipasang pada tiang yang terdapat di pinggir lapangan pertandingan. Terdapat empat lokasi dan setiap lokasi memiliki lima tiang berjajar. Pasangan bendera di setiap lokasi dimulai dari tiang paling kanan secara berurutan. Jika tidak semua tiang di setiap lokasi harus dipasang bendera, tentukan banyak susunan bendera yang mungkin.
+% Kunci: 57600
+
+% === Soal 9 | Topik: geometri | Sumber: OSN SMP 2015 | Tipe: fillinblank ===
+Diketahui dua lingkaran $L_{1}$ dan $L_{2}$ berturut-turut berpusat di M dan N. Jari-jari lingkaran $L_{1}$ dan $L_{2}$ berturut-turut adalah 5 satuan panjang dan 6 satuan panjang. Lingkaran $L_{1}$ melalui titik N dan berpotongan dengan lingkaran $L_{2}$ di titik P dan di titik Q. Titik U terletak pada lingkaran $L_{2}$ sehingga ruas garis PU adalah suatu diameter lingkaran $L_{2}$. Titik T terletak pada perpanjangan ruas garis PQ sehingga luas segiempat QTUN adalah $\frac{792}{25}$ satuan luas. Tentukan panjang QT.
+% Kunci: 4
+
+% === Soal 10 | Topik: aljabar | Sumber: OSN SMP 2015 | Tipe: fillinblank ===
+Sebuah bola es memiliki volume awal $V_{0}.$ Setelah n detik ( bilangan asli), volume bola es menjadi $V_{n}$ dan luas permukaannya adalah $L_{n}$. Bola es mencair dengan perubahan volume per detik sebanding dengan luas permukaannya, yaitu $V_{n}-V_{n+1}=a~L_{n},$ untuk setiap n, dengan a adalah suatu konstanta positif. Selain itu, diketahui bahwa perbandingan antara perubahan volume dan perubahan jari-jari per detik sebanding dengan luas permukaannya, yaitu $\frac{V_{n}-V_{n+1}}{R_{n}-R_{n+1}}=k~L_{n}$ dengan k adalah suatu konstanta positif. Jika $V_{1}=\frac{27}{64}V_{0}$ dan bola es mencair keseluruhannya tepat pada saat h detik, tentukan nilai h.
+% Kunci: 4
