@@ -2,12 +2,15 @@
 
 | What | Where |
 | --- | --- |
-| Name, small line under it, slogan in the footer, idea on the front page | `title`, `subtitle`, `tagline`, `filosofi` at the top of `site.yml` |
+| Name, small line under it, claim, slogan in the footer, idea on the front page | `title`, `subtitle`, `klaim`, `tagline`, `filosofi` at the top of `site.yml` |
 | Logo: header, footer, browser tab | `src/assets/img/logo.svg` |
 | Logo on a phone's home screen (PNG, 180 × 180) | `src/assets/img/logo-180.png` |
 | Logo on certificates | `TURUN` and `NAIK` in `src/assets/js/sertifikat.js` |
 | Large logo on the cover of printed papers | `sampul()` in `scripts/lib/cetak-templates.js` |
 | Logo in the templates for teaching material | run `python3 templates/buat/buat.py` after changing `logo.svg` (`templates/README.md`) |
+| Picture of a shared link (1200 × 630) | `src/assets/img/kartu.png` |
+| Logo on certificates | `TURUN`, `NAIK` and `TITIK` in `src/assets/js/sertifikat.js` |
+| Logo on printed papers (still the first drawing) | `src/assets/img/logo-cetak.svg`, and large on the cover: `sampul()` in `scripts/lib/cetak-templates.js` |
 | Colors | the tokens in `body.situs { ... }` in `src/assets/css/site.css` |
 
 The book titles are separate: `cover` in `site.yml` and the `book.yml` of each book.
@@ -20,12 +23,19 @@ After a new name, also change the sender name in Brevo and the mail texts in Sup
 **NexStep**: a proof goes from one premise to the next, and so does learning. Write it in one word with a
 capital N and S. The brand line is *Setiap langkah ada alasannya*.
 
-The logo is the graphs of two functions that cross. Together they are the *x* of formulas; the rising
-yellow curve is the next step. Thick lines, straight ends, no outlines, shadows or gradients inside it.
+The logo is the graphs of two functions that cross. Together they are the *x* of formulas, drawn like a
+printed x: the falling stroke is broad and tapers to points, the rising one is thin. The rising yellow
+curve ends in a point of the graph: the next step. No outlines, shadows or gradients inside it.
 In the name the x is the bold math x of TeX, blue on light and yellow on dark (`namaMerek()` in
 `scripts/lib/kerangka.js`); the other letters are Plus Jakarta Sans. The front page shows the logo once more
 as a figure of a paper, with axes and the letters of TeX (`GRAFIK` in `scripts/lib/platform-templates.js`).
 In running text the name is plain: NexStep.
+
+**The archive.** The site presents itself as the first and largest web archive of olympiad mathematics in
+Indonesia. The sentence is written once, `klaim` in `site.yml`, and shows as the headline of the front page,
+in the footer, in search results and on shared links; without it the old headline comes back. It is a claim
+of the owner, so keep proof of it (a dated comparison with other sites). Numbers beside it (problems, papers,
+competitions, years) are always counted from the bank while building; never write them by hand.
 
 The site looks like the exercise book of someone who trains for an olympiad: squared paper, ballpoint
 blue (`--biru`) for everything you can press, highlighter yellow (`--kuning`) for what deserves

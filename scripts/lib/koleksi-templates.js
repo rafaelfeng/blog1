@@ -7,7 +7,7 @@
 const { escapeHtml } = require('./tex');
 const e = (x) => escapeHtml(x === undefined || x === null ? '' : String(x));
 const { layout } = require('./templates');
-const { ajakKelas } = require('./kerangka');
+const { ajakKelas, klaim } = require('./kerangka');
 const Logos = require('./logos');
 const Bank = require('./bank');
 const { tabs } = require('./bank-paket');
@@ -103,7 +103,7 @@ function collectionPage({ site, kol, list, reg, items }) {
     ${ajakKelas(site, rel, 'Bahas soalnya bersama pengajar', 'Kelas olimpiade memakai soal dari koleksi ini, lengkap dengan tugas dan kuisnya.')}
     <script src="${rel}assets/js/koleksi.js"></script>
     <script src="${rel}assets/js/jejak.js"></script>`;
-  return layout({ site, rel, title: 'Koleksi kontes', nav: 'koleksi', bodyClass: 'tool-page bank-page koleksi-page clean', body });
+  return layout({ site, rel, title: 'Koleksi kontes', ket: `${site.klaim ? `${klaim(site)}. ` : ''}${fmt(items.length)} soal dari ${list.length} kompetisi, menurut jenjang, tahun, dan babak.`, nav: 'koleksi', bodyClass: 'tool-page bank-page koleksi-page clean', body });
 }
 
 // what a competition asks: share of every field, each a link to those problems
