@@ -8,18 +8,16 @@
 %   jenjang: SD
 %   peserta: individu
 %   nomor: '8'
-%   negara: International
+%   negara: Internasional
 %   bidang: ge
 %   atribusi: EMIC 2021 SD
 %   asal: masuk/2026-12-24-emic-2021-sd-individu-n94v/EMIC_2021_Individual_Contest.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: 15 (computed; the answer key file in the source folder is empty)
 % asli: content/bank/masuk/2026-12-24-emic-2021-sd-individu-n94v/asli/emic-2021-sd-individu-8.txt
 % ---
 \begin{problem}
-In the diagram below, $WXYZ$ is a rectangle where point $R$ is on $XY$ such that $XR=RY=7$ cm and point $B$ is on $YZ$ such that $YB=4$ cm and $BZ=2$ cm. If point $O$ is the intersection of $RB$ and $YW$, then what is the area, in $\text{cm}^2$, of triangle $ROW$?
+Pada diagram di bawah, $WXYZ$ adalah persegi panjang dengan titik $R$ pada $XY$ sedemikian sehingga $XR=RY=7$ cm dan titik $B$ pada $YZ$ sedemikian sehingga $YB=4$ cm dan $BZ=2$ cm. Jika titik $O$ adalah perpotongan $RB$ dan $YW$, berapa luas, dalam $\text{cm}^2$, segitiga $ROW$?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.5]
@@ -46,3 +44,32 @@ In the diagram below, $WXYZ$ is a rectangle where point $R$ is on $XY$ such that
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In the diagram below, $WXYZ$ is a rectangle where point $R$ is on $XY$ such that $XR=RY=7$ cm and point $B$ is on $YZ$ such that $YB=4$ cm and $BZ=2$ cm. If point $O$ is the intersection of $RB$ and $YW$, then what is the area, in $\text{cm}^2$, of triangle $ROW$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+ \coordinate (W) at (0,0);
+ \coordinate (Z) at (14,0);
+ \coordinate (Y) at (14,6);
+ \coordinate (X) at (0,6);
+ \coordinate (R) at (7,6);
+ \coordinate (B) at (14,2);
+ \coordinate (O) at (10,4.286);
+ \draw (W) -- (X) -- (Y) -- (Z) -- cycle;
+ \draw (R) -- (B) (Y) -- (W) (R) -- (W);
+ \node[above left] at (X) {$X$};
+ \node[above right] at (Y) {$Y$};
+ \node[below right] at (Z) {$Z$};
+ \node[below left] at (W) {$W$};
+ \node[above] at (R) {$R$};
+ \node[right] at (B) {$B$};
+ \node[below] at (O) {$O$};
+ \node[above] at (3.5,6) {\small 7 cm};
+ \node[above] at (10.5,6) {\small 7 cm};
+ \node[right] at (14,4) {\small 4 cm};
+ \node[right] at (14,1) {\small 2 cm};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

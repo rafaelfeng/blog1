@@ -1,0 +1,34 @@
+% ---
+% id: osn-p-smp-2010-provinsi-9
+% status: tinjau
+% sumber:
+%   label: OSN-P SMP 2010 Provinsi/9
+%   kompetisi: OSN-P SMP
+%   tahun: 2010
+%   jenjang: SMP
+%   babak: Provinsi
+%   nomor: '9'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN-P SMP 2010
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Provinsi_Matematika_SMP_2010.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: y = \frac{5x}{8}
+% ---
+\begin{problem}
+Dipunyai persegi ABCD dengan luas $x^2$, titik P terletak dalam persegi seperti tampak pada gambar dengan jarak $PA=PB=PM$. Jika jarak tersebut dinyatakan dengan $y$, maka nyatakan $y$ dalam $x$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+ \draw[thick] (0,0) node[below left] {$A$} -- (3,0) node[below right] {$B$} -- (3,3) node[above right] {$C$} -- (0,3) node[above left] {$D$} -- cycle;
+ \coordinate (M) at (1.5, 3);
+ \coordinate (P) at (1.5, 1.125);
+ \fill (M) circle (2pt) node[above] {$M$};
+ \fill (P) circle (2pt) node[below right] {$P$};
+ \draw (1.3,3) -- (1.3,2.8) -- (1.5,2.8);
+ \draw (0,0) -- (P) node[midway, above left] {$y$};
+ \draw (3,0) -- (P) node[midway, above right] {$y$};
+ \draw (M) -- (P) node[midway, left] {$y$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

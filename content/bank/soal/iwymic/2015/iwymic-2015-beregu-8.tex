@@ -7,7 +7,7 @@
 %   tahun: 2015
 %   peserta: beregu
 %   nomor: '8'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2015
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2015-beregu-9lib/gemini-code-1797811665676.txt
@@ -15,7 +15,7 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2015-beregu-9lib/asli/iwymic-2015-beregu-8.txt
 % ---
 \begin{problem}
-$M$ is a point on the side $AB$ of a parallelogram $ABCD$ such that $AM:MB=4:3$. $DM$ and $CM$ are perpendicular respectively to $AC$ and $BD$. If $BC=5\text{ cm}$, find the area, in $\text{cm}^2$, of $ABCD$.
+$M$ adalah titik pada sisi $AB$ dari jajar genjang $ABCD$ sehingga $AM:MB=4:3$. $DM$ dan $CM$ berturut-turut tegak lurus terhadap $AC$ dan $BD$. Jika $BC=5\text{ cm}$, tentukan luas, dalam $\text{cm}^2$, dari $ABCD$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.65]
@@ -36,3 +36,26 @@ $M$ is a point on the side $AB$ of a parallelogram $ABCD$ such that $AM:MB=4:3$.
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+$M$ is a point on the side $AB$ of a parallelogram $ABCD$ such that $AM:MB=4:3$. $DM$ and $CM$ are perpendicular respectively to $AC$ and $BD$. If $BC=5\text{ cm}$, find the area, in $\text{cm}^2$, of $ABCD$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (7,0);
+ \coordinate (M) at (4,0);
+ \coordinate (D) at (1,4.899);
+ \coordinate (C) at (8,4.899);
+
+ \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw[thick] (A) -- (C) (B) -- (D) (D) -- (M) (C) -- (M);
+
+ \node[below left] at (A) {$A$};
+ \node[below right] at (B) {$B$};
+ \node[above right] at (C) {$C$};
+ \node[above left] at (D) {$D$};
+ \node[below] at (M) {$M$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

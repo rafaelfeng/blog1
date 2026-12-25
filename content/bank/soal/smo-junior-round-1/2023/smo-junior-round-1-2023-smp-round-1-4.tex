@@ -13,13 +13,11 @@
 %   atribusi: SMO Junior Round 1 2023 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2023-smp-round-1-gll1/SMO_2023_Junior_Section_(Round_1).txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: C
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2023-smp-round-1-gll1/asli/smo-junior-round-1-2023-smp-round-1-4.txt
 % ---
 \begin{problem}
-The following diagram shows two semicircles whose diameters lie on the same line. AB is a chord of the larger semicircle that is tangent to the smaller semicircle at the point C and is parallel to the diameter DE of the larger semicircle. If $|AB| = 16$ cm, what is the area of the shaded region in cm$^2$?
+Diagram berikut menunjukkan dua setengah lingkaran yang diameter-diameternya terletak pada garis yang sama. AB adalah tali busur dari setengah lingkaran besar yang menyinggung setengah lingkaran kecil di titik C dan sejajar dengan diameter DE dari setengah lingkaran besar. Jika $|AB| = 16$ cm, berapakah luas daerah yang diarsir dalam cm$^2$?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
@@ -39,3 +37,25 @@ The following diagram shows two semicircles whose diameters lie on the same line
 
 \choices{$8\pi$}{$16\pi$}{$32\pi$}{$48\pi$}{$64\pi$}
 \end{problem}
+
+\begin{problem-en}
+The following diagram shows two semicircles whose diameters lie on the same line. AB is a chord of the larger semicircle that is tangent to the smaller semicircle at the point C and is parallel to the diameter DE of the larger semicircle. If $|AB| = 16$ cm, what is the area of the shaded region in cm$^2$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\fill[gray!40] (4,0) arc (0:180:4) -- (-4,0) -- cycle;
+\fill[white] (1.4,0) arc (0:180:2.2) -- (-3,0) -- cycle;
+\draw[thick] (4,0) arc (0:180:4) -- (-4,0);
+\draw[thick] (-4,0) -- (4,0);
+\draw[thick] (1.4,0) arc (0:180:2.2);
+\draw[thick] (-3.35,2.2) -- (3.35,2.2);
+\fill (-3.35,2.2) circle (2pt) node[left] {\small A};
+\fill (3.35,2.2) circle (2pt) node[right] {\small B};
+\fill (-0.8,2.2) circle (2pt) node[above] {\small C};
+\node[below] at (-4,0) {\small D};
+\node[below] at (4,0) {\small E};
+\end{tikzpicture}
+\end{center}
+
+\choices{$8\pi$}{$16\pi$}{$32\pi$}{$48\pi$}{$64\pi$}
+\end{problem-en}

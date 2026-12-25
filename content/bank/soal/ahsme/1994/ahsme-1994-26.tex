@@ -29,3 +29,18 @@ Poligon beraturan $m$ sisi dilingkupi tepat (tanpa tumpuk, tanpa celah) oleh $m$
 
 \choices{$5$}{$6$}{$14$}{$20$}{$26$}
 \end{problem}
+
+\begin{problem-en}
+A regular polygon of $m$ sides is exactly enclosed (no overlaps, no gaps) by $m$ regular polygons of $n$ sides each. (Shown here for $m=4, n=8$.) If $m=10$, what is the value of $n$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[line width=0.8pt] (0,0) rectangle (1,1);
+\foreach \sx/\sy in {0/0, 1.7071/-1.7071, 0/-3.4142, -1.7071/-1.7071} {
+ \draw[line width=0.8pt, shift={(\sx,\sy)}] (0,1)--(1,1)--(1.7071,1.7071)--(1.7071,2.7071)--(1,3.4142)--(0,3.4142)--(-0.7071,2.7071)--(-0.7071,1.7071)--cycle;
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$5$}{$6$}{$14$}{$20$}{$26$}
+\end{problem-en}

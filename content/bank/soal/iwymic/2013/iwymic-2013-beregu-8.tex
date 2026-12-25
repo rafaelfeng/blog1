@@ -7,7 +7,7 @@
 %   tahun: 2013
 %   peserta: beregu
 %   nomor: '8'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2013
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2013-beregu-7ans/gemini-code-1797811869956.txt
@@ -15,5 +15,33 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2013-beregu-7ans/asli/iwymic-2013-beregu-8.txt
 % ---
 \begin{problem}
-A two-player game starts with a marker on each square of a $100\times 100$ board. In each move, the player whose turn it is must remove a positive number of markers. They must come from squares forming a rectangular region which may not include any vacant square. The player who removes the last marker loses.  Which player has a winning strategy, the one who moves first or the one who moves second?
+Sebuah permainan dua pemain dimulai dengan sebuah penanda pada setiap kotak dari papan $100\times100$. Pada setiap langkah, pemain yang mendapat giliran harus mengambil sejumlah penanda yang positif. Penanda-penanda tersebut harus berasal dari kotak-kotak yang membentuk daerah persegi panjang yang tidak boleh mencakup kotak kosong mana pun. Pemain yang mengambil penanda terakhir kalah. Sebuah contoh permainan pada papan $4\times4$ ditunjukkan pada gambar di bawah ini, di mana pemain pertama kalah. Pemain mana yang memiliki strategi kemenangan, yang bergerak pertama atau yang bergerak kedua?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.4]
+ \foreach \sh/\cells in {0/{0/3,0/2,0/1,1/1,2/1,3/1,0/0,1/0,2/0,3/0}, 5.5/{0/3,0/2,3/1,3/0}, 11/{3/1,3/0}, 16.5/{3/1}} {
+ \begin{scope}[xshift=\sh cm]
+ \draw (0,0) grid (4,4);
+ \foreach \x/\y in \cells { \fill (\x+0.5,\y+0.5) circle (0.32); }
+ \end{scope}
+ }
+ \foreach \x in {4.75,10.25,15.75} { \draw[->, thick] (\x-0.35,2) -- (\x+0.35,2); }
+\end{tikzpicture}
+\end{center}
 \end{problem}
+
+\begin{problem-en}
+A two-player game starts with a marker on each square of a $100\times100$ board. In each move, the player whose turn it is must remove a positive number of markers. They must come from squares forming a rectangular region which may not include any vacant square. The player who removes the last marker loses. A sample game on a $4\times4$ board is shown in the diagram below, where the first player loses. Which player has a winning strategy, the one who moves first or the one who moves second?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.4]
+ \foreach \sh/\cells in {0/{0/3,0/2,0/1,1/1,2/1,3/1,0/0,1/0,2/0,3/0}, 5.5/{0/3,0/2,3/1,3/0}, 11/{3/1,3/0}, 16.5/{3/1}} {
+ \begin{scope}[xshift=\sh cm]
+ \draw (0,0) grid (4,4);
+ \foreach \x/\y in \cells { \fill (\x+0.5,\y+0.5) circle (0.32); }
+ \end{scope}
+ }
+ \foreach \x in {4.75,10.25,15.75} { \draw[->, thick] (\x-0.35,2) -- (\x+0.35,2); }
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

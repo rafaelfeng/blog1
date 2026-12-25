@@ -1,0 +1,71 @@
+% ---
+% id: amc-8-2000-15
+% status: tinjau
+% sumber:
+%   label: AMC 8 2000/15
+%   kompetisi: AMC 8
+%   tahun: 2000
+%   nomor: '15'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_8_Problems/Problem_15
+%   atribusi: AMC 8 2000
+%   asal: Archive 3.zip (AMC_8_2000.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Segitiga $ABC$, $ADE$, dan $EFG$ semuanya sama sisi. Titik $D$ dan $G$ berturut-turut adalah titik tengah dari $\overline{AC}$ dan $\overline{AE}$. Jika $AB = 4$, berapakah keliling bangun $ABCDEFG$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (A) at (4,0);
+\coordinate (B) at (0,0);
+\coordinate (C) at (2,{2*sqrt(3)});
+\coordinate (D) at (3,{sqrt(3)});
+\coordinate (E) at (5,{sqrt(3)});
+\coordinate (F) at (5.5,{sqrt(3)/2});
+\coordinate (G) at (4.5,{sqrt(3)/2});
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw[thick] (D)--(E)--(A);
+\draw[thick] (E)--(F)--(G);
+\node[below] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[above] at (C) {$C$};
+\node[above right] at (D) {$D$};
+\node[above right] at (E) {$E$};
+\node[below right] at (F) {$F$};
+\node[below right] at (G) {$G$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$12$}{$13$}{$15$}{$18$}{$21$}
+\end{problem}
+
+\begin{problem-en}
+Triangles $ABC$, $ADE$, and $EFG$ are all equilateral. Points $D$ and $G$ are midpoints of $\overline{AC}$ and $\overline{AE}$, respectively. If $AB = 4$, what is the perimeter of figure $ABCDEFG$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (A) at (4,0);
+\coordinate (B) at (0,0);
+\coordinate (C) at (2,{2*sqrt(3)});
+\coordinate (D) at (3,{sqrt(3)});
+\coordinate (E) at (5,{sqrt(3)});
+\coordinate (F) at (5.5,{sqrt(3)/2});
+\coordinate (G) at (4.5,{sqrt(3)/2});
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw[thick] (D)--(E)--(A);
+\draw[thick] (E)--(F)--(G);
+\node[below] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[above] at (C) {$C$};
+\node[above right] at (D) {$D$};
+\node[above right] at (E) {$E$};
+\node[below right] at (F) {$F$};
+\node[below right] at (G) {$G$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$12$}{$13$}{$15$}{$18$}{$21$}
+\end{problem-en}

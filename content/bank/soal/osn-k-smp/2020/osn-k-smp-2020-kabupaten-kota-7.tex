@@ -1,0 +1,48 @@
+% ---
+% id: osn-k-smp-2020-kabupaten-kota-7
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2020 Kabupaten/Kota/7
+%   kompetisi: OSN-K SMP
+%   tahun: 2020
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '7'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN-K SMP 2020
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2020.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: D
+% ---
+\begin{problem}
+Perhatikan bangun setengah lingkaran berikut.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (3,0);
+ \coordinate (C) at (0,3);
+ \coordinate (E) at (0,{2+sqrt(2)/2});
+ \coordinate (F) at ({2-sqrt(2)/2},0);
+ \coordinate (D) at ({2-sqrt(2)/2},{2+sqrt(2)/2});
+ \fill[gray!40] (E) -- (D) arc (64.47:90:3) -- cycle;
+ \fill[gray!40] (D) arc (64.47:0:3) -- (F) -- cycle;
+ \draw[thick] (A) -- (B);
+ \draw[thick] (A) -- (C);
+ \draw[thick] (C) arc (90:0:3);
+ \draw[thick] (E) -- (D) -- (F);
+ \draw (0.25,0) -- (0.25,0.25) -- (0,0.25);
+ \node[below left] at (A) {$A$};
+ \node[right] at (B) {$B$};
+ \node[above] at (C) {$C$};
+ \node[left] at (E) {$E$};
+ \node[below] at (F) {$F$};
+ \node[above right] at (D) {$D$};
+\end{tikzpicture}
+\end{center}
+
+Jika $CA = 6\text{ cm}$ dan $ED + DF = 8\text{ cm}$, maka keliling bangun yang diarsir adalah....
+
+\choices{$\pi + 36$}{$6\pi + 12$}{$3\pi + 36$}{$3\pi + 12$}
+\end{problem}

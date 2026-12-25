@@ -1,0 +1,62 @@
+% ---
+% id: amc-10-2008-a-21
+% status: tinjau
+% sumber:
+%   label: AMC 10 2008 A/21
+%   kompetisi: AMC 10
+%   tahun: 2008
+%   babak: A
+%   nomor: '21'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2008_AMC_10A_Problems/Problem_21
+%   atribusi: AMC 10 2008 A
+%   asal: Archive 3.zip (AMC_10A_2008.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: A
+% ---
+\begin{problem}
+Sebuah kubus dengan panjang sisi $1$ diiris oleh bidang yang melalui dua titik sudut yang berhadapan secara diagonal $A$ dan $C$ serta titik-titik tengah $B$ dan $D$ dari dua rusuk berhadapan yang tidak memuat $A$ atau $C$, seperti ditunjukkan. Berapakah luas segiempat $ABCD$?
+
+\begin{center}
+\begin{tikzpicture}[scale=3,line width=0.7pt]
+\coordinate (O) at (0,0);
+\coordinate (A) at (0.177,0.177);
+\coordinate (C) at (1,1);
+\coordinate (D) at (1.177,0.677);
+\coordinate (B) at (0,0.5);
+\draw[dash pattern=on 4pt off 4pt] (A) -- (O) -- (0,1) -- (O) -- (1,0);
+\draw (0.177,1.177) -- (0,1) -- (C) -- (1.177,1.177) -- (0.177,1.177) -- (A) -- (1.177,0.177) -- (1.177,1.177);
+\draw (1.177,0.177) -- (1,0) -- (C);
+\fill (A) circle (1.2pt) node[below left] {$A$};
+\fill (C) circle (1.2pt) node[above right] {$C$};
+\fill (D) circle (1.2pt) node[below right] {$D$};
+\fill (B) circle (1.2pt) node[above left] {$B$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{\sqrt{6}}{2}$}{$\frac{5}{4}$}{$\sqrt{2}$}{$\frac{5}{8}$}{$\frac{3}{4}$}
+\end{problem}
+
+\begin{problem-en}
+A cube with side length $1$ is sliced by a plane that passes through two diagonally opposite vertices $A$ and $C$ and the midpoints $B$ and $D$ of two opposite edges not containing $A$ or $C$, as shown. What is the area of quadrilateral $ABCD$?
+
+\begin{center}
+\begin{tikzpicture}[scale=3,line width=0.7pt]
+\coordinate (O) at (0,0);
+\coordinate (A) at (0.177,0.177);
+\coordinate (C) at (1,1);
+\coordinate (D) at (1.177,0.677);
+\coordinate (B) at (0,0.5);
+\draw[dash pattern=on 4pt off 4pt] (A) -- (O) -- (0,1) -- (O) -- (1,0);
+\draw (0.177,1.177) -- (0,1) -- (C) -- (1.177,1.177) -- (0.177,1.177) -- (A) -- (1.177,0.177) -- (1.177,1.177);
+\draw (1.177,0.177) -- (1,0) -- (C);
+\fill (A) circle (1.2pt) node[below left] {$A$};
+\fill (C) circle (1.2pt) node[above right] {$C$};
+\fill (D) circle (1.2pt) node[below right] {$D$};
+\fill (B) circle (1.2pt) node[above left] {$B$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{\sqrt{6}}{2}$}{$\frac{5}{4}$}{$\sqrt{2}$}{$\frac{5}{8}$}{$\frac{3}{4}$}
+\end{problem-en}

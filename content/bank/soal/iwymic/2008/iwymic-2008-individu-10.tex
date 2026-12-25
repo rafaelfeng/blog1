@@ -7,7 +7,7 @@
 %   tahun: 2008
 %   peserta: individu
 %   nomor: '10'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2008
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2008-individu-fwjd/gemini-code-1797808910484.txt
@@ -15,7 +15,7 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2008-individu-fwjd/asli/iwymic-2008-individu-10.txt
 % ---
 \begin{problem}
-Two vertical mirrors facing each other form a $30^\circ$ angle. A horizontal light beam from source $S$ parallel to the mirror $WV$ strikes the mirror $UV$ at $A$, reflects to strike the mirror $WV$ at $B$, and reflects to strike the mirror $UV$ at $C$. After that, it goes back to $S$. If $SA=AV=1$, what is the total distance covered by the light beam?
+Dua cermin vertikal yang saling berhadapan membentuk sudut $30^\circ$. Seberkas cahaya horizontal dari sumber $S$ yang sejajar dengan cermin $WV$ mengenai cermin $UV$ di $A$, dipantulkan mengenai cermin $WV$ di $B$, dan dipantulkan mengenai cermin $UV$ di $C$. Setelah itu, berkas kembali ke $S$. Jika $SA=AV=1$, berapakah jarak total yang ditempuh oleh berkas cahaya?
 
 \begin{center}
 \begin{tikzpicture}[scale=1.05]
@@ -40,3 +40,30 @@ Two vertical mirrors facing each other form a $30^\circ$ angle. A horizontal lig
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+Two vertical mirrors facing each other form a $30^\circ$ angle. A horizontal light beam from source $S$ parallel to the mirror $WV$ strikes the mirror $UV$ at $A$, reflects to strike the mirror $WV$ at $B$, and reflects to strike the mirror $UV$ at $C$. After that, it goes back to $S$. If $SA=AV=1$, what is the total distance covered by the light beam?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+ \coordinate (S) at (-5.225,1.400);
+ \coordinate (U) at (-3.274,1.890);
+ \coordinate (A) at (-2.425,1.400);
+ \coordinate (C) at (-1.212,0.700);
+ \coordinate (V) at (0.000,0.000);
+ \coordinate (W) at (-4.900,0.000);
+ \coordinate (B) at (-1.617,0.000);
+
+ \draw[very thick] (U) -- (V) -- (W);
+ \draw[thick] (S) -- (A) -- (B) -- (C);
+
+ \node[left] at (S) {$S$};
+ \node[above left] at (U) {$U$};
+ \node[above right] at (A) {$A$};
+ \node[above right] at (C) {$C$};
+ \node[left] at (W) {$W$};
+ \node[below] at (B) {$B$};
+ \node[right] at (V) {$V$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

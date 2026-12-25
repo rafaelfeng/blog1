@@ -30,3 +30,19 @@ Sisi-sisi bersebelahan dari dekagon yang ditunjukkan bertemu pada sudut siku-sik
 
 \choices{$22$}{$32$}{$34$}{$44$}{$50$}
 \end{problem}
+
+\begin{problem-en}
+The adjacent sides of the decagon shown meet at right angles. What is its perimeter?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\foreach \p in {(0,0),(12,0),(12,1),(9,1),(9,7),(7,7),(7,10),(3,10),(3,8),(0,8)} { \fill \p circle (2pt); }
+\draw[thick] (0,0)--(12,0)--(12,1)--(9,1)--(9,7)--(7,7)--(7,10)--(3,10)--(3,8)--(0,8)--cycle;
+\node[left] at (0,4) {$8$};
+\node[left] at (3,9) {$2$};
+\node[below] at (6,0) {$12$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$22$}{$32$}{$34$}{$44$}{$50$}
+\end{problem-en}

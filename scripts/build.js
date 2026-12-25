@@ -45,6 +45,7 @@ const versi = require('./lib/versi');
 const Bot = require('./lib/bot');
 const Galat = require('./lib/galat-templates');
 const AlatKerja = require('./lib/alat-kerja');
+const Kerangka = require('./lib/kerangka');
 const lamaranTpl = require('./lib/lamaran-templates');
 const Daftar = require('../src/assets/js/daftar');
 
@@ -317,6 +318,12 @@ async function loadBooks(keys, site) {
 // Problem database (content/bank/, see scripts/lib/bank.js)
 // ---------------------------------------------------------------------------
 
+// The short answer is a formula ("2\\sqrt3") unless it has its own $...$ or is made of words ("40 menit").
+function answerTex(jawaban) {
+  const t = String(jawaban).trim();
+  return /\$/.test(t) || (/[A-Za-z]{3,}/.test(t) && !/[\\^_]/.test(t)) ? t : `$${t}$`;
+}
+
 // Every problem of the database with rendered HTML. Only status "terbit" is published;
 // the editor's list (editor/bank/index.json) has all of them, without any text.
 async function loadBank(ck) {
@@ -338,7 +345,7 @@ async function loadBank(ck) {
       p.hintsHtml = p.hints.map((h) => tex.renderBlocks(tex.stripComments(h), ctx));
       ctx.noIndex = true;
       let sol = '';
-      if (p.meta.jawaban !== undefined && p.meta.jawaban !== null && String(p.meta.jawaban).trim()) sol += `<div class="kunci"><span class="kunci-label">Jawaban:</span> ${tex.renderInline(/\$/.test(String(p.meta.jawaban)) ? String(p.meta.jawaban).trim() : `$${String(p.meta.jawaban).trim()}$`, ctx)}</div>`;
+      if (p.meta.jawaban !== undefined && p.meta.jawaban !== null && String(p.meta.jawaban).trim()) sol += `<div class="kunci"><span class="kunci-label">Jawaban:</span> ${tex.renderInline(answerTex(p.meta.jawaban), ctx)}</div>`;
       if (p.solution.trim()) sol += `<div class="penyelesaian"><span class="pen-label">Penyelesaian.</span> ${tex.renderBlocks(tex.stripComments(p.solution), ctx)}</div>`;
       p.pageId = `bank-${p.meta.id}`;
       p.solutionEnc = sol ? await cry.encryptText(ck, sol, p.pageId) : {};
@@ -452,7 +459,7 @@ function writeBank(site, bank, books) {
   fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify(all.map((p) => ({
     id: p.meta.id, file: p.file, status: p.status, label: p.meta.sumber.label, topik: p.klas.topik, bidang: p.klas.bidang,
     tingkat: p.klas.tingkat, kompetisi: p.klas.kompetisi, tahun: p.klas.tahun, negara: p.klas.negara, edited: p.klas.edited,
-    babak: (p.meta.sumber || {}).babak || '', peserta: (p.meta.sumber || {}).peserta || '', nomor: (p.meta.sumber || {}).nomor || '', jenjang: p.klas.jenjang || '',
+    babak: (p.meta.sumber || {}).babak || '', peserta: (p.meta.sumber || {}).peserta || '', nomor: (p.meta.sumber || {}).nomor || '', jenjang: p.klas.jenjang || '', dua: (p.english || '').trim() ? true : undefined,
   }))));
   fs.writeFileSync(path.join(dir, 'aturan.json'), JSON.stringify({ tax: rules.tax, reg: rules.reg, logo: Logos.all() }));
   // daily and weekly problem (content/bank/harian.yml, picked by scripts/harian.js)
@@ -639,6 +646,7 @@ async function main() {
   // the menus of people who work here, before the first page is written: its name carries its hash
   if (site.server) fs.writeFileSync(path.join(DIST, 'assets', 'js', 'alat-kerja.js'), AlatKerja.isi(site));
   else fs.rmSync(path.join(DIST, 'assets', 'js', 'alat-kerja.js'));
+  fs.writeFileSync(path.join(DIST, 'assets', 'js', Kerangka.BERKAS_SOAL), Kerangka.skripSoal(site)); // header and footer of the bank pages
   const katexDist = path.join(path.dirname(require.resolve('katex/package.json')), 'dist');
   fs.mkdirSync(path.join(DIST, 'assets', 'katex'), { recursive: true });
   fs.copyFileSync(path.join(katexDist, 'katex.min.css'), path.join(DIST, 'assets', 'katex', 'katex.min.css'));

@@ -1,0 +1,63 @@
+% ---
+% id: amc-8-2026-13
+% status: tinjau
+% sumber:
+%   label: AMC 8 2026/13
+%   kompetisi: AMC 8
+%   tahun: 2026
+%   nomor: '13'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2026_AMC_8_Problems/Problem_13
+%   atribusi: AMC 8 2026
+%   asal: Archive 3.zip (AMC_8_2026.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: A
+% ---
+\begin{problem}
+Gambar di bawah menunjukkan sebuah pengubinan persegi-persegi satuan $1\times1$. Setiap baris persegi satuan digeser mendatar sejauh setengah satuan terhadap baris di atasnya. Sebuah persegi arsiran digambar di atas pengubinan tersebut. Setiap titik sudut persegi arsiran merupakan titik sudut dari salah satu persegi satuan. Dalam satuan persegi, berapakah luas persegi arsiran tersebut?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1,line width=0.8pt]
+\foreach \y in {0.5,1.5,2.5,3.5,4.5} \draw[gray,thin] (-0.4,\y) -- (5.4,\y);
+\foreach \x in {0.5,1.5,2.5,3.5,4.5} \draw[gray,thin] (\x,0) -- (\x,0.5);
+\foreach \x in {0,1,2,3,4,5} \draw[gray,thin] (\x,0.5) -- (\x,1.5);
+\foreach \x in {0.5,1.5,2.5,3.5,4.5} \draw[gray,thin] (\x,1.5) -- (\x,2.5);
+\foreach \x in {0,1,2,3,4,5} \draw[gray,thin] (\x,2.5) -- (\x,3.5);
+\foreach \x in {0.5,1.5,2.5,3.5,4.5} \draw[gray,thin] (\x,3.5) -- (\x,4.5);
+\foreach \x in {0,1,2,3,4,5} \draw[gray,thin] (\x,4.5) -- (\x,5);
+\fill[black!20] (0.5,3.5) -- (3.5,4.5) -- (4.5,1.5) -- (1.5,0.5) -- cycle;
+\draw (0.5,3.5) -- (3.5,4.5) -- (4.5,1.5) -- (1.5,0.5) -- cycle;
+\fill (0.5,3.5) circle (1.8pt);
+\fill (3.5,4.5) circle (1.8pt);
+\fill (4.5,1.5) circle (1.8pt);
+\fill (1.5,0.5) circle (1.8pt);
+\end{tikzpicture}
+\end{center}
+
+\choices{$10$}{$\frac{21}{2}$}{$\frac{32}{3}$}{$11$}{$\frac{34}{3}$}
+\end{problem}
+
+\begin{problem-en}
+The figure below shows a tiling of $1\times1$ unit squares. Each row of unit squares is shifted horizontally by half a unit relative to the row above it. A shaded square is drawn on top of the tiling. Each vertex of the shaded square is a vertex of one of the unit squares. In square units, what is the area of the shaded square?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1,line width=0.8pt]
+\foreach \y in {0.5,1.5,2.5,3.5,4.5} \draw[gray,thin] (-0.4,\y) -- (5.4,\y);
+\foreach \x in {0.5,1.5,2.5,3.5,4.5} \draw[gray,thin] (\x,0) -- (\x,0.5);
+\foreach \x in {0,1,2,3,4,5} \draw[gray,thin] (\x,0.5) -- (\x,1.5);
+\foreach \x in {0.5,1.5,2.5,3.5,4.5} \draw[gray,thin] (\x,1.5) -- (\x,2.5);
+\foreach \x in {0,1,2,3,4,5} \draw[gray,thin] (\x,2.5) -- (\x,3.5);
+\foreach \x in {0.5,1.5,2.5,3.5,4.5} \draw[gray,thin] (\x,3.5) -- (\x,4.5);
+\foreach \x in {0,1,2,3,4,5} \draw[gray,thin] (\x,4.5) -- (\x,5);
+\fill[black!20] (0.5,3.5) -- (3.5,4.5) -- (4.5,1.5) -- (1.5,0.5) -- cycle;
+\draw (0.5,3.5) -- (3.5,4.5) -- (4.5,1.5) -- (1.5,0.5) -- cycle;
+\fill (0.5,3.5) circle (1.8pt);
+\fill (3.5,4.5) circle (1.8pt);
+\fill (4.5,1.5) circle (1.8pt);
+\fill (1.5,0.5) circle (1.8pt);
+\end{tikzpicture}
+\end{center}
+
+\choices{$10$}{$\frac{21}{2}$}{$\frac{32}{3}$}{$11$}{$\frac{34}{3}$}
+\end{problem-en}

@@ -13,13 +13,11 @@
 %   atribusi: AMC 12 2006 B
 %   asal: masuk/2026-12-25-amc-12-2006-b-5fv4/AMC_12B_2006.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: C
 % asli: content/bank/masuk/2026-12-25-amc-12-2006-b-5fv4/asli/amc-12-2006-b-13.txt
 % ---
 \begin{problem}
-Rhombus $ABCD$ is similar to rhombus $BFDE$. The area of rhombus $ABCD$ is 24, and $\angle BAD = 60^\circ$. What is the area of rhombus $BFDE$?
+Belah ketupat $ABCD$ sebangun dengan belah ketupat $BFDE$. Luas belah ketupat $ABCD$ adalah 24, dan $\angle BAD = 60^\circ$. Berapakah luas belah ketupat $BFDE$?
 
 \begin{center}
 \begin{tikzpicture}[scale=1.6]
@@ -41,3 +39,27 @@ Rhombus $ABCD$ is similar to rhombus $BFDE$. The area of rhombus $ABCD$ is 24, a
 
 \choices{$6$}{$4\sqrt {3}$}{$8$}{$9$}{$6\sqrt {3}$}
 \end{problem}
+
+\begin{problem-en}
+Rhombus $ABCD$ is similar to rhombus $BFDE$. The area of rhombus $ABCD$ is 24, and $\angle BAD = 60^\circ$. What is the area of rhombus $BFDE$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.6]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2,0);
+\coordinate (C) at (3,{sqrt(3)});
+\coordinate (D) at (1,{sqrt(3)});
+\coordinate (E) at (1,{1/sqrt(3)});
+\coordinate (F) at (2,{2/sqrt(3)});
+\draw (B) -- (C) -- (D) -- (A) -- (B) -- (F) -- (D) -- (E) -- cycle;
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[above right] at (C) {$C$};
+\node[above left] at (D) {$D$};
+\node[below left] at (E) {$E$};
+\node[above right] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$6$}{$4\sqrt {3}$}{$8$}{$9$}{$6\sqrt {3}$}
+\end{problem-en}

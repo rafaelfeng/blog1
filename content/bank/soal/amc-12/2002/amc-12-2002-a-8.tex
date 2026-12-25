@@ -13,15 +13,45 @@
 %   atribusi: AMC 12 2002 A
 %   asal: masuk/2026-12-25-amc-12-2002-a-k9fn/AMC_12A_2002.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: A
-% periksa:
-%   - gambar
 % asli: content/bank/masuk/2026-12-25-amc-12-2002-a-k9fn/asli/amc-12-2002-a-8.txt
 % ---
 \begin{problem}
-Betsy designed a flag using blue triangles, small white squares, and a red center square, as shown. Let $B$ be the total area of the blue triangles, $W$ the total area of the white squares, and $R$ the area of the red square. Which of the following is correct?
+Betsy merancang sebuah bendera menggunakan segitiga-segitiga biru, persegi-persegi putih kecil, dan sebuah persegi merah di tengah, seperti ditunjukkan. Misalkan $B$ adalah total luas segitiga-segitiga biru, $W$ total luas persegi-persegi putih, dan $R$ luas persegi merah. Manakah dari berikut ini yang benar?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\fill[blue] (-4,-4) rectangle (4,4);
+\fill[red] (-2,-2) rectangle (2,2);
+\foreach \a in {0,90,180,270} {
+ \begin{scope}[rotate=\a]
+ \fill[white] (-3,3) -- (-2,4) -- (-1,3) -- (-2,2) -- cycle;
+ \fill[white] (-1,3) -- (0,4) -- (1,3) -- (0,2) -- cycle;
+ \fill[white] (1,3) -- (2,4) -- (3,3) -- (2,2) -- cycle;
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
 
 \choices{$B = W$}{$W = R$}{$B = R$}{$3B = 2R$}{$2R = W$}
 \end{problem}
+
+\begin{problem-en}
+Betsy designed a flag using blue triangles, small white squares, and a red center square, as shown. Let $B$ be the total area of the blue triangles, $W$ the total area of the white squares, and $R$ the area of the red square. Which of the following is correct?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\fill[blue] (-4,-4) rectangle (4,4);
+\fill[red] (-2,-2) rectangle (2,2);
+\foreach \a in {0,90,180,270} {
+ \begin{scope}[rotate=\a]
+ \fill[white] (-3,3) -- (-2,4) -- (-1,3) -- (-2,2) -- cycle;
+ \fill[white] (-1,3) -- (0,4) -- (1,3) -- (0,2) -- cycle;
+ \fill[white] (1,3) -- (2,4) -- (3,3) -- (2,2) -- cycle;
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$B = W$}{$W = R$}{$B = R$}{$3B = 2R$}{$2R = W$}
+\end{problem-en}

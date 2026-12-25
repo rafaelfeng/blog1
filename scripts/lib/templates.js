@@ -5,7 +5,7 @@ const { escapeHtml: e } = require('./tex');
 const Cetak = require('./cetak-templates');
 const { laci } = require('./laci');
 const { urlBuku, urlBeli } = require('./kelas');
-const { header, footer, sectionOf, PERAN_AWAL, PERAN_ISI, muatAlat, PASANG_LAGI } = require('./kerangka');
+const { header, footer, sectionOf, PERAN_AWAL, PERAN_ISI, muatAlat, PASANG_LAGI, kepalaSoal, bagian } = require('./kerangka');
 const Gerbang = require('./gerbang');
 
 const LEVEL_NAME = { 1: 'Dasar', 2: 'Menengah', 3: 'Lanjut' };
@@ -35,13 +35,14 @@ const promosi = (site, bodyClass) => !!(site.server && site.kursus) && /\b(front
 // Address and public key of the server, for src/assets/js/server.js
 const serverTag = (site) => (site.server ? `<script>window.PB_SERVER = ${JSON.stringify({ url: site.server.url, kunci: site.server.kunci }).replace(/</g, '\\u003c')};</script>` : '');
 
-function layout({ site, rel, title, body, bodyClass = '', print = false, book = null, wide = false, nav = '', skrip = [], bingkai = null, pengelola = false, khusus = pengelola ? 'pengelola' : '' }) {
+// bersama: the header and footer come from one shared script (kerangka.js), for the pages of the bank
+function layout({ site, rel, title, body, bodyClass = '', print = false, book = null, wide = false, nav = '', skrip = [], bersama = false, bingkai = null, pengelola = false, khusus = pengelola ? 'pengelola' : '' }) {
   return `<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${khusus && site.server ? Gerbang.kepala(rel) : ''}${print ? '' : `${PERAN_AWAL}
+${khusus && site.server ? Gerbang.kepala(rel) : ''}${print ? '' : `${bersama ? kepalaSoal(rel) : PERAN_AWAL}
 `}<title>${e(title)}${title === site.title ? '' : ` · ${e(site.title)}`}</title>
 <meta name="robots" content="noai, noimageai">
 ${print ? '' : `<link rel="preload" href="${rel}assets/font/jakarta-1.woff2" as="font" type="font/woff2" crossorigin>
@@ -59,12 +60,12 @@ ${print || /\brk\b/.test(bodyClass) ? '' : `<link rel="stylesheet" href="${rel}a
 <link rel="preconnect" href="${e(new URL(site.server.url).origin)}" crossorigin>` : ''}
 </head>
 <body${khusus ? ` data-khusus="${khusus}"` : ''} class="${print ? '' : 'situs '}${bodyClass}${site.protect_content ? ' protect' : ''}" data-root="${rel}" data-site-name="${e(site.organization || site.title)}"${book ? ` data-book="${e(book.slug)}"` : ''}${site.server && site.server.tamu && terbatas(bodyClass) ? ` data-tamu="${site.server.tamu}"` : ''}>
-${bingkai ? bingkai.atas : print ? '' : header(site, rel, book, nav || sectionOf(bodyClass, book)) + PERAN_ISI + muatAlat(site, rel)}
+${bingkai ? bingkai.atas : print ? '' : (bersama ? bagian(0, rel) : header(site, rel, book, nav || sectionOf(bodyClass, book))) + PERAN_ISI + muatAlat(site, rel)}
 ${print ? '' : '<div class="print-blocked">Halaman ini tidak dicetak langsung. Gunakan tombol “Cetak / PDF” di situs: halamannya dibuat sebagai gambar dengan tanda air.</div>'}
 <main id="isi" class="${print ? 'print-main' : wide ? 'wide' : 'container'}">
 ${body}
 </main>
-${bingkai ? bingkai.bawah : print ? '' : footer(site, { depan: /\blanding\b/.test(bodyClass) })}${!print && site.server ? PASANG_LAGI : ''}
+${bingkai ? bingkai.bawah : print ? '' : bersama ? bagian(1, rel) : footer(site, { depan: /\blanding\b/.test(bodyClass) })}${!print && site.server ? PASANG_LAGI : ''}
 ${print ? `<script src="${rel}assets/vendor/html-to-image.js"></script>
 <script src="${rel}assets/js/print-image.js"></script>` : ''}
 <script src="${rel}assets/js/galat.js"></script>

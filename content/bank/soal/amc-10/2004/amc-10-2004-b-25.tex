@@ -1,0 +1,70 @@
+% ---
+% id: amc-10-2004-b-25
+% status: tinjau
+% sumber:
+%   label: AMC 10 2004 B/25
+%   kompetisi: AMC 10
+%   tahun: 2004
+%   babak: B
+%   nomor: '25'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_10B_Problems/Problem_25
+%   atribusi: AMC 10 2004 B
+%   asal: Archive 3.zip (AMC_10B_2004.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Sebuah lingkaran berjari-jari $1$ bersinggungan di dalam dengan dua lingkaran berjari-jari $2$ di titik $A$ dan $B$, dengan $AB$ adalah diameter lingkaran yang lebih kecil. Berapakah luas daerah, yang diarsir pada gambar, yang terletak di luar lingkaran kecil dan di dalam masing-masing kedua lingkaran besar?
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\filldraw[fill=lightgray] (-1.732,0) arc (210:330:2) arc (30:150:2) -- cycle;
+\draw (0,1) circle (2);
+\draw (0,-1) circle (2);
+\fill[white] (0,0) circle (1);
+\draw (0,0) circle (1);
+\fill (0,0) circle (2pt);
+\fill (0,1) circle (2pt);
+\fill (0,-1) circle (2pt);
+\node at (0,1) [above] {$A$};
+\node at (0,-1) [below] {$B$};
+\draw (0,0) -- (0.866,0.5);
+\draw (0,1) -- (1.732,2);
+\draw (0,-1) -- (-1.732,-2);
+\node at (0.433,0.25) [above] {$1$};
+\node at (0.866,1.5) [above] {$2$};
+\node at (-0.866,-1.5) [below] {$2$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{5}{3} \pi - 3\sqrt 2$}{$\frac{5}{3} \pi - 2\sqrt 3$}{$\frac{8}{3} \pi - 3\sqrt 3$}{$\frac{8}{3} \pi - 3\sqrt 2$}{$\frac{8}{3} \pi - 2\sqrt 3$}
+\end{problem}
+
+\begin{problem-en}
+A circle of radius $1$ is internally tangent to two circles of radius $2$ at points $A$ and $B$, where $AB$ is a diameter of the smaller circle. What is the area of the region, shaded in the picture, that is outside the smaller circle and inside each of the two larger circles?
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\filldraw[fill=lightgray] (-1.732,0) arc (210:330:2) arc (30:150:2) -- cycle;
+\draw (0,1) circle (2);
+\draw (0,-1) circle (2);
+\fill[white] (0,0) circle (1);
+\draw (0,0) circle (1);
+\fill (0,0) circle (2pt);
+\fill (0,1) circle (2pt);
+\fill (0,-1) circle (2pt);
+\node at (0,1) [above] {$A$};
+\node at (0,-1) [below] {$B$};
+\draw (0,0) -- (0.866,0.5);
+\draw (0,1) -- (1.732,2);
+\draw (0,-1) -- (-1.732,-2);
+\node at (0.433,0.25) [above] {$1$};
+\node at (0.866,1.5) [above] {$2$};
+\node at (-0.866,-1.5) [below] {$2$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{5}{3} \pi - 3\sqrt 2$}{$\frac{5}{3} \pi - 2\sqrt 3$}{$\frac{8}{3} \pi - 3\sqrt 3$}{$\frac{8}{3} \pi - 3\sqrt 2$}{$\frac{8}{3} \pi - 2\sqrt 3$}
+\end{problem-en}

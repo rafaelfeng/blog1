@@ -1,0 +1,44 @@
+% ---
+% id: osn-k-sd-2022-kabupaten-kota-30
+% status: tinjau
+% sumber:
+%   label: OSN-K SD 2022 Kabupaten/Kota/30
+%   kompetisi: OSN-K SD
+%   tahun: 2022
+%   jenjang: SD
+%   babak: Kabupaten/Kota
+%   nomor: '30'
+%   negara: Indonesia
+%   atribusi: OSN-K SD 2022
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SD_2022.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Perhatikan gambar di bawah ini. Diketahui perbandingan tinggi limas dan kerucut adalah $1:2$. Perbandingan volume limas dan kecurut yang terletak di dalam kubus dan kedua titik puncaknya berimpit adalah \dots
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw (0,0) -- (4,0) -- (4,4) -- (0,4) -- cycle;
+\draw (1.4,1) -- (5.4,1) -- (5.4,5) -- (1.4,5) -- cycle;
+\draw (0,0) -- (1.4,1);
+\draw (4,0) -- (5.4,1);
+\draw (0,4) -- (1.4,5);
+\draw (4,4) -- (5.4,5);
+\draw[dashed] (1.4,1) -- (1.4,4) -- (0,4);
+\coordinate (K) at (2.7,2.5);
+\fill[cyan!70] (0,0) -- (0,4) -- (K) -- cycle;
+\fill[cyan!70] (0,4) -- (1.4,5) -- (K) -- cycle;
+\draw (0,0) -- (K) -- (0,4);
+\draw (1.4,5) -- (K);
+\draw[dashed] (1.4,1) -- (K);
+\draw (0,0) -- (K);
+\fill[cyan!70] (4.7,1.05) ellipse (0.28 and 1.45);
+\draw (4.42,2.5) -- (K) -- (4.98,2.5);
+\draw[dashed] (4.42,2.5) .. controls (4.7,2.2) and (4.7,2.8) .. (4.98,2.5);
+\draw (4.7,1.05) ellipse (0.28 and 1.45);
+\end{tikzpicture}
+\end{center}
+
+\choices{$3 : 2\pi$}{$2 : 3\pi$}{$2 : \pi$}{$1 : 2\pi$}
+\end{problem}

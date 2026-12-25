@@ -7,7 +7,7 @@
 %   tahun: 2014
 %   peserta: individu
 %   nomor: '3'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2014
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2014-individu-yofs/gemini-code-1797811652561.txt
@@ -15,7 +15,7 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2014-individu-yofs/asli/iwymic-2014-individu-3.txt
 % ---
 \begin{problem}
-In triangle $ABC$, $\angle CAB=18^\circ$ and $\angle BCA=24^\circ$. $E$ is a point on $CA$ such that $\angle CEB=60^\circ$ and $F$ is a point on $AB$ such that $\angle AEF=60^\circ$. What is the measure, in degrees, of $\angle BFC$?
+Pada segitiga $ABC$, $\angle CAB=18^\circ$ dan $\angle BCA=24^\circ$. $E$ adalah titik pada $CA$ sehingga $\angle CEB=60^\circ$ dan $F$ adalah titik pada $AB$ sehingga $\angle AEF=60^\circ$. Berapakah besar, dalam derajat, dari $\angle BFC$?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
@@ -36,3 +36,26 @@ In triangle $ABC$, $\angle CAB=18^\circ$ and $\angle BCA=24^\circ$. $E$ is a poi
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In triangle $ABC$, $\angle CAB=18^\circ$ and $\angle BCA=24^\circ$. $E$ is a point on $CA$ such that $\angle CEB=60^\circ$ and $F$ is a point on $AB$ such that $\angle AEF=60^\circ$. What is the measure, in degrees, of $\angle BFC$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+ \coordinate (A) at (-3.912,3.523);
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (4,0);
+ \coordinate (E) at (-0.196,1.868);
+ \coordinate (F) at (-1.236,1.113);
+
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (B) -- (E) -- (F) -- (C);
+
+ \node[above left] at (A) {$A$};
+ \node[below] at (B) {$B$};
+ \node[below right] at (C) {$C$};
+ \node[above right] at (E) {$E$};
+ \node[below left] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

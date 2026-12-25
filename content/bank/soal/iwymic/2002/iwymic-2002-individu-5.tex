@@ -7,7 +7,7 @@
 %   tahun: 2002
 %   peserta: individu
 %   nomor: '5'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2002
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2002-individu-nbo3/gemini-code-1797780685042.txt
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2002-individu-nbo3/asli/iwymic-2002-individu-5.txt
 % ---
 \begin{problem}
-The diagram below shows the street map of a city. If three police officers are to be positioned at street corners so that any point on any street can be seen by at least one officer, what are the letter codes of these street corners?
+Gambar di bawah ini menunjukkan peta jalan sebuah kota. Jika tiga petugas polisi akan ditempatkan di sudut-sudut jalan sehingga setiap titik pada setiap jalan dapat dilihat oleh setidaknya satu petugas, apakah kode huruf dari sudut-sudut jalan tersebut?
+
 \begin{center}
 \begin{tikzpicture}[scale=1.05]
  \coordinate (A) at (0,2.4);
@@ -51,3 +52,41 @@ The diagram below shows the street map of a city. If three police officers are t
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+The diagram below shows the street map of a city. If three police officers are to be positioned at street corners so that any point on any street can be seen by at least one officer, what are the letter codes of these street corners?
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+ \coordinate (A) at (0,2.4);
+ \coordinate (B) at (1.2,2.4);
+ \coordinate (C) at (1.9,2.4);
+ \coordinate (D) at (3.6,2.4);
+ \coordinate (E) at (0,1.2);
+ \coordinate (F) at (1.2,1.2);
+ \coordinate (G) at (3.6,1.2);
+ \coordinate (H) at (0,0);
+ \coordinate (I) at (1.2,0);
+ \coordinate (J) at (3.6,0);
+ \coordinate (K) at (5.4,0);
+ \draw[line width=4.2pt,line cap=rect]
+ (A) -- (D) (E) -- (G) (H) -- (K)
+ (A) -- (H) (B) -- (I) (D) -- (J)
+ (H) -- (F) -- (C) -- (G) -- (K);
+ \draw[white,line width=2.4pt,line cap=rect]
+ (A) -- (D) (E) -- (G) (H) -- (K)
+ (A) -- (H) (B) -- (I) (D) -- (J)
+ (H) -- (F) -- (C) -- (G) -- (K);
+ \node[above left] at (0,2.45) {$A$};
+ \node[above] at (1.2,2.48) {$B$};
+ \node[above] at (1.9,2.48) {$C$};
+ \node[above right] at (3.6,2.45) {$D$};
+ \node[left] at (-0.08,1.2) {$E$};
+ \node[above left] at (1.12,1.28) {$F$};
+ \node[above right] at (3.68,1.28) {$G$};
+ \node[below left] at (0,-0.05) {$H$};
+ \node[below] at (1.2,-0.08) {$I$};
+ \node[below] at (3.6,-0.08) {$J$};
+ \node[below right] at (5.4,-0.05) {$K$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

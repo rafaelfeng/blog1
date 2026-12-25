@@ -14,10 +14,15 @@
 %   asal: masuk/2026-12-25-osn-sd-2012-nasional-zaxu/Soal_OSN_tingkat_Nasional_Matematika_SD_2012.txt
 %   ditambahkan: '2026-12-25'
 % jawaban: 21 (untuk persegi panjang searah grid)
-% periksa:
-%   - gambar
 % asli: content/bank/masuk/2026-12-25-osn-sd-2012-nasional-zaxu/asli/osn-sd-2012-nasional-43.txt
 % ---
 \begin{problem}
 Diberikan grid ukuran $7 \times 7$ titik. Letakkan sebanyak mungkin titik dengan syarat tidak ada persegi maupun persegi panjang pada grid tersebut yang keempat titik sudutnya berada pada titik-titik yang kamu buat. Sebagai contoh, kita tidak boleh menempatkan titik seperti pada gambar di bawah karena akan ada persegi panjang dengan keempat sudutnya berada pada titik-titik yang kita buat.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\foreach \x in {0,...,6} \foreach \y in {0,...,6} \fill[gray!60] (\x,\y) circle (1.5pt);
+\draw[dashed] (1,2) rectangle (4,5);\foreach \x/\y in {1/2,4/2,1/5,4/5} \fill (\x,\y) circle (4pt);
+\end{tikzpicture}
+\end{center}
 \end{problem}

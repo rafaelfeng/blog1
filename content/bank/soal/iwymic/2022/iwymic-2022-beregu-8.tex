@@ -7,7 +7,7 @@
 %   tahun: 2022
 %   peserta: beregu
 %   nomor: '8'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2022
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2022-beregu-uekg/tempel.tex
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2022-beregu-uekg/asli/iwymic-2022-beregu-8.txt
 % ---
 \begin{problem}
-In the diagram below, $ABC$ is an equilateral triangle, where $M$ and $N$ are points on $AC$ and $BM$, respectively, such that $\angle ABM = 15^\circ$ and $\angle BAN = 30^\circ$. Let $P$ be the intersection point of the line $AN$ with the circumcircle of triangle $ABM$. Prove that $AN = NP$.
+Pada gambar di bawah ini, $ABC$ adalah segitiga sama sisi, di mana $M$ dan $N$ adalah titik pada $AC$ dan $BM$, berturut-turut, sehingga $\angle ABM=15^\circ$ dan $\angle BAN=30^\circ$. Misalkan $P$ adalah titik potong antara garis $AN$ dengan lingkaran luar dari segitiga $ABM$. Buktikan bahwa $AN=NP$.
+
 \begin{tikzpicture}[line width=1pt, font=\large]
 % Scale side length of equilateral triangle ABC
 \pgfmathsetmacro{\s}{6}
@@ -60,3 +61,50 @@ In the diagram below, $ABC$ is an equilateral triangle, where $M$ and $N$ are po
 \draw (A) -- (D);
 \end{tikzpicture}
 \end{problem}
+
+\begin{problem-en}
+In the diagram below, $ABC$ is an equilateral triangle, where $M$ and $N$ are points on $AC$ and $BM$, respectively, such that $\angle ABM = 15^\circ$ and $\angle BAN = 30^\circ$. Let $P$ be the intersection point of the line $AN$ with the circumcircle of triangle $ABM$. Prove that $AN = NP$.
+\begin{tikzpicture}[line width=1pt, font=\large]
+% Scale side length of equilateral triangle ABC
+\pgfmathsetmacro{\s}{6}
+\pgfmathsetmacro{\sqrtt}{sqrt(3)}
+
+% Key coordinates
+% B = (0,0), C = (s,0), A = top vertex of equilateral triangle
+\coordinate (B) at (0,0);
+\coordinate (C) at (\s,0);
+\coordinate (A) at ({\s/2}, {\s*\sqrtt/2});
+
+% M on AC such that angle ABM = 15 deg (so ray BM is at 45 deg)
+\coordinate (M) at ({(3-\sqrtt)/2*\s}, {(3-\sqrtt)/2*\s});
+
+% N on BM such that angle BAN = 30 deg (ray AN is vertical)
+\coordinate (N) at ({\s/2}, {\s/2});
+
+% P intersection of AN with circumcircle of ABM
+\coordinate (P) at ({\s/2}, {\s*(1-\sqrtt/2)});
+
+% Center and radius of circumcircle of triangle ABM
+\coordinate (O) at ({\s*(2-\sqrtt)/2}, {\s/2});
+\pgfmathsetmacro{\R}{\s*sqrt(2-\sqrtt)}
+
+% Circumcircle of ABM
+\draw (O) circle (\R);
+
+% Triangle ABC
+\draw (A) -- (B) -- (C) -- cycle;
+
+% Lines BM and AP (through N)
+\draw (B) -- (M);
+
+% Labels
+\node[above] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[below] at (C) {$C$};
+\node[right] at (M) {$M$};
+\node[right] at (N) {$N$};
+\node[below right=-1pt] at (P) {$P$};
+\coordinate (D) at (3,0);
+\draw (A) -- (D);
+\end{tikzpicture}
+\end{problem-en}

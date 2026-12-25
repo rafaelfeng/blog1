@@ -6,7 +6,7 @@
 %   kompetisi: IWYMIC
 %   tahun: 2016
 %   nomor: '1'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC Team 2016
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2016-dl0g/gemini-code-1797774103318.txt
@@ -15,6 +15,21 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2016-dl0g/asli/iwymic-2016-1-c.txt
 % ---
 \begin{problem}
+Gambar di bawah ini menunjukkan sembilan lingkaran yang dihubungkan oleh tujuh garis, dengan tiga lingkaran pada setiap garis. Gantilah masing-masing dari $a$, $b$, $c$, $d$, $e$, $f$, $g$, $h$, dan $k$ dengan bilangan berbeda dari 1, 2, 3, 4, 5, 6, 7, 8, dan 9, sehingga bilangan pada lingkaran tengah dari garis utuh sama dengan jumlah dari bilangan pada dua lingkaran lainnya, dan bilangan pada lingkaran tengah dari garis putus-putus sama dengan selisih dari bilangan pada dua lingkaran lainnya.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8, every node/.style={circle, draw, fill=white, inner sep=1pt, minimum size=0.55cm}]
+ \coordinate (a) at (0,4); \coordinate (b) at (4,4); \coordinate (c) at (2,3);
+ \coordinate (d) at (0,2); \coordinate (e) at (4,2); \coordinate (f) at (2.4,0.8);
+ \coordinate (g) at (0,0); \coordinate (h) at (2,0); \coordinate (k) at (4,0);
+ \draw[dotted, thick] (a) -- (e) (d) -- (k) (a) -- (g) (b) -- (k) (g) -- (k);
+ \draw[thick] (d) -- (b) (b) -- (h);
+ \foreach \p in {a,b,c,d,e,f,g,h,k} { \node at (\p) {$\p$}; }
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
 The diagram below shows nine circles joined by seven lines, with three circles on each line. Replace each of $a, b, c, d, e, f, g, h$ and $k$ by a different one of $1, 2, 3, 4, 5, 6, 7, 8$ and $9$, such that the number in the middle circle of a solid line is equal to the sum of the numbers in the other two circles, and the number in the middle circle of a dotted line is equal to the difference of the numbers in the other two circles.
 
 \begin{center}
@@ -37,4 +52,4 @@ The diagram below shows nine circles joined by seven lines, with three circles o
  \draw[thick] (h) -- (f) -- (b);
 \end{tikzpicture}
 \end{center}
-\end{problem}
+\end{problem-en}

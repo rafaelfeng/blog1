@@ -7,7 +7,7 @@
 %   tahun: 2006
 %   peserta: individu
 %   nomor: '8'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2006
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2006-individu-v3ee/gemini-code-1797808802216.txt
@@ -15,7 +15,7 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2006-individu-v3ee/asli/iwymic-2006-individu-8.txt
 % ---
 \begin{problem}
-The square $ABCD$ has side length $2$. $E$ and $F$ are the respective midpoints of $AB$ and $AD$, and $G$ is a point on $CF$ such that $3\,CG=2\,GF$. Determine the area of triangle $BEG$.
+Persegi $ABCD$ memiliki panjang sisi 2. $E$ dan $F$ berturut-turut adalah titik tengah dari $AB$ dan $AD$, dan $G$ adalah titik pada $CF$ sehingga $3CG=2GF$. Tentukan luas segitiga $BEG$.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.9]
@@ -45,3 +45,35 @@ The square $ABCD$ has side length $2$. $E$ and $F$ are the respective midpoints 
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+The square $ABCD$ has side length $2$. $E$ and $F$ are the respective midpoints of $AB$ and $AD$, and $G$ is a point on $CF$ such that $3\,CG=2\,GF$. Determine the area of triangle $BEG$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.9]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (2,0);
+ \coordinate (C) at (2,2);
+ \coordinate (D) at (0,2);
+ \coordinate (E) at (1,0);
+ \coordinate (F) at (0,1);
+ \coordinate (G) at (1.2,1.6);
+
+ \fill[gray!25] (E) -- (B) -- (G) -- cycle;
+ \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw[thick] (C) -- (F);
+ \draw[thick] (E) -- (G) -- (B);
+
+ \foreach \p in {A,B,C,D,E,F,G}
+ \fill (\p) circle (1.1pt);
+
+ \node[below left] at (A) {$A$};
+ \node[below right] at (B) {$B$};
+ \node[above right] at (C) {$C$};
+ \node[above left] at (D) {$D$};
+ \node[below] at (E) {$E$};
+ \node[left] at (F) {$F$};
+ \node[above left] at (G) {$G$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

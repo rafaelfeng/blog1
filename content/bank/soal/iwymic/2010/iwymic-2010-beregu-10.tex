@@ -7,7 +7,7 @@
 %   tahun: 2010
 %   peserta: beregu
 %   nomor: '10'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2010
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2010-beregu-leo5/gemini-code-1797810098887.txt
@@ -15,7 +15,7 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2010-beregu-leo5/asli/iwymic-2010-beregu-10.txt
 % ---
 \begin{problem}
-The letters K, O, R, E, A, I, M and C are written in eight rows, with $1$ K in the first row, $2$ Os in the second row, and so on, up to $8$ Cs in the last row. Starting with the lone K at the top, try to spell the ``words'' KOREA IMC by moving from row to row, going to the letter directly below or either of its neighbours, as illustrated by the path in boldface. It turns out that one of these $36$ letters may not be used. As a result, the total number of ways of spelling KOREA IMC drops to $516$. Circle the letter which may not be used.
+Huruf K, O, R, E, A, I, M, dan C ditulis dalam delapan baris, dengan 1 huruf K pada baris pertama, 2 huruf O pada baris kedua, dan seterusnya, hingga 8 huruf C pada baris terakhir. Dimulai dengan huruf K tunggal di atas, cobalah mengeja ``kata'' KOREA IMC dengan bergerak dari baris ke baris, menuju huruf yang tepat di bawahnya atau salah satu tetangganya. Ternyata salah satu dari 36 huruf tersebut tidak boleh digunakan. Akibatnya, jumlah seluruh cara mengeja KOREA IMC turun menjadi 516. Lingkarilah huruf yang tidak boleh digunakan.
 
 \begin{center}
 \begin{tikzpicture}[xscale=0.75, yscale=0.62, every node/.style={inner sep=1.5pt}]
@@ -34,3 +34,24 @@ The letters K, O, R, E, A, I, M and C are written in eight rows, with $1$ K in t
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+The letters K, O, R, E, A, I, M and C are written in eight rows, with $1$ K in the first row, $2$ Os in the second row, and so on, up to $8$ Cs in the last row. Starting with the lone K at the top, try to spell the ``words'' KOREA IMC by moving from row to row, going to the letter directly below or either of its neighbours, as illustrated by the path in boldface. It turns out that one of these $36$ letters may not be used. As a result, the total number of ways of spelling KOREA IMC drops to $516$. Circle the letter which may not be used.
+
+\begin{center}
+\begin{tikzpicture}[xscale=0.75, yscale=0.62, every node/.style={inner sep=1.5pt}]
+ \node (L00) at (0,7) {\textbf{K}};
+ \node (L10) at (0,6) {\textbf{O}}; \node at (1,6) {O};
+ \node at (0,5) {R}; \node (L21) at (1,5) {\textbf{R}}; \node at (2,5) {R};
+ \node at (0,4) {E}; \node (L31) at (1,4) {\textbf{E}}; \node at (2,4) {E}; \node at (3,4) {E};
+ \node at (0,3) {A}; \node at (1,3) {A}; \node (L42) at (2,3) {\textbf{A}}; \node at (3,3) {A}; \node at (4,3) {A};
+ \node at (0,2) {I}; \node at (1,2) {I}; \node at (2,2) {I}; \node (L53) at (3,2) {\textbf{I}}; \node at (4,2) {I}; \node at (5,2) {I};
+ \node at (0,1) {M}; \node at (1,1) {M}; \node (L62) at (2,1) {\textbf{M}}; \node at (3,1) {M}; \node at (4,1) {M}; \node at (5,1) {M}; \node at (6,1) {M};
+ \node at (0,0) {C}; \node at (1,0) {C}; \node at (2,0) {C}; \node (L73) at (3,0) {\textbf{C}}; \node at (4,0) {C}; \node at (5,0) {C}; \node at (6,0) {C}; \node at (7,0) {C};
+
+ \draw[thick, densely dotted] (0,7.6) -- (L00);
+ \draw[thick, densely dotted, -{Stealth[length=2mm,width=1.4mm]}]
+ (L00) -- (L10) -- (L21) -- (L31) -- (L42) -- (L53) -- (L62) -- (L73);
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

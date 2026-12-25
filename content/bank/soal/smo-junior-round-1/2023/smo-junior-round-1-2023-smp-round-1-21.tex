@@ -13,15 +13,11 @@
 %   atribusi: SMO Junior Round 1 2023 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2023-smp-round-1-gll1/SMO_2023_Junior_Section_(Round_1).txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '75'
-% periksa:
-%   - pilihan
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2023-smp-round-1-gll1/asli/smo-junior-round-1-2023-smp-round-1-21.txt
 % ---
 \begin{problem}
-In the following diagram, AB is parallel to DC, $|AB| = 6$ cm, $|AD| = 17$ cm, $|DC| = 10$ cm and angle DAB $= 90^\circ$. E lies on AD such that BE is perpendicular to EC. If the area of triangle BEC $= k$ cm$^2$, what is the largest possible value of $k$?
+Pada diagram berikut, AB sejajar DC, $|AB| = 6$ cm, $|AD| = 17$ cm, $|DC| = 10$ cm dan sudut DAB $= 90^\circ$. E terletak pada AD sedemikian sehingga BE tegak lurus EC. Jika luas segitiga BEC $= k$ cm$^2$, berapakah nilai terbesar yang mungkin dari $k$?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.35]
@@ -40,3 +36,24 @@ In the following diagram, AB is parallel to DC, $|AB| = 6$ cm, $|AD| = 17$ cm, $
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In the following diagram, AB is parallel to DC, $|AB| = 6$ cm, $|AD| = 17$ cm, $|DC| = 10$ cm and angle DAB $= 90^\circ$. E lies on AD such that BE is perpendicular to EC. If the area of triangle BEC $= k$ cm$^2$, what is the largest possible value of $k$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+\coordinate (A) at (0,17);
+\coordinate (B) at (6,17);
+\coordinate (C) at (10,0);
+\coordinate (D) at (0,0);
+\coordinate (E) at (0,11);
+\draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+\draw[thick] (B) -- (E) -- (C);
+\node[left] at (A) {\small A};
+\node[right] at (B) {\small B};
+\node[below right] at (C) {\small C};
+\node[below left] at (D) {\small D};
+\node[left] at (E) {\small E};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

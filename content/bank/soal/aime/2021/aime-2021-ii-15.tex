@@ -12,11 +12,23 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-22-aime-2021-ii-phno/tempel.tex
 %   ditambahkan: '2026-12-22'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-22-aime-2021-ii-phno/asli/aime-2021-ii-15.txt
 % ---
 \begin{problem}
+Misalkan $f(n)$ dan $g(n)$ fungsi-fungsi yang memenuhi
+\[f(n) =
+\begin{cases}
+\sqrt{n} & \text{ jika } \sqrt{n} \text{ adalah bilangan bulat}\\
+1 + f(n+1) & \text{ jika tidak}
+\end{cases}\]
+dan
+\[g(n) = \begin{cases}\sqrt{n} & \text{ jika } \sqrt{n} \text{ adalah bilangan bulat}\\
+2 + g(n+2) & \text{ jika tidak}
+\end{cases}\]
+untuk bilangan asli $n$. Tentukan bilangan asli terkecil $n$ sedemikian sehingga $\tfrac{f(n)}{g(n)} = \tfrac{4}{7}$.
+\end{problem}
+
+\begin{problem-en}
 Let $f(n)$ and $g(n)$ be functions satisfying
 \[
 f(n) = \begin{cases}
@@ -32,4 +44,4 @@ g(n) = \begin{cases}
 \end{cases}
 \]
 for positive integers $n$. Find the least positive integer $n$ such that $\frac{f(n)}{g(n)} = \frac{4}{7}$.
-\end{problem}
+\end{problem-en}

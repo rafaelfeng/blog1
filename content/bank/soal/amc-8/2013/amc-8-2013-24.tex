@@ -11,11 +11,45 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2013-m2yp/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2013-m2yp/asli/amc-8-2013-24.txt
 % ---
 \begin{problem}
+Persegi $ABCD$, $EFGH$, dan $GHIJ$ sama luasnya. Titik $C$ dan $D$ berturut-turut adalah titik-titik tengah sisi $IH$ dan $HE$. Berapakah perbandingan luas segilima arsiran $AJICB$ terhadap jumlah luas ketiga persegi tersebut?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+ \coordinate (E) at (0,1);
+ \coordinate (F) at (0,0);
+ \coordinate (G) at (1,0);
+ \coordinate (H) at (1,1);
+ \coordinate (I) at (2,1);
+ \coordinate (J) at (2,0);
+ \coordinate (A) at (0.5,2);
+ \coordinate (B) at (1.5,2);
+ \coordinate (C) at (1.5,1);
+ \coordinate (D) at (0.5,1);
+ \fill[gbB!20] (A)--(B)--(C)--(I)--(J)--cycle;
+ \draw[thick] (E)--(F)--(G)--(H)--cycle;
+ \draw[thick] (G)--(H)--(I)--(J)--cycle;
+ \draw[thick] (A)--(B)--(C)--(D)--cycle;
+ \draw[thick] (A)--(J);
+ \fill (A) circle (1.6pt) node[above left] {$A$};
+ \fill (B) circle (1.6pt) node[above right] {$B$};
+ \fill (C) circle (1.6pt) node[above right] {$C$};
+ \fill (D) circle (1.6pt) node[above left] {$D$};
+ \fill (E) circle (1.6pt) node[above left] {$E$};
+ \fill (F) circle (1.6pt) node[below left] {$F$};
+ \fill (G) circle (1.6pt) node[below] {$G$};
+ \fill (H) circle (1.6pt) node[above] {$H$};
+ \fill (I) circle (1.6pt) node[above right] {$I$};
+ \fill (J) circle (1.6pt) node[below right] {$J$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{1}{4}$}{$\frac{7}{24}$}{$\frac{1}{3}$}{$\frac{3}{8}$}{$\frac{5}{12}$}
+\end{problem}
+
+\begin{problem-en}
 Squares $ABCD$, $EFGH$, and $GHIJ$ are equal in area. Points $C$ and $D$ are the midpoints of sides $IH$ and $HE$, respectively. What is the ratio of the area of the shaded pentagon $AJICB$ to the sum of the areas of the three squares?
 \begin{center}
 \begin{tikzpicture}[scale=1.4]
@@ -47,4 +81,4 @@ Squares $ABCD$, $EFGH$, and $GHIJ$ are equal in area. Points $C$ and $D$ are the
 \end{tikzpicture}
 \end{center}
 \choices{$\frac14$}{$\frac{7}{24}$}{$\frac13$}{$\frac38$}{$\frac{5}{12}$}
-\end{problem}
+\end{problem-en}

@@ -11,11 +11,23 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-22-amc-8-2009-thih/tempel.tex
 %   ditambahkan: '2026-12-22'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-22-amc-8-2009-thih/asli/amc-8-2009-20.txt
 % ---
 \begin{problem}
+Berapa banyak segitiga takkongruen yang memiliki titik-titik sudut pada tiga dari delapan titik pada susunan yang ditunjukkan di bawah?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+ \foreach \x in {0,0.5,1,1.5} \foreach \y in {0,0.5}{
+ \fill (\x,\y) circle (1.6pt);
+ }
+\end{tikzpicture}
+\end{center}
+
+\choices{$5$}{$6$}{$7$}{$8$}{$9$}
+\end{problem}
+
+\begin{problem-en}
 How many non-congruent triangles have vertices at three of the eight points in the array shown below?
 \begin{center}
 \begin{tikzpicture}[scale=1.2]
@@ -25,4 +37,4 @@ How many non-congruent triangles have vertices at three of the eight points in t
 \end{tikzpicture}
 \end{center}
 \choices{$5$}{$6$}{$7$}{$8$}{$9$}
-\end{problem}
+\end{problem-en}

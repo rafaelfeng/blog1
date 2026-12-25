@@ -1,0 +1,70 @@
+% ---
+% id: jmo-jepang-2015-final-2
+% status: tinjau
+% sumber:
+%   label: JMO Jepang 2015 Final/2
+%   kompetisi: JMO Jepang
+%   tahun: 2015
+%   babak: Final
+%   nomor: '2'
+%   negara: Jepang
+%   bidang: ko
+%   atribusi: JMO Jepang 2015 Final
+%   asal: Archive 3.zip (JMO_Final_2015.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: '[Answer]'
+% ---
+\begin{problem}
+Misalkan $n$ bilangan bulat yang lebih besar dari atau sama dengan $2$. Misalkan $ABCDEF$ segienam beraturan dengan panjang sisi $n$, yang dibagi menjadi segitiga sama sisi dengan panjang sisi $1$ seperti pada gambar kiri. Sebut titik-titik sudut segitiga sama sisi ini sebagai titik sudut saja.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\begin{scope}
+\clip (0:4) -- (60:4) -- (120:4) -- (180:4) -- (240:4) -- (300:4) -- cycle;
+\foreach \m in {-9,...,9} {
+ \draw[thin,gray] (-6,{\m*0.866}) -- (6,{\m*0.866});
+ \draw[thin,gray,rotate=60] (-6,{\m*0.866}) -- (6,{\m*0.866});
+ \draw[thin,gray,rotate=120] (-6,{\m*0.866}) -- (6,{\m*0.866});
+}
+\end{scope}
+\draw[thick] (0:4) -- (60:4) -- (120:4) -- (180:4) -- (240:4) -- (300:4) -- cycle;
+\node[above left] at (120:4) {$A$};
+\node[above right] at (60:4) {$F$};
+\node[left] at (180:4) {$B$};
+\node[right] at (0:4) {$E$};
+\node[below left] at (240:4) {$C$};
+\node[below right] at (300:4) {$D$};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85,>=stealth]
+\coordinate (T) at (0,2.4);
+\coordinate (L) at (-2,-1);
+\coordinate (R) at (2,-1);
+\draw[thick] (T) -- (L) -- (R) -- cycle;
+\begin{scope}[shift={(T)}]
+\draw[thin] (-0.9,0) -- (0.9,0);
+\draw[thin] (60:0.9) -- (240:0.9);
+\draw[thin] (120:0.9) -- (300:0.9);
+\foreach \a in {120,180,0,240} \draw[very thick,->] (0,0) -- (\a:0.9);
+\end{scope}
+\begin{scope}[shift={(L)}]
+\draw[thin] (-0.9,0) -- (0.9,0);
+\draw[thin] (60:0.9) -- (240:0.9);
+\draw[thin] (120:0.9) -- (300:0.9);
+\foreach \a in {180,0,60,300} \draw[very thick,->] (0,0) -- (\a:0.9);
+\end{scope}
+\begin{scope}[shift={(R)}]
+\draw[thin] (-0.9,0) -- (0.9,0);
+\draw[thin] (60:0.9) -- (240:0.9);
+\draw[thin] (120:0.9) -- (300:0.9);
+\foreach \a in {180,0,120,240} \draw[very thick,->] (0,0) -- (\a:0.9);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+Sebuah bidak diletakkan di pusat segienam beraturan $ABCDEF$. Seperti pada gambar kanan, pada setiap titik sudut $P$ yang tepat di dalam segienam $ABCDEF$ (tidak pada batasnya), panah digambar menuju $4$ dari $6$ titik sudut yang terhubung ke $P$ oleh sisi sepanjang $1$; ketika bidak berada di titik sudut $P$, ia dapat dipindahkan ke salah satu dari $4$ titik sudut itu. Perhatikan bahwa, untuk sisi $PQ$ sepanjang $1$, meskipun bidak dapat dipindahkan dari titik sudut $P$ ke titik sudut $Q$, ia belum tentu dapat dipindahkan dari titik sudut $Q$ ke titik sudut $P$.
+
+Tunjukkan bahwa, bagaimanapun panah-panah digambar, terdapat bilangan bulat $k$ sehingga bidak dapat dibawa ke titik sudut pada batas segienam $ABCDEF$ dalam paling banyak $k$ perpindahan, dan tentukan nilai terkecil yang mungkin dari $k$ demikian.
+\end{problem}

@@ -1,0 +1,48 @@
+% ---
+% id: usamo-1976-2
+% status: tinjau
+% sumber:
+%   label: USAMO 1976/2
+%   kompetisi: USAMO
+%   tahun: 1976
+%   nomor: '2'
+%   negara: Amerika Serikat
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1976_USAMO_Problems/Problem_2
+%   atribusi: USAMO 1976
+%   asal: Archive 3.zip (USAMO_1976.txt)
+%   ditambahkan: '2026-12-25'
+% ---
+\begin{problem}
+If $A$ and $B$ are fixed points on a given circle and $XY$ is a variable diameter of the same circle, determine the locus of the point of intersection of lines $AX$ and $BY$. You may assume that $AB$ is not a diameter.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.24, font=\footnotesize]
+\begin{scope}
+ \draw (0,0) circle (10);
+ \draw (8.6603,5) -- (-8.6603,5) -- (15,11.3397) -- (-5,-8.6603) -- (5,8.6603);
+ \fill (15,11.3397) circle (2.5pt);
+ \fill (0,0) circle (2.5pt);
+ \node[above left] at (-8.6603,5) {$A$};
+ \node[right] at (8.6603,5) {$B$};
+ \node[above] at (5,8.6603) {$X$};
+ \node[below] at (-5,-8.6603) {$Y$};
+ \node[above right] at (15,11.3397) {$P$};
+ \node[above left] at (0,0) {$O$};
+ \node at (0,-13) {(a)};
+\end{scope}
+\begin{scope}[shift={(30,0)}]
+ \draw (0,0) circle (10);
+ \draw (8.6603,5) -- (-8.6603,5) -- (9.6593,-2.5882) -- (-9.6593,2.5882) -- (8.6603,5);
+ \fill (-4.4825,3.2695) circle (2.5pt);
+ \fill (0,0) circle (2.5pt);
+ \node[above left] at (-8.6603,5) {$A$};
+ \node[above right] at (8.6603,5) {$B$};
+ \node[below right] at (9.6593,-2.5882) {$X$};
+ \node[left] at (-9.6593,2.5882) {$Y$};
+ \node[below left] at (-4.4825,3.2695) {$P'$};
+ \node[below left] at (0,0) {$O$};
+ \node at (0,-13) {(b)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{problem}

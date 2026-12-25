@@ -1,0 +1,40 @@
+% ---
+% id: osn-k-smp-2024-kabupaten-kota-11
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2024 Kabupaten/Kota/11
+%   kompetisi: OSN-K SMP
+%   tahun: 2024
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '11'
+%   negara: Indonesia
+%   bidang: ko
+%   atribusi: OSN-K SMP 2024
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2024.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Sepuluh persegi panjang kecil dengan ukuran $1\text{ cm} \times 2\text{ cm}$ akan digunakan untuk membentuk persegi panjang besar dengan ukuran $10\text{ cm} \times 2\text{ cm}$. Banyaknya cara membentuk persegi panjang besar tersebut adalah . . .
+
+Keterangan: Berikut adalah beberapa contoh cara membentuk persegi panjang besar yang mungkin untuk dilakukan.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\fill[blue!60] (0,6) rectangle (10,8);
+\foreach \x in {0,...,10} \draw[thick] (\x,6)--(\x,8);
+\draw[thick] (0,6) rectangle (10,8);
+\fill[blue!60] (0,3) rectangle (10,5);
+\draw[thick] (0,3) rectangle (10,5);
+\draw[thick] (0,4)--(10,4);
+\foreach \x in {0,2,4,6,8,10} \draw[thick] (\x,3)--(\x,5);
+\fill[blue!60] (0,0) rectangle (10,2);
+\draw[thick] (0,0) rectangle (10,2);
+\draw[thick] (0,1)--(2,1) (4,1)--(10,1);
+\foreach \x in {0,2,3,4,6,8,10} \draw[thick] (\x,0)--(\x,2);
+\end{tikzpicture}
+\end{center}
+
+\choices{$78$}{$89$}{$144$}{$233$}
+\end{problem}

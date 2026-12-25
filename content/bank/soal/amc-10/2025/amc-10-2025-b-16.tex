@@ -1,0 +1,64 @@
+% ---
+% id: amc-10-2025-b-16
+% status: tinjau
+% sumber:
+%   label: AMC 10 2025 B/16
+%   kompetisi: AMC 10
+%   tahun: 2025
+%   babak: B
+%   nomor: '16'
+%   negara: Amerika Serikat
+%   bidang: ko
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_10B_Problems/Problem_16
+%   atribusi: AMC 10 2025 B
+%   asal: Archive 3.zip (AMC_10B_2025.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: D
+% ---
+\begin{problem}
+Sebuah lingkaran telah dibagi menjadi 6 juring dengan ukuran berbeda. Lalu 2 juring dicat merah, 2 dicat hijau, dan 2 dicat biru sehingga tidak ada dua juring bersebelahan yang dicat dengan warna yang sama. Ada berapa banyak pewarnaan berbeda yang mungkin?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.7]
+\filldraw[fill=green!30] (0,0) -- (2,0) arc (0:60:2) -- cycle;
+\filldraw[fill=red!30] (0,0) -- (1,1.732) arc (60:90:2) -- cycle;
+\filldraw[fill=blue!30] (0,0) -- (0,2) arc (90:180:2) -- cycle;
+\filldraw[fill=red!30] (0,0) -- (-2,0) arc (180:197.46:2) -- cycle;
+\filldraw[fill=green!30] (0,0) -- (-1.908,-0.6) arc (197.46:257.28:2) -- cycle;
+\filldraw[fill=blue!30] (0,0) -- (-0.44,-1.95) arc (257.28:360:2) -- cycle;
+\draw (0,0) circle (2);
+\node at (1.14,0.64) {green};
+\node at (0.32,1.26) {red};
+\node at (-0.9,0.9) {blue};
+\node at (-1.38,-0.2) {red};
+\node at (-0.9,-1.0) {green};
+\node at (0.78,-0.98) {blue};
+\end{tikzpicture}
+\end{center}
+
+\choices{$12$}{$16$}{$18$}{$24$}{$28$}
+\end{problem}
+
+\begin{problem-en}
+A circle has been divided into 6 sectors of different sizes. Then 2 of the sectors are painted red, 2 painted green, and 2 painted blue so that no two neighboring sectors are painted the same color. How many different colorings are possible?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.7]
+\filldraw[fill=green!30] (0,0) -- (2,0) arc (0:60:2) -- cycle;
+\filldraw[fill=red!30] (0,0) -- (1,1.732) arc (60:90:2) -- cycle;
+\filldraw[fill=blue!30] (0,0) -- (0,2) arc (90:180:2) -- cycle;
+\filldraw[fill=red!30] (0,0) -- (-2,0) arc (180:197.46:2) -- cycle;
+\filldraw[fill=green!30] (0,0) -- (-1.908,-0.6) arc (197.46:257.28:2) -- cycle;
+\filldraw[fill=blue!30] (0,0) -- (-0.44,-1.95) arc (257.28:360:2) -- cycle;
+\draw (0,0) circle (2);
+\node at (1.14,0.64) {green};
+\node at (0.32,1.26) {red};
+\node at (-0.9,0.9) {blue};
+\node at (-1.38,-0.2) {red};
+\node at (-0.9,-1.0) {green};
+\node at (0.78,-0.98) {blue};
+\end{tikzpicture}
+\end{center}
+
+\choices{$12$}{$16$}{$18$}{$24$}{$28$}
+\end{problem-en}

@@ -7,7 +7,7 @@
 %   tahun: 2013
 %   peserta: beregu
 %   nomor: '3'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2013
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2013-beregu-7ans/gemini-code-1797811869956.txt
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2013-beregu-7ans/asli/iwymic-2013-beregu-3.txt
 % ---
 \begin{problem}
-A marker is placed at random on one of the nine circles in the diagram below. Then it is moved at random to another circle by following a line segment. What is the probability that after this move, the marker is on a circle marked with a black dot?
+Sebuah penanda ditempatkan secara acak pada salah satu dari sembilan lingkaran pada gambar di bawah ini. Kemudian penanda digerakkan secara acak ke lingkaran lain dengan mengikuti sebuah ruas garis. Berapakah peluang bahwa setelah gerakan ini, penanda berada pada lingkaran yang bertanda titik hitam?
+
 \begin{center}
 \begin{tikzpicture}[thick]
 % Define coordinates for the 9 circles
@@ -45,3 +46,35 @@ A marker is placed at random on one of the nine circles in the diagram below. Th
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+A marker is placed at random on one of the nine circles in the diagram below. Then it is moved at random to another circle by following a line segment. What is the probability that after this move, the marker is on a circle marked with a black dot?
+\begin{center}
+\begin{tikzpicture}[thick]
+% Define coordinates for the 9 circles
+\coordinate (A) at (0,0);
+\coordinate (B) at (1.3,0);
+\coordinate (C) at (2.3,1);
+\coordinate (D) at (2.3,-1);
+\coordinate (E) at (3.3,0);
+\coordinate (F) at (4.3,1);
+\coordinate (G) at (4.3,-1);
+\coordinate (H) at (5.3,0);
+\coordinate (I) at (6.6,0);
+
+% Draw connecting line segments
+\draw (A) -- (B) -- (C) -- (E) -- (F) -- (H) -- (I);
+\draw (B) -- (D) -- (E) -- (G) -- (H);
+
+% Draw all 9 outer circles with white fill
+\foreach \p in {A,B,C,D,E,F,G,H,I} {
+\filldraw[fill=white] (\p) circle (0.22);
+}
+
+% Draw the 5 inner black dots
+\foreach \p in {A,C,D,F,I} {
+\fill (\p) circle (0.12);
+}
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

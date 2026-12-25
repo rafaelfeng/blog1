@@ -7,7 +7,7 @@
 %   tahun: 2009
 %   peserta: individu
 %   nomor: '4'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2009
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2009-individu-cuwn/gemini-code-1797809012048.txt
@@ -15,7 +15,7 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2009-individu-cuwn/asli/iwymic-2009-individu-4.txt
 % ---
 \begin{problem}
-The diagram shows a semicircle with centre $O$. A beam of light leaves the point $M$ in a direction perpendicular to the diameter $PA$, bounces off the semicircle at $C$ in such a way that angle $MCO=$ angle $OCB$ and then bounces off the semicircle at $B$ in a similar way, hitting $A$. Determine angle $COM$, in degrees.
+Gambar tersebut menunjukkan sebuah setengah lingkaran dengan pusat $O$. Seberkas cahaya meninggalkan titik $M$ dalam arah yang tegak lurus terhadap diameter $PA$, memantul dari setengah lingkaran di $C$ sedemikian sehingga $\angle MCO=\angle OCB$ lalu memantul dari setengah lingkaran di $B$ dengan cara yang serupa, mengenai $A$. Tentukan $\angle COM$ dalam derajat.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.1]
@@ -40,3 +40,30 @@ The diagram shows a semicircle with centre $O$. A beam of light leaves the point
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+The diagram shows a semicircle with centre $O$. A beam of light leaves the point $M$ in a direction perpendicular to the diameter $PA$, bounces off the semicircle at $C$ in such a way that angle $MCO=$ angle $OCB$ and then bounces off the semicircle at $B$ in a similar way, hitting $A$. Determine angle $COM$, in degrees.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+ \coordinate (P) at (-2.500,0.000);
+ \coordinate (M) at (-2.023,0.000);
+ \coordinate (O) at (0.000,0.000);
+ \coordinate (A) at (2.500,0.000);
+ \coordinate (B) at (0.773,2.378);
+ \coordinate (C) at (-2.023,1.469);
+
+ \draw[thick] (P) -- (A) arc (0:180:2.5);
+ \draw[thick] (M) -- (C) -- (B) -- (A);
+ \draw[thick] (-2.023,0.25) -- (-1.773,0.25) -- (-1.773,0);
+ \fill (O) circle (1.5pt);
+
+ \node[below] at (P) {$P$};
+ \node[below] at (M) {$M$};
+ \node[below] at (O) {$O$};
+ \node[below] at (A) {$A$};
+ \node[above right] at (B) {$B$};
+ \node[above left] at (C) {$C$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

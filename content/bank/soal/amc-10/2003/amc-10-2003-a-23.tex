@@ -1,0 +1,76 @@
+% ---
+% id: amc-10-2003-a-23
+% status: tinjau
+% sumber:
+%   label: AMC 10 2003 A/23
+%   kompetisi: AMC 10
+%   tahun: 2003
+%   babak: A
+%   nomor: '23'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_10A_Problems/Problem_23
+%   atribusi: AMC 10 2003 A
+%   asal: Archive 3.zip (AMC_10A_2003.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Sebuah segitiga sama sisi besar dibuat dengan menggunakan tusuk gigi untuk membentuk baris-baris segitiga sama sisi kecil. Sebagai contoh, pada gambar terdapat $3$ baris segitiga sama sisi kecil yang kongruen, dengan $5$ segitiga kecil pada baris alas. Berapa banyak tusuk gigi yang dibutuhkan untuk membuat segitiga sama sisi besar jika baris alas segitiga tersebut terdiri atas $2003$ segitiga sama sisi kecil?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\coordinate (A) at (0,0);
+\coordinate (B) at (1,0);
+\coordinate (C) at (2,0);
+\coordinate (D) at (3,0);
+\coordinate (G) at (0.5,0.866);
+\coordinate (F) at (1.5,0.866);
+\coordinate (E) at (2.5,0.866);
+\coordinate (H) at (1,1.732);
+\coordinate (I) at (2,1.732);
+\coordinate (J) at (1.5,2.598);
+\draw (A) -- (D) -- (J) -- cycle;
+\draw (G) -- (B) -- (I) -- (H) -- (C) -- (E) -- cycle;
+\foreach \p in {A,B,C,D,E,F,G,H,I,J} {
+ \fill[white] (\p) circle (0.07);
+}
+\foreach \n/\x/\y in {1/0.5/0.2887,2/1/0.5774,3/1.5/0.2887,4/2/0.5774,5/2.5/0.2887} {
+ \node at (\x,\y) {$\n$};
+ \draw (\x,\y) circle (0.1);
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$1,004,004$}{$1,005,006$}{$1,507,509$}{$3,015,018$}{$6,021,018$}
+\end{problem}
+
+\begin{problem-en}
+A large equilateral triangle is constructed by using toothpicks to create rows of small equilateral triangles. For example, in the figure we have $3$ rows of small congruent equilateral triangles, with $5$ small triangles in the base row. How many toothpicks would be needed to construct a large equilateral triangle if the base row of the triangle consists of $2003$ small equilateral triangles?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\coordinate (A) at (0,0);
+\coordinate (B) at (1,0);
+\coordinate (C) at (2,0);
+\coordinate (D) at (3,0);
+\coordinate (G) at (0.5,0.866);
+\coordinate (F) at (1.5,0.866);
+\coordinate (E) at (2.5,0.866);
+\coordinate (H) at (1,1.732);
+\coordinate (I) at (2,1.732);
+\coordinate (J) at (1.5,2.598);
+\draw (A) -- (D) -- (J) -- cycle;
+\draw (G) -- (B) -- (I) -- (H) -- (C) -- (E) -- cycle;
+\foreach \p in {A,B,C,D,E,F,G,H,I,J} {
+ \fill[white] (\p) circle (0.07);
+}
+\foreach \n/\x/\y in {1/0.5/0.2887,2/1/0.5774,3/1.5/0.2887,4/2/0.5774,5/2.5/0.2887} {
+ \node at (\x,\y) {$\n$};
+ \draw (\x,\y) circle (0.1);
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$1,004,004$}{$1,005,006$}{$1,507,509$}{$3,015,018$}{$6,021,018$}
+\end{problem-en}

@@ -7,7 +7,7 @@
 %   tahun: 2013
 %   peserta: beregu
 %   nomor: '9'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2013
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2013-beregu-7ans/gemini-code-1797811869956.txt
@@ -15,7 +15,7 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2013-beregu-7ans/asli/iwymic-2013-beregu-9.txt
 % ---
 \begin{problem}
-In a $5\times 5$ display case there are $20$ gems: $5$ red, $5$ yellow, $5$ blue and $5$ green. In each row and in each column, there is an empty cell and the other four cells contain gems of different colours. Twelve people are admiring the gems. Looking along a row or a column, each person reports the colour of the gem in the first cell, or the colour of the gem in the second cell if the first cell happens to be empty. Their reports are recorded in the diagram below, where $R$, $Y$, $B$ and $G$ stand for red, yellow, blue and green respectively. On the diagram provided for you to record your answer, enter $R$, $Y$, $B$ or $G$ in each of $20$ of the $25$ blank cells to indicate the colour of the gem in that cell.
+Pada sebuah etalase $5\times5$ ada 20 permata: 5 merah, 5 kuning, 5 biru, dan 5 hijau. Pada setiap baris dan setiap kolom, ada sebuah sel kosong dan empat sel lainnya memuat permata dengan warna berbeda. Dua belas orang sedang mengagumi permata-permata tersebut. Melihat sepanjang sebuah baris atau kolom, setiap orang melaporkan warna dari permata pada sel pertama, atau warna dari permata pada sel kedua jika sel pertama kebetulan kosong. Laporan mereka dicatat pada gambar di bawah ini, di mana R, Y, B, dan G berturut-turut menyatakan merah, kuning, biru, dan hijau. Masukkan R, Y, B, atau G pada masing-masing dari 20 sel kosong dari 25 sel kosong untuk menunjukkan warna dari permata pada sel tersebut.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.75]
@@ -44,3 +44,34 @@ In a $5\times 5$ display case there are $20$ gems: $5$ red, $5$ yellow, $5$ blue
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In a $5\times 5$ display case there are $20$ gems: $5$ red, $5$ yellow, $5$ blue and $5$ green. In each row and in each column, there is an empty cell and the other four cells contain gems of different colours. Twelve people are admiring the gems. Looking along a row or a column, each person reports the colour of the gem in the first cell, or the colour of the gem in the second cell if the first cell happens to be empty. Their reports are recorded in the diagram below, where $R$, $Y$, $B$ and $G$ stand for red, yellow, blue and green respectively. On the diagram provided for you to record your answer, enter $R$, $Y$, $B$ or $G$ in each of $20$ of the $25$ blank cells to indicate the colour of the gem in that cell.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+% Draw the 5x5 grid
+\draw (0,0) grid (5,5);
+
+% Top labels (columns 1, 3, 5)
+\node[above] at (0.5, 5) {R};
+\node[above] at (2.5, 5) {Y};
+\node[above] at (4.5, 5) {R};
+
+% Bottom labels (columns 1, 3, 5)
+\node[below] at (0.5, 0) {B};
+\node[below] at (2.5, 0) {B};
+\node[below] at (4.5, 0) {G};
+
+% Left labels (rows 1, 3, 4 from top)
+\node[left] at (0, 4.5) {R};
+\node[left] at (0, 2.5) {G};
+\node[left] at (0, 1.5) {R};
+
+% Right labels (rows 1, 3, 4 from top)
+\node[right] at (5, 4.5) {B};
+\node[right] at (5, 2.5) {B};
+\node[right] at (5, 1.5) {Y};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

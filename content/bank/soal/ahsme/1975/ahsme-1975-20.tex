@@ -14,6 +14,27 @@
 % asli: content/bank/masuk/2026-12-21-ahsme-1975-qapy/asli/ahsme-1975-20.txt
 % ---
 \begin{problem}
+Pada gambar di samping, $\triangle ABC$ memenuhi $AB = 4$ dan $AC = 8$. Jika $M$ adalah titik tengah $BC$ dan $AM = 3$, berapakah panjang $BC$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+ \coordinate (B) at (0,0);
+ \coordinate (C) at ({2*sqrt(31)},0);
+ \coordinate (A) at ({19/sqrt(31)},{sqrt(135/31)});
+ \coordinate (M) at ({sqrt(31)},0);
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick, gbA, dashed] (A) -- (M);
+ \fill (A) circle (1.6pt) node[above] {$A$};
+ \fill (B) circle (1.6pt) node[below left] {$B$};
+ \fill (C) circle (1.6pt) node[below right] {$C$};
+ \fill (M) circle (1.6pt) node[below] {$M$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$2\sqrt{26}$}{$2\sqrt{31}$}{$9$}{$4+2\sqrt{13}$}{$\text{informasi yang diberikan tidak cukup untuk menyelesaikan soal}$}
+\end{problem}
+
+\begin{problem-en}
 In the adjoining figure $\triangle ABC$ is such that $AB = 4$ and $AC = 8$. If $M$ is the midpoint of $BC$ and $AM = 3$, what is the length of $BC$?
 \begin{center}
 \begin{tikzpicture}[scale=0.55]
@@ -30,4 +51,4 @@ In the adjoining figure $\triangle ABC$ is such that $AB = 4$ and $AC = 8$. If $
 \end{tikzpicture}
 \end{center}
 \choices{$2\sqrt{26}$}{$2\sqrt{31}$}{$9$}{$4+2\sqrt{13}$}{$\text{not enough information given to solve the problem}$}
-\end{problem}
+\end{problem-en}

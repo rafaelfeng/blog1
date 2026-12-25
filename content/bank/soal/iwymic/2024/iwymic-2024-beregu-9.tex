@@ -7,7 +7,7 @@
 %   tahun: 2024
 %   peserta: beregu
 %   nomor: '9'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2024
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2024-beregu-cd6k/tempel.tex
@@ -15,6 +15,20 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2024-beregu-cd6k/asli/iwymic-2024-beregu-9.txt
 % ---
 \begin{problem}
+Ada $n$ keledai berdiri sepanjang keliling sebuah peternakan melingkar memainkan sebuah permainan yang digambarkan sebagai berikut. Keledai-keledai diberi nomor $1, 2, 3, \ldots, n$ dalam arah searah jarum jam. Dimulai dari keledai bernomor 1 dan berlanjut searah jarum jam, keledai-keledai bergantian meneriakkan huruf ``D'', ``O'', ``N'', ``K'', ``E'', ``Y'', ``D'', ``O'', ``N'', ``K'', ``E'', ``Y'', ``D'', ``O'', $\ldots$. Setiap kali seekor keledai meneriakkan huruf ``Y'', keledai tersebut meninggalkan lingkaran sebelum keledai berikutnya meneriakkan ``D''. Proses ini berlanjut hingga tersisa satu keledai di dalam lingkaran, dan keledai yang tersisa ini memenangkan permainan.
+
+Sebagai contoh, jika $n=4$, maka permainan berlangsung sebagai berikut:
+\begin{itemize}
+ \item Keledai 1 meneriakkan ``D'', 2 meneriakkan ``O'', 3 meneriakkan ``N'', 4 meneriakkan ``K'', 1 meneriakkan ``E'', 2 meneriakkan ``Y'' dan meninggalkan lingkaran.
+ \item Keledai 3 meneriakkan ``D'', 4 meneriakkan ``O'', 1 meneriakkan ``N'', 3 meneriakkan ``K'', 4 meneriakkan ``E'', 1 meneriakkan ``Y'' dan meninggalkan lingkaran.
+ \item Keledai 3 meneriakkan ``D'', 4 meneriakkan ``O'', 3 meneriakkan ``N'', 4 meneriakkan ``K'', 3 meneriakkan ``E'', 4 meneriakkan ``Y'' dan meninggalkan lingkaran.
+\end{itemize}
+Keledai 3 adalah keledai terakhir yang tersisa di dalam lingkaran, sehingga memenangkan permainan.
+
+Diketahui bahwa ketika $n=186$, nomor keledai yang menang adalah 10. Berapakah nilai terkecil dari $n$, di mana $n>186$, sehingga nomor keledai yang menang adalah 100?
+\end{problem}
+
+\begin{problem-en}
 There are $n$ donkeys standing along the circumference of a circular farm playing a game described as follows. The donkeys are numbered $1, 2, 3, \dots, n$ in the clockwise direction. Starting from the donkey numbered $1$ and proceeding clockwise, the donkeys take turns yelling the letters ``D'', ``O'', ``N'', ``K'', ``E'', ``Y'', ``D'', ``O'', ``N'', ``K'', ``E'', ``Y'', ``D'', ``O'', \dots. Whenever a donkey yells the letter ``Y'', it leaves the circle before the next donkey yells ``D''. This process continues until there is one donkey left in the circle, and this remaining donkey wins the game.
 
 For example, if $n = 4$, then the game proceeds as follows:
@@ -26,4 +40,4 @@ For example, if $n = 4$, then the game proceeds as follows:
 Donkey $3$ is the last remaining donkey in the circle, thus it wins the game.
 
 It is given that when $n = 186$, the winning donkey's number is $10$. What is the smallest value of $n$, where $n > 186$, such that the winning donkey's number is $100$?
-\end{problem}
+\end{problem-en}

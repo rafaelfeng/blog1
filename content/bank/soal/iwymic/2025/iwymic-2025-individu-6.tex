@@ -7,7 +7,7 @@
 %   tahun: 2025
 %   peserta: individu
 %   nomor: '6'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2025
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2025-individu-p5zz/tempel.tex
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2025-individu-p5zz/asli/iwymic-2025-individu-6.txt
 % ---
 \begin{problem}
-In the diagram below, $ABCD$ is a square. Let $E$ and $G$ be two points inside square $ABCD$ and $H$ be a point on $BC$ such that $\angle AEG = \angle EGH = 90^\circ$ and $EG = BH$. If $AE = 13\text{ cm}$ and $GH = 12\text{ cm}$, what is the side length, in cm, of square $ABCD$?
+Pada gambar di bawah ini, $ABCD$ adalah persegi. Misalkan $E$ dan $G$ adalah dua titik di dalam persegi $ABCD$ dan $H$ adalah titik pada $BC$ sehingga $\angle AEG=\angle EGH=90^\circ$ dan $EG=BH$. Jika $AE=13\text{ cm}$ dan $GH=12\text{ cm}$, berapakah panjang sisi, dalam cm, dari persegi $ABCD$?
+
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
  \coordinate (A) at (0,3.2);
@@ -33,3 +34,23 @@ In the diagram below, $ABCD$ is a square. Let $E$ and $G$ be two points inside s
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In the diagram below, $ABCD$ is a square. Let $E$ and $G$ be two points inside square $ABCD$ and $H$ be a point on $BC$ such that $\angle AEG = \angle EGH = 90^\circ$ and $EG = BH$. If $AE = 13\text{ cm}$ and $GH = 12\text{ cm}$, what is the side length, in cm, of square $ABCD$?
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+ \coordinate (A) at (0,3.2);
+ \coordinate (B) at (3.2,3.2);
+ \coordinate (C) at (3.2,0);
+ \coordinate (D) at (0,0);
+ \coordinate (E) at (0.835,1.761);
+ \coordinate (G) at (2.429,2.685);
+ \coordinate (H) at (3.2,1.357);
+ \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw[thick] (A) -- (E) -- (G) -- (H);
+ \pic[draw, angle radius=0.2cm] {right angle=A--E--G};
+ \pic[draw, angle radius=0.2cm] {right angle=E--G--H};
+ \foreach \p/\a in {A/above left, B/above right, C/below right, D/below left, E/below left, G/above, H/right} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

@@ -1,0 +1,35 @@
+% ---
+% id: osn-k-smp-2015-kabupaten-kota-11
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2015 Kabupaten/Kota/11
+%   kompetisi: OSN-K SMP
+%   tahun: 2015
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '11'
+%   negara: Indonesia
+%   bidang: tb
+%   atribusi: OSN-K SMP 2015
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2015.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Suatu taman kota dibatasi oleh lintasan lari berbentuk lingkaran (seperti pada gambar) dan tepat di titik pusat taman dibuat tugu ($T$) yang dihiasi lampu. Di sepanjang tepi bagian dalam taman diletakkan 12 bangku permanen ($B$) secara berurutan, sebut $B_{1},B_{2},\dots,B_{12}$. Jarak antara dua bangku yang berurutan dibuat sama (termasuk dari $B_{12}$ ke $B_{1}$). Jarak tugu ke lintasan lari adalah 50 meter. Bakri, Bima, dan Budi berlari pada lintasan lari mulai di depan bangku $B_{1}$. Bakri dan Bima berlari searah perputaran jarum jam (dari $B_{1}$ ke arah $B_{2}$), sedangkan Budi berlari mengambil arah yang berlawanan. Jika setelah 20 menit posisi Bakri di depan bangku $B_{7}$, Bima di depan bangku $B_{6}$, Budi di depan bangku $B_{4}$, maka jarak total yang telah ditempuh tiga orang ini mendekati... meter ($\pi=3,14$).
+
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+ \draw[thick] (0,0) circle (1);
+ \draw[thick] (0,0) circle (1.12);
+ \fill (0,0) circle (1.5pt);
+ \node[below] at (0,0) {$T$};
+ \foreach \a/\lbl in {60/$B_1$,30/$B_2$,0/$B_3$} {
+ \fill[rotate=\a] (0.86,-0.11) rectangle (0.94,0.11);
+ \node at (\a:1.35) {\lbl};
+ }
+\end{tikzpicture}
+\end{center}
+
+\choices{549}{523}{471}{392}
+\end{problem}

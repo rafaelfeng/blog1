@@ -11,12 +11,10 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-20-amc-8-2024-bbgf/gemini-code-1797773600367.txt
 %   ditambahkan: '2026-12-20'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-20-amc-8-2024-bbgf/asli/amc-8-2024-20.txt
 % ---
 \begin{problem}
-Any three vertices of the cube $PQRSTUVW,$ shown in the figure below, can be connected to form a triangle. (For example, vertices $P, Q,$ and $R$ can be connected to form $\triangle PQR.$) How many of these triangles are equilateral and contain $P$ as a vertex?
+Sebarang tiga titik sudut dari kubus $PQRSTUVW,$ yang ditunjukkan pada gambar di bawah, dapat dihubungkan membentuk sebuah segitiga. $($Sebagai contoh, titik sudut $P, Q,$ dan $R$ dapat dihubungkan membentuk $\triangle{PQR}.)$ Berapa banyak dari segitiga-segitiga tersebut yang sama sisi dan memuat $P$ sebagai sebuah titik sudut?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.09]
@@ -45,3 +43,34 @@ Any three vertices of the cube $PQRSTUVW,$ shown in the figure below, can be con
 
 \choices{$0$}{$1$}{$2$}{$3$}{$6$}
 \end{problem}
+
+\begin{problem-en}
+Any three vertices of the cube $PQRSTUVW,$ shown in the figure below, can be connected to form a triangle. (For example, vertices $P, Q,$ and $R$ can be connected to form $\triangle PQR.$) How many of these triangles are equilateral and contain $P$ as a vertex?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.09]
+ \coordinate (P) at (0,30);
+ \coordinate (Q) at (30,30);
+ \coordinate (R) at (40,40);
+ \coordinate (S) at (10,40);
+ \coordinate (T) at (10,10);
+ \coordinate (U) at (40,10);
+ \coordinate (V) at (30,0);
+ \coordinate (W) at (0,0);
+ \draw (W) -- (V) -- (Q) -- (P) -- cycle;
+ \draw (T) -- (U) -- (R) -- (S) -- cycle;
+ \draw (W) -- (T) (P) -- (S) (V) -- (U) (Q) -- (R);
+ \foreach \pt in {P,Q,R,S,T,U,V,W} \fill (\pt) circle[radius=1.8pt];
+ \node[above left] at (P) {$P$};
+ \node[above left] at (Q) {$Q$};
+ \node[above right] at (R) {$R$};
+ \node[above] at (S) {$S$};
+ \node[above right] at (T) {$T$};
+ \node[above right] at (U) {$U$};
+ \node[below right] at (V) {$V$};
+ \node[below left] at (W) {$W$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$0$}{$1$}{$2$}{$3$}{$6$}
+\end{problem-en}

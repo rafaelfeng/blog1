@@ -1,0 +1,56 @@
+% ---
+% id: osn-k-smp-2021-kabupaten-kota-23
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2021 Kabupaten/Kota/23
+%   kompetisi: OSN-K SMP
+%   tahun: 2021
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '23'
+%   negara: Indonesia
+%   bidang: ko
+%   atribusi: OSN-K SMP 2021
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2021.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Perhatikan diagram Survei Penghasilan dan Instrumen Investasi Pilihan berikut.
+
+\begin{center}
+\begin{tikzpicture}[xscale=1.1, yscale=0.55]
+ \node at (2.5,8.2) {\small\textbf{Survei Penghasilan dan Instrumen Investasi Pilihan}};
+ \foreach \v in {1,...,7} \draw[gray!30] (0,\v) -- (5,\v);
+ \draw (0,0) -- (0,7);
+ \draw (0,0) -- (5,0);
+ \foreach \v/\lbl in {0/0,1/100,2/200,3/300,4/400,5/500,6/600,7/700} \node[left] at (0,\v) {\small \lbl};
+ \node[rotate=90] at (-1.2,3.5) {\small Banyak Orang};
+ \fill[orange] (0.7,0) rectangle (1.9,3.36);
+ \fill[yellow] (0.7,3.36) rectangle (1.9,6.05);
+ \fill[orange] (3.1,0) rectangle (4.3,2.64);
+ \fill[yellow] (3.1,2.64) rectangle (4.3,3.95);
+ \node at (1.3,1.68) {336};
+ \node at (1.3,4.7) {269};
+ \node at (3.7,1.32) {264};
+ \node at (3.7,3.3) {131};
+ \node[below] at (1.3,0) {\small Emas};
+ \node[below] at (3.7,0) {\small Reksadana};
+ \node at (2.5,-1.5) {\small\textbf{Instrumen Investasi}};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}
+ \node at (0,0) {\textbf{Instrumen Investasi Pilihan}};
+ \fill[orange] (-1.4,-0.5) rectangle (-1.2,0);
+ \node[right] at (-1.1,-0.25) {\small Kurang dari Rp4.000.000};
+ \fill[yellow] (-1.4,-1.2) rectangle (-1.2,-0.7);
+ \node[right] at (-1.1,-0.95) {\small Setidaknya Rp4.000.000};
+\end{tikzpicture}
+\end{center}
+
+Diagram tersebut mempresentasikan hasil survei penghasilan dan instrumen investasi pilihan 1000 orang di suatu wilayah. Jika dari 1000 orang tersebut dipilih 1 orang secara acak untuk diwawancarai dan diketahui bahwa orang tersebut memiliki penghasilan kurang dari Rp4.000.000, maka peluang orang tersebut lebih memilih instrumen investasi reksadana adalah\dots$\%$.
+
+\choices{26}{40}{44}{67}
+\end{problem}

@@ -13,15 +13,11 @@
 %   atribusi: SMO Junior Round 1 2012 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2012-smp-round-1-ew1f/SMO_2012_Junior_Section_(First_Round).txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '468'
-% periksa:
-%   - pilihan
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2012-smp-round-1-ew1f/asli/smo-junior-round-1-2012-smp-round-1-26.txt
 % ---
 \begin{problem}
-In the diagram below, $A$ and $B(20, 0)$ lie on the $x$-axis and $C(0, 30)$ lies on the $y$-axis such that $\angle ACB = 90^{\circ}$. A rectangle $DEFG$ is inscribed in triangle $ABC$. Given that the area of triangle $CGF$ is $351$, calculate the area of the rectangle $DEFG$.
+Pada diagram di bawah, $A$ dan $B(20, 0)$ terletak pada sumbu-$x$ dan $C(0, 30)$ terletak pada sumbu-$y$ sedemikian sehingga $\angle ACB = 90^{\circ}$. Persegi panjang $DEFG$ terletak di dalam segitiga $ABC$. Diketahui luas segitiga $CGF$ adalah $351$, hitunglah luas persegi panjang $DEFG$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.75]
@@ -48,3 +44,32 @@ In the diagram below, $A$ and $B(20, 0)$ lie on the $x$-axis and $C(0, 30)$ lies
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In the diagram below, $A$ and $B(20, 0)$ lie on the $x$-axis and $C(0, 30)$ lies on the $y$-axis such that $\angle ACB = 90^{\circ}$. A rectangle $DEFG$ is inscribed in triangle $ABC$. Given that the area of triangle $CGF$ is $351$, calculate the area of the rectangle $DEFG$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\coordinate (A) at (-4,0);
+\coordinate (D) at (-1.71,0);
+\coordinate (O) at (0,0);
+\coordinate (E) at (1.07,0);
+\coordinate (B) at (2.5,0);
+\coordinate (C) at (0,3.5);
+\coordinate (G) at (-1.71,2);
+\coordinate (F) at (1.07,2);
+\draw[->] (-5,0) -- (3.5,0) node[right] {$x$};
+\draw[->] (0,0) -- (0,4.5) node[above] {$y$};
+\draw[thick] (A) -- (C) -- (B);
+\draw[thick] (D) -- (G) -- (F) -- (E);
+\node[below] at (A) {$A$};
+\node[below] at (D) {$D$};
+\node[below right] at (O) {$O$};
+\node[below] at (E) {$E$};
+\node[below] at (B) {$B$};
+\node[above left] at (C) {$C$};
+\node[left] at (G) {$G$};
+\node[right] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

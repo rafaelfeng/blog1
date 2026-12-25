@@ -13,13 +13,11 @@
 %   atribusi: SMO Junior Round 1 2022 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2022-smp-round-1-ckz2/SMO_2022_Junior_Section_(Round_1).txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '540'
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2022-smp-round-1-ckz2/asli/smo-junior-round-1-2022-smp-round-1-11.txt
 % ---
 \begin{problem}
-The following diagram shows a star that is cut out from a square with sides of length 30. What is the area enclosed by the star?
+Diagram berikut menunjukkan bintang yang dipotong dari persegi dengan sisi-sisi sepanjang 30. Berapakah luas yang dibatasi oleh bintang tersebut?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.85]
@@ -36,3 +34,22 @@ The following diagram shows a star that is cut out from a square with sides of l
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+The following diagram shows a star that is cut out from a square with sides of length 30. What is the area enclosed by the star?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\draw[dotted] (-3,-3) rectangle (3,3);
+\draw[thick] (0,3) -- (0.6,1.8) -- (3,3) -- (1.8,0.6) -- (3,0) -- (1.8,-0.6) -- (3,-3) -- (0.6,-1.8) -- (0,-3) -- (-0.6,-1.8) -- (-3,-3) -- (-1.8,-0.6) -- (-3,0) -- (-1.8,0.6) -- (-3,3) -- (-0.6,1.8) -- cycle;
+\draw[dotted] (-0.6,1.8) -- (1.8,0.6);
+\draw[dotted] (0.6,1.8) -- (-1.8,0.6);
+\draw[dotted] (-1.8,0.6) -- (-0.6,-1.8);
+\draw[dotted] (1.8,0.6) -- (0.6,-1.8);
+\draw[dotted] (-1.8,-0.6) -- (-0.6,1.8);
+\draw[dotted] (1.8,-0.6) -- (0.6,1.8);
+\draw[dotted] (-0.6,-1.8) -- (1.8,-0.6);
+\draw[dotted] (0.6,-1.8) -- (-1.8,-0.6);
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

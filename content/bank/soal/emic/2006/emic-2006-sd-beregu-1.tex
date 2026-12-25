@@ -8,17 +8,30 @@
 %   jenjang: SD
 %   peserta: beregu
 %   nomor: '1'
-%   negara: International
+%   negara: Internasional
 %   bidang: ko
 %   atribusi: EMIC 2006 SD
 %   asal: masuk/2026-12-24-emic-2006-sd-beregu-tq3h/EMIC_2006_Team_Contest.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: 6 (computed; no answer key in the source folder)
 % asli: content/bank/masuk/2026-12-24-emic-2006-sd-beregu-tq3h/asli/emic-2006-sd-beregu-1.txt
 % ---
 \begin{problem}
+Empat bilangan asli berbeda, semuanya lebih besar dari 3, ditempatkan dalam empat kotak di bawah.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+ \foreach \i in {0,1,2,3} { \draw (2*\i,0) rectangle (2*\i+1,1); }
+ \foreach \i in {0,1,2} { \node at (2*\i+1.5,0.5) {$+$}; }
+ \node at (7.6,0.5) {$=$};
+ \node at (8.4,0.5) {27};
+\end{tikzpicture}
+\end{center}
+
+Keempat bilangan tersebut disusun dari yang terkecil hingga terbesar. Dengan berapa cara berbeda kita dapat mengisi keempat kotak tersebut?
+\end{problem}
+
+\begin{problem-en}
 Four different natural numbers, all larger than 3, are placed in the four boxes below.
 
 \begin{center}
@@ -31,4 +44,4 @@ Four different natural numbers, all larger than 3, are placed in the four boxes 
 \end{center}
 
 The four numbers are arranged from the smallest to the largest. How many different ways can we fill the four boxes?
-\end{problem}
+\end{problem-en}

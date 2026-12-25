@@ -1,0 +1,39 @@
+% ---
+% id: aime-1993-9
+% status: tinjau
+% sumber:
+%   label: AIME 1993/9
+%   kompetisi: AIME
+%   tahun: 1993
+%   nomor: '9'
+%   negara: Amerika Serikat
+%   bidang: tb
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1993_AIME_Problems/Problem_9
+%   atribusi: AIME 1993
+%   asal: Archive 3.zip (AIME_1993.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: '118'
+% ---
+\begin{problem}
+Dua ribu titik diberikan pada sebuah lingkaran. Labeli salah satu titik dengan 1. Dari titik ini, hitung 2 titik searah jarum jam dan labeli titik ini dengan 2. Dari titik berlabel 2, hitung 3 titik searah jarum jam dan labeli titik ini dengan 3. (Lihat gambar.) Lanjutkan proses ini sampai label-label $1,2,3\dots,1993\,$ semuanya terpakai. Sebagian titik pada lingkaran akan memiliki lebih dari satu label dan sebagian titik tidak akan memiliki label. Berapakah bilangan bulat terkecil yang melabeli titik yang sama dengan 1993?
+
+\begin{center}
+\begin{tikzpicture}[]
+\draw[gray!60] (0,0) circle (2);
+\foreach \a in {0,15,...,345} \fill (\a:2) circle (1.5pt);
+\node at (90:2.35) {$1$};\node at (60:2.35) {$2$};\node at (15:2.35) {$3$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
+Two thousand points are given on a circle. Label one of the points 1. From this point, count 2 points in the clockwise direction and label this point 2. From the point labeled 2, count 3 points in the clockwise direction and label this point 3. (See figure.) Continue this process until the labels $1,2,3\dots,1993\,$ are all used. Some of the points on the circle will have more than one label and some points will not have a label. What is the smallest integer that labels the same point as 1993?
+
+\begin{center}
+\begin{tikzpicture}[]
+\draw[gray!60] (0,0) circle (2);
+\foreach \a in {0,15,...,345} \fill (\a:2) circle (1.5pt);
+\node at (90:2.35) {$1$};\node at (60:2.35) {$2$};\node at (15:2.35) {$3$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

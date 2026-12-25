@@ -1,0 +1,92 @@
+% ---
+% id: amc-10-2014-a-16
+% status: tinjau
+% sumber:
+%   label: AMC 10 2014 A/16
+%   kompetisi: AMC 10
+%   tahun: 2014
+%   babak: A
+%   nomor: '16'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2014_AMC_10A_Problems/Problem_16
+%   atribusi: AMC 10 2014 A
+%   asal: Archive 3.zip (AMC_10A_2014.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: E
+% ---
+\begin{problem}
+Pada persegi panjang $ABCD$, $AB=1$, $BC=2$, dan titik-titik $E$, $F$, dan $G$ berturut-turut adalah titik tengah $\overline{BC}$, $\overline{CD}$, dan $\overline{AD}$. Titik $H$ adalah titik tengah $\overline{GE}$. Berapakah luas daerah yang diarsir?
+
+\begin{center}
+\begin{tikzpicture}[scale=3]
+\coordinate (D) at (0,0);
+\coordinate (F) at (0.5,0);
+\coordinate (C) at (1,0);
+\coordinate (G) at (0,1);
+\coordinate (E) at (1,1);
+\coordinate (A) at (0,2);
+\coordinate (B) at (1,2);
+\coordinate (H) at (0.5,1);
+\coordinate (X) at (0.3333,0.6667);
+\coordinate (Y) at (0.6667,0.6667);
+\draw (A) -- (B) -- (C) -- (D) -- cycle;
+\draw (G) -- (E);
+\draw (A) -- (F) -- (B);
+\draw (D) -- (H) -- (C);
+\filldraw[fill=gray!50, draw=black] (H) -- (X) -- (F) -- (Y) -- cycle;
+\node[above left] at (A) {$A$};
+\node[above right] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[below left] at (D) {$D$};
+\node[right] at (E) {$E$};
+\node[below] at (F) {$F$};
+\node[left] at (G) {$G$};
+\node[above] at (H) {$H$};
+\node[below] at (0.25,0) {$\frac12$};
+\node[below] at (0.75,0) {$\frac12$};
+\node[right] at (1,0.5) {$1$};
+\node[right] at (1,1.5) {$1$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\dfrac{1}{12}$}{$\dfrac{\sqrt{3}}{18}$}{$\dfrac{\sqrt{2}}{12}$}{$\dfrac{\sqrt{3}}{12}$}{$\dfrac{1}{6}$}
+\end{problem}
+
+\begin{problem-en}
+In rectangle $ABCD$, $AB=1$, $BC=2$, and points $E$, $F$, and $G$ are midpoints of $\overline{BC}$, $\overline{CD}$, and $\overline{AD}$, respectively. Point $H$ is the midpoint of $\overline{GE}$. What is the area of the shaded region?
+
+\begin{center}
+\begin{tikzpicture}[scale=3]
+\coordinate (D) at (0,0);
+\coordinate (F) at (0.5,0);
+\coordinate (C) at (1,0);
+\coordinate (G) at (0,1);
+\coordinate (E) at (1,1);
+\coordinate (A) at (0,2);
+\coordinate (B) at (1,2);
+\coordinate (H) at (0.5,1);
+\coordinate (X) at (0.3333,0.6667);
+\coordinate (Y) at (0.6667,0.6667);
+\draw (A) -- (B) -- (C) -- (D) -- cycle;
+\draw (G) -- (E);
+\draw (A) -- (F) -- (B);
+\draw (D) -- (H) -- (C);
+\filldraw[fill=gray!50, draw=black] (H) -- (X) -- (F) -- (Y) -- cycle;
+\node[above left] at (A) {$A$};
+\node[above right] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[below left] at (D) {$D$};
+\node[right] at (E) {$E$};
+\node[below] at (F) {$F$};
+\node[left] at (G) {$G$};
+\node[above] at (H) {$H$};
+\node[below] at (0.25,0) {$\frac12$};
+\node[below] at (0.75,0) {$\frac12$};
+\node[right] at (1,0.5) {$1$};
+\node[right] at (1,1.5) {$1$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\dfrac{1}{12}$}{$\dfrac{\sqrt{3}}{18}$}{$\dfrac{\sqrt{2}}{12}$}{$\dfrac{\sqrt{3}}{12}$}{$\dfrac{1}{6}$}
+\end{problem-en}

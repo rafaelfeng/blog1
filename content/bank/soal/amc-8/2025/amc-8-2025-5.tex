@@ -1,0 +1,64 @@
+% ---
+% id: amc-8-2025-5
+% status: tinjau
+% sumber:
+%   label: AMC 8 2025/5
+%   kompetisi: AMC 8
+%   tahun: 2025
+%   nomor: '5'
+%   negara: Amerika Serikat
+%   bidang: ko
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_8_Problems/Problem_5
+%   atribusi: AMC 8 2025
+%   asal: Archive 3.zip (AMC_8_2025.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Betty mengendarai sebuah truk untuk mengantarkan paket-paket di sebuah lingkungan yang peta jalannya ditunjukkan di bawah. Betty mulai dari pabrik (berlabel $F$) dan berkendara ke lokasi $A$, kemudian $B$, kemudian $C$, sebelum kembali ke $F$. Berapakah jarak terpendek, dalam blok, yang dapat ia tempuh untuk menyelesaikan rute tersebut?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7,line width=0.8pt]
+\draw (0,0) grid (8,6);
+\filldraw[fill=white] (0,0) circle (0.4);
+\node at (0,0) {$B$};
+\filldraw[fill=white] (2,4) circle (0.4);
+\node at (2,4) {$C$};
+\filldraw[fill=white] (7,3) circle (0.4);
+\node at (7,3) {$A$};
+\filldraw[fill=white] (6,5) circle (0.4);
+\node at (6,5) {$F$};
+\draw[<->] (6,-0.2) -- (7,-0.2);
+\node[font=\footnotesize] at (6.5,-0.6) {1 block};
+\draw[<->] (8.2,1) -- (8.2,2);
+\node[font=\footnotesize,anchor=west] at (8.45,1.5) {1 block};
+\end{tikzpicture}
+\end{center}
+
+\choices{$20$}{$22$}{$24$}{$26$}{$28$}
+\end{problem}
+
+\begin{problem-en}
+Betty drives a truck to deliver packages in a neighborhood whose street map is shown below.
+Betty starts at the factory (labled $F$) and drives to location $A$, then $B$, then $C$, before returning to $F$. What is the shortest distance, in blocks, she can drive to complete the route?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7,line width=0.8pt]
+\draw (0,0) grid (8,6);
+\filldraw[fill=white] (0,0) circle (0.4);
+\node at (0,0) {$B$};
+\filldraw[fill=white] (2,4) circle (0.4);
+\node at (2,4) {$C$};
+\filldraw[fill=white] (7,3) circle (0.4);
+\node at (7,3) {$A$};
+\filldraw[fill=white] (6,5) circle (0.4);
+\node at (6,5) {$F$};
+\draw[<->] (6,-0.2) -- (7,-0.2);
+\node[font=\footnotesize] at (6.5,-0.6) {1 block};
+\draw[<->] (8.2,1) -- (8.2,2);
+\node[font=\footnotesize,anchor=west] at (8.45,1.5) {1 block};
+\end{tikzpicture}
+\end{center}
+
+\choices{$20$}{$22$}{$24$}{$26$}{$28$}
+\end{problem-en}

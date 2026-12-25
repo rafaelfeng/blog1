@@ -1,0 +1,32 @@
+% ---
+% id: usamo-2021-3
+% status: tinjau
+% sumber:
+%   label: USAMO 2021/3
+%   kompetisi: USAMO
+%   tahun: 2021
+%   nomor: '3'
+%   negara: Amerika Serikat
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2021_USAMO_Problems/Problem_3
+%   atribusi: USAMO 2021
+%   asal: Archive 3.zip (USAMO_2021.txt)
+%   ditambahkan: '2026-12-25'
+% ---
+\begin{problem}
+Let $n \ge 2$ be an integer. An $n \times n$ board is initially empty. Each minute, you may perform one of three moves:
+If there is an L-shaped tromino region of three cells without stones on the board (see figure; rotations not allowed), you may place a stone in each of those cells.
+If all cells in a column have a stone, you may remove all stones from that column.
+If all cells in a row have a stone, you may remove all stones from that row.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw (0,0) rectangle (4,4);
+\fill[gray!50] (0.2,3.8) -- (1.8,3.8) -- (1.8,1.8) -- (3.8,1.8) -- (3.8,0.2) -- (0.2,0.2) -- cycle;
+\draw[line width=2pt] (0.2,3.8) -- (1.8,3.8) -- (1.8,1.8) -- (3.8,1.8) -- (3.8,0.2) -- (0.2,0.2) -- cycle;
+\draw (0,2) -- (4,2);
+\draw (2,4) -- (2,0);
+\end{tikzpicture}
+\end{center}
+
+For which $n$ is it possible that, after some non-zero number of moves, the board has no stones?
+\end{problem}

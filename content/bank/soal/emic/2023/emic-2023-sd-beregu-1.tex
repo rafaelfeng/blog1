@@ -8,19 +8,32 @@
 %   jenjang: SD
 %   peserta: beregu
 %   nomor: '1'
-%   negara: International
+%   negara: Internasional
 %   bidang: ko
 %   atribusi: EMIC 2023 SD
 %   asal: masuk/2026-12-24-emic-2023-sd-beregu-ft97/EMIC_2023_Team_Contest.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '144'
-% periksa:
-%   - pilihan
 % asli: content/bank/masuk/2026-12-24-emic-2023-sd-beregu-ft97/asli/emic-2023-sd-beregu-1.txt
 % ---
 \begin{problem}
+Diberikan segienam beraturan, kita membuat semua segitiga yang mungkin dari titik-titik sudutnya. Kita menemukan bahwa:
+\begin{itemize}
+ \item Terdapat $L$ segitiga lancip yang mungkin.
+ \item Terdapat $M$ segitiga siku-siku yang mungkin.
+ \item Terdapat $N$ segitiga tumpul yang mungkin.
+\end{itemize}
+Segitiga-segitiga dianggap berbeda jika memiliki sedikitnya satu titik sudut yang berbeda, meskipun segitiga-segitiga tersebut kongruen. Berapa nilai $L\times M\times N$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+ \foreach \l/\a in {A/120,B/60,C/0,D/-60,E/-120,F/180} { \coordinate (\l) at (\a:1.2); \node at (\a:1.5) {$\l$}; }
+ \draw (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
 Given a regular hexagon, we construct all possible triangles from its vertices. We find that:
 \begin{itemize}
  \item There are $L$ possible acute triangles.
@@ -35,4 +48,4 @@ Triangles are considered distinct if they have at least one different vertex, ev
  \draw (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
 \end{tikzpicture}
 \end{center}
-\end{problem}
+\end{problem-en}

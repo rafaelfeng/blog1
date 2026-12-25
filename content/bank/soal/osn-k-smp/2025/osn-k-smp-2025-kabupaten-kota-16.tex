@@ -1,0 +1,53 @@
+% ---
+% id: osn-k-smp-2025-kabupaten-kota-16
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2025 Kabupaten/Kota/16
+%   kompetisi: OSN-K SMP
+%   tahun: 2025
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '16'
+%   negara: Indonesia
+%   bidang: al
+%   atribusi: OSN-K SMP 2025
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2025.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Sejumlah kertas berbentuk persegi panjang ditumpuk kemudian dilipat dua sekaligus untuk membentuk buku. Buku yang terbentuk diberi nomor halaman berurutan mulai dari 1, 2, 3, dan seterusnya hingga akhir. Jika salah satu lembar kertas dari buku tersebut diambil, jumlah keempat nomor halamannya adalah 122. Banyak kertas yang digunakan untuk menyusun buku tersebut adalah \dots lembar.
+
+Contoh. Berikut ini adalah ilustrasi dari buku menggunakan 2 lembar kertas.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\begin{scope}
+\filldraw[fill=cyan!70!blue] (0,0) rectangle (4.5,3);
+\filldraw[fill=yellow] (0.4,0.4) rectangle (4.9,3.4);
+\end{scope}
+\begin{scope}[xshift=7cm]
+\foreach \k/\lbl in {3/5,2/3,1/1} {
+ \filldraw[fill=yellow] (1,0.15) -- (2.2+0.45*\k,0) -- (2.2+0.45*\k,3.3) -- (1,3.45) -- cycle;
+ \node[font=\scriptsize] at (2+0.45*\k,3.05) {\lbl};
+}
+\filldraw[fill=cyan!70!blue] (0,0.4) -- (2.2,0) -- (2.2,3.3) -- (0,3.7) -- cycle;
+\end{scope}
+\begin{scope}[yshift=-4.5cm]
+\filldraw[fill=yellow] (0,0) rectangle (4.5,3);
+\node[font=\scriptsize] at (0.3,2.7) {4};
+\node[font=\scriptsize] at (4.2,2.7) {5};
+\node[font=\scriptsize] at (6.25,1.5) {Dibalik $\longrightarrow$};
+\end{scope}
+\begin{scope}[xshift=8cm,yshift=-4.5cm]
+\filldraw[fill=yellow] (0,0) rectangle (4.5,3);
+\node[font=\scriptsize] at (0.3,2.7) {3};
+\node[font=\scriptsize] at (4.2,2.7) {6};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+Jumlah nomor halaman untuk lembar kertas berwarna kuning adalah $3 + 4 + 5 + 6 = 18$.
+
+\choices{60}{15}{12}{10}
+\end{problem}

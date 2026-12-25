@@ -1,0 +1,88 @@
+% ---
+% id: amc-10-2014-a-13
+% status: tinjau
+% sumber:
+%   label: AMC 10 2014 A/13
+%   kompetisi: AMC 10
+%   tahun: 2014
+%   babak: A
+%   nomor: '13'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2014_AMC_10A_Problems/Problem_13
+%   atribusi: AMC 10 2014 A
+%   asal: Archive 3.zip (AMC_10A_2014.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+$\triangle ABC$ sama sisi memiliki panjang sisi $1$, dan persegi-persegi $ABDE$, $BCHI$, $CAFG$ terletak di luar segitiga. Berapakah luas segienam $DEFGHI$?
+
+\begin{center}
+\begin{tikzpicture}[scale=2, font=\small]
+\coordinate (A) at (0.5,0.8660254);
+\coordinate (B) at (0,0);
+\coordinate (C) at (1,0);
+\coordinate (E) at (-0.3660254,1.3660254);
+\coordinate (D) at (-0.8660254,0.5);
+\coordinate (F) at (1.3660254,1.3660254);
+\coordinate (G) at (1.8660254,0.5);
+\coordinate (I) at (0,-1);
+\coordinate (H) at (1,-1);
+\draw (A) -- (B) -- (C) -- cycle;
+\draw (A) -- (E) -- (D) -- (B);
+\draw (A) -- (F) -- (G) -- (C);
+\draw (B) -- (I) -- (H) -- (C);
+\draw (E) -- (F);
+\draw (D) -- (I);
+\draw (H) -- (G);
+\node[above] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[left] at (D) {$D$};
+\node[left] at (E) {$E$};
+\node[right] at (F) {$F$};
+\node[right] at (G) {$G$};
+\node[below right] at (H) {$H$};
+\node[below left] at (I) {$I$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\dfrac{12+3\sqrt{3}}{4}$}{$\dfrac{9}{2}$}{$3+\sqrt{3}$}{$\dfrac{6+3\sqrt{3}}{2}$}{$6$}
+\end{problem}
+
+\begin{problem-en}
+Equilateral $\triangle ABC$ has side length $1$, and squares $ABDE$, $BCHI$, $CAFG$ lie outside the triangle. What is the area of hexagon $DEFGHI$?
+
+\begin{center}
+\begin{tikzpicture}[scale=2, font=\small]
+\coordinate (A) at (0.5,0.8660254);
+\coordinate (B) at (0,0);
+\coordinate (C) at (1,0);
+\coordinate (E) at (-0.3660254,1.3660254);
+\coordinate (D) at (-0.8660254,0.5);
+\coordinate (F) at (1.3660254,1.3660254);
+\coordinate (G) at (1.8660254,0.5);
+\coordinate (I) at (0,-1);
+\coordinate (H) at (1,-1);
+\draw (A) -- (B) -- (C) -- cycle;
+\draw (A) -- (E) -- (D) -- (B);
+\draw (A) -- (F) -- (G) -- (C);
+\draw (B) -- (I) -- (H) -- (C);
+\draw (E) -- (F);
+\draw (D) -- (I);
+\draw (H) -- (G);
+\node[above] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[left] at (D) {$D$};
+\node[left] at (E) {$E$};
+\node[right] at (F) {$F$};
+\node[right] at (G) {$G$};
+\node[below right] at (H) {$H$};
+\node[below left] at (I) {$I$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\dfrac{12+3\sqrt{3}}{4}$}{$\dfrac{9}{2}$}{$3+\sqrt{3}$}{$\dfrac{6+3\sqrt{3}}{2}$}{$6$}
+\end{problem-en}

@@ -1,0 +1,36 @@
+% ---
+% id: osn-k-sd-2021-kabupaten-kota-3
+% status: tinjau
+% sumber:
+%   label: OSN-K SD 2021 Kabupaten/Kota/3
+%   kompetisi: OSN-K SD
+%   tahun: 2021
+%   jenjang: SD
+%   babak: Kabupaten/Kota
+%   nomor: '3'
+%   negara: Indonesia
+%   atribusi: OSN-K SD 2021
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SD_2021.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: A
+% ---
+\begin{problem}
+Perhatikan diagram berikut dengan cermat.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\node[font=\bfseries] at (3.2,6.6) {Banyak Pengunjung};
+\node[font=\bfseries] at (3.2,6.2) {Taman Bermain};
+\foreach \i/\cat/\len/\lab in {5/Sabtu/45/45,4/Jumat/36/{},3/Kamis/40/40,2/Rabu/32/{},1/Selasa/20/20,0/Senin/25/25} {
+ \node[left] at (-0.2,\i) {\cat};
+ \fill[blue!70!cyan] (0,\i-0.3) rectangle (\len/10,\i+0.3);
+ \node[right] at (\len/10+0.1,\i) {\lab};
+}
+\draw[red!60] (-1.6,-0.7) rectangle (5.6,6.0);
+\end{tikzpicture}
+\end{center}
+
+Jika rata-rata banyak pengunjung adalah 33 orang maka banyak pengunjung pada hari Rabu dan Jumat berturut-turut yang mungkin adalah \dots\ orang.
+
+\choices{32 dan 36}{34 dan 34}{34 dan 36}{35 dan 35}
+\end{problem}

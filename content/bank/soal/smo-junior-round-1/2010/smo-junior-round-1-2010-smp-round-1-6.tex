@@ -13,12 +13,38 @@
 %   atribusi: SMO Junior Round 1 2010 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2010-smp-round-1-t7j9/Singapore_Mathematical_Olympiad_(SMO)_2010_Junior_Section,_Round_1.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: D
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2010-smp-round-1-t7j9/asli/smo-junior-round-1-2010-smp-round-1-6.txt
 % ---
 \begin{problem}
+Pada diagram, $\triangle ABC$ dan $\triangle CDE$ adalah segitiga-segitiga sama sisi. Diketahui $\angle EBD = 62^{\circ}$ dan $\angle AEB = x^{\circ}$, berapakah nilai dari $x$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (A) at (0,3.4);
+\coordinate (B) at (-1.6,0);
+\coordinate (C) at (1.6,0);
+\coordinate (D) at (0,-2.0);
+\coordinate (E) at (0.2,0.4);
+\draw (A) -- (B) -- (C) -- cycle;
+\draw (A) -- (E) -- (B);
+\draw (E) -- (C);
+\draw (B) -- (D) -- (C);
+\draw (E) -- (D);
+\node[above] at (A) {$A$};
+\node[left] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[below] at (D) {$D$};
+\node[above right] at (E) {$E$};
+\node at (-0.35,0.75) {$x^{\circ}$};
+\draw (B) ++(0.45,0.35) arc (35:60:0.55);
+\end{tikzpicture}
+\end{center}
+
+\choices{$100$}{$118$}{$120$}{$122$}{$135$}
+\end{problem}
+
+\begin{problem-en}
 In the diagram, $\triangle ABC$ and $\triangle CDE$ are equilateral triangles.
 Given that $\angle EBD = 62^{\circ}$ and $\angle AEB = x^{\circ}$, what is the value of $x$?
 
@@ -45,4 +71,4 @@ Given that $\angle EBD = 62^{\circ}$ and $\angle AEB = x^{\circ}$, what is the v
 \end{center}
 
 \choices{$100$}{$118$}{$120$}{$122$}{$135$}
-\end{problem}
+\end{problem-en}

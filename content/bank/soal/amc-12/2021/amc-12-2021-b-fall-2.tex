@@ -13,13 +13,11 @@
 %   atribusi: AMC 12 2021 B (Fall)
 %   asal: masuk/2026-12-25-amc-12-2021-b-fall-9fia/AMC_12B_(Fall)_2021.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: B
 % asli: content/bank/masuk/2026-12-25-amc-12-2021-b-fall-9fia/asli/amc-12-2021-b-fall-2.txt
 % ---
 \begin{problem}
-What is the area of the shaded figure shown below?
+Berapakah luas gambar berbayang yang ditunjukkan di bawah?
 
 \begin{center}
 \begin{tikzpicture}[scale=1.1]
@@ -41,3 +39,27 @@ What is the area of the shaded figure shown below?
 
 \choices{$4$}{$6$}{$8$}{$10$}{$12$}
 \end{problem}
+
+\begin{problem-en}
+What is the area of the shaded figure shown below?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\fill[gray!15] (1,0) -- (3,5) -- (5,0) -- (3,2) -- cycle;
+\foreach \i in {1,...,6} {
+\draw[gray,dashed] (\i,0) -- (\i,5);
+\node at (\i,0) [anchor=north] {$\i$};
+}
+\foreach \i in {1,...,5} {
+\draw[gray,dashed] (0,\i) -- (6,\i);
+\node at (0,\i) [anchor=east] {$\i$};
+}
+\node at (0,0) [anchor=north east] {$0$};
+\draw[->,line width=1.5pt] (0,0) -- (6.35,0);
+\draw[->,line width=1.5pt] (0,0) -- (0,5.35);
+\draw[line width=1.5pt] (1,0) -- (3,5) -- (5,0) -- (3,2) -- cycle;
+\end{tikzpicture}
+\end{center}
+
+\choices{$4$}{$6$}{$8$}{$10$}{$12$}
+\end{problem-en}

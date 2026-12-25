@@ -7,7 +7,7 @@
 %   tahun: 2011
 %   peserta: beregu
 %   nomor: '2'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2011
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2011-beregu-hz9i/gemini-code-1797810061152.txt
@@ -15,6 +15,19 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2011-beregu-hz9i/asli/iwymic-2011-beregu-2.txt
 % ---
 \begin{problem}
+Sebuah domino adalah keping $1\times2$ atau $2\times1$. Tujuh belas domino diletakkan pada papan $5\times8$, menyisakan enam kotak kosong. Tiga dari kotak-kotak tersebut ditandai pada gambar di bawah ini dengan lingkaran putih. Dua kotak yang ditandai dengan lingkaran hitam tidak kosong. Tiga kotak kosong lainnya berada pada kolom vertikal yang sama. Kolom manakah yang memuatnya?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+ \draw (0,0) grid (8,5);
+ \foreach \c in {1,...,8} { \node at (\c-0.5,5.4) {\small\c}; }
+ \fill (3.5,4.5) circle (0.25) (7.5,0.5) circle (0.25);
+ \draw (3.5,3.5) circle (0.25) (1.5,1.5) circle (0.25) (7.5,1.5) circle (0.25);
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
 A domino is a $1\times 2$ or $2\times 1$ piece. Seventeen dominoes are placed on a $5\times 8$ board, leaving six vacant squares. Three of these squares are marked in the diagram below with white circles. The two squares marked with black circles are not vacant. The other three vacant squares are in the same vertical column. Which column contains them?
 
 \begin{center}
@@ -76,4 +89,4 @@ A domino is a $1\times 2$ or $2\times 1$ piece. Seventeen dominoes are placed on
 \end{scope}
 \end{tikzpicture}
 \end{center}
-\end{problem}
+\end{problem-en}

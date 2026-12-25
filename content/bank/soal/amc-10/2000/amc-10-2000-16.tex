@@ -1,0 +1,55 @@
+% ---
+% id: amc-10-2000-16
+% status: tinjau
+% sumber:
+%   label: AMC 10 2000/16
+%   kompetisi: AMC 10
+%   tahun: 2000
+%   nomor: '16'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_10_Problems/Problem_16
+%   atribusi: AMC 10 2000
+%   asal: Archive 3.zip (AMC_10_2000.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Diagram berikut menunjukkan $28$ titik kisi, masing-masing berjarak satu satuan dari tetangga terdekatnya. Ruas garis $AB$ berpotongan dengan ruas garis $CD$ di $E$. Tentukan panjang ruas garis $AE$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,line width=0.8pt]
+\foreach \x in {0,...,6} {\foreach \y in {0,...,3} {\fill (\x,\y) circle (1.6pt);}}
+\draw (6,0)--(0,3);
+\draw (2,0)--(4,2);
+\fill (0,3) circle (2.6pt) (6,0) circle (2.6pt) (4,2) circle (2.6pt) (2,0) circle (2.6pt) (3.3333,1.3333) circle (2.6pt);
+\node[above left] at (0,3) {$A$};
+\node[below right] at (6,0) {$B$};
+\node[above right] at (4,2) {$C$};
+\node[below] at (2,0) {$D$};
+\node[above] at (3.3333,1.3333) {$E$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{4\sqrt{5}}{3}$}{$\frac{5\sqrt{5}}{3}$}{$\frac{12\sqrt{5}}{7}$}{$2\sqrt{5}$}{$\frac{5\sqrt{65}}{9}$}
+\end{problem}
+
+\begin{problem-en}
+The diagram shows $28$ lattice points, each one unit from its nearest neighbors. Segment $AB$ meets segment $CD$ at $E$. Find the length of segment $AE$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,line width=0.8pt]
+\foreach \x in {0,...,6} {\foreach \y in {0,...,3} {\fill (\x,\y) circle (1.6pt);}}
+\draw (6,0)--(0,3);
+\draw (2,0)--(4,2);
+\fill (0,3) circle (2.6pt) (6,0) circle (2.6pt) (4,2) circle (2.6pt) (2,0) circle (2.6pt) (3.3333,1.3333) circle (2.6pt);
+\node[above left] at (0,3) {$A$};
+\node[below right] at (6,0) {$B$};
+\node[above right] at (4,2) {$C$};
+\node[below] at (2,0) {$D$};
+\node[above] at (3.3333,1.3333) {$E$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{4\sqrt{5}}{3}$}{$\frac{5\sqrt{5}}{3}$}{$\frac{12\sqrt{5}}{7}$}{$2\sqrt{5}$}{$\frac{5\sqrt{65}}{9}$}
+\end{problem-en}

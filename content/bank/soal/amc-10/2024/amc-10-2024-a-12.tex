@@ -1,0 +1,50 @@
+% ---
+% id: amc-10-2024-a-12
+% status: tinjau
+% sumber:
+%   label: AMC 10 2024 A/12
+%   kompetisi: AMC 10
+%   tahun: 2024
+%   babak: A
+%   nomor: '12'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2024_AMC_10A_Problems/Problem_12
+%   atribusi: AMC 10 2024 A
+%   asal: Archive 3.zip (AMC_10A_2024.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: E
+% ---
+\begin{problem}
+Zelda memainkan gim Adventures of Math pada 1 Agustus dan mencetak $1{,}700$ poin. Ia terus bermain setiap hari selama $5$ hari berikutnya. Diagram batang di bawah ini menunjukkan perubahan harian skornya dibandingkan dengan hari sebelumnya. (Sebagai contoh, skor Zelda pada 2 Agustus adalah $1{,}700 + 80 = 1{,}780$ poin.) Berapakah rata-rata skor Zelda dalam poin selama $6$ hari tersebut?
+
+\begin{center}
+\begin{tikzpicture}[]
+\foreach \y in {-100,-80,...,100} \draw[gray!40] (0,\y/40) -- (6,\y/40);
+\foreach \y in {-100,-80,...,100} \node[left,font=\scriptsize] at (0,\y/40) {$\y$};
+\foreach \x/\v/\d in {1/80/2,2/-90/3,3/-10/4,4/60/5,5/-40/6} {\draw[fill=gray!50] (\x-0.3,0) rectangle (\x+0.3,\v/40);\node[font=\scriptsize] at (\x,-2.8) {Aug. \d};}
+\draw (0,-2.5) -- (0,2.5) (0,0) -- (6,0);
+\foreach \x/\v/\p in {1/{+80}/above,4/{+60}/above} \node[above,font=\scriptsize] at (\x,{\x==1 ? 2 : 1.5}) {$\v$};
+\node[below,font=\scriptsize,fill=white,inner sep=1pt] at (2,-2.28) {$-90$};\node[below,font=\scriptsize,fill=white,inner sep=1pt] at (3,-0.3) {$-10$};\node[below,font=\scriptsize,fill=white,inner sep=1pt] at (5,-1.05) {$-40$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$1700$}{$1702$}{$1703$}{$1713$}{$1715$}
+\end{problem}
+
+\begin{problem-en}
+Zelda played the Adventures of Math game on August 1 and scored $1{,}700$ points. She continued to play daily over the next $5$ days. The bar chart below shows the daily change in her score compared to the day before. (For example, Zelda's score on August 2 was $1{,}700 + 80 = 1{,}780$ points.) What was Zelda's average score in points over the $6$ days?
+
+\begin{center}
+\begin{tikzpicture}[]
+\foreach \y in {-100,-80,...,100} \draw[gray!40] (0,\y/40) -- (6,\y/40);
+\foreach \y in {-100,-80,...,100} \node[left,font=\scriptsize] at (0,\y/40) {$\y$};
+\foreach \x/\v/\d in {1/80/2,2/-90/3,3/-10/4,4/60/5,5/-40/6} {\draw[fill=gray!50] (\x-0.3,0) rectangle (\x+0.3,\v/40);\node[font=\scriptsize] at (\x,-2.8) {Aug. \d};}
+\draw (0,-2.5) -- (0,2.5) (0,0) -- (6,0);
+\foreach \x/\v/\p in {1/{+80}/above,4/{+60}/above} \node[above,font=\scriptsize] at (\x,{\x==1 ? 2 : 1.5}) {$\v$};
+\node[below,font=\scriptsize,fill=white,inner sep=1pt] at (2,-2.28) {$-90$};\node[below,font=\scriptsize,fill=white,inner sep=1pt] at (3,-0.3) {$-10$};\node[below,font=\scriptsize,fill=white,inner sep=1pt] at (5,-1.05) {$-40$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$1700$}{$1702$}{$1703$}{$1713$}{$1715$}
+\end{problem-en}

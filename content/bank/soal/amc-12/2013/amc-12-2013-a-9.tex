@@ -13,13 +13,11 @@
 %   atribusi: AMC 12 2013 A
 %   asal: masuk/2026-12-25-amc-12-2013-a-8hcx/AMC_12A_2013.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: C
 % asli: content/bank/masuk/2026-12-25-amc-12-2013-a-8hcx/asli/amc-12-2013-a-9.txt
 % ---
 \begin{problem}
-In $\triangle ABC$, $AB=AC=28$ and $BC=20$. Points $D,E,$ and $F$ are on sides $\overline{AB}$, $\overline{BC}$, and $\overline{AC}$, respectively, such that $\overline{DE}$ and $\overline{EF}$ are parallel to $\overline{AC}$ and $\overline{AB}$, respectively. What is the perimeter of parallelogram $ADEF$?
+Pada $\triangle ABC$, $AB=AC=28$ dan $BC=20$. Titik-titik $D,E,$ dan $F$ berturut-turut terletak pada sisi-sisi $\overline{AB}$, $\overline{BC}$, dan $\overline{AC}$, sehingga $\overline{DE}$ dan $\overline{EF}$ berturut-turut sejajar dengan $\overline{AC}$ dan $\overline{AB}$. Berapakah keliling jajar genjang $ADEF$?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.2]
@@ -42,3 +40,28 @@ In $\triangle ABC$, $AB=AC=28$ and $BC=20$. Points $D,E,$ and $F$ are on sides $
 
 \choices{$48$}{$52$}{$56$}{$60$}{$72$}
 \end{problem}
+
+\begin{problem-en}
+In $\triangle ABC$, $AB=AC=28$ and $BC=20$. Points $D,E,$ and $F$ are on sides $\overline{AB}$, $\overline{BC}$, and $\overline{AC}$, respectively, such that $\overline{DE}$ and $\overline{EF}$ are parallel to $\overline{AC}$ and $\overline{AB}$, respectively. What is the perimeter of parallelogram $ADEF$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.2]
+\draw (10,{sqrt(684)}) -- (0,0) -- (20,0) -- cycle;
+\draw ({50/7},{5*sqrt(684)/7}) -- ({100/7},0) -- ({120/7},{2*sqrt(684)/7});
+\fill (10,{sqrt(684)}) circle (2pt);
+\fill (0,0) circle (2pt);
+\fill (20,0) circle (2pt);
+\fill ({50/7},{5*sqrt(684)/7}) circle (2pt);
+\fill ({100/7},0) circle (2pt);
+\fill ({120/7},{2*sqrt(684)/7}) circle (2pt);
+\node at (10,{sqrt(684)}) [above left] {$A$};
+\node at (0,0) [below left] {$B$};
+\node at (20,0) [below right] {$C$};
+\node at ({50/7},{5*sqrt(684)/7}) [left] {$D$};
+\node at ({100/7},0) [below] {$E$};
+\node at ({120/7},{2*sqrt(684)/7}) [right] {$F$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$48$}{$52$}{$56$}{$60$}{$72$}
+\end{problem-en}

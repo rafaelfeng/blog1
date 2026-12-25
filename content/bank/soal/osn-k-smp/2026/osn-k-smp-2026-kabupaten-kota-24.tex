@@ -1,0 +1,63 @@
+% ---
+% id: osn-k-smp-2026-kabupaten-kota-24
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2026 Kabupaten/Kota/24
+%   kompetisi: OSN-K SMP
+%   tahun: 2026
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '24'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN-K SMP 2026
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2026.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: D
+% ---
+\begin{problem}
+Sebuah prisma segienam beraturan (gambar 1) dipotong oleh bidang datar yang memotong semua sisi tegaknya menjadi bangun ABCDEF.PQRSTU (gambar 2) sebagai contoh gambar berikut:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\begin{scope}
+\coordinate (A) at (-1.5,0); \coordinate (B) at (1.5,0);
+\coordinate (C) at (2.5,1.2); \coordinate (D) at (1.5,2); \coordinate (E) at (-1.5,2); \coordinate (F) at (-2.5,1.2);
+\coordinate (Pp) at (-1.5,4); \coordinate (Qp) at (1.5,4);
+\coordinate (Rp) at (2.5,5.2); \coordinate (Sp) at (1.5,6); \coordinate (Tp) at (-1.5,6); \coordinate (Up) at (-2.5,5.2);
+\draw[thick,green!50!black] (A)--(B)--(C) (B)--(Qp) (A)--(Pp) (F)--(Up) (C)--(Rp);
+\draw[thick,green!50!black,dashed] (F)--(E)--(D)--(C) (E)--(Tp) (D)--(Sp);
+\draw[thick,green!50!black] (Pp)--(Qp)--(Rp)--(Sp)--(Tp)--(Up)--cycle;
+\foreach \p in {A,B,C,D,E,F} \fill (\p) circle (2.5pt);
+\node[below] at (A) {$A$}; \node[below] at (B) {$B$};
+\node[right] at (C) {$C$}; \node[above right] at (D) {$D$};
+\node[above left] at (E) {$E$}; \node[left] at (F) {$F$};
+\node[left] at (Pp) {$P'$}; \node[right] at (Qp) {$Q'$};
+\node[right] at (Rp) {$R'$}; \node[above] at (Sp) {$S'$};
+\node[above] at (Tp) {$T'$}; \node[left] at (Up) {$U'$};
+\node at (0,-2.2) {Gambar 1};
+\end{scope}
+\begin{scope}[xshift=9cm]
+\coordinate (A) at (-1.5,0); \coordinate (B) at (1.5,0);
+\coordinate (C) at (2.5,1.2); \coordinate (D) at (1.5,2); \coordinate (E) at (-1.5,2); \coordinate (F) at (-2.5,1.2);
+\coordinate (P) at (-1.5,2.6); \coordinate (Q) at (1.5,3.2);
+\coordinate (R) at (2.5,4.2); \coordinate (S) at (1.5,5.6); \coordinate (T) at (-1.5,5.2); \coordinate (U) at (-2.5,4);
+\draw[thick,green!50!black] (A)--(B)--(C) (B)--(Q) (A)--(P) (F)--(U) (C)--(R);
+\draw[thick,green!50!black,dashed] (F)--(E)--(D)--(C) (E)--(T) (D)--(S);
+\draw[thick,green!50!black] (P)--(Q)--(R)--(S)--(T)--(U)--cycle;
+\foreach \p in {A,B,C,D,E,F} \fill (\p) circle (2.5pt);
+\node[below] at (A) {$A$}; \node[below] at (B) {$B$};
+\node[right] at (C) {$C$}; \node[above right] at (D) {$D$};
+\node[above left] at (E) {$E$}; \node[left] at (F) {$F$};
+\node[left] at (P) {$P$}; \node[above] at (Q) {$Q$};
+\node[right] at (R) {$R$}; \node[above] at (S) {$S$};
+\node[above] at (T) {$T$}; \node[left] at (U) {$U$};
+\node at (0,-2.2) {Gambar 2};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+Bagian atasnya adalah segienam PQRSTU yang belum tentu merupakan segienam beraturan. Jika $AP = a, BQ = b, CR = c$ dengan $a, b, c$ anggota dari himpunan $\{8, 15, 17\}$, nilai terbesar yang mungkin untuk $AP + BQ + CR + DS + ET + FU$ adalah \dots
+
+\choices{80}{96}{120}{144}
+\end{problem}

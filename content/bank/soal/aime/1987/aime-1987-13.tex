@@ -1,0 +1,37 @@
+% ---
+% id: aime-1987-13
+% status: tinjau
+% sumber:
+%   label: AIME 1987/13
+%   kompetisi: AIME
+%   tahun: 1987
+%   nomor: '13'
+%   negara: Amerika Serikat
+%   bidang: ko
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1987_AIME_Problems/Problem_13
+%   atribusi: AIME 1987
+%   asal: Archive 3.zip (AIME_1987.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: '931'
+% ---
+\begin{problem}
+Suatu barisan $r_1, r_2, \dots, r_n$ dari bilangan-bilangan real berbeda dapat diurutkan menaik dengan satu atau lebih ``lintasan gelembung''. Suatu lintasan gelembung melalui suatu barisan terdiri dari membandingkan suku kedua dengan suku pertama, dan menukarnya jika dan hanya jika suku kedua lebih kecil, lalu membandingkan suku ketiga dengan suku kedua dan menukarnya jika dan hanya jika suku ketiga lebih kecil, dan seterusnya secara berurutan, hingga membandingkan suku terakhir, $r_n$, dengan pendahulunya saat itu dan menukarnya jika dan hanya jika suku terakhir lebih kecil.
+
+Contoh di bawah menunjukkan bagaimana barisan 1, 9, 8, 7 diubah menjadi barisan 1, 8, 7, 9 oleh satu lintasan gelembung. Bilangan-bilangan yang dibandingkan pada setiap langkah digarisbawahi.
+$\underline{1 \quad 9} \quad 8 \quad 7$
+$1 \quad {}\underline{9 \quad 8} \quad 7$
+$1 \quad 8 \quad \underline{9 \quad 7}$
+$1 \quad 8 \quad 7 \quad 9$
+Misalkan $n = 40$, dan suku-suku dari barisan awal $r_1, r_2, \dots, r_{40}$ berbeda satu sama lain dan berada dalam urutan acak. Misalkan $p/q$, paling sederhana, adalah peluang bahwa bilangan yang bermula sebagai $r_{20}$ akan berakhir, setelah satu lintasan gelembung, di tempat ke-$30$. Tentukan $p + q$.
+\end{problem}
+
+\begin{problem-en}
+A given sequence $r_1, r_2, \dots, r_n$ of distinct real numbers can be put in ascending order by means of one or more "bubble passes". A bubble pass through a given sequence consists of comparing the second term with the first term, and exchanging them if and only if the second term is smaller, then comparing the third term with the second term and exchanging them if and only if the third term is smaller, and so on in order, through comparing the last term, $r_n$, with its current predecessor and exchanging them if and only if the last term is smaller.
+
+The example below shows how the sequence 1, 9, 8, 7 is transformed into the sequence 1, 8, 7, 9 by one bubble pass. The numbers compared at each step are underlined.
+$\underline{1 \quad 9} \quad 8 \quad 7$
+$1 \quad {}\underline{9 \quad 8} \quad 7$
+$1 \quad 8 \quad \underline{9 \quad 7}$
+$1 \quad 8 \quad 7 \quad 9$
+Suppose that $n = 40$, and that the terms of the initial sequence $r_1, r_2, \dots, r_{40}$ are distinct from one another and are in random order. Let $p/q$, in lowest terms, be the probability that the number that begins as $r_{20}$ will end up, after one bubble pass, in the $30^{\text{th}}$ place. Find $p + q$.
+\end{problem-en}

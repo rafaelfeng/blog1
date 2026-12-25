@@ -8,18 +8,16 @@
 %   jenjang: SD
 %   peserta: beregu
 %   nomor: '4'
-%   negara: International
+%   negara: Internasional
 %   bidang: ko
 %   atribusi: EMIC 2023 SD
 %   asal: masuk/2026-12-24-emic-2023-sd-beregu-ft97/EMIC_2023_Team_Contest.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '228'
 % asli: content/bank/masuk/2026-12-24-emic-2023-sd-beregu-ft97/asli/emic-2023-sd-beregu-4.txt
 % ---
 \begin{problem}
-There are 8 circles on a rectangular board as shown in the diagram below. The distances between any pair of adjacent circles, horizontally or vertically, are all equal. Boris wants to colour some circles in red. How many ways can Boris colour some of the circles so that the resulting board has no line of symmetry?
+Terdapat 8 lingkaran pada papan persegi panjang seperti ditunjukkan pada diagram di bawah. Jarak antara sebarang sepasang lingkaran bersebelahan, horizontal maupun vertikal, semuanya sama. Boris ingin mewarnai beberapa lingkaran dengan warna merah. Dengan berapa cara Boris dapat mewarnai beberapa lingkaran sehingga papan yang dihasilkan tidak memiliki garis simetri?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
@@ -28,3 +26,14 @@ There are 8 circles on a rectangular board as shown in the diagram below. The di
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+There are 8 circles on a rectangular board as shown in the diagram below. The distances between any pair of adjacent circles, horizontally or vertically, are all equal. Boris wants to colour some circles in red. How many ways can Boris colour some of the circles so that the resulting board has no line of symmetry?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+ \draw (-0.6,-0.6) rectangle (3.6,1.6);
+ \foreach \x in {0,...,3} { \foreach \y in {0,1} { \draw (\x,\y) circle (0.25); } }
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

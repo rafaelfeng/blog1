@@ -1,0 +1,37 @@
+% ---
+% id: osn-p-smp-2010-provinsi-6
+% status: tinjau
+% sumber:
+%   label: OSN-P SMP 2010 Provinsi/6
+%   kompetisi: OSN-P SMP
+%   tahun: 2010
+%   jenjang: SMP
+%   babak: Provinsi
+%   nomor: '6'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN-P SMP 2010
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Provinsi_Matematika_SMP_2010.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: '5.6'
+% ---
+\begin{problem}
+Perhatikan gambar jajaran genjang di bawah ini. Jika sudut BPC dan BQD siku-siku, dan $BP=4$ cm, $DP=4$ cm, dan $DC=7$ cm, tentukan panjang BQ?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+ \coordinate (A) at (-3,0);
+ \coordinate (B) at (4,0);
+ \coordinate (C) at (7,4);
+ \coordinate (D) at (0,4);
+ \coordinate (P) at (4,4);
+ \coordinate (Q) at (-0.48,3.36);
+ \draw[thick] (A) node[below left] {$A$} -- (B) node[below right] {$B$} -- (C) node[above right] {$C$} -- (D) node[above left] {$D$} -- cycle;
+ \draw[thick] (B) -- (P) node[above] {$P$};
+ \draw[thick] (B) -- (Q) node[left] {$Q$};
+ \draw (3.6,4) -- (3.6,3.6) -- (4,3.6);
+ \draw ($(Q)!0.4cm!(B)$) -- ($(Q)!0.4cm!(B)!0.4cm!90:(B)$) -- ($(Q)!0.4cm!(A)$);
+ \foreach \p in {A,B,C,D,P,Q} \fill (\p) circle (2pt);
+\end{tikzpicture}
+\end{center}
+\end{problem}

@@ -1,0 +1,73 @@
+% ---
+% id: amc-8-2025-25
+% status: tinjau
+% sumber:
+%   label: AMC 8 2025/25
+%   kompetisi: AMC 8
+%   tahun: 2025
+%   nomor: '25'
+%   negara: Amerika Serikat
+%   bidang: ko
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_8_Problems/Problem_25
+%   atribusi: AMC 8 2025
+%   asal: Archive 3.zip (AMC_8_2025.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Makayla menemukan semua cara yang mungkin untuk menggambar sebuah jalan pada sebuah kisi berbentuk belah ketupat $5 \times 5$. Setiap jalan mulai dari bawah kisi dan berakhir di atas, selalu bergerak satu satuan ke timur laut atau barat laut. Ia menghitung luas daerah di antara setiap jalan dan sisi kanan kisi. Dua contoh ditunjukkan pada gambar-gambar di bawah. Berapakah jumlah luas-luas yang ditentukan oleh semua jalan yang mungkin?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5,line width=0.8pt]
+\begin{scope}[rotate=45]
+\fill[lightgray] (0,0) -- (1,0) -- (2,0) -- (2,1) -- (2,2) -- (2,3) -- (3,3) -- (4,3) -- (4,4) -- (4,5) -- (5,5) -- (5,0) -- cycle;
+\draw[gray,thin] (0,0) grid (5,5);
+\draw[line width=1.5pt] (0,0) -- (1,0) -- (2,0) -- (2,1) -- (2,2) -- (2,3) -- (3,3) -- (4,3) -- (4,4) -- (4,5) -- (5,5);
+\fill (0,0) circle (5pt);
+\fill (5,5) circle (5pt);
+\end{scope}
+\begin{scope}[shift={(9,0)}]
+\begin{scope}[rotate=45]
+\fill[lightgray] (0,0) -- (0,1) -- (1,1) -- (2,1) -- (3,1) -- (3,2) -- (3,3) -- (3,4) -- (3,5) -- (4,5) -- (5,5) -- (5,0) -- cycle;
+\draw[gray,thin] (0,0) grid (5,5);
+\draw[line width=1.5pt] (0,0) -- (0,1) -- (1,1) -- (2,1) -- (3,1) -- (3,2) -- (3,3) -- (3,4) -- (3,5) -- (4,5) -- (5,5);
+\fill (0,0) circle (5pt);
+\fill (5,5) circle (5pt);
+\end{scope}
+\end{scope}
+\node[anchor=north] at (0,0) {$\mathrm{area} = 11$};
+\node[anchor=north] at (9,0) {$\mathrm{area} = 13$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$2520$}{$3150$}{$3840$}{$4730$}{$5050$}
+\end{problem}
+
+\begin{problem-en}
+Makayla finds all the possible ways to draw a path in a $5 \times 5$ diamond-shaped grid. Each path starts at the bottom of the grid and ends at the top, always moving one unit northeast or northwest. She computes the area of the region between each path and the right side of the grid. Two examples are shown in the figures below. What is the sum of the areas determined by all possible paths?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5,line width=0.8pt]
+\begin{scope}[rotate=45]
+\fill[lightgray] (0,0) -- (1,0) -- (2,0) -- (2,1) -- (2,2) -- (2,3) -- (3,3) -- (4,3) -- (4,4) -- (4,5) -- (5,5) -- (5,0) -- cycle;
+\draw[gray,thin] (0,0) grid (5,5);
+\draw[line width=1.5pt] (0,0) -- (1,0) -- (2,0) -- (2,1) -- (2,2) -- (2,3) -- (3,3) -- (4,3) -- (4,4) -- (4,5) -- (5,5);
+\fill (0,0) circle (5pt);
+\fill (5,5) circle (5pt);
+\end{scope}
+\begin{scope}[shift={(9,0)}]
+\begin{scope}[rotate=45]
+\fill[lightgray] (0,0) -- (0,1) -- (1,1) -- (2,1) -- (3,1) -- (3,2) -- (3,3) -- (3,4) -- (3,5) -- (4,5) -- (5,5) -- (5,0) -- cycle;
+\draw[gray,thin] (0,0) grid (5,5);
+\draw[line width=1.5pt] (0,0) -- (0,1) -- (1,1) -- (2,1) -- (3,1) -- (3,2) -- (3,3) -- (3,4) -- (3,5) -- (4,5) -- (5,5);
+\fill (0,0) circle (5pt);
+\fill (5,5) circle (5pt);
+\end{scope}
+\end{scope}
+\node[anchor=north] at (0,0) {$\mathrm{area} = 11$};
+\node[anchor=north] at (9,0) {$\mathrm{area} = 13$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$2520$}{$3150$}{$3840$}{$4730$}{$5050$}
+\end{problem-en}

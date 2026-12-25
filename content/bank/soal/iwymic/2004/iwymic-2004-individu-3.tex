@@ -7,7 +7,7 @@
 %   tahun: 2004
 %   peserta: individu
 %   nomor: '3'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2004
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2004-individu-d4xk/gemini-code-1797781103717.txt
@@ -15,6 +15,22 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2004-individu-d4xk/asli/iwymic-2004-individu-3.txt
 % ---
 \begin{problem}
+Pada segitiga $ABC$ seperti ditunjukkan pada gambar di bawah ini, $AB=30$, $AC=32$. $D$ adalah titik pada $AB$, $E$ adalah titik pada $AC$, $F$ adalah titik pada $AD$, dan $G$ adalah titik pada $AE$, sehingga segitiga $BCD$, $CDE$, $DEF$, $EFG$, dan $AFG$ memiliki luas yang sama. Tentukan panjang dari $FD$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\coordinate (A) at (2.2,4.6); \coordinate (B) at (0,0); \coordinate (C) at (6,0);
+\coordinate (D) at ($(A)!0.8!(B)$); \coordinate (E) at ($(A)!0.75!(C)$);
+\coordinate (F) at ($(A)!0.5333!(B)$); \coordinate (G) at ($(A)!0.375!(C)$);
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\draw[thick] (C) -- (D) -- (E) -- (F) -- (G);
+\node[above] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[below right] at (C) {$C$};
+\node[left] at (D) {$D$}; \node[right] at (E) {$E$}; \node[left] at (F) {$F$}; \node[right] at (G) {$G$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
 In triangle $ABC$ as shown in the figure below, $AB=30$, $AC=32$. $D$ is a point on $AB$, $E$ is a point on $AC$, $F$ is a point on $AD$ and $G$ is a point on $AE$, such that triangles $BCD$, $CDE$, $DEF$, $EFG$ and $AFG$ have the same area. 
 
 \begin{center}
@@ -30,4 +46,4 @@ In triangle $ABC$ as shown in the figure below, $AB=30$, $AC=32$. $D$ is a point
 \end{center}
 
 Find the length of $FD$.
-\end{problem}
+\end{problem-en}

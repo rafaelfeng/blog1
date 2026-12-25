@@ -8,17 +8,39 @@
 %   jenjang: SD
 %   peserta: beregu
 %   nomor: '9'
-%   negara: International
+%   negara: Internasional
 %   bidang: ko
 %   atribusi: EMIC 2006 SD
 %   asal: masuk/2026-12-24-emic-2006-sd-beregu-tq3h/EMIC_2006_Team_Contest.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: 10 (computed; no answer key in the source folder)
 % asli: content/bank/masuk/2026-12-24-emic-2006-sd-beregu-tq3h/asli/emic-2006-sd-beregu-9.txt
 % ---
 \begin{problem}
+Tempatkan sebarang empat digit dari 1 sampai 5 dalam persegi $2\times2$ sehingga:
+\begin{itemize}
+ \item[(a)] dalam baris yang sama, digit di kiri lebih besar daripada digit di kanan, dan
+ \item[(b)] dalam kolom yang sama, digit di atas lebih besar daripada digit di bawah.
+\end{itemize}
+Diagram-diagram di bawah menunjukkan dua cara berbeda menyusun digit-digit tersebut. Berapa banyak cara berbeda seluruhnya?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+ \draw (0,0) grid (2,2);
+ \node at (0.5,1.5) {\Large\textbf{5}}; \node at (1.5,1.5) {\Large\textbf{3}};
+ \node at (0.5,0.5) {\Large\textbf{4}}; \node at (1.5,0.5) {\Large\textbf{2}};
+ \node at (1,-0.4) {\small\textbf{EXAMPLE 1}};
+ \begin{scope}[shift={(4,0)}]
+ \draw (0,0) grid (2,2);
+ \node at (0.5,1.5) {\Large\textbf{5}}; \node at (1.5,1.5) {\Large\textbf{3}};
+ \node at (0.5,0.5) {\Large\textbf{2}}; \node at (1.5,0.5) {\Large\textbf{1}};
+ \node at (1,-0.4) {\small\textbf{EXAMPLE 2}};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
 Place any four digits from 1 to 5 in a $2\times2$ square so that:
 \begin{itemize}
  \item[(a)] in the same row, the digit on the left is greater than that on the right, and
@@ -40,4 +62,4 @@ The diagrams below show two different ways of arranging the digits. How many dif
  \end{scope}
 \end{tikzpicture}
 \end{center}
-\end{problem}
+\end{problem-en}

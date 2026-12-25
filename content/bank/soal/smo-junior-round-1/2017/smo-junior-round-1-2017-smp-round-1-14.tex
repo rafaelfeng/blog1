@@ -13,15 +13,11 @@
 %   atribusi: SMO Junior Round 1 2017 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2017-smp-round-1-bnh6/SMO_2017_Junior_Section_(Round_1).txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '85'
-% periksa:
-%   - pilihan
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2017-smp-round-1-bnh6/asli/smo-junior-round-1-2017-smp-round-1-14.txt
 % ---
 \begin{problem}
-In the diagram, $EF$ is a diameter of the circle and $ABCD$ is a square with points $B$ and $C$ on $EF$ and points $A$ and $D$ on the circle. If $AB = 17\sqrt{5}$, find the length of $EF$.
+Pada diagram, $EF$ adalah diameter lingkaran dan $ABCD$ adalah persegi dengan titik-titik $B$ dan $C$ pada $EF$ serta titik-titik $A$ dan $D$ pada lingkaran. Jika $AB = 17\sqrt{5}$, tentukan panjang $EF$.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.2]
@@ -39,3 +35,23 @@ In the diagram, $EF$ is a diameter of the circle and $ABCD$ is a square with poi
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In the diagram, $EF$ is a diameter of the circle and $ABCD$ is a square with points $B$ and $C$ on $EF$ and points $A$ and $D$ on the circle. If $AB = 17\sqrt{5}$, find the length of $EF$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\coordinate[label=left:$E$] (E) at (-2,0);
+\coordinate[label=right:$F$] (F) at (2,0);
+\coordinate[label=above left:$B$] (B) at (-0.894,0);
+\coordinate[label=above right:$C$] (C) at (0.894,0);
+\coordinate[label=above:$A$] (A) at (-0.894,1.788);
+\coordinate[label=above:$D$] (D) at (0.894,1.788);
+\draw (0,0) circle (2);
+\draw[thick] (E) -- (F);
+\draw[thick] (B) -- (A) -- (D) -- (C);
+\fill (E) circle (1.5pt) (B) circle (1.5pt) (C) circle (1.5pt) (F) circle (1.5pt);
+\fill (A) circle (1.5pt) (D) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

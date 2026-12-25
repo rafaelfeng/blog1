@@ -13,13 +13,11 @@
 %   atribusi: SMO Junior Round 1 2011 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2011-smp-round-1-penj/SMO_2011_Junior_Section_Round_1.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '230'
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2011-smp-round-1-penj/asli/smo-junior-round-1-2011-smp-round-1-23.txt
 % ---
 \begin{problem}
-Find the number of ways to pave a $1\times 10$ block with tiles of sizes $1\times 1$, $1\times 2$ and $1\times 4$, assuming tiles of the same size are indistinguishable. (For example, the following are two distinct ways of using two tiles of size $1\times 1$, two tiles of size $1\times 2$ and one tile of size $1\times 4$. It is not necessary to use all the three kinds of tiles.)
+Tentukan banyaknya cara memasang ubin berukuran $1\times 1$, $1\times 2$ dan $1\times 4$ pada balok $1\times 10$, dengan menganggap ubin-ubin berukuran sama tidak dapat dibedakan. (Sebagai contoh, berikut adalah dua cara berbeda menggunakan dua ubin berukuran $1\times 1$, dua ubin berukuran $1\times 2$ dan satu ubin berukuran $1\times 4$. Tidak harus menggunakan ketiga jenis ubin tersebut.)
 
 \begin{center}
 \begin{tikzpicture}[scale=0.55]
@@ -30,3 +28,16 @@ Find the number of ways to pave a $1\times 10$ block with tiles of sizes $1\time
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+Find the number of ways to pave a $1\times 10$ block with tiles of sizes $1\times 1$, $1\times 2$ and $1\times 4$, assuming tiles of the same size are indistinguishable. (For example, the following are two distinct ways of using two tiles of size $1\times 1$, two tiles of size $1\times 2$ and one tile of size $1\times 4$. It is not necessary to use all the three kinds of tiles.)
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\draw (0,1.2) rectangle (10,2.2);
+\foreach \x in {1,2,4,6} {\draw (\x,1.2)--(\x,2.2);}
+\draw (0,0) rectangle (10,1);
+\foreach \x in {2,6,7,9} {\draw (\x,0)--(\x,1);}
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

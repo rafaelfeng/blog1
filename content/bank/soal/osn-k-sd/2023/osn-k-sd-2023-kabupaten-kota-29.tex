@@ -1,0 +1,48 @@
+% ---
+% id: osn-k-sd-2023-kabupaten-kota-29
+% status: tinjau
+% sumber:
+%   label: OSN-K SD 2023 Kabupaten/Kota/29
+%   kompetisi: OSN-K SD
+%   tahun: 2023
+%   jenjang: SD
+%   babak: Kabupaten/Kota
+%   nomor: '29'
+%   negara: Indonesia
+%   bidang: ko
+%   atribusi: OSN-K SD 2023
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SD_2023.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: D
+% ---
+\begin{problem}
+Berikut peta perjalanan dari $6$ kecamatan di suatu kabupaten:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (M) at (0,4);
+\coordinate (A) at (-1.5,2);
+\coordinate (B) at (1.5,2);
+\coordinate (D) at (-3,0);
+\coordinate (C) at (0,0);
+\coordinate (N) at (3,0);
+\foreach \s/\t in {M/A,M/B,A/B,A/D,A/C,B/C,B/N,D/C,C/N} \draw[->,shorten >=3pt,shorten <=3pt] (\s) -- (\t);
+\fill[blue] (M) circle (2.5pt);
+\node[above] at (M) {M};
+\fill (A) circle (2.5pt);
+\node[left] at (A) {A};
+\fill (B) circle (2.5pt);
+\node[right] at (B) {B};
+\fill (D) circle (2.5pt);
+\node[left] at (D) {D};
+\fill (C) circle (2.5pt);
+\node[below] at (C) {C};
+\fill[blue] (N) circle (2.5pt);
+\node[right] at (N) {N};
+\end{tikzpicture}
+\end{center}
+
+Ada berapa rute berbeda yang dapat ditempuh oleh seseorang yang berangkat dari M ke N?
+
+\choices{$9$}{$8$}{$7$}{$6$}
+\end{problem}

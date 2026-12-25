@@ -41,3 +41,30 @@ Pada segitiga tumpul $ ABC $, $ AM=MB $, $ MD\perp BC $, $ EC\perp BC $. Jika lu
 
 \choices{$9$}{$12$}{$15$}{$18$}{$\text{tidak ditentukan secara tunggal}$}
 \end{problem}
+
+\begin{problem-en}
+In the obtuse triangle $ ABC $, $ AM=MB $, $ MD\perp BC $, $ EC\perp BC $. If the area of $ \triangle ABC $ is $ 24 $, then the area of $ \triangle BED $ is
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (B) at (0,0);
+\coordinate (C) at (8,0);
+\coordinate (A) at (9.5,6.5);
+\coordinate (M) at (4.75,3.25);
+\coordinate (D) at (4.75,0);
+\coordinate (E) at (8,5.4737);
+\draw (A)--(B)--(C)--cycle;
+\draw (M)--(D)--(E)--(C);
+\draw (5.15,0)--(5.15,0.4)--(4.75,0.4);
+\draw (7.6,0)--(7.6,0.4)--(8,0.4);
+\node[above right] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below] at (C) {$C$};
+\node[below] at (D) {$D$};
+\node[left] at (E) {$E$};
+\node[left] at (M) {$M$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$9$}{$12$}{$15$}{$18$}{$\text{not uniquely determined}$}
+\end{problem-en}

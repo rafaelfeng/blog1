@@ -34,3 +34,23 @@ yang bukan $1$ dan banyaknya $1$ adalah
 
 \choices{$\dfrac{n^2-n}{2n-1}$}{$\dfrac{n^2-n}{4n-2}$}{$\dfrac{n^2-2n}{2n-1}$}{$\frac{n^2-3n+2}{4n-2}$}{$\text{Bukan salah satu dari ini}$}
 \end{problem}
+
+\begin{problem-en}
+Pascal's triangle is an array of positive integers(See figure), in which the first row is $1$, the second row is two $1$'s,
+each row begins and ends with $1$, and the $k^\text{th}$ number in any row when it is not $1$, is the sum of the $k^\text{th} $
+and $(k-1)^\text{th}$ numbers in the immediately preceding row. The quotient of the number of numbers in the first $n$ rows
+which are not $1$'s and the number of $1$'s is
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\node at (0,0) {1};
+\node at (-0.5,-0.7) {1}; \node at (0.5,-0.7) {1};
+\node at (-1,-1.4) {1}; \node at (0,-1.4) {2}; \node at (1,-1.4) {1};
+\node at (-1.5,-2.1) {1}; \node at (-0.5,-2.1) {3}; \node at (0.5,-2.1) {3}; \node at (1.5,-2.1) {1};
+\node at (-2,-2.8) {1}; \node at (-1,-2.8) {4}; \node at (0,-2.8) {6}; \node at (1,-2.8) {4}; \node at (2,-2.8) {1};
+\node at (-2.5,-3.5) {1}; \node at (-1.5,-3.5) {5}; \node at (-0.5,-3.5) {10}; \node at (0.5,-3.5) {10}; \node at (1.5,-3.5) {5}; \node at (2.5,-3.5) {1};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\dfrac{n^2-n}{2n-1}$}{$\dfrac{n^2-n}{4n-2}$}{$\dfrac{n^2-2n}{2n-1}$}{$\frac{n^2-3n+2}{4n-2}$}{$\text{None of these}$}
+\end{problem-en}

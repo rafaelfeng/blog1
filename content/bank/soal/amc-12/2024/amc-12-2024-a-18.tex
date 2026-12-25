@@ -13,12 +13,42 @@
 %   atribusi: AMC 12 2024 A
 %   asal: masuk/2026-12-25-amc-12-2024-a-6hl5/AMC_12A_2024.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: A
 % asli: content/bank/masuk/2026-12-25-amc-12-2024-a-6hl5/asli/amc-12-2024-a-18.txt
 % ---
 \begin{problem}
+Di atas sebuah kartu persegi panjang dengan panjang sisi-sisi $1$ dan $2+\sqrt{3}$, sebuah kartu identik ditempatkan sehingga dua dari diagonal-diagonalnya segaris, seperti yang ditunjukkan ($\overline{AC}$, dalam kasus ini).
+
+\begin{center}
+\begin{tikzpicture}[scale=1.8]
+\coordinate (L) at (0,1.3472);
+\coordinate (B) at (0,2.25);
+\coordinate (A) at (1,2.25);
+\coordinate (Dp) at (-0.6701,0.7423);
+\coordinate (C) at (0,0);
+\coordinate (Bp) at (1.6701,1.5077);
+\coordinate (D) at (1,0);
+\coordinate (R) at (1,0.9028);
+\draw (L) -- (B) -- (A) -- (Dp) -- (C) -- (Bp) -- (A);
+\draw (C) -- (D) -- (R);
+\draw[dashed] (L) -- (C);
+\draw[dashed] (R) -- (A);
+\draw (A) -- (C);
+\fill (C) circle (1.5pt);
+\fill (A) circle (1.5pt);
+\fill (B) circle (1.5pt);
+\node[below left] at (C) {$C$};
+\node[above right] at (A) {$A$};
+\node[above left] at (B) {$B$};
+\end{tikzpicture}
+\end{center}
+
+Lanjutkan proses tersebut, menambahkan kartu ketiga ke kartu kedua, dan seterusnya, menyegariskan diagonal-diagonal berurutan setelah memutar searah jarum jam. Secara total, ada berapa banyak kartu yang harus digunakan sampai sebuah titik sudut dari sebuah kartu baru mendarat tepat pada titik sudut yang dilabeli $B$ pada gambar?
+
+\choices{$6$}{$8$}{$10$}{$12$}{$\text{Tidak ada titik sudut baru yang akan mendarat di }B.$}
+\end{problem}
+
+\begin{problem-en}
 On top of a rectangular card with sides of length $1$ and $2+\sqrt{3}$, an identical card is placed so that two of their diagonals line up, as shown ($\overline{AC}$, in this case).
 
 \begin{center}
@@ -48,4 +78,4 @@ On top of a rectangular card with sides of length $1$ and $2+\sqrt{3}$, an ident
 Continue the process, adding a third card to the second, and so on, lining up successive diagonals after rotating clockwise. In total, how many cards must be used until a vertex of a new card lands exactly on the vertex labeled $B$ in the figure?
 
 \choices{$6$}{$8$}{$10$}{$12$}{$\text{No new vertex will land on }B.$}
-\end{problem}
+\end{problem-en}

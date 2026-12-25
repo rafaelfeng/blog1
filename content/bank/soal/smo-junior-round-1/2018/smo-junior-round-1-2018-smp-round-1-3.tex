@@ -13,13 +13,11 @@
 %   atribusi: SMO Junior Round 1 2018 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2018-smp-round-1-yhdo/Singapore_Mathematical_Olympiad_(SMO)_2018_Junior_Section_(Round_1).txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: D
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2018-smp-round-1-yhdo/asli/smo-junior-round-1-2018-smp-round-1-3.txt
 % ---
 \begin{problem}
-Given that $ABCD$ is a right-angled trapezium with $AB = BC$, $\angle ABC = \angle BCD = 90^\circ$ and $E$ is a point on $BC$ such that $AE = AD$. If $AD = 10$ and $BE = 6$, find the length of $DE$.
+Diketahui $ABCD$ adalah trapesium siku-siku dengan $AB = BC$, $\angle ABC = \angle BCD = 90^\circ$ dan $E$ adalah titik pada $BC$ sedemikian sehingga $AE = AD$. Jika $AD = 10$ dan $BE = 6$, tentukan panjang $DE$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -40,3 +38,26 @@ Given that $ABCD$ is a right-angled trapezium with $AB = BC$, $\angle ABC = \ang
 
 \choices{$\sqrt{2}$}{$\sqrt{3}$}{$2$}{$2\sqrt{2}$}{$2\sqrt{3}$}
 \end{problem}
+
+\begin{problem-en}
+Given that $ABCD$ is a right-angled trapezium with $AB = BC$, $\angle ABC = \angle BCD = 90^\circ$ and $E$ is a point on $BC$ such that $AE = AD$. If $AD = 10$ and $BE = 6$, find the length of $DE$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (B) at (0,4);
+\coordinate (A) at (4,4);
+\coordinate (C) at (0,0);
+\coordinate (D) at (1,0);
+\coordinate (E) at (0,2);
+\draw[thick] (B) -- (A) -- (D) -- (C) -- cycle;
+\draw[thick] (A) -- (E);
+\node[left] at (B) {$B$};
+\node[right] at (A) {$A$};
+\node[left] at (E) {$E$};
+\node[below] at (C) {$C$};
+\node[below] at (D) {$D$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\sqrt{2}$}{$\sqrt{3}$}{$2$}{$2\sqrt{2}$}{$2\sqrt{3}$}
+\end{problem-en}

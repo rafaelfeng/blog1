@@ -7,7 +7,7 @@
 %   tahun: 2013
 %   peserta: individu
 %   nomor: '14'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2013
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2013-individu-z9at/gemini-code-1797811909991.txt
@@ -15,7 +15,7 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2013-individu-z9at/asli/iwymic-2013-individu-14.txt
 % ---
 \begin{problem}
-In the diagram below, $ABCD$ is a square, and $\angle PCB = \angle QDC = \angle RAD = \angle SBA$. If the area of $ABCD$ is twice the area of $PQRS$, what is the measure, in degrees, of $\angle PCB$?
+Pada gambar di bawah ini, $ABCD$ adalah persegi, dan $\angle PCB=\angle QDC=\angle RAD=\angle SBA$. Jika luas $ABCD$ adalah dua kali luas $PQRS$, berapakah besar, dalam derajat, dari $\angle PCB$?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.88]
@@ -42,3 +42,32 @@ In the diagram below, $ABCD$ is a square, and $\angle PCB = \angle QDC = \angle 
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In the diagram below, $ABCD$ is a square, and $\angle PCB = \angle QDC = \angle RAD = \angle SBA$. If the area of $ABCD$ is twice the area of $PQRS$, what is the measure, in degrees, of $\angle PCB$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+ \coordinate (A) at (0,4);
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (4,0);
+ \coordinate (D) at (4,4);
+ \coordinate (P) at (0.268,1.000);
+ \coordinate (Q) at (3.000,0.268);
+ \coordinate (R) at (3.732,3.000);
+ \coordinate (S) at (1.000,3.732);
+
+ \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw[thick] (C) -- (P) (D) -- (Q) (A) -- (R) (B) -- (S);
+
+ \node[above left] at (A) {$A$};
+ \node[below left] at (B) {$B$};
+ \node[below right] at (C) {$C$};
+ \node[above right] at (D) {$D$};
+ \node[right=1pt] at (P) {$P$};
+ \node[above=1pt] at (Q) {$Q$};
+ \node[left=1pt] at (R) {$R$};
+ \node[below=1pt] at (S) {$S$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

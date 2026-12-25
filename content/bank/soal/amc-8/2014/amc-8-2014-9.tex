@@ -11,11 +11,31 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2014-u4pc/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2014-u4pc/asli/amc-8-2014-9.txt
 % ---
 \begin{problem}
+Pada $\bigtriangleup ABC$, $D$ adalah sebuah titik pada sisi $\overline{AC}$ sehingga $BD=DC$ dan $\angle BCD$ berukuran $70^\circ$. Berapakah besar derajat dari $\angle ADB$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+ \coordinate (D) at (0,0);
+ \coordinate (C) at (2,0);
+ \coordinate (A) at (-1.7,0);
+ \coordinate (B) at (40:2);
+ \draw[thick] (A)--(B)--(C)--cycle;
+ \draw[thick] (D)--(B);
+ \fill (A) circle (1.6pt) node[below left] {$A$};
+ \fill (B) circle (1.6pt) node[above] {$B$};
+ \fill (C) circle (1.6pt) node[below right] {$C$};
+ \fill (D) circle (1.6pt) node[below] {$D$};
+ \node at (1.55,0.25) {$70^\circ$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$100$}{$120$}{$135$}{$140$}{$150$}
+\end{problem}
+
+\begin{problem-en}
 In $\triangle ABC$, $D$ is a point on side $\overline{AC}$ such that $BD=DC$ and $\angle BCD$ measures $70^\circ$. What is the degree measure of $\angle ADB$?
 \begin{center}
 \begin{tikzpicture}[scale=1.1]
@@ -33,4 +53,4 @@ In $\triangle ABC$, $D$ is a point on side $\overline{AC}$ such that $BD=DC$ and
 \end{tikzpicture}
 \end{center}
 \choices{$100$}{$120$}{$135$}{$140$}{$150$}
-\end{problem}
+\end{problem-en}

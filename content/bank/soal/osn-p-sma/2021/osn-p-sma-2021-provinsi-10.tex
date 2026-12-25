@@ -1,0 +1,35 @@
+% ---
+% id: osn-p-sma-2021-provinsi-10
+% status: tinjau
+% sumber:
+%   label: OSN-P SMA 2021 Provinsi/10
+%   kompetisi: OSN-P SMA
+%   tahun: 2021
+%   babak: Provinsi
+%   nomor: '10'
+%   negara: Indonesia
+%   bidang: ko
+%   atribusi: OSN-P SMA 2021
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Provinsi_Matematika_SMA_2021.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: Tidak dapat
+% ---
+\begin{problem}
+Lima buah petak dari papan catur berukuran $9\times 9$ dibuang seperti terlihat pada gambar. Seluruh papan catur tersebut akan ditutupi oleh kartu-kartu domino sehingga setiap domino menutupi dua petak papan, dan setiap petak tertutup oleh tepat satu domino. Dapatkah hal tersebut dilakukan sehingga setiap garis vertikal dan horizontal bagian dalam (yang bukan garis merah) sedikitnya memotong dua kartu domino?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+ \begin{scope}
+ \clip (0,0) -- (7,0) -- (7,1) -- (8,1) -- (8,2) -- (9,2) -- (9,9) -- (5,9) -- (5,8) -- (4,8)
+ -- (4,9) -- (0,9) -- (0,5) -- (1,5) -- (1,4) -- (0,4) -- cycle;
+ \draw[thick] (0,0) grid (9,9);
+ \end{scope}
+ \draw[thick] (7,0) -- (7,1) -- (8,1) -- (8,2) -- (9,2);
+ \draw[thick] (4,9) -- (4,8) -- (5,8) -- (5,9);
+ \draw[thick] (0,5) -- (1,5) -- (1,4) -- (0,4);
+ \draw[thick, red] (0,4) -- (0,0) -- (7,0);
+ \draw[thick, red] (9,2) -- (9,9) -- (5,9);
+ \draw[thick, red] (4,9) -- (0,9) -- (0,5);
+\end{tikzpicture}
+\end{center}
+\end{problem}

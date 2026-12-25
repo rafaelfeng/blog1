@@ -7,7 +7,7 @@
 %   tahun: 2008
 %   peserta: individu
 %   nomor: '14'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2008
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2008-individu-fwjd/gemini-code-1797808910484.txt
@@ -15,7 +15,7 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2008-individu-fwjd/asli/iwymic-2008-individu-14.txt
 % ---
 \begin{problem}
-In the triangle $ABC$, $\angle ABC=60^\circ$. $O$ is its circumcentre and $H$ is its orthocentre. $D$ is a point on $BC$ such that $BD=BH$. $E$ is a point on $AB$ such that $BE=BO$. If $BO=1$, what is the area of the triangle $BDE$? (The orthocenter is the intersection of the lines from each vertex of the triangle making a perpendicular with its opposite sides. The circumcenter is the center of the circle passing through each vertex of the triangle.)
+Pada segitiga $ABC$, $\angle ABC=60^\circ$. $O$ adalah titik pusat lingkaran luarnya dan $H$ adalah titik tinggi segitiga tersebut. $D$ adalah titik pada $BC$ sehingga $BD=BH$. $E$ adalah titik pada $AB$ sehingga $BE=BO$. Jika $BO=1$, berapakah luas segitiga $BDE$? (Titik tinggi adalah perpotongan garis-garis dari setiap titik sudut segitiga yang tegak lurus dengan sisi di hadapannya. Titik pusat lingkaran luar adalah pusat dari lingkaran yang melalui setiap titik sudut segitiga.)
 
 \begin{center}
 \begin{tikzpicture}[scale=0.98]
@@ -45,3 +45,35 @@ In the triangle $ABC$, $\angle ABC=60^\circ$. $O$ is its circumcentre and $H$ is
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In the triangle $ABC$, $\angle ABC=60^\circ$. $O$ is its circumcentre and $H$ is its orthocentre. $D$ is a point on $BC$ such that $BD=BH$. $E$ is a point on $AB$ such that $BE=BO$. If $BO=1$, what is the area of the triangle $BDE$? (The orthocenter is the intersection of the lines from each vertex of the triangle making a perpendicular with its opposite sides. The circumcenter is the center of the circle passing through each vertex of the triangle.)
+
+\begin{center}
+\begin{tikzpicture}[scale=0.98]
+ \coordinate (A) at (2.156,3.735);
+ \coordinate (B) at (0.000,0.000);
+ \coordinate (C) at (4.971,0.000);
+ \coordinate (O) at (2.485,1.055);
+ \coordinate (H) at (2.156,1.625);
+ \coordinate (D) at (2.700,0.000);
+ \coordinate (E) at (1.350,2.338);
+
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (D) -- (E);
+ \draw[thick] (B) -- (H);
+ \draw[thick] (B) -- (O);
+
+ \fill (O) circle (2pt);
+ \fill (H) circle (2pt);
+
+ \node[above] at (A) {$A$};
+ \node[below left] at (B) {$B$};
+ \node[below right] at (C) {$C$};
+ \node[below] at (D) {$D$};
+ \node[above left] at (E) {$E$};
+ \node[above right] at (O) {$O$};
+ \node[above] at (H) {$H$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

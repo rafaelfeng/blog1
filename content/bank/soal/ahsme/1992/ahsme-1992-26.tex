@@ -36,3 +36,25 @@ Setengah lingkaran $\widehat{AB}$ berpusat $C$ dan berjari-jari $1$. Titik $D$ t
 
 \choices{$\left(2-\sqrt{2}\right)\pi$}{$2\pi-\pi \sqrt{2}-1$}{$\left(1-\frac{\sqrt{2}}{2}\right)\pi$}{$\frac{5\pi}{2}-\pi\sqrt{2}-1$}{$\left(3-2\sqrt{2}\right)\pi$}
 \end{problem}
+
+\begin{problem-en}
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\fill[gray] (1,0)--(-1,0) arc (180:225:2)--cycle;
+\fill[gray] (-1,0)--({-1+2*cos(315)},{2*sin(315)}) arc (315:360:2)--cycle;
+\fill[gray] (0,-1)--({(2-sqrt(2))*cos(225)},{-1+(2-sqrt(2))*sin(225)}) arc (225:315:{2-sqrt(2)})--cycle;
+\fill[white] (0,0)--(-1,0) arc (180:360:1)--cycle;
+\draw[thick] (1,0)--(-1,0) arc (180:225:2)--(1,0);
+\draw[thick] (-1,0)--({-1+2*cos(315)},{2*sin(315)}) arc (315:360:2)--(-1,0);
+\draw[thick] (0,0)--(-1,0) arc (180:360:1)--(0,0);
+\draw[thick] ({(2-sqrt(2))*cos(225)},{-1+(2-sqrt(2))*sin(225)}) arc (225:315:{2-sqrt(2)});
+\draw[thick] (0,0)--(0,-1);
+\node[above] at (0,0) {$C$}; \node[above] at (-1,0) {$A$}; \node[above] at (1,0) {$B$};
+\node[above left] at (0,-0.8) {$D$}; \node[below left] at ({1-sqrt(2)},{-sqrt(2)}) {$E$}; \node[below right] at ({-1+sqrt(2)},{-sqrt(2)}) {$F$};
+\end{tikzpicture}
+\end{center}
+
+Semicircle $\widehat{AB}$ has center $C$ and radius $1$. Point $D$ is on $\widehat{AB}$ and $\overline{CD}\perp\overline{AB}$. Extend $\overline{BD}$ and $\overline{AD}$ to $E$ and $F$, respectively, so that circular arcs $\widehat{AE}$ and $\widehat{BF}$ have $B$ and $A$ as their respective centers. Circular arc $\widehat{EF}$ has center $D$. The area of the shaded "smile" $AEFBDA$, is
+
+\choices{$\left(2-\sqrt{2}\right)\pi$}{$2\pi-\pi \sqrt{2}-1$}{$\left(1-\frac{\sqrt{2}}{2}\right)\pi$}{$\frac{5\pi}{2}-\pi\sqrt{2}-1$}{$\left(3-2\sqrt{2}\right)\pi$}
+\end{problem-en}

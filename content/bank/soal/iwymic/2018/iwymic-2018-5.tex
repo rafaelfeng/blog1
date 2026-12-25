@@ -6,7 +6,7 @@
 %   kompetisi: IWYMIC
 %   tahun: 2018
 %   nomor: '5'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC Individual 2018
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2018-egok/gemini-code-1797776419147.txt
@@ -15,7 +15,7 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2018-egok/asli/iwymic-2018-5.txt
 % ---
 \begin{problem}
-Two circles $k_{1}$ and $k_{2}$ with the same radius intersect at points $B$ and $C$. The center $O_{1}$ of $k_{1}$ lies on $k_{2}$ and the center $O_{2}$ of $k_{2}$ lies on $k_{1}$. $AB$ is a diameter of $k_{1}$, and $AO_{2}$ intersects $k_{2}$ at points $M$ and $N$, with $M$ between $A$ and $O_{2}$. The extensions of $CM$ and $NB$ intersect at point $P$. Find $CP : CN$.
+Dua lingkaran $k_1$ dan $k_2$ dengan jari-jari yang sama berpotongan di titik $B$ dan $C$. Pusat $O_1$ dari $k_1$ terletak pada $k_2$ dan pusat $O_2$ dari $k_2$ terletak pada $k_1$. $AB$ adalah diameter dari $k_1$, dan $AO_2$ memotong $k_2$ di titik $M$ dan $N$, dengan $M$ di antara $A$ dan $O_2$. Perpanjangan dari $CM$ dan $NB$ berpotongan di titik $P$. Tentukan $CP:CN$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
@@ -41,3 +41,31 @@ Two circles $k_{1}$ and $k_{2}$ with the same radius intersect at points $B$ and
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+Two circles $k_{1}$ and $k_{2}$ with the same radius intersect at points $B$ and $C$. The center $O_{1}$ of $k_{1}$ lies on $k_{2}$ and the center $O_{2}$ of $k_{2}$ lies on $k_{1}$. $AB$ is a diameter of $k_{1}$, and $AO_{2}$ intersects $k_{2}$ at points $M$ and $N$, with $M$ between $A$ and $O_{2}$. The extensions of $CM$ and $NB$ intersect at point $P$. Find $CP : CN$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+ \coordinate (O1) at (0,0);
+ \coordinate (O2) at (2,0);
+ \coordinate (B) at (1,1.732);
+ \coordinate (C) at (1,-1.732);
+ \coordinate (A) at (-1,-1.732);
+ \coordinate (M) at (0.268,-1);
+ \coordinate (N) at (3.732,1);
+ \coordinate (P) at (-3.732,3);
+ \draw (O1) circle (2);
+ \draw (O2) circle (2);
+ \draw (A) -- (B) (A) -- (N) (C) -- (N) (C) -- (P) (N) -- (P);
+ \node[above right] at (O1) {$O_{1}$};
+ \node[above left] at (O2) {$O_{2}$};
+ \node[above] at (B) {$B$};
+ \node[below] at (C) {$C$};
+ \node[below left] at (A) {$A$};
+ \node[below] at (M) {$M$};
+ \node[right] at (N) {$N$};
+ \node[above left] at (P) {$P$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

@@ -41,3 +41,30 @@ Pada gambar di samping, segitiga $ ABC$ terletak dalam lingkaran. Titik $ D$ ter
 
 \choices{$\dfrac {2 - \sqrt {3}}{3}$}{$\dfrac {2\sqrt {3} - 3}{3}$}{$7\sqrt {3}-12$}{$3\sqrt {3}-5$}{$\dfrac {9-5\sqrt {3}}{3}$}
 \end{problem}
+
+\begin{problem-en}
+In the adjoining figure triangle $ ABC$ is inscribed in a circle. Point $ D$ lies on $ \stackrel{\frown}{AC}$ with $ \stackrel{\frown}{DC} = 30^\circ$, and point $ G$ lies on $ \stackrel{\frown}{BA}$ with $ \stackrel{\frown}{BG}\, > \, \stackrel{\frown}{GA}$. Side $ AB$ and side $ AC$ each have length equal to the length of chord $ DG$, and $ \angle CAB = 30^\circ$. Chord $ DG$ intersects sides $ AC$ and $ AB$ at $ E$ and $ F$, respectively. The ratio of the area of $ \triangle AFE$ to the area of $ \triangle ABC$ is
+
+\begin{center}
+\begin{tikzpicture}[scale=2.2]
+\coordinate (C) at (0,0); \coordinate (A) at (0.647048,2.414815); \coordinate (B) at (1.294095,0);
+\coordinate (O) at (0.647048,1.120731);
+\coordinate (D) at (-0.473683,0.473681); \coordinate (G) at (1.294098,2.241463);
+\coordinate (E) at (0.346759,1.294123); \coordinate (F) at (0.820439,1.767803);
+\draw[line width=0.8pt] (A)--(B)--(C)--cycle;
+\draw[line width=0.8pt] (O) circle (1.294099);
+\draw[line width=0.8pt] ($(A)+(-75:0.25)$) arc (-75:-105:0.25);
+\draw[line width=0.8pt] (D)--(G);
+\node at (A) [above] {$A$};
+\node at (B) [below right] {$B$};
+\node at (C) [below left] {$C$};
+\node at (D) [below left] {$D$};
+\node at (G) [above right] {$G$};
+\node at (E) [above left] {$E$};
+\node at (F) [left] {$F$};
+\node at (0.72,2.05) [below] {\scriptsize $30^\circ$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\dfrac {2 - \sqrt {3}}{3}$}{$\dfrac {2\sqrt {3} - 3}{3}$}{$7\sqrt {3}-12$}{$3\sqrt {3}-5$}{$\dfrac {9-5\sqrt {3}}{3}$}
+\end{problem-en}

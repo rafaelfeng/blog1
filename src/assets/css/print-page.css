@@ -81,7 +81,7 @@ body.print-view {
 .sheet .tikz-figure:has(> svg[style*="--l"]) { overflow: visible; }
 .sheet .tikz-figure > svg[style*="--l"] { width: calc(var(--l) * 1.54px); min-width: 0; max-width: 100%; max-height: 720px; }
 .sheet .tex-table { overflow: visible; font-size: inherit; }
-.sheet .tex-table td { border-color: #8C96BC; }
+.sheet .tex-table:not(.tex-plain) td { border-color: #8C96BC; }
 
 .sheet .pp-bagian { margin: 0; padding: 24px 0 8px; font-size: 18px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); border-bottom: 2.5px solid var(--biru); }
 .pp-page-body > :first-child .pp-bagian { padding-top: 0; }

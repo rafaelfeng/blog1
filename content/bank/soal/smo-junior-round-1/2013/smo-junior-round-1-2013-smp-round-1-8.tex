@@ -13,13 +13,11 @@
 %   atribusi: SMO Junior Round 1 2013 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2013-smp-round-1-l4o7/SMO_2013_Junior_Section_(First_Round).txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: C
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2013-smp-round-1-l4o7/asli/smo-junior-round-1-2013-smp-round-1-8.txt
 % ---
 \begin{problem}
-$ABCD$ is a square with sides $8$ cm. $M$ is a point on $CB$ such that $CM = 2$ cm. If $N$ is a variable point on the diagonal $DB$, find the least value of $CN + MN$.
+$ABCD$ adalah persegi dengan sisi $8$ cm. $M$ adalah titik pada $CB$ sedemikian sehingga $CM = 2$ cm. Jika $N$ adalah titik berubah pada diagonal $DB$, tentukan nilai terkecil dari $CN + MN$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
@@ -43,3 +41,29 @@ $ABCD$ is a square with sides $8$ cm. $M$ is a point on $CB$ such that $CM = 2$ 
 
 \choices{$8$}{$6\sqrt{2}$}{$10$}{$8\sqrt{2}$}{$12$}
 \end{problem}
+
+\begin{problem-en}
+$ABCD$ is a square with sides $8$ cm. $M$ is a point on $CB$ such that $CM = 2$ cm. If $N$ is a variable point on the diagonal $DB$, find the least value of $CN + MN$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (0,0);
+\coordinate (B) at (4,0);
+\coordinate (C) at (4,4);
+\coordinate (D) at (0,4);
+\coordinate (M) at (4,3);
+\coordinate (N) at (2.6,1.4);
+\draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+\draw (D) -- (B);
+\draw[thick] (C) -- (N) -- (M);
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[above right] at (C) {$C$};
+\node[above left] at (D) {$D$};
+\node[right] at (M) {$M$};
+\node[left] at (N) {$N$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$8$}{$6\sqrt{2}$}{$10$}{$8\sqrt{2}$}{$12$}
+\end{problem-en}

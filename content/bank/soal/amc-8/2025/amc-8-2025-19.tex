@@ -1,0 +1,71 @@
+% ---
+% id: amc-8-2025-19
+% status: tinjau
+% sumber:
+%   label: AMC 8 2025/19
+%   kompetisi: AMC 8
+%   tahun: 2025
+%   nomor: '19'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_8_Problems/Problem_19
+%   atribusi: AMC 8 2025
+%   asal: Archive 3.zip (AMC_8_2025.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: D
+% ---
+\begin{problem}
+Dua kota, $A$ dan $B$, dihubungkan oleh sebuah jalan lurus, sepanjang $15$ mil. Berpergian dari kota $A$ ke kota $B$, batas kecepatan berubah setiap $5$ mil: dari $25$ ke $40$ ke $20$ mil per jam (mph). Dua mobil, satu di kota $A$ dan satu di kota $B$, mulai bergerak saling mendekati pada waktu yang sama. Mereka berkendara tepat pada batas kecepatan pada setiap bagian jalan. Seberapa jauh dari kota $A$, dalam mil, kedua mobil tersebut akan bertemu?
+
+\begin{center}
+\begin{tikzpicture}[scale=2.5,line width=0.8pt]
+\filldraw[fill=lightgray] (0,0) rectangle (3,0.1);
+\draw[dashed] (1,0) -- (1,0.1);
+\draw[dashed] (2,0) -- (2,0.1);
+\node[anchor=east] at (0,0.05) {$A$};
+\node[anchor=west] at (3,0.05) {$B$};
+\draw[|-|] (0,0.17) -- (1,0.17);
+\node[font=\footnotesize,anchor=south] at (0.5,0.17) {25 mph};
+\draw[|-|] (1,0.17) -- (2,0.17);
+\node[font=\footnotesize,anchor=south] at (1.5,0.17) {40 mph};
+\draw[|-|] (2,0.17) -- (3,0.17);
+\node[font=\footnotesize,anchor=south] at (2.5,0.17) {20 mph};
+\draw (0,0) -- (0.38,0) .. controls (0.44,0) and (0.44,-0.04) .. (0.5,-0.07) .. controls (0.56,-0.04) and (0.56,0) .. (0.62,0) -- (1,0);
+\draw (1,0) -- (1.38,0) .. controls (1.44,0) and (1.44,-0.04) .. (1.5,-0.07) .. controls (1.56,-0.04) and (1.56,0) .. (1.62,0) -- (2,0);
+\draw (2,0) -- (2.38,0) .. controls (2.44,0) and (2.44,-0.04) .. (2.5,-0.07) .. controls (2.56,-0.04) and (2.56,0) .. (2.62,0) -- (3,0);
+\node[font=\footnotesize,anchor=north] at (0.5,-0.07) {5 mi};
+\node[font=\footnotesize,anchor=north] at (1.5,-0.07) {5 mi};
+\node[font=\footnotesize,anchor=north] at (2.5,-0.07) {5 mi};
+\end{tikzpicture}
+\end{center}
+
+\choices{$7.75$}{$8$}{$8.25$}{$8.5$}{$8.75$}
+\end{problem}
+
+\begin{problem-en}
+Two towns, $A$ and $B$, are connected by a straight road, $15$ miles long. Traveling from town $A$ to town $B$, the speed limit changes every $5$ miles: from $25$ to $40$ to $20$ miles per hour (mph). Two cars, one at town $A$ and one at town $B$, start moving toward each other at the same time. They drive at exactly the speed limit in each portion of the road. How far from town $A$, in miles, will the two cars meet?
+
+\begin{center}
+\begin{tikzpicture}[scale=2.5,line width=0.8pt]
+\filldraw[fill=lightgray] (0,0) rectangle (3,0.1);
+\draw[dashed] (1,0) -- (1,0.1);
+\draw[dashed] (2,0) -- (2,0.1);
+\node[anchor=east] at (0,0.05) {$A$};
+\node[anchor=west] at (3,0.05) {$B$};
+\draw[|-|] (0,0.17) -- (1,0.17);
+\node[font=\footnotesize,anchor=south] at (0.5,0.17) {25 mph};
+\draw[|-|] (1,0.17) -- (2,0.17);
+\node[font=\footnotesize,anchor=south] at (1.5,0.17) {40 mph};
+\draw[|-|] (2,0.17) -- (3,0.17);
+\node[font=\footnotesize,anchor=south] at (2.5,0.17) {20 mph};
+\draw (0,0) -- (0.38,0) .. controls (0.44,0) and (0.44,-0.04) .. (0.5,-0.07) .. controls (0.56,-0.04) and (0.56,0) .. (0.62,0) -- (1,0);
+\draw (1,0) -- (1.38,0) .. controls (1.44,0) and (1.44,-0.04) .. (1.5,-0.07) .. controls (1.56,-0.04) and (1.56,0) .. (1.62,0) -- (2,0);
+\draw (2,0) -- (2.38,0) .. controls (2.44,0) and (2.44,-0.04) .. (2.5,-0.07) .. controls (2.56,-0.04) and (2.56,0) .. (2.62,0) -- (3,0);
+\node[font=\footnotesize,anchor=north] at (0.5,-0.07) {5 mi};
+\node[font=\footnotesize,anchor=north] at (1.5,-0.07) {5 mi};
+\node[font=\footnotesize,anchor=north] at (2.5,-0.07) {5 mi};
+\end{tikzpicture}
+\end{center}
+
+\choices{$7.75$}{$8$}{$8.25$}{$8.5$}{$8.75$}
+\end{problem-en}

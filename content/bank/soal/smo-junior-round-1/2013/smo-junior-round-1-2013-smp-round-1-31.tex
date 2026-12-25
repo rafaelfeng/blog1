@@ -13,15 +13,11 @@
 %   atribusi: SMO Junior Round 1 2013 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2013-smp-round-1-l4o7/SMO_2013_Junior_Section_(First_Round).txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '75'
-% periksa:
-%   - pilihan
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2013-smp-round-1-l4o7/asli/smo-junior-round-1-2013-smp-round-1-31.txt
 % ---
 \begin{problem}
-In $\triangle ABC$, $DC = 2BD$, $\angle ABC = 45^{\circ}$ and $\angle ADC = 60^{\circ}$. Find $\angle ACB$ in degrees.
+Pada $\triangle ABC$, $DC = 2BD$, $\angle ABC = 45^{\circ}$ dan $\angle ADC = 60^{\circ}$. Tentukan $\angle ACB$ dalam derajat.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -42,3 +38,26 @@ In $\triangle ABC$, $DC = 2BD$, $\angle ABC = 45^{\circ}$ and $\angle ADC = 60^{
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In $\triangle ABC$, $DC = 2BD$, $\angle ABC = 45^{\circ}$ and $\angle ADC = 60^{\circ}$. Find $\angle ACB$ in degrees.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (B) at (0,0);
+\coordinate (D) at (1.6,0);
+\coordinate (C) at (4.8,0);
+\coordinate (A) at (3.79,3.79);
+\draw[thick] (B) -- (C) -- (A) -- cycle;
+\draw[thick] (A) -- (D);
+\fill[gray!40] (B) -- ++(0:0.55) arc (0:45:0.55) -- cycle;
+\fill[gray!40] (D) -- ++(0:0.5) arc (0:60:0.5) -- cycle;
+\node[below left] at (B) {$B$};
+\node[below] at (D) {$D$};
+\node[below right] at (C) {$C$};
+\node[above] at (A) {$A$};
+\node at (0.62,0.28) {\small $45^{\circ}$};
+\node at (2.25,0.35) {\small $60^{\circ}$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

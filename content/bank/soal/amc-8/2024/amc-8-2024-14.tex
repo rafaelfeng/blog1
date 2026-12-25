@@ -11,12 +11,10 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-20-amc-8-2024-bbgf/gemini-code-1797773600367.txt
 %   ditambahkan: '2026-12-20'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-20-amc-8-2024-bbgf/asli/amc-8-2024-14.txt
 % ---
 \begin{problem}
-The one-way routes connecting towns $A$, $M$, $C$, $X$, $Y$, and $Z$ are shown in the figure below (not drawn to scale). The distances in kilometers along each route are marked. Traveling along these routes, what is the shortest distance from $A$ to $Z$ in kilometers?
+Berapakah jarak rute terpendek dari A ke Z?
 
 \begin{center}
 \begin{tikzpicture}[scale=1.6]
@@ -41,3 +39,30 @@ The one-way routes connecting towns $A$, $M$, $C$, $X$, $Y$, and $Z$ are shown i
 
 \choices{$28$}{$29$}{$30$}{$31$}{$32$}
 \end{problem}
+
+\begin{problem-en}
+The one-way routes connecting towns $A$, $M$, $C$, $X$, $Y$, and $Z$ are shown in the figure below (not drawn to scale). The distances in kilometers along each route are marked. Traveling along these routes, what is the shortest distance from $A$ to $Z$ in kilometers?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.6]
+ \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (A) at (0,0) {$A$};
+ \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (M) at (2,0) {$M$};
+ \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (X) at (1,1) {$X$};
+ \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (Y) at (3,1) {$Y$};
+ \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (C) at (4,0) {$C$};
+ \node[draw, circle, minimum size=0.8cm, inner sep=0pt] (Z) at (6,0) {$Z$};
+ \draw[->] (A) -- node[below] {$8$} (M);
+ \draw[->] (A) -- node[below right] {$5$} (X);
+ \draw[->] (X) -- node[below left] {$2$} (M);
+ \draw[->] (X) -- node[below] {$10$} (Y);
+ \draw[->] (M) -- node[below right] {$6$} (Y);
+ \draw[->] (M) -- node[below] {$14$} (C);
+ \draw[->] (Y) -- node[below left] {$5$} (C);
+ \draw[->] (C) -- node[below] {$10$} (Z);
+ \draw[->] (Y) -- node[above right] {$17$} (Z);
+ \draw[->] (M.-45) .. controls (3,-0.9) and (5,-0.9) .. node[below] {$25$} (Z.-135);
+\end{tikzpicture}
+\end{center}
+
+\choices{$28$}{$29$}{$30$}{$31$}{$32$}
+\end{problem-en}

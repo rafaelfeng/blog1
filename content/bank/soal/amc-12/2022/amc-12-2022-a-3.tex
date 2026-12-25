@@ -13,13 +13,11 @@
 %   atribusi: AMC 12 2022 A
 %   asal: masuk/2026-12-25-amc-12-2022-a-i2vx/AMC_12A_2022.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: B
 % asli: content/bank/masuk/2026-12-25-amc-12-2022-a-i2vx/asli/amc-12-2022-a-3.txt
 % ---
 \begin{problem}
-Five rectangles, $A$, $B$, $C$, $D$, and $E$, are arranged in a square as shown below. These rectangles have dimensions $1\times6$, $2\times4$, $5\times6$, $2\times7$, and $2\times3$, respectively. (The figure is not drawn to scale.) Which of the five rectangles is the shaded one in the middle?
+Lima persegi panjang, $A$, $B$, $C$, $D$, dan $E$, disusun dalam sebuah persegi seperti yang ditunjukkan di bawah. Persegi-persegi panjang ini berdimensi $1\times6$, $2\times4$, $5\times6$, $2\times7$, dan $2\times3$, berturut-turut. (Gambar tidak digambar menurut skala.) Manakah dari lima persegi panjang tersebut yang merupakan persegi panjang berbayang di tengah?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
@@ -34,3 +32,20 @@ Five rectangles, $A$, $B$, $C$, $D$, and $E$, are arranged in a square as shown 
 
 \choices{$A$}{$B$}{$C$}{$D$}{$E$}
 \end{problem}
+
+\begin{problem-en}
+Five rectangles, $A$, $B$, $C$, $D$, and $E$, are arranged in a square as shown below. These rectangles have dimensions $1\times6$, $2\times4$, $5\times6$, $2\times7$, and $2\times3$, respectively. (The figure is not drawn to scale.) Which of the five rectangles is the shaded one in the middle?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\fill[gray!50] (3,2.5) rectangle (5.3,4.5);
+\draw[line width=1.25pt] (0,0) rectangle (7,7);
+\draw[line width=1.25pt] (3,0) -- (3,4.5);
+\draw[line width=1.25pt] (0,4.5) -- (5.3,4.5);
+\draw[line width=1.25pt] (5.3,7) -- (5.3,2.5);
+\draw[line width=1.25pt] (7,2.5) -- (3,2.5);
+\end{tikzpicture}
+\end{center}
+
+\choices{$A$}{$B$}{$C$}{$D$}{$E$}
+\end{problem-en}

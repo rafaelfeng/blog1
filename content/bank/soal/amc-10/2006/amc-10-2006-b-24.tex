@@ -1,0 +1,76 @@
+% ---
+% id: amc-10-2006-b-24
+% status: tinjau
+% sumber:
+%   label: AMC 10 2006 B/24
+%   kompetisi: AMC 10
+%   tahun: 2006
+%   babak: B
+%   nomor: '24'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2006_AMC_10B_Problems/Problem_24
+%   atribusi: AMC 10 2006 B
+%   asal: Archive 3.zip (AMC_10B_2006.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Lingkaran-lingkaran berpusat $O$ dan $P$ berjari-jari masing-masing $2$ dan $4$, dan bersinggungan di luar. Titik $A$ dan $B$ pada lingkaran berpusat $O$ serta titik $C$ dan $D$ pada lingkaran berpusat $P$ sedemikian sehingga $AD$ dan $BC$ adalah garis singgung persekutuan luar lingkaran-lingkaran tersebut. Berapakah luas segienam cekung $AOBCPD$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\coordinate (O) at (0,0);
+\coordinate (P) at (6,0);
+\coordinate (A) at (-0.6667,1.8856);
+\coordinate (B) at (-0.6667,-1.8856);
+\coordinate (D) at (4.6667,3.7712);
+\coordinate (C) at (4.6667,-3.7712);
+\draw (O) circle (2);
+\draw (P) circle (4);
+\draw (-1.7333,1.5085) -- (6.2667,4.3369);
+\draw (-1.7333,-1.5085) -- (6.2667,-4.3369);
+\draw (A) -- (O) -- (B);
+\draw (C) -- (P) -- (D);
+\draw (O) -- (P);
+\node[left] at (O) {$O$};
+\node[right] at (P) {$P$};
+\node[above] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[above] at (D) {$D$};
+\node[below] at (C) {$C$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$18\sqrt{3}$}{$24\sqrt{2}$}{$36$}{$24\sqrt{3}$}{$32\sqrt{2}$}
+\end{problem}
+
+\begin{problem-en}
+Circles with centers $O$ and $P$ have radii $2$ and $4$, respectively, and are externally tangent. Points $A$ and $B$ on the circle with center $O$ and points $C$ and $D$ on the circle with center $P$ are such that $AD$ and $BC$ are common external tangents to the circles. What is the area of the concave hexagon $AOBCPD$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\coordinate (O) at (0,0);
+\coordinate (P) at (6,0);
+\coordinate (A) at (-0.6667,1.8856);
+\coordinate (B) at (-0.6667,-1.8856);
+\coordinate (D) at (4.6667,3.7712);
+\coordinate (C) at (4.6667,-3.7712);
+\draw (O) circle (2);
+\draw (P) circle (4);
+\draw (-1.7333,1.5085) -- (6.2667,4.3369);
+\draw (-1.7333,-1.5085) -- (6.2667,-4.3369);
+\draw (A) -- (O) -- (B);
+\draw (C) -- (P) -- (D);
+\draw (O) -- (P);
+\node[left] at (O) {$O$};
+\node[right] at (P) {$P$};
+\node[above] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[above] at (D) {$D$};
+\node[below] at (C) {$C$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$18\sqrt{3}$}{$24\sqrt{2}$}{$36$}{$24\sqrt{3}$}{$32\sqrt{2}$}
+\end{problem-en}

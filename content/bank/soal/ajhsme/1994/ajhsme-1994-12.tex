@@ -1,0 +1,71 @@
+% ---
+% id: ajhsme-1994-12
+% status: tinjau
+% sumber:
+%   label: AJHSME 1994/12
+%   kompetisi: AJHSME
+%   tahun: 1994
+%   nomor: '12'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1994_AJHSME_Problems/Problem_12
+%   atribusi: AJHSME 1994
+%   asal: Archive 3.zip (AJHSME_1994.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: A
+% ---
+\begin{problem}
+Masing-masing dari tiga persegi besar yang ditunjukkan di bawah berukuran sama. Ruas-ruas garis yang memotong sisi-sisi persegi berpotongan di titik-titik tengah sisi-sisinya. Bagaimana perbandingan luas-luas yang diarsir dari persegi-persegi tersebut?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\fill[gray] (0,0)--(1,0)--(1,1)--cycle;
+\fill[gray] (1,1)--(1,2)--(2,2)--cycle;
+\draw (0,0)--(2,0)--(2,2)--(0,2)--cycle;
+\draw (1,0)--(1,2);
+\draw (0,0)--(2,2);
+\fill[gray] (3,1)--(4,1)--(4,2)--(3,2)--cycle;
+\draw (3,0)--(5,0)--(5,2)--(3,2)--cycle;
+\draw (4,0)--(4,2);
+\draw (3,1)--(5,1);
+\fill[gray] (6,1)--(6.5,0.5)--(7,1)--(7.5,0.5)--(8,1)--(7.5,1.5)--(7,1)--(6.5,1.5)--cycle;
+\draw (6,0)--(8,0)--(8,2)--(6,2)--cycle;
+\draw (6,0)--(8,2);
+\draw (6,2)--(8,0);
+\draw (7,0)--(6,1)--(7,2)--(8,1)--cycle;
+\node[above] at (1,2) {$I$};
+\node[above] at (4,2) {$II$};
+\node[above] at (7,2) {$III$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\text{Luas-luas yang diarsir pada ketiganya sama.}$}{$\text{Hanya luas yang diarsir dari }I\text{ dan }II\text{ yang sama.}$}{$\text{Hanya luas yang diarsir dari }I\text{ dan }III\text{ yang sama.}$}{$\text{Hanya luas yang diarsir dari }II\text{ dan }III\text{ yang sama.}$}{$\text{Luas-luas yang diarsir dari }I, II\text{ dan }III\text{ semuanya berbeda.}$}
+\end{problem}
+
+\begin{problem-en}
+Each of the three large squares shown below is the same size. Segments that intersect the sides of the squares intersect at the midpoints of the sides. How do the shaded areas of these squares compare?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\fill[gray] (0,0)--(1,0)--(1,1)--cycle;
+\fill[gray] (1,1)--(1,2)--(2,2)--cycle;
+\draw (0,0)--(2,0)--(2,2)--(0,2)--cycle;
+\draw (1,0)--(1,2);
+\draw (0,0)--(2,2);
+\fill[gray] (3,1)--(4,1)--(4,2)--(3,2)--cycle;
+\draw (3,0)--(5,0)--(5,2)--(3,2)--cycle;
+\draw (4,0)--(4,2);
+\draw (3,1)--(5,1);
+\fill[gray] (6,1)--(6.5,0.5)--(7,1)--(7.5,0.5)--(8,1)--(7.5,1.5)--(7,1)--(6.5,1.5)--cycle;
+\draw (6,0)--(8,0)--(8,2)--(6,2)--cycle;
+\draw (6,0)--(8,2);
+\draw (6,2)--(8,0);
+\draw (7,0)--(6,1)--(7,2)--(8,1)--cycle;
+\node[above] at (1,2) {$I$};
+\node[above] at (4,2) {$II$};
+\node[above] at (7,2) {$III$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\text{The shaded areas in all three are equal.}$}{$\text{Only the shaded areas of }I\text{ and }II\text{ are equal.}$}{$\text{Only the shaded areas of }I\text{ and }III\text{ are equal.}$}{$\text{Only the shaded areas of }II\text{ and }III\text{ are equal.}$}{$\text{The shaded areas of }I, II\text{ and }III\text{ are all different.}$}
+\end{problem-en}

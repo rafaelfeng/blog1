@@ -1,0 +1,70 @@
+% ---
+% id: amc-10-2023-a-22
+% status: tinjau
+% sumber:
+%   label: AMC 10 2023 A/22
+%   kompetisi: AMC 10
+%   tahun: 2023
+%   babak: A
+%   nomor: '22'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_10A_Problems/Problem_22
+%   atribusi: AMC 10 2023 A
+%   asal: Archive 3.zip (AMC_10A_2023.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: D
+% ---
+\begin{problem}
+Lingkaran $C_1$ dan $C_2$ masing-masing berjari-jari $1$, dan jarak antara pusat-pusatnya adalah $\frac{1}{2}$. Lingkaran $C_3$ adalah lingkaran terbesar yang bersinggungan dalam dengan $C_1$ maupun $C_2$. Lingkaran $C_4$ bersinggungan dalam dengan $C_1$ maupun $C_2$ dan bersinggungan luar dengan $C_3$. Berapakah jari-jari $C_4$?
+
+\begin{center}
+\begin{tikzpicture}[scale=2.5]
+\draw[line width=0.8pt] (0,0) circle (0.75);
+\draw[line width=0.8pt] (-0.25,0) circle (1);
+\draw[line width=0.8pt] (0.25,0) circle (1);
+\draw[line width=0.8pt] (0,0.8571) circle (0.1071);
+\fill (-0.25,0) circle (1.5pt);
+\fill (0.25,0) circle (1.5pt);
+\draw[dashed,line width=0.8pt] (-0.25,0) -- (-0.9571,0.7071);
+\draw[dashed,line width=0.8pt] (0.25,0) -- (0.9571,-0.7071);
+\draw[line width=0.8pt] (-0.25,0) -- (0.25,0);
+\node at (0,0.8571) {$C_4$};
+\node at (-1.375,0) {$C_1$};
+\node at (1.375,0) {$C_2$};
+\node at (0,-0.125) {$\frac{1}{2}$};
+\node at (-0.4,-0.4) {$C_3$};
+\node at (-0.85,0.70) {$1$};
+\node at (0.85,-0.7) {$1$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{1}{14}$}{$\frac{1}{12}$}{$\frac{1}{10}$}{$\frac{3}{28}$}{$\frac{1}{9}$}
+\end{problem}
+
+\begin{problem-en}
+Circle $C_1$ and $C_2$ each have radius $1$, and the distance between their centers is $\frac{1}{2}$. Circle $C_3$ is the largest circle internally tangent to both $C_1$ and $C_2$. Circle $C_4$ is internally tangent to both $C_1$ and $C_2$ and externally tangent to $C_3$. What is the radius of $C_4$?
+
+\begin{center}
+\begin{tikzpicture}[scale=2.5]
+\draw[line width=0.8pt] (0,0) circle (0.75);
+\draw[line width=0.8pt] (-0.25,0) circle (1);
+\draw[line width=0.8pt] (0.25,0) circle (1);
+\draw[line width=0.8pt] (0,0.8571) circle (0.1071);
+\fill (-0.25,0) circle (1.5pt);
+\fill (0.25,0) circle (1.5pt);
+\draw[dashed,line width=0.8pt] (-0.25,0) -- (-0.9571,0.7071);
+\draw[dashed,line width=0.8pt] (0.25,0) -- (0.9571,-0.7071);
+\draw[line width=0.8pt] (-0.25,0) -- (0.25,0);
+\node at (0,0.8571) {$C_4$};
+\node at (-1.375,0) {$C_1$};
+\node at (1.375,0) {$C_2$};
+\node at (0,-0.125) {$\frac{1}{2}$};
+\node at (-0.4,-0.4) {$C_3$};
+\node at (-0.85,0.70) {$1$};
+\node at (0.85,-0.7) {$1$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{1}{14}$}{$\frac{1}{12}$}{$\frac{1}{10}$}{$\frac{3}{28}$}{$\frac{1}{9}$}
+\end{problem-en}

@@ -11,17 +11,40 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2022-hwzs/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2022-hwzs/asli/amc-8-2022-22.txt
 % ---
 \begin{problem}
-A bus takes $2$ minutes to drive from one stop to the next, and waits $1$ minute at each stop to let passengers board. Zia takes $5$ minutes to walk from one bus stop to the next. As Zia reaches a bus stop, if the bus is at the previous stop or has already left the previous stop, then she will wait for the bus. Otherwise she will start walking toward the next stop. Suppose the bus and Zia start at the same time toward the library, with the bus $3$ stops behind. After how many minutes will Zia board the bus?
- \begin{enumerate}[label=(\Alph*)]
- \item $17$
- \item $19$
- \item $20$
- \item $21$
- \item $23$
- \end{enumerate}
+Sebuah bus membutuhkan $2$ menit untuk berkendara dari satu halte ke halte berikutnya, dan menunggu $1$ menit di setiap halte agar penumpang naik. Zia membutuhkan $5$ menit untuk berjalan dari satu halte bus ke halte berikutnya. Saat Zia tiba di sebuah halte bus, jika bus berada di halte sebelumnya atau sudah meninggalkan halte sebelumnya, maka ia akan menunggu bus. Jika tidak, ia akan mulai berjalan menuju halte berikutnya. Misalkan bus dan Zia mulai pada waktu yang sama menuju perpustakaan, dengan bus tertinggal $3$ halte. Setelah berapa menit Zia akan naik bus?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2,>=stealth]
+\draw[thick,->] (-0.8,0)--(6.6,0) node[right] {to library};
+\foreach \i in {0,...,5} {
+ \draw[thick,fill=white] (\i,0) circle (0.18);
+ \node[above] at (\i,0.28) {\small \i};
+}
+\node[below] at (0,-0.3) {bus};
+\node[below] at (3,-0.3) {Zia};
+\end{tikzpicture}
+\end{center}
+
+\choices{$17$}{$19$}{$20$}{$21$}{$23$}
 \end{problem}
+
+\begin{problem-en}
+A bus takes $2$ minutes to drive from one stop to the next, and waits $1$ minute at each stop to let passengers board. Zia takes $5$ minutes to walk from one bus stop to the next. As Zia reaches a bus stop, if the bus is at the previous stop or has already left the previous stop, then she will wait for the bus. Otherwise she will start walking toward the next stop. Suppose the bus and Zia start at the same time toward the library, with the bus $3$ stops behind. After how many minutes will Zia board the bus?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2,>=stealth]
+\draw[thick,->] (-0.8,0)--(6.6,0) node[right] {to library};
+\foreach \i in {0,...,5} {
+ \draw[thick,fill=white] (\i,0) circle (0.18);
+ \node[above] at (\i,0.28) {\small \i};
+}
+\node[below] at (0,-0.3) {bus};
+\node[below] at (3,-0.3) {Zia};
+\end{tikzpicture}
+\end{center}
+
+\choices{$17$}{$19$}{$20$}{$21$}{$23$}
+\end{problem-en}

@@ -13,12 +13,25 @@
 %   atribusi: SMO Junior Round 1 2010 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2010-smp-round-1-t7j9/Singapore_Mathematical_Olympiad_(SMO)_2010_Junior_Section,_Round_1.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '144'
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2010-smp-round-1-t7j9/asli/smo-junior-round-1-2010-smp-round-1-28.txt
 % ---
 \begin{problem}
+Mulai dari sebarang huruf $L$, kata LEVEL dapat dieja dengan bergerak ke atas, ke bawah, ke kiri atau ke kanan menuju huruf yang bersebelahan. Jika huruf yang sama boleh digunakan dua kali dalam setiap pengejaan, ada berapa banyak cara berbeda untuk mengeja kata LEVEL?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\tikzset{box/.style={draw, minimum size=0.8cm, inner sep=0}}
+\node[box] at (0,2) {$L$};
+\node[box] at (-1,1) {$L$}; \node[box] at (0,1) {$E$}; \node[box] at (1,1) {$L$};
+\node[box] at (-2,0) {$L$}; \node[box] at (-1,0) {$E$}; \node[box] at (0,0) {$V$}; \node[box] at (1,0) {$E$}; \node[box] at (2,0) {$L$};
+\node[box] at (-1,-1) {$L$}; \node[box] at (0,-1) {$E$}; \node[box] at (1,-1) {$L$};
+\node[box] at (0,-2) {$L$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
 Starting from any of the $L$'s, the word LEVEL can be spelled by moving either up, down, left
 or right to an adjacent letter. If the same letter may be used twice in each spell, how many
 different ways are there to spell the word LEVEL?
@@ -33,4 +46,4 @@ different ways are there to spell the word LEVEL?
 \node[box] at (0,-2) {$L$};
 \end{tikzpicture}
 \end{center}
-\end{problem}
+\end{problem-en}

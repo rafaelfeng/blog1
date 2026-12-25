@@ -8,18 +8,16 @@
 %   jenjang: SD
 %   peserta: beregu
 %   nomor: '6'
-%   negara: International
+%   negara: Internasional
 %   bidang: ko
 %   atribusi: EMIC 2008 SD
 %   asal: masuk/2026-12-24-emic-2008-sd-beregu-bc9y/EMIC_2008_Team_Contest.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '1584'
 % asli: content/bank/masuk/2026-12-24-emic-2008-sd-beregu-bc9y/asli/emic-2008-sd-beregu-6.txt
 % ---
 \begin{problem}
-The diagram below shows a $7\times7$ checkerboard with black squares at the corners. How many ways can we place 6 checkers on squares of the same colour, so that no two checkers are in the same row or the same column?
+Diagram di bawah menunjukkan papan catur $7\times7$ dengan petak hitam di sudut-sudutnya. Berapa banyak cara kita dapat menempatkan 6 bidak pada petak-petak berwarna sama, sehingga tidak ada dua bidak dalam baris yang sama atau kolom yang sama?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.5]
@@ -31,3 +29,17 @@ The diagram below shows a $7\times7$ checkerboard with black squares at the corn
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+The diagram below shows a $7\times7$ checkerboard with black squares at the corners. How many ways can we place 6 checkers on squares of the same colour, so that no two checkers are in the same row or the same column?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+ \foreach \x in {0,...,6} { \foreach \y in {0,...,6} {
+ \pgfmathparse{int(mod(\x+\y,2))}
+ \ifnum\pgfmathresult=0 \fill (\x,\y) rectangle (\x+1,\y+1); \fi
+ } }
+ \draw (0,0) grid (7,7);
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

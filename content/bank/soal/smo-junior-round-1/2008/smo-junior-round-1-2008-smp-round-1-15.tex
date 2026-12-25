@@ -13,13 +13,11 @@
 %   atribusi: SMO Junior Round 1 2008 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2008-smp-round-1-cq7m/SMO_2008_Junior_Section_Round_1.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '32'
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2008-smp-round-1-cq7m/asli/smo-junior-round-1-2008-smp-round-1-15.txt
 % ---
 \begin{problem}
-As shown in the picture, the knight can move to any of the indicated squares of the $8\times 8$ chessboard in 1 move. If the knight starts from the position shown, find the number of possible landing positions after 20 consecutive moves.
+Seperti yang ditunjukkan pada gambar, kuda catur dapat bergerak ke sebarang petak yang ditunjukkan dari papan catur $8\times 8$ dalam 1 langkah. Jika kuda mulai dari posisi yang ditunjukkan, tentukan banyaknya posisi pendaratan yang mungkin setelah 20 langkah berurutan.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.6]
@@ -35,3 +33,21 @@ As shown in the picture, the knight can move to any of the indicated squares of 
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+As shown in the picture, the knight can move to any of the indicated squares of the $8\times 8$ chessboard in 1 move. If the knight starts from the position shown, find the number of possible landing positions after 20 consecutive moves.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\foreach \x in {0,...,7} \foreach \y in {0,...,7} {
+ \pgfmathtruncatemacro{\s}{mod(\x+\y,2)}
+ \ifnum\s=0 \fill[black!20] (\x,\y) rectangle ++(1,1); \fi
+}
+\draw (0,0) grid (8,8);
+\node at (4.5,2.5) {K};
+\foreach \tx/\ty in {5.5/4.5, 6.5/3.5, 6.5/1.5, 5.5/0.5, 3.5/0.5, 2.5/1.5, 2.5/3.5, 3.5/4.5} {
+ \draw[-stealth, thick, shorten >=0.3cm, shorten <=0.35cm] (4.5,2.5) -- (\tx,\ty);
+}
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

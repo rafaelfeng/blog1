@@ -1,0 +1,49 @@
+% ---
+% id: osn-k-smp-2025-kabupaten-kota-6
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2025 Kabupaten/Kota/6
+%   kompetisi: OSN-K SMP
+%   tahun: 2025
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '6'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN-K SMP 2025
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2025.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Dalam suatu lingkaran berpusat di O berjari-jari 7, dibuat segitiga ABC dengan titik A, B, dan C terletak pada lingkaran, AC merupakan diameter lingkaran dan $\angle\text{ACB} = 60^\circ$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.3]
+\coordinate (O) at (0,0);
+\coordinate (A) at (3.5,6.062);
+\coordinate (C) at (-3.5,-6.062);
+\coordinate (B) at (3.5,-6.062);
+\coordinate (P) at (3.5,0);
+\coordinate (D) at (6.5,2.598);
+\draw[thick,fill=gray!8] (O) circle (7);
+\draw[thick,red!80!black] (A)--(C)--(B)--cycle;
+\draw[thick,blue!70!black] (C)--(D);
+\draw[thick] (3.1,3.13)--(3.9,2.93) (3.1,2.83)--(3.9,2.63);
+\draw[thick] (3.1,-2.63)--(3.9,-2.83) (3.1,-2.93)--(3.9,-3.13);
+\draw[red!80!black,thick] ([shift=(0:1.6)]C) arc (0:60:1.6);
+\node at (-1.2,-5.2) {\small $60^\circ$};
+\foreach \p in {A,B,C,D,O,P} \fill (\p) circle (6pt);
+\node[above right,blue] at (A) {$A$};
+\node[below right,blue] at (B) {$B$};
+\node[below left,blue] at (C) {$C$};
+\node[right,blue] at (D) {$D$};
+\node[above left,red] at (O) {$O$};
+\node[right] at (P) {$P$};
+\end{tikzpicture}
+\end{center}
+
+Melalui C dan titik tengah AB, dibuat garis memotong lingkaran di titik D. Panjang CD sama dengan \dots
+
+\choices{$3\sqrt{7}$}{$5\sqrt{7}$}{$6\sqrt{7}$}{$7\sqrt{7}$}
+\end{problem}

@@ -13,13 +13,11 @@
 %   atribusi: AMC 12 2021 A (Fall)
 %   asal: masuk/2026-12-25-amc-12-2021-a-fall-upeo/AMC_12A_(Fall)_2021.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: D
 % asli: content/bank/masuk/2026-12-25-amc-12-2021-a-fall-upeo/asli/amc-12-2021-a-fall-6.txt
 % ---
 \begin{problem}
-As shown in the figure below, point $E$ lies on the opposite half-plane determined by line $CD$ from point $A$ so that $\angle CDE = 110^\circ$. Point $F$ lies on $\overline{AD}$ so that $DE=DF$, and $ABCD$ is a square. What is the degree measure of $\angle AFE$?
+Seperti yang ditunjukkan pada gambar di bawah, titik $E$ terletak pada setengah bidang yang berhadapan yang ditentukan oleh garis $CD$ dari titik $A$ sehingga $\angle CDE = 110^\circ$. Titik $F$ terletak pada $\overline{AD}$ sehingga $DE=DF$, dan $ABCD$ adalah sebuah persegi. Berapakah ukuran derajat dari $\angle AFE$?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.4]
@@ -44,3 +42,30 @@ As shown in the figure below, point $E$ lies on the opposite half-plane determin
 
 \choices{$160$}{$164$}{$166$}{$170$}{$174$}
 \end{problem}
+
+\begin{problem-en}
+As shown in the figure below, point $E$ lies on the opposite half-plane determined by line $CD$ from point $A$ so that $\angle CDE = 110^\circ$. Point $F$ lies on $\overline{AD}$ so that $DE=DF$, and $ABCD$ is a square. What is the degree measure of $\angle AFE$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.4]
+\filldraw[fill=lightgray] (10,10) -- (10,7.5) arc (270:380:2.5) -- cycle;
+\draw (0,10) -- (0,0) -- (10,0) -- (10,10) -- cycle;
+\draw (10,10) -- (15,11.8) -- (3,10) -- cycle;
+\fill (0,10) circle (2pt);
+\fill (0,0) circle (2pt);
+\fill (10,0) circle (2pt);
+\fill (10,10) circle (2pt);
+\fill (15,11.8) circle (2pt);
+\fill (3,10) circle (2pt);
+\node at (0,10) [above] {$A$};
+\node at (0,0) [below] {$B$};
+\node at (10,0) [below] {$C$};
+\node at (10,10) [below left] {$D$};
+\node at (15,11.8) [above] {$E$};
+\node at (3,10) [above] {$F$};
+\node at (15,9) [below left] {$110^\circ$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$160$}{$164$}{$166$}{$170$}{$174$}
+\end{problem-en}

@@ -1,0 +1,60 @@
+% ---
+% id: amc-10-2005-a-17
+% status: tinjau
+% sumber:
+%   label: AMC 10 2005 A/17
+%   kompetisi: AMC 10
+%   tahun: 2005
+%   babak: A
+%   nomor: '17'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_10A_Problems/Problem_17
+%   atribusi: AMC 10 2005 A
+%   asal: Archive 3.zip (AMC_10A_2005.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: D
+% ---
+\begin{problem}
+Pada bintang bersisi lima yang ditunjukkan, huruf $A$, $B$, $C$, $D$, dan $E$ diganti dengan bilangan $3$, $5$, $6$, $7$, dan $9$, meskipun tidak harus dalam urutan tersebut. Jumlah bilangan-bilangan pada ujung-ujung ruas garis $\overline{AB}$, $\overline{BC}$, $\overline{CD}$, $\overline{DE}$, dan $\overline{EA}$ membentuk barisan aritmetika, meskipun tidak harus dalam urutan tersebut. Berapakah suku tengah barisan aritmetika tersebut?
+
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\coordinate (A) at (90:1);
+\coordinate (B) at (306:1);
+\coordinate (C) at (162:1);
+\coordinate (D) at (18:1);
+\coordinate (E) at (234:1);
+\draw (A) -- (B) -- (C) -- (D) -- (E) -- cycle;
+\foreach \p/\t in {A/A,D/D,B/B,E/E,C/C} {
+ \fill[white] (\p) circle (0.125);
+ \draw (\p) circle (0.125);
+ \node at (\p) {$\t$};
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$9$}{$10$}{$11$}{$12$}{$13$}
+\end{problem}
+
+\begin{problem-en}
+In the five-sided star shown, the letters $A$, $B$, $C$, $D$, and $E$ are replaced by the numbers $3$, $5$, $6$, $7$, and $9$, although not necessarily in this order. The sums of the numbers at the ends of the line segments $\overline{AB}$, $\overline{BC}$, $\overline{CD}$, $\overline{DE}$, and $\overline{EA}$ form an arithmetic sequence, although not necessarily in this order. What is the middle term of the arithmetic sequence?
+
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\coordinate (A) at (90:1);
+\coordinate (B) at (306:1);
+\coordinate (C) at (162:1);
+\coordinate (D) at (18:1);
+\coordinate (E) at (234:1);
+\draw (A) -- (B) -- (C) -- (D) -- (E) -- cycle;
+\foreach \p/\t in {A/A,D/D,B/B,E/E,C/C} {
+ \fill[white] (\p) circle (0.125);
+ \draw (\p) circle (0.125);
+ \node at (\p) {$\t$};
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$9$}{$10$}{$11$}{$12$}{$13$}
+\end{problem-en}

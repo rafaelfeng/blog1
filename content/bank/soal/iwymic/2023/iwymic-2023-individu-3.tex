@@ -7,7 +7,7 @@
 %   tahun: 2023
 %   peserta: individu
 %   nomor: '3'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2023
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2023-individu-fnuu/tempel.tex
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2023-individu-fnuu/asli/iwymic-2023-individu-3.txt
 % ---
 \begin{problem}
-Let $ABCDEF$ and $AGHIJK$ be two regular hexagons that do not overlap, as shown in the diagram below. Assume that $\angle FAK = 90^\circ$ and that the areas satisfy $3 \times [AGHIJK] = 4 \times [ABCDEF]$. What is the ratio of $[ABG] : [AGHIJK]$? (Note: $[P]$ denotes the area of polygon $P$.)
+Misalkan $ABCDEF$ dan $AGHIJK$ adalah dua segienam beraturan yang tidak saling menumpuk, seperti ditunjukkan pada gambar di bawah ini. Misalkan $\angle FAK=90^\circ$ dan luasnya memenuhi $3\times[AGHIJK]=4\times[ABCDEF]$. Berapakah perbandingan dari $[ABG]:[AGHIJK]$? (Catatan: $[P]$ menyatakan luas poligon $P$.)
+
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
  \coordinate (A) at (0,0);
@@ -36,3 +37,26 @@ Let $ABCDEF$ and $AGHIJK$ be two regular hexagons that do not overlap, as shown 
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+Let $ABCDEF$ and $AGHIJK$ be two regular hexagons that do not overlap, as shown in the diagram below. Assume that $\angle FAK = 90^\circ$ and that the areas satisfy $3 \times [AGHIJK] = 4 \times [ABCDEF]$. What is the ratio of $[ABG] : [AGHIJK]$? (Note: $[P]$ denotes the area of polygon $P$.)
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+ \coordinate (A) at (0,0);
+ \coordinate (K) at (1.155,0);
+ \coordinate (J) at (1.732,1);
+ \coordinate (I) at (1.155,2);
+ \coordinate (H) at (0,2);
+ \coordinate (G) at (-0.577,1);
+ \coordinate (F) at (0,-1);
+ \coordinate (E) at (-0.866,-1.5);
+ \coordinate (D) at (-1.732,-1);
+ \coordinate (C) at (-1.732,0);
+ \coordinate (B) at (-0.866,0.5);
+ \draw[thick] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+ \draw[thick] (A) -- (G) -- (H) -- (I) -- (J) -- (K) -- cycle;
+ \draw[thick] (B) -- (G);
+ \foreach \p/\a in {A/below right, B/above left, C/left, D/below left, E/below, F/below right, G/above left, H/above left, I/above right, J/right, K/below right} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

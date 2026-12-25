@@ -11,11 +11,31 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2020-6kn7/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2020-6kn7/asli/amc-8-2020-22.txt
 % ---
 \begin{problem}
+Ketika sebuah bilangan asli $N$ dimasukkan ke dalam sebuah mesin, keluarannya adalah sebuah bilangan yang dihitung menurut aturan yang ditunjukkan di bawah.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+ \node at (0,0) {$N$};
+ \draw[->,thick] (0.3,0)--(1.2,0);
+ \draw[thick] (1.2,-1) rectangle (4,1);
+ \node at (2.6,0.5) {if $N$ even};
+ \node at (2.6,-0.5) {if $N$ odd};
+ \draw[->,thick] (4,0.5)--(5.2,0.5) node[right] {$\frac{N}{2}$};
+ \draw[->,thick] (4,-0.5)--(5.2,-0.5) node[right] {$3N+1$};
+\end{tikzpicture}
+\end{center}
+
+Sebagai contoh, dimulai dengan masukan $N=7,$ mesin akan mengeluarkan $3 \cdot 7 +1 = 22.$ Kemudian jika keluaran tersebut berulang kali dimasukkan ke dalam mesin lima kali lagi, keluaran akhirnya adalah $26.$
+\[7 \to 22 \to 11 \to 34 \to 17 \to 52 \to 26\]Ketika proses $6$ langkah yang sama diterapkan pada nilai awal $N$ yang berbeda, keluaran akhirnya adalah $1.$ Berapakah jumlah dari semua bilangan bulat $N$ semacam itu?
+\[N \to \rule{0.5cm}{0.15mm} \to \rule{0.5cm}{0.15mm} \to \rule{0.5cm}{0.15mm} \to \rule{0.5cm}{0.15mm} \to \rule{0.5cm}{0.15mm} \to 1\]
+
+\choices{$73$}{$74$}{$75$}{$82$}{$83$}
+\end{problem}
+
+\begin{problem-en}
 When a positive integer $N$ is fed into a machine, the output is a number calculated according to the rule shown below.
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
@@ -37,4 +57,4 @@ When the same 6-step process is applied to a different starting value of $N$, th
 N \to \_\_ \to \_\_ \to \_\_ \to \_\_ \to \_\_ \to 1
 \]
 \choices{$73$}{$74$}{$75$}{$82$}{$83$}
-\end{problem}
+\end{problem-en}

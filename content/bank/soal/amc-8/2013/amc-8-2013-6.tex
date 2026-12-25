@@ -11,11 +11,31 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2013-m2yp/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2013-m2yp/asli/amc-8-2013-6.txt
 % ---
 \begin{problem}
+Bilangan pada setiap kotak di bawah adalah hasil kali bilangan-bilangan pada dua kotak yang menyentuhnya pada baris di atasnya. Sebagai contoh, $30 = 6\times5$. Berapakah bilangan yang hilang pada baris teratas?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+ \draw[thick] (-3,2) rectangle (-1,4);
+ \draw[thick] (-1,2) rectangle (1,4);
+ \draw[thick] (1,2) rectangle (3,4);
+ \draw[thick] (-2,0) rectangle (0,2);
+ \draw[thick] (0,0) rectangle (2,2);
+ \draw[thick] (-1,-2) rectangle (1,0);
+ \node at (-2,3) {$6$};
+ \node at (0,3) {$5$};
+ \node at (2,3) {$?$};
+ \node at (-1,1) {$30$};
+ \node at (0,-1) {$600$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$2$}{$3$}{$4$}{$5$}{$6$}
+\end{problem}
+
+\begin{problem-en}
 The number in each box below is the product of the numbers in the two boxes that touch it in the row above. For example, $30 = 6\times5$. What is the missing number in the top row?
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
@@ -33,4 +53,4 @@ The number in each box below is the product of the numbers in the two boxes that
 \end{tikzpicture}
 \end{center}
 \choices{$2$}{$3$}{$4$}{$5$}{$6$}
-\end{problem}
+\end{problem-en}

@@ -13,15 +13,11 @@
 %   atribusi: SMO Junior Round 1 2013 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2013-smp-round-1-l4o7/SMO_2013_Junior_Section_(First_Round).txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '1041'
-% periksa:
-%   - pilihan
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2013-smp-round-1-l4o7/asli/smo-junior-round-1-2013-smp-round-1-17.txt
 % ---
 \begin{problem}
-Let $ABCD$ be a square and $X$ and $Y$ be points such that the lengths of $XY$, $AX$ and $AY$ are $6$, $8$ and $10$ respectively. The area of $ABCD$ can be expressed as $\dfrac{m}{n}$ units where $m$ and $n$ are positive integers without common factors. Find the value of $m + n$.
+Misalkan $ABCD$ adalah persegi dan $X$ dan $Y$ adalah titik-titik sedemikian sehingga panjang $XY$, $AX$ dan $AY$ berturut-turut $6$, $8$ dan $10$. Luas $ABCD$ dapat dinyatakan sebagai $\dfrac{m}{n}$ satuan dengan $m$ dan $n$ bilangan asli tanpa faktor persekutuan. Tentukan nilai dari $m + n$.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.1]
@@ -42,3 +38,26 @@ Let $ABCD$ be a square and $X$ and $Y$ be points such that the lengths of $XY$, 
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+Let $ABCD$ be a square and $X$ and $Y$ be points such that the lengths of $XY$, $AX$ and $AY$ are $6$, $8$ and $10$ respectively. The area of $ABCD$ can be expressed as $\dfrac{m}{n}$ units where $m$ and $n$ are positive integers without common factors. Find the value of $m + n$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\coordinate (A) at (0,3);
+\coordinate (B) at (3,3);
+\coordinate (C) at (3,0);
+\coordinate (D) at (0,0);
+\coordinate (X) at (3,1.6);
+\coordinate (Y) at (1.9,0);
+\draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+\draw[thick] (A) -- (X) -- (Y) -- cycle;
+\node[above left] at (A) {$A$};
+\node[above right] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[below left] at (D) {$D$};
+\node[right] at (X) {$X$};
+\node[below] at (Y) {$Y$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

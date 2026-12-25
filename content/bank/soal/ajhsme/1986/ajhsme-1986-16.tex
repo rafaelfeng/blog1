@@ -1,0 +1,85 @@
+% ---
+% id: ajhsme-1986-16
+% status: tinjau
+% sumber:
+%   label: AJHSME 1986/16
+%   kompetisi: AJHSME
+%   tahun: 1986
+%   nomor: '16'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1986_AJHSME_Problems/Problem_16
+%   atribusi: AJHSME 1986
+%   asal: Archive 3.zip (AJHSME_1986.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: A
+% ---
+\begin{problem}
+Sebuah diagram batang menunjukkan banyaknya hamburger yang dijual oleh sebuah jaringan makanan cepat saji setiap musim. Namun, batang yang menunjukkan banyaknya yang terjual selama musim dingin tertutup oleh noda. Jika tepat $25\%$ dari hamburger jaringan tersebut terjual pada musim gugur, berapa juta hamburger yang terjual pada musim dingin?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.18]
+\draw[->,>=stealth] (0,0)--(0,50);
+\draw[->,>=stealth] (0,0)--(60,0);
+\node[below right] at (60,0) {season};
+\node[above left] at (0,50) {hamburgers (millions)};
+\foreach \h/\v in {8.9/1.0,13.4/1.5,17.9/2.0,22.3/2.5,26.8/3.0,31.3/3.5,35.7/4.0,40.2/4.5,44.6/5.0} {
+ \draw (-2,\h)--(0,\h);
+ \node[left] at (-2,\h) {\v};
+}
+\fill[yellow] (6,0) rectangle (12,40.2);
+\draw (6,0) rectangle (12,40.2);
+\fill[yellow] (18,0) rectangle (24,44.6);
+\draw (18,0) rectangle (24,44.6);
+\fill[yellow] (30,0) rectangle (36,35.7);
+\draw (30,0) rectangle (36,35.7);
+\fill[yellow] (42,0) rectangle (48,35.7);
+\draw (42,0) rectangle (48,35.7);
+\node[below,rotate=90] at (9,0) {Spring};
+\node[below,rotate=90] at (21,0) {Summer};
+\node[below,rotate=90] at (33,0) {Fall};
+\node[below,rotate=90] at (45,0) {Winter};
+\draw[dashed] (0,40.2)--(60,40.2);
+\draw[dashed] (0,44.6)--(60,44.6);
+\draw[dashed] (0,35.7)--(60,35.7);
+\fill[brown] (45,32) ellipse (7 and 14);
+\end{tikzpicture}
+\end{center}
+
+\choices{$2,5$}{$3$}{$3,5$}{$4$}{$4,5$}
+\end{problem}
+
+\begin{problem-en}
+A bar graph shows the number of hamburgers sold by a fast food chain each season. However, the bar indicating the number sold during the winter is covered by a smudge. If exactly $25\%$ of the chain's hamburgers are sold in the fall, how many million hamburgers are sold in the winter?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.18]
+\draw[->,>=stealth] (0,0)--(0,50);
+\draw[->,>=stealth] (0,0)--(60,0);
+\node[below right] at (60,0) {season};
+\node[above left] at (0,50) {hamburgers (millions)};
+\foreach \h/\v in {8.9/1.0,13.4/1.5,17.9/2.0,22.3/2.5,26.8/3.0,31.3/3.5,35.7/4.0,40.2/4.5,44.6/5.0} {
+ \draw (-2,\h)--(0,\h);
+ \node[left] at (-2,\h) {\v};
+}
+\fill[yellow] (6,0) rectangle (12,40.2);
+\draw (6,0) rectangle (12,40.2);
+\fill[yellow] (18,0) rectangle (24,44.6);
+\draw (18,0) rectangle (24,44.6);
+\fill[yellow] (30,0) rectangle (36,35.7);
+\draw (30,0) rectangle (36,35.7);
+\fill[yellow] (42,0) rectangle (48,35.7);
+\draw (42,0) rectangle (48,35.7);
+\node[below,rotate=90] at (9,0) {Spring};
+\node[below,rotate=90] at (21,0) {Summer};
+\node[below,rotate=90] at (33,0) {Fall};
+\node[below,rotate=90] at (45,0) {Winter};
+\draw[dashed] (0,40.2)--(60,40.2);
+\draw[dashed] (0,44.6)--(60,44.6);
+\draw[dashed] (0,35.7)--(60,35.7);
+\fill[brown] (45,32) ellipse (7 and 14);
+\end{tikzpicture}
+\end{center}
+
+\choices{$2.5$}{$3$}{$3.5$}{$4$}{$4.5$}
+\end{problem-en}

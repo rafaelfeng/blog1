@@ -7,7 +7,7 @@
 %   tahun: 2023
 %   peserta: beregu
 %   nomor: '10'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2023
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2023-beregu-rnef/tempel.tex
@@ -15,6 +15,36 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2023-beregu-rnef/asli/iwymic-2023-beregu-10.txt
 % ---
 \begin{problem}
+Sebuah susunan segitiga dari bilangan disebut segitiga cerdas orde $n$ jika seseorang dapat menyusun semua bilangan asli dari 1 hingga $\frac{n(n+1)}{2}$ dalam sebuah struktur segitiga sehingga, selain baris bawah yang terdiri dari $n$ bilangan, setiap bilangan pada baris berikutnya di atasnya adalah selisih mutlak atau jumlah dari dua bilangan yang tepat di bawahnya.
+
+Struktur-struktur segitiga yang digambarkan di bawah ini, dari kiri ke kanan, adalah beberapa contoh dari segitiga cerdas orde 2, 3, dan 4, berturut-turut.
+
+\begin{center}
+\begin{tikzpicture}[x=0.55cm, y=0.8cm, every node/.style={circle, draw, inner sep=1pt, minimum size=0.5cm, font=\small}]
+ \node (a1) at (1,1) {2};
+ \node (a2) at (0,0) {3}; \node (a3) at (2,0) {1};
+ \draw (a1) -- (a2) (a1) -- (a3);
+ \begin{scope}[xshift=2.6cm]
+ \node (b1) at (2,2) {5};
+ \node (b2) at (1,1) {1}; \node (b3) at (3,1) {6};
+ \node (b4) at (0,0) {3}; \node (b5) at (2,0) {2}; \node (b6) at (4,0) {4};
+ \draw (b1) -- (b2) (b1) -- (b3) (b2) -- (b4) (b2) -- (b5) (b3) -- (b5) (b3) -- (b6);
+ \end{scope}
+ \begin{scope}[xshift=6.2cm]
+ \node (c1) at (3,3) {8};
+ \node (c2) at (2,2) {2}; \node (c3) at (4,2) {10};
+ \node (c4) at (1,1) {5}; \node (c5) at (3,1) {3}; \node (c6) at (5,1) {7};
+ \node (c7) at (0,0) {9}; \node (c8) at (2,0) {4}; \node (c9) at (4,0) {1}; \node (c10) at (6,0) {6};
+ \draw (c1) -- (c2) (c1) -- (c3) (c2) -- (c4) (c2) -- (c5) (c3) -- (c5) (c3) -- (c6);
+ \draw (c4) -- (c7) (c4) -- (c8) (c5) -- (c8) (c5) -- (c9) (c6) -- (c9) (c6) -- (c10);
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\choices{Apakah ada segitiga cerdas orde 5, dengan bilangan 1, 2, dan 3 pada titik-titik sudutnya, seperti ditunjukkan pada gambar di bawah ini? Jika jawaban Anda ya, berikan sebuah contoh. Jika jawaban Anda tidak, buktikan bahwa hal tersebut mustahil. (10 nilai)}{Apakah ada segitiga cerdas orde 6? Jika jawaban Anda ya, berikan sebuah contoh. Jika jawaban Anda tidak, buktikan bahwa hal tersebut mustahil. (30 nilai)}
+\end{problem}
+
+\begin{problem-en}
 A triangular arrangement of numbers is called a smart triangle of order $n$ if one can arrange all the positive integers from $1$ to $\dfrac{n(n+1)}{2}$ in a triangular structure such that, apart from the bottom row of $n$ numbers, each number in a subsequent row above it is the absolute difference or the sum of the two numbers immediately below it.
 
 The triangular structures represented below, from left to right, are some examples of smart triangles of order $2$, $3$ and $4$, respectively.
@@ -69,4 +99,4 @@ The triangular structures represented below, from left to right, are some exampl
 \end{tikzpicture}
 \end{center}
 (b) Does there exist a smart triangle of order $6$? If your answer is yes, please give an example. If your answer is no, please prove it is impossible. ($30$ marks)
-\end{problem}
+\end{problem-en}

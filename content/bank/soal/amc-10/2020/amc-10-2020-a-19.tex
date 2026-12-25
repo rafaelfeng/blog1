@@ -1,0 +1,50 @@
+% ---
+% id: amc-10-2020-a-19
+% status: tinjau
+% sumber:
+%   label: AMC 10 2020 A/19
+%   kompetisi: AMC 10
+%   tahun: 2020
+%   babak: A
+%   nomor: '19'
+%   negara: Amerika Serikat
+%   bidang: ko
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2020_AMC_10A_Problems/Problem_19
+%   atribusi: AMC 10 2020 A
+%   asal: Archive 3.zip (AMC_10A_2020.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: E
+% ---
+\begin{problem}
+Seperti ditunjukkan pada gambar di bawah ini, sebuah dodecahedron beraturan (bangun ruang yang terdiri dari $12$ sisi segilima beraturan yang kongruen) mengapung di ruang hampa dengan dua sisi horizontal. Perhatikan bahwa ada sebuah gelang lima sisi miring yang bersebelahan dengan sisi atas, dan sebuah gelang lima sisi miring yang bersebelahan dengan sisi bawah. Ada berapa banyak cara untuk bergerak dari sisi atas ke sisi bawah melalui serangkaian sisi bersebelahan sehingga setiap sisi dikunjungi paling banyak sekali dan gerakan dari gelang bawah ke gelang atas tidak diperbolehkan?
+
+\begin{center}
+\begin{tikzpicture}[scale=5]
+\draw (0.082,0.378) -- (0.091,0.649) -- (0.249,0.899) -- (0.373,0.813) -- (0.262,0.449) -- cycle;
+\filldraw[fill=gray!25] (0.249,0.899) -- (0.479,0.939) -- (0.758,0.893) -- (0.731,0.813) -- (0.373,0.813) -- cycle;
+\filldraw[fill=gray!50] (0.758,0.893) -- (0.862,0.658) -- (0.924,0.403) -- (0.851,0.461) -- (0.731,0.813) -- cycle;
+\filldraw[fill=gray!50] (0.924,0.403) -- (0.747,0.194) -- (0.526,0.075) -- (0.568,0.234) -- (0.851,0.461) -- cycle;
+\filldraw[fill=gray!25] (0.526,0.075) -- (0.251,0.170) -- (0.082,0.378) -- (0.262,0.449) -- (0.568,0.234) -- cycle;
+\draw (0.568,0.234) -- (0.262,0.449) -- (0.373,0.813) -- (0.731,0.813) -- (0.851,0.461) -- cycle;
+\end{tikzpicture}
+\end{center}
+
+\choices{$125$}{$250$}{$405$}{$640$}{$810$}
+\end{problem}
+
+\begin{problem-en}
+As shown in the figure below, a regular dodecahedron (the polyhedron consisting of $12$ congruent regular pentagonal faces) floats in empty space with two horizontal faces. Note that there is a ring of five slanted faces adjacent to the top face, and a ring of five slanted faces adjacent to the bottom face. How many ways are there to move from the top face to the bottom face via a sequence of adjacent faces so that each face is visited at most once and moves are not permitted from the bottom ring to the top ring?
+
+\begin{center}
+\begin{tikzpicture}[scale=5]
+\draw (0.082,0.378) -- (0.091,0.649) -- (0.249,0.899) -- (0.373,0.813) -- (0.262,0.449) -- cycle;
+\filldraw[fill=gray!25] (0.249,0.899) -- (0.479,0.939) -- (0.758,0.893) -- (0.731,0.813) -- (0.373,0.813) -- cycle;
+\filldraw[fill=gray!50] (0.758,0.893) -- (0.862,0.658) -- (0.924,0.403) -- (0.851,0.461) -- (0.731,0.813) -- cycle;
+\filldraw[fill=gray!50] (0.924,0.403) -- (0.747,0.194) -- (0.526,0.075) -- (0.568,0.234) -- (0.851,0.461) -- cycle;
+\filldraw[fill=gray!25] (0.526,0.075) -- (0.251,0.170) -- (0.082,0.378) -- (0.262,0.449) -- (0.568,0.234) -- cycle;
+\draw (0.568,0.234) -- (0.262,0.449) -- (0.373,0.813) -- (0.731,0.813) -- (0.851,0.461) -- cycle;
+\end{tikzpicture}
+\end{center}
+
+\choices{$125$}{$250$}{$405$}{$640$}{$810$}
+\end{problem-en}

@@ -1,0 +1,43 @@
+% ---
+% id: osn-k-smp-2017-kabupaten-kota-6
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2017 Kabupaten/Kota/6
+%   kompetisi: OSN-K SMP
+%   tahun: 2017
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '6'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN-K SMP 2017
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2017.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: A
+% ---
+\begin{problem}
+Pada jajar genjang $ABCD$, jarak antara sepasang sisi sejajar pertama adalah 4 cm dan jarak antara sepasang sisi sejajar lainnya adalah 9 cm. Luas jajar genjang $ABCD$ adalah....
+
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (9.612,0);
+ \coordinate (C) at (11.112,4);
+ \coordinate (D) at (1.5,4);
+ \coordinate (F) at (1.185,3.160);
+ \draw (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw (3.5,4) -- (3.5,0);
+ \draw (3.5,0) -- (3.9,0) -- (3.9,0.4) -- (3.5,0.4);
+ \draw (B) -- (F);
+ \draw ($(F)!0.4cm!(B)$) -- ($(F)!0.4cm!(B)!0.4cm!90:(B)$) -- ($(F)!0.4cm!(D)$);
+ \node[left] at (3.5,1.8) {$4$};
+ \node[above right] at (5.4,1.58) {$9$};
+ \node[below left] at (A) {$A$};
+ \node[below right] at (B) {$B$};
+ \node[above right] at (C) {$C$};
+ \node[above left] at (D) {$D$};
+\end{tikzpicture}
+\end{center}
+
+\choices{minimal $36\text{ cm}^2$}{tepat $36\text{ cm}^2$}{maksimal $36\text{ cm}^2$}{antara $36\text{ cm}^2$ dan $81\text{ cm}^2$}
+\end{problem}

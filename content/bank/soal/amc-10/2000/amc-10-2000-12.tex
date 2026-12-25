@@ -1,0 +1,73 @@
+% ---
+% id: amc-10-2000-12
+% status: tinjau
+% sumber:
+%   label: AMC 10 2000/12
+%   kompetisi: AMC 10
+%   tahun: 2000
+%   nomor: '12'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_10_Problems/Problem_12
+%   atribusi: AMC 10 2000
+%   asal: Archive 3.zip (AMC_10_2000.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Gambar $0$, $1$, $2$, dan $3$ masing-masing terdiri atas $1$, $5$, $13$, dan $25$ persegi satuan yang tidak bertumpuk. Jika polanya dilanjutkan, berapa banyak persegi satuan tak bertumpuk pada gambar ke-100?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.28,line width=0.8pt]
+\draw (0,0)--(1,0)--(1,1)--(0,1)--cycle;
+\draw (9,0)--(10,0)--(10,3)--(9,3)--cycle;
+\draw (8,1)--(11,1)--(11,2)--(8,2)--cycle;
+\draw (19,0)--(20,0)--(20,5)--(19,5)--cycle;
+\draw (18,1)--(21,1)--(21,4)--(18,4)--cycle;
+\draw (17,2)--(22,2)--(22,3)--(17,3)--cycle;
+\draw (32,0)--(33,0)--(33,7)--(32,7)--cycle;
+\draw (29,3)--(36,3)--(36,4)--(29,4)--cycle;
+\draw (31,1)--(34,1)--(34,6)--(31,6)--cycle;
+\draw (30,2)--(35,2)--(35,5)--(30,5)--cycle;
+\node[below] at (0.5,-1) {Figure};
+\node[below] at (0.5,-2.5) {$0$};
+\node[below] at (9.5,-1) {Figure};
+\node[below] at (9.5,-2.5) {$1$};
+\node[below] at (19.5,-1) {Figure};
+\node[below] at (19.5,-2.5) {$2$};
+\node[below] at (32.5,-1) {Figure};
+\node[below] at (32.5,-2.5) {$3$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$10401$}{$19801$}{$20201$}{$39801$}{$40801$}
+\end{problem}
+
+\begin{problem-en}
+Figures $0$, $1$, $2$, and $3$ consist of $1$, $5$, $13$, and $25$ nonoverlapping unit squares, respectively. If the pattern were continued, how many nonoverlapping unit squares would there be in figure 100?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.28,line width=0.8pt]
+\draw (0,0)--(1,0)--(1,1)--(0,1)--cycle;
+\draw (9,0)--(10,0)--(10,3)--(9,3)--cycle;
+\draw (8,1)--(11,1)--(11,2)--(8,2)--cycle;
+\draw (19,0)--(20,0)--(20,5)--(19,5)--cycle;
+\draw (18,1)--(21,1)--(21,4)--(18,4)--cycle;
+\draw (17,2)--(22,2)--(22,3)--(17,3)--cycle;
+\draw (32,0)--(33,0)--(33,7)--(32,7)--cycle;
+\draw (29,3)--(36,3)--(36,4)--(29,4)--cycle;
+\draw (31,1)--(34,1)--(34,6)--(31,6)--cycle;
+\draw (30,2)--(35,2)--(35,5)--(30,5)--cycle;
+\node[below] at (0.5,-1) {Figure};
+\node[below] at (0.5,-2.5) {$0$};
+\node[below] at (9.5,-1) {Figure};
+\node[below] at (9.5,-2.5) {$1$};
+\node[below] at (19.5,-1) {Figure};
+\node[below] at (19.5,-2.5) {$2$};
+\node[below] at (32.5,-1) {Figure};
+\node[below] at (32.5,-2.5) {$3$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$10401$}{$19801$}{$20201$}{$39801$}{$40801$}
+\end{problem-en}

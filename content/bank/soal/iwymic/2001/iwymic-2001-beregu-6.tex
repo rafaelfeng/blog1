@@ -7,7 +7,7 @@
 %   tahun: 2001
 %   peserta: beregu
 %   nomor: '6'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2001
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2001-beregu-htkk/gemini-code-1797780680913.txt
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2001-beregu-htkk/asli/iwymic-2001-beregu-6.txt
 % ---
 \begin{problem}
-$P$ is a point inside an equilateral triangle $ABC$ such that $PA=4$, $PB=4\sqrt{3}$ and $PC=8$. Find the area of triangle $ABC$.
+$P$ adalah titik di dalam segitiga sama sisi $ABC$ sehingga $PA=4$, $PB=4\sqrt{3}$, dan $PC=8$. Tentukan luas segitiga $ABC$.
+
 \begin{center}
 \begin{tikzpicture}[scale=1.0]
  \coordinate (A) at (2.250,3.897);
@@ -31,3 +32,21 @@ $P$ is a point inside an equilateral triangle $ABC$ such that $PA=4$, $PB=4\sqrt
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+$P$ is a point inside an equilateral triangle $ABC$ such that $PA=4$, $PB=4\sqrt{3}$ and $PC=8$. Find the area of triangle $ABC$.
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+ \coordinate (A) at (2.250,3.897);
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (4.500,0);
+ \coordinate (P) at (1.929,2.227);
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (P) -- (A) node[midway, font=\small, fill=white, inner sep=1pt] {$4$};
+ \draw[thick] (P) -- (B) node[midway, font=\small, fill=white, inner sep=1pt] {$4\sqrt{3}$};
+ \draw[thick] (P) -- (C) node[midway, font=\small, fill=white, inner sep=1pt] {$8$};
+ \foreach \p/\a in {A/above, B/below left, C/below right, P/below left}
+ \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

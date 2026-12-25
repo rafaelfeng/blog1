@@ -14,11 +14,23 @@
 %   asal: masuk/2026-12-25-osn-smp-2005-nasional-hkwt/Soal_OSN_tingkat_Nasional_Matematika_SMP_2005.txt
 %   ditambahkan: '2026-12-25'
 % jawaban: Luas = \frac{175}{256}, Rumus = 1 - \left(\frac{3}{4}\right)^{n-1}
-% periksa:
-%   - gambar
 % asli: content/bank/masuk/2026-12-25-osn-smp-2005-nasional-hkwt/asli/osn-smp-2005-nasional-7.txt
 % ---
 \begin{problem}
 Pola pada gambar-gambar di bawah adalah: "Gambar berikutnya diperoleh dengan menambahkan gambar segitiga samasisi berwarna hitam yang ukuran sisinya setengah dari sisi masing-masing segitiga warna putih yang tersisa pada gambar sebelumnya." Jika pola tersebut berkelanjutan (kontinu) sampai tak hingga.
 Jika diketahui bahwa luas segitiga pada Gb 1 adalah 1 satuan luas, tentukan luas keseluruhan daerah yang dibentuk oleh segitiga-segitiga hitam pada Gb 5. Andaikata Anda diminta untuk menemukan luas keseluruhan daerah yang dibentuk oleh segitiga-segitiga hitam pada Gb ke-20, rumus yang bagaimanakah yang bisa anda gunakan?
+
+\begin{center}
+\begin{tikzpicture}[]
+\draw (0,0) -- (2.6,0) -- (1.3,2.252) -- cycle;
+\node[below] at (1.3,0) {Gb 1};
+\draw (3.4,0) -- (6,0) -- (4.7,2.252) -- cycle;
+\fill (4.7,0) -- (5.35,1.126) -- (4.05,1.126) -- cycle;
+\node[below] at (4.7,0) {Gb 2};
+\draw (6.8,0) -- (9.4,0) -- (8.1,2.252) -- cycle;
+\fill (8.1,0) -- (8.75,1.126) -- (7.45,1.126) -- cycle;
+\fill (7.45,0) -- (7.775,0.563) -- (7.125,0.563) -- cycle (8.75,0) -- (9.075,0.563) -- (8.425,0.563) -- cycle (8.1,1.126) -- (8.425,1.689) -- (7.775,1.689) -- cycle;
+\node[below] at (8.1,0) {Gb 3};
+\end{tikzpicture}
+\end{center}
 \end{problem}

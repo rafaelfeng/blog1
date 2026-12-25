@@ -1,0 +1,55 @@
+% ---
+% id: osn-k-smp-2018-kabupaten-kota-21
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2018 Kabupaten/Kota/21
+%   kompetisi: OSN-K SMP
+%   tahun: 2018
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '21'
+%   negara: Indonesia
+%   atribusi: OSN-K SMP 2018
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2018.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: A
+% ---
+\begin{problem}
+Grafik berikut menunjukkan persentase peserta berdasarkan jenis kelamin pada suatu ujian masuk sekolah tinggi dari tahun 2013 sampai 2017. Sedangkan tabel di bawahnya menunjukkan jumlah peserta ujian dan jumlah lulusan, serta komposisi lulusan berdasarkan jenis kelamin.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+ \draw[->] (0,0) -- (0,9);
+ \foreach \y in {0,2,4,6,8} {
+ \draw (-0.15,\y) -- (0.15,\y);
+ \node[left] at (-0.15,\y) {\y};
+ }
+ \foreach \x/\yr/\lk/\pr/\llb/\plb in {2/2013/6/4/60/40,6/2014/5/5/50/50,10/2015/6.4/3.6/64/36,14/2016/5.5/4.5/55/45,18/2017/7/3/70/30} {
+ \filldraw[fill=gray!20] (\x-0.8,0) rectangle (\x,\lk);
+ \filldraw[fill=gray!60] (\x,0) rectangle (\x+0.8,\pr);
+ \node[above] at (\x-0.4,\lk) {\llb};
+ \node[above] at (\x+0.4,\pr) {\plb};
+ \node[below] at (\x,-0.4) {\yr};
+ }
+ \filldraw[fill=gray!20] (21,4) rectangle (21.8,4.8);
+ \node[right] at (22,4.4) {Laki-laki};
+ \filldraw[fill=gray!60] (21,3) rectangle (21.8,3.8);
+ \node[right] at (22,3.4) {Perempuan};
+\end{tikzpicture}
+\end{center}
+
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Tahun & \begin{tabular}{@{}c@{}}Jumlah\\peserta ujian\end{tabular} & \begin{tabular}{@{}c@{}}Jumlah\\lulusan\end{tabular} & \begin{tabular}{@{}c@{}}Persentase\\lulusan laki-laki\end{tabular} & \begin{tabular}{@{}c@{}}Persentase\\lulusan perempuan\end{tabular} \\ \hline
+2013 & 1400 & 800 & 60 & 40 \\ \hline
+2014 & 800 & 660 & 50 & 50 \\ \hline
+2015 & 1000 & 500 & 45 & 55 \\ \hline
+2016 & 500 & 400 & 48 & 52 \\ \hline
+2017 & 1100 & 800 & 64 & 36 \\ \hline
+\end{tabular}}
+
+Total peserta perempuan yang tidak lulus ujian selama lima tahun adalah ... orang.
+
+\choices{454}{476}{494}{536}
+\end{problem}

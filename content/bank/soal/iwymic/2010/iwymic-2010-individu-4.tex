@@ -7,7 +7,7 @@
 %   tahun: 2010
 %   peserta: individu
 %   nomor: '4'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2010
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2010-individu-b3a0/gemini-code-1797810121795.txt
@@ -15,7 +15,7 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2010-individu-b3a0/asli/iwymic-2010-individu-4.txt
 % ---
 \begin{problem}
-$E$ is a point on the side $BC$ of a rectangle $ABCD$ such that if a fold is made along $AE$, as shown in the diagram below, the vertex $B$ coincides with a point $F$ on the side $CD$. If $AD=16\text{ cm}$ and $BE=10\text{ cm}$, what is the length of $AE$, in cm?
+$E$ adalah titik pada sisi $BC$ dari persegi panjang $ABCD$ sehingga jika lipatan dibuat sepanjang $AE$, seperti ditunjukkan pada gambar di bawah ini, titik sudut $B$ berimpit dengan sebuah titik $F$ pada sisi $CD$. Jika $AD=16\text{ cm}$ dan $BE=10\text{ cm}$, berapakah panjang dari $AE$, dalam cm?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.85]
@@ -38,3 +38,28 @@ $E$ is a point on the side $BC$ of a rectangle $ABCD$ such that if a fold is mad
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+$E$ is a point on the side $BC$ of a rectangle $ABCD$ such that if a fold is made along $AE$, as shown in the diagram below, the vertex $B$ coincides with a point $F$ on the side $CD$. If $AD=16\text{ cm}$ and $BE=10\text{ cm}$, what is the length of $AE$, in cm?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (4,0);
+ \coordinate (C) at (4,3.2);
+ \coordinate (D) at (0,3.2);
+ \coordinate (E) at (4,2.0);
+ \coordinate (F) at (2.4,3.2);
+
+ \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw[thick] (A) -- (E) -- (F) -- cycle;
+
+ \node[below left] at (A) {$A$};
+ \node[below right] at (B) {$B$};
+ \node[above right] at (C) {$C$};
+ \node[above left] at (D) {$D$};
+ \node[right] at (E) {$E$};
+ \node[above] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

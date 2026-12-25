@@ -11,11 +11,33 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2019-d0so/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2019-d0so/asli/amc-8-2019-10.txt
 % ---
 \begin{problem}
+Diagram tersebut menunjukkan banyaknya siswa pada latihan sepak bola setiap hari kerja selama minggu lalu. Setelah menghitung nilai rata-rata dan median, Pelatih mendapati bahwa sebenarnya terdapat $21$ peserta pada hari Rabu. Manakah dari pernyataan berikut yang menggambarkan perubahan rata-rata dan median setelah pembetulan dilakukan?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.25,line width=0.8pt]
+\foreach \i in {0,2,...,28} \draw[gray,thin] (\i,0) -- (\i,-25);
+\fill[gray] (0,-3.2) rectangle (20,-1.8);
+\fill[gray] (0,-8.2) rectangle (26,-6.8);
+\fill[gray] (0,-13.2) rectangle (16,-11.8);
+\fill[gray] (0,-18.2) rectangle (22,-16.8);
+\fill[gray] (0,-23.2) rectangle (16,-21.8);
+\node[anchor=east] at (-1,-2.5) {Monday};
+\node[anchor=east] at (-1,-7.5) {Tuesday};
+\node[anchor=east] at (-1,-12.5) {Wednesday};
+\node[anchor=east] at (-1,-17.5) {Thursday};
+\node[anchor=east] at (-1,-22.5) {Friday};
+\foreach \i in {0,4,...,28} \node at (\i,1) {\i};
+\node at (14,3.5) {Number of students at soccer practice};
+\end{tikzpicture}
+\end{center}
+
+\choices{Rata-ratanya bertambah $1$ dan mediannya tidak berubah.}{Rata-ratanya bertambah $1$ dan mediannya bertambah $1$.}{Rata-ratanya bertambah $1$ dan mediannya bertambah $5$.}{Rata-ratanya bertambah $5$ dan mediannya bertambah $1$.}{Rata-ratanya bertambah $5$ dan mediannya bertambah $5$.}
+\end{problem}
+
+\begin{problem-en}
 The diagram shows the number of students at soccer practice each weekday during last week. After computing the mean and median values, Coach discovers that there were actually $21$ participants on Wednesday. Which of the following statements describes the change in the mean and median after the correction is made?
 \begin{center}
 \begin{tikzpicture}[scale=0.35]
@@ -32,4 +54,4 @@ The diagram shows the number of students at soccer practice each weekday during 
 \end{tikzpicture}
 \end{center}
 \choices{$\text{The mean increases by 1 and the median does not change.}$}{$\text{The mean increases by 1 and the median increases by 1.}$}{$\text{The mean increases by 1 and the median increases by 5.}$}{$\text{The mean increases by 5 and the median increases by 1.}$}{$\text{The mean increases by 5 and the median increases by 5.}$}
-\end{problem}
+\end{problem-en}

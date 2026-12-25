@@ -34,3 +34,23 @@ Gambar yang ditunjukkan adalah gabungan lingkaran dan dua setengah lingkaran ber
 
 \choices{$\sqrt{\frac ab}$}{$\frac ab$}{$\frac{a^2}{b^2}$}{$\frac{a+b}{2b}$}{$\frac{a^2 + 2ab}{b^2 + 2ab}$}
 \end{problem}
+
+\begin{problem-en}
+The figure shown is the union of a circle and two semicircles of diameters $a$ and $b$, all of whose centers are collinear. The ratio of the area, of the shaded region to that of the unshaded region is
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\fill[gray!50] (0,0) arc (180:360:2.5)--cycle;
+\fill[white] (3,0) arc (180:360:1)--cycle;
+\fill[gray!50] (3,0) arc (0:180:1.5)--cycle;
+\draw[line width=0.8pt] (2.5,0) circle (2.5);
+\draw[line width=0.8pt] (0,0)--(5,0);
+\draw[line width=0.8pt] (3,0) arc (0:180:1.5);
+\draw[line width=0.8pt] (3,0) arc (180:360:1);
+\node at (1.5,-0.45) {$a$};
+\node at (4,-0.45) {$b$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\sqrt{\frac ab}$}{$\frac ab$}{$\frac{a^2}{b^2}$}{$\frac{a+b}{2b}$}{$\frac{a^2 + 2ab}{b^2 + 2ab}$}
+\end{problem-en}

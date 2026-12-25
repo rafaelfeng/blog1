@@ -1,0 +1,77 @@
+% ---
+% id: amc-8-2002-7
+% status: tinjau
+% sumber:
+%   label: AMC 8 2002/7
+%   kompetisi: AMC 8
+%   tahun: 2002
+%   nomor: '7'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_8_Problems/Problem_7
+%   atribusi: AMC 8 2002
+%   asal: Archive 3.zip (AMC_8_2002.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: E
+% ---
+\begin{problem}
+Para siswa di kelas Ibu Sawyer diminta melakukan uji rasa terhadap lima jenis permen. Setiap siswa memilih satu jenis permen. Diagram batang pilihan mereka ditunjukkan. Berapa persen dari kelasnya yang memilih permen E?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+\fill[black] (0,0) rectangle (3,12);
+\fill[black] (4,0) rectangle (7,16);
+\fill[black] (8,0) rectangle (11,8);
+\fill[black] (12,0) rectangle (15,4);
+\fill[black] (16,0) rectangle (19,10);
+\foreach \y in {2,4,6,8,10,12,14} {
+\draw[thin] (0,\y)--(19,\y);
+}
+\draw[thick] (0,0) rectangle (19,16);
+\foreach \n/\y in {0/0,1/2,2/4,3/6,4/8,5/10,6/12,7/14,8/16} {
+\node[left] at (0,\y) {$\n$};
+}
+\node[below] at (1.5,0) {$A$};
+\node[below] at (5.5,0) {$B$};
+\node[below] at (9.5,0) {$C$};
+\node[below] at (13.5,0) {$D$};
+\node[below] at (17.5,0) {$E$};
+\node[above] at (9.5,16.5) {SWEET TOOTH};
+\node[below] at (9.5,-1.5) {Kinds of candy};
+\node[rotate=90] at (-2.5,8) {Number of students};
+\end{tikzpicture}
+\end{center}
+
+\choices{$5$}{$12$}{$15$}{$16$}{$20$}
+\end{problem}
+
+\begin{problem-en}
+The students in Mrs. Sawyer's class were asked to do a taste test of five kinds of candy. Each student chose one kind of candy. A bar graph of their preferences is shown. What percent of her class chose candy E?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+\fill[black] (0,0) rectangle (3,12);
+\fill[black] (4,0) rectangle (7,16);
+\fill[black] (8,0) rectangle (11,8);
+\fill[black] (12,0) rectangle (15,4);
+\fill[black] (16,0) rectangle (19,10);
+\foreach \y in {2,4,6,8,10,12,14} {
+\draw[thin] (0,\y)--(19,\y);
+}
+\draw[thick] (0,0) rectangle (19,16);
+\foreach \n/\y in {0/0,1/2,2/4,3/6,4/8,5/10,6/12,7/14,8/16} {
+\node[left] at (0,\y) {$\n$};
+}
+\node[below] at (1.5,0) {$A$};
+\node[below] at (5.5,0) {$B$};
+\node[below] at (9.5,0) {$C$};
+\node[below] at (13.5,0) {$D$};
+\node[below] at (17.5,0) {$E$};
+\node[above] at (9.5,16.5) {SWEET TOOTH};
+\node[below] at (9.5,-1.5) {Kinds of candy};
+\node[rotate=90] at (-2.5,8) {Number of students};
+\end{tikzpicture}
+\end{center}
+
+\choices{$5$}{$12$}{$15$}{$16$}{$20$}
+\end{problem-en}

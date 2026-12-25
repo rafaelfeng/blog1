@@ -14,6 +14,28 @@
 % asli: content/bank/masuk/2026-12-21-ahsme-1952-cebu/asli/ahsme-1952-24.txt
 % ---
 \begin{problem}
+Pada gambar, diketahui bahwa sudut $ C = 90^{\circ} $,$ \overline{AD} = \overline{DB} $,$ DE \perp AB $, $ \overline{AB} = 20 $, dan $ \overline{AC} = 12 $. Luas segiempat $ ADEC $ adalah:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.3]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (20,0);
+ \coordinate (C) at (7.2,9.6);
+ \coordinate (D) at (10,0);
+ \coordinate (E) at (10,7.5);
+ \fill[gbB!20] (A) -- (D) -- (E) -- (C) -- cycle;
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (D) -- (E);
+ \draw (10.8,0) -- (10.8,0.8) -- (10,0.8);
+ \foreach \pt/\pos in {A/below left, B/below right, C/above, D/below, E/above right}
+ \fill (\pt) circle (1.6pt) node[\pos] {$\pt$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$75$}{$58\frac{1}{2}$}{$48$}{$37\frac{1}{2}$}{$\text{bukan salah satu dari ini}$}
+\end{problem}
+
+\begin{problem-en}
 In the figure, it is given that angle $C = 90^\circ$, $\overline{AD} = \overline{DB}$, $DE \perp AB$, $\overline{AB} = 20$, and $\overline{AC} = 12$. The area of quadrilateral $ADEC$ is:
 \begin{center}
 \begin{tikzpicture}[scale=0.3]
@@ -31,4 +53,4 @@ In the figure, it is given that angle $C = 90^\circ$, $\overline{AD} = \overline
 \end{tikzpicture}
 \end{center}
 \choices{$75$}{$58\frac{1}{2}$}{$48$}{$37\frac{1}{2}$}{none of these}
-\end{problem}
+\end{problem-en}

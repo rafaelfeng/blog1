@@ -7,7 +7,7 @@
 %   tahun: 2015
 %   peserta: beregu
 %   nomor: '3'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2015
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2015-beregu-9lib/gemini-code-1797811665676.txt
@@ -15,7 +15,7 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2015-beregu-9lib/asli/iwymic-2015-beregu-3.txt
 % ---
 \begin{problem}
-A hexagon has six angles of $120^\circ$. The lengths of four consecutive sides are $2000\text{ cm}$, $2005\text{ cm}$, $2010\text{ cm}$ and $2015\text{ cm}$. Calculate the circumference, in cm, of this hexagon.
+Sebuah segienam memiliki enam sudut yang besarnya $120^\circ$. Panjang dari empat sisi berurutan adalah 2000 cm, 2005 cm, 2010 cm, dan 2015 cm. Hitunglah keliling, dalam cm, dari segienam ini.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -35,3 +35,25 @@ A hexagon has six angles of $120^\circ$. The lengths of four consecutive sides a
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+A hexagon has six angles of $120^\circ$. The lengths of four consecutive sides are $2000\text{ cm}$, $2005\text{ cm}$, $2010\text{ cm}$ and $2015\text{ cm}$. Calculate the circumference, in cm, of this hexagon.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+ \coordinate (V1) at (0,0);
+ \coordinate (V2) at (-1.000,1.732);
+ \coordinate (V3) at (0.0025,3.468);
+ \coordinate (V4) at (2.0125,3.468);
+ \coordinate (V5) at (3.020,1.723);
+ \coordinate (V6) at (2.025,0);
+
+ \draw[thick] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- (V6) -- cycle;
+
+ \node[below left, font=\small] at (-0.500,0.866) {$2000$};
+ \node[above left, font=\small] at (-0.499,2.600) {$2005$};
+ \node[above, font=\small] at (1.008,3.468) {$2010$};
+ \node[above right, font=\small] at (2.516,2.596) {$2015$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

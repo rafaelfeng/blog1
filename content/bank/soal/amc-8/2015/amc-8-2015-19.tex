@@ -11,11 +11,27 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2015-cmd8/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2015-cmd8/asli/amc-8-2015-19.txt
 % ---
 \begin{problem}
+Sebuah segitiga dengan titik-titik sudut $A=(1,3)$, $B=(5,1)$, dan $C=(4,4)$ digambar pada sebuah kisi $6\times5$. Berapa bagian dari kisi tersebut yang tertutup oleh segitiga?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+ \draw[gbA] (0,0) grid (6,5);
+ \draw[->,thick] (0,0)--(7,0);
+ \draw[->,thick] (0,0)--(0,6);
+ \draw[thick] (1,3)--(5,1)--(4,4)--cycle;
+ \fill (1,3) circle (1.6pt) node[below left] {$A$};
+ \fill (5,1) circle (1.6pt) node[below right] {$B$};
+ \fill (4,4) circle (1.6pt) node[above] {$C$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{1}{6}$}{$\frac{1}{5}$}{$\frac{1}{4}$}{$\frac{1}{3}$}{$\frac{1}{2}$}
+\end{problem}
+
+\begin{problem-en}
 A triangle with vertices as $A=(1,3)$, $B=(5,1)$, and $C=(4,4)$ is plotted on a $6\times5$ grid. What fraction of the grid is covered by the triangle?
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -29,4 +45,4 @@ A triangle with vertices as $A=(1,3)$, $B=(5,1)$, and $C=(4,4)$ is plotted on a 
 \end{tikzpicture}
 \end{center}
 \choices{$\frac{1}{6}$}{$\frac{1}{5}$}{$\frac{1}{4}$}{$\frac{1}{3}$}{$\frac{1}{2}$}
-\end{problem}
+\end{problem-en}

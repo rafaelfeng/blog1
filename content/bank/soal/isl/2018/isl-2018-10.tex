@@ -12,15 +12,20 @@
 %   atribusi: ISL 2018
 %   asal: masuk/2026-12-24-isl-2018-d80b/IMO_Shortlist_2018.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
-% jawaban: proof
 % asli: content/bank/masuk/2026-12-24-isl-2018-d80b/asli/isl-2018-10.txt
 % ---
 \begin{problem}
+(C3) Misalkan $n$ adalah bilangan asli yang diberikan. Sisyphus melakukan barisan giliran pada papan yang terdiri dari $n + 1$ petak dalam barisan, bernomor $0$ sampai $n$ dari kiri ke kanan. Mula-mula, $n$ batu dimasukkan ke petak $0$, dan petak-petak lainnya kosong. Pada setiap giliran, Sisyphus memilih petak takkosong mana pun, katakan dengan $k$ batu, mengambil salah satu batu tersebut dan memindahkannya ke kanan paling banyak $k$ petak (batu harus tetap dalam papan). Tujuan Sisyphus adalah memindahkan semua $n$ batu ke petak $n$. Buktikan bahwa Sisyphus tidak dapat mencapai tujuan dalam kurang dari
+\begin{align*}
+\left\lceil \frac{n}{1} \right\rceil + \left\lceil \frac{n}{2} \right\rceil + \left\lceil \frac{n}{3} \right\rceil + \dots + \left\lceil \frac{n}{n} \right\rceil
+\end{align*}
+giliran. (Seperti biasa, $\lceil x \rceil$ menyatakan bilangan bulat terkecil yang tidak lebih kecil dari $x$.)
+\end{problem}
+
+\begin{problem-en}
 (C3) Let $n$ be a given positive integer. Sisyphus performs a sequence of turns on a board consisting of $n + 1$ squares in a row, numbered $0$ to $n$ from left to right. Initially, $n$ stones are put into square $0$, and the other squares are empty. At every turn, Sisyphus chooses any nonempty square, say with $k$ stones, takes one of those stones and moves it to the right by at most $k$ squares (the stone should stay within the board). Sisyphus' aim is to move all $n$ stones to square $n$. Prove that Sisyphus cannot reach the aim in less than
 \begin{align*}
 \left\lceil \frac{n}{1} \right\rceil + \left\lceil \frac{n}{2} \right\rceil + \left\lceil \frac{n}{3} \right\rceil + \dots + \left\lceil \frac{n}{n} \right\rceil
 \end{align*}
 turns. (As usual, $\lceil x \rceil$ stands for the least integer not smaller than $x$.)
-\end{problem}
+\end{problem-en}

@@ -7,7 +7,7 @@
 %   tahun: 2024
 %   peserta: beregu
 %   nomor: '10'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2024
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2024-beregu-cd6k/tempel.tex
@@ -17,6 +17,46 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2024-beregu-cd6k/asli/iwymic-2024-beregu-10.txt
 % ---
 \begin{problem}
+Kapten Crook dan para perompaknya telah menyelamatkan 10 bata emas dari Pulau Emas. Kini, Kapten Crook dan para awaknya akan memainkan sebuah permainan tentang cara membagi jarahan di antara mereka. Para awak menyiapkan beberapa peti, masing-masing memuat paling banyak satu bata emas (dan semua orang dapat melihat bagian dalam peti). Para awak kemudian merantai peti-peti tersebut sehingga peti-peti dan rantai-rantainya membentuk sebuah pohon. Untuk memainkan permainan, kapten dan para awak akan bergantian mengambil peti, dengan kapten mengambil pertama, mengikuti aturan ini: kapan pun dimungkinkan, seseorang harus mengambil peti yang langsung dirantai ke peti yang telah diambil. Jika tidak dimungkinkan, seseorang dapat mengambil peti mana pun. (Secara khusus, kapten dapat mulai dengan peti mana pun yang ia sukai karena belum ada yang diambil.) Sebagai contoh, misalkan hanya ada 3 bata emas dan para awak merantai peti-peti seperti ini:
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm]
+ \foreach \l [count=\i] in {G,0,G,0,G} { \node (n\i) at (\i,0) {\l}; }
+ \draw (n1) -- (n2) -- (n3) -- (n4) -- (n5);
+\end{tikzpicture}
+\end{center}
+
+di mana G menyatakan peti yang memuat bata emas, dan 0 menyatakan peti kosong. Maka kapten akan mengambil G paling kiri, memaksa para awak mengambil 0, lalu kapten G, awak 0, dan akhirnya kapten G.
+
+Ambillah contoh lain. Misalkan para awak merantai peti-peti seperti ini:
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm, y=1cm]
+ \foreach \l [count=\i] in {G,0,G,0} { \node (n\i) at (\i,0) {\l}; }
+ \node (m) at (3,-1) {G};
+ \draw (n1) -- (n2) -- (n3) -- (n4) (n3) -- (m);
+\end{tikzpicture}
+\end{center}
+
+Kapten akan menjamin dua bata emas dengan mulai dari G paling kiri atau G di antara 0-0.
+
+Terakhir, jika para awak merantai seperti ini:
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm, y=1cm]
+ \foreach \l [count=\i] in {G,0,0,G} { \node (n\i) at (\i,0) {\l}; }
+ \node (m1) at (2,-1) {0};
+ \node (m2) at (3,-1) {G};
+ \draw (n1) -- (n2) -- (n3) -- (n4) (n2) -- (m1) -- (m2);
+\end{tikzpicture}
+\end{center}
+
+maka kapten hanya akan mendapatkan satu bata emas.
+
+Mungkinkah para awak merantai peti-peti dengan cara tertentu sehingga Kapten Crook akan mendapatkan paling banyak satu bata? Jika tidak, bagaimana para awak harus meminimalkan banyaknya bata yang dapat diperoleh Kapten Crook? Jelaskan strategi Anda secara lengkap dan terperinci.
+\end{problem}
+
+\begin{problem-en}
 Captain Crook and his pirates have salvaged $10$ golden bricks from Golden Island. Now, Captain Crook and his crew will play a game on how to divide the loot within them. The crew prepares several chests, each containing at most one golden brick (and everyone can see the inside of the chests). The crew then chains together the chests so that the chests and the chains form a tree. To play the game, the captain and the crew will alternately take chests, with the captain taking first, following this rule: whenever possible, one has to take a chest that was directly chained to a chest that was taken already. If not possible, one can take any chest. (In particular, the captain can start with any chest he likes because none have been taken.)
 
 For example, suppose that there were only $3$ golden bricks and the crew chains the chests like this:
@@ -54,4 +94,4 @@ Finally, if the crew chains like this:
 then the captain will get only one golden brick.
 
 Is it possible for the crew to chain the chests in a certain way so that Captain Crook will get at most one brick? If not, how should the crew minimize the number of bricks Captain Crook can get? Explain your strategy in full detail.
-\end{problem}
+\end{problem-en}

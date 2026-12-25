@@ -13,13 +13,11 @@
 %   atribusi: SMO Junior Round 1 2011 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2011-smp-round-1-penj/SMO_2011_Junior_Section_Round_1.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: A
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2011-smp-round-1-penj/asli/smo-junior-round-1-2011-smp-round-1-7.txt
 % ---
 \begin{problem}
-The following annulus is cut into 14 regions. Each region is painted with one colour. What is the minimum number of colours needed to paint the annulus so that any no two adjacent regions share the same colours?
+Anulus berikut dipotong menjadi 14 daerah. Setiap daerah dicat dengan satu warna. Berapakah banyaknya warna minimum yang diperlukan untuk mengecat anulus sehingga tidak ada dua daerah berdekatan yang memiliki warna yang sama?
 
 \begin{center}
 \begin{tikzpicture}[scale=1.1]
@@ -35,3 +33,21 @@ The following annulus is cut into 14 regions. Each region is painted with one co
 
 \choices{$3$}{$4$}{$5$}{$6$}{$7$.}
 \end{problem}
+
+\begin{problem-en}
+The following annulus is cut into 14 regions. Each region is painted with one colour. What is the minimum number of colours needed to paint the annulus so that any no two adjacent regions share the same colours?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[very thick] (0,0) circle (2.4);
+\draw[very thick] (0,0) circle (1.4);
+\draw[very thick] (0,0) circle (0.7);
+\foreach \a in {0,51,103,154,206,257,309} {
+ \draw (\a:0.7)--(\a:1.4);
+ \draw (\a:1.4) to[bend left=30] ({\a+38}:2.4);
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$3$}{$4$}{$5$}{$6$}{$7$.}
+\end{problem-en}

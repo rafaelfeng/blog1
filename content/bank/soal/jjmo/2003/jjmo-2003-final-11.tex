@@ -1,0 +1,31 @@
+% ---
+% id: jjmo-2003-final-11
+% status: tinjau
+% sumber:
+%   label: JJMO 2003 Final/11
+%   kompetisi: JJMO
+%   tahun: 2003
+%   babak: Final
+%   nomor: '11'
+%   negara: Jepang
+%   bidang: ko
+%   atribusi: JJMO 2003 Final
+%   asal: Archive 3.zip ([JJMO]_[Final]_[2003].txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: '[Answer]'
+% ---
+\begin{problem}
+Isilah bilangan/rumus yang tepat untuk A sampai J.
+[Soal] Perhatikan sebuah operasi dengan melakukan salah satu dari \textcircled{A} atau \textcircled{B} berikut pada pasangan bilangan $(x,y)$ yang keduanya bernilai $1$ atau lebih.
+\textcircled{A} Pilih sebuah bilangan $a$ dari $1$ sampai $\frac{y}{x}$, kalikan $x$ dengan $a$, dan kalikan $y$ dengan $\frac{1}{a}$. Dengan kata lain, ubah $(x,y)$ menjadi $(ax,\frac{y}{a})$.
+\textcircled{B} Tambahkan $1$ pada $x$ dan $y$ keduanya. Dengan kata lain, ubah $(x, y)$ menjadi $(x+1,y+1)$.
+Terapkan operasi ini berulang kali pada $(1,1)$. Sebagai contoh, melakukan \textcircled{B} terlebih dahulu menghasilkan $(2,2)$, kemudian melakukan \textcircled{A} dengan $a=\frac{3}{2}$ menghasilkan $(3,\frac{4}{3})$. Melakukan \textcircled{B} sebanyak $3$ kali pada hasil ini menghasilkan $(6,\frac{13}{3})$, dan selanjutnya melakukan \textcircled{A} dengan $a=\frac{1}{3}$ menghasilkan $(2,13)$.
+Di antara pasangan bilangan bulat positif yang tidak mungkin diperoleh dengan menerapkan operasi pada $(1,1)$ berulang kali dengan cara ini, tentukan pasangan yang jumlah kedua bilangannya maksimum.
+[Penyelesaian] Meskipun \textcircled{A} dilakukan, hasil kali dari kedua bilangan tidak berubah. Perhatikan bagaimana hasil kali berubah dengan melakukan \textcircled{B}.
+Misalkan $k$ adalah bilangan yang bernilai $1$ atau lebih. Ketika pasangan bilangan $(x,y)$ ($1$ atau lebih) bergerak dengan memenuhi $xy=k^{2}$, rentang nilai yang mungkin untuk $x+y$ adalah dari A sampai B, dan rentang nilai yang mungkin untuk hasil kali dari kedua bilangan yang diperoleh dengan melakukan \textcircled{B} sekali pada $(x, y)$ adalah dari C sampai D.
+Ketika operasi diterapkan pada $(1,1)$ beberapa kali, dan banyaknya \textcircled{B} yang dilakukan adalah $3$ kali atau kurang, nilai maksimum dari hasil kali kedua bilangan yang diperoleh adalah E.
+Ketika \textcircled{B} dilakukan tepat $4$ kali, rentang nilai yang mungkin untuk hasil kali dari kedua bilangan yang diperoleh adalah dari F sampai G. Rentang ini mencakup semua bilangan dari $5^{2}$ sampai $6^{2}$.
+Dengan melakukan \textcircled{B} sekali lagi, hasil kali dari kedua bilangan dapat mencapai semua nilai dari $6^{2}$ sampai $7^{2}$. Hal ini karena hasil kali dari kedua bilangan dapat dibuat menjadi C dengan melakukan \textcircled{A}\textcircled{B} pada pasangan bilangan yang hasil kalinya adalah $k^{2}$.
+Demikian pula, semua bilangan $7^{2}$ ke atas dapat menjadi hasil kali dari kedua bilangan.
+Dari penjelasan di atas, bilangan bulat positif maksimum yang tidak dapat menjadi hasil kali adalah H. Di antara pasangan bilangan bulat positif yang hasil kalinya H atau kurang, pasangan yang memaksimalkan jumlahnya adalah (I, J) dan (J, I), dan hasil kali keduanya adalah H, sehingga pasangan tersebut tidak mungkin diperoleh dengan menerapkan operasi pada $(1,1)$ berulang kali. Oleh karena itu, pasangan yang dicari adalah (I, J) dan (J, I).
+\end{problem}

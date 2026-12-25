@@ -14,6 +14,29 @@
 % asli: content/bank/masuk/2026-12-22-ahsme-1976-23jt/asli/ahsme-1976-26.txt
 % ---
 \begin{problem}
+Pada gambar di samping, setiap titik pada lingkaran $\mathit{O'}$ berada di luar lingkaran $\mathit{O}$.
+Misalkan $\mathit{P}$ dan $\mathit{Q}$ adalah titik-titik potong suatu garis singgung persekutuan dalam dengan kedua garis singgung persekutuan luar.
+Maka panjang $PQ$ adalah
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw (0,0) circle (1.5);
+\draw (5,0) circle (1.5);
+\draw (-1,1.5)--(6,1.5);
+\draw (-1,-1.5)--(6,-1.5);
+\draw (0.5,-1.5)--(4.5,1.5);
+\fill (4.5,1.5) circle (1.5pt) (0.5,-1.5) circle (1.5pt);
+\node[below] at (0,0) {$O$};
+\node[below] at (5,0) {$O'$};
+\node[above] at (4.5,1.5) {$P$};
+\node[below] at (0.5,-1.5) {$Q$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\text{rata-rata dari panjang garis singgung persekutuan dalam dan luar}$}{$\text{sama dengan panjang garis singgung persekutuan luar jika dan hanya jika lingkaran }\mathit{O}\text{ dan }\mathit{O'} \text{memiliki jari-jari yang sama}$}{$\text{selalu sama dengan panjang garis singgung persekutuan luar}$}{$\text{lebih dari panjang garis singgung persekutuan luar}$}{$\text{rata-rata geometri dari panjang garis singgung persekutuan dalam dan luar}$}
+\end{problem}
+
+\begin{problem-en}
 In the adjoining figure, every point of circle $\mathit{O'}$ is exterior to circle $\mathit{O}$.
 Let $\mathit{P}$ and $\mathit{Q}$ be the points of intersection of an internal common tangent with the two external common tangents.
 Then the length of $PQ$ is
@@ -39,4 +62,4 @@ Then the length of $PQ$ is
  \item $\text{greater than the length of an external common tangent}$
  \item $\text{the geometric mean of the lengths of the internal and external common tangents}$
  \end{enumerate}
-\end{problem}
+\end{problem-en}

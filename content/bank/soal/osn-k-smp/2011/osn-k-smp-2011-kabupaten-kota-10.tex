@@ -1,0 +1,40 @@
+% ---
+% id: osn-k-smp-2011-kabupaten-kota-10
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2011 Kabupaten/Kota/10
+%   kompetisi: OSN-K SMP
+%   tahun: 2011
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '10'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN-K SMP 2011
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2011.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: A
+% ---
+\begin{problem}
+Sembilan lingkaran kongruen terletak di dalam persegi seperti terlihat pada gambar.
+
+\begin{center}
+\begin{tikzpicture}
+ \begin{scope}
+ \clip (0.5,0.5) rectangle (2.5,2.5);
+ \fill[gray!60] (0.5,0.5) rectangle (2.5,2.5);
+ \end{scope}
+ \foreach \x in {0.5,1.5,2.5} {
+ \foreach \y in {0.5,1.5,2.5} {
+ \fill[white] (\x,\y) circle (0.5);
+ \draw (\x,\y) circle (0.5);
+ }
+ }
+ \draw[thick] (0,0) rectangle (3,3);
+\end{tikzpicture}
+\end{center}
+
+Jika keliling sebuah lingkaran $62,8\text{ cm}$ dengan $\pi=3,14$ maka luas daerah yang diarsir adalah \dots $\text{cm}^2$.
+
+\choices{344}{364}{484}{688}{728}
+\end{problem}

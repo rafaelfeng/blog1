@@ -13,15 +13,11 @@
 %   atribusi: SMO Junior Round 1 2015 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2015-smp-round-1-9erk/Singapore_Mathematical_Olympiad_(SMO)_2015_Junior_Section_(Round_1).txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '40'
-% periksa:
-%   - pilihan
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2015-smp-round-1-9erk/asli/smo-junior-round-1-2015-smp-round-1-12.txt
 % ---
 \begin{problem}
-A quadrilateral $ABCD$ has perpendicular diagonals $AC$ and $BD$ with lengths $8$ and $10$ respectively. Find the area of the quadrilateral.
+Segiempat $ABCD$ memiliki diagonal-diagonal $AC$ dan $BD$ yang saling tegak lurus dengan panjang berturut-turut $8$ dan $10$. Tentukan luas segiempat tersebut.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.55]
@@ -43,3 +39,27 @@ A quadrilateral $ABCD$ has perpendicular diagonals $AC$ and $BD$ with lengths $8
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+A quadrilateral $ABCD$ has perpendicular diagonals $AC$ and $BD$ with lengths $8$ and $10$ respectively. Find the area of the quadrilateral.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\coordinate (A) at (0,-3);
+\coordinate (C) at (0,5);
+\coordinate (D) at (-4,0.5);
+\coordinate (B) at (6,0.5);
+\draw (D) -- (C) -- (B) -- (A) -- (D);
+\draw (A) -- (C);
+\draw (D) -- (B);
+\fill (A) circle (2.5pt);
+\fill (B) circle (2.5pt);
+\fill (C) circle (2.5pt);
+\fill (D) circle (2.5pt);
+\node[below] at (A) {$A$};
+\node[right] at (B) {$B$};
+\node[above] at (C) {$C$};
+\node[left] at (D) {$D$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

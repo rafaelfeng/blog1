@@ -11,17 +11,36 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2022-hwzs/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2022-hwzs/asli/amc-8-2022-25.txt
 % ---
 \begin{problem}
-A cricket randomly hops between $4$ leaves, on each turn hopping to one of the other $3$ leaves with equal probability. After $4$ hops, what is the probability that the cricket has returned to the leaf where it started?
- \begin{enumerate}[label=(\Alph*)]
- \item $\dfrac{2}{9}$
- \item $\dfrac{19}{80}$
- \item $\dfrac{20}{81}$
- \item $\dfrac{1}{4}$
- \item $\dfrac{7}{27}$
- \end{enumerate}
+Seekor jangkrik melompat secara acak di antara $4$ daun, pada setiap giliran melompat ke salah satu dari $3$ daun lainnya dengan peluang yang sama. Setelah $4$ lompatan, berapakah peluang bahwa jangkrik tersebut telah kembali ke daun tempat ia mulai?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\foreach \x/\y/\r in {0/0/45,2.2/0/-45,2.2/2.2/45,0/2.2/-45} {
+ \begin{scope}[shift={(\x,\y)},rotate=\r]
+ \draw[thick,fill=green!20] (-0.9,0) .. controls (-0.3,0.5) and (0.3,0.5) .. (0.9,0) .. controls (0.3,-0.5) and (-0.3,-0.5) .. cycle;
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{2}{9}$}{$\frac{19}{80}$}{$\frac{20}{81}$}{$\frac{1}{4}$}{$\frac{7}{27}$}
 \end{problem}
+
+\begin{problem-en}
+A cricket randomly hops between $4$ leaves, on each turn hopping to one of the other $3$ leaves with equal probability. After $4$ hops, what is the probability that the cricket has returned to the leaf where it started?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\foreach \x/\y/\r in {0/0/45,2.2/0/-45,2.2/2.2/45,0/2.2/-45} {
+ \begin{scope}[shift={(\x,\y)},rotate=\r]
+ \draw[thick,fill=green!20] (-0.9,0) .. controls (-0.3,0.5) and (0.3,0.5) .. (0.9,0) .. controls (0.3,-0.5) and (-0.3,-0.5) .. cycle;
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{2}{9}$}{$\frac{19}{80}$}{$\frac{20}{81}$}{$\frac{1}{4}$}{$\frac{7}{27}$}
+\end{problem-en}

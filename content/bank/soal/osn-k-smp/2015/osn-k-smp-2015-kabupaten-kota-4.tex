@@ -1,0 +1,42 @@
+% ---
+% id: osn-k-smp-2015-kabupaten-kota-4
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2015 Kabupaten/Kota/4
+%   kompetisi: OSN-K SMP
+%   tahun: 2015
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '4'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN-K SMP 2015
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2015.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Diketahui lingkaran dengan pusat $O$ dan mempunyai diameter $AB$. Segitiga $CDE$ siku-siku di $D$, $DE$ pada diameter $AB$ sehingga $DO=OE$ dan $CD=DE$ untuk suatu titik $C$ pada lingkaran. Jika jari-jari lingkaran adalah 1 cm, maka luas segitiga $CDE = \dots\text{ cm}^2$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.6]
+ \draw (0,0) circle (1);
+ \draw (-1,0) -- (1,0);
+ \coordinate (D) at (-0.4472,0);
+ \coordinate (O) at (0,0);
+ \coordinate (E) at (0.4472,0);
+ \coordinate (C) at (-0.4472,0.8944);
+ \fill[gray!40] (C) -- (D) -- (E) -- cycle;
+ \draw (C) -- (D) -- (E) -- cycle;
+ \fill (O) circle (1.2pt);
+ \node[below left] at (-1,0) {$A$};
+ \node[below] at (D) {$D$};
+ \node[below] at (O) {$O$};
+ \node[below] at (E) {$E$};
+ \node[below right] at (1,0) {$B$};
+ \node[above] at (C) {$C$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{3}{5}$}{$\frac{2}{5}$}{$\frac{2}{3}$}{$\frac{1}{2}$}
+\end{problem}

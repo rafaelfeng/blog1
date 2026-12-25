@@ -88,6 +88,13 @@
     Object.keys(KNOWN).forEach(function (k) { out[k] = { n: 0, body: KNOWN[k] }; });
     return out;
   }
+  // the tikzpicture around position i, or ''
+  function pictureAt(s, i) {
+    var a = s.lastIndexOf('\\begin{tikzpicture}', i);
+    if (a < 0) return '';
+    var b = s.indexOf('\\end{tikzpicture}', a);
+    return b < 0 || b < i ? '' : s.slice(a, b);
+  }
   function expandMacros(s, macros) {
     var names = Object.keys(macros).sort(function (a, b) { return b.length - a.length; });
     for (var pass = 0; pass < 3; pass++) {
@@ -95,6 +102,8 @@
       names.forEach(function (name) {
         var mac = macros[name], re = new RegExp('\\\\' + name + '(?![A-Za-z])', 'g'), out = '', last = 0, m;
         while ((m = re.exec(s))) {
+          // "\def\R{8}" inside a picture names a length of that picture: leave it, and every \R after it, alone
+          if (new RegExp('\\\\(?:def|newcommand\\{?|pgfmathsetmacro\\{?|pgfmathtruncatemacro\\{?)\\\\' + name + '(?![A-Za-z])').test(pictureAt(s, m.index))) continue;
           var at = re.lastIndex, args = [];
           for (var k = 0; k < mac.n; k++) {
             while (s[at] === ' ') at++;
@@ -113,11 +122,12 @@
   }
   function houseStyleTex(s) {
     s = s
-      .replace(/\$\$([\s\S]+?)\$\$/g, function (_, m) { return '\n\\[' + m.trim() + '\\]\n'; })
+      // "\$$105$" is a dollar sign and a formula, not the start of a display formula
+      .replace(/\\\$|\$\$((?:\\\$|(?!\$\$)[\s\S])+?)\$\$/g, function (w, m) { return m === undefined ? w : '\n\\[' + m.trim() + '\\]\n'; })
       .replace(/\\\(([\s\S]+?)\\\)/g, function (_, m) { return '$' + m.trim() + '$'; })
       .replace(/\\begin\{(equation\*|displaymath)\}([\s\S]*?)\\end\{\1\}/g, function (_, e, m) { return '\n\\[' + m.trim() + '\\]\n'; })
       .replace(/\\begin\{equation\}([\s\S]*?)\\end\{equation\}/g, function (_, m) { return '\n\\[' + m.replace(/\\label\{[^}]*\}/g, '').trim() + '\\]\n'; })
-      .replace(/\\(?:noindent|medskip|bigskip|smallskip|newpage|clearpage|pagebreak|hfill|vfill|centering|par)\b\s*/g, ' ')
+      .replace(/\\(?:noindent(?=[A-Z])|(?:noindent|medskip|bigskip|smallskip|newpage|clearpage|pagebreak|hfill|vfill|centering|par)\b)\s*/g, ' ')
       .replace(/\\(?:vspace|hspace)\*?\{[^}]*\}/g, ' ')
       // a heading between two problems ("Hari Kedua") is not part of the problem above it
       .replace(/\\(?:sub)*section\*?\{[^}]*\}/g, ' ')
@@ -363,7 +373,8 @@
   // \textdollar, \mbox and a table are LaTeX that KaTeX does not draw inside $...$: \$, \text and array are
   function bundleTex(s) {
     return houseStyleTex(expandMacros(String(s).replace(/\\textdollar(?![A-Za-z])[ \t]*/g, '\\$$').replace(/\\mbox(?=\s*\{)/g, '\\text')
-      .replace(/\$\s*\\begin\{tabular\}([\s\S]*?)\\end\{tabular\}\s*\$/g, function (_, t) { return '\\[\\begin{array}' + t + '\\end{array}\\]'; }), knownMacros()));
+      // a tabular inside $...$: with | it is a table of text, without it a written-out sum
+      .replace(/\$\s*\\begin\{tabular\}(?:\[[tcb]\])?(\{[^{}]*\})((?:(?!\\(?:begin|end)\{tabular\})[^$])*)\\end\{tabular\}\s*\$/g, function (_, k, t) { return /\|/.test(k) ? '\n\n\\begin{tabular}' + k + t + '\\end{tabular}\n\n' : '\\[\\begin{array}' + k + t + '\\end{array}\\]'; }), knownMacros()));
   }
   function fromBundle(text) {
     var blocks = bundleBlocks(text), notes = ['dipisah menurut baris "% === Soal N ===" (' + blocks.length + ' soal)'];

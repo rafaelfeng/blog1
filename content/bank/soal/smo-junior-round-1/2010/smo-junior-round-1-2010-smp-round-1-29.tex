@@ -13,14 +13,39 @@
 %   atribusi: SMO Junior Round 1 2010 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2010-smp-round-1-t7j9/Singapore_Mathematical_Olympiad_(SMO)_2010_Junior_Section,_Round_1.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '25'
-% periksa:
-%   - pilihan
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2010-smp-round-1-t7j9/asli/smo-junior-round-1-2010-smp-round-1-29.txt
 % ---
 \begin{problem}
+Misalkan $ABCD$ adalah persegi panjang dengan $AB = 10$. Gambarlah lingkaran-lingkaran $C_{1}$ dan $C_{2}$ dengan diameter berturut-turut $AB$ dan $CD$. Misalkan $P, Q$ adalah titik-titik potong dari $C_{1}$ dan $C_{2}$. Jika lingkaran dengan diameter $PQ$ menyinggung $AB$ dan $CD$, maka berapakah luas daerah yang diarsir?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+\pgfmathsetmacro{\h}{5*sqrt(2)}
+\pgfmathsetmacro{\q}{2.5*sqrt(2)}
+\coordinate (A) at (-5,0);
+\coordinate (B) at (5,0);
+\coordinate (D) at (-5,-\h);
+\coordinate (C) at (5,-\h);
+\coordinate (Q) at (-\q,{-\h/2});
+\coordinate (P) at (\q,{-\h/2});
+\fill[even odd rule, fill=black!70] (0,{-\h/2}) circle (\q)
+ (P) arc[start angle=45, end angle=135, radius=5] arc[start angle=225, end angle=315, radius=5];
+\draw (A) rectangle (C);
+\draw (A) arc[start angle=180, end angle=360, radius=5];
+\draw (C) arc[start angle=0, end angle=180, radius=5];
+\draw (0,{-\h/2}) circle (\q);
+\node[above left] at (A) {$A$};
+\node[above right] at (B) {$B$};
+\node[below left] at (D) {$D$};
+\node[below right] at (C) {$C$};
+\node[left] at (Q) {$Q$};
+\node[right] at (P) {$P$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
 Let $ABCD$ be a rectangle with $AB = 10$. Draw circles $C_{1}$ and $C_{2}$ with diameters $AB$ and $CD$
 respectively. Let $P, Q$ be the intersection points of $C_{1}$ and $C_{2}$. If the circle with diameter $PQ$
 is tangent to $AB$ and $CD$, then what is the area of the shaded region?
@@ -49,4 +74,4 @@ is tangent to $AB$ and $CD$, then what is the area of the shaded region?
 \node[right] at (P) {$P$};
 \end{tikzpicture}
 \end{center}
-\end{problem}
+\end{problem-en}

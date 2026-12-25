@@ -1,0 +1,67 @@
+% ---
+% id: amc-8-2007-2
+% status: tinjau
+% sumber:
+%   label: AMC 8 2007/2
+%   kompetisi: AMC 8
+%   tahun: 2007
+%   nomor: '2'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2007_AMC_8_Problems/Problem_2
+%   atribusi: AMC 8 2007
+%   asal: Archive 3.zip (AMC_8_2007.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: E
+% ---
+\begin{problem}
+$650$ siswa disurvei mengenai pilihan pasta mereka. Pilihan-pilihannya adalah lasagna, manicotti, ravioli, dan spaghetti. Hasil survei tersebut ditampilkan pada diagram batang. Berapakah perbandingan banyaknya siswa yang memilih spaghetti terhadap banyaknya siswa yang memilih manicotti?
+
+\begin{center}
+\begin{tikzpicture}[xscale=1.5, yscale=0.014]
+\draw (0,0) -- (5,0);
+\draw (0,0) -- (0,310);
+\foreach \y in {0,50,...,300} {
+ \draw[gray!60] (0,\y) -- (5,\y);
+ \draw (-0.06,\y) -- (0,\y);
+ \node at (-0.06,\y) [anchor=east] {\y};
+}
+\filldraw[fill=gray!60, draw=black] (0.7,0) rectangle (1.3,150);
+\filldraw[fill=gray!60, draw=black] (1.7,0) rectangle (2.3,100);
+\filldraw[fill=gray!60, draw=black] (2.7,0) rectangle (3.3,150);
+\filldraw[fill=gray!60, draw=black] (3.7,0) rectangle (4.3,250);
+\node at (1,0) [anchor=north] {Lasagna};
+\node at (2,-40) [anchor=north] {Manicotti};
+\node at (3,0) [anchor=north] {Ravioli};
+\node at (4,-40) [anchor=north] {Spaghetti};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{2}{5}$}{$\frac{1}{2}$}{$\frac{5}{4}$}{$\frac{5}{3}$}{$\frac{5}{2}$}
+\end{problem}
+
+\begin{problem-en}
+$650$ students were surveyed about their pasta preferences. The choices were lasagna, manicotti, ravioli and spaghetti. The results of the survey are displayed in the bar graph. What is the ratio of the number of students who preferred spaghetti to the number of students who preferred manicotti?
+
+\begin{center}
+\begin{tikzpicture}[xscale=1.5, yscale=0.014]
+\draw (0,0) -- (5,0);
+\draw (0,0) -- (0,310);
+\foreach \y in {0,50,...,300} {
+ \draw[gray!60] (0,\y) -- (5,\y);
+ \draw (-0.06,\y) -- (0,\y);
+ \node at (-0.06,\y) [anchor=east] {\y};
+}
+\filldraw[fill=gray!60, draw=black] (0.7,0) rectangle (1.3,150);
+\filldraw[fill=gray!60, draw=black] (1.7,0) rectangle (2.3,100);
+\filldraw[fill=gray!60, draw=black] (2.7,0) rectangle (3.3,150);
+\filldraw[fill=gray!60, draw=black] (3.7,0) rectangle (4.3,250);
+\node at (1,0) [anchor=north] {Lasagna};
+\node at (2,-40) [anchor=north] {Manicotti};
+\node at (3,0) [anchor=north] {Ravioli};
+\node at (4,-40) [anchor=north] {Spaghetti};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{2}{5}$}{$\frac{1}{2}$}{$\frac{5}{4}$}{$\frac{5}{3}$}{$\frac{5}{2}$}
+\end{problem-en}

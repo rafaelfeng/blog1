@@ -1,0 +1,104 @@
+% ---
+% id: amc-10-2022-a-21
+% status: tinjau
+% sumber:
+%   label: AMC 10 2022 A/21
+%   kompetisi: AMC 10
+%   tahun: 2022
+%   babak: A
+%   nomor: '21'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_10A_Problems/Problem_21
+%   atribusi: AMC 10 2022 A
+%   asal: Archive 3.zip (AMC_10A_2022.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Sebuah mangkuk dibentuk dengan menempelkan empat segienam beraturan bersisi $1$ pada sebuah persegi bersisi $1$. Rusuk-rusuk segienam yang bersebelahan berimpit, seperti ditunjukkan pada gambar. Berapakah luas segidelapan yang diperoleh dengan menghubungkan delapan titik sudut atas dari keempat segienam, yang terletak pada bibir mangkuk?
+
+\begin{center}
+\begin{tikzpicture}[x={(0.9cm,-0.3cm)},y={(0.7cm,0.35cm)},z={(0cm,1cm)}]
+\coordinate (L0) at (0,0,0);
+\coordinate (L1) at (1,0,0);
+\coordinate (L2) at (1,1,0);
+\coordinate (L3) at (0,1,0);
+\coordinate (M0) at (-0.5,-0.5,{1/sqrt(2)});
+\coordinate (M1) at (1.5,-0.5,{1/sqrt(2)});
+\coordinate (M2) at (1.5,1.5,{1/sqrt(2)});
+\coordinate (M3) at (-0.5,1.5,{1/sqrt(2)});
+\coordinate (S0) at (-1,0,{sqrt(2)});
+\coordinate (S1) at (1,-1,{sqrt(2)});
+\coordinate (S2) at (2,1,{sqrt(2)});
+\coordinate (S3) at (0,2,{sqrt(2)});
+\coordinate (R0) at (0,-1,{sqrt(2)});
+\coordinate (R1) at (2,0,{sqrt(2)});
+\coordinate (R2) at (1,2,{sqrt(2)});
+\coordinate (R3) at (-1,1,{sqrt(2)});
+\draw (S0) -- (R0) -- (S1) -- (R1) -- (S2) -- (R2) -- (S3) -- (R3) -- cycle;
+\draw (L0) -- (L1);
+\draw (L0) -- (L3);
+\draw (L0) -- (M0);
+\draw (M0) -- (S0);
+\draw (L1) -- (M1);
+\draw (M1) -- (S1);
+\draw (L3) -- (M3);
+\draw (M3) -- (S3);
+\draw (M0) -- (R0);
+\draw (M3) -- (R3);
+\draw[dashed] (L2) -- (L1);
+\draw[dashed] (L2) -- (L3);
+\draw[dashed] (L2) -- (M2);
+\draw[dashed] (M2) -- (S2);
+\draw[dashed] (M2) -- (R2);
+\draw[dashed] (M1) -- (R1);
+\end{tikzpicture}
+\end{center}
+
+\choices{$6$}{$7$}{$5+2\sqrt{2}$}{$8$}{$9$}
+\end{problem}
+
+\begin{problem-en}
+A bowl is formed by attaching four regular hexagons of side $1$ to a square of side $1$. The edges of the adjacent hexagons coincide, as shown in the figure. What is the area of the octagon obtained by joining the top eight vertices of the four hexagons, situated on the rim of the bowl?
+
+\begin{center}
+\begin{tikzpicture}[x={(0.9cm,-0.3cm)},y={(0.7cm,0.35cm)},z={(0cm,1cm)}]
+\coordinate (L0) at (0,0,0);
+\coordinate (L1) at (1,0,0);
+\coordinate (L2) at (1,1,0);
+\coordinate (L3) at (0,1,0);
+\coordinate (M0) at (-0.5,-0.5,{1/sqrt(2)});
+\coordinate (M1) at (1.5,-0.5,{1/sqrt(2)});
+\coordinate (M2) at (1.5,1.5,{1/sqrt(2)});
+\coordinate (M3) at (-0.5,1.5,{1/sqrt(2)});
+\coordinate (S0) at (-1,0,{sqrt(2)});
+\coordinate (S1) at (1,-1,{sqrt(2)});
+\coordinate (S2) at (2,1,{sqrt(2)});
+\coordinate (S3) at (0,2,{sqrt(2)});
+\coordinate (R0) at (0,-1,{sqrt(2)});
+\coordinate (R1) at (2,0,{sqrt(2)});
+\coordinate (R2) at (1,2,{sqrt(2)});
+\coordinate (R3) at (-1,1,{sqrt(2)});
+\draw (S0) -- (R0) -- (S1) -- (R1) -- (S2) -- (R2) -- (S3) -- (R3) -- cycle;
+\draw (L0) -- (L1);
+\draw (L0) -- (L3);
+\draw (L0) -- (M0);
+\draw (M0) -- (S0);
+\draw (L1) -- (M1);
+\draw (M1) -- (S1);
+\draw (L3) -- (M3);
+\draw (M3) -- (S3);
+\draw (M0) -- (R0);
+\draw (M3) -- (R3);
+\draw[dashed] (L2) -- (L1);
+\draw[dashed] (L2) -- (L3);
+\draw[dashed] (L2) -- (M2);
+\draw[dashed] (M2) -- (S2);
+\draw[dashed] (M2) -- (R2);
+\draw[dashed] (M1) -- (R1);
+\end{tikzpicture}
+\end{center}
+
+\choices{$6$}{$7$}{$5+2\sqrt{2}$}{$8$}{$9$}
+\end{problem-en}

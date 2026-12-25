@@ -1,0 +1,58 @@
+% ---
+% id: osn-k-sd-2021-kabupaten-kota-23
+% status: tinjau
+% sumber:
+%   label: OSN-K SD 2021 Kabupaten/Kota/23
+%   kompetisi: OSN-K SD
+%   tahun: 2021
+%   jenjang: SD
+%   babak: Kabupaten/Kota
+%   nomor: '23'
+%   negara: Indonesia
+%   bidang: ko
+%   atribusi: OSN-K SD 2021
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SD_2021.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Andi menuliskan bilangan asli 1, 2, \dots, 16 pada petak $4 \times 4$ yang pertama. Bima menuliskan bilangan asli 1, 2, \dots, 16 pada petak $4 \times 4$ yang kedua. Cahya menjumlahkan setiap bilangan pada petak pertama dan kedua yang bersesuaian, kemudian menuliskannya pada petak ketiga. Maksimal banyaknya bilangan kelipatan 7 yang mungkin ditulis Cahya adalah \dots
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\foreach \x in {0,1,2,3} \foreach \y in {0,1,2,3} {
+ \draw[thick] (\x,\y) rectangle (\x+1,\y+1);
+}
+\node[font=\bfseries] at (0.5,3.5) {a};
+\node[font=\bfseries] at (1.5,1.5) {b};
+\node[font=\bfseries] at (3.5,2.5) {c};
+\node at (2,-0.5) {Petak $4 \times 4$ pertama};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\foreach \x in {0,1,2,3} \foreach \y in {0,1,2,3} {
+ \draw[thick] (\x,\y) rectangle (\x+1,\y+1);
+}
+\node[font=\bfseries] at (0.5,3.5) {x};
+\node[font=\bfseries] at (1.5,1.5) {y};
+\node[font=\bfseries] at (3.5,2.5) {z};
+\node at (2,-0.5) {Petak $4 \times 4$ kedua};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\foreach \x in {0,1,2,3} \foreach \y in {0,1,2,3} {
+ \draw[thick] (\x,\y) rectangle (\x+1,\y+1);
+}
+\node[font=\small\bfseries] at (0.5,3.5) {a+x};
+\node[font=\small\bfseries] at (1.5,1.5) {b+y};
+\node[font=\small\bfseries] at (3.5,2.5) {c+z};
+\node at (2,-0.5) {Petak $4 \times 4$ ketiga};
+\end{tikzpicture}
+\end{center}
+
+\choices{13}{14}{15}{16}
+\end{problem}

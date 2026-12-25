@@ -7,7 +7,7 @@
 %   tahun: 2021
 %   peserta: individu
 %   nomor: '7'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2021
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2021-individu-yel6/tempel.tex
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2021-individu-yel6/asli/iwymic-2021-individu-7.txt
 % ---
 \begin{problem}
-In the diagram below, $\angle A$ is a right angle, $AB = 3\text{ cm}$, $BC = 5\text{ cm}$ and $CD = 1\text{ cm}$. If $BE = EC$, then what is the area, in $\text{cm}^2$, of the shaded region?
+Pada gambar di bawah ini, $\angle A$ adalah sudut siku-siku, $AB=3\text{ cm}$, $BC=5\text{ cm}$, dan $CD=1\text{ cm}$. Jika $BE=EC$, maka berapakah luas, dalam $\text{cm}^2$, dari daerah yang diarsir?
+
 \begin{center}
 \begin{tikzpicture}[scale=1]
  \coordinate (A) at (0,0);
@@ -33,3 +34,23 @@ In the diagram below, $\angle A$ is a right angle, $AB = 3\text{ cm}$, $BC = 5\t
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In the diagram below, $\angle A$ is a right angle, $AB = 3\text{ cm}$, $BC = 5\text{ cm}$ and $CD = 1\text{ cm}$. If $BE = EC$, then what is the area, in $\text{cm}^2$, of the shaded region?
+\begin{center}
+\begin{tikzpicture}[scale=1]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (3,0);
+ \coordinate (C) at (0,4);
+ \coordinate (D) at (0,3);
+ \coordinate (E) at (1.5,2);
+ \path[name path=bd] (B) -- (D);
+ \path[name path=ae] (A) -- (E);
+ \path[name intersections={of=bd and ae, by=F}];
+ \fill[gbB!20] (C) -- (D) -- (F) -- (E) -- cycle;
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (B) -- (D) (A) -- (E);
+ \foreach \p/\a in {A/below left, B/below right, C/above, D/left, E/above right, F/below left} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

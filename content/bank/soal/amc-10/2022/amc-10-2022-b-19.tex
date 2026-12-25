@@ -1,0 +1,84 @@
+% ---
+% id: amc-10-2022-b-19
+% status: tinjau
+% sumber:
+%   label: AMC 10 2022 B/19
+%   kompetisi: AMC 10
+%   tahun: 2022
+%   babak: B
+%   nomor: '19'
+%   negara: Amerika Serikat
+%   bidang: ko
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_10B_Problems/Problem_19
+%   atribusi: AMC 10 2022 B
+%   asal: Archive 3.zip (AMC_10B_2022.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Setiap persegi dalam kisi $5 \times 5$ terisi atau kosong, dan memiliki sampai delapan persegi tetangga yang bersebelahan, dengan persegi-persegi tetangganya berbagi sisi atau sudut. Kisi diubah dengan aturan-aturan berikut:
+\begin{itemize}
+\item Setiap persegi terisi dengan dua atau tiga tetangga terisi tetap terisi.
+\item Setiap persegi kosong dengan tepat tiga tetangga terisi menjadi persegi terisi.
+\item Semua persegi lainnya tetap kosong atau menjadi kosong.
+\end{itemize}
+Misalkan kisi $5 \times 5$ memiliki bingkai persegi-persegi kosong yang mengelilingi subkisi $3 \times 3$. Ada berapa banyak konfigurasi awal yang akan menghasilkan kisi yang diubah yang terdiri dari satu persegi terisi di tengah setelah satu kali transformasi? (Rotasi dan pencerminan dari konfigurasi yang sama dianggap berbeda.)
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\foreach \i in {1,2,3} {
+ \foreach \j in {1,2,3} {
+ \node at (\i+0.5,\j+0.5) {?};
+ }
+}
+\foreach \i in {0,...,5} {
+ \draw (0,\i) -- (5,\i);
+ \draw (\i,0) -- (\i,5);
+}
+\node at (2.5,-1) {Initial};
+\draw[->] (6,2.5) -- (8,2.5);
+\fill[gray!50] (11,2) rectangle (12,3);
+\foreach \i in {0,...,5} {
+ \draw (9,\i) -- (14,\i);
+ \draw (\i+9,0) -- (\i+9,5);
+}
+\node at (11.5,-1) {Transformed};
+\end{tikzpicture}
+\end{center}
+
+\choices{$14$}{$18$}{$22$}{$26$}{$30$}
+\end{problem}
+
+\begin{problem-en}
+Each square in a $5 \times 5$ grid is either filled or empty, and has up to eight adjacent neighboring squares, where neighboring squares share either a side or a corner. The grid is transformed by the following rules:
+\begin{itemize}
+\item Any filled square with two or three filled neighbors remains filled.
+\item Any empty square with exactly three filled neighbors becomes a filled square.
+\item All other squares remain empty or become empty.
+\end{itemize}
+Suppose the $5 \times 5$ grid has a border of empty squares surrounding a $3 \times 3$ subgrid. How many initial configurations will lead to a transformed grid consisting of a single filled square in the center after a single transformation? (Rotations and reflections of the same configuration are considered different.)
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\foreach \i in {1,2,3} {
+ \foreach \j in {1,2,3} {
+ \node at (\i+0.5,\j+0.5) {?};
+ }
+}
+\foreach \i in {0,...,5} {
+ \draw (0,\i) -- (5,\i);
+ \draw (\i,0) -- (\i,5);
+}
+\node at (2.5,-1) {Initial};
+\draw[->] (6,2.5) -- (8,2.5);
+\fill[gray!50] (11,2) rectangle (12,3);
+\foreach \i in {0,...,5} {
+ \draw (9,\i) -- (14,\i);
+ \draw (\i+9,0) -- (\i+9,5);
+}
+\node at (11.5,-1) {Transformed};
+\end{tikzpicture}
+\end{center}
+
+\choices{$14$}{$18$}{$22$}{$26$}{$30$}
+\end{problem-en}

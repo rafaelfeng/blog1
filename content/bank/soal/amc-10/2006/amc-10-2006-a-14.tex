@@ -1,0 +1,76 @@
+% ---
+% id: amc-10-2006-a-14
+% status: tinjau
+% sumber:
+%   label: AMC 10 2006 A/14
+%   kompetisi: AMC 10
+%   tahun: 2006
+%   babak: A
+%   nomor: '14'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2006_AMC_10A_Problems/Problem_14
+%   atribusi: AMC 10 2006 A
+%   asal: Archive 3.zip (AMC_10A_2006.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Sejumlah cincin yang saling bertaut, masing-masing tebalnya 1 cm, digantung pada pasak. Cincin teratas memiliki diameter luar 20 cm. Diameter luar masing-masing cincin lainnya 1 cm lebih kecil daripada cincin di atasnya. Cincin terbawah memiliki diameter luar 3 cm. Berapakah jarak, dalam cm, dari puncak cincin teratas ke dasar cincin terbawah?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.18]
+\draw (0,0) circle (10);
+\draw (0,0) circle (9.5);
+\draw (0,-18.5) circle (9.5);
+\draw (0,-18.5) circle (9);
+\node at (0,-31) {$\vdots$};
+\draw (0,-39) circle (3);
+\draw (0,-39) circle (2.5);
+\draw (0,-43.5) circle (2.5);
+\draw (0,-43.5) circle (2);
+\draw (0,-47) circle (2);
+\draw (0,-47) circle (1.5);
+\draw (0,-49.5) circle (1.5);
+\draw (0,-49.5) circle (1.0);
+\draw (12,-10) -- (12,10);
+\node[right] at (12,0) {20};
+\draw (12,-51) -- (12,-48);
+\node[right] at (12,-49.5) {3};
+\fill (12,0) circle (2pt);
+\fill (12,-49.5) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+\choices{$171$}{$173$}{$182$}{$188$}{$210$}
+\end{problem}
+
+\begin{problem-en}
+A number of linked rings, each 1 cm thick, are hanging on a peg. The top ring has an outside diameter of 20 cm. The outside diameter of each of the other rings is 1 cm less than that of the ring above it. The bottom ring has an outside diameter of 3 cm. What is the distance, in cm, from the top of the top ring to the bottom of the bottom ring?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.18]
+\draw (0,0) circle (10);
+\draw (0,0) circle (9.5);
+\draw (0,-18.5) circle (9.5);
+\draw (0,-18.5) circle (9);
+\node at (0,-31) {$\vdots$};
+\draw (0,-39) circle (3);
+\draw (0,-39) circle (2.5);
+\draw (0,-43.5) circle (2.5);
+\draw (0,-43.5) circle (2);
+\draw (0,-47) circle (2);
+\draw (0,-47) circle (1.5);
+\draw (0,-49.5) circle (1.5);
+\draw (0,-49.5) circle (1.0);
+\draw (12,-10) -- (12,10);
+\node[right] at (12,0) {20};
+\draw (12,-51) -- (12,-48);
+\node[right] at (12,-49.5) {3};
+\fill (12,0) circle (2pt);
+\fill (12,-49.5) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+\choices{$171$}{$173$}{$182$}{$188$}{$210$}
+\end{problem-en}

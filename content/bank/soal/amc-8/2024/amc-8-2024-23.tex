@@ -11,12 +11,10 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-20-amc-8-2024-bbgf/gemini-code-1797773600367.txt
 %   ditambahkan: '2026-12-20'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-20-amc-8-2024-bbgf/asli/amc-8-2024-23.txt
 % ---
 \begin{problem}
-Rodrigo has a very large sheet of graph paper. First he draws a line segment connecting point $(0,4)$ to point $(2,0)$ and colors the $4$ cells whose interiors intersect the segment, as shown below. Next Rodrigo draws a line segment connecting point $(2000,3000)$ to point $(5000,8000)$. How many cells will he color this time?
+Rodrigo memiliki selembar kertas grafik yang sangat besar. Pertama ia menggambar sebuah ruas garis yang menghubungkan titik $(0,4)$ ke titik $(2,0)$ dan mewarnai $4$ sel yang bagian dalamnya berpotongan dengan ruas garis tersebut, seperti yang ditunjukkan di bawah. Berikutnya Rodrigo menggambar sebuah ruas garis yang menghubungkan titik $(2000,3000)$ ke titik $(5000,8000)$. Berapa sel yang akan ia warnai kali ini?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.6]
@@ -35,3 +33,24 @@ Rodrigo has a very large sheet of graph paper. First he draws a line segment con
 
 \choices{$6000$}{$6500$}{$7000$}{$7500$}{$8000$}
 \end{problem}
+
+\begin{problem-en}
+Rodrigo has a very large sheet of graph paper. First he draws a line segment connecting point $(0,4)$ to point $(2,0)$ and colors the $4$ cells whose interiors intersect the segment, as shown below. Next Rodrigo draws a line segment connecting point $(2000,3000)$ to point $(5000,8000)$. How many cells will he color this time?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+ \draw[gray!35] (-1,-1) grid (5,5);
+ \filldraw[fill=gray!35, draw=gray] (0,3) rectangle (1,4);
+ \filldraw[fill=gray!35, draw=gray] (0,2) rectangle (1,3);
+ \filldraw[fill=gray!35, draw=gray] (1,1) rectangle (2,2);
+ \filldraw[fill=gray!35, draw=gray] (1,0) rectangle (2,1);
+ \draw[->] (-1,0) -- (5,0);
+ \draw[->] (0,-1) -- (0,5);
+ \draw (0,4) -- (2,0);
+ \fill (0,4) circle[radius=1.8pt] node[above left] {$(0,4)$};
+ \fill (2,0) circle[radius=1.8pt] node[below right] {$(2,0)$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$6000$}{$6500$}{$7000$}{$7500$}{$8000$}
+\end{problem-en}

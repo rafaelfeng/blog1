@@ -25,6 +25,31 @@
   jenis: uraian
   kode_bidang: true
   tingkat: { 1: 5, 2: 6, 3: 6, 4: 7, 5: 7, 6: 8, 7: 8, 8: 9, "*": 9 }
+- kode: IMONST
+  jenjang: SMA
+  nama: "IMO National Selection Test, Malaysia"
+  alias: [IMONST]
+  judul: 'IMONST {tahun} {babak}'
+  negara: Malaysia
+  jenis: isian
+  tingkat: 3
+- kode: JJMO
+  jenjang: SMP
+  nama: "Japan Junior Mathematical Olympiad"
+  alias: [JJMO]
+  judul: 'JJMO {tahun} {babak}'
+  negara: Jepang
+  jenis: isian
+  tingkat: { Penyisihan: 4, Final: 5, "*": 4 }
+- kode: JMO Jepang
+  jenjang: SMA
+  nama: "Japan Mathematical Olympiad"
+  alias: [JMO Jepang, Japan MO]
+  judul: 'JMO Jepang {tahun} {babak}'
+  negara: Jepang
+  jenis: isian
+  # "JMO" saja berarti USAJMO, jadi yang ini harus di atas USAJMO
+  tingkat: { Penyisihan: 4, Final: 7, TST: 8, "*": 5 }
 - kode: IMO
   jenjang: SMA
   nama: International Mathematical Olympiad
@@ -95,6 +120,13 @@
   negara: Amerika Serikat
   jenis: pilihan-ganda
   tingkat: { "1-10": 1, "11-20": 2, "21-35": 3, "*": 4 }
+- kode: AJHSME
+  jenjang: SMP
+  nama: "American Junior High School Mathematics Examination"
+  alias: [AJHSME]
+  negara: Amerika Serikat
+  jenis: pilihan-ganda
+  tingkat: { "1-15": 1, "*": 2 }
 - kode: AMC 12
   jenjang: SMA
   nama: AMC 12
@@ -274,6 +306,173 @@
   negara: Internasional
   jenis: isian
   tingkat: { "1-10": 2, "*": 3 }
+- kode: SMO Junior Round 1
+  jenjang: SMP
+  nama: "Singapore Mathematical Olympiad, Junior Section, Round 1"
+  alias: [SMO Junior Round 1]
+  judul: 'SMO Junior Round 1 {tahun}'
+  negara: Singapura
+  jenis: isian
+  tingkat: { "1-10": 2, "11-25": 3, "*": 4 }
+- kode: SMO Junior Round 2
+  jenjang: SMP
+  nama: "Singapore Mathematical Olympiad, Junior Section, Round 2"
+  alias: [SMO Junior Round 2]
+  judul: 'SMO Junior Round 2 {tahun}'
+  negara: Singapura
+  jenis: uraian
+  tingkat: 5
+- kode: SMO Senior Round 1
+  jenjang: SMA
+  nama: "Singapore Mathematical Olympiad, Senior Section, Round 1"
+  alias: [SMO Senior Round 1]
+  judul: 'SMO Senior Round 1 {tahun}'
+  negara: Singapura
+  jenis: isian
+  tingkat: { "1-10": 2, "11-25": 3, "*": 4 }
+- kode: SMO Senior Round 2
+  jenjang: SMA
+  nama: "Singapore Mathematical Olympiad, Senior Section, Round 2"
+  alias: [SMO Senior Round 2]
+  judul: 'SMO Senior Round 2 {tahun}'
+  negara: Singapura
+  jenis: uraian
+  tingkat: 6
+- kode: SMO Open Round 1
+  jenjang: SMA
+  nama: "Singapore Mathematical Olympiad, Open Section, Round 1"
+  alias: [SMO Open Round 1]
+  judul: 'SMO Open Round 1 {tahun}'
+  negara: Singapura
+  jenis: isian
+  tingkat: { "1-10": 3, "11-20": 4, "*": 5 }
+- kode: SMO Open Round 2
+  jenjang: SMA
+  nama: "Singapore Mathematical Olympiad, Open Section, Round 2"
+  alias: [SMO Open Round 2]
+  judul: 'SMO Open Round 2 {tahun}'
+  negara: Singapura
+  jenis: uraian
+  tingkat: 7
+- kode: Philippine Mathematical Olympiad
+  jenjang: SMA
+  nama: "Philippine Mathematical Olympiad"
+  alias: [Philippine Mathematical Olympiad, PMO Filipina]
+  judul: 'Philippine MO {tahun} {babak}'
+  negara: Filipina
+  jenis: isian
+  tingkat: { Qualifying Stage: 2, Area Stage: 3, National Oral: 4, National Final: 6, "*": 4 }
+- kode: OMK
+  jenjang: [SMP, SMA]
+  nama: "Olimpiad Matematik Kebangsaan"
+  alias: [OMK]
+  judul: 'OMK {tahun} {babak}'
+  negara: Malaysia
+  jenis: uraian
+  tingkat: { Kategori Bongsu: 3, Kategori Muda: 4, Kategori Sulong: 5, "*": 4 }
+- kode: KMO
+  jenjang: [SMP, SMA]
+  nama: "Korean Mathematical Olympiad"
+  alias: [KMO]
+  judul: 'KMO {tahun} {babak}'
+  negara: Korea Selatan
+  jenis: isian
+  tingkat: 5
+- kode: EMIC
+  jenjang: SD
+  nama: "Elementary Mathematics International Contest"
+  alias: [EMIC]
+  judul: 'EMIC {tahun} {babak}'
+  negara: Internasional
+  jenis: isian
+  # bagian SD dari IMC; bagian SMP-nya IWYMIC
+  tingkat: { Individu: { "1-6": 1, "7-12": 2, "*": 3 }, Beregu: { "1-5": 2, "*": 3 }, "*": 2 }
+- kode: EMC Junior
+  jenjang: SMP
+  nama: "European Mathematical Cup, Junior"
+  alias: [EMC Junior]
+  negara: Internasional
+  jenis: uraian
+  tingkat: { 1: 4, 2: 5, 3: 6, 4: 7 }
+- kode: EMC Senior
+  jenjang: SMA
+  nama: "European Mathematical Cup, Senior"
+  alias: [EMC Senior]
+  negara: Internasional
+  jenis: uraian
+  tingkat: { 1: 5, 2: 6, 3: 7, 4: 8 }
+- kode: SAT
+  jenjang: SMA
+  nama: "SAT, bagian matematika"
+  alias: [SAT]
+  judul: 'SAT {babak}'
+  negara: Amerika Serikat
+  jenis: isian
+  tingkat: 1
+- kode: EJU
+  jenjang: SMA
+  nama: "Examination for Japanese University Admission, matematika"
+  alias: [EJU]
+  judul: 'EJU {tahun} {babak}'
+  negara: Jepang
+  jenis: isian
+  tingkat: 2
+- kode: Gaokao
+  jenjang: SMA
+  nama: "Gaokao, ujian masuk perguruan tinggi Tiongkok, matematika"
+  alias: [Gaokao]
+  judul: 'Gaokao {tahun} {babak}'
+  negara: Tiongkok
+  jenis: isian
+  tingkat: 2
+- kode: OSN SMP
+  jenjang: SMP
+  nama: "OSN: Olimpiade Sains Nasional, matematika SMP"
+  alias: [OSN SMP, KSN SMP]
+  judul: 'Soal OSN Matematika SMP {tahun} {babak}'
+  negara: Indonesia
+  jenis: uraian
+  tingkat: 4
+- kode: OSN-P SMP
+  jenjang: SMP
+  nama: "OSP: Olimpiade Sains tingkat Provinsi, matematika SMP"
+  alias: [OSN-P SMP, OSP SMP, KSN-P SMP]
+  judul: 'Soal OSN Matematika SMP {tahun} tingkat {babak}'
+  negara: Indonesia
+  jenis: isian
+  tingkat: 3
+- kode: OSN-K SMP
+  jenjang: SMP
+  nama: "OSK: Olimpiade Sains tingkat Kabupaten/Kota, matematika SMP"
+  alias: [OSN-K SMP, OSK SMP, KSN-K SMP]
+  judul: 'Soal OSN Matematika SMP {tahun} tingkat {babak}'
+  negara: Indonesia
+  jenis: pilihan-ganda
+  tingkat: 2
+- kode: OSN SD
+  jenjang: SD
+  nama: "OSN: Olimpiade Sains Nasional, matematika SD"
+  alias: [OSN SD, KSN SD]
+  judul: 'Soal OSN Matematika SD {tahun} {babak}'
+  negara: Indonesia
+  jenis: isian
+  tingkat: { "1-25": 2, "*": 3 }
+- kode: OSN-K SD
+  jenjang: SD
+  nama: "OSK: Olimpiade Sains tingkat Kabupaten/Kota, matematika SD"
+  alias: [OSN-K SD, OSK SD, KSN-K SD]
+  judul: 'Soal OSN Matematika SD {tahun} tingkat {babak}'
+  negara: Indonesia
+  jenis: isian
+  tingkat: 1
+- kode: OSC SD
+  jenjang: SD
+  nama: "OSC: Olimpiade Sains tingkat Kecamatan, matematika SD"
+  alias: [OSC SD]
+  judul: 'Soal OSN Matematika SD {tahun} tingkat {babak}'
+  negara: Indonesia
+  jenis: isian
+  tingkat: 1
 - kode: OSN
   jenjang: [SD, SMP, SMA]
   nama: Olimpiade Sains Nasional

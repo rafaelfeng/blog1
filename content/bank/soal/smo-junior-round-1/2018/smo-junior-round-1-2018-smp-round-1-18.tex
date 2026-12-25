@@ -13,13 +13,11 @@
 %   atribusi: SMO Junior Round 1 2018 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2018-smp-round-1-yhdo/Singapore_Mathematical_Olympiad_(SMO)_2018_Junior_Section_(Round_1).txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '3200'
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2018-smp-round-1-yhdo/asli/smo-junior-round-1-2018-smp-round-1-18.txt
 % ---
 \begin{problem}
-In the following diagram, $\triangle AOB$ is an isosceles right-angled triangle with $OA = OB = 40$. Point $D$ lies on the side $OB$ such that $OD : DB = 3 : 1$. Point $E$ is a point on $AD$ such that $OE$ is perpendicular to $AD$ and $OE$ extended meets $AB$ at $C$. If $[OAC]$ denotes the area of $\triangle OAC$, find the value of $7[OAC]$.
+Pada diagram berikut, $\triangle AOB$ adalah segitiga siku-siku sama kaki dengan $OA = OB = 40$. Titik $D$ terletak pada sisi $OB$ sedemikian sehingga $OD : DB = 3 : 1$. Titik $E$ adalah titik pada $AD$ sedemikian sehingga $OE$ tegak lurus $AD$ dan perpanjangan $OE$ memotong $AB$ di $C$. Jika $[OAC]$ menyatakan luas $\triangle OAC$, tentukan nilai dari $7[OAC]$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -45,3 +43,31 @@ In the following diagram, $\triangle AOB$ is an isosceles right-angled triangle 
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In the following diagram, $\triangle AOB$ is an isosceles right-angled triangle with $OA = OB = 40$. Point $D$ lies on the side $OB$ such that $OD : DB = 3 : 1$. Point $E$ is a point on $AD$ such that $OE$ is perpendicular to $AD$ and $OE$ extended meets $AB$ at $C$. If $[OAC]$ denotes the area of $\triangle OAC$, find the value of $7[OAC]$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,4){B}
+\tkzDefPoint(4,0){A}
+\tkzDefPoint(0,3){D}
+\tkzDefPoint(1.44,1.92){E}
+\tkzDefPoint(1.714,2.286){C}
+\fill[gray!30] (0,0) -- (4,0) -- (1.714,2.286) -- cycle;
+\tkzDrawPolygon[thick](O,B,A)
+\tkzDrawSegment[thick](A,D)
+\tkzDrawSegment[thick](O,C)
+\tkzMarkRightAngle(A,O,B)
+\tkzMarkRightAngle(O,E,A)
+\tkzDrawPoints[fill=black,size=4](O,B,A,D)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[right](A){$A$}
+\tkzLabelPoint[left](D){$D$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[below left](E){$E$}
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

@@ -1,0 +1,53 @@
+% ---
+% id: amc-8-2025-1
+% status: tinjau
+% sumber:
+%   label: AMC 8 2025/1
+%   kompetisi: AMC 8
+%   tahun: 2025
+%   nomor: '1'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_8_Problems/Problem_1
+%   atribusi: AMC 8 2025
+%   asal: Archive 3.zip (AMC_8_2025.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Bintang bersudut delapan, yang ditunjukkan pada gambar di bawah, adalah sebuah pola selimut yang populer. Berapa persen dari seluruh kisi $4\times4$ yang tertutup oleh bintang tersebut?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2,line width=0.8pt]
+\foreach \a in {0,90,180,270} {
+\begin{scope}[rotate around={\a:(2,2)}]
+\fill[black!40] (0,1) -- (1,2) -- (2,2) -- (1,1) -- cycle;
+\fill[black!20] (1,0) -- (2,1) -- (2,2) -- (1,1) -- cycle;
+\draw (1,0) -- (2,1) -- (3,0) -- (3,1) -- (2,2) -- (1,1);
+\end{scope}
+}
+\draw[step=1] (0,0) grid (4,4);
+\end{tikzpicture}
+\end{center}
+
+\choices{$40$}{$50$}{$60$}{$75$}{$80$}
+\end{problem}
+
+\begin{problem-en}
+The eight-pointed star, shown in the figure below, is a popular quilting pattern. What percent of the entire $4\times4$ grid is covered by the star?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2,line width=0.8pt]
+\foreach \a in {0,90,180,270} {
+\begin{scope}[rotate around={\a:(2,2)}]
+\fill[black!40] (0,1) -- (1,2) -- (2,2) -- (1,1) -- cycle;
+\fill[black!20] (1,0) -- (2,1) -- (2,2) -- (1,1) -- cycle;
+\draw (1,0) -- (2,1) -- (3,0) -- (3,1) -- (2,2) -- (1,1);
+\end{scope}
+}
+\draw[step=1] (0,0) grid (4,4);
+\end{tikzpicture}
+\end{center}
+
+\choices{$40$}{$50$}{$60$}{$75$}{$80$}
+\end{problem-en}

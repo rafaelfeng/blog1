@@ -7,7 +7,7 @@
 %   tahun: 2015
 %   peserta: individu
 %   nomor: '7'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2015
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2015-individu-1kwn/gemini-code-1797811662058.txt
@@ -15,7 +15,7 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2015-individu-1kwn/asli/iwymic-2015-individu-7.txt
 % ---
 \begin{problem}
-The midpoints of the sides $AB$, $BC$, $CD$, $DA$ of a convex quadrilateral $ABCD$ lie on the same circle. If $AB=10\text{ cm}$, $BC=11\text{ cm}$ and $CD=12\text{ cm}$, determine, in cm, the length of the side $DA$.
+Titik-titik tengah dari sisi $AB$, $BC$, $CD$, $DA$ dari segiempat cembung $ABCD$ terletak pada lingkaran yang sama. Jika $AB=10\text{ cm}$, $BC=11\text{ cm}$, dan $CD=12\text{ cm}$, tentukan, dalam cm, panjang dari sisi $DA$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.28]
@@ -34,3 +34,24 @@ The midpoints of the sides $AB$, $BC$, $CD$, $DA$ of a convex quadrilateral $ABC
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+The midpoints of the sides $AB$, $BC$, $CD$, $DA$ of a convex quadrilateral $ABCD$ lie on the same circle. If $AB=10\text{ cm}$, $BC=11\text{ cm}$ and $CD=12\text{ cm}$, determine, in cm, the length of the side $DA$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.28]
+ \coordinate (A) at (-8,0);
+ \coordinate (B) at (0,6);
+ \coordinate (C) at (9.220,0);
+ \coordinate (D) at (0,-7.681);
+
+ \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw[thick] (0.305,-0.420) circle (5.498);
+
+ \node[left] at (A) {$A$};
+ \node[above] at (B) {$B$};
+ \node[right] at (C) {$C$};
+ \node[below] at (D) {$D$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

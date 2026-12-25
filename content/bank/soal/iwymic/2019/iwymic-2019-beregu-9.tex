@@ -7,7 +7,7 @@
 %   tahun: 2019
 %   peserta: beregu
 %   nomor: '9'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2019
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2019-beregu-25ea/gemini-code-1797813049004.txt
@@ -15,6 +15,20 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2019-beregu-25ea/asli/iwymic-2019-beregu-9.txt
 % ---
 \begin{problem}
+Sebuah dinding berdimensi $2\times7$ kotak harus ditutupi dengan ubin keramik. Ada dua jenis ubin keramik yang tersedia: ubin $1\times1$ (identik) dan ubin $2\times1$ (identik). Ubin $2\times1$ dapat diputar sebelum ditempatkan pada papan. Kita disediakan ubin dari setiap jenis sebanyak yang kita butuhkan. Dalam berapa banyak cara kita dapat menutupi dinding $2\times7$ dengan ubin-ubin tersebut?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+ \draw (0,0) grid (7,2);
+ \draw (9,0.5) rectangle (10,1.5);
+ \node[below] at (9.5,0.5) {\small $1\times1$};
+ \draw (11.5,0.5) rectangle (13.5,1.5);
+ \node[below] at (12.5,0.5) {\small $2\times1$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
 A wall with dimensions $2 \times 7$ squares has to be covered with ceramic tiles. There are two types of ceramic tiles that are available: the $1 \times 1$ (identical) tile and the $2 \times 1$ (identical) tile. The $2 \times 1$ tile can be rotated before being placed on the board. We are provided with as many tiles of each type as we need. In how many ways can we cover the $2 \times 7$ wall with such tiles?
 \begin{center}
 \begin{tikzpicture}[scale=0.6]
@@ -26,4 +40,4 @@ A wall with dimensions $2 \times 7$ squares has to be covered with ceramic tiles
  \node[below] at (4,0) {$2 \times 1$};
 \end{tikzpicture}
 \end{center}
-\end{problem}
+\end{problem-en}

@@ -1,0 +1,66 @@
+% ---
+% id: amc-10-2014-b-15
+% status: tinjau
+% sumber:
+%   label: AMC 10 2014 B/15
+%   kompetisi: AMC 10
+%   tahun: 2014
+%   babak: B
+%   nomor: '15'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2014_AMC_10B_Problems/Problem_15
+%   atribusi: AMC 10 2014 B
+%   asal: Archive 3.zip (AMC_10B_2014.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: A
+% ---
+\begin{problem}
+Pada persegi panjang $ABCD$, $DC=2 \cdot CB$ dan titik-titik $E$ dan $F$ terletak pada $\overline{AB}$ sedemikian rupa sehingga $\overline{ED}$ dan $\overline{FD}$ membagi tiga sama besar $\angle ADC$ seperti ditunjukkan. Berapakah perbandingan luas $\triangle DEF$ terhadap luas persegi panjang $ABCD$?
+
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\coordinate (A) at (0,1);
+\coordinate (B) at (2,1);
+\coordinate (C) at (2,0);
+\coordinate (D) at (0,0);
+\coordinate (E) at ({1/sqrt(3)},1);
+\coordinate (F) at ({sqrt(3)},1);
+\draw (A) -- (D) -- (C) -- (B) -- cycle;
+\draw (E) -- (D) -- (F);
+\node[above,font=\footnotesize] at (A) {$A$};
+\node[above,font=\footnotesize] at (B) {$B$};
+\node[below,font=\footnotesize] at (C) {$C$};
+\node[below,font=\footnotesize] at (D) {$D$};
+\node[above,font=\footnotesize] at (E) {$E$};
+\node[above,font=\footnotesize] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\dfrac{\sqrt{3}}{6}$}{$\dfrac{\sqrt{6}}{8}$}{$\dfrac{3\sqrt{3}}{16}$}{$\dfrac{1}{3}$}{$\dfrac{\sqrt{2}}{4}$}
+\end{problem}
+
+\begin{problem-en}
+In rectangle $ABCD$, $DC=2 \cdot CB$ and points $E$ and $F$ lie on $\overline{AB}$ so that $\overline{ED}$ and $\overline{FD}$ trisect $\angle ADC$ as shown. What is the ratio of the area of $\triangle DEF$ to the area of rectangle $ABCD$?
+
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\coordinate (A) at (0,1);
+\coordinate (B) at (2,1);
+\coordinate (C) at (2,0);
+\coordinate (D) at (0,0);
+\coordinate (E) at ({1/sqrt(3)},1);
+\coordinate (F) at ({sqrt(3)},1);
+\draw (A) -- (D) -- (C) -- (B) -- cycle;
+\draw (E) -- (D) -- (F);
+\node[above,font=\footnotesize] at (A) {$A$};
+\node[above,font=\footnotesize] at (B) {$B$};
+\node[below,font=\footnotesize] at (C) {$C$};
+\node[below,font=\footnotesize] at (D) {$D$};
+\node[above,font=\footnotesize] at (E) {$E$};
+\node[above,font=\footnotesize] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\dfrac{\sqrt{3}}{6}$}{$\dfrac{\sqrt{6}}{8}$}{$\dfrac{3\sqrt{3}}{16}$}{$\dfrac{1}{3}$}{$\dfrac{\sqrt{2}}{4}$}
+\end{problem-en}

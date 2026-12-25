@@ -13,12 +13,59 @@
 %   atribusi: AMC 12 2022 B
 %   asal: masuk/2026-12-25-amc-12-2022-b-nkmb/AMC_12B_2022.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: C
 % asli: content/bank/masuk/2026-12-25-amc-12-2022-b-nkmb/asli/amc-12-2022-b-18.txt
 % ---
 \begin{problem}
+Setiap petak pada sebuah kisi $5 \times 5$ terisi atau kosong, dan memiliki sampai delapan petak tetangga yang bersebelahan, dengan petak-petak tetangga berbagi sisi atau sudut. Kisi ditransformasikan dengan aturan-aturan berikut:
+
+\begin{itemize}
+\item Setiap petak terisi dengan dua atau tiga tetangga terisi tetap terisi.
+\item Setiap petak kosong dengan tepat tiga tetangga terisi menjadi petak terisi.
+\item Semua petak lainnya tetap kosong atau menjadi kosong.
+\end{itemize}
+
+Sebuah contoh transformasi ditunjukkan pada gambar di bawah.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\fill[gray!50] (1,1) rectangle (2,2);
+\fill[gray!50] (2,1) rectangle (3,2);
+\fill[gray!50] (3,1) rectangle (4,2);
+\fill[gray!50] (1,3) rectangle (2,4);
+\draw (0,0) grid (5,5);
+\node at (2.5,-1) {Initial};
+\draw[->,>=stealth] (6,2.5) -- (8,2.5);
+\fill[gray!50] (10,2) rectangle (11,3);
+\fill[gray!50] (11,1) rectangle (12,2);
+\fill[gray!50] (11,0) rectangle (12,1);
+\draw (9,0) grid (14,5);
+\node at (11.5,-1) {Transformed};
+\end{tikzpicture}
+\end{center}
+
+Misalkan kisi $5 \times 5$ memiliki batas petak-petak kosong yang mengelilingi sebuah subkisi $3 \times 3$. Ada berapa banyak konfigurasi awal yang akan menghasilkan sebuah kisi transformasi yang terdiri dari satu petak terisi di tengah setelah satu transformasi? (Rotasi dan refleksi dari konfigurasi yang sama dianggap berbeda.)
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\foreach \i in {1,2,3} {
+ \foreach \j in {1,2,3} {
+ \node at ({\i+0.5},{\j+0.5}) {?};
+ }
+}
+\draw (0,0) grid (5,5);
+\node at (2.5,-1) {Initial};
+\draw[->,>=stealth] (6,2.5) -- (8,2.5);
+\fill[gray!50] (11,2) rectangle (12,3);
+\draw (9,0) grid (14,5);
+\node at (11.5,-1) {Transformed};
+\end{tikzpicture}
+\end{center}
+
+\choices{$14$}{$18$}{$22$}{$26$}{$30$}
+\end{problem}
+
+\begin{problem-en}
 Each square in a $5 \times 5$ grid is either filled or empty, and has up to eight adjacent neighboring squares, where neighboring squares share either a side or a corner. The grid is transformed by the following rules:
 
 \begin{itemize}
@@ -65,4 +112,4 @@ Suppose the $5 \times 5$ grid has a border of empty squares surrounding a $3 \ti
 \end{center}
 
 \choices{$14$}{$18$}{$22$}{$26$}{$30$}
-\end{problem}
+\end{problem-en}

@@ -1,0 +1,78 @@
+% ---
+% id: amc-10-2019-b-20
+% status: tinjau
+% sumber:
+%   label: AMC 10 2019 B/20
+%   kompetisi: AMC 10
+%   tahun: 2019
+%   babak: B
+%   nomor: '20'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2019_AMC_10B_Problems/Problem_20
+%   atribusi: AMC 10 2019 B
+%   asal: Archive 3.zip (AMC_10B_2019.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: E
+% ---
+\begin{problem}
+Seperti ditunjukkan pada gambar, ruas garis $\overline{AD}$ dibagi tiga sama besar oleh titik-titik $B$ dan $C$ sehingga $AB=BC=CD=2.$ Tiga setengah lingkaran berjari-jari $1,$ $\overset{\frown}{AEB},\overset{\frown}{BFC},$ dan $\overset{\frown}{CGD},$ memiliki diameter-diameternya pada $\overline{AD},$ terletak pada setengah bidang yang sama yang ditentukan oleh garis $AD$, dan bersinggungan dengan garis $EG$ berturut-turut di $E,F,$ dan $G.$ Sebuah lingkaran berjari-jari $2$ berpusat di $F.$ Luas daerah di dalam lingkaran tetapi di luar ketiga setengah lingkaran, yang diarsir pada gambar, dapat dinyatakan dalam bentuk
+\[\frac{a}{b}\cdot\pi-\sqrt{c}+d,\]
+dengan $a,b,c,$ dan $d$ bilangan-bilangan asli dan $a$ dan $b$ relatif prima. Berapakah $a+b+c+d$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\filldraw[fill=gray!60,draw=black] (0,0) circle (2);
+\filldraw[fill=white,draw=black] (1,-1) arc (0:180:1) -- cycle;
+\filldraw[fill=white,draw=black] (-1,-1) arc (0:180:1) -- cycle;
+\filldraw[fill=white,draw=black] (3,-1) arc (0:180:1) -- cycle;
+\fill (-3,-1) circle (1.5pt);
+\node[below,font=\footnotesize] at (-3,-1) {$A$};
+\fill (-2,0) circle (1.5pt);
+\node[above left,font=\footnotesize] at (-2,0) {$E$};
+\fill (-1,-1) circle (1.5pt);
+\node[below,font=\footnotesize] at (-1,-1) {$B$};
+\fill (0,0) circle (1.5pt);
+\node[above,font=\footnotesize] at (0,0) {$F$};
+\fill (1,-1) circle (1.5pt);
+\node[below,font=\footnotesize] at (1,-1) {$C$};
+\fill (2,0) circle (1.5pt);
+\node[above right,font=\footnotesize] at (2,0) {$G$};
+\fill (3,-1) circle (1.5pt);
+\node[below,font=\footnotesize] at (3,-1) {$D$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$13$}{$14$}{$15$}{$16$}{$17$}
+\end{problem}
+
+\begin{problem-en}
+As shown in the figure, line segment $\overline{AD}$ is trisected by points $B$ and $C$ so that $AB=BC=CD=2.$ Three semicircles of radius $1,$ $\overset{\frown}{AEB},\overset{\frown}{BFC},$ and $\overset{\frown}{CGD},$ have their diameters on $\overline{AD},$ lie in the same halfplane determined by line $AD$, and are tangent to line $EG$ at $E,F,$ and $G,$ respectively. A circle of radius $2$ has its center on $F.$ The area of the region inside the circle but outside the three semicircles, shaded in the figure, can be expressed in the form
+\[\frac{a}{b}\cdot\pi-\sqrt{c}+d,\]
+where $a,b,c,$ and $d$ are positive integers and $a$ and $b$ are relatively prime. What is $a+b+c+d$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\filldraw[fill=gray!60,draw=black] (0,0) circle (2);
+\filldraw[fill=white,draw=black] (1,-1) arc (0:180:1) -- cycle;
+\filldraw[fill=white,draw=black] (-1,-1) arc (0:180:1) -- cycle;
+\filldraw[fill=white,draw=black] (3,-1) arc (0:180:1) -- cycle;
+\fill (-3,-1) circle (1.5pt);
+\node[below,font=\footnotesize] at (-3,-1) {$A$};
+\fill (-2,0) circle (1.5pt);
+\node[above left,font=\footnotesize] at (-2,0) {$E$};
+\fill (-1,-1) circle (1.5pt);
+\node[below,font=\footnotesize] at (-1,-1) {$B$};
+\fill (0,0) circle (1.5pt);
+\node[above,font=\footnotesize] at (0,0) {$F$};
+\fill (1,-1) circle (1.5pt);
+\node[below,font=\footnotesize] at (1,-1) {$C$};
+\fill (2,0) circle (1.5pt);
+\node[above right,font=\footnotesize] at (2,0) {$G$};
+\fill (3,-1) circle (1.5pt);
+\node[below,font=\footnotesize] at (3,-1) {$D$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$13$}{$14$}{$15$}{$16$}{$17$}
+\end{problem-en}

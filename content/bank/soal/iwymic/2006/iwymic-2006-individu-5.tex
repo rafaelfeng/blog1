@@ -7,7 +7,7 @@
 %   tahun: 2006
 %   peserta: individu
 %   nomor: '5'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2006
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2006-individu-v3ee/gemini-code-1797808802216.txt
@@ -15,5 +15,43 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2006-individu-v3ee/asli/iwymic-2006-individu-5.txt
 % ---
 \begin{problem}
-$ABCD$ is a parallelogram and $P$ is a point inside triangle $BAD$. If the area of triangle $PAB$ is $2$ and the area of triangle $PCB$ is $5$, what is the area of triangle $PBD$?
+$ABCD$ adalah jajar genjang dan $P$ adalah titik di dalam segitiga $BAD$. Jika luas segitiga $PAB$ adalah 2 dan luas segitiga $PCB$ adalah 5, berapakah luas segitiga $PBD$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (2.4,0);
+ \coordinate (A) at (0.8,1.6);
+ \coordinate (D) at (3.2,1.6);
+ \coordinate (P) at (1.2,1.2);
+ \draw (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw (B) -- (D) (P) -- (A) (P) -- (B) (P) -- (C) (P) -- (D);
+ \node[above] at (A) {$A$};
+ \node[below left] at (B) {$B$};
+ \node[below right] at (C) {$C$};
+ \node[above] at (D) {$D$};
+ \node[left] at (P) {$P$};
+\end{tikzpicture}
+\end{center}
 \end{problem}
+
+\begin{problem-en}
+$ABCD$ is a parallelogram and $P$ is a point inside triangle $BAD$. If the area of triangle $PAB$ is 2 and the area of triangle $PCB$ is 5, what is the area of triangle $PBD$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (2.4,0);
+ \coordinate (A) at (0.8,1.6);
+ \coordinate (D) at (3.2,1.6);
+ \coordinate (P) at (1.2,1.2);
+ \draw (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw (B) -- (D) (P) -- (A) (P) -- (B) (P) -- (C) (P) -- (D);
+ \node[above] at (A) {$A$};
+ \node[below left] at (B) {$B$};
+ \node[below right] at (C) {$C$};
+ \node[above] at (D) {$D$};
+ \node[left] at (P) {$P$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

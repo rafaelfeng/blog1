@@ -13,7 +13,7 @@
 %   atribusi: IWYMIC 2013
 % ---
 \begin{problem}
-In triangle $ABC$, $\angle A = 40^\circ$ and $\angle B = 60^\circ$. The bisector of $\angle A$ cuts $BC$ at $D$, and $F$ is the point on the line $AB$ such that $\angle ADF = 30^\circ$. What is the measure, in degrees, of $\angle DFC$?
+Pada segitiga $ABC$, $\angle A=40^\circ$ dan $\angle B=60^\circ$. Garis bagi dari $\angle A$ memotong $BC$ di $D$, dan $F$ adalah titik pada garis $AB$ sehingga $\angle ADF=30^\circ$. Berapakah besar, dalam derajat, dari $\angle DFC$?
 
 \begin{center}
 \begin{tikzpicture}[thick]
@@ -40,3 +40,32 @@ In triangle $ABC$, $\angle A = 40^\circ$ and $\angle B = 60^\circ$. The bisector
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In triangle $ABC$, $\angle A = 40^\circ$ and $\angle B = 60^\circ$. The bisector of $\angle A$ cuts $BC$ at $D$, and $F$ is the point on the line $AB$ such that $\angle ADF = 30^\circ$. What is the measure, in degrees, of $\angle DFC$?
+
+\begin{center}
+\begin{tikzpicture}[thick]
+% Main triangle vertices
+\coordinate (B) at (0,0);
+\coordinate (C) at (3.5,0);
+\coordinate (A) at (2.5,5.2);
+
+% Points D on BC and F on AB
+\coordinate (D) at ($(B)!0.48!(C)$);
+\coordinate (F) at ($(B)!0.45!(A)$);
+
+% Draw lines
+\draw (A) -- (B) -- (C) -- cycle;
+\draw (A) -- (D);
+\draw (D) -- (F) -- (C);
+
+% Labels
+\node[above] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[below] at (D) {$D$};
+\node[left] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

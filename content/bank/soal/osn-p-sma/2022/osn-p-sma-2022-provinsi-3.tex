@@ -1,0 +1,38 @@
+% ---
+% id: osn-p-sma-2022-provinsi-3
+% status: tinjau
+% sumber:
+%   label: OSN-P SMA 2022 Provinsi/3
+%   kompetisi: OSN-P SMA
+%   tahun: 2022
+%   babak: Provinsi
+%   nomor: '3'
+%   negara: Indonesia
+%   bidang: ko
+%   atribusi: OSN-P SMA 2022
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Provinsi_Matematika_SMA_2022.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: '1265'
+% ---
+\begin{problem}
+Sebuah segitiga sama sisi dengan panjang 21 dapat dipartisi menjadi $21^2$ segitiga sama sisi dengan panjang 1, dan sisi-sisi segitiga kecil sejajar dengan segitiga besar. Banyaknya jajargenjang yang tersusun atas segitiga samasisi kecil adalah $21k$. Nilai $k$ adalah...
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+ \def\h{0.8660254}
+ \draw[thick] (0,0) -- (6,0) -- (3,{6*\h}) -- cycle;
+ \draw[thick] (1,0) -- (3,{4*\h}) -- (5,0);
+ \draw[thick] (2,0) -- (3.5,{3*\h});
+ \draw[thick] (4,0) -- (2.5,{3*\h});
+ \foreach \x in {1,2,4,5} \fill[red] (\x,0) circle (2pt);
+ \foreach \p in {(0,0),(6,0),(3,{6*\h}),(3,{4*\h}),(2.5,{3*\h}),(3,{2*\h}),(3.5,{3*\h})} \fill \p circle (1.2pt);
+ \node[below left] at (0,0) {$P$};
+ \node[below right] at (6,0) {$Q$};
+ \node[above] at (3,{6*\h}) {$R$};
+ \node[above] at (3,{4*\h}) {$A$};
+ \node[left] at (2.5,{3*\h}) {$B$};
+ \node[below right] at (3,{2*\h}) {$C$};
+ \node[right] at (3.5,{3*\h}) {$D$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

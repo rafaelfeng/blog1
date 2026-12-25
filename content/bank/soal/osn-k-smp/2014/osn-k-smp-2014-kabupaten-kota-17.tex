@@ -1,0 +1,47 @@
+% ---
+% id: osn-k-smp-2014-kabupaten-kota-17
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2014 Kabupaten/Kota/17
+%   kompetisi: OSN-K SMP
+%   tahun: 2014
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '17'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN-K SMP 2014
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2014.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Diketahui titik E, F, dan G pada trapesium $ABCD$. Sisi $FE$ sejajar dengan sisi $AB$. Jika $AB=7$, $DC=14$, $DG=8$, $FG=4$, $GB=x$, dan $GE=y$, maka nilai $x+y$ adalah....
+
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (7,0);
+ \coordinate (C) at (14,12.124);
+ \coordinate (D) at (0,12.124);
+ \coordinate (F) at (0,5.196);
+ \coordinate (G) at (4,5.196);
+ \coordinate (E) at (10,5.196);
+ \draw (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw (D) -- (B);
+ \draw (F) -- (E);
+ \node[above left] at (D) {D}; \node[above right] at (C) {C};
+ \node[below left] at (A) {A}; \node[below] at (B) {B};
+ \node[left] at (F) {F}; \node[right] at (E) {E};
+ \node[below left] at (G) {G};
+ \node[above] at (7,12.124) {14}; \node[below] at (3.5,0) {7};
+ \node[right] at (2,8.66) {8}; \node[above] at (2,5.196) {4};
+ \node[right] at (5.6,2.6) {$x$}; \node[above] at (7,5.196) {$y$};
+ \draw[->] (1,12.124) -- (1.8,12.124);
+ \draw[->] (1,5.196) -- (1.8,5.196);
+ \draw[->] (1,0) -- (1.8,0);
+\end{tikzpicture}
+\end{center}
+
+\choices{10}{11}{12}{13}
+\end{problem}

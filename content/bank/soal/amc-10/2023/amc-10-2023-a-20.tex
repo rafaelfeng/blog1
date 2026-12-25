@@ -1,0 +1,76 @@
+% ---
+% id: amc-10-2023-a-20
+% status: tinjau
+% sumber:
+%   label: AMC 10 2023 A/20
+%   kompetisi: AMC 10
+%   tahun: 2023
+%   babak: A
+%   nomor: '20'
+%   negara: Amerika Serikat
+%   bidang: ko
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_10A_Problems/Problem_20
+%   atribusi: AMC 10 2023 A
+%   asal: Archive 3.zip (AMC_10A_2023.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: D
+% ---
+\begin{problem}
+Setiap persegi dalam kisi $3\times3$ persegi diwarnai merah, putih, biru, atau hijau sehingga setiap persegi $2\times2$ memuat satu persegi dari setiap warna. Salah satu pewarnaan demikian ditunjukkan di sebelah kanan di bawah ini. Ada berapa banyak pewarnaan berbeda yang mungkin?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[line width=0.8pt] (0,0) grid (3,3);
+\filldraw[fill=gray!20,draw=black,line width=0.8pt] (5,2) rectangle (6,3);
+\node at (5.5,2.5) {B};
+\filldraw[fill=gray!40,draw=black,line width=0.8pt] (6,2) rectangle (7,3);
+\node at (6.5,2.5) {R};
+\filldraw[fill=gray!20,draw=black,line width=0.8pt] (7,2) rectangle (8,3);
+\node at (7.5,2.5) {B};
+\filldraw[fill=gray!60,draw=black,line width=0.8pt] (5,1) rectangle (6,2);
+\node at (5.5,1.5) {G};
+\filldraw[fill=white,draw=black,line width=0.8pt] (6,1) rectangle (7,2);
+\node at (6.5,1.5) {W};
+\filldraw[fill=gray!60,draw=black,line width=0.8pt] (7,1) rectangle (8,2);
+\node at (7.5,1.5) {G};
+\filldraw[fill=gray!40,draw=black,line width=0.8pt] (5,0) rectangle (6,1);
+\node at (5.5,0.5) {R};
+\filldraw[fill=gray!20,draw=black,line width=0.8pt] (6,0) rectangle (7,1);
+\node at (6.5,0.5) {B};
+\filldraw[fill=gray!40,draw=black,line width=0.8pt] (7,0) rectangle (8,1);
+\node at (7.5,0.5) {R};
+\end{tikzpicture}
+\end{center}
+
+\choices{$24$}{$48$}{$60$}{$72$}{$96$}
+\end{problem}
+
+\begin{problem-en}
+Each square in a $3\times3$ grid of squares is colored red, white, blue, or green so that every $2\times2$ square contains one square of each color. One such coloring is shown on the right below. How many different colorings are possible?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[line width=0.8pt] (0,0) grid (3,3);
+\filldraw[fill=gray!20,draw=black,line width=0.8pt] (5,2) rectangle (6,3);
+\node at (5.5,2.5) {B};
+\filldraw[fill=gray!40,draw=black,line width=0.8pt] (6,2) rectangle (7,3);
+\node at (6.5,2.5) {R};
+\filldraw[fill=gray!20,draw=black,line width=0.8pt] (7,2) rectangle (8,3);
+\node at (7.5,2.5) {B};
+\filldraw[fill=gray!60,draw=black,line width=0.8pt] (5,1) rectangle (6,2);
+\node at (5.5,1.5) {G};
+\filldraw[fill=white,draw=black,line width=0.8pt] (6,1) rectangle (7,2);
+\node at (6.5,1.5) {W};
+\filldraw[fill=gray!60,draw=black,line width=0.8pt] (7,1) rectangle (8,2);
+\node at (7.5,1.5) {G};
+\filldraw[fill=gray!40,draw=black,line width=0.8pt] (5,0) rectangle (6,1);
+\node at (5.5,0.5) {R};
+\filldraw[fill=gray!20,draw=black,line width=0.8pt] (6,0) rectangle (7,1);
+\node at (6.5,0.5) {B};
+\filldraw[fill=gray!40,draw=black,line width=0.8pt] (7,0) rectangle (8,1);
+\node at (7.5,0.5) {R};
+\end{tikzpicture}
+\end{center}
+
+\choices{$24$}{$48$}{$60$}{$72$}{$96$}
+\end{problem-en}

@@ -1,0 +1,95 @@
+% ---
+% id: ajhsme-1993-5
+% status: tinjau
+% sumber:
+%   label: AJHSME 1993/5
+%   kompetisi: AJHSME
+%   tahun: 1993
+%   nomor: '5'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1993_AJHSME_Problems/Problem_5
+%   atribusi: AJHSME 1993
+%   asal: Archive 3.zip (AJHSME_1993.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Manakah dari grafik-grafik batang berikut yang mungkin menyatakan data dari grafik lingkaran tersebut?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\draw[gray] (0,0) circle (1);
+\fill[gray] (0,0)--(0,-1) arc (-90:0:1)--cycle;
+\fill[black] (0,0)--(1,0) arc (0:90:1)--cycle;
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.12]
+\fill[gray] (1,0) rectangle (5,15);
+\fill[black] (6,0) rectangle (10,15);
+\draw (11,0)--(11,20)--(15,20)--(15,0);
+\fill[gray] (26,0) rectangle (30,15);
+\fill[black] (31,0) rectangle (35,15);
+\draw (36,0)--(36,15)--(40,15)--(40,0);
+\fill[gray] (51,0) rectangle (55,10);
+\fill[black] (56,0) rectangle (60,10);
+\draw (61,0)--(61,20)--(65,20)--(65,0);
+\fill[gray] (76,0) rectangle (80,10);
+\fill[black] (81,0) rectangle (85,15);
+\draw (86,0)--(86,20)--(90,20)--(90,0);
+\fill[gray] (101,0) rectangle (105,15);
+\fill[black] (106,0) rectangle (110,10);
+\draw (111,0)--(111,20)--(115,20)--(115,0);
+\foreach \a in {0,...,4} {\draw (25*\a,21)--(25*\a,0)--(25*\a+16,0);}
+\node at (8,21) [above] {(A)};
+\node at (33,21) [above] {(B)};
+\node at (58,21) [above] {(C)};
+\node at (83,21) [above] {(D)};
+\node at (108,21) [above] {(E)};
+\end{tikzpicture}
+\end{center}
+
+\choices{Gambar (A)}{Gambar (B)}{Gambar (C)}{Gambar (D)}{Gambar (E)}
+\end{problem}
+
+\begin{problem-en}
+Which one of the following bar graphs could represent the data from the circle graph?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\draw[gray] (0,0) circle (1);
+\fill[gray] (0,0)--(0,-1) arc (-90:0:1)--cycle;
+\fill[black] (0,0)--(1,0) arc (0:90:1)--cycle;
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.12]
+\fill[gray] (1,0) rectangle (5,15);
+\fill[black] (6,0) rectangle (10,15);
+\draw (11,0)--(11,20)--(15,20)--(15,0);
+\fill[gray] (26,0) rectangle (30,15);
+\fill[black] (31,0) rectangle (35,15);
+\draw (36,0)--(36,15)--(40,15)--(40,0);
+\fill[gray] (51,0) rectangle (55,10);
+\fill[black] (56,0) rectangle (60,10);
+\draw (61,0)--(61,20)--(65,20)--(65,0);
+\fill[gray] (76,0) rectangle (80,10);
+\fill[black] (81,0) rectangle (85,15);
+\draw (86,0)--(86,20)--(90,20)--(90,0);
+\fill[gray] (101,0) rectangle (105,15);
+\fill[black] (106,0) rectangle (110,10);
+\draw (111,0)--(111,20)--(115,20)--(115,0);
+\foreach \a in {0,...,4} {\draw (25*\a,21)--(25*\a,0)--(25*\a+16,0);}
+\node at (8,21) [above] {(A)};
+\node at (33,21) [above] {(B)};
+\node at (58,21) [above] {(C)};
+\node at (83,21) [above] {(D)};
+\node at (108,21) [above] {(E)};
+\end{tikzpicture}
+\end{center}
+
+\choices{Figure (A)}{Figure (B)}{Figure (C)}{Figure (D)}{Figure (E)}
+\end{problem-en}

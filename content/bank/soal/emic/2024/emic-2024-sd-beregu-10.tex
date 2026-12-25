@@ -8,17 +8,41 @@
 %   jenjang: SD
 %   peserta: beregu
 %   nomor: '10'
-%   negara: International
+%   negara: Internasional
 %   bidang: ko
 %   atribusi: EMIC 2024 SD
 %   asal: masuk/2026-12-24-emic-2024-sd-beregu-35ht/EMIC_2024_Team_Contest.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '5'
 % asli: content/bank/masuk/2026-12-24-emic-2024-sd-beregu-35ht/asli/emic-2024-sd-beregu-10.txt
 % ---
 \begin{problem}
+Setiap petak kisi tak hingga telah diisi dengan tepat satu digit. Elsa menempatkan O-tetromino pada kisi ini yang menutupi empat petak sepanjang garis-garis kisi. Banyak minimum digit berbeda yang digunakan untuk mengisi kisi tak hingga sehingga keempat petak akan memiliki digit berbeda, terlepas dari posisi O-tetromino, adalah 4. Kisi di kanan adalah contoh pengisian semacam itu.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+ \draw (0,0) grid (2,2);
+ \node at (1,-0.7) {\small O-tetromino};
+ \begin{scope}[xshift=5cm,yshift=-3cm]
+ \foreach \r in {0,...,7} { \foreach \c in {0,...,7} {
+ \pgfmathtruncatemacro{\v}{mod(\c,2)+1+2*mod(\r,2)}
+ \node at (\c+0.5,7.5-\r) {\v};
+ } }
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Ketika Elsa menempatkan T-tetromino pada kisi ini yang menutupi empat petak sepanjang garis-garis kisi, berapa banyak minimum $n$ digit berbeda yang harus digunakan untuk kisi tak hingga sehingga keempat petak yang ditutupi tetromino akan selalu memiliki digit berbeda? T-tetromino dapat dibalik atau diputar. (Catatan: Kamu harus menjelaskan mengapa menggunakan $n-1$ digit berbeda tidak cukup dan memberikan contoh pengisian untuk menunjukkan bahwa menggunakan $n$ digit cukup.)
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+ \draw (0,1) grid (3,2) (1,0) grid (2,1);
+ \node at (1.5,-0.7) {\small T-tetromino};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
 Each square of an infinite grid has been filled with exactly one digit. Elsa places an O-tetromino on this grid covering four squares along the grid lines. The minimum number of different digits used to fill the infinite grid so that the four squares will have different digits, regardless of the position of the O-tetromino, is 4. The grid on the right is an example of such filling.
 
 \begin{center}
@@ -42,4 +66,4 @@ When Elsa places a T-tetromino on this grid covering four squares along the grid
  \node at (1.5,-0.7) {\small T-tetromino};
 \end{tikzpicture}
 \end{center}
-\end{problem}
+\end{problem-en}

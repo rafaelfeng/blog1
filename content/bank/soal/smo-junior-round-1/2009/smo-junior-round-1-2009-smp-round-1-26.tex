@@ -13,13 +13,11 @@
 %   atribusi: SMO Junior Round 1 2009 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2009-smp-round-1-lc0t/SMO_2009_Junior_Section_Round_1.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '26'
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2009-smp-round-1-lc0t/asli/smo-junior-round-1-2009-smp-round-1-26.txt
 % ---
 \begin{problem}
-In the diagram, $OAB$ is a triangle with $\angle AOB = 90^\circ$ and $OB = 13$ cm. $P$ \& $Q$ are 2 points on $AB$ such that $26AP = 22PQ = 11QB$. If the vertical height of $PQ$ is 4 cm, find the area of the triangle $OPQ$ in cm$^2$.
+Pada diagram, $OAB$ adalah segitiga dengan $\angle AOB = 90^\circ$ dan $OB = 13$ cm. $P$ dan $Q$ adalah 2 titik pada $AB$ sedemikian sehingga $26AP = 22PQ = 11QB$. Jika tinggi vertikal dari $PQ$ adalah 4 cm, tentukan luas segitiga $OPQ$ dalam cm$^2$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.55]
@@ -45,3 +43,31 @@ In the diagram, $OAB$ is a triangle with $\angle AOB = 90^\circ$ and $OB = 13$ c
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In the diagram, $OAB$ is a triangle with $\angle AOB = 90^\circ$ and $OB = 13$ cm. $P$ \& $Q$ are 2 points on $AB$ such that $26AP = 22PQ = 11QB$. If the vertical height of $PQ$ is 4 cm, find the area of the triangle $OPQ$ in cm$^2$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\coordinate (O) at (0,0);
+\coordinate (B) at (13,0);
+\coordinate (A) at (0,10);
+\coordinate (P) at (2.86,7.8);
+\coordinate (Q) at (6.24,5.2);
+\draw (O) -- (B) -- (A) -- cycle;
+\draw (0.5,0) |- (0,0.5);
+\draw[dashed] (P) -- (9,7.8);
+\draw[dashed] (Q) -- (9,5.2);
+\draw[<->,>=stealth] (9,5.2) -- (9,7.8);
+\fill (P) circle (0.08);
+\fill (Q) circle (0.08);
+\node[below left] at (O) {$O$};
+\node[below right] at (B) {$B$};
+\node[above] at (A) {$A$};
+\node[above] at (P) {$P$};
+\node[above] at (Q) {$Q$};
+\node[right] at (9,6.5) {4 cm};
+\node[below] at (6.5,0) {13 cm};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

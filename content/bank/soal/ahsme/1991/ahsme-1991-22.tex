@@ -33,3 +33,22 @@ Dua lingkaran bersinggungan luar. Garis $\overline{PAB}$ dan $\overline{PA'B'}$ 
 
 \choices{$1.44\pi$}{$2\pi$}{$2.56\pi$}{$\sqrt{8}\pi$}{$4\pi$}
 \end{problem}
+
+\begin{problem-en}
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\draw[line width=0.75pt] (0,{6*sqrt(2)}) circle ({2*sqrt(2)});
+\draw[line width=0.75pt] (0,{3*sqrt(2)}) circle ({sqrt(2)});
+\draw ({-8/3},{16*sqrt(2)/3})--({-4/3},{8*sqrt(2)/3})--(0,0)--({4/3},{8*sqrt(2)/3})--({8/3},{16*sqrt(2)/3});
+\node at ({-8/3},{16*sqrt(2)/3}) [left] {$B$};
+\node at ({8/3},{16*sqrt(2)/3}) [right] {$B'$};
+\node at ({-4/3},{8*sqrt(2)/3}) [left] {$A$};
+\node at ({4/3},{8*sqrt(2)/3}) [right] {$A'$};
+\node at (0,0) [below] {$P$};
+\end{tikzpicture}
+\end{center}
+
+Two circles are externally tangent. Lines $\overline{PAB}$ and $\overline{PA'B'}$ are common tangents with $A$ and $A'$ on the smaller circle $B$ and $B'$ on the larger circle. If $PA=AB=4$, then the area of the smaller circle is
+
+\choices{$1.44\pi$}{$2\pi$}{$2.56\pi$}{$\sqrt{8}\pi$}{$4\pi$}
+\end{problem-en}

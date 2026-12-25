@@ -11,11 +11,42 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2022-hwzs/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2022-hwzs/asli/amc-8-2022-12.txt
 % ---
 \begin{problem}
+Jarum pada kedua alat putar yang ditunjukkan di bawah diputar. Misalkan bilangan $N$ sama dengan $10$ kali bilangan pada Alat Putar $\text{A}$, ditambah bilangan pada Alat Putar $\text{B}$. Berapakah peluang bahwa $N$ merupakan bilangan kuadrat sempurna?
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\begin{scope}
+ \filldraw[fill=gray!60,draw=black,thick] (0,0)--(1.5,0) arc (0:90:1.5)--cycle;
+ \filldraw[fill=gray!20,draw=black,thick] (0,0)--(0,1.5) arc (90:180:1.5)--cycle;
+ \filldraw[fill=gray!50,draw=black,thick] (0,0)--(-1.5,0) arc (180:270:1.5)--cycle;
+ \filldraw[fill=gray!35,draw=black,thick] (0,0)--(0,-1.5) arc (270:360:1.5)--cycle;
+ \node at (-0.56,0.64) {$5$};
+ \node at (0.56,0.64) {$6$};
+ \node at (0.56,-0.64) {$7$};
+ \node at (-0.56,-0.64) {$8$};
+ \node at (0,-2.1) {Spinner A};
+\end{scope}
+\begin{scope}[shift={(4.5,0)}]
+ \filldraw[fill=gray!60,draw=black,thick] (0,0)--(1.5,0) arc (0:90:1.5)--cycle;
+ \filldraw[fill=gray!20,draw=black,thick] (0,0)--(0,1.5) arc (90:180:1.5)--cycle;
+ \filldraw[fill=gray!50,draw=black,thick] (0,0)--(-1.5,0) arc (180:270:1.5)--cycle;
+ \filldraw[fill=gray!35,draw=black,thick] (0,0)--(0,-1.5) arc (270:360:1.5)--cycle;
+ \node at (-0.56,0.64) {$1$};
+ \node at (0.56,0.64) {$2$};
+ \node at (0.56,-0.64) {$3$};
+ \node at (-0.56,-0.64) {$4$};
+ \node at (0,-2.1) {Spinner B};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\choices{$\dfrac{1}{16}$}{$\dfrac{1}{8}$}{$\dfrac{1}{4}$}{$\dfrac{3}{8}$}{$\dfrac{1}{2}$}
+\end{problem}
+
+\begin{problem-en}
 The arrows on the two spinners shown below are spun. Let the number $N$ equal $10$ times the number on Spinner $A$, added to the number on Spinner $B$. What is the probability that $N$ is a perfect square number?
 
  \begin{center}
@@ -52,4 +83,4 @@ The arrows on the two spinners shown below are spun. Let the number $N$ equal $1
  \item $\dfrac{3}{8}$
  \item $\dfrac{1}{2}$
  \end{enumerate}
-\end{problem}
+\end{problem-en}

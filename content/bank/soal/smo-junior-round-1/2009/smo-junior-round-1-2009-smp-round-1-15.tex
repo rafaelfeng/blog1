@@ -13,15 +13,11 @@
 %   atribusi: SMO Junior Round 1 2009 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2009-smp-round-1-lc0t/SMO_2009_Junior_Section_Round_1.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '6'
-% periksa:
-%   - pilihan
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2009-smp-round-1-lc0t/asli/smo-junior-round-1-2009-smp-round-1-15.txt
 % ---
 \begin{problem}
-$ABC$ is a right-angled triangle with $\angle BAC = 90^\circ$. A square is constructed on the side $AB$ and $BC$ as shown. The area of the square $ABDE$ is $8$ cm$^2$ and the area of the square $BCFG$ is $26$ cm$^2$. Find the area of triangle $DBG$ in cm$^2$.
+$ABC$ adalah segitiga siku-siku dengan $\angle BAC = 90^\circ$. Sebuah persegi dibangun pada sisi $AB$ dan $BC$ seperti yang ditunjukkan. Luas persegi $ABDE$ adalah $8$ cm$^2$ dan luas persegi $BCFG$ adalah $26$ cm$^2$. Tentukan luas segitiga $DBG$ dalam cm$^2$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -46,3 +42,30 @@ $ABC$ is a right-angled triangle with $\angle BAC = 90^\circ$. A square is const
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+$ABC$ is a right-angled triangle with $\angle BAC = 90^\circ$. A square is constructed on the side $AB$ and $BC$ as shown. The area of the square $ABDE$ is $8$ cm$^2$ and the area of the square $BCFG$ is $26$ cm$^2$. Find the area of triangle $DBG$ in cm$^2$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\coordinate (A) at (0,0);
+\coordinate (B) at (0,2.828);
+\coordinate (C) at (4.243,0);
+\coordinate (D) at (-2.828,2.828);
+\coordinate (E) at (-2.828,0);
+\coordinate (G) at (2.828,7.071);
+\coordinate (F) at (7.071,4.243);
+\draw (A) -- (B) -- (C) -- cycle;
+\draw (A) -- (B) -- (D) -- (E) -- cycle;
+\draw (B) -- (C) -- (F) -- (G) -- cycle;
+\draw (D) -- (G);
+\node[below] at (A) {$A$};
+\node[above right] at (B) {$B$};
+\node[below] at (C) {$C$};
+\node[left] at (D) {$D$};
+\node[below] at (E) {$E$};
+\node[above] at (G) {$G$};
+\node[right] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

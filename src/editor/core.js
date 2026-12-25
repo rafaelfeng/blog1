@@ -134,13 +134,20 @@
     list: function (path) {
       return Store.api('/contents/' + encodeURI(path) + '?ref=' + encodeURIComponent(CONFIG.branch));
     },
-    // every file under a folder, in one request: { path: blob sha }
+    // every file under a folder: { path: blob sha }. GitHub cuts the list of a very large folder
+    // short (about 7 MB); then every subfolder is asked for on its own.
     tree: function (dir) {
-      return Store.api('/git/trees/' + encodeURIComponent(CONFIG.branch + ':' + dir) + '?recursive=1').then(function (j) {
-        var out = {};
-        j.tree.forEach(function (x) { if (x.type === 'blob') out[dir + '/' + x.path] = x.sha; });
-        if (j.truncated) out = null;   // too large to list: the caller must not take a missing file for a deleted one
-        return out;
+      function ask(what, deep) { return retry(function () { return Store.api('/git/trees/' + encodeURIComponent(what) + (deep ? '?recursive=1' : '')); }, 2); }
+      function fill(out, at, j) { j.tree.forEach(function (x) { if (x.type === 'blob') out[at + '/' + x.path] = x.sha; }); return out; }
+      return ask(CONFIG.branch + ':' + dir, true).then(function (j) {
+        if (!j.truncated) return fill({}, dir, j);
+        return ask(j.sha || CONFIG.branch + ':' + dir, false).then(function (top) {
+          if (top.truncated) return null;   // the caller must not take a missing file for a deleted one
+          var out = fill({}, dir, top);
+          return pool(top.tree.filter(function (x) { return x.type === 'tree'; }), 6, function (x) {
+            return ask(x.sha, true).then(function (sub) { fill(out, dir + '/' + x.path, sub); return !sub.truncated; });
+          }).then(function (ok) { return ok.every(Boolean) ? out : null; });
+        });
       });
     },
     // sha = the version the edit started from (null for a new file). GitHub refuses
@@ -396,6 +403,7 @@
       upd();
       var wrap = h('label.field', null, h('span.field-label', null, label), ta, opts.noPreview ? null : pv);
       wrap.getValue = function () { return ta.value; };
+      wrap.setValue = function (v) { ta.value = v || ''; upd(); };
       return wrap;
     },
   };

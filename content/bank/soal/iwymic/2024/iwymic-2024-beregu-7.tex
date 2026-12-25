@@ -7,7 +7,7 @@
 %   tahun: 2024
 %   peserta: beregu
 %   nomor: '7'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2024
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2024-beregu-cd6k/tempel.tex
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2024-beregu-cd6k/asli/iwymic-2024-beregu-7.txt
 % ---
 \begin{problem}
-In the diagram below, triangle $ABC$ is right-angled at $B$. Let points $P$ and $Q$ be on $BC$ and $AB$, respectively, such that $\angle PAB = \dfrac{1}{3}\angle CAB$ and $\angle QCB = \dfrac{1}{3}\angle ACB$. If point $R$ is inside triangle $ABC$ such that $\angle RAC = \angle BAP$, $\angle RCA = \angle BCQ$ and $\angle QRC$ is an integer value in degrees, what is the minimum possible value, in degrees, of $\angle QRC$?
+Pada gambar di bawah ini, segitiga $ABC$ siku-siku di $B$. Misalkan titik $P$ dan $Q$ berturut-turut berada pada $BC$ dan $AB$, sehingga $\angle PAB=\frac{1}{3}\angle CAB$ dan $\angle QCB=\frac{1}{3}\angle ACB$. Jika titik $R$ berada di dalam segitiga $ABC$ sehingga $\angle RAC=\angle BAP$, $\angle RCA=\angle BCQ$, dan $\angle QRC$ adalah nilai bulat dalam derajat, berapakah nilai minimum yang mungkin, dalam derajat, dari $\angle QRC$?
+
 \begin{center}
 \begin{tikzpicture}[scale=1.2]
  \coordinate (B) at (0,0);
@@ -30,3 +31,20 @@ In the diagram below, triangle $ABC$ is right-angled at $B$. Let points $P$ and 
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In the diagram below, triangle $ABC$ is right-angled at $B$. Let points $P$ and $Q$ be on $BC$ and $AB$, respectively, such that $\angle PAB = \dfrac{1}{3}\angle CAB$ and $\angle QCB = \dfrac{1}{3}\angle ACB$. If point $R$ is inside triangle $ABC$ such that $\angle RAC = \angle BAP$, $\angle RCA = \angle BCQ$ and $\angle QRC$ is an integer value in degrees, what is the minimum possible value, in degrees, of $\angle QRC$?
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (4.995,0);
+ \coordinate (A) at (0,2.6);
+ \coordinate (P) at (0.989,0);
+ \coordinate (Q) at (0,0.806);
+ \coordinate (R) at (1.193,1.26);
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (A) -- (P) (C) -- (Q) (A) -- (R) (Q) -- (R) (C) -- (R);
+ \foreach \p/\a in {A/above, B/below left, C/below right, P/below, Q/left, R/above right} \fill (\p) circle (1.5pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

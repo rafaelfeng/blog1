@@ -1,0 +1,38 @@
+% ---
+% id: aime-2007-ii-13
+% status: tinjau
+% sumber:
+%   label: AIME 2007 II/13
+%   kompetisi: AIME
+%   tahun: 2007
+%   babak: II
+%   nomor: '13'
+%   negara: Amerika Serikat
+%   bidang: tb
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2007_AIME_II_Problems/Problem_13
+%   atribusi: AIME 2007 II
+%   asal: Archive 3.zip (AIME_II_2007.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: '640'
+% ---
+\begin{problem}
+Susunan segitiga dari persegi-persegi mempunyai satu persegi di baris pertama, dua di baris kedua, dan secara umum, $k$ persegi di baris ke-$k$ untuk $1 \le k \le 11.$ Kecuali baris terbawah, masing-masing persegi bertumpu pada dua persegi di baris tepat di bawahnya (diilustrasikan dalam diagram yang diberikan). Dalam masing-masing persegi dari baris kesebelas, ditempatkan $0$ atau $1$. Bilangan-bilangan kemudian ditempatkan ke persegi-persegi lainnya, dengan entri untuk masing-masing persegi adalah jumlah dari entri dalam dua persegi di bawahnya. Untuk berapa banyak sebaran awal dari angka $0$ dan $1$ di baris terbawah sehingga bilangan di persegi teratas merupakan kelipatan dari $3$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\foreach \r in {1,...,5} \foreach \k in {1,...,\r} \draw (\k-\r/2,-\r) rectangle ++(1,1);
+\node at (1,-5.4) {$\vdots$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
+A triangular array of squares has one square in the first row, two in the second, and in general, $k$ squares in the $k$th row for $1 \le k \le 11.$ With the exception of the bottom row, each square rests on two squares in the row immediately below (illustrated in given diagram). In each square of the eleventh row, a $0$ or a $1$ is placed. Numbers are then placed into the other squares, with the entry for each square being the sum of the entries in the two squares below it. For how many initial distributions of $0$'s and $1$'s in the bottom row is the number in the top square a multiple of $3$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\foreach \r in {1,...,5} \foreach \k in {1,...,\r} \draw (\k-\r/2,-\r) rectangle ++(1,1);
+\node at (1,-5.4) {$\vdots$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

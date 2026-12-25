@@ -13,13 +13,11 @@
 %   atribusi: AMC 12 2012 B
 %   asal: masuk/2026-12-25-amc-12-2012-b-cwu1/AMC_12B_2012.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: E
 % asli: content/bank/masuk/2026-12-25-amc-12-2012-b-cwu1/asli/amc-12-2012-b-22.txt
 % ---
 \begin{problem}
-A bug travels from $A$ to $B$ along the segments in the hexagonal lattice pictured below. The segments marked with an arrow can be traveled only in the direction of the arrow, and the bug never travels the same segment more than once. How many different paths are there?
+Seekor serangga berjalan dari $A$ ke $B$ sepanjang ruas-ruas garis pada kisi segienam yang digambarkan di bawah. Ruas-ruas yang ditandai panah hanya dapat dilalui searah panah, dan serangga tidak pernah melalui ruas yang sama lebih dari sekali. Ada berapa banyak lintasan berbeda?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.45]
@@ -65,3 +63,51 @@ A bug travels from $A$ to $B$ along the segments in the hexagonal lattice pictur
 
 \choices{$2112$}{$2304$}{$2368$}{$2384$}{$2400$}
 \end{problem}
+
+\begin{problem-en}
+A bug travels from $A$ to $B$ along the segments in the hexagonal lattice pictured below. The segments marked with an arrow can be traveled only in the direction of the arrow, and the bug never travels the same segment more than once. How many different paths are there?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+\draw (0,0) -- (1,1.732) -- (3,1.732) -- (4,3.464) -- (6,3.464) -- (7,5.196) -- (9,5.196) -- (10,6.928) -- (12,6.928);
+\draw (3,-1.732) -- (4,0) -- (6,0) -- (7,1.732) -- (9,1.732) -- (10,3.464) -- (12,3.464) -- (13,5.196) -- (15,5.196);
+\draw (6,-3.464) -- (7,-1.732) -- (9,-1.732) -- (10,0) -- (12,0) -- (13,1.732) -- (15,1.732) -- (16,3.464) -- (18,3.464);
+\draw (9,-5.196) -- (10,-3.464) -- (12,-3.464) -- (13,-1.732) -- (15,-1.732) -- (16,0) -- (18,0) -- (19,1.732) -- (21,1.732);
+\draw (12,-6.928) -- (13,-5.196) -- (15,-5.196) -- (16,-3.464) -- (18,-3.464) -- (19,-1.732) -- (21,-1.732) -- (22,0);
+\draw (0,0) -- (1,-1.732) -- (3,-1.732) -- (4,-3.464) -- (6,-3.464) -- (7,-5.196) -- (9,-5.196) -- (10,-6.928) -- (12,-6.928);
+\draw (3,1.732) -- (4,0) -- (6,0) -- (7,-1.732) -- (9,-1.732) -- (10,-3.464) -- (12,-3.464) -- (13,-5.196) -- (15,-5.196);
+\draw (6,3.464) -- (7,1.732) -- (9,1.732) -- (10,0) -- (12,0) -- (13,-1.732) -- (15,-1.732) -- (16,-3.464) -- (18,-3.464);
+\draw (9,5.196) -- (10,3.464) -- (12,3.464) -- (13,1.732) -- (15,1.732) -- (16,0) -- (18,0) -- (19,-1.732) -- (21,-1.732);
+\draw (12,6.928) -- (13,5.196) -- (15,5.196) -- (16,3.464) -- (18,3.464) -- (19,1.732) -- (21,1.732) -- (22,0);
+\fill (0,0) circle (2pt);
+\fill (22,0) circle (2pt);
+\node at (0,0) [anchor=south east] {$A$};
+\node at (22,0) [anchor=west] {$B$};
+\filldraw[fill=black] (2,1.732) -- (1.6,1.232) -- (1.75,1.732) -- (1.6,2.232) -- cycle;
+\filldraw[fill=black] (5,3.464) -- (4.6,2.964) -- (4.75,3.464) -- (4.6,3.964) -- cycle;
+\filldraw[fill=black] (8,5.196) -- (7.6,4.696) -- (7.75,5.196) -- (7.6,5.696) -- cycle;
+\filldraw[fill=black] (11,6.928) -- (10.6,6.428) -- (10.75,6.928) -- (10.6,7.428) -- cycle;
+\filldraw[fill=white] (4.6,0) -- (5,-0.5) -- (4.85,0) -- (5,0.5) -- cycle;
+\filldraw[fill=black] (8,1.732) -- (7.6,1.232) -- (7.75,1.732) -- (7.6,2.232) -- cycle;
+\filldraw[fill=black] (11,3.464) -- (10.6,2.964) -- (10.75,3.464) -- (10.6,3.964) -- cycle;
+\filldraw[fill=black] (14,5.196) -- (13.6,4.696) -- (13.75,5.196) -- (13.6,5.696) -- cycle;
+\filldraw[fill=black] (8,-1.732) -- (7.6,-2.232) -- (7.75,-1.732) -- (7.6,-1.232) -- cycle;
+\filldraw[fill=white] (10.6,0) -- (11,-0.5) -- (10.85,0) -- (11,0.5) -- cycle;
+\filldraw[fill=black] (14,1.732) -- (13.6,1.232) -- (13.75,1.732) -- (13.6,2.232) -- cycle;
+\filldraw[fill=black] (17,3.464) -- (16.6,2.964) -- (16.75,3.464) -- (16.6,3.964) -- cycle;
+\filldraw[fill=black] (11,-3.464) -- (10.6,-3.964) -- (10.75,-3.464) -- (10.6,-2.964) -- cycle;
+\filldraw[fill=black] (14,-1.732) -- (13.6,-2.232) -- (13.75,-1.732) -- (13.6,-1.232) -- cycle;
+\filldraw[fill=white] (16.6,0) -- (17,-0.5) -- (16.85,0) -- (17,0.5) -- cycle;
+\filldraw[fill=black] (20,1.732) -- (19.6,1.232) -- (19.75,1.732) -- (19.6,2.232) -- cycle;
+\filldraw[fill=black] (14,-5.196) -- (13.6,-5.696) -- (13.75,-5.196) -- (13.6,-4.696) -- cycle;
+\filldraw[fill=black] (17,-3.464) -- (16.6,-3.964) -- (16.75,-3.464) -- (16.6,-2.964) -- cycle;
+\filldraw[fill=black] (20,-1.732) -- (19.6,-2.232) -- (19.75,-1.732) -- (19.6,-1.232) -- cycle;
+\filldraw[fill=black] (2,-1.732) -- (1.6,-1.232) -- (1.75,-1.732) -- (1.6,-2.232) -- cycle;
+\filldraw[fill=black] (5,-3.464) -- (4.6,-2.964) -- (4.75,-3.464) -- (4.6,-3.964) -- cycle;
+\filldraw[fill=black] (8,-5.196) -- (7.6,-4.696) -- (7.75,-5.196) -- (7.6,-5.696) -- cycle;
+\filldraw[fill=black] (11,-6.928) -- (10.6,-6.428) -- (10.75,-6.928) -- (10.6,-7.428) -- cycle;
+\end{tikzpicture}
+\end{center}
+
+\choices{$2112$}{$2304$}{$2368$}{$2384$}{$2400$}
+\end{problem-en}

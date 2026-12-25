@@ -12,12 +12,27 @@
 %   atribusi: AMC 12 2000
 %   asal: masuk/2026-12-25-amc-12-2000-rtsr/AMC_12_2000.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: C
 % asli: content/bank/masuk/2026-12-25-amc-12-2000-rtsr/asli/amc-12-2000-22.txt
 % ---
 \begin{problem}
+Grafik di bawah ini menunjukkan sebagian kurva yang didefinisikan oleh polinomial berderajat empat $P(x) = x^4 + ax^3 + bx^2 + cx + d$. Manakah dari berikut ini yang terkecil?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+\draw[step=1,gray!40,thin] (-3,-2) grid (5,10);
+\draw[->,thick] (-3.3,0) -- (5.3,0) node[below right] {$x$};
+\draw[->,thick] (0,-2.3) -- (0,10.3) node[left] {$y$};
+\foreach \x in {-3,-2,-1,1,2,3,4,5} \node[below,scale=0.7] at (\x,0) {$\x$};
+\foreach \y in {-2,-1,0,1,2,3,4,5,6,7,8,9,10} \node[left,scale=0.7] at (0,\y) {$\y$};
+\draw[very thick] plot[smooth] coordinates {(-3,10) (-2,6.2) (-1.5,4.9) (-1.2,4.5) (-0.6,4.9) (0,5.5) (0.4,5.85) (0.8,6.0) (1.2,5.7) (1.6,4.6) (2.0,2.8) (2.3,0) (2.65,-0.8) (3.0,0) (3.3,2.2) (3.6,5) (3.8,7.5) (4.0,10)};
+\end{tikzpicture}
+\end{center}
+
+\choices{$P(-1)$}{$\text{Hasil\ kali\ dari\ semua\ pembuat\ nol\ } P$}{$\text{Hasil\ kali\ dari\ pembuat\ nol\ tak\ real\ } P$}{$\text{Jumlah\ dari\ semua\ koefisien\ } P$}{$\text{Jumlah\ dari\ pembuat\ nol\ real\ } P$}
+\end{problem}
+
+\begin{problem-en}
 The graph below shows a portion of the curve defined by the quartic polynomial $P(x) = x^4 + ax^3 + bx^2 + cx + d$. Which of the following is the smallest?
 
 \begin{center}
@@ -32,4 +47,4 @@ The graph below shows a portion of the curve defined by the quartic polynomial $
 \end{center}
 
 \choices{$P(-1)$}{$\text{The\ product\ of\ the\ zeros\ of\ } P$}{$\text{The\ product\ of\ the\ non-real\ zeros\ of\ } P$}{$\text{The\ sum\ of\ the\ coefficients\ of\ } P$}{$\text{The\ sum\ of\ the\ real\ zeros\ of\ } P$}
-\end{problem}
+\end{problem-en}

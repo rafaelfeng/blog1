@@ -129,7 +129,28 @@ function prepareMath(tex) {
     .replace(/\\arraycolsep\s*=\s*[\d.]+\s*(pt|em|ex|mm|cm)/g, '')
     .replace(/\\(label|index)\{[^}]*\}/g, '')
     .replace(/\\nonumber|\\notag/g, '')
-    .replace(/\\(scriptsize|footnotesize|small|normalsize|tiny)\b/g, '');
+    .replace(/\\(scriptsize|footnotesize|small|normalsize|tiny)\b/g, '')
+    // KaTeX has array but no tabular, takes only letters and | as columns, and no gray!30 colors
+    .replace(/\\(begin|end)group(?![A-Za-z])|\\setlength\{[^{}]*\}\{[^{}]*\}|\\renewcommand\{\\arraystretch\}\{[^{}]*\}/g, '')
+    .replace(/\\\\|\\-/g, (w) => (w === '\\-' ? '-' : w)) // "\\\\-3" is a new row, not \\-
+    .replace(/\\textsc\{([^{}]*)\}/g, (_, x) => `\\text{ ${x.toUpperCase()}}`)
+    .replace(/\\(begin|end)\{tabular\}/g, '\\$1{array}')
+    .replace(/\*\{(\d+)\}\{([^{}]*)\}/g, (_, n, c) => c.repeat(Math.min(40, Number(n))))
+    .replace(/(\\begin\{array\})(?:\[[tcb]\])?\{((?:[^{}]|\{[^{}]*\})*)\}/g, (_, b, k) => `${b}{${k.replace(/[@!<>]\{[^{}]*\}|\s/g, '').replace(/[pmb]\{[^{}]*\}/g, 'l')}}`)
+    .replace(/\\fcolorbox\{[^{}]*\}\{[^{}]*\}/g, '\\boxed')
+    .replace(/\\hdots(?![A-Za-z])/g, '\\ldots')
+    .replace(/\\textcircled\{\s*([^{}]*?)\s*\}/g, (_, x) => `\\text{${circled(x)}}`);
+}
+
+// \textcircled{3} -> the one character that has the circle
+function circled(x) {
+  const t = String(x).replace(/\\[a-zA-Z]+\s*|[{}]/g, '').trim();
+  const n = /^\d+$/.test(t) ? Number(t) : -1;
+  if (n === 0) return '\u24EA';
+  if (n > 0 && n <= 20) return String.fromCharCode(0x2460 + n - 1);
+  if (/^[A-Z]$/.test(t)) return String.fromCharCode(0x24B6 + t.charCodeAt(0) - 65);
+  if (/^[a-z]$/.test(t)) return String.fromCharCode(0x24D0 + t.charCodeAt(0) - 97);
+  return `(${t})`;
 }
 
 function renderMath(tex, display, ctx) {
@@ -183,6 +204,12 @@ const SIMPLE_SYMBOLS = {
   '\\LaTeX': 'LaTeX',
   '\\TeX': 'TeX',
   '\\bigstar': '★',
+  '\\textbackslash': '\\',
+  '\\textcent': '¢',
+  '\\cent': '¢',
+  '\\textdegree': '°',
+  '\\vdots': '⋮',
+  '\\cdots': '⋯',
 };
 
 // Commands whose arguments we drop completely (layout-only in the PDF book).
@@ -190,7 +217,7 @@ const DROP_WITH_ARGS = {
   vspace: 1, 'vspace*': 1, hspace: 1, 'hspace*': 1, setlength: 2, label: 1,
   pagetop: 3, color: 1, usetikzlibrary: 1, usepackage: 1, documentclass: 1,
   index: 1, labelsoal: 1, koment: 1, perludicek: 1, pageref: 1, 'pageref*': 1,
-  rule: 2, cline: 1, captionsetup: 1, pgfplotsset: 1, arraycolsep: 0,
+  cline: 1, cmidrule: 1, phantom: 1, hphantom: 1, vphantom: 1, arrayrulecolor: 1, rowcolor: 1, captionsetup: 1, pgfplotsset: 1, arraycolsep: 0,
 };
 const DROP_NO_ARGS = new Set([
   'gap', 'noindent', 'centering', 'medskip', 'smallskip', 'bigskip', 'newpage',
@@ -352,7 +379,46 @@ function renderInline(src, ctx) {
           i = a.end;
           continue;
         }
-        case 'multicolumn': {
+        case 'rule': { // a line to write on; a strut (no width or no visible height) shows nothing
+          const a = readArgs(src, j, 2);
+          const w = /^\s*([\d.]+)\s*(cm|mm|em|ex|pt|in)\s*$/.exec(a.args[0] || '');
+          const px = w ? Number(w[1]) * { cm: 38, mm: 3.8, em: 16, ex: 8, pt: 1.34, in: 96 }[w[2]] : 0;
+          if (px >= 9) out += `<span class="tex-blank" style="width:${(Math.min(px, 320) / 16).toFixed(2)}em"></span>`;
+          i = a.end;
+          continue;
+        }
+        case 'textcircled': {
+          const a = readArgs(src, j, 1, false);
+          out += escapeHtml(circled(a.args[0] || ''));
+          i = a.end;
+          continue;
+        }
+        case 'textsuperscript': case 'textsubscript': {
+          const a = readArgs(src, j, 1, false);
+          const tag = name === 'textsuperscript' ? 'sup' : 'sub';
+          out += `<${tag}>${renderInline(a.args[0] || '', ctx)}</${tag}>`;
+          i = a.end;
+          continue;
+        }
+        case 'fcolorbox': case 'colorbox': case 'fbox': case 'framebox': {
+          const a = readArgs(src, j, name === 'fcolorbox' ? 3 : name === 'colorbox' ? 2 : 1);
+          out += `<span class="tex-box">${renderInline(a.args[a.args.length - 1] || '', ctx)}</span>`;
+          i = a.end;
+          continue;
+        }
+        case 'parbox': {
+          const a = readArgs(src, j, 2);
+          out += renderBlocks(a.args[1] || '', ctx);
+          i = a.end;
+          continue;
+        }
+        case 'centerline': {
+          const a = readArgs(src, j, 1, false);
+          out += `<div class="center">${renderBlocks(a.args[0] || '', ctx)}</div>`;
+          i = a.end;
+          continue;
+        }
+        case 'multicolumn': case 'multirow': { // inside a table renderTable reads them; here only the content is left
           const a = readArgs(src, j, 3, false);
           out += renderInline(a.args[2] || '', ctx);
           i = a.end;
@@ -608,13 +674,74 @@ function renderEnv(env, body, ctx) {
     return guidanceBox(kind, renderBlocks(body, ctx));
   }
   if (env === 'answerbox') return `<div class="answer-box">${renderBlocks(body, ctx)}</div>`;
-  if (env === 'tabular') {
-    const a = readArgs(body, 0, 1, false);
-    const rows = body.slice(a.end).split(/\\\\/).map((r) => r.replace(/\\hline/g, '').trim()).filter(Boolean);
-    return `<table class="tex-table">${rows.map((r) => `<tr>${r.split('&').map((c) => `<td>${renderInline(c.trim(), ctx)}</td>`).join('')}</tr>`).join('')}</table>`;
+  if (env === 'tabular' || env === 'tabular*' || env === 'tabularx') {
+    const a = readArgs(body, 0, env === 'tabular' ? 1 : 2);
+    return renderTable(body.slice(a.end), ctx, a.args[a.args.length - 1] || '');
   }
+  if (env === 'table' || env === 'quotation' || env === 'minipage' || env === 'description') return renderBlocks(body.replace(env === 'minipage' ? /^(?:\[[^\]]*\])*\{[^{}]*\}/ : /^\[[^\]]*\]/, ''), ctx);
   ctx.warn(`Unknown environment ${env} (rendered as plain content)`);
   return renderBlocks(body, ctx);
+}
+
+// splits at a separator (& or \\\\) that is not inside {...}, $...$ or an environment (a picture in a cell)
+function splitTop(src, sep) {
+  const out = [];
+  let depth = 0, math = false, last = 0;
+  for (let i = 0; i < src.length; i++) {
+    if (!depth && !math && src.startsWith(sep, i)) {
+      out.push(src.slice(last, i));
+      i += sep.length - 1;
+      last = i + 1;
+      continue;
+    }
+    if (src[i] === '\\') {
+      const m = /^\\(begin|end)\{/.exec(src.slice(i, i + 8));
+      if (m) { depth += m[1] === 'begin' ? 1 : -1; i = src.indexOf('}', i); if (i < 0) break; } else i++;
+    } else if (src[i] === '{') depth++;
+    else if (src[i] === '}') depth--;
+    else if (src[i] === '$') math = !math;
+  }
+  out.push(src.slice(last));
+  return out;
+}
+const CELL_COLORS = { gray: '#808080', black: '#000000', red: '#E5484D', blue: '#3E63DD', green: '#30A46C', yellow: '#F5D90A', orange: '#F76B15', cyan: '#00A2C7', pink: '#D6409F', purple: '#8E4EC6', violet: '#8E4EC6', brown: '#AD7F58', teal: '#12A594' };
+function cellColor(name) {
+  const m = /^\s*([a-z]+)(?:!(\d+))?/.exec(name || '');
+  if (!m || !CELL_COLORS[m[1]]) return '';
+  return CELL_COLORS[m[1]] + Math.round((m[2] === undefined ? 100 : Math.min(100, Number(m[2]))) * 2.55).toString(16).padStart(2, '0');
+}
+function renderTable(body, ctx, spec) {
+  // no | in the columns: a layout such as a written-out sum, with a line only where the source has one
+  const plain = !/\|/.test(spec);
+  const lines = [];
+  const rows = splitTop(body, '\\\\').map((r) => r.replace(/^\s*\[[\d.]+\s*(?:pt|em|ex|mm|cm)\]/, '')
+    .replace(/\\(?:hline|toprule|midrule|bottomrule)(?![A-Za-z])(?:\[[^\]]*\])?|\\(?:cline|cmidrule)(?:\([lr]*\))?\{[^{}]*\}/g, (w) => (/cline|cmidrule/.test(w) ? '' : '\u0001')).trim()).filter((r) => {
+    if (r.replace(/\u0001|\s/g, '')) { lines.push(r.includes('\u0001')); return true; }
+    return false;
+  }).map((r) => r.replace(/\u0001/g, '').trim());
+  const busy = []; // rows still covered by a \multirow, per column
+  return `<table class="tex-table${plain ? ' tex-plain' : ''}">${rows.map((r, k) => {
+    let col = 0;
+    return `<tr${plain && lines[k] ? ' class="line"' : ''}>${splitTop(r, '&').map((cell) => {
+      let c = cell.trim(), attr = '', span = 1, m;
+      if ((m = /^\\multicolumn\s*\{\s*(\d+)\s*\}/.exec(c))) {
+        const a = readArgs(c, '\\multicolumn'.length, 3, false);
+        span = Number(m[1]); attr += ` colspan="${span}"`;
+        c = (a.args[2] + c.slice(a.end)).trim();
+      }
+      const at = col;
+      col += span;
+      if (busy[at] > 0) { busy[at]--; if (!c) return ''; }
+      if ((m = /^\\multirow\s*(?:\[[^\]]*\])?\{\s*(\d+)\s*\}/.exec(c))) {
+        const a = readArgs(c, '\\multirow'.length, 3);
+        for (let k = at; k < at + span; k++) busy[k] = Number(m[1]) - 1;
+        attr += ` rowspan="${m[1]}"`;
+        c = (a.args[2] || '').trim();
+      }
+      c = c.replace(/\\cellcolor(?:\[[^\]]*\])?\{([^{}]*)\}/, (_, n) => { const w = cellColor(n); if (w) attr += ` style="background:${w}"`; return ''; });
+      return `<td${attr}>${renderInline(c.trim(), ctx)}</td>`;
+    }).join('')}</tr>`;
+  }).join('')}</table>`;
 }
 
 function splitItems(body) {
@@ -646,8 +773,11 @@ function splitItems(body) {
 
 const BLOCK_START = /^\s*(<div|<section|<ol|<ul|<table|<figure|<h\d)/;
 
+// A formula that holds nothing but a tabular is a table: its cells are text, not math.
+const TABLE_AS_MATH = /(\$\$?|\\\[)\s*(?:\\begingroup\s*|\\(?:setlength|renewcommand)\{[^{}]*\}\{[^{}]*\}\s*|\\(?:small|footnotesize|normalsize|centering|displaystyle)\s*)*(\\begin\{tabular\}(?:\[[tcb]\])?\{[^{}]*\|[^{}]*\}(?:(?!\\(?:begin|end)\{tabular\})[\s\S])*\\end\{tabular\})\s*(?:\\endgroup)?\s*(\$\$?|\\\])/g;
+
 function renderBlocks(src, ctx) {
-  const html = renderInline(src.trim(), ctx);
+  const html = renderInline(src.trim().replace(TABLE_AS_MATH, (_, a, t) => `\n\n${t}\n\n`), ctx);
   // Split into paragraphs on blank lines, but keep block elements unwrapped.
   return html
     .split(/\n\s*\n/)

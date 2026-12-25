@@ -1,0 +1,31 @@
+% ---
+% id: osn-p-smp-2014-provinsi-3
+% status: tinjau
+% sumber:
+%   label: OSN-P SMP 2014 Provinsi/3
+%   kompetisi: OSN-P SMP
+%   tahun: 2014
+%   jenjang: SMP
+%   babak: Provinsi
+%   nomor: '3'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN-P SMP 2014
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Provinsi_Matematika_SMP_2014.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: (48\sqrt{2}-64)\pi+64\sqrt{2}-96
+% ---
+\begin{problem}
+Sebuah lingkaran berada dalam seperempat lingkaran besar, seperti pada gambar di bawah. Jika jari-jari lingkaran besar = $8$ satuan, maka luas daerah yang diarsir adalah \dots
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+ \def\R{8}
+ \pgfmathsetmacro{\r}{\R*(sqrt(2)-1)}
+ \fill[gray!50] (0,\R) -- (0,\r) arc (180:45:\r) arc (45:90:\R) -- cycle;
+ \draw[thick] (0,0) -- (\R,0) arc (0:90:\R) -- cycle;
+ \draw[thick] (\r,\r) circle (\r);
+ \fill (\r,\r) circle (3pt);
+\end{tikzpicture}
+\end{center}
+\end{problem}

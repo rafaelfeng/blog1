@@ -20,8 +20,11 @@ kelompok:
       - { kode: ISL, ket: "Soal pilihan yang diajukan untuk IMO" }
       - { kode: APMO, ket: "Negara-negara Asia Pasifik", situs: "https://www.apmo-official.org" }
       - { kode: IWYMIC, ket: "Siswa SMP, individu dan beregu" }
+      - { kode: EMIC, ket: "Siswa SD, bagian SD dari IMC, individu dan beregu" }
       - { kode: SEAMO, ket: "Paper A sampai F menurut kelas" }
       - { kode: IMSO, nama: "International Mathematics and Science Olympiad", ket: "Siswa SD, bagian matematika" }
+      - { kode: EMC Junior, ket: "European Mathematical Cup, tingkat junior" }
+      - { kode: EMC Senior, ket: "European Mathematical Cup, tingkat senior" }
       - { kode: EGMO, ket: "Olimpiade putri Eropa", situs: "https://www.egmo.org" }
       - { kode: RMM, ket: "Kontes undangan di Bukares" }
       - { kode: BMO, ket: "Negara-negara Balkan" }
@@ -50,9 +53,13 @@ kelompok:
       - { kode: JMSC, ket: "Jember Mathematics Science Competition" }
       - { kode: PEMNAS UB, ket: "Universitas Brawijaya" }
       - { kode: KTOM, ket: "Kontes terbuka bulanan daring", situs: "https://ktom.tomi.or.id" }
-      - { kode: OSN SMP, nama: "Olimpiade Sains Nasional, matematika SMP", ket: "Kabupaten, provinsi, dan nasional" }
+      - { kode: OSN SMP, ket: "Tingkat nasional" }
+      - { kode: OSN-P SMP, ket: "Tingkat provinsi" }
+      - { kode: OSN-K SMP, ket: "Tingkat kabupaten/kota" }
+      - { kode: OSN SD, ket: "Tingkat nasional" }
       - { kode: OSN-P SD, ket: "Tingkat provinsi" }
-      - { kode: OSN SD, nama: "Olimpiade Sains Nasional, matematika SD", ket: "Kabupaten dan nasional" }
+      - { kode: OSN-K SD, ket: "Tingkat kabupaten/kota" }
+      - { kode: OSC SD, ket: "Tingkat kecamatan" }
   - id: amerika-serikat
     nama: Kontes Amerika Serikat
     ket: Rangkaian AMC dan kontes universitas
@@ -62,22 +69,34 @@ kelompok:
       - { kode: AMC 10, ket: "Pilihan ganda, 25 soal" }
       - { kode: AMC 12, ket: "Pilihan ganda, 25 soal" }
       - { kode: AHSME, ket: "Pendahulu AMC 12, sampai 1999" }
+      - { kode: AJHSME, ket: "Pendahulu AMC 8, sampai 1998" }
       - { kode: AIME, ket: "15 soal, jawaban 000 sampai 999" }
       - { kode: USAMO, ket: "Olimpiade nasional, uraian" }
       - { kode: USAJMO, ket: "Olimpiade nasional tingkat junior" }
       - { kode: HMMT, nama: "Harvard-MIT Mathematics Tournament", ket: "Turnamen Harvard dan MIT" }
       - { kode: CMIMC, ket: "Carnegie Mellon" }
+      - { kode: SAT, ket: "Tes masuk perguruan tinggi, bagian matematika" }
   - id: negara-lain
     nama: Kontes Nasional Lain
     ket: Olimpiade nasional dari berbagai negara
     negara: ["*"]
     kontes:
-      - { kode: Singapore MO, nama: "Singapore Mathematical Olympiad", ket: "Singapura" }
-      - { kode: Philippine MO, nama: "Philippine Mathematical Olympiad", ket: "Filipina" }
+      - { kode: SMO Junior Round 1, ket: "Singapura" }
+      - { kode: SMO Junior Round 2, ket: "Singapura" }
+      - { kode: SMO Senior Round 1, ket: "Singapura" }
+      - { kode: SMO Senior Round 2, ket: "Singapura" }
+      - { kode: SMO Open Round 1, ket: "Singapura" }
+      - { kode: SMO Open Round 2, ket: "Singapura" }
+      - { kode: Philippine Mathematical Olympiad, ket: "Filipina" }
       - { kode: Vietnam MO, nama: "Vietnam Mathematical Olympiad", ket: "Vietnam" }
       - { kode: China MO, nama: "Chinese Mathematical Olympiad", ket: "Tiongkok" }
-      - { kode: Japan MO, nama: "Japan Mathematical Olympiad", ket: "Jepang" }
-      - { kode: Korea MO, nama: "Korean Mathematical Olympiad", ket: "Korea Selatan" }
+      - { kode: JMO Jepang, ket: "Jepang, penyisihan, final, dan seleksi IMO" }
+      - { kode: JJMO, ket: "Jepang, tingkat SMP" }
+      - { kode: EJU, ket: "Jepang, ujian masuk perguruan tinggi" }
+      - { kode: KMO, ket: "Korea Selatan" }
+      - { kode: OMK, ket: "Malaysia" }
+      - { kode: IMONST, ket: "Malaysia, seleksi IMO" }
+      - { kode: Gaokao, ket: "Tiongkok, ujian masuk perguruan tinggi" }
       - { kode: Hong Kong MO, nama: "Hong Kong Mathematical Olympiad", ket: "Hong Kong" }
       - { kode: India MO, nama: "Indian National Mathematical Olympiad", ket: "India" }
       - { kode: Iran MO, nama: "Iranian Mathematical Olympiad", ket: "Iran" }

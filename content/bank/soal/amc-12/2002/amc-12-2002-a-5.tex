@@ -13,15 +13,43 @@
 %   atribusi: AMC 12 2002 A
 %   asal: masuk/2026-12-25-amc-12-2002-a-k9fn/AMC_12A_2002.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: C
-% periksa:
-%   - gambar
 % asli: content/bank/masuk/2026-12-25-amc-12-2002-a-k9fn/asli/amc-12-2002-a-5.txt
 % ---
 \begin{problem}
-Each of the small circles in the figure has radius one. The innermost circle is tangent to the six circles that surround it, and each of those circles is tangent to the large circle and to its small-circle neighbors. Find the area of the shaded region.
+Setiap lingkaran kecil pada gambar berjari-jari satu. Lingkaran terdalam menyinggung enam lingkaran yang mengelilinginya, dan setiap lingkaran tersebut menyinggung lingkaran besar dan tetangga-tetangga lingkaran kecilnya. Tentukan luas daerah yang diarsir.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\filldraw[fill=gray!50] (0,0) circle (3);
+\filldraw[fill=white] (0,0) circle (1);
+\filldraw[fill=white] (0,2) circle (1);
+\filldraw[fill=white] (-1.732,1) circle (1);
+\filldraw[fill=white] (-1.732,-1) circle (1);
+\filldraw[fill=white] (0,-2) circle (1);
+\filldraw[fill=white] (1.732,-1) circle (1);
+\filldraw[fill=white] (1.732,1) circle (1);
+\end{tikzpicture}
+\end{center}
 
 \choices{$\pi$}{$1.5\pi$}{$2\pi$}{$3\pi$}{$3.5\pi$}
 \end{problem}
+
+\begin{problem-en}
+Each of the small circles in the figure has radius one. The innermost circle is tangent to the six circles that surround it, and each of those circles is tangent to the large circle and to its small-circle neighbors. Find the area of the shaded region.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\filldraw[fill=gray!50] (0,0) circle (3);
+\filldraw[fill=white] (0,0) circle (1);
+\filldraw[fill=white] (0,2) circle (1);
+\filldraw[fill=white] (-1.732,1) circle (1);
+\filldraw[fill=white] (-1.732,-1) circle (1);
+\filldraw[fill=white] (0,-2) circle (1);
+\filldraw[fill=white] (1.732,-1) circle (1);
+\filldraw[fill=white] (1.732,1) circle (1);
+\end{tikzpicture}
+\end{center}
+
+\choices{$\pi$}{$1.5\pi$}{$2\pi$}{$3\pi$}{$3.5\pi$}
+\end{problem-en}

@@ -1,0 +1,82 @@
+% ---
+% id: amc-10-2006-a-12
+% status: tinjau
+% sumber:
+%   label: AMC 10 2006 A/12
+%   kompetisi: AMC 10
+%   tahun: 2006
+%   babak: A
+%   nomor: '12'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2006_AMC_10A_Problems/Problem_12
+%   atribusi: AMC 10 2006 A
+%   asal: Archive 3.zip (AMC_10A_2006.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Rolly ingin mengikat anjingnya dengan tali sepanjang 8 kaki pada gudang persegi yang setiap sisinya 16 kaki. Gambar rancangannya ditunjukkan berikut (I: tali diikat di titik tengah sisi; II: tali diikat 4 kaki dari sudut). Manakah dari susunan ini yang memberi anjing daerah jelajah yang lebih luas, dan lebih luas berapa kaki persegi?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.28]
+\draw (0,0) -- (16,0) -- (16,-16) -- (0,-16) -- cycle;
+\draw (16,-8) -- (24,-8);
+\node[below right] at (24,-8) {Dog};
+\node at (8,-8) {I};
+\node[left] at (16,-4) {8};
+\node[left] at (16,-12) {8};
+\node[above] at (20,-8) {8};
+\node[below] at (20,-8) {Rope};
+\fill (8,-8) circle (2pt);
+\fill (16,-4) circle (2pt);
+\fill (16,-12) circle (2pt);
+\fill (20,-8) circle (2pt);
+\draw (0,-20) -- (16,-20) -- (16,-36) -- (0,-36) -- cycle;
+\draw (16,-24) -- (24,-24);
+\node at (8,-28) {II};
+\node[left] at (16,-22) {4};
+\node[above] at (20,-24) {8};
+\node[below right] at (24,-24) {Dog};
+\node[below] at (20,-24) {Rope};
+\fill (8,-28) circle (2pt);
+\fill (16,-22) circle (2pt);
+\fill (20,-24) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+\choices{$\text{I, lebih luas}\ 8\pi$}{$\text{I, lebih luas}\ 6\pi$}{$\text{II, lebih luas}\ 4\pi$}{$\text{II, lebih luas}\ 8\pi$}{$\text{II, lebih luas}\ 10\pi$}
+\end{problem}
+
+\begin{problem-en}
+Rolly wishes to secure his dog with an 8-foot rope to a square shed that is 16 feet on each side. His preliminary drawings are shown below (I: rope attached to midpoint of side; II: rope attached 4 feet from a corner). Which of these arrangements give the dog the greater area to roam, and by how many square feet?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.28]
+\draw (0,0) -- (16,0) -- (16,-16) -- (0,-16) -- cycle;
+\draw (16,-8) -- (24,-8);
+\node[below right] at (24,-8) {Dog};
+\node at (8,-8) {I};
+\node[left] at (16,-4) {8};
+\node[left] at (16,-12) {8};
+\node[above] at (20,-8) {8};
+\node[below] at (20,-8) {Rope};
+\fill (8,-8) circle (2pt);
+\fill (16,-4) circle (2pt);
+\fill (16,-12) circle (2pt);
+\fill (20,-8) circle (2pt);
+\draw (0,-20) -- (16,-20) -- (16,-36) -- (0,-36) -- cycle;
+\draw (16,-24) -- (24,-24);
+\node at (8,-28) {II};
+\node[left] at (16,-22) {4};
+\node[above] at (20,-24) {8};
+\node[below right] at (24,-24) {Dog};
+\node[below] at (20,-24) {Rope};
+\fill (8,-28) circle (2pt);
+\fill (16,-22) circle (2pt);
+\fill (20,-24) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+\choices{$\text{I, by}\ 8\pi$}{$\text{I, by}\ 6\pi$}{$\text{II, by}\ 4\pi$}{$\text{II, by}\ 8\pi$}{$\text{II, by}\ 10\pi$}
+\end{problem-en}

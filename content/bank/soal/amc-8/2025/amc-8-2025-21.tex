@@ -1,0 +1,117 @@
+% ---
+% id: amc-8-2025-21
+% status: tinjau
+% sumber:
+%   label: AMC 8 2025/21
+%   kompetisi: AMC 8
+%   tahun: 2025
+%   nomor: '21'
+%   negara: Amerika Serikat
+%   bidang: ko
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_8_Problems/Problem_21
+%   atribusi: AMC 8 2025
+%   asal: Archive 3.zip (AMC_8_2025.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: A
+% ---
+\begin{problem}
+Sekolah Konigsberg telah menetapkan tingkat 1 sampai 7 untuk pod $A$ sampai $G$, satu tingkat per pod. Sebagian pod terhubung oleh jalan setapak, seperti yang ditunjukkan pada gambar di bawah. Sekolah tersebut menyadari bahwa setiap pasang pod yang terhubung telah ditetapkan tingkat yang berbeda 1 atau lebih tingkat. (Sebagai contoh, tingkat 1 dan 2 tidak akan berada di pod-pod yang terhubung langsung oleh sebuah jalan setapak.) Berapakah jumlah tingkat yang ditetapkan untuk pod $C, E$, dan $F$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.6,line width=0.8pt]
+\draw[line width=3pt] (1.5,2) -- (2,1);
+\draw[line width=2pt,white] (1.5,2) -- (2,1);
+\draw[line width=3pt] (2,1) -- (0.5,0);
+\draw[line width=2pt,white] (2,1) -- (0.5,0);
+\draw[line width=3pt] plot[smooth] coordinates {(1.5,2) (0.5,1.5) (0.5,0)};
+\draw[line width=2pt,white] plot[smooth] coordinates {(1.5,2) (0.5,1.5) (0.5,0)};
+\draw[line width=3pt] (0.5,0) -- (2.5,0);
+\draw[line width=2pt,white] (0.5,0) -- (2.5,0);
+\draw[line width=3pt] (2.5,0) -- (4,-0.5);
+\draw[line width=2pt,white] (2.5,0) -- (4,-0.5);
+\draw[line width=3pt] plot[smooth] coordinates {(0.5,0) (2.05,-0.75) (4,-0.5)};
+\draw[line width=2pt,white] plot[smooth] coordinates {(0.5,0) (2.05,-0.75) (4,-0.5)};
+\draw[line width=3pt] (2,1) -- (4.5,1);
+\draw[line width=2pt,white] (2,1) -- (4.5,1);
+\draw[line width=3pt] (0.5,0) -- (4.5,1);
+\draw[line width=2pt,white] (0.5,0) -- (4.5,1);
+\draw[line width=3pt] plot[smooth] coordinates {(4,-0.5) (4.45,0.15) (4.5,1)};
+\draw[line width=2pt,white] plot[smooth] coordinates {(4,-0.5) (4.45,0.15) (4.5,1)};
+\draw[line width=3pt] (1.5,2) -- (4.5,1);
+\draw[line width=2pt,white] (1.5,2) -- (4.5,1);
+\draw[line width=3pt] (1.5,2) -- (3.5,2);
+\draw[line width=2pt,white] (1.5,2) -- (3.5,2);
+\draw[line width=3pt] plot[smooth] coordinates {(3.5,2) (4.2,1.7) (4.5,1)};
+\draw[line width=2pt,white] plot[smooth] coordinates {(3.5,2) (4.2,1.7) (4.5,1)};
+\filldraw[fill=white] (1.3,1.8) rectangle (1.7,2.2);
+\node at (1.5,2) {$A$};
+\filldraw[fill=white] (1.8,0.8) rectangle (2.2,1.2);
+\node at (2,1) {$B$};
+\filldraw[fill=lightgray] (0.3,-0.2) rectangle (0.7,0.2);
+\node at (0.5,0) {$C$};
+\filldraw[fill=white] (2.3,-0.2) rectangle (2.7,0.2);
+\node at (2.5,0) {$D$};
+\filldraw[fill=lightgray] (3.8,-0.7) rectangle (4.2,-0.3);
+\node at (4,-0.5) {$E$};
+\filldraw[fill=lightgray] (4.3,0.8) rectangle (4.7,1.2);
+\node at (4.5,1) {$F$};
+\filldraw[fill=white] (3.3,1.8) rectangle (3.7,2.2);
+\node at (3.5,2) {$G$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$12$}{$13$}{$14$}{$15$}{$16$}
+\end{problem}
+
+\begin{problem-en}
+The Konigsberg School has assigned grades 1 through 7 to pods $A$ through $G$, one grade per
+pod. Some of the pods are connected by walkways, as shown in the figure below. The school
+noticed that each pair of connected pods has been assigned grades differing by 1 or more grade
+levels. (For example, grades 1 and 2 will not be in pods directly connected by a walkway.) What is
+the sum of the grade levels assigned to pods $C, E$, and $F$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.6,line width=0.8pt]
+\draw[line width=3pt] (1.5,2) -- (2,1);
+\draw[line width=2pt,white] (1.5,2) -- (2,1);
+\draw[line width=3pt] (2,1) -- (0.5,0);
+\draw[line width=2pt,white] (2,1) -- (0.5,0);
+\draw[line width=3pt] plot[smooth] coordinates {(1.5,2) (0.5,1.5) (0.5,0)};
+\draw[line width=2pt,white] plot[smooth] coordinates {(1.5,2) (0.5,1.5) (0.5,0)};
+\draw[line width=3pt] (0.5,0) -- (2.5,0);
+\draw[line width=2pt,white] (0.5,0) -- (2.5,0);
+\draw[line width=3pt] (2.5,0) -- (4,-0.5);
+\draw[line width=2pt,white] (2.5,0) -- (4,-0.5);
+\draw[line width=3pt] plot[smooth] coordinates {(0.5,0) (2.05,-0.75) (4,-0.5)};
+\draw[line width=2pt,white] plot[smooth] coordinates {(0.5,0) (2.05,-0.75) (4,-0.5)};
+\draw[line width=3pt] (2,1) -- (4.5,1);
+\draw[line width=2pt,white] (2,1) -- (4.5,1);
+\draw[line width=3pt] (0.5,0) -- (4.5,1);
+\draw[line width=2pt,white] (0.5,0) -- (4.5,1);
+\draw[line width=3pt] plot[smooth] coordinates {(4,-0.5) (4.45,0.15) (4.5,1)};
+\draw[line width=2pt,white] plot[smooth] coordinates {(4,-0.5) (4.45,0.15) (4.5,1)};
+\draw[line width=3pt] (1.5,2) -- (4.5,1);
+\draw[line width=2pt,white] (1.5,2) -- (4.5,1);
+\draw[line width=3pt] (1.5,2) -- (3.5,2);
+\draw[line width=2pt,white] (1.5,2) -- (3.5,2);
+\draw[line width=3pt] plot[smooth] coordinates {(3.5,2) (4.2,1.7) (4.5,1)};
+\draw[line width=2pt,white] plot[smooth] coordinates {(3.5,2) (4.2,1.7) (4.5,1)};
+\filldraw[fill=white] (1.3,1.8) rectangle (1.7,2.2);
+\node at (1.5,2) {$A$};
+\filldraw[fill=white] (1.8,0.8) rectangle (2.2,1.2);
+\node at (2,1) {$B$};
+\filldraw[fill=lightgray] (0.3,-0.2) rectangle (0.7,0.2);
+\node at (0.5,0) {$C$};
+\filldraw[fill=white] (2.3,-0.2) rectangle (2.7,0.2);
+\node at (2.5,0) {$D$};
+\filldraw[fill=lightgray] (3.8,-0.7) rectangle (4.2,-0.3);
+\node at (4,-0.5) {$E$};
+\filldraw[fill=lightgray] (4.3,0.8) rectangle (4.7,1.2);
+\node at (4.5,1) {$F$};
+\filldraw[fill=white] (3.3,1.8) rectangle (3.7,2.2);
+\node at (3.5,2) {$G$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$12$}{$13$}{$14$}{$15$}{$16$}
+\end{problem-en}

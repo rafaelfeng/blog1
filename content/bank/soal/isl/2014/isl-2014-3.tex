@@ -12,15 +12,20 @@
 %   atribusi: ISL 2014
 %   asal: masuk/2026-12-24-isl-2014-3hvp/IMO_Shortlist_2014.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
-% jawaban: proof
 % asli: content/bank/masuk/2026-12-24-isl-2014-3hvp/asli/isl-2014-3.txt
 % ---
 \begin{problem}
+(A3) Untuk barisan $x_1, x_2, \dots, x_n$ bilangan real, kita definisikan harganya sebagai
+\begin{align*}
+\max_{1 \le i \le n} |x_1 + \dots + x_i|.
+\end{align*}
+Diberikan $n$ bilangan real, Dave dan George ingin menyusunnya menjadi barisan dengan harga rendah. Dave yang rajin memeriksa semua cara yang mungkin dan menemukan harga minimum yang mungkin $D$. George yang serakah, di sisi lain, memilih $x_1$ sehingga $|x_1|$ sekecil mungkin; di antara bilangan-bilangan yang tersisa, ia memilih $x_2$ sehingga $|x_1 + x_2|$ sekecil mungkin, dan seterusnya. Jadi, pada langkah ke-$i$ ia memilih $x_i$ di antara bilangan-bilangan yang tersisa untuk meminimalkan nilai dari $|x_1 + x_2 + \dots + x_i|$. Pada setiap langkah, jika beberapa bilangan memberikan nilai yang sama, George memilih satu secara acak. Terakhir ia memperoleh barisan dengan harga $G$. Tentukan konstanta $c$ terkecil yang mungkin sehingga untuk setiap bilangan asli $n$, untuk setiap kumpulan $n$ bilangan real, dan untuk setiap barisan yang mungkin diperoleh George, nilai-nilai yang dihasilkan memenuhi ketaksamaan $G \le cD$.
+\end{problem}
+
+\begin{problem-en}
 (A3) For a sequence $x_1, x_2, \dots, x_n$ of real numbers, we define its price as
 \begin{align*}
 \max_{1 \le i \le n} |x_1 + \dots + x_i|.
 \end{align*}
 Given $n$ real numbers, Dave and George want to arrange them into a sequence with a low price. Diligent Dave checks all possible ways and finds the minimum possible price $D$. Greedy George, on the other hand, chooses $x_1$ such that $|x_1|$ is as small as possible; among the remaining numbers, he chooses $x_2$ such that $|x_1 + x_2|$ is as small as possible, and so on. Thus, in the $i$th step he chooses $x_i$ among the remaining numbers so as to minimise the value of $|x_1 + x_2 + \dots + x_i|$. In each step, if several numbers provide the same value, George chooses one at random. Finally he gets a sequence with price $G$. Find the least possible constant $c$ such that for every positive integer $n$, for every collection of $n$ real numbers, and for every possible sequence that George might obtain, the resulting values satisfy the inequality $G \le cD$.
-\end{problem}
+\end{problem-en}

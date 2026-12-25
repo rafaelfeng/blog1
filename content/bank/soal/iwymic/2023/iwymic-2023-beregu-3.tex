@@ -7,7 +7,7 @@
 %   tahun: 2023
 %   peserta: beregu
 %   nomor: '3'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2023
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2023-beregu-rnef/tempel.tex
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2023-beregu-rnef/asli/iwymic-2023-beregu-3.txt
 % ---
 \begin{problem}
-The convex quadrilateral $ABCD$ has $\angle CAD = 40^\circ$, $\angle BAC = 50^\circ$, $\angle CBD = 20^\circ$ and $\angle CDB = 25^\circ$, as shown in the diagram below. If $O$ is the intersection of $AC$ and $BD$, what is the measure, in degrees, of $\angle AOB$?
+Segiempat cembung $ABCD$ memiliki $\angle CAD=40^\circ$, $\angle BAC=50^\circ$, $\angle CBD=20^\circ$, dan $\angle CDB=25^\circ$, seperti ditunjukkan pada gambar di bawah ini. Jika $O$ adalah perpotongan antara $AC$ dan $BD$, berapakah besar, dalam derajat, dari $\angle AOB$?
+
 \begin{center}
 \begin{tikzpicture}[scale=1.2]
  \coordinate (A) at (2.5,2.5);
@@ -33,3 +34,23 @@ The convex quadrilateral $ABCD$ has $\angle CAD = 40^\circ$, $\angle BAC = 50^\c
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+The convex quadrilateral $ABCD$ has $\angle CAD = 40^\circ$, $\angle BAC = 50^\circ$, $\angle CBD = 20^\circ$ and $\angle CDB = 25^\circ$, as shown in the diagram below. If $O$ is the intersection of $AC$ and $BD$, what is the measure, in degrees, of $\angle AOB$?
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+ \coordinate (A) at (2.5,2.5);
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (2.808,-1.022);
+ \coordinate (D) at (5,0);
+ \coordinate (O) at (2.719,0);
+ \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw[thick] (A) -- (C) (B) -- (D);
+ \pic[draw, angle radius=0.5cm, angle eccentricity=1.6, "\small$50^\circ$"] {angle=B--A--C};
+ \pic[draw, angle radius=0.6cm, angle eccentricity=1.55, "\small$40^\circ$"] {angle=C--A--D};
+ \pic[draw, angle radius=0.9cm, angle eccentricity=1.4, "\small$20^\circ$"] {angle=C--B--D};
+ \pic[draw, angle radius=0.8cm, angle eccentricity=1.4, "\small$25^\circ$"] {angle=B--D--C};
+ \foreach \p/\a in {A/above, B/left, C/below, D/right, O/above right} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

@@ -7,7 +7,7 @@
 %   tahun: 2012
 %   peserta: beregu
 %   nomor: '3'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2012
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2012-beregu-3wse/gemini-code-1797810025237.txt
@@ -15,7 +15,7 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2012-beregu-3wse/asli/iwymic-2012-beregu-3.txt
 % ---
 \begin{problem}
-In the diagram below, the numbers $1, 2, 3, 4, 5, 6, 7, 8$ and $9$ are placed one inside each hexagon, so that the sum of the numbers inside the four hexagons on each of the three sides of the triangle is $19$. If you are allowed to rearrange the numbers but still have the same sum on each side, what is the smallest possible sum and what is the largest possible sum?
+Pada gambar di bawah ini, bilangan 1, 2, 3, 4, 5, 6, 7, 8, dan 9 ditempatkan masing-masing satu di dalam setiap segienam, sehingga jumlah bilangan di dalam empat segienam pada masing-masing dari tiga sisi segitiga adalah 19. Jika Anda diperbolehkan menyusun ulang bilangan-bilangan tersebut tetapi tetap memiliki jumlah yang sama pada setiap sisi, berapakah jumlah terkecil yang mungkin dan berapakah jumlah terbesar yang mungkin?
 
 \begin{tikzpicture}[scale=1.0, thick]
 \def\R{0.6} % hexagon circumradius
@@ -34,3 +34,24 @@ In the diagram below, the numbers $1, 2, 3, 4, 5, 6, 7, 8$ and $9$ are placed on
 }
 \end{tikzpicture}
 \end{problem}
+
+\begin{problem-en}
+In the diagram below, the numbers $1, 2, 3, 4, 5, 6, 7, 8$ and $9$ are placed one inside each hexagon, so that the sum of the numbers inside the four hexagons on each of the three sides of the triangle is $19$. If you are allowed to rearrange the numbers but still have the same sum on each side, what is the smallest possible sum and what is the largest possible sum?
+
+\begin{tikzpicture}[scale=1.0, thick]
+\def\R{0.6} % hexagon circumradius
+\pgfmathsetmacro{\h}{\R*0.8660254} % vertical half-height (R*sqrt(3)/2)
+\pgfmathsetmacro{\w}{\R*0.5}      % horizontal half-width of top/bottom edge
+
+\foreach \x/\y/\v in {
+0/3.118/4,
+-0.6/2.078/5,  0.6/2.078/6,
+-1.2/1.039/9,  1.2/1.039/2,
+-1.8/0/1, -0.6/0/3, 0.6/0/8, 1.8/0/7
+}{
+\draw (\x+\R,\y) -- (\x+\w,\y+\h) -- (\x-\w,\y+\h) --
+(\x-\R,\y) -- (\x-\w,\y-\h) -- (\x+\w,\y-\h) -- cycle;
+\node at (\x,\y) {\large $\v$};
+}
+\end{tikzpicture}
+\end{problem-en}

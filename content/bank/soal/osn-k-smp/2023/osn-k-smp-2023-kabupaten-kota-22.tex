@@ -1,0 +1,44 @@
+% ---
+% id: osn-k-smp-2023-kabupaten-kota-22
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2023 Kabupaten/Kota/22
+%   kompetisi: OSN-K SMP
+%   tahun: 2023
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '22'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN-K SMP 2023
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2023.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Segitiga ABC siku-siku di A dan ADEC adalah persegi panjang. Titik H terletak pada DE dan lingkaran dengan pusat H menyinggung ketiga sisi segitiga ABC.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.3]
+\coordinate (A) at (0,0); \coordinate (B) at (9,0); \coordinate (C) at (0,12);
+\coordinate (D) at (3,0); \coordinate (E) at (3,12);
+\coordinate (F) at (3,8); \coordinate (G) at (3,6); \coordinate (H) at (3,3);
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw[thick] (A)--(D) (D)--(E) (E)--(C);
+\draw[thick] (H) circle (3);
+\foreach \p in {A,B,C,D,E,F,G,H} \fill (\p) circle (4pt);
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[above left] at (C) {$C$};
+\node[below] at (D) {$D$};
+\node[above right] at (E) {$E$};
+\node[right] at (F) {$F$};
+\node[above left] at (G) {$G$};
+\node[right] at (H) {$H$};
+\end{tikzpicture}
+\end{center}
+
+Jika $FG = 2$ cm dan $EF = 4$ cm, maka luas daerah segitiga ABC adalah \dots $\text{cm}^2$.
+
+\choices{8}{27}{54}{108}
+\end{problem}

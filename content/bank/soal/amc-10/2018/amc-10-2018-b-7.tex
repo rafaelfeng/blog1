@@ -1,0 +1,50 @@
+% ---
+% id: amc-10-2018-b-7
+% status: tinjau
+% sumber:
+%   label: AMC 10 2018 B/7
+%   kompetisi: AMC 10
+%   tahun: 2018
+%   babak: B
+%   nomor: '7'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_10B_Problems/Problem_7
+%   atribusi: AMC 10 2018 B
+%   asal: Archive 3.zip (AMC_10B_2018.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: D
+% ---
+\begin{problem}
+Pada gambar di bawah ini, $N$ setengah lingkaran yang kongruen digambar sepanjang sebuah diameter setengah lingkaran besar, dengan diameter-diameternya menutupi diameter setengah lingkaran besar tanpa tumpang tindih. Misalkan $A$ adalah gabungan luas setengah-setengah lingkaran kecil dan $B$ adalah luas daerah di dalam setengah lingkaran besar tetapi di luar setengah-setengah lingkaran kecil. Perbandingan $A:B$ adalah $1:18$. Berapakah $N$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\draw (0,0) -- (18,0);
+\draw (0,0) arc (180:0:9);
+\foreach \c in {1,3,5,7,11,13,15,17} {
+ \filldraw[fill=gray!20,draw=black] ({\c-1},0) arc (180:0:1) -- cycle;
+}
+\node at (9,0.5) {...};
+\end{tikzpicture}
+\end{center}
+
+\choices{$16$}{$17$}{$18$}{$19$}{$36$}
+\end{problem}
+
+\begin{problem-en}
+In the figure below, $N$ congruent semicircles are drawn along a diameter of a large semicircle, with their diameters covering the diameter of the large semicircle with no overlap. Let $A$ be the combined area of the small semicircles and $B$ be the area of the region inside the large semicircle but outside the small semicircles. The ratio $A:B$ is $1:18$. What is $N$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\draw (0,0) -- (18,0);
+\draw (0,0) arc (180:0:9);
+\foreach \c in {1,3,5,7,11,13,15,17} {
+ \filldraw[fill=gray!20,draw=black] ({\c-1},0) arc (180:0:1) -- cycle;
+}
+\node at (9,0.5) {...};
+\end{tikzpicture}
+\end{center}
+
+\choices{$16$}{$17$}{$18$}{$19$}{$36$}
+\end{problem-en}

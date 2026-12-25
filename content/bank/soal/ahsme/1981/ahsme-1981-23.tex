@@ -38,3 +38,27 @@ $\triangle ABC$ sama sisi terletak dalam lingkaran. Lingkaran kedua menyinggung 
 
 \choices{$6$}{$6\sqrt{3}$}{$8$}{$8\sqrt{3}$}{$9$}
 \end{problem}
+
+\begin{problem-en}
+Equilateral $\triangle ABC$ is inscribed in a circle. A second circle is tangent internally to the circumcircle at $T$ and tangent to sides $AB$ and $AC$ at points $P$ and $Q$. If side $BC$ has length $12$, then segment $PQ$ has length
+
+\begin{center}
+\begin{tikzpicture}[scale=4]
+\coordinate (B) at (0,0); \coordinate (A) at (0.5,0.866); \coordinate (C) at (1,0);
+\coordinate (O) at (0.5,0.2887);
+\coordinate (P) at (0.1667,0.2887); \coordinate (Q) at (0.8333,0.2887);
+\draw[line width=0.8pt] (A)--(B)--(C)--cycle;
+\draw[line width=0.8pt] (O) circle (0.5774);
+\draw[line width=0.8pt] (P)--(Q);
+\draw[line width=0.8pt] (0.5,0.09) circle (0.385);
+\node at (A) [above] {$A$};
+\node at (B) [below left] {$B$};
+\node at (C) [below right] {$C$};
+\node at (P) [above left] {$P$};
+\node at (Q) [above right] {$Q$};
+\node at (0.5,-0.3) [below] {$T$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$6$}{$6\sqrt{3}$}{$8$}{$8\sqrt{3}$}{$9$}
+\end{problem-en}

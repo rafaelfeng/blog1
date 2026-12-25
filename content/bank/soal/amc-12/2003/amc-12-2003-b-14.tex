@@ -13,15 +13,67 @@
 %   atribusi: AMC 12 2003 B
 %   asal: masuk/2026-12-25-amc-12-2003-b-zpf1/AMC_12B_2003.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: D
-% periksa:
-%   - gambar
 % asli: content/bank/masuk/2026-12-25-amc-12-2003-b-zpf1/asli/amc-12-2003-b-14.txt
 % ---
 \begin{problem}
-In rectangle $ABCD, AB=5$ and $BC=3$. Points $F$ and $G$ are on $\overline{CD}$ so that $DF=1$ and $GC=2$. Lines $AF$ and $BG$ intersect at $E$. Find the area of $\triangle AEB$.
+Pada persegipanjang $ABCD, AB=5$ dan $BC=3$. Titik-titik $F$ dan $G$ terletak pada $\overline{CD}$ sehingga $DF=1$ dan $GC=2$. Garis-garis $AF$ dan $BG$ berpotongan di $E$. Tentukan luas $\triangle AEB$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6, font=\small]
+\coordinate (A) at (0,0);
+\coordinate (B) at (5,0);
+\coordinate (C) at (5,3);
+\coordinate (D) at (0,3);
+\coordinate (F) at (1,3);
+\coordinate (G) at (3,3);
+\coordinate (E) at (1.6667,5);
+\draw (A) -- (B) -- (C) -- (D) -- (A) -- (E) -- (B);
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[above right] at (C) {$C$};
+\node[above left] at (D) {$D$};
+\node[above] at (E) {$E$};
+\node[below right] at (F) {$F$};
+\node[below left] at (G) {$G$};
+\node[above] at (0.5,3) {1};
+\node[above] at (4,3) {2};
+\node[right] at (5,1.5) {3};
+\node[left] at (0,1.5) {3};
+\node[below] at (2.5,0) {5};
+\end{tikzpicture}
+\end{center}
 
 \choices{$10$}{$\frac{21}{2}$}{$12$}{$\frac{25}{2}$}{$15$}
 \end{problem}
+
+\begin{problem-en}
+In rectangle $ABCD, AB=5$ and $BC=3$. Points $F$ and $G$ are on $\overline{CD}$ so that $DF=1$ and $GC=2$. Lines $AF$ and $BG$ intersect at $E$. Find the area of $\triangle AEB$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6, font=\small]
+\coordinate (A) at (0,0);
+\coordinate (B) at (5,0);
+\coordinate (C) at (5,3);
+\coordinate (D) at (0,3);
+\coordinate (F) at (1,3);
+\coordinate (G) at (3,3);
+\coordinate (E) at (1.6667,5);
+\draw (A) -- (B) -- (C) -- (D) -- (A) -- (E) -- (B);
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[above right] at (C) {$C$};
+\node[above left] at (D) {$D$};
+\node[above] at (E) {$E$};
+\node[below right] at (F) {$F$};
+\node[below left] at (G) {$G$};
+\node[above] at (0.5,3) {1};
+\node[above] at (4,3) {2};
+\node[right] at (5,1.5) {3};
+\node[left] at (0,1.5) {3};
+\node[below] at (2.5,0) {5};
+\end{tikzpicture}
+\end{center}
+
+\choices{$10$}{$\frac{21}{2}$}{$12$}{$\frac{25}{2}$}{$15$}
+\end{problem-en}

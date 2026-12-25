@@ -14,10 +14,15 @@
 %   asal: masuk/2026-12-25-osn-smp-2005-nasional-hkwt/Soal_OSN_tingkat_Nasional_Matematika_SMP_2005.txt
 %   ditambahkan: '2026-12-25'
 % jawaban: Ya, berlaku
-% periksa:
-%   - gambar
 % asli: content/bank/masuk/2026-12-25-osn-smp-2005-nasional-hkwt/asli/osn-smp-2005-nasional-5.txt
 % ---
 \begin{problem}
 Diketahui gambar berikut. ABCD adalah persegi, dan E adalah titik sebarang di luar persegi ABCD. Selidiki apakah berlaku hubungan $AE^{2}+CE^{2}=BE^{2}+DE^{2}$ pada gambar di bawah!
+
+\begin{center}
+\begin{tikzpicture}[]
+\draw (0,0) node[below left] {$A$} -- (2.6,0) node[below right] {$B$} -- (2.6,2.6) node[above right] {$C$} -- (0,2.6) node[above left] {$D$} -- cycle;
+\foreach \p in {(0,0),(2.6,0),(2.6,2.6),(0,2.6)} \draw (4.4,1) -- \p;\node[right] at (4.4,1) {$E$};
+\end{tikzpicture}
+\end{center}
 \end{problem}

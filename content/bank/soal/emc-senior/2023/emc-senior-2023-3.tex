@@ -12,13 +12,17 @@
 %   atribusi: EMC Senior 2023
 %   asal: masuk/2026-12-24-emc-senior-2023-agb5/European_Mathematical_Cup_2023_Senior_Category.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: 2^{n-2}
 % asli: content/bank/masuk/2026-12-24-emc-senior-2023-agb5/asli/emc-senior-2023-3.txt
 % ---
 \begin{problem}
+Misalkan $n$ suatu bilangan asli. Misalkan $B_n$ himpunan semua string biner dengan panjang $n$. Untuk string biner $s_1s_2\dots s_n$, kita definisikan pilinannya dengan cara berikut. Pertama, kita hitung ada berapa blok digit berurutan di dalamnya. Nyatakan bilangan ini dengan $b$. Kemudian, kita ganti $s_b$ dengan $1 - s_b$. String $a$ disebut turunan dari $b$ jika $a$ dapat diperoleh dari $b$ melalui pilinan yang berhingga banyaknya. Himpunan bagian dari $B_n$ disebut terpisah jika tidak ada dua anggotanya yang memiliki turunan yang sama. Tentukan kardinalitas terbesar yang mungkin dari himpunan bagian $B_n$ yang terpisah.
+
+Catatan: Berikut adalah contoh pilinan: $10110 \to 10100$ karena $1|0|11|0$ memiliki $4$ blok digit berurutan.
+\end{problem}
+
+\begin{problem-en}
 Let $n$ be a positive integer. Let $B_n$ be the set of all binary strings of length $n$. For a binary string $s_1s_2\dots s_n$, we define its twist in the following way. First, we count how many blocks of consecutive digits it has. Denote this number by $b$. Then, we replace $s_b$ with $1 - s_b$. A string $a$ is said to be a descendant of $b$ if $a$ can be obtained from $b$ through a finite number of twists. A subset of $B_n$ is called divided if no two of its members have a common descendant. Find the largest possible cardinality of a divided subset of $B_n$.
 
 Remark: Here is an example of a twist: $10110 \to 10100$ because $1|0|11|0$ has $4$ blocks of consecutive digits.
-\end{problem}
+\end{problem-en}

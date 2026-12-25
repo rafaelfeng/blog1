@@ -1,0 +1,43 @@
+% ---
+% id: amc-8-2025-15
+% status: tinjau
+% sumber:
+%   label: AMC 8 2025/15
+%   kompetisi: AMC 8
+%   tahun: 2025
+%   nomor: '15'
+%   negara: Amerika Serikat
+%   bidang: ko
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_8_Problems/Problem_15
+%   atribusi: AMC 8 2025
+%   asal: Archive 3.zip (AMC_8_2025.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Kei menggambar sebuah kisi $6$-kali-$6$. Ia mewarnai $13$ persegi satuan dengan warna perak dan persegi-persegi sisanya dengan warna emas. Kei kemudian melipat kisi tersebut menjadi dua secara tegak, membentuk pasangan-pasangan persegi satuan yang bertumpuk. Misalkan $m$ dan $M$ berturut-turut sama dengan banyaknya pasangan emas-pada-emas terkecil dan terbesar yang mungkin. Berapakah nilai $m+M$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7,line width=0.8pt]
+\foreach \i in {0,...,6} \draw (0,\i) -- (6,\i);
+\foreach \i in {0,1,2,4,5,6} \draw (\i,0) -- (\i,6);
+\draw[dashed] (3,-1) -- (3,7);
+\end{tikzpicture}
+\end{center}
+
+\choices{$12$}{$14$}{$16$}{$18$}{$20$}
+\end{problem}
+
+\begin{problem-en}
+Kei draws a $6$-by-$6$ grid. He colors $13$ of the unit squares silver and the remaining squares gold. Kei then folds the grid in half vertically, forming pairs of overlapping unit squares. Let $m$ and $M$ equal the least and greatest possible number of gold-on-gold pairs, respectively. What is the value of $m+M$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7,line width=0.8pt]
+\foreach \i in {0,...,6} \draw (0,\i) -- (6,\i);
+\foreach \i in {0,1,2,4,5,6} \draw (\i,0) -- (\i,6);
+\draw[dashed] (3,-1) -- (3,7);
+\end{tikzpicture}
+\end{center}
+
+\choices{$12$}{$14$}{$16$}{$18$}{$20$}
+\end{problem-en}

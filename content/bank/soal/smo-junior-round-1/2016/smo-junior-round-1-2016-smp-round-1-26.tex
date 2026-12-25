@@ -13,13 +13,11 @@
 %   atribusi: SMO Junior Round 1 2016 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2016-smp-round-1-2j7k/SMO_2016_Junior_Section_(First_Round).txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '125'
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2016-smp-round-1-2j7k/asli/smo-junior-round-1-2016-smp-round-1-26.txt
 % ---
 \begin{problem}
-The diagram shows a series of inscribed squares. The area of the largest outer square $ABCD$ is 512. The first inner square is $A_1B_1C_1D_1$ where $AA_1 = \frac{1}{4}AB$, $BB_1 = \frac{1}{4}BC$, $CC_1 = \frac{1}{4}CD$ and $DD_1 = \frac{1}{4}DA$. The second inner square is $A_2B_2C_2D_2$ where $A_1A_2 = \frac{1}{4}A_1B_1$, $B_1B_2 = \frac{1}{4}B_1C_1$ and so on. The third inner square which is the smallest in the diagram is formed in a similar way. Find the area of the smallest square.
+Diagram menunjukkan serangkaian persegi di dalam persegi. Luas persegi terluar terbesar $ABCD$ adalah 512. Persegi dalam pertama adalah $A_1B_1C_1D_1$ dengan $AA_1 = \frac{1}{4}AB$, $BB_1 = \frac{1}{4}BC$, $CC_1 = \frac{1}{4}CD$ dan $DD_1 = \frac{1}{4}DA$. Persegi dalam kedua adalah $A_2B_2C_2D_2$ dengan $A_1A_2 = \frac{1}{4}A_1B_1$, $B_1B_2 = \frac{1}{4}B_1C_1$ dan seterusnya. Persegi dalam ketiga yang merupakan yang terkecil pada diagram dibentuk dengan cara serupa. Tentukan luas persegi terkecil.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.1]
@@ -46,3 +44,32 @@ The diagram shows a series of inscribed squares. The area of the largest outer s
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+The diagram shows a series of inscribed squares. The area of the largest outer square $ABCD$ is 512. The first inner square is $A_1B_1C_1D_1$ where $AA_1 = \frac{1}{4}AB$, $BB_1 = \frac{1}{4}BC$, $CC_1 = \frac{1}{4}CD$ and $DD_1 = \frac{1}{4}DA$. The second inner square is $A_2B_2C_2D_2$ where $A_1A_2 = \frac{1}{4}A_1B_1$, $B_1B_2 = \frac{1}{4}B_1C_1$ and so on. The third inner square which is the smallest in the diagram is formed in a similar way. Find the area of the smallest square.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[thick] (0,0) -- (4,0) -- (4,4) -- (0,4) -- cycle;
+\draw[thick] (3,4) -- (0,3) -- (1,0) -- (4,1) -- cycle;
+\draw[thick] (2.25,3.75) -- (0.25,2.25) -- (1.75,0.25) -- (3.75,1.75) -- cycle;
+\draw[thick] (1.75,3.375) -- (0.625,1.75) -- (2.25,0.625) -- (3.375,2.25) -- cycle;
+\node[above left] at (0,4) {$B$};
+\node[above right] at (4,4) {$A$};
+\node[below left] at (0,0) {$C$};
+\node[below right] at (4,0) {$D$};
+\node[above] at (3,4) {\scriptsize $A_1$};
+\node[left] at (0,3) {\scriptsize $B_1$};
+\node[below] at (1,0) {\scriptsize $C_1$};
+\node[right] at (4,1) {\scriptsize $D_1$};
+\node[above right] at (2.25,3.75) {\scriptsize $A_2$};
+\node[left] at (0.25,2.25) {\scriptsize $B_2$};
+\node[below right] at (1.75,0.25) {\scriptsize $C_2$};
+\node[right] at (3.75,1.75) {\scriptsize $D_2$};
+\node[above] at (1.75,3.375) {\scriptsize $A_3$};
+\node[left] at (0.625,1.75) {\scriptsize $B_3$};
+\node[below] at (2.25,0.625) {\scriptsize $C_3$};
+\node[right] at (3.375,2.25) {\scriptsize $D_3$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

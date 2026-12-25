@@ -30,3 +30,19 @@ Lima titik pada lingkaran dinomori 1,2,3,4, dan 5 dalam urutan searah jarum jam.
 
 \choices{$1$}{$2$}{$3$}{$4$}{$5$}
 \end{problem}
+
+\begin{problem-en}
+Five points on a circle are numbered 1,2,3,4, and 5 in clockwise order. A bug jumps in a clockwise direction from one point to another around the circle; if it is on an odd-numbered point, it moves one point, and if it is on an even-numbered point, it moves two points. If the bug begins on point 5, after 1995 jumps it will be on point
+
+\begin{center}
+\begin{tikzpicture}[scale=1.6]
+\draw[line width=0.7pt] (0,0) circle (1);
+\foreach \a/\n in {90/1,18/2,-54/3,-126/4,162/5} {
+ \fill (\a:1) circle (2pt);
+ \node at (\a:1.45) {$\n$};
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$1$}{$2$}{$3$}{$4$}{$5$}
+\end{problem-en}

@@ -13,13 +13,11 @@
 %   atribusi: SMO Junior Round 1 2009 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2009-smp-round-1-lc0t/SMO_2009_Junior_Section_Round_1.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '26'
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2009-smp-round-1-lc0t/asli/smo-junior-round-1-2009-smp-round-1-22.txt
 % ---
 \begin{problem}
-The diagram below shows a rectangle $ABLJ$, where the area of $ACD$, $BCEF$, $DEIJ$ and $FGH$ are $22$ cm$^2$, $500$ cm$^2$, $482$ cm$^2$ and $22$ cm$^2$ respectively. Find the area of $HIK$ in cm$^2$.
+Diagram di bawah menunjukkan persegi panjang $ABLJ$, dengan luas $ACD$, $BCEF$, $DEIJ$ dan $FGH$ berturut-turut $22$ cm$^2$, $500$ cm$^2$, $482$ cm$^2$ dan $22$ cm$^2$. Tentukan luas $HIK$ dalam cm$^2$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
@@ -52,3 +50,38 @@ The diagram below shows a rectangle $ABLJ$, where the area of $ACD$, $BCEF$, $DE
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+The diagram below shows a rectangle $ABLJ$, where the area of $ACD$, $BCEF$, $DEIJ$ and $FGH$ are $22$ cm$^2$, $500$ cm$^2$, $482$ cm$^2$ and $22$ cm$^2$ respectively. Find the area of $HIK$ in cm$^2$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\tkzDefPoint(0,7){A}
+\tkzDefPoint(10,7){B}
+\tkzDefPoint(10,0){L}
+\tkzDefPoint(0,0){J}
+\tkzDefPoint(0,5.2){D}
+\tkzDefPoint(10,2.2){G}
+\tkzDefPoint(6.3,0){K}
+\tkzInterLL(A,K)(B,D) \tkzGetPoint{C}
+\tkzInterLL(A,K)(D,G) \tkzGetPoint{E}
+\tkzInterLL(D,G)(B,K) \tkzGetPoint{F}
+\tkzInterLL(B,K)(J,G) \tkzGetPoint{H}
+\tkzInterLL(A,K)(J,G) \tkzGetPoint{I}
+\tkzDrawPolygon(A,B,L,J)
+\tkzDrawSegments(A,K B,D D,G B,K J,G)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](L){$L$}
+\tkzLabelPoint[below left](J){$J$}
+\tkzLabelPoint[left](D){$D$}
+\tkzLabelPoint[right](G){$G$}
+\tkzLabelPoint[below](K){$K$}
+\tkzLabelPoint[above](C){$C$}
+\tkzLabelPoint[left](E){$E$}
+\tkzLabelPoint[above](F){$F$}
+\tkzLabelPoint[right](H){$H$}
+\tkzLabelPoint[below](I){$I$}
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

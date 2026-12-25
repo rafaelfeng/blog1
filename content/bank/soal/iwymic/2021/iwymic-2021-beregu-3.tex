@@ -7,7 +7,7 @@
 %   tahun: 2021
 %   peserta: beregu
 %   nomor: '3'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2021
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2021-beregu-yib3/tempel.tex
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2021-beregu-yib3/asli/iwymic-2021-beregu-3.txt
 % ---
 \begin{problem}
-Let $ABC$ be a triangle and $O$ be a point in its interior such that $\angle ABO = \angle CAO$, $\angle BAO = \angle BCO$ and $\angle BOC = 90^\circ$ as shown in the diagram below. If $AC = 2\text{ cm}$, then find the length, in cm, of $OC$.
+Misalkan $ABC$ adalah segitiga dan $O$ adalah titik di dalamnya sehingga $\angle ABO=\angle CAO$, $\angle BAO=\angle BCO$, dan $\angle BOC=90^\circ$, seperti ditunjukkan pada gambar di bawah ini. Jika $AC=2\text{ cm}$, maka tentukan panjang, dalam cm, dari $OC$.
+
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
  \coordinate (A) at (0,0);
@@ -29,3 +30,19 @@ Let $ABC$ be a triangle and $O$ be a point in its interior such that $\angle ABO
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+Let $ABC$ be a triangle and $O$ be a point in its interior such that $\angle ABO = \angle CAO$, $\angle BAO = \angle BCO$ and $\angle BOC = 90^\circ$ as shown in the diagram below. If $AC = 2\text{ cm}$, then find the length, in cm, of $OC$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+ \coordinate (A) at (0,0);
+ \coordinate (C) at (5,0);
+ \coordinate (B) at (1.964,3.143);
+ \coordinate (O) at (1.518,0.613);
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (A) -- (O) (B) -- (O) (C) -- (O);
+ \pic[draw, angle radius=0.25cm] {right angle=C--O--B};
+ \foreach \p/\a in {A/below left, B/above, C/below right, O/below} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

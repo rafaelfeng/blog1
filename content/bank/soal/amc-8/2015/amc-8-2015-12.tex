@@ -11,11 +11,42 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2015-cmd8/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2015-cmd8/asli/amc-8-2015-12.txt
 % ---
 \begin{problem}
+Berapa banyak pasangan rusuk sejajar, seperti $\overline{AB},$ dan $\overline{GH},$ atau $\overline{EH},$ dan $\overline{FG},$ yang dimiliki sebuah kubus? Rusuk-rusuk sejajar yang berulang tidak dihitung dalam jawaban akhir.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+ \coordinate (D) at (0,0);
+ \coordinate (C) at (2,0);
+ \coordinate (H) at (0.8,0.5);
+ \coordinate (G) at (2.8,0.5);
+ \coordinate (A) at (0,2);
+ \coordinate (B) at (2,2);
+ \coordinate (E) at (0.8,2.5);
+ \coordinate (F) at (2.8,2.5);
+ \draw[thick] (D)--(C)--(G)--(H)--cycle;
+ \draw[thick] (A)--(B)--(F)--(E)--cycle;
+ \draw[thick] (D)--(A);
+ \draw[thick] (C)--(B);
+ \draw[thick] (G)--(F);
+ \draw[thick] (H)--(E);
+ \fill (D) circle (1.6pt) node[below] {$D$};
+ \fill (C) circle (1.6pt) node[below] {$C$};
+ \fill (H) circle (1.6pt) node[below] {$H$};
+ \fill (G) circle (1.6pt) node[below] {$G$};
+ \fill (A) circle (1.6pt) node[above] {$A$};
+ \fill (B) circle (1.6pt) node[above] {$B$};
+ \fill (E) circle (1.6pt) node[above] {$E$};
+ \fill (F) circle (1.6pt) node[above] {$F$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$6$}{$12$}{$18$}{$24$}{$36$}
+\end{problem}
+
+\begin{problem-en}
 How many pairs of parallel edges, such as $\overline{AB}$ and $\overline{GH}$ or $\overline{EH}$ and $\overline{FG}$, does a cube have?
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -44,4 +75,4 @@ How many pairs of parallel edges, such as $\overline{AB}$ and $\overline{GH}$ or
 \end{tikzpicture}
 \end{center}
 \choices{$6$}{$12$}{$18$}{$24$}{$36$}
-\end{problem}
+\end{problem-en}

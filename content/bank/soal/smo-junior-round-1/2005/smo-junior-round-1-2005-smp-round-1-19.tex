@@ -13,15 +13,11 @@
 %   atribusi: SMO Junior Round 1 2005 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2005-smp-round-1-9gl0/SMO_2005_Junior_Section.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '20'
-% periksa:
-%   - pilihan
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2005-smp-round-1-9gl0/asli/smo-junior-round-1-2005-smp-round-1-19.txt
 % ---
 \begin{problem}
-The diagram shows a segment of a circle such that $CD$ is perpendicular bisector of the chord $AB$. Given that $AB = 16$ and $CD = 4$, find the diameter of the circle.
+Diagram menunjukkan sebuah tembereng lingkaran sedemikian sehingga $CD$ adalah garis sumbu dari tali busur $AB$. Diketahui $AB = 16$ dan $CD = 4$, tentukan diameter lingkaran tersebut.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -39,3 +35,23 @@ The diagram shows a segment of a circle such that $CD$ is perpendicular bisector
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+The diagram shows a segment of a circle such that $CD$ is perpendicular bisector of the chord $AB$. Given that $AB = 16$ and $CD = 4$, find the diameter of the circle.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (A) at (-2.4,0);
+\coordinate (B) at (2.4,0);
+\coordinate (C) at (0,0);
+\coordinate (D) at (0,1.2);
+\draw (A) -- (B);
+\draw (C) -- (D);
+\draw (A) .. controls (-1.2,1.5) and (1.2,1.5) .. (B);
+\node[below left] at (A) {A};
+\node[below right] at (B) {B};
+\node[below] at (C) {C};
+\node[above] at (D) {D};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

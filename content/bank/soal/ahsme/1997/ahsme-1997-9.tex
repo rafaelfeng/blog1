@@ -32,3 +32,21 @@ Pada gambar, $ABCD$ adalah persegi $2 \times 2$, $E$ adalah titik tengah $\overl
 
 \choices{$2$}{$3-\frac{\sqrt{3}}{2}$}{$\frac{11}{5}$}{$\sqrt{5}$}{$\frac{9}{4}$}
 \end{problem}
+
+\begin{problem-en}
+In the figure, $ABCD$ is a $2 \times 2$ square, $E$ is the midpoint of $\overline{AD}$, and $F$ is on $\overline{BE}$. If $\overline{CF}$ is perpendicular to $\overline{BE}$, then the area of quadrilateral $CDEF$ is
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\foreach \p in {(0,2),(0,0),(2,0),(2,2),(1,2),(0.4,0.8)} { \fill \p circle (2pt); }
+\node[above] at (0,2) {$A$}; \node[below] at (0,0) {$B$}; \node[below] at (2,0) {$C$};
+\node[above] at (2,2) {$D$}; \node[above] at (1,2) {$E$}; \node[above left] at (0.4,0.8) {$F$};
+\draw[thick] (0,2)--(0,0)--(2,0)--(2,2)--cycle;
+\draw[thick] (0,0)--(1,2);
+\draw[thick] (2,0)--(0.4,0.8);
+\draw[thick] (0.333,0.666)--(0.467,0.599)--(0.534,0.733);
+\end{tikzpicture}
+\end{center}
+
+\choices{$2$}{$3-\frac{\sqrt{3}}{2}$}{$\frac{11}{5}$}{$\sqrt{5}$}{$\frac{9}{4}$}
+\end{problem-en}

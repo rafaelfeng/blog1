@@ -1,0 +1,44 @@
+% ---
+% id: aime-2008-ii-10
+% status: tinjau
+% sumber:
+%   label: AIME 2008 II/10
+%   kompetisi: AIME
+%   tahun: 2008
+%   babak: II
+%   nomor: '10'
+%   negara: Amerika Serikat
+%   bidang: ko
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2008_AIME_II_Problems/Problem_10
+%   atribusi: AIME 2008 II
+%   asal: Archive 3.zip (AIME_II_2008.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: '240'
+% ---
+\begin{problem}
+Diagram di bawah menunjukkan susunan persegi panjang $4\times4$ dari titik-titik, yang masing-masing berjarak $1$ satuan dari tetangga terdekatnya.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\foreach \i in {0,1,2,3}
+ \foreach \j in {0,1,2,3}
+ \fill (\i,\j) circle (2.5pt);
+\end{tikzpicture}
+\end{center}
+
+Definisikan jalur tumbuh sebagai barisan titik-titik berbeda dari susunan dengan sifat bahwa jarak antara titik-titik berurutan dari barisan naik secara ketat. Misalkan $m$ adalah banyaknya titik maksimum yang mungkin dalam jalur tumbuh, dan misalkan $r$ adalah banyaknya jalur tumbuh yang terdiri dari tepat $m$ titik. Tentukan $mr$.
+\end{problem}
+
+\begin{problem-en}
+The diagram below shows a $4\times4$ rectangular array of points, each of which is $1$ unit away from its nearest neighbors.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\foreach \i in {0,1,2,3}
+ \foreach \j in {0,1,2,3}
+ \fill (\i,\j) circle (2.5pt);
+\end{tikzpicture}
+\end{center}
+
+Define a growing path to be a sequence of distinct points of the array with the property that the distance between consecutive points of the sequence is strictly increasing. Let $m$ be the maximum possible number of points in a growing path, and let $r$ be the number of growing paths consisting of exactly $m$ points. Find $mr$.
+\end{problem-en}

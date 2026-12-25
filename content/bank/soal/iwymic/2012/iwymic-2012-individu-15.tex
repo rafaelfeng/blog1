@@ -7,7 +7,7 @@
 %   tahun: 2012
 %   peserta: individu
 %   nomor: '15'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2012
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2012-individu-hv70/gemini-code-1797810027871.txt
@@ -15,7 +15,7 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2012-individu-hv70/asli/iwymic-2012-individu-15.txt
 % ---
 \begin{problem}
-Let $ABC$ be a triangle with $\angle A=90^\circ$ and $\angle B=20^\circ$. Let $E$ and $F$ be points on $AC$ and $AB$ respectively such that $\angle ABE=10^\circ$ and $\angle ACF=30^\circ$. Determine $\angle CFE$.
+Misalkan $ABC$ adalah segitiga dengan $\angle A=90^\circ$ dan $\angle B=20^\circ$. Misalkan $E$ dan $F$ adalah titik pada $AC$ dan $AB$ berturut-turut sehingga $\angle ABE=10^\circ$ dan $\angle ACF=30^\circ$. Tentukan $\angle CFE$.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.1]
@@ -40,3 +40,30 @@ Let $ABC$ be a triangle with $\angle A=90^\circ$ and $\angle B=20^\circ$. Let $E
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+Let $ABC$ be a triangle with $\angle A=90^\circ$ and $\angle B=20^\circ$. Let $E$ and $F$ be points on $AC$ and $AB$ respectively such that $\angle ABE=10^\circ$ and $\angle ACF=30^\circ$. Determine $\angle CFE$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (6,0);
+ \coordinate (A) at (5.298,1.928);
+ \coordinate (F) at (4.185,1.523);
+ \coordinate (E) at (5.638,0.994);
+
+ \draw[thick] (B) -- (C) -- (A) -- cycle;
+ \draw[thick] (B) -- (E);
+ \draw[thick] (C) -- (F);
+ \draw[thick] (E) -- (F);
+
+ \draw[thick] (5.063,1.843) -- (5.149,1.608) -- (5.384,1.693);
+
+ \node[left] at (B) {$B$};
+ \node[right] at (C) {$C$};
+ \node[above right] at (A) {$A$};
+ \node[above left] at (F) {$F$};
+ \node[right] at (E) {$E$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

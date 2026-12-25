@@ -12,12 +12,10 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-22-aime-2025-ii-5w4u/tempel.tex
 %   ditambahkan: '2026-12-22'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-22-aime-2025-ii-5w4u/asli/aime-2025-ii-3.txt
 % ---
 \begin{problem}
-Four unit squares form a $2 \times 2$ grid. Each of the $12$ unit line segments forming the sides of the squares is colored either red or blue in such a way that each unit square has $2$ red sides and $2$ blue sides. One example is shown below (red is solid, blue is dashed). Find the number of such colorings.
+Empat persegi satuan membentuk kisi $2 \times 2$. Masing-masing dari $12$ ruas garis satuan yang membentuk sisi-sisi persegi diwarnai merah atau biru sedemikian sehingga setiap persegi satuan memiliki $2$ sisi merah dan $2$ sisi biru. Satu contoh ditunjukkan di bawah (merah solid, biru putus-putus). Tentukan banyaknya pewarnaan semacam itu.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.5, line width=1.2pt]
@@ -31,3 +29,19 @@ Four unit squares form a $2 \times 2$ grid. Each of the $12$ unit line segments 
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+Four unit squares form a $2 \times 2$ grid. Each of the $12$ unit line segments forming the sides of the squares is colored either red or blue in such a way that each unit square has $2$ red sides and $2$ blue sides. One example is shown below (red is solid, blue is dashed). Find the number of such colorings.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5, line width=1.2pt]
+
+ \draw[red] (0,0) -- (2,0) -- (2,1);
+ \draw[red] (0,1) -- (1,1) -- (1,2) -- (2,2);
+
+ \draw[blue, dotted] (0,0) -- (0,1);
+ \draw[blue, dotted] (1,0) -- (1,1) -- (2,1) -- (2,2);
+ \draw[blue, dotted] (0,1) -- (0,2) -- (1,2);
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

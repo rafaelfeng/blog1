@@ -8,18 +8,16 @@
 %   jenjang: SD
 %   peserta: beregu
 %   nomor: '9'
-%   negara: International
+%   negara: Internasional
 %   bidang: ko
 %   atribusi: EMIC 2018 SD
 %   asal: masuk/2026-12-24-emic-2018-sd-beregu-68xa/EMIC_2018_Team_Contest.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: rows 2 1 3 4 5 / 3 4 5 2 1 / 1 3 4 5 2 / 4 5 2 1 3 / 5 2 1 3 4
 % asli: content/bank/masuk/2026-12-24-emic-2018-sd-beregu-68xa/asli/emic-2018-sd-beregu-9.txt
 % ---
 \begin{problem}
-A town has 25 building blocks in a $5\times5$ arrangement. Each block has a height from 1 to 5. There is a block of each height in every row and every column. Twenty observers are standing outside looking in. Each observer records the number of blocks he can see, which are blocks not hidden behind a taller block. Determine the height of each block.
+Sebuah kota memiliki 25 blok bangunan dalam susunan $5\times5$. Setiap blok memiliki tinggi dari 1 sampai 5. Terdapat blok dari setiap tinggi di setiap baris dan setiap kolom. Dua puluh pengamat berdiri di luar melihat ke dalam. Setiap pengamat mencatat banyak blok yang dapat dilihatnya, yaitu blok-blok yang tidak tersembunyi di balik blok yang lebih tinggi. Tentukan tinggi setiap blok.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.6]
@@ -31,3 +29,17 @@ A town has 25 building blocks in a $5\times5$ arrangement. Each block has a heig
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+A town has 25 building blocks in a $5\times5$ arrangement. Each block has a height from 1 to 5. There is a block of each height in every row and every column. Twenty observers are standing outside looking in. Each observer records the number of blocks he can see, which are blocks not hidden behind a taller block. Determine the height of each block.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+ \draw (0,0) grid (5,5);
+ \foreach \v [count=\i] in {4,3,2,2,1} { \node at (\i-0.5,5.5) {\v}; }
+ \foreach \v [count=\i] in {1,2,4,2,2} { \node at (\i-0.5,-0.5) {\v}; }
+ \foreach \v [count=\i] in {4,3,4,2,1} { \node at (-0.5,5.5-\i) {\v}; }
+ \foreach \v [count=\i] in {1,3,2,2,2} { \node at (5.5,5.5-\i) {\v}; }
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

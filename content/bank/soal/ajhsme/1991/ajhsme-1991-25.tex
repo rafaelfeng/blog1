@@ -1,0 +1,67 @@
+% ---
+% id: ajhsme-1991-25
+% status: tinjau
+% sumber:
+%   label: AJHSME 1991/25
+%   kompetisi: AJHSME
+%   tahun: 1991
+%   nomor: '25'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1991_AJHSME_Problems/Problem_25
+%   atribusi: AJHSME 1991
+%   asal: Archive 3.zip (AJHSME_1991.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Sebuah segitiga sama sisi semula dicat hitam. Setiap kali segitiga tersebut diubah, seperempat bagian tengah dari setiap segitiga hitam berubah menjadi putih. Setelah lima kali perubahan, berapa bagian pecahan dari luas semula segitiga hitam tersebut yang tetap hitam?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\fill[gray] (0,0)--(2,0)--(1,{sqrt(3)})--cycle; \draw[thick] (0,0)--(2,0)--(1,{sqrt(3)})--cycle;
+\fill[gray] (4,0)--(6,0)--(5,{sqrt(3)})--cycle; \fill[white] (5,0)--(4.5,{sqrt(3)/2})--(5.5,{sqrt(3)/2})--cycle;
+\draw[thick] (5,{sqrt(3)})--(4,0)--(5,0)--(4.5,{sqrt(3)/2})--(5.5,{sqrt(3)/2})--(5,0)--(6,0)--cycle;
+\fill[gray] (8,0)--(10,0)--(9,{sqrt(3)})--cycle;
+\fill[white] (9,0)--(8.5,{sqrt(3)/2})--(9.5,{sqrt(3)/2})--cycle;
+\fill[white] (8.5,0)--(8.25,{sqrt(3)/4})--(8.75,{sqrt(3)/4})--cycle;
+\fill[white] (9,{sqrt(3)/2})--(8.75,{3*sqrt(3)/4})--(9.25,{3*sqrt(3)/4})--cycle;
+\fill[white] (9.5,0)--(9.25,{sqrt(3)/4})--(9.75,{sqrt(3)/4})--cycle;
+\draw[thick] (8,0)--(10,0)--(9,{sqrt(3)})--cycle;
+\draw[thick] (9,0)--(8.5,{sqrt(3)/2})--(9.5,{sqrt(3)/2})--cycle;
+\draw[thick] (8.5,0)--(8.25,{sqrt(3)/4})--(8.75,{sqrt(3)/4})--cycle;
+\draw[thick] (9,{sqrt(3)/2})--(8.75,{3*sqrt(3)/4})--(9.25,{3*sqrt(3)/4})--cycle;
+\draw[thick] (9.5,0)--(9.25,{sqrt(3)/4})--(9.75,{sqrt(3)/4})--cycle;
+\node[above] at (3,{3*sqrt(3)/4}) {Change 1}; \node[below] at (3,{5*sqrt(3)/8}) {$\Longrightarrow $};
+\node[above] at (7,{3*sqrt(3)/4}) {Change 2}; \node[below] at (7,{5*sqrt(3)/8}) {$\Longrightarrow $};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{1}{1024}$}{$\frac{15}{64}$}{$\frac{243}{1024}$}{$\frac{1}{4}$}{$\frac{81}{256}$}
+\end{problem}
+
+\begin{problem-en}
+An equilateral triangle is originally painted black. Each time the triangle is changed, the middle fourth of each black triangle turns white. After five changes, what fractional part of the original area of the black triangle remains black?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\fill[gray] (0,0)--(2,0)--(1,{sqrt(3)})--cycle; \draw[thick] (0,0)--(2,0)--(1,{sqrt(3)})--cycle;
+\fill[gray] (4,0)--(6,0)--(5,{sqrt(3)})--cycle; \fill[white] (5,0)--(4.5,{sqrt(3)/2})--(5.5,{sqrt(3)/2})--cycle;
+\draw[thick] (5,{sqrt(3)})--(4,0)--(5,0)--(4.5,{sqrt(3)/2})--(5.5,{sqrt(3)/2})--(5,0)--(6,0)--cycle;
+\fill[gray] (8,0)--(10,0)--(9,{sqrt(3)})--cycle;
+\fill[white] (9,0)--(8.5,{sqrt(3)/2})--(9.5,{sqrt(3)/2})--cycle;
+\fill[white] (8.5,0)--(8.25,{sqrt(3)/4})--(8.75,{sqrt(3)/4})--cycle;
+\fill[white] (9,{sqrt(3)/2})--(8.75,{3*sqrt(3)/4})--(9.25,{3*sqrt(3)/4})--cycle;
+\fill[white] (9.5,0)--(9.25,{sqrt(3)/4})--(9.75,{sqrt(3)/4})--cycle;
+\draw[thick] (8,0)--(10,0)--(9,{sqrt(3)})--cycle;
+\draw[thick] (9,0)--(8.5,{sqrt(3)/2})--(9.5,{sqrt(3)/2})--cycle;
+\draw[thick] (8.5,0)--(8.25,{sqrt(3)/4})--(8.75,{sqrt(3)/4})--cycle;
+\draw[thick] (9,{sqrt(3)/2})--(8.75,{3*sqrt(3)/4})--(9.25,{3*sqrt(3)/4})--cycle;
+\draw[thick] (9.5,0)--(9.25,{sqrt(3)/4})--(9.75,{sqrt(3)/4})--cycle;
+\node[above] at (3,{3*sqrt(3)/4}) {Change 1}; \node[below] at (3,{5*sqrt(3)/8}) {$\Longrightarrow $};
+\node[above] at (7,{3*sqrt(3)/4}) {Change 2}; \node[below] at (7,{5*sqrt(3)/8}) {$\Longrightarrow $};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{1}{1024}$}{$\frac{15}{64}$}{$\frac{243}{1024}$}{$\frac{1}{4}$}{$\frac{81}{256}$}
+\end{problem-en}

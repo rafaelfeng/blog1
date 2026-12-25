@@ -8,22 +8,38 @@
 %   jenjang: SD
 %   peserta: beregu
 %   nomor: '6'
-%   negara: International
+%   negara: Internasional
 %   bidang: ko
 %   atribusi: EMIC 2014 SD
 %   asal: masuk/2026-12-24-emic-2014-sd-beregu-zzdk/EMIC_2014_Team_Contest.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: (a) 6 sizes, with sides 1, \sqrt3, 2, \sqrt7, 3, 2\sqrt3; (b) 24, 14, 12, 12, 2, 2 triangles respectively (computed; no answer key in the source folder)
-% periksa:
-%   - gambar
 % asli: content/bank/masuk/2026-12-24-emic-2014-sd-beregu-zzdk/asli/emic-2014-sd-beregu-6.txt
 % ---
 \begin{problem}
+Diagram di bawah menunjukkan konfigurasi heksagonal dari 19 titik dalam kisi segitiga sama sisi.
+\begin{itemize}
+ \item[(a)] Tentukan banyak segitiga sama sisi berbeda ukuran dengan ketiga titik sudutnya di antara 19 titik tersebut. Gambarlah segitiga sama sisi dari setiap ukuran pada diagram.
+ \item[(b)] Tentukan banyak segitiga sama sisi dari setiap ukuran.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\foreach \n/\y in {3/2,4/1,5/0,4/-1,3/-2} \foreach \k in {1,...,\n} \fill (\k-\n/2,0.866*\y) circle (2.2pt);
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
 The diagram below shows a hexagonal configuration of 19 dots in an equilateral triangular grid.
 \begin{itemize}
  \item[(a)] Determine the number of equilateral triangles of different sizes with all three vertices among the 19 dots. Draw an equilateral triangle of each size on the diagram.
  \item[(b)] Determine the number of equilateral triangles of each size.
 \end{itemize}
-\end{problem}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\foreach \n/\y in {3/2,4/1,5/0,4/-1,3/-2} \foreach \k in {1,...,\n} \fill (\k-\n/2,0.866*\y) circle (2.2pt);
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

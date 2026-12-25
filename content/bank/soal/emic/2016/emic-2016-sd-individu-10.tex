@@ -8,20 +8,16 @@
 %   jenjang: SD
 %   peserta: individu
 %   nomor: '10'
-%   negara: International
+%   negara: Internasional
 %   bidang: ge
 %   atribusi: EMIC 2016 SD
 %   asal: masuk/2026-12-24-emic-2016-sd-individu-m0oi/EMIC_2016_Individual_Contest.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '51'
-% periksa:
-%   - pilihan
 % asli: content/bank/masuk/2026-12-24-emic-2016-sd-individu-m0oi/asli/emic-2016-sd-individu-10.txt
 % ---
 \begin{problem}
-$ABCD$ is a rectangle where $AB=12$ cm and $BC=5$ cm. $E$ is a point on the opposite side of $AB$ to $C$, as shown in the diagram below. If $AE=BE$ and the area of triangle $AEB$ is $36\text{ cm}^2$, find the area, in $\text{cm}^2$, of triangle $AEC$.
+$ABCD$ adalah persegi panjang dengan $AB=12$ cm dan $BC=5$ cm. $E$ adalah titik di sisi $AB$ yang berlawanan dengan $C$, seperti ditunjukkan pada diagram di bawah. Jika $AE=BE$ dan luas segitiga $AEB$ adalah $36\text{ cm}^2$, tentukan luas, dalam $\text{cm}^2$, segitiga $AEC$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.3]
@@ -40,3 +36,24 @@ $ABCD$ is a rectangle where $AB=12$ cm and $BC=5$ cm. $E$ is a point on the oppo
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+$ABCD$ is a rectangle where $AB=12$ cm and $BC=5$ cm. $E$ is a point on the opposite side of $AB$ to $C$, as shown in the diagram below. If $AE=BE$ and the area of triangle $AEB$ is $36\text{ cm}^2$, find the area, in $\text{cm}^2$, of triangle $AEC$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.3]
+ \coordinate (D) at (0,0);
+ \coordinate (A) at (5,0);
+ \coordinate (B) at (5,12);
+ \coordinate (C) at (0,12);
+ \coordinate (E) at (11,6);
+ \draw (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw (A) -- (E) -- (B) (E) -- (C) (A) -- (C);
+ \node[below] at (A) {$A$};
+ \node[above] at (B) {$B$};
+ \node[above] at (C) {$C$};
+ \node[below] at (D) {$D$};
+ \node[right] at (E) {$E$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

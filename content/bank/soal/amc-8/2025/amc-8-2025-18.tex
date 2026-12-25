@@ -1,0 +1,63 @@
+% ---
+% id: amc-8-2025-18
+% status: tinjau
+% sumber:
+%   label: AMC 8 2025/18
+%   kompetisi: AMC 8
+%   tahun: 2025
+%   nomor: '18'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_8_Problems/Problem_18
+%   atribusi: AMC 8 2025
+%   asal: Archive 3.zip (AMC_8_2025.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Lingkaran yang ditunjukkan di bawah di sebelah kiri memiliki jari-jari 1 satuan. Daerah di antara lingkaran dan persegi yang tertulis di dalamnya diarsir. Pada lingkaran yang ditunjukkan di sebelah kanan, seperempat dari daerah di antara lingkaran dan persegi yang tertulis di dalamnya diarsir. Daerah-daerah arsiran pada kedua lingkaran memiliki luas yang sama. Berapakah jari-jari $R$, dalam satuan, dari lingkaran di sebelah kanan?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1,line width=0.8pt]
+\fill[gray] (0.708,0.708) circle (1);
+\fill[white] (0,0) rectangle (1.414,1.414);
+\draw (0,0) rectangle (1.414,1.414);
+\draw (0.708,0.708) circle (1);
+\draw (0.707,0.707) -- (1.414,1.414);
+\fill (0.707,0.707) circle (2.3pt);
+\node[anchor=north west] at (1,1) {$1$};
+\fill[gray] (5.708,-0.292) arc (-45:45:1.416) -- cycle;
+\draw (3.708,-0.292) rectangle (5.708,1.708);
+\draw (4.708,0.708) circle (1.416);
+\draw (4.708,0.708) -- (5.708,1.708);
+\fill (4.708,0.708) circle (2.3pt);
+\node[anchor=north west] at (5.208,1.208) {$R$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\sqrt2$}{$2$}{$2\sqrt2$}{$4$}{$4\sqrt2$}
+\end{problem}
+
+\begin{problem-en}
+The circle shown below on the left has a radius of 1 unit. The region between the circle and the inscribed square is shaded. In the circle shown on the right, one quarter of the region between the circle and the inscribed square is shaded. The shaded regions in the two circles have the same area. What is the radius $R$, in units, of the circle on the right?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1,line width=0.8pt]
+\fill[gray] (0.708,0.708) circle (1);
+\fill[white] (0,0) rectangle (1.414,1.414);
+\draw (0,0) rectangle (1.414,1.414);
+\draw (0.708,0.708) circle (1);
+\draw (0.707,0.707) -- (1.414,1.414);
+\fill (0.707,0.707) circle (2.3pt);
+\node[anchor=north west] at (1,1) {$1$};
+\fill[gray] (5.708,-0.292) arc (-45:45:1.416) -- cycle;
+\draw (3.708,-0.292) rectangle (5.708,1.708);
+\draw (4.708,0.708) circle (1.416);
+\draw (4.708,0.708) -- (5.708,1.708);
+\fill (4.708,0.708) circle (2.3pt);
+\node[anchor=north west] at (5.208,1.208) {$R$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\sqrt2$}{$2$}{$2\sqrt2$}{$4$}{$4\sqrt2$}
+\end{problem-en}
