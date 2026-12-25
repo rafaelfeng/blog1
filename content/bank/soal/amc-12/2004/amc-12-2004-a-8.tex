@@ -1,0 +1,44 @@
+% ---
+% id: amc-12-2004-a-8
+% status: tinjau
+% sumber:
+%   label: AMC 12 2004 A/8
+%   kompetisi: AMC 12
+%   tahun: 2004
+%   babak: A
+%   nomor: '8'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_8
+%   atribusi: AMC 12 2004 A
+%   asal: masuk/2026-12-25-amc-12-2004-a-y9yn/AMC_12A_2004.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: B
+% asli: content/bank/masuk/2026-12-25-amc-12-2004-a-y9yn/asli/amc-12-2004-a-8.txt
+% ---
+\begin{problem}
+In the overlapping triangles $\triangle{ABC}$ and $\triangle{ABE}$ sharing common side $AB$, $\angle{EAB}$ and $\angle{ABC}$ are right angles, $AB=4$, $BC=6$, $AE=8$, and $\overline{AC}$ and $\overline{BE}$ intersect at $D$. What is the difference between the areas of $\triangle{ADE}$ and $\triangle{BDC}$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+\coordinate (A) at (0,0);
+\coordinate (B) at (4,0);
+\coordinate (C) at (4,6);
+\coordinate (E) at (0,8);
+\coordinate (D) at (2.285714,3.428571);
+\draw (A) -- (B) -- (C) -- (A) -- (E) -- (B);
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[above right] at (C) {$C$};
+\node[above] at (D) {$D$};
+\node[above left] at (E) {$E$};
+\node[below] at (2,0) {$4$};
+\node[left] at (0,4) {$8$};
+\node[above right] at (4,3) {$6$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$2$}{$4$}{$5$}{$8$}{$9$}
+\end{problem}

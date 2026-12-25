@@ -1,0 +1,43 @@
+% ---
+% id: amc-12-2011-b-12
+% status: tinjau
+% sumber:
+%   label: AMC 12 2011 B/12
+%   kompetisi: AMC 12
+%   tahun: 2011
+%   babak: B
+%   nomor: '12'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2011_AMC_12B_Problems/Problem_12
+%   atribusi: AMC 12 2011 B
+%   asal: masuk/2026-12-25-amc-12-2011-b-6e3l/AMC_12B_2011.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: A
+% asli: content/bank/masuk/2026-12-25-amc-12-2011-b-6e3l/asli/amc-12-2011-b-12.txt
+% ---
+\begin{problem}
+A dart board is a regular octagon divided into regions as shown below. Suppose that a dart thrown at the board is equally likely to land anywhere on the board. What is the probability that the dart lands within the center square?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5,line width=0.8pt]
+\coordinate (A) at (0,1);
+\coordinate (B) at (1,0);
+\coordinate (C) at ({1+sqrt(2)},0);
+\coordinate (D) at ({2+sqrt(2)},1);
+\coordinate (E) at ({2+sqrt(2)},{1+sqrt(2)});
+\coordinate (F) at ({1+sqrt(2)},{2+sqrt(2)});
+\coordinate (G) at (1,{2+sqrt(2)});
+\coordinate (H) at (0,{1+sqrt(2)});
+\draw (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- (G) -- (H) -- cycle;
+\draw (A) -- (D);
+\draw (B) -- (G);
+\draw (C) -- (F);
+\draw (E) -- (H);
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{\sqrt{2} - 1}{2}$}{$\frac{1}{4}$}{$\frac{2 - \sqrt{2}}{2}$}{$\frac{\sqrt{2}}{4}$}{$2 - \sqrt{2}$}
+\end{problem}

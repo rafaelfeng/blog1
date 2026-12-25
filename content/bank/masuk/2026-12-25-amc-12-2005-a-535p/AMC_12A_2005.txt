@@ -1,0 +1,386 @@
+% Judul  : AMC 12A 2005
+% Bundle : MAA - AMC AIME A(J)HSME USA(J)MO / AMC 12
+% Set ID : amc-12a-2005-9bbsda
+% Desk   : AMC 12: American Mathematics Competitions 12, untuk siswa kelas 12 ke bawah.
+% Sumber : Soal & pembahasan AoPS — https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems
+% Item   : 25
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: AMC 12A 2005 | Tipe: mcq ===
+Two is $10 \%$ of $x$ and $20 \%$ of $y$. What is $x - y$?
+(A) $1$
+(B) $2$
+(C) $5$
+(D) $10$
+(E) $20$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 1](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_1)
+
+% === Soal 2 | Topik: aljabar | Sumber: AMC 12A 2005 | Tipe: mcq ===
+The equations $2x + 7 = 3$ and $bx - 10 = - 2$ have the same solution for $x$. What is the value of $b$?
+(A) $-8$
+(B) $-4$
+(C) $-2$
+(D) $4$
+(E) $8$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 2](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_2)
+
+% === Soal 3 | Topik: geometri | Sumber: AMC 12A 2005 | Tipe: mcq ===
+A rectangle with a diagonal of length $x$ is twice as long as it is wide. What is the area of the rectangle?
+(A) $\frac{1}{4}x^2$
+(B) $\frac{2}{5}x^2$
+(C) $\frac{1}{2}x^2$
+(D) $x^2$
+(E) $\frac{3}{2}x^2$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 3](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_3)
+
+% === Soal 4 | Topik: aljabar | Sumber: AMC 12A 2005 | Tipe: mcq ===
+A store normally sells windows at $\$100$ each. This week the store is offering one free window for each purchase of four. Dave needs seven windows and Doug needs eight windows. How many dollars will they save if they purchase the windows together rather than separately?
+(A) $100$
+(B) $200$
+(C) $300$
+(D) $400$
+(E) $500$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 4](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_4)
+
+% === Soal 5 | Topik: aljabar | Sumber: AMC 12A 2005 | Tipe: mcq ===
+The average (mean) of $20$ numbers is $30$, and the average of $30$ other numbers is $20$. What is the average of all $50$ numbers?
+(A) $23$
+(B) $24$
+(C) $25$
+(D) $26$
+(E) $27$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 5](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_5)
+
+% === Soal 6 | Topik: aljabar | Sumber: AMC 12A 2005 | Tipe: mcq ===
+Josh and Mike live $13$ miles apart. Yesterday Josh started to ride his bicycle toward Mike's house. A little later Mike started to ride his bicycle toward Josh's house. When they met, Josh had ridden for twice the length of time as Mike and at four-fifths of Mike's rate. How many miles had Mike ridden when they met?
+(A) $4$
+(B) $5$
+(C) $6$
+(D) $7$
+(E) $8$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 6](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_6)
+
+% === Soal 7 | Topik: geometri | Sumber: AMC 12A 2005 | Tipe: mcq ===
+Square $EFGH$ is inside the square $ABCD$ so that each side of $EFGH$ can be extended to pass through a vertex of $ABCD$. Square $ABCD$ has side length $\sqrt{50}$, $E$ is between $B$ and $H$, and $BE = 1$. What is the area of the inner square $EFGH$?
+
+% \begin{tikzpicture}[scale=3.5]
+% \coordinate (A) at (0,1);
+% \coordinate (B) at (1,1);
+% \coordinate (C) at (1,0);
+% \coordinate (D) at (0,0);
+% \coordinate (E) at (0.86,0.98);
+% \coordinate (F) at (0.98,0.14);
+% \coordinate (G) at (0.14,0.02);
+% \coordinate (H) at (0.02,0.86);
+% \draw[line width=0.8pt] (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw[line width=0.8pt] (D) -- (F);
+% \draw[line width=0.8pt] (C) -- (E);
+% \draw[line width=0.8pt] (B) -- (H);
+% \draw[line width=0.8pt] (A) -- (G);
+% \node[above left,font=\footnotesize] at (A) {$A$};
+% \node[above right,font=\footnotesize] at (B) {$B$};
+% \node[below right,font=\footnotesize] at (C) {$C$};
+% \node[below left,font=\footnotesize] at (D) {$D$};
+% \node[label={[font=\footnotesize]116:$E$}] at (E) {};
+% \node[label={[font=\footnotesize]27:$F$}] at (F) {};
+% \node[label={[font=\footnotesize]296:$G$}] at (G) {};
+% \node[label={[font=\footnotesize]196:$H$}] at (H) {};
+% \end{tikzpicture}
+(A) $25$
+(B) $32$
+(C) $36$
+(D) $40$
+(E) $42$
+% images: /uploads/diagrams/f4ab184fa19d49a5e092d49771deeef9.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 7](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_7)
+
+% === Soal 8 | Topik: teori-bilangan | Sumber: AMC 12A 2005 | Tipe: mcq ===
+Let $A$, $M$, and $C$ be digits with
+
+\[(100A+10M+C)(A+M+C) = 2005.\]
+
+What is $A$?
+(A) $1$
+(B) $2$
+(C) $3$
+(D) $4$
+(E) $5$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 8](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_8)
+
+% === Soal 9 | Topik: aljabar | Sumber: AMC 12A 2005 | Tipe: mcq ===
+There are two values of $a$ for which the equation $4x^2 + ax + 8x + 9 = 0$ has only one solution for $x$. What is the sum of those values of $a$?
+(A) $-16$
+(B) $-8$
+(C) $0$
+(D) $8$
+(E) $20$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 9](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_9)
+
+% === Soal 10 | Topik: geometri | Sumber: AMC 12A 2005 | Tipe: mcq ===
+A wooden cube $n$ units on a side is painted red on all six faces and then cut into $n^3$ unit cubes. Exactly one-fourth of the total number of faces of the unit cubes are red. What is $n$?
+(A) $3$
+(B) $4$
+(C) $5$
+(D) $6$
+(E) $7$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 10](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_10)
+
+% === Soal 11 | Topik: teori-bilangan | Sumber: AMC 12A 2005 | Tipe: mcq ===
+How many three-digit numbers satisfy the property that the middle digit is the average of the first and the last digits?
+(A) $41$
+(B) $42$
+(C) $43$
+(D) $44$
+(E) $45$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 11](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_11)
+
+% === Soal 12 | Topik: teori-bilangan | Sumber: AMC 12A 2005 | Tipe: mcq ===
+A line passes through $A(1,1)$ and $B(100,1000)$. How many other points with integer coordinates are on the line and strictly between $A$ and $B$?
+(A) $0$
+(B) $2$
+(C) $3$
+(D) $8$
+(E) $9$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 12](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_12)
+
+% === Soal 13 | Topik: aljabar | Sumber: AMC 12A 2005 | Tipe: mcq ===
+In the five-sided star shown, the letters $A$, $B$, $C$, $D$ and $E$ are replaced by the numbers $3$, $5$, $6$, $7$ and $9$, although not necessarily in that order. The sums of the numbers at the ends of the line segments $\overline{AB}$, $\overline{BC}$, $\overline{CD}$, $\overline{DE}$ and $\overline{EA}$ form an arithmetic sequence, although not necessarily in that order. What is the middle term of the arithmetic sequence?
+
+% \begin{tikzpicture}[scale=2]
+% \draw[line width=0.8pt] (90:1) -- (306:1) -- (162:1) -- (18:1) -- (234:1) -- cycle;
+% \foreach \ang/\lab in {90/A,18/D,306/B,234/E,162/C} {
+%   \draw[line width=0.8pt,fill=white] (\ang:1) circle (0.125);
+%   \node at (\ang:1) {$\lab$};
+% }
+% \end{tikzpicture}
+(A) $9$
+(B) $10$
+(C) $11$
+(D) $12$
+(E) $13$
+% images: /uploads/diagrams/2a41615bb8507e26f097a57533296043.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 13](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_13)
+
+% === Soal 14 | Topik: kombinatorika | Sumber: AMC 12A 2005 | Tipe: mcq ===
+On a standard die one of the dots is removed at random with each dot equally likely to be chosen. The die is then rolled. What is the probability that the top face has an odd number of dots?
+(A) $\frac{5}{11}$
+(B) $\frac{10}{21}$
+(C) $\frac{1}{2}$
+(D) $\frac{11}{21}$
+(E) $\frac{6}{11}$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 14](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_14)
+
+% === Soal 15 | Topik: geometri | Sumber: AMC 12A 2005 | Tipe: mcq ===
+Let $\overline{AB}$ be a diameter of a circle and $C$ be a point on $\overline{AB}$ with $2 \cdot AC = BC$. Let $D$ and $E$ be points on the circle such that $\overline{DC} \perp \overline{AB}$ and $\overline{DE}$ is a second diameter. What is the ratio of the area of $\triangle DCE$ to the area of $\triangle ABD$?
+
+% \begin{tikzpicture}[scale=2.5]
+% \coordinate (O) at (0,0);
+% \coordinate (A) at (-1,0);
+% \coordinate (B) at (1,0);
+% \coordinate (C) at (-0.333,0);
+% \coordinate (D) at (-0.333,0.943);
+% \coordinate (E) at (0.333,-0.943);
+% \draw[line width=0.8pt] (A) -- (B) -- (D) -- cycle;
+% \draw[line width=0.8pt] (D) -- (E) -- (C);
+% \draw[line width=0.8pt] (D) -- (C);
+% \draw[line width=0.8pt] (O) circle (1);
+% \fill (O) circle (1.5pt);
+% \draw[line width=0.8pt] (-0.333,0.12) -- (-0.213,0.12) -- (-0.213,0);
+% \node[below right,font=\footnotesize] at (E) {$E$};
+% \node[right,font=\footnotesize] at (B) {$B$};
+% \node[left,font=\footnotesize] at (A) {$A$};
+% \node[above left,font=\footnotesize] at (D) {$D$};
+% \node[below left,font=\footnotesize] at (C) {$C$};
+% \end{tikzpicture}
+(A) $\frac{1}{6}$
+(B) $\frac{1}{4}$
+(C) $\frac{1}{3}$
+(D) $\frac{1}{2}$
+(E) $\frac{2}{3}$
+% images: /uploads/diagrams/3d8b3f24cdfb914ee6b92af76cd040c6.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 15](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_15)
+
+% === Soal 16 | Topik: geometri | Sumber: AMC 12A 2005 | Tipe: mcq ===
+Three circles of radius $s$ are drawn in the first quadrant of the $xy$-plane. The first circle is tangent to both axes, the second is tangent to the first circle and the $x$-axis, and the third is tangent to the first circle and the $y$-axis. A circle of radius $r > s$ is tangent to both axes and to the second and third circles. What is $r/s$?
+
+% \begin{tikzpicture}[scale=0.3]
+% \draw[line width=0.8pt] (9,9) circle (9);
+% \draw[line width=0.8pt] (1,1) circle (1);
+% \draw[line width=0.8pt] (3,1) circle (1);
+% \draw[line width=0.8pt] (1,3) circle (1);
+% \foreach \p in {(9,9),(1,1),(3,1),(1,3)} \fill \p circle (2pt);
+% \draw[line width=0.8pt] (0,0) -- (18,0);
+% \draw[line width=0.8pt] (0,0) -- (0,18);
+% \draw[dashed,line width=0.8pt] (9,9) -- (15.364,2.636);
+% \draw[dashed,line width=0.8pt] (1,3) -- (1.342,3.94);
+% \node[above right,font=\footnotesize] at (12.182,5.818) {$r$};
+% \node[font=\footnotesize] at (-1.5,4) {$s$};
+% \draw[line width=0.8pt] (-1,4) -- (1.171,3.47);
+% \end{tikzpicture}
+(A) $5$
+(B) $6$
+(C) $8$
+(D) $9$
+(E) $10$
+% images: /uploads/diagrams/98552c1267d1a6dd41e88cd4d5f32532.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 16](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_16)
+
+% === Soal 17 | Topik: geometri | Sumber: AMC 12A 2005 | Tipe: mcq ===
+A unit cube is cut twice to form three triangular prisms, two of which are congruent, as shown in Figure $1$. The cube is then cut in the same manner along the dashed lines shown in Figure $2$. This creates nine pieces. What is the volume of the piece that contains vertex $W$?
+
+% \begin{tikzpicture}[scale=1.6]
+% \begin{scope}
+% \draw (0,0) -- (2,0) -- (2,2) -- (0,2) -- cycle;
+% \draw (0,2) -- (0.7,2.7) -- (2.7,2.7) -- (2.7,0.7) -- (2,0);
+% \draw (2,2) -- (2.7,2.7);
+% \draw[line width=0.8pt] (0,2) -- (2.7,2.7);
+% \draw[line width=0.8pt] (2,2) -- (1.35,2.35);
+% \node[above left,font=\footnotesize] at (0,2) {$W$};
+% \node[font=\footnotesize] at (1.35,-0.4) {Figure 1};
+% \end{scope}
+% \begin{scope}[shift={(4.2,0)}]
+% \draw (0,0) -- (2,0) -- (2,2) -- (0,2) -- cycle;
+% \draw (0,2) -- (0.7,2.7) -- (2.7,2.7) -- (2.7,0.7) -- (2,0);
+% \draw (2,2) -- (2.7,2.7);
+% \draw[dashed,line width=0.8pt] (2,2) -- (0.7,2.7);
+% \draw[dashed,line width=0.8pt] (0,2) -- (1.35,2.35);
+% \node[above left,font=\footnotesize] at (0,2) {$W$};
+% \node[font=\footnotesize] at (1.35,-0.4) {Figure 2};
+% \end{scope}
+% \end{tikzpicture}
+(A) $\frac{1}{12}$
+(B) $\frac{1}{9}$
+(C) $\frac{1}{8}$
+(D) $\frac{1}{6}$
+(E) $\frac{1}{4}$
+% images: /uploads/diagrams/03cfc7130b62a5b707325b8364628b4c.png
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 17](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_17)
+
+% === Soal 18 | Topik: kombinatorika | Sumber: AMC 12A 2005 | Tipe: mcq ===
+Call a number "prime-looking" if it is composite but not divisible by $2$, $3$, or $5$. The three smallest prime-looking numbers are $49$, $77$, and $91$. There are $168$ prime numbers less than $1000$. How many prime-looking numbers are there less than $1000$?
+(A) $100$
+(B) $102$
+(C) $104$
+(D) $106$
+(E) $108$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 18](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_18)
+
+% === Soal 19 | Topik: teori-bilangan | Sumber: AMC 12A 2005 | Tipe: mcq ===
+A faulty car odometer proceeds from digit $3$ to digit $5$, always skipping the digit $4$, regardless of position. For example, after traveling one mile the odometer changed from $000039$ to $000050$. If the odometer now reads $002005$, how many miles has the car actually traveled?
+(A) $1404$
+(B) $1462$
+(C) $1604$
+(D) $1605$
+(E) $1804$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 19](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_19)
+
+% === Soal 20 | Topik: aljabar | Sumber: AMC 12A 2005 | Tipe: mcq ===
+For each $x$ in $[0,1]$, define
+
+\[f(x) = \begin{cases}
+ 2x, \qquad\qquad \mathrm{if} \quad 0 \leq x \leq \frac{1}{2}\\
+ 2-2x, \qquad \mathrm{if} \quad \frac{1}{2} < x \leq 1.
+\end{cases}\]
+
+Let $f^{[2]}(x) = f(f(x))$, and $f^{[n + 1]}(x) = f^{[n]}(f(x))$ for each integer $n \geq 2$. For how many values of $x$ in $[0,1]$ is $f^{[2005]}(x) = 1/2$?
+(A) $0$
+(B) $2005$
+(C) $4010$
+(D) $2005^2$
+(E) $2^{2005}$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 20](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_20)
+
+% === Soal 21 | Topik: aljabar | Sumber: AMC 12A 2005 | Tipe: mcq ===
+How many ordered triples of integers $(a,b,c)$, with $a \geq 2$, $b \geq 1$, and $c \geq 0$, satisfy both $\log_{a}b = c^{2005}$ and $a + b + c = 2005$?
+(A) $0$
+(B) $1$
+(C) $2$
+(D) $3$
+(E) $4$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 21](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_21)
+
+% === Soal 22 | Topik: geometri | Sumber: AMC 12A 2005 | Tipe: mcq ===
+A rectangular box $P$ is inscribed in a sphere of radius $r$. The surface area of $P$ is $384$, and the sum of the lengths of its $12$ edges is $112$. What is $r$?
+(A) $8$
+(B) $10$
+(C) $12$
+(D) $14$
+(E) $16$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 22](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_22)
+
+% === Soal 23 | Topik: kombinatorika | Sumber: AMC 12A 2005 | Tipe: mcq ===
+Two distinct numbers $a$ and $b$ are chosen randomly from the set $\{2, 2^2, 2^3, \ldots, 2^{25}\}$. What is the probability that $\log_{a}b$ is an integer?
+(A) $\frac{2}{25}$
+(B) $\frac{31}{300}$
+(C) $\frac{13}{100}$
+(D) $\frac{7}{50}$
+(E) $\frac{1}{2}$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 23](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_23)
+
+% === Soal 24 | Topik: aljabar | Sumber: AMC 12A 2005 | Tipe: mcq ===
+Let $P(x) = (x - 1)(x - 2)(x - 3)$. For how many polynomials $Q(x)$ does there exist a polynomial $R(x)$ of degree $3$ such that $P(Q(x)) = P(x) \cdot R(x)$?
+(A) $19$
+(B) $22$
+(C) $24$
+(D) $27$
+(E) $32$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 24](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_24)
+
+% === Soal 25 | Topik: kombinatorika | Sumber: AMC 12A 2005 | Tipe: mcq ===
+Let $S$ be the set of all points with coordinates $(x,y,z)$, where $x$, $y$, and $z$ are each chosen from the set $\{0, 1, 2\}$. How many equilateral triangles have all their vertices in $S$?
+(A) $72$
+(B) $76$
+(C) $80$
+(D) $84$
+(E) $88$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 25](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_25)

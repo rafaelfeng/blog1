@@ -1,0 +1,35 @@
+% === Soal 7 | Topik: geometri | Sumber: AMC 12A 2005 | Tipe: mcq ===
+Square $EFGH$ is inside the square $ABCD$ so that each side of $EFGH$ can be extended to pass through a vertex of $ABCD$. Square $ABCD$ has side length $\sqrt{50}$, $E$ is between $B$ and $H$, and $BE = 1$. What is the area of the inner square $EFGH$?
+
+% \begin{tikzpicture}[scale=3.5]
+% \coordinate (A) at (0,1);
+% \coordinate (B) at (1,1);
+% \coordinate (C) at (1,0);
+% \coordinate (D) at (0,0);
+% \coordinate (E) at (0.86,0.98);
+% \coordinate (F) at (0.98,0.14);
+% \coordinate (G) at (0.14,0.02);
+% \coordinate (H) at (0.02,0.86);
+% \draw[line width=0.8pt] (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw[line width=0.8pt] (D) -- (F);
+% \draw[line width=0.8pt] (C) -- (E);
+% \draw[line width=0.8pt] (B) -- (H);
+% \draw[line width=0.8pt] (A) -- (G);
+% \node[above left,font=\footnotesize] at (A) {$A$};
+% \node[above right,font=\footnotesize] at (B) {$B$};
+% \node[below right,font=\footnotesize] at (C) {$C$};
+% \node[below left,font=\footnotesize] at (D) {$D$};
+% \node[label={[font=\footnotesize]116:$E$}] at (E) {};
+% \node[label={[font=\footnotesize]27:$F$}] at (F) {};
+% \node[label={[font=\footnotesize]296:$G$}] at (G) {};
+% \node[label={[font=\footnotesize]196:$H$}] at (H) {};
+% \end{tikzpicture}
+(A) $25$
+(B) $32$
+(C) $36$
+(D) $40$
+(E) $42$
+% images: /uploads/diagrams/f4ab184fa19d49a5e092d49771deeef9.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 7](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_7)

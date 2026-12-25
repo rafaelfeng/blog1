@@ -1,0 +1,19 @@
+% === Soal 5 | Topik: geometri | Sumber: AMC 12A 2002 | Tipe: mcq ===
+Each of the small circles in the figure has radius one. The innermost circle is tangent to the six circles that surround it, and each of those circles is tangent to the large circle and to its small-circle neighbors. Find the area of the shaded region.
+
+% \begin{tikzpicture}[scale=0.5]
+%     \filldraw[fill=gray!50,draw=black] (0,0) circle (3);
+%     \filldraw[fill=white,draw=black] (0,0) circle (1);
+%     \foreach \a in {90,150,210,270,330,30} {
+%       \filldraw[fill=white,draw=black] (\a:2) circle (1);
+%     }
+%     \end{tikzpicture}
+(A) $\pi$
+(B) $1.5\pi$
+(C) $2\pi$
+(D) $3\pi$
+(E) $3.5\pi$
+% images: /uploads/diagrams/63f9a912bc1650da9cfe3d57acdcb666.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 5](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_5)

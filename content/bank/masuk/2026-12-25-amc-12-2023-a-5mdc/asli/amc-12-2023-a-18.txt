@@ -1,0 +1,35 @@
+% === Soal 18 | Topik: geometri | Sumber: AMC 12A 2023 | Tipe: mcq ===
+Circle $C_1$ and $C_2$ each have radius $1$, and the distance between their centers is $\frac{1}{2}$. Circle $C_3$ is the largest circle internally tangent to both $C_1$ and $C_2$. Circle $C_4$ is internally tangent to both $C_1$ and $C_2$ and externally tangent to $C_3$. What is the radius of $C_4$?
+
+% \begin{tikzpicture}[scale=2.6]
+% \coordinate (B) at (-0.25,0);
+% \coordinate (C) at (0.25,0);
+% \coordinate (D) at (0,{6/7});
+% \coordinate (E) at (-0.9571,0.7071);
+% \coordinate (F) at (0.9571,-0.7071);
+% \draw (0,0) circle (0.75);
+% \draw (B) circle (1);
+% \draw (C) circle (1);
+% \draw (D) circle ({3/28});
+% \fill (B) circle (1.5pt);
+% \fill (C) circle (1.5pt);
+% \draw[dashed] (B) -- (E);
+% \draw[dashed] (C) -- (F);
+% \draw (B) -- (C);
+% \node at (D) {$C_4$};
+% \node at (-1.375,0) {$C_1$};
+% \node at (1.375,0) {$C_2$};
+% \node at (0,-0.125) {$\frac{1}{2}$};
+% \node at (-0.4,-0.4) {$C_3$};
+% \node at (-0.85,0.70) {$1$};
+% \node at (0.85,-0.7) {$1$};
+% \end{tikzpicture}
+(A) $\frac{1}{14}$
+(B) $\frac{1}{12}$
+(C) $\frac{1}{10}$
+(D) $\frac{3}{28}$
+(E) $\frac{1}{9}$
+% images: /uploads/diagrams/a6104cbe93315b7e3b514e40633974ae.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 18](https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_12A_Problems/Problem_18)

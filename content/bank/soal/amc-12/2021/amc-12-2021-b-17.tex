@@ -1,0 +1,49 @@
+% ---
+% id: amc-12-2021-b-17
+% status: tinjau
+% sumber:
+%   label: AMC 12 2021 B/17
+%   kompetisi: AMC 12
+%   tahun: 2021
+%   babak: B
+%   nomor: '17'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2021_AMC_12B_Problems/Problem_17
+%   atribusi: AMC 12 2021 B
+%   asal: masuk/2026-12-25-amc-12-2021-b-d87f/AMC_12B_2021.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: B
+% asli: content/bank/masuk/2026-12-25-amc-12-2021-b-d87f/asli/amc-12-2021-b-17.txt
+% ---
+\begin{problem}
+Let $ABCD$ be an isosceles trapezoid having parallel bases $\overline{AB}$ and $\overline{CD}$ with $AB>CD.$ Line segments from a point inside $ABCD$ to the vertices divide the trapezoid into four triangles whose areas are $2, 3, 4,$ and $5$ starting with the triangle with base $\overline{CD}$ and moving clockwise as shown in the diagram below. What is the ratio $\frac{AB}{CD}?$
+
+\begin{center}
+\begin{tikzpicture}[scale=3]
+\coordinate (A) at (-1,0);
+\coordinate (B) at (1,0);
+\coordinate (C) at (0.3,0.9);
+\coordinate (D) at (-0.3,0.9);
+\coordinate (P) at (0.2,0.5);
+\draw (A) -- (B) -- (C) -- (D) -- cycle;
+\draw (A) -- (P);
+\draw (B) -- (P);
+\draw (C) -- (P);
+\draw (D) -- (P);
+\foreach \p in {A,B,C,D,P} \fill (\p) circle (1pt);
+\node[left,font=\footnotesize] at (A) {$A$};
+\node[right,font=\footnotesize] at (B) {$B$};
+\node[right,font=\footnotesize] at (C) {$C$};
+\node[left,font=\footnotesize] at (D) {$D$};
+\node[font=\footnotesize] at (0.1,0.75) {$2$};
+\node[font=\footnotesize] at (0.4,0.5) {$3$};
+\node[font=\footnotesize] at (0.15,0.2) {$4$};
+\node[font=\footnotesize] at (-0.3,0.5) {$5$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$3$}{$2+\sqrt{2}$}{$1+\sqrt{6}$}{$2\sqrt{3}$}{$3\sqrt{2}$}
+\end{problem}

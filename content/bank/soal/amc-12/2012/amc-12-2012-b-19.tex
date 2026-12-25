@@ -1,0 +1,73 @@
+% ---
+% id: amc-12-2012-b-19
+% status: tinjau
+% sumber:
+%   label: AMC 12 2012 B/19
+%   kompetisi: AMC 12
+%   tahun: 2012
+%   babak: B
+%   nomor: '19'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2012_AMC_12B_Problems/Problem_19
+%   atribusi: AMC 12 2012 B
+%   asal: masuk/2026-12-25-amc-12-2012-b-cwu1/AMC_12B_2012.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: A
+% asli: content/bank/masuk/2026-12-25-amc-12-2012-b-cwu1/asli/amc-12-2012-b-19.txt
+% ---
+\begin{problem}
+A unit cube has vertices $P_1,P_2,P_3,P_4,P_1',P_2',P_3',$ and $P_4'$. Vertices $P_2$, $P_3$, and $P_4$ are adjacent to $P_1$, and for $1\le i\le 4,$ vertices $P_i$ and $P_i'$ are opposite to each other. A regular octahedron has one vertex in each of the segments $P_1P_2$, $P_1P_3$, $P_1P_4$, $P_1'P_2'$, $P_1'P_3'$, and $P_1'P_4'$. What is the octahedron's side length?
+
+\begin{center}
+\begin{tikzpicture}[x={(1cm,0cm)},y={(0.35cm,0.35cm)},z={(0cm,1cm)},scale=2]
+\coordinate (P1) at (-1,-1,-1);
+\coordinate (P2) at (-1,1,-1);
+\coordinate (P3) at (-1,-1,1);
+\coordinate (P4) at (1,-1,-1);
+\coordinate (Q1) at (1,1,1);
+\coordinate (Q2) at (1,-1,1);
+\coordinate (Q3) at (1,1,-1);
+\coordinate (Q4) at (-1,1,1);
+\coordinate (T2) at (-1,0.5,-1);
+\coordinate (T3) at (-1,-1,0.5);
+\coordinate (T4) at (0.5,-1,-1);
+\coordinate (S2) at (1,-0.5,1);
+\coordinate (S3) at (1,1,-0.5);
+\coordinate (S4) at (-0.5,1,1);
+\draw[gray] (T2) -- (T3) -- (T4) -- cycle;
+\draw[gray] (S2) -- (T3) -- (S4) -- cycle;
+\draw[gray] (S2) -- (T4);
+\draw[gray] (T2) -- (S4);
+\draw[gray,densely dashed] (T4) -- (S3) -- (T2);
+\draw[gray,densely dashed] (S4) -- (S3) -- (S2);
+\draw (P1) -- (P2);
+\draw (P1) -- (P3);
+\draw (P1) -- (P4);
+\draw (Q1) -- (Q2);
+\draw (Q1) -- (Q3);
+\draw (Q1) -- (Q4);
+\draw (P4) -- (Q2);
+\draw (P4) -- (Q3);
+\draw (P2) -- (Q4);
+\draw (P2) -- (Q3);
+\draw (P3) -- (Q4);
+\draw (P3) -- (Q2);
+\foreach \p in {P1,P2,P3,P4,Q1,Q2,Q3,Q4,T2,T3,T4,S2,S3,S4} {
+ \fill (\p) circle (1.2pt);
+}
+\node at (P1) [anchor=north east] {$P_1$};
+\node at (P2) [anchor=north east] {$P_2$};
+\node at (P3) [anchor=east] {$P_3$};
+\node at (P4) [anchor=north west] {$P_4$};
+\node at (Q1) [anchor=south west] {$P'_1$};
+\node at (Q2) [anchor=north west] {$P'_2$};
+\node at (Q3) [anchor=west] {$P'_3$};
+\node at (Q4) [anchor=south] {$P'_4$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{3\sqrt{2}}{4}$}{$\frac{7\sqrt{6}}{16}$}{$\frac{\sqrt{5}}{2}$}{$\frac{2\sqrt{3}}{3}$}{$\frac{\sqrt{6}}{2}$}
+\end{problem}

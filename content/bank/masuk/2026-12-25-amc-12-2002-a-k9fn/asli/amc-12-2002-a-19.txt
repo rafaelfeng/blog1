@@ -1,0 +1,27 @@
+% === Soal 19 | Topik: aljabar | Sumber: AMC 12A 2002 | Tipe: mcq ===
+The graph of the function $f$ is shown below. How many solutions does the equation $f(f(x))=6$ have?
+
+% \begin{tikzpicture}[scale=0.5,line width=0.8pt]
+%     \draw[->] (-7.5,0) -- (7.3,0) node[right] {$x$};
+%     \draw[->] (0,-6.5) -- (0,7.3) node[above] {$y$};
+%     \foreach \x in {-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6} {
+%       \draw (\x,0.12) -- (\x,-0.12);
+%     }
+%     \foreach \y in {-6,-5,-4,-3,-2,-1,1,2,3,4,5,6} {
+%       \draw (0.12,\y) -- (-0.12,\y);
+%     }
+%     \draw (-7,-4) -- (-2,6) -- (0,0) -- (1,6) -- (5,-6);
+%     \fill (-7,-4) circle (2pt) node[below] {$(-7,-4)$};
+%     \fill (-2,6) circle (2pt) node[left] {$(-2,6)$};
+%     \fill (1,6) circle (2pt) node[above right] {$(1,6)$};
+%     \fill (5,-6) circle (2pt) node[below right] {$(5,-6)$};
+%     \end{tikzpicture}
+(A) $2$
+(B) $4$
+(C) $5$
+(D) $6$
+(E) $7$
+% images: /uploads/diagrams/442902e08816e22077937458096d093c.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 19](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_19)

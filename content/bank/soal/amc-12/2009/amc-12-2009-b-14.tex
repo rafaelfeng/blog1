@@ -1,0 +1,41 @@
+% ---
+% id: amc-12-2009-b-14
+% status: tinjau
+% sumber:
+%   label: AMC 12 2009 B/14
+%   kompetisi: AMC 12
+%   tahun: 2009
+%   babak: B
+%   nomor: '14'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2009_AMC_12B_Problems/Problem_14
+%   atribusi: AMC 12 2009 B
+%   asal: masuk/2026-12-25-amc-12-2009-b-hsqa/AMC_12B_2009.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: C
+% asli: content/bank/masuk/2026-12-25-amc-12-2009-b-hsqa/asli/amc-12-2009-b-14.txt
+% ---
+\begin{problem}
+Five unit squares are arranged in the coordinate plane as shown, with the lower left corner at the origin. The slanted line, extending from $(c,0)$ to $(3,3)$, divides the entire region into two regions of equal area. What is $c$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\fill[gray] ({2/3},0) -- (2,0) -- (2,1) -- (3,1) -- (3,3) -- cycle;
+\draw[->] (-0.5,0) -- (4,0) node[right] {$x$};
+\draw[->] (0,-0.5) -- (0,4) node[above] {$y$};
+\draw (0,0) rectangle (1,1);
+\draw (1,0) rectangle (2,1);
+\draw (1,1) rectangle (2,2);
+\draw (2,1) rectangle (3,2);
+\draw (2,2) rectangle (3,3);
+\draw ({2/3},0) -- (3,3);
+\node[below] at ({2/3},0) {$(c,0)$};
+\node[above right] at (3,3) {$(3,3)$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac12$}{$\frac35$}{$\frac23$}{$\frac34$}{$\frac45$}
+\end{problem}

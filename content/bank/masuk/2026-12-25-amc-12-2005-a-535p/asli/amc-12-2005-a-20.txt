@@ -1,0 +1,17 @@
+% === Soal 20 | Topik: aljabar | Sumber: AMC 12A 2005 | Tipe: mcq ===
+For each $x$ in $[0,1]$, define
+
+\[f(x) = \begin{cases}
+ 2x, \qquad\qquad \mathrm{if} \quad 0 \leq x \leq \frac{1}{2}\\
+ 2-2x, \qquad \mathrm{if} \quad \frac{1}{2} < x \leq 1.
+\end{cases}\]
+
+Let $f^{[2]}(x) = f(f(x))$, and $f^{[n + 1]}(x) = f^{[n]}(f(x))$ for each integer $n \geq 2$. For how many values of $x$ in $[0,1]$ is $f^{[2005]}(x) = 1/2$?
+(A) $0$
+(B) $2005$
+(C) $4010$
+(D) $2005^2$
+(E) $2^{2005}$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 20](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_20)

@@ -1,0 +1,22 @@
+% === Soal 12 | Topik: geometri | Sumber: AMC 12A 2016 | Tipe: mcq ===
+In $\triangle ABC$, $AB = 6$, $BC = 7$, and $CA = 8$. Point $D$ lies on $\overline{BC}$, and $\overline{AD}$ bisects $\angle BAC$. Point $E$ lies on $\overline{AC}$, and $\overline{BE}$ bisects $\angle ABC$. The bisectors intersect at $F$. What is the ratio $AF$ : $FD$?
+
+% \begin{tikzpicture}[scale=0.7]
+% \draw (0,0) -- (6,0) -- (4.25,{sqrt(735)/4}) -- (0,0) -- (5.25,{3*sqrt(735)/28});
+% \draw (6,0) -- ({51/26},{3*sqrt(735)/26});
+% \node at (0,0) [anchor=north east] {$A$};
+% \node at (6,0) [anchor=north west] {$B$};
+% \node at (4.25,{sqrt(735)/4}) [anchor=south] {$C$};
+% \node at (5.25,{3*sqrt(735)/28}) [anchor=south west] {$D$};
+% \node at ({51/26},{3*sqrt(735)/26}) [anchor=south east] {$E$};
+% \node at (3.5,{sqrt(735)/14}) [anchor=south] {$F$};
+% \end{tikzpicture}
+(A) $3:2$
+(B) $5:3$
+(C) $2:1$
+(D) $7:3$
+(E) $5:2$
+% images: /uploads/diagrams/299449da0456fdaf18bcc358fba7f438.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 12](https://artofproblemsolving.com/wiki/index.php?title=2016_AMC_12A_Problems/Problem_12)

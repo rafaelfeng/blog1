@@ -1,0 +1,47 @@
+% ---
+% id: amc-12-2004-b-10
+% status: tinjau
+% sumber:
+%   label: AMC 12 2004 B/10
+%   kompetisi: AMC 12
+%   tahun: 2004
+%   babak: B
+%   nomor: '10'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12B_Problems/Problem_10
+%   atribusi: AMC 12 2004 B
+%   asal: masuk/2026-12-25-amc-12-2004-b-1yly/AMC_12B_2004.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: A
+% asli: content/bank/masuk/2026-12-25-amc-12-2004-b-1yly/asli/amc-12-2004-b-10.txt
+% ---
+\begin{problem}
+An annulus is the region between two concentric circles. The concentric circles in the figure have radii $b$ and $c$, with $b>c$. Let $OX$ be a radius of the larger circle, let $XZ$ be tangent to the smaller circle at $Z$, and let $OY$ be the radius of the larger circle that contains $Z$. Let $a=XZ$, $d=YZ$, and $e=XY$. What is the area of the annulus?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\filldraw[fill=gray!20] (0,0) circle (2.5);
+\filldraw[fill=white] (0,0) circle (1.5);
+\draw (2,1.5) -- (0,0) -- (0,2.5);
+\draw (0,2.5) -- (2,1.5) -- (0,1.5);
+\fill (0,0) circle (2.5pt);
+\fill (2,1.5) circle (2.5pt);
+\fill (0,1.5) circle (2.5pt);
+\fill (0,2.5) circle (2.5pt);
+\node at (0,0) [anchor=north east] {$O$};
+\node at (2,1.5) [anchor=west] {$X$};
+\node at (0,2.5) [anchor=south] {$Y$};
+\node at (0,1.5) [anchor=north east] {$Z$};
+\node at (1,1.5) [anchor=south] {$a$};
+\node at (0.5,0.375) [anchor=north west] {$b$};
+\node at (0,0.75) [anchor=west] {$c$};
+\node at (0,2) [anchor=east] {$d$};
+\node at (0.7,2.075) [anchor=north east] {$e$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\pi a^2$}{$\pi b^2$}{$\pi c^2$}{$\pi d^2$}{$\pi e^2$}
+\end{problem}

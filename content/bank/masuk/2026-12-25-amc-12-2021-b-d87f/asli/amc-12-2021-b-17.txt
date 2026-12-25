@@ -1,0 +1,33 @@
+% === Soal 17 | Topik: geometri | Sumber: AMC 12B 2021 | Tipe: mcq ===
+Let $ABCD$ be an isosceles trapezoid having parallel bases $\overline{AB}$ and $\overline{CD}$ with $AB>CD.$ Line segments from a point inside $ABCD$ to the vertices divide the trapezoid into four triangles whose areas are $2, 3, 4,$ and $5$ starting with the triangle with base $\overline{CD}$ and moving clockwise as shown in the diagram below. What is the ratio $\frac{AB}{CD}?$
+
+% \begin{tikzpicture}[scale=3]
+% \coordinate (A) at (-1,0);
+% \coordinate (B) at (1,0);
+% \coordinate (C) at (0.3,0.9);
+% \coordinate (D) at (-0.3,0.9);
+% \coordinate (P) at (0.2,0.5);
+% \draw (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw (A) -- (P);
+% \draw (B) -- (P);
+% \draw (C) -- (P);
+% \draw (D) -- (P);
+% \foreach \p in {A,B,C,D,P} \fill (\p) circle (1pt);
+% \node[left,font=\footnotesize] at (A) {$A$};
+% \node[right,font=\footnotesize] at (B) {$B$};
+% \node[right,font=\footnotesize] at (C) {$C$};
+% \node[left,font=\footnotesize] at (D) {$D$};
+% \node[font=\footnotesize] at (0.1,0.75) {$2$};
+% \node[font=\footnotesize] at (0.4,0.5) {$3$};
+% \node[font=\footnotesize] at (0.15,0.2) {$4$};
+% \node[font=\footnotesize] at (-0.3,0.5) {$5$};
+% \end{tikzpicture}
+(A) $3$
+(B) $2+\sqrt{2}$
+(C) $1+\sqrt{6}$
+(D) $2\sqrt{3}$
+(E) $3\sqrt{2}$
+% images: /uploads/diagrams/62f6ef2759e4d79429c3f58f53a6311c.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 17](https://artofproblemsolving.com/wiki/index.php?title=2021_AMC_12B_Problems/Problem_17)

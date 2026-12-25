@@ -1,0 +1,37 @@
+% ---
+% id: amc-12-2022-b-13
+% status: tinjau
+% sumber:
+%   label: AMC 12 2022 B/13
+%   kompetisi: AMC 12
+%   tahun: 2022
+%   babak: B
+%   nomor: '13'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_12B_Problems/Problem_13
+%   atribusi: AMC 12 2022 B
+%   asal: masuk/2026-12-25-amc-12-2022-b-nkmb/AMC_12B_2022.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: D
+% asli: content/bank/masuk/2026-12-25-amc-12-2022-b-nkmb/asli/amc-12-2022-b-13.txt
+% ---
+\begin{problem}
+The diagram below shows a rectangle with side lengths $4$ and $8$ and a square with side length $5$. Three vertices of the square lie on three different sides of the rectangle, as shown. What is the area of the region inside both the square and the rectangle?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\filldraw[fill=gray!50,draw=black] (4,0) -- (8,3) -- (7.25,4) -- (1,4) -- cycle;
+\draw[line width=1.1pt] (0,0) -- (8,0) -- (8,4) -- (0,4) -- cycle;
+\draw[line width=1.1pt] (1,0) -- (1,4) -- (4,0) -- (8,3) -- (5,7) -- (1,4);
+\node[right] at (8,2) {$4$};
+\node[below] at (4,0) {$8$};
+\node[above left] at (3,5.5) {$5$};
+\draw[line width=1.1pt] (1,0.35) -- (1.35,0.35) -- (1.35,0);
+\end{tikzpicture}
+\end{center}
+
+\choices{$15\dfrac{1}{8}$}{$15\dfrac{3}{8}$}{$15\dfrac{1}{2}$}{$15\dfrac{5}{8}$}{$15\dfrac{7}{8}$}
+\end{problem}

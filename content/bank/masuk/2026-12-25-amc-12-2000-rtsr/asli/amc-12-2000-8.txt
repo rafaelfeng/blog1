@@ -1,0 +1,32 @@
+% === Soal 8 | Topik: aljabar | Sumber: AMC 12 2000 | Tipe: mcq ===
+Figures $0$, $1$, $2$, and $3$ consist of $1$, $5$, $13$, and $25$ nonoverlapping unit squares, respectively. If the pattern were continued, how many nonoverlapping unit squares would there be in figure 100?
+
+% \begin{tikzpicture}[scale=0.32]
+% \draw (0,0) rectangle (1,1);
+% \draw (9,0) rectangle (10,3);
+% \draw (8,1) rectangle (11,2);
+% \draw (19,0) rectangle (20,5);
+% \draw (18,1) rectangle (21,4);
+% \draw (17,2) rectangle (22,3);
+% \draw (32,0) rectangle (33,7);
+% \draw (29,3) rectangle (36,4);
+% \draw (31,1) rectangle (34,6);
+% \draw (30,2) rectangle (35,5);
+% \node[below] at (0.5,-1) {Figure};
+% \node[below] at (0.5,-2.5) {$0$};
+% \node[below] at (9.5,-1) {Figure};
+% \node[below] at (9.5,-2.5) {$1$};
+% \node[below] at (19.5,-1) {Figure};
+% \node[below] at (19.5,-2.5) {$2$};
+% \node[below] at (32.5,-1) {Figure};
+% \node[below] at (32.5,-2.5) {$3$};
+% \end{tikzpicture}
+(A) $10401$
+(B) $19801$
+(C) $20201$
+(D) $39801$
+(E) $40801$
+% images: /uploads/diagrams/a07c7903f5fe2464175f88ab4d5ff2c8.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 8](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_8)

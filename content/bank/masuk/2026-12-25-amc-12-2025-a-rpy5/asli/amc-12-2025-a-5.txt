@@ -1,0 +1,25 @@
+% === Soal 5 | Topik: aljabar | Sumber: AMC 12A 2025 | Tipe: mcq ===
+In the figure below, the outside square contains infinitely many squares, each of them with the same center and sides parallel to the outside square. The ratio of the side length of a square to the side length of the next inner square is $k$, where $0 < k < 1.$ The spaces between squares are alternately shaded as shown in the figure (which is not necessarily drawn to scale).
+
+% \begin{tikzpicture}[scale=0.9]
+% \foreach \i in {12,11,...,0} {
+%   \pgfmathsetmacro{\s}{6*0.767^\i}
+%   \pgfmathtruncatemacro{\shade}{mod(12-\i,2)}
+%   \ifnum\shade=0
+%     \filldraw[fill=red!30,draw=black] ({-\s/2},{-\s/2}) rectangle ({\s/2},{\s/2});
+%   \else
+%     \filldraw[fill=white,draw=black] ({-\s/2},{-\s/2}) rectangle ({\s/2},{\s/2});
+%   \fi
+% }
+% \end{tikzpicture}
+
+The area of the shaded portion of the figure is $64\%$ of the area of the original square. What is $k$?
+(A) $\frac{3}{5}$
+(B) $\frac{16}{25}$
+(C) $\frac{2}{3}$
+(D) $\frac{3}{4}$
+(E) $\frac{4}{5}$
+% images: /uploads/diagrams/9bd4f46f16b41e2ed93544c2269dd889.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 5](https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_12A_Problems/Problem_5)

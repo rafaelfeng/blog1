@@ -1,0 +1,41 @@
+% ---
+% id: amc-12-2025-a-24
+% status: tinjau
+% sumber:
+%   label: AMC 12 2025 A/24
+%   kompetisi: AMC 12
+%   tahun: 2025
+%   babak: A
+%   nomor: '24'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_12A_Problems/Problem_24
+%   atribusi: AMC 12 2025 A
+%   asal: masuk/2026-12-25-amc-12-2025-a-rpy5/AMC_12A_2025.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: C
+% asli: content/bank/masuk/2026-12-25-amc-12-2025-a-rpy5/asli/amc-12-2025-a-24.txt
+% ---
+\begin{problem}
+A circle of radius $r$ is surrounded by $12$ circles of radius $1,$ externally tangent to the central circle and sequentially tangent to each other, as shown. Then $r$ can be written as $\sqrt a + \sqrt b + c,$ where $a, b, c$ are integers. What is $a+b+c?$
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7,line width=1pt]
+\def\rr{2.925}
+\draw[line width=1.5pt] (0,0) circle (\rr);
+\foreach \i in {0,...,11} {
+ \draw ({(\rr+1)*cos(\i*30)},{(\rr+1)*sin(\i*30)}) circle (1);
+}
+\fill (0,0) circle (2pt);
+\fill ({\rr+1},0) circle (2pt);
+\draw[line width=0.5pt] (0,0) -- (\rr,0);
+\draw[line width=0.5pt] ({\rr+1},0) -- ({\rr+2},0);
+\node[above] at ({\rr/2},0) {$r$};
+\node[above] at ({\rr+1.5},0) {$1$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$3$}{$5$}{$7$}{$9$}{$11$}
+\end{problem}

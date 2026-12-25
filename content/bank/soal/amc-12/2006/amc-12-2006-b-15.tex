@@ -1,0 +1,55 @@
+% ---
+% id: amc-12-2006-b-15
+% status: tinjau
+% sumber:
+%   label: AMC 12 2006 B/15
+%   kompetisi: AMC 12
+%   tahun: 2006
+%   babak: B
+%   nomor: '15'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2006_AMC_12B_Problems/Problem_15
+%   atribusi: AMC 12 2006 B
+%   asal: masuk/2026-12-25-amc-12-2006-b-5fv4/AMC_12B_2006.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: B
+% asli: content/bank/masuk/2026-12-25-amc-12-2006-b-5fv4/asli/amc-12-2006-b-15.txt
+% ---
+\begin{problem}
+Circles with centers $O$ and $P$ have radii 2 and 4, respectively, and are externally tangent. Points $A$ and $B$ are on the circle centered at $O$, and points $C$ and $D$ are on the circle centered at $P$, such that $\overline{AD}$ and $\overline{BC}$ are common external tangents to the circles. What is the area of hexagon $AOBCPD$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\coordinate (O) at (6,0);
+\coordinate (P) at (12,0);
+\coordinate (A) at ({32/6},{8*sqrt(2)/6});
+\coordinate (B) at ({32/6},{-8*sqrt(2)/6});
+\coordinate (C) at ({64/6},{-16*sqrt(2)/6});
+\coordinate (D) at ({64/6},{16*sqrt(2)/6});
+\draw (O) circle (2);
+\draw (P) circle (4);
+\draw ({0.7*32/6},{0.7*8*sqrt(2)/6}) -- ({1.2*64/6},{1.2*16*sqrt(2)/6});
+\draw ({0.7*32/6},{-0.7*8*sqrt(2)/6}) -- ({1.2*64/6},{-1.2*16*sqrt(2)/6});
+\draw (O) -- (P);
+\draw (A) -- (O);
+\draw (B) -- (O);
+\draw (C) -- (P);
+\draw (D) -- (P);
+\node[above left] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below left] at (C) {$C$};
+\node[above left] at (D) {$D$};
+\fill (O) circle (2pt);
+\fill (P) circle (2pt);
+\node[below right] at (O) {$O$};
+\node[below right] at (P) {$P$};
+\node[right] at ({(32/6+6)/2},{8*sqrt(2)/12}) {$2$};
+\node[right] at ({(64/6+12)/2},{16*sqrt(2)/12}) {$4$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$18\sqrt {3}$}{$24\sqrt {2}$}{$36$}{$24\sqrt {3}$}{$32\sqrt {2}$}
+\end{problem}

@@ -1,0 +1,43 @@
+% === Soal 21 | Topik: geometri | Sumber: AMC 12B 2012 | Tipe: mcq ===
+Square $AXYZ$ is inscribed in equiangular hexagon $ABCDEF$ with $X$ on $\overline{BC}$, $Y$ on $\overline{DE}$, and $Z$ on $\overline{EF}$. Suppose that $AB=40$, and $EF=41(\sqrt{3}-1)$. What is the side-length of the square?
+
+% \begin{tikzpicture}[scale=1.2]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (2.5,0);
+% \coordinate (C) at (3.75,2.1651);
+% \coordinate (D) at (2.875,3.6806);
+% \coordinate (E) at (-0.315,3.6806);
+% \coordinate (F) at (-1.215,2.1217);
+% \coordinate (X) at (2.9313,0.7469);
+% \coordinate (Z) at (-0.7469,2.9313);
+% \coordinate (Y) at (2.1844,3.6782);
+% \draw[line width=1pt] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+% \draw[dashed] (A) -- (X) -- (Y) -- (Z) -- cycle;
+% \fill (A) circle (1.5pt);
+% \node at (A) [anchor=east] {$A$};
+% \fill (B) circle (1.5pt);
+% \node at (B) [anchor=west] {$B$};
+% \fill (C) circle (1.5pt);
+% \node at (C) [anchor=west] {$C$};
+% \fill (D) circle (1.5pt);
+% \node at (D) [anchor=200] {$D$};
+% \fill (E) circle (1.5pt);
+% \node at (E) [anchor=280] {$E$};
+% \fill (F) circle (1.5pt);
+% \node at (F) [anchor=east] {$F$};
+% \fill (X) circle (1.5pt);
+% \node at (X) [anchor=west] {$X$};
+% \fill (Y) circle (1.5pt);
+% \node at (Y) [anchor=south] {$Y$};
+% \fill (Z) circle (1.5pt);
+% \node at (Z) [anchor=east] {$Z$};
+% \end{tikzpicture}
+(A) $29\sqrt{3}$
+(B) $\frac{21}{2}\sqrt{2}+\frac{41}{2}\sqrt{3}$
+(C) $20\sqrt{3}+16$
+(D) $20\sqrt{2}+13\sqrt{3}$
+(E) $21\sqrt{6}$
+% images: /uploads/diagrams/83eee57174077ed61f9f8a4b539846f4.png
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 21](https://artofproblemsolving.com/wiki/index.php?title=2012_AMC_12B_Problems/Problem_21)

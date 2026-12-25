@@ -1,0 +1,30 @@
+% === Soal 23 | Topik: geometri | Sumber: AMC 12B 2006 | Tipe: mcq ===
+Isosceles $\triangle ABC$ has a right angle at $C$. Point $P$ is inside $\triangle ABC$, such that $PA=11$, $PB=7$, and $PC=6$. Legs $\overline{AC}$ and $\overline{BC}$ have length $s=\sqrt{a+b\sqrt{2}}$, where $a$ and $b$ are positive integers. What is $a+b$?
+
+% \begin{tikzpicture}[scale=0.45]
+% \coordinate (B) at (0,{sqrt(85+42*sqrt(2))});
+% \coordinate (A) at ({sqrt(85+42*sqrt(2))},0);
+% \coordinate (C) at (0,0);
+% \coordinate (P) at (2.4717,5.4672);
+% \draw (A) -- (B) -- (C) -- cycle;
+% \draw (P) -- (A);
+% \draw (P) -- (B);
+% \draw (P) -- (C);
+% \fill (A) circle (2pt);
+% \fill (B) circle (2pt);
+% \fill (C) circle (2pt);
+% \fill (P) circle (2pt);
+% \node[right] at (A) {A};
+% \node[above] at (B) {B};
+% \node[below left] at (C) {C};
+% \node[above right] at (P) {P};
+% \end{tikzpicture}
+(A) $85$
+(B) $91$
+(C) $108$
+(D) $121$
+(E) $127$
+% images: /uploads/diagrams/4b448237993e06fb76b0a0ea43ec64c8.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 23](https://artofproblemsolving.com/wiki/index.php?title=2006_AMC_12B_Problems/Problem_23)

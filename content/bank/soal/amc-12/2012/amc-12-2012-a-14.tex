@@ -1,0 +1,43 @@
+% ---
+% id: amc-12-2012-a-14
+% status: tinjau
+% sumber:
+%   label: AMC 12 2012 A/14
+%   kompetisi: AMC 12
+%   tahun: 2012
+%   babak: A
+%   nomor: '14'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2012_AMC_12A_Problems/Problem_14
+%   atribusi: AMC 12 2012 A
+%   asal: masuk/2026-12-25-amc-12-2012-a-a2ta/AMC_12A_2012.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: E
+% asli: content/bank/masuk/2026-12-25-amc-12-2012-a-a2ta/asli/amc-12-2012-a-14.txt
+% ---
+\begin{problem}
+The closed curve in the figure is made up of $9$ congruent circular arcs each of length $\frac{2\pi}{3}$, where each of the centers of the corresponding circles is among the vertices of a regular hexagon of side $2$. What is the area enclosed by the curve?
+
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\node[font=\footnotesize] at (0,1) {$\circ$};
+\node[font=\footnotesize] at (0.865,0.5) {$\circ$};
+\node[font=\footnotesize] at (-0.865,0.5) {$\circ$};
+\node[font=\footnotesize] at (0.865,-0.5) {$\circ$};
+\node[font=\footnotesize] at (-0.865,-0.5) {$\circ$};
+\node[font=\footnotesize] at (0,-1) {$\circ$};
+\foreach \p in {(0,1.5),(-0.4325,0.75),(0.4325,0.75),(-0.4325,-0.75),(0.4325,-0.75),(-0.865,0),(0.865,0),(-1.2975,-0.75),(1.2975,-0.75)} \fill \p circle (1.2pt);
+\begin{scope}[shift={(0,1)}] \draw (210:0.5) arc (210:330:0.5); \end{scope}
+\begin{scope}[shift={(0.865,0.5)}] \draw (150:0.5) arc (150:270:0.5); \end{scope}
+\begin{scope}[shift={(0.865,-0.5)}] \draw (90:0.5) arc (90:210:0.5); \end{scope}
+\begin{scope}[shift={(0,-1)}] \draw (30:0.5) arc (30:150:0.5); \end{scope}
+\begin{scope}[shift={(-0.865,-0.5)}] \draw (330:0.5) arc (330:450:0.5); \end{scope}
+\begin{scope}[shift={(-0.865,0.5)}] \draw (-90:0.5) arc (-90:30:0.5); \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\choices{$2\pi+6$}{$2\pi+4\sqrt3$}{$3\pi+4$}{$2\pi+3\sqrt3+2$}{$\pi+6\sqrt3$}
+\end{problem}

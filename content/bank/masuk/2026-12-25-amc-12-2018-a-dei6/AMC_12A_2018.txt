@@ -1,0 +1,329 @@
+% Judul  : AMC 12A 2018
+% Bundle : MAA - AMC AIME A(J)HSME USA(J)MO / AMC 12
+% Set ID : amc-12a-2018-6mn7py
+% Desk   : AMC 12: American Mathematics Competitions 12, untuk siswa kelas 12 ke bawah.
+% Sumber : Soal & pembahasan AoPS — https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems
+% Item   : 25
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: AMC 12A 2018 | Tipe: mcq ===
+A large urn contains $100$ balls, of which $36 \%$ are red and the rest are blue. How many of the blue balls must be removed so that the percentage of red balls in the urn will be $72 \%$? (No red balls are to be removed.)
+(A) $28$
+(B) $32$
+(C) $36$
+(D) $50$
+(E) $64$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 1](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_1)
+
+% === Soal 2 | Topik: kombinatorika | Sumber: AMC 12A 2018 | Tipe: mcq ===
+While exploring a cave, Carl comes across a collection of $5$-pound rocks worth $\$14$ each, $4$-pound rocks worth $\$11$ each, and $1$-pound rocks worth $\$2$ each. There are at least $20$ of each size. He can carry at most $18$ pounds. What is the maximum value, in dollars, of the rocks he can carry out of the cave?
+(A) $48$
+(B) $49$
+(C) $50$
+(D) $51$
+(E) $52$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 2](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_2)
+
+% === Soal 3 | Topik: kombinatorika | Sumber: AMC 12A 2018 | Tipe: mcq ===
+How many ways can a student schedule $3$ mathematics courses -- algebra, geometry, and number theory -- in a $6$-period day if no two mathematics courses can be taken in consecutive periods? (What courses the student takes during the other $3$ periods is of no concern here.)
+(A) $3$
+(B) $6$
+(C) $12$
+(D) $18$
+(E) $24$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 3](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_3)
+
+% === Soal 4 | Topik: aljabar | Sumber: AMC 12A 2018 | Tipe: mcq ===
+Alice, Bob, and Charlie were on a hike and were wondering how far away the nearest town was. When Alice said, "We are at least $6$ miles away," Bob replied, "We are at most $5$ miles away." Charlie then remarked, "Actually the nearest town is at most $4$ miles away." It turned out that none of the three statements were true. Let $d$ be the distance in miles to the nearest town. Which of the following intervals is the set of all possible values of $d$?
+(A) $(0,4)$
+(B) $(4,5)$
+(C) $(4,6)$
+(D) $(5,6)$
+(E) $(5,\infty)$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 4](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_4)
+
+% === Soal 5 | Topik: aljabar | Sumber: AMC 12A 2018 | Tipe: mcq ===
+What is the sum of all possible values of $k$ for which the polynomials $x^2 - 3x + 2$ and $x^2 - 5x + k$ have a root in common?
+(A) $3$
+(B) $4$
+(C) $5$
+(D) $6$
+(E) $10$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 5](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_5)
+
+% === Soal 6 | Topik: aljabar | Sumber: AMC 12A 2018 | Tipe: mcq ===
+For positive integers $m$ and $n$ such that $m+10<n+1$, both the mean and the median of the set $\{m, m+4, m+10, n+1, n+2, 2n\}$ are equal to $n$. What is $m+n$?
+(A) $20$
+(B) $21$
+(C) $22$
+(D) $23$
+(E) $24$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 6](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_6)
+
+% === Soal 7 | Topik: teori-bilangan | Sumber: AMC 12A 2018 | Tipe: mcq ===
+For how many (not necessarily positive) integer values of $n$ is the value of $4000\cdot \left(\tfrac{2}{5}\right)^n$ an integer?
+(A) $3$
+(B) $4$
+(C) $6$
+(D) $8$
+(E) $9$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 7](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_7)
+
+% === Soal 8 | Topik: geometri | Sumber: AMC 12A 2018 | Tipe: mcq ===
+All of the triangles in the diagram below are similar to isosceles triangle $ABC$, in which $AB=AC$. Each of the $7$ smallest triangles has area $1,$ and $\triangle ABC$ has area $40$. What is the area of trapezoid $DBCE$?
+
+% \begin{tikzpicture}[scale=0.18]
+% \draw (0,0) -- (60,0) -- (50,10) -- (30,30) -- (10,10) -- cycle;
+% \draw (10,10) -- (50,10);
+% \draw (10,10) -- (15,15) -- (20,10) -- (25,15) -- (30,10) -- (35,15) -- (40,10) -- (45,15) -- (50,10);
+% \draw (15,15) -- (45,15);
+% \fill (0,0) circle (2.5pt) node[below left] {$B$};
+% \fill (60,0) circle (2.5pt) node[below right] {$C$};
+% \fill (50,10) circle (2.5pt) node[right] {$E$};
+% \fill (10,10) circle (2.5pt) node[left] {$D$};
+% \fill (30,30) circle (2.5pt) node[above] {$A$};
+% \end{tikzpicture}
+(A) $16$
+(B) $18$
+(C) $20$
+(D) $22$
+(E) $24$
+% images: /uploads/diagrams/2626590ec30b03865e49d6d28f79ab13.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 8](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_8)
+
+% === Soal 9 | Topik: aljabar | Sumber: AMC 12A 2018 | Tipe: mcq ===
+Which of the following describes the largest subset of values of $y$ within the closed interval $[0,\pi]$ for which
+\[\sin(x+y)\leq \sin(x)+\sin(y)\]for every $x$ between $0$ and $\pi$, inclusive?
+(A) $y=0$
+(B) $0\leq y\leq \frac{\pi}{4}$
+(C) $0\leq y\leq \frac{\pi}{2}$
+(D) $0\leq y\leq \frac{3\pi}{4}$
+(E) $0\leq y\leq \pi$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 9](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_9)
+
+% === Soal 10 | Topik: aljabar | Sumber: AMC 12A 2018 | Tipe: mcq ===
+How many ordered pairs of real numbers $(x,y)$ satisfy the following system of equations?
+\begin{align*}
+x+3y&=3 \\
+\big||x|-|y|\big|&=1
+\end{align*}
+(A) $1$
+(B) $2$
+(C) $3$
+(D) $4$
+(E) $8$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 10](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_10)
+
+% === Soal 11 | Topik: geometri | Sumber: AMC 12A 2018 | Tipe: mcq ===
+A paper triangle with sides of lengths $3,4,$ and $5$ inches, as shown, is folded so that point $A$ falls on point $B$. What is the length in inches of the crease?
+
+% \begin{tikzpicture}[scale=1.2]
+% \filldraw[fill=gray,draw=black] (0,0) -- (4,0) -- (4,3) -- cycle;
+% \node[below left] at (0,0) {$A$};
+% \node[above right] at (4,3) {$B$};
+% \node[below right] at (4,0) {$C$};
+% \node[below] at (2,0) {$4$};
+% \node[right] at (4,1.5) {$3$};
+% \node[above left] at (2,1.5) {$5$};
+% \end{tikzpicture}
+(A) $1+\frac12 \sqrt2$
+(B) $\sqrt3$
+(C) $\frac74$
+(D) $\frac{15}{8}$
+(E) $2$
+% images: /uploads/diagrams/17fa072c440f4cda40c56c29833d12eb.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 11](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_11)
+
+% === Soal 12 | Topik: kombinatorika | Sumber: AMC 12A 2018 | Tipe: mcq ===
+Let $S$ be a set of $6$ integers taken from $\{1,2,\dots,12\}$ with the property that if $a$ and $b$ are elements of $S$ with $a<b$, then $b$ is not a multiple of $a$. What is the least possible value of an element in $S$?
+(A) $2$
+(B) $3$
+(C) $4$
+(D) $5$
+(E) $7$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 12](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_12)
+
+% === Soal 13 | Topik: teori-bilangan | Sumber: AMC 12A 2018 | Tipe: mcq ===
+How many nonnegative integers can be written in the form \[a_7\cdot3^7+a_6\cdot3^6+a_5\cdot3^5+a_4\cdot3^4+a_3\cdot3^3+a_2\cdot3^2+a_1\cdot3^1+a_0\cdot3^0,\]
+where $a_i\in \{-1,0,1\}$ for $0\le i \le 7$?
+(A) $512$
+(B) $729$
+(C) $1094$
+(D) $3281$
+(E) $59,048$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 13](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_13)
+
+% === Soal 14 | Topik: aljabar | Sumber: AMC 12A 2018 | Tipe: mcq ===
+The solution to the equation $\log_{3x} 4 = \log_{2x} 8$, where $x$ is a positive real number other than $\frac{1}{3}$ or $\frac{1}{2}$, can be written as $\frac {p}{q}$ where $p$ and $q$ are relatively prime positive integers. What is $p + q$?
+(A) $5$
+(B) $13$
+(C) $17$
+(D) $31$
+(E) $35$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 14](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_14)
+
+% === Soal 15 | Topik: kombinatorika | Sumber: AMC 12A 2018 | Tipe: mcq ===
+A scanning code consists of a $7 \times 7$ grid of squares, with some of its squares colored black and the rest colored white. There must be at least one square of each color in this grid of $49$ squares. A scanning code is called $symmetric$ if its look does not change when the entire square is rotated by a multiple of $90 ^{\circ}$ counterclockwise around its center, nor when it is reflected across a line joining opposite corners or a line joining midpoints of opposite sides. What is the total number of possible symmetric scanning codes?
+(A) $\text{ 510}$
+(B) $\text{ 1022}$
+(C) $\text{ 8190}$
+(D) $\text{ 8192}$
+(E) $\text{ 65,534}$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 15](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_15)
+
+% === Soal 16 | Topik: geometri | Sumber: AMC 12A 2018 | Tipe: mcq ===
+Which of the following describes the set of values of $a$ for which the curves $x^2+y^2=a^2$ and $y=x^2-a$ in the real $xy$-plane intersect at exactly $3$ points?
+(A) $a=\frac14$
+(B) $\frac14 < a < \frac12$
+(C) $a>\frac14$
+(D) $a=\frac12$
+(E) $a>\frac12$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 16](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_16)
+
+% === Soal 17 | Topik: geometri | Sumber: AMC 12A 2018 | Tipe: mcq ===
+Farmer Pythagoras has a field in the shape of a right triangle. The right triangle's legs have lengths $3$ and $4$ units. In the corner where those sides meet at a right angle, he leaves a small unplanted square $S$ so that from the air it looks like the right angle symbol. The rest of the field is planted. The shortest distance from $S$ to the hypotenuse is $2$ units. What fraction of the field is planted?
+
+% \begin{tikzpicture}[scale=1.3]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (4,0);
+% \coordinate (C) at (0,3);
+% \coordinate (D) at ({2/7},{2/7});
+% \coordinate (F) at ({52/35},{66/35});
+% \fill[lightgray] (A) -- ({2/7},0) -- (D) -- (0,{2/7}) -- cycle;
+% \draw (A) -- (B) -- (C) -- cycle;
+% \draw ({2/7},0) -- (D) -- (0,{2/7});
+% \draw[dashed] (D) -- (F);
+% \node[above] at (2,0) {$4$};
+% \node[right] at (0,1.5) {$3$};
+% \path (D) -- (F) node[midway,below right] {$2$};
+% \node at ({1/7},{1/7}) {$S$};
+% \end{tikzpicture}
+(A) $\frac{25}{27}$
+(B) $\frac{26}{27}$
+(C) $\frac{73}{75}$
+(D) $\frac{145}{147}$
+(E) $\frac{74}{75}$
+% images: /uploads/diagrams/bb6aacc37c244ca79bf07f61fcf70e39.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 17](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_17)
+
+% === Soal 18 | Topik: geometri | Sumber: AMC 12A 2018 | Tipe: mcq ===
+Triangle $ABC$ with $AB=50$ and $AC=10$ has area $120$. Let $D$ be the midpoint of $\overline{AB}$, and let $E$ be the midpoint of $\overline{AC}$. The angle bisector of $\angle BAC$ intersects $\overline{DE}$ and $\overline{BC}$ at $F$ and $G$, respectively. What is the area of quadrilateral $FDBG$?
+(A) $60$
+(B) $65$
+(C) $70$
+(D) $75$
+(E) $80$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 18](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_18)
+
+% === Soal 19 | Topik: aljabar | Sumber: AMC 12A 2018 | Tipe: mcq ===
+Let $A$ be the set of positive integers that have no prime factors other than $2$, $3$, or $5$. The infinite sum \[\frac{1}{1} + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} + \frac{1}{5} + \frac{1}{6} + \frac{1}{8} + \frac{1}{9} + \frac{1}{10} + \frac{1}{12} + \frac{1}{15} + \frac{1}{16} + \frac{1}{18} + \frac{1}{20} + \cdots\]of the reciprocals of the elements of $A$ can be expressed as $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. What is $m+n$?
+(A) $16$
+(B) $17$
+(C) $19$
+(D) $23$
+(E) $36$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 19](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_19)
+
+% === Soal 20 | Topik: geometri | Sumber: AMC 12A 2018 | Tipe: mcq ===
+Triangle $ABC$ is an isosceles right triangle with $AB=AC=3$. Let $M$ be the midpoint of hypotenuse $\overline{BC}$. Points $I$ and $E$ lie on sides $\overline{AC}$ and $\overline{AB}$, respectively, so that $AI>AE$ and $AIME$ is a cyclic quadrilateral. Given that triangle $EMI$ has area $2$, the length $CI$ can be written as $\frac{a-\sqrt{b}}{c}$, where $a$, $b$, and $c$ are positive integers and $b$ is not divisible by the square of any prime. What is the value of $a+b+c$?
+(A) $9$
+(B) $10$
+(C) $11$
+(D) $12$
+(E) $13$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 20](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_20)
+
+% === Soal 21 | Topik: aljabar | Sumber: AMC 12A 2018 | Tipe: mcq ===
+Which of the following polynomials has the greatest real root?
+(A) $x^{19}+2018x^{11}+1$
+(B) $x^{17}+2018x^{11}+1$
+(C) $x^{19}+2018x^{13}+1$
+(D) $x^{17}+2018x^{13}+1$
+(E) $2019x+2018$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 21](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_21)
+
+% === Soal 22 | Topik: aljabar | Sumber: AMC 12A 2018 | Tipe: mcq ===
+The solutions to the equations $z^2=4+4\sqrt{15}i$ and $z^2=2+2\sqrt 3i,$ where $i=\sqrt{-1},$ form the vertices of a parallelogram in the complex plane. The area of this parallelogram can be written in the form $p\sqrt q-r\sqrt s,$ where $p,$ $q,$ $r,$ and $s$ are positive integers and neither $q$ nor $s$ is divisible by the square of any prime number. What is $p+q+r+s?$
+(A) $20$
+(B) $21$
+(C) $22$
+(D) $23$
+(E) $24$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 22](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_22)
+
+% === Soal 23 | Topik: geometri | Sumber: AMC 12A 2018 | Tipe: mcq ===
+In $\triangle PAT,$ $\angle P=36^{\circ},$ $\angle A=56^{\circ},$ and $PA=10.$ Points $U$ and $G$ lie on sides $\overline{TP}$ and $\overline{TA},$ respectively, so that $PU=AG=1.$ Let $M$ and $N$ be the midpoints of segments $\overline{PA}$ and $\overline{UG},$ respectively. What is the degree measure of the acute angle formed by lines $MN$ and $PA?$
+(A) $76$
+(B) $77$
+(C) $78$
+(D) $79$
+(E) $80$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 23](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_23)
+
+% === Soal 24 | Topik: kombinatorika | Sumber: AMC 12A 2018 | Tipe: mcq ===
+Alice, Bob, and Carol play a game in which each of them chooses a real number between $0$ and $1.$ The winner of the game is the one whose number is between the numbers chosen by the other two players. Alice announces that she will choose her number uniformly at random from all the numbers between $0$ and $1,$ and Bob announces that he will choose his number uniformly at random from all the numbers between $\tfrac{1}{2}$ and $\tfrac{2}{3}.$ Armed with this information, what number should Carol choose to maximize her chance of winning?
+(A) $\frac{1}{2}$
+(B) $\frac{13}{24}$
+(C) $\frac{7}{12}$
+(D) $\frac{5}{8}$
+(E) $\frac{2}{3}$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 24](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_24)
+
+% === Soal 25 | Topik: teori-bilangan | Sumber: AMC 12A 2018 | Tipe: mcq ===
+For a positive integer $n$ and nonzero digits $a$, $b$, and $c$, let $A_n$ be the $n$-digit integer each of whose digits is equal to $a$; let $B_n$ be the $n$-digit integer each of whose digits is equal to $b$, and let $C_n$ be the $2n$-digit (not $n$-digit) integer each of whose digits is equal to $c$. What is the greatest possible value of $a + b + c$ for which there are at least two values of $n$ such that $C_n - B_n = A_n^2$?
+(A) $12$
+(B) $14$
+(C) $16$
+(D) $18$
+(E) $20$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 25](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12A_Problems/Problem_25)

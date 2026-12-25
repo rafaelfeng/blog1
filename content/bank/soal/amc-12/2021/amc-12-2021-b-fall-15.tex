@@ -1,0 +1,38 @@
+% ---
+% id: amc-12-2021-b-fall-15
+% status: tinjau
+% sumber:
+%   label: AMC 12 2021 B (Fall)/15
+%   kompetisi: AMC 12
+%   tahun: 2021
+%   babak: B (Fall)
+%   nomor: '15'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2021_Fall_AMC_12B_Problems/Problem_15
+%   atribusi: AMC 12 2021 B (Fall)
+%   asal: masuk/2026-12-25-amc-12-2021-b-fall-9fia/AMC_12B_(Fall)_2021.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: E
+% asli: content/bank/masuk/2026-12-25-amc-12-2021-b-fall-9fia/asli/amc-12-2021-b-fall-15.txt
+% ---
+\begin{problem}
+Three identical square sheets of paper each with side length $6$ are stacked on top of each other. The middle sheet is rotated clockwise $30^\circ$ about its center and the top sheet is rotated clockwise $60^\circ$ about its center, resulting in the $24$-sided polygon shown in the figure below. The area of this polygon can be expressed in the form $a-b\sqrt{c}$, where $a$, $b$, and $c$ are positive integers, and $c$ is not divisible by the square of any prime. What is $a+b+c$?
+
+\begin{center}
+\begin{tikzpicture}[scale=2.5]
+\draw[gray,dashed,line width=0.25pt] (0.70711,0.70711) -- (-0.70711,0.70711) -- (-0.70711,-0.70711) -- (0.70711,-0.70711) -- cycle;
+\filldraw[fill=white,draw=gray,dashed,line width=0.25pt] (0.96593,-0.25882) -- (0.25882,0.96593) -- (-0.96593,0.25882) -- (-0.25882,-0.96593) -- cycle;
+\filldraw[fill=white,draw=gray,dashed,line width=0.25pt] (0.25882,-0.96593) -- (0.96593,0.25882) -- (-0.25882,0.96593) -- (-0.96593,-0.25882) -- cycle;
+\fill (0,0) circle (2.5pt);
+\draw[line width=0.8pt] (0.70711,0.70711) -- (0.40825,0.70711) -- (0.25882,0.96593) -- (0,0.81650) -- (-0.25882,0.96593) -- (-0.40825,0.70711) -- (-0.70711,0.70711);
+\draw[line width=0.8pt] (-0.70711,0.70711) -- (-0.70711,0.40825) -- (-0.96593,0.25882) -- (-0.81650,0) -- (-0.96593,-0.25882) -- (-0.70711,-0.40825) -- (-0.70711,-0.70711);
+\draw[line width=0.8pt] (-0.70711,-0.70711) -- (-0.40825,-0.70711) -- (-0.25882,-0.96593) -- (0,-0.81650) -- (0.25882,-0.96593) -- (0.40825,-0.70711) -- (0.70711,-0.70711);
+\draw[line width=0.8pt] (0.70711,-0.70711) -- (0.70711,-0.40825) -- (0.96593,-0.25882) -- (0.81650,0) -- (0.96593,0.25882) -- (0.70711,0.40825) -- (0.70711,0.70711);
+\end{tikzpicture}
+\end{center}
+
+\choices{$75$}{$93$}{$96$}{$129$}{$147$}
+\end{problem}

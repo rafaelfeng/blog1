@@ -1,0 +1,43 @@
+% ---
+% id: amc-12-2025-a-10
+% status: tinjau
+% sumber:
+%   label: AMC 12 2025 A/10
+%   kompetisi: AMC 12
+%   tahun: 2025
+%   babak: A
+%   nomor: '10'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_12A_Problems/Problem_10
+%   atribusi: AMC 12 2025 A
+%   asal: masuk/2026-12-25-amc-12-2025-a-rpy5/AMC_12A_2025.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: B
+% asli: content/bank/masuk/2026-12-25-amc-12-2025-a-rpy5/asli/amc-12-2025-a-10.txt
+% ---
+\begin{problem}
+In the figure shown below, major arc $\widehat{AD}$ and minor arc $\widehat{BC}$ have the same center, $O$. Also, $A$ lies between $O$ and $B$, and $D$ lies between $O$ and $C$. Major arc $\widehat{AD}$, minor arc $\widehat{BC}$, and each of the two segments $\overline{AB}$ and $\overline{CD}$ have length $2\pi$. What is the distance from $O$ to $A$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62,line width=0.7pt]
+\def\r{1.1553}
+\def\mathbb{R}{7.4385}
+\draw (30:\r) arc (30:330:\r);
+\draw (-30:\mathbb{R}) arc (-30:30:\mathbb{R});
+\draw[dashed] (0,0) -- (-30:\r);
+\draw[dashed] (0,0) -- (30:\r);
+\draw (-30:\r) -- (-30:\mathbb{R});
+\draw (30:\mathbb{R}) -- (30:\r);
+\fill (0,0) circle (2pt) node[above left] {$O$};
+\fill (-30:\r) circle (2pt) node[below] {$A$};
+\fill (-30:\mathbb{R}) circle (2pt) node[right] {$B$};
+\fill (30:\mathbb{R}) circle (2pt) node[right] {$C$};
+\fill (30:\r) circle (2pt) node[above] {$D$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$1$}{$1 - \pi + \sqrt{\pi^{2} + 1}$}{$\frac{\pi}{2}$}{$\frac{\sqrt{\pi^{2} + 1}}{2}$}{$2$}
+\end{problem}

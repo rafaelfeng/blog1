@@ -1,0 +1,65 @@
+% ---
+% id: amc-12-2021-b-24
+% status: tinjau
+% sumber:
+%   label: AMC 12 2021 B/24
+%   kompetisi: AMC 12
+%   tahun: 2021
+%   babak: B
+%   nomor: '24'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2021_AMC_12B_Problems/Problem_24
+%   atribusi: AMC 12 2021 B
+%   asal: masuk/2026-12-25-amc-12-2021-b-d87f/AMC_12B_2021.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: A
+% asli: content/bank/masuk/2026-12-25-amc-12-2021-b-d87f/asli/amc-12-2021-b-24.txt
+% ---
+\begin{problem}
+Let $ABCD$ be a parallelogram with area $15$. Points $P$ and $Q$ are the projections of $A$ and $C,$ respectively, onto the line $BD;$ and points $R$ and $S$ are the projections of $B$ and $D,$ respectively, onto the line $AC.$ See the figure, which also shows the relative locations of these points.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\coordinate (A) at (-2.12,-1.325);
+\coordinate (B) at (3.35,0);
+\coordinate (C) at (2.12,1.325);
+\coordinate (D) at (-3.35,0);
+\coordinate (P) at (-2.12,0);
+\coordinate (Q) at (2.12,0);
+\coordinate (R) at (2.409,1.506);
+\coordinate (S) at (-2.409,-1.506);
+\draw[line width=0.8pt] (A) -- (B) -- (C) -- (D) -- cycle;
+\draw[line width=0.8pt] (B) -- (D);
+\draw[line width=0.8pt] (R) -- (S);
+\draw[line width=0.8pt] (-2.12,-0.15) -- (-2.27,-0.15) -- (-2.27,0);
+\draw[line width=0.8pt] (2.12,0.15) -- (1.97,0.15) -- (1.97,0);
+\draw[dashed,line width=0.8pt] (B) -- (R);
+\draw[dashed,line width=0.8pt] (C) -- (Q);
+\draw[dashed,line width=0.8pt] (A) -- (P);
+\draw[dashed,line width=0.8pt] (D) -- (S);
+\fill (A) circle (1.5pt);
+\node[below,font=\footnotesize] at (A) {$A$};
+\fill (B) circle (1.5pt);
+\node[right,font=\footnotesize] at (B) {$B$};
+\fill (C) circle (1.5pt);
+\node[above,font=\footnotesize] at (C) {$C$};
+\fill (D) circle (1.5pt);
+\node[left,font=\footnotesize] at (D) {$D$};
+\fill (P) circle (1.5pt);
+\node[below right,font=\footnotesize] at (P) {$P$};
+\fill (Q) circle (1.5pt);
+\node[above right,font=\footnotesize] at (Q) {$Q$};
+\fill (R) circle (1.5pt);
+\node[above,font=\footnotesize] at (R) {$R$};
+\fill (S) circle (1.5pt);
+\node[below,font=\footnotesize] at (S) {$S$};
+\end{tikzpicture}
+\end{center}
+
+Suppose $PQ=6$ and $RS=8,$ and let $d$ denote the length of $\overline{BD},$ the longer diagonal of $ABCD.$ Then $d^2$ can be written in the form $m+n\sqrt p,$ where $m,n,$ and $p$ are positive integers and $p$ is not divisible by the square of any prime. What is $m+n+p?$
+
+\choices{$81$}{$89$}{$97$}{$105$}{$113$}
+\end{problem}

@@ -1,0 +1,10 @@
+% === Soal 23 | Topik: aljabar | Sumber: AMC 12A 2019 | Tipe: mcq ===
+Define binary operations $\diamondsuit$ and $\heartsuit$ by \[a \, \diamondsuit \, b = a^{\log_{7}(b)} \qquad \text{and} \qquad a  \, \heartsuit \, b = a^{\frac{1}{\log_{7}(b)}}\]for all real numbers $a$ and $b$ for which these expressions are defined. The sequence $(a_n)$ is defined recursively by $a_3 = 3\, \heartsuit\, 2$ and \[a_n = (n\, \heartsuit\, (n-1)) \,\diamondsuit\, a_{n-1}\]for all integers $n \geq 4$. To the nearest integer, what is $\log_{7}(a_{2019})$?
+(A) $8$
+(B) $9$
+(C) $10$
+(D) $11$
+(E) $12$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 23](https://artofproblemsolving.com/wiki/index.php?title=2019_AMC_12A_Problems/Problem_23)

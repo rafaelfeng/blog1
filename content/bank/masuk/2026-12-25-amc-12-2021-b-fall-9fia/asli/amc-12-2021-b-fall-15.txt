@@ -1,0 +1,22 @@
+% === Soal 15 | Topik: geometri | Sumber: AMC 12B Fall 2021 | Tipe: mcq ===
+Three identical square sheets of paper each with side length $6$ are stacked on top of each other. The middle sheet is rotated clockwise $30^\circ$ about its center and the top sheet is rotated clockwise $60^\circ$ about its center, resulting in the $24$-sided polygon shown in the figure below. The area of this polygon can be expressed in the form $a-b\sqrt{c}$, where $a$, $b$, and $c$ are positive integers, and $c$ is not divisible by the square of any prime. What is $a+b+c$?
+
+% \begin{tikzpicture}[scale=2.5]
+% \draw[gray,dashed,line width=0.25pt] (0.70711,0.70711) -- (-0.70711,0.70711) -- (-0.70711,-0.70711) -- (0.70711,-0.70711) -- cycle;
+% \filldraw[fill=white,draw=gray,dashed,line width=0.25pt] (0.96593,-0.25882) -- (0.25882,0.96593) -- (-0.96593,0.25882) -- (-0.25882,-0.96593) -- cycle;
+% \filldraw[fill=white,draw=gray,dashed,line width=0.25pt] (0.25882,-0.96593) -- (0.96593,0.25882) -- (-0.25882,0.96593) -- (-0.96593,-0.25882) -- cycle;
+% \fill (0,0) circle (2.5pt);
+% \draw[line width=0.8pt] (0.70711,0.70711) -- (0.40825,0.70711) -- (0.25882,0.96593) -- (0,0.81650) -- (-0.25882,0.96593) -- (-0.40825,0.70711) -- (-0.70711,0.70711);
+% \draw[line width=0.8pt] (-0.70711,0.70711) -- (-0.70711,0.40825) -- (-0.96593,0.25882) -- (-0.81650,0) -- (-0.96593,-0.25882) -- (-0.70711,-0.40825) -- (-0.70711,-0.70711);
+% \draw[line width=0.8pt] (-0.70711,-0.70711) -- (-0.40825,-0.70711) -- (-0.25882,-0.96593) -- (0,-0.81650) -- (0.25882,-0.96593) -- (0.40825,-0.70711) -- (0.70711,-0.70711);
+% \draw[line width=0.8pt] (0.70711,-0.70711) -- (0.70711,-0.40825) -- (0.96593,-0.25882) -- (0.81650,0) -- (0.96593,0.25882) -- (0.70711,0.40825) -- (0.70711,0.70711);
+% \end{tikzpicture}
+(A) $75$
+(B) $93$
+(C) $96$
+(D) $129$
+(E) $147$
+% images: /uploads/diagrams/7dedb6b75a183ae8759d40031860d018.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 15](https://artofproblemsolving.com/wiki/index.php?title=2021_Fall_AMC_12B_Problems/Problem_15)

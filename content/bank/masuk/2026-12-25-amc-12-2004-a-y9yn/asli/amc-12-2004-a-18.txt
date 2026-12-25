@@ -1,0 +1,27 @@
+% === Soal 18 | Topik: geometri | Sumber: AMC 12A 2004 | Tipe: mcq ===
+Square $ABCD$ has side length $2$. A semicircle with diameter $\overline{AB}$ is constructed inside the square, and the tangent to the semicircle from $C$ intersects side $\overline{AD}$ at $E$. What is the length of $\overline{CE}$?
+
+% \begin{tikzpicture}[scale=1.7]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (2,0);
+% \coordinate (C) at (2,2);
+% \coordinate (D) at (0,2);
+% \coordinate (E) at (0,0.5);
+% \draw (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw (C) -- (E);
+% \draw (2,0) arc (0:180:1);
+% \node[below left] at (A) {$A$};
+% \node[below right] at (B) {$B$};
+% \node[above right] at (C) {$C$};
+% \node[above left] at (D) {$D$};
+% \node[left] at (E) {$E$};
+% \end{tikzpicture}
+(A) $\frac {2 + \sqrt5}{2}$
+(B) $\sqrt 5$
+(C) $\sqrt 6$
+(D) $\frac52$
+(E) $5 - \sqrt5$
+% images: /uploads/diagrams/83de5d33fcb93cba4f6bfcd74bb27acb.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 18](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_18)

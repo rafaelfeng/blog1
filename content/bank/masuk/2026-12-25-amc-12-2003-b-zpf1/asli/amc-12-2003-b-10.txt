@@ -1,0 +1,30 @@
+% === Soal 10 | Topik: kombinatorika | Sumber: AMC 12B 2003 | Tipe: mcq ===
+Several figures can be made by attaching two equilateral triangles to the regular pentagon ABCDE in two of the five positions shown. How many non-congruent figures can be constructed in this way?
+
+% \begin{tikzpicture}[scale=0.25]
+%     \coordinate (A) at (5,0);
+%     \coordinate (B) at (8.09,9.51);
+%     \coordinate (C) at (0,15.39);
+%     \coordinate (D) at (-8.09,9.51);
+%     \coordinate (E) at (-5,0);
+%     \draw (A) -- (B) -- (C) -- (D) -- (E) -- cycle;
+%     \draw[dashed] (A) -- (14.78,2.08) -- (B);
+%     \draw[dashed] (B) -- (9.14,19.46) -- (C);
+%     \draw[dashed] (C) -- (-9.14,19.46) -- (D);
+%     \draw[dashed] (D) -- (-14.78,2.08) -- (E);
+%     \draw[dashed] (E) -- (0,-8.66) -- (A);
+%     \node at (A) [below right] {$A$};
+%     \node at (B) [right] {$B$};
+%     \node at (C) [above] {$C$};
+%     \node at (D) [left] {$D$};
+%     \node at (E) [below left] {$E$};
+%     \end{tikzpicture}
+(A) $1$
+(B) $2$
+(C) $3$
+(D) $4$
+(E) $5$
+% images: /uploads/diagrams/65ea2719aee0ae50f475c3ec70ebd147.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 10](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_10)

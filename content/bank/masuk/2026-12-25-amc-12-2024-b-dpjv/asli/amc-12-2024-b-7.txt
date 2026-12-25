@@ -1,0 +1,35 @@
+% === Soal 7 | Topik: geometri | Sumber: AMC 12B 2024 | Tipe: mcq ===
+In the figure below $WXYZ$ is a rectangle with $WX=4$ and $WZ=8$. Point $M$ lies $\overline{XY}$, point $A$ lies on $\overline{YZ}$, and $\angle WMA$ is a right angle. The areas of $\triangle WXM$ and $\triangle WAZ$ are equal. What is the area of $\triangle WMA$?
+
+% \begin{tikzpicture}[scale=0.7]
+%     \coordinate (X) at (0,0);
+%     \coordinate (W) at (0,4);
+%     \coordinate (Y) at (8,0);
+%     \coordinate (Z) at (8,4);
+%     \coordinate (M) at (2,0);
+%     \coordinate (A) at (8,3);
+%     \draw (W) -- (X) -- (Y) -- (Z) -- cycle;
+%     \draw (W) -- (M) -- (A) -- cycle;
+%     \draw (1.87,0.27) -- (2.13,0.4) -- (2.27,0.13);
+%     \fill (X) circle (1.5pt);
+%     \fill (Y) circle (1.5pt);
+%     \fill (W) circle (1.5pt);
+%     \fill (Z) circle (1.5pt);
+%     \fill (M) circle (1.5pt);
+%     \fill (A) circle (1.5pt);
+%     \node at (X) [left] {$X$};
+%     \node at (W) [left] {$W$};
+%     \node at (Y) [right] {$Y$};
+%     \node at (Z) [right] {$Z$};
+%     \node at (A) [right] {$A$};
+%     \node at (M) [below] {$M$};
+%     \end{tikzpicture}
+(A) $13$
+(B) $14$
+(C) $15$
+(D) $16$
+(E) $17$
+% images: /uploads/diagrams/9fbc683b6a137cc950aba948f8c19ab7.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 7](https://artofproblemsolving.com/wiki/index.php?title=2024_AMC_12B_Problems/Problem_7)

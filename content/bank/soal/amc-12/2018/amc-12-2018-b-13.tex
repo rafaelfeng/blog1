@@ -1,0 +1,44 @@
+% ---
+% id: amc-12-2018-b-13
+% status: tinjau
+% sumber:
+%   label: AMC 12 2018 B/13
+%   kompetisi: AMC 12
+%   tahun: 2018
+%   babak: B
+%   nomor: '13'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12B_Problems/Problem_13
+%   atribusi: AMC 12 2018 B
+%   asal: masuk/2026-12-25-amc-12-2018-b-851h/AMC_12B_2018.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: C
+% asli: content/bank/masuk/2026-12-25-amc-12-2018-b-851h/asli/amc-12-2018-b-13.txt
+% ---
+\begin{problem}
+Square $ABCD$ has side length $30$. Point $P$ lies inside the square so that $AP = 12$ and $BP = 26$. The centroids of $\triangle{ABP}$, $\triangle{BCP}$, $\triangle{CDP}$, and $\triangle{DAP}$ are the vertices of a convex quadrilateral. What is the area of that quadrilateral?
+
+\begin{center}
+\begin{tikzpicture}[scale=4]
+\coordinate (A) at (0,1);
+\coordinate (B) at (0,0);
+\coordinate (C) at (1,0);
+\coordinate (D) at (1,1);
+\coordinate (P) at (0.25,0.6667);
+\draw (A) -- (B) -- (C) -- (D) -- cycle;
+\draw (A) -- (P) -- (B);
+\draw (C) -- (P) -- (D);
+\foreach \p in {A,B,C,D,P} \fill (\p) circle (1pt);
+\node[left,font=\footnotesize] at (A) {$A$};
+\node[left,font=\footnotesize] at (B) {$B$};
+\node[right,font=\footnotesize] at (C) {$C$};
+\node[right,font=\footnotesize] at (D) {$D$};
+\node[above right,font=\footnotesize] at (P) {$P$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$100\sqrt{2}$}{$100\sqrt{3}$}{$200$}{$200\sqrt{2}$}{$200\sqrt{3}$}
+\end{problem}

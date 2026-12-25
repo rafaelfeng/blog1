@@ -1,0 +1,26 @@
+% === Soal 15 | Topik: geometri | Sumber: AMC 12B 2019 | Tipe: mcq ===
+As shown in the figure, line segment $\overline{AD}$ is trisected by points $B$ and $C$ so that $AB=BC=CD=2.$ Three semicircles of radius $1,$ $\widehat{AEB},\widehat{BFC},$ and $\widehat{CGD},$ have their diameters on $\overline{AD},$ and are tangent to line $EG$ at $E,F,$ and $G,$ respectively. A circle of radius $2$ has its center on $F.$ The area of the region inside the circle but outside the three semicircles, shaded in the figure, can be expressed in the form
+\[\frac{a}{b}\cdot\pi-\sqrt{c}+d,\]where $a,b,c,$ and $d$ are positive integers and $a$ and $b$ are relatively prime. What is $a+b+c+d$?
+
+% \begin{tikzpicture}[scale=0.9]
+%     \filldraw[fill=gray!30,draw=black] (0,0) circle (2);
+%     \filldraw[fill=white,draw=black] (1,-1) arc (0:180:1) -- cycle;
+%     \filldraw[fill=white,draw=black] (-1,-1) arc (0:180:1) -- cycle;
+%     \filldraw[fill=white,draw=black] (3,-1) arc (0:180:1) -- cycle;
+%     \fill (-3,-1) circle (1.5pt) node[below] {$A$};
+%     \fill (-2,0) circle (1.5pt) node[above left] {$E$};
+%     \fill (-1,-1) circle (1.5pt) node[below] {$B$};
+%     \fill (0,0) circle (1.5pt) node[above] {$F$};
+%     \fill (1,-1) circle (1.5pt) node[below] {$C$};
+%     \fill (2,0) circle (1.5pt) node[above right] {$G$};
+%     \fill (3,-1) circle (1.5pt) node[below] {$D$};
+%     \end{tikzpicture}
+(A) $13$
+(B) $14$
+(C) $15$
+(D) $16$
+(E) $17$
+% images: /uploads/diagrams/8b11a2f8c324277a9f93d6e3d475deb2.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 15](https://artofproblemsolving.com/wiki/index.php?title=2019_AMC_12B_Problems/Problem_15)

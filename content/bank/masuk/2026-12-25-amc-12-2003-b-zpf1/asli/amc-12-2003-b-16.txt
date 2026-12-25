@@ -1,0 +1,36 @@
+% === Soal 16 | Topik: geometri | Sumber: AMC 12B 2003 | Tipe: mcq ===
+Three semicircles of radius 1 are constructed on diameter AB of a semicircle of radius 2. The centers of the small semicircles divide AB into four line segments of equal length, as shown. What is the area of the shaded region that lies within the large semicircle but outside the smaller semicircles?
+
+% \begin{tikzpicture}[scale=1.4,line width=0.8pt]
+%     \fill[gray!50] (2,0) arc (0:180:2) -- cycle;
+%     \fill[white] (0,0) arc (0:180:1) -- cycle;
+%     \fill[white] (1,0) arc (0:180:1) -- cycle;
+%     \fill[white] (2,0) arc (0:180:1) -- cycle;
+%     \draw (-0.5,0.87) arc (60:180:1);
+%     \draw[dashed] (1,0) arc (0:60:1);
+%     \draw (0.5,0.87) arc (60:120:1);
+%     \draw[dashed] (-0.5,0.87) arc (120:180:1);
+%     \draw (2,0) arc (0:120:1);
+%     \draw (2,0) arc (0:180:2) -- cycle;
+%     \fill (0,0) circle (1.5pt);
+%     \fill (-1,0) circle (1.5pt);
+%     \fill (1,0) circle (1.5pt);
+%     \draw[gray,line width=0.4pt] (-2,-0.1) -- (-2,-0.3);
+%     \draw[gray,line width=0.4pt] (-1,-0.1) -- (-1,-0.3);
+%     \draw[gray,line width=0.4pt] (1,-0.1) -- (1,-0.3);
+%     \draw[gray,line width=0.4pt] (2,-0.1) -- (2,-0.3);
+%     \node at (-2,0) [left] {$A$};
+%     \node at (2,0) [right] {$B$};
+%     \node at (-1.5,-0.1) [below] {$1$};
+%     \node at (0,-0.1) [below] {$2$};
+%     \node at (1.5,-0.1) [below] {$1$};
+%     \end{tikzpicture}
+(A) $\pi - \sqrt{3}$
+(B) $\pi - \sqrt{2}$
+(C) $\frac{\pi + \sqrt{2}}{2}$
+(D) $\frac{\pi +\sqrt{3}}{2}$
+(E) $\frac{7}{6}\pi - \frac{\sqrt{3}}{2}$
+% images: /uploads/diagrams/727aa71d7823b090ece8b1f774d4d962.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 16](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_16)

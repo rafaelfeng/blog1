@@ -1,0 +1,30 @@
+% === Soal 19 | Topik: geometri | Sumber: AMC 12B 2024 | Tipe: mcq ===
+Equilateral $\triangle ABC$ with side length $14$ is rotated about its center by angle $\theta$, where $0 < \theta < 60^{\circ}$, to form $\triangle DEF$. See the figure. The area of hexagon $ADBECF$ is $91\sqrt{3}$. What is $\tan\theta$?
+
+% \begin{tikzpicture}[scale=2.5]
+%     \coordinate (A) at (225:1);
+%     \coordinate (B) at (-15:1);
+%     \coordinate (C) at (105:1);
+%     \coordinate (D) at (263.21:1);
+%     \coordinate (E) at (23.21:1);
+%     \coordinate (F) at (143.21:1);
+%     \draw[gray,line width=0.4pt] (A) -- (B) -- (C) -- cycle;
+%     \draw[gray,line width=0.4pt] (D) -- (E) -- (F) -- cycle;
+%     \draw[line width=0.9pt] (A) -- (D) -- (B) -- (E) -- (C) -- (F) -- cycle;
+%     \fill (0,0) circle (1.5pt);
+%     \fill (A) circle (1.5pt) node[below left] {$A$};
+%     \fill (B) circle (1.5pt) node[right] {$B$};
+%     \fill (C) circle (1.5pt) node[above left] {$C$};
+%     \fill (D) circle (1.5pt) node[below] {$D$};
+%     \fill (E) circle (1.5pt) node[right] {$E$};
+%     \fill (F) circle (1.5pt) node[above left] {$F$};
+%     \end{tikzpicture}
+(A) $\frac{3}{4}$
+(B) $\frac{5\sqrt{3}}{11}$
+(C) $\frac{4}{5}$
+(D) $\frac{11}{13}$
+(E) $\frac{7\sqrt{3}}{13}$
+% images: /uploads/diagrams/def8957f40caea38148fb8b4d74e590a.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 19](https://artofproblemsolving.com/wiki/index.php?title=2024_AMC_12B_Problems/Problem_19)

@@ -1,0 +1,347 @@
+% Judul  : AMC 12 2001
+% Bundle : MAA - AMC AIME A(J)HSME USA(J)MO / AMC 12
+% Set ID : amc-12-2001-i68eni
+% Desk   : AMC 12: American Mathematics Competitions 12, untuk siswa kelas 12 ke bawah.
+% Sumber : Soal & pembahasan AoPS — https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems
+% Item   : 25
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: AMC 12 2001 | Tipe: mcq ===
+The sum of two numbers is $S$. Suppose $3$ is added to each number and then
+each of the resulting numbers is doubled. What is the sum of the final two
+numbers?
+(A) $2S + 3$
+(B) $3S + 2$
+(C) $3S + 6$
+(D) $2S + 6$
+(E) $2S + 12$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 1](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_1)
+
+% === Soal 2 | Topik: teori-bilangan | Sumber: AMC 12 2001 | Tipe: mcq ===
+Let $P(n)$ and $S(n)$ denote the product and the sum, respectively, of the digits
+of the integer $n$. For example, $P(23) = 6$ and $S(23) = 5$. Suppose $N$ is a
+two-digit number such that $N = P(N)+S(N)$. What is the units digit of $N$?
+(A) $2$
+(B) $3$
+(C) $6$
+(D) $8$
+(E) $9$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 2](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_2)
+
+% === Soal 3 | Topik: aljabar | Sumber: AMC 12 2001 | Tipe: mcq ===
+The state income tax where Kristin lives is levied at the rate of $p\%$ of the first
+$\textdollar 28000$ of annual income plus $(p + 2)\%$ of any amount above $\textdollar 28000$. Kristin
+noticed that the state income tax she paid amounted to $(p + 0.25)\%$ of her
+annual income. What was her annual income?
+(A) $\$28000$
+(B) $\$32000$
+(C) $\$35000$
+(D) $\$42000$
+(E) $\$56000$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 3](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_3)
+
+% === Soal 4 | Topik: aljabar | Sumber: AMC 12 2001 | Tipe: mcq ===
+The mean of three numbers is $10$ more than the least of the numbers and $15$
+less than the greatest. The median of the three numbers is $5$. What is their
+sum?
+(A) $5$
+(B) $20$
+(C) $25$
+(D) $30$
+(E) $36$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 4](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_4)
+
+% === Soal 5 | Topik: teori-bilangan | Sumber: AMC 12 2001 | Tipe: mcq ===
+What is the product of all positive odd integers less than 10000?
+(A) $\dfrac{10000!}{(5000!)^2}$
+(B) $\dfrac{10000!}{2^{5000}}$
+(C) $\dfrac{9999!}{2^{5000}}$
+(D) $\dfrac{10000!}{2^{5000} \cdot 5000!}$
+(E) $\dfrac{5000!}{2^{5000}}$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 5](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_5)
+
+% === Soal 6 | Topik: kombinatorika | Sumber: AMC 12 2001 | Tipe: mcq ===
+A telephone number has the form $\text{ABC-DEF-GHIJ}$, where each letter represents
+a different digit. The digits in each part of the number are in decreasing
+order; that is, $A > B > C$, $D > E > F$, and $G > H > I > J$. Furthermore,
+$D$, $E$, and $F$ are consecutive even digits; $G$, $H$, $I$, and $J$ are consecutive odd
+digits; and $A + B + C = 9$. Find $A$.
+(A) $4$
+(B) $5$
+(C) $6$
+(D) $7$
+(E) $8$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 6](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_6)
+
+% === Soal 7 | Topik: teori-bilangan | Sumber: AMC 12 2001 | Tipe: mcq ===
+A charity sells $140$ benefit tickets for a total of $\textdollar 2001$. Some tickets sell for full price (a whole dollar amount), and the rest sells for half price. How much money is raised by the full-price tickets?
+(A) $\$782$
+(B) $\$986$
+(C) $\$1158$
+(D) $\$1219$
+(E) $\$1449$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 7](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_7)
+
+% === Soal 8 | Topik: geometri | Sumber: AMC 12 2001 | Tipe: mcq ===
+Which of the cones listed below can be formed from a $252^\circ$ sector of a circle of radius $10$ by aligning the two straight sides?
+
+% \begin{tikzpicture}[scale=2.2]
+% \draw[line width=0.8pt] (0,0) -- (-72:1);
+% \draw[line width=0.8pt] (0,0) -- (-1,0);
+% \draw[line width=0.8pt] (-72:1) arc (-72:180:1);
+% \node[below,font=\footnotesize] at (-0.5,0) {$10$};
+% \draw (-72:0.1) arc (-72:180:0.1);
+% \node[above right,font=\footnotesize] at (0.05,0.05) {$252^{\circ}$};
+% \end{tikzpicture}
+(A) A cone with slant height of $10 \text{ and radius } 6$
+(B) A cone with height of $10 \text{ and radius } 6$
+(C) A cone with slant height of $10 \text{ and radius } 7$
+(D) A cone with height of $10 \text{ and radius } 7$
+(E) A cone with slant height of $10 \text{ and radius } 8$
+% images: /uploads/diagrams/727f9bfa197080d4d8d63f851979d35c.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 8](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_8)
+
+% === Soal 9 | Topik: aljabar | Sumber: AMC 12 2001 | Tipe: mcq ===
+Let $f$ be a function satisfying $f(xy) = \frac{f(x)}y$ for all positive real numbers $x$ and $y$. If $f(500) =3$, what is the value of $f(600)$?
+(A) $1$
+(B) $2$
+(C) $\frac52$
+(D) $3$
+(E) $\frac{18}5$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 9](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_9)
+
+% === Soal 10 | Topik: geometri | Sumber: AMC 12 2001 | Tipe: mcq ===
+The plane is tiled by congruent squares and congruent pentagons as indicated. The percent of the plane that is enclosed by the pentagons is closest to
+
+% \begin{tikzpicture}[scale=0.55]
+% \foreach \i in {0,1,2} {
+%   \foreach \j in {0,1,2} {
+%     \begin{scope}[shift={(3*\i,3*\j)}]
+%       \draw[line width=0.8pt] (0,0) rectangle (3,3);
+%       \draw[line width=0.8pt] (0,1) -- (1,1) -- (1,0);
+%       \draw[line width=0.8pt] (2,0) -- (2,1) -- (3,1);
+%       \draw[line width=0.8pt] (3,2) -- (2,2) -- (2,3);
+%       \draw[line width=0.8pt] (1,3) -- (1,2) -- (0,2);
+%       \draw[line width=0.8pt] (1,1) -- (2,2);
+%       \draw[line width=0.8pt] (2,1) -- (1,2);
+%     \end{scope}
+%   }
+% }
+% \end{tikzpicture}
+(A) $50$
+(B) $52$
+(C) $54$
+(D) $56$
+(E) $58$
+% images: /uploads/diagrams/0b28c92cd638bd9e944c8636b14eeee1.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 10](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_10)
+
+% === Soal 11 | Topik: kombinatorika | Sumber: AMC 12 2001 | Tipe: mcq ===
+A box contains exactly five chips, three red and two white. Chips are randomly removed one at a time without replacement until all the red chips are drawn or all the white chips are drawn. What is the probability that the last chip drawn is white?
+(A) $\frac {3}{10}$
+(B) $\frac {2}{5}$
+(C) $\frac {1}{2}$
+(D) $\frac {3}{5}$
+(E) $\frac {7}{10}$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 11](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_11)
+
+% === Soal 12 | Topik: kombinatorika | Sumber: AMC 12 2001 | Tipe: mcq ===
+How many positive integers not exceeding $2001$ are multiples of $3$ or $4$ but not $5$?
+(A) $768$
+(B) $801$
+(C) $934$
+(D) $1067$
+(E) $1167$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 12](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_12)
+
+% === Soal 13 | Topik: aljabar | Sumber: AMC 12 2001 | Tipe: mcq ===
+The parabola with equation $y=ax^2+bx+c$ and vertex $(h,k)$ is reflected about the line $y=k$. This results in the parabola with equation $y=dx^2+ex+f$. Which of the following equals $a+b+c+d+e+f$?
+(A) $2b$
+(B) $2c$
+(C) $2a+2b$
+(D) $2h$
+(E) $2k$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 13](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_13)
+
+% === Soal 14 | Topik: geometri | Sumber: AMC 12 2001 | Tipe: mcq ===
+Given the nine-sided regular polygon $A_1 A_2 A_3 A_4 A_5 A_6 A_7 A_8 A_9$, how many distinct equilateral triangles in the plane of the polygon have at least two vertices in the set $\{A_1,A_2,\dots,A_9\}$?
+(A) $30$
+(B) $36$
+(C) $63$
+(D) $66$
+(E) $72$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 14](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_14)
+
+% === Soal 15 | Topik: geometri | Sumber: AMC 12 2001 | Tipe: mcq ===
+An insect lives on the surface of a regular tetrahedron with edges of length 1. It wishes to travel on the surface of the tetrahedron from the midpoint of one edge to the midpoint of the opposite edge. What is the length of the shortest such trip? (Note: Two edges of a tetrahedron are opposite if they have no common endpoint.)
+(A) $\frac {1}{2} \sqrt {3}$
+(B) $1$
+(C) $\sqrt {2}$
+(D) $\frac {3}{2}$
+(E) $2$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 15](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_15)
+
+% === Soal 16 | Topik: kombinatorika | Sumber: AMC 12 2001 | Tipe: mcq ===
+A spider has one sock and one shoe for each of its eight legs. In how many different orders can the spider put on its socks and shoes, assuming that, on each leg, the sock must be put on before the shoe?
+(A) $8!$
+(B) $2^8 \cdot 8!$
+(C) $(8!)^2$
+(D) $\frac {16!}{2^8}$
+(E) $16!$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 16](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_16)
+
+% === Soal 17 | Topik: kombinatorika | Sumber: AMC 12 2001 | Tipe: mcq ===
+A point $P$ is selected at random from the interior of the pentagon with vertices $A = (0,2)$, $B = (4,0)$, $C = (2 \pi + 1, 0)$, $D = (2 \pi + 1,4)$, and $E=(0,4)$. What is the probability that $\angle APB$ is obtuse?
+(A) $\frac {1}{5}$
+(B) $\frac {1}{4}$
+(C) $\frac {5}{16}$
+(D) $\frac {3}{8}$
+(E) $\frac {1}{2}$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 17](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_17)
+
+% === Soal 18 | Topik: geometri | Sumber: AMC 12 2001 | Tipe: mcq ===
+A circle centered at $A$ with a radius of 1 and a circle centered at $B$ with a radius of 4 are externally tangent. A third circle is tangent to the first two and to one of their common external tangents as shown. The radius of the third circle is
+
+% \begin{tikzpicture}[scale=0.75]
+% \fill (0,1) circle (1.5pt);
+% \fill (4,4) circle (1.5pt);
+% \draw (0,1) circle (1);
+% \draw (4,4) circle (4);
+% \draw (-1.5,0) -- (8.5,0);
+% \draw (0,1) -- (-1,1);
+% \node[above,font=\footnotesize] at (-0.5,1) {$1$};
+% \draw (4,4) -- (8,4);
+% \node[above,font=\footnotesize] at (6,4) {$4$};
+% \node[right,font=\footnotesize] at (0,1) {$A$};
+% \node[left,font=\footnotesize] at (4,4) {$B$};
+% \filldraw[fill=lightgray] (1.333,0.444) circle (0.444);
+% \fill (1.333,0.444) circle (1.5pt);
+% \end{tikzpicture}
+(A) $\frac {1}{3}$
+(B) $\frac {2}{5}$
+(C) $\frac {5}{12}$
+(D) $\frac {4}{9}$
+(E) $\frac {1}{2}$
+% images: /uploads/diagrams/8f00c8638ab4b31ac7c50f8bd53929f0.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 18](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_18)
+
+% === Soal 19 | Topik: aljabar | Sumber: AMC 12 2001 | Tipe: mcq ===
+The polynomial $P(x)=x^3+ax^2+bx+c$ has the property that the mean of its zeros, the product of its zeros, and the sum of its coefficients are all equal. If the $y$-intercept of the graph of $y=P(x)$ is 2, what is $b$?
+(A) $-11$
+(B) $-10$
+(C) $-9$
+(D) $1$
+(E) $5$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 19](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_19)
+
+% === Soal 20 | Topik: geometri | Sumber: AMC 12 2001 | Tipe: mcq ===
+Points $A = (3,9)$, $B = (1,1)$, $C = (5,3)$, and $D=(a,b)$ lie in the first quadrant and are the vertices of quadrilateral $ABCD$. The quadrilateral formed by joining the midpoints of $\overline{AB}$, $\overline{BC}$, $\overline{CD}$, and $\overline{DA}$ is a square. What is the sum of the coordinates of point $D$?
+(A) $7$
+(B) $9$
+(C) $10$
+(D) $12$
+(E) $16$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 20](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_20)
+
+% === Soal 21 | Topik: teori-bilangan | Sumber: AMC 12 2001 | Tipe: mcq ===
+Four positive integers $a$, $b$, $c$, and $d$ have a product of $8!$ and satisfy:
+
+\begin{align*}
+ab + a + b & = 524 \\
+bc + b + c & = 146 \\
+cd + c + d & = 104
+\end{align*}
+
+What is $a-d$?
+(A) $4$
+(B) $6$
+(C) $8$
+(D) $10$
+(E) $12$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 21](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_21)
+
+% === Soal 22 | Topik: geometri | Sumber: AMC 12 2001 | Tipe: mcq ===
+In rectangle $ABCD$, points $F$ and $G$ lie on $AB$ so that $AF=FG=GB$ and $E$ is the midpoint of $\overline{DC}$. Also, $\overline{AC}$ intersects $\overline{EF}$ at $H$ and $\overline{EG}$ at $J$. The area of the rectangle $ABCD$ is $70$. Find the area of triangle $EHJ$.
+(A) $\frac {5}{2}$
+(B) $\frac {35}{12}$
+(C) $3$
+(D) $\frac {7}{2}$
+(E) $\frac {35}{8}$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 22](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_22)
+
+% === Soal 23 | Topik: aljabar | Sumber: AMC 12 2001 | Tipe: mcq ===
+A polynomial of degree four with leading coefficient 1 and integer coefficients has two real zeros, both of which are integers. Which of the following can also be a zero of the polynomial?
+(A) $\frac {1 + i \sqrt {11}}{2}$
+(B) $\frac {1 + i}{2}$
+(C) $\frac {1}{2} + i$
+(D) $1 + \frac {i}{2}$
+(E) $\frac {1 + i \sqrt {13}}{2}$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 23](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_23)
+
+% === Soal 24 | Topik: geometri | Sumber: AMC 12 2001 | Tipe: mcq ===
+In $\triangle ABC$, $\angle ABC=45^\circ$. Point $D$ is on $\overline{BC}$ so that $2\cdot BD=CD$ and $\angle DAB=15^\circ$. Find $\angle ACB$.
+(A) $54^\circ$
+(B) $60^\circ$
+(C) $72^\circ$
+(D) $75^\circ$
+(E) $90^\circ$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 24](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_24)
+
+% === Soal 25 | Topik: aljabar | Sumber: AMC 12 2001 | Tipe: mcq ===
+Consider sequences of positive real numbers of the form $x, 2000, y, \dots$ in which every term after the first is 1 less than the product of its two immediate neighbors. For how many different values of $x$ does the term $2001$ appear somewhere in the sequence?
+(A) $1$
+(B) $2$
+(C) $3$
+(D) $4$
+(E) more than $4$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 25](https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_12_Problems/Problem_25)

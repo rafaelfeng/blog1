@@ -1,0 +1,31 @@
+% === Soal 6 | Topik: geometri | Sumber: AMC 12A 2019 | Tipe: mcq ===
+The figure below shows line $\ell$ with a regular, infinite, recurring pattern of squares and line segments.
+
+% \begin{tikzpicture}[scale=0.6]
+% \draw[line width=0.8pt] (-1,0) -- (18.5,0);
+% \foreach \i in {0,1,2,3,4} {
+%   \draw[line width=0.8pt] (4*\i,0) -- (4*\i,1) -- (4*\i+1,1) -- (4*\i+1,0);
+%   \draw[line width=0.8pt] (4*\i+1,1) -- (4*\i+1.35,1.35);
+% }
+% \foreach \i in {1,2,3,4} {
+%   \draw[line width=0.8pt] (4*\i-2,0) -- (4*\i-2,-1) -- (4*\i-1,-1) -- (4*\i-1,0);
+%   \draw[line width=0.8pt] (4*\i-2,-1) -- (4*\i-2.35,-1.35);
+% }
+% \end{tikzpicture}
+
+How many of the following four kinds of rigid motion transformations of the plane in which this figure is drawn, other than the identity transformation, will transform this figure into itself?
+\begin{itemize}
+\item some rotation around a point of line $\ell$
+\item some translation in the direction parallel to line $\ell$
+\item the reflection across line $\ell$
+\item some reflection across a line perpendicular to line $\ell$
+\end{itemize}
+(A) $0$
+(B) $1$
+(C) $2$
+(D) $3$
+(E) $4$
+% images: /uploads/diagrams/c1b952ace46d776d7f5b60873ff4bd44.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 6](https://artofproblemsolving.com/wiki/index.php?title=2019_AMC_12A_Problems/Problem_6)

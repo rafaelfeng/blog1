@@ -1,0 +1,37 @@
+% === Soal 12 | Topik: kombinatorika | Sumber: AMC 12B 2013 | Tipe: mcq ===
+Cities $A$, $B$, $C$, $D$, and $E$ are connected by roads $\widetilde{AB}$, $\widetilde{AD}$, $\widetilde{AE}$, $\widetilde{BC}$, $\widetilde{BD}$, $\widetilde{CD}$, and $\widetilde{DE}$. How many different routes are there from $A$ to $B$ that use each road exactly once? (Such a route will necessarily visit some cities more than once.)
+
+% \begin{tikzpicture}[scale=1,line width=1.2pt]
+%     \coordinate (A) at (1,0);
+%     \coordinate (B) at (4.24,0);
+%     \coordinate (C) at (5.24,3.08);
+%     \coordinate (D) at (2.62,4.98);
+%     \coordinate (E) at (0,3.08);
+%     \tikzset{road/.style={decorate,decoration={snake,amplitude=1.2mm,segment length=4mm}}}
+%     \draw[road] (A) -- (B);
+%     \draw[road] (A) -- (D);
+%     \draw[road] (A) -- (E);
+%     \draw[road] (B) -- (C);
+%     \draw[road] (B) -- (D);
+%     \draw[road] (C) -- (D);
+%     \draw[road] (D) -- (E);
+%     \fill (A) circle (2pt);
+%     \fill (B) circle (2pt);
+%     \fill (C) circle (2pt);
+%     \fill (D) circle (2pt);
+%     \fill (E) circle (2pt);
+%     \node at (A) [below] {$A$};
+%     \node at (B) [below right] {$B$};
+%     \node at (C) [right] {$C$};
+%     \node at (D) [above] {$D$};
+%     \node at (E) [left] {$E$};
+%     \end{tikzpicture}
+(A) $7$
+(B) $9$
+(C) $12$
+(D) $16$
+(E) $18$
+% images: /uploads/diagrams/7ae1187c9dbbf988fa8f19414a8c90c2.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 12](https://artofproblemsolving.com/wiki/index.php?title=2013_AMC_12B_Problems/Problem_12)

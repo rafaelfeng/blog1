@@ -1,0 +1,45 @@
+% ---
+% id: amc-12-2025-b-13
+% status: tinjau
+% sumber:
+%   label: AMC 12 2025 B/13
+%   kompetisi: AMC 12
+%   tahun: 2025
+%   babak: B
+%   nomor: '13'
+%   negara: Amerika Serikat
+%   bidang: ko
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_12B_Problems/Problem_13
+%   atribusi: AMC 12 2025 B
+%   asal: masuk/2026-12-25-amc-12-2025-b-hxa9/AMC_12B_2025.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: D
+% asli: content/bank/masuk/2026-12-25-amc-12-2025-b-hxa9/asli/amc-12-2025-b-13.txt
+% ---
+\begin{problem}
+A circle has been divided into 6 sectors of different sizes. Then 2 of the sectors are painted red, 2 painted green, and 2 painted blue so that no two neighboring sectors are painted the same color. One such coloring is shown below.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.7]
+\filldraw[fill={rgb,255:red,120;green,255;blue,120}] (0,0) -- (0:2) arc (0:60:2) -- cycle;
+\filldraw[fill={rgb,255:red,255;green,120;blue,120}] (0,0) -- (60:2) arc (60:90:2) -- cycle;
+\filldraw[fill={rgb,255:red,120;green,120;blue,255}] (0,0) -- (90:2) arc (90:180:2) -- cycle;
+\filldraw[fill={rgb,255:red,255;green,120;blue,120}] (0,0) -- (180:2) arc (180:{180+atan(0.3/0.954)}:2) -- cycle;
+\filldraw[fill={rgb,255:red,120;green,255;blue,120}] (0,0) -- ({180+atan(0.3/0.954)}:2) arc ({180+atan(0.3/0.954)}:{180+atan(0.975/0.22)}:2) -- cycle;
+\filldraw[fill={rgb,255:red,120;green,120;blue,255}] (0,0) -- ({180+atan(0.975/0.22)}:2) arc ({180+atan(0.975/0.22)}:360:2) -- cycle;
+\draw (0,0) circle (2);
+\node at (1.14,0.64) {green};
+\node at (0.32,1.26) {red};
+\node at (-0.9,0.9) {blue};
+\node at (-1.38,-0.2) {red};
+\node at (-0.9,-1.0) {green};
+\node at (0.78,-0.98) {blue};
+\end{tikzpicture}
+\end{center}
+
+How many different colorings are possible?
+
+\choices{$12$}{$16$}{$18$}{$24$}{$28$}
+\end{problem}

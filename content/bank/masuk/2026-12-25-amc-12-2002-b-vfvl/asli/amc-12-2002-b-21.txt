@@ -1,0 +1,23 @@
+% === Soal 21 | Topik: teori-bilangan | Sumber: AMC 12B 2002 | Tipe: mcq ===
+For all positive integers $n$ less than $2002$, let
+
+\begin{eqnarray*}
+a_n =\left\{
+\begin{array}{lr}
+11, & \text{if\ }n\ \text{is\ divisible\ by\ }13\ \text{and\ }14;\\
+13, & \text{if\ }n\ \text{is\ divisible\ by\ }14\ \text{and\ }11;\\
+14, & \text{if\ }n\ \text{is\ divisible\ by\ }11\ \text{and\ }13;\\
+0, & \text{otherwise}.
+\end{array}
+\right.
+\end{eqnarray*}
+
+Calculate $\sum_{n=1}^{2001} a_n$.
+(A) $448$
+(B) $486$
+(C) $1560$
+(D) $2001$
+(E) $2002$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 21](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12B_Problems/Problem_21)

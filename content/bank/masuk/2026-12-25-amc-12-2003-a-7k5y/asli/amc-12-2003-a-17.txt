@@ -1,0 +1,29 @@
+% === Soal 17 | Topik: geometri | Sumber: AMC 12A 2003 | Tipe: mcq ===
+Square $ABCD$ has sides of length $4$, and $M$ is the midpoint of $\overline{CD}$. A circle with radius $2$ and center $M$ intersects a circle with radius $4$ and center $A$ at points $P$ and $D$. What is the distance from $P$ to $\overline{AD}$?
+
+% \begin{tikzpicture}[scale=0.5,line width=0.7pt]
+% \coordinate (A) at (0,10);
+% \coordinate (B) at (10,10);
+% \coordinate (C) at (10,0);
+% \coordinate (D) at (0,0);
+% \coordinate (M) at (5,0);
+% \coordinate (P) at (8,4);
+% \draw (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw (M) circle (5);
+% \draw (D) arc (270:360:10);
+% \fill (M) circle (2.5pt) node[below] {$M$};
+% \fill (P) circle (2.5pt) node[above] {$P$};
+% \node[above left] at (A) {$A$};
+% \node[above right] at (B) {$B$};
+% \node[below right] at (C) {$C$};
+% \node[below left] at (D) {$D$};
+% \end{tikzpicture}
+(A) $3$
+(B) $\frac {16}{5}$
+(C) $\frac {13}{4}$
+(D) $2\sqrt {3}$
+(E) $\frac {7}{2}$
+% images: /uploads/diagrams/00a8d74e7e504fcb02fb06cd8d4b220e.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 17](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12A_Problems/Problem_17)

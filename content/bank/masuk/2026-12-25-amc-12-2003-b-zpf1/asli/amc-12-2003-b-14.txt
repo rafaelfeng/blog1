@@ -1,0 +1,29 @@
+% === Soal 14 | Topik: geometri | Sumber: AMC 12B 2003 | Tipe: mcq ===
+In rectangle $ABCD, AB=5$ and $BC=3$. Points $F$ and $G$ are on $\overline{CD}$ so that $DF=1$ and $GC=2$. Lines $AF$ and $BG$ intersect at $E$. Find the area of $\triangle AEB$.
+
+% \begin{tikzpicture}[scale=0.9]
+%     \draw (0,0) rectangle (5,3);
+%     \draw (0,0) -- (1.67,5);
+%     \draw (5,0) -- (1.67,5);
+%     \node at (0,0) [below left] {$A$};
+%     \node at (5,0) [below right] {$B$};
+%     \node at (5,3) [above right] {$C$};
+%     \node at (0,3) [above left] {$D$};
+%     \node at (1,3) [above] {$F$};
+%     \node at (3,3) [above] {$G$};
+%     \node at (1.67,5) [above] {$E$};
+%     \node at (2.5,0) [below] {$5$};
+%     \node at (0,1.5) [left] {$3$};
+%     \node at (5,1.5) [right] {$3$};
+%     \node at (0.5,3) [above] {$1$};
+%     \node at (4,3) [above] {$2$};
+%     \end{tikzpicture}
+(A) $10$
+(B) $\frac{21}{2}$
+(C) $12$
+(D) $\frac{25}{2}$
+(E) $15$
+% images: /uploads/diagrams/b98e2bca4adf15507a0affe7d17d1f79.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 14](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_14)

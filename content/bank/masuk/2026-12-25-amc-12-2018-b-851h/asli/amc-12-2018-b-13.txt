@@ -1,0 +1,28 @@
+% === Soal 13 | Topik: geometri | Sumber: AMC 12B 2018 | Tipe: mcq ===
+Square $ABCD$ has side length $30$. Point $P$ lies inside the square so that $AP = 12$ and $BP = 26$. The centroids of $\triangle{ABP}$, $\triangle{BCP}$, $\triangle{CDP}$, and $\triangle{DAP}$ are the vertices of a convex quadrilateral. What is the area of that quadrilateral?
+
+% \begin{tikzpicture}[scale=4]
+% \coordinate (A) at (0,1);
+% \coordinate (B) at (0,0);
+% \coordinate (C) at (1,0);
+% \coordinate (D) at (1,1);
+% \coordinate (P) at (0.25,0.6667);
+% \draw (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw (A) -- (P) -- (B);
+% \draw (C) -- (P) -- (D);
+% \foreach \p in {A,B,C,D,P} \fill (\p) circle (1pt);
+% \node[left,font=\footnotesize] at (A) {$A$};
+% \node[left,font=\footnotesize] at (B) {$B$};
+% \node[right,font=\footnotesize] at (C) {$C$};
+% \node[right,font=\footnotesize] at (D) {$D$};
+% \node[above right,font=\footnotesize] at (P) {$P$};
+% \end{tikzpicture}
+(A) $100\sqrt{2}$
+(B) $100\sqrt{3}$
+(C) $200$
+(D) $200\sqrt{2}$
+(E) $200\sqrt{3}$
+% images: /uploads/diagrams/3ee231cc6fbd75f3104af3935c4a6eed.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 13](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12B_Problems/Problem_13)

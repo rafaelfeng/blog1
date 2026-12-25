@@ -1,0 +1,27 @@
+% === Soal 2 | Topik: geometri | Sumber: AMC 12B Fall 2021 | Tipe: mcq ===
+What is the area of the shaded figure shown below?
+
+% \begin{tikzpicture}[scale=1.1]
+% \fill[gray!15] (1,0) -- (3,5) -- (5,0) -- (3,2) -- cycle;
+% \foreach \i in {1,...,6} {
+% \draw[gray,dashed] (\i,0) -- (\i,5);
+% \node at (\i,0) [anchor=north] {$\i$};
+% }
+% \foreach \i in {1,...,5} {
+% \draw[gray,dashed] (0,\i) -- (6,\i);
+% \node at (0,\i) [anchor=east] {$\i$};
+% }
+% \node at (0,0) [anchor=north east] {$0$};
+% \draw[->,line width=1.5pt] (0,0) -- (6.35,0);
+% \draw[->,line width=1.5pt] (0,0) -- (0,5.35);
+% \draw[line width=1.5pt] (1,0) -- (3,5) -- (5,0) -- (3,2) -- cycle;
+% \end{tikzpicture}
+(A) $4$
+(B) $6$
+(C) $8$
+(D) $10$
+(E) $12$
+% images: /uploads/diagrams/5913f578eb70b81038d9e8a8a1df4518.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 2](https://artofproblemsolving.com/wiki/index.php?title=2021_Fall_AMC_12B_Problems/Problem_2)

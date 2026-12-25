@@ -1,0 +1,25 @@
+% === Soal 9 | Topik: geometri | Sumber: AMC 12A 2023 | Tipe: mcq ===
+A square of area $2$ is inscribed in a square of area $3$, creating four congruent triangles, as shown below. What is the ratio of the shorter leg to the longer leg in the shaded right triangle?
+
+% \begin{tikzpicture}[scale=2.2]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (0,{sqrt(3)});
+% \coordinate (C) at ({sqrt(3)},{sqrt(3)});
+% \coordinate (D) at ({sqrt(3)},0);
+% \coordinate (E) at ({(sqrt(3)+1)/2},{sqrt(3)});
+% \coordinate (F) at ({sqrt(3)},{(sqrt(3)-1)/2});
+% \coordinate (G) at ({(sqrt(3)-1)/2},0);
+% \coordinate (H) at (0,{(sqrt(3)+1)/2});
+% \fill[gray] (H) -- (B) -- (E) -- cycle;
+% \draw (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw (E) -- (F) -- (G) -- (H) -- cycle;
+% \end{tikzpicture}
+(A) $\frac15$
+(B) $\frac14$
+(C) $2-\sqrt3$
+(D) $\sqrt3-\sqrt2$
+(E) $\sqrt2-1$
+% images: /uploads/diagrams/e517b3773eab22f1b964ebb7edb7ed56.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 9](https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_12A_Problems/Problem_9)

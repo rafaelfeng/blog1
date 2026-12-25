@@ -1,0 +1,323 @@
+% Judul  : AMC 12A 2002
+% Bundle : MAA - AMC AIME A(J)HSME USA(J)MO / AMC 12
+% Set ID : amc-12a-2002-j4bfvd
+% Desk   : AMC 12: American Mathematics Competitions 12, untuk siswa kelas 12 ke bawah.
+% Sumber : Soal & pembahasan AoPS — https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems
+% Item   : 25
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: AMC 12A 2002 | Tipe: mcq ===
+Compute the sum of all the roots of $(2x+3)(x-4)+(2x+3)(x-6)=0$
+(A) $\frac{7}{2}$
+(B) $4$
+(C) $5$
+(D) $7$
+(E) $13$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 1](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_1)
+
+% === Soal 2 | Topik: aljabar | Sumber: AMC 12A 2002 | Tipe: mcq ===
+Cindy was asked by her teacher to subtract 3 from a certain number and then divide the result by 9. Instead, she subtracted 9 and then divided the result by 3, giving an answer of 43. What would her answer have been had she worked the problem correctly?
+(A) $15$
+(B) $34$
+(C) $43$
+(D) $51$
+(E) $138$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 2](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_2)
+
+% === Soal 3 | Topik: aljabar | Sumber: AMC 12A 2002 | Tipe: mcq ===
+According to the standard convention for exponentiation, \[2^{2^{2^{2}}} = 2^{\left(2^{\left(2^2\right)}\right)} = 2^{16} = 65536.\]
+
+If the order in which the exponentiations are performed is changed, how many other values are possible?
+(A) $0$
+(B) $1$
+(C) $2$
+(D) $3$
+(E) $4$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 3](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_3)
+
+% === Soal 4 | Topik: geometri | Sumber: AMC 12A 2002 | Tipe: mcq ===
+Find the degree measure of an angle whose complement is 25
+(A) $48$
+(B) $60$
+(C) $75$
+(D) $120$
+(E) $150$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 4](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_4)
+
+% === Soal 5 | Topik: geometri | Sumber: AMC 12A 2002 | Tipe: mcq ===
+Each of the small circles in the figure has radius one. The innermost circle is tangent to the six circles that surround it, and each of those circles is tangent to the large circle and to its small-circle neighbors. Find the area of the shaded region.
+
+% \begin{tikzpicture}[scale=0.5]
+%     \filldraw[fill=gray!50,draw=black] (0,0) circle (3);
+%     \filldraw[fill=white,draw=black] (0,0) circle (1);
+%     \foreach \a in {90,150,210,270,330,30} {
+%       \filldraw[fill=white,draw=black] (\a:2) circle (1);
+%     }
+%     \end{tikzpicture}
+(A) $\pi$
+(B) $1.5\pi$
+(C) $2\pi$
+(D) $3\pi$
+(E) $3.5\pi$
+% images: /uploads/diagrams/63f9a912bc1650da9cfe3d57acdcb666.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 5](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_5)
+
+% === Soal 6 | Topik: teori-bilangan | Sumber: AMC 12A 2002 | Tipe: mcq ===
+For how many positive integers $m$ does there exist at least one positive integer $n$ such that $m \cdot n \le m + n$?
+(A) $4$
+(B) $6$
+(C) $9$
+(D) $12$
+(E) infinitely many
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 6](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_6)
+
+% === Soal 7 | Topik: geometri | Sumber: AMC 12A 2002 | Tipe: mcq ===
+A $45^\circ$ arc of circle A is equal in length to a $30^\circ$ arc of circle B. What is the ratio of circle A's area and circle B's area?
+(A) $4/9$
+(B) $2/3$
+(C) $5/6$
+(D) $3/2$
+(E) $9/4$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 7](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_7)
+
+% === Soal 8 | Topik: geometri | Sumber: AMC 12A 2002 | Tipe: mcq ===
+Betsy designed a flag using blue triangles, small white squares, and a red center square, as shown. Let $B$ be the total area of the blue triangles, $W$ the total area of the white squares, and $R$ the area of the red square. Which of the following is correct?
+
+% \begin{tikzpicture}[scale=0.45]
+%     \fill[blue] (-4,-4) rectangle (4,4);
+%     \fill[red] (-2,-2) rectangle (2,2);
+%     \foreach \r in {0,90,180,270} {
+%       \begin{scope}[rotate=\r]
+%         \fill[white] (-3,3) -- (-2,4) -- (-1,3) -- (-2,2) -- cycle;
+%         \fill[white] (-1,3) -- (0,4) -- (1,3) -- (0,2) -- cycle;
+%         \fill[white] (1,3) -- (2,4) -- (3,3) -- (2,2) -- cycle;
+%       \end{scope}
+%     }
+%     \end{tikzpicture}
+(A) $B = W$
+(B) $W = R$
+(C) $B = R$
+(D) $3B = 2R$
+(E) $2R = W$
+% images: /uploads/diagrams/60f718dabcffafcbc90fed111f51e45c.png
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 8](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_8)
+
+% === Soal 9 | Topik: kombinatorika | Sumber: AMC 12A 2002 | Tipe: mcq ===
+Jamal wants to save 30 files onto disks, each with 1.44 MB space. 3 of the files take up 0.8 MB, 12 of the files take up 0.7 MB, and the rest take up 0.4 MB. It is not possible to split a file onto 2 different disks. What is the smallest number of disks needed to store all 30 files?
+(A) $12$
+(B) $13$
+(C) $14$
+(D) $15$
+(E) $16$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 9](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_9)
+
+% === Soal 10 | Topik: aljabar | Sumber: AMC 12A 2002 | Tipe: mcq ===
+Sarah places four ounces of coffee into an eight-ounce cup and four ounces of cream into a second cup of the same size. She then pours half the coffee from the first cup to the second and, after stirring thoroughly, pours half the liquid in the second cup back to the first. What fraction of the liquid in the first cup is now cream?
+(A) $\frac{1}{4}$
+(B) $\frac13$
+(C) $\frac38$
+(D) $\frac25$
+(E) $\frac12$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 10](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_10)
+
+% === Soal 11 | Topik: aljabar | Sumber: AMC 12A 2002 | Tipe: mcq ===
+Mr. Earl E. Bird gets up every day at 8:00 AM to go to work. If he drives at an average speed of 40 miles per hour, he will be late by 3 minutes. If he drives at an average speed of 60 miles per hour, he will be early by 3 minutes. How many miles per hour does Mr. Bird need to drive to get to work exactly on time?
+(A) $45$
+(B) $48$
+(C) $50$
+(D) $55$
+(E) $58$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 11](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_11)
+
+% === Soal 12 | Topik: aljabar | Sumber: AMC 12A 2002 | Tipe: mcq ===
+Both roots of the quadratic equation $x^2 - 63x + k = 0$ are prime numbers. The number of possible values of $k$ is
+(A) $0$
+(B) $1$
+(C) $2$
+(D) $4$
+(E) more than 4
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 12](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_12)
+
+% === Soal 13 | Topik: aljabar | Sumber: AMC 12A 2002 | Tipe: mcq ===
+Two different positive numbers $a$ and $b$ each differ from their reciprocals by $1$. What is $a+b$?
+(A) $1$
+(B) $2$
+(C) $\sqrt 5$
+(D) $\sqrt 6$
+(E) $3$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 13](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_13)
+
+% === Soal 14 | Topik: aljabar | Sumber: AMC 12A 2002 | Tipe: mcq ===
+For all positive integers $n$, let $f(n)=\log_{2002} n^2$. Let $N=f(11)+f(13)+f(14)$. Which of the following relations is true?
+(A) $N<1$
+(B) $N=1$
+(C) $1<N<2$
+(D) $N=2$
+(E) $N>2$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 14](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_14)
+
+% === Soal 15 | Topik: aljabar | Sumber: AMC 12A 2002 | Tipe: mcq ===
+The mean, median, unique mode, and range of a collection of eight integers are all equal to 8. The largest integer that can be an element of this collection is
+(A) $11$
+(B) $12$
+(C) $13$
+(D) $14$
+(E) $15$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 15](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_15)
+
+% === Soal 16 | Topik: kombinatorika | Sumber: AMC 12A 2002 | Tipe: mcq ===
+Tina randomly selects two distinct numbers from the set $\{1, 2, 3, 4, 5\}$, and Sergio randomly selects a number from the set $\{1, 2, \ldots, 10\}$. What is the probability that Sergio's number is larger than the sum of the two numbers chosen by Tina?
+(A) $2/5$
+(B) $9/20$
+(C) $1/2$
+(D) $11/20$
+(E) $24/25$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 16](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_16)
+
+% === Soal 17 | Topik: teori-bilangan | Sumber: AMC 12A 2002 | Tipe: mcq ===
+Several sets of prime numbers, such as $\{7,83,421,659\}$ use each of the nine nonzero digits exactly once. What is the smallest possible sum such a set of primes could have?
+(A) $193$
+(B) $207$
+(C) $225$
+(D) $252$
+(E) $447$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 17](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_17)
+
+% === Soal 18 | Topik: geometri | Sumber: AMC 12A 2002 | Tipe: mcq ===
+Let $C_1$ and $C_2$ be circles defined by $(x-10)^2 + y^2 = 36$ and $(x+15)^2 + y^2 = 81$ respectively. What is the length of the shortest line segment $PQ$ that is tangent to $C_1$ at $P$ and to $C_2$ at $Q$?
+(A) $15$
+(B) $18$
+(C) $20$
+(D) $21$
+(E) $24$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 18](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_18)
+
+% === Soal 19 | Topik: aljabar | Sumber: AMC 12A 2002 | Tipe: mcq ===
+The graph of the function $f$ is shown below. How many solutions does the equation $f(f(x))=6$ have?
+
+% \begin{tikzpicture}[scale=0.5,line width=0.8pt]
+%     \draw[->] (-7.5,0) -- (7.3,0) node[right] {$x$};
+%     \draw[->] (0,-6.5) -- (0,7.3) node[above] {$y$};
+%     \foreach \x in {-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6} {
+%       \draw (\x,0.12) -- (\x,-0.12);
+%     }
+%     \foreach \y in {-6,-5,-4,-3,-2,-1,1,2,3,4,5,6} {
+%       \draw (0.12,\y) -- (-0.12,\y);
+%     }
+%     \draw (-7,-4) -- (-2,6) -- (0,0) -- (1,6) -- (5,-6);
+%     \fill (-7,-4) circle (2pt) node[below] {$(-7,-4)$};
+%     \fill (-2,6) circle (2pt) node[left] {$(-2,6)$};
+%     \fill (1,6) circle (2pt) node[above right] {$(1,6)$};
+%     \fill (5,-6) circle (2pt) node[below right] {$(5,-6)$};
+%     \end{tikzpicture}
+(A) $2$
+(B) $4$
+(C) $5$
+(D) $6$
+(E) $7$
+% images: /uploads/diagrams/442902e08816e22077937458096d093c.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 19](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_19)
+
+% === Soal 20 | Topik: teori-bilangan | Sumber: AMC 12A 2002 | Tipe: mcq ===
+Suppose that $a$ and $b$ are digits, not both nine and not both zero, and the repeating decimal $0.\overline{ab}$ is expressed as a fraction in lowest terms. How many different denominators are possible?
+(A) $3$
+(B) $4$
+(C) $5$
+(D) $8$
+(E) $9$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 20](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_20)
+
+% === Soal 21 | Topik: aljabar | Sumber: AMC 12A 2002 | Tipe: mcq ===
+Consider the sequence of numbers: $4,7,1,8,9,7,6,\dots$ For $n>2$, the $n$-th term of the sequence is the units digit of the sum of the two previous terms. Let $S_n$ denote the sum of the first $n$ terms of this sequence. The smallest value of $n$ for which $S_n>10,000$ is:
+(A) $1992$
+(B) $1999$
+(C) $2001$
+(D) $2002$
+(E) $2004$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 21](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_21)
+
+% === Soal 22 | Topik: kombinatorika | Sumber: AMC 12A 2002 | Tipe: mcq ===
+Triangle $ABC$ is a right triangle with $\angle ACB$ as its right angle, $m\angle ABC = 60^{\circ}$, and $AB = 10$. Let $P$ be randomly chosen inside $\triangle ABC$, and extend $\overline{BP}$ to meet $\overline{AC}$ at $D$. What is the probability that $BD > 5\sqrt{2}$?
+(A) $\frac{2-\sqrt2}{2}$
+(B) $\frac{1}{3}$
+(C) $\frac{3-\sqrt3}{3}$
+(D) $\frac{1}{2}$
+(E) $\frac{5-\sqrt5}{5}$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 22](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_22)
+
+% === Soal 23 | Topik: geometri | Sumber: AMC 12A 2002 | Tipe: mcq ===
+In triangle $ABC$, side $AC$ and the perpendicular bisector of $BC$ meet in point $D$, and $BD$ bisects $\angle ABC$. If $AD = 9$ and $DC = 7$, what is the area of triangle $ABD$?
+(A) $14$
+(B) $21$
+(C) $28$
+(D) $14\sqrt5$
+(E) $28\sqrt5$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 23](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_23)
+
+% === Soal 24 | Topik: aljabar | Sumber: AMC 12A 2002 | Tipe: mcq ===
+Find the number of ordered pairs of real numbers $(a,b)$ such that $(a+bi)^{2002} = a-bi$.
+(A) $1001$
+(B) $1002$
+(C) $2001$
+(D) $2002$
+(E) $2004$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 24](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_24)
+
+% === Soal 25 | Topik: aljabar | Sumber: AMC 12A 2002 | Tipe: mcq ===
+The nonzero coefficients of a polynomial $P$ with real coefficients are all replaced by their mean to form a polynomial $Q$. Which of the following could be a graph of $y = P(x)$ and $y = Q(x)$ over the interval $-4\leq x \leq 4$?
+(A) Figure (A)
+(B) Figure (B)
+(C) Figure (C)
+(D) Figure (D)
+(E) Figure (E)
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 25](https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_12A_Problems/Problem_25)

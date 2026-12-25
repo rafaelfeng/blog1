@@ -1,0 +1,51 @@
+% ---
+% id: amc-12-2021-a-fall-21
+% status: tinjau
+% sumber:
+%   label: AMC 12 2021 A (Fall)/21
+%   kompetisi: AMC 12
+%   tahun: 2021
+%   babak: A (Fall)
+%   nomor: '21'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2021_Fall_AMC_12A_Problems/Problem_21
+%   atribusi: AMC 12 2021 A (Fall)
+%   asal: masuk/2026-12-25-amc-12-2021-a-fall-upeo/AMC_12A_(Fall)_2021.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: C
+% asli: content/bank/masuk/2026-12-25-amc-12-2021-a-fall-upeo/asli/amc-12-2021-a-fall-21.txt
+% ---
+\begin{problem}
+Let $ABCD$ be an isosceles trapezoid with $\overline{BC} \parallel \overline{AD}$ and $AB=CD$. Points $X$ and $Y$ lie on diagonal $\overline{AC}$ with $X$ between $A$ and $Y$, as shown in the figure. Suppose $\angle AXD = \angle BYC = 90^\circ$, $AX = 3$, $XY = 1$, and $YC = 2$. What is the area of $ABCD$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\draw (6,0) -- (2,{sqrt(5.6)}) -- (0,0) -- (3,{-sqrt(12.6)}) -- cycle;
+\draw (6,0) -- (0,0);
+\draw (2,{sqrt(5.6)}) -- (2,0);
+\draw (3,{-sqrt(12.6)}) -- (3,0);
+\draw (1.75,0) -- (1.75,0.25) -- (2,0.25);
+\draw (3.25,0) -- (3.25,-0.25) -- (3,-0.25);
+\fill (6,0) circle (2.5pt);
+\fill (2,{sqrt(5.6)}) circle (2.5pt);
+\fill (0,0) circle (2.5pt);
+\fill (3,{-sqrt(12.6)}) circle (2.5pt);
+\fill (3,0) circle (2.5pt);
+\fill (2,0) circle (2.5pt);
+\node at (1,0) [below] {$2$};
+\node at (2.5,0) [below] {$1$};
+\node at (4.5,0) [below] {$3$};
+\node at (6,0) [right] {$A$};
+\node at (2,{sqrt(5.6)}) [above] {$B$};
+\node at (0,0) [left] {$C$};
+\node at (3,{-sqrt(12.6)}) [below] {$D$};
+\node at (2,0) [above right] {$Y$};
+\node at (3,0) [above] {$X$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$15$}{$5\sqrt{11}$}{$3\sqrt{35}$}{$18$}{$7\sqrt{7}$}
+\end{problem}

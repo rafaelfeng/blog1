@@ -1,0 +1,21 @@
+% === Soal 15 | Topik: geometri | Sumber: AMC 12B 2003 | Tipe: mcq ===
+A regular octagon $ABCDEFGH$ has an area of one square unit. What is the area of the rectangle $ABEF$?
+
+% \begin{tikzpicture}[scale=1]
+%     \foreach \name/\ang in {A/112.5,H/157.5,G/202.5,F/247.5,E/292.5,D/337.5,C/22.5,B/67.5} {
+%       \coordinate (\name) at (\ang:1.5);
+%     }
+%     \draw (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- (G) -- (H) -- cycle;
+%     \foreach \name/\ang in {A/112.5,H/157.5,G/202.5,F/247.5,E/292.5,D/337.5,C/22.5,B/67.5} {
+%       \node[label=\ang:{$\name$}] at (\name) {};
+%     }
+%     \end{tikzpicture}
+(A) $1-\frac{\sqrt{2}}{2}$
+(B) $\frac{\sqrt{2}}{4}$
+(C) $\sqrt{2}-1$
+(D) $\frac{1}{2}$
+(E) $\frac{1+\sqrt{2}}{4}$
+% images: /uploads/diagrams/c37471aadc2b66be524a6ba56f8c2e51.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 15](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_15)

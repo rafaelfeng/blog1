@@ -1,0 +1,27 @@
+% === Soal 14 | Topik: geometri | Sumber: AMC 12A 2012 | Tipe: mcq ===
+The closed curve in the figure is made up of $9$ congruent circular arcs each of length $\frac{2\pi}{3}$, where each of the centers of the corresponding circles is among the vertices of a regular hexagon of side $2$. What is the area enclosed by the curve?
+
+% \begin{tikzpicture}[scale=2]
+% \node[font=\footnotesize] at (0,1) {$\circ$};
+% \node[font=\footnotesize] at (0.865,0.5) {$\circ$};
+% \node[font=\footnotesize] at (-0.865,0.5) {$\circ$};
+% \node[font=\footnotesize] at (0.865,-0.5) {$\circ$};
+% \node[font=\footnotesize] at (-0.865,-0.5) {$\circ$};
+% \node[font=\footnotesize] at (0,-1) {$\circ$};
+% \foreach \p in {(0,1.5),(-0.4325,0.75),(0.4325,0.75),(-0.4325,-0.75),(0.4325,-0.75),(-0.865,0),(0.865,0),(-1.2975,-0.75),(1.2975,-0.75)} \fill \p circle (1.2pt);
+% \begin{scope}[shift={(0,1)}] \draw (210:0.5) arc (210:330:0.5); \end{scope}
+% \begin{scope}[shift={(0.865,0.5)}] \draw (150:0.5) arc (150:270:0.5); \end{scope}
+% \begin{scope}[shift={(0.865,-0.5)}] \draw (90:0.5) arc (90:210:0.5); \end{scope}
+% \begin{scope}[shift={(0,-1)}] \draw (30:0.5) arc (30:150:0.5); \end{scope}
+% \begin{scope}[shift={(-0.865,-0.5)}] \draw (330:0.5) arc (330:450:0.5); \end{scope}
+% \begin{scope}[shift={(-0.865,0.5)}] \draw (-90:0.5) arc (-90:30:0.5); \end{scope}
+% \end{tikzpicture}
+(A) $2\pi+6$
+(B) $2\pi+4\sqrt3$
+(C) $3\pi+4$
+(D) $2\pi+3\sqrt3+2$
+(E) $\pi+6\sqrt3$
+% images: /uploads/diagrams/79e7392313fd105fb356556eaa1306c1.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 14](https://artofproblemsolving.com/wiki/index.php?title=2012_AMC_12A_Problems/Problem_14)

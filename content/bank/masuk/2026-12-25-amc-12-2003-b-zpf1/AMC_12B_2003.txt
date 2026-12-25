@@ -1,0 +1,425 @@
+% Judul  : AMC 12B 2003
+% Bundle : MAA - AMC AIME A(J)HSME USA(J)MO / AMC 12
+% Set ID : amc-12b-2003-terva3
+% Desk   : AMC 12: American Mathematics Competitions 12, untuk siswa kelas 12 ke bawah.
+% Sumber : Soal & pembahasan AoPS — https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems
+% Item   : 25
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: AMC 12B 2003 | Tipe: mcq ===
+Which of the following is the same as
+
+\[\frac{2-4+6-8+10-12+14}{3-6+9-12+15-18+21}?\]
+(A) $-1$
+(B) $-\frac{2}{3}$
+(C) $\frac{2}{3}$
+(D) $1$
+(E) $\frac{14}{3}$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 1](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_1)
+
+% === Soal 2 | Topik: aljabar | Sumber: AMC 12B 2003 | Tipe: mcq ===
+Al gets the disease algebritis and must take one green pill and one pink pill each day for two weeks. A green pill costs 1 dollar more than a pink pill, and Al's pills cost a total of 546 dollars for the two weeks. How much does one green pill cost?
+(A) $7$
+(B) $14$
+(C) $19$
+(D) $20$
+(E) $39$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 2](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_2)
+
+% === Soal 3 | Topik: kombinatorika | Sumber: AMC 12B 2003 | Tipe: mcq ===
+Rose fills each of the rectangular regions of her rectangular flower bed with a different type of flower. The lengths, in feet, of the rectangular regions in her flower bed are as shown in the figure. She plants one flower per square foot in each region. Asters cost \$1 each, begonias \$1.50 each, cannas \$2 each, dahlias \$2.50 each, and Easter lilies \$3 each. What is the least possible cost, in dollars, for her garden?
+
+% \begin{tikzpicture}[scale=0.7]
+%     \draw (0,0) rectangle (11,6);
+%     \draw (4,1) -- (4,6);
+%     \draw (6,0) -- (6,3);
+%     \draw (0,1) -- (6,1);
+%     \draw (4,3) -- (11,3);
+%     \node at (2,6) [above] {$4$};
+%     \node at (7.5,6) [above] {$7$};
+%     \node at (0,3.5) [left] {$5$};
+%     \node at (0,0.5) [left] {$1$};
+%     \node at (11,4.5) [right] {$3$};
+%     \node at (11,1.5) [right] {$3$};
+%     \node at (3,0) [below] {$6$};
+%     \node at (8.5,0) [below] {$5$};
+%     \end{tikzpicture}
+(A) $108$
+(B) $115$
+(C) $132$
+(D) $144$
+(E) $156$
+% images: /uploads/diagrams/3512be12d176aa4fe40f024005cfb0f1.png
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 3](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_3)
+
+% === Soal 4 | Topik: aljabar | Sumber: AMC 12B 2003 | Tipe: mcq ===
+Moe uses a mower to cut his rectangular 90-foot by 150-foot lawn. The swath he cuts is 28 inches wide, but he overlaps each cut by 4 inches to make sure that no grass is missed. he walks at the rate of 5000 feet per hour while pushing the mower. Which of the following is closest to the number of hours it will take Moe to mow his lawn?
+(A) $0.75$
+(B) $0.8$
+(C) $1.35$
+(D) $1.5$
+(E) $3$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 4](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_4)
+
+% === Soal 5 | Topik: geometri | Sumber: AMC 12B 2003 | Tipe: mcq ===
+Many television screens are rectangles that are measured by the length of their diagonals. The ratio of the horizontal length to the height in a standard television screen is 4 : 3. The horizontal length of a "27-inch" television screen is closest, in inches, to which of the following?
+
+% \begin{tikzpicture}[scale=1.1]
+%     \fill[gray!50] (0,0) -- (4,0) -- (4,3) -- cycle;
+%     \draw (0,0) rectangle (4,3);
+%     \draw (0,0) -- (4,3);
+%     \node at (2,0) [below] {Length};
+%     \node at (4.2,1.5) [rotate=90] {Height};
+%     \node at (1.8,1.75) [rotate=36.87] {Diagonal};
+%     \end{tikzpicture}
+(A) $20$
+(B) $20.5$
+(C) $21$
+(D) $21.5$
+(E) $22$
+% images: /uploads/diagrams/2576241a1ab958e93afbf5c732ab0b80.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 5](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_5)
+
+% === Soal 6 | Topik: aljabar | Sumber: AMC 12B 2003 | Tipe: mcq ===
+The second and fourth terms of a geometric sequence are 2 and 6. Which of the following is a possible first term?
+(A) $-\sqrt{3}$
+(B) $\frac{-2\sqrt{3}}{3}$
+(C) $\frac{-\sqrt{3}}{3}$
+(D) $\sqrt{3}$
+(E) $3$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 6](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_6)
+
+% === Soal 7 | Topik: teori-bilangan | Sumber: AMC 12B 2003 | Tipe: mcq ===
+Penniless Pete's piggy bank has no pennies in it, but it has 100 coins, all nickels, dimes, and quarters, whose total value is \$8.35. It does not necessarily contain coins of all three types. What is the difference between the largest and smallest number of dimes that could be in the bank?
+(A) $0$
+(B) $13$
+(C) $37$
+(D) $64$
+(E) $83$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 7](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_7)
+
+% === Soal 8 | Topik: teori-bilangan | Sumber: AMC 12B 2003 | Tipe: mcq ===
+Let $\clubsuit(x)$ denote the sum of the digits of the positive integer $x$. For example, $\clubsuit(8) = 8$ and $\clubsuit(123) = 1 + 2 + 3 = 6.$ For how many two-digit values of $x$ is $\clubsuit(\clubsuit(x)) = 3?$
+(A) $3$
+(B) $4$
+(C) $6$
+(D) $9$
+(E) $10$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 8](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_8)
+
+% === Soal 9 | Topik: aljabar | Sumber: AMC 12B 2003 | Tipe: mcq ===
+Let $f$ be a linear function for which $f(6) - f(2) = 12.$ What is $f(12) - f(2)?$
+(A) $12$
+(B) $18$
+(C) $24$
+(D) $30$
+(E) $36$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 9](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_9)
+
+% === Soal 10 | Topik: kombinatorika | Sumber: AMC 12B 2003 | Tipe: mcq ===
+Several figures can be made by attaching two equilateral triangles to the regular pentagon ABCDE in two of the five positions shown. How many non-congruent figures can be constructed in this way?
+
+% \begin{tikzpicture}[scale=0.25]
+%     \coordinate (A) at (5,0);
+%     \coordinate (B) at (8.09,9.51);
+%     \coordinate (C) at (0,15.39);
+%     \coordinate (D) at (-8.09,9.51);
+%     \coordinate (E) at (-5,0);
+%     \draw (A) -- (B) -- (C) -- (D) -- (E) -- cycle;
+%     \draw[dashed] (A) -- (14.78,2.08) -- (B);
+%     \draw[dashed] (B) -- (9.14,19.46) -- (C);
+%     \draw[dashed] (C) -- (-9.14,19.46) -- (D);
+%     \draw[dashed] (D) -- (-14.78,2.08) -- (E);
+%     \draw[dashed] (E) -- (0,-8.66) -- (A);
+%     \node at (A) [below right] {$A$};
+%     \node at (B) [right] {$B$};
+%     \node at (C) [above] {$C$};
+%     \node at (D) [left] {$D$};
+%     \node at (E) [below left] {$E$};
+%     \end{tikzpicture}
+(A) $1$
+(B) $2$
+(C) $3$
+(D) $4$
+(E) $5$
+% images: /uploads/diagrams/65ea2719aee0ae50f475c3ec70ebd147.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 10](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_10)
+
+% === Soal 11 | Topik: aljabar | Sumber: AMC 12B 2003 | Tipe: mcq ===
+Cassandra sets her watch to the correct time at noon. At the actual time of 1:00 PM, she notices that her watch reads 12:57 and 36 seconds. Assuming that her watch loses time at a constant rate, what will be the actual time when her watch first reads 10:00 PM?
+(A) 10:22 PM and 24 seconds
+(B) 10:24 PM
+(C) 10:25 PM
+(D) 10:27 PM
+(E) 10:30 PM
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 11](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_11)
+
+% === Soal 12 | Topik: teori-bilangan | Sumber: AMC 12B 2003 | Tipe: mcq ===
+What is the largest integer that is a divisor of $(n+1)(n+3)(n+5)(n+7)(n+9)$ for all positive even integers $n$?
+(A) $3$
+(B) $5$
+(C) $11$
+(D) $15$
+(E) $165$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 12](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_12)
+
+% === Soal 13 | Topik: geometri | Sumber: AMC 12B 2003 | Tipe: mcq ===
+An ice cream cone consists of a sphere of vanilla ice cream and a right circular cone that has the same diameter as the sphere. If the ice cream melts, it will exactly fill the cone. Assume that the melted ice cream occupies $75\%$ of the volume of the frozen ice cream. What is the ratio of the cone's height to its radius?
+(A) $2:1$
+(B) $3:1$
+(C) $4:1$
+(D) $16:3$
+(E) $6:1$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 13](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_13)
+
+% === Soal 14 | Topik: geometri | Sumber: AMC 12B 2003 | Tipe: mcq ===
+In rectangle $ABCD, AB=5$ and $BC=3$. Points $F$ and $G$ are on $\overline{CD}$ so that $DF=1$ and $GC=2$. Lines $AF$ and $BG$ intersect at $E$. Find the area of $\triangle AEB$.
+
+% \begin{tikzpicture}[scale=0.9]
+%     \draw (0,0) rectangle (5,3);
+%     \draw (0,0) -- (1.67,5);
+%     \draw (5,0) -- (1.67,5);
+%     \node at (0,0) [below left] {$A$};
+%     \node at (5,0) [below right] {$B$};
+%     \node at (5,3) [above right] {$C$};
+%     \node at (0,3) [above left] {$D$};
+%     \node at (1,3) [above] {$F$};
+%     \node at (3,3) [above] {$G$};
+%     \node at (1.67,5) [above] {$E$};
+%     \node at (2.5,0) [below] {$5$};
+%     \node at (0,1.5) [left] {$3$};
+%     \node at (5,1.5) [right] {$3$};
+%     \node at (0.5,3) [above] {$1$};
+%     \node at (4,3) [above] {$2$};
+%     \end{tikzpicture}
+(A) $10$
+(B) $\frac{21}{2}$
+(C) $12$
+(D) $\frac{25}{2}$
+(E) $15$
+% images: /uploads/diagrams/b98e2bca4adf15507a0affe7d17d1f79.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 14](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_14)
+
+% === Soal 15 | Topik: geometri | Sumber: AMC 12B 2003 | Tipe: mcq ===
+A regular octagon $ABCDEFGH$ has an area of one square unit. What is the area of the rectangle $ABEF$?
+
+% \begin{tikzpicture}[scale=1]
+%     \foreach \name/\ang in {A/112.5,H/157.5,G/202.5,F/247.5,E/292.5,D/337.5,C/22.5,B/67.5} {
+%       \coordinate (\name) at (\ang:1.5);
+%     }
+%     \draw (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- (G) -- (H) -- cycle;
+%     \foreach \name/\ang in {A/112.5,H/157.5,G/202.5,F/247.5,E/292.5,D/337.5,C/22.5,B/67.5} {
+%       \node[label=\ang:{$\name$}] at (\name) {};
+%     }
+%     \end{tikzpicture}
+(A) $1-\frac{\sqrt{2}}{2}$
+(B) $\frac{\sqrt{2}}{4}$
+(C) $\sqrt{2}-1$
+(D) $\frac{1}{2}$
+(E) $\frac{1+\sqrt{2}}{4}$
+% images: /uploads/diagrams/c37471aadc2b66be524a6ba56f8c2e51.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 15](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_15)
+
+% === Soal 16 | Topik: geometri | Sumber: AMC 12B 2003 | Tipe: mcq ===
+Three semicircles of radius 1 are constructed on diameter AB of a semicircle of radius 2. The centers of the small semicircles divide AB into four line segments of equal length, as shown. What is the area of the shaded region that lies within the large semicircle but outside the smaller semicircles?
+
+% \begin{tikzpicture}[scale=1.4,line width=0.8pt]
+%     \fill[gray!50] (2,0) arc (0:180:2) -- cycle;
+%     \fill[white] (0,0) arc (0:180:1) -- cycle;
+%     \fill[white] (1,0) arc (0:180:1) -- cycle;
+%     \fill[white] (2,0) arc (0:180:1) -- cycle;
+%     \draw (-0.5,0.87) arc (60:180:1);
+%     \draw[dashed] (1,0) arc (0:60:1);
+%     \draw (0.5,0.87) arc (60:120:1);
+%     \draw[dashed] (-0.5,0.87) arc (120:180:1);
+%     \draw (2,0) arc (0:120:1);
+%     \draw (2,0) arc (0:180:2) -- cycle;
+%     \fill (0,0) circle (1.5pt);
+%     \fill (-1,0) circle (1.5pt);
+%     \fill (1,0) circle (1.5pt);
+%     \draw[gray,line width=0.4pt] (-2,-0.1) -- (-2,-0.3);
+%     \draw[gray,line width=0.4pt] (-1,-0.1) -- (-1,-0.3);
+%     \draw[gray,line width=0.4pt] (1,-0.1) -- (1,-0.3);
+%     \draw[gray,line width=0.4pt] (2,-0.1) -- (2,-0.3);
+%     \node at (-2,0) [left] {$A$};
+%     \node at (2,0) [right] {$B$};
+%     \node at (-1.5,-0.1) [below] {$1$};
+%     \node at (0,-0.1) [below] {$2$};
+%     \node at (1.5,-0.1) [below] {$1$};
+%     \end{tikzpicture}
+(A) $\pi - \sqrt{3}$
+(B) $\pi - \sqrt{2}$
+(C) $\frac{\pi + \sqrt{2}}{2}$
+(D) $\frac{\pi +\sqrt{3}}{2}$
+(E) $\frac{7}{6}\pi - \frac{\sqrt{3}}{2}$
+% images: /uploads/diagrams/727aa71d7823b090ece8b1f774d4d962.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 16](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_16)
+
+% === Soal 17 | Topik: aljabar | Sumber: AMC 12B 2003 | Tipe: mcq ===
+If $\log (xy^3) = 1$ and $\log (x^2y) = 1$, what is $\log (xy)$?
+(A) $-\frac 12$
+(B) $0$
+(C) $\frac 12$
+(D) $\frac 35$
+(E) $1$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 17](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_17)
+
+% === Soal 18 | Topik: teori-bilangan | Sumber: AMC 12B 2003 | Tipe: mcq ===
+Let $x$ and $y$ be positive integers such that $7x^5 = 11y^{13}.$ The minimum possible value of $x$ has a prime factorization $a^cb^d.$ What is $a + b + c + d$?
+(A) $30$
+(B) $31$
+(C) $32$
+(D) $33$
+(E) $34$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 18](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_18)
+
+% === Soal 19 | Topik: kombinatorika | Sumber: AMC 12B 2003 | Tipe: mcq ===
+Let $S$ be the set of permutations of the sequence $1,2,3,4,5$ for which the first term is not $1$. A permutation is chosen randomly from $S$. The probability that the second term is $2$, in lowest terms, is $a/b$. What is $a+b$?
+(A) $5$
+(B) $6$
+(C) $11$
+(D) $16$
+(E) $19$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 19](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_19)
+
+% === Soal 20 | Topik: aljabar | Sumber: AMC 12B 2003 | Tipe: mcq ===
+Part of the graph of $f(x) = ax^3 + bx^2 + cx + d$ is shown. What is $b$?
+
+% \begin{tikzpicture}[scale=1.1]
+%     \draw[->] (-1.6,0) -- (1.8,0);
+%     \draw[->] (0,-2.5) -- (0,2.7);
+%     \draw (-1,0.07) -- (-1,-0.07) node[below] {$-1$};
+%     \draw (1,0.07) -- (1,-0.07) node[below] {$1$};
+%     \draw (-0.07,2) -- (0.07,2) node[left=2pt] {$2$};
+%     \node at (0,0) [below left] {$0$};
+%     \draw[thick,smooth,domain=-1.25:1.55] plot (\x, {1.5*\x^3 - 2*\x^2 - 1.5*\x + 2});
+%     \end{tikzpicture}
+(A) $-4$
+(B) $-2$
+(C) $0$
+(D) $2$
+(E) $4$
+% images: /uploads/diagrams/a5442b94280269f8a7e6eb8f75d8728a.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 20](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_20)
+
+% === Soal 21 | Topik: kombinatorika | Sumber: AMC 12B 2003 | Tipe: mcq ===
+An object moves $8$ cm in a straight line from $A$ to $B$, turns at an angle $\alpha$, measured in radians and chosen at random from the interval $(0,\pi)$, and moves $5$ cm in a straight line to $C$. What is the probability that $AC < 7$?
+(A) $\frac{1}{6}$
+(B) $\frac{1}{5}$
+(C) $\frac{1}{4}$
+(D) $\frac{1}{3}$
+(E) $\frac{1}{2}$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 21](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_21)
+
+% === Soal 22 | Topik: geometri | Sumber: AMC 12B 2003 | Tipe: mcq ===
+Let $ABCD$ be a rhombus with $AC = 16$ and $BD = 30$. Let $N$ be a point on $\overline{AB}$, and let $P$ and $Q$ be the feet of the perpendiculars from $N$ to $\overline{AC}$ and $\overline{BD}$, respectively. Which of the following is closest to the minimum possible value of $PQ$?
+
+% \begin{tikzpicture}[scale=0.35]
+%     \coordinate (O) at (13.24,7.06);
+%     \coordinate (A) at (9.47,14.12);
+%     \coordinate (B) at (26.47,14.12);
+%     \coordinate (C) at (17,0);
+%     \coordinate (D) at (0,0);
+%     \coordinate (P) at (11.35,10.59);
+%     \coordinate (Q) at (19.85,10.59);
+%     \coordinate (N) at (17.97,14.12);
+%     \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%     \draw (A) -- (C);
+%     \draw (B) -- (D);
+%     \draw (P) -- (N) -- (Q);
+%     \node at (A) [left] {$A$};
+%     \node at (B) [below right] {$B$};
+%     \node at (C) [below right] {$C$};
+%     \node at (D) [below left] {$D$};
+%     \node at (P) [below] {$P$};
+%     \node at (Q) [below] {$Q$};
+%     \node at (N) [above right] {$N$};
+%     \end{tikzpicture}
+(A) $6.5$
+(B) $6.75$
+(C) $7$
+(D) $7.25$
+(E) $7.5$
+% images: /uploads/diagrams/bbcfb658e56c633ef3d7669f38c318ea.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 22](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_22)
+
+% === Soal 23 | Topik: aljabar | Sumber: AMC 12B 2003 | Tipe: mcq ===
+The number of $x$-intercepts on the graph of $y=\sin(1/x)$ in the interval $(0.0001,0.001)$ is closest to
+(A) $2900$
+(B) $3000$
+(C) $3100$
+(D) $3200$
+(E) $3300$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 23](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_23)
+
+% === Soal 24 | Topik: aljabar | Sumber: AMC 12B 2003 | Tipe: mcq ===
+Positive integers $a,b,$ and $c$ are chosen so that $a<b<c$, and the system of equations
+
+$2x + y = 2003 \quad$ and $\quad y = |x-a| + |x-b| + |x-c|$
+
+has exactly one solution. What is the minimum value of $c$?
+(A) $668$
+(B) $669$
+(C) $1002$
+(D) $2003$
+(E) $2004$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 24](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_24)
+
+% === Soal 25 | Topik: kombinatorika | Sumber: AMC 12B 2003 | Tipe: mcq ===
+Three points are chosen randomly and independently on a circle. What is the probability that all three pairwise distances between the points are less than the radius of the circle?
+(A) $\dfrac{1}{36}$
+(B) $\dfrac{1}{24}$
+(C) $\dfrac{1}{18}$
+(D) $\dfrac{1}{12}$
+(E) $\dfrac{1}{9}$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 25](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_25)

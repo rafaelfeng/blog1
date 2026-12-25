@@ -1,0 +1,48 @@
+% ---
+% id: amc-12-2021-b-15
+% status: tinjau
+% sumber:
+%   label: AMC 12 2021 B/15
+%   kompetisi: AMC 12
+%   tahun: 2021
+%   babak: B
+%   nomor: '15'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2021_AMC_12B_Problems/Problem_15
+%   atribusi: AMC 12 2021 B
+%   asal: masuk/2026-12-25-amc-12-2021-b-d87f/AMC_12B_2021.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: D
+% asli: content/bank/masuk/2026-12-25-amc-12-2021-b-d87f/asli/amc-12-2021-b-15.txt
+% ---
+\begin{problem}
+The figure is constructed from $11$ line segments, each of which has length $2$. The area of pentagon $ABCDE$ can be written as $\sqrt{m} + \sqrt{n}$, where $m$ and $n$ are positive integers. What is $m + n ?$
+
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+\coordinate (A) at (-2.464,4.107);
+\coordinate (B) at (-4,2.657);
+\coordinate (C) at (-3.471,0.634);
+\coordinate (D) at (-1.464,0.634);
+\coordinate (E) at (-0.957,2.657);
+\coordinate (F) at (-2,2);
+\coordinate (G) at (-3,2);
+\draw (A) -- (B) -- (C) -- (D) -- (E) -- cycle;
+\draw (A) -- (F) -- (B);
+\draw (F) -- (C);
+\draw (A) -- (G);
+\draw (E) -- (G) -- (D);
+\foreach \p in {A,B,C,D,E,F,G} \fill (\p) circle (1.5pt);
+\node[above,font=\footnotesize] at (A) {$A$};
+\node[left,font=\footnotesize] at (B) {$B$};
+\node[left,font=\footnotesize] at (C) {$C$};
+\node[right,font=\footnotesize] at (D) {$D$};
+\node[right,font=\footnotesize] at (E) {$E$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$20$}{$21$}{$22$}{$23$}{$24$}
+\end{problem}

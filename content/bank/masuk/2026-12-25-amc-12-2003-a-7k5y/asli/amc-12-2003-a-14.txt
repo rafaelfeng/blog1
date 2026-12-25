@@ -1,0 +1,31 @@
+% === Soal 14 | Topik: geometri | Sumber: AMC 12A 2003 | Tipe: mcq ===
+Points $K, L, M,$ and $N$ lie in the plane of the square $ABCD$ such that $AKB$, $BLC$, $CMD$, and $DNA$ are equilateral triangles. If $ABCD$ has an area of 16, find the area of $KLMN$.
+
+% \begin{tikzpicture}[scale=2,line width=0.8pt]
+% \coordinate (A) at (-0.5,0.5);
+% \coordinate (B) at (0.5,0.5);
+% \coordinate (C) at (0.5,-0.5);
+% \coordinate (D) at (-0.5,-0.5);
+% \coordinate (K) at (0,1.366);
+% \coordinate (L) at (1.366,0);
+% \coordinate (M) at (0,-1.366);
+% \coordinate (N) at (-1.366,0);
+% \draw (A) -- (N) -- (K) -- (A) -- (B) -- (K) -- (L) -- (B) -- (C) -- (L) -- (M) -- (C) -- (D) -- (M) -- (N) -- (D) -- (A);
+% \node[below right] at (A) {$A$};
+% \node[below left] at (B) {$B$};
+% \node[above left] at (C) {$C$};
+% \node[above right] at (D) {$D$};
+% \node[above] at (K) {$K$};
+% \node[right] at (L) {$L$};
+% \node[below] at (M) {$M$};
+% \node[left] at (N) {$N$};
+% \end{tikzpicture}
+(A) $32$
+(B) $16+16\sqrt{3}$
+(C) $48$
+(D) $32+16\sqrt{3}$
+(E) $64$
+% images: /uploads/diagrams/cec5424ef89cc4a72f7727ed41cf9d79.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 14](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12A_Problems/Problem_14)

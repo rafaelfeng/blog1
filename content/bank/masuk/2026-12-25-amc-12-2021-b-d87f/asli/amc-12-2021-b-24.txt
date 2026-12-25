@@ -1,0 +1,49 @@
+% === Soal 24 | Topik: geometri | Sumber: AMC 12B 2021 | Tipe: mcq ===
+Let $ABCD$ be a parallelogram with area $15$. Points $P$ and $Q$ are the projections of $A$ and $C,$ respectively, onto the line $BD;$ and points $R$ and $S$ are the projections of $B$ and $D,$ respectively, onto the line $AC.$ See the figure, which also shows the relative locations of these points.
+
+% \begin{tikzpicture}[scale=1.1]
+% \coordinate (A) at (-2.12,-1.325);
+% \coordinate (B) at (3.35,0);
+% \coordinate (C) at (2.12,1.325);
+% \coordinate (D) at (-3.35,0);
+% \coordinate (P) at (-2.12,0);
+% \coordinate (Q) at (2.12,0);
+% \coordinate (R) at (2.409,1.506);
+% \coordinate (S) at (-2.409,-1.506);
+% \draw[line width=0.8pt] (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw[line width=0.8pt] (B) -- (D);
+% \draw[line width=0.8pt] (R) -- (S);
+% \draw[line width=0.8pt] (-2.12,-0.15) -- (-2.27,-0.15) -- (-2.27,0);
+% \draw[line width=0.8pt] (2.12,0.15) -- (1.97,0.15) -- (1.97,0);
+% \draw[dashed,line width=0.8pt] (B) -- (R);
+% \draw[dashed,line width=0.8pt] (C) -- (Q);
+% \draw[dashed,line width=0.8pt] (A) -- (P);
+% \draw[dashed,line width=0.8pt] (D) -- (S);
+% \fill (A) circle (1.5pt);
+% \node[below,font=\footnotesize] at (A) {$A$};
+% \fill (B) circle (1.5pt);
+% \node[right,font=\footnotesize] at (B) {$B$};
+% \fill (C) circle (1.5pt);
+% \node[above,font=\footnotesize] at (C) {$C$};
+% \fill (D) circle (1.5pt);
+% \node[left,font=\footnotesize] at (D) {$D$};
+% \fill (P) circle (1.5pt);
+% \node[below right,font=\footnotesize] at (P) {$P$};
+% \fill (Q) circle (1.5pt);
+% \node[above right,font=\footnotesize] at (Q) {$Q$};
+% \fill (R) circle (1.5pt);
+% \node[above,font=\footnotesize] at (R) {$R$};
+% \fill (S) circle (1.5pt);
+% \node[below,font=\footnotesize] at (S) {$S$};
+% \end{tikzpicture}
+
+Suppose $PQ=6$ and $RS=8,$ and let $d$ denote the length of $\overline{BD},$ the longer diagonal of $ABCD.$ Then $d^2$ can be written in the form $m+n\sqrt p,$ where $m,n,$ and $p$ are positive integers and $p$ is not divisible by the square of any prime. What is $m+n+p?$
+(A) $81$
+(B) $89$
+(C) $97$
+(D) $105$
+(E) $113$
+% images: /uploads/diagrams/e1153ab8f08fc547c1dd49e27b64ce5f.png
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 24](https://artofproblemsolving.com/wiki/index.php?title=2021_AMC_12B_Problems/Problem_24)

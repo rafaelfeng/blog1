@@ -1,0 +1,27 @@
+% === Soal 25 | Topik: geometri | Sumber: AMC 12B 2018 | Tipe: mcq ===
+Circles $\omega_1$, $\omega_2$, and $\omega_3$ each have radius $4$ and are placed in the plane so that each circle is externally tangent to the other two.  Points $P_1$, $P_2$, and $P_3$ lie on $\omega_1$, $\omega_2$, and $\omega_3$ respectively such that $P_1P_2=P_2P_3=P_3P_1$ and line $P_iP_{i+1}$ is tangent to $\omega_i$ for each $i=1,2,3$, where $P_4 = P_1$.  See the figure below.  The area of $\triangle P_1P_2P_3$ can be written in the form $\sqrt{a}+\sqrt{b}$ for positive integers $a$ and $b$.  What is $a+b$?
+
+% \begin{tikzpicture}[scale=0.5]
+% \filldraw[fill=gray!20,draw=black] (3.786,3.35) -- (1.008,-4.954) -- (-4.794,1.604) -- cycle;
+% \draw (0,4.619) circle (4);
+% \draw (4,-2.309) circle (4);
+% \draw (-4,-2.309) circle (4);
+% \fill (3.786,3.35) circle (2pt);
+% \fill (1.008,-4.954) circle (2pt);
+% \fill (-4.794,1.604) circle (2pt);
+% \node[right,font=\footnotesize] at (3.786,3.35) {$P_1$};
+% \node[below left,font=\footnotesize] at (1.008,-4.954) {$P_2$};
+% \node[above,font=\footnotesize] at (-4.794,1.604) {$P_3$};
+% \node[left,font=\footnotesize] at (0,4.619) {$\omega_1$};
+% \node[right,font=\footnotesize] at (4,-2.309) {$\omega_2$};
+% \node[left,font=\footnotesize] at (-4,-2.309) {$\omega_3$};
+% \end{tikzpicture}
+(A) $546$
+(B) $548$
+(C) $550$
+(D) $552$
+(E) $554$
+% images: /uploads/diagrams/9d5720e383664742310a719b5903528e.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 25](https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_12B_Problems/Problem_25)

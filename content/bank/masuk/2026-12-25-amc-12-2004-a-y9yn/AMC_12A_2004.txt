@@ -1,0 +1,354 @@
+% Judul  : AMC 12A 2004
+% Bundle : MAA - AMC AIME A(J)HSME USA(J)MO / AMC 12
+% Set ID : amc-12a-2004-84kyqn
+% Desk   : AMC 12: American Mathematics Competitions 12, untuk siswa kelas 12 ke bawah.
+% Sumber : Soal & pembahasan AoPS — https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems
+% Item   : 25
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: AMC 12A 2004 | Tipe: mcq ===
+Alicia earns $20$ dollars per hour, of which $1.45\%$ is deducted to pay local taxes. How many cents per hour of Alicia's wages are used to pay local taxes?
+(A) $0.0029$
+(B) $0.029$
+(C) $0.29$
+(D) $2.9$
+(E) $29$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 1](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_1)
+
+% === Soal 2 | Topik: aljabar | Sumber: AMC 12A 2004 | Tipe: mcq ===
+On the AMC 12, each correct answer is worth $6$ points, each incorrect answer is worth $0$ points, and each problem left unanswered is worth $2.5$ points. If Charlyn leaves $8$ of the $25$ problems unanswered, how many of the remaining problems must she answer correctly in order to score at least $100$?
+(A) $11$
+(B) $13$
+(C) $14$
+(D) $16$
+(E) $17$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 2](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_2)
+
+% === Soal 3 | Topik: teori-bilangan | Sumber: AMC 12A 2004 | Tipe: mcq ===
+For how many ordered pairs of positive integers $(x,y)$ is $x+2y=100$?
+(A) $33$
+(B) $49$
+(C) $50$
+(D) $99$
+(E) $100$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 3](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_3)
+
+% === Soal 4 | Topik: aljabar | Sumber: AMC 12A 2004 | Tipe: mcq ===
+Bertha has $6$ daughters and no sons. Some of her daughters have $6$ daughters, and the rest have none. Bertha has a total of $30$ daughters and granddaughters, and no great-granddaughters. How many of Bertha's daughters and grand-daughters have no daughters?
+(A) $22$
+(B) $23$
+(C) $24$
+(D) $25$
+(E) $26$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 4](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_4)
+
+% === Soal 5 | Topik: geometri | Sumber: AMC 12A 2004 | Tipe: mcq ===
+The graph of the line $y=mx+b$ is shown. Which of the following is true?
+
+% \begin{tikzpicture}[scale=1.2]
+% \draw[->] (-1,0) -- (3,0) node[right] {$x$};
+% \draw[->] (0,-1.5) -- (0,1.5) node[above] {$y$};
+% \draw[thick] (-0.5,1.05) -- (2.5,-0.45);
+% \end{tikzpicture}
+(A) $mb<-1$
+(B) $-1<mb<0$
+(C) $mb=0$
+(D) $0<mb<1$
+(E) $mb>1$
+% images: /uploads/diagrams/a7a4e6c09977ddc6979582ac125c8cb5.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 5](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_5)
+
+% === Soal 6 | Topik: aljabar | Sumber: AMC 12A 2004 | Tipe: mcq ===
+Let $U=2\cdot 2004^{2005}$, $V=2004^{2005}$, $W=2003\cdot 2004^{2004}$, $X=2\cdot 2004^{2004}$, $Y=2004^{2004}$ and $Z=2004^{2003}$. Which of the following is the largest?
+(A) $U-V$
+(B) $V-W$
+(C) $W-X$
+(D) $X-Y$
+(E) $Y-Z$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 6](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_6)
+
+% === Soal 7 | Topik: kombinatorika | Sumber: AMC 12A 2004 | Tipe: mcq ===
+A game is played with tokens according to the following rules. In each round, the player with the most tokens gives one token to each of the other players and also places one token into a discard pile. The game ends when some player runs out of tokens. Players $A$, $B$ and $C$ start with $15$, $14$ and $13$ tokens, respectively. How many rounds will there be in the game?
+(A) $36$
+(B) $37$
+(C) $38$
+(D) $39$
+(E) $40$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 7](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_7)
+
+% === Soal 8 | Topik: geometri | Sumber: AMC 12A 2004 | Tipe: mcq ===
+In the overlapping triangles $\triangle{ABC}$ and $\triangle{ABE}$ sharing common side $AB$, $\angle{EAB}$ and $\angle{ABC}$ are right angles, $AB=4$, $BC=6$, $AE=8$, and $\overline{AC}$ and $\overline{BE}$ intersect at $D$. What is the difference between the areas of $\triangle{ADE}$ and $\triangle{BDC}$?
+
+% \begin{tikzpicture}[scale=0.65]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (4,0);
+% \coordinate (C) at (4,6);
+% \coordinate (E) at (0,8);
+% \coordinate (D) at (2.285714,3.428571);
+% \draw (A) -- (B) -- (C) -- (A) -- (E) -- (B);
+% \node[below left] at (A) {$A$};
+% \node[below right] at (B) {$B$};
+% \node[above right] at (C) {$C$};
+% \node[above] at (D) {$D$};
+% \node[above left] at (E) {$E$};
+% \node[below] at (2,0) {$4$};
+% \node[left] at (0,4) {$8$};
+% \node[above right] at (4,3) {$6$};
+% \end{tikzpicture}
+(A) $2$
+(B) $4$
+(C) $5$
+(D) $8$
+(E) $9$
+% images: /uploads/diagrams/1e683bf9aae061fa59385e7fc952802f.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 8](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_8)
+
+% === Soal 9 | Topik: geometri | Sumber: AMC 12A 2004 | Tipe: mcq ===
+A company sells peanut butter in cylindrical jars. Marketing research suggests that using wider jars would increase sales. If the diameter of the jars is increased by $25\%$ without altering the volume, by what percent must the height be decreased?
+(A) $10\%$
+(B) $25\%$
+(C) $36\%$
+(D) $50\%$
+(E) $60\%$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 9](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_9)
+
+% === Soal 10 | Topik: aljabar | Sumber: AMC 12A 2004 | Tipe: mcq ===
+The sum of $49$ consecutive integers is $7^5$. What is their median?
+(A) $7$
+(B) $7^2$
+(C) $7^3$
+(D) $7^4$
+(E) $7^5$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 10](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_10)
+
+% === Soal 11 | Topik: aljabar | Sumber: AMC 12A 2004 | Tipe: mcq ===
+The average value of all the pennies, nickels, dimes, and quarters in Paula's purse is $20$ cents. If she had one more quarter, the average value would be $21$ cents. How many dimes does she have in her purse?
+(A) $0$
+(B) $1$
+(C) $2$
+(D) $3$
+(E) $4$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 11](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_11)
+
+% === Soal 12 | Topik: geometri | Sumber: AMC 12A 2004 | Tipe: mcq ===
+Let $A = (0,9)$ and $B = (0,12)$. Points $A'$ and $B'$ are on the line $y = x$, and $\overline{AA'}$ and $\overline{BB'}$ intersect at $C = (2,8)$. What is the length of $\overline{A'B'}$?
+(A) $2$
+(B) $2\sqrt2$
+(C) $3$
+(D) $2 + \sqrt 2$
+(E) $3\sqrt 2$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 12](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_12)
+
+% === Soal 13 | Topik: kombinatorika | Sumber: AMC 12A 2004 | Tipe: mcq ===
+Let $S$ be the set of points $(a,b)$ in the coordinate plane, where each of $a$ and $b$ may be $- 1$, $0$, or $1$. How many distinct lines pass through at least two members of $S$?
+(A) $8$
+(B) $20$
+(C) $24$
+(D) $27$
+(E) $36$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 13](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_13)
+
+% === Soal 14 | Topik: aljabar | Sumber: AMC 12A 2004 | Tipe: mcq ===
+A sequence of three real numbers forms an arithmetic progression with a first term of $9$. If $2$ is added to the second term and $20$ is added to the third term, the three resulting numbers form a geometric progression. What is the smallest possible value for the third term in the geometric progression?
+(A) $1$
+(B) $4$
+(C) $36$
+(D) $49$
+(E) $81$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 14](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_14)
+
+% === Soal 15 | Topik: aljabar | Sumber: AMC 12A 2004 | Tipe: mcq ===
+Brenda and Sally run in opposite directions on a circular track, starting at diametrically opposite points. They first meet after Brenda has run $100$ meters. They next meet after Sally has run $150$ meters past their first meeting point. Each girl runs at a constant speed. What is the length of the track in meters?
+(A) $250$
+(B) $300$
+(C) $350$
+(D) $400$
+(E) $500$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 15](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_15)
+
+% === Soal 16 | Topik: aljabar | Sumber: AMC 12A 2004 | Tipe: mcq ===
+The set of all real numbers $x$ for which
+
+\[\log_{2004}(\log_{2003}(\log_{2002}(\log_{2001}{x})))\]
+
+is defined is $\{x\mid x > c\}$. What is the value of $c$?
+(A) $0$
+(B) $2001^{2002}$
+(C) $2002^{2003}$
+(D) $2003^{2004}$
+(E) $2001^{2002^{2003}}$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 16](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_16)
+
+% === Soal 17 | Topik: aljabar | Sumber: AMC 12A 2004 | Tipe: mcq ===
+Let $f$ be a function with the following properties:
+
+(i) $f(1) = 1$, and
+
+(ii) $f(2n) = n \cdot f(n)$ for any positive integer $n$.
+
+What is the value of $f(2^{100})$?
+(A) $1$
+(B) $2^{99}$
+(C) $2^{100}$
+(D) $2^{4950}$
+(E) $2^{9999}$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 17](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_17)
+
+% === Soal 18 | Topik: geometri | Sumber: AMC 12A 2004 | Tipe: mcq ===
+Square $ABCD$ has side length $2$. A semicircle with diameter $\overline{AB}$ is constructed inside the square, and the tangent to the semicircle from $C$ intersects side $\overline{AD}$ at $E$. What is the length of $\overline{CE}$?
+
+% \begin{tikzpicture}[scale=1.7]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (2,0);
+% \coordinate (C) at (2,2);
+% \coordinate (D) at (0,2);
+% \coordinate (E) at (0,0.5);
+% \draw (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw (C) -- (E);
+% \draw (2,0) arc (0:180:1);
+% \node[below left] at (A) {$A$};
+% \node[below right] at (B) {$B$};
+% \node[above right] at (C) {$C$};
+% \node[above left] at (D) {$D$};
+% \node[left] at (E) {$E$};
+% \end{tikzpicture}
+(A) $\frac {2 + \sqrt5}{2}$
+(B) $\sqrt 5$
+(C) $\sqrt 6$
+(D) $\frac52$
+(E) $5 - \sqrt5$
+% images: /uploads/diagrams/83de5d33fcb93cba4f6bfcd74bb27acb.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 18](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_18)
+
+% === Soal 19 | Topik: geometri | Sumber: AMC 12A 2004 | Tipe: mcq ===
+Circles $A, B$ and $C$ are externally tangent to each other, and internally tangent to circle $D$. Circles $B$ and $C$ are congruent. Circle $A$ has radius $1$ and passes through the center of $D$. What is the radius of circle $B$?
+
+% \begin{tikzpicture}[scale=1.5]
+% \draw (0,0) circle (2);
+% \draw (-1,0) circle (1);
+% \draw (0.666667,0.888889) circle (0.888889);
+% \draw (0.666667,-0.888889) circle (0.888889);
+% \node at (-1,0) {$A$};
+% \node at (0.666667,0.888889) {$B$};
+% \node at (0.666667,-0.888889) {$C$};
+% \node at (-1.2,1.8) {$D$};
+% \end{tikzpicture}
+(A) $\frac23$
+(B) $\frac {\sqrt3}{2}$
+(C) $\frac78$
+(D) $\frac89$
+(E) $\frac {1 + \sqrt3}{3}$
+% images: /uploads/diagrams/8e95b1adfb6a2376f1061ca17d959b8d.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 19](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_19)
+
+% === Soal 20 | Topik: kombinatorika | Sumber: AMC 12A 2004 | Tipe: mcq ===
+Select numbers $a$ and $b$ between $0$ and $1$ independently and at random, and let $c$ be their sum. Let $A, B$ and $C$ be the results when $a, b$ and $c$, respectively, are rounded to the nearest integer. What is the probability that $A + B = C$?
+(A) $\frac14$
+(B) $\frac13$
+(C) $\frac12$
+(D) $\frac23$
+(E) $\frac34$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 20](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_20)
+
+% === Soal 21 | Topik: aljabar | Sumber: AMC 12A 2004 | Tipe: mcq ===
+If $\sum_{n = 0}^{\infty}\cos^{2n}\theta = 5$, what is the value of $\cos{2\theta}$?
+(A) $\frac15$
+(B) $\frac25$
+(C) $\frac {\sqrt5}{5}$
+(D) $\frac35$
+(E) $\frac45$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 21](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_21)
+
+% === Soal 22 | Topik: geometri | Sumber: AMC 12A 2004 | Tipe: mcq ===
+Three mutually tangent spheres of radius $1$ rest on a horizontal plane. A sphere of radius $2$ rests on them. What is the distance from the plane to the top of the larger sphere?
+(A) $3 + \frac {\sqrt {30}}{2}$
+(B) $3 + \frac {\sqrt {69}}{3}$
+(C) $3 + \frac {\sqrt {123}}{4}$
+(D) $\frac {52}{9}$
+(E) $3 + 2\sqrt2$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 22](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_22)
+
+% === Soal 23 | Topik: aljabar | Sumber: AMC 12A 2004 | Tipe: mcq ===
+A polynomial
+
+\[P(x) = c_{2004}x^{2004} + c_{2003}x^{2003} + ... + c_1x + c_0\]
+
+has real coefficients with $c_{2004}\not = 0$ and $2004$ distinct complex zeroes $z_k = a_k + b_ki$, $1\leq k\leq 2004$ with $a_k$ and $b_k$ real, $a_1 = b_1 = 0$, and
+
+\[\sum_{k = 1}^{2004}{a_k} = \sum_{k = 1}^{2004}{b_k}.\]
+
+Which of the following quantities can be a nonzero number?
+(A) $c_0$
+(B) $c_{2003}$
+(C) $b_2b_3...b_{2004}$
+(D) $\sum_{k = 1}^{2004}{a_k}$
+(E) $\sum_{k = 1}^{2004}{c_k}$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 23](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_23)
+
+% === Soal 24 | Topik: geometri | Sumber: AMC 12A 2004 | Tipe: mcq ===
+A plane contains points $A$ and $B$ with $AB = 1$. Let $S$ be the union of all disks of radius $1$ in the plane that cover $\overline{AB}$. What is the area of $S$?
+(A) $2\pi + \sqrt3$
+(B) $\frac {8\pi}{3}$
+(C) $3\pi - \frac {\sqrt3}{2}$
+(D) $\frac {10\pi}{3} - \sqrt3$
+(E) $4\pi - 2\sqrt3$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 24](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_24)
+
+% === Soal 25 | Topik: aljabar | Sumber: AMC 12A 2004 | Tipe: mcq ===
+For each integer $n\geq 4$, let $a_n$ denote the base-$n$ number $0.\overline{133}_n$. The product $a_4a_5...a_{99}$ can be expressed as $\frac {m}{n!}$, where $m$ and $n$ are positive integers and $n$ is as small as possible. What is the value of $m$?
+(A) $98$
+(B) $101$
+(C) $132$
+(D) $798$
+(E) $962$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 25](https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_25)

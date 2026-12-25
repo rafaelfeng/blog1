@@ -1,0 +1,24 @@
+% === Soal 25 | Topik: kombinatorika | Sumber: AMC 12 2000 | Tipe: mcq ===
+Eight congruent equilateral triangles, each of a different color, are used to construct a regular octahedron. How many distinguishable ways are there to construct the octahedron? (Two colored octahedrons are distinguishable if neither can be rotated to look just like the other.)
+
+% \begin{tikzpicture}[scale=1.4,line width=0.7pt]
+% \coordinate (A) at (0,2);
+% \coordinate (F) at (0,-2);
+% \coordinate (B) at (1,0.5);
+% \coordinate (C) at (1.8,-0.5);
+% \coordinate (D) at (-1,-0.5);
+% \coordinate (E) at (-1.8,0.5);
+% \draw (A) -- (B) -- (E) -- cycle;
+% \draw (A) -- (C) -- (D) -- cycle;
+% \draw (F) -- (C) -- (B) -- cycle;
+% \draw[dotted] (F) -- (D) -- (E) -- cycle;
+% \end{tikzpicture}
+(A) $210$
+(B) $560$
+(C) $840$
+(D) $1260$
+(E) $1680$
+% images: /uploads/diagrams/a59e2659b2a6569a3445ce4d6a84d6ce.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 25](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_25)

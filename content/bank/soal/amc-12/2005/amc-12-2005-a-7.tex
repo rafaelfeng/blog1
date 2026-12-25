@@ -1,0 +1,51 @@
+% ---
+% id: amc-12-2005-a-7
+% status: tinjau
+% sumber:
+%   label: AMC 12 2005 A/7
+%   kompetisi: AMC 12
+%   tahun: 2005
+%   babak: A
+%   nomor: '7'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12A_Problems/Problem_7
+%   atribusi: AMC 12 2005 A
+%   asal: masuk/2026-12-25-amc-12-2005-a-535p/AMC_12A_2005.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: C
+% asli: content/bank/masuk/2026-12-25-amc-12-2005-a-535p/asli/amc-12-2005-a-7.txt
+% ---
+\begin{problem}
+Square $EFGH$ is inside the square $ABCD$ so that each side of $EFGH$ can be extended to pass through a vertex of $ABCD$. Square $ABCD$ has side length $\sqrt{50}$, $E$ is between $B$ and $H$, and $BE = 1$. What is the area of the inner square $EFGH$?
+
+\begin{center}
+\begin{tikzpicture}[scale=3.5]
+\coordinate (A) at (0,1);
+\coordinate (B) at (1,1);
+\coordinate (C) at (1,0);
+\coordinate (D) at (0,0);
+\coordinate (E) at (0.86,0.98);
+\coordinate (F) at (0.98,0.14);
+\coordinate (G) at (0.14,0.02);
+\coordinate (H) at (0.02,0.86);
+\draw[line width=0.8pt] (A) -- (B) -- (C) -- (D) -- cycle;
+\draw[line width=0.8pt] (D) -- (F);
+\draw[line width=0.8pt] (C) -- (E);
+\draw[line width=0.8pt] (B) -- (H);
+\draw[line width=0.8pt] (A) -- (G);
+\node[above left,font=\footnotesize] at (A) {$A$};
+\node[above right,font=\footnotesize] at (B) {$B$};
+\node[below right,font=\footnotesize] at (C) {$C$};
+\node[below left,font=\footnotesize] at (D) {$D$};
+\node[label={[font=\footnotesize]116:$E$}] at (E) {};
+\node[label={[font=\footnotesize]27:$F$}] at (F) {};
+\node[label={[font=\footnotesize]296:$G$}] at (G) {};
+\node[label={[font=\footnotesize]196:$H$}] at (H) {};
+\end{tikzpicture}
+\end{center}
+
+\choices{$25$}{$32$}{$36$}{$40$}{$42$}
+\end{problem}

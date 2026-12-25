@@ -1,0 +1,45 @@
+% ---
+% id: amc-12-2003-a-17
+% status: tinjau
+% sumber:
+%   label: AMC 12 2003 A/17
+%   kompetisi: AMC 12
+%   tahun: 2003
+%   babak: A
+%   nomor: '17'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12A_Problems/Problem_17
+%   atribusi: AMC 12 2003 A
+%   asal: masuk/2026-12-25-amc-12-2003-a-7k5y/AMC_12A_2003.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: B
+% asli: content/bank/masuk/2026-12-25-amc-12-2003-a-7k5y/asli/amc-12-2003-a-17.txt
+% ---
+\begin{problem}
+Square $ABCD$ has sides of length $4$, and $M$ is the midpoint of $\overline{CD}$. A circle with radius $2$ and center $M$ intersects a circle with radius $4$ and center $A$ at points $P$ and $D$. What is the distance from $P$ to $\overline{AD}$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5,line width=0.7pt]
+\coordinate (A) at (0,10);
+\coordinate (B) at (10,10);
+\coordinate (C) at (10,0);
+\coordinate (D) at (0,0);
+\coordinate (M) at (5,0);
+\coordinate (P) at (8,4);
+\draw (A) -- (B) -- (C) -- (D) -- cycle;
+\draw (M) circle (5);
+\draw (D) arc (270:360:10);
+\fill (M) circle (2.5pt) node[below] {$M$};
+\fill (P) circle (2.5pt) node[above] {$P$};
+\node[above left] at (A) {$A$};
+\node[above right] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[below left] at (D) {$D$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$3$}{$\frac {16}{5}$}{$\frac {13}{4}$}{$2\sqrt {3}$}{$\frac {7}{2}$}
+\end{problem}

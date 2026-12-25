@@ -1,0 +1,21 @@
+% === Soal 20 | Topik: aljabar | Sumber: AMC 12B 2003 | Tipe: mcq ===
+Part of the graph of $f(x) = ax^3 + bx^2 + cx + d$ is shown. What is $b$?
+
+% \begin{tikzpicture}[scale=1.1]
+%     \draw[->] (-1.6,0) -- (1.8,0);
+%     \draw[->] (0,-2.5) -- (0,2.7);
+%     \draw (-1,0.07) -- (-1,-0.07) node[below] {$-1$};
+%     \draw (1,0.07) -- (1,-0.07) node[below] {$1$};
+%     \draw (-0.07,2) -- (0.07,2) node[left=2pt] {$2$};
+%     \node at (0,0) [below left] {$0$};
+%     \draw[thick,smooth,domain=-1.25:1.55] plot (\x, {1.5*\x^3 - 2*\x^2 - 1.5*\x + 2});
+%     \end{tikzpicture}
+(A) $-4$
+(B) $-2$
+(C) $0$
+(D) $2$
+(E) $4$
+% images: /uploads/diagrams/a5442b94280269f8a7e6eb8f75d8728a.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 20](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_20)

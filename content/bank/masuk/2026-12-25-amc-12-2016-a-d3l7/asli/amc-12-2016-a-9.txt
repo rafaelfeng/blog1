@@ -1,0 +1,20 @@
+% === Soal 9 | Topik: geometri | Sumber: AMC 12A 2016 | Tipe: mcq ===
+The five small shaded squares inside this unit square are congruent and have disjoint interiors. The midpoint of each side of the middle square coincides with one of the vertices of the other four small squares as shown. The common side length is $\tfrac{a-\sqrt{2}}{b}$, where $a$ and $b$ are positive integers. What is $a+b$ ?
+
+% \begin{tikzpicture}[scale=5]
+% \draw (0,0) -- (0,1) -- (1,1) -- (1,0) -- cycle;
+% \filldraw[fill=gray!50] (0,0) -- (0,0.369) -- (0.369,0.369) -- (0.369,0) -- cycle;
+% \filldraw[fill=gray!50] (0,1) -- (0,0.631) -- (0.369,0.631) -- (0.369,1) -- cycle;
+% \filldraw[fill=gray!50] (1,1) -- (1,0.631) -- (0.631,0.631) -- (0.631,1) -- cycle;
+% \filldraw[fill=gray!50] (1,0) -- (1,0.369) -- (0.631,0.369) -- (0.631,0) -- cycle;
+% \filldraw[fill=gray!50] (0.5,{0.5-0.369*sqrt(2)/2}) -- ({0.5+0.369*sqrt(2)/2},0.5) -- (0.5,{0.5+0.369*sqrt(2)/2}) -- ({0.5-0.369*sqrt(2)/2},0.5) -- cycle;
+% \end{tikzpicture}
+(A) $7$
+(B) $8$
+(C) $9$
+(D) $10$
+(E) $11$
+% images: /uploads/diagrams/d66d7ec6b7317503314a11acdca9f0b4.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 9](https://artofproblemsolving.com/wiki/index.php?title=2016_AMC_12A_Problems/Problem_9)

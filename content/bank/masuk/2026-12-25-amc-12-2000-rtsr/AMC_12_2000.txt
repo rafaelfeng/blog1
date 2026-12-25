@@ -1,0 +1,330 @@
+% Judul  : AMC 12 2000
+% Bundle : MAA - AMC AIME A(J)HSME USA(J)MO / AMC 12
+% Set ID : amc-12-2000-gswqhl
+% Desk   : AMC 12: American Mathematics Competitions 12, untuk siswa kelas 12 ke bawah.
+% Sumber : Soal & pembahasan AoPS — https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems
+% Item   : 25
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Sumber: AMC 12 2000 | Tipe: mcq ===
+In the year $2001$, the United States will host the International Mathematical Olympiad. Let $I,M,$ and $O$ be distinct positive integers such that the product $I \cdot M \cdot O = 2001$. What is the largest possible value of the sum $I + M + O$?
+(A) $23$
+(B) $55$
+(C) $99$
+(D) $111$
+(E) $671$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 1](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_1)
+
+% === Soal 2 | Topik: aljabar | Sumber: AMC 12 2000 | Tipe: mcq ===
+$2000(2000^{2000}) =$
+(A) $2000^{2001}$
+(B) $4000^{2000}$
+(C) $2000^{4000}$
+(D) $4,000,000^{2000}$
+(E) $2000^{4,000,000}$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 2](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_2)
+
+% === Soal 3 | Topik: aljabar | Sumber: AMC 12 2000 | Tipe: mcq ===
+Each day, Jenny ate $20\%$ of the jellybeans that were in her jar at the beginning of that day. At the end of the second day, $32$ remained. How many jellybeans were in the jar originally?
+(A) $40$
+(B) $50$
+(C) $55$
+(D) $60$
+(E) $75$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 3](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_3)
+
+% === Soal 4 | Topik: teori-bilangan | Sumber: AMC 12 2000 | Tipe: mcq ===
+The Fibonacci sequence $1,1,2,3,5,8,13,21,\ldots$ starts with two $1$'s, and each term afterwards is the sum of its two predecessors. Which one of the ten digits is the last to appear in the units position of a number in the Fibonacci sequence?
+(A) $0$
+(B) $4$
+(C) $6$
+(D) $7$
+(E) $9$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 4](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_4)
+
+% === Soal 5 | Topik: aljabar | Sumber: AMC 12 2000 | Tipe: mcq ===
+If $|x - 2| = p,$ where $x < 2,$ then $x - p =$
+(A) $-2$
+(B) $2$
+(C) $2-2p$
+(D) $2p-2$
+(E) $|2p-2|$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 5](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_5)
+
+% === Soal 6 | Topik: teori-bilangan | Sumber: AMC 12 2000 | Tipe: mcq ===
+Two different prime numbers between $4$ and $18$ are chosen. When their sum is subtracted from their product, which of the following numbers could be obtained?
+(A) $22$
+(B) $60$
+(C) $119$
+(D) $194$
+(E) $231$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 6](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_6)
+
+% === Soal 7 | Topik: aljabar | Sumber: AMC 12 2000 | Tipe: mcq ===
+How many positive integers $b$ have the property that $\log_{b} 729$ is a positive integer?
+(A) $0$
+(B) $1$
+(C) $2$
+(D) $3$
+(E) $4$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 7](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_7)
+
+% === Soal 8 | Topik: aljabar | Sumber: AMC 12 2000 | Tipe: mcq ===
+Figures $0$, $1$, $2$, and $3$ consist of $1$, $5$, $13$, and $25$ nonoverlapping unit squares, respectively. If the pattern were continued, how many nonoverlapping unit squares would there be in figure 100?
+
+% \begin{tikzpicture}[scale=0.32]
+% \draw (0,0) rectangle (1,1);
+% \draw (9,0) rectangle (10,3);
+% \draw (8,1) rectangle (11,2);
+% \draw (19,0) rectangle (20,5);
+% \draw (18,1) rectangle (21,4);
+% \draw (17,2) rectangle (22,3);
+% \draw (32,0) rectangle (33,7);
+% \draw (29,3) rectangle (36,4);
+% \draw (31,1) rectangle (34,6);
+% \draw (30,2) rectangle (35,5);
+% \node[below] at (0.5,-1) {Figure};
+% \node[below] at (0.5,-2.5) {$0$};
+% \node[below] at (9.5,-1) {Figure};
+% \node[below] at (9.5,-2.5) {$1$};
+% \node[below] at (19.5,-1) {Figure};
+% \node[below] at (19.5,-2.5) {$2$};
+% \node[below] at (32.5,-1) {Figure};
+% \node[below] at (32.5,-2.5) {$3$};
+% \end{tikzpicture}
+(A) $10401$
+(B) $19801$
+(C) $20201$
+(D) $39801$
+(E) $40801$
+% images: /uploads/diagrams/a07c7903f5fe2464175f88ab4d5ff2c8.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 8](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_8)
+
+% === Soal 9 | Topik: teori-bilangan | Sumber: AMC 12 2000 | Tipe: mcq ===
+Mrs. Walter gave an exam in a mathematics class of five students. She entered the scores in random order into a spreadsheet, which recalculated the class average after each score was entered. Mrs. Walter noticed that after each score was entered, the average was always an integer. The scores (listed in ascending order) were $71,76,80,82,$ and $91$. What was the last score Mrs. Walters entered?
+(A) $71$
+(B) $76$
+(C) $80$
+(D) $82$
+(E) $91$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 9](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_9)
+
+% === Soal 10 | Topik: geometri | Sumber: AMC 12 2000 | Tipe: mcq ===
+The point $P = (1,2,3)$ is reflected in the $xy$-plane, then its image $Q$ is rotated $180^\circ$ about the $x$-axis to produce $R$, and finally, $R$ is translated $5$ units in the positive-$y$ direction to produce $S$. What are the coordinates of $S$?
+(A) $(1,7, - 3)$
+(B) $( - 1,7, - 3)$
+(C) $( - 1, - 2,8)$
+(D) $( - 1,3,3)$
+(E) $(1,3,3)$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 10](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_10)
+
+% === Soal 11 | Topik: aljabar | Sumber: AMC 12 2000 | Tipe: mcq ===
+Two non-zero real numbers, $a$ and $b,$ satisfy $ab = a - b$. Which of the following is a possible value of $\frac {a}{b} + \frac {b}{a} - ab$?
+(A) $- 2$
+(B) $\frac {- 1}{2}$
+(C) $\frac {1}{3}$
+(D) $\frac {1}{2}$
+(E) $2$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 11](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_11)
+
+% === Soal 12 | Topik: aljabar | Sumber: AMC 12 2000 | Tipe: mcq ===
+Let $A, M,$ and $C$ be nonnegative integers such that $A + M + C=12$. What is the maximum value of $A \cdot M \cdot C + A \cdot M + M \cdot C + A \cdot C$?
+(A) $62$
+(B) $72$
+(C) $92$
+(D) $102$
+(E) $112$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 12](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_12)
+
+% === Soal 13 | Topik: aljabar | Sumber: AMC 12 2000 | Tipe: mcq ===
+One morning each member of Angela's family drank an $8$-ounce mixture of coffee with milk. The amounts of coffee and milk varied from cup to cup, but were never zero. Angela drank a quarter of the total amount of milk and a sixth of the total amount of coffee. How many people are in the family?
+(A) $3$
+(B) $4$
+(C) $5$
+(D) $6$
+(E) $7$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 13](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_13)
+
+% === Soal 14 | Topik: aljabar | Sumber: AMC 12 2000 | Tipe: mcq ===
+When the mean, median, and mode of the list
+\[10,2,5,2,4,2,x\]
+are arranged in increasing order, they form a non-constant arithmetic progression. What is the sum of all possible real values of $x$?
+(A) $3$
+(B) $6$
+(C) $9$
+(D) $17$
+(E) $20$
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 14](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_14)
+
+% === Soal 15 | Topik: aljabar | Sumber: AMC 12 2000 | Tipe: mcq ===
+Let $f$ be a function for which $f(x/3) = x^2 + x + 1$. Find the sum of all values of $z$ for which $f(3z) = 7$.
+(A) $-1/3$
+(B) $-1/9$
+(C) $0$
+(D) $5/9$
+(E) $5/3$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 15](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_15)
+
+% === Soal 16 | Topik: teori-bilangan | Sumber: AMC 12 2000 | Tipe: mcq ===
+A checkerboard of $13$ rows and $17$ columns has a number written in each square, beginning in the upper left corner, so that the first row is numbered $1,2,\ldots,17$, the second row $18,19,\ldots,34$, and so on down the board. If the board is renumbered so that the left column, top to bottom, is $1,2,\ldots,13$, the second column $14,15,\ldots,26$ and so on across the board, some squares have the same numbers in both numbering systems. Find the sum of the numbers in these squares (under either system).
+(A) $222$
+(B) $333$
+(C) $444$
+(D) $555$
+(E) $666$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 16](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_16)
+
+% === Soal 17 | Topik: geometri | Sumber: AMC 12 2000 | Tipe: mcq ===
+A circle centered at $O$ has radius $1$ and contains the point $A$. The segment $AB$ is tangent to the circle at $A$ and $\angle AOB = \theta$. If point $C$ lies on $\overline{OA}$ and $\overline{BC}$ bisects $\angle ABO$, then $OC =$
+(A) $\sec^2 \theta - \tan \theta$
+(B) $\frac 12$
+(C) $\frac{\cos^2 \theta}{1 + \sin \theta}$
+(D) $\frac{1}{1+\sin\theta}$
+(E) $\frac{\sin \theta}{\cos^2 \theta}$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 17](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_17)
+
+% === Soal 18 | Topik: teori-bilangan | Sumber: AMC 12 2000 | Tipe: mcq ===
+In year $N$, the $300$th day of the year is a Tuesday. In year $N+1$, the $200$th day is also a Tuesday. On what day of the week did the $100$th day of year $N-1$ occur?
+(A) $\text{Thursday}$
+(B) $\text{Friday}$
+(C) $\text{Saturday}$
+(D) $\text{Sunday}$
+(E) $\text{Monday}$
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 18](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_18)
+
+% === Soal 19 | Topik: geometri | Sumber: AMC 12 2000 | Tipe: mcq ===
+In triangle $ABC$, $AB = 13$, $BC = 14$, $AC = 15$. Let $D$ denote the midpoint of $\overline{BC}$ and let $E$ denote the intersection of $\overline{BC}$ with the bisector of angle $BAC$. Which of the following is closest to the area of the triangle $ADE$?
+(A) $2$
+(B) $2.5$
+(C) $3$
+(D) $3.5$
+(E) $4$
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 19](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_19)
+
+% === Soal 20 | Topik: aljabar | Sumber: AMC 12 2000 | Tipe: mcq ===
+If $x,y,$ and $z$ are positive numbers satisfying $x + \frac{1}{y} = 4, y + \frac{1}{z} = 1,$ and $z + \frac{1}{x} = \frac73,$ then what is the value of $xyz$ ?
+(A) $2/3$
+(B) $1$
+(C) $4/3$
+(D) $2$
+(E) $7/3$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 20](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_20)
+
+% === Soal 21 | Topik: geometri | Sumber: AMC 12 2000 | Tipe: mcq ===
+Through a point on the hypotenuse of a right triangle, lines are drawn parallel to the legs of the triangle so that the triangle is divided into a square and two smaller right triangles. The area of one of the two small right triangles is $m$ times the area of the square. The ratio of the area of the other small right triangle to the area of the square is
+(A) $\frac{1}{2m+1}$
+(B) $m$
+(C) $1-m$
+(D) $\frac{1}{4m}$
+(E) $\frac{1}{8m^2}$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 21](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_21)
+
+% === Soal 22 | Topik: aljabar | Sumber: AMC 12 2000 | Tipe: mcq ===
+The graph below shows a portion of the curve defined by the quartic polynomial $P(x) = x^4 + ax^3 + bx^2 + cx + d$. Which of the following is the smallest?
+
+% \begin{tikzpicture}[scale=0.62]
+% \draw[step=1,gray!40,thin] (-3,-2) grid (5,10);
+% \draw[->,thick] (-3.3,0) -- (5.3,0) node[below right] {$x$};
+% \draw[->,thick] (0,-2.3) -- (0,10.3) node[left] {$y$};
+% \foreach \x in {-3,-2,-1,1,2,3,4,5} \node[below,scale=0.7] at (\x,0) {$\x$};
+% \foreach \y in {-2,-1,0,1,2,3,4,5,6,7,8,9,10} \node[left,scale=0.7] at (0,\y) {$\y$};
+% \draw[very thick] plot[smooth] coordinates {(-3,10) (-2,6.2) (-1.5,4.9) (-1.2,4.5) (-0.6,4.9) (0,5.5) (0.4,5.85) (0.8,6.0) (1.2,5.7) (1.6,4.6) (2.0,2.8) (2.3,0) (2.65,-0.8) (3.0,0) (3.3,2.2) (3.6,5) (3.8,7.5) (4.0,10)};
+% \end{tikzpicture}
+(A) $P(-1)$
+(B) $\text{The\ product\ of\ the\ zeros\ of\ } P$
+(C) $\text{The\ product\ of\ the\ non-real\ zeros\ of\ } P$
+(D) $\text{The\ sum\ of\ the\ coefficients\ of\ } P$
+(E) $\text{The\ sum\ of\ the\ real\ zeros\ of\ } P$
+% images: /uploads/diagrams/f2952c5c453d0a775332c3bdb1da62a7.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 22](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_22)
+
+% === Soal 23 | Topik: kombinatorika | Sumber: AMC 12 2000 | Tipe: mcq ===
+Professor Gamble buys a lottery ticket, which requires that he pick six different integers from $1$ through $46$, inclusive. He chooses his numbers so that the sum of the base-ten logarithms of his six numbers is an integer. It so happens that the integers on the winning ticket have the same property— the sum of the base-ten logarithms is an integer. What is the probability that Professor Gamble holds the winning ticket?
+(A) $1/5$
+(B) $1/4$
+(C) $1/3$
+(D) $1/2$
+(E) $1$
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 23](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_23)
+
+% === Soal 24 | Topik: geometri | Sumber: AMC 12 2000 | Tipe: mcq ===
+If circular arcs $AC$ and $BC$ have centers at $B$ and $A$, respectively, then there exists a circle tangent to both $\stackrel{\frown}{AC}$ and $\stackrel{\frown}{BC}$, and to $\overline{AB}$. If the length of $\stackrel{\frown}{BC}$ is $12$, then the circumference of the circle is
+(A) $24$
+(B) $25$
+(C) $26$
+(D) $27$
+(E) $28$
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 24](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_24)
+
+% === Soal 25 | Topik: kombinatorika | Sumber: AMC 12 2000 | Tipe: mcq ===
+Eight congruent equilateral triangles, each of a different color, are used to construct a regular octahedron. How many distinguishable ways are there to construct the octahedron? (Two colored octahedrons are distinguishable if neither can be rotated to look just like the other.)
+
+% \begin{tikzpicture}[scale=1.4,line width=0.7pt]
+% \coordinate (A) at (0,2);
+% \coordinate (F) at (0,-2);
+% \coordinate (B) at (1,0.5);
+% \coordinate (C) at (1.8,-0.5);
+% \coordinate (D) at (-1,-0.5);
+% \coordinate (E) at (-1.8,0.5);
+% \draw (A) -- (B) -- (E) -- cycle;
+% \draw (A) -- (C) -- (D) -- cycle;
+% \draw (F) -- (C) -- (B) -- cycle;
+% \draw[dotted] (F) -- (D) -- (E) -- cycle;
+% \end{tikzpicture}
+(A) $210$
+(B) $560$
+(C) $840$
+(D) $1260$
+(E) $1680$
+% images: /uploads/diagrams/a59e2659b2a6569a3445ce4d6a84d6ce.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 25](https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_25)

@@ -1,0 +1,18 @@
+% === Soal 19 | Topik: kombinatorika | Sumber: AMC 12A 2022 | Tipe: mcq ===
+Suppose that $13$ cards numbered $1, 2, 3, \ldots, 13$ are arranged in a row. The task is to pick them up in numerically increasing order, working repeatedly from left to right. In the example below, cards $1, 2, 3$ are picked up on the first pass, $4$ and $5$ on the second pass, $6$ on the third pass, $7, 8, 9, 10$ on the fourth pass, and $11, 12, 13$ on the fifth pass. For how many of the $13!$ possible orderings of the cards will the $13$ cards be picked up in exactly two passes?
+
+% \begin{tikzpicture}[scale=0.3]
+% \foreach \x/\lab in {0/7,3/11,6/8,9/6,12/4,15/5,18/9,21/12,24/1,27/13,30/10,33/2,36/3} {
+%   \draw (\x,0) rectangle (\x+2,3);
+%   \node at (\x+1,1.5) {\lab};
+% }
+% \end{tikzpicture}
+(A) $4082$
+(B) $4095$
+(C) $4096$
+(D) $8178$
+(E) $8191$
+% images: /uploads/diagrams/badeeaa6d0bf7ec2265ee7f17d67ae9a.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 19](https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_12A_Problems/Problem_19)

@@ -1,0 +1,19 @@
+% === Soal 7 | Topik: kombinatorika | Sumber: AMC 12A 2022 | Tipe: mcq ===
+A rectangle is partitioned into $5$ regions as shown. Each region is to be painted a solid color - red, orange, yellow, blue, or green - so that regions that touch are painted different colors, and colors can be used more than once. How many different colorings are possible?
+
+% \begin{tikzpicture}[scale=0.5]
+% \draw (0,0) rectangle (2,2);
+% \draw (2,0) rectangle (8,2);
+% \draw (8,0) rectangle (12,2);
+% \draw (0,2) rectangle (6,4);
+% \draw (6,2) rectangle (12,4);
+% \end{tikzpicture}
+(A) $120$
+(B) $270$
+(C) $360$
+(D) $540$
+(E) $720$
+% images: /uploads/diagrams/7093365287fb6b09280d31b568aa29fc.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 7](https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_12A_Problems/Problem_7)

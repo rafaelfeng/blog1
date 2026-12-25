@@ -1,0 +1,35 @@
+% === Soal 18 | Topik: geometri | Sumber: AMC 12A 2024 | Tipe: mcq ===
+On top of a rectangular card with sides of length $1$ and $2+\sqrt{3}$, an identical card is placed so that two of their diagonals line up, as shown ($\overline{AC}$, in this case).
+
+% \begin{tikzpicture}[scale=1.8]
+% \coordinate (L) at (0,1.3472);
+% \coordinate (B) at (0,2.25);
+% \coordinate (A) at (1,2.25);
+% \coordinate (Dp) at (-0.6701,0.7423);
+% \coordinate (C) at (0,0);
+% \coordinate (Bp) at (1.6701,1.5077);
+% \coordinate (D) at (1,0);
+% \coordinate (R) at (1,0.9028);
+% \draw (L) -- (B) -- (A) -- (Dp) -- (C) -- (Bp) -- (A);
+% \draw (C) -- (D) -- (R);
+% \draw[dashed] (L) -- (C);
+% \draw[dashed] (R) -- (A);
+% \draw (A) -- (C);
+% \fill (C) circle (1.5pt);
+% \fill (A) circle (1.5pt);
+% \fill (B) circle (1.5pt);
+% \node[below left] at (C) {$C$};
+% \node[above right] at (A) {$A$};
+% \node[above left] at (B) {$B$};
+% \end{tikzpicture}
+
+Continue the process, adding a third card to the second, and so on, lining up successive diagonals after rotating clockwise. In total, how many cards must be used until a vertex of a new card lands exactly on the vertex labeled $B$ in the figure?
+(A) $6$
+(B) $8$
+(C) $10$
+(D) $12$
+(E) $\text{No new vertex will land on }B.$
+% images: /uploads/diagrams/f9fa1ea87d790e28d3d08f5bfaa299a0.png
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 18](https://artofproblemsolving.com/wiki/index.php?title=2024_AMC_12A_Problems/Problem_18)

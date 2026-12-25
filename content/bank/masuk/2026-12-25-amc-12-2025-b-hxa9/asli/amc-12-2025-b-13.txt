@@ -1,0 +1,29 @@
+% === Soal 13 | Topik: kombinatorika | Sumber: AMC 12B 2025 | Tipe: mcq ===
+A circle has been divided into 6 sectors of different sizes. Then 2 of the sectors are painted red, 2 painted green, and 2 painted blue so that no two neighboring sectors are painted the same color. One such coloring is shown below.
+
+% \begin{tikzpicture}[scale=1.7]
+% \filldraw[fill={rgb,255:red,120;green,255;blue,120}] (0,0) -- (0:2) arc (0:60:2) -- cycle;
+% \filldraw[fill={rgb,255:red,255;green,120;blue,120}] (0,0) -- (60:2) arc (60:90:2) -- cycle;
+% \filldraw[fill={rgb,255:red,120;green,120;blue,255}] (0,0) -- (90:2) arc (90:180:2) -- cycle;
+% \filldraw[fill={rgb,255:red,255;green,120;blue,120}] (0,0) -- (180:2) arc (180:{180+atan(0.3/0.954)}:2) -- cycle;
+% \filldraw[fill={rgb,255:red,120;green,255;blue,120}] (0,0) -- ({180+atan(0.3/0.954)}:2) arc ({180+atan(0.3/0.954)}:{180+atan(0.975/0.22)}:2) -- cycle;
+% \filldraw[fill={rgb,255:red,120;green,120;blue,255}] (0,0) -- ({180+atan(0.975/0.22)}:2) arc ({180+atan(0.975/0.22)}:360:2) -- cycle;
+% \draw (0,0) circle (2);
+% \node at (1.14,0.64) {green};
+% \node at (0.32,1.26) {red};
+% \node at (-0.9,0.9) {blue};
+% \node at (-1.38,-0.2) {red};
+% \node at (-0.9,-1.0) {green};
+% \node at (0.78,-0.98) {blue};
+% \end{tikzpicture}
+
+How many different colorings are possible?
+(A) $12$
+(B) $16$
+(C) $18$
+(D) $24$
+(E) $28$
+% images: /uploads/diagrams/851fabae925576e1e9378cd4fbaf9b88.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 13](https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_12B_Problems/Problem_13)

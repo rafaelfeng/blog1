@@ -1,0 +1,24 @@
+% === Soal 10 | Topik: kombinatorika | Sumber: AMC 12B 2019 | Tipe: mcq ===
+The figure below is a map showing $12$ cities and $17$ roads connecting certain pairs of cities. Paula wishes to travel along exactly $13$ of those roads, starting at city $A$ and ending at city $L,$ without traveling along any portion of a road more than once. (Paula is allowed to visit a city more than once.)
+
+% \begin{tikzpicture}[scale=1.5]
+%     \draw (0,0) grid (3,2);
+%     \foreach \i in {0,1,2} {
+%       \foreach \j in {0,1,2,3} {
+%         \fill (\j,\i) circle (2pt);
+%       }
+%     }
+%     \node at (0,2) [left] {$A$};
+%     \node at (3,0) [right] {$L$};
+%     \end{tikzpicture}
+
+How many different routes can Paula take?
+(A) $0$
+(B) $1$
+(C) $2$
+(D) $3$
+(E) $4$
+% images: /uploads/diagrams/835f980ff8c95372563d55a9dbe5c70a.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 10](https://artofproblemsolving.com/wiki/index.php?title=2019_AMC_12B_Problems/Problem_10)

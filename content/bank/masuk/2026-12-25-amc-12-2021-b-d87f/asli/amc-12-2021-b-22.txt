@@ -1,0 +1,23 @@
+% === Soal 22 | Topik: kombinatorika | Sumber: AMC 12B 2021 | Tipe: mcq ===
+Arjun and Beth play a game in which they take turns removing one brick or two adjacent bricks from one "wall" among a set of several walls of bricks, with gaps possibly creating new walls. The walls are one brick tall. For example, a set of walls of sizes $4$ and $2$ can be changed into any of the following by one move: $(3,2),(2,1,2),(4),(4,1),(2,2),$ or $(1,1,2).$
+
+% \begin{tikzpicture}[scale=0.35]
+% \foreach \i in {0,1,2,3,5,6,13,14,15,17,18,21,22,24,26,27,30,31,32,33} {
+%   \draw (\i,0) rectangle (\i+1,3);
+% }
+% \draw[->] (8,1.5) -- (12,1.5);
+% \node at (20,0) {$,$};
+% \node at (29,0) {$,$};
+% \node at (35.5,0) {$,...$};
+% \end{tikzpicture}
+
+Arjun plays first, and the player who removes the last brick wins. For which starting configuration is there a strategy that guarantees a win for Beth?
+(A) $(6,1,1)$
+(B) $(6,2,1)$
+(C) $(6,2,2)$
+(D) $(6,3,1)$
+(E) $(6,3,2)$
+% images: /uploads/diagrams/17a7f0cb71537b8c68317eef8afb8d9b.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 22](https://artofproblemsolving.com/wiki/index.php?title=2021_AMC_12B_Problems/Problem_22)

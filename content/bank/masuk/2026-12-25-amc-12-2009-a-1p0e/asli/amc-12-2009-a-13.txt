@@ -1,0 +1,24 @@
+% === Soal 13 | Topik: geometri | Sumber: AMC 12A 2009 | Tipe: mcq ===
+A ship sails $10$ miles in a straight line from $A$ to $B$, turns through an angle between $45^{\circ}$ and $60^{\circ}$, and then sails another $20$ miles to $C$. Let $AC$ be measured in miles. Which of the following intervals contains $AC^2$?
+
+% \begin{tikzpicture}[scale=0.2]
+% \draw (-10,0) -- (0,0) -- ({20*cos(50)},{20*sin(50)});
+% \draw[dashed] (-10,0) -- ({20*cos(50)},{20*sin(50)});
+% \fill (-10,0) circle (3pt);
+% \fill (0,0) circle (3pt);
+% \fill ({20*cos(50)},{20*sin(50)}) circle (3pt);
+% \node at (-5,0) [anchor=north] {$10$};
+% \node at ({10*cos(50)},{10*sin(50)}) [anchor=north west] {$20$};
+% \node at (-10,0) [anchor=north east] {$A$};
+% \node at (0,0) [anchor=north west] {$B$};
+% \node at ({20*cos(50)},{20*sin(50)}) [anchor=south west] {$C$};
+% \end{tikzpicture}
+(A) $[400,500]$
+(B) $[500,600]$
+(C) $[600,700]$
+(D) $[700,800]$
+(E) $[800,900]$
+% images: /uploads/diagrams/09a036c69fed1460cd961959078cec60.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 13](https://artofproblemsolving.com/wiki/index.php?title=2009_AMC_12A_Problems/Problem_13)

@@ -1,0 +1,39 @@
+% === Soal 15 | Topik: geometri | Sumber: AMC 12B 2006 | Tipe: mcq ===
+Circles with centers $O$ and $P$ have radii 2 and 4, respectively, and are externally tangent. Points $A$ and $B$ are on the circle centered at $O$, and points $C$ and $D$ are on the circle centered at $P$, such that $\overline{AD}$ and $\overline{BC}$ are common external tangents to the circles. What is the area of hexagon $AOBCPD$?
+
+% \begin{tikzpicture}[scale=0.55]
+% \coordinate (O) at (6,0);
+% \coordinate (P) at (12,0);
+% \coordinate (A) at ({32/6},{8*sqrt(2)/6});
+% \coordinate (B) at ({32/6},{-8*sqrt(2)/6});
+% \coordinate (C) at ({64/6},{-16*sqrt(2)/6});
+% \coordinate (D) at ({64/6},{16*sqrt(2)/6});
+% \draw (O) circle (2);
+% \draw (P) circle (4);
+% \draw ({0.7*32/6},{0.7*8*sqrt(2)/6}) -- ({1.2*64/6},{1.2*16*sqrt(2)/6});
+% \draw ({0.7*32/6},{-0.7*8*sqrt(2)/6}) -- ({1.2*64/6},{-1.2*16*sqrt(2)/6});
+% \draw (O) -- (P);
+% \draw (A) -- (O);
+% \draw (B) -- (O);
+% \draw (C) -- (P);
+% \draw (D) -- (P);
+% \node[above left] at (A) {$A$};
+% \node[below left] at (B) {$B$};
+% \node[below left] at (C) {$C$};
+% \node[above left] at (D) {$D$};
+% \fill (O) circle (2pt);
+% \fill (P) circle (2pt);
+% \node[below right] at (O) {$O$};
+% \node[below right] at (P) {$P$};
+% \node[right] at ({(32/6+6)/2},{8*sqrt(2)/12}) {$2$};
+% \node[right] at ({(64/6+12)/2},{16*sqrt(2)/12}) {$4$};
+% \end{tikzpicture}
+(A) $18\sqrt {3}$
+(B) $24\sqrt {2}$
+(C) $36$
+(D) $24\sqrt {3}$
+(E) $32\sqrt {2}$
+% images: /uploads/diagrams/53d2f01ac588eaba2ae8a96869e6ad48.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 15](https://artofproblemsolving.com/wiki/index.php?title=2006_AMC_12B_Problems/Problem_15)

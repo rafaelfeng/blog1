@@ -1,0 +1,29 @@
+% === Soal 11 | Topik: geometri | Sumber: AMC 12B 2020 | Tipe: mcq ===
+As shown in the figure below, six semicircles lie in the interior of a regular hexagon with side length $2$ so that the diameters of the semicircles coincide with the sides of the hexagon. What is the area of the shaded region—inside the hexagon but outside all of the semicircles?
+
+% \begin{tikzpicture}[scale=1.1]
+% \fill[black!60] (1,0) -- (3,0) -- (4,{sqrt(3)}) -- (3,{2*sqrt(3)}) -- (1,{2*sqrt(3)}) -- (0,{sqrt(3)}) -- cycle;
+% \fill[white] (2,0) ++(180:1) arc (180:0:1) -- (2,0) -- cycle;
+% \fill[white] (3.5,{sqrt(3)/2}) ++(60:1) arc (60:240:1) -- (3.5,{sqrt(3)/2}) -- cycle;
+% \fill[white] (3.5,{3*sqrt(3)/2}) ++(120:1) arc (120:300:1) -- (3.5,{3*sqrt(3)/2}) -- cycle;
+% \fill[white] (2,{2*sqrt(3)}) ++(180:1) arc (180:360:1) -- (2,{2*sqrt(3)}) -- cycle;
+% \fill[white] (0.5,{3*sqrt(3)/2}) ++(240:1) arc (240:420:1) -- (0.5,{3*sqrt(3)/2}) -- cycle;
+% \fill[white] (0.5,{sqrt(3)/2}) ++(300:1) arc (300:480:1) -- (0.5,{sqrt(3)/2}) -- cycle;
+% \draw (1,0) -- (3,0) -- (4,{sqrt(3)}) -- (3,{2*sqrt(3)}) -- (1,{2*sqrt(3)}) -- (0,{sqrt(3)}) -- cycle;
+% \draw (2,0) ++(180:1) arc (180:0:1) -- (2,0) -- cycle;
+% \draw (3.5,{sqrt(3)/2}) ++(60:1) arc (60:240:1) -- (3.5,{sqrt(3)/2}) -- cycle;
+% \draw (3.5,{3*sqrt(3)/2}) ++(120:1) arc (120:300:1) -- (3.5,{3*sqrt(3)/2}) -- cycle;
+% \draw (2,{2*sqrt(3)}) ++(180:1) arc (180:360:1) -- (2,{2*sqrt(3)}) -- cycle;
+% \draw (0.5,{3*sqrt(3)/2}) ++(240:1) arc (240:420:1) -- (0.5,{3*sqrt(3)/2}) -- cycle;
+% \draw (0.5,{sqrt(3)/2}) ++(300:1) arc (300:480:1) -- (0.5,{sqrt(3)/2}) -- cycle;
+% \node[above right] at (3.5,{3*sqrt(3)/2}) {$2$};
+% \end{tikzpicture}
+(A) $6\sqrt{3}-3\pi$
+(B) $\frac{9\sqrt{3}}{2} - 2\pi$
+(C) $\frac{3\sqrt{3}}{2} - \frac{\pi}{3}$
+(D) $3\sqrt{3} - \pi$
+(E) $\frac{9\sqrt{3}}{2} - \pi$
+% images: /uploads/diagrams/c1141af031f9ef7e04fbf047b868f6e0.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 11](https://artofproblemsolving.com/wiki/index.php?title=2020_AMC_12B_Problems/Problem_11)

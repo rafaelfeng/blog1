@@ -1,0 +1,18 @@
+% === Soal 10 | Topik: geometri | Sumber: AMC 12A 2019 | Tipe: mcq ===
+The figure below shows $13$ circles of radius $1$ within a larger circle. All the intersections occur at points of tangency. What is the area of the region, shaded in the figure, inside the larger circle but outside all the circles of radius $1$?
+
+% \begin{tikzpicture}[scale=0.7]
+% \filldraw[fill=gray!50,draw=black] (0,0) circle ({2*sqrt(3)+1});
+% \foreach \x/\y in {-2/0,0/0,2/0,1/1.732,3/1.732,-1/1.732,-3/1.732,1/-1.732,3/-1.732,-1/-1.732,-3/-1.732,0/3.464,0/-3.464} {
+%   \filldraw[fill=white,draw=black] (\x,\y) circle (1);
+% }
+% \end{tikzpicture}
+(A) $4 \pi \sqrt{3}$
+(B) $7 \pi$
+(C) $\pi\left(3\sqrt{3} +2\right)$
+(D) $10 \pi \left(\sqrt{3} - 1\right)$
+(E) $\pi\left(\sqrt{3} + 6\right)$
+% images: /uploads/diagrams/86b7849ba0b1d35a1a7b192b4f5f6862.png
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 10](https://artofproblemsolving.com/wiki/index.php?title=2019_AMC_12A_Problems/Problem_10)

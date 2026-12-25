@@ -1,0 +1,23 @@
+% === Soal 19 | Topik: geometri | Sumber: AMC 12B 2014 | Tipe: mcq ===
+A sphere is inscribed in a truncated right circular cone as shown. The volume of the truncated cone is twice that of the sphere. What is the ratio of the radius of the bottom base of the truncated cone to the radius of the top base of the truncated cone?
+
+% \begin{tikzpicture}[scale=0.9]
+% \pgfmathsetmacro{\RB}{(3+sqrt(5))/2}
+% \pgfmathsetmacro{\HT}{2*sqrt((3+sqrt(5))/2)}
+% \fill[gray!20] (-\RB,0) -- (\RB,0) -- (1,\HT) -- (-1,\HT) -- cycle;
+% \draw (-\RB,0) -- (-1,\HT);
+% \draw (\RB,0) -- (1,\HT);
+% \draw (-\RB,0) arc (180:360:\RB\space and {0.3*\RB});
+% \draw (0,\HT) ellipse (1 and 0.3);
+% \fill[gray!50] (0,\HT/2) circle (\HT/2);
+% \draw (0,\HT/2) circle (\HT/2);
+% \end{tikzpicture}
+(A) $\dfrac32$
+(B) $\dfrac{1+\sqrt5}2$
+(C) $\sqrt3$
+(D) $2$
+(E) $\dfrac{3+\sqrt5}2$
+% images: /uploads/diagrams/14117894da765a707362ecffeb49f43b.png
+% Kunci: E
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 19](https://artofproblemsolving.com/wiki/index.php?title=2014_AMC_12B_Problems/Problem_19)

@@ -1,0 +1,20 @@
+% === Soal 5 | Topik: geometri | Sumber: AMC 12B 2005 | Tipe: mcq ===
+An $8$-foot by $10$-foot floor is tiled with square tiles of size $1$ foot by $1$ foot. Each tile has a pattern consisting of four white quarter circles of radius $1/2$ foot centered at each corner of the tile. The remaining portion of the tile is shaded. How many square feet of the floor are shaded?
+
+% \begin{tikzpicture}[scale=2,line width=0.8pt]
+%     \fill[gray!50] (0,0) rectangle (1,1);
+%     \filldraw[fill=white,draw=black] (0,0) -- (0.5,0) arc (0:90:0.5) -- cycle;
+%     \filldraw[fill=white,draw=black] (1,0) -- (1,0.5) arc (90:180:0.5) -- cycle;
+%     \filldraw[fill=white,draw=black] (1,1) -- (0.5,1) arc (180:270:0.5) -- cycle;
+%     \filldraw[fill=white,draw=black] (0,1) -- (0,0.5) arc (270:360:0.5) -- cycle;
+%     \draw (0,0) rectangle (1,1);
+%     \end{tikzpicture}
+(A) $80-20\pi$
+(B) $60-10\pi$
+(C) $80-10\pi$
+(D) $60+10\pi$
+(E) $80+10\pi$
+% images: /uploads/diagrams/1ac87ced25690c85f7f173726c6ac765.png
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 5](https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_12B_Problems/Problem_5)

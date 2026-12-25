@@ -1,0 +1,27 @@
+% === Soal 3 | Topik: kombinatorika | Sumber: AMC 12B 2003 | Tipe: mcq ===
+Rose fills each of the rectangular regions of her rectangular flower bed with a different type of flower. The lengths, in feet, of the rectangular regions in her flower bed are as shown in the figure. She plants one flower per square foot in each region. Asters cost \$1 each, begonias \$1.50 each, cannas \$2 each, dahlias \$2.50 each, and Easter lilies \$3 each. What is the least possible cost, in dollars, for her garden?
+
+% \begin{tikzpicture}[scale=0.7]
+%     \draw (0,0) rectangle (11,6);
+%     \draw (4,1) -- (4,6);
+%     \draw (6,0) -- (6,3);
+%     \draw (0,1) -- (6,1);
+%     \draw (4,3) -- (11,3);
+%     \node at (2,6) [above] {$4$};
+%     \node at (7.5,6) [above] {$7$};
+%     \node at (0,3.5) [left] {$5$};
+%     \node at (0,0.5) [left] {$1$};
+%     \node at (11,4.5) [right] {$3$};
+%     \node at (11,1.5) [right] {$3$};
+%     \node at (3,0) [below] {$6$};
+%     \node at (8.5,0) [below] {$5$};
+%     \end{tikzpicture}
+(A) $108$
+(B) $115$
+(C) $132$
+(D) $144$
+(E) $156$
+% images: /uploads/diagrams/3512be12d176aa4fe40f024005cfb0f1.png
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 3](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12B_Problems/Problem_3)

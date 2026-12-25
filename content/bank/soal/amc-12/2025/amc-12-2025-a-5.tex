@@ -1,0 +1,41 @@
+% ---
+% id: amc-12-2025-a-5
+% status: tinjau
+% sumber:
+%   label: AMC 12 2025 A/5
+%   kompetisi: AMC 12
+%   tahun: 2025
+%   babak: A
+%   nomor: '5'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_12A_Problems/Problem_5
+%   atribusi: AMC 12 2025 A
+%   asal: masuk/2026-12-25-amc-12-2025-a-rpy5/AMC_12A_2025.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: D
+% asli: content/bank/masuk/2026-12-25-amc-12-2025-a-rpy5/asli/amc-12-2025-a-5.txt
+% ---
+\begin{problem}
+In the figure below, the outside square contains infinitely many squares, each of them with the same center and sides parallel to the outside square. The ratio of the side length of a square to the side length of the next inner square is $k$, where $0 < k < 1.$ The spaces between squares are alternately shaded as shown in the figure (which is not necessarily drawn to scale).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\foreach \i in {12,11,...,0} {
+ \pgfmathsetmacro{\s}{6*0.767^\i}
+ \pgfmathtruncatemacro{\shade}{mod(12-\i,2)}
+ \ifnum\shade=0
+ \filldraw[fill=red!30,draw=black] ({-\s/2},{-\s/2}) rectangle ({\s/2},{\s/2});
+ \else
+ \filldraw[fill=white,draw=black] ({-\s/2},{-\s/2}) rectangle ({\s/2},{\s/2});
+ \fi
+}
+\end{tikzpicture}
+\end{center}
+
+The area of the shaded portion of the figure is $64\%$ of the area of the original square. What is $k$?
+
+\choices{$\frac{3}{5}$}{$\frac{16}{25}$}{$\frac{2}{3}$}{$\frac{3}{4}$}{$\frac{4}{5}$}
+\end{problem}

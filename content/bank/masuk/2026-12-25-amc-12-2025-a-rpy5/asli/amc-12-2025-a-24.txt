@@ -1,0 +1,25 @@
+% === Soal 24 | Topik: geometri | Sumber: AMC 12A 2025 | Tipe: mcq ===
+A circle of radius $r$ is surrounded by $12$ circles of radius $1,$ externally tangent to the central circle and sequentially tangent to each other, as shown. Then $r$ can be written as $\sqrt a + \sqrt b + c,$ where $a, b, c$ are integers. What is $a+b+c?$
+
+% \begin{tikzpicture}[scale=0.7,line width=1pt]
+% \def\rr{2.925}
+% \draw[line width=1.5pt] (0,0) circle (\rr);
+% \foreach \i in {0,...,11} {
+%   \draw ({(\rr+1)*cos(\i*30)},{(\rr+1)*sin(\i*30)}) circle (1);
+% }
+% \fill (0,0) circle (2pt);
+% \fill ({\rr+1},0) circle (2pt);
+% \draw[line width=0.5pt] (0,0) -- (\rr,0);
+% \draw[line width=0.5pt] ({\rr+1},0) -- ({\rr+2},0);
+% \node[above] at ({\rr/2},0) {$r$};
+% \node[above] at ({\rr+1.5},0) {$1$};
+% \end{tikzpicture}
+(A) $3$
+(B) $5$
+(C) $7$
+(D) $9$
+(E) $11$
+% images: /uploads/diagrams/39fe0892c54a6fb0cb906bb07963f5be.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 24](https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_12A_Problems/Problem_24)

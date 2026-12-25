@@ -1,0 +1,46 @@
+% ---
+% id: amc-12-2006-b-23
+% status: tinjau
+% sumber:
+%   label: AMC 12 2006 B/23
+%   kompetisi: AMC 12
+%   tahun: 2006
+%   babak: B
+%   nomor: '23'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2006_AMC_12B_Problems/Problem_23
+%   atribusi: AMC 12 2006 B
+%   asal: masuk/2026-12-25-amc-12-2006-b-5fv4/AMC_12B_2006.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: E
+% asli: content/bank/masuk/2026-12-25-amc-12-2006-b-5fv4/asli/amc-12-2006-b-23.txt
+% ---
+\begin{problem}
+Isosceles $\triangle ABC$ has a right angle at $C$. Point $P$ is inside $\triangle ABC$, such that $PA=11$, $PB=7$, and $PC=6$. Legs $\overline{AC}$ and $\overline{BC}$ have length $s=\sqrt{a+b\sqrt{2}}$, where $a$ and $b$ are positive integers. What is $a+b$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+\coordinate (B) at (0,{sqrt(85+42*sqrt(2))});
+\coordinate (A) at ({sqrt(85+42*sqrt(2))},0);
+\coordinate (C) at (0,0);
+\coordinate (P) at (2.4717,5.4672);
+\draw (A) -- (B) -- (C) -- cycle;
+\draw (P) -- (A);
+\draw (P) -- (B);
+\draw (P) -- (C);
+\fill (A) circle (2pt);
+\fill (B) circle (2pt);
+\fill (C) circle (2pt);
+\fill (P) circle (2pt);
+\node[right] at (A) {A};
+\node[above] at (B) {B};
+\node[below left] at (C) {C};
+\node[above right] at (P) {P};
+\end{tikzpicture}
+\end{center}
+
+\choices{$85$}{$91$}{$108$}{$121$}{$127$}
+\end{problem}

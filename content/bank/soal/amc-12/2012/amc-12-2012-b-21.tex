@@ -1,0 +1,59 @@
+% ---
+% id: amc-12-2012-b-21
+% status: tinjau
+% sumber:
+%   label: AMC 12 2012 B/21
+%   kompetisi: AMC 12
+%   tahun: 2012
+%   babak: B
+%   nomor: '21'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2012_AMC_12B_Problems/Problem_21
+%   atribusi: AMC 12 2012 B
+%   asal: masuk/2026-12-25-amc-12-2012-b-cwu1/AMC_12B_2012.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: A
+% asli: content/bank/masuk/2026-12-25-amc-12-2012-b-cwu1/asli/amc-12-2012-b-21.txt
+% ---
+\begin{problem}
+Square $AXYZ$ is inscribed in equiangular hexagon $ABCDEF$ with $X$ on $\overline{BC}$, $Y$ on $\overline{DE}$, and $Z$ on $\overline{EF}$. Suppose that $AB=40$, and $EF=41(\sqrt{3}-1)$. What is the side-length of the square?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2.5,0);
+\coordinate (C) at (3.75,2.1651);
+\coordinate (D) at (2.875,3.6806);
+\coordinate (E) at (-0.315,3.6806);
+\coordinate (F) at (-1.215,2.1217);
+\coordinate (X) at (2.9313,0.7469);
+\coordinate (Z) at (-0.7469,2.9313);
+\coordinate (Y) at (2.1844,3.6782);
+\draw[line width=1pt] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+\draw[dashed] (A) -- (X) -- (Y) -- (Z) -- cycle;
+\fill (A) circle (1.5pt);
+\node at (A) [anchor=east] {$A$};
+\fill (B) circle (1.5pt);
+\node at (B) [anchor=west] {$B$};
+\fill (C) circle (1.5pt);
+\node at (C) [anchor=west] {$C$};
+\fill (D) circle (1.5pt);
+\node at (D) [anchor=200] {$D$};
+\fill (E) circle (1.5pt);
+\node at (E) [anchor=280] {$E$};
+\fill (F) circle (1.5pt);
+\node at (F) [anchor=east] {$F$};
+\fill (X) circle (1.5pt);
+\node at (X) [anchor=west] {$X$};
+\fill (Y) circle (1.5pt);
+\node at (Y) [anchor=south] {$Y$};
+\fill (Z) circle (1.5pt);
+\node at (Z) [anchor=east] {$Z$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$29\sqrt{3}$}{$\frac{21}{2}\sqrt{2}+\frac{41}{2}\sqrt{3}$}{$20\sqrt{3}+16$}{$20\sqrt{2}+13\sqrt{3}$}{$21\sqrt{6}$}
+\end{problem}

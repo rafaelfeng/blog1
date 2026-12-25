@@ -1,0 +1,43 @@
+% ---
+% id: amc-12-2004-a-18
+% status: tinjau
+% sumber:
+%   label: AMC 12 2004 A/18
+%   kompetisi: AMC 12
+%   tahun: 2004
+%   babak: A
+%   nomor: '18'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_12A_Problems/Problem_18
+%   atribusi: AMC 12 2004 A
+%   asal: masuk/2026-12-25-amc-12-2004-a-y9yn/AMC_12A_2004.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: D
+% asli: content/bank/masuk/2026-12-25-amc-12-2004-a-y9yn/asli/amc-12-2004-a-18.txt
+% ---
+\begin{problem}
+Square $ABCD$ has side length $2$. A semicircle with diameter $\overline{AB}$ is constructed inside the square, and the tangent to the semicircle from $C$ intersects side $\overline{AD}$ at $E$. What is the length of $\overline{CE}$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.7]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2,0);
+\coordinate (C) at (2,2);
+\coordinate (D) at (0,2);
+\coordinate (E) at (0,0.5);
+\draw (A) -- (B) -- (C) -- (D) -- cycle;
+\draw (C) -- (E);
+\draw (2,0) arc (0:180:1);
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[above right] at (C) {$C$};
+\node[above left] at (D) {$D$};
+\node[left] at (E) {$E$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac {2 + \sqrt5}{2}$}{$\sqrt 5$}{$\sqrt 6$}{$\frac52$}{$5 - \sqrt5$}
+\end{problem}

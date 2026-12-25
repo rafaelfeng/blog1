@@ -1,0 +1,45 @@
+% ---
+% id: amc-12-2020-b-11
+% status: tinjau
+% sumber:
+%   label: AMC 12 2020 B/11
+%   kompetisi: AMC 12
+%   tahun: 2020
+%   babak: B
+%   nomor: '11'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2020_AMC_12B_Problems/Problem_11
+%   atribusi: AMC 12 2020 B
+%   asal: masuk/2026-12-25-amc-12-2020-b-eec3/AMC_12B_2020.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: D
+% asli: content/bank/masuk/2026-12-25-amc-12-2020-b-eec3/asli/amc-12-2020-b-11.txt
+% ---
+\begin{problem}
+As shown in the figure below, six semicircles lie in the interior of a regular hexagon with side length $2$ so that the diameters of the semicircles coincide with the sides of the hexagon. What is the area of the shaded region—inside the hexagon but outside all of the semicircles?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\fill[black!60] (1,0) -- (3,0) -- (4,{sqrt(3)}) -- (3,{2*sqrt(3)}) -- (1,{2*sqrt(3)}) -- (0,{sqrt(3)}) -- cycle;
+\fill[white] (2,0) ++(180:1) arc (180:0:1) -- (2,0) -- cycle;
+\fill[white] (3.5,{sqrt(3)/2}) ++(60:1) arc (60:240:1) -- (3.5,{sqrt(3)/2}) -- cycle;
+\fill[white] (3.5,{3*sqrt(3)/2}) ++(120:1) arc (120:300:1) -- (3.5,{3*sqrt(3)/2}) -- cycle;
+\fill[white] (2,{2*sqrt(3)}) ++(180:1) arc (180:360:1) -- (2,{2*sqrt(3)}) -- cycle;
+\fill[white] (0.5,{3*sqrt(3)/2}) ++(240:1) arc (240:420:1) -- (0.5,{3*sqrt(3)/2}) -- cycle;
+\fill[white] (0.5,{sqrt(3)/2}) ++(300:1) arc (300:480:1) -- (0.5,{sqrt(3)/2}) -- cycle;
+\draw (1,0) -- (3,0) -- (4,{sqrt(3)}) -- (3,{2*sqrt(3)}) -- (1,{2*sqrt(3)}) -- (0,{sqrt(3)}) -- cycle;
+\draw (2,0) ++(180:1) arc (180:0:1) -- (2,0) -- cycle;
+\draw (3.5,{sqrt(3)/2}) ++(60:1) arc (60:240:1) -- (3.5,{sqrt(3)/2}) -- cycle;
+\draw (3.5,{3*sqrt(3)/2}) ++(120:1) arc (120:300:1) -- (3.5,{3*sqrt(3)/2}) -- cycle;
+\draw (2,{2*sqrt(3)}) ++(180:1) arc (180:360:1) -- (2,{2*sqrt(3)}) -- cycle;
+\draw (0.5,{3*sqrt(3)/2}) ++(240:1) arc (240:420:1) -- (0.5,{3*sqrt(3)/2}) -- cycle;
+\draw (0.5,{sqrt(3)/2}) ++(300:1) arc (300:480:1) -- (0.5,{sqrt(3)/2}) -- cycle;
+\node[above right] at (3.5,{3*sqrt(3)/2}) {$2$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$6\sqrt{3}-3\pi$}{$\frac{9\sqrt{3}}{2} - 2\pi$}{$\frac{3\sqrt{3}}{2} - \frac{\pi}{3}$}{$3\sqrt{3} - \pi$}{$\frac{9\sqrt{3}}{2} - \pi$}
+\end{problem}

@@ -1,0 +1,24 @@
+% === Soal 12 | Topik: geometri | Sumber: AMC 12B 2025 | Tipe: mcq ===
+The windshield wiper on the driver's side of a large bus is depicted below.
+
+% \begin{tikzpicture}[scale=1.4]
+% \draw[line width=1.1pt] (0,0) -- (1.5,{3*sqrt(3)/2});
+% \draw[red,line width=2.1pt] (1.5,{3*sqrt(3)/2+1.75}) -- (1.5,{3*sqrt(3)/2-1.75});
+% \fill (0,0) circle (3.5pt);
+% \fill (1.5,{3*sqrt(3)/2}) circle (3.5pt);
+% \node at (0,0) [anchor=east] {$A$};
+% \node at (1.5,{3*sqrt(3)/2}) [anchor=west] {$B$};
+% \node at (1.5,{3*sqrt(3)/2+1.75}) [anchor=west] {$C$};
+% \node at (1.5,{3*sqrt(3)/2-1.75}) [anchor=west] {$D$};
+% \end{tikzpicture}
+
+Arm $\overline{AB}$ pivots back and forth around point $A$, sweeping out an arc of $60^{\circ}$, symmetric about the vertical line through $A$. The wiper blade $\overline{CD}$ is attached to $B$ at its midpoint and stays vertical as the arm moves. The arm is $3$ feet long, and the wiper blade is $3.5$ feet tall. What is the area of the windshield cleaned by the wiper, in square feet, to the nearest hundredth? (Assume that the windshield is a flat vertical surface.)
+(A) $9.68$
+(B) $10.14$
+(C) $10.50$
+(D) $11.32$
+(E) $12.00$
+% images: /uploads/diagrams/0bb43fbe31e91a84f481771fb96b155d.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 12](https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_12B_Problems/Problem_12)

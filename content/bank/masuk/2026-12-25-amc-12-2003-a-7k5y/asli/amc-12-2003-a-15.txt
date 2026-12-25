@@ -1,0 +1,20 @@
+% === Soal 15 | Topik: geometri | Sumber: AMC 12A 2003 | Tipe: mcq ===
+A semicircle of diameter $1$ sits at the top of a semicircle of diameter $2$, as shown. The shaded area inside the smaller semicircle and outside the larger semicircle is called a lune. Determine the area of this lune.
+
+% \begin{tikzpicture}[scale=3]
+% \fill[gray!30] (-0.5,{sqrt(3)/2}) arc (180:0:0.5) -- cycle;
+% \fill[white] (-1,0) arc (180:0:1) -- cycle;
+% \draw (1,0) arc (0:180:1);
+% \draw (-1,0) -- (1,0);
+% \draw (0.5,{sqrt(3)/2}) arc (0:180:0.5);
+% \draw (-0.5,{sqrt(3)/2}) -- (0.5,{sqrt(3)/2});
+% \end{tikzpicture}
+(A) $\frac{1}{6}\pi-\frac{\sqrt{3}}{4}$
+(B) $\frac{\sqrt{3}}{4}-\frac{1}{12}\pi$
+(C) $\frac{\sqrt{3}}{4}-\frac{1}{24}\pi$
+(D) $\frac{\sqrt{3}}{4}+\frac{1}{24}\pi$
+(E) $\frac{\sqrt{3}}{4}+\frac{1}{12}\pi$
+% images: /uploads/diagrams/3e8c0928ab108dcb6d9690d187efcf12.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 15](https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_12A_Problems/Problem_15)

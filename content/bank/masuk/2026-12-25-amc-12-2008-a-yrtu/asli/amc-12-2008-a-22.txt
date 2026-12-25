@@ -1,0 +1,22 @@
+% === Soal 22 | Topik: geometri | Sumber: AMC 12A 2008 | Tipe: mcq ===
+A round table has radius $4$. Six rectangular place mats are placed on the table. Each place mat has width $1$ and length $x$ as shown. They are positioned so that each mat has two corners on the edge of the table, these two corners being end points of the same side of length $x$. Further, the mats are positioned so that the inner corners each touch an inner corner of an adjacent mat. What is $x$?
+
+% \begin{tikzpicture}[scale=0.5,line width=0.8pt]
+%     \draw (0,0) circle (4);
+%     \foreach \r in {0,60,120,180,240,300} {
+%       \begin{scope}[rotate=\r]
+%         \draw (-2.687,-1.5513) rectangle (-3.687,1.5513);
+%       \end{scope}
+%     }
+%     \node at (-1.55,2.1) [right] {$x$};
+%     \node at (-0.5,3.8) [below] {$1$};
+%     \end{tikzpicture}
+(A) $2\sqrt{5}-\sqrt{3}$
+(B) $3$
+(C) $\frac{3\sqrt{7}-\sqrt{3}}{2}$
+(D) $2\sqrt{3}$
+(E) $\frac{5+2\sqrt{3}}{2}$
+% images: /uploads/diagrams/98a49fee0033ba983cca564d2329beaf.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 22](https://artofproblemsolving.com/wiki/index.php?title=2008_AMC_12A_Problems/Problem_22)

@@ -1,0 +1,57 @@
+% === Soal 19 | Topik: geometri | Sumber: AMC 12B 2012 | Tipe: mcq ===
+A unit cube has vertices $P_1,P_2,P_3,P_4,P_1',P_2',P_3',$ and $P_4'$. Vertices $P_2$, $P_3$, and $P_4$ are adjacent to $P_1$, and for $1\le i\le 4,$ vertices $P_i$ and $P_i'$ are opposite to each other. A regular octahedron has one vertex in each of the segments $P_1P_2$, $P_1P_3$, $P_1P_4$, $P_1'P_2'$, $P_1'P_3'$, and $P_1'P_4'$. What is the octahedron's side length?
+
+% \begin{tikzpicture}[x={(1cm,0cm)},y={(0.35cm,0.35cm)},z={(0cm,1cm)},scale=2]
+% \coordinate (P1) at (-1,-1,-1);
+% \coordinate (P2) at (-1,1,-1);
+% \coordinate (P3) at (-1,-1,1);
+% \coordinate (P4) at (1,-1,-1);
+% \coordinate (Q1) at (1,1,1);
+% \coordinate (Q2) at (1,-1,1);
+% \coordinate (Q3) at (1,1,-1);
+% \coordinate (Q4) at (-1,1,1);
+% \coordinate (T2) at (-1,0.5,-1);
+% \coordinate (T3) at (-1,-1,0.5);
+% \coordinate (T4) at (0.5,-1,-1);
+% \coordinate (S2) at (1,-0.5,1);
+% \coordinate (S3) at (1,1,-0.5);
+% \coordinate (S4) at (-0.5,1,1);
+% \draw[gray] (T2) -- (T3) -- (T4) -- cycle;
+% \draw[gray] (S2) -- (T3) -- (S4) -- cycle;
+% \draw[gray] (S2) -- (T4);
+% \draw[gray] (T2) -- (S4);
+% \draw[gray,densely dashed] (T4) -- (S3) -- (T2);
+% \draw[gray,densely dashed] (S4) -- (S3) -- (S2);
+% \draw (P1) -- (P2);
+% \draw (P1) -- (P3);
+% \draw (P1) -- (P4);
+% \draw (Q1) -- (Q2);
+% \draw (Q1) -- (Q3);
+% \draw (Q1) -- (Q4);
+% \draw (P4) -- (Q2);
+% \draw (P4) -- (Q3);
+% \draw (P2) -- (Q4);
+% \draw (P2) -- (Q3);
+% \draw (P3) -- (Q4);
+% \draw (P3) -- (Q2);
+% \foreach \p in {P1,P2,P3,P4,Q1,Q2,Q3,Q4,T2,T3,T4,S2,S3,S4} {
+%   \fill (\p) circle (1.2pt);
+% }
+% \node at (P1) [anchor=north east] {$P_1$};
+% \node at (P2) [anchor=north east] {$P_2$};
+% \node at (P3) [anchor=east] {$P_3$};
+% \node at (P4) [anchor=north west] {$P_4$};
+% \node at (Q1) [anchor=south west] {$P'_1$};
+% \node at (Q2) [anchor=north west] {$P'_2$};
+% \node at (Q3) [anchor=west] {$P'_3$};
+% \node at (Q4) [anchor=south] {$P'_4$};
+% \end{tikzpicture}
+(A) $\frac{3\sqrt{2}}{4}$
+(B) $\frac{7\sqrt{6}}{16}$
+(C) $\frac{\sqrt{5}}{2}$
+(D) $\frac{2\sqrt{3}}{3}$
+(E) $\frac{\sqrt{6}}{2}$
+% images: /uploads/diagrams/035aa7016f23cd8aef49b3fce43e8535.png
+% Kunci: A
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 19](https://artofproblemsolving.com/wiki/index.php?title=2012_AMC_12B_Problems/Problem_19)

@@ -1,0 +1,37 @@
+% === Soal 17 | Topik: geometri | Sumber: AMC 12B 2016 | Tipe: mcq ===
+In $\triangle ABC$ shown in the figure, $AB=7$, $BC=8$, $CA=9$, and $\overline{AH}$ is an altitude. Points $D$ and $E$ lie on sides $\overline{AC}$ and $\overline{AB}$, respectively, so that $\overline{BD}$ and $\overline{CE}$ are angle bisectors, intersecting $\overline{AH}$ at $Q$ and $P$, respectively. What is $PQ$?
+
+% \begin{tikzpicture}[scale=1.2]
+% \draw (0,0) -- ({33/7},{24*sqrt(5)/7}) -- (7,0) -- cycle;
+% \draw (0,0) -- ({45/7},{6*sqrt(5)/7});
+% \draw (7,0) -- ({11/5},{8*sqrt(5)/5});
+% \draw ({33/7},{24*sqrt(5)/7}) -- ({63/17},0);
+% \fill (0,0) circle (2pt);
+% \fill (7,0) circle (2pt);
+% \fill ({63/17},0) circle (2pt);
+% \fill ({33/7},{24*sqrt(5)/7}) circle (2pt);
+% \fill ({11/5},{8*sqrt(5)/5}) circle (3pt);
+% \fill ({45/7},{6*sqrt(5)/7}) circle (3pt);
+% \fill (5,{6*sqrt(5)/9}) circle (3pt);
+% \fill ({27/7},{18*sqrt(5)/35}) circle (3pt);
+% \node at (3.5,0) [anchor=north] {$7$};
+% \node at ({33/14},{12*sqrt(5)/7}) [anchor=east] {$9$};
+% \node at ({41/7},{12*sqrt(5)/7}) [anchor=west] {$8$};
+% \node at (0,0) [anchor=north east] {$A$};
+% \node at (7,0) [anchor=north west] {$B$};
+% \node at ({63/17},0) [anchor=south west] {$E$};
+% \node at ({33/7},{24*sqrt(5)/7}) [anchor=south] {$C$};
+% \node at ({11/5},{8*sqrt(5)/5}) [anchor=north east] {$D$};
+% \node at ({45/7},{6*sqrt(5)/7}) [anchor=east] {$H$};
+% \node at (5,{6*sqrt(5)/9}) [anchor=south east] {$Q$};
+% \node at ({27/7},{18*sqrt(5)/35}) [anchor=south east] {$P$};
+% \end{tikzpicture}
+(A) $1$
+(B) $\frac{5}{8}\sqrt{3}$
+(C) $\frac{4}{5}\sqrt{2}$
+(D) $\frac{8}{15}\sqrt{5}$
+(E) $\frac{6}{5}$
+% images: /uploads/diagrams/e2ce004cd54253a5dba3117f34b1ad8a.png
+% Kunci: D
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 17](https://artofproblemsolving.com/wiki/index.php?title=2016_AMC_12B_Problems/Problem_17)

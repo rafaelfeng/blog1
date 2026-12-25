@@ -1,0 +1,31 @@
+% === Soal 11 | Topik: geometri | Sumber: AMC 12A 2013 | Tipe: mcq ===
+Triangle $ABC$ is equilateral with $AB=1$. Points $E$ and $G$ are on $\overline{AC}$ and points $D$ and $F$ are on $\overline{AB}$ such that both $\overline{DE}$ and $\overline{FG}$ are parallel to $\overline{BC}$. Furthermore, triangle $ADE$ and trapezoids $DFGE$ and $FBCG$ all have the same perimeter. What is $DE+FG$?
+
+% \begin{tikzpicture}[scale=5]
+% \draw (0,0) -- (1,0) -- (0.5,{sqrt(3)/2}) -- cycle;
+% \draw (0.5,0) -- (0.25,{sqrt(3)/4});
+% \draw ({5/6},0) -- ({5/12},{5*sqrt(3)/12});
+% \fill (0,0) circle (2pt);
+% \fill (1,0) circle (2pt);
+% \fill (0.5,{sqrt(3)/2}) circle (2pt);
+% \fill (0.5,0) circle (2pt);
+% \fill (0.25,{sqrt(3)/4}) circle (2pt);
+% \fill ({5/6},0) circle (2pt);
+% \fill ({5/12},{5*sqrt(3)/12}) circle (2pt);
+% \node at (0,0) [below left] {$A$};
+% \node at (1,0) [below right] {$B$};
+% \node at (0.5,{sqrt(3)/2}) [above] {$C$};
+% \node at (0.5,0) [below] {$D$};
+% \node at (0.25,{sqrt(3)/4}) [above left] {$E$};
+% \node at ({5/6},0) [below] {$F$};
+% \node at ({5/12},{5*sqrt(3)/12}) [above left] {$G$};
+% \end{tikzpicture}
+(A) $1$
+(B) $\dfrac{3}{2}$
+(C) $\dfrac{21}{13}$
+(D) $\dfrac{13}{8}$
+(E) $\dfrac{5}{3}$
+% images: /uploads/diagrams/372c3bff8af6e7e0d46a0d3f29753cb3.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 11](https://artofproblemsolving.com/wiki/index.php?title=2013_AMC_12A_Problems/Problem_11)

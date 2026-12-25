@@ -1,0 +1,39 @@
+% ---
+% id: amc-12-2000-25
+% status: tinjau
+% sumber:
+%   label: AMC 12 2000/25
+%   kompetisi: AMC 12
+%   tahun: 2000
+%   nomor: '25'
+%   negara: Amerika Serikat
+%   bidang: ko
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_25
+%   atribusi: AMC 12 2000
+%   asal: masuk/2026-12-25-amc-12-2000-rtsr/AMC_12_2000.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: E
+% asli: content/bank/masuk/2026-12-25-amc-12-2000-rtsr/asli/amc-12-2000-25.txt
+% ---
+\begin{problem}
+Eight congruent equilateral triangles, each of a different color, are used to construct a regular octahedron. How many distinguishable ways are there to construct the octahedron? (Two colored octahedrons are distinguishable if neither can be rotated to look just like the other.)
+
+\begin{center}
+\begin{tikzpicture}[scale=1.4,line width=0.7pt]
+\coordinate (A) at (0,2);
+\coordinate (F) at (0,-2);
+\coordinate (B) at (1,0.5);
+\coordinate (C) at (1.8,-0.5);
+\coordinate (D) at (-1,-0.5);
+\coordinate (E) at (-1.8,0.5);
+\draw (A) -- (B) -- (E) -- cycle;
+\draw (A) -- (C) -- (D) -- cycle;
+\draw (F) -- (C) -- (B) -- cycle;
+\draw[dotted] (F) -- (D) -- (E) -- cycle;
+\end{tikzpicture}
+\end{center}
+
+\choices{$210$}{$560$}{$840$}{$1260$}{$1680$}
+\end{problem}

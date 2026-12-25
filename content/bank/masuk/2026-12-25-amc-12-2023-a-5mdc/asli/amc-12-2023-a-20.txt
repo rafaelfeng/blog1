@@ -1,0 +1,31 @@
+% === Soal 20 | Topik: aljabar | Sumber: AMC 12A 2023 | Tipe: mcq ===
+Rows 1, 2, 3, 4, and 5 of a triangular array of integers are shown below:
+
+% \begin{tikzpicture}[scale=1.4]
+% \node at (0,0) {$1$};
+% \node at (-0.5,{-2/3}) {$1$};
+% \node at (0.5,{-2/3}) {$1$};
+% \node at (-1,{-4/3}) {$1$};
+% \node at (0,{-4/3}) {$3$};
+% \node at (1,{-4/3}) {$1$};
+% \node at (-1.5,-2) {$1$};
+% \node at (-0.5,-2) {$5$};
+% \node at (0.5,-2) {$5$};
+% \node at (1.5,-2) {$1$};
+% \node at (-2,{-8/3}) {$1$};
+% \node at (-1,{-8/3}) {$7$};
+% \node at (0,{-8/3}) {$11$};
+% \node at (1,{-8/3}) {$7$};
+% \node at (2,{-8/3}) {$1$};
+% \end{tikzpicture}
+
+Each row after the first row is formed by placing a 1 at each end of the row, and each interior entry is 1 greater than the sum of the two numbers diagonally above it in the previous row. What is the units digit of the sum of the 2023 numbers in the 2023rd row?
+(A) $1$
+(B) $3$
+(C) $5$
+(D) $7$
+(E) $9$
+% images: /uploads/diagrams/d70eb268e20f2106b039ae16b472f4f6.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 20](https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_12A_Problems/Problem_20)

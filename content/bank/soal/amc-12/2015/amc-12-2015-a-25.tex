@@ -1,0 +1,60 @@
+% ---
+% id: amc-12-2015-a-25
+% status: tinjau
+% sumber:
+%   label: AMC 12 2015 A/25
+%   kompetisi: AMC 12
+%   tahun: 2015
+%   babak: A
+%   nomor: '25'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2015_AMC_12A_Problems/Problem_25
+%   atribusi: AMC 12 2015 A
+%   asal: masuk/2026-12-25-amc-12-2015-a-sr58/AMC_12A_2015.txt
+%   ditambahkan: '2026-12-25'
+% klasifikasi:
+%   bahasa: en
+% jawaban: D
+% asli: content/bank/masuk/2026-12-25-amc-12-2015-a-sr58/asli/amc-12-2015-a-25.txt
+% ---
+\begin{problem}
+A collection of circles in the upper half-plane, all tangent to the $x$-axis, is constructed in layers as follows. Layer $L_0$ consists of two circles of radii $70^2$ and $73^2$ that are externally tangent. For $k\ge1$, the circles in $\bigcup_{j=0}^{k-1}L_j$ are ordered according to their points of tangency with the $x$-axis. For every pair of consecutive circles in this order, a new circle is constructed externally tangent to each of the two circles in the pair. Layer $L_k$ consists of the $2^{k-1}$ circles constructed in this way. Let $S=\bigcup_{j=0}^{6}L_j$, and for every circle $C$ denote by $r(C)$ its radius. What is
+\[\sum_{C\in S} \frac{1}{\sqrt{r(C)}}?\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.09,line width=0.7pt]
+\expandafter\xdef\csname cx0\endcsname{0}
+\expandafter\xdef\csname cy0\endcsname{53.29}
+\expandafter\xdef\csname cx64\endcsname{102.2}
+\expandafter\xdef\csname cy64\endcsname{49}
+\foreach \skip in {32,16,8,4,2,1} {
+ \pgfmathtruncatemacro{\kmax}{64-\skip}
+ \foreach \t in {0,...,31} {
+ \pgfmathtruncatemacro{\k}{\skip*(2*\t+1)}
+ \ifnum\k>\kmax\relax\else
+ \pgfmathtruncatemacro{\ka}{\k-\skip}
+ \pgfmathtruncatemacro{\kb}{\k+\skip}
+ \pgfmathsetmacro{\xone}{\csname cx\ka\endcsname}
+ \pgfmathsetmacro{\yone}{\csname cy\ka\endcsname}
+ \pgfmathsetmacro{\ytwo}{\csname cy\kb\endcsname}
+ \pgfmathsetmacro{\rn}{\yone*\ytwo/((sqrt(\yone)+sqrt(\ytwo))^2)}
+ \pgfmathsetmacro{\shiftx}{\xone+sqrt(4*\yone*\rn)}
+ \expandafter\xdef\csname cx\k\endcsname{\shiftx}
+ \expandafter\xdef\csname cy\k\endcsname{\rn}
+ \fi
+ }
+}
+\fill[gray!25] (-9.1,53.29) -- (-9.254,0.81) arc (260:360:53.29) -- cycle;
+\fill[gray!25] (110.9,53.25) -- (53.39,53.27) arc (175:280:49) -- cycle;
+\draw (-9.254,0.81) arc (260:360:53.29);
+\draw (53.39,53.27) arc (175:280:49);
+\draw (-9.3,0) -- (110.79,0);
+\foreach \i in {1,...,63} {
+ \filldraw[fill=gray!25,draw=black] ({\csname cx\i\endcsname},{\csname cy\i\endcsname}) circle ({\csname cy\i\endcsname});
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{286}{35}$}{$\frac{583}{70}$}{$\frac{715}{73}$}{$\frac{143}{14}$}{$\frac{1573}{146}$}
+\end{problem}

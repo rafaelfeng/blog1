@@ -1,0 +1,24 @@
+% === Soal 17 | Topik: geometri | Sumber: AMC 12A 2006 | Tipe: mcq ===
+Square $ABCD$ has side length $s$, a circle centered at $E$ has radius $r$, and $r$ and $s$ are both rational. The circle passes through $D$, and $D$ lies on $\overline{BE}$. Point $F$ lies on the circle, on the same side of $\overline{BE}$ as $A$. Segment $AF$ is tangent to the circle, and $AF=\sqrt{9+5\sqrt{2}}$. What is $r/s$?
+
+% \begin{tikzpicture}[scale=0.6,line width=0.8pt]
+% \draw (0,0)--(3,0)--(3,3)--(0,3)--cycle;
+% \draw (4.1785,4.1785) circle (1.6667);
+% \draw (0,3)--(3.1450,5.4860);
+% \fill (0,3) circle (2pt) (0,0) circle (2pt) (3,0) circle (2pt) (3,3) circle (2pt) (4.1785,4.1785) circle (2pt) (3.1450,5.4860) circle (2pt);
+% \node[above left] at (0,3) {$A$};
+% \node[below left] at (0,0) {$B$};
+% \node[below right] at (3,0) {$C$};
+% \node[below left] at (3,3) {$D$};
+% \node[right] at (4.1785,4.1785) {$E$};
+% \node[above left] at (3.1450,5.4860) {$F$};
+% \end{tikzpicture}
+(A) $\frac{1}{2}$
+(B) $\frac{5}{9}$
+(C) $\frac{3}{5}$
+(D) $\frac{5}{3}$
+(E) $\frac{9}{5}$
+% images: /uploads/diagrams/979934eb4754a60605a70b59e181f641.png
+% Kunci: B
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 17](https://artofproblemsolving.com/wiki/index.php?title=2006_AMC_12A_Problems/Problem_17)

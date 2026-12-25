@@ -1,0 +1,51 @@
+% === Soal 18 | Topik: kombinatorika | Sumber: AMC 12B 2022 | Tipe: mcq ===
+Each square in a $5 \times 5$ grid is either filled or empty, and has up to eight adjacent neighboring squares, where neighboring squares share either a side or a corner. The grid is transformed by the following rules:
+
+\begin{itemize}
+\item Any filled square with two or three filled neighbors remains filled.
+\item Any empty square with exactly three filled neighbors becomes a filled square.
+\item All other squares remain empty or become empty.
+\end{itemize}
+
+A sample transformation is shown in the figure below.
+
+% \begin{tikzpicture}[scale=0.6]
+% \fill[gray!50] (1,1) rectangle (2,2);
+% \fill[gray!50] (2,1) rectangle (3,2);
+% \fill[gray!50] (3,1) rectangle (4,2);
+% \fill[gray!50] (1,3) rectangle (2,4);
+% \draw (0,0) grid (5,5);
+% \node at (2.5,-1) {Initial};
+% \draw[->,>=stealth] (6,2.5) -- (8,2.5);
+% \fill[gray!50] (10,2) rectangle (11,3);
+% \fill[gray!50] (11,1) rectangle (12,2);
+% \fill[gray!50] (11,0) rectangle (12,1);
+% \draw (9,0) grid (14,5);
+% \node at (11.5,-1) {Transformed};
+% \end{tikzpicture}
+
+Suppose the $5 \times 5$ grid has a border of empty squares surrounding a $3 \times 3$ subgrid. How many initial configurations will lead to a transformed grid consisting of a single filled square in the center after a single transformation? (Rotations and reflections of the same configuration are considered different.)
+
+% \begin{tikzpicture}[scale=0.6]
+% \foreach \i in {1,2,3} {
+%   \foreach \j in {1,2,3} {
+%     \node at ({\i+0.5},{\j+0.5}) {?};
+%   }
+% }
+% \draw (0,0) grid (5,5);
+% \node at (2.5,-1) {Initial};
+% \draw[->,>=stealth] (6,2.5) -- (8,2.5);
+% \fill[gray!50] (11,2) rectangle (12,3);
+% \draw (9,0) grid (14,5);
+% \node at (11.5,-1) {Transformed};
+% \end{tikzpicture}
+(A) $14$
+(B) $18$
+(C) $22$
+(D) $26$
+(E) $30$
+% images: /uploads/diagrams/736a2719cf8afd431ce444279874230e.png
+% images: /uploads/diagrams/f0ef6a36774fb0f3b5c7e4aa2a330072.png
+% Kunci: C
+% --- solution ---
+Pembahasan lengkap: [AoPS Problem 18](https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_12B_Problems/Problem_18)
