@@ -1,0 +1,68 @@
+% ---
+% id: amc-8-2001-23
+% status: tinjau
+% sumber:
+%   label: AMC 8 2001/23
+%   kompetisi: AMC 8
+%   tahun: 2001
+%   nomor: '23'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_8_Problems/Problem_23
+%   atribusi: AMC 8 2001
+%   asal: Archive 3.zip (AMC_8_2001.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: D
+% ---
+\begin{problem}
+Titik $R$, $S$, dan $T$ adalah titik-titik sudut sebuah segitiga sama sisi, dan titik $X$, $Y$, dan $Z$ adalah titik-titik tengah sisi-sisinya. Berapa banyak segitiga takkongruen yang dapat digambar dengan menggunakan sebarang tiga dari keenam titik tersebut sebagai titik-titik sudut?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (S) at (2,{2*sqrt(3)});
+\coordinate (R) at (0,0);
+\coordinate (T) at (4,0);
+\coordinate (X) at (2,0);
+\coordinate (Y) at (1,{sqrt(3)});
+\coordinate (Z) at (3,{sqrt(3)});
+\foreach \p in {S,R,T,X,Y,Z} {
+\fill (\p) circle (2.5pt);
+}
+\node[above] at (S) {$S$};
+\node[below left] at (R) {$R$};
+\node[below right] at (T) {$T$};
+\node[below] at (X) {$X$};
+\node[above left] at (Y) {$Y$};
+\node[above right] at (Z) {$Z$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$1$}{$2$}{$3$}{$4$}{$20$}
+\end{problem}
+
+\begin{problem-en}
+Points $R$, $S$ and $T$ are vertices of an equilateral triangle, and points $X$, $Y$ and $Z$ are midpoints of its sides. How many noncongruent triangles can be
+drawn using any three of these six points as vertices?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (S) at (2,{2*sqrt(3)});
+\coordinate (R) at (0,0);
+\coordinate (T) at (4,0);
+\coordinate (X) at (2,0);
+\coordinate (Y) at (1,{sqrt(3)});
+\coordinate (Z) at (3,{sqrt(3)});
+\foreach \p in {S,R,T,X,Y,Z} {
+\fill (\p) circle (2.5pt);
+}
+\node[above] at (S) {$S$};
+\node[below left] at (R) {$R$};
+\node[below right] at (T) {$T$};
+\node[below] at (X) {$X$};
+\node[above left] at (Y) {$Y$};
+\node[above right] at (Z) {$Z$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$1$}{$2$}{$3$}{$4$}{$20$}
+\end{problem-en}

@@ -1,0 +1,93 @@
+% ---
+% id: amc-8-1999-4
+% status: tinjau
+% sumber:
+%   label: AMC 8 1999/4
+%   kompetisi: AMC 8
+%   tahun: 1999
+%   nomor: '4'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1999_AMC_8_Problems/Problem_4
+%   atribusi: AMC 8 1999
+%   asal: Archive 3.zip (AMC_8_1999.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: A
+% ---
+\begin{problem}
+Diagram menunjukkan mil yang ditempuh oleh pesepeda Alberto dan Bjorn. Setelah empat jam, kira-kira berapa mil lebih banyak yang telah ditempuh Alberto daripada Bjorn?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.4,line width=0.8pt]
+\foreach \x in {0,4,...,20} \foreach \y in {0,3,...,15} \fill (\x,\y) circle (5pt);
+\draw (0,0) rectangle (20,15);
+\draw (0,0) -- (16,12);
+\draw (0,0) -- (16,9);
+\node[rotate=30,anchor=north west] at (12,6.75) {Bjorn};
+\node[rotate=37,anchor=south east] at (11,8.25) {Alberto};
+\node[anchor=north] at (0,0) {$0$};
+\node[anchor=north] at (4,0) {$1$};
+\node[anchor=north] at (8,0) {$2$};
+\node[anchor=north] at (12,0) {$3$};
+\node[anchor=north] at (16,0) {$4$};
+\node[anchor=north] at (20,0) {$5$};
+\node[anchor=east] at (0,0) {$0$};
+\node[anchor=east] at (0,3) {$15$};
+\node[anchor=east] at (0,6) {$30$};
+\node[anchor=east] at (0,9) {$45$};
+\node[anchor=east] at (0,12) {$60$};
+\node[anchor=east] at (0,15) {$75$};
+\node[anchor=north] at (6,-2) {H};
+\node[anchor=north] at (8,-2) {O};
+\node[anchor=north] at (10,-2) {U};
+\node[anchor=north] at (12,-2) {R};
+\node[anchor=north] at (14,-2) {S};
+\node[anchor=south] at (-4,11) {M};
+\node[anchor=south] at (-4,9) {I};
+\node[anchor=south] at (-4,7) {L};
+\node[anchor=south] at (-4,5) {E};
+\node[anchor=south] at (-4,3) {S};
+\end{tikzpicture}
+\end{center}
+
+\choices{$15$}{$20$}{$25$}{$30$}{$35$}
+\end{problem}
+
+\begin{problem-en}
+The diagram shows the miles traveled by bikers Alberto and Bjorn. After four hours, about how many more miles has Alberto biked than Bjorn?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.4,line width=0.8pt]
+\foreach \x in {0,4,...,20} \foreach \y in {0,3,...,15} \fill (\x,\y) circle (5pt);
+\draw (0,0) rectangle (20,15);
+\draw (0,0) -- (16,12);
+\draw (0,0) -- (16,9);
+\node[rotate=30,anchor=north west] at (12,6.75) {Bjorn};
+\node[rotate=37,anchor=south east] at (11,8.25) {Alberto};
+\node[anchor=north] at (0,0) {$0$};
+\node[anchor=north] at (4,0) {$1$};
+\node[anchor=north] at (8,0) {$2$};
+\node[anchor=north] at (12,0) {$3$};
+\node[anchor=north] at (16,0) {$4$};
+\node[anchor=north] at (20,0) {$5$};
+\node[anchor=east] at (0,0) {$0$};
+\node[anchor=east] at (0,3) {$15$};
+\node[anchor=east] at (0,6) {$30$};
+\node[anchor=east] at (0,9) {$45$};
+\node[anchor=east] at (0,12) {$60$};
+\node[anchor=east] at (0,15) {$75$};
+\node[anchor=north] at (6,-2) {H};
+\node[anchor=north] at (8,-2) {O};
+\node[anchor=north] at (10,-2) {U};
+\node[anchor=north] at (12,-2) {R};
+\node[anchor=north] at (14,-2) {S};
+\node[anchor=south] at (-4,11) {M};
+\node[anchor=south] at (-4,9) {I};
+\node[anchor=south] at (-4,7) {L};
+\node[anchor=south] at (-4,5) {E};
+\node[anchor=south] at (-4,3) {S};
+\end{tikzpicture}
+\end{center}
+
+\choices{$15$}{$20$}{$25$}{$30$}{$35$}
+\end{problem-en}

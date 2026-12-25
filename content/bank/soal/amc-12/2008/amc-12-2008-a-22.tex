@@ -13,15 +13,39 @@
 %   atribusi: AMC 12 2008 A
 %   asal: masuk/2026-12-25-amc-12-2008-a-yrtu/AMC_12A_2008.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: C
-% periksa:
-%   - gambar
 % asli: content/bank/masuk/2026-12-25-amc-12-2008-a-yrtu/asli/amc-12-2008-a-22.txt
 % ---
 \begin{problem}
-A round table has radius $4$. Six rectangular place mats are placed on the table. Each place mat has width $1$ and length $x$ as shown. They are positioned so that each mat has two corners on the edge of the table, these two corners being end points of the same side of length $x$. Further, the mats are positioned so that the inner corners each touch an inner corner of an adjacent mat. What is $x$?
+Sebuah meja bundar berjari-jari $4$. Enam taplak persegipanjang diletakkan di atas meja. Setiap taplak lebarnya $1$ dan panjangnya $x$ seperti ditunjukkan. Taplak-taplak diposisikan sehingga setiap taplak memiliki dua sudut pada tepi meja, yang keduanya merupakan titik-titik ujung sisi yang sama yang panjangnya $x$. Selain itu, taplak-taplak diposisikan sehingga sudut-sudut dalamnya masing-masing menyentuh sudut dalam taplak bertetangga. Berapakah $x$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7,line width=0.8pt]
+\draw (0,0) circle (4);
+\foreach \a in {0,60,120,180,240,300} {
+ \draw[rotate=\a] (-2.687,-1.5513) rectangle (-3.687,1.5513);
+}
+\node[right] at (-1.55,2.1) {$x$};
+\node[below] at (-0.5,3.8) {$1$};
+\end{tikzpicture}
+\end{center}
 
 \choices{$2\sqrt{5}-\sqrt{3}$}{$3$}{$\frac{3\sqrt{7}-\sqrt{3}}{2}$}{$2\sqrt{3}$}{$\frac{5+2\sqrt{3}}{2}$}
 \end{problem}
+
+\begin{problem-en}
+A round table has radius $4$. Six rectangular place mats are placed on the table. Each place mat has width $1$ and length $x$ as shown. They are positioned so that each mat has two corners on the edge of the table, these two corners being end points of the same side of length $x$. Further, the mats are positioned so that the inner corners each touch an inner corner of an adjacent mat. What is $x$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7,line width=0.8pt]
+\draw (0,0) circle (4);
+\foreach \a in {0,60,120,180,240,300} {
+ \draw[rotate=\a] (-2.687,-1.5513) rectangle (-3.687,1.5513);
+}
+\node[right] at (-1.55,2.1) {$x$};
+\node[below] at (-0.5,3.8) {$1$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$2\sqrt{5}-\sqrt{3}$}{$3$}{$\frac{3\sqrt{7}-\sqrt{3}}{2}$}{$2\sqrt{3}$}{$\frac{5+2\sqrt{3}}{2}$}
+\end{problem-en}

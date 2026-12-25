@@ -45,3 +45,34 @@ Diagonal $DB$ dari persegi panjang $ABCD$ dibagi menjadi tiga ruas yang panjangn
 
 \choices{$4.1$}{$4.2$}{$4.3$}{$4.4$}{$4.5$}
 \end{problem}
+
+\begin{problem-en}
+Diagonal $DB$ of rectangle $ABCD$ is divided into three segments of length $1$ by parallel lines $L$ and $L'$ that pass through $A$ and $C$ and are perpendicular to $DB$. The area of $ABCD$, rounded to the one decimal place, is
+
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\coordinate (D) at (0,0); \coordinate (A) at (0,{sqrt(3)}); \coordinate (B) at ({sqrt(6)},{sqrt(3)}); \coordinate (C) at ({sqrt(6)},0);
+\coordinate (F) at ({sqrt(6)/3},{sqrt(3)/3}); \coordinate (E) at ({2*sqrt(6)/3},{2*sqrt(3)/3});
+\coordinate (N1) at (-0.099,3.604);
+\draw[line width=0.7pt] (B)--(C)--(D)--(A)--(B)--(D);
+\begin{scope}
+\clip (-0.283,-0.283) rectangle (2.732,2.015);
+\draw[line width=0.7pt] (-0.9155,3.0269)--(2.5485,-1.8721);
+\draw[line width=0.7pt] (-0.099,3.604)--(3.365,-1.295);
+\end{scope}
+\tkzMarkRightAngle(A,F,B)
+\tkzMarkRightAngle(N1,E,B)
+\node at (A) [above right] {A};
+\node at (B) [above right] {B};
+\node at (C) [right] {C};
+\node at (D) [left] {D};
+\node at (1.2247,0) [below left] {$L$};
+\node at (C) [below left] {$L^\prime$};
+\node at (0.4082,0.2887) [above left] {1};
+\node at (1.2247,0.866) [below right] {1};
+\node at (2.0408,1.4434) [below right] {1};
+\end{tikzpicture}
+\end{center}
+
+\choices{$4.1$}{$4.2$}{$4.3$}{$4.4$}{$4.5$}
+\end{problem-en}

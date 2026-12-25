@@ -32,3 +32,21 @@ dari nonagon beraturan (lihat gambar di samping), maka
 
 \choices{$d=a+b$}{$d^2=a^2+b^2$}{$d^2=a^2+ab+b^2$}{$b=\frac{a+d}{2}$}{$b^2=ad$}
 \end{problem}
+
+\begin{problem-en}
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\foreach \k in {0,...,8} { \draw ({2*cos(90+40*\k)},{2*sin(90+40*\k)})--({2*cos(90+40*\k+40)},{2*sin(90+40*\k+40)}); }
+\draw ({2*cos(90)},{2*sin(90)})--({2*cos(170)},{2*sin(170)});
+\draw ({2*cos(90)},{2*sin(90)})--({2*cos(250)},{2*sin(250)});
+\node[above left] at (-0.73,2.0) {$a$};
+\node[above left] at (-1.18,1.4) {$b$};
+\node[left] at (-0.55,0.15) {$d$};
+\end{tikzpicture}
+\end{center}
+
+If $a,b$, and $d$ are the lengths of a side, a shortest diagonal and a longest diagonal, respectively,
+of a regular nonagon (see adjoining figure), then
+
+\choices{$d=a+b$}{$d^2=a^2+b^2$}{$d^2=a^2+ab+b^2$}{$b=\frac{a+d}{2}$}{$b^2=ad$}
+\end{problem-en}

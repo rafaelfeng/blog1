@@ -13,13 +13,11 @@
 %   atribusi: SMO Junior Round 1 2013 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2013-smp-round-1-l4o7/SMO_2013_Junior_Section_(First_Round).txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: D
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2013-smp-round-1-l4o7/asli/smo-junior-round-1-2013-smp-round-1-9.txt
 % ---
 \begin{problem}
-$ABCD$ is a rectangle whose diagonals intersect at point $O$. $E$ is a point on $AB$ such that $CE$ bisects $\angle BCD$. If $\angle ACE = 15^{\circ}$, find $\angle BOE$.
+$ABCD$ adalah persegi panjang yang diagonal-diagonalnya berpotongan di titik $O$. $E$ adalah titik pada $AB$ sedemikian sehingga $CE$ membagi dua sama besar $\angle BCD$. Jika $\angle ACE = 15^{\circ}$, tentukan $\angle BOE$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -47,3 +45,33 @@ $ABCD$ is a rectangle whose diagonals intersect at point $O$. $E$ is a point on 
 
 \choices{$60^{\circ}$}{$65^{\circ}$}{$70^{\circ}$}{$75^{\circ}$}{$80^{\circ}$}
 \end{problem}
+
+\begin{problem-en}
+$ABCD$ is a rectangle whose diagonals intersect at point $O$. $E$ is a point on $AB$ such that $CE$ bisects $\angle BCD$. If $\angle ACE = 15^{\circ}$, find $\angle BOE$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (B) at (0,0);
+\coordinate (E) at (2.1,0);
+\coordinate (A) at (4.5,0);
+\coordinate (C) at (0,3);
+\coordinate (D) at (4.5,3);
+\coordinate (O) at (2.25,1.5);
+\draw (B) -- (A) -- (D) -- (C) -- cycle;
+\draw (C) -- (A);
+\draw (B) -- (D);
+\draw (C) -- (E);
+\draw (O) -- (E);
+\fill (O) circle (1.5pt);
+\fill (E) circle (1.5pt);
+\node[below left] at (B) {$B$};
+\node[below] at (E) {$E$};
+\node[below right] at (A) {$A$};
+\node[above left] at (C) {$C$};
+\node[above right] at (D) {$D$};
+\node[above] at (O) {$O$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$60^{\circ}$}{$65^{\circ}$}{$70^{\circ}$}{$75^{\circ}$}{$80^{\circ}$}
+\end{problem-en}

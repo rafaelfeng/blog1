@@ -39,3 +39,28 @@ Misalkan $n$ adalah banyaknya derajat dalam busur $MTN$. Maka $n$, untuk semua p
 
 \choices{$\text{berubah dari }30^{\circ}\text{ hingga }90^{\circ}$}{$\text{berubah dari }30^{\circ}\text{ hingga }60^{\circ}$}{$\text{berubah dari }60^{\circ}\text{ hingga }90^{\circ}$}{$\text{tetap sebesar }30^{\circ}$}{$\text{tetap sebesar }60^{\circ}$}
 \end{problem}
+
+\begin{problem-en}
+In this figure the radius of the circle is equal to the altitude of the equilateral triangle $ABC$.
+The circle is made to roll along the side $AB$, remaining tangent to it at a variable point $T$
+and intersecting lines $AC$ and $BC$ in variable points $M$ and $N$, respectively.
+Let $n$ be the number of degrees in arc $MTN$. Then $n$, for all permissible positions of the circle:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (2,{2*sqrt(3)});
+\coordinate (T) at (2,0); \coordinate (M) at (0.268,0.464); \coordinate (N) at (3.732,0.464);
+\draw (A)--(B)--(C)--cycle;
+\draw (C) circle ({2*sqrt(3)});
+\fill (M) circle (1.5pt); \fill (N) circle (1.5pt); \fill (T) circle (1.5pt);
+\node at (A) [below left] {$A$};
+\node at (B) [below right] {$B$};
+\node at (C) [above] {$C$};
+\node at (M) [left] {$M$};
+\node at (N) [right] {$N$};
+\node at (T) [below] {$T$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\text{varies from }30^{\circ}\text{ to }90^{\circ}$}{$\text{varies from }30^{\circ}\text{ to }60^{\circ}$}{$\text{varies from }60^{\circ}\text{ to }90^{\circ}$}{$\text{remains constant at }30^{\circ}$}{$\text{remains constant at }60^{\circ}$}
+\end{problem-en}

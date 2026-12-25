@@ -33,3 +33,22 @@ Ada
 
 \choices{tepat 2 segitiga semacam itu}{tepat 3 segitiga semacam itu}{tepat 7 segitiga semacam itu}{tepat 15 segitiga semacam itu}{lebih dari 15 segitiga semacam itu}
 \end{problem}
+
+\begin{problem-en}
+\begin{center}
+\begin{tikzpicture}[scale=3]
+\draw[line width=0.75pt,->,>=stealth] (0,0)--(1,1.732);
+\draw[line width=0.75pt,->,>=stealth] (0,0)--(1,-1.732);
+\draw[line width=0.75pt,dashed] (0,0)--(1,0);
+\fill (1,0) circle (1pt);
+\node[right] at (1,0) {P};
+\end{tikzpicture}
+\end{center}
+
+Let $S$ be the set of points on the rays forming the sides of a $120^{\circ}$ angle, and let $P$ be a fixed point inside the angle
+on the angle bisector. Consider all distinct equilateral triangles $PQR$ with $Q$ and $R$ in $S$.
+(Points $Q$ and $R$ may be on the same ray, and switching the names of $Q$ and $R$ does not create a distinct triangle.)
+There are
+
+\choices{exactly 2 such triangles}{exactly 3 such triangles}{exactly 7 such triangles}{exactly 15 such triangles}{more than 15 such triangles}
+\end{problem-en}

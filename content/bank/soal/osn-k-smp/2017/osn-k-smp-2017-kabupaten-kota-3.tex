@@ -1,0 +1,47 @@
+% ---
+% id: osn-k-smp-2017-kabupaten-kota-3
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2017 Kabupaten/Kota/3
+%   kompetisi: OSN-K SMP
+%   tahun: 2017
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '3'
+%   negara: Indonesia
+%   atribusi: OSN-K SMP 2017
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2017.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Grafik berikut mengilustrasikan lomba lari 100 m yang diikuti oleh tiga orang siswa A, B, dan C.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+ \draw[->] (0,0) -- (19.5,0);
+ \node at (9.5,-1.5) {Waktu (detik)};
+ \draw[->] (0,0) -- (0,11);
+ \node[rotate=90] at (-2,5.5) {Jarak (meter)};
+ \foreach \x in {0,2,4,6,8,10,12,14,16,18} {
+ \draw (\x,0.1) -- (\x,-0.1);
+ \node[below] at (\x,-0.2) {\x};
+ }
+ \foreach \y/\lbl in {1/10,2/20,4/40,5/50,6/60,8/80,10/100} {
+ \draw (0.1,\y) -- (-0.1,\y);
+ \node[left] at (-0.2,\y) {\lbl};
+ }
+ \draw[dashed] (0,10) -- (18.5,10);
+ \draw[thick,->] (0,0) -- (6,8) -- (19,8);
+ \node[right] at (19,8) {$A$};
+ \draw[thick,->] (0,0) -- (10,6) -- (17.8,9.8);
+ \node[right] at (18.5,10) {$B$};
+ \draw[thick,->] (0,0) -- (10,4) -- (16,9.8);
+ \node[above] at (16,10.1) {$C$};
+\end{tikzpicture}
+\end{center}
+
+Berdasarkan grafik tersebut, pernyataan yang benar adalah....
+
+\choices{Pelari C selalu berlari paling depan}{Pelari B disusul oleh C sebelum garis finis.}{Pelari A paling cepat berlari sampai ke garis finis}{Pelari B memenangi lomba karena berlari dengan kecepatan konstan}
+\end{problem}

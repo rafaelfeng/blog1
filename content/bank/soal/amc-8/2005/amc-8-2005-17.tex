@@ -1,0 +1,79 @@
+% ---
+% id: amc-8-2005-17
+% status: tinjau
+% sumber:
+%   label: AMC 8 2005/17
+%   kompetisi: AMC 8
+%   tahun: 2005
+%   nomor: '17'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_8_Problems/Problem_17
+%   atribusi: AMC 8 2005
+%   asal: Archive 3.zip (AMC_8_2005.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: E
+% ---
+\begin{problem}
+Hasil lari latihan sebuah tim lintas alam digrafikkan di bawah. Siswa manakah yang memiliki kecepatan rata-rata terbesar?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\foreach \i in {1,...,7} {
+\draw[thin] (\i,0)--(\i,6);
+}
+\foreach \i in {1,...,5} {
+\draw[thin] (0,\i)--(8,\i);
+}
+\draw[line width=1pt] (-0.5,0)--(8,0);
+\draw[line width=1pt] (0,-0.5)--(0,6);
+\node[below left] at (0,0) {$O$};
+\node[rotate=90] at (-0.6,3) {\small distance};
+\node[below] at (4,0) {\small time};
+\fill (1.25,4.5) circle (2.5pt);
+\node[above] at (1.25,4.8) {\small Evelyn};
+\fill (2.5,2.2) circle (2.5pt);
+\node[below] at (2.5,2.2) {\small Briana};
+\fill (4.25,5.2) circle (2.5pt);
+\node[below right] at (4.25,5.2) {\small Carla};
+\fill (5.6,2.8) circle (2.5pt);
+\node[above] at (5.6,2.8) {\small Debra};
+\fill (6.8,1.4) circle (2.5pt);
+\node[right] at (6.8,1.4) {\small Angela};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\text{Angela}$}{$\text{Briana}$}{$\text{Carla}$}{$\text{Debra}$}{$\text{Evelyn}$}
+\end{problem}
+
+\begin{problem-en}
+The results of a cross-country team's training run are graphed below. Which student has the greatest average speed?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\foreach \i in {1,...,7} {
+\draw[thin] (\i,0)--(\i,6);
+}
+\foreach \i in {1,...,5} {
+\draw[thin] (0,\i)--(8,\i);
+}
+\draw[line width=1pt] (-0.5,0)--(8,0);
+\draw[line width=1pt] (0,-0.5)--(0,6);
+\node[below left] at (0,0) {$O$};
+\node[rotate=90] at (-0.6,3) {\small distance};
+\node[below] at (4,0) {\small time};
+\fill (1.25,4.5) circle (2.5pt);
+\node[above] at (1.25,4.8) {\small Evelyn};
+\fill (2.5,2.2) circle (2.5pt);
+\node[below] at (2.5,2.2) {\small Briana};
+\fill (4.25,5.2) circle (2.5pt);
+\node[below right] at (4.25,5.2) {\small Carla};
+\fill (5.6,2.8) circle (2.5pt);
+\node[above] at (5.6,2.8) {\small Debra};
+\fill (6.8,1.4) circle (2.5pt);
+\node[right] at (6.8,1.4) {\small Angela};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\text{Angela}$}{$\text{Briana}$}{$\text{Carla}$}{$\text{Debra}$}{$\text{Evelyn}$}
+\end{problem-en}

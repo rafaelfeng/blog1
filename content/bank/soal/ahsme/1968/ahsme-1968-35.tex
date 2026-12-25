@@ -46,3 +46,35 @@ Pada gambar ini pusat lingkarannya adalah $O$, jari-jarinya adalah $a$ inci, tal
 
 \choices{$0$}{$1$}{$\sqrt{2}$}{$\frac{1}{\sqrt{2}}+\frac{1}{2}$}{$\frac{1}{\sqrt{2}}+1$}
 \end{problem}
+
+\begin{problem-en}
+In this diagram the center of the circle is $O$, the radius is $a$ inches, chord $EF$ is parallel to chord $CD$. $O$,$G$,$H$,$J$ are collinear, and $G$ is the midpoint of $CD$. Let $K$ (sq. in.) represent the area of trapezoid $CDFE$ and let $R$ (sq. in.) represent the area of rectangle $ELMF.$ Then, as $CD$ and $EF$ are translated upward so that $OG$ increases toward the value $a$, while $JH$ always equals $HG$, the ratio $K:R$ becomes arbitrarily close to:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\coordinate (O) at (0,0); \coordinate (J) at (0,4);
+\coordinate (C) at (-3.873,1); \coordinate (D) at (3.873,1); \coordinate (G) at (0,1);
+\coordinate (E) at (-3.1225,2.5); \coordinate (F) at (3.1225,2.5); \coordinate (H) at (0,2.5);
+\coordinate (L) at (-3.1225,1); \coordinate (M) at (3.1225,1);
+\draw (4,0) arc (0:180:4);
+\draw (-4,0)--(4,0);
+\draw (O)--(J);
+\draw (C)--(D);
+\draw (E)--(F);
+\draw (E)--(L); \draw (F)--(M);
+\node at (O) [below] {$O$};
+\node at (2,0) [below] {$a$};
+\node at (C) [left] {$C$};
+\node at (D) [right] {$D$};
+\node at (G) [below right] {$G$};
+\node at (E) [left] {$E$};
+\node at (F) [right] {$F$};
+\node at (H) [below right] {$H$};
+\node at (L) [below] {$L$};
+\node at (M) [below] {$M$};
+\node at (J) [above] {$J$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$0$}{$1$}{$\sqrt{2}$}{$\frac{1}{\sqrt{2}}+\frac{1}{2}$}{$\frac{1}{\sqrt{2}}+1$}
+\end{problem-en}

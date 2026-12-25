@@ -13,13 +13,11 @@
 %   atribusi: AMC 12 2004 B
 %   asal: masuk/2026-12-25-amc-12-2004-b-1yly/AMC_12B_2004.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: B
 % asli: content/bank/masuk/2026-12-25-amc-12-2004-b-1yly/asli/amc-12-2004-b-24.txt
 % ---
 \begin{problem}
-In $\triangle ABC$, $AB = BC$, and $\overline{BD}$ is an altitude. Point $E$ is on the extension of $\overline{AC}$ such that $BE = 10$. The values of $\tan \angle CBE$, $\tan \angle DBE$, and $\tan \angle ABE$ form a geometric progression, and the values of $\cot \angle DBE,$ $\cot \angle CBE,$ $\cot \angle DBC$ form an arithmetic progression. What is the area of $\triangle ABC$?
+Pada $\triangle ABC$, $AB = BC$, dan $\overline{BD}$ adalah garis tinggi. Titik $E$ terletak pada perpanjangan $\overline{AC}$ sehingga $BE = 10$. Nilai-nilai $\tan \angle CBE$, $\tan \angle DBE$, dan $\tan \angle ABE$ membentuk barisan geometri, dan nilai-nilai $\cot \angle DBE,$ $\cot \angle CBE,$ $\cot \angle DBC$ membentuk barisan aritmetika. Berapakah luas $\triangle ABC$?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -37,3 +35,23 @@ In $\triangle ABC$, $AB = BC$, and $\overline{BD}$ is an altitude. Point $E$ is 
 
 \choices{$16$}{$\frac {50}3$}{$10\sqrt{3}$}{$8\sqrt{5}$}{$18$}
 \end{problem}
+
+\begin{problem-en}
+In $\triangle ABC$, $AB = BC$, and $\overline{BD}$ is an altitude. Point $E$ is on the extension of $\overline{AC}$ such that $BE = 10$. The values of $\tan \angle CBE$, $\tan \angle DBE$, and $\tan \angle ABE$ form a geometric progression, and the values of $\cot \angle DBE,$ $\cot \angle CBE,$ $\cot \angle DBC$ form an arithmetic progression. What is the area of $\triangle ABC$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\draw (0,0) -- ({13*sqrt(2)/3},0);
+\draw ({13*sqrt(2)/3},0) -- ({5*sqrt(2)/3},{5*sqrt(2)}) -- ({10*sqrt(2)/3},0);
+\draw ({5*sqrt(2)/3},{5*sqrt(2)}) -- ({5*sqrt(2)/3},0);
+\draw ({5*sqrt(2)/3},{5*sqrt(2)}) -- (0,0);
+\node at (0,0) [anchor=north] {$A$};
+\node at ({5*sqrt(2)/3},{5*sqrt(2)}) [anchor=south] {$B$};
+\node at ({10*sqrt(2)/3},0) [anchor=north] {$C$};
+\node at ({5*sqrt(2)/3},0) [anchor=north] {$D$};
+\node at ({13*sqrt(2)/3},0) [anchor=north] {$E$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$16$}{$\frac {50}3$}{$10\sqrt{3}$}{$8\sqrt{5}$}{$18$}
+\end{problem-en}

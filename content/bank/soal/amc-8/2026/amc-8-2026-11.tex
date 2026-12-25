@@ -1,0 +1,77 @@
+% ---
+% id: amc-8-2026-11
+% status: tinjau
+% sumber:
+%   label: AMC 8 2026/11
+%   kompetisi: AMC 8
+%   tahun: 2026
+%   nomor: '11'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2026_AMC_8_Problems/Problem_11
+%   atribusi: AMC 8 2026
+%   asal: Archive 3.zip (AMC_8_2026.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Persegi-persegi dengan panjang sisi $1$, $1$, $2$, $3$, dan $5$ disusun membentuk persegi panjang yang ditunjukkan di bawah. Sebuah kurva digambar dengan menuliskan seperempat lingkaran pada setiap persegi dan menyambung seperempat-seperempat lingkaran tersebut berurutan, dari yang terpendek hingga terpanjang. Berapakah panjang kurva tersebut?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8,line width=0.8pt]
+\draw (0,0) rectangle (8,5);
+\draw (5,0) -- (5,5);
+\draw (5,2) -- (8,2);
+\draw (6,0) -- (6,2);
+\draw (5,1) -- (6,1);
+\draw[line width=1.6pt] (6,2) arc (90:180:1);
+\draw[line width=1.6pt] (5,1) arc (90:0:1);
+\draw[line width=1.6pt] (6,0) arc (270:360:2);
+\draw[line width=1.6pt] (8,2) arc (0:90:3);
+\draw[line width=1.6pt] (5,5) arc (90:180:5);
+\draw[<->] (-0.5,0) -- (-0.5,5);
+\node at (-0.9,2.5) {5};
+\draw[<->] (5,5.5) -- (8,5.5);
+\node at (6.5,5.9) {3};
+\draw[<->] (8.5,0) -- (8.5,2);
+\node at (8.9,1) {2};
+\draw[<->] (5,-0.5) -- (6,-0.5);
+\node at (5.5,-0.9) {1};
+\draw[<->] (4.6,1) -- (4.6,2);
+\node at (4.2,1.5) {1};
+\end{tikzpicture}
+\end{center}
+
+\choices{$4\pi$}{$6\pi$}{$\frac{13}{2}\pi$}{$8\pi$}{$13\pi$}
+\end{problem}
+
+\begin{problem-en}
+Squares of side length $1$, $1$, $2$, $3$, and $5$ are arranged to form the rectangle shown below. A curve is drawn by inscribing a quarter circle in each square and joining the quarter circles in order, from shortest to longest. What is the length of the curve?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8,line width=0.8pt]
+\draw (0,0) rectangle (8,5);
+\draw (5,0) -- (5,5);
+\draw (5,2) -- (8,2);
+\draw (6,0) -- (6,2);
+\draw (5,1) -- (6,1);
+\draw[line width=1.6pt] (6,2) arc (90:180:1);
+\draw[line width=1.6pt] (5,1) arc (90:0:1);
+\draw[line width=1.6pt] (6,0) arc (270:360:2);
+\draw[line width=1.6pt] (8,2) arc (0:90:3);
+\draw[line width=1.6pt] (5,5) arc (90:180:5);
+\draw[<->] (-0.5,0) -- (-0.5,5);
+\node at (-0.9,2.5) {5};
+\draw[<->] (5,5.5) -- (8,5.5);
+\node at (6.5,5.9) {3};
+\draw[<->] (8.5,0) -- (8.5,2);
+\node at (8.9,1) {2};
+\draw[<->] (5,-0.5) -- (6,-0.5);
+\node at (5.5,-0.9) {1};
+\draw[<->] (4.6,1) -- (4.6,2);
+\node at (4.2,1.5) {1};
+\end{tikzpicture}
+\end{center}
+
+\choices{$4\pi$}{$6\pi$}{$\frac{13}{2}\pi$}{$8\pi$}{$13\pi$}
+\end{problem-en}

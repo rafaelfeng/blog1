@@ -7,7 +7,7 @@
 %   tahun: 2026
 %   peserta: beregu
 %   nomor: '3'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2026
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2026-beregu-rakx/tempel.tex
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2026-beregu-rakx/asli/iwymic-2026-beregu-3.txt
 % ---
 \begin{problem}
-As shown in the diagram below, $ABC$ is a right triangle. Points $D$ and $E$ lie on side $BC$ such that $\angle BAD = 20^\circ$, $\angle DAE = 15^\circ$ and $\angle EAC = 20^\circ$. If $EC = 4\text{ cm}$, what is the length, in cm, of $BD$?
+Seperti ditunjukkan pada gambar di bawah ini, $ABC$ adalah segitiga siku-siku. Titik $D$ dan $E$ terletak pada sisi $BC$ sehingga $\angle BAD=20^\circ$, $\angle DAE=15^\circ$, dan $\angle EAC=20^\circ$. Jika $EC=4\text{ cm}$, berapakah panjang, dalam cm, dari $BD$?
+
 \begin{center}
 \begin{tikzpicture}[scale=1]
  \coordinate (A) at (0,0);
@@ -33,3 +34,23 @@ As shown in the diagram below, $ABC$ is a right triangle. Points $D$ and $E$ lie
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+As shown in the diagram below, $ABC$ is a right triangle. Points $D$ and $E$ lie on side $BC$ such that $\angle BAD = 20^\circ$, $\angle DAE = 15^\circ$ and $\angle EAC = 20^\circ$. If $EC = 4\text{ cm}$, what is the length, in cm, of $BD$?
+\begin{center}
+\begin{tikzpicture}[scale=1]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (3.2,0);
+ \coordinate (D) at (3.2,{3.2*tan(20)});
+ \coordinate (E) at (3.2,{3.2*tan(35)});
+ \coordinate (C) at (3.2,{3.2*tan(55)});
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (A) -- (D) (A) -- (E);
+ \draw pic[draw,thick,angle radius=2.5mm] {right angle=A--B--C};
+ \foreach \p/\a in {A/below left, B/below right, C/above right, D/right, E/right} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+ \node at (14:1.35) {$20^\circ$};
+ \node at (27.5:1.5) {$15^\circ$};
+ \node at (45:1.35) {$20^\circ$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

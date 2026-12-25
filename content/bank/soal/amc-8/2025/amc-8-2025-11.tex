@@ -1,0 +1,65 @@
+% ---
+% id: amc-8-2025-11
+% status: tinjau
+% sumber:
+%   label: AMC 8 2025/11
+%   kompetisi: AMC 8
+%   tahun: 2025
+%   nomor: '11'
+%   negara: Amerika Serikat
+%   bidang: ko
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_8_Problems/Problem_11
+%   atribusi: AMC 8 2025
+%   asal: Archive 3.zip (AMC_8_2025.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Sebuah tetromino terdiri dari empat persegi yang terhubung sepanjang sisi-sisinya. Terdapat lima kemungkinan bentuk tetromino, $I$, $O$, $L$, $T$, dan $S$, yang ditunjukkan di bawah, yang dapat diputar atau dibalik. Tiga tetromino digunakan untuk menutupi seluruhnya sebuah persegi panjang $3\times4$. Sedikitnya satu ubin adalah ubin $S$. Apakah dua ubin lainnya?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.4,line width=0.8pt]
+\draw (0,0) grid (1,4);
+\node at (0.5,-1) {I};
+\draw (5,0) grid (7,2);
+\node at (6,-1) {O};
+\draw (11,0) grid (12,3);
+\draw (11,0) grid (13,1);
+\node at (12,-1) {L};
+\draw (18,0) grid (19,1);
+\draw (17,1) grid (20,2);
+\node at (18.5,-1) {T};
+\draw (25,1) grid (27,2);
+\draw (24,0) grid (26,1);
+\node at (25.5,-1) {S};
+\draw (12,-6) grid (16,-3);
+\end{tikzpicture}
+\end{center}
+
+\choices{$I$ dan $L$}{$I$ dan $T$}{$L$ dan $L$}{$L$ dan $S$}{$O$ dan $T$}
+\end{problem}
+
+\begin{problem-en}
+A tetromino consists of four squares connected along their edges. There are five possible tetromino shapes, $I$, $O$, $L$, $T$, and $S$, shown below, which can be rotated or flipped over. Three tetrominoes are used to completely cover a $3\times4$ rectangle. At least one of the tiles is an $S$ tile. What are the other two tiles?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.4,line width=0.8pt]
+\draw (0,0) grid (1,4);
+\node at (0.5,-1) {I};
+\draw (5,0) grid (7,2);
+\node at (6,-1) {O};
+\draw (11,0) grid (12,3);
+\draw (11,0) grid (13,1);
+\node at (12,-1) {L};
+\draw (18,0) grid (19,1);
+\draw (17,1) grid (20,2);
+\node at (18.5,-1) {T};
+\draw (25,1) grid (27,2);
+\draw (24,0) grid (26,1);
+\node at (25.5,-1) {S};
+\draw (12,-6) grid (16,-3);
+\end{tikzpicture}
+\end{center}
+
+\choices{$I$ and $L$}{$I$ and $T$}{$L$ and $L$}{$L$ and $S$}{$O$ and $T$}
+\end{problem-en}

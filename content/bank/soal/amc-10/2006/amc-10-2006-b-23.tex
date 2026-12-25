@@ -1,0 +1,64 @@
+% ---
+% id: amc-10-2006-b-23
+% status: tinjau
+% sumber:
+%   label: AMC 10 2006 B/23
+%   kompetisi: AMC 10
+%   tahun: 2006
+%   babak: B
+%   nomor: '23'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2006_AMC_10B_Problems/Problem_23
+%   atribusi: AMC 10 2006 B
+%   asal: Archive 3.zip (AMC_10B_2006.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: D
+% ---
+\begin{problem}
+Sebuah segitiga dipartisi menjadi tiga segitiga dan sebuah segiempat dengan menarik dua garis dari titik-titik sudut ke sisi-sisi di hadapannya. Luas ketiga segitiga tersebut adalah 3, 7, dan 7 seperti ditunjukkan. Berapakah luas segiempat arsir?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\coordinate (A) at (0,0);
+\coordinate (B) at (3,0);
+\coordinate (C) at (1.4,2);
+\coordinate (D) at (2.36,0.8);
+\coordinate (E) at (0.42,0.6);
+\coordinate (F) at (1.2207,0.4138);
+\draw (A) -- (B) -- (C) -- cycle;
+\draw (A) -- (D);
+\draw (B) -- (E);
+\filldraw[fill=gray!50, draw=black] (D) -- (F) -- (E) -- (C) -- cycle;
+\node at (1.25,0.2) {$7$};
+\node at (2.2,0.45) {$7$};
+\node at (0.45,0.35) {$3$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$15$}{$17$}{$\frac{35}{2}$}{$18$}{$\frac{55}{3}$}
+\end{problem}
+
+\begin{problem-en}
+A triangle is partitioned into three triangles and a quadrilateral by drawing two lines from vertices to their opposite sides. The areas of the three triangles are 3, 7, and 7 as shown. What is the area of the shaded quadrilateral?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\coordinate (A) at (0,0);
+\coordinate (B) at (3,0);
+\coordinate (C) at (1.4,2);
+\coordinate (D) at (2.36,0.8);
+\coordinate (E) at (0.42,0.6);
+\coordinate (F) at (1.2207,0.4138);
+\draw (A) -- (B) -- (C) -- cycle;
+\draw (A) -- (D);
+\draw (B) -- (E);
+\filldraw[fill=gray!50, draw=black] (D) -- (F) -- (E) -- (C) -- cycle;
+\node at (1.25,0.2) {$7$};
+\node at (2.2,0.45) {$7$};
+\node at (0.45,0.35) {$3$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$15$}{$17$}{$\frac{35}{2}$}{$18$}{$\frac{55}{3}$}
+\end{problem-en}

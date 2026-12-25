@@ -37,3 +37,26 @@ Pada $\triangle ABC$, $M$ adalah titik tengah sisi $BC$, $AN$ membagi dua $\angl
 
 \choices{$2$}{$\dfrac{5}{2}$}{$\dfrac{5}{2}-\sin\theta$}{$\dfrac{5}{2}-\dfrac{1}{2}\sin\theta$}{$\dfrac{5}{2}-\dfrac{1}{2}\sin\left(\dfrac{1}{2}\theta\right)$}
 \end{problem}
+
+\begin{problem-en}
+In $\triangle ABC$, $M$ is the midpoint of side $BC$, $AN$ bisects $\angle BAC$, $BN\perp AN$, and $\theta$ is the measure of $\angle BAC$. If sides $AB$ and $AC$ have lengths $14$ and $19$, respectively, then find $MN$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\coordinate (B) at (0,0); \coordinate (A) at (10.404,9.368); \coordinate (C) at (26.933,0);
+\coordinate (M) at (13.466,0); \coordinate (N) at (11.292,1.233);
+\draw[line width=0.7pt] (N)--(B)--(A)--(N)--(M)--(C)--(A);
+\draw[line width=0.7pt] (B)--(M);
+\tkzMarkRightAngle(B,N,A)
+\node at (A) [above] {$A$};
+\node at (B) [left] {$B$};
+\node at (C) [right] {$C$};
+\node at (M) [below] {$M$};
+\node at (N) [above right] {$N$};
+\draw (A)--(C) node[midway, sloped, above] {$19$};
+\draw (A)--(B) node[midway, sloped, below] {$14$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$2$}{$\dfrac{5}{2}$}{$\dfrac{5}{2}-\sin\theta$}{$\dfrac{5}{2}-\dfrac{1}{2}\sin\theta$}{$\dfrac{5}{2}-\dfrac{1}{2}\sin\left(\dfrac{1}{2}\theta\right)$}
+\end{problem-en}

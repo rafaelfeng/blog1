@@ -1,0 +1,72 @@
+% ---
+% id: amc-10-2014-a-19
+% status: tinjau
+% sumber:
+%   label: AMC 10 2014 A/19
+%   kompetisi: AMC 10
+%   tahun: 2014
+%   babak: A
+%   nomor: '19'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2014_AMC_10A_Problems/Problem_19
+%   atribusi: AMC 10 2014 A
+%   asal: Archive 3.zip (AMC_10A_2014.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: A
+% ---
+\begin{problem}
+Empat kubus dengan panjang rusuk $1$, $2$, $3$, dan $4$ ditumpuk seperti ditunjukkan. Berapakah panjang bagian $\overline{XY}$ yang terletak di dalam kubus dengan panjang rusuk $3$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9, font=\small]
+\fill (0,10) circle (2pt);
+\node[left] at (0,10) {$X$};
+\fill (6,2) circle (2pt);
+\node[right] at (6,2) {$Y$};
+\draw (0,0) -- (0,10) -- (1,10) -- (1,9) -- (2,9) -- (2,7) -- (3,7) -- (3,4) -- (4,4) -- (4,0) -- cycle;
+\draw (0,9) -- (1,9) -- (1.5,9.5) -- (1.5,10.5) -- (0.5,10.5) -- (0,10);
+\draw (1,10) -- (1.5,10.5);
+\draw (1.5,10) -- (3,10) -- (3,8) -- (2,7) -- (0,7);
+\draw (2,9) -- (3,10);
+\draw (3,8.5) -- (4.5,8.5) -- (4.5,5.5) -- (3,4) -- (0,4);
+\draw (3,7) -- (4.5,8.5);
+\draw (4.5,6) -- (6,6) -- (6,2) -- (4,0);
+\draw (4,4) -- (6,6);
+\node[left] at (1,9.5) {$1$};
+\node[left] at (2,8) {$2$};
+\node[left] at (3,5.5) {$3$};
+\node[left] at (4,2) {$4$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\dfrac{3\sqrt{33}}{5}$}{$2\sqrt{3}$}{$\dfrac{2\sqrt{33}}{3}$}{$4$}{$3\sqrt{2}$}
+\end{problem}
+
+\begin{problem-en}
+Four cubes with edge lengths $1$, $2$, $3$, and $4$ are stacked as shown. What is the length of the portion of $\overline{XY}$ contained in the cube with edge length $3$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9, font=\small]
+\fill (0,10) circle (2pt);
+\node[left] at (0,10) {$X$};
+\fill (6,2) circle (2pt);
+\node[right] at (6,2) {$Y$};
+\draw (0,0) -- (0,10) -- (1,10) -- (1,9) -- (2,9) -- (2,7) -- (3,7) -- (3,4) -- (4,4) -- (4,0) -- cycle;
+\draw (0,9) -- (1,9) -- (1.5,9.5) -- (1.5,10.5) -- (0.5,10.5) -- (0,10);
+\draw (1,10) -- (1.5,10.5);
+\draw (1.5,10) -- (3,10) -- (3,8) -- (2,7) -- (0,7);
+\draw (2,9) -- (3,10);
+\draw (3,8.5) -- (4.5,8.5) -- (4.5,5.5) -- (3,4) -- (0,4);
+\draw (3,7) -- (4.5,8.5);
+\draw (4.5,6) -- (6,6) -- (6,2) -- (4,0);
+\draw (4,4) -- (6,6);
+\node[left] at (1,9.5) {$1$};
+\node[left] at (2,8) {$2$};
+\node[left] at (3,5.5) {$3$};
+\node[left] at (4,2) {$4$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\dfrac{3\sqrt{33}}{5}$}{$2\sqrt{3}$}{$\dfrac{2\sqrt{33}}{3}$}{$4$}{$3\sqrt{2}$}
+\end{problem-en}

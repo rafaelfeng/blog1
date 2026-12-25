@@ -7,7 +7,7 @@
 %   tahun: 2021
 %   peserta: individu
 %   nomor: '1'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2021
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2021-individu-yel6/tempel.tex
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2021-individu-yel6/asli/iwymic-2021-individu-1.txt
 % ---
 \begin{problem}
-There are $81$ dots which are arranged in a $9 \times 9$ array as shown below. If the distance between any two adjacent dots on the same row or column is $1\text{ cm}$, determine the number of rectangles that can be formed having an area of $12\text{ cm}^2$, where all four vertices are among these $81$ dots.
+Ada 81 titik yang disusun dalam larik $9\times9$ seperti ditunjukkan di bawah ini. Jika jarak antara sebarang dua titik yang berdekatan pada baris atau kolom yang sama adalah 1 cm, tentukan banyaknya persegi panjang yang dapat dibentuk yang luasnya $12\text{ cm}^2$, di mana keempat titik sudutnya berada di antara 81 titik tersebut.
+
 \begin{center}
 \begin{tikzpicture}[scale=0.45]
  \foreach \x in {0,...,8} {
@@ -26,3 +27,16 @@ There are $81$ dots which are arranged in a $9 \times 9$ array as shown below. I
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+There are $81$ dots which are arranged in a $9 \times 9$ array as shown below. If the distance between any two adjacent dots on the same row or column is $1\text{ cm}$, determine the number of rectangles that can be formed having an area of $12\text{ cm}^2$, where all four vertices are among these $81$ dots.
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+ \foreach \x in {0,...,8} {
+ \foreach \y in {0,...,8} {
+ \fill (\x,\y) circle (2.5pt);
+ }
+ }
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

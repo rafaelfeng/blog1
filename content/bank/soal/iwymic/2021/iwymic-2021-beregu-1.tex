@@ -7,7 +7,7 @@
 %   tahun: 2021
 %   peserta: beregu
 %   nomor: '1'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2021
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2021-beregu-yib3/tempel.tex
@@ -15,6 +15,29 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2021-beregu-yib3/asli/iwymic-2021-beregu-1.txt
 % ---
 \begin{problem}
+Tinjaulah gambar berbentuk `I' di bawah ini:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+ \foreach \x/\y in {0/3,1/3,2/3,1/2,1/1,0/0,1/0,2/0} { \draw (\x,\y) rectangle ++(1,1); }
+\end{tikzpicture}
+\end{center}
+
+Setiap kotak diisi dengan tepat satu bilangan dari delapan bilangan berikut $-1$, $-1$, $-1$, $0$, $0$, $1$, $1$, dan $1$ sehingga jumlah bilangan-bilangan pada masing-masing baris, kolom, dan empat sudut semuanya sama. Ada berapa banyak cara untuk mengisi gambar tersebut?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+ \foreach \sh/\cells in {0/{0/3,1/3,2/3}, 4/{0/0,1/0,2/0}, 8/{1/3,1/2,1/1,1/0}, 12/{0/3,2/3,0/0,2/0}} {
+ \begin{scope}[xshift=\sh cm]
+ \foreach \x/\y in \cells { \fill[gray!60] (\x,\y) rectangle ++(1,1); }
+ \foreach \x/\y in {0/3,1/3,2/3,1/2,1/1,0/0,1/0,2/0} { \draw (\x,\y) rectangle ++(1,1); }
+ \end{scope}
+ }
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
 Consider the `I' shaped diagram below:
 \begin{center}
 \begin{tikzpicture}[scale=0.5]
@@ -44,4 +67,4 @@ Consider the `I' shaped diagram below:
 \end{tikzpicture}
 \end{center}
 Each square is filled with exactly one number from the following eight numbers $-1, -1, -1, 0, 0, 1, 1$ and $1$ such that the sum of the numbers in each of the rows, column and four corners are all the same. How many ways are there to fill the diagram?
-\end{problem}
+\end{problem-en}

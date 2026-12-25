@@ -1,0 +1,51 @@
+% ---
+% id: osn-k-sd-2024-kabupaten-kota-24
+% status: tinjau
+% sumber:
+%   label: OSN-K SD 2024 Kabupaten/Kota/24
+%   kompetisi: OSN-K SD
+%   tahun: 2024
+%   jenjang: SD
+%   babak: Kabupaten/Kota
+%   nomor: '24'
+%   negara: Indonesia
+%   atribusi: OSN-K SD 2024
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SD_2024.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Diketahui jumlah provinsi di Indonesia adalah $38$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\node[font=\small\bfseries] at (5.4,6.6) {JUMLAH TEMPAT PEMUNGUTAN SUARA (TPS)};
+\node[font=\small\bfseries] at (5.4,6.2) {PEMILU 2024};
+\node[font=\scriptsize] at (5.4,5.75) {823.220 titik: 820.161 dalam negeri, 3.059 luar negeri};
+\foreach \kk/\val/\prov in {
+0/140.457/Jawa Barat,
+1/120.666/Jawa Timur,
+2/117.299/Jawa Tengah,
+3/43.875/Sumatera Utara,
+4/33.324/Banten,
+5/30.796/Jakarta,
+6/25.357/Sulawesi Selatan,
+7/25.985/Sumatera Selatan,
+8/25.625/Lampung,
+9/19.366/Riau} {
+\pgfmathsetmacro{\hh}{\val/140.457*4}
+\pgfmathsetmacro{\bx}{\kk*1.2}
+\pgfmathsetmacro{\xx}{\kk*1.2+0.4}
+\pgfmathsetmacro{\xr}{\kk*1.2+0.8}
+\ifnum\kk<3 \def\ccol{red!70} \else \def\ccol{orange!70} \fi
+\draw[fill=\ccol] (\bx,0) rectangle (\xr,\hh);
+\node[font=\tiny,above] at (\xx,\hh) {\val};
+\node[font=\tiny,anchor=east,rotate=45] at (\xx,-0.05) {\prov};
+}
+\end{tikzpicture}
+\end{center}
+
+Berdasarkan grafik di atas berapa banyak yang memiliki jumlah TPS di atas rata-rata?
+
+\choices{$8$}{$9$}{$10$}{$11$}
+\end{problem}

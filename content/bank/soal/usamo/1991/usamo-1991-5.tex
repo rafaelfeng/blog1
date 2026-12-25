@@ -1,0 +1,41 @@
+% ---
+% id: usamo-1991-5
+% status: tinjau
+% sumber:
+%   label: USAMO 1991/5
+%   kompetisi: USAMO
+%   tahun: 1991
+%   nomor: '5'
+%   negara: Amerika Serikat
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1991_USAMO_Problems/Problem_5
+%   atribusi: USAMO 1991
+%   asal: Archive 3.zip (USAMO_1991.txt)
+%   ditambahkan: '2026-12-25'
+% ---
+\begin{problem}
+Let $\, D \,$ be an arbitrary point on side $\, AB \,$ of a given triangle $\, ABC, \,$ and let $\, E \,$ be the interior point where $\, CD \,$ intersects the external common tangent to the incircles of triangles $\, ACD \,$ and $\, BCD$. As $\, D \,$ assumes all positions between $\, A \,$ and $\, B \,$, prove that the point $\, E \,$ traces the arc of a circle.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.045]
+\coordinate (A) at (0,0);
+\coordinate (B) at (220,0);
+\coordinate (C) at (18.7723,118.523);
+\coordinate (D) at (72.6,0);
+\coordinate (Ta) at (24.9758,52.5775);
+\coordinate (Tb) at (86.6196,67.4129);
+\coordinate (E) at (46.3806,57.7326);
+\draw (D) -- (C) -- (A) -- (B) -- (C);
+\draw (Ta) -- (Tb);
+\draw (31.2136,26.659) circle (26.659);
+\draw (94.615,34.181) circle (34.181);
+\foreach \p in {A,B,C,D,E,Ta,Tb} {
+ \fill (\p) circle (2.5pt);
+}
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[left] at (C) {$C$};
+\node[below] at (D) {$D$};
+\node[above right] at (E) {$E$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

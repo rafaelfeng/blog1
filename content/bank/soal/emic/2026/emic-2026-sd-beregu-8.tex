@@ -8,20 +8,16 @@
 %   jenjang: SD
 %   peserta: beregu
 %   nomor: '8'
-%   negara: International
+%   negara: Internasional
 %   bidang: ge
 %   atribusi: EMIC 2026 SD
 %   asal: masuk/2026-12-24-emic-2026-sd-beregu-fd2a/EMIC_2026_Team_Contest.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '40'
-% periksa:
-%   - pilihan
 % asli: content/bank/masuk/2026-12-24-emic-2026-sd-beregu-fd2a/asli/emic-2026-sd-beregu-8.txt
 % ---
 \begin{problem}
-As shown in the diagram below, triangle $ABC$ is acute and $AH$ is the altitude from $A$ to side $BC$. Point $D$ lies on segment $AH$, where $\angle DBA=\angle DAC=20^\circ$ and $\angle DBC=10^\circ$. What is the measure, in degrees, of $\angle DCB$?
+Seperti ditunjukkan pada diagram di bawah, segitiga $ABC$ adalah segitiga lancip dan $AH$ adalah garis tinggi dari $A$ ke sisi $BC$. Titik $D$ terletak pada ruas garis $AH$, dengan $\angle DBA=\angle DAC=20^\circ$ dan $\angle DBC=10^\circ$. Berapa besar, dalam derajat, dari $\angle DCB$?
 
 \begin{center}
 \begin{tikzpicture}[scale=1.5]
@@ -41,3 +37,25 @@ As shown in the diagram below, triangle $ABC$ is acute and $AH$ is the altitude 
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+As shown in the diagram below, triangle $ABC$ is acute and $AH$ is the altitude from $A$ to side $BC$. Point $D$ lies on segment $AH$, where $\angle DBA=\angle DAC=20^\circ$ and $\angle DBC=10^\circ$. What is the measure, in degrees, of $\angle DCB$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (4,0);
+ \coordinate (A) at (3.305,1.908);
+ \coordinate (H) at (3.305,0);
+ \coordinate (D) at (3.305,0.583);
+ \draw (A) -- (B) -- (C) -- cycle;
+ \draw (A) -- (H) (B) -- (D) -- (C);
+ \draw (3.305,0.12) -- (3.425,0.12) -- (3.425,0);
+ \node[above] at (A) {$A$};
+ \node[left] at (B) {$B$};
+ \node[right] at (C) {$C$};
+ \node[below] at (H) {$H$};
+ \node[above left] at (D) {$D$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

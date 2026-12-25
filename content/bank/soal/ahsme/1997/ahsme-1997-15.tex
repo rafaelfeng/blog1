@@ -32,3 +32,21 @@ Median $BD$ dan $CE$ dari segitiga $ABC$ saling tegak lurus, $BD=8$, dan $CE=12$
 
 \choices{$24$}{$32$}{$48$}{$64$}{$96$}
 \end{problem}
+
+\begin{problem-en}
+Medians $BD$ and $CE$ of triangle $ABC$ are perpendicular, $BD=8$, and $CE=12$. The area of triangle $ABC$ is
+
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\foreach \p in {(0,0),(1.25,1),(2,0),(1,0),(0.625,0.5),(1.0833,0.3333)} { \fill \p circle (2pt); }
+\node[below] at (0,0) {$A$}; \node[above] at (1.25,1) {$B$}; \node[below] at (2,0) {$C$};
+\node[below] at (1,0) {$D$}; \node[above left] at (0.625,0.5) {$E$}; \node[above right] at (1.0833,0.3333) {$G$};
+\draw[thick] (0,0)--(1.25,1)--(2,0)--cycle;
+\draw[thick] (1.25,1)--(1,0);
+\draw[thick] (0.625,0.5)--(2,0);
+\draw[thick] (1.1585,0.306)--(1.1391,0.2284)--(1.0639,0.2557);
+\end{tikzpicture}
+\end{center}
+
+\choices{$24$}{$32$}{$48$}{$64$}{$96$}
+\end{problem-en}

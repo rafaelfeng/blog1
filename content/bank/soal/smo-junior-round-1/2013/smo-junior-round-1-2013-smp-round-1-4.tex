@@ -13,12 +13,33 @@
 %   atribusi: SMO Junior Round 1 2013 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2013-smp-round-1-l4o7/SMO_2013_Junior_Section_(First_Round).txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: B
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2013-smp-round-1-l4o7/asli/smo-junior-round-1-2013-smp-round-1-4.txt
 % ---
 \begin{problem}
+Pada $\triangle ABC$, $\angle ACB = 36^{\circ}$ dan garis-garis bagi sudut dalam dari $\angle CAB$ dan $\angle ABC$ berpotongan di $P$. Tentukan $\angle APB$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (A) at (0,0);
+\coordinate (B) at (5,0);
+\coordinate (C) at (3.5,4);
+\coordinate (P) at (3.0,1.15);
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\draw[thick] (A) -- (P) -- (B);
+\fill[gray!40] (C) -- ++(-115:0.6) arc (-115:-155:0.6) -- cycle;
+\node[left] at (A) {$A$};
+\node[right] at (B) {$B$};
+\node[above] at (C) {$C$};
+\node[above] at (P) {$P$};
+\node at (3.35,3.1) {$36^{\circ}$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$72^{\circ}$}{$108^{\circ}$}{$126^{\circ}$}{$136^{\circ}$}{Tidak satu pun di atas}
+\end{problem}
+
+\begin{problem-en}
 In $\triangle ABC$, $\angle ACB = 36^{\circ}$ and the interior angle bisectors of $\angle CAB$ and $\angle ABC$ intersect at $P$. Find $\angle APB$.
 
 \begin{center}
@@ -39,4 +60,4 @@ In $\triangle ABC$, $\angle ACB = 36^{\circ}$ and the interior angle bisectors o
 \end{center}
 
 \choices{$72^{\circ}$}{$108^{\circ}$}{$126^{\circ}$}{$136^{\circ}$}{None of the above}
-\end{problem}
+\end{problem-en}

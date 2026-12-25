@@ -1,0 +1,44 @@
+% ---
+% id: osn-sma-2018-nasional-3
+% status: tinjau
+% sumber:
+%   label: OSN SMA 2018 Nasional/3
+%   kompetisi: OSN SMA
+%   tahun: 2018
+%   babak: Nasional
+%   nomor: '3'
+%   negara: Indonesia
+%   bidang: ko
+%   atribusi: OSN SMA 2018
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Nasional_Matematika_SMA_2018.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: Alzim
+% ---
+\begin{problem}
+Alzim dan Badril bermain pada papan berbentuk segienam beraturan dengan 37 titik seperti pada gambar berikut. Pada setiap gilirannya, Alzim mewarnai satu titik yang belum berwarna dengan warna merah, sedangkan Badril mewarnai dua titik yang belum berwarna dengan warna biru. Permainan akan berakhir saat terdapat segitiga sama sisi merah (segitiga sama sisi dengan ketiga titik sudutnya merah) atau saat semua titik sudut sudah terwarnai. Alzim akan menang jika terdapat segitiga sama sisi merah, sedangkan Badril akan menang jika tidak ada segitiga sama sisi merah saat permainan berakhir. Jika Alzim melangkah terlebih dahulu, apakah Alzim mempunyai strategi untuk menang?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7, rotate=90]
+ \def\ax{1} \def\ay{0}
+ \def\bx{0.5} \def\by{0.8660254}
+ \draw
+ ( 3*\ax , 3*\ay ) --
+ ( 3*\bx , 3*\by ) --
+ ( 3*\bx-3*\ax , 3*\by-3*\ay ) --
+ (-3*\ax ,-3*\ay ) --
+ (-3*\bx ,-3*\by ) --
+ ( 3*\ax-3*\bx , 3*\ay-3*\by ) -- cycle;
+ \draw ( 3*\ax, 3*\ay) -- (-3*\ax,-3*\ay);
+ \draw ( 3*\bx, 3*\by) -- (-3*\bx,-3*\by);
+ \draw ( 3*\bx-3*\ax, 3*\by-3*\ay) -- ( 3*\ax-3*\bx, 3*\ay-3*\by);
+ \foreach \q in {-3,...,3}{
+ \foreach \r in {-3,...,3}{
+ \pgfmathtruncatemacro{\s}{abs(\q+\r)}
+ \ifnum\s<4
+ \fill (\q*\ax+\r*\bx, \q*\ay+\r*\by) circle (1.3pt);
+ \fi
+ }
+ }
+\end{tikzpicture}
+\end{center}
+\end{problem}

@@ -1,0 +1,62 @@
+% ---
+% id: osn-p-sma-2018-provinsi-10
+% status: tinjau
+% sumber:
+%   label: OSN-P SMA 2018 Provinsi/10
+%   kompetisi: OSN-P SMA
+%   tahun: 2018
+%   babak: Provinsi
+%   nomor: '10'
+%   negara: Indonesia
+%   bidang: ko
+%   atribusi: OSN-P SMA 2018
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Provinsi_Matematika_SMA_2018.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: '11'
+% ---
+\begin{problem}
+Diberikan 37 titik seperti pada gambar sehingga setiap dua titik yang bertetangga berjarak satu satuan. Dari setiap tiga titik berbeda digambar segitiga merah. Banyaknya kemungkinan panjang sisi segitiga merah yang sama sisi adalah ...
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\draw (-1.5,5.196) -- (1.5,5.196);
+\draw (-2,4.33) -- (2,4.33);
+\draw (-2.5,3.464) -- (2.5,3.464);
+\draw (-3,2.598) -- (3,2.598);
+\draw (-2.5,1.732) -- (2.5,1.732);
+\draw (-2,0.866) -- (2,0.866);
+\draw (-1.5,0) -- (1.5,0);
+\foreach \x in {-1.5,-0.5,0.5,1.5} {
+ \draw (\x,5.196) -- (\x-0.5,4.33);
+ \draw (\x,5.196) -- (\x+0.5,4.33);
+}
+\foreach \x in {-2,-1,0,1,2} {
+ \draw (\x,4.33) -- (\x-0.5,3.464);
+ \draw (\x,4.33) -- (\x+0.5,3.464);
+}
+\foreach \x in {-2.5,-1.5,-0.5,0.5,1.5,2.5} {
+ \draw (\x,3.464) -- (\x-0.5,2.598);
+ \draw (\x,3.464) -- (\x+0.5,2.598);
+}
+\foreach \x in {-2.5,-1.5,-0.5,0.5,1.5,2.5} {
+ \draw (\x,1.732) -- (\x-0.5,2.598);
+ \draw (\x,1.732) -- (\x+0.5,2.598);
+}
+\foreach \x in {-2,-1,0,1,2} {
+ \draw (\x,0.866) -- (\x-0.5,1.732);
+ \draw (\x,0.866) -- (\x+0.5,1.732);
+}
+\foreach \x in {-1.5,-0.5,0.5,1.5} {
+ \draw (\x,0) -- (\x-0.5,0.866);
+ \draw (\x,0) -- (\x+0.5,0.866);
+}
+\foreach \x in {-1.5,-0.5,0.5,1.5} { \fill (\x,5.196) circle (2.2pt); }
+\foreach \x in {-2,-1,0,1,2} { \fill (\x,4.33) circle (2.2pt); }
+\foreach \x in {-2.5,-1.5,-0.5,0.5,1.5,2.5} { \fill (\x,3.464) circle (2.2pt); }
+\foreach \x in {-3,-2,-1,0,1,2,3} { \fill (\x,2.598) circle (2.2pt); }
+\foreach \x in {-2.5,-1.5,-0.5,0.5,1.5,2.5} { \fill (\x,1.732) circle (2.2pt); }
+\foreach \x in {-2,-1,0,1,2} { \fill (\x,0.866) circle (2.2pt); }
+\foreach \x in {-1.5,-0.5,0.5,1.5} { \fill (\x,0) circle (2.2pt); }
+\end{tikzpicture}
+\end{center}
+\end{problem}

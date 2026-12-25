@@ -1,0 +1,55 @@
+% ---
+% id: amc-8-2005-23
+% status: tinjau
+% sumber:
+%   label: AMC 8 2005/23
+%   kompetisi: AMC 8
+%   tahun: 2005
+%   nomor: '23'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_8_Problems/Problem_23
+%   atribusi: AMC 8 2005
+%   asal: Archive 3.zip (AMC_8_2005.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Segitiga siku-siku sama kaki $ ABC$ melingkupi sebuah setengah lingkaran dengan luas $ 2\pi$. Lingkaran tersebut berpusat di $ O$ pada sisi miring $ \overline{AB}$ dan menyinggung sisi $ \overline{AC}$ dan $ \overline{BC}$. Berapakah luas segitiga $ ABC$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\begin{scope}
+\clip (4,4)--(0,0)--(0,4)--cycle;
+\draw[thick] (2,2) circle (2);
+\end{scope}
+\draw[thick] (4,4)--(0,0)--(0,4)--cycle;
+\fill (2,2) circle (2.5pt);
+\node[above left] at (0,4) {$C$};
+\node[above right] at (4,4) {$A$};
+\node[below left] at (0,0) {$B$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$6$}{$8$}{$3\pi$}{$10$}{$4\pi$}
+\end{problem}
+
+\begin{problem-en}
+Isosceles right triangle $ ABC$ encloses a semicircle of area $ 2\pi$. The circle has its center $ O$ on hypotenuse $ \overline{AB}$ and is tangent to sides $ \overline{AC}$ and $ \overline{BC}$. What is the area of triangle $ ABC$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\begin{scope}
+\clip (4,4)--(0,0)--(0,4)--cycle;
+\draw[thick] (2,2) circle (2);
+\end{scope}
+\draw[thick] (4,4)--(0,0)--(0,4)--cycle;
+\fill (2,2) circle (2.5pt);
+\node[above left] at (0,4) {$C$};
+\node[above right] at (4,4) {$A$};
+\node[below left] at (0,0) {$B$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$6$}{$8$}{$3\pi$}{$10$}{$4\pi$}
+\end{problem-en}

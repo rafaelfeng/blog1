@@ -7,7 +7,7 @@
 %   tahun: 2001
 %   peserta: beregu
 %   nomor: '4'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2001
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2001-beregu-htkk/gemini-code-1797780680913.txt
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2001-beregu-htkk/asli/iwymic-2001-beregu-4.txt
 % ---
 \begin{problem}
-A $1\times 1$ cell is said to be removable if its removal from an $8\times 8$ square leaves behind a figure which can be tiled by $21$ copies of each of the two figures shown in the diagram below. How many removable cells are there in an $8\times 8$ square?
+Sebuah sel $1\times1$ disebut dapat dilepas jika penghapusannya dari persegi $8\times8$ menyisakan sebuah bangun yang dapat diubin dengan 21 salinan dari dua bangun yang ditunjukkan pada gambar di bawah ini. Ada berapa banyak sel yang dapat dilepas pada persegi $8\times8$?
+
 \begin{center}
 \begin{tikzpicture}[scale=0.6]
 
@@ -31,3 +32,21 @@ A $1\times 1$ cell is said to be removable if its removal from an $8\times 8$ sq
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+A $1\times 1$ cell is said to be removable if its removal from an $8\times 8$ square leaves behind a figure which can be tiled by $21$ copies of each of the two figures shown in the diagram below. How many removable cells are there in an $8\times 8$ square?
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+
+% L-tromino (left shape)
+\draw[thick] (0,0) grid (1,2);
+\draw[thick] (1,0) rectangle (2,1);
+
+% 1x3 I-tromino (right shape)
+\begin{scope}[xshift=3.5cm]
+\draw[thick] (0,0) grid (3,1);
+\end{scope}
+
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

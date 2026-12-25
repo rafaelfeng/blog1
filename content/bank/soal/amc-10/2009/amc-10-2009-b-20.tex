@@ -1,0 +1,70 @@
+% ---
+% id: amc-10-2009-b-20
+% status: tinjau
+% sumber:
+%   label: AMC 10 2009 B/20
+%   kompetisi: AMC 10
+%   tahun: 2009
+%   babak: B
+%   nomor: '20'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2009_AMC_10B_Problems/Problem_20
+%   atribusi: AMC 10 2009 B
+%   asal: Archive 3.zip (AMC_10B_2009.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Segitiga $ABC$ memiliki sudut siku-siku di $B$, $AB=1$, dan $BC=2$. Garis bagi sudut $A$ memotong sisi $\overline{BC}$ di $D$. Berapakah $BD$?
+
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\coordinate (A) at (0,1);
+\coordinate (B) at (0,0);
+\coordinate (C) at (2,0);
+\coordinate (D) at (0.618,0);
+\draw (A) -- (B) -- (C) -- cycle;
+\draw (A) -- (D);
+\draw (0.12,0) -- (0.12,0.12) -- (0,0.12);
+\fill (A) circle (1.5pt);
+\fill (B) circle (1.5pt);
+\fill (C) circle (1.5pt);
+\fill (D) circle (1.5pt);
+\node at (0,0.5) [anchor=east] {$1$};
+\node at (B) [anchor=north east] {$B$};
+\node at (D) [anchor=north] {$D$};
+\node at (C) [anchor=north west] {$C$};
+\node at (A) [anchor=south east] {$A$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{\sqrt3 - 1}{2}$}{$\frac{\sqrt5 - 1}{2}$}{$\frac{\sqrt5 + 1}{2}$}{$\frac{\sqrt6 + \sqrt2}{2}$}{$2\sqrt3 - 1$}
+\end{problem}
+
+\begin{problem-en}
+Triangle $ABC$ has a right angle at $B$, $AB=1$, and $BC=2$. The angle bisector of $\angle A$ intersects side $\overline{BC}$ at $D$. What is $BD$?
+
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\coordinate (A) at (0,1);
+\coordinate (B) at (0,0);
+\coordinate (C) at (2,0);
+\coordinate (D) at (0.618,0);
+\draw (A) -- (B) -- (C) -- cycle;
+\draw (A) -- (D);
+\draw (0.12,0) -- (0.12,0.12) -- (0,0.12);
+\fill (A) circle (1.5pt);
+\fill (B) circle (1.5pt);
+\fill (C) circle (1.5pt);
+\fill (D) circle (1.5pt);
+\node at (0,0.5) [anchor=east] {$1$};
+\node at (B) [anchor=north east] {$B$};
+\node at (D) [anchor=north] {$D$};
+\node at (C) [anchor=north west] {$C$};
+\node at (A) [anchor=south east] {$A$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{\sqrt3 - 1}{2}$}{$\frac{\sqrt5 - 1}{2}$}{$\frac{\sqrt5 + 1}{2}$}{$\frac{\sqrt6 + \sqrt2}{2}$}{$2\sqrt3 - 1$}
+\end{problem-en}

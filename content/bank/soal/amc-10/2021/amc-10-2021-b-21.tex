@@ -1,0 +1,92 @@
+% ---
+% id: amc-10-2021-b-21
+% status: tinjau
+% sumber:
+%   label: AMC 10 2021 B/21
+%   kompetisi: AMC 10
+%   tahun: 2021
+%   babak: B
+%   nomor: '21'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2021_AMC_10B_Problems/Problem_21
+%   atribusi: AMC 10 2021 B
+%   asal: Archive 3.zip (AMC_10B_2021.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: A
+% ---
+\begin{problem}
+Selembar kertas persegi memiliki panjang sisi $1$ dan titik-titik sudut $A,B,C,$ dan $D$ secara berurutan. Seperti ditunjukkan pada gambar, kertas dilipat sehingga titik sudut $C$ bertemu rusuk $\overline{AD}$ di titik $C'$, dan rusuk $\overline{BC}$ memotong rusuk $\overline{AB}$ di titik $E$. Misalkan $C'D = \frac{1}{3}$. Berapakah keliling segitiga $\triangle AEC'$?
+
+\begin{center}
+\begin{tikzpicture}[scale=4]
+\coordinate (A) at (0,1);
+\coordinate (CC) at (0.6666667,1);
+\coordinate (D) at (1,1);
+\coordinate (F) at (1,0.62);
+\coordinate (C) at (1,0);
+\coordinate (B) at (0,0);
+\coordinate (G) at (0,0.25);
+\coordinate (H) at (-0.13,0.41);
+\coordinate (E) at (0,0.5);
+\fill (A) circle (1.5pt);
+\fill (CC) circle (1.5pt);
+\fill (D) circle (1.5pt);
+\fill (C) circle (1.5pt);
+\fill (B) circle (1.5pt);
+\fill (E) circle (1.5pt);
+\draw (E) -- (A) -- (D) -- (F);
+\draw[dashed] (G) -- (B) -- (C) -- (F);
+\fill[gray!50] (E) -- (CC) -- (F) -- (G) -- (H) -- (E) -- (CC) -- cycle;
+\draw (E) -- (CC) -- (F) -- (G) -- (H) -- (E) -- (CC);
+\node[above left] at (A) {A};
+\node[below left] at (B) {B};
+\node[below right] at (C) {C};
+\node[above right] at (D) {D};
+\node[above left] at (E) {E};
+\node[above] at (CC) {C'};
+\fill (C) circle (1.5pt);
+\fill (E) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+
+\choices{$2$}{$1+\frac{2}{3}\sqrt{3}$}{$\frac{13}{6}$}{$1 + \frac{3}{4}\sqrt{3}$}{$\frac{7}{3}$}
+\end{problem}
+
+\begin{problem-en}
+A square piece of paper has side length $1$ and vertices $A,B,C,$ and $D$ in that order. As shown in the figure, the paper is folded so that vertex $C$ meets edge $\overline{AD}$ at point $C'$, and edge $\overline{BC}$ intersects edge $\overline{AB}$ at point $E$. Suppose that $C'D = \frac{1}{3}$. What is the perimeter of triangle $\triangle AEC'?$
+
+\begin{center}
+\begin{tikzpicture}[scale=4]
+\coordinate (A) at (0,1);
+\coordinate (CC) at (0.6666667,1);
+\coordinate (D) at (1,1);
+\coordinate (F) at (1,0.62);
+\coordinate (C) at (1,0);
+\coordinate (B) at (0,0);
+\coordinate (G) at (0,0.25);
+\coordinate (H) at (-0.13,0.41);
+\coordinate (E) at (0,0.5);
+\fill (A) circle (1.5pt);
+\fill (CC) circle (1.5pt);
+\fill (D) circle (1.5pt);
+\fill (C) circle (1.5pt);
+\fill (B) circle (1.5pt);
+\fill (E) circle (1.5pt);
+\draw (E) -- (A) -- (D) -- (F);
+\draw[dashed] (G) -- (B) -- (C) -- (F);
+\fill[gray!50] (E) -- (CC) -- (F) -- (G) -- (H) -- (E) -- (CC) -- cycle;
+\draw (E) -- (CC) -- (F) -- (G) -- (H) -- (E) -- (CC);
+\node[above left] at (A) {A};
+\node[below left] at (B) {B};
+\node[below right] at (C) {C};
+\node[above right] at (D) {D};
+\node[above left] at (E) {E};
+\node[above] at (CC) {C'};
+\fill (C) circle (1.5pt);
+\fill (E) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+
+\choices{$2$}{$1+\frac{2}{3}\sqrt{3}$}{$\frac{13}{6}$}{$1 + \frac{3}{4}\sqrt{3}$}{$\frac{7}{3}$}
+\end{problem-en}

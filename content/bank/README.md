@@ -41,6 +41,13 @@ di baris komentar:
 \end{solution}
 ```
 
+## Dua bahasa
+
+Soal boleh punya dua bahasa: `\begin{problem}` untuk bahasa Indonesia dan `\begin{problem-en}` untuk bahasa
+Inggris. Halaman soal dan paket lalu memberi pilihan ID, EN, atau dua-duanya. Bila hanya ada satu bahasa,
+tulis di `\begin{problem}`. Saringan "Indonesia + Inggris / Satu bahasa" di editor menunjukkan mana yang
+belum lengkap.
+
 ## Klasifikasi
 
 Setiap soal punya **klasifikasi otomatis** yang dihitung ulang setiap kali situs dibangun,
@@ -139,6 +146,11 @@ ditebak di dalam bidang itu. Bila jumlah soal berbeda dari `% Item`, pratinjau m
 
 **Tinjau sebelum terbit.** Di daftar kiriman, "Tinjau" membuka soal di samping teks aslinya.
 Perbaiki teks dan klasifikasinya, lalu tekan **Terbitkan**.
+
+**Sebagian draf.** Centang soal di daftar tab Bank soal (atau tapis dulu menurut kompetisi, tahun, dan
+babak), lalu "Terbitkan N soal" di bilah pilihan. Tiap paket juga punya tombol sendiri. "Jadikan draf (N)"
+menarik soal yang sudah terbit kembali. Situs di GitHub Pages dibatasi 1 GB: jangan terbitkan semua draf
+sekaligus bila jumlahnya ribuan.
 
 **Semua draf sekaligus.** Tombol "Terbitkan semua draf" (tab Bank soal dan Masukan) membaca semua
 draf, lalu menanyakan berapa yang terbit. Draf yang masih punya `periksa` atau `catatan` hanya ikut

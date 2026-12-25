@@ -11,11 +11,32 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2020-6kn7/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2020-6kn7/asli/amc-8-2020-4.txt
 % ---
 \begin{problem}
+Tiga segienam berukuran membesar ditunjukkan di bawah. Misalkan pola titik tersebut berlanjut sehingga setiap segienam berikutnya memuat satu lapis titik lagi. Berapa titik pada segienam berikutnya?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+ \begin{scope}[shift={(0,0)}]
+  \foreach \x/\y in {0/0.000} \fill (\x,\y) circle (0.1);
+  \draw[thick] (0:0.65)--(60:0.65)--(120:0.65)--(180:0.65)--(240:0.65)--(300:0.65)--cycle;
+ \end{scope}
+ \begin{scope}[shift={(3.1,0)}]
+  \foreach \x/\y in {-0.5/0.866, 0.5/0.866, -1/0.000, 0/0.000, 1/0.000, -0.5/-0.866, 0.5/-0.866} \fill (\x,\y) circle (0.1);
+  \draw[thick] (0:1.6)--(60:1.6)--(120:1.6)--(180:1.6)--(240:1.6)--(300:1.6)--cycle;
+ \end{scope}
+ \begin{scope}[shift={(8,0)}]
+  \foreach \x/\y in {-1/1.732, 0/1.732, 1/1.732, -1.5/0.866, -0.5/0.866, 0.5/0.866, 1.5/0.866, -2/0.000, -1/0.000, 0/0.000, 1/0.000, 2/0.000, -1.5/-0.866, -0.5/-0.866, 0.5/-0.866, 1.5/-0.866, -1/-1.732, 0/-1.732, 1/-1.732} \fill (\x,\y) circle (0.1);
+  \draw[thick] (0:2.6)--(60:2.6)--(120:2.6)--(180:2.6)--(240:2.6)--(300:2.6)--cycle;
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\choices{$35$}{$37$}{$39$}{$43$}{$49$}
+\end{problem}
+
+\begin{problem-en}
 Three hexagons of increasing size are shown below. Suppose the dot pattern continues so that each successive hexagon contains one more band of dots. How many dots are in the next hexagon?
 \begin{center}
 \begin{tikzpicture}[scale=0.42]
@@ -34,4 +55,4 @@ Three hexagons of increasing size are shown below. Suppose the dot pattern conti
 \end{tikzpicture}
 \end{center}
 \choices{$35$}{$37$}{$39$}{$43$}{$49$}
-\end{problem}
+\end{problem-en}

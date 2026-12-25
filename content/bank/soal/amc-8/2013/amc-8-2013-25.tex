@@ -11,11 +11,29 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2013-m2yp/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2013-m2yp/asli/amc-8-2013-25.txt
 % ---
 \begin{problem}
+Sebuah bola berdiameter 4 inci mulai dari titik A menggelinding sepanjang lintasan yang ditunjukkan. Lintasan tersebut terdiri dari 3 busur setengah lingkaran yang jari-jarinya berturut-turut adalah $R_1 = 100$ inci, $R_2 = 60$ inci, dan $R_3 = 80$ inci. Bola selalu bersentuhan dengan lintasan dan tidak tergelincir. Berapakah jarak yang ditempuh pusat bola sepanjang lintasan dari A ke B?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.015]
+ \draw[thick, dashed] (0,0)--(480,0);
+ \draw[thick] (0,0) arc[start angle=180,end angle=360,radius=100];
+ \draw[thick] (200,0) arc[start angle=180,end angle=0,radius=60];
+ \draw[thick] (320,0) arc[start angle=180,end angle=360,radius=80];
+ \fill (0,0) circle (2pt) node[above left] {$A$};
+ \fill (480,0) circle (2pt) node[above right] {$B$};
+ \node at (100,-45) {$R_1$};
+ \node at (260,25) {$R_2$};
+ \node at (400,-35) {$R_3$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$238\pi$}{$240\pi$}{$260\pi$}{$280\pi$}{$500\pi$}
+\end{problem}
+
+\begin{problem-en}
 A ball with diameter $4$ inches starts at point $A$ to roll along the track shown. The track is comprised of $3$ semicircular arcs whose radii are $R_1 = 100$ inches, $R_2 = 60$ inches, and $R_3 = 80$ inches, respectively. The ball always remains in contact with the track and does not slip. What is the distance the center of the ball travels over the course from $A$ to $B$?
 \begin{center}
 \begin{tikzpicture}[scale=0.015]
@@ -31,4 +49,4 @@ A ball with diameter $4$ inches starts at point $A$ to roll along the track show
 \end{tikzpicture}
 \end{center}
 \choices{$238\pi$}{$240\pi$}{$260\pi$}{$280\pi$}{$500\pi$}
-\end{problem}
+\end{problem-en}

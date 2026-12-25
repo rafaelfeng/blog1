@@ -1,0 +1,51 @@
+% ---
+% id: ajhsme-1993-17
+% status: tinjau
+% sumber:
+%   label: AJHSME 1993/17
+%   kompetisi: AJHSME
+%   tahun: 1993
+%   nomor: '17'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1993_AJHSME_Problems/Problem_17
+%   atribusi: AJHSME 1993
+%   asal: Archive 3.zip (AJHSME_1993.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Sudut-sudut persegi, bersisi $5$ satuan, dipotong dari selembar karton persegi panjang berukuran $20$ satuan kali $30$ satuan. Sisi-sisinya kemudian dilipat untuk membentuk sebuah kotak terbuka. Luas permukaan, dalam satuan persegi, dari bagian dalam kotak tersebut adalah
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\fill[lightgray] (0,0) rectangle (20,5);
+\fill[lightgray] (20,0)--({20+5*sqrt(2)},{5*sqrt(2)})--({20+5*sqrt(2)},{5+5*sqrt(2)})--(20,5)--cycle;
+\draw (0,0)--(20,0)--(20,5)--(0,5)--cycle;
+\draw (0,5)--({5*sqrt(2)},{5+5*sqrt(2)})--({20+5*sqrt(2)},{5+5*sqrt(2)})--(20,5);
+\draw ({20+5*sqrt(2)},{5+5*sqrt(2)})--({20+5*sqrt(2)},{5*sqrt(2)})--(20,0);
+\draw[dashed] ({5*sqrt(2)},{5+5*sqrt(2)})--({5*sqrt(2)},{5*sqrt(2)})--(5,5);
+\draw[dashed] ({5*sqrt(2)},{5*sqrt(2)})--({15+5*sqrt(2)},{5*sqrt(2)});
+\end{tikzpicture}
+\end{center}
+
+\choices{$300$}{$500$}{$550$}{$600$}{$1000$}
+\end{problem}
+
+\begin{problem-en}
+Square corners, $5$ units on a side, are removed from a $20$ unit by $30$ unit rectangular sheet of cardboard. The sides are then folded to form an open box. The surface area, in square units, of the interior of the box is
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\fill[lightgray] (0,0) rectangle (20,5);
+\fill[lightgray] (20,0)--({20+5*sqrt(2)},{5*sqrt(2)})--({20+5*sqrt(2)},{5+5*sqrt(2)})--(20,5)--cycle;
+\draw (0,0)--(20,0)--(20,5)--(0,5)--cycle;
+\draw (0,5)--({5*sqrt(2)},{5+5*sqrt(2)})--({20+5*sqrt(2)},{5+5*sqrt(2)})--(20,5);
+\draw ({20+5*sqrt(2)},{5+5*sqrt(2)})--({20+5*sqrt(2)},{5*sqrt(2)})--(20,0);
+\draw[dashed] ({5*sqrt(2)},{5+5*sqrt(2)})--({5*sqrt(2)},{5*sqrt(2)})--(5,5);
+\draw[dashed] ({5*sqrt(2)},{5*sqrt(2)})--({15+5*sqrt(2)},{5*sqrt(2)});
+\end{tikzpicture}
+\end{center}
+
+\choices{$300$}{$500$}{$550$}{$600$}{$1000$}
+\end{problem-en}

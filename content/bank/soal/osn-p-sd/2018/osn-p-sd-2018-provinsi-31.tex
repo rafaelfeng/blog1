@@ -1,0 +1,55 @@
+% ---
+% id: osn-p-sd-2018-provinsi-31
+% status: tinjau
+% sumber:
+%   label: OSN-P SD 2018 Provinsi/31
+%   kompetisi: OSN-P SD
+%   tahun: 2018
+%   jenjang: SD
+%   babak: Provinsi
+%   nomor: '31'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN-P SD 2018
+%   asal: Archive 3.zip (Soal_OSN_Provinsi_Matematika_SD_2018.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: '32'
+% ---
+\begin{problem}
+Suppose that ABCD dan FGHI are square with $AB=FG=4$ cm. If BEIJ is a rectangle with $BE=CJ=4$ cm, then the shaded area is ....
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\large, line join=round, scale=0.5]
+ \definecolor{myorange}{HTML}{E27D3A}
+ \definecolor{myblue}{HTML}{6A93C7}
+ \definecolor{mybluedark}{HTML}{456C9F}
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (3.5,0);
+ \coordinate (C) at (3.5,3.5);
+ \coordinate (D) at (0,3.5);
+ \coordinate (E) at (7,0);
+ \coordinate (F) at (7,3.5);
+ \coordinate (G) at (10.5,3.5);
+ \coordinate (H) at (10.5,7);
+ \coordinate (I) at (7,7);
+ \coordinate (J) at (3.5,7);
+ \fill[myblue] (A) -- (I) -- (G) -- cycle;
+ \draw[mybluedark, semithick] (A) -- (I) -- (G) -- cycle;
+ \draw[myorange, thick] (A) -- (E);
+ \draw[myorange, thick] (A) -- (D) -- (C);
+ \draw[myorange, thick] (B) -- (J) -- (H);
+ \draw[myorange, thick] (E) -- (I);
+ \draw[myorange, thick] (F) -- (G) -- (H);
+ \node[below] at (A) {A};
+ \node[below] at (B) {B};
+ \node[below] at (E) {E};
+ \node[above] at (D) {D};
+ \node[above left, inner sep=2pt, xshift=2pt] at (C) {C};
+ \node[above] at (J) {J};
+ \node[above] at (I) {I};
+ \node[above] at (H) {H};
+ \node[left, inner sep=4pt] at (F) {F};
+ \node[right] at (G) {G};
+\end{tikzpicture}
+\end{center}
+\end{problem}

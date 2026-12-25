@@ -11,11 +11,36 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2020-6kn7/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2020-6kn7/asli/amc-8-2020-11.txt
 % ---
 \begin{problem}
+Setelah sekolah, Maya dan Naomi pergi ke pantai, yang berjarak $6$ mil. Maya memutuskan bersepeda sedangkan Naomi naik bus. Grafik di bawah menunjukkan perjalanan mereka, yang menyatakan waktu dan jarak yang ditempuh. Berapakah selisih, dalam mil per jam, antara kecepatan rata-rata Naomi dan kecepatan rata-rata Maya?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\draw[gray,thin] (0,0) grid (6,6);
+\draw[thick] (0,0) rectangle (6,6);
+\foreach \i in {1,...,6} {
+ \draw[line width=1.25pt] (-0.1,\i)--(0.1,\i);
+ \draw[line width=1.25pt] (\i,-0.1)--(\i,0.1);
+ \pgfmathtruncatemacro{\lbl}{5*\i}
+ \node[below] at (\i,-0.15) {$\lbl$};
+ \node[left] at (-0.15,\i) {$\i$};
+}
+\node[left,rotate=90] at (-0.6,3) {Distance (miles)};
+\node[below] at (3,-0.6) {Time (minutes)};
+\fill (2,6) circle (2.5pt) node[below right] {Naomi};
+\fill (6,6) circle (2.5pt);
+\node at (4.45,3.5) {Maya};
+\draw[line width=1.35pt] (0,0)--(1.15,1.3)--(1.55,1.3)--(3.15,3.2)--(3.65,3.2)--(5.2,5.2)--(5.4,5.2)--(6,6);
+\draw[line width=1.35pt,dashed] (0,0)--(0.4,0.1)--(1.15,3.7)--(1.6,3.7)--(2,6);
+\end{tikzpicture}
+\end{center}
+
+\choices{$6$}{$12$}{$18$}{$20$}{$24$}
+\end{problem}
+
+\begin{problem-en}
 After school, Maya and Naomi headed to the beach, $6$ miles away. Maya decided to bike while Naomi took a bus. The graph below shows their journeys, indicating the time and distance traveled. What was the difference, in miles per hour, between Naomi's and Maya's average speeds?
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -37,4 +62,4 @@ After school, Maya and Naomi headed to the beach, $6$ miles away. Maya decided t
 \end{tikzpicture}
 \end{center}
 \choices{$6$}{$12$}{$18$}{$20$}{$24$}
-\end{problem}
+\end{problem-en}

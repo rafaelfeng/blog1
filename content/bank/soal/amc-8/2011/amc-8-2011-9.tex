@@ -11,11 +11,41 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-22-amc-8-2011-k0vv/tempel.tex
 %   ditambahkan: '2026-12-22'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-22-amc-8-2011-k0vv/asli/amc-8-2011-9.txt
 % ---
 \begin{problem}
+Carmen bersepeda jauh di sebuah jalan raya berbukit. Grafik tersebut menunjukkan mil yang ditempuh selama waktu perjalanannya. Berapakah kecepatan rata-rata Carmen untuk seluruh perjalanannya dalam mil per jam?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\foreach \y in {1,2,3,4,5,6,7} {
+\draw[thin] (0,\y)--(8,\y);
+}
+\foreach \x in {1,2,3,4,5,6,7} {
+\draw[thin] (\x,0)--(\x,8);
+}
+\draw[thick] (0,0)--(0,8);
+\draw[thick] (0,0)--(8,0);
+\foreach \x in {1,2,3,4,5,6,7} {
+\node[below] at (\x,0) {\small $\x$};
+}
+\node[left] at (0,1) {\small $5$};
+\node[left] at (0,2) {\small $10$};
+\node[left] at (0,3) {\small $15$};
+\node[left] at (0,4) {\small $20$};
+\node[left] at (0,5) {\small $25$};
+\node[left] at (0,6) {\small $30$};
+\node[left] at (0,7) {\small $35$};
+\draw[line width=1.6pt] (0,0)--(1,1)--(2,3)--(4,4)--(7,7);
+\node[below] at (3.4,-0.9) {\small HOURS};
+\node[rotate=90] at (-1.4,4.5) {\small MILES};
+\end{tikzpicture}
+\end{center}
+
+\choices{$2$}{$2.5$}{$4$}{$4.5$}{$5$}
+\end{problem}
+
+\begin{problem-en}
 Carmen takes a long bike ride on a hilly highway. The graph indicates the miles traveled during the time of her ride. What is Carmen's average speed for her entire ride in miles per hour?
 \begin{center}
 \begin{tikzpicture}[scale=0.55]
@@ -30,4 +60,4 @@ Carmen takes a long bike ride on a hilly highway. The graph indicates the miles 
 \end{tikzpicture}
 \end{center}
 \choices{$2$}{$2.5$}{$4$}{$4.5$}{$5$}
-\end{problem}
+\end{problem-en}

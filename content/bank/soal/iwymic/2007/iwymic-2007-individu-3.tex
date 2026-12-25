@@ -7,7 +7,7 @@
 %   tahun: 2007
 %   peserta: individu
 %   nomor: '3'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2007
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2007-individu-uihb/gemini-code-1797808855550.txt
@@ -15,7 +15,7 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2007-individu-uihb/asli/iwymic-2007-individu-3.txt
 % ---
 \begin{problem}
-In triangle $ABC$, $E$ is a point on $AC$ and $F$ is a point on $AB$. $BE$ and $CF$ intersect at $D$. If the areas of triangles $BDF$, $BCD$ and $CDE$ are $3$, $7$ and $7$ respectively, what is the area of the quadrilateral $AEDF$?
+Pada segitiga $ABC$, $E$ adalah titik pada $AC$ dan $F$ adalah titik pada $AB$. $BE$ dan $CF$ berpotongan di $D$. Jika luas segitiga $BDF$, $BCD$, dan $CDE$ berturut-turut adalah 3, 7, dan 7, berapakah luas segiempat $AEDF$?
 
 \begin{center}
 \begin{tikzpicture}[scale=1.05]
@@ -40,3 +40,30 @@ In triangle $ABC$, $E$ is a point on $AC$ and $F$ is a point on $AB$. $BE$ and $
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In triangle $ABC$, $E$ is a point on $AC$ and $F$ is a point on $AB$. $BE$ and $CF$ intersect at $D$. If the areas of triangles $BDF$, $BCD$ and $CDE$ are $3$, $7$ and $7$ respectively, what is the area of the quadrilateral $AEDF$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+ \coordinate (A) at (2.400,3.800);
+ \coordinate (B) at (0.000,0.000);
+ \coordinate (C) at (4.500,0.000);
+ \coordinate (D) at (1.830,0.760);
+ \coordinate (E) at (3.660,1.520);
+ \coordinate (F) at (0.686,1.086);
+
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (B) -- (E);
+ \draw[thick] (C) -- (F);
+ \draw[thick] (E) -- (F);
+
+ \node[above] at (A) {$A$};
+ \node[below left] at (B) {$B$};
+ \node[below right] at (C) {$C$};
+ \node[above] at (D) {$D$};
+ \node[right] at (E) {$E$};
+ \node[left] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

@@ -1,0 +1,86 @@
+% ---
+% id: amc-10-2004-a-19
+% status: tinjau
+% sumber:
+%   label: AMC 10 2004 A/19
+%   kompetisi: AMC 10
+%   tahun: 2004
+%   babak: A
+%   nomor: '19'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_10A_Problems/Problem_19
+%   atribusi: AMC 10 2004 A
+%   asal: Archive 3.zip (AMC_10A_2004.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Sebuah silo silinder putih berdiameter 30 kaki dan tinggi 80 kaki. Sebuah garis merah dengan lebar horizontal 3 kaki dicat pada silo tersebut, seperti ditunjukkan, mengelilinginya dua putaran penuh. Berapakah luas garis tersebut dalam kaki persegi?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+\draw (0,0) ellipse (3 and 1);
+\fill[white] (-3,0) rectangle (3,2);
+\draw (3,0) -- (3,16);
+\draw (-3,0) -- (-3,16);
+\draw (0,15) -- (3,12);
+\draw (0,16) -- (3,13);
+\filldraw[fill=white] (0,16) ellipse (3 and 1);
+\draw (-3,11) -- (3,5);
+\draw (-3,10) -- (3,4);
+\draw (-3,2) -- (0,-1);
+\draw (-3,1) -- (-1,-0.89);
+\draw[dashed] (0,-1) -- (0,15);
+\draw (3,-2) -- (3,-4);
+\draw (-3,-2) -- (-3,-4);
+\draw (-7,0) -- (-5,0);
+\draw (-7,16) -- (-5,16);
+\draw[<->] (3,-3) -- (-3,-3);
+\draw[<->] (-6,0) -- (-6,16);
+\draw[<->] (-2,9) -- (-1,9);
+\node at (-1.375,9.05) [anchor=north, font=\fontsize{7}{8}\selectfont] {$3$};
+\node at (0,15) [anchor=south] {$A$};
+\node at (0,-1) [anchor=south west] {$B$};
+\node at (0,-3) [anchor=north] {$30$};
+\node at (-6,8) [anchor=east] {$80$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$120$}{$180$}{$240$}{$360$}{$480$}
+\end{problem}
+
+\begin{problem-en}
+A white cylindrical silo has a diameter of 30 feet and a height of 80 feet. A red stripe with a horizontal width of 3 feet is painted on the silo, as shown, making two complete revolutions around it. What is the area of the stripe in square feet?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+\draw (0,0) ellipse (3 and 1);
+\fill[white] (-3,0) rectangle (3,2);
+\draw (3,0) -- (3,16);
+\draw (-3,0) -- (-3,16);
+\draw (0,15) -- (3,12);
+\draw (0,16) -- (3,13);
+\filldraw[fill=white] (0,16) ellipse (3 and 1);
+\draw (-3,11) -- (3,5);
+\draw (-3,10) -- (3,4);
+\draw (-3,2) -- (0,-1);
+\draw (-3,1) -- (-1,-0.89);
+\draw[dashed] (0,-1) -- (0,15);
+\draw (3,-2) -- (3,-4);
+\draw (-3,-2) -- (-3,-4);
+\draw (-7,0) -- (-5,0);
+\draw (-7,16) -- (-5,16);
+\draw[<->] (3,-3) -- (-3,-3);
+\draw[<->] (-6,0) -- (-6,16);
+\draw[<->] (-2,9) -- (-1,9);
+\node at (-1.375,9.05) [anchor=north, font=\fontsize{7}{8}\selectfont] {$3$};
+\node at (0,15) [anchor=south] {$A$};
+\node at (0,-1) [anchor=south west] {$B$};
+\node at (0,-3) [anchor=north] {$30$};
+\node at (-6,8) [anchor=east] {$80$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$120$}{$180$}{$240$}{$360$}{$480$}
+\end{problem-en}

@@ -1,0 +1,52 @@
+% ---
+% id: osn-k-smp-2022-kabupaten-kota-19
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2022 Kabupaten/Kota/19
+%   kompetisi: OSN-K SMP
+%   tahun: 2022
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '19'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN-K SMP 2022
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2022.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Perhatikan gambar setengah lingkaran dengan pusat $O$ berikut.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+ \coordinate (O) at (0,0);
+ \coordinate (A) at (-2.5,0);
+ \coordinate (B) at (2.5,0);
+ \coordinate (D) at (104:2.5);
+ \coordinate (C) at (48:2.5);
+ \coordinate (P) at (-0.250,1.002);
+ \coordinate (Q) at (0.685,1.418);
+ \coordinate (R) at (1.033,1.147);
+ \draw[thick] (A) -- (B);
+ \draw[thick] (A) arc (180:0:2.5);
+ \draw[thick] (A) -- (C);
+ \draw[thick] (D) -- (B);
+ \draw[thick] (D) -- (O);
+ \draw[thick] (O) -- (C);
+ \foreach \p in {A,B,O,C,D} \fill (\p) circle (1.5pt);
+ \node[below left] at (A) {$A$};
+ \node[below right] at (B) {$B$};
+ \node[below] at (O) {$O$};
+ \node[above right] at (C) {$C$};
+ \node[above left] at (D) {$D$};
+ \node[above] at ($(Q)+(0,0.05)$) {$Q$};
+ \node[above left] at (P) {$P$};
+ \node[right] at ($(R)+(0.08,0.05)$) {$R$};
+\end{tikzpicture}
+\end{center}
+
+Jika $\angle BOR = 48^\circ$ dan $\angle OPA = 80^\circ$, maka besar $\angle PQR = \dots{}^\circ$?
+
+\choices{$92^\circ$}{$104^\circ$}{$118^\circ$}{$125^\circ$}
+\end{problem}

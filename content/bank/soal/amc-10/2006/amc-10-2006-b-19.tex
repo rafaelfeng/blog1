@@ -1,0 +1,66 @@
+% ---
+% id: amc-10-2006-b-19
+% status: tinjau
+% sumber:
+%   label: AMC 10 2006 B/19
+%   kompetisi: AMC 10
+%   tahun: 2006
+%   babak: B
+%   nomor: '19'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2006_AMC_10B_Problems/Problem_19
+%   atribusi: AMC 10 2006 B
+%   asal: Archive 3.zip (AMC_10B_2006.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: A
+% ---
+\begin{problem}
+Sebuah lingkaran berjari-jari $2$ berpusat di $O$. Persegi $OABC$ memiliki panjang sisi $1$. Sisi $AB$ dan $CB$ diperpanjang melewati $B$ hingga bertemu lingkaran berturut-turut di $D$ dan $E$. Berapakah luas daerah arsir pada gambar, yang dibatasi oleh $BD$, $BE$, dan busur kecil yang menghubungkan $D$ dan $E$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\draw (0,0) circle (2);
+\draw (-2,0) -- (2,0);
+\draw (0,-2) -- (0,2);
+\coordinate (D) at (1,1.7320508);
+\coordinate (E) at (1.7320508,1);
+\draw (1,0) -- (D);
+\draw (0,1) -- (E);
+\filldraw[fill=gray!50, draw=black] (1,1) -- (E) arc (30:60:2) -- cycle;
+\node[below left] at (0,0) {$O$};
+\node[below] at (1,0) {$A$};
+\node[left] at (0,1) {$C$};
+\node[below left] at (1,1) {$B$};
+\node[above] at (D) {$D$};
+\node[right] at (E) {$E$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{\pi}{3}+1-\sqrt{3}$}{$\frac{\pi}{2}(2-\sqrt{3})$}{$\pi(2-\sqrt{3})$}{$\frac{\pi}{6}+\frac{\sqrt{3}+1}{2}$}{$\frac{\pi}{3}-1+\sqrt{3}$}
+\end{problem}
+
+\begin{problem-en}
+A circle of radius $2$ is centered at $O$. Square $OABC$ has side length $1$. Sides $AB$ and $CB$ are extended past $B$ to meet the circle at $D$ and $E$, respectively. What is the area of the shaded region in the figure, which is bounded by $BD$, $BE$, and the minor arc connecting $D$ and $E$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\draw (0,0) circle (2);
+\draw (-2,0) -- (2,0);
+\draw (0,-2) -- (0,2);
+\coordinate (D) at (1,1.7320508);
+\coordinate (E) at (1.7320508,1);
+\draw (1,0) -- (D);
+\draw (0,1) -- (E);
+\filldraw[fill=gray!50, draw=black] (1,1) -- (E) arc (30:60:2) -- cycle;
+\node[below left] at (0,0) {$O$};
+\node[below] at (1,0) {$A$};
+\node[left] at (0,1) {$C$};
+\node[below left] at (1,1) {$B$};
+\node[above] at (D) {$D$};
+\node[right] at (E) {$E$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{\pi}{3}+1-\sqrt{3}$}{$\frac{\pi}{2}(2-\sqrt{3})$}{$\pi(2-\sqrt{3})$}{$\frac{\pi}{6}+\frac{\sqrt{3}+1}{2}$}{$\frac{\pi}{3}-1+\sqrt{3}$}
+\end{problem-en}

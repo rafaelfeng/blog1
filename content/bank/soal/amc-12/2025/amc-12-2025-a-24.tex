@@ -13,13 +13,11 @@
 %   atribusi: AMC 12 2025 A
 %   asal: masuk/2026-12-25-amc-12-2025-a-rpy5/AMC_12A_2025.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: C
 % asli: content/bank/masuk/2026-12-25-amc-12-2025-a-rpy5/asli/amc-12-2025-a-24.txt
 % ---
 \begin{problem}
-A circle of radius $r$ is surrounded by $12$ circles of radius $1,$ externally tangent to the central circle and sequentially tangent to each other, as shown. Then $r$ can be written as $\sqrt a + \sqrt b + c,$ where $a, b, c$ are integers. What is $a+b+c?$
+Sebuah lingkaran berjari-jari $r$ dikelilingi oleh $12$ lingkaran berjari-jari $1,$ yang bersinggungan luar dengan lingkaran pusat dan bersinggungan berurutan satu sama lain, seperti yang ditunjukkan. Maka $r$ dapat ditulis sebagai $\sqrt a + \sqrt b + c,$ dengan $a, b, c$ bilangan-bilangan bulat. Berapakah $a+b+c?$
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7,line width=1pt]
@@ -39,3 +37,25 @@ A circle of radius $r$ is surrounded by $12$ circles of radius $1,$ externally t
 
 \choices{$3$}{$5$}{$7$}{$9$}{$11$}
 \end{problem}
+
+\begin{problem-en}
+A circle of radius $r$ is surrounded by $12$ circles of radius $1,$ externally tangent to the central circle and sequentially tangent to each other, as shown. Then $r$ can be written as $\sqrt a + \sqrt b + c,$ where $a, b, c$ are integers. What is $a+b+c?$
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7,line width=1pt]
+\def\rr{2.925}
+\draw[line width=1.5pt] (0,0) circle (\rr);
+\foreach \i in {0,...,11} {
+ \draw ({(\rr+1)*cos(\i*30)},{(\rr+1)*sin(\i*30)}) circle (1);
+}
+\fill (0,0) circle (2pt);
+\fill ({\rr+1},0) circle (2pt);
+\draw[line width=0.5pt] (0,0) -- (\rr,0);
+\draw[line width=0.5pt] ({\rr+1},0) -- ({\rr+2},0);
+\node[above] at ({\rr/2},0) {$r$};
+\node[above] at ({\rr+1.5},0) {$1$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$3$}{$5$}{$7$}{$9$}{$11$}
+\end{problem-en}

@@ -11,11 +11,37 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2022-hwzs/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2022-hwzs/asli/amc-8-2022-19.txt
 % ---
 \begin{problem}
+Tn. Ramos memberikan sebuah ujian kepada kelasnya yang berisi $20$ siswa. Diagram titik di bawah menunjukkan sebaran nilai ujian.
+
+\begin{center}
+ \begin{tikzpicture}[scale=0.85]
+ \draw[thick] (0,0.5) -- (8,0.5);
+ \foreach \x/\lbl in {0.5/65, 1.5/70, 2.5/75, 3.5/80, 4.5/85, 5.5/90, 6.5/95, 7.5/100} {
+ \node[below, font=\footnotesize] at (\x,0.35) {$\lbl$};
+ }
+ \foreach \p in {
+ (0.5,1),(0.5,1.5),
+ (1.5,1),(1.5,1.5),
+ (2.5,1),(2.5,1.5),(2.5,2),(2.5,2.5),
+ (3.5,1),(3.5,1.5),(3.5,2),(3.5,2.5),(3.5,3),
+ (4.5,1),(4.5,1.5),
+ (5.5,1),(5.5,1.5),(5.5,2),
+ (6.5,1),(7.5,1)
+ } \fill \p circle (2.2pt);
+ \end{tikzpicture}
+ \end{center}
+
+Kemudian Tn. Ramos mendapati bahwa terdapat kesalahan penskoran pada salah satu soal. Ia menilai ulang ujian-ujian tersebut, memberikan kepada sebagian siswa $5$ poin tambahan, yang menaikkan nilai median ujian menjadi $85$. Berapakah banyaknya siswa minimum yang menerima poin tambahan?
+
+(Perhatikan bahwa nilai median ujian sama dengan rata-rata dari $2$ nilai di tengah jika $20$ nilai ujian tersebut disusun menaik.)
+
+\choices{$2$}{$3$}{$4$}{$5$}{$6$}
+\end{problem}
+
+\begin{problem-en}
 Mr.\ Ramos gave a test to his class of $20$ students. The dot plot below shows the distribution of test scores.
 
  \begin{center}
@@ -44,4 +70,4 @@ Mr.\ Ramos gave a test to his class of $20$ students. The dot plot below shows t
  \item $5$
  \item $6$
  \end{enumerate}
-\end{problem}
+\end{problem-en}

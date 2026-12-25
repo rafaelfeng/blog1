@@ -7,7 +7,7 @@
 %   tahun: 2004
 %   peserta: individu
 %   nomor: '7'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2004
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2004-individu-d4xk/gemini-code-1797781103717.txt
@@ -15,7 +15,7 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2004-individu-d4xk/asli/iwymic-2004-individu-7.txt
 % ---
 \begin{problem}
-Fill nine integers from $1$ to $9$ into the cells of the following $3\times 3$ table, one number in each cell, so that in the following $6$ squares (see figure below) formed by the entries labeled with $*$ in the table, the sum of the $4$ entries in each square are all equal.
+Isilah sembilan bilangan bulat dari 1 sampai 9 ke dalam sel-sel tabel $3\times3$ berikut, satu bilangan pada setiap sel, sehingga pada 6 persegi berikut (lihat gambar di bawah) yang dibentuk oleh entri-entri berlabel $*$ pada tabel, jumlah dari 4 entri pada setiap persegi semuanya sama.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.55]
@@ -64,3 +64,54 @@ Fill nine integers from $1$ to $9$ into the cells of the following $3\times 3$ t
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+Fill nine integers from $1$ to $9$ into the cells of the following $3\times 3$ table, one number in each cell, so that in the following $6$ squares (see figure below) formed by the entries labeled with $*$ in the table, the sum of the $4$ entries in each square are all equal.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\begin{scope}[shift={(0.0,0.0)}]
+\draw (0,0) grid (3,3);
+\node at (0.5,2.42) {$*$};
+\node at (1.5,2.42) {$*$};
+\node at (0.5,1.42) {$*$};
+\node at (1.5,1.42) {$*$};
+\end{scope}
+\begin{scope}[shift={(4.2,0.0)}]
+\draw (0,0) grid (3,3);
+\node at (1.5,2.42) {$*$};
+\node at (2.5,2.42) {$*$};
+\node at (1.5,1.42) {$*$};
+\node at (2.5,1.42) {$*$};
+\end{scope}
+\begin{scope}[shift={(8.4,0.0)}]
+\draw (0,0) grid (3,3);
+\node at (0.5,1.42) {$*$};
+\node at (1.5,1.42) {$*$};
+\node at (0.5,0.42) {$*$};
+\node at (1.5,0.42) {$*$};
+\end{scope}
+\begin{scope}[shift={(0.0,-4.2)}]
+\draw (0,0) grid (3,3);
+\node at (1.5,1.42) {$*$};
+\node at (2.5,1.42) {$*$};
+\node at (1.5,0.42) {$*$};
+\node at (2.5,0.42) {$*$};
+\end{scope}
+\begin{scope}[shift={(4.2,-4.2)}]
+\draw (0,0) grid (3,3);
+\node at (0.5,2.42) {$*$};
+\node at (2.5,2.42) {$*$};
+\node at (0.5,0.42) {$*$};
+\node at (2.5,0.42) {$*$};
+\end{scope}
+\begin{scope}[shift={(8.4,-4.2)}]
+\draw (0,0) grid (3,3);
+\node at (1.5,2.42) {$*$};
+\node at (0.5,1.42) {$*$};
+\node at (2.5,1.42) {$*$};
+\node at (1.5,0.42) {$*$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

@@ -1,0 +1,48 @@
+% ---
+% id: amc-10-2009-b-24
+% status: tinjau
+% sumber:
+%   label: AMC 10 2009 B/24
+%   kompetisi: AMC 10
+%   tahun: 2009
+%   babak: B
+%   nomor: '24'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2009_AMC_10B_Problems/Problem_24
+%   atribusi: AMC 10 2009 B
+%   asal: Archive 3.zip (AMC_10B_2009.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: A
+% ---
+\begin{problem}
+Lengkungan batu kunci adalah fitur arsitektur kuno. Lengkungan tersebut tersusun dari trapesium-trapesium sama kaki kongruen yang disatukan sepanjang sisi-sisi tak sejajar, seperti ditunjukkan. Sisi-sisi bawah kedua trapesium ujung horizontal. Pada lengkungan yang dibuat dengan $9$ trapesium, misalkan $x$ adalah ukuran sudut dalam derajat dari sudut dalam yang lebih besar pada trapesium. Berapakah $x$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\foreach \a in {0,20,...,160} {
+ \draw[rotate=\a] (5,0) -- ({5*cos(20)},{5*sin(20)}) -- ({6*cos(20)},{6*sin(20)}) -- (6,0);
+}
+\draw (-5,0) -- (7,0);
+\draw (-6,0) -- (-7,0);
+\end{tikzpicture}
+\end{center}
+
+\choices{$100$}{$102$}{$104$}{$106$}{$108$}
+\end{problem}
+
+\begin{problem-en}
+The keystone arch is an ancient architectural feature. It is composed of congruent isosceles trapezoids fitted together along the non-parallel sides, as shown. The bottom sides of the two end trapezoids are horizontal. In an arch made with $9$ trapezoids, let $x$ be the angle measure in degrees of the larger interior angle of the trapezoid. What is $x$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\foreach \a in {0,20,...,160} {
+ \draw[rotate=\a] (5,0) -- ({5*cos(20)},{5*sin(20)}) -- ({6*cos(20)},{6*sin(20)}) -- (6,0);
+}
+\draw (-5,0) -- (7,0);
+\draw (-6,0) -- (-7,0);
+\end{tikzpicture}
+\end{center}
+
+\choices{$100$}{$102$}{$104$}{$106$}{$108$}
+\end{problem-en}

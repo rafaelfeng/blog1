@@ -13,15 +13,29 @@
 %   atribusi: AMC 12 2008 A
 %   asal: masuk/2026-12-25-amc-12-2008-a-yrtu/AMC_12A_2008.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: C
-% periksa:
-%   - gambar
 % asli: content/bank/masuk/2026-12-25-amc-12-2008-a-yrtu/asli/amc-12-2008-a-11.txt
 % ---
 \begin{problem}
-Three cubes are each formed from the pattern shown. They are then stacked on a table one on top of another so that the $13$ visible numbers have the greatest possible sum. What is that sum?
+Tiga kubus masing-masing dibentuk dari pola yang ditunjukkan. Kubus-kubus kemudian ditumpuk di atas meja satu di atas yang lain sehingga $13$ bilangan yang terlihat memiliki jumlah terbesar yang mungkin. Berapakah jumlah itu?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\foreach \x/\y/\n in {0/0/1,1/0/2,2/0/32,3/0/16,1/1/4,1/-1/8} {\draw (\x,\y) rectangle ++(1,1);\node at (\x+0.5,\y+0.5) {$\n$};}
+\end{tikzpicture}
+\end{center}
 
 \choices{$154$}{$159$}{$164$}{$167$}{$189$}
 \end{problem}
+
+\begin{problem-en}
+Three cubes are each formed from the pattern shown. They are then stacked on a table one on top of another so that the $13$ visible numbers have the greatest possible sum. What is that sum?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\foreach \x/\y/\n in {0/0/1,1/0/2,2/0/32,3/0/16,1/1/4,1/-1/8} {\draw (\x,\y) rectangle ++(1,1);\node at (\x+0.5,\y+0.5) {$\n$};}
+\end{tikzpicture}
+\end{center}
+
+\choices{$154$}{$159$}{$164$}{$167$}{$189$}
+\end{problem-en}

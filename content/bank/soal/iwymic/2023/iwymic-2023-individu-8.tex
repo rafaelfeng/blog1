@@ -7,7 +7,7 @@
 %   tahun: 2023
 %   peserta: individu
 %   nomor: '8'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2023
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2023-individu-fnuu/tempel.tex
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2023-individu-fnuu/asli/iwymic-2023-individu-8.txt
 % ---
 \begin{problem}
-Let $ABC$ be an equilateral triangle whose area is $36\text{ cm}^2$, and $EFD$ be an isosceles triangle with $EF = FD$. The point $F$ is the centre of triangle $ABC$, and the points $B$ and $C$ are the midpoints of $EF$ and $FD$, respectively, as shown in the diagram below. If $BG \perp EF$ and $CH \perp DF$, what is the area, in $\text{cm}^2$, of the shaded region?
+Misalkan $ABC$ adalah segitiga sama sisi yang luasnya $36\text{ cm}^2$, dan $EFD$ adalah segitiga sama kaki dengan $EF=FD$. Titik $F$ adalah pusat dari segitiga $ABC$, dan titik $B$ dan $C$ berturut-turut adalah titik tengah dari $EF$ dan $FD$, seperti ditunjukkan pada gambar di bawah ini. Jika $BG\perp EF$ dan $CH\perp DF$, berapakah luas, dalam $\text{cm}^2$, dari daerah yang diarsir?
+
 \begin{tikzpicture}[
 line width=1.2pt,
 line join=round,
@@ -65,3 +66,55 @@ font=\Large
 \node[below right] at (D) {$D$};
 \end{tikzpicture}
 \end{problem}
+
+\begin{problem-en}
+Let $ABC$ be an equilateral triangle whose area is $36\text{ cm}^2$, and $EFD$ be an isosceles triangle with $EF = FD$. The point $F$ is the centre of triangle $ABC$, and the points $B$ and $C$ are the midpoints of $EF$ and $FD$, respectively, as shown in the diagram below. If $BG \perp EF$ and $CH \perp DF$, what is the area, in $\text{cm}^2$, of the shaded region?
+\begin{tikzpicture}[
+line width=1.2pt,
+line join=round,
+line cap=round,
+font=\Large
+]
+% Scale unit (side BC = 4 units)
+\pgfmathsetmacro{\yF}{2/sqrt(3)}   % height of center F above BC
+\pgfmathsetmacro{\yA}{2*sqrt(3)}   % height of A above BC
+\pgfmathsetmacro{\yE}{-2/sqrt(3)}  % height of bottom base ED
+
+% Key coordinates
+\coordinate (B) at (-2, 0);
+\coordinate (C) at (2, 0);
+\coordinate (A) at (0, \yA);
+\coordinate (F) at (0, \yF);
+\coordinate (E) at (-4, \yE);
+\coordinate (D) at (4, \yE);
+\coordinate (G) at (-4/3, \yE);
+\coordinate (H) at (4/3, \yE);
+
+% Shaded regions
+\fill[black!45] (A) -- (B) -- (F) -- (C) -- cycle;
+\fill[black!45] (E) -- (B) -- (G) -- cycle;
+\fill[black!45] (H) -- (C) -- (D) -- cycle;
+
+% Lines of triangle EFD and ABC
+\draw (E) -- (D);
+\draw (F) -- (E);
+\draw (F) -- (D);
+\draw (A) -- (B) -- (C) -- cycle;
+
+% Internal segments
+\draw (B) -- (F) -- (C);
+\draw (B) -- (C);
+\draw (B) -- (G);
+\draw (C) -- (H);
+
+% Labels
+\node[above] at (A) {$A$};
+\node[above] at (F) {$F$};
+\node[above left] at (B) {$B$};
+\node[above right] at (C) {$C$};
+\node[below left] at (E) {$E$};
+\node[below] at (G) {$G$};
+\node[below] at (H) {$H$};
+\node[below right] at (D) {$D$};
+\end{tikzpicture}
+\end{problem-en}

@@ -13,13 +13,11 @@
 %   atribusi: AMC 12 2023 A
 %   asal: masuk/2026-12-25-amc-12-2023-a-5mdc/AMC_12A_2023.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: C
 % asli: content/bank/masuk/2026-12-25-amc-12-2023-a-5mdc/asli/amc-12-2023-a-9.txt
 % ---
 \begin{problem}
-A square of area $2$ is inscribed in a square of area $3$, creating four congruent triangles, as shown below. What is the ratio of the shorter leg to the longer leg in the shaded right triangle?
+Sebuah persegi dengan luas $2$ termuat dalam sebuah persegi dengan luas $3$, membentuk empat segitiga kongruen, seperti yang ditunjukkan di bawah. Berapakah rasio kaki yang lebih pendek terhadap kaki yang lebih panjang pada segitiga siku-siku yang berbayang?
 
 \begin{center}
 \begin{tikzpicture}[scale=2.2]
@@ -39,3 +37,25 @@ A square of area $2$ is inscribed in a square of area $3$, creating four congrue
 
 \choices{$\frac15$}{$\frac14$}{$2-\sqrt3$}{$\sqrt3-\sqrt2$}{$\sqrt2-1$}
 \end{problem}
+
+\begin{problem-en}
+A square of area $2$ is inscribed in a square of area $3$, creating four congruent triangles, as shown below. What is the ratio of the shorter leg to the longer leg in the shaded right triangle?
+
+\begin{center}
+\begin{tikzpicture}[scale=2.2]
+\coordinate (A) at (0,0);
+\coordinate (B) at (0,{sqrt(3)});
+\coordinate (C) at ({sqrt(3)},{sqrt(3)});
+\coordinate (D) at ({sqrt(3)},0);
+\coordinate (E) at ({(sqrt(3)+1)/2},{sqrt(3)});
+\coordinate (F) at ({sqrt(3)},{(sqrt(3)-1)/2});
+\coordinate (G) at ({(sqrt(3)-1)/2},0);
+\coordinate (H) at (0,{(sqrt(3)+1)/2});
+\fill[gray] (H) -- (B) -- (E) -- cycle;
+\draw (A) -- (B) -- (C) -- (D) -- cycle;
+\draw (E) -- (F) -- (G) -- (H) -- cycle;
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac15$}{$\frac14$}{$2-\sqrt3$}{$\sqrt3-\sqrt2$}{$\sqrt2-1$}
+\end{problem-en}

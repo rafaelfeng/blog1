@@ -12,16 +12,22 @@
 %   atribusi: ISL 2009
 %   asal: masuk/2026-12-24-isl-2009-63y5/IMO_Shortlist_2009.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
-% jawaban: proof
 % asli: content/bank/masuk/2026-12-24-isl-2009-63y5/asli/isl-2009-15.txt
 % ---
 \begin{problem}
+(C8) Untuk sebarang bilangan bulat $n \ge 2$, kita hitung bilangan bulat $h(n)$ dengan menerapkan prosedur berikut pada representasi desimalnya. Misalkan $r$ adalah digit paling kanan dari $n$.
+\begin{itemize}
+\item[(1)] Jika $r = 0$, maka representasi desimal dari $h(n)$ dihasilkan dari representasi desimal dari $n$ dengan menghapus digit $0$ paling kanan ini.
+\item[(2)] Jika $1 \le r \le 9$ kita pisahkan representasi desimal dari $n$ menjadi bagian kanan maksimal $R$ yang semata-mata terdiri dari digit-digit tidak kurang dari $r$ dan menjadi bagian kiri $L$ yang kosong atau berakhir dengan digit yang sejati lebih kecil dari $r$. Maka representasi desimal dari $h(n)$ terdiri dari representasi desimal dari $L$, diikuti oleh dua salinan dari representasi desimal dari $R - 1$. Sebagai contoh, untuk bilangan $n = 17{,}151{,}345{,}543$, kita akan memiliki $L = 17{,}151$, $R = 345{,}543$ dan $h(n) = 17{,}151{,}345{,}542{,}345{,}542$.
+\end{itemize}
+Buktikan bahwa, mulai dengan bilangan bulat sebarang $n \ge 2$, penerapan $h$ berulang menghasilkan bilangan bulat $1$ setelah hingga banyak langkah.
+\end{problem}
+
+\begin{problem-en}
 (C8) For any integer $n \ge 2$, we compute the integer $h(n)$ by applying the following procedure to its decimal representation. Let $r$ be the rightmost digit of $n$.
 \begin{itemize}
 \item[(1)] If $r = 0$, then the decimal representation of $h(n)$ results from the decimal representation of $n$ by removing this rightmost digit $0$.
 \item[(2)] If $1 \le r \le 9$ we split the decimal representation of $n$ into a maximal right part $R$ that solely consists of digits not less than $r$ and into a left part $L$ that either is empty or ends with a digit strictly smaller than $r$. Then the decimal representation of $h(n)$ consists of the decimal representation of $L$, followed by two copies of the decimal representation of $R - 1$. For instance, for the number $n = 17{,}151{,}345{,}543$, we will have $L = 17{,}151$, $R = 345{,}543$ and $h(n) = 17{,}151{,}345{,}542{,}345{,}542$.
 \end{itemize}
 Prove that, starting with an arbitrary integer $n \ge 2$, iterated application of $h$ produces the integer $1$ after finitely many steps.
-\end{problem}
+\end{problem-en}

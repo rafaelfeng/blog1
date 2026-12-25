@@ -1,0 +1,51 @@
+% ---
+% id: usamo-2009-3
+% status: tinjau
+% sumber:
+%   label: USAMO 2009/3
+%   kompetisi: USAMO
+%   tahun: 2009
+%   nomor: '3'
+%   negara: Amerika Serikat
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2009_USAMO_Problems/Problem_3
+%   atribusi: USAMO 2009
+%   asal: Archive 3.zip (USAMO_2009.txt)
+%   ditambahkan: '2026-12-25'
+% ---
+\begin{problem}
+We define a chessboard polygon to be a polygon whose sides are situated along lines of the form $x = a$ or $y = b$, where $a$ and $b$ are integers. These lines divide the interior into unit squares, which are shaded alternately grey and white so that adjacent squares have different colors. To tile a chessboard polygon by dominoes is to exactly cover the polygon by non-overlapping $1 \times 2$ rectangles. Finally, a tasteful tiling is one which avoids the two configurations of dominoes shown on the left below. Two tilings of a $3 \times 4$ rectangle are shown; the first one is tasteful, while the second is not, due to the vertical dominoes in the upper right corner.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8, line width=2.5pt]
+\fill[gray!40] (0,0) rectangle (1,1);
+\fill[gray!40] (1,1) rectangle (2,2);
+\fill[gray!40] (2.5,1) rectangle (3.5,2);
+\fill[gray!40] (3.5,0) rectangle (4.5,1);
+\foreach \bx in {6,11} {
+ \foreach \i in {0,1,2,3} {
+ \foreach \j in {0,1,2} {
+ \pgfmathtruncatemacro{\p}{mod(\i+\j,2)}
+ \ifnum\p=1\relax
+ \fill[gray!40] (\bx+\i,\j) rectangle +(1,1);
+ \fi
+ }
+ }
+}
+\node[font=\small] at (2.25,2.7) {Distasteful tilings};
+\draw (0,0) rectangle (2,2);
+\draw (1,0) -- (1,2);
+\draw (2.5,0) rectangle (4.5,2);
+\draw (2.5,1) -- (4.5,1);
+\draw (6,0) rectangle (10,3);
+\draw (7,0) -- (7,2) -- (6,2) -- (10,2) -- (9,2) -- (9,0) -- (9,1) -- (7,1);
+\draw (8,2) -- (8,3);
+\draw (11,0) rectangle (15,3);
+\draw (12,0) -- (12,2) -- (11,2) -- (13,2);
+\draw (13,1) -- (15,1) -- (14,1) -- (14,3);
+\draw (13,0) -- (13,3);
+\end{tikzpicture}
+\end{center}
+
+ a) Prove that if a chessboard polygon can be tiled by dominoes, then it can be done so tastefully.
+b) Prove that such a tasteful tiling is unique.
+\end{problem}

@@ -13,15 +13,11 @@
 %   atribusi: SMO Junior Round 1 2015 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2015-smp-round-1-9erk/Singapore_Mathematical_Olympiad_(SMO)_2015_Junior_Section_(Round_1).txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '80'
-% periksa:
-%   - pilihan
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2015-smp-round-1-9erk/asli/smo-junior-round-1-2015-smp-round-1-35.txt
 % ---
 \begin{problem}
-In the diagram below, the area of the rectangle $ABCD$ is $80$. The point $E$ lies on the side $AB$. $DEFG$ is a trapezium with parallel sides $EF$ and $DG$. $C$ is the midpoint of the side $FG$. Find the area of the trapezium $DEFG$ if the area of $\triangle AED$ is $23$ and the area of the shaded triangle is $5$.
+Pada diagram di bawah, luas persegi panjang $ABCD$ adalah $80$. Titik $E$ terletak pada sisi $AB$. $DEFG$ adalah trapesium dengan sisi-sisi sejajar $EF$ dan $DG$. $C$ adalah titik tengah dari sisi $FG$. Tentukan luas trapesium $DEFG$ jika luas $\triangle AED$ adalah $23$ dan luas segitiga yang diarsir adalah $5$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
@@ -49,3 +45,33 @@ In the diagram below, the area of the rectangle $ABCD$ is $80$. The point $E$ li
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In the diagram below, the area of the rectangle $ABCD$ is $80$. The point $E$ lies on the side $AB$. $DEFG$ is a trapezium with parallel sides $EF$ and $DG$. $C$ is the midpoint of the side $FG$. Find the area of the trapezium $DEFG$ if the area of $\triangle AED$ is $23$ and the area of the shaded triangle is $5$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (0,0);
+\coordinate (B) at (5,0);
+\coordinate (D) at (0,3);
+\coordinate (C) at (5,3);
+\coordinate (E) at (3.71,0);
+\coordinate (F) at (5.6,0.9);
+\coordinate (G) at (4.4,5.1);
+\draw (A) -- (B) -- (C) -- (D) -- cycle;
+\draw (D) -- (E);
+\draw (D) -- (G) -- (F) -- (E);
+\draw (B) -- (F);
+\fill[gray!50] (E) -- (B) -- (F) -- cycle;
+\draw (2.24,3.96) -- (2.16,4.14);
+\draw (4.70,0.36) -- (4.62,0.54);
+\node[below left] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[left] at (D) {$D$};
+\node[left] at (C) {$C$};
+\node[below] at (E) {$E$};
+\node[right] at (F) {$F$};
+\node[above] at (G) {$G$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

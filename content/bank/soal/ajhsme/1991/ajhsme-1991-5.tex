@@ -1,0 +1,75 @@
+% ---
+% id: ajhsme-1991-5
+% status: tinjau
+% sumber:
+%   label: AJHSME 1991/5
+%   kompetisi: AJHSME
+%   tahun: 1991
+%   nomor: '5'
+%   negara: Amerika Serikat
+%   bidang: ko
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1991_AJHSME_Problems/Problem_5
+%   atribusi: AJHSME 1991
+%   asal: Archive 3.zip (AJHSME_1991.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Sebuah ``domino'' tersusun dari dua persegi kecil:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\fill (0,0) rectangle (1,1);
+\draw (1,1)--(2,1)--(2,0)--(1,0);
+\end{tikzpicture}
+\end{center}
+
+Manakah dari ``papan catur'' yang digambarkan di bawah yang TIDAK DAPAT ditutupi secara tepat dan lengkap oleh sejumlah bulat domino yang tidak saling tumpang tindih?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.4]
+\foreach \x/\y in {0/0,1/1,2/0,3/1,0/2,2/2} { \fill (\x,\y) rectangle (\x+1,\y+1); }
+\draw (0,0) rectangle (4,3);
+\foreach \x/\y in {6/0,8/0,10/0,7/1,9/1,6/2,8/2,10/2} { \fill (\x,\y) rectangle (\x+1,\y+1); }
+\draw (6,0) rectangle (11,3);
+\foreach \x/\y in {13/2,15/2,14/1,16/1,13/0,15/0,14/-1,16/-1} { \fill (\x,\y) rectangle (\x+1,\y+1); }
+\draw (13,-1) rectangle (17,3);
+\foreach \x/\y in {19/2,21/2,23/2,20/1,22/1,19/0,21/0,23/0,20/-1,22/-1} { \fill (\x,\y) rectangle (\x+1,\y+1); }
+\draw (19,-1) rectangle (24,3);
+\foreach \x/\y in {26/2,28/2,27/1,26/0,28/0,27/-1,26/-2,28/-2,27/-3} { \fill (\x,\y) rectangle (\x+1,\y+1); }
+\draw (26,-3) rectangle (29,3);
+\end{tikzpicture}
+\end{center}
+
+\choices{$3\times 4$}{$3\times 5$}{$4\times 4$}{$4\times 5$}{$6\times 3$}
+\end{problem}
+
+\begin{problem-en}
+A ``domino'' is made up of two small squares:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\fill (0,0) rectangle (1,1);
+\draw (1,1)--(2,1)--(2,0)--(1,0);
+\end{tikzpicture}
+\end{center}
+
+Which of the ``checkerboards'' illustrated below CANNOT be covered exactly and completely by a whole number of non-overlapping dominoes?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.4]
+\foreach \x/\y in {0/0,1/1,2/0,3/1,0/2,2/2} { \fill (\x,\y) rectangle (\x+1,\y+1); }
+\draw (0,0) rectangle (4,3);
+\foreach \x/\y in {6/0,8/0,10/0,7/1,9/1,6/2,8/2,10/2} { \fill (\x,\y) rectangle (\x+1,\y+1); }
+\draw (6,0) rectangle (11,3);
+\foreach \x/\y in {13/2,15/2,14/1,16/1,13/0,15/0,14/-1,16/-1} { \fill (\x,\y) rectangle (\x+1,\y+1); }
+\draw (13,-1) rectangle (17,3);
+\foreach \x/\y in {19/2,21/2,23/2,20/1,22/1,19/0,21/0,23/0,20/-1,22/-1} { \fill (\x,\y) rectangle (\x+1,\y+1); }
+\draw (19,-1) rectangle (24,3);
+\foreach \x/\y in {26/2,28/2,27/1,26/0,28/0,27/-1,26/-2,28/-2,27/-3} { \fill (\x,\y) rectangle (\x+1,\y+1); }
+\draw (26,-3) rectangle (29,3);
+\end{tikzpicture}
+\end{center}
+
+\choices{$3\times 4$}{$3\times 5$}{$4\times 4$}{$4\times 5$}{$6\times 3$}
+\end{problem-en}

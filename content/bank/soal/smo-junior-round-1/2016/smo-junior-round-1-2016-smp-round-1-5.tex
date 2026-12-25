@@ -13,13 +13,11 @@
 %   atribusi: SMO Junior Round 1 2016 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2016-smp-round-1-2j7k/SMO_2016_Junior_Section_(First_Round).txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: A
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2016-smp-round-1-2j7k/asli/smo-junior-round-1-2016-smp-round-1-5.txt
 % ---
 \begin{problem}
-$ABCD$ is a parallelogram. $E$ is a point on the side $AB$ such that the ratio of the area of the quadrilateral $AECD$ to the area of the triangle $ABC$ is $7:5$. The ratio of $AE:EB$ is
+$ABCD$ adalah jajar genjang. $E$ adalah titik pada sisi $AB$ sedemikian sehingga perbandingan luas segiempat $AECD$ terhadap luas segitiga $ABC$ adalah $7:5$. Perbandingan $AE:EB$ adalah
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -42,3 +40,28 @@ $ABCD$ is a parallelogram. $E$ is a point on the side $AB$ such that the ratio o
 
 \choices{$2:3$}{$2:7$}{$3:4$}{$3:5$}{$5:7$}
 \end{problem}
+
+\begin{problem-en}
+$ABCD$ is a parallelogram. $E$ is a point on the side $AB$ such that the ratio of the area of the quadrilateral $AECD$ to the area of the triangle $ABC$ is $7:5$. The ratio of $AE:EB$ is
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (A) at (0,0);
+\coordinate (B) at (4,0);
+\coordinate (C) at (5,2.5);
+\coordinate (D) at (1,2.5);
+\coordinate (E) at (0.8,0);
+\draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+\draw[thick] (A) -- (C);
+\draw[thick] (E) -- (C);
+\fill (E) circle (1.5pt);
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[above right] at (C) {$C$};
+\node[above left] at (D) {$D$};
+\node[below] at (E) {$E$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$2:3$}{$2:7$}{$3:4$}{$3:5$}{$5:7$}
+\end{problem-en}

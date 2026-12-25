@@ -11,11 +11,28 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2012-6t4a/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2012-6t4a/asli/amc-8-2012-24.txt
 % ---
 \begin{problem}
+Sebuah lingkaran berjari-jari 2 dipotong menjadi empat busur yang kongruen. Keempat busur tersebut disambung membentuk gambar bintang yang ditunjukkan. Berapakah perbandingan luas gambar bintang terhadap luas lingkaran semula?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+ \draw[thick] (0,2) .. controls (-0.5,1.2) and (-1.2,0.5) .. (-2,0)
+ .. controls (-1.2,-0.5) and (-0.5,-1.2) .. (0,-2)
+ .. controls (0.5,-1.2) and (1.2,-0.5) .. (2,0)
+ .. controls (1.2,0.5) and (0.5,1.2) .. (0,2);
+ \fill (0,2) circle (1.6pt);
+ \fill (-2,0) circle (1.6pt);
+ \fill (0,-2) circle (1.6pt);
+ \fill (2,0) circle (1.6pt);
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{4-\pi}{\pi}$}{$\frac{1}{\pi}$}{$\frac{\sqrt{2}}{\pi}$}{$\frac{\pi-1}{\pi}$}{$\frac{3}{\pi}$}
+\end{problem}
+
+\begin{problem-en}
 A circle of radius $2$ is cut into four congruent arcs. The four arcs are joined to form the star figure shown. What is the ratio of the area of the star figure to the area of the original circle?
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
@@ -30,4 +47,4 @@ A circle of radius $2$ is cut into four congruent arcs. The four arcs are joined
 \end{tikzpicture}
 \end{center}
 \choices{$\frac{4-\pi}{\pi}$}{$\frac1\pi$}{$\frac{\sqrt2}{\pi}$}{$\frac{\pi-1}{\pi}$}{$\frac3\pi$}
-\end{problem}
+\end{problem-en}

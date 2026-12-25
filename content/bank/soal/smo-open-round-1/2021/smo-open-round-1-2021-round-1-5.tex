@@ -1,0 +1,48 @@
+% ---
+% id: smo-open-round-1-2021-round-1-5
+% status: tinjau
+% sumber:
+%   label: SMO Open Round 1 2021 Round 1/5
+%   kompetisi: SMO Open Round 1
+%   tahun: 2021
+%   jenjang: SMA
+%   babak: Round 1
+%   nomor: '5'
+%   negara: Singapura
+%   bidang: ko
+%   atribusi: SMO Open Round 1 2021 Round 1
+%   asal: Archive 3.zip (SMO_2021_Open_Section_(Round_1).txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: '1125'
+% ---
+\begin{problem}
+Gambar di bawah menunjukkan salib yang dipotong dari papan persegi panjang $10 \times 9$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\foreach \r in {1,2} {\foreach \c in {4,5,6,7} {\pgfmathtruncatemacro{\x}{\c-1} \pgfmathtruncatemacro{\y}{-\r+1} \draw[thick] (\x,\y) rectangle +(1,-1);}}
+\foreach \r in {3,4,5,6,7} {\foreach \c in {1,2,3,4,5,6,7,8,9,10} {\pgfmathtruncatemacro{\x}{\c-1} \pgfmathtruncatemacro{\y}{-\r+1} \draw[thick] (\x,\y) rectangle +(1,-1);}}
+\foreach \r in {8,9} {\foreach \c in {4,5,6,7} {\pgfmathtruncatemacro{\x}{\c-1} \pgfmathtruncatemacro{\y}{-\r+1} \draw[thick] (\x,\y) rectangle +(1,-1);}}
+\end{tikzpicture}
+\end{center}
+
+Tentukan banyaknya persegi panjang total pada gambar di atas.
+
+(Catatan: Persegi adalah persegi panjang.)
+\end{problem}
+
+\begin{problem-en}
+The figure below shows a cross that is cut out from a $10 \times 9$ rectangular board.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\foreach \r in {1,2} {\foreach \c in {4,5,6,7} {\pgfmathtruncatemacro{\x}{\c-1} \pgfmathtruncatemacro{\y}{-\r+1} \draw[thick] (\x,\y) rectangle +(1,-1);}}
+\foreach \r in {3,4,5,6,7} {\foreach \c in {1,2,3,4,5,6,7,8,9,10} {\pgfmathtruncatemacro{\x}{\c-1} \pgfmathtruncatemacro{\y}{-\r+1} \draw[thick] (\x,\y) rectangle +(1,-1);}}
+\foreach \r in {8,9} {\foreach \c in {4,5,6,7} {\pgfmathtruncatemacro{\x}{\c-1} \pgfmathtruncatemacro{\y}{-\r+1} \draw[thick] (\x,\y) rectangle +(1,-1);}}
+\end{tikzpicture}
+\end{center}
+
+Find the total number of rectangles in the above figure.
+
+(Note: A square is a rectangle.)
+\end{problem-en}

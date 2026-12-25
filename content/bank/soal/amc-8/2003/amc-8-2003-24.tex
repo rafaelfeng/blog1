@@ -1,0 +1,141 @@
+% ---
+% id: amc-8-2003-24
+% status: tinjau
+% sumber:
+%   label: AMC 8 2003/24
+%   kompetisi: AMC 8
+%   tahun: 2003
+%   nomor: '24'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_8_Problems/Problem_24
+%   atribusi: AMC 8 2003
+%   asal: Archive 3.zip (AMC_8_2003.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Sebuah kapal berlayar dari titik $A$ ke titik $B$ sepanjang lintasan setengah lingkaran, yang berpusat di Pulau $X$. Kemudian kapal tersebut berlayar sepanjang lintasan lurus dari $B$ ke $C$. Manakah dari grafik-grafik ini yang paling baik menunjukkan jarak kapal dari Pulau $X$ saat kapal bergerak sepanjang lintasannya?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6,line width=0.8pt]
+\draw (-5,0) arc (180:360:5);
+\draw (5,0) -- (0,5);
+\fill (0,0) circle (3.3pt);
+\node[anchor=south west] at (0,0) {$X$};
+\node[anchor=south] at (0,5) {$C$};
+\node[anchor=west] at (5,0) {$B$};
+\node[anchor=east] at (-5,0) {$A$};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85,line width=0.8pt]
+\begin{scope}[shift={(0,0)}]
+\draw (0,0) -- (3.2,0);
+\draw (0,0) -- (0,3);
+\draw[line width=1.2pt] (0,1.8) arc (180:0:0.75) -- (3,2.4);
+\node[font=\tiny,anchor=north] at (1.6,-0.3) {distance traveled};
+\node[font=\tiny,rotate=90,anchor=south] at (-0.5,1.5) {distance from X};
+\node at (1.6,3.4) {$\textbf{(A)}$};
+\end{scope}
+\begin{scope}[shift={(4.2,0)}]
+\draw (0,0) -- (3.2,0);
+\draw (0,0) -- (0,3);
+\draw[line width=1.2pt] (0,1.8) -- (1.5,1.8) arc (180:360:0.75);
+\node[font=\tiny,anchor=north] at (1.6,-0.3) {distance traveled};
+\node[font=\tiny,rotate=90,anchor=south] at (-0.5,1.5) {distance from X};
+\node at (1.6,3.4) {$\textbf{(B)}$};
+\end{scope}
+\begin{scope}[shift={(8.4,0)}]
+\draw (0,0) -- (3.2,0);
+\draw (0,0) -- (0,3);
+\draw[line width=1.2pt] (0,1.5) -- (1.95,2.25) -- (3,1.5);
+\node[font=\tiny,anchor=north] at (1.6,-0.3) {distance traveled};
+\node[font=\tiny,rotate=90,anchor=south] at (-0.5,1.5) {distance from X};
+\node at (1.6,3.4) {$\textbf{(C)}$};
+\end{scope}
+\begin{scope}[shift={(2.1,-4.6)}]
+\draw (0,0) -- (3.2,0);
+\draw (0,0) -- (0,3);
+\draw[line width=1.2pt] (0,1.5) -- (1.5,1.5) arc (180:0:0.75);
+\node[font=\tiny,anchor=north] at (1.6,-0.3) {distance traveled};
+\node[font=\tiny,rotate=90,anchor=south] at (-0.5,1.5) {distance from X};
+\node at (1.6,3.4) {$\textbf{(D)}$};
+\end{scope}
+\begin{scope}[shift={(6.3,-4.6)}]
+\draw (0,0) -- (3.2,0);
+\draw (0,0) -- (0,3);
+\draw[line width=1.2pt] (0,1.2) -- (1.2,1.2) -- (3,2.1);
+\node[font=\tiny,anchor=north] at (1.6,-0.3) {distance traveled};
+\node[font=\tiny,rotate=90,anchor=south] at (-0.5,1.5) {distance from X};
+\node at (1.6,3.4) {$\textbf{(E)}$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\choices{Gambar (A)}{Gambar (B)}{Gambar (C)}{Gambar (D)}{Gambar (E)}
+\end{problem}
+
+\begin{problem-en}
+A ship travels from point $A$ to point $B$ along a semicircular path, centered at Island $X$. Then it travels along a straight path from $B$ to $C$. Which of these graphs best shows the ship's distance from Island $X$ as it moves along its course?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6,line width=0.8pt]
+\draw (-5,0) arc (180:360:5);
+\draw (5,0) -- (0,5);
+\fill (0,0) circle (3.3pt);
+\node[anchor=south west] at (0,0) {$X$};
+\node[anchor=south] at (0,5) {$C$};
+\node[anchor=west] at (5,0) {$B$};
+\node[anchor=east] at (-5,0) {$A$};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85,line width=0.8pt]
+\begin{scope}[shift={(0,0)}]
+\draw (0,0) -- (3.2,0);
+\draw (0,0) -- (0,3);
+\draw[line width=1.2pt] (0,1.8) arc (180:0:0.75) -- (3,2.4);
+\node[font=\tiny,anchor=north] at (1.6,-0.3) {distance traveled};
+\node[font=\tiny,rotate=90,anchor=south] at (-0.5,1.5) {distance from X};
+\node at (1.6,3.4) {$\textbf{(A)}$};
+\end{scope}
+\begin{scope}[shift={(4.2,0)}]
+\draw (0,0) -- (3.2,0);
+\draw (0,0) -- (0,3);
+\draw[line width=1.2pt] (0,1.8) -- (1.5,1.8) arc (180:360:0.75);
+\node[font=\tiny,anchor=north] at (1.6,-0.3) {distance traveled};
+\node[font=\tiny,rotate=90,anchor=south] at (-0.5,1.5) {distance from X};
+\node at (1.6,3.4) {$\textbf{(B)}$};
+\end{scope}
+\begin{scope}[shift={(8.4,0)}]
+\draw (0,0) -- (3.2,0);
+\draw (0,0) -- (0,3);
+\draw[line width=1.2pt] (0,1.5) -- (1.95,2.25) -- (3,1.5);
+\node[font=\tiny,anchor=north] at (1.6,-0.3) {distance traveled};
+\node[font=\tiny,rotate=90,anchor=south] at (-0.5,1.5) {distance from X};
+\node at (1.6,3.4) {$\textbf{(C)}$};
+\end{scope}
+\begin{scope}[shift={(2.1,-4.6)}]
+\draw (0,0) -- (3.2,0);
+\draw (0,0) -- (0,3);
+\draw[line width=1.2pt] (0,1.5) -- (1.5,1.5) arc (180:0:0.75);
+\node[font=\tiny,anchor=north] at (1.6,-0.3) {distance traveled};
+\node[font=\tiny,rotate=90,anchor=south] at (-0.5,1.5) {distance from X};
+\node at (1.6,3.4) {$\textbf{(D)}$};
+\end{scope}
+\begin{scope}[shift={(6.3,-4.6)}]
+\draw (0,0) -- (3.2,0);
+\draw (0,0) -- (0,3);
+\draw[line width=1.2pt] (0,1.2) -- (1.2,1.2) -- (3,2.1);
+\node[font=\tiny,anchor=north] at (1.6,-0.3) {distance traveled};
+\node[font=\tiny,rotate=90,anchor=south] at (-0.5,1.5) {distance from X};
+\node at (1.6,3.4) {$\textbf{(E)}$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\choices{Figure (A)}{Figure (B)}{Figure (C)}{Figure (D)}{Figure (E)}
+\end{problem-en}

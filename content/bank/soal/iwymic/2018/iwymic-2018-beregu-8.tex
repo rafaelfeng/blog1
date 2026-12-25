@@ -1,0 +1,81 @@
+% ---
+% id: iwymic-2018-beregu-8
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2018 Beregu/8
+%   kompetisi: IWYMIC
+%   tahun: 2018
+%   peserta: beregu
+%   nomor: '8'
+%   negara: Internasional
+%   bidang: ge
+%   atribusi: IWYMIC 2018
+%   asal: Archive 3.zip (IWYMIC_2018_Team_Contest.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: 1+\sqrt{5}
+% ---
+\begin{problem}
+Pada gambar di bawah ini, segitiga dipotong menjadi empat segitiga yang lebih kecil dan tiga segiempat. Setiap segitiga yang lebih kecil luasnya $1\text{ cm}^2$. Tentukan luas, dalam $\text{cm}^2$, dari segiempat $CA_0C_0A_1$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+ \coordinate (A) at (0.000,0.000);
+ \coordinate (B) at (4.000,0.000);
+ \coordinate (C) at (2.700,2.900);
+ \coordinate (A1) at (3.503,1.108);
+ \coordinate (B1) at (1.669,1.792);
+ \coordinate (C1) at (1.528,0.000);
+ \coordinate (A0) at (2.114,1.450);
+ \coordinate (B0) at (1.752,0.554);
+ \coordinate (C0) at (2.834,0.896);
+ \fill[gray!60] (C) -- (B1) -- (A0) -- cycle;
+ \fill[gray!60] (A) -- (C1) -- (B0) -- cycle;
+ \fill[gray!60] (B) -- (A1) -- (C0) -- cycle;
+ \fill[gray!60] (A0) -- (B0) -- (C0) -- cycle;
+ \draw (A) -- (B) -- (C) -- cycle;
+ \draw (A) -- (A1) (B) -- (B1) (C) -- (C1);
+ \node[below left] at (A) {$A$};
+ \node[below right] at (B) {$B$};
+ \node[above] at (C) {$C$};
+ \node[right] at (A1) {$A_1$};
+ \node[above left] at (B1) {$B_1$};
+ \node[below] at (C1) {$C_1$};
+ \node[above right, font=\small] at (A0) {$A_0$};
+ \node[left, font=\small] at (B0) {$B_0$};
+ \node[below, font=\small] at (C0) {$C_0$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
+In the diagram below, the triangle is dissected into four smaller triangles and three quadrilaterals. Each smaller triangle has area $1\text{ cm}^2$. Find the area, in $\text{cm}^2$, of quadrilateral $CA_0C_0A_1$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+ \coordinate (A) at (0.000,0.000);
+ \coordinate (B) at (4.000,0.000);
+ \coordinate (C) at (2.700,2.900);
+ \coordinate (A1) at (3.503,1.108);
+ \coordinate (B1) at (1.669,1.792);
+ \coordinate (C1) at (1.528,0.000);
+ \coordinate (A0) at (2.114,1.450);
+ \coordinate (B0) at (1.752,0.554);
+ \coordinate (C0) at (2.834,0.896);
+ \fill[gray!60] (C) -- (B1) -- (A0) -- cycle;
+ \fill[gray!60] (A) -- (C1) -- (B0) -- cycle;
+ \fill[gray!60] (B) -- (A1) -- (C0) -- cycle;
+ \fill[gray!60] (A0) -- (B0) -- (C0) -- cycle;
+ \draw (A) -- (B) -- (C) -- cycle;
+ \draw (A) -- (A1) (B) -- (B1) (C) -- (C1);
+ \node[below left] at (A) {$A$};
+ \node[below right] at (B) {$B$};
+ \node[above] at (C) {$C$};
+ \node[right] at (A1) {$A_1$};
+ \node[above left] at (B1) {$B_1$};
+ \node[below] at (C1) {$C_1$};
+ \node[above right, font=\small] at (A0) {$A_0$};
+ \node[left, font=\small] at (B0) {$B_0$};
+ \node[below, font=\small] at (C0) {$C_0$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

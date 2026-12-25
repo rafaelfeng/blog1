@@ -8,18 +8,16 @@
 %   jenjang: SD
 %   peserta: beregu
 %   nomor: '10'
-%   negara: International
+%   negara: Internasional
 %   bidang: ge
 %   atribusi: EMIC 2025 SD
 %   asal: masuk/2026-12-24-emic-2025-sd-beregu-yc1a/EMIC_2025_Team_Contest.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '86'
 % asli: content/bank/masuk/2026-12-24-emic-2025-sd-beregu-yc1a/asli/emic-2025-sd-beregu-10.txt
 % ---
 \begin{problem}
-The diagram below shows an evenly spaced $4\times4$ grid with the four central points removed. What is the total number of distinct circles that pass through at least 3 of the grid points shown?
+Diagram di bawah menunjukkan kisi $4\times4$ berjarak sama dengan empat titik pusat dihilangkan. Berapa jumlah seluruh lingkaran berbeda yang melalui sedikitnya 3 titik kisi yang ditunjukkan?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
@@ -30,3 +28,16 @@ The diagram below shows an evenly spaced $4\times4$ grid with the four central p
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+The diagram below shows an evenly spaced $4\times4$ grid with the four central points removed. What is the total number of distinct circles that pass through at least 3 of the grid points shown?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+ \foreach \x in {0,...,3} { \foreach \y in {0,...,3} {
+ \pgfmathparse{(\x==1||\x==2)&&(\y==1||\y==2)?0:1}
+ \ifnum\pgfmathresult>0 \fill (\x,\y) circle (2.5pt); \fi
+ } }
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

@@ -8,18 +8,16 @@
 %   jenjang: SD
 %   peserta: individu
 %   nomor: '8'
-%   negara: International
+%   negara: Internasional
 %   bidang: ge
 %   atribusi: EMIC 2005 SD
 %   asal: masuk/2026-12-24-emic-2005-sd-individu-sq53/EMIC_2005_Individual_Contest.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: F
 % asli: content/bank/masuk/2026-12-24-emic-2005-sd-individu-sq53/asli/emic-2005-sd-individu-8.txt
 % ---
 \begin{problem}
-In the diagram, there are two touching circles, each of radius 2 cm. An ant starts at point $A$ and walks around the figure 8 path $ABCDEFCGA$ in that order. The ant repeats the figure 8 walk, again and again. After the ant has walked a distance of $2005\pi$ cm it becomes tired and stops. The ant stops at a point in the path. What letter point is it?
+Pada diagram, terdapat dua lingkaran bersinggungan yang masing-masing berjari-jari 2 cm. Seekor semut mulai dari titik $A$ dan berjalan mengelilingi lintasan angka 8 $ABCDEFCGA$ sesuai urutan tersebut. Semut mengulangi jalan angka 8 itu, lagi dan lagi. Setelah semut berjalan sejauh $2005\pi$ cm, ia lelah dan berhenti. Semut berhenti di suatu titik pada lintasan. Di titik huruf apakah ia berhenti?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.6]
@@ -31,3 +29,17 @@ In the diagram, there are two touching circles, each of radius 2 cm. An ant star
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In the diagram, there are two touching circles, each of radius 2 cm. An ant starts at point $A$ and walks around the figure 8 path $ABCDEFCGA$ in that order. The ant repeats the figure 8 walk, again and again. After the ant has walked a distance of $2005\pi$ cm it becomes tired and stops. The ant stops at a point in the path. What letter point is it?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+ \draw (0,2) circle (2) (0,-2) circle (2);
+ \foreach \p/\l/\a in {(0,4)/A/above,(2,2)/B/right,(0,0)/C/right,(-2,-2)/D/left,(0,-4)/E/below,(2,-2)/F/right,(-2,2)/G/left} {
+ \fill \p circle (2.5pt);
+ \node[\a] at \p {$\l$};
+ }
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

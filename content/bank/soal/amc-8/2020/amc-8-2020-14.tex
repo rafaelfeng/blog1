@@ -11,11 +11,38 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2020-6kn7/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2020-6kn7/asli/amc-8-2020-14.txt
 % ---
 \begin{problem}
+Terdapat $20$ kota di County Newton. Populasi mereka ditunjukkan pada diagram batang di bawah. Rata-rata populasi semua kota ditunjukkan oleh garis putus-putus mendatar. Manakah dari berikut ini yang paling dekat dengan total populasi seluruh $20$ kota?
+
+\begin{center}
+\begin{tikzpicture}[x=0.0011cm,y=0.00085cm]
+\foreach \i in {2000,4000,6000,8000} {
+ \draw[gray!60] (0,\i)--(11550,\i);
+ \node[left] at (0,\i) {\small \i};
+}
+\foreach \i in {500,1000,1500,2000,2500,3000,3500,4000,4500,5000,5500,6000,6500,7000,7500,8000,8500,9000} {
+ \draw[line width=1.25pt] (0,\i)--(150,\i);
+}
+\foreach \i in {2000,4000,6000,8000} {
+ \draw[line width=1.25pt] (0,\i)--(250,\i);
+}
+\foreach \i/\h in {0/8750,1/3800,2/5000,3/2900,4/6400,5/7500,6/4100,7/1400,8/2600,9/1470,10/2600,11/7100,12/4070,13/7500,14/7000,15/8100,16/1900,17/1600,18/5850,19/5750} {
+ \filldraw[fill=gray!25,draw=black] (550*\i+550,0) rectangle (550*\i+1000,\h);
+}
+\draw[dashed,thick] (0,4750)--(11450,4750);
+\node[below] at (5725,0) {Cities};
+\node[rotate=90,left] at (-700,4500) {Population};
+\draw[line width=1.25pt] (0,0)--(0,9300);
+\draw[line width=1.25pt] (0,0)--(11550,0);
+\end{tikzpicture}
+\end{center}
+
+\choices{$65{,}000$}{$75{,}000$}{$85{,}000$}{$95{,}000$}{$105{,}000$}
+\end{problem}
+
+\begin{problem-en}
 There are $20$ cities in the County of Newton. Their populations are shown in the bar chart below. The average population of all the cities is indicated by the horizontal dashed line. Which of the following is closest to the total population of all $20$ cities?
 \begin{center}
 \begin{tikzpicture}[scale=0.55]
@@ -33,4 +60,4 @@ There are $20$ cities in the County of Newton. Their populations are shown in th
 \end{tikzpicture}
 \end{center}
 \choices{$65{,}000$}{$75{,}000$}{$85{,}000$}{$95{,}000$}{$105{,}000$}
-\end{problem}
+\end{problem-en}

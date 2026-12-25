@@ -1,0 +1,36 @@
+% ---
+% id: osn-k-smp-2016-kabupaten-kota-19
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2016 Kabupaten/Kota/19
+%   kompetisi: OSN-K SMP
+%   tahun: 2016
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '19'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN-K SMP 2016
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2016.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: '216'
+% ---
+\begin{problem}
+Suatu balok tersusun atas kubus satuan seperti pada gambar di bawah. Balok tersebut dipancung sepanjang permukaan bangun datar yang dicetak tebal. Luas permukaan balok terpancung adalah... satuan luas.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45,x={(1cm,0cm)},y={(0cm,1cm)}]
+ \def\dx{0.47} \def\dy{0.63}
+ \draw (0,0) grid (11,6);
+ \foreach \k in {1,2,3} {
+ \draw (\k*\dx,6+\k*\dy) -- (11+\k*\dx,6+\k*\dy);
+ \draw (11+\k*\dx,\k*\dy) -- (11+\k*\dx,6+\k*\dy);
+ }
+ \foreach \i in {0,...,11} \draw (\i,6) -- (\i+3*\dx,6+3*\dy);
+ \foreach \j in {0,...,5} \draw (11,\j) -- (11+3*\dx,\j+3*\dy);
+ \draw[very thick] (7,6) -- (11,3) -- (11+3*\dx,3+3*\dy);
+ \draw[very thick] (7,6) -- (7+3*\dx,6+3*\dy);
+ \draw[very thick,dashed] (7+3*\dx,6+3*\dy) -- (11+3*\dx,3+3*\dy);
+\end{tikzpicture}
+\end{center}
+\end{problem}

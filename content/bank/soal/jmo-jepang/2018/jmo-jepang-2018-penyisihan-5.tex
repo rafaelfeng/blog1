@@ -1,0 +1,39 @@
+% ---
+% id: jmo-jepang-2018-penyisihan-5
+% status: tinjau
+% sumber:
+%   label: JMO Jepang 2018 Penyisihan/5
+%   kompetisi: JMO Jepang
+%   tahun: 2018
+%   babak: Penyisihan
+%   nomor: '5'
+%   negara: Jepang
+%   bidang: ko
+%   atribusi: JMO Jepang 2018 Penyisihan
+%   asal: Archive 3.zip (Japan_Mathematical_Olympiad_2018_Preliminary.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: '945'
+% ---
+\begin{problem}
+Sebelas batu Othello disusun dalam satu baris seperti pada (a). Ulangi operasi balik berikut beberapa kali:
+ Pilih dua batu tak bersebelahan dengan warna menghadap-atas yang sama sehingga hanya batu berwarna lain yang terletak di antaranya, dan balik semua batu di antaranya secara bersamaan.
+ Ada berapa barisan balik yang menghasilkan (b)?
+
+ (a)
+
+\begin{center}
+\begin{tikzpicture}
+\foreach \x/\c in {0/black,1/white,2/white,3/black,4/white,5/black,6/white,7/white,8/black,9/white,10/black} {\fill[\c] (\x*0.35,0) circle (0.14); \draw (\x*0.35,0) circle (0.14);}
+\end{tikzpicture}
+\end{center}
+
+ \quad (b)
+
+\begin{center}
+\begin{tikzpicture}
+\foreach \x in {0,...,10} {\fill[black] (\x*0.35,0) circle (0.14);}
+\end{tikzpicture}
+\end{center}
+
+ Di sini, batu Othello berwarna $\bullet$ di satu sisi dan $\circ$ di sisi lain.
+\end{problem}

@@ -11,11 +11,37 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2023-br8g/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2023-br8g/asli/amc-8-2023-7.txt
 % ---
 \begin{problem}
+Sebuah persegi panjang, dengan sisi-sisi sejajar sumbu $x$ dan sumbu $y$, memiliki titik-titik sudut berhadapan yang terletak di $(15, 3)$ dan $(16, 5)$. Sebuah garis digambar melalui titik $A(0, 0)$ dan $B(3, 1)$. Sebuah garis lain digambar melalui titik $C(0, 10)$ dan $D(2, 9)$. Berapa titik pada persegi panjang yang terletak pada sedikitnya satu dari kedua garis tersebut?
+
+\begin{center}
+ \begin{tikzpicture}[scale=0.45]
+ \draw[gray!60] (0,0) grid (17,11);
+ \draw[->, thick] (-0.5,0) -- (17.5,0);
+ \draw[->, thick] (0,-0.5) -- (0,11.5);
+ \foreach \x in {1,...,16} {
+ \draw (\x,-0.15) -- (\x,0.15);
+ \node[below, font=\tiny] at (\x,-0.15) {$\x$};
+ }
+ \foreach \y in {1,...,10} {
+ \draw (-0.15,\y) -- (0.15,\y);
+ \node[left, font=\tiny] at (-0.15,\y) {$\y$};
+ }
+ \fill (0,0) circle (3pt) node[above right, font=\scriptsize] {$A$};
+ \fill (3,1) circle (3pt) node[above right, font=\scriptsize] {$B$};
+ \fill (0,10) circle (3pt) node[above right, font=\scriptsize] {$C$};
+ \fill (2,9) circle (3pt) node[above right, font=\scriptsize] {$D$};
+ \draw[very thick] (15,3) rectangle (16,5);
+ \fill (15,3) circle (3pt) (16,3) circle (3pt) (16,5) circle (3pt) (15,5) circle (3pt);
+ \end{tikzpicture}
+ \end{center}
+
+\choices{$0$}{$1$}{$2$}{$3$}{$4$}
+\end{problem}
+
+\begin{problem-en}
 A rectangle, with sides parallel to the $x$-axis and $y$-axis, has opposite vertices located at $(15, 3)$ and $(16, 5)$. A line is drawn through points $A(0, 0)$ and $B(3, 1)$. Another line is drawn through points $C(0, 10)$ and $D(2, 9)$. How many points on the rectangle lie on at least one of the two lines?
 
  \begin{center}
@@ -47,4 +73,4 @@ A rectangle, with sides parallel to the $x$-axis and $y$-axis, has opposite vert
  \item $3$
  \item $4$
  \end{enumerate}
-\end{problem}
+\end{problem-en}

@@ -11,11 +11,22 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2020-6kn7/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2020-6kn7/asli/amc-8-2020-24.txt
 % ---
 \begin{problem}
+Sebuah daerah persegi besar dipasangi $n^2$ ubin persegi abu-abu, masing-masing berukuran $s$ inci pada sisinya. Sebuah garis tepi selebar $d$ inci mengelilingi setiap ubin. Gambar di bawah menunjukkan kasus untuk $n=3$. Ketika $n=24$, $576$ ubin abu-abu menutupi $64\%$ dari luas daerah persegi besar. Berapakah perbandingan $\frac{d}{s}$ untuk nilai $n$ yang lebih besar ini?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+ \draw[thick] (0,0) rectangle (13,13);
+ \foreach \i in {1,5,9} \foreach \j in {1,5,9} \filldraw[fill=gbB!20,thick] (\i,\j) rectangle ++(3,3);
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac6{25}$}{$\frac14$}{$\frac9{25}$}{$\frac7{16}$}{$\frac9{16}$}
+\end{problem}
+
+\begin{problem-en}
 A large square region is paved with $n^2$ gray square tiles, each measuring $s$ inches on a side. A border $d$ inches wide surrounds each tile. The figure below shows the case for $n = 3$. When $n = 24$, the $576$ gray tiles cover $64\%$ of the area of the large square region. What is the ratio $\frac{d}{s}$ for this larger value of $n$?
 \begin{center}
 \begin{tikzpicture}[scale=0.35]
@@ -24,4 +35,4 @@ A large square region is paved with $n^2$ gray square tiles, each measuring $s$ 
 \end{tikzpicture}
 \end{center}
 \choices{$\frac{6}{25}$}{$\frac14$}{$\frac{9}{25}$}{$\frac{7}{16}$}{$\frac{9}{16}$}
-\end{problem}
+\end{problem-en}

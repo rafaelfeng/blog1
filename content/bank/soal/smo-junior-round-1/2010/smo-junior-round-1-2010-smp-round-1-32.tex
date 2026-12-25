@@ -13,14 +13,40 @@
 %   atribusi: SMO Junior Round 1 2010 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2010-smp-round-1-t7j9/Singapore_Mathematical_Olympiad_(SMO)_2010_Junior_Section,_Round_1.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '23'
-% periksa:
-%   - pilihan
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2010-smp-round-1-t7j9/asli/smo-junior-round-1-2010-smp-round-1-32.txt
 % ---
 \begin{problem}
+Diketahui $ABCD$ adalah persegi. Titik-titik $E$ dan $F$ terletak pada sisi $BC$ dan $CD$ berturut-turut, sedemikian sehingga $BE = CF = \frac{1}{3}AB$. $G$ adalah perpotongan dari $BF$ dan $DE$. Jika
+\[
+\frac{\text{Luas } ABGD}{\text{Luas } ABCD} = \frac{m}{n}
+\]
+dalam bentuk paling sederhana, tentukan nilai dari $m + n$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (A) at (0,3);
+\coordinate (B) at (3,3);
+\coordinate (C) at (3,0);
+\coordinate (D) at (0,0);
+\coordinate (E) at (3,2);
+\coordinate (F) at (2,0);
+\coordinate (G) at (2.57,1.71);
+\draw (A) -- (B) -- (C) -- (D) -- cycle;
+\draw (B) -- (F);
+\draw (D) -- (E);
+\node[above left] at (A) {$A$};
+\node[above right] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[below left] at (D) {$D$};
+\node[right] at (E) {$E$};
+\node[below] at (F) {$F$};
+\node[above left] at (G) {$G$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
 Given that $ABCD$ is a square. Points $E$ and $F$ lie on the side $BC$ and $CD$ respectively, such
 that $BE = CF = \frac{1}{3}AB$. $G$ is the intersection of $BF$ and $DE$. If
 \[
@@ -49,4 +75,4 @@ is in its lowest term, find the value of $m + n$.
 \node[above left] at (G) {$G$};
 \end{tikzpicture}
 \end{center}
-\end{problem}
+\end{problem-en}

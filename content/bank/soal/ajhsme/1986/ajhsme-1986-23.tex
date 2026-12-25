@@ -1,0 +1,63 @@
+% ---
+% id: ajhsme-1986-23
+% status: tinjau
+% sumber:
+%   label: AJHSME 1986/23
+%   kompetisi: AJHSME
+%   tahun: 1986
+%   nomor: '23'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1986_AJHSME_Problems/Problem_23
+%   atribusi: AJHSME 1986
+%   asal: Archive 3.zip (AJHSME_1986.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Lingkaran besar berdiameter $\text{AC}$. Kedua lingkaran kecil berpusat pada $\text{AC}$ dan tepat bersinggungan di $\text{O}$, pusat lingkaran besar. Jika masing-masing lingkaran kecil berjari-jari $1$, berapa nilai perbandingan luas daerah yang diarsir terhadap luas salah satu lingkaran kecil?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\fill[black] (2,0) arc (0:180:2) -- cycle;
+\fill[white] (0,0) arc (0:180:1) -- cycle;
+\fill[white] (2,0) arc (0:180:1) -- cycle;
+\draw[line width=0.8pt] (0,0) circle (2);
+\draw[line width=0.8pt] (-1,0) circle (1);
+\draw[line width=0.8pt] (1,0) circle (1);
+\draw[dashed] (-2,0)--(2,0);
+\fill (-1,0) circle (1.5pt) (0,0) circle (1.5pt) (1,0) circle (1.5pt);
+\node[left] at (-2,0) {A};
+\node[right] at (2,0) {C};
+\node[below right] at (0,0) {O};
+\node[above] at (-0.5,0) {$1$};
+\node[above] at (1.5,0) {$1$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\text{antara }\frac{1}{2}\text{ dan 1}$}{$1$}{$\text{antara 1 dan }\frac{3}{2}$}{$\text{antara }\frac{3}{2}\text{ dan 2}$}{$\text{tidak dapat ditentukan dari informasi yang diberikan}$}
+\end{problem}
+
+\begin{problem-en}
+The large circle has diameter $\text{AC}$. The two small circles have their centers on $\text{AC}$ and just touch at $\text{O}$, the center of the large circle. If each small circle has radius $1$, what is the value of the ratio of the area of the shaded region to the area of one of the small circles?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\fill[black] (2,0) arc (0:180:2) -- cycle;
+\fill[white] (0,0) arc (0:180:1) -- cycle;
+\fill[white] (2,0) arc (0:180:1) -- cycle;
+\draw[line width=0.8pt] (0,0) circle (2);
+\draw[line width=0.8pt] (-1,0) circle (1);
+\draw[line width=0.8pt] (1,0) circle (1);
+\draw[dashed] (-2,0)--(2,0);
+\fill (-1,0) circle (1.5pt) (0,0) circle (1.5pt) (1,0) circle (1.5pt);
+\node[left] at (-2,0) {A};
+\node[right] at (2,0) {C};
+\node[below right] at (0,0) {O};
+\node[above] at (-0.5,0) {$1$};
+\node[above] at (1.5,0) {$1$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\text{between }\frac{1}{2}\text{ and 1}$}{$1$}{$\text{between 1 and }\frac{3}{2}$}{$\text{between }\frac{3}{2}\text{ and 2}$}{$\text{cannot be determined from the information given}$}
+\end{problem-en}

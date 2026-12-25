@@ -7,7 +7,7 @@
 %   tahun: 1999
 %   peserta: beregu
 %   nomor: '5'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 1999
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-1999-beregu-jv48/tempel.tex
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-1999-beregu-jv48/asli/iwymic-1999-beregu-5.txt
 % ---
 \begin{problem}
-The diagram below shows a blank $5 \times 5$ table. Each cell is to be filled in with one of the numbers $1, 2, 3, 4$ and $5$, so there is exactly one number of each kind in each row, each column and each of the two long diagonals. The score of a completed table is the sum of the numbers in the four shaded cells. What is the highest possible score of a completed table?
+Gambar di bawah ini menunjukkan tabel $5\times5$ yang masih kosong. Setiap sel akan diisi dengan salah satu bilangan 1, 2, 3, 4, dan 5, sehingga tepat ada satu bilangan dari setiap jenis di setiap baris, setiap kolom, dan setiap diagonal panjang. Skor dari tabel yang telah lengkap adalah jumlah bilangan-bilangan pada empat sel yang diarsir. Berapakah skor tertinggi yang mungkin dari tabel yang lengkap?
+
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
  \fill[gbB!20] (0,3) rectangle (1,4);
@@ -27,3 +28,17 @@ The diagram below shows a blank $5 \times 5$ table. Each cell is to be filled in
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+The diagram below shows a blank $5 \times 5$ table. Each cell is to be filled in with one of the numbers $1, 2, 3, 4$ and $5$, so there is exactly one number of each kind in each row, each column and each of the two long diagonals. The score of a completed table is the sum of the numbers in the four shaded cells. What is the highest possible score of a completed table?
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+ \fill[gbB!20] (0,3) rectangle (1,4);
+ \fill[gbB!20] (1,2) rectangle (2,3);
+ \fill[gbB!20] (2,1) rectangle (3,2);
+ \fill[gbB!20] (3,0) rectangle (4,1);
+ \draw[gbA] (0,0) grid (5,5);
+ \draw[thick] (0,0) rectangle (5,5);
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

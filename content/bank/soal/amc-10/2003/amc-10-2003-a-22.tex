@@ -1,0 +1,78 @@
+% ---
+% id: amc-10-2003-a-22
+% status: tinjau
+% sumber:
+%   label: AMC 10 2003 A/22
+%   kompetisi: AMC 10
+%   tahun: 2003
+%   babak: A
+%   nomor: '22'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_10A_Problems/Problem_22
+%   atribusi: AMC 10 2003 A
+%   asal: Archive 3.zip (AMC_10A_2003.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Pada persegi panjang $ABCD$, diketahui $AB=8$, $BC=9$, $H$ terletak pada $BC$ dengan $BH=6$, $E$ terletak pada $AD$ dengan $DE=4$, garis $EC$ memotong garis $AH$ di $G$, dan $F$ terletak pada garis $AD$ dengan $GF \perp AF$. Tentukan panjang $GF$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+\coordinate (D) at (0,0);
+\coordinate (E) at (4,0);
+\coordinate (A) at (9,0);
+\coordinate (B) at (9,8);
+\coordinate (H) at (3,8);
+\coordinate (C) at (0,8);
+\coordinate (G) at (-6,20);
+\coordinate (F) at (-6,0);
+\draw (D) -- (A) -- (B) -- (C) -- (D) -- (F) -- (G) -- (E);
+\draw (A) -- (G);
+\node at (F) [anchor=east] {$F$};
+\node at (G) [anchor=east] {$G$};
+\node at (C) [anchor=north east] {$C$};
+\node at (H) [anchor=south] {$H$};
+\node at (6,8) [anchor=south] {$6$};
+\node at (B) [anchor=south west] {$B$};
+\node at (A) [anchor=north east] {$A$};
+\node at (E) [anchor=north] {$E$};
+\node at (2,0) [anchor=north] {$4$};
+\node at (D) [anchor=north] {$D$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$16$}{$20$}{$24$}{$28$}{$30$}
+\end{problem}
+
+\begin{problem-en}
+In rectangle $ABCD$, we have $AB=8$, $BC=9$, $H$ is on $BC$ with $BH=6$, $E$ is on $AD$ with $DE=4$, line $EC$ intersects line $AH$ at $G$, and $F$ is on line $AD$ with $GF \perp AF$. Find the length of $GF$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+\coordinate (D) at (0,0);
+\coordinate (E) at (4,0);
+\coordinate (A) at (9,0);
+\coordinate (B) at (9,8);
+\coordinate (H) at (3,8);
+\coordinate (C) at (0,8);
+\coordinate (G) at (-6,20);
+\coordinate (F) at (-6,0);
+\draw (D) -- (A) -- (B) -- (C) -- (D) -- (F) -- (G) -- (E);
+\draw (A) -- (G);
+\node at (F) [anchor=east] {$F$};
+\node at (G) [anchor=east] {$G$};
+\node at (C) [anchor=north east] {$C$};
+\node at (H) [anchor=south] {$H$};
+\node at (6,8) [anchor=south] {$6$};
+\node at (B) [anchor=south west] {$B$};
+\node at (A) [anchor=north east] {$A$};
+\node at (E) [anchor=north] {$E$};
+\node at (2,0) [anchor=north] {$4$};
+\node at (D) [anchor=north] {$D$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$16$}{$20$}{$24$}{$28$}{$30$}
+\end{problem-en}

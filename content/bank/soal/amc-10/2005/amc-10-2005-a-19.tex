@@ -1,0 +1,64 @@
+% ---
+% id: amc-10-2005-a-19
+% status: tinjau
+% sumber:
+%   label: AMC 10 2005 A/19
+%   kompetisi: AMC 10
+%   tahun: 2005
+%   babak: A
+%   nomor: '19'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_10A_Problems/Problem_19
+%   atribusi: AMC 10 2005 A
+%   asal: Archive 3.zip (AMC_10A_2005.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: D
+% ---
+\begin{problem}
+Tiga persegi bersisi satu inci diletakkan dengan alasnya pada satu garis. Persegi tengah diangkat dan diputar $45^{\circ}$, seperti ditunjukkan. Kemudian persegi tersebut diposisikan di tengah dan diturunkan ke lokasi semula hingga menyentuh kedua persegi di sampingnya. Berapa inci jarak titik $B$ dari garis tempat alas-alas persegi semula diletakkan?
+
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\draw (0,0) -- (1.8333,0);
+\fill[gray!30] (0.6667,0) -- (0.6667,0.5) -- (1.1667,0.5) -- (1.1667,0) -- cycle;
+\draw (0.1667,0) -- (0.6667,0) -- (0.6667,0.5) -- (0.1667,0.5) -- cycle;
+\draw (0.6667,0) -- (0.6667,0.5) -- (1.1667,0.5) -- (1.1667,0) -- cycle;
+\draw (1.1667,0) -- (1.1667,0.5) -- (1.6667,0.5) -- (1.6667,0) -- cycle;
+\draw (2,0) -- (3.8333,0);
+\draw (2.1667,0) -- (2.6667,0) -- (2.6667,0.5) -- (2.1667,0.5) -- cycle;
+\draw (3.1667,0) -- (3.1667,0.5) -- (3.6667,0.5) -- (3.6667,0) -- cycle;
+\fill[gray!30] (2.9167,0.25) -- (3.2667,0.6111) -- (2.9167,0.9667) -- (2.5667,0.6111) -- cycle;
+\draw (2.9167,0.25) -- (3.2667,0.6111) -- (2.9167,0.9667) -- (2.5667,0.6111) -- cycle;
+\node at (0.6667,0.5) [anchor=south east] {$B$};
+\node at (2.9167,0.9667) [anchor=south] {$B$};
+\draw[->] (0.6667,0.55) .. controls (1,0.8) .. (2.8667,0.9667);
+\end{tikzpicture}
+\end{center}
+
+\choices{$1$}{$\sqrt{2}$}{$\frac{3}{2}$}{$\sqrt{2}+\frac{1}{2}$}{$2$}
+\end{problem}
+
+\begin{problem-en}
+Three one-inch squares are placed with their bases on a line. The center square is lifted out and rotated $45^{\circ}$, as shown. Then it is centered and lowered into its original location until it touches both of the adjoining squares. How many inches is the point $B$ from the line on which the bases of the original squares were placed?
+
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\draw (0,0) -- (1.8333,0);
+\fill[gray!30] (0.6667,0) -- (0.6667,0.5) -- (1.1667,0.5) -- (1.1667,0) -- cycle;
+\draw (0.1667,0) -- (0.6667,0) -- (0.6667,0.5) -- (0.1667,0.5) -- cycle;
+\draw (0.6667,0) -- (0.6667,0.5) -- (1.1667,0.5) -- (1.1667,0) -- cycle;
+\draw (1.1667,0) -- (1.1667,0.5) -- (1.6667,0.5) -- (1.6667,0) -- cycle;
+\draw (2,0) -- (3.8333,0);
+\draw (2.1667,0) -- (2.6667,0) -- (2.6667,0.5) -- (2.1667,0.5) -- cycle;
+\draw (3.1667,0) -- (3.1667,0.5) -- (3.6667,0.5) -- (3.6667,0) -- cycle;
+\fill[gray!30] (2.9167,0.25) -- (3.2667,0.6111) -- (2.9167,0.9667) -- (2.5667,0.6111) -- cycle;
+\draw (2.9167,0.25) -- (3.2667,0.6111) -- (2.9167,0.9667) -- (2.5667,0.6111) -- cycle;
+\node at (0.6667,0.5) [anchor=south east] {$B$};
+\node at (2.9167,0.9667) [anchor=south] {$B$};
+\draw[->] (0.6667,0.55) .. controls (1,0.8) .. (2.8667,0.9667);
+\end{tikzpicture}
+\end{center}
+
+\choices{$1$}{$\sqrt{2}$}{$\frac{3}{2}$}{$\sqrt{2}+\frac{1}{2}$}{$2$}
+\end{problem-en}

@@ -7,7 +7,7 @@
 %   tahun: 2024
 %   peserta: beregu
 %   nomor: '8'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2024
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2024-beregu-cd6k/tempel.tex
@@ -15,5 +15,35 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2024-beregu-cd6k/asli/iwymic-2024-beregu-8.txt
 % ---
 \begin{problem}
-A subsquare of a grid of unit squares is a square of any size that is bounded by lines of the grid. For example, a $2 \times 2$ grid has $5$ subsquares. Suppose an $m \times n$ grid of unit squares has exactly $2024$ subsquares of all sizes; what is the smallest possible value of $mn$?
+Subpersegi dari kisi persegi-persegi satuan adalah persegi dengan ukuran sebarang yang dibatasi oleh garis-garis kisi. Sebagai contoh, kisi $2\times2$ memiliki 5 subpersegi.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+ \draw[thick] (0,0) grid (2,2);
+ \node at (0.5,1.5) {1}; \node at (1.5,1.5) {2};
+ \node at (0.5,0.5) {3}; \node at (1.5,0.5) {4};
+ \draw[gray!50] (3,0) grid (5,2);
+ \draw[thick] (3,0) rectangle (5,2);
+ \node at (4,1) {5};
+\end{tikzpicture}
+\end{center}
+
+Misalkan kisi persegi-persegi satuan berukuran $m\times n$ memiliki tepat 2024 subpersegi dari semua ukuran, berapakah nilai terkecil yang mungkin dari $mn$?
 \end{problem}
+
+\begin{problem-en}
+A subsquare of a grid of unit squares is a square of any size that is bounded by lines of the grid. For example, a $2\times2$ grid has 5 subsquares.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+ \draw[thick] (0,0) grid (2,2);
+ \node at (0.5,1.5) {1}; \node at (1.5,1.5) {2};
+ \node at (0.5,0.5) {3}; \node at (1.5,0.5) {4};
+ \draw[gray!50] (3,0) grid (5,2);
+ \draw[thick] (3,0) rectangle (5,2);
+ \node at (4,1) {5};
+\end{tikzpicture}
+\end{center}
+
+Suppose an $m\times n$ grid of unit squares has exactly 2024 subsquares of all sizes, what is the smallest possible value of $mn$?
+\end{problem-en}

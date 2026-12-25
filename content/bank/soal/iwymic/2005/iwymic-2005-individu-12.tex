@@ -7,7 +7,7 @@
 %   tahun: 2005
 %   peserta: individu
 %   nomor: '12'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2005
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2005-individu-47kt/gemini-code-1797807744613.txt
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2005-individu-47kt/asli/iwymic-2005-individu-12.txt
 % ---
 \begin{problem}
-In the figure, $PQRS$ is a rectangle of area $10$. $A$ is a point on $RS$ and $B$ is a point on $PS$ such that the area of triangle $QAB$ is $4$. Determine the smallest possible value of $PB+AR$.
+Pada gambar, $PQRS$ adalah persegi panjang dengan luas 10. $A$ adalah titik pada $RS$ dan $B$ adalah titik pada $PS$ sehingga luas segitiga $QAB$ adalah 4. Tentukan nilai terkecil yang mungkin dari $PB+AR$.
+
 \begin{center}
 \begin{tikzpicture}[scale=1.1]
  \coordinate (P) at (0,2.5);
@@ -31,3 +32,21 @@ In the figure, $PQRS$ is a rectangle of area $10$. $A$ is a point on $RS$ and $B
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In the figure, $PQRS$ is a rectangle of area $10$. $A$ is a point on $RS$ and $B$ is a point on $PS$ such that the area of triangle $QAB$ is $4$. Determine the smallest possible value of $PB+AR$.
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+ \coordinate (P) at (0,2.5);
+ \coordinate (Q) at (0,0);
+ \coordinate (R) at (4.0,0);
+ \coordinate (S) at (4.0,2.5);
+ \coordinate (B) at (1.8,2.5);
+ \coordinate (A) at (4.0,1.111);
+ \draw[thick] (P) -- (Q) -- (R) -- (S) -- cycle;
+ \draw[thick] (Q) -- (B) -- (A) -- cycle;
+ \foreach \p/\a in {P/above left, Q/below left, R/below right, S/above right, B/above, A/right}
+ \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

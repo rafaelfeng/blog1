@@ -1,0 +1,56 @@
+% ---
+% id: amc-10-2025-a-13
+% status: tinjau
+% sumber:
+%   label: AMC 10 2025 A/13
+%   kompetisi: AMC 10
+%   tahun: 2025
+%   babak: A
+%   nomor: '13'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_10A_Problems/Problem_13
+%   atribusi: AMC 10 2025 A
+%   asal: Archive 3.zip (AMC_10A_2025.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: D
+% ---
+\begin{problem}
+Pada gambar di bawah ini, persegi terluar memuat tak berhingga banyak persegi, masing-masing dengan pusat yang sama dan sisi-sisi sejajar persegi terluar. Perbandingan panjang sisi sebuah persegi terhadap panjang sisi persegi dalam berikutnya adalah $k$, dengan $0 < k < 1.$ Celah-celah di antara persegi-persegi diarsir bergantian seperti ditunjukkan pada gambar (yang tidak harus digambar sesuai skala). Luas bagian yang diarsir dari gambar adalah $64\%$ dari luas persegi semula. Berapakah $k$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\foreach \i in {12,11,...,0} {
+ \pgfmathsetmacro{\s}{6*0.767^\i}
+ \pgfmathtruncatemacro{\shade}{mod(12-\i,2)}
+ \ifnum\shade=0
+ \filldraw[fill=red!30,draw=black] ({-\s/2},{-\s/2}) rectangle ({\s/2},{\s/2});
+ \else
+ \filldraw[fill=white,draw=black] ({-\s/2},{-\s/2}) rectangle ({\s/2},{\s/2});
+ \fi
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{3}{5}$}{$\frac{16}{25}$}{$\frac{2}{3}$}{$\frac{3}{4}$}{$\frac{4}{5}$}
+\end{problem}
+
+\begin{problem-en}
+In the figure below, the outside square contains infinitely many squares, each of them with the same center and sides parallel to the outside square. The ratio of the side length of a square to the side length of the next inner square is $k$, where $0 < k < 1.$ The spaces between squares are alternately shaded as shown in the figure (which is not necessarily drawn to scale). The area of the shaded portion of the figure is $64\%$ of the area of the original square. What is $k$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\foreach \i in {12,11,...,0} {
+ \pgfmathsetmacro{\s}{6*0.767^\i}
+ \pgfmathtruncatemacro{\shade}{mod(12-\i,2)}
+ \ifnum\shade=0
+ \filldraw[fill=red!30,draw=black] ({-\s/2},{-\s/2}) rectangle ({\s/2},{\s/2});
+ \else
+ \filldraw[fill=white,draw=black] ({-\s/2},{-\s/2}) rectangle ({\s/2},{\s/2});
+ \fi
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{3}{5}$}{$\frac{16}{25}$}{$\frac{2}{3}$}{$\frac{3}{4}$}{$\frac{4}{5}$}
+\end{problem-en}

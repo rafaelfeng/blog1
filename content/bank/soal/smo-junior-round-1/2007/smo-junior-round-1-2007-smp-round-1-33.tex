@@ -13,15 +13,11 @@
 %   atribusi: SMO Junior Round 1 2007 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2007-smp-round-1-7v8i/SMO_2007_Junior_Section_Round_1.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '34'
-% periksa:
-%   - pilihan
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2007-smp-round-1-7v8i/asli/smo-junior-round-1-2007-smp-round-1-33.txt
 % ---
 \begin{problem}
-In the following diagram, $ABCD$ is a square, and $E$ is the center of the square $ABCD$. $P$ is a point on a semi-circle with diameter $AB$. $Q$ is a point on a semi-circle with diameter $AD$. Moreover, $Q$, $A$ and $P$ are collinear (that is, they are on the same line). Suppose $QA = 14$ cm, $AP = 46$ cm, and $AE = x$ cm. Find the value of $x$.
+Pada diagram berikut, $ABCD$ adalah persegi, dan $E$ adalah pusat dari persegi $ABCD$. $P$ adalah titik pada setengah lingkaran dengan diameter $AB$. $Q$ adalah titik pada setengah lingkaran dengan diameter $AD$. Selain itu, $Q$, $A$ dan $P$ segaris (yaitu, mereka terletak pada garis yang sama). Misalkan $QA = 14$ cm, $AP = 46$ cm, dan $AE = x$ cm. Tentukan nilai dari $x$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.55]
@@ -44,3 +40,28 @@ In the following diagram, $ABCD$ is a square, and $E$ is the center of the squar
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In the following diagram, $ABCD$ is a square, and $E$ is the center of the square $ABCD$. $P$ is a point on a semi-circle with diameter $AB$. $Q$ is a point on a semi-circle with diameter $AD$. Moreover, $Q$, $A$ and $P$ are collinear (that is, they are on the same line). Suppose $QA = 14$ cm, $AP = 46$ cm, and $AE = x$ cm. Find the value of $x$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\coordinate (A) at (0,4);
+\coordinate (B) at (6,4);
+\coordinate (C) at (6,-2);
+\coordinate (D) at (0,-2);
+\draw (A) -- (B) -- (C) -- (D) -- cycle;
+\draw (0,4) arc (180:0:3);
+\draw (0,-2) arc (270:90:3);
+\draw (-2.4,2.8) -- (4.8,6.4);
+\fill (3,1) circle (2pt);
+\node[above left] at (A) {$A$};
+\node[right] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[below] at (D) {$D$};
+\node[above right] at (4.8,6.4) {$P$};
+\node[above left] at (-2.4,2.8) {$Q$};
+\node[below] at (3,1) {$E$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

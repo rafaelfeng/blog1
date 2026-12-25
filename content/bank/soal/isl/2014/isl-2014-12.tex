@@ -12,12 +12,21 @@
 %   atribusi: ISL 2014
 %   asal: masuk/2026-12-24-isl-2014-3hvp/IMO_Shortlist_2014.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
-% jawaban: proof
 % asli: content/bank/masuk/2026-12-24-isl-2014-3hvp/asli/isl-2014-12.txt
 % ---
 \begin{problem}
+(C6) Diberikan setumpuk kartu takhingga, masing-masing dengan bilangan real tertulis padanya. Untuk setiap bilangan real $x$, terdapat tepat satu kartu dalam tumpukan yang memiliki $x$ tertulis padanya. Kini dua pemain mengambil himpunan $A$ dan $B$ yang saling lepas berisi masing-masing $100$ kartu dari tumpukan ini. Kita ingin mendefinisikan aturan yang menyatakan salah satu dari mereka sebagai pemenang. Aturan ini harus memenuhi syarat berikut:
+
+\begin{itemize}
+\item[(1)] Pemenang hanya bergantung pada urutan relatif dari $200$ kartu: jika kartu-kartu diletakkan dalam urutan naik tertutup dan kita diberi tahu kartu mana milik pemain mana, tetapi bukan bilangan apa yang tertulis padanya, kita masih dapat menentukan pemenang.
+\item[(2)] Jika kita menulis anggota-anggota dari kedua himpunan dalam urutan naik sebagai $A = \{a_1, a_2, \dots, a_{100}\}$ dan $B = \{b_1, b_2, \dots, b_{100}\}$, dan $a_i > b_i$ untuk semua $i$, maka $A$ mengalahkan $B$.
+\item[(3)] Jika tiga pemain mengambil tiga himpunan saling lepas $A$, $B$, $C$ dari tumpukan, $A$ mengalahkan $B$ dan $B$ mengalahkan $C$, maka $A$ juga mengalahkan $C$.
+\end{itemize}
+
+Ada berapa banyak cara untuk mendefinisikan aturan semacam itu? Di sini, kita menganggap dua aturan berbeda jika terdapat dua himpunan $A$ dan $B$ sehingga $A$ mengalahkan $B$ menurut satu aturan, tetapi $B$ mengalahkan $A$ menurut yang lainnya.
+\end{problem}
+
+\begin{problem-en}
 (C6) We are given an infinite deck of cards, each with a real number on it. For every real number $x$, there is exactly one card in the deck that has $x$ written on it. Now two players draw disjoint sets $A$ and $B$ of $100$ cards each from this deck. We would like to define a rule that declares one of them a winner. This rule should satisfy the following conditions:
 
 \begin{itemize}
@@ -27,4 +36,4 @@
 \end{itemize}
 
 How many ways are there to define such a rule? Here, we consider two rules as different if there exist two sets $A$ and $B$ such that $A$ beats $B$ according to one rule, but $B$ beats $A$ according to the other.
-\end{problem}
+\end{problem-en}

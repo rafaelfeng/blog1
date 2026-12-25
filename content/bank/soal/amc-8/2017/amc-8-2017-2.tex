@@ -11,11 +11,32 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2017-ovsz/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2017-ovsz/asli/amc-8-2017-2.txt
 % ---
 \begin{problem}
+Alicia, Brenda, dan Colby adalah para kandidat dalam pemilihan ketua murid baru-baru ini. Diagram lingkaran di bawah menunjukkan bagaimana suara-suara terbagi di antara ketiga kandidat tersebut. Jika Brenda menerima $36$ suara, maka berapa suara yang diberikan seluruhnya?
+
+\begin{center}
+\begin{tikzpicture}[scale=2.2,line width=0.8pt]
+\filldraw[fill=lightgray] (0,0) -- (0,1) arc (90:180:1) -- cycle;
+\filldraw[fill=gray] (0,0) -- (0.309,-0.951) arc (-72:90:1) -- cycle;
+\draw (0,0) -- (-1,0);
+\draw (0,0) -- (0,1);
+\draw (0,0) -- (0.309,-0.951);
+\draw (-1,0) arc (180:288:1);
+\node at (-0.5,0.5) {Colby};
+\node at (-0.5,0.3) {25\%};
+\node at (0.7,0.2) {Alicia};
+\node at (0.7,0) {45\%};
+\node at (-0.5,-0.4) {Brenda};
+\node at (-0.5,-0.6) {30\%};
+\end{tikzpicture}
+\end{center}
+
+\choices{$70$}{$84$}{$100$}{$106$}{$120$}
+\end{problem}
+
+\begin{problem-en}
 Alicia, Brenda, and Colby were the candidates in a recent election for student president. The pie chart below shows how the votes were distributed among the three candidates. If Brenda received $36$ votes, then how many votes were cast all together?
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
@@ -34,4 +55,4 @@ Alicia, Brenda, and Colby were the candidates in a recent election for student p
 \end{tikzpicture}
 \end{center}
 \choices{$70$}{$84$}{$100$}{$106$}{$120$}
-\end{problem}
+\end{problem-en}

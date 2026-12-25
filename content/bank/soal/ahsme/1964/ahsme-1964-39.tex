@@ -43,3 +43,32 @@ Misalkan $s=AA'+BB'+CC'$. Maka, untuk semua posisi titik $P$, $s$ kurang dari:
 
 \choices{$2a+b$}{$2a+c$}{$2b+c$}{$a+2b$}{$a+b+c$}
 \end{problem}
+
+\begin{problem-en}
+The magnitudes of the sides of $\triangle ABC$ are $a, b$, and $c$, as shown, with $c\le b\le a$.
+Through interior point $P$ and the vertices $A, B, C$, lines are drawn meeting the opposite sides in $A', B', C'$, respectively.
+Let $s=AA'+BB'+CC'$. Then, for all positions of point $P$, $s$ is less than:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+\coordinate (A) at (0,0); \coordinate (B) at (2,4.5); \coordinate (C) at (6,0);
+\coordinate (P) at (2.8,1.8);
+\coordinate (Ap) at (3.818,2.455); \coordinate (Bp) at (3.333,0); \coordinate (Cp) at (1.2,2.7);
+\draw (A)--(B)--(C)--cycle;
+\draw (A)--(Ap); \draw (B)--(Bp); \draw (C)--(Cp);
+\fill (P) circle (1.5pt);
+\node at (4.4,1.8) [right] {$a$};
+\node at (3,0) [below] {$b$};
+\node at (1,2.25) [left] {$c$};
+\node at (A) [below left] {$A$};
+\node at (B) [above] {$B$};
+\node at (C) [below right] {$C$};
+\node at (P) [right] {$P$};
+\node at (Ap) [right] {$A'$};
+\node at (Bp) [below] {$B'$};
+\node at (Cp) [left] {$C'$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$2a+b$}{$2a+c$}{$2b+c$}{$a+2b$}{$a+b+c$}
+\end{problem-en}

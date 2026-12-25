@@ -11,10 +11,36 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-20-amc-8-2024-bbgf/gemini-code-1797773600367.txt
 %   ditambahkan: '2026-12-20'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-20-amc-8-2024-bbgf/asli/amc-8-2024-25.txt
 % ---
 \begin{problem}
-A small airplane has $4$ rows of seats with $3$ seats in each row. Eight passengers have boarded the plane and are distributed randomly among the seats. A married couple is next to board. What is the probability there will be 2 adjacent seats in the same row for the couple?
+Sebuah pesawat terbang memiliki $4$ baris kursi dengan $3$ kursi pada setiap baris. Delapan penumpang telah naik ke pesawat dan tersebar secara acak di antara kursi-kursi. Sepasang suami istri akan naik berikutnya. Berapakah peluang bahwa akan terdapat $2$ kursi bersebelahan pada baris yang sama untuk pasangan tersebut?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\foreach \r in {0,...,3} {
+ \foreach \c in {0,...,2} {
+ \draw[rounded corners=0.1cm,thick] (1.1*\c,1.3*\r) rectangle (1.1*\c+1,1.3*\r+1);
+ }
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$\dfrac{8}{15}$}{$\dfrac{32}{55}$}{$\dfrac{20}{33}$}{$\dfrac{34}{55}$}{$\dfrac{8}{11}$}
 \end{problem}
+
+\begin{problem-en}
+An airplane has $4$ rows of seats with $3$ seats in each row. Eight passengers have boarded the plane and are distributed randomly among the seats. A married couple is next to board. What is the probability there will be $2$ adjacent seats in the same row for the couple?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\foreach \r in {0,...,3} {
+ \foreach \c in {0,...,2} {
+ \draw[rounded corners=0.1cm,thick] (1.1*\c,1.3*\r) rectangle (1.1*\c+1,1.3*\r+1);
+ }
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$\dfrac{8}{15}$}{$\dfrac{32}{55}$}{$\dfrac{20}{33}$}{$\dfrac{34}{55}$}{$\dfrac{8}{11}$}
+\end{problem-en}

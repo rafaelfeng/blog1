@@ -122,7 +122,7 @@ function paketPage({ site, set, comp, tax, near = {} }) {
     ${near.lalu || near.nanti ? `<nav class="ps-near" aria-label="Naskah lain">${[['lalu', 'Sebelumnya'], ['nanti', 'Berikutnya']].filter(([k]) => near[k]).map(([k, t]) => `<a class="ps-near-${k}" href="../${e(near[k].key)}/index.html"><span>${t}</span><strong>${e([near[k].k, near[k].y, near[k].jenjangNama, near[k].r].filter(Boolean).join(' '))}</strong></a>`).join('')}</nav>` : ''}
     ${creditLine(sourcesOf(set.list))}
     <script src="${rel}assets/js/paket.js"></script>`;
-  return layout({ site, rel, title, bodyClass: 'tool-page bank-page paket-do clean', body: (site.rencana ? Belajar.gaya(rel) : '') + body, skrip: site.rencana ? ['soal-saya.js'] : [] });
+  return layout({ site, rel, title, nav: 'koleksi', bersama: true, bodyClass: 'tool-page bank-page paket-do clean', body: (site.rencana ? Belajar.gaya(rel) : '') + body, skrip: site.rencana ? ['soal-saya.js'] : [] });
 }
 
 // ------------------------------------------------------------------ printable pages

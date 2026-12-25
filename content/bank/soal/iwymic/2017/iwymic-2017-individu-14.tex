@@ -7,7 +7,7 @@
 %   tahun: 2017
 %   peserta: individu
 %   nomor: '14'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC Individual 2017
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2017-33mm/gemini-code-1797775746379.txt
@@ -15,7 +15,7 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2017-33mm/asli/iwymic-2017-individu-14.txt
 % ---
 \begin{problem}
-Let $ABC$ be a triangle such that $\angle B=16^{\circ}$ and $\angle C=28^{\circ}$. Let $P$ be a point on $BC$ such that $\angle BAP=44^{\circ}$ and let $Q$ be a point on $AB$ such that $\angle QCB=14^{\circ}$. Find, in degrees, $\angle PQC$.
+Misalkan $ABC$ adalah segitiga sehingga $\angle B=16^\circ$ dan $\angle C=28^\circ$. Misalkan $P$ adalah titik pada $BC$ sehingga $\angle BAP=44^\circ$ dan misalkan $Q$ adalah titik pada $AB$ sehingga $\angle QCB=14^\circ$. Tentukan, dalam derajat, $\angle PQC$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
@@ -34,3 +34,24 @@ Let $ABC$ be a triangle such that $\angle B=16^{\circ}$ and $\angle C=28^{\circ}
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+Let $ABC$ be a triangle such that $\angle B=16^{\circ}$ and $\angle C=28^{\circ}$. Let $P$ be a point on $BC$ such that $\angle BAP=44^{\circ}$ and let $Q$ be a point on $AB$ such that $\angle QCB=14^{\circ}$. Find, in degrees, $\angle PQC$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (10,0);
+ \coordinate (A) at (6.497,1.863);
+ \coordinate (P) at (5.421,0);
+ \coordinate (Q) at (4.651,1.334);
+ \draw (A) -- (B) -- (C) -- cycle;
+ \draw (A) -- (P) (Q) -- (C) (P) -- (Q);
+ \node[above] at (A) {$A$};
+ \node[below left] at (B) {$B$};
+ \node[below right] at (C) {$C$};
+ \node[below] at (P) {$P$};
+ \node[above left] at (Q) {$Q$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

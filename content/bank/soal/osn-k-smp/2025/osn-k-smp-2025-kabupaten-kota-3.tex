@@ -1,0 +1,50 @@
+% ---
+% id: osn-k-smp-2025-kabupaten-kota-3
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2025 Kabupaten/Kota/3
+%   kompetisi: OSN-K SMP
+%   tahun: 2025
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '3'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN-K SMP 2025
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2025.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Jajargenjang ABCD memiliki keliling 106 cm dengan panjang sisi $\text{AB} = (3x + 1)\text{ cm}$ dan $\text{BC} = (5x - 20)\text{ cm}$. Titik E pada sisi AB sehingga DE tegak lurus AB. Titik F dan H pada ruas garis CE. Titik K pada sisi AB sehingga FK sejajar DE. Titik G berada di dalam segitiga ECD sehingga garis GF tegak lurus GH dan GF sejajar DE.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.17]
+\coordinate (A) at (0,0); \coordinate (B) at (28,0);
+\coordinate (C) at (43,20); \coordinate (D) at (15,20);
+\coordinate (E) at (15,0); \coordinate (K) at (22,0);
+\coordinate (F) at (22,5); \coordinate (G) at (22,10); \coordinate (H) at (29,10);
+\fill[red!75] (D)--(C)--(H)--(G)--(F)--(E)--cycle;
+\draw[thick] (A)--(B)--(C)--(D)--cycle;
+\draw[thick] (D)--(E);
+\draw[thick] (E)--(C);
+\draw[thick] (G)--(K);
+\draw[thick] (G)--(H);
+\draw (E) ++(1.2,0) -- ++(0,1.2) -- ++(-1.2,0);
+\foreach \p in {A,B,C,D,E,F,G,H,K} \fill[blue] (\p) circle (12pt);
+\node[below left,blue] at (A) {$A$};
+\node[below,blue] at (B) {$B$};
+\node[above right,blue] at (C) {$C$};
+\node[above left,blue] at (D) {$D$};
+\node[below,blue] at (E) {$E$};
+\node[right,blue] at (F) {$F$};
+\node[above left,blue] at (G) {$G$};
+\node[right,blue] at (H) {$H$};
+\node[below,blue] at (K) {$K$};
+\end{tikzpicture}
+\end{center}
+
+Jika panjang $\text{DE} = (3x - 7)\text{ cm}$, $\text{HC} = 2 \times \text{EF}$, dan $\text{FK} = 5\text{ cm}$, luas daerah bangun datar berwarna merah adalah \dots
+
+\choices{122,5}{185}{262,5}{280}
+\end{problem}

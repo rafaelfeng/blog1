@@ -11,11 +11,29 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-22-amc-8-2010-6yrc/tempel.tex
 %   ditambahkan: '2026-12-22'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-22-amc-8-2010-6yrc/asli/amc-8-2010-19.txt
 % ---
 \begin{problem}
+Kedua lingkaran pada gambar memiliki pusat yang sama $C$. Tali busur $\overline{AD}$ menyinggung lingkaran dalam di $B$, $AC$ adalah $10$, dan tali busur $\overline{AD}$ memiliki panjang $16$. Berapakah luas di antara kedua lingkaran tersebut?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.16]
+ \draw[thick] (0,0) circle (10);
+ \draw[thick] (0,0) circle (6);
+ \draw[thick] (-8,-6)--(8,-6);
+ \draw[thick] (0,0)--(-8,-6);
+ \draw[thick] (0,0)--(0,-6);
+ \fill (-8,-6) circle (1.6pt) node[below left] {$A$};
+ \fill (0,-6) circle (1.6pt) node[below] {$B$};
+ \fill (0,0) circle (1.6pt) node[above right] {$C$};
+ \fill (8,-6) circle (1.6pt) node[below right] {$D$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$36 \pi$}{$49 \pi$}{$64 \pi$}{$81 \pi$}{$100 \pi$}
+\end{problem}
+
+\begin{problem-en}
 The two circles pictured have the same center $C$. Chord $\overline{AD}$ is tangent to the inner circle at $B$, $AC$ is $10$, and chord $\overline{AD}$ has length $16$. What is the area between the two circles?
 \begin{center}
 \begin{tikzpicture}[scale=0.16]
@@ -31,4 +49,4 @@ The two circles pictured have the same center $C$. Chord $\overline{AD}$ is tang
 \end{tikzpicture}
 \end{center}
 \choices{$36\pi$}{$49\pi$}{$64\pi$}{$81\pi$}{$100\pi$}
-\end{problem}
+\end{problem-en}

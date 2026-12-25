@@ -8,18 +8,16 @@
 %   jenjang: SD
 %   peserta: beregu
 %   nomor: '1'
-%   negara: International
+%   negara: Internasional
 %   bidang: ko
 %   atribusi: EMIC 2021 SD
 %   asal: masuk/2026-12-24-emic-2021-sd-beregu-46tp/EMIC_2021_Team_Contest.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: 48 (computed; the answer key file in the source folder is empty); the 25 black squares in odd rows (counting from 1) must each be visited and the walk alternates between them and the other 16, so at least 48 moves are needed
 % asli: content/bank/masuk/2026-12-24-emic-2021-sd-beregu-46tp/asli/emic-2021-sd-beregu-1.txt
 % ---
 \begin{problem}
-In the diagram below, a $9\times9$ chessboard is shown where each unit square is alternately coloured in black or white and each of its four corners is coloured in black. Now, a lame bishop starts on any black square. If in each move it can go to any diagonally adjacent black square without visiting any white squares, what is the minimum number of moves required to be able to visit all the black squares, not necessarily returning to its starting square? Draw the path.
+Pada diagram di bawah, ditunjukkan papan catur $9\times9$ yang setiap petak satuannya diwarnai hitam atau putih bergantian dan masing-masing keempat sudutnya berwarna hitam. Kini, seekor gajah pincang mulai dari sebarang petak hitam. Jika dalam setiap langkah ia dapat pergi ke sebarang petak hitam yang bersebelahan secara diagonal tanpa mengunjungi petak putih mana pun, berapa banyak langkah minimum yang diperlukan untuk dapat mengunjungi semua petak hitam, tanpa harus kembali ke petak awal? Gambarlah lintasannya.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.4]
@@ -31,3 +29,17 @@ In the diagram below, a $9\times9$ chessboard is shown where each unit square is
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In the diagram below, a $9\times9$ chessboard is shown where each unit square is alternately coloured in black or white and each of its four corners is coloured in black. Now, a lame bishop starts on any black square. If in each move it can go to any diagonally adjacent black square without visiting any white squares, what is the minimum number of moves required to be able to visit all the black squares, not necessarily returning to its starting square? Draw the path.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.4]
+ \foreach \x in {0,...,8} { \foreach \y in {0,...,8} {
+ \pgfmathtruncatemacro{\s}{mod(\x+\y,2)}
+ \ifnum\s=0 \fill[black!80] (\x,\y) rectangle (\x+1,\y+1); \fi
+ } }
+ \draw (0,0) grid (9,9);
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

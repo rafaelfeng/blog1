@@ -1,0 +1,95 @@
+% ---
+% id: amc-8-2026-25
+% status: tinjau
+% sumber:
+%   label: AMC 8 2026/25
+%   kompetisi: AMC 8
+%   tahun: 2026
+%   nomor: '25'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2026_AMC_8_Problems/Problem_25
+%   atribusi: AMC 8 2026
+%   asal: Archive 3.zip (AMC_8_2026.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: E
+% ---
+\begin{problem}
+Pada sebuah segienam sama sudut, semua sudut dalamnya berukuran $120^\circ$. Sebuah contoh segienam semacam itu dengan panjang sisi $2$, $3$, $1$, $3$, $2$, dan $2$ ditunjukkan di bawah, tertulis di dalam segitiga sama sisi $ABC$. Perhatikan semua segienam sama sudut dengan panjang sisi bilangan asli positif yang dapat dituliskan di dalam $\triangle ABC$, dengan keenam titik sudutnya pada sisi-sisi segitiga. Berapakah jumlah seluruh segienam semacam itu? Segienam-segienam yang hanya berbeda karena rotasi atau pencerminan dianggap sama.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55,line width=0.8pt]
+\coordinate (A) at (-5.1962,-3);
+\coordinate (B) at (5.1962,-3);
+\coordinate (C) at (0,6);
+\coordinate (U) at (-1.7321,3);
+\coordinate (V) at (-4.3301,-1.5);
+\coordinate (W) at (-3.4641,-3);
+\coordinate (X) at (1.7321,-3);
+\coordinate (Y) at (3.4641,0);
+\coordinate (Z) at (1.7321,3);
+\fill[black!20] (U) -- (V) -- (W) -- (X) -- (Y) -- (Z) -- cycle;
+\draw (A) -- (B) -- (C) -- cycle;
+\draw (U) -- (Z);
+\draw (V) -- (W);
+\draw (X) -- (Y);
+\node[anchor=north east] at (A) {$A$};
+\node[anchor=north west] at (B) {$B$};
+\node[anchor=south] at (C) {$C$};
+\node[anchor=east] at (-3.8971,-2.25) {$1$};
+\node[anchor=north] at (-0.866,-3) {$3$};
+\node[anchor=north west] at (2.5981,-1.5) {$2$};
+\node[anchor=south west] at (2.5981,1.5) {$2$};
+\node[anchor=south] at (0,3) {$2$};
+\node[anchor=south east] at (-3.0311,0.75) {$3$};
+\fill (U) circle (4.5pt);
+\fill (V) circle (4.5pt);
+\fill (W) circle (4.5pt);
+\fill (X) circle (4.5pt);
+\fill (Y) circle (4.5pt);
+\fill (Z) circle (4.5pt);
+\end{tikzpicture}
+\end{center}
+
+\choices{$4$}{$5$}{$6$}{$7$}{$8$}
+\end{problem}
+
+\begin{problem-en}
+In an equiangular hexagon, all interior angles measure $120^\circ$. An example of such a hexagon with side lengths $2$, $3$, $1$, $3$, $2$, and $2$ is shown below, inscribed in equilateral triangle $ABC$. Consider all equiangular hexagons with positive integer side lengths that can be inscribed in $\triangle ABC$, with all six vertices on the sides of the triangle. What is the total number of such hexagons? Hexagons that differ only by a rotation or a reflection are considered the same.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55,line width=0.8pt]
+\coordinate (A) at (-5.1962,-3);
+\coordinate (B) at (5.1962,-3);
+\coordinate (C) at (0,6);
+\coordinate (U) at (-1.7321,3);
+\coordinate (V) at (-4.3301,-1.5);
+\coordinate (W) at (-3.4641,-3);
+\coordinate (X) at (1.7321,-3);
+\coordinate (Y) at (3.4641,0);
+\coordinate (Z) at (1.7321,3);
+\fill[black!20] (U) -- (V) -- (W) -- (X) -- (Y) -- (Z) -- cycle;
+\draw (A) -- (B) -- (C) -- cycle;
+\draw (U) -- (Z);
+\draw (V) -- (W);
+\draw (X) -- (Y);
+\node[anchor=north east] at (A) {$A$};
+\node[anchor=north west] at (B) {$B$};
+\node[anchor=south] at (C) {$C$};
+\node[anchor=east] at (-3.8971,-2.25) {$1$};
+\node[anchor=north] at (-0.866,-3) {$3$};
+\node[anchor=north west] at (2.5981,-1.5) {$2$};
+\node[anchor=south west] at (2.5981,1.5) {$2$};
+\node[anchor=south] at (0,3) {$2$};
+\node[anchor=south east] at (-3.0311,0.75) {$3$};
+\fill (U) circle (4.5pt);
+\fill (V) circle (4.5pt);
+\fill (W) circle (4.5pt);
+\fill (X) circle (4.5pt);
+\fill (Y) circle (4.5pt);
+\fill (Z) circle (4.5pt);
+\end{tikzpicture}
+\end{center}
+
+\choices{$4$}{$5$}{$6$}{$7$}{$8$}
+\end{problem-en}

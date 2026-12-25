@@ -7,7 +7,7 @@
 %   tahun: 2014
 %   peserta: beregu
 %   nomor: '10'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2014
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2014-beregu-vj71/gemini-code-1797811657259.txt
@@ -15,7 +15,7 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2014-beregu-vj71/asli/iwymic-2014-beregu-10.txt
 % ---
 \begin{problem}
-The diagram below shows a $6\times 6$ box. Balls $A$ to $L$ enter along columns and exit along rows. The point of entry and the point of exit of each ball are marked by its own letter. Reflectors may be placed along either diagonal of any square in the box, four of which are shown as an illustration. When a ball hits a reflector, it bounces off in a perpendicular direction. You must make every ball go to the right place, as illustrated by the balls $B$ and $K$. You must remove the four reflectors used in the illustration, and then place ten reflectors in other squares. You may not put any reflector in the same position as in the illustration.
+Gambar di bawah ini menunjukkan sebuah kotak $6\times6$. Bola $A$ hingga $L$ masuk sepanjang kolom dan keluar sepanjang baris. Titik masuk dan titik keluar dari setiap bola ditandai dengan hurufnya sendiri. Reflektor boleh ditempatkan sepanjang salah satu diagonal dari kotak mana pun pada kotak tersebut, empat di antaranya ditunjukkan sebagai ilustrasi. Ketika sebuah bola mengenai reflektor, bola memantul ke arah yang tegak lurus. Anda harus membuat setiap bola pergi ke tempat yang benar, seperti diilustrasikan oleh bola $B$ dan $K$. Anda harus menghapus empat reflektor yang digunakan pada ilustrasi, lalu menempatkan sepuluh reflektor pada kotak-kotak lain. Anda tidak boleh meletakkan reflektor mana pun pada posisi yang sama seperti pada ilustrasi.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.56]
@@ -70,3 +70,60 @@ The diagram below shows a $6\times 6$ box. Balls $A$ to $L$ enter along columns 
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+The diagram below shows a $6\times 6$ box. Balls $A$ to $L$ enter along columns and exit along rows. The point of entry and the point of exit of each ball are marked by its own letter. Reflectors may be placed along either diagonal of any square in the box, four of which are shown as an illustration. When a ball hits a reflector, it bounces off in a perpendicular direction. You must make every ball go to the right place, as illustrated by the balls $B$ and $K$. You must remove the four reflectors used in the illustration, and then place ten reflectors in other squares. You may not put any reflector in the same position as in the illustration.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.56]
+
+ \begin{scope}
+ \draw[thick] (0,0) grid (6,6);
+ \draw[ultra thick] (4,5) -- (5,6);
+ \draw[ultra thick] (3,5) -- (4,6);
+ \draw[ultra thick] (3,5) -- (4,4);
+ \draw[ultra thick] (1,2) -- (2,1);
+ \draw[thick, densely dotted] (1.5,0) -- (1.5,1.5) -- (0,1.5);
+ \draw[thick, densely dotted] (4.5,6) -- (4.5,5.5) -- (3.5,5.5) -- (3.5,4.5) -- (6,4.5);
+
+ \foreach \i/\ch in {0/G,1/H,2/I,3/J,4/K,5/L} {
+ \node[font=\small] at (\i+0.5,6.95) {$\ch$};
+ \node[font=\small] at (\i+0.5,6.38) {$\downarrow$};
+ }
+ \foreach \i/\ch in {0/A,1/B,2/C,3/D,4/E,5/F} {
+ \node[font=\small] at (\i+0.5,-0.38) {$\uparrow$};
+ \node[font=\small] at (\i+0.5,-0.95) {$\ch$};
+ }
+ \foreach \r/\ch in {5/I,4/A,3/G,2/C,1/B,0/H} {
+ \node[font=\small] at (-0.98,\r+0.5) {$\ch$};
+ \node[font=\small] at (-0.42,\r+0.5) {$\leftarrow$};
+ }
+ \foreach \r/\ch in {5/F,4/K,3/J,2/L,1/D,0/E} {
+ \node[font=\small] at (6.42,\r+0.5) {$\rightarrow$};
+ \node[font=\small] at (6.98,\r+0.5) {$\ch$};
+ }
+ \end{scope}
+
+ \begin{scope}[shift={(9.6,0)}]
+ \draw[thick] (0,0) grid (6,6);
+
+ \foreach \i/\ch in {0/G,1/H,2/I,3/J,4/K,5/L} {
+ \node[font=\small] at (\i+0.5,6.95) {$\ch$};
+ \node[font=\small] at (\i+0.5,6.38) {$\downarrow$};
+ }
+ \foreach \i/\ch in {0/A,1/B,2/C,3/D,4/E,5/F} {
+ \node[font=\small] at (\i+0.5,-0.38) {$\uparrow$};
+ \node[font=\small] at (\i+0.5,-0.95) {$\ch$};
+ }
+ \foreach \r/\ch in {5/I,4/A,3/G,2/C,1/B,0/H} {
+ \node[font=\small] at (-0.98,\r+0.5) {$\ch$};
+ \node[font=\small] at (-0.42,\r+0.5) {$\leftarrow$};
+ }
+ \foreach \r/\ch in {5/F,4/K,3/J,2/L,1/D,0/E} {
+ \node[font=\small] at (6.42,\r+0.5) {$\rightarrow$};
+ \node[font=\small] at (6.98,\r+0.5) {$\ch$};
+ }
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

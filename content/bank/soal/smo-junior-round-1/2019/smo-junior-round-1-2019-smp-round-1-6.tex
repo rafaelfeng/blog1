@@ -13,13 +13,11 @@
 %   atribusi: SMO Junior Round 1 2019 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2019-smp-round-1-5ud8/SMO_2019_Junior_Section_(Round_1).txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '360'
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2019-smp-round-1-5ud8/asli/smo-junior-round-1-2019-smp-round-1-6.txt
 % ---
 \begin{problem}
-In the following diagram, all lines are straight. What is the value (in $^{\circ}$) of
+Pada diagram berikut, semua garis adalah lurus. Berapakah nilai (dalam $^{\circ}$) dari
 \[\angle a + \angle b + \angle c + \angle d + \angle e + \angle f + \angle g + \angle h + \angle i + \angle j?\]
 
 \begin{center}
@@ -37,3 +35,23 @@ In the following diagram, all lines are straight. What is the value (in $^{\circ
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In the following diagram, all lines are straight. What is the value (in $^{\circ}$) of
+\[\angle a + \angle b + \angle c + \angle d + \angle e + \angle f + \angle g + \angle h + \angle i + \angle j?\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8, thick]
+\foreach \k/\m/\n in {0/h/g,1/f/e,2/d/c,3/a/b,4/i/j} {
+ \begin{scope}[rotate={-72*\k}]
+ \draw (-1.854,2.647) -- (3.090,-0.945);
+ \draw (-1.854,2.647) -- (1.854,2.647);
+ \fill (-1.854,2.647) -- ++(-36:0.32) arc (-36:0:0.32) -- cycle;
+ \fill (1.854,2.647) -- ++(180:0.32) arc (180:216:0.32) -- cycle;
+ \node at (-1.26,2.46) {$\m$};
+ \node at (1.26,2.46) {$\n$};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

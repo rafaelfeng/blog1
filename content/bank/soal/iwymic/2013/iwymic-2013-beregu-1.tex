@@ -7,7 +7,7 @@
 %   tahun: 2013
 %   peserta: beregu
 %   nomor: '1'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2013
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2013-beregu-7ans/gemini-code-1797811869956.txt
@@ -15,6 +15,22 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2013-beregu-7ans/asli/iwymic-2013-beregu-1.txt
 % ---
 \begin{problem}
+Masing-masing bilangan 0, 1, 2, 3, 4, 5, 6, 7, 8, dan 9 akan dimasukkan ke dalam lingkaran yang berbeda pada gambar di bawah ini. Bilangan-bilangan berurutan tidak boleh dimasukkan ke dalam dua lingkaran yang terhubung langsung oleh sebuah ruas garis. Jumlah bilangan pada lingkaran-lingkaran pada keliling setiap persegi panjang sama dengan bilangan yang ditunjukkan di dalamnya. Masukkan bilangan-bilangan ke dalam lingkaran-lingkaran tersebut.
+
+\begin{center}
+\begin{tikzpicture}[scale=1, every node/.style={circle, draw, fill=white, minimum size=0.6cm}]
+ \draw (0,1) -- (1,2) (0,1) -- (1,0);
+ \draw (1,2) -- (3,2) (1,0) -- (3,0) (1,1) -- (2,1);
+ \draw (1,0) -- (1,2) (2,0) -- (2,2) (3,0) -- (3,2);
+ \foreach \x/\y in {0/1,1/2,2/2,3/2,1/1,2/1,3/1,1/0,2/0,3/0} { \node at (\x,\y) {}; }
+ \node[draw=none, fill=none] at (1.5,1.5) {10};
+ \node[draw=none, fill=none] at (1.5,0.5) {14};
+ \node[draw=none, fill=none] at (2.5,1) {37};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
 Each of the numbers $0$, $1$, $2$, $3$, $4$, $5$, $6$, $7$, $8$ and $9$ is to be put into a different circle in the diagram below. Consecutive numbers may not be put into two circles connected directly by a line segment. The sum of the numbers in the circles on the perimeter of each rectangle is equal to the number indicated inside. On the diagram provided for you to record your answer, put the numbers into the circles.
 \begin{center}
 \begin{tikzpicture}[scale=1.2]
@@ -47,4 +63,4 @@ Each of the numbers $0$, $1$, $2$, $3$, $4$, $5$, $6$, $7$, $8$ and $9$ is to be
 \node at (2.5, 1.0) {$37$};
 \end{tikzpicture}
 \end{center}
-\end{problem}
+\end{problem-en}

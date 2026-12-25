@@ -49,3 +49,38 @@ Sinar cahaya berasal dari titik $A$ dan merambat pada bidang, dipantulkan $n$ ka
 
 \choices{$6$}{$10$}{$38$}{$98$}{$\text{Tidak ada nilai terbesar.}$}
 \end{problem}
+
+\begin{problem-en}
+A ray of light originates from point $A$ and travels in a plane, being reflected $n$ times between lines $AD$ and $CD$ before striking a point $B$ (which may be on $AD$ or $CD$) perpendicularly and retracing its path back to $A$ (At each point of reflection the light makes two equal angles as indicated in the adjoining figure. The figure shows the light path for $n=3$). If $\measuredangle CDA=8^\circ$, what is the largest value $n$ can have?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\coordinate (D) at (0,0); \coordinate (A) at (-6,0); \coordinate (C) at (-5.638,2.052);
+\coordinate (E) at (-3.007,1.094); \coordinate (F) at (-2.1,0); \coordinate (G) at (-1.410,0.513); \coordinate (B) at (-1.4095,0);
+\draw (-6.5,0)--(D)--(C);
+\draw (A)--(E)--(F)--(G)--(B);
+\fill (A) circle (2pt); \node at (A) [below] {$A$};
+\fill (C) circle (2pt); \node at (C) [above] {$C$};
+\fill (E) circle (2pt); \node at (E) [above] {$R_1$};
+\fill (F) circle (2pt); \node at (F) [below] {$R_2$};
+\fill (G) circle (2pt); \node at (G) [above] {$R_3$};
+\fill (B) circle (2pt); \node at (B) [below] {$B$};
+\node at (D) [below right] {$D$};
+\tkzMarkRightAngle(G,B,D)
+\tkzMarkAngle[size=0.35](C,E,A)
+\tkzMarkAngle[size=0.35](F,E,G)
+\tkzMarkAngle[size=0.28](E,F,A)
+\tkzMarkAngle[size=0.4](E,F,A)
+\tkzMarkAngle[size=0.28](B,F,G)
+\tkzMarkAngle[size=0.4](B,F,G)
+\tkzMarkAngle[size=0.22](E,G,F)
+\tkzMarkAngle[size=0.32](E,G,F)
+\tkzMarkAngle[size=0.42](E,G,F)
+\tkzMarkAngle[size=0.22](B,G,D)
+\tkzMarkAngle[size=0.32](B,G,D)
+\tkzMarkAngle[size=0.42](B,G,D)
+\end{tikzpicture}
+\end{center}
+
+\choices{$6$}{$10$}{$38$}{$98$}{$\text{There is no largest value.}$}
+\end{problem-en}

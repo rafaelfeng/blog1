@@ -7,7 +7,7 @@
 %   tahun: 2008
 %   peserta: individu
 %   nomor: '1'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2008
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2008-individu-fwjd/gemini-code-1797808910484.txt
@@ -15,6 +15,21 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2008-individu-fwjd/asli/iwymic-2008-individu-1.txt
 % ---
 \begin{problem}
+Mulai dari sudut barat daya $(0,0)$ dari jaring $5\times5$, seekor semut merangkak sepanjang garis-garis menuju sudut timur laut $(5,5)$. Ia hanya dapat pergi ke timur atau ke utara, tetapi tidak dapat melewati empat persimpangan yang rusak di $(1,1)$, $(1,4)$, $(4,1)$, dan $(4,4)$. Berapakah jumlah seluruh lintasan yang berbeda?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+ \draw (0,0) grid (5,5);
+ \foreach \p in {(1,1),(1,4),(4,1),(4,4)} { \filldraw[fill=white] \p circle (0.15); }
+ \node[below left] at (0,0) {\small $(0,0)$};
+ \node[below right] at (5,0) {\small $(5,0)$};
+ \node[above left] at (0,5) {\small $(0,5)$};
+ \node[above right] at (5,5) {\small $(5,5)$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
 Starting from the southwest corner $(0,0)$ of a $5\times 5$ net, an ant crawls along the lines towards the northeast corner $(5,5)$. It can only go east or north, but cannot get past the four broken intersections at $(1,1)$, $(1,4)$, $(4,1)$ and $(4,4)$. What is the total number of different paths?
 
 \begin{center}
@@ -28,4 +43,4 @@ Starting from the southwest corner $(0,0)$ of a $5\times 5$ net, an ant crawls a
  \node[above right] at (5,5) {$(5,5)$};
 \end{tikzpicture}
 \end{center}
-\end{problem}
+\end{problem-en}

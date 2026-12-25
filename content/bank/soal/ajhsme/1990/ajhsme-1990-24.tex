@@ -1,0 +1,89 @@
+% ---
+% id: ajhsme-1990-24
+% status: tinjau
+% sumber:
+%   label: AJHSME 1990/24
+%   kompetisi: AJHSME
+%   tahun: 1990
+%   nomor: '24'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1990_AJHSME_Problems/Problem_24
+%   atribusi: AJHSME 1990
+%   asal: Archive 3.zip (AJHSME_1990.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Tiga $\Delta$ dan sebuah $\diamondsuit$ akan menyeimbangkan sembilan $\bullet$. Satu $\Delta$ akan menyeimbangkan sebuah $\diamondsuit$ dan sebuah $\bullet$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.18]
+\fill (0,0)--(-4,-2)--(4,-2)--cycle;
+\draw (-12,2)--(-12,0)--(12,0)--(12,2);
+\draw (-12,5) ellipse (8 and 3);
+\draw (12,5) ellipse (8 and 3);
+\node at (-12,6.5) [below] {$\Delta \Delta \Delta \diamondsuit$};
+\node at (12,5.2) [above] {$\bullet \bullet \bullet \bullet$};
+\node at (12,5.2) [below] {$\bullet \bullet \bullet \bullet \bullet$};
+\fill (44,0)--(40,-2)--(48,-2)--cycle;
+\draw (34,2)--(34,0)--(54,0)--(54,2);
+\draw (34,5) ellipse (6 and 3);
+\draw (54,5) ellipse (6 and 3);
+\node at (34,6.5) [below] {$\Delta$};
+\node at (54,6.5) [below] {$\bullet \diamondsuit$};
+\end{tikzpicture}
+\end{center}
+
+Berapa banyak $\bullet$ yang akan menyeimbangkan kedua $\diamondsuit$ pada timbangan ini?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+\fill (0,0)--(-4,-2)--(4,-2)--cycle;
+\draw (-12,4)--(-12,2)--(12,-2)--(12,0);
+\draw (-12,7) ellipse (6.5 and 3);
+\draw (12,3) ellipse (6.5 and 3);
+\node at (-12,8.5) [below] {$?$};
+\node at (12,4.5) [below] {$\diamondsuit \diamondsuit$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$1$}{$2$}{$3$}{$4$}{$5$}
+\end{problem}
+
+\begin{problem-en}
+Three $\Delta$'s and a $\diamondsuit$ will balance nine $\bullet$'s. One $\Delta$ will balance a $\diamondsuit$ and a $\bullet$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.18]
+\fill (0,0)--(-4,-2)--(4,-2)--cycle;
+\draw (-12,2)--(-12,0)--(12,0)--(12,2);
+\draw (-12,5) ellipse (8 and 3);
+\draw (12,5) ellipse (8 and 3);
+\node at (-12,6.5) [below] {$\Delta \Delta \Delta \diamondsuit$};
+\node at (12,5.2) [above] {$\bullet \bullet \bullet \bullet$};
+\node at (12,5.2) [below] {$\bullet \bullet \bullet \bullet \bullet$};
+\fill (44,0)--(40,-2)--(48,-2)--cycle;
+\draw (34,2)--(34,0)--(54,0)--(54,2);
+\draw (34,5) ellipse (6 and 3);
+\draw (54,5) ellipse (6 and 3);
+\node at (34,6.5) [below] {$\Delta$};
+\node at (54,6.5) [below] {$\bullet \diamondsuit$};
+\end{tikzpicture}
+\end{center}
+
+How many $\bullet$'s will balance the two $\diamondsuit$'s in this balance?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+\fill (0,0)--(-4,-2)--(4,-2)--cycle;
+\draw (-12,4)--(-12,2)--(12,-2)--(12,0);
+\draw (-12,7) ellipse (6.5 and 3);
+\draw (12,3) ellipse (6.5 and 3);
+\node at (-12,8.5) [below] {$?$};
+\node at (12,4.5) [below] {$\diamondsuit \diamondsuit$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$1$}{$2$}{$3$}{$4$}{$5$}
+\end{problem-en}

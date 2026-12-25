@@ -1,0 +1,79 @@
+% ---
+% id: ajhsme-1985-5
+% status: tinjau
+% sumber:
+%   label: AJHSME 1985/5
+%   kompetisi: AJHSME
+%   tahun: 1985
+%   nomor: '5'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1985_AJHSME_Problems/Problem_5
+%   atribusi: AJHSME 1985
+%   asal: Archive 3.zip (AJHSME_1985.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Diagram batang menunjukkan nilai-nilai dalam sebuah kelas matematika untuk periode penilaian terakhir. Jika $A$, $B$, $C$, dan $D$ adalah nilai yang memuaskan, berapa pecahan dari nilai-nilai yang ditunjukkan pada diagram yang memuaskan?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\draw[line width=0.8pt] (0,0)--(20,0);
+\draw[line width=0.8pt] (0,0)--(0,15);
+\foreach \y in {3,6,9,12,15} {
+ \draw (0,\y)--(-1,\y);
+}
+\fill (2,0) rectangle (3,15);
+\fill (4,0) rectangle (5,12);
+\fill (6,0) rectangle (7,9);
+\fill (8,0) rectangle (9,9);
+\fill (10,0) rectangle (11,15);
+\node[below] at (2.5,-0.5) {A};
+\node[below] at (4.5,-0.5) {B};
+\node[below] at (6.5,-0.5) {C};
+\node[below] at (8.5,-0.5) {D};
+\node[below] at (10.5,-0.5) {F};
+\node[below] at (15,-0.5) {Grade};
+\node[left] at (-1,3) {$1$};
+\node[left] at (-1,6) {$2$};
+\node[left] at (-1,9) {$3$};
+\node[left] at (-1,12) {$4$};
+\node[left] at (-1,15) {$5$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{1}{2}$}{$\frac{2}{3}$}{$\frac{3}{4}$}{$\frac{4}{5}$}{$\frac{9}{10}$}
+\end{problem}
+
+\begin{problem-en}
+The bar graph shows the grades in a mathematics class for the last grading period. If $A$, $B$, $C$, and $D$ are satisfactory grades, what fraction of the grades shown in the graph are satisfactory?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\draw[line width=0.8pt] (0,0)--(20,0);
+\draw[line width=0.8pt] (0,0)--(0,15);
+\foreach \y in {3,6,9,12,15} {
+ \draw (0,\y)--(-1,\y);
+}
+\fill (2,0) rectangle (3,15);
+\fill (4,0) rectangle (5,12);
+\fill (6,0) rectangle (7,9);
+\fill (8,0) rectangle (9,9);
+\fill (10,0) rectangle (11,15);
+\node[below] at (2.5,-0.5) {A};
+\node[below] at (4.5,-0.5) {B};
+\node[below] at (6.5,-0.5) {C};
+\node[below] at (8.5,-0.5) {D};
+\node[below] at (10.5,-0.5) {F};
+\node[below] at (15,-0.5) {Grade};
+\node[left] at (-1,3) {$1$};
+\node[left] at (-1,6) {$2$};
+\node[left] at (-1,9) {$3$};
+\node[left] at (-1,12) {$4$};
+\node[left] at (-1,15) {$5$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{1}{2}$}{$\frac{2}{3}$}{$\frac{3}{4}$}{$\frac{4}{5}$}{$\frac{9}{10}$}
+\end{problem-en}

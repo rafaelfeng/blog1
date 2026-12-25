@@ -13,13 +13,11 @@
 %   atribusi: SMO Junior Round 1 2024 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2024-smp-round-1-5oe6/SMO_2024_Junior_Section_Round_1.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '15630'
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2024-smp-round-1-5oe6/asli/smo-junior-round-1-2024-smp-round-1-23.txt
 % ---
 \begin{problem}
-The diagram below shows a regular hexagon that is divided into six congruent triangular regions A, B, C, D, E and F. Two triangular regions are adjacent if they share a common side. For example, A and B are adjacent but A and C are not adjacent. In how many ways can we colour these regions A, B, C, D, E and F using six different colours such that adjacent regions do not receive the same colour? (Note that not all six colours need to be used in colouring the six regions and non-adjacent regions can receive the same colour.)
+Diagram di bawah menunjukkan segienam beraturan yang dibagi menjadi enam daerah segitiga kongruen A, B, C, D, E dan F. Dua daerah segitiga disebut berdekatan jika keduanya memiliki sisi persekutuan. Sebagai contoh, A dan B berdekatan tetapi A dan C tidak berdekatan. Ada berapa banyak cara kita dapat mewarnai daerah-daerah A, B, C, D, E dan F menggunakan enam warna berbeda sedemikian sehingga daerah-daerah berdekatan tidak menerima warna yang sama? (Perhatikan bahwa tidak semua enam warna harus digunakan dalam mewarnai keenam daerah tersebut dan daerah-daerah yang tidak berdekatan dapat menerima warna yang sama.)
 
 \begin{center}
 \begin{tikzpicture}[scale=1.2]
@@ -46,3 +44,32 @@ The diagram below shows a regular hexagon that is divided into six congruent tri
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+The diagram below shows a regular hexagon that is divided into six congruent triangular regions A, B, C, D, E and F. Two triangular regions are adjacent if they share a common side. For example, A and B are adjacent but A and C are not adjacent. In how many ways can we colour these regions A, B, C, D, E and F using six different colours such that adjacent regions do not receive the same colour? (Note that not all six colours need to be used in colouring the six regions and non-adjacent regions can receive the same colour.)
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\coordinate (O) at (0,0);
+\coordinate (V0) at (0:1);
+\coordinate (V1) at (60:1);
+\coordinate (V2) at (120:1);
+\coordinate (V3) at (180:1);
+\coordinate (V4) at (240:1);
+\coordinate (V5) at (300:1);
+\draw (V0) -- (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- cycle;
+\draw (O) -- (V0);
+\draw (O) -- (V1);
+\draw (O) -- (V2);
+\draw (O) -- (V3);
+\draw (O) -- (V4);
+\draw (O) -- (V5);
+\node at (90:0.55) {B};
+\node at (30:0.55) {C};
+\node at (-30:0.55) {D};
+\node at (-90:0.55) {E};
+\node at (-150:0.55) {F};
+\node at (150:0.55) {A};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

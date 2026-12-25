@@ -1,0 +1,69 @@
+% ---
+% id: amc-8-2001-19
+% status: tinjau
+% sumber:
+%   label: AMC 8 2001/19
+%   kompetisi: AMC 8
+%   tahun: 2001
+%   nomor: '19'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_8_Problems/Problem_19
+%   atribusi: AMC 8 2001
+%   asal: Archive 3.zip (AMC_8_2001.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: D
+% ---
+\begin{problem}
+Mobil M melaju dengan kecepatan tetap selama waktu tertentu. Hal ini ditunjukkan oleh garis putus-putus. Mobil N melaju dengan kecepatan dua kali lipat untuk jarak yang sama. Jika kecepatan dan waktu Mobil N ditunjukkan sebagai garis utuh, grafik manakah yang menggambarkan hal ini?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.3]
+\foreach \ox/\oy/\lab/\nw/\ny in {0/0/A/4/8,15/0/B/8/8,30/0/C/4/2,0/-15/D/2/8,15/-15/E/8/2} {
+\begin{scope}[shift={(\ox,\oy)}]
+\draw[thick] (0,9)--(0,0)--(9,0);
+\node[below] at (4.5,0) {\tiny time};
+\node[left] at (0,7) {\tiny s};
+\node[left] at (0,6) {\tiny p};
+\node[left] at (0,5) {\tiny e};
+\node[left] at (0,4) {\tiny e};
+\node[left] at (0,3) {\tiny d};
+\node[above left] at (-1,9) {\small(\lab)};
+\draw[thick,dashed] (0,4)--(4,4);
+\node[right] at (4,4) {\small M};
+\draw[line width=1pt] (0,\ny)--(\nw,\ny);
+\node[right] at (\nw,\ny) {\small N};
+\end{scope}
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{Gambar (A)}{Gambar (B)}{Gambar (C)}{Gambar (D)}{Gambar (E)}
+\end{problem}
+
+\begin{problem-en}
+Car M traveled at a constant speed for a given time. This is shown by the dashed line. Car N traveled at twice the speed for the same distance. If Car N's speed and time are shown as solid line, which graph illustrates this?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.3]
+\foreach \ox/\oy/\lab/\nw/\ny in {0/0/A/4/8,15/0/B/8/8,30/0/C/4/2,0/-15/D/2/8,15/-15/E/8/2} {
+\begin{scope}[shift={(\ox,\oy)}]
+\draw[thick] (0,9)--(0,0)--(9,0);
+\node[below] at (4.5,0) {\tiny time};
+\node[left] at (0,7) {\tiny s};
+\node[left] at (0,6) {\tiny p};
+\node[left] at (0,5) {\tiny e};
+\node[left] at (0,4) {\tiny e};
+\node[left] at (0,3) {\tiny d};
+\node[above left] at (-1,9) {\small(\lab)};
+\draw[thick,dashed] (0,4)--(4,4);
+\node[right] at (4,4) {\small M};
+\draw[line width=1pt] (0,\ny)--(\nw,\ny);
+\node[right] at (\nw,\ny) {\small N};
+\end{scope}
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{Figure (A)}{Figure (B)}{Figure (C)}{Figure (D)}{Figure (E)}
+\end{problem-en}

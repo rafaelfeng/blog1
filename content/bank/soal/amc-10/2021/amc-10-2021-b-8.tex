@@ -1,0 +1,94 @@
+% ---
+% id: amc-10-2021-b-8
+% status: tinjau
+% sumber:
+%   label: AMC 10 2021 B/8
+%   kompetisi: AMC 10
+%   tahun: 2021
+%   babak: B
+%   nomor: '8'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2021_AMC_10B_Problems/Problem_8
+%   atribusi: AMC 10 2021 B
+%   asal: Archive 3.zip (AMC_10B_2021.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: A
+% ---
+\begin{problem}
+Mr. Zhou menempatkan semua bilangan bulat dari $1$ sampai $225$ ke dalam kisi $15$ kali $15$. Ia menempatkan $1$ di persegi tengah (baris kedelapan dan kolom kedelapan) dan menempatkan bilangan-bilangan lain satu per satu searah jarum jam, seperti ditunjukkan sebagian pada diagram di bawah ini. Berapakah jumlah bilangan terbesar dan bilangan terkecil yang muncul pada baris kedua dari atas?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9, font=\small]
+\draw[step=1] (0,0) grid (7,7);
+\foreach \x in {0.5,1.5,...,6.5} { \node at (\x,6.5) {$\dots$}; \node at (\x,0.5) {$\dots$}; }
+\foreach \y in {1.5,2.5,...,5.5} { \node at (0.5,\y) {$\dots$}; \node at (6.5,\y) {$\dots$}; }
+\node at (1.5,1.5) {$17$};
+\node at (1.5,2.5) {$18$};
+\node at (1.5,3.5) {$19$};
+\node at (1.5,4.5) {$20$};
+\node at (1.5,5.5) {$21$};
+\node at (2.5,1.5) {$16$};
+\node at (2.5,2.5) {$5$};
+\node at (2.5,3.5) {$6$};
+\node at (2.5,4.5) {$7$};
+\node at (2.5,5.5) {$22$};
+\node at (3.5,1.5) {$15$};
+\node at (3.5,2.5) {$4$};
+\node at (3.5,3.5) {$1$};
+\node at (3.5,4.5) {$8$};
+\node at (3.5,5.5) {$23$};
+\node at (4.5,1.5) {$14$};
+\node at (4.5,2.5) {$3$};
+\node at (4.5,3.5) {$2$};
+\node at (4.5,4.5) {$9$};
+\node at (4.5,5.5) {$24$};
+\node at (5.5,1.5) {$13$};
+\node at (5.5,2.5) {$12$};
+\node at (5.5,3.5) {$11$};
+\node at (5.5,4.5) {$10$};
+\node at (5.5,5.5) {$25$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$367$}{$368$}{$369$}{$379$}{$380$}
+\end{problem}
+
+\begin{problem-en}
+Mr. Zhou places all the integers from $1$ to $225$ into a $15$ by $15$ grid. He places $1$ in the middle square (eighth row and eighth column) and places other numbers one by one clockwise, as shown in part in the diagram below. What is the sum of the greatest number and the least number that appear in the second row from the top?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9, font=\small]
+\draw[step=1] (0,0) grid (7,7);
+\foreach \x in {0.5,1.5,...,6.5} { \node at (\x,6.5) {$\dots$}; \node at (\x,0.5) {$\dots$}; }
+\foreach \y in {1.5,2.5,...,5.5} { \node at (0.5,\y) {$\dots$}; \node at (6.5,\y) {$\dots$}; }
+\node at (1.5,1.5) {$17$};
+\node at (1.5,2.5) {$18$};
+\node at (1.5,3.5) {$19$};
+\node at (1.5,4.5) {$20$};
+\node at (1.5,5.5) {$21$};
+\node at (2.5,1.5) {$16$};
+\node at (2.5,2.5) {$5$};
+\node at (2.5,3.5) {$6$};
+\node at (2.5,4.5) {$7$};
+\node at (2.5,5.5) {$22$};
+\node at (3.5,1.5) {$15$};
+\node at (3.5,2.5) {$4$};
+\node at (3.5,3.5) {$1$};
+\node at (3.5,4.5) {$8$};
+\node at (3.5,5.5) {$23$};
+\node at (4.5,1.5) {$14$};
+\node at (4.5,2.5) {$3$};
+\node at (4.5,3.5) {$2$};
+\node at (4.5,4.5) {$9$};
+\node at (4.5,5.5) {$24$};
+\node at (5.5,1.5) {$13$};
+\node at (5.5,2.5) {$12$};
+\node at (5.5,3.5) {$11$};
+\node at (5.5,4.5) {$10$};
+\node at (5.5,5.5) {$25$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$367$}{$368$}{$369$}{$379$}{$380$}
+\end{problem-en}

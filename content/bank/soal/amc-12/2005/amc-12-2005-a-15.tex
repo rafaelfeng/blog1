@@ -13,13 +13,11 @@
 %   atribusi: AMC 12 2005 A
 %   asal: masuk/2026-12-25-amc-12-2005-a-535p/AMC_12A_2005.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: C
 % asli: content/bank/masuk/2026-12-25-amc-12-2005-a-535p/asli/amc-12-2005-a-15.txt
 % ---
 \begin{problem}
-Let $\overline{AB}$ be a diameter of a circle and $C$ be a point on $\overline{AB}$ with $2 \cdot AC = BC$. Let $D$ and $E$ be points on the circle such that $\overline{DC} \perp \overline{AB}$ and $\overline{DE}$ is a second diameter. What is the ratio of the area of $\triangle DCE$ to the area of $\triangle ABD$?
+Misalkan $\overline{AB}$ adalah diameter sebuah lingkaran dan $C$ adalah titik pada $\overline{AB}$ dengan $2 \cdot AC = BC$. Misalkan $D$ dan $E$ adalah titik-titik pada lingkaran sehingga $\overline{DC} \perp \overline{AB}$ dan $\overline{DE}$ adalah diameter kedua. Berapakah perbandingan luas $\triangle DCE$ terhadap luas $\triangle ABD$?
 
 \begin{center}
 \begin{tikzpicture}[scale=2.5]
@@ -45,3 +43,31 @@ Let $\overline{AB}$ be a diameter of a circle and $C$ be a point on $\overline{A
 
 \choices{$\frac{1}{6}$}{$\frac{1}{4}$}{$\frac{1}{3}$}{$\frac{1}{2}$}{$\frac{2}{3}$}
 \end{problem}
+
+\begin{problem-en}
+Let $\overline{AB}$ be a diameter of a circle and $C$ be a point on $\overline{AB}$ with $2 \cdot AC = BC$. Let $D$ and $E$ be points on the circle such that $\overline{DC} \perp \overline{AB}$ and $\overline{DE}$ is a second diameter. What is the ratio of the area of $\triangle DCE$ to the area of $\triangle ABD$?
+
+\begin{center}
+\begin{tikzpicture}[scale=2.5]
+\coordinate (O) at (0,0);
+\coordinate (A) at (-1,0);
+\coordinate (B) at (1,0);
+\coordinate (C) at (-0.333,0);
+\coordinate (D) at (-0.333,0.943);
+\coordinate (E) at (0.333,-0.943);
+\draw[line width=0.8pt] (A) -- (B) -- (D) -- cycle;
+\draw[line width=0.8pt] (D) -- (E) -- (C);
+\draw[line width=0.8pt] (D) -- (C);
+\draw[line width=0.8pt] (O) circle (1);
+\fill (O) circle (1.5pt);
+\draw[line width=0.8pt] (-0.333,0.12) -- (-0.213,0.12) -- (-0.213,0);
+\node[below right,font=\footnotesize] at (E) {$E$};
+\node[right,font=\footnotesize] at (B) {$B$};
+\node[left,font=\footnotesize] at (A) {$A$};
+\node[above left,font=\footnotesize] at (D) {$D$};
+\node[below left,font=\footnotesize] at (C) {$C$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{1}{6}$}{$\frac{1}{4}$}{$\frac{1}{3}$}{$\frac{1}{2}$}{$\frac{2}{3}$}
+\end{problem-en}

@@ -1,0 +1,72 @@
+% ---
+% id: amc-10-2025-b-25
+% status: tinjau
+% sumber:
+%   label: AMC 10 2025 B/25
+%   kompetisi: AMC 10
+%   tahun: 2025
+%   babak: B
+%   nomor: '25'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_10B_Problems/Problem_25
+%   atribusi: AMC 10 2025 B
+%   asal: Archive 3.zip (AMC_10B_2025.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Persegi $ABCD$ memiliki sisi-sisi dengan panjang $4$. Titik-titik $P$ dan $Q$ berturut-turut terletak pada $\overline{AD}$ dan $\overline{CD}$, dengan $AP=\frac{8}{5}$ dan $DQ=\frac{10}{3}$. Sebuah lintasan dimulai sepanjang ruas dari $P$ ke $Q$ dan berlanjut dengan memantul terhadap sisi-sisi $ABCD$ (dengan sudut datang dan sudut pantul yang kongruen). Jika lintasan mengenai sebuah titik sudut persegi, ia berakhir di sana; jika tidak ia berlanjut selamanya. Di titik sudut manakah lintasan berakhir?
+
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\draw (0,0) rectangle (4,4);
+\draw[red,thick] (0,1.6) -- (3.333,4);
+\draw (3.633,4) arc (0:-35.78:0.3);
+\draw (3.033,4) arc (180:215.78:0.3);
+\draw[red,thick,->] (3.333,4) -- (3.941,3.561);
+\fill (0,0) circle (2pt);
+\fill (4,0) circle (2pt);
+\fill (4,4) circle (2pt);
+\fill (0,4) circle (2pt);
+\fill (0,1.6) circle (2pt);
+\fill (3.333,4) circle (2pt);
+\node at (0,0) [below left] {$A$};
+\node at (4,0) [below right] {$B$};
+\node at (4,4) [above right] {$C$};
+\node at (0,4) [above left] {$D$};
+\node at (0,1.6) [left] {$P$};
+\node at (3.333,4) [above] {$Q$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$A$}{$B$}{$C$}{$D$}{$\text{Lintasannya berlanjut selamanya.}$}
+\end{problem}
+
+\begin{problem-en}
+Square $ABCD$ has sides of length $4$. Points $P$ and $Q$ lie on $\overline{AD}$ and $\overline{CD}$, respectively, with $AP=\frac{8}{5}$ and $DQ=\frac{10}{3}$. A path begins along the segment from $P$ to $Q$ and continues by reflecting against the sides of $ABCD$ (with congruent incoming and outgoing angles). If the path hits a vertex of the square, it terminates there; otherwise it continues forever. At which vertex does the path terminate?
+
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\draw (0,0) rectangle (4,4);
+\draw[red,thick] (0,1.6) -- (3.333,4);
+\draw (3.633,4) arc (0:-35.78:0.3);
+\draw (3.033,4) arc (180:215.78:0.3);
+\draw[red,thick,->] (3.333,4) -- (3.941,3.561);
+\fill (0,0) circle (2pt);
+\fill (4,0) circle (2pt);
+\fill (4,4) circle (2pt);
+\fill (0,4) circle (2pt);
+\fill (0,1.6) circle (2pt);
+\fill (3.333,4) circle (2pt);
+\node at (0,0) [below left] {$A$};
+\node at (4,0) [below right] {$B$};
+\node at (4,4) [above right] {$C$};
+\node at (0,4) [above left] {$D$};
+\node at (0,1.6) [left] {$P$};
+\node at (3.333,4) [above] {$Q$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$A$}{$B$}{$C$}{$D$}{$\text{The path continues forever.}$}
+\end{problem-en}

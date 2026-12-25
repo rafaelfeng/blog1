@@ -7,7 +7,7 @@
 %   tahun: 2005
 %   peserta: beregu
 %   nomor: '9'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2005
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2005-beregu-14yq/gemini-code-1797780498873.txt
@@ -15,5 +15,25 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2005-beregu-14yq/asli/iwymic-2005-beregu-9.txt
 % ---
 \begin{problem}
-A V-shaped tile consists of a $2\times 2$ square with one corner square missing. Show that no matter which square is omitted from a $7\times 7$ board, the remaining part of the board can be covered by $16$ tiles.
+Sebuah ubin berbentuk V terdiri dari persegi $2\times2$ dengan satu kotak sudutnya hilang. Tunjukkan bahwa tidak peduli kotak mana yang dihilangkan dari papan $7\times7$, bagian papan yang tersisa dapat ditutupi oleh 16 ubin.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+ \draw (0,0) -- (2,0) -- (2,1) -- (1,1) -- (1,2) -- (0,2) -- cycle;
+ \draw (1,0) -- (1,1) -- (0,1);
+ \node[right] at (2.2,0.8) {V-shaped tile};
+\end{tikzpicture}
+\end{center}
 \end{problem}
+
+\begin{problem-en}
+A V-shaped tile consists of a $2\times2$ square with one corner square missing. Show that no matter which square is omitted from a $7\times7$ board, the remaining part of the board can be covered by 16 tiles.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+ \draw (0,0) -- (2,0) -- (2,1) -- (1,1) -- (1,2) -- (0,2) -- cycle;
+ \draw (1,0) -- (1,1) -- (0,1);
+ \node[right] at (2.2,0.8) {V-shaped tile};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

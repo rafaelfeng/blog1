@@ -13,12 +13,23 @@
 %   atribusi: AMC 12 2015 B
 %   asal: masuk/2026-12-25-amc-12-2015-b-1wfd/AMC_12B_2015.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: B
 % asli: content/bank/masuk/2026-12-25-amc-12-2015-b-1wfd/asli/amc-12-2015-b-20.txt
 % ---
 \begin{problem}
+Untuk setiap bilangan asli $n$, misalkan $\text{mod}_5 (n)$ adalah sisa yang diperoleh ketika $n$ dibagi 5. Definisikan sebuah fungsi $f: \{0,1,2,3,\dots\} \times \{0,1,2,3,4\} \to \{0,1,2,3,4\}$ secara rekursif sebagai berikut:
+
+\[f(i,j) = \begin{cases}\text{mod}_5 (j+1) & \text{ jika } i = 0 \text{ dan } 0 \le j \le 4 \text{,}\\
+f(i-1,1) & \text{ jika } i \ge 1 \text{ dan } j = 0 \text{, dan} \\
+f(i-1, f(i,j-1)) & \text{ jika } i \ge 1 \text{ dan } 1 \le j \le 4.
+\end{cases}\]
+
+Berapakah $f(2015,2)$?
+
+\choices{$0$}{$1$}{$2$}{$3$}{$4$}
+\end{problem}
+
+\begin{problem-en}
 For every positive integer $n$, let $\text{mod}_5 (n)$ be the remainder obtained when $n$ is divided by 5. Define a function $f: \{0,1,2,3,\dots\} \times \{0,1,2,3,4\} \to \{0,1,2,3,4\}$ recursively as follows:
 
 \[f(i,j) = \begin{cases}\text{mod}_5 (j+1) & \text{ if } i = 0 \text{ and } 0 \le j \le 4 \text{,}\\
@@ -29,4 +40,4 @@ f(i-1, f(i,j-1)) & \text{ if } i \ge 1 \text{ and } 1 \le j \le 4.
 What is $f(2015,2)$?
 
 \choices{$0$}{$1$}{$2$}{$3$}{$4$}
-\end{problem}
+\end{problem-en}

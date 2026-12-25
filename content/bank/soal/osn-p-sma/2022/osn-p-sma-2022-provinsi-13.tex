@@ -1,0 +1,51 @@
+% ---
+% id: osn-p-sma-2022-provinsi-13
+% status: tinjau
+% sumber:
+%   label: OSN-P SMA 2022 Provinsi/13
+%   kompetisi: OSN-P SMA
+%   tahun: 2022
+%   babak: Provinsi
+%   nomor: '13'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN-P SMA 2022
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Provinsi_Matematika_SMA_2022.txt)
+%   ditambahkan: '2026-12-25'
+% ---
+\begin{problem}
+Diberikan segitiga $ABC$ dengan titik pusat lingkaran luar $O$. Titik $D$ merupakan refleksi titik $A$ terhadap $BC$. Misalkan $\ell$ adalah garis yang sejajar dengan $BC$ dan melalui $O$. Garis melalui $B$ sejajar $CD$ dan $\ell$ bertemu pada titik $B_1$. $CB_1$ dan $BD$ berpotongan pada titik $B_2$. Garis melalui $C$ sejajar $BD$ dan $\ell$ bertemu pada titik $C_1$. $BC_1$ dan $CD$ berpotongan pada titik $C_2$. Buktikan bahwa $A, B_2, C_2, D$ terletak pada satu lingkaran.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+ \coordinate (O) at (0,0);
+ \coordinate (A) at (-0.6840,1.8794);
+ \coordinate (B) at (-1.7321,-1);
+ \coordinate (C) at (1.7321,-1);
+ \coordinate (D) at (-0.6840,-3.8794);
+ \coordinate (B1) at (-0.8930,0);
+ \coordinate (C1) at (1.3681,0);
+ \coordinate (B2) at (-2.2897,0.5321);
+ \coordinate (C2) at (3.0176,0.5321);
+ \draw (O) circle (2);
+ \draw[dashed] (0.3640,-1) circle (3.0642);
+ \draw (A) -- (B) -- (C) -- cycle;
+ \draw (B2) -- (D) -- (C2);
+ \draw (-2.9,0) -- (3.5,0) node[right] {$\ell$};
+ \draw (B) -- (B1);
+ \draw (C) -- (C1);
+ \draw (C) -- (B2);
+ \draw (B) -- (C2);
+ \foreach \p in {O,A,B,C,D,B1,C1,B2,C2} \fill (\p) circle (1.2pt);
+ \node[above] at (A) {$A$};
+ \node[below left] at (B) {$B$};
+ \node[below right] at (C) {$C$};
+ \node[below] at (D) {$D$};
+ \node[above] at (O) {$O$};
+ \node[above] at (B1) {$B_1$};
+ \node[above] at (C1) {$C_1$};
+ \node[left] at (B2) {$B_2$};
+ \node[right] at (C2) {$C_2$};
+\end{tikzpicture}
+\end{center}
+\end{problem}

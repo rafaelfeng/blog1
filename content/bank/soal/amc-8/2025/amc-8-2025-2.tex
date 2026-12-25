@@ -1,0 +1,111 @@
+% ---
+% id: amc-8-2025-2
+% status: tinjau
+% sumber:
+%   label: AMC 8 2025/2
+%   kompetisi: AMC 8
+%   tahun: 2025
+%   nomor: '2'
+%   negara: Amerika Serikat
+%   bidang: tb
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_8_Problems/Problem_2
+%   atribusi: AMC 8 2025
+%   asal: Archive 3.zip (AMC_8_2025.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Tabel di bawah menunjukkan hieroglif Mesir Kuno yang digunakan untuk menyatakan bilangan-bilangan berbeda.
+
+\begin{center}
+\begin{tikzpicture}[line width=0.8pt]
+\tikzset{
+glyphstroke/.pic={\draw[line width=1pt] (0.3,0.05) -- (0.3,0.55);},
+glypharch/.pic={\draw[line width=1pt] (0.05,0.05) -- (0.05,0.3) arc (180:0:0.25) -- (0.55,0.05);},
+glyphcoil/.pic={\draw[line width=0.8pt] plot[domain=0:12.566,variable=\x,samples=60,smooth] ({0.3+(\x/12.566)*0.25*cos(\x r)},{0.3+(\x/12.566)*0.25*sin(\x r)});},
+glyphlotus/.pic={\draw[line width=1pt] (0.3,0.05) -- (0.3,0.3); \draw[line width=1pt] (0.3,0.3) -- (0.12,0.52); \draw[line width=1pt] (0.3,0.3) -- (0.3,0.57); \draw[line width=1pt] (0.3,0.3) -- (0.48,0.52); \draw[line width=1pt] (0.3,0.18) -- (0.16,0.28); \draw[line width=1pt] (0.3,0.18) -- (0.44,0.28);},
+glyphfinger/.pic={\draw[line width=1pt] (0.05,0.15) -- (0.4,0.15) -- (0.52,0.25) -- (0.4,0.35) -- (0.05,0.35) -- cycle;},
+glyphtadpole/.pic={\fill (0.15,0.3) circle (1.8pt); \draw[line width=1pt] (0.24,0.3) .. controls (0.34,0.42) and (0.4,0.18) .. (0.55,0.3);},
+}
+\pic at (0,1.5) {glyphtadpole}; \node at (0.3,1.15) {100,000};
+\pic at (1.8,1.5) {glyphfinger}; \node at (2.1,1.15) {10,000};
+\pic at (3.6,1.5) {glyphlotus}; \node at (3.9,1.15) {1,000};
+\pic at (0,0) {glyphcoil}; \node at (0.3,-0.35) {100};
+\pic at (1.8,0) {glypharch}; \node at (2.1,-0.35) {10};
+\pic at (3.6,0) {glyphstroke}; \node at (3.9,-0.35) {1};
+\end{tikzpicture}
+\end{center}
+
+Sebagai contoh, bilangan $32$ dinyatakan oleh hieroglif $\cap \cap \cap ||$. Bilangan berapakah yang dinyatakan oleh kombinasi hieroglif berikut?
+
+\begin{center}
+\begin{tikzpicture}[line width=0.8pt]
+\tikzset{
+glyphstroke/.pic={\draw[line width=1pt] (0.3,0.05) -- (0.3,0.55);},
+glypharch/.pic={\draw[line width=1pt] (0.05,0.05) -- (0.05,0.3) arc (180:0:0.25) -- (0.55,0.05);},
+glyphcoil/.pic={\draw[line width=0.8pt] plot[domain=0:12.566,variable=\x,samples=60,smooth] ({0.3+(\x/12.566)*0.25*cos(\x r)},{0.3+(\x/12.566)*0.25*sin(\x r)});},
+glyphfinger/.pic={\draw[line width=1pt] (0.05,0.15) -- (0.4,0.15) -- (0.52,0.25) -- (0.4,0.35) -- (0.05,0.35) -- cycle;},
+}
+\pic at (0,0) {glyphfinger};
+\pic at (0.8,0) {glyphcoil};
+\pic at (1.5,0) {glyphcoil};
+\pic at (2.2,0) {glyphcoil};
+\pic at (2.9,0) {glyphcoil};
+\pic at (3.6,0) {glypharch};
+\pic at (4.3,0) {glypharch};
+\pic at (5,0) {glyphstroke};
+\pic at (5.5,0) {glyphstroke};
+\pic at (6,0) {glyphstroke};
+\end{tikzpicture}
+\end{center}
+
+\choices{$1,423$}{$10,423$}{$14,023$}{$14,203$}{$14,230$}
+\end{problem}
+
+\begin{problem-en}
+The table below shows the Ancient Egyptian hieroglyphs that were used to represent different numbers.
+
+\begin{center}
+\begin{tikzpicture}[line width=0.8pt]
+\tikzset{
+glyphstroke/.pic={\draw[line width=1pt] (0.3,0.05) -- (0.3,0.55);},
+glypharch/.pic={\draw[line width=1pt] (0.05,0.05) -- (0.05,0.3) arc (180:0:0.25) -- (0.55,0.05);},
+glyphcoil/.pic={\draw[line width=0.8pt] plot[domain=0:12.566,variable=\x,samples=60,smooth] ({0.3+(\x/12.566)*0.25*cos(\x r)},{0.3+(\x/12.566)*0.25*sin(\x r)});},
+glyphlotus/.pic={\draw[line width=1pt] (0.3,0.05) -- (0.3,0.3); \draw[line width=1pt] (0.3,0.3) -- (0.12,0.52); \draw[line width=1pt] (0.3,0.3) -- (0.3,0.57); \draw[line width=1pt] (0.3,0.3) -- (0.48,0.52); \draw[line width=1pt] (0.3,0.18) -- (0.16,0.28); \draw[line width=1pt] (0.3,0.18) -- (0.44,0.28);},
+glyphfinger/.pic={\draw[line width=1pt] (0.05,0.15) -- (0.4,0.15) -- (0.52,0.25) -- (0.4,0.35) -- (0.05,0.35) -- cycle;},
+glyphtadpole/.pic={\fill (0.15,0.3) circle (1.8pt); \draw[line width=1pt] (0.24,0.3) .. controls (0.34,0.42) and (0.4,0.18) .. (0.55,0.3);},
+}
+\pic at (0,1.5) {glyphtadpole}; \node at (0.3,1.15) {100,000};
+\pic at (1.8,1.5) {glyphfinger}; \node at (2.1,1.15) {10,000};
+\pic at (3.6,1.5) {glyphlotus}; \node at (3.9,1.15) {1,000};
+\pic at (0,0) {glyphcoil}; \node at (0.3,-0.35) {100};
+\pic at (1.8,0) {glypharch}; \node at (2.1,-0.35) {10};
+\pic at (3.6,0) {glyphstroke}; \node at (3.9,-0.35) {1};
+\end{tikzpicture}
+\end{center}
+
+For example, the number $32$ was represented by the hieroglyphs $\cap \cap \cap ||$. What number is represented by the following combination of hieroglyphs?
+
+\begin{center}
+\begin{tikzpicture}[line width=0.8pt]
+\tikzset{
+glyphstroke/.pic={\draw[line width=1pt] (0.3,0.05) -- (0.3,0.55);},
+glypharch/.pic={\draw[line width=1pt] (0.05,0.05) -- (0.05,0.3) arc (180:0:0.25) -- (0.55,0.05);},
+glyphcoil/.pic={\draw[line width=0.8pt] plot[domain=0:12.566,variable=\x,samples=60,smooth] ({0.3+(\x/12.566)*0.25*cos(\x r)},{0.3+(\x/12.566)*0.25*sin(\x r)});},
+glyphfinger/.pic={\draw[line width=1pt] (0.05,0.15) -- (0.4,0.15) -- (0.52,0.25) -- (0.4,0.35) -- (0.05,0.35) -- cycle;},
+}
+\pic at (0,0) {glyphfinger};
+\pic at (0.8,0) {glyphcoil};
+\pic at (1.5,0) {glyphcoil};
+\pic at (2.2,0) {glyphcoil};
+\pic at (2.9,0) {glyphcoil};
+\pic at (3.6,0) {glypharch};
+\pic at (4.3,0) {glypharch};
+\pic at (5,0) {glyphstroke};
+\pic at (5.5,0) {glyphstroke};
+\pic at (6,0) {glyphstroke};
+\end{tikzpicture}
+\end{center}
+
+\choices{$1,423$}{$10,423$}{$14,023$}{$14,203$}{$14,230$}
+\end{problem-en}

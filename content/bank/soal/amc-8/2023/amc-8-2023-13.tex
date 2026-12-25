@@ -11,11 +11,37 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2023-br8g/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2023-br8g/asli/amc-8-2023-13.txt
 % ---
 \begin{problem}
+Di sepanjang rute sebuah balapan sepeda, $7$ pos air ditempatkan berjarak sama di antara garis start dan finis, seperti yang ditunjukkan pada gambar di bawah. Terdapat juga $2$ pos perbaikan yang ditempatkan berjarak sama di antara garis start dan finis. Pos air ke-$3$ terletak $2$ mil setelah pos perbaikan ke-$1$. Berapa panjang balapan tersebut dalam mil?
+
+\begin{center}
+\begin{tikzpicture}[x=0.07cm,y=0.07cm]
+\filldraw[fill=gray!40,draw=black,thick] (11,4.5) rectangle (171,17.5);
+\draw[white,dashed,line width=1.2pt] (11,11)--(171,11);
+\draw[thick] (0,0) rectangle (11,22);
+\draw[thick] (171,0) rectangle (182,22);
+\draw[thick] (31,4.5)--(31,0);
+\draw[thick] (51,4.5)--(51,0);
+\draw[thick] (151,4.5)--(151,0);
+\node[scale=0.85,rotate=45] at (23,-13.5) {Water 1};
+\node[scale=0.85,rotate=45] at (43,-13.5) {Water 2};
+\node[scale=0.85,rotate=45] at (143,-13.5) {Water 7};
+\fill (103,-13.5) circle (0.2);
+\fill (98,-13.5) circle (0.2);
+\fill (93,-13.5) circle (0.2);
+\fill (88,-13.5) circle (0.2);
+\fill (83,-13.5) circle (0.2);
+\node[scale=0.85,rotate=90] at (5.5,11) {Start};
+\node[scale=0.85,rotate=270] at (176.5,11) {Finish};
+\end{tikzpicture}
+\end{center}
+
+\choices{$8$}{$16$}{$24$}{$48$}{$96$}
+\end{problem}
+
+\begin{problem-en}
 Along the route of a bicycle race, $7$ water stations are evenly spaced between the start and finish lines, as shown in the figure below. There are also $2$ repair stations evenly spaced between the start and finish lines. The $3$rd water station is located $2$ miles after the $1$st repair station. How long is the race in miles?
 
  \begin{center}
@@ -45,4 +71,4 @@ Along the route of a bicycle race, $7$ water stations are evenly spaced between 
  \item $48$
  \item $96$
  \end{enumerate}
-\end{problem}
+\end{problem-en}

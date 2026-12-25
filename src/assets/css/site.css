@@ -196,6 +196,10 @@ li.has-label > .li-label { font-weight: 700; margin-left: -1.6em; display: inlin
 /* a wide table scrolls inside its own box on a phone */
 .tex-table { border-collapse: collapse; margin: 10px auto; display: block; width: fit-content; max-width: 100%; overflow-x: auto; }
 .tex-table td { border: 1px solid var(--line); padding: 4px 10px; }
+.tex-plain td { border: 0; padding: 2px 8px; }
+.tex-plain tr.line td { border-top: 1px solid currentColor; }
+.tex-box { display: inline-block; border: 1px solid currentColor; padding: 0 .4em; }
+.tex-blank { display: inline-block; border-bottom: 1px solid currentColor; }
 
 .choices { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 8px; }
 .choice { width: 100%; text-align: left; font: inherit; color: inherit; background: #fff; border: 1.5px solid var(--line); border-radius: 3px; padding: 8px 12px; cursor: pointer; }

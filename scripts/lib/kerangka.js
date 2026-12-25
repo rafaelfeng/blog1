@@ -142,4 +142,15 @@ function footer(site, { depan = false } = {}) {
   </div></footer>`;
 }
 
-module.exports = { LOGO, namaMerek, urlKelas, ajakKelas, muatAlat, PASANG_LAGI, tampilan, header, footer, sectionOf, PERAN_AWAL, PERAN_ISI };
+// The bank has thousands of pages with the same header and footer (17 KB in each). They ask for them
+// from one script that the browser keeps, so the site stays below the size limit of GitHub Pages (1 GB).
+// The script stands in <head>; bagian() writes a part while the page is read, so nothing jumps.
+const BERKAS_SOAL = 'kerangka-soal.js';
+const skripSoal = (site) => `${awal('peran-awal.js')}
+${awal('fokus-awal.js')}
+window.PBKerangka=function(n){var r=document.body.getAttribute('data-root')||'';document.write(${JSON.stringify([header(site, '{{ROOT}}', null, 'koleksi'), footer(site)])}[n].split('{{ROOT}}').join(r))};
+`;
+const kepalaSoal = (rel) => `<script src="${rel}assets/js/${BERKAS_SOAL}"></script>`;
+const bagian = (n, rel) => `<script>window.PBKerangka&&PBKerangka(${n})</script>${n ? '' : `<noscript><a href="${rel}index.html">Beranda</a></noscript>`}`;
+
+module.exports = { BERKAS_SOAL, skripSoal, kepalaSoal, bagian, LOGO, namaMerek, urlKelas, ajakKelas, muatAlat, PASANG_LAGI, tampilan, header, footer, sectionOf, PERAN_AWAL, PERAN_ISI };

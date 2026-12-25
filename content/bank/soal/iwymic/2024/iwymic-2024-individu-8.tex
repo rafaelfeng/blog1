@@ -7,7 +7,7 @@
 %   tahun: 2024
 %   peserta: individu
 %   nomor: '8'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2024
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2024-individu-u065/tempel.tex
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2024-individu-u065/asli/iwymic-2024-individu-8.txt
 % ---
 \begin{problem}
-In the diagram below, there are $14$ points on a circle. In how many ways can we draw $7$ non-intersecting chords between these points? (Note that the chords cannot have common ends.)
+Pada gambar di bawah ini, ada 14 titik pada sebuah lingkaran. Dalam berapa banyak cara kita dapat menggambar 7 tali busur yang tidak saling berpotongan di antara titik-titik tersebut? (Perhatikan bahwa tali-tali busur tidak boleh memiliki ujung yang sama.)
+
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
  \draw[thick] (0,0) circle (2);
@@ -25,3 +26,15 @@ In the diagram below, there are $14$ points on a circle. In how many ways can we
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In the diagram below, there are $14$ points on a circle. In how many ways can we draw $7$ non-intersecting chords between these points? (Note that the chords cannot have common ends.)
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+ \draw[thick] (0,0) circle (2);
+ \foreach \k in {0,...,13} {
+ \fill ({90 - 360*\k/14}:2) circle (2.2pt);
+ }
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

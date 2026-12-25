@@ -7,7 +7,7 @@
 %   tahun: 2026
 %   peserta: beregu
 %   nomor: '8'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2026
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2026-beregu-rakx/tempel.tex
@@ -15,11 +15,43 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2026-beregu-rakx/asli/iwymic-2026-beregu-8.txt
 % ---
 \begin{problem}
-A sidewalk of integer length $N$ units, where $1 \le N \le 1000$, is to be paved using tiles whose lengths are the Fibonacci numbers: $1, 1, 2, 3, 5, 8, \dots$. The tiles are placed in increasing order of length, starting from the first $1$-unit tile. Whenever the next Fibonacci tile is longer than the remaining uncovered length of the sidewalk, the sequence restarts from the next available $1$-unit tile.
+Sebuah trotoar dengan panjang bulat $N$ satuan, di mana $1\le N\le1000$, akan dipasang dengan ubin-ubin yang panjangnya adalah bilangan-bilangan Fibonacci: $1, 1, 2, 3, 5, 8, \ldots$. Ubin-ubin ditempatkan dalam urutan panjang menaik, dimulai dari ubin 1 satuan pertama. Setiap kali ubin Fibonacci berikutnya lebih panjang daripada sisa panjang trotoar yang belum tertutup, urutan dimulai ulang dari ubin 1 satuan berikutnya yang tersedia.
 
-Each start or restart of the sequence from the value of $1$ defines a new sequence (thus the first tile on the sidewalk marks the beginning of the first sequence). If $N$ is the smallest positive integer that requires the most sequences, how many tiles of any size, in total, are used?
+Setiap awal atau awal ulang dari urutan dari nilai 1 mendefinisikan sebuah urutan baru (jadi ubin pertama pada trotoar menandai awal dari urutan pertama). Jika $N$ adalah bilangan asli terkecil yang memerlukan urutan-urutan terbanyak, ada berapa banyak ubin dengan ukuran sebarang, secara keseluruhan, yang digunakan?
 
-For example, the paving of a sidewalk of length $N = 26$ uses $11$ tiles ($1, 1, 2, 3, 5, 8, 1, 1, 2, 1, 1$), for which $3$ sequences are required.
+Sebagai contoh, gambar di bawah ini mengilustrasikan pemasangan trotoar dengan panjang $N=26$ dengan 11 ubin, yang memerlukan 3 urutan (ditandai dengan 3 ubin abu-abu).
 
-(Note: The initial two numbers of the Fibonacci sequence are both $1$ and then each number in the sequence is the sum of the two numbers preceding it.)
+(Catatan: Dua bilangan awal dari barisan Fibonacci keduanya adalah 1 lalu setiap bilangan pada barisan adalah jumlah dari dua bilangan sebelumnya.)
+
+\begin{center}
+\begin{tikzpicture}[x=0.5cm, y=0.5cm]
+ \foreach \s in {0,20,24} { \fill[gray!60] (\s,0) rectangle ++(1,1); }
+ \draw[gray] (0,0) grid (26,1);
+ \foreach \s/\l in {0/1,1/1,2/2,4/3,7/5,12/8,20/1,21/1,22/2,24/1,25/1} {
+ \draw[thick] (\s,0) rectangle ++(\l,1);
+ \node[above] at ({\s+\l/2},1) {\small $\l$};
+ }
+\end{tikzpicture}
+\end{center}
 \end{problem}
+
+\begin{problem-en}
+A sidewalk of integer length $N$ units, where $1\le N\le1000$, is to be paved using tiles whose lengths are the Fibonacci numbers: $1, 1, 2, 3, 5, 8, \ldots$. The tiles are placed in increasing order of length, starting from the first 1-unit tile. Whenever the next Fibonacci tile is longer than the remaining uncovered length of the sidewalk, the sequence restarts from the next available 1-unit tile.
+
+Each start or restart of the sequence from the value of 1 defines a new sequence (thus the first tile on the sidewalk marks the beginning of the first sequence). If $N$ is the smallest positive integer that requires the most sequences, how many tiles of any size, in total, are used?
+
+For example, the diagram below illustrates the paving of a sidewalk of length $N=26$ with 11 tiles, for which 3 sequences were required (marked by the 3 gray tiles).
+
+(Note: The initial two numbers of Fibonacci sequence are both 1 and then each number in the sequence is the sum of the two numbers preceding it.)
+
+\begin{center}
+\begin{tikzpicture}[x=0.5cm, y=0.5cm]
+ \foreach \s in {0,20,24} { \fill[gray!60] (\s,0) rectangle ++(1,1); }
+ \draw[gray] (0,0) grid (26,1);
+ \foreach \s/\l in {0/1,1/1,2/2,4/3,7/5,12/8,20/1,21/1,22/2,24/1,25/1} {
+ \draw[thick] (\s,0) rectangle ++(\l,1);
+ \node[above] at ({\s+\l/2},1) {\small $\l$};
+ }
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

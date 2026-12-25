@@ -1,0 +1,72 @@
+% ---
+% id: aime-2004-ii-7
+% status: tinjau
+% sumber:
+%   label: AIME 2004 II/7
+%   kompetisi: AIME
+%   tahun: 2004
+%   babak: II
+%   nomor: '7'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2004_AIME_II_Problems/Problem_7
+%   atribusi: AIME 2004 II
+%   asal: Archive 3.zip (AIME_II_2004.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: '293'
+% ---
+\begin{problem}
+$ ABCD $ adalah selembar kertas persegi panjang yang telah dilipat sehingga sudut $ B $ bertemu dengan titik $ B' $ pada rusuk $ AD. $ Lipatannya adalah $ EF, $ dengan $ E $ pada $ AB $ dan $ F $ pada $ CD. $ Ukuran $ AE=8, BE=17, $ dan $ CF=3 $ diberikan. Keliling persegi panjang $ ABCD $ adalah $ m/n, $ dengan $ m $ dan $ n $ bilangan asli yang relatif prima. Tentukan $ m+n. $
+
+\begin{center}
+\begin{tikzpicture}[scale=0.28]
+\coordinate (A) at (0,0);
+\coordinate (B) at (25,0);
+\coordinate (C) at (25,{70/3});
+\coordinate (D) at (0,{70/3});
+\coordinate (E) at (8,0);
+\coordinate (F) at (22,{70/3});
+\coordinate (Bp) at (0,15);
+\coordinate (Cp) at ({350/17},{1325/51});
+\draw[line width=0.7pt] (F)--(D)--(A)--(E);
+\draw[line width=0.7pt,dash pattern=on 4pt off 4pt] (E)--(B)--(C)--(F);
+\filldraw[line width=0.7pt,fill=white] (E)--(F)--(Cp)--(Bp)--cycle;
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[above right] at (C) {$C$};
+\node[above left] at (D) {$D$};
+\node[below] at (E) {$E$};
+\node[above] at (F) {$F$};
+\node[left] at (Bp) {$B^\prime$};
+\node[above] at (Cp) {$C^\prime$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
+$ ABCD $ is a rectangular sheet of paper that has been folded so that corner $ B $ is matched with point $ B' $ on edge $ AD. $ The crease is $ EF, $ where $ E $ is on $ AB $ and $ F $ is on $ CD. $ The dimensions $ AE=8, BE=17, $ and $ CF=3 $ are given. The perimeter of rectangle $ ABCD $ is $ m/n, $ where $ m $ and $ n $ are relatively prime positive integers. Find $ m+n. $
+
+\begin{center}
+\begin{tikzpicture}[scale=0.28]
+\coordinate (A) at (0,0);
+\coordinate (B) at (25,0);
+\coordinate (C) at (25,{70/3});
+\coordinate (D) at (0,{70/3});
+\coordinate (E) at (8,0);
+\coordinate (F) at (22,{70/3});
+\coordinate (Bp) at (0,15);
+\coordinate (Cp) at ({350/17},{1325/51});
+\draw[line width=0.7pt] (F)--(D)--(A)--(E);
+\draw[line width=0.7pt,dash pattern=on 4pt off 4pt] (E)--(B)--(C)--(F);
+\filldraw[line width=0.7pt,fill=white] (E)--(F)--(Cp)--(Bp)--cycle;
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[above right] at (C) {$C$};
+\node[above left] at (D) {$D$};
+\node[below] at (E) {$E$};
+\node[above] at (F) {$F$};
+\node[left] at (Bp) {$B^\prime$};
+\node[above] at (Cp) {$C^\prime$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

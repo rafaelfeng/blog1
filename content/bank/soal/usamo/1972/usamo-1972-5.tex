@@ -1,0 +1,34 @@
+% ---
+% id: usamo-1972-5
+% status: tinjau
+% sumber:
+%   label: USAMO 1972/5
+%   kompetisi: USAMO
+%   tahun: 1972
+%   nomor: '5'
+%   negara: Amerika Serikat
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1972_USAMO_Problems/Problem_5
+%   atribusi: USAMO 1972
+%   asal: Archive 3.zip (USAMO_1972.txt)
+%   ditambahkan: '2026-12-25'
+% ---
+\begin{problem}
+A given convex pentagon $ABCDE$ has the property that the area of each of the five triangles $ABC$, $BCD$, $CDE$, $DEA$, and $EAB$ is unity. Show that all pentagons with the above property have the same area, and calculate that area. Show, furthermore, that there are infinitely many non-congruent pentagons having the above area property.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.5]
+\coordinate (A) at (0,1);
+\coordinate (B) at (0.9511,0.3090);
+\coordinate (C) at (0.5878,-0.8090);
+\coordinate (D) at (-0.5878,-0.8090);
+\coordinate (E) at (-0.9511,0.3090);
+\draw (A) -- (B) -- (C) -- (D) -- (E) -- cycle;
+\draw (A) -- (C) -- (E) -- (B) -- (D) -- cycle;
+\node[above] at (A) {A};
+\node[right] at (B) {B};
+\node[below right] at (C) {C};
+\node[below left] at (D) {D};
+\node[left] at (E) {E};
+\end{tikzpicture}
+\end{center}
+\end{problem}

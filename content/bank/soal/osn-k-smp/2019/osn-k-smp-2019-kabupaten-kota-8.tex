@@ -1,0 +1,35 @@
+% ---
+% id: osn-k-smp-2019-kabupaten-kota-8
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2019 Kabupaten/Kota/8
+%   kompetisi: OSN-K SMP
+%   tahun: 2019
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '8'
+%   negara: Indonesia
+%   bidang: ko
+%   atribusi: OSN-K SMP 2019
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2019.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Disediakan empat bilangan 2, 3, 4, -2 yang akan ditempatkan pada empat persegi paling bawah, sehingga tidak ada bilangan yang tersisa. Untuk enam persegi yang lain dibuat aturan sebagai berikut. Nilai persegi yang bertuliskan huruf K adalah hasil perkalian dari nilai dua persegi yang tepat berada di bawahnya dan nilai persegi yang bertuliskan huruf J adalah hasil penjumlahan dari nilai dua persegi yang tepat berada di bawahnya (lihat gambar di bawah). Nilai paling besar yang mungkin diperoleh pada persegi paling atas adalah....
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+ \tikzset{box/.style={draw, thick, minimum size=0.85cm, font=\bfseries\large}}
+ \node[box] at (0,0) {J};
+ \node[box] at (-0.6,-1.2) {J};
+ \node[box] at (0.6,-1.2) {K};
+ \node[box] at (-1.2,-2.4) {K};
+ \node[box] at (0,-2.4) {J};
+ \node[box] at (1.2,-2.4) {K};
+ \foreach \x in {-1.8,-0.6,0.6,1.8} \node[box] at (\x,-3.6) {};
+\end{tikzpicture}
+\end{center}
+
+\choices{400}{74}{61}{57}
+\end{problem}

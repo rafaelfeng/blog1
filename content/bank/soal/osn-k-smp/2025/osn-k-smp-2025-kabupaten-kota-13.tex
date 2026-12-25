@@ -1,0 +1,42 @@
+% ---
+% id: osn-k-smp-2025-kabupaten-kota-13
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2025 Kabupaten/Kota/13
+%   kompetisi: OSN-K SMP
+%   tahun: 2025
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '13'
+%   negara: Indonesia
+%   bidang: ko
+%   atribusi: OSN-K SMP 2025
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2025.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Ana memiliki 9 stiker sebagai berikut.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\fill[orange!50] (0,0) circle (0.45);
+\fill[blue!60] (0,0.1) circle (0.18);
+\fill[orange!50] (1.5,0) circle (0.45);
+\fill[blue!60] (1.5,0.1) circle (0.18);
+\foreach \x in {0,1.5,3,4.5} {
+ \fill[blue!70!black] (\x,-1.5) circle (0.42);
+ \node[yellow] at (\x,-1.5) {\large $\checkmark$};
+}
+\foreach \x in {0.75,2.25,3.75} {
+ \begin{scope}[xshift=\x cm,yshift=-3cm]
+ \fill[brown!80!black] (0,0.05) .. controls (-0.08,0.3) and (-0.38,0.3) .. (-0.38,0.05) .. controls (-0.38,-0.15) .. (0,-0.42) .. controls (0.38,-0.15) .. (0.38,0.05) .. controls (0.38,0.3) and (0.08,0.3) .. (0,0.05);
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+
+Delapan stiker akan ditempel berjajar dari kiri ke kanan di sampul buku tulisnya. Banyaknya cara ia menempel ke delapan stiker tersebut, sehingga stiker yang sama tidak bersebelahan dan stiker bergambar hati tersenyum terletak di paling kanan adalah \dots
+
+\choices{26}{32}{35}{36}
+\end{problem}

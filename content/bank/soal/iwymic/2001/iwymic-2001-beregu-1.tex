@@ -7,7 +7,7 @@
 %   tahun: 2001
 %   peserta: beregu
 %   nomor: '1'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2001
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2001-beregu-htkk/gemini-code-1797780680913.txt
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2001-beregu-htkk/asli/iwymic-2001-beregu-1.txt
 % ---
 \begin{problem}
-Fill in the numbers $1$ to $16$ on the vertices of two cubes, one number on each vertex with no repetition, such that the sum of the numbers on the four vertices of each face is the same.
+Isilah bilangan 1 sampai 16 pada titik-titik sudut dari dua kubus, satu bilangan pada setiap titik sudut tanpa pengulangan, sehingga jumlah bilangan-bilangan pada keempat titik sudut dari setiap sisi adalah sama.
+
 \begin{center}
 \begin{tikzpicture}[scale=1.0]
  \foreach \dx in {0, 3.2} {
@@ -39,3 +40,29 @@ Fill in the numbers $1$ to $16$ on the vertices of two cubes, one number on each
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+Fill in the numbers $1$ to $16$ on the vertices of two cubes, one number on each vertex with no repetition, such that the sum of the numbers on the four vertices of each face is the same.
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+ \foreach \dx in {0, 3.2} {
+ \coordinate (A) at (\dx+0,0);
+ \coordinate (B) at (\dx+1.8,0);
+ \coordinate (C) at (\dx+1.8,1.8);
+ \coordinate (D) at (\dx+0,1.8);
+ \coordinate (E) at (\dx+0.65,0.55);
+ \coordinate (F) at (\dx+2.45,0.55);
+ \coordinate (G) at (\dx+2.45,2.35);
+ \coordinate (H) at (\dx+0.65,2.35);
+ \draw[gbA,dashed] (A) -- (E) -- (F);
+ \draw[gbA,dashed] (E) -- (H);
+ \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw[thick] (D) -- (H) -- (G) -- (C);
+ \draw[thick] (B) -- (F) -- (G);
+ \foreach \pt in {A,B,C,D,E,F,G,H} {
+ \draw[thick,fill=white] (\pt) circle (0.16);
+ }
+ }
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

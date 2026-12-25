@@ -1,0 +1,69 @@
+% ---
+% id: amc-8-2026-15
+% status: tinjau
+% sumber:
+%   label: AMC 8 2026/15
+%   kompetisi: AMC 8
+%   tahun: 2026
+%   nomor: '15'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2026_AMC_8_Problems/Problem_15
+%   atribusi: AMC 8 2026
+%   asal: Archive 3.zip (AMC_8_2026.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: A
+% ---
+\begin{problem}
+Elijah memiliki banyak koleksi kubus-kubus kayu identik yang berwarna putih pada
+$4$ sisi dan abu-abu pada
+$2$ sisi yang berbagi sebuah rusuk. Ia merekatkan beberapa kubus sisi-ke-sisi. Gambar di bawah menunjukkan
+$2$ kubus yang direkatkan, menyisakan
+$3$ sisi abu-abu terlihat. Berapakah banyaknya kubus paling sedikit yang dapat ia rekatkan agar tidak ada sisi abu-abu yang terlihat, tidak peduli bagaimana ia memutar bangun tersebut?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3,line width=0.8pt]
+\filldraw[fill=white] (0,0) rectangle (1,1);
+\filldraw[fill=black!20] (0,1) -- (1,1) -- (1.23,1.33) -- (0.23,1.33) -- cycle;
+\filldraw[fill=black!20] (1,0) -- (1.23,0.33) -- (1.23,1.33) -- (1,1) -- cycle;
+\filldraw[fill=black!20] (1.5,0) rectangle (2.5,1);
+\filldraw[fill=white] (1.5,1) -- (2.5,1) -- (2.73,1.33) -- (1.73,1.33) -- cycle;
+\filldraw[fill=black!20] (2.5,0) -- (2.73,0.33) -- (2.73,1.33) -- (2.5,1) -- cycle;
+\draw[->] (1.25,-0.25) -- (1.25,-0.75);
+\filldraw[fill=white] (0,-2.2) rectangle (1,-1.2);
+\filldraw[fill=black!20] (0,-1.2) -- (1,-1.2) -- (1.23,-0.87) -- (0.23,-0.87) -- cycle;
+\filldraw[fill=black!20] (1,-2.2) rectangle (2,-1.2);
+\filldraw[fill=white] (1,-1.2) -- (2,-1.2) -- (2.23,-0.87) -- (1.23,-0.87) -- cycle;
+\filldraw[fill=black!20] (2,-2.2) -- (2.23,-1.87) -- (2.23,-0.87) -- (2,-1.2) -- cycle;
+\end{tikzpicture}
+\end{center}
+
+\choices{$4$}{$6$}{$8$}{$9$}{$27$}
+\end{problem}
+
+\begin{problem-en}
+Elijah has a large collection of identical wooden cubes which are white on
+$4$ faces and gray on
+$2$ faces that share an edge. He glues some cubes together face-to-face. The figure below shows
+$2$ cubes being glued together, leaving
+$3$ gray faces visible. What is the fewest number of cubes that he could glue together to ensure that no gray faces are visible, no matter how he rotates the figure?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3,line width=0.8pt]
+\filldraw[fill=white] (0,0) rectangle (1,1);
+\filldraw[fill=black!20] (0,1) -- (1,1) -- (1.23,1.33) -- (0.23,1.33) -- cycle;
+\filldraw[fill=black!20] (1,0) -- (1.23,0.33) -- (1.23,1.33) -- (1,1) -- cycle;
+\filldraw[fill=black!20] (1.5,0) rectangle (2.5,1);
+\filldraw[fill=white] (1.5,1) -- (2.5,1) -- (2.73,1.33) -- (1.73,1.33) -- cycle;
+\filldraw[fill=black!20] (2.5,0) -- (2.73,0.33) -- (2.73,1.33) -- (2.5,1) -- cycle;
+\draw[->] (1.25,-0.25) -- (1.25,-0.75);
+\filldraw[fill=white] (0,-2.2) rectangle (1,-1.2);
+\filldraw[fill=black!20] (0,-1.2) -- (1,-1.2) -- (1.23,-0.87) -- (0.23,-0.87) -- cycle;
+\filldraw[fill=black!20] (1,-2.2) rectangle (2,-1.2);
+\filldraw[fill=white] (1,-1.2) -- (2,-1.2) -- (2.23,-0.87) -- (1.23,-0.87) -- cycle;
+\filldraw[fill=black!20] (2,-2.2) -- (2.23,-1.87) -- (2.23,-0.87) -- (2,-1.2) -- cycle;
+\end{tikzpicture}
+\end{center}
+
+\choices{$4$}{$6$}{$8$}{$9$}{$27$}
+\end{problem-en}

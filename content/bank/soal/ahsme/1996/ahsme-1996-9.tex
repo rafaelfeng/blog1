@@ -36,3 +36,25 @@ Segitiga $PAB$ dan persegi $ABCD$ terletak pada bidang-bidang yang tegak lurus. 
 
 \choices{$5$}{$\sqrt{34}$}{$\sqrt{41}$}{$2\sqrt{13}$}{$8$}
 \end{problem}
+
+\begin{problem-en}
+Triangle $PAB$ and square $ABCD$ are in perpendicular planes. Given that $PA = 3, PB = 4$ and $AB = 5$, what is $PD$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\draw (0,0)--(8,0)--(8,-1)--(0,-1)--cycle;
+\draw (0,0)--(8,0)--({8+sqrt(2)/2},{sqrt(2)/2})--({sqrt(2)/2},{sqrt(2)/2})--cycle;
+\filldraw[fill=white,draw=black] (0,0)--({-6*sqrt(2)/2},{-6*sqrt(2)/2})--({8-6*sqrt(2)/2},{-6*sqrt(2)/2})--(8,0)--cycle;
+\filldraw[fill=white,draw=black] (0,0)--(8,0)--(8,6)--(0,6)--cycle;
+\draw (6,0)--({2+cos(-65)},{sin(-65)})--(2,0)--(2,4)--(6,4)--cycle;
+\fill (6,0) circle (2pt); \fill (2,0) circle (2pt); \fill (2,4) circle (2pt); \fill (6,4) circle (2pt); \fill ({2+cos(-65)},{sin(-65)}) circle (2pt);
+\node[below right] at (6,0) {$A$};
+\node[below left] at (2,0) {$B$};
+\node[above left] at (2,4) {$C$};
+\node[above right] at (6,4) {$D$};
+\node[below] at ({2+cos(-65)},{sin(-65)}) {$P$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$5$}{$\sqrt{34}$}{$\sqrt{41}$}{$2\sqrt{13}$}{$8$}
+\end{problem-en}

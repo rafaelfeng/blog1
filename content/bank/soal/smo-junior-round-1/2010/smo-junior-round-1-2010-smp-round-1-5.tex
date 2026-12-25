@@ -13,12 +13,32 @@
 %   atribusi: SMO Junior Round 1 2010 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2010-smp-round-1-t7j9/Singapore_Mathematical_Olympiad_(SMO)_2010_Junior_Section,_Round_1.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: A
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2010-smp-round-1-t7j9/asli/smo-junior-round-1-2010-smp-round-1-5.txt
 % ---
 \begin{problem}
+Kondisi jalan antara Town A dan Town B dapat digolongkan sebagai tanjakan, datar atau turunan dan panjang total dari setiap jenis jalan adalah sama. Seorang pengendara sepeda bepergian dari Town A ke Town B dengan kecepatan tetap 8 km/h, 12 km/h dan 24 km/h masing-masing pada jalan tanjakan, datar dan turunan. Berapakah kecepatan rata-rata perjalanannya?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[very thick] (0,0) -- (2,1.4) -- (4.5,1.4) -- (6.5,0);
+\foreach \t in {0.25,0.5,0.75} {
+ \draw[thick] ({2*\t},{1.4*\t}) -- ({2*\t-0.18},{1.4*\t+0.12});
+ \draw[thick] ({4.5+2*\t},{1.4-1.4*\t}) -- ({4.5+2*\t+0.18},{1.4-1.4*\t+0.12});
+}
+\foreach \x in {2.4,2.9,3.4,3.9} { \draw[thick] (\x,1.4) -- (\x+0.12,1.52); }
+\draw[->] (0.9,0.75) -- (1.3,1.0) node[above left] {8 km/h};
+\draw[->] (3.0,1.7) -- (3.6,1.7) node[midway, above] {12 km/h};
+\draw[->] (5.2,1.0) -- (5.6,0.7) node[above right] {24 km/h};
+\node[below] at (0,0) {Town A};
+\node[below] at (6.5,0) {Town B};
+\end{tikzpicture}
+\end{center}
+
+\choices{$12$ km/h}{$\frac{44}{3}$ km/h}{$16$ km/h}{$17$ km/h}{$18$ km/h}
+\end{problem}
+
+\begin{problem-en}
 The conditions of the road between Town A and Town B can be classified as up slope,
 horizontal or down slope and total length of each type of road is the same. A cyclist travels
 from Town A to Town B with uniform speeds 8 km/h, 12 km/h and 24 km/h on the up slope,
@@ -41,4 +61,4 @@ horizontal and down slope road respectively. What is the average speed of his jo
 \end{center}
 
 \choices{$12$ km/h}{$\frac{44}{3}$ km/h}{$16$ km/h}{$17$ km/h}{$18$ km/h}
-\end{problem}
+\end{problem-en}

@@ -33,3 +33,22 @@ Titik-titik tengah sisi-sisi heksagon beraturan $ABCDEF$ dihubungkan membentuk h
 
 \choices{$\frac{1}{2}$}{$\frac{\sqrt 3}{3}$}{$\frac{2}{3}$}{$\frac{3}{4}$}{$\frac{\sqrt 3}{2}$}
 \end{problem}
+
+\begin{problem-en}
+The midpoints of the sides of a regular hexagon $ABCDEF$ are joined to form a smaller hexagon. What fraction of the area of $ABCDEF$ is enclosed by the smaller hexagon?
+
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\draw ({cos(30)},{sin(30)})--({cos(90)},{sin(90)})--({cos(150)},{sin(150)})--({cos(210)},{sin(210)})--({cos(270)},{sin(270)})--({cos(330)},{sin(330)})--cycle;
+\draw ({2/sqrt(3)},0)--({2/sqrt(3)*cos(60)},{2/sqrt(3)*sin(60)})--({2/sqrt(3)*cos(120)},{2/sqrt(3)*sin(120)})--({-2/sqrt(3)},0)--({2/sqrt(3)*cos(240)},{2/sqrt(3)*sin(240)})--({2/sqrt(3)*cos(300)},{2/sqrt(3)*sin(300)})--cycle;
+\fill ({2/sqrt(3)*cos(120)},{2/sqrt(3)*sin(120)}) circle (1.5pt); \node[above left] at ({2/sqrt(3)*cos(120)},{2/sqrt(3)*sin(120)}) {$A$};
+\fill ({-2/sqrt(3)},0) circle (1.5pt); \node[left] at ({-2/sqrt(3)},0) {$B$};
+\fill ({2/sqrt(3)*cos(240)},{2/sqrt(3)*sin(240)}) circle (1.5pt); \node[below left] at ({2/sqrt(3)*cos(240)},{2/sqrt(3)*sin(240)}) {$C$};
+\fill ({2/sqrt(3)*cos(300)},{2/sqrt(3)*sin(300)}) circle (1.5pt); \node[below right] at ({2/sqrt(3)*cos(300)},{2/sqrt(3)*sin(300)}) {$D$};
+\fill ({2/sqrt(3)},0) circle (1.5pt); \node[right] at ({2/sqrt(3)},0) {$E$};
+\fill ({2/sqrt(3)*cos(60)},{2/sqrt(3)*sin(60)}) circle (1.5pt); \node[above right] at ({2/sqrt(3)*cos(60)},{2/sqrt(3)*sin(60)}) {$F$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{1}{2}$}{$\frac{\sqrt 3}{3}$}{$\frac{2}{3}$}{$\frac{3}{4}$}{$\frac{\sqrt 3}{2}$}
+\end{problem-en}

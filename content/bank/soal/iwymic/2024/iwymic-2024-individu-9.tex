@@ -7,7 +7,7 @@
 %   tahun: 2024
 %   peserta: individu
 %   nomor: '9'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2024
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2024-individu-u065/tempel.tex
@@ -15,5 +15,45 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2024-individu-u065/asli/iwymic-2024-individu-9.txt
 % ---
 \begin{problem}
-My father's vault is protected with a code that can only be unlocked by entering a three-digit combination password, with each digit being either $1$, $2$ or $3$. The vault will only be opened if the buttons corresponding to the three digits of the password are pressed in succession. For example, anyone can press $1, 2, 3, 1, 2$ and the vault will unlock if the password happens to be $312$. My mother doesn't know the password of the vault, but she wants to open it. What is the minimum number of buttons that she must press to be sure that the vault will be opened? Note that the vault does not have an \texttt{[ENTER]} button.
+Brankas ayah saya dilindungi dengan sebuah kode yang hanya dapat dibuka dengan memasukkan kata sandi kombinasi tiga digit, dengan setiap digit adalah 1, 2, atau 3.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+ \fill[gray!70, rounded corners=8pt, draw=black, thick] (0,0) rectangle (6,2.4);
+ \fill[gray!40, draw=black] (0.9,-0.25) rectangle (1.6,0);
+ \fill[gray!40, draw=black] (4.4,-0.25) rectangle (5.1,0);
+ \fill[gray!20, draw=black] (-0.12,0.5) rectangle (0.12,0.85);
+ \fill[gray!20, draw=black] (-0.12,1.55) rectangle (0.12,1.9);
+ \fill[white, rounded corners=4pt, draw=black, thick] (0.55,0.35) rectangle (5.45,2.05);
+ \foreach \d [count=\i] in {1,2,3} {
+ \fill[gray!25, draw=black] ({1.5*\i-0.75},0.5) rectangle ({1.5*\i+0.6},1.9);
+ \draw[thick, fill=white] ({1.5*\i-0.55},0.65) rectangle ({1.5*\i+0.4},1.75);
+ \node at ({1.5*\i-0.075},1.2) {\LARGE\textsf{\d}};
+ }
+\end{tikzpicture}
+\end{center}
+
+Brankas hanya akan terbuka jika tombol-tombol yang sesuai dengan tiga digit dari kata sandi ditekan secara berurutan. Sebagai contoh, siapa pun dapat menekan 1, 2, 3, 1, 2 dan brankas akan terbuka jika kata sandinya kebetulan 312. Ibu saya tidak tahu kata sandi dari brankas tersebut, tetapi ia ingin membukanya. Berapakah banyaknya minimum tombol yang harus ia tekan untuk memastikan bahwa brankas akan terbuka? Perhatikan bahwa brankas tidak memiliki tombol [ENTER].
 \end{problem}
+
+\begin{problem-en}
+My father's vault is protected with a code that can only be unlocked by entering a three-digit combination password, with each digit being either 1, 2 or 3.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+ \fill[gray!70, rounded corners=8pt, draw=black, thick] (0,0) rectangle (6,2.4);
+ \fill[gray!40, draw=black] (0.9,-0.25) rectangle (1.6,0);
+ \fill[gray!40, draw=black] (4.4,-0.25) rectangle (5.1,0);
+ \fill[gray!20, draw=black] (-0.12,0.5) rectangle (0.12,0.85);
+ \fill[gray!20, draw=black] (-0.12,1.55) rectangle (0.12,1.9);
+ \fill[white, rounded corners=4pt, draw=black, thick] (0.55,0.35) rectangle (5.45,2.05);
+ \foreach \d [count=\i] in {1,2,3} {
+ \fill[gray!25, draw=black] ({1.5*\i-0.75},0.5) rectangle ({1.5*\i+0.6},1.9);
+ \draw[thick, fill=white] ({1.5*\i-0.55},0.65) rectangle ({1.5*\i+0.4},1.75);
+ \node at ({1.5*\i-0.075},1.2) {\LARGE\textsf{\d}};
+ }
+\end{tikzpicture}
+\end{center}
+
+The vault will only be opened if the buttons corresponding to the three digits of the password are pressed in succession. For example, anyone can press 1, 2, 3, 1, 2 and the vault will unlock if the password happens to be 312. My mother doesn't know the password of the vault, but she wants to open it. What is the minimum number of buttons that she must press to be sure that the vault will be opened? Note that the vault does not have an [ENTER] button.
+\end{problem-en}

@@ -1,0 +1,50 @@
+% ---
+% id: osn-k-smp-2016-kabupaten-kota-13
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2016 Kabupaten/Kota/13
+%   kompetisi: OSN-K SMP
+%   tahun: 2016
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '13'
+%   negara: Indonesia
+%   atribusi: OSN-K SMP 2016
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2016.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Suatu perusahaan menjual dua jenis produk A dan B. Rasio hasil penjualan produk A dan B dari tahun 2012 sampai dengan 2015 disajikan pada gambar berikut.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+ \draw[->] (0,0) -- (0,11);
+ \foreach \y/\lbl in {0/0\%,2/20\%,4/40\%,6/60\%,8/80\%,10/100\%} {
+ \draw (-0.1,\y) -- (0.1,\y);
+ \node[left] at (-0.1,\y) {\lbl};
+ }
+ \foreach \x/\yr/\pa in {2/2012/6,5/2013/8,8/2014/4,11/2015/9} {
+ \filldraw[fill=gray!20] (\x-0.8,0) rectangle (\x+0.8,\pa);
+ \filldraw[fill=gray!60] (\x-0.8,\pa) rectangle (\x+0.8,10);
+ \node[below] at (\x,-0.4) {\yr};
+ }
+ \filldraw[fill=gray!20] (13.5,4) rectangle (14.3,4.8);
+ \node[right] at (14.4,4.4) {\%Produk A};
+ \filldraw[fill=gray!60] (13.5,3) rectangle (14.3,3.8);
+ \node[right] at (14.4,3.4) {\%Produk B};
+\end{tikzpicture}
+\end{center}
+
+Diketahui banyak penjualan produk A selama 4 tahun adalah sebagai berikut.
+
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Tahun & 2012 & 2013 & 2014 & 2015 \\ \hline
+Produk A & 1200 & 2400 & 2400 & 3600 \\ \hline
+\end{tabular}
+
+Rata-rata banyak penjualan produk B dalam 4 tahun yang sama adalah....
+
+\choices{1000}{1340}{1350}{1500}
+\end{problem}

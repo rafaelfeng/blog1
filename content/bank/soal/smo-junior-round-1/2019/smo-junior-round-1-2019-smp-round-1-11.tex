@@ -13,13 +13,11 @@
 %   atribusi: SMO Junior Round 1 2019 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2019-smp-round-1-5ud8/SMO_2019_Junior_Section_(Round_1).txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '8'
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2019-smp-round-1-5ud8/asli/smo-junior-round-1-2019-smp-round-1-11.txt
 % ---
 \begin{problem}
-In the following diagram, $ABCD$ is a rectangle with $|AB| = 4$ and $|BC| = 6$. Points $E$ and $F$ lie on the sides $BC$ and $AD$ respectively such that $|BE| = |FD| = 2$. Points $G$ and $H$ lie on the sides $AB$ and $CD$ respectively such that $|AG| = |CH| = 1$. Suppose $P$ lies on $EF$, such that the quadrilateral $BGPE$ has area $5$. What is the area of the quadrilateral $FDHP$?
+Pada diagram berikut, $ABCD$ adalah persegi panjang dengan $|AB| = 4$ dan $|BC| = 6$. Titik-titik $E$ dan $F$ terletak pada sisi-sisi $BC$ dan $AD$ berturut-turut sedemikian sehingga $|BE| = |FD| = 2$. Titik-titik $G$ dan $H$ terletak pada sisi-sisi $AB$ dan $CD$ berturut-turut sedemikian sehingga $|AG| = |CH| = 1$. Misalkan $P$ terletak pada $EF$, sedemikian sehingga segiempat $BGPE$ memiliki luas $5$. Berapakah luas segiempat $FDHP$?
 
 \begin{center}
 \begin{tikzpicture}[thick]
@@ -50,3 +48,36 @@ In the following diagram, $ABCD$ is a rectangle with $|AB| = 4$ and $|BC| = 6$. 
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In the following diagram, $ABCD$ is a rectangle with $|AB| = 4$ and $|BC| = 6$. Points $E$ and $F$ lie on the sides $BC$ and $AD$ respectively such that $|BE| = |FD| = 2$. Points $G$ and $H$ lie on the sides $AB$ and $CD$ respectively such that $|AG| = |CH| = 1$. Suppose $P$ lies on $EF$, such that the quadrilateral $BGPE$ has area $5$. What is the area of the quadrilateral $FDHP$?
+
+\begin{center}
+\begin{tikzpicture}[thick]
+\fill (0,4) -- (0,1) -- (3,2) -- (2,4) -- cycle;
+\fill (4,0) -- (6,0) -- (6,3) -- (3,2) -- cycle;
+\draw (0,0) rectangle (6,4);
+\draw (2,4) -- (4,0);
+\draw (0,1) -- (3,2) -- (4,0);
+\draw (3,2) -- (6,3);
+\fill (0,0) circle (2pt);
+\fill (0,4) circle (2pt);
+\fill (6,4) circle (2pt);
+\fill (6,0) circle (2pt);
+\fill (2,4) circle (2pt);
+\fill (4,0) circle (2pt);
+\fill (0,1) circle (2pt);
+\fill (6,3) circle (2pt);
+\fill (3,2) circle (2pt);
+\node at (-0.3,-0.25) {$A$};
+\node at (-0.3,4.25) {$B$};
+\node at (6.3,4.25) {$C$};
+\node at (6.3,-0.25) {$D$};
+\node at (2,4.35) {$E$};
+\node at (4,-0.35) {$F$};
+\node at (-0.35,1) {$G$};
+\node at (6.35,3) {$H$};
+\node at (2.68,2.32) {$P$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

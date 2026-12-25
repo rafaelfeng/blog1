@@ -1,0 +1,55 @@
+% ---
+% id: aime-1983-4
+% status: tinjau
+% sumber:
+%   label: AIME 1983/4
+%   kompetisi: AIME
+%   tahun: 1983
+%   nomor: '4'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1983_AIME_Problems/Problem_4
+%   atribusi: AIME 1983
+%   asal: Archive 3.zip (AIME_1983.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: '026'
+% ---
+\begin{problem}
+Sebuah alat potong bengkel mesin berbentuk lingkaran bertakik, seperti ditunjukkan pada gambar. Jari-jari lingkaran adalah $\sqrt{50}$ cm, panjang $AB$ adalah $6$ cm dan panjang $BC$ adalah $2$ cm. Sudut $ABC$ adalah sudut siku-siku. Tentukan kuadrat dari jarak (dalam sentimeter) dari $B$ ke pusat lingkaran.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.4]
+\coordinate (A) at ({10*cos(45)},{10*sin(45)});
+\coordinate (B) at ({10*cos(45)},{10*sin(45)-10});
+\coordinate (C) at ({sqrt(100-(10*sin(45)-10)^2)},{10*sin(45)-10});
+\draw[line width=0.6pt] (A) arc (45:{360+atan2(10*sin(45)-10,sqrt(100-(10*sin(45)-10)^2))}:10);
+\draw[line width=0.6pt] (C)--(B)--(A)--(B);
+\fill (A) circle (2pt);
+\fill (B) circle (2pt);
+\fill (C) circle (2pt);
+\node[above right] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
+A machine-shop cutting tool has the shape of a notched circle, as shown. The radius of the circle is $\sqrt{50}$ cm, the length of $AB$ is $6$ cm and that of $BC$ is $2$ cm. The angle $ABC$ is a right angle. Find the square of the distance (in centimeters) from $B$ to the center of the circle.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.4]
+\coordinate (A) at ({10*cos(45)},{10*sin(45)});
+\coordinate (B) at ({10*cos(45)},{10*sin(45)-10});
+\coordinate (C) at ({sqrt(100-(10*sin(45)-10)^2)},{10*sin(45)-10});
+\draw[line width=0.6pt] (A) arc (45:{360+atan2(10*sin(45)-10,sqrt(100-(10*sin(45)-10)^2))}:10);
+\draw[line width=0.6pt] (C)--(B)--(A)--(B);
+\fill (A) circle (2pt);
+\fill (B) circle (2pt);
+\fill (C) circle (2pt);
+\node[above right] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

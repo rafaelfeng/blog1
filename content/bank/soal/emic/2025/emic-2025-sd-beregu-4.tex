@@ -8,18 +8,16 @@
 %   jenjang: SD
 %   peserta: beregu
 %   nomor: '4'
-%   negara: International
+%   negara: Internasional
 %   bidang: ko
 %   atribusi: EMIC 2025 SD
 %   asal: masuk/2026-12-24-emic-2025-sd-beregu-yc1a/EMIC_2025_Team_Contest.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: construction (see official solution diagrams)
 % asli: content/bank/masuk/2026-12-24-emic-2025-sd-beregu-yc1a/asli/emic-2025-sd-beregu-4.txt
 % ---
 \begin{problem}
-The diagram below shows a $4\times4$ board made of 16 unit squares, which contains one star in each corner cell. The board is to be partitioned, by cutting along the grid lines, into non-overlapping regions, where each region is connected by sides. A partition is said to be valid if the regions all have the same area and contain exactly one star each. Draw all the valid partitions of the board. (Note: Two partitions are considered the same if they can be obtained from each other by a finite number of reflections and/or rotations.)
+Diagram di bawah menunjukkan papan $4\times4$ yang terbuat dari 16 petak satuan, yang memuat satu bintang di setiap sel sudut. Papan tersebut akan dipartisi, dengan memotong sepanjang garis-garis kisi, menjadi daerah-daerah yang tidak bertumpuk, dengan setiap daerah terhubung sisi. Sebuah partisi dikatakan valid jika daerah-daerah semuanya memiliki luas yang sama dan masing-masing memuat tepat satu bintang. Gambarlah semua partisi valid dari papan tersebut. (Catatan: Dua partisi dianggap sama jika keduanya dapat diperoleh satu sama lain dengan sejumlah hingga refleksi dan/atau rotasi.)
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -28,3 +26,14 @@ The diagram below shows a $4\times4$ board made of 16 unit squares, which contai
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+The diagram below shows a $4\times4$ board made of 16 unit squares, which contains one star in each corner cell. The board is to be partitioned, by cutting along the grid lines, into non-overlapping regions, where each region is connected by sides. A partition is said to be valid if the regions all have the same area and contain exactly one star each. Draw all the valid partitions of the board. (Note: Two partitions are considered the same if they can be obtained from each other by a finite number of reflections and/or rotations.)
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+ \draw (0,0) grid (4,4);
+ \foreach \x/\y in {0.5/0.5,3.5/0.5,0.5/3.5,3.5/3.5} { \node at (\x,\y) {$\bigstar$}; }
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

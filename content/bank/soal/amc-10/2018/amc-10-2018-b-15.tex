@@ -1,0 +1,68 @@
+% ---
+% id: amc-10-2018-b-15
+% status: tinjau
+% sumber:
+%   label: AMC 10 2018 B/15
+%   kompetisi: AMC 10
+%   tahun: 2018
+%   babak: B
+%   nomor: '15'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_10B_Problems/Problem_15
+%   atribusi: AMC 10 2018 B
+%   asal: Archive 3.zip (AMC_10B_2018.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: A
+% ---
+\begin{problem}
+Sebuah kotak tertutup dengan alas persegi akan dibungkus dengan selembar kertas kado persegi. Kotak diletakkan di tengah kertas kado dengan titik-titik sudut alasnya terletak pada garis-garis tengah lembaran kertas persegi, seperti ditunjukkan pada gambar di sebelah kiri. Keempat sudut kertas kado akan dilipat ke atas menutupi sisi-sisi dan dipertemukan di tengah atas kotak, titik $A$ pada gambar di sebelah kanan. Kotak tersebut memiliki panjang alas $w$ dan tinggi $h$. Berapakah luas lembaran kertas kado tersebut?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\filldraw[fill=lightgray,draw=black] (3,3) -- (-3,3) -- (-3,-3) -- (3,-3) -- cycle;
+\fill (-3,3) circle (2pt) node[above left] {$A$};
+\draw[dashed,line width=0.5pt] (1,3) -- (-3,-1);
+\draw[dashed,line width=0.5pt] (-1,3) -- (3,-1);
+\draw[dashed,line width=0.5pt] (-1,-3) -- (3,1);
+\draw[dashed,line width=0.5pt] (1,-3) -- (-3,1);
+\draw[line width=0.5pt] (0,2) -- (2,0) -- (0,-2) -- (-2,0) -- cycle;
+\draw[dash pattern=on 2.5pt off 2.5pt,line width=0.5pt] (0,3) -- (0,-3);
+\draw[dash pattern=on 2.5pt off 2.5pt,line width=0.5pt] (3,0) -- (-3,0);
+\node[below left] at (-1,-1) {$w$};
+\node[below right] at (1,-1) {$w$};
+\draw (4.5,0) -- (6.5,2) -- (8.5,0) -- (6.5,-2) -- cycle;
+\draw (4.5,0) -- (8.5,0);
+\draw (6.5,2) -- (6.5,-2);
+\fill (6.5,0) circle (2pt) node[above left] {$A$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$2(w+h)^2$}{$\dfrac{(w+h)^2}{2}$}{$2w^2+4wh$}{$2w^2$}{$w^2h$}
+\end{problem}
+
+\begin{problem-en}
+A closed box with a square base is to be wrapped with a square sheet of wrapping paper. The box is centered on the wrapping paper with the vertices of the base lying on the midlines of the square sheet of paper, as shown in the figure on the left. The four corners of the wrapping paper are to be folded up over the sides and brought together to meet at the center of the top of the box, point $A$ in the figure on the right. The box has base length $w$ and height $h$. What is the area of the sheet of wrapping paper?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\filldraw[fill=lightgray,draw=black] (3,3) -- (-3,3) -- (-3,-3) -- (3,-3) -- cycle;
+\fill (-3,3) circle (2pt) node[above left] {$A$};
+\draw[dashed,line width=0.5pt] (1,3) -- (-3,-1);
+\draw[dashed,line width=0.5pt] (-1,3) -- (3,-1);
+\draw[dashed,line width=0.5pt] (-1,-3) -- (3,1);
+\draw[dashed,line width=0.5pt] (1,-3) -- (-3,1);
+\draw[line width=0.5pt] (0,2) -- (2,0) -- (0,-2) -- (-2,0) -- cycle;
+\draw[dash pattern=on 2.5pt off 2.5pt,line width=0.5pt] (0,3) -- (0,-3);
+\draw[dash pattern=on 2.5pt off 2.5pt,line width=0.5pt] (3,0) -- (-3,0);
+\node[below left] at (-1,-1) {$w$};
+\node[below right] at (1,-1) {$w$};
+\draw (4.5,0) -- (6.5,2) -- (8.5,0) -- (6.5,-2) -- cycle;
+\draw (4.5,0) -- (8.5,0);
+\draw (6.5,2) -- (6.5,-2);
+\fill (6.5,0) circle (2pt) node[above left] {$A$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$2(w+h)^2$}{$\dfrac{(w+h)^2}{2}$}{$2w^2+4wh$}{$2w^2$}{$w^2h$}
+\end{problem-en}

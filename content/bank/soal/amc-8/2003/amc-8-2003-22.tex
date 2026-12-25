@@ -1,0 +1,83 @@
+% ---
+% id: amc-8-2003-22
+% status: tinjau
+% sumber:
+%   label: AMC 8 2003/22
+%   kompetisi: AMC 8
+%   tahun: 2003
+%   nomor: '22'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_8_Problems/Problem_22
+%   atribusi: AMC 8 2003
+%   asal: Archive 3.zip (AMC_8_2003.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Gambar-gambar berikut tersusun dari persegi dan lingkaran. Gambar manakah yang memiliki daerah arsiran dengan luas terbesar?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,line width=0.8pt]
+\filldraw[fill=black!30] (0,0) rectangle (2,2);
+\filldraw[fill=black!30] (3,0) rectangle (5,2);
+\filldraw[fill=black!30] (7,1) circle (1);
+\filldraw[fill=white] (1,1) circle (1);
+\filldraw[fill=white] (3.5,0.5) circle (0.5);
+\filldraw[fill=white] (4.5,0.5) circle (0.5);
+\filldraw[fill=white] (3.5,1.5) circle (0.5);
+\filldraw[fill=white] (4.5,1.5) circle (0.5);
+\filldraw[fill=white] (6.3,0.3) rectangle (7.7,1.7);
+\node[anchor=south] at (1,2) {A};
+\node[anchor=south] at (4,2) {B};
+\node[anchor=south] at (7,2) {C};
+\draw[<-] (0,-0.5) -- (0.5,-0.5);
+\draw[->] (1.5,-0.5) -- (2,-0.5);
+\node at (1,-0.5) {2 cm};
+\draw[<-] (3,-0.5) -- (3.5,-0.5);
+\draw[->] (4.5,-0.5) -- (5,-0.5);
+\node at (4,-0.5) {2 cm};
+\draw[<-] (6,-0.5) -- (6.5,-0.5);
+\draw[->] (7.5,-0.5) -- (8,-0.5);
+\node at (7,-0.5) {2 cm};
+\draw[dashed] (6,1) -- (6,-0.5);
+\draw[dashed] (8,1) -- (8,-0.5);
+\end{tikzpicture}
+\end{center}
+
+\choices{$\text{Hanya A}$}{$\text{Hanya B}$}{$\text{Hanya C}$}{$\text{A dan B keduanya}$}{$\text{semuanya sama}$}
+\end{problem}
+
+\begin{problem-en}
+The following figures are composed of squares and circles. Which figure has a shaded region with largest area?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,line width=0.8pt]
+\filldraw[fill=black!30] (0,0) rectangle (2,2);
+\filldraw[fill=black!30] (3,0) rectangle (5,2);
+\filldraw[fill=black!30] (7,1) circle (1);
+\filldraw[fill=white] (1,1) circle (1);
+\filldraw[fill=white] (3.5,0.5) circle (0.5);
+\filldraw[fill=white] (4.5,0.5) circle (0.5);
+\filldraw[fill=white] (3.5,1.5) circle (0.5);
+\filldraw[fill=white] (4.5,1.5) circle (0.5);
+\filldraw[fill=white] (6.3,0.3) rectangle (7.7,1.7);
+\node[anchor=south] at (1,2) {A};
+\node[anchor=south] at (4,2) {B};
+\node[anchor=south] at (7,2) {C};
+\draw[<-] (0,-0.5) -- (0.5,-0.5);
+\draw[->] (1.5,-0.5) -- (2,-0.5);
+\node at (1,-0.5) {2 cm};
+\draw[<-] (3,-0.5) -- (3.5,-0.5);
+\draw[->] (4.5,-0.5) -- (5,-0.5);
+\node at (4,-0.5) {2 cm};
+\draw[<-] (6,-0.5) -- (6.5,-0.5);
+\draw[->] (7.5,-0.5) -- (8,-0.5);
+\node at (7,-0.5) {2 cm};
+\draw[dashed] (6,1) -- (6,-0.5);
+\draw[dashed] (8,1) -- (8,-0.5);
+\end{tikzpicture}
+\end{center}
+
+\choices{$\text{A only}$}{$\text{B only}$}{$\text{C only}$}{$\text{both A and B}$}{$\text{all are equal}$}
+\end{problem-en}

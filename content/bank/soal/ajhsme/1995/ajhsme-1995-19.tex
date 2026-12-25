@@ -1,0 +1,91 @@
+% ---
+% id: ajhsme-1995-19
+% status: tinjau
+% sumber:
+%   label: AJHSME 1995/19
+%   kompetisi: AJHSME
+%   tahun: 1995
+%   nomor: '19'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1995_AJHSME_Problems/Problem_19
+%   atribusi: AJHSME 1995
+%   asal: Archive 3.zip (AJHSME_1995.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: D
+% ---
+\begin{problem}
+Grafik tersebut menunjukkan sebaran banyaknya anak dalam keluarga para siswa di kelas bahasa Inggris Ms. Jordan. Median banyaknya anak dalam keluarga untuk sebaran ini adalah
+
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+\foreach \i in {1,...,7} { \draw[dotted] (0,\i)--(19,\i); \draw (-0.5,\i)--(0.5,\i); }
+\foreach \i in {0,...,5} { \draw ({3*\i+2},0)--({3*\i+2},-0.5); }
+\fill[white] (1,0) rectangle (3,2);
+\fill[white] (4,0) rectangle (6,1);
+\fill[white] (7,0) rectangle (9,2);
+\fill[white] (10,0) rectangle (12,2);
+\fill[white] (13,0) rectangle (15,6);
+\draw (0,9)--(0,0)--(19,0);
+\draw (1,0)--(1,2)--(3,2)--(3,0);
+\draw (4,0)--(4,1)--(6,1)--(6,0);
+\draw (7,0)--(7,2)--(9,2)--(9,0);
+\draw (10,0)--(10,2)--(12,2)--(12,0);
+\draw (13,0)--(13,6)--(15,6)--(15,0);
+\node[below] at (2,-0.5) {$1$};
+\node[below] at (5,-0.5) {$2$};
+\node[below] at (8,-0.5) {$3$};
+\node[below] at (11,-0.5) {$4$};
+\node[below] at (14,-0.5) {$5$};
+\node[below] at (17,-0.5) {$6$};
+\node[left] at (-0.5,2) {$2$};
+\node[left] at (-0.5,4) {$4$};
+\node[left] at (-0.5,6) {$6$};
+\node[below] at (9,-1.5) {$\textbf{Number of Children}$};
+\node[below] at (9,-2.5) {$\textbf{in the Family}$};
+\node[left] at (-1.5,6) {$\textbf{Number}$};
+\node[left] at (-3,5) {$\textbf{of}$};
+\node[left] at (-1.5,4) {$\textbf{Families}$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$1$}{$2$}{$3$}{$4$}{$5$}
+\end{problem}
+
+\begin{problem-en}
+The graph shows the distribution of the number of children in the families of the students in Ms. Jordan's English class. The median number of children in the family for this distribution is
+
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+\foreach \i in {1,...,7} { \draw[dotted] (0,\i)--(19,\i); \draw (-0.5,\i)--(0.5,\i); }
+\foreach \i in {0,...,5} { \draw ({3*\i+2},0)--({3*\i+2},-0.5); }
+\fill[white] (1,0) rectangle (3,2);
+\fill[white] (4,0) rectangle (6,1);
+\fill[white] (7,0) rectangle (9,2);
+\fill[white] (10,0) rectangle (12,2);
+\fill[white] (13,0) rectangle (15,6);
+\draw (0,9)--(0,0)--(19,0);
+\draw (1,0)--(1,2)--(3,2)--(3,0);
+\draw (4,0)--(4,1)--(6,1)--(6,0);
+\draw (7,0)--(7,2)--(9,2)--(9,0);
+\draw (10,0)--(10,2)--(12,2)--(12,0);
+\draw (13,0)--(13,6)--(15,6)--(15,0);
+\node[below] at (2,-0.5) {$1$};
+\node[below] at (5,-0.5) {$2$};
+\node[below] at (8,-0.5) {$3$};
+\node[below] at (11,-0.5) {$4$};
+\node[below] at (14,-0.5) {$5$};
+\node[below] at (17,-0.5) {$6$};
+\node[left] at (-0.5,2) {$2$};
+\node[left] at (-0.5,4) {$4$};
+\node[left] at (-0.5,6) {$6$};
+\node[below] at (9,-1.5) {$\textbf{Number of Children}$};
+\node[below] at (9,-2.5) {$\textbf{in the Family}$};
+\node[left] at (-1.5,6) {$\textbf{Number}$};
+\node[left] at (-3,5) {$\textbf{of}$};
+\node[left] at (-1.5,4) {$\textbf{Families}$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$1$}{$2$}{$3$}{$4$}{$5$}
+\end{problem-en}

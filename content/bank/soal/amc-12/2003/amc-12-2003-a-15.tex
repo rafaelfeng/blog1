@@ -13,13 +13,11 @@
 %   atribusi: AMC 12 2003 A
 %   asal: masuk/2026-12-25-amc-12-2003-a-7k5y/AMC_12A_2003.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: C
 % asli: content/bank/masuk/2026-12-25-amc-12-2003-a-7k5y/asli/amc-12-2003-a-15.txt
 % ---
 \begin{problem}
-A semicircle of diameter $1$ sits at the top of a semicircle of diameter $2$, as shown. The shaded area inside the smaller semicircle and outside the larger semicircle is called a lune. Determine the area of this lune.
+Sebuah setengah lingkaran berdiameter $1$ duduk di atas sebuah setengah lingkaran berdiameter $2$, seperti ditunjukkan. Daerah arsir di dalam setengah lingkaran kecil dan di luar setengah lingkaran besar disebut lune. Tentukan luas lune ini.
 
 \begin{center}
 \begin{tikzpicture}[scale=3]
@@ -34,3 +32,20 @@ A semicircle of diameter $1$ sits at the top of a semicircle of diameter $2$, as
 
 \choices{$\frac{1}{6}\pi-\frac{\sqrt{3}}{4}$}{$\frac{\sqrt{3}}{4}-\frac{1}{12}\pi$}{$\frac{\sqrt{3}}{4}-\frac{1}{24}\pi$}{$\frac{\sqrt{3}}{4}+\frac{1}{24}\pi$}{$\frac{\sqrt{3}}{4}+\frac{1}{12}\pi$}
 \end{problem}
+
+\begin{problem-en}
+A semicircle of diameter $1$ sits at the top of a semicircle of diameter $2$, as shown. The shaded area inside the smaller semicircle and outside the larger semicircle is called a lune. Determine the area of this lune.
+
+\begin{center}
+\begin{tikzpicture}[scale=3]
+\fill[gray!30] (-0.5,{sqrt(3)/2}) arc (180:0:0.5) -- cycle;
+\fill[white] (-1,0) arc (180:0:1) -- cycle;
+\draw (1,0) arc (0:180:1);
+\draw (-1,0) -- (1,0);
+\draw (0.5,{sqrt(3)/2}) arc (0:180:0.5);
+\draw (-0.5,{sqrt(3)/2}) -- (0.5,{sqrt(3)/2});
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{1}{6}\pi-\frac{\sqrt{3}}{4}$}{$\frac{\sqrt{3}}{4}-\frac{1}{12}\pi$}{$\frac{\sqrt{3}}{4}-\frac{1}{24}\pi$}{$\frac{\sqrt{3}}{4}+\frac{1}{24}\pi$}{$\frac{\sqrt{3}}{4}+\frac{1}{12}\pi$}
+\end{problem-en}

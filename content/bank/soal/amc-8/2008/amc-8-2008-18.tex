@@ -1,0 +1,61 @@
+% ---
+% id: amc-8-2008-18
+% status: tinjau
+% sumber:
+%   label: AMC 8 2008/18
+%   kompetisi: AMC 8
+%   tahun: 2008
+%   nomor: '18'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2008_AMC_8_Problems/Problem_18
+%   atribusi: AMC 8 2008
+%   asal: Archive 3.zip (AMC_8_2008.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: E
+% ---
+\begin{problem}
+Dua lingkaran yang berpusat sama memiliki jari-jari $10$ meter dan $20$ meter. Seekor aardvark berlari sepanjang lintasan yang ditunjukkan, mulai dari $A$ dan berakhir di $K$. Berapa meter jarak yang ditempuh aardvark?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.28,>=stealth]
+\draw[thick] (0,0) circle (10);
+\draw[thick] (0,0) circle (20);
+\draw[thick] (20,0)--(-20,0);
+\draw[thick] (0,20)--(0,-20);
+\draw[->,thick] (-2,21.5) .. controls (-7.397,21.0) and (-11.566,19.234) .. (-15.4,15.4) .. controls (-19.234,11.566) and (-22,5.422) .. (-22,0);
+\draw[->,thick] (-18,1)--(-12,1);
+\draw[->,thick] (-12,0) .. controls (-12,-6.63) and (-6.63,-12) .. (0,-12);
+\draw[->,thick] (1,-9)--(1,9);
+\draw[->,thick] (0,12) .. controls (6.63,12) and (12,6.63) .. (12,0);
+\draw[->,thick] (12,-1)--(18,-1);
+\node[above] at (0,20) {$A$};
+\node[right] at (20,0) {$K$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$10\pi+20$}{$10\pi+30$}{$10\pi+40$}{$20\pi+20$}{$20\pi+40$}
+\end{problem}
+
+\begin{problem-en}
+Two circles that share the same center have radii $10$ meters and $20$ meters. An aardvark runs along the path shown, starting at $A$ and ending at $K$. How many meters does the aardvark run?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.28,>=stealth]
+\draw[thick] (0,0) circle (10);
+\draw[thick] (0,0) circle (20);
+\draw[thick] (20,0)--(-20,0);
+\draw[thick] (0,20)--(0,-20);
+\draw[->,thick] (-2,21.5) .. controls (-7.397,21.0) and (-11.566,19.234) .. (-15.4,15.4) .. controls (-19.234,11.566) and (-22,5.422) .. (-22,0);
+\draw[->,thick] (-18,1)--(-12,1);
+\draw[->,thick] (-12,0) .. controls (-12,-6.63) and (-6.63,-12) .. (0,-12);
+\draw[->,thick] (1,-9)--(1,9);
+\draw[->,thick] (0,12) .. controls (6.63,12) and (12,6.63) .. (12,0);
+\draw[->,thick] (12,-1)--(18,-1);
+\node[above] at (0,20) {$A$};
+\node[right] at (20,0) {$K$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$10\pi+20$}{$10\pi+30$}{$10\pi+40$}{$20\pi+20$}{$20\pi+40$}
+\end{problem-en}

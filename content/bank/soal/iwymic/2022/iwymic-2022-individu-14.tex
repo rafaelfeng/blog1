@@ -7,7 +7,7 @@
 %   tahun: 2022
 %   peserta: individu
 %   nomor: '14'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2022
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2022-individu-ojgz/tempel.tex
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2022-individu-ojgz/asli/iwymic-2022-individu-14.txt
 % ---
 \begin{problem}
-Let $OA$ and $OB$ be two radii of a circle with centre $O$, such that $OA \perp OB$, as shown in the diagram below. Let $P$ be a point on the circumference and $Q$ be the point on $AP$ such that $AP = 4AQ$. If $OA = 8\text{ cm}$, then what is the minimum possible length, in cm, of $BQ$?
+Misalkan $OA$ dan $OB$ adalah dua jari-jari dari sebuah lingkaran dengan pusat $O$, sehingga $OA\perp OB$, seperti ditunjukkan pada gambar di bawah ini. Misalkan $P$ adalah titik pada keliling dan $Q$ adalah titik pada $AP$ sehingga $AP=4AQ$. Jika $OA=8\text{ cm}$, maka berapakah panjang minimum yang mungkin, dalam cm, dari $BQ$?
+
 \begin{center}
 \begin{tikzpicture}[scale=1]
  \coordinate (O) at (0,0);
@@ -30,3 +31,20 @@ Let $OA$ and $OB$ be two radii of a circle with centre $O$, such that $OA \perp 
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+Let $OA$ and $OB$ be two radii of a circle with centre $O$, such that $OA \perp OB$, as shown in the diagram below. Let $P$ be a point on the circumference and $Q$ be the point on $AP$ such that $AP = 4AQ$. If $OA = 8\text{ cm}$, then what is the minimum possible length, in cm, of $BQ$?
+\begin{center}
+\begin{tikzpicture}[scale=1]
+ \coordinate (O) at (0,0);
+ \draw[thick] (O) circle (2);
+ \coordinate (A) at (0:2);
+ \coordinate (B) at (90:2);
+ \coordinate (P) at (240:2);
+ \coordinate (Q) at ($(A)!0.25!(P)$);
+ \draw[thick] (O) -- (A) (O) -- (B) (A) -- (P) (B) -- (Q);
+ \pic[draw, angle radius=0.25cm] {right angle=A--O--B};
+ \foreach \p/\a in {O/below left, A/right, B/above, P/below left, Q/below right} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

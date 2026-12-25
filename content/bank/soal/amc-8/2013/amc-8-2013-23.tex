@@ -11,11 +11,30 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2013-m2yp/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2013-m2yp/asli/amc-8-2013-23.txt
 % ---
 \begin{problem}
+Sudut $ABC$ dari $\triangle ABC$ adalah sudut siku-siku. Sisi-sisi $\triangle ABC$ adalah diameter-diameter setengah lingkaran seperti yang ditunjukkan. Luas setengah lingkaran pada $\overline{AB}$ sama dengan $8\pi$, dan busur setengah lingkaran pada $\overline{AC}$ memiliki panjang $8.5\pi$. Berapakah jari-jari setengah lingkaran pada $\overline{BC}$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.25]
+ \coordinate (A) at (0,8);
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (15,0);
+ \draw[thick] (A)--(B)--(C)--cycle;
+ \draw[thick] (0,4) arc[start angle=90,end angle=270,radius=4];
+ \draw[thick] (0,0) arc[start angle=180,end angle=360,radius=7.5];
+ \draw[thick] (0,8) arc[start angle=151.93,end angle=-28.07,radius=8.5];
+ \fill (A) circle (1.6pt) node[above left] {$A$};
+ \fill (B) circle (1.6pt) node[below left] {$B$};
+ \fill (C) circle (1.6pt) node[below right] {$C$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$7$}{$7.5$}{$8$}{$8.5$}{$9$}
+\end{problem}
+
+\begin{problem-en}
 Angle $ABC$ of $\triangle ABC$ is a right angle. The sides of $\triangle ABC$ are the diameters of semicircles as shown. The area of the semicircle on $\overline{AB}$ equals $8\pi$, and the arc of the semicircle on $\overline{AC}$ has length $8.5\pi$. What is the radius of the semicircle on $\overline{BC}$?
 \begin{center}
 \begin{tikzpicture}[scale=0.25]
@@ -32,4 +51,4 @@ Angle $ABC$ of $\triangle ABC$ is a right angle. The sides of $\triangle ABC$ ar
 \end{tikzpicture}
 \end{center}
 \choices{$7$}{$7.5$}{$8$}{$8.5$}{$9$}
-\end{problem}
+\end{problem-en}

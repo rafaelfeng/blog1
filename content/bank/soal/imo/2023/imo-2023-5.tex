@@ -1,0 +1,83 @@
+% ---
+% id: imo-2023-5
+% status: tinjau
+% sumber:
+%   label: IMO 2023/5
+%   kompetisi: IMO
+%   tahun: 2023
+%   nomor: '5'
+%   negara: Internasional
+%   bidang: ko
+%   atribusi: IMO 2023
+%   asal: Archive 3.zip (International_Mathematical_Olympiad_2023.txt)
+%   ditambahkan: '2026-12-25'
+% ---
+\begin{problem}
+Misalkan $n$ suatu bilangan asli. Suatu segitiga Jepang terdiri dari $1 + 2 + \dots + n$ lingkaran yang disusun dalam bentuk segitiga sama sisi sedemikian sehingga untuk setiap $i = 1, 2, \dots, n$, baris ke-$i$ memuat tepat $i$ lingkaran, yang tepat satu di antaranya diwarnai merah. Suatu lintasan ninja dalam suatu segitiga Jepang adalah suatu barisan yang terdiri dari $n$ lingkaran yang diperoleh dengan mulai dari baris teratas, kemudian berulang kali pergi dari suatu lingkaran ke salah satu dari dua lingkaran tepat di bawahnya dan berakhir di baris terbawah. Berikut adalah contoh suatu segitiga Jepang dengan $n = 6$, beserta suatu lintasan ninja dalam segitiga tersebut yang memuat dua lingkaran merah.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\tikzset{ball/.style={circle, draw, minimum size=0.55cm, inner sep=0}}
+\node[ball, fill=red!40] (n11) at (0,0) {};
+\node[ball, fill=red!40] (n21) at (-0.4,-0.75) {};
+\node[ball, fill=white] (n22) at (0.4,-0.75) {};
+\node[ball, fill=white] (n31) at (-0.8,-1.5) {};
+\node[ball, fill=white] (n32) at (0,-1.5) {};
+\node[ball, fill=red!40] (n33) at (0.8,-1.5) {};
+\node[ball, fill=white] (n41) at (-1.2,-2.25) {};
+\node[ball, fill=white] (n42) at (-0.4,-2.25) {};
+\node[ball, fill=red!40] (n43) at (0.4,-2.25) {};
+\node[ball, fill=white] (n44) at (1.2,-2.25) {};
+\node[ball, fill=white] (n51) at (-1.6,-3.0) {};
+\node[ball, fill=white] (n52) at (-0.8,-3.0) {};
+\node[ball, fill=white] (n53) at (0,-3.0) {};
+\node[ball, fill=red!40] (n54) at (0.8,-3.0) {};
+\node[ball, fill=white] (n55) at (1.6,-3.0) {};
+\node[ball, fill=red!40] (n61) at (-2.0,-3.75) {};
+\node[ball, fill=white] (n62) at (-1.2,-3.75) {};
+\node[ball, fill=white] (n63) at (-0.4,-3.75) {};
+\node[ball, fill=white] (n64) at (0.4,-3.75) {};
+\node[ball, fill=white] (n65) at (1.2,-3.75) {};
+\node[ball, fill=white] (n66) at (2.0,-3.75) {};
+\draw[very thick] (n11.center) -- (n22.center) -- (n32.center) -- (n43.center) -- (n53.center) -- (n63.center);
+\draw[<->] (-2.0,-4.3) -- (2.0,-4.3) node[midway, below] {$n = 6$};
+\end{tikzpicture}
+\end{center}
+
+Dalam $n$, tentukan $k$ terbesar sedemikian sehingga dalam setiap segitiga Jepang ada suatu lintasan ninja yang memuat paling sedikit $k$ lingkaran merah.
+\end{problem}
+
+\begin{problem-en}
+Let $n$ be a positive integer. A Japanese triangle consists of $1 + 2 + \dots + n$ circles arranged in an equilateral triangular shape such that for each $i = 1, 2, \dots, n$, the $i$th row contains exactly $i$ circles, exactly one of which is coloured red. A ninja path in a Japanese triangle is a sequence of $n$ circles obtained by starting in the top row, then repeatedly going from a circle to one of the two circles immediately below it and finishing in the bottom row. Here is an example of a Japanese triangle with $n = 6$, along with a ninja path in that triangle containing two red circles.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\tikzset{ball/.style={circle, draw, minimum size=0.55cm, inner sep=0}}
+\node[ball, fill=red!40] (n11) at (0,0) {};
+\node[ball, fill=red!40] (n21) at (-0.4,-0.75) {};
+\node[ball, fill=white] (n22) at (0.4,-0.75) {};
+\node[ball, fill=white] (n31) at (-0.8,-1.5) {};
+\node[ball, fill=white] (n32) at (0,-1.5) {};
+\node[ball, fill=red!40] (n33) at (0.8,-1.5) {};
+\node[ball, fill=white] (n41) at (-1.2,-2.25) {};
+\node[ball, fill=white] (n42) at (-0.4,-2.25) {};
+\node[ball, fill=red!40] (n43) at (0.4,-2.25) {};
+\node[ball, fill=white] (n44) at (1.2,-2.25) {};
+\node[ball, fill=white] (n51) at (-1.6,-3.0) {};
+\node[ball, fill=white] (n52) at (-0.8,-3.0) {};
+\node[ball, fill=white] (n53) at (0,-3.0) {};
+\node[ball, fill=red!40] (n54) at (0.8,-3.0) {};
+\node[ball, fill=white] (n55) at (1.6,-3.0) {};
+\node[ball, fill=red!40] (n61) at (-2.0,-3.75) {};
+\node[ball, fill=white] (n62) at (-1.2,-3.75) {};
+\node[ball, fill=white] (n63) at (-0.4,-3.75) {};
+\node[ball, fill=white] (n64) at (0.4,-3.75) {};
+\node[ball, fill=white] (n65) at (1.2,-3.75) {};
+\node[ball, fill=white] (n66) at (2.0,-3.75) {};
+\draw[very thick] (n11.center) -- (n22.center) -- (n32.center) -- (n43.center) -- (n53.center) -- (n63.center);
+\draw[<->] (-2.0,-4.3) -- (2.0,-4.3) node[midway, below] {$n = 6$};
+\end{tikzpicture}
+\end{center}
+
+In terms of $n$, find the greatest $k$ such that in each Japanese triangle there is a ninja path containing at least $k$ red circles.
+\end{problem-en}

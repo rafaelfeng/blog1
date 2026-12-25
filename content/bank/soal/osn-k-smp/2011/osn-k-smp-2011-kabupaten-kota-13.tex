@@ -1,0 +1,42 @@
+% ---
+% id: osn-k-smp-2011-kabupaten-kota-13
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2011 Kabupaten/Kota/13
+%   kompetisi: OSN-K SMP
+%   tahun: 2011
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '13'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN-K SMP 2011
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2011.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: E
+% ---
+\begin{problem}
+Perhatikan gambar di bawah, persegi $ABCD$ dengan panjang sisi $14\text{ cm}$ menyinggung lingkaran. Masing-masing sisi persegi dibuat setengah lingkaran dengan diameter sisi persegi tersebut.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+ \fill[gray!50] (0,2) arc (180:0:1) -- cycle;
+ \fill[gray!50] (2,2) arc (90:-90:1) -- cycle;
+ \fill[gray!50] (2,0) arc (0:-180:1) -- cycle;
+ \fill[gray!50] (0,0) arc (270:90:1) -- cycle;
+ \fill[white] (1,1) circle ({sqrt(2)});
+ \draw (1,1) circle ({sqrt(2)});
+ \draw (0,2) arc (180:0:1);
+ \draw (2,2) arc (90:-90:1);
+ \draw (2,0) arc (0:-180:1);
+ \draw (0,0) arc (270:90:1);
+ \draw[thick] (0,0) rectangle (2,2);
+ \node[below right] at (0,2) {A}; \node[below left] at (2,2) {B};
+ \node[above left] at (2,0) {C}; \node[above right] at (0,0) {D};
+\end{tikzpicture}
+\end{center}
+
+Jika $\pi=3,14$, maka luas daerah yang diarsir adalah \dots $\text{cm}^2$.
+
+\choices{49}{56}{112}{178}{196}
+\end{problem}

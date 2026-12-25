@@ -13,15 +13,31 @@
 %   atribusi: AMC 12 2005 B
 %   asal: masuk/2026-12-25-amc-12-2005-b-hnii/AMC_12B_2005.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: A
-% periksa:
-%   - gambar
 % asli: content/bank/masuk/2026-12-25-amc-12-2005-b-hnii/asli/amc-12-2005-b-5.txt
 % ---
 \begin{problem}
-An $8$-foot by $10$-foot floor is tiled with square tiles of size $1$ foot by $1$ foot. Each tile has a pattern consisting of four white quarter circles of radius $1/2$ foot centered at each corner of the tile. The remaining portion of the tile is shaded. How many square feet of the floor are shaded?
+Sebuah lantai berukuran $8$ kaki kali $10$ kaki diubin dengan ubin persegi berukuran $1$ kaki kali $1$ kaki. Setiap ubin memiliki pola berupa empat seperempat lingkaran putih berjari-jari $1/2$ kaki berpusat di setiap sudut ubin. Sisa ubin diarsir. Berapa kaki persegi lantai yang diarsir?
+
+\begin{center}
+\begin{tikzpicture}[]
+\draw[fill=gray!45] (0,0) rectangle (2,2);
+\foreach \x/\y/\a in {0/0/0,2/0/90,2/2/180,0/2/270} \draw[fill=white] (\x,\y) -- ++(\a:1) arc (\a:\a+90:1) -- cycle;
+\end{tikzpicture}
+\end{center}
 
 \choices{$80-20\pi$}{$60-10\pi$}{$80-10\pi$}{$60+10\pi$}{$80+10\pi$}
 \end{problem}
+
+\begin{problem-en}
+An $8$-foot by $10$-foot floor is tiled with square tiles of size $1$ foot by $1$ foot. Each tile has a pattern consisting of four white quarter circles of radius $1/2$ foot centered at each corner of the tile. The remaining portion of the tile is shaded. How many square feet of the floor are shaded?
+
+\begin{center}
+\begin{tikzpicture}[]
+\draw[fill=gray!45] (0,0) rectangle (2,2);
+\foreach \x/\y/\a in {0/0/0,2/0/90,2/2/180,0/2/270} \draw[fill=white] (\x,\y) -- ++(\a:1) arc (\a:\a+90:1) -- cycle;
+\end{tikzpicture}
+\end{center}
+
+\choices{$80-20\pi$}{$60-10\pi$}{$80-10\pi$}{$60+10\pi$}{$80+10\pi$}
+\end{problem-en}

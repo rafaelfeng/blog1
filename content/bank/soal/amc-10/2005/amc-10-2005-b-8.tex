@@ -1,0 +1,42 @@
+% ---
+% id: amc-10-2005-b-8
+% status: tinjau
+% sumber:
+%   label: AMC 10 2005 B/8
+%   kompetisi: AMC 10
+%   tahun: 2005
+%   babak: B
+%   nomor: '8'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_10B_Problems/Problem_8
+%   atribusi: AMC 10 2005 B
+%   asal: Archive 3.zip (AMC_10B_2005.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: A
+% ---
+\begin{problem}
+Sebuah lantai berukuran $8$ kaki kali $10$ kaki diubin dengan ubin persegi berukuran $1$ kaki kali $1$ kaki. Setiap ubin memiliki pola yang terdiri atas empat seperempat lingkaran putih berjari-jari $1/2$ kaki yang berpusat di setiap sudut ubin. Bagian ubin yang tersisa diarsir. Berapa kaki persegi lantai yang diarsir?
+
+\begin{center}
+\begin{tikzpicture}[]
+\draw[fill=gray!45] (0,0) rectangle (2,2);
+\foreach \x/\y/\a in {0/0/0,2/0/90,2/2/180,0/2/270} \draw[fill=white] (\x,\y) -- ++(\a:1) arc (\a:\a+90:1) -- cycle;
+\end{tikzpicture}
+\end{center}
+
+\choices{$80-20\pi$}{$60-10\pi$}{$80-10\pi$}{$60+10\pi$}{$80+10\pi$}
+\end{problem}
+
+\begin{problem-en}
+An $8$-foot by $10$-foot floor is tiled with square tiles of size $1$ foot by $1$ foot. Each tile has a pattern consisting of four white quarter circles of radius $1/2$ foot centered at each corner of the tile. The remaining portion of the tile is shaded. How many square feet of the floor are shaded?
+
+\begin{center}
+\begin{tikzpicture}[]
+\draw[fill=gray!45] (0,0) rectangle (2,2);
+\foreach \x/\y/\a in {0/0/0,2/0/90,2/2/180,0/2/270} \draw[fill=white] (\x,\y) -- ++(\a:1) arc (\a:\a+90:1) -- cycle;
+\end{tikzpicture}
+\end{center}
+
+\choices{$80-20\pi$}{$60-10\pi$}{$80-10\pi$}{$60+10\pi$}{$80+10\pi$}
+\end{problem-en}

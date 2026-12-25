@@ -1,0 +1,57 @@
+% ---
+% id: ajhsme-1985-7
+% status: tinjau
+% sumber:
+%   label: AJHSME 1985/7
+%   kompetisi: AJHSME
+%   tahun: 1985
+%   nomor: '7'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1985_AJHSME_Problems/Problem_7
+%   atribusi: AJHSME 1985
+%   asal: Archive 3.zip (AJHSME_1985.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Sebuah bangun ``anak tangga'' terbuat dari persegi-persegi hitam dan putih yang berselang-seling pada setiap baris. Baris $1$ sampai $4$ ditunjukkan. Semua baris diawali dan diakhiri dengan persegi putih. Banyaknya persegi hitam pada baris ke-$37$ adalah
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\foreach \y/\xmin/\xmax in {0/0/6, 1/1/5, 2/2/4, 3/3/3} {
+ \foreach \x in {\xmin,...,\xmax} {
+ \pgfmathtruncatemacro{\s}{\x+\y}
+ \ifodd\s
+ \filldraw[fill=black,draw=black,line width=0.8pt] (\x,\y) rectangle (\x+1,\y+1);
+ \else
+ \draw[line width=0.8pt] (\x,\y) rectangle (\x+1,\y+1);
+ \fi
+ }
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$34$}{$35$}{$36$}{$37$}{$38$}
+\end{problem}
+
+\begin{problem-en}
+A ``stair-step'' figure is made of alternating black and white squares in each row. Rows $1$ through $4$ are shown. All rows begin and end with a white square. The number of black squares in the $37$th row is
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\foreach \y/\xmin/\xmax in {0/0/6, 1/1/5, 2/2/4, 3/3/3} {
+ \foreach \x in {\xmin,...,\xmax} {
+ \pgfmathtruncatemacro{\s}{\x+\y}
+ \ifodd\s
+ \filldraw[fill=black,draw=black,line width=0.8pt] (\x,\y) rectangle (\x+1,\y+1);
+ \else
+ \draw[line width=0.8pt] (\x,\y) rectangle (\x+1,\y+1);
+ \fi
+ }
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$34$}{$35$}{$36$}{$37$}{$38$}
+\end{problem-en}

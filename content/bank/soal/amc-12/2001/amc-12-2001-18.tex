@@ -12,13 +12,11 @@
 %   atribusi: AMC 12 2001
 %   asal: masuk/2026-12-25-amc-12-2001-o2uv/AMC_12_2001.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: D
 % asli: content/bank/masuk/2026-12-25-amc-12-2001-o2uv/asli/amc-12-2001-18.txt
 % ---
 \begin{problem}
-A circle centered at $A$ with a radius of 1 and a circle centered at $B$ with a radius of 4 are externally tangent. A third circle is tangent to the first two and to one of their common external tangents as shown. The radius of the third circle is
+Sebuah lingkaran berpusat di $A$ dengan jari-jari 1 dan sebuah lingkaran berpusat di $B$ dengan jari-jari 4 saling bersinggungan di luar. Lingkaran ketiga menyinggung kedua lingkaran pertama dan salah satu garis singgung persekutuan luar keduanya seperti ditunjukkan. Jari-jari lingkaran ketiga adalah
 
 \begin{center}
 \begin{tikzpicture}[scale=0.75]
@@ -40,3 +38,27 @@ A circle centered at $A$ with a radius of 1 and a circle centered at $B$ with a 
 
 \choices{$\frac {1}{3}$}{$\frac {2}{5}$}{$\frac {5}{12}$}{$\frac {4}{9}$}{$\frac {1}{2}$}
 \end{problem}
+
+\begin{problem-en}
+A circle centered at $A$ with a radius of 1 and a circle centered at $B$ with a radius of 4 are externally tangent. A third circle is tangent to the first two and to one of their common external tangents as shown. The radius of the third circle is
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\fill (0,1) circle (1.5pt);
+\fill (4,4) circle (1.5pt);
+\draw (0,1) circle (1);
+\draw (4,4) circle (4);
+\draw (-1.5,0) -- (8.5,0);
+\draw (0,1) -- (-1,1);
+\node[above,font=\footnotesize] at (-0.5,1) {$1$};
+\draw (4,4) -- (8,4);
+\node[above,font=\footnotesize] at (6,4) {$4$};
+\node[right,font=\footnotesize] at (0,1) {$A$};
+\node[left,font=\footnotesize] at (4,4) {$B$};
+\filldraw[fill=lightgray] (1.333,0.444) circle (0.444);
+\fill (1.333,0.444) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac {1}{3}$}{$\frac {2}{5}$}{$\frac {5}{12}$}{$\frac {4}{9}$}{$\frac {1}{2}$}
+\end{problem-en}

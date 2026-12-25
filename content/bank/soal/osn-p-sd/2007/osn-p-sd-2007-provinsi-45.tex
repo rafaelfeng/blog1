@@ -1,0 +1,54 @@
+% ---
+% id: osn-p-sd-2007-provinsi-45
+% status: tinjau
+% sumber:
+%   label: OSN-P SD 2007 Provinsi/45
+%   kompetisi: OSN-P SD
+%   tahun: 2007
+%   jenjang: SD
+%   babak: Provinsi
+%   nomor: '45'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN-P SD 2007
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Provinsi_Matematika_SD_2007.txt)
+%   ditambahkan: '2026-12-25'
+% ---
+\begin{problem}
+Terdapat 26 route berbeda dari A ke B yang melewati tepat enam ruas garis (vertikal, horizontal, atau garis miring) yang terdiri dari:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+ \draw[thin] (0,0) grid (3,3);
+ \draw[thin] (0.5,0.5) -- (0.5,1) -- (1.5,1) -- (1.5,2) -- (2.5,2) -- (2.5,3);
+ \node[below left] at (0,0) {A};
+ \node[above right] at (3,3) {B};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.4]
+ \foreach \x in {0,4.5,9} {
+ \begin{scope}[xshift=\x cm]
+ \draw[thin] (0,0) grid (3,2);
+ \draw[thick] (0.5,0) -- (1,1) -- (2,1) -- (2.5,2);
+ \end{scope}
+ }
+\end{tikzpicture}
+\end{center}
+
+\choices{Route dari A ke B yang melewati ruas garis vertikal dan horizontal saja terdapat sebanyak 20, yaitu:
+
+\qquad
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+1 & 4 & 10 & 20 & B \\
+\cline{1-4}
+1 & 3 & 6 & 10 & \\
+\cline{1-4}
+1 & 2 & 3 & 4 & \\
+\cline{1-4}
+A & 1 & 1 & 1 & 1 \\
+\hline
+\end{tabular}}{Route dari A ke B yang melewati vertikal, horizontal dan miring terdapat sebanyak 6, yaitu:}
+\end{problem}

@@ -1,0 +1,64 @@
+% ---
+% id: amc-10-2018-a-23
+% status: tinjau
+% sumber:
+%   label: AMC 10 2018 A/23
+%   kompetisi: AMC 10
+%   tahun: 2018
+%   babak: A
+%   nomor: '23'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_10A_Problems/Problem_23
+%   atribusi: AMC 10 2018 A
+%   asal: Archive 3.zip (AMC_10A_2018.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: D
+% ---
+\begin{problem}
+Petani Pythagoras memiliki ladang berbentuk segitiga siku-siku. Sisi-sisi siku-siku segitiga siku-siku tersebut memiliki panjang $3$ dan $4$ satuan. Di sudut tempat kedua sisi tersebut bertemu pada sudut siku-siku, ia menyisakan sebidang persegi kecil $S$ yang tidak ditanami sehingga dari udara tampak seperti simbol sudut siku-siku. Sisa ladang ditanami. Jarak terpendek dari $S$ ke hipotenusa adalah $2$ satuan. Berapa bagian dari ladang yang ditanami?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+\coordinate (A) at (0,0);
+\coordinate (B) at (4,0);
+\coordinate (C) at (0,3);
+\coordinate (D) at (0.285714,0.285714);
+\coordinate (F) at (1.485714,1.885714);
+\fill[gray!30] (A) -- (0.285714,0) -- (D) -- (0,0.285714) -- cycle;
+\draw (A) -- (B) -- (C) -- cycle;
+\draw (0.285714,0) -- (D) -- (0,0.285714);
+\node[above] at (2,0) {$4$};
+\node[right] at (0,1.5) {$3$};
+\node[below right] at (0.885714,1.085714) {$2$};
+\node at (0.142857,0.142857) {$S$};
+\draw[dashed] (D) -- (F);
+\end{tikzpicture}
+\end{center}
+
+\choices{$\dfrac{25}{27}$}{$\dfrac{26}{27}$}{$\dfrac{73}{75}$}{$\dfrac{145}{147}$}{$\dfrac{74}{75}$}
+\end{problem}
+
+\begin{problem-en}
+Farmer Pythagoras has a field in the shape of a right triangle. The right triangle's legs have lengths $3$ and $4$ units. In the corner where those sides meet at a right angle, he leaves a small unplanted square $S$ so that from the air it looks like the right angle symbol. The rest of the field is planted. The shortest distance from $S$ to the hypotenuse is $2$ units. What fraction of the field is planted?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+\coordinate (A) at (0,0);
+\coordinate (B) at (4,0);
+\coordinate (C) at (0,3);
+\coordinate (D) at (0.285714,0.285714);
+\coordinate (F) at (1.485714,1.885714);
+\fill[gray!30] (A) -- (0.285714,0) -- (D) -- (0,0.285714) -- cycle;
+\draw (A) -- (B) -- (C) -- cycle;
+\draw (0.285714,0) -- (D) -- (0,0.285714);
+\node[above] at (2,0) {$4$};
+\node[right] at (0,1.5) {$3$};
+\node[below right] at (0.885714,1.085714) {$2$};
+\node at (0.142857,0.142857) {$S$};
+\draw[dashed] (D) -- (F);
+\end{tikzpicture}
+\end{center}
+
+\choices{$\dfrac{25}{27}$}{$\dfrac{26}{27}$}{$\dfrac{73}{75}$}{$\dfrac{145}{147}$}{$\dfrac{74}{75}$}
+\end{problem-en}

@@ -13,12 +13,30 @@
 %   atribusi: AMC 12 2021 B
 %   asal: masuk/2026-12-25-amc-12-2021-b-d87f/AMC_12B_2021.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: B
 % asli: content/bank/masuk/2026-12-25-amc-12-2021-b-d87f/asli/amc-12-2021-b-22.txt
 % ---
 \begin{problem}
+Arjun dan Beth memainkan sebuah permainan di mana mereka bergiliran menghapus satu bata atau dua bata bersebelahan dari satu ``dinding'' di antara sehimpunan beberapa dinding bata, dengan celah-celah yang mungkin menciptakan dinding-dinding baru. Dinding-dinding tersebut setinggi satu bata. Sebagai contoh, sehimpunan dinding berukuran $4$ dan $2$ dapat diubah menjadi salah satu berikut dengan satu langkah: $(3,2),(2,1,2),(4),(4,1),(2,2),$ atau $(1,1,2).$
+
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+\foreach \i in {0,1,2,3,5,6,13,14,15,17,18,21,22,24,26,27,30,31,32,33} {
+ \draw (\i,0) rectangle (\i+1,3);
+}
+\draw[->] (8,1.5) -- (12,1.5);
+\node at (20,0) {$,$};
+\node at (29,0) {$,$};
+\node at (35.5,0) {$,...$};
+\end{tikzpicture}
+\end{center}
+
+Arjun bermain pertama, dan pemain yang menghapus bata terakhir menang. Untuk konfigurasi awal manakah terdapat sebuah strategi yang menjamin kemenangan bagi Beth?
+
+\choices{$(6,1,1)$}{$(6,2,1)$}{$(6,2,2)$}{$(6,3,1)$}{$(6,3,2)$}
+\end{problem}
+
+\begin{problem-en}
 Arjun and Beth play a game in which they take turns removing one brick or two adjacent bricks from one "wall" among a set of several walls of bricks, with gaps possibly creating new walls. The walls are one brick tall. For example, a set of walls of sizes $4$ and $2$ can be changed into any of the following by one move: $(3,2),(2,1,2),(4),(4,1),(2,2),$ or $(1,1,2).$
 
 \begin{center}
@@ -36,4 +54,4 @@ Arjun and Beth play a game in which they take turns removing one brick or two ad
 Arjun plays first, and the player who removes the last brick wins. For which starting configuration is there a strategy that guarantees a win for Beth?
 
 \choices{$(6,1,1)$}{$(6,2,1)$}{$(6,2,2)$}{$(6,3,1)$}{$(6,3,2)$}
-\end{problem}
+\end{problem-en}

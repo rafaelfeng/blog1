@@ -11,11 +11,47 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-22-amc-8-2011-k0vv/tempel.tex
 %   ditambahkan: '2026-12-22'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-22-amc-8-2011-k0vv/asli/amc-8-2011-11.txt
 % ---
 \begin{problem}
+Grafik tersebut menunjukkan banyaknya menit belajar Asha (batang hitam) maupun Sasha (batang abu-abu) dalam satu minggu. Rata-rata, berapa menit per hari lebih banyak Sasha belajar daripada Asha?
+
+\begin{center}
+\begin{tikzpicture}[xscale=0.055,yscale=0.045]
+\draw[thick] (0,140)--(0,0)--(220,0);
+\foreach \i in {1,...,12} {
+\draw[thin] (0,{10*\i})--(220,{10*\i});
+}
+\node[left] at (0,0) {\small $0$};
+\node[left] at (0,20) {\small $20$};
+\node[left] at (0,40) {\small $40$};
+\node[left] at (0,60) {\small $60$};
+\node[left] at (0,80) {\small $80$};
+\node[left] at (0,100) {\small $100$};
+\node[left] at (0,120) {\small $120$};
+\filldraw[thin,fill=black] (20,0) rectangle (30,60);
+\filldraw[thin,fill=black!50] (30,0) rectangle (40,70);
+\filldraw[thin,fill=black] (60,0) rectangle (70,90);
+\filldraw[thin,fill=black!50] (70,0) rectangle (80,80);
+\filldraw[thin,fill=black] (100,0) rectangle (110,100);
+\filldraw[thin,fill=black!50] (110,0) rectangle (120,120);
+\filldraw[thin,fill=black] (140,0) rectangle (150,80);
+\filldraw[thin,fill=black!50] (150,0) rectangle (160,110);
+\filldraw[thin,fill=black] (180,0) rectangle (190,70);
+\filldraw[thin,fill=black!50] (190,0) rectangle (200,50);
+\node[below] at (30,-5) {\small M};
+\node[below] at (70,-5) {\small Tu};
+\node[below] at (110,-5) {\small W};
+\node[below] at (150,-5) {\small Th};
+\node[below] at (190,-5) {\small F};
+\node[rotate=90] at (-28,55) {\small MINUTES};
+\end{tikzpicture}
+\end{center}
+
+\choices{$6$}{$8$}{$9$}{$10$}{$12$}
+\end{problem}
+
+\begin{problem-en}
 The graph shows the number of minutes studied by both Asha (black bar) and Sasha (grey bar) in one week. On the average, how many more minutes per day did Sasha study than Asha?
 \begin{center}
 \begin{tikzpicture}[scale=0.045]
@@ -48,4 +84,4 @@ The graph shows the number of minutes studied by both Asha (black bar) and Sasha
 \end{tikzpicture}
 \end{center}
 \choices{$6$}{$8$}{$9$}{$10$}{$12$}
-\end{problem}
+\end{problem-en}

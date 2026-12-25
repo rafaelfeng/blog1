@@ -32,3 +32,21 @@ Lingkaran berpusat $O$ menyinggung sumbu-sumbu koordinat dan sisi miring segitig
 
 \choices{$2.18$}{$2.24$}{$2.31$}{$2.37$}{$2.41$}
 \end{problem}
+
+\begin{problem-en}
+A circle with center $O$ is tangent to the coordinate axes and to the hypotenuse of the $ 30^\circ $-$ 60^\circ $-$ 90^\circ $ triangle $ABC$ as shown, where $AB=1$. To the nearest hundredth, what is the radius of the circle?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\foreach \p in {(0,0),(1,0),(0,{sqrt(3)}),(2.33,2.33)} { \fill \p circle (2pt); }
+\node[below left] at (0,0) {$A$}; \node[below right] at (1,0) {$B$};
+\node[left] at (0,{sqrt(3)}) {$C$}; \node[above left] at (2.33,2.33) {$O$};
+\node[below] at (0.5,0) {$1$}; \node at (0.72,0.12) {$60^\circ$};
+\draw[thick] (3,0)--(0,0)--(0,3);
+\draw[thick] (1,0)--(0,{sqrt(3)});
+\draw[thick] ({2.33+2.33*cos(163)},{2.33+2.33*sin(163)}) arc (163:288.5:2.33);
+\end{tikzpicture}
+\end{center}
+
+\choices{$2.18$}{$2.24$}{$2.31$}{$2.37$}{$2.41$}
+\end{problem-en}

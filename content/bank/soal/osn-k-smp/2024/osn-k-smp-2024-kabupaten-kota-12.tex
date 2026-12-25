@@ -1,0 +1,41 @@
+% ---
+% id: osn-k-smp-2024-kabupaten-kota-12
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2024 Kabupaten/Kota/12
+%   kompetisi: OSN-K SMP
+%   tahun: 2024
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '12'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN-K SMP 2024
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2024.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Diketahui segitiga sama kaki ABC dengan $\text{AB} = \text{BC} = 8\text{ cm}$ dan $\angle\text{ABC} = 120^\circ$. Titik tengah AB dan BC masing-masing adalah D dan E. Garis DF tegak lurus AB dan EF tegak lurus BC. Luas daerah yang diarsir adalah . . . $\text{cm}^2$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\coordinate (B) at (0,0); \coordinate (C) at (8,0); \coordinate (E) at (4,0);
+\coordinate (A) at (-4,6.928); \coordinate (D) at (-2,3.464); \coordinate (F) at (4,6.928);
+\coordinate (P1) at (0,4.619); \coordinate (P2) at (4,2.309);
+\fill[gray!60] (P1)--(F)--(P2)--cycle;
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw[thick] (D)--(F);
+\draw[thick] (E)--(F);
+\foreach \p in {A,B,C,D,E,F} \fill (\p) circle (1.8pt);
+\node[left] at (A) {\small $A$};
+\node[below left] at (B) {\small $B$};
+\node[below right] at (C) {\small $C$};
+\node[left] at (D) {\small $D$};
+\node[below] at (E) {\small $E$};
+\node[above] at (F) {\small $F$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{8}{3}\sqrt{3}$}{$\frac{16}{3}\sqrt{3}$}{$8\sqrt{3}$}{$16\sqrt{3}$}
+\end{problem}

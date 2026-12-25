@@ -33,3 +33,22 @@ Sebagian dari "bintang beraturan bertitik n" ditunjukkan. Bangun tersebut adalah
 
 \choices{$12$}{$18$}{$24$}{$36$}{$60$}
 \end{problem}
+
+\begin{problem-en}
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\draw[thick] (1,0)--({2*cos(22.5)},{2*sin(22.5)})--({cos(45)},{sin(45)})--({2*cos(67.5)},{2*sin(67.5)})--({cos(90)},{sin(90)})--({2*cos(112.5)},{2*sin(112.5)})--({cos(135)},{sin(135)})--({2*cos(157.5)},{2*sin(157.5)})--(-1,0);
+\node[above] at ({2*cos(112.5)},{2*sin(112.5)}) {$A_1$};
+\node[above] at ({2*cos(67.5)},{2*sin(67.5)}) {$A_2$};
+\node[above] at ({2*cos(22.5)},{2*sin(22.5)}) {$A_3$};
+\node[above] at ({2*cos(157.5)},{2*sin(157.5)}) {$A_n$};
+\node[below] at ({cos(90)},{sin(90)}) {$B_1$};
+\node[below] at ({cos(45)},{sin(45)}) {$B_2$};
+\node[below] at ({cos(135)},{sin(135)}) {$B_n$};
+\end{tikzpicture}
+\end{center}
+
+Part of an "n-pointed regular star" is shown. It is a simple closed polygon in which all $2n$ edges are congruent, angles $A_1,A_2,\cdots,A_n$ are congruent, and angles $B_1,B_2,\cdots,B_n$ are congruent. If the acute angle at $A_1$ is $10^\circ$ less than the acute angle at $B_1$, then $n=$
+
+\choices{$12$}{$18$}{$24$}{$36$}{$60$}
+\end{problem-en}

@@ -7,7 +7,7 @@
 %   tahun: 2007
 %   peserta: beregu
 %   nomor: '7'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2007
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2007-beregu-46ep/gemini-code-1797808860447.txt
@@ -15,6 +15,28 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2007-beregu-46ep/asli/iwymic-2007-beregu-7.txt
 % ---
 \begin{problem}
+Misalkan $A$ adalah larik $3\times3$ yang terdiri dari bilangan $1, 2, 3, \ldots, 9$. Hitunglah jumlah dari tiga bilangan pada baris ke-$i$ dari $A$ dan jumlah dari tiga bilangan pada kolom ke-$j$ dari $A$. Bilangan pada perpotongan baris ke-$i$ dan kolom ke-$j$ dari larik $3\times3$ lain $B$ sama dengan selisih mutlak dari dua jumlah pada larik $A$. Sebagai contoh,
+\[b_{12}=\left|(a_{11}+a_{12}+a_{13})-(a_{12}+a_{22}+a_{32})\right|.\]
+Mungkinkah menyusun bilangan-bilangan pada larik $A$ sehingga bilangan $1, 2, 3, \ldots, 9$ juga muncul pada larik $B$?
+
+\begin{tabular}{|c|c|c|}
+ \hline
+ $a_{11}$ & $a_{12}$ & $a_{13}$ \\ \hline
+ $a_{21}$ & $a_{22}$ & $a_{23}$ \\ \hline
+ $a_{31}$ & $a_{32}$ & $a_{33}$ \\ \hline
+ \multicolumn{3}{c}{$A$}
+\end{tabular}
+\qquad\qquad
+\begin{tabular}{|c|c|c|}
+ \hline
+ $b_{11}$ & $b_{12}$ & $b_{13}$ \\ \hline
+ $b_{21}$ & $b_{22}$ & $b_{23}$ \\ \hline
+ $b_{31}$ & $b_{32}$ & $b_{33}$ \\ \hline
+ \multicolumn{3}{c}{$B$}
+\end{tabular}
+\end{problem}
+
+\begin{problem-en}
 Let $A$ be a $3$ by $3$ array consisting of the numbers $1, 2, 3, \ldots, 9$. Compute the sum of the three numbers on the $i$-th row of $A$ and the sum of the three numbers on the $j$-th column of $A$. The number at the intersection of the $i$-th row and the $j$-th column of another $3$ by $3$ array $B$ is equal to the absolute difference of the two sums of array $A$. For example,
 \[
 b_{12}=|(a_{11}+a_{12}+a_{13})-(a_{12}+a_{22}+a_{32})|.
@@ -36,4 +58,4 @@ Is it possible to arrange the numbers in array $A$ so that the numbers $1, 2, 3,
  \node[below] at (6.0,0) {$B$};
 \end{tikzpicture}
 \end{center}
-\end{problem}
+\end{problem-en}

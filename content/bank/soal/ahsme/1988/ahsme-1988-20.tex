@@ -51,3 +51,40 @@ pada gambar kedua. Perbandingan tinggi terhadap alas, $XY / YZ$, pada persegi pa
 
 \choices{$4$}{$1+2\sqrt{3}$}{$2\sqrt{5}$}{$\frac{8+4\sqrt{3}}{3}$}{$5$}
 \end{problem}
+
+\begin{problem-en}
+In one of the adjoining figures a square of side $2$ is dissected into four pieces so that $E$ and $F$ are the midpoints
+of opposite sides and $AG$ is perpendicular to $BF$. These four pieces can then be reassembled into a rectangle as shown
+in the second figure. The ratio of height to base, $XY / YZ$, in this rectangle is
+
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+\coordinate (A) at (0,1); \coordinate (B) at (0,-1); \coordinate (C) at (2,-1); \coordinate (D) at (2,1);
+\coordinate (E) at (1,-1); \coordinate (F) at (1,1); \coordinate (G) at (0.8,0.6);
+\coordinate (X) at (4,{sqrt(5)}); \coordinate (Y) at (4,{-sqrt(5)});
+\coordinate (Z) at ({4+2/sqrt(5)},{-sqrt(5)}); \coordinate (W) at ({4+2/sqrt(5)},{sqrt(5)});
+\coordinate (T) at (4,0); \coordinate (U) at ({4+2/sqrt(5)},{-4/sqrt(5)}); \coordinate (V) at ({4+2/sqrt(5)},{1/sqrt(5)});
+\draw[line width=0.7pt] (A)--(B)--(C)--(D)--(A);
+\draw[line width=0.7pt] (B)--(F);
+\draw[line width=0.7pt] (E)--(D);
+\draw[line width=0.7pt] (A)--(G);
+\tkzMarkRightAngle(A,G,F)
+\draw[line width=0.7pt] (X)--(Y)--(Z)--(W)--(X);
+\draw[line width=0.7pt] (T)--(V)--(X);
+\draw[line width=0.7pt] (Y)--(U);
+\node at (A) [above left] {A};
+\node at (B) [below left] {B};
+\node at (C) [below right] {C};
+\node at (D) [above right] {D};
+\node at (E) [below] {E};
+\node at (F) [above] {F};
+\node at (G) [right] {G};
+\node at (X) [above left] {X};
+\node at (Y) [below left] {Y};
+\node at (Z) [below right] {Z};
+\node at (W) [above right] {W};
+\end{tikzpicture}
+\end{center}
+
+\choices{$4$}{$1+2\sqrt{3}$}{$2\sqrt{5}$}{$\frac{8+4\sqrt{3}}{3}$}{$5$}
+\end{problem-en}

@@ -1,0 +1,99 @@
+% ---
+% id: ajhsme-1992-21
+% status: tinjau
+% sumber:
+%   label: AJHSME 1992/21
+%   kompetisi: AJHSME
+%   tahun: 1992
+%   nomor: '21'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1992_AJHSME_Problems/Problem_21
+%   atribusi: AJHSME 1992
+%   asal: Archive 3.zip (AJHSME_1992.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Korps Drum dan Bugle Northside mengumpulkan uang untuk sebuah perjalanan. Para penabuh drum dan pemain bugle menyimpan catatan penjualan secara terpisah. Menurut grafik batang ganda tersebut, pada bulan apa penjualan suatu kelompok melebihi kelompok lainnya dengan persen terbesar?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\foreach \m/\x/\wl/\gl in {Jan/1/7/9, Feb/4/5/3, Mar/7/9/6, Apr/10/9/12, May/13/8/10} {
+ \pgfmathtruncatemacro{\mn}{min(\wl,\gl)}
+ \pgfmathtruncatemacro{\mx}{max(\wl,\gl)}
+ \fill[gray!30] (\x+1,0) rectangle (\x+2,\gl);
+ \draw[line width=0.8pt] (\x,0) rectangle (\x+1,\wl);
+ \draw[line width=0.8pt] (\x+1,0) rectangle (\x+2,\gl);
+ \foreach \y in {1,...,\mx} {
+ \ifnum\y<\mn
+ \draw (\x,\y)--(\x+2,\y);
+ \else
+ \ifnum\wl>\gl
+ \draw (\x,\y)--(\x+1,\y);
+ \else
+ \draw (\x+1,\y)--(\x+2,\y);
+ \fi
+ \fi
+ }
+ \node[below] at (\x+1,0) {\m};
+}
+\draw[line width=0.8pt] (16,0)--(0,0)--(0,13);
+\node[above] at (8,14) {$\textbf{MONTHLY SALES}$};
+\node[left] at (0,8) {S};
+\node[left] at (0,7) {A};
+\node[left] at (0,6) {L};
+\node[left] at (0,5) {E};
+\node[left] at (0,4) {S};
+\draw (4,12.5) rectangle (5,13.5);
+\node[left] at (4,13) {Drums};
+\fill[gray!30] (15,12.5) rectangle (16,13.5);
+\draw (15,12.5) rectangle (16,13.5);
+\node[left] at (15,13) {Bugles};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\text{Jan}$}{$\text{Feb}$}{$\text{Mar}$}{$\text{Apr}$}{$\text{Mei}$}
+\end{problem}
+
+\begin{problem-en}
+Northside's Drum and Bugle Corps raised money for a trip. The drummers and bugle players kept separate sales records. According to the double bar graph, in what month did one group's sales exceed the other's by the greatest percent?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\foreach \m/\x/\wl/\gl in {Jan/1/7/9, Feb/4/5/3, Mar/7/9/6, Apr/10/9/12, May/13/8/10} {
+ \pgfmathtruncatemacro{\mn}{min(\wl,\gl)}
+ \pgfmathtruncatemacro{\mx}{max(\wl,\gl)}
+ \fill[gray!30] (\x+1,0) rectangle (\x+2,\gl);
+ \draw[line width=0.8pt] (\x,0) rectangle (\x+1,\wl);
+ \draw[line width=0.8pt] (\x+1,0) rectangle (\x+2,\gl);
+ \foreach \y in {1,...,\mx} {
+ \ifnum\y<\mn
+ \draw (\x,\y)--(\x+2,\y);
+ \else
+ \ifnum\wl>\gl
+ \draw (\x,\y)--(\x+1,\y);
+ \else
+ \draw (\x+1,\y)--(\x+2,\y);
+ \fi
+ \fi
+ }
+ \node[below] at (\x+1,0) {\m};
+}
+\draw[line width=0.8pt] (16,0)--(0,0)--(0,13);
+\node[above] at (8,14) {$\textbf{MONTHLY SALES}$};
+\node[left] at (0,8) {S};
+\node[left] at (0,7) {A};
+\node[left] at (0,6) {L};
+\node[left] at (0,5) {E};
+\node[left] at (0,4) {S};
+\draw (4,12.5) rectangle (5,13.5);
+\node[left] at (4,13) {Drums};
+\fill[gray!30] (15,12.5) rectangle (16,13.5);
+\draw (15,12.5) rectangle (16,13.5);
+\node[left] at (15,13) {Bugles};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\text{Jan}$}{$\text{Feb}$}{$\text{Mar}$}{$\text{Apr}$}{$\text{May}$}
+\end{problem-en}

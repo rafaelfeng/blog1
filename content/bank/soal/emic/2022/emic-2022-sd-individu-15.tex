@@ -8,18 +8,16 @@
 %   jenjang: SD
 %   peserta: individu
 %   nomor: '15'
-%   negara: International
+%   negara: Internasional
 %   bidang: ko
 %   atribusi: EMIC 2022 SD
 %   asal: masuk/2026-12-24-emic-2022-sd-individu-o98p/EMIC_2022_Individual_Contest.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '34'
 % asli: content/bank/masuk/2026-12-24-emic-2022-sd-individu-o98p/asli/emic-2022-sd-individu-15.txt
 % ---
 \begin{problem}
-We wish to place some stars into the unit cells of the given $6\times6$ table shown below such that the number written at the top of each column equals the total number of stars in that column, while the number written to the left of each row equals the total number of stars in that row. In how many different ways can the stars be placed? (Note: Each cell can contain at most one star.)
+Kita ingin menempatkan beberapa bintang ke dalam sel-sel satuan tabel $6\times6$ yang diberikan di bawah sedemikian sehingga bilangan yang tertulis di atas setiap kolom sama dengan jumlah seluruh bintang dalam kolom tersebut, sedangkan bilangan yang tertulis di kiri setiap baris sama dengan jumlah seluruh bintang dalam baris tersebut. Dengan berapa cara berbeda bintang-bintang tersebut dapat ditempatkan? (Catatan: Setiap sel dapat memuat paling banyak satu bintang.)
 
 \begin{center}
 \begin{tikzpicture}[scale=0.55]
@@ -28,3 +26,14 @@ We wish to place some stars into the unit cells of the given $6\times6$ table sh
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+We wish to place some stars into the unit cells of the given $6\times6$ table shown below such that the number written at the top of each column equals the total number of stars in that column, while the number written to the left of each row equals the total number of stars in that row. In how many different ways can the stars be placed? (Note: Each cell can contain at most one star.)
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+ \draw (0,0) grid (6,6);
+ \foreach \v [count=\i] in {1,0,2,2,0,1} { \node at (\i-0.5,6.5) {\v}; \node at (-0.5,6.5-\i) {\v}; }
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

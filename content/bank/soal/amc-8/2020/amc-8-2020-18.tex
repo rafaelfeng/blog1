@@ -11,11 +11,33 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2020-6kn7/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2020-6kn7/asli/amc-8-2020-18.txt
 % ---
 \begin{problem}
+Persegi panjang $ABCD$ tertulis di dalam sebuah setengah lingkaran dengan diameter $\overline{FE},$ seperti yang ditunjukkan pada gambar. Misalkan $DA=16,$ dan misalkan $FD=AE=9.$ Berapakah luas $ABCD?$
+
+\begin{center}
+\begin{tikzpicture}[scale=0.22]
+ \fill[gbB!20] (-8,0) rectangle (8,15);
+ \draw[thick] (-17,0) arc[start angle=180,end angle=0,radius=17];
+ \draw[thick] (-17,0)--(17,0);
+ \draw[thick] (-8,0)--(-8,15)--(8,15)--(8,0)--cycle;
+ \fill (8,0) circle (1.6pt) node[below] {$A$};
+ \fill (8,15) circle (1.6pt) node[above right] {$B$};
+ \fill (-8,15) circle (1.6pt) node[above left] {$C$};
+ \fill (-8,0) circle (1.6pt) node[below] {$D$};
+ \fill (17,0) circle (1.6pt) node[below] {$E$};
+ \fill (-17,0) circle (1.6pt) node[below] {$F$};
+ \node[below] at (0,0) {$16$};
+ \node at (12.5,0) [below] {$9$};
+ \node at (-12.5,0) [below] {$9$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$240$}{$248$}{$256$}{$264$}{$272$}
+\end{problem}
+
+\begin{problem-en}
 Rectangle $ABCD$ is inscribed in a semicircle with diameter $\overline{FE}$, as shown in the figure. Let $DA=16$, and let $FD=AE=9$. What is the area of $ABCD$?
 \begin{center}
 \begin{tikzpicture}[scale=0.22]
@@ -35,4 +57,4 @@ Rectangle $ABCD$ is inscribed in a semicircle with diameter $\overline{FE}$, as 
 \end{tikzpicture}
 \end{center}
 \choices{$240$}{$248$}{$256$}{$264$}{$272$}
-\end{problem}
+\end{problem-en}

@@ -13,13 +13,11 @@
 %   atribusi: AMC 12 2020 B
 %   asal: masuk/2026-12-25-amc-12-2020-b-eec3/AMC_12B_2020.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: B
 % asli: content/bank/masuk/2026-12-25-amc-12-2020-b-eec3/asli/amc-12-2020-b-18.txt
 % ---
 \begin{problem}
-In square $ABCD$, points $E$ and $H$ lie on $\overline{AB}$ and $\overline{DA}$, respectively, so that $AE=AH.$ Points $F$ and $G$ lie on $\overline{BC}$ and $\overline{CD}$, respectively, and points $I$ and $J$ lie on $\overline{EH}$ so that $\overline{FI} \perp \overline{EH}$ and $\overline{GJ} \perp \overline{EH}$. See the figure below. Triangle $AEH$, quadrilateral $BFIE$, quadrilateral $DHJG$, and pentagon $FCGJI$ each has area $1.$ What is $FI^2$?
+Pada persegi $ABCD$, titik-titik $E$ dan $H$ berturut-turut terletak pada $\overline{AB}$ dan $\overline{DA}$, sehingga $AE=AH.$ Titik-titik $F$ dan $G$ berturut-turut terletak pada $\overline{BC}$ dan $\overline{CD}$, dan titik-titik $I$ dan $J$ terletak pada $\overline{EH}$ sehingga $\overline{FI} \perp \overline{EH}$ dan $\overline{GJ} \perp \overline{EH}$. Lihat gambar di bawah. Segitiga $AEH$, segiempat $BFIE$, segiempat $DHJG$, dan segilima $FCGJI$ masing-masing memiliki luas $1.$ Berapakah $FI^2$?
 
 \begin{center}
 \begin{tikzpicture}[scale=1.2]
@@ -64,3 +62,50 @@ In square $ABCD$, points $E$ and $H$ lie on $\overline{AB}$ and $\overline{DA}$,
 
 \choices{$\frac{7}{3}$}{$8-4\sqrt2$}{$1+\sqrt2$}{$\frac{7}{4}\sqrt2$}{$2\sqrt2$}
 \end{problem}
+
+\begin{problem-en}
+In square $ABCD$, points $E$ and $H$ lie on $\overline{AB}$ and $\overline{DA}$, respectively, so that $AE=AH.$ Points $F$ and $G$ lie on $\overline{BC}$ and $\overline{CD}$, respectively, and points $I$ and $J$ lie on $\overline{EH}$ so that $\overline{FI} \perp \overline{EH}$ and $\overline{GJ} \perp \overline{EH}$. See the figure below. Triangle $AEH$, quadrilateral $BFIE$, quadrilateral $DHJG$, and pentagon $FCGJI$ each has area $1.$ What is $FI^2$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\coordinate (A) at (0,0);
+\coordinate (B) at (4,0);
+\coordinate (C) at (4,4);
+\coordinate (D) at (0,4);
+\coordinate (E) at ({2*sqrt(2)},0);
+\coordinate (F) at (4,3.1580);
+\coordinate (G) at (3.1580,4);
+\coordinate (H) at (0,{2*sqrt(2)});
+\coordinate (I) at (1.8352,0.9932);
+\coordinate (J) at (0.9932,1.8352);
+\draw (A) -- (B) -- (C) -- (D) -- cycle;
+\draw (H) -- (E);
+\draw (J) -- (G);
+\draw (F) -- (I);
+\draw[line width=0.5pt] (1.0993,1.9413) -- (1.2053,1.8352) -- (1.0993,1.7291);
+\draw[line width=0.5pt] (1.9413,1.0993) -- (2.0473,0.9932) -- (1.9413,0.8871);
+\fill (A) circle (1.5pt);
+\fill (B) circle (1.5pt);
+\fill (C) circle (1.5pt);
+\fill (D) circle (1.5pt);
+\fill (E) circle (1.5pt);
+\fill (F) circle (1.5pt);
+\fill (G) circle (1.5pt);
+\fill (H) circle (1.5pt);
+\fill (I) circle (1.5pt);
+\fill (J) circle (1.5pt);
+\node[below] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[above] at (C) {$C$};
+\node[above] at (D) {$D$};
+\node[below] at (E) {$E$};
+\node[right] at (F) {$F$};
+\node[above] at (G) {$G$};
+\node[left] at (H) {$H$};
+\node[below left] at (I) {$I$};
+\node[below left] at (J) {$J$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{7}{3}$}{$8-4\sqrt2$}{$1+\sqrt2$}{$\frac{7}{4}\sqrt2$}{$2\sqrt2$}
+\end{problem-en}

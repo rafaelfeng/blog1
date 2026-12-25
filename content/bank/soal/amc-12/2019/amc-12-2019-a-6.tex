@@ -13,12 +13,39 @@
 %   atribusi: AMC 12 2019 A
 %   asal: masuk/2026-12-25-amc-12-2019-a-acdx/AMC_12A_2019.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: C
 % asli: content/bank/masuk/2026-12-25-amc-12-2019-a-acdx/asli/amc-12-2019-a-6.txt
 % ---
 \begin{problem}
+Gambar di bawah menunjukkan garis $\ell$ dengan sebuah pola persegi dan segmen garis yang beraturan, takhingga, dan berulang.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\draw[line width=0.8pt] (-1,0) -- (18.5,0);
+\foreach \i in {0,1,2,3,4} {
+ \draw[line width=0.8pt] (4*\i,0) -- (4*\i,1) -- (4*\i+1,1) -- (4*\i+1,0);
+ \draw[line width=0.8pt] (4*\i+1,1) -- (4*\i+1.35,1.35);
+}
+\foreach \i in {1,2,3,4} {
+ \draw[line width=0.8pt] (4*\i-2,0) -- (4*\i-2,-1) -- (4*\i-1,-1) -- (4*\i-1,0);
+ \draw[line width=0.8pt] (4*\i-2,-1) -- (4*\i-2.35,-1.35);
+}
+\end{tikzpicture}
+\end{center}
+
+Ada berapa banyak dari empat jenis transformasi gerak kaku bidang berikut tempat gambar ini digambar, selain transformasi identitas, yang akan memetakan gambar ini ke dirinya sendiri?
+
+\begin{itemize}
+\item suatu rotasi mengelilingi sebuah titik pada garis $\ell$
+\item suatu translasi searah dengan garis $\ell$
+\item refleksi terhadap garis $\ell$
+\item suatu refleksi terhadap sebuah garis yang tegak lurus dengan garis $\ell$
+\end{itemize}
+
+\choices{$0$}{$1$}{$2$}{$3$}{$4$}
+\end{problem}
+
+\begin{problem-en}
 The figure below shows line $\ell$ with a regular, infinite, recurring pattern of squares and line segments.
 
 \begin{center}
@@ -44,4 +71,4 @@ How many of the following four kinds of rigid motion transformations of the plan
 \end{itemize}
 
 \choices{$0$}{$1$}{$2$}{$3$}{$4$}
-\end{problem}
+\end{problem-en}

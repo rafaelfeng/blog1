@@ -7,7 +7,7 @@
 %   tahun: 2022
 %   peserta: individu
 %   nomor: '12'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2022
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2022-individu-ojgz/tempel.tex
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2022-individu-ojgz/asli/iwymic-2022-individu-12.txt
 % ---
 \begin{problem}
-In the diagram below, triangle $ABC$ is isosceles with $AB = AC$ and $\angle A = 108^\circ$. Let $M$ be a point in the interior of $ABC$ such that $\angle MAB = 30^\circ$ and $\angle MBA = 12^\circ$. Find the angle measure, in degrees, of $\angle MCB$.
+Pada gambar di bawah ini, segitiga $ABC$ adalah sama kaki dengan $AB=AC$ dan $\angle A=108^\circ$. Misalkan $M$ adalah titik di dalam $\triangle ABC$ sehingga $\angle MAB=30^\circ$ dan $\angle MBA=12^\circ$. Tentukan besar sudut, dalam derajat, dari $\angle MCB$.
+
 \begin{tikzpicture}[line width=1pt, font=\Large]
 % Vertices: B=(0,0), A at 36°, C along the x-axis (AB=AC=8)
 \coordinate (B) at (0,0);
@@ -37,3 +38,27 @@ In the diagram below, triangle $ABC$ is isosceles with $AB = AC$ and $\angle A =
 \node[below] at (M) {$M$};
 \end{tikzpicture}
 \end{problem}
+
+\begin{problem-en}
+In the diagram below, triangle $ABC$ is isosceles with $AB = AC$ and $\angle A = 108^\circ$. Let $M$ be a point in the interior of $ABC$ such that $\angle MAB = 30^\circ$ and $\angle MBA = 12^\circ$. Find the angle measure, in degrees, of $\angle MCB$.
+\begin{tikzpicture}[line width=1pt, font=\Large]
+% Vertices: B=(0,0), A at 36°, C along the x-axis (AB=AC=8)
+\coordinate (B) at (0,0);
+\coordinate (A) at (36:8);
+\coordinate (C) at ({16*cos(36)},0);
+
+% M is at 24° from BC, with BM = 4 / sin(42°)
+\coordinate (M) at (24:{4/sin(42)});
+
+% Draw triangle and inner segments
+\draw (A) -- (B) -- (C) -- cycle;
+\draw (A) -- (M) -- (B);
+\draw (M) -- (C);
+
+% Labels
+\node[above] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[below] at (M) {$M$};
+\end{tikzpicture}
+\end{problem-en}

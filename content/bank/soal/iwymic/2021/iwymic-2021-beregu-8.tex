@@ -7,7 +7,7 @@
 %   tahun: 2021
 %   peserta: beregu
 %   nomor: '8'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2021
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2021-beregu-yib3/tempel.tex
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2021-beregu-yib3/asli/iwymic-2021-beregu-8.txt
 % ---
 \begin{problem}
-Let triangle $ABC$ be an acute triangle inscribed inside circle $O$. Let $P$ be a point outside $O$ such that $PB$ and $PC$ are both tangent to $O$. If $AP$ and $BC$ intersect at $D$ and $\dfrac{BD}{CD} = 5$, then what is the value of $\dfrac{AB}{AC}$?
+Misalkan segitiga $ABC$ adalah segitiga lancip yang terletak di dalam lingkaran $O$. Misalkan $P$ adalah titik di luar $O$ sehingga $PB$ dan $PC$ keduanya menyinggung $O$. Jika $AP$ dan $BC$ berpotongan di $D$ dan $\dfrac{BD}{CD}=5$, maka berapakah nilai dari $\dfrac{AB}{AC}$?
+
 \begin{center}
 \begin{tikzpicture}[scale=0.85]
  \coordinate (O) at (0,0);
@@ -33,3 +34,23 @@ Let triangle $ABC$ be an acute triangle inscribed inside circle $O$. Let $P$ be 
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+Let triangle $ABC$ be an acute triangle inscribed inside circle $O$. Let $P$ be a point outside $O$ such that $PB$ and $PC$ are both tangent to $O$. If $AP$ and $BC$ intersect at $D$ and $\dfrac{BD}{CD} = 5$, then what is the value of $\dfrac{AB}{AC}$?
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+ \coordinate (O) at (0,0);
+ \draw[thick] (O) circle (1.8);
+ \coordinate (B) at (205:1.8);
+ \coordinate (C) at (335:1.8);
+ \coordinate (A) at (28.11:1.8);
+ \coordinate (P) at (270:4.259);
+ \path[name path=ap] (A) -- (P);
+ \path[name path=bc] (B) -- (C);
+ \path[name intersections={of=ap and bc, by=D}];
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (P) -- (B) (P) -- (C) (A) -- (P);
+ \foreach \p/\a in {A/above right, B/left, C/right, D/above left, P/below} \fill (\p) circle (2pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

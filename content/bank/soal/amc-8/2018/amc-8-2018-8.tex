@@ -11,11 +11,37 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2018-lnv7/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2018-lnv7/asli/amc-8-2018-8.txt
 % ---
 \begin{problem}
+John Pork bertanya kepada para anggota kelas kesehatannya berapa hari minggu lalu mereka berolahraga sedikitnya 30 menit. Hasilnya dirangkum dalam diagram batang berikut, dengan tinggi batang-batang menyatakan banyaknya siswa.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+\draw (0.5,0.5)--(7.5,0.5)--(7.5,5)--(0.5,5)--cycle;
+\foreach \y in {1,1.5,2,2.5,3,3.5,4,4.5} {
+ \draw[gray] (0.5,\y)--(7.5,\y);
+}
+\foreach \x/\h in {1/1,2/2,3/1.5,4/3.5,5/4.5,6/2,7/1.5} {
+ \fill[gray] (\x-0.15,0.5) rectangle (\x+0.15,\h);
+}
+\foreach \i in {1,...,7} {
+ \node at (\i,0.25) {$\i$};
+}
+\foreach \i in {1,...,8} {
+ \node[left] at (0.5,0.5*\i+0.5) {$\i$};
+}
+\node at (4,-0.15) {Number of Days of Exercise};
+\node[rotate=90] at (-0.15,2.75) {Number of Students};
+\end{tikzpicture}
+\end{center}
+
+Berapakah rata-rata banyaknya hari berolahraga minggu lalu, dibulatkan hingga perseratusan terdekat, yang dilaporkan oleh para siswa di kelas John Pork?
+
+\choices{$3.50$}{$3.57$}{$4.36$}{$4.50$}{$5.00$}
+\end{problem}
+
+\begin{problem-en}
 Mr. Garcia asked the members of his health class how many days last week they exercised for at least $30$ minutes. The results are summarized in the following bar graph, where the heights of the bars represent the number of students.
 \begin{center}
 \begin{tikzpicture}[scale=0.55]
@@ -34,4 +60,4 @@ Mr. Garcia asked the members of his health class how many days last week they ex
 \end{center}
 What was the mean number of days of exercise last week, rounded to the nearest hundredth, reported by the students in Mr. Garcia's class?
 \choices{$3.50$}{$3.57$}{$4.36$}{$4.50$}{$5.00$}
-\end{problem}
+\end{problem-en}

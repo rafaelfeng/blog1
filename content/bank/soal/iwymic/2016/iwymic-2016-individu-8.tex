@@ -6,7 +6,7 @@
 %   kompetisi: IWYMIC
 %   tahun: 2016
 %   nomor: '8'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2016 (TIMC)
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2016-dwt6/gemini-code-1797774101221.txt
@@ -15,7 +15,7 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2016-dwt6/asli/iwymic-2016-8-b.txt
 % ---
 \begin{problem}
-In triangle $ABC$, $BC=13$ cm, $CA=14$ cm and $BA=15$ cm. $D$ and $E$ are points on sides $BC$ and $AC$, respectively, such that $DE$ is parallel to $AB$. If triangle $EDC$ has the same perimeter as the quadrilateral $ABDE$, determine $\dfrac{BD}{DC}$.
+Pada segitiga $ABC$, $BC=13\text{ cm}$, $CA=14\text{ cm}$, dan $BA=15\text{ cm}$. $D$ dan $E$ adalah titik pada sisi $BC$ dan $AC$, berturut-turut, sehingga $DE$ sejajar dengan $AB$. Jika segitiga $EDC$ memiliki keliling yang sama dengan segiempat $ABDE$, tentukan $\dfrac{BD}{DC}$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.35]
@@ -34,3 +34,24 @@ In triangle $ABC$, $BC=13$ cm, $CA=14$ cm and $BA=15$ cm. $D$ and $E$ are points
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In triangle $ABC$, $BC=13$ cm, $CA=14$ cm and $BA=15$ cm. $D$ and $E$ are points on sides $BC$ and $AC$, respectively, such that $DE$ is parallel to $AB$. If triangle $EDC$ has the same perimeter as the quadrilateral $ABDE$, determine $\dfrac{BD}{DC}$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (13,0);
+ \coordinate (A) at (7.615,12.923);
+ \coordinate (D) at (2.889,0);
+ \coordinate (E) at (8.812,10.051);
+ \draw (B) -- (C) -- (A) -- cycle;
+ \draw (D) -- (E);
+ \node[above] at (A) {$A$};
+ \node[below left] at (B) {$B$};
+ \node[below right] at (C) {$C$};
+ \node[below] at (D) {$D$};
+ \node[above right] at (E) {$E$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

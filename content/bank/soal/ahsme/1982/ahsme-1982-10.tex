@@ -41,3 +41,30 @@ Jika $AB=12, BC=24$, dan $AC=18$, maka keliling $\triangle AMN$ adalah
 
 \choices{$30$}{$33$}{$36$}{$39$}{$42$}
 \end{problem}
+
+\begin{problem-en}
+In the adjoining diagram, $BO$ bisects $\angle CBA$, $CO$ bisects $\angle ACB$, and $MN$ is parallel to $BC$.
+If $AB=12, BC=24$, and $AC=18$, then the perimeter of $\triangle AMN$ is
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\coordinate (A) at (8.25,8.713); \coordinate (B) at (0,0); \coordinate (C) at (24,0);
+\coordinate (O) at (9,3.872); \coordinate (M) at (3.667,3.872); \coordinate (N) at (17,3.872);
+\draw (A)--(B)--(C)--cycle;
+\draw (B)--(O)--(C);
+\draw (M)--(N);
+\draw ($(B)+(0:1.5)$) arc (0:23.28:1.5);
+\draw ($(B)+(23.28:1.5)$) arc (23.28:46.57:1.5);
+\draw ($(C)+(151.05:1.5)$) arc (151.05:165.52:1.5);
+\draw ($(C)+(165.52:1.5)$) arc (165.52:180:1.5);
+\node at (A) [above] {$A$};
+\node at (B) [below left] {$B$};
+\node at (C) [below right] {$C$};
+\node at (O) [below] {$O$};
+\node at (M) [left] {$M$};
+\node at (N) [right] {$N$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$30$}{$33$}{$36$}{$39$}{$42$}
+\end{problem-en}

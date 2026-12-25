@@ -1,0 +1,72 @@
+% ---
+% id: aime-2016-i-3
+% status: tinjau
+% sumber:
+%   label: AIME 2016 I/3
+%   kompetisi: AIME
+%   tahun: 2016
+%   babak: I
+%   nomor: '3'
+%   negara: Amerika Serikat
+%   bidang: ko
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2016_AIME_I_Problems/Problem_3
+%   atribusi: AIME 2016 I
+%   asal: Archive 3.zip (AIME_I_2016.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: '810'
+% ---
+\begin{problem}
+Sebuah ``ikosahedron beraturan'' adalah benda pejal bersisi $20$ dengan masing-masing sisi berupa segitiga sama sisi dan lima segitiga bertemu di setiap titik sudut. Ikosahedron beraturan yang ditunjukkan di bawah memiliki satu titik sudut di atas, satu titik sudut di bawah, pentagon atas yang terdiri dari lima titik sudut yang semuanya bertetangga dengan titik sudut atas dan semuanya pada bidang horizontal yang sama, dan pentagon bawah yang terdiri dari lima titik sudut yang semuanya bertetangga dengan titik sudut bawah dan semuanya pada bidang horizontal yang lain. Tentukan banyaknya lintasan dari titik sudut atas ke titik sudut bawah sedemikian sehingga setiap bagian lintasan menurun atau horizontal di sepanjang rusuk ikosahedron, dan tidak ada titik sudut yang diulang.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.2]
+\coordinate (A) at (0.05,0);
+\coordinate (B) at (-0.9,-0.6);
+\coordinate (C) at (0,-0.45);
+\coordinate (D) at (0.9,-0.6);
+\coordinate (E) at (0.55,-0.85);
+\coordinate (F) at (-0.55,-0.85);
+\coordinate (G) at (-0.9,-1.7);
+\coordinate (H) at (-0.55,-1.45);
+\coordinate (I) at (0.55,-1.45);
+\coordinate (J) at (0.9,-1.7);
+\coordinate (K) at (0,-1.85);
+\coordinate (L) at (-0.05,-2.3);
+\draw (A)--(B)--(F)--(E)--(D)--(A)--(E)--(A)--(F)--(A);
+\draw (B)--(G)--(F)--(K)--(G)--(L)--(J)--(K)--(E)--(J)--(D)--(J)--(L)--(K);
+\draw[dashed] (B)--(C)--(D)--(C)--(A)--(C)--(H)--(I)--(C)--(H)--(G);
+\draw[dashed] (H)--(L)--(I)--(J);
+\draw[dashed] (I)--(D);
+\draw[dashed] (H)--(B);
+\foreach \p in {A,B,C,D,E,F,G,H,I,J,K,L} \fill (\p) circle (1.2pt);
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
+A ''regular icosahedron'' is a $20$-faced solid where each face is an equilateral triangle and five triangles meet at every vertex. The regular icosahedron shown below has one vertex at the top, one vertex at the bottom, an upper pentagon of five vertices all adjacent to the top vertex and all in the same horizontal plane, and a lower pentagon of five vertices all adjacent to the bottom vertex and all in another horizontal plane. Find the number of paths from the top vertex to the bottom vertex such that each part of a path goes downward or horizontally along an edge of the icosahedron, and no vertex is repeated.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.2]
+\coordinate (A) at (0.05,0);
+\coordinate (B) at (-0.9,-0.6);
+\coordinate (C) at (0,-0.45);
+\coordinate (D) at (0.9,-0.6);
+\coordinate (E) at (0.55,-0.85);
+\coordinate (F) at (-0.55,-0.85);
+\coordinate (G) at (-0.9,-1.7);
+\coordinate (H) at (-0.55,-1.45);
+\coordinate (I) at (0.55,-1.45);
+\coordinate (J) at (0.9,-1.7);
+\coordinate (K) at (0,-1.85);
+\coordinate (L) at (-0.05,-2.3);
+\draw (A)--(B)--(F)--(E)--(D)--(A)--(E)--(A)--(F)--(A);
+\draw (B)--(G)--(F)--(K)--(G)--(L)--(J)--(K)--(E)--(J)--(D)--(J)--(L)--(K);
+\draw[dashed] (B)--(C)--(D)--(C)--(A)--(C)--(H)--(I)--(C)--(H)--(G);
+\draw[dashed] (H)--(L)--(I)--(J);
+\draw[dashed] (I)--(D);
+\draw[dashed] (H)--(B);
+\foreach \p in {A,B,C,D,E,F,G,H,I,J,K,L} \fill (\p) circle (1.2pt);
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

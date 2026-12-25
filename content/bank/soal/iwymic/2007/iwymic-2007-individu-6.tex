@@ -7,7 +7,7 @@
 %   tahun: 2007
 %   peserta: individu
 %   nomor: '6'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2007
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2007-individu-uihb/gemini-code-1797808855550.txt
@@ -15,6 +15,27 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2007-individu-uihb/asli/iwymic-2007-individu-6.txt
 % ---
 \begin{problem}
+Gambar tersebut menunjukkan dua lembar kertas segitiga identik $A$ dan $B$. Panjang sisi-sisi setiap segitiga berbanding $3:4:5$. Setiap segitiga dilipat sepanjang sebuah garis melalui sebuah titik sudut, sehingga dua sisi yang bertemu di titik sudut ini berimpit. Daerah-daerah yang tidak tertutup oleh bagian yang dilipat masing-masing luasnya $S_A$ dan $S_B$. Jika $S_A+S_B=39$, tentukan luas dari lembar kertas segitiga semula $A$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\filldraw[thick,fill=gray!30] (0,3) -- (1.5,0) -- (2.4,1.2) -- cycle;
+\draw[thick] (1.5,0) -- (4,0) -- (2.4,1.2);
+\draw[dashed] (0,3) -- (0,0) -- (1.5,0);
+\node at (2.6,0.4) {$S_A$};
+\node at (1.8,-0.6) {$A$};
+\begin{scope}[shift={(5.6,0)}]
+\filldraw[thick,fill=gray!30] (4,0) -- (0,1.333) -- (0.8,2.4) -- cycle;
+\draw[thick] (0,1.333) -- (0,3) -- (0.8,2.4);
+\draw[dashed] (4,0) -- (0,0) -- (0,1.333);
+\node at (0.27,2.25) {$S_B$};
+\node at (1.8,-0.6) {$B$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
 The diagram shows two identical triangular pieces of paper $A$ and $B$. The side lengths of each triangle are in the ratio $3:4:5$. Each triangle is folded along a line through a vertex, so that the two sides meeting at this vertex coincide. The regions not covered by the folded parts have respective areas $S_A$ and $S_B$. 
 
 \begin{center}
@@ -35,4 +56,4 @@ The diagram shows two identical triangular pieces of paper $A$ and $B$. The side
 \end{center}
 
 If $S_A+S_B=39$, find the area of the original triangular piece of paper $A$.
-\end{problem}
+\end{problem-en}

@@ -11,11 +11,42 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2023-br8g/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2023-br8g/asli/amc-8-2023-16.txt
 % ---
 \begin{problem}
+Huruf $\text{P}, \text{Q},$ dan $\text{R}$ dimasukkan ke dalam sebuah tabel $20\times20$ menurut pola yang ditunjukkan di bawah. Berapa banyak $\text{P}$, $\text{Q}$, dan $\text{R}$ yang akan muncul pada tabel yang telah lengkap?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[gray!70,line width=1.5pt] (0,0) grid (5,5);
+\foreach \c in {0,...,4} {
+ \foreach \r in {0,...,4} {
+ \pgfmathtruncatemacro{\m}{mod(\c+\r,3)}
+ \ifcase\m
+ \node[scale=0.9] at (\c+0.5,\r+0.5) {\textsf{P}};
+ \or
+ \node[scale=0.9] at (\c+0.5,\r+0.5) {\textsf{Q}};
+ \or
+ \node[scale=0.9] at (\c+0.5,\r+0.5) {\textsf{R}};
+ \fi
+ }
+}
+\foreach \c in {0,...,4} {
+ \node at (\c+0.5,5.6) {$\vdots$};
+}
+\foreach \r in {0,...,4} {
+ \node[scale=0.9] at (5.5,\r+0.5) {$\dots$};
+}
+\fill (5.35,5.75) circle (1pt);
+\fill (5.5,5.6) circle (1pt);
+\fill (5.65,5.45) circle (1pt);
+\end{tikzpicture}
+\end{center}
+
+\choices{$132\text{ P, }134\text{ Q, }134\text{ R}$}{$133\text{ P, }133\text{ Q, }134\text{ R}$}{$133\text{ P, }134\text{ Q, }133\text{ R}$}{$134\text{ P, }132\text{ Q, }134\text{ R}$}{$134\text{ P, }133\text{ Q, }133\text{ R}$}
+\end{problem}
+
+\begin{problem-en}
 The letters $P$, $Q$, and $R$ are entered in a $20 \times 20$ grid according to the pattern shown below. How many $P$s, $Q$s, and $R$s will appear in the completed table?
 
  \begin{center}
@@ -37,4 +68,4 @@ The letters $P$, $Q$, and $R$ are entered in a $20 \times 20$ grid according to 
  \item $134$ $P$s, $132$ $Q$s, $134$ $R$s
  \item $134$ $P$s, $133$ $Q$s, $133$ $R$s
  \end{enumerate}
-\end{problem}
+\end{problem-en}

@@ -1,0 +1,59 @@
+% ---
+% id: ajhsme-1990-23
+% status: tinjau
+% sumber:
+%   label: AJHSME 1990/23
+%   kompetisi: AJHSME
+%   tahun: 1990
+%   nomor: '23'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1990_AJHSME_Problems/Problem_23
+%   atribusi: AJHSME 1990
+%   asal: Archive 3.zip (AJHSME_1990.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Grafik tersebut mengaitkan jarak yang ditempuh [dalam mil] dengan waktu yang telah berlalu [dalam jam] pada sebuah perjalanan yang dilakukan oleh pesawat terbang percobaan. Selama jam ke berapa laju rata-rata pesawat terbang ini terbesar?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+\foreach \a in {1,...,12} {\draw (2*\a,-1)--(2*\a,1);}
+\draw (-1,4)--(1,4); \draw (-1,8)--(1,8); \draw (-1,12)--(1,12); \draw (-1,16)--(1,16);
+\draw (0,0)--(0,17);
+\draw (-5,0)--(33,0);
+\foreach \x/\l in {0/0,2/1,4/2,6/3,8/4,10/5,12/6,14/7,16/8,18/9,20/10,22/11,24/12} {\node at (\x,-1) [below] {$\l$};}
+\node at (11,-2) [below] {Time in hours};
+\node at (-1,4) [left] {$500$}; \node at (-1,8) [left] {$1000$};
+\node at (-1,12) [left] {$1500$}; \node at (-1,16) [left] {$2000$};
+\node[rotate=90] at (-5,10) {Distance traveled in miles};
+\draw (0,0)--(2,3)--(4,7.2)--(6,8.5);
+\draw (6,8.5)--(16,12.5)--(18,14)--(24,15);
+\end{tikzpicture}
+\end{center}
+
+\choices{$\text{pertama (0-1)}$}{$\text{kedua (1-2)}$}{$\text{ketiga (2-3)}$}{$\text{kesembilan (8-9)}$}{$\text{terakhir (11-12)}$}
+\end{problem}
+
+\begin{problem-en}
+The graph relates the distance traveled [in miles] to the time elapsed [in hours] on a trip taken by an experimental airplane. During which hour was the average speed of this airplane the largest?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+\foreach \a in {1,...,12} {\draw (2*\a,-1)--(2*\a,1);}
+\draw (-1,4)--(1,4); \draw (-1,8)--(1,8); \draw (-1,12)--(1,12); \draw (-1,16)--(1,16);
+\draw (0,0)--(0,17);
+\draw (-5,0)--(33,0);
+\foreach \x/\l in {0/0,2/1,4/2,6/3,8/4,10/5,12/6,14/7,16/8,18/9,20/10,22/11,24/12} {\node at (\x,-1) [below] {$\l$};}
+\node at (11,-2) [below] {Time in hours};
+\node at (-1,4) [left] {$500$}; \node at (-1,8) [left] {$1000$};
+\node at (-1,12) [left] {$1500$}; \node at (-1,16) [left] {$2000$};
+\node[rotate=90] at (-5,10) {Distance traveled in miles};
+\draw (0,0)--(2,3)--(4,7.2)--(6,8.5);
+\draw (6,8.5)--(16,12.5)--(18,14)--(24,15);
+\end{tikzpicture}
+\end{center}
+
+\choices{$\text{first (0-1)}$}{$\text{second (1-2)}$}{$\text{third (2-3)}$}{$\text{ninth (8-9)}$}{$\text{last (11-12)}$}
+\end{problem-en}

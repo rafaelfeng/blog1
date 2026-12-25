@@ -1,0 +1,51 @@
+% ---
+% id: ajhsme-1991-15
+% status: tinjau
+% sumber:
+%   label: AJHSME 1991/15
+%   kompetisi: AJHSME
+%   tahun: 1991
+%   nomor: '15'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1991_AJHSME_Problems/Problem_15
+%   atribusi: AJHSME 1991
+%   asal: Archive 3.zip (AJHSME_1991.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Keenam sisi sebuah balok berupa persegi panjang. Sebuah kubus satu kaki dipotong keluar dari balok tersebut seperti yang ditunjukkan. Jumlah seluruh kaki persegi pada permukaan bangun yang baru lebih banyak atau lebih sedikit berapa daripada bangun semula?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw (0,0)--(1,0)--(1,3)--(0,3)--cycle;
+\draw (1,0)--({1+9*sqrt(3)/2},{9/2})--({1+9*sqrt(3)/2},{15/2})--({1+5*sqrt(3)/2},{11/2})--({1+5*sqrt(3)/2},{9/2})--({1+2*sqrt(3)},4)--({1+2*sqrt(3)},5)--(1,3);
+\draw (0,3)--({2*sqrt(3)},5)--({1+2*sqrt(3)},5);
+\draw ({1+9*sqrt(3)/2},{15/2})--({9*sqrt(3)/2},{15/2})--({5*sqrt(3)/2},{11/2})--({5*sqrt(3)/2},5);
+\draw ({1+5*sqrt(3)/2},{9/2})--({1+2*sqrt(3)},{9/2}); \draw ({1+5*sqrt(3)/2},{11/2})--({5*sqrt(3)/2},{11/2});
+\node[below] at (0.5,0) {$1'$}; \node[right] at (1,1.5) {$3'$}; \node[below] at ({1+9*sqrt(3)/4},{9/4}) {$9'$};
+\node[below] at ({1+9*sqrt(3)/4},{17/4}) {$1'$}; \node[right] at ({1+5*sqrt(3)/2},5) {$1'$}; \node[below] at ({1/2+5*sqrt(3)/2},{11/2}) {$1'$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$2\text{ kurang}$}{$1\text{ kurang}$}{$\text{sama}$}{$1\text{ lebih}$}{$2\text{ lebih}$}
+\end{problem}
+
+\begin{problem-en}
+All six sides of a rectangular solid were rectangles. A one-foot cube was cut out of the rectangular solid as shown. The total number of square feet in the surface of the new solid is how many more or less than that of the original solid?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw (0,0)--(1,0)--(1,3)--(0,3)--cycle;
+\draw (1,0)--({1+9*sqrt(3)/2},{9/2})--({1+9*sqrt(3)/2},{15/2})--({1+5*sqrt(3)/2},{11/2})--({1+5*sqrt(3)/2},{9/2})--({1+2*sqrt(3)},4)--({1+2*sqrt(3)},5)--(1,3);
+\draw (0,3)--({2*sqrt(3)},5)--({1+2*sqrt(3)},5);
+\draw ({1+9*sqrt(3)/2},{15/2})--({9*sqrt(3)/2},{15/2})--({5*sqrt(3)/2},{11/2})--({5*sqrt(3)/2},5);
+\draw ({1+5*sqrt(3)/2},{9/2})--({1+2*sqrt(3)},{9/2}); \draw ({1+5*sqrt(3)/2},{11/2})--({5*sqrt(3)/2},{11/2});
+\node[below] at (0.5,0) {$1'$}; \node[right] at (1,1.5) {$3'$}; \node[below] at ({1+9*sqrt(3)/4},{9/4}) {$9'$};
+\node[below] at ({1+9*sqrt(3)/4},{17/4}) {$1'$}; \node[right] at ({1+5*sqrt(3)/2},5) {$1'$}; \node[below] at ({1/2+5*sqrt(3)/2},{11/2}) {$1'$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$2\text{ less}$}{$1\text{ less}$}{$\text{the same}$}{$1\text{ more}$}{$2\text{ more}$}
+\end{problem-en}

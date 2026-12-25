@@ -12,11 +12,28 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-22-aime-2023-i-9x3m/tempel.tex
 %   ditambahkan: '2026-12-22'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-22-aime-2023-i-9x3m/asli/aime-2023-i-14.txt
 % ---
 \begin{problem}
+Jam analog berikut memiliki dua jarum yang dapat bergerak saling bebas satu sama lain.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.5]
+\draw[line width=1.2pt] (0,0) circle (1);
+\foreach \i in {0,1,...,11} \draw ({0.9*cos(30*\i)},{0.9*sin(30*\i)})--({cos(30*\i)},{sin(30*\i)});
+\foreach \i in {0,1,2,3} \draw[line width=1.2pt] ({0.85*cos(90*\i)},{0.85*sin(90*\i)})--({cos(90*\i)},{sin(90*\i)});
+\foreach \i in {1,...,12} \node[font=\small] at ({0.75*cos(90-30*\i)},{0.75*sin(90-30*\i)}) {\i};
+\draw[line width=1.2pt,-stealth] (0,0)--(0,0.6);
+\draw[line width=1.2pt,-stealth] (0,0)--(0,0.4);
+\end{tikzpicture}
+\end{center}
+
+Mula-mula, kedua jarum menunjuk ke angka $12$. Jam melakukan serangkaian gerakan jarum sehingga pada setiap gerakan, salah satu dari dua jarum bergerak searah jarum jam ke angka berikutnya pada permukaan jam sementara jarum lainnya tidak bergerak.
+
+Misalkan $N$ banyaknya barisan $144$ gerakan jarum sedemikian sehingga selama barisan, setiap kemungkinan penempatan jarum muncul tepat sekali, dan pada akhir $144$ gerakan, jarum-jarum telah kembali ke posisi awal. Tentukan sisa pembagian jika $N$ dibagi $1000$.
+\end{problem}
+
+\begin{problem-en}
 The following analog clock has two hands that can move independently of each other.
 
 \begin{center}
@@ -44,4 +61,4 @@ The following analog clock has two hands that can move independently of each oth
 Initially, both hands point to the number $12$. The clock performs a sequence of hand movements so that on each movement, one of the two hands moves clockwise to the next number on the clock face while the other hand does not move.
 
 Let $N$ be the number of sequences of $144$ hand movements such that during the sequence, every possible positioning of the hands appears exactly once, and at the end of the $144$ movements, the hands have returned to their initial position. Find the remainder when $N$ is divided by $1000$.
-\end{problem}
+\end{problem-en}

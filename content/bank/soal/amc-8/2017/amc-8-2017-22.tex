@@ -11,11 +11,27 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2017-ovsz/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2017-ovsz/asli/amc-8-2017-22.txt
 % ---
 \begin{problem}
+Pada segitiga siku-siku $ABC$, $AC=12$, $BC=5$, dan sudut $C$ adalah sudut siku-siku. Sebuah setengah lingkaran tertulis di dalam segitiga seperti yang ditunjukkan. Berapakah jari-jari setengah lingkaran tersebut?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+ \draw[thick] (0,0)--(12,0)--(12,5)--cycle;
+ \draw[thick] (12,0) arc[start angle=0,end angle=180,radius=3.3333];
+ \fill (0,0) circle (1.6pt) node[below left] {$A$};
+ \fill (12,0) circle (1.6pt) node[below right] {$C$};
+ \fill (12,5) circle (1.6pt) node[above right] {$B$};
+ \node[below] at (6,0) {$12$};
+ \node[right] at (12,2.5) {$5$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{7}{6}$}{$\frac{13}{5}$}{$\frac{59}{18}$}{$\frac{10}{3}$}{$\frac{60}{13}$}
+\end{problem}
+
+\begin{problem-en}
 In the right triangle $ABC$, $AC=12$, $BC=5$, and angle $C$ is a right angle. A semicircle is inscribed in the triangle as shown. What is the radius of the semicircle?
 \begin{center}
 \begin{tikzpicture}[scale=0.35]
@@ -29,4 +45,4 @@ In the right triangle $ABC$, $AC=12$, $BC=5$, and angle $C$ is a right angle. A 
 \end{tikzpicture}
 \end{center}
 \choices{$\frac{7}{6}$}{$\frac{13}{5}$}{$\frac{59}{18}$}{$\frac{10}{3}$}{$\frac{60}{13}$}
-\end{problem}
+\end{problem-en}

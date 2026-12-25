@@ -13,13 +13,11 @@
 %   atribusi: SMO Junior Round 1 2014 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2014-smp-round-1-rjvl/SMO_2014_Junior_Section_First_Round.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '21'
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2014-smp-round-1-rjvl/asli/smo-junior-round-1-2014-smp-round-1-12.txt
 % ---
 \begin{problem}
-The diagram below shows the front view of a container with a rectangular base. The container is filled with water up to a height of $6$ cm. If the container is turned upside down, the height of the empty space is $2$ cm. Given that the total volume of the container is $28$ cm$^3$, find the volume of the water in cm$^3$.
+Diagram di bawah menunjukkan tampak depan dari sebuah wadah beralas persegi panjang. Wadah tersebut diisi air sampai ketinggian $6$ cm. Jika wadah dibalik, tinggi ruang kosongnya adalah $2$ cm. Diketahui volume total wadah tersebut adalah $28$ cm$^3$, tentukan volume air dalam cm$^3$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -42,3 +40,28 @@ The diagram below shows the front view of a container with a rectangular base. T
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+The diagram below shows the front view of a container with a rectangular base. The container is filled with water up to a height of $6$ cm. If the container is turned upside down, the height of the empty space is $2$ cm. Given that the total volume of the container is $28$ cm$^3$, find the volume of the water in cm$^3$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\begin{scope}
+\clip (0,0) -- (2.4,0) -- (2.4,2.0) -- (1.9,2.7) -- (0.5,2.7) -- (0,2.0) -- cycle;
+\fill[gray!30] (0,0) rectangle (2.4,1.5);
+\end{scope}
+\draw (0,0) -- (2.4,0) -- (2.4,2.0) -- (1.9,2.7) -- (0.5,2.7) -- (0,2.0) -- cycle;
+\draw[<->] (2.8,0) -- (2.8,1.5);
+\node[right] at (2.8,0.75) {$6$ cm};
+\draw[<->] (2.8,1.5) -- (2.8,2.7);
+\node[right] at (2.8,2.1) {$2$ cm};
+\begin{scope}[xshift=4.2cm]
+\clip (0,2.7) -- (2.4,2.7) -- (2.4,0.7) -- (1.9,0) -- (0.5,0) -- (0,0.7) -- cycle;
+\fill[gray!30] (0,0) rectangle (2.4,1.9);
+\end{scope}
+\begin{scope}[xshift=4.2cm]
+\draw (0,2.7) -- (2.4,2.7) -- (2.4,0.7) -- (1.9,0) -- (0.5,0) -- (0,0.7) -- cycle;
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

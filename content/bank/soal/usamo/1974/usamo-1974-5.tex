@@ -1,0 +1,54 @@
+% ---
+% id: usamo-1974-5
+% status: tinjau
+% sumber:
+%   label: USAMO 1974/5
+%   kompetisi: USAMO
+%   tahun: 1974
+%   nomor: '5'
+%   negara: Amerika Serikat
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1974_USAMO_Problems/Problem_5
+%   atribusi: USAMO 1974
+%   asal: Archive 3.zip (USAMO_1974.txt)
+%   ditambahkan: '2026-12-25'
+% ---
+\begin{problem}
+Consider the two triangles $\triangle ABC$ and $\triangle PQR$ shown in Figure 1. In $\triangle ABC$, $\angle ADB = \angle BDC = \angle CDA = 120^\circ$. Prove that $x=u+v+w$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (1,6);
+\coordinate (B) at (4,1);
+\coordinate (C) at (0,1);
+\coordinate (D) at (1.5,2);
+\draw (D) -- (A) -- (B) -- (C) -- (D) -- (B);
+\draw (A) -- (C);
+\node[above] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[below left] at (C) {$C$};
+\node[below] at (2,1) {$a$};
+\node[above left] at (0.5,3.5) {$b$};
+\node[above right] at (2.5,3.5) {$c$};
+\node[right] at (1.25,4) {$u$};
+\node[above] at (2.75,1.5) {$v$};
+\node[above] at (0.75,1.5) {$w$};
+\coordinate (P) at (7,0);
+\coordinate (Q) at (14,0);
+\coordinate (R) at (10.5,6.0622);
+\coordinate (M) at (10,1.2);
+\draw (M) -- (P) -- (Q) -- (R) -- (M) -- (Q);
+\draw (P) -- (R);
+\node[left] at (P) {$P$};
+\node[right] at (Q) {$Q$};
+\node[left] at (R) {$R$};
+\node[above right] at (M) {$M$};
+\node[below] at (10.5,0) {$x$};
+\node[right] at (12.25,3.0311) {$x$};
+\node[left] at (8.75,3.0311) {$x$};
+\node[below right] at (8.5,0.6) {$a$};
+\node[above] at (12,0.6) {$b$};
+\node[right] at (10.25,3.6311) {$c$};
+\node[below] at (7,-1) {Figure 1};
+\end{tikzpicture}
+\end{center}
+\end{problem}

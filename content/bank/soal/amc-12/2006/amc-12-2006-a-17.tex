@@ -13,13 +13,11 @@
 %   atribusi: AMC 12 2006 A
 %   asal: masuk/2026-12-25-amc-12-2006-a-1856/AMC_12A_2006.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: B
 % asli: content/bank/masuk/2026-12-25-amc-12-2006-a-1856/asli/amc-12-2006-a-17.txt
 % ---
 \begin{problem}
-Square $ABCD$ has side length $s$, a circle centered at $E$ has radius $r$, and $r$ and $s$ are both rational. The circle passes through $D$, and $D$ lies on $\overline{BE}$. Point $F$ lies on the circle, on the same side of $\overline{BE}$ as $A$. Segment $AF$ is tangent to the circle, and $AF=\sqrt{9+5\sqrt{2}}$. What is $r/s$?
+Persegi $ABCD$ memiliki panjang sisi $s$, lingkaran berpusat di $E$ berjari-jari $r$, dan $r$ serta $s$ keduanya rasional. Lingkaran melalui $D$, dan $D$ terletak pada $\overline{BE}$. Titik $F$ terletak pada lingkaran, pada sisi $\overline{BE}$ yang sama dengan $A$. Ruas garis $AF$ menyinggung lingkaran, dan $AF=\sqrt{9+5\sqrt{2}}$. Berapakah $r/s$?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.6,line width=0.8pt]
@@ -38,3 +36,24 @@ Square $ABCD$ has side length $s$, a circle centered at $E$ has radius $r$, and 
 
 \choices{$\frac{1}{2}$}{$\frac{5}{9}$}{$\frac{3}{5}$}{$\frac{5}{3}$}{$\frac{9}{5}$}
 \end{problem}
+
+\begin{problem-en}
+Square $ABCD$ has side length $s$, a circle centered at $E$ has radius $r$, and $r$ and $s$ are both rational. The circle passes through $D$, and $D$ lies on $\overline{BE}$. Point $F$ lies on the circle, on the same side of $\overline{BE}$ as $A$. Segment $AF$ is tangent to the circle, and $AF=\sqrt{9+5\sqrt{2}}$. What is $r/s$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6,line width=0.8pt]
+\draw (0,0)--(3,0)--(3,3)--(0,3)--cycle;
+\draw (4.1785,4.1785) circle (1.6667);
+\draw (0,3)--(3.1450,5.4860);
+\fill (0,3) circle (2pt) (0,0) circle (2pt) (3,0) circle (2pt) (3,3) circle (2pt) (4.1785,4.1785) circle (2pt) (3.1450,5.4860) circle (2pt);
+\node[above left] at (0,3) {$A$};
+\node[below left] at (0,0) {$B$};
+\node[below right] at (3,0) {$C$};
+\node[below left] at (3,3) {$D$};
+\node[right] at (4.1785,4.1785) {$E$};
+\node[above left] at (3.1450,5.4860) {$F$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{1}{2}$}{$\frac{5}{9}$}{$\frac{3}{5}$}{$\frac{5}{3}$}{$\frac{9}{5}$}
+\end{problem-en}

@@ -7,7 +7,7 @@
 %   tahun: 2013
 %   peserta: beregu
 %   nomor: '7'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2013
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2013-beregu-7ans/gemini-code-1797811869956.txt
@@ -15,7 +15,7 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2013-beregu-7ans/asli/iwymic-2013-beregu-7.txt
 % ---
 \begin{problem}
-In the pentagon $ABCDE$, $\angle ABC=\angle DEA=90^\circ$, $AB=BC$, $DE=EA$ and $BE=100\text{ cm}$. What is the area, in $\text{cm}^2$, of $ABCDE$?
+Pada segilima $ABCDE$, $\angle ABC=90^\circ=\angle DEA$, $AB=BC$, $DE=EA$, dan $BE=100\text{ cm}$. Berapakah luas, dalam $\text{cm}^2$, dari $ABCDE$?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.042,rotate=162.5]
@@ -38,3 +38,28 @@ In the pentagon $ABCDE$, $\angle ABC=\angle DEA=90^\circ$, $AB=BC$, $DE=EA$ and 
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In the pentagon $ABCDE$, $\angle ABC=\angle DEA=90^\circ$, $AB=BC$, $DE=EA$ and $BE=100\text{ cm}$. What is the area, in $\text{cm}^2$, of $ABCDE$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.042,rotate=162.5]
+\coordinate (E) at (0,0);
+\coordinate (A) at (50,0);
+\coordinate (B) at (96,28);
+\coordinate (C) at (68,74);
+\coordinate (D) at (0,50);
+
+\draw[thick] (A) -- (B) -- (C) -- (D) -- (E) -- cycle;
+\draw[thick, dashed] (B) -- (E);
+\draw (6,0) -- (6,6) -- (0,6);
+\draw (90.88,24.88) -- (87.76,30.01) -- (92.88,33.13);
+
+\node[right] at (E) {$E$};
+\node[above] at (A) {$A$};
+\node[left] at (B) {$B$};
+\node[below left] at (C) {$C$};
+\node[below right] at (D) {$D$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

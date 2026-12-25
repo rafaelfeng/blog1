@@ -1,0 +1,44 @@
+% ---
+% id: osn-p-smp-2017-provinsi-6
+% status: tinjau
+% sumber:
+%   label: OSN-P SMP 2017 Provinsi/6
+%   kompetisi: OSN-P SMP
+%   tahun: 2017
+%   jenjang: SMP
+%   babak: Provinsi
+%   nomor: '6'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN-P SMP 2017
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Provinsi_Matematika_SMP_2017.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: '12'
+% ---
+\begin{problem}
+Dua lingkaran $L_1$ dan $L_2$ mempunyai radius berturut-turut 12 cm dan 5 cm. Titik $P_1$ pada $L_1$ dan titik $P_2$ pada $L_2$. Mula-mula $L_1$ dan $L_2$ bersinggungan luar di $P_1$ dan $P_2$. Kemudian $L_2$ digelindingkan sepanjang $L_1$, sehingga tetap bersinggungan luar. Titik $P_2$ pertama kali bertemu kembali dengan $P_1$ ketika $L_2$ telah digelindingkan sebanyak $\cdot\cdot\cdot$ kali.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.18]
+ \draw[thick] (0,0) circle (12);
+ \draw[thick] (-17,0) circle (5);
+ \fill (-12,0) circle (2pt) node[below right] {$P_1$};
+ \fill (-12,0) circle (2pt) node[below left] {$P_2$};
+ \fill (0,0) circle (2pt);
+ \fill (-17,0) circle (2pt);
+ \node at (0,12) [above right] {$L_1$};
+ \node at (-17,-5) [below left] {$L_2$};
+ \begin{scope}[shift={(40,0)}]
+ \draw[thick] (0,0) circle (12);
+ \draw[thick] (-17,0) circle (5);
+ \fill (0,0) circle (2pt);
+ \fill (-17,0) circle (2pt);
+ \node at (0,12) [above right] {$L_1$};
+ \node at (-17,-5) [below left] {$L_2$};
+ \fill (-11.7,2.5) circle (2pt) node[above right] {$P_1$};
+ \fill (-17.9,4.9) circle (2pt) node[above] {$P_2$};
+ \draw[->, thick] (-17,0) ++ (20:3) arc (20:110:3);
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{problem}

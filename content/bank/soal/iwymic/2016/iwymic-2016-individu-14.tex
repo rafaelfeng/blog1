@@ -1,0 +1,59 @@
+% ---
+% id: iwymic-2016-individu-14
+% status: tinjau
+% sumber:
+%   label: IWYMIC 2016 Individu/14
+%   kompetisi: IWYMIC
+%   tahun: 2016
+%   peserta: individu
+%   nomor: '14'
+%   negara: Internasional
+%   bidang: ge
+%   atribusi: IWYMIC 2016
+%   asal: Archive 3.zip (IWYMIC_2016_Individual_Contest.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: '6'
+% ---
+\begin{problem}
+$R$ adalah titik pada ruas garis $CQ$ dengan $CR=4\text{ cm}$. Sebuah garis yang tegak lurus terhadap $CQ$ memotong lingkaran-lingkaran dengan diameter $CR$ dan $CQ$ berturut-turut di $A$ dan $B$, dengan $A$ dan $B$ pada sisi berlawanan dari $CQ$. Jika jari-jari lingkaran luar segitiga $ABC$ adalah $\sqrt{6}\text{ cm}$, tentukan panjang, dalam cm, dari $CQ$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+ \coordinate (C) at (0,0);
+ \coordinate (Q) at (-6,0);
+ \coordinate (R) at (-4,0);
+ \coordinate (A) at (-1.5,{sqrt(4*1.5-1.5^2)});
+ \coordinate (B) at (-1.5,{-sqrt(6*1.5-1.5^2)});
+ \draw (-3,0) circle (3) (-2,0) circle (2);
+ \draw (Q) -- (C);
+ \draw (A) -- (B) -- (C) -- cycle;
+ \node[left] at (Q) {$Q$};
+ \node[below left] at (R) {$R$};
+ \node[right] at (C) {$C$};
+ \node[above left] at (A) {$A$};
+ \node[below left] at (B) {$B$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
+$R$ is a point on a segment $CQ$ with $CR=4\text{ cm}$. A line perpendicular to $CQ$ intersects the circles with diameters $CR$ and $CQ$ at $A$ and $B$ respectively, with $A$ and $B$ on opposite sides of $CQ$. If the circumradius of triangle $ABC$ is $\sqrt{6}\text{ cm}$, find the length, in cm, of $CQ$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+ \coordinate (C) at (0,0);
+ \coordinate (Q) at (-6,0);
+ \coordinate (R) at (-4,0);
+ \coordinate (A) at (-1.5,{sqrt(4*1.5-1.5^2)});
+ \coordinate (B) at (-1.5,{-sqrt(6*1.5-1.5^2)});
+ \draw (-3,0) circle (3) (-2,0) circle (2);
+ \draw (Q) -- (C);
+ \draw (A) -- (B) -- (C) -- cycle;
+ \node[left] at (Q) {$Q$};
+ \node[below left] at (R) {$R$};
+ \node[right] at (C) {$C$};
+ \node[above left] at (A) {$A$};
+ \node[below left] at (B) {$B$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

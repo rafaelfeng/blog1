@@ -7,7 +7,7 @@
 %   tahun: 2024
 %   peserta: individu
 %   nomor: '6'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2024
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2024-individu-u065/tempel.tex
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2024-individu-u065/asli/iwymic-2024-individu-6.txt
 % ---
 \begin{problem}
-In the diagram below, $ABC$ is a triangle, where the angle bisectors of $\angle ABC$ and $\angle ACB$ intersect at point $P$. Let points $D$ and $E$ lie on sides $AB$ and $AC$, respectively, such that $DE$ passes through point $P$ and $\angle AED = \angle ABP$. If the areas of triangles $BDP$, $CEP$ and $BPC$ are equal to $18\text{ cm}^2$, $36\text{ cm}^2$ and $57\text{ cm}^2$, respectively, then what is the area, in $\text{cm}^2$, of $\triangle ABC$?
+Pada gambar di bawah ini, $ABC$ adalah segitiga, di mana garis-garis bagi sudut dari $\angle ABC$ dan $\angle ACB$ berpotongan di titik $P$. Misalkan titik $D$ dan $E$ terletak berturut-turut pada sisi $AB$ dan $AC$, sehingga $DE$ melalui titik $P$ dan $\angle AED=\angle ABP$. Jika luas segitiga $BDP$, $CEP$, dan $BPC$ berturut-turut sama dengan $18\text{ cm}^2$, $36\text{ cm}^2$, dan $57\text{ cm}^2$, maka berapakah luas, dalam $\text{cm}^2$, dari $ABC$?
+
 \begin{center}
 \begin{tikzpicture}[scale=1.1]
  \coordinate (B) at (0,0);
@@ -30,3 +31,20 @@ In the diagram below, $ABC$ is a triangle, where the angle bisectors of $\angle 
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In the diagram below, $ABC$ is a triangle, where the angle bisectors of $\angle ABC$ and $\angle ACB$ intersect at point $P$. Let points $D$ and $E$ lie on sides $AB$ and $AC$, respectively, such that $DE$ passes through point $P$ and $\angle AED = \angle ABP$. If the areas of triangles $BDP$, $CEP$ and $BPC$ are equal to $18\text{ cm}^2$, $36\text{ cm}^2$ and $57\text{ cm}^2$, respectively, then what is the area, in $\text{cm}^2$, of $\triangle ABC$?
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (4,0);
+ \coordinate (A) at (0.958,4.509);
+ \coordinate (D) at (0.353,1.661);
+ \coordinate (E) at (3.536,0.687);
+ \coordinate (P) at (1.585,1.284);
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (D) -- (E) (B) -- (P) (C) -- (P);
+ \foreach \p/\a in {A/above, B/below left, C/below right, D/left, E/right, P/above} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

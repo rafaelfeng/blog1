@@ -1,0 +1,41 @@
+% ---
+% id: osn-k-smp-2025-kabupaten-kota-14
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2025 Kabupaten/Kota/14
+%   kompetisi: OSN-K SMP
+%   tahun: 2025
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '14'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN-K SMP 2025
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2025.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: A
+% ---
+\begin{problem}
+Suatu bidang empat T.ABC memiliki bidang sisi segitiga TBC, TBA, dan ABC yang masing-masing saling tegak lurus seperti pada gambar berikut
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (B) at (0,0);
+\coordinate (T) at (0,3.5);
+\coordinate (C) at (3.6,0.3);
+\coordinate (A) at (-1.6,-2.6);
+\draw[thick,blue!70!black] (T)--(A)--(C)--cycle;
+\draw[thick,dashed] (T)--(B) (B)--(C) (B)--(A);
+\draw[thick] (0.25,0) -- (0.25,0.25) -- (0,0.25);
+\foreach \p in {A,B,C,T} \fill[red!80!black] (\p) circle (2pt);
+\node[above,red!80!black] at (T) {$T$};
+\node[below,red!80!black] at (B) {$B$};
+\node[right,red!80!black] at (C) {$C$};
+\node[below left,red!80!black] at (A) {$A$};
+\end{tikzpicture}
+\end{center}
+
+Luas TBC : Luas TBA : Luas ABC = 1 : 2 : 3 dan panjang $\text{AC} = 10\text{ cm}$, maka volume bidang empat T.ABC sama dengan \dots $\text{cm}^3$.
+
+\choices{$\frac{80}{9}\sqrt{5}$}{$\frac{80}{3}\sqrt{5}$}{$80\sqrt{5}$}{$320\sqrt{5}$}
+\end{problem}

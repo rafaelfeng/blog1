@@ -13,13 +13,11 @@
 %   atribusi: AMC 12 2024 A
 %   asal: masuk/2026-12-25-amc-12-2024-a-6hl5/AMC_12A_2024.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: C
 % asli: content/bank/masuk/2026-12-25-amc-12-2024-a-6hl5/asli/amc-12-2024-a-22.txt
 % ---
 \begin{problem}
-The figure below shows a dotted grid $8$ cells wide and $3$ cells tall consisting of $1\times1$ squares. Carl places $1$-inch toothpicks along some of the sides of the squares to create a closed loop that does not intersect itself. The numbers in the cells indicate the number of sides of that square that are to be covered by toothpicks, and any number of toothpicks are allowed if no number is written. In how many ways can Carl place the toothpicks?
+Gambar di bawah menunjukkan sebuah kisi bertitik selebar $8$ sel dan setinggi $3$ sel yang terdiri dari persegi-persegi $1\times1$. Carl menempatkan tusuk gigi 1-inci sepanjang beberapa sisi dari persegi-persegi untuk membuat sebuah loop tertutup yang tidak memotong dirinya sendiri. Bilangan-bilangan pada sel-sel menunjukkan banyaknya sisi dari persegi tersebut yang harus ditutupi oleh tusuk gigi, dan sebarang banyaknya tusuk gigi dibolehkan jika tidak ada bilangan yang ditulis. Dengan berapa banyak cara Carl dapat menempatkan tusuk-tusuk gigi?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -37,3 +35,23 @@ The figure below shows a dotted grid $8$ cells wide and $3$ cells tall consistin
 
 \choices{$130$}{$144$}{$146$}{$162$}{$196$}
 \end{problem}
+
+\begin{problem-en}
+The figure below shows a dotted grid $8$ cells wide and $3$ cells tall consisting of $1\times1$ squares. Carl places $1$-inch toothpicks along some of the sides of the squares to create a closed loop that does not intersect itself. The numbers in the cells indicate the number of sides of that square that are to be covered by toothpicks, and any number of toothpicks are allowed if no number is written. In how many ways can Carl place the toothpicks?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\foreach \i in {0,...,8} {
+ \draw[dotted] (\i,0) -- (\i,3);
+}
+\foreach \i in {0,...,3} {
+ \draw[dotted] (0,\i) -- (8,\i);
+}
+\foreach \i in {0,...,7} {
+ \node at (\i+0.5,1.5) {1};
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$130$}{$144$}{$146$}{$162$}{$196$}
+\end{problem-en}

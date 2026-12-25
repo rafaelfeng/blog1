@@ -1,0 +1,76 @@
+% ---
+% id: amc-10-2013-b-22
+% status: tinjau
+% sumber:
+%   label: AMC 10 2013 B/22
+%   kompetisi: AMC 10
+%   tahun: 2013
+%   babak: B
+%   nomor: '22'
+%   negara: Amerika Serikat
+%   bidang: ko
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2013_AMC_10B_Problems/Problem_22
+%   atribusi: AMC 10 2013 B
+%   asal: Archive 3.zip (AMC_10B_2013.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Segidelapan beraturan $ABCDEFGH$ berpusat di $J$. Setiap titik sudut dan pusatnya akan dipasangkan dengan satu dari digit-digit $1$ sampai $9$, dengan setiap digit digunakan tepat sekali, sedemikian rupa sehingga jumlah bilangan-bilangan pada garis-garis $AJE$, $BJF$, $CJG$, dan $DJH$ semuanya sama. Dalam berapa banyak cara hal ini dapat dilakukan?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\coordinate (A) at (1,{2+sqrt(2)});
+\coordinate (B) at ({1+sqrt(2)},{2+sqrt(2)});
+\coordinate (C) at ({2+sqrt(2)},{1+sqrt(2)});
+\coordinate (D) at ({2+sqrt(2)},1);
+\coordinate (E) at ({1+sqrt(2)},0);
+\coordinate (F) at (1,0);
+\coordinate (G) at (0,1);
+\coordinate (H) at (0,{1+sqrt(2)});
+\coordinate (J) at ({1+sqrt(2)/2},{1+sqrt(2)/2});
+\draw (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- (G) -- (H) -- cycle;
+\fill (A) circle (1.5pt) node[above left] {$A$};
+\fill (B) circle (1.5pt) node[above right] {$B$};
+\fill (C) circle (1.5pt) node[right] {$C$};
+\fill (D) circle (1.5pt) node[right] {$D$};
+\fill (E) circle (1.5pt) node[below right] {$E$};
+\fill (F) circle (1.5pt) node[below left] {$F$};
+\fill (G) circle (1.5pt) node[left] {$G$};
+\fill (H) circle (1.5pt) node[left] {$H$};
+\fill (J) circle (1.5pt) node[below right] {$J$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$384$}{$576$}{$1152$}{$1680$}{$3456$}
+\end{problem}
+
+\begin{problem-en}
+The regular octagon $ABCDEFGH$ has its center at $J$. Each of the vertices and the center are to be associated with one of the digits $1$ through $9$, with each digit used once, in such a way that the sums of the numbers on the lines $AJE$, $BJF$, $CJG$, and $DJH$ are all equal. In how many ways can this be done?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\coordinate (A) at (1,{2+sqrt(2)});
+\coordinate (B) at ({1+sqrt(2)},{2+sqrt(2)});
+\coordinate (C) at ({2+sqrt(2)},{1+sqrt(2)});
+\coordinate (D) at ({2+sqrt(2)},1);
+\coordinate (E) at ({1+sqrt(2)},0);
+\coordinate (F) at (1,0);
+\coordinate (G) at (0,1);
+\coordinate (H) at (0,{1+sqrt(2)});
+\coordinate (J) at ({1+sqrt(2)/2},{1+sqrt(2)/2});
+\draw (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- (G) -- (H) -- cycle;
+\fill (A) circle (1.5pt) node[above left] {$A$};
+\fill (B) circle (1.5pt) node[above right] {$B$};
+\fill (C) circle (1.5pt) node[right] {$C$};
+\fill (D) circle (1.5pt) node[right] {$D$};
+\fill (E) circle (1.5pt) node[below right] {$E$};
+\fill (F) circle (1.5pt) node[below left] {$F$};
+\fill (G) circle (1.5pt) node[left] {$G$};
+\fill (H) circle (1.5pt) node[left] {$H$};
+\fill (J) circle (1.5pt) node[below right] {$J$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$384$}{$576$}{$1152$}{$1680$}{$3456$}
+\end{problem-en}

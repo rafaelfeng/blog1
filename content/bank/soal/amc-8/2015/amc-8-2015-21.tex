@@ -11,11 +11,43 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2015-cmd8/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2015-cmd8/asli/amc-8-2015-21.txt
 % ---
 \begin{problem}
+Pada gambar yang diberikan segienam $ABCDEF$ adalah sama sudut, $ABJI$ dan $FEHG$ adalah persegi dengan luas berturut-turut $18$ dan $32$, $\triangle JBK$ sama sisi, dan $FE=BC$. Berapakah luas $\triangle KBC$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.38]
+\draw[thick] (-4,{6*sqrt(2)})--(4,{6*sqrt(2)});
+\draw[thick] (-4,{-6*sqrt(2)})--(4,{-6*sqrt(2)});
+\draw[thick] (-8,0)--(-4,{6*sqrt(2)});
+\draw[thick] (-8,0)--(-4,{-6*sqrt(2)});
+\draw[thick] (4,{6*sqrt(2)})--(8,0);
+\draw[thick] (8,0)--(4,{-6*sqrt(2)});
+\draw[thick] (-4,{6*sqrt(2)})--(4,{6*sqrt(2)})--(4,{8+6*sqrt(2)})--(-4,{8+6*sqrt(2)})--cycle;
+\draw[thick] (-8,0)--(-4,{-6*sqrt(2)})--({-4-6*sqrt(2)},{-4-6*sqrt(2)})--({-8-6*sqrt(2)},-4)--cycle;
+\node[above] at (-4,{8+6*sqrt(2)}) {$I$};
+\node[above] at (4,{8+6*sqrt(2)}) {$J$};
+\node[below] at (-4,{6*sqrt(2)}) {$A$};
+\node[below] at (4,{6*sqrt(2)}) {$B$};
+\node[left] at (8,0) {$C$};
+\node[above left] at (4,{-6*sqrt(2)}) {$D$};
+\node[above right] at (-4,{-6*sqrt(2)}) {$E$};
+\node[right] at (-8,0) {$F$};
+\draw[thick] (4,{8+6*sqrt(2)})--(4,{6*sqrt(2)})--({4+4*sqrt(3)},{4+6*sqrt(2)})--cycle;
+\node[right] at ({4+4*sqrt(3)},{4+6*sqrt(2)}) {$K$};
+\draw[thick,dashed] ({4+4*sqrt(3)},{4+6*sqrt(2)})--(8,0);
+\node[below] at ({-4-6*sqrt(2)},{-4-6*sqrt(2)}) {$H$};
+\node[left] at ({-8-6*sqrt(2)},-4) {$G$};
+\node[above] at (-10,-8) {$32$};
+\node[above] at (0,{6*sqrt(2)+2}) {$18$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$6\sqrt{2}$}{$9$}{$12$}{$9\sqrt{2}$}{$32$}
+\end{problem}
+
+\begin{problem-en}
 In the given figure hexagon $ABCDEF$ is equiangular, $ABJI$ and $FEHG$ are squares with areas $18$ and $32$ respectively, $\triangle JBK$ is equilateral and $FE=BC$. What is the area of $\triangle KBC$?
 \begin{center}
 \begin{tikzpicture}[scale=0.4]
@@ -41,4 +73,4 @@ In the given figure hexagon $ABCDEF$ is equiangular, $ABJI$ and $FEHG$ are squar
 \end{tikzpicture}
 \end{center}
 \choices{$6\sqrt{2}$}{$9$}{$12$}{$9\sqrt{2}$}{$32$}
-\end{problem}
+\end{problem-en}

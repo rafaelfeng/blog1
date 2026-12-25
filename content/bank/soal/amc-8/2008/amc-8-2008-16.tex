@@ -1,0 +1,51 @@
+% ---
+% id: amc-8-2008-16
+% status: tinjau
+% sumber:
+%   label: AMC 8 2008/16
+%   kompetisi: AMC 8
+%   tahun: 2008
+%   nomor: '16'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2008_AMC_8_Problems/Problem_16
+%   atribusi: AMC 8 2008
+%   asal: Archive 3.zip (AMC_8_2008.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: D
+% ---
+\begin{problem}
+Sebuah bangun dibuat dengan menggabungkan tujuh kubus satuan, seperti yang ditunjukkan. Berapakah perbandingan volume dalam satuan kubik terhadap luas permukaan dalam satuan persegi?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\foreach \bx/\by in {1.35/0.35,1/-1,0/0,1/0,2/0,1/1,0.65/-0.35} {
+ \begin{scope}[shift={(\bx,\by)}]
+ \filldraw[fill=white,draw=black,thick] (0,1)--(1,1)--(1.35,1.35)--(0.35,1.35)--cycle;
+ \filldraw[fill=white,draw=black,thick] (1,0)--(1,1)--(1.35,1.35)--(1.35,0.35)--cycle;
+ \filldraw[fill=white,draw=black,thick] (0,0) rectangle (1,1);
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$1 : 6$}{$7 : 36$}{$1 : 5$}{$7 : 30$}{$6 : 25$}
+\end{problem}
+
+\begin{problem-en}
+A shape is created by joining seven unit cubes, as shown. What is the ratio of the volume in cubic units to the surface area in square units?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\foreach \bx/\by in {1.35/0.35,1/-1,0/0,1/0,2/0,1/1,0.65/-0.35} {
+ \begin{scope}[shift={(\bx,\by)}]
+ \filldraw[fill=white,draw=black,thick] (0,1)--(1,1)--(1.35,1.35)--(0.35,1.35)--cycle;
+ \filldraw[fill=white,draw=black,thick] (1,0)--(1,1)--(1.35,1.35)--(1.35,0.35)--cycle;
+ \filldraw[fill=white,draw=black,thick] (0,0) rectangle (1,1);
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$1 : 6$}{$7 : 36$}{$1 : 5$}{$7 : 30$}{$6 : 25$}
+\end{problem-en}

@@ -8,20 +8,16 @@
 %   jenjang: SD
 %   peserta: individu
 %   nomor: '2'
-%   negara: International
+%   negara: Internasional
 %   bidang: ge
 %   atribusi: EMIC 2007 SD
 %   asal: masuk/2026-12-24-emic-2007-sd-individu-ghok/EMIC_2007_Individual_Contest.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '8'
-% periksa:
-%   - pilihan
 % asli: content/bank/masuk/2026-12-24-emic-2007-sd-individu-ghok/asli/emic-2007-sd-individu-2.txt
 % ---
 \begin{problem}
-In a right-angled triangle $ACD$, the area of the shaded region is 10 cm$^2$, as shown in the figure below. $AD=5$ cm, $AB=BC$, $DE=EC$. Find the length of $AB$.
+Pada segitiga siku-siku $ACD$, luas daerah yang diarsir adalah 10 cm$^2$, seperti ditunjukkan pada gambar di bawah. $AD=5$ cm, $AB=BC$, $DE=EC$. Tentukan panjang $AB$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.45]
@@ -42,3 +38,26 @@ In a right-angled triangle $ACD$, the area of the shaded region is 10 cm$^2$, as
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In a right-angled triangle $ACD$, the area of the shaded region is 10 cm$^2$, as shown in the figure below. $AD=5$ cm, $AB=BC$, $DE=EC$. Find the length of $AB$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+ \coordinate (C) at (0,0);
+ \coordinate (B) at (8,0);
+ \coordinate (A) at (16,0);
+ \coordinate (D) at (16,5);
+ \coordinate (E) at (8,2.5);
+ \fill[pattern=crosshatch dots] (B) -- (E) -- (D) -- cycle;
+ \draw (C) -- (A) -- (D) -- cycle;
+ \draw (E) -- (B) -- (D);
+ \fill (B) circle (3pt);
+ \node[left] at (C) {$C$};
+ \node[below] at (B) {$B$};
+ \node[right] at (A) {$A$};
+ \node[above right] at (D) {$D$};
+ \node[above left] at (E) {$E$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

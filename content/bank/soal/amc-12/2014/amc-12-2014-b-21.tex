@@ -13,13 +13,11 @@
 %   atribusi: AMC 12 2014 B
 %   asal: masuk/2026-12-25-amc-12-2014-b-rh2x/AMC_12B_2014.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: C
 % asli: content/bank/masuk/2026-12-25-amc-12-2014-b-rh2x/asli/amc-12-2014-b-21.txt
 % ---
 \begin{problem}
-In the figure, $ABCD$ is a square of side length $1$. The rectangles $JKHG$ and $EBCF$ are congruent. What is $BE$?
+Pada gambar, $ABCD$ adalah persegi dengan panjang sisi $1$. Persegi panjang $JKHG$ dan $EBCF$ kongruen. Berapakah $BE$?
 
 \begin{center}
 \begin{tikzpicture}[scale=4]
@@ -41,3 +39,27 @@ In the figure, $ABCD$ is a square of side length $1$. The rectangles $JKHG$ and 
 
 \choices{$\frac{1}{2}(\sqrt{6}-2)$}{$\frac{1}{4}$}{$2-\sqrt{3}$}{$\frac{\sqrt{3}}{6}$}{$1-\frac{\sqrt{2}}{2}$}
 \end{problem}
+
+\begin{problem-en}
+In the figure, $ABCD$ is a square of side length $1$. The rectangles $JKHG$ and $EBCF$ are congruent. What is $BE$?
+
+\begin{center}
+\begin{tikzpicture}[scale=4]
+\draw (1,0) -- (0,0) -- (0,1) -- (1,1) -- cycle;
+\draw ({2-sqrt(3)},{1-sqrt(3)/2}) -- ({2.5-sqrt(3)},1) -- (1,{sqrt(3)/2}) -- (0.5,0) -- cycle;
+\draw ({2-sqrt(3)},1) -- ({2-sqrt(3)},0);
+\node at (1,0) [anchor=north west] {$A$};
+\node at (0,0) [anchor=north east] {$B$};
+\node at (0,1) [anchor=south east] {$C$};
+\node at (1,1) [anchor=south west] {$D$};
+\node at ({2-sqrt(3)},0) [anchor=north] {$E$};
+\node at ({2-sqrt(3)},1) [anchor=south] {$F$};
+\node at (1,{sqrt(3)/2}) [anchor=west] {$G$};
+\node at ({2.5-sqrt(3)},1) [anchor=south] {$H$};
+\node at (0.5,0) [anchor=north] {$J$};
+\node at ({2-sqrt(3)},{1-sqrt(3)/2}) [anchor=east] {$K$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{1}{2}(\sqrt{6}-2)$}{$\frac{1}{4}$}{$2-\sqrt{3}$}{$\frac{\sqrt{3}}{6}$}{$1-\frac{\sqrt{2}}{2}$}
+\end{problem-en}

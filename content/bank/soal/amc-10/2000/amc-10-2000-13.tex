@@ -1,0 +1,47 @@
+% ---
+% id: amc-10-2000-13
+% status: tinjau
+% sumber:
+%   label: AMC 10 2000/13
+%   kompetisi: AMC 10
+%   tahun: 2000
+%   nomor: '13'
+%   negara: Amerika Serikat
+%   bidang: ko
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_10_Problems/Problem_13
+%   atribusi: AMC 10 2000
+%   asal: Archive 3.zip (AMC_10_2000.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Terdapat 5 pasak kuning, 4 pasak merah, 3 pasak hijau, 2 pasak biru, dan 1 pasak oranye yang akan ditempatkan pada papan pasak berbentuk segitiga. Dalam berapa banyak cara pasak-pasak tersebut dapat ditempatkan sehingga tidak ada baris (horizontal) atau kolom (vertikal) yang memuat dua pasak dengan warna sama?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\foreach \x in {0,...,4} {\fill (\x,0) circle (3pt);}
+\foreach \x in {0,...,3} {\fill (\x,1) circle (3pt);}
+\foreach \x in {0,...,2} {\fill (\x,2) circle (3pt);}
+\foreach \x in {0,1} {\fill (\x,3) circle (3pt);}
+\fill (0,4) circle (3pt);
+\end{tikzpicture}
+\end{center}
+
+\choices{$0$}{$1$}{$5!\cdot 4!\cdot 3!\cdot 2!\cdot 1!$}{$\frac{15!}{5!\cdot 4!\cdot 3!\cdot 2!\cdot 1!}$}{$15!$}
+\end{problem}
+
+\begin{problem-en}
+There are 5 yellow pegs, 4 red pegs, 3 green pegs, 2 blue pegs, and 1 orange peg to be placed on a triangular peg board. In how many ways can the pegs be placed so that no (horizontal) row or (vertical) column contains two pegs of the same color?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\foreach \x in {0,...,4} {\fill (\x,0) circle (3pt);}
+\foreach \x in {0,...,3} {\fill (\x,1) circle (3pt);}
+\foreach \x in {0,...,2} {\fill (\x,2) circle (3pt);}
+\foreach \x in {0,1} {\fill (\x,3) circle (3pt);}
+\fill (0,4) circle (3pt);
+\end{tikzpicture}
+\end{center}
+
+\choices{$0$}{$1$}{$5!\cdot 4!\cdot 3!\cdot 2!\cdot 1!$}{$\frac{15!}{5!\cdot 4!\cdot 3!\cdot 2!\cdot 1!}$}{$15!$}
+\end{problem-en}

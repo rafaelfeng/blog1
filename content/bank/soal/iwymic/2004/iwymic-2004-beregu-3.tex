@@ -7,7 +7,7 @@
 %   tahun: 2004
 %   peserta: beregu
 %   nomor: '3'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2004
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2004-beregu-e7a6/gemini-code-1797780516290.txt
@@ -15,6 +15,37 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2004-beregu-e7a6/asli/iwymic-2004-beregu-3.txt
 % ---
 \begin{problem}
+Tempatkan lima gedung dengan tinggi 1, 2, 3, 4, 5 ke dalam setiap baris dan setiap kolom dari kisi (Gambar A), masing-masing satu kali. Bilangan-bilangan pada keempat sisi pada Gambar A di bawah ini adalah jumlah dari banyaknya gedung yang dapat dilihat dari sisi tersebut, dilihat baris per baris atau kolom per kolom. Seseorang dapat melihat sebuah gedung hanya ketika semua gedung di depannya lebih pendek. Sebuah contoh diberikan seperti ditunjukkan pada Gambar B di bawah ini, di mana bilangan 5 diganti dengan 4, dengan syarat-syarat yang serupa.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+ \draw (0,0) grid (5,5);
+ \foreach \c/\r/\t in {1/1/1,5/1/2,3/3/5,1/5/4,5/5/3} { \node at (\c-0.5,5.5-\r) {\t}; }
+ \node at (2.5,5.6) {10};
+ \node at (-0.6,2.5) {12};
+ \node at (5.6,2.5) {11};
+ \node at (2.5,-0.6) {13};
+ \node at (2.5,-1.6) {Figure A};
+ \begin{scope}[shift={(10,0.5)}]
+ \draw (0,0) grid (4,4);
+ \foreach \r/\a/\b/\c/\d in {1/1/3/4/2,2/3/4/2/1,3/2/1/3/4,4/4/2/1/3} {
+ \node at (0.5,4.5-\r) {\a}; \node at (1.5,4.5-\r) {\b}; \node at (2.5,4.5-\r) {\c}; \node at (3.5,4.5-\r) {\d};
+ }
+ \foreach \t [count=\i] in {3,2,1,2} { \node[font=\small] at (\i-0.5,4.4) {\t}; }
+ \foreach \t [count=\i] in {1,2,3,2} { \node[font=\small] at (\i-0.5,-0.4) {\t}; }
+ \foreach \t [count=\i] in {3,2,3,1} { \node[font=\small] at (-0.4,4.5-\i) {\t}; }
+ \foreach \t [count=\i] in {2,3,1,2} { \node[font=\small] at (4.4,4.5-\i) {\t}; }
+ \node at (2,5.1) {8};
+ \node at (2,-1.1) {8};
+ \node at (-1.2,2) {9};
+ \node at (5.2,2) {8};
+ \node at (2,-2.1) {Figure B};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
 Locate five buildings with heights $1$, $2$, $3$, $4$, $5$ into every row and every column of the grid (figure A), once each. The numbers on the four sides in figure A below are the number of buildings that one can see from that side, looking row by row or column by column. One can see a building only when all the buildings in front of it are shorter. An example is given as shown in the figure B below, in which the number $5$ is replaced by $4$, under the similar conditions.
 \begin{center}
 \begin{tikzpicture}[scale=0.58]
@@ -51,4 +82,4 @@ Locate five buildings with heights $1$, $2$, $3$, $4$, $5$ into every row and ev
  \node at (2.0,-1.8) {Figure B};
 \end{tikzpicture}
 \end{center}
-\end{problem}
+\end{problem-en}

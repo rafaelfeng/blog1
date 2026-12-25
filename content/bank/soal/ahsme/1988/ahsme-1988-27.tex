@@ -37,3 +37,26 @@ Pada kasus manakah dari berikut ini luas $ABCD$ merupakan bilangan bulat?
 
 \choices{$AB=3, CD=1$}{$AB=5, CD=2$}{$AB=7, CD=3$}{$AB=9, CD=4$}{$AB=11, CD=5$}
 \end{problem}
+
+\begin{problem-en}
+In the figure, $AB \perp BC, BC \perp CD$, and $BC$ is tangent to the circle with center $O$ and diameter $AD$.
+In which one of the following cases is the area of $ABCD$ an integer?
+
+\begin{center}
+\begin{tikzpicture}[scale=2.5]
+\coordinate (O) at (0,0);
+\coordinate (A) at ({-1/sqrt(2)},{1/sqrt(2)}); \coordinate (B) at ({-1/sqrt(2)},-1);
+\coordinate (C) at ({1/sqrt(2)},-1); \coordinate (D) at ({1/sqrt(2)},{-1/sqrt(2)});
+\draw[line width=0.8pt] (O) circle (1);
+\fill (O) circle (2pt);
+\draw[line width=0.8pt] (A)--(B)--(C)--(D)--(A);
+\node at (A) [above left] {$A$};
+\node at (B) [below left] {$B$};
+\node at (C) [below right] {$C$};
+\node at (D) [below right] {$D$};
+\node at (O) [above] {$O$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$AB=3, CD=1$}{$AB=5, CD=2$}{$AB=7, CD=3$}{$AB=9, CD=4$}{$AB=11, CD=5$}
+\end{problem-en}

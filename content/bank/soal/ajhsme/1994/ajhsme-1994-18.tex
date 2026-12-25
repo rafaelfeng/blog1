@@ -1,0 +1,99 @@
+% ---
+% id: ajhsme-1994-18
+% status: tinjau
+% sumber:
+%   label: AJHSME 1994/18
+%   kompetisi: AJHSME
+%   tahun: 1994
+%   nomor: '18'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1994_AJHSME_Problems/Problem_18
+%   atribusi: AJHSME 1994
+%   asal: Archive 3.zip (AJHSME_1994.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Mike meninggalkan rumah dan mengemudi perlahan ke timur menembus lalu lintas kota. Ketika mencapai jalan raya ia mengemudi ke timur lebih cepat hingga mencapai mal tempat ia berhenti. Ia berbelanja di mal selama satu jam. Mike pulang melalui rute yang sama dengan rute berangkatnya, mengemudi ke barat dengan cepat di sepanjang jalan raya lalu perlahan menembus lalu lintas kota. Setiap grafik menunjukkan jarak dari rumah pada sumbu tegak terhadap waktu yang telah berlalu sejak meninggalkan rumah pada sumbu datar. Grafik manakah yang paling tepat menyatakan perjalanan Mike?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.3]
+\draw (0,9)--(0,0)--(11,0);
+\draw (15,9)--(15,0)--(26,0);
+\draw (30,9)--(30,0)--(41,0);
+\draw (0,-6)--(0,-15)--(11,-15);
+\draw (15,-6)--(15,-15)--(26,-15);
+\draw (0,0)--(3,8)--(7,8)--(10,0);
+\draw plot[domain=15:17,samples=20] (\x,{(\x-15)^2/2});
+\draw (17,2)--(18,8)--(22,8)--(23,2);
+\draw plot[domain=23:25,samples=20] (\x,{(\x-25)^2/2});
+\draw plot[domain=30:40,samples=60] (\x,{(\x-30)^2*(\x-40)^2*8/625});
+\draw (0,-15)--(5,-7)--(10,-15);
+\draw plot[domain=15:20,samples=30] (\x,{(\x-15)^2*8/25-15});
+\draw plot[domain=20:25,samples=30] (\x,{(\x-25)^2*8/25-15});
+\foreach \x in {-1,14,29} {
+ \node[above] at (\x,8) {d}; \node[above] at (\x,7) {i}; \node[above] at (\x,6) {s}; \node[above] at (\x,5) {t};
+ \node[above] at (\x,4) {a}; \node[above] at (\x,3) {n}; \node[above] at (\x,2) {c}; \node[above] at (\x,1) {e};
+}
+\foreach \x in {-1,14} {
+ \node[above] at (\x,-7) {d}; \node[above] at (\x,-8) {i}; \node[above] at (\x,-9) {s}; \node[above] at (\x,-10) {t};
+ \node[above] at (\x,-11) {a}; \node[above] at (\x,-12) {n}; \node[above] at (\x,-13) {c}; \node[above] at (\x,-14) {e};
+}
+\node[below] at (8,0) {time};
+\node[below] at (23,0) {time};
+\node[below] at (38,0) {time};
+\node[below] at (8,-15) {time};
+\node[below] at (23,-15) {time};
+\node[above] at (5,9) {(A)};
+\node[above] at (20,9) {(B)};
+\node[above] at (35,9) {(C)};
+\node[above] at (5,-6) {(D)};
+\node[above] at (20,-6) {(E)};
+\end{tikzpicture}
+\end{center}
+
+\choices{Gambar (A)}{Gambar (B)}{Gambar (C)}{Gambar (D)}{Gambar (E)}
+\end{problem}
+
+\begin{problem-en}
+Mike leaves home and drives slowly east through city traffic. When he reaches the highway he drives east more rapidly until he reaches the shopping mall where he stops. He shops at the mall for an hour. Mike returns home by the same route as he came, driving west rapidly along the highway and then slowly through city traffic. Each graph shows the distance from home on the vertical axis versus the time elapsed since leaving home on the horizontal axis. Which graph is the best representation of Mike's trip?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.3]
+\draw (0,9)--(0,0)--(11,0);
+\draw (15,9)--(15,0)--(26,0);
+\draw (30,9)--(30,0)--(41,0);
+\draw (0,-6)--(0,-15)--(11,-15);
+\draw (15,-6)--(15,-15)--(26,-15);
+\draw (0,0)--(3,8)--(7,8)--(10,0);
+\draw plot[domain=15:17,samples=20] (\x,{(\x-15)^2/2});
+\draw (17,2)--(18,8)--(22,8)--(23,2);
+\draw plot[domain=23:25,samples=20] (\x,{(\x-25)^2/2});
+\draw plot[domain=30:40,samples=60] (\x,{(\x-30)^2*(\x-40)^2*8/625});
+\draw (0,-15)--(5,-7)--(10,-15);
+\draw plot[domain=15:20,samples=30] (\x,{(\x-15)^2*8/25-15});
+\draw plot[domain=20:25,samples=30] (\x,{(\x-25)^2*8/25-15});
+\foreach \x in {-1,14,29} {
+ \node[above] at (\x,8) {d}; \node[above] at (\x,7) {i}; \node[above] at (\x,6) {s}; \node[above] at (\x,5) {t};
+ \node[above] at (\x,4) {a}; \node[above] at (\x,3) {n}; \node[above] at (\x,2) {c}; \node[above] at (\x,1) {e};
+}
+\foreach \x in {-1,14} {
+ \node[above] at (\x,-7) {d}; \node[above] at (\x,-8) {i}; \node[above] at (\x,-9) {s}; \node[above] at (\x,-10) {t};
+ \node[above] at (\x,-11) {a}; \node[above] at (\x,-12) {n}; \node[above] at (\x,-13) {c}; \node[above] at (\x,-14) {e};
+}
+\node[below] at (8,0) {time};
+\node[below] at (23,0) {time};
+\node[below] at (38,0) {time};
+\node[below] at (8,-15) {time};
+\node[below] at (23,-15) {time};
+\node[above] at (5,9) {(A)};
+\node[above] at (20,9) {(B)};
+\node[above] at (35,9) {(C)};
+\node[above] at (5,-6) {(D)};
+\node[above] at (20,-6) {(E)};
+\end{tikzpicture}
+\end{center}
+
+\choices{Figure (A)}{Figure (B)}{Figure (C)}{Figure (D)}{Figure (E)}
+\end{problem-en}

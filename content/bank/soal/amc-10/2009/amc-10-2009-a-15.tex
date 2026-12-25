@@ -1,0 +1,102 @@
+% ---
+% id: amc-10-2009-a-15
+% status: tinjau
+% sumber:
+%   label: AMC 10 2009 A/15
+%   kompetisi: AMC 10
+%   tahun: 2009
+%   babak: A
+%   nomor: '15'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2009_AMC_10A_Problems/Problem_15
+%   atribusi: AMC 10 2009 A
+%   asal: Archive 3.zip (AMC_10A_2009.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: E
+% ---
+\begin{problem}
+Gambar-gambar $F_1$, $F_2$, $F_3$, dan $F_4$ yang ditunjukkan adalah yang pertama dalam barisan gambar. Untuk $n\ge3$, $F_n$ dibuat dari $F_{n-1}$ dengan mengelilinginya dengan persegi dan menempatkan satu wajik lebih banyak pada setiap sisi persegi baru daripada yang dimiliki $F_{n-1}$ pada setiap sisi persegi luarnya. Sebagai contoh, gambar $F_3$ memiliki $13$ wajik. Berapa banyak wajik pada gambar $F_{20}$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\fill (-0.18,0) -- (0,0.18) -- (0.18,0) -- (0,-0.18) -- cycle;
+\node at (0,-4) {$F_1$};
+\begin{scope}[shift={(5,0)}]
+\draw[line width=0.8pt] (-1,-1) rectangle (1,1);
+\draw[line width=0.8pt] (-1,-1) -- (1,1);
+\draw[line width=0.8pt] (-1,1) -- (1,-1);
+\foreach \x/\y in {0/0,-1/-1,-1/1,1/-1,1/1} {
+\fill (\x-0.18,\y) -- (\x,\y+0.18) -- (\x+0.18,\y) -- (\x,\y-0.18) -- cycle;
+}
+\end{scope}
+\node at (5,-4) {$F_2$};
+\begin{scope}[shift={(12,0)}]
+\draw[line width=0.8pt] (-1,-1) rectangle (1,1);
+\draw[line width=0.8pt] (-2,-2) rectangle (2,2);
+\draw[line width=0.8pt] (-2,-2) -- (2,2);
+\draw[line width=0.8pt] (-2,2) -- (2,-2);
+\foreach \x/\y in {0/0,-1/-1,-1/1,1/-1,1/1,-2/-2,-2/0,-2/2,0/2,2/2,2/0,2/-2,0/-2} {
+\fill (\x-0.18,\y) -- (\x,\y+0.18) -- (\x+0.18,\y) -- (\x,\y-0.18) -- cycle;
+}
+\end{scope}
+\node at (12,-4) {$F_3$};
+\begin{scope}[shift={(21,0)}]
+\draw[line width=0.8pt] (-1,-1) rectangle (1,1);
+\draw[line width=0.8pt] (-2,-2) rectangle (2,2);
+\draw[line width=0.8pt] (-3,-3) rectangle (3,3);
+\draw[line width=0.8pt] (-3,-3) -- (3,3);
+\draw[line width=0.8pt] (-3,3) -- (3,-3);
+\foreach \x/\y in {0/0,-1/-1,-1/1,1/-1,1/1,-2/-2,-2/0,-2/2,0/2,2/2,2/0,2/-2,0/-2,-3/-3,-3/-1,-3/1,-3/3,-1/3,1/3,3/3,3/1,3/-1,3/-3,1/-3,-1/-3} {
+\fill (\x-0.18,\y) -- (\x,\y+0.18) -- (\x+0.18,\y) -- (\x,\y-0.18) -- cycle;
+}
+\end{scope}
+\node at (21,-4) {$F_4$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$401$}{$485$}{$585$}{$626$}{$761$}
+\end{problem}
+
+\begin{problem-en}
+The figures $F_1$, $F_2$, $F_3$, and $F_4$ shown are the first in a sequence of figures. For $n\ge3$, $F_n$ is constructed from $F_{n-1}$ by surrounding it with a square and placing one more diamond on each side of the new square than $F_{n-1}$ had on each side of its outside square. For example, figure $F_3$ has $13$ diamonds. How many diamonds are there in figure $F_{20}$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\fill (-0.18,0) -- (0,0.18) -- (0.18,0) -- (0,-0.18) -- cycle;
+\node at (0,-4) {$F_1$};
+\begin{scope}[shift={(5,0)}]
+\draw[line width=0.8pt] (-1,-1) rectangle (1,1);
+\draw[line width=0.8pt] (-1,-1) -- (1,1);
+\draw[line width=0.8pt] (-1,1) -- (1,-1);
+\foreach \x/\y in {0/0,-1/-1,-1/1,1/-1,1/1} {
+\fill (\x-0.18,\y) -- (\x,\y+0.18) -- (\x+0.18,\y) -- (\x,\y-0.18) -- cycle;
+}
+\end{scope}
+\node at (5,-4) {$F_2$};
+\begin{scope}[shift={(12,0)}]
+\draw[line width=0.8pt] (-1,-1) rectangle (1,1);
+\draw[line width=0.8pt] (-2,-2) rectangle (2,2);
+\draw[line width=0.8pt] (-2,-2) -- (2,2);
+\draw[line width=0.8pt] (-2,2) -- (2,-2);
+\foreach \x/\y in {0/0,-1/-1,-1/1,1/-1,1/1,-2/-2,-2/0,-2/2,0/2,2/2,2/0,2/-2,0/-2} {
+\fill (\x-0.18,\y) -- (\x,\y+0.18) -- (\x+0.18,\y) -- (\x,\y-0.18) -- cycle;
+}
+\end{scope}
+\node at (12,-4) {$F_3$};
+\begin{scope}[shift={(21,0)}]
+\draw[line width=0.8pt] (-1,-1) rectangle (1,1);
+\draw[line width=0.8pt] (-2,-2) rectangle (2,2);
+\draw[line width=0.8pt] (-3,-3) rectangle (3,3);
+\draw[line width=0.8pt] (-3,-3) -- (3,3);
+\draw[line width=0.8pt] (-3,3) -- (3,-3);
+\foreach \x/\y in {0/0,-1/-1,-1/1,1/-1,1/1,-2/-2,-2/0,-2/2,0/2,2/2,2/0,2/-2,0/-2,-3/-3,-3/-1,-3/1,-3/3,-1/3,1/3,3/3,3/1,3/-1,3/-3,1/-3,-1/-3} {
+\fill (\x-0.18,\y) -- (\x,\y+0.18) -- (\x+0.18,\y) -- (\x,\y-0.18) -- cycle;
+}
+\end{scope}
+\node at (21,-4) {$F_4$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$401$}{$485$}{$585$}{$626$}{$761$}
+\end{problem-en}

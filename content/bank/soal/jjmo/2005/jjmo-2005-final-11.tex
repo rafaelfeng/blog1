@@ -1,0 +1,32 @@
+% ---
+% id: jjmo-2005-final-11
+% status: tinjau
+% sumber:
+%   label: JJMO 2005 Final/11
+%   kompetisi: JJMO
+%   tahun: 2005
+%   babak: Final
+%   nomor: '11'
+%   negara: Jepang
+%   bidang: ko
+%   atribusi: JJMO 2005 Final
+%   asal: Archive 3.zip ([JJMO]_[Final]_[2005].txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: '[Answer]'
+% ---
+\begin{problem}
+Isilah bilangan-bilangan pada bagian yang kosong dari A sampai H.
+Soal: Tentukan $N$ minimum yang memenuhi berikut.
+Jika $N$ bilangan bulat berbeda dipilih dari $0$ sampai $999$, pasti akan ada dua bilangan di antaranya yang dapat dikurangkan tanpa meminjam.
+Penyelesaian: Berikut ini, bilangan $3$ digit merujuk pada susunan tiga angka dari $0$ sampai $9$. Jika kita menambahkan $0$ di depan pada bilangan dari $0$ sampai $99$, semua bilangan bulat dari $0$ sampai $999$ dapat dipandang sebagai bilangan $3$ digit. Sebagai contoh, $87$ dipandang sebagai bilangan $3$ digit $087$.
+Ada A bilangan $3$ digit di mana jumlah setiap digitnya adalah $13$. Untuk bilangan $A$ semacam itu, tepat satu dari berikut ini berlaku.
+(1) Angka satuan dari $A$ adalah B atau kurang, dan angka puluhannya adalah C atau lebih.
+(2) Angka puluhan dari $A$ adalah B atau kurang, dan angka ratusannya adalah C atau lebih.
+(3) Angka ratusan dari $A$ adalah B atau kurang, dan angka satuannya adalah C atau lebih.
+Pada kasus (1), bilangan $3$ digit yang muncul selama salah satu dari prosedur berikut dikatakan ``didominasi'' oleh $A$.
+• Tambahkan angka ratusan dari $A$ dengan $1$ berulang kali sampai jumlah angka ratusan dan angka satuannya menjadi $9$, kemudian tambahkan angka satuannya dengan $1$ berulang kali sampai menjadi $9$.
+• Kurangkan angka ratusan dari $A$ dengan $1$ berulang kali sampai jumlah angka puluhan dan angka ratusannya menjadi $9$ (namun, jika jumlah angka puluhan dan angka ratusan dari $A$ semula sudah $9$, operasi ini dilewati). Kemudian, kurangkan angka puluhannya dengan $1$ berulang kali sampai menjadi $0$.
+Demikian pula, pada kasus (2), prosedurnya diperoleh dengan mengganti ``satuan'' dengan ``puluhan'', ``puluhan'' dengan ``ratusan'', dan ``ratusan'' dengan ``satuan'' pada prosedur (1). Pada kasus (3), prosedurnya diperoleh dengan mengganti ``satuan'' dengan ``ratusan'', ``puluhan'' dengan ``satuan'', dan ``ratusan'' dengan ``puluhan''.
+Sebagai contoh, $439$ didominasi oleh D, dan $143$ didominasi oleh tiga bilangan E, F, dan G. Dengan berpikir serupa, dapat dilihat bahwa setiap bilangan $3$ digit didominasi oleh suatu bilangan yang jumlah digitnya $13$.
+Dua bilangan yang didominasi oleh bilangan yang sama dapat dikurangkan tanpa meminjam. Di sisi lain, mengurangkan dua bilangan berbeda yang jumlah digit keduanya $13$ pasti memerlukan peminjaman. Oleh karena itu, nilai minimum yang dicari adalah H.
+\end{problem}

@@ -1,0 +1,59 @@
+% ---
+% id: amc-8-2001-11
+% status: tinjau
+% sumber:
+%   label: AMC 8 2001/11
+%   kompetisi: AMC 8
+%   tahun: 2001
+%   nomor: '11'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_8_Problems/Problem_11
+%   atribusi: AMC 8 2001
+%   asal: Archive 3.zip (AMC_8_2001.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Titik $A$, $B$, $C$, dan $D$ memiliki koordinat berikut: $A(3,2)$, $B(3,-2)$, $C(-3,-2)$, dan $D(-3, 0)$. Luas segiempat $ABCD$ adalah
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\foreach \i in {-4,...,4} {
+\foreach \j in {-4,...,4} {
+\fill (\i,\j) circle (2pt);
+}
+}
+\draw[thick] (0,-4)--(0,4);
+\draw[thick] (-4,0)--(4,0);
+\foreach \i in {-4,...,4} {
+\draw[thin] (\i,{-1/3})--(\i,{1/3});
+\draw[thin] ({-1/3},\i)--({1/3},\i);
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$12$}{$15$}{$18$}{$21$}{$24$}
+\end{problem}
+
+\begin{problem-en}
+Points $A$, $B$, $C$ and $D$ have these coordinates: $A(3,2)$, $B(3,-2)$, $C(-3,-2)$ and $D(-3, 0)$. The area of quadrilateral $ABCD$ is
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\foreach \i in {-4,...,4} {
+\foreach \j in {-4,...,4} {
+\fill (\i,\j) circle (2pt);
+}
+}
+\draw[thick] (0,-4)--(0,4);
+\draw[thick] (-4,0)--(4,0);
+\foreach \i in {-4,...,4} {
+\draw[thin] (\i,{-1/3})--(\i,{1/3});
+\draw[thin] ({-1/3},\i)--({1/3},\i);
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$12$}{$15$}{$18$}{$21$}{$24$}
+\end{problem-en}

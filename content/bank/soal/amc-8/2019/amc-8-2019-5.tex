@@ -11,11 +11,75 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2019-d0so/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2019-d0so/asli/amc-8-2019-5.txt
 % ---
 \begin{problem}
+Seekor kura-kura menantang seekor kelinci untuk berlomba. Kelinci dengan antusias setuju dan cepat berlari ke depan, meninggalkan kura-kura yang bergerak lambat di belakang, karena yakin akan menang, kelinci berhenti untuk tidur siang. Sementara itu, kura-kura berjalan dengan langkah lambat dan tetap selama seluruh perlombaan. Kelinci terbangun dan berlari ke garis finis, hanya untuk mendapati kura-kura sudah ada di sana. Manakah dari grafik berikut yang cocok dengan gambaran perlombaan tersebut, yang menunjukkan jarak $d$ yang ditempuh kedua hewan terhadap waktu $t$ dari awal hingga akhir?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.32,line width=0.8pt]
+\begin{scope}[shift={(0,0)}]
+\draw[thin,gray] (0,0) grid (10,5);
+\draw[->] (0,0) -- (10.5,0);
+\draw[->] (0,0) -- (0,5.5);
+\draw[line width=1.2pt] (0,0) -- (1.5,2.5) -- (7.5,2.5) -- (9,5);
+\draw[line width=1.2pt] (0,0) -- (10,5);
+\node[font=\scriptsize,anchor=north] at (5,-0.3) {time};
+\node[font=\scriptsize,rotate=90,anchor=south] at (-0.9,2.5) {distance};
+\node at (5,6.3) {$\textbf{(A)}$};
+\end{scope}
+\begin{scope}[shift={(12,0)}]
+\draw[thin,gray] (0,0) grid (10,5);
+\draw[->] (0,0) -- (10.5,0);
+\draw[->] (0,0) -- (0,5.5);
+\draw[line width=1.2pt] (0,0) -- (2.5,2.5) -- (7.5,2.5) -- (10,5);
+\draw[line width=1.2pt] (0,0) -- (9,5);
+\node[font=\scriptsize,anchor=north] at (5,-0.3) {time};
+\node[font=\scriptsize,rotate=90,anchor=south] at (-0.9,2.5) {distance};
+\node at (5,6.3) {$\textbf{(B)}$};
+\end{scope}
+\begin{scope}[shift={(24,0)}]
+\draw[thin,gray] (0,0) grid (10,5);
+\draw[->] (0,0) -- (10.5,0);
+\draw[->] (0,0) -- (0,5.5);
+\draw[line width=1.2pt] (0,0) -- (2.5,2.5) -- (7,2) -- (10,5);
+\draw[line width=1.2pt] (0,0) -- (9,5);
+\node[font=\scriptsize,anchor=north] at (5,-0.3) {time};
+\node[font=\scriptsize,rotate=90,anchor=south] at (-0.9,2.5) {distance};
+\node at (5,6.3) {$\textbf{(C)}$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.42,line width=0.8pt]
+\begin{scope}[shift={(0,0)}]
+\draw[thin,gray] (0,0) grid (10,5);
+\draw[->] (0,0) -- (10.5,0);
+\draw[->] (0,0) -- (0,5.5);
+\draw[line width=1.2pt] (0,0) -- (2.5,2.5) -- (6.5,2.5) -- (9,5);
+\draw[line width=1.2pt] (0,0) -- (7.5,2) -- (10,5);
+\node[font=\scriptsize,anchor=north] at (5,-0.3) {time};
+\node[font=\scriptsize,rotate=90,anchor=south] at (-0.9,2.5) {distance};
+\node at (5,6.3) {$\textbf{(D)}$};
+\end{scope}
+\begin{scope}[shift={(12,0)}]
+\draw[thin,gray] (0,0) grid (10,5);
+\draw[->] (0,0) -- (10.5,0);
+\draw[->] (0,0) -- (0,5.5);
+\draw[line width=1.2pt] (0,0) -- (2.5,2) -- (7.5,3) -- (10,5);
+\draw[line width=1.2pt] (0,0) -- (9,5);
+\node[font=\scriptsize,anchor=north] at (5,-0.3) {time};
+\node[font=\scriptsize,rotate=90,anchor=south] at (-0.9,2.5) {distance};
+\node at (5,6.3) {$\textbf{(E)}$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\choices{Gambar (A)}{Gambar (B)}{Gambar (C)}{Gambar (D)}{Gambar (E)}
+\end{problem}
+
+\begin{problem-en}
 A tortoise challenges a hare to a race. The hare eagerly agrees and quickly runs ahead, leaving the slow-moving tortoise behind. Confident that he will win, the hare stops to take a nap. Meanwhile, the tortoise walks at a slow steady pace for the entire race. The hare awakes and runs to the finish line, only to find the tortoise already there. Which of the following graphs matches the description of the race, showing the distance $d$ traveled by the two animals over time $t$ from start to finish?
 \begin{center}
 \begin{tikzpicture}[scale=0.5]
@@ -48,5 +112,4 @@ A tortoise challenges a hare to a race. The hare eagerly agrees and quickly runs
 \end{scope}
 \end{tikzpicture}
 \end{center}
-
-\end{problem}
+\end{problem-en}

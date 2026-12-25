@@ -7,7 +7,7 @@
 %   tahun: 2026
 %   peserta: beregu
 %   nomor: '7'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2026
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2026-beregu-rakx/tempel.tex
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2026-beregu-rakx/asli/iwymic-2026-beregu-7.txt
 % ---
 \begin{problem}
-As shown in the diagram below, $A$, $B$, $C$, $D$ and $E$ are the centres of five circles, each with radius $1\text{ cm}$ such that $\angle ABC = 90^\circ$, $\angle BAC = 60^\circ$ and $BC \parallel DE$. Furthermore, the pairs of circles centered at $(A, D)$, $(B, D)$, $(D, E)$ and $(E, C)$ are externally tangent to each other and no other pair of circles have any intersections. Suppose the maximum possible distance between two points chosen on any of these five circles can be expressed as $a + \sqrt{b} + \sqrt{c}\text{ cm}$, where $a$, $b$ and $c$ are positive integers and $b < c$. What is the value of $a + 10b + 100c$?
+Seperti ditunjukkan pada gambar di bawah ini, $A$, $B$, $C$, $D$, dan $E$ adalah pusat dari lima lingkaran, masing-masing berjari-jari $1\text{ cm}$ sehingga $\angle ABC=90^\circ$, $\angle BAC=60^\circ$, dan $BC\parallel DE$. Selain itu, pasangan-pasangan lingkaran yang berpusat di $(A,D)$, $(B,D)$, $(D,E)$, dan $(E,C)$ saling bersinggungan di luar satu sama lain dan tidak ada pasangan lingkaran lain yang berpotongan. Misalkan jarak maksimum yang mungkin antara dua titik yang dipilih pada sebarang lingkaran dari kelima lingkaran tersebut dapat dinyatakan sebagai $a+\sqrt{b}+\sqrt{c}\text{ cm}$, di mana $a$, $b$, dan $c$ adalah bilangan asli dan $b<c$. Berapakah nilai dari $a+10b+100c$?
+
 \begin{center}
 \begin{tikzpicture}[scale=0.85]
  \coordinate (B) at (0,0);
@@ -30,3 +31,20 @@ As shown in the diagram below, $A$, $B$, $C$, $D$ and $E$ are the centres of fiv
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+As shown in the diagram below, $A$, $B$, $C$, $D$ and $E$ are the centres of five circles, each with radius $1\text{ cm}$ such that $\angle ABC = 90^\circ$, $\angle BAC = 60^\circ$ and $BC \parallel DE$. Furthermore, the pairs of circles centered at $(A, D)$, $(B, D)$, $(D, E)$ and $(E, C)$ are externally tangent to each other and no other pair of circles have any intersections. Suppose the maximum possible distance between two points chosen on any of these five circles can be expressed as $a + \sqrt{b} + \sqrt{c}\text{ cm}$, where $a$, $b$ and $c$ are positive integers and $b < c$. What is the value of $a + 10b + 100c$?
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+ \coordinate (B) at (0,0);
+ \coordinate (A) at (0,2.8025);
+ \coordinate (D) at (1.4270,1.4012);
+ \coordinate (E) at (3.4270,1.4012);
+ \coordinate (C) at (4.8540,0);
+ \foreach \p in {A,B,C,D,E} \draw[thick] (\p) circle (1);
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (A) -- (D) -- (B) (D) -- (E) -- (C);
+ \foreach \p/\a in {A/above, B/below, C/below right, D/above, E/above} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

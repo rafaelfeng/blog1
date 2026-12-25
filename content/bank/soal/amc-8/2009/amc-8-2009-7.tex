@@ -11,11 +11,39 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-22-amc-8-2009-thih/tempel.tex
 %   ditambahkan: '2026-12-22'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-22-amc-8-2009-thih/asli/amc-8-2009-7.txt
 % ---
 \begin{problem}
+Petak segitiga ACD terletak di antara Jalan Aspen, Jalan Brown, dan sebuah rel kereta api. Main Street membentang ke timur dan barat, sedangkan rel kereta api membentang ke utara dan selatan. Bilangan-bilangan pada diagram menyatakan jarak dalam mil. Lebar rel kereta api dapat diabaikan. Berapa mil persegi luas petak tanah ACD?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\fill[gray!50] (-6,0)--(0,6)--(0,12)--cycle;
+\draw[thick] (-8.828,0)--(2.828,0);
+\draw[thick] (2,8)--(-8,-2);
+\draw[thick] (1.264,14.529)--(-7.264,-2.529);
+\draw[thick] (0,-1)--(0,15);
+\draw[thick] (0.3333,-1)--(0.3333,15);
+\foreach \i in {1,...,14} {
+ \draw[thick] (-0.1,\i)--(0.4333,\i);
+}
+\node[below right] at (-6,0) {$A$};
+\node[below right] at (0,0) {$B$};
+\node[below right] at (0,6) {$C$};
+\node[below right] at (0,12) {$D$};
+\node[right] at (0.3333,3) {$3$};
+\node[right] at (0.3333,9) {$3$};
+\node[below] at (-3,0) {$3$};
+\node[above] at (-3,0) {Main};
+\node[rotate=45,below right] at (-3,3) {Aspen};
+\node[rotate=63.4349,above left] at (-3,6) {Brown};
+\end{tikzpicture}
+\end{center}
+
+\choices{$2$}{$3$}{$4.5$}{$6$}{$9$}
+\end{problem}
+
+\begin{problem-en}
 The triangular plot of $ACD$ lies between Aspen Road, Brown Road and a railroad. Main Street runs east and west, and the railroad runs north and south. The numbers in the diagram indicate distances in miles. The width of the railroad track can be ignored. How many square miles are in the plot of land $ACD$?
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -43,4 +71,4 @@ The triangular plot of $ACD$ lies between Aspen Road, Brown Road and a railroad.
 \end{tikzpicture}
 \end{center}
 \choices{$2$}{$3$}{$4.5$}{$6$}{$9$}
-\end{problem}
+\end{problem-en}

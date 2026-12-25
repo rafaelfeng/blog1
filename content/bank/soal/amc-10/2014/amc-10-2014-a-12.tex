@@ -1,0 +1,48 @@
+% ---
+% id: amc-10-2014-a-12
+% status: tinjau
+% sumber:
+%   label: AMC 10 2014 A/12
+%   kompetisi: AMC 10
+%   tahun: 2014
+%   babak: A
+%   nomor: '12'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2014_AMC_10A_Problems/Problem_12
+%   atribusi: AMC 10 2014 A
+%   asal: Archive 3.zip (AMC_10A_2014.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Sebuah segienam beraturan memiliki panjang sisi 6. Busur-busur yang kongruen dengan jari-jari 3 digambar dengan pusat di setiap titik sudutnya, sehingga terbentuk juring-juring lingkaran seperti ditunjukkan. Daerah di dalam segienam tetapi di luar juring-juring tersebut diarsir seperti ditunjukkan. Berapakah luas daerah yang diarsir?
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\fill[gray!30] (0:2) -- (60:2) -- (120:2) -- (180:2) -- (240:2) -- (300:2) -- cycle;
+\foreach \i in {0,...,5} {
+\filldraw[fill=white, draw=black] ({2*cos(60*\i)},{2*sin(60*\i)}) -- ({2*cos(60*\i)+cos(120+60*\i)},{2*sin(60*\i)+sin(120+60*\i)}) arc ({120+60*\i}:{240+60*\i}:1) -- cycle;
+}
+\draw[thick] (0:2) -- (60:2) -- (120:2) -- (180:2) -- (240:2) -- (300:2) -- cycle;
+\end{tikzpicture}
+\end{center}
+
+\choices{$27\sqrt{3}-9\pi$}{$27\sqrt{3}-6\pi$}{$54\sqrt{3}-18\pi$}{$54\sqrt{3}-12\pi$}{$108\sqrt{3}-9\pi$}
+\end{problem}
+
+\begin{problem-en}
+A regular hexagon has side length 6. Congruent arcs with radius 3 are drawn with the center at each of the vertices, creating circular sectors as shown. The region inside the hexagon but outside the sectors is shaded as shown. What is the area of the shaded region?
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\fill[gray!30] (0:2) -- (60:2) -- (120:2) -- (180:2) -- (240:2) -- (300:2) -- cycle;
+\foreach \i in {0,...,5} {
+\filldraw[fill=white, draw=black] ({2*cos(60*\i)},{2*sin(60*\i)}) -- ({2*cos(60*\i)+cos(120+60*\i)},{2*sin(60*\i)+sin(120+60*\i)}) arc ({120+60*\i}:{240+60*\i}:1) -- cycle;
+}
+\draw[thick] (0:2) -- (60:2) -- (120:2) -- (180:2) -- (240:2) -- (300:2) -- cycle;
+\end{tikzpicture}
+\end{center}
+
+\choices{$27\sqrt{3}-9\pi$}{$27\sqrt{3}-6\pi$}{$54\sqrt{3}-18\pi$}{$54\sqrt{3}-12\pi$}{$108\sqrt{3}-9\pi$}
+\end{problem-en}

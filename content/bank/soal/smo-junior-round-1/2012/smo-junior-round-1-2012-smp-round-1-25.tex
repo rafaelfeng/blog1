@@ -13,15 +13,11 @@
 %   atribusi: SMO Junior Round 1 2012 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2012-smp-round-1-ew1f/SMO_2012_Junior_Section_(First_Round).txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '108'
-% periksa:
-%   - pilihan
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2012-smp-round-1-ew1f/asli/smo-junior-round-1-2012-smp-round-1-25.txt
 % ---
 \begin{problem}
-In the diagram below, $D$ and $E$ lie on the side $AB$, and $F$ lies on the side $AC$ such that $DA = DF = DE$, $BE = EF$ and $BF = BC$. It is given that $\angle ABC = 2\angle ACB$. Find $x$, where $\angle BFD = x^{\circ}$.
+Pada diagram di bawah, $D$ dan $E$ terletak pada sisi $AB$, dan $F$ terletak pada sisi $AC$ sedemikian sehingga $DA = DF = DE$, $BE = EF$ dan $BF = BC$. Diketahui $\angle ABC = 2\angle ACB$. Tentukan $x$, dengan $\angle BFD = x^{\circ}$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -45,3 +41,29 @@ In the diagram below, $D$ and $E$ lie on the side $AB$, and $F$ lies on the side
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In the diagram below, $D$ and $E$ lie on the side $AB$, and $F$ lies on the side $AC$ such that $DA = DF = DE$, $BE = EF$ and $BF = BC$. It is given that $\angle ABC = 2\angle ACB$. Find $x$, where $\angle BFD = x^{\circ}$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (C) at (0,0);
+\coordinate (A) at (7,0);
+\coordinate (B) at (2,4);
+\coordinate (F) at (3,0);
+\coordinate (E) at (3.75,2.6);
+\coordinate (D) at (5.25,1.4);
+\draw[thick] (C) -- (A) -- (B) -- cycle;
+\draw[thick] (B) -- (F);
+\draw[thick] (E) -- (F);
+\draw[thick] (D) -- (F);
+\draw (F) ++(32:0.55) arc (32:104:0.55);
+\node[below left] at (C) {$C$};
+\node[below right] at (A) {$A$};
+\node[above] at (B) {$B$};
+\node[below] at (F) {$F$};
+\node[above right] at (E) {$E$};
+\node[right] at (D) {$D$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

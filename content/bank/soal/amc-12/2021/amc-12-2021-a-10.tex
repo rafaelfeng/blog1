@@ -13,15 +13,71 @@
 %   atribusi: AMC 12 2021 A
 %   asal: masuk/2026-12-25-amc-12-2021-a-5n5d/AMC_12A_2021.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: E
-% periksa:
-%   - gambar
 % asli: content/bank/masuk/2026-12-25-amc-12-2021-a-5n5d/asli/amc-12-2021-a-10.txt
 % ---
 \begin{problem}
-Two right circular cones with vertices facing down as shown in the figure below contain the same amount of liquid. The radii of the tops of the liquid surfaces are $3$ cm and $6$ cm. Into each cone is dropped a spherical marble of radius $1$ cm, which sinks to the bottom and is completely submerged without spilling any liquid. What is the ratio of the rise of the liquid level in the narrow cone to the rise of the liquid level in the wide cone?
+Dua kerucut tegak dengan titik puncak menghadap ke bawah seperti yang ditunjukkan pada gambar di bawah memuat cairan sama banyak. Jari-jari dari permukaan atas cairan berturut-turut adalah $3$ cm dan $6$ cm. Ke dalam masing-masing kerucut dijatuhkan sebuah kelereng bola berjari-jari $1$ cm, yang tenggelam ke dasar dan terendam seluruhnya tanpa menumpahkan cairan. Berapakah rasio kenaikan tinggi cairan pada kerucut sempit terhadap kenaikan tinggi cairan pada kerucut lebar?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5, line width=0.8pt]
+\draw (0,0) ellipse (2.015 and 0.8);
+\fill[gray!20] (0,7.5) ellipse (2.325 and 0.9);
+\fill[gray!20] (0,0) -- (2.325,7.5) -- (-2.325,7.5) -- cycle;
+\draw (-3.1,10) -- (0,0) -- (3.1,10);
+\draw (0,10) ellipse (3.1 and 0.9);
+\draw[dashed] (2.325,7.5) arc (0:180:2.325 and 0.9);
+\draw (-2.325,7.5) arc (180:360:2.325 and 0.9);
+\draw[<->] (-2.325,7.5) -- (0,7.5);
+\draw[dashed] (0,0) -- (0,12);
+\draw (0,0) -- (2.015,0);
+\node at (-0.9,7.5) [anchor=south] {$3$};
+\draw (14,0) ellipse (3 and 0.8);
+\fill[gray!20] (14,4.59) ellipse (3.6 and 1);
+\fill[gray!20] (14,0) -- (17.57,4.41) -- (10.43,4.41) -- cycle;
+\draw (19.95,7.35) -- (14,0) -- (8.05,7.35);
+\draw (14,7.5) ellipse (6 and 1);
+\draw[dashed] (17.6,4.59) arc (0:180:3.6 and 1);
+\draw (10.4,4.59) arc (180:360:3.6 and 1);
+\draw[<->] (10.43,4.41) -- (14,4.41);
+\draw[dashed] (14,0) -- (14,10);
+\draw (14,0) -- (17,0);
+\node at (12.5,4.44) [anchor=south] {$6$};
+\end{tikzpicture}
+\end{center}
 
 \choices{$1:1$}{$47:43$}{$2:1$}{$40:13$}{$4:1$}
 \end{problem}
+
+\begin{problem-en}
+Two right circular cones with vertices facing down as shown in the figure below contain the same amount of liquid. The radii of the tops of the liquid surfaces are $3$ cm and $6$ cm. Into each cone is dropped a spherical marble of radius $1$ cm, which sinks to the bottom and is completely submerged without spilling any liquid. What is the ratio of the rise of the liquid level in the narrow cone to the rise of the liquid level in the wide cone?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5, line width=0.8pt]
+\draw (0,0) ellipse (2.015 and 0.8);
+\fill[gray!20] (0,7.5) ellipse (2.325 and 0.9);
+\fill[gray!20] (0,0) -- (2.325,7.5) -- (-2.325,7.5) -- cycle;
+\draw (-3.1,10) -- (0,0) -- (3.1,10);
+\draw (0,10) ellipse (3.1 and 0.9);
+\draw[dashed] (2.325,7.5) arc (0:180:2.325 and 0.9);
+\draw (-2.325,7.5) arc (180:360:2.325 and 0.9);
+\draw[<->] (-2.325,7.5) -- (0,7.5);
+\draw[dashed] (0,0) -- (0,12);
+\draw (0,0) -- (2.015,0);
+\node at (-0.9,7.5) [anchor=south] {$3$};
+\draw (14,0) ellipse (3 and 0.8);
+\fill[gray!20] (14,4.59) ellipse (3.6 and 1);
+\fill[gray!20] (14,0) -- (17.57,4.41) -- (10.43,4.41) -- cycle;
+\draw (19.95,7.35) -- (14,0) -- (8.05,7.35);
+\draw (14,7.5) ellipse (6 and 1);
+\draw[dashed] (17.6,4.59) arc (0:180:3.6 and 1);
+\draw (10.4,4.59) arc (180:360:3.6 and 1);
+\draw[<->] (10.43,4.41) -- (14,4.41);
+\draw[dashed] (14,0) -- (14,10);
+\draw (14,0) -- (17,0);
+\node at (12.5,4.44) [anchor=south] {$6$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$1:1$}{$47:43$}{$2:1$}{$40:13$}{$4:1$}
+\end{problem-en}

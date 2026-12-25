@@ -1,0 +1,72 @@
+% ---
+% id: amc-10-2007-a-15
+% status: tinjau
+% sumber:
+%   label: AMC 10 2007 A/15
+%   kompetisi: AMC 10
+%   tahun: 2007
+%   babak: A
+%   nomor: '15'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2007_AMC_10A_Problems/Problem_15
+%   atribusi: AMC 10 2007 A
+%   asal: Archive 3.zip (AMC_10A_2007.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Empat lingkaran berjari-jari $1$ masing-masing menyinggung dua sisi persegi dan bersinggungan di luar dengan lingkaran berjari-jari $2$, seperti ditunjukkan. Berapakah luas persegi tersebut?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\coordinate (O0) at (0,0);
+\coordinate (O1) at (2.1213,2.1213);
+\coordinate (O2) at (-2.1213,2.1213);
+\coordinate (O3) at (-2.1213,-2.1213);
+\coordinate (O4) at (2.1213,-2.1213);
+\coordinate (X) at (1.732,1);
+\coordinate (Y) at (-1.4142,2.8284);
+\draw (-3.1213,-3.1213) -- (-3.1213,3.1213) -- (3.1213,3.1213) -- (3.1213,-3.1213) -- cycle;
+\draw (O0) circle (2);
+\draw (O1) circle (1);
+\draw (O2) circle (1);
+\draw (O3) circle (1);
+\draw (O4) circle (1);
+\draw (O0) -- (X);
+\draw (O2) -- (Y);
+\node at (0.866,0.5) [anchor=south east] {$2$};
+\node at (-1.7678,2.4749) [anchor=north west] {$1$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$32$}{$22 + 12\sqrt{2}$}{$16 + 16\sqrt{3}$}{$48$}{$36 + 16\sqrt{2}$}
+\end{problem}
+
+\begin{problem-en}
+Four circles of radius $1$ are each tangent to two sides of a square and externally tangent to a circle of radius $2$, as shown. What is the area of the square?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\coordinate (O0) at (0,0);
+\coordinate (O1) at (2.1213,2.1213);
+\coordinate (O2) at (-2.1213,2.1213);
+\coordinate (O3) at (-2.1213,-2.1213);
+\coordinate (O4) at (2.1213,-2.1213);
+\coordinate (X) at (1.732,1);
+\coordinate (Y) at (-1.4142,2.8284);
+\draw (-3.1213,-3.1213) -- (-3.1213,3.1213) -- (3.1213,3.1213) -- (3.1213,-3.1213) -- cycle;
+\draw (O0) circle (2);
+\draw (O1) circle (1);
+\draw (O2) circle (1);
+\draw (O3) circle (1);
+\draw (O4) circle (1);
+\draw (O0) -- (X);
+\draw (O2) -- (Y);
+\node at (0.866,0.5) [anchor=south east] {$2$};
+\node at (-1.7678,2.4749) [anchor=north west] {$1$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$32$}{$22 + 12\sqrt{2}$}{$16 + 16\sqrt{3}$}{$48$}{$36 + 16\sqrt{2}$}
+\end{problem-en}

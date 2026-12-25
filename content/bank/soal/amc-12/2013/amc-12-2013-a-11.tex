@@ -13,13 +13,11 @@
 %   atribusi: AMC 12 2013 A
 %   asal: masuk/2026-12-25-amc-12-2013-a-8hcx/AMC_12A_2013.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: C
 % asli: content/bank/masuk/2026-12-25-amc-12-2013-a-8hcx/asli/amc-12-2013-a-11.txt
 % ---
 \begin{problem}
-Triangle $ABC$ is equilateral with $AB=1$. Points $E$ and $G$ are on $\overline{AC}$ and points $D$ and $F$ are on $\overline{AB}$ such that both $\overline{DE}$ and $\overline{FG}$ are parallel to $\overline{BC}$. Furthermore, triangle $ADE$ and trapezoids $DFGE$ and $FBCG$ all have the same perimeter. What is $DE+FG$?
+Segitiga $ABC$ sama sisi dengan $AB=1$. Titik-titik $E$ dan $G$ terletak pada $\overline{AC}$ serta titik-titik $D$ dan $F$ terletak pada $\overline{AB}$ sehingga $\overline{DE}$ maupun $\overline{FG}$ sejajar dengan $\overline{BC}$. Selain itu, segitiga $ADE$ serta trapesium $DFGE$ dan $FBCG$ semuanya memiliki keliling yang sama. Berapakah $DE+FG$?
 
 \begin{center}
 \begin{tikzpicture}[scale=5]
@@ -45,3 +43,31 @@ Triangle $ABC$ is equilateral with $AB=1$. Points $E$ and $G$ are on $\overline{
 
 \choices{$1$}{$\dfrac{3}{2}$}{$\dfrac{21}{13}$}{$\dfrac{13}{8}$}{$\dfrac{5}{3}$}
 \end{problem}
+
+\begin{problem-en}
+Triangle $ABC$ is equilateral with $AB=1$. Points $E$ and $G$ are on $\overline{AC}$ and points $D$ and $F$ are on $\overline{AB}$ such that both $\overline{DE}$ and $\overline{FG}$ are parallel to $\overline{BC}$. Furthermore, triangle $ADE$ and trapezoids $DFGE$ and $FBCG$ all have the same perimeter. What is $DE+FG$?
+
+\begin{center}
+\begin{tikzpicture}[scale=5]
+\draw (0,0) -- (1,0) -- (0.5,{sqrt(3)/2}) -- cycle;
+\draw (0.5,0) -- (0.25,{sqrt(3)/4});
+\draw ({5/6},0) -- ({5/12},{5*sqrt(3)/12});
+\fill (0,0) circle (2pt);
+\fill (1,0) circle (2pt);
+\fill (0.5,{sqrt(3)/2}) circle (2pt);
+\fill (0.5,0) circle (2pt);
+\fill (0.25,{sqrt(3)/4}) circle (2pt);
+\fill ({5/6},0) circle (2pt);
+\fill ({5/12},{5*sqrt(3)/12}) circle (2pt);
+\node at (0,0) [below left] {$A$};
+\node at (1,0) [below right] {$B$};
+\node at (0.5,{sqrt(3)/2}) [above] {$C$};
+\node at (0.5,0) [below] {$D$};
+\node at (0.25,{sqrt(3)/4}) [above left] {$E$};
+\node at ({5/6},0) [below] {$F$};
+\node at ({5/12},{5*sqrt(3)/12}) [above left] {$G$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$1$}{$\dfrac{3}{2}$}{$\dfrac{21}{13}$}{$\dfrac{13}{8}$}{$\dfrac{5}{3}$}
+\end{problem-en}

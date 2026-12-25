@@ -13,13 +13,11 @@
 %   atribusi: AMC 12 2007 B
 %   asal: masuk/2026-12-25-amc-12-2007-b-opjq/AMC_12B_2007.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: D
 % asli: content/bank/masuk/2026-12-25-amc-12-2007-b-opjq/asli/amc-12-2007-b-3.txt
 % ---
 \begin{problem}
-The point $O$ is the center of the circle circumscribed about triangle $ABC$, with $\angle BOC = 120^{\circ}$ and $\angle AOB = 140^{\circ}$, as shown. What is the degree measure of $\angle ABC$?
+Titik $O$ adalah pusat lingkaran luar segitiga $ABC$, dengan $\angle BOC = 120^{\circ}$ dan $\angle AOB = 140^{\circ}$, seperti ditunjukkan. Berapakah besar derajat $\angle ABC$?
 
 \begin{center}
 \begin{tikzpicture}[scale=1]
@@ -41,3 +39,27 @@ The point $O$ is the center of the circle circumscribed about triangle $ABC$, wi
 
 \choices{$35$}{$40$}{$45$}{$50$}{$60$}
 \end{problem}
+
+\begin{problem-en}
+The point $O$ is the center of the circle circumscribed about triangle $ABC$, with $\angle BOC = 120^{\circ}$ and $\angle AOB = 140^{\circ}$, as shown. What is the degree measure of $\angle ABC$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw (0,0) circle (2);
+\draw (0,2) -- (1.286,-1.532) -- (-1.970,-0.347) -- cycle;
+\draw (0,0) -- (0,2);
+\draw (0,0) -- (1.286,-1.532);
+\draw (0,0) -- (-1.970,-0.347);
+\draw (0.321,-0.383) arc (-50:90:0.5);
+\draw (-0.492,-0.087) arc (-170:-50:0.5);
+\node at (0,2) [above] {$A$};
+\node at (1.286,-1.532) [below right] {$B$};
+\node at (-1.970,-0.347) [left] {$C$};
+\node at (-0.575,0.482) {$O$};
+\node at (0.752,0.274) {$140^\circ$};
+\node at (-0.291,-0.799) {$120^\circ$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$35$}{$40$}{$45$}{$50$}{$60$}
+\end{problem-en}

@@ -11,11 +11,61 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2022-hwzs/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2022-hwzs/asli/amc-8-2022-10.txt
 % ---
 \begin{problem}
+Suatu hari yang cerah, Ling memutuskan untuk mendaki gunung. Ia meninggalkan rumahnya pukul $8 \, \textsc{am},$ berkendara dengan kecepatan tetap $45$ mil per jam, dan tiba di jalur pendakian pukul $10 \, \textsc{am}.$ Setelah mendaki selama $3$ jam, Ling berkendara pulang dengan kecepatan tetap $60$ mil per jam. Manakah dari grafik berikut yang paling baik menggambarkan jarak antara mobil Ling dan rumahnya selama perjalanannya?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.38]
+\foreach \panel/\px/\py in {A/0/0,B/15/0,C/0/-9.5,D/15/-9.5,E/7.5/-19}{
+\begin{scope}[shift={(\px,\py)}]
+\draw[gray!60] (0,0) grid (11,6);
+\draw[->, thick] (-1,0) -- (11.5,0);
+\draw[->, thick] (0,-1) -- (0,6.5);
+\foreach \x/\lbl in {1/{8 am},2/9,3/10,4/11,5/12,6/1,7/2,8/3,9/{4 pm}}{
+\draw (\x,-0.2) -- (\x,0.2);
+\node[below, font=\tiny] at (\x,-0.2) {\lbl};
+}
+\foreach \y/\lbl in {1/30,2/60,3/90,4/120,5/150}{
+\node[left, font=\tiny] at (-0.1,\y) {\lbl};
+}
+\node[rotate=90, font=\tiny] at (-2.4,3) {Distance (miles)};
+\node[font=\footnotesize] at (-1.8,6.6) {\textbf{(\panel)}};
+\end{scope}
+}
+
+\begin{scope}[shift={(0,0)}]
+\draw[very thick] (1,0)--(3,3)--(6,3)--(8,0);
+\fill (1,0) circle (4pt) (3,3) circle (4pt) (6,3) circle (4pt) (8,0) circle (4pt);
+\end{scope}
+
+\begin{scope}[shift={(15,0)}]
+\draw[very thick] (1,0)--(3,1.5)--(6,1.5)--(8,0);
+\fill (1,0) circle (4pt) (3,1.5) circle (4pt) (6,1.5) circle (4pt) (8,0) circle (4pt);
+\end{scope}
+
+\begin{scope}[shift={(0,-9.5)}]
+\draw[very thick] (1,0)--(3,1.5)--(6,1.5)--(7.5,0);
+\fill (1,0) circle (4pt) (3,1.5) circle (4pt) (6,1.5) circle (4pt) (7.5,0) circle (4pt);
+\end{scope}
+
+\begin{scope}[shift={(15,-9.5)}]
+\draw[very thick] (1,0)--(3,4)--(6,4)--(9.3,0);
+\fill (1,0) circle (4pt) (3,4) circle (4pt) (6,4) circle (4pt) (9.3,0) circle (4pt);
+\end{scope}
+
+\begin{scope}[shift={(7.5,-19)}]
+\draw[very thick] (1,0)--(3,3)--(6,3)--(7.5,0);
+\fill (1,0) circle (4pt) (3,3) circle (4pt) (6,3) circle (4pt) (7.5,0) circle (4pt);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\choices{Gambar (A)}{Gambar (B)}{Gambar (C)}{Gambar (D)}{Gambar (E)}
+\end{problem}
+
+\begin{problem-en}
 One sunny day, Ling decided to take a hike in the mountains. She left her house at $8$ a.m., drove at a constant speed of $45$ miles per hour, and arrived at the hiking trail at $10$ a.m.. After hiking for $3$ hours, Ling drove home at a constant speed of $60$ miles per hour. Which of the following graphs best illustrates the distance between Ling's car and her house over the course of her trip?
 
 \begin{center}
@@ -63,4 +113,4 @@ One sunny day, Ling decided to take a hike in the mountains. She left her house 
 \end{scope}
 \end{tikzpicture}
 \end{center}
-\end{problem}
+\end{problem-en}

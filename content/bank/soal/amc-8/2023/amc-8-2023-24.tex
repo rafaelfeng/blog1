@@ -11,11 +11,39 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2023-br8g/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2023-br8g/asli/amc-8-2023-24.txt
 % ---
 \begin{problem}
+Segitiga sama kaki $ABC$ memiliki panjang sisi $AB$ dan $BC$ yang sama. Pada gambar-gambar di bawah, ruas-ruas garis digambar sejajar dengan $\overline{AC}$ sehingga bagian-bagian arsiran dari $\triangle ABC$ memiliki luas yang sama. Tinggi kedua bagian takarsiran berturut-turut adalah 11 dan 5 satuan. Berapakah tinggi $h$ dari $\triangle ABC$?
+
+\begin{center}
+  \begin{tikzpicture}[scale=0.35]
+ \filldraw[fill=gray!30, draw=black] (1.233,2.466)--(8.767,2.466)--(10,0)--(0,0)--cycle;
+ \draw[very thick] (0,0)--(10,0)--(5,10)--cycle;
+ \draw[dashed, gray] (5,10)--(5,6.9) (5,2.466)--(5,5.3);
+ \node[font=\footnotesize] at (5,6.1) {$11$};
+ \node[below, font=\scriptsize] at (0,0) {$A$};
+ \node[below, font=\scriptsize] at (10,0) {$C$};
+ \node[above, font=\scriptsize] at (5,10) {$B$};
+
+ \filldraw[fill=gray!30, draw=black] (19.212,3.425)--(25.788,3.425)--(22.5,10)--cycle;
+ \draw[very thick] (17.5,0)--(27.5,0)--(22.5,10)--cycle;
+ \draw[dashed, gray] (22.5,1)--(22.5,0) (22.5,2.4)--(22.5,3.425);
+ \node[font=\footnotesize] at (22.5,1.7) {$5$};
+ \node[below, font=\scriptsize] at (17.5,0) {$A$};
+ \node[below, font=\scriptsize] at (27.5,0) {$C$};
+ \node[above, font=\scriptsize] at (22.5,10) {$B$};
+
+ \draw[dashed, gray] (5,10)--(22.5,10) (10,0)--(17.5,0);
+ \draw[dashed, gray] (13.75,4.2)--(13.75,0) (13.75,5.8)--(13.75,10);
+ \node[font=\footnotesize] at (13.75,5) {$h$};
+ \end{tikzpicture}
+ \end{center}
+
+\choices{$14.6$}{$14.8$}{$15$}{$15.2$}{$15.4$}
+\end{problem}
+
+\begin{problem-en}
 Isosceles $\triangle ABC$ has equal side lengths $AB$ and $BC$. In the figure below, segments are drawn parallel to $\overline{AC}$ so that the shaded portions of $\triangle ABC$ have the same area. The heights of the two unshaded portions are $11$ and $5$ units, respectively. What is the height $h$ of $\triangle ABC$?
 
  \begin{center}
@@ -49,4 +77,4 @@ Isosceles $\triangle ABC$ has equal side lengths $AB$ and $BC$. In the figure be
  \item $15.2$
  \item $15.4$
  \end{enumerate}
-\end{problem}
+\end{problem-en}

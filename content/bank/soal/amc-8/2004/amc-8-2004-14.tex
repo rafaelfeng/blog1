@@ -1,0 +1,49 @@
+% ---
+% id: amc-8-2004-14
+% status: tinjau
+% sumber:
+%   label: AMC 8 2004/14
+%   kompetisi: AMC 8
+%   tahun: 2004
+%   nomor: '14'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_8_Problems/Problem_14
+%   atribusi: AMC 8 2004
+%   asal: Archive 3.zip (AMC_8_2004.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Berapakah luas yang dikelilingi oleh segiempat papan berpaku di bawah?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.32]
+\foreach \a in {0,...,10} {
+ \foreach \b in {0,...,10} {
+ \fill (\a,\b) circle (1.5pt);
+ }
+}
+\draw[line width=0.8pt] (4,0) -- (0,5) -- (3,4) -- (10,10) -- cycle;
+\end{tikzpicture}
+\end{center}
+
+\choices{$15$}{$18\frac{1}{2}$}{$22\frac{1}{2}$}{$27$}{$41$}
+\end{problem}
+
+\begin{problem-en}
+What is the area enclosed by the geoboard quadrilateral below?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.32]
+\foreach \a in {0,...,10} {
+ \foreach \b in {0,...,10} {
+ \fill (\a,\b) circle (1.5pt);
+ }
+}
+\draw[line width=0.8pt] (4,0) -- (0,5) -- (3,4) -- (10,10) -- cycle;
+\end{tikzpicture}
+\end{center}
+
+\choices{$15$}{$18\frac{1}{2}$}{$22\frac{1}{2}$}{$27$}{$41$}
+\end{problem-en}

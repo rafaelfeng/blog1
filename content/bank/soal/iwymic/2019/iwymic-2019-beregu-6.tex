@@ -7,7 +7,7 @@
 %   tahun: 2019
 %   peserta: beregu
 %   nomor: '6'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2019
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2019-beregu-25ea/gemini-code-1797813049004.txt
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2019-beregu-25ea/asli/iwymic-2019-beregu-6.txt
 % ---
 \begin{problem}
-Point $B$ is an arbitrary point on a circle with centre $O$ and radius $1\text{ cm}$. $ABC$ is a triangle with $A$ on the circle such that $AB = BC$ and $\angle ABC = 90^\circ$. Determine the maximum length, in cm, of $OC$.
+Titik $B$ adalah titik sebarang pada lingkaran dengan pusat $O$ dan jari-jari 1 cm. $ABC$ adalah segitiga dengan $A$ pada lingkaran sehingga $AB=BC$ dan $\angle ABC=90^\circ$. Tentukan panjang maksimum, dalam cm, dari $OC$.
+
 \begin{center}
 \begin{tikzpicture}[scale=1.2]
  \coordinate (O) at (0,0);
@@ -29,3 +30,19 @@ Point $B$ is an arbitrary point on a circle with centre $O$ and radius $1\text{ 
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+Point $B$ is an arbitrary point on a circle with centre $O$ and radius $1\text{ cm}$. $ABC$ is a triangle with $A$ on the circle such that $AB = BC$ and $\angle ABC = 90^\circ$. Determine the maximum length, in cm, of $OC$.
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+ \coordinate (O) at (0,0);
+ \draw[thick] (O) circle (1);
+ \coordinate (A) at (85:1);
+ \coordinate (B) at (-75:1);
+ \coordinate (C) at ($(B)!1!90:(A)$);
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick, dashed, gbA] (O) -- (C);
+ \foreach \p/\a in {O/left, A/above, B/below, C/right} \fill (\p) circle (1.4pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

@@ -7,7 +7,7 @@
 %   tahun: 2023
 %   peserta: individu
 %   nomor: '2'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2023
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2023-individu-fnuu/tempel.tex
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2023-individu-fnuu/asli/iwymic-2023-individu-2.txt
 % ---
 \begin{problem}
-A circle of radius $1\text{ cm}$ is drawn touching the three edges of an equilateral triangle. Starting from this circle, three infinite sequences of smaller circles are then drawn, one at each corner, such that each circle touches tangentially the previous circle and two of the edges of the triangle, as shown in the diagram below. What is the sum of the circumferences, in cm, of all the circles? (Take $\pi = 3.14$.)
+Sebuah lingkaran berjari-jari 1 cm digambar menyinggung ketiga sisi dari sebuah segitiga sama sisi. Mulai dari lingkaran ini, tiga barisan tak berhingga dari lingkaran-lingkaran yang lebih kecil kemudian digambar, satu di setiap sudut, sehingga setiap lingkaran bersinggungan dengan lingkaran sebelumnya dan dua sisi dari segitiga, seperti ditunjukkan pada gambar di bawah ini. Berapakah jumlah dari keliling, dalam cm, dari semua lingkaran? (Ambillah $\pi=3.14$)
+
 \begin{center}
 \begin{tikzpicture}[scale=1.1]
  \coordinate (A) at (0,3);
@@ -32,3 +33,22 @@ A circle of radius $1\text{ cm}$ is drawn touching the three edges of an equilat
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+A circle of radius $1\text{ cm}$ is drawn touching the three edges of an equilateral triangle. Starting from this circle, three infinite sequences of smaller circles are then drawn, one at each corner, such that each circle touches tangentially the previous circle and two of the edges of the triangle, as shown in the diagram below. What is the sum of the circumferences, in cm, of all the circles? (Take $\pi = 3.14$.)
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+ \coordinate (A) at (0,3);
+ \coordinate (B) at (-1.732,0);
+ \coordinate (C) at (1.732,0);
+ \draw[thick] (A) -- (B) -- (C) -- cycle;
+ \draw[thick] (0,1) circle (1);
+ \draw[thick] (0,2.333) circle (0.333);
+ \draw[thick] (0,2.778) circle (0.111);
+ \draw[thick] (-1.155,0.333) circle (0.333);
+ \draw[thick] (-1.540,0.111) circle (0.111);
+ \draw[thick] (1.155,0.333) circle (0.333);
+ \draw[thick] (1.540,0.111) circle (0.111);
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

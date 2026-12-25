@@ -7,7 +7,7 @@
 %   tahun: 2001
 %   peserta: individu
 %   nomor: '2'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2001
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2001-individu-i6y4/gemini-code-1797780629928.txt
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2001-individu-i6y4/asli/iwymic-2001-individu-2.txt
 % ---
 \begin{problem}
-In a convex pentagon $ABCDE$, $\angle A=\angle B=120^\circ$, $EA=AB=BC=2$ and $CD=DE=4$. Find the area of the pentagon $ABCDE$.
+Pada sebuah segilima cembung $ABCDE$, $\angle A=\angle B=120^\circ$, $EA=AB=BC=2$, dan $CD=DE=4$. Tentukan luas segilima $ABCDE$.
+
 \begin{center}
 \begin{tikzpicture}[scale=1.05]
  \coordinate (A) at (0,0);
@@ -29,3 +30,19 @@ In a convex pentagon $ABCDE$, $\angle A=\angle B=120^\circ$, $EA=AB=BC=2$ and $C
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In a convex pentagon $ABCDE$, $\angle A=\angle B=120^\circ$, $EA=AB=BC=2$ and $CD=DE=4$. Find the area of the pentagon $ABCDE$.
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (2,0);
+ \coordinate (C) at (3,1.732);
+ \coordinate (D) at (1,5.196);
+ \coordinate (E) at (-1,1.732);
+ \draw[thick] (A) -- (B) -- (C) -- (D) -- (E) -- cycle;
+ \foreach \p/\a in {A/below left, B/below right, C/right, D/above, E/left}
+ \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

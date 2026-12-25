@@ -11,11 +11,37 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-22-amc-8-2010-6yrc/tempel.tex
 %   ditambahkan: '2026-12-22'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-22-amc-8-2010-6yrc/asli/amc-8-2010-3.txt
 % ---
 \begin{problem}
+Grafik tersebut menunjukkan harga lima galon bensin selama sepuluh bulan pertama tahun tersebut. Sebesar berapa persen harga tertinggi lebih besar daripada harga terendah?
+
+\begin{center}
+\begin{tikzpicture}[xscale=0.9, yscale=0.28]
+\draw (0,0) -- (11,0);
+\draw (0,0) -- (0,21);
+\foreach \m/\v in {1/17, 2/14, 3/10, 4/12, 5/12, 6/13, 7/11, 8/16, 9/14, 10/11} {
+ \filldraw[fill=gray!60, draw=black] (\m-0.3,0) rectangle (\m+0.3,\v);
+ \node at (\m,0) [anchor=north] {$\m$};
+}
+\foreach \y in {0,5,10,15,20} {
+ \draw[gray!60] (0,\y) -- (11,\y);
+ \draw (-0.12,\y) -- (0,\y);
+}
+\node at (-0.12,0) [anchor=east] {0};
+\node at (-0.12,5) [anchor=east] {$\$ 5$};
+\node at (-0.12,10) [anchor=east] {$\$ 10$};
+\node at (-0.12,15) [anchor=east] {$\$ 15$};
+\node at (-0.12,20) [anchor=east] {$\$ 20$};
+\node at (5.5,-2.2) {Month};
+\node at (-1.5,10) [rotate=90] {Price};
+\end{tikzpicture}
+\end{center}
+
+\choices{$50$}{$62$}{$70$}{$89$}{$100$}
+\end{problem}
+
+\begin{problem-en}
 The graph shows the price of five gallons of gasoline during the first ten months of the year. By what percent is the highest price more than the lowest price?
 \begin{center}
 \begin{tikzpicture}[scale=0.55]
@@ -32,4 +58,4 @@ The graph shows the price of five gallons of gasoline during the first ten month
 \end{tikzpicture}
 \end{center}
 \choices{$50$}{$62$}{$70$}{$89$}{$100$}
-\end{problem}
+\end{problem-en}

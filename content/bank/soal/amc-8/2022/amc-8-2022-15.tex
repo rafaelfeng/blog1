@@ -11,11 +11,30 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-21-amc-8-2022-hwzs/tempel.tex
 %   ditambahkan: '2026-12-21'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-21-amc-8-2022-hwzs/asli/amc-8-2022-15.txt
 % ---
 \begin{problem}
+Laszlo berbelanja daring untuk membeli lada hitam dan menemukan tiga puluh pilihan lada hitam berbeda yang bervariasi dalam berat dan harga, yang ditunjukkan pada diagram sebar di bawah. Dalam ons, berapakah berat lada yang menawarkan harga per ons terendah?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[gray!60] (0,0) grid (6,6);
+\foreach \i in {1,...,5} {
+ \node[scale=0.7] at (\i,-0.3) {$\i$};
+ \node[scale=0.7] at (-0.3,\i) {$\i$};
+}
+\node[scale=0.8,rotate=90] at (-1,3.2) {Price (dollars)};
+\node[scale=0.8] at (3.2,-1) {Weight (ounces)};
+\foreach \p in {(1,1.2),(1,1.7),(1,2),(1,2.8),(1.5,2.1),(1.5,3),(1.5,3.3),(1.5,3.75),(2,2),(2,2.9),(2,3),(2,4),(2,4.35),(2,4.8),(2.5,2.7),(2.5,3.7),(2.5,4.2),(2.5,4.4),(3,2.5),(3,3.4),(3,4.2),(3.5,3.8),(3.5,4.5),(3.5,4.8),(4,3.9),(4,5.1),(4.5,4.75),(4.5,5),(5,4.5),(5,5)} {
+ \fill \p circle (1.8pt);
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$1$}{$2$}{$3$}{$4$}{$5$}
+\end{problem}
+
+\begin{problem-en}
 Laszlo went online to shop for black pepper and found thirty different black pepper options varying in weight and price, shown in the scatter plot below. In ounces, what is the weight of the pepper that offers the lowest price per ounce?
 
  \begin{center}
@@ -48,4 +67,4 @@ Laszlo went online to shop for black pepper and found thirty different black pep
  \item $4$
  \item $5$
  \end{enumerate}
-\end{problem}
+\end{problem-en}

@@ -13,12 +13,33 @@
 %   atribusi: AMC 12 2022 B
 %   asal: masuk/2026-12-25-amc-12-2022-b-nkmb/AMC_12B_2022.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: C
 % asli: content/bank/masuk/2026-12-25-amc-12-2022-b-nkmb/asli/amc-12-2022-b-24.txt
 % ---
 \begin{problem}
+Gambar di bawah menggambarkan sebuah segitujuh beraturan yang termuat dalam sebuah lingkaran satuan.
+
+\begin{center}
+\begin{tikzpicture}[scale=3,line width=1.5pt]
+\draw (0,0) circle (1);
+\foreach \i in {1,...,6} {
+ \pgfmathtruncatemacro{\jj}{\i-1}
+ \foreach \j in {0,...,\jj} {
+ \draw ({\i*360/7}:1) -- ({\j*360/7}:1);
+ }
+}
+\foreach \i in {0,...,6} {
+ \fill ({\i*360/7}:1) circle (2.5pt);
+}
+\end{tikzpicture}
+\end{center}
+
+Berapakah jumlah dari pangkat keempat panjang dari semua $21$ sisi dan diagonalnya?
+
+\choices{$49$}{$98$}{$147$}{$168$}{$196$}
+\end{problem}
+
+\begin{problem-en}
 The figure below depicts a regular $7$-gon inscribed in a unit circle.
 
 \begin{center}
@@ -39,4 +60,4 @@ The figure below depicts a regular $7$-gon inscribed in a unit circle.
 What is the sum of the $4$th powers of the lengths of all $21$ of its edges and diagonals?
 
 \choices{$49$}{$98$}{$147$}{$168$}{$196$}
-\end{problem}
+\end{problem-en}

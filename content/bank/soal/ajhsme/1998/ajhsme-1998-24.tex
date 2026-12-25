@@ -1,0 +1,91 @@
+% ---
+% id: ajhsme-1998-24
+% status: tinjau
+% sumber:
+%   label: AJHSME 1998/24
+%   kompetisi: AJHSME
+%   tahun: 1998
+%   nomor: '24'
+%   negara: Amerika Serikat
+%   bidang: tb
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1998_AJHSME_Problems/Problem_24
+%   atribusi: AJHSME 1998
+%   asal: Archive 3.zip (AJHSME_1998.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: E
+% ---
+\begin{problem}
+Sebuah papan persegi panjang berkolom 8 memiliki persegi-persegi yang diberi nomor mulai dari sudut kiri atas dan bergerak dari kiri ke kanan sehingga baris satu bernomor 1 sampai 8, baris dua bernomor 9 sampai 16, dan seterusnya. Seorang siswa mengarsir persegi 1, lalu melewatkan satu persegi dan mengarsir persegi 3, melewatkan dua persegi dan mengarsir persegi 6, melewatkan 3 persegi dan mengarsir persegi 10, dan melanjutkan dengan cara ini hingga ada sedikitnya satu persegi yang diarsir di setiap kolom. Berapakah nomor persegi yang diarsir yang pertama kali mencapai hasil ini?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\foreach \a in {0,...,9} {\draw (0,\a)--(8,\a);}
+\foreach \b in {0,...,8} {\draw (\b,0)--(\b,9);}
+\draw (0,0)--(0,-0.5);
+\draw (1,0)--(1,-1.5);
+\draw (0.5,-1)--(1.5,-1);
+\draw (2,0)--(2,-0.5);
+\draw (4,0)--(4,-0.5);
+\draw (5,0)--(5,-1.5);
+\draw (4.5,-1)--(5.5,-1);
+\draw (6,0)--(6,-0.5);
+\draw (8,0)--(8,-0.5);
+\fill (0,8) rectangle (1,9);
+\fill (2,8) rectangle (3,9);
+\fill (5,8) rectangle (6,9);
+\fill (1,7) rectangle (2,8);
+\fill (6,7) rectangle (7,8);
+\node at (1.5,8.2) [above] {$2$};
+\node at (3.5,8.2) [above] {$4$};
+\node at (4.5,8.2) [above] {$5$};
+\node at (6.5,8.2) [above] {$7$};
+\node at (7.5,8.2) [above] {$8$};
+\node at (0.5,7.2) [above] {$9$};
+\node at (2.5,7.2) [above] {$11$};
+\node at (3.5,7.2) [above] {$12$};
+\node at (4.5,7.2) [above] {$13$};
+\node at (5.5,7.2) [above] {$14$};
+\node at (7.5,7.2) [above] {$16$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$36$}{$64$}{$78$}{$91$}{$120$}
+\end{problem}
+
+\begin{problem-en}
+A rectangular board of 8 columns has squares numbered beginning in the upper left corner and moving left to right so row one is numbered 1 through 8, row two is 9 through 16, and so on. A student shades square 1, then skips one square and shades square 3, skips two squares and shades square 6, skips 3 squares and shades square 10, and continues in this way until there is at least one shaded square in each column. What is the number of the shaded square that first achieves this result?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\foreach \a in {0,...,9} {\draw (0,\a)--(8,\a);}
+\foreach \b in {0,...,8} {\draw (\b,0)--(\b,9);}
+\draw (0,0)--(0,-0.5);
+\draw (1,0)--(1,-1.5);
+\draw (0.5,-1)--(1.5,-1);
+\draw (2,0)--(2,-0.5);
+\draw (4,0)--(4,-0.5);
+\draw (5,0)--(5,-1.5);
+\draw (4.5,-1)--(5.5,-1);
+\draw (6,0)--(6,-0.5);
+\draw (8,0)--(8,-0.5);
+\fill (0,8) rectangle (1,9);
+\fill (2,8) rectangle (3,9);
+\fill (5,8) rectangle (6,9);
+\fill (1,7) rectangle (2,8);
+\fill (6,7) rectangle (7,8);
+\node at (1.5,8.2) [above] {$2$};
+\node at (3.5,8.2) [above] {$4$};
+\node at (4.5,8.2) [above] {$5$};
+\node at (6.5,8.2) [above] {$7$};
+\node at (7.5,8.2) [above] {$8$};
+\node at (0.5,7.2) [above] {$9$};
+\node at (2.5,7.2) [above] {$11$};
+\node at (3.5,7.2) [above] {$12$};
+\node at (4.5,7.2) [above] {$13$};
+\node at (5.5,7.2) [above] {$14$};
+\node at (7.5,7.2) [above] {$16$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$36$}{$64$}{$78$}{$91$}{$120$}
+\end{problem-en}

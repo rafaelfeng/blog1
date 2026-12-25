@@ -35,3 +35,24 @@ Diberikan pentagon beraturan $ABCDE$, lingkaran dapat digambar yang menyinggung 
 
 \choices{$72$}{$108$}{$120$}{$135$}{$144$}
 \end{problem}
+
+\begin{problem-en}
+Given regular pentagon $ABCDE$, a circle can be drawn that is tangent to $\overline{DC}$ at $D$ and to $\overline{AB}$ at $A$. The number of degrees in minor arc $AD$ is
+
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\draw[line width=0.7pt] (36:1)--(108:1)--(180:1)--(252:1)--(324:1)--cycle;
+\draw[line width=0.7pt] (-0.618,0) circle (1);
+\foreach \a in {36,108,180,252,324} {
+ \fill (\a:1) circle (1.5pt);
+}
+\node at (36:1.25) {$B$};
+\node at (108:1.25) {$A$};
+\node at (180:1.25) {$E$};
+\node at (252:1.25) {$D$};
+\node at (324:1.25) {$C$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$72$}{$108$}{$120$}{$135$}{$144$}
+\end{problem-en}

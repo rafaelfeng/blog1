@@ -7,7 +7,7 @@
 %   tahun: 2007
 %   peserta: beregu
 %   nomor: '6'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2007
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2007-beregu-46ep/gemini-code-1797808860447.txt
@@ -15,6 +15,44 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2007-beregu-46ep/asli/iwymic-2007-beregu-6.txt
 % ---
 \begin{problem}
+Empat tim ambil bagian dalam turnamen selama seminggu di mana setiap tim bertanding melawan setiap tim lainnya dua kali, dan setiap tim memainkan satu pertandingan per hari. Gambar di bawah ini di sebelah kiri menunjukkan papan skor akhir, yang sebagian telah pecah menjadi empat potongan, seperti ditunjukkan pada gambar di bawah ini di sebelah kanan. Potongan-potongan tersebut dicetak hanya pada satu sisi. Lingkaran hitam menunjukkan kemenangan dan lingkaran putih menunjukkan kekalahan. Tim mana yang memenangkan turnamen?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+ \draw (0,0) rectangle (7,5);
+ \draw (0,4) -- (7,4) (1,0) -- (1,5);
+ \draw (2,4) -- (2,2) -- (3,2) -- (3,1) -- (2,1) -- (2,0);
+ \foreach \t [count=\i] in {M,Tu,W,Th,F,Sa} { \node at (\i+0.5,4.5) {\small \t}; }
+ \node at (0.5,4.5) {\small T};
+ \foreach \t [count=\i] in {A,B,C,D} { \node at (0.5,4.5-\i) {\small \t}; }
+ \foreach \x/\y in {1.5/3.5,1.5/2.5,2.5/1.5} { \draw (\x,\y) circle (0.3); }
+ \foreach \x/\y in {1.5/1.5,1.5/0.5} { \fill (\x,\y) circle (0.3); }
+ \foreach \x/\y in {3/3.3,4/3.3,5/3.3,6/3.3,4/2.3,5/2.3,6/2.3,4/1.3,5/1.3,6/1.3,4/0.3,5/0.3,6/0.3} { \fill (\x+0.5,\y+0.2) circle (1pt); }
+ \begin{scope}[shift={(9,2.8)}]
+ \draw (0,0) -- (3,0) -- (3,1) -- (1,1) -- (1,2) -- (0,2) -- cycle;
+ \fill (0.5,1.5) circle (0.3) (2.5,0.5) circle (0.3);
+ \draw (0.5,0.5) circle (0.3) (1.5,0.5) circle (0.3);
+ \end{scope}
+ \begin{scope}[shift={(13,2.8)}]
+ \draw (0,0) -- (3,0) -- (3,1) -- (1,1) -- (1,2) -- (0,2) -- cycle;
+ \fill (0.5,0.5) circle (0.3);
+ \draw (0.5,1.5) circle (0.3) (1.5,0.5) circle (0.3) (2.5,0.5) circle (0.3);
+ \end{scope}
+ \begin{scope}[shift={(9,0)}]
+ \draw (0,0) rectangle (3,2);
+ \fill (0.5,1.5) circle (0.3) (1.5,1.5) circle (0.3) (0.5,0.5) circle (0.3);
+ \draw (2.5,1.5) circle (0.3) (1.5,0.5) circle (0.3) (2.5,0.5) circle (0.3);
+ \end{scope}
+ \begin{scope}[shift={(13,0)}]
+ \draw (0,0) -- (3,0) -- (3,2) -- (2,2) -- (2,1) -- (1,1) -- (1,2) -- (0,2) -- cycle;
+ \fill (0.5,1.5) circle (0.3) (2.5,1.5) circle (0.3) (1.5,0.5) circle (0.3) (2.5,0.5) circle (0.3);
+ \draw (0.5,0.5) circle (0.3);
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
 Four teams take part in a week-long tournament in which every team plays every other team twice, and each team plays one game per day. The diagram below on the left shows the final scoreboard, part of which has broken off into four pieces, as shown on the diagram below on the right. These pieces are printed only on one side. A black circle indicates a victory and a white circle indicates a defeat. Which team wins the tournament?
 
 \begin{center}
@@ -84,4 +122,4 @@ Four teams take part in a week-long tournament in which every team plays every o
  \end{scope}
 \end{tikzpicture}
 \end{center}
-\end{problem}
+\end{problem-en}

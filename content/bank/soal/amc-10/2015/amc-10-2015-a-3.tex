@@ -1,0 +1,58 @@
+% ---
+% id: amc-10-2015-a-3
+% status: tinjau
+% sumber:
+%   label: AMC 10 2015 A/3
+%   kompetisi: AMC 10
+%   tahun: 2015
+%   babak: A
+%   nomor: '3'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2015_AMC_10A_Problems/Problem_3
+%   atribusi: AMC 10 2015 A
+%   asal: Archive 3.zip (AMC_10A_2015.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: D
+% ---
+\begin{problem}
+Ann membuat tangga 3 anak tangga menggunakan 18 tusuk gigi seperti ditunjukkan pada gambar. Berapa banyak tusuk gigi yang perlu ia tambahkan untuk melengkapi tangga 5 anak tangga?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+\foreach \i in {0,1,2} {
+\draw (0,\i+0.05) -- (0,\i+0.95);
+\draw (\i+0.05,0) -- (\i+0.95,0);
+\foreach \j in {0,1,2} {
+\ifnum\numexpr\i+\j\relax<3
+\draw (\i+1,\j+0.05) -- (\i+1,\j+0.95);
+\draw (\i+0.05,\j+1) -- (\i+0.95,\j+1);
+\fi
+}
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$9$}{$18$}{$20$}{$22$}{$24$}
+\end{problem}
+
+\begin{problem-en}
+Ann made a 3-step staircase using 18 toothpicks as shown in the figure. How many toothpicks does she need to add to complete a 5-step staircase?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+\foreach \i in {0,1,2} {
+\draw (0,\i+0.05) -- (0,\i+0.95);
+\draw (\i+0.05,0) -- (\i+0.95,0);
+\foreach \j in {0,1,2} {
+\ifnum\numexpr\i+\j\relax<3
+\draw (\i+1,\j+0.05) -- (\i+1,\j+0.95);
+\draw (\i+0.05,\j+1) -- (\i+0.95,\j+1);
+\fi
+}
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$9$}{$18$}{$20$}{$22$}{$24$}
+\end{problem-en}

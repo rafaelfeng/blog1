@@ -13,10 +13,14 @@
 %   asal: masuk/2026-12-25-osn-sd-2012-nasional-zaxu/Soal_OSN_tingkat_Nasional_Matematika_SD_2012.txt
 %   ditambahkan: '2026-12-25'
 % jawaban: '11'
-% periksa:
-%   - gambar
 % asli: content/bank/masuk/2026-12-25-osn-sd-2012-nasional-zaxu/asli/osn-sd-2012-nasional-5.txt
 % ---
 \begin{problem}
 Suatu barcode, seperti yang ditampilkan pada gambar di bawah ini, disusun dari sejumlah pita hitam dan putih secara bergantian. Sisi terluar dari barcode selalu terdiri dari pita-pita berwarna hitam. Setiap pita, baik yang berwarna hitam atau putih, mempunyai lebar 1 atau 2 satuan panjang. Jika setiap barcode mempunyai lebar 12 satuan panjang, paling banyak pita yang ada dalam sebuah barcode adalah $\dots$ buah.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.32]
+\foreach \a/\b in {0/1,2/4,5/6,8/10,11/12} \fill (\a,0) rectangle (\b,4);\draw[<->] (0,-0.5) -- (12,-0.5) node[midway,below] {12};
+\end{tikzpicture}
+\end{center}
 \end{problem}

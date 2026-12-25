@@ -13,13 +13,11 @@
 %   atribusi: AMC 12 2016 A
 %   asal: masuk/2026-12-25-amc-12-2016-a-d3l7/AMC_12A_2016.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: C
 % asli: content/bank/masuk/2026-12-25-amc-12-2016-a-d3l7/asli/amc-12-2016-a-12.txt
 % ---
 \begin{problem}
-In $\triangle ABC$, $AB = 6$, $BC = 7$, and $CA = 8$. Point $D$ lies on $\overline{BC}$, and $\overline{AD}$ bisects $\angle BAC$. Point $E$ lies on $\overline{AC}$, and $\overline{BE}$ bisects $\angle ABC$. The bisectors intersect at $F$. What is the ratio $AF$ : $FD$?
+Pada $\triangle ABC$, $AB = 6$, $BC = 7$, dan $CA = 8$. Titik $D$ terletak pada $\overline{BC}$, dan $\overline{AD}$ membagi dua $\angle BAC$. Titik $E$ terletak pada $\overline{AC}$, dan $\overline{BE}$ membagi dua $\angle ABC$. Kedua garis bagi tersebut berpotongan di $F$. Berapakah rasio $AF$ : $FD$?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -36,3 +34,22 @@ In $\triangle ABC$, $AB = 6$, $BC = 7$, and $CA = 8$. Point $D$ lies on $\overli
 
 \choices{$3:2$}{$5:3$}{$2:1$}{$7:3$}{$5:2$}
 \end{problem}
+
+\begin{problem-en}
+In $\triangle ABC$, $AB = 6$, $BC = 7$, and $CA = 8$. Point $D$ lies on $\overline{BC}$, and $\overline{AD}$ bisects $\angle BAC$. Point $E$ lies on $\overline{AC}$, and $\overline{BE}$ bisects $\angle ABC$. The bisectors intersect at $F$. What is the ratio $AF$ : $FD$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\draw (0,0) -- (6,0) -- (4.25,{sqrt(735)/4}) -- (0,0) -- (5.25,{3*sqrt(735)/28});
+\draw (6,0) -- ({51/26},{3*sqrt(735)/26});
+\node at (0,0) [anchor=north east] {$A$};
+\node at (6,0) [anchor=north west] {$B$};
+\node at (4.25,{sqrt(735)/4}) [anchor=south] {$C$};
+\node at (5.25,{3*sqrt(735)/28}) [anchor=south west] {$D$};
+\node at ({51/26},{3*sqrt(735)/26}) [anchor=south east] {$E$};
+\node at (3.5,{sqrt(735)/14}) [anchor=south] {$F$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$3:2$}{$5:3$}{$2:1$}{$7:3$}{$5:2$}
+\end{problem-en}

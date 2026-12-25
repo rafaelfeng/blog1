@@ -1,0 +1,109 @@
+% ---
+% id: ajhsme-1988-24
+% status: tinjau
+% sumber:
+%   label: AJHSME 1988/24
+%   kompetisi: AJHSME
+%   tahun: 1988
+%   nomor: '24'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1988_AJHSME_Problems/Problem_24
+%   atribusi: AJHSME 1988
+%   asal: Archive 3.zip (AJHSME_1988.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: A
+% ---
+\begin{problem}
+Persegi pada diagram pertama ``menggelinding'' searah jarum jam mengelilingi segi enam beraturan yang tetap hingga mencapai bagian bawah. Pada posisi manakah segitiga pejal tersebut pada diagram $4$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+\draw[thick] (2,0)--(1,{sqrt(3)})--(-1,{sqrt(3)})--(-2,0)--(-1,{-sqrt(3)})--(1,{-sqrt(3)})--cycle;
+\draw[thick] (1,{sqrt(3)})--(1,{2+sqrt(3)})--(-1,{2+sqrt(3)})--(-1,{sqrt(3)})--cycle;
+\fill (0.4,{sqrt(3)})--(0,3.35)--(-0.4,{sqrt(3)})--cycle;
+\node[below] at (0,-2) {1.};
+\draw (1,{1+sqrt(3)}) arc (90:-60:1);
+\draw (1.5,{sqrt(3)/2})--(1.75,1.7);
+\draw (1.5,{sqrt(3)/2})--(2.2,1);
+\draw[thick] (7,0)--(6,{sqrt(3)})--(4,{sqrt(3)})--(3,0)--(4,{-sqrt(3)})--(6,{-sqrt(3)})--cycle;
+\draw[thick] (7,0)--(6,{sqrt(3)})--({6+sqrt(3)},{1+sqrt(3)})--({7+sqrt(3)},1)--cycle;
+\node[below] at (5,-2) {2.};
+\draw ({7+cos(30)},{sin(30)}) arc (30:-120:1);
+\draw (6.5,{-sqrt(3)/2})--(7.1,-0.7);
+\draw (6.5,{-sqrt(3)/2})--(6.8,-1.5);
+\draw[thick] (14,0)--(13,{sqrt(3)})--(11,{sqrt(3)})--(10,0)--(11,{-sqrt(3)})--(13,{-sqrt(3)})--cycle;
+\draw[thick] (14,0)--(13,{-sqrt(3)})--({13+sqrt(3)},{-1-sqrt(3)})--({14+sqrt(3)},-1)--cycle;
+\node[below] at (12,-2.5) {3.};
+\draw[thick] (21,0)--(20,{sqrt(3)})--(18,{sqrt(3)})--(17,0)--(18,{-sqrt(3)})--(20,{-sqrt(3)})--cycle;
+\draw[thick] (18,{-sqrt(3)})--(20,{-sqrt(3)})--(20,{-2-sqrt(3)})--(18,{-2-sqrt(3)})--cycle;
+\node[below] at (19,-4) {4.};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+\node[left] at (0,0) {(A)};
+\fill (1,-1)--(1,1)--(5,0)--cycle;
+\node[right] at (6,0) {(B)};
+\fill (9,-2)--(11,-2)--(10,1)--cycle;
+\node[right] at (14,0) {(C)};
+\fill (17,1)--(19,1)--(18,-1.8)--cycle;
+\node[right] at (22,0) {(D)};
+\fill (25,-1)--(27,-2)--(28,1)--cycle;
+\node[right] at (31,0) {(E)};
+\fill (33,0)--(37,1)--(37,-1)--cycle;
+\end{tikzpicture}
+\end{center}
+
+$\text{(A)}\ 11 \qquad \text{(B)}\ 12 \qquad \text{(C)}\ 13 \qquad \text{(D)}\ 14 \qquad \text{(E)}\ 15$
+
+\choices{Gambar (A)}{Gambar (B)}{Gambar (C)}{Gambar (D)}{Gambar (E)}
+\end{problem}
+
+\begin{problem-en}
+The square in the first diagram ``rolls'' clockwise around the fixed regular hexagon until it reaches the bottom. In which position will the solid triangle be in diagram $4$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+\draw[thick] (2,0)--(1,{sqrt(3)})--(-1,{sqrt(3)})--(-2,0)--(-1,{-sqrt(3)})--(1,{-sqrt(3)})--cycle;
+\draw[thick] (1,{sqrt(3)})--(1,{2+sqrt(3)})--(-1,{2+sqrt(3)})--(-1,{sqrt(3)})--cycle;
+\fill (0.4,{sqrt(3)})--(0,3.35)--(-0.4,{sqrt(3)})--cycle;
+\node[below] at (0,-2) {1.};
+\draw (1,{1+sqrt(3)}) arc (90:-60:1);
+\draw (1.5,{sqrt(3)/2})--(1.75,1.7);
+\draw (1.5,{sqrt(3)/2})--(2.2,1);
+\draw[thick] (7,0)--(6,{sqrt(3)})--(4,{sqrt(3)})--(3,0)--(4,{-sqrt(3)})--(6,{-sqrt(3)})--cycle;
+\draw[thick] (7,0)--(6,{sqrt(3)})--({6+sqrt(3)},{1+sqrt(3)})--({7+sqrt(3)},1)--cycle;
+\node[below] at (5,-2) {2.};
+\draw ({7+cos(30)},{sin(30)}) arc (30:-120:1);
+\draw (6.5,{-sqrt(3)/2})--(7.1,-0.7);
+\draw (6.5,{-sqrt(3)/2})--(6.8,-1.5);
+\draw[thick] (14,0)--(13,{sqrt(3)})--(11,{sqrt(3)})--(10,0)--(11,{-sqrt(3)})--(13,{-sqrt(3)})--cycle;
+\draw[thick] (14,0)--(13,{-sqrt(3)})--({13+sqrt(3)},{-1-sqrt(3)})--({14+sqrt(3)},-1)--cycle;
+\node[below] at (12,-2.5) {3.};
+\draw[thick] (21,0)--(20,{sqrt(3)})--(18,{sqrt(3)})--(17,0)--(18,{-sqrt(3)})--(20,{-sqrt(3)})--cycle;
+\draw[thick] (18,{-sqrt(3)})--(20,{-sqrt(3)})--(20,{-2-sqrt(3)})--(18,{-2-sqrt(3)})--cycle;
+\node[below] at (19,-4) {4.};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+\node[left] at (0,0) {(A)};
+\fill (1,-1)--(1,1)--(5,0)--cycle;
+\node[right] at (6,0) {(B)};
+\fill (9,-2)--(11,-2)--(10,1)--cycle;
+\node[right] at (14,0) {(C)};
+\fill (17,1)--(19,1)--(18,-1.8)--cycle;
+\node[right] at (22,0) {(D)};
+\fill (25,-1)--(27,-2)--(28,1)--cycle;
+\node[right] at (31,0) {(E)};
+\fill (33,0)--(37,1)--(37,-1)--cycle;
+\end{tikzpicture}
+\end{center}
+
+$\text{(A)}\ 11 \qquad \text{(B)}\ 12 \qquad \text{(C)}\ 13 \qquad \text{(D)}\ 14 \qquad \text{(E)}\ 15$
+
+\choices{Figure (A)}{Figure (B)}{Figure (C)}{Figure (D)}{Figure (E)}
+\end{problem-en}

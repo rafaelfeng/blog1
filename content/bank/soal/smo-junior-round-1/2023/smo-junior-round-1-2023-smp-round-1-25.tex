@@ -13,15 +13,11 @@
 %   atribusi: SMO Junior Round 1 2023 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2023-smp-round-1-gll1/SMO_2023_Junior_Section_(Round_1).txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '105'
-% periksa:
-%   - pilihan
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2023-smp-round-1-gll1/asli/smo-junior-round-1-2023-smp-round-1-25.txt
 % ---
 \begin{problem}
-In the following diagram, ABC is a triangle. Points E, D and F lie on the side BC and divide the side into four equal parts. M is the midpoint of AB and CM intersects the line segments AE, AD and AF into the ratio $x : y : z : u$ where $x \ge y \ge z \ge u$ and $x$, $y$, $z$ and $u$ are integers. Find the least possible value of $x + y + z + u$.
+Pada diagram berikut, ABC adalah segitiga. Titik-titik E, D dan F terletak pada sisi BC dan membagi sisi tersebut menjadi empat bagian sama panjang. M adalah titik tengah dari AB dan CM memotong ruas-ruas garis AE, AD dan AF dengan perbandingan $x : y : z : u$ dengan $x \ge y \ge z \ge u$ dan $x$, $y$, $z$ dan $u$ bilangan bulat. Tentukan nilai terkecil yang mungkin dari $x + y + z + u$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -51,3 +47,35 @@ In the following diagram, ABC is a triangle. Points E, D and F lie on the side B
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In the following diagram, ABC is a triangle. Points E, D and F lie on the side BC and divide the side into four equal parts. M is the midpoint of AB and CM intersects the line segments AE, AD and AF into the ratio $x : y : z : u$ where $x \ge y \ge z \ge u$ and $x$, $y$, $z$ and $u$ are integers. Find the least possible value of $x + y + z + u$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\coordinate (A) at (0,0);
+\coordinate (B) at (7,0);
+\coordinate (C) at (5.5,6);
+\coordinate (M) at (3.5,0);
+\coordinate (E) at (5.875,4.5);
+\coordinate (D) at (6.25,3);
+\coordinate (F) at (6.625,1.5);
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\draw (A) -- (E);
+\draw (A) -- (D);
+\draw (A) -- (F);
+\draw[thick] (C) -- (M);
+\node[below left] at (A) {\small A};
+\node[below right] at (B) {\small B};
+\node[above] at (C) {\small C};
+\node[below] at (M) {\small M};
+\node[right] at (E) {\small E};
+\node[right] at (D) {\small D};
+\node[right] at (F) {\small F};
+\node at (5.2,4.9) {\small $x$};
+\node at (4.75,3.3) {\small $y$};
+\node at (4.3,1.9) {\small $z$};
+\node at (3.9,0.8) {\small $u$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

@@ -7,7 +7,7 @@
 %   tahun: 2008
 %   peserta: beregu
 %   nomor: '2'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2008
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2008-beregu-5elp/gemini-code-1797808913431.txt
@@ -15,7 +15,7 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2008-beregu-5elp/asli/iwymic-2008-beregu-2.txt
 % ---
 \begin{problem}
-Cover up as few of the $64$ squares in the following $8\times 8$ table as possible so that neither two uncovered numbers in the same row nor in the same column are the same. Two squares sharing a common side cannot both be covered.
+Tutuplah sesedikit mungkin dari 64 kotak pada tabel $8\times8$ berikut sehingga tidak ada dua bilangan yang tidak tertutup pada baris yang sama maupun pada kolom yang sama yang sama. Dua kotak yang berbagi sisi tidak boleh keduanya tertutup.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.65]
@@ -37,3 +37,27 @@ Cover up as few of the $64$ squares in the following $8\times 8$ table as possib
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+Cover up as few of the $64$ squares in the following $8\times 8$ table as possible so that neither two uncovered numbers in the same row nor in the same column are the same. Two squares sharing a common side cannot both be covered.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+\draw[line cap=rect] (0,0) grid (8,8);
+\foreach \row [count=\r from 0] in {
+{6,4,5,7,7,3,3,5},
+{4,8,4,3,6,7,5,1},
+{3,1,5,7,7,7,6,2},
+{7,5,5,8,8,4,2,3},
+{4,5,6,5,8,1,7,3},
+{3,3,3,6,1,8,8,3},
+{1,7,3,2,3,6,4,8},
+{1,6,2,2,4,5,8,7},
+}{
+\foreach \val [count=\c from 0] in \row {
+\node at (\c+0.5, 7.5-\r) {\val};
+}
+}
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

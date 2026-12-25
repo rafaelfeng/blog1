@@ -6,7 +6,7 @@
 %   kompetisi: IWYMIC
 %   tahun: 2018
 %   nomor: '1'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC Individual 2018
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2018-egok/gemini-code-1797776419147.txt
@@ -15,7 +15,7 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2018-egok/asli/iwymic-2018-1.txt
 % ---
 \begin{problem}
-The diagram shows five collinear towns connected by semicircular roads. A journey is defined as travelling between two towns along a semicircle. In how many possible ways can we start and end at Town $5$ after four journeys if the journeys may be repeated?
+Gambar tersebut menunjukkan lima kota segaris yang dihubungkan oleh jalan-jalan setengah lingkaran. Sebuah perjalanan didefinisikan sebagai bepergian antara dua kota sepanjang sebuah setengah lingkaran. Dalam berapa banyak cara yang mungkin kita dapat mulai dan berakhir di Kota 5 setelah empat perjalanan jika perjalanan-perjalanan boleh diulang?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.75]
@@ -32,3 +32,22 @@ The diagram shows five collinear towns connected by semicircular roads. A journe
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+The diagram shows five collinear towns connected by semicircular roads. A journey is defined as travelling between two towns along a semicircle. In how many possible ways can we start and end at Town $5$ after four journeys if the journeys may be repeated?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+ \draw (4,0) circle (4);
+ \draw (6,0) circle (2);
+ \draw (5,0) circle (1);
+ \draw (5.5,0) circle (0.5);
+ \foreach \x in {0,4,5,6,8} \fill (\x,0) circle (0.08);
+ \node[left] at (0,0) {$1$};
+ \node[left] at (4,0) {$2$};
+ \node[left] at (5,0) {$3$};
+ \node[right] at (6,0) {$4$};
+ \node[right] at (8,0) {$5$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

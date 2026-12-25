@@ -17,5 +17,28 @@
 % asli: content/bank/masuk/2026-12-23-osn-p-sd-2005-2026/asli/osn-p-sd-2010-provinsi-36.txt
 % ---
 \begin{problem}
-Terdapat 2 buah bilangan, masing-masing disusun oleh angka 2, 3, 5, 7 dan 8. Selisih antara kedua bilangan tersebut adalah 2160. Dua bilangan tersebut adalah \ldots
+Perhatikan gambar di bawah.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+ \coordinate (S) at (0,0);
+ \coordinate (R) at (4,0);
+ \coordinate (B) at (4.47,0);
+ \coordinate (P) at (0,2);
+ \coordinate (Q) at (4,2);
+ \coordinate (A) at (0,4.47);
+ \draw[thick] (S) -- (B);
+ \draw[thick] (S) -- (A);
+ \draw[thick] (A) arc (90:0:4.47);
+ \draw[thick] (S) rectangle (4,2);
+ \node[left] at (0,2) {P};
+ \node[below left] at (0,0) {S};
+ \node[below] at (4,0) {R};
+ \node[below right] at (4.47,0) {B};
+ \node[above left] at (0,4.47) {A};
+ \node[right] at (4,2) {Q};
+\end{tikzpicture}
+\end{center}
+
+Jika PQ = 2 PS dan $\pi : PS = 8 : 3$ maka tentukan perbandingan luas persegi panjang dengan seperempat lingkaran.
 \end{problem}

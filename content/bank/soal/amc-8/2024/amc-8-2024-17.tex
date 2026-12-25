@@ -11,12 +11,10 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-20-amc-8-2024-bbgf/gemini-code-1797773600367.txt
 %   ditambahkan: '2026-12-20'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-20-amc-8-2024-bbgf/asli/amc-8-2024-17.txt
 % ---
 \begin{problem}
-A chess king is said to ``attack'' all squares one step away from it (basically any square right next to it in any direction), horizontally, vertically, or diagonally. For instance, a king on the center square of a $3 \times 3$ grid attacks all $8$ other squares, as shown below. Suppose a white king and a black king are placed on different squares of a $3 \times 3$ grid so that they do not attack each other. In how many ways can this be done?
+Sebuah raja catur dikatakan menyerang semua petak yang berjarak satu langkah darinya (pada dasarnya petak mana pun tepat di sebelahnya ke arah mana pun), mendatar, tegak, atau diagonal. Sebagai contoh, sebuah raja pada petak tengah sebuah kisi 3 x 3 menyerang kedelapan petak lainnya, seperti yang ditunjukkan di bawah. Misalkan sebuah raja putih dan sebuah raja hitam ditempatkan pada petak-petak berbeda dari kisi 3 x 3 sehingga keduanya tidak saling menyerang. Dalam berapa cara hal ini dapat dilakukan?
 
 \begin{center}
 \begin{tikzpicture}[scale=1]
@@ -35,3 +33,24 @@ A chess king is said to ``attack'' all squares one step away from it (basically 
 
 \choices{$20$}{$24$}{$27$}{$28$}{$32$}
 \end{problem}
+
+\begin{problem-en}
+A chess king is said to ``attack'' all squares one step away from it (basically any square right next to it in any direction), horizontally, vertically, or diagonally. For instance, a king on the center square of a $3 \times 3$ grid attacks all $8$ other squares, as shown below. Suppose a white king and a black king are placed on different squares of a $3 \times 3$ grid so that they do not attack each other. In how many ways can this be done?
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+ \draw (0,0) grid (3,3);
+ \node at (1.5,1.5) {$K$};
+ \draw[->] (1.245,1.245) -- (0.5,0.5);
+ \draw[->] (1.14,1.5) -- (0.5,1.5);
+ \draw[->] (1.245,1.755) -- (0.5,2.5);
+ \draw[->] (1.5,1.86) -- (1.5,2.5);
+ \draw[->] (1.755,1.755) -- (2.5,2.5);
+ \draw[->] (1.86,1.5) -- (2.5,1.5);
+ \draw[->] (1.755,1.245) -- (2.5,0.5);
+ \draw[->] (1.5,1.14) -- (1.5,0.5);
+\end{tikzpicture}
+\end{center}
+
+\choices{$20$}{$24$}{$27$}{$28$}{$32$}
+\end{problem-en}

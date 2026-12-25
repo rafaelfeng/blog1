@@ -8,20 +8,16 @@
 %   jenjang: SD
 %   peserta: individu
 %   nomor: '13'
-%   negara: International
+%   negara: Internasional
 %   bidang: ge
 %   atribusi: EMIC 2021 SD
 %   asal: masuk/2026-12-24-emic-2021-sd-individu-n94v/EMIC_2021_Individual_Contest.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: 18 (computed; the answer key file in the source folder is empty)
-% periksa:
-%   - pilihan
 % asli: content/bank/masuk/2026-12-24-emic-2021-sd-individu-n94v/asli/emic-2021-sd-individu-13.txt
 % ---
 \begin{problem}
-In the diagram below, $ABCD$ is a parallelogram where its perimeter is 54 cm, $\angle DAB=60^\circ$ and $\angle DBC=90^\circ$. What is the length, in cm, of $AB$?
+Pada diagram di bawah, $ABCD$ adalah jajargenjang yang kelilingnya 54 cm, $\angle DAB=60^\circ$, dan $\angle DBC=90^\circ$. Berapa panjang, dalam cm, dari $AB$?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.3]
@@ -39,3 +35,23 @@ In the diagram below, $ABCD$ is a parallelogram where its perimeter is 54 cm, $\
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+In the diagram below, $ABCD$ is a parallelogram where its perimeter is 54 cm, $\angle DAB=60^\circ$ and $\angle DBC=90^\circ$. What is the length, in cm, of $AB$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.3]
+ \coordinate (A) at (0,7.794);
+ \coordinate (B) at (18,7.794);
+ \coordinate (D) at (4.5,0);
+ \coordinate (C) at (22.5,0);
+ \draw (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw (B) -- (D);
+ \node[above left] at (A) {$A$};
+ \node[above right] at (B) {$B$};
+ \node[below right] at (C) {$C$};
+ \node[below left] at (D) {$D$};
+ \node at (1.6,6.6) {\small $60^\circ$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

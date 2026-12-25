@@ -1,0 +1,157 @@
+% ---
+% id: ajhsme-1993-11
+% status: tinjau
+% sumber:
+%   label: AJHSME 1993/11
+%   kompetisi: AJHSME
+%   tahun: 1993
+%   nomor: '11'
+%   negara: Amerika Serikat
+%   bidang: al
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1993_AJHSME_Problems/Problem_11
+%   atribusi: AJHSME 1993
+%   asal: Archive 3.zip (AJHSME_1993.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Perhatikan histogram nilai $81$ siswa yang mengikuti sebuah tes ini:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+\draw (0,0)--(26,0);
+\draw (1,1)--(25,1);
+\draw (3,2)--(25,2);
+\draw (5,3)--(23,3);
+\draw (5,4)--(21,4);
+\draw (7,5)--(21,5);
+\draw (9,6)--(21,6);
+\draw (11,7)--(19,7);
+\draw (11,8)--(19,8);
+\draw (11,9)--(19,9);
+\draw (11,10)--(19,10);
+\draw (13,11)--(19,11);
+\draw (13,12)--(19,12);
+\draw (13,13)--(17,13);
+\draw (13,14)--(17,14);
+\draw (15,15)--(17,15);
+\draw (15,16)--(17,16);
+\draw (1,0)--(1,1);
+\draw (3,0)--(3,2);
+\draw (5,0)--(5,4);
+\draw (7,0)--(7,5);
+\draw (9,0)--(9,6);
+\draw (11,0)--(11,10);
+\draw (13,0)--(13,14);
+\draw (15,0)--(15,16);
+\draw (17,0)--(17,16);
+\draw (19,0)--(19,12);
+\draw (21,0)--(21,6);
+\draw (23,0)--(23,3);
+\draw (25,0)--(25,2);
+\foreach \a in {1,...,12} {\draw (2*\a,-0.25)--(2*\a,0.25);}
+\node at (2,-0.25) [below] {$40$};
+\node at (4,-0.25) [below] {$45$};
+\node at (6,-0.25) [below] {$50$};
+\node at (8,-0.25) [below] {$55$};
+\node at (10,-0.25) [below] {$60$};
+\node at (12,-0.25) [below] {$65$};
+\node at (14,-0.25) [below] {$70$};
+\node at (16,-0.25) [below] {$75$};
+\node at (18,-0.25) [below] {$80$};
+\node at (20,-0.25) [below] {$85$};
+\node at (22,-0.25) [below] {$90$};
+\node at (24,-0.25) [below] {$95$};
+\node at (2,1) [above] {$1$};
+\node at (4,2) [above] {$2$};
+\node at (6,4) [above] {$4$};
+\node at (8,5) [above] {$5$};
+\node at (10,6) [above] {$6$};
+\node at (12,10) [above] {$10$};
+\node at (14,14) [above] {$14$};
+\node at (16,16) [above] {$16$};
+\node at (18,12) [above] {$12$};
+\node at (20,6) [above] {$6$};
+\node at (22,3) [above] {$3$};
+\node at (24,2) [above] {$2$};
+\node at (4,8) [above] {Number};
+\node at (4,7) [above] {of Students};
+\node at (14,18) [above] {$\textbf{STUDENT TEST SCORES}$};
+\end{tikzpicture}
+\end{center}
+
+Mediannya terletak pada interval berlabel
+
+\choices{$60$}{$65$}{$70$}{$75$}{$80$}
+\end{problem}
+
+\begin{problem-en}
+Consider this histogram of the scores for $81$ students taking a test:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+\draw (0,0)--(26,0);
+\draw (1,1)--(25,1);
+\draw (3,2)--(25,2);
+\draw (5,3)--(23,3);
+\draw (5,4)--(21,4);
+\draw (7,5)--(21,5);
+\draw (9,6)--(21,6);
+\draw (11,7)--(19,7);
+\draw (11,8)--(19,8);
+\draw (11,9)--(19,9);
+\draw (11,10)--(19,10);
+\draw (13,11)--(19,11);
+\draw (13,12)--(19,12);
+\draw (13,13)--(17,13);
+\draw (13,14)--(17,14);
+\draw (15,15)--(17,15);
+\draw (15,16)--(17,16);
+\draw (1,0)--(1,1);
+\draw (3,0)--(3,2);
+\draw (5,0)--(5,4);
+\draw (7,0)--(7,5);
+\draw (9,0)--(9,6);
+\draw (11,0)--(11,10);
+\draw (13,0)--(13,14);
+\draw (15,0)--(15,16);
+\draw (17,0)--(17,16);
+\draw (19,0)--(19,12);
+\draw (21,0)--(21,6);
+\draw (23,0)--(23,3);
+\draw (25,0)--(25,2);
+\foreach \a in {1,...,12} {\draw (2*\a,-0.25)--(2*\a,0.25);}
+\node at (2,-0.25) [below] {$40$};
+\node at (4,-0.25) [below] {$45$};
+\node at (6,-0.25) [below] {$50$};
+\node at (8,-0.25) [below] {$55$};
+\node at (10,-0.25) [below] {$60$};
+\node at (12,-0.25) [below] {$65$};
+\node at (14,-0.25) [below] {$70$};
+\node at (16,-0.25) [below] {$75$};
+\node at (18,-0.25) [below] {$80$};
+\node at (20,-0.25) [below] {$85$};
+\node at (22,-0.25) [below] {$90$};
+\node at (24,-0.25) [below] {$95$};
+\node at (2,1) [above] {$1$};
+\node at (4,2) [above] {$2$};
+\node at (6,4) [above] {$4$};
+\node at (8,5) [above] {$5$};
+\node at (10,6) [above] {$6$};
+\node at (12,10) [above] {$10$};
+\node at (14,14) [above] {$14$};
+\node at (16,16) [above] {$16$};
+\node at (18,12) [above] {$12$};
+\node at (20,6) [above] {$6$};
+\node at (22,3) [above] {$3$};
+\node at (24,2) [above] {$2$};
+\node at (4,8) [above] {Number};
+\node at (4,7) [above] {of Students};
+\node at (14,18) [above] {$\textbf{STUDENT TEST SCORES}$};
+\end{tikzpicture}
+\end{center}
+
+The median is in the interval labeled
+
+\choices{$60$}{$65$}{$70$}{$75$}{$80$}
+\end{problem-en}

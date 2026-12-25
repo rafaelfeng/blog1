@@ -1,0 +1,98 @@
+% ---
+% id: amc-10-2007-a-18
+% status: tinjau
+% sumber:
+%   label: AMC 10 2007 A/18
+%   kompetisi: AMC 10
+%   tahun: 2007
+%   babak: A
+%   nomor: '18'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2007_AMC_10A_Problems/Problem_18
+%   atribusi: AMC 10 2007 A
+%   asal: Archive 3.zip (AMC_10A_2007.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Perhatikan poligon bersisi $12$ $ABCDEFGHIJKL$, seperti ditunjukkan. Masing-masing sisinya panjangnya $4$, dan setiap dua sisi berurutan membentuk sudut siku-siku. Misalkan $\overline{AG}$ dan $\overline{CH}$ bertemu di $M$. Berapakah luas segiempat $ABCM$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+\coordinate (A) at (1,3);
+\coordinate (B) at (2,3);
+\coordinate (C) at (2,2);
+\coordinate (D) at (3,2);
+\coordinate (E) at (3,1);
+\coordinate (F) at (2,1);
+\coordinate (G) at (2,0);
+\coordinate (H) at (1,0);
+\coordinate (I) at (1,1);
+\coordinate (J) at (0,1);
+\coordinate (K) at (0,2);
+\coordinate (L) at (1,2);
+\coordinate (M) at (1.6,1.2);
+\draw (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- (G) -- (H) -- (I) -- (J) -- (K) -- (L) -- cycle;
+\draw (A) -- (G);
+\draw (H) -- (C);
+\fill (M) circle (1.5pt);
+\node at (A) [anchor=south east] {$A$};
+\node at (B) [anchor=south west] {$B$};
+\node at (C) [anchor=south west] {$C$};
+\node at (D) [anchor=south west] {$D$};
+\node at (E) [anchor=north west] {$E$};
+\node at (F) [anchor=north west] {$F$};
+\node at (G) [anchor=north west] {$G$};
+\node at (H) [anchor=north east] {$H$};
+\node at (I) [anchor=north east] {$I$};
+\node at (J) [anchor=north east] {$J$};
+\node at (K) [anchor=south east] {$K$};
+\node at (L) [anchor=south east] {$L$};
+\node at (M) [anchor=east] {$M$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{44}{3}$}{$16$}{$\frac{88}{5}$}{$20$}{$\frac{62}{3}$}
+\end{problem}
+
+\begin{problem-en}
+Consider the $12$-sided polygon $ABCDEFGHIJKL$, as shown. Each of its sides has length $4$, and each two consecutive sides form a right angle. Suppose that $\overline{AG}$ and $\overline{CH}$ meet at $M$. What is the area of quadrilateral $ABCM$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+\coordinate (A) at (1,3);
+\coordinate (B) at (2,3);
+\coordinate (C) at (2,2);
+\coordinate (D) at (3,2);
+\coordinate (E) at (3,1);
+\coordinate (F) at (2,1);
+\coordinate (G) at (2,0);
+\coordinate (H) at (1,0);
+\coordinate (I) at (1,1);
+\coordinate (J) at (0,1);
+\coordinate (K) at (0,2);
+\coordinate (L) at (1,2);
+\coordinate (M) at (1.6,1.2);
+\draw (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- (G) -- (H) -- (I) -- (J) -- (K) -- (L) -- cycle;
+\draw (A) -- (G);
+\draw (H) -- (C);
+\fill (M) circle (1.5pt);
+\node at (A) [anchor=south east] {$A$};
+\node at (B) [anchor=south west] {$B$};
+\node at (C) [anchor=south west] {$C$};
+\node at (D) [anchor=south west] {$D$};
+\node at (E) [anchor=north west] {$E$};
+\node at (F) [anchor=north west] {$F$};
+\node at (G) [anchor=north west] {$G$};
+\node at (H) [anchor=north east] {$H$};
+\node at (I) [anchor=north east] {$I$};
+\node at (J) [anchor=north east] {$J$};
+\node at (K) [anchor=south east] {$K$};
+\node at (L) [anchor=south east] {$L$};
+\node at (M) [anchor=east] {$M$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{44}{3}$}{$16$}{$\frac{88}{5}$}{$20$}{$\frac{62}{3}$}
+\end{problem-en}

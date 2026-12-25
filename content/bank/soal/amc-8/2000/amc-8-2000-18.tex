@@ -1,0 +1,55 @@
+% ---
+% id: amc-8-2000-18
+% status: tinjau
+% sumber:
+%   label: AMC 8 2000/18
+%   kompetisi: AMC 8
+%   tahun: 2000
+%   nomor: '18'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_8_Problems/Problem_18
+%   atribusi: AMC 8 2000
+%   asal: Archive 3.zip (AMC_8_2000.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: E
+% ---
+\begin{problem}
+Perhatikan dua segiempat papan berpaku ini. Manakah dari pernyataan-pernyataan berikut yang benar?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\foreach \a in {0,1,2,3,4} {
+\foreach \b in {0,1,2,3,4} {
+\fill (\a,\b) circle (2pt);
+}
+}
+\draw[thick] (0,3)--(0,4)--(1,3)--(1,2)--cycle;
+\draw[thick] (2,1)--(4,2)--(3,1)--(3,0)--cycle;
+\node[right] at (0.4,3) {I};
+\node[left] at (2.9,1) {II};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\text{Luas segiempat I lebih besar daripada luas segiempat II.}$}{$\text{Luas segiempat I lebih kecil daripada luas segiempat II.}$}{$\text{Kedua segiempat memiliki luas yang sama dan keliling yang sama.}$}{$\text{Kedua segiempat memiliki luas yang sama, tetapi keliling I lebih besar daripada keliling II.}$}{$\text{Kedua segiempat memiliki luas yang sama, tetapi keliling I lebih kecil daripada keliling II.}$}
+\end{problem}
+
+\begin{problem-en}
+Consider these two geoboard quadrilaterals. Which of the following statements is true?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\foreach \a in {0,1,2,3,4} {
+\foreach \b in {0,1,2,3,4} {
+\fill (\a,\b) circle (2pt);
+}
+}
+\draw[thick] (0,3)--(0,4)--(1,3)--(1,2)--cycle;
+\draw[thick] (2,1)--(4,2)--(3,1)--(3,0)--cycle;
+\node[right] at (0.4,3) {I};
+\node[left] at (2.9,1) {II};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\text{The area of quadrilateral I is more than the area of quadrilateral II.}$}{$\text{The area of quadrilateral I is less than the area of quadrilateral II.}$}{$\text{The quadrilaterals have the same area and the same perimeter.}$}{$\text{The quadrilaterals have the same area, but the perimeter of I is more than the perimeter of II.}$}{$\text{The quadrilaterals have the same area, but the perimeter of I is less than the perimeter of II.}$}
+\end{problem-en}

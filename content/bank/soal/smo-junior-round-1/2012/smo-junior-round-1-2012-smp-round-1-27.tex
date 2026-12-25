@@ -13,13 +13,11 @@
 %   atribusi: SMO Junior Round 1 2012 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2012-smp-round-1-ew1f/SMO_2012_Junior_Section_(First_Round).txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '240'
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2012-smp-round-1-ew1f/asli/smo-junior-round-1-2012-smp-round-1-27.txt
 % ---
 \begin{problem}
-Let $ABCDEF$ be a regular hexagon. Let $G$ be a point on $ED$ such that $EG = 3GD$. If the area of $AGEF$ is $100$, find the area of the hexagon $ABCDEF$.
+Misalkan $ABCDEF$ adalah segienam beraturan. Misalkan $G$ adalah titik pada $ED$ sedemikian sehingga $EG = 3GD$. Jika luas $AGEF$ adalah $100$, tentukan luas segienam $ABCDEF$.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.1]
@@ -42,3 +40,28 @@ Let $ABCDEF$ be a regular hexagon. Let $G$ be a point on $ED$ such that $EG = 3G
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+Let $ABCDEF$ be a regular hexagon. Let $G$ be a point on $ED$ such that $EG = 3GD$. If the area of $AGEF$ is $100$, find the area of the hexagon $ABCDEF$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\coordinate (E) at (-1,1.732);
+\coordinate (D) at (1,1.732);
+\coordinate (C) at (2,0);
+\coordinate (B) at (1,-1.732);
+\coordinate (A) at (-1,-1.732);
+\coordinate (F) at (-2,0);
+\coordinate (G) at (0.5,1.732);
+\draw[thick] (E) -- (D) -- (C) -- (B) -- (A) -- (F) -- cycle;
+\draw[thick] (A) -- (G);
+\node[above left] at (E) {$E$};
+\node[above] at (G) {$G$};
+\node[above right] at (D) {$D$};
+\node[right] at (C) {$C$};
+\node[below right] at (B) {$B$};
+\node[below left] at (A) {$A$};
+\node[left] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

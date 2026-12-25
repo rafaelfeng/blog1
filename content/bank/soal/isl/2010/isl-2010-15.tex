@@ -12,12 +12,22 @@
 %   atribusi: ISL 2010
 %   asal: masuk/2026-12-24-isl-2010-8d1y/IMO_Shortlist_2010.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
-% jawaban: proof
 % asli: content/bank/masuk/2026-12-24-isl-2010-8d1y/asli/isl-2010-15.txt
 % ---
 \begin{problem}
+(C6) Diberikan bilangan asli $k$ dan dua bilangan bulat lainnya $b > w > 1$. Terdapat dua tali mutiara, tali berisi $b$ mutiara hitam dan tali berisi $w$ mutiara putih. Panjang tali adalah banyaknya mutiara padanya.
+
+Tali-tali ini dipotong dalam beberapa langkah dengan aturan berikut. Pada setiap langkah:
+\begin{itemize}
+\item[(i)] Tali-tali diurutkan menurut panjangnya dalam urutan taknaik. Jika terdapat beberapa tali dengan panjang sama, maka yang putih mendahului yang hitam. Kemudian $k$ yang pertama (jika terdiri dari lebih dari satu mutiara) dipilih; jika terdapat kurang dari $k$ tali yang lebih panjang dari $1$, maka seseorang memilih semuanya.
+\item[(ii)] Berikutnya, seseorang memotong setiap tali yang dipilih menjadi dua bagian yang berbeda panjangnya paling banyak satu.
+\end{itemize}
+(Sebagai contoh, jika terdapat tali berisi $5$, $4$, $4$, $2$ mutiara hitam, tali berisi $8$, $4$, $3$ mutiara putih dan $k = 4$, maka tali berisi $8$ putih, $5$ hitam, $4$ putih dan $4$ hitam dipotong menjadi bagian-bagian $(4, 4)$, $(3, 2)$, $(2, 2)$ dan $(2, 2)$, berturut-turut.)
+
+Proses berhenti segera setelah langkah ketika mutiara putih terisolasi pertama muncul. Buktikan bahwa pada tahap ini, masih akan ada tali berisi sedikitnya dua mutiara hitam.
+\end{problem}
+
+\begin{problem-en}
 (C6) Given a positive integer $k$ and other two integers $b > w > 1$. There are two strings of pearls, a string of $b$ black pearls and a string of $w$ white pearls. The length of a string is the number of pearls on it.
 
 One cuts these strings in some steps by the following rules. In each step:
@@ -28,4 +38,4 @@ One cuts these strings in some steps by the following rules. In each step:
 (For instance, if there are strings of $5$, $4$, $4$, $2$ black pearls, strings of $8$, $4$, $3$ white pearls and $k = 4$, then the strings of $8$ white, $5$ black, $4$ white and $4$ black pearls are cut into the parts $(4, 4)$, $(3, 2)$, $(2, 2)$ and $(2, 2)$, respectively.)
 
 The process stops immediately after the step when a first isolated white pearl appears. Prove that at this stage, there will still exist a string of at least two black pearls.
-\end{problem}
+\end{problem-en}

@@ -13,13 +13,11 @@
 %   atribusi: SMO Junior Round 1 2022 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2022-smp-round-1-ckz2/SMO_2022_Junior_Section_(Round_1).txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '3264'
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2022-smp-round-1-ckz2/asli/smo-junior-round-1-2022-smp-round-1-25.txt
 % ---
 \begin{problem}
-The following diagram shows a rectangle that is partitioned into 17 squares. If the two smallest squares, shaded in grey, have sides of length 2, what is the area of the rectangle?
+Diagram berikut menunjukkan persegi panjang yang dipartisi menjadi 17 persegi. Jika dua persegi terkecil, yang diarsir abu-abu, memiliki sisi-sisi sepanjang 2, berapakah luas persegi panjang tersebut?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.11]
@@ -43,3 +41,29 @@ The following diagram shows a rectangle that is partitioned into 17 squares. If 
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+The following diagram shows a rectangle that is partitioned into 17 squares. If the two smallest squares, shaded in grey, have sides of length 2, what is the area of the rectangle?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.11]
+\draw (0,24) rectangle (27,51);
+\draw (27,35) rectangle (43,51);
+\draw (43,30) rectangle (64,51);
+\draw (27,24) rectangle (38,35);
+\draw (38,30) rectangle (43,35);
+\draw (38,20) rectangle (48,31);
+\draw (48,14) rectangle (64,30);
+\draw (0,0) rectangle (24,24);
+\draw (24,14) rectangle (34,24);
+\draw (34,20) rectangle (38,24);
+\draw (34,14) rectangle (40,20);
+\draw (40,12) rectangle (48,20);
+\draw (24,0) rectangle (38,14);
+\draw[fill=gray!60] (38,12) rectangle (40,14);
+\draw (38,0) rectangle (50,12);
+\draw[fill=gray!60] (48,12) rectangle (50,14);
+\draw (50,0) rectangle (64,14);
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

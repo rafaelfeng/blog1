@@ -1,0 +1,54 @@
+% ---
+% id: aime-2014-i-1
+% status: tinjau
+% sumber:
+%   label: AIME 2014 I/1
+%   kompetisi: AIME
+%   tahun: 2014
+%   babak: I
+%   nomor: '1'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2014_AIME_I_Problems/Problem_1
+%   atribusi: AIME 2014 I
+%   asal: Archive 3.zip (AIME_I_2014.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: '790'
+% ---
+\begin{problem}
+Kedelapan lubang tali sebuah sepatu kets semuanya terletak pada sebuah persegi panjang, empat lubang berjarak sama pada masing-masing sisi yang lebih panjang. Persegi panjang tersebut memiliki lebar 50 mm dan panjang 80 mm. Terdapat satu lubang di setiap titik sudut persegi panjang. Tali sepatu itu sendiri harus melewati lubang-lubang titik sudut di sepanjang sisi lebar persegi panjang kemudian menyilang di antara lubang-lubang berurutan hingga mencapai dua lubang di sisi lebar persegi panjang yang lain seperti yang ditunjukkan. Setelah melewati lubang-lubang terakhir ini, masing-masing ujung tali harus memanjang setidaknya 200 mm lebih jauh agar simpul dapat diikat. Tentukan panjang minimum tali dalam milimeter.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.032]
+\draw[gray,line width=0.7pt] (0,0)--(0,-240)--(150,-240)--(150,0)--cycle;
+\foreach \i in {0,1,2,3} {
+ \fill[white] (0,{-80*\i}) circle (5);
+ \draw[line width=0.7pt] (0,{-80*\i}) circle (5);
+ \fill[white] (150,{-80*\i}) circle (5);
+ \draw[line width=0.7pt] (150,{-80*\i}) circle (5);
+}
+\draw[line width=1pt] plot[smooth] coordinates {(-20,-30) (-90,-135) (-102,-147) (-152,-150) (-155,-140) (-135,-40) (-50,-4) (0,0)}
+ --(150,-80)--(0,-160)--(150,-240)--(0,-240)--(150,-160)--(0,-80)--(150,0);
+\draw[line width=1pt] plot[smooth] coordinates {(170,-30) (240,-135) (252,-147) (302,-150) (305,-140) (285,-40) (200,-4) (150,0)};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
+The 8 eyelets for the lace of a sneaker all lie on a rectangle, four equally spaced on each of the longer sides. The rectangle has a width of 50 mm and a length of 80 mm. There is one eyelet at each vertex of the rectangle. The lace itself must pass between the vertex eyelets along a width side of the rectangle and then crisscross between successive eyelets until it reaches the two eyelets at the other width side of the rectangle as shown. After passing through these final eyelets, each of the ends of the lace must extend at least 200 mm farther to allow a knot to be tied. Find the minimum length of the lace in millimeters.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.032]
+\draw[gray,line width=0.7pt] (0,0)--(0,-240)--(150,-240)--(150,0)--cycle;
+\foreach \i in {0,1,2,3} {
+ \fill[white] (0,{-80*\i}) circle (5);
+ \draw[line width=0.7pt] (0,{-80*\i}) circle (5);
+ \fill[white] (150,{-80*\i}) circle (5);
+ \draw[line width=0.7pt] (150,{-80*\i}) circle (5);
+}
+\draw[line width=1pt] plot[smooth] coordinates {(-20,-30) (-90,-135) (-102,-147) (-152,-150) (-155,-140) (-135,-40) (-50,-4) (0,0)}
+ --(150,-80)--(0,-160)--(150,-240)--(0,-240)--(150,-160)--(0,-80)--(150,0);
+\draw[line width=1pt] plot[smooth] coordinates {(170,-30) (240,-135) (252,-147) (302,-150) (305,-140) (285,-40) (200,-4) (150,0)};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

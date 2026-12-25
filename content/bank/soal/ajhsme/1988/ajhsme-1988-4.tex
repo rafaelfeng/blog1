@@ -1,0 +1,65 @@
+% ---
+% id: ajhsme-1988-4
+% status: tinjau
+% sumber:
+%   label: AJHSME 1988/4
+%   kompetisi: AJHSME
+%   tahun: 1988
+%   nomor: '4'
+%   negara: Amerika Serikat
+%   bidang: ko
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=1988_AJHSME_Problems/Problem_4
+%   atribusi: AJHSME 1988
+%   asal: Archive 3.zip (AJHSME_1988.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Bangun tersebut terdiri dari persegi-persegi terang dan gelap yang berselang-seling. Banyaknya persegi gelap melebihi banyaknya persegi terang sebesar
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+\foreach \r in {1,...,8} {
+ \foreach \c in {0,...,14} {
+ \pgfmathtruncatemacro{\n}{2*\r-1}
+ \ifnum\c<\n
+ \pgfmathtruncatemacro{\xx}{8-\r+\c}
+ \pgfmathtruncatemacro{\yy}{\r-1}
+ \ifodd\c
+ \filldraw[fill=white,draw=black] (\xx,\yy) rectangle (\xx+1,\yy+1);
+ \else
+ \filldraw[fill=black,draw=black] (\xx,\yy) rectangle (\xx+1,\yy+1);
+ \fi
+ \fi
+ }
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$7$}{$8$}{$9$}{$10$}{$11$}
+\end{problem}
+
+\begin{problem-en}
+The figure consists of alternating light and dark squares. The number of dark squares exceeds the number of light squares by
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+\foreach \r in {1,...,8} {
+ \foreach \c in {0,...,14} {
+ \pgfmathtruncatemacro{\n}{2*\r-1}
+ \ifnum\c<\n
+ \pgfmathtruncatemacro{\xx}{8-\r+\c}
+ \pgfmathtruncatemacro{\yy}{\r-1}
+ \ifodd\c
+ \filldraw[fill=white,draw=black] (\xx,\yy) rectangle (\xx+1,\yy+1);
+ \else
+ \filldraw[fill=black,draw=black] (\xx,\yy) rectangle (\xx+1,\yy+1);
+ \fi
+ \fi
+ }
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$7$}{$8$}{$9$}{$10$}{$11$}
+\end{problem-en}

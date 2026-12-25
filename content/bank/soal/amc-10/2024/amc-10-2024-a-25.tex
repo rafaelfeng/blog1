@@ -1,0 +1,56 @@
+% ---
+% id: amc-10-2024-a-25
+% status: tinjau
+% sumber:
+%   label: AMC 10 2024 A/25
+%   kompetisi: AMC 10
+%   tahun: 2024
+%   babak: A
+%   nomor: '25'
+%   negara: Amerika Serikat
+%   bidang: ko
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2024_AMC_10A_Problems/Problem_25
+%   atribusi: AMC 10 2024 A
+%   asal: Archive 3.zip (AMC_10A_2024.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Gambar di bawah ini menunjukkan kisi titik-titik selebar $8$ sel dan setinggi $3$ sel yang terdiri dari persegi-persegi $1''\times1''$. Carl menempatkan tusuk gigi 1 inci di sepanjang beberapa sisi persegi-persegi untuk menciptakan sebuah loop tertutup yang tidak memotong dirinya sendiri. Bilangan-bilangan dalam sel-sel menunjukkan banyak sisi persegi itu yang harus ditutupi tusuk gigi, dan berapa pun banyak tusuk gigi diperbolehkan jika tidak ada bilangan yang tertulis. Dalam berapa banyak cara Carl dapat menempatkan tusuk-tusuk gigi?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\foreach \i in {0,...,8} {
+ \draw[dotted] (\i,0) -- (\i,3);
+}
+\foreach \i in {0,...,3} {
+ \draw[dotted] (0,\i) -- (8,\i);
+}
+\foreach \i in {0,...,7} {
+ \node at (\i+0.5,1.5) {1};
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$130$}{$144$}{$146$}{$162$}{$196$}
+\end{problem}
+
+\begin{problem-en}
+The figure below shows a dotted grid $8$ cells wide and $3$ cells tall consisting of $1''\times1''$ squares. Carl places $1$-inch toothpicks along some of the sides of the squares to create a closed loop that does not intersect itself. The numbers in the cells indicate the number of sides of that square that are to be covered by toothpicks, and any number of toothpicks are allowed if no number is written. In how many ways can Carl place the toothpicks?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\foreach \i in {0,...,8} {
+ \draw[dotted] (\i,0) -- (\i,3);
+}
+\foreach \i in {0,...,3} {
+ \draw[dotted] (0,\i) -- (8,\i);
+}
+\foreach \i in {0,...,7} {
+ \node at (\i+0.5,1.5) {1};
+}
+\end{tikzpicture}
+\end{center}
+
+\choices{$130$}{$144$}{$146$}{$162$}{$196$}
+\end{problem-en}

@@ -1,0 +1,53 @@
+% ---
+% id: osn-k-sd-2024-kabupaten-kota-30
+% status: tinjau
+% sumber:
+%   label: OSN-K SD 2024 Kabupaten/Kota/30
+%   kompetisi: OSN-K SD
+%   tahun: 2024
+%   jenjang: SD
+%   babak: Kabupaten/Kota
+%   nomor: '30'
+%   negara: Indonesia
+%   bidang: ko
+%   atribusi: OSN-K SD 2024
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SD_2024.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: B
+% ---
+\begin{problem}
+Pak marto penjual umbul-umbul. Satu umbul-umbul terdiri dari enam bendera yaitu dua bendera berwarna merah, dua bendera berwarna hijau, dan dua bendera berwarna kuning. Pada setiap umbul-umbul bendera warna sama tidak disusun berurutan. Berikut dua contoh umbul-umbul yang dijual oleh Pak Marto
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[thick] (0,0) -- (0,3.7);
+\fill (0,3.7) circle (2pt);
+\foreach \yy/\cc/\nn in {
+3.1/green!50/Hijau,
+2.6/red!70/Merah,
+2.1/yellow!70/Kuning,
+1.6/green!50/Hijau,
+1.1/red!70/Merah,
+0.6/yellow!70/Kuning} {
+\draw[fill=\cc] (0,\yy) rectangle (2,\yy+0.5);
+\node[font=\scriptsize] at (1,\yy+0.25) {\nn};
+}
+\draw[thick] (4,0) -- (4,3.7);
+\fill (4,3.7) circle (2pt);
+\foreach \yy/\cc/\nn in {
+3.1/green!50/Hijau,
+2.6/yellow!70/Kuning,
+2.1/green!50/Hijau,
+1.6/red!70/Merah,
+1.1/yellow!70/Kuning,
+0.6/red!70/Merah} {
+\draw[fill=\cc] (4,\yy) rectangle (6,\yy+0.5);
+\node[font=\scriptsize] at (5,\yy+0.25) {\nn};
+}
+\end{tikzpicture}
+\end{center}
+
+Berapa paling banyak umbul-umbul berbeda yang dijual oleh Pak Marto?
+
+\choices{$24$}{$30$}{$48$}{$60$}
+\end{problem}

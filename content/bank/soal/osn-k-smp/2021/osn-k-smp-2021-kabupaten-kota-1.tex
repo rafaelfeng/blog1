@@ -1,0 +1,51 @@
+% ---
+% id: osn-k-smp-2021-kabupaten-kota-1
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2021 Kabupaten/Kota/1
+%   kompetisi: OSN-K SMP
+%   tahun: 2021
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '1'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN-K SMP 2021
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2021.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Tenda A dan tenda B seperti dalam gambar memiliki lebar $3\text{ m}$ dan tinggi $2\text{ m}$. Luas bahan yang digunakan untuk membuat tenda A dan tenda B sama. Jika panjang tenda A adalah $6\text{ m}$, maka nilai $p$ sama dengan\dots
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+ \def\dx{3.4} \def\dy{0.8}
+ \draw (0,0) -- (3,0) -- (3,0.5) -- (1.5,2) -- (0,0.5) -- cycle;
+ \draw (1.5,0) -- (1.5,2);
+ \draw (1.5,2) -- (1.5+\dx,2+\dy) -- (3+\dx,0.5+\dy) -- (3+\dx,\dy) -- (3,0);
+ \draw (3,0.5) -- (3+\dx,0.5+\dy);
+ \draw[<->] (-0.4,0) -- (-0.4,2);
+ \node[left] at (-0.4,1) {2 m};
+ \draw[<->] (0,-0.35) -- (3,-0.35);
+ \node[below] at (1.5,-0.35) {3 m};
+ \draw[<->] (3.35+\dx,\dy) -- (3.35+\dx,0.5+\dy);
+ \node[right] at (3.35+\dx,0.25+\dy) {0,5 m};
+ \node[below right] at (3+\dx/2,\dy/2) {6 m};
+ \node[below] at (2.8,-1.2) {Tenda A};
+ \begin{scope}[shift={(11.2,0)}]
+ \draw (0,0) -- (3,0) -- (1.5,2) -- cycle;
+ \draw (1.5,0) -- (1.5,2);
+ \draw (1.5,2) -- (1.5+\dx,2+\dy) -- (3+\dx,\dy) -- (3,0);
+ \draw[<->] (-0.4,0) -- (-0.4,2);
+ \node[left] at (-0.4,1) {2 m};
+ \draw[<->] (0,-0.35) -- (3,-0.35);
+ \node[below] at (1.5,-0.35) {3 m};
+ \node[below right] at (3+\dx/2,\dy/2) {$p$ m};
+ \node[below] at (2.8,-1.2) {Tenda B};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\choices{$\frac{3}{2} + 4\sqrt{2}$}{6}{$\frac{3}{2} + \frac{18}{5}\sqrt{2}$}{8}
+\end{problem}

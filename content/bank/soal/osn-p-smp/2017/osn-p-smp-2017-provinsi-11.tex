@@ -1,0 +1,39 @@
+% ---
+% id: osn-p-smp-2017-provinsi-11
+% status: tinjau
+% sumber:
+%   label: OSN-P SMP 2017 Provinsi/11
+%   kompetisi: OSN-P SMP
+%   tahun: 2017
+%   jenjang: SMP
+%   babak: Provinsi
+%   nomor: '11'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN-P SMP 2017
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Provinsi_Matematika_SMP_2017.txt)
+%   ditambahkan: '2026-12-25'
+% ---
+\begin{problem}
+Pada segitiga ABC, berturut-turut melalui titik A, B, dan C dibuat garis lurus yang memotong sisi di hadapannya. Ketiga garis tersebut berpotongan di titik X sehingga diperoleh enam segitiga seperti pada gambar. Jika masing-masing luas segitiga yang diarsir adalah satu, buktikan bahwa masing-masing luas segitiga yang tidak diarsir juga satu.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (4,0);
+ \coordinate (C) at (2.5,3);
+ \coordinate (X) at ({13/6},1);
+ \coordinate (D) at (3.25,1.5);
+ \coordinate (E) at (1.25,1.5);
+ \coordinate (F) at (2,0);
+ \fill[gray!50] (A) -- (F) -- (X) -- cycle;
+ \fill[gray!50] (B) -- (D) -- (X) -- cycle;
+ \fill[gray!50] (C) -- (E) -- (X) -- cycle;
+ \draw[thick] (A) node[below left] {A} -- (B) node[below right] {B} -- (C) node[above] {C} -- cycle;
+ \draw[thick] (A) -- (D);
+ \draw[thick] (B) -- (E);
+ \draw[thick] (C) -- (F);
+ \node at (X) [above right] {X};
+\end{tikzpicture}
+\end{center}
+\end{problem}

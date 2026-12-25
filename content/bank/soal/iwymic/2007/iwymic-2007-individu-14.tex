@@ -7,7 +7,7 @@
 %   tahun: 2007
 %   peserta: individu
 %   nomor: '14'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2007
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2007-individu-uihb/gemini-code-1797808855550.txt
@@ -15,7 +15,7 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2007-individu-uihb/asli/iwymic-2007-individu-14.txt
 % ---
 \begin{problem}
-There are ten roads linking all possible pairs of five cities. It is known that there is at least one crossing of two roads, as illustrated in the diagram below on the left. There are nine roads linking each of three cities to each of three towns. It is known that there is also at least one crossing of two roads, as illustrated in the diagram below on the right. Of the fifteen roads linking all possible pairs of six cities, what is the minimum number of crossings of two roads?
+Ada sepuluh jalan yang menghubungkan semua pasangan yang mungkin dari lima kota. Diketahui ada setidaknya satu persilangan dari dua jalan, seperti diilustrasikan pada gambar di bawah ini di sebelah kiri. Ada sembilan jalan yang menghubungkan masing-masing dari tiga kota ke masing-masing dari tiga desa. Diketahui juga ada setidaknya satu persilangan dari dua jalan, seperti diilustrasikan pada gambar di bawah ini di sebelah kanan. Dari lima belas jalan yang menghubungkan semua pasangan yang mungkin dari enam kota, berapakah banyaknya minimum persilangan dari dua jalan?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.82]
@@ -55,3 +55,45 @@ There are ten roads linking all possible pairs of five cities. It is known that 
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+There are ten roads linking all possible pairs of five cities. It is known that there is at least one crossing of two roads, as illustrated in the diagram below on the left. There are nine roads linking each of three cities to each of three towns. It is known that there is also at least one crossing of two roads, as illustrated in the diagram below on the right. Of the fifteen roads linking all possible pairs of six cities, what is the minimum number of crossings of two roads?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+
+ \begin{scope}[shift={(0,0)}]
+ \draw[thick] (2.0,3.15) -- (0.35,3.15) -- (0.35,2.05);
+ \draw[thick] (2.0,3.15) -- (3.65,3.15) -- (3.65,2.05);
+ \draw[thick] (1.85,2.75) -- (1.85,2.45) -- (1.2,2.45) -- (1.2,0.9);
+ \draw[thick] (2.15,2.75) -- (2.15,2.45) -- (2.8,2.45) -- (2.8,0.9);
+ \draw[thick] (0.2,2.05) -- (0.2,3.45) -- (3.8,3.45) -- (3.8,2.05);
+ \draw[thick] (1.45,0.65) -- (2.55,0.65);
+ \draw[thick] (0.5,1.55) -- (0.5,0.65) -- (0.95,0.65);
+ \draw[thick] (3.5,1.55) -- (3.5,0.65) -- (3.05,0.65);
+ \draw[thick] (0.2,1.55) -- (0.2,0.35) -- (2.8,0.35) -- (2.8,0.4);
+ \draw[thick] (1.2,0.4) -- (1.2,0.12) -- (3.8,0.12) -- (3.8,1.55);
+ \draw[thick] (1.2,0.35) circle (2.2pt);
+
+ \foreach \x/\y in {2.0/3.0, 0.35/1.8, 3.65/1.8, 1.2/0.65, 2.8/0.65}
+ \draw[thick, fill=white] (\x-0.25,\y-0.25) rectangle (\x+0.25,\y+0.25);
+ \end{scope}
+
+ \begin{scope}[shift={(5.3,0)}]
+ \draw[thick] (1.05,2.9) -- (2.15,2.9);
+ \draw[thick] (1.05,2.75) -- (1.42,2.75) -- (1.42,2.15) -- (2.90,2.15) -- (2.90,0.62) -- (2.65,0.62);
+ \draw[thick] (1.05,2.60) -- (1.24,2.60) -- (1.24,1.76) -- (2.15,1.76);
+ \draw[thick] (0.55,1.70) -- (0.20,1.70) -- (0.20,3.45) -- (3.20,3.45) -- (3.20,2.90) -- (2.65,2.90);
+ \draw[thick] (1.05,1.60) -- (2.15,1.60);
+ \draw[thick] (0.55,1.50) -- (0.20,1.50) -- (0.20,-0.05) -- (3.20,-0.05) -- (3.20,0.32) -- (2.65,0.32);
+ \draw[thick] (1.05,0.62) -- (1.24,0.62) -- (1.24,1.44) -- (2.15,1.44);
+ \draw[thick] (1.05,0.47) -- (1.58,0.47) -- (1.58,1.18) -- (3.12,1.18) -- (3.12,2.62) -- (2.65,2.62);
+ \draw[thick] (1.05,0.32) -- (2.15,0.32);
+ \draw[thick] (2.90,1.18) circle (2.2pt);
+
+ \foreach \x/\y in {0.8/2.75, 2.4/2.75, 0.8/1.6, 2.4/1.6, 0.8/0.47, 2.4/0.47}
+ \draw[thick, fill=white] (\x-0.25,\y-0.25) rectangle (\x+0.25,\y+0.25);
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

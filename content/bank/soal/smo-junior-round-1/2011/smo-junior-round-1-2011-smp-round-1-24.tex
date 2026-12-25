@@ -13,12 +13,28 @@
 %   atribusi: SMO Junior Round 1 2011 SMP Round 1
 %   asal: masuk/2026-12-24-smo-junior-round-1-2011-smp-round-1-penj/SMO_2011_Junior_Section_Round_1.txt
 %   ditambahkan: '2026-12-24'
-% klasifikasi:
-%   bahasa: en
 % jawaban: '288'
 % asli: content/bank/masuk/2026-12-24-smo-junior-round-1-2011-smp-round-1-penj/asli/smo-junior-round-1-2011-smp-round-1-24.txt
 % ---
 \begin{problem}
+Kisi Sudoku $4\times 4$ diisi dengan digit-digit sehingga setiap kolom, setiap baris, dan setiap dari empat subkisi $2\times 2$ yang menyusun kisi tersebut memuat semua digit dari 1 sampai 4. Sebagai contoh,
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\draw[step=1] (0,0) grid (4,4);
+\draw[very thick] (0,0) rectangle (4,4);
+\draw[very thick] (2,0)--(2,4) (0,2)--(4,2);
+\node at (0.5,3.5) {4}; \node at (1.5,3.5) {3}; \node at (2.5,3.5) {1}; \node at (3.5,3.5) {2};
+\node at (0.5,2.5) {2}; \node at (1.5,2.5) {1}; \node at (2.5,2.5) {3}; \node at (3.5,2.5) {4};
+\node at (0.5,1.5) {1}; \node at (1.5,1.5) {2}; \node at (2.5,1.5) {4}; \node at (3.5,1.5) {3};
+\node at (0.5,0.5) {3}; \node at (1.5,0.5) {4}; \node at (2.5,0.5) {2}; \node at (3.5,0.5) {1};
+\end{tikzpicture}
+\end{center}
+
+Tentukan banyaknya kisi Sudoku $4\times 4$ yang mungkin.
+\end{problem}
+
+\begin{problem-en}
 A $4\times 4$ Sudoku grid is filled with digits so that each column, each row, and each of the four $2\times 2$ sub-grids that composes the grid contains all of the digits from 1 to 4. For example,
 
 \begin{center}
@@ -34,4 +50,4 @@ A $4\times 4$ Sudoku grid is filled with digits so that each column, each row, a
 \end{center}
 
 Find the total number of possible $4\times 4$ Sudoku grids.
-\end{problem}
+\end{problem-en}

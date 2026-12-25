@@ -1,0 +1,82 @@
+% ---
+% id: amc-10-2003-b-19
+% status: tinjau
+% sumber:
+%   label: AMC 10 2003 B/19
+%   kompetisi: AMC 10
+%   tahun: 2003
+%   babak: B
+%   nomor: '19'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_10B_Problems/Problem_19
+%   atribusi: AMC 10 2003 B
+%   asal: Archive 3.zip (AMC_10B_2003.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: E
+% ---
+\begin{problem}
+Tiga setengah lingkaran berjari-jari $1$ dibuat pada diameter $\overline{AB}$ sebuah setengah lingkaran berjari-jari $2$. Titik-titik pusat setengah lingkaran kecil membagi $\overline{AB}$ menjadi empat ruas garis sama panjang, seperti ditunjukkan. Berapakah luas daerah arsir yang terletak di dalam setengah lingkaran besar tetapi di luar setengah lingkaran-setengah lingkaran kecil?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.4, font=\small]
+\fill[gray!50] (2,0) arc (0:180:2) -- cycle;
+\fill[white] (0,0) arc (0:180:1) -- cycle;
+\fill[white] (1,0) arc (0:180:1) -- cycle;
+\fill[white] (2,0) arc (0:180:1) -- cycle;
+\draw (-0.5,0.8660254) arc (60:180:1);
+\draw[dashed] (1,0) arc (0:60:1);
+\draw (0.5,0.8660254) arc (60:120:1);
+\draw[dashed] (-0.5,0.8660254) arc (120:180:1);
+\draw (2,0) arc (0:120:1);
+\draw (2,0) arc (0:180:2) -- cycle;
+\fill (0,0) circle (2pt);
+\fill (-1,0) circle (2pt);
+\fill (1,0) circle (2pt);
+\draw[gray] (-2,-0.1) -- (-2,-0.3);
+\draw[gray] (-1,-0.1) -- (-1,-0.3);
+\draw[gray] (1,-0.1) -- (1,-0.3);
+\draw[gray] (2,-0.1) -- (2,-0.3);
+\node[left] at (-2,0) {$A$};
+\node[right] at (2,0) {$B$};
+\node[below] at (-1.5,-0.1) {1};
+\node[below] at (0,-0.1) {2};
+\node[below] at (1.5,-0.1) {1};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\pi - \sqrt{3}$}{$\pi - \sqrt{2}$}{$\frac{\pi + \sqrt{2}}{2}$}{$\frac{\pi +\sqrt{3}}{2}$}{$\frac{7}{6}\pi - \frac{\sqrt{3}}{2}$}
+\end{problem}
+
+\begin{problem-en}
+Three semicircles of radius $1$ are constructed on diameter $\overline{AB}$ of a semicircle of radius $2$. The centers of the small semicircles divide $\overline{AB}$ into four line segments of equal length, as shown. What is the area of the shaded region that lies within the large semicircle but outside the smaller semicircles?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.4, font=\small]
+\fill[gray!50] (2,0) arc (0:180:2) -- cycle;
+\fill[white] (0,0) arc (0:180:1) -- cycle;
+\fill[white] (1,0) arc (0:180:1) -- cycle;
+\fill[white] (2,0) arc (0:180:1) -- cycle;
+\draw (-0.5,0.8660254) arc (60:180:1);
+\draw[dashed] (1,0) arc (0:60:1);
+\draw (0.5,0.8660254) arc (60:120:1);
+\draw[dashed] (-0.5,0.8660254) arc (120:180:1);
+\draw (2,0) arc (0:120:1);
+\draw (2,0) arc (0:180:2) -- cycle;
+\fill (0,0) circle (2pt);
+\fill (-1,0) circle (2pt);
+\fill (1,0) circle (2pt);
+\draw[gray] (-2,-0.1) -- (-2,-0.3);
+\draw[gray] (-1,-0.1) -- (-1,-0.3);
+\draw[gray] (1,-0.1) -- (1,-0.3);
+\draw[gray] (2,-0.1) -- (2,-0.3);
+\node[left] at (-2,0) {$A$};
+\node[right] at (2,0) {$B$};
+\node[below] at (-1.5,-0.1) {1};
+\node[below] at (0,-0.1) {2};
+\node[below] at (1.5,-0.1) {1};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\pi - \sqrt{3}$}{$\pi - \sqrt{2}$}{$\frac{\pi + \sqrt{2}}{2}$}{$\frac{\pi +\sqrt{3}}{2}$}{$\frac{7}{6}\pi - \frac{\sqrt{3}}{2}$}
+\end{problem-en}

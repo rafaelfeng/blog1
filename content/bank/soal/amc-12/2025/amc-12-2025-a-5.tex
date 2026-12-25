@@ -13,12 +13,32 @@
 %   atribusi: AMC 12 2025 A
 %   asal: masuk/2026-12-25-amc-12-2025-a-rpy5/AMC_12A_2025.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: D
 % asli: content/bank/masuk/2026-12-25-amc-12-2025-a-rpy5/asli/amc-12-2025-a-5.txt
 % ---
 \begin{problem}
+Pada gambar di bawah, persegi terluar memuat tak berhingga banyak persegi, masing-masing dengan pusat yang sama dan sisi-sisi sejajar dengan persegi terluar. Rasio panjang sisi sebuah persegi terhadap panjang sisi persegi dalam berikutnya adalah $k$, dengan $0 < k < 1.$ Ruang-ruang di antara persegi-persegi dibayang bergantian seperti yang ditunjukkan pada gambar (yang tidak harus digambar menurut skala).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\foreach \i in {12,11,...,0} {
+ \pgfmathsetmacro{\s}{6*0.767^\i}
+ \pgfmathtruncatemacro{\shade}{mod(12-\i,2)}
+ \ifnum\shade=0
+ \filldraw[fill=red!30,draw=black] ({-\s/2},{-\s/2}) rectangle ({\s/2},{\s/2});
+ \else
+ \filldraw[fill=white,draw=black] ({-\s/2},{-\s/2}) rectangle ({\s/2},{\s/2});
+ \fi
+}
+\end{tikzpicture}
+\end{center}
+
+Luas bagian berbayang dari gambar tersebut adalah $64\%$ dari luas persegi semula. Berapakah $k$?
+
+\choices{$\frac{3}{5}$}{$\frac{16}{25}$}{$\frac{2}{3}$}{$\frac{3}{4}$}{$\frac{4}{5}$}
+\end{problem}
+
+\begin{problem-en}
 In the figure below, the outside square contains infinitely many squares, each of them with the same center and sides parallel to the outside square. The ratio of the side length of a square to the side length of the next inner square is $k$, where $0 < k < 1.$ The spaces between squares are alternately shaded as shown in the figure (which is not necessarily drawn to scale).
 
 \begin{center}
@@ -38,4 +58,4 @@ In the figure below, the outside square contains infinitely many squares, each o
 The area of the shaded portion of the figure is $64\%$ of the area of the original square. What is $k$?
 
 \choices{$\frac{3}{5}$}{$\frac{16}{25}$}{$\frac{2}{3}$}{$\frac{3}{4}$}{$\frac{4}{5}$}
-\end{problem}
+\end{problem-en}

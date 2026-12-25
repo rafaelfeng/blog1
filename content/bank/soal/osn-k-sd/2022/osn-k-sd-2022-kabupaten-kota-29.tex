@@ -1,0 +1,46 @@
+% ---
+% id: osn-k-sd-2022-kabupaten-kota-29
+% status: tinjau
+% sumber:
+%   label: OSN-K SD 2022 Kabupaten/Kota/29
+%   kompetisi: OSN-K SD
+%   tahun: 2022
+%   jenjang: SD
+%   babak: Kabupaten/Kota
+%   nomor: '29'
+%   negara: Indonesia
+%   atribusi: OSN-K SD 2022
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SD_2022.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Perhatikan diagram di bawah ini!
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+width=11cm, height=7cm,
+xlabel={}, ylabel={},
+xmin=0.5, xmax=4.5, ymin=0, ymax=300000,
+xtick={1,2,3,4}, xticklabels={Minggu 1,Minggu 2,Minggu 3,Minggu 4},
+ytick={0,50000,100000,150000,200000,250000,300000},
+legend pos=outer north east, legend style={font=\small},
+ymajorgrids=true, grid style={gray!30},
+]
+\addplot[color=blue,mark=diamond*,thick] coordinates {(1,42000) (2,50000) (3,84000) (4,50000)};
+\addlegendentry{Pensil}
+\addplot[color=red!70!black,mark=square*,thick] coordinates {(1,180000) (2,165000) (3,240000) (4,200000)};
+\addlegendentry{Buku}
+\addplot[color=green!70!black,mark=triangle*,thick] coordinates {(1,55000) (2,80000) (3,112000) (4,100000)};
+\addlegendentry{Penggaris}
+\addplot[color=violet,mark=x,mark options={scale=1.5},thick] coordinates {(1,230000) (2,206000) (3,256000) (4,254000)};
+\addlegendentry{Bolpoint}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+Berdasarkan diagram di atas, penurunan penjualan peralatan sekolah paling kecil adalah \dots
+
+\choices{pensil di minggu ke-$4$}{bolpoin di minggu ke-$2$}{buku di minggu ke-$2$}{bolpoin di minggu ke-$3$}
+\end{problem}

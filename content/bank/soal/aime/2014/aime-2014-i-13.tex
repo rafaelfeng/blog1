@@ -1,0 +1,102 @@
+% ---
+% id: aime-2014-i-13
+% status: tinjau
+% sumber:
+%   label: AIME 2014 I/13
+%   kompetisi: AIME
+%   tahun: 2014
+%   babak: I
+%   nomor: '13'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2014_AIME_I_Problems/Problem_13
+%   atribusi: AIME 2014 I
+%   asal: Archive 3.zip (AIME_I_2014.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: '850'
+% ---
+\begin{problem}
+Pada persegi $ABCD$, titik $E,F,G$, dan $H$ terletak pada sisi $\overline{AB},\overline{BC},\overline{CD},$ dan $\overline{DA},$ berturut-turut, sehingga $\overline{EG} \perp \overline{FH}$ dan $EG=FH = 34$. Ruas $\overline{EG}$ dan $\overline{FH}$ berpotongan di titik $P$, dan luas segiempat $AEPH, BFPE, CGPF,$ dan $DHPG$ berbanding $269:275:405:411.$ Tentukan luas persegi $ABCD$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.2]
+\coordinate (A) at (0,{sqrt(850)});
+\coordinate (B) at (0,0);
+\coordinate (C) at ({sqrt(850)},0);
+\coordinate (D) at ({sqrt(850)},{sqrt(850)});
+\coordinate (H) at ({(2*sqrt(850)-sqrt(306))/6},{sqrt(850)});
+\coordinate (F) at ({(2*sqrt(850)+sqrt(306)+7)/6},0);
+\coordinate (E) at (0,{(sqrt(850)-6)/2});
+\coordinate (G) at ({sqrt(850)},{(sqrt(850)+sqrt(100))/2});
+\coordinate (P) at (intersection of H--F and E--G);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (H)--(F);
+\draw (E)--(G);
+\fill (A) circle (2.5pt);
+\fill (B) circle (2.5pt);
+\fill (C) circle (2.5pt);
+\fill (D) circle (2.5pt);
+\fill (H) circle (2.5pt);
+\fill (F) circle (2.5pt);
+\fill (E) circle (2.5pt);
+\fill (G) circle (2.5pt);
+\fill (P) circle (2.5pt);
+\node[above left] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[above right] at (D) {$D$};
+\node[above] at (H) {$H$};
+\node[below] at (F) {$F$};
+\node[left] at (E) {$E$};
+\node[right] at (G) {$G$};
+\node[above right] at (P) {$P$};
+\node at (intersection of A--P and E--H) {$w$};
+\node at (intersection of B--P and E--F) {$x$};
+\node at (intersection of C--P and G--F) {$y$};
+\node at (intersection of D--P and G--H) {$z$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
+On square $ABCD$, points $E,F,G$, and $H$ lie on sides $\overline{AB},\overline{BC},\overline{CD},$ and $\overline{DA},$ respectively, so that $\overline{EG} \perp \overline{FH}$ and $EG=FH = 34$. Segments $\overline{EG}$ and $\overline{FH}$ intersect at a point $P$, and the areas of the quadrilaterals $AEPH, BFPE, CGPF,$ and $DHPG$ are in the ratio $269:275:405:411.$ Find the area of square $ABCD$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.2]
+\coordinate (A) at (0,{sqrt(850)});
+\coordinate (B) at (0,0);
+\coordinate (C) at ({sqrt(850)},0);
+\coordinate (D) at ({sqrt(850)},{sqrt(850)});
+\coordinate (H) at ({(2*sqrt(850)-sqrt(306))/6},{sqrt(850)});
+\coordinate (F) at ({(2*sqrt(850)+sqrt(306)+7)/6},0);
+\coordinate (E) at (0,{(sqrt(850)-6)/2});
+\coordinate (G) at ({sqrt(850)},{(sqrt(850)+sqrt(100))/2});
+\coordinate (P) at (intersection of H--F and E--G);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (H)--(F);
+\draw (E)--(G);
+\fill (A) circle (2.5pt);
+\fill (B) circle (2.5pt);
+\fill (C) circle (2.5pt);
+\fill (D) circle (2.5pt);
+\fill (H) circle (2.5pt);
+\fill (F) circle (2.5pt);
+\fill (E) circle (2.5pt);
+\fill (G) circle (2.5pt);
+\fill (P) circle (2.5pt);
+\node[above left] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[above right] at (D) {$D$};
+\node[above] at (H) {$H$};
+\node[below] at (F) {$F$};
+\node[left] at (E) {$E$};
+\node[right] at (G) {$G$};
+\node[above right] at (P) {$P$};
+\node at (intersection of A--P and E--H) {$w$};
+\node at (intersection of B--P and E--F) {$x$};
+\node at (intersection of C--P and G--F) {$y$};
+\node at (intersection of D--P and G--H) {$z$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

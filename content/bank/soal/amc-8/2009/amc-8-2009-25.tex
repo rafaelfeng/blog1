@@ -11,11 +11,39 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-22-amc-8-2009-thih/tempel.tex
 %   ditambahkan: '2026-12-22'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-22-amc-8-2009-thih/asli/amc-8-2009-25.txt
 % ---
 \begin{problem}
+Sebuah kubus bervolume satu kaki kubik dipotong menjadi empat bagian oleh tiga potongan yang sejajar dengan sisi atas kubus. Potongan pertama berjarak $1/2$ kaki dari sisi atas. Potongan kedua berjarak $1/3$ kaki di bawah potongan pertama, dan potongan ketiga berjarak $1/17$ kaki di bawah potongan kedua. Dari atas ke bawah bagian-bagian tersebut diberi label A, B, C, dan D. Bagian-bagian tersebut kemudian direkatkan ujung ke ujung seperti yang ditunjukkan pada diagram kedua. Berapakah luas permukaan total bangun ruang ini dalam kaki persegi?
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0,0) rectangle (2,2);
+\draw[thick] (0,1)--(2,1);
+\draw[thick] (0,0.3333)--(2,0.3333);
+\draw[thick] (0,0.2157)--(2,0.2157);
+\node at (1,1.5) {$A$};
+\node at (1,0.6667) {$B$};
+\node at (1,0.2745) {$C$};
+\node at (1,0.1078) {$D$};
+\node[right] at (2.1,1.5) {$\frac{1}{2}$};
+\node[right] at (2.1,0.6667) {$\frac{1}{3}$};
+\node[right] at (2.1,0.2745) {$\frac{1}{17}$};
+\draw[thick] (4.5,0) rectangle (6,0.2157);
+\draw[thick] (6,0) rectangle (7.5,1);
+\draw[thick] (7.5,0) rectangle (9,0.6667);
+\draw[thick] (9,0) rectangle (10.5,0.1176);
+\node[below] at (5.25,-0.1) {$D$};
+\node[below] at (6.75,-0.1) {$A$};
+\node[below] at (8.25,-0.1) {$B$};
+\node[below] at (9.75,-0.1) {$C$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$6$}{$7$}{$\frac{419}{51}$}{$\frac{158}{17}$}{$11$}
+\end{problem}
+
+\begin{problem-en}
 A one-cubic-foot cube is cut into four pieces by three cuts parallel to the top face of the cube. The first cut is $\frac12$ foot from the top face. The second cut is $\frac13$ foot below the first cut, and the third cut is $\frac1{17}$ foot below the second cut. From the top to the bottom the pieces are labeled $A$, $B$, $C$, and $D$. The pieces are then glued together end to end as shown in the second diagram. What is the total surface area of this solid in square feet?
 \begin{center}
 \begin{tikzpicture}[scale=2.4]
@@ -43,4 +71,4 @@ A one-cubic-foot cube is cut into four pieces by three cuts parallel to the top 
 \end{tikzpicture}
 \end{center}
 \choices{$6$}{$7$}{$\frac{419}{51}$}{$\frac{158}{17}$}{$11$}
-\end{problem}
+\end{problem-en}

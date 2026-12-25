@@ -1,0 +1,78 @@
+% ---
+% id: amc-10-2013-a-12
+% status: tinjau
+% sumber:
+%   label: AMC 10 2013 A/12
+%   kompetisi: AMC 10
+%   tahun: 2013
+%   babak: A
+%   nomor: '12'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2013_AMC_10A_Problems/Problem_12
+%   atribusi: AMC 10 2013 A
+%   asal: Archive 3.zip (AMC_10A_2013.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: C
+% ---
+\begin{problem}
+Pada $\triangle ABC$, $AB=AC=28$ dan $BC=20$. Titik-titik $D,E,$ dan $F$ berturut-turut terletak pada sisi-sisi $\overline{AB}$, $\overline{BC}$, dan $\overline{AC}$ sedemikian rupa sehingga $\overline{DE}$ dan $\overline{EF}$ berturut-turut sejajar dengan $\overline{AC}$ dan $\overline{AB}$. Berapakah keliling jajar genjang $ADEF$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.28]
+\coordinate (A) at (10,{6*sqrt(19)});
+\coordinate (B) at (0,0);
+\coordinate (C) at (20,0);
+\coordinate (D) at ({50/7},{30*sqrt(19)/7});
+\coordinate (E) at ({100/7},0);
+\coordinate (F) at ({120/7},{12*sqrt(19)/7});
+\draw (A) -- (B) -- (C) -- cycle;
+\draw (D) -- (E) -- (F);
+\fill (A) circle (2pt);
+\fill (B) circle (2pt);
+\fill (C) circle (2pt);
+\fill (D) circle (2pt);
+\fill (E) circle (2pt);
+\fill (F) circle (2pt);
+\node[above left] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[left] at (D) {$D$};
+\node[below] at (E) {$E$};
+\node[right] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$48$}{$52$}{$56$}{$60$}{$72$}
+\end{problem}
+
+\begin{problem-en}
+In $\triangle ABC$, $AB=AC=28$ and $BC=20$. Points $D,E,$ and $F$ are on sides $\overline{AB}$, $\overline{BC}$, and $\overline{AC}$, respectively, such that $\overline{DE}$ and $\overline{EF}$ are parallel to $\overline{AC}$ and $\overline{AB}$, respectively. What is the perimeter of parallelogram $ADEF$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.28]
+\coordinate (A) at (10,{6*sqrt(19)});
+\coordinate (B) at (0,0);
+\coordinate (C) at (20,0);
+\coordinate (D) at ({50/7},{30*sqrt(19)/7});
+\coordinate (E) at ({100/7},0);
+\coordinate (F) at ({120/7},{12*sqrt(19)/7});
+\draw (A) -- (B) -- (C) -- cycle;
+\draw (D) -- (E) -- (F);
+\fill (A) circle (2pt);
+\fill (B) circle (2pt);
+\fill (C) circle (2pt);
+\fill (D) circle (2pt);
+\fill (E) circle (2pt);
+\fill (F) circle (2pt);
+\node[above left] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[left] at (D) {$D$};
+\node[below] at (E) {$E$};
+\node[right] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$48$}{$52$}{$56$}{$60$}{$72$}
+\end{problem-en}

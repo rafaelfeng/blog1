@@ -13,13 +13,11 @@
 %   atribusi: AMC 12 2003 A
 %   asal: masuk/2026-12-25-amc-12-2003-a-7k5y/AMC_12A_2003.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: D
 % asli: content/bank/masuk/2026-12-25-amc-12-2003-a-7k5y/asli/amc-12-2003-a-14.txt
 % ---
 \begin{problem}
-Points $K, L, M,$ and $N$ lie in the plane of the square $ABCD$ such that $AKB$, $BLC$, $CMD$, and $DNA$ are equilateral triangles. If $ABCD$ has an area of 16, find the area of $KLMN$.
+Titik-titik $K, L, M,$ dan $N$ terletak pada bidang persegi $ABCD$ sehingga $AKB$, $BLC$, $CMD$, dan $DNA$ adalah segitiga sama sisi. Jika $ABCD$ memiliki luas 16, tentukan luas $KLMN$.
 
 \begin{center}
 \begin{tikzpicture}[scale=2,line width=0.8pt]
@@ -45,3 +43,31 @@ Points $K, L, M,$ and $N$ lie in the plane of the square $ABCD$ such that $AKB$,
 
 \choices{$32$}{$16+16\sqrt{3}$}{$48$}{$32+16\sqrt{3}$}{$64$}
 \end{problem}
+
+\begin{problem-en}
+Points $K, L, M,$ and $N$ lie in the plane of the square $ABCD$ such that $AKB$, $BLC$, $CMD$, and $DNA$ are equilateral triangles. If $ABCD$ has an area of 16, find the area of $KLMN$.
+
+\begin{center}
+\begin{tikzpicture}[scale=2,line width=0.8pt]
+\coordinate (A) at (-0.5,0.5);
+\coordinate (B) at (0.5,0.5);
+\coordinate (C) at (0.5,-0.5);
+\coordinate (D) at (-0.5,-0.5);
+\coordinate (K) at (0,1.366);
+\coordinate (L) at (1.366,0);
+\coordinate (M) at (0,-1.366);
+\coordinate (N) at (-1.366,0);
+\draw (A) -- (N) -- (K) -- (A) -- (B) -- (K) -- (L) -- (B) -- (C) -- (L) -- (M) -- (C) -- (D) -- (M) -- (N) -- (D) -- (A);
+\node[below right] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[above left] at (C) {$C$};
+\node[above right] at (D) {$D$};
+\node[above] at (K) {$K$};
+\node[right] at (L) {$L$};
+\node[below] at (M) {$M$};
+\node[left] at (N) {$N$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$32$}{$16+16\sqrt{3}$}{$48$}{$32+16\sqrt{3}$}{$64$}
+\end{problem-en}

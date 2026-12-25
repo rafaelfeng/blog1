@@ -43,3 +43,32 @@ pernyataan-pernyataan yang tentu benar adalah
 
 \choices{$I\ \text{saja}$}{$II\ \text{saja}$}{$III\ \text{saja}$}{$I\ \text{dan}\ II\ \text{saja}$}{$I, II\ \text{dan} III$}
 \end{problem}
+
+\begin{problem-en}
+In the unit circle shown in the figure, chords $PQ$ and $MN$ are parallel to the unit radius $OR$ of the circle with center at $O$. Chords $MP$, $PQ$, and $NR$ are each $s$ units long and chord $MN$ is $d$ units long.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.5]
+\draw (0,0) circle (1);
+\draw (0,0)--(1,0);
+\draw (-0.809,0.588)--(0.809,0.588);
+\draw (-0.309,0.951)--(0.309,0.951);
+\draw (-0.809,0.588)--(-0.309,0.951);
+\draw (0.809,0.588)--(1,0);
+\fill (0,0) circle (1pt); \node[below left] at (0,0) {$O$};
+\fill (1,0) circle (1pt); \node[below right] at (1,0) {$R$};
+\fill (-0.809,0.588) circle (1pt); \node[left] at (-0.809,0.588) {$M$};
+\fill (0.809,0.588) circle (1pt); \node[right] at (0.809,0.588) {$N$};
+\fill (-0.309,0.951) circle (1pt); \node[above left] at (-0.309,0.951) {$P$};
+\fill (0.309,0.951) circle (1pt); \node[above right] at (0.309,0.951) {$Q$};
+\end{tikzpicture}
+\end{center}
+
+Of the three equations
+
+\[ I.\ d-s=1, \qquad II.\ ds=1, \qquad III.\ d^2-s^2=\sqrt{5} \]
+
+those which are necessarily true are
+
+\choices{$I\ \text{only}$}{$II\ \text{only}$}{$III\ \text{only}$}{$I\ \text{and}\ II\ \text{only}$}{$I, II\ \text{and} III$}
+\end{problem-en}

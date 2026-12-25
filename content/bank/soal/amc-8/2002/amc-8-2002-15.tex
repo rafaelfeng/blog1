@@ -1,0 +1,87 @@
+% ---
+% id: amc-8-2002-15
+% status: tinjau
+% sumber:
+%   label: AMC 8 2002/15
+%   kompetisi: AMC 8
+%   tahun: 2002
+%   nomor: '15'
+%   negara: Amerika Serikat
+%   bidang: ge
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_8_Problems/Problem_15
+%   atribusi: AMC 8 2002
+%   asal: Archive 3.zip (AMC_8_2002.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: E
+% ---
+\begin{problem}
+Manakah dari poligon-poligon berikut yang memiliki luas terbesar?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\foreach \i in {0,1,2,3,4} {
+\foreach \j in {0,1,2,3,4} {
+\foreach \k in {0,1,2,3,4} {
+\fill ({6*\i+\j},\k) circle (2pt);
+}
+}
+}
+\draw[thick] (0,0)--(4,0)--(3,1)--(3,3)--(2,3)--(2,1)--(1,1)--cycle;
+\begin{scope}[shift={(6,0)}]
+\draw[thick] (0,0)--(4,0)--(4,1)--(3,1)--(3,2)--(2,1)--(1,1)--(0,2)--cycle;
+\end{scope}
+\begin{scope}[shift={(12,0)}]
+\draw[thick] (0,1)--(1,0)--(3,2)--(3,3)--(1,1)--(1,3)--(0,4)--cycle;
+\end{scope}
+\begin{scope}[shift={(18,0)}]
+\draw[thick] (0,1)--(2,1)--(3,0)--(3,3)--(2,2)--(1,3)--(1,2)--(0,2)--cycle;
+\end{scope}
+\begin{scope}[shift={(24,0)}]
+\draw[thick] (1,0)--(2,1)--(2,3)--(3,2)--(3,4)--(0,4)--(1,3)--cycle;
+\end{scope}
+\node[below] at (2,0) {$A$};
+\node[below] at (8,0) {$B$};
+\node[below] at (14,0) {$C$};
+\node[below] at (20,0) {$D$};
+\node[below] at (26,0) {$E$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\text{A}$}{$\text{B}$}{$\text{C}$}{$\text{D}$}{$\text{E}$}
+\end{problem}
+
+\begin{problem-en}
+Which of the following polygons has the largest area?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\foreach \i in {0,1,2,3,4} {
+\foreach \j in {0,1,2,3,4} {
+\foreach \k in {0,1,2,3,4} {
+\fill ({6*\i+\j},\k) circle (2pt);
+}
+}
+}
+\draw[thick] (0,0)--(4,0)--(3,1)--(3,3)--(2,3)--(2,1)--(1,1)--cycle;
+\begin{scope}[shift={(6,0)}]
+\draw[thick] (0,0)--(4,0)--(4,1)--(3,1)--(3,2)--(2,1)--(1,1)--(0,2)--cycle;
+\end{scope}
+\begin{scope}[shift={(12,0)}]
+\draw[thick] (0,1)--(1,0)--(3,2)--(3,3)--(1,1)--(1,3)--(0,4)--cycle;
+\end{scope}
+\begin{scope}[shift={(18,0)}]
+\draw[thick] (0,1)--(2,1)--(3,0)--(3,3)--(2,2)--(1,3)--(1,2)--(0,2)--cycle;
+\end{scope}
+\begin{scope}[shift={(24,0)}]
+\draw[thick] (1,0)--(2,1)--(2,3)--(3,2)--(3,4)--(0,4)--(1,3)--cycle;
+\end{scope}
+\node[below] at (2,0) {$A$};
+\node[below] at (8,0) {$B$};
+\node[below] at (14,0) {$C$};
+\node[below] at (20,0) {$D$};
+\node[below] at (26,0) {$E$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$\text{A}$}{$\text{B}$}{$\text{C}$}{$\text{D}$}{$\text{E}$}
+\end{problem-en}

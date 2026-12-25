@@ -7,7 +7,7 @@
 %   tahun: 2023
 %   peserta: beregu
 %   nomor: '2'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2023
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2023-beregu-rnef/tempel.tex
@@ -15,7 +15,8 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2023-beregu-rnef/asli/iwymic-2023-beregu-2.txt
 % ---
 \begin{problem}
-Let $ABCD$ be a rectangle, $E$ is a point on the line segment $BC$. The circle $\omega$ has center $A$ and passes through $E$. Extension lines $EB$ and $AE$ meet $\omega$ at $X$ and $Y$, respectively, as shown in the diagram below. Prove that $DC$ is tangent to the circle passing through $Y$, $X$ and $D$.
+Misalkan $ABCD$ adalah persegi panjang, dan $E$ adalah titik pada ruas garis $BC$. Lingkaran $\omega$ berpusat di $A$ dan melalui $E$. Garis perpanjangan $EB$ dan $AE$ bertemu $\omega$ berturut-turut di $X$ dan $Y$, seperti ditunjukkan pada gambar di bawah ini. Buktikan bahwa $DC$ menyinggung lingkaran yang melalui $Y$, $X$, dan $D$.
+
 \begin{center}
 \begin{tikzpicture}[scale=0.85]
  \coordinate (A) at (0,0);
@@ -36,3 +37,26 @@ Let $ABCD$ be a rectangle, $E$ is a point on the line segment $BC$. The circle $
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+Let $ABCD$ be a rectangle, $E$ is a point on the line segment $BC$. The circle $\omega$ has center $A$ and passes through $E$. Extension lines $EB$ and $AE$ meet $\omega$ at $X$ and $Y$, respectively, as shown in the diagram below. Prove that $DC$ is tangent to the circle passing through $Y$, $X$ and $D$.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (1.2,0);
+ \coordinate (E) at (1.2,-1.2);
+ \coordinate (C) at (1.2,-3.8);
+ \coordinate (D) at (0,-3.8);
+ \path let \p1 = ($(E)-(A)$) in coordinate (r) at (\x1,\y1);
+ \draw[thick, name path=omega] (A) circle (1.697);
+ \path[name path=eb] (E) -- (1.2,2.5);
+ \path[name intersections={of=omega and eb, by=X}];
+ \coordinate (Y) at ($(A)!-1!(E)$);
+ \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw[thick] (B) -- (X) (Y) -- (E);
+ \draw[thick, dashed, gbA] (0,-1.05) circle (2.75);
+ \node[left] at (-1.65,-0.5) {$\omega$};
+ \foreach \p/\a in {A/below left, B/right, C/below right, D/below left, E/right, X/above right, Y/above left} \fill (\p) circle (1.6pt) node[\a] {$\p$};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

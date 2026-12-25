@@ -1,0 +1,105 @@
+% ---
+% id: amc-8-2003-18
+% status: tinjau
+% sumber:
+%   label: AMC 8 2003/18
+%   kompetisi: AMC 8
+%   tahun: 2003
+%   nomor: '18'
+%   negara: Amerika Serikat
+%   bidang: ko
+%   diskusi: https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_8_Problems/Problem_18
+%   atribusi: AMC 8 2003
+%   asal: Archive 3.zip (AMC_8_2003.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: D
+% ---
+\begin{problem}
+Masing-masing dari dua puluh titik pada graf di bawah menyatakan salah satu teman sekelas Sarah. Teman sekelas yang berteman dihubungkan dengan sebuah ruas garis. Untuk pesta ulang tahunnya, Sarah hanya mengundang berikut ini: semua temannya dan semua teman sekelas yang berteman dengan sedikitnya satu temannya. Berapa banyak teman sekelas yang tidak akan diundang ke pesta Sarah?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,line width=0.8pt]
+\coordinate (b) at (0.97,1.87);
+\coordinate (c) at (2.31,1.44);
+\coordinate (d) at (1.91,2.14);
+\coordinate (e) at (3.84,1.5);
+\coordinate (f) at (5.13,1.49);
+\coordinate (g) at (4.33,0.17);
+\coordinate (h) at (8.27,3.01);
+\coordinate (i) at (7.63,4.89);
+\coordinate (j) at (6.31,6.17);
+\coordinate (k) at (5.34,6.91);
+\coordinate (l) at (3.97,7.16);
+\coordinate (m) at (4.03,5.87);
+\coordinate (n) at (2.1,6.44);
+\coordinate (o) at (1.47,6.24);
+\coordinate (p) at (0.44,5.33);
+\coordinate (q) at (5.99,2.5);
+\coordinate (r) at (6.6,2.99);
+\coordinate (s) at (6.81,4.11);
+\coordinate (t) at (6.33,5.11);
+\coordinate (oval) at (4.03,4.33);
+\draw (l) -- (m) -- (n) -- cycle;
+\draw (p) -- (oval);
+\draw (o) -- (oval);
+\draw (b) -- (d) -- (oval);
+\draw (c) -- (d) -- (e) -- (oval);
+\draw (e) -- (f) -- (g) -- (h) -- (i) -- (j) -- (oval);
+\draw (k) -- (oval);
+\draw (q) -- (oval);
+\draw (s) -- (oval);
+\draw (r) -- (s) -- (t) -- (oval);
+\fill (1.46,3.66) circle (2pt);
+\foreach \p in {b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t} \fill (\p) circle (2pt);
+\filldraw[fill=white] (oval) ellipse (1.14 and 0.57);
+\node[font=\small] at (oval) {Sarah};
+\end{tikzpicture}
+\end{center}
+
+\choices{$1$}{$4$}{$5$}{$6$}{$7$}
+\end{problem}
+
+\begin{problem-en}
+Each of the twenty dots on the graph below represents one of Sarah's classmates. Classmates who are friends are connected with a line segment. For her birthday party, Sarah is inviting only the following: all of her friends and all of those classmates who are friends with at least one of her friends. How many classmates will not be invited to Sarah's party?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,line width=0.8pt]
+\coordinate (b) at (0.97,1.87);
+\coordinate (c) at (2.31,1.44);
+\coordinate (d) at (1.91,2.14);
+\coordinate (e) at (3.84,1.5);
+\coordinate (f) at (5.13,1.49);
+\coordinate (g) at (4.33,0.17);
+\coordinate (h) at (8.27,3.01);
+\coordinate (i) at (7.63,4.89);
+\coordinate (j) at (6.31,6.17);
+\coordinate (k) at (5.34,6.91);
+\coordinate (l) at (3.97,7.16);
+\coordinate (m) at (4.03,5.87);
+\coordinate (n) at (2.1,6.44);
+\coordinate (o) at (1.47,6.24);
+\coordinate (p) at (0.44,5.33);
+\coordinate (q) at (5.99,2.5);
+\coordinate (r) at (6.6,2.99);
+\coordinate (s) at (6.81,4.11);
+\coordinate (t) at (6.33,5.11);
+\coordinate (oval) at (4.03,4.33);
+\draw (l) -- (m) -- (n) -- cycle;
+\draw (p) -- (oval);
+\draw (o) -- (oval);
+\draw (b) -- (d) -- (oval);
+\draw (c) -- (d) -- (e) -- (oval);
+\draw (e) -- (f) -- (g) -- (h) -- (i) -- (j) -- (oval);
+\draw (k) -- (oval);
+\draw (q) -- (oval);
+\draw (s) -- (oval);
+\draw (r) -- (s) -- (t) -- (oval);
+\fill (1.46,3.66) circle (2pt);
+\foreach \p in {b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t} \fill (\p) circle (2pt);
+\filldraw[fill=white] (oval) ellipse (1.14 and 0.57);
+\node[font=\small] at (oval) {Sarah};
+\end{tikzpicture}
+\end{center}
+
+\choices{$1$}{$4$}{$5$}{$6$}{$7$}
+\end{problem-en}

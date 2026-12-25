@@ -13,13 +13,11 @@
 %   atribusi: AMC 12 2018 B
 %   asal: masuk/2026-12-25-amc-12-2018-b-851h/AMC_12B_2018.txt
 %   ditambahkan: '2026-12-25'
-% klasifikasi:
-%   bahasa: en
 % jawaban: D
 % asli: content/bank/masuk/2026-12-25-amc-12-2018-b-851h/asli/amc-12-2018-b-25.txt
 % ---
 \begin{problem}
-Circles $\omega_1$, $\omega_2$, and $\omega_3$ each have radius $4$ and are placed in the plane so that each circle is externally tangent to the other two. Points $P_1$, $P_2$, and $P_3$ lie on $\omega_1$, $\omega_2$, and $\omega_3$ respectively such that $P_1P_2=P_2P_3=P_3P_1$ and line $P_iP_{i+1}$ is tangent to $\omega_i$ for each $i=1,2,3$, where $P_4 = P_1$. See the figure below. The area of $\triangle P_1P_2P_3$ can be written in the form $\sqrt{a}+\sqrt{b}$ for positive integers $a$ and $b$. What is $a+b$?
+Lingkaran-lingkaran $\omega_1$, $\omega_2$, dan $\omega_3$ masing-masing berjari-jari $4$ dan ditempatkan pada bidang sehingga setiap lingkaran bersinggungan luar dengan dua lainnya. Titik-titik $P_1$, $P_2$, dan $P_3$ berturut-turut terletak pada $\omega_1$, $\omega_2$, dan $\omega_3$ sehingga $P_1P_2=P_2P_3=P_3P_1$ dan garis $P_iP_{i+1}$ menyinggung $\omega_i$ untuk setiap $i=1,2,3$, dengan $P_4 = P_1$. Lihat gambar di bawah. Luas $\triangle P_1P_2P_3$ dapat ditulis dalam bentuk $\sqrt{a}+\sqrt{b}$ untuk bilangan-bilangan asli $a$ dan $b$. Berapakah $a+b$?
 
 \begin{center}
 \begin{tikzpicture}[scale=0.5]
@@ -41,3 +39,27 @@ Circles $\omega_1$, $\omega_2$, and $\omega_3$ each have radius $4$ and are plac
 
 \choices{$546$}{$548$}{$550$}{$552$}{$554$}
 \end{problem}
+
+\begin{problem-en}
+Circles $\omega_1$, $\omega_2$, and $\omega_3$ each have radius $4$ and are placed in the plane so that each circle is externally tangent to the other two. Points $P_1$, $P_2$, and $P_3$ lie on $\omega_1$, $\omega_2$, and $\omega_3$ respectively such that $P_1P_2=P_2P_3=P_3P_1$ and line $P_iP_{i+1}$ is tangent to $\omega_i$ for each $i=1,2,3$, where $P_4 = P_1$. See the figure below. The area of $\triangle P_1P_2P_3$ can be written in the form $\sqrt{a}+\sqrt{b}$ for positive integers $a$ and $b$. What is $a+b$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\filldraw[fill=gray!20,draw=black] (3.786,3.35) -- (1.008,-4.954) -- (-4.794,1.604) -- cycle;
+\draw (0,4.619) circle (4);
+\draw (4,-2.309) circle (4);
+\draw (-4,-2.309) circle (4);
+\fill (3.786,3.35) circle (2pt);
+\fill (1.008,-4.954) circle (2pt);
+\fill (-4.794,1.604) circle (2pt);
+\node[right,font=\footnotesize] at (3.786,3.35) {$P_1$};
+\node[below left,font=\footnotesize] at (1.008,-4.954) {$P_2$};
+\node[above,font=\footnotesize] at (-4.794,1.604) {$P_3$};
+\node[left,font=\footnotesize] at (0,4.619) {$\omega_1$};
+\node[right,font=\footnotesize] at (4,-2.309) {$\omega_2$};
+\node[left,font=\footnotesize] at (-4,-2.309) {$\omega_3$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$546$}{$548$}{$550$}{$552$}{$554$}
+\end{problem-en}

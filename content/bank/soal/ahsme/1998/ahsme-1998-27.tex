@@ -43,3 +43,32 @@ Kubus $9 \times 9 \times 9$ tersusun dari dua puluh tujuh kubus $3 \times 3 \tim
 
 \choices{$384$}{$729$}{$864$}{$1024$}{$1056$}
 \end{problem}
+
+\begin{problem-en}
+A $9 \times 9 \times 9$ cube is composed of twenty-seven $3 \times 3 \times 3$ cubes. The big cube is `tunneled' as follows: First the six $3 \times 3 \times 3$ cubes which make up the center of each face as well as the center $3 \times 3 \times 3$ cube are removed as shown. Second, each of the twenty remaining $3 \times 3 \times 3$ cubes is diminished in the same way. That is, the center facial unit cubes as well as each center cube are removed. The surface area of the final figure is
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\fill[gray!70] (1,1) rectangle (2,2);
+\draw[line width=0.8pt] (0,0) grid (3,3);
+\fill[gray!70] (1.267,3.2)--(2.267,3.2)--(2.533,3.4)--(1.533,3.4)--cycle;
+\foreach \k in {0,1,2,3} {
+ \draw[line width=0.8pt] (\k,3)--(\k+0.8,3.6);
+}
+\draw[line width=0.8pt] (0,3)--(3,3);
+\draw[line width=0.8pt] (0.267,3.2)--(3.267,3.2);
+\draw[line width=0.8pt] (0.533,3.4)--(3.533,3.4);
+\draw[line width=0.8pt] (0.8,3.6)--(3.8,3.6);
+\fill[gray!70] (3.267,1.2)--(3.267,2.2)--(3.533,2.4)--(3.533,1.4)--cycle;
+\foreach \j in {0,1,2,3} {
+ \draw[line width=0.8pt] (3,\j)--(3.8,\j+0.6);
+}
+\draw[line width=0.8pt] (3,0)--(3,3);
+\draw[line width=0.8pt] (3.267,0.2)--(3.267,3.2);
+\draw[line width=0.8pt] (3.533,0.4)--(3.533,3.4);
+\draw[line width=0.8pt] (3.8,0.6)--(3.8,3.6);
+\end{tikzpicture}
+\end{center}
+
+\choices{$384$}{$729$}{$864$}{$1024$}{$1056$}
+\end{problem-en}

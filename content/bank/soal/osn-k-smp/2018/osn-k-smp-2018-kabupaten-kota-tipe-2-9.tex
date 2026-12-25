@@ -1,0 +1,50 @@
+% ---
+% id: osn-k-smp-2018-kabupaten-kota-tipe-2-9
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2018 Kabupaten/Kota Tipe 2/9
+%   kompetisi: OSN-K SMP
+%   tahun: 2018
+%   jenjang: SMP
+%   babak: Kabupaten/Kota Tipe 2
+%   nomor: '9'
+%   negara: Indonesia
+%   atribusi: OSN-K SMP 2018 Kabupaten/Kota Tipe 2
+%   asal: Archive 3.zip (Soal_OSK_Matematika_SMP_2018_Tipe_2.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: A
+% ---
+\begin{problem}
+Perhatikan grafik berikut ini yang menampilkan profil PT.\ ABC dari sisi jenis kelamin, usia, dan rata-rata penjualan per minggu yang dihasilkan oleh stafnya. Diketahui semua staf di bawah 35 tahun adalah pria dan semua staf 45 tahun ke atas adalah wanita. Dua pertiga dari staf berusia 35--45 tahun adalah pria.
+
+\begin{center}
+\begin{tikzpicture}[x=1.7cm,y=0.14cm]
+ \draw[->] (0,0) -- (6.2,0) node[below] {Usia staf};
+ \draw[->] (0,0) -- (0,46) node[left] {\rotatebox{90}{\small Jumlah staf}};
+ \draw[->] (6,0) -- (6,46) node[right] {\rotatebox{90}{\small Rata-rata penjualan per minggu}};
+ \foreach \y in {0,5,10,15,20,25,30,35,40,45} {
+ \draw (-0.06,\y) -- (0.06,\y);
+ \node[left] at (-0.06,\y) {\small \y};
+ }
+ \foreach \y/\lbl in {0/0,10/1000,20/2000,30/3000,40/4000} {
+ \node[right] at (6,\y) {\small \lbl};
+ }
+ \foreach \x/\h/\lbl in {1/20/$<25$,2/40/25-34,3/15/35-44,4/10/45-54,5/5/55+} {
+ \filldraw[fill=gray!20] (\x-0.3,0) rectangle (\x+0.3,\h);
+ \node[below] at (\x,-1) {\small \lbl};
+ }
+ \draw[thick] (1,35) -- (2,40) -- (3,35);
+ \foreach \x/\y in {1/35,2/40,3/35} {
+ \draw[fill=white] (\x,\y-0.9) -- (\x+0.09,\y) -- (\x,\y+0.9) -- (\x-0.09,\y) -- cycle;
+ }
+ \draw[thick] (3,30) -- (4,30) -- (5,35);
+ \foreach \x/\y in {3/30,4/30,5/35} {
+ \fill (\x,\y) circle (2.5pt);
+ }
+\end{tikzpicture}
+\end{center}
+
+Pembulatan persentase penjualan oleh staf pria PT ABC terhadap keseluruhan hasil penjualan adalah....
+
+\choices{$81\%$}{$76\%$}{$71\%$}{$66\%$}
+\end{problem}

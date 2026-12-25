@@ -37,3 +37,26 @@ Pada $\triangle ABC$ siku-siku dengan sisi siku-siku $5$ dan $12$, busur-busur l
 
 \choices{$2$}{$\frac{13}{5}$}{$3$}{$4$}{$\frac{24}{5}$}
 \end{problem}
+
+\begin{problem-en}
+In right $\triangle ABC$ with legs $5$ and $12$, arcs of circles are drawn, one with center $A$ and radius $12$, the other with center $B$ and radius $5$. They intersect the hypotenuse in $M$ and $N$. Then $MN$ has length
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\coordinate (A) at (0,0); \coordinate (B) at (12,5); \coordinate (C) at (12,0);
+\coordinate (M) at (11.0769,4.6154); \coordinate (N) at (7.3846,3.0769);
+\draw[line width=0.7pt] (A)--(B)--(C)--cycle;
+\draw[line width=0.7pt] (12,0) arc (0:22.62:12);
+\draw[line width=0.7pt] (7.3846,3.0769) arc (202.62:270:5);
+\node at (A) [left] {$A$};
+\node at (B) [above right] {$B$};
+\node at (C) [below right] {$C$};
+\node at (M) [above left] {$M$};
+\node at (N) [above left] {$N$};
+\node at (6,0) [below] {$12$};
+\node at (12,2.5) [right] {$5$};
+\end{tikzpicture}
+\end{center}
+
+\choices{$2$}{$\frac{13}{5}$}{$3$}{$4$}{$\frac{24}{5}$}
+\end{problem-en}

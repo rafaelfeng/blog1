@@ -165,7 +165,7 @@ function bankProblemPage({ site, tax, p }) {
       ${Diskusi.tombolLapor(site)}
       ${paketNav}
     </div>`;
-  return layout({ site, rel, title: s.label, nav: 'koleksi', bodyClass: 'problem-page bank-problem-page clean', body, skrip: [...(site.rencana ? ['soal-saya.js'] : []), ...(site.server ? ['tulisan.js', 'utas.js', 'diskusi.js'] : [])] });
+  return layout({ site, rel, title: s.label, nav: 'koleksi', bersama: true, bodyClass: 'problem-page bank-problem-page clean', body, skrip: [...(site.rencana ? ['soal-saya.js'] : []), ...(site.server ? ['tulisan.js', 'utas.js', 'diskusi.js'] : [])] });
 }
 
 const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];

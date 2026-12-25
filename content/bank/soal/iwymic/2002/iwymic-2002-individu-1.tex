@@ -7,7 +7,7 @@
 %   tahun: 2002
 %   peserta: individu
 %   nomor: '1'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2002
 %   lisensi: CC
 %   asal: masuk/2026-12-20-iwymic-2002-individu-nbo3/gemini-code-1797780685042.txt
@@ -17,45 +17,37 @@
 % asli: content/bank/masuk/2026-12-20-iwymic-2002-individu-nbo3/asli/iwymic-2002-individu-1.txt
 % ---
 \begin{problem}
-On each horizontal line in the figure below, the five large dots indicate the populations of five branches of City Montessori School in Lucknow: $A$, $B$, $C$, $D$ and $E$ in the year indicated. Which City Montessori School, Lucknow had the greatest percentage increase in population from $1992$ to $2002$?
+Pada setiap garis horizontal pada gambar di bawah ini, lima titik besar menunjukkan populasi dari lima cabang City Montessori School di Lucknow: $A$, $B$, $C$, $D$, dan $E$ pada tahun yang ditunjukkan. City Montessori School, Lucknow manakah yang mengalami kenaikan persentase populasi terbesar dari tahun 1992 hingga 2002?
+
 \begin{center}
-\begin{tikzpicture}[scale=1.1, font=\small]
-% Top horizontal line (1992)
-\draw[thick] (0,0) -- (6.8,0);
-\node[left] at (0,0) {1992};
-\foreach \x in {0, 0.4, ..., 6.8} {
-\draw (\x,0) -- (\x,-0.12);
-}
-
-% Bottom horizontal line (2002)
-\draw[thick] (0,-0.8) -- (6.8,-0.8);
-\node[left] at (0,-0.8) {2002};
-\foreach \x in {0, 0.4, ..., 6.8} {
-\draw (\x,-0.8) -- (\x,-0.68);
-}
-
-% Scale numbers in between (0, 50, 100, 150)
-\node at (0,-0.4) {0};
-\node at (2.0,-0.4) {50};
-\node at (4.0,-0.4) {100};
-\node at (6.0,-0.4) {150};
-
-% Right label
-\node[right, align=left] at (6.9,-0.4) {Population in\\thousands};
-
-% Dots and labels for 1992 (top line)
-% A=40 (x=1.6), B=50 (x=2.0), C=70 (x=2.8), D=100 (x=4.0), E=120 (x=4.8)
-\foreach \x/\lbl in {1.6/A, 2.0/B, 2.8/C, 4.0/D, 4.8/E} {
-\fill (\x,0) circle (2pt);
-\node[above=2pt] at (\x,0) {$\lbl$};
-}
-
-% Dots and labels for 2002 (bottom line)
-% A=50 (x=2.0), B=70 (x=2.8), C=100 (x=4.0), D=130 (x=5.2), E=160 (x=6.4)
-\foreach \x/\lbl in {2.0/A, 2.8/B, 4.0/C, 5.2/D, 6.4/E} {
-\fill (\x,-0.8) circle (2pt);
-\node[below=2pt] at (\x,-0.8) {$\lbl$};
-}
+\begin{tikzpicture}[x=0.05cm,y=1cm]
+ \foreach \y/\yr in {1/1992,0/2002} {
+ \draw (0,\y) -- (180,\y);
+ \foreach \t in {0,10,...,180} { \draw (\t,\y) -- (\t,\y-0.12); }
+ \node[left] at (0,\y) {\yr};
+ }
+ \foreach \v/\l in {40/A,50/B,70/C,100/D,120/E} { \fill (\v,1) circle (2pt); \node[above] at (\v,1) {$\l$}; }
+ \foreach \v/\l in {50/A,70/B,100/C,130/D,160/E} { \fill (\v,0) circle (2pt); \node[below] at (\v,-0.1) {$\l$}; }
+ \foreach \t in {0,50,100,150} { \node[font=\small] at (\t,0.55) {\t}; }
+ \node[right, align=left, font=\small] at (182,0.6) {Population in\\thousands};
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+On each horizontal line in the figure below, the five large dots indicate the populations of five branches of City Montessori School in Lucknow: $A$, $B$, $C$, $D$ and $E$ in the year indicated. Which City Montessori School, Lucknow had the greatest percentage increase in population from 1992 to 2002?
+
+\begin{center}
+\begin{tikzpicture}[x=0.05cm,y=1cm]
+ \foreach \y/\yr in {1/1992,0/2002} {
+ \draw (0,\y) -- (180,\y);
+ \foreach \t in {0,10,...,180} { \draw (\t,\y) -- (\t,\y-0.12); }
+ \node[left] at (0,\y) {\yr};
+ }
+ \foreach \v/\l in {40/A,50/B,70/C,100/D,120/E} { \fill (\v,1) circle (2pt); \node[above] at (\v,1) {$\l$}; }
+ \foreach \v/\l in {50/A,70/B,100/C,130/D,160/E} { \fill (\v,0) circle (2pt); \node[below] at (\v,-0.1) {$\l$}; }
+ \foreach \t in {0,50,100,150} { \node[font=\small] at (\t,0.55) {\t}; }
+ \node[right, align=left, font=\small] at (182,0.6) {Population in\\thousands};
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

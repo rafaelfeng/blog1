@@ -12,12 +12,11 @@
 %   lisensi: CC
 %   asal: masuk/2026-12-23-aime-2018-i-gbes/tempel.tex
 %   ditambahkan: '2026-12-23'
-% klasifikasi:
-%   bahasa: en
 % asli: content/bank/masuk/2026-12-23-aime-2018-i-gbes/asli/aime-2018-i-10.txt
 % ---
 \begin{problem}
-The wheel shown below consists of two circles and five spokes, with a label at each point where a spoke meets a circle. A bug walks along the wheel, starting at point $A$. At every step of the process, the bug walks from one labeled point to an adjacent labeled point. Along the inner circle the bug only walks in a counterclockwise direction, and along the outer circle the bug only walks in a clockwise direction. For example, the bug could travel along the path $AJABCHCHIJA$, which has $10$ steps. Let $n$ be the number of paths with $15$ steps that begin and end at point $A$. Find the remainder when $n$ is divided by $1000$.
+Roda yang ditunjukkan di bawah terdiri dari dua lingkaran dan lima jeruji, dengan label di setiap titik tempat jeruji bertemu lingkaran. Seekor serangga berjalan di sepanjang roda, mulai dari titik $A$. Pada setiap langkah dari proses, serangga berjalan dari satu titik berlabel ke titik berlabel yang bertetangga. Di sepanjang lingkaran dalam serangga hanya berjalan berlawanan arah jarum jam, dan di sepanjang lingkaran luar serangga hanya berjalan searah jarum jam. Sebagai contoh, serangga dapat menempuh lintasan $AJABCHCHIJA$, yang memiliki $10$ langkah. Misalkan $n$ banyaknya lintasan dengan $15$ langkah yang bermula dan berakhir di titik $A.$ Tentukan sisa pembagian jika $n$ dibagi $1000$.
+
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
  \draw[thick] (0,0) circle (1);
@@ -32,3 +31,20 @@ The wheel shown below consists of two circles and five spokes, with a label at e
 \end{tikzpicture}
 \end{center}
 \end{problem}
+
+\begin{problem-en}
+The wheel shown below consists of two circles and five spokes, with a label at each point where a spoke meets a circle. A bug walks along the wheel, starting at point $A$. At every step of the process, the bug walks from one labeled point to an adjacent labeled point. Along the inner circle the bug only walks in a counterclockwise direction, and along the outer circle the bug only walks in a clockwise direction. For example, the bug could travel along the path $AJABCHCHIJA$, which has $10$ steps. Let $n$ be the number of paths with $15$ steps that begin and end at point $A$. Find the remainder when $n$ is divided by $1000$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+ \draw[thick] (0,0) circle (1);
+ \draw[thick] (0,0) circle (2);
+ \foreach \a/\in/\out in {90/A/J,162/B/I,234/C/H,306/D/G,18/E/F}{
+ \draw[thick] (\a:2)--(\a:1);
+ \fill (\a:1) circle (1.6pt);
+ \fill (\a:2) circle (1.6pt);
+ \node at (\a:0.55) {$\in$};
+ \node at (\a:2.35) {$\out$};
+ }
+\end{tikzpicture}
+\end{center}
+\end{problem-en}

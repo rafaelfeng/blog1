@@ -7,7 +7,7 @@
 %   tahun: 2023
 %   peserta: individu
 %   nomor: '12'
-%   negara: International
+%   negara: Internasional
 %   atribusi: IWYMIC 2023
 %   lisensi: CC
 %   asal: masuk/2026-12-21-iwymic-2023-individu-fnuu/tempel.tex
@@ -15,6 +15,43 @@
 % asli: content/bank/masuk/2026-12-21-iwymic-2023-individu-fnuu/asli/iwymic-2023-individu-12.txt
 % ---
 \begin{problem}
+Gambar yang diberikan di bawah ini menunjukkan sebuah labirin bawah tanah dalam bentuk persegi $4\times4$. Seekor ular, mula-mula di posisi $P$, mulai merangkak sepanjang lintasan $P$-$Q$-$R$-$S$ dalam putaran. Seekor tikus, mula-mula di posisi $A$, harus mencapai posisi $B$, bergerak melintasi labirin. Tikus hanya dapat bergerak vertikal ke atas atau horizontal ke kanan. Jika ular dan tikus mencapai posisi yang sama pada saat yang sama, ular akan memakan tikus; juga jika keduanya saling berpapasan sepanjang sebuah lintasan, ular akan memakan tikus (ular dan tikus bergerak dengan kecepatan yang sama). Diketahui bahwa tikus dan ular mulai bergerak pada saat yang sama, berapakah banyaknya lintasan aman bagi tikus untuk bergerak dari $A$ ke $B$?
+
+(Sebagai contoh, $A$-$C$-$D$-$E$-$R$-$G$-$H$-$I$-$B$ adalah lintasan aman bagi tikus, karena ketika tikus mencapai $R$, ular yang merangkak akan berada di titik $P$.)
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+ \draw[thick] (0,0) grid (4,4);
+ \node[below left] at (0,0) {$A$};
+ \node[below] at (1,0) {$C$};
+ \node[below] at (2,0) {$D$};
+ \node[below] at (3,0) {$E$};
+ \node[below right] at (4,0) {$F$};
+ \node[right] at (4,1) {$G$};
+ \node[right] at (4,2) {$H$};
+ \node[right] at (4,3) {$I$};
+ \node[above right] at (4,4) {$B$};
+ \node[above] at (3,4) {$J$};
+ \node[above] at (2,4) {$K$};
+ \node[above] at (1,4) {$L$};
+ \node[above left] at (0,4) {$M$};
+ \node[left] at (0,3) {$N$};
+ \node[left] at (0,2) {$O$};
+ \node[left] at (0,1) {$T$};
+ \node[above left] at (1,1) {$U$};
+ \node[above left] at (2,1) {$S$};
+ \node[above right] at (3,1) {$R$};
+ \node[above left] at (1,2) {$V$};
+ \node[above left] at (2,2) {$P$};
+ \node[above right] at (3,2) {$Q$};
+ \node[above left] at (1,3) {$W$};
+ \node[above left] at (2,3) {$X$};
+ \node[above right] at (3,3) {$Y$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{problem-en}
 The diagram given below shows an underground maze in the form of a $4 \times 4$ square. A snake, initially at position $P$, starts crawling along the path $P$-$Q$-$R$-$S$ in a loop. A mouse, initially at position $A$, has to reach position $B$, moving across the maze. The mouse can only move vertically up or horizontally right. If the snake and the mouse reach the same position at the same time, the snake will eat the mouse; also if the two cross each other along a path, the snake will eat the mouse (the snake and the mouse move at the same speed). Given that the mouse and the snake start moving at the same time, what is the number of safe paths for the mouse to move from $A$ to $B$?
 (For example, $A$-$C$-$D$-$E$-$R$-$G$-$H$-$I$-$B$ is a safe path for the mouse, since when the mouse reaches $R$, the crawling snake will be at point $P$.)
 \begin{center}
@@ -47,4 +84,4 @@ The diagram given below shows an underground maze in the form of a $4 \times 4$ 
  \node[above right] at (3,3) {$Y$};
 \end{tikzpicture}
 \end{center}
-\end{problem}
+\end{problem-en}

@@ -1,0 +1,55 @@
+% ---
+% id: osn-k-smp-2014-kabupaten-kota-10
+% status: tinjau
+% sumber:
+%   label: OSN-K SMP 2014 Kabupaten/Kota/10
+%   kompetisi: OSN-K SMP
+%   tahun: 2014
+%   jenjang: SMP
+%   babak: Kabupaten/Kota
+%   nomor: '10'
+%   negara: Indonesia
+%   atribusi: OSN-K SMP 2014
+%   asal: Archive 3.zip (Soal_OSN_tingkat_Kota_Matematika_SMP_2014.txt)
+%   ditambahkan: '2026-12-25'
+% jawaban: D
+% ---
+\begin{problem}
+Perhatikan diagram batang berikut.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+ \draw[gray] (-1.3,-1.4) rectangle (8.6,8.4);
+ \node at (3.8,7.7) {\textbf{Gambar A}};
+ \foreach \y in {0,2,4,6,8,10,12} {
+ \draw[gray!70] (0,\y/2) -- (8.2,\y/2);
+ \node[left, font=\scriptsize] at (0,\y/2) {\y};
+ }
+ \draw (0,0) -- (0,6);
+ \foreach \x/\h in {1/5,2/4.5,3/4,4/3.5,5/3,6/2.5,7/2,8/1.5,9/1,10/0.5} {
+ \fill[gray!80!black] (\x*0.78-0.1,0) rectangle (\x*0.78+0.1,\h);
+ \node[below, font=\scriptsize] at (\x*0.78,0) {\x};
+ }
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+ \draw[gray] (-1.3,-1.4) rectangle (8.6,8.4);
+ \node at (3.8,7.7) {\textbf{Gambar B}};
+ \foreach \y in {0,2,4,6,8,10,12} {
+ \draw[gray!70] (0,\y/2) -- (8.2,\y/2);
+ \node[left, font=\scriptsize] at (0,\y/2) {\y};
+ }
+ \draw (0,0) -- (0,6);
+ \foreach \x/\h in {1/0.5,2/1,3/1.5,4/2,5/2.5,6/3,7/3.5,8/4,9/4.5,10/5} {
+ \fill[gray!80!black] (\x*0.78-0.1,0) rectangle (\x*0.78+0.1,\h);
+ \node[below, font=\scriptsize] at (\x*0.78,0) {\x};
+ }
+\end{tikzpicture}
+\end{center}
+
+Pernyataan berikut yang salah adalah....
+
+\choices{Modus pada Gambar A $<$ modus pada Gambar B}{Median pada Gambar A $<$ median pada Gambar B}{Kuartil 1 pada Gambar A $<$ kuartil 1 pada Gambar B}{Rata-rata pada Gambar A = rata-rata pada Gambar B}
+\end{problem}
