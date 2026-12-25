@@ -1,0 +1,37 @@
+% ---
+% id: osn-sd-2005-nasional-7
+% status: tinjau
+% sumber:
+%   label: OSN SD 2005 Nasional/7
+%   kompetisi: OSN SD
+%   tahun: 2005
+%   jenjang: SD
+%   babak: Nasional
+%   nomor: '7'
+%   negara: Indonesia
+%   atribusi: OSN SD 2005
+%   asal: masuk/2026-12-25-osn-sd-2005-nasional-1q4j/Soal_OSN_tingkat_Nasional_Matematika_SD_2005.txt
+%   ditambahkan: '2026-12-25'
+% jawaban: '3'
+% asli: content/bank/masuk/2026-12-25-osn-sd-2005-nasional-1q4j/asli/osn-sd-2005-nasional-7.txt
+% ---
+\begin{problem}
+Diagram batang di bawah ini menggambarkan produksi teh perkebunan Sukawana pada tahun 2004.
+
+\begin{center}
+\begin{tikzpicture}[x=0.6cm,y=0.45cm]
+\foreach \x in {1,...,14} \draw[gray!40] (\x,0) -- (\x,10);
+\foreach \y in {1,...,10} \draw[gray!40] (0,\y) -- (14,\y);
+\draw[thick] (-0.2,0) -- (15,0);
+\draw[thick] (0,-0.3) -- (0,10);
+\node[above right] at (-0.6,10) {\small pendapatan};
+\node[below right] at (15,0) {\small bulan};
+\foreach \m/\h in {1/5,2/4,3/6,4/6,5/3,6/4,7/2,8/4,9/3,10/6,11/6,12/5} {
+ \fill (\m-0.2,0) rectangle (\m+0.2,\h);
+ \node[below] at (\m,0) {\small \m};
+}
+\end{tikzpicture}
+\end{center}
+
+Berdasarkan catatan diketahui bahwa pada bulan Mei perkebunan tersebut rugi sedangkan pada bulan Juni untung. Berapa bulankah pada tahun 2004 perkebunan teh Sukawana merugi?
+\end{problem}

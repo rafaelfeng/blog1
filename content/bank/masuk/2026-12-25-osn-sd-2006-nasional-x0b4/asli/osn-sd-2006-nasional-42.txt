@@ -1,0 +1,25 @@
+% === Soal 42 | Topik: kombinatorika | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Perhatikan rute koin P pada papan berpetak $8\times8$ seperti pada gambar di bawah ini. Tanpa ada lintasan yang berpotongan, dengan empat kali pergeseran secara vertikal horizontal, ataupun diagonal; koin P melewati 23 titik.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.5]
+% \draw (0,0) grid (8,8);
+% \draw[dashed,->] (5.5,5.5) -- (7.5,7.5);
+% \draw[dashed,->] (7.5,7.5) -- (7.5,0.5);
+% \draw[dashed,->] (7.5,0.5) -- (0.5,7.5);
+% \draw[dashed,->] (0.5,7.5) -- (0.5,0.5);
+% \node[draw,circle,fill=white] at (5.5,5.5) {P};
+% \draw[dotted,thick,fill=white] (0.5,7.5) circle (0.4);
+% \draw[dotted,thick,fill=white] (7.5,7.5) circle (0.4);
+% \draw[dotted,thick,fill=white] (0.5,0.5) circle (0.4);
+% \draw[dotted,thick,fill=white] (7.5,0.5) circle (0.4);
+% \end{tikzpicture}
+
+Pertanyaan:
+\begin{itemize}
+\item[a.] Dengan lima kali pergeseran, paling banyak berapa petak yang terlewati oleh koin P? Gambarkan rutenya.
+\item[b.] Dengan 10 kali pergeseran, paling banyak berapa petak yang terlewati oleh koin P? Gambarkan rutenya.
+\item[c.] Jika koin P melewati 63 petak, paling sedikit berapa pergeseran yang dibutuhkan oleh koin P? Gambarkan rutenya.
+\end{itemize}
+% images: /uploads/diagrams/8a1f0eb1eaafa8ec993666ce0a5df389.png
+% Kunci: (a) at most 36 (konstruksi terbuka); (b) at most 64 (konstruksi terbuka); (c) at least 9 (konstruksi terbuka)

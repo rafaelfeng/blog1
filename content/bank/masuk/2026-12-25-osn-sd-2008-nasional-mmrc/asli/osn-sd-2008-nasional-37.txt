@@ -1,0 +1,22 @@
+% === Soal 37 | Topik: geometri | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Inside a 30 cm $\times$ 20 cm rectangle, there are six squares. What is the area of the shaded region? ($\pi = 3{,}14$)
+
+% \begin{tikzpicture}[scale=0.22]
+%     \draw (0,0) rectangle (30,20);
+%     \draw (10,0) -- (10,20);
+%     \draw (20,0) -- (20,20);
+%     \draw (0,10) -- (30,10);
+%     \foreach \x/\y in {5/15,15/15,25/15,5/5,15/5,25/5} \draw (\x,\y) circle (5);
+%     \draw[thick] (0,0) -- (30,20);
+%     \begin{scope}
+%         \clip (0,0) -- (30,0) -- (30,20) -- cycle;
+%         \fill[gray!70] (25,15) circle (5);
+%         \fill[gray!70] (15,15) circle (5);
+%         \fill[gray!70] (15,5) circle (5);
+%         \fill[gray!70] (5,5) circle (5);
+%     \end{scope}
+%     \foreach \x/\y in {5/15,15/15,25/15,5/5,15/5,25/5} \draw (\x,\y) circle (5);
+%     \draw[thick] (0,0) -- (30,20);
+% \end{tikzpicture}
+% images: /uploads/diagrams/f2bd76410d37d655349de28f7d80b608.png
+% Kunci: 157

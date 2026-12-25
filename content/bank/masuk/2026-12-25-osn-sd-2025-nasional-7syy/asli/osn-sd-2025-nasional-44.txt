@@ -1,0 +1,44 @@
+% === Soal 44 | Topik: kombinatorika | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Diketahui lima bangun yang tersusun dari empat persegi yang sisi-sisinya berukuran satu satuan panjang sebagai berikut:
+
+% \begin{tikzpicture}[scale=0.5]
+%         \tikzset{petak/.style={draw=black!70}}
+%         \foreach \x/\y in {0/1,0/0,1/0,2/0} \filldraw[petak,fill=red!75!black] (\x,\y) rectangle ++(1,1);
+%         \begin{scope}[xshift=4cm]
+%         \foreach \x/\y in {1/1,0/0,1/0,2/0} \filldraw[petak,fill=cyan!60] (\x,\y) rectangle ++(1,1);
+%         \end{scope}
+%         \begin{scope}[xshift=0.7cm, yshift=-2.8cm]
+%         \foreach \x/\y in {0/0,1/0,0/1,1/1} \filldraw[petak,fill=yellow!80!red] (\x,\y) rectangle ++(1,1);
+%         \end{scope}
+%         \begin{scope}[xshift=3.5cm, yshift=-2.8cm]
+%         \foreach \x/\y in {0/1,1/1,1/0,2/0} \filldraw[petak,fill=violet!60!black] (\x,\y) rectangle ++(1,1);
+%         \end{scope}
+%         \begin{scope}[xshift=1.5cm, yshift=-4.6cm]
+%         \foreach \x in {0,...,3} \filldraw[petak,fill=green!40!black] (\x,0) rectangle ++(1,1);
+%         \end{scope}
+%     \end{tikzpicture}
+
+Susunlah seluruh bangun tersebut dengan ketentuan sebagai berikut:
+\begin{itemize}
+    \item Bangun yang dihasilkan tidak boleh terpisah.
+    \item Bangun boleh digunakan secara bolak-balik.
+    \item Bangun yang terbentuk harus berada pada persegi berukuran $5 \times 5$ satuan.
+    \item Antar bangun terhubung secara bersisian (dua sisi persegi berimpit).
+    \item Bentuk susunan bangun dianggap sama jika merupakan pencerminan atau hasil rotasi.
+\end{itemize}
+Berikut adalah contoh cara menyusun lima bangun yang memenuhi ketentuan tersebut dengan keliling 28 satuan:
+
+% \begin{tikzpicture}[scale=0.55]
+%         \draw[gray] (0,0) grid (5,5);
+%         \foreach \x/\y in {0/1,0/2,0/3,0/4} \filldraw[fill=green!40!black,draw=gray] (\x,\y) rectangle ++(1,1);
+%         \foreach \x/\y in {2/4,3/4,3/3,4/3} \filldraw[fill=violet!60!black,draw=gray] (\x,\y) rectangle ++(1,1);
+%         \foreach \x/\y in {2/2,3/2,2/1,3/1} \filldraw[fill=yellow!80!red,draw=gray] (\x,\y) rectangle ++(1,1);
+%         \foreach \x/\y in {4/2,4/1,4/0,3/0} \filldraw[fill=red!75!black,draw=gray] (\x,\y) rectangle ++(1,1);
+%         \foreach \x/\y in {1/1,0/0,1/0,2/0} \filldraw[fill=cyan!60,draw=gray] (\x,\y) rectangle ++(1,1);
+%         \draw[thick] (0,0) rectangle (5,5);
+%     \end{tikzpicture}
+
+Berdasarkan ketentuan yang telah dijelaskan, arsirlah sebanyak sepuluh susunan bangun berbeda yang memiliki keliling 26 satuan pada lembar jawaban yang tersedia.
+% images: /uploads/diagrams/70e0709b5715c91bdf9b37b7ef2d28d1.png
+% images: /uploads/diagrams/417845e000af625647a2fe5934fc42ac.png
+% Kunci: eksplorasi (arsir 10 susunan berbeda berkeliling 26)

@@ -1,0 +1,57 @@
+% ---
+% id: osn-sd-2008-nasional-28
+% status: tinjau
+% sumber:
+%   label: OSN SD 2008 Nasional/28
+%   kompetisi: OSN SD
+%   tahun: 2008
+%   jenjang: SD
+%   babak: Nasional
+%   nomor: '28'
+%   negara: Indonesia
+%   bidang: ko
+%   atribusi: OSN SD 2008
+%   asal: masuk/2026-12-25-osn-sd-2008-nasional-mmrc/Soal_OSN_Matematika_SD_2008.txt
+%   ditambahkan: '2026-12-25'
+% jawaban: (a) 29, (b) 8, (c) (1,1,1), (1,1,3), (1,3,1), (3,1,1), (1,3,3), (3,1,3), (3,3,1), (3,3,3)
+% asli: content/bank/masuk/2026-12-25-osn-sd-2008-nasional-mmrc/asli/osn-sd-2008-nasional-28.txt
+% ---
+\begin{problem}
+Diberikan tumpukan kubus satuan. Tiap kubus memiliki posisi $a$, $b$, $c$. Perhatikan contoh pemberian posisi pada tumpukan kubus berukuran $4 \times 2 \times 3$ berikut:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+ \foreach \i in {0,1,2,3} {
+ \foreach \j in {0,1,2} {
+ \draw (\i,\j) rectangle (\i+1,\j+1);
+ }
+ }
+ \draw (0,3) -- (1,4) -- (5,4) -- (4,3);
+ \draw (4,0) -- (5,1) -- (5,4);
+ \draw (1,4) -- (1,3);
+ \draw (2,4) -- (2,3);
+ \draw (3,4) -- (3,3);
+ \draw (4,1) -- (5,1);
+ \draw (4,2) -- (5,2);
+ \node[left] at (-0.2,0.5) {\small $(1,1,1)$};
+ \draw[->] (0.6,0.5) -- (-0.1,0.5);
+ \node[right] at (5.2,0.5) {\small $(4,1,1)$};
+ \draw[->] (4.4,0.5) -- (5.1,0.5);
+ \node[right] at (5.2,1.5) {\small $(4,2,1)$};
+ \draw[->] (4.4,1.5) -- (5.1,1.5);
+ \node[right] at (5.2,3.5) {\small $(4,2,3)$};
+ \draw[->] (4.4,3.5) -- (5.1,3.5);
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+ \item[(i)] Setiap kubus satuan yang memiliki posisi $a$, $b$, $c$ dengan $a+b+c$ berupa bilangan prima berisi bola merah.
+ \item[(ii)] Setiap kubus satuan yang memiliki posisi $a$, $b$, $c$ dengan $a \times b \times c$ berupa bilangan ganjil berisi bola putih.
+\end{itemize}
+Perhatikan bahwa kubus satuan yang memiliki posisi 1, 1, 1 memuat bola merah dan putih.
+\begin{itemize}
+ \item[(a)] Ada berapa bola merah pada tumpukan kubus satuan berukuran $4 \times 4 \times 4$?
+ \item[(b)] Ada berapa bola putih pada tumpukan kubus satuan berukuran $4 \times 4 \times 4$?
+ \item[(c)] Tuliskan semua posisi kubus satuan yang memuat bola merah sekaligus memuat bola putih pada tumpukan kubus satuan berukuran $4 \times 4 \times 4$?
+\end{itemize}
+\end{problem}

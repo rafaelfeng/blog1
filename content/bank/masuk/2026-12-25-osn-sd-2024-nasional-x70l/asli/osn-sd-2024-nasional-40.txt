@@ -1,0 +1,41 @@
+% === Soal 40 | Topik: kombinatorika | Sumber: OSN SD 2024 | Tipe: fillinblank ===
+Diberikan 24 keping segitiga sama sisi bernomor sebagai berikut.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.62, thick]
+% \foreach \r in {0,1,2} \foreach \c in {1,...,8} {
+%   \pgfmathtruncatemacro{\n}{8*\r+\c}
+%   \begin{scope}[shift={(1.5*\c,-1.5*\r)}]
+%   \ifnum\n=20 \filldraw[fill=red!75!black] (-0.6,0) -- (0.6,0) -- (0,1.04) -- cycle; \node[white,font=\small\bfseries] at (0,0.35) {\n};
+%   \else\ifnum\n=24 \filldraw[fill=red!75!black] (-0.6,0) -- (0.6,0) -- (0,1.04) -- cycle; \node[white,font=\small\bfseries] at (0,0.35) {\n};
+%   \else \draw (-0.6,0) -- (0.6,0) -- (0,1.04) -- cycle; \node[font=\small] at (0,0.35) {\n};
+%   \fi\fi
+%   \end{scope}
+% }
+% \end{tikzpicture}
+
+Susunlah dua segitiga sama sisi yang masing-masing terdiri dari empat keping, dengan keping bernomor 20 dan 24 berada di tengah seperti gambar berikut, sehingga $a + b + c = 20$ dan $d + e + f = 24$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9, thick]
+% \foreach \dx/\t/\a/\b/\c in {0/20/a/b/c,6/24/d/e/f} {
+%   \begin{scope}[shift={(\dx,0)}]
+%   \filldraw[fill=red!75!black] (2,0) -- (3,1.73) -- (1,1.73) -- cycle;
+%   \draw (0,0) -- (4,0) -- (2,3.46) -- cycle;
+%   \node at (2,2.35) {$\a$};
+%   \node at (1,0.58) {$\b$};
+%   \node[white,font=\bfseries,rotate=45] at (2,1.15) {\t};
+%   \node at (3,0.58) {$\c$};
+%   \end{scope}
+% }
+% \end{tikzpicture}
+
+Pertanyaan:
+\begin{itemize}
+\item[a.] Misalkan $D = a \times b \times c + d \times e \times f$. Cari enam keping segitiga $a$, $b$, $c$, $d$, $e$ dan $f$ agar $D$ maksimum.
+\item[b.] Ulangi pertanyaan a. untuk mencari $D$ maksimum berikutnya dengan syarat enam keping segitiga yang sudah terpakai di a. tidak boleh digunakan lagi.
+\end{itemize}
+Tuliskan susunan-susunan tersebut pada lembar jawab yang tersedia.
+% images: /uploads/diagrams/dddfc3bb847e74dde0c749c5f55bf416.png
+% images: /uploads/diagrams/e94b765c1f9e33c46e421d45ee0f529d.png
+% Kunci: (a) {a,b,c} = {4,6,10}, {d,e,f} = {7,8,9}, D = 744; (b) {a,b,c} = {1,2,17}, {d,e,f} = {3,5,16}, D = 274

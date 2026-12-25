@@ -1,0 +1,628 @@
+% Judul  : Soal OSN tingkat Nasional Matematika SD 2005
+% Bundle : SD / OSN SD
+% Set ID : soal-osn-tingkat-nasional-matematika-sd-1bzemt
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SD.
+% Item   : 43
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Banyaknya bilangan bulat di antara 1000 dan 2005 yang habis dibagi 13 adalah \dots
+% Kunci: 78
+
+% === Soal 2 | Topik: teori-bilangan | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Nomor polisi mobil-mobil di suatu negara selalu berupa bilangan 4-angka. Selain itu, jumlah keempat angka pada setiap nomor juga harus habis dibagi 5. Nomor polisi terbesar yang dibolehkan di negara itu adalah \dots
+% Kunci: 9998
+
+% === Soal 3 | Topik: geometri | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+What is the area of the shaded region?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.7]
+% \draw (0,0) grid (6,6);
+% \fill[gray!70] (2,6) -- (0,0) -- (6,3) -- cycle;
+% \draw[thick] (2,6) -- (0,0) -- (6,3) -- cycle;
+% \node[right] at (6,3) {6cm};
+% \node[below] at (3,0) {6cm};
+% \end{tikzpicture}
+% images: /uploads/diagrams/beca50e7124bf11623a7a73da56f29aa.png
+% Kunci: 15 cm$^2$
+
+% === Soal 4 | Topik: lainnya | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Pak Marpaung memberikan uang kepada istrinya sebesar $Rp240.000,00$. Dua pertiga dari uang yang masih dimiliki Pak Marpaung diberikan kepada anaknya. Jika sisa uang Pak Marpaung sekarang $Rp195.000,00$, berapa rupiah uang yang dimiliki Pak Marpaung mula-mula?
+% Kunci: Rp825.000,00
+
+% === Soal 5 | Topik: geometri | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Dian menggambar sebuah segiempat. Lalu ia menandai titik tengah sisi-sisi segiempat itu. Keempat titik tengah itu dihubungkan untuk memperoleh sebuah segiempat lain. Segiempat terakhir ini pasti berbentuk \dots
+% Kunci: jajargenjang
+
+% === Soal 6 | Topik: teori-bilangan | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+A natural number N has remainder 1 when divided by 5. It also has remainder 2 when divided by 6, 4 when divided by 8 and 2 when divided by 9. What is the smallest value of N?
+% Kunci: 236
+
+% === Soal 7 | Topik: lainnya | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Diagram batang di bawah ini menggambarkan produksi teh perkebunan Sukawana pada tahun 2004.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[x=0.6cm,y=0.45cm]
+% \foreach \x in {1,...,14} \draw[gray!40] (\x,0) -- (\x,10);
+% \foreach \y in {1,...,10} \draw[gray!40] (0,\y) -- (14,\y);
+% \draw[thick] (-0.2,0) -- (15,0);
+% \draw[thick] (0,-0.3) -- (0,10);
+% \node[above right] at (-0.6,10) {\small pendapatan};
+% \node[below right] at (15,0) {\small bulan};
+% \foreach \m/\h in {1/5,2/4,3/6,4/6,5/3,6/4,7/2,8/4,9/3,10/6,11/6,12/5} {
+%     \fill (\m-0.2,0) rectangle (\m+0.2,\h);
+%     \node[below] at (\m,0) {\small \m};
+% }
+% \end{tikzpicture}
+
+Berdasarkan catatan diketahui bahwa pada bulan Mei perkebunan tersebut rugi sedangkan pada bulan Juni untung. Berapa bulankah pada tahun 2004 perkebunan teh Sukawana merugi?
+% images: /uploads/diagrams/240b6920f01bd9cd7ec46eb1300e3edb.png
+% Kunci: 3
+
+% === Soal 8 | Topik: geometri | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Selembar kertas dilipat dua, lalu dilipat dua sekali lagi. Sumbu lipatan kedua tegaklurus terhadap sumbu lipatan pertama. Kemudian sudut perpotongan sumbu lipat digunting lurus seperti pada gambar. Ketika lipatan kertas dibuka, lembaran kertas itu tampak berlubang. Bentuk lubang pada lembaran itu adalah \dots
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9]
+% \draw (0.42,3.45) -- (4.35,3.98);
+% \draw (0.42,3.45) .. controls (0.05,2) .. (0.35,0.5) -- (0.5,0.62);
+% \draw (0.42,3.45) .. controls (0.85,2) .. (0.5,0.62) -- (1.05,0.75);
+% \filldraw[fill=white] (0.95,3.45) -- (4.35,3.98) -- (4.35,1.05) -- (0.95,0) .. controls (1.35,1.8) .. (0.95,3.45);
+% \draw (0.95,3.45) .. controls (0.55,1.8) .. (0.78,0.75) -- (1.05,0.75);
+% \draw[dashed] (3.75,3.9) -- (4.32,2.9);
+% \node at (2.2,4.6) {\small gunting};
+% \draw[->] (2.75,4.55) -- (3.55,4.05);
+% \end{tikzpicture}
+% images: /uploads/diagrams/dc8e76f2a657522c570b3ffa6a1b89ec.png
+% Kunci: persegi
+
+% === Soal 9 | Topik: kombinatorika | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Pada sebuah kompetisi sepak bola, setiap tim bertanding melawan tim lain masing-masing dua kali. Jika kompetisi tersebut diikuti oleh 10 tim, berapa banyak pertandingan yang terjadi?
+% Kunci: 90
+
+% === Soal 10 | Topik: teori-bilangan | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Bilangan $X$ adalah sebuah pecahan. Jika pembilang $X$ ditambah 3 maka diperoleh pecahan baru $\frac{2}{3}$. Jika penyebut $X$ dikurangi 1 maka diperoleh pecahan baru $\frac{1}{2}$. Tentukan $X$.
+% Kunci: $\frac{7}{15}$
+
+% === Soal 11 | Topik: geometri | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Dita mendapat hadiah seuntai kalung. Kalung tersebut memiliki panjang $30cm$ dan seluruhnya diisi butiran mutiara berbentuk bola dengan diameter $1cm$. Apabila berat mutiara per $cm^3$ adalah $25gram$, maka berat total mutiara pada kalung Dita adalah \dots
+% Kunci: 392,5 gram
+
+% === Soal 12 | Topik: teori-bilangan | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Bilangan 2005 memiliki faktor selain 1 dan 2005 sendiri sebanyak \dots
+% Kunci: 2
+
+% === Soal 13 | Topik: lainnya | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Nilai rata-rata 5 besar OSN tahun lalu adalah 75, sedangkan nilai rata-rata 6 besarnya adalah 73. Berapakah nilai peserta peringkat ke-6?
+% Kunci: 63
+
+% === Soal 14 | Topik: geometri | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+How many triangles are there in the following figure?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9]
+% \draw[thick] (0,0) -- (4,0) -- (2,3.464) -- cycle;
+% \draw (0.5,0.866) -- (3.5,0.866);
+% \draw (1,1.732) -- (3,1.732);
+% \draw (1.5,2.598) -- (2.5,2.598);
+% \draw (1,0) -- (1.5,0.866) -- (2,0) -- (2.5,0.866) -- (3,0);
+% \draw (1,1.732) -- (1.5,0.866) -- (2,1.732) -- (2.5,0.866) -- (3,1.732);
+% \draw (1.5,2.598) -- (2,1.732) -- (2.5,2.598);
+% \end{tikzpicture}
+% images: /uploads/diagrams/9144c7eb5f35a3108af30a457be3a461.png
+% Kunci: 27
+
+% === Soal 15 | Topik: lainnya | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Suatu pesawat udara hanya mampu membawa 18 orang dewasa atau 24 orang anak. Pada suatu hari, sudah ada 12 orang dewasa yang akan terbang. Ada berapa orang anak lagi paling banyak yang dapat ikut terbang pada hari itu?
+% Kunci: 8
+
+% === Soal 16 | Topik: lainnya | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Diagram batang di bawah ini menggambarkan rata-rata keuntungan yang diperoleh dari hasil penjualan tiga jenis barang A, B, dan C selama empat tahun. Urutkan jenis barang yang rata-rata kenaikan keuntungannya paling besar sampai dengan paling kecil pada periode tahun 2000 sampai 2003.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[x=0.32cm,y=0.00008cm]
+% \draw[->] (0,0) -- (16,0);
+% \draw[->] (0,0) -- (0,88000);
+% \node[above] at (0,88000) {\small Rupiah};
+% \foreach \y in {10000,20000,30000,40000,50000,60000,70000,80000} {
+%     \draw (0,\y) -- (15,\y);
+%     \node[left] at (0,\y) {\small \y};
+% }
+% \foreach \g/\a/\b/\c in {1/50000/30000/40000,5/65000/40000/45000,9/68000/55000/50000,13/80000/65000/65000} {
+%     \fill[yellow!80!orange] (\g,0) rectangle (\g+1, \a);
+%     \fill[blue!70!black] (\g+1,0) rectangle (\g+2, \b);
+%     \fill[white] (\g+2,0) rectangle (\g+3, \c);
+%     \draw (\g,0) rectangle (\g+1, \a);
+%     \draw (\g+1,0) rectangle (\g+2, \b);
+%     \draw (\g+2,0) rectangle (\g+3, \c);
+%     \node[below] at (\g+0.5,0) {\tiny A};
+%     \node[below] at (\g+1.5,0) {\tiny B};
+%     \node[below] at (\g+2.5,0) {\tiny C};
+% }
+% \foreach \g/\l in {2/2000,6/2001,10/2002,14/2003} \node[below] at (\g,-7000) {\small \l};
+% \begin{scope}[shift={(17,0)}]
+% \draw (0,55000) rectangle (9,85000);
+% \fill[yellow!80!orange] (0.5,74000) rectangle (1.5,79000);
+% \node[right] at (1.7,76500) {\small Barang A};
+% \fill[blue!70!black] (0.5,64000) rectangle (1.5,69000);
+% \node[right] at (1.7,66500) {\small Barang B};
+% \draw (0.5,54000) rectangle (1.5,59000);
+% \node[right] at (1.7,56500) {\small Barang C};
+% \end{scope}
+% \end{tikzpicture}
+% images: /uploads/diagrams/6bdef8f493bba0205101176d59275ce4.png
+% Kunci: B, A, C
+
+% === Soal 17 | Topik: kombinatorika | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Suatu perusahaan kontraktor bangunan diminta untuk membangun suatu gedung seperti pada gambar. Gedung yang dibuat terdiri dari pondasi A, bangunan B, C, D, E, dan F. Lamanya pembuatan tiap bagian gedung dinyatakan oleh angka dalam kurung disamping abjad. Sebagai contoh, A(3) menyatakan pembuatan pondasi A memerlukan waktu 3 bulan. Sebuah bangunan hanya bisa dibangun jika bangunan di bawahnya sudah selesai dibangun. Tentukan waktu terpendek yang dibutuhkan perusahaan agar dapat menyelesaikan pekerjaan tersebut.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+% \fill[pattern=north east lines] (0,0) rectangle (10,0.3);
+% \draw (0,0) rectangle (10,0.3);
+% \node[left] at (0,0.15) {A(3)};
+% \draw[thick] (0.5,0.3) rectangle (3.5,2.6);
+% \node at (2,1.45) {B(8)};
+% \draw[thick] (1.2,2.6) -- (2.8,2.6) -- (2.5,3.6) -- (1.5,3.6) -- cycle;
+% \node at (2,3.1) {C(2)};
+% \draw[thick] (4.4,0.3) rectangle (5.9,1.2);
+% \node at (5.15,0.75) {D(7)};
+% \draw[thick] (7.5,0.3) rectangle (8.8,1.2);
+% \node at (8.15,0.75) {F(5)};
+% \draw[thick] (4,1.2) rectangle (9.2,2.3);
+% \node at (6.6,1.75) {E(6)};
+% \end{tikzpicture}
+% images: /uploads/diagrams/99f8ebd8eae6018821853cb9e617e0d9.png
+% Kunci: 16 bulan
+
+% === Soal 18 | Topik: geometri | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Limas segitiga beraturan mempunyai empat sisi berbentuk segitiga samasisi dan enam rusuk. Banyaknya jaring-jaring limas segitiga beraturan yang berbeda adalah \dots
+% Kunci: 2
+
+% === Soal 19 | Topik: teori-bilangan | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+We have two natural numbers A and B. Their least common multiple is 40 and their greatest common divisor is 2. What is the value of A and B?
+% Kunci: 2 dan 40, atau 8 dan 10
+
+% === Soal 20 | Topik: kombinatorika | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Babak final lomba lari $100m$ puteri diikuti oleh 4 pelari, yaitu Alia, Barbara, Carla dan Dian. Pemenang pertama, kedua dan ketiga memperoleh berturut-turut medali emas, perak dan perunggu. Anggaplah bahwa tidak ada yang masuk finish bersamaan. Kalau Alia selalu lebih cepat daripada Barbara, banyaknya kemungkinan susunan pemenang medali adalah \dots
+% Kunci: 12
+
+% === Soal 21 | Topik: lainnya | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Harga tiket suatu kapal wisata dengan kapasitas 70 kursi adalah $Rp65.000,00$ untuk orang dewasa dan $Rp18.000,00$ untuk anak-anak. Jika uang hasil penjualan tiket satu perjalanan wisata adalah $Rp1.865.000,00$, berapakah banyaknya orang dewasa dan anak-anak yang mungkin dalam kapal tersebut?
+% Kunci: 19 dewasa dan 35 anak-anak
+
+% === Soal 22 | Topik: lainnya | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Sebuah segitiga samasisi $ABC$ dibagi-bagi menjadi beberapa buah segitiga seperti pada gambar di bawah ini. Segitiga $APR$ sama dan sebangun (kongruen) dengan segitiga-segitiga $PQR$, $PBQ$, dan $CQR$, sedangkan segitiga $AOB$ sama dan sebangun dengan segitiga-segitiga $BOC$ dan $AOC$. Perbandingan luas daerah yang diarsir terhadap luas segitiga $ABC$ adalah \dots
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.85]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (6,0);
+% \coordinate (C) at (3,5.196);
+% \coordinate (P) at (3,0);
+% \coordinate (R) at (1.5,2.598);
+% \coordinate (Q) at (4.5,2.598);
+% \coordinate (O) at (3,1.732);
+% \coordinate (X) at (3.75,1.299);
+% \fill[pattern=north west lines] (C) -- (Q) -- (X) -- (O) -- cycle;
+% \draw[thick] (A) -- (B) -- (C) -- cycle;
+% \draw[thick] (R) -- (Q) -- (P) -- cycle;
+% \draw[thick] (A) -- (O) -- (B);
+% \draw[thick] (C) -- (O);
+% \node[below left] at (A) {$A$};
+% \node[below right] at (B) {$B$};
+% \node[above] at (C) {$C$};
+% \node[below] at (P) {$P$};
+% \node[left] at (R) {$R$};
+% \node[right] at (Q) {$Q$};
+% \node[below] at (O) {$O$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/aa64c28bcbea347ed7d50251493f906a.png
+% Kunci: 1:6
+
+% === Soal 23 | Topik: lainnya | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+The average age of workers in a factory is 36 years. It is also known that the average age of male worker is 40 years and the average age of female worker is 30 years. What is the ratio between the number of male workers and the number of female workers?
+% Kunci: 3:2
+
+% === Soal 24 | Topik: geometri | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Persegi-persegi yang diarsir disusun dalam berbagai cara seperti pada gambar dan dilingkupi persegi-persegi putih. Berapakah maksimal banyaknya persegi yang diarsir yang dapat dilingkupi oleh 84 buah persegi putih?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.6]
+% \foreach \x in {0,...,4} \foreach \y in {0,...,2} \draw (\x,\y) rectangle (\x+1,\y+1);
+% \fill[gray!70] (1,1) rectangle (2,2);
+% \fill[gray!70] (2,1) rectangle (3,2);
+% \fill[gray!70] (3,1) rectangle (4,2);
+% \draw (1,1) rectangle (2,2);
+% \draw (2,1) rectangle (3,2);
+% \draw (3,1) rectangle (4,2);
+% \node at (5.7,1.5) {atau};
+% \end{tikzpicture}
+
+\qquad
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.6]
+% \draw (0,2) rectangle (4,3);
+% \draw (0,1) rectangle (4,2);
+% \draw (0,0) rectangle (4,1);
+% \draw (0,0) -- (0,3);
+% \draw (1,0) -- (1,3);
+% \draw (2,0) -- (2,3);
+% \draw (3,0) -- (3,3);
+% \draw (4,0) -- (4,3);
+% \fill[gray!70] (1,1) rectangle (2,2);
+% \fill[gray!70] (2,1) rectangle (3,2);
+% \fill[gray!70] (2,0) rectangle (3,1);
+% \draw (1,1) rectangle (2,2);
+% \draw (2,1) rectangle (3,2);
+% \draw (2,0) rectangle (3,1);
+% \draw (1,-1) rectangle (4,0);
+% \draw (1,-1) -- (1,0);
+% \draw (2,-1) -- (2,0);
+% \draw (3,-1) -- (3,0);
+% \draw (4,-1) -- (4,0);
+% \end{tikzpicture}
+% images: /uploads/diagrams/b65924d8b6f76b606fc0ddab2b94d9fa.png
+% images: /uploads/diagrams/ea996ee64ce7796891873e2a3f5fb755.png
+% Kunci: 400
+
+% === Soal 25 | Topik: lainnya | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Tentukan pasangan bilangan bulat $A$ dan $B$ yang mungkin agar memenuhi
+\[
+\frac{3}{A} + \frac{2}{B} = \frac{2}{3}.
+\]
+% Kunci: (18,4), (-9,2), (9,6), (6,12), (3,-6), (5,30), (4,-24)
+
+% === Soal 26 | Topik: teori-bilangan | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Manakah yang lebih besar, $\frac{11}{15}$ atau $\frac{13}{18}$?
+% Kunci: $\frac{11}{15}$
+
+% === Soal 27 | Topik: geometri | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+A spatial figure is put on a tiled floor. Each tile is a square of size $30cm \times 30cm$. What is the volume of the figure?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8,x={(1cm,0cm)},y={(0.25cm,0.5cm)},z={(0cm,1cm)}]
+% \foreach \d in {-1,...,3} \draw[gray] (-1,\d,0) -- (4,\d,0);
+% \foreach \x in {-1,...,4} \draw[gray] (\x,-1,0) -- (\x,3,0);
+% \filldraw[fill=gray!45] (0,2,0) -- (1,0,0) -- (1,0,3) -- (0,2,3) -- cycle;
+% \filldraw[fill=white] (1,0,0) -- (2,2,0) -- (2,2,3) -- (1,0,3) -- cycle;
+% \fill[pattern=vertical lines] (1,0,0) -- (2,2,0) -- (2,2,3) -- (1,0,3) -- cycle;
+% \filldraw[fill=gray!70] (0,2,3) -- (2,2,3) -- (1,0,3) -- cycle;
+% \foreach \h in {1,2} \draw[very thick] (0,2,\h) -- (1,0,\h) -- (2,2,\h);
+% \foreach \h in {0,1,2} {
+%     \draw (2.6,2,\h+0.05) -- (2.75,2,\h+0.05) -- (2.75,2,\h+0.95) -- (2.6,2,\h+0.95);
+%     \node[right] at (2.8,2,\h+0.5) {\small 30cm};
+% }
+% \end{tikzpicture}
+% images: /uploads/diagrams/87193b45f78bd8fdc487c1e4210ee809.png
+% Kunci: 162000 cm$^3$
+
+% === Soal 28 | Topik: lainnya | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Sebuah bak dapat diisi air menggunakan pipa kecil yang mengalirkan air 20 liter permenit atau menggunakan pipa besar yang mengalirkan air 25 liter permenit. Bila pipa besar yang digunakan, bak tersebut akan penuh lebih cepat 1 menit daripada menggunakan pipa kecil. Berapa lama waktu yang diperlukan untuk memenuhi bak menggunakan pipa kecil?
+% Kunci: 5 menit
+
+% === Soal 29 | Topik: lainnya | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Dalam bulan Juni dan Juli, rata-rata 94\% kamar di hotel ``Asri'' terpakai, sedangkan sepanjang sepuluh bulan lainnya rata-rata hanya 46\% kamar yang terpakai. Berapakah rata-rata pemakaian kamar hotel ``Asri'' sepanjang tahun?
+% Kunci: 54\%
+
+% === Soal 30 | Topik: lainnya | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Two books, two pencils and one eraser altogether cost $Rp15.000,00$. One book, one pencil and one erasers altogether cost $Rp9.000,00$. How much do you have to pay for five books, five pencils and three erasers altogether?
+% Kunci: Rp36.000,00
+
+% === Soal 31 | Topik: geometri | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Untuk mengalirkan air ke suatu kolam menggunakan pipa dengan jari-jari $4dm$ dibutuhkan waktu 4 jam. Berapa paling sedikit pipa berjari-jari $2dm$ yang dibutuhkan agar waktu pengisian kolam tidak lebih dari 4 jam?
+% Kunci: 4
+
+% === Soal 32 | Topik: lainnya | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Suatu tim dokter ahli bedah dapat melakukan operasi pada pasiennya dengan keberhasilan 65\%. Bila operasi pertama gagal, tim dokter tersebut melakukan operasi kedua tetapi dengan keberhasilan 20\%. Setelah operasi kedua, maka tidak ada pasien yang dapat diselamatkan lagi. Berapakah banyak pasien yang dapat diselamatkan dari setiap 100 orang pasien yang dioperasi?
+% Kunci: 72
+
+% === Soal 33 | Topik: lainnya | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Duabelas bola pingpong bernomor 1 sampai dengan 12 dimasukkan ke dalam tiga buah kotak yang telah disediakan. Jumlah nomor bola yang ada dalam masing-masing kotak sama besar. Tania memasukkan bola nomor 1 ke kotak pertama, bola nomor 2 ke kotak kedua, dan bola nomor 3 ke kotak ketiga. Bagaimana caranya ia menempatkan ke-9 bola lainnya ke dalam masing-masing kotak?
+% Kunci: tiap kotak berjumlah 26, misal {1,12,6,7}, {2,11,5,8}, {3,10,4,9}
+
+% === Soal 34 | Topik: lainnya | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Disa memiliki dua ember, masing-masing berukuran 7 liter dan 4 liter. Bagaimana cara Disa mendapatkan tepat 6 liter air dari kolam dengan hanya menggunakan dua ember tersebut?.
+% Kunci: lihat konstruksi (isi ember 7 liter, tuang ke 4 liter hingga sisa 3; ulangi hingga diperoleh 6)
+
+% === Soal 35 | Topik: lainnya | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Sekelompok siswa akan menggunakan sejumlah komputer. Jika setiap komputer digunakan oleh dua orang, ada tiga siswa yang tidak mendapat komputer. Sebaliknya, jika setiap komputer digunakan oleh tiga orang, ada tiga komputer yang tidak terpakai. Berapa banyak siswa yang akan mengunakan komputer tersebut?
+% Kunci: 27
+
+% === Soal 36 | Topik: geometri | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Pada suatu segi banyak beraturan besar sudut-sudutnya masing-masing $144^o$. Segi berapakah yang dimaksud?
+% Kunci: segisepuluh
+
+% === Soal 37 | Topik: kombinatorika | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Untuk menjadi atlet triatlon, seseorang harus lolos tes lari, tes bersepeda, dan tes berenang. Dalam tes yang diikuti 40 peserta; 35 orang lolos tes lari, 30 orang lolos tes bersepeda, dan 25 orang lolos tes berenang. Paling sedikit berapa orang yang lolos tes untuk menjadi atlet triatlon?
+% Kunci: 10
+
+% === Soal 38 | Topik: geometri | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+The following figure consists of 9 squares. Draw a straight line through P that divides the figure into two regions of equal areas.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.7]
+% \foreach \y in {0,1,2,3,4} \draw (0,\y) rectangle (1,\y+1);
+% \foreach \y in {1,2,3} \draw (1,\y) rectangle (2,\y+1);
+% \draw (2,2) rectangle (3,3);
+% \node[below left] at (0,0) {P};
+% \end{tikzpicture}
+% images: /uploads/diagrams/eb54d1b8a02ed29d3cc6df8919956930.png
+% Kunci: garis melalui P dengan kemiringan $\tan 66{,}4^{\circ}$ (keluar melalui sisi atas persegi (1,3) di $x \approx 1{,}74$)
+
+% === Soal 39 | Topik: geometri | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Gambar di bawah menunjukkan kubus yang sama dilihat dari tiga sudut berbeda. Pilih enam huruf dari beberapa huruf yang diberikan dan tempelkan pada permukaan kubus sehingga terlihat seperti gambar tersebut.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.7]
+% \draw[thick] (0,0.6) -- (2,0) -- (2,2) -- (0,2.6) -- cycle;
+% \draw[thick] (2,0) -- (4,0.6) -- (4,2.6) -- (2,2);
+% \draw[thick] (0,2.6) -- (2,3.2) -- (4,2.6);
+% \node[rotate=-70] at (1,1.3) {\Large M};
+% \node[rotate=160] at (3,1.3) {\Large A};
+% \node[rotate=25] at (2,2.6) {\Large I};
+% \end{tikzpicture}
+
+\qquad
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.7]
+% \draw[thick] (0,0.6) -- (2,0) -- (2,2) -- (0,2.6) -- cycle;
+% \draw[thick] (2,0) -- (4,0.6) -- (4,2.6) -- (2,2);
+% \draw[thick] (0,2.6) -- (2,3.2) -- (4,2.6);
+% \node[rotate=-20] at (1,1.3) {\Large O};
+% \node[rotate=20] at (3,1.3) {\Large A};
+% \node[rotate=-25] at (2,2.6) {\Large M};
+% \end{tikzpicture}
+
+\qquad
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.7]
+% \draw[thick] (0,0.6) -- (2,0) -- (2,2) -- (0,2.6) -- cycle;
+% \draw[thick] (2,0) -- (4,0.6) -- (4,2.6) -- (2,2);
+% \draw[thick] (0,2.6) -- (2,3.2) -- (4,2.6);
+% \node[rotate=-100] at (1,1.3) {\Large B};
+% \node[rotate=20] at (3,1.3) {\Large M};
+% \node[rotate=-25] at (2,2.6) {\Large I};
+% \end{tikzpicture}
+
+Jawaban soal no.1
+
+Kumpulkan kubus yang telah Anda tempeli dengan huruf-huruf yang sesuai sebagai jawaban soal no.1 dan berilah nama serta asal propinsi. Kemudian masukkan dalam amplop yang disediakan bersama dengan lembar soal dan jawaban.
+% images: /uploads/diagrams/50adb5b91baceb28b2890c409ef57ad7.png
+% images: /uploads/diagrams/aba2006e79ece211ce698bca6af77a76.png
+% images: /uploads/diagrams/35af355fee0f4ef8bbeaf0c9a324c0ec.png
+% Kunci: konstruksi terbuka (huruf yang tampak: I, M, A, O, B)
+
+% === Soal 40 | Topik: geometri | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Pada Gambar 2(a), $ABCD$ adalah sebuah persegi. Pada papan berpaku $4 \times 4$ hanya dapat dibentuk dua persegi yang kongruen dengan persegi $ABCD$ seperti ditunjukkan pada Gambar 2(b).
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.7]
+% \foreach \x in {0,...,3} \foreach \y in {0,...,3} \fill (\x,\y) circle (0.08);
+% \draw[thick] (0,2) -- (2,3) -- (3,1) -- (1,0) -- cycle;
+% \node[left] at (0,2) {$A$};
+% \node[above] at (2,3) {$B$};
+% \node[right] at (3,1) {$C$};
+% \node[below] at (1,0) {$D$};
+% \node[below] at (1.5,-0.7) {\textbf{Gambar 2(a)}};
+% \end{tikzpicture}
+
+\qquad
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.7]
+% \foreach \x in {0,...,3} \foreach \y in {0,...,3} \fill (\x,\y) circle (0.08);
+% \draw[thick] (0,2) -- (2,3) -- (3,1) -- (1,0) -- cycle;
+% \draw[thick] (0,1) -- (1,3) -- (3,2) -- (2,0) -- cycle;
+% \node[below] at (1.5,-0.7) {\textbf{Gambar 2(b)}};
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[a.] Pada papan berpaku $5 \times 5$, berapa banyak persegi yang kongruen dengan persegi ABCD yang dapat dibentuk?
+\item[b.] Pada papan berpaku $6 \times 6$, berapa banyak persegi yang kongruen dengan persegi ABCD yang dapat dibentuk ?
+\item[c.] Berapa banyak persegi yang kongruen dengan persegi ABCD yang dapat dibentuk pada papan berpaku $10 \times 10$?
+\end{itemize}
+Jawaban soal no.2
+\begin{itemize}
+\item[a.] Banyaknya persegi
+\item[b.] Banyaknya persegi
+\item[c.] Banyaknya persegi
+\end{itemize}
+% images: /uploads/diagrams/d0b5d71fd5dd8f304262642628f15006.png
+% images: /uploads/diagrams/5f2fd303f69f151f04cbb0f495cd51ed.png
+% Kunci: (a) 8; (b) 18; (c) 98
+
+% === Soal 41 | Topik: geometri | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Bangun pada Gambar 3(a) dibentuk oleh lima persegi yang saling kongruen. Bangun tersebut dapat dibagi menjadi empat bagian yang saling kongruen. Sebagai contoh, pada Gambar 3(b), A, B, C, dan D saling kongruen.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.6]
+% \draw (0,1) rectangle (3,2);
+% \draw (1,0) rectangle (2,3);
+% \node[below] at (1.5,-0.5) {\textbf{Gambar 3(a)}};
+% \end{tikzpicture}
+
+\qquad
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.6]
+% \draw (1,0) -- (2,0) -- (2,1) -- (3,1) -- (3,2) -- (2,2) -- (2,3) -- (1,3) -- (1,2) -- (0,2) -- (0,1) -- (1,1) -- cycle;
+% \draw (1,1) -- (2,2);
+% \draw (1,2) -- (2,1);
+% \node at (1.5,2.5) {$A$};
+% \node at (2.5,1.5) {$B$};
+% \node at (1.5,0.5) {$C$};
+% \node at (0.5,1.5) {$D$};
+% \node[below] at (1.5,-0.5) {\textbf{Gambar 3(b)}};
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[a.] Bagilah bangun pada Gambar 3(a) menjadi empat bagian yang kongruen. Carilah sebanyak mungkin cara yang kamu bisa dan gambarkanlah pada lembar jawaban yang telah disediakan.
+\item[b.] Ada satu titik yang selalu dilewati garis-garis tersebut (lihat soal a), titik yang manakah itu?
+\end{itemize}
+Jawaban soal no.3
+\begin{itemize}
+\item[a.] Cara membagi bangun berikut menjadi bagian yang saling kongruen
+\end{itemize}
+Delapan salinan bangun Gambar 3(a) tersedia di bawah ini. Jika bangun yang disediakan di atas masih kurang, gunakan halaman dibalik lembar tersebut.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.45]
+% \foreach \px in {0,4.2,8.4,12.6} \foreach \py in {0,3.6} {
+%     \draw (\px,\py+1) rectangle (\px+3,\py+2);
+%     \draw (\px+1,\py) rectangle (\px+2,\py+3);
+% }
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[b.] Titik tersebut adalah
+\end{itemize}
+
+\item \begin{itemize}
+\item[a.] Dengan menggunakan 10 koin susunlah empat tumpukan koin yang memenuhi ketiga persyaratan berikut:
+\begin{itemize}
+\item[i.] Tumpukan pertama mengandung lebih banyak satu koin dari tumpukan kedua
+\item[ii.] Tumpukan kedua mengandung lebih banyak dua koin dari tumpukan ketiga, dan
+\item[iii.] Tumpukan keempat mengandung koin duakali lebih banyak dari koin di tumpukan ketiga.
+\end{itemize}
+\item[b.] Lakukan sekali lagi soal a, kali ini dengan menggunakan 15 koin.
+\item[c.] Lakukan sekali lagi soal a, kali ini dengan menggunakan 20 koin.
+\item[d.] Bagaimana menyusun empat tumpukan koin seperti soal a bila diberikan 2005 koin?
+\end{itemize}
+Jawaban soal no.4
+\begin{itemize}
+\item[a.] Banyaknya susunan koin bila diberikan 10 koin
+\begin{itemize}
+\item tumpukan pertama
+\item tumpukan kedua
+\item tumpukan ketiga
+\item tumpukan keempat
+\end{itemize}
+\item[b.] Banyaknya susunan koin bila diberikan 15 koin
+\begin{itemize}
+\item tumpukan pertama
+\item tumpukan kedua
+\item tumpukan ketiga
+\item tumpukan keempat
+\end{itemize}
+\item[c.] Banyaknya susunan koin bila diberikan 20 koin
+\begin{itemize}
+\item tumpukan pertama
+\item tumpukan kedua
+\item tumpukan ketiga
+\item tumpukan keempat
+\end{itemize}
+\item[d.] Banyaknya susunan koin bila diberikan 2005 koin
+\begin{itemize}
+\item tumpukan pertama
+\item tumpukan kedua
+\item tumpukan ketiga
+\item tumpukan keempat
+\end{itemize}
+\end{itemize}
+% images: /uploads/diagrams/8c0f1088fbb06bf4179a114b87a14a44.png
+% images: /uploads/diagrams/b4b30fc57f69f3cae1d688be4fc50c05.png
+% images: /uploads/diagrams/c89c03ddeb78f679b3d632dccde77076.png
+% Kunci: (a) konstruksi terbuka; (b) titik pusat (tengah) bangun
+
+% === Soal 42 | Topik: kombinatorika | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Bilangan 15 dapat dinyatakan sebagai jumlah dua atau lebih bilangan asli berurutan dalam tiga cara, yaitu:
+\[ 15 = 1 + 2 + 3 + 4 + 5 \]
+\[ 15 = 4 + 5 + 6 \]
+\[ 15 = 7 + 8 \]
+\begin{itemize}
+\item[a.] Nyatakan bilangan 18 sebagai jumlah dua atau lebih bilangan asli berurutan. Tuliskan dengan sebanyak-banyaknya cara.
+\item[b.] Nyatakan bilangan 210 sebagai jumlah dua atau lebih bilangan asli berurutan. Tuliskan dengan sebanyak-banyaknya cara.
+\item[c.] Tentukan sebuah bilangan di antara 10 dan 100 yang tidak dapat dituliskan sebagai jumlah dua atau lebih bilangan asli berurutan.
+\end{itemize}
+Jawaban soal no.5
+\begin{itemize}
+\item[a.] Cara menguraikan bilangan 18 sebagai jumlah dua atau lebih bilangan asli berurutan.
+\item[b.] Cara menguraikan bilangan 210 sebagai jumlah dua atau lebih bilangan asli berurutan.
+\item[c.] Bilangan tsb adalah
+\end{itemize}
+% Kunci: (a) 3+4+5+6 dan 5+6+7; (b) 7 cara; (c) 16 (atau 32, 64)
+
+% === Soal 43 | Topik: lainnya | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Throw two dice at the same time. Record the total number of dots (points) on top of the two dice.
+\begin{itemize}
+\item[a.] Repeat 20 times. Use bar chart to show the results after 20 throws. Which number occurs most often?
+\item[b.] Repeat 20 more times. Use bar chart to show the results after 40 throws. Which number occurs most often after 40 throws?
+\item[c.] Repeat 20 more times. Use bar chart to show the results after 60 throws. Which number occurs most often after 60 throws?
+\item[d.] Predict which number will occur most often when the two dice were thrown 1000 times.
+\end{itemize}
+Answer no.6
+\begin{itemize}
+\item[a.] Bar Chart after 20 throws.
+\end{itemize}
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[x=0.85cm,y=0.7cm]
+% \draw[->,ultra thick] (0,0) -- (13.5,0);
+% \draw[->,ultra thick] (0,0) -- (0,6);
+% \foreach \y in {1,...,5} {
+%     \draw[dotted] (0,\y) -- (12.5,\y);
+%     \node[left] at (0,\y) {\y};
+% }
+% \foreach \x in {0,...,12} {
+%     \draw[dotted] (\x,0) -- (\x,5);
+%     \node[below] at (\x,0) {\x};
+% }
+% \node[left,rotate=90] at (-0.8,3) {Frequency};
+% \node[below] at (6.5,-1.2) {The total number of the two dice};
+% \end{tikzpicture}
+
+The number
+\begin{itemize}
+\item[b.] Bar Chart after 40 throws.
+\end{itemize}
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[x=0.85cm,y=0.45cm]
+% \draw[->,ultra thick] (0,0) -- (13.5,0);
+% \draw[->,ultra thick] (0,0) -- (0,11);
+% \foreach \y in {1,...,10} {
+%     \draw[dotted] (0,\y) -- (12.5,\y);
+%     \node[left] at (0,\y) {\y};
+% }
+% \foreach \x in {0,...,12} {
+%     \draw[dotted] (\x,0) -- (\x,10);
+%     \node[below] at (\x,0) {\x};
+% }
+% \node[left,rotate=90] at (-0.8,5.5) {Frequency};
+% \node[below] at (6.5,-1.8) {The total number of the two dice};
+% \end{tikzpicture}
+
+The number
+\begin{itemize}
+\item[c.] Bar Chart after 60 throws.
+\end{itemize}
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[x=0.85cm,y=0.32cm]
+% \draw[->,ultra thick] (0,0) -- (13.5,0);
+% \draw[->,ultra thick] (0,0) -- (0,16);
+% \foreach \y in {1,...,15} {
+%     \draw[dotted] (0,\y) -- (12.5,\y);
+%     \node[left] at (0,\y) {\y};
+% }
+% \foreach \x in {0,...,12} {
+%     \draw[dotted] (\x,0) -- (\x,15);
+%     \node[below] at (\x,0) {\x};
+% }
+% \node[left,rotate=90] at (-0.8,8) {Frequency};
+% \node[below] at (6.5,-2.5) {The total number of the two dice};
+% \end{tikzpicture}
+
+The number
+\begin{itemize}
+\item[d.] The number
+\end{itemize}
+% images: /uploads/diagrams/2164ac4cd076e29a5784c59d8ba791b7.png
+% images: /uploads/diagrams/16d32541bfa249b64e3f3dcad7f68285.png
+% images: /uploads/diagrams/2eea6eff40e73e35631f616477565395.png
+% Kunci: (a)--(c) eksperimen; (d) 7

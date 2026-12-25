@@ -1,0 +1,34 @@
+% ---
+% id: osn-sd-2008-nasional-36
+% status: tinjau
+% sumber:
+%   label: OSN SD 2008 Nasional/36
+%   kompetisi: OSN SD
+%   tahun: 2008
+%   jenjang: SD
+%   babak: Nasional
+%   nomor: '36'
+%   negara: Indonesia
+%   atribusi: OSN SD 2008
+%   asal: masuk/2026-12-25-osn-sd-2008-nasional-mmrc/Soal_OSN_Matematika_SD_2008.txt
+%   ditambahkan: '2026-12-25'
+% jawaban: '14'
+% asli: content/bank/masuk/2026-12-25-osn-sd-2008-nasional-mmrc/asli/osn-sd-2008-nasional-36.txt
+% ---
+\begin{problem}
+Berikut ini adalah gambar penanda banyaknya bensin dalam tangki suatu mobil. Tangki bensin sebuah mobil berisi seperdelapannya ($\frac{1}{8}$Full). Sesudah ditambahkan 26 liter bensin, tangki itu berisi duapertiganya ($\frac{2}{3}$Full). Berapa liter lagi bensin harus ditambahkan agar tangki itu penuh?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+ \draw[thick] (0,0) -- (4,0);
+ \draw[thick] (0,0) arc (180:0:2);
+ \foreach \a in {180,150,120,90,60,30,0} {
+ \fill ({2+2*cos(\a)},{2*sin(\a)}) circle (0.05);
+ }
+ \draw[thick,->] (2,0) -- ({2+1.7*cos(160)},{1.7*sin(160)});
+ \fill (2,0) circle (0.06);
+ \node[below] at (0,-0.1) {\textbf{E}mpty};
+ \node[below] at (4,-0.1) {\textbf{F}ull};
+\end{tikzpicture}
+\end{center}
+\end{problem}

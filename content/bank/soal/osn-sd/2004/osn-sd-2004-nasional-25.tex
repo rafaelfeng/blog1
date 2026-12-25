@@ -1,0 +1,33 @@
+% ---
+% id: osn-sd-2004-nasional-25
+% status: tinjau
+% sumber:
+%   label: OSN SD 2004 Nasional/25
+%   kompetisi: OSN SD
+%   tahun: 2004
+%   jenjang: SD
+%   babak: Nasional
+%   nomor: '25'
+%   negara: Indonesia
+%   atribusi: OSN SD 2004
+%   asal: masuk/2026-12-25-osn-sd-2004-nasional-53gs/Soal_OSN_tingkat_Nasional_Matematika_SD_2004.txt
+%   ditambahkan: '2026-12-25'
+% jawaban: '4:7'
+% asli: content/bank/masuk/2026-12-25-osn-sd-2004-nasional-53gs/asli/osn-sd-2004-nasional-25.txt
+% ---
+\begin{problem}
+Find the ratio of the area of the shaded region to the are of the larger square! (Use $\pi = \frac{22}{7}$)
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\fill[gray!60] (2,2) circle (2);
+\filldraw[thick,fill=white] (2,4) arc[start angle=0,end angle=-90,radius=2] arc[start angle=90,end angle=0,radius=2] arc[start angle=180,end angle=90,radius=2] arc[start angle=270,end angle=180,radius=2] -- cycle;
+\draw[thick] (0,0) rectangle (4,4);
+\draw[thick] (2,2) circle (2);
+\draw[thick] (0,2) -- (4,2);
+\draw[thick] (2,0) -- (2,4);
+\node[right] at (4,2) {\small 14 cm};
+\node[below] at (2,0) {\small 14 cm};
+\end{tikzpicture}
+\end{center}
+\end{problem}

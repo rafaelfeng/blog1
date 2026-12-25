@@ -1,0 +1,35 @@
+% ---
+% id: osn-sd-2007-nasional-8
+% status: tinjau
+% sumber:
+%   label: OSN SD 2007 Nasional/8
+%   kompetisi: OSN SD
+%   tahun: 2007
+%   jenjang: SD
+%   babak: Nasional
+%   nomor: '8'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN SD 2007
+%   asal: masuk/2026-12-25-osn-sd-2007-nasional-ta71/Soal_OSN_Matematika_SD_2007.txt
+%   ditambahkan: '2026-12-25'
+% jawaban: '3600'
+% asli: content/bank/masuk/2026-12-25-osn-sd-2007-nasional-ta71/asli/osn-sd-2007-nasional-8.txt
+% ---
+\begin{problem}
+Pada permukaan limas segienam terpancung seperti pada gambar terdapat 36 sudut. Jumlah besar sudut dari ke-36 sudut tersebut adalah \dots\ derajat.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\foreach \a/\n in {180/1,240/2,300/3,0/4,60/5,120/6} {
+ \coordinate (b\n) at ({1.6*cos(\a)},{0.88*sin(\a)});
+ \coordinate (t\n) at ({0.9*cos(\a+10)},{3.3+0.5*sin(\a+10)});
+}
+\draw[thick] (b1) -- (b2) -- (b3) -- (b4);
+\draw[dashed] (b4) -- (b5) -- (b6) -- (b1);
+\draw[thick] (t1) -- (t2) -- (t3) -- (t4) -- (t5) -- (t6) -- cycle;
+\foreach \n in {1,2,3,4} \draw[thick] (b\n) -- (t\n);
+\foreach \n in {5,6} \draw[dashed] (b\n) -- (t\n);
+\end{tikzpicture}
+\end{center}
+\end{problem}

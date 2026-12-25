@@ -1,0 +1,83 @@
+% === Soal 20 | Topik: kombinatorika | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Pada permainan catur, langkah kuda menyerupai huruf L seperti gambar berikut.
+
+% \begin{tikzpicture}[scale=0.8]
+%         \newcommand{\knight}[2]{
+%             \begin{scope}[shift={(#1,#2)},scale=0.32]
+%                 \fill[white,draw=black,thick] (-0.5,-0.5) rectangle (0.5,-0.15);
+%                 \fill[white,draw=black,thick] (-0.35,-0.15) -- (-0.35,0.25) -- (-0.15,0.55) -- (0.1,0.45) -- (0.35,0.15) -- (0.15,0.05) -- (0.3,-0.15) -- cycle;
+%                 \fill[black] (-0.05,0.3) circle (0.05);
+%             \end{scope}
+%         }
+%         \foreach \c in {0,1,2,3} {
+%             \foreach \r in {1,2,3,4,5} {
+%                 \pgfmathsetmacro{\s}{mod(\c+\r,2)}
+%                 \ifdim \s pt > 0.5pt
+%                     \fill[black!70] (\c,\r) rectangle +(1,1);
+%                 \else
+%                     \fill[white] (\c,\r) rectangle +(1,1);
+%                 \fi
+%             }
+%         }
+%         \draw (0,1) grid (4,6);
+%         \node[left] at (0,1.5) {1};
+%         \node[left] at (0,2.5) {2};
+%         \node[left] at (0,3.5) {3};
+%         \node[left] at (0,4.5) {4};
+%         \node[left] at (0,5.5) {5};
+%         \node[below] at (0.5,1) {A};
+%         \node[below] at (1.5,1) {B};
+%         \node[below] at (2.5,1) {C};
+%         \node[below] at (3.5,1) {D};
+%         \knight{0.5}{3.5}
+%         \knight{1.5}{1.5}
+%         \knight{1.5}{5.5}
+%         \knight{2.5}{2.5}
+%         \knight{2.5}{4.5}
+%         \draw[red,very thick,->] (0.45,3.4) -- (0.45,1.45) -- (1.25,1.45);
+%         \draw[red,very thick,->] (0.45,3.6) -- (0.45,5.55) -- (1.25,5.55);
+%         \draw[red,very thick,->] (0.6,3.5) -- (2.55,3.5) -- (2.55,2.75);
+%         \draw[red,very thick,->] (2.55,3.5) -- (2.55,4.25);
+%     \end{tikzpicture}
+
+Langkah kuda dari titik A3 ke B1 dapat ditulis A3-B1. \\
+Langkah kuda dari titik A3 ke B5 dapat ditulis A3-B5. \\
+Langkah kuda dari titik A3 ke C2 dapat ditulis A3-C2. \\
+Langkah kuda dari titik A3 ke C4 dapat ditulis A3-C4.
+
+Misalkan kuda bergerak di dalam petak berukuran 3 x 4 seperti di bawah ini.
+
+% \begin{tikzpicture}[scale=0.9]
+%         \newcommand{\knightb}[2]{
+%             \begin{scope}[shift={(#1,#2)},scale=0.32]
+%                 \fill[white,draw=black,thick] (-0.5,-0.5) rectangle (0.5,-0.15);
+%                 \fill[white,draw=black,thick] (-0.35,-0.15) -- (-0.35,0.25) -- (-0.15,0.55) -- (0.1,0.45) -- (0.35,0.15) -- (0.15,0.05) -- (0.3,-0.15) -- cycle;
+%                 \fill[black] (-0.05,0.3) circle (0.05);
+%             \end{scope}
+%         }
+%         \foreach \c in {0,1,2,3} {
+%             \foreach \r in {0,1,2} {
+%                 \pgfmathsetmacro{\s}{mod(\c+\r,2)}
+%                 \ifdim \s pt < 0.5pt
+%                     \fill[black!70] (\c,\r) rectangle +(1,1);
+%                 \else
+%                     \fill[white] (\c,\r) rectangle +(1,1);
+%                 \fi
+%             }
+%         }
+%         \draw (0,0) grid (4,3);
+%         \node[left] at (0,0.5) {1};
+%         \node[left] at (0,1.5) {2};
+%         \node[left] at (0,2.5) {3};
+%         \node[below] at (0.5,0) {A};
+%         \node[below] at (1.5,0) {B};
+%         \node[below] at (2.5,0) {C};
+%         \node[below] at (3.5,0) {D};
+%         \knightb{0.5}{1.5}
+%         \knightb{1.5}{0.5}
+%     \end{tikzpicture}
+
+Jika posisi awal kuda putih pada petak A2 dan akan melangkah menuju petak B1, maka banyak langkah maksimal dengan syarat tidak boleh menempati petak yang sama adalah $\dots$ langkah.
+% images: /uploads/diagrams/e9c2006c8f1ec1485030a8f68d9561c7.png
+% images: /uploads/diagrams/bb9febba5522364a12af8f8b271e27e1.png
+% Kunci: 10

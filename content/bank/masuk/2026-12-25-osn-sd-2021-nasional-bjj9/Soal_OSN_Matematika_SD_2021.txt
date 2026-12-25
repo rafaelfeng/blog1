@@ -1,0 +1,872 @@
+% Judul  : Soal OSN Matematika SD 2021
+% Bundle : SD / OSN SD
+% Set ID : soal-osn-matematika-sd-2021-zzqyyx
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SD.
+% Item   : 40
+%====================================================================
+
+% === Soal 1 | Topik: lainnya | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Dua buah jam dinding disetel pada hari dan jam yang sama. Setelah 24 jam, jam dinding pertama lebih lambat 12 detik sedangkan jam dinding kedua lebih cepat 36 detik. Kedua jam dinding tersebut akan berbeda 15 menit setelah $\dots$ jam.
+% Kunci: 450
+
+% === Soal 2 | Topik: kombinatorika | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Perhatikan petak $n \times n$ yang berisi pola bilangan sebagai berikut:
+
+% \begin{tikzpicture}[scale=0.85]
+%         \draw[thick] (0,0) rectangle (1,1);
+%         \node at (0.5,0.5) {1};
+%         \node at (0.5,-0.6) {Pola ke-1};
+%         \node at (2.2,0.5) {,};
+%         \draw[thick] (3,0) rectangle (5,2);
+%         \draw[thick] (4,0) -- (4,2);
+%         \draw[thick] (3,1) -- (5,1);
+%         \node at (3.5,1.5) {1};
+%         \node at (4.5,1.5) {3};
+%         \node at (3.5,0.5) {5};
+%         \node at (4.5,0.5) {7};
+%         \node at (4,-0.6) {Pola ke-2};
+%         \node at (5.7,0.5) {,};
+%         \draw[thick] (6.5,-0.5) rectangle (9.5,2.5);
+%         \draw[thick] (7.5,-0.5) -- (7.5,2.5);
+%         \draw[thick] (8.5,-0.5) -- (8.5,2.5);
+%         \draw[thick] (6.5,0.5) -- (9.5,0.5);
+%         \draw[thick] (6.5,1.5) -- (9.5,1.5);
+%         \node at (7,2) {1};
+%         \node at (8,2) {3};
+%         \node at (9,2) {5};
+%         \node at (7,1) {7};
+%         \node at (8,1) {9};
+%         \node at (9,1) {11};
+%         \node at (7,0) {13};
+%         \node at (8,0) {15};
+%         \node at (9,0) {17};
+%         \node at (8,-1.1) {Pola ke-3};
+%         \node at (10.2,0.5) {, $\dots$};
+%     \end{tikzpicture}
+
+Pola bilangan yang terletak di pojok kanan bawah pada petak ke-1 adalah 1, pada petak ke-2 adalah 7, dan pada petak ke-3 adalah 17. Maka bilangan yang terletak di pojok kanan bawah pada petak ke-25 adalah $\dots$
+% images: /uploads/diagrams/efe85df41d239f87d563994b8750c194.png
+% Kunci: 1249
+
+% === Soal 3 | Topik: geometri | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Perhatikan gambar berikut.
+
+% \begin{tikzpicture}[scale=0.9]
+%         \fill[blue!70] (0,0) -- (4,0) arc (270:90:2) -- (0,4) arc (90:-90:2) -- cycle;
+%         \draw[thick] (0,0) rectangle (4,4);
+%         \draw[thick] (0,4) arc (90:-90:2);
+%         \draw[thick] (4,0) arc (270:90:2);
+%         \foreach \p in {(0,0),(4,0),(4,4),(0,4)} \fill[blue] \p circle (0.06);
+%         \node[below,blue] at (0,0) {A};
+%         \node[below,blue] at (4,0) {B};
+%         \node[above,blue] at (4,4) {C};
+%         \node[above,blue] at (0,4) {D};
+%     \end{tikzpicture}
+
+ABCD adalah persegi dengan panjang sisinya 21 cm. AD dan BC adalah diameter lingkaran. Maka keliling daerah yang diarsir adalah $\dots$ cm. ($\pi = \frac{22}{7}$)
+% images: /uploads/diagrams/6b6b0cfa537937df1207ab1eb63ff53d.png
+% Kunci: 108
+
+% === Soal 4 | Topik: geometri | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Pak Aldi ingin merenovasi lantai rumahnya yang berbentuk persegi panjang dengan ukuran 30 m $\times$ 12 m. Rumah tersebut terdiri dari dua ruangan yang sama besar. Bila ruangan I menggunakan lapisan lantai keramik berukuran 25 cm $\times$ 25 cm dan ruangan II menggunakan keramik berukuran 50 cm $\times$ 50 cm. Maka jumlah minimal keramik yang terpasang $\dots$ lusin.
+% Kunci: 300
+
+% === Soal 5 | Topik: kombinatorika | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Kota 1 dan kota 5 dihubungkan oleh beberapa jalan melalui kota 2, 3 atau 4.
+
+% \begin{tikzpicture}
+%         \node[circle,draw,thick,fill=black!20] (k1) at (0,0) {1};
+%         \node[circle,draw,thick,fill=black!20] (k2) at (2,0) {2};
+%         \node[circle,draw,thick,fill=black!20] (k3) at (3.2,1.6) {3};
+%         \node[circle,draw,thick,fill=black!20] (k4) at (3.2,-1.6) {4};
+%         \node[circle,draw,thick,fill=black!20] (k5) at (4.6,0) {5};
+%         \draw (k1) to[bend left=15] (k2);
+%         \draw (k1) to[bend right=15] (k2);
+%         \draw (k2) to[bend left=15] (k3);
+%         \draw (k2) to[bend right=15] (k3);
+%         \draw (k3) to[bend left=15] (k5);
+%         \draw (k3) to[bend right=15] (k5);
+%         \draw (k2) to[bend left=15] (k4);
+%         \draw (k2) to[bend right=15] (k4);
+%         \draw (k4) to[bend right=10] (k5);
+%     \end{tikzpicture}
+
+Satu bus antarkota berangkat dari kota 1 ke kota 5 dan kembali ke kota 1. Banyak alternatif rute perjalanan yang dapat dipilih dengan tidak melalui jalan yang sama (boleh melalui kota yang sama) adalah $\dots$ kemungkinan.
+% images: /uploads/diagrams/dfd37c675cafe06b771faf5a978b40be.png
+% Kunci: 40
+
+% === Soal 6 | Topik: teori-bilangan | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Berikut ini adalah grafik pengguna media sosial pada suatu negara pada tahun 2020 -- 2021.
+
+% \begin{tikzpicture}[scale=0.85]
+%         \node at (6,7.6) {\small DATA MEDIA SOSIAL TERPOPULER};
+%         \node at (6,7.1) {\small 2020-2021};
+%         \draw[->] (0,0) -- (0,7);
+%         \draw[->] (0,0) -- (13,0);
+%         \foreach \y in {0,100,200,300,400,500,600,700,800,900,1000} {
+%             \draw[black!15] (0,\y/160) -- (12.5,\y/160);
+%             \node[left] at (0,\y/160) {\tiny \y};
+%         }
+%         \foreach \x/\nama in {1/Facebook,2/Instagram,3/Line,4/Skype,5/Snapchat,6/Telegram,7/Tiktok,8/Twitter,9/WhatsApp,10/Youtube} {
+%             \node[rotate=40,anchor=west] at (1.2*\x-0.3,-0.5) {\tiny \nama};
+%         }
+%         \draw[thick,blue] (1.2,820/160) -- (2.4,790/160) -- (3.6,440/160) -- (4.8,240/160) -- (6,260/160) -- (7.2,120/160) -- (8.4,250/160) -- (9.6,560/160) -- (10.8,840/160) -- (12,870/160);
+%         \foreach \x/\y in {1.2/820,2.4/790,3.6/440,4.8/240,6/260,7.2/120,8.4/250,9.6/560,10.8/840,12/870} {
+%             \fill[white,draw=blue,thick] (\x,\y/160) circle (0.09);
+%         }
+%         \draw[thick,orange] (1.2,860/160) -- (2.4,880/160) -- (3.6,500/160) -- (4.8,250/160) -- (6,290/160) -- (7.2,290/160) -- (8.4,390/160) -- (9.6,640/160) -- (10.8,880/160) -- (12,940/160);
+%         \foreach \x/\y in {1.2/860,2.4/880,3.6/500,4.8/250,6/290,7.2/290,8.4/390,9.6/640,10.8/880,12/940} {
+%             \fill[white,draw=orange,thick] (\x,\y/160) circle (0.09);
+%         }
+%         \draw[blue,thick] (4.5,-1.6) -- (5,-1.6);
+%         \node[right] at (5.1,-1.6) {\tiny 2020};
+%         \draw[orange,thick] (7,-1.6) -- (7.5,-1.6);
+%         \node[right] at (7.6,-1.6) {\tiny 2021};
+%     \end{tikzpicture}
+
+Dari grafik tersebut persentase kenaikan pengguna media sosial dari tahun 2020 ke tahun 2021 adalah $\dots$ \%.
+% images: /uploads/diagrams/72fb8d416e2b7a5d05845ec638b07376.png
+% Kunci: 14,07
+
+% === Soal 7 | Topik: lainnya | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Ayu mengerjakan soal matematika 7 menit lebih cepat dari Banu. Sedangkan Banu mengerjakan lebih lambat 5 menit dari Cantika. Cantika mengerjakan 2 menit lebih cepat dari Dino. Jika Dino mampu menyelesaikan pekerjaannya 2 kali lebih cepat daripada Ayu. Rata-rata waktu yang diperlukan oleh mereka berempat untuk menyelesaikan soal matematika adalah $\dots$ menit.
+% Kunci: 7,25
+
+% === Soal 8 | Topik: lainnya | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Misalkan $a$, $b$, $c$ dan $d$ adalah bilangan yang memenuhi:
+
+$5 - 2 \times a = 2$ \\
+$6 - 3 \times b = 0$ \\
+$7 - 4 \times c = 2$ \\
+$8 - 5 \times d = 1$
+
+Nilai $a + b + c + d = \dots$
+
+Given the numbers $a$, $b$, $c$ and $d$ that satisfy the following conditions:
+
+$5 - 2 \times a = 2$ \\
+$6 - 3 \times b = 0$ \\
+$7 - 4 \times c = 2$ \\
+$8 - 5 \times d = 1$
+
+The value of $a + b + c + d$ equals $\dots$
+% Kunci: 6,15
+
+% === Soal 9 | Topik: teori-bilangan | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Bilangan asli terkecil jika ditambah dengan 888 hasilnya habis dibagi 12, 14, dan 18 adalah $\dots$.
+
+The smallest natural number when added by 888 is a number which can be divided by 12, 14, and 18. The number is $\dots$
+% Kunci: 120
+
+% === Soal 10 | Topik: geometri | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Perhatikan gambar berikut.
+
+% \begin{tikzpicture}[scale=0.9]
+%         \coordinate (A) at (3.200,5.000);
+%         \coordinate (B) at (0.000,0.000);
+%         \coordinate (C) at (8.000,0.000);
+%         \coordinate (D) at (1.760,2.750);
+%         \coordinate (E) at (4.749,0.000);
+%         \coordinate (F) at (4.962,3.165);
+%         \draw[thick] (A) -- (B) -- (C) -- cycle;
+%         \draw[thick] (D) -- (F) -- (E) -- cycle;
+%         \foreach \p in {A,B,C,D,E,F} \fill[blue!70!black] (\p) circle (0.06);
+%         \node[above] at (A) {$A$};
+%         \node[left] at (B) {$B$};
+%         \node[right] at (C) {$C$};
+%         \node[left] at (D) {$D$};
+%         \node[below] at (E) {$E$};
+%         \node[above right] at (F) {$F$};
+%         \node at (2.267,3.071) {\small $50^\circ$};
+%         \node at (2.237,2.599) {\small $a^\circ$};
+%         \node at (1.837,2.155) {\small $80^\circ$};
+%         \node at (4.54,3.32) {\small $d^\circ$};
+%         \node at (4.654,2.837) {\small $b^\circ$};
+%         \node at (5.116,2.742) {\small $e^\circ$};
+%         \node at (4.237,0.200) {\small $g^\circ$};
+%         \node at (4.545,0.511) {\small $c^\circ$};
+%         \node at (5.114,0.341) {\small $f^\circ$};
+%     \end{tikzpicture}
+
+ABC dan DEF adalah bangun segitiga. D pada sisi AB, E pada sisi BC dan F pada sisi AC. Besar $d^\circ + e^\circ + f^\circ + g^\circ = \dots {}^\circ$
+
+Let $ABC$ and $DEF$ are triangles. Points $D$, $E$, and $F$ in the line segments $AB$, $BC$, and $AC$, respectively.
+
+The sum of $d^\circ$, $e^\circ$, $f^\circ$ and $g^\circ$ is $\dots {}^\circ$
+% images: /uploads/diagrams/05f562c97b2ea6a851c533247e2950ae.png
+% Kunci: 230
+
+% === Soal 11 | Topik: kombinatorika | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Berikut ini cara membentuk kata COVID19 dengan menghubungkan huruf atau angka yang berdekatan.
+
+% \begin{tikzpicture}[x=0.5cm,y=0.62cm]
+%         \foreach \r/\x/\h in {1/0/I,2/-1/V,2/1/D,3/-2/O,3/0/I,3/2/1,4/-3/C,4/-1/V,4/1/D,4/3/9,5/-2/O,5/0/I,5/2/1,6/-1/V,6/1/D,7/0/I} {
+%             \node at (\x,-\r) {\h};
+%             \node at (\x-1.7,-\r-6) {\h};
+%         }
+%         \draw[red!70!black] (-3,-4) -- (-2,-3) -- (-1,-2) -- (0,-1) -- (1,-2) -- (2,-3) -- (3,-4);
+%         \draw[green!50!black] (-4.7,-10) -- (-3.7,-9) -- (-2.7,-10) -- (-1.7,-9) -- (-0.7,-8) -- (0.3,-9) -- (1.3,-10);
+%     \end{tikzpicture}
+
+Banyak cara (selain contoh) membentuk kata ``COVID19'' pada gambar tersebut dengan menghubungkan huruf atau angka yang berdekatan adalah $\dots$ cara.
+% images: /uploads/diagrams/6bb7deba4655a66cfd677e1a3d8a89e3.png
+% Kunci: 32
+
+% === Soal 12 | Topik: kombinatorika | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Diberikan bilangan-bilangan seperti tampak pada gambar berikut:
+
+% \begin{tikzpicture}[x=7mm,y=7mm,line width=1.1mm,line cap=round]
+%         \newcommand{\segdigit}[2]{
+%             \begin{scope}[shift={(#1*1.7,0)}]
+%                 \coordinate (a1) at (0,2); \coordinate (a2) at (1,2);
+%                 \coordinate (b1) at (1,2); \coordinate (b2) at (1,1);
+%                 \coordinate (c1) at (1,1); \coordinate (c2) at (1,0);
+%                 \coordinate (d1) at (0,0); \coordinate (d2) at (1,0);
+%                 \coordinate (e1) at (0,1); \coordinate (e2) at (0,0);
+%                 \coordinate (f1) at (0,2); \coordinate (f2) at (0,1);
+%                 \coordinate (g1) at (0,1); \coordinate (g2) at (1,1);
+%                 \foreach \s in {#2} { \draw (\s1) -- (\s2); }
+%             \end{scope}
+%         }
+%         \segdigit{0}{b,c}
+%         \segdigit{1}{a,b,g,e,d}
+%         \segdigit{2}{a,b,c,d,g}
+%         \segdigit{3}{f,g,b,c}
+%         \segdigit{4}{a,f,g,c,d}
+%         \segdigit{5}{a,f,e,d,c,g}
+%         \segdigit{6}{a,b,c}
+%         \segdigit{7}{a,b,c,d,e,f,g}
+%         \segdigit{8}{a,b,c,d,f,g}
+%         \segdigit{9}{a,b,c,d,e,f}
+%     \end{tikzpicture}
+
+Bilangan Rotasi adalah bilangan yang jika diputar 180 derajat hasilnya merupakan suatu bilangan.
+
+Contoh:
+
+\begin{tabular}{|c|c|c|}
+\hline
+25 & Jika diputar 180 derajat menjadi & 52 \\
+\hline
+36 & Jika diputar 180 derajat menjadi & bukan bilangan \\
+\hline
+\end{tabular}
+
+Jadi 25 merupakan bilangan rotasi, sedangkan 36 bukan merupakan bilangan rotasi.
+
+Banyak Bilangan Rotasi yang hasil rotasinya lebih dari 1000 dan kurang dari 2021 adalah $\dots$.
+% images: /uploads/diagrams/2661046624d6c77862d3deaed663fef0.png
+% Kunci: 306
+
+% === Soal 13 | Topik: lainnya | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Dua kotak masing-masing berisi 6 buah mangga, mempunyai rata-rata berat 0,45 kg dan 0,48 kg. Sebuah mangga di kotak I dan sebuah mangga di kotak II ditukarkan, sehingga rata-rata berat mangga pada kedua kotak menjadi sama. Selisih berat kedua mangga yang saling ditukar adalah $\dots$ ons.
+% Kunci: 0,9
+
+% === Soal 14 | Topik: teori-bilangan | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Misalkan $a$, $b$, $c$, $d$, $e$ adalah bilangan prima yang memenuhi
+
+$(a + b + c)(d + e) = 3553$
+
+Maka nilai terbesar yang mungkin dari $a$, $b$, $c$, $d$, $e$ adalah $\dots$
+% Kunci: 181
+
+% === Soal 15 | Topik: lainnya | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+$\left(\frac{2\times 5+2}{3\times 6+2}\right) \cdot \left(\frac{4\times 7+2}{5\times 8+2}\right) \cdot \left(\frac{6\times 9+2}{7\times 10+2}\right) \cdot \dots \cdot \left(\frac{20\times 23+2}{21\times 24+2}\right) = \dots$
+% Kunci: 3/23
+
+% === Soal 16 | Topik: teori-bilangan | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Misalkan $\overline{abcde}$ adalah bilangan lima digit berbeda sehingga bilangan dua digit $\overline{ab}$, $\overline{bc}$, $\overline{cd}$, $\overline{de}$ merupakan bilangan prima. Selisih antara bilangan $\overline{abcde}$ terbesar dan terkecil yang mungkin adalah $\dots$
+% Kunci: 66552
+
+% === Soal 17 | Topik: teori-bilangan | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Misalkan diberikan pola bilangan berikut ini: $x$, 18, 36, 76, 149, 266, $y$. Nilai dari $x^2 + y^2$ adalah $\dots$
+% Kunci: 191965
+
+% === Soal 18 | Topik: geometri | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Perhatikan gambar berikut dengan cermat.
+
+% \begin{tikzpicture}[scale=1.1]
+%         \coordinate (A) at (-1,1.732);
+%         \coordinate (B) at (1,1.732);
+%         \coordinate (C) at (2,0);
+%         \coordinate (D) at (1,-1.732);
+%         \coordinate (E) at (-1,-1.732);
+%         \coordinate (F) at (-2,0);
+%         \coordinate (M) at (0,1.732);
+%         \coordinate (X) at (0,0);
+%         \fill[gray] (M) -- (B) -- (C) arc (60:120:2) -- cycle;
+%         \draw[thick] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+%         \draw[thick] (M) -- (X);
+%         \draw[thick] (C) arc (60:180:2);
+%         \node[above left] at (A) {A};
+%         \node[above] at (M) {M};
+%         \node[above right] at (B) {B};
+%         \node[right] at (C) {C};
+%         \node[below right] at (D) {D};
+%         \node[below left] at (E) {E};
+%         \node[left] at (F) {F};
+%         \node[below] at (0,-0.1) {X};
+%     \end{tikzpicture}
+
+Luas segienam beraturan ABCDEF adalah 1 satuan luas. $M$ adalah titik tengah AB. Titik $D$ merupakan pusat lingkaran yang melewati titik C dan E. Titik X merupakan pusat segienam ABCDEF. Luas daerah yang diarsir adalah $\dots$
+
+Catatan, jika jawaban: \\
+$2\pi$ ditulis 2 pi \\
+$\sqrt{a}$ ditulis akar $a$ \\
+$a^3$ ditulis $a$ pangkat 3 \\
+$60^\circ$ ditulis 60 derajat \\
+$\frac{a}{b}$ ditulis $a/b$
+% images: /uploads/diagrams/9bab43b0953aec940244de0d66b0a9eb.png
+% Kunci: 5/12 - (akar 3)/27 pi
+
+% === Soal 19 | Topik: geometri | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Perhatikan sketsa vas bunga berikut ini, vas bunga tersebut merupakan gabungan dari dua kerucut.
+
+% \begin{tikzpicture}[scale=0.55]
+%         \fill[blue!10] (0,0) ellipse (3 and 0.45);
+%         \draw (0,0) ellipse (3 and 0.45);
+%         \draw (-3,0) -- (-0.5,10);
+%         \draw (3,0) -- (0.5,10);
+%         \draw (-0.5,10) -- (-1,12);
+%         \draw (0.5,10) -- (1,12);
+%         \draw (0,12) ellipse (1 and 0.2);
+%         \draw[densely dotted] (0,10) ellipse (0.5 and 0.1);
+%         \draw[densely dotted] (-0.5,10) -- (0,12) -- (0.5,10);
+%         \draw[densely dotted] (-0.5,10) -- (0,8) -- (0.5,10);
+%         \draw[gray] (-4.2,0) -- (-3,0);
+%         \draw[gray] (-4.2,10) -- (-0.5,10);
+%         \draw[gray] (-4.2,12) -- (-1,12);
+%         \draw[<->] (-4,0) -- (-4,10);
+%         \node[right] at (-4,5.5) {\small 10 cm};
+%         \draw[<->] (-3,10) -- (-3,12);
+%         \node[right] at (-3,11.3) {\small 2 cm};
+%     \end{tikzpicture}
+
+Jika diameter bagian bawah dan atas vas bunga berturut-turut 6 cm dan 2 cm maka volume vas bunga adalah $\dots$ cm$^3$.
+% images: /uploads/diagrams/3105ea8af3b9fe260439d7cc6201e334.png
+% Kunci: 37 pi
+
+% === Soal 20 | Topik: kombinatorika | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Pada permainan catur, langkah kuda menyerupai huruf L seperti gambar berikut.
+
+% \begin{tikzpicture}[scale=0.8]
+%         \newcommand{\knight}[2]{
+%             \begin{scope}[shift={(#1,#2)},scale=0.32]
+%                 \fill[white,draw=black,thick] (-0.5,-0.5) rectangle (0.5,-0.15);
+%                 \fill[white,draw=black,thick] (-0.35,-0.15) -- (-0.35,0.25) -- (-0.15,0.55) -- (0.1,0.45) -- (0.35,0.15) -- (0.15,0.05) -- (0.3,-0.15) -- cycle;
+%                 \fill[black] (-0.05,0.3) circle (0.05);
+%             \end{scope}
+%         }
+%         \foreach \c in {0,1,2,3} {
+%             \foreach \r in {1,2,3,4,5} {
+%                 \pgfmathsetmacro{\s}{mod(\c+\r,2)}
+%                 \ifdim \s pt > 0.5pt
+%                     \fill[black!70] (\c,\r) rectangle +(1,1);
+%                 \else
+%                     \fill[white] (\c,\r) rectangle +(1,1);
+%                 \fi
+%             }
+%         }
+%         \draw (0,1) grid (4,6);
+%         \node[left] at (0,1.5) {1};
+%         \node[left] at (0,2.5) {2};
+%         \node[left] at (0,3.5) {3};
+%         \node[left] at (0,4.5) {4};
+%         \node[left] at (0,5.5) {5};
+%         \node[below] at (0.5,1) {A};
+%         \node[below] at (1.5,1) {B};
+%         \node[below] at (2.5,1) {C};
+%         \node[below] at (3.5,1) {D};
+%         \knight{0.5}{3.5}
+%         \knight{1.5}{1.5}
+%         \knight{1.5}{5.5}
+%         \knight{2.5}{2.5}
+%         \knight{2.5}{4.5}
+%         \draw[red,very thick,->] (0.45,3.4) -- (0.45,1.45) -- (1.25,1.45);
+%         \draw[red,very thick,->] (0.45,3.6) -- (0.45,5.55) -- (1.25,5.55);
+%         \draw[red,very thick,->] (0.6,3.5) -- (2.55,3.5) -- (2.55,2.75);
+%         \draw[red,very thick,->] (2.55,3.5) -- (2.55,4.25);
+%     \end{tikzpicture}
+
+Langkah kuda dari titik A3 ke B1 dapat ditulis A3-B1. \\
+Langkah kuda dari titik A3 ke B5 dapat ditulis A3-B5. \\
+Langkah kuda dari titik A3 ke C2 dapat ditulis A3-C2. \\
+Langkah kuda dari titik A3 ke C4 dapat ditulis A3-C4.
+
+Misalkan kuda bergerak di dalam petak berukuran 3 x 4 seperti di bawah ini.
+
+% \begin{tikzpicture}[scale=0.9]
+%         \newcommand{\knightb}[2]{
+%             \begin{scope}[shift={(#1,#2)},scale=0.32]
+%                 \fill[white,draw=black,thick] (-0.5,-0.5) rectangle (0.5,-0.15);
+%                 \fill[white,draw=black,thick] (-0.35,-0.15) -- (-0.35,0.25) -- (-0.15,0.55) -- (0.1,0.45) -- (0.35,0.15) -- (0.15,0.05) -- (0.3,-0.15) -- cycle;
+%                 \fill[black] (-0.05,0.3) circle (0.05);
+%             \end{scope}
+%         }
+%         \foreach \c in {0,1,2,3} {
+%             \foreach \r in {0,1,2} {
+%                 \pgfmathsetmacro{\s}{mod(\c+\r,2)}
+%                 \ifdim \s pt < 0.5pt
+%                     \fill[black!70] (\c,\r) rectangle +(1,1);
+%                 \else
+%                     \fill[white] (\c,\r) rectangle +(1,1);
+%                 \fi
+%             }
+%         }
+%         \draw (0,0) grid (4,3);
+%         \node[left] at (0,0.5) {1};
+%         \node[left] at (0,1.5) {2};
+%         \node[left] at (0,2.5) {3};
+%         \node[below] at (0.5,0) {A};
+%         \node[below] at (1.5,0) {B};
+%         \node[below] at (2.5,0) {C};
+%         \node[below] at (3.5,0) {D};
+%         \knightb{0.5}{1.5}
+%         \knightb{1.5}{0.5}
+%     \end{tikzpicture}
+
+Jika posisi awal kuda putih pada petak A2 dan akan melangkah menuju petak B1, maka banyak langkah maksimal dengan syarat tidak boleh menempati petak yang sama adalah $\dots$ langkah.
+% images: /uploads/diagrams/e9c2006c8f1ec1485030a8f68d9561c7.png
+% images: /uploads/diagrams/bb9febba5522364a12af8f8b271e27e1.png
+% Kunci: 10
+
+% === Soal 21 | Topik: lainnya | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Kelompok data yang terdiri dari empat bilangan asli yang berbeda a, b, c, dan d, yang memenuhi:
+\begin{itemize}
+    \item[i.] a $<$ b $<$ c $<$ d
+    \item[ii.] Rata-ratanya = c + 1
+    \item[iii.] Faktor persekutuan keempat bilangan hanya 1
+    \item[iv.] Data terbesar adalah 23
+\end{itemize}
+Nilai c terbesar dari semua kelompok yang mungkin adalah $\dots$
+% Kunci: 16
+
+% === Soal 22 | Topik: lainnya | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Irma memiliki ayah, ibu, kakek, dan nenek. Pada tahun 2021 rata-rata usia mereka berlima adalah 33. Usia kakek lebih tua 5 tahun dari usia nenek. Usia rata-rata ayah, ibu, dan Irma adalah 20. Nenek lahir pada tahun $\dots$.
+% Kunci: 1971
+
+% === Soal 23 | Topik: geometri | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Perhatikan gambar berikut dengan cermat.
+
+% \begin{tikzpicture}[scale=1.1]
+%         \coordinate (A) at (-1,-1.732);
+%         \coordinate (B) at (1,-1.732);
+%         \coordinate (C) at (2,0);
+%         \coordinate (D) at (1,1.732);
+%         \coordinate (E) at (-1,1.732);
+%         \coordinate (F) at (-2,0);
+%         \coordinate (G) at (0,0);
+%         \fill[gray] (A) -- (F) arc (180:240:2) -- cycle;
+%         \fill[gray] (B) -- (C) arc (0:-60:2) -- cycle;
+%         \fill[gray] (D) -- (E) arc (120:60:2) -- cycle;
+%         \fill[gray] (A) -- (B) arc (0:-180:1) -- cycle;
+%         \fill[gray] (D) -- (C) arc (300:480:1) -- cycle;
+%         \fill[gray] (E) -- (F) arc (240:60:1) -- cycle;
+%         \fill[white] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+%         \draw[thick] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+%         \draw[thick] (A) arc (240:180:2);
+%         \draw[thick] (B) arc (300:360:2);
+%         \draw[thick] (D) arc (60:120:2);
+%         \draw[dashed,thick] (A) arc (240:300:2);
+%         \draw[dashed,thick] (C) arc (0:60:2);
+%         \draw[dashed,thick] (E) arc (120:180:2);
+%         \draw[thick] (B) arc (0:-180:1);
+%         \draw[thick] (C) arc (300:480:1);
+%         \draw[thick] (E) arc (60:240:1);
+%         \foreach \p in {A,B,C,D,E,F,G} \fill[blue] (\p) circle (0.06);
+%         \node[below left,blue] at (A) {A};
+%         \node[below right,blue] at (B) {B};
+%         \node[right,blue] at (C) {C};
+%         \node[above right,blue] at (D) {D};
+%         \node[above left,blue] at (E) {E};
+%         \node[left,blue] at (F) {F};
+%         \node[above right,blue] at (G) {G};
+%     \end{tikzpicture}
+
+Diketahui lingkaran yang berpusat di G dengan diameter 56 cm. Titik A, B, C, D, E, dan F berada pada lingkaran sehingga membentuk segienam beraturan ABCDEF. Sisi AB, CD, dan EF merupakan diameter lingkaran kecil. Tentukan keliling daerah yang diarsir.
+% images: /uploads/diagrams/695f38e9cd1c98a07750e35c7abb4e8c.png
+% Kunci: 388
+
+% === Soal 24 | Topik: geometri | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Perhatikan gambar belah ketupat ABCD. Titik E di tengah AB dan titik G di tengah AE. Titik F di tengah CD dan titik H di tengah DF. Jika BD = 6 cm, AB = 5 cm maka tentukan luas daerah yang diarsir.
+
+% \begin{tikzpicture}[scale=0.8]
+%         \coordinate (A) at (-4,0);
+%         \coordinate (B) at (0,3);
+%         \coordinate (C) at (4,0);
+%         \coordinate (D) at (0,-3);
+%         \coordinate (E) at (-2,1.5);
+%         \coordinate (G) at (-3,0.75);
+%         \coordinate (F) at (2,-1.5);
+%         \coordinate (H) at (1,-2.25);
+%         \coordinate (K) at (0,0);
+%         \fill[gray!70] (G) -- (E) -- (K) -- (D) -- cycle;
+%         \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%         \draw (B) -- (D);
+%         \draw (E) -- (F);
+%         \draw (G) -- (H) -- (E);
+%         \draw (G) -- (D);
+%         \foreach \p in {E,G,F,H,K} \fill (\p) circle (0.05);
+%         \foreach \p in {A,B,C,D} \fill[blue] (\p) circle (0.06);
+%         \node[left,blue] at (A) {A};
+%         \node[above,blue] at (B) {B};
+%         \node[right,blue] at (C) {C};
+%         \node[below,blue] at (D) {D};
+%         \node[above left] at (E) {E};
+%         \node[above left] at (G) {G};
+%         \node[below right] at (F) {F};
+%         \node[below right] at (H) {H};
+%         \node[above right] at (K) {K};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/0ed7e1193988786e891d0b081ea8097c.png
+% Kunci: 6
+
+% === Soal 25 | Topik: lainnya | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Aksa, Budi dan Caca membaca buku kumpulan dongeng. Aksa membaca dari halaman 34 sampai dengan 58. Budi membaca dari halaman 75 sampai dengan 125, dan Caca membaca dari halaman 170 sampai dengan 271. Jumlah total seluruh halaman buku yang di baca oleh mereka adalah $\dots$
+% Kunci: 178
+
+% === Soal 26 | Topik: teori-bilangan | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Tentukan jumlah seluruh bilangan antara 6 dan 99 yang habis dibagi 7 tetapi tidak habis dibagi 4.
+% Kunci: 567
+
+% === Soal 27 | Topik: lainnya | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Piala Dunia sepak bola dilangsungkan setiap 4 tahun sekali. Piala Dunia pertama diadakan pada tahun 1930. Dalam sejarahnya Piala Dunia pernah tidak diadakan 2 kali karena perang dunia II. Tepat satu tahun setelah perayaan satu abad kemerdekaan Indonesia, tim Nasional Sepakbola Indonesia diharapkan bisa mengikuti putaran final Piala Dunia pada tahun tersebut. Tentukan Piala Dunia keberapa yang ingin diikuti tim nasional Indonesia.
+% Kunci: 28
+
+% === Soal 28 | Topik: lainnya | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Terdapat lima kotak A, B, C, D, dan E berisi buah dengan berat masing-masing 7 kg, 3 kg, 6 kg, 2 kg, dan 18 kg. Setiap kotak hanya berisi satu jenis buah, yaitu apel atau pisang. Jika berat total semua buah pisang adalah 3 kali berat semua buah apel dan kotak B berisi buah pisang, maka tentukan kotak mana yang berisi apel.
+% Kunci: kotak A dan kotak D
+
+% === Soal 29 | Topik: lainnya | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Data penjualan masker pelindung dari Covid-19 selama tujuh hari dari suatu Apotek disajikan dalam diagram lingkaran sebagai berikut.
+
+% \begin{tikzpicture}[scale=0.95]
+%         \fill[blue!70] (0,0) -- (90:2.2) arc (90:75.6:2.2) -- cycle;
+%         \fill[orange!80] (0,0) -- (75.6:2.2) arc (75.6:46.8:2.2) -- cycle;
+%         \fill[gray!55] (0,0) -- (46.8:2.2) arc (46.8:25.2:2.2) -- cycle;
+%         \fill[yellow!85!orange] (0,0) -- (25.2:2.2) arc (25.2:-25.2:2.2) -- cycle;
+%         \fill[cyan!45!blue] (0,0) -- (-25.2:2.2) arc (-25.2:-118.8:2.2) -- cycle;
+%         \fill[green!55!black!70] (0,0) -- (-118.8:2.2) arc (-118.8:-241.2:2.2) -- cycle;
+%         \fill[red!85] (0,0) -- (-241.2:2.2) arc (-241.2:-270:2.2) -- cycle;
+%         \foreach \a in {90,75.6,46.8,25.2,-25.2,-118.8,-241.2} \draw[white] (0,0) -- (\a:2.2);
+%         \node at (82.8:1.85) {\scriptsize 4\%};
+%         \node at (61.2:1.6) {\scriptsize 8\%};
+%         \node at (36:1.65) {\scriptsize 6\%};
+%         \node at (0:1.6) {\scriptsize 14\%};
+%         \node at (-72:1.3) {\bfseries A};
+%         \node at (-180:1.4) {\scriptsize 34\%};
+%         \node at (104.4:1.85) {\scriptsize 8\%};
+%         \begin{scope}[shift={(3.4,1.6)}]
+%         \foreach \c/\h [count=\i] in {blue!70/Senin,orange!80/Selasa,gray!55/Rabu,yellow!85!orange/Kamis,cyan!45!blue/Jumat,green!55!black!70/Sabtu,red!85/Minggu} {
+%             \fill[\c] (0,{-0.5*\i}) rectangle +(0.25,0.25);
+%             \node[right] at (0.3,{-0.5*\i+0.12}) {\small \h};
+%         }
+%         \end{scope}
+%     \end{tikzpicture}
+
+Jika total penjualan masker tersebut dari hari Senin sampai Minggu adalah 150 kotak, maka tentukan rata-rata penjualan masker hari Jumat, Sabtu, dan Minggu.
+% images: /uploads/diagrams/1fa35954d5698e6cf4c016c20e0cedc5.png
+% Kunci: 34
+
+% === Soal 30 | Topik: lainnya | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Usia sembilan orang diurutkan dari yang termuda sampai tertua. Lima tahun yang lalu rata-rata usia lima orang pertama adalah 39 tahun, dan rata-rata usia lima orang terakhir adalah 63 tahun. Jika sekarang rata-rata usia 9 orang ini sama dengan usia orang yang ke lima, maka tentukan usia minimum orang tertua saat ini.
+% Kunci: 71
+
+% === Soal 31 | Topik: lainnya | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Terdapat dua kotak yaitu kotak I dan kotak II yang berisi kartu mainan. Kotak I berisi 8 kartu yang bertuliskan angka 1, 2, 3, 4, 5, 6, 7 dan 8. Kotak II berisi 9 kartu yang bertuliskan huruf A, E, I, O, U, W, X, Y, dan Z. Semua kartu di kotak I akan dipasangkan dengan kartu di kotak II dengan ketentuan sebagai berikut:
+\begin{itemize}
+    \item[i.] Kartu angka ganjil di kotak I dipasangkan dengan kartu huruf konsonan di kotak II.
+    \item[ii.] Kartu angka genap di kotak I dipasangkan dengan kartu huruf vokal di kotak II.
+\end{itemize}
+Tentukan banyak cara memasangkan semua kartu di kotak I dengan kartu di kotak II.
+% Kunci: 2880
+
+% === Soal 32 | Topik: lainnya | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Suatu bilangan asli $a$ disebut bilangan seimbang bila terdapat bilangan asli $b$ sehingga $a - b$ dan $a + b$ adalah bilangan kuadrat. Sebagai contoh 68 adalah bilangan seimbang karena $68 + 32 = 100 = 10^2$ dan $68 - 32 = 36 = 6^2$. Tentukan banyaknya bilangan seimbang yang kurang dari 68.
+% Kunci: 23
+
+% === Soal 33 | Topik: geometri | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Diberikan empat bejana A, B, C dan D, masing-masing dengan volume 3, 5, 8 dan 12 satuan volume. seperti pada gambar berikut.
+
+% \begin{tikzpicture}[scale=0.7]
+%         \newcommand{\bejana}[5]{
+%             \begin{scope}[shift={(#1,0)}]
+%                 \fill[blue!50] (0,0) rectangle (#2,#3/#4*2.4);
+%                 \fill[blue!50] (#2/2,#3/#4*2.4) ellipse (#2/2 and 0.18);
+%                 \draw[thick] (0,0) -- (0,2.4);
+%                 \draw[thick] (#2,0) -- (#2,2.4);
+%                 \draw[thick] (0,0) arc (180:360:#2/2 and 0.18);
+%                 \draw[thick] (#2/2,2.4) ellipse (#2/2 and 0.18);
+%                 \node at (#2/2,1.2) {#3};
+%                 \node at (#2/2,-0.7) {#5};
+%                 \node at (#2/2,-1.2) {\footnotesize #4};
+%             \end{scope}
+%         }
+%         \bejana{0}{1.1}{2}{3}{A}
+%         \bejana{2}{1.4}{3}{5}{B}
+%         \bejana{4.5}{1.8}{5}{8}{C}
+%         \bejana{7.5}{2.2}{8}{12}{D}
+%     \end{tikzpicture}
+
+Keempat bejana tersebut berisi cairan berturut-turut 2, 3, 5 dan 8 satuan volume seperti pada gambar di atas.
+
+Kalian diminta untuk memindahkan cairan pada keempat bejana tersebut dengan cara menuangkan isinya dari satu bejana ke bejana yang lain, sehingga bejana A, B, C dan D tersebut berturut-turut berisi 3, 2, 6 dan 7 satuan volume.
+
+% \begin{tikzpicture}[scale=0.7]
+%         \newcommand{\bejanab}[5]{
+%             \begin{scope}[shift={(#1,0)}]
+%                 \fill[blue!50] (0,0) rectangle (#2,#3/#4*2.4);
+%                 \fill[blue!50] (#2/2,#3/#4*2.4) ellipse (#2/2 and 0.18);
+%                 \draw[thick] (0,0) -- (0,2.4);
+%                 \draw[thick] (#2,0) -- (#2,2.4);
+%                 \draw[thick] (0,0) arc (180:360:#2/2 and 0.18);
+%                 \draw[thick] (#2/2,2.4) ellipse (#2/2 and 0.18);
+%                 \node at (#2/2,1.2) {#3};
+%                 \node at (#2/2,-0.7) {#5};
+%                 \node at (#2/2,-1.2) {\footnotesize #4};
+%             \end{scope}
+%         }
+%         \bejanab{0}{1.1}{3}{3}{A}
+%         \bejanab{2}{1.4}{2}{5}{B}
+%         \bejanab{4.5}{1.8}{6}{8}{C}
+%         \bejanab{7.5}{2.2}{7}{12}{D}
+%     \end{tikzpicture}
+
+Tuliskan setiap langkah kegiatan yang kalian lakukan pada lembar kerja yang telah disediakan sehingga mendapatkan banyak langkah paling sedikit.
+
+(Sebelum menjawab simak dan perhatikan video berikut)
+% images: /uploads/diagrams/b21467cca271ddf3d5888ca378e71fb9.png
+% images: /uploads/diagrams/d081528eb5bfc1a3a4a9e7874ed19bb3.png
+% Kunci: 5 langkah (3, 2, 6, 7)
+
+% === Soal 34 | Topik: geometri | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Gambar berikut merupakan cakram kode rahasia yang berfungsi untuk mengubah suatu bilangan menjadi bilangan yang baru. Bilangan 35 oleh kode 24 diubah menjadi 51 dengan cara memutar searah jarum jam sejauh bilangan kode.
+
+% \begin{tikzpicture}[scale=0.9]
+%         \fill[pink!60] (0,0) circle (3);
+%         \fill[green!20] (0,0) circle (1.9);
+%         \foreach \k in {0,...,9} {
+%             \pgfmathsetmacro{\ang}{90-\k*36}
+%             \pgfmathtruncatemacro{\inner}{mod(10-\k,10)}
+%             \draw[thin] (0,0) -- (\ang:3);
+%             \fill ({\ang}:3) circle (0.05);
+%             \fill ({\ang}:1.9) circle (0.05);
+%             \node at (\ang:3.35) {\k};
+%             \node at (\ang:1.45) {\inner};
+%         }
+%         \draw[thick] (0,0) circle (3);
+%         \draw[very thick] (0,0) circle (1.9);
+%     \end{tikzpicture}
+
+Dengan aturan yang sama maka,
+\begin{itemize}
+    \item[a.] Bilangan 2021 oleh kode 3215 diubah menjadi $\dots$
+    \item[b.] Bilangan 2021 oleh kode $\dots$ diubah menjadi 2021.
+    \item[c.] Bilangan $\dots$ oleh kode 2574 diubah menjadi 2021.
+\end{itemize}
+(Sebelum menjawab simak dan perhatikan video berikut)
+% images: /uploads/diagrams/a777c634a02ff240c122deae43a5ab3e.png
+% Kunci: a. 5874, b. 6068, c. 6515
+
+% === Soal 35 | Topik: teori-bilangan | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Perhatikan gambar berikut :
+
+% \begin{tikzpicture}[scale=1.1]
+%         \newcommand{\kotak}[3]{
+%             \node[draw,thick,minimum width=1.5cm,minimum height=1.5cm] at (#1,#2) {#3};
+%         }
+%         \kotak{0}{4}{}
+%         \kotak{2.2}{4}{}
+%         \kotak{4.4}{4}{}
+%         \kotak{0}{2}{$\frac{22}{25}$}
+%         \kotak{2.2}{2}{}
+%         \kotak{4.4}{2}{}
+%         \kotak{0}{0}{$0{,}76$}
+%         \kotak{2.2}{0}{}
+%         \kotak{4.4}{0}{}
+%         \draw[thick,->] (0.85,4) -- (1.35,4);
+%         \draw[thick,->] (3.55,4) -- (3.05,4);
+%         \draw[thick,->] (0,2.85) -- (0,3.15);
+%         \draw[thick,->] (2.2,2.85) -- (2.2,3.15);
+%         \draw[thick,->] (4.4,2.85) -- (4.4,3.15);
+%         \draw[thick,->] (3.55,2) -- (3.05,2);
+%         \draw[thick,->] (1.35,2) -- (0.85,2);
+%         \draw[thick,->] (2.2,1.15) -- (2.2,0.85);
+%         \draw[thick,->] (4.4,1.15) -- (4.4,0.85);
+%         \draw[thick,->] (3.55,0) -- (3.05,0);
+%         \draw[thick,->] (1.35,0) -- (0.85,0);
+%         \draw[thick,->] (0,0.85) -- (0,1.15);
+%     \end{tikzpicture}
+
+Pada petak-petak yang kosong akan diisi bilangan-bilangan sebagai berikut.
+
+45\%; $3^2$; $3\frac{1}{2}$; 0,425; 2; 0,65; $\frac{1}{5}$
+
+Jika arah panah menunjukkan bilangan kecil ke bilangan besar, maka tuliskan semua cara yang mungkin untuk mengisi bilangan-bilangan ke dalam petak tersebut !
+% images: /uploads/diagrams/aca1a3edd1f3a2ef7753e4ef7130141d.png
+% Kunci: 4 kemungkinan
+
+% === Soal 36 | Topik: lainnya | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Misalkan diberikan timbangan dan anak timbangan yang terdiri dari 3 anak timbangan berat 0,5 ons, 3 anak timbangan berat 1 ons, 3 anak timbangan berat 2 ons, 3 anak timbangan berat 0,5 kg, dan 3 anak timbangan berat 1 kg. Tentukan sebanyak mungkin cara menggunakan anak timbangan tersebut untuk menimbang tepung seberat 2750 gram.
+
+% \begin{tikzpicture}[scale=0.9]
+%         \newcommand{\anak}[3]{
+%             \begin{scope}[shift={(#1,0)}]
+%                 \fill[black!20,draw=black,thick] (-0.35,0) rectangle (0.35,#2);
+%                 \fill[black!20,draw=black,thick] (-0.2,#2) rectangle (0.2,#2+0.25);
+%                 \node[below] at (0,-0.1) {\small #3};
+%             \end{scope}
+%         }
+%         \anak{0}{0.5}{0,5 ons}
+%         \anak{1.4}{0.8}{1 ons}
+%         \anak{2.8}{1.1}{2 ons}
+%         \anak{4.2}{1.4}{0,5 kg}
+%         \anak{5.6}{1.7}{1 kg}
+%     \end{tikzpicture}
+
+Sebelum menjawab simak dan perhatikan video berikut.
+% images: /uploads/diagrams/5e7cb7f7e6b16be541c38c18a0b34c30.png
+% Kunci: 14 cara
+
+% === Soal 37 | Topik: lainnya | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Gambar berikut menyatakan peta suatu tempat rekreasi.
+
+% \begin{tikzpicture}[scale=0.85]
+%         \foreach \c in {0,...,6} {
+%             \foreach \r in {0,...,4} {
+%                 \pgfmathtruncatemacro{\n}{\r*7+\c+1}
+%                 \coordinate (W\n) at (\c*1.2,-\r*1.2);
+%             }
+%         }
+%         \foreach \c in {0,...,5} {
+%             \foreach \r in {0,...,4} {
+%                 \pgfmathtruncatemacro{\a}{\r*7+\c+1}
+%                 \pgfmathtruncatemacro{\b}{\r*7+\c+2}
+%                 \ifnum\c=1\relax
+%                     \ifnum\r=2\relax
+%                     \else
+%                         \draw[black!60] (W\a) -- (W\b);
+%                     \fi
+%                 \else
+%                     \draw[black!60] (W\a) -- (W\b);
+%                 \fi
+%             }
+%         }
+%         \foreach \c in {0,...,6} {
+%             \foreach \r in {0,...,3} {
+%                 \pgfmathtruncatemacro{\a}{\r*7+\c+1}
+%                 \pgfmathtruncatemacro{\b}{\r*7+\c+8}
+%                 \draw[black!60] (W\a) -- (W\b);
+%             }
+%         }
+%         \foreach \n in {1,2,3,4,5,6,7,8,14,21,28,35,34,33,32,31,30,29,22,15} {
+%             \fill[blue] (W\n) circle (0.07);
+%         }
+%         \foreach \n in {10,11,12,13,16,17,18,19,20,23,24,25,26} {
+%             \fill[black] (W\n) circle (0.07);
+%         }
+%         \fill[red] (1.2,-1.09) -- (1.31,-1.2) -- (1.2,-1.31) -- (1.09,-1.2) -- cycle;
+%         \fill[red] (6,-3.49) -- (6.11,-3.6) -- (6,-3.71) -- (5.89,-3.6) -- cycle;
+%         \foreach \n in {1,2,3,4,5,6,7} {
+%             \node[above right,blue] at (W\n) {\small \n};
+%         }
+%         \foreach \n in {8,15,22,29} {
+%             \node[above right,blue] at (W\n) {\small \n};
+%         }
+%         \foreach \n in {14,21,28,35} {
+%             \node[above right,blue] at (W\n) {\small \n};
+%         }
+%         \foreach \n in {30,31,32,33,34} {
+%             \node[above right,blue] at (W\n) {\small \n};
+%         }
+%         \foreach \n in {10,11,12,13,16,17,18,19,20,23,24,25,26} {
+%             \node[above right] at (W\n) {\small \n};
+%         }
+%         \node[above right,red] at (W9) {\small 9};
+%         \node[above right,red] at (W27) {\small 27};
+%     \end{tikzpicture}
+
+Titik-titik pada gambar menyatakan tempat wahana bermain dan garis menyatakan jalan yang menghubungkan antar wahana. Wahana dengan titik berwarna biru adalah wahana terluar yang ada pada tempat rekreasi.
+
+Berikut contoh kemungkinan dua jalan dari wahana 9 ke wahana 20.
+
+9 \quad 10 \quad 11 \quad 12 \quad 13 \quad 20
+
+9 \quad 10 \quad 11 \quad 12 \quad 13 \quad 14 \quad 21 \quad 20
+
+Ani akan pergi dari wahana 9 ke wahana 27. Jika dalam perjalanan Ani tidak boleh melewati wahana yang sama dua kali,
+\begin{itemize}
+    \item[a.] Tuliskan semua kemungkinan jalan terpendek yang dilalui Ani.
+    \item[b.] Tuliskan semua kemungkinan jalan yang dapat dilalui, jika Ani hanya memilih melewati wahana-wahana terluar.
+    \item[c.] Tuliskan semua kemungkinan jalan terpanjang yang dilalui Ani
+\end{itemize}
+% images: /uploads/diagrams/09d3dc495293bc992fe646ebafbd111d.png
+% Kunci: 7 jalan terpendek, 8 jalan terluar, 2 jalan terpanjang
+
+% === Soal 38 | Topik: teori-bilangan | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Dari sebarang bilangan dua angka dapat dibentuk bilangan lain dengan cara mengalikan angka-angka pembentuknya. Proses tersebut dapat dilakukan berulang sampai menghasilkan bilangan satu angka. Sebagai contoh perhatikan tabel berikut ini.
+
+\begin{tabular}{|c|c|c|c|}
+\hline
+Bilangan 2 angka & Langkah 1 & Langkah 2 & Langkah 3 \\
+\hline
+89 & $8 \times 9 = 72$ & $7 \times 2 = 14$ & $1 \times 4 = 4$ \\
+\hline
+25 & $2 \times 5 = 10$ & $1 \times 0 = 0$ & \\
+\hline
+18 & $1 \times 8 = 8$ & & \\
+\hline
+\end{tabular}
+
+Bilangan 89 berhenti di angka 4, bilangan 25 berhenti di angka 0, dan bilangan 18 berhenti di angka 8.
+
+Tentukan semua bilangan dua angka yang berhenti pada bilangan 6.
+% Kunci: 13 bilangan (16, 23, 28, 32, 44, 47, 48, 61, 68, 74, 82, 84, 86)
+
+% === Soal 39 | Topik: lainnya | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Perhatikan gambar berikut.
+
+% \begin{tikzpicture}[scale=0.9]
+%         \newcommand{\diamondop}[6]{
+%             \begin{scope}[shift={(#1,#2)}]
+%                 \draw[very thick] (0,1.2) -- (1.2,0) -- (0,-1.2) -- (-1.2,0) -- cycle;
+%                 \draw[very thick] (1.8,1.2) -- (3,0) -- (1.8,-1.2) -- (0.6,0) -- cycle;
+%                 \node at (-0.3,0) {#3};
+%                 \node at (0.9,0) {#4};
+%                 \node at (2.1,0) {#5};
+%                 \node at (0.9,-1.05) {#6};
+%             \end{scope}
+%         }
+%         \diamondop{4.6}{0}{$a$}{$b$}{$c$}{$x$}
+%         \diamondop{0}{-3.2}{15}{8}{7}{113}
+%         \diamondop{4.6}{-3.2}{4}{$p$}{9}{39}
+%         \diamondop{9.2}{-3.2}{9}{6}{4}{$q$}
+%     \end{tikzpicture}
+
+Diketahui $a$, $b$, $c$, dan $x$ adalah empat bilangan bulat. X merupakan hasil operasi hitung $a$, $b$, dan $c$. Dengan operasi hitung yang sama, diperoleh tiga hasil sebagai berikut.
+
+Tentukan:
+\begin{itemize}
+    \item[a.] Operasi hitung yang mungkin.
+    \item[b.] Nilai-nilai p dan q.
+\end{itemize}
+% images: /uploads/diagrams/de88192f2afbfef5f9c3ec6dad7d7479.png
+% Kunci: p = 3 dan q = 42, atau p = 12 dan q = 50
+
+% === Soal 40 | Topik: geometri | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Diberikan bangun datar persegi dengan ukuran sisinya 2 satuan panjang sebanyak sembilan buah dan segitiga sama sisi dengan ukuran sisinya 2 satuan panjang sebanyak delapan buah. Dengan menggunakan bangun datar yang telah disediakan. Buatlah suatu bangun ruang yang memiliki luas permukaan semaksimal mungkin.
+
+% \begin{tikzpicture}[scale=0.8]
+%         \draw[thick] (0,0) rectangle (2,2);
+%         \node[below] at (1,0) {2};
+%         \draw[thick] (4,0) -- (6,0) -- (5,1.732) -- cycle;
+%         \node[below] at (5,0) {2};
+%     \end{tikzpicture}
+
+\begin{itemize}
+    \item[a.] Gambarkan bangun ruang yang kalian bentuk pada lembar jawaban yang telah disediakan.
+    \item[b.] Tuliskan luas permukaan dari bangun tersebut.
+\end{itemize}
+(Sebelum menjawab simak dan perhatikan video berikut)
+% images: /uploads/diagrams/86944ea4847096b49a6e9e2e9a0180c7.png
+% Kunci: 46,38 (9 persegi dan 6 segitiga)

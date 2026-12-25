@@ -1,0 +1,21 @@
+% === Soal 34 | Topik: geometri | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+In the following figure, lines AB and CD are perpendicularly crossed at O. If the radius of the circle is 7 cm, what is the area of the shaded region? (Use $\pi = \frac{22}{7}$)
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9]
+%         \fill[gray!60] (-1.414,1.414) -- (1.414,1.414) arc (45:135:2) -- cycle;
+%         \fill[gray!60] (-1.414,-1.414) -- (1.414,-1.414) arc (315:225:2) -- cycle;
+%         \draw (0,0) circle (2);
+%         \draw (-1.414,1.414) -- (1.414,-1.414);
+%         \draw (1.414,1.414) -- (-1.414,-1.414);
+%         \draw (-1.414,1.414) -- (1.414,1.414);
+%         \draw (-1.414,-1.414) -- (1.414,-1.414);
+%         \draw (0,0.25) circle (0.06);
+%         \node[above left] at (-1.414,1.414) {A};
+%         \node[above right] at (1.414,1.414) {C};
+%         \node[below left] at (-1.414,-1.414) {D};
+%         \node[below right] at (1.414,-1.414) {B};
+%         \node[above right] at (0,0.1) {O};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/46efc0400ba3c2b4abccd5f3e2a6c147.png
+% Kunci: 28 cm2

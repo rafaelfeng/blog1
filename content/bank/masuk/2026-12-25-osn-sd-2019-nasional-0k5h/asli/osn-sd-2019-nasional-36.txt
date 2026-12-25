@@ -1,0 +1,104 @@
+% === Soal 36 | Topik: kombinatorika | Sumber: OSN SD 2019 | Tipe: fillinblank ===
+Siswa yang mengikuti kegiatan PRAMUKA belajar KALIMAT SANDI. Sandi angka berfungsi mengubah kalimat asal menjadi kalimat sandi, berdasar pada kata kunci dan cakram urutan abjad, seperti di bawah ini.
+
+% \begin{tikzpicture}[scale=1.25]
+%         \fill[yellow!90!orange] (0,0) circle (3);
+%         \fill[green!65!black] (0,0) circle (2.35);
+%         \fill[white] (0,0) circle (1.75);
+%         \draw (0,0) circle (3); \draw (0,0) circle (2.35); \draw (0,0) circle (1.75);
+%         \foreach \k in {0,...,25} {
+%             \draw ({360*\k/26+180/26}:1.75) -- ({360*\k/26+180/26}:3);
+%             \draw[gray] (0,0) -- ({360*\k/26}:1.75);
+%         }
+%         \node[font=\bfseries] at (0.00:2.68) {A};
+%         \node[font=\scriptsize] at (0.00:2.05) {1};
+%         \node[font=\bfseries] at (13.85:2.68) {B};
+%         \node[font=\scriptsize] at (13.85:2.05) {2};
+%         \node[font=\bfseries] at (27.69:2.68) {C};
+%         \node[font=\scriptsize] at (27.69:2.05) {3};
+%         \node[font=\bfseries] at (41.54:2.68) {D};
+%         \node[font=\scriptsize] at (41.54:2.05) {4};
+%         \node[font=\bfseries] at (55.38:2.68) {E};
+%         \node[font=\scriptsize] at (55.38:2.05) {5};
+%         \node[font=\bfseries] at (69.23:2.68) {F};
+%         \node[font=\scriptsize] at (69.23:2.05) {6};
+%         \node[font=\bfseries] at (83.08:2.68) {G};
+%         \node[font=\scriptsize] at (83.08:2.05) {7};
+%         \node[font=\bfseries] at (96.92:2.68) {H};
+%         \node[font=\scriptsize] at (96.92:2.05) {8};
+%         \node[font=\bfseries] at (110.77:2.68) {I};
+%         \node[font=\scriptsize] at (110.77:2.05) {9};
+%         \node[font=\bfseries] at (124.62:2.68) {J};
+%         \node[font=\scriptsize] at (124.62:2.05) {10};
+%         \node[font=\bfseries] at (138.46:2.68) {K};
+%         \node[font=\scriptsize] at (138.46:2.05) {11};
+%         \node[font=\bfseries] at (152.31:2.68) {L};
+%         \node[font=\scriptsize] at (152.31:2.05) {12};
+%         \node[font=\bfseries] at (166.15:2.68) {M};
+%         \node[font=\scriptsize] at (166.15:2.05) {13};
+%         \node[font=\bfseries] at (180.00:2.68) {N};
+%         \node[font=\scriptsize] at (180.00:2.05) {14};
+%         \node[font=\bfseries] at (193.85:2.68) {O};
+%         \node[font=\scriptsize] at (193.85:2.05) {15};
+%         \node[font=\bfseries] at (207.69:2.68) {P};
+%         \node[font=\scriptsize] at (207.69:2.05) {16};
+%         \node[font=\bfseries] at (221.54:2.68) {Q};
+%         \node[font=\scriptsize] at (221.54:2.05) {17};
+%         \node[font=\bfseries] at (235.38:2.68) {R};
+%         \node[font=\scriptsize] at (235.38:2.05) {18};
+%         \node[font=\bfseries] at (249.23:2.68) {S};
+%         \node[font=\scriptsize] at (249.23:2.05) {19};
+%         \node[font=\bfseries] at (263.08:2.68) {T};
+%         \node[font=\scriptsize] at (263.08:2.05) {20};
+%         \node[font=\bfseries] at (276.92:2.68) {U};
+%         \node[font=\scriptsize] at (276.92:2.05) {21};
+%         \node[font=\bfseries] at (290.77:2.68) {V};
+%         \node[font=\scriptsize] at (290.77:2.05) {22};
+%         \node[font=\bfseries] at (304.62:2.68) {W};
+%         \node[font=\scriptsize] at (304.62:2.05) {23};
+%         \node[font=\bfseries] at (318.46:2.68) {X};
+%         \node[font=\scriptsize] at (318.46:2.05) {24};
+%         \node[font=\bfseries] at (332.31:2.68) {Y};
+%         \node[font=\scriptsize] at (332.31:2.05) {25};
+%         \node[font=\bfseries] at (346.15:2.68) {Z};
+%         \node[font=\scriptsize] at (346.15:2.05) {26};
+%         \fill[red] (0,0) circle (0.06);
+%     \end{tikzpicture}
+
+Contoh: Penggunaan sandi angka pada kalimat asal INDONESIA JAYA dengan kata kunci 312 berubah menjadi kalimat sandi LOFROGVJC MBAD.
+
+\begin{tabular}{|l|*{14}{c|}}
+\hline
+Kalimat Asal & I & N & D & O & N & E & S & I & A & & J & A & Y & A \\
+\hline
+Kode Angka & 9 & 14 & 4 & 15 & 14 & 5 & 19 & 9 & 1 & & 10 & 1 & 25 & 1 \\
+\hline
+Kata Kunci 312 & 3 & 1 & 2 & 3 & 1 & 2 & 3 & 1 & 2 & & 3 & 1 & 2 & 3 \\
+\hline
+Kode Angka & 12 & 15 & 6 & 18 & 15 & 7 & 22 & 10 & 3 & & 13 & 2 & 1 & 4 \\
+\hline
+Kalimat Sandi & L & O & F & R & O & G & V & J & C & & M & B & A & D \\
+\hline
+\end{tabular}
+
+Penggunaan sandi angka pada kalimat asal INDONESIA JAYA dengan kata kunci 123 berubah menjadi kalimat sandi JPGPPHTKD KCBB.
+
+\begin{tabular}{|l|*{14}{c|}}
+\hline
+Kalimat Asal & I & N & D & O & N & E & S & I & A & & J & A & Y & A \\
+\hline
+Kode Angka & 9 & 14 & 4 & 15 & 14 & 5 & 19 & 9 & 1 & & 10 & 1 & 25 & 1 \\
+\hline
+Kata Kunci 123 & 1 & 2 & 3 & 1 & 2 & 3 & 1 & 2 & 3 & & 1 & 2 & 3 & 1 \\
+\hline
+Kode Angka & 10 & 16 & 7 & 16 & 16 & 8 & 20 & 11 & 4 & & 11 & 3 & 2 & 2 \\
+\hline
+Kalimat Sandi & J & P & G & P & P & H & T & K & D & & K & C & B & B \\
+\hline
+\end{tabular}
+
+Berikut dua kalimat sandi. Kalimat sandi Pertama: CXDU IDVJ KCUL. Kalimat sandi kedua: BGC NDVB PCUD.
+
+Carilah kalimat asal bermakna dari dua kalimat sandi di atas bila diketahui kata kuncinya terdiri dari tiga angka berbeda, yaitu 1, 2, dan 3. (Tiap kalimat sandi dimungkinkan memiliki kata kunci berbeda).
+% images: /uploads/diagrams/82771300fd1ef1e0f9ad5aeb62d7b481.png
+% Kunci: AWAS HATI HATI (kunci 213), ADA MATA MATA (kunci 132)

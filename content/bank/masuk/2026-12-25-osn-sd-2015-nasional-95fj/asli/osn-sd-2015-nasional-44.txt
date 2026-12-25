@@ -1,0 +1,37 @@
+% === Soal 44 | Topik: teori-bilangan | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Pohon keluarga di bawah ini menggambarkan sebuah keluarga yang terdiri dari ayah bernama Madi, ibu bernama Ani, dan tiga anak yang bernama Iwan, Wati, dan Budi.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+%         \node[draw,rectangle,minimum width=1.6cm,minimum height=0.7cm] (Madi) at (0,0) {Madi};
+%         \node[draw,rectangle,minimum width=1.6cm,minimum height=0.7cm] (Ani) at (3,0) {Ani};
+%         \node[draw,rectangle,minimum width=1.6cm,minimum height=0.7cm] (Iwan) at (-1.5,-2) {Iwan};
+%         \node[draw,rectangle,minimum width=1.6cm,minimum height=0.7cm] (Wati) at (1.5,-2) {Wati};
+%         \node[draw,rectangle,minimum width=1.6cm,minimum height=0.7cm] (Budi) at (4.5,-2) {Budi};
+%         \draw (Madi) -- (Ani);
+%         \draw (1.5,0) -- (1.5,-0.8);
+%         \draw (-1.5,-1.2) -- (4.5,-1.2);
+%         \draw (-1.5,-1.2) -- (Iwan);
+%         \draw (1.5,-0.8) -- (1.5,-1.2);
+%         \draw (4.5,-1.2) -- (Budi);
+%         \draw (1.5,-1.2) -- (Wati);
+%     \end{tikzpicture}
+
+Orang Bali selalu memberi nama anak-anak mereka dengan aturan berikut ini.
+
+\begin{tabular}{|c|c|}
+    \hline
+    Anak ke&Nama\\\hline
+    1&Putu atau Wayan\\
+    2&Made\\
+    3&Nyoman\\
+    4&Ketut\\
+    5&Putu atau Wayan\\
+    6&Made\\
+    7&Nyoman\\
+    8&Ketut\\\hline
+\end{tabular}
+
+Nama untuk anak ke sembilan dan seterusnya akan kembali lagi seperti nama untuk anak pertama dan seterusnya. Di suatu pesta, dua keluarga Bali hadir lengkap beserta anak-anak mereka (tidak ada anggota keluarga yang meninggal). Di pesta tersebut, terdapat dua orang bernama Wayan, dua orang bernama Putu, dan tiga orang bernama Ketut. Gambarkan dua pohon keluarga yang masing-masing dapat menggambarkan kedua keluarga tersebut dengan sesedikit mungkin orang.
+% images: /uploads/diagrams/a2050a114aeae403e8401f1503949c75.png
+% Kunci: (masalah terbuka; gambarkan dua pohon keluarga)

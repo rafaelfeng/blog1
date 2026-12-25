@@ -1,0 +1,60 @@
+% ---
+% id: osn-sd-2005-nasional-24
+% status: tinjau
+% sumber:
+%   label: OSN SD 2005 Nasional/24
+%   kompetisi: OSN SD
+%   tahun: 2005
+%   jenjang: SD
+%   babak: Nasional
+%   nomor: '24'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN SD 2005
+%   asal: masuk/2026-12-25-osn-sd-2005-nasional-1q4j/Soal_OSN_tingkat_Nasional_Matematika_SD_2005.txt
+%   ditambahkan: '2026-12-25'
+% jawaban: '400'
+% asli: content/bank/masuk/2026-12-25-osn-sd-2005-nasional-1q4j/asli/osn-sd-2005-nasional-24.txt
+% ---
+\begin{problem}
+Persegi-persegi yang diarsir disusun dalam berbagai cara seperti pada gambar dan dilingkupi persegi-persegi putih. Berapakah maksimal banyaknya persegi yang diarsir yang dapat dilingkupi oleh 84 buah persegi putih?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\foreach \x in {0,...,4} \foreach \y in {0,...,2} \draw (\x,\y) rectangle (\x+1,\y+1);
+\fill[gray!70] (1,1) rectangle (2,2);
+\fill[gray!70] (2,1) rectangle (3,2);
+\fill[gray!70] (3,1) rectangle (4,2);
+\draw (1,1) rectangle (2,2);
+\draw (2,1) rectangle (3,2);
+\draw (3,1) rectangle (4,2);
+\node at (5.7,1.5) {atau};
+\end{tikzpicture}
+\end{center}
+
+\qquad
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\draw (0,2) rectangle (4,3);
+\draw (0,1) rectangle (4,2);
+\draw (0,0) rectangle (4,1);
+\draw (0,0) -- (0,3);
+\draw (1,0) -- (1,3);
+\draw (2,0) -- (2,3);
+\draw (3,0) -- (3,3);
+\draw (4,0) -- (4,3);
+\fill[gray!70] (1,1) rectangle (2,2);
+\fill[gray!70] (2,1) rectangle (3,2);
+\fill[gray!70] (2,0) rectangle (3,1);
+\draw (1,1) rectangle (2,2);
+\draw (2,1) rectangle (3,2);
+\draw (2,0) rectangle (3,1);
+\draw (1,-1) rectangle (4,0);
+\draw (1,-1) -- (1,0);
+\draw (2,-1) -- (2,0);
+\draw (3,-1) -- (3,0);
+\draw (4,-1) -- (4,0);
+\end{tikzpicture}
+\end{center}
+\end{problem}

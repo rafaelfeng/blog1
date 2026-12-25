@@ -1,0 +1,96 @@
+% ---
+% id: osn-sd-2005-nasional-43
+% status: tinjau
+% sumber:
+%   label: OSN SD 2005 Nasional/43
+%   kompetisi: OSN SD
+%   tahun: 2005
+%   jenjang: SD
+%   babak: Nasional
+%   nomor: '43'
+%   negara: Indonesia
+%   atribusi: OSN SD 2005
+%   asal: masuk/2026-12-25-osn-sd-2005-nasional-1q4j/Soal_OSN_tingkat_Nasional_Matematika_SD_2005.txt
+%   ditambahkan: '2026-12-25'
+% jawaban: (a)--(c) eksperimen; (d) 7
+% asli: content/bank/masuk/2026-12-25-osn-sd-2005-nasional-1q4j/asli/osn-sd-2005-nasional-43.txt
+% ---
+\begin{problem}
+Throw two dice at the same time. Record the total number of dots (points) on top of the two dice.
+\begin{itemize}
+\item[a.] Repeat 20 times. Use bar chart to show the results after 20 throws. Which number occurs most often?
+\item[b.] Repeat 20 more times. Use bar chart to show the results after 40 throws. Which number occurs most often after 40 throws?
+\item[c.] Repeat 20 more times. Use bar chart to show the results after 60 throws. Which number occurs most often after 60 throws?
+\item[d.] Predict which number will occur most often when the two dice were thrown 1000 times.
+\end{itemize}
+Answer no.6
+\begin{itemize}
+\item[a.] Bar Chart after 20 throws.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[x=0.85cm,y=0.7cm]
+\draw[->,ultra thick] (0,0) -- (13.5,0);
+\draw[->,ultra thick] (0,0) -- (0,6);
+\foreach \y in {1,...,5} {
+ \draw[dotted] (0,\y) -- (12.5,\y);
+ \node[left] at (0,\y) {\y};
+}
+\foreach \x in {0,...,12} {
+ \draw[dotted] (\x,0) -- (\x,5);
+ \node[below] at (\x,0) {\x};
+}
+\node[left,rotate=90] at (-0.8,3) {Frequency};
+\node[below] at (6.5,-1.2) {The total number of the two dice};
+\end{tikzpicture}
+\end{center}
+
+The number
+\begin{itemize}
+\item[b.] Bar Chart after 40 throws.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[x=0.85cm,y=0.45cm]
+\draw[->,ultra thick] (0,0) -- (13.5,0);
+\draw[->,ultra thick] (0,0) -- (0,11);
+\foreach \y in {1,...,10} {
+ \draw[dotted] (0,\y) -- (12.5,\y);
+ \node[left] at (0,\y) {\y};
+}
+\foreach \x in {0,...,12} {
+ \draw[dotted] (\x,0) -- (\x,10);
+ \node[below] at (\x,0) {\x};
+}
+\node[left,rotate=90] at (-0.8,5.5) {Frequency};
+\node[below] at (6.5,-1.8) {The total number of the two dice};
+\end{tikzpicture}
+\end{center}
+
+The number
+\begin{itemize}
+\item[c.] Bar Chart after 60 throws.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[x=0.85cm,y=0.32cm]
+\draw[->,ultra thick] (0,0) -- (13.5,0);
+\draw[->,ultra thick] (0,0) -- (0,16);
+\foreach \y in {1,...,15} {
+ \draw[dotted] (0,\y) -- (12.5,\y);
+ \node[left] at (0,\y) {\y};
+}
+\foreach \x in {0,...,12} {
+ \draw[dotted] (\x,0) -- (\x,15);
+ \node[below] at (\x,0) {\x};
+}
+\node[left,rotate=90] at (-0.8,8) {Frequency};
+\node[below] at (6.5,-2.5) {The total number of the two dice};
+\end{tikzpicture}
+\end{center}
+
+The number
+\begin{itemize}
+\item[d.] The number
+\end{itemize}
+\end{problem}

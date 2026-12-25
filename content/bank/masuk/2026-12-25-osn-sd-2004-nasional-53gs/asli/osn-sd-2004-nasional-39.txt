@@ -1,0 +1,54 @@
+% === Soal 39 | Topik: kombinatorika | Sumber: OSN SD 2004 | Tipe: fillinblank ===
+Segitiga sama sisi A dan persegi B di bawah ini memiliki ukuran sisi 1 satuan. Pola--1 dan Pola--2 dibentuk dengan menggunakan segitiga dan persegi tersebut.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.55]
+% \draw[thick] (0,0) -- (1,0) -- (0.5,0.87) -- cycle;
+% \node[below] at (0.5,-0.2) {A};
+% \draw[thick] (1.5,-0.02) rectangle (2.5,0.98);
+% \node[below] at (2,0) {B};
+% \end{tikzpicture}
+
+\qquad
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.5]
+% \def\n{1}
+% \draw[ultra thick] (0,0) grid (\n,\n);
+% \foreach \r in {0,90,180,270} {
+% \begin{scope}[rotate around={\r:(\n/2,\n/2)}]
+%     \foreach \k in {0,...,\n} {
+%         \draw[ultra thick] (\k*0.5,\n+\k*0.866) -- ++(\n,0);
+%         \draw[ultra thick] (\k,\n) -- ++(\n*0.5,\n*0.866);
+%     }
+%     \foreach \j in {1,...,\n} \foreach \k in {1,...,\n} \draw[ultra thick] (\j+\k*0.5-0.5,\n+\k*0.866-0.866) -- ++(-0.5,0.866);
+% \end{scope}}
+% \node[below] at (\n/2,-\n*0.866-0.2) {POLA 1};
+% \end{tikzpicture}
+
+\qquad
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.5]
+% \def\n{2}
+% \draw[ultra thick] (0,0) grid (\n,\n);
+% \foreach \r in {0,90,180,270} {
+% \begin{scope}[rotate around={\r:(\n/2,\n/2)}]
+%     \foreach \k in {0,...,\n} {
+%         \draw[ultra thick] (\k*0.5,\n+\k*0.866) -- ++(\n,0);
+%         \draw[ultra thick] (\k,\n) -- ++(\n*0.5,\n*0.866);
+%     }
+%     \foreach \j in {1,...,\n} \foreach \k in {1,...,\n} \draw[ultra thick] (\j+\k*0.5-0.5,\n+\k*0.866-0.866) -- ++(-0.5,0.866);
+% \end{scope}}
+% \node[below] at (\n/2,-\n*0.866-0.2) {POLA 2};
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[(a)] Gunakan sejumlah segitiga dan persegi yang tersedia untuk membentuk pola-3. Berapa persegi dan segitiga yang diperlukan?
+\item[(b)] Gunakan sejumlah persegi dan segitiga yang tersedia untuk membentuk pola-4. Berapa persegi dan segitiga yang diperlukan?
+\item[(c)] Jika susunan persegi dan segitiga tersebut diteruskan sampai pola-10, berapakah persegi dan segitiga yang diperlukan?
+\end{itemize}
+% images: /uploads/diagrams/33f61fdd60fcb3b66dd6b72f18c1a2dd.png
+% images: /uploads/diagrams/432bdc8dffe8ed05bcb8c964151c1d88.png
+% images: /uploads/diagrams/709073ffa8bbb5e9bfe476c00fc2c45a.png
+% Kunci: (a) 9 persegi, 72 segitiga; (b) 16 persegi, 128 segitiga; (c) 100 persegi, 800 segitiga

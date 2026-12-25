@@ -1,0 +1,53 @@
+% ---
+% id: osn-sd-2005-nasional-16
+% status: tinjau
+% sumber:
+%   label: OSN SD 2005 Nasional/16
+%   kompetisi: OSN SD
+%   tahun: 2005
+%   jenjang: SD
+%   babak: Nasional
+%   nomor: '16'
+%   negara: Indonesia
+%   atribusi: OSN SD 2005
+%   asal: masuk/2026-12-25-osn-sd-2005-nasional-1q4j/Soal_OSN_tingkat_Nasional_Matematika_SD_2005.txt
+%   ditambahkan: '2026-12-25'
+% jawaban: B, A, C
+% asli: content/bank/masuk/2026-12-25-osn-sd-2005-nasional-1q4j/asli/osn-sd-2005-nasional-16.txt
+% ---
+\begin{problem}
+Diagram batang di bawah ini menggambarkan rata-rata keuntungan yang diperoleh dari hasil penjualan tiga jenis barang A, B, dan C selama empat tahun. Urutkan jenis barang yang rata-rata kenaikan keuntungannya paling besar sampai dengan paling kecil pada periode tahun 2000 sampai 2003.
+
+\begin{center}
+\begin{tikzpicture}[x=0.32cm,y=0.00008cm]
+\draw[->] (0,0) -- (16,0);
+\draw[->] (0,0) -- (0,88000);
+\node[above] at (0,88000) {\small Rupiah};
+\foreach \y in {10000,20000,30000,40000,50000,60000,70000,80000} {
+ \draw (0,\y) -- (15,\y);
+ \node[left] at (0,\y) {\small \y};
+}
+\foreach \g/\a/\b/\c in {1/50000/30000/40000,5/65000/40000/45000,9/68000/55000/50000,13/80000/65000/65000} {
+ \fill[yellow!80!orange] (\g,0) rectangle (\g+1, \a);
+ \fill[blue!70!black] (\g+1,0) rectangle (\g+2, \b);
+ \fill[white] (\g+2,0) rectangle (\g+3, \c);
+ \draw (\g,0) rectangle (\g+1, \a);
+ \draw (\g+1,0) rectangle (\g+2, \b);
+ \draw (\g+2,0) rectangle (\g+3, \c);
+ \node[below] at (\g+0.5,0) {\tiny A};
+ \node[below] at (\g+1.5,0) {\tiny B};
+ \node[below] at (\g+2.5,0) {\tiny C};
+}
+\foreach \g/\l in {2/2000,6/2001,10/2002,14/2003} \node[below] at (\g,-7000) {\small \l};
+\begin{scope}[shift={(17,0)}]
+\draw (0,55000) rectangle (9,85000);
+\fill[yellow!80!orange] (0.5,74000) rectangle (1.5,79000);
+\node[right] at (1.7,76500) {\small Barang A};
+\fill[blue!70!black] (0.5,64000) rectangle (1.5,69000);
+\node[right] at (1.7,66500) {\small Barang B};
+\draw (0.5,54000) rectangle (1.5,59000);
+\node[right] at (1.7,56500) {\small Barang C};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{problem}

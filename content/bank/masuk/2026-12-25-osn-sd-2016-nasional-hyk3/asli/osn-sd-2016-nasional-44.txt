@@ -1,0 +1,54 @@
+% === Soal 44 | Topik: geometri | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Tabel di bawah ini memperlihatkan jarak antar tujuh kota yaitu kota A, B, C, D, E, F dan G. Cara membaca tabel sebagai berikut, angka 30 pada kolom B dan baris A menunjukkan jarak kota A ke kota B adalah 30 km.
+
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+    \hline
+    & \multicolumn{7}{c|}{KOLOM}\\\hline
+    & A & B & C & D & E & F & G\\\hline
+    A & & 30 & & 60 & 15 & & \\\hline
+    B & & & 45 & 60 & & 90 & \\\hline
+    C & & & & & & 30 & 30\\\hline
+    D & & & & & 60 & 60 & \\\hline
+    E & & & & & & 75 & 15\\\hline
+    F & & & & & & & 45\\\hline
+\end{tabular}
+
+Buat semua kemungkinan jaringan jalan yang dapat menghubungkan semua kota, sehingga panjang jaringan jalan yang akan dibuat adalah minimal. Berikut adalah dua contoh jaringan jalan yang menghubungkan semua kota dengan panjang berbeda. Berturut-turut dari kiri ke kanan panjang jaringan jalannya adalah 285 dan 315.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.1]
+%         \begin{scope}
+%         \coordinate (A) at (0,-1.26);
+%         \coordinate (B) at (0.64,0);
+%         \coordinate (D) at (2.04,-1.4);
+%         \coordinate (F) at (3.9,-1.16);
+%         \coordinate (C) at (4.38,-0.02);
+%         \coordinate (G) at (4.34,-2.86);
+%         \coordinate (E) at (1.6,-3.92);
+%         \draw (A) -- node[above left,font=\small] {30} (B) -- node[above right,font=\small] {60} (D) -- node[below,font=\small] {60} (F) -- node[right,font=\small] {30} (C);
+%         \draw (F) -- node[right,font=\small] {45} (G);
+%         \draw (D) -- node[left,font=\small] {60} (E);
+%         \foreach \p/\pos in {A/left,B/above,C/right,D/below,E/below,F/right,G/below} {
+%             \fill[blue!70!black] (\p) circle (0.05);
+%             \node[\pos] at (\p) {\p};
+%         }
+%         \end{scope}
+%         \begin{scope}[xshift=6.6cm]
+%         \coordinate (A) at (0,-1.18);
+%         \coordinate (B) at (0.68,0);
+%         \coordinate (D) at (2.08,-1.48);
+%         \coordinate (F) at (3.9,-1.18);
+%         \coordinate (C) at (4.34,0.12);
+%         \coordinate (G) at (4.34,-2.84);
+%         \coordinate (E) at (1.54,-3.84);
+%         \draw (A) -- node[above left,font=\small] {30} (B) -- node[below left,font=\small] {60} (D) -- node[left,font=\small] {60} (E);
+%         \draw (B) -- node[above,font=\small] {90} (F) -- node[right,font=\small] {30} (C);
+%         \draw (F) -- node[right,font=\small] {45} (G);
+%         \foreach \p/\pos in {A/left,B/above,C/right,D/right,E/below,F/right,G/below} {
+%             \fill[blue!70!black] (\p) circle (0.05);
+%             \node[\pos] at (\p) {\p};
+%         }
+%         \end{scope}
+%     \end{tikzpicture}
+% images: /uploads/diagrams/4063c86d4059ca7b3e8778ffa509efaa.png
+% Kunci: (masalah terbuka; jaringan minimal 180)

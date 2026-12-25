@@ -1,0 +1,41 @@
+% === Soal 4 | Topik: geometri | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Perhatikan bangun persegi $6 \times 6$ berikut.
+
+% \begin{tikzpicture}[scale=0.7]
+%         \foreach \r in {0,...,5} {
+%             \foreach \c in {0,...,5} {
+%                 \pgfmathtruncatemacro{\s}{mod(\r+\c,2)}
+%                 \ifnum\s=0
+%                     \fill[gray!70] (\c,{5-\r}) rectangle +(1,1);
+%                 \fi
+%                 \draw (\c,{5-\r}) rectangle +(1,1);
+%             }
+%         }
+%     \end{tikzpicture}
+
+Banyaknya masing-masing bentuk bangun A dan B yang ada pada gambar di atas adalah $\dots$.
+
+% \begin{tikzpicture}[scale=0.7]
+%         \fill[gray!70] (1,2) rectangle +(1,1);
+%         \fill[gray!70] (0,1) rectangle +(1,1);
+%         \fill[gray!70] (2,1) rectangle +(1,1);
+%         \fill[gray!70] (1,0) rectangle +(1,1);
+%         \draw (1,2) rectangle +(1,1);
+%         \draw (0,1) rectangle +(1,1);
+%         \draw (1,1) rectangle +(1,1);
+%         \draw (2,1) rectangle +(1,1);
+%         \draw (1,0) rectangle +(1,1);
+%         \node at (-0.7,1.5) {(A)};
+%         \begin{scope}[shift={(5,0)}]
+%         \fill[gray!70] (1,1) rectangle +(1,1);
+%         \draw (1,2) rectangle +(1,1);
+%         \draw (0,1) rectangle +(1,1);
+%         \draw (1,1) rectangle +(1,1);
+%         \draw (2,1) rectangle +(1,1);
+%         \draw (1,0) rectangle +(1,1);
+%         \end{scope}
+%         \node at (4.3,1.5) {(B)};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/dac45ebc903255e9729c365f461df4dc.png
+% images: /uploads/diagrams/ced16c61028793c0375dc9009f657fc7.png
+% Kunci: 8 dan 8

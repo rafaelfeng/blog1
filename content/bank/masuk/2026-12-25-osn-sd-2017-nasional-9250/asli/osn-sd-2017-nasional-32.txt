@@ -1,0 +1,21 @@
+% === Soal 32 | Topik: kombinatorika | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Ambil bangun segitiga yang tersedia. Hubungkan titik-titik A, B, C, D dan E sehingga garis-garis tersebut harus membagi segitiga tersebut menjadi empat bagian. Kemudian guntinglah segitiga tersebut sesuai dengan garis yang kalian buat. Susunlah potongan-potongan yang terjadi sehingga membentuk jajargenjang atau persegi panjang. Hasil susunannya tempelkan pada tempat yang disediakan. Dapatkan tiga cara yang berbeda. (Yakinkan bagian-bagian yang kalian buat benar, sebelum melakukan pemotongan segitiga, karena segitiga yang disediakan terbatas).
+
+% \begin{tikzpicture}[scale=1.1]
+%         \coordinate (T) at (0,3);
+%         \coordinate (L) at (-2.2,0);
+%         \coordinate (R) at (2.2,0);
+%         \draw[thick] (T) -- (L) -- (R) -- cycle;
+%         \fill (-1.1,1.5) circle (0.05);
+%         \node[left] at (-1.1,1.5) {A};
+%         \fill (1.1,1.5) circle (0.05);
+%         \node[right] at (1.1,1.5) {B};
+%         \fill (-0.7,0) circle (0.05);
+%         \node[below] at (-0.7,0) {D};
+%         \fill (0.7,0) circle (0.05);
+%         \node[below] at (0.7,0) {C};
+%         \fill (0,1.1) circle (0.05);
+%         \node[above] at (0,1.1) {E};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/14f76c5c483f2ff6a477c1943dcfec0a.png
+% Kunci: konstruksi terbuka

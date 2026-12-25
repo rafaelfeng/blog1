@@ -1,0 +1,32 @@
+% === Soal 5 | Topik: teori-bilangan | Sumber: OSN SD 2018 | Tipe: fillinblank ===
+Berikut grafik hasil tiga kali panen kolam ikan Desa Jaya Abadi dengan satuan kwintal.
+
+% \begin{tikzpicture}[x=0.75cm,y=0.55cm]
+%         \node at (8.5,10.2) {Panen Ternak Ikan Desa Jaya Abadi};
+%         \foreach \y in {0,...,9} {
+%             \draw[gray!50] (0,\y) -- (17,\y);
+%             \node[left] at (0,\y) {\small \y};
+%         }
+%         \foreach \i/\a/\b/\c/\name in {
+%             0/9/8/7/Lele,1/7/6/5/Mas,2/6/3/4/Gurame,3/5/2/3/Patin,
+%             4/6/4/5/Nila,5/3/5/3/Mujair,6/3/3/4/Gabus,7/1/1/5/Bawal} {
+%             \pgfmathsetmacro{\x}{0.3+\i*2.1}
+%             \filldraw[fill=gray!70,draw=black] (\x,0) rectangle +(.5,\a);
+%             \node[above] at ({\x+0.25},\a) {\tiny \a};
+%             \filldraw[fill=gray!10,draw=black] ({\x+0.5},0) rectangle +(.5,\b);
+%             \node[above] at ({\x+0.75},\b) {\tiny \b};
+%             \filldraw[fill=gray!30,draw=black] ({\x+1},0) rectangle +(.5,\c);
+%             \node[above] at ({\x+1.25},\c) {\tiny \c};
+%             \node at ({\x+0.75},-0.6) {\scriptsize Ikan \name};
+%         }
+%         \filldraw[fill=gray!70,draw=black] (17.4,8.5) rectangle +(0.5,0.4);
+%         \node[right] at (18,8.7) {\scriptsize Panen 1};
+%         \filldraw[fill=gray!10,draw=black] (17.4,7.7) rectangle +(0.5,0.4);
+%         \node[right] at (18,7.9) {\scriptsize Panen 2};
+%         \filldraw[fill=gray!30,draw=black] (17.4,6.9) rectangle +(0.5,0.4);
+%         \node[right] at (18,7.1) {\scriptsize Panen 3};
+%     \end{tikzpicture}
+
+Persentase jumlah hasil panen ikan Patin, ikan Gabus dan ikan Bawal adalah $\dots$.
+% images: /uploads/diagrams/ca30ffae9e1997afd7cf1519bee37d76.png
+% Kunci: 25%

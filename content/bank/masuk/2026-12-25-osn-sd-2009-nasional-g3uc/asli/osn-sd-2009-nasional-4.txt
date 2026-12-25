@@ -1,0 +1,23 @@
+% === Soal 4 | Topik: kombinatorika | Sumber: OSN SD 2009 | Tipe: fillinblank ===
+Randi membuat buku kecil dari 10 lembar kertas A4 dengan cara melipat bagian tengah dan membundelnya.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.5, thick]
+% \draw (0,0) rectangle (6,4);
+% \draw[dashed] (3,0) -- (3,4);
+% \fill (2.9,2.5) rectangle (3.1,3.2);
+% \fill (2.9,0.8) rectangle (3.1,1.5);
+% \draw (6.2,0.1) rectangle (6.5,3.9);
+% \draw (6.5,0.2) rectangle (6.8,3.8);
+% \node at (8,2) {$\Rightarrow$};
+% \begin{scope}[shift={(9,0)}]
+% \draw (0,0) rectangle (3,4);
+% \draw (3.1,0.1) rectangle (3.3,3.9);
+% \draw (3.3,0.2) rectangle (3.5,3.8);
+% \node at (0.7,0.5) {1};
+% \end{scope}
+% \end{tikzpicture}
+
+Ia menomori halaman buku tersebut secara berurutan mulai dari 1 pada halaman paling depan sampai dengan 40 pada halaman paling belakang. Randi melepas bundel bukunya. Lembar kertas yang memuat nomor halaman 15, juga memuat tiga nomor halaman lainnya. Tiga nomor halaman tersebut adalah \dots
+% images: /uploads/diagrams/df82577f0e562c876f16b94f354448ec.png
+% Kunci: 16, 25, 26

@@ -1,0 +1,35 @@
+% ---
+% id: osn-sd-2008-nasional-6
+% status: tinjau
+% sumber:
+%   label: OSN SD 2008 Nasional/6
+%   kompetisi: OSN SD
+%   tahun: 2008
+%   jenjang: SD
+%   babak: Nasional
+%   nomor: '6'
+%   negara: Indonesia
+%   bidang: ko
+%   atribusi: OSN SD 2008
+%   asal: masuk/2026-12-25-osn-sd-2008-nasional-mmrc/Soal_OSN_Matematika_SD_2008.txt
+%   ditambahkan: '2026-12-25'
+% jawaban: '20'
+% asli: content/bank/masuk/2026-12-25-osn-sd-2008-nasional-mmrc/asli/osn-sd-2008-nasional-6.txt
+% ---
+\begin{problem}
+Diketahui bahwa jumlah noktah pada setiap pasang sisi dari permukaan dadu yang berseberangan adalah 7. Dadu diletakkan di atas lantai. Pada saat yang sama, kita dapat melihat paling banyak \dots\ noktah sekaligus.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+ \filldraw[fill=gray!55,thick] (0,0) -- (-1.732,1) -- (-1.732,3) -- (0,2) -- cycle;
+ \filldraw[fill=gray!40,thick] (0,0) -- (1.732,1) -- (1.732,3) -- (0,2) -- cycle;
+ \filldraw[fill=gray!20,thick] (0,2) -- (-1.732,3) -- (0,4) -- (1.732,3) -- cycle;
+ \foreach \u/\v in {0.25/0.25,0.75/0.25,0.5/0.5,0.25/0.75,0.75/0.75}
+ \fill[red!80!black] ({-1.732*\u},{\u+2*\v}) circle (0.13);
+ \foreach \u/\v in {0.25/0.25,0.75/0.25,0.25/0.75,0.75/0.75}
+ \fill[red!80!black] ({1.732*\u},{\u+2*\v}) circle (0.13);
+ \foreach \u in {0.25,0.75} \foreach \v in {0.2,0.5,0.8}
+ \fill[red!80!black] ({-1.732*\u+1.732*\v},{2+\u+\v}) circle (0.13);
+\end{tikzpicture}
+\end{center}
+\end{problem}

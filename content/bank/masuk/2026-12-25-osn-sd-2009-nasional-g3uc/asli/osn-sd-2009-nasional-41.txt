@@ -1,0 +1,50 @@
+% === Soal 41 | Topik: teori-bilangan | Sumber: OSN SD 2009 | Tipe: fillinblank ===
+Disediakan gambar jam yang dilengkapi dengan 60 tanda menitan.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.2, thick]
+% \draw (0,0) circle (1.2);
+% \foreach \m in {0,...,59} {
+%   \pgfmathsetmacro{\a}{90-\m*6}
+%   \ifnum\m=0 \draw (\a:1.1) -- (\a:1.2);
+%   \else\ifnum\m=15 \draw (\a:1.1) -- (\a:1.2);
+%   \else\ifnum\m=30 \draw (\a:1.1) -- (\a:1.2);
+%   \else\ifnum\m=45 \draw (\a:1.1) -- (\a:1.2);
+%   \else \draw[thin] (\a:1.15) -- (\a:1.2);
+%   \fi\fi\fi\fi
+% }
+% \node[above] at (90:1.35) {0};
+% \node[right] at (0:1.35) {15};
+% \node[below] at (270:1.35) {30};
+% \node[left] at (180:1.35) {45};
+% \end{tikzpicture}
+
+Dalam lompatan 7 menitan, jika kita mulai dari angka 4, kita akan tiba pertama kali pada angka 0 setelah delapan lompatan dan kedua kali setelah 68 lompatan.
+
+Kondisi di atas dapat digambarkan dalam tabel berikut:
+
+\begin{tabular}{|c|c|}
+\hline
+Kejadian & Banyaknya lompatan \\
+\hline
+Pertama kali tiba pada angka 0 & 8 \\
+\hline
+Kedua kali tiba pada angka 0 & 68 \\
+\hline
+\end{tabular}
+
+Lengkapi tabel di bawah untuk lompatan 21 menitan, dan dimulai dari angka 3.
+
+\begin{tabular}{|c|c|}
+\hline
+Kejadian & Banyaknya lompatan \\
+\hline
+Pertama kali tiba pada angka 0 & \dots\dots \\
+\hline
+Kesepuluh kali tiba pada angka 0 & \dots\dots \\
+\hline
+Ke-n kali tiba pada angka 0 & \dots\dots \\
+\hline
+\end{tabular}
+% images: /uploads/diagrams/d7e9017970385c17d2278814bdfc76e6.png
+% Kunci: 17, 197, $20n-3$

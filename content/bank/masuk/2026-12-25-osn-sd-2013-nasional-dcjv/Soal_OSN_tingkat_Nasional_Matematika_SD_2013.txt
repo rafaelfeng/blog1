@@ -1,0 +1,572 @@
+% Judul  : Soal OSN tingkat Nasional Matematika SD 2013
+% Bundle : SD / OSN SD
+% Set ID : soal-osn-tingkat-nasional-matematika-sd-zfogwe
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SD.
+% Item   : 44
+%====================================================================
+
+% === Soal 1 | Topik: kombinatorika | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Perhatikan diagram jalan yang menghubungkan enam tempat di bawah ini.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9,>=stealth]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (1.9,0.7);
+%         \coordinate (C) at (4,0);
+%         \coordinate (D) at (6,0.9);
+%         \coordinate (E) at (6,-0.9);
+%         \coordinate (F) at (8,0);
+%         \coordinate (G) at (7.3,-1.5);
+%         \draw (A) .. controls (0.8,0.6) and (1.4,0.7) .. (B);
+%         \draw (A) -- (C);
+%         \draw (A) .. controls (1,-0.8) and (2.8,-0.8) .. (C);
+%         \draw (B) .. controls (3,1.8) and (4.8,1.5) .. (D);
+%         \draw (B) .. controls (2.8,0.6) and (3.3,0.3) .. (C);
+%         \draw (C) .. controls (4.8,0.7) and (5.4,0.9) .. (D);
+%         \draw (C) .. controls (4.8,-0.6) and (5.4,-0.9) .. (E);
+%         \draw (D) .. controls (6.8,0.9) and (7.4,0.3) .. (F);
+%         \draw (E) .. controls (6.8,-0.9) and (7.4,-0.3) .. (F);
+%         \draw (E) -- (G) -- (F);
+%         \foreach \p/\a in {(0.8,0.45)/25,(1.3,0)/0,(1.2,-0.58)/-10,(3.0,1.35)/15,(2.8,0.5)/-20,(4.6,0.5)/30,(4.6,-0.5)/-30,(6.9,0.65)/-20,(6.9,-0.65)/20,(6.7,-1.2)/-30}
+%             \draw[thick,shift={\p},rotate=\a] (-0.12,0.1) -- (0,0) -- (-0.12,-0.1);
+%         \node[above] at (B) {B};
+%         \node[above] at (C) {C};
+%         \node[above] at (D) {D};
+%         \node[below left] at (E) {E};
+%         \node[right] at (F) {F};
+%         \node[left] at (A) {A};
+%     \end{tikzpicture}
+
+Banyaknya cara menuju tempat F dari tempat A, dengan syarat arah pergerakan dari kiri ke kanan (sebagai contoh dari C tidak boleh kembali ke B), adalah $\dots$.
+% images: /uploads/diagrams/43413e1fd369530c3d5c8b44c0170444.png
+% Kunci: 6
+
+% === Soal 2 | Topik: geometri | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Pada gambar berikut, ABC adalah segitiga siku-siku di B, sedangkan ACD adalah suatu segitiga sama kaki (AC = AD) dengan luas 20 satuan luas. Luas trapesium ABCD adalah $\dots$ satuan luas.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (2,0);
+%         \coordinate (C) at (2,3);
+%         \coordinate (D) at (-2,3);
+%         \draw (A) -- (B) -- (C) -- cycle;
+%         \draw (A) -- (D) -- (C);
+%         \draw (1.7,0) -- (1.7,0.3) -- (2,0.3);
+%         \node[below left] at (A) {A};
+%         \node[below right] at (B) {B};
+%         \node[above right] at (C) {C};
+%         \node[above left] at (D) {D};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/234a84a44ff72a69924b370b3f350136.png
+% Kunci: 30
+
+% === Soal 3 | Topik: teori-bilangan | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+If A is the smallest positive integer divisible by 1, 2, 3, 4, 5, 6, 7, 8, 9, and 10, then A = $\dots$.
+% Kunci: 2520
+
+% === Soal 4 | Topik: geometri | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+The shape in the figure below has 13 interior angles. The sum of all interior angles is $\dots^{o}$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+%         \coordinate (P1) at (0.15,4);
+%         \coordinate (P2) at (6.2,4);
+%         \coordinate (P3) at (4.6,0);
+%         \coordinate (P4) at (1.45,0);
+%         \coordinate (T) at (1.9,4);
+%         \coordinate (M) at (3.0,2.25);
+%         \coordinate (R) at (5.39,1.98);
+%         \coordinate (L) at (1.14,0.95);
+%         \draw (P1) -- (P2) -- (P3) -- (P4) -- cycle;
+%         \draw (T) -- (M) -- (R);
+%         \draw (M) -- (L);
+%         \node[below right] at (P1) {A};
+%         \node[below left] at (T) {B};
+%         \node[below right] at (T) {C};
+%         \node[below left] at (P2) {D};
+%         \node[above left] at (R) {E};
+%         \node[below left] at (R) {F};
+%         \node[above left] at (P3) {G};
+%         \node[above right] at (P4) {H};
+%         \node[below right] at (L) {I};
+%         \node[above right] at (L) {J};
+%         \node[left] at (2.95,2.35) {K};
+%         \node[above right] at (2.95,2.25) {L};
+%         \node[below right] at (2.95,2.2) {M};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/638c532d3e654793ed1ad9321bf90c25.png
+% Kunci: 1980
+
+% === Soal 5 | Topik: kombinatorika | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Pak Amat memiliki suatu neraca dan tiga buah anak timbangan yang terdiri atas anak timbangan dengan berat 1 kg, 3 kg, dan 9 kg. Dengan alat tersebut, Pak Amat dapat menimbang benda A yang beratnya 2 kg dengan cara berikut.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.1]
+%         \draw[thick] (4.3,2.8) -- (6.9,2.8);
+%         \draw[thick] (2.56,0.8) -- (4.3,2.8) -- (5.4,0.8) -- cycle;
+%         \draw[thick] (5.8,0.8) -- (6.9,2.8) -- (8.6,0.8) -- cycle;
+%         \draw[thick,-{Stealth[length=3mm]}] (5.5,0.4) -- (5.5,3.1);
+%         \filldraw[fill=gray!60] (5.16,0) -- (5.84,0) -- (5.7,0.44) -- (5.3,0.44) -- cycle;
+%         \draw (2.85,0.8) -- (3.75,0.8) -- (3.62,1.75) -- (2.98,1.75) -- cycle;
+%         \node[align=center,font=\scriptsize,inner sep=0pt] at (3.3,1.25) {1\\kg};
+%         \fill (4.35,1.22) ellipse (0.55 and 0.42);
+%         \node[white,font=\bfseries] at (4.35,1.22) {A};
+%         \draw (6.8,0.8) -- (7.5,0.8) -- (7.4,2.0) -- (6.9,2.0) -- cycle;
+%         \node[align=center,inner sep=0pt] at (7.15,1.4) {3\\kg};
+%     \end{tikzpicture}
+
+Berat benda paling ringan (dalam bentuk bilangan bulat) yang tidak dapat ditimbang Pak Amat adalah $\dots$ kg.
+% images: /uploads/diagrams/3efeb8c4a5d91d726ed0461b88d7a912.png
+% Kunci: 14
+
+% === Soal 6 | Topik: lainnya | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Rata rata dari empat bilangan bulat yang berbeda adalah 50. Jika bilangan yang terkecil adalah 45, maka bilangan terbesar yang mungkin dari keempat bilangan tersebut adalah $\dots$.
+% Kunci: 62
+
+% === Soal 7 | Topik: lainnya | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+If A + B + C = 210, A = 4B and A = $\frac{1}{4}$C, then the value of A is $\dots$.
+% Kunci: 40
+
+% === Soal 8 | Topik: geometri | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Perhatikan gambar seperti angka satu berikut ini. Besar sudut AED adalah $35^{o}$, dan besar sudut BAE adalah $40^{o}$. Besar sudut BCD sama dengan sudut CDE yaitu $90^{o}$. Besar sudut ABC adalah $\dots^{o}$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.0]
+%         \coordinate (E) at (1.4,3.8);
+%         \coordinate (A) at (0.081,1.916);
+%         \coordinate (B) at (1.0,2.162);
+%         \coordinate (C) at (1.0,0);
+%         \coordinate (D) at (1.4,0);
+%         \draw (E) -- (A) -- (B) -- (C) -- (D) -- cycle;
+%         \node[above] at (E) {E};
+%         \node[left] at (A) {A};
+%         \node[above] at (B) {B};
+%         \node[below left] at (C) {C};
+%         \node[below right] at (D) {D};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/bc953e25a57816538e82de452cd992b1.png
+% Kunci: 75
+
+% === Soal 9 | Topik: lainnya | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Firly mengikuti suatu lomba lari jarak 24 km. Karena persiapan fisiknya yang kurang, dia dapat menyelesaikan dengan cara berlari selama 10 menit, kemudian berjalan selama lima menit, berlari lagi selama 10 menit, berjalan lagi selama lima menit, dan demikian seterusnya. Dia tiba di garis akhir lomba ketika dia menyelesaikan 10 menit lari ke lima kalinya. Jika kecepatannya berlari dua kali kecepatan berjalan, maka kecepatan Firly berlari adalah $\dots$ m/menit.
+% Kunci: 400
+
+% === Soal 10 | Topik: lainnya | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Diketahui trapesium ABCD dengan AB sejajar CD. Pada trapesium tersebut dibentuk segitiga APB dengan P terletak pada sisi CD. Jika ukuran sisi AB sama dengan tiga kali ukuran sisi CD, perbandingan luas segitiga APB dan trapesium ABCD adalah $\dots : \dots$.
+% Kunci: 3:4
+
+% === Soal 11 | Topik: lainnya | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Jumlah 25 bilangan asli berbeda sama dengan 2013. Jika x adalah bilangan terkecil di antara 25 bilangan tersebut, maka nilai x terbesar yang mungkin adalah $\dots$.
+% Kunci: 68
+
+% === Soal 12 | Topik: geometri | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+In the figure below, ABCD is a trapezium and $\angle ABC = 90^{o}$. AB = 20 cm, BC = 8 cm, and CD = 16 cm. Point E lies on CD and point F lies on BC. EC = CF = 6 cm. The area of triangle AFE is $\dots\text{ cm}^{2}$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.35]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (20,0);
+%         \coordinate (C) at (20,8);
+%         \coordinate (D) at (4,8);
+%         \coordinate (E) at (14,8);
+%         \coordinate (F) at (20,2);
+%         \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%         \draw (A) -- (F) -- (E) -- cycle;
+%         \node[below left] at (A) {A};
+%         \node[below right] at (B) {B};
+%         \node[above right] at (C) {C};
+%         \node[above] at (D) {D};
+%         \node[above] at (E) {E};
+%         \node[right] at (F) {F};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/6878537f757e686e944cbb7273f109ad.png
+% Kunci: 66
+
+% === Soal 13 | Topik: lainnya | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Ali dan Budi akan menyelesaikan sebanyak 10 tugas P dan 12 tugas Q. Ali dapat menyelesaikan satu tugas P dalam waktu 3 menit dan satu tugas Q dalam 5 menit. Budi dapat menyelesaikan satu tugas P dalam waktu 6 menit dan satu tugas Q dalam 4 menit. Mereka mulai mengerjakan tugas-tugas tersebut secara bersama-sama pukul 07.00 dan tidak beristirahat sampai semua tugas tersebut selesai. Paling cepat, mereka dapat menyelesaikan semua tugas tersebut pada pukul $\dots$.
+% Kunci: 07.40
+
+% === Soal 14 | Topik: lainnya | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Amir, Budi, dan Candra mula-mula berdiri pada posisi segaris dari timur ke barat, Budi di antara Amir dan Candra. Ketiganya menghadap ke utara. Jarak Amir ke Budi adalah 2 meter, sedangkan Budi dan Candra berjarak 3 meter. Apabila Candra berjalan maju sejauh 5 meter dan Amir tetap berdiri di tempatnya, maka agar posisi ketiganya tetap segaris Budi harus maju sejauh $\dots$ m.
+% Kunci: 2
+
+% === Soal 15 | Topik: teori-bilangan | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Tiga bilangan prima berbeda dikalikan menghasilkan suatu bilangan baru. Banyaknya semua faktor berbeda dari bilangan baru tersebut adalah $\dots$.
+% Kunci: 8
+
+% === Soal 16 | Topik: geometri | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Ukuran alas akuarium 60 cm $\times$ 30 cm dan tingginya 50 cm. Akuarium diisi air $\frac{2}{3}$ bagian. Sebuah balok yang tingginya 1 m tetapi luas alasnya belum diketahui, dimasukkan ke dalam akuarium. Saat alas balok tersebut menyentuh alas akuarium setengah dari air yang ada di akuarium telah tumpah keluar. Luas alas balok tersebut adalah $\dots\text{ cm}^{2}$.
+% Kunci: 900
+
+% === Soal 17 | Topik: teori-bilangan | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Bilangan tiga digit ABC mempunyai sifat:
+\begin{itemize}
+    \item A + B + C = 18
+    \item B $-$ C = 1
+    \item CBA $-$ ABC = 396
+\end{itemize}
+Bilangan ABC tersebut adalah $\dots$.
+% Kunci: 387
+
+% === Soal 18 | Topik: kombinatorika | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Pada setiap dadu, jumlah noktah pada muka-muka yang berlawanan selalu sama dengan tujuh. Enam buah dadu ditumpuk seperti pada gambar di bawah ini. Pada tumpukan itu jumlah noktah pada dua muka yang bersentuhan sama dengan enam. Banyaknya noktah pada muka atas dari dadu paling atas adalah $\dots$ buah.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.5]
+%         \foreach \i in {0,...,5} {
+%             \draw (0,\i) rectangle (1.4,\i+1);
+%             \draw (1.4,\i) -- (1.8,\i+0.4) -- (1.8,\i+1.4) -- (1.4,\i+1);
+%         }
+%         \draw (0,6) -- (0.4,6.4) -- (1.8,6.4);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/662fe09af48ba05b4ea766032dd63fc4.png
+% Kunci: 6
+
+% === Soal 19 | Topik: teori-bilangan | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+The first digit of the smallest number, which the sum of its digits is 2013, is $\dots$.
+% Kunci: 6
+
+% === Soal 20 | Topik: geometri | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Banyaknya persegi panjang berbeda ukuran yang mempunyai panjang sisi berupa bilangan bulat dan luasnya 2013 satuan luas adalah $\dots$ buah.
+% Kunci: 4
+
+% === Soal 21 | Topik: teori-bilangan | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Pada jam digital, waktu 23 : 57 adalah salah satu contoh waktu yang semua angka digitnya menunjukkan bilangan-bilangan prima berbeda (2, 3, 5, 7). Dalam sehari semalam, jam digital tersebut menunjukkan waktu yang semua angka digitnya menunjukkan bilangan-bilangan prima berbeda sebanyak $\dots$ kali.
+% Kunci: 1
+
+% === Soal 22 | Topik: geometri | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Latif mempunyai sebatang logam dengan panjang 2 m yang akan dibuat menjadi beberapa gelang dalam dua ukuran berdiameter 7,7 cm atau 8,4 cm. Sisa batang logam terpendek yang mungkin didapat Latif setelah pembuatan gelang-gelang tersebut adalah $\dots$ cm. ($\pi = \frac{22}{7}$)
+% Kunci: 2
+
+% === Soal 23 | Topik: lainnya | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Banyak bilangan tiga angka yang apabila dibagi 12 atau dibagi 13 mempunyai sisa yang sama adalah $\dots$ buah.
+% Kunci: 72
+
+% === Soal 24 | Topik: geometri | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+$\angle A + \angle B + \angle C + \angle D + \angle E + \angle F + \angle G = \dots^{o}$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.4]
+%         \coordinate (H) at (2.08, 2.17);
+%         \coordinate (G) at (3.08, 3.67);
+%         \coordinate (B) at (4.17, 0.17);
+%         \coordinate (A) at (2.08, 1.67);
+%         \coordinate (D) at (6.75, 1.2);
+%         \coordinate (C) at (6.08, 0.42);
+%         \coordinate (F) at (5.67, 4.17);
+%         \coordinate (E) at (6.75, 3.0);
+%         \draw (H) -- (G) -- (B) -- (A) -- (D) -- (C) -- (F) -- (E) -- cycle;
+%         \draw (2.326,2.214) arc (10.1:56.3:0.25);
+%         \node at (2.498,2.444) {H};
+%         \draw (2.941,3.462) arc (-123.7:-72.7:0.25);
+%         \node at (3.009,3.175) {G};
+%         \draw (4.096,0.409) arc (107.3:144.3:0.25);
+%         \node at (3.877,0.575) {B};
+%         \draw (2.283,1.524) arc (-35.7:-5.7:0.25);
+%         \node at (2.548,1.493) {A};
+%         \draw (6.501,1.225) arc (174.3:229.3:0.25);
+%         \node at (6.35,1.4) {D};
+%         \draw (6.243,0.610) arc (49.3:96.2:0.25);
+%         \node at (5.85,0.5) {C};
+%         \draw (5.697,3.921) arc (-83.8:-47.3:0.25);
+%         \node at (5.877,3.715) {F};
+%         \draw (6.580,3.184) arc (132.7:190.1:0.25);
+%         \node at (6.276,3.160) {E};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/3655076eafb8dfe7a9972d55656b514e.png
+% Kunci: 315
+
+% === Soal 25 | Topik: lainnya | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Suatu toko menjual empat jenis cokelat. Ali, Budi, Candra, Didi, dan Endang masing-masing membeli dua batang cokelat yang berbeda di toko tersebut dan membayar berturut-turut Rp 13.000, Rp 15.000, Rp 19.000, Rp 20.000, dan Rp 22.000. Total harga keempat jenis cokelat tersebut adalah Rp. $\dots$.
+% Kunci: 35000
+
+% === Soal 26 | Topik: lainnya | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Karena macet, pada 10 km pertama dari jarak 20 km yang harus dilaluinya, Amir terpaksa mengendarai sepeda motornya dengan kecepatan 25 km/jam. Berapakah kecepatan rata-rata Amir 10 km berikutnya agar kecepatan rata-ratanya pada jarak 20 km tersebut 40 km/jam?
+% Kunci: 100 km/jam
+
+% === Soal 27 | Topik: lainnya | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+In the figure below, BC = 10 cm, CD = 8 cm, and BE = 2 cm. EB and DC are perpendicular to AC. What is the length of AB?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.5]
+%         \coordinate (C) at (0,0);
+%         \coordinate (B) at (10,0);
+%         \coordinate (A) at (13.333,0);
+%         \coordinate (E) at (10,2);
+%         \coordinate (D) at (0,8);
+%         \draw (A) -- (C) -- (D) -- cycle;
+%         \draw (B) -- (E);
+%         \node[below right] at (A) {A};
+%         \node[below] at (B) {B};
+%         \node[below left] at (C) {C};
+%         \node[above left] at (D) {D};
+%         \node[above] at (E) {E};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/7be81ca0fe2b0ac9ff72032a02cb23e1.png
+% Kunci: 10/3 cm
+
+% === Soal 28 | Topik: lainnya | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Dana untuk perbaikan tiga kantor pemerintah (kelurahan, kecamatan, dan kabupaten) di suatu kabupaten berjumlah Rp. 350 juta. Dana untuk perbaikan kantor kelurahan adalah setengah dari dana untuk perbaikan kantor kecamatan, dan dana untuk perbaikan kantor kabupaten sebanyak dua kali dari dana untuk perbaikan kantor kecamatan. Berapa banyak dana untuk perbaikan kantor kecamatan?
+% Kunci: Rp100 juta
+
+% === Soal 29 | Topik: geometri | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Pada gambar berikut segitiga ABC siku-siku di A dan CD = DE. Jika diketahui sudut ADE = $70^{o}$, berapakah besar sudut ABE?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.0]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (2.8,0);
+%         \coordinate (C) at (0,4);
+%         \coordinate (D) at (0,1.6);
+%         \coordinate (E) at (2.255,0.779);
+%         \draw (A) -- (B) -- (C) -- cycle;
+%         \draw (D) -- (E);
+%         \draw (0,0.3) -- (0.3,0.3) -- (0.3,0);
+%         \node[below left] at (A) {A};
+%         \node[below right] at (B) {B};
+%         \node[above] at (C) {C};
+%         \node[left] at (D) {D};
+%         \node[right] at (E) {E};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/5751093ebbe60243bcbc8aeb56393af6.png
+% Kunci: 55
+
+% === Soal 30 | Topik: geometri | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+What is the smallest value of positive integer A so that $7560 \times A$ is a square number?
+% Kunci: 70
+
+% === Soal 31 | Topik: geometri | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Sebuah tabung berjari-jari 25 cm dan tinggi 50 cm berisi penuh dengan air. Air tersebut sebagian dituangkan ke dalam tabung lain yang kosong yang berjari-jari 40 cm dan tinggi 30 cm sampai tinggi air pada kedua tabung sama. Berapakah tinggi air pada kedua tabung?
+% Kunci: 1250/89 cm
+
+% === Soal 32 | Topik: lainnya | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Pak Maman, Pak Asep, dan Pak Ujang memasang ubin bersama-sama, dengan kecepatan memasang ubin yang berbeda-beda. Jika Pak Maman memasang empat buah ubin, Pak Asep hanya dapat memasang tiga buah ubin. Jika Pak Maman memasang enam buah ubin, Pak Ujang dapat memasang tujuh buah ubin. Banyaknya ubin yang dipasang ketiganya adalah 420 buah. Tentukan banyaknya ubin yang dipasang Pak Ujang.
+% Kunci: 168
+
+% === Soal 33 | Topik: geometri | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Pada gambar di bawah, segitiga ABC siku-siku di B dan DE sejajar CB. Jika AE : BE = 2 : 1 dan luas $\triangle ABD = 8$, berapakah luas $\triangle CDE$?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (6,0);
+%         \coordinate (C) at (6,4);
+%         \coordinate (E) at (4,0);
+%         \coordinate (D) at (4,2.67);
+%         \draw (A) -- (B) -- (C) -- cycle;
+%         \draw (E) -- (D);
+%         \draw (D) -- (B);
+%         \draw (E) -- (C);
+%         \node[below left] at (A) {A};
+%         \node[below] at (E) {E};
+%         \node[below right] at (B) {B};
+%         \node[above right] at (C) {C};
+%         \node[above left] at (D) {D};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/0ce1359959a05cb5a774bdcbf43d68ae.png
+% Kunci: 8/3
+
+% === Soal 34 | Topik: lainnya | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Pembangunan suatu gedung harus diselesaikan dalam waktu 100 hari dan dapat diselesaikan dalam waktu tersebut oleh 30 orang. Setelah dikerjakan selama 20 hari, ternyata pekerjaan tersebut berhenti selama 20 hari karena banjir. Agar pembangunan gedung tersebut dapat diselesaikan tepat waktu, berapa banyak pekerja yang harus ditambah?
+% Kunci: 10
+
+% === Soal 35 | Topik: geometri | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Kita akan membagi seperempat lingkaran dengan jari-jari 4 cm menjadi lima buah bagian A, B, C, D, dan E, dengan masing-masing luas yang sama besar. Caranya adalah dengan membuat dua seperempat lingkaran dengan jari-jari r dan R dengan pusat yang sama dengan seperempat lingkaran asal, lalu membagi dua juring terluar seperti diperlihatkan gambar di samping. Berapakah nilai R$^{2}$?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9]
+%         \draw (0,0) -- (4,0);
+%         \draw (0,0) -- (0,4);
+%         \draw (4,0) arc (0:90:4);
+%         \draw (3.10,0) arc (0:90:3.10);
+%         \draw (1.79,0) arc (0:90:1.79);
+%         \draw (1.27,1.27) -- (2.83,2.83);
+%         \node at (0.9,0.9) {A};
+%         \node at (1.35,2.1) {B};
+%         \node at (2.35,1.35) {C};
+%         \node at (2.0,3.0) {D};
+%         \node at (3.2,2.0) {E};
+%         \draw[<->] (0,-0.4) -- node[below] {r} (1.79,-0.4);
+%         \draw[<->] (0,-0.9) -- node[below] {R} (3.10,-0.9);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/5bcbea35c6dec82311d4106dda83612e.png
+% Kunci: R^2 = 48/5
+
+% === Soal 36 | Topik: lainnya | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Pada pukul 00.00 tanggal 1 Januari 2013, seseorang mengeset tiga buah jam. Pukul 00.00 keesokan harinya, ternyata dia mendapati jam pertama menunjukkan waktu yang tepat, jam yang kedua terlambat enam menit, dan jam yang ketiga kelebihan sepuluh menit. Jika ketiga jam tersebut terus dijalankan dan memiliki kecepatan berputar yang tetap, tanggal berapakah ketiga jam tersebut menunjukkan waktu yang sama lagi untuk pertama kalinya?
+% Kunci: 27 Desember 2013
+
+% === Soal 37 | Topik: geometri | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+The area of triangle ABC = 9 cm$^{2}$. ADEF is a rectangle, and AD = 2 CD. What is the area of BFDE?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (5,0);
+%         \coordinate (C) at (0,4);
+%         \coordinate (D) at (0,2.67);
+%         \coordinate (F) at (1.67,0);
+%         \coordinate (E) at (1.67,2.67);
+%         \draw (A) -- (B) -- (C) -- cycle;
+%         \draw (A) -- (F) -- (E) -- (D) -- cycle;
+%         \draw (D) -- (F);
+%         \draw (E) -- (B);
+%         \node[below left] at (A) {A};
+%         \node[below] at (F) {F};
+%         \node[below right] at (B) {B};
+%         \node[above] at (C) {C};
+%         \node[left] at (D) {D};
+%         \node[above right] at (E) {E};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/cada8117a86ea85b8a7bb855130c7c4c.png
+% Kunci: 6
+
+% === Soal 38 | Topik: lainnya | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Andi memberitahu Budi bahwa hasil kali tiga bilangan bulat positif A, B, dan C adalah 36. Andi juga memberitahu Budi berapa jumlah tiga bilangan tersebut. Ternyata Budi tetap tidak tahu persis berapa saja bilangan-bilangan tersebut. Berapakah jumlah ketiga bilangan tersebut?
+% Kunci: 13
+
+% === Soal 39 | Topik: geometri | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Kita mempunyai tiga gambar yang dibentuk dari lima segitiga sama sisi yang digabungkan pada sisi-sisinya.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.5]
+%         \draw (0,0) -- (2,0) -- (2.5,0.87) -- (1.5,0.87) -- (1,1.74) -- (0.5,0.87) -- cycle;
+%         \draw[dashed] (0.5,0.87) -- (1.5,0.87);
+%         \draw[dashed] (0.5,0.87) -- (1,0);
+%         \draw[dashed] (1.5,0.87) -- (1,0);
+%         \draw[dashed] (1.5,0.87) -- (2,0);
+%         \begin{scope}[xshift=4.5cm]
+%             \draw (0,0) -- (1,0) -- (2,1.74) -- (1.5,2.61) -- (1,1.74) -- (0.5,0.87) -- cycle;
+%             \draw[dashed] (1,0) -- (0.5,0.87);
+%             \draw[dashed] (0.5,0.87) -- (1.5,0.87);
+%             \draw[dashed] (1.5,0.87) -- (1,1.74);
+%             \draw[dashed] (1,1.74) -- (2,1.74);
+%         \end{scope}
+%         \begin{scope}[xshift=8.5cm]
+%             \draw (1,2.61) -- (2,2.61) -- (1.5,1.74) -- (2,0.87) -- (1.5,0) -- (1,0.87) -- (0.5,1.74) -- cycle;
+%             \draw[dashed] (1,2.61) -- (1.5,1.74);
+%             \draw[dashed] (0.5,1.74) -- (1.5,1.74);
+%             \draw[dashed] (1.5,1.74) -- (1,0.87);
+%             \draw[dashed] (1,0.87) -- (2,0.87);
+%         \end{scope}
+%     \end{tikzpicture}
+
+Buat tiga gambar yang berbeda dengan cara menggabungkan sisi-sisi dari dua gambar yang berbeda di atas, di mana gambar yang terbentuk harus memiliki simetri lipat dan tidak ada tumpang tindih antar dua gambar.
+% images: /uploads/diagrams/afbad3bd5eb24887d70e8aa1390e50d0.png
+% Kunci: (masalah terbuka; cari tiga gabungan bersimetri lipat)
+
+% === Soal 40 | Topik: kombinatorika | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Ibu Tia ingin membuat seuntai kalung mutiara seharga Rp. 3 juta. Kalung tersebut dapat terdiri dari rangkaian mutiara-mutiara ukuran besar, sedang dan kecil yang harga sebutirnya berturut-turut adalah Rp. 400 ribu, Rp. 150 ribu dan Rp. 100 ribu. Agar tampak cantik, kalung tersebut:
+\begin{itemize}
+    \item paling sedikit harus terdiri dari 10 butir mutiara, dengan susunan makin ke tengah ukuran mutiara makin besar
+    \item banyaknya mutiara yang berada di kelompok tengah dari kalung tersebut harus berupa bilangan ganjil,
+    \item banyaknya mutiara yang berukuran sedang/kecil di sebelah kiri dan kanan kalung haruslah sama seperti yang diperlihatkan oleh gambar berikut.
+\end{itemize}
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.6]
+%         \draw (0,0) ellipse (3 and 3.6);
+%         \filldraw[fill=white,draw=black] (-0.000,-3.600) circle (0.38);
+%         \filldraw[fill=white,draw=black] (0.771,-3.479) circle (0.38);
+%         \filldraw[fill=white,draw=black] (1.371,-3.202) circle (0.26);
+%         \filldraw[fill=white,draw=black] (1.803,-2.877) circle (0.26);
+%         \filldraw[fill=white,draw=black] (2.110,-2.559) circle (0.16);
+%         \filldraw[fill=white,draw=black] (2.317,-2.287) circle (0.16);
+%         \filldraw[fill=white,draw=black] (2.496,-1.997) circle (0.16);
+%         \filldraw[fill=white,draw=black] (-0.771,-3.479) circle (0.38);
+%         \filldraw[fill=white,draw=black] (-1.371,-3.202) circle (0.26);
+%         \filldraw[fill=white,draw=black] (-1.803,-2.877) circle (0.26);
+%         \filldraw[fill=white,draw=black] (-2.110,-2.559) circle (0.16);
+%         \filldraw[fill=white,draw=black] (-2.317,-2.287) circle (0.16);
+%         \filldraw[fill=white,draw=black] (-2.496,-1.997) circle (0.16);
+%     \end{tikzpicture}
+
+Di gambar di atas, kita bisa menuliskan komposisi kalung tersebut adalah 3 besar, 4 sedang dan 6 kecil, tetapi harga kalung di contoh tersebut adalah $3 \times$ Rp.400 ribu $+ 4 \times$ Rp.150 ribu $+ 6 \times$ Rp.100 ribu = Rp.2,4 juta, bukan Rp. 3 juta. Dengan demikian komposisi tersebut bukan komposisi yang memenuhi syarat. Sebagai contoh komposisi kalung seharga Rp. 3 juta yang mungkin dibuat ibu Tia adalah 3 besar dan 18 kecil. Dengan demikian walau pun tidak menggunakan mutiara ukuran sedang, komposisi tersebut merupakan komposisi yang memenuhi syarat. Tentukan semua komposisi kalung yang mungkin dibuat oleh Ibu Tia.
+% images: /uploads/diagrams/a119b333bac58a348175636f5cb2c705.png
+% Kunci: (1,0,26), (1,4,20), (1,8,14), (1,12,8), (1,16,2), (3,0,18), (3,4,12), (3,8,6), (3,12,0), (5,0,10), (5,4,4)
+
+% === Soal 41 | Topik: kombinatorika | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Dari satu set kartu domino kita dapat menyusun lima di antaranya sehingga:
+\begin{itemize}
+    \item Banyaknya bulatan di bagian kartu domino yang bersisian adalah sama,
+    \item jumlah bulatan di kartu domino paling kiri dan kartu domino paling kanan adalah enam,
+    \item jumlah bulatan di tiga kartu domino di tengah adalah enam,
+\end{itemize}
+seperti yang diilustrasikan gambar berikut ini.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.7]
+%         \foreach \x in {0,2,4,6,8} {
+%             \draw (\x,0) rectangle (\x+1.6,0.8);
+%             \draw (\x+0.8,0) -- (\x+0.8,0.8);
+%         }
+%         \fill (0.4,0.4) circle (0.14);
+%         \fill (5.02,0.58) circle (0.07);
+%         \fill (5.38,0.22) circle (0.07);
+%         \fill (6.22,0.58) circle (0.07);
+%         \fill (6.58,0.22) circle (0.07);
+%         \fill (7.02,0.58) circle (0.07);
+%         \fill (7.38,0.22) circle (0.07);
+%         \fill (8.22,0.58) circle (0.07);
+%         \fill (8.58,0.22) circle (0.07);
+%         \fill (8.92,0.62) circle (0.07);
+%         \fill (9.2,0.4) circle (0.07);
+%         \fill (9.48,0.18) circle (0.07);
+%     \end{tikzpicture}
+
+Kita bisa menotasikan susunan tersebut dengan (1, 0)(0, 0)(0, 2)(2, 2)(2, 3). Kita katakan susunan domino tersebut sama dengan susunan domino
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.7]
+%         \foreach \x in {0,2,4,6,8} {
+%             \draw (\x,0) rectangle (\x+1.6,0.8);
+%             \draw (\x+0.8,0) -- (\x+0.8,0.8);
+%         }
+%         \fill (0.12,0.62) circle (0.07);
+%         \fill (0.4,0.4) circle (0.07);
+%         \fill (0.68,0.18) circle (0.07);
+%         \fill (1.02,0.58) circle (0.07);
+%         \fill (1.38,0.22) circle (0.07);
+%         \fill (2.22,0.58) circle (0.07);
+%         \fill (2.58,0.22) circle (0.07);
+%         \fill (3.02,0.58) circle (0.07);
+%         \fill (3.38,0.22) circle (0.07);
+%         \fill (4.22,0.58) circle (0.07);
+%         \fill (4.58,0.22) circle (0.07);
+%         \fill (9.2,0.4) circle (0.14);
+%     \end{tikzpicture}
+
+Tentukan semua susunan domino lain yang memenuhi ketiga sifat di atas.
+% images: /uploads/diagrams/be75b1b44ddde523c91e9332650ae995.png
+% images: /uploads/diagrams/785dcef47d7d5ec22ae563d7f14d54c5.png
+% Kunci: (masalah terbuka; cari semua susunan domino)
+
+% === Soal 42 | Topik: teori-bilangan | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Ganti setiap huruf A, B, C, D, E, dan F dengan angka antara 0 dan 9. Huruf yang sama melambangkan angka yang sama sedangkan huruf yang berbeda juga melambangkan angka yang berbeda. Hasil penggantian harus memenuhi tiga syarat yaitu:
+\begin{itemize}
+    \item[(a)] Bilangan ABC dan Bilangan CBD masing-masing bilangan prima.
+    \item[(b)] Bilangan BBC dan Bilangan CDF masing-masing bilangan kuadrat.
+    \item[(c)] Bilangan ACE dan Bilangan ECF masing-masing bilangan berpangkat tiga.
+\end{itemize}
+% Kunci: A=5, B=4, C=1, D=9, E=2, F=6
+
+% === Soal 43 | Topik: lainnya | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+The following table shows the answers of five students namely A, B, C, D, and E to six true(T)-or-false(F) questions:
+
+\begin{tabular}{c|cccccc}
+ & 1 & 2 & 3 & 4 & 5 & 6 \\
+\hline
+A & T & T & T & T & T & F \\
+B & T & T & T & T & F & F \\
+C & T & T & T & F & F & F \\
+D & T & T & F & F & F & F \\
+E & T & F & F & F & F & F \\
+\end{tabular}
+
+From the table above we see that student A answers true for question 1, true for question 2, true for question 3, true for question 4, true for question 5, and false for question 6. If the total number of incorrect answers of all five students answers is 9, what is the correct answer for each question?
+% Kunci: TTTFTF atau TFTFFF (kunci jawaban tidak tunggal)
+
+% === Soal 44 | Topik: kombinatorika | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Seorang dermawan berniat menyumbangkan uang sebesar Rp. 2.000.000.000 untuk sejumlah perpustakaan sekolah. Dia ingin menyumbangkan seluruh uang tersebut kepada tepat 100 sekolah. Dia ingin menyumbang Rp. 60.000.000 untuk tiap SMA, Rp. 40.000.000 untuk tiap SMP, dan Rp. 10.000.000 untuk tiap SD. Sebagai contoh dia dapat menyumbangkannya pada 20 SMA dan 80 SD. Tentukan semua kemungkinan komposisi banyaknya SMA, SMP, dan SD yang memungkinkan keinginan dermawan tersebut dapat terlaksana.
+% Kunci: (2,30,68), (5,25,70), (8,20,72), (11,15,74), (14,10,76), (17,5,78), (20,0,80)

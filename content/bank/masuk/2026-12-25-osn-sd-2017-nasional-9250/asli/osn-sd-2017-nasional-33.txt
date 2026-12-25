@@ -1,0 +1,37 @@
+% === Soal 33 | Topik: kombinatorika | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Perhatikan tabel-tabel yang berisi bilangan-bilangan di bawah ini.
+
+\begin{tabular}{|c|c|c|c|}
+\hline
+16 & 3 & 2 & 13 \\
+\hline
+5 & 10 & 11 & 8 \\
+\hline
+9 & 6 & 7 & 12 \\
+\hline
+4 & 15 & 14 & 1 \\
+\hline
+\end{tabular}
+
+Buatlah segiempat-segiempat yang berbeda pada tiap tabel yang menghubungkan bilangan-bilangan tersebut sehingga jumlah bilangan di tiap titik sudut segiempat adalah 34. Buatlah sebanyak mungkin segiempat yang bisa kamu buat dengan aturan tersebut. (sudah tersedia dua contoh yang mengikuti aturan tersebut)
+
+% \begin{tikzpicture}[scale=0.85]
+%         \foreach \r/\vals in {0/{16,3,2,13},1/{5,10,11,8},2/{9,6,7,12},3/{4,15,14,1}} {
+%             \foreach \v [count=\c] in \vals {
+%                 \node[font=\bfseries] at (\c-0.5,3.5-\r) {\v};
+%             }
+%         }
+%         \draw (0,0) grid (4,4);
+%         \draw[red!70!black,line width=2pt] (0.5,3.5) rectangle (3.5,0.5);
+%         \begin{scope}[xshift=5cm]
+%         \foreach \r/\vals in {0/{16,3,2,13},1/{5,10,11,8},2/{9,6,7,12},3/{4,15,14,1}} {
+%             \foreach \v [count=\c] in \vals {
+%                 \node[font=\bfseries] at (\c-0.5,3.5-\r) {\v};
+%             }
+%         }
+%         \draw (0,0) grid (4,4);
+%         \draw[red!70!black,line width=2pt] (0.5,3.5) -- (2.5,2.5) -- (3.5,0.5) -- (1.5,1.5) -- cycle;
+%         \end{scope}
+%     \end{tikzpicture}
+% images: /uploads/diagrams/db6af2b8b995f7def0f57cdc3c179b20.png
+% Kunci: konstruksi terbuka

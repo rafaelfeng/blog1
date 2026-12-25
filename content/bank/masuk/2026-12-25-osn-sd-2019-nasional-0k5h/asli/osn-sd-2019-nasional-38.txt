@@ -1,0 +1,33 @@
+% === Soal 38 | Topik: kombinatorika | Sumber: OSN SD 2019 | Tipe: fillinblank ===
+Diberikan segitiga sama sisi ABC. Titik-titik P, Q, dan R berturut-turut merupakan titik tengah ruas garis AB, BC, dan AC.
+
+% \begin{tikzpicture}[scale=1.2]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (4,0);
+%         \coordinate (C) at (2,3.464);
+%         \coordinate (P) at (2,0);
+%         \coordinate (Q) at (3,1.732);
+%         \coordinate (R) at (1,1.732);
+%         \draw[thick] (A) -- (B) -- (C) -- cycle;
+%         \fill (A) circle (0.06);
+%         \fill (B) circle (0.06);
+%         \fill (C) circle (0.06);
+%         \fill (P) circle (0.06);
+%         \fill (Q) circle (0.06);
+%         \fill (R) circle (0.06);
+%         \node[below] at (A) {A};
+%         \node[below] at (P) {P};
+%         \node[below] at (B) {B};
+%         \node[right] at (Q) {Q};
+%         \node[left] at (R) {R};
+%         \node[above] at (C) {C};
+%     \end{tikzpicture}
+
+Gambarlah sebanyak mungkin segitiga yang titik sudutnya berasal dari titik-titik A, B, C, P, Q, atau R.
+\begin{itemize}
+    \item[a.] Kelompokkan gambar segitiga sama sisi,
+    \item[b.] Kelompokkan gambar segitiga sama kaki yang bukan sama sisi,
+    \item[c.] Kelompokkan gambar segitiga siku-siku.
+\end{itemize}
+% images: /uploads/diagrams/981b154e33506c42c143b6bd8d718ec1.png
+% Kunci: 17 segitiga (5 sama sisi, 6 sama kaki, 6 siku-siku)

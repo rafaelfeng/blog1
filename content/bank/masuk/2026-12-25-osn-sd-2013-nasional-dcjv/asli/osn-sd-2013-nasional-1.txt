@@ -1,0 +1,35 @@
+% === Soal 1 | Topik: kombinatorika | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Perhatikan diagram jalan yang menghubungkan enam tempat di bawah ini.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9,>=stealth]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (1.9,0.7);
+%         \coordinate (C) at (4,0);
+%         \coordinate (D) at (6,0.9);
+%         \coordinate (E) at (6,-0.9);
+%         \coordinate (F) at (8,0);
+%         \coordinate (G) at (7.3,-1.5);
+%         \draw (A) .. controls (0.8,0.6) and (1.4,0.7) .. (B);
+%         \draw (A) -- (C);
+%         \draw (A) .. controls (1,-0.8) and (2.8,-0.8) .. (C);
+%         \draw (B) .. controls (3,1.8) and (4.8,1.5) .. (D);
+%         \draw (B) .. controls (2.8,0.6) and (3.3,0.3) .. (C);
+%         \draw (C) .. controls (4.8,0.7) and (5.4,0.9) .. (D);
+%         \draw (C) .. controls (4.8,-0.6) and (5.4,-0.9) .. (E);
+%         \draw (D) .. controls (6.8,0.9) and (7.4,0.3) .. (F);
+%         \draw (E) .. controls (6.8,-0.9) and (7.4,-0.3) .. (F);
+%         \draw (E) -- (G) -- (F);
+%         \foreach \p/\a in {(0.8,0.45)/25,(1.3,0)/0,(1.2,-0.58)/-10,(3.0,1.35)/15,(2.8,0.5)/-20,(4.6,0.5)/30,(4.6,-0.5)/-30,(6.9,0.65)/-20,(6.9,-0.65)/20,(6.7,-1.2)/-30}
+%             \draw[thick,shift={\p},rotate=\a] (-0.12,0.1) -- (0,0) -- (-0.12,-0.1);
+%         \node[above] at (B) {B};
+%         \node[above] at (C) {C};
+%         \node[above] at (D) {D};
+%         \node[below left] at (E) {E};
+%         \node[right] at (F) {F};
+%         \node[left] at (A) {A};
+%     \end{tikzpicture}
+
+Banyaknya cara menuju tempat F dari tempat A, dengan syarat arah pergerakan dari kiri ke kanan (sebagai contoh dari C tidak boleh kembali ke B), adalah $\dots$.
+% images: /uploads/diagrams/43413e1fd369530c3d5c8b44c0170444.png
+% Kunci: 6

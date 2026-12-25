@@ -1,0 +1,41 @@
+% ---
+% id: osn-sd-2008-nasional-37
+% status: tinjau
+% sumber:
+%   label: OSN SD 2008 Nasional/37
+%   kompetisi: OSN SD
+%   tahun: 2008
+%   jenjang: SD
+%   babak: Nasional
+%   nomor: '37'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN SD 2008
+%   asal: masuk/2026-12-25-osn-sd-2008-nasional-mmrc/Soal_OSN_Matematika_SD_2008.txt
+%   ditambahkan: '2026-12-25'
+% jawaban: '157'
+% asli: content/bank/masuk/2026-12-25-osn-sd-2008-nasional-mmrc/asli/osn-sd-2008-nasional-37.txt
+% ---
+\begin{problem}
+Inside a 30 cm $\times$ 20 cm rectangle, there are six squares. What is the area of the shaded region? ($\pi = 3{,}14$)
+
+\begin{center}
+\begin{tikzpicture}[scale=0.22]
+ \draw (0,0) rectangle (30,20);
+ \draw (10,0) -- (10,20);
+ \draw (20,0) -- (20,20);
+ \draw (0,10) -- (30,10);
+ \foreach \x/\y in {5/15,15/15,25/15,5/5,15/5,25/5} \draw (\x,\y) circle (5);
+ \draw[thick] (0,0) -- (30,20);
+ \begin{scope}
+ \clip (0,0) -- (30,0) -- (30,20) -- cycle;
+ \fill[gray!70] (25,15) circle (5);
+ \fill[gray!70] (15,15) circle (5);
+ \fill[gray!70] (15,5) circle (5);
+ \fill[gray!70] (5,5) circle (5);
+ \end{scope}
+ \foreach \x/\y in {5/15,15/15,25/15,5/5,15/5,25/5} \draw (\x,\y) circle (5);
+ \draw[thick] (0,0) -- (30,20);
+\end{tikzpicture}
+\end{center}
+\end{problem}

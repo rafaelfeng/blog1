@@ -1,0 +1,44 @@
+% === Soal 35 | Topik: kombinatorika | Sumber: OSN SD 2024 | Tipe: fillinblank ===
+Arif dan teman-temannya bermain permainan ``lompat berjumlah prima'' dengan aturan sebagai berikut:
+\begin{itemize}
+\item mereka melewati 5 petak-petak bilangan berbeda yang dimulai dari petak bilangan 1 dan berakhir di petak bilangan 11;
+\item jumlah bilangan pada petak yang dilewati merupakan bilangan prima;
+\item mereka hanya dapat melompati kurang dari 1 meter.
+\end{itemize}
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9, thick]
+% \draw (1,1) rectangle (2,2);
+% \draw (2,1) rectangle (3,2);
+% \draw (3,1) rectangle (4,2);
+% \draw (0,0) rectangle (1,1);
+% \draw (1,0) rectangle (2,1);
+% \draw (2,0) rectangle (3,1);
+% \draw (3,0) rectangle (4,1);
+% \draw (4,0) rectangle (5,1);
+% \draw (1,-1) rectangle (2,0);
+% \draw (2,-1) rectangle (3,0);
+% \draw (3,-1) rectangle (4,0);
+% \node at (1.5,1.5) {2};
+% \node at (2.5,1.5) {3};
+% \node at (3.5,1.5) {4};
+% \node at (0.5,0.5) {1};
+% \node at (1.5,0.5) {7};
+% \node at (2.5,0.5) {6};
+% \node at (3.5,0.5) {5};
+% \node at (4.5,0.5) {11};
+% \node at (1.5,-0.5) {8};
+% \node at (2.5,-0.5) {9};
+% \node at (3.5,-0.5) {10};
+% \node[left] at (0,0.5) {0,5 m};
+% \node[above] at (0.5,1) {0,5 m};
+% \end{tikzpicture}
+
+Sebagai contoh:
+\begin{itemize}
+\item Jalan sesuai aturan 1, 2, 3, 6, 11.
+\item Jalan tidak sesuai aturan 1, 5, 6, 5, 11.
+\end{itemize}
+Tuliskan semua jalan yang dapat mereka lalui dengan aturan tersebut.
+% images: /uploads/diagrams/2edd9179592a02b406d208f3378fd55b.png
+% Kunci: (1, 2, 3, 6, 11), (1, 2, 4, 5, 11), (1, 7, 6, 4, 11), (1, 7, 8, 10, 11), (1, 6, 9, 10, 11), (1, 8, 6, 5, 11)

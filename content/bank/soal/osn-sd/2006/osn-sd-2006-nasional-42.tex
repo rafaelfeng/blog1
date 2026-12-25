@@ -1,0 +1,43 @@
+% ---
+% id: osn-sd-2006-nasional-42
+% status: tinjau
+% sumber:
+%   label: OSN SD 2006 Nasional/42
+%   kompetisi: OSN SD
+%   tahun: 2006
+%   jenjang: SD
+%   babak: Nasional
+%   nomor: '42'
+%   negara: Indonesia
+%   bidang: ko
+%   atribusi: OSN SD 2006
+%   asal: masuk/2026-12-25-osn-sd-2006-nasional-x0b4/Soal_OSN_tingkat_Nasional_Matematika_SD_2006.txt
+%   ditambahkan: '2026-12-25'
+% jawaban: (a) at most 36 (konstruksi terbuka); (b) at most 64 (konstruksi terbuka); (c) at least 9 (konstruksi terbuka)
+% asli: content/bank/masuk/2026-12-25-osn-sd-2006-nasional-x0b4/asli/osn-sd-2006-nasional-42.txt
+% ---
+\begin{problem}
+Perhatikan rute koin P pada papan berpetak $8\times8$ seperti pada gambar di bawah ini. Tanpa ada lintasan yang berpotongan, dengan empat kali pergeseran secara vertikal horizontal, ataupun diagonal; koin P melewati 23 titik.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\draw (0,0) grid (8,8);
+\draw[dashed,->] (5.5,5.5) -- (7.5,7.5);
+\draw[dashed,->] (7.5,7.5) -- (7.5,0.5);
+\draw[dashed,->] (7.5,0.5) -- (0.5,7.5);
+\draw[dashed,->] (0.5,7.5) -- (0.5,0.5);
+\node[draw,circle,fill=white] at (5.5,5.5) {P};
+\draw[dotted,thick,fill=white] (0.5,7.5) circle (0.4);
+\draw[dotted,thick,fill=white] (7.5,7.5) circle (0.4);
+\draw[dotted,thick,fill=white] (0.5,0.5) circle (0.4);
+\draw[dotted,thick,fill=white] (7.5,0.5) circle (0.4);
+\end{tikzpicture}
+\end{center}
+
+Pertanyaan:
+\begin{itemize}
+\item[a.] Dengan lima kali pergeseran, paling banyak berapa petak yang terlewati oleh koin P? Gambarkan rutenya.
+\item[b.] Dengan 10 kali pergeseran, paling banyak berapa petak yang terlewati oleh koin P? Gambarkan rutenya.
+\item[c.] Jika koin P melewati 63 petak, paling sedikit berapa pergeseran yang dibutuhkan oleh koin P? Gambarkan rutenya.
+\end{itemize}
+\end{problem}

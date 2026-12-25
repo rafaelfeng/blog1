@@ -1,0 +1,16 @@
+% === Soal 24 | Topik: geometri | Sumber: OSN SD 2009 | Tipe: fillinblank ===
+Diberikan sebuah piramida yang disusun dari tumpukan sepuluh balok. Tinggi setiap balok 3cm. Ukuran alas balok dari yang paling bawah ke paling atas adalah, berturut-turut, 21cm x 21cm, 19cm x 19cm, 17cm x 17cm, 15cm x 15cm, dan seterusnya sampai dengan 3cm x 3cm. Luas seluruh permukaan (termasuk bagian bawah) piramida tersebut adalah \dots\ cm$^2$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.1,x={(0.8cm,-0.35cm)},y={(-0.8cm,-0.35cm)},z={(0cm,0.9cm)}]
+% \foreach \k in {0,...,9} {
+%     \pgfmathsetmacro{\h}{(21-2*\k)/2}
+%     \pgfmathsetmacro{\zb}{3*\k}
+%     \pgfmathsetmacro{\zt}{3*\k+3}
+%     \draw[fill=gray!70] (\h,-\h,\zb) -- (\h,\h,\zb) -- (\h,\h,\zt) -- (\h,-\h,\zt) -- cycle;
+%     \draw[fill=gray!45] (-\h,\h,\zb) -- (\h,\h,\zb) -- (\h,\h,\zt) -- (-\h,\h,\zt) -- cycle;
+%     \draw[fill=gray!25] (-\h,-\h,\zt) -- (\h,-\h,\zt) -- (\h,\h,\zt) -- (-\h,\h,\zt) -- cycle;
+% }
+% \end{tikzpicture}
+% images: /uploads/diagrams/b28e53dd28911cd58511b68b7984a4bf.png
+% Kunci: 2322

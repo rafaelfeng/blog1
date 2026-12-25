@@ -1,0 +1,19 @@
+% === Soal 17 | Topik: teori-bilangan | Sumber: OSN SD 2009 | Tipe: fillinblank ===
+Sebanyak 500 susunan kotak ditata dalam satu baris. Setiap susunan terdiri dari 2 kotak, seperti tampak pada gambar. Kotak-kotak bagian atas yang bernomor kelipatan 7 diberi warna merah. Kotak-kotak pada bagian bawah yang bernomor kelipatan 9 juga diberi warna merah. Banyaknya susunan yang kedua kotaknya berwarna merah adalah \dots
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.6, thick]
+% \foreach \i/\t/\b in {0/1/500,1/2/499,2/3/498,4.3/500/1} {
+%   \begin{scope}[shift={(2.2*\i,0)}]
+%   \draw[fill=white] (0,0) rectangle (1.2,1);
+%   \draw[fill=white] (0,1) rectangle (1.2,2);
+%   \draw[fill=gray!30] (1.2,0) -- (1.5,0.3) -- (1.5,2.3) -- (1.2,2) -- cycle;
+%   \draw[fill=gray!10] (0,2) -- (0.3,2.3) -- (1.5,2.3) -- (1.2,2) -- cycle;
+%   \node at (0.6,0.5) {\small\bfseries \b};
+%   \node at (0.6,1.5) {\small\bfseries \t};
+%   \end{scope}
+% }
+% \node at (8,1.2) {sampai};
+% \end{tikzpicture}
+% images: /uploads/diagrams/d77b74cc2b4b23ec4ff5fba47dde888b.png
+% Kunci: 8

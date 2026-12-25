@@ -1,0 +1,24 @@
+% === Soal 33 | Topik: geometri | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Sebuah mesin memiliki tiga roda A, B, dan C yang dihubungkan dengan tali karet seperti tampak pada gambar. Sebelum mesin dihidupkan ketiga roda harus dalam posisi standar yaitu huruf-huruf roda harus terbaca tegak. Jika roda A, B, dan C masing memiliki jari-jari 14 cm, 21 cm, dan 28 cm. Setelah mesin dihidupkan, pada putaran ke berapa masing-masing huruf pada roda tersebut kembali dalam keadaan standar untuk pertama kalinya (gunakan $\pi = \frac{22}{7}$)?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.7,>=stealth]
+%         \draw[line width=1.5pt] (-0.1,1.5) -- (2.3,3.95);
+%         \draw[line width=1.5pt] (3.5,3.3) -- (6.4,1.0);
+%         \draw[line width=1.5pt] (6.2,-0.95) -- (2.6,1.2) -- (0.3,-1.45);
+%         \draw[fill=green!55!black] (0,0) ellipse (1.05 and 1.5);
+%         \draw[fill=red!85!black] (2.6,2.2) ellipse (1.4 and 2);
+%         \draw[fill=yellow] (6.3,0) ellipse (0.7 and 1);
+%         \foreach \cx/\cy/\r/\l in {0/0/1.5/B,2.6/2.2/2/C,6.3/0/1/A} {
+%             \begin{scope}[shift={(\cx,\cy)}]
+%             \node[font=\bfseries] at (0,0) {\l};
+%             \draw[thick] (-0.3*\r,0.45*\r) arc (180:0:0.3*\r);
+%             \fill (0,-0.85*\r) circle (0.06);
+%             \end{scope}
+%         }
+%         \draw[very thick,->] (0.6,2.6) -- (1.9,3.8);
+%         \draw[very thick,->] (4.6,3.6) -- (5.9,2.4);
+%         \draw[very thick,->] (3.3,-0.1) -- (1.9,-0.8);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/34dc5d9beb7540f91ce019b8f7fcd532.png
+% Kunci: A 6 kali, B 4 kali, C 3 kali

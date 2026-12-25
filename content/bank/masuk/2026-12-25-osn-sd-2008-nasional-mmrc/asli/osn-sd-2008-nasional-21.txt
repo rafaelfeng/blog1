@@ -1,0 +1,20 @@
+% === Soal 21 | Topik: kombinatorika | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Fajar menggambar kubus seperti nampak pada gambar di samping ini. Ia lalu meletakkan 27 noktah (lambang titik) pada kubus tersebut. Satu noktah di setiap titik sudut kubus, satu noktah di setiap pertengahan rusuknya, satu noktah di setiap tengah-tengah sisinya, dan satu noktah tepat di tengah-tengah kubus tersebut. Banyaknya garis lurus berbeda yang dapat dibuat melalui tiga noktah adalah \dots.
+
+% \begin{tikzpicture}[scale=1.1]
+%     \coordinate (A) at (0,0);
+%     \coordinate (B) at (2,0);
+%     \coordinate (C) at (2,2);
+%     \coordinate (D) at (0,2);
+%     \coordinate (Ap) at (0.8,0.8);
+%     \coordinate (Bp) at (2.8,0.8);
+%     \coordinate (Cp) at (2.8,2.8);
+%     \coordinate (Dp) at (0.8,2.8);
+%     \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+%     \draw[thick] (B) -- (Bp) -- (Cp) -- (C);
+%     \draw[thick] (D) -- (Dp) -- (Cp);
+%     \draw[thick,dashed] (A) -- (Ap) -- (Dp);
+%     \draw[thick,dashed] (Ap) -- (Bp);
+% \end{tikzpicture}
+% images: /uploads/diagrams/0eddc2fc04a05228c792cdbdeb519f01.png
+% Kunci: 49

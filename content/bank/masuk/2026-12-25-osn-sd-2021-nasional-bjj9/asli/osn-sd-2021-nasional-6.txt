@@ -1,0 +1,32 @@
+% === Soal 6 | Topik: teori-bilangan | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Berikut ini adalah grafik pengguna media sosial pada suatu negara pada tahun 2020 -- 2021.
+
+% \begin{tikzpicture}[scale=0.85]
+%         \node at (6,7.6) {\small DATA MEDIA SOSIAL TERPOPULER};
+%         \node at (6,7.1) {\small 2020-2021};
+%         \draw[->] (0,0) -- (0,7);
+%         \draw[->] (0,0) -- (13,0);
+%         \foreach \y in {0,100,200,300,400,500,600,700,800,900,1000} {
+%             \draw[black!15] (0,\y/160) -- (12.5,\y/160);
+%             \node[left] at (0,\y/160) {\tiny \y};
+%         }
+%         \foreach \x/\nama in {1/Facebook,2/Instagram,3/Line,4/Skype,5/Snapchat,6/Telegram,7/Tiktok,8/Twitter,9/WhatsApp,10/Youtube} {
+%             \node[rotate=40,anchor=west] at (1.2*\x-0.3,-0.5) {\tiny \nama};
+%         }
+%         \draw[thick,blue] (1.2,820/160) -- (2.4,790/160) -- (3.6,440/160) -- (4.8,240/160) -- (6,260/160) -- (7.2,120/160) -- (8.4,250/160) -- (9.6,560/160) -- (10.8,840/160) -- (12,870/160);
+%         \foreach \x/\y in {1.2/820,2.4/790,3.6/440,4.8/240,6/260,7.2/120,8.4/250,9.6/560,10.8/840,12/870} {
+%             \fill[white,draw=blue,thick] (\x,\y/160) circle (0.09);
+%         }
+%         \draw[thick,orange] (1.2,860/160) -- (2.4,880/160) -- (3.6,500/160) -- (4.8,250/160) -- (6,290/160) -- (7.2,290/160) -- (8.4,390/160) -- (9.6,640/160) -- (10.8,880/160) -- (12,940/160);
+%         \foreach \x/\y in {1.2/860,2.4/880,3.6/500,4.8/250,6/290,7.2/290,8.4/390,9.6/640,10.8/880,12/940} {
+%             \fill[white,draw=orange,thick] (\x,\y/160) circle (0.09);
+%         }
+%         \draw[blue,thick] (4.5,-1.6) -- (5,-1.6);
+%         \node[right] at (5.1,-1.6) {\tiny 2020};
+%         \draw[orange,thick] (7,-1.6) -- (7.5,-1.6);
+%         \node[right] at (7.6,-1.6) {\tiny 2021};
+%     \end{tikzpicture}
+
+Dari grafik tersebut persentase kenaikan pengguna media sosial dari tahun 2020 ke tahun 2021 adalah $\dots$ \%.
+% images: /uploads/diagrams/72fb8d416e2b7a5d05845ec638b07376.png
+% Kunci: 14,07

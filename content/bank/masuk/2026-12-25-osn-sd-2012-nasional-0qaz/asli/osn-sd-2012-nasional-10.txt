@@ -1,0 +1,21 @@
+% === Soal 10 | Topik: geometri | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Pada persegi ABCD, ABC dan ADC masing-masing adalah seperempat lingkaran dengan pusat berturut-turut B dan D. Jika panjang AB $= 1$ cm maka luas daerah yang diarsir adalah $\dots\text{ cm}^{2}$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=2.2]
+%         \begin{scope}
+%             \clip (0,0) rectangle (1,1);
+%             \clip (1,0) circle (1);
+%             \clip (0,1) circle (1);
+%             \fill[pattern=vertical lines] (0,0) rectangle (1,1);
+%         \end{scope}
+%         \draw (0,0) rectangle (1,1);
+%         \draw (0,0) arc (180:90:1);
+%         \draw (0,0) arc (270:360:1);
+%         \node[below left] at (0,0) {A};
+%         \node[below right] at (1,0) {B};
+%         \node[above right] at (1,1) {C};
+%         \node[above left] at (0,1) {D};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/2d132c54d31f69d81a6af375a5c49a0d.png
+% Kunci: 4/7

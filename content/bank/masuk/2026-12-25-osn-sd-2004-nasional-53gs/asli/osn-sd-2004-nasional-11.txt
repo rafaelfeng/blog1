@@ -1,0 +1,22 @@
+% === Soal 11 | Topik: lainnya | Sumber: OSN SD 2004 | Tipe: fillinblank ===
+Diagram berikut ini menunjukkan populasi penduduk suatu negara berdasarkan kelompok usia. Jika banyaknya penduduk negara tersebut adalah 215.000.000 orang, taksirlah banyak penduduk yang berumur antara 15 dan 65 tahun.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[x=0.115cm,y=0.45cm]
+% \draw[thick] (0,0) rectangle (100,6);
+% \foreach \x in {0,10,...,100} \draw (\x,6) -- (\x,7);
+% \foreach \x in {5,15,...,95} \draw (\x,6) -- (\x,6.5);
+% \foreach \x in {0,10,...,100} \node[above] at (\x,7) {\small \x\%};
+% \draw[ultra thick] (25,0) -- (25,6);
+% \draw[ultra thick] (90,0) -- (90,6);
+% \node at (12,4.5) {\small usia};
+% \node at (12,3) {\small di bawah};
+% \node at (12,1.5) {\small 15 tahun};
+% \node at (57,3) {\small usia antara 15 dan 65 tahun};
+% \node at (95,4.5) {\small usia};
+% \node at (95,3) {\small 65};
+% \node at (95,1.5) {\small thn};
+% \node at (95,0.3) {\small lebih};
+% \end{tikzpicture}
+% images: /uploads/diagrams/a1484c8cf135277ca1f1d49580e230fa.png
+% Kunci: 139.750.000

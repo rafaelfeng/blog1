@@ -1,0 +1,27 @@
+% === Soal 36 | Topik: geometri | Sumber: OSN SD 2024 | Tipe: fillinblank ===
+Suppose that $ABCD$ is a kite with $AD = 5$ $cm$, $CD = 12$ $cm$, $\angle BAD = 134,8^\circ$ and $\angle BCD = 45,2^\circ$. Determine the length of $BD$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.42, thick]
+% \coordinate (A) at (0.000,0.000);
+% \coordinate (B) at (1.923,-4.615);
+% \coordinate (C) at (13.000,0.000);
+% \coordinate (D) at (1.923,4.615);
+% \fill[blue!12] (A) -- (D) -- (B) -- cycle;
+% \fill[red!12] (B) -- (D) -- (C) -- cycle;
+% \draw (A) -- (D) -- (C) -- (B) -- cycle;
+% \draw[dashed] (D) -- (B);
+% \draw (A) ++(-67.4:0.9) arc (-67.4:67.4:0.9);
+% \draw (C) ++(157.4:1.2) arc (157.4:202.6:1.2);
+% \foreach \p in {A,B,C,D} \fill (\p) circle (0.1);
+% \node[left] at (A) {A};
+% \node[below] at (B) {B};
+% \node[right] at (C) {C};
+% \node[above] at (D) {D};
+% \node[above left] at (0.96,2.3) {\small 5 cm};
+% \node[above right] at (7.5,2.4) {\small 12 cm};
+% \node[right] at (1.2,0) {\small $134,8^\circ$};
+% \node[left] at (11.8,0) {\small $45,2^\circ$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/0a094fc34613ac49a7b9c11688a26509.png
+% Kunci: $\frac{120}{13}$

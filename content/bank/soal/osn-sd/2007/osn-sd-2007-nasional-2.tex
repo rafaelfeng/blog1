@@ -1,0 +1,39 @@
+% ---
+% id: osn-sd-2007-nasional-2
+% status: tinjau
+% sumber:
+%   label: OSN SD 2007 Nasional/2
+%   kompetisi: OSN SD
+%   tahun: 2007
+%   jenjang: SD
+%   babak: Nasional
+%   nomor: '2'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN SD 2007
+%   asal: masuk/2026-12-25-osn-sd-2007-nasional-ta71/Soal_OSN_Matematika_SD_2007.txt
+%   ditambahkan: '2026-12-25'
+% jawaban: '150'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-25-osn-sd-2007-nasional-ta71/asli/osn-sd-2007-nasional-2.txt
+% ---
+\begin{problem}
+The vertices of the regular hexagon ABCDEF lie on a circle as shown in the figure. The diameter of the circle is 50 centimeters. The perimeter of the hexagon is \dots\ cm.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9, thick]
+\draw (0,0) circle (1.6);
+\foreach \a/\n in {90/D,30/C,-30/B,-90/A,-150/F,150/E} {
+ \coordinate (\n) at (\a:1.6);
+}
+\draw (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+\node[below] at (A) {A};
+\node[right] at (B) {B};
+\node[right] at (C) {C};
+\node[above] at (D) {D};
+\node[left] at (E) {E};
+\node[left] at (F) {F};
+\end{tikzpicture}
+\end{center}
+\end{problem}

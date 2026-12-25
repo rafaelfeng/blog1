@@ -1,0 +1,581 @@
+% Judul  : Soal OSN tingkat Nasional Matematika SD 2006
+% Bundle : SD / OSN SD
+% Set ID : soal-osn-tingkat-nasional-matematika-sd-o337le
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SD.
+% Item   : 44
+%====================================================================
+
+% === Soal 1 | Topik: lainnya | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Sebuah benda dibuat dari tiga bahan berbeda yaitu P, Q, dan R. Jika perbandingan banyaknya bahan antara P terhadap Q adalah $6 : 8$ dan perbandingan banyaknya bahan antara Q terhadap R adalah $7 : 3$, tentutan perbandingan banyaknya bahan antara P terhadap R.
+% Kunci: 7:4
+
+% === Soal 2 | Topik: geometri | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Berapa besar sudut CAD?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.1]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (5,0);
+% \coordinate (C) at (1.953,3.383);
+% \coordinate (D) at (2.735,0);
+% \draw[thick] (A) -- (B) -- (C) -- cycle;
+% \draw[thick] (C) -- (D);
+% \draw (C) ++(240:0.6) arc [start angle=240,end angle=283,radius=0.6];
+% \node at (1.813,2.443) {\small $43^{\circ}$};
+% \draw (C) ++(283:1.3) arc [start angle=283,end angle=312,radius=1.3];
+% \node at (2.738,1.875) {\small $29^{\circ}$};
+% \draw (B) ++(132:0.6) arc [start angle=132,end angle=180,radius=0.6];
+% \node at (4.132,0.386) {\small $48^{\circ}$};
+% \node[below] at (A) {A};
+% \node[below] at (D) {D};
+% \node[below] at (B) {B};
+% \node[above] at (C) {C};
+% \end{tikzpicture}
+% images: /uploads/diagrams/900a09e25cf179665c118948b269e261.png
+% Kunci: $60^{\circ}$
+
+% === Soal 3 | Topik: lainnya | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Dicky duduk di kursi pada suatu ruangan. Di belakang tempat ia duduk terdapat jam dinding, sedangkan di depannya terdapat cermin. Pada cermin itu, ia melihat bayangan jam sebagai berikut. Jam berapakah sesungguhnya saat itu?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.0]
+% \draw[thick] (0,0) circle (2);
+% \foreach \a in {0,6,...,354} \draw (\a:1.85) -- (\a:2);
+% \foreach \a in {0,30,...,330} \draw[ultra thick] (\a:1.75) -- (\a:2);
+% \draw[->,ultra thick] (0,0) -- (17.5:0.9);
+% \draw[->,ultra thick] (0,0) -- (300:1.4);
+% \fill (0,0) circle (0.08);
+% \end{tikzpicture}
+% images: /uploads/diagrams/2ba862bebb5012fb4f32998d99608e04.png
+% Kunci: 09.35
+
+% === Soal 4 | Topik: geometri | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Pada trapesium siku-siku ABCD di bawah ini, AB sejajar DC, dan besar sudut B = $90^{\circ}$. Berapa luas trapesium ABCD jika diketahui besar sudut A = $45^{\circ}$, AB = 16cm, dan DC = 10cm?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.4]
+% \draw[thick] (0,0) -- (16,0) -- (16,6) -- (6,6) -- cycle;
+% \draw (15.4,0) -- (15.4,0.6) -- (16,0.6);
+% \node[below left] at (0,0) {A};
+% \node[below right] at (16,0) {B};
+% \node[above right] at (16,6) {C};
+% \node[above left] at (6,6) {D};
+% \end{tikzpicture}
+% images: /uploads/diagrams/466c3c33f5bb10175818cc57dea9eb3c.png
+% Kunci: 78 cm$^2$
+
+% === Soal 5 | Topik: geometri | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Fajar ingin mengarsir 0,725 bagian dari daerah persegipanjang ABCD di bawah ini. Paling sedikit berapa petak kecil yang harus diarsir Fajar.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.45]
+% \draw (0,0) grid (10,8);
+% \node[above left] at (0,8) {D};
+% \node[above right] at (10,8) {C};
+% \node[below left] at (0,0) {A};
+% \node[below right] at (10,0) {B};
+% \end{tikzpicture}
+% images: /uploads/diagrams/d3467f43f2e261762fccd288ae31ed59.png
+% Kunci: 58
+
+% === Soal 6 | Topik: lainnya | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Sebuah truk memuat 300 kotak barang yang masing-masing memiliki berat 1 kg dan 2 kg. Jika total berat seluruh barang tersebut 530 kg, berapa banyak kotak yang beratnya 1 kg?
+% Kunci: 70
+
+% === Soal 7 | Topik: teori-bilangan | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Lola wrote three-digit whole numbers using only digit 1 or 2. One number she wrote was 222. How many numbers at most could she write?
+% Kunci: 8
+
+% === Soal 8 | Topik: lainnya | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Sederhanakan pecahan berikut. $\frac{11-12+13-14+...-24+25-26+27}{18-17+16-...-13+12-11} = \dots$
+% Kunci: $\frac{19}{4}$
+
+% === Soal 9 | Topik: geometri | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Pada gambar di bawah, ketiga sisi segitiga merupakan diameter (garis tengah) suatu setengah lingkaran. Hitunglah luas daerah yang diarsir. (Ambil $\pi = 3,14$).
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.09]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (50,0);
+% \coordinate (C) at (32,24);
+% \fill[gray!50] (32,24) arc [start angle=36.9,end angle=216.9,radius=20] -- cycle;
+% \fill[gray!50] (50,0) arc [start angle=-53.1,end angle=126.9,radius=15] -- cycle;
+% \fill[white] (0,0) arc [start angle=180,end angle=0,radius=25] -- cycle;
+% \draw[thick] (0,0) -- (50,0) -- (32,24) -- cycle;
+% \draw[thick] (32,24) arc [start angle=36.9,end angle=216.9,radius=20];
+% \draw[thick] (50,0) arc [start angle=-53.1,end angle=126.9,radius=15];
+% \draw[thick] (0,0) arc [start angle=180,end angle=0,radius=25];
+% \draw (29.6,22.2) -- (31.4,19.8) -- (33.8,21.6);
+% \node[below] at (25,-3) {50cm};
+% \node at (12,14) {\small 40cm};
+% \node at (46,14) {\small 30cm};
+% \end{tikzpicture}
+% images: /uploads/diagrams/89589746c4e881ec8a3b6064abfe4998.png
+% Kunci: 600 cm$^2$
+
+% === Soal 10 | Topik: lainnya | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Ada empat warna mutiara yang dimiliki Ranti, yaitu: putih, pink, hitam, dan kuning. Ia tidak tahu jumlah mutiara yang dimilikinya. Yang diingatnya adalah:
+\begin{itemize}
+\item[a.] Ada 12 mutiara putih
+\item[b.] Banyaknya mutiara pink adalah dua kali banyaknya mutiara kuning.
+\item[c.] Banyaknya mutiara hitam adalah empat kurangnya dari banyaknya mutiara pink.
+\item[d.] Jika banyaknya mutiara hitam bertambah dua, maka banyaknya mutiara hitam sama dengan banyaknya mutiara putih.
+\end{itemize}
+Berapa banyak mutiara kuning yang dimiliki Ranti?
+% Kunci: 7
+
+% === Soal 11 | Topik: lainnya | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Bilangan 279 akan dinyatakan sebagai penjumlahan dua bilangan A dan B. Jika A dibagi 4 dan B dibagi 7 maka jumlahnya menjadi 57. Berapa selisih A dan B?
+% Kunci: 41
+
+% === Soal 12 | Topik: geometri | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Nani drew two large squares that are overlapping as shown below. The area of a small square is 1 unit. What is the area of the figure that Nani drew.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.4]
+% \begin{scope}[rotate=18.43]
+% \draw (-6,-6) grid (0,0);
+% \end{scope}
+% \begin{scope}[rotate=-18.43]
+% \draw (0,-6) grid (6,0);
+% \end{scope}
+% \end{tikzpicture}
+% images: /uploads/diagrams/2bf554349823827fe36751680e90f18d.png
+% Kunci: 60
+
+% === Soal 13 | Topik: kombinatorika | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Seekor semut ingin pindah dari sebuah titik sudut suatu kubus satuan ke titik sudut lainnya melalui rusuk-rusuk kubus tersebut. Ia tidak ingin melalui satu pun rusuk kubus lebih dari sekali. Berapakah jarak terjauh yang dapat ditempuhnya?
+% Kunci: 9
+
+% === Soal 14 | Topik: teori-bilangan | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Amir akan mendesain bendera dengan 59 bintang merah pada dasar kuning. Ketentuan yang harus ia patuhi adalah:
+\begin{itemize}
+\item[a.] Banyaknya bintang pada baris bernomor ganjil (baris ke-1, ke-3, dan seterusnya) adalah sama.
+\item[b.] Banyaknya bintang pada baris bernomor genap adalah sama.
+\item[c.] Banyaknya bintang pada setiap baris bernomor ganjil adalah satu lebihnya atau satu kurangnya dari banyaknya bintang pada baris bernomor genap.
+\item[d.] Banyaknya baris adalah tujuh.
+\end{itemize}
+Berapa banyak bintang pada baris keempat?
+% Kunci: 9
+
+% === Soal 15 | Topik: geometri | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+A Boeing 747 needs 14,25 liters of avtur to travel 1 km. The aircraft flew around the world at a height of 10 km. If the earth's diameter is 12,700 km, about how many liters of avtur did the aircraft need to go one round?
+% Kunci: sekitar 569.430 liter
+
+% === Soal 16 | Topik: lainnya | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Agus adalah pengantar koran di sebuah kompleks perumahan. Setiap hari ia menelusuri seluruh jalan di kompleks tersebut mulai dari pintu masuk kompleks G. Agus menginginkan agar ia selalu menempuh rute berbeda setiap harinya. Jika peta jalan di kompleks tersebut seperti gambar di bawah ini, selama berapa hari paling banyak keinginannya itu dapat terpenuhi?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.1]
+% \draw[thick] (0,1) rectangle (1,2);
+% \draw[thick] (-1,0) rectangle (2,1);
+% \draw[thick] (0,0) -- (0,1);
+% \draw[thick] (1,0) -- (1,1);
+% \node[below left] at (0,0) {G};
+% \draw[thick] (0,0) arc [start angle=180,end angle=270,radius=1];
+% \draw[thick] (1,0) -- (1,-1);
+% \end{tikzpicture}
+% images: /uploads/diagrams/b3c4b78c9a371abbd119d66313a0c5df.png
+% Kunci: 40
+
+% === Soal 17 | Topik: teori-bilangan | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Berapakah nilai dua angka terakhir pada bilangan ke-1000 pada barisan bilangan di bawah ini?
+\[ 12, 15, 18, 21, 24, 27, \dots \]
+% Kunci: 09
+
+% === Soal 18 | Topik: geometri | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Segitiga pada gambar di samping ini memiliki sisi-sisi dengan panjang AB = BD = CD, dan $\angle ADC - \angle BAD = 75^{\circ}$. Tentukan $\angle ADB$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.0]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (2.6,0);
+% \coordinate (C) at (5.766,0);
+% \coordinate (D) at (4.183,2.063);
+% \draw[thick] (A) -- (C) -- (D) -- cycle;
+% \draw[thick] (D) -- (B);
+% \draw (1.3,-0.12) -- (1.3,0.12);
+% \draw (3.297,1.104) -- (3.487,0.958);
+% \draw (4.880,0.958) -- (5.070,1.104);
+% \node[below left] at (A) {A};
+% \node[below] at (B) {B};
+% \node[below right] at (C) {C};
+% \node[above] at (D) {D};
+% \end{tikzpicture}
+% images: /uploads/diagrams/2939cab6eed7c3a29bbe6f2cb5611652.png
+% Kunci: $52,5^{\circ}$
+
+% === Soal 19 | Topik: teori-bilangan | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Data penduduk suatu desa adalah:
+\begin{itemize}
+\item[a.] Sebanyak 70\% penduduk berusia di bawah 50 tahun
+\item[b.] Sebanyak 45\% penduduk berusia di atas 40 tahun
+\end{itemize}
+Desa tersebut berpenduduk 1200 orang. Berapakah penduduk desa tersebut yang berusia mulai dari 40 sampai dengan 50 tahun?
+% Kunci: 180
+
+% === Soal 20 | Topik: lainnya | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Jumlah dari semua angka bilangan bulat yang ditulis dari 11 sampai dengan 15 adalah $1 + 1 + 1 + 1 + 2 + 1 + 3 + 1 + 4 + 1 + 5 = 20$. Berapakah jumlah semua angka bilangan bulat yang ditulis dari 1 sampai dengan 220?
+% Kunci: 2044
+
+% === Soal 21 | Topik: lainnya | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Bilangan 3461 mempunyai sifat jumlah dua angka pertama sama dengan jumlah dua angka terakhir. Berapa banyak bilangan di antara 1000 sampai 2000 yang mempunyai sifat seperti itu?
+% Kunci: 63
+
+% === Soal 22 | Topik: kombinatorika | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Ada lima koin yang dimiliki Joko yaitu: A, B, C, D, dan E.. Ia juga memiliki sebuah kaleng berwarna merah dan sebuah kaleng berwarna biru. Dengan berapa cara berbeda koin-koin itu dapat dimasukkan kedalam kedua kaleng, dengan syarat paling sedikit ada sebuah koin di setiap kaleng?
+% Kunci: 30
+
+% === Soal 23 | Topik: geometri | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Dua lingkaran dengan jari-jari sama saling berpotongan dan menyinggung sisi-sisi persegipanjang seperti terlihat pada gambar di bawah ini. Panjang persegipanjang adalah 10 cm, sedangkan jarak antara kedua pusat lingkaran sama dengan $\frac{2}{3}$ lebar persegipanjang. Berapakah jari-jari lingkaran tersebut?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.6]
+% \draw[thick] (0,0) rectangle (10,6);
+% \draw[thick] (3,3) circle (3);
+% \draw[thick] (7,3) circle (3);
+% \fill (3,3) circle (0.12);
+% \fill (7,3) circle (0.12);
+% \end{tikzpicture}
+% images: /uploads/diagrams/1f1f57ae89a59955d52bb7524415cfd5.png
+% Kunci: 3 cm
+
+% === Soal 24 | Topik: lainnya | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+In a particular month some time ago, three dates of even numbers fell on Thursdays. On which day of the week did the fifteenth day of the month fall?
+% Kunci: Wednesday (Rabu)
+
+% === Soal 25 | Topik: geometri | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+ABCD adalah sebuah persegi dengan sisi 1 satuan panjang. Titik F adalah titik tengah AB. Berapakah luas daerah segiempat EFGO?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=2.6]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (1,0);
+% \coordinate (C) at (1,1);
+% \coordinate (D) at (0,1);
+% \coordinate (F) at (0.5,0);
+% \coordinate (O) at (0.5,0.5);
+% \coordinate (E) at (0.333,0.333);
+% \coordinate (G) at (0.667,0.333);
+% \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw[thick] (A) -- (C);
+% \draw[thick] (D) -- (B);
+% \draw[thick] (D) -- (F);
+% \draw[thick] (C) -- (F);
+% \node[below left] at (A) {A};
+% \node[below] at (F) {F};
+% \node[below right] at (B) {B};
+% \node[above left] at (D) {D};
+% \node[above right] at (C) {C};
+% \node[left] at (E) {E};
+% \node[right] at (G) {G};
+% \node[above right] at (O) {O};
+% \end{tikzpicture}
+% images: /uploads/diagrams/f01be822213fcc9d8f9817fe3f23013d.png
+% Kunci: $\frac{1}{12}$
+
+% === Soal 26 | Topik: lainnya | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Gina memiliki sejumlah buku dengan warna yang berbeda-beda. Seperempat dari jumlah bukunya berwarna merah dan sepertiganya berwarna biru. Jika 25 buah buku sisanya tidak berwarna merah atau biru, berapa banyak buku yang dimiliki Gina seluruhnya?
+% Kunci: 60
+
+% === Soal 27 | Topik: geometri | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+The measure of angle CED = $50^{\circ}$. What is the measure of angle ABC?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (E) at (0,0);
+% \coordinate (D) at (3,0);
+% \coordinate (C) at (1.928,2.298);
+% \coordinate (B) at (1.252,3.748);
+% \coordinate (A) at (2.956,3.524);
+% \draw[thick] (B) -- (D) -- (E) -- (A);
+% \draw (1.481,2.972) -- (1.699,3.074);
+% \draw (2.534,2.834) -- (2.350,2.988);
+% \draw (1.017,1.026) -- (0.833,1.180);
+% \draw (1.095,1.118) -- (0.911,1.272);
+% \draw (1.44,-0.12) -- (1.44,0.12);
+% \draw (1.56,-0.12) -- (1.56,0.12);
+% \node[above left] at (B) {B};
+% \node[right] at (A) {A};
+% \node[left] at (C) {C};
+% \node[below left] at (E) {E};
+% \node[below right] at (D) {D};
+% \end{tikzpicture}
+% images: /uploads/diagrams/d0b8b82e0f6221efd1258242cb8e7387.png
+% Kunci: $65^{\circ}$
+
+% === Soal 28 | Topik: lainnya | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Ani bermaksud membuat peta baru dengan skala 1 : 500.000 dari peta berikut. Jarak antara dua titik di peta pada gambar di samping ini adalah $2,45cm$. Berapa centimeter jarak antara kedua titik pada peta Ani?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+% \draw (0,0) rectangle (3.6,5);
+% \draw[thick] (1.2,4.8) .. controls (0.7,3.8) and (1.5,3) .. (1,2.2) .. controls (0.7,1.6) and (1.3,1.2) .. (1.1,0.9);
+% \draw[thick] (2,4.8) .. controls (1.4,4) and (2.2,3.3) .. (1.6,2.6) .. controls (1.2,2) and (1.8,1.3) .. (1.6,0.8);
+% \draw[thick] (2.5,4.3) .. controls (3.2,3.5) and (2.4,2.5) .. (3,1.9) .. controls (3.3,1.4) and (2.8,1.1) .. (3,0.8);
+% \draw[thick] (0.3,3.8) .. controls (0.9,3.3) and (0.4,2.4) .. (0.9,1.9);
+% \draw[thick] (0.3,1.8) .. controls (1.4,1.7) and (2.4,1.8) .. (3.3,1.5);
+% \draw[thick] (1.2,2.1) .. controls (1.8,2.4) and (2.3,2.6) .. (3.3,2.8);
+% \fill (1.05,1.78) circle (0.1);
+% \fill (2.75,2.62) circle (0.1);
+% \node at (1.8,0.35) {\small 1cm = 9km};
+% \end{tikzpicture}
+% images: /uploads/diagrams/3de511e569f05f1a51dad8f174e58cb6.png
+% Kunci: 4,41 cm
+
+% === Soal 29 | Topik: geometri | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Pada gambar di bawah ini P merupakan titik tengah AB, O titik tengah CP dan luas $\triangle ABC = 8,4cm^2$, tentukan luas $\triangle AOP$?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9]
+% \coordinate (A) at (0,0);
+% \coordinate (P) at (2,0);
+% \coordinate (B) at (4,0);
+% \coordinate (C) at (-1.2,4.1);
+% \coordinate (O) at (0.4,2.05);
+% \draw[thick] (A) -- (B) -- (C) -- cycle;
+% \draw[thick] (C) -- (P);
+% \draw[thick] (A) -- (O);
+% \node[below] at (A) {A};
+% \node[below] at (P) {P};
+% \node[below] at (B) {B};
+% \node[above] at (C) {C};
+% \node[above right] at (O) {O};
+% \end{tikzpicture}
+% images: /uploads/diagrams/f106b8e18fc7728dc490b40773721a73.png
+% Kunci: 2,1 cm$^2$
+
+% === Soal 30 | Topik: lainnya | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+A swimming pool full of water can be emptied with pump A in 50 minutes. It can be emptied with pump B in 30 minutes. How much time is needed to empty the pool if we use pump A and pump B together?
+% Kunci: 18,75 menit
+
+% === Soal 31 | Topik: geometri | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Pada gambar di bawah ini, ABCD berbentuk jajargenjang dengan luas 24 cm$^2$. EFBA dan FGHB berbentuk persegipanjang. Luas segitiga BHC = 30 cm$^2$, AB = 8 cm dan EA = 5 cm.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.22]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (8,0);
+% \coordinate (C) at (12,3);
+% \coordinate (D) at (4,3);
+% \coordinate (H) at (28,0);
+% \coordinate (E) at (0,-5);
+% \coordinate (F) at (8,-5);
+% \coordinate (G) at (28,-5);
+% \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw[thick] (A) -- (E) -- (G) -- (H) -- (B);
+% \draw[thick] (B) -- (F);
+% \draw[thick] (C) -- (H);
+% \node[left] at (A) {A};
+% \node[above left] at (B) {B};
+% \node[above] at (C) {C};
+% \node[above] at (D) {D};
+% \node[right] at (H) {H};
+% \node[below] at (E) {E};
+% \node[below] at (F) {F};
+% \node[below] at (G) {G};
+% \node[below] at (4,0) {8};
+% \node[left] at (0,-2.5) {5};
+% \end{tikzpicture}
+
+Berapa luas persegipanjang EGHA.
+% images: /uploads/diagrams/e7f25df53d66b255b7efeb70825380c3.png
+% Kunci: 140 cm$^2$
+
+% === Soal 32 | Topik: lainnya | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Rata-rata dari 100 data adalah 200. Data pertama ditambah 1, data ke dua ditambah 2, data ke tiga ditambah 3, data keempat ditambah 4,dan seterusnya hingga data terakhir ditambah 100. Berapa rata-rata data yang baru?
+% Kunci: 250,5
+
+% === Soal 33 | Topik: lainnya | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Ayah ingin membelikan bunga untuk ibu. Jika ayah membeli 26 tangkai mawar uangnya kurang Rp3.000,00 namun jika hanya membeli 16 tangkai mawar, uang ayah akan bersisa Rp2.000,00. Berapa uang ayah?
+% Kunci: Rp10.000,00
+
+% === Soal 34 | Topik: kombinatorika | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Empat tim, yaitu A, B, C, dan D telah lolos sampai babak semi final pada suatu turnamen sepakbola. Tiga pengamat masing-masing membuat 3 prediksi (dugaan) tim mana yang akan memperoleh medali emas, medali perak, dan medali perunggu.
+\begin{itemize}
+\item[a.] Pengamat 1 memprediksi medali emas untuk A, perak untuk B, dan perunggu untuk C.
+\item[b.] Pengamat 2 memprediksi medali emas untuk B, perak untuk C, dan perunggu untuk D.
+\item[c.] Pengamat 3 memprediksi medali emas untuk C, perak untuk A, dan perunggu untuk D.
+\end{itemize}
+Ternyata, hanya ada satu prediksi masing-masing pengamat yang tepat. Tentukan tim-tim yang memperoleh emas, perak, dan perunggu pada turnamen tersebut.
+% Kunci: emas B, perak A, perunggu C
+
+% === Soal 35 | Topik: geometri | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Perhatikan gambar di bawah ini. Jika sudut AGD = $120^{\circ}$ dan sudut BHE = $100^{\circ}$, berapakah jumlah ukuran sudut GAB + ABH + GDE + DEH.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+% \coordinate (D) at (0,4);
+% \coordinate (E) at (8,4);
+% \coordinate (A) at (1,0);
+% \coordinate (B) at (7,0);
+% \coordinate (C) at (4,3);
+% \coordinate (F) at (4,1.2);
+% \coordinate (G) at (2.94,1.94);
+% \coordinate (H) at (5.06,1.94);
+% \draw[thick] (D) -- (E);
+% \draw[thick] (A) -- (B);
+% \draw[thick] (D) -- (F);
+% \draw[thick] (E) -- (F);
+% \draw[thick] (A) -- (C);
+% \draw[thick] (B) -- (C);
+% \node[above left] at (D) {D};
+% \node[above right] at (E) {E};
+% \node[below left] at (A) {A};
+% \node[below right] at (B) {B};
+% \node[above] at (C) {C};
+% \node[below] at (F) {F};
+% \node[left] at (G) {G};
+% \node[right] at (H) {H};
+% \end{tikzpicture}
+% images: /uploads/diagrams/a7dcdbefcba797a04b640e825ba52392.png
+% Kunci: $220^{\circ}$
+
+% === Soal 36 | Topik: lainnya | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+The numbers of students in Class A and Class B are in the ratio of 1 : 2. In an exam, the ratio of the average score of students in Class A to the average score of students in Class B is 8 : 9. If the average score of students in Class A is 72, what is the average score of all students in the two classes?
+% Kunci: 78
+
+% === Soal 37 | Topik: lainnya | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Seorang kuli harus memindahkan 169 kg beras menggunakan bakul besar atau bakul kecil. Dengan bakul besar ia dapat membawa 25 kg beras dan perlu waktu 14 menit untuk setiap satu kali pengangkutan. Dengan bakul kecil ia dapat membawa 9 kg beras dan perlu waktu 5 menit untuk setiap satu kali pengangkutan. Bagaimanakah cara kuli mengangkut beras agar dapat menyelesaikannya secepat mungkin.
+% Kunci: 1 kali bakul besar dan 16 kali bakul kecil (94 menit)
+
+% === Soal 38 | Topik: geometri | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Diketahui AD = DE = DC = 4. Luas $\triangle ABF = \frac{1}{4}\triangle ACE$. Berapakah panjang BF?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+% \coordinate (E) at (0,0);
+% \coordinate (D) at (4,0);
+% \coordinate (C) at (8,0);
+% \coordinate (A) at (4,5);
+% \coordinate (F) at (2,2.5);
+% \coordinate (B) at (6,2.5);
+% \draw[thick] (E) -- (C) -- (A) -- cycle;
+% \draw[thick] (A) -- (D);
+% \draw[thick] (F) -- (B);
+% \draw (4,2.5) -- (4.35,2.5) -- (4.35,2.85);
+% \draw (4,0) -- (4.35,0) -- (4.35,0.35);
+% \node[below left] at (E) {E};
+% \node[below] at (D) {D};
+% \node[below right] at (C) {C};
+% \node[above] at (A) {A};
+% \node[left] at (F) {F};
+% \node[right] at (B) {B};
+% \end{tikzpicture}
+% images: /uploads/diagrams/fba1e18b6cc5d9c74bb762c30217ae04.png
+% Kunci: 4
+
+% === Soal 39 | Topik: kombinatorika | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Dengan menggunakan tepat 8 kubus satuan dapat dibuat 3 buah balok berbeda yaitu balok berukuran: (i) $1\times1\times8$, (ii) $1\times2\times4$, dan (iii) $2\times2\times2$.
+Pertanyaan:
+\begin{itemize}
+\item[a.] Tentukan banyaknya balok berbeda ukuran yang dapat dibentuk dengan tepat menggunakan 12 buah kubus satuan.
+\item[b.] Tentukan banyaknya balok berbeda ukuran yang dapat dibentuk dengan tepat menggunakan 24 buah kubus satuan.
+\item[c.] Tentukan banyaknya balok berbeda ukuran yang dapat dibentuk dengan tepat menggunakan 96 buah kubus satuan.
+\end{itemize}
+% Kunci: (a) 4; (b) 6; (c) 12
+
+% === Soal 40 | Topik: kombinatorika | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Gambar-1 memperlihatkan dua buah lingkaran yang tidak berimpit yang dapat berpotongan maksimum di dua titik. Jika lingkarannya ada tiga buah, maka maksimum banyaknya titik potong ada 6 buah (Gambar-2).
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+% \draw[thick] (0,0) circle (1);
+% \draw[thick] (1.2,0) circle (1);
+% \node[below] at (0.6,-1.4) {\small Gambar-1};
+% \end{tikzpicture}
+
+\qquad
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+% \draw[thick] (0,0.6) circle (1);
+% \draw[thick] (1.2,0.6) circle (1);
+% \draw[thick] (0.6,-0.4) circle (1);
+% \node[below] at (0.6,-1.8) {\small Gambar-2};
+% \end{tikzpicture}
+
+Pertanyaan:
+\begin{itemize}
+\item[a.] Jika lingkarannya ada 4 buah, berapa maksimum banyaknya titik potong?
+\item[b.] Jika lingkarannya ada 5 buah, berapa maksimum banyaknya titik potong?
+\item[c.] Jika lingkarannya ada 10 buah, berapa maksimum banyaknya titik potong?
+\end{itemize}
+% images: /uploads/diagrams/7fceaccc486b1625ec3ca3a2182e71f6.png
+% images: /uploads/diagrams/1dfffa6fd34c5bfca15d5fba00d25984.png
+% Kunci: (a) 12; (b) 20; (c) 90
+
+% === Soal 41 | Topik: kombinatorika | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Panjang ruas garis AB pada gambar di bawah ini adalah 10 satuan.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.45]
+% \draw (0,0) grid (10,10);
+% \draw[thick] (2,9) -- (8,1);
+% \node[left] at (0,10) {C};
+% \node at (1.5,9.5) {A};
+% \node at (8.5,0.5) {B};
+% \end{tikzpicture}
+
+Pertanyaan:
+\begin{itemize}
+\item[a.] Ada berapa banyak ruas garis yang panjangnya lebih dari atau sama dengan 10 satuan dengan salah satu titik ujungnya di C dan titik ujung yang lain di titik sudut persegi satuan?
+\item[b.] Ada berapa banyak segitiga yang panjang setiap sisinya lebih dari atau sama dengan 10 satuan dengan salah satu titik ujungnya di C dan dua titik sudut yang lain di titik-titik sudut persegi satuan?
+\end{itemize}
+% images: /uploads/diagrams/565c7856a853485d564b4f8f1822f3f8.png
+% Kunci: (a) 35; (b) 37
+
+% === Soal 42 | Topik: kombinatorika | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Perhatikan rute koin P pada papan berpetak $8\times8$ seperti pada gambar di bawah ini. Tanpa ada lintasan yang berpotongan, dengan empat kali pergeseran secara vertikal horizontal, ataupun diagonal; koin P melewati 23 titik.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.5]
+% \draw (0,0) grid (8,8);
+% \draw[dashed,->] (5.5,5.5) -- (7.5,7.5);
+% \draw[dashed,->] (7.5,7.5) -- (7.5,0.5);
+% \draw[dashed,->] (7.5,0.5) -- (0.5,7.5);
+% \draw[dashed,->] (0.5,7.5) -- (0.5,0.5);
+% \node[draw,circle,fill=white] at (5.5,5.5) {P};
+% \draw[dotted,thick,fill=white] (0.5,7.5) circle (0.4);
+% \draw[dotted,thick,fill=white] (7.5,7.5) circle (0.4);
+% \draw[dotted,thick,fill=white] (0.5,0.5) circle (0.4);
+% \draw[dotted,thick,fill=white] (7.5,0.5) circle (0.4);
+% \end{tikzpicture}
+
+Pertanyaan:
+\begin{itemize}
+\item[a.] Dengan lima kali pergeseran, paling banyak berapa petak yang terlewati oleh koin P? Gambarkan rutenya.
+\item[b.] Dengan 10 kali pergeseran, paling banyak berapa petak yang terlewati oleh koin P? Gambarkan rutenya.
+\item[c.] Jika koin P melewati 63 petak, paling sedikit berapa pergeseran yang dibutuhkan oleh koin P? Gambarkan rutenya.
+\end{itemize}
+% images: /uploads/diagrams/8a1f0eb1eaafa8ec993666ce0a5df389.png
+% Kunci: (a) at most 36 (konstruksi terbuka); (b) at most 64 (konstruksi terbuka); (c) at least 9 (konstruksi terbuka)
+
+% === Soal 43 | Topik: kombinatorika | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Bilangan-bilangan asli 1 sampai N akan dibagi ke dalam dua kelompok. Jumlah semua bilangan dalam kelompok pertama akan sama dengan jumlah semua bilangan dalam kelompok kedua. Sebagai contoh:
+\begin{itemize}
+\item[i.] Untuk N=3, bilangan-bilangan 1 dan 2 akan berada dalam kelompok pertama, sedangkan bilangan 3 berada dalam kelompok kedua. Jumlah bilangan pada masing-masing kelompok adalah 3.
+\item[ii.] Untuk N=4, kelompok pertama terdiri dari bilangan-bilangan 1 dan 4, sedangkan bilangan-bilangan 2 dan 3 berada dalam kelompok kedua. Jumlah bilangan pada masing-masing kelompok adalah 5.
+\end{itemize}
+Pertanyaan:
+\begin{itemize}
+\item[a.] Coba lakukan pengelompokan untuk N=5? Apa kesimpulanmu?
+\item[b.] Untuk N manakah, sesudah N = 5, pengelompokan dapat dilakukan? Ada berapa cara pengelompokan yang dapat dilakukan?
+\item[c.] Tuliskan sebanyak mungkin pengelompokan serupa untuk N=11.
+\end{itemize}
+% Kunci: (a) tidak dapat (jumlah 15 ganjil); (b) N kelipatan 4 atau 1 kurangnya (N=7: 4 cara); (c) 35 cara untuk N=11
+
+% === Soal 44 | Topik: teori-bilangan | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Seratus koin semuanya menunjukkan sisi gambar diletakkan di atas tabel bilangan asli dari 1 sampai 100. Anda diminta untuk membalikkan koin dengan urutan sebagai berikut:
+\begin{itemize}
+\item[i.] Langkah pertama membalik semua koin di atas petak bernomor kelipatan 2.
+\item[ii.] Langkah kedua membalik semua koin di atas petak bernomor kelipatan 3
+\item[iii.] Dengan cara serupa membalik semua koin di atas petak bernomor kelipatan 4 kemudian diulangi untuk kelipatan 5 dan seterusnya.
+\end{itemize}
+Pertanyaan:
+\begin{itemize}
+\item[a.] Berapa banyak koin yang menunjukkan sisi gambar sesudah langkah ke-4?
+\item[b.] Berapa banyak koin yang menunjukkan sisi gambar sesudah langkah ke-7?
+\item[c.] Berapa banyak koin yang menunjukkan sisi gambar sesudah langkah ke-29?
+\end{itemize}
+% Kunci: (a) 52; (b) 46; (c) 53

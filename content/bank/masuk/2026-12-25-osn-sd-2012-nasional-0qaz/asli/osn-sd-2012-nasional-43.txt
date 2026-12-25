@@ -1,0 +1,12 @@
+% === Soal 43 | Topik: kombinatorika | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Diberikan grid ukuran $7 \times 7$ titik. Letakkan sebanyak mungkin titik dengan syarat tidak ada persegi maupun persegi panjang pada grid tersebut yang keempat titik sudutnya berada pada titik-titik yang kamu buat. Sebagai contoh, kita tidak boleh menempatkan titik seperti pada gambar di bawah karena akan ada persegi panjang dengan keempat sudutnya berada pada titik-titik yang kita buat.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.6]
+%         \draw (0,0) grid (6,6);
+%         \foreach \p in {(2,6),(5,6),(5,5),(6,4),(2,3),(5,3),(1,1),(4,1)} \fill \p circle (0.12);
+%         \draw[very thick] (5,6) -- (5,3) -- (2,3);
+%         \draw[very thick,red] (2,3) -- (2,6) -- (5,6);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/74ec3164df2c3dfa28f69b154207390e.png
+% Kunci: 21 (untuk persegi panjang searah grid)

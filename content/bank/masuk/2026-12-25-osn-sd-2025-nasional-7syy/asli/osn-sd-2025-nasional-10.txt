@@ -1,0 +1,30 @@
+% === Soal 10 | Topik: kombinatorika | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Pak Kartono tinggal di kota $A$ akan berkunjung ke semua kota dan kembali ke $A$ seperti gambar berikut.
+
+% \begin{tikzpicture}[scale=0.85, >=stealth]
+%         \node[circle,draw,fill=blue!60,inner sep=1.5pt,label=left:$A$] (A) at (0,2) {};
+%         \node[circle,draw,fill=blue!60,inner sep=1.5pt,label=above:$B$] (B) at (1.5,2.8) {};
+%         \node[circle,draw,fill=blue!60,inner sep=1.5pt,label=above:$C$] (C) at (4,3.5) {};
+%         \node[circle,draw,fill=blue!60,inner sep=1.5pt,label=right:$D$] (D) at (6,1.5) {};
+%         \node[circle,draw,fill=blue!60,inner sep=1.5pt,label=below:$E$] (E) at (4.5,-0.5) {};
+%         \node[circle,draw,fill=blue!60,inner sep=1.5pt,label=below:$G$] (G) at (2,-0.8) {};
+%         \node[circle,draw,fill=blue!60,inner sep=1.5pt,label=left:$H$] (H) at (0.3,0.5) {};
+%         \node[circle,draw,fill=red!70,inner sep=1.5pt,label=below:$F$] (F) at (2.6,1.2) {};
+%         \draw[red] (A) -- node[above, font=\scriptsize] {2 km} (B);
+%         \draw[red] (A) -- node[left, font=\scriptsize] {2 km} (H);
+%         \draw[red] (B) -- node[above, font=\scriptsize] {3 km} (C);
+%         \draw[red] (B) -- node[left, font=\scriptsize] {5 km} (F);
+%         \draw[red] (C) -- node[above, font=\scriptsize] {2 km} (F);
+%         \draw[red] (C) -- node[right, font=\scriptsize] {2 km} (D);
+%         \draw[red] (F) -- node[above, font=\scriptsize] {4 km} (D);
+%         \draw[red] (F) -- node[right, font=\scriptsize] {3 km} (E);
+%         \draw[red] (F) -- node[left, font=\scriptsize] {2 km} (G);
+%         \draw[red] (F) -- node[above, font=\scriptsize] {3 km} (H);
+%         \draw[red] (H) -- node[below, font=\scriptsize] {3 km} (G);
+%         \draw[red] (G) -- node[below, font=\scriptsize] {4 km} (E);
+%         \draw[red] (D) -- node[right, font=\scriptsize] {8 km} (E);
+%     \end{tikzpicture}
+
+Jarak minimum yang dilewati Pak Kartono adalah $\dots$ km.
+% images: /uploads/diagrams/65c956deee9a2fe7ba0f2612399776da.png
+% Kunci: 23

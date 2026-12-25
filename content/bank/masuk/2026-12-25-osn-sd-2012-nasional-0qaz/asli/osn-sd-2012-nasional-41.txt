@@ -1,0 +1,25 @@
+% === Soal 41 | Topik: kombinatorika | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Diberikan sepotong kertas dengan panjang 20 cm. Kertas tersebut akan diberi beberapa tanda agar setelah ada tanda-tanda tersebut kita bisa mendapatkan segmen-segmen dengan jarak tertentu. Sebagai contoh, pada kertas kita beri dua tanda di jarak 2 dan 19, seperti terlihat pada gambar di bawah ini.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.4]
+%         \draw (0,0) -- (20,0);
+%         \foreach \x in {2,19} {
+%             \draw (\x,0) -- (\x,0.6);
+%         }
+%         \node[below] at (2,-0.2) {2};
+%         \node[below] at (19,-0.2) {19};
+%     \end{tikzpicture}
+
+Pada kertas sekarang kita dapatkan segmen dengan panjang:
+\begin{itemize}
+    \item 1 cm (dari 19 ke ujung kanan)
+    \item 2 cm (dari ujung kiri ke 2)
+    \item 17 cm (dari 2 ke 19)
+    \item 18 cm (dari 2 ke 20)
+    \item 19 cm (dari ujung kiri ke 19)
+    \item 20 cm (ujung kiri ke ujung kanan)
+\end{itemize}
+Buat sesedikit mungkin tanda pada kertas tetapi dengan tanda-tanda tersebut kita bisa mendapatkan segmen-segmen dengan jarak 1 cm, 2 cm, $\dots$, 20 cm.
+% images: /uploads/diagrams/6a36b90fa4d6b60ae9f9a59051e04381.png
+% Kunci: 8 tanda; contoh: 0, 1, 2, 3, 4, 10, 15, 20

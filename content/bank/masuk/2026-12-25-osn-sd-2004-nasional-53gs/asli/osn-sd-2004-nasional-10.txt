@@ -1,0 +1,18 @@
+% === Soal 10 | Topik: geometri | Sumber: OSN SD 2004 | Tipe: fillinblank ===
+Berapa banyak kubus satuan yang masih diperlukan untuk memenuhi kotak pada gambar berikut ini?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.45,x={(1cm,-0.5cm)},y={(-1cm,-0.5cm)},z={(0cm,1cm)}]
+% \draw (0,5,4) -- (0,0,4) -- (6,0,4) -- (6,5,4) -- cycle;
+% \draw (0,5,0) -- (0,5,4);
+% \draw (6,0,0) -- (6,0,4);
+% \draw (6,5,0) -- (6,5,4);
+% \draw (0,5,0) -- (6,5,0) -- (6,0,0);
+% \foreach \u/\v/\w in {0/0/0,0/0/1,0/1/0,1/0/0,0/0/2,0/1/1,0/2/0,1/0/1,1/1/0,2/0/0,0/0/3,0/1/2,0/2/1,0/3/0,1/2/0,2/1/0,3/0/0,0/4/0,1/3/0,2/2/0,4/0/0,5/0/0} {
+%     \draw[thick,fill=white] (\u,\v,\w+1) -- (\u+1,\v,\w+1) -- (\u+1,\v+1,\w+1) -- (\u,\v+1,\w+1) -- cycle;
+%     \draw[thick,fill=gray!40] (\u,\v+1,\w) -- (\u+1,\v+1,\w) -- (\u+1,\v+1,\w+1) -- (\u,\v+1,\w+1) -- cycle;
+%     \draw[thick,fill=gray!40] (\u+1,\v,\w) -- (\u+1,\v+1,\w) -- (\u+1,\v+1,\w+1) -- (\u+1,\v,\w+1) -- cycle;
+% }
+% \end{tikzpicture}
+% images: /uploads/diagrams/6c7536885239671eca2287f3296ca2ef.png
+% Kunci: 54

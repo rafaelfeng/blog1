@@ -1,0 +1,96 @@
+% ---
+% id: osn-sd-2007-nasional-40
+% status: tinjau
+% sumber:
+%   label: OSN SD 2007 Nasional/40
+%   kompetisi: OSN SD
+%   tahun: 2007
+%   jenjang: SD
+%   babak: Nasional
+%   nomor: '40'
+%   negara: Indonesia
+%   bidang: ko
+%   atribusi: OSN SD 2007
+%   asal: masuk/2026-12-25-osn-sd-2007-nasional-ta71/Soal_OSN_Matematika_SD_2007.txt
+%   ditambahkan: '2026-12-25'
+% jawaban: (a) G, (b) D, (c) C
+% asli: content/bank/masuk/2026-12-25-osn-sd-2007-nasional-ta71/asli/osn-sd-2007-nasional-40.txt
+% ---
+\begin{problem}
+Diberikan papan berpetak berbentuk persegipanjang yang berukuran $6 \times 7$ cm$^2$ seperti gambar di bawah. Bila bola dilepas dari titik B menuju titik 5 maka akan memantul-mantul dan akan kembali ke sisi AG di titik D.
+
+Pantulan membentuk sudut $90^\circ$ bila mengenai tepi dan kembali berbalik jika mengenai pojok.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55, thick]
+\draw (0,0) grid (7,6);
+\foreach \x in {1,...,7} { \fill (\x,6) circle (2.5pt); \node[above] at (\x,6) {\x}; }
+\foreach \y/\n in {0/A,1/B,2/C,3/D,4/E,5/F,6/G} { \fill (0,\y) circle (2.5pt); \node[left] at (0,\y) {\n}; }
+\draw[->,>=stealth] (0,1) -- (5,6);
+\draw[->,>=stealth] (5,6) -- (7,4);
+\draw[->,>=stealth] (7,4) -- (3,0);
+\draw[->,>=stealth] (3,0) -- (0,3);
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+\item[a).] Bila disediakan papan berukuran $6 \times 25$ cm$^2$ seperti gambar di bawah, maka bola yang dilepas dari titik E menuju titik 2 akan memantul-mantul dan akan kembali ke sisi AG di titik \dots
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.32, thick]
+\draw (0,0) grid (25,6);
+\foreach \x in {1,...,25} { \fill (\x,6) circle (4pt); \node[above] at (\x,6) {\tiny \x}; }
+\foreach \y/\n in {0/A,1/B,2/C,3/D,4/E,5/F,6/G} { \fill (0,\y) circle (4pt); \node[left] at (0,\y) {\tiny \n}; }
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+\item[b)] Bila disediakan papan berukuran $6 \times 60$ cm$^2$ seperti gambar di bawah, maka bola yang dilepas dari titik D menuju titik 3 akan memantul-mantul dan akan kembali ke sisi AG di titik \dots
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.32, thick]
+\draw (0,0) grid (12,6);
+\foreach \x in {1,...,12} { \fill (\x,6) circle (4pt); \node[above] at (\x,6) {\tiny \x}; }
+\foreach \y/\n in {0/A,1/B,2/C,3/D,4/E,5/F,6/G} { \fill (0,\y) circle (4pt); \node[left] at (0,\y) {\tiny \n}; }
+\draw (12,0) -- (12.8,0);
+\draw (12,6) -- (12.8,6);
+\draw[dashdotted] (12.8,7) -- (14.2,-1);
+\draw[dashdotted] (13.8,7) -- (15.2,-1);
+\draw (14.2,0) -- (15,0);
+\draw (14.2,6) -- (15,6);
+\begin{scope}[shift={(15,0)}]
+\draw (0,0) grid (10,6);
+\foreach \x in {1,...,10} { \pgfmathtruncatemacro{\n}{\x+50} \fill (\x,6) circle (4pt); \node[above] at (\x,6) {\tiny \n}; }
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+\item[c)] Bila disediakan papan berbentuk U dengan ukuran seperti gambar di bawah, bola yang dilepas dari C menuju titik 4 akan memantul-mantul dan akan kembali ke sisi AG di titik \dots
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.3, thick]
+\draw (0,12) grid (5,18);
+\draw (7,12) grid (19,18);
+\draw (0,0) grid (5,6);
+\draw (7,0) grid (19,6);
+\draw (13,6) grid (19,12);
+\foreach \y in {0,6,12,18} \draw (5,\y) -- (7,\y);
+\draw[dashdotted] (5,19) -- (6,11);
+\draw[dashdotted] (6,19) -- (7,11);
+\draw[dashdotted] (5,7) -- (6,-1);
+\draw[dashdotted] (6,7) -- (7,-1);
+\foreach \x in {1,...,4} { \fill (\x,18) circle (5pt); \node[above] at (\x,18) {\tiny \x}; }
+\foreach \x in {8,...,19} { \pgfmathtruncatemacro{\n}{\x+41} \fill (\x,18) circle (5pt); \node[above] at (\x,18) {\tiny \n}; }
+\foreach \y/\n in {18/S,17/R,16/Q,15/P,14/O,13/N,12/M,6/G,5/F,4/E,3/D,2/C,1/B,0/A} { \fill (0,\y) circle (5pt); \node[left] at (0,\y) {\tiny \n}; }
+\foreach \y/\n in {11/L,10/K,9/J,8/I,7/H} { \fill (13,\y) circle (5pt); \node[left] at (13,\y) {\tiny \n}; }
+\draw[<->] (0,20.2) -- (19,20.2) node[midway,above] {\small 60 cm};
+\draw[<->] (-2.4,12) -- (-2.4,18) node[midway,left] {\small 6 cm};
+\draw[<->] (-2.4,0) -- (-2.4,6) node[midway,left] {\small 6 cm};
+\draw[<->] (20.5,0) -- (20.5,18) node[midway,right] {\small 18 cm};
+\end{tikzpicture}
+\end{center}
+\end{problem}

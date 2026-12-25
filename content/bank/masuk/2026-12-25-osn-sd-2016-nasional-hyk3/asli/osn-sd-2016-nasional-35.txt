@@ -1,0 +1,32 @@
+% === Soal 35 | Topik: lainnya | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Gambar di bawah ini merupakan persegi ABCD. Jika AP : PQ : QR : RB = 1 : 2 : 3 : 4 maka tentukan perbandingan luas daerah I : II : III : IV.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.6]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (10,0);
+%         \coordinate (C) at (10,10);
+%         \coordinate (D) at (0,10);
+%         \coordinate (P) at (1,0);
+%         \coordinate (Q) at (3,0);
+%         \coordinate (R) at (6,0);
+%         \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%         \draw (C) -- (A);
+%         \draw (C) -- (P);
+%         \draw (C) -- (Q);
+%         \draw (C) -- (R);
+%         \foreach \p in {A,B,C,D,P,Q,R} \fill[blue!70!black] (\p) circle (0.07);
+%         \node[below left] at (A) {A};
+%         \node[below] at (P) {P};
+%         \node[below] at (Q) {Q};
+%         \node[below] at (R) {R};
+%         \node[below right] at (B) {B};
+%         \node[above right] at (C) {C};
+%         \node[above left] at (D) {D};
+%         \node at (0.9,0.5) {I};
+%         \node at (2.3,0.5) {II};
+%         \node at (4.6,0.5) {III};
+%         \node at (7.9,0.5) {IV};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/af931e72acc18a9b446f6ee17c714e70.png
+% Kunci: 1:2:3:4

@@ -1,0 +1,55 @@
+% ---
+% id: osn-sd-2023-nasional-15
+% status: tinjau
+% sumber:
+%   label: OSN SD 2023 Nasional/15
+%   kompetisi: OSN SD
+%   tahun: 2023
+%   jenjang: SD
+%   babak: Nasional
+%   nomor: '15'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN SD 2023
+%   asal: masuk/2026-12-25-osn-sd-2023-nasional-kkvq/Soal_OSN_Matematika_SD_2023.txt
+%   ditambahkan: '2026-12-25'
+% jawaban: 5\sqrt{3}/12
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-25-osn-sd-2023-nasional-kkvq/asli/osn-sd-2023-nasional-15.txt
+% ---
+\begin{problem}
+Ruas garis CD tegak lurus AE dan ruas garis BE tegak lurus AC, jari-jari lingkaran luar dan dalam adalah masing-masing 2 cm dan 1 cm dengan sudut EAC adalah $60^\circ$. Jika DF = BF maka luas $\triangle CEF$ ditambah luas $\triangle BDF$ adalah \dots\ cm$^2$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2, thick]
+\coordinate (A) at (0.000,0.000);
+\coordinate (C) at (1.932,-0.518);
+\coordinate (E) at (1.414,1.414);
+\coordinate (B) at (0.966,-0.259);
+\coordinate (D) at (0.707,0.707);
+\coordinate (F) at (1.115,0.299);
+\draw (A) circle (2);
+\draw (A) circle (1);
+\fill[gray!70] (C) -- (E) -- (F) -- cycle;
+\fill[gray!70] (B) -- (D) -- (F) -- cycle;
+\draw (A) -- (C);
+\draw (A) -- (E);
+\draw (C) -- (D);
+\draw (B) -- (E);
+\draw (C) -- (E);
+\draw (B) -- (D);
+\draw[thin] (B) ++(75:0.18) -- ++(-15:0.18) -- ++(-105:0.18);
+\draw[thin] (D) ++(-45:0.18) -- ++(45:0.18) -- ++(135:0.18);
+\draw[thin] (0.4,-0.107) arc (-15:45:0.414);
+\node at (15:0.62) {\small $60^\circ$};
+\foreach \p in {A,B,C,D,E,F} \fill (\p) circle (0.03);
+\node[left] at (A) {A};
+\node[below] at (B) {B};
+\node[below right] at (C) {C};
+\node[above] at (E) {E};
+\node[above left] at (D) {D};
+\node[right] at (F) {F};
+\end{tikzpicture}
+\end{center}
+\end{problem}

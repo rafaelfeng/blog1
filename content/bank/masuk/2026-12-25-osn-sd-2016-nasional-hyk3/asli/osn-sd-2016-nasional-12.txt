@@ -1,0 +1,18 @@
+% === Soal 12 | Topik: geometri | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Diketahui sebuah kubus dengan panjang rusuk $a$ satuan panjang. Jika kubus itu dilubangi sedemikian rupa dengan lubang berbentuk susunan dua kubus yang panjang rusuknya masing-masing setengah panjang rusuk kubus sebelumnya, maka akan dihasilkan bangun ruang seperti di bawah ini. Hitunglah luas permukaan bangun ruang tersebut.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9]
+%         \draw (0,0) rectangle (4,4);
+%         \draw (4,0) -- (6,1.4) -- (6,5.4);
+%         \filldraw[fill=gray!70] (0,4) -- (4,4) -- (6,5.4) -- (2,5.4) -- cycle;
+%         \filldraw[fill=white] (1.5,4.35) -- (3.5,4.35) -- (4.5,5.05) -- (2.5,5.05) -- cycle;
+%         \fill[gray!70] (1.5,2.35) -- (3.5,2.35) -- (4.5,3.05) -- (2.5,3.05) -- cycle;
+%         \filldraw[fill=white,dashed] (2.25,2.525) -- (3.25,2.525) -- (3.75,2.875) -- (2.75,2.875) -- cycle;
+%         \draw[dashed] (1.5,2.35) -- (3.5,2.35) -- (4.5,3.05) -- (2.5,3.05) -- cycle;
+%         \foreach \p in {(1.5,4.35),(3.5,4.35),(4.5,5.05),(2.5,5.05)} \draw[dashed] \p -- ++(0,-2);
+%         \filldraw[fill=gray!70,dashed] (2.25,1.525) -- (3.25,1.525) -- (3.75,1.875) -- (2.75,1.875) -- cycle;
+%         \foreach \p in {(2.25,2.525),(3.25,2.525),(3.75,2.875),(2.75,2.875)} \draw[dashed] \p -- ++(0,-1);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/543c086bab2d50df7afc39868c780255.png
+% Kunci: 15a^2/2

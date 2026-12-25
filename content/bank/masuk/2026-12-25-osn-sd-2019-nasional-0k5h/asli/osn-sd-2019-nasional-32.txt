@@ -1,0 +1,25 @@
+% === Soal 32 | Topik: geometri | Sumber: OSN SD 2019 | Tipe: fillinblank ===
+Perhatikan gambar segi delapan beraturan berikut. Tentukan besar sudut ACF.
+
+% \begin{tikzpicture}[scale=1.4]
+%         \foreach \i/\lab in {0/A,1/B,2/C,3/D,4/E,5/F,6/G,7/H} {
+%             \pgfmathsetmacro{\ang}{-22.5+\i*45}
+%             \coordinate (\lab) at (\ang:2);
+%         }
+%         \filldraw[fill=gray!20,thick] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- (G) -- (H) -- cycle;
+%         \draw (A) -- (C) -- (F);
+%         \filldraw[fill=green!25] (C) -- ++(-135:0.3) arc (-135:-67.5:0.3) -- cycle;
+%         \foreach \lab in {A,B,C,D,E,F,G,H} {
+%             \fill (\lab) circle (0.05);
+%         }
+%         \node[below right] at (A) {A};
+%         \node[right] at (B) {B};
+%         \node[above] at (C) {C};
+%         \node[above] at (D) {D};
+%         \node[left] at (E) {E};
+%         \node[below left] at (F) {F};
+%         \node[below] at (G) {G};
+%         \node[below] at (H) {H};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/e5140c6dd445c33a1cd545550dbed72c.png
+% Kunci: 67,5

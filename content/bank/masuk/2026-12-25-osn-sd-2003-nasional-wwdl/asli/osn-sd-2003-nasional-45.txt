@@ -1,0 +1,13 @@
+% === Soal 45 | Topik: lainnya | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Grafik disamping menunjukkan hubungan antara jarak dan waktu tempuh ketika Zaenal pergi ke sekolah. Sumbu mendatar menunjukkan waktu dan sumbu tegak menunjukkan jarak. Jelaskan bagaimana dan apa yang terjadi pada saat Zaenal di perjalanan menuju sekolah.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+% \foreach \x in {0,...,5} \draw[very thick] (\x,0) -- (\x,6);
+% \foreach \y in {0,...,6} \draw[very thick] (0,\y) -- (5,\y);
+% \draw (0,0) -- (1,1) -- (2,3) -- (3,3) -- (5,6);
+% \foreach \x/\l in {0/07.00,2/07.10,4/07.20} \node[below] at (\x,0) {\l};
+% \foreach \y/\l in {2/5,4/10,6/15} \node[left] at (0,\y) {\l};
+% \end{tikzpicture}
+% images: /uploads/diagrams/c599f52b36e1ea8cc374bc4cb710ede3.png
+% Kunci: berjalan 07.00--07.10, berhenti 07.10--07.15, lanjut hingga tiba sekitar 07.23

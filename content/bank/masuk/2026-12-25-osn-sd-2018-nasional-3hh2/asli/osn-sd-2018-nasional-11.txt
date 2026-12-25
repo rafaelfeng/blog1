@@ -1,0 +1,16 @@
+% === Soal 11 | Topik: kombinatorika | Sumber: OSN SD 2018 | Tipe: fillinblank ===
+Semua siswa SD Kelas VI di pinggiran kota mempunyai binatang ternak. Gambar di bawah menunjukkan banyaknya seluruh binatang ternak siswa SD tersebut. Ada 8 anak masing-masing mempunyai seekor Kambing dan seekor Sapi, 3 anak masing-masing mempunyai seekor Sapi dan seekor Kuda, 2 anak masing-masing mempunyai seekor Kambing dan seekor Kuda, dan anak lainnya mempunyai seekor binatang ternak.
+
+% \begin{tikzpicture}[scale=0.55]
+%         \foreach \x in {0,...,7} \node[draw,circle,inner sep=1pt,fill=white] at (\x,3) {S};
+%         \foreach \x in {0,...,6} \node[draw,circle,inner sep=1pt,fill=white] at (\x,2) {S};
+%         \foreach \x in {7,8,9} \node[draw,circle,inner sep=1pt,fill=yellow!20] at (\x,2) {K};
+%         \foreach \x in {0,...,6} \node[draw,circle,inner sep=1pt,fill=yellow!20] at (\x,1) {K};
+%         \foreach \x in {7,8.3,9.6} \node[draw,circle,inner sep=1pt,fill=brown!30] at (\x,1) {H};
+%         \foreach \x in {0.5,1.8,3.1,4.4,5.7} \node[draw,circle,inner sep=1pt,fill=brown!30] at (\x,0) {H};
+%         \node[right,align=left,font=\small] at (11,1.5) {S = sapi\\K = kambing\\H = kuda};
+%     \end{tikzpicture}
+
+Banyak siswa SD kelas VI tersebut adalah $\dots$.
+% images: /uploads/diagrams/cd821030338c508d36deb1a7a5462064.png
+% Kunci: 24

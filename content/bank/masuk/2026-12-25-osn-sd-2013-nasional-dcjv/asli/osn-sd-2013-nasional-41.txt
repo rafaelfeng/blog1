@@ -1,0 +1,55 @@
+% === Soal 41 | Topik: kombinatorika | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Dari satu set kartu domino kita dapat menyusun lima di antaranya sehingga:
+\begin{itemize}
+    \item Banyaknya bulatan di bagian kartu domino yang bersisian adalah sama,
+    \item jumlah bulatan di kartu domino paling kiri dan kartu domino paling kanan adalah enam,
+    \item jumlah bulatan di tiga kartu domino di tengah adalah enam,
+\end{itemize}
+seperti yang diilustrasikan gambar berikut ini.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.7]
+%         \foreach \x in {0,2,4,6,8} {
+%             \draw (\x,0) rectangle (\x+1.6,0.8);
+%             \draw (\x+0.8,0) -- (\x+0.8,0.8);
+%         }
+%         \fill (0.4,0.4) circle (0.14);
+%         \fill (5.02,0.58) circle (0.07);
+%         \fill (5.38,0.22) circle (0.07);
+%         \fill (6.22,0.58) circle (0.07);
+%         \fill (6.58,0.22) circle (0.07);
+%         \fill (7.02,0.58) circle (0.07);
+%         \fill (7.38,0.22) circle (0.07);
+%         \fill (8.22,0.58) circle (0.07);
+%         \fill (8.58,0.22) circle (0.07);
+%         \fill (8.92,0.62) circle (0.07);
+%         \fill (9.2,0.4) circle (0.07);
+%         \fill (9.48,0.18) circle (0.07);
+%     \end{tikzpicture}
+
+Kita bisa menotasikan susunan tersebut dengan (1, 0)(0, 0)(0, 2)(2, 2)(2, 3). Kita katakan susunan domino tersebut sama dengan susunan domino
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.7]
+%         \foreach \x in {0,2,4,6,8} {
+%             \draw (\x,0) rectangle (\x+1.6,0.8);
+%             \draw (\x+0.8,0) -- (\x+0.8,0.8);
+%         }
+%         \fill (0.12,0.62) circle (0.07);
+%         \fill (0.4,0.4) circle (0.07);
+%         \fill (0.68,0.18) circle (0.07);
+%         \fill (1.02,0.58) circle (0.07);
+%         \fill (1.38,0.22) circle (0.07);
+%         \fill (2.22,0.58) circle (0.07);
+%         \fill (2.58,0.22) circle (0.07);
+%         \fill (3.02,0.58) circle (0.07);
+%         \fill (3.38,0.22) circle (0.07);
+%         \fill (4.22,0.58) circle (0.07);
+%         \fill (4.58,0.22) circle (0.07);
+%         \fill (9.2,0.4) circle (0.14);
+%     \end{tikzpicture}
+
+Tentukan semua susunan domino lain yang memenuhi ketiga sifat di atas.
+% images: /uploads/diagrams/be75b1b44ddde523c91e9332650ae995.png
+% images: /uploads/diagrams/785dcef47d7d5ec22ae563d7f14d54c5.png
+% Kunci: (masalah terbuka; cari semua susunan domino)

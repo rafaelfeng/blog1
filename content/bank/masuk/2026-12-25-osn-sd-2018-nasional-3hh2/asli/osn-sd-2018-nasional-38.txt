@@ -1,0 +1,24 @@
+% === Soal 38 | Topik: kombinatorika | Sumber: OSN SD 2018 | Tipe: fillinblank ===
+Diberikan sebuah daerah persegi yang berukuran $5 \times 5$ dan 20 persegi berukuran $2 \times 2$ sebagai berikut.
+
+% \begin{tikzpicture}[scale=0.55]
+%         \draw[step=1,gray!60,dashed] (0,0) grid (5,5);
+%         \draw[thick] (0,0) rectangle (5,5);
+%         \node at (2.5,-0.6) {Persegi 5x5};
+%         \begin{scope}[shift={(7,1)}]
+%         \fill[black] (1,1) rectangle (2,2);
+%         \fill[black] (0,0) rectangle (1,1);
+%         \draw[thick] (0,0) grid (2,2);
+%         \node at (1,-0.6) {Persegi 2x2};
+%         \end{scope}
+%     \end{tikzpicture}
+
+Kalian diminta untuk menutup seluruh daerah persegi berukuran $5 \times 5$ dengan menempelkan persegi berukuran $2 \times 2$ yang disediakan dengan ketentuan:
+\begin{itemize}
+    \item[a).] persegi $2 \times 2$ tidak harus semuanya digunakan,
+    \item[b).] penggunaan persegi $2 \times 2$ boleh saling tumpang-tindih,
+    \item[c).] banyaknya petak berwarna hitam yang tampak harus paling sedikit.
+\end{itemize}
+Tuliskan banyak petak hitam yang tampak dan banyak daerah persegi $2 \times 2$ yang ditempel di akhir pekerjaan kalian.
+% images: /uploads/diagrams/8e01574b86432f513de7f42c2bb4f8aa.png
+% Kunci: konstruksi terbuka

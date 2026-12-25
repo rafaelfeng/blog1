@@ -1,0 +1,22 @@
+% === Soal 9 | Topik: geometri | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Pada gambar di bawah, ketiga sisi segitiga merupakan diameter (garis tengah) suatu setengah lingkaran. Hitunglah luas daerah yang diarsir. (Ambil $\pi = 3,14$).
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.09]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (50,0);
+% \coordinate (C) at (32,24);
+% \fill[gray!50] (32,24) arc [start angle=36.9,end angle=216.9,radius=20] -- cycle;
+% \fill[gray!50] (50,0) arc [start angle=-53.1,end angle=126.9,radius=15] -- cycle;
+% \fill[white] (0,0) arc [start angle=180,end angle=0,radius=25] -- cycle;
+% \draw[thick] (0,0) -- (50,0) -- (32,24) -- cycle;
+% \draw[thick] (32,24) arc [start angle=36.9,end angle=216.9,radius=20];
+% \draw[thick] (50,0) arc [start angle=-53.1,end angle=126.9,radius=15];
+% \draw[thick] (0,0) arc [start angle=180,end angle=0,radius=25];
+% \draw (29.6,22.2) -- (31.4,19.8) -- (33.8,21.6);
+% \node[below] at (25,-3) {50cm};
+% \node at (12,14) {\small 40cm};
+% \node at (46,14) {\small 30cm};
+% \end{tikzpicture}
+% images: /uploads/diagrams/89589746c4e881ec8a3b6064abfe4998.png
+% Kunci: 600 cm$^2$

@@ -1,0 +1,51 @@
+% === Soal 39 | Topik: kombinatorika | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Pilih enam bilangan dari bilangan-bilangan 1, 2, 3, 4, 5, 6, 7, 8 dan tempatkan pada lingkaran-lingkaran A, B, C, D, E dan F, sehingga bilangan di bawahnya merupakan selisih dari dua bilangan di atasnya, yaitu
+\begin{itemize}
+    \item F selisih dari D dan E.
+    \item D selisih dari A dan B.
+    \item E selisih dari B dan C.
+\end{itemize}
+
+% \begin{tikzpicture}[scale=1.0]
+%         \foreach \x/\lab in {0/A, 1.5/B, 3/C} {
+%             \draw[thick, fill=yellow!70] (\x,0) circle (0.45);
+%             \node at (\x,0) {\textbf{\lab}};
+%         }
+%         \foreach \x/\lab in {0.75/D, 2.25/E} {
+%             \draw[thick, fill=yellow!70] (\x,-1.2) circle (0.45);
+%             \node at (\x,-1.2) {\textbf{\lab}};
+%         }
+%         \draw[thick, fill=yellow!70] (1.5,-2.4) circle (0.45);
+%         \node at (1.5,-2.4) {\textbf{F}};
+%     \end{tikzpicture}
+
+Susunan akan dianggap sama jika merupakan hasil pencerminan dari susunan yang lain, seperti contoh berikut ini:
+
+% \begin{tikzpicture}[scale=0.85]
+%     \foreach \x/\lab in {0/A, 1.3/B, 2.6/C} {
+%         \draw[thick, fill=yellow!70] (\x,0) circle (0.4);
+%         \node at (\x,0) {\textbf{\lab}};
+%     }
+%     \foreach \x/\lab in {0.65/D, 1.95/E} {
+%         \draw[thick, fill=yellow!70] (\x,-1.1) circle (0.4);
+%         \node at (\x,-1.1) {\textbf{\lab}};
+%     }
+%     \draw[thick, fill=yellow!70] (1.3,-2.2) circle (0.4);
+%     \node at (1.3,-2.2) {\textbf{F}};
+%     \node at (3.6,-1.1) {\LARGE $=$};
+%     \foreach \x/\lab in {4.6/C, 5.9/B, 7.2/A} {
+%         \draw[thick, fill=yellow!70] (\x,0) circle (0.4);
+%         \node at (\x,0) {\textbf{\lab}};
+%     }
+%     \foreach \x/\lab in {5.25/E, 6.55/D} {
+%         \draw[thick, fill=yellow!70] (\x,-1.1) circle (0.4);
+%         \node at (\x,-1.1) {\textbf{\lab}};
+%     }
+%     \draw[thick, fill=yellow!70] (5.9,-2.2) circle (0.4);
+%     \node at (5.9,-2.2) {\textbf{F}};
+% \end{tikzpicture}
+
+Carilah susunan berbeda sebanyak mungkin yang memenuhi syarat-syarat tersebut dan tuliskan pada lembar jawaban yang tersedia.
+% images: /uploads/diagrams/5b57222c52a3501beaee793de355c893.png
+% images: /uploads/diagrams/28a0577bf76d5c5fdcea781734b7d509.png
+% Kunci: eksplorasi (38 susunan berbeda hingga pencerminan)

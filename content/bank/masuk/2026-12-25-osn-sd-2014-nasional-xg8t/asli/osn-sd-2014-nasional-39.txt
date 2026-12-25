@@ -1,0 +1,19 @@
+% === Soal 39 | Topik: geometri | Sumber: OSN SD 2014 | Tipe: fillinblank ===
+Diberikan grid $6 \times 6$ serta garis $l_{1}$ dan $l_{2}$. Dengan menghitamkan beberapa persegi kecil kita bisa membuatnya menjadi simetri terhadap garis $l_{1}$ dan $l_{2}$. Hitamkan sesedikit mungkin persegi pada grid yang diberikan sehingga hasilnya simetri terhadap garis $l_{1}$ dan $l_{2}$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.6]
+%         \draw[step=1] (0,0) grid (6,6);
+%         \fill[gray!60] (5,5) rectangle (6,6);
+%         \fill[gray!60] (0,4) rectangle (1,5);
+%         \fill[gray!60] (5,3) rectangle (6,4);
+%         \fill[gray!60] (1,1) rectangle (2,2);
+%         \fill[gray!60] (1,0) rectangle (2,1);
+%         \draw[step=1] (0,0) grid (6,6);
+%         \draw (-0.5,-0.5) -- (6.5,6.5);
+%         \draw (-0.5,6.5) -- (6.5,-0.5);
+%         \node[below left] at (-0.5,-0.5) {$l_{1}$};
+%         \node[below right] at (6.5,-0.5) {$l_{2}$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/da5095548d13389a4c8daa3a911b004c.png
+% Kunci: (masalah terbuka; hitamkan sesedikit mungkin persegi)

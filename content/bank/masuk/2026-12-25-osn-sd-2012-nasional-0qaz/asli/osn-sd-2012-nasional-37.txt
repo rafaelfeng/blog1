@@ -1,0 +1,30 @@
+% === Soal 37 | Topik: geometri | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+KLMN is a rectangle with KL = 12 cm and LM = 8 cm.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.45]
+%         \coordinate (K) at (0,0);
+%         \coordinate (L) at (12,0);
+%         \coordinate (M) at (12,8);
+%         \coordinate (N) at (0,8);
+%         \coordinate (P) at (4,8);
+%         \coordinate (Q) at (8,8);
+%         \coordinate (O) at (0,4);
+%         \coordinate (R) at (9,1);
+%         \draw (K) -- (L) -- (M) -- (N) -- cycle;
+%         \draw (O) -- (L);
+%         \fill[pattern=north east lines] (P) -- (Q) -- (R) -- cycle;
+%         \draw (P) -- (Q) -- (R) -- cycle;
+%         \node[below left] at (K) {K};
+%         \node[below right] at (L) {L};
+%         \node[above right] at (M) {M};
+%         \node[above left] at (N) {N};
+%         \node[above] at (P) {P};
+%         \node[above] at (Q) {Q};
+%         \node[left] at (O) {O};
+%         \node[below right] at (R) {R};
+%     \end{tikzpicture}
+
+If NP = PQ = QM, KO = ON, and LO = 4 LR. What is the area of triangle PRQ?
+% images: /uploads/diagrams/05fa7bfaa648a9d54f4e50ca13bc5d85.png
+% Kunci: 14

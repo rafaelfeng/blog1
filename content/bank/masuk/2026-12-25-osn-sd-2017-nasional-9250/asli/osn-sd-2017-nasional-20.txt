@@ -1,0 +1,42 @@
+% === Soal 20 | Topik: kombinatorika | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Alisa akan menanam bunga mawar yang terdiri dari tiga warna, yaitu merah, kuning dan putih. Posisi tanaman bunga sebagai berikut:
+
+% \begin{tikzpicture}[scale=0.9]
+%         \draw (1.5,3) circle (0.4);
+%         \draw (0,1.5) circle (0.4);
+%         \draw (1.5,1.5) circle (0.4);
+%         \draw (3,1.5) circle (0.4);
+%         \draw (1.5,0) circle (0.4);
+%     \end{tikzpicture}
+
+Bunga yang ditanam berdekatan tidak boleh berwarna sama, kecuali dengan bunga yang ditanam di tengah. Semua rotasi dari susunan yang sama dihitung satu cara, seperti contoh berikut.
+
+% \begin{tikzpicture}[scale=0.55]
+%         \tikzset{bunga/.style={draw=gray!60!black,thick}}
+%         \def\petak#1#2#3{\fill[black!85] (#1-0.5,#2-0.5) rectangle (#1+0.5,#2+0.5); \filldraw[bunga,fill=#3] (#1,#2) circle (0.38);}
+%         \petak{1}{2}{yellow!90!orange}
+%         \petak{0}{1}{red!80!black}
+%         \petak{1}{1}{white}
+%         \petak{2}{1}{white}
+%         \petak{1}{0}{yellow!90!orange}
+%         \node at (1,-1.2) {Gambar 1: Susunan bunga yang benar};
+%         \begin{scope}[yshift=-5cm]
+%         \petak{1}{2}{yellow!90!orange}
+%         \petak{0}{1}{red!80!black}
+%         \petak{1}{1}{white}
+%         \petak{2}{1}{white}
+%         \petak{1}{0}{yellow!90!orange}
+%         \node at (5.5,1) {sama dengan};
+%         \petak{10}{2}{red!80!black}
+%         \petak{11}{1}{yellow!90!orange}
+%         \petak{10}{1}{white}
+%         \petak{9}{1}{yellow!90!orange}
+%         \petak{10}{0}{white}
+%         \node at (1,-1.2) {Gambar 2: Rotasi yang dianggap sama};
+%         \end{scope}
+%     \end{tikzpicture}
+
+Berapa banyaknya cara Alisa menanam bunga dengan susunan tersebut?
+% images: /uploads/diagrams/a4d5afddd0d02f8e15c3f8a905fbcf33.png
+% images: /uploads/diagrams/874290fb5880ee474f039e5a751b2a93.png
+% Kunci: 72

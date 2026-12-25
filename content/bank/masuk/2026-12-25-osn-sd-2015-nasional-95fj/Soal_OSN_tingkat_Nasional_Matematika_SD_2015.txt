@@ -1,0 +1,426 @@
+% Judul  : Soal OSN tingkat Nasional Matematika SD 2015
+% Bundle : SD / OSN SD
+% Set ID : soal-osn-tingkat-nasional-matematika-sd-kktfto
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SD.
+% Item   : 44
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Andi mempunyai enam bilangan, yaitu 15, 16, 18, 19, 20 dan 31. Dia memberi tahu Budi bahwa dia akan menghapus salah satu dari enam bilangan tersebut, dan lima bilangan sisanya ketika dijumlahkan habis dibagi tiga. Bilangan yang akan dihapus Andi adalah $\dots$.
+% Kunci: 20
+
+% === Soal 2 | Topik: lainnya | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Sebuah kubus dipotong menjadi dua buah balok. Jika perbandingan volum kedua balok tersebut adalah $1 : 2$, maka perbandingan luas permukaannya adalah $\dots : \dots$.
+% Kunci: 5:7
+
+% === Soal 3 | Topik: kombinatorika | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Gunakan angka 1 sampai dengan 6 masing-masing tepat satu kali untuk membentuk dua bilangan yang terdiri atas tiga angka. Kedua bilangan tersebut lalu dikalikan. Hasil perkalian terbesar yang mungkin adalah $\dots$.
+% Kunci: 342002
+
+% === Soal 4 | Topik: lainnya | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Pak Budi berkata pada anaknya yang besok berulang tahun: ``Lucu ya, hari ini kalau digit pada umur saya dibalik, kita dapatkan umur kamu. Tetapi besok umur kamu setengah umur saya''. Umur Pak Budi adalah $\dots$ tahun.
+% Kunci: 52
+
+% === Soal 5 | Topik: geometri | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Misalkan sekarang uang koin yang beredar adalah koin Rp 100-an, Rp 200-an, Rp 500-an, dan Rp 1000-an. Harga barang-barang jajanan di sekolah Elisa merupakan kelipatan Rp 100, dengan harga jajanan termahalnya sebesar Rp 1000. Suatu hari Elisa membawa sejumlah uang koin ke sekolah. Dengan uang yang dibawa, dia bisa membeli sebuah jajanan yang manapun juga tanpa memerlukan kembalian. Paling sedikit banyak uang koin yang dibawa Elisa adalah $\dots$ buah.
+% Kunci: 4
+
+% === Soal 6 | Topik: geometri | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Sebuah wadah berbentuk balok dengan alas persegi berukuran 10 cm $\times$ 10 cm dan tinggi 40 cm, berisi air dengan ketinggian 32 cm. Saat wadah direbahkan, ketinggian air adalah $\dots$ cm.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.12]
+%         \fill[gray!55] (0,0) -- (10,0) -- (15,5) -- (15,37) -- (5,37) -- (0,32) -- cycle;
+%         \fill[gray!35] (0,32) -- (10,32) -- (15,37) -- (5,37) -- cycle;
+%         \draw (0,0) rectangle (10,40);
+%         \draw (10,0) -- (15,5) -- (15,45) -- (10,40);
+%         \draw (0,40) -- (5,45) -- (15,45);
+%         \draw[dashed] (0,0) -- (5,5) -- (15,5);
+%         \draw[dashed] (5,5) -- (5,45);
+%         \draw (0,32) -- (10,32) -- (15,37);
+%         \draw[dashed] (0,32) -- (5,37) -- (15,37);
+%         \node[below] at (7,-1) {Posisi berdiri};
+%         \begin{scope}[xshift=25cm]
+%         \fill[gray!55] (0,0) -- (40,0) -- (45,5) -- (45,13) -- (5,13) -- (0,8) -- cycle;
+%         \fill[gray!35] (0,8) -- (40,8) -- (45,13) -- (5,13) -- cycle;
+%         \draw (0,0) rectangle (40,10);
+%         \draw (40,0) -- (45,5) -- (45,15) -- (40,10);
+%         \draw (0,10) -- (5,15) -- (45,15);
+%         \draw[dashed] (0,0) -- (5,5) -- (45,5);
+%         \draw[dashed] (5,5) -- (5,15);
+%         \draw (0,8) -- (40,8) -- (45,13);
+%         \draw[dashed] (0,8) -- (5,13) -- (45,13);
+%         \node[below] at (22,-1) {Posisi rebah};
+%         \end{scope}
+%     \end{tikzpicture}
+% images: /uploads/diagrams/480eabc1dd0a2b53baf955a510d785e2.png
+% Kunci: 8
+
+% === Soal 7 | Topik: lainnya | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Penjumlahan pecahan di antara empat pecahan $\frac{1}{3}$, $\frac{1}{9}$, $\frac{1}{27}$, dan $\frac{1}{81}$ menghasilkan berbagai bilangan. Sebagai contoh bilangan $\frac{4}{9}$ dapat diperoleh dengan menjumlahkan dua pecahan yaitu $\frac{1}{3} + \frac{1}{9}$ atau empat pecahan yaitu $\frac{1}{9} + \frac{1}{9} + \frac{1}{9} + \frac{1}{9}$. Bilangan $\frac{70}{81}$ dapat diperoleh dengan menjumlahkan paling sedikit $\dots$ pecahan.
+% Kunci: 6
+
+% === Soal 8 | Topik: lainnya | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+ABCD is a square. P is the midpoint of AB and Q is the midpoint of CD, as can be seen in the figure. R lies on BC so that BR = $\frac{1}{3}$ BC. The ratio of the area of the shaded region to the area of the white region is $\dots : \dots$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (4,0);
+%         \coordinate (C) at (4,4);
+%         \coordinate (D) at (0,4);
+%         \coordinate (P) at (2,0);
+%         \coordinate (Q) at (2,4);
+%         \coordinate (R) at (4,1.333);
+%         \fill[pattern=north east lines] (D) -- (Q) -- (R) -- (P) -- cycle;
+%         \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%         \draw (D) -- (P);
+%         \draw (Q) -- (R);
+%         \draw (P) -- (R);
+%         \node[below left] at (A) {A};
+%         \node[below right] at (B) {B};
+%         \node[above right] at (C) {C};
+%         \node[above left] at (D) {D};
+%         \node[below] at (P) {P};
+%         \node[above] at (Q) {Q};
+%         \node[right] at (R) {R};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/6ce76ada6cb425aacb32ff839406d44b.png
+% Kunci: 1:1
+
+% === Soal 9 | Topik: lainnya | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Marshella membutuhkan 30 kantong permen. Harga tiap kantong permen Rp 5.000. Di setiap kantong permen tersebut terdapat satu lembar kupon. Setiap tiga lembar kupon dapat ditukarkan dengan satu kantong permen yang sama. Paling sedikit, uang yang dibutuhkan untuk mendapatkan 30 kantong permen tersebut adalah Rp. $\dots$.
+% Kunci: Rp105.000,00
+
+% === Soal 10 | Topik: geometri | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+The area of a rectangle is 72 cm$^{2}$ and its perimeter is 54 cm. If its length and its width are integers, then the difference between its length and its width is $\dots$.
+% Kunci: 21
+
+% === Soal 11 | Topik: kombinatorika | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Suatu kotak berisi sejumlah kartu bernomor. Ada satu kartu bernomor 1, dua kartu bernomor 2, tiga kartu bernomor 3 dan seterusnya sampai 20 kartu bernomor 20. Agar dapat dipastikan bahwa kartu yang kita ambil dari kotak tersebut ada 10 kartu bernomor sama, paling tidak kita harus mengambil sebanyak $\dots$ kartu.
+% Kunci: 145
+
+% === Soal 12 | Topik: geometri | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Persegipanjang ABCD berukuran $8 \times 6$ terdiri atas 48 persegi-persegi kecil yang identik yang dibentuk dari ruas garis-ruas garis vertikal dan horisontal seperti tampak pada gambar. Diagonal AC melalui tiga titik yang merupakan perpotongan ruas garis vertikal dan horisontal, yaitu titik-titik A, X, dan C. Banyaknya titik yang dilalui diagonal persegi panjang berukuran $48 \times 36$ adalah $\dots$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.5]
+%         \draw[step=1] (0,0) grid (8,6);
+%         \draw[very thick] (0,0) -- (8,6);
+%         \node[below left] at (0,0) {A};
+%         \node[below right] at (8,0) {B};
+%         \node[above right] at (8,6) {C};
+%         \node[above left] at (0,6) {D};
+%         \node[above right] at (4,3) {X};
+%         \fill (4,3) circle (0.12);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/11e1809e7652526e5a385b5ef6558b86.png
+% Kunci: 13
+
+% === Soal 13 | Topik: teori-bilangan | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Terdapat lima macam uang kertas yang dimiliki Pak Firman, yaitu pecahan bernilai Rp 1.000, Rp 5.000, Rp 10.000, Rp 50.000, dan Rp 100.000. Pada suatu hari, Pak Firman mengambil uangnya senilai Rp 128.000 sebanyak 41 lembar. Ia masih ingat dari lima macam uang kertas yang dimilikinya ada pecahan yang tidak diambilnya dan ia mengambil 5 lembar uang pecahan Rp 5.000. Banyaknya lembaran uang bernilai Rp 1.000 yang diambil Pak Firman adalah $\dots$.
+% Kunci: 33
+
+% === Soal 14 | Topik: geometri | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Gambar di bawah ini menunjukkan bahwa pada pukul 03.00 jarum panjang dan jarum pendek membentuk sudut $90^{o}$. Pada pukul 03.25 sudut lancip yang dibentuk dari jarum pendek dan jarum panjang adalah $\dots^{o}$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+%         \draw (0,0) circle (1.5);
+%         \draw[very thick,->] (0,0) -- (0,1.2);
+%         \draw[very thick,->] (0,0) -- (0.9,0);
+%         \node[above] at (0,1.5) {12};
+%         \node[right] at (1.5,0) {3};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/26f213fbf48299e7f20f4c0d0df84205.png
+% Kunci: 47,5
+
+% === Soal 15 | Topik: teori-bilangan | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Amir is looking for all positive integer numbers which satisfy the following three characteristics.
+\begin{itemize}
+    \item[a.] The numbers are three-digits numbers,
+    \item[b.] there is at least digit 7 in each number, and
+    \item[c.] there is no digit 0 in each number.
+\end{itemize}
+The number of such numbers is $\dots$.
+% Kunci: 217
+
+% === Soal 16 | Topik: lainnya | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Diketahui pada trapesium ABCD, AB sejajar CD. Pada trapesium tersebut dibentuk $\triangle ABP$ dengan P terletak pada sisi CD. Jika ukuran sisi AB sama dengan tiga kali ukuran sisi CD, perbandingan luas segitiga dan luas trapesium tersebut adalah $\dots : \dots$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.7]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (6,0);
+%         \coordinate (D) at (1.5,3);
+%         \coordinate (C) at (3.5,3);
+%         \coordinate (P) at (2.3,3);
+%         \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%         \draw (A) -- (P);
+%         \draw (B) -- (P);
+%         \node[below left] at (A) {A};
+%         \node[below right] at (B) {B};
+%         \node[above left] at (D) {D};
+%         \node[above] at (P) {P};
+%         \node[above right] at (C) {C};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/7c804c22ab5987018ac3e23751f76e17.png
+% Kunci: 3:4
+
+% === Soal 17 | Topik: lainnya | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Anto is trying to evaluate $9^{15}$ and the result is $9^{15} = 205.891.132.094.6m9$. The value of $m$ is $\dots$.
+% Kunci: 4
+
+% === Soal 18 | Topik: lainnya | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Tanggal 21 Mei 2015 dapat juga ditulis 21 05 2015. Jumlah empat angka pertama (yang menyatakan tanggal dan bulan) yaitu $(2 + 1 + 0 + 5) = 8$ sama dengan jumlah empat angka terakhir (yang menyatakan tahun) yaitu $(2 + 0 + 1 + 5) = 8$. Banyaknya tanggal di tahun 2015 yang memiliki sifat seperti itu adalah $\dots$ tanggal.
+% Kunci: 36
+
+% === Soal 19 | Topik: lainnya | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Tuti menjumlahkan bilangan-bilangan 1, 3, 5, 7, $\dots$, 2015. Sementara Irma menjumlahkan bilangan-bilangan 2, 4, 6, 8, $\dots$, 2014. Selisih jumlah yang diperoleh Tuti dengan jumlah yang diperoleh Irma adalah $\dots$.
+% Kunci: 1008
+
+% === Soal 20 | Topik: geometri | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+D is a point on BC, a side of triangle ABC, so that AC = CD, $\angle CAB = \angle ABC + 45^{o}$. The value of $\angle BAD$ is $\dots^{o}$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+%         \coordinate (B) at (0,0);
+%         \coordinate (C) at (6,0);
+%         \coordinate (A) at (3,3);
+%         \coordinate (D) at (1.757,0);
+%         \draw (A) -- (B) -- (C) -- cycle;
+%         \draw (A) -- (D);
+%         \node[above] at (A) {A};
+%         \node[below left] at (B) {B};
+%         \node[below] at (D) {D};
+%         \node[below right] at (C) {C};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/285a7c2f1a0a8bc4f763fc4c693c0163.png
+% Kunci: 22,5
+
+% === Soal 21 | Topik: geometri | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Misalkan titik A, B, dan C segaris (lihat gambar). Jarak antara A ke C dibanding jarak antara B ke C adalah 7 : 5.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+%         \draw (0,0) -- (7,0);
+%         \fill (0,0) circle (0.08);
+%         \fill (2,0) circle (0.08);
+%         \fill (7,0) circle (0.08);
+%         \node[below] at (0,-0.2) {A};
+%         \node[below] at (2,-0.2) {B};
+%         \node[below] at (7,-0.2) {C};
+%     \end{tikzpicture}
+
+Pada saat yang bersamaan Amir berada di titik A dan Budi yang berada di titik B berlari menuju titik C. Untuk mencapai titik C, Amir membutuhkan waktu 7 menit dan Budi membutuhkan waktu 10 menit. Amir menyusul Budi sesudah mereka berlari $\dots$ menit.
+% images: /uploads/diagrams/f1a41613f1d386cf6a0f3157139ac364.png
+% Kunci: 4
+
+% === Soal 22 | Topik: geometri | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Empat titik A, B, C, dan D terletak pada suatu bidang. Panjang AB 15 cm dan BC tegak lurus terhadap AC. Jika panjang AD = BD = CD, maka panjang AD = $\dots$ cm.
+% Kunci: 7,5
+
+% === Soal 23 | Topik: lainnya | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Jumlah tabungan A dan B adalah 15 juta rupiah, B dan C 20 juta rupiah, C dan D 17 juta rupiah, D dan E 21 juta rupiah, serta E dan A 10 juta rupiah. Yang mempunyai tabungan terbanyak adalah $\dots$.
+% Kunci: B
+
+% === Soal 24 | Topik: geometri | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Diketahui dua titik A dan B pada suatu bidang. Jarak titik A dan B adalah 8 cm. Banyaknya garis yang berjarak 5 cm dari A dan berjarak 3 cm dari B adalah $\dots$.
+% Kunci: 3
+
+% === Soal 25 | Topik: teori-bilangan | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Ibu guru menuliskan bilangan yang lebih kecil dari 50.000 di papan tulis. Murid pertama menyatakan bahwa bilangan tersebut habis dibagi 2. Murid kedua menyatakan bilangan tersebut habis dibagi 3 dan seterusnya sampai murid ke-12 menyatakan bilangan tersebut habis dibagi 13. Ibu guru menyatakan pernyataan 10 anak benar dan dua anak salah. Ibu guru juga memberitahu bahwa dua bilangan yang tidak membagi bilangan yang ditulis tersebut berurutan. Bilangan yang ditulis ibu guru adalah $\dots$.
+% Kunci: 25740
+
+% === Soal 26 | Topik: lainnya | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Ali memiliki target untuk memperoleh nilai rata-rata matematika 90 dari empat kali tes yang akan diikuti. Jika nilai maksimal yang mungkin dicapai adalah 100, berapakah nilai terendah yang mungkin diperoleh Ali pada tes-tes tersebut?
+% Kunci: 60
+
+% === Soal 27 | Topik: lainnya | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Seorang karyawan baru di sebuah perusahaan memulai kerja pada tanggal 1 Januari. Gajinya per bulan sebesar 5 juta rupiah. Setelah bekerja 6 bulan gajinya naik sebesar 20\%. Di akhir tahun dia harus menghitung pajak penghasilannya, yang dihitung dari jumlah gajinya selama satu tahun. 18 juta rupiah gajinya setahun tidak kena pajak, dan sisanya kena pajak sebesar 5\%. Berapa rata-rata pajaknya per bulan di tahun tersebut?
+% Kunci: Rp200.000,00
+
+% === Soal 28 | Topik: lainnya | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Fatimah mempunyai sejumlah bilangan bulat yang berurutan. Jumlah tiga bilangan bulat pertama adalah 33. Jika rata-rata dari semua bilangan bulat tersebut adalah 15, berapa jumlah tiga bilangan bulat terbesarnya?
+% Kunci: 57
+
+% === Soal 29 | Topik: geometri | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+A piece of paper of size 42 cm $\times$ 77 cm is cut into some squares of the same size, without any waste. If the length of the squares is an integer, what is the possible largest of the length?
+% Kunci: 7 cm
+
+% === Soal 30 | Topik: lainnya | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Karena macet, pada 10 km pertama dari jarak 20 km yang harus dilalui, Amir terpaksa mengendarai sepeda motornya dengan kecepatan 25 km/jam. Padahal ia menginginkan kecepatan rata-rata pada jarak 20 km tersebut adalah 40 km/jam. Untuk mencapai hal itu, berapakah kecepatan rata-rata Amir pada 10 km sisanya?
+% Kunci: 100 km/jam
+
+% === Soal 31 | Topik: geometri | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Dua lingkaran yang berjari-jari sama saling berpotongan. Jika luas daerah perpotongannya $30\pi$, dan luas kedua lingkaran di luar daerah perpotongannya adalah $68\pi$, berapakah keliling setiap lingkaran?
+% Kunci: 16π cm
+
+% === Soal 32 | Topik: geometri | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Pendapatan Budi per jam adalah dua kali lipat pendapatan Tono per jam. Dalam sehari, Budi bekerja 6 jam dan Tono 4 jam. Total pendapatan mereka sehari adalah Rp 1.000.000. Berapa pendapatan Budi setiap hari?
+% Kunci: Rp750.000,00
+
+% === Soal 33 | Topik: geometri | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Perhatikan gambar ini.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.2]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (6,0);
+%         \coordinate (C) at (3,1.092);
+%         \coordinate (D) at (2.807,0);
+%         \draw (A) -- (B) -- (C) -- cycle;
+%         \draw (C) -- (D);
+%         \node[below left] at (A) {A};
+%         \node[below right] at (B) {B};
+%         \node[above] at (C) {C};
+%         \node[below] at (D) {D};
+%         \node at (4.9,0.18) {\small $20^{o}$};
+%     \end{tikzpicture}
+
+ABC adalah segitiga sama kaki dengan AC = BC. Titik D berada di ruas AB dengan BC = BD. Jika $\angle ABC = 20^{o}$, berapa besar $\angle ACD$ ?
+% images: /uploads/diagrams/f1d68f79fe2b2a207337b52b835dc751.png
+% Kunci: 60
+
+% === Soal 34 | Topik: geometri | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+In the following figure, lines AB and CD are perpendicularly crossed at O. If the radius of the circle is 7 cm, what is the area of the shaded region? (Use $\pi = \frac{22}{7}$)
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9]
+%         \fill[gray!60] (-1.414,1.414) -- (1.414,1.414) arc (45:135:2) -- cycle;
+%         \fill[gray!60] (-1.414,-1.414) -- (1.414,-1.414) arc (315:225:2) -- cycle;
+%         \draw (0,0) circle (2);
+%         \draw (-1.414,1.414) -- (1.414,-1.414);
+%         \draw (1.414,1.414) -- (-1.414,-1.414);
+%         \draw (-1.414,1.414) -- (1.414,1.414);
+%         \draw (-1.414,-1.414) -- (1.414,-1.414);
+%         \draw (0,0.25) circle (0.06);
+%         \node[above left] at (-1.414,1.414) {A};
+%         \node[above right] at (1.414,1.414) {C};
+%         \node[below left] at (-1.414,-1.414) {D};
+%         \node[below right] at (1.414,-1.414) {B};
+%         \node[above right] at (0,0.1) {O};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/46efc0400ba3c2b4abccd5f3e2a6c147.png
+% Kunci: 28 cm2
+
+% === Soal 35 | Topik: lainnya | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Perbandingan banyaknya permen yang dipunyai Adi dengan banyaknya permen yang dipunyai Budi adalah 4 : 5. Perbandingan banyaknya permen yang dipunyai Adi dengan banyaknya permen yang dipunyai Cinta adalah 6 : 7. Jumlah permen yang dipunyai ketiganya adalah 82 buah. Suatu saat Cinta memberikan setengah dari permen yang dimilikinya kepada Doni. Berapakah perbandingan banyaknya permen yang dipunyai Adi, Budi dan Cinta setelah Cinta memberikan setengah dari permen yang dimilikinya kepada Doni?
+% Kunci: 12:15:7
+
+% === Soal 36 | Topik: geometri | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+In the quadrilateral ABCD, AB = AD = 5, CD = 1, BC = 7, and $\angle BAD = \angle BCD = 90^{o}$. What is the area of ABCD?
+% Kunci: 16
+
+% === Soal 37 | Topik: geometri | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Sebuah pegas dapat diregang menjadi tiga kali lipat panjang awalnya. Pegas tersebut juga dapat ditekan menjadi setengah panjang awalnya. Jika selisih panjang saat diregang dengan panjang saat ditekan adalah 25 cm, berapakah panjang pegas pada saat awal?
+% Kunci: 10 cm
+
+% === Soal 38 | Topik: geometri | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Perhatikan gambar berikut.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.2]
+%         \coordinate (P) at (0,0);
+%         \coordinate (S) at (30,0);
+%         \coordinate (Q) at (10,17.32);
+%         \coordinate (R) at (25,8.66);
+%         \draw (P) -- (Q) -- (R) -- (S) -- cycle;
+%         \node[below left] at (P) {P};
+%         \node[above] at (Q) {Q};
+%         \node[right] at (R) {R};
+%         \node[below right] at (S) {S};
+%     \end{tikzpicture}
+
+Jika PQ = 20 cm, RS = 10 cm, PS = 30 cm, dan $\angle QPS = \angle PSR = 60^{o}$, berapa derajatkah sudut QRS?
+% images: /uploads/diagrams/c87b049a05c1b2be5ed4770d0aec3ddb.png
+% Kunci: 150
+
+% === Soal 39 | Topik: kombinatorika | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Pada suatu permainan, kita diharuskan melompati ketiga batu A, B, dan C dari suatu titik sudut persegi pada area permainan yang terbuat dari 11 x 8 persegi yang diperlihatkan gambar di bawah, dengan aturan sebagai berikut.
+\begin{itemize}
+    \item kita harus melompati ketiga batu tersebut hanya dalam tiga kali lompatan, dengan urutan batu yang dilompati adalah A lalu B lalu C,
+    \item setiap kali melompat, batu yang kita lompati harus berada tepat di tengah jalur lompatan dan mendarat di area permainan. Sebagai contoh, dari titik sudut yang diberi bulatan kecil, kita dapat melompati batu B atau C seperti aturan yang ada, tetapi tidak dapat melompati batu A karena akan mendarat di luar area permainan.
+\end{itemize}
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.45]
+%         \draw[step=1] (0,0) grid (11,8);
+%         \foreach \p/\l in {(1,4)/A,(5,6)/B,(8,3)/C} {
+%             \draw[fill=white,shift={\p}] (0.000,0.300) -- (-0.071,0.097) -- (-0.285,0.093) -- (-0.114,-0.037) -- (-0.176,-0.243) -- (-0.000,-0.120) -- (0.176,-0.243) -- (0.114,-0.037) -- (0.285,0.093) -- (0.071,0.097) -- cycle;
+%             \node[above right] at \p {\l};
+%         }
+%         \fill (5,5) circle (0.15);
+%     \end{tikzpicture}
+
+Buatlah sebanyak mungkin lintasan lompatan yang memenuhi peraturan di atas.
+% images: /uploads/diagrams/dc2f2cf8f9b922205fd17db2171fcb79.png
+% Kunci: (masalah terbuka; buat sebanyak mungkin lintasan lompatan)
+
+% === Soal 40 | Topik: lainnya | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Tulis 105 sebagai jumlah dari beberapa bilangan bulat positif yang berurutan dalam sebanyak mungkin cara. Sebagai contoh $105 = 34 + 35 + 36$.
+% Kunci: 7 cara
+
+% === Soal 41 | Topik: teori-bilangan | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Cari sebanyak mungkin pasangan bilangan bulat positif (P, Q) yang memenuhi $\frac{P}{8} = \frac{6}{Q}$.
+% Kunci: (1,48), (2,24), (3,16), (4,12), (6,8), (8,6), (12,4), (16,3), (24,2), (48,1)
+
+% === Soal 42 | Topik: geometri | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+We can divide a disk into four areas by using two lines, as can be seen in the following figure.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+%         \draw (0,0) circle (2);
+%         \draw (-1.8,0.9) -- (1.6,-1.2);
+%         \draw (1.5,1.3) -- (-1.2,-1.6);
+%     \end{tikzpicture}
+
+Divide the disk into as many as possible areas by using five lines.
+% images: /uploads/diagrams/acda764c37df0c0d184b1d19806aa8e5.png
+% Kunci: (masalah terbuka; bagi lingkaran dengan lima garis)
+
+% === Soal 43 | Topik: teori-bilangan | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Cari sebanyak mungkin pasangan bilangan bulat positif (a, b) yang memenuhi:
+\begin{itemize}
+    \item $b + 1$ habis dibagi $a$ dan
+    \item $a^{2} + 1$ habis dibagi $b$.
+\end{itemize}
+% Kunci: (1,1), (1,2), (2,1), (2,5), (3,2), (3,5)
+
+% === Soal 44 | Topik: teori-bilangan | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Pohon keluarga di bawah ini menggambarkan sebuah keluarga yang terdiri dari ayah bernama Madi, ibu bernama Ani, dan tiga anak yang bernama Iwan, Wati, dan Budi.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+%         \node[draw,rectangle,minimum width=1.6cm,minimum height=0.7cm] (Madi) at (0,0) {Madi};
+%         \node[draw,rectangle,minimum width=1.6cm,minimum height=0.7cm] (Ani) at (3,0) {Ani};
+%         \node[draw,rectangle,minimum width=1.6cm,minimum height=0.7cm] (Iwan) at (-1.5,-2) {Iwan};
+%         \node[draw,rectangle,minimum width=1.6cm,minimum height=0.7cm] (Wati) at (1.5,-2) {Wati};
+%         \node[draw,rectangle,minimum width=1.6cm,minimum height=0.7cm] (Budi) at (4.5,-2) {Budi};
+%         \draw (Madi) -- (Ani);
+%         \draw (1.5,0) -- (1.5,-0.8);
+%         \draw (-1.5,-1.2) -- (4.5,-1.2);
+%         \draw (-1.5,-1.2) -- (Iwan);
+%         \draw (1.5,-0.8) -- (1.5,-1.2);
+%         \draw (4.5,-1.2) -- (Budi);
+%         \draw (1.5,-1.2) -- (Wati);
+%     \end{tikzpicture}
+
+Orang Bali selalu memberi nama anak-anak mereka dengan aturan berikut ini.
+
+\begin{tabular}{|c|c|}
+    \hline
+    Anak ke&Nama\\\hline
+    1&Putu atau Wayan\\
+    2&Made\\
+    3&Nyoman\\
+    4&Ketut\\
+    5&Putu atau Wayan\\
+    6&Made\\
+    7&Nyoman\\
+    8&Ketut\\\hline
+\end{tabular}
+
+Nama untuk anak ke sembilan dan seterusnya akan kembali lagi seperti nama untuk anak pertama dan seterusnya. Di suatu pesta, dua keluarga Bali hadir lengkap beserta anak-anak mereka (tidak ada anggota keluarga yang meninggal). Di pesta tersebut, terdapat dua orang bernama Wayan, dua orang bernama Putu, dan tiga orang bernama Ketut. Gambarkan dua pohon keluarga yang masing-masing dapat menggambarkan kedua keluarga tersebut dengan sesedikit mungkin orang.
+% images: /uploads/diagrams/a2050a114aeae403e8401f1503949c75.png
+% Kunci: (masalah terbuka; gambarkan dua pohon keluarga)

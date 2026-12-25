@@ -1,0 +1,30 @@
+% === Soal 6 | Topik: geometri | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Sebuah wadah berbentuk balok dengan alas persegi berukuran 10 cm $\times$ 10 cm dan tinggi 40 cm, berisi air dengan ketinggian 32 cm. Saat wadah direbahkan, ketinggian air adalah $\dots$ cm.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.12]
+%         \fill[gray!55] (0,0) -- (10,0) -- (15,5) -- (15,37) -- (5,37) -- (0,32) -- cycle;
+%         \fill[gray!35] (0,32) -- (10,32) -- (15,37) -- (5,37) -- cycle;
+%         \draw (0,0) rectangle (10,40);
+%         \draw (10,0) -- (15,5) -- (15,45) -- (10,40);
+%         \draw (0,40) -- (5,45) -- (15,45);
+%         \draw[dashed] (0,0) -- (5,5) -- (15,5);
+%         \draw[dashed] (5,5) -- (5,45);
+%         \draw (0,32) -- (10,32) -- (15,37);
+%         \draw[dashed] (0,32) -- (5,37) -- (15,37);
+%         \node[below] at (7,-1) {Posisi berdiri};
+%         \begin{scope}[xshift=25cm]
+%         \fill[gray!55] (0,0) -- (40,0) -- (45,5) -- (45,13) -- (5,13) -- (0,8) -- cycle;
+%         \fill[gray!35] (0,8) -- (40,8) -- (45,13) -- (5,13) -- cycle;
+%         \draw (0,0) rectangle (40,10);
+%         \draw (40,0) -- (45,5) -- (45,15) -- (40,10);
+%         \draw (0,10) -- (5,15) -- (45,15);
+%         \draw[dashed] (0,0) -- (5,5) -- (45,5);
+%         \draw[dashed] (5,5) -- (5,15);
+%         \draw (0,8) -- (40,8) -- (45,13);
+%         \draw[dashed] (0,8) -- (5,13) -- (45,13);
+%         \node[below] at (22,-1) {Posisi rebah};
+%         \end{scope}
+%     \end{tikzpicture}
+% images: /uploads/diagrams/480eabc1dd0a2b53baf955a510d785e2.png
+% Kunci: 8

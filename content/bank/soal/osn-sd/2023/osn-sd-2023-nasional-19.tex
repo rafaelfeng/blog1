@@ -1,0 +1,37 @@
+% ---
+% id: osn-sd-2023-nasional-19
+% status: tinjau
+% sumber:
+%   label: OSN SD 2023 Nasional/19
+%   kompetisi: OSN SD
+%   tahun: 2023
+%   jenjang: SD
+%   babak: Nasional
+%   nomor: '19'
+%   negara: Indonesia
+%   atribusi: OSN SD 2023
+%   asal: masuk/2026-12-25-osn-sd-2023-nasional-kkvq/Soal_OSN_Matematika_SD_2023.txt
+%   ditambahkan: '2026-12-25'
+% jawaban: '24'
+% asli: content/bank/masuk/2026-12-25-osn-sd-2023-nasional-kkvq/asli/osn-sd-2023-nasional-19.txt
+% ---
+\begin{problem}
+Lintasan lari seperti tampak pada gambar berikut. Saat mendatar kecepatan seorang pelari adalah konstan 8 km per jam. Pada tanjakan pertama kecepatan pelari turun 25 persen dari kecepatan mendatar, sedangkan pada tanjakan kedua kecepatan pelari turun 50 persen dari kecepatan mendatar. Bila panjang lintasan mendatar dan menanjak adalah sama, serta pelari dari start sampai finish menempuhnya dalam 4 jam, maka panjang lintasan dari start sampai finish adalah \dots\ km.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9, thick]
+\draw (0,0) -- (2,0) -- (3.5,1) -- (5,1) -- (6.5,2) -- (7.5,2);
+\foreach \p in {(0,0),(2,0),(3.5,1),(5,1),(6.5,2)} \fill \p circle (0.05);
+\foreach \x/\y in {0/0,6.5/2} {
+ \draw[thin] (\x,\y) -- (\x,\y+1.1);
+ \fill[black] (\x,\y+1.1) rectangle +(0.15,-0.15);
+ \fill[black] (\x+0.3,\y+1.1) rectangle +(0.15,-0.15);
+ \fill[black] (\x+0.15,\y+0.95) rectangle +(0.15,-0.15);
+ \fill[black] (\x+0.45,\y+0.95) rectangle +(0.15,-0.15);
+ \draw[thin] (\x,\y+1.1) rectangle (\x+0.6,\y+0.8);
+}
+\node[below] at (0.3,0) {Start};
+\node[below] at (6.9,2) {Finish};
+\end{tikzpicture}
+\end{center}
+\end{problem}

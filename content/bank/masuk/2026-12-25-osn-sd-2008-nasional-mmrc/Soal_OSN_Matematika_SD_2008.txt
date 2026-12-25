@@ -1,0 +1,590 @@
+% Judul  : Soal OSN Matematika SD 2008
+% Bundle : SD / OSN SD
+% Set ID : soal-osn-matematika-sd-2008-zpyprg
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SD.
+% Item   : 44
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Ami merayakan hari ulang tahunnya pada tanggal 9 Agustus 2008. Pada hari tersebut usia Ami merupakan jumlah dari angka-angka tahun ia dilahirkan. Ami lahir pada tahun \dots.
+% Kunci: 1985
+
+% === Soal 2 | Topik: kombinatorika | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Sebelas buah ubin satuan disusun membentuk sebuah bangun datar. Keliling terkecil bangun datar yang dapat terbentuk adalah \dots.
+% Kunci: 14
+
+% === Soal 3 | Topik: lainnya | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+The average of the numbers 9, 99, 999, 9999, 99999, 999999, 9999999, 99999999 and 999999999 is \dots.
+% Kunci: 123456789
+
+% === Soal 4 | Topik: geometri | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Luas persegi $PQRS$ adalah 100 cm$^2$. Keliling daerah yang tidak diberi warna hitam adalah \dots.
+
+% \begin{tikzpicture}[scale=0.4]
+%     \draw[thick] (0,0) rectangle (10,10);
+%     \fill (1.4,0) -- (10,0) -- (10,6) -- (6,6) -- (6,5) -- (3.1,5) -- (3.1,2.7) -- (1.4,2.7) -- cycle;
+%     \node[below left] at (0,0) {P};
+%     \node[below right] at (10,0) {Q};
+%     \node[above right] at (10,10) {R};
+%     \node[above left] at (0,10) {S};
+% \end{tikzpicture}
+% images: /uploads/diagrams/f0c68fc8ffdd9de2c67f07fea0c363ed.png
+% Kunci: 50
+
+% === Soal 5 | Topik: teori-bilangan | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Perhatikan perkalian di bawah ini. Gantilah setiap lambang dengan salah satu dari angka 0 sampai dengan 9 agar didapat perkalian yang benar. Lambang-lambang yang berbeda harus diganti dengan angka yang berbeda, sedangkan lambang-lambang yang sama harus diganti dengan angka yang sama. Angka pengganti lambang lingkaran adalah \dots.
+
+\newcommand{\parsym}{\tikz[baseline=-0.15cm]{\draw[fill=gray!40] (0,0) -- (0.34,0) -- (0.26,-0.32) -- (-0.08,-0.32) -- cycle;}}
+\newcommand{\sqsym}{\tikz[baseline=-0.15cm]{\draw[fill=gray!40] (0,0) rectangle (0.32,-0.32);}}
+\newcommand{\diasym}{\tikz[baseline=-0.15cm]{\draw[fill=gray!40] (0.16,0) -- (0.32,-0.16) -- (0.16,-0.32) -- (0,-0.16) -- cycle;}}
+\newcommand{\circsym}{\tikz[baseline=-0.15cm]{\draw[fill=gray!40] (0.16,-0.16) circle (0.16);}}
+\begin{tabular}{ccccc}
+\parsym & \sqsym & \diasym & \circsym & \diasym \\
+& & & & 9 \quad $\times$ \\ \hline
+\diasym & \circsym & \diasym & \sqsym & \parsym \\
+\end{tabular}
+% Kunci: 8
+
+% === Soal 6 | Topik: kombinatorika | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Diketahui bahwa jumlah noktah pada setiap pasang sisi dari permukaan dadu yang berseberangan adalah 7. Dadu diletakkan di atas lantai. Pada saat yang sama, kita dapat melihat paling banyak \dots\ noktah sekaligus.
+
+% \begin{tikzpicture}[scale=0.8]
+%     \filldraw[fill=gray!55,thick] (0,0) -- (-1.732,1) -- (-1.732,3) -- (0,2) -- cycle;
+%     \filldraw[fill=gray!40,thick] (0,0) -- (1.732,1) -- (1.732,3) -- (0,2) -- cycle;
+%     \filldraw[fill=gray!20,thick] (0,2) -- (-1.732,3) -- (0,4) -- (1.732,3) -- cycle;
+%     \foreach \u/\v in {0.25/0.25,0.75/0.25,0.5/0.5,0.25/0.75,0.75/0.75}
+%         \fill[red!80!black] ({-1.732*\u},{\u+2*\v}) circle (0.13);
+%     \foreach \u/\v in {0.25/0.25,0.75/0.25,0.25/0.75,0.75/0.75}
+%         \fill[red!80!black] ({1.732*\u},{\u+2*\v}) circle (0.13);
+%     \foreach \u in {0.25,0.75} \foreach \v in {0.2,0.5,0.8}
+%         \fill[red!80!black] ({-1.732*\u+1.732*\v},{2+\u+\v}) circle (0.13);
+% \end{tikzpicture}
+% images: /uploads/diagrams/f9feac453d242ca8826d7935b96ec377.png
+% Kunci: 20
+
+% === Soal 7 | Topik: teori-bilangan | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Andi mengalikan 18 bilangan asli pertama, yaitu: $1 \times 2 \times 3 \times 4 \times 5 \times \dots \times 15 \times 16 \times 17 \times 18$. Ia melakukannya berkali-kali dan selalu memperoleh hasil yang berbeda-beda yaitu:
+\begin{itemize}
+    \item[A.] 6.402.373.705.727.800
+    \item[B.] 6.402.373.705.728.000
+    \item[C.] 6.402.373.705.730.000
+    \item[D.] 6.402.373.705.800.000
+    \item[E.] 6.402.373.706.000.000
+\end{itemize}
+Di antara kelima hasil di atas, yang paling mungkin benar adalah \dots.
+% Kunci: B
+
+% === Soal 8 | Topik: geometri | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+The heights of three poles $A$, $B$, and $C$ are 3 m, 10 m, and 5 m, respectively. The distance between pole $A$ and pole $C$ is 30 m. The pole $B$ is between pole $A$ and pole $C$. A light is put at the top end of pole $B$. The length of the shadow of pole $A$ equals the length of the shadow of pole $C$. The distance between pole $A$ and pole $B$ is \dots.
+
+% \begin{tikzpicture}[scale=0.32]
+%     \draw[thick] (0,0) -- (30,0);
+%     \draw[thick] (0,0) -- (0,3);
+%     \draw[thick] (21,0) -- (21,10);
+%     \draw[thick] (30,0) -- (30,5);
+%     \node[above] at (0,3) {A};
+%     \node[left] at (0,1.5) {3 m};
+%     \node[above] at (21,10) {B};
+%     \node[left] at (21,5) {10 m};
+%     \node[above] at (30,5) {C};
+%     \node[right] at (30,2.5) {5 m};
+%     \draw[dashed,<->] (0,-1.5) -- (30,-1.5);
+%     \node[below] at (15,-1.5) {30 m};
+%     \fill (21,10.4) circle (0.25);
+%     \foreach \a in {60,120,150,30} \draw[thin] (21,10.4) -- ++(\a:0.7);
+% \end{tikzpicture}
+% images: /uploads/diagrams/81dfc86abe013ee407b2de244ee971c5.png
+% Kunci: 21
+
+% === Soal 9 | Topik: lainnya | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Harga satu buah jeruk adalah Rp.\ 2.000, satu buah mangga adalah Rp.\ 3.000, dan satu buah semangka adalah Rp.\ 4.000. Amir membeli buah-buahan yang terdiri dari jeruk, mangga, dan semangka sebanyak delapan buah seharga Rp.\ 19.000. Jeruk yang dibeli Amir sebanyak \dots.
+% Kunci: 6
+
+% === Soal 10 | Topik: teori-bilangan | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Aku dilahirkan antara tahun 1900 dan 2000. Bila tahun kelahiranku dibagi 6, 8, atau 9 selalu bersisa 1. Aku dilahirkan pada tahun \dots.
+% Kunci: 1945
+
+% === Soal 11 | Topik: teori-bilangan | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Izzuddin adds the first 2008 natural number, that is, $1 + 2 + 3 + 4 + \dots + 2008$. The last digit of the result is \dots.
+% Kunci: 6
+
+% === Soal 12 | Topik: geometri | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Sebuah persegi dengan sisi 10 cm dibagi menjadi empat persegi dan dua diantaranya diwarnai seperti pada gambar di bawah ini. Setiap persegi yang belum diwarnai dibagi lagi menjadi empat persegi dan dilakukan pewarnaan seperti pada langkah sebelumnya. Proses ini dilanjutkan dengan cara yang sama. Setelah langkah kelima, luas persegi yang sudah diwarnai adalah \dots.
+
+% \begin{tikzpicture}[scale=0.55]
+%     \fill[cyan!60] (0,2) rectangle (2,4);
+%     \fill[cyan!60] (2,0) rectangle (4,2);
+%     \draw (0,0) rectangle (4,4);
+%     \draw (2,0) -- (2,4);
+%     \draw (0,2) -- (4,2);
+%     \node[below] at (2,-0.3) {\tiny LANGKAH 1};
+% \end{tikzpicture}
+
+% \begin{tikzpicture}[scale=0.55]
+%     \fill[cyan!60] (0,2) rectangle (2,4);
+%     \fill[cyan!60] (2,0) rectangle (4,2);
+%     \fill[cyan!60] (2,3) rectangle (3,4);
+%     \fill[cyan!60] (3,2) rectangle (4,3);
+%     \fill[cyan!60] (0,1) rectangle (1,2);
+%     \fill[cyan!60] (1,0) rectangle (2,1);
+%     \draw (0,0) rectangle (4,4);
+%     \draw (2,0) -- (2,4);
+%     \draw (0,2) -- (4,2);
+%     \draw (3,2) -- (3,4);
+%     \draw (2,3) -- (4,3);
+%     \draw (1,0) -- (1,2);
+%     \draw (0,1) -- (2,1);
+%     \node[below] at (2,-0.3) {\tiny LANGKAH 2};
+% \end{tikzpicture}
+
+% \begin{tikzpicture}[scale=0.55]
+%     \fill[cyan!60] (0,2) rectangle (2,4);
+%     \fill[cyan!60] (2,0) rectangle (4,2);
+%     \fill[cyan!60] (2,3) rectangle (3,4);
+%     \fill[cyan!60] (3,2) rectangle (4,3);
+%     \fill[cyan!60] (0,1) rectangle (1,2);
+%     \fill[cyan!60] (1,0) rectangle (2,1);
+%     \fill[cyan!60] (3,3.5) rectangle (3.5,4);
+%     \fill[cyan!60] (3.5,3) rectangle (4,3.5);
+%     \fill[cyan!60] (2,2.5) rectangle (2.5,3);
+%     \fill[cyan!60] (2.5,2) rectangle (3,2.5);
+%     \fill[cyan!60] (1,1.5) rectangle (1.5,2);
+%     \fill[cyan!60] (1.5,1) rectangle (2,1.5);
+%     \fill[cyan!60] (0,0.5) rectangle (0.5,1);
+%     \fill[cyan!60] (0.5,0) rectangle (1,0.5);
+%     \draw (0,0) rectangle (4,4);
+%     \draw (2,0) -- (2,4);
+%     \draw (0,2) -- (4,2);
+%     \draw (3,2) -- (3,4);
+%     \draw (2,3) -- (4,3);
+%     \draw (1,0) -- (1,2);
+%     \draw (0,1) -- (2,1);
+%     \draw (3.5,3) -- (3.5,4);
+%     \draw (3,3.5) -- (4,3.5);
+%     \draw (2.5,2) -- (2.5,3);
+%     \draw (2,2.5) -- (3,2.5);
+%     \draw (1.5,1) -- (1.5,2);
+%     \draw (1,1.5) -- (2,1.5);
+%     \draw (0.5,0) -- (0.5,1);
+%     \draw (0,0.5) -- (1,0.5);
+%     \node[below] at (2,-0.3) {\tiny LANGKAH 3};
+% \end{tikzpicture}
+% images: /uploads/diagrams/be9a9e3436a05a71fd021438fb0c6829.png
+% images: /uploads/diagrams/104010b03e0a78c57657c381056ea404.png
+% images: /uploads/diagrams/dfbfa9487d7c6d1fd5cd335bd983a577.png
+% Kunci: 96,875
+
+% === Soal 13 | Topik: teori-bilangan | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Bilangan $N$ terdiri dari tiga angka. Hasil kali semua angka pada $N$ sama dengan jumlah semua angka pada $N$. Bilangan $N$ terkecil yang mungkin adalah \dots.
+% Kunci: 123
+
+% === Soal 14 | Topik: lainnya | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Several students are divided into four groups. They then take a test. The ratio of the number of students in the four groups $A$, $B$, $C$, and $D$ is $1:2:3:4$. The ratio of the average score of the groups $A$, $B$, $C$, and $D$ is $4:3:2:1$. The ratio of the average score of group $A$ to the average score of all students is \dots.
+% Kunci: 2
+
+% === Soal 15 | Topik: kombinatorika | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Hartono membuat bilangan 10 angka dengan menggunakan empat buah angka 1, tiga buah angka 2, dua buah angka 3, dan satu buah angka 4. Dua buah angka yang sama tidak terletak bersebelahan. Bilangan terbesar yang mungkin adalah \dots.
+% Kunci: 4321312121
+
+% === Soal 16 | Topik: geometri | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Pada gambar berikut, $ABC$ segitiga sama kaki dengan $AB = AC$. Keempat titik sudut persegi $EFGH$ terletak pada sisi-sisi $\Delta ABC$. Jika $BC = 30$ cm dan $EF = 12$ cm, maka luas $\Delta AEF$ adalah \dots.
+
+% \begin{tikzpicture}[scale=0.18]
+%     \coordinate (B) at (0,0);
+%     \coordinate (C) at (30,0);
+%     \coordinate (A) at (15,20);
+%     \coordinate (H) at (9,0);
+%     \coordinate (G) at (21,0);
+%     \coordinate (E) at (9,12);
+%     \coordinate (F) at (21,12);
+%     \draw[thick] (A) -- (B) -- (C) -- cycle;
+%     \draw[thick] (E) -- (F) -- (G) -- (H) -- cycle;
+%     \node[above] at (A) {A};
+%     \node[below left] at (B) {B};
+%     \node[below right] at (C) {C};
+%     \node[left] at (E) {E};
+%     \node[right] at (F) {F};
+%     \node[below] at (H) {H};
+%     \node[below] at (G) {G};
+%     \node[above] at (15,12) {\small 12 cm};
+%     \node[below] at (15,-1.5) {\small 30 cm};
+%     \draw[thin] (0,-1) -- (30,-1);
+% \end{tikzpicture}
+% images: /uploads/diagrams/411ee317b4bdb5fc302a83b383f0ace1.png
+% Kunci: 48
+
+% === Soal 17 | Topik: kombinatorika | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Delapan belas balon disusun melingkar membentuk lingkaran. Setiap balon ditulisi abjad secara terurut, mulai dari $A$, $B$, $C$ sampai dengan $R$, searah dengan jarum jam. Setiap balon pada hitungan ke-3 diletuskan, mulai dari balon $C$, $F$, dan seterusnya hingga semuanya meletus. Balon kedua terakhir yang diletuskan adalah balon \dots.
+% Kunci: G
+
+% === Soal 18 | Topik: geometri | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+The parallelogram $ABCD$ has area 15 cm$^2$ and height $h = 2{,}4$ cm. It is divided into a rhombus $AECF$ and triangles $EBC$ and $AFD$. The area of the rhombus is six times the area of one triangle. The area of rhombus $AECF$ is \dots.
+
+% \begin{tikzpicture}[scale=0.8]
+%     \coordinate (A) at (0,0);
+%     \coordinate (B) at (6.25,0);
+%     \coordinate (D) at (1.2,2.4);
+%     \coordinate (C) at (7.45,2.4);
+%     \coordinate (E) at (4.1,0);
+%     \coordinate (F) at (3.35,2.4);
+%     \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+%     \draw[thick] (A) -- (F);
+%     \draw[thick] (E) -- (C);
+%     \draw[thin] (F) -- (3.35,0);
+%     \node[left] at (3.35,1.2) {h};
+%     \node[below left] at (A) {A};
+%     \node[below right] at (B) {B};
+%     \node[above right] at (C) {C};
+%     \node[above left] at (D) {D};
+%     \node[below] at (E) {E};
+%     \node[above] at (F) {F};
+% \end{tikzpicture}
+% images: /uploads/diagrams/676e3322ad42e8dffd28de8351ded565.png
+% Kunci: 11,25
+
+% === Soal 19 | Topik: teori-bilangan | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Bilangan asli dari 1 sampai dengan 2100 dimasukkan secara berurutan pada suatu tabel yang terdiri dari 7 kolom. Tiga baris pertama dari tabel tersebut ditunjukkan pada gambar berikut ini. Bilangan 2008 akan menempati baris $m$ dan kolom $n$. Nilai dari $m + n$ adalah \dots.
+
+\begin{tabular}{|c||c|c|c|c|c|c|c|}
+\hline
+ & Kolom 1 & Kolom 2 & Kolom 3 & Kolom 4 & Kolom 5 & Kolom 6 & Kolom 7 \\ \hline \hline
+Baris 1 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\ \hline
+Baris 2 & 14 & 13 & 12 & 11 & 10 & 9 & 8 \\ \hline
+Baris 3 & 15 & 16 & 17 & 18 & 19 & 20 & 21 \\ \hline
+$\dots$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ \\ \hline
+\end{tabular}
+% Kunci: 293
+
+% === Soal 20 | Topik: kombinatorika | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Ada empat pemuda yang menjadi kepala bagian pemasaran pabrik sepeda motor: Hamada, Yohima, Sushimu, dan Kisikisi. Keempat pemuda tersebut adalah Hari, Yono, Sani, dan Karman. Diketahui bahwa:
+\begin{itemize}
+    \item[(a)] Tidak satupun dari huruf awal nama mereka yang sama dengan huruf awal merek sepeda motor yang dipasarkannya.
+    \item[(b)] Hari adalah teman akrab pemuda yang memasarkan Yohima.
+    \item[(c)] Sani memasarkan Kisikisi.
+\end{itemize}
+Kepala bagian pemasaran Yohima adalah \dots.
+% Kunci: Karman
+
+% === Soal 21 | Topik: kombinatorika | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Fajar menggambar kubus seperti nampak pada gambar di samping ini. Ia lalu meletakkan 27 noktah (lambang titik) pada kubus tersebut. Satu noktah di setiap titik sudut kubus, satu noktah di setiap pertengahan rusuknya, satu noktah di setiap tengah-tengah sisinya, dan satu noktah tepat di tengah-tengah kubus tersebut. Banyaknya garis lurus berbeda yang dapat dibuat melalui tiga noktah adalah \dots.
+
+% \begin{tikzpicture}[scale=1.1]
+%     \coordinate (A) at (0,0);
+%     \coordinate (B) at (2,0);
+%     \coordinate (C) at (2,2);
+%     \coordinate (D) at (0,2);
+%     \coordinate (Ap) at (0.8,0.8);
+%     \coordinate (Bp) at (2.8,0.8);
+%     \coordinate (Cp) at (2.8,2.8);
+%     \coordinate (Dp) at (0.8,2.8);
+%     \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+%     \draw[thick] (B) -- (Bp) -- (Cp) -- (C);
+%     \draw[thick] (D) -- (Dp) -- (Cp);
+%     \draw[thick,dashed] (A) -- (Ap) -- (Dp);
+%     \draw[thick,dashed] (Ap) -- (Bp);
+% \end{tikzpicture}
+% images: /uploads/diagrams/0eddc2fc04a05228c792cdbdeb519f01.png
+% Kunci: 49
+
+% === Soal 22 | Topik: lainnya | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Dalam suatu kompetisi sepak bola, tim $A$ telah memenangi 70\% dari 20 pertandingan yang telah diikutinya. Tim $A$ masih harus melakukan beberapa pertandingan lagi sampai berakhirnya kompetisi. Jika selalu menang untuk seluruh pertandingan berikutnya, maka tim $A$ akan memenangi 80\% dari seluruh pertandingan yang dijalaninya dalam kompetisi ini. Banyaknya seluruh pertandingan yang dijalani tim $A$ dalam kompetisi itu seluruhnya adalah \dots.
+% Kunci: 30
+
+% === Soal 23 | Topik: kombinatorika | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Setiap kartu domino memiliki dua petak. Setiap petak boleh kosong atau berisi noktah paling banyak enam. Satu set kartu domino terdiri dari semua kombinasi yang mungkin untuk mengisi petak-petak itu. Banyak noktah dalam satu set kartu domino adalah \dots.
+% Kunci: 168
+
+% === Soal 24 | Topik: teori-bilangan | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Dua buah roda berjari-jari 21 cm dan 6 cm dipasang pada sebuah gerobak dengan jarak 132 cm (lihat gambar di bawah ini). Bagian bawah dari masing-masing roda diberi cat. Kemudian gerobak tersebut didorong ke arah kanan. Pada jarak 132 cm dari titik $A$, jejak cat dari roda besar untuk pertama kalinya berimpit dengan titik berangkat roda kecil. Titik $T$ adalah lokasi dimana jejak cat dari roda besar dan jejak cat dari roda kecil saling berimpit untuk kedua kalinya. Jarak titik $T$ dari titik $A$ adalah \dots. ($\pi = \frac{22}{7}$)
+
+% \begin{tikzpicture}[scale=0.032]
+%     \draw[blue,thick] (-40,0) -- (250,0);
+%     \filldraw[fill=gray!20,thick] (-26,4) rectangle (147,42);
+%     \filldraw[fill=white,thick] (0,21) circle (21);
+%     \filldraw[fill=white,thick] (132,6) circle (6);
+%     \fill (0,21) circle (1.5);
+%     \fill (132,6) circle (1.5);
+%     \draw[dashed] (0,21) -- (0,0);
+%     \draw[dashed] (132,6) -- (132,0);
+%     \draw[thick] (152,27) -- (170,27) -- (170,31) -- (178,24) -- (170,17) -- (170,21) -- (152,21) -- cycle;
+%     \node[below] at (0,0) {A};
+%     \node[below] at (232,0) {T};
+%     \draw[<->,thick] (3,-8) -- (129,-8);
+%     \node[below] at (66,-8) {\small 132 cm};
+% \end{tikzpicture}
+% images: /uploads/diagrams/94f3ba15cf0c597e94330740ae5bc980.png
+% Kunci: 396
+
+% === Soal 25 | Topik: lainnya | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Ali, Beni, dan Cepi masing-masing memilih satu bilangan positif. Mereka lalu membandingkan bilangan yang mereka pilih sepasang-sepasang. Ada tiga rasio yang mereka dapatkan, ketiganya lebih kecil dari 1. Dua rasio adalah $\frac{2}{5}$ dan $\frac{5}{7}$, sedangkan rasio ketiga adalah $R$. Nilai $R$ terbesar yang mungkin adalah \dots.
+% Kunci: 14/25
+
+% === Soal 26 | Topik: kombinatorika | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Jarak dua titik berdekatan pada susunan titik-titik berikut secara vertikal maupun horisontal adalah sama. Buatlah sebanyak mungkin persegi yang tidak kongruen dengan menghubungkan empat titik dari 12 titik tersebut.
+
+% \begin{tikzpicture}[scale=0.7]
+%     \foreach \x/\y in {1/3,2/3,0/2,1/2,2/2,3/2,0/1,1/1,2/1,3/1,1/0,2/0} \fill (\x,\y) circle (0.09);
+% \end{tikzpicture}
+% images: /uploads/diagrams/46357b7a00a10206d38584ad86ea8876.png
+% Kunci: 3 persegi (ukuran 1, akar 2, akar 5)
+
+% === Soal 27 | Topik: kombinatorika | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Perhatikan tiga gambar persegi-panjang di bawah ini. Kita dapat menyimpulkan bahwa:
+\begin{itemize}
+    \item[(i)] Dengan menggambar satu garis akan didapatkan dua daerah.
+    \item[(ii)] Dengan menggambar dua garis paling banyak akan didapatkan empat daerah.
+    \item[(iii)] Dengan menggambar tiga garis paling banyak akan didapatkan tujuh daerah.
+\end{itemize}
+
+% \begin{tikzpicture}[scale=0.7]
+%     \draw[thick] (0,0) rectangle (3,2.4);
+%     \draw[thick] (1.2,0) -- (2.1,2.4);
+% \end{tikzpicture}
+
+% \begin{tikzpicture}[scale=0.7]
+%     \draw[thick] (0,0) rectangle (3,2.4);
+%     \draw[thick] (0.8,2.4) -- (1.7,0);
+%     \draw[thick] (1.9,2.4) -- (1.4,0);
+% \end{tikzpicture}
+
+% \begin{tikzpicture}[scale=0.7]
+%     \draw[thick] (0,0) rectangle (3,2.4);
+%     \draw[thick] (0.8,2.4) -- (1.9,0);
+%     \draw[thick] (1.9,2.4) -- (1.3,0);
+%     \draw[thick] (0,0.7) -- (3,1.1);
+% \end{tikzpicture}
+
+\begin{itemize}
+    \item[(a)] Dengan menggambar empat garis, paling banyak berapa daerah yang didapat?
+    \item[(b)] Dengan menggambar tujuh garis, paling banyak berapa daerah yang didapat?
+    \item[(c)] Dengan menggambar duapuluh garis, paling banyak berapa daerah yang didapat?
+\end{itemize}
+% images: /uploads/diagrams/f38560a1a166194b26555f4b5ee531d2.png
+% images: /uploads/diagrams/c0802f47334a869c58bb6b74ad6bb623.png
+% images: /uploads/diagrams/ca1c2ff8dc5d4d59b34f34a1f8e70b08.png
+% Kunci: (a) 11, (b) 29, (c) 211
+
+% === Soal 28 | Topik: kombinatorika | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Diberikan tumpukan kubus satuan. Tiap kubus memiliki posisi $a$, $b$, $c$. Perhatikan contoh pemberian posisi pada tumpukan kubus berukuran $4 \times 2 \times 3$ berikut:
+
+% \begin{tikzpicture}[scale=0.55]
+%     \foreach \i in {0,1,2,3} {
+%         \foreach \j in {0,1,2} {
+%             \draw (\i,\j) rectangle (\i+1,\j+1);
+%         }
+%     }
+%     \draw (0,3) -- (1,4) -- (5,4) -- (4,3);
+%     \draw (4,0) -- (5,1) -- (5,4);
+%     \draw (1,4) -- (1,3);
+%     \draw (2,4) -- (2,3);
+%     \draw (3,4) -- (3,3);
+%     \draw (4,1) -- (5,1);
+%     \draw (4,2) -- (5,2);
+%     \node[left] at (-0.2,0.5) {\small $(1,1,1)$};
+%     \draw[->] (0.6,0.5) -- (-0.1,0.5);
+%     \node[right] at (5.2,0.5) {\small $(4,1,1)$};
+%     \draw[->] (4.4,0.5) -- (5.1,0.5);
+%     \node[right] at (5.2,1.5) {\small $(4,2,1)$};
+%     \draw[->] (4.4,1.5) -- (5.1,1.5);
+%     \node[right] at (5.2,3.5) {\small $(4,2,3)$};
+%     \draw[->] (4.4,3.5) -- (5.1,3.5);
+% \end{tikzpicture}
+
+\begin{itemize}
+    \item[(i)] Setiap kubus satuan yang memiliki posisi $a$, $b$, $c$ dengan $a+b+c$ berupa bilangan prima berisi bola merah.
+    \item[(ii)] Setiap kubus satuan yang memiliki posisi $a$, $b$, $c$ dengan $a \times b \times c$ berupa bilangan ganjil berisi bola putih.
+\end{itemize}
+Perhatikan bahwa kubus satuan yang memiliki posisi 1, 1, 1 memuat bola merah dan putih.
+\begin{itemize}
+    \item[(a)] Ada berapa bola merah pada tumpukan kubus satuan berukuran $4 \times 4 \times 4$?
+    \item[(b)] Ada berapa bola putih pada tumpukan kubus satuan berukuran $4 \times 4 \times 4$?
+    \item[(c)] Tuliskan semua posisi kubus satuan yang memuat bola merah sekaligus memuat bola putih pada tumpukan kubus satuan berukuran $4 \times 4 \times 4$?
+\end{itemize}
+% images: /uploads/diagrams/12b5b4a905ef5e5d0efb2db9a3fd54b4.png
+% Kunci: (a) 29, (b) 8, (c) (1,1,1), (1,1,3), (1,3,1), (3,1,1), (1,3,3), (3,1,3), (3,3,1), (3,3,3)
+
+% === Soal 29 | Topik: kombinatorika | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Perhatikan papan berpaku berukuran $5 \times 5$ seperti gambar di samping ini. Persegi pada contoh memuat tepat sembilan paku.
+
+% \begin{tikzpicture}[scale=0.55]
+%     \foreach \x in {0,1,2,3,4} {
+%         \foreach \y in {0,1,2,3,4} {
+%             \fill[blue] (\x,\y) circle (0.09);
+%         }
+%     }
+%     \draw[thick] (1,1) rectangle (3,3);
+%     \foreach \n/\x/\y in {1/1/3,2/2/3,3/3/3,4/1/2,5/2/2,6/3/2,7/1/1,8/2/1,9/3/1}
+%         \node[above left] at (\x,\y) {\scriptsize \n};
+% \end{tikzpicture}
+
+\begin{itemize}
+    \item[(a)] Ada berapa persegi yang memuat tepat empat buah paku?
+    \item[(b)] Ada berapa persegi yang memuat tepat lima buah paku?
+    \item[(c)] Ada berapa persegi yang memuat tepat delapan buah paku?
+    \item[(d)] Ada berapa persegi yang memuat tepat 13 buah paku?
+    \item[(e)] Ada berapa persegi yang memuat tepat 16 buah paku?
+\end{itemize}
+% images: /uploads/diagrams/b8a169b601a714cc4307203134453d80.png
+% Kunci: (a) 16, (b) 9, (c) 8, (d) 3, (e) 4
+
+% === Soal 30 | Topik: kombinatorika | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Place the numbers 1, 0, and -1 on the square of the $4 \times 4$ grid so that the eight rows and columns sums will be different.
+
+\begin{tabular}{|c|c|c|c|}
+\hline
+\phantom{-1} & \phantom{-1} & \phantom{-1} & \phantom{-1} \\ \hline
+\phantom{-1} & \phantom{-1} & \phantom{-1} & \phantom{-1} \\ \hline
+\phantom{-1} & \phantom{-1} & \phantom{-1} & \phantom{-1} \\ \hline
+\phantom{-1} & \phantom{-1} & \phantom{-1} & \phantom{-1} \\ \hline
+\end{tabular}
+% Kunci: konstruksi dengan 8 jumlah baris dan kolom berbeda
+
+% === Soal 31 | Topik: teori-bilangan | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Bilangan asli yang apabila ditambah atau dikurangi dengan suatu bilangan asli yang sama menghasilkan bilangan kuadrat sempurna disebut bilangan seimbang. Sebagai contoh, bilangan 53 adalah bilangan seimbang karena $53+28=81=9^2$ dan $53-28=25=5^2$. Temukan sebanyak mungkin bilangan seimbang yang kurang dari 50.
+% Kunci: 2, 5, 8, 10, 13, 17, 18, 20, 25, 32, 34, 37, 40, 41, 45
+
+% === Soal 32 | Topik: lainnya | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Tujuh orang pekerja dapat memotong rumput seluas tujuh kali ukuran lapangan tenis dalam waktu tujuh hari. Berapa hari waktu yang diperlukan lima orang pekerja untuk memotong rumput seluas lima kali lapangan tenis?
+% Kunci: 7 hari
+
+% === Soal 33 | Topik: geometri | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Persegipanjang besar $ABCD$ berukuran 9 cm $\times$ 5 cm. Daerah yang diwarnai hitam adalah satu-satunya bangun di dalam persegipanjang yang bukan persegi. Berapakah luas daerah yang diwarnai hitam?
+
+% \begin{tikzpicture}[scale=0.6]
+%     \draw[thick] (0,0) rectangle (9,5);
+%     \draw[thick] (4,0) -- (4,5);
+%     \draw[thick] (0,4) -- (4,4);
+%     \draw[thick] (3,4) -- (3,5);
+%     \fill (0,4) rectangle (3,5);
+%     \node[below left] at (0,0) {A};
+%     \node[below right] at (9,0) {B};
+%     \node[above right] at (9,5) {C};
+%     \node[above left] at (0,5) {D};
+% \end{tikzpicture}
+% images: /uploads/diagrams/01fe0cf81541e9f7f7183d329363b503.png
+% Kunci: 3
+
+% === Soal 34 | Topik: teori-bilangan | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Among the three numbers 2007, 2008 and 2009, what is the number that has the most positive factors?
+% Kunci: 2008
+
+% === Soal 35 | Topik: lainnya | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Kota $A$ dan kota $B$ sama-sama terletak di khatulistiwa. Kota $B$ berada 110 km di sebelah barat kota $A$. Pada suatu hari, di kota $A$ matahari terbit pukul 5.47. Jika panjang khatulistiwa adalah 40075 km, pada hari itu pukul berapakah kira-kira matahari terbit di kota $B$?
+% Kunci: 5.51
+
+% === Soal 36 | Topik: lainnya | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Berikut ini adalah gambar penanda banyaknya bensin dalam tangki suatu mobil. Tangki bensin sebuah mobil berisi seperdelapannya ($\frac{1}{8}$Full). Sesudah ditambahkan 26 liter bensin, tangki itu berisi duapertiganya ($\frac{2}{3}$Full). Berapa liter lagi bensin harus ditambahkan agar tangki itu penuh?
+
+% \begin{tikzpicture}[scale=1.2]
+%     \draw[thick] (0,0) -- (4,0);
+%     \draw[thick] (0,0) arc (180:0:2);
+%     \foreach \a in {180,150,120,90,60,30,0} {
+%         \fill ({2+2*cos(\a)},{2*sin(\a)}) circle (0.05);
+%     }
+%     \draw[thick,->] (2,0) -- ({2+1.7*cos(160)},{1.7*sin(160)});
+%     \fill (2,0) circle (0.06);
+%     \node[below] at (0,-0.1) {\textbf{E}mpty};
+%     \node[below] at (4,-0.1) {\textbf{F}ull};
+% \end{tikzpicture}
+% images: /uploads/diagrams/b0afa3137afdce33c3de04cd55740f62.png
+% Kunci: 14
+
+% === Soal 37 | Topik: geometri | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Inside a 30 cm $\times$ 20 cm rectangle, there are six squares. What is the area of the shaded region? ($\pi = 3{,}14$)
+
+% \begin{tikzpicture}[scale=0.22]
+%     \draw (0,0) rectangle (30,20);
+%     \draw (10,0) -- (10,20);
+%     \draw (20,0) -- (20,20);
+%     \draw (0,10) -- (30,10);
+%     \foreach \x/\y in {5/15,15/15,25/15,5/5,15/5,25/5} \draw (\x,\y) circle (5);
+%     \draw[thick] (0,0) -- (30,20);
+%     \begin{scope}
+%         \clip (0,0) -- (30,0) -- (30,20) -- cycle;
+%         \fill[gray!70] (25,15) circle (5);
+%         \fill[gray!70] (15,15) circle (5);
+%         \fill[gray!70] (15,5) circle (5);
+%         \fill[gray!70] (5,5) circle (5);
+%     \end{scope}
+%     \foreach \x/\y in {5/15,15/15,25/15,5/5,15/5,25/5} \draw (\x,\y) circle (5);
+%     \draw[thick] (0,0) -- (30,20);
+% \end{tikzpicture}
+% images: /uploads/diagrams/f2bd76410d37d655349de28f7d80b608.png
+% Kunci: 157
+
+% === Soal 38 | Topik: kombinatorika | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Nomor mobil terdiri dari empat angka. Berapa banyak nomor mobil yang jika dibaca dari kanan dan dari kiri sama saja?
+% Kunci: 90
+
+% === Soal 39 | Topik: geometri | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Keliling suatu daerah berbentuk seperempat lingkaran adalah $(2 + \frac{1}{2}\pi)$ cm. Berapakah luas daerah tersebut?
+% Kunci: $\pi/4$
+
+% === Soal 40 | Topik: lainnya | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Tabel di bawah ini menunjukkan nilai ujian dari 300 orang siswa. Baris kedua menunjukkan banyaknya siswa yang memperoleh nilai ujian sesuai baris pertama. Tentukan nilai ujian terendah yang harus dicapai siswa agar lebih tinggi daripada skor 75\% siswa lainnya.
+
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+Nilai ujian & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+Banyaknya siswa & 0 & 0 & 5 & 23 & 48 & 56 & 96 & 32 & 23 & 15 & 2 \\ \hline
+\end{tabular}
+% Kunci: 7
+
+% === Soal 41 | Topik: lainnya | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Setelah selesai pelajaran, semua murid SD Suka Maju mengikuti kegiatan ekstra kurikuler. Namun, 15 murid laki-laki harus pulang lebih awal. Perbandingan murid laki-laki dan perempuan sekarang 18 : 29. Beberapa menit kemudian, 45 murid perempuan juga harus pulang sebelum kegiatan berakhir. Perbandingan murid laki-laki dan perempuan sekarang menjadi 9 : 10. Ada berapa banyak murid di sekolah tersebut?
+% Kunci: 250
+
+% === Soal 42 | Topik: geometri | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Pada gambar di samping ini, $ABCD$ adalah persegi, sedangkan $DCG$ dan $BCF$ adalah segitiga sama sisi. Berapa derajat besar sudut $GEF$?
+
+% \begin{tikzpicture}[scale=1]
+%     \coordinate (A) at (0,0);
+%     \coordinate (B) at (1.8,1.8);
+%     \coordinate (C) at (0,3.6);
+%     \coordinate (D) at (-1.8,1.8);
+%     \coordinate (G) at (-2.459,4.259);
+%     \coordinate (F) at (2.459,4.259);
+%     \coordinate (E) at (0,2.839);
+%     \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%     \draw (D) -- (G) -- (C);
+%     \draw (B) -- (F) -- (C);
+%     \draw (G) -- (B);
+%     \draw (F) -- (D);
+%     \node[below] at (A) {A};
+%     \node[right] at (B) {B};
+%     \node[above] at (C) {C};
+%     \node[left] at (D) {D};
+%     \node[above left] at (G) {G};
+%     \node[above right] at (F) {F};
+%     \node[below] at (E) {E};
+% \end{tikzpicture}
+% images: /uploads/diagrams/cfbde9eeba9e8e15ae53ae35d2fe73ed.png
+% Kunci: 120
+
+% === Soal 43 | Topik: lainnya | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Harga semua barang yang dijual di sebuah toko adalah kelipatan 10. Uang terkecil yang disediakan untuk pengembalian adalah Rp.100. Untuk pengembalian di bawah Rp.100 diberlakukan aturan berikut.
+
+\begin{tabular}{|c|c|}
+\hline
+Uang kembalian yang seharusnya & Pengganti yang \\
+diterima pembeli & diterima pembeli \\ \hline \hline
+Rp.70, Rp.80, atau Rp.90 & Permen $A$ \\ \hline
+Rp.40, Rp.50, atau Rp.60 & Permen $B$ \\ \hline
+Rp.10, Rp.20, atau Rp.30 & Tidak ada \\ \hline
+\end{tabular}
+
+Harga sebenarnya permen $A$ adalah Rp.85 dan harga permen $B$ adalah Rp.45. Pada suatu hari ada 1000 pembeli yang berbelanja di toko tersebut. Untuk 1000 pembeli, toko tersebut mengeluarkan 130 permen $A$ dan 201 permen $B$. Paling banyak berapa rupiahkah keuntungan toko tersebut berkurang pada hari itu akibat aturan di atas.
+% Kunci: 2955
+
+% === Soal 44 | Topik: lainnya | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+On January 29, the standing of Group B in the 2008 Africa Cup was shown in the following table. At that time, every team had played two games. Reading the table, what is the score of the game between Ivory Coast and Benin?
+
+\begin{tabular}{|l||c|c|c|c|c|}
+\hline
+Team & Game & Win & Draw & Lost & Goal For-Against \\ \hline \hline
+Ivory Coast & 2 & 2 & 0 & 0 & 5 - 1 \\ \hline
+Mali & 2 & 1 & 1 & 0 & 1 - 0 \\ \hline
+Nigeria & 2 & 0 & 1 & 1 & 0 - 1 \\ \hline
+Benin & 2 & 0 & 0 & 2 & 1 - 5 \\ \hline
+\end{tabular}
+% Kunci: 4-1

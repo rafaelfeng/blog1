@@ -1,0 +1,22 @@
+% === Soal 43 | Topik: geometri | Sumber: OSN SD 2011 | Tipe: fillinblank ===
+Dua buah segi banyak pada gambar di bawah ini memenuhi sifat:
+\begin{itemize}
+\item[(a)] tiap titik sudutnya berada pada titik noktah,
+\item[(b)] memuat 4 (empat) titik noktah di dalamnya.
+\end{itemize}
+Pada contoh di atas, segi banyak di sebelah kiri mempunyai luas enam satuan luas dan segi banyak di sebelah kanan mempunyai luas sebanyak lima satuan luas. Buatlah sebanyak mungkin segi banyak dengan sifat (a) dan (b) di atas, yang mempunyai luas lima satuan dan tidak saling kongruen.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.6, thick]
+% \foreach \x in {0,...,3} \foreach \y in {0,...,6} \fill (\x,\y) circle (3pt);
+% \draw (1,6) -- (3,5) -- (3,4) -- (2,2) -- (1,4) -- (0,4) -- cycle;
+% \end{tikzpicture}
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.6, thick]
+% \foreach \x in {4,...,7} \foreach \y in {0,...,6} \fill (\x,\y) circle (3pt);
+% \draw (5,5) -- (6,2) -- (5,0) -- (4,2) -- cycle;
+% \end{tikzpicture}
+% images: /uploads/diagrams/51e142734c25dd7f9af36a0d3f3c40de.png
+% images: /uploads/diagrams/655e19ba5d3c7e8db3e456d680b81e8c.png
+% Kunci: several; e.g. triangles (0,0), (1,0), (a,10) for a in {2, 3, 4, 7, 8, 9}

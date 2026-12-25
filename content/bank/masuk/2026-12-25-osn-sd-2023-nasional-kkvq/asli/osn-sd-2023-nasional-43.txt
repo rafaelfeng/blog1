@@ -1,0 +1,26 @@
+% === Soal 43 | Topik: kombinatorika | Sumber: OSN SD 2023 | Tipe: fillinblank ===
+Letakkan semua bilangan 1, 2, 3, 4, 5, dan 6 pada petak $x_1, x_2, x_3$ dan pada garis $e_4, e_1, e_2$ sehingga jumlahan tiga bilangan yang menempati dua petak dan satu garis yang menghubungkan kedua petak tersebut sama. Jumlahan tersebut disebut dengan angka ajaib. Tuliskan posisi bilangan yang mungkin sehingga diperoleh angka ajaib 9, 10, 11, dan 12 pada lembar jawab yang tersedia.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.0, thick]
+% \draw (0,2) -- (-1.8,0) -- (1.8,0) -- cycle;
+% \draw[fill=white] (-0.3,1.75) rectangle (0.3,2.35);
+% \draw[fill=white] (-2.1,-0.3) rectangle (-1.5,0.3);
+% \draw[fill=white] (1.5,-0.3) rectangle (2.1,0.3);
+% \node at (0,2.05) {$x_1$};
+% \node at (-1.8,0) {$x_2$};
+% \node at (1.8,0) {$x_3$};
+% \node[left] at (-1,1.1) {$e_4$};
+% \node[right] at (1,1.1) {$e_1$};
+% \node[below] at (0,0) {$e_2$};
+% \end{tikzpicture}
+
+Penempatan yang memenuhi (petak $x_1, x_2, x_3$; garis $e_4$ sisi kiri, $e_1$ sisi kanan, $e_2$ sisi bawah):
+\begin{itemize}
+\item[A.] Angka ajaib 9: $x_1 = 1, x_2 = 2, x_3 = 3$; $e_4 = 6, e_1 = 5, e_2 = 4$.
+\item[B.] Angka ajaib 10: $x_1 = 1, x_2 = 3, x_3 = 5$; $e_4 = 6, e_1 = 4, e_2 = 2$.
+\item[C.] Angka ajaib 11: $x_1 = 2, x_2 = 4, x_3 = 6$; $e_4 = 5, e_1 = 3, e_2 = 1$.
+\item[D.] Angka ajaib 12: $x_1 = 4, x_2 = 5, x_3 = 6$; $e_4 = 3, e_1 = 2, e_2 = 1$.
+\end{itemize}
+% images: /uploads/diagrams/6c9b5ebd2a4633fc11a46cf95d894840.png
+% Kunci: magic 9, 10, 11, 12 as listed

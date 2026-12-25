@@ -1,0 +1,29 @@
+% === Soal 40 | Topik: kombinatorika | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Gambar-1 memperlihatkan dua buah lingkaran yang tidak berimpit yang dapat berpotongan maksimum di dua titik. Jika lingkarannya ada tiga buah, maka maksimum banyaknya titik potong ada 6 buah (Gambar-2).
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+% \draw[thick] (0,0) circle (1);
+% \draw[thick] (1.2,0) circle (1);
+% \node[below] at (0.6,-1.4) {\small Gambar-1};
+% \end{tikzpicture}
+
+\qquad
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+% \draw[thick] (0,0.6) circle (1);
+% \draw[thick] (1.2,0.6) circle (1);
+% \draw[thick] (0.6,-0.4) circle (1);
+% \node[below] at (0.6,-1.8) {\small Gambar-2};
+% \end{tikzpicture}
+
+Pertanyaan:
+\begin{itemize}
+\item[a.] Jika lingkarannya ada 4 buah, berapa maksimum banyaknya titik potong?
+\item[b.] Jika lingkarannya ada 5 buah, berapa maksimum banyaknya titik potong?
+\item[c.] Jika lingkarannya ada 10 buah, berapa maksimum banyaknya titik potong?
+\end{itemize}
+% images: /uploads/diagrams/7fceaccc486b1625ec3ca3a2182e71f6.png
+% images: /uploads/diagrams/1dfffa6fd34c5bfca15d5fba00d25984.png
+% Kunci: (a) 12; (b) 20; (c) 90

@@ -1,0 +1,40 @@
+% ---
+% id: osn-sd-2008-nasional-8
+% status: tinjau
+% sumber:
+%   label: OSN SD 2008 Nasional/8
+%   kompetisi: OSN SD
+%   tahun: 2008
+%   jenjang: SD
+%   babak: Nasional
+%   nomor: '8'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN SD 2008
+%   asal: masuk/2026-12-25-osn-sd-2008-nasional-mmrc/Soal_OSN_Matematika_SD_2008.txt
+%   ditambahkan: '2026-12-25'
+% jawaban: '21'
+% asli: content/bank/masuk/2026-12-25-osn-sd-2008-nasional-mmrc/asli/osn-sd-2008-nasional-8.txt
+% ---
+\begin{problem}
+The heights of three poles $A$, $B$, and $C$ are 3 m, 10 m, and 5 m, respectively. The distance between pole $A$ and pole $C$ is 30 m. The pole $B$ is between pole $A$ and pole $C$. A light is put at the top end of pole $B$. The length of the shadow of pole $A$ equals the length of the shadow of pole $C$. The distance between pole $A$ and pole $B$ is \dots.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.32]
+ \draw[thick] (0,0) -- (30,0);
+ \draw[thick] (0,0) -- (0,3);
+ \draw[thick] (21,0) -- (21,10);
+ \draw[thick] (30,0) -- (30,5);
+ \node[above] at (0,3) {A};
+ \node[left] at (0,1.5) {3 m};
+ \node[above] at (21,10) {B};
+ \node[left] at (21,5) {10 m};
+ \node[above] at (30,5) {C};
+ \node[right] at (30,2.5) {5 m};
+ \draw[dashed,<->] (0,-1.5) -- (30,-1.5);
+ \node[below] at (15,-1.5) {30 m};
+ \fill (21,10.4) circle (0.25);
+ \foreach \a in {60,120,150,30} \draw[thin] (21,10.4) -- ++(\a:0.7);
+\end{tikzpicture}
+\end{center}
+\end{problem}

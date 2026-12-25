@@ -1,0 +1,37 @@
+% ---
+% id: osn-sd-2005-nasional-27
+% status: tinjau
+% sumber:
+%   label: OSN SD 2005 Nasional/27
+%   kompetisi: OSN SD
+%   tahun: 2005
+%   jenjang: SD
+%   babak: Nasional
+%   nomor: '27'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN SD 2005
+%   asal: masuk/2026-12-25-osn-sd-2005-nasional-1q4j/Soal_OSN_tingkat_Nasional_Matematika_SD_2005.txt
+%   ditambahkan: '2026-12-25'
+% jawaban: 162000 cm$^3$
+% asli: content/bank/masuk/2026-12-25-osn-sd-2005-nasional-1q4j/asli/osn-sd-2005-nasional-27.txt
+% ---
+\begin{problem}
+A spatial figure is put on a tiled floor. Each tile is a square of size $30cm \times 30cm$. What is the volume of the figure?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8,x={(1cm,0cm)},y={(0.25cm,0.5cm)},z={(0cm,1cm)}]
+\foreach \d in {-1,...,3} \draw[gray] (-1,\d,0) -- (4,\d,0);
+\foreach \x in {-1,...,4} \draw[gray] (\x,-1,0) -- (\x,3,0);
+\filldraw[fill=gray!45] (0,2,0) -- (1,0,0) -- (1,0,3) -- (0,2,3) -- cycle;
+\filldraw[fill=white] (1,0,0) -- (2,2,0) -- (2,2,3) -- (1,0,3) -- cycle;
+\fill[pattern=vertical lines] (1,0,0) -- (2,2,0) -- (2,2,3) -- (1,0,3) -- cycle;
+\filldraw[fill=gray!70] (0,2,3) -- (2,2,3) -- (1,0,3) -- cycle;
+\foreach \h in {1,2} \draw[very thick] (0,2,\h) -- (1,0,\h) -- (2,2,\h);
+\foreach \h in {0,1,2} {
+ \draw (2.6,2,\h+0.05) -- (2.75,2,\h+0.05) -- (2.75,2,\h+0.95) -- (2.6,2,\h+0.95);
+ \node[right] at (2.8,2,\h+0.5) {\small 30cm};
+}
+\end{tikzpicture}
+\end{center}
+\end{problem}

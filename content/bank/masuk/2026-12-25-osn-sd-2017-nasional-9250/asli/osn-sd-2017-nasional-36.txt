@@ -1,0 +1,12 @@
+% === Soal 36 | Topik: kombinatorika | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Diberikan papan berpetak 6 x 6 dan 12 triominos berbagai warna. Susunlah triominos-triominos tersebut sehingga menutupi papan berpetak 6 x 6 dan tidak boleh ada dua triominos yang membentuk persegi panjang 2x3 atau 3x2.
+
+% \begin{tikzpicture}[scale=0.5]
+%         \foreach \x in {0,...,11} \draw[gray!50,dashed] (\x-0.5,-0.4) -- (\x-0.5,7.4);
+%         \foreach \y in {0,...,7} \draw[gray!50,dashed] (-0.9,\y) -- (10.9,\y);
+%         \filldraw[fill=orange!12,draw=orange!70!black] (-0.5,0) rectangle (5.5,6);
+%         \filldraw[fill=blue!10,draw=blue!70!black,thick] (7.5,6) -- (9.5,6) -- (9.5,4) -- (8.5,4) -- (8.5,5) -- (7.5,5) -- cycle;
+%         \node at (8.5,6.5) {\small triominos};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/7264f50eaf70f915d5b2fa4ab071a400.png
+% Kunci: konstruksi terbuka

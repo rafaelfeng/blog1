@@ -1,0 +1,505 @@
+% Judul  : Soal OSN tingkat Nasional Matematika SD 2012
+% Bundle : SD / OSN SD
+% Set ID : soal-osn-tingkat-nasional-matematika-sd-ubgpzj
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SD.
+% Item   : 44
+%====================================================================
+
+% === Soal 1 | Topik: lainnya | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Tiga calon bupati yaitu Amir, Budi dan Chairul mengikuti pemilihan ketua daerah. Amir mendapat suara tiga kali suara Budi dan Chairul mendapat suara dua kali suara Amir. Jika jumlah suara yang ada adalah 30.000 suara, banyak suara yang diperoleh Budi adalah $\dots$.
+% Kunci: 3000
+
+% === Soal 2 | Topik: lainnya | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Suatu Karang Taruna akan membuat lapangan voli di kampungnya. Ukuran lapangan tersebut idealnya adalah $18\text{ m}\times 9\text{ m}$ seperti pada gambar berikut. Sayangnya, lahan yang tersedia hanya berukuran $17\text{ m} \times 9\text{ m}$. Ukuran maksimum lapangan yang dapat dibuat dengan perbandingan panjang dan lebar lapangan yang sama dengan ukuran ideal adalah $\dots\text{ m} \times \dots\text{ m}$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.35]
+%         \draw (0,0) rectangle (18,9);
+%         \draw (6,0) -- (6,9);
+%         \draw (9,0) -- (9,9);
+%         \draw (12,0) -- (12,9);
+%         \draw[<->] (0,-1) -- node[below] {$9$ m} (9,-1);
+%         \draw[<->] (9,10) -- node[above] {$3$ m} (12,10);
+%         \draw[<->] (19,0) -- node[right] {$9$ m} (19,9);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/028a9fe0d0a3abcb82fbb7494f45e026.png
+% Kunci: 17 m $\times$ 8,5 m
+
+% === Soal 3 | Topik: lainnya | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Pada hari lebaran, Pak Samsul ingin membagikan sejumlah uang kepada cucu-cucunya. Pak Samsul membagi cucu-cucunya ke dalam beberapa kategori, yaitu usia TK, SD, SMP dan SMA. Dari sejumlah uang yang disiapkan, $\frac{2}{15}$-nya untuk usia TK, $\frac{1}{5}$-nya untuk usia SD, dan $\frac{1}{3}$-nya untuk usia SMP, dan sisanya untuk usia SMA. Bagian untuk usia SMA adalah $\dots$ bagian.
+% Kunci: 1/3
+
+% === Soal 4 | Topik: lainnya | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Sebuah peta mempunyai skala $1 : 1.000.000$. Pada peta tersebut terdapat daerah A yang luasnya $3\text{ cm}^{2}$. Luas sebenarnya dari daerah A adalah $\dots\text{ km}^{2}$.
+% Kunci: 300
+
+% === Soal 5 | Topik: lainnya | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Suatu barcode, seperti yang ditampilkan pada gambar di bawah ini, disusun dari sejumlah pita hitam dan putih secara bergantian. Sisi terluar dari barcode selalu terdiri dari pita-pita berwarna hitam. Setiap pita, baik yang berwarna hitam atau putih, mempunyai lebar 1 atau 2 satuan panjang. Jika setiap barcode mempunyai lebar 12 satuan panjang, paling banyak pita yang ada dalam sebuah barcode adalah $\dots$ buah.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.5]
+%         \fill (0,0) rectangle (2,6);
+%         \fill (3,0) rectangle (4,6);
+%         \fill (6,0) rectangle (7,6);
+%         \fill (9,0) rectangle (11,6);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/b713b5cbf44064b89b63d956195e170c.png
+% Kunci: 11
+
+% === Soal 6 | Topik: geometri | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+The area of rectangle ABGH $= 7{,}5\text{ cm}^{2}$.
+If AF is parallel to BE, and CF is parallel to DE,
+then the area of CDEF is $\dots\text{ cm}^{2}$.
+% Kunci: 7,5
+
+% === Soal 7 | Topik: teori-bilangan | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+The decimal form of $\frac{3}{32}$ is $0{,}09375$. The decimal form of $\frac{29}{32}$ is $\dots$.
+% Kunci: 0,90625
+
+% === Soal 8 | Topik: lainnya | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Pada sebuah komidi putar (lihat gambar di bawah ini sebagai ilustrasi) terdapat sejumlah kursi yang dinomori mulai nomor 1 terurut searah putaran jarum jam.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.7]
+%         \draw (-2.8,-2.75) -- (2.8,-2.75);
+%         \draw[thick] (0,0) circle (2);
+%         \foreach \a in {90,135,180,225,270,315,0,45} {
+%             \draw[double] (0,0) -- (\a:2);
+%             \draw[fill=white,shift={(\a:2)}] (-0.22,-0.14) rectangle (0.22,0.14);
+%         }
+%         \draw[very thick] (-1.3,-2.75) -- (0,0) -- (1.3,-2.75);
+%         \fill (0,0) circle (0.14);
+%     \end{tikzpicture}
+
+Jika kursi nomor 8 berada paling bawah, maka kursi nomor 25 berada paling atas. Banyaknya kursi yang ada di komidi putar tersebut adalah $\dots$ buah.
+% images: /uploads/diagrams/05a66d4bdf2a639aa79b6ae5d42208ff.png
+% Kunci: 34
+
+% === Soal 9 | Topik: lainnya | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Budi bekerja pada suatu perusahaan. Ia memutuskan untuk berhenti bekerja pada perusahaan itu apabila jumlah usia dan masa kerjanya sama dengan 75. Saat ini ia berusia 40 tahun dan telah bekerja selama 13 tahun. Usia Budi ketika ia berhenti bekerja pada perusahaan itu adalah $\dots$ tahun.
+% Kunci: 51
+
+% === Soal 10 | Topik: geometri | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Pada persegi ABCD, ABC dan ADC masing-masing adalah seperempat lingkaran dengan pusat berturut-turut B dan D. Jika panjang AB $= 1$ cm maka luas daerah yang diarsir adalah $\dots\text{ cm}^{2}$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=2.2]
+%         \begin{scope}
+%             \clip (0,0) rectangle (1,1);
+%             \clip (1,0) circle (1);
+%             \clip (0,1) circle (1);
+%             \fill[pattern=vertical lines] (0,0) rectangle (1,1);
+%         \end{scope}
+%         \draw (0,0) rectangle (1,1);
+%         \draw (0,0) arc (180:90:1);
+%         \draw (0,0) arc (270:360:1);
+%         \node[below left] at (0,0) {A};
+%         \node[below right] at (1,0) {B};
+%         \node[above right] at (1,1) {C};
+%         \node[above left] at (0,1) {D};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/2d132c54d31f69d81a6af375a5c49a0d.png
+% Kunci: 4/7
+
+% === Soal 11 | Topik: teori-bilangan | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Satu batang besi dengan panjang 100 cm dipanaskan sehingga panjangnya bertambah 10\%. Sesudah itu besi tersebut didinginkan kembali sehingga panjangnya berkurang 10\%. Panjang besi sekarang adalah $\dots$ cm.
+% Kunci: 99
+
+% === Soal 12 | Topik: geometri | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+If $\angle ABF = 148^{o}$, BC = CF and CD = DF, then $\angle EDF = \dots^{o}$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9]
+%         \draw (0,0) -- (7.3,0);
+%         \fill (0,0) circle (0.06) node[below] {A};
+%         \fill (1,0) circle (0.04) node[below] {B};
+%         \fill (3.5,0) circle (0.04) node[below] {C};
+%         \fill (6.351,0) circle (0.04) node[below] {D};
+%         \fill (7.3,0) circle (0.06) node[below] {E};
+%         \fill (4.596,2.247) circle (0.04) node[above] {F};
+%         \draw (1,0) -- (4.596,2.247) -- (3.5,0);
+%         \draw (4.596,2.247) -- (6.351,0);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/13b50b86d75663408f10c502301d67de.png
+% Kunci: 128
+
+% === Soal 13 | Topik: lainnya | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Hasil kali 120 dan bilangan A merupakan bilangan kuadrat sempurna. Nilai terkecil A adalah $\dots$.
+% Kunci: 30
+
+% === Soal 14 | Topik: geometri | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Terdapat dua buah segitiga, yang satu segitiga lancip dan satu lagi segitiga tumpul. Deni mengukur empat sudut di kedua segitiga tersebut, dan hasilnya adalah $120^{o}$, $80^{o}$, $55^{o}$ dan $10^{o}$. Besar sudut terkecil di segitiga lancip tersebut adalah $\dots^{o}$.
+% Kunci: 45
+
+% === Soal 15 | Topik: lainnya | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Amir akan menyumbangkan 70 buah buku dan 84 buah pensil ke beberapa panti asuhan. Dia ingin membagi habis secara adil. Tiap panti asuhan harus mendapat buku yang sama banyaknya dengan panti asuhan lain. Demikian juga dengan pensil, dia ingin tiap panti asuhan mendapat pensil yang sama banyaknya dengan panti asuhan lainnya. Paling banyak panti asuhan yang dapat menerima sumbangan adalah $\dots$.
+% Kunci: 14
+
+% === Soal 16 | Topik: teori-bilangan | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Sebanyak 20 kartu bernomorkan 1 hingga 20 dibagi menjadi beberapa kelompok. Setiap kelompok minimal berisi dua kartu. Setiap dua kartu pada kelompok yang sama, nilai FPB dari nomor-nomor kartu tersebut sama dengan 1 atau 2. Paling sedikit banyaknya kelompok yang harus dibentuk adalah $\dots$.
+% Kunci: 6
+
+% === Soal 17 | Topik: lainnya | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Di suatu taman rekreasi terdapat permainan kereta api super cepat. Kereta api super cepat tersebut satu putarannya memakan waktu 15 menit, dan permainannya dimulai pada pukul 9.00, pukul 9.15, pukul 9.30, dan seterusnya. Dalam satu putaran, permainan tersebut hanya dapat menampung paling banyak 30 pengunjung. Petugas permainan tersebut mencatat banyaknya pengunjung yang datang di setiap periode waktu yang panjangnya 15 menit, seperti yang ditampilkan di gambar berikut.
+
+Jika diterapkan aturan yang datang duluan dilayani duluan, maka banyaknya pengunjung yang datang selama periode waktu $8.45-11.00$ yang harus menunggu lebih dari 15 menit sebelum naik kereta api super cepat tersebut adalah $\dots$ orang.
+% Kunci: 108
+
+% === Soal 18 | Topik: lainnya | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Di suatu bazar hasil pertanian, 10 buah tomat dapat ditukar dengan 1 butir kelapa. 1 butir kelapa dan 5 buah tomat dapat ditukar dengan 3 buah pepaya. 4 buah pepaya dapat ditukar dengan seekor ayam. Seorang petani tomat membawa sejumlah tomat ke bazar tersebut, dan akan menukarkannya sehingga dia paling sedikit mendapatkan satu butir kelapa, sebuah pepaya, dan seekor ayam. Paling sedikit petani tersebut harus membawa tomat sebanyak $\dots$ buah.
+% Kunci: 40
+
+% === Soal 19 | Topik: kombinatorika | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Pada suatu kompetisi sepak bola ditentukan bahwa nilai 3, 1, atau 0 berturut-turut diberikan kepada setiap kesebelasan yang menang, seri, atau kalah pada suatu pertandingan. Kesebelasan A dan B sama-sama telah menyelesaikan 20 kali pertandingan. Diketahui:
+\begin{itemize}
+    \item Nilai keduanya adalah kurang dari 60 dan lebih dari 52.
+    \item Nilai keduanya sama.
+    \item Banyak pertandingan yang dimenangkan keduanya berbeda.
+\end{itemize}
+Nilai kedua kesebelasan tersebut masing-masing adalah $\dots$.
+% Kunci: 54
+
+% === Soal 20 | Topik: geometri | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Banyak segitiga pada gambar berikut adalah $\dots$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.1]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (4,0);
+%         \coordinate (C) at (4,4);
+%         \coordinate (D) at (0,4);
+%         \coordinate (M) at (2,4);
+%         \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%         \draw (A) -- (C);
+%         \draw (B) -- (D);
+%         \draw (A) -- (M) -- (B);
+%         \node[below left] at (A) {A};
+%         \node[below right] at (B) {B};
+%         \node[above right] at (C) {C};
+%         \node[above left] at (D) {D};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/44b322fc7a8b4d9e5ff49c52de06743a.png
+% Kunci: 48
+
+% === Soal 21 | Topik: teori-bilangan | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+The number $n$ is an one-digit positive integer. If we divide 2981 by $n$, the remainder is 6. If we divide 2983 by $n$, the reminder is $\dots$.
+% Kunci: 1
+
+% === Soal 22 | Topik: lainnya | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Pada gambar berikut, sisi-sisi persegi besar menyinggung lingkaran dan titik-titik sudut persegi kecil terletak pada lingkaran. Perbandingan luas daerah yang diarsir dengan luas persegi besar adalah $\dots : \dots$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.4]
+%         \draw (0,0) rectangle (4,4);
+%         \fill[pattern=north east lines] (2,2) circle (2);
+%         \fill[white] (0.59,0.59) rectangle (3.41,3.41);
+%         \draw (2,2) circle (2);
+%         \draw (0.59,0.59) rectangle (3.41,3.41);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/afaeff5c695a10edb054d30a44cab2cc.png
+% Kunci: 2:7
+
+% === Soal 23 | Topik: geometri | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+The square dartboard shown below is divided into four areas A, B, C, and D. All squares in area A have the same value. All squares in area B have the same value, and all squares in area C have the same value. The squares in areas A, B, C, and D have the same total value. All squares have positive integer value. Budi shot three darts onto the dartboard, and the total value he got is 33. The value of square D is $\dots$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.45]
+%         \fill[gray!60] (1,5) rectangle (6,6);
+%         \fill[gray!60] (1,1) rectangle (2,5);
+%         \fill[gray!60] (5,1) rectangle (6,5);
+%         \fill[gray!60] (1,1) rectangle (6,2);
+%         \fill[gray!30] (2,4) rectangle (5,5);
+%         \fill[gray!30] (2,2) rectangle (3,4);
+%         \fill[gray!30] (4,2) rectangle (5,4);
+%         \fill[gray!30] (2,2) rectangle (5,3);
+%         \fill[gray!60] (3,3) rectangle (4,4);
+%         \node at (0.5,6.5) {A};
+%         \node at (1.5,5.5) {B};
+%         \node at (2.5,4.5) {C};
+%         \node at (3.5,3.5) {D};
+%         \draw[step=1] (0,0) grid (7,7);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/9fd69455fe20d51d4113cda6c4e1edf0.png
+% Kunci: 16
+
+% === Soal 24 | Topik: geometri | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Di luar jajargenjang ABCD terdapat titik E. Garis AE dan DE memotong sisi BC berturut-turut di G dan F. Jika BCD $= 43^{o}$, BAE $= 8^{o}$, dan CDE $= 14^{o}$, maka besar $\angle AED$ adalah $\dots^{o}$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.1]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (3.5,0);
+%         \coordinate (C) at (5.548,1.910);
+%         \coordinate (D) at (2.048,1.910);
+%         \coordinate (E) at (6.208,0.8725);
+%         \coordinate (G) at (4.121,0.5793);
+%         \coordinate (F) at (4.810,1.2215);
+%         \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%         \draw (A) -- (E) -- (D);
+%         \node[below left] at (A) {A};
+%         \node[below] at (B) {B};
+%         \node[above right] at (C) {C};
+%         \node[above left] at (D) {D};
+%         \node[right] at (E) {E};
+%         \node[above left] at (G) {G};
+%         \node[below right] at (F) {F};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/fdc5891931e843a3aac0adaf1e55360e.png
+% Kunci: 22
+
+% === Soal 25 | Topik: teori-bilangan | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+A adalah bilangan prima yang lebih besar dari 100.000 dan sisa A dibagi 6 tidak sama dengan 1, maka sisa A dibagi 6 adalah $\dots$.
+% Kunci: 5
+
+% === Soal 26 | Topik: lainnya | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Toko kopi Aroma mempunyai persediaan kopi arabika dan kopi robusta. Harga tiap kilogram kopi arabika adalah Rp.70.000,00 sedangkan harga tiap kilogram kopi robusta adalah Rp.50.000,00. Karena banyak konsumen yang menyukai kopi campuran antara arabika dan robusta, mereka mencampur kopi arabika senilai Rp.280.000,00 dengan kopi robusta senilai Rp.300.000,00. Berapa harga 1 kg kopi campuran tersebut?
+% Kunci: Rp58.000,00
+
+% === Soal 27 | Topik: lainnya | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Ayah Budi sedang membangun rumah. Budi diminta membantu menghitung jumlah ubin yang diperlukan. Di bawah ini adalah denah ruangan yang akan dipasangi ubin, beserta ketentuan ukurannya.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.45]
+%         \draw (0,0) -- (9.6,0) -- (9.6,6) -- (8,6) -- (8,10) -- (0,10) -- cycle;
+%         \node[left] at (0,5) {a};
+%         \node[below] at (4.8,0) {b};
+%         \node[right] at (9.6,3) {c};
+%         \node[above] at (8.8,6) {d};
+%         \node[right] at (8,8) {e};
+%         \node[above] at (4,10) {f};
+%     \end{tikzpicture}
+
+Ukuran: $a = 10$ m, $b = 120\%$ dari $f$, $c =$ satu setengah kali panjang $e$, dan $f = \frac{4}{5}$ dari $a$. Jika ukuran ubin yang digunakan adalah $40 \times 40$ cm, berapa banyak ubin yang diperlukan?
+% images: /uploads/diagrams/8013e6038e0238f35c6d9f21a7380a69.png
+% Kunci: 560
+
+% === Soal 28 | Topik: teori-bilangan | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Ibu Ani membeli susu bubuk dalam kemasan kotak kertas dengan lebar 5 cm, panjang 10 cm, dan tinggi 15 cm. Dalam kemasan tersebut, susu bubuk mengisi 80\% kotak. Kemudian susu tersebut akan disimpan dalam kotak plastik dengan lebar 10 cm, panjang 15 cm, dan tinggi 5 cm. Berapakah ketinggian susu dalam kotak plastik tersebut?
+% Kunci: 4 cm
+
+% === Soal 29 | Topik: lainnya | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Pada pukul 7.00 Anto mulai bersepeda dengan kecepatan tetap 20 km/jam. Pada pukul 7.30 Budi menyusul Anto menggunakan motor dengan kecepatan tetap 50 km/jam. Pada pukul berapa Budi bertemu Anto?
+% Kunci: pukul 7.50
+
+% === Soal 30 | Topik: geometri | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Adi dan Budi masing-masing diberi kertas persegi panjang dengan ukuran yang sama. Keduanya kemudian menggunting persegi panjang tersebut, dan masing-masing menghasilkan dua persegi panjang. Adi melakukan pengguntingan seperti di gambar (i) dan menghasilkan dua persegi panjang dengan total keliling dua persegi panjangnya 80 cm, sementara Budi melakukan pengguntingan seperti di gambar (ii) dan menghasilkan dua persegi panjang dengan total keliling dua persegi panjangnya 100 cm. Tentukan keliling persegi panjang sebelum digunting.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.3]
+%         \draw (0,0) rectangle (20,10);
+%         \draw (10,0) -- (10,10);
+%         \node[above left] at (0,10) {A};
+%         \node[above right] at (20,10) {B};
+%         \node[below left] at (0,0) {D};
+%         \node[below right] at (20,0) {C};
+%         \node[below] at (10,-1) {(i)};
+%         \begin{scope}[shift={(10,11.8)},scale=0.5]
+%             \draw (-0.6,1.8) circle (0.5);
+%             \draw (0.6,1.8) circle (0.5);
+%             \draw (-0.35,1.35) -- (0.5,-1.2);
+%             \draw (0.35,1.35) -- (-0.5,-1.2);
+%         \end{scope}
+%         \begin{scope}[shift={(26,0)}]
+%         \draw (0,0) rectangle (20,10);
+%         \draw (0,5) -- (20,5);
+%         \node[above left] at (0,10) {A};
+%         \node[above right] at (20,10) {B};
+%         \node[below left] at (0,0) {D};
+%         \node[below right] at (20,0) {C};
+%         \node[below] at (10,-1) {(ii)};
+%         \begin{scope}[shift={(21.8,5)},rotate=-90,scale=0.5]
+%             \draw (-0.6,1.8) circle (0.5);
+%             \draw (0.6,1.8) circle (0.5);
+%             \draw (-0.35,1.35) -- (0.5,-1.2);
+%             \draw (0.35,1.35) -- (-0.5,-1.2);
+%         \end{scope}
+%         \end{scope}
+%     \end{tikzpicture}
+% images: /uploads/diagrams/3a1d26e3ac1084306dd0a80bc068b4f6.png
+% Kunci: 60 cm
+
+% === Soal 31 | Topik: kombinatorika | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Dalam suatu kompetisi sepakbola terdapat enam kesebelasan peserta. Setiap kesebelasan bertanding tepat satu kali melawan tiap kesebelasan lainnya. Kesebelasan yang menang dalam suatu pertandingan mendapatkan nilai 3, sedangkan kesebelasan yang kalah mendapat nilai 0. Pada pertandingan yang berakhir seri, masing-masing kesebelasan mendapatkan nilai 1. Pada kompetisi tersebut total nilai yang dimiliki semua kesebelasan adalah 40. Berapa kali pertandingan di kompetisi tersebut yang berakhir seri?
+% Kunci: 5
+
+% === Soal 32 | Topik: geometri | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Titik L adalah titik pusat lingkaran yang melewati A dan K. Titik K adalah titik pusat lingkaran yang melewati B, C, dan L. Jika $\angle CBK = 39^{o}$. Berapakah besar $\angle LAK$?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+%         \coordinate (K) at (0,0);
+%         \coordinate (B) at (4,0);
+%         \coordinate (L) at (-3.316,2.237);
+%         \coordinate (A) at (-6.632,0);
+%         \coordinate (C) at (-0.832,3.913);
+%         \draw (A) -- (B);
+%         \draw (A) -- (C) -- (B);
+%         \draw (L) arc (146:0:4);
+%         \draw (A) arc (214:326:4);
+%         \fill (L) circle (0.07);
+%         \fill (K) circle (0.07);
+%         \node[above left] at (L) {L};
+%         \node[above] at (K) {K};
+%         \node[left] at (A) {A};
+%         \node[below right] at (B) {B};
+%         \node[above] at (C) {C};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/23d42400c2ba0a8805e4ba24326e0cfe.png
+% Kunci: 34
+
+% === Soal 33 | Topik: lainnya | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Pak Amir membeli sejumlah mangga untuk dijual di toko buah miliknya. Jika dia menjual mangga tersebut Rp. 2000 per buah, dia akan rugi sebanyak Rp.8.000,00. Jika dia menjual Rp.3.000,00 per buah, dia akan untung sebanyak Rp.32.000,00. Berapa harga pembelian mangga tersebut per buahnya?
+% Kunci: Rp2.200,00
+
+% === Soal 34 | Topik: geometri | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Adi cuts a rectangle into six rectangles as seen in the following figure.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.35]
+%         \draw (0,0) rectangle (10,15);
+%         \draw (6,0) -- (6,15);
+%         \draw (0,10.5) -- (6,10.5);
+%         \draw (0,9.5) -- (6,9.5);
+%         \draw (6,10.5) -- (10,10.5);
+%         \draw (6,4.5) -- (10,4.5);
+%     \end{tikzpicture}
+
+The total perimeters of the six rectangles is 120 cm. What is the area of the rectangle before cutting?
+% images: /uploads/diagrams/d478f1d58c61a746ce4d21822278c8b6.png
+% Kunci: 150
+
+% === Soal 35 | Topik: teori-bilangan | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+On what letter in the following figure the number $\frac{1}{5}$ lies exactly?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.2]
+%         \draw (0,0) -- (6,0);
+%         \foreach \x/\l in {0/$\frac{1}{6}$,1.2/A,2.4/B,3.6/C,4.8/D,6/$\frac{1}{4}$} {
+%             \draw (\x,0) -- (\x,0.25);
+%             \node[below] at (\x,-0.1) {\l};
+%         }
+%     \end{tikzpicture}
+% images: /uploads/diagrams/2f0749195c4adad6579fc8ccb6f92d1c.png
+% Kunci: B
+
+% === Soal 36 | Topik: lainnya | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Jika keran air dibuka, seharusnya bak mandi yang kosong akan tepat terisi penuh setelah 10 menit. Namun karena bak tersebut bocor, bak baru akan berisi penuh setelah 15 menit. Jika dalam kondisi penuh kran air ditutup, butuh berapa menitkah bak air itu menjadi kosong?
+% Kunci: 30 menit
+
+% === Soal 37 | Topik: geometri | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+KLMN is a rectangle with KL = 12 cm and LM = 8 cm.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.45]
+%         \coordinate (K) at (0,0);
+%         \coordinate (L) at (12,0);
+%         \coordinate (M) at (12,8);
+%         \coordinate (N) at (0,8);
+%         \coordinate (P) at (4,8);
+%         \coordinate (Q) at (8,8);
+%         \coordinate (O) at (0,4);
+%         \coordinate (R) at (9,1);
+%         \draw (K) -- (L) -- (M) -- (N) -- cycle;
+%         \draw (O) -- (L);
+%         \fill[pattern=north east lines] (P) -- (Q) -- (R) -- cycle;
+%         \draw (P) -- (Q) -- (R) -- cycle;
+%         \node[below left] at (K) {K};
+%         \node[below right] at (L) {L};
+%         \node[above right] at (M) {M};
+%         \node[above left] at (N) {N};
+%         \node[above] at (P) {P};
+%         \node[above] at (Q) {Q};
+%         \node[left] at (O) {O};
+%         \node[below right] at (R) {R};
+%     \end{tikzpicture}
+
+If NP = PQ = QM, KO = ON, and LO = 4 LR. What is the area of triangle PRQ?
+% images: /uploads/diagrams/05fa7bfaa648a9d54f4e50ca13bc5d85.png
+% Kunci: 14
+
+% === Soal 38 | Topik: lainnya | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Jika Andi, Bernan, dan La Ode mengerjakan suatu pekerjaan sendiri-sendiri, dibutuhkan waktu berturut-turut 3 jam, 4 jam, dan 6 jam. Ketiganya dapat bekerja sama mengerjakan pekerjaan tersebut dengan kecepatan kerja yang sama dengan kalau mereka mengerjakannya sendirian. Pada suatu saat, Andi dan La Ode bersama-sama mengerjakan pekerjaan tersebut. Beberapa saat kemudian, Bernan datang membantu. Pekerjaan tersebut ternyata dapat diselesaikan dalam waktu 1,5 jam. Berapa lama Bernan ikut bekerja?
+% Kunci: 1 jam
+
+% === Soal 39 | Topik: geometri | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Buatlah sebanyak mungkin diagonal pada persegi-persegi kecil pada gambar di bawah ini. Diagonal-diagonal tersebut tidak boleh saling berpotongan dan tidak boleh ada dua diagonal yang titik-titik ujungnya bertemu di satu titik.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.5]
+%         \draw[step=1] (0,0) grid (6,6);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/295df0e22c40fbb3d2eb436fd2132228.png
+% Kunci: (masalah terbuka; cari sebanyak mungkin susunan)
+
+% === Soal 40 | Topik: geometri | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Perhatikan gambar di bawah ini. Nilai masing-masing trapesium (trapesium A, trapesium B, trapesium C, trapesium D, trapesium E, dan trapesium F) adalah jumlah empat bilangan yang berada pada lingkaran-lingkaran di sudut-sudutnya. Tempatkan bilangan 1, 2, 3, $\dots$, 12 pada lingkaran-lingkaran tersebut. Usahakan agar penempatan yang dilakukan membuat sebanyak mungkin trapesium memiliki nilai sama.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.4]
+%         \draw (0:2) -- (60:2) -- (120:2) -- (180:2) -- (240:2) -- (300:2) -- cycle;
+%         \draw (0:1) -- (60:1) -- (120:1) -- (180:1) -- (240:1) -- (300:1) -- cycle;
+%         \foreach \a in {0,60,...,300} {
+%             \draw (\a:1) -- (\a:2);
+%             \draw[fill=white] (\a:2) ellipse (0.2 and 0.12); \node at (\a:2) {\tiny\dots};
+%             \draw[fill=white] (\a:1) ellipse (0.2 and 0.12); \node at (\a:1) {\tiny\dots};
+%         }
+%         \node at (90:1.55) {A};
+%         \node at (30:1.55) {B};
+%         \node at (-30:1.55) {C};
+%         \node at (-90:1.55) {D};
+%         \node at (-150:1.55) {E};
+%         \node at (150:1.55) {F};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/50cce2f863cd10199ba1d5936c715ab3.png
+% Kunci: (masalah terbuka; cari sebanyak mungkin trapesium bernilai sama)
+
+% === Soal 41 | Topik: kombinatorika | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Diberikan sepotong kertas dengan panjang 20 cm. Kertas tersebut akan diberi beberapa tanda agar setelah ada tanda-tanda tersebut kita bisa mendapatkan segmen-segmen dengan jarak tertentu. Sebagai contoh, pada kertas kita beri dua tanda di jarak 2 dan 19, seperti terlihat pada gambar di bawah ini.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.4]
+%         \draw (0,0) -- (20,0);
+%         \foreach \x in {2,19} {
+%             \draw (\x,0) -- (\x,0.6);
+%         }
+%         \node[below] at (2,-0.2) {2};
+%         \node[below] at (19,-0.2) {19};
+%     \end{tikzpicture}
+
+Pada kertas sekarang kita dapatkan segmen dengan panjang:
+\begin{itemize}
+    \item 1 cm (dari 19 ke ujung kanan)
+    \item 2 cm (dari ujung kiri ke 2)
+    \item 17 cm (dari 2 ke 19)
+    \item 18 cm (dari 2 ke 20)
+    \item 19 cm (dari ujung kiri ke 19)
+    \item 20 cm (ujung kiri ke ujung kanan)
+\end{itemize}
+Buat sesedikit mungkin tanda pada kertas tetapi dengan tanda-tanda tersebut kita bisa mendapatkan segmen-segmen dengan jarak 1 cm, 2 cm, $\dots$, 20 cm.
+% images: /uploads/diagrams/6a36b90fa4d6b60ae9f9a59051e04381.png
+% Kunci: 8 tanda; contoh: 0, 1, 2, 3, 4, 10, 15, 20
+
+% === Soal 42 | Topik: teori-bilangan | Sumber: OSN SD 2012 | Tipe: mcq ===
+Barisan bilangan 1, 6, 3, 9 mempunyai sifat:
+(A) [(1)] Terdiri dari bilangan-bilangan asli yang berbeda,
+(B) [(2)] Jika diambil dua bilangan yang berturutan, maka salah satu bilangan merupakan pembagi bilangan yang lain.
+% Kunci: 17; contoh: 7, 14, 2, 8, 16, 4, 12, 6, 18, 9, 3, 15, 5, 10, 20, 1, 11
+
+% === Soal 43 | Topik: kombinatorika | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Diberikan grid ukuran $7 \times 7$ titik. Letakkan sebanyak mungkin titik dengan syarat tidak ada persegi maupun persegi panjang pada grid tersebut yang keempat titik sudutnya berada pada titik-titik yang kamu buat. Sebagai contoh, kita tidak boleh menempatkan titik seperti pada gambar di bawah karena akan ada persegi panjang dengan keempat sudutnya berada pada titik-titik yang kita buat.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.6]
+%         \draw (0,0) grid (6,6);
+%         \foreach \p in {(2,6),(5,6),(5,5),(6,4),(2,3),(5,3),(1,1),(4,1)} \fill \p circle (0.12);
+%         \draw[very thick] (5,6) -- (5,3) -- (2,3);
+%         \draw[very thick,red] (2,3) -- (2,6) -- (5,6);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/74ec3164df2c3dfa28f69b154207390e.png
+% Kunci: 21 (untuk persegi panjang searah grid)
+
+% === Soal 44 | Topik: lainnya | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+We can put $+$, $-$, or $\times$ between two consecutive numbers in the sequence below so that the result of the operations in the formed mathematical expression is equal to 100.
+\[1 \qquad 2 \qquad 3 \qquad 4 \qquad 5 \qquad 6 \qquad 7 \qquad 8 \qquad 9\]
+As an example, if we form the mathematical expression $1 \times 2 \times 3 \times 4 + 5 + 6 + 7 \times 8 + 9$, the result of the operations is equal to 100. Form as many as possible such mathematical expression.
+% Kunci: 14 ungkapan; contoh: 1+2+3+4+5+6+7+8x9

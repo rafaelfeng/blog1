@@ -1,0 +1,29 @@
+% === Soal 39 | Topik: lainnya | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Perhatikan gambar berikut.
+
+% \begin{tikzpicture}[scale=0.9]
+%         \newcommand{\diamondop}[6]{
+%             \begin{scope}[shift={(#1,#2)}]
+%                 \draw[very thick] (0,1.2) -- (1.2,0) -- (0,-1.2) -- (-1.2,0) -- cycle;
+%                 \draw[very thick] (1.8,1.2) -- (3,0) -- (1.8,-1.2) -- (0.6,0) -- cycle;
+%                 \node at (-0.3,0) {#3};
+%                 \node at (0.9,0) {#4};
+%                 \node at (2.1,0) {#5};
+%                 \node at (0.9,-1.05) {#6};
+%             \end{scope}
+%         }
+%         \diamondop{4.6}{0}{$a$}{$b$}{$c$}{$x$}
+%         \diamondop{0}{-3.2}{15}{8}{7}{113}
+%         \diamondop{4.6}{-3.2}{4}{$p$}{9}{39}
+%         \diamondop{9.2}{-3.2}{9}{6}{4}{$q$}
+%     \end{tikzpicture}
+
+Diketahui $a$, $b$, $c$, dan $x$ adalah empat bilangan bulat. X merupakan hasil operasi hitung $a$, $b$, dan $c$. Dengan operasi hitung yang sama, diperoleh tiga hasil sebagai berikut.
+
+Tentukan:
+\begin{itemize}
+    \item[a.] Operasi hitung yang mungkin.
+    \item[b.] Nilai-nilai p dan q.
+\end{itemize}
+% images: /uploads/diagrams/de88192f2afbfef5f9c3ec6dad7d7479.png
+% Kunci: p = 3 dan q = 42, atau p = 12 dan q = 50

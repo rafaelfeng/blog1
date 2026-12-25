@@ -1,0 +1,41 @@
+% ---
+% id: osn-sd-2008-nasional-21
+% status: tinjau
+% sumber:
+%   label: OSN SD 2008 Nasional/21
+%   kompetisi: OSN SD
+%   tahun: 2008
+%   jenjang: SD
+%   babak: Nasional
+%   nomor: '21'
+%   negara: Indonesia
+%   bidang: ko
+%   atribusi: OSN SD 2008
+%   asal: masuk/2026-12-25-osn-sd-2008-nasional-mmrc/Soal_OSN_Matematika_SD_2008.txt
+%   ditambahkan: '2026-12-25'
+% jawaban: '49'
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-25-osn-sd-2008-nasional-mmrc/asli/osn-sd-2008-nasional-21.txt
+% ---
+\begin{problem}
+Fajar menggambar kubus seperti nampak pada gambar di samping ini. Ia lalu meletakkan 27 noktah (lambang titik) pada kubus tersebut. Satu noktah di setiap titik sudut kubus, satu noktah di setiap pertengahan rusuknya, satu noktah di setiap tengah-tengah sisinya, dan satu noktah tepat di tengah-tengah kubus tersebut. Banyaknya garis lurus berbeda yang dapat dibuat melalui tiga noktah adalah \dots.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (2,0);
+ \coordinate (C) at (2,2);
+ \coordinate (D) at (0,2);
+ \coordinate (Ap) at (0.8,0.8);
+ \coordinate (Bp) at (2.8,0.8);
+ \coordinate (Cp) at (2.8,2.8);
+ \coordinate (Dp) at (0.8,2.8);
+ \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+ \draw[thick] (B) -- (Bp) -- (Cp) -- (C);
+ \draw[thick] (D) -- (Dp) -- (Cp);
+ \draw[thick,dashed] (A) -- (Ap) -- (Dp);
+ \draw[thick,dashed] (Ap) -- (Bp);
+\end{tikzpicture}
+\end{center}
+\end{problem}

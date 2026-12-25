@@ -1,0 +1,39 @@
+% === Soal 39 | Topik: kombinatorika | Sumber: OSN SD 2019 | Tipe: fillinblank ===
+Tetromino adalah bangun datar yang merupakan gabungan dari empat persegi yang sama dan terhubung sisi dengan sisi. Berikut adalah contoh-contoh tetromino.
+
+% \begin{tikzpicture}[scale=0.5]
+%         \draw (0,0) grid (1,4);
+%         \begin{scope}[shift={(2,0)}]
+%         \draw (0,0) grid (1,3);
+%         \draw (1,0) rectangle (2,1);
+%         \end{scope}
+%         \begin{scope}[shift={(5,1)}]
+%         \draw (0,0) grid (2,2);
+%         \end{scope}
+%         \begin{scope}[shift={(7.5,-1)}]
+%         \draw (0,0) grid (2,1);
+%         \draw (1,1) grid (3,2);
+%         \end{scope}
+%         \begin{scope}[shift={(10,1)}]
+%         \draw (0,1) grid (3,2);
+%         \draw (1,0) rectangle (2,1);
+%         \end{scope}
+%     \end{tikzpicture}
+
+Potong-potonglah gambar di bawah ini menjadi enam tetromino dan warnai setiap tetromino dengan warna yang berbeda. Kemudian bentuklah suatu persegi panjang dari keenam tetromino tersebut. Tempelkan persegi panjang yang terbentuk pada tempat yang telah disediakan.
+
+% \begin{tikzpicture}[scale=0.5]
+%         \draw (1,5) rectangle (2,6);
+%         \draw (3,5) rectangle (4,6);
+%         \draw (0,4) grid (5,5);
+%         \draw (1,3) grid (6,4);
+%         \draw (0,2) grid (5,3);
+%         \draw (1,1) grid (6,2);
+%         \draw (2,0) rectangle (3,1);
+%         \draw (4,0) rectangle (5,1);
+%     \end{tikzpicture}
+
+Buat dua bentuk persegi panjang dengan ukuran berbeda.
+% images: /uploads/diagrams/34129e68b77ed57dd5ddfc207a8e3079.png
+% images: /uploads/diagrams/b2df0676a342643225eaf47123e9a5d6.png
+% Kunci: konstruksi terbuka (misal 4x6 dan 3x8)

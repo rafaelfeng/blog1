@@ -1,0 +1,19 @@
+% === Soal 2 | Topik: geometri | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+The vertices of the regular hexagon ABCDEF lie on a circle as shown in the figure. The diameter of the circle is 50 centimeters. The perimeter of the hexagon is \dots\ cm.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9, thick]
+% \draw (0,0) circle (1.6);
+% \foreach \a/\n in {90/D,30/C,-30/B,-90/A,-150/F,150/E} {
+%   \coordinate (\n) at (\a:1.6);
+% }
+% \draw (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+% \node[below] at (A) {A};
+% \node[right] at (B) {B};
+% \node[right] at (C) {C};
+% \node[above] at (D) {D};
+% \node[left] at (E) {E};
+% \node[left] at (F) {F};
+% \end{tikzpicture}
+% images: /uploads/diagrams/5323494d1259d16a3392bfe35da4ce96.png
+% Kunci: 150

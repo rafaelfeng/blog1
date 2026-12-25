@@ -1,0 +1,58 @@
+% === Soal 32 | Topik: lainnya | Sumber: OSN SD 2024 | Tipe: fillinblank ===
+Berikut data penjualan beras toko Sembako DIANING dalam satu tahun dengan satuan karung.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[x=1.05cm,y=0.2cm]
+% \node at (6.5,32) {Penjualan Beras Toko Dianing};
+% \draw[gray!30] (0.3,0) -- (12.7,0); \node[left,font=\scriptsize] at (0.3,0) {1.370};
+% \draw[gray!30] (0.3,5) -- (12.7,5); \node[left,font=\scriptsize] at (0.3,5) {1.375};
+% \draw[gray!30] (0.3,10) -- (12.7,10); \node[left,font=\scriptsize] at (0.3,10) {1.380};
+% \draw[gray!30] (0.3,15) -- (12.7,15); \node[left,font=\scriptsize] at (0.3,15) {1.385};
+% \draw[gray!30] (0.3,20) -- (12.7,20); \node[left,font=\scriptsize] at (0.3,20) {1.390};
+% \draw[gray!30] (0.3,25) -- (12.7,25); \node[left,font=\scriptsize] at (0.3,25) {1.395};
+% \draw[gray!30] (0.3,30) -- (12.7,30); \node[left,font=\scriptsize] at (0.3,30) {1.400};
+% \draw[very thick,blue!50!black] (1,16) -- (2,12) -- (3,17) -- (4,19) -- (5,27) -- (6,22) -- (7,20) -- (8,22) -- (9,19) -- (10,13) -- (11,21) -- (12,18);
+% \fill[blue!50!black] (1,16) circle (0.07);
+% \node[above,font=\scriptsize] at (1,16) {1.386};
+% \node[rotate=45,anchor=north east,font=\scriptsize] at (1.1,-0.3) {Januari};
+% \fill[blue!50!black] (2,12) circle (0.07);
+% \node[above,font=\scriptsize] at (2,12) {1.382};
+% \node[rotate=45,anchor=north east,font=\scriptsize] at (2.1,-0.3) {Februari};
+% \fill[blue!50!black] (3,17) circle (0.07);
+% \node[above,font=\scriptsize] at (3,17) {1.387};
+% \node[rotate=45,anchor=north east,font=\scriptsize] at (3.1,-0.3) {Maret};
+% \fill[blue!50!black] (4,19) circle (0.07);
+% \node[above,font=\scriptsize] at (4,19) {1.389};
+% \node[rotate=45,anchor=north east,font=\scriptsize] at (4.1,-0.3) {April};
+% \fill[blue!50!black] (5,27) circle (0.07);
+% \node[above,font=\scriptsize] at (5,27) {1.397};
+% \node[rotate=45,anchor=north east,font=\scriptsize] at (5.1,-0.3) {Mei};
+% \fill[blue!50!black] (6,22) circle (0.07);
+% \node[above,font=\scriptsize] at (6,22) {1.392};
+% \node[rotate=45,anchor=north east,font=\scriptsize] at (6.1,-0.3) {Juni};
+% \fill[blue!50!black] (7,20) circle (0.07);
+% \node[above,font=\scriptsize] at (7,20) {1.390};
+% \node[rotate=45,anchor=north east,font=\scriptsize] at (7.1,-0.3) {Juli};
+% \fill[blue!50!black] (8,22) circle (0.07);
+% \node[above,font=\scriptsize] at (8,22) {1.392};
+% \node[rotate=45,anchor=north east,font=\scriptsize] at (8.1,-0.3) {Agustus};
+% \fill[blue!50!black] (9,19) circle (0.07);
+% \node[above,font=\scriptsize] at (9,19) {1.389};
+% \node[rotate=45,anchor=north east,font=\scriptsize] at (9.1,-0.3) {September};
+% \fill[blue!50!black] (10,13) circle (0.07);
+% \node[above,font=\scriptsize] at (10,13) {1.383};
+% \node[rotate=45,anchor=north east,font=\scriptsize] at (10.1,-0.3) {Oktober};
+% \fill[blue!50!black] (11,21) circle (0.07);
+% \node[above,font=\scriptsize] at (11,21) {1.391};
+% \node[rotate=45,anchor=north east,font=\scriptsize] at (11.1,-0.3) {November};
+% \fill[blue!50!black] (12,18) circle (0.07);
+% \node[above,font=\scriptsize] at (12,18) {1.388};
+% \node[rotate=45,anchor=north east,font=\scriptsize] at (12.1,-0.3) {Desember};
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[a.] Hitung besar setiap penurunan penjualan yang terjadi dalam satu tahun.
+\item[b.] Tentukan pada bulan apa terjadi penurunan penjualan terbesar.
+\end{itemize}
+% images: /uploads/diagrams/2613905d74dc93b9472329de83ffbb99.png
+% Kunci: (a) Februari 4, Juni 5, Juli 2, September 3, Oktober 6, Desember 3 karung; (b) Oktober

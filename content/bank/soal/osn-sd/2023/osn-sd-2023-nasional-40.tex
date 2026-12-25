@@ -1,0 +1,35 @@
+% ---
+% id: osn-sd-2023-nasional-40
+% status: tinjau
+% sumber:
+%   label: OSN SD 2023 Nasional/40
+%   kompetisi: OSN SD
+%   tahun: 2023
+%   jenjang: SD
+%   babak: Nasional
+%   nomor: '40'
+%   negara: Indonesia
+%   bidang: ko
+%   atribusi: OSN SD 2023
+%   asal: masuk/2026-12-25-osn-sd-2023-nasional-kkvq/Soal_OSN_Matematika_SD_2023.txt
+%   ditambahkan: '2026-12-25'
+% jawaban: 23 moves; e.g. final columns all-1s, all-2s, all-3s, all-4s
+% asli: content/bank/masuk/2026-12-25-osn-sd-2023-nasional-kkvq/asli/osn-sd-2023-nasional-40.txt
+% ---
+\begin{problem}
+Perhatikan 4 buah petak 5x1 yang sudah berisi angka-angka. Anda diminta memindahkan angka-angka pada petak tersebut sehingga angka yang sama berada pada satu kolom yang sama. Anda bisa memindahkan angka di atas angka yang ada sehingga angka tersebut sama atau kurang dari angka di bawahnya. Tuliskan setiap langkah pemindahan pada lembar jawaban yang telah disediakan.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7, thick]
+\foreach \c [count=\k from 0] in {{3,1,2,1},{2,4,3,2},{1,4,3,3},{1,2,4,4}} {
+ \begin{scope}[shift={(1.5*\k,0)}]
+ \draw (0,0) rectangle (1,-5);
+ \foreach \y in {1,...,4} \draw (0,-\y) -- (1,-\y);
+ \foreach \v [count=\i] in \c \node at (0.5,-\i-0.5) {\v};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+
+Salah satu urutan pemindahan terpendek (23 langkah) yang menghasilkan kolom berisi semua-1, semua-2, semua-3, semua-4: pindahkan 2 dari kolom 2 ke kolom 1; 1 dari kolom 3 ke kolom 4; 4 dari kolom 3 ke kolom 2; 2 dari kolom 1 ke kolom 2; 3 dari kolom 1 ke kolom 3; 2 dari kolom 2 ke kolom 3; 1 dari kolom 4 ke kolom 1 (dua kali); 2 dari kolom 4 ke kolom 3; 4 dari kolom 2 ke kolom 4 (dua kali); 3 dari kolom 2 ke kolom 4; 2 dari kolom 3 ke kolom 2; 1 dari kolom 1 ke kolom 2 (tiga kali); 2 dari kolom 1 ke kolom 3; 1 dari kolom 2 ke kolom 1 (tiga kali); 2 dari kolom 3 ke kolom 2 (dua kali); 3 dari kolom 4 ke kolom 3.
+\end{problem}
