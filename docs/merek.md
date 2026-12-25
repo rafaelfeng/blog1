@@ -5,8 +5,6 @@
 | Name, small line under it, claim, slogan in the footer, idea on the front page | `title`, `subtitle`, `klaim`, `tagline`, `filosofi` at the top of `site.yml` |
 | Logo: header, footer, browser tab | `src/assets/img/logo.svg` |
 | Logo on a phone's home screen (PNG, 180 × 180) | `src/assets/img/logo-180.png` |
-| Logo on certificates | `TURUN` and `NAIK` in `src/assets/js/sertifikat.js` |
-| Large logo on the cover of printed papers | `sampul()` in `scripts/lib/cetak-templates.js` |
 | Logo in the templates for teaching material | run `python3 templates/buat/buat.py` after changing `logo.svg` (`templates/README.md`) |
 | Picture of a shared link (1200 × 630) | `src/assets/img/kartu.png` |
 | Logo on certificates | `TURUN`, `NAIK` and `TITIK` in `src/assets/js/sertifikat.js` |
