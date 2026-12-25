@@ -17,7 +17,7 @@
   }
   function kosong() {
     window.onhashchange = null; K.judul('Ruang orang tua'); K.remah('Ruang orang tua');
-    akar.replaceChildren(el('h1', 'Ikuti belajar anakmu'), el('p', 'Lihat jadwal, kehadiran, nilai, rapor, dan tagihan kelas anakmu dari akunmu sendiri. Hubungkan dulu dengan kode dari anakmu.', { 'class': 'lead' }),
+    akar.replaceChildren(el('h1', 'Ikuti belajar anakmu'), el('p', 'Ikuti perkembangan anakmu dari akunmu sendiri: jadwal, kehadiran, nilai, rapor, dan tagihannya. Hubungkan dulu dengan kode dari anakmu.', { 'class': 'lead' }),
       P.bagian('Cara mendapatkan kode', el('ol', [el('li', 'Anakmu masuk ke akunnya dan membuka ruang belajar.'), el('li', ['Ia memilih ', el('strong', 'Orang tua'), ', lalu ', el('strong', 'Buat kode'), '.']), el('li', 'Tulis kode itu di bawah. Kodenya berlaku tiga hari dan hanya untuk satu orang.')])), formKode());
   }
 

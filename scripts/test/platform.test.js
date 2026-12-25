@@ -104,7 +104,8 @@ test('visitors: the front page and kelas-olimpiade.html lead to the classes and 
   const K = require('../lib/kursus-templates');
   const site = { ...full, server: { url: 'https://x.co', kunci: 'k' }, kursus: { kelas: [] }, rencana: [], langkah: { nama: 'Langkah demi Langkah', gratis: 1, untuk: ['kelas', 'buku'] }, jual: {} };
   const depan = landingPage({ site, books: [], data: { items, kontes, tax } }), umum = K.kelasUmumPage({ site, jumlah: { soal: 2, naskah: 1 } });
-  assert.ok(depan.indexOf('bersama pengajar') < depan.indexOf('id="bank-soal"'), 'the classes stand above the bank');
+  assert.ok(depan.indexOf('ld-search') < depan.indexOf('data-sorotan') && depan.indexOf('data-sorotan') < depan.indexOf('id="ld-kelas"'), 'the archive with its search, the turning sheet, the classes');
+  assert.ok(depan.indexOf('id="ld-kelas"') < depan.indexOf('id="ld-lomba"') && depan.indexOf('id="ld-lomba"') < depan.indexOf('id="bank-soal"'), 'the classes stand above the contests, both above the lists of the archive');
   for (const h of [depan, umum]) {
     // every link into kursus/ is for members; the sign-up leads there afterwards
     for (const m of h.matchAll(/<a [^>]*href="(?:\{\{ROOT\}\})?kursus\/[^>]*>/g)) {

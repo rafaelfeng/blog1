@@ -53,9 +53,9 @@ function sewaPage({ site }) {
     site, title: 'Adakan kontesmu di sini', cls: 'sewa-minta',
     body: `<nav class="crumbs"><a href="index.html">Beranda</a> › Untuk penyelenggara</nav>
     <h1>Adakan kontes matematikamu di sini</h1>
-    <p class="tool-lead">Sekolah, klub, dan panitia lomba bisa memakai ruang kontes situs ini dengan nama, logo, dan warna sendiri. Peserta cukup membuat akun gratis.</p>
+    <p class="tool-lead">Punya soal dan peserta, tapi belum punya tempatnya? Pakai ruang kontes kami dengan nama, logo, dan warnamu sendiri. Pesertamu cukup membuat akun gratis.</p>
     <ul class="sw-isi">
-      <li><strong>Ruang kerja sendiri</strong><span>Soal, peserta, dan nilaimu tidak terlihat oleh penyelenggara lain.</span></li>
+      <li><strong>Ruang kerja sendiri</strong><span>Soal, peserta, dan nilaimu hanya bisa dilihat timmu, bukan penyelenggara lain.</span></li>
       <li><strong>Isian dan uraian</strong><span>Isian dinilai otomatis. Uraian difoto peserta, lalu dinilai panitia dan pemeriksa pilihanmu.</span></li>
       <li><strong>Waktu diatur server</strong><span>Setiap peserta punya waktu kerja sendiri, dan soal tertutup sampai ia mulai.</span></li>
       <li><strong>Hasil lengkap</strong><span>Papan skor, medali, pembahasan, dan unduhan nilai.</span></li>
@@ -77,7 +77,7 @@ function sewaPage({ site }) {
     </form>
     <section class="login-card sw-form" data-minta-masuk hidden>
       <h2>Masuk untuk mengajukan ruang</h2>
-      <p>Ruang penyelenggara menempel pada akunmu. Daftar dulu (gratis), lalu kamu kembali ke halaman ini.</p>
+      <p>Ruangnya menempel pada akunmu. Jadi daftar dulu, gratis, nanti kamu kembali ke halaman ini.</p>
       <p class="akun-actions"><a class="btn" href="daftar.html" data-login-return>Daftar gratis</a><a class="btn btn-ghost" href="login.html" data-login-return>Masuk</a></p>
     </section>`,
   });

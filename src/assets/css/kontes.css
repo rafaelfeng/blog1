@@ -359,7 +359,7 @@ details.kt-kotak { margin: 24px 0 0; padding: 16px 22px; }
 /* ---------- head of the lists, preparation, check of the device ---------- */
 .kt-hero { --kt-putih: #fff; --kt-kuning: #FFCF33; position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 0 0 22px; padding: 36px 44px; border-radius: 26px; overflow: hidden; color: var(--kt-putih); background: var(--petak-gelap), radial-gradient(60% 150% at 92% 10%, rgba(255, 207, 51, .3), transparent 60%), linear-gradient(118deg, #0E1A5E, #2340D6 78%); box-shadow: 0 24px 50px -30px rgba(18, 26, 62, .7); }
 .situs.kontes-page main .kt-hero h1 { margin: 0 0 8px; font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.05; color: var(--kt-putih); }
-.situs.kontes-page main .kt-hero .bk-lead { margin: 0; max-width: 46ch; color: var(--kt-putih); }
+.situs.kontes-page main .kt-hero .bk-lead { margin: 0; max-width: 46ch; text-wrap: balance; color: var(--kt-putih); }
 .kt-hero-jam { flex: none; width: 168px; margin: -14px 0; }
 .kt-hero-jam path, .kt-hero-jam circle { fill: none; stroke: var(--kt-putih); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .kt-hero-jam .l { opacity: .45; }
@@ -367,6 +367,49 @@ details.kt-kotak { margin: 24px 0 0; padding: 16px 22px; }
 .kt-hero-jam .k { fill: var(--kt-kuning); stroke: none; }
 .kt-hero-jam .j { stroke-width: 7; }
 .kt-hero-jam .p { fill: var(--kt-putih); }
+/* on the schedule the next contest lies in the head itself: one dark block, not two */
+.kt-hero:has(.kt-hero-utama) { flex-wrap: wrap; }
+.kt-hero > div:first-child { flex: 1 1 0; min-width: 0; }
+.kt-hero-utama { flex: 1 0 100%; }
+.kt-hero-utama:empty { display: none; }
+.kt-hero-utama :is(.kt-utama, .kt-hampa) { margin: 0; padding: 28px 0 0; border: 0; border-top: 1px solid rgba(255, 255, 255, .28); border-radius: 0; background: none; }
+.kt-hero-utama .kt-hampa { text-align: left; }
+.kt-hero-utama .kt-hampa :is(strong, p) { margin-left: 0; color: var(--kt-putih); }
+.kt-hero-utama .kt-utama-fakta { border-color: rgba(255, 255, 255, .28); }
+.kt-hero-utama :is(.kt-utama-fakta dt, .kt-utama p) { color: #DCE3FB; }
+
+/* what stays after a contest */
+.kt-dapat { margin: 48px 0 44px; }
+.situs .kt-dapat h2, .situs .kt-tanya h2 { margin: 0 0 16px; font-size: 1.5rem; }
+.kt-dapat ul, .kt-dapat ol { list-style: none; margin: 0; padding: 0; }
+.kt-dapat > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 24px 22px; }
+.kt-dapat li > div[aria-hidden] { display: grid; place-items: center; height: 190px; padding: 18px; border-radius: 20px; background: var(--biru-muda); }
+.situs .kt-dapat h3 { margin: 14px 0 2px; font-size: 1.16rem; font-weight: 800; }
+.kt-dapat li > p { margin: 0; color: var(--ink-2); }
+.kt-c-papan, .kt-c-bahas, .kt-c-sertifikat { box-sizing: border-box; width: min(100%, 270px); border-radius: 14px; background: var(--card); color: var(--ink); box-shadow: 0 18px 34px -24px rgba(18, 26, 62, .5); overflow: hidden; }
+.kt-c-papan li { display: grid; grid-template-columns: 26px 1fr auto; padding: 10px 16px; font-size: .95rem; }
+.kt-c-papan li + li { border-top: 1px solid var(--rule); }
+.kt-c-papan li[data-aku] { font-weight: 800; background: var(--kuning); color: #121A3E; }
+.kt-c-bahas { padding: 16px 18px; font-size: .95rem; line-height: 1.45; }
+.kt-c-bahas p { margin: 0; }
+.kt-c-bahas p:first-child { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.kt-c-bahas span { color: var(--ink-3); font-size: .88rem; }
+.kt-c-sertifikat { display: grid; gap: 4px; justify-items: center; padding: 22px 16px 18px; border: 2px solid var(--biru); outline: 1px solid var(--biru); outline-offset: -7px; }
+.kt-c-sertifikat p { margin: 0; font-size: .88rem; color: var(--ink-3); }
+.kt-c-sertifikat b { font-size: 1.16rem; }
+.kt-c-sertifikat span { font-size: .8rem; color: var(--ink-3); }
+
+.kt-tanya { margin: 0 0 40px; }
+.kt-tanya > div { border-top: 2px solid var(--ink); }
+.kt-tanya details { border-bottom: 1px solid var(--rule); }
+.kt-tanya summary { display: flex; justify-content: space-between; gap: 20px; padding: 15px 2px; font-size: 1.05rem; font-weight: 700; line-height: 1.35; cursor: pointer; list-style: none; }
+.kt-tanya summary::-webkit-details-marker { display: none; }
+.kt-tanya summary::after { content: "+"; font-size: 1.5rem; line-height: .95; color: var(--biru); }
+.kt-tanya details[open] summary::after { content: "−"; }
+.kt-tanya summary:hover { color: var(--biru); }
+.kt-tanya summary:focus-visible { outline: 3px solid var(--biru); outline-offset: 2px; }
+.kt-tanya details p { margin: 0; padding: 0 2px 18px; max-width: 64ch; color: var(--ink-2); }
+
 .kt-bekal { margin: 0 0 40px; }
 .situs .kt-bekal h2 { margin: 0 0 14px; font-size: 1.5rem; }
 .kt-bekal ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }

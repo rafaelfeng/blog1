@@ -201,7 +201,7 @@
       return '<li class="r' + (r === 9 ? 3 : r) + '"><a href="' + alamat(w.r, no, i + 1) + '"><span>Soal ' + (i + 1) + '</span><strong>' + ({ 3: 'Bisa sendiri', 2: 'Dengan bantuan', 1: 'Coba lagi', 9: 'Selesai' }[r] || 'Belum dikerjakan') + '</strong></a></li>';
     }).join('');
     var total = w.m.soal.length;
-    var kata = selesai === total ? (n[2] ? 'Minggu ini selesai. Ulangi soal yang masih memerlukan bantuan beberapa hari lagi, kali ini tanpa membuka langkahnya.' : 'Minggu ini selesai.')
+    var kata = selesai === total ? (n[2] ? 'Minggu ini selesai, kerja bagus. Beberapa hari lagi, ulangi soal yang tadi masih perlu bantuan, kali ini tanpa membuka langkahnya.' : 'Minggu ini selesai.')
       : n[1] ? 'Kembali ke soal yang belum bisa dan buka langkahnya satu per satu.' : 'Masih ada ' + (total - selesai) + ' soal yang menunggu.';
     return '<section class="ss-rangkum"><h2>' + selesai + ' dari ' + total + ' soal selesai</h2><p>' + kata + '</p><ol>' + li + '</ol></section>' +
       (B ? '' : '<p class="ss-simpan">Hasil ini hanya ada di perangkat ini. <a href="../daftar.html' + esc(Akun.sini()) + '">Daftar gratis</a> supaya tersimpan di akunmu.</p>') +

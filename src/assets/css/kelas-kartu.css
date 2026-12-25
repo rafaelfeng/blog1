@@ -104,3 +104,16 @@
   .kl-promo .kl-sampul { height: 104px; }
 }
 @media print { .kl-promo { display: none; } }
+
+/* who a class is for, and who can wait (cocok() in kursus-templates.js) */
+.ko-cocok { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.rk .ko-cocok { margin: 64px 0 0; }
+.ko-cocok section { padding: 28px 32px; border-radius: 24px; border: 1px solid var(--rule); background: var(--card); }
+.ko-cocok section:first-child { background: var(--biru-muda); border-color: transparent; }
+.situs main .ko-cocok h2 { margin: 0 0 14px; font-size: 1.42rem; font-weight: 800; line-height: 1.2; letter-spacing: -.02em; }
+.ko-cocok ul { list-style: none; display: grid; gap: 12px; margin: 0; padding: 0; }
+.ko-cocok li { position: relative; padding-left: 26px; line-height: 1.5; color: var(--ink-2); }
+.ko-cocok li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 11px; height: 11px; border-radius: 50%; border: 2.5px solid var(--ink-3); box-sizing: border-box; }
+.ko-cocok section:first-child li::before { border: 0; background: var(--biru); }
+.ko-cocok p { margin: 16px 0 0; color: var(--ink-2); }
+@media (max-width: 760px) { .ko-cocok { grid-template-columns: minmax(0, 1fr); gap: 14px; } .ko-cocok section { padding: 24px 22px; } }

@@ -209,7 +209,7 @@
     shown = 0;
     if (view === 'paket') drawSets();
     else {
-      if (!current.length && (teksSiap || !state.q)) list.appendChild(el('li', 'bk-empty', 'Tidak ada soal yang cocok. Coba hapus salah satu filter.'));
+      if (!current.length && (teksSiap || !state.q)) list.appendChild(el('li', 'bk-empty', 'Belum ada soal yang cocok. Coba lepas salah satu saringannya.'));
       page();
     }
     acakBtn.disabled = !current.length;

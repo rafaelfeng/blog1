@@ -11,7 +11,7 @@
   function privat() {
     var jenjang = K.pilihan('Jenjang', [['SD', 'SD'], ['SMP', 'SMP'], ['SMA', 'SMA']], ((window.PBFokus && window.PBFokus.get().j) || 'SMA').replace(/^(?!SD$|SMP$|SMA$).*/, 'SMA')), topik = A.isian('Materi atau target', { rows: 3, maxlength: 1500, required: true, placeholder: 'Persiapan OSN-K, ingin kuat di geometri' });
     var waktu = A.isian('Hari dan jam yang cocok', { rows: 2, maxlength: 500, required: true, placeholder: 'Selasa atau Kamis, 19.00 sampai 21.00 WIB' }), orang = A.isian('Jumlah murid', { type: 'number', min: 1, max: 20, nilai: 1 });
-    A.dialog('Minta kelas privat', [el('p', 'Ceritakan kebutuhanmu. Pengelola akan membalas dengan pengajar, jadwal, dan biayanya. Belum ada yang perlu dibayar.'), K.baris(jenjang, orang), topik, waktu], 'Kirim permintaan', function () {
+    A.dialog('Minta kelas privat', [el('p', 'Ceritakan apa yang kamu butuhkan. Kami balas dengan pengajar, jadwal, dan biayanya. Belum ada yang perlu dibayar.'), K.baris(jenjang, orang), topik, waktu], 'Kirim permintaan', function () {
       return K.rpc('kursus_tiket_buat', { p: { jenis: 'privat', judul: 'Kelas privat ' + jenjang.masukan.value, isi: 'Materi: ' + topik.masukan.value + '\nWaktu: ' + waktu.masukan.value + '\nJumlah murid: ' + orang.masukan.value } });
     }).then(terkirim);
   }
@@ -34,7 +34,7 @@
     return K.rpc('kursus_tiket_saya').then(function (x) {
       d = x;
       var aksi = el('p', [A.tombol('Tulis pesan', tanya), A.tombol('Minta kelas privat', privat, true)], { 'class': 'akun-actions ks-atas' });
-      akar.replaceChildren(el('h1', 'Bantuan'), el('p', 'Tanya, laporkan masalah, atau minta kelas privat. Pesanmu hanya dibaca pengelola situs, bukan pengajar kelas.', { 'class': 'lead' }), aksi, d.tiket.length ? el('div', d.tiket.map(tiket), { 'class': 'ks-sesi' }) : K.kosong('Belum ada pesan', 'Balasan pengelola nanti muncul di sini.'));
+      akar.replaceChildren(el('h1', 'Bantuan'), el('p', 'Mau bertanya, melapor, atau minta kelas privat? Tulis saja. Yang membaca hanya pengelola situs, bukan pengajarmu.', { 'class': 'lead' }), aksi, d.tiket.length ? el('div', d.tiket.map(tiket), { 'class': 'ks-sesi' }) : K.kosong('Belum ada pesan', 'Balasan pengelola nanti muncul di sini.'));
     });
   }
   function awal() { muat().then(function () { if (location.hash === '#privat') { history.replaceState(null, '', location.pathname); privat(); } }).catch(K.galatHalaman(akar, awal)); }

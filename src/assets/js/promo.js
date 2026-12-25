@@ -1,5 +1,5 @@
-// The pop-up that promotes a class, on pages where people look around: front page, collections,
-// search, contests, training plans (promosi() in scripts/lib/templates.js). Never on a problem, in a
+// The pop-up that promotes a class, on pages where people look around: collections,
+// search, contests, training plans, but not the front page, which has sorotan.js (promosi() in scripts/lib/templates.js). Never on a problem, in a
 // contest or quiz, on the login or in the rooms for work. Texts and switch: the class itself, on
 // kelola-kursus.html. A visitor gets
 // a general card without data of a class: the classes open after login. The rules, so that it stays welcome:
@@ -17,6 +17,8 @@
   function baca() { try { return JSON.parse(localStorage.getItem(KUNCI)) || {}; } catch (e) { return {}; } }
   function simpan(f) { var x = baca(); f(x); try { localStorage.setItem(KUNCI, JSON.stringify(x)); return true; } catch (e) { return false; } }
   var ingat = baca(), halaman = (ingat.halaman || 0) + 1;
+  // the front page already shows the classes in its turning sheet (sorotan.js)
+  if (!paksa && document.querySelector('[data-sorotan]')) return;
   // a browser that cannot remember would see it again and again
   if (!paksa && (kerja || !simpan(function (x) { x.halaman = halaman; }) || ingat.berhenti > kini || ingat.tampil > kini - 7 * HARI)) return;
 
@@ -47,7 +49,7 @@
   }
   // for visitors: true for every class, so it needs nothing from the server
   var UMUM = { slug: '_umum', sampul: 2, nama: 'Belajar olimpiade bersama pengajar', ajak: 'Lihat isi kelasnya', ke: 'kelas-olimpiade.html', fakta: 'Akunnya gratis',
-    promo_teks: 'Kelas online dengan tugas yang dikoreksi, tempat bertanya, dan rapor kemajuan. Masuk untuk melihat kelas yang dibuka.' };
+    promo_teks: 'Tugasmu dikoreksi, pertanyaanmu dijawab, dan kamu tidak buntu sendirian. Masuk untuk melihat kelas yang dibuka.' };
   function ambil() {
     if (!S.ada()) {
       if (!document.documentElement.matches('[data-level~="masuk"]') && !((ingat.tutup || {})._umum > kini) && !(baca().tampil > kini - 7 * HARI)) pasang(UMUM, 0);

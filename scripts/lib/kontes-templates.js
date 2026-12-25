@@ -11,6 +11,7 @@
 const { escapeHtml } = require('./tex');
 const { layout } = require('./templates');
 const Kontes = require('./kontes');
+const { ajakKelas } = require('./kerangka');
 
 const e = (x) => escapeHtml(x === undefined || x === null ? '' : String(x));
 const json = (x) => JSON.stringify(x).replace(/</g, '\\u003c');
@@ -58,14 +59,14 @@ const remah = (rel, isi) => `<nav class="mono-crumbs"><a href="${rel}index.html"
 // ------------------------------------------------------------------ lists
 // Contests of the repository are in the page as data, those made on the site come from the server;
 // kontes-daftar.js draws both.
-function halamanDaftar({ site, daftar, kini, judul, lead, isi, cls = '' }) {
+function halamanDaftar({ site, daftar, kini, judul, lead, isi, cls = '', dalam = '' }) {
   const data = daftar.map((k) => ({ slug: k.slug, nama: k.nama, deskripsi: k.deskripsi, jenis: k.jenis, jenjang: k.jenjang, mulai: k.mulai, selesai: k.selesai, hasil: k.hasil, durasi: k.durasi, isian: k.jumlah.isian, uraian: k.jumlah.uraian, repo: true }));
   return layout({
     site, rel: '../', title: judul, bodyClass: `tool-page kontes-page kontes-daftar ${cls} clean`,
     body: `<link rel="stylesheet" href="../assets/css/kontes.css">
     ${remah('../', kini === 'index.html' ? '<span class="here">Kontes</span>' : `<a href="index.html">Kontes</a><span>/</span><span class="here">${judul}</span>`)}
     <header class="kt-hero"><div><h1 class="bk-title">${judul}</h1>
-    <p class="bk-lead">${lead}</p></div>${JAM}</header>
+    <p class="bk-lead">${lead}</p></div>${JAM}${dalam}</header>
     ${menu(site, '../', kini)}
     ${isi}
     <noscript><ul>${data.map((k) => `<li><a href="${e(k.slug)}/index.html">${e(k.nama)}</a>, ${waktu(k.mulai)}</li>`).join('')}</ul></noscript>
@@ -83,29 +84,44 @@ const saring = (cari) => `<div class="kt-saring" data-saring hidden>
 const muat = (site) => `<p class="kt-muat" data-muat role="status"${site.server ? '' : ' hidden'}>Memuat kontes…</p>`;
 function indexPage({ site, daftar }) {
   const langkah = [
-    ['Daftar', site.server ? 'Buat akun gratis, lalu tekan Daftar di halaman kontes.' : 'Pilih kontes yang ingin kamu ikuti.'],
-    ['Kerjakan', 'Buka ruang kontes selama jadwalnya. Waktu pengerjaanmu dihitung sejak kamu menekan mulai.'],
-    ['Pelajari hasilnya', 'Lihat nilai, pembahasan, dan papan skor, lalu coba lagi soal yang belum kamu kuasai.'],
+    ['Daftar', site.server ? 'Buat akun gratis, lalu tekan Daftar di halaman kontesnya.' : 'Pilih kontes yang ingin kamu ikuti.'],
+    ['Kerjakan', 'Masuk ke ruang kontes selama jadwalnya buka. Waktumu baru berjalan setelah kamu menekan mulai.'],
+    ['Bedah hasilnya', 'Lihat nilaimu, baca pembahasannya, lalu coba lagi soal yang tadi lolos.'],
+  ];
+  // what stays with you after a contest, in small made-up pieces of the result page
+  const dapat = [
+    site.server && ['Tahu posisimu', 'Papan skor menunjukkan peringkatmu di kontes itu, dan poinnya ikut dihitung di peringkat musim.', '<ol class="kt-c-papan"><li><b>1</b>Peserta A<span>34</span></li><li data-aku><b>2</b>Kamu<span>31</span></li><li><b>3</b>Peserta B<span>29</span></li></ol>'],
+    ['Tahu kenapa salah', 'Setelah hasilnya keluar, buka lagi soalnya bersama kunci dan pembahasannya. Dari situ biasanya kamu paling banyak belajar.', '<div class="kt-c-bahas"><p><b>Soal 4</b><span>Belum tepat</span></p><p>Jawabanmu 24, seharusnya 12. Setiap pasangan terhitung dua kali.</p></div>'],
+    site.server && ['Bawa pulang sertifikat', 'Untuk kontes yang memberi sertifikat, unduh PDF-nya. Ada kode yang bisa dicek keasliannya.', '<div class="kt-c-sertifikat"><p>Sertifikat</p><b>Namamu di sini</b><span>Kode ABCD-1234</span></div>'],
+  ].filter(Boolean);
+  const tanya = [
+    ['Apakah kontesnya gratis?', 'Umumnya iya, kamu cuma perlu akun. Kalau ada yang berbayar, biayanya ditulis di keterangan kontesnya.'],
+    ['Harus daftar sebelum hari kontes?', 'Tidak harus. Selama kontesnya masih buka, kamu bisa langsung ikut. Mendaftar lebih awal membuat kontesnya muncul di Kontesku.'],
+    ['Kalau aku telat mulai?', 'Masih boleh, asal kontesnya belum ditutup. Tapi kontes berakhir pada jam yang tertulis, jadi waktumu bisa lebih pendek.'],
+    ['Internetku tiba-tiba putus. Jawabanku hilang?', 'Tidak. Jawabanmu tersimpan di perangkat dan dikirim lagi begitu tersambung. Waktunya tetap berjalan, jadi segera buka lagi ruang kontesnya.'],
   ];
   return halamanDaftar({
     site, daftar, kini: 'index.html', judul: 'Kontes online', cls: 'kontes-jadwal',
-    lead: 'Kerjakan soal dengan waktu terbatas, lihat posisimu, lalu pelajari pembahasannya.',
+    lead: 'Uji dirimu, lihat posisimu, lalu bedah soal yang belum kena. Umumnya gratis.',
+    dalam: '<div class="kt-hero-utama" data-utama></div>',
     isi: `${muat(site)}
-    <div data-utama></div>
     ${saring(false)}
     <div data-kt-daftar="jadwal"></div>
-    <section class="kt-bekal" aria-labelledby="kt-bekal"><h2 id="kt-bekal">Berlatih sebelum kontes</h2><ul>
-      <li><a href="../simulasi/index.html"><strong>Simulasi ujian</strong><span>Kerjakan naskah asli dengan batas waktu, kertas coretan, dan hasil per soal.</span></a></li>
-      <li><a href="../simulasi/index.html#racik"><strong>Racik naskahmu</strong><span>Pilih jenjang, bidang, tingkat kesulitan, dan waktunya sendiri.</span></a></li>
-      <li><a href="lalu.html"><strong>Ulangi kontes lama</strong><span>Bandingkan nilaimu dengan peserta yang dulu mengerjakannya.</span></a></li></ul></section>
+    <section class="kt-dapat" aria-labelledby="kt-dapat"><h2 id="kt-dapat">Yang kamu bawa pulang</h2><ul>${dapat.map(([t, d, g]) => `<li><div aria-hidden="true">${g}</div><h3>${t}</h3><p>${d}</p></li>`).join('')}</ul></section>
     <section class="kt-cara" aria-labelledby="kt-cara"><h2 id="kt-cara">Cara ikut</h2><ol>${langkah.map(([a, b]) => `<li><strong>${a}</strong><p>${b}</p></li>`).join('')}</ol></section>
-    ${site.server ? `<p class="muted">Punya sertifikat kontes? <a href="../sertifikat.html">Periksa keasliannya</a>.${site.sewa ? ' Ingin mengadakan kontes? <a href="../sewa.html">Pakai ruang kontes kami</a>.' : ''}</p>` : ''}`,
+    <section class="kt-bekal" aria-labelledby="kt-bekal"><h2 id="kt-bekal">Pemanasan dulu</h2><ul>
+      <li><a href="../simulasi/index.html"><strong>Simulasi ujian</strong><span>Naskah lomba asli dengan waktu berjalan, biar tidak kaget di hari kontes.</span></a></li>
+      <li><a href="../simulasi/index.html#racik"><strong>Racik naskahmu</strong><span>Pilih sendiri jenjang, bidang, tingkat kesulitan, dan waktunya.</span></a></li>
+      <li><a href="lalu.html"><strong>Ulangi kontes lama</strong><span>Lihat apakah kamu bisa mengalahkan peserta yang dulu.</span></a></li></ul></section>
+    ${site.server ? `<section class="kt-tanya" aria-labelledby="kt-tanya"><h2 id="kt-tanya">Yang sering ditanyakan</h2><div>${tanya.map(([t, d]) => `<details><summary>${t}</summary><p>${d}</p></details>`).join('')}</div></section>` : ''}
+    ${ajakKelas(site, '../', 'Nilaimu belum sesuai harapan?', 'Di kelas, pengajar membantumu menemukan apa yang kurang dan melatihnya sampai bisa.')}
+    ${site.server ? `<p class="muted">Punya sertifikat kontes? <a href="../sertifikat.html">Cek keasliannya</a>.${site.sewa ? ' Mau mengadakan kontes sendiri? <a href="../sewa.html">Pakai ruang kontes kami</a>.' : ''}</p>` : ''}`,
   });
 }
 function laluPage({ site, daftar }) {
   return halamanDaftar({
     site, daftar, kini: 'lalu.html', judul: 'Kontes sebelumnya',
-    lead: 'Buka soal, pembahasan, dan papan skornya, atau kerjakan lagi sebagai latihan.',
+    lead: 'Lewat kontesnya? Soalnya masih ada. Kerjakan sebagai latihan, atau langsung baca pembahasannya.',
     isi: `${muat(site)}\n    ${saring(true)}\n    <div data-kt-daftar="lalu"></div>`,
   });
 }
@@ -124,8 +140,8 @@ function halamanAkun({ site, kini, judul, lead, bagian }) {
     <script src="../assets/js/kontes-saya.js" defer></script>`,
   });
 }
-const peringkatPage = ({ site }) => halamanAkun({ site, kini: 'peringkat.html', judul: 'Peringkat musim', bagian: 'musim', lead: 'Total poin dari semua kontes resmi di situs ini selama setahun. Tiap kontes bernilai paling banyak 100 poin.' });
-const sayaPage = ({ site }) => halamanAkun({ site, kini: 'saya.html', judul: 'Kontesku', bagian: 'saya', lead: 'Kontes yang kamu ikuti, nilaimu, dan sertifikatmu.' });
+const peringkatPage = ({ site }) => halamanAkun({ site, kini: 'peringkat.html', judul: 'Peringkat musim', bagian: 'musim', lead: 'Setiap kontes resmi menyumbang paling banyak 100 poin. Rajin ikut setahun penuh, dan namamu naik ke atas.' });
+const sayaPage = ({ site }) => halamanAkun({ site, kini: 'saya.html', judul: 'Kontesku', bagian: 'saya', lead: 'Semua kontes yang pernah kamu ikuti, lengkap dengan nilai dan sertifikatnya.' });
 
 // ------------------------------------------------------------------ one contest
 const PENGUMUMAN = '<section class="kt-bagian kt-pengumuman" data-pengumuman hidden><h2>Pengumuman</h2><ul class="kt-kabar"></ul></section>';
@@ -173,7 +189,7 @@ const badan = ({ k, aturan, fakta }) => `<div data-k-tab></div>
         <div class="kt-tombol" data-aksi><noscript>Kontes memerlukan JavaScript.</noscript></div>
         ${jalur(k)}
         <dl class="kt-facts" data-k-fakta>${fakta}</dl>
-        <div class="kt-siap-cek" data-siap><h2>Periksa perangkatmu</h2><p>Pastikan jawabanmu bisa tersimpan sebelum waktunya mulai.</p><button type="button" class="btn btn-ghost">Periksa sekarang</button><ul role="status"></ul></div>
+        <div class="kt-siap-cek" data-siap><h2>Periksa perangkatmu</h2><p>Cek sekarang apakah jawabanmu bisa tersimpan, supaya tidak panik nanti.</p><button type="button" class="btn btn-ghost">Periksa sekarang</button><ul role="status"></ul></div>
       </aside>
     </div>`;
 function detailPage({ site, k, now }) {
@@ -216,7 +232,7 @@ function ruangPage({ site, k }) {
         <div class="kt-panitia-isi">
           <div><h2>Pengumuman</h2><p class="mono-dim" data-r-tanpa>Belum ada pengumuman.</p><ul class="kt-kabar" data-r-pengumuman></ul></div>
           <div><h2>Tanya panitia</h2>
-            <form data-r-tanya><label class="kk-isian"><span>Tentang</span><select name="soal"><option value="">Hal umum</option></select></label><label class="kk-isian"><span>Pertanyaan</span><textarea name="isi" rows="2" maxlength="600"></textarea><small>Untuk soal yang kurang jelas. Panitia tidak membantu mengerjakan.</small></label><button class="btn" type="submit">Kirim</button><p class="mono-dim" data-r-tanya-kabar role="status"></p></form>
+            <form data-r-tanya><label class="kk-isian"><span>Tentang</span><select name="soal"><option value="">Hal umum</option></select></label><label class="kk-isian"><span>Pertanyaan</span><textarea name="isi" rows="2" maxlength="600"></textarea><small>Untuk soal yang kurang jelas, ya. Panitia tidak bisa memberi petunjuk.</small></label><button class="btn" type="submit">Kirim</button><p class="mono-dim" data-r-tanya-kabar role="status"></p></form>
             <ul class="kt-kabar" data-r-tanya-daftar></ul></div>
         </div>
       </details>` : ''}

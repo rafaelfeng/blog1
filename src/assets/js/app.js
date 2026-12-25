@@ -181,7 +181,7 @@
     };
     var show = function (ok) {
       result.className = 'check-result ' + (ok ? 'ok' : 'no');
-      result.textContent = ok ? 'Benar! Bagus sekali.' : 'Belum tepat. Periksa lagi bentuk jawabanmu, atau buka petunjuk.';
+      result.textContent = ok ? 'Benar! Bagus sekali.' : 'Belum tepat, tapi jangan menyerah dulu. Periksa lagi bentuk jawabanmu, atau buka petunjuk.';
       if (ok) markSolved(pid);
     };
     if (check.getAttribute('data-mode') === 'choice') {
@@ -404,7 +404,7 @@
         var bab = $('.ct-kembali').getAttribute('href'), beli = $('a[href]:not([data-login-return])', kunci[0]), A = [{ teks: 'Kembali ke bab', ke: bab }];
         if (!me) A.unshift({ teks: 'Masuk', ke: ROOT + 'login.html' + Akun.sini() });
         if (beli) A.unshift({ teks: 'Lihat keanggotaan', ke: beli.getAttribute('href') });
-        window.PBGalat.layar({ jenis: 'kunci', judul: 'Lembar ini untuk anggota buku', isi: 'Soal bab ini bisa dibaca dan dicetak setelah kamu punya bukunya. Kalau sudah punya, masuk dengan akunmu.', aksi: A });
+        window.PBGalat.layar({ jenis: 'kunci', judul: 'Lembar ini untuk anggota buku', isi: 'Soal di bab ini untuk pemilik buku. Kalau kamu sudah punya, masuk dulu dengan akunmu.', aksi: A });
         return;
       }
       return revealSolutions().then(function () { sync(); rerender(); });
