@@ -1,0 +1,37 @@
+% === Soal 10 | Topik: kombinatorika | Sumber: OSN SMP 2016 | Tipe: fillinblank ===
+Suatu hotel menyediakan empat jenis kamar dengan kapasitas, tarif, dan banyak kamar seperti disajikan pada tabel berikut.
+\begin{table}[H]
+    
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        Jenis Kamar & Kapasitas/Kamar & Tarif/hari (Rp) & Banyak Kamar \\
+        \hline
+        A & 1 orang & 250.000 & 3 \\
+        B & 2 orang & 400.000 & 3 \\
+        C & 3 orang & 550.000 & 4 \\
+        D & 4 orang & 700.000 & 2 \\
+        \hline
+    \end{tabular}
+\end{table}
+Satu rombongan yang terdiri dari empat keluarga ingin menginap semalam di hotel tersebut. Masing-masing keluarga terdiri dari suami-istri dan anak-anak mereka yang belum menikah. Banyak anggota keluarga menurut jenis kelamin disajikan pada tabel berikut.
+\begin{table}[H]
+    
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        Keluarga & Laki-laki & Perempuan & Total \\
+        \hline
+        I & 6 & 2 & 8 \\
+        II & 2 & 3 & 5 \\
+        III & 3 & 3 & 6 \\
+        IV & 3 & 1 & 4 \\
+        \hline
+    \end{tabular}
+\end{table}
+Ketua rombongan memberlakukan ketentuan sebagai berikut.
+(i) Setiap pasang suami-istri harus sekamar dan tidak boleh sekamar dengan pasangan suami-istri lainnya.
+(ii) Laki-laki dan perempuan tidak boleh sekamar kecuali mereka berasal dari satu keluarga.
+(iii) Paling sedikit ada satu kamar yang ditempati oleh semua perwakilan keluarga ("kamar perwakilan")
+(iv) Setiap keluarga menempati paling banyak 3 jenis kamar.
+(v) Tidak ada kamar yang ditempati oleh lebih dari satu keluarga kecuali kamar perwakilan.
+Anda diminta mengatur kamar untuk rombongan tersebut agar total biaya penginapan semurah mungkin. Berikan dua alternatif kemungkinan pengaturan kamar untuk setiap keluarga dan tentukan total biayanya.
+% Kunci: Rp4.250.000,00

@@ -1,0 +1,31 @@
+% === Soal 3 | Topik: geometri | Sumber: OSN SMP 2011 | Tipe: fillinblank ===
+Bangun datar ABCD di bawah adalah trapesium dengan AB sejajar CD. Titik E dan F terletak pada CD sehingga AD sejajar BE dan AF sejajar BC. Titik H adalah perpotongan AF dengan BE dan titik G adalah perpotongan AC dengan BE. Jika panjang AB adalah 4 cm dan panjang CD adalah 10 cm hitunglah perbandingan luas segitiga AGH dan luas trapesium ABCD.
+
+% \begin{tikzpicture}[scale=0.85]
+%         \coordinate (D) at (0,0);
+%         \coordinate (E) at (4,0);
+%         \coordinate (F) at (6,0);
+%         \coordinate (C) at (10,0);
+%         \coordinate (A) at (3,4);
+%         \coordinate (B) at (7,4);
+%         \coordinate (G) at (5.8,2.4);
+%         \coordinate (H) at (5,1.3333);
+% 
+%         \fill[gray!50] (A) -- (G) -- (H) -- cycle;
+%         \draw[thick] (D) -- (C) -- (B) -- (A) -- cycle;
+%         \draw[thick] (A) -- (C);
+%         \draw[thick] (A) -- (F);
+%         \draw[thick] (B) -- (E);
+% 
+%         \foreach \p in {E,F,G,H} \fill (\p) circle (2pt);
+%         \node[below] at (D) {$D$};
+%         \node[below] at (E) {$E$};
+%         \node[below] at (F) {$F$};
+%         \node[below] at (C) {$C$};
+%         \node[above left] at (A) {$A$};
+%         \node[above right] at (B) {$B$};
+%         \node[above right] at (G) {$G$};
+%         \node[below right] at (H) {$H$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/34b088a9cdd92ebd37c548aeac2c1858.png
+% Kunci: \frac{8}{105}

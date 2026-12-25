@@ -1,0 +1,67 @@
+% Judul  : Soal OSN tingkat Nasional Matematika SMP 2021 Set C
+% Bundle : SMP / OSN SMP
+% Set ID : soal-osn-tingkat-nasional-matematika-smp-s96inn
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SMP.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Sumber: OSN SMP 2021 | Tipe: essay ===
+Tentukan banyak digit $k$ yang merupakan penyelesaian dari persamaan berikut ini:
+$$\underbrace{11\cdots 1}_{n+2} + \underbrace{77\cdots 7}_{n+1}\underbrace{00\cdots 0}_{n+1} + \underbrace{11\cdots 1}_{n}\underbrace{00\cdots 0}_{2n+3} = 81k^3.$$
+
+% === Soal 2 | Topik: teori-bilangan | Sumber: OSN SMP 2021 | Tipe: essay ===
+Diketahui bahwa bilangan ganjil dapat direpresentasikan sebagai jumlah dari beberapa bilangan terurut. Sebagai contoh $15 = 7 + 8 = 4 + 5 + 6 = 1 + 2 + 3 + 4 + 5$. Contoh lainnya adalah $21 = 10 + 11 = 6 + 7 + 8 = 1 + 2 + 3 + 4 + 5 + 6$. Dengan demikian representasi terpanjang sebagai jumlah bilangan terurut dari $15$ terdiri atas $5$ bilangan dan dari $21$ terdiri atas $6$ bilangan. Tentukan representasi terpanjang dari jumlah bilangan terurut dari $5^7$.
+
+% === Soal 3 | Topik: geometri | Sumber: OSN SMP 2021 | Tipe: essay ===
+Sebuah kubus $ABCD.EFGH$ terletak di dalam sebuah bola yang berjari-jari $50\sqrt{3}$ cm. Alas dan tutup kubus masing-masing tersusun dari $16$ buah persegi kecil. Pada alas dan tutup kubus tersebut terdapat sebuah garis $k$ dan $l$ yang memotong titik pusat alas dan tutup serta memotong titik sudut persegi kecil. Jika akan dibuat empat persegi panjang dengan syarat salah satu titik sudut setiap persegi panjang terletak di garis $k$ dan $l$ serta salah satu sisi setiap persegi panjang adalah rusuk kubus $ABCD.EFGH$ yang berbeda. Tentukan jumlah luas minimum persegi panjang yang berada di dalam kubus agar menghasilkan luas yang minimum.
+
+% === Soal 4 | Topik: kombinatorika | Sumber: OSN SMP 2021 | Tipe: essay ===
+Diketahui terdapat $4$ kotak dan $6$ bola. Bola-bola tersebut akan dimasukkan ke dalam kotak secara acak dengan peluang yang sama untuk masuk ke setiap kotak. Masing-masing kotak dapat memuat sampai $6$ bola. Misalkan $X$ menyatakan banyaknya kotak kosong setelah semua bola dimasukkan, tentukan peluang untuk semua nilai $X$ yang mungkin.
+
+% === Soal 5 | Topik: teori-bilangan | Sumber: OSN SMP 2021 | Tipe: essay ===
+Tentukan sisa pembagian $2^{2022} + 2020$ dengan $2^{1011} + 2^{506} + 1$.
+
+\subsubsection*{Hari Kedua}
+
+% === Soal 6 | Topik: aljabar | Sumber: OSN SMP 2021 | Tipe: essay ===
+Diketahui suatu suku banyak berderajat $n$
+$$P(x) = a_{n}x^{n} + a_{n-1}x^{n-1} + \dots + a_{0}$$
+dengan $a_{n} \neq 0$. Suatu fungsi suku banyak $R(x)$ memenuhi persamaan
+$$R(c + R(x)) = x^{36} - c.$$
+Tentukan $R(x)$ jika $R(2) = 2021$.
+
+% === Soal 7 | Topik: teori-bilangan | Sumber: OSN SMP 2021 | Tipe: essay ===
+Diketahui $abba$ adalah bilangan empat digit dengan $a \times b = 12$. Koleksi($p$) adalah barisan bilangan bulat positif yang jumlah dan hasil kali semua sukunya sama dengan $p$. Sebagai ilustrasi, dua contoh Koleksi(8) adalah 1,1,2,2,2 dan 1,1,2,4. Jika $t$ adalah banyak suku dari Koleksi($abba$), tentukan nilai terbesar $t$ yang mungkin.
+
+% === Soal 8 | Topik: geometri | Sumber: OSN SMP 2021 | Tipe: essay ===
+Perhatikan gambar berikut
+
+% \begin{tikzpicture}[scale=1.1]
+%         \draw (0,0) circle (2.5);
+%         \coordinate (T) at (0,2.1);
+%         \coordinate (L) at (-1.82,-1.05);
+%         \coordinate (R) at (1.82,-1.05);
+%         \fill[gray!40] (T) -- (L) -- (R) -- cycle;
+%         \fill[gray!40] (T) circle (0.55);
+%         \fill[gray!40] (L) circle (0.55);
+%         \fill[gray!40] (R) circle (0.55);
+%         \draw[thick] (T) -- (L) -- (R) -- cycle;
+%         \draw (T) circle (0.55);
+%         \draw (L) circle (0.55);
+%         \draw (R) circle (0.55);
+%         \fill (T) circle (2pt) node[above] {$P$};
+%         \fill (L) circle (2pt) node[left] {$P$};
+%         \fill (R) circle (2pt) node[right] {$P$};
+%         \fill (0,0) circle (2pt) node[below] {$O$};
+%     \end{tikzpicture}
+
+Diketahui lingkaran besar yang berpusat di $O$ memiliki jari-jari $1$ cm yang di dalamnya terdapat sebuah segitiga sama sisi yang di tiap titik sudutnya terdapat tiga buah lingkaran yang berpusat di $P$ dan memiliki jari-jari $2 - \sqrt{3}$ cm. Titik pusat lingkaran kecil tepat berada pada titik sudut masing-masing segitiga, sudut $AOB$ sebesar $30^{\circ}$ dan sudut $APB$ sebesar $125^{\circ}$. Tentukan luas daerah yang diarsir.
+% images: /uploads/diagrams/be4e4cab9ee5e4f2c9315b869805d78c.png
+
+% === Soal 9 | Topik: kombinatorika | Sumber: OSN SMP 2021 | Tipe: essay ===
+Dalam sebuah wadah terdapat $100$ lembar uang kertas. Satu lembar bernilai $100$ ribu, $3$ lembar bernilai masing $50$ ribu, $6$ lembar bernilai masing-masing $10$ ribu, dan $15$ lembar masing bernilai $5$ ribu, sisanya bernilai $2$ ribu. Uang tersebut digulung dan dimasukkan dalam sedotan sehingga masing-masing uang kertas tersebut memiliki kesempatan yang sama untuk dipilih. Dua lembar uang kertas diambil secara acak. Jika $X$ menyatakan nilai terkecil yang diperoleh, tentukan probabilitas untuk semua nilai $X$ yang mungkin.
+
+% === Soal 10 | Topik: geometri | Sumber: OSN SMP 2021 | Tipe: essay ===
+Diketahui $\Delta ABC$ dengan panjang $AB = 16$. Titik $P$ dan $Q$ dengan $P \neq Q$ berada di antara $A$ dan $B$ dengan panjang $AP$ dan panjang $QB$ berupa bilangan bulat positif. Titik $P$ dan $Q$ menyebabkan terbentuknya tiga segitiga terpisah di dalam $\Delta ABC$ dengan $CP$ dan $CQ$ sebagai pemisah ketiga segitiga tersebut, yaitu segitiga pertama, $\Delta PCQ$, dan segitiga kedua. Misalkan $w$ adalah luas terkecil di antara segitiga pertama dan segitiga kedua. Tentukan banyak cara penempatan titik $P$ dan $Q$ yang berbeda sehingga
+$$\frac{L_{\Delta PCQ}}{w}$$
+adalah bilangan kuadrat sempurna lebih dari $1$.

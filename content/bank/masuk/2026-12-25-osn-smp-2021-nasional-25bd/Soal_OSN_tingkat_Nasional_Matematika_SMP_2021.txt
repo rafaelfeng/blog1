@@ -1,0 +1,195 @@
+% Judul  : Soal OSN tingkat Nasional Matematika SMP 2021
+% Bundle : SMP / OSN SMP
+% Set ID : soal-osn-tingkat-nasional-matematika-smp-zfse1i
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SMP.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: geometri | Sumber: OSN SMP 2021 | Tipe: fillinblank ===
+Kubus $ABCD.EFGH$ memiliki volume 1000 liter. Garis $l$ terletak pada bidang alas $ABCD$ dan melalui titik pusat $ABCD$, dengan jarak $l$ ke $A$ adalah $30\sqrt{2}$ cm. Jika dibuat empat persegi panjang dengan syarat salah satu titik sudut setiap persegi panjang terletak di $l$ dan salah satu sisi setiap persegi panjang adalah rusuk kubus $ABCD.EFGH$ yang berbeda, tentukan jumlah luas minimum keempat persegi panjang tersebut.
+% Kunci: 6000\sqrt{2}+\frac{60000}{7} \text{ cm}^2
+
+% === Soal 2 | Topik: kombinatorika | Sumber: OSN SMP 2021 | Tipe: mcq ===
+Dari sekumpulan kartu bilangan bulat positif berbeda akan diambil secara bertahap dan ditumpuk satu persatu menjadi satu tumpukan dengan aturan sebagai berikut.
+(A) Aturan pengambilan A1. Pengambilan pertama 1 kartu, pengambilan kedua 2 kartu, pengambilan ketiga 3 kartu dan seterusnya. A2. Kartu yang diambil pada setiap pengambilan (kecuali pengambilan pertama) harus selalu lebih besar dari kartu terbesar di pengambilan sebelumnya. A3. Setiap pengambilan (kecuali pengambilan pertama) harus berbeda paritasnya dengan pengambilan berikutnya. Maksudnya, jika pengambilan pertama adalah kartu genap, maka pengambilan kedua harus kartu ganjil semua, pengambilan ketiga harus kartu genap semua, dan begitu seterusnya serta sebaliknya
+(B) Aturan penumpukan B1. Proses penumpukan dilakukan setelah proses pengambilan selesai. B2. Kartu yang lebih kecil tidak boleh berada di atas kartu yang lebih besar. Proses pengambilan kartu akan dihentikan setelah mendapatkan setidaknya 2021 kartu dan akan dilanjutkan dengan proses penumpukan. Jika kartu yang ditumpuk pertama diberi kode 0001, kartu yang ditumpuk kedua diberi kode 0002, dan seterusnya, maka tentukan bilangan bulat terkecil yang mungkin ada di kartu dengan kode 2021.
+
+% === Soal 3 | Topik: kombinatorika | Sumber: OSN SMP 2021 | Tipe: fillinblank ===
+Penentuan pemenang suatu permainan dilakukan dengan memutar anak panah pada suatu bidang lingkaran yang dibagi menjadi daerah bernomor seperti pada gambar berikut.
+Penyusunan nomor diatur dengan ketentuan berikut:
+\begin{itemize}
+    \item Lingkaran pertama dibagi dalam 2 daerah seimbang dan diberi nomor 1 dan 2;
+    \item Lingkaran kedua dibagi dalam 3 daerah seimbang dengan nomor 3, 4, dan 5;
+    \item Lingkaran ketiga dibagi dalam 4 daerah seimbang dengan nomor 6, 7, 8, dan 9;
+    \item Lingkaran keempat dibagi dalam 5 daerah seimbang dengan nomor 11, 12, 13, 14, dan 15.
+\end{itemize}
+Permainan dilakukan dengan memutar tanda panah (dengan arah bebas). Kemudian pada saat anak panah berhenti, diamati jumlah nomor semua daerah yang dilewati oleh tanda panah tersebut. Asumsikan bahwa anak panah berhenti secara acak di setiap kemungkinan posisi dan tidak berhenti di ruas garis penyekat antar bagian pada lingkaran tersebut. Seorang pemain dinyatakan sebagai pemenang jika jumlah semua nomor yang dilalui anak panah adalah ganjil. Tentukan peluang pemain tersebut menjadi pemenang.
+
+% \begin{tikzpicture}[scale=0.85, font=\footnotesize]
+%         \fill[lime!70] (0,0) circle (2.8);
+%         \fill[orange!70] (0,0) circle (2.1);
+%         \fill[brown!20] (0,0) circle (1.5);
+%         \fill[yellow!80] (0,0) circle (0.9);
+%         \draw (0,0) circle (0.9);
+%         \draw (0,0) circle (1.5);
+%         \draw (0,0) circle (2.1);
+%         \draw (0,0) circle (2.8);
+%         \draw (-0.9,0) -- (0.9,0);
+%         \foreach \a in {90,210,330} { \draw (\a:0.9) -- (\a:1.5); }
+%         \foreach \a in {0,90,180,270} { \draw (\a:1.5) -- (\a:2.1); }
+%         \foreach \a in {54,126,198,270,342} { \draw (\a:2.1) -- (\a:2.8); }
+%         \node at (0,0.45) {1};
+%         \node at (0,-0.45) {2};
+%         \node at (30:1.2) {3};
+%         \node at (150:1.2) {4};
+%         \node at (270:1.2) {5};
+%         \node at (135:1.8) {6};
+%         \node at (225:1.8) {7};
+%         \node at (315:1.8) {8};
+%         \node at (30:1.8) {9};
+%         \node at (18:2.45) {11};
+%         \node at (90:2.45) {12};
+%         \node at (162:2.45) {13};
+%         \node at (234:2.45) {14};
+%         \node at (306:2.45) {15};
+%         \draw[->, >=stealth, very thick] (0,0) -- (-40:3.6);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/66aa095c315aae85f75accb3a070fd44.png
+% Kunci: \frac{23}{30}
+
+% === Soal 4 | Topik: kombinatorika | Sumber: OSN SMP 2021 | Tipe: fillinblank ===
+Sebuah wadah memuat 8 buah bola, empat berwarna merah dan empat berwarna hijau. Dua bola diambil sekaligus secara acak dari wadah. Jika bola yang terambil berwarna merah dan hijau, maka kedua bola tersebut dibuang dan dua bola berwarna biru akan dimasukkan ke dalam wadah. Sedangkan jika kondisi lain yang terjadi, bola yang terambil dikembalikan ke wadah. Proses pengambilan ini dilakukan terus-menerus sampai wadah hanya berisi bola berwarna biru saja. Jika $P_{xy}$ menyatakan peluang bahwa banyak bola hijau sebelum suatu pengambilan adalah $x$ dan setelah pengambilan tersebut adalah $y$, tentukan setiap nilai $P_{xy}$ yang mungkin.
+% Kunci: $P_{4,4}=\frac{3}{7}$, $P_{4,3}=\frac{4}{7}$, $P_{3,3}=\frac{19}{28}$, $P_{3,2}=\frac{9}{28}$, $P_{2,2}=\frac{6}{7}$, $P_{2,1}=\frac{1}{7}$, $P_{1,1}=\frac{27}{28}$, $P_{1,0}=\frac{1}{28}$
+
+% === Soal 5 | Topik: teori-bilangan | Sumber: OSN SMP 2021 | Tipe: fillinblank ===
+Diketahui $n$ adalah banyak angka 1 yang muncul pada hasil penjumlahan berikut.
+$$1 + 11 + 111 + \dots + \underbrace{11 \dots 11}_{201}.$$
+Jika $k$ adalah bilangan bulat positif yang merupakan penyelesaian dari persamaan di bawah ini, maka tentukan banyak digit dari $k$.
+$$\underbrace{11 \dots 1}_{n}\underbrace{00 \dots 0}_{n+2} + \underbrace{88 \dots 8}_{n}0 = 9(k^{2} - 1).$$
+
+\subsubsection*{Hari Kedua}
+% Kunci: 25
+
+% === Soal 6 | Topik: kombinatorika | Sumber: OSN SMP 2021 | Tipe: fillinblank ===
+Diketahui himpunan A dan B dengan
+$$A = \{a, e, i, o, u, x, y, z\}$$
+$$B = \{-2, -1, 0, 1, 2, 3, 4\}$$
+Fungsi $f$ dari A ke B disebut fungsi asyik jika memenuhi tiga syarat berikut.
+
+1. Untuk setiap $n \in B$ terdapat $m \in A$ sedemikian sehingga $f(m) = n$.
+2. Huruf vokal hanya dipetakan ke bilangan genap.
+3. Huruf konsonan hanya dipetakan ke bilangan ganjil.
+Berikut ini adalah salah satu contoh fungsi asyik yang disajikan dalam bentuk diagram panah.
+
+% \begin{tikzpicture}[>=stealth, line join=round]
+%     \fill[blue!10] (0,0) ellipse (1 and 2.8);
+%     \fill[blue!10] (5,0) ellipse (1 and 2.8);
+%     \node at (0,3.1) {$A$};
+%     \node at (5,3.1) {$B$};
+%     \node (a) at (0,2.2) {$a$};
+%     \node (e) at (0,1.57) {$e$};
+%     \node (i) at (0,0.94) {$i$};
+%     \node (o) at (0,0.31) {$o$};
+%     \node (u) at (0,-0.31) {$u$};
+%     \node (x) at (0,-0.94) {$x$};
+%     \node (yy) at (0,-1.57) {$y$};
+%     \node (z) at (0,-2.2) {$z$};
+%     \node (m2) at (5,1.9) {$-2$};
+%     \node (m1) at (5,1.27) {$-1$};
+%     \node (z0) at (5,0.63) {$0$};
+%     \node (p1) at (5,0) {$1$};
+%     \node (p2) at (5,-0.63) {$2$};
+%     \node (p3) at (5,-1.27) {$3$};
+%     \node (p4) at (5,-1.9) {$4$};
+%     \draw[->] (a) -- (z0);
+%     \draw[->] (e) -- (m2);
+%     \draw[->] (i) -- (p2);
+%     \draw[->] (o) -- (p4);
+%     \draw[->] (u) -- (z0);
+%     \draw[->] (x) -- (p1);
+%     \draw[->] (yy) -- (p3);
+%     \draw[->] (z) -- (m1);
+% \end{tikzpicture}
+
+Jika diambil satu fungsi A ke B secara acak, tentukan peluang bahwa yang terambil adalah fungsi asyik.
+% images: /uploads/diagrams/a2844b42a690c307808c02dad5c583e5.png
+% Kunci: \frac{1440}{5764801}
+
+% === Soal 7 | Topik: aljabar | Sumber: OSN SMP 2021 | Tipe: fillinblank ===
+Suatu fungsi suku banyak berderajat $n$ dapat dinyatakan dalam bentuk
+$$f(x) = a_{n}x^{n} + a_{n-1}x^{n-1} + \dots + a_{1}x + a_{0}$$
+dengan $a_{n} \neq 0$. Diketahui fungsi suku banyak $T(x)$ memenuhi persamaan
+$$2T(-c + 2T(x)) = c + x^{16} \text{ dengan } c \text{ adalah konstanta}.$$
+Tentukan $T(x)$ jika $T(2) = 2021$.
+% Kunci: T(x)=\frac{1}{2}x^{4}+2013
+
+% === Soal 8 | Topik: teori-bilangan | Sumber: OSN SMP 2021 | Tipe: fillinblank ===
+Diketahui $\overline{aba}$ adalah bilangan tiga digit dengan $a \times b = 24$. Koleksi($n$) adalah barisan bilangan bulat positif yang jumlah dan hasil kali semua sukunya sama dengan $n$. Sebagai ilustrasi, dua contoh Koleksi(12) adalah 1,1,1,1,2,6 dan 1,1,1,1,1,3,4. Jika $m$ adalah banyak suku dari Koleksi($\overline{aba}$), tentukan nilai terbesar $m$ yang mungkin.
+% Kunci: 611
+
+% === Soal 9 | Topik: geometri | Sumber: OSN SMP 2021 | Tipe: fillinblank ===
+Diketahui daerah segi empat $ABCD$ dengan $AB = 2$ cm, $BC = 8$ cm, $CD = 6$ cm, dan $DA = 7$ cm, terbagi menjadi dua daerah segitiga oleh $\overline{AC}$ yang panjangnya 9 cm. Lingkaran dalam kedua segitiga menyinggung $\overline{AC}$ di titik $E$ dan $F$. Jika titik pusat masing-masing lingkaran dalam segitiga adalah $M$ dan $N$, serta luas daerah segitiga $EFM$ adalah $L \text{ cm}^{2}$, tentukan nilai maksimum dari $L^{2}$.
+% Kunci: \frac{245}{22}
+
+% === Soal 10 | Topik: aljabar | Sumber: OSN SMP 2021 | Tipe: fillinblank ===
+Dari kubus-kubus yang telah dinomori 1, 2, 3, dst. (setiap sisi suatu kubus memiliki nomor yang sama) akan dipilih kubus-kubus yang dapat dimasukkan ke dalam kelompok A, B, dan C dengan kriteria sebagai berikut.
+\begin{itemize}
+    \item Kelompok A: kubus dengan nomor 1 (kubus-1).
+    \item Kelompok B: kubus yang nomornya hanya memiliki faktor prima, yaitu 3. (Contoh: kubus-3, kubus-27)
+    \item Kelompok C: kubus yang nomornya dapat dinyatakan sebagai hasil penjumlahan nomor kubus-kubus berbeda yang ada di kelompok A ataupun kelompok B (Contoh: kubus-4, kubus-30, kubus-31)
+\end{itemize}
+Kubus-kubus dari kelompok A, B, C dapat disusun menjadi piramida dengan banyak kubus di tiap tingkatnya tertentu dan nomornya terurut dari kecil ke besar seperti terlihat pada ilustrasi piramida 2 tingkat dan piramida 3 tingkat berikut.
+
+% \begin{tikzpicture}[
+%         pcell/.style={fill=Azure!90, rounded corners=1.5pt, minimum width=0.6cm, minimum height=0.6cm, inner sep=0pt, text=white, font=\footnotesize\bfseries}
+%     ]
+%         \draw[black, thin] (0,0) rectangle (9.2,-11.19);
+%         \draw[black, thin] (4.6,0) -- (4.6,-11.19);
+%         \draw[black, thin] (0,-0.75) -- (9.2,-0.75);
+%         \draw[black, thin] (0,-5.11) -- (9.2,-5.11);
+%         \draw[black, thin] (0,-8.15) -- (9.2,-8.15);
+%         \node[font=\small\bfseries] at (2.3,-0.375) {Piramida 2 Tingkat};
+%         \node[font=\small\bfseries] at (6.9,-0.375) {Piramida 3 Tingkat};
+%         \node[font=\small\bfseries] at (2.3,-1.06) {Tampak Atas};
+%         \node[font=\small\bfseries] at (6.9,-1.06) {Tampak Atas};
+%         \node[font=\small\bfseries] at (2.3,-5.42) {Tampak Depan};
+%         \node[font=\small\bfseries] at (6.9,-5.42) {Tampak Depan};
+%         \node[font=\small\bfseries] at (2.3,-8.46) {Tampak Kanan};
+%         \node[font=\small\bfseries] at (6.9,-8.46) {Tampak Kanan};
+%         \foreach \row [count=\ri from 0] in {{3,4,9},{10,1,13},{27,28,30}} {
+%             \foreach \v [count=\ci from 0] in \row {
+%                 \node[pcell] at (1.64+\ci*0.66,-1.92-\ri*0.66) {\v};
+%             }
+%         }
+%         \foreach \row [count=\ri from 0] in {{31,36,37,39,40},{81,3,4,9,90},{91,10,1,13,109},{111,27,28,30,120},{121,243,244,246,247}} {
+%             \foreach \v [count=\ci from 0] in \row {
+%                 \node[pcell] at (5.58+\ci*0.66,-1.92-\ri*0.66) {\v};
+%             }
+%         }
+%         \node[pcell] at (2.3,-6.28) {1};
+%         \foreach \v [count=\i from 0] in {27,28,30} {
+%             \node[pcell] at (1.64+\i*0.66,-6.94) {\v};
+%         }
+%         \node[pcell] at (6.9,-6.28) {1};
+%         \foreach \v [count=\i from 0] in {27,28,30} {
+%             \node[pcell] at (6.24+\i*0.66,-6.94) {\v};
+%         }
+%         \foreach \v [count=\i from 0] in {121,243,244,246,247} {
+%             \node[pcell] at (5.58+\i*0.66,-7.6) {\v};
+%         }
+%         \node[pcell] at (2.3,-9.32) {1};
+%         \foreach \v [count=\i from 0] in {30,13,9} {
+%             \node[pcell] at (1.64+\i*0.66,-9.98) {\v};
+%         }
+%         \node[pcell] at (6.9,-9.32) {1};
+%         \foreach \v [count=\i from 0] in {30,13,9} {
+%             \node[pcell] at (6.24+\i*0.66,-9.98) {\v};
+%         }
+%         \foreach \v [count=\i from 0] in {247,120,109,90,40} {
+%             \node[pcell] at (5.58+\i*0.66,-10.64) {\v};
+%         }
+%     \end{tikzpicture}
+
+Jika kubus-9 ada di suatu piramida, posisi kubus-9 akan selalu berada di lapisan ke-2 (dihitung dari puncak piramida), baris ke-1, kolom ke-3. Posisi kubus-9 dapat ditulis dengan $(2,1,3)$.
+Jika kubus dengan nomor terbesar di piramida 100 tingkat diganti oleh kubus-2021 dan kubus-2021 digantikan ke dalam piramida sesuai dengan urutan, maka tentunya kubus-2021 akan menggeser posisi kubus-kubus dengan nomor yang lebih besar. Jika setelah diurutkan ternyata kubus-2021 terletak di lapisan ke-$m$, tentukan nomor kubus yang posisinya $(m, m, m)$.
+% Kunci: 1090

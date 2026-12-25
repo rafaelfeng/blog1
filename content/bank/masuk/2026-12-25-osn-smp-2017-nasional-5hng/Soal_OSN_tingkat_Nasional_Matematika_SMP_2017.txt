@@ -1,0 +1,109 @@
+% Judul  : Soal OSN tingkat Nasional Matematika SMP 2017
+% Bundle : SMP / OSN SMP
+% Set ID : soal-osn-tingkat-nasional-matematika-smp-fxpwlw
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SMP.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: OSN SMP 2017 | Tipe: fillinblank ===
+Carilah semua bilangan real $x$ yang memenuhi pertidaksamaan
+$$\frac{x^{2}-3}{x^{2}-1}+\frac{x^{2}+5}{x^{2}+3}\ge\frac{x^{2}-5}{x^{2}-3}+\frac{x^{2}+3}{x^{2}+1}$$
+% Kunci: \{x\in\mathbb{R}|x<-\sqrt{3} \text{ atau } -1<x<1 \text{ atau } x>\sqrt{3}\}
+
+% === Soal 2 | Topik: teori-bilangan | Sumber: OSN SMP 2017 | Tipe: fillinblank ===
+Diketahui m adalah bilangan asli empat angka dengan angka satuan dan ribuan sama. Jika m merupakan bilangan kuadrat, tentukan semua bilangan m yang mungkin.
+% Kunci: 1521, 1681, 4624, 5625, 9409
+
+% === Soal 3 | Topik: geometri | Sumber: OSN SMP 2017 | Tipe: fillinblank ===
+Pada gambar berikut, $\triangle ABP$ adalah segitiga sama kaki, dengan $AB=BP$ dan titik C pada BP. Hitunglah volume dari benda yang diperoleh dari hasil pemutaran $\triangle ABC$ mengelilingi garis AP.
+
+% \begin{tikzpicture}[scale=0.32, line join=round, line cap=round]
+%     \coordinate (A) at (0,0);
+%     \coordinate (P) at (0,12);
+%     \coordinate (B) at (-16.97,6);
+%     \coordinate (C) at (-7.54,9.33);
+% 
+%     \draw[fill=gray!60] (A) -- (B) -- (C) -- cycle;
+%     \draw (B) -- (C);
+%     \draw[dashed] (C) -- (P);
+%     \draw (A) -- (P);
+% 
+%     \node[below right] at (A) {$A$};
+%     \node[left] at (B) {$B$};
+%     \node[above] at (C) {$C$};
+%     \node[above right] at (P) {$P$};
+% 
+%     \node[below] at (-8.9,2.6) {\textbf{18}};
+%     \node[right] at (-4.4,4.4) {\textbf{12}};
+%     \node[right] at (0.4,6) {\textbf{12}};
+% \end{tikzpicture}
+% images: /uploads/diagrams/50e660cb8bfcf32777abf30b721f1c44.png
+% Kunci: \frac{8320}{9}\pi
+
+% === Soal 4 | Topik: kombinatorika | Sumber: OSN SMP 2017 | Tipe: fillinblank ===
+Acara perpisahan suatu kelas dihadiri oleh 10 siswa laki-laki dan 12 siswa perempuan. Wali kelas dari kelas tersebut menyediakan enam hadiah untuk siswa yang dipilih secara acak. Hadiah yang disediakan adalah satu buah tas sekolah, dua buah novel, dan tiga buah kalkulator. Jika total siswa laki-laki yang mendapat hadiah sama banyak dengan total siswa perempuan yang mendapat hadiah, ada berapa banyak susunan yang mungkin dari siswa yang mendapat hadiah?
+% Kunci: 2240040
+
+% === Soal 5 | Topik: kombinatorika | Sumber: OSN SMP 2017 | Tipe: fillinblank ===
+Diketahui $S=\{1945,1946,1947,\cdot\cdot\cdot,2016,2017\}$. Jika $A=\{a,b,c,d,e\}$ himpunan bagian dari S dengan $a+b+c+d+e$ habis dibagi 5, tentukan banyak A yang mungkin.
+
+\subsubsection*{Hari Kedua}
+% Kunci: 3004078
+
+% === Soal 6 | Topik: aljabar | Sumber: OSN SMP 2017 | Tipe: fillinblank ===
+Parabola $y=ax^{2}+bx,$ $a<0$, memiliki titik puncak C dan memotong sumbu-x di titik A dan B yang berbeda. Garis $y=ax$ memotong parabola tersebut di titik berbeda A dan D. Jika luas segitiga ABC sama dengan $|ab|$ kali luas segitiga ABD, tentukan nilai b sebagai fungsi dari a tanpa menggunakan tanda nilai mutlak.
+Catatan: $|x|$ disebut nilai mutlak $x$ dengan $|x|=-x$ jika $x<0$; dan $|x|=x$ jika $x\ge0$.
+% Kunci: b=\frac{4a^{3}}{4a^{2}-1} \text{ untuk } a<0, a\ne-\frac{1}{2} \text{ atau } b=\frac{4a^{3}}{4a^{2}+1} \text{ untuk } a<0
+
+% === Soal 7 | Topik: teori-bilangan | Sumber: OSN SMP 2017 | Tipe: fillinblank ===
+Diketahui a adalah bilangan prima dan k adalah bilangan bulat positif. Jika $\sqrt{k^{2}-ak}$ adalah bilangan bulat positif, tentukan nilai k sebagai fungsi dari a.
+% Kunci: k=(\frac{a+1}{2})^{2} \text{ untuk a bilangan prima ganjil}
+
+% === Soal 8 | Topik: geometri | Sumber: OSN SMP 2017 | Tipe: fillinblank ===
+Terdapat 5 titik yang berbeda, $T_{1}$, $T_{2}$, $T_{3}$, $T_{4}$, dan T pada sebuah lingkaran L. Misalkan $t_{ij}$ adalah jarak titik T ke garis $T_{i}T_{j}$ atau perpanjangannya. Buktikan bahwa
+$$\frac{t_{ij}}{t_{jk}}=\frac{TT_{i}}{TT_{k}} \text{ dan } \frac{t_{12}}{t_{24}}=\frac{t_{13}}{t_{34}}$$
+
+% \begin{tikzpicture}[scale=1.6, line join=round, line cap=round]
+%     \draw (0,0) circle (2);
+%     \coordinate (T) at (-0.7,1.87);
+%     \coordinate (T1) at (-1.9,0.6);
+%     \coordinate (T2) at (-1.2,-1.6);
+%     \coordinate (T3) at (1.2,-1.6);
+%     \coordinate (T4) at (1.9,0.6);
+%     \coordinate (F12) at (-2.157,1.407);
+%     \coordinate (F23) at (-0.7,-1.6);
+% 
+%     \draw (T1) -- (T2) -- (T3);
+%     \draw (T3) -- (T4);
+%     \draw (T1) -- (T);
+%     \draw (T) -- (T4);
+%     \draw[dashed] (T) -- (F12);
+%     \draw[dashed] (T1) -- (F12);
+%     \draw[dashed] (T) -- (F23);
+%     \draw ($(F12)+(0.045,-0.143)$) -- ++(0.143,0.045) -- ++(-0.045,0.143);
+%     \draw (F23) -- ++(-0.18,0) -- ++(0,0.18);
+% 
+%     \node[above] at (T) {$T$};
+%     \node[left] at (T1) {$T_1$};
+%     \node[below left] at (T2) {$T_2$};
+%     \node[below right] at (T3) {$T_3$};
+%     \node[right] at (T4) {$T_4$};
+%     \node[above left] at (-1.6,1.7) {$t_{12}$};
+%     \node[right] at (-0.7,0.1) {$t_{23}$};
+% 
+%     \fill (T) circle (1.2pt);
+%     \fill (T1) circle (1.2pt);
+%     \fill (T2) circle (1.2pt);
+%     \fill (T3) circle (1.2pt);
+%     \fill (T4) circle (1.2pt);
+% \end{tikzpicture}
+% images: /uploads/diagrams/441234e71aa285e7059d572c056b84c4.png
+% Kunci: terbukti
+
+% === Soal 9 | Topik: teori-bilangan | Sumber: OSN SMP 2017 | Tipe: fillinblank ===
+Diketahui barisan bilangan bulat positif 7-angka $a_{1},a_{2},a_{3},\cdot\cdot\cdot,a_{2017}$ dengan $a_{1}<a_{2}<a_{3}<\cdot\cdot\cdot<a_{2017}$. Setiap suku tersebut memiliki angka-angka penyusun dengan urutan tak-naik. Diketahui $a_{1}=1000000$ dan $a_{n+1}$ adalah bilangan terkecil yang mungkin yang lebih besar dari $a_{n}$. Sebagai contoh diperoleh $a_{2}=1100000$ dan $a_{3}=1110000$. Tentukan $a_{2017}$.
+% Kunci: 7544000
+
+% === Soal 10 | Topik: lainnya | Sumber: OSN SMP 2017 | Tipe: fillinblank ===
+Pada kilang minyak di daerah Duri, tersedia pompa-1 dan pompa-2. Kedua pompa tersebut digunakan untuk mengisi tangki penampungan dengan volume V. Tangki tersebut dapat diisi penuh menggunakan pompa-1 saja dalam waktu empat jam, atau menggunakan pompa-2 saja dalam waktu enam jam. Mula-mula kedua pompa digunakan secara bersamaan dalam waktu a jam. Kemudian, pengisian dilanjutkan dengan hanya menggunakan pompa-1 selama b jam dan dilanjutkan lagi dengan hanya menggunakan pompa-2 selama c jam. Jika biaya operasional pompa-1 adalah $15(a+b)$ ribu per jam dan biaya operasional pompa-2 adalah $4(a+c)$ ribu per jam, tentukan b dan c agar biaya operasional seluruh pompa adalah minimum (nyatakan b dan c sebagai fungsi dari a). Tentukan juga nilai a yang mungkin.
+% Kunci: b=\frac{3}{2}-a, c=\frac{15}{4}-a, \text{ dan } 0\le a\le\frac{3}{2}

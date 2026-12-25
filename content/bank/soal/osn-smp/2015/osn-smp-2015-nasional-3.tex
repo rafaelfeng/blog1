@@ -1,0 +1,50 @@
+% ---
+% id: osn-smp-2015-nasional-3
+% status: tinjau
+% sumber:
+%   label: OSN SMP 2015 Nasional/3
+%   kompetisi: OSN SMP
+%   tahun: 2015
+%   jenjang: SMP
+%   babak: Nasional
+%   nomor: '3'
+%   negara: Indonesia
+%   bidang: ko
+%   atribusi: OSN SMP 2015
+%   asal: masuk/2026-12-25-osn-smp-2015-nasional-bzh1/Soal_OSN_tingkat_Nasional_Matematika_SMP_2015.txt
+%   ditambahkan: '2026-12-25'
+% jawaban: '60'
+% asli: content/bank/masuk/2026-12-25-osn-smp-2015-nasional-bzh1/asli/osn-smp-2015-nasional-3.txt
+% ---
+\begin{problem}
+Gambar berikut menunjukkan jalur untuk membentuk rangkaian huruf-angka "OSN2015". Tentukan banyak jalur berbeda yang mungkin untuk membentuk rangkaian huruf-angka tersebut dengan mengikuti arah panah.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85, every node/.style={draw, thick, minimum size=0.65cm, inner sep=1pt}]
+ \tikzset{gelap/.style={fill=gray!60}}
+ \node (O1) at (-0.75, 0) {O}; \node (O2) at (0.75, 0) {O};
+ \node[gelap] (S1) at (-1.9, -1.3) {S}; \node[gelap] (S2) at (0, -1.3) {S}; \node[gelap] (S3) at (1.9, -1.3) {S};
+ \node (N1) at (-2.85, -2.6) {N}; \node (N2) at (-0.95, -2.6) {N}; \node (N3) at (0.95, -2.6) {N}; \node (N4) at (2.85, -2.6) {N};
+ \node[gelap] (D1) at (-1.9, -3.9) {2}; \node[gelap] (D2) at (0, -3.9) {2}; \node[gelap] (D3) at (1.9, -3.9) {2};
+ \node (E1) at (-0.95, -5.2) {0}; \node (E2) at (0.95, -5.2) {0};
+ \node (F1) at (-0.95, -6.5) {1}; \node (F2) at (0.95, -6.5) {1};
+ \node[gelap] (G1) at (-1.9, -7.8) {5}; \node[gelap] (G2) at (0, -7.8) {5}; \node[gelap] (G3) at (1.9, -7.8) {5};
+ \draw[->, thick] (O1) -- (S1); \draw[->, thick] (O1) -- (S2);
+ \draw[->, thick] (O2) -- (S2); \draw[->, thick] (O2) -- (S3);
+ \draw[->, thick] (S1) -- (N1); \draw[->, thick] (S1) -- (N2);
+ \draw[->, thick] (S2) -- (N2); \draw[->, thick] (S2) -- (N3);
+ \draw[->, thick] (S3) -- (N3); \draw[->, thick] (S3) -- (N4);
+ \draw[->, thick] (N1) -- (D1);
+ \draw[->, thick] (N2) -- (D1); \draw[->, thick] (N2) -- (D2);
+ \draw[->, thick] (N3) -- (D2); \draw[->, thick] (N3) -- (D3);
+ \draw[->, thick] (N4) -- (D3);
+ \draw[->, thick] (D1) -- (E1);
+ \draw[->, thick] (D2) -- (E1); \draw[->, thick] (D2) -- (E2);
+ \draw[->, thick] (D3) -- (E2);
+ \draw[->, thick] (E1) -- (F1);
+ \draw[->, thick] (E2) -- (F1); \draw[->, thick] (E2) -- (F2);
+ \draw[->, thick] (F1) -- (G1); \draw[->, thick] (F1) -- (G2);
+ \draw[->, thick] (F2) -- (G2); \draw[->, thick] (F2) -- (G3);
+\end{tikzpicture}
+\end{center}
+\end{problem}

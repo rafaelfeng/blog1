@@ -1,0 +1,91 @@
+% Judul  : Soal OSN tingkat Nasional Matematika SMP 2022
+% Bundle : SMP / OSN SMP
+% Set ID : soal-osn-tingkat-nasional-matematika-smp-hdkt5t
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SMP.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: kombinatorika | Sumber: OSN SMP 2022 | Tipe: fillinblank ===
+Misalkan $a$ dan $b$ adalah bilangan real yang memenuhi $a^2 + b^2 \le 1$. Tentukan peluang grafik $f(x) = ax^2 - 2bx - a$ memotong grafik $g(x) = 2x^2$ setidaknya satu titik.
+% Kunci: \frac{1}{3} + \frac{\sqrt{3}}{2\pi}
+
+% === Soal 2 | Topik: kombinatorika | Sumber: OSN SMP 2022 | Tipe: fillinblank ===
+Danish dan Hamdi memainkan suatu permainan ``skuash'' yang terdiri dari 5 permainan. Danish bertekad untuk memenangkan setidaknya 2 permainan. Peluang Danish memenangkan suatu permainan adalah $\frac{1}{3}$. Danish dan Hamdi bersepakat jika saat itu Danish memenangkan setidaknya 2 permainan mereka akan berhenti. Jika tidak, mereka akan melakukan 5 permainan tambahan. Pada saat itu mereka melakukan 10 permainan. Peluang Danish memenangkan setidaknya 2 pertandingan?
+% Kunci: \frac{439}{567}
+
+% === Soal 3 | Topik: aljabar | Sumber: OSN SMP 2022 | Tipe: fillinblank ===
+Jumlah semua solusi real dari $\sqrt[3]{x - 12} + \sqrt[3]{3x - 16} = \sqrt[3]{2x - 14}$.
+% Kunci: \frac{411}{17}
+
+% === Soal 4 | Topik: lainnya | Sumber: OSN SMP 2022 | Tipe: fillinblank ===
+Diberikan barisan bilangan asli 
+$$(n + 1), (n + 2), (n + 3), \dots, (n + k).$$
+Jika suatu bilangan diambil dari barisan tersebut sehingga rata-rata barisannya menjadi $\frac{5055}{100}$, maka berapakah jumlah semua bilangan $k$ yang mungkin?
+% Kunci: 204
+
+% === Soal 5 | Topik: geometri | Sumber: OSN SMP 2022 | Tipe: fillinblank ===
+Diketahui ABCD jajargenjang. Sebuah lingkaran dengan pusatnya pada perpotongan diagonal AC dan BD menyinggung AB dan CD. Lingkaran tersebut digeser sehingga menyentuh BC. Lingkaran hasil memotong diagonal BD di titik P dan Q. Jika BP = 9, PQ = 27, dan DQ = 48. Tentukan luas daerah jajargenjang yang belum pernah disentuh lingkaran. 
+
+\subsubsection*{Hari Kedua}
+% Kunci: 945\sqrt{3}-243\pi
+
+% === Soal 6 | Topik: kombinatorika | Sumber: OSN SMP 2022 | Tipe: fillinblank ===
+Suatu jaring-jaring laba-laba terbentuk dari komponen berikut. 
+\begin{itemize}
+    \item Beberapa lingkaran dengan persamaan $x^2 + y^2 = r^2$ dengan jari-jari $r = 0, 1, 3, 5, 7, 9$ satuan.
+    \item Garis $x = 0, y = 0, x + y = 0, x - y = 0$.
+\end{itemize}
+Pergerakan laba-laba memiliki aturan sebagai berikut:
+\begin{itemize}
+    \item Pergerakan dari lingkaran yang satu ke lingkaran terdekat dapat dilakukan melalui jaring-jaring yang ada di lingkaran awal atau garis $x = 0, y = 0, x + y = 0$, dan $x - y = 0$, atau
+    \item Membuat lintasan baru dengan menghubungkan suatu titik di jaring-jaring yang sudah ada ke titik $(a, b)$ yang terletak pada lingkaran terdekat, dimana $a, b$ bilangan bulat, atau sebaliknya.
+    \item Laba-laba hanya bisa menggunakan lingkaran dan garis di jaring-jaring yang sudah ada maupun lintasan baru satu kali saja. Sebagai contoh, jika misalkan garis $x = 0$ sudah dipergunakan, maka untuk pindah dari satu lingkaran ke lingkaran lain tidak boleh menggunakan garis ini kembali.
+    \item Kecepatan perjalanan melalui jaring-jaring yang sudah ada adalah 1 satuan/menit.
+    \item Kecepatan perjalanan melalui lintasan baru adalah setengah kecepatan perjalanan melalui jaring-jaring yang sudah ada.
+\end{itemize}
+Apabila seekor laba-laba berada pada titik $(0, 0)$ dan akan menuju ke lingkaran terluar, tentukan rute dengan durasi tercepat.
+% Kunci: 9 \text{ menit}
+
+% === Soal 7 | Topik: aljabar | Sumber: OSN SMP 2022 | Tipe: fillinblank ===
+Bilangan real $a, b, c$ memenuhi sistem bersamaan berikut:
+\begin{align*}
+ab + ca &= 2022 - (a^2 + bc), \\
+bc + ca &= 7077 - (c^2 + ab), \\
+ab + bc &= 126 - (b^2 + ca).
+\end{align*}
+Tentukan semua tripel $(a, b, c)$.
+% Kunci: (161, 176, -155) \text{ dan } (-161, -176, 155)
+
+% === Soal 8 | Topik: teori-bilangan | Sumber: OSN SMP 2022 | Tipe: fillinblank ===
+Di suatu semesta alternatif (SA), bilangan ditulis dengan sistem yang berbeda dengan aturan yang selama ini digunakan di Indonesia. Berikut diberikan beberapa contoh hasil konversi bilangan di Indonesia ke sistem SA tersebut.
+\begin{table}[H]
+    
+    \begin{tabular}{|c|c|}
+        \hline
+        Indonesia & SA \\
+        \hline
+        1 & 1 \\
+        2 & 1.0 \\
+        3 & 1.1 \\
+        4 & 2.0 \\
+        5 & 2.1 \\
+        6 & 1.0.0 \\
+        7 & 1.0.1 \\
+        $\dots$ & $\dots$ \\
+        123 & 1.0.0.1.1 \\
+        1234 & 1.4.1.1.2.0 \\
+        12345 & 2.3.0.4.1.1.1 \\
+        1234567 & 3.3.4.6.4.0.1.0.1 \\
+        \hline
+    \end{tabular}
+\end{table}
+Jika $a(n!)$ adalah hasil konversi bilangan bulat $n! = n \times (n - 1) \times (n - 2) \times \dots \times 3 \times 2 \times 1$ ke sistem SA, maka tentukan bilangan bulat terkecil $n$ setelah $n = 1$ yang mengakibatkan banyak digit $n!$ lebih banyak dari banyaknya titik di $a(n!)$.
+% Kunci: 22
+
+% === Soal 9 | Topik: geometri | Sumber: OSN SMP 2022 | Tipe: fillinblank ===
+Kubus ABCD.EFGH memiliki volume 1 liter. Titik I pada BF dan titik J pada CG sehingga IJ // BC. Titik K dan L adalah titik tengah EH dan FG berturut-turut. Titik O pada bidang IJK yang paling dekat ke L. Jarak F ke garis IK adalah $\frac{5}{2}\sqrt{70}$ cm. Tentukan volume limas L.OIJ.
+% Kunci: TBA
+
+% === Soal 10 | Topik: lainnya | Sumber: OSN SMP 2022 | Tipe: fillinblank ===
+Terdapat sebuah barisan bilangan bulat dengan rata-rata, median, modus, dan jangkauan 2022. Jika $p$ dan $q$ merupakan bilangan terkecil dan terbesar berturut-turut dari barisan tersebut, tentukan banyak pasangan berbeda $(p, q)$ yang memenuhi.
+% Kunci: 2021

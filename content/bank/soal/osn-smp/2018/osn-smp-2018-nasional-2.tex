@@ -1,0 +1,52 @@
+% ---
+% id: osn-smp-2018-nasional-2
+% status: tinjau
+% sumber:
+%   label: OSN SMP 2018 Nasional/2
+%   kompetisi: OSN SMP
+%   tahun: 2018
+%   jenjang: SMP
+%   babak: Nasional
+%   nomor: '2'
+%   negara: Indonesia
+%   bidang: al
+%   atribusi: OSN SMP 2018
+%   asal: masuk/2026-12-25-osn-smp-2018-nasional-fcny/Soal_OSN_tingkat_Nasional_Matematika_SMP_2018.txt
+%   ditambahkan: '2026-12-25'
+% jawaban: b) [-4, 1-2\sqrt{3}] \cup [1-\sqrt{3}, 1+\sqrt{3}] \cup [1+2\sqrt{3}, 6]
+% asli: content/bank/masuk/2026-12-25-osn-smp-2018-nasional-fcny/asli/osn-smp-2018-nasional-2.txt
+% ---
+\begin{problem}
+Misalkan fungsi $f,g:\mathbb{R}\rightarrow\mathbb{R}$ diberikan dalam bentuk grafik berikut.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8, line cap=round, line join=round]
+ \begin{scope}
+ \draw[->] (-3,0) -- (5,0) node[right] {$x$};
+ \draw[->] (0,-1) -- (0,5.5) node[above] {$y$};
+ \draw[thick, domain=-2.2:4.2, samples=100] plot (\x, {-0.5*(\x+2)*(\x-4)}) node[right] {$f$};
+ \node[below] at (-2,0) {$-2$};
+ \node[below left] at (0,0) {$0$};
+ \node[below] at (4,0) {$4$};
+ \node[left] at (0,2) {$2$};
+ \node[left] at (0,4) {$4$};
+ \end{scope}
+ \begin{scope}[xshift=8cm]
+ \draw[->] (-3,0) -- (6,0) node[right] {$x$};
+ \draw[->] (0,-3) -- (0,3) node[above] {$y$};
+ \draw[thick, ->] (0,-2) -- (-2.5, 0.5);
+ \draw[thick, ->] (0,-2) -- (5, 0.5) node[below right] {$g$};
+ \node[below] at (-2,0) {$-2$};
+ \node[below left] at (0,0) {$0$};
+ \node[below] at (2,0) {$2$};
+ \node[below] at (4,0) {$4$};
+ \node[left] at (0,2) {$2$};
+ \node[left] at (0,-2) {$-2$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Didefinisikan fungsi $gof$ dengan $(gof)(x)=g(f(x))$ untuk semua $x\in D_{f}$ dengan $D_{f}$ adalah daerah asal $f$.
+a). gambarlah grafik fungsi $gof$.
+b). tentukan semua bilangan $x$ agar $-\frac{1}{2}\le(gof)(x)\le6$
+\end{problem}

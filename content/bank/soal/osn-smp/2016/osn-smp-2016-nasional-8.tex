@@ -1,0 +1,69 @@
+% ---
+% id: osn-smp-2016-nasional-8
+% status: tinjau
+% sumber:
+%   label: OSN SMP 2016 Nasional/8
+%   kompetisi: OSN SMP
+%   tahun: 2016
+%   jenjang: SMP
+%   babak: Nasional
+%   nomor: '8'
+%   negara: Indonesia
+%   bidang: ge
+%   atribusi: OSN SMP 2016
+%   asal: masuk/2026-12-25-osn-smp-2016-nasional-cszr/Soal_OSN_tingkat_Nasional_Matematika_SMP_2016.txt
+%   ditambahkan: '2026-12-25'
+% jawaban: \frac{1}{12}(3\sqrt{2}-1) \text{ dm}^{3}
+% periksa:
+%   - pilihan
+% asli: content/bank/masuk/2026-12-25-osn-smp-2016-nasional-cszr/asli/osn-smp-2016-nasional-8.txt
+% ---
+\begin{problem}
+Diberikan kubus ABCD.EFGH dengan panjang rusuk 1 dm. Terdapat persegi PQRS pada bidang diagonal ABGH dengan titik P pada HG dan Q pada AH seperti ditunjukkan pada gambar di bawah. Titik T adalah titik pusat persegi PQRS. Garis HT diperpanjang sehingga memotong garis diagonal BG di N. Titik M adalah proyeksi N terhadapat BC. Tentukan volume prisma terpancung DCM.HGN.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1, line join=round, line cap=round]
+ \coordinate (A) at (0.000,0.000);
+ \coordinate (B) at (2.600,0.000);
+ \coordinate (C) at (3.600,0.800);
+ \coordinate (D) at (1.000,0.800);
+ \coordinate (E) at (0.000,2.600);
+ \coordinate (F) at (2.600,2.600);
+ \coordinate (G) at (3.600,3.400);
+ \coordinate (H) at (1.000,3.400);
+ \coordinate (P) at (2.040,3.400);
+ \coordinate (Q) at (0.742,2.524);
+ \coordinate (R) at (1.407,1.563);
+ \coordinate (S) at (2.704,2.438);
+ \coordinate (T) at (1.723,2.481);
+ \coordinate (N) at (2.893,0.996);
+ \coordinate (M) at (2.893,0.234);
+ \draw[dashed] (A) -- (D) -- (C);
+ \draw[dashed] (D) -- (H);
+ \draw[dashed] (A) -- (H);
+ \draw (A) -- (B) -- (C) -- (G) -- (H) -- (E) -- cycle;
+ \draw (E) -- (F) -- (G);
+ \draw (B) -- (F);
+ \draw (B) -- (G);
+ \draw[thick] (P) -- (Q) -- (R) -- (S) -- cycle;
+ \draw[dotted] (H) -- (N);
+ \draw (N) -- (M);
+ \foreach \p in {T,N,M} \fill (\p) circle (1.2pt);
+ \node[above] at (P) {$P$};
+ \node[left] at (Q) {$Q$};
+ \node[below] at (R) {$R$};
+ \node[right] at (S) {$S$};
+ \node[below] at (T) {$T$};
+ \node[right] at (N) {$N$};
+ \node[below right] at (M) {$M$};
+ \node[below left] at (A) {$A$};
+ \node[below] at (B) {$B$};
+ \node[right] at (C) {$C$};
+ \node[left] at (D) {$D$};
+ \node[left] at (E) {$E$};
+ \node[below left] at (F) {$F$};
+ \node[above right] at (G) {$G$};
+ \node[above left] at (H) {$H$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
