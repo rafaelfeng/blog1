@@ -7,6 +7,7 @@
 | Logo on a phone's home screen (PNG, 180 × 180) | `src/assets/img/logo-180.png` |
 | Logo on certificates | `TURUN` and `NAIK` in `src/assets/js/sertifikat.js` |
 | Large logo on the cover of printed papers | `sampul()` in `scripts/lib/cetak-templates.js` |
+| Logo in the templates for teaching material | run `python3 templates/buat/buat.py` after changing `logo.svg` (`templates/README.md`) |
 | Colors | the tokens in `body.situs { ... }` in `src/assets/css/site.css` |
 
 The book titles are separate: `cover` in `site.yml` and the `book.yml` of each book.
