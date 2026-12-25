@@ -818,13 +818,7 @@ async function main() {
 
   berversi.simpan();
 
-  // remove cached pictures that no problem uses any more
-  if (fs.existsSync(tikz.CACHE_DIR)) {
-    const used = tikz.usedHashes();
-    for (const f of fs.readdirSync(tikz.CACHE_DIR)) {
-      if (f.endsWith('.svg') && !used.has(f.replace(/\.svg$/, ''))) fs.rmSync(path.join(tikz.CACHE_DIR, f));
-    }
-  }
+  // tikz-cache/ is never cleaned here: a picture that was drawn stays, also while its problem is a draft
 
   if (site.kelas.aktif) console.log(`Paid classes on: ${books.reduce((n, b) => n + (b.kelasFiles || []).length, 0)} encrypted files, ${buyers.length} buyer accounts.`);
   console.log(`Built ${books.length} books, ${count} problems, ${wrapped.length} accounts → dist/  (${errors} errors, ${warnings} warnings)`);

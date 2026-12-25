@@ -201,7 +201,7 @@ npm run check      # parse every problem, report LaTeX errors, write nothing
 Build the book as before: `cd content/osn-sma/buku && sh build.sh`. If `buku-siswa.pdf` and
 `buku-guru.pdf` exist there, `npm run build` publishes them too (they are gitignored).
 
-TikZ figures are cached as small SVG files (`scripts/lib/svg-kecil.js`) in `tikz-cache/` (committed), so a machine without LaTeX can
+TikZ figures are cached as small SVG files (`scripts/lib/svg-kecil.js`) in `tikz-cache/` (committed; a build adds pictures but never removes one), so a machine without LaTeX can
 still build the site. A changed figure shows a placeholder until LaTeX builds it.
 
 ## How it is built
