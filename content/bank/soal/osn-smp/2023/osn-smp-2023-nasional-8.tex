@@ -1,0 +1,37 @@
+% ---
+% id: osn-smp-2023-nasional-8
+% status: tinjau
+% sumber:
+%   label: OSN SMP 2023 Nasional/8
+%   kompetisi: OSN SMP
+%   tahun: 2023
+%   jenjang: SMP
+%   babak: Nasional
+%   nomor: '8'
+%   negara: Indonesia
+%   bidang: ko
+%   atribusi: OSN SMP 2023
+%   asal: masuk/2026-12-25-osn-smp-2023-nasional-sbuj/Soal_OSN_tingkat_Nasional_Matematika_SMP_2023.txt
+%   ditambahkan: '2026-12-25'
+% jawaban: \frac{1}{840}
+% asli: content/bank/masuk/2026-12-25-osn-smp-2023-nasional-sbuj/asli/osn-smp-2023-nasional-8.txt
+% ---
+\begin{problem}
+Perhatikan gambar di bawah.
+Dipilih lima bilangan dari $\{1, 2, 3, 4, 5, 6, 7, 8\}$ dan diletakkan pada lima persegi di baris paling atas pada gambar. Pada setiap persegi di bawahnya, ditulis bilangan yang merupakan hasil perkalian dari dua persegi di atasnya. Misalkan $x$ merupakan bilangan pada persegi paling bawah. Diketahui
+
+\[y = \sqrt{\frac{x}{3} \times 10^{-4}}\]
+
+dan $y$ ditulis pada lingkaran paling bawah. Tentukan peluang $y = 576$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8, transform shape]
+ \foreach \y/\n in {5/5, 4/4, 3/3, 2/2, 1/1} {
+ \foreach \x in {1,...,\n} {
+ \draw[green!50!black, fill=yellow!20] ({(\x-(\n+1)/2)*1.15-0.45}, \y*1.1) rectangle ++(0.9,0.9);
+ }
+ }
+ \draw[green!50!black, fill=yellow!10] (0, 0.55) circle (0.45);
+\end{tikzpicture}
+\end{center}
+\end{problem}

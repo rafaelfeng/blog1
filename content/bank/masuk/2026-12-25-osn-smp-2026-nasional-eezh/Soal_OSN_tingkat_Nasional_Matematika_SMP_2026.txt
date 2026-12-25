@@ -1,0 +1,202 @@
+% Judul  : Soal OSN tingkat Nasional Matematika SMP 2026
+% Bundle : SMP / OSN SMP
+% Set ID : soal-osn-tingkat-nasional-matematika-smp-adkj52
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SMP.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: OSN SMP 2026 | Tipe: fillinblank ===
+Diketahui $a$ dan $b$ adalah bilangan real positif yang memenuhi:
+$$a+b=2026$$
+Carilah nilai $a$ dan $b$ sehingga,
+$$(a+b+\frac{1000000}{b}+\frac{1052676}{a})^2+(\frac{1000a-1026b}{ab})^2$$
+mencapai nilai minimum.
+% Kunci: a = 1026, b = 1000
+
+% === Soal 2 | Topik: kombinatorika | Sumber: OSN SMP 2026 | Tipe: fillinblank ===
+Di sebuah perumahan, terdapat 12 rumah dengan nomor rumah yang membentuk suatu barisan aritmatika. Dari 12 nomor tersebut, 6 di antaranya merupakan bilangan genap dan 6 lainnya merupakan bilangan ganjil. Diketahui salah satu nomor rumah tersebut adalah 555, sedangkan sebelas nomor rumah lainnya tidak memiliki angka yang berulang. Jika dipilih satu rumah secara acak, berapakah peluang terpilihnya rumah dengan nomor yang memuat angka 9?
+% Kunci: 1/6
+
+% === Soal 3 | Topik: geometri | Sumber: OSN SMP 2026 | Tipe: fillinblank ===
+Perhatikan gambar berikut ini!
+
+Diketahui balok $ABCD.EFGH$ dengan panjang $AB = 12$ cm, $BC = 10$ cm, dan $BF = 6$ cm. Titik $P$, $Q$, $R$, dan $S$ berturut-turut merupakan titik tengah dari rusuk $AB$, $BC$, $FG$, dan $EF$.
+
+% \begin{tikzpicture}[scale=0.85]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (5,0);
+%         \coordinate (E) at (0,3);
+%         \coordinate (F) at (5,3);
+%         \coordinate (D) at (1.5,1.2);
+%         \coordinate (C) at (6.5,1.2);
+%         \coordinate (H) at (1.5,4.2);
+%         \coordinate (G) at (6.5,4.2);
+%         \draw (A) -- (B) -- (F) -- (E) -- cycle;
+%         \draw (E) -- (H) -- (G) -- (F);
+%         \draw (G) -- (C) -- (B);
+%         \draw[dashed] (A) -- (D) -- (C);
+%         \draw[dashed] (D) -- (H);
+%         \node[below left] at (A) {$A$};
+%         \node[below right] at (B) {$B$};
+%         \node[right] at (C) {$C$};
+%         \node[left] at (D) {$D$};
+%         \node[left] at (E) {$E$};
+%         \node[above] at (F) {$F$};
+%         \node[right] at (G) {$G$};
+%         \node[above] at (H) {$H$};
+%     \end{tikzpicture}
+
+Misalkan titik $M$ adalah titik potong antara garis $FP$ dan $BS$, serta titik $N$ adalah titik potong antara garis $FQ$ dan $BR$.
+
+Pada balok tersebut dilakukan dua tahap pemotongan:
+\begin{itemize}
+    \item[(a)] Dipotong bangun $RSMN$, lalu bagian potongan yang memuat titik $F$ dibuang.
+    \item[(b)] Dipotong lagi bangun $PQMN$, lalu bagian potongan yang memiliki volume lebih kecil dibuang.
+\end{itemize}
+Berapakah volume sisa balok setelah kedua pemotongan tersebut dilakukan?
+% images: /uploads/diagrams/7340ccb7b26ffc1dee0db43deadd2875.png
+% Kunci: 667,5 \text{ cm}^3
+
+% === Soal 4 | Topik: teori-bilangan | Sumber: OSN SMP 2026 | Tipe: fillinblank ===
+Pada suatu hari, sekumpulan teman-teman ingin bermain suatu permainan. Hilman, Maya, Pandu, Sinta, dan Randi memutuskan untuk bermain tebak-tebakan bilangan bulat positif. Diketahui bahwa kelima teman menyatakan dalam persamaan berikut:
+\begin{itemize}
+    \item Hilman:
+    $$\sqrt{\overline{AB}+0{,}CCC\ldots} : \sqrt{D+0{,}AAA\ldots}$$
+    \item Maya
+    $$\sqrt{\overline{BD}+\sqrt{\overline{BD}+\sqrt{\overline{BD}+\sqrt{\cdots}}}}+\sqrt{\overline{BD}\sqrt{\overline{BD}}\sqrt{\overline{BD}}\sqrt{\cdots}}$$
+    \item Pandu
+    $$\text{Faktor prima terbesar dari } \sqrt{\overline{CDDCDDA}}$$
+    \item Sinta
+    $$(\overline{CDB}-\overline{BCA})^2$$
+    \item Randi
+    $$\text{Faktor terbesar dari } \sqrt{\overline{CCA}} \text{ dan } \sqrt{\overline{ACCC}}$$
+\end{itemize}
+A, B, C, dan D merupakan angka dari 0 hingga 9. Maka penjumlahan bilangan Hilman, Maya, Pandu, Sinta, dan Randi adalah $\dots$.
+% Kunci: 3921
+
+% === Soal 5 | Topik: kombinatorika | Sumber: OSN SMP 2026 | Tipe: fillinblank ===
+Suatu hari, Liam mengikuti sebuah permainan tebak kartu yang dipandu oleh Adam sebagai pembawa acara. Adam terlebih dahulu menunjukkan kartu-kartu bergambar yang akan digunakan dalam permainan tersebut.
+
+% \begin{tikzpicture}[scale=0.85]
+%         \tikzset{card/.style={draw=gray!60, fill=gray!10, rounded corners=4pt, minimum width=1.2cm, minimum height=1.6cm, font=\Large\bfseries, text=blue!50!black}}
+%         \node[card] at (0,0) {1};
+%         \node[card] at (1.5,0) {2};
+%         \node[card] at (3,0) {3};
+%         \node[card] at (4.5,0) {4};
+%         \node[card] at (6,0) {5};
+%         \node[card] at (7.5,0) {6};
+%         \begin{scope}[shift={(0,-2)}]
+%             \node[card] at (0,0) {};
+%             \fill[blue!50!black] (0,-0.3) .. controls (-0.1,-0.15) and (-0.33,0) .. (-0.33,0.12) .. controls (-0.33,0.32) and (-0.05,0.36) .. (0,0.18) .. controls (0.05,0.36) and (0.33,0.32) .. (0.33,0.12) .. controls (0.33,0) and (0.1,-0.15) .. cycle;
+%         \end{scope}
+%         \begin{scope}[shift={(1.5,-2)}]
+%             \node[card] at (0,0) {};
+%             \fill[blue!50!black] (0,0.36) -- (0.24,0) -- (0,-0.36) -- (-0.24,0) -- cycle;
+%         \end{scope}
+%         \node[card] at (3,-2) {$\clubsuit$};
+%         \node[card] at (4.5,-2) {$\spadesuit$};
+%         \begin{scope}[shift={(6,-2)}]
+%             \node[card] at (0,0) {};
+%             \fill[blue!50!black] (0,0.35) .. controls (0.06,0.06) .. (0.35,0) .. controls (0.06,-0.06) .. (0,-0.35) .. controls (-0.06,-0.06) .. (-0.35,0) .. controls (-0.06,0.06) .. cycle;
+%         \end{scope}
+%         \begin{scope}[shift={(7.5,-2)}]
+%             \node[card] at (0,0) {};
+%             \fill[blue!50!black] (-0.05,-0.15) ellipse (0.13 and 0.1);
+%             \draw[blue!50!black, line width=1.5pt] (0.08,-0.12) -- (0.08,0.4);
+%             \draw[blue!50!black, line width=1.5pt] (0.08,0.4) .. controls (0.25,0.35) .. (0.3,0.15);
+%         \end{scope}
+%     \end{tikzpicture}
+
+Setelah itu, Adam mengocok kartu-kartu tersebut dan meletakkannya dalam posisi tertutup secara berurutan dari kartu pertama hingga kartu keenam.
+
+% \begin{tikzpicture}[scale=0.85]
+%         \tikzset{card/.style={draw=gray!60, fill=gray!10, rounded corners=4pt, minimum width=1.2cm, minimum height=1.6cm, font=\Large\bfseries, text=blue!50!black}, facedown/.style={draw=gray!60, fill=gray!30, rounded corners=4pt, minimum width=1.2cm, minimum height=1.6cm}}
+%         \node[card] at (0,0) {1};
+%         \node[card] at (1.5,0) {2};
+%         \node[card] at (3,0) {3};
+%         \node[card] at (4.5,0) {4};
+%         \node[card] at (6,0) {5};
+%         \node[card] at (7.5,0) {6};
+%         \node[facedown] at (0,-2) {};
+%         \node[facedown] at (1.5,-2) {};
+%         \node[facedown] at (3,-2) {};
+%         \node[facedown] at (4.5,-2) {};
+%         \node[facedown] at (6,-2) {};
+%         \node[facedown] at (7.5,-2) {};
+%     \end{tikzpicture}
+
+Liam diminta untuk menebak kartu pertama hingga kartu keenam secara berurutan. Jika tebakannya benar, ia dapat melanjutkan ke kartu berikutnya. Namun, jika tebakannya salah, ia harus mengulang tebakan pada kartu yang sama hingga benar. Liam dinyatakan gugur jika total kesalahan tebakannya mencapai 6 kali.
+
+Peluang Liam dapat memenangkan permainan tersebut dengan total kesalahan kurang dari 6 kali adalah $\dots$.
+
+\subsubsection*{Hari Kedua Sesi 1}
+% images: /uploads/diagrams/f6b922f8f8364fd85edac7541f4e63b8.png
+% images: /uploads/diagrams/58b988bd7ae52c7bc240da5ff3c2e1f1.png
+% Kunci: 169/720
+
+% === Soal 6 | Topik: aljabar | Sumber: OSN SMP 2026 | Tipe: fillinblank ===
+Terdapat sebuah fungsi memiliki sifat berikut:
+$$f(xy)=f(x)f(y)$$
+Diketahui bahwa untuk semua himpunan $A=\{a_1,a_2,\dots,a_m\}$ dengan $m>2$, harus memenuhi persamaan berikut:
+$$a_1+a_2+\dots+a_m=KPK(a_1,a_2,\dots,a_m)$$
+Kemudian, didefinisikan $(G,n)$ sebagai:
+$$\frac{f(a_1^n)f(a_2^n)\cdots f(a_m^n)}{f(FPB(a_1,a_2)^n)f(FPB(KPK(a_1,a_2),a_3)^n)\cdots f(FPB(KPK(a_{m-2},a_{m-1}),a_m)^n)}$$
+dengan $n$ merupakan bilangan asli sembarang.
+
+Jika $\frac{(G,12)}{(G,8)}=16$, maka nilai $(G,100)$ adalah $\dots$.
+% Kunci: 2^{100}
+
+% === Soal 7 | Topik: teori-bilangan | Sumber: OSN SMP 2026 | Tipe: fillinblank ===
+Suatu bilangan bulat positif $K$ dengan $K>3$ disebut bilangan Biku jika terdapat suatu bilangan bulat positif $N$ dengan $N<K$ sedemikian sehingga:
+$$KPK(1,2,3,\dots,N-1,N+2,N+3,\dots,K-1,K)$$
+bukan merupakan kelipatan dari $N$ dan $N+1$. Sebagai contoh, $K=7$ adalah bilangan Biku karena untuk $N=4$:
+$$KPK(1,2,3,6,7)=42$$
+Di mana 42 bukan merupakan kelipatan dari 4 dan 5. Tentukan banyaknya bilangan Biku yang memenuhi $K<2026$.
+% Kunci: 439
+
+% === Soal 8 | Topik: geometri | Sumber: OSN SMP 2026 | Tipe: fillinblank ===
+Perhatikan gambar berikut ini!
+
+% \begin{tikzpicture}[scale=0.55]
+%         \draw (0,0) circle (9.014);
+%         \draw[fill=blue!5] (-5,-7.5) rectangle (5,2.5);
+%         \draw[fill=blue!5] (-3,2.5) rectangle (3,8.5);
+%         \fill (0,0) circle (0.08);
+%         \node[right] at (0,0) {$O$};
+%         \node[below left, blue!70!black] at (-5,-7.5) {$A$};
+%         \node[below right, blue!70!black] at (5,-7.5) {$B$};
+%         \node[above right, blue!70!black] at (5,2.5) {$C$};
+%         \node[above left, blue!70!black] at (-5,2.5) {$D$};
+%         \node[below left, blue!70!black] at (-3,2.5) {$E$};
+%         \node[below right, blue!70!black] at (3,2.5) {$F$};
+%         \node[above right, blue!70!black] at (3,8.5) {$G$};
+%         \node[above left, blue!70!black] at (-3,8.5) {$H$};
+%     \end{tikzpicture}
+
+Diberikan lingkaran berpusat $O$ yang memuat dua persegi $ABCD$ dan $EFGH$. Titik $A$, $B$, $G$, dan $H$ terletak pada keliling lingkaran, sementara titik $C$, $D$, $E$, dan $F$ terletak di dalam interior lingkaran. Diketahui juga bahwa $DE=FC$. Misalkan $P$ adalah titik potong garis singgung lingkaran di titik $B$ dan titik $G$.
+
+Jika $BP=5\sqrt{13}$, jarak titik $O$ ke garis $EF$ adalah 2,5, serta $OB^2:BG^2=5:16$, tentukan luas gabungan dari persegi $ABCD$ dan $EFGH$!
+
+\subsubsection*{Hari Kedua Sesi 2}
+% images: /uploads/diagrams/5b880c152e7b99e35c3928764b692025.png
+% Kunci: 136
+
+% === Soal 9 | Topik: kombinatorika | Sumber: OSN SMP 2026 | Tipe: fillinblank ===
+Di sebuah alam fiktif, terdapat 360.360 dunia paralel yang ditempati oleh Aira. Pada suatu hari (terhitung sebagai hari pertama), ia diberi oleh Ayahnya sebuah permata berwarna Merah dan sebuah kantong untuk menaruh permatanya. Tiap harinya, Aira bakal:
+\begin{itemize}
+    \item Mendapatkan 1 permata Hijau dan 1 permata Merah
+    \item Mengambil 1 permata secara acak dari kantong
+\end{itemize}
+Tetapi dunia berparalel memiliki sebuah keunikan, dimana jika peluang Aira mengambil permata Hijau adalah $\frac{p}{q}$, maka terdapat tepat $\frac{p}{q}$ dunia pararel dimana Aira memperoleh permata Hijau. Saat hari kedua, peluang Aira mendapatkan permata Hijau adalah $\frac{1}{3}$, sehingga terdapat:
+\begin{itemize}
+    \item 120.120 dunia paralel dimana Aira mendapatkan permata Hijau
+    \item 240.240 dunia paralel dimana Aira mendapatkan permata Merah
+\end{itemize}
+Maka berapa banyak permata Hijau yang ia dapatkan pada hari ke-12?
+% Kunci: 177870
+
+% === Soal 10 | Topik: teori-bilangan | Sumber: OSN SMP 2026 | Tipe: fillinblank ===
+Diberikan segitiga $ABC$ dengan panjang sisi $BC=a$, $AC=b$, dan $AB=c$, di mana $a$, $b$, dan $c$ merupakan bilangan bulat positif yang memenuhi $a<b<c$. Luas segitiga $ABC$ juga merupakan bilangan bulat. Lingkaran dalam segitiga $ABC$ menyinggung sisi $BC$, $AC$, dan $AB$ berturut-turut di titik $D$, $E$, dan $F$. Panjang segmen garis $AE=x$, $BF=y$, dan $DC=z$ merupakan bilangan bulat positif yang memenuhi persamaan:
+$$3(xy+xz+yz)=11(x+y+z)$$
+Jumlah semua kemungkinan keliling segitiga $ABC$ yang memenuhi syarat tersebut adalah $\dots$.
+% Kunci: 24

@@ -1,0 +1,39 @@
+% === Soal 3 | Topik: geometri | Sumber: OSN SMP 2026 | Tipe: fillinblank ===
+Perhatikan gambar berikut ini!
+
+Diketahui balok $ABCD.EFGH$ dengan panjang $AB = 12$ cm, $BC = 10$ cm, dan $BF = 6$ cm. Titik $P$, $Q$, $R$, dan $S$ berturut-turut merupakan titik tengah dari rusuk $AB$, $BC$, $FG$, dan $EF$.
+
+% \begin{tikzpicture}[scale=0.85]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (5,0);
+%         \coordinate (E) at (0,3);
+%         \coordinate (F) at (5,3);
+%         \coordinate (D) at (1.5,1.2);
+%         \coordinate (C) at (6.5,1.2);
+%         \coordinate (H) at (1.5,4.2);
+%         \coordinate (G) at (6.5,4.2);
+%         \draw (A) -- (B) -- (F) -- (E) -- cycle;
+%         \draw (E) -- (H) -- (G) -- (F);
+%         \draw (G) -- (C) -- (B);
+%         \draw[dashed] (A) -- (D) -- (C);
+%         \draw[dashed] (D) -- (H);
+%         \node[below left] at (A) {$A$};
+%         \node[below right] at (B) {$B$};
+%         \node[right] at (C) {$C$};
+%         \node[left] at (D) {$D$};
+%         \node[left] at (E) {$E$};
+%         \node[above] at (F) {$F$};
+%         \node[right] at (G) {$G$};
+%         \node[above] at (H) {$H$};
+%     \end{tikzpicture}
+
+Misalkan titik $M$ adalah titik potong antara garis $FP$ dan $BS$, serta titik $N$ adalah titik potong antara garis $FQ$ dan $BR$.
+
+Pada balok tersebut dilakukan dua tahap pemotongan:
+\begin{itemize}
+    \item[(a)] Dipotong bangun $RSMN$, lalu bagian potongan yang memuat titik $F$ dibuang.
+    \item[(b)] Dipotong lagi bangun $PQMN$, lalu bagian potongan yang memiliki volume lebih kecil dibuang.
+\end{itemize}
+Berapakah volume sisa balok setelah kedua pemotongan tersebut dilakukan?
+% images: /uploads/diagrams/7340ccb7b26ffc1dee0db43deadd2875.png
+% Kunci: 667,5 \text{ cm}^3

@@ -1,0 +1,21 @@
+% === Soal 4 | Topik: kombinatorika | Sumber: OSN SMP 2024 | Tipe: fillinblank ===
+Andi akan bermain catur dengan Budi dan Cakra. Pertandingan dilakukan sampai ada pemenang (tidak ada hasil remis/seri). Andi mendapatkan hadiah jika ia memenangkan dua pertandingan berturut-turut dari tiga pertandingan yang dimainkan.
+Terdapat dua skenario pertandingan yang dapat dipilih Andi seperti pada tabel berikut.
+
+\begin{table}[H]
+    
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \multirow{2}{*}{Skenario} & \multicolumn{3}{c|}{Pertandingan} \\ \cline{2-4}
+        & Pertandingan 1 & Pertandingan 2 & Pertandingan 3 \\
+        \hline
+        I & Andi Vs Budi & Andi Vs Cakra & Andi Vs Budi \\
+        \hline
+        II & Andi Vs Cakra & Andi Vs Budi & Andi Vs Cakra \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Andi tahu bahwa Budi bermain lebih baik daripada Cakra.
+Jelaskan secara matematis skenario mana yang memberikan peluang lebih besar bagi Andi untuk mendapat hadiah.
+% Kunci: Skenario I

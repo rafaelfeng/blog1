@@ -1,0 +1,11 @@
+% === Soal 6 | Topik: aljabar | Sumber: OSN SMP 2026 | Tipe: fillinblank ===
+Terdapat sebuah fungsi memiliki sifat berikut:
+$$f(xy)=f(x)f(y)$$
+Diketahui bahwa untuk semua himpunan $A=\{a_1,a_2,\dots,a_m\}$ dengan $m>2$, harus memenuhi persamaan berikut:
+$$a_1+a_2+\dots+a_m=KPK(a_1,a_2,\dots,a_m)$$
+Kemudian, didefinisikan $(G,n)$ sebagai:
+$$\frac{f(a_1^n)f(a_2^n)\cdots f(a_m^n)}{f(FPB(a_1,a_2)^n)f(FPB(KPK(a_1,a_2),a_3)^n)\cdots f(FPB(KPK(a_{m-2},a_{m-1}),a_m)^n)}$$
+dengan $n$ merupakan bilangan asli sembarang.
+
+Jika $\frac{(G,12)}{(G,8)}=16$, maka nilai $(G,100)$ adalah $\dots$.
+% Kunci: 2^{100}

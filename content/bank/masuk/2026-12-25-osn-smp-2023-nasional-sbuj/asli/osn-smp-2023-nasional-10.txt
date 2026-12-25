@@ -1,0 +1,10 @@
+% === Soal 10 | Topik: kombinatorika | Sumber: OSN SMP 2023 | Tipe: fillinblank ===
+Seorang memainkan sebuah permainan menggunakan dua buah dadu dengan aturan berikut: 
+a. Pada Langkah pertama, kedua dadu dilempar bersamaan.
+b. Jika jumlah mata dadu bernilai 7 atau 11, maka dia menang.
+c. Jika jumlah mata dadu bernilai 2, 3, atau 12, maka dia kalah.
+d. Jika jumlah mata dadu tidak bernilai 2, 3, 7, 11, atau 12, maka dia melakukan langkah selanjutnya dengan melempar kedua dadu lagi.
+e. Jika jumlah mata dadu bernilai 7 atau sama dengan jumlah mata dadu pada pelemparan pertama, maka dia menang. 
+f. Jika jumlah mata dadu tidak bernilai 7 dan berbeda dengan jumlah mata dadu pada pelemparan pertama, maka lempar kembali kedua dadu dan ulangi lagi mulai pada poin (e).
+Tentukan peluang dia memenangkan permainan tersebut.
+% Kunci: \frac{8}{9}
