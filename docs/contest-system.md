@@ -28,7 +28,7 @@ time limit. The answers stay in the browser, the score is compared with the real
 scoreboard and the season do not change.
 
 **Tools in the room.** Scratch paper per problem, larger text, hiding the clock and full screen come from
-`alat-ujian.js` and are the same in `simulasi/` and in the quizzes of a class. Scratches stay on the device
+`alat-ujian.js` and are the same in `simulasi/`; the quizzes of a class have them without scratch paper. Scratches stay on the device
 and are not handed in. *Periksa perangkatmu* on a contest page (`kontes-siap.js`) tests storage, login,
 connection and the clock of the device before the start.
 

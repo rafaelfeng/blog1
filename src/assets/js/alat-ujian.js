@@ -50,14 +50,15 @@
     return { panel: panel, buka: buka, segar: segar, terbuka: function () { return !panel.hidden; } };
   }
 
-  // o: { kini(): number of the problem on the screen, jam: element of the clock, tombol: [[key, what it does]] }
+  // o: { kini(): number of the problem on the screen, jam: element of the clock, tombol: [[key, what it does]],
+  //      coretan: false leaves the scratch paper out (quizzes of a class) }
   function pasang(o) {
-    var akar = document.documentElement, bilah, K = kertas(o.kini), ukur = 0;
+    var akar = document.documentElement, bilah, K = o.coretan === false ? null : kertas(o.kini), ukur = 0;
     try { ukur = Number(localStorage.getItem('pb.ujian.teks')) || 0; } catch (e) {}
     function teks(n) { ukur = n % 3; akar.setAttribute('data-au-teks', ukur); try { localStorage.setItem('pb.ujian.teks', ukur); } catch (e) {} }
     teks(ukur);
-    var coret = tombol('coret', 'Coretan', function () { K.buka(!K.terbuka()); }, { 'aria-pressed': 'false' });
-    K.panel.onubah = function (ya) { coret.setAttribute('aria-pressed', String(ya)); };
+    var coret = K ? tombol('coret', 'Coretan', function () { K.buka(!K.terbuka()); }, { 'aria-pressed': 'false' }) : '';
+    if (K) K.panel.onubah = function (ya) { coret.setAttribute('aria-pressed', String(ya)); };
     var jam = o.jam ? tombol('jam', 'Sembunyikan jam', function () { var ya = o.jam.classList.toggle('au-tutup'); jam.setAttribute('aria-pressed', String(ya)); jam.title = jam.lastChild.textContent = ya ? 'Tampilkan jam' : 'Sembunyikan jam'; }, { 'aria-pressed': 'false' }) : '';
     var penuh = document.documentElement.requestFullscreen ? tombol('penuh', 'Layar penuh', function () { if (document.fullscreenElement) document.exitFullscreen(); else akar.requestFullscreen().catch(function () {}); }) : '';
     var bantu = o.tombol ? tombol('tombol', 'Pintasan', function () {
@@ -65,13 +66,13 @@
       d.addEventListener('close', function () { d.remove(); }); document.body.appendChild(d); d.showModal();
     }, { 'class': 'au-tombol au-lebar' }) : '';
     bilah = el('div', [coret, tombol('teks', 'Ukuran teks', function () { teks(ukur + 1); }), jam, penuh, bantu], { 'class': 'au-bilah', role: 'toolbar', 'aria-label': 'Alat ujian' });
-    document.body.appendChild(K.panel);
-    return { bilah: bilah, segar: K.segar, coret: function () { coret.click(); }, lepas: function () { K.buka(false); K.panel.remove(); akar.removeAttribute('data-au-teks'); if (document.fullscreenElement) document.exitFullscreen(); } };
+    if (K) document.body.appendChild(K.panel);
+    return { bilah: bilah, segar: K ? K.segar : function () {}, coret: function () { if (K) coret.click(); }, lepas: function () { if (K) { K.buka(false); K.panel.remove(); } akar.removeAttribute('data-au-teks'); if (document.fullscreenElement) document.exitFullscreen(); } };
   }
   // a page with all problems below each other: the paper follows the problem that is being read.
-  // o: { bar: element that gets the tools, soal(): the problems, nomor(x): number of one, jam }
+  // o: { bar: element that gets the tools, soal(): the problems, nomor(x): number of one, jam, coretan }
   function gulung(o) {
-    var jam = 0, a = pasang({ jam: o.jam, kini: function () {
+    var jam = 0, a = pasang({ jam: o.jam, coretan: o.coretan, kini: function () {
       var L = o.soal(), kini = L[0], batas = window.innerHeight * .4;
       L.forEach(function (x) { if (x.getBoundingClientRect().top < batas) kini = x; });
       return kini ? o.nomor(kini) : 1;
