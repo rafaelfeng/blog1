@@ -116,3 +116,11 @@ test('the package asymptote-web is the tested version and has the line that peke
   const garis = /ganti = '([^']+)'/.exec(baca('src/assets/asymptote/pekerja.js'))[1];
   assert.ok(fs.readFileSync(path.join(akar, 'node_modules/asymptote-web/dist/asy.data')).includes(garis));
 });
+
+test('the example of the NexStep class gives its three problems, without the commands for print', () => {
+  const r = Impor.baca(baca('templates/tex/contoh-modul.tex'));
+  assert.equal(r.soal.length, 3);
+  assert.equal(r.soal[0].opsi.length, 5);
+  assert.equal(r.soal[0].jawaban, 'C');
+  for (const q of r.soal) { assert.ok(q.bahas); assert.doesNotMatch(q.isi, /ruang|petunjuk/); }
+});

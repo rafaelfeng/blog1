@@ -21,6 +21,8 @@ const LOGO = fs.readFileSync(path.join(SRC, 'img', 'logo.svg'), 'utf8').trim()
   .replace(/<svg [^>]*viewBox="([^"]+)"[^>]*>/, '<svg class="brand-logo" viewBox="$1" width="40" height="40" aria-hidden="true">');
 // the name with the x of the logo in color; one element, so screen readers and search read one word
 const namaMerek = (site) => `<span>${e(site.title).replace(/x/i, '<i class="merek-x">$&</i>')}</span>`;
+// klaim in site.yml: what the site says it is. The words between *stars* are marked on the front page.
+const klaim = (site, tanda = false) => (tanda ? e(site.klaim).replace(/\*([^*]+)\*/, '<mark>$1</mark>') : String(site.klaim || '').replace(/\*/g, ''));
 const brand = (site, rel) => `<a class="brand" href="${rel}index.html">${LOGO}<span class="brand-text">${namaMerek(site)}${site.subtitle ? `<small>${e(site.subtitle)}</small>` : ''}</span></a>`;
 
 const PANAH = '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -136,7 +138,7 @@ function footer(site, { depan = false } = {}) {
   return `<footer class="footer"><div class="container">
     ${site.server && site.kursus ? ajak('u-tamu', 'Belajar bersama pengajar', 'Buat akun gratis untuk melihat kelas, jadwal, dan biayanya. Bank soal dan solusinya ikut terbuka.', b('daftar.html', 'Daftar gratis') + b(urlKelas(site), 'Lihat isi kelasnya', 'btn btn-ghost')) : site.server && site.hasBank ? ajak('u-tamu', 'Buka semua soal, gratis', 'Dengan akun, waktu melihat soal tidak dibatasi, solusinya terbuka, dan kemajuanmu tersimpan.', b('daftar.html', 'Daftar gratis') + b('login.html', 'Sudah punya akun', 'btn btn-ghost')) : ''}
     ${site.rencana ? ajak('u-masuk u-tanpa-alat', '<span data-akun-label></span>, lanjutkan latihanmu', 'Dasbor menunjukkan topik yang perlu diulang dan soal berikutnya untukmu.', b('belajar.html', 'Buka dasbor') + (site.server && site.kursus ? b('kursus/index.html', 'Lihat kelas', 'btn btn-ghost u-bukan-murid') + b('kursus/saya.html', 'Buka kelasku', 'btn btn-ghost u-murid') : b('simpanan.html', 'Soal tersimpan', 'btn btn-ghost'))) : ''}
-    <div class="footer-atas"><div>${brand(site, '{{ROOT}}')}${site.tagline ? `<p class="footer-slogan">${e(site.tagline)}</p>` : ''}</div>
+    <div class="footer-atas"><div>${brand(site, '{{ROOT}}')}${site.klaim ? `<p class="footer-klaim">${e(klaim(site))}</p>` : ''}${site.tagline ? `<p class="footer-slogan">${e(site.tagline)}</p>` : ''}</div>
     <nav class="footer-cols" aria-label="Peta situs">
       ${col('Kelas', !site.kursus ? [] : !site.server ? [link(urlKelas(site), 'Daftar kelas')] : [link(urlKelas(site), 'Kelas olimpiade', 'u-tamu'), link(`${urlKelas(site)}#cara`, 'Cara ikut', 'u-tamu'), link(`${urlKelas(site)}#tanya`, 'Tanya jawab', 'u-tamu'), link('kursus/index.html', 'Daftar kelas', 'u-masuk'), link('kursus/saya.html', 'Kelasku', 'u-masuk'), link('kursus/keluarga.html', 'Untuk orang tua', 'u-masuk'), link('kursus/bantuan.html', 'Bantuan kelas', 'u-masuk'), depan && link('jadi-pengajar.html', 'Jadi pengajar', 'u-tamu')])}
       ${col('Koleksi soal', site.hasBank ? [link('koleksi/index.html', 'Semua kontes'), ...(site.koleksi || []).map((g) => link(`koleksi/index.html#${encodeURIComponent(g.id)}`, e(g.nama)))] : [])}
@@ -159,4 +161,4 @@ window.PBKerangka=function(n){var r=document.body.getAttribute('data-root')||'';
 const kepalaSoal = (rel) => `<script src="${rel}assets/js/${BERKAS_SOAL}"></script>`;
 const bagian = (n, rel) => `<script>window.PBKerangka&&PBKerangka(${n})</script>${n ? '' : `<noscript><a href="${rel}index.html">Beranda</a></noscript>`}`;
 
-module.exports = { BERKAS_SOAL, skripSoal, kepalaSoal, bagian, LOGO, namaMerek, urlKelas, ajakKelas, termasukLangkah, muatAlat, PASANG_LAGI, tampilan, header, footer, sectionOf, PERAN_AWAL, PERAN_ISI };
+module.exports = { BERKAS_SOAL, skripSoal, kepalaSoal, bagian, LOGO, namaMerek, klaim, urlKelas, ajakKelas, termasukLangkah, muatAlat, PASANG_LAGI, tampilan, header, footer, sectionOf, PERAN_AWAL, PERAN_ISI };

@@ -35,8 +35,18 @@ const promosi = (site, bodyClass) => !!(site.server && site.kursus) && /\b(front
 // Address and public key of the server, for src/assets/js/server.js
 const serverTag = (site) => (site.server ? `<script>window.PB_SERVER = ${JSON.stringify({ url: site.server.url, kunci: site.server.kunci }).replace(/</g, '\\u003c')};</script>` : '');
 
+// ket: one line about the page, for search results and for the card of a shared link. The card needs
+// full addresses, so its picture is there only when the address of the site is known (url or github.repo).
+function kartuTautan(site, judul, ket) {
+  if (!ket) return '';
+  const alamat = require('./bank-paket').siteBaseUrl(site);
+  const og = (nama, isi) => `\n<meta property="og:${nama}" content="${e(String(isi))}">`;
+  return `\n<meta name="description" content="${e(ket)}">${og('type', 'website')}${og('site_name', site.title)}${og('title', judul)}${og('description', ket)}${og('locale', 'id_ID')}${alamat ? `${og('image', `${alamat}assets/img/kartu.png`)}${og('image:width', 1200)}${og('image:height', 630)}
+<meta name="twitter:card" content="summary_large_image">` : ''}`;
+}
+
 // bersama: the header and footer come from one shared script (kerangka.js), for the pages of the bank
-function layout({ site, rel, title, body, bodyClass = '', print = false, book = null, wide = false, nav = '', skrip = [], bersama = false, bingkai = null, pengelola = false, khusus = pengelola ? 'pengelola' : '' }) {
+function layout({ site, rel, title, ket = '', body, bodyClass = '', print = false, book = null, wide = false, nav = '', skrip = [], bersama = false, bingkai = null, pengelola = false, khusus = pengelola ? 'pengelola' : '' }) {
   return `<!DOCTYPE html>
 <html lang="id">
 <head>
@@ -44,7 +54,7 @@ function layout({ site, rel, title, body, bodyClass = '', print = false, book = 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${khusus && site.server ? Gerbang.kepala(rel) : ''}${print ? '' : `${bersama ? kepalaSoal(rel) : PERAN_AWAL}
 `}<title>${e(title)}${title === site.title ? '' : ` · ${e(site.title)}`}</title>
-<meta name="robots" content="noai, noimageai">
+<meta name="robots" content="noai, noimageai">${kartuTautan(site, title === site.title ? `${site.title}: ${site.subtitle || ''}`.replace(/: $/, '') : `${title} · ${site.title}`, ket)}
 ${print ? '' : `<link rel="preload" href="${rel}assets/font/jakarta-1.woff2" as="font" type="font/woff2" crossorigin>
 `}<link rel="stylesheet" href="${rel}assets/katex/katex.min.css">
 <link rel="stylesheet" href="${rel}assets/css/site.css">

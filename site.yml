@@ -1,8 +1,12 @@
 # Site-wide settings.
 # The name of the site. It is written here once; every page, the certificates and the footer use it.
-# To rename the site, change these three lines. The logo is src/assets/img/logo.svg (docs/merek.md).
+# To rename the site, change these lines. The logo is src/assets/img/logo.svg (docs/merek.md).
 title: NexStep
-subtitle: Kelas dan bank soal olimpiade    # small line under the name in the header
+subtitle: Arsip soal dan kelas olimpiade    # small line under the name in the header
+# What the site says it is: headline of the front page, footer, search results, shared links. The words
+# between *stars* are marked in yellow. "Pertama dan terbesar" is a claim of the owner: keep proof of it.
+# Without this line the front page has its headline about the classes again and the claim is gone everywhere.
+klaim: "Arsip web soal olimpiade matematika *pertama dan terbesar* di Indonesia"
 tagline: Setiap langkah ada alasannya. Kelas dan latihan olimpiade matematika, dari soal pertamamu di SD sampai seleksi internasional.
 # The idea behind the name, near the end of the front page. Without it the part is left out.
 filosofi:

@@ -151,6 +151,8 @@ The console of the managers (on-time checks, logbook review, statistics) needs `
   it is sent to the account once the functions `belajar_*` exist.
 - **The plans** are in `content/bank/rencana.yml`: a theme, a hint and problem ids for each week. A
   problem that is deleted or not published is left out, with a warning during the build.
+- **Langkah demi Langkah.** The plans are the premium feature of the site: week 1 is open to everyone,
+  the others to pupils and book members. This needs `supabase/langkah.sql`, see [langkah.md](langkah.md).
 - **Weak topics** come from the member's own answer under each problem (alone, with help, could not):
   at least 3 rated problems, less than 60% done alone. The rules are in
   `src/assets/js/belajar-hitung.js`.

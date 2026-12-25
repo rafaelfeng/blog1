@@ -6,7 +6,8 @@
 const { escapeHtml } = require('./tex');
 const e = (x) => escapeHtml(x === undefined || x === null ? '' : String(x));
 
-const LOGO = (rel) => `<img src="${rel}assets/img/logo.svg" alt="">`;
+// printed papers keep the first drawing of the logo, the one of the cover below
+const LOGO = (rel) => `<img src="${rel}assets/img/logo-cetak.svg" alt="">`;
 
 // opsi: { petunjuk, solusi }: whether these problems have any
 function bilah({ rel, kembali, judul, opsi, nama, tip }) {
