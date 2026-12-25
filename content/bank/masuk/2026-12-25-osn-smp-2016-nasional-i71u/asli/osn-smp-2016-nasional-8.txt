@@ -1,0 +1,48 @@
+% === Soal 8 | Topik: geometri | Sumber: OSN SMP 2016 | Tipe: fillinblank ===
+Diberikan kubus ABCD.EFGH dengan panjang rusuk 1 dm. Terdapat persegi PQRS pada bidang diagonal ABGH dengan titik P pada HG dan Q pada AH seperti ditunjukkan pada gambar di bawah. Titik T adalah titik pusat persegi PQRS. Garis HT diperpanjang sehingga memotong garis diagonal BG di N. Titik M adalah proyeksi N terhadapat BC. Tentukan volume prisma terpancung DCM.HGN.
+
+% \begin{tikzpicture}[scale=1.1, line join=round, line cap=round]
+%     \coordinate (A) at (0.000,0.000);
+%     \coordinate (B) at (2.600,0.000);
+%     \coordinate (C) at (3.600,0.800);
+%     \coordinate (D) at (1.000,0.800);
+%     \coordinate (E) at (0.000,2.600);
+%     \coordinate (F) at (2.600,2.600);
+%     \coordinate (G) at (3.600,3.400);
+%     \coordinate (H) at (1.000,3.400);
+%     \coordinate (P) at (2.040,3.400);
+%     \coordinate (Q) at (0.742,2.524);
+%     \coordinate (R) at (1.407,1.563);
+%     \coordinate (S) at (2.704,2.438);
+%     \coordinate (T) at (1.723,2.481);
+%     \coordinate (N) at (2.893,0.996);
+%     \coordinate (M) at (2.893,0.234);
+%     \draw[dashed] (A) -- (D) -- (C);
+%     \draw[dashed] (D) -- (H);
+%     \draw[dashed] (A) -- (H);
+%     \draw (A) -- (B) -- (C) -- (G) -- (H) -- (E) -- cycle;
+%     \draw (E) -- (F) -- (G);
+%     \draw (B) -- (F);
+%     \draw (B) -- (G);
+%     \draw[thick] (P) -- (Q) -- (R) -- (S) -- cycle;
+%     \draw[dotted] (H) -- (N);
+%     \draw (N) -- (M);
+%     \foreach \p in {T,N,M} \fill (\p) circle (1.2pt);
+%     \node[above] at (P) {$P$};
+%     \node[left] at (Q) {$Q$};
+%     \node[below] at (R) {$R$};
+%     \node[right] at (S) {$S$};
+%     \node[below] at (T) {$T$};
+%     \node[right] at (N) {$N$};
+%     \node[below right] at (M) {$M$};
+%     \node[below left] at (A) {$A$};
+%     \node[below] at (B) {$B$};
+%     \node[right] at (C) {$C$};
+%     \node[left] at (D) {$D$};
+%     \node[left] at (E) {$E$};
+%     \node[below left] at (F) {$F$};
+%     \node[above right] at (G) {$G$};
+%     \node[above left] at (H) {$H$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/3536773775220f0047fd2bac7c67922e.png
+% Kunci: \frac{1}{12}(3\sqrt{2}-1) \text{ dm}^{3}

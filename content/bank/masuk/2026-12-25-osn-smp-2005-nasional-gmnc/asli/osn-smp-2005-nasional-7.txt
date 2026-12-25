@@ -1,0 +1,22 @@
+% === Soal 7 | Topik: aljabar | Sumber: OSN SMP 2005 | Tipe: fillinblank ===
+Pola pada gambar-gambar di bawah adalah: "Gambar berikutnya diperoleh dengan menambahkan gambar segitiga samasisi berwarna hitam yang ukuran sisinya setengah dari sisi masing-masing segitiga warna putih yang tersisa pada gambar sebelumnya." Jika pola tersebut berkelanjutan (kontinu) sampai tak hingga.
+Jika diketahui bahwa luas segitiga pada Gb 1 adalah 1 satuan luas, tentukan luas keseluruhan daerah yang dibentuk oleh segitiga-segitiga hitam pada Gb 5. Andaikata Anda diminta untuk menemukan luas keseluruhan daerah yang dibentuk oleh segitiga-segitiga hitam pada Gb ke-20, rumus yang bagaimanakah yang bisa anda gunakan?
+
+% \begin{tikzpicture}[scale=0.85]
+%         \begin{scope}
+%             \draw[very thick] (0,0) -- (2,0) -- (1,3) -- cycle;
+%         \end{scope}
+%         \begin{scope}[xshift=3cm]
+%             \draw[very thick] (0,0) -- (2,0) -- (1,3) -- cycle;
+%             \draw[fill=gray!80] (0.5,1.5) -- (1.5,1.5) -- (1,0) -- cycle;
+%         \end{scope}
+%         \begin{scope}[xshift=6cm]
+%             \draw[very thick] (0,0) -- (2,0) -- (1,3) -- cycle;
+%             \draw[fill=gray!80] (0.5,1.5) -- (1.5,1.5) -- (1,0) -- cycle;
+%             \draw[fill=gray!80] (0.75,2.25) -- (1.25,2.25) -- (1,1.5) -- cycle;
+%             \draw[fill=gray!80] (0.25,0.75) -- (0.75,0.75) -- (0.5,0) -- cycle;
+%             \draw[fill=gray!80] (1.25,0.75) -- (1.75,0.75) -- (1.5,0) -- cycle;
+%         \end{scope}
+%     \end{tikzpicture}
+% images: /uploads/diagrams/202c8c3706828429bfb9d25d2e9c5f5c.png
+% Kunci: Luas = \frac{175}{256}, Rumus = 1 - \left(\frac{3}{4}\right)^{n-1}

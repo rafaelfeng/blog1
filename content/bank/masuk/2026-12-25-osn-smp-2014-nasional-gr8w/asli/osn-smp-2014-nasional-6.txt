@@ -1,0 +1,32 @@
+% === Soal 6 | Topik: geometri | Sumber: OSN SMP 2014 | Tipe: fillinblank ===
+Halaman rumah Nurbaya yang berbentuk persegi panjang akan ditutupi dengan sejumlah paving blok yang berbentuk segienam beraturan atau potongannya seperti gambar di bawah. Panjang sisi segienam tersebut adalah 12 cm. Pemasangan paving blok yang lain atau potongannya sehingga seluruh permukaan halaman tertutup penuh. Untuk menutupi seluruh permukaan halaman rumah tersebut diperlukan 603 paving blok. Berapa paving blok tersebut harus dipotong menjadi model A, B, C, dan D untuk keperluan penutupan. Jika diperlukan 17 potongan paving blok model A, berapakah ukuran panjang dan lebar halaman rumah Nurbaya? Hitung juga berapa banyak masing-masing potongan paving model B, C, dan D yang digunakan.
+
+% \begin{tikzpicture}[scale=0.6, line join=round, every node/.style={font=\footnotesize}]
+%         \tikzset{paving/.style={draw, thick, fill=gray!25}}
+%         \begin{scope}
+%             \draw[paving] (1,0) -- (0.5,0.866) -- (-0.5,0.866) -- (-1,0) -- (-0.5,-0.866) -- (0.5,-0.866) -- cycle;
+%             \node[below] at (0,-1.5) {Paving blok};
+%         \end{scope}
+%         \begin{scope}[xshift=5cm]
+%             \draw[paving] (-1,0.433) -- (1,0.433) -- (0.5,-0.433) -- (-0.5,-0.433) -- cycle;
+%             \node[below] at (0,-1.5) {Model A};
+%             \node[below,font=\scriptsize] at (0,-2.1) {(1/2 paving blok)};
+%         \end{scope}
+%         \begin{scope}[xshift=10cm]
+%             \draw[paving] (-0.866,0.5) -- (0.866,0.5) -- (0.866,0) -- (0,-0.5) -- (-0.866,0) -- cycle;
+%             \node[below] at (0,-1.5) {Model B};
+%             \node[below,font=\scriptsize] at (0,-2.1) {(1/2 paving blok)};
+%         \end{scope}
+%         \begin{scope}[xshift=15cm]
+%             \draw[paving] (0,0.433) -- (1,0.433) -- (0.5,-0.433) -- (0,-0.433) -- cycle;
+%             \node[below] at (0.25,-1.5) {Model C};
+%             \node[below,font=\scriptsize] at (0.25,-2.1) {(1/4 paving blok)};
+%         \end{scope}
+%         \begin{scope}[xshift=19.5cm]
+%             \draw[paving] (0,0.433) -- (-1,0.433) -- (-0.5,-0.433) -- (0,-0.433) -- cycle;
+%             \node[below] at (-0.25,-1.5) {Model D};
+%             \node[below,font=\scriptsize] at (-0.25,-2.1) {(1/4 paving blok)};
+%         \end{scope}
+%     \end{tikzpicture}
+% images: /uploads/diagrams/8bec37648c6667cc927ca06081727423.png
+% Kunci: Panjang dan Lebar halaman bergantung pada orientasi, salah satu konfigurasi yang mungkin menggunakan Potongan A = 17, C = 2, D = 2.

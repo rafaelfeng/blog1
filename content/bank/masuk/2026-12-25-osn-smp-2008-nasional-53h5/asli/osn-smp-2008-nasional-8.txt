@@ -1,0 +1,16 @@
+% === Soal 8 | Topik: kombinatorika | Sumber: OSN SMP 2008 | Tipe: fillinblank ===
+Diberikan tabel sebagai berikut.
+Tabel $4\times4$ ini merupakan gabungan empat bagian tabel yang lebih kecil berukuran $2\times2$ Tabel ini akan diisi dengan empat bilangan bulat berurutan sedemikian sehingga:
+• Jumlah mendatar bilangan-bilangan pada setiap barisnya sama dengan 10
+• Jumlah vertical bilangan-bilangan pada setiap kolomnya sama dengan 10
+• Jumlah empat bilangan dalam setiap bagian $2\times2$ yang dibatasi oleh garis tebal tersebut juga sama dengan 10.
+Tentukan berapa banyak susunan yang mungkin terbentuk.
+
+% \begin{tikzpicture}[scale=0.8]
+%         \draw (0,0) grid (4,4);
+%         \draw[ultra thick] (0,0) rectangle (4,4);
+%         \draw[ultra thick] (2,0) -- (2,4);
+%         \draw[ultra thick] (0,2) -- (4,2);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/28a96f15e0083c52004a35626cafbf15.png
+% Kunci: 6300

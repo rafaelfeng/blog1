@@ -1,0 +1,82 @@
+% Judul  : Soal OSN tingkat Nasional Matematika SMP 2013
+% Bundle : SMP / OSN SMP
+% Set ID : soal-osn-tingkat-nasional-matematika-smp-bj3elc
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SMP.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: OSN SMP 2013 | Tipe: fillinblank ===
+Diketahui f adalah suatu fungsi sehingga
+$f(x)+2f(\frac{1}{x})=3x$
+untuk setiap $x\ne$ 0. Carilah nilai x yang memenuhi $f(x)=f(-x)$
+% Kunci: $\sqrt{2}$ dan $-\sqrt{2}$
+
+% === Soal 2 | Topik: geometri | Sumber: OSN SMP 2013 | Tipe: fillinblank ===
+Diketahui ABC adalah segitiga lancip dengan titik-titik sudutnya terletak pada lingkaran yang berpusat di titik O. Titik P terletak pada sisi BC sehingga AP adalah garis tinggi segitiga ABC. Jika $\angle ABC+30^{\circ}\le\angle ACB,$ buktikan bahwa $\angle COP+\angle CAB<90^{\circ}$
+% Kunci: terbukti
+
+% === Soal 3 | Topik: teori-bilangan | Sumber: OSN SMP 2013 | Tipe: fillinblank ===
+Tentukan semua bilangan asli a, b, dan c yang lebih besar dari 1 dan berbeda, serta memenuhi sifat bahwa abc membagi habis $bc+ac+ab+2$.
+% Kunci: \{2, 3, 8\} dan \{2, 4, 5\}
+
+% === Soal 4 | Topik: geometri | Sumber: OSN SMP 2013 | Tipe: fillinblank ===
+Misalkan A, B, dan P adalah paku-paku yang ditanam pada papan ABP. Panjang $AP=a$ satuan dan $BP=b$ satuan. Papan ABP diletakkan pada lintasan $X_{1}X_{2}$ dan $Y_{1}Y_{2}$ sehingga A hanya bergerak bebas sepanjang lintasan $X_{1}X_{2}$ dan B hanya bergerak bebas sepanjang lintasan $Y_{1}Y_{2}$ seperti pada gambar berikut. Misalkan x adalah jarak titik P terhadap lintasan $Y_{1}Y_{2}$ dan y jarak titik P terhadap lintasan $X_{1}X_{2}$. Tunjukkan bahwa persamaan lintasan titik P adalah $\frac{x^{2}}{b^{2}}+\frac{y^{2}}{a^{2}}=1$.
+
+% \begin{tikzpicture}[scale=0.9]
+%         \draw (0,-2) -- (0,3.2);
+%         \draw (-4.5,0) -- (3.5,0);
+%         \node[left] at (-4.5,0) {$X_1$};
+%         \node[right] at (3.5,0) {$X_2$};
+%         \node[above left] at (0,3.2) {$Y_2$};
+%         \node[below left] at (0,-2) {$Y_1$};
+% 
+%         \coordinate (A) at (2.5,0);
+%         \coordinate (B) at (0,1.8);
+%         \coordinate (P) at (-1.5,3);
+% 
+%         \draw[line width=2.5pt] (A) -- (P);
+% 
+%         \fill[blue!60] (A) circle (2.5pt);
+%         \fill[blue!60] (B) circle (2.5pt);
+%         \fill[blue!60] (P) circle (2.5pt);
+%         \node[below right] at (A) {$A$};
+%         \node[above right] at (B) {$B$};
+%         \node[above left] at (P) {$P$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/587c233e7abd51215093375363df4d64.png
+% Kunci: terbukti
+
+% === Soal 5 | Topik: kombinatorika | Sumber: OSN SMP 2013 | Tipe: fillinblank ===
+Terdapat tiga buah kotak A, B, dan C masing-masing berisi 3 bola berwarna putih dan 2 bola berwarna merah. Selanjutnya dilakukan pengambilan tiga bola dengan aturan sebagai berikut:
+1. Tahap ke-1
+Ambil satu bola dari kotak A
+2. Tahap ke-2
+• Jika bola yang terambil dari kotak A pada tahap ke- 1 berwarna putih, maka bola tersebut dimasukkan ke kotak B. selanjutnya dari kotak B diambil satu bola, jika yang terambil adalah bola berwarna putih, maka bola tersebut dimasukkan ke kotak C, sedangkan jika yang terambil bola merah, maka bola tersebut dimasukkan ke kotak A.
+• Jika bola yang terambil dari kotak A pada tahap ke- 1 berwarna merah, maka bola tersebut dimasukkan ke kotak C. selanjutnya dari kotak C diambil satu bola. Jika yang terambil adalah bola berwarna putih maka bola tersebut dimasukkan ke kotak A, sedangkan jika yang termbil bola merah, maka bola tersebut dimasukkan ke kotak B.
+3. Tahap ke-3
+Ambil masing-masing satu bola dari kotak A, B, dan C.
+Berapa peluang bahwa semua bola yang terambil pada tahap ke- 3 berwarna merah?
+
+\subsubsection*{Hari Kedua}
+% Kunci: \frac{619}{7500}
+
+% === Soal 6 | Topik: teori-bilangan | Sumber: OSN SMP 2013 | Tipe: fillinblank ===
+Apakah ada bilangan asli n sehingga $n^{2}+5n+1$ habis dibagi oleh 49? Jelaskan!
+% Kunci: Tidak ada bilangan asli n yang memenuhi.
+
+% === Soal 7 | Topik: aljabar | Sumber: OSN SMP 2013 | Tipe: fillinblank ===
+Diketahui parabola $y=ax^{2}+bx+c$ melalui titik (-3,4) dan (3,16), serta tidak memotong sumbu-x. Carilah semua nilai absis yang mungkin untuk titik puncak parabola tersebut.
+% Kunci: $-9 < x < -1$
+
+% === Soal 8 | Topik: geometri | Sumber: OSN SMP 2013 | Tipe: fillinblank ===
+Diketahui TABC adalah limas segitiga beraturan dengan panjang rusuk 2 cm. Titik-titik P, Q, R, dan S berturut-turut merupakan titik berat segitiga ABC, segitiga TAB, segitiga TBC, dan segitiga TCA. Tentukan volume limas segitiga beraturan PQRS.
+(catatan: titik berat suatu segitiga adalah perpotongan ketiga garis berat)
+% Kunci: \frac{8\sqrt{2}}{81} cm^3
+
+% === Soal 9 | Topik: kombinatorika | Sumber: OSN SMP 2013 | Tipe: fillinblank ===
+Pada suatu acara diundang 13 orang tamu istimewa yang terdiri dari 8 orang pria dan 5 orang wanita. Khusus untuk semua tamu istimewa tersebut disediakan 13 tempat duduk pada satu baris khusus. Jika diharapkan tidak ada dua orang wanita yang duduk bersebelahan, tentukan banyak posisi duduk yang mungkin untuk semua tamu istimewa tersebut.
+% Kunci: 609.638.400
+
+% === Soal 10 | Topik: kombinatorika | Sumber: OSN SMP 2013 | Tipe: fillinblank ===
+Sebuah tabel yang berukuran n baris dan n kolom akan diisi dengan bilangan 1 atau -1 sehingga hasil kali semua bilangan yang terletak dalam setiap baris dan hasil kali semua bilangan yang terletak dalam setiap kolom adalah -1. Berapa banyak cara berbeda untuk mengisi tabel tersebut?
+% Kunci: 2^{(n-1)^2}

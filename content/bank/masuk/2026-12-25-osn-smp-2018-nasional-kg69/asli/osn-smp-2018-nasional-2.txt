@@ -1,0 +1,34 @@
+% === Soal 2 | Topik: aljabar | Sumber: OSN SMP 2018 | Tipe: fillinblank ===
+Misalkan fungsi $f,g:\mathbb{R}\rightarrow\mathbb{R}$ diberikan dalam bentuk grafik berikut.
+
+% \begin{tikzpicture}[scale=0.8, line cap=round, line join=round]
+%     \begin{scope}
+%         \draw[->] (-3,0) -- (5,0) node[right] {$x$};
+%         \draw[->] (0,-1) -- (0,5.5) node[above] {$y$};
+%         \draw[thick, domain=-2.2:4.2, samples=100] plot (\x, {-0.5*(\x+2)*(\x-4)}) node[right] {$f$};
+%         \node[below] at (-2,0) {$-2$};
+%         \node[below left] at (0,0) {$0$};
+%         \node[below] at (4,0) {$4$};
+%         \node[left] at (0,2) {$2$};
+%         \node[left] at (0,4) {$4$};
+%     \end{scope}
+% 
+%     \begin{scope}[xshift=8cm]
+%         \draw[->] (-3,0) -- (6,0) node[right] {$x$};
+%         \draw[->] (0,-3) -- (0,3) node[above] {$y$};
+%         \draw[thick, ->] (0,-2) -- (-2.5, 0.5);
+%         \draw[thick, ->] (0,-2) -- (5, 0.5) node[below right] {$g$};
+%         \node[below] at (-2,0) {$-2$};
+%         \node[below left] at (0,0) {$0$};
+%         \node[below] at (2,0) {$2$};
+%         \node[below] at (4,0) {$4$};
+%         \node[left] at (0,2) {$2$};
+%         \node[left] at (0,-2) {$-2$};
+%     \end{scope}
+% \end{tikzpicture}
+
+Didefinisikan fungsi $gof$ dengan $(gof)(x)=g(f(x))$ untuk semua $x\in D_{f}$ dengan $D_{f}$ adalah daerah asal $f$.
+a). gambarlah grafik fungsi $gof$.
+b). tentukan semua bilangan $x$ agar $-\frac{1}{2}\le(gof)(x)\le6$
+% images: /uploads/diagrams/a0280e63b27ea01c3cdb558171c037f3.png
+% Kunci: b) [-4, 1-2\sqrt{3}] \cup [1-\sqrt{3}, 1+\sqrt{3}] \cup [1+2\sqrt{3}, 6]

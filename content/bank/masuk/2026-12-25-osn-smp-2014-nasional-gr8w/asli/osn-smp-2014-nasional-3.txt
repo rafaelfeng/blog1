@@ -1,0 +1,36 @@
+% === Soal 3 | Topik: geometri | Sumber: OSN SMP 2014 | Tipe: fillinblank ===
+Perhatikan gambar berikut.
+Segiempat ABCD adalah segiempat talibusur (segiempat yang keempat titik sudutnya terletak pada lingkaran).
+Diketahui CF tegak lurus AF, CE tegak lurus BD, dan CG tegak lurus AB.
+Apakah pernyataan berikut benar? Tuliskan alasan Anda!
+$\frac{BD}{CE}=\frac{AB}{CG}+\frac{AD}{CF}$
+
+% \begin{tikzpicture}[scale=1.2]
+%         \coordinate (A) at (-1.732,-1);
+%         \coordinate (B) at (1.732,-1);
+%         \coordinate (C) at (0.684,1.879);
+%         \coordinate (D) at (-1.286,1.532);
+%         \coordinate (F) at (-1.167,2.205);
+%         \coordinate (E) at (-0.301,0.705);
+%         \coordinate (G) at (0.684,-1);
+% 
+%         \draw[thick] (0,0) circle (2);
+%         \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+%         \draw[thick] (A) -- (C);
+%         \draw[thick] (B) -- (D);
+%         \draw[dashed] (D) -- (F);
+%         \draw (C) -- (F);
+%         \draw (C) -- (E);
+%         \draw (C) -- (G);
+% 
+%         \foreach \p in {E,F,G} \fill (\p) circle (1.5pt);
+%         \node[below left] at (A) {$A$};
+%         \node[below right] at (B) {$B$};
+%         \node[above right] at (C) {$C$};
+%         \node[left] at (D) {$D$};
+%         \node[above left] at (F) {$F$};
+%         \node[above left] at (E) {$E$};
+%         \node[below] at (G) {$G$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/2e7057f8c05e0b4b0e4fe7e1c149029e.png
+% Kunci: Benar, berdasarkan Teorema Ptolemy

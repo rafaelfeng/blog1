@@ -1,0 +1,76 @@
+% Judul  : Soal OSN tingkat Nasional Matematika SMP 2009
+% Bundle : SMP / OSN SMP
+% Set ID : soal-osn-tingkat-nasional-matematika-smp-udtx90
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SMP.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: OSN SMP 2009 | Tipe: fillinblank ===
+Sebuah persamaan kuadrat memiliki akar-akar bilangan asli a dan b. Persamaan kuadrat lainnya memiliki akar-akar b dan c dengan $a\ne c$. Jika a, b, dan c merupakan bilangan-bilangan prima yang kurang dari 15, ada berapa macam pasangan yang mungkin memenuhi syarat tersebut (dengan syarat koefisien dari suku kuadratnya sama dengan 1)?
+% Kunci: 180
+
+% === Soal 2 | Topik: aljabar | Sumber: OSN SMP 2009 | Tipe: fillinblank ===
+Di Indonesia, dahulu dikenal pecahan yang disebut "Pecahan Nusantara". Pecahan Nusantara adalah pecahan $\frac{a}{b}$ sedemikian sehingga a dan b adalah bilangan-bilangan asli dan $a<b$. Tentukan jumlah semua pecahan nusantara mulai dari pecahan dengan $b=2$ sampai dengan $b=1000$.
+% Kunci: 249750
+
+% === Soal 3 | Topik: kombinatorika | Sumber: OSN SMP 2009 | Tipe: fillinblank ===
+Perhatikan gambar berikut. Huruf-huruf a, b, c, d, dan e di dalam kotak akan diganti dengan angka-angka dari 1, 2, 3, 4, 5, 6, 7, 8, atau 9, dengan syarat a, b, c, d, dan e harus berlainan. Jika diketahui $ae=bd$, ada berapa susunan yang mungkin terjadi?
+
+% \begin{tikzpicture}
+%         \draw[thick] (0,2) rectangle (1,3); \node at (0.5, 2.5) {$a$};
+%         \draw[thick] (2,2) rectangle (3,3); \node at (2.5, 2.5) {$b$};
+%         \draw[thick] (1,1) rectangle (2,2); \node at (1.5, 1.5) {$c$};
+%         \draw[thick] (0,0) rectangle (1,1); \node at (0.5, 0.5) {$d$};
+%         \draw[thick] (2,0) rectangle (3,1); \node at (2.5, 0.5) {$e$};
+%         \draw[thick] (1,2) -- (2,2);
+%         \draw[thick] (1,1) -- (2,1);
+%         \draw[thick] (1,1) -- (1,2);
+%         \draw[thick] (2,1) -- (2,2);
+%         \draw[thick] (1,2.5) -- (1,2);
+%         \draw[thick] (2,2.5) -- (2,2);
+%         \draw[thick] (1,1) -- (1,0.5);
+%         \draw[thick] (2,1) -- (2,0.5);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/0e4aa58028610dc877ce0c9bcf95377d.png
+% Kunci: 200
+
+% === Soal 4 | Topik: geometri | Sumber: OSN SMP 2009 | Tipe: fillinblank ===
+Diketahui segitiga ABC dengan A sebagai puncak dan BC sebagai alas. Titik P terletak pada sisi CA. Dari titik A ditarik garis sejajar PB dan memotong perpanjangan alas di titik D. Titik E terletak pada alas sehingga CE: ED = 2 : 3. Jika F adalah tengah-tengah antara E dan C, dan luas segitiga ABC sama dengan 35 cm$^2$, berapakah luas segitiga PEF?
+% Kunci: 7 cm$^2$
+
+% === Soal 5 | Topik: teori-bilangan | Sumber: OSN SMP 2009 | Tipe: fillinblank ===
+Setiap sisi suatu kubus dituliskan sebuah bilangan asli. Setiap titik sudutnya diberi nilai yang merupakan hasil kali dari tiga bilangan pada tiga sisi yang berpotongan di titik sudut tersebut. Jika jumlah semua bilangan pada titik-titik sudut tersebut sama dengan 1001, tentukan jumlah semua bilangan yang dituliskan pada sisi-sisi kubus tersebut.
+
+\subsubsection*{Hari Kedua}
+% Kunci: 31
+
+% === Soal 6 | Topik: kombinatorika | Sumber: OSN SMP 2009 | Tipe: fillinblank ===
+Suatu nomor telepon dengan 7 angka disebut Nomor Cantik bilamana angka-angka yang muncul pada tiga angka pertama (ketiganya harus berbeda) berulang pada tiga angka berikutnya atau tiga angka terakhirnya. Contoh beberapa Nomor Cantik: 7133719, 7131735, 7130713, 1739317, 5433354. Jika angka-angkanya diambil dari 0, 1, 2, 3, 4, 5, 6, 7, 8 atau 9, tetapi angka pertama tidak boleh 0, berapakah banyaknya Nomor Cantik yang bisa diperoleh.
+% Kunci: 12960
+
+% === Soal 7 | Topik: teori-bilangan | Sumber: OSN SMP 2009 | Tipe: fillinblank ===
+Tentukan banyaknya bilangan asli n demikian sehingga $n^{3}+100$ terbagi habis oleh $n+10$
+% Kunci: 19
+
+% === Soal 8 | Topik: aljabar | Sumber: OSN SMP 2009 | Tipe: fillinblank ===
+Suatu fungsi f didefinisikan seperti pada tabel berikut.
+
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ & 1 & 2 & 3 & 4 & 5 \\
+\hline
+$f(x)$ & 5 & 3 & 1 & 2 & 4 \\
+\hline
+\end{tabular}
+
+Berdasarkan definisi fungsi f di atas, selanjutnya didefinisikan suatu barisan bilangan dengan rumus umum suku-sukunya sebagai berikut. $u_{1}=2$ dan $u_{n+1}=f(u_{n})$, untuk $n=1,2,3,...$
+Tentukan jumlah 2009 suku pertama dari barisan tersebut!
+% Kunci: 6026
+
+% === Soal 9 | Topik: geometri | Sumber: OSN SMP 2009 | Tipe: fillinblank ===
+Pada suatu segitiga ABC, titik D terletak pada sisi AB dan titik E terletak pada sisi AC Tunjukkan bahwa: $\frac{Luas~\Delta ADE}{Luas~\Delta ABC}=\frac{AD\times AE}{AB\times AC}$
+% Kunci: terbukti
+
+% === Soal 10 | Topik: kombinatorika | Sumber: OSN SMP 2009 | Tipe: fillinblank ===
+Pada turnamen catur, seorang pemain hanya bermain satu kali dengan pemain lainnya. Seorang pemain memperoleh nilai 1 menang, 0 jika kalah, dan $\frac{1}{2}$ jika imbang. Setelah kompetisi berakhir, diketahui bahwa $\frac{1}{2}$ total nilai yang diperoleh oleh setiap pemain didapatkan dari bermain dengan 10 pemain yang mendapatkan total poin terendah. Khusus untuk yang berada di peringkat sepuluh terbawah, $\frac{1}{2}$ total nilai yang diperolehnya didapatkan dari bermain dengan 9 pemain lainnya. Berapakah banyaknya pemain dalam kompetisi tersebut?
+% Kunci: 25

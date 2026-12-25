@@ -1,0 +1,143 @@
+% Judul  : Soal OSN tingkat Nasional Matematika SMP 2003
+% Bundle : SMP / OSN SMP
+% Set ID : soal-osn-tingkat-nasional-matematika-smp-q2ydt3
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SMP.
+% Item   : 12
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: OSN SMP 2003 | Tipe: fillinblank ===
+Pola ABBCCCDDDDABBCCCDDDDABBCCCDDDD.... berulang sampai tak terhingga. Huruf apakah yang menempati urutan ke $2^53^3$?
+% Kunci: B
+
+% === Soal 2 | Topik: aljabar | Sumber: OSN SMP 2003 | Tipe: fillinblank ===
+Buktikan bahwa jika $a>2$ dan $b>3$ maka $ab+6>3a+2b$.
+% Kunci: terbukti
+
+% === Soal 3 | Topik: geometri | Sumber: OSN SMP 2003 | Tipe: fillinblank ===
+Diberikan persegi panjang ABCD dengan ukuran 16 cm $\times$ 25 cm, EBFG layang-layang, dan panjang $AE=5$ cm. Tentukan panjang EF!
+
+% \begin{tikzpicture}[scale=0.9]
+%         \draw[thick] (0,0) rectangle (3.2,5);
+%         \node[above left] at (0,5) {$A$};
+%         \node[below left] at (0,0) {$B$};
+%         \node[below right] at (3.2,0) {$C$};
+%         \node[above right] at (3.2,5) {$D$};
+%         \coordinate (E) at (0,4);
+%         \coordinate (F) at (2,0);
+%         \coordinate (G) at (3.2,1.6);
+%         \node[left] at (E) {$E$};
+%         \node[below] at (F) {$F$};
+%         \node[right] at (G) {$G$};
+%         \draw[thick] (E) -- (F) -- (G) -- cycle;
+%         \draw[|-|] (3.2,-0.4) -- (0,-0.4) node[midway,below] {16 cm};
+%         \draw[|-|] (3.7,0) -- (3.7,5) node[midway,right] {25 cm};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/01e280260206815f87a7269d04f3bafd.png
+% Kunci: 15 cm
+
+% === Soal 4 | Topik: aljabar | Sumber: OSN SMP 2003 | Tipe: fillinblank ===
+Perhatikan kumpulan pernyataan berurutan berikut.
+Diketahui bahwa $x=1$.
+Karena $x=1$ maka $x^{2}=1$.
+Sehingga $x^{2}=x.$
+Akibatnya, $x^{2}-1=x-1$
+$(x-1)(x+1)=(x-1).1$
+Dengan aturan pencoretan, diperoleh $x+1=1$
+$1+1=1$
+$2=1$
+Pertanyaannya.
+a. Kalau $2=1$, maka setiap bilangan asli pasti sama dengan 1. Tunjukkan!
+b. Hasil $2=1$ adalah sesuatu yang tidak mungkin. Tentu ada yang salah di dalam argumen di atas. Di manakah letak kesalahannya? Mengapa itu kamu anggap salah?
+% Kunci: Kesalahan terletak pada pemfaktoran dan aturan pencoretan (x-1). Karena x=1, maka x-1=0, dan pembagian dengan 0 tidak didefinisikan.
+
+% === Soal 5 | Topik: aljabar | Sumber: OSN SMP 2003 | Tipe: fillinblank ===
+Untuk menghitung $\sqrt{(1998)(1996)(1994)(1992)+16}$. seseorang melakukannya dengan cara sederhana sebagai berikut: $2000^{2}-2\times5\times2000+5^{2}-5$? Apakah cara yang dilakukan orang itu dapat dibenarkan? Mengapa?
+% Kunci: Dapat dibenarkan, karena bentuk tersebut dapat diubah menjadi bentuk kuadrat sempurna.
+
+% === Soal 6 | Topik: teori-bilangan | Sumber: OSN SMP 2003 | Tipe: fillinblank ===
+Untuk menarik minat pelanggan, suatu restoran penjual makanan cepat saji memberi kan kupon berhadiah kepada setiap orang yang membeli makanan di restoran tersebut dengan nilai lebih dari Rp 25.000,-. Di balik setiap kupon tersebut, tertera salah satu dari bilangan-bilangan berikut: 9, 12, 42, 57, 69, 21, 15, 75, 24 dan 81. Pembeli yang berhasil mengumpulkan kupon dengan jumlah bilangan di balik kupon tersebut sama dengan 100 akan diberi hadiah berupa TV 21". Kalau pemilik restoran tersebut menyediakan sebanyak 10 buah TV 21", berapa banyak yang harus diserahkan kepada para pelanggannya?
+% Kunci: 0
+
+% === Soal 7 | Topik: geometri | Sumber: OSN SMP 2003 | Tipe: fillinblank ===
+Diketahui bentuk gambar di bawah berikut ini.
+Titik-titik pusat lingkaran B, C, D, dan E diletakkan pada garis tengah lingkaran A dan garis tengah lingkaran B sama dengan jari-jari lingkaran A. Lingkaran C, D, dan E sama besar dan sepasang-sepasang bersinggungan di luar sehingga jumlah panjang garis tengah ketiga lingkaran tersebut sama dengan jari-jari lingkaran A. Bagaimanakah perbandingan keliling lingkaran A dengan jumlah keliling lingkaran B, C, D, dan E?
+
+% \begin{tikzpicture}
+%         \draw[thick] (0,0) circle (2);
+%         \draw[thick] (-1,0) circle (1);
+%         \draw[thick] (0.33,0) circle (0.33);
+%         \draw[thick] (1,0) circle (0.33);
+%         \draw[thick] (1.67,0) circle (0.33);
+%         \draw[thick] (-2,0) -- (2,0);
+%         \node[above] at (0,1.6) {$A$};
+%         \node[below] at (-1,-1) {$B$};
+%         \node[above] at (0.33,0.33) {$C$};
+%         \node[below] at (1,-0.33) {$D$};
+%         \node[above] at (1.67,0.33) {$E$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/bd45e85689939991ba889df40f24fdde.png
+% Kunci: 1 : 1
+
+% === Soal 8 | Topik: aljabar | Sumber: OSN SMP 2003 | Tipe: fillinblank ===
+Diketahui $a+b+c=0$ Tunjukkan bahwa $a^{3}+b^{3}+c^{3}=3abc!$
+
+\subsubsection*{Hari Kedua}
+% Kunci: terbukti
+
+% === Soal 9 | Topik: aljabar | Sumber: OSN SMP 2003 | Tipe: fillinblank ===
+Diketahui bahwa $a_{1}=2$, $a_{2}=3$. Untuk $k>2$ didefinisikan bahwa $a_{k}=\frac{1}{2}a_{k-2}+\frac{1}{3}a_{k-1}$ Tentukanlah jumlah tak hingga dari $a_{1}+a_{2}+a_{3}+...$
+% Kunci: 6.5
+
+% === Soal 10 | Topik: teori-bilangan | Sumber: OSN SMP 2003 | Tipe: fillinblank ===
+Bilangan terkali adalah bilangan asli dalam bentuk dua digit diikuti oleh hasil kalinya. Sebagai contoh, $7\times8=56,$ maka 7856 dan 8756 adalah bilangan terkali. $2\times3=6$, maka 236 dan 326 adalah bilangan terkali. $2\times0=0.$ maka 200 adalah bilangan terkali. Sebagai catatan, digit pertama bilangan terkali tidak boleh 0.
+a. Berapakah selisih antara bilangan terkali terbesar dan bilangan terkali terkecil?
+b. Cari semua bilangan terkali terdiri dari tiga digit yang masing-masing digitnya merupakan bilangan kuadrat.
+c. Diberikan "kotak-kotak" berikut yang harus diisi dengan bilangan terkali. Tentukan isi dari kotak yang diarsir. Apakah isi ini merupakan satu-satunya?
+d. Lengkapi semua kotak kosong di atas dengan bilangan terkali
+
+% \begin{tikzpicture}[scale=0.7]
+%         \draw[thick] (2,0) rectangle (3,1) node[midway] {};
+%         \draw[thick] (0,-1) rectangle (1,0) node[midway] {7};
+%         \draw[thick] (1,-1) rectangle (2,0) node[midway] {8};
+%         \draw[thick] (2,-1) rectangle (3,0) node[midway] {5};
+%         \draw[thick] (3,-1) rectangle (4,0) node[midway] {6};
+%         \draw[thick] (2,-2) rectangle (3,-1) node[midway] {};
+%         \draw[thick] (3,-2) rectangle (4,-1) node[midway] {};
+%         \draw[thick] (4,-2) rectangle (5,-1) node[midway] {};
+%         \draw[thick] (2,-3) rectangle (3,-2) node[midway] {};
+%         \draw[thick] (3,-3) rectangle (4,-2) node[midway] {};
+%         \draw[thick] (4,-3) rectangle (5,-2) node[midway] {};
+%         \draw[thick,fill=black] (5,-3) rectangle (6,-2) node[midway] {};
+%         \draw[thick] (3,-4) rectangle (4,-3) node[midway] {};
+%         \draw[thick] (4,-4) rectangle (5,-3) node[midway] {};
+%         \draw[thick] (5,-4) rectangle (6,-3) node[midway] {};
+%         \draw[thick] (4,-5) rectangle (5,-4) node[midway] {};
+%         \draw[thick] (5,-5) rectangle (6,-4) node[midway] {};
+%         \draw[thick] (6,-5) rectangle (7,-4) node[midway] {};
+%         \draw[thick] (7,-5) rectangle (8,-4) node[midway] {};
+%         \draw[thick] (5,-6) rectangle (6,-5) node[midway] {};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/8853eb86e247bc3fabc5291b13b3031e.png
+% Kunci: a. 8981, b. 111, 144, 224, 339, c. 3618
+
+% === Soal 11 | Topik: geometri | Sumber: OSN SMP 2003 | Tipe: fillinblank ===
+Perhatikan gambar susunan tiga persegi di bawah. Buktikan bahwa $\angle BAX+\angle CAX=45^{\circ}$
+
+% \begin{tikzpicture}[scale=1.2]
+%         \draw[thick] (0,0) rectangle (1,1);
+%         \draw[thick] (1,0) rectangle (2,1);
+%         \draw[thick] (2,0) rectangle (3,1);
+%         \draw[thick] (0,0) -- (1,1);
+%         \draw[thick] (0,0) -- (2,1);
+%         \draw[thick] (0,0) -- (3,1);
+%         \node[below left] at (0,0) {$A$};
+%         \node[above] at (2,1) {$B$};
+%         \node[above] at (3,1) {$C$};
+%         \node[below right] at (3,0) {$X$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/306282e89cb99d2094f92b8de3941531.png
+% Kunci: terbukti
+
+% === Soal 12 | Topik: teori-bilangan | Sumber: OSN SMP 2003 | Tipe: fillinblank ===
+Buktikan bahwa $(n-1)n(n^{3}+1)$ senantiasa habis dibagi oleh 6 untuk semua bilangan asli n.
+% Kunci: terbukti
