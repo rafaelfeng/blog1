@@ -1,6 +1,6 @@
 % ---
 % id: amc-12-2003-b-22
-% status: tinjau
+% status: terbit
 % sumber:
 %   label: AMC 12 2003 B/22
 %   kompetisi: AMC 12
@@ -14,18 +14,79 @@
 %   asal: masuk/2026-12-25-amc-12-2003-b-zpf1/AMC_12B_2003.txt
 %   ditambahkan: '2026-12-25'
 % jawaban: C
-% periksa:
-%   - gambar
 % asli: content/bank/masuk/2026-12-25-amc-12-2003-b-zpf1/asli/amc-12-2003-b-22.txt
 % ---
 \begin{problem}
 Misalkan $ABCD$ adalah belah ketupat dengan $AC = 16$ dan $BD = 30$. Misalkan $N$ adalah titik pada $\overline{AB}$, dan misalkan $P$ dan $Q$ adalah kaki garis-garis tegak lurus dari $N$ ke $\overline{AC}$ dan $\overline{BD}$, berturut-turut. Manakah dari berikut ini yang paling dekat dengan nilai terkecil $PQ$ yang mungkin?
+\begin{tikzpicture}[scale=0.253, line width=0.6pt]
+
+  % Exact coordinates from the Asymptote code
+  \coordinate (O) at ({225/17}, {120/17});
+  \coordinate (C) at (17, 0);
+  \coordinate (D) at (0, 0);
+  \coordinate (A) at ({2*225/17 - 17}, {2*120/17});
+  \coordinate (B) at ({2*225/17}, {2*120/17});
+
+  % Midpoints P, Q, and N
+  \coordinate (P) at ($0.5*(A) + 0.5*(O)$);
+  \coordinate (Q) at ($0.5*(B) + 0.5*(O)$);
+  \coordinate (N) at ($0.5*(A) + 0.5*(B)$);
+
+  % Rhombus ABCD and diagonals AC, BD
+  \draw (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw (A) -- (C);
+  \draw (B) -- (D);
+
+  % Perpendicular segments PN and NQ
+  \draw (P) -- (N) -- (Q);
+
+  % Vertex and point labels
+  \node[above left]  at (A) {$A$};
+  \node[below right] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[below left]  at (D) {$D$};
+  \node[below left]  at (P) {$P$};
+  \node[below right] at (Q) {$Q$};
+  \node[above right] at (N) {$N$};
+
+\end{tikzpicture}
 
 \choices{$6.5$}{$6.75$}{$7$}{$7.25$}{$7.5$}
 \end{problem}
 
 \begin{problem-en}
 Let $ABCD$ be a rhombus with $AC = 16$ and $BD = 30$. Let $N$ be a point on $\overline{AB}$, and let $P$ and $Q$ be the feet of the perpendiculars from $N$ to $\overline{AC}$ and $\overline{BD}$, respectively. Which of the following is closest to the minimum possible value of $PQ$?
+\begin{tikzpicture}[scale=0.253, line width=0.6pt]
 
+  % Exact coordinates from the Asymptote code
+  \coordinate (O) at ({225/17}, {120/17});
+  \coordinate (C) at (17, 0);
+  \coordinate (D) at (0, 0);
+  \coordinate (A) at ({2*225/17 - 17}, {2*120/17});
+  \coordinate (B) at ({2*225/17}, {2*120/17});
+
+  % Midpoints P, Q, and N
+  \coordinate (P) at ($0.5*(A) + 0.5*(O)$);
+  \coordinate (Q) at ($0.5*(B) + 0.5*(O)$);
+  \coordinate (N) at ($0.5*(A) + 0.5*(B)$);
+
+  % Rhombus ABCD and diagonals AC, BD
+  \draw (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw (A) -- (C);
+  \draw (B) -- (D);
+
+  % Perpendicular segments PN and NQ
+  \draw (P) -- (N) -- (Q);
+
+  % Vertex and point labels
+  \node[above left]  at (A) {$A$};
+  \node[below right] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[below left]  at (D) {$D$};
+  \node[below left]  at (P) {$P$};
+  \node[below right] at (Q) {$Q$};
+  \node[above right] at (N) {$N$};
+
+\end{tikzpicture}
 \choices{$6.5$}{$6.75$}{$7$}{$7.25$}{$7.5$}
 \end{problem-en}
