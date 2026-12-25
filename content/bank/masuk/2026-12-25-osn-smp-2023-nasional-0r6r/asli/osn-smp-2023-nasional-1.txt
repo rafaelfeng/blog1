@@ -1,0 +1,57 @@
+% === Soal 1 | Topik: geometri | Sumber: OSN SMP 2023 | Tipe: fillinblank ===
+Diberikan sebuah segienam ABCDEF dengan panjang sisi 8 cm. pada setiap sisi, dibuat setengah lingkaran seperti pada gambar. 
+Tentukan total luas daerah yang diarsir?
+
+% \begin{tikzpicture}[scale=1]
+%         \coordinate (A) at (-1.2,2.0785);
+%         \coordinate (B) at (1.2,2.0785);
+%         \coordinate (C) at (2.4,0);
+%         \coordinate (D) at (1.2,-2.0785);
+%         \coordinate (E) at (-1.2,-2.0785);
+%         \coordinate (F) at (-2.4,0);
+%         \coordinate (MAB) at (0,2.0785);
+%         \coordinate (MBC) at (1.8,1.0392);
+%         \coordinate (MCD) at (1.8,-1.0392);
+%         \coordinate (MDE) at (0,-2.0785);
+%         \coordinate (MEF) at (-1.8,-1.0392);
+%         \coordinate (MFA) at (-1.8,1.0392);
+%         \begin{scope}
+%             \clip (MAB) circle (1.2);
+%             \fill[blue!15] (MFA) circle (1.2);
+%         \end{scope}
+%         \begin{scope}
+%             \clip (MAB) circle (1.2);
+%             \fill[blue!15] (MBC) circle (1.2);
+%         \end{scope}
+%         \begin{scope}
+%             \clip (MBC) circle (1.2);
+%             \fill[blue!15] (MCD) circle (1.2);
+%         \end{scope}
+%         \begin{scope}
+%             \clip (MCD) circle (1.2);
+%             \fill[blue!15] (MDE) circle (1.2);
+%         \end{scope}
+%         \begin{scope}
+%             \clip (MDE) circle (1.2);
+%             \fill[blue!15] (MEF) circle (1.2);
+%         \end{scope}
+%         \begin{scope}
+%             \clip (MEF) circle (1.2);
+%             \fill[blue!15] (MFA) circle (1.2);
+%         \end{scope}
+%         \draw[blue!70!black, thick] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+%         \draw[blue!70!black, thick] (A) arc (180:360:1.2);
+%         \draw[blue!70!black, thick] (B) arc (120:300:1.2);
+%         \draw[blue!70!black, thick] (C) arc (60:240:1.2);
+%         \draw[blue!70!black, thick] (D) arc (0:180:1.2);
+%         \draw[blue!70!black, thick] (E) arc (300:480:1.2);
+%         \draw[blue!70!black, thick] (F) arc (240:420:1.2);
+%         \node[above left] at (A) {$A$};
+%         \node[above right] at (B) {$B$};
+%         \node[right] at (C) {$C$};
+%         \node[below right] at (D) {$D$};
+%         \node[below left] at (E) {$E$};
+%         \node[left] at (F) {$F$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/17b90839e0dff42b38d5d7515f48e890.png
+% Kunci: 32\pi-48\sqrt{3} \text{ cm}^2

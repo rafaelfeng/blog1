@@ -1,0 +1,171 @@
+% Judul  : Soal OSN tingkat Nasional Matematika SMP 2024
+% Bundle : SMP / OSN SMP
+% Set ID : soal-osn-tingkat-nasional-matematika-smp-pzmhko
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SMP.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Sumber: OSN SMP 2024 | Tipe: fillinblank ===
+Izza menulis suatu bilangan bulat positif. Bilangan tersebut memberikan sisa 181 jika dibagi oleh 2024. Tentukan sisa pembagian bilangan tersebut oleh 88.
+% Kunci: 5
+
+% === Soal 2 | Topik: aljabar | Sumber: OSN SMP 2024 | Tipe: fillinblank ===
+Misalkan $x_1, x_2, \ldots, x_{22}$ adalah barisan aritmatika yang hasil penjumlahan dari semua suku-sukunya adalah 2024. Diketahui A = $x_1 + x_3 + \cdots + x_{21}$ dan B = $x_2 + x_4 + \cdots + x_{22}$ dengan A : B = 11 : 12, maka selisih suku terbesar dan suku keempat dari barisan aritmatika adalah...
+% Kunci: 144
+
+% === Soal 3 | Topik: geometri | Sumber: OSN SMP 2024 | Tipe: fillinblank ===
+Perhatikan gambar segitiga ABC berikut
+
+% \begin{tikzpicture}[scale=0.85]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (7,0);
+%         \coordinate (C) at (2.5,5);
+%         \coordinate (D) at (2.333,0);
+%         \coordinate (E) at (4.912,2.32);
+%         \coordinate (F) at (0.467,0.933);
+%         \fill[blue!10] (D) -- (E) -- (F) -- cycle;
+%         \draw[black!70, thick] (A) -- (B) -- (C) -- cycle;
+%         \draw[blue!60!black, thick] (D) -- (E) -- (F) -- cycle;
+%         \draw[black!70, thin] (4.704,2.133) -- (4.891,1.925) -- (5.099,2.112);
+%         \draw[black!70, thin] (0.717,0.808) -- (0.592,0.558) -- (0.342,0.683);
+%         \fill (A) circle (2.2pt);
+%         \fill (B) circle (2.2pt);
+%         \fill (C) circle (2.2pt);
+%         \fill (D) circle (2.2pt);
+%         \fill (E) circle (2.2pt);
+%         \fill (F) circle (2.2pt);
+%         \node[below left] at (A) {$A$};
+%         \node[below right] at (B) {$B$};
+%         \node[above] at (C) {$C$};
+%         \node[below] at (D) {$D$};
+%         \node[above right] at (E) {$E$};
+%         \node[left] at (F) {$F$};
+%     \end{tikzpicture}
+
+Panjang sisi BC = 12 cm dan AC = 8 cm. Titik D, E, dan F berada pada sisi AB, BC, dan AC. Jika DE = 4 cm, AD : AB = 1 : 3, serta $\angle DEB$ dan $\angle DFA$ siku-siku, maka tentukan luas daerah DEF.
+% images: /uploads/diagrams/a3450691a58fa7246227228b3551a7c3.png
+% Kunci: 4,5
+
+% === Soal 4 | Topik: kombinatorika | Sumber: OSN SMP 2024 | Tipe: fillinblank ===
+Andi akan bermain catur dengan Budi dan Cakra. Pertandingan dilakukan sampai ada pemenang (tidak ada hasil remis/seri). Andi mendapatkan hadiah jika ia memenangkan dua pertandingan berturut-turut dari tiga pertandingan yang dimainkan.
+Terdapat dua skenario pertandingan yang dapat dipilih Andi seperti pada tabel berikut.
+
+\begin{table}[H]
+    
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \multirow{2}{*}{Skenario} & \multicolumn{3}{c|}{Pertandingan} \\ \cline{2-4}
+        & Pertandingan 1 & Pertandingan 2 & Pertandingan 3 \\
+        \hline
+        I & Andi Vs Budi & Andi Vs Cakra & Andi Vs Budi \\
+        \hline
+        II & Andi Vs Cakra & Andi Vs Budi & Andi Vs Cakra \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Andi tahu bahwa Budi bermain lebih baik daripada Cakra.
+Jelaskan secara matematis skenario mana yang memberikan peluang lebih besar bagi Andi untuk mendapat hadiah.
+% Kunci: Skenario I
+
+% === Soal 5 | Topik: kombinatorika | Sumber: OSN SMP 2024 | Tipe: fillinblank ===
+Sebuah meja karambol berbentuk persegi dengan sisi dalam 50 cm memiliki permukaan yang dibagi menjadi empat kuadran dengan warna berbeda, yaitu merah, hijau, kuning, dan biru. Sebuah cakram permainan berbentuk lingkaran berjari-jari 5 cm ditempatkan secara acak ke atas meja tersebut. Tentukan peluang bahwa cakram tersebut tepat menempati tiga daerah dengan warna berbeda. 
+Berikut adalah salah satu contoh posisi cakram yang dimaksud.
+
+% \begin{tikzpicture}[scale=1]
+%     \fill[red] (0,2) rectangle (2,4);
+%     \fill[green!60!black] (2,2) rectangle (4,4);
+%     \fill[blue!50!white] (0,0) rectangle (2,2);
+%     \fill[yellow!80!white] (2,0) rectangle (4,2);
+%     \draw (2,0) -- (2,4);
+%     \draw (0,2) -- (4,2);
+%     \draw (2.3, 2.3) circle (0.5);
+% \end{tikzpicture}
+
+\subsubsection*{Hari Kedua}
+% images: /uploads/diagrams/6a09053b8d7459eedd0d58c9432be4dd.png
+% Kunci: \frac{100-25\pi}{2500}
+
+% === Soal 6 | Topik: teori-bilangan | Sumber: OSN SMP 2024 | Tipe: fillinblank ===
+Dalam babak bonus suatu kuis, seorang pemain diminta menekan tombol yang akan menampilkan secara acak dua bilangan bulat positif yang kurang dari 100 di layar. Ia akan mendapatkan hadiah utama jika jumlah dan hasil kali kedua bilangan yang tampil adalah bilangan kuadrat. Tentukan banyaknya kemungkinan ia mendapatkan hadiah utama.
+% Kunci: 13
+
+% === Soal 7 | Topik: aljabar | Sumber: OSN SMP 2024 | Tipe: fillinblank ===
+Didefinisikan bilangan Salas adalah bilangan tiga angka yang dapat dinyatakan dalam bentuk $\pm \overline{abc} \times 10^n$ dengan $n \in \{-2, -1, 0\}$. Jika $f(x) = 2x^3 - x^2 - 6x + 3$, maka tentukan semua bilangan Salas $x$ yang memenuhi $-0,02 < f(x) < -0,01$.
+% Kunci: 1,73
+
+% === Soal 8 | Topik: geometri | Sumber: OSN SMP 2024 | Tipe: fillinblank ===
+Diketahui panjang salah satu rusuk balok adalah $7 + \sqrt{3}$ cm dan luas permukaan balok tersebut adalah 176 cm$^2$. Jika volume $V$ cm$^3$ dan jumlah panjang semua rusuknya $k$ cm, dengan $V$ dan $k$ merupakan bilangan asli, maka panjang diagonal ruang balok tersebut adalah....
+% Kunci: \sqrt{113}
+
+% === Soal 9 | Topik: kombinatorika | Sumber: OSN SMP 2024 | Tipe: fillinblank ===
+Diberikan himpunan S = \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}. Himpunan bagian dari $S$ disebut Matsik jika memiliki setidaknya 3 anggota. Akan dipilih satu Matsik secara acak. Tentukan peluang terpilihnya Matsik yang memiliki setidaknya dua anggota kelipatan 3 dan hasil penjumlahan seluruh anggotanya juga merupakan kelipatan 3.
+% Kunci: \frac{59}{242}
+
+% === Soal 10 | Topik: geometri | Sumber: OSN SMP 2024 | Tipe: fillinblank ===
+Seorang perancang bangunan merancang jembatan gantung sepanjang 120 meter dan lebar 5 meter menggunakan lima pasang tiang gantung dengan rancangan tampak depan (satu sisi) seperti gambar berikut.
+
+% \begin{tikzpicture}[x=0.075cm, y=0.30cm, font=\scriptsize]
+%         \fill[gray!40] (0,0) rectangle (20,2);
+%         \fill[gray!40] (0,0) -- (20,0) -- (20,-3) -- cycle;
+%         \fill[gray!40] (140,0) rectangle (150,2);
+%         \fill[gray!40] (140,0) -- (150,0) -- (140,-3) -- cycle;
+%         \draw[blue!80, line width=1.4pt] (0,0) -- (150,0);
+%         \draw[lime!70!green!80!black, line width=1.4pt] (0,2) -- (150,2);
+%         \draw[black, line width=1.1pt] (20,0) -- (20,4);
+%         \draw[black, line width=1.1pt] (60,0) -- (60,20);
+%         \draw[black, line width=1.1pt] (100,0) -- (100,4);
+%         \draw[black, line width=1.1pt] (120,0) -- (120,8);
+%         \draw[black, line width=1.1pt] (140,0) -- (140,4);
+%         \foreach \x in {25,30,35,40,45,50,55} {
+%             \draw[black!70, thin] (\x,2) -- (\x,{0.005*\x*\x+2});
+%         }
+%         \foreach \x in {65,70,75,80,85,90,95,105,110,115} {
+%             \draw[black!70, thin] (\x,2) -- (\x,{0.01*(\x-100)*(\x-100)+4});
+%         }
+%         \foreach \x in {125,130,135} {
+%             \draw[black!70, thin] (\x,2) -- (\x,{8-0.2*(\x-120)});
+%         }
+%         \draw[Maroon, thick] plot[domain=0:60, samples=60] (\x,{0.005*\x*\x+2});
+%         \draw[Maroon, thick] plot[domain=60:120, samples=60] (\x,{0.01*(\x-100)*(\x-100)+4});
+%         \draw[Maroon, thick] (120,8) -- (150,2);
+%         \draw[black, thin] (-5,0) -- (-5,20);
+%         \foreach \y in {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20} {
+%             \draw[black, thin] (-5,\y) -- ++(-2.5pt,0);
+%         }
+%         \foreach \y in {0,5,10,15,20} {
+%             \draw[black, thin] (-5,\y) -- ++(-4pt,0);
+%             \node[left] at ([xshift=-4pt]-5,\y) {\y};
+%         }
+%         \node[below, font=\footnotesize\bfseries\itshape] at (0,-0.6) {$A$};
+%         \node[below, font=\footnotesize\bfseries\itshape] at (20,-0.6) {$B$};
+%         \node[below, font=\footnotesize\bfseries\itshape] at (60,-0.6) {$C$};
+%         \node[below, font=\footnotesize\bfseries\itshape] at (100,-0.6) {$D$};
+%         \node[below, font=\footnotesize\bfseries\itshape] at (120,-0.6) {$E$};
+%         \node[below, font=\footnotesize\bfseries\itshape] at (140,-0.6) {$F$};
+%         \node[below, font=\footnotesize\bfseries\itshape] at (150,-0.6) {$G$};
+%         \node[left, font=\footnotesize\bfseries\itshape] at (0,2) {$K$};
+%         \node[above left, font=\footnotesize\bfseries\itshape] at (20,4) {$L$};
+%         \node[above right, font=\footnotesize\bfseries\itshape] at (60,20) {$M$};
+%         \node[above right, font=\footnotesize\bfseries\itshape] at (100,4) {$N$};
+%         \node[above left, font=\footnotesize\bfseries\itshape] at (120,8) {$O$};
+%         \node[above right, font=\footnotesize\bfseries\itshape] at (140,4) {$P$};
+%         \node[right, font=\footnotesize\bfseries\itshape] at (150,2) {$Q$};
+%         \node[right] at (21.5,3) {4 m};
+%         \node[right] at (61.5,3) {20 m};
+%         \node[right] at (101.5,3) {4 m};
+%         \node[right] at (121.5,4.5) {8 m};
+%         \node[right] at (141.5,3) {4m};
+%         \node at (10,-1.8) {20 m};
+%         \node at (40,-1.8) {40 m};
+%         \node at (80,-1.8) {40 m};
+%         \node at (110,-1.8) {20 m};
+%         \node at (130,-1.8) {20 m};
+%         \node at (145,-1.8) {10 m};
+%         \node[left] at (-0.5,1) {2m};
+%         \node[right] at (150.5,1) {2 m};
+%         \node[blue, font=\footnotesize\bfseries\itshape] at (60,-2.6) {Air};
+%     \end{tikzpicture}
+
+Pada satu sisi depan, jembatan berada 2 meter di atas permukaan air. Tinggi tiang gantung yang diukur dari atas permukaan air masing-masing $BL = 4$ m, $CM = 20$ m, $DN = 4$ m, $EO = 8$ m, dan $FP = 4$ m. Kawat penyangga $KLM$ dan $MNO$ berbentuk parabola, sedangkan $OPQ$ berbentuk garis. Jarak titik $K$ ke tiang $BL$ adalah 20 m dan jarak titik $Q$ ke tiang $FP$ adalah 10 m. Untuk menahan jembatan, disusun tali-tali yang menggantung dan diikat pada kawat penyangga $KLMNOPQ$ dan pinggir jembatan dengan jarak antar tali adalah 1 meter. Diasumsikan bahwa panjang tali yang digunakan adalah panjang tali dari kawat penyangga ke pinggir jembatan dan tegak lurus terhadap jembatan. Apabila harga tali per meter adalah Rp100.000, hitunglah biaya total tali yang diperlukan untuk kedua sisi jembatan tersebut.
+% Kunci: 198560000

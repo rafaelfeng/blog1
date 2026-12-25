@@ -1,0 +1,18 @@
+% === Soal 8 | Topik: kombinatorika | Sumber: OSN SMP 2011 | Tipe: fillinblank ===
+Bilangan 1 sampai 10 disusun pada segilima sehingga jumlah tiga bilangan pada setiap sisi adalah sama. Sebagai contoh, pada gambar di samping jumlah tiga bilangan tersebut adalah 16. Untuk semua susunan yang mungkin, tentukan nilai terbesar dan terkecil dari jumlah tiga bilangan tersebut.
+
+% \begin{tikzpicture}[scale=1.5]
+%         \draw[thick] (90:1.5) -- (18:1.5) -- (-54:1.5) -- (-126:1.5) -- (162:1.5) -- cycle;
+%         \node[above] at (90:1.5) {1};
+%         \node[above right] at (54:1.2) {8};
+%         \node[right] at (18:1.5) {7};
+%         \node[below right] at (-18:1.2) {6};
+%         \node[below right] at (-54:1.5) {3};
+%         \node[below] at (-90:1.2) {4};
+%         \node[below left] at (-126:1.5) {9};
+%         \node[below left] at (-162:1.2) {2};
+%         \node[left] at (162:1.5) {5};
+%         \node[above left] at (126:1.2) {10};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/288859b2ec0a6fb12df3f9f7a4a25433.png
+% Kunci: Nilai terbesar = 19, Nilai terkecil = 14

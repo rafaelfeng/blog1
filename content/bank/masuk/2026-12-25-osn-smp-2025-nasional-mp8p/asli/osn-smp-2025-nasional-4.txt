@@ -1,0 +1,29 @@
+% === Soal 4 | Topik: kombinatorika | Sumber: OSN SMP 2025 | Tipe: fillinblank ===
+Blok warna akan ditancapkan ke tiang yang sudah berisi keterangan warna, seperti yang terlihat pada gambar berikut.
+
+% \begin{tikzpicture}[scale=0.8]
+%         \draw (-0.6,-0.6) rectangle (11.4,3.2);
+%         \foreach \i/\nama in {0/Merah,2/Kuning,4/Hijau,6/Biru,8/Putih,10/Ungu}{
+%             \draw[fill=yellow!55] (\i-0.09,0) rectangle (\i+0.09,2.8);
+%             \node[font=\small\bfseries] at (\i,-0.3) {\nama};
+%         }
+%     \end{tikzpicture}
+
+Susunan dikatakan baik jika untuk setiap tiang, ada setidaknya satu blok yang sudah ditancapkan. Berikut adalah contoh susunan baik.
+
+% \begin{tikzpicture}[scale=0.8]
+%         \draw (-0.75,-0.6) rectangle (11.4,3.2);
+%         \foreach \i/\nama/\warna/\k in {0/Merah/red/2,2/Kuning/orange!40/1,4/Hijau/green!60/1,
+%                                      6/Biru/cyan!70/2,8/Putih/white/2,10/Ungu/violet!60/1}{
+%             \foreach \j in {1,...,\k} \draw[fill=\warna] (\i-0.68,{(\j-1)*0.3}) rectangle (\i+0.68,{\j*0.3});
+%             \draw[fill=yellow!55] (\i-0.09,\k*0.3) rectangle (\i+0.09,2.8);
+%             \node[font=\small\bfseries] at (\i,-0.3) {\nama};
+%         }
+%     \end{tikzpicture}
+
+Blok warna dibeli dalam kemasan. Setiap kemasan berisi setidaknya satu blok dan tidak memuat blok berwarna sama.
+
+Jika Alma akan membeli sekaligus dua kemasan, tentukan banyaknya kombinasi pembelian yang dapat menghasilkan susunan baik.
+% images: /uploads/diagrams/37825ec2891ca2dca6e8d12279962014.png
+% images: /uploads/diagrams/9a78f616c5d06aadedc85a28b2779f9c.png
+% Kunci: 364

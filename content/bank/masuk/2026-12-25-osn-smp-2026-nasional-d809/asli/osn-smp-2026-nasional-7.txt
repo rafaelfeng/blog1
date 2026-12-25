@@ -1,0 +1,7 @@
+% === Soal 7 | Topik: teori-bilangan | Sumber: OSN SMP 2026 | Tipe: fillinblank ===
+Suatu bilangan bulat positif $K$ dengan $K>3$ disebut bilangan Biku jika terdapat suatu bilangan bulat positif $N$ dengan $N<K$ sedemikian sehingga:
+$$KPK(1,2,3,\dots,N-1,N+2,N+3,\dots,K-1,K)$$
+bukan merupakan kelipatan dari $N$ dan $N+1$. Sebagai contoh, $K=7$ adalah bilangan Biku karena untuk $N=4$:
+$$KPK(1,2,3,6,7)=42$$
+Di mana 42 bukan merupakan kelipatan dari 4 dan 5. Tentukan banyaknya bilangan Biku yang memenuhi $K<2026$.
+% Kunci: 439

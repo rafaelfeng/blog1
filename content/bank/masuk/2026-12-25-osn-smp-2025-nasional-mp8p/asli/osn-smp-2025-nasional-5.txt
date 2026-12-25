@@ -1,0 +1,18 @@
+% === Soal 5 | Topik: kombinatorika | Sumber: OSN SMP 2025 | Tipe: fillinblank ===
+Diberikan susunan 25 lampu berbentuk persegi di suatu dinding dengan jarak antar lampu terdekat baik secara tegak ataupun mendatar adalah satu satuan, seperti terlihat pada gambar berikut.
+
+% \begin{tikzpicture}[scale=0.8]
+%         \draw[<->, thick] (-0.8,-0.4) -- (-0.8,4.4) node[pos=1, left] {tegak};
+%         \draw[<->, thick] (-0.8,-1) -- (4.6,-1) node[midway, above] {mendatar};
+%         \foreach \x in {0,1,2,3,4} {
+%             \foreach \y in {0,1,2,3,4} {
+%                 \filldraw[fill=yellow, draw=black] (\x,\y) circle (0.15);
+%             }
+%         }
+%     \end{tikzpicture}
+
+Setiap sekali menekan tombol, akan menyala secara acak tiga lampu yang jika dihubungkan membentuk suatu segitiga dengan luas $p$ satuan luas. Tentukan peluang salah satu sisinya adalah mendatar atau tegak dan $p$ merupakan suatu faktor prima dari 2025.
+
+\subsubsection*{Hari Kedua}
+% images: /uploads/diagrams/c86dc394f64836aea9df720a62fbfe22.png
+% Kunci: \frac{16}{179}

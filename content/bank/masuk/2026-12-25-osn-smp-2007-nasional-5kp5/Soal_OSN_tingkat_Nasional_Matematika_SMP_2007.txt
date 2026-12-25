@@ -1,0 +1,101 @@
+% Judul  : Soal OSN tingkat Nasional Matematika SMP 2007
+% Bundle : SMP / OSN SMP
+% Set ID : soal-osn-tingkat-nasional-matematika-smp-lckfv3
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SMP.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Sumber: OSN SMP 2007 | Tipe: fillinblank ===
+Satu set kartu memuat 100 kartu yang masing-masing ditulisi bilangan dari 1 sampai dengan 100. Pada setiap dua sisi kartu ditulis bilangan yang sama, sisi pertama berwarna merah dan sisi yang lain berwarna hijau. Pertama-tama Leny menyusun semua kartu dengan tulisan merah menghadap ke atas. Kemudian Leny melakukan tiga langkah berikut ini:
+I. Membalik semua kartu yang nomornya habis dibagi 2
+II. Membalik lagi semua kartu yang nomornya habis dibagi 3
+III. Membalik lagi semua kartu yang nomornya habis dibagi 5, namun tidak membalik semua kartu yang nomornya habis dibagi 5 dan 2.
+Tentukan banyak kartu Leny sekarang yang bernomor berwarna merah dan menghadap ke atas!
+% Kunci: 45
+
+% === Soal 2 | Topik: geometri | Sumber: OSN SMP 2007 | Tipe: fillinblank ===
+Hitunglah luas daerah dari tiga daerah setengah lingkaran yang beririsan seperti tampak pada gambar berikut.
+
+% \begin{tikzpicture}[scale=1.1]
+%         \fill[gray!70] (-2,0) arc (180:0:2) -- cycle;
+%         \fill[gray!70] (-1.109,1.664) arc (180:0:1.109) -- cycle;
+%         \fill[gray!70] (-0.676,2.543) arc (180:0:0.676) -- cycle;
+%         \draw[thick] (-2,0) arc (180:0:2) -- cycle;
+%         \draw[thick] (-1.109,1.664) arc (180:0:1.109) -- cycle;
+%         \draw[thick] (-0.676,2.543) arc (180:0:0.676) -- cycle;
+%         \node[below] at (0,-0.05) {4 cm};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/f22e7f6ef1e60dbabaacd26d4b3deed9.png
+% Kunci: 2\pi cm^2
+
+% === Soal 3 | Topik: aljabar | Sumber: OSN SMP 2007 | Tipe: fillinblank ===
+Diketahui bahwa $x+\frac{1}{x}=7$ . Tentukan nilai A agar $\frac{Ax^{2}}{x^{4}+x^{2}+1}=\frac{5}{6}$
+% Kunci: 40
+
+% === Soal 4 | Topik: kombinatorika | Sumber: OSN SMP 2007 | Tipe: fillinblank ===
+Ada 13 kado berbeda yang akan dibagikan semuanya kepada Ami, Ima, Mai, dan Mia. Jika Ami mendapat paling sedikit 4 kado, Ima dan Mai masing-masing mendapat paling sedikit 3 kado, dan Mia mendapat paling sedikit 2 kado, ada berapa banyak susunan kado yang mungkin diperoleh?
+% Kunci: 3.723.720
+
+% === Soal 5 | Topik: teori-bilangan | Sumber: OSN SMP 2007 | Tipe: fillinblank ===
+Suatu bilangan asli disebut bilangan kuaprim jika memenuhi keempat syarat berikut.
+i. Tidak memuat angka nol.
+ii. Angka-angka penyusun bilangan itu berbeda.
+iii. Satu angka pertama dan satu angka terakhir merupakan bilangan prima atau bilangan kuadrat.
+iv. Setiap pasang angka berurutan membentuk bilangan prima atau bilangan kuadrat.
+Sebagai contoh, kita periksa bilangan 971643.
+(i) 971643 tidak memuat angka nol.
+(ii) Angka-angka penyusun 971643 berbeda.
+(iii) Satu angka pertama dan satu angka terakhir dari 971643, yaitu 9 dan 3 merupakan bilangan prima atau bilangan kuadrat.
+(iv) Setiap pasang angka berurutan, yaitu 97, 71, 16, 64, dan 43 membentuk bilangan prima atau bilangan kuadrat.
+Jadi 971643 merupakan bilangan kuaprim.
+Carilah bilangan kuaprim 6-angka paling besar.
+Carilah bilangan kuaprim 6-angka paling kecil.
+Angka berapa yang tidak pernah termuat dalam sebarang bilangan kuaprim? Jelaskan.
+
+\subsubsection*{Hari Kedua}
+% Kunci: 973641, 136479, 8
+
+% === Soal 6 | Topik: geometri | Sumber: OSN SMP 2007 | Tipe: fillinblank ===
+Empat bangun berbentuk layang-layang seperti gambar berikut ( $a>b$, a dan b bilangan asli kurang dari 10) ditata sedemikian rupa sehingga membentuk persegi dengan lubang berbentuk persegi pula di tengah-tengahnya. Lubang berbentuk persegi di tengah-tengah tersebut memiliki keliling 16 satuan panjang. Berapakah keliling yang mungkin diperoleh dari persegi terluar yang terbentuk jika diketahui pula bahwa a dan b adalah bilangan-bilangan yang relatif prima.
+
+% \begin{tikzpicture}[scale=0.8]
+%         \coordinate (P) at (0,0);
+%         \coordinate (Q) at (2,0);
+%         \coordinate (R) at (2.769,-1.846);
+%         \coordinate (S) at (0,-3);
+%         \draw[very thick] (P) -- (Q) -- (R) -- (S) -- cycle;
+%         \node[above] at (1,0) {$b$};
+%         \node[above right] at (2.4,-0.9) {$b$};
+%         \node[below right] at (1.4,-2.45) {$a$};
+%         \node[left] at (0,-1.5) {$a$};
+%         \draw[thick] (0,-0.25) -- (0.25,-0.25) -- (0.25,0);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/1ff5a41d88b248d07519b2b1ce48cffa.png
+% Kunci: 24, 40, atau 56
+
+% === Soal 7 | Topik: aljabar | Sumber: OSN SMP 2007 | Tipe: fillinblank ===
+Jika $a=3^{p}$, $b=3^{q},$ $c=3^{r}.$ dan $d=3^{s}$ dan jika p, q, r, dan s adalah bilangan asli, berapakah nilai terkecil dari $p\cdot q\cdot r\cdot s$ yang memenuhi $a^{2}+b^{3}+c^{5}=d^{7}$
+% Kunci: 315900
+
+% === Soal 8 | Topik: kombinatorika | Sumber: OSN SMP 2007 | Tipe: fillinblank ===
+Ucok bermaksud menyusun suatu kode kunci (password) yang terdiri atas 8 angka dan memenuhi ketentuan berikut:
+i. Angka yang dipakai adalah 1, 2, 3, 4, 5, 6, 7, 8, dan 9.
+ii. Angka pertama yang dipakai adalah minimal 1, angka kedua minimal 2, angka ketiga-minimal 3, dan seterusnya.
+iii. Angka yang sama bisa digunakan beberapa kali.
+a) Berapa banyak password berbeda yang mungkin disusun Ucok?
+b) Berapa banyak password berbeda yang mungkin disusun Ucok, jika ketentuan (iii) diganti dengan: tidak boleh ada angka yang digunakan lebih dari satu kali.
+% Kunci: a) 362880, b) 256
+
+% === Soal 9 | Topik: aljabar | Sumber: OSN SMP 2007 | Tipe: fillinblank ===
+Untuk sebarang bilangan bulat a, b, dan c berlaku:
+$a\times(b+c)=(a\times b)+(a\times c)$.
+a) Cari contoh yang menunjukkan bahwa:
+$a+(b\times c)\ne(a+b)\times(a+c).$
+b) Kapan berlaku:
+$a+(b\times c)=(a+b)\times(a+c)?$
+Jelaskan jawaban Anda.
+% Kunci: a) 1+(2\times3) \neq (1+2)\times(1+3), b) Berlaku jika a=0 atau a+b+c=1
+
+% === Soal 10 | Topik: kombinatorika | Sumber: OSN SMP 2007 | Tipe: fillinblank ===
+Hasil survey terhadap N orang dengan pertanyaan apakah mereka memelihara anjing, burung, atau kucing dirumah adalah sebagai berikut: 50 orang memelihara burung, 61 orang tidak memelihara anjing, 13 orang tidak memelihara kucing, dan paling sedikit ada 74 orang yang memelihara paling sedikit dua jenis binatang di rumah. Berapakah nilai maksimum dan minimum dari nilai N yang mungkin?
+% Kunci: Minimum = 98, Maksimum = 111

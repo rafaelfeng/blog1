@@ -1,0 +1,134 @@
+% Judul  : Soal OSN tingkat Nasional Matematika SMP 2016
+% Bundle : SMP / OSN SMP
+% Set ID : soal-osn-tingkat-nasional-matematika-smp-yl4ghm
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SMP.
+% Item   : 10
+%====================================================================
+
+% === Soal 1 | Topik: aljabar | Sumber: OSN SMP 2016 | Tipe: fillinblank ===
+Tentukan semua bilangan real yang memenuhi persamaan
+$(1+x^{2}+x^{4}+....+x^{2014})(x^{2016}+1)=2016x^{2015}$ .
+% Kunci: 1
+
+% === Soal 2 | Topik: teori-bilangan | Sumber: OSN SMP 2016 | Tipe: fillinblank ===
+Misalkan A adalah suatu bilangan bulat dan
+$A=2+20+201+2016+20162+...+20162016...2016$
+(40 angka)
+Tentukan tujuh angka terakhir dari A berurutan mulai dari angka jutaan sampai dengan satuan.
+% Kunci: 2.402.230
+
+% === Soal 3 | Topik: geometri | Sumber: OSN SMP 2016 | Tipe: fillinblank ===
+Pada segitiga ABC, Titik P dan Q berada pada sisi BC sehingga panjang BP sama dengan CQ, $\angle BAP=\angle CAQ$ dan $\angle APB$ lancip. Apakah segitiga ABC sama kaki? Tulis alasan Anda.
+% Kunci: Iya (segitiga ABC sama kaki)
+
+% === Soal 4 | Topik: kombinatorika | Sumber: OSN SMP 2016 | Tipe: fillinblank ===
+Ayu akan membuat koper tetapi dia lupa kuncinya. Kode koper tersebut terdiri dari Sembilan angka yakni empat angka 0 (nol) dan lima angka 1. Ayu ingat bahwa tidak ada empat angka sama yang berurutan. Berapa banyak kode yang mungkin harus dicoba sehingga dipastikan koper tersebut terbuka?
+% Kunci: 99
+
+% === Soal 5 | Topik: lainnya | Sumber: OSN SMP 2016 | Tipe: fillinblank ===
+Fulan memelihara 100 kalkun dengan bobot kalkun ke- i adalah $X_{i}$ untuk $i\in\{1,2,3,\ldots,100\}$. Bobot kalkun ke-i dalam gram diasumsikan mengikuti fungsi $x_{i}(t)=S_{i}t+200-i$ dengan t menyatakan waktu dalam satuan hari dan $S_{i}$ merupakan suku ke-i suatu barisan aritmatika dengan suku pertama adalah bilangan positif a dengan beda $b=\frac{1}{5}$. Diketahui rata-rata data bobot seratus kalkun tersebut pada saat $t=a$ adalah 150,5 gram. Hitunglah median data bobot kalkun tersebut pada saat $t=20$ hari.
+
+\subsubsection*{Hari Kedua}
+% Kunci: 349,5
+
+% === Soal 6 | Topik: aljabar | Sumber: OSN SMP 2016 | Tipe: fillinblank ===
+Diketahui untuk $f(x)=\frac{1+x}{1-x},$ $x\ne1.$ Didefinisikan $p\nabla q=\frac{p+q}{1+pq}$ untuk semua bilangan rasional positif $p$ dan $q$. Perhatikan barisan $a_{1},a_{2},a_{3},....$ dengan
+$a_{1}=2\nabla3$
+$a_{n}=a_{n-1}\nabla(n+2),$ untuk $n\ge2$
+Tentukan $f(a_{223})$ dan $a_{223}.$
+% Kunci: f(a_{223})=25425 \text{ dan } a_{223}=\frac{12712}{12713}
+
+% === Soal 7 | Topik: teori-bilangan | Sumber: OSN SMP 2016 | Tipe: fillinblank ===
+Diketahui $a$ dan $b$ adalah bilangan bulat positif dengan $a>b>2$. Apakah $\frac{2^{a}+1}{2^{b}-1}$ merupakan bilangan bulat? Tulis alasan Anda.
+% Kunci: Bukan merupakan bilangan bulat
+
+% === Soal 8 | Topik: geometri | Sumber: OSN SMP 2016 | Tipe: fillinblank ===
+Diberikan kubus ABCD.EFGH dengan panjang rusuk 1 dm. Terdapat persegi PQRS pada bidang diagonal ABGH dengan titik P pada HG dan Q pada AH seperti ditunjukkan pada gambar di bawah. Titik T adalah titik pusat persegi PQRS. Garis HT diperpanjang sehingga memotong garis diagonal BG di N. Titik M adalah proyeksi N terhadapat BC. Tentukan volume prisma terpancung DCM.HGN.
+
+% \begin{tikzpicture}[scale=1.1, line join=round, line cap=round]
+%     \coordinate (A) at (0.000,0.000);
+%     \coordinate (B) at (2.600,0.000);
+%     \coordinate (C) at (3.600,0.800);
+%     \coordinate (D) at (1.000,0.800);
+%     \coordinate (E) at (0.000,2.600);
+%     \coordinate (F) at (2.600,2.600);
+%     \coordinate (G) at (3.600,3.400);
+%     \coordinate (H) at (1.000,3.400);
+%     \coordinate (P) at (2.040,3.400);
+%     \coordinate (Q) at (0.742,2.524);
+%     \coordinate (R) at (1.407,1.563);
+%     \coordinate (S) at (2.704,2.438);
+%     \coordinate (T) at (1.723,2.481);
+%     \coordinate (N) at (2.893,0.996);
+%     \coordinate (M) at (2.893,0.234);
+%     \draw[dashed] (A) -- (D) -- (C);
+%     \draw[dashed] (D) -- (H);
+%     \draw[dashed] (A) -- (H);
+%     \draw (A) -- (B) -- (C) -- (G) -- (H) -- (E) -- cycle;
+%     \draw (E) -- (F) -- (G);
+%     \draw (B) -- (F);
+%     \draw (B) -- (G);
+%     \draw[thick] (P) -- (Q) -- (R) -- (S) -- cycle;
+%     \draw[dotted] (H) -- (N);
+%     \draw (N) -- (M);
+%     \foreach \p in {T,N,M} \fill (\p) circle (1.2pt);
+%     \node[above] at (P) {$P$};
+%     \node[left] at (Q) {$Q$};
+%     \node[below] at (R) {$R$};
+%     \node[right] at (S) {$S$};
+%     \node[below] at (T) {$T$};
+%     \node[right] at (N) {$N$};
+%     \node[below right] at (M) {$M$};
+%     \node[below left] at (A) {$A$};
+%     \node[below] at (B) {$B$};
+%     \node[right] at (C) {$C$};
+%     \node[left] at (D) {$D$};
+%     \node[left] at (E) {$E$};
+%     \node[below left] at (F) {$F$};
+%     \node[above right] at (G) {$G$};
+%     \node[above left] at (H) {$H$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/3536773775220f0047fd2bac7c67922e.png
+% Kunci: \frac{1}{12}(3\sqrt{2}-1) \text{ dm}^{3}
+
+% === Soal 9 | Topik: kombinatorika | Sumber: OSN SMP 2016 | Tipe: fillinblank ===
+Sembilan pasang suami istri ingin berfoto dalam posisi tiga baris dengan latar belakang Jembatan Ampera Palembang. Terdapat 4 orang di baris depan, 6 orang di baris tengah, dan 8 orang di baris belakang. Mereka sepakat bahwa setiap pasang suami istri harus dalam baris yang sama, serta setiap dua orang yang bersebelahan haruslah pasangan suami istri atau berjenis kelamin sama. Tentukan banyak susunan posisi berbeda yang mungkin dilakukan.
+% Kunci: 120960
+
+% === Soal 10 | Topik: kombinatorika | Sumber: OSN SMP 2016 | Tipe: fillinblank ===
+Suatu hotel menyediakan empat jenis kamar dengan kapasitas, tarif, dan banyak kamar seperti disajikan pada tabel berikut.
+\begin{table}[H]
+    
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        Jenis Kamar & Kapasitas/Kamar & Tarif/hari (Rp) & Banyak Kamar \\
+        \hline
+        A & 1 orang & 250.000 & 3 \\
+        B & 2 orang & 400.000 & 3 \\
+        C & 3 orang & 550.000 & 4 \\
+        D & 4 orang & 700.000 & 2 \\
+        \hline
+    \end{tabular}
+\end{table}
+Satu rombongan yang terdiri dari empat keluarga ingin menginap semalam di hotel tersebut. Masing-masing keluarga terdiri dari suami-istri dan anak-anak mereka yang belum menikah. Banyak anggota keluarga menurut jenis kelamin disajikan pada tabel berikut.
+\begin{table}[H]
+    
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        Keluarga & Laki-laki & Perempuan & Total \\
+        \hline
+        I & 6 & 2 & 8 \\
+        II & 2 & 3 & 5 \\
+        III & 3 & 3 & 6 \\
+        IV & 3 & 1 & 4 \\
+        \hline
+    \end{tabular}
+\end{table}
+Ketua rombongan memberlakukan ketentuan sebagai berikut.
+(i) Setiap pasang suami-istri harus sekamar dan tidak boleh sekamar dengan pasangan suami-istri lainnya.
+(ii) Laki-laki dan perempuan tidak boleh sekamar kecuali mereka berasal dari satu keluarga.
+(iii) Paling sedikit ada satu kamar yang ditempati oleh semua perwakilan keluarga ("kamar perwakilan")
+(iv) Setiap keluarga menempati paling banyak 3 jenis kamar.
+(v) Tidak ada kamar yang ditempati oleh lebih dari satu keluarga kecuali kamar perwakilan.
+Anda diminta mengatur kamar untuk rombongan tersebut agar total biaya penginapan semurah mungkin. Berikan dua alternatif kemungkinan pengaturan kamar untuk setiap keluarga dan tentukan total biayanya.
+% Kunci: Rp4.250.000,00
