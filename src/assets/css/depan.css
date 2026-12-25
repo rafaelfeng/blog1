@@ -6,6 +6,7 @@
 .ld-hero { position: relative; }
 .ld-hero-inner { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 64px; align-items: center; padding-top: 64px; padding-bottom: 56px; }
 .ld-hero h1 { font-weight: 800; font-size: clamp(2.5rem, 5.1vw, 4.2rem); line-height: 1.04; letter-spacing: -.045em; margin: 0 0 20px; text-wrap: balance; }
+.ld-hero h1.ld-klaim { font-size: clamp(2.2rem, 4.3vw, 3.4rem); line-height: 1.1; }
 .ld-lead { font-size: 1.12rem; line-height: 1.6; max-width: 33em; margin: 0 0 28px; color: var(--ink-2); }
 .ld-search { display: flex; max-width: 540px; padding: 6px; border: 2px solid var(--biru); border-radius: 18px; background: #fff; box-shadow: 0 18px 40px -26px rgba(35, 64, 214, .7); transition: box-shadow .2s; }
 .ld-search:focus-within { box-shadow: 0 0 0 5px rgba(35, 64, 214, .16); }
@@ -200,7 +201,8 @@
 .ld-grafik .u, .ld-grafik .h { fill: var(--ink); }
 .ld-grafik .h { font: 400 20px "TeX Merek", serif; }
 .ld-grafik .g { stroke: var(--biru); stroke-width: 7; }
-.ld-grafik .f { stroke: var(--kuning); stroke-width: 7; }
+.ld-grafik .f { stroke: var(--kuning); stroke-width: 4; stroke-linecap: round; }
+.ld-grafik .t { fill: var(--kuning); }
 .ld-filosofi h2 { font-weight: 800; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.12; letter-spacing: -.04em; margin: 0; text-wrap: balance; }
 .ld-filosofi p { max-width: 42em; margin: 12px 0 0; color: var(--ink-2); }
 .ld-buku { margin-top: 84px; background: var(--biru-muda); }

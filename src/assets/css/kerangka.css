@@ -15,8 +15,9 @@ html:not([data-level~="alat"]) .u-alat, html[data-level~="alat"] .u-tanpa-alat {
 .brand:hover { color: var(--ink); }
 .brand-logo { display: block; flex: none; width: 40px; height: 40px; }
 /* the rising curve is drawn again, from the lower left: the next step */
-@media (prefers-reduced-motion: no-preference) { .brand:hover .brand-logo .lg-naik { stroke-dasharray: 1; animation: lg-naik .5s var(--ease); } }
+@media (prefers-reduced-motion: no-preference) { .brand:hover .brand-logo .lg-naik { stroke-dasharray: 1; animation: lg-naik .5s var(--ease); } .brand:hover .brand-logo .lg-titik { animation: lg-titik .5s var(--ease); } }
 @keyframes lg-naik { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes lg-titik { 0%, 60% { opacity: 0; } to { opacity: 1; } }
 /* the x of the name in the math letters of TeX: x y f g O of KaTeX_Math-BoldItalic (MIT), in here so that the name never jumps */
 @font-face { font-family: "TeX Merek"; src: url(data:font/woff2;base64,d09GMgABAAAAAAVwAAsAAAAACfgAAAUjAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAARBEICohohxgBNgIkAxgLDgAEIAWGZAcgG1kICB6D4248wk2WWDdv0m87Hvq/b3fm7xXuFloJ7aABbdQJJIKAA0wwez/PpvY+dWgdAk2piDpsTqZ3TM3J6Ilr/thvYgmuQ+JexNQ2f19EWl0rO7im/oEvbDbyiU+w7yNXaZUUTe0pkliJRcOJDxxGA8Ct4TXr2HB4bpSphV0GHZDXSQbuk8QP/AODSTM8t90lN8HIkV/ZacK8pxrmIPSFnGL7AawFgQQqYCoM7e+L8BPQ04cBGyy/aOoAwyt59GTZXJZBGPyIwiiT9D0twAToQDwA4gsAagASWn8TNKPKIqnGsnrhNeJpuVSWCZW6eAtwRVKRVMm/xgUp6nmRBJyaUOXKpXLptmIujCL22W4q3STLCBcUaxG/iV5HryMImi+V5VRCRZ25Atx1XDiIeM91SFAI5G5GZFl2MwmxF3CMiOMgFkmslHc5SMSFp4i/RagOEEp4K7kMrXNWha9pg/Q6ep/dAZy0CLHs8TQJwMesLeFaANa7UdvNsYes1m3bhgTyfAl34fhmeptsqziKC27ni8Tt67e38rggeYmkqFV3RfOlwhFPX9vY/DfITDnmSvN78XL7aVaUyPXAEarIS7ZXElWUYPI4NypiLCVrtaYCd9iJXLPHkHPNap1Mb7o9x7bSTcZixOO7r7OiiLPitpJYl6cGjpXsOJGB99w3ud+hj6GlzJHHpbTTMVwAPul28Z//nOy7CYnk7lLTpRsWchY6hksLe6ILrzaOjrzRZFHRZJ1IpwQfXFXckXDyr21eYZpfjbvFVbsBu7H47OyytJS3C8M9OWUWkdkO/4XObB+BfRJn1lpjd95qE4qKst9N6EyZY/H+sTFIz7zGKC437yxhnTfyjp3DR/aW3zB2S1qQTh4enzGRY6CVXwjhm5owPVeUmYoBdbE5ftVmZpHDJt7C9x83h48cmG/hk+KGklzSwbRp+eI2ff/4sOokDJmZwmFFP1To0I32i+0XXr1ix6a4D49pva90+MDR8j2lqzsXFRiYMIQ9O4zQ6Rs1Xay3deTR0f1uu9cHtwc6fa5Pp1GaWQOSZ6dAr8Qw/ehEf5Kyb9THIpm8EvcdDn3mGzb4517hla4vnZhvGMt/iv21Jk0N843fcgl8ygaYgFWutOq/Z4ze6m9MiCv8e2xnZBmV5Wnkese5yKIO4AqnkeJ2iLdZZTEJjE+bH3/QUVuXMLo5dzq32VQX6WN0v+j0LswgThgEJAe4mXzhP5OG6WMJIQ6fx15D6S4oN4D6kzRqXBVe3lT883+55lcrSYfrjsy3tP33J5WK/A3xGSaTKD5BAwABBPjgR6prTaJ+0zfR+hKAf2ZO3P6A5qviVt/C1AB/f4gA5jSNm/d6JIjwGwDI4pXW31CpkqGeYTBKewjkEzwzBxKCaXQVaAHEBgtnxWNdimoDAG8Ak9oom+DvncaCKl1IpNL4DDwWxwJSSGmgoqSkLV9hOc0GMzQTgkpFXM1MQCO5i+aAdTpeQZRBWVaDVnSLg+gwXk5Eocl8pT3K1To8d4+7+ocUyJCFI0CeApWBNZC+Uj1mRgxuwqpWAeZq9yhenxtcrod06nTQMCdYpJSiynmAKEgbYAu3rJcfe1fTvRcnrsjQzzPheE2BQXcAg4HAqIRHPh5jcqKdUpQKCrApGiV/bQccaZBahuYdEuSoR+428aFRUFZY6xQ25r8OkAPxJIggVdUPQyGze+xsilo6om/JadFSLK7cJvLtoVa5TQUVnPTUi190tLCDSmELbWW+AAAA) format("woff2"); }
 .merek-x { margin: 0 -.05em 0 .01em; font: 400 1.18em/0 "TeX Merek", "KaTeX_Math", serif; letter-spacing: 0; color: var(--biru); }
@@ -137,7 +138,8 @@ html:not([data-level~="alat"]) .u-alat, html[data-level~="alat"] .u-tanpa-alat {
 .footer .brand, .footer .brand:hover { color: #fff; text-decoration: none; }
 .footer .merek-x { color: var(--kuning); }
 .footer .brand-text small { color: #B9C5EC; }
-.footer-slogan { margin: 18px 0 0; max-width: 26em; line-height: 1.6; }
+.footer-slogan { margin: 12px 0 0; max-width: 26em; line-height: 1.6; }
+.footer-klaim { margin: 18px 0 0; max-width: 22em; color: #fff; font-weight: 700; line-height: 1.45; text-wrap: balance; }
 .footer-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 28px 24px; }
 .footer-cols h2 { font-size: .95rem; font-weight: 700; color: #fff; margin: 0 0 10px; }
 .footer-cols ul { list-style: none; margin: 0; padding: 0; }
