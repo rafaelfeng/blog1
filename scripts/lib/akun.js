@@ -57,7 +57,7 @@ async function watermarkId(u) {
 // keys = { k3, buku: { <slug>: { k1, k2 } } }, each key a Uint8Array.
 // kelasBuku = { <slug>: 1 or 2 }: the books of this account and their class
 async function payloadFor(kelasBuku, keys, who) {
-  const p = { v: 2, kelas: Math.min(...Object.values(kelasBuku)), ...who, id: await watermarkId(who.u), buku: {} };
+  const p = { v: 2, kelas: Object.keys(kelasBuku).length ? Math.min(...Object.values(kelasBuku)) : 0, ...who, id: await watermarkId(who.u), buku: {} };
   for (const [slug, kelas] of Object.entries(kelasBuku)) {
     const k = keys.buku[slug];
     p.buku[slug] = { kelas, k2: b64(k.k2), ...(kelas === 1 ? { k1: b64(k.k1) } : {}) };

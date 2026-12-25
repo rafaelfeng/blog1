@@ -626,6 +626,7 @@ async function main() {
   const induk = site.server && kunci ? kunci.induk : randomUUID();
   const books = await loadBooks({ k1: ck, k2, induk }, site);
   bot = { ...Bot.config(site), books };
+  if (!books.length) site.kelas.aktif = false; // nothing to sell: no links to beli.html
   const bank = await loadBank(k3);
   site.hasBank = !!(bank && bank.published.length);
   if (bank) {
@@ -710,7 +711,7 @@ async function main() {
   {
     const gh = site.github || {};
     const bk = books.find((b) => b.dir === gh.book) || books.find((b) => b.source) || {};
-    const cfg = { repo: gh.repo || '', branch: gh.branch || 'main', contentDir: 'content', book: bk.dir || gh.book || '', source: bk.source || 'buku', site: '../' };
+    const cfg = { repo: gh.repo || '', branch: gh.branch || 'main', contentDir: 'content', book: bk.dir || '', source: bk.source || 'buku', site: '../' };
     fs.writeFileSync(path.join(DIST, 'editor', 'config.json'), JSON.stringify(cfg, null, 2));
   }
   write('editor/index.html', fs.readFileSync(path.join(SRC, 'editor', 'index.html'), 'utf8'));
@@ -772,7 +773,7 @@ async function main() {
   if (site.kursus && site.server) { write('bayar.html', bayarTpl.bayarPage({ site })); write('kelola-bayar.html', bayarTpl.kelolaBayarPage({ site })); }
   if (site.kursus && site.server) write('jadi-pengajar.html', lamaranTpl.lamaranPage({ site }));
   for (const book of books) write(kelasLib.urlBuku(site, book.slug), tpl.bookFeaturePage({ site, book }));
-  if (books.length !== 1) write('buku.html', tpl.bookListPage({ site, books }));
+  if (books.length > 1) write('buku.html', tpl.bookListPage({ site, books }));
   for (const book of books) {
     write(`${book.slug}/index.html`, tpl.bookPage({ site, book }));
     write(`${book.slug}/sumber.html`, tpl.sourcePage({ site, book }));

@@ -1,8 +1,7 @@
 name: Build and deploy
 
 # Runs on every push to master, including every save from the web editor: builds the
-# site (about a minute) and publishes it to GitHub Pages. It never compiles the book:
-# book.yml does that when content/osn-sma/buku/ changes, then starts this workflow again.
+# site (about a minute) and publishes it to GitHub Pages.
 on:
   push:
     branches: [master]
@@ -22,21 +21,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # The book PDFs are built by their own workflow (book.yml), only when the book itself
-  # changes. Here they are taken from the cache: the newest ones, even while a new book
-  # is still compiling, so saving or publishing problems never waits for LuaLaTeX.
   site:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Book PDFs (latest built)
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            content/osn-sma/buku/buku-guru.pdf
-            content/osn-sma/buku/buku-siswa.pdf
-          key: book-pdf-${{ hashFiles('content/osn-sma/buku/**') }}
-          restore-keys: book-pdf-
       # TikZ pictures compiled by earlier deploys (on top of the ones committed in
       # tikz-cache/), so a picture is compiled once, not on every deploy
       - name: TikZ pictures from earlier deploys

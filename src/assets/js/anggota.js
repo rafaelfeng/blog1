@@ -293,7 +293,7 @@
         kelas.value = p.kelas || '';
         sampai.value = p.sampai ? new Date(p.sampai).toLocaleDateString('sv') : '';
       };
-      pilihBuku.value = Object.keys(x.punya)[0] || buku[0].slug;
+      pilihBuku.value = Object.keys(x.punya)[0] || (buku[0] || {}).slug || '';
       pilihBuku.hidden = buku.length < 2;
       pilihBuku.addEventListener('change', tampilBuku);
       tampilBuku();

@@ -56,22 +56,23 @@ const gratisKata = (n) => (n === 1 ? 'Minggu pertama' : `${n} minggu pertama`);
 const tangga = (r, href = '') => `<ol class="lk-tangga" data-tangga="${e(r.id)}" style="--n:${r.minggu.length}">${r.minggu.map((m, i) => `<li style="--i:${i + 1}"${m.buka ? '' : ' class="is-kunci"'}><a href="${href}sesi.html#${e(r.id)}-${i + 1}" title="Minggu ${i + 1}: ${e(m.judul)}"><span class="sr-only">Minggu ${i + 1}: ${e(m.judul)}</span><i></i></a></li>`).join('')}</ol>`;
 
 // What opens the premium weeks, with the button for each way. Only the ways of site.yml `langkah.untuk`.
+const adaBuku = (site) => site.langkah.untuk.includes('buku') && site.kelas && site.kelas.aktif;
 function caraBuka(site, rel) {
-  const kelas = site.langkah.untuk.includes('kelas') && site.kursus, buku = site.langkah.untuk.includes('buku') && site.kelas && site.kelas.aktif;
+  const kelas = site.langkah.untuk.includes('kelas') && site.kursus, buku = adaBuku(site);
   const kata = [kelas && 'murid kelas', buku && 'pemilik buku'].filter(Boolean).join(' dan ');
   const tombol = [
     kelas && `<a class="btn u-tamu" href="${rel}${urlKelas(site)}">Lihat isi kelasnya</a><a class="btn u-masuk" href="${rel}kursus/index.html">Lihat kelas</a>`,
     buku && `<a class="btn${kelas ? ' btn-ghost' : ''}" href="${rel}beli.html">Lihat keanggotaan buku</a>`,
   ].filter(Boolean).join('');
-  return { kata, tombol };
+  return { kata, tombol, kelas, buku };
 }
 // The offer; langkah.js hides it for who has access ([data-lk-belum]) and shows [data-lk-punya] instead.
 function penawaran(site, rel) {
-  const { kata, tombol } = caraBuka(site, rel), n = site.langkah.gratis;
+  const { kata, tombol, kelas, buku } = caraBuka(site, rel), n = site.langkah.gratis;
   if (!kata) return '';
   return `<section class="lk-tawar" data-lk-belum aria-labelledby="lk-tawar">
       <div><p class="lk-premium">Premium</p><h2 id="lk-tawar">Terbuka penuh untuk ${kata}</h2>
-        <p>Tidak ada biaya tambahan. Begitu kelas atau bukumu aktif, semua minggu terbuka di akun yang sama.</p>
+        <p>Tidak ada biaya tambahan. Begitu ${[kelas && 'kelas', buku && 'buku'].filter(Boolean).join(' atau ')}mu aktif, semua minggu terbuka di akun yang sama.</p>
         <p class="akun-actions">${tombol}</p></div>
       <dl><div><dt>Semua orang</dt><dd>${n ? `${gratisKata(n)} di setiap jenjang, lengkap dengan langkah dan alasannya` : 'Daftar tema setiap minggu'}</dd></div>
         <div><dt>Premium</dt><dd>Semua 12 minggu di jenjang SD, SMP, dan SMA</dd></div></dl>
@@ -146,7 +147,7 @@ function sesiPage({ site }) {
       <p data-ss-alasan>${kata ? `Minggu ini terbuka untuk ${kata}.` : 'Minggu ini belum dibuka.'}</p>
       <ul><li data-ss-isi></li><li>Jawaban diperiksa di tempat, dan langkahnya terbuka satu per satu</li><li>Semua minggu di jenjang SD, SMP, dan SMA</li></ul>
       <p class="akun-actions">${tombol}</p>
-      <p class="u-tamu">Sudah punya kelas atau buku? <a href="${rel}login.html" data-ss-masuk>Masuk</a></p>
+      <p class="u-tamu">Sudah punya kelas${adaBuku(site) ? ' atau buku' : ''}? <a href="${rel}login.html" data-ss-masuk>Masuk</a></p>
       ${L.gratis ? '<p><a data-ss-gratis>Coba minggu 1, gratis</a></p>' : ''}</section></template>
     <script type="application/json" data-rencana-isi>${json(site.rencana.map((r) => ({ id: r.id, jenjang: r.jenjang, nama: r.nama, minggu: r.minggu.map((m) => ({ judul: m.judul, soal: m.soal.map((p) => p.meta.id), buka: m.buka ? 1 : 0, berkas: m.berkas, n: m.tertulis })) })))}</script>`,
   });

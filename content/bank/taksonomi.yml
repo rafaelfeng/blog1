@@ -6,8 +6,8 @@
 # Topik dengan nilai tertinggi menjadi tebakan; editor selalu bisa menggantinya.
 #
 # "bab" menghubungkan topik dengan bab buku (untuk tautan "baca materinya").
-# Selain kata kunci, sistem memakai model kecil yang belajar dari soal latihan di buku (setiap
-# bab = satu topik) dan dari topik yang dipilih editor di bank soal: lihat
+# Selain kata kunci, sistem memakai model kecil yang belajar dari kata-kata soal latihan buku
+# (contoh-buku.json, setiap bab = satu topik) dan dari topik yang dipilih editor di bank soal: lihat
 # scripts/lib/topik-model.js. Makin banyak soal yang topiknya dikoreksi, makin pintar tebakannya.
 # Menambah topik: tambahkan entri baru; id tidak boleh diubah setelah dipakai soal.
 

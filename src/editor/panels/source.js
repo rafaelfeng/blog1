@@ -35,7 +35,7 @@
   });
 
   E.registerPanel({
-    id: 'berkas', label: 'Berkas lain', scope: 'book', order: 50,
+    id: 'berkas', label: 'Berkas lain', scope: 'book', order: 50, buku: true,
     render: function (el, ctx) {
       var pick = ctx.route && location.hash.split('?f=')[1];
       if (pick) return rawEditor(el, decodeURIComponent(pick), decodeURIComponent(pick), 'Hati-hati mengubah gaya.tex dan osn-soal.lua: keduanya dipakai untuk mencetak seluruh buku.');
@@ -49,15 +49,14 @@
   });
 
   E.registerPanel({
-    id: 'terbit', label: 'Situs & PDF', scope: 'book', order: 60,
+    id: 'terbit', label: 'Situs', scope: 'book', order: 60,
     render: function (el) {
       var c = E.config();
-      el.appendChild(h('div.panel-head', null, h('h2', null, 'Situs & PDF')));
-      el.appendChild(h('p', null, 'Setiap kali Anda menyimpan, GitHub Actions membangun ulang situs dan kedua edisi PDF (sekitar 5 sampai 10 menit).'));
+      el.appendChild(h('div.panel-head', null, h('h2', null, 'Situs')));
+      el.appendChild(h('p', null, 'Setiap kali Anda menyimpan, GitHub Actions membangun ulang situs (sekitar 2 menit).'));
       el.appendChild(h('ul', null,
         h('li', null, h('a', { href: 'https://github.com/' + c.repo + '/actions', target: '_blank', rel: 'noopener' }, 'Status pembangunan di GitHub Actions ›')),
-        h('li', null, h('a', { href: '../' + E.config().book + '/pdf/buku-siswa.pdf', target: '_blank' }, 'PDF Edisi Siswa terbaru ›')),
-        h('li', null, 'PDF Edisi Guru: unduh dari halaman situs setelah masuk sebagai guru.'),
+        c.book ? h('li', null, 'PDF buku: unduh dari halaman Akun di situs setelah masuk.') : null,
         h('li', null, h('a', { href: 'https://github.com/' + c.repo + '/commits/' + c.branch, target: '_blank', rel: 'noopener' }, 'Riwayat perubahan (setiap simpan = satu commit) ›'))));
       return E.Store.api('/actions/runs?per_page=5&branch=' + encodeURIComponent(c.branch)).then(function (j) {
         el.appendChild(h('h3', null, 'Pembangunan terakhir'));

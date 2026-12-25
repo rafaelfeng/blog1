@@ -2,21 +2,15 @@
 
 A project by Rafael Feng.
 
-A practice website and web editor built on the book **Kompilasi Modul Pelatihan OSN
-Matematika SMA**. The book's LaTeX source in `content/osn-sma/buku/` is the single source
-of truth:
+A website for olympiad mathematics (problem bank, practice, classes, contests) and a web editor
+(`/editor/`) that saves every change as a commit on GitHub and rebuilds the site.
 
-- The **website** reads every `bab/*.tex` and shows the whole book online: for each chapter a
-  **Materi** page (theory, theorems, proofs, worked examples, figures) and the **Latihan Soal**
-  with stars, hints revealed one at a time, and solutions only for teachers. Each chapter and
-  each problem has a print / save-as-PDF page in the look of the book.
-- The **book PDFs** (edisi siswa and edisi guru) are compiled with LuaLaTeX by GitHub Actions
-  on every change.
-- The **web editor** (`/editor/`) edits the book on GitHub without writing LaTeX by hand:
-  text is edited like a document, formulas in a formula editor, figures in a drawing tool,
-  and chapters, problems and materials are reordered by drag and drop. It still writes normal
-  LaTeX, so the book builds exactly as before. Every save is a commit (full history in git) and
-  rebuilds the site and both PDFs.
+**The book is not in this repository.** *Kompilasi Modul Pelatihan OSN Matematika SMA*
+(`content/osn-sma/`) was taken out in December 2026 and is kept in a private repository. The code
+that shows and sells books is still here. To bring a book back, put its folder in `content/` with a
+`book.yml`, and restore `.github/workflows/book.yml` and the "Book PDFs" step of `deploy.yml` from
+the commit before the removal. Parts of this file about the book apply only then. The topic model
+of the bank keeps what it learned from the book in `content/bank/contoh-buku.json` (lists of words).
 
 **Printing.** The "Cetak / PDF" pages cut the problems (and hints, and for teachers the
 solutions) into A4 pages and turn every page into an image with a watermark: the name typed in
@@ -51,7 +45,7 @@ after a teacher logs in. Colors follow palette v7 of `gaya.tex`, in Arial.
    with access to this repository only and the permission **Contents: Read and write**. The
    editor checks this when it opens and asks for another token when it cannot save. Paste it in `/editor/`. The token stays in that browser only.
 
-After a push, Actions → "Build and deploy" publishes the site in about a minute. The book PDFs are compiled separately by "Book PDFs" (about 10 minutes), only when `content/osn-sma/buku/` changes; it publishes them with a new deploy when done.
+After a push, Actions → "Build and deploy" publishes the site in about a minute.
 
 ## Using the editor
 
