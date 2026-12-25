@@ -1,0 +1,36 @@
+% === Soal 18 | Topik: geometri | Sumber: OSN SD 2024 | Tipe: fillinblank ===
+Perhatikan gambar berikut.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.45, thick]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (10,0);
+% \coordinate (T) at (5,0);
+% \coordinate (P1) at (3.2,2.4);
+% \coordinate (P2) at (8.2,2.4);
+% \coordinate (Q1) at (3.2,-2.4);
+% \coordinate (Q2) at (8.2,-2.4);
+% \fill[pattern=north east lines] (T) -- (P1) -- (P2) -- cycle;
+% \fill[pattern=north east lines] (T) -- (Q1) -- (Q2) -- cycle;
+% \draw[gray] (A) circle (4);
+% \draw[gray] (B) circle (3);
+% \draw (P1) -- (T) -- (P2);
+% \draw (Q1) -- (T) -- (Q2);
+% \draw (P1) -- (P2);
+% \draw (Q1) -- (Q2);
+% \draw[dashed] (A) -- (B);
+% \draw[dashed] (A) -- (P1); \draw[dashed] (A) -- (Q1);
+% \draw[dashed] (B) -- (P2); \draw[dashed] (B) -- (Q2);
+% \draw[green!50!black,thin] (P1) -- ++(-126.87:0.45) -- ++(-36.87:0.45) -- ++(53.13:0.45);
+% \draw[green!50!black,thin] (Q1) -- ++(126.87:0.45) -- ++(36.87:0.45) -- ++(-53.13:0.45);
+% \draw[green!50!black,thin] (P2) -- ++(-36.87:0.45) -- ++(-126.87:0.45) -- ++(143.13:0.45);
+% \draw[green!50!black,thin] (Q2) -- ++(36.87:0.45) -- ++(126.87:0.45) -- ++(-143.13:0.45);
+% \foreach \p in {A,B,T,P1,P2,Q1,Q2} \fill (\p) circle (0.1);
+% \node[left] at (A) {\small A};
+% \node[right] at (B) {\small B};
+% \node[above] at (T) {\small T};
+% \end{tikzpicture}
+
+Diketahui lingkaran dengan titik pusat A dan B berturut-turut berjari-jari 4 $cm$ dan 3 $cm$. Jika T titik tengah ruas garis AB dan jarak dua titik pusat lingkaran 10 $cm$, maka luas daerah yang diarsir adalah \dots\ $cm^2$.
+% images: /uploads/diagrams/53b614763b9cde54ffa6926a0ed6404f.png
+% Kunci: 12

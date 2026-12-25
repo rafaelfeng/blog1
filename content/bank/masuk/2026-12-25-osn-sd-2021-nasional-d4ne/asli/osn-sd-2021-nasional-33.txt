@@ -1,0 +1,53 @@
+% === Soal 33 | Topik: geometri | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Diberikan empat bejana A, B, C dan D, masing-masing dengan volume 3, 5, 8 dan 12 satuan volume. seperti pada gambar berikut.
+
+% \begin{tikzpicture}[scale=0.7]
+%         \newcommand{\bejana}[5]{
+%             \begin{scope}[shift={(#1,0)}]
+%                 \fill[blue!50] (0,0) rectangle (#2,#3/#4*2.4);
+%                 \fill[blue!50] (#2/2,#3/#4*2.4) ellipse (#2/2 and 0.18);
+%                 \draw[thick] (0,0) -- (0,2.4);
+%                 \draw[thick] (#2,0) -- (#2,2.4);
+%                 \draw[thick] (0,0) arc (180:360:#2/2 and 0.18);
+%                 \draw[thick] (#2/2,2.4) ellipse (#2/2 and 0.18);
+%                 \node at (#2/2,1.2) {#3};
+%                 \node at (#2/2,-0.7) {#5};
+%                 \node at (#2/2,-1.2) {\footnotesize #4};
+%             \end{scope}
+%         }
+%         \bejana{0}{1.1}{2}{3}{A}
+%         \bejana{2}{1.4}{3}{5}{B}
+%         \bejana{4.5}{1.8}{5}{8}{C}
+%         \bejana{7.5}{2.2}{8}{12}{D}
+%     \end{tikzpicture}
+
+Keempat bejana tersebut berisi cairan berturut-turut 2, 3, 5 dan 8 satuan volume seperti pada gambar di atas.
+
+Kalian diminta untuk memindahkan cairan pada keempat bejana tersebut dengan cara menuangkan isinya dari satu bejana ke bejana yang lain, sehingga bejana A, B, C dan D tersebut berturut-turut berisi 3, 2, 6 dan 7 satuan volume.
+
+% \begin{tikzpicture}[scale=0.7]
+%         \newcommand{\bejanab}[5]{
+%             \begin{scope}[shift={(#1,0)}]
+%                 \fill[blue!50] (0,0) rectangle (#2,#3/#4*2.4);
+%                 \fill[blue!50] (#2/2,#3/#4*2.4) ellipse (#2/2 and 0.18);
+%                 \draw[thick] (0,0) -- (0,2.4);
+%                 \draw[thick] (#2,0) -- (#2,2.4);
+%                 \draw[thick] (0,0) arc (180:360:#2/2 and 0.18);
+%                 \draw[thick] (#2/2,2.4) ellipse (#2/2 and 0.18);
+%                 \node at (#2/2,1.2) {#3};
+%                 \node at (#2/2,-0.7) {#5};
+%                 \node at (#2/2,-1.2) {\footnotesize #4};
+%             \end{scope}
+%         }
+%         \bejanab{0}{1.1}{3}{3}{A}
+%         \bejanab{2}{1.4}{2}{5}{B}
+%         \bejanab{4.5}{1.8}{6}{8}{C}
+%         \bejanab{7.5}{2.2}{7}{12}{D}
+%     \end{tikzpicture}
+
+Tuliskan setiap langkah kegiatan yang kalian lakukan pada lembar kerja yang telah disediakan sehingga mendapatkan banyak langkah paling sedikit.
+
+(Sebelum menjawab simak dan perhatikan video berikut)
+% images: /uploads/diagrams/b21467cca271ddf3d5888ca378e71fb9.png
+% images: /uploads/diagrams/d081528eb5bfc1a3a4a9e7874ed19bb3.png
+% Kunci: 5 langkah (3, 2, 6, 7)

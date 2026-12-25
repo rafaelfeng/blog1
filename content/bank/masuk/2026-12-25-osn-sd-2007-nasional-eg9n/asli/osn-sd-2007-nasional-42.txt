@@ -1,0 +1,26 @@
+% === Soal 42 | Topik: geometri | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+The figure below shows that maximal number of right angle can be formed into pentagon is three, and the 6-gon is five.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.6, thick]
+% \draw (0,0) -- (0,3) -- (3,3) -- (3,1.5) -- (5,0) -- cycle;
+% \draw (0.25,2.75) -- (0.25,2.5) -- (0.5,2.5);
+% \draw (2.5,2.75) -- (2.5,2.5) -- (2.75,2.5);
+% \draw (0.25,0.5) -- (0.25,0.25) -- (0.5,0.25);
+% \begin{scope}[shift={(7,0)}]
+% \draw (0,0) -- (0,3) -- (3,3) -- (3,2) -- (4.5,2) -- (4.5,0) -- cycle;
+% \draw (0.25,2.75) -- (0.25,2.5) -- (0.5,2.5);
+% \draw (2.5,2.75) -- (2.5,2.5) -- (2.75,2.5);
+% \draw (4,1.75) -- (4,1.5) -- (4.25,1.5);
+% \draw (0.25,0.5) -- (0.25,0.25) -- (0.5,0.25);
+% \draw (4,0.5) -- (4,0.25) -- (4.25,0.25);
+% \end{scope}
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[a.] Draw a 7-gon that forms maximal number of the right angle.
+\item[b.] Draw a 8-gon that forms maximal number of the right angle.
+\item[c.] Draw a 9-gon that forms maximal number of the right angle.
+\end{itemize}
+% images: /uploads/diagrams/48ad2c322f57703dc263ec1b4a3bb545.png
+% Kunci: (a) 5, (b) 6, (c) 6

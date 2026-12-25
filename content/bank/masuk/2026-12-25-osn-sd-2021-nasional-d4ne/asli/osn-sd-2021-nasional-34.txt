@@ -1,0 +1,28 @@
+% === Soal 34 | Topik: geometri | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Gambar berikut merupakan cakram kode rahasia yang berfungsi untuk mengubah suatu bilangan menjadi bilangan yang baru. Bilangan 35 oleh kode 24 diubah menjadi 51 dengan cara memutar searah jarum jam sejauh bilangan kode.
+
+% \begin{tikzpicture}[scale=0.9]
+%         \fill[pink!60] (0,0) circle (3);
+%         \fill[green!20] (0,0) circle (1.9);
+%         \foreach \k in {0,...,9} {
+%             \pgfmathsetmacro{\ang}{90-\k*36}
+%             \pgfmathtruncatemacro{\inner}{mod(10-\k,10)}
+%             \draw[thin] (0,0) -- (\ang:3);
+%             \fill ({\ang}:3) circle (0.05);
+%             \fill ({\ang}:1.9) circle (0.05);
+%             \node at (\ang:3.35) {\k};
+%             \node at (\ang:1.45) {\inner};
+%         }
+%         \draw[thick] (0,0) circle (3);
+%         \draw[very thick] (0,0) circle (1.9);
+%     \end{tikzpicture}
+
+Dengan aturan yang sama maka,
+\begin{itemize}
+    \item[a.] Bilangan 2021 oleh kode 3215 diubah menjadi $\dots$
+    \item[b.] Bilangan 2021 oleh kode $\dots$ diubah menjadi 2021.
+    \item[c.] Bilangan $\dots$ oleh kode 2574 diubah menjadi 2021.
+\end{itemize}
+(Sebelum menjawab simak dan perhatikan video berikut)
+% images: /uploads/diagrams/a777c634a02ff240c122deae43a5ab3e.png
+% Kunci: a. 5874, b. 6068, c. 6515

@@ -1,0 +1,32 @@
+% === Soal 23 | Topik: kombinatorika | Sumber: OSN SD 2024 | Tipe: fillinblank ===
+Berikut ini adalah diagram yang menggambarkan hari kunjungan ke perpustakaan sekolah.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9, thick]
+% \draw[red] (-2.2,1.0) -- (0,2.2);
+% \draw[red] (-2.2,1.0) -- (2.2,1.0);
+% \draw[red] (-2.2,1.0) -- (-2.2,-0.6);
+% \draw[red] (-2.2,1.0) -- (0,0.2);
+% \draw[red] (-2.2,1.0) -- (0,-1.4);
+% \draw[cyan] (0,2.2) -- (2.2,1.0);
+% \draw[cyan] (0,2.2) -- (-2.2,-0.6);
+% \draw[cyan] (0,2.2) -- (0,0.2);
+% \draw[cyan] (0,2.2) -- (2.2,-0.6);
+% \draw[yellow!80!black] (0,0.2) -- (2.2,1.0);
+% \draw[yellow!80!black] (2.2,1.0) -- (2.2,-0.6);
+% \draw[green!60!black] (0,0.2) -- (2.2,-0.6);
+% \draw[green!60!black] (2.2,-0.6) -- (0,-1.4);
+% \draw (0,0.2) -- (0,-1.4);
+% \draw (-2.2,-0.6) -- (0,-1.4);
+% \node[draw,rectangle,fill=white] at (0,2.2) {Mela};
+% \node[draw,rectangle,fill=white] at (-2.2,1.0) {Tita};
+% \node[draw,rectangle,fill=white] at (2.2,1.0) {Dikta};
+% \node[draw,rectangle,fill=white] at (0,0.2) {Ardi};
+% \node[draw,rectangle,fill=white] at (-2.2,-0.6) {Gina};
+% \node[draw,rectangle,fill=white] at (2.2,-0.6) {Jimbo};
+% \node[draw,rectangle,fill=white] at (0,-1.4) {Wati};
+% \end{tikzpicture}
+
+Garis sewarna menunjukkan hari berkunjung yang sama. Selain Ardi, siswa-siswa yang pernah berkunjung bersama dengan setiap siswa yang lain adalah \dots.
+% images: /uploads/diagrams/f47ea55fe20354513d4a0d947ba0db1a.png
+% Kunci: Mela, Dikta, Gina, dan Wati

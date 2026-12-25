@@ -1,0 +1,18 @@
+% === Soal 52 | Topik: kombinatorika | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Pada susunan batang-batang korek api di bawah, terdapat 4 persegi yang kongruen (sama dan sebangun).
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9]
+% \foreach \t in {0,1,2} {
+%     \draw (\t,-1) -- (\t,3);
+%     \draw (-1,\t) -- (3,\t);
+% }
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[(a)] Dengan memindahkan empat batang korek api, paling banyak ada berapa persegi kongruen yang dapat terbentuk?
+\item[(b)] Dengan memindahkan lima batang korek api, paling banyak ada berapa persegi kongruen yang dapat terbentuk?
+\item[(c)] Dengan memindahkan enam batang korek api, paling banyak ada berapa persegi kongruen yang dapat terbentuk?
+\end{itemize}
+% images: /uploads/diagrams/6696fbdde6ea51e1115b8249dd383c0a.png
+% Kunci: (a) 5 persegi (untuk persegi-persegi seukuran; konstruksi terbuka)

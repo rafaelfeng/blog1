@@ -1,0 +1,44 @@
+% === Soal 15 | Topik: kombinatorika | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Petak-petak persegi berikut terdiri dari empat warna, setiap warna akan diisi dengan pasangan-pasangan bilangan yang dipilih dari 0, 1, 2, 3, 4, 5, 6, yaitu pasangan (00), (01), (02), $\cdots$, (65), atau (66).
+
+% \begin{tikzpicture}[scale=0.9]
+%         \fill[gray!60] (0,2) rectangle (2,3);
+%         \fill[red!50] (2,2) rectangle (3,3);
+%         \fill[blue!50] (0,0) rectangle (1,2);
+%         \fill[red!50] (2,1) rectangle (3,2);
+%         \fill[green!50!gray!50] (1,0) rectangle (3,1);
+%         \draw (0,0) grid (3,3);
+%         \draw[thick] (1,1) rectangle (2,2);
+%         \fill[white] (1,1) rectangle (2,2);
+%         \draw (1,1) rectangle (2,2);
+%     \end{tikzpicture}
+
+Jumlah tiga bilangan pada setiap sisi persegi adalah 10 dan tidak ada pasangan yang sama dalam setiap persegi [(41) dan (14) adalah pasangan yang sama.
+
+Contoh persegi yang benar
+
+\begin{tabular}{|c|c|c|}
+\hline
+\cellcolor{gray!40}5 & \cellcolor{gray!40}1 & \cellcolor{red!30}4 \\
+\hline
+\cellcolor{blue!30}3 &  & \cellcolor{red!30}1 \\
+\hline
+\cellcolor{blue!30}2 & \cellcolor{green!30}3 & \cellcolor{green!30}5 \\
+\hline
+\end{tabular}
+
+Contoh persegi yang tidak benar (32 dipasang dua kali)
+
+\begin{tabular}{|c|c|c|}
+\hline
+\cellcolor{gray!40}5 & \cellcolor{gray!40}2 & \cellcolor{red!30}3 \\
+\hline
+\cellcolor{blue!30}3 &  & \cellcolor{red!30}2 \\
+\hline
+\cellcolor{blue!30}2 & \cellcolor{green!30}3 & \cellcolor{green!30}5 \\
+\hline
+\end{tabular}
+
+Jika petak berwarna abu-abu diisi dengan pasangan (55) maka banyak persegi yang mungkin adalah $\dots$.
+% images: /uploads/diagrams/d336653464961f938d6cf58ccdbc7563.png
+% Kunci: 15

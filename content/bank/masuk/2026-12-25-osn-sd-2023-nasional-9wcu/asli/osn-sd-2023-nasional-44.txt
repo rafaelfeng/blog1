@@ -1,0 +1,29 @@
+% === Soal 44 | Topik: kombinatorika | Sumber: OSN SD 2023 | Tipe: fillinblank ===
+Diberikan 18 batang korek api yang disusun menjadi 9 segitiga kecil sebagai berikut.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.1, thick]
+% \draw (0,3) -- (-1.5,0) -- (1.5,0) -- cycle;
+% \draw (-0.5,2) -- (0.5,2);
+% \draw (-1,1) -- (1,1);
+% \draw (-0.5,2) -- (0,1) -- (0.5,2);
+% \draw (-1,1) -- (-0.5,0) -- (0,1) -- (0.5,0) -- (1,1);
+% \fill (0,3) circle (0.05);
+% \fill (-0.5,2) circle (0.05);
+% \fill (0.5,2) circle (0.05);
+% \fill (-1,1) circle (0.05);
+% \fill (0,1) circle (0.05);
+% \fill (1,1) circle (0.05);
+% \fill (-1.5,0) circle (0.05);
+% \fill (-0.5,0) circle (0.05);
+% \fill (0.5,0) circle (0.05);
+% \fill (1.5,0) circle (0.05);
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[A.] Dari Gambar 1, ambil 4 batang korek api sehingga sisa susunan memiliki segitiga terkecil sebanyak mungkin. Gambarkan sisa susunan tersebut pada lembar jawab. (Maksimum 7 segitiga kecil; misalnya ambil dua sisi segitiga kecil puncak dan dua sisi segitiga kecil kiri bawah.)
+\item[B.] Dari Gambar 1, ambil 5 batang korek api sehingga sisa susunan memiliki segitiga terkecil sebanyak mungkin. Gambarkan sisa susunan tersebut pada lembar jawab. (Maksimum 6 segitiga kecil.)
+\item[C.] Dari Gambar 1, ambil 6 batang korek api sehingga sisa susunan memiliki segitiga terkecil sebanyak mungkin. Gambarkan sisa susunan tersebut pada lembar jawab. (Maksimum 6 segitiga kecil.)
+\end{itemize}
+% images: /uploads/diagrams/1b7507d9745285ab1ccfb4ab14d03cf0.png
+% Kunci: A: 7, B: 6, C: 6

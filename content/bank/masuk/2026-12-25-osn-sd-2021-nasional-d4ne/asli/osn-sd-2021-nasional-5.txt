@@ -1,0 +1,23 @@
+% === Soal 5 | Topik: kombinatorika | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Kota 1 dan kota 5 dihubungkan oleh beberapa jalan melalui kota 2, 3 atau 4.
+
+% \begin{tikzpicture}
+%         \node[circle,draw,thick,fill=black!20] (k1) at (0,0) {1};
+%         \node[circle,draw,thick,fill=black!20] (k2) at (2,0) {2};
+%         \node[circle,draw,thick,fill=black!20] (k3) at (3.2,1.6) {3};
+%         \node[circle,draw,thick,fill=black!20] (k4) at (3.2,-1.6) {4};
+%         \node[circle,draw,thick,fill=black!20] (k5) at (4.6,0) {5};
+%         \draw (k1) to[bend left=15] (k2);
+%         \draw (k1) to[bend right=15] (k2);
+%         \draw (k2) to[bend left=15] (k3);
+%         \draw (k2) to[bend right=15] (k3);
+%         \draw (k3) to[bend left=15] (k5);
+%         \draw (k3) to[bend right=15] (k5);
+%         \draw (k2) to[bend left=15] (k4);
+%         \draw (k2) to[bend right=15] (k4);
+%         \draw (k4) to[bend right=10] (k5);
+%     \end{tikzpicture}
+
+Satu bus antarkota berangkat dari kota 1 ke kota 5 dan kembali ke kota 1. Banyak alternatif rute perjalanan yang dapat dipilih dengan tidak melalui jalan yang sama (boleh melalui kota yang sama) adalah $\dots$ kemungkinan.
+% images: /uploads/diagrams/dfd37c675cafe06b771faf5a978b40be.png
+% Kunci: 40

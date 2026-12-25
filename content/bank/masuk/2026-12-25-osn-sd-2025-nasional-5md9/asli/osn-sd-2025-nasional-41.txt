@@ -1,0 +1,34 @@
+% === Soal 41 | Topik: kombinatorika | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Misalkan di dalam suatu keluarga terdapat 5 orang wanita, dimana 2 orang merupakan ibu dan 4 orang merupakan anak. Maka silsilah keluarga yang mungkin dapat digambarkan pada diagram berikut:
+
+% \begin{tikzpicture}[scale=0.8]
+%         \tikzset{kotak/.style={draw=blue!50!black, rounded corners=2pt, minimum width=0.9cm, minimum height=0.6cm}}
+%         \node[kotak] (I1) at (0,4) {I};
+%         \node[kotak] (IA) at (0,2.8) {I/A};
+%         \draw[gray] (I1) -- (IA);
+%         \draw[gray] (IA.south) -- (0,2.1);
+%         \draw[gray] (-2.4,2.1) -- (2.4,2.1);
+%         \foreach \x in {-2.4,-0.8,0.8,2.4} {
+%             \node[kotak] at (\x,1.4) {A};
+%             \draw[gray] (\x,2.1) -- (\x,1.7);
+%         }
+%         \node[kotak] (J1) at (6.6,4) {I};
+%         \draw[gray] (J1.south) -- (6.6,3.4);
+%         \draw[gray] (5.6,3.4) -- (7.6,3.4);
+%         \node[kotak] (JA) at (5.6,2.8) {A};
+%         \node[kotak] (JB) at (7.6,2.8) {I/A};
+%         \draw[gray] (5.6,3.4) -- (JA.north);
+%         \draw[gray] (7.6,3.4) -- (JB.north);
+%         \draw[gray] (JB.south) -- (7.6,2.1);
+%         \draw[gray] (6.8,2.1) -- (8.4,2.1);
+%         \node[kotak] (K1) at (6.8,1.4) {A};
+%         \node[kotak] (K2) at (8.4,1.4) {A};
+%         \draw[gray] (6.8,2.1) -- (K1.north);
+%         \draw[gray] (8.4,2.1) -- (K2.north);
+%     \end{tikzpicture}
+
+Keterangan: I $=$ Ibu, A $=$ Anak, I/A $=$ Ibu sekaligus anak.
+
+Buatlah semua diagram silsilah keluarga yang mungkin, jika diketahui suatu keluarga terdapat 7 wanita dimana 3 orang merupakan ibu dan 6 orang merupakan anak.
+% images: /uploads/diagrams/c3e879b966c5cb31d51b92c8346d80a7.png
+% Kunci: eksplorasi (gambar semua diagram silsilah yang mungkin)

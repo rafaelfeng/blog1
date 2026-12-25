@@ -1,0 +1,46 @@
+% === Soal 44 | Topik: teori-bilangan | Sumber: OSN SD 2004 | Tipe: fillinblank ===
+Perhatikan tiga buah pola persegipanjang di bawah ini.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+% \draw[thick] (0,0) rectangle (2,1.6);
+% \draw[thick] (0,0.8) -- (2,0.8);
+% \node[left] at (0,1.6) {D};
+% \node[right] at (2,1.6) {C};
+% \node[left] at (0,0.8) {F};
+% \node[right] at (2,0.8) {E};
+% \node[left] at (0,0) {A};
+% \node[right] at (2,0) {B};
+% \node[below] at (1,-0.3) {POLA 1};
+% \end{tikzpicture}
+
+\qquad
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+% \draw[thick] (0,0) rectangle (3,1.6);
+% \draw[thick] (0,0.8) -- (3,0.8);
+% \draw[thick] (1.5,0) -- (1.5,1.6);
+% \node[below] at (1.5,-0.3) {POLA 2};
+% \end{tikzpicture}
+
+\qquad
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+% \draw[thick] (0,0) rectangle (4.5,1.6);
+% \draw[thick] (0,0.8) -- (4.5,0.8);
+% \draw[thick] (1.5,0) -- (1.5,1.6);
+% \draw[thick] (3,0) -- (3,1.6);
+% \node[below] at (2.25,-0.3) {POLA 3};
+% \end{tikzpicture}
+
+Ada 3 persegipanjang pada pola 1 yaitu ABEF, FECD, dan ABCD. Ada 9 persegipanjang pada pola 2, dan ada 18 persegipanjang pada pola 3.
+\begin{itemize}
+\item[a] Tentukan banyak persegipanjang pada pola 4.
+\item[b] Tentukan pula banyaknya persegipanjang pada pola 6.
+\end{itemize}
+% images: /uploads/diagrams/620e797a8308f6be8536189f943de918.png
+% images: /uploads/diagrams/0c24207479a34b9c06041717501d4b95.png
+% images: /uploads/diagrams/b36936de9dbb81ee5ae4b8eca1ce0517.png
+% Kunci: (a) 30; (b) 63

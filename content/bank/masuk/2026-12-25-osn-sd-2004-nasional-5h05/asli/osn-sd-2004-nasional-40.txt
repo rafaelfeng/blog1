@@ -1,0 +1,27 @@
+% === Soal 40 | Topik: teori-bilangan | Sumber: OSN SD 2004 | Tipe: fillinblank ===
+Dalam suatu permainan, seorang pemain mendapat nilai 1 (satu) jika dia dapat menjawab pertanyaan dengan benar dan mendapat nilai $-1$ (negatif satu) jika dia menjawab salah.
+
+Data seorang pemain digambarkan pada grafik berikut ini.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.6]
+% \draw[->] (-0.5,0) -- (8,0);
+% \draw[->] (0,-3) -- (0,4);
+% \node[above] at (0,4) {nilai};
+% \node[below] at (8,0) {pertanyaan ke-};
+% \foreach \x in {1,...,7} \fill (\x,0) circle (0.06);
+% \foreach \y in {-2,...,3} \fill (0,\y) circle (0.06);
+% \draw[ultra thick] (0,0) -- (2,-2) -- (7,3);
+% \draw[dashed] (2,0) -- (2,-2) -- (0,-2);
+% \draw[dashed] (7,0) -- (7,3) -- (0,3);
+% \node[above right] at (7,3) {A};
+% \node[above right] at (7.2,2.6) {(7,3)};
+% \end{tikzpicture}
+
+Pemain tersebut menjawab 2 (dua) pertanyaan pertama dengan salah dan 5 (lima) pertanyaan berikutnya dengan benar. Pada grafik di atas, posisi pemain ada di titik A (7,3), artinya sesudah menjawab pertanyaan ketujuh pemain tersebut mendapat nilai 3.
+\begin{itemize}
+\item[(a)] Dengan melanjutkan permainan ke pertanyaan delapan sampai dengan kesebelas, posisi pemain tersebut (11,n). Tentukan semua nilai n yang mungkin.
+\item[(b)] Misalkan pada suatu saat posisi pemain tersebut berada pada titik (112, 42). Berapa pertanyaan yang dijawab dengan benar?
+\end{itemize}
+% images: /uploads/diagrams/1c742213d4c221533caa5d22b243920a.png
+% Kunci: (a) -1, 1, 3, 5, 7; (b) 77

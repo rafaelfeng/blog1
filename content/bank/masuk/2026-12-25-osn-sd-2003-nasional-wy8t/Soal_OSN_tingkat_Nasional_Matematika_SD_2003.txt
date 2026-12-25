@@ -1,0 +1,532 @@
+% Judul  : Soal OSN tingkat Nasional Matematika SD 2003
+% Bundle : SD / OSN SD
+% Set ID : soal-osn-tingkat-nasional-matematika-sd-pvdzrr
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SD.
+% Item   : 54
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Bilangan pecahan untuk bilangan desimal $0,111\cdots$ adalah \dots
+% Kunci: $\frac{1}{9}$
+
+% === Soal 2 | Topik: geometri | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Dari pukul 07.00 pagi sampai dengan pukul 10.00 pagi, jarum menit pada jam sudah berputar berapa derajat?
+% Kunci: 1080
+
+% === Soal 3 | Topik: lainnya | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Ani membuka sebuah buku. Ternyata kedua nomor halaman yang tampak bila dijumlahkan hasilnya 333. Kedua halaman buku yang dimaksud adalah \dots
+% Kunci: 166 dan 167
+
+% === Soal 4 | Topik: lainnya | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Budi dapat naik sepeda sejauh 15km dalam 50 menit. Dengan kecepatan yang sama, berapa lama waktu yang dibutuhkan Budi untuk mencapai jarak 12km?
+% Kunci: 40 menit
+
+% === Soal 5 | Topik: teori-bilangan | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Jika $a$ adalah hasil penjumlahan 5 bilangan prima pertama dan $b$ adalah hasil penjumlahan faktor-faktor prima dari 12, berapakah selisih dari $a$ dan $b$?
+% Kunci: 23
+
+% === Soal 6 | Topik: geometri | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+$ABCD$ adalah persegipanjang. Jika $DE = EA = 4\text{cm}$, $AF = 6\text{cm}$, dan $FB = 4\text{ cm}$, berapa cm$^2$ kah luas bagian yang diarsir?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+% \coordinate[label=below left:$A$] (A) at (0,0);
+% \coordinate[label=below right:$B$] (B) at (5,0);
+% \coordinate[label=above right:$C$] (C) at (5,4);
+% \coordinate[label=above left:$D$] (D) at (0,4);
+% \coordinate[label=left:$E$] (E) at (0,2);
+% \coordinate[label=below:$F$] (F) at (3,0);
+% \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+% \fill[pattern=north west lines] (E) -- (F) -- (C) -- cycle;
+% \draw[thick] (E) -- (F) -- (C) -- cycle;
+% \end{tikzpicture}
+% images: /uploads/diagrams/b76669579389aefb0ed7f3274443e748.png
+% Kunci: 32
+
+% === Soal 7 | Topik: teori-bilangan | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Hasil penjumlahan semua bilangan ganjil positif yang kurang dari 20 adalah \dots
+% Kunci: 100
+
+% === Soal 8 | Topik: kombinatorika | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Selembar uang Rp10.000,00 akan ditukarkan dengan koin Rp1.000,00 dan Rp500,00 (tidak boleh Rp1.000,00 semua ataupun Rp500,00 semua). Ada berapa banyak cara memperoleh penukaran?
+% Kunci: 9
+
+% === Soal 9 | Topik: lainnya | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Bentuk paling sederhana dari $\frac{504}{3780}$ adalah \dots
+% Kunci: $\frac{2}{15}$
+
+% === Soal 10 | Topik: geometri | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Seekor kambing diikat di lapangan berumput dengan tali yang panjangnya 7 meter pada sebuah tiang. Tentukan luas daerah yang dapat dijadikan kambing tempat memakan rumput!
+% Kunci: 154
+
+% === Soal 11 | Topik: kombinatorika | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Pada perkalian di samping, setiap huruf mewakili angka yang berbeda. Berapakah nilai $A + B$?
+
+\begin{tabular}{cccc}
+& $A$ & $7$ & \\
+& $5$ & $B$ & $\times$ \\ \cline{2-3}
+$2$ & $1$ & $8$ & $3$
+\end{tabular}
+% Kunci: 12
+
+% === Soal 12 | Topik: geometri | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Pada gambar disamping, $F$ adalah titik pusat lingkaran. Luas persegi $DEFG$ adalah 4 satuan luas. Tentukan luas lingkaran!
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9]
+% \fill[pattern=vertical lines] (0,0) rectangle (2,2);
+% \draw[thick] (0,0) rectangle (2,2);
+% \draw (2,0) circle (2);
+% \node[above left] at (0,2) {$D$};
+% \node[above right] at (2,2) {$E$};
+% \node[below right] at (2,0) {$F$};
+% \node[below left] at (0,0) {$G$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/8d0f8d8bacc2a9b96f009db866ab0c77.png
+% Kunci: $\frac{88}{7}$
+
+% === Soal 13 | Topik: geometri | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Bejana $A$ dan $B$ terisi penuh air, kemudian dituangkan seluruhnya ke bejana $C$ yang kosong. Berapa banyakkah air yang tumpah dari bejana $C$?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9]
+% \fill (0,0) rectangle (1.6,1.2);
+% \fill[white] (0.5,0.3) rectangle (1.1,0.9);
+% \node at (0.8,0.6) {A};
+% \node[below] at (0.8,-0.15) {875ml};
+% \fill (2.4,0) rectangle (4.4,2.4);
+% \fill[white] (3.0,0.5) rectangle (3.8,1.3);
+% \node at (3.4,0.9) {B};
+% \node[below] at (3.4,-0.15) {1.500cc};
+% \fill (5.2,0) rectangle (7.2,3.2);
+% \fill[white] (5.8,0.6) rectangle (6.6,1.4);
+% \node at (6.2,1.0) {C};
+% \node[below] at (6.2,-0.15) {1,94 liter};
+% \end{tikzpicture}
+% images: /uploads/diagrams/81281012966a0812ad8a062536b22837.png
+% Kunci: 435
+
+% === Soal 14 | Topik: geometri | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Segitiga $BEF$ pada gambar adalah segitiga samasisi. Berapa derajatkah besar sudut $DCE$ ditambah besar sudut $DAF$?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+% \coordinate (A) at (0,0);
+% \coordinate (D) at (0,2.5);
+% \coordinate (F) at (3.6,0);
+% \coordinate (B) at (5.2,0);
+% \coordinate (E) at (4.4,1.3856);
+% \coordinate (C) at (3.7566,2.5);
+% \draw[thick] (A) -- (6,0);
+% \draw[thick] (A) -- (D);
+% \draw[thick] (D) -- (6,2.5);
+% \draw (0.3,0) -- (0.3,0.3) -- (0,0.3);
+% \draw (0.3,2.5) -- (0.3,2.2) -- (0,2.2);
+% \draw (C) -- (B);
+% \draw (F) -- (E);
+% \node[below left] at (A) {$A$};
+% \node[above left] at (D) {$D$};
+% \node[above] at (C) {$C$};
+% \node[below] at (F) {$F$};
+% \node[above right] at (B) {$B$};
+% \node[right] at (E) {$E$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/e510ddfed7ab2613eb88c12f4e57dcd8.png
+% Kunci: 210
+
+% === Soal 15 | Topik: lainnya | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Jumlah dari dua bilangan bulat adalah 19, sedangkan selisihnya 5. Carilah hasil kali dari kedua bilangan tersebut!
+% Kunci: 84
+
+% === Soal 16 | Topik: geometri | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Perhatikan jaring-jaring kubus berikut ini. Berapakah jumlah terbesar dari pasangan bilangan yang terletak pada sisi kubus yang saling berhadapan?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.7]
+% \draw (0,2) rectangle (1,3) node[midway] {12};
+% \draw (0,1) rectangle (1,2) node[midway] {7};
+% \draw (1,1) rectangle (2,2) node[midway] {8};
+% \draw (2,1) rectangle (3,2) node[midway] {13};
+% \draw (3,1) rectangle (4,2) node[midway] {14};
+% \draw (2,0) rectangle (3,1) node[midway] {10};
+% \end{tikzpicture}
+% images: /uploads/diagrams/f2bcbbfba51e9769a9bf9ba6e0ff0525.png
+% Kunci: 22
+
+% === Soal 17 | Topik: kombinatorika | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Tiga dadu dilekatkan sebagaimana terlihat pada gambar. Tujuh dari 18 sisi dadu tersebut dapat dilihat, sedangkan 11 sisi dadu lainnya tidak terlihat. Berapa banyak noktah (titik) dadu yang tidak terlihat?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9]
+% \draw[thick] (0,0) rectangle (2,2);
+% \foreach \p in {(0.5,0.5),(1.5,0.5),(0.5,1.5),(1.5,1.5)} \fill \p circle (0.15);
+% \draw[thick] (0,2) -- (0.5,2.7) -- (2.5,2.7) -- (2,2);
+% \fill (0.9,2.35) circle (0.15);
+% \fill (1.6,2.35) circle (0.15);
+% \draw[thick] (2,0) rectangle (4,2);
+% \foreach \p in {(2.5,0.5),(3.5,0.5),(3,1),(2.5,1.5),(3.5,1.5)} \fill \p circle (0.15);
+% \draw[thick] (2,2) -- (2.5,2.7) -- (4.5,2.7) -- (4,2);
+% \fill (3.25,2.35) circle (0.15);
+% \draw[thick] (4,0) rectangle (6,2);
+% \foreach \p in {(4.5,0.5),(5.5,0.5),(4.5,1),(5.5,1),(4.5,1.5),(5.5,1.5)} \fill \p circle (0.15);
+% \draw[thick] (4,2) -- (4.5,2.7) -- (6.5,2.7) -- (6,2);
+% \fill (4.9,2.35) circle (0.15);
+% \fill (5.5,2.35) circle (0.15);
+% \fill (6.1,2.35) circle (0.15);
+% \fill (6,0) -- (6.5,0.7) -- (6.5,2.7) -- (6,2) -- cycle;
+% \end{tikzpicture}
+% images: /uploads/diagrams/a49f94477af90c0bbf303e344df11124.png
+% Kunci: 42
+
+% === Soal 18 | Topik: lainnya | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Pukul 07.15 Susi bersepeda dari $P$ menuju $Q$ dengan kecepatan 16 km/jam. Tiga perempat jam kemudian Herman menyusul bersepeda dengan kecepatan 20 km/jam. Pukul berapakah Susi tersusul oleh Herman?
+% Kunci: 11.00
+
+% === Soal 19 | Topik: teori-bilangan | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Apakah 22444466666688888888 habis dibagi oleh 22?
+% Kunci: Ya, habis dibagi
+
+% === Soal 20 | Topik: geometri | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Berapa kubus satuan yang harus ditambahkan pada susunan kubus disamping untuk membuat kubus besar dengan rusuk 4 satuan?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+% \foreach \x/\y/\z in {0/2/0,1/2/0,2/2/0,0/2/1,1/2/1,2/2/1,2/2/2,0/1/0,1/1/0,2/1/0,0/0/0,1/0/0,2/0/0} {
+%     \begin{scope}[shift={(\x+0.6*\y,\z+0.3*\y)}]
+%     \draw[fill=white] (0,0) rectangle (1,1);
+%     \draw[fill=white] (0,1) -- (0.6,1.3) -- (1.6,1.3) -- (1,1) -- cycle;
+%     \draw[fill=white] (1,0) -- (1.6,0.3) -- (1.6,1.3) -- (1,1) -- cycle;
+%     \end{scope}
+% }
+% \end{tikzpicture}
+% images: /uploads/diagrams/27a0f43611d2553176e79716d99511d4.png
+% Kunci: 52
+
+% === Soal 21 | Topik: lainnya | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Hari ini hari Selasa. Jatuh pada hari apakah 2003 hari yang akan datang?
+% Kunci: Rabu
+
+% === Soal 22 | Topik: kombinatorika | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Berapa banyak persegi yang dapat dibentuk pada gambar disamping ini?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9]
+% \draw[thick] (0,0) rectangle (4,4);
+% \draw[thick] (1,0) -- (1,4);
+% \draw[thick] (3,0) -- (3,4);
+% \draw[thick] (0,1) -- (4,1);
+% \draw[thick] (0,3) -- (4,3);
+% \draw[thick] (2,1) -- (2,3);
+% \draw[thick] (1,2) -- (3,2);
+% \end{tikzpicture}
+% images: /uploads/diagrams/4122b738fedcefe1f0915d411813879b.png
+% Kunci: 18
+
+% === Soal 23 | Topik: lainnya | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Berapa banyakkah anak dengan nilai di bawah rata-rata bila diketahui data sebagai berikut:
+
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline Nilai & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+Banyak anak & 4 & 2 & 13 & 3 & 2 & 1 \\ \hline
+\end{tabular}
+% Kunci: 6
+
+% === Soal 24 | Topik: teori-bilangan | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Jumlah dua bilangan prima adalah 12345. Tentukan hasil kali kedua bilangan tersebut!
+% Kunci: 24686
+
+% === Soal 25 | Topik: geometri | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Hitung luas daerah yang diarsir bila panjang sisi persegi yang terluar adalah 16cm
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.55]
+% \draw[thick] (0,0) rectangle (8,8);
+% \draw[thick] (0,4) -- (4,0) -- (8,4) -- (4,8) -- cycle;
+% \draw[thick] (2,2) rectangle (6,6);
+% \draw[thick] (2,4) -- (4,2) -- (6,4) -- (4,6) -- cycle;
+% \fill[pattern=horizontal lines] (3,3) rectangle (5,5);
+% \draw[thick] (3,3) rectangle (5,5);
+% \end{tikzpicture}
+% images: /uploads/diagrams/69075dc00a932fae33bd5a936e3dd8f4.png
+% Kunci: 16
+
+% === Soal 26 | Topik: geometri | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Sebuah bak air berbentuk balok. Panjang, lebar, dan tinggi bagian dalamnya berturut-turut 60cm, 50cm, dan 40cm. Jika bak diisi air secara hati-hati dengan menggunakan ember yang berkapasitas 9 liter, maka air dalam bak akan mulai tumpah setelah takaran yang ke berapa?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+% \draw[thick] (0,0) rectangle (3,2);
+% \draw[thick] (3,0) -- (3.7,0.7) -- (3.7,2.7) -- (3,2);
+% \draw (-0.2,1.9) -- (3.2,1.9) -- (3.95,2.8) -- (0.55,2.8) -- cycle;
+% \draw[ultra thick] (0.15,2.05) -- (2.95,2.05) -- (3.5,2.65) -- (0.7,2.65) -- cycle;
+% \draw[domain=0.5:2.9,samples=60] plot (\x,{2.2+0.03*sin(\x*1500)});
+% \draw[domain=0.65:3.05,samples=60] plot (\x,{2.35+0.03*sin(\x*1500)});
+% \fill (3.45,4.2) -- (4.35,4.45) -- (4.3,3.75) -- (3.6,3.6) -- cycle;
+% \draw[domain=0:1,samples=40] plot ({3.55-0.95*\x+0.04*sin(\x*2500)},{3.6-1.3*\x});
+% \draw[domain=0:1,samples=40] plot ({3.8-0.9*\x+0.04*sin(\x*2500)},{3.6-1.3*\x});
+% \end{tikzpicture}
+% images: /uploads/diagrams/5fe8bfe19d9787890e369b2581c81fa9.png
+% Kunci: 14
+
+% === Soal 27 | Topik: geometri | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Sebuah kotak berukuran 6m $\times$ 8m $\times$ 4m. Balok-balok kecil berukuran 15cm $\times$ 20cm $\times$ 12,5cm dimasukkan kedalam kotak itu. Paling banyak berapa balok kecil yang dapat dimasukkan?
+% Kunci: 51200
+
+% === Soal 28 | Topik: lainnya | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Pak Abun menjual dua buah rumah yang masing-masing harganya Rp52.000.000,00. Ia memperoleh keuntungan 30\% dari rumah pertama, tetapi menderita kerugian 20\% dari rumah kedua. Ternyata secara keseluruhan Pak Abun mengalami kerugian. Berapa rupiahkah kerugiannya?
+% Kunci: Rp1.000.000,00
+
+% === Soal 29 | Topik: lainnya | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Grafik disamping memperlihatkan suhu badan Amina pada suatu hari saat ia menderita demam. Berapa menit lamanya suhu badan Amina di atas $39^{\circ}$C?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.85]
+% \draw[->] (12.8,35.8) -- (19.4,35.8);
+% \draw[->] (12.8,35.8) -- (12.8,40.4);
+% \foreach \x in {13,...,19} \draw[dashed] (\x,36) -- (\x,40);
+% \foreach \y in {36,...,40} \draw[dashed] (13,\y) -- (19,\y);
+% \draw[thick] (13,37.2) -- (14,38) -- (15,38) -- (16,40) -- (17,39.5) -- (17.5,39) -- (19,37);
+% \foreach \x in {13,...,19} \node[below] at (\x,35.8) {\x.00};
+% \foreach \y in {36,...,40} \node[left] at (12.8,\y) {\y};
+% \end{tikzpicture}
+% images: /uploads/diagrams/2a5f7eb84283cd63a20b5fb3ec72243f.png
+% Kunci: 120 menit
+
+% === Soal 30 | Topik: geometri | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Pada gambar berikut, $ABCD$ adalah trapesium dan $CE//DA$. Luas jajargenjang $AECD$ adalah 60cm$^2$. Jika $AB = 16$cm dan $CD = 12$cm, tentukan luas segitiga $EBC$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+% \draw[thick] (0,0) -- (6.4,0);
+% \draw[thick] (0,0) -- (1,2);
+% \draw[thick] (1,2) -- (5.8,2);
+% \draw[thick] (4.8,0) -- (5.8,2);
+% \draw[thick] (5.8,2) -- (6.4,0);
+% \node[below left] at (0,0) {$A$};
+% \node[below] at (4.8,0) {$E$};
+% \node[below right] at (6.4,0) {$B$};
+% \node[above left] at (1,2) {$D$};
+% \node[above right] at (5.8,2) {$C$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/6ddbe8d459c3566f42dc3711fabbbe49.png
+% Kunci: 10
+
+% === Soal 31 | Topik: lainnya | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Dua pecahan jumlahnya $\frac{3}{4}$ dan selisihnya $\frac{1}{12}$. Tentukan kedua pecahan tersebut!
+% Kunci: $\frac{5}{12}$ dan $\frac{1}{3}$
+
+% === Soal 32 | Topik: lainnya | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Luas $A$, $B$, dan $C$ berturut-turut adalah 90m$^2$, 120m$^2$ dan 36m$^2$. Berapakah luas daerah $D$?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.5]
+% \draw[thick] (0,0) rectangle (7,7);
+% \draw[thick] (0,3) -- (7,3);
+% \draw[thick] (5,0) -- (5,7);
+% \node at (2.5,1.5) {$A$};
+% \node at (6,1.5) {$C$};
+% \node at (2.5,5) {$B$};
+% \node at (6,5) {$D$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/5f459505b3943d23b8b50f8d9e5f7b4d.png
+% Kunci: 48
+
+% === Soal 33 | Topik: teori-bilangan | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Bilangan terbesar dari 100 buah bilangan asli yang berurutan adalah 2003. Berapakah bilangan terkecilnya?
+% Kunci: 1904
+
+% === Soal 34 | Topik: kombinatorika | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Banyak siswa di kelas 6 ada 30 orang. Sepuluh orang senang bermain sepak bola, 11 orang senang bermain bola basket, dan 4 orang senang kedua olah raga tersebut. Berapa orang yang tidak menyenangi sepak bola maupun bola basket?
+% Kunci: 13
+
+% === Soal 35 | Topik: geometri | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Sebuah bola yang berjari-jari $\frac{7}{22}$ meter menggelinding dari tembok $A$ ke tembok $B$. Ternyata bola itu menggelinding sebanyak sepuluh putaran. Berapa meter jarak antara tembok $A$ dengan tembok $B$?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9]
+% \draw[thick] (0,0) -- (10,0);
+% \draw[thick] (0,0) rectangle (0.3,1.5);
+% \node[above] at (0.15,1.5) {$A$};
+% \draw[thick] (9.7,0) rectangle (10,1.5);
+% \node[above] at (9.85,1.5) {$B$};
+% \draw (0.55,0.25) circle (0.25);
+% \draw (9.45,0.25) circle (0.25);
+% \end{tikzpicture}
+% images: /uploads/diagrams/e49b61d4cb233a334b9b33892706430f.png
+% Kunci: 20
+
+% === Soal 36 | Topik: teori-bilangan | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Pak John senang membuat teka-teki. ``Jika kamu bagi umurku dengan 2, maka akan diperoleh sisa 1'', katanya. ``Kemudian, jika kamu bagi umurku dengan 3, 4, atau 5 juga akan diperoleh sisa 1''. Berapakah umur Pak John?
+% Kunci: 61 tahun
+
+% === Soal 37 | Topik: geometri | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Sebuah bak berbentuk balok tanpa tutup. Bak itu berukuran 2,1m $\times$ 1,3m $\times$ 1m dengan tebal bahan pembuat 5cm. Berapakah kapasitas (volum bagian dalam) bak tersebut?
+% Kunci: 2,28 m$^3$
+
+% === Soal 38 | Topik: kombinatorika | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Pak Amir memiliki lima kotak besar. Dalam tiap kotak besar tersebut terdapat empat kotak berukuran sedang. Dalam tiap kotak berukuran sedang terdapat enam kotak kecil. Berapa jumlah kotak keseluruhan yang dimiliki Pak Amir?
+% Kunci: 145
+
+% === Soal 39 | Topik: lainnya | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Dua orang pekerja mengecat rumah. Jika pekerjaan ini dikerjakan seorang diri oleh Pak Bonar memerlukan waktu 6 jam. Sedangkan jika dilakukan sendiri oleh Pak Zuhdi memerlukan waktu 4 jam. Berapa lama pekerjaan ini dapat diselesaikan jika dikerjakan bersama-sama oleh Pak Bonar dan Pak Zuhdi?
+% Kunci: 2 jam 24 menit
+
+% === Soal 40 | Topik: geometri | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Tentukan perbandingan luas daerah yang dihitamkan pada gambar di samping terhadap luas persegi besar.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.2]
+% \draw[thick] (0,0) rectangle (4,4);
+% \draw[thick] (0,2) -- (4,2);
+% \draw[thick] (2,0) -- (2,4);
+% \fill (0,2) rectangle (2,4);
+% \fill (2,0) rectangle (4,2);
+% \draw[thick,fill=white] (0,3) -- (1,2) -- (2,3) -- (1,4) -- cycle;
+% \draw[thick,fill=white] (2,1) -- (3,0) -- (4,1) -- (3,2) -- cycle;
+% \end{tikzpicture}
+% images: /uploads/diagrams/e7df25919b33ec81780fd7ddb992335d.png
+% Kunci: 1:4
+
+% === Soal 41 | Topik: lainnya | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Lima buku dan dua pensil dijual seharga Rp24.000,00. Tiap buku harganya lebih mahal Rp2.000,00 dari harga pensil. Tentukan harga sebuah buku.
+% Kunci: Rp4.000,00
+
+% === Soal 42 | Topik: lainnya | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Nyoman menghabiskan Rp40.000,00 pada hari pertama perjalanannya. Pada hari kedua, dia menghabiskan setengah dari sisa uangnya. Jika sekarang dia memiliki sisa uang Rp10.000,00. Tentukan banyak uang yang dimilikinya sebelum melakukan perjalanan.
+% Kunci: Rp60.000,00
+
+% === Soal 43 | Topik: lainnya | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Ahmad melakukan perjalanan dari Kota $A$ ke Kota $C$ melalui Kota $B$. Pada pukul 7.00 dia berangkat dari kota $A$ dengan kecepatan rata-rata 30 km/jam. Pada pukul 8.30 dia sampai di Kota $B$. Setelah beristirahat selama 30 menit, Ahmad berangkat menuju Kota $C$ dan sampai di Kota $C$ pada pukul 10.30. Jika jarak antara kota $A$ ke Kota $C$ adalah 135km, berapa kecepatan rata-rata perjalanan dari Kota $B$ ke Kota $C$?
+% Kunci: 60 km/jam
+
+% === Soal 44 | Topik: geometri | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Keliling sebuah persegi panjang adalah 70cm. Ukuran panjangnya adalah dua kali lebarnya ditambah 5cm. Tentukan luas persegi panjang tersebut.
+% Kunci: 250 cm$^2$
+
+% === Soal 45 | Topik: lainnya | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Grafik disamping menunjukkan hubungan antara jarak dan waktu tempuh ketika Zaenal pergi ke sekolah. Sumbu mendatar menunjukkan waktu dan sumbu tegak menunjukkan jarak. Jelaskan bagaimana dan apa yang terjadi pada saat Zaenal di perjalanan menuju sekolah.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+% \foreach \x in {0,...,5} \draw[very thick] (\x,0) -- (\x,6);
+% \foreach \y in {0,...,6} \draw[very thick] (0,\y) -- (5,\y);
+% \draw (0,0) -- (1,1) -- (2,3) -- (3,3) -- (5,6);
+% \foreach \x/\l in {0/07.00,2/07.10,4/07.20} \node[below] at (\x,0) {\l};
+% \foreach \y/\l in {2/5,4/10,6/15} \node[left] at (0,\y) {\l};
+% \end{tikzpicture}
+% images: /uploads/diagrams/c599f52b36e1ea8cc374bc4cb710ede3.png
+% Kunci: berjalan 07.00--07.10, berhenti 07.10--07.15, lanjut hingga tiba sekitar 07.23
+
+% === Soal 46 | Topik: lainnya | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Halaman rumah Ibu Selvi berukuran panjang 25m dan lebar 18m. Tiga puluh persen dari halaman tersebut terkena program pelebaran jalan. Ganti rugi tanah yang diberikan sebesar 40\% dari harga pada umumnya. Jika harga tanah pada umumnya Rp12.000,00 per meter persegi, berapa rupiahkah ganti rugi yang diterima Ibu Selvi?
+% Kunci: Rp648.000,00
+
+% === Soal 47 | Topik: kombinatorika | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Ada enam pemain yang biasa bermain ganda di sebuah perkumpulan bulu tangkis, yaitu Ahmad, Tatang, Didi, Wono, Roberd, dan Sisworo. Ada berapa pasangan berbeda yang bisa dibentuk dari keenam pemain tersebut?
+% Kunci: 15
+
+% === Soal 48 | Topik: geometri | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Lingkaran $A$, $B$, $C$, dan $D$ bertitik pusat sama. Jika perbandingan jari-jarinya $1:2:3:4$, berapa persen luas daerah yang diarsir dibandingkan dengan luas lingkaran yang terbesar.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.7]
+% \draw (0,0) circle (4);
+% \draw (0,0) circle (3);
+% \draw (0,0) circle (2);
+% \draw (0,0) circle (1);
+% \fill[pattern=north east lines,even odd rule] (0,0) circle (3) (0,0) circle (2);
+% \fill (0,0) circle (0.08);
+% \node[right] at (1,0) {$A$};
+% \node[right] at (2,0) {$B$};
+% \node[right] at (3,0) {$C$};
+% \node[right] at (4,0) {$D$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/99b2cddbf9d3b56085bb5c22ee39bc73.png
+% Kunci: 31,25\%
+
+% === Soal 49 | Topik: teori-bilangan | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Berapa banyakkah bilangan prima 2-angka yang hasil jumlah kedua angkanya juga bilangan prima?
+% Kunci: 10
+
+% === Soal 50 | Topik: lainnya | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Sebanyak 5 buah roda saling bersinggungan seperti terlihat pada gambar. Perbandingan ukuran jari-jari roda dari yang terkecil hingga ke yang terbesar adalah $1:2:3:4:5$. Jika roda yang paling kiri diputar 100 kali, berapa kalikah roda yang terbesar akan berputar?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.45]
+% \draw (0.5,0) circle (0.5);
+% \draw (2,0) circle (1);
+% \draw (4.5,0) circle (1.5);
+% \draw (8,0) circle (2);
+% \draw (12.5,0) circle (2.5);
+% \end{tikzpicture}
+% images: /uploads/diagrams/60e00d9063c5c88298c16c84ea171714.png
+% Kunci: 20 kali
+
+% === Soal 51 | Topik: geometri | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Rangkaian 6 persegi satuan di bawah bukan jaring-jaring kubus karena tidak dapat dilipat untuk membentuk kubus. Kita ingin mencari semua jaring-jaring kubus.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.6]
+% \draw (0,1) rectangle (4,2);
+% \draw (1,1) -- (1,2);
+% \draw (2,1) -- (2,2);
+% \draw (3,1) -- (3,2);
+% \draw (1,0) rectangle (2,1);
+% \draw (1,-1) rectangle (2,0);
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[(a)] Dengan menggunakan alat peraga yang disediakan, cobalah buat sebanyak mungkin jaring-jaring kubus.
+\item[(b)] Kumpulkan ke dalam amplop semua jaring-jaring kubus yang berbeda.
+\end{itemize}
+% images: /uploads/diagrams/9dac7d7cb57bb34d7a4b05090d673662.png
+% Kunci: 11 jaring-jaring kubus yang berbeda
+
+% === Soal 52 | Topik: kombinatorika | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Pada susunan batang-batang korek api di bawah, terdapat 4 persegi yang kongruen (sama dan sebangun).
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9]
+% \foreach \t in {0,1,2} {
+%     \draw (\t,-1) -- (\t,3);
+%     \draw (-1,\t) -- (3,\t);
+% }
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[(a)] Dengan memindahkan empat batang korek api, paling banyak ada berapa persegi kongruen yang dapat terbentuk?
+\item[(b)] Dengan memindahkan lima batang korek api, paling banyak ada berapa persegi kongruen yang dapat terbentuk?
+\item[(c)] Dengan memindahkan enam batang korek api, paling banyak ada berapa persegi kongruen yang dapat terbentuk?
+\end{itemize}
+% images: /uploads/diagrams/6696fbdde6ea51e1115b8249dd383c0a.png
+% Kunci: (a) 5 persegi (untuk persegi-persegi seukuran; konstruksi terbuka)
+
+% === Soal 53 | Topik: kombinatorika | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Kita ingin membuat persegi-persegi yang setiap titik sudutnya terletak pada titik-titik yang disediakan. Untuk susunan titik $3 \times 3$ di samping ada 6 persegi yang dapat kita buat. Salah satu persegi adalah $ACIG$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.0]
+% \foreach \x/\y/\l in {0/0/A,1.5/0/B,3/0/C,0/1.5/D,1.5/1.5/E,3/1.5/F,0/3/G,1.5/3/H,3/3/I} {
+%     \fill (\x,\y) circle (0.12);
+%     \node[below] at (\x,\y-0.15) {$\l$};
+% }
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[(a)] Tuliskan kelima persegi lainnya pada susunan titik $3 \times 3$ itu!
+\item[(b)] Gambarlah sebanyak mungkin persegi dengan panjang sisi berbeda-beda pada susunan titik $4 \times 4$.
+\item[(c)] Berapa banyak persegi yang dapat dibuat pada susunan titik $4 \times 4$?
+\item[(d)] Gambarlah sebanyak mungkin persegi dengan panjang sisi berbeda-beda pada susunan titik $5 \times 5$. Berapa banyak persegi yang dapat dibuat pada susunan titik $5 \times 5$?
+\end{itemize}
+% images: /uploads/diagrams/4008175781e94c7dfab3f1645f2cf5e7.png
+% Kunci: (a) lihat konstruksi; (c) 20; (d) 50
+
+% === Soal 54 | Topik: geometri | Sumber: OSN SD 2003 | Tipe: fillinblank ===
+Kita mempunyai sekumpulan segitiga samasisi dengan panjang sisi 1 satuan.
+\begin{itemize}
+\item[(a)] Susunlah beberapa segitiga samasisi sehingga membentuk segi-6 beraturan yang panjang sisinya 1 satuan. Berapa segitiga yang diperlukan?
+\item[(b)] Berapa segitiga samasisi yang diperlukan untuk membentuk segi-6 beraturan yang panjang sisinya 2 satuan?
+\item[(c)] Berapa pula untuk segi-6 beraturan yang panjang sisinya 3 satuan?
+\item[(d)] Menurutmu berapa segitiga samasisi yang diperlukan untuk membentuk segi-6 beraturan yang panjang sisinya 10 satuan?
+\end{itemize}
+% Kunci: (a) 6; (b) 24; (c) 54; (d) 600

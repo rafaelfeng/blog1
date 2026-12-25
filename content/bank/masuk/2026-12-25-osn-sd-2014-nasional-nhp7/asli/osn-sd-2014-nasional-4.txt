@@ -1,0 +1,31 @@
+% === Soal 4 | Topik: geometri | Sumber: OSN SD 2014 | Tipe: fillinblank ===
+The following figure is not properly scaled. ABCD is a rectangle, AB = 30 cm and BC = 20 cm.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.25]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (30,0);
+%         \coordinate (C) at (30,20);
+%         \coordinate (D) at (0,20);
+%         \coordinate (E) at (5,0);
+%         \coordinate (F) at (25,0);
+%         \coordinate (G) at (25,20);
+%         \coordinate (H) at (5,20);
+%         \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%         \draw (H) -- (E);
+%         \draw (G) -- (F);
+%         \draw (E) -- (G);
+%         \draw (F) -- (H);
+%         \node[below left] at (A) {A};
+%         \node[below right] at (B) {B};
+%         \node[above right] at (C) {C};
+%         \node[above left] at (D) {D};
+%         \node[below] at (E) {E};
+%         \node[below] at (F) {F};
+%         \node[above] at (G) {G};
+%         \node[above] at (H) {H};
+%     \end{tikzpicture}
+
+If rectangles AEHD and FBCG are congruent, and EG is perpendicular to FH, then the length of AE is $\dots$ cm.
+% images: /uploads/diagrams/83ed229904967cbaee5543d302d523e6.png
+% Kunci: 5

@@ -1,0 +1,718 @@
+% Judul  : Soal OSN Matematika SD 2025
+% Bundle : SD / OSN SD
+% Set ID : soal-osn-matematika-sd-2025-ntzadc
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SD.
+% Item   : 44
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Bilangan bulat positif $a$, $b$ dan $c$ berurutan dari kecil ke besar dengan selisih setiap dua bilangan yang berurutan adalah sama. Bila jumlah ketiga bilangan adalah 33 maka selisih terbesar bilangan $a$ dan $b$ adalah $\dots$.
+% Kunci: 10
+
+% === Soal 2 | Topik: lainnya | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+If $a$ and $b$ are positive integers such that $\frac{3}{a}-\frac{b}{5}=0.2$, then the smallest possible value of $b$ is $\dots$.
+% Kunci: 2
+
+% === Soal 3 | Topik: geometri | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Diketahui $ACB$ segitiga sama kaki, $AC=BC=10$ cm, $AB=12$ cm. Jika $D$ pada $BC$ sehingga $AD$ tegak lurus $BC$ maka luas $ABD$ adalah $\dots$ cm$^2$.
+
+% \begin{tikzpicture}[scale=0.9]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (6,0);
+%         \coordinate (C) at (3,4);
+%         \coordinate (D) at (3.84,2.88);
+%         \draw[thick] (A) -- (B) -- (C) -- cycle;
+%         \draw (A) -- (D);
+%         \draw (D) ++(-126.87:0.25) -- ++(-36.87:0.25) -- ++(53.13:0.25);
+%         \foreach \p in {A,B,C,D} \fill[blue] (\p) circle (0.05);
+%         \node[below left, blue] at (A) {$A$};
+%         \node[below right, blue] at (B) {$B$};
+%         \node[above, blue] at (C) {$C$};
+%         \node[above right, blue] at (D) {$D$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/0758321849a81a0ba794888b8de0ac93.png
+% Kunci: 34,56
+
+% === Soal 4 | Topik: lainnya | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Farhan dan Fauzan berlomba lari mengitari lapangan yang kelilingnya 1800 meter sebanyak dua putaran. Setiap putaran berakhir, kecepatan Farhan turun $10\%$ dan kecepatan Fauzan turun $50\%$. Farhan mengitari lapangan pertama kali dengan kecepatan 6 km/jam. Jika Fauzan ingin menang dari Farhan dengan selisih dua menit maka kecepatan Fauzan mengitari lapangan pertama kali adalah $\dots$ km/jam.
+% Kunci: 9
+
+% === Soal 5 | Topik: kombinatorika | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Amir, Budi, Carli, Doni dan Eki akan naik bus dari Jakarta ke Surabaya. Mereka dapat tempat di deretan kursi paling depan yang memiliki lima kursi terdiri dari dua kursi berdekatan, lorong dan tiga kursi berdekatan, seperti tampak pada gambar berikut.
+
+% \begin{tikzpicture}[scale=0.5]
+%         \draw[thick,fill=gray!15] (0,0) rectangle (16,8);
+%         \draw[fill=gray!40] (0.6,6.4) rectangle (1.6,7.4);
+%         \node[font=\tiny,align=center] at (1.1,5.7) {Kursi\\Sopir};
+%         \foreach \i in {0,...,6} \foreach \k in {0,1,2}
+%             \draw[fill=gray!40] (2.6+1.9*\i,5.2+\k*0.9) rectangle (3.6+1.9*\i,6.1+\k*0.9);
+%         \foreach \i in {0,...,5} \foreach \k in {0,1}
+%             \draw[fill=gray!40] (3.3+1.9*\i,0.3+\k*0.9) rectangle (4.3+1.9*\i,1.2+\k*0.9);
+%         \node[font=\Large] at (8,3.9) {L O R O N G};
+%         \node[font=\tiny,align=center] at (1.1,2.3) {Pintu\\Depan};
+%         \node[font=\tiny,align=center] at (14.9,2.3) {Pintu\\Belakang};
+%         \draw[fill=gray!40] (0,0) -- (1.5,0) arc (0:60:1.5) -- cycle;
+%         \draw[fill=gray!40] (16,0) -- (14.5,0) arc (180:120:1.5) -- cycle;
+%     \end{tikzpicture}
+
+Bila Amir ingin duduk di dekat jendela dan Budi ingin duduk di samping lorong, maka banyak posisi duduk berbeda yang mungkin adalah $\dots$.
+% images: /uploads/diagrams/2626b318517f46fcfc5f7e7bf7f78a17.png
+% Kunci: 24
+
+% === Soal 6 | Topik: lainnya | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Suatu bilangan ratusan jika ditambah 1 merupakan kelipatan 3 sedangkan jika ditambah dengan 2 merupakan kelipatan 5. Jika semua bilangan ratusan tersebut diurutkan dari terkecil ke terbesar, maka urutan kelima adalah $\dots$.
+% Kunci: 173
+
+% === Soal 7 | Topik: teori-bilangan | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Bilangan $2^4$ adalah bilangan berpangkat dengan 2 disebut bilangan pokok dan 4 disebut bilangan pangkat. Bilangan 25 dapat dinyatakan sebagai jumlah dari beberapa bilangan berpangkat berbeda dengan bilangan pokok 2 dan 3. Bila $p$ merupakan jumlah dari pangkat-pangkatnya, maka bilangan $25=2^4+3^2$ memiliki nilai $p=6$.
+$25=2^3+2^4+3^0$ dengan nilai $p=7$,
+$25=2^3+2^2+2^0+3^2+3^1$ dengan nilai $p=8$,
+Bila 50 dinyatakan sebagai jumlah dari beberapa bilangan berpangkat berbeda dengan bilangan pokok 2 dan 3, maka $p$ terbesar adalah $\dots$.
+% Kunci: 12
+
+% === Soal 8 | Topik: kombinatorika | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Suatu robot diberi program dan kemudian dilepaskan. Program yang dibuat adalah:
+\begin{itemize}
+    \item Langkah pertama berjalan ke arah utara sejauh dua satuan panjang, kemudian berbelok secara bergantian yaitu kanan dua kali dan kiri dua kali,
+    \item Setiap belok kanan maka langkahnya adalah dua kali langkah sebelumnya dan setiap belok kiri langkahnya adalah setengah langkah sebelumnya.
+\end{itemize}
+Jika robot tersebut pertama kali dilepaskan pada titik $A$ dan langkah selanjutnya diberi nama secara berurutan yaitu $B$, $C$, $D$, $E$, $F$, $G$, $H$, $I$, dan seterusnya, maka jarak titik $P$ ke $R$ adalah $\dots$ satuan panjang.
+% Kunci: $2\sqrt{5}$
+
+% === Soal 9 | Topik: lainnya | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Misalkan $x$ menyatakan nilai mata pelajaran matematika murid kelas $V$. Tabel berikut menyatakan persentase banyak murid yang memperoleh nilai tersebut.
+
+\begin{tabular}{|c|c|}
+\hline
+$x$ & Persentase Banyak Murid \\
+\hline
+$0 \le x < 50$ & $20\%$ \\
+\hline
+$50 \le x < 60$ & $10\%$ \\
+\hline
+$60 \le x < 70$ & $10\%$ \\
+\hline
+$70 \le x < 80$ & $30\%$ \\
+\hline
+$80 \le x < 90$ & $20\%$ \\
+\hline
+$90 \le x \le 100$ & $10\%$ \\
+\hline
+\end{tabular}
+
+Murid kelas $V$ yang memperoleh nilai matematika lebih dari 75 dapat mengikuti kompetisi matematika yang diadakan oleh sekolah. Jika $50\%$ dari murid kelas $V$ dapat mengikuti kompetisi dan terdapat setengah dari banyak murid yang memperoleh nilai di atas 90 tidak dapat mengikuti kompetisi karena sakit, maka banyak murid kelas $V$ yang mengikuti kompetisi adalah 27. Banyak murid kelas $V$ yang mengikuti kompetisi dan nilainya kurang dari 80 adalah $\dots$.
+% Kunci: 9
+
+% === Soal 10 | Topik: kombinatorika | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Pak Kartono tinggal di kota $A$ akan berkunjung ke semua kota dan kembali ke $A$ seperti gambar berikut.
+
+% \begin{tikzpicture}[scale=0.85, >=stealth]
+%         \node[circle,draw,fill=blue!60,inner sep=1.5pt,label=left:$A$] (A) at (0,2) {};
+%         \node[circle,draw,fill=blue!60,inner sep=1.5pt,label=above:$B$] (B) at (1.5,2.8) {};
+%         \node[circle,draw,fill=blue!60,inner sep=1.5pt,label=above:$C$] (C) at (4,3.5) {};
+%         \node[circle,draw,fill=blue!60,inner sep=1.5pt,label=right:$D$] (D) at (6,1.5) {};
+%         \node[circle,draw,fill=blue!60,inner sep=1.5pt,label=below:$E$] (E) at (4.5,-0.5) {};
+%         \node[circle,draw,fill=blue!60,inner sep=1.5pt,label=below:$G$] (G) at (2,-0.8) {};
+%         \node[circle,draw,fill=blue!60,inner sep=1.5pt,label=left:$H$] (H) at (0.3,0.5) {};
+%         \node[circle,draw,fill=red!70,inner sep=1.5pt,label=below:$F$] (F) at (2.6,1.2) {};
+%         \draw[red] (A) -- node[above, font=\scriptsize] {2 km} (B);
+%         \draw[red] (A) -- node[left, font=\scriptsize] {2 km} (H);
+%         \draw[red] (B) -- node[above, font=\scriptsize] {3 km} (C);
+%         \draw[red] (B) -- node[left, font=\scriptsize] {5 km} (F);
+%         \draw[red] (C) -- node[above, font=\scriptsize] {2 km} (F);
+%         \draw[red] (C) -- node[right, font=\scriptsize] {2 km} (D);
+%         \draw[red] (F) -- node[above, font=\scriptsize] {4 km} (D);
+%         \draw[red] (F) -- node[right, font=\scriptsize] {3 km} (E);
+%         \draw[red] (F) -- node[left, font=\scriptsize] {2 km} (G);
+%         \draw[red] (F) -- node[above, font=\scriptsize] {3 km} (H);
+%         \draw[red] (H) -- node[below, font=\scriptsize] {3 km} (G);
+%         \draw[red] (G) -- node[below, font=\scriptsize] {4 km} (E);
+%         \draw[red] (D) -- node[right, font=\scriptsize] {8 km} (E);
+%     \end{tikzpicture}
+
+Jarak minimum yang dilewati Pak Kartono adalah $\dots$ km.
+% images: /uploads/diagrams/65c956deee9a2fe7ba0f2612399776da.png
+% Kunci: 23
+
+% === Soal 11 | Topik: lainnya | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Perhatikan pola bilangan berikut.
+Pola ke-1: 1
+
+Pola ke-2: $1-\frac{1}{2}$
+
+Pola ke-3: $1-\frac{1}{2}+\frac{1}{3}$
+
+Pola ke-4: $1-\frac{1}{2}+\frac{1}{3}-\frac{1}{4}$
+
+dan seterusnya $\dots$.
+
+Pada pola ke berapa nilainya paling dekat ke $0,75$.
+% Kunci: 9
+
+% === Soal 12 | Topik: teori-bilangan | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+When the numbers 917, 1457 and 1637 are each divided by a positive number $b$, they all have the same remainder $a$. What is the biggest value of $a+b$?
+% Kunci: 197
+
+% === Soal 13 | Topik: geometri | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Diketahui setengah lingkaran dengan diameter $PQ=20$ cm dan $O$ pada $PQ$ sehingga $OP=4$ cm. $R$ terletak pada setengah lingkaran dan $QS$ sejajar $OR$. Jika $SQ=\frac{3}{4}OR$, maka luas segi empat $ORSQ$ adalah $\dots$ cm$^2$.
+
+% \begin{tikzpicture}[scale=0.32]
+%         \draw[thin] (-4,0) -- (24,0);
+%         \draw (0,0) arc (180:0:10);
+%         \draw[thin] (4,-2) -- (4,12);
+%         \fill[blue] (0,0) circle (4pt) node[below left] {$P$};
+%         \fill[blue] (4,0) circle (4pt) node[below left] {$O$};
+%         \fill[blue] (20,0) circle (4pt) node[below right] {$Q$};
+%         \fill[blue] (4,8) circle (4pt) node[left] {$R$};
+%         \fill[blue] (20,6) circle (4pt) node[right] {$S$};
+%         \fill[gray!30] (4,0) -- (4,8) -- (20,6) -- (20,0) -- cycle;
+%         \draw[thick] (4,0) -- (4,8) -- (20,6) -- (20,0) -- cycle;
+%         \draw (19.2,0) -- (19.2,0.8) -- (20,0.8);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/e9e7a9db7fc669fe673a2430047139af.png
+% Kunci: 112
+
+% === Soal 14 | Topik: lainnya | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Siswa kelas 5$A$, 5$B$, dan 5$C$ SD Mutiara Bunda melakukan kegiatan pengumpulan dana amal pada peringatan hari Kesetiakawanan Sosial. Jumlah dana yang dikumpulkan oleh siswa kelas 5$A$, 5$B$, dan 5$C$ berturut-turut adalah Rp6.750.000, Rp10.800.000, dan Rp12.600.000. Jika perbandingan banyak siswa kelas 5$A$, 5$B$, dan 5$C$ adalah $5:6:7$ serta banyak siswa ketiga kelas tersebut adalah 90 orang, maka perbandingan rata-rata dana amal kelas 5$A$, 5$B$, dan 5$C$ adalah $\dots$.
+% Kunci: 3:4:4
+
+% === Soal 15 | Topik: kombinatorika | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Petak-petak persegi berikut terdiri dari empat warna, setiap warna akan diisi dengan pasangan-pasangan bilangan yang dipilih dari 0, 1, 2, 3, 4, 5, 6, yaitu pasangan (00), (01), (02), $\cdots$, (65), atau (66).
+
+% \begin{tikzpicture}[scale=0.9]
+%         \fill[gray!60] (0,2) rectangle (2,3);
+%         \fill[red!50] (2,2) rectangle (3,3);
+%         \fill[blue!50] (0,0) rectangle (1,2);
+%         \fill[red!50] (2,1) rectangle (3,2);
+%         \fill[green!50!gray!50] (1,0) rectangle (3,1);
+%         \draw (0,0) grid (3,3);
+%         \draw[thick] (1,1) rectangle (2,2);
+%         \fill[white] (1,1) rectangle (2,2);
+%         \draw (1,1) rectangle (2,2);
+%     \end{tikzpicture}
+
+Jumlah tiga bilangan pada setiap sisi persegi adalah 10 dan tidak ada pasangan yang sama dalam setiap persegi [(41) dan (14) adalah pasangan yang sama.
+
+Contoh persegi yang benar
+
+\begin{tabular}{|c|c|c|}
+\hline
+\cellcolor{gray!40}5 & \cellcolor{gray!40}1 & \cellcolor{red!30}4 \\
+\hline
+\cellcolor{blue!30}3 &  & \cellcolor{red!30}1 \\
+\hline
+\cellcolor{blue!30}2 & \cellcolor{green!30}3 & \cellcolor{green!30}5 \\
+\hline
+\end{tabular}
+
+Contoh persegi yang tidak benar (32 dipasang dua kali)
+
+\begin{tabular}{|c|c|c|}
+\hline
+\cellcolor{gray!40}5 & \cellcolor{gray!40}2 & \cellcolor{red!30}3 \\
+\hline
+\cellcolor{blue!30}3 &  & \cellcolor{red!30}2 \\
+\hline
+\cellcolor{blue!30}2 & \cellcolor{green!30}3 & \cellcolor{green!30}5 \\
+\hline
+\end{tabular}
+
+Jika petak berwarna abu-abu diisi dengan pasangan (55) maka banyak persegi yang mungkin adalah $\dots$.
+% images: /uploads/diagrams/d336653464961f938d6cf58ccdbc7563.png
+% Kunci: 15
+
+% === Soal 16 | Topik: teori-bilangan | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+If a three-digit integer greater than 200 leaves a remainder of 1 when divided by 2, 3, 4, and 5, then the number of such integers is $\dots$.
+% Kunci: 13
+
+% === Soal 17 | Topik: lainnya | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Alif membuka toko ``frozen food'' yang menjual bebek beku seharga Rp85.000 dengan modal Rp55.000 per ekor. Hari pertama terjual 20 ekor, hari kedua 28 ekor, dan hari ketiga 36 ekor. Jika seminggu pertama, penambahan jumlah bebek yang terjual per harinya adalah tetap maka hasil keuntungan penjualan bebek selama seminggu adalah $\dots$.
+% Kunci: 9240000
+
+% === Soal 18 | Topik: lainnya | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Rahayu dan Indah akan membuat sirup yang per liternya mengandung $10\%$ gula, $20\%$ pewarna merah, dan $30\%$ perisa Stroberi yang diperoleh dari campuran sirup A dan B. Kandungan sirup $A$ dan $B$ disajikan pada tabel berikut:
+
+\begin{tabular}{|c|c|c|c|}
+\hline
+\multirow{2}{*}{Jenis Sirup} & \multicolumn{3}{c|}{Kandungan per liter} \\
+\cline{2-4}
+ & Gula (\%) & Pewarna Merah (\%) & Perisa Stroberi (\%) \\
+\hline
+A & 7 & 5 & 6 \\
+\hline
+B & 14 & 40 & 62 \\
+\hline
+\end{tabular}
+
+Jika mereka mencampur sirup $A$ sebanyak 1 liter, maka banyaknya sirup $B$ yang dibutuhkan adalah $\dots$ liter.
+% Kunci: 0,75
+
+% === Soal 19 | Topik: kombinatorika | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Diberikan susunan huruf-huruf sebagai berikut:
+
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+ &  & A &  &  \\
+\hline
+ & B &  & C &  \\
+\hline
+D &  & E &  & F \\
+\hline
+ & G &  & H &  \\
+\hline
+ &  & I &  &  \\
+\hline
+\end{tabular}
+
+Setiap huruf di atas akan diberi warna merah atau biru. Banyak cara mewarnai sedemikian hingga setiap susunan tiga huruf sebaris, sekolom atau sediagonal yang tidak berwarna sama adalah $\dots$.
+% Kunci: 162
+
+% === Soal 20 | Topik: kombinatorika | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Diketahui petak-petak persegi berukuran $6 \times 7$ seperti gambar berikut.
+
+% \begin{tikzpicture}[scale=0.55]
+%         \draw (0,0) grid (7,6);
+%     \end{tikzpicture}
+
+Banyak bangun persegi panjang yang dapat dibuat melalui garis-garis vertikal dan horisontal pada gambar di atas, dan panjangnya sama dengan 2 kali lebar adalah $\dots$.
+% images: /uploads/diagrams/bca0c65bf12d6dbbb40cf6619a91a868.png
+% Kunci: 122
+
+% === Soal 21 | Topik: geometri | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Diketahui segitiga $ABC$ memiliki sudut siku-siku di $B$. Jika keliling dan luas $ABC$ berturut turut adalah 144 cm dan 504 cm$^2$, maka panjang $AC$ adalah $\dots$ cm.
+% Kunci: 65
+
+% === Soal 22 | Topik: geometri | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Perhatikan gambar persegi panjang $ABCD$ dengan ukuran $6 \times 9$ satuan panjang.
+
+% \begin{tikzpicture}[scale=0.5]
+%         \fill[gray!50] (6,4) rectangle (9,6);
+%         \fill[gray!50] (3,3) rectangle (9,4);
+%         \fill[gray!50] (2,2) rectangle (9,3);
+%         \fill[gray!50] (0,0) rectangle (9,2);
+%         \draw (0,0) grid (9,6);
+%         \draw[thick] (0,0) rectangle (9,6);
+%         \node[below left] at (0,0) {$A$};
+%         \node[below right] at (9,0) {$B$};
+%         \node[above right] at (9,6) {$C$};
+%         \node[above left] at (0,6) {$D$};
+%     \end{tikzpicture}
+
+Jika titik $E$ diletakkan diantara titik $B$ dan $C$, kemudian dibentuk ruas garis $AE$, sehingga ruas garis tersebut membagi daerah yang diarsir menjadi dua bagian yang luasnya sama, maka panjang $CE$ adalah $\dots$ satuan panjang.
+% images: /uploads/diagrams/1828047dfadaf6184315ed380d7e8eae.png
+% Kunci: 4/3
+
+% === Soal 23 | Topik: lainnya | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Rata-rata dari lima bilangan genap yang berbeda adalah 36. Jika bilangan terbesar dihilangkan, maka rata-rata dari empat bilangan yang tersisa adalah 31. Jika bilangan terkecil dihilangkan dan bilangan terbesar dimasukkan kembali, maka rata-rata dari empat bilangan yang tersisa adalah 38. Selisih dari bilangan terbesar dan terkecil adalah $\dots$.
+% Kunci: 28
+
+% === Soal 24 | Topik: kombinatorika | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Tim renang SD Mekarsari akan dipilih 4 murid dari 6 yang tersedia, yaitu Fani, Gita, Hana, Indra, Joko, dan Kiki. Fani dan Gita adalah perenang tercepat sehingga mereka harus selalu ada dalam tim. Banyak cara memilih anggota tim adalah $\dots$ cara.
+% Kunci: 6
+
+% === Soal 25 | Topik: geometri | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Perhatikan tiga buah segi tiga siku-siku $ABC$, $CDE$ dan $ECF$ dengan panjang sisi $AB=12$ cm, $BC=5$ cm, dan $CD=9$ cm, seperti pada gambar berikut.
+
+% \begin{tikzpicture}[scale=0.45]
+%         \coordinate (B) at (0,0);
+%         \coordinate (C) at (5,0);
+%         \coordinate (D) at (14,0);
+%         \coordinate (A) at (0,12);
+%         \coordinate (E) at (14,3.75);
+%         \coordinate (F) at (3.4375,3.75);
+%         \draw[thick] (A) -- (B) -- (C) -- cycle;
+%         \draw[thick] (C) -- (D) -- (E) -- cycle;
+%         \draw[thick] (F) -- (C) -- (E) -- cycle;
+%         \draw[thick] (F) -- (E);
+%         \draw (0.5,0) -- (0.5,0.5) -- (0,0.5);
+%         \draw (13.5,0) -- (13.5,0.5) -- (14,0.5);
+%         \node[above, blue] at (A) {$A$};
+%         \node[below left, blue] at (B) {$B$};
+%         \node[below, blue] at (C) {$C$};
+%         \node[below right, blue] at (D) {$D$};
+%         \node[right, blue] at (E) {$E$};
+%         \node[above left, blue] at (F) {$F$};
+%         \node[left] at (0,6) {12};
+%         \node[below] at (2.5,0) {5};
+%         \node[below] at (9.5,0) {9};
+%     \end{tikzpicture}
+
+Jika $FE$ sejajar $BD$, maka panjang $FE$ sama dengan $\dots$ cm.
+% images: /uploads/diagrams/158e38edf3639f53cda9b9b5749fc02f.png
+% Kunci: 169/16
+
+% === Soal 26 | Topik: lainnya | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Fauzan melompat sebanyak lima kali secara berurutan dari petak $A$ ke petak $B$ ke petak $C$ ke petak $D$ ke petak E dan berakhir di petak $F$.
+
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$A=\frac{1}{2}$ & $B=\frac{3}{4}$ & $C=\frac{3}{5}$ & $D=\frac{1}{4}$ & $E=\frac{3}{5}$ & $F=\frac{2}{5}$ \\
+\hline
+\end{tabular}
+
+Setiap melompat Fauzan mendapat nilai sebesar bilangan pada petak asal dikurangi bilangan pada petak tujuan. Pada lompatan ke berapa Fauzan mendapat nilai terbesar?
+% Kunci: lompatan ke-3
+
+% === Soal 27 | Topik: teori-bilangan | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Tambahkan beberapa tanda $+$ di antara angka pada suatu bilangan kemudian hasilnya kuadratkan. Sebagai contoh beberapa tanda $+$ ditambahkan pada bilangan 1025 dapat dibuat sebagai berikut.
+$(1+0+2+5)^2=64$
+
+$(10+2+5)^2=289$
+
+Lakukan proses yang sama pada bilangan 3456. Dari semua kemungkinan proses tersebut, tentukan selisih terkecil hasilnya dengan 3456.
+% Kunci: 513
+
+% === Soal 28 | Topik: geometri | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Observe the figure below. Determined the value of $x$.
+
+% \begin{tikzpicture}[scale=0.9]
+%         \coordinate (V1) at (0.000,0.000);
+%         \coordinate (V2) at (2.400,0.000);
+%         \coordinate (V3) at (3.673,1.273);
+%         \coordinate (V4) at (2.573,3.178);
+%         \coordinate (V5) at (0.787,2.528);
+%         \coordinate (V6) at (-0.667,0.795);
+%         \filldraw[thick,fill=gray!15] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- (V6) -- cycle;
+%         \draw[thin] (-1.3,0) -- (3.2,0);
+%         \draw[thin] (V3) -- (4.309,1.909);
+%         \draw[green!50!black] (-0.350,0.000) arc (180:130:0.35);
+%         \node[font=\small] at (-0.680,0.317) {$50^{\circ}$};
+%         \draw[green!50!black] (2.750,0.000) arc (0:45:0.35);
+%         \node[font=\small] at (3.093,0.287) {$45^{\circ}$};
+%         \draw[green!50!black] (3.885,1.485) arc (45:120:0.3);
+%         \node[font=\small] at (3.764,1.967) {$75^{\circ}$};
+%         \draw[green!50!black] (2.291,3.075) arc (200:300:0.3);
+%         \node[font=\small] at (2.333,2.520) {$2x$};
+%         \draw[green!50!black] (0.595,2.298) arc (230:380:0.3);
+%         \node[font=\small] at (1.189,1.955) {$3x$};
+%         \draw[green!50!black] (-0.474,0.565) arc (310:410:0.3);
+%         \node[font=\small] at (0.033,0.795) {$2x$};
+%         \foreach \p in {V1,V2,V3,V4,V6} \fill[blue!60] (\p) circle (2pt);
+%         \fill (V5) circle (2pt);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/7fbf8faf2b559cffafb1e7299fdf322f.png
+% Kunci: 50
+
+% === Soal 29 | Topik: lainnya | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Diketahui $a,b,c,d,e$ dan $f$ adalah bilangan bulat positif. Jika diketahui $\frac{a}{b}=\frac{c}{d}=\frac{e}{f}=9$, maka tentukan nilai dari $\frac{5a^2c-4c^2e+3e^3}{5b^2d-4d^2f+3f^3}$.
+% Kunci: 729
+
+% === Soal 30 | Topik: lainnya | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Diketahui area parkir menampung 18 kendaraan yang terdiri dari sepeda, sepeda motor, dan mobil. Total banyak roda dari 18 kendaraan tersebut adalah 52 (sepeda dan sepeda motor masing-masing 2 roda, mobil 4 roda). Jika banyak mobil 4 lebihnya dari banyak sepeda motor maka tentukan banyak masing-masing kendaraan pada area parkir tersebut.
+% Kunci: 6 sepeda, 4 sepeda motor, 8 mobil
+
+% === Soal 31 | Topik: geometri | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Gambar di bawah ini menunjukkan lima lingkaran yang sama besar. Satu lingkaran berada di tengah. Empat lingkaran lainnya masing-masing menyentuh lingkaran yang di tengah dan titik pusatnya merupakan titik-titik sudut persegi. Berapa rasio luas daerah yang diarsir pada lingkaran dengan luas daerah yang tidak diarsir pada lingkaran?
+
+% \begin{tikzpicture}[scale=0.9]
+%         \fill[gray!50] (0,0) circle (1);
+%         \fill[gray!50] (0,2) -- ++(225:1) arc (225:315:1) -- cycle;
+%         \fill[gray!50] (0,-2) -- ++(45:1) arc (45:135:1) -- cycle;
+%         \fill[gray!50] (2,0) -- ++(135:1) arc (135:225:1) -- cycle;
+%         \fill[gray!50] (-2,0) -- ++(-45:1) arc (-45:45:1) -- cycle;
+%         \draw (0,2) circle (1);
+%         \draw (-2,0) circle (1);
+%         \draw (2,0) circle (1);
+%         \draw (0,-2) circle (1);
+%         \draw (0,0) circle (1);
+%         \draw (0,2) -- (2,0) -- (0,-2) -- (-2,0) -- cycle;
+%     \end{tikzpicture}
+% images: /uploads/diagrams/b2cbd47c0e398c70f08b29950581befe.png
+% Kunci: 2:3
+
+% === Soal 32 | Topik: lainnya | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Berikut tabel ukuran sepatu sepuluh siswa kelas VI SD Cempaka Sari yang dinyatakan dalam dua digit
+
+\begin{tabular}{|c|c|}
+\hline
+Nama Siswa & Ukuran Sepatu \\
+\hline
+Amina & 3a \\
+\hline
+Tina & 36 \\
+\hline
+Anto & 4b \\
+\hline
+Budi & 42 \\
+\hline
+Sisca & 35 \\
+\hline
+Sugeng & 41 \\
+\hline
+Darma & 37 \\
+\hline
+Rizka & 3c \\
+\hline
+Ahmad & 38 \\
+\hline
+Novi & 3d \\
+\hline
+\end{tabular}
+
+Jika selisih ukuran sepatu Amina dan Anto minimum dan selisih ukuran sepatu Rizka dan Novi maksimum maka tentukanlah modus dari data ukuran sepatu di atas.
+% Kunci: 39
+
+% === Soal 33 | Topik: kombinatorika | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Ryan akan membuat password untuk handphone-nya yang terdiri dari 6 karakter berbeda, yang merupakan campuran angka dan simbol. Adapun simbol yang digunakan adalah !, @, \#, \$, \%, \&. Jika Ryan menempatkan sebuah simbol sebagai karakter pertama, dilanjutkan dengan angka, simbol, angka, simbol, dan angka, maka berapa banyak kemungkinan password yang dapat dibuat?
+% Kunci: 86400
+
+% === Soal 34 | Topik: kombinatorika | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Diberikan petak dua baris dan empat kolom seperti tampak pada gambar berikut
+
+\begin{tabular}{|c|c|c|c|}
+\hline
+$A$ & $B$ & $C$ & $D$ \\
+\hline
+$E$ & $F$ & $G$ & $H$ \\
+\hline
+\end{tabular}
+
+Huruf pada petak $A,B,C,D,E,F,G$ dan $H$ merupakan bilangan-bilangan yang setiap menit berubah bergantian dari kelipatan 2 dan kelipatan 3. Misalkan $X$ adalah jumlah bilangan pada seluruh petak pada menit ke 10 dan $Y$ adalah jumlah seluruh bilangan pada seluruh petak pada menit ke 20. Tentukan perbandingan $Y$ dan $X$.
+% Kunci: 1:1
+
+% === Soal 35 | Topik: teori-bilangan | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+If $a*b=\frac{(a+b)^2}{2}$, then find the value of $((2*0)*2)*5$.
+% Kunci: 169/2
+
+% === Soal 36 | Topik: kombinatorika | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Beberapa koin logam dengan jari-jari $1 cm$ ditempatkan sebanyak mungkin pada sebuah wadah berbentuk persegi dengan panjang sisi $30 cm$ sedemikian sehingga tidak ada koin yang saling tumpang tindih. Tentukan maksimal koin yang dapat ditempatkan pada wadah tersebut.
+% Kunci: 247
+
+% === Soal 37 | Topik: lainnya | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Diberikan sebelas bilangan genap berurutan dengan rata-rata 26. Jika ditambahkan dua bilangan genap lainnya yang berbeda, maka rata-rata bilangan tersebut menjadi 30. Berapakah bilangan genap positif yang ditambahkan jika kedua bilangan tersebut adalah bilangan terbesar dan terkecil yang mungkin ditambahkan.
+% Kunci: 2 dan 102
+
+% === Soal 38 | Topik: kombinatorika | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Diberikan delapan angka berbeda yaitu 1, 2, 3, 4, 5, 6, 7, 8 dan empat simbol operasi bilangan yaitu $+$, $-$, $\times$ dan $\div$. Akan disusun operasi yang melibatkan keempat simbol operasi dan semua angka yang diberikan, tentukanlah banyak susunan operasi yg dapat terjadi jika angka 3, 4 dan 8 selalu digunakan sebagai satu kesatuan.
+
+Contoh
+
+$834+5-12\times 6\div 7$
+
+$5\times 843+12-6\div 7$
+
+Bukan contoh
+
+$34+58-12\times 6\div 7$
+
+$83+4-1\times 6\div 7$
+% Kunci: 345600
+
+% === Soal 39 | Topik: kombinatorika | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Pilih enam bilangan dari bilangan-bilangan 1, 2, 3, 4, 5, 6, 7, 8 dan tempatkan pada lingkaran-lingkaran A, B, C, D, E dan F, sehingga bilangan di bawahnya merupakan selisih dari dua bilangan di atasnya, yaitu
+\begin{itemize}
+    \item F selisih dari D dan E.
+    \item D selisih dari A dan B.
+    \item E selisih dari B dan C.
+\end{itemize}
+
+% \begin{tikzpicture}[scale=1.0]
+%         \foreach \x/\lab in {0/A, 1.5/B, 3/C} {
+%             \draw[thick, fill=yellow!70] (\x,0) circle (0.45);
+%             \node at (\x,0) {\textbf{\lab}};
+%         }
+%         \foreach \x/\lab in {0.75/D, 2.25/E} {
+%             \draw[thick, fill=yellow!70] (\x,-1.2) circle (0.45);
+%             \node at (\x,-1.2) {\textbf{\lab}};
+%         }
+%         \draw[thick, fill=yellow!70] (1.5,-2.4) circle (0.45);
+%         \node at (1.5,-2.4) {\textbf{F}};
+%     \end{tikzpicture}
+
+Susunan akan dianggap sama jika merupakan hasil pencerminan dari susunan yang lain, seperti contoh berikut ini:
+
+% \begin{tikzpicture}[scale=0.85]
+%     \foreach \x/\lab in {0/A, 1.3/B, 2.6/C} {
+%         \draw[thick, fill=yellow!70] (\x,0) circle (0.4);
+%         \node at (\x,0) {\textbf{\lab}};
+%     }
+%     \foreach \x/\lab in {0.65/D, 1.95/E} {
+%         \draw[thick, fill=yellow!70] (\x,-1.1) circle (0.4);
+%         \node at (\x,-1.1) {\textbf{\lab}};
+%     }
+%     \draw[thick, fill=yellow!70] (1.3,-2.2) circle (0.4);
+%     \node at (1.3,-2.2) {\textbf{F}};
+%     \node at (3.6,-1.1) {\LARGE $=$};
+%     \foreach \x/\lab in {4.6/C, 5.9/B, 7.2/A} {
+%         \draw[thick, fill=yellow!70] (\x,0) circle (0.4);
+%         \node at (\x,0) {\textbf{\lab}};
+%     }
+%     \foreach \x/\lab in {5.25/E, 6.55/D} {
+%         \draw[thick, fill=yellow!70] (\x,-1.1) circle (0.4);
+%         \node at (\x,-1.1) {\textbf{\lab}};
+%     }
+%     \draw[thick, fill=yellow!70] (5.9,-2.2) circle (0.4);
+%     \node at (5.9,-2.2) {\textbf{F}};
+% \end{tikzpicture}
+
+Carilah susunan berbeda sebanyak mungkin yang memenuhi syarat-syarat tersebut dan tuliskan pada lembar jawaban yang tersedia.
+% images: /uploads/diagrams/5b57222c52a3501beaee793de355c893.png
+% images: /uploads/diagrams/28a0577bf76d5c5fdcea781734b7d509.png
+% Kunci: eksplorasi (38 susunan berbeda hingga pencerminan)
+
+% === Soal 40 | Topik: teori-bilangan | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Perhatikan tabel pengkodean berikut ini:
+
+\small
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+Kode & A & B & C & D & E & F & G & H & I & J & K & L & M \\
+\hline
+A1 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 \\
+\hline
+B6 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17 \\
+\hline
+\end{tabular}
+
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+Kode & N & O & P & Q & R & S & T & U & V & W & X & Y & Z \\
+\hline
+A1 & 14 & 15 & 16 & 17 & 18 & 19 & 20 & 21 & 22 & 23 & 24 & 25 & 26 \\
+\hline
+B6 & 18 & 19 & 20 & 21 & 22 & 23 & 24 & 25 & 26 & 1 & 2 & 3 & 4 \\
+\hline
+\end{tabular}
+
+Kode A1 menunjukkan pemasangan huruf A dengan bilangan 1, huruf B dengan bilangan 2, huruf C dengan bilangan 3 dan seterusnya. Sehingga dengan kode A1 kata JAYA $= 10+1+25+1 = 37$, sedangkan dengan kode B6 kata BOLA $= 46$.
+
+Catatan: Kode A1 $=$ B2 $=$ C3 $= \dots =$ Z26.
+\begin{itemize}
+    \item[(a)] Bila dengan kode Cn kata SAIN $= 59$, maka dengan kode Cn kata DATA $= \dots$
+    \item[(b)] Bila dengan kode Kn kata JAYA $= 75$, maka dengan kode Kn kata:
+
+    OLIMPIADE $= \dots$
+
+    SAIN $= \dots$
+
+    NASIONAL $= \dots$
+    \item[(c)] Kata Bahasa Indonesia terdiri dari 4 huruf merupakan nama suatu rempah-rempah dari bumi Indonesia. Jika dengan suatu kode, kata tersebut $= 36$, maka kode kata BAHAYA $= \dots$
+\end{itemize}
+% Kunci: eksplorasi (a) 42, (b) 124, 55, 83, (c) 30
+
+% === Soal 41 | Topik: kombinatorika | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Misalkan di dalam suatu keluarga terdapat 5 orang wanita, dimana 2 orang merupakan ibu dan 4 orang merupakan anak. Maka silsilah keluarga yang mungkin dapat digambarkan pada diagram berikut:
+
+% \begin{tikzpicture}[scale=0.8]
+%         \tikzset{kotak/.style={draw=blue!50!black, rounded corners=2pt, minimum width=0.9cm, minimum height=0.6cm}}
+%         \node[kotak] (I1) at (0,4) {I};
+%         \node[kotak] (IA) at (0,2.8) {I/A};
+%         \draw[gray] (I1) -- (IA);
+%         \draw[gray] (IA.south) -- (0,2.1);
+%         \draw[gray] (-2.4,2.1) -- (2.4,2.1);
+%         \foreach \x in {-2.4,-0.8,0.8,2.4} {
+%             \node[kotak] at (\x,1.4) {A};
+%             \draw[gray] (\x,2.1) -- (\x,1.7);
+%         }
+%         \node[kotak] (J1) at (6.6,4) {I};
+%         \draw[gray] (J1.south) -- (6.6,3.4);
+%         \draw[gray] (5.6,3.4) -- (7.6,3.4);
+%         \node[kotak] (JA) at (5.6,2.8) {A};
+%         \node[kotak] (JB) at (7.6,2.8) {I/A};
+%         \draw[gray] (5.6,3.4) -- (JA.north);
+%         \draw[gray] (7.6,3.4) -- (JB.north);
+%         \draw[gray] (JB.south) -- (7.6,2.1);
+%         \draw[gray] (6.8,2.1) -- (8.4,2.1);
+%         \node[kotak] (K1) at (6.8,1.4) {A};
+%         \node[kotak] (K2) at (8.4,1.4) {A};
+%         \draw[gray] (6.8,2.1) -- (K1.north);
+%         \draw[gray] (8.4,2.1) -- (K2.north);
+%     \end{tikzpicture}
+
+Keterangan: I $=$ Ibu, A $=$ Anak, I/A $=$ Ibu sekaligus anak.
+
+Buatlah semua diagram silsilah keluarga yang mungkin, jika diketahui suatu keluarga terdapat 7 wanita dimana 3 orang merupakan ibu dan 6 orang merupakan anak.
+% images: /uploads/diagrams/c3e879b966c5cb31d51b92c8346d80a7.png
+% Kunci: eksplorasi (gambar semua diagram silsilah yang mungkin)
+
+% === Soal 42 | Topik: kombinatorika | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Diketahui sebuah bangun persegi panjang berukuran $4 \times 5$ satuan, seperti terlihat pada gambar berikut:
+
+% \begin{tikzpicture}[scale=0.6]
+%         \draw (0,0) grid (5,4);
+%     \end{tikzpicture}
+
+Bangun tersebut akan dipotong menjadi dua bagian yang kongruen (sama bentuk dan sama luas) dengan mengikuti garis-garis yang sudah tersedia. Berikut adalah contoh hasil pemotongan yang benar.
+
+% \begin{tikzpicture}[scale=0.6]
+%         \draw (0,2) grid (3,4);
+%         \draw (0,0) grid (2,2);
+%         \draw[thick] (0,0) -- (0,4) -- (3,4) -- (3,2) -- (2,2) -- (2,0) -- cycle;
+%         \begin{scope}[xshift=4.5cm]
+%         \draw (1,2) grid (3,4);
+%         \draw (0,0) grid (3,2);
+%         \draw[thick] (1,4) -- (3,4) -- (3,0) -- (0,0) -- (0,2) -- (1,2) -- cycle;
+%         \end{scope}
+%     \end{tikzpicture}
+
+Selain contoh di atas, potonglah 15 persegi panjang $4 \times 5$ menjadi 15 pasang bangun kongruen yang berbeda. Tempel hasil pemotongan pada lembar jawab yang tersedia.
+% images: /uploads/diagrams/d22843e0ddb2813f3c2b06e4df024c3b.png
+% images: /uploads/diagrams/7432004d41e8efc1e5433351f61aeb07.png
+% Kunci: eksplorasi (15 pasang bangun kongruen berbeda)
+
+% === Soal 43 | Topik: lainnya | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Tono akan membeli 4 roti isi pada toko roti OSN, yang setiap roti memiliki satu rasa. Roti yang akan dibeli Tono minimal 3 rasa berbeda dengan maksimal 2 rasa buah. Roti isi yang tersedia beserta harganya disajikan dalam tabel berikut:
+
+\begin{tabular}{|c|c|}
+\hline
+Roti Isi & Harga (Rp) \\
+\hline
+Strawberry (S) & 6000 \\
+\hline
+Keju (K) & 6500 \\
+\hline
+Abon (A) & 7000 \\
+\hline
+Nanas (N) & 7500 \\
+\hline
+Jeruk (J) & 6000 \\
+\hline
+\end{tabular}
+
+Jika Tono hanya memiliki uang Rp 26.500,--, maka tentukan semua kemungkinan roti isi yang dapat dibeli.
+% Kunci: eksplorasi (19 kemungkinan; contoh: SSKA Rp25.500)
+
+% === Soal 44 | Topik: kombinatorika | Sumber: OSN SD 2025 | Tipe: fillinblank ===
+Diketahui lima bangun yang tersusun dari empat persegi yang sisi-sisinya berukuran satu satuan panjang sebagai berikut:
+
+% \begin{tikzpicture}[scale=0.5]
+%         \tikzset{petak/.style={draw=black!70}}
+%         \foreach \x/\y in {0/1,0/0,1/0,2/0} \filldraw[petak,fill=red!75!black] (\x,\y) rectangle ++(1,1);
+%         \begin{scope}[xshift=4cm]
+%         \foreach \x/\y in {1/1,0/0,1/0,2/0} \filldraw[petak,fill=cyan!60] (\x,\y) rectangle ++(1,1);
+%         \end{scope}
+%         \begin{scope}[xshift=0.7cm, yshift=-2.8cm]
+%         \foreach \x/\y in {0/0,1/0,0/1,1/1} \filldraw[petak,fill=yellow!80!red] (\x,\y) rectangle ++(1,1);
+%         \end{scope}
+%         \begin{scope}[xshift=3.5cm, yshift=-2.8cm]
+%         \foreach \x/\y in {0/1,1/1,1/0,2/0} \filldraw[petak,fill=violet!60!black] (\x,\y) rectangle ++(1,1);
+%         \end{scope}
+%         \begin{scope}[xshift=1.5cm, yshift=-4.6cm]
+%         \foreach \x in {0,...,3} \filldraw[petak,fill=green!40!black] (\x,0) rectangle ++(1,1);
+%         \end{scope}
+%     \end{tikzpicture}
+
+Susunlah seluruh bangun tersebut dengan ketentuan sebagai berikut:
+\begin{itemize}
+    \item Bangun yang dihasilkan tidak boleh terpisah.
+    \item Bangun boleh digunakan secara bolak-balik.
+    \item Bangun yang terbentuk harus berada pada persegi berukuran $5 \times 5$ satuan.
+    \item Antar bangun terhubung secara bersisian (dua sisi persegi berimpit).
+    \item Bentuk susunan bangun dianggap sama jika merupakan pencerminan atau hasil rotasi.
+\end{itemize}
+Berikut adalah contoh cara menyusun lima bangun yang memenuhi ketentuan tersebut dengan keliling 28 satuan:
+
+% \begin{tikzpicture}[scale=0.55]
+%         \draw[gray] (0,0) grid (5,5);
+%         \foreach \x/\y in {0/1,0/2,0/3,0/4} \filldraw[fill=green!40!black,draw=gray] (\x,\y) rectangle ++(1,1);
+%         \foreach \x/\y in {2/4,3/4,3/3,4/3} \filldraw[fill=violet!60!black,draw=gray] (\x,\y) rectangle ++(1,1);
+%         \foreach \x/\y in {2/2,3/2,2/1,3/1} \filldraw[fill=yellow!80!red,draw=gray] (\x,\y) rectangle ++(1,1);
+%         \foreach \x/\y in {4/2,4/1,4/0,3/0} \filldraw[fill=red!75!black,draw=gray] (\x,\y) rectangle ++(1,1);
+%         \foreach \x/\y in {1/1,0/0,1/0,2/0} \filldraw[fill=cyan!60,draw=gray] (\x,\y) rectangle ++(1,1);
+%         \draw[thick] (0,0) rectangle (5,5);
+%     \end{tikzpicture}
+
+Berdasarkan ketentuan yang telah dijelaskan, arsirlah sebanyak sepuluh susunan bangun berbeda yang memiliki keliling 26 satuan pada lembar jawaban yang tersedia.
+% images: /uploads/diagrams/70e0709b5715c91bdf9b37b7ef2d28d1.png
+% images: /uploads/diagrams/417845e000af625647a2fe5934fc42ac.png
+% Kunci: eksplorasi (arsir 10 susunan berbeda berkeliling 26)

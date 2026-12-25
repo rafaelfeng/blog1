@@ -1,0 +1,45 @@
+% === Soal 12 | Topik: kombinatorika | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Diberikan bilangan-bilangan seperti tampak pada gambar berikut:
+
+% \begin{tikzpicture}[x=7mm,y=7mm,line width=1.1mm,line cap=round]
+%         \newcommand{\segdigit}[2]{
+%             \begin{scope}[shift={(#1*1.7,0)}]
+%                 \coordinate (a1) at (0,2); \coordinate (a2) at (1,2);
+%                 \coordinate (b1) at (1,2); \coordinate (b2) at (1,1);
+%                 \coordinate (c1) at (1,1); \coordinate (c2) at (1,0);
+%                 \coordinate (d1) at (0,0); \coordinate (d2) at (1,0);
+%                 \coordinate (e1) at (0,1); \coordinate (e2) at (0,0);
+%                 \coordinate (f1) at (0,2); \coordinate (f2) at (0,1);
+%                 \coordinate (g1) at (0,1); \coordinate (g2) at (1,1);
+%                 \foreach \s in {#2} { \draw (\s1) -- (\s2); }
+%             \end{scope}
+%         }
+%         \segdigit{0}{b,c}
+%         \segdigit{1}{a,b,g,e,d}
+%         \segdigit{2}{a,b,c,d,g}
+%         \segdigit{3}{f,g,b,c}
+%         \segdigit{4}{a,f,g,c,d}
+%         \segdigit{5}{a,f,e,d,c,g}
+%         \segdigit{6}{a,b,c}
+%         \segdigit{7}{a,b,c,d,e,f,g}
+%         \segdigit{8}{a,b,c,d,f,g}
+%         \segdigit{9}{a,b,c,d,e,f}
+%     \end{tikzpicture}
+
+Bilangan Rotasi adalah bilangan yang jika diputar 180 derajat hasilnya merupakan suatu bilangan.
+
+Contoh:
+
+\begin{tabular}{|c|c|c|}
+\hline
+25 & Jika diputar 180 derajat menjadi & 52 \\
+\hline
+36 & Jika diputar 180 derajat menjadi & bukan bilangan \\
+\hline
+\end{tabular}
+
+Jadi 25 merupakan bilangan rotasi, sedangkan 36 bukan merupakan bilangan rotasi.
+
+Banyak Bilangan Rotasi yang hasil rotasinya lebih dari 1000 dan kurang dari 2021 adalah $\dots$.
+% images: /uploads/diagrams/2661046624d6c77862d3deaed663fef0.png
+% Kunci: 306

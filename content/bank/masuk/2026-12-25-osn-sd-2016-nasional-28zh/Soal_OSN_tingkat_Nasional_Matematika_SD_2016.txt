@@ -1,0 +1,643 @@
+% Judul  : Soal OSN tingkat Nasional Matematika SD 2016
+% Bundle : SD / OSN SD
+% Set ID : soal-osn-tingkat-nasional-matematika-sd-2ckkgx
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SD.
+% Item   : 44
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Banyak pasangan bilangan prima antara 1 -- 50 yang jumlahnya 60 adalah $\dots$.
+% Kunci: 5
+
+% === Soal 2 | Topik: geometri | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Luas daerah yang diarsir pada gambar di bawah ini adalah $\dots$ cm$^{2}$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.45]
+%         \fill[gray!45] (8,-1) -- (10,-3) -- (10,-4) -- (8,-3) -- (7,-5) -- (7,-8) -- (6,-9) -- (6,-5) -- (4,-6) -- (2,-5) -- (2,-9) -- (1,-8) -- (1,-4) -- (0,-6) -- (0,-4) -- (2,-2) -- (6,-3) -- (7,-3) -- cycle;
+%         \draw (8,-1) -- (10,-3) -- (10,-4) -- (8,-3) -- (7,-5) -- (7,-8) -- (6,-9) -- (6,-5) -- (4,-6) -- (2,-5) -- (2,-9) -- (1,-8) -- (1,-4) -- (0,-6) -- (0,-4) -- (2,-2) -- (6,-3) -- (7,-3) -- cycle;
+%         \foreach \x in {0,...,11} {
+%             \foreach \y in {0,...,10} {
+%                 \fill (\x,-\y) circle (0.06);
+%             }
+%         }
+%         \draw (11.4,-10) -- (12.4,-10) -- (12.4,-9);
+%         \node[right] at (12.4,-9.4) {1 cm};
+%         \node[below] at (11.9,-10) {1 cm};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/00312f0ec36454901dda36a350a1d1fa.png
+% Kunci: 29,75
+
+% === Soal 3 | Topik: lainnya | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Jika $a \otimes b = \frac{a \times b}{a+b}$ maka $(6 \otimes 3) \otimes (-4) = \dots$.
+% Kunci: 4
+
+% === Soal 4 | Topik: teori-bilangan | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Vida mengumpulkan data tentang rasa es krim kesukaan teman-teman sekelasnya. Hasilnya ditampilkan seperti berikut:
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[x=1.7cm,y=0.45cm]
+%         \fill[red!6] (0,0) rectangle (6,9);
+%         \foreach \y in {0,...,9} {
+%             \draw[gray] (0,\y) -- (6,\y);
+%             \node[left,font=\small] at (0,\y) {\y};
+%         }
+%         \draw (0,0) -- (0,9);
+%         \node[above right,font=\small\bfseries] at (-0.5,9.3) {Banyak siswa};
+%         \node[font=\large\bfseries] at (3,11.3) {Rasa Es Krim Kesukaan};
+%         \draw (-0.7,-1.6) rectangle (6.3,12.3);
+%         \foreach \i/\v/\n in {1/6/Vanila,2/8/Coklat,3/5/Stroberi,4/2/Mangga,5/4/Durian} {
+%             \fill[red!65!black] (\i-0.2,0) rectangle (\i+0.2,\v);
+%             \node[above,font=\scriptsize] at (\i,\v) {\v};
+%             \node[below,font=\footnotesize\bfseries] at (\i,0) {\n};
+%         }
+%     \end{tikzpicture}
+
+Persentase banyak teman Vida yang menyukai es krim coklat atau durian adalah $\dots$.
+% images: /uploads/diagrams/554806fc91e3fdbaa64f2469bae5c891.png
+% Kunci: 48%
+
+% === Soal 5 | Topik: teori-bilangan | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Jika 15\% dari $\frac{4}{5}$ uang Rani adalah Rp45.000,00, maka $\frac{5}{6}$ uang Rani adalah $\dots$.
+% Kunci: Rp312.500,00
+
+% === Soal 6 | Topik: teori-bilangan | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Banyak digit hasil operasi bilangan $32^{17} \times 5^{80}$ adalah $\dots$.
+% Kunci: 82
+
+% === Soal 7 | Topik: lainnya | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Banyak siswa kelas V-A adalah 30 orang. Mereka akan mengikuti Lomba Permainan Tradisional berkelompok. Tiap kelas boleh mengirimkan lebih dari satu kelompok untuk setiap jenis permainan tetapi setiap siswa hanya boleh mengikuti satu jenis permainan. Banyak anggota kelompok yang dibutuhkan untuk setiap jenis permainan dapat dilihat pada tabel berikut:
+
+\begin{tabular}{|c|c|}
+    \hline
+    Balap Bakiak & 4 orang\\\hline
+    Tarik Tambang & 6 orang\\\hline
+    Joget Balon & 2 orang\\\hline
+    Tongkat Estafet & 3 orang\\\hline
+\end{tabular}
+
+Jika semua jenis permainan diikuti oleh siswa kelas V-A, maka banyak kelompok yang dapat diusulkan kelas V-A paling sedikit adalah $\dots$ kelompok.
+% Kunci: 7
+
+% === Soal 8 | Topik: teori-bilangan | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Bilangan Asli berurutan diletakkan mengikuti pola seperti pada tabel berikut. Bilangan 2016 terletak pada kolom (huruf) $\dots$.
+% Kunci: A
+
+% === Soal 9 | Topik: lainnya | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Diberikan tiga bilangan bulat positif $a, b$ dan $c$ sedemikian sehingga $a : b = b : c = c : a$. Nilai dari $\frac{(150 \times a) + (200 \times b) + (250 \times c)}{a + (3 \times b) - (2 \times c)}$ adalah $\dots$.
+% Kunci: 300
+
+% === Soal 10 | Topik: lainnya | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Rata-rata delapan bilangan adalah 15. Jika delapan bilangan tersebut ditambah dengan bilangan kesembilan dan kesepuluh, maka rata-ratanya menjadi 60. Jika delapan bilangan tersebut hanya ditambah dengan bilangan kesembilan, maka rata-ratanya menjadi 30. Selisih bilangan kesembilan dan kesepuluh adalah $\dots$.
+% Kunci: 180
+
+% === Soal 11 | Topik: lainnya | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+The sum of three numbers $x, y$ and $z$ is 180. If sum of $x$ and $y$ is 130, sum of $x$ and $z$ is 110 then $y + z - x$ equal to $\dots$.
+% Kunci: 60
+
+% === Soal 12 | Topik: geometri | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Diketahui sebuah kubus dengan panjang rusuk $a$ satuan panjang. Jika kubus itu dilubangi sedemikian rupa dengan lubang berbentuk susunan dua kubus yang panjang rusuknya masing-masing setengah panjang rusuk kubus sebelumnya, maka akan dihasilkan bangun ruang seperti di bawah ini. Hitunglah luas permukaan bangun ruang tersebut.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9]
+%         \draw (0,0) rectangle (4,4);
+%         \draw (4,0) -- (6,1.4) -- (6,5.4);
+%         \filldraw[fill=gray!70] (0,4) -- (4,4) -- (6,5.4) -- (2,5.4) -- cycle;
+%         \filldraw[fill=white] (1.5,4.35) -- (3.5,4.35) -- (4.5,5.05) -- (2.5,5.05) -- cycle;
+%         \fill[gray!70] (1.5,2.35) -- (3.5,2.35) -- (4.5,3.05) -- (2.5,3.05) -- cycle;
+%         \filldraw[fill=white,dashed] (2.25,2.525) -- (3.25,2.525) -- (3.75,2.875) -- (2.75,2.875) -- cycle;
+%         \draw[dashed] (1.5,2.35) -- (3.5,2.35) -- (4.5,3.05) -- (2.5,3.05) -- cycle;
+%         \foreach \p in {(1.5,4.35),(3.5,4.35),(4.5,5.05),(2.5,5.05)} \draw[dashed] \p -- ++(0,-2);
+%         \filldraw[fill=gray!70,dashed] (2.25,1.525) -- (3.25,1.525) -- (3.75,1.875) -- (2.75,1.875) -- cycle;
+%         \foreach \p in {(2.25,2.525),(3.25,2.525),(3.75,2.875),(2.75,2.875)} \draw[dashed] \p -- ++(0,-1);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/543c086bab2d50df7afc39868c780255.png
+% Kunci: 15a^2/2
+
+% === Soal 13 | Topik: lainnya | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Sembilan puluh kelereng dimasukkan ke dalam empat kotak. Perbandingan isi kelereng di dalam kotak I, II dan III adalah 2:3:4. Jika isi kotak IV paling banyak di antara semua kotak, maka banyak kelereng minimal pada kotak IV adalah $\dots$.
+% Kunci: 36
+
+% === Soal 14 | Topik: geometri | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+If ABCD is a square and $\angle APB : \angle CQR = 12 : 21$, then $\angle PBC$ is $\dots ^{o}$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+%         \coordinate (A) at (0,4);
+%         \coordinate (B) at (4,4);
+%         \coordinate (C) at (4,0);
+%         \coordinate (D) at (0,0);
+%         \coordinate (Q) at (2,0);
+%         \coordinate (R) at (1.1,-1.8);
+%         \coordinate (P) at (2.667,1.333);
+%         \filldraw[fill=green!15] (P) -- ++(63.4:0.4) arc (63.4:135:0.4) -- cycle;
+%         \filldraw[fill=green!15] (Q) -- ++(0:0.4) arc (0:-116.6:0.4) -- cycle;
+%         \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%         \draw (A) -- (C);
+%         \draw (B) -- (R);
+%         \foreach \p in {A,B,C,D,P,Q,R} \fill[blue!70!black] (\p) circle (0.05);
+%         \node[above left] at (A) {A};
+%         \node[above right] at (B) {B};
+%         \node[below right] at (C) {C};
+%         \node[below left] at (D) {D};
+%         \node[left] at (P) {P};
+%         \node[above left] at (Q) {Q};
+%         \node[left] at (R) {R};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/7eab6cb9215f2eedd7e213bfc4ab9c01.png
+% Kunci: 15
+
+% === Soal 15 | Topik: lainnya | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Andika memiliki lima kartu yang masing-masing bertuliskan bilangan satu digit $a$, $b$, $c$, $d$ dan $e$. Andika mengambil dua kartu secara acak, kemudian mencatat selisih dari kedua bilangan yang tertulis pada kartu tersebut. Beberapa hasil operasi bilangan yang muncul pada catatan Andika adalah 1, 2, 4, 6, 7. Nilai terbesar yang mungkin dari $a + b + c + d + e$ adalah $\dots$.
+% Kunci: 34
+
+% === Soal 16 | Topik: teori-bilangan | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Baharuddin mempunyai koleksi kerajinan tangan yang berasal dari beberapa provinsi seperti ditampilkan pada tabel berikut:
+
+\begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+    & \multicolumn{5}{c|}{Bahan}\\\hline
+    Provinsi & Kain & Kayu & Kulit & Logam & Keramik\\\hline
+    Kalimantan Barat & 8 & 10 & 18 & 13 & 9\\\hline
+    Kalimantan Selatan & 7 & 12 & 12 & 15 & 12\\\hline
+    Kalimantan Timur & 12 & 4 & 11 & 18 & 5\\\hline
+    Sulawesi Selatan & 14 & 6 & 16 & 3 & 4\\\hline
+    Sulawesi Utara & 18 & 12 & 9 & 32 & 8\\\hline
+    Sulawesi Tengah & 4 & 3 & 12 & 30 & 6\\\hline
+    Sulawesi Tenggara & 17 & 20 & 21 & 8 & 10\\\hline
+\end{tabular}
+
+Kerajinan dari jenis bahan apa yang dimiliki Baharuddin yang persentase koleksi dari Kalimantan lebih besar dibandingkan Sulawesi?
+% Kunci: Kulit dan Keramik
+
+% === Soal 17 | Topik: kombinatorika | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Bilangan 2016 dapat ditulis sebagai jumlah dari bilangan asli berurutan (contoh untuk jumlah tiga bilangan : $2016 = 671 + 672 + 673$). Berapa banyak cara untuk menuliskannya, bila banyak bilangan yang dijumlahkan empat bilangan atau lebih?
+% Kunci: 4
+
+% === Soal 18 | Topik: kombinatorika | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Persegi panjang berukuran 3 cm $\times$ 2 cm dapat ditutup oleh persegi panjang 2 cm $\times$ 1 cm atau 1 cm $\times$ 2 cm dengan berbagai cara seperti tampak pada gambar di bawah ini.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.6]
+%         \draw[step=1] (0,0) grid (3,2);
+%         \draw[line width=2pt] (0.5,0.25) -- (0.5,1.75);
+%         \draw[line width=2pt] (1.25,0.5) -- (2.75,0.5);
+%         \draw[line width=2pt] (1.25,1.5) -- (2.75,1.5);
+%     \end{tikzpicture}
+
+Berapa banyak cara bangun berikut dapat ditutup dengan persegi panjang 2 cm $\times$ 1 cm atau 1 cm $\times$ 2 cm?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.6]
+%         \draw (2,2) rectangle (6,4);
+%         \draw (2,2) -- (2,4);
+%         \draw (3,2) -- (3,4);
+%         \draw (4,2) -- (4,4);
+%         \draw (5,2) -- (5,4);
+%         \draw (2,3) -- (6,3);
+%         \draw (0,0) rectangle (3,2);
+%         \draw (1,0) -- (1,2);
+%         \draw (2,0) -- (2,2);
+%         \draw (0,1) -- (3,1);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/b7b98e0f98a381cc69bd808e257e97b9.png
+% images: /uploads/diagrams/7662e06fb5ad9023afc6778e9473e376.png
+% Kunci: 15
+
+% === Soal 19 | Topik: geometri | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Terdapat lima kartu berbentuk persegi panjang berukuran 8 cm $\times$ 4 cm. Kartu-kartu tersebut kemudian disusun bertumpuk seperti terlihat pada gambar di bawah ini. Berapa luas daerah tumpukan kartu yang tampak?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.45]
+%         \fill[cyan!40,draw=black] (0,4) rectangle (8,8);
+%         \fill[orange!70,draw=black] (2,3) rectangle (10,7);
+%         \fill[green!60!black!80,draw=black] (4,2) rectangle (12,6);
+%         \fill[yellow!90,draw=black] (6,1) rectangle (14,5);
+%         \fill[pink!60,draw=black] (8,0) rectangle (16,4);
+%         \node[below,font=\scriptsize] at (1,4) {2 cm};
+%         \node[below,font=\scriptsize] at (3,3) {2 cm};
+%         \node[below,font=\scriptsize] at (5,2) {2 cm};
+%         \node[below,font=\scriptsize] at (7,1) {2 cm};
+%         \node[right,font=\scriptsize] at (8,7.5) {1 cm};
+%         \node[right,font=\scriptsize] at (10,6.5) {1 cm};
+%         \node[right,font=\scriptsize] at (12,5.5) {1 cm};
+%         \node[right,font=\scriptsize] at (14,4.5) {1 cm};
+%         \node[below,font=\scriptsize] at (12,0) {8 cm};
+%         \node[right,font=\scriptsize] at (16,2) {4 cm};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/32ed2449dbdca72cd40e661d6c999cb8.png
+% Kunci: 88
+
+% === Soal 20 | Topik: teori-bilangan | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Diketahui lima pecahan $\frac{1}{3}, \frac{1}{6}, \frac{1}{9}, \frac{1}{12}$ dan $\frac{1}{15}$. Empat dari lima pecahan tersebut dilambangkan dengan huruf $a$, $b$, $c$ dan $d$. Jika $a + b + c = \frac{7}{12}$ dan $c \times d = \frac{1}{45}$ maka nilai $d = \dots$.
+% Kunci: 1/15
+
+% === Soal 21 | Topik: geometri | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Melalui titik $P$ di dalam segitiga $ABC$ dibuat garis sejajar sisi-sisi segitiga seperti tampak pada gambar di bawah ini.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8,>=stealth]
+%         \coordinate (A) at (2.180,4.640);
+%         \coordinate (B) at (0.000,0.000);
+%         \coordinate (C) at (6.500,1.100);
+%         \coordinate (P) at (3.686,1.478);
+%         \draw (A) -- (B) -- (C) -- cycle;
+%         \draw (0.436,0.928) -- (5.636,1.808);
+%         \draw (1.526,3.248) -- (4.550,0.770);
+%         \draw (3.250,0.550) -- (4.340,2.870);
+%         \draw[->] (1.025,2.181) -- (1.155,2.459);
+%         \draw[->] (3.129,1.935) -- (2.947,2.083);
+%         \draw[->] (3.055,0.517) -- (3.445,0.583);
+%         \draw[->] (2.880,1.342) -- (3.192,1.394);
+%         \draw[->] (4.470,2.764) -- (4.210,2.976);
+%         \draw[->] (3.762,1.640) -- (3.828,1.780);
+%         \fill (P) circle (0.07);
+%         \fill[blue!70!black] (A) circle (0.06); \fill[blue!70!black] (B) circle (0.06); \fill[blue!70!black] (C) circle (0.06);
+%         \node[above] at (A) {A};
+%         \node[below left] at (B) {B};
+%         \node[right] at (C) {C};
+%         \node[above] at (2.9,2.05) {P};
+%         \node at (2.933,3.059) {15};
+%         \node at (1.843,0.739) {10};
+%         \node at (5.093,1.289) {6};
+%     \end{tikzpicture}
+
+Jika luas jajar genjang berturut-turut adalah 6 cm$^{2}$, 10 cm$^{2}$ dan 15 cm$^{2}$, maka luas segitiga $ABC$ adalah $\dots$ cm$^{2}$.
+% images: /uploads/diagrams/635f2fb61ab47588b4028ac0538d3fe3.png
+% Kunci: 50
+
+% === Soal 22 | Topik: teori-bilangan | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Diketahui bilangan empat digit $abcd$ yang semua angkanya berbeda. Jika $a \times d = b \times c$ maka bilangan empat digit $abcd$ terbesar adalah $\dots$.
+% Kunci: 9632
+
+% === Soal 23 | Topik: lainnya | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Suatu kelas yang terdiri dari 30 siswa membentuk dua kelompok belajar A dan B yang masing-masing beranggotakan 20 dan 10 siswa. Nilai rata-rata hasil ulangan kelompok A dan B masing-masing 70 dan 60. Selanjutnya 5 siswa dari kelompok belajar A pindah ke kelompok belajar B sehingga didapatkan rata-rata hasil ulangan dari kedua kelompok sama. Jika nilai ulangan dari 5 siswa yang pindah kelompok tersebut berurutan, maka nilai ulangan terkecil dari 5 siswa tersebut adalah $\dots$.
+% Kunci: 78
+
+% === Soal 24 | Topik: kombinatorika | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Terdapat 5 petak yang bisa diisi dengan huruf a atau b.
+
+Sebagai contoh,
+
+\begin{tabular}{|c|c|c|c|c|}
+    \hline
+    b&a&b&a&b\\\hline
+\end{tabular}
+
+Ada berapa banyak susunan huruf a atau b dalam lima petak yang berawal atau berakhir dengan huruf b?
+% Kunci: 24
+
+% === Soal 25 | Topik: lainnya | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Peserta lomba ``Pemburu Harta Karun'' harus melewati tepat satu kali semua lintasan sesuai dengan arah panah seperti pada gambar di bawah. Peserta yang melewati setiap pos (K, L, M, N dan J) harus mengambil satu bendera yang tersedia di pos tersebut (di setiap pos disediakan beberapa bendera). Pemenang lomba adalah peserta yang berhasil mengumpulkan bendera terbanyak. Berapa banyak bendera maksimal yang harus dikumpulkan supaya menjadi juara?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8,>=stealth]
+%         \coordinate (J) at (2.700,-2.280);
+%         \coordinate (K) at (5.680,-3.470);
+%         \coordinate (L) at (6.420,-5.880);
+%         \coordinate (M) at (3.150,-6.830);
+%         \coordinate (N) at (0.520,-3.950);
+%         \draw (0.520,-3.950) .. controls (1.400,-1.000) and (5.000,-0.600) .. (5.680,-3.470);
+%         \draw[->] (1.602,-2.227) -- (1.775,-2.088);
+%         \draw (0.520,-3.950) .. controls (2.000,-4.600) and (2.900,-5.600) .. (3.150,-6.830);
+%         \draw[->] (2.296,-5.172) -- (2.374,-5.261);
+%         \draw (3.150,-6.830) .. controls (1.800,-6.400) and (0.800,-5.200) .. (0.520,-3.950);
+%         \draw[->] (1.434,-5.698) -- (1.354,-5.605);
+%         \draw[->,shorten >=1pt] (J) -- (N);
+%         \draw[->,shorten >=1pt] (J) -- (K);
+%         \draw[->,shorten >=1pt] (K) -- (L);
+%         \draw[->,shorten >=1pt] (L) -- (M);
+%         \draw[->,shorten >=1pt] (M) -- (J);
+%         \fill[blue!70!black] (J) circle (0.06);
+%         \node[below left] at (J) {\textbf{J}};
+%         \draw (J) -- ++(0,1.9);
+%         \filldraw[fill=gray!25] (2.700,-0.380) -- ++(0.7,-0.38) -- ++(-0.7,-0.42) -- cycle;
+%         \fill[blue!70!black] (K) circle (0.06);
+%         \node[right] at (K) {\textbf{K}};
+%         \draw (K) -- ++(0,1.9);
+%         \filldraw[fill=gray!25] (5.680,-1.570) -- ++(0.7,-0.38) -- ++(-0.7,-0.42) -- cycle;
+%         \fill[blue!70!black] (L) circle (0.06);
+%         \node[below right] at (L) {\textbf{L}};
+%         \draw (L) -- ++(0,1.9);
+%         \filldraw[fill=gray!25] (6.420,-3.980) -- ++(0.7,-0.38) -- ++(-0.7,-0.42) -- cycle;
+%         \fill[blue!70!black] (M) circle (0.06);
+%         \node[below] at (M) {\textbf{M}};
+%         \draw (M) -- ++(0,1.9);
+%         \filldraw[fill=gray!25] (3.150,-4.930) -- ++(0.7,-0.38) -- ++(-0.7,-0.42) -- cycle;
+%         \fill[blue!70!black] (N) circle (0.06);
+%         \node[below left] at (N) {\textbf{N}};
+%         \draw (N) -- ++(0,1.9);
+%         \filldraw[fill=gray!25] (0.520,-2.050) -- ++(0.7,-0.38) -- ++(-0.7,-0.42) -- cycle;
+%     \end{tikzpicture}
+% images: /uploads/diagrams/35576766a1878a84cb1c5f07bb8db387.png
+% Kunci: 10
+
+% === Soal 26 | Topik: geometri | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Luas daerah yang diarsir di bawah ini adalah 80 cm$^{2}$. Tentukan nilai $a$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.5]
+%         \fill[gray!60] (0,0) rectangle (3,10);
+%         \fill[gray!60] (7,0) rectangle (10,10);
+%         \fill[gray!60] (3,2.5) rectangle (7,7.5);
+%         \draw (0,0) rectangle (3,10);
+%         \draw (7,0) rectangle (10,10);
+%         \draw (3,2.5) -- (7,2.5);
+%         \draw (3,7.5) -- (7,7.5);
+%         \draw[dashed] (3,2.5) -- (3,7.5);
+%         \draw[dashed] (7,2.5) -- (7,7.5);
+%         \draw[<->] (0,-1) -- (10,-1);
+%         \node[below] at (5,-1) {10 cm};
+%         \draw[<->] (11,0) -- (11,10);
+%         \node[right] at (11,5) {10 cm};
+%         \draw[<->] (3,1) -- (7,1);
+%         \node[below] at (5,1) {4 cm};
+%         \node[right] at (7,5) {$a$};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/3a5e23393dd2c39abb72a2e65b22f44f.png
+% Kunci: 5
+
+% === Soal 27 | Topik: lainnya | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Ucok dan Alisa bersepeda mengelilingi lapangan secara bersamaan dengan arah yang sama dan berangkat dari titik yang sama. Ucok dan Alisa masing-masing bersepeda dengan kecepatan 8 km/jam dan 4 km/jam. Setelah menempuh satu putaran Ucok beristirahat 5 menit, kemudian dia bersepeda kembali. Setelah 20 menit bersepeda Ucok dan Alisa berada di posisi yang sama. Berapakah keliling lapangan tersebut?
+% Kunci: 2/3 km
+
+% === Soal 28 | Topik: teori-bilangan | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Andi menuliskan semua bilangan empat digit yang memenuhi tiga sifat berikut:
+\begin{itemize}
+    \item Kelipatan 9
+    \item Angka ribuan adalah 3
+    \item Angka satuan ditambah angka ribuan sama dengan angka puluhan ditambah angka ratusan.
+\end{itemize}
+Tentukan semua bilangan yang ditulis Andi.
+% Kunci: 3096, 3186, 3276, 3366, 3456, 3546, 3636, 3726, 3816, 3906
+
+% === Soal 29 | Topik: kombinatorika | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Toko Roti ``Puri Indah'' menjual roti isi coklat seharga Rp2.000,00 per potong, roti isi kelapa seharga Rp1.500,00 per potong dan roti isi keju seharga Rp2.500,00 per potong. Ibu Ayu membeli semua jenis roti tersebut sebanyak 10 potong dengan harga Rp20.000,00. Tentukan semua kemungkinan roti yang dibeli oleh Ibu Ayu.
+% Kunci: (1,8,1), (2,6,2), (3,4,3), (4,2,4) coklat-kelapa-keju
+
+% === Soal 30 | Topik: lainnya | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Perbandingan banyak siswa kelas A, B dan C adalah 2:3:4. Perbandingan nilai rata-rata ujian matematika kelas A, B dan C adalah 4:3:2. Rentang nilai ujian matematika 0 sampai dengan 100. Tentukan nilai rata-rata terbesar seluruh siswa yang mungkin.
+% Kunci: 625/9
+
+% === Soal 31 | Topik: lainnya | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Bila panjang rusuk-rusuk balok ABCD.EFGH adalah 4 cm $\times$ 3 cm $\times$ 4 cm seperti tampak pada gambar di bawah. Tentukan perbandingan luas permukaan limas G.ABFE dengan permukaan balok ABCD.EFGH.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (4,0);
+%         \coordinate (C) at (5.95,1.25);
+%         \coordinate (D) at (1.95,1.25);
+%         \coordinate (E) at (0,4);
+%         \coordinate (F) at (4,4);
+%         \coordinate (G) at (5.95,5.25);
+%         \coordinate (H) at (1.95,5.25);
+%         \draw (A) -- (B) -- (C) -- (G) -- (H) -- (E) -- cycle;
+%         \draw (E) -- (F) -- (B);
+%         \draw (F) -- (G);
+%         \draw[dashed] (A) -- (D) -- (C);
+%         \draw[dashed] (D) -- (H);
+%         \draw (E) -- (G);
+%         \draw (B) -- (G);
+%         \draw[dashed] (A) -- (G);
+%         \foreach \p in {A,B,C,D,E,F,G,H} \fill[blue!70!black] (\p) circle (0.05);
+%         \node[below left] at (A) {A};
+%         \node[below] at (2,0) {4};
+%         \node[below right] at (B) {B};
+%         \node[below right] at (5,0.6) {3};
+%         \node[below right] at (C) {C};
+%         \node[below] at (D) {D};
+%         \node[left] at (0,2) {4};
+%         \node[left] at (E) {E};
+%         \node[above] at (F) {F};
+%         \node[above right] at (G) {G};
+%         \node[above left] at (H) {H};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/7581857c4544085952d2a8b8a3a7dce2.png
+% Kunci: 3:5
+
+% === Soal 32 | Topik: lainnya | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Mahatma memiliki 10 butir kelereng. Kemudian Mahatma bergabung dalam sekelompok anak untuk bermain kelereng. Pemenang akan mendapatkan 1 kelereng dari tiap-tiap anak yang bermain. Jika setelah bermain lima kali, kelereng Mahatma menjadi 31 butir, maka berapakah banyak anak yang bermain bersama Mahatma?
+% Kunci: 12 atau 25 anak lain
+
+% === Soal 33 | Topik: geometri | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Sebuah mesin memiliki tiga roda A, B, dan C yang dihubungkan dengan tali karet seperti tampak pada gambar. Sebelum mesin dihidupkan ketiga roda harus dalam posisi standar yaitu huruf-huruf roda harus terbaca tegak. Jika roda A, B, dan C masing memiliki jari-jari 14 cm, 21 cm, dan 28 cm. Setelah mesin dihidupkan, pada putaran ke berapa masing-masing huruf pada roda tersebut kembali dalam keadaan standar untuk pertama kalinya (gunakan $\pi = \frac{22}{7}$)?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.7,>=stealth]
+%         \draw[line width=1.5pt] (-0.1,1.5) -- (2.3,3.95);
+%         \draw[line width=1.5pt] (3.5,3.3) -- (6.4,1.0);
+%         \draw[line width=1.5pt] (6.2,-0.95) -- (2.6,1.2) -- (0.3,-1.45);
+%         \draw[fill=green!55!black] (0,0) ellipse (1.05 and 1.5);
+%         \draw[fill=red!85!black] (2.6,2.2) ellipse (1.4 and 2);
+%         \draw[fill=yellow] (6.3,0) ellipse (0.7 and 1);
+%         \foreach \cx/\cy/\r/\l in {0/0/1.5/B,2.6/2.2/2/C,6.3/0/1/A} {
+%             \begin{scope}[shift={(\cx,\cy)}]
+%             \node[font=\bfseries] at (0,0) {\l};
+%             \draw[thick] (-0.3*\r,0.45*\r) arc (180:0:0.3*\r);
+%             \fill (0,-0.85*\r) circle (0.06);
+%             \end{scope}
+%         }
+%         \draw[very thick,->] (0.6,2.6) -- (1.9,3.8);
+%         \draw[very thick,->] (4.6,3.6) -- (5.9,2.4);
+%         \draw[very thick,->] (3.3,-0.1) -- (1.9,-0.8);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/34dc5d9beb7540f91ce019b8f7fcd532.png
+% Kunci: A 6 kali, B 4 kali, C 3 kali
+
+% === Soal 34 | Topik: geometri | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Diketahui sebuah tabung dengan jari-jari 2 cm dan tinggi 20 cm, dan sebuah kerucut padat dengan jari-jari dan tinggi sama dengan tabung tersebut. Kerucut dipotong setengah dari tinggi tabung sejajar alas. Jika bagian bawah kerucut terpotong tersebut dimasukkan ke dalam tabung maka volume ruang di dalam tabung dan di luar kerucut terpotong (seperti tampak pada gambar) adalah $\dots$.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.7]
+%         \draw (-2,0) -- (-2,7);
+%         \draw (2,0) -- (2,7);
+%         \draw (0,7) ellipse (2 and 0.4);
+%         \fill[gray!55] (-2,0) arc (180:360:2 and 0.4) -- (1,3.5) arc (0:180:1 and 0.2) -- cycle;
+%         \draw (-2,0) arc (180:360:2 and 0.4);
+%         \draw[dashed] (-2,0) arc (180:0:2 and 0.4);
+%         \draw (-2,0) -- (-1,3.5);
+%         \draw (2,0) -- (1,3.5);
+%         \draw[dashed] (0,3.5) ellipse (1 and 0.2);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/80e00163d39a600470613607180d223f.png
+% Kunci: 170π/3 cm3
+
+% === Soal 35 | Topik: lainnya | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Gambar di bawah ini merupakan persegi ABCD. Jika AP : PQ : QR : RB = 1 : 2 : 3 : 4 maka tentukan perbandingan luas daerah I : II : III : IV.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.6]
+%         \coordinate (A) at (0,0);
+%         \coordinate (B) at (10,0);
+%         \coordinate (C) at (10,10);
+%         \coordinate (D) at (0,10);
+%         \coordinate (P) at (1,0);
+%         \coordinate (Q) at (3,0);
+%         \coordinate (R) at (6,0);
+%         \draw (A) -- (B) -- (C) -- (D) -- cycle;
+%         \draw (C) -- (A);
+%         \draw (C) -- (P);
+%         \draw (C) -- (Q);
+%         \draw (C) -- (R);
+%         \foreach \p in {A,B,C,D,P,Q,R} \fill[blue!70!black] (\p) circle (0.07);
+%         \node[below left] at (A) {A};
+%         \node[below] at (P) {P};
+%         \node[below] at (Q) {Q};
+%         \node[below] at (R) {R};
+%         \node[below right] at (B) {B};
+%         \node[above right] at (C) {C};
+%         \node[above left] at (D) {D};
+%         \node at (0.9,0.5) {I};
+%         \node at (2.3,0.5) {II};
+%         \node at (4.6,0.5) {III};
+%         \node at (7.9,0.5) {IV};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/af931e72acc18a9b446f6ee17c714e70.png
+% Kunci: 1:2:3:4
+
+% === Soal 36 | Topik: lainnya | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Tabel berikut ini menunjukkan banyak siswa SD yang mengunjungi perpustakaan dalam enam hari.
+
+\begin{tabular}{|c|c|c|c|c|c|c|}
+    \hline
+    Hari & Senin & Selasa & Rabu & Kamis & Jumat & Sabtu\\\hline
+    Banyak & 150 & 17A & 162 & 170 & 1B3 & 153\\\hline
+\end{tabular}
+
+Rata-rata pengunjung perpustakaan itu dalam enam hari ternyata sama banyaknya dengan salah satu hari kunjungan itu. Apabila 17A dan 1B3 menyatakan bilangan tiga digit, tentukan nilai A dan B yang memenuhi.
+% Kunci: A+B=10
+
+% === Soal 37 | Topik: lainnya | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Selama pelatihan OSN siswa-siswa diinapkan di suatu wisma. Tersedia beberapa kamar kosong. Bila setiap kamar akan diisi tiga siswa, maka akan ada delapan siswa yang tidak mendapat kamar. Tapi bila setiap kamar akan diisi empat siswa, maka akan tersisa empat kamar yang tidak terisi. Berapa banyak siswa yang akan mengikuti pelatihan OSN tersebut?
+% Kunci: 80
+
+% === Soal 38 | Topik: geometri | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+How many difference rectangles are there in the following figure?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.6]
+%         \draw[step=1] (0,0) grid (5,3);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/d12b6dadbdf40dfdd957bbe1d0153b6e.png
+% Kunci: 90
+
+% === Soal 39 | Topik: kombinatorika | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Gambar berikut adalah `ular' berkepala segitiga dan badannya terdiri dari 4 persegi dengan urutan warna yang tetap (merah-kuning-hijau-biru). Kepala `ular' selalu menghadap kekiri, sedangkan badannya dapat membentuk berbagai susunan seperti contoh. Buat semua kemungkinan bentuk badan `ular' selain contoh.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.55]
+%         \fill[gray!60,draw=black] (0,1.5) -- (1,1.2) -- (1,1.8) -- cycle;
+%         \fill[red,draw=black] (1,1) rectangle (2,2);
+%         \fill[yellow,draw=black] (2,1) rectangle (3,2);
+%         \fill[green!70!yellow,draw=black] (3,1) rectangle (4,2);
+%         \fill[cyan!35,draw=black] (4,1) rectangle (5,2);
+%         \begin{scope}[yshift=-2.8cm]
+%             \fill[gray!60,draw=black] (0,0.5) -- (1,0.2) -- (1,0.8) -- cycle;
+%             \fill[red,draw=black] (1,0) rectangle (2,1);
+%             \fill[yellow,draw=black] (2,0) rectangle (3,1);
+%             \fill[green!70!yellow,draw=black] (2,1) rectangle (3,2);
+%             \fill[cyan!35,draw=black] (1,1) rectangle (2,2);
+%         \end{scope}
+%         \begin{scope}[xshift=3.5cm,yshift=-3.8cm]
+%             \fill[gray!60,draw=black] (0,0.5) -- (1,0.2) -- (1,0.8) -- cycle;
+%             \fill[red,draw=black] (1,0) rectangle (2,1);
+%             \fill[yellow,draw=black] (1,1) rectangle (2,2);
+%             \fill[green!70!yellow,draw=black] (1,2) rectangle (2,3);
+%             \fill[cyan!35,draw=black] (0,2) rectangle (1,3);
+%         \end{scope}
+%     \end{tikzpicture}
+% images: /uploads/diagrams/5df0f926e9389499334f544974b1f1f6.png
+% Kunci: (masalah terbuka; semua bentuk badan ular)
+
+% === Soal 40 | Topik: teori-bilangan | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Perhatikan susunan bilangan pada petak-petak berikut dan jumlah tiga angka terakhir pada setiap barisnya (7 petak, 9 petak, dan 11 petak): $3+7+4=14$
+
+dan seterusnya. Buat susunan bilangan seperti di atas untuk 19, 23, dan 27 petak, kemudian tuliskan jumlah bilangan pada 3 petak terakhirnya.
+% Kunci: 38, 46, 54
+
+% === Soal 41 | Topik: kombinatorika | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Tuliskan 3 cara berbeda beserta langkah-langkah dan gambarnya untuk mendapatkan sedotan yang panjangnya 1 cm. Gunakan hanya gunting, busur, serta 3 sedotan yang panjangnya 5 cm, 12 cm, dan sedotan ketiga yang panjangnya lebih dari 20 cm. (Ketentuan: maksimal melakukan pengguntingan sebanyak 2 kali, tidak boleh melakukan langkah melipat sedotan).
+% Kunci: (masalah terbuka; praktikum sedotan 1 cm)
+
+% === Soal 42 | Topik: kombinatorika | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Terdapat sebelas kartu bilangan 5, enam kartu bilangan 7, dan tujuh kartu bilangan 8. Gunakan semua kartu bilangan tersebut untuk membuat tiga tumpukan kartu bilangan sehingga setiap tumpukan memuat ketiga macam kartu bilangan dengan jumlah bilangan di setiap tumpukan sama.
+% Kunci: (masalah terbuka; susun tiga tumpukan kartu)
+
+% === Soal 43 | Topik: geometri | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Persegi ABCD dan PQRS berpotongan membentuk persegi CEPF. Panjang sisi ketiga persegi adalah bilangan bulat. Luas CEPF lebih dari 50 cm$^{2}$ dan kurang dari 150 cm$^{2}$. Tentukan semua kemungkinan luas persegi ABCD, PQRS, dan CEPF agar luas ABEPFD:CEPF:EQRSFC=8:1:3.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9]
+%         \fill[green!70!yellow,draw=black] (0,0) rectangle (3,3);
+%         \fill[yellow,draw=black] (2,2) rectangle (4,4);
+%         \fill[gray!40,draw=black] (2,2) rectangle (3,3);
+%         \foreach \p in {(0,0),(0,3),(3,3),(3,0),(2,2),(2,4),(4,4),(4,2),(2,3),(3,2)} \fill[blue!70!black] \p circle (0.05);
+%         \node[below left] at (0,0) {A};
+%         \node[above left] at (0,3) {B};
+%         \node[above right] at (3,3) {C};
+%         \node[below right] at (3,0) {D};
+%         \node[below left] at (2,2) {P};
+%         \node[above left] at (2,4) {Q};
+%         \node[above right] at (4,4) {R};
+%         \node[right] at (4,2) {S};
+%         \node[above left] at (2,3) {E};
+%         \node[below right] at (3,2) {F};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/0558d37c98e1a1b10b2aaeee36095e6e.png
+% Kunci: ABCD 576/729/900/1089/1296, PQRS 256/324/400/484/576, CEPF 64/81/100/121/144
+
+% === Soal 44 | Topik: geometri | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Tabel di bawah ini memperlihatkan jarak antar tujuh kota yaitu kota A, B, C, D, E, F dan G. Cara membaca tabel sebagai berikut, angka 30 pada kolom B dan baris A menunjukkan jarak kota A ke kota B adalah 30 km.
+
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+    \hline
+    & \multicolumn{7}{c|}{KOLOM}\\\hline
+    & A & B & C & D & E & F & G\\\hline
+    A & & 30 & & 60 & 15 & & \\\hline
+    B & & & 45 & 60 & & 90 & \\\hline
+    C & & & & & & 30 & 30\\\hline
+    D & & & & & 60 & 60 & \\\hline
+    E & & & & & & 75 & 15\\\hline
+    F & & & & & & & 45\\\hline
+\end{tabular}
+
+Buat semua kemungkinan jaringan jalan yang dapat menghubungkan semua kota, sehingga panjang jaringan jalan yang akan dibuat adalah minimal. Berikut adalah dua contoh jaringan jalan yang menghubungkan semua kota dengan panjang berbeda. Berturut-turut dari kiri ke kanan panjang jaringan jalannya adalah 285 dan 315.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.1]
+%         \begin{scope}
+%         \coordinate (A) at (0,-1.26);
+%         \coordinate (B) at (0.64,0);
+%         \coordinate (D) at (2.04,-1.4);
+%         \coordinate (F) at (3.9,-1.16);
+%         \coordinate (C) at (4.38,-0.02);
+%         \coordinate (G) at (4.34,-2.86);
+%         \coordinate (E) at (1.6,-3.92);
+%         \draw (A) -- node[above left,font=\small] {30} (B) -- node[above right,font=\small] {60} (D) -- node[below,font=\small] {60} (F) -- node[right,font=\small] {30} (C);
+%         \draw (F) -- node[right,font=\small] {45} (G);
+%         \draw (D) -- node[left,font=\small] {60} (E);
+%         \foreach \p/\pos in {A/left,B/above,C/right,D/below,E/below,F/right,G/below} {
+%             \fill[blue!70!black] (\p) circle (0.05);
+%             \node[\pos] at (\p) {\p};
+%         }
+%         \end{scope}
+%         \begin{scope}[xshift=6.6cm]
+%         \coordinate (A) at (0,-1.18);
+%         \coordinate (B) at (0.68,0);
+%         \coordinate (D) at (2.08,-1.48);
+%         \coordinate (F) at (3.9,-1.18);
+%         \coordinate (C) at (4.34,0.12);
+%         \coordinate (G) at (4.34,-2.84);
+%         \coordinate (E) at (1.54,-3.84);
+%         \draw (A) -- node[above left,font=\small] {30} (B) -- node[below left,font=\small] {60} (D) -- node[left,font=\small] {60} (E);
+%         \draw (B) -- node[above,font=\small] {90} (F) -- node[right,font=\small] {30} (C);
+%         \draw (F) -- node[right,font=\small] {45} (G);
+%         \foreach \p/\pos in {A/left,B/above,C/right,D/right,E/below,F/right,G/below} {
+%             \fill[blue!70!black] (\p) circle (0.05);
+%             \node[\pos] at (\p) {\p};
+%         }
+%         \end{scope}
+%     \end{tikzpicture}
+% images: /uploads/diagrams/4063c86d4059ca7b3e8778ffa509efaa.png
+% Kunci: (masalah terbuka; jaringan minimal 180)

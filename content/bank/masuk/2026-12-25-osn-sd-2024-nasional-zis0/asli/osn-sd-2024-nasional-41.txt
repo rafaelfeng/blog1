@@ -1,0 +1,9 @@
+% === Soal 41 | Topik: kombinatorika | Sumber: OSN SD 2024 | Tipe: fillinblank ===
+Diberikan 27 kubus satuan yang berwarna kuning, merah, dan hijau dengan masing-masing sebanyak 9. Susunlah kubus-kubus satuan tersebut menjadi kubus $3\times3\times3$ sehingga tidak terdapat dua kubus dengan warna sama yang bersisian.
+
+Berikut contoh dua kubus warna hijau yang bersisian.
+
+Berikut contoh dua kubus warna hijau yang tidak bersisian.
+
+Gambarkan susunan tersebut dengan memberikan warna pada lembar jawab yang tersedia.
+% Kunci: warnai kubus (x,y,z) menurut sisa (x+y+z) mod 3: satu warna untuk sisa 0, satu warna untuk sisa 1, satu warna untuk sisa 2 (masing-masing tepat 9 kubus, tak ada dua sewarna yang bersisian)

@@ -1,0 +1,36 @@
+% === Soal 30 | Topik: geometri | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Adi dan Budi masing-masing diberi kertas persegi panjang dengan ukuran yang sama. Keduanya kemudian menggunting persegi panjang tersebut, dan masing-masing menghasilkan dua persegi panjang. Adi melakukan pengguntingan seperti di gambar (i) dan menghasilkan dua persegi panjang dengan total keliling dua persegi panjangnya 80 cm, sementara Budi melakukan pengguntingan seperti di gambar (ii) dan menghasilkan dua persegi panjang dengan total keliling dua persegi panjangnya 100 cm. Tentukan keliling persegi panjang sebelum digunting.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.3]
+%         \draw (0,0) rectangle (20,10);
+%         \draw (10,0) -- (10,10);
+%         \node[above left] at (0,10) {A};
+%         \node[above right] at (20,10) {B};
+%         \node[below left] at (0,0) {D};
+%         \node[below right] at (20,0) {C};
+%         \node[below] at (10,-1) {(i)};
+%         \begin{scope}[shift={(10,11.8)},scale=0.5]
+%             \draw (-0.6,1.8) circle (0.5);
+%             \draw (0.6,1.8) circle (0.5);
+%             \draw (-0.35,1.35) -- (0.5,-1.2);
+%             \draw (0.35,1.35) -- (-0.5,-1.2);
+%         \end{scope}
+%         \begin{scope}[shift={(26,0)}]
+%         \draw (0,0) rectangle (20,10);
+%         \draw (0,5) -- (20,5);
+%         \node[above left] at (0,10) {A};
+%         \node[above right] at (20,10) {B};
+%         \node[below left] at (0,0) {D};
+%         \node[below right] at (20,0) {C};
+%         \node[below] at (10,-1) {(ii)};
+%         \begin{scope}[shift={(21.8,5)},rotate=-90,scale=0.5]
+%             \draw (-0.6,1.8) circle (0.5);
+%             \draw (0.6,1.8) circle (0.5);
+%             \draw (-0.35,1.35) -- (0.5,-1.2);
+%             \draw (0.35,1.35) -- (-0.5,-1.2);
+%         \end{scope}
+%         \end{scope}
+%     \end{tikzpicture}
+% images: /uploads/diagrams/3a1d26e3ac1084306dd0a80bc068b4f6.png
+% Kunci: 60 cm

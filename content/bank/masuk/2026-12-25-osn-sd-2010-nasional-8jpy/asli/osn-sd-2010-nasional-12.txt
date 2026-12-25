@@ -1,0 +1,17 @@
+% === Soal 12 | Topik: kombinatorika | Sumber: OSN SD 2010 | Tipe: fillinblank ===
+Dua belas segitiga sama sisi disusun seperti pada gambar di bawah.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.85, thick]
+% \foreach \s in {0,1.732,3.464} {
+% \begin{scope}[shift={(\s,0)}]
+% \draw (0,0) -- (0,1) -- (0.866,1.5) -- (1.732,1) -- (1.732,0) -- (0.866,-0.5) -- cycle;
+% \draw (0.866,1.5) -- (0.866,-0.5);
+% \draw (0,1) -- (1.732,0);
+% \draw (0,0) -- (1.732,1);
+% \end{scope}}
+% \end{tikzpicture}
+
+Banyaknya segiempat pada gambar tersebut adalah \dots
+% images: /uploads/diagrams/c368ce239030c11d8d48d64ff523a492.png
+% Kunci: 25

@@ -1,0 +1,29 @@
+% === Soal 40 | Topik: kombinatorika | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Ibu Tia ingin membuat seuntai kalung mutiara seharga Rp. 3 juta. Kalung tersebut dapat terdiri dari rangkaian mutiara-mutiara ukuran besar, sedang dan kecil yang harga sebutirnya berturut-turut adalah Rp. 400 ribu, Rp. 150 ribu dan Rp. 100 ribu. Agar tampak cantik, kalung tersebut:
+\begin{itemize}
+    \item paling sedikit harus terdiri dari 10 butir mutiara, dengan susunan makin ke tengah ukuran mutiara makin besar
+    \item banyaknya mutiara yang berada di kelompok tengah dari kalung tersebut harus berupa bilangan ganjil,
+    \item banyaknya mutiara yang berukuran sedang/kecil di sebelah kiri dan kanan kalung haruslah sama seperti yang diperlihatkan oleh gambar berikut.
+\end{itemize}
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.6]
+%         \draw (0,0) ellipse (3 and 3.6);
+%         \filldraw[fill=white,draw=black] (-0.000,-3.600) circle (0.38);
+%         \filldraw[fill=white,draw=black] (0.771,-3.479) circle (0.38);
+%         \filldraw[fill=white,draw=black] (1.371,-3.202) circle (0.26);
+%         \filldraw[fill=white,draw=black] (1.803,-2.877) circle (0.26);
+%         \filldraw[fill=white,draw=black] (2.110,-2.559) circle (0.16);
+%         \filldraw[fill=white,draw=black] (2.317,-2.287) circle (0.16);
+%         \filldraw[fill=white,draw=black] (2.496,-1.997) circle (0.16);
+%         \filldraw[fill=white,draw=black] (-0.771,-3.479) circle (0.38);
+%         \filldraw[fill=white,draw=black] (-1.371,-3.202) circle (0.26);
+%         \filldraw[fill=white,draw=black] (-1.803,-2.877) circle (0.26);
+%         \filldraw[fill=white,draw=black] (-2.110,-2.559) circle (0.16);
+%         \filldraw[fill=white,draw=black] (-2.317,-2.287) circle (0.16);
+%         \filldraw[fill=white,draw=black] (-2.496,-1.997) circle (0.16);
+%     \end{tikzpicture}
+
+Di gambar di atas, kita bisa menuliskan komposisi kalung tersebut adalah 3 besar, 4 sedang dan 6 kecil, tetapi harga kalung di contoh tersebut adalah $3 \times$ Rp.400 ribu $+ 4 \times$ Rp.150 ribu $+ 6 \times$ Rp.100 ribu = Rp.2,4 juta, bukan Rp. 3 juta. Dengan demikian komposisi tersebut bukan komposisi yang memenuhi syarat. Sebagai contoh komposisi kalung seharga Rp. 3 juta yang mungkin dibuat ibu Tia adalah 3 besar dan 18 kecil. Dengan demikian walau pun tidak menggunakan mutiara ukuran sedang, komposisi tersebut merupakan komposisi yang memenuhi syarat. Tentukan semua komposisi kalung yang mungkin dibuat oleh Ibu Tia.
+% images: /uploads/diagrams/a119b333bac58a348175636f5cb2c705.png
+% Kunci: (1,0,26), (1,4,20), (1,8,14), (1,12,8), (1,16,2), (3,0,18), (3,4,12), (3,8,6), (3,12,0), (5,0,10), (5,4,4)

@@ -1,0 +1,30 @@
+% === Soal 29 | Topik: lainnya | Sumber: OSN SD 2021 | Tipe: fillinblank ===
+Data penjualan masker pelindung dari Covid-19 selama tujuh hari dari suatu Apotek disajikan dalam diagram lingkaran sebagai berikut.
+
+% \begin{tikzpicture}[scale=0.95]
+%         \fill[blue!70] (0,0) -- (90:2.2) arc (90:75.6:2.2) -- cycle;
+%         \fill[orange!80] (0,0) -- (75.6:2.2) arc (75.6:46.8:2.2) -- cycle;
+%         \fill[gray!55] (0,0) -- (46.8:2.2) arc (46.8:25.2:2.2) -- cycle;
+%         \fill[yellow!85!orange] (0,0) -- (25.2:2.2) arc (25.2:-25.2:2.2) -- cycle;
+%         \fill[cyan!45!blue] (0,0) -- (-25.2:2.2) arc (-25.2:-118.8:2.2) -- cycle;
+%         \fill[green!55!black!70] (0,0) -- (-118.8:2.2) arc (-118.8:-241.2:2.2) -- cycle;
+%         \fill[red!85] (0,0) -- (-241.2:2.2) arc (-241.2:-270:2.2) -- cycle;
+%         \foreach \a in {90,75.6,46.8,25.2,-25.2,-118.8,-241.2} \draw[white] (0,0) -- (\a:2.2);
+%         \node at (82.8:1.85) {\scriptsize 4\%};
+%         \node at (61.2:1.6) {\scriptsize 8\%};
+%         \node at (36:1.65) {\scriptsize 6\%};
+%         \node at (0:1.6) {\scriptsize 14\%};
+%         \node at (-72:1.3) {\bfseries A};
+%         \node at (-180:1.4) {\scriptsize 34\%};
+%         \node at (104.4:1.85) {\scriptsize 8\%};
+%         \begin{scope}[shift={(3.4,1.6)}]
+%         \foreach \c/\h [count=\i] in {blue!70/Senin,orange!80/Selasa,gray!55/Rabu,yellow!85!orange/Kamis,cyan!45!blue/Jumat,green!55!black!70/Sabtu,red!85/Minggu} {
+%             \fill[\c] (0,{-0.5*\i}) rectangle +(0.25,0.25);
+%             \node[right] at (0.3,{-0.5*\i+0.12}) {\small \h};
+%         }
+%         \end{scope}
+%     \end{tikzpicture}
+
+Jika total penjualan masker tersebut dari hari Senin sampai Minggu adalah 150 kotak, maka tentukan rata-rata penjualan masker hari Jumat, Sabtu, dan Minggu.
+% images: /uploads/diagrams/1fa35954d5698e6cf4c016c20e0cedc5.png
+% Kunci: 34

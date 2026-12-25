@@ -1,0 +1,21 @@
+% === Soal 40 | Topik: geometri | Sumber: OSN SD 2012 | Tipe: fillinblank ===
+Perhatikan gambar di bawah ini. Nilai masing-masing trapesium (trapesium A, trapesium B, trapesium C, trapesium D, trapesium E, dan trapesium F) adalah jumlah empat bilangan yang berada pada lingkaran-lingkaran di sudut-sudutnya. Tempatkan bilangan 1, 2, 3, $\dots$, 12 pada lingkaran-lingkaran tersebut. Usahakan agar penempatan yang dilakukan membuat sebanyak mungkin trapesium memiliki nilai sama.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.4]
+%         \draw (0:2) -- (60:2) -- (120:2) -- (180:2) -- (240:2) -- (300:2) -- cycle;
+%         \draw (0:1) -- (60:1) -- (120:1) -- (180:1) -- (240:1) -- (300:1) -- cycle;
+%         \foreach \a in {0,60,...,300} {
+%             \draw (\a:1) -- (\a:2);
+%             \draw[fill=white] (\a:2) ellipse (0.2 and 0.12); \node at (\a:2) {\tiny\dots};
+%             \draw[fill=white] (\a:1) ellipse (0.2 and 0.12); \node at (\a:1) {\tiny\dots};
+%         }
+%         \node at (90:1.55) {A};
+%         \node at (30:1.55) {B};
+%         \node at (-30:1.55) {C};
+%         \node at (-90:1.55) {D};
+%         \node at (-150:1.55) {E};
+%         \node at (150:1.55) {F};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/50cce2f863cd10199ba1d5936c715ab3.png
+% Kunci: (masalah terbuka; cari sebanyak mungkin trapesium bernilai sama)

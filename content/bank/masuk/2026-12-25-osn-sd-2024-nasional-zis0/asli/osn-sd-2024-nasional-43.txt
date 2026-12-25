@@ -1,0 +1,127 @@
+% === Soal 43 | Topik: kombinatorika | Sumber: OSN SD 2024 | Tipe: fillinblank ===
+Diberikan enam persegi panjang A, B, C, D, E, dan F. Masing-masing persegi panjang tersebut dituliskan bilangan bulat pada keempat sisinya sebagai berikut.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9, thick]
+% \draw (0,2) rectangle (2.4,3.6);
+% \node at (1.2,2.8) {A};
+% \node at (1.2,3.85) {7};
+% \node at (-0.25,2.8) {4};
+% \node at (2.65,2.8) {2};
+% \node at (1.2,1.75) {2};
+% \draw (4,2) rectangle (6.4,3.6);
+% \node at (5.2,2.8) {B};
+% \node at (5.2,3.85) {2};
+% \node at (3.75,2.8) {0};
+% \node at (6.65,2.8) {1};
+% \node at (5.2,1.75) {3};
+% \draw (8,2) rectangle (10.4,3.6);
+% \node at (9.2,2.8) {C};
+% \node at (9.2,3.85) {8};
+% \node at (7.75,2.8) {5};
+% \node at (10.65,2.8) {9};
+% \node at (9.2,1.75) {6};
+% \draw (0,-1.6) rectangle (2.4,0);
+% \node at (1.2,-0.8) {D};
+% \node at (1.2,0.25) {3};
+% \node at (-0.25,-0.8) {7};
+% \node at (2.65,-0.8) {4};
+% \node at (1.2,-1.85) {0};
+% \draw (4,-1.6) rectangle (6.4,0);
+% \node at (5.2,-0.8) {E};
+% \node at (5.2,0.25) {4};
+% \node at (3.75,-0.8) {1};
+% \node at (6.65,-0.8) {5};
+% \node at (5.2,-1.85) {7};
+% \draw (8,-1.6) rectangle (10.4,0);
+% \node at (9.2,-0.8) {F};
+% \node at (9.2,0.25) {6};
+% \node at (7.75,-0.8) {2};
+% \node at (10.65,-0.8) {3};
+% \node at (9.2,-1.85) {8};
+% \end{tikzpicture}
+
+Susunlah persegi panjang tersebut sebanyak mungkin ke dalam masing-masing bentuk Posisi 1, 2, 3, 4, 5, dan 6 sebagai berikut.
+\begin{itemize}
+\item[a.] Pilih dua persegi panjang dan susun seperti Posisi 1 berikut ini, sisi yang bersisian memiliki angka yang sama. Buatlah Posisi 1 sebanyak mungkin.
+\end{itemize}
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9, thick]
+% \draw (0,0) rectangle (2.4,1.6);
+% \draw (2.4,0) rectangle (4.8,1.6);
+% \node at (2.4,-0.4) {Posisi 1};
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[b.] Pilih dua persegi panjang dan susun seperti Posisi 2 berikut ini, sisi yang bersisian memiliki angka yang sama. Buatlah Posisi 2 sebanyak mungkin.
+\end{itemize}
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9, thick]
+% \draw (0,0) rectangle (2.4,1.6);
+% \draw (0,1.6) rectangle (2.4,3.2);
+% \node at (1.2,-0.4) {Posisi 2};
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[c.] Pilih tiga persegi panjang dan susun seperti Posisi 3 berikut ini, sisi yang bersisian memiliki angka yang sama. Buatlah Posisi 3 sebanyak mungkin.
+\end{itemize}
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9, thick]
+% \draw (0,0) rectangle (2.4,1.6);
+% \draw (2.4,0) rectangle (4.8,1.6);
+% \draw (4.8,0) rectangle (7.2,1.6);
+% \node at (3.6,-0.4) {Posisi 3};
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[d.] Pilih empat persegi panjang dan susun seperti Posisi 4 berikut ini, sisi yang bersisian memiliki angka yang sama. Buatlah Posisi 4 sebanyak mungkin.
+\end{itemize}
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9, thick]
+% \draw (0,1.6) rectangle (2.4,3.2);
+% \draw (2.4,1.6) rectangle (4.8,3.2);
+% \draw (4.8,1.6) rectangle (7.2,3.2);
+% \draw (0,0) rectangle (2.4,1.6);
+% \node at (3.6,-0.4) {Posisi 4};
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[e.] Pilih lima persegi panjang dan susun seperti Posisi 5 berikut ini, sisi yang bersisian memiliki angka yang sama. Buatlah Posisi 5 sebanyak mungkin.
+\end{itemize}
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9, thick]
+% \draw (0,1.6) rectangle (2.4,3.2);
+% \draw (2.4,1.6) rectangle (4.8,3.2);
+% \draw (4.8,1.6) rectangle (7.2,3.2);
+% \draw (0,0) rectangle (2.4,1.6);
+% \draw (2.4,0) rectangle (4.8,1.6);
+% \node at (3.6,-0.4) {Posisi 5};
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[f.] Pilih enam persegi panjang dan susun seperti Posisi 6 berikut ini, sisi yang bersisian memiliki angka yang sama. Buatlah Posisi 6 sebanyak mungkin.
+\end{itemize}
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9, thick]
+% \draw (0,1.6) rectangle (2.4,3.2);
+% \draw (2.4,1.6) rectangle (4.8,3.2);
+% \draw (4.8,1.6) rectangle (7.2,3.2);
+% \draw (0,0) rectangle (2.4,1.6);
+% \draw (2.4,0) rectangle (4.8,1.6);
+% \draw (4.8,0) rectangle (7.2,1.6);
+% \node at (3.6,-0.4) {Posisi 6};
+% \end{tikzpicture}
+% images: /uploads/diagrams/e340185fced5db27169bc408bd6e0556.png
+% images: /uploads/diagrams/72662317f4033602fc0ebd394accfecf.png
+% images: /uploads/diagrams/08f2fb744ceb91ac07207752356fbec2.png
+% images: /uploads/diagrams/dffc0541bc8f002b2052e91b34e67bce.png
+% images: /uploads/diagrams/f7fcd42a51c4ec873ccbf953e40c48c5.png
+% images: /uploads/diagrams/f5ec3e4c31733e3dbc9e832a3146e83b.png
+% images: /uploads/diagrams/fa5a709e53da63c8cf9a81718b89c6b7.png
+% Kunci: Posisi 1: 4 -- (A,F), (B,E), (D,A), (E,C); Posisi 2: 5 -- (A,B), (B,D), (C,F), (E,A), (F,C); Posisi 3: 2 -- (B,E,C), (D,A,F); Posisi 4: 1 -- atas (B,E,C) + D di bawah B; Posisi 5: 1 -- atas (B,E,C) + (D,A) di bawah (B,E); Posisi 6: 1 -- atas (B,E,C) + (D,A,F) di bawahnya (orientasi tetap, tanpa putaran)

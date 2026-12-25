@@ -1,0 +1,24 @@
+% === Soal 37 | Topik: geometri | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+The Independence Day of the Republic of Indonesia leads on 17-18-1945. The consecutive numbers from that date are 1, 4, 5, 7, 8, 9. Arrange the numbers into the white triangle on the base of the pyramid and fill the white triangles above which is the sum of two numbers of two adjacent white triangles below, so that the arrangement produces the greatest value at the top of the pyramid.
+
+% \begin{tikzpicture}[scale=0.62]
+%         \pgfmathsetmacro{\h}{0.866}
+%         \draw[green!60!black] (-3,{-6*\h}) -- (3,{-6*\h}) -- (0,0) -- cycle;
+%         \foreach \r in {1,...,6} {
+%             \pgfmathsetmacro{\yb}{-6*\h+(\r-1)*\h}
+%             \pgfmathsetmacro{\xL}{-3+(\r-1)*0.5}
+%             \pgfmathsetmacro{\nw}{7-\r}
+%             \foreach \k in {1,...,\nw} {
+%                 \pgfmathsetmacro{\xa}{\xL+\k-1}
+%                 \draw (\xa,\yb) -- ({\xa+1},\yb) -- ({\xa+0.5},{\yb+\h}) -- cycle;
+%             }
+%             \ifnum\r<6
+%             \foreach \k in {1,...,\numexpr7-\r-1} {
+%                 \pgfmathsetmacro{\xb}{\xL+\k}
+%                 \fill[orange] ({\xb-0.5},{\yb+\h}) -- ({\xb+0.5},{\yb+\h}) -- (\xb,\yb) -- cycle;
+%             }
+%             \fi
+%         }
+%     \end{tikzpicture}
+% images: /uploads/diagrams/24bb10b7d81bc3a29aacf77be345b9df.png
+% Kunci: 235

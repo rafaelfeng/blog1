@@ -1,0 +1,38 @@
+% === Soal 40 | Topik: geometri | Sumber: OSN SD 2005 | Tipe: fillinblank ===
+Pada Gambar 2(a), $ABCD$ adalah sebuah persegi. Pada papan berpaku $4 \times 4$ hanya dapat dibentuk dua persegi yang kongruen dengan persegi $ABCD$ seperti ditunjukkan pada Gambar 2(b).
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.7]
+% \foreach \x in {0,...,3} \foreach \y in {0,...,3} \fill (\x,\y) circle (0.08);
+% \draw[thick] (0,2) -- (2,3) -- (3,1) -- (1,0) -- cycle;
+% \node[left] at (0,2) {$A$};
+% \node[above] at (2,3) {$B$};
+% \node[right] at (3,1) {$C$};
+% \node[below] at (1,0) {$D$};
+% \node[below] at (1.5,-0.7) {\textbf{Gambar 2(a)}};
+% \end{tikzpicture}
+
+\qquad
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.7]
+% \foreach \x in {0,...,3} \foreach \y in {0,...,3} \fill (\x,\y) circle (0.08);
+% \draw[thick] (0,2) -- (2,3) -- (3,1) -- (1,0) -- cycle;
+% \draw[thick] (0,1) -- (1,3) -- (3,2) -- (2,0) -- cycle;
+% \node[below] at (1.5,-0.7) {\textbf{Gambar 2(b)}};
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[a.] Pada papan berpaku $5 \times 5$, berapa banyak persegi yang kongruen dengan persegi ABCD yang dapat dibentuk?
+\item[b.] Pada papan berpaku $6 \times 6$, berapa banyak persegi yang kongruen dengan persegi ABCD yang dapat dibentuk ?
+\item[c.] Berapa banyak persegi yang kongruen dengan persegi ABCD yang dapat dibentuk pada papan berpaku $10 \times 10$?
+\end{itemize}
+Jawaban soal no.2
+\begin{itemize}
+\item[a.] Banyaknya persegi
+\item[b.] Banyaknya persegi
+\item[c.] Banyaknya persegi
+\end{itemize}
+% images: /uploads/diagrams/d0b5d71fd5dd8f304262642628f15006.png
+% images: /uploads/diagrams/5f2fd303f69f151f04cbb0f495cd51ed.png
+% Kunci: (a) 8; (b) 18; (c) 98

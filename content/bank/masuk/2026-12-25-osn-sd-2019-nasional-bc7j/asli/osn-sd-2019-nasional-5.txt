@@ -1,0 +1,17 @@
+% === Soal 5 | Topik: kombinatorika | Sumber: OSN SD 2019 | Tipe: fillinblank ===
+Andi memiliki lima buah tonggak yang terdiri dari dua tonggak berwarna merah, dua tonggak berwarna biru, dan satu tonggak berwarna kuning. Kelima tonggak tersebut akan digunakan Andi untuk menandai batas di setiap sudut dari bangun yang berbentuk seperti gambar berikut:
+
+% \begin{tikzpicture}[scale=0.9]
+%         \fill[brown!50] (1,4) -- (0,1) -- (2.5,1) -- cycle;
+%         \fill[brown!50] (2.5,1) -- (4.5,3) -- (4.5,0) -- cycle;
+%         \draw[thick] (1,4) -- (0,1) -- (2.5,1) -- cycle;
+%         \draw[thick] (2.5,1) -- (4.5,3) -- (4.5,0) -- cycle;
+%         \foreach \p in {(1,4),(0,1),(2.5,1),(4.5,3),(4.5,0)} {
+%             \draw[thick,fill=white] \p circle (0.12);
+%         }
+%         \node at (4.5,3.5) {tonggak};
+%     \end{tikzpicture}
+
+tonggak yang dipasang segaris tidak boleh berwarna sama. Banyaknya susunan Andi memasang tonggak tersebut adalah $\dots$ cara.
+% images: /uploads/diagrams/40b12c103a732a08bebdc0b77547115e.png
+% Kunci: 4

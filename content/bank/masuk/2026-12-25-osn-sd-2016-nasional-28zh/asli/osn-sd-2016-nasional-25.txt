@@ -1,0 +1,44 @@
+% === Soal 25 | Topik: lainnya | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Peserta lomba ``Pemburu Harta Karun'' harus melewati tepat satu kali semua lintasan sesuai dengan arah panah seperti pada gambar di bawah. Peserta yang melewati setiap pos (K, L, M, N dan J) harus mengambil satu bendera yang tersedia di pos tersebut (di setiap pos disediakan beberapa bendera). Pemenang lomba adalah peserta yang berhasil mengumpulkan bendera terbanyak. Berapa banyak bendera maksimal yang harus dikumpulkan supaya menjadi juara?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8,>=stealth]
+%         \coordinate (J) at (2.700,-2.280);
+%         \coordinate (K) at (5.680,-3.470);
+%         \coordinate (L) at (6.420,-5.880);
+%         \coordinate (M) at (3.150,-6.830);
+%         \coordinate (N) at (0.520,-3.950);
+%         \draw (0.520,-3.950) .. controls (1.400,-1.000) and (5.000,-0.600) .. (5.680,-3.470);
+%         \draw[->] (1.602,-2.227) -- (1.775,-2.088);
+%         \draw (0.520,-3.950) .. controls (2.000,-4.600) and (2.900,-5.600) .. (3.150,-6.830);
+%         \draw[->] (2.296,-5.172) -- (2.374,-5.261);
+%         \draw (3.150,-6.830) .. controls (1.800,-6.400) and (0.800,-5.200) .. (0.520,-3.950);
+%         \draw[->] (1.434,-5.698) -- (1.354,-5.605);
+%         \draw[->,shorten >=1pt] (J) -- (N);
+%         \draw[->,shorten >=1pt] (J) -- (K);
+%         \draw[->,shorten >=1pt] (K) -- (L);
+%         \draw[->,shorten >=1pt] (L) -- (M);
+%         \draw[->,shorten >=1pt] (M) -- (J);
+%         \fill[blue!70!black] (J) circle (0.06);
+%         \node[below left] at (J) {\textbf{J}};
+%         \draw (J) -- ++(0,1.9);
+%         \filldraw[fill=gray!25] (2.700,-0.380) -- ++(0.7,-0.38) -- ++(-0.7,-0.42) -- cycle;
+%         \fill[blue!70!black] (K) circle (0.06);
+%         \node[right] at (K) {\textbf{K}};
+%         \draw (K) -- ++(0,1.9);
+%         \filldraw[fill=gray!25] (5.680,-1.570) -- ++(0.7,-0.38) -- ++(-0.7,-0.42) -- cycle;
+%         \fill[blue!70!black] (L) circle (0.06);
+%         \node[below right] at (L) {\textbf{L}};
+%         \draw (L) -- ++(0,1.9);
+%         \filldraw[fill=gray!25] (6.420,-3.980) -- ++(0.7,-0.38) -- ++(-0.7,-0.42) -- cycle;
+%         \fill[blue!70!black] (M) circle (0.06);
+%         \node[below] at (M) {\textbf{M}};
+%         \draw (M) -- ++(0,1.9);
+%         \filldraw[fill=gray!25] (3.150,-4.930) -- ++(0.7,-0.38) -- ++(-0.7,-0.42) -- cycle;
+%         \fill[blue!70!black] (N) circle (0.06);
+%         \node[below left] at (N) {\textbf{N}};
+%         \draw (N) -- ++(0,1.9);
+%         \filldraw[fill=gray!25] (0.520,-2.050) -- ++(0.7,-0.38) -- ++(-0.7,-0.42) -- cycle;
+%     \end{tikzpicture}
+% images: /uploads/diagrams/35576766a1878a84cb1c5f07bb8db387.png
+% Kunci: 10

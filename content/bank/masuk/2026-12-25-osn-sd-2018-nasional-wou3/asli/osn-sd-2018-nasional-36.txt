@@ -1,0 +1,23 @@
+% === Soal 36 | Topik: geometri | Sumber: OSN SD 2018 | Tipe: fillinblank ===
+Susunlah 12 batang sedotan sehingga membentuk segi banyak sederhana dengan ketentuan sudut yang terbentuk dari dua batang sedotan adalah $90^o$ atau $180^o$. Berikut ini adalah contoh segi banyak sederhana yang dibentuk dari 12 batang sedotan.
+
+% \begin{tikzpicture}[scale=0.7]
+%         \draw[step=1,gray!40,thin] (-0.4,-0.4) grid (4.4,2.4);
+%         \draw[thick] (0,0) rectangle (4,2);
+%         \foreach \x in {0,...,4} \foreach \y in {0,1,2} \fill (\x,\y) circle (0.05);
+%         \node at (2,-0.9) {Contoh};
+%     \end{tikzpicture}
+
+Berikut ini adalah bukan contoh segi banyak sederhana yang dibentuk 12 sedotan.
+
+% \begin{tikzpicture}[scale=0.7]
+%         \draw[step=1,gray!40,thin] (-0.4,-0.4) grid (3.4,3.4);
+%         \draw[thick] (1,3) -- (3,3) -- (3,1) -- (0,1) -- (0,0) -- (1,0) -- cycle;
+%         \foreach \p in {(1,3),(2,3),(3,3),(1,2),(3,2),(0,1),(1,1),(2,1),(3,1),(0,0),(1,0)} \fill \p circle (0.05);
+%         \node at (1.5,-0.9) {Bukan contoh};
+%     \end{tikzpicture}
+
+Buat seluruh segi banyak sederhana berbeda yang mungkin dari 12 batang sedotan yang disediakan sesuai dengan ketentuan di atas sehingga luasnya minimum. Buat sketsa jawaban kalian pada lembar jawaban yang sudah disediakan. (Bangun I dikatakan berbeda dengan bangun II jika bangun II bukan merupakan hasil perputaran atau pencerminan bangun I).
+% images: /uploads/diagrams/84a676d274340e816e3e8c0b276009af.png
+% images: /uploads/diagrams/3f5194151fec6ca057fb84f7792e5468.png
+% Kunci: 11 bangun, luas 5

@@ -1,0 +1,22 @@
+% === Soal 35 | Topik: geometri | Sumber: OSN SD 2010 | Tipe: fillinblank ===
+In the following figure, AOB is a quarter of a disk with radius 13cm. The perimeter of OCDE is 34cm. What is the perimeter of the shaded region?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.3, thick]
+% \fill[gray!60] (0,0) -- (13,0) arc (0:90:13) -- cycle;
+% \fill[white] (0,0) -- (12,0) -- (0,5) -- cycle;
+% \draw (0,0) -- (13,0);
+% \draw (0,0) -- (0,13);
+% \draw (13,0) arc (0:90:13);
+% \draw (0,5) -- (12,5);
+% \draw (12,0) -- (12,5);
+% \draw (0,5) -- (12,0);
+% \node[below left] at (0,0) {O};
+% \node[below right] at (13,0) {A};
+% \node[left] at (0,13) {B};
+% \node[below left] at (12,0) {C};
+% \node[left] at (0,5) {E};
+% \node[above right] at (12,5) {D};
+% \end{tikzpicture}
+% images: /uploads/diagrams/cdc5bb545e4ce584b3c386641c07b6ec.png
+% Kunci: $22 + 13\pi/2$

@@ -1,0 +1,39 @@
+% === Soal 40 | Topik: kombinatorika | Sumber: OSN SD 2011 | Tipe: fillinblank ===
+Sebuah dadu akan digulingkan dari sudut kiri bawah (petak A) ke sudut kanan atas (petak B) dari sebuah papan berpetak (lihat Gambar 1a). Pada setiap gerakan, dadu hanya boleh berguling dari sebuah petak ke petak sebelah kanannya atau berguling ke petak sebelah atasnya. Jika dadu berguling ke kanan, maka muka dadu sebelah kiri akan berubah menjadi muka atas. Sedangkan jika dadu berguling ke atas, muka dadu sebelah depan akan berubah menjadi muka atas. Sebagai ilustrasi, pada dadu di Gambar 1b di bawah ini, kita namakan posisi dadu pada $3-1-2$; yang berarti nilai muka atasnya 3; nilai muka kirinya 1; dan nilai muka depannya 2. Jika dadu tersebut digulingkan ke kanan, maka nilai muka atas di posisi berikutnya adalah 1. Tetapi jika pada posisi awal yang sama dadu digulingkan ke atas nilai muka atas berikutnya adalah 2.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.6, thick]
+% \draw (0,0) grid (4,4);
+% \node at (0.5,0.5) {A};
+% \node at (3.5,3.5) {B};
+% \end{tikzpicture}
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9, thick]
+% \draw (0,0) rectangle (2.4,2.4);
+% \draw (0,0) -- (-0.6,0.6) -- (-0.6,3) -- (0,2.4);
+% \draw (-0.6,3) -- (1.8,3) -- (2.4,2.4);
+% \foreach \p in {(0.1,2.55),(0.9,2.7),(1.7,2.85)} \fill[gray] \p circle (0.09);
+% \fill[gray] (-0.3,1.5) ellipse (0.08 and 0.14);
+% \fill[gray] (1.2,1.6) circle (0.1);
+% \fill[gray] (1.2,0.8) circle (0.1);
+% \end{tikzpicture}
+
+Jika petak A dan petak B terletak pada papan berpetak berukuran $8 \times 8$; maka ada sebanyak lima belas petak yang dijelajahi dadu tersebut (termasuk petak A dan petak B). Pada setiap gerakan, kita catat nilai muka atas dari dadu tersebut. Gambarkan lintasan dadu di petak yang diberikan dengan cara menuliskan nilai muka atas di tiap petak yang dilalui sehingga jumlah nilai muka atasnya maksimum.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.55, thick]
+% \draw (0,0) grid (8,8);
+% \fill[gray!25] (0,0) rectangle (7,1);
+% \fill[gray!25] (6,1) rectangle (7,3);
+% \fill[gray!25] (7,2) rectangle (8,8);
+% \node at (0.5,0.5) {3}; \node at (1.5,0.5) {1}; \node at (2.5,0.5) {4}; \node at (3.5,0.5) {6};
+% \node at (4.5,0.5) {3}; \node at (5.5,0.5) {1}; \node at (6.5,0.5) {4};
+% \node at (6.5,1.5) {2}; \node at (6.5,2.5) {3};
+% \node at (7.5,2.5) {6}; \node at (7.5,3.5) {5}; \node at (7.5,4.5) {1}; \node at (7.5,5.5) {2};
+% \node at (7.5,6.5) {6}; \node at (7.5,7.5) {5};
+% \end{tikzpicture}
+% images: /uploads/diagrams/8475d03e9cd72f8986c5db332bec0f50.png
+% images: /uploads/diagrams/74eccc02ff6782b76823a5875188a3f3.png
+% images: /uploads/diagrams/d997202a908a73639e09869aa0f534a4.png
+% Kunci: 52; e.g. path RRRRRRUURUUUUU with tops 3, 1, 4, 6, 3, 1, 4, 2, 3, 6, 5, 1, 2, 6, 5

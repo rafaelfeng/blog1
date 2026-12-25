@@ -1,0 +1,11 @@
+% === Soal 38 | Topik: kombinatorika | Sumber: OSN SD 2023 | Tipe: fillinblank ===
+Diberikan 11 daerah segienam seperti pada gambar. Setiap segienam akan diisi tepat satu dari tiga pilihan huruf: A, B, atau C sehingga setiap dua segienam yang memiliki sisi persekutuan diberikan huruf yang berbeda. Tentukan banyaknya semua kemungkinan pemberian huruf.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.55, very thick]
+% \foreach \x/\y in {0/1, 1/0.5, 1/1.5, 2/0, 2/1, 2/2, 3/0.5, 3/1.5, 4/1, 5/0.5, 5/1.5} {
+%   \draw (\x*1.5+1, \y*1.732) -- ++(120:1) -- ++(180:1) -- ++(240:1) -- ++(300:1) -- ++(0:1) -- cycle;
+% }
+% \end{tikzpicture}
+% images: /uploads/diagrams/904b1c02520bb5ec0ba5be5987fc7a4b.png
+% Kunci: 12

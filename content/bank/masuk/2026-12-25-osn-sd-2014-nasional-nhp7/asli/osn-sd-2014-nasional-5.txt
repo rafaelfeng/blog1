@@ -1,0 +1,15 @@
+% === Soal 5 | Topik: kombinatorika | Sumber: OSN SD 2014 | Tipe: fillinblank ===
+Sebanyak 20 segienam beraturan disusun sebagai berikut.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.8]
+%         \foreach \c/\s in {0/0,1/1,2/0,3/1,4/0} {
+%             \foreach \r in {0,...,3} {
+%                 \draw[shift={({1.5*0.6*\c},{1.0392*\r+0.5196*\s})}] (0:0.6) -- (60:0.6) -- (120:0.6) -- (180:0.6) -- (240:0.6) -- (300:0.6) -- cycle;
+%             }
+%         }
+%     \end{tikzpicture}
+
+Segienam-segienam tersebut akan diwarnai sedemikian rupa sehingga dua segienam yang bersinggungan memiliki warna berbeda. Minimal banyaknya warna yang diperlukan untuk mewarnai rangkaian segienam tersebut adalah $\dots$.
+% images: /uploads/diagrams/0a653c3d50e1133f0ab18bf0aac58a2b.png
+% Kunci: 3

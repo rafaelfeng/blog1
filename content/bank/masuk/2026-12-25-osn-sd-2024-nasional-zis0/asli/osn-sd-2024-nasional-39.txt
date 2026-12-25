@@ -1,0 +1,33 @@
+% === Soal 39 | Topik: kombinatorika | Sumber: OSN SD 2024 | Tipe: fillinblank ===
+Diberikan menara Hanoi dan 4 kubus. Masing-masing kubus tertulis beratnya yaitu: 67 kg, 751 g, 70 ons, dan 56 kg. Pasangkan kubus di tiang I dari bawah ke atas dengan susunan 56 kg, 70 ons, 751 g, dan 67 kg.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9, thick]
+% \draw (0,0) -- (12,0) -- (12,1) -- (0,1) -- cycle;
+% \draw (2,1) -- (2,6);
+% \draw (6,1) -- (6,6);
+% \draw (10,1) -- (10,6);
+% \draw[fill=red!20] (1.2,1) rectangle (2.8,2);
+% \draw[fill=red!20] (1.2,2) rectangle (2.8,3);
+% \draw[fill=red!20] (1.2,3) rectangle (2.8,4);
+% \draw[fill=red!20] (1.2,4) rectangle (2.8,5);
+% \node at (2,1.5) {$\frac{5}{6}$ kg};
+% \node at (2,2.5) {$\frac{70}{8}$ ons};
+% \node at (2,3.5) {751 g};
+% \node at (2,4.5) {$\frac{6}{7}$ kg};
+% \node at (2,0.5) {I};
+% \node at (6,0.5) {II};
+% \node at (10,0.5) {III};
+% \end{tikzpicture}
+
+Pindahkan susunan kubus pada tiang I ke tiang III dengan syarat:
+\begin{itemize}
+\item[a.] Kubus hanya boleh dipindahkan satu-persatu.
+\item[b.] Pemindahan satu kubus dihitung sebagai satu langkah.
+\item[c.] Susunan kubus di tiang I bebas.
+\item[d.] Susunan kubus di tiang II dan III harus diletakkan berurutan dari berat ke ringan dari bawah ke atas.
+\item[e.] Terakhir, semua kubus harus tersusun di tiang III.
+\end{itemize}
+Carilah banyak langkah minimal memindahkan susunan kubus dari tiang I ke tiang III. Tuliskan setiap langkah yang kalian lakukan pada lembar jawab yang tersedia.
+% images: /uploads/diagrams/7e0a0ff29ef7e96dd1c6d17f761b44f5.png
+% Kunci: 8 langkah: 67 kg I->III; 751 g I->III; 70 ons I->II; 751 g III->II; 56 kg I->III; 751 g II->I; 70 ons II->III; 751 g I->III

@@ -1,0 +1,672 @@
+% Judul  : Soal OSN Matematika SD 2007
+% Bundle : SD / OSN SD
+% Set ID : soal-osn-matematika-sd-2007-jr4vsm
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SD.
+% Item   : 44
+%====================================================================
+
+% === Soal 1 | Topik: teori-bilangan | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Seorang tukang sablon membuat nomor dada pada 100 kaos mulai dari nomor 21 sampai dengan nomor 120. Banyaknya angka 0 yang ia buat adalah \dots
+% Kunci: 20
+
+% === Soal 2 | Topik: geometri | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+The vertices of the regular hexagon ABCDEF lie on a circle as shown in the figure. The diameter of the circle is 50 centimeters. The perimeter of the hexagon is \dots\ cm.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9, thick]
+% \draw (0,0) circle (1.6);
+% \foreach \a/\n in {90/D,30/C,-30/B,-90/A,-150/F,150/E} {
+%   \coordinate (\n) at (\a:1.6);
+% }
+% \draw (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+% \node[below] at (A) {A};
+% \node[right] at (B) {B};
+% \node[right] at (C) {C};
+% \node[above] at (D) {D};
+% \node[left] at (E) {E};
+% \node[left] at (F) {F};
+% \end{tikzpicture}
+% images: /uploads/diagrams/5323494d1259d16a3392bfe35da4ce96.png
+% Kunci: 150
+
+% === Soal 3 | Topik: lainnya | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Rata-rata usia tiga orang wanita adalah 26 tahun. Usia mereka tidak lebih dari 30 tahun. Usia terendah yang mungkin dari wanita-wanita tersebut adalah \dots
+% Kunci: 18
+
+% === Soal 4 | Topik: geometri | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Sebuah akuarium berbentuk balok (kotak) dengan luas alas 400 cm$^2$ diisi air setinggi 25 cm. Sebuah balok kayu dengan luas alas 100 cm$^2$ dimasukkan ke dalam akuarium sampai seluruh balok kayu terendam air. Sesudah balok kayu tersebut dimasukkan ketinggian air naik menjadi 30 cm. Tinggi balok tersebut adalah \dots\ cm.
+% Kunci: 20
+
+% === Soal 5 | Topik: teori-bilangan | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Helen menjumlahkan bilangan-bilangan prima secara berurutan mulai dari 2, 3, 5, 7 dan seterusnya. Ia berhenti begitu hasil penjumlahannya melebihi 200. Bilangan terbesar yang dijumlahkan Helen adalah \dots
+% Kunci: 41
+
+% === Soal 6 | Topik: geometri | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Pada gambar di bawah, ABCD adalah sebuah jajargenjang. Bila besar sudut $a+b = 105^\circ$, besar sudut $p + q + r + s = \dots$
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.1, thick]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (1.6,1.3);
+% \coordinate (C) at (0.5,3.7);
+% \coordinate (D) at (-1.1,2.4);
+% \coordinate (G) at (-0.596,1.3);
+% \coordinate (E) at (-1.8,3.93);
+% \coordinate (F) at (-3,1.3);
+% \draw (F) -- (B);
+% \draw (F) -- (E) -- (A);
+% \draw (A) -- (B) -- (C) -- (D);
+% \node[above] at (E) {E};
+% \node[left] at (F) {F};
+% \node[below left] at (G) {G};
+% \node[right] at (B) {B};
+% \node[below] at (A) {A};
+% \node[above] at (C) {C};
+% \node[left] at (D) {D};
+% \node at (-1.9,3.45) {\small $r$};
+% \node at (-2.55,1.45) {\small $s$};
+% \node at (-0.3,1.1) {\small $a$};
+% \node at (1.2,1.1) {\small $b$};
+% \node at (1.25,1.5) {\small $q$};
+% \node at (0.42,3.3) {\small $p$};
+% \end{tikzpicture}
+% images: /uploads/diagrams/6ff216015a567ef964a0624b178fe966.png
+% Kunci: 255
+
+% === Soal 7 | Topik: lainnya | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Dua belas orang tukang sedang mengecat 75 kamar sebuah hotel. Setiap tukang dapat menyelesaikan $\frac34$ bagian kamar per hari. Diketahui $\frac23$ dari waktu pengerjaan diselesaikan oleh 12 orang dan sisanya diselesaikan oleh satu orang tukang. Waktu penyelesaian seluruh pekerjaan adalah \dots\ hari.
+% Kunci: 12
+
+% === Soal 8 | Topik: geometri | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Pada permukaan limas segienam terpancung seperti pada gambar terdapat 36 sudut. Jumlah besar sudut dari ke-36 sudut tersebut adalah \dots\ derajat.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1]
+% \foreach \a/\n in {180/1,240/2,300/3,0/4,60/5,120/6} {
+%     \coordinate (b\n) at ({1.6*cos(\a)},{0.88*sin(\a)});
+%     \coordinate (t\n) at ({0.9*cos(\a+10)},{3.3+0.5*sin(\a+10)});
+% }
+% \draw[thick] (b1) -- (b2) -- (b3) -- (b4);
+% \draw[dashed] (b4) -- (b5) -- (b6) -- (b1);
+% \draw[thick] (t1) -- (t2) -- (t3) -- (t4) -- (t5) -- (t6) -- cycle;
+% \foreach \n in {1,2,3,4} \draw[thick] (b\n) -- (t\n);
+% \foreach \n in {5,6} \draw[dashed] (b\n) -- (t\n);
+% \end{tikzpicture}
+% images: /uploads/diagrams/a925e95f88ea5a29d2f0d023416ac513.png
+% Kunci: 3600
+
+% === Soal 9 | Topik: lainnya | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Kadar garam dalam enam liter air laut adalah 4\%. Setelah air laut tersebut menguap sebanyak 1 liter, kadar garam menjadi \dots\ persen.
+% Kunci: 4,8
+
+% === Soal 10 | Topik: geometri | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Pada gambar, ABCE dan DEFG adalah persegi panjang dan D adalah titik tengah sisi EC. Perbandingan luas antara daerah yang diarsir dengan daerah yang tidak diarsir adalah 2:3. Perbandingan panjang antara AF dengan FE adalah \dots
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=1.0, thick]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (3,0);
+% \coordinate (C) at (3,4);
+% \coordinate (E) at (0,4);
+% \coordinate (D) at (1.5,4);
+% \coordinate (F) at (0,0.8);
+% \coordinate (G) at (1.5,0.8);
+% \fill[black] (E) -- (D) -- (G) -- (F) -- cycle;
+% \draw (A) -- (B) -- (C) -- (E) -- cycle;
+% \draw (E) -- (D) -- (G) -- (F) -- cycle;
+% \node[below left] at (A) {A};
+% \node[below right] at (B) {B};
+% \node[above right] at (C) {C};
+% \node[above left] at (E) {E};
+% \node[above] at (D) {D};
+% \node[left] at (F) {F};
+% \node[below right] at (G) {G};
+% \end{tikzpicture}
+% images: /uploads/diagrams/fecd6a7e205f3769c33df39b1e3f161e.png
+% Kunci: 1:4
+
+% === Soal 11 | Topik: teori-bilangan | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Saya mempunyai empat buah bilangan asli yang berbeda. Hasil kali tiga bilangan pertama adalah 1200, sedangkan jumlah ketiga bilangan pertama adalah 10 kurangnya dari bilangan keempat. Dari semua kemungkinan susunan empat bilangan tersebut, bilangan keempat terbesar adalah \dots
+% Kunci: 613
+
+% === Soal 12 | Topik: geometri | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Sembilan buah kartu berukuran sama disusun sehingga membentuk persegipanjang seperti pada gambar di bawah. Luas persegipanjang tersebut adalah 180 satuan luas. Keliling persegipanjang adalah \dots\ satuan panjang.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.55, thick]
+% \draw (0,0) rectangle (20,9);
+% \draw (0,4) -- (20,4);
+% \foreach \x in {4,8,12,16} { \draw (\x,4) -- (\x,9); }
+% \foreach \x in {5,10,15} { \draw (\x,0) -- (\x,4); }
+% \end{tikzpicture}
+% images: /uploads/diagrams/1edffec3905f82c1f59a5331115db305.png
+% Kunci: 58
+
+% === Soal 13 | Topik: teori-bilangan | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Bilangan asli terkecil yang jika dikalikan dengan 630 akan menghasilkan suatu bilangan kuadrat sempurna adalah \dots
+% Kunci: 70
+
+% === Soal 14 | Topik: teori-bilangan | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Banyaknya bilangan asli yang lebih kecil dari 108 dan memiliki lebih dari satu faktor persekutuan prima dengan 108 adalah \dots
+% Kunci: 17
+
+% === Soal 15 | Topik: lainnya | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Kota Quito di Ekuador dan kota Pontianak sama-sama terletak di khatulistiwa. Pontianak terletak pada garis bujur $109^\circ$ Bujur Timur, sedangkan Quito pada garis bujur $78^\circ$ Bujur Barat. Panjang khatulistiwa adalah 40.000 km. Taksiran jarak (dalam kilometer terdekat) pada permukaan bumi antara kedua kota tersebut adalah \dots
+% Kunci: 19222
+
+% === Soal 16 | Topik: teori-bilangan | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Tanggal kelahiran Adi adalah 01 Agustus. Ulang tahun Adi tahun ini dapat dinyatakan dengan notasi:
+
+01 08 2007
+
+Menurut Adi, hari ulang tahun tersebut menjadi menarik karena jumlah empat angka pertama (yaitu: $0 + 1 + 0 + 8 = 9$) adalah sama dengan jumlah empat angka terakhir (yaitu: $2 + 0 + 0 + 7 = 9$). Banyaknya hari-hari di tahun 2007 yang memiliki sifat tersebut adalah \dots
+% Kunci: 34
+
+% === Soal 17 | Topik: teori-bilangan | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Sisa pembagian $(130 \times 131 \times 133 \times 134 \times 135 \times \dots \times 145)$ oleh 132 adalah \dots
+% Kunci: 0
+
+% === Soal 18 | Topik: lainnya | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+A survey asks 40 soccer fans about their favorite club. The result is given in the following table.
+
+\begin{tabular}{|l|c|}
+\hline
+Soccer club & Number of fans \\
+\hline
+Persela & 5 \\
+Persik & 18 \\
+Persebaya & 7 \\
+Persekabpas & 10 \\
+\hline
+Total & 40 \\
+\hline
+\end{tabular}
+
+If there were 5000 soccer fans, we could expect that the number of fans who favors Persela would be \dots
+% Kunci: 625
+
+% === Soal 19 | Topik: lainnya | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Suatu bulan mempunyai lima hari minggu, tiga di antaranya jatuh pada tanggal genap. Hari kesepuluh pada bulan itu adalah \dots
+% Kunci: Senin
+
+% === Soal 20 | Topik: geometri | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Luas persegi ABCD adalah 64 satuan luas. Titik tengah sisi-sisi persegi ABCD dihubungkan sehingga membentuk persegi EFGH. Titik tengah sisi-sisi persegi EFGH adalah J, K, L, dan M. Luas daerah yang diarsir adalah \dots\ satuan luas.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.55, thick]
+% \coordinate (A) at (0,8);
+% \coordinate (B) at (8,8);
+% \coordinate (C) at (8,0);
+% \coordinate (D) at (0,0);
+% \coordinate (E) at (0,4);
+% \coordinate (F) at (4,8);
+% \coordinate (G) at (8,4);
+% \coordinate (H) at (4,0);
+% \coordinate (J) at (2,6);
+% \coordinate (K) at (6,6);
+% \coordinate (L) at (6,2);
+% \coordinate (M) at (2,2);
+% \draw (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw (E) -- (F) -- (G) -- (H) -- cycle;
+% \draw (J) -- (K);
+% \draw (M) -- (L);
+% \fill[gray!50] (E) -- (J) -- (K) -- (G) -- (L) -- (M) -- cycle;
+% \draw (E) -- (J) -- (K) -- (G) -- (L) -- (M) -- cycle;
+% \node[above left] at (A) {A};
+% \node[above] at (F) {F};
+% \node[above right] at (B) {B};
+% \node[left] at (J) {J};
+% \node[right] at (K) {K};
+% \node[left] at (E) {E};
+% \node[right] at (G) {G};
+% \node[left] at (M) {M};
+% \node[right] at (L) {L};
+% \node[below left] at (D) {D};
+% \node[below] at (H) {H};
+% \node[below right] at (C) {C};
+% \end{tikzpicture}
+% images: /uploads/diagrams/19b6e00e4a6a2b23378a05e14836473c.png
+% Kunci: 24
+
+% === Soal 21 | Topik: kombinatorika | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Sebuah kantong berisi 20 permen yang terdiri atas empat permen rasa cokelat, enam permen rasa mint, dan 10 permen rasa jeruk. Paling sedikit banyaknya permen yang harus diambil dari kantong agar paling tidak terambil dua permen dari tiap rasa adalah \dots
+% Kunci: 18
+
+% === Soal 22 | Topik: geometri | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Fikri cuts a rectangle into three parts as shown below. The three parts can be rearranged to form a square. The length of a side of the resulting square is \dots
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.55, thick]
+% \coordinate (TL) at (0,9);
+% \coordinate (TR) at (12,9);
+% \coordinate (BR) at (12,0);
+% \coordinate (BL) at (0,0);
+% \coordinate (V) at (4,6);
+% \draw (TL) -- (TR) -- (BR) -- (BL) -- cycle;
+% \draw (4,9) -- (V);
+% \draw (TL) -- (BR);
+% \draw[thin] (3.6,9) -- (3.6,8.6) -- (4,8.6);
+% \node[above] at (2,9) {4};
+% \node[right] at (4,7.5) {3};
+% \node[below left] at (2,7.5) {5};
+% \node[above right] at (8,3) {10};
+% \end{tikzpicture}
+% images: /uploads/diagrams/0f01e87c3e7780aa8267c8a5bd9bdab1.png
+% Kunci: $6\sqrt{3}$
+
+% === Soal 23 | Topik: teori-bilangan | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Bilangan pecahan di antara $\frac18$ dan $\frac17$ yang pembilang dan penyebutnya berselisih paling kecil adalah \dots
+% Kunci: $\frac{2}{15}$
+
+% === Soal 24 | Topik: geometri | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Diketahui PQRS adalah sebuah persegi dan PTS adalah segitiga samasisi dengan titik T di dalam persegi. Besar sudut TRS adalah \dots
+% Kunci: 75
+
+% === Soal 25 | Topik: teori-bilangan | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Diketahui $9 + 99 + 999 + 9999 + \dots + \underbrace{999\dots999}_{99\text{ angka}} = N$. Hasil penjumlahan semua angka pada $N$ adalah \dots
+% Kunci: 99
+
+% === Soal 26 | Topik: lainnya | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Selama mengikuti olimpiade matematika, Yulia, Nani, Iwan, dan Andrea tinggal di kamar yang berbeda di sebuah hotel. Yulia harus turun empat lantai untuk mengunjungi Nani. Kamar Iwan satu lantai di bawah kamar Andrea. Nani harus turun 10 lantai untuk ke tempat makan yang berada di lantai 1. Andrea harus naik enam lantai untuk mengunjungi Yulia. Di lantai berapakah kamar Iwan?
+% Kunci: 8
+
+% === Soal 27 | Topik: geometri | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+In the figure, ABCD is a parallelogram with AE = EF = FB. What is the ratio of the area of the triangle ADE to the area of the parallelogram ABCD?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9, thick]
+% \coordinate (A) at (0,0);
+% \coordinate (B) at (5,0);
+% \coordinate (C) at (6.5,3);
+% \coordinate (D) at (1.5,3);
+% \coordinate (E) at (1.67,0);
+% \coordinate (F) at (3.33,0);
+% \draw (A) -- (B) -- (C) -- (D) -- cycle;
+% \draw (D) -- (E);
+% \draw (D) -- (F);
+% \draw (D) -- (B);
+% \node[below left] at (A) {A};
+% \node[below] at (E) {E};
+% \node[below] at (F) {F};
+% \node[below right] at (B) {B};
+% \node[above left] at (D) {D};
+% \node[above right] at (C) {C};
+% \end{tikzpicture}
+% images: /uploads/diagrams/469150a31adfbf6a8d8c912f9c502e10.png
+% Kunci: $\frac16$
+
+% === Soal 28 | Topik: lainnya | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Tes masuk SMP terdiri dari 90 soal pilihan ganda. Lima belas soal di antaranya adalah soal-soal matematika. Setiap soal matematika memerlukan waktu dua kali dari waktu penyelesaian setiap soal yang lain. Berapa menitkah waktu yang diperlukan untuk mengerjakan soal-soal matematika, bila waktu mengerjakan tes tersebut adalah dua jam?
+% Kunci: $\frac{240}{7}$ menit
+
+% === Soal 29 | Topik: lainnya | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Sebuah perusahaan akan melayani angkutan penumpang antara Jakarta dan Bandung. Mereka sedang memilih mobil yang akan digunakan. Informasi tentang kedua jenis mobil yang ditawarkan adalah:
+
+\begin{tabular}{|l|c|c|}
+\hline
+Jenis mobil & Tipe A & Tipe B \\
+\hline
+Jumlah penumpang & 8 orang & 10 orang \\
+Kecepatan & 90 km/jam & 80 km/jam \\
+Konsumsi BBM & 18 km/liter & 20 km/liter \\
+\hline
+\end{tabular}
+
+Selanjutnya, diketahui pula bahwa jarak Jakarta--Bandung 180 km dan harga BBM 4800 rupiah per liter. Perusahaan berencana membatasi operasi setiap mobil paling lama $8\frac12$ jam per hari, membayar sopir 50 ribu rupiah sekali jalan, dan menarik biaya 55 ribu rupiah per penumpang. Dengan menganggap penumpang mobil tersebut selalu penuh, berapakah selisih pendapatan harian antara mobil Tipe A dengan mobil Tipe B?
+% Kunci: 2400
+
+% === Soal 30 | Topik: lainnya | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+We have three types of water container: bottle A, bottle B, and barrel C. When water from nine bottles of type A is poured into one bottle of type B, we still have 45 milliliters of water left. When water from one barrel of type C is poured into 36 bottles of type B, we still have 54 milliliters left. A barrel C can hold 54 liters of water. How much water can a bottle A hold?
+% Kunci: 171,5 ml
+
+% === Soal 31 | Topik: lainnya | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Wulan meninggalkan sekolah pada waktu yang sama setiap harinya. Jika Wulan bersepeda dengan kecepatan rata-rata 20 km/jam, maka ia akan tiba di rumah pukul 16.30. Jika Wulan bersepeda dengan kecepatan rata-rata 10 km/jam, maka ia akan tiba di rumah pada pukul 17.15. Agar tiba di rumah tepat pukul 17.00, dengan kecepatan rata-rata berapa Wulan harus bersepeda?
+% Kunci: 12
+
+% === Soal 32 | Topik: geometri | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Pada gambar di bawah, BC = AC. Jika besar sudut BAC adalah $35^\circ$, berapakah besar sudut DBE?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9, thick]
+% \coordinate (A) at (-3.604,0);
+% \coordinate (B) at (0,0);
+% \coordinate (D) at (2.2,0);
+% \coordinate (C) at (-1.802,1.262);
+% \coordinate (E) at (-0.571,2.125);
+% \draw (A) -- (D);
+% \draw (A) -- (E);
+% \draw (B) -- (C);
+% \draw (B) -- (E);
+% \draw[thin] (B) circle (2.2);
+% \node[left] at (A) {A};
+% \node[below] at (B) {B};
+% \node[right] at (D) {D};
+% \node[above left] at (C) {C};
+% \node[above] at (E) {E};
+% \end{tikzpicture}
+% images: /uploads/diagrams/d9b7e165130eec5703b31d9395f1469b.png
+% Kunci: 105
+
+% === Soal 33 | Topik: lainnya | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Ali has two ponds that will be filled with two kind of fish, carps and gouramies. The ratio between the numbers of carps and gouramies in one pond is 2:3, while the same ration in the other pond is 3:5. If Ali has 20 carps, at least how many gouramies does Ali have?
+% Kunci: 31
+
+% === Soal 34 | Topik: geometri | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Persegi berukuran 10 cm $\times$ 10 cm di bawah, telah terbagi menjadi lima persegipanjang yang luasnya sama. Berapakah panjang AB?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.45, thick]
+% \draw (0,0) rectangle (10,10);
+% \draw (8,0) -- (8,10);
+% \draw (0,2.5) -- (8,2.5);
+% \draw (8/3,2.5) -- (8/3,10);
+% \draw (8/3,6.25) -- (8,6.25);
+% \node[left] at (8/3,6.25) {A};
+% \node[right] at (8,6.25) {B};
+% \end{tikzpicture}
+% images: /uploads/diagrams/76c42a561e3a11d8f6826d30ace0ed99.png
+% Kunci: $\frac{16}{3}$
+
+% === Soal 35 | Topik: kombinatorika | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Sebuah untaian akan disusun dari tiga buah manik-manik. Disediakan dua manik-manik berwarna merah, dua manik-manik berwarna putih, dan dua manik-manik berwarna kuning. Tuliskan semua kemungkinan susunan manik-manik yang dapat dibuat menjadi sebuah untaian tersebut?
+% Kunci: 24
+
+% === Soal 36 | Topik: teori-bilangan | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Carilah semua bilangan bulat yang bila ditambahkan pada pembilang maupun penyebut dari 3/11 maka hasilnya bernilai bilangan bulat.
+% Kunci: $-19, -15, -13, -12, -10, -9, -7, -3$
+
+% === Soal 37 | Topik: lainnya | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Suatu kegiatan ekstrakurikuler yang diikuti oleh 100 anak menempati tiga ruangan A, B, dan C. Setelah satu bulan, 50\% anak dari ruang A pindah ke ruang B, 20\% anak dari ruang B pindah ke ruang C, dan sepertiga anak dari ruang C pindah ke ruang A. Setelah perpindahan terjadi, ternyata banyak anak di setiap ruangan tidak berubah. Berapakah banyak anak di ruang A?
+% Kunci: 20
+
+% === Soal 38 | Topik: geometri | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Seperempat lingkaran pada gambar di bawah ini berjari-jari $r = 14$ cm dan berpusat di O. Titik A yang merupakan titik tengah OB merupakan pusat setengah lingkaran yang melalui ODB. Berapakah luas daerah yang diarsir?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.32, thick]
+% \coordinate (O) at (0,0);
+% \coordinate (A) at (7,0);
+% \coordinate (B) at (14,0);
+% \coordinate (C) at (0,14);
+% \coordinate (D) at (7,7);
+% \coordinate (P) at (9.899,9.899);
+% \fill[pattern=north east lines] (O) arc (180:90:7) -- cycle;
+% \fill[pattern=north east lines] (D) -- (P) arc (45:0:14) arc (0:90:7) -- cycle;
+% \draw (O) -- (B);
+% \draw (O) -- (C);
+% \draw (B) arc (0:90:14);
+% \draw (B) arc (0:180:7);
+% \draw (A) -- (D);
+% \draw (O) -- (P);
+% \node[below left] at (O) {O};
+% \node[below] at (A) {A};
+% \node[below right] at (B) {B};
+% \node[above left] at (C) {C};
+% \node[above] at (D) {D};
+% \end{tikzpicture}
+% images: /uploads/diagrams/ec0ebc2b111dc545afdab229a4303a5c.png
+% Kunci: 28
+
+% === Soal 39 | Topik: kombinatorika | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Susi pergi ke kantor pos membeli empat buah perangko 200-an. Ada banyak cara petugas pos memberi Susi empat buah perangko yang saling bergandengan (tidak ada yang terlepas). Dua contoh adalah seperti pada gambar.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.5, thick]
+% \foreach \x in {0,1,2,3} {
+%   \draw (\x,0) rectangle (\x+1,1.4);
+%   \node at (\x+0.5,0.9) {\tiny 2007};
+% }
+% \begin{scope}[shift={(6,0)}]
+% \draw (0,1.4) rectangle (1,2.8);
+% \node at (0.5,2.3) {\tiny 2007};
+% \foreach \x in {0,1,2} {
+%   \draw (\x,0) rectangle (\x+1,1.4);
+%   \node at (\x+0.5,0.9) {\tiny 2007};
+% }
+% \end{scope}
+% \end{tikzpicture}
+
+Buatlah sebanyak mungkin pola pemotongan empat buah perangko tersebut pada kertas berpetak yang tersedia!
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.4]
+% \foreach \s in {0,1} {
+%   \foreach \g in {0,1,2} {
+%     \begin{scope}[shift={(12*\s+5*\g,0)}]
+%     \draw[step=1,gray] (0,0) grid (4,4);
+%     \end{scope}
+%   }
+% }
+% \end{tikzpicture}
+% images: /uploads/diagrams/b6fbaf8da29e11215d50adff2635a669.png
+% images: /uploads/diagrams/7315f7856cd716c78fa348463d2ed3d9.png
+% Kunci: 5
+
+% === Soal 40 | Topik: kombinatorika | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Diberikan papan berpetak berbentuk persegipanjang yang berukuran $6 \times 7$ cm$^2$ seperti gambar di bawah. Bila bola dilepas dari titik B menuju titik 5 maka akan memantul-mantul dan akan kembali ke sisi AG di titik D.
+
+Pantulan membentuk sudut $90^\circ$ bila mengenai tepi dan kembali berbalik jika mengenai pojok.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.55, thick]
+% \draw (0,0) grid (7,6);
+% \foreach \x in {1,...,7} { \fill (\x,6) circle (2.5pt); \node[above] at (\x,6) {\x}; }
+% \foreach \y/\n in {0/A,1/B,2/C,3/D,4/E,5/F,6/G} { \fill (0,\y) circle (2.5pt); \node[left] at (0,\y) {\n}; }
+% \draw[->,>=stealth] (0,1) -- (5,6);
+% \draw[->,>=stealth] (5,6) -- (7,4);
+% \draw[->,>=stealth] (7,4) -- (3,0);
+% \draw[->,>=stealth] (3,0) -- (0,3);
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[a).] Bila disediakan papan berukuran $6 \times 25$ cm$^2$ seperti gambar di bawah, maka bola yang dilepas dari titik E menuju titik 2 akan memantul-mantul dan akan kembali ke sisi AG di titik \dots
+\end{itemize}
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.32, thick]
+% \draw (0,0) grid (25,6);
+% \foreach \x in {1,...,25} { \fill (\x,6) circle (4pt); \node[above] at (\x,6) {\tiny \x}; }
+% \foreach \y/\n in {0/A,1/B,2/C,3/D,4/E,5/F,6/G} { \fill (0,\y) circle (4pt); \node[left] at (0,\y) {\tiny \n}; }
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[b)] Bila disediakan papan berukuran $6 \times 60$ cm$^2$ seperti gambar di bawah, maka bola yang dilepas dari titik D menuju titik 3 akan memantul-mantul dan akan kembali ke sisi AG di titik \dots
+\end{itemize}
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.32, thick]
+% \draw (0,0) grid (12,6);
+% \foreach \x in {1,...,12} { \fill (\x,6) circle (4pt); \node[above] at (\x,6) {\tiny \x}; }
+% \foreach \y/\n in {0/A,1/B,2/C,3/D,4/E,5/F,6/G} { \fill (0,\y) circle (4pt); \node[left] at (0,\y) {\tiny \n}; }
+% \draw (12,0) -- (12.8,0);
+% \draw (12,6) -- (12.8,6);
+% \draw[dashdotted] (12.8,7) -- (14.2,-1);
+% \draw[dashdotted] (13.8,7) -- (15.2,-1);
+% \draw (14.2,0) -- (15,0);
+% \draw (14.2,6) -- (15,6);
+% \begin{scope}[shift={(15,0)}]
+% \draw (0,0) grid (10,6);
+% \foreach \x in {1,...,10} { \pgfmathtruncatemacro{\n}{\x+50} \fill (\x,6) circle (4pt); \node[above] at (\x,6) {\tiny \n}; }
+% \end{scope}
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[c)] Bila disediakan papan berbentuk U dengan ukuran seperti gambar di bawah, bola yang dilepas dari C menuju titik 4 akan memantul-mantul dan akan kembali ke sisi AG di titik \dots
+\end{itemize}
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.3, thick]
+% \draw (0,12) grid (5,18);
+% \draw (7,12) grid (19,18);
+% \draw (0,0) grid (5,6);
+% \draw (7,0) grid (19,6);
+% \draw (13,6) grid (19,12);
+% \foreach \y in {0,6,12,18} \draw (5,\y) -- (7,\y);
+% \draw[dashdotted] (5,19) -- (6,11);
+% \draw[dashdotted] (6,19) -- (7,11);
+% \draw[dashdotted] (5,7) -- (6,-1);
+% \draw[dashdotted] (6,7) -- (7,-1);
+% \foreach \x in {1,...,4} { \fill (\x,18) circle (5pt); \node[above] at (\x,18) {\tiny \x}; }
+% \foreach \x in {8,...,19} { \pgfmathtruncatemacro{\n}{\x+41} \fill (\x,18) circle (5pt); \node[above] at (\x,18) {\tiny \n}; }
+% \foreach \y/\n in {18/S,17/R,16/Q,15/P,14/O,13/N,12/M,6/G,5/F,4/E,3/D,2/C,1/B,0/A} { \fill (0,\y) circle (5pt); \node[left] at (0,\y) {\tiny \n}; }
+% \foreach \y/\n in {11/L,10/K,9/J,8/I,7/H} { \fill (13,\y) circle (5pt); \node[left] at (13,\y) {\tiny \n}; }
+% \draw[<->] (0,20.2) -- (19,20.2) node[midway,above] {\small 60 cm};
+% \draw[<->] (-2.4,12) -- (-2.4,18) node[midway,left] {\small 6 cm};
+% \draw[<->] (-2.4,0) -- (-2.4,6) node[midway,left] {\small 6 cm};
+% \draw[<->] (20.5,0) -- (20.5,18) node[midway,right] {\small 18 cm};
+% \end{tikzpicture}
+% images: /uploads/diagrams/053a0ffe698e2e0b35ec4a6e770e4a22.png
+% images: /uploads/diagrams/37dc51aeef2de90f691fa53f5fbefe72.png
+% images: /uploads/diagrams/83f04cf19ed9daf9c58710ba1f3c49ec.png
+% images: /uploads/diagrams/fbdfadbaf57150c431f15ca23dc1bc51.png
+% Kunci: (a) G, (b) D, (c) C
+
+% === Soal 41 | Topik: geometri | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Yusuf memiliki sejumlah kubus kayu berukuran dan berwarna sama. Ia membuat pola pada setiap permukaan kubus-kubusnya dengan cara memberi garis lurus di tengah-tengahnya. Pola yang berbeda pada jaring-jaring kubus dapat menghasilkan pola yang sama pada kubus. Berikut ini contoh dua pola berbeda pada jaring-jaring yang memberikan pola yang sama pada kubus.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.45]
+% \tikzset{mid/.style={line width=2pt,gray!60!black}}
+% \begin{scope}
+% \draw (1,3) rectangle (2,4); \draw[mid] (1,3.5) -- (2,3.5);
+% \draw (0,2) rectangle (1,3); \draw[mid] (0,2.5) -- (1,2.5);
+% \draw (1,2) rectangle (2,3); \draw[mid] (1,2.5) -- (2,2.5);
+% \draw (2,2) rectangle (3,3); \draw[mid] (2.5,2) -- (2.5,3);
+% \draw (3,2) rectangle (4,3); \draw[mid] (3.5,2) -- (3.5,3);
+% \draw (2,1) rectangle (3,2); \draw[mid] (2,1.5) -- (3,1.5);
+% \end{scope}
+% \begin{scope}[shift={(-0.3,-4.2)}]
+% \draw (1,3) rectangle (2,4); \draw[mid] (1.5,3) -- (1.5,4);
+% \draw (0,2) rectangle (1,3); \draw[mid] (0,2.5) -- (1,2.5);
+% \draw (1,2) rectangle (2,3); \draw[mid] (1,2.5) -- (2,2.5);
+% \draw (2,2) rectangle (3,3); \draw[mid] (2.5,2) -- (2.5,3);
+% \draw (3,2) rectangle (4,3); \draw[mid] (3.5,2) -- (3.5,3);
+% \draw (2,1) rectangle (3,2); \draw[mid] (2.5,1) -- (2.5,2);
+% \end{scope}
+% \begin{scope}[shift={(4.6,0.3)}]
+% \draw (0,0) rectangle (1,1);
+% \draw (0,1) -- (0.4,1.3) -- (1.4,1.3) -- (1,1);
+% \draw (1,0) -- (1.4,0.3) -- (1.4,1.3);
+% \draw[dashed] (0,0) -- (0.4,0.3) -- (1.4,0.3);
+% \draw[dashed] (0.4,0.3) -- (0.4,1.3);
+% \draw[mid] (0.5,0) -- (0.5,1);
+% \draw[mid] (0.2,1.15) -- (1.2,1.15);
+% \draw[mid] (1.2,0.65) -- (1.4,0.8);
+% \draw[dashed,gray] (0.2,0.15) -- (0.2,1.15);
+% \draw[dashed,gray] (0.4,0.8) -- (1.4,0.8);
+% \end{scope}
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[a).] Buatlah semua pola berbeda pada kubus yang menghasilkan empat garis tengah membentuk persegi. Gambarkan setiap pola pada jaring-jaring kubus yang diberikan. Setiap pola pada kubus cukup diwakili oleh satu pola pada jaring-jaring.
+\item[b).] Buatlah semua pola berbeda pada kubus yang menghasilkan tiga garis tengah membentuk U (huruf U) tetapi bukan bagian dari persegi. Gambarkan setiap pola pada jaring-jaring kubus yang diberikan. Setiap pola pada kubus cukup diwakili oleh satu pola pada jaring-jaring.
+\item[c).] Buatlah semua pola berbeda pada kubus sehingga tidak ada dua garis tengah yang bertemu. Gambarkan setiap pola pada jaring-jaring kubus yang diberikan. Setiap pola pada kubus cukup diwakili oleh satu pola pada jaring-jaring.
+\end{itemize}
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.4, thick]
+% \foreach \s in {0,1,2,3} {
+%   \begin{scope}[shift={(6*\s,0)}]
+%   \draw (1,3) rectangle (2,4);
+%   \draw (0,2) rectangle (1,3);
+%   \draw (1,2) rectangle (2,3);
+%   \draw (2,2) rectangle (3,3);
+%   \draw (3,2) rectangle (4,3);
+%   \draw (1,1) rectangle (2,2);
+%   \end{scope}
+% }
+% \end{tikzpicture}
+% images: /uploads/diagrams/9df176d5c13d5cc464faba6e9d5f7f2e.png
+% images: /uploads/diagrams/5e877b83ddd3d8d4e97aad59ba91a078.png
+% Kunci: (a) 1, (b) 0 (tidak ada), (c) 44
+
+% === Soal 42 | Topik: geometri | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+The figure below shows that maximal number of right angle can be formed into pentagon is three, and the 6-gon is five.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.6, thick]
+% \draw (0,0) -- (0,3) -- (3,3) -- (3,1.5) -- (5,0) -- cycle;
+% \draw (0.25,2.75) -- (0.25,2.5) -- (0.5,2.5);
+% \draw (2.5,2.75) -- (2.5,2.5) -- (2.75,2.5);
+% \draw (0.25,0.5) -- (0.25,0.25) -- (0.5,0.25);
+% \begin{scope}[shift={(7,0)}]
+% \draw (0,0) -- (0,3) -- (3,3) -- (3,2) -- (4.5,2) -- (4.5,0) -- cycle;
+% \draw (0.25,2.75) -- (0.25,2.5) -- (0.5,2.5);
+% \draw (2.5,2.75) -- (2.5,2.5) -- (2.75,2.5);
+% \draw (4,1.75) -- (4,1.5) -- (4.25,1.5);
+% \draw (0.25,0.5) -- (0.25,0.25) -- (0.5,0.25);
+% \draw (4,0.5) -- (4,0.25) -- (4.25,0.25);
+% \end{scope}
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[a.] Draw a 7-gon that forms maximal number of the right angle.
+\item[b.] Draw a 8-gon that forms maximal number of the right angle.
+\item[c.] Draw a 9-gon that forms maximal number of the right angle.
+\end{itemize}
+% images: /uploads/diagrams/48ad2c322f57703dc263ec1b4a3bb545.png
+% Kunci: (a) 5, (b) 6, (c) 6
+
+% === Soal 43 | Topik: kombinatorika | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Setiap bilangan asli yang lebih besar dari 1 dapat dituliskan sebagai jumlah beberapa bilangan asli yang lebih kecil daripada dirinya. Adi ingin mencacah berapa banyak cara penulisan kalau suku-suku penjumlahan berselisih paling banyak 1. Sebagai contoh, bilangan 4 dapat dituliskan sebagai:
+
+$4 = 1 + 1 + 1 + 1 = 2 + 1 + 1 = 2 + 2$,
+
+sehingga ada tiga cara penulisan untuk bilangan 4. [Catatan: $1 + 2 + 1$ dan $1 + 1 + 2$ dihitung sebagai cara yang sama dengan $2 + 1 + 1$, sedangkan $3 + 1$ tidak memenuhi syarat karena selisih antara 3 dan 1 lebih besar dari 1.]
+\begin{itemize}
+\item[a.] Tuliskan sebanyak mungkin cara penulisan untuk bilangan 6.
+\item[b.] Tuliskan sebanyak mungkin cara penulisan untuk bilangan 8.
+\item[c.] Berapa banyak cara penulisan untuk bilangan 24?
+\end{itemize}
+% Kunci: (a) 9, (b) 11, (c) 30
+
+% === Soal 44 | Topik: kombinatorika | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Di sebuah stasiun, tersedia sederetan panjang kursi. Sejumlah orang yang tidak saling kenal datang satu demi satu. Mereka duduk sedemikian rupa, sehingga selalu ada kursi kosong yang memisahkan setiap dua orang yang duduk berdekatan. Kita akan mencacah berapa banyak kombinasi kursi yang digunakan.
+
+Sebagai contoh, misalkan tersedia sederetan empat kursi. Maka ada empat kombinasi kalau yang datang ada satu orang dan ada tiga kombinasi kalau yang datang dua orang, lihat gambar. Empat kursi tidak dapat memenuhi cara duduk yang diminta kalau yang datang lebih dari dua orang. Dengan demikian ada tujuh kombinasi untuk empat kursi.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.5, thick]
+% \foreach \r in {0,1,2,3} {
+%   \begin{scope}[shift={(0,-1.3*\r)}]
+%   \draw (0,0) rectangle (4,1);
+%   \foreach \x in {1,2,3} { \draw (\x,0) -- (\x,1); }
+%   \end{scope}
+% }
+% \draw[thick] (0.15,0.15) -- (0.85,0.85);
+% \draw[thick] (0.15,0.85) -- (0.85,0.15);
+% \draw[thick] (1.15,-1.15) -- (1.85,-0.45);
+% \draw[thick] (1.15,-0.45) -- (1.85,-1.15);
+% \draw[thick] (2.15,-2.45) -- (2.85,-1.75);
+% \draw[thick] (2.15,-1.75) -- (2.85,-2.45);
+% \draw[thick] (3.15,-3.75) -- (3.85,-3.05);
+% \draw[thick] (3.15,-3.05) -- (3.85,-3.75);
+% \begin{scope}[shift={(6,0)}]
+% \foreach \r in {0,1,2} {
+%   \begin{scope}[shift={(0,-1.3*\r)}]
+%   \draw (0,0) rectangle (4,1);
+%   \foreach \x in {1,2,3} { \draw (\x,0) -- (\x,1); }
+%   \end{scope}
+% }
+% \draw[thick] (0.15,0.15) -- (0.85,0.85);
+% \draw[thick] (0.15,0.85) -- (0.85,0.15);
+% \draw[thick] (2.15,0.15) -- (2.85,0.85);
+% \draw[thick] (2.15,0.85) -- (2.85,0.15);
+% \draw[thick] (0.15,-1.15) -- (0.85,-0.45);
+% \draw[thick] (0.15,-0.45) -- (0.85,-1.15);
+% \draw[thick] (3.15,-1.15) -- (3.85,-0.45);
+% \draw[thick] (3.15,-0.45) -- (3.85,-1.15);
+% \draw[thick] (1.15,-2.45) -- (1.85,-1.75);
+% \draw[thick] (1.15,-1.75) -- (1.85,-2.45);
+% \draw[thick] (3.15,-2.45) -- (3.85,-1.75);
+% \draw[thick] (3.15,-1.75) -- (3.85,-2.45);
+% \end{scope}
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[a.] Ada berapa banyak kombinasi untuk sederetan lima kursi?
+\item[b.] Ada berapa banyak kombinasi untuk sederetan enam kursi?
+\item[c.] Untuk sederetan delapan kursi, kombinasi terbanyak diperoleh untuk kedatangan berapa orang?
+\end{itemize}
+% images: /uploads/diagrams/6621b66f3cf016d08c0a6efa6875e021.png
+% Kunci: (a) 12, (b) 20, (c) 2 orang

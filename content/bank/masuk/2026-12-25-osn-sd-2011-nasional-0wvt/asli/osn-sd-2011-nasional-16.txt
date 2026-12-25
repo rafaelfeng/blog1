@@ -1,0 +1,19 @@
+% === Soal 16 | Topik: kombinatorika | Sumber: OSN SD 2011 | Tipe: fillinblank ===
+Pada gambar berikut, dimulai dari angka 2, bilangan 2011 dapat dibentuk dengan menelusuri lingkaran-lingkaran yang bersinggungan. Berikut adalah salah satu contoh jalur yang dapat ditelusuri untuk membentuk bilangan 2011. Banyaknya semua kemungkinan jalur yang dapat ditelusuri untuk membentuk bilangan 2011 adalah \dots.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.85]
+%         \foreach \x/\y/\d in {-1/0/1, 0/0/1, 1/0/1,
+%             -1.5/-0.866/1, -0.5/-0.866/0, 0.5/-0.866/0, 1.5/-0.866/1,
+%             -2/-1.732/1, -1/-1.732/0, 0/-1.732/2, 1/-1.732/0, 2/-1.732/1,
+%             -1.5/-2.598/1, -0.5/-2.598/0, 0.5/-2.598/0, 1.5/-2.598/1,
+%             -1/-3.464/1, 0/-3.464/1, 1/-3.464/1} {
+%             \draw (\x,\y) circle (0.5);
+%             \node at (\x,\y) {\d};
+%         }
+%         \draw[->, very thick, shorten >=0.25cm, shorten <=0.25cm] (0,-1.732) -- (0.5,-0.866);
+%         \draw[->, very thick, shorten >=0.25cm, shorten <=0.25cm] (0.5,-0.866) -- (0,0);
+%         \draw[->, very thick, shorten >=0.25cm, shorten <=0.25cm] (0,0) -- (-1,0);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/b085764a937d872bc77cee1d31dc34bc.png
+% Kunci: 36

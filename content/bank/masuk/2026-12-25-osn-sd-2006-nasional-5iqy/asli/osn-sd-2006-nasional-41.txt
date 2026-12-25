@@ -1,0 +1,19 @@
+% === Soal 41 | Topik: kombinatorika | Sumber: OSN SD 2006 | Tipe: fillinblank ===
+Panjang ruas garis AB pada gambar di bawah ini adalah 10 satuan.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.45]
+% \draw (0,0) grid (10,10);
+% \draw[thick] (2,9) -- (8,1);
+% \node[left] at (0,10) {C};
+% \node at (1.5,9.5) {A};
+% \node at (8.5,0.5) {B};
+% \end{tikzpicture}
+
+Pertanyaan:
+\begin{itemize}
+\item[a.] Ada berapa banyak ruas garis yang panjangnya lebih dari atau sama dengan 10 satuan dengan salah satu titik ujungnya di C dan titik ujung yang lain di titik sudut persegi satuan?
+\item[b.] Ada berapa banyak segitiga yang panjang setiap sisinya lebih dari atau sama dengan 10 satuan dengan salah satu titik ujungnya di C dan dua titik sudut yang lain di titik-titik sudut persegi satuan?
+\end{itemize}
+% images: /uploads/diagrams/565c7856a853485d564b4f8f1822f3f8.png
+% Kunci: (a) 35; (b) 37

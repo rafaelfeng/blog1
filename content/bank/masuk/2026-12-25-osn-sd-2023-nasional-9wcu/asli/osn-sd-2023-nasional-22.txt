@@ -1,0 +1,19 @@
+% === Soal 22 | Topik: kombinatorika | Sumber: OSN SD 2023 | Tipe: fillinblank ===
+Banyak langkah minimal memindah bola dari tiang A ke tiang B sehingga semua bola berpindah ke tiang B dan warna bola berselang-seling adalah \dots\ (memindahkan 1 bola dari satu tiang ke tiang yang lain dihitung satu langkah).
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9, thick]
+% \draw (0,0) -- (4,0) -- (4,0.6) -- (0,0.6) -- cycle;
+% \draw (1,0.6) -- (1,3);
+% \draw (2.5,0.6) -- (2.5,3);
+% \draw[fill=blue] (1,2.6) circle (0.18);
+% \draw[fill=red] (1,2.2) circle (0.18);
+% \draw[fill=red] (1,1.8) circle (0.18);
+% \draw[fill=blue] (1,1.4) circle (0.18);
+% \node[left] at (1,2.9) {A};
+% \node[left] at (2.5,2.9) {B};
+% \node at (3.6,2.2) {C};
+% \draw (3.6,0.6) -- (3.6,3);
+% \end{tikzpicture}
+% images: /uploads/diagrams/15003a6f21955c37eeadd3ace46f25be.png
+% Kunci: 5

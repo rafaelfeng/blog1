@@ -1,0 +1,21 @@
+% === Soal 35 | Topik: geometri | Sumber: OSN SD 2013 | Tipe: fillinblank ===
+Kita akan membagi seperempat lingkaran dengan jari-jari 4 cm menjadi lima buah bagian A, B, C, D, dan E, dengan masing-masing luas yang sama besar. Caranya adalah dengan membuat dua seperempat lingkaran dengan jari-jari r dan R dengan pusat yang sama dengan seperempat lingkaran asal, lalu membagi dua juring terluar seperti diperlihatkan gambar di samping. Berapakah nilai R$^{2}$?
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.9]
+%         \draw (0,0) -- (4,0);
+%         \draw (0,0) -- (0,4);
+%         \draw (4,0) arc (0:90:4);
+%         \draw (3.10,0) arc (0:90:3.10);
+%         \draw (1.79,0) arc (0:90:1.79);
+%         \draw (1.27,1.27) -- (2.83,2.83);
+%         \node at (0.9,0.9) {A};
+%         \node at (1.35,2.1) {B};
+%         \node at (2.35,1.35) {C};
+%         \node at (2.0,3.0) {D};
+%         \node at (3.2,2.0) {E};
+%         \draw[<->] (0,-0.4) -- node[below] {r} (1.79,-0.4);
+%         \draw[<->] (0,-0.9) -- node[below] {R} (3.10,-0.9);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/5bcbea35c6dec82311d4106dda83612e.png
+% Kunci: R^2 = 48/5

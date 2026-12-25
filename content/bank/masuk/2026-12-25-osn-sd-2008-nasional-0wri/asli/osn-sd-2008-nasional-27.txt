@@ -1,0 +1,35 @@
+% === Soal 27 | Topik: kombinatorika | Sumber: OSN SD 2008 | Tipe: fillinblank ===
+Perhatikan tiga gambar persegi-panjang di bawah ini. Kita dapat menyimpulkan bahwa:
+\begin{itemize}
+    \item[(i)] Dengan menggambar satu garis akan didapatkan dua daerah.
+    \item[(ii)] Dengan menggambar dua garis paling banyak akan didapatkan empat daerah.
+    \item[(iii)] Dengan menggambar tiga garis paling banyak akan didapatkan tujuh daerah.
+\end{itemize}
+
+% \begin{tikzpicture}[scale=0.7]
+%     \draw[thick] (0,0) rectangle (3,2.4);
+%     \draw[thick] (1.2,0) -- (2.1,2.4);
+% \end{tikzpicture}
+
+% \begin{tikzpicture}[scale=0.7]
+%     \draw[thick] (0,0) rectangle (3,2.4);
+%     \draw[thick] (0.8,2.4) -- (1.7,0);
+%     \draw[thick] (1.9,2.4) -- (1.4,0);
+% \end{tikzpicture}
+
+% \begin{tikzpicture}[scale=0.7]
+%     \draw[thick] (0,0) rectangle (3,2.4);
+%     \draw[thick] (0.8,2.4) -- (1.9,0);
+%     \draw[thick] (1.9,2.4) -- (1.3,0);
+%     \draw[thick] (0,0.7) -- (3,1.1);
+% \end{tikzpicture}
+
+\begin{itemize}
+    \item[(a)] Dengan menggambar empat garis, paling banyak berapa daerah yang didapat?
+    \item[(b)] Dengan menggambar tujuh garis, paling banyak berapa daerah yang didapat?
+    \item[(c)] Dengan menggambar duapuluh garis, paling banyak berapa daerah yang didapat?
+\end{itemize}
+% images: /uploads/diagrams/f38560a1a166194b26555f4b5ee531d2.png
+% images: /uploads/diagrams/c0802f47334a869c58bb6b74ad6bb623.png
+% images: /uploads/diagrams/ca1c2ff8dc5d4d59b34f34a1f8e70b08.png
+% Kunci: (a) 11, (b) 29, (c) 211

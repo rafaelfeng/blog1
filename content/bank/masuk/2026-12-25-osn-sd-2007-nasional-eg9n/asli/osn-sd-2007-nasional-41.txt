@@ -1,0 +1,58 @@
+% === Soal 41 | Topik: geometri | Sumber: OSN SD 2007 | Tipe: fillinblank ===
+Yusuf memiliki sejumlah kubus kayu berukuran dan berwarna sama. Ia membuat pola pada setiap permukaan kubus-kubusnya dengan cara memberi garis lurus di tengah-tengahnya. Pola yang berbeda pada jaring-jaring kubus dapat menghasilkan pola yang sama pada kubus. Berikut ini contoh dua pola berbeda pada jaring-jaring yang memberikan pola yang sama pada kubus.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.45]
+% \tikzset{mid/.style={line width=2pt,gray!60!black}}
+% \begin{scope}
+% \draw (1,3) rectangle (2,4); \draw[mid] (1,3.5) -- (2,3.5);
+% \draw (0,2) rectangle (1,3); \draw[mid] (0,2.5) -- (1,2.5);
+% \draw (1,2) rectangle (2,3); \draw[mid] (1,2.5) -- (2,2.5);
+% \draw (2,2) rectangle (3,3); \draw[mid] (2.5,2) -- (2.5,3);
+% \draw (3,2) rectangle (4,3); \draw[mid] (3.5,2) -- (3.5,3);
+% \draw (2,1) rectangle (3,2); \draw[mid] (2,1.5) -- (3,1.5);
+% \end{scope}
+% \begin{scope}[shift={(-0.3,-4.2)}]
+% \draw (1,3) rectangle (2,4); \draw[mid] (1.5,3) -- (1.5,4);
+% \draw (0,2) rectangle (1,3); \draw[mid] (0,2.5) -- (1,2.5);
+% \draw (1,2) rectangle (2,3); \draw[mid] (1,2.5) -- (2,2.5);
+% \draw (2,2) rectangle (3,3); \draw[mid] (2.5,2) -- (2.5,3);
+% \draw (3,2) rectangle (4,3); \draw[mid] (3.5,2) -- (3.5,3);
+% \draw (2,1) rectangle (3,2); \draw[mid] (2.5,1) -- (2.5,2);
+% \end{scope}
+% \begin{scope}[shift={(4.6,0.3)}]
+% \draw (0,0) rectangle (1,1);
+% \draw (0,1) -- (0.4,1.3) -- (1.4,1.3) -- (1,1);
+% \draw (1,0) -- (1.4,0.3) -- (1.4,1.3);
+% \draw[dashed] (0,0) -- (0.4,0.3) -- (1.4,0.3);
+% \draw[dashed] (0.4,0.3) -- (0.4,1.3);
+% \draw[mid] (0.5,0) -- (0.5,1);
+% \draw[mid] (0.2,1.15) -- (1.2,1.15);
+% \draw[mid] (1.2,0.65) -- (1.4,0.8);
+% \draw[dashed,gray] (0.2,0.15) -- (0.2,1.15);
+% \draw[dashed,gray] (0.4,0.8) -- (1.4,0.8);
+% \end{scope}
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[a).] Buatlah semua pola berbeda pada kubus yang menghasilkan empat garis tengah membentuk persegi. Gambarkan setiap pola pada jaring-jaring kubus yang diberikan. Setiap pola pada kubus cukup diwakili oleh satu pola pada jaring-jaring.
+\item[b).] Buatlah semua pola berbeda pada kubus yang menghasilkan tiga garis tengah membentuk U (huruf U) tetapi bukan bagian dari persegi. Gambarkan setiap pola pada jaring-jaring kubus yang diberikan. Setiap pola pada kubus cukup diwakili oleh satu pola pada jaring-jaring.
+\item[c).] Buatlah semua pola berbeda pada kubus sehingga tidak ada dua garis tengah yang bertemu. Gambarkan setiap pola pada jaring-jaring kubus yang diberikan. Setiap pola pada kubus cukup diwakili oleh satu pola pada jaring-jaring.
+\end{itemize}
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.4, thick]
+% \foreach \s in {0,1,2,3} {
+%   \begin{scope}[shift={(6*\s,0)}]
+%   \draw (1,3) rectangle (2,4);
+%   \draw (0,2) rectangle (1,3);
+%   \draw (1,2) rectangle (2,3);
+%   \draw (2,2) rectangle (3,3);
+%   \draw (3,2) rectangle (4,3);
+%   \draw (1,1) rectangle (2,2);
+%   \end{scope}
+% }
+% \end{tikzpicture}
+% images: /uploads/diagrams/9df176d5c13d5cc464faba6e9d5f7f2e.png
+% images: /uploads/diagrams/5e877b83ddd3d8d4e97aad59ba91a078.png
+% Kunci: (a) 1, (b) 0 (tidak ada), (c) 44

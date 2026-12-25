@@ -1,0 +1,592 @@
+% Judul  : Soal OSN Matematika SD 2017
+% Bundle : SD / OSN SD
+% Set ID : soal-osn-matematika-sd-2017-wmvnxm
+% Desk   : OSN: Olimpiade Sains Nasional tingkat nasional, matematika SD.
+% Item   : 37
+%====================================================================
+
+% === Soal 1 | Topik: lainnya | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Rata-rata dari tiga bilangan adalah $\frac{5}{6}$. Dua dari tiga bilangan yang dimaksud adalah $\frac{1}{2}$ dan $\frac{2}{3}$. Bilangan ketiga adalah $\dots$.
+% Kunci: 4/3
+
+% === Soal 2 | Topik: geometri | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Segitiga samakaki $ABC$ siku-siku di $B$ dengan $AC = 2$ cm. Persegi $APQR$ dengan $AP = 1$ cm dan segitiga $ABC$ berimpit di $APQ$ seperti nampak pada gambar di bawah ini. Luas daerah yang diarsir adalah $\dots$.
+
+% \begin{tikzpicture}[scale=2.2]
+%         \coordinate (A) at (0,1);
+%         \coordinate (R) at (1,1);
+%         \coordinate (Q) at (1,0);
+%         \coordinate (P) at (0,0);
+%         \coordinate (B) at (0,{1-sqrt(2)});
+%         \coordinate (C) at ({sqrt(2)},{1-sqrt(2)});
+%         \fill[gray!40] (P) -- (B) -- (C) -- (Q) -- cycle;
+%         \draw[thick] (A) -- (R) -- (Q) -- (P) -- cycle;
+%         \draw[thick] (A) -- (B) -- (C) -- cycle;
+%         \draw[thick] (A) -- (Q);
+%         \node[left] at (A) {A};
+%         \node[right] at (R) {R};
+%         \node[right] at (Q) {Q};
+%         \node[left] at (P) {P};
+%         \node[left] at (B) {B};
+%         \node[right] at (C) {C};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/52af794ddac2cb55a12c5bb6e9bc77bc.png
+% Kunci: 1/2
+
+% === Soal 3 | Topik: kombinatorika | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Bilangan 30 dapat dinyatakan sebagai penjumlahan tiga bilangan cacah, misalkan $1 + 1 + 28$ atau $5 + 0 + 25$. Banyaknya cara menuliskan 15 sebagai penjumlahan tiga bilangan cacah tanpa memperhatikan urutan adalah $\dots$.
+% Kunci: 27
+
+% === Soal 4 | Topik: geometri | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Perhatikan bangun persegi $6 \times 6$ berikut.
+
+% \begin{tikzpicture}[scale=0.7]
+%         \foreach \r in {0,...,5} {
+%             \foreach \c in {0,...,5} {
+%                 \pgfmathtruncatemacro{\s}{mod(\r+\c,2)}
+%                 \ifnum\s=0
+%                     \fill[gray!70] (\c,{5-\r}) rectangle +(1,1);
+%                 \fi
+%                 \draw (\c,{5-\r}) rectangle +(1,1);
+%             }
+%         }
+%     \end{tikzpicture}
+
+Banyaknya masing-masing bentuk bangun A dan B yang ada pada gambar di atas adalah $\dots$.
+
+% \begin{tikzpicture}[scale=0.7]
+%         \fill[gray!70] (1,2) rectangle +(1,1);
+%         \fill[gray!70] (0,1) rectangle +(1,1);
+%         \fill[gray!70] (2,1) rectangle +(1,1);
+%         \fill[gray!70] (1,0) rectangle +(1,1);
+%         \draw (1,2) rectangle +(1,1);
+%         \draw (0,1) rectangle +(1,1);
+%         \draw (1,1) rectangle +(1,1);
+%         \draw (2,1) rectangle +(1,1);
+%         \draw (1,0) rectangle +(1,1);
+%         \node at (-0.7,1.5) {(A)};
+%         \begin{scope}[shift={(5,0)}]
+%         \fill[gray!70] (1,1) rectangle +(1,1);
+%         \draw (1,2) rectangle +(1,1);
+%         \draw (0,1) rectangle +(1,1);
+%         \draw (1,1) rectangle +(1,1);
+%         \draw (2,1) rectangle +(1,1);
+%         \draw (1,0) rectangle +(1,1);
+%         \end{scope}
+%         \node at (4.3,1.5) {(B)};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/dac45ebc903255e9729c365f461df4dc.png
+% images: /uploads/diagrams/ced16c61028793c0375dc9009f657fc7.png
+% Kunci: 8 dan 8
+
+% === Soal 5 | Topik: lainnya | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Asep, Bejo, Chaniago, dan Daniel adalah teman sekelas di SD Cerdas. Hasil ujian mata pelajaran Matematika yang didapat hari ini adalah sebagai berikut.
+\begin{itemize}
+    \item Nilai ujian Bejo sama dengan $\frac{2}{3}$ nilai ujian Asep
+    \item Nilai ujian Asep sama dengan $\frac{3}{4}$ nilai ujian Chaniago
+    \item Nilai ujian Chaniago sama dengan $\frac{4}{3}$ nilai ujian Daniel
+\end{itemize}
+Jika rata-rata nilai ujian mereka berempat adalah 72, maka nilai ujian Bejo adalah $\dots$.
+% Kunci: 48
+
+% === Soal 6 | Topik: geometri | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Diketahui persegi panjang $ABCD$. Titik $G$ pada garis $AB$, dan panjang $AG = 11$ cm. Jika $B$ adalah titik pusat lingkaran dengan jari-jari $BG$ dan $\pi = \frac{22}{7}$, maka luas daerah yang diarsir adalah $\dots$.
+
+% \begin{tikzpicture}[scale=0.28]
+%         \coordinate (A) at (0,12);
+%         \coordinate (B) at (18,12);
+%         \coordinate (C) at (18,0);
+%         \coordinate (D) at (0,0);
+%         \coordinate (G) at (11,12);
+%         \fill[gray!40] (A) -- (B) -- (C) -- cycle;
+%         \fill[white] (B) circle (7);
+%         \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+%         \draw[thick] (A) -- (C);
+%         \draw[thick] (B) circle (7);
+%         \node[left] at (A) {A};
+%         \node[above] at (G) {G};
+%         \node[right] at (B) {B};
+%         \node[right] at (C) {C};
+%         \node[left] at (D) {D};
+%         \node[left] at (0,6) {12 cm};
+%         \node[below] at (9,0) {18 cm};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/aad3ba880c5ec6757ede01234e9bbc5b.png
+% Kunci: 69,5
+
+% === Soal 7 | Topik: teori-bilangan | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Perhatikan pola penjumlahan bilangan berikut:
+
+\begin{tabular}{l c}
+Pola 1 & $1 = 1$ \\
+Pola 2 & $1 + 1 = 2$ \\
+Pola 3 & $1 + 2 + 1 = 4$ \\
+Pola 4 & $1 + 3 + 3 + 1 = 8$ \\
+Pola 5 & $1 + 4 + 6 + 4 + 1 = 16$ \\
+Pola 6 & $1 + 5 + 10 + 10 + 5 + 1 = 32$ \\
+Pola 7 & $1 + 6 + 15 + 20 + 15 + 6 + 1 = 64$ \\
+& $\dots$ \\
+\end{tabular}
+
+Jumlah bilangan pada pola keduabelas adalah $\dots$.
+% Kunci: 2048
+
+% === Soal 8 | Topik: lainnya | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Peternak ayam potong akan mengangkut ayam-ayamnya ke tempat penjualan menggunakan 22 kandang. Kandang-kandang yang tersedia ternyata terlalu sempit karena berisi 20 ayam per kandang, sehingga peternak menambah beberapa kandang baru. Jika ayam-ayam itu dimasukkan ke dalam semua kandang, maka paling sedikit kandang baru yang diperlukan agar banyak ayam per kandang maksimal 14 ekor adalah $\dots$.
+% Kunci: 10
+
+% === Soal 9 | Topik: lainnya | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Awal Tahun Ajaran 2017, guru mencatat kegemaran 350 siswa di suatu sekolah. Setiap siswa diwajibkan memilih satu kegemaran saja. Diperoleh data bahwa 200 siswa masuk dalam empat kategori kegemaran, yaitu membaca, mengarang, menggambar dan matematika yang disajikan pada diagram lingkaran berikut. Sisanya dalam kategori lain.
+
+% \begin{tikzpicture}[scale=1.1]
+%         \def\r{1.6}
+%         \fill[cyan!70] (0,0) -- (90:\r) arc (90:-18:\r) -- cycle;
+%         \fill[orange!80] (0,0) -- (-18:\r) arc (-18:-126:\r) -- cycle;
+%         \fill[gray!40] (0,0) -- (-126:\r) arc (-126:-180:\r) -- cycle;
+%         \fill[yellow!80] (0,0) -- (-180:\r) arc (-180:-270:\r) -- cycle;
+%         \draw (0,0) circle (\r);
+%         \node at (36:0.95) {35\%};
+%         \node at (-72:0.95) {30\%};
+%         \node at (-153:0.95) {15\%};
+%         \node at (135:0.95) {20\%};
+%         \node[right] at (2.0,0.9) {\small \textcolor{cyan!70!black}{$\blacksquare$} Membaca};
+%         \node[right] at (2.0,0.45) {\small \textcolor{orange}{$\blacksquare$} Mengarang};
+%         \node[right] at (2.0,0.0) {\small \textcolor{gray}{$\blacksquare$} Menggambar};
+%         \node[right] at (2.0,-0.45) {\small \textcolor{yellow!70!black}{$\blacksquare$} Matematika};
+%         \node at (0,1.95) {\small \textbf{Diagram Kegemaran Siswa}};
+%     \end{tikzpicture}
+
+Enam bulan kemudian terjadi kenaikan banyak peminat dalam empat kategori kegemaran tersebut, yaitu masing-masing naik sebesar 20\%. Jika banyak siswa di sekolah tersebut tetap, maka banyak siswa yang berminat dalam matematika pada hasil survey enam bulan berikutnya adalah $\dots$.
+% images: /uploads/diagrams/4f2e73623ce1f4ae61662abf63486d96.png
+% Kunci: 48
+
+% === Soal 10 | Topik: kombinatorika | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Tes matematika terdiri dari 25 butir soal dengan penilaian sebagai berikut: jika jawaban benar maka diberi skor 4, jika jawaban salah maka diberi skor 1 dan bila tidak menjawab maka diberi skor 0. Jika Lokollo memperoleh nilai 70 maka jawaban Lokollo yang salah paling banyak adalah $\dots$.
+% Kunci: 10
+
+% === Soal 11 | Topik: kombinatorika | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Anita akan membagikan semua oleh-oleh berupa 3 cincin dan 2 gelang kepada tiga orang temannya, Siska, Gina dan Hana. Jika setiap anak akan memperoleh sekurang-kurangnya satu jenis oleh-oleh maka banyak cara yang dapat dilakukan oleh Anita untuk membagi oleh-oleh tersebut adalah $\dots$.
+% Kunci: 27
+
+% === Soal 12 | Topik: lainnya | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Sepuluh anak yang berbeda tingginya diurutkan dari kiri ke kanan mulai dari yang tertinggi hingga terpendek. Pergeseran tempat seorang anak dengan anak disebelahnya hanya dapat dilakukan secara bergiliran (tidak bersamaan). Jika urutan diubah dari yang terpendek ke tertinggi maka banyak pergeseran minimal yang harus dilakukan adalah $\dots$.
+% Kunci: 45
+
+% === Soal 13 | Topik: teori-bilangan | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Jika hasil dari $\overline{abc} + 4 \times \overline{bca}$ merupakan bilangan empat angka kelipatan 13, maka bilangan tiga angka terkecil $\overline{abc}$ adalah $\dots$.
+% Kunci: 126
+
+% === Soal 14 | Topik: geometri | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+The number of triangles in the following figure is $\dots$.
+
+% \begin{tikzpicture}[scale=0.9]
+%         \draw (0,0) grid (5,3);
+%         \foreach \i in {0,...,4} {
+%             \foreach \j in {0,1,2} {
+%                 \draw (\i,\j+1) -- (\i+1,\j);
+%             }
+%         }
+%     \end{tikzpicture}
+% images: /uploads/diagrams/d37f56b1a8a447411162907cd6ec26c4.png
+% Kunci: 40
+
+% === Soal 15 | Topik: geometri | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Segiempat $ABCD$ dengan panjang $AD = 1$, $P$ pada $AB$ sehingga $\angle ADP$, $\angle PDB$, dan $\angle BDC$ memiliki ukuran yang sama.
+
+% \begin{tikzpicture}[scale=1.6]
+%         \coordinate (A) at (0,1);
+%         \coordinate (B) at (1.732,1);
+%         \coordinate (C) at (1.732,0);
+%         \coordinate (D) at (0,0);
+%         \coordinate (P) at (0.577,1);
+%         \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+%         \draw[thick] (D) -- (P);
+%         \draw[thick] (D) -- (B);
+%         \node[left] at (A) {A};
+%         \node[above] at (P) {P};
+%         \node[right] at (B) {B};
+%         \node[right] at (C) {C};
+%         \node[left] at (D) {D};
+%     \end{tikzpicture}
+
+Keliling segitiga $BPD$ adalah $\dots$.
+% images: /uploads/diagrams/f494d8c4041ef00cf2ec2d42100edce8.png
+% Kunci: 2+4sqrt(3)/3
+
+% === Soal 16 | Topik: lainnya | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Dadang menyusun 7 kubus putih besar dan membentuknya menjadi bangun ruang seperti gambar di bawah. Selanjutnya Dadang mengecat bangun tersebut dengan warna merah. Setelah kering tiap kubus besar tersebut kembali di lepas, kemudian dipotong-potong menjadi 27 kubus kecil yang sama besar. Perbandingan banyaknya kubus-kubus kecil yang dua bagian sisinya terkena cat merah dengan kubus yang tidak terkena cat adalah $\dots$.
+
+% \begin{tikzpicture}[scale=1.1,x={(-0.866cm,-0.5cm)},y={(0.866cm,-0.5cm)},z={(0cm,1cm)}]
+%         \foreach \a/\b/\c in {-1/0/0,0/-1/0,0/0/-1,0/0/0,1/0/0,0/1/0,0/0/1} {
+%             \draw[fill=white] (\a,\b,\c+1) -- (\a+1,\b,\c+1) -- (\a+1,\b+1,\c+1) -- (\a,\b+1,\c+1) -- cycle;
+%             \draw[fill=white] (\a+1,\b,\c) -- (\a+1,\b+1,\c) -- (\a+1,\b+1,\c+1) -- (\a+1,\b,\c+1) -- cycle;
+%             \draw[fill=white] (\a,\b+1,\c) -- (\a+1,\b+1,\c) -- (\a+1,\b+1,\c+1) -- (\a,\b+1,\c+1) -- cycle;
+%         }
+%     \end{tikzpicture}
+% images: /uploads/diagrams/9f5562037bd2a2b610dd9bf324516736.png
+% Kunci: 16:13
+
+% === Soal 17 | Topik: lainnya | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Total selisih 2 dengan bilangan 1, 4, 7, 8, dan 10 yaitu $(2 - 1) + (4 - 2) + (7 - 2) + (8 - 2) + (10 - 2) = 22$. Jika total selisih $a$ dengan bilangan-bilangan 1, 4, 7, 8, dan 10 nilainya minimal maka nilai $a$ adalah $\dots$.
+% Kunci: 7
+
+% === Soal 18 | Topik: lainnya | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Waktu rata-rata (dalam menit) yang dihabiskan Ety di rumah untuk mengerjakan tugas dari sekolah selama enam hari adalah sebagai berikut:
+
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Hari & Membaca buku & Mengerjakan soal matematika & Mengarang & Menggambar \\
+\hline
+Senin & 30 & 30 & 30 & 20 \\
+\hline
+Selasa & 40 & 30 & 40 & 30 \\
+\hline
+Rabu & 45 & 45 & 45 & 55 \\
+\hline
+Kamis & 35 & 35 & 50 & 55 \\
+\hline
+Jumat & 30 & 45 & 30 & 50 \\
+\hline
+Sabtu & 45 & 35 & 20 & 40 \\
+\hline
+\end{tabular}
+
+Tugas sekolah yang memiliki waktu terlama dikerjakan Ety dalam enam hari tersebut adalah kegiatan $\dots$.
+% Kunci: Menggambar
+
+% === Soal 19 | Topik: lainnya | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Empat orang berkumpul terdiri dari dua pasangan saudara kembar. Jika jumlah umur dari keempatnya adalah 100 dan selisih umur dua orang adalah 10, maka umur masing-masing keempat orang tersebut adalah $\dots$.
+% Kunci: 20, 20, 30, 30
+
+% === Soal 20 | Topik: kombinatorika | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Alisa akan menanam bunga mawar yang terdiri dari tiga warna, yaitu merah, kuning dan putih. Posisi tanaman bunga sebagai berikut:
+
+% \begin{tikzpicture}[scale=0.9]
+%         \draw (1.5,3) circle (0.4);
+%         \draw (0,1.5) circle (0.4);
+%         \draw (1.5,1.5) circle (0.4);
+%         \draw (3,1.5) circle (0.4);
+%         \draw (1.5,0) circle (0.4);
+%     \end{tikzpicture}
+
+Bunga yang ditanam berdekatan tidak boleh berwarna sama, kecuali dengan bunga yang ditanam di tengah. Semua rotasi dari susunan yang sama dihitung satu cara, seperti contoh berikut.
+
+% \begin{tikzpicture}[scale=0.55]
+%         \tikzset{bunga/.style={draw=gray!60!black,thick}}
+%         \def\petak#1#2#3{\fill[black!85] (#1-0.5,#2-0.5) rectangle (#1+0.5,#2+0.5); \filldraw[bunga,fill=#3] (#1,#2) circle (0.38);}
+%         \petak{1}{2}{yellow!90!orange}
+%         \petak{0}{1}{red!80!black}
+%         \petak{1}{1}{white}
+%         \petak{2}{1}{white}
+%         \petak{1}{0}{yellow!90!orange}
+%         \node at (1,-1.2) {Gambar 1: Susunan bunga yang benar};
+%         \begin{scope}[yshift=-5cm]
+%         \petak{1}{2}{yellow!90!orange}
+%         \petak{0}{1}{red!80!black}
+%         \petak{1}{1}{white}
+%         \petak{2}{1}{white}
+%         \petak{1}{0}{yellow!90!orange}
+%         \node at (5.5,1) {sama dengan};
+%         \petak{10}{2}{red!80!black}
+%         \petak{11}{1}{yellow!90!orange}
+%         \petak{10}{1}{white}
+%         \petak{9}{1}{yellow!90!orange}
+%         \petak{10}{0}{white}
+%         \node at (1,-1.2) {Gambar 2: Rotasi yang dianggap sama};
+%         \end{scope}
+%     \end{tikzpicture}
+
+Berapa banyaknya cara Alisa menanam bunga dengan susunan tersebut?
+% images: /uploads/diagrams/a4d5afddd0d02f8e15c3f8a905fbcf33.png
+% images: /uploads/diagrams/874290fb5880ee474f039e5a751b2a93.png
+% Kunci: 72
+
+% === Soal 21 | Topik: geometri | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Given a rectangle which has a perimeter is 74 cm. The rectangle is divided into two small rectangles, as shown in the following figure. The perimeter of the first rectangle is 58 cm and the second one is 64 cm. Find the area of the original rectangle?
+
+% \begin{tikzpicture}[scale=0.7]
+%         \draw[thick] (0,0) rectangle (6,4);
+%         \draw[thick] (0,2.4) -- (6,2.4);
+%         \draw[->,thick] (6,3.2) -- (7.5,3.2);
+%         \node[right] at (7.5,3.2) {Perimeter 58};
+%         \draw[->,thick] (6,1.2) -- (7.5,1.2);
+%         \node[right] at (7.5,1.2) {Perimeter 64};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/8225246772152ef3d5ecfa0b162ebbb9.png
+% Kunci: 312
+
+% === Soal 22 | Topik: lainnya | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Dua belas mesin cetak dioperasikan untuk memproduksi sejumlah buku selama 10 jam. Bila setelah 2,5 jam ditambahkan tiga mesin cetak lagi dengan kecepatan yang sama dengan keduabelas mesin cetak sebelumnya, berapa jam pekerjaan memproduksi buku secara keseluruhan tersebut selesai?
+% Kunci: 8,5
+
+% === Soal 23 | Topik: kombinatorika | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Delapan orang peserta rapat, yaitu A, B, C, D, E, F, G dan H duduk pada delapan kursi dengan susunan seperti gambar di bawah. Jika A dan B demikian juga E dan F selalu ingin duduk berdekatan dan kedua pasangan tersebut duduk berseberangan. Ada berapa cara mengatur posisi duduk mereka?
+
+% \begin{tikzpicture}[scale=0.8]
+%         \foreach \x in {0,...,3} {
+%             \draw (\x*1.4,1.6) circle (0.35);
+%             \draw (\x*1.4,-1.6) circle (0.35);
+%         }
+%         \fill[gray!50] (-0.7,0.8) rectangle (4.9,-0.8);
+%         \draw[thick] (-0.7,0.8) rectangle (4.9,-0.8);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/4188423213eae0479c494994c9df7c92.png
+% Kunci: 1728
+
+% === Soal 24 | Topik: teori-bilangan | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Misal A adalah bilangan dua digit yang memenuhi kondisi berikut:
+\begin{itemize}
+    \item[(a).] FPB (A, 363) = 1.
+    \item[(b).] Bilangan 231 dan A mempunyai hanya satu faktor persekutuan yang nilainya lebih dari 1.
+    \item[(c).] Bilangan 255 dan A mempunyai faktor persekutuan yang nilainya lebih dari 1.
+\end{itemize}
+Tentukan bilangan A terbesar.
+% Kunci: 70
+
+% === Soal 25 | Topik: kombinatorika | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Pada kejuaraan menembak, setiap petembak harus menembak sasaran berupa lempengan bernomor dengan nomor 1, 2, 3, 4, dan 5 yang tersusun dalam 2 lajur seperti tampak pada gambar. Peraturan lomba menyebutkan:
+\begin{itemize}
+    \item[(a).] Setiap petembak harus memilih lempengan dalam satu lajur.
+    \item[(b).] Petembak harus menembak lempengan terbawah pada lajur yang dipilihnya. Demikian seterusnya sampai semua lempengan tertembak.
+\end{itemize}
+Tuliskan semua urutan menembak yang mungkin hingga semua lempengan tertembak.
+
+% \begin{tikzpicture}[scale=0.9]
+%         \draw[thick] (-1,4.2) -- (2.2,4.2);
+%         \draw (0,4.2) -- (0,0.9);
+%         \draw (1.2,4.2) -- (1.2,2.2);
+%         \foreach \x/\y/\n in {0/3.5/3,0/2.2/2,0/0.9/1,1.2/3.5/5,1.2/2.2/4}
+%             \node[draw,circle,fill=white,minimum size=0.55cm,inner sep=0pt] at (\x,\y) {\n};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/24b50972c7e7257d62ef644e3f0d7b0b.png
+% Kunci: 12345, 12435, 14235, 41235, 12453, 14253, 41253, 14523, 41523, 45123
+
+% === Soal 26 | Topik: teori-bilangan | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Palimage bilangan asli adalah bilangan yang mempunyai digit yang sama dengan bilangan yang diketahui tetapi urutannya terbalik. Misalnya, 123 adalah palimage dari 321 dan sebaliknya, begitu juga 1327 adalah palimage dari 7231. Misalkan X adalah hasil penjumlahan bilangan AB4C dengan palimage-nya. Kemudian X dijumlahkan kembali dengan palimage-nya, akan menghasilkan bilangan PQ4R. Jika A, B, C, P, Q dan R menunjukkan angka-angka yang berbeda dan tidak sama dengan 4, maka tentukan bilangan AB4C dan PQ4R?
+% Kunci: AB4C = 1342 atau 2341, PQ4R = 7546
+
+% === Soal 27 | Topik: geometri | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Perhatikan empat segitiga siku-siku berikut, luas segitiga ABC = 4/3 luas segitiga DEF, luas segitiga DEF = 4/3 luas segitiga GHI, dan luas segitiga GHI = 4/3 luas segitiga JKL. Jika luas segitiga JKL adalah 27 satuan luas, maka tentukan luas daerah yang diarsir.
+
+% \begin{tikzpicture}[scale=0.8]
+%         \filldraw[fill=gray!40,thick] (0,0) -- (10,0) -- (0,9) -- cycle;
+%         \filldraw[fill=white,thick] (0.75,0.75) -- (8.2,0.75) -- (0.75,7.5) -- cycle;
+%         \filldraw[fill=gray!40,thick] (1.45,1.35) -- (6.3,1.35) -- (1.45,5.9) -- cycle;
+%         \filldraw[fill=white,thick] (2.1,1.95) -- (4.65,1.95) -- (2.1,4.35) -- cycle;
+%         \node[below left] at (0,0) {A};
+%         \node[below right] at (10,0) {B};
+%         \node[above left] at (0,9) {C};
+%         \node[above left] at (0.75,0.75) {D};
+%         \node[above left] at (8.2,0.75) {E};
+%         \node[below right] at (0.75,7.5) {F};
+%         \node[above left] at (1.45,1.35) {G};
+%         \node[below right] at (6.3,1.35) {H};
+%         \node[above left] at (1.45,5.9) {I};
+%         \node[above right] at (2.1,1.95) {J};
+%         \node[above right] at (4.65,1.95) {K};
+%         \node[below right] at (2.1,4.35) {L};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/3c183987fdf311288ea892f9d2c90c13.png
+% Kunci: 25
+
+% === Soal 28 | Topik: teori-bilangan | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Seorang pegawai mencatat hasil penjualan sepeda motor yang dilakukannya sejak ia bekerja di toko sepeda motor. Hasil pencatatan tersebut disajikan dalam grafik berikut. Tahun berapakah terjadi persentase kenaikan yang sama untuk masing-masing jenis kendaraan?
+
+% \begin{tikzpicture}[scale=0.85]
+%         \draw[->] (0,0) -- (0,9);
+%         \draw[->] (0,0) -- (13.5,0);
+%         \node[rotate=90] at (-0.9,4.5) {Banyaknya motor terjual};
+%         \node at (6.5,-1.2) {Tahun Penjualan};
+%         \node at (6.5,-1.8) {\textbf{Grafik Penjualan Sepeda Motor}};
+%         \foreach \y/\v in {1/10,2/20,3/30,4/40,5/50,6/60,7/70,8/80} {
+%             \draw (0,\y) -- (13,\y);
+%             \node[left] at (0,\y) {\small \v};
+%         }
+%         \foreach \i/\yr/\s/\b in {0/2011/40/50,1/2012/45/55,2/2013/54/48,3/2014/50/66,4/2015/60/64,5/2016/75/80} {
+%             \pgfmathsetmacro{\x}{1+\i*2}
+%             \fill[blue!60] (\x,{ \s/10}) rectangle +(.8,{-\s/10});
+%             \node[above] at ({\x+0.4},{\s/10}) {\small \s};
+%             \fill[red!60] ({\x+0.8},{\b/10}) rectangle +(.8,{-\b/10});
+%             \node[above] at ({\x+1.2},{\b/10}) {\small \b};
+%             \node at ({\x+0.8},-0.4) {\small \yr};
+%         }
+%         \fill[blue!60] (0.3,9.3) rectangle +(0.4,0.25);
+%         \node[right] at (0.75,9.42) {\footnotesize Penjualan Sepeda Motor Sport};
+%         \fill[red!60] (7.2,9.3) rectangle +(0.4,0.25);
+%         \node[right] at (7.65,9.42) {\footnotesize Penjualan Sepeda Motor Bebek};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/a60e450b0729d8110cb3268152e9dc5e.png
+% Kunci: 2016
+
+% === Soal 29 | Topik: lainnya | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Terdapat lima bilangan $a, b, c, d$ dan $e$. Rata-rata dari $a + 10$, $b - 4$, $c + 10$, $d - 6$ dan $e + 15$ adalah dua kali rata-rata lima bilangan semula. Berapakah rata-rata dari lima bilangan semula?
+% Kunci: 5
+
+% === Soal 30 | Topik: teori-bilangan | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Let $abcd$ be a positive four digits number. Find the smallest number $abcd$ such that $abcd + abc + ab + a$ is a positive five digits number and can be divided by 11.
+% Kunci: 9209
+
+% === Soal 31 | Topik: geometri | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Perhatikan gambar di bawah ini. Gambar tersebut menunjukkan dua bagian setengah lingkaran yang saling menyinggung dan kedua titik pusatnya terletak pada sisi AB, tentukan luas bagian yang diarsir.
+
+% \begin{tikzpicture}[scale=0.28]
+%         \coordinate (A) at (0,0);
+%         \coordinate (P) at (16,0);
+%         \coordinate (B) at (21,0);
+%         \coordinate (C) at (16,12);
+%         \fill[yellow!80!orange] (4,0) arc (180:0:6) -- cycle;
+%         \fill[yellow!80!orange] (16,0) arc (180:0:2.4) -- cycle;
+%         \draw[thick] (A) -- (B) -- (C) -- cycle;
+%         \draw[thick] (C) -- (P);
+%         \draw[thick] (4,0) arc (180:0:6);
+%         \draw[thick] (16,0) arc (180:0:2.4);
+%         \draw[dashed] (10,0) -- (6.4,4.8);
+%         \draw[dashed] (18.4,0) -- (20.615,0.923);
+%         \draw (6.4,4.8) -- ++(-0.48,-0.36) -- ++(0.36,-0.48) -- ++(0.48,0.36);
+%         \draw (20.615,0.923) -- ++(0.1923,-0.4615) -- ++(-0.4615,-0.1923);
+%         \node[below] at (A) {A};
+%         \node[below] at (P) {P};
+%         \node[below] at (B) {B};
+%         \node[above] at (C) {C};
+%         \node[above left] at (8,6) {20};
+%         \node[left] at (16,6) {12};
+%         \node[right] at (18.5,6) {13};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/9c4168fabfb2e31f75dc0b6c0bf31462.png
+% Kunci: 522pi/25
+
+% === Soal 32 | Topik: kombinatorika | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Ambil bangun segitiga yang tersedia. Hubungkan titik-titik A, B, C, D dan E sehingga garis-garis tersebut harus membagi segitiga tersebut menjadi empat bagian. Kemudian guntinglah segitiga tersebut sesuai dengan garis yang kalian buat. Susunlah potongan-potongan yang terjadi sehingga membentuk jajargenjang atau persegi panjang. Hasil susunannya tempelkan pada tempat yang disediakan. Dapatkan tiga cara yang berbeda. (Yakinkan bagian-bagian yang kalian buat benar, sebelum melakukan pemotongan segitiga, karena segitiga yang disediakan terbatas).
+
+% \begin{tikzpicture}[scale=1.1]
+%         \coordinate (T) at (0,3);
+%         \coordinate (L) at (-2.2,0);
+%         \coordinate (R) at (2.2,0);
+%         \draw[thick] (T) -- (L) -- (R) -- cycle;
+%         \fill (-1.1,1.5) circle (0.05);
+%         \node[left] at (-1.1,1.5) {A};
+%         \fill (1.1,1.5) circle (0.05);
+%         \node[right] at (1.1,1.5) {B};
+%         \fill (-0.7,0) circle (0.05);
+%         \node[below] at (-0.7,0) {D};
+%         \fill (0.7,0) circle (0.05);
+%         \node[below] at (0.7,0) {C};
+%         \fill (0,1.1) circle (0.05);
+%         \node[above] at (0,1.1) {E};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/14f76c5c483f2ff6a477c1943dcfec0a.png
+% Kunci: konstruksi terbuka
+
+% === Soal 33 | Topik: kombinatorika | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Perhatikan tabel-tabel yang berisi bilangan-bilangan di bawah ini.
+
+\begin{tabular}{|c|c|c|c|}
+\hline
+16 & 3 & 2 & 13 \\
+\hline
+5 & 10 & 11 & 8 \\
+\hline
+9 & 6 & 7 & 12 \\
+\hline
+4 & 15 & 14 & 1 \\
+\hline
+\end{tabular}
+
+Buatlah segiempat-segiempat yang berbeda pada tiap tabel yang menghubungkan bilangan-bilangan tersebut sehingga jumlah bilangan di tiap titik sudut segiempat adalah 34. Buatlah sebanyak mungkin segiempat yang bisa kamu buat dengan aturan tersebut. (sudah tersedia dua contoh yang mengikuti aturan tersebut)
+
+% \begin{tikzpicture}[scale=0.85]
+%         \foreach \r/\vals in {0/{16,3,2,13},1/{5,10,11,8},2/{9,6,7,12},3/{4,15,14,1}} {
+%             \foreach \v [count=\c] in \vals {
+%                 \node[font=\bfseries] at (\c-0.5,3.5-\r) {\v};
+%             }
+%         }
+%         \draw (0,0) grid (4,4);
+%         \draw[red!70!black,line width=2pt] (0.5,3.5) rectangle (3.5,0.5);
+%         \begin{scope}[xshift=5cm]
+%         \foreach \r/\vals in {0/{16,3,2,13},1/{5,10,11,8},2/{9,6,7,12},3/{4,15,14,1}} {
+%             \foreach \v [count=\c] in \vals {
+%                 \node[font=\bfseries] at (\c-0.5,3.5-\r) {\v};
+%             }
+%         }
+%         \draw (0,0) grid (4,4);
+%         \draw[red!70!black,line width=2pt] (0.5,3.5) -- (2.5,2.5) -- (3.5,0.5) -- (1.5,1.5) -- cycle;
+%         \end{scope}
+%     \end{tikzpicture}
+% images: /uploads/diagrams/db6af2b8b995f7def0f57cdc3c179b20.png
+% Kunci: konstruksi terbuka
+
+% === Soal 34 | Topik: geometri | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Isilah lingkaran-lingkaran kecil berikut dengan bilangan 1-9 sehingga:
+\begin{itemize}
+    \item[a.] Jumlah bilangan-bilangan pada tiap lingkaran besar sama dengan 25.
+    \item[b.] Jumlah bilangan-bilangan pada tiap lingkaran besar sama dan minimal.
+    \item[c.] Jumlah bilangan-bilangan pada tiap lingkaran besar sama dan maksimal.
+\end{itemize}
+
+% \begin{tikzpicture}[scale=0.9]
+%         \draw[blue!60!black] (-1.126,0.650) circle (2.0);
+%         \draw[blue!60!black] (1.126,0.650) circle (2.0);
+%         \draw[blue!60!black] (-0.000,-1.300) circle (2.0);
+%         \draw[blue!60!black,fill=white] (0.000,2.303) ellipse (0.36 and 0.32);
+%         \draw[blue!60!black,fill=white] (0.000,-1.003) ellipse (0.36 and 0.32);
+%         \draw[blue!60!black,fill=white] (0.869,0.502) ellipse (0.36 and 0.32);
+%         \draw[blue!60!black,fill=white] (-1.994,-1.152) ellipse (0.36 and 0.32);
+%         \draw[blue!60!black,fill=white] (1.994,-1.152) ellipse (0.36 and 0.32);
+%         \draw[blue!60!black,fill=white] (-0.869,0.502) ellipse (0.36 and 0.32);
+%         \draw[blue!60!black,fill=white] (-2.858,1.650) ellipse (0.36 and 0.32);
+%         \draw[blue!60!black,fill=white] (2.858,1.650) ellipse (0.36 and 0.32);
+%         \draw[blue!60!black,fill=white] (-0.000,-3.300) ellipse (0.36 and 0.32);
+%     \end{tikzpicture}
+% images: /uploads/diagrams/5d98eb140974a4b33dc1f720808d9a9c.png
+% Kunci: 25; minimal dan maksimal konstruksi terbuka
+
+% === Soal 35 | Topik: lainnya | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Diberikan papan berpetak 6 x 6 dan 25 pion yang terdiri dari 13 pion hitam dan 12 pion putih. Tempatkan pion-pion tersebut sebanyak mungkin pada papan berpetak 6 x 6 sehingga setiap baris dan kolom minimal memuat 1 pion hitam dan 1 pion putih dan setiap petak 2 x 2 memiliki sifat sebagai berikut:
+\begin{itemize}
+    \item[a.] Boleh tidak memuat pion
+    \item[b.] Boleh memuat satu pion
+    \item[c.] Jika hanya terdiri dari 2 pion dengan warna yang sama maka posisi kedua pion diagonal,
+    \item[d.] Jika hanya terdiri dari 2 pion yang berbeda, maka posisi kedua pion sejajar,
+    \item[e.] Tidak boleh memuat tiga pion,
+    \item[f.] Boleh memuat empat pion.
+\end{itemize}
+Gambarkan posisi pion pada kertas berpetak yang tersedia.
+% Kunci: konstruksi terbuka
+
+% === Soal 36 | Topik: kombinatorika | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+Diberikan papan berpetak 6 x 6 dan 12 triominos berbagai warna. Susunlah triominos-triominos tersebut sehingga menutupi papan berpetak 6 x 6 dan tidak boleh ada dua triominos yang membentuk persegi panjang 2x3 atau 3x2.
+
+% \begin{tikzpicture}[scale=0.5]
+%         \foreach \x in {0,...,11} \draw[gray!50,dashed] (\x-0.5,-0.4) -- (\x-0.5,7.4);
+%         \foreach \y in {0,...,7} \draw[gray!50,dashed] (-0.9,\y) -- (10.9,\y);
+%         \filldraw[fill=orange!12,draw=orange!70!black] (-0.5,0) rectangle (5.5,6);
+%         \filldraw[fill=blue!10,draw=blue!70!black,thick] (7.5,6) -- (9.5,6) -- (9.5,4) -- (8.5,4) -- (8.5,5) -- (7.5,5) -- cycle;
+%         \node at (8.5,6.5) {\small triominos};
+%     \end{tikzpicture}
+% images: /uploads/diagrams/7264f50eaf70f915d5b2fa4ab071a400.png
+% Kunci: konstruksi terbuka
+
+% === Soal 37 | Topik: geometri | Sumber: OSN SD 2017 | Tipe: fillinblank ===
+The Independence Day of the Republic of Indonesia leads on 17-18-1945. The consecutive numbers from that date are 1, 4, 5, 7, 8, 9. Arrange the numbers into the white triangle on the base of the pyramid and fill the white triangles above which is the sum of two numbers of two adjacent white triangles below, so that the arrangement produces the greatest value at the top of the pyramid.
+
+% \begin{tikzpicture}[scale=0.62]
+%         \pgfmathsetmacro{\h}{0.866}
+%         \draw[green!60!black] (-3,{-6*\h}) -- (3,{-6*\h}) -- (0,0) -- cycle;
+%         \foreach \r in {1,...,6} {
+%             \pgfmathsetmacro{\yb}{-6*\h+(\r-1)*\h}
+%             \pgfmathsetmacro{\xL}{-3+(\r-1)*0.5}
+%             \pgfmathsetmacro{\nw}{7-\r}
+%             \foreach \k in {1,...,\nw} {
+%                 \pgfmathsetmacro{\xa}{\xL+\k-1}
+%                 \draw (\xa,\yb) -- ({\xa+1},\yb) -- ({\xa+0.5},{\yb+\h}) -- cycle;
+%             }
+%             \ifnum\r<6
+%             \foreach \k in {1,...,\numexpr7-\r-1} {
+%                 \pgfmathsetmacro{\xb}{\xL+\k}
+%                 \fill[orange] ({\xb-0.5},{\yb+\h}) -- ({\xb+0.5},{\yb+\h}) -- (\xb,\yb) -- cycle;
+%             }
+%             \fi
+%         }
+%     \end{tikzpicture}
+% images: /uploads/diagrams/24bb10b7d81bc3a29aacf77be345b9df.png
+% Kunci: 235

@@ -1,0 +1,31 @@
+% === Soal 42 | Topik: kombinatorika | Sumber: OSN SD 2004 | Tipe: fillinblank ===
+the theater stores 100 chairs. Of those chairs, 50 are red and the other are black. For a show, the organizer wants to place some chairs in 8 rows, of 8 chairs each of other. Any red chair may not be placed to the right or to the left a red chair. Also, any black chair may not placed to right or to the left of another black chair. All chairs face the stage.
+\begin{itemize}
+\item[a] When 4 chairs are placed in 2 rows, of 2 chairs each, there are 4 ways to arranged those 4 chairs. Given below are 2 of the ways.
+\end{itemize}
+
+\fbox{\begin{tabular}{c}
+\small first way \\
+\fbox{\small STAGE} \\
+\smallskip \\
+\begin{tabular}{|c|c|}
+\hline RED & BLACK \\ \hline
+BLACK & RED \\ \hline
+\end{tabular}
+\end{tabular}}
+\fbox{\begin{tabular}{c}
+\small second way \\
+\fbox{\small STAGE} \\
+\smallskip \\
+\begin{tabular}{|c|c|}
+\hline BLACK & RED \\ \hline
+BLACK & RED \\ \hline
+\end{tabular}
+\end{tabular}}
+
+Find the other 2 ways of arranging the 4 chairs.
+\begin{itemize}
+\item[b] In how many ways can we arrange 90 chairs in 3 rows of 3 chair each ?
+\item[c] In how many ways can we arranged 64 chairs in this theater?
+\end{itemize}
+% Kunci: (a) lihat konstruksi; (b) 8; (c) 256

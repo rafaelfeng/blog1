@@ -1,0 +1,25 @@
+% === Soal 41 | Topik: teori-bilangan | Sumber: OSN SD 2004 | Tipe: fillinblank ===
+Gambar di bawah ini menunjukkan tiga pola segitiga tingkat 1, tingkat 2, dan tingkat 3, yang terbuat dari batang korek api.
+
+Dibutuhkan tiga batang korek api untuk membuat segitiga tingkat 1, sembilan batang korek api untuk membuat segitiga tingkat 2, dan 18 batang korek api untuk membuat segitiga tingkat 3.
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.6]
+% \foreach \n/\o/\l in {1/0/Tingkat 1,2/2.5/Tingkat 2,3/6/Tingkat 3} {
+%     \begin{scope}[shift={(\o,0)}]
+%     \foreach \k in {0,...,\n} {
+%         \draw[thick] (\k*0.5,\k*0.866) -- (\n-\k*0.5,\k*0.866);
+%         \draw[thick] (\k,0) -- (\k*0.5+\n*0.5,\n*0.866-\k*0.866);
+%         \draw[thick] (\k,0) -- (\k*0.5,\k*0.866);
+%     }
+%     \node[below] at (\n/2,-0.1) {\l};
+%     \end{scope}
+% }
+% \end{tikzpicture}
+
+\begin{itemize}
+\item[(a)] berapa batang korek api yang dibutuhkan untuk membuat segitiga tingkat 5.
+\item[(b)] berapa batang korek api yang dibutuhkan untuk membuat segitiga tingkat 10.
+\end{itemize}
+% images: /uploads/diagrams/13105a7aeea373b7be649fac93e40bb0.png
+% Kunci: (a) 45; (b) 165

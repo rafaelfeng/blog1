@@ -1,0 +1,24 @@
+% === Soal 4 | Topik: teori-bilangan | Sumber: OSN SD 2016 | Tipe: fillinblank ===
+Vida mengumpulkan data tentang rasa es krim kesukaan teman-teman sekelasnya. Hasilnya ditampilkan seperti berikut:
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[x=1.7cm,y=0.45cm]
+%         \fill[red!6] (0,0) rectangle (6,9);
+%         \foreach \y in {0,...,9} {
+%             \draw[gray] (0,\y) -- (6,\y);
+%             \node[left,font=\small] at (0,\y) {\y};
+%         }
+%         \draw (0,0) -- (0,9);
+%         \node[above right,font=\small\bfseries] at (-0.5,9.3) {Banyak siswa};
+%         \node[font=\large\bfseries] at (3,11.3) {Rasa Es Krim Kesukaan};
+%         \draw (-0.7,-1.6) rectangle (6.3,12.3);
+%         \foreach \i/\v/\n in {1/6/Vanila,2/8/Coklat,3/5/Stroberi,4/2/Mangga,5/4/Durian} {
+%             \fill[red!65!black] (\i-0.2,0) rectangle (\i+0.2,\v);
+%             \node[above,font=\scriptsize] at (\i,\v) {\v};
+%             \node[below,font=\footnotesize\bfseries] at (\i,0) {\n};
+%         }
+%     \end{tikzpicture}
+
+Persentase banyak teman Vida yang menyukai es krim coklat atau durian adalah $\dots$.
+% images: /uploads/diagrams/554806fc91e3fdbaa64f2469bae5c891.png
+% Kunci: 48%

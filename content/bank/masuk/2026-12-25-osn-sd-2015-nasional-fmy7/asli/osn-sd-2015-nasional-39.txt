@@ -1,0 +1,20 @@
+% === Soal 39 | Topik: kombinatorika | Sumber: OSN SD 2015 | Tipe: fillinblank ===
+Pada suatu permainan, kita diharuskan melompati ketiga batu A, B, dan C dari suatu titik sudut persegi pada area permainan yang terbuat dari 11 x 8 persegi yang diperlihatkan gambar di bawah, dengan aturan sebagai berikut.
+\begin{itemize}
+    \item kita harus melompati ketiga batu tersebut hanya dalam tiga kali lompatan, dengan urutan batu yang dilompati adalah A lalu B lalu C,
+    \item setiap kali melompat, batu yang kita lompati harus berada tepat di tengah jalur lompatan dan mendarat di area permainan. Sebagai contoh, dari titik sudut yang diberi bulatan kecil, kita dapat melompati batu B atau C seperti aturan yang ada, tetapi tidak dapat melompati batu A karena akan mendarat di luar area permainan.
+\end{itemize}
+
+% \usetikzlibrary{patterns}
+% \begin{tikzpicture}[scale=0.45]
+%         \draw[step=1] (0,0) grid (11,8);
+%         \foreach \p/\l in {(1,4)/A,(5,6)/B,(8,3)/C} {
+%             \draw[fill=white,shift={\p}] (0.000,0.300) -- (-0.071,0.097) -- (-0.285,0.093) -- (-0.114,-0.037) -- (-0.176,-0.243) -- (-0.000,-0.120) -- (0.176,-0.243) -- (0.114,-0.037) -- (0.285,0.093) -- (0.071,0.097) -- cycle;
+%             \node[above right] at \p {\l};
+%         }
+%         \fill (5,5) circle (0.15);
+%     \end{tikzpicture}
+
+Buatlah sebanyak mungkin lintasan lompatan yang memenuhi peraturan di atas.
+% images: /uploads/diagrams/dc2f2cf8f9b922205fd17db2171fcb79.png
+% Kunci: (masalah terbuka; buat sebanyak mungkin lintasan lompatan)

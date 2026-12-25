@@ -1,0 +1,56 @@
+% === Soal 37 | Topik: kombinatorika | Sumber: OSN SD 2018 | Tipe: fillinblank ===
+Sinta akan menghubungkan 4 paku yang berdekatan dengan benang pada papan berpaku. Arah benang hanya mendatar dan vertikal saja serta hanya mempunyai 2 ujung.
+
+% \begin{tikzpicture}[scale=0.6]
+%         \foreach \x in {0,...,4} \foreach \y in {0,...,2} \fill (\x,\y) circle (0.06);
+%         \draw[gray!60] (0,0) grid (4,2);
+%         \draw[very thick] (0,2) -- (2,2) -- (2,1);
+%         \node at (2,-0.6) {Contoh Benar};
+%         \begin{scope}[shift={(-2.5,-3.6)}]
+%         \foreach \x in {0,...,4} \foreach \y in {0,...,2} \fill (\x,\y) circle (0.06);
+%         \draw[gray!60] (0,0) grid (4,2);
+%         \draw[very thick] (2,2) -- (3,2) -- (4,1) -- (4,0);
+%         \end{scope}
+%         \begin{scope}[shift={(2.5,-3.6)}]
+%         \foreach \x in {0,...,4} \foreach \y in {0,...,2} \fill (\x,\y) circle (0.06);
+%         \draw[gray!60] (0,0) grid (4,2);
+%         \draw[very thick] (0,2) -- (2,2);
+%         \draw[very thick] (1,2) -- (1,1);
+%         \end{scope}
+%         \node at (2,-4.2) {Contoh tidak Benar};
+%     \end{tikzpicture}
+
+Tentukan banyak cara yang dapat dilakukan Sinta untuk menghubungkan 4 buah paku dengan aturan tersebut, jika papan berpaku berbentuk:
+
+% \begin{tikzpicture}[scale=0.7]
+%         \begin{scope}
+%         \draw[step=1,gray!40,thin] (0,0) grid (2,1);
+%         \foreach \x in {0,...,2} {
+%             \foreach \y in {0,1} {
+%                 \fill (\x,\y) circle (0.06);
+%             }
+%         }
+%         \node at (1,-0.6) {(a)};
+%         \end{scope}
+%         \begin{scope}[shift={(4,0)}]
+%         \draw[step=1,gray!40,thin] (0,0) grid (3,1);
+%         \foreach \x in {0,...,3} {
+%             \foreach \y in {0,1} {
+%                 \fill (\x,\y) circle (0.06);
+%             }
+%         }
+%         \node at (1.5,-0.6) {(b)};
+%         \end{scope}
+%         \begin{scope}[shift={(9,0)}]
+%         \draw[step=1,gray!40,thin] (0,0) grid (2,2);
+%         \foreach \x in {0,...,2} {
+%             \foreach \y in {0,...,2} {
+%                 \fill (\x,\y) circle (0.06);
+%             }
+%         }
+%         \node at (1,2.6) {(c)};
+%         \end{scope}
+%     \end{tikzpicture}
+% images: /uploads/diagrams/6cd7650f7c755dc24565a68f5ff523db.png
+% images: /uploads/diagrams/25f79033e6f0c95bdd81cc073818d091.png
+% Kunci: (a) 14, (b) 26, (c) 40
