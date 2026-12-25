@@ -19,19 +19,26 @@
 \begin{problem}
 Pada gambar di bawah, persegi terluar memuat tak berhingga banyak persegi, masing-masing dengan pusat yang sama dan sisi-sisi sejajar dengan persegi terluar. Rasio panjang sisi sebuah persegi terhadap panjang sisi persegi dalam berikutnya adalah $k$, dengan $0 < k < 1.$ Ruang-ruang di antara persegi-persegi dibayang bergantian seperti yang ditunjukkan pada gambar (yang tidak harus digambar menurut skala).
 
-\begin{center}
-\begin{tikzpicture}[scale=0.9]
-\foreach \i in {12,11,...,0} {
- \pgfmathsetmacro{\s}{6*0.767^\i}
- \pgfmathtruncatemacro{\shade}{mod(12-\i,2)}
- \ifnum\shade=0
- \filldraw[fill=red!30,draw=black] ({-\s/2},{-\s/2}) rectangle ({\s/2},{\s/2});
- \else
- \filldraw[fill=white,draw=black] ({-\s/2},{-\s/2}) rectangle ({\s/2},{\s/2});
- \fi
+\begin{tikzpicture}[scale=2]
+
+% Ratio k = 3/4 (change k or number of steps as needed)
+\def\k{0.75}
+
+% Loop from n = 0 to 15 (even = pink, odd = white)
+\foreach \n in {0,...,15} {
+\pgfmathsetmacro{\s}{\k^\n}
+\pgfmathparse{mod(\n,2)==0 ? "red!50" : "white"}
+\edef\fillcolor{\pgfmathresult}
+
+\filldraw[fill=\fillcolor, draw=black, line width=0.4pt]
+(-\s, -\s) rectangle (\s, \s);
 }
+
+% Dark center square
+\pgfmathsetmacro{\scenter}{\k^16}
+\fill[black] (-\scenter, -\scenter) rectangle (\scenter, \scenter);
+
 \end{tikzpicture}
-\end{center}
 
 Luas bagian berbayang dari gambar tersebut adalah $64\%$ dari luas persegi semula. Berapakah $k$?
 
