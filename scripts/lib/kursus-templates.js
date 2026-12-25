@@ -32,32 +32,32 @@ function config(site) {
 }
 
 const CARA = [
-  ['Pilih kelas', 'Baca silabus, jadwal, dan pengajarnya, lalu kirim pendaftaran.'],
-  ['Bayar', 'Transfer biayanya dan kirim buktinya. Kelas gratis langsung ke langkah berikutnya.'],
-  ['Masuk kelas', 'Setelah diperiksa, jadwal dan tautan kelas muncul di ruang belajarmu.'],
-  ['Belajar dan ukur', 'Setiap pertemuan punya catatan, materi, dan tugas. Rapor merangkum kemajuanmu.'],
+  ['Pilih kelas', 'Baca dulu silabus, jadwal, dan siapa pengajarnya. Kalau cocok, daftar.'],
+  ['Bayar', 'Transfer, lalu kirim fotonya. Kalau kelasnya gratis, lewati saja langkah ini.'],
+  ['Masuk kelas', 'Begitu pendaftaranmu kami periksa, jadwal dan tautan kelasnya muncul di ruang belajarmu.'],
+  ['Mulai belajar', 'Ikuti pertemuannya, kerjakan tugasnya, dan lihat kemajuanmu di rapor.'],
 ];
 
 // What every class has, shown with small pieces of the real rooms (made up, so hidden from screen readers).
 const ISI = [
-  ['Kuis dengan soal olimpiade', 'Dikerjakan di browser dengan pengatur waktu. Jawaban uraian cukup difoto, lalu dikoreksi pengajarmu.',
+  ['Kuis dari soal olimpiade', 'Kerjakan langsung di browser. Untuk soal uraian, foto saja kertasmu, nanti pengajarmu yang mengoreksi.',
     '<div class="ku-kuis"><p><b>Soal 3</b><span>24.10</span></p><p>Berapa sisa pembagian 7<sup>100</sup> oleh 5?</p><ul><li data-ya>1</li><li>2</li><li>3</li><li>4</li></ul></div>'],
-  ['Tanya di luar jam kelas', 'Tulis pertanyaan dengan rumus atau foto. Bisa dibaca sekelas, bisa juga hanya pengajarmu.',
+  ['Boleh tanya kapan saja', 'Baru kepikiran malam-malam? Tulis saja, lengkap dengan rumus atau foto. Kalau malu dibaca sekelas, kirim ke pengajarmu saja.',
     '<div class="ku-tanya"><p>Kenapa titik beratnya membagi garis berat 2 : 1?</p><p>Bandingkan luas keenam segitiga kecilnya. Semuanya sama besar.</p></div>'],
-  ['Catatan setiap pertemuan', 'Ringkasan, pekerjaan rumah, dan materi tersimpan, juga kalau kamu berhalangan hadir.',
+  ['Catatan setiap pertemuan', 'Ringkasan, materi, dan PR-nya tersimpan. Jadi kalau kamu terpaksa absen, kamu tidak ketinggalan.',
     '<div class="ku-catatan"><p><b>Pertemuan 4</b>Prinsip sarang merpati</p><ul><li data-ya>Baca ringkasan</li><li data-ya>Soal 1 sampai 3</li><li>Soal 4, tulis buktinya</li></ul></div>'],
-  ['Simulasi dengan waktu', 'Kerjakan paket ujian seperti hari aslinya. Setelah dinilai, kamu melihat soal mana yang perlu diulang.',
+  ['Simulasi seperti hari lomba', 'Naskah lengkap, waktu berjalan. Setelah dinilai, kamu tahu soal mana yang harus diulang.',
     '<div class="ku-simulasi"><p><b>58.12</b><span>14 dari 20 terisi</span></p><ol>' + Array.from({ length: 20 }, (_, i) => `<li${i === 6 ? ' data-r' : i < 15 ? ' data-ya' : ''}>${i + 1}</li>`).join('') + '</ol></div>'],
-  ['Materi dan rekaman di satu folder', 'Rekaman, catatan, dan lembar soal kelas dikumpulkan di Google Drive dan bisa dibuka lagi kapan saja.',
+  ['Materi di satu folder', 'Rekaman, catatan, dan lembar soal dari pengajarmu terkumpul di Google Drive. Buka lagi kapan pun perlu.',
     '<ul class="ku-berkas"><li><b>Rekaman</b>Pertemuan 1 sampai 4</li><li><b>Catatan</b>Prinsip sarang merpati</li><li><b>Lembar soal</b>Pekan ke-4</li></ul>'],
-  ['Rapor yang terukur', 'Kehadiran dan nilai dihitung dari kelas. Pengajarmu menambahkan catatan tentang langkah berikutnya.',
+  ['Rapor yang jujur', 'Kehadiran dan nilaimu dihitung apa adanya, ditambah catatan pengajar tentang apa yang sebaiknya kamu pelajari berikutnya.',
     '<dl class="ku-rapor"><div><dt>Hadir</dt><dd style="--isi:92%"></dd></div><div><dt>Tugas</dt><dd style="--isi:78%"></dd></div><div><dt>Kuis</dt><dd style="--isi:64%"></dd></div></dl>'],
 ];
 const TANYA = [
-  ['Bagaimana cara membayarnya?', 'Lewat transfer. Setelah mendaftar, nomor rekening dan nomor pendaftaranmu muncul di ruang belajar. Unggah bukti transfernya di sana atau kirim lewat WhatsApp, dan kelasnya terbuka setelah diperiksa pengelola.'],
-  ['Bagaimana kalau aku tidak bisa hadir?', 'Tekan "Tidak bisa hadir" di jadwalmu supaya pengajar tahu. Catatan, materi, dan pekerjaan rumahnya tetap ada di ruang kelas.'],
-  ['Apakah orang tua bisa memantau?', 'Bisa. Kamu membuat kode, orang tuamu memasukkannya di akun sendiri, lalu melihat jadwal, kehadiran, nilai, rapor, dan tagihan.'],
-  ['Apakah ada kelas privat?', 'Kamu bisa memintanya dari halaman Bantuan. Ceritakan materi dan waktu yang kamu inginkan.'],
+  ['Bagaimana cara membayarnya?', 'Lewat transfer bank. Setelah kamu mendaftar, nomor rekeningnya muncul di ruang belajarmu. Unggah bukti transfernya di sana, atau kirim lewat WhatsApp kalau lebih gampang. Kelasmu terbuka setelah kami periksa.'],
+  ['Kalau aku tidak bisa hadir, bagaimana?', 'Tidak apa-apa. Tekan "Tidak bisa hadir" di jadwalmu supaya pengajarmu tahu. Catatan, materi, dan PR-nya tetap bisa kamu buka.'],
+  ['Apakah orang tua bisa memantau?', 'Bisa, asal kamu izinkan. Buat kode di akunmu, lalu orang tuamu memasukkannya di akun mereka. Setelah itu mereka bisa melihat jadwal, kehadiran, nilai, rapor, dan tagihan.'],
+  ['Ada kelas privat?', 'Bisa diminta dari halaman Bantuan. Ceritakan materi yang kamu mau dan kapan kamu punya waktu.'],
 ];
 
 const contoh = (daftar) => daftar.map(([t, d, g]) => `<li><div class="ku-contoh" aria-hidden="true">${g}</div><h3>${t}</h3><p>${d}</p></li>`).join('');
@@ -76,22 +76,23 @@ function kursusPage({ site, jumlah = {} }) {
     site, rel, title: 'Kelas', skrip: sv ? [...require('./kursus-ruang-templates').ALAT, 'kursus.js'] : [], nav: 'kursus', khusus: 'anggota', bodyClass: 'tool-page kursus-page rk rk-buka', bingkai: B.umum({ site, rel }),
     body: `<link rel="stylesheet" href="${rel}assets/css/ruang-alat.css"><header class="rk-pembuka ku-atas"><div>
       <h1>Kelas olimpiade matematika online</h1>
-      <p class="lead">Belajar bersama pengajar, dengan soal dari bank soal yang sama. Jadwal, catatan, tugas, dan rapor ada di satu tempat.</p>
+      <p class="lead">Pilih kelasmu, kenalan dengan pengajarnya, lalu kita bedah soal-soal olimpiade bersama.</p>
       <p class="akun-actions">${sv || kelas.length ? '<a class="btn" href="#kelas">Lihat semua kelas</a>' : kabari('') ? `<a class="btn" href="${e(kabari(''))}" rel="noopener" target="_blank">Kabari saya</a>` : ''}${sv ? '<a class="btn btn-ghost u-masuk" href="saya.html" data-ruangku>Buka ruang belajar</a>' : ''}</p>
       ${jumlah.soal ? `<dl class="ku-angka"><div><dd>${jumlah.soal.toLocaleString('id-ID')}</dd><dt>soal di bank soal</dt></div><div><dd>${jumlah.naskah.toLocaleString('id-ID')}</dd><dt>naskah untuk simulasi</dt></div><div data-kursus-angka hidden><dd></dd><dt>kelas sedang dibuka</dt></div></dl>` : ''}
     </div><div class="ku-unggulan"${sv ? ' data-kursus-unggulan' : ''}>${gambar}</div></header>
     <section id="kelas" aria-labelledby="j-kelas"><h2 id="j-kelas">Pilihan kelas</h2>
       ${sv ? '<p class="ka-muat" role="status" data-kursus-muat>Memuat kelas…</p><div data-kursus-ada hidden><div class="ku-saring" data-kursus-saring></div><ul class="ku-daftar" data-kursus-daftar></ul></div>' : ''}
-      <div${sv ? ' data-kursus-kosong hidden' : ''}>${kelas.length ? '' : '<p class="lead">Segera hadir. Jadwal, pengajar, dan biayanya diumumkan di halaman ini.</p>'}<ul class="rk-daftar">${ada || nanti}</ul></div>
+      <div${sv ? ' data-kursus-kosong hidden' : ''}>${kelas.length ? '' : '<p class="lead">Segera hadir. Jadwal, pengajar, dan biayanya kami umumkan di halaman ini.</p>'}<ul class="rk-daftar">${ada || nanti}</ul></div>
     </section>
     ${sv ? `<section class="ku-isi" aria-labelledby="j-isi"><h2 id="j-isi">Yang kamu dapat di setiap kelas</h2>
       <ul>${contoh(ISI)}</ul>${termasukLangkah(site, rel)}</section>` : ''}
-    <section class="ku-coba" aria-labelledby="j-coba"><div><h2 id="j-coba">Coba dulu, gratis</h2><p>Belum yakin mulai dari mana? Ukur kemampuanmu, lalu pilih kelas yang cocok.</p></div>
-      <ul><li><a href="${rel}simulasi/index.html"><strong>Simulasi ujian</strong><span>Naskah asli dengan batas waktu</span></a></li><li><a href="${rel}bank/latihan/index.html"><strong>Buat latihan</strong><span>Susun paket soal sendiri</span></a></li><li><a href="${rel}kontes/index.html"><strong>Kontes online</strong><span>Bandingkan dengan peserta lain</span></a></li></ul></section>
+    <section class="ku-coba" aria-labelledby="j-coba"><div><h2 id="j-coba">Coba dulu, gratis</h2><p>Belum yakin kelas mana yang pas? Ukur dirimu sebentar, baru pilih.</p></div>
+      <ul><li><a href="${rel}simulasi/index.html"><strong>Simulasi ujian</strong><span>Naskah asli, waktu sungguhan</span></a></li><li><a href="${rel}bank/latihan/index.html"><strong>Buat latihan</strong><span>Pilih sendiri topiknya</span></a></li><li><a href="${rel}kontes/index.html"><strong>Kontes online</strong><span>Lihat posisimu di antara peserta lain</span></a></li></ul></section>
+    ${cocok(rel, site)}
     <section class="rk-cara" id="cara" aria-labelledby="j-cara"><h2 id="j-cara">Cara ikut</h2>${caraIkut()}</section>
     ${sv ? `<section class="ku-faq" id="tanya" aria-labelledby="j-faq"><h2 id="j-faq">Yang sering ditanyakan</h2><div>${TANYA.map(([t, d]) => `<details><summary>${t}</summary><p>${d}</p></details>`).join('')}
       ${wa ? `<p>Ada pertanyaan lain? <a href="https://wa.me/${wa}?text=${encodeURIComponent(`Halo, saya ingin bertanya tentang kelas di ${site.title}.`)}" rel="noopener" target="_blank">Tanya lewat WhatsApp</a></p>` : ''}</div></section>
-    <div class="rk-untuk" id="peran"><section><h2>Untuk orang tua</h2><p>Ikuti jadwal, kehadiran, nilai, rapor, dan tagihan anakmu dari akunmu sendiri. Minta kode dari anakmu, lalu masukkan di sini.</p><a class="btn" href="keluarga.html">Buka ruang orang tua</a></section></div>` : ''}`,
+    <div class="rk-untuk" id="peran"><section><h2>Untuk orang tua</h2><p>Ingin tahu perkembangan anakmu tanpa harus bertanya terus? Minta kode dari akunnya, lalu lihat jadwal, kehadiran, nilai, dan tagihannya dari akunmu sendiri.</p><a class="btn" href="keluarga.html">Buka ruang orang tua</a></section></div>` : ''}`,
   });
 }
 // kursus/kelas.html?k=<class>: everything about one class, for every member. Filled by src/assets/js/kursus.js.
@@ -106,17 +107,23 @@ function kelasPage({ site }) {
 
 
 // ---------------------------------------------------------------- for visitors
-const CARA_TAMU = [['Buat akun', 'Gratis. Setelah masuk, kamu melihat kelas yang dibuka, jadwal, dan biayanya.'], ...CARA.slice(0, 1), ['Bayar', 'Transfer biayanya dan kirim buktinya. Kelas gratis tidak perlu langkah ini.'], ...CARA.slice(2, 3)];
+const CARA_TAMU = [['Buat akun', 'Gratis, cuma sebentar. Setelah masuk, kamu bisa melihat kelas yang dibuka, jadwalnya, dan biayanya.'], ...CARA.slice(0, 1), CARA[1], ...CARA.slice(2, 3)];
 const TANYA_TAMU = [
-  ['Di mana aku melihat jadwal dan biayanya?', 'Di daftar kelas, setelah kamu masuk dengan akunmu. Akunnya gratis, dan melihat daftar kelas tidak mengikat apa pun.'],
+  ['Di mana aku melihat jadwal dan biayanya?', 'Di daftar kelas, setelah kamu masuk. Akunnya gratis, dan melihat-lihat dulu tidak apa-apa.'],
   ...TANYA,
 ];
 const PERTEMUAN = [
-  ['Sebelum', 'Jadwal dan tautan kelas ada di ruang belajarmu, bersama hal yang perlu disiapkan. Kalau berhalangan, cukup tekan satu tombol.'],
-  ['Saat kelas', 'Pengajar membahas teori dan soalnya bersamamu. Kamu boleh bertanya di langkah mana pun.'],
-  ['Sesudah', 'Ringkasan, materi, dan pekerjaan rumahnya tersimpan di ruang kelas. Yang belum jelas bisa ditanyakan di sana juga.'],
-  ['Secara berkala', 'Kuis dan simulasi mengukur hasilnya. Rapor menunjukkan apa yang sudah kuat dan apa yang perlu diulang.'],
+  ['Sebelum', 'Buka ruang belajarmu. Jadwal, tautan kelas, dan hal yang perlu disiapkan sudah ada di sana.'],
+  ['Saat kelas', 'Kamu dan pengajar membedah soalnya bersama. Tidak paham satu langkah? Tanya saat itu juga.'],
+  ['Sesudah', 'Ringkasan dan PR-nya menyusul di ruang kelas. Kalau masih ada yang mengganjal, tanyakan di sana.'],
+  ['Sesekali', 'Ada kuis dan simulasi, supaya kamu tahu mana yang sudah kuat dan mana yang perlu diulang.'],
 ];
+// Who a class is for, and who does not need one yet: true for every class, and said openly.
+const COCOK = [
+  ['Kelas cocok untukmu kalau', ['Kamu sering tahu jawabannya, tapi bingung menulis alasannya.', 'Kamu sudah banyak berlatih, tapi nilaimu begitu-begitu saja.', 'Kamu lebih rajin kalau ada jadwal dan ada yang menunggu tugasmu.']],
+  ['Belajar sendiri dulu tidak apa-apa kalau', ['Kamu baru mau kenalan dengan soal olimpiade.', 'Jadwalmu sedang padat dan belum bisa hadir rutin.', 'Kamu masih maju sendiri dari pembahasan yang ada.']],
+];
+const cocok = (rel, site) => `<div class="ko-cocok">${COCOK.map(([t, x], i) => `<section><h2>${t}</h2><ul>${x.map((y) => `<li>${y}</li>`).join('')}</ul>${i && site.hasBank ? `<p>Arsip soalnya gratis. <a href="${rel}koleksi/index.html">Mulai dari sana</a>, kelasnya bisa menyusul.</p>` : ''}</section>`).join('')}</div>`;
 const daftarKelas = (rel, teks = 'Daftar gratis') => `<a class="btn u-tamu" href="${rel}daftar.html" data-lalu-ke="kursus/index.html">${teks}</a>`;
 
 // kelas-olimpiade.html. The classes themselves open after login, so this page holds nothing about a real
@@ -124,26 +131,30 @@ const daftarKelas = (rel, teks = 'Daftar gratis') => `<a class="btn u-tamu" href
 function kelasUmumPage({ site, jumlah = {} }) {
   const wa = String((site.jual && site.jual.whatsapp) || '').replace(/\D/g, '').replace(/^0/, '62');
   const aksi = `${daftarKelas('')}<a class="btn u-masuk" href="kursus/index.html">Lihat kelas</a>`;
-  const coba = [site.hasBank && ['simulasi/index.html', 'Simulasi ujian', 'Naskah asli dengan batas waktu'], site.rencana && ['rencana/index.html', e(site.langkah.nama), site.langkah.untuk.includes('kelas') ? 'Minggu berikutnya terbuka untuk murid kelas' : 'Soal lomba dengan langkah dan alasannya'], site.kontes && ['kontes/index.html', 'Kontes online', 'Bandingkan dengan peserta lain']].filter(Boolean);
+  const coba = [site.hasBank && ['simulasi/index.html', 'Simulasi ujian', 'Naskah asli, waktu sungguhan'], site.rencana && ['rencana/index.html', e(site.langkah.nama), site.langkah.untuk.includes('kelas') ? 'Minggu berikutnya terbuka untuk murid kelas' : 'Soal lomba, dipecah jadi langkah kecil'], site.kontes && ['kontes/index.html', 'Kontes online', 'Lihat posisimu di antara peserta lain']].filter(Boolean);
   return layout({
     site, rel: '', title: 'Kelas olimpiade matematika online', nav: 'kursus', bodyClass: 'kelas-umum clean', wide: true,
     body: `<link rel="stylesheet" href="assets/css/kelas-kartu.css"><link rel="stylesheet" href="assets/css/depan.css">
     <section class="ld-hero is-malam ko-hero"><div class="container ld-hero-inner">
       <div class="ld-intro"><h1>Kelas olimpiade matematika online</h1>
-        <p class="ld-lead">Belajar bersama pengajar dari rumah. Kamu tahu apa yang dipelajari minggu ini, soal mana yang perlu diulang, dan kepada siapa bertanya.</p>
+        <p class="ld-lead">Belajar dari rumah, ditemani pengajar. Kamu tidak perlu menebak-nebak harus belajar apa, dan selalu ada yang bisa ditanya waktu buntu.</p>
         <p class="ld-cta">${aksi}<a href="#isi-kelas">Lihat isi kelasnya</a></p>
-        <p class="ld-catatan u-tamu">Kelas yang dibuka, jadwal, dan biayanya terlihat setelah kamu masuk.</p></div>
+        <p class="ld-catatan u-tamu">Akunnya gratis. Setelah masuk, kamu bisa melihat kelas yang dibuka, jadwal, dan biayanya.</p></div>
       <div class="ko-gambar">${Kartu.svg({ slug: 'kursus', sampul: 1 })}</div>
     </div></section>
+    <section class="container ld-section" aria-label="Apakah kelas cocok untukmu">${cocok('', site)}</section>
     <section class="container ld-section" id="isi-kelas" aria-labelledby="ko-isi"><header class="ld-head"><h2 id="ko-isi">Yang kamu dapat di setiap kelas</h2></header>
-      <ul class="ko-isi">${contoh(ISI)}</ul>${termasukLangkah(site, '')}</section>
-    <section class="container ld-section ko-temu" aria-labelledby="ko-temu"><h2 id="ko-temu">Belajarnya tidak berhenti saat kelas selesai</h2>
+      <ul class="ko-isi ko-tiga">${contoh(ISI)}</ul>${termasukLangkah(site, '')}</section>
+    <section class="container ld-section ko-temu" aria-labelledby="ko-temu"><h2 id="ko-temu">Begini satu minggu di kelas</h2>
       <dl>${PERTEMUAN.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></section>
     <section class="container ld-section rk-cara" id="cara" aria-labelledby="ko-cara"><header class="ld-head"><h2 id="ko-cara">Cara ikut</h2></header>${caraIkut(CARA_TAMU)}</section>
-    ${coba.length ? `<section class="container ld-section" aria-labelledby="ko-coba"><header class="ld-head"><h2 id="ko-coba">Coba dulu, gratis</h2><p>${jumlah.soal ? `Kelas memakai bank soal yang sama: ${jumlah.soal.toLocaleString('id-ID')} soal dan ${jumlah.naskah.toLocaleString('id-ID')} naskah lomba.` : 'Ukur kemampuanmu sebelum memilih kelas.'}</p></header>
+    ${coba.length ? `<section class="container ld-section" aria-labelledby="ko-coba"><header class="ld-head"><h2 id="ko-coba">Coba dulu, gratis</h2><p>${jumlah.soal ? `Soal di kelas diambil dari arsip ini juga: ${jumlah.soal.toLocaleString('id-ID')} soal dari ${jumlah.naskah.toLocaleString('id-ID')} naskah lomba.` : 'Ukur dirimu sebentar, baru pilih kelas.'}</p></header>
       <div class="ld-kegiatan">${coba.map(([h, t, d]) => `<section><h3>${t}</h3><p>${d}</p><a href="${h}">Buka</a></section>`).join('')}</div></section>` : ''}
     <section class="container ld-section ko-tanya" id="tanya" aria-labelledby="ko-tanya"><h2 id="ko-tanya">Yang sering ditanyakan</h2><div>${TANYA_TAMU.map(([t, d]) => `<details><summary>${t}</summary><p>${d}</p></details>`).join('')}
-      ${wa ? `<p>Ada pertanyaan lain? <a href="https://wa.me/${wa}?text=${encodeURIComponent(`Halo, saya ingin bertanya tentang kelas di ${site.title}.`)}" rel="noopener" target="_blank">Tanya lewat WhatsApp</a></p>` : ''}</div></section>`,
+      ${wa ? `<p>Ada pertanyaan lain? <a href="https://wa.me/${wa}?text=${encodeURIComponent(`Halo, saya ingin bertanya tentang kelas di ${site.title}.`)}" rel="noopener" target="_blank">Tanya lewat WhatsApp</a></p>` : ''}</div></section>
+    <section class="container ld-section ko-ortu" aria-labelledby="ko-ortu"><h2 id="ko-ortu">Untuk ayah dan ibu</h2><p>Anak yang belajar, tapi wajar kalau orang tua ingin tahu perkembangannya. Dengan kode dari akun anak, jadwal, kehadiran, nilai, dan tagihannya bisa dilihat dari akun sendiri.</p>${wa ? `<p><a class="btn btn-ghost" href="https://wa.me/${wa}?text=${encodeURIComponent(`Halo, saya orang tua dan ingin bertanya tentang kelas di ${site.title}.`)}" rel="noopener" target="_blank">Ngobrol dulu lewat WhatsApp</a></p>` : ''}</section>
+    <div class="ko-pita u-tamu" data-ko-pita hidden><span>Akunnya gratis</span>${daftarKelas('', 'Lihat kelas yang dibuka')}</div>
+    <script>(function(){var p=document.querySelector('[data-ko-pita]'),h=document.querySelector('.ko-hero'),f=document.querySelector('footer.footer');if(!p||!window.IntersectionObserver)return;var a=true,b=false,o=new IntersectionObserver(function(E){E.forEach(function(e){if(e.target===h)a=e.isIntersecting;else b=e.isIntersecting});p.hidden=a||b});o.observe(h);addEventListener('DOMContentLoaded',function(){f=document.querySelector('footer.footer');f&&o.observe(f)})})()</script>`,
   });
 }
 

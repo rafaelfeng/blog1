@@ -160,7 +160,7 @@ function latihanPage({ site, tax, reg, items }) {
   const body = `<nav class="mono-crumbs"><a href="${rel}index.html">Beranda</a><span>/</span><a href="../index.html">Bank soal</a><span>/</span><span class="here">Buat latihan</span></nav>
     ${tabs(rel, 'latihan')}
     <h1 class="bk-title">Buat paket latihan</h1>
-    <p class="bk-lead">Pilih jenjang, topik, dan tingkat kesulitannya. Kami ambilkan soalnya dari ${items.length.toLocaleString('id-ID')} soal di bank, lalu kamu bisa langsung mengerjakannya atau mencetaknya sebagai PDF.</p>
+    <p class="bk-lead">Tentukan jenjang, topik, dan seberapa sulit. Kami ambilkan soalnya dari ${items.length.toLocaleString('id-ID')} soal di bank, lalu kamu bisa langsung mengerjakannya atau mencetaknya sebagai PDF.</p>
     <form class="lt-form" data-lt-form>
       <label><span class="mono-label">Jenjang</span><select name="jj">${opt('', 'Semua jenjang')}${Bank.JENJANG.map((j) => opt(j, j)).join('')}</select></label>
       <label><span class="mono-label">Bidang</span><select name="b">${opt('', 'Semua bidang')}${(tax.bidang || []).map((b) => opt(b.id, b.nama)).join('')}</select></label>

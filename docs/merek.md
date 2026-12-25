@@ -84,9 +84,30 @@ Setiap kelas punya gambar geometri sendiri di atas satu warna, digambar oleh `sr
 
 Dasbor, jendela jurnal, dan halaman terbuka kursus memakai `src/assets/css/ruang-alat.css` (`ra-`): gradasi dari warna peran atau warna kelas, kisi tipis di bidang gelap, dan bayangan yang jatuh ke bawah. Warna tetapnya `--kt-putih`, `--kt-kuning` (kontes) dan `--sm-putih` (simulasi).
 
+## The order of the front page
+
+Decided by the owner on 2026-12-26: (1) the first and largest archive of Indonesian olympiad problems, (2) people
+taking a class, which is the main goal, (3) contests, free as a rule. So the page opens with the claim and the
+search; beside it one sheet turns through classes and contests; then why a class, one band for the contests, and
+the lists of the archive. A new part needs a reason to be there: the page should get shorter, not longer.
+
+**The turning sheet** (`sorotan()` in `scripts/lib/platform-templates.js`, `src/assets/js/sorotan.js`, `sr-` in
+`depan.css`). It fills itself, nobody has to edit it:
+
+- contests that run or start within 60 days, up to three, for everybody (`kontes_daftar`); no practice contests;
+- for members up to two classes that take pupils and have the promotion switched on (`kelola-kursus.html`), with their
+  fee; visitors get the general card, because they never receive data of a class;
+- the level in focus comes first. Without a class or a contest the general card of the page stays.
+
+It turns every 7 seconds, waits under the mouse, stops for good once somebody chooses a card, has a pause button, and
+does not turn for readers who ask for less motion. The pop-up (`promo.js`) stays away from the front page.
+
+**Voice.** Write as somebody who sits next to the pupil: "kamu" and "kami", short sentences, what happens rather than
+what a feature is called. Say openly who does not need a class. An error says what to do next and does not joke.
+
 ## Kelas di depan
 
-Kelas adalah hal pertama di situs: menu *Kelas* di depan, bagian atas halaman depan, footer, dan garis penggaris `ajakKelas()` (`scripts/lib/kerangka.js`) di koleksi, soal harian, dan rencana latihan. Aturannya:
+Kelas ada di depan di seluruh situs: menu *Kelas*, lembar berputar dan bagian kelas di halaman depan, footer, dan garis penggaris `ajakKelas()` (`scripts/lib/kerangka.js`) di koleksi, soal harian, dan rencana latihan. Aturannya:
 
 - Pengunjung tanpa akun tidak pernah menerima data kelas, juga tidak kabar bahwa belum ada kelas. Tautan mereka (`u-tamu`) menuju `kelas-olimpiade.html`, yang hanya berisi hal yang berlaku untuk setiap kelas. Tautan anggota (`u-masuk`) menuju `kursus/`.
 - `data-lalu-ke="kursus/index.html"` pada tautan *Daftar gratis* membawa pembaca ke daftar kelas setelah mendaftar.
@@ -95,7 +116,7 @@ Kelas adalah hal pertama di situs: menu *Kelas* di depan, bagian atas halaman de
 
 ## Gerak
 
-Semua gerak ada di `src/assets/js/gerak.js` dan `src/assets/css/gerak.css`. Aturannya: hanya `transform`, `opacity`, dan `clip-path` (halaman tidak bergeser), tiap bagian bergerak satu kali, dan semuanya diam bagi pembaca yang meminta gerak dikurangi. Angka dengan `data-naik` menghitung naik sampai angka yang tertulis di halaman.
+Semua gerak ada di `src/assets/js/gerak.js` dan `src/assets/css/gerak.css`. Aturannya: hanya `transform`, `opacity`, dan `clip-path` (halaman tidak bergeser), tiap bagian bergerak satu kali (kecuali lembar berputar di halaman depan, yang punya tombol jeda), dan semuanya diam bagi pembaca yang meminta gerak dikurangi. Angka dengan `data-naik` menghitung naik sampai angka yang tertulis di halaman.
 
 ## Light and shading
 

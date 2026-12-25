@@ -197,7 +197,7 @@
         for (var i = list.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = list[i]; list[i] = list[j]; list[j] = t; }
         list = list.slice(0, Number(form.n.value));
         if (form.o.value === 'mudah') list.sort(function (a, b) { return a.g - b.g || String(a.l).localeCompare(String(b.l)); });
-        if (!list.length) { result.hidden = false; title.textContent = 'Tidak ada soal yang cocok. Longgarkan pilihannya.'; itemsEl.innerHTML = ''; return; }
+        if (!list.length) { result.hidden = false; title.textContent = 'Belum ada soal yang cocok. Coba longgarkan pilihannya.'; itemsEl.innerHTML = ''; return; }
         draw(list, titleFor());
         result.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });

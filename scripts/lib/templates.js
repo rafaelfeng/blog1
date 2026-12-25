@@ -122,7 +122,7 @@ function bookListPage({ site, books, beli = false }) {
     site, rel: '', title: judul, nav: 'buku', bodyClass: 'tool-page',
     body: `<nav class="crumbs"><a href="index.html">Beranda</a> › ${beli ? '<a href="buku.html">Buku</a> › ' : ''}${judul}</nav>
     <h1>${judul}</h1>
-    ${books.length ? `<p class="tool-lead">${beli ? 'Pilih buku yang ingin kamu miliki. Setiap buku dibayar sekali dan terbuka seumur hidup di akunmu.' : 'Setiap buku punya materi, contoh soal, dan latihan yang bisa dikerjakan di situs ini.'}</p>
+    ${books.length ? `<p class="tool-lead">${beli ? 'Pilih bukumu. Bayar sekali saja, dan bukunya terbuka seumur hidup di akunmu.' : 'Baca materinya, pelajari contohnya, lalu kerjakan latihannya langsung di sini.'}</p>
     <ul class="rb-daftar">${kartu}</ul>` : '<p>Belum ada buku.</p>'}`,
   });
 }
@@ -155,7 +155,7 @@ function bookFeaturePage({ site, book }) {
   const features = [
     ['§', 'Materi lengkap', `Teori, ${fmt(totalTeorema)} teorema dan definisi, serta ${fmt(totalContoh)} contoh soal dengan penyelesaian, langsung dari buku.`],
     ['★', 'Latihan bertingkat', `${fmt(totalSoal)} soal dari OSK, OSP, OSN dan kompetisi internasional, ditandai Dasar, Menengah, dan Lanjut.`],
-    ['?', 'Petunjuk bertahap', 'Petunjuk dibuka satu per satu, dari dorongan kecil sampai langkah kunci, sehingga siswa tetap berpikir sendiri.'],
+    ['?', 'Petunjuk bertahap', 'Petunjuknya dibuka satu per satu, mulai dari sentilan kecil. Jadi kamu tetap berpikir sendiri.'],
     ['✓', 'Solusi untuk guru', 'Jawaban dan penyelesaian lengkap hanya terbuka bagi akun Kelas 1 (guru), terenkripsi di situs.'],
     ['↧', 'Cetak dan PDF', 'Lembar latihan per bab dicetak dengan tata letak buku, bertanda air dan bernomor unik.'],
     ['⏱', 'Simulasi dan cek jawaban', `Paket soal acak dan simulasi berwaktu. ${fmt(chapters.reduce((s, c) => s + c.problems.filter((p) => p.answerHash).length, 0))} soal isian bisa diperiksa jawabannya langsung.`],
@@ -169,7 +169,7 @@ function bookFeaturePage({ site, book }) {
           <h1>${e(cover.title)}</h1>
           <p class="fp-subtitle">${e(cover.subtitle)}</p>
           <p class="fp-byline"><strong>${e(author)}</strong><span>${e(cover.series || '')}</span><span>${e(cover.year || '')}</span></p>
-          <p class="fp-lead">Materi per bab, contoh soal, ${fmt(totalSoal)} latihan bertingkat dengan petunjuk, dan solusi untuk guru. Semua dalam satu tempat.</p>
+          <p class="fp-lead">Satu buku untuk menemani persiapan OSN-mu: materi per bab, contoh soal, dan ${fmt(totalSoal)} latihan berpetunjuk. Untuk guru, solusinya juga ada.</p>
           <div class="fp-cta">
             <a class="btn fp-btn-primary" href="${book.slug}/index.html">Mulai latihan</a>
             ${first.materiHtml ? `<a class="btn fp-btn-light" href="${book.slug}/${first.slug}/materi.html">Baca Bab 1</a>` : ''}
@@ -202,7 +202,7 @@ function bookFeaturePage({ site, book }) {
 
   <section class="fp-band">
     <div class="container fp-section">
-      <div class="fp-section-head"><h2>Dirancang untuk berlatih</h2><p>Satu sumber untuk siswa yang belajar mandiri dan guru yang membina tim.</p></div>
+      <div class="fp-section-head"><h2>Dirancang untuk berlatih</h2><p>Untuk siswa yang belajar sendiri, dan untuk guru yang membina tim.</p></div>
       <div class="fp-features">${features}</div>
     </div>
   </section>
@@ -217,7 +217,7 @@ function bookFeaturePage({ site, book }) {
     <ol class="fp-steps">
       <li><span>1</span><div><h3>Baca materinya</h3><p>Pelajari teori dan contoh di tab Materi setiap bab.</p></div></li>
       <li><span>2</span><div><h3>Kerjakan latihannya</h3><p>Mulai dari ${stars(1)} lalu naik ke ${stars(3)}. Tandai soal yang sudah selesai.</p></div></li>
-      <li><span>3</span><div><h3>Buka petunjuk bila buntu</h3><p>Satu petunjuk dulu, coba lagi, baru buka berikutnya.</p></div></li>
+      <li><span>3</span><div><h3>Buka petunjuk bila buntu</h3><p>Satu petunjuk dulu, coba lagi. Kalau masih buntu, baru buka yang berikutnya.</p></div></li>
     </ol>
   </section>
 
@@ -510,8 +510,8 @@ function loginPage({ site }) {
     skrip: ['tujuan.js'],
     body: tujuanTag(site) + denganSisi(site, `<section class="login-card">
       <h1>Masuk</h1>
-      <p>${site.server ? 'Dengan akun gratis kamu bisa membuka seluruh bank soal, melihat solusinya, dan ikut kontes.' : jual ? 'Untuk pemilik buku (Kelas 1 dan Kelas 2) dan guru. Setelah masuk, isi buku sesuai kelasmu langsung terbuka.' : 'Jawaban dan penyelesaian terbuka setelah kamu masuk dengan akun guru.'}</p>
-      ${site.server ? '<p class="login-sudah" data-habis role="status" hidden>Sesimu berakhir. Masuk lagi untuk melanjutkan.</p>\n      ' : ''}${site.server && site.kursus ? '<p class="login-sudah" data-untuk-kelas hidden>Halaman kelas hanya terbuka untuk anggota. Masuk dulu, atau <a href="daftar.html" data-bawa-next>daftar gratis</a>.</p>\n      ' : ''}<div class="login-sudah" data-login-sudah hidden>
+      <p>${site.server ? 'Belum punya? Akunnya gratis, dan seluruh arsip soal, solusi, serta kontesnya langsung terbuka.' : jual ? 'Untuk pemilik buku (Kelas 1 dan Kelas 2) dan guru. Setelah masuk, isi buku sesuai kelasmu langsung terbuka.' : 'Jawaban dan penyelesaian terbuka setelah kamu masuk dengan akun guru.'}</p>
+      ${site.server ? '<p class="login-sudah" data-habis role="status" hidden>Sesimu sudah berakhir. Masuk lagi untuk melanjutkan, ya.</p>\n      ' : ''}${site.server && site.kursus ? '<p class="login-sudah" data-untuk-kelas hidden>Halaman kelas hanya terbuka untuk anggota. Masuk dulu, atau <a href="daftar.html" data-bawa-next>daftar gratis</a>.</p>\n      ' : ''}<div class="login-sudah" data-login-sudah hidden>
         <p>Kamu sudah masuk sebagai <strong data-login-siapa></strong>.</p>
         <p class="akun-actions"><a class="btn" href="akun.html" data-login-buka>Buka akun</a><button type="button" class="btn btn-ghost" data-logout>Keluar</button></p>
         <p class="muted">Atau masuk dengan akun lain di bawah.</p>
@@ -594,7 +594,7 @@ function buyPage({ site, book }) {
         <li><strong>${fmt(totalSoal)}</strong> soal latihan</li>
         <li><strong>${fmt(withHints)}</strong> dengan petunjuk</li>
       </ul>
-      <p class="tool-lead">Karya ${e(site.author || '')}. Soal dari OSK, OSP, OSN, dan kompetisi internasional, dibaca langsung di situs ini dengan fitur latihannya, dan diunduh sebagai PDF dengan namamu. Termasuk semua pembaruan buku.</p>
+      <p class="tool-lead">Karya ${e(site.author || '')}. Isinya soal dari OSK, OSP, OSN, dan kompetisi internasional. Baca dan kerjakan langsung di sini, atau unduh PDF bertanda namamu. Kalau bukunya diperbarui, kamu ikut dapat.</p>
       <p class="beli-hero-cta"><a class="btn" href="#pilih">Pilih kelas</a>${free.length ? ` <span>Coba dulu gratis: ${free.map((c) => `<a href="${book.slug}/${c.slug}/${c.materiHtml ? 'materi' : 'index'}.html">Bab ${c.number} ${e(c.title)}</a>`).join(', ')}</span>` : ''}</p>
     </div>
   </section>

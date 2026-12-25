@@ -39,7 +39,7 @@ const PILIHAN = {
 // the groups of the form: [id, title, what it is for]. lamaran-isi.js shows the answers in the same groups
 const BAGIAN = [
   ['tujuan', 'Kelas dan alasanmu', 'Apa yang ingin kamu ajarkan, dan mengapa di sini.'],
-  ['latar', 'Latar dan pengalaman', 'Belum pernah mengajar tidak masalah. Ceritakan apa adanya.'],
+  ['latar', 'Latar dan pengalaman', 'Belum pernah mengajar? Tidak masalah, ceritakan apa adanya.'],
   ['bekal', 'Yang kamu bawa', 'Materi, cara mengajar, dan alat yang sudah kamu punya.'],
   ['waktu', 'Waktu dan kontak', 'Supaya kami bisa mencocokkan jadwal dan menghubungimu.'],
   ['kenalan', 'Perkenalan untuk murid', 'Satu-satunya bagian yang dibaca murid, di halaman kelas.'],
@@ -87,7 +87,7 @@ function lamaranPage({ site }) {
     body: `<p class="lm-muat container" role="status">Memuat lamaranmu…</p>
     <section class="lm-buka lm-umum"><div class="container">
       <div><h1>Ajari calon juara olimpiade berikutnya</h1>
-        <p class="lm-lead">Bawa caramu memecahkan soal ke kelas kecil yang serius belajar. Jadwal, kuis, nilai, dan rekap honor sudah kami siapkan di satu ruang kerja.</p>
+        <p class="lm-lead">Kamu pernah dibuat jatuh cinta oleh satu soal. Sekarang giliranmu menularkannya. Urusan jadwal, kuis, nilai, dan rekap honor sudah kami siapkan.</p>
         <p class="akun-actions"><a class="btn" href="#lamaran">Mulai melamar</a><a class="btn btn-ghost" href="#alur">Lihat alurnya</a></p></div>
       <svg class="lm-busur" viewBox="0 0 420 250" aria-hidden="true"><defs><linearGradient id="lm-k" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFE48A"/><stop offset="1" stop-color="#F5B400"/></linearGradient></defs>
         <path class="b" d="M20 230A190 190 0 0 1 400 230"/><path class="g" d="${Array.from({ length: 37 }, (_, i) => { const t = i * 5 * Math.PI / 180, r = i % 6 ? 178 : 166; return `M${(210 + 190 * Math.cos(t)).toFixed(1)} ${(230 - 190 * Math.sin(t)).toFixed(1)}L${(210 + r * Math.cos(t)).toFixed(1)} ${(230 - r * Math.sin(t)).toFixed(1)}`; }).join('')}"/>

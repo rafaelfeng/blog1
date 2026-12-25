@@ -62,7 +62,7 @@ function ajakKelas(site, rel, judul, isi) {
 // On the pages about the classes: the premium feature that comes with every class (docs/langkah.md).
 function termasukLangkah(site, rel) {
   if (!site.rencana || !site.langkah.untuk.includes('kelas')) return '';
-  return `<aside class="kelas-ajak" aria-label="${e(site.langkah.nama)}"><p><strong>Termasuk ${e(site.langkah.nama)}</strong>Selama kelasmu berjalan, semua 12 minggu latihan terpandu terbuka: soal lomba yang dipecah menjadi langkah kecil, dan setiap langkah ada alasannya.</p><p><a class="btn btn-ghost" href="${rel}rencana/index.html">${site.langkah.gratis ? 'Coba minggu pertama' : 'Lihat isinya'}</a></p></aside>`;
+  return `<aside class="kelas-ajak" aria-label="${e(site.langkah.nama)}"><p><strong>Termasuk ${e(site.langkah.nama)}</strong>Selama kelasmu berjalan, kamu bisa membuka semua 12 minggu latihan terpandu. Soal lombanya dipecah jadi langkah kecil, jadi kamu paham kenapa, bukan cuma bagaimana.</p><p><a class="btn btn-ghost" href="${rel}rencana/index.html">${site.langkah.gratis ? 'Coba minggu pertama' : 'Lihat isinya'}</a></p></aside>`;
 }
 
 function header(site, rel, book, nav = '') {
@@ -73,13 +73,13 @@ function header(site, rel, book, nav = '') {
   const menu = (id, text, inner, kelas = '') => `<details class="nav-menu${kelas ? ` ${kelas}` : ''}" name="nav"><summary class="nav-top"${nav === id ? ' aria-current="true"' : ''}>${text}${PANAH}</summary><div class="nav-panel">${inner}</div></details>`;
 
   const koleksi = site.hasBank ? menu('koleksi', 'Koleksi soal', `
-        <div>${link('koleksi/index.html', 'Semua kontes', 'Menurut kompetisi, jenjang, dan tahun')}${(site.koleksi || []).map((g) => link(`koleksi/index.html#${encodeURIComponent(g.id)}`, g.nama)).join('')}</div>
-        <div>${link('bank/index.html', 'Cari soal', 'Menurut topik dan tingkat kesulitan')}${['SD', 'SMP', 'SMA'].map((j) => link(`koleksi/index.html?jenjang=${j}`, `Jenjang ${j}`)).join('')}</div>`) : '';
+        <div>${link('koleksi/index.html', 'Semua kontes', 'Pilih kompetisi, jenjang, atau tahunnya')}${(site.koleksi || []).map((g) => link(`koleksi/index.html#${encodeURIComponent(g.id)}`, g.nama)).join('')}</div>
+        <div>${link('bank/index.html', 'Cari soal', 'Pilih topik dan tingkat kesulitannya')}${['SD', 'SMP', 'SMA'].map((j) => link(`koleksi/index.html?jenjang=${j}`, `Jenjang ${j}`)).join('')}</div>`) : '';
   const isiLatihan = [
     site.harian && link('soal-harian/index.html', 'Soal harian', 'Satu soal baru setiap pukul 09.00 WIB'),
-    site.rencana && link('rencana/index.html', site.langkah.nama, 'Soal lomba dengan langkah dan alasannya'),
-    site.hasBank && link('simulasi/index.html', 'Simulasi ujian', 'Naskah asli dengan jam dan hasilnya'),
-    site.hasBank && link('bank/latihan/index.html', 'Buat latihan', 'Paket soal menurut topik dan tingkat'),
+    site.rencana && link('rencana/index.html', site.langkah.nama, 'Soal lomba, dipecah jadi langkah kecil'),
+    site.hasBank && link('simulasi/index.html', 'Simulasi ujian', 'Naskah asli, waktu sungguhan'),
+    site.hasBank && link('bank/latihan/index.html', 'Buat latihan', 'Racik paket soalmu sendiri'),
     site.rencana && link('simpanan.html', 'Soal tersimpan', 'Soal dan catatan pribadimu', 'u-masuk'),
   ].filter(Boolean);
   const latihan = isiLatihan.length ? menu('latihan', 'Latihan', `<div>${isiLatihan.join('')}</div>`) : '';
@@ -90,7 +90,7 @@ function header(site, rel, book, nav = '') {
 
   // the classes come first: one link for visitors, a menu for members
   const kursus = !site.kursus ? '' : !site.server ? top(urlKelas(site), 'kursus', 'Kelas', 'nav-utama') : top(urlKelas(site), 'kursus', 'Kelas', 'nav-utama u-tamu') + menu('kursus', 'Kelas', `
-        <div>${link('kursus/index.html', 'Daftar kelas', 'Kelas yang dibuka dan biayanya')}${link('kursus/saya.html', 'Kelasku', 'Jadwal, tugas, dan materi kelasmu')}${link('kursus/keluarga.html', 'Untuk orang tua', 'Jadwal, nilai, dan tagihan anakmu')}${link('kursus/bantuan.html', 'Bantuan kelas', 'Tanya, lapor, atau minta kelas privat')}</div>`, 'nav-utama u-masuk');
+        <div>${link('kursus/index.html', 'Daftar kelas', 'Lihat yang sedang dibuka dan biayanya')}${link('kursus/saya.html', 'Kelasku', 'Jadwal, tugas, dan materi kelasmu')}${link('kursus/keluarga.html', 'Untuk orang tua', 'Jadwal, nilai, dan tagihan anakmu')}${link('kursus/bantuan.html', 'Bantuan kelas', 'Bertanya, melapor, atau minta kelas privat')}</div>`, 'nav-utama u-masuk');
 
   const akun = `<details class="nav-menu akun-menu u-masuk" name="nav"><summary class="akun-tombol" aria-label="Menu akun"><span class="akun-bulat" data-akun-inisial aria-hidden="true"></span><span class="akun-siapa"><span data-akun-label>Akun</span><small data-akun-level></small></span>${PANAH}</summary><div class="nav-panel"><div>
         <p class="akun-kartu"><strong data-akun-nama></strong><span data-akun-email></span></p>
@@ -136,8 +136,8 @@ function footer(site, { depan = false } = {}) {
   const ajak = (kelas, judul, isi, tombol) => `<div class="kaki-ajak ${kelas}"><p><strong>${judul}</strong>${isi}</p><p>${tombol}</p></div>`;
   const b = (href, text, kelas = 'btn') => `<a class="${kelas}" href="{{ROOT}}${href}">${text}</a>`;
   return `<footer class="footer"><div class="container">
-    ${site.server && site.kursus ? ajak('u-tamu', 'Belajar bersama pengajar', 'Buat akun gratis untuk melihat kelas, jadwal, dan biayanya. Bank soal dan solusinya ikut terbuka.', b('daftar.html', 'Daftar gratis') + b(urlKelas(site), 'Lihat isi kelasnya', 'btn btn-ghost')) : site.server && site.hasBank ? ajak('u-tamu', 'Buka semua soal, gratis', 'Dengan akun, waktu melihat soal tidak dibatasi, solusinya terbuka, dan kemajuanmu tersimpan.', b('daftar.html', 'Daftar gratis') + b('login.html', 'Sudah punya akun', 'btn btn-ghost')) : ''}
-    ${site.rencana ? ajak('u-masuk u-tanpa-alat', '<span data-akun-label></span>, lanjutkan latihanmu', 'Dasbor menunjukkan topik yang perlu diulang dan soal berikutnya untukmu.', b('belajar.html', 'Buka dasbor') + (site.server && site.kursus ? b('kursus/index.html', 'Lihat kelas', 'btn btn-ghost u-bukan-murid') + b('kursus/saya.html', 'Buka kelasku', 'btn btn-ghost u-murid') : b('simpanan.html', 'Soal tersimpan', 'btn btn-ghost'))) : ''}
+    ${site.server && site.kursus ? ajak('u-tamu', 'Belajar bersama pengajar', 'Buat akun gratis, lalu lihat kelas mana yang pas untukmu. Seluruh arsip soal dan solusinya ikut terbuka.', b('daftar.html', 'Daftar gratis') + b(urlKelas(site), 'Lihat isi kelasnya', 'btn btn-ghost')) : site.server && site.hasBank ? ajak('u-tamu', 'Buka semua soal, gratis', 'Dengan akun, kamu bisa melihat soal sepuasnya, membuka solusinya, dan menyimpan kemajuanmu.', b('daftar.html', 'Daftar gratis') + b('login.html', 'Sudah punya akun', 'btn btn-ghost')) : ''}
+    ${site.rencana ? ajak('u-masuk u-tanpa-alat', '<span data-akun-label></span>, lanjutkan latihanmu', 'Bingung mulai dari mana? Dasbormu sudah menyiapkan soal berikutnya.', b('belajar.html', 'Buka dasbor') + (site.server && site.kursus ? b('kursus/index.html', 'Lihat kelas', 'btn btn-ghost u-bukan-murid') + b('kursus/saya.html', 'Buka kelasku', 'btn btn-ghost u-murid') : b('simpanan.html', 'Soal tersimpan', 'btn btn-ghost'))) : ''}
     <div class="footer-atas"><div>${brand(site, '{{ROOT}}')}${site.klaim ? `<p class="footer-klaim">${e(klaim(site))}</p>` : ''}${site.tagline ? `<p class="footer-slogan">${e(site.tagline)}</p>` : ''}</div>
     <nav class="footer-cols" aria-label="Peta situs">
       ${col('Kelas', !site.kursus ? [] : !site.server ? [link(urlKelas(site), 'Daftar kelas')] : [link(urlKelas(site), 'Kelas olimpiade', 'u-tamu'), link(`${urlKelas(site)}#cara`, 'Cara ikut', 'u-tamu'), link(`${urlKelas(site)}#tanya`, 'Tanya jawab', 'u-tamu'), link('kursus/index.html', 'Daftar kelas', 'u-masuk'), link('kursus/saya.html', 'Kelasku', 'u-masuk'), link('kursus/keluarga.html', 'Untuk orang tua', 'u-masuk'), link('kursus/bantuan.html', 'Bantuan kelas', 'u-masuk'), depan && link('jadi-pengajar.html', 'Jadi pengajar', 'u-tamu')])}

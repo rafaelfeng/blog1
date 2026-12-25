@@ -11,7 +11,7 @@ const forumPage = ({ site, rel = '../' }) => layout({
 <div class="fr" data-forum hidden></div>
 <section class="fr-tamu" data-fr-tamu>
   <h1>Diskusi</h1>
-  <p>Bahas soal, bagikan cara lain, dan bertanya kepada sesama peserta. Diskusi terbuka untuk anggota, dan akunnya gratis.</p>
+  <p>Punya cara yang lebih cantik? Atau malah buntu? Ceritakan di sini. Yang bisa ikut hanya anggota, tapi akunnya gratis.</p>
   <p class="akun-actions"><a class="btn" href="${rel}daftar.html" data-login-return>Daftar gratis</a> <a class="btn btn-ghost" href="${rel}login.html" data-login-return>Masuk</a></p>
 </section>
 <script>try { if (JSON.parse(localStorage.getItem('pb.akun') || 'null')) document.querySelector('[data-fr-tamu]').hidden = true; } catch (e) {}</script>

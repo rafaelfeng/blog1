@@ -34,7 +34,7 @@ function daftarPage({ site }) {
     site, rel: '', title: 'Daftar', bodyClass: 'login-page', skrip: ['tujuan.js'],
     body: tujuanTag(site) + denganSisi(site, `<section class="login-card ag-lebar">
       <h1>Daftar gratis</h1>
-      <p>Akun gratis membuka seluruh bank soal, solusinya, dan kontes. <span data-pakai-email hidden>Setelah mendaftar, kami kirim email untuk mengaktifkan akunmu.</span> Sudah punya akun? <a href="login.html" data-bawa-next>Masuk</a></p>
+      <p>Dengan akun gratis, seluruh arsip soal, solusinya, dan kontesnya terbuka untukmu. <span data-pakai-email hidden>Setelah ini kami kirim email untuk mengaktifkan akunmu.</span> Sudah punya akun? <a href="login.html" data-bawa-next>Masuk</a></p>
       <form data-daftar method="post">
         ${isianData}
         <div class="ag-dua">
@@ -129,7 +129,7 @@ function mulaiPage({ site }) {
       <p class="muted" data-mulai-muat role="status">Menyiapkan halamanmu…</p>
       <div data-mulai-isi hidden>
         <h1>Selamat datang, <span data-mulai-nama></span></h1>
-        <p class="bk-lead">Akunmu aktif. Mau mulai dari mana?</p>
+        <p class="bk-lead">Senang kamu di sini. Mau mulai dari mana?</p>
         ${site.kursus ? `<section class="ml-ortu" data-untuk="ortu" hidden><div><h2>Hubungkan akun anakmu</h2>
           <p>Jadwal, kehadiran, nilai, dan tagihan kelasnya muncul di akunmu. Kamu perlu kode dari akun anakmu.</p></div><p><a class="btn" href="kursus/keluarga.html">Masukkan kode</a></p></section>` : ''}
         <ul class="ak-jalan">${pilihan.map(([u, h, j, k]) => `<li data-untuk="${u}" hidden><a href="${h}"><strong>${j}</strong>${k}</a></li>`).join('')}</ul>
@@ -265,7 +265,7 @@ function sertifikatPage({ site }) {
     body: `<link rel="stylesheet" href="assets/css/kontes.css"><link rel="stylesheet" href="assets/css/kelola-kontes.css">
     <nav class="crumbs"><a href="index.html">Beranda</a> › <a href="kontes/index.html">Kontes</a> › Sertifikat</nav>
     <h1>Periksa sertifikat</h1>
-    <p class="muted">Setiap sertifikat kontes punya kode. Tulis kodenya di sini untuk melihat apakah sertifikat itu asli.</p>
+    <p class="muted">Ragu sebuah sertifikat itu asli? Tulis kodenya di sini, nanti kami cocokkan.</p>
     <form class="ka-kode" data-kode-sertifikat><label class="kk-isian"><span>Kode sertifikat</span><input name="kode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" required></label><button class="btn" type="submit">Periksa</button></form>
     <div data-sertifikat data-situs="${e(site.title)}" aria-live="polite"></div>`,
   });

@@ -31,7 +31,7 @@
   var BAWAAN = {
     hilang: ['Halaman tidak ditemukan', '404° adalah satu putaran penuh lebih 44°. Kamu sudah berkeliling, tetapi halaman ini memang tidak ada. Alamatnya mungkin berubah atau salah ketik.'],
     putus: ['Kamu sedang tidak terhubung', 'Halaman ini belum bisa diambil. Periksa koneksi internetmu. Begitu tersambung lagi, halaman ini terbuka sendiri.'],
-    rusak: ['Halaman ini belum bisa dibuka', 'Ada yang tidak berjalan semestinya. Pekerjaan yang sudah tersimpan tidak hilang. Coba lagi sebentar lagi.'],
+    rusak: ['Halaman ini belum bisa dibuka', 'Maaf, ada yang macet di pihak kami. Pekerjaan yang sudah tersimpan tidak hilang. Coba lagi sebentar lagi, ya.'],
     waktu: ['Waktu melihat tanpa akun sudah habis', ''],
     kunci: ['Halaman ini bukan untuk akunmu', ''],
   };

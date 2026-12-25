@@ -15,7 +15,7 @@
   }
 
   var SARING = [['semua', 'Semua'], ['belum', 'Belum dibaca'], ['soal', 'Soal bank'], ['umum', 'Umum'], ['simpan', 'Tersimpan'], ['saya', 'Topikku']];
-  var KOSONG = { semua: 'Belum ada topik. Mulai yang pertama.', belum: 'Semua sudah kamu baca.', soal: 'Belum ada diskusi soal. Buka satu soal bank, lalu tulis di bawahnya.', umum: 'Belum ada topik umum. Mulai yang pertama.', simpan: 'Belum ada topik atau tulisan yang kamu simpan.', saya: 'Kamu belum menulis di topik mana pun.' };
+  var KOSONG = { semua: 'Belum ada topik. Mulai yang pertama.', belum: 'Semua sudah kamu baca.', soal: 'Belum ada diskusi soal. Buka satu soal, lalu mulai obrolannya di bawahnya.', umum: 'Belum ada topik umum. Mulai yang pertama.', simpan: 'Belum ada topik atau tulisan yang kamu simpan.', saya: 'Kamu belum menulis di topik mana pun.' };
   var st, daftar = [], lagi = false, minta = 0, utas = null, buka = 0, pengelola = false, awal = document.title, terakhir = 0;
   function baca() {
     var p = new URLSearchParams(location.search), s = p.get('s');
@@ -177,7 +177,7 @@
       urus.length ? el('div', [el('span', d.pengelola ? 'Kelola topik' : 'Topikmu', { 'class': 'muted' })].concat(urus, kabarAtas), { 'class': 'fr-urus' }) : kabarAtas);
     }
     utas = D.utas(isi, {
-      kode: kode, kosong: 'Belum ada tulisan tentang soal ini. Mulai dengan pertanyaan atau cara lain.',
+      kode: kode, kosong: 'Belum ada yang menulis di sini. Jadilah yang pertama, dengan pertanyaan atau cara lain.',
       link: function (n) { return alamat({}, '#komentar-' + n); }, setelah: function (d) { if (ini === buka) gambarKepala(d); },
     });
     isi.hidden = true;

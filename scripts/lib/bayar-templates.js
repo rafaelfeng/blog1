@@ -16,7 +16,7 @@ function bayarPage({ site }) {
     body: `${CSS('', ['kontes', 'kelola-kontes', 'kursus', 'bayar'])}
     <nav class="crumbs"><a href="index.html">Beranda</a> › <a href="akun.html">Akun</a> › Pembayaran</nav>
     <h1>Pembayaran</h1>
-    <p class="muted">Transfer, lalu unggah buktinya di sini. Pengelola mencocokkannya dengan rekening, biasanya dalam 1×24 jam.</p>
+    <p class="muted">Sudah transfer? Unggah buktinya di sini. Kami cocokkan dengan rekening, biasanya dalam 1×24 jam.</p>
     <div data-bayar-halaman><p class="ka-muat" role="status">Memuat…</p></div>
     <script type="application/json" data-bayar>${JSON.stringify(isi).replace(/</g, '\\u003c')}</script>`,
   });

@@ -33,7 +33,7 @@
   }
   var PESAN = {
     net: 'Server tidak terjangkau. Periksa koneksi lalu coba lagi.', ramai: 'Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.',
-    habis: 'Sesimu berakhir. Masuk lagi untuk melanjutkan.', masuk: 'Sesimu berakhir. Masuk lagi untuk melanjutkan.',
+    habis: 'Sesimu sudah berakhir. Masuk lagi untuk melanjutkan, ya.', masuk: 'Sesimu sudah berakhir. Masuk lagi untuk melanjutkan, ya.',
     diblokir: 'Akunmu sedang tidak bisa menulis di diskusi.', 'terlalu sering': 'Kamu sudah menulis cukup banyak. Istirahat sebentar, lalu coba lagi.',
     'topik terlalu sering': 'Kamu sudah membuat beberapa topik hari ini. Coba lagi besok.', dikunci: 'Topik ini dikunci, jadi tidak bisa dibalas lagi.', judul: 'Judul topik paling sedikit 5 huruf.',
     'terlalu banyak': 'Simpananmu sudah penuh. Lepas beberapa dulu.', sama: 'Tulisan yang sama sudah terkirim.', isi: 'Tulisannya masih terlalu pendek.', 'tidak ada': 'Topik atau tulisan ini sudah tidak ada.',

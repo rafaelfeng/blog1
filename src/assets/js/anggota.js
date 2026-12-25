@@ -47,7 +47,7 @@
     function tutup() {
       clearInterval(timer);
       pita.remove();
-      window.PBGalat.layar({ jenis: 'waktu', isi: 'Daftar gratis untuk membuka seluruh bank soal tanpa batas waktu, melihat solusinya, dan ikut kontes. Tanpa akun, kamu bisa melihat soal lagi besok.',
+      window.PBGalat.layar({ jenis: 'waktu', isi: 'Lagi asyik, ya? Buat akun gratis supaya bisa lanjut tanpa batas waktu, melihat solusinya, dan ikut kontes. Tanpa akun, kamu bisa kembali lagi besok.',
         aksi: [{ teks: 'Daftar gratis', ke: ROOT + 'daftar.html?next=' + sekarangJalur() }, { teks: 'Masuk', ke: ROOT + 'login.html?next=' + sekarangJalur() }] });
     }
     function tampil(n) {
@@ -220,7 +220,7 @@
     var awal = new URLSearchParams(location.search).get('kelas');
     radio.forEach(function (r) { r.checked = r.value === awal; r.addEventListener('change', function () { hasil.hidden = true; tampil(); }); });
     if (!akun) {
-      kotak.replaceChildren(el('p', 'Keanggotaan buku menempel pada akunmu. Daftar dulu (gratis), lalu kamu kembali ke halaman ini.'),
+      kotak.replaceChildren(el('p', 'Bukunya menempel pada akunmu. Jadi daftar dulu, gratis, nanti kamu kembali ke halaman ini.'),
         el('p', [el('a', 'Daftar gratis', { 'class': 'btn', href: 'daftar.html?next=' + sekarangJalur() }), el('a', 'Masuk', { 'class': 'btn btn-ghost', href: 'login.html?next=' + sekarangJalur() })], { 'class': 'akun-actions' }));
     } else if (!akun.server) {
       kotak.replaceChildren(el('p', 'Kamu masuk dengan akun lama (' + (akun.nama || akun.u) + '). Untuk membeli buku ini atau naik kelas, hubungi kami lewat WhatsApp.'));

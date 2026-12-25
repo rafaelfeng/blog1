@@ -61,10 +61,11 @@
     ]);
   }
   function detik() {
-    var x = $('[data-sampai]'), sisa = x && Number(x.getAttribute('data-sampai')) - kini(), hari = Math.floor(sisa / 86400000);
+    var x = $('[data-sampai]'), sisa = x && Number(x.getAttribute('data-sampai')) - kini(), hari;
     if (!x) return;
     if (sisa <= 0) { gambar(); return; }
-    x.textContent = (hari > 0 ? hari + ' hari ' : '') + Lib.jam(hari > 0 ? sisa % 86400000 : sisa);
+    sisa = Math.ceil(sisa / 1000) * 1000; hari = Math.floor(sisa / 86400000);
+    x.textContent = hari > 0 ? hari + ' hari ' + Math.floor(sisa % 86400000 / 3600000) + ' jam' : Lib.jam(sisa);
   }
 
   // ---------------------------------------------------------------- lists
@@ -92,11 +93,11 @@
     if (LALU) {
       var sisa = lalu.length - terlihat, lagi = null;
       if (sisa > 0) { lagi = el('button', 'btn btn-ghost', 'Tampilkan ' + Math.min(20, sisa) + ' lagi'); lagi.type = 'button'; lagi.addEventListener('click', function () { terlihat += 20; gambar(); }); }
-      tempat.replaceChildren(lalu.length ? el('ol', 'kt-baris-daftar', lalu.slice(0, terlihat).map(baris)) : menunggu ? '' : pilih.cari || pilih.tahun || pilih.jenjang ? hampa('Tidak ada kontes yang cocok.', 'Ubah pencarian atau saringannya.') : hampa('Belum ada kontes yang selesai.', 'Setelah sebuah kontes ditutup, soal dan hasilnya muncul di sini.'), lagi ? el('p', 'kt-lagi', lagi) : '');
+      tempat.replaceChildren(lalu.length ? el('ol', 'kt-baris-daftar', lalu.slice(0, terlihat).map(baris)) : menunggu ? '' : pilih.cari || pilih.tahun || pilih.jenjang ? hampa('Tidak ada kontes yang cocok.', 'Coba kata lain, atau longgarkan saringannya.') : hampa('Belum ada kontes yang selesai.', 'Begitu sebuah kontes ditutup, soal dan hasilnya muncul di sini.'), lagi ? el('p', 'kt-lagi', lagi) : '');
       return;
     }
     var u = pilihUtama(x), jalan = ber('jalan').filter(function (k) { return k !== u; }).sort(function (a, b) { return a.selesai - b.selesai; }), nanti = ber('nanti').filter(function (k) { return k !== u; }).sort(function (a, b) { return a.mulai - b.mulai; });
-    $('[data-utama]').replaceChildren(u ? utama(u) : menunggu ? '' : hampa('Belum ada jadwal kontes baru.', 'Sambil menunggu, kerjakan soal kontes sebelumnya sebagai latihan.'));
+    $('[data-utama]').replaceChildren(u ? utama(u) : menunggu ? '' : hampa('Kontes berikutnya sedang kami siapkan.', 'Sambil menunggu, coba kerjakan soal dari kontes sebelumnya.'));
     tempat.replaceChildren.apply(tempat, [
       grup('Sedang berlangsung', jalan.filter(function (k) { return !latihan(k); })), grup('Akan datang', nanti),
       grup('Latihan dengan batas waktu', jalan.filter(latihan)), grup('Baru selesai', lalu.slice(0, 3), tautan('Lihat semua kontes sebelumnya', 'lalu.html')),
