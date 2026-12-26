@@ -100,6 +100,8 @@ those are. A running simulation is kept in the browser; results go to the accoun
 `alat-ujian.js` (`PBUjian`) holds the exam tools; quizzes of a class and the contest room use the same ones,
 but quizzes have no scratch paper (`coretan: false`).
 
+The box "Pengawasan" of a quiz (leaving the page, copying, another order, one device) is explained in docs/jaga-ujian.md.
+
 ## Promoting a class
 
 In *Kelas* → *Ubah kelas* → *Tampilan dan promosi*, for each class:

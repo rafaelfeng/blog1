@@ -5,7 +5,7 @@
   'use strict';
   var K = window.Kursus, akar = document.querySelector('[data-susun]');
   if (!K || !akar || !K.wajibMasuk()) return;
-  var A = K.A, el = A.el, kode = K.param('k'), nomor = Number(K.param('t')) || null, t = null, terkunci = false, SIMPAN = 'pb.susun.' + kode + '.' + (nomor || 'baru');
+  var A = K.A, el = A.el, kode = K.param('k'), nomor = Number(K.param('t')) || null, t = null, jagaAsli = '{}', terkunci = false, SIMPAN = 'pb.susun.' + kode + '.' + (nomor || 'baru');
   var G = window.PBGambar; G.penulis = true; G.panaskan();
   var JENIS = [['pilihan', 'Pilihan ganda'], ['ganda', 'Pilihan ganda, beberapa jawaban'], ['bs', 'Benar atau salah'], ['singkat', 'Isian singkat'], ['uraian', 'Uraian, dinilai pengajar']];
   function huruf(i) { return String.fromCharCode(65 + i); }
@@ -152,7 +152,7 @@
     [[judul, 'judul'], [petunjuk, 'petunjuk'], [menit, 'menit', Number], [buka, 'buka', K.dariInput], [tutup, 'tutup', K.dariInput]].forEach(function (x) { x[0].masukan.addEventListener('input', function () { t[x[1]] = x[2] ? x[2](x[0].masukan.value) : x[0].masukan.value; ingat(); }); });
     tampil.masukan.addEventListener('change', function () { t.tampil = tampil.masukan.checked; ingat(); }); nilai.masukan.addEventListener('change', function () { t.nilaiTampil = nilai.masukan.checked; ingat(); });
     var kirim = el('button', 'Simpan', { type: 'submit', 'class': 'btn' });
-    var f = el('form', [el('section', [judul, petunjuk, K.baris(buka, tutup, menit), tampil, nilai], { 'class': 'ks-kotak' }),
+    var f = el('form', [el('section', [judul, petunjuk, K.baris(buka, tutup, menit), tampil, nilai], { 'class': 'ks-kotak' }), el('section', window.PBJagaAtur.formulir({ nilai: t.jaga = t.jaga || {}, ubah: ingat, terkunci: terkunci }), { 'class': 'ks-kotak' }),
       terkunci ? el('p', 'Sudah ada murid yang mengerjakan. Teks, kunci, poin, dan tenggat masih bisa diubah, dan nilai dihitung ulang sendiri. Soal tidak bisa ditambah atau dihapus.', { 'class': 'ka-info' }) : '', daftar,
       terkunci ? '' : el('p', [A.tombol('Tambah soal', function () { var a = t.butir[t.butir.length - 1]; t.butir.push(baru(a && a.jenis)); ingat(); gambar(); A.$('textarea', daftar.lastChild).focus(); }), A.tombol('Impor dari TeX', impor, true, { 'data-impor': '' }), A.tombol('Ambil dari bank soal', dariBank, true)], { 'class': 'akun-actions ks-atas' }),
       el('div', [jumlah, kabar, el('span', [el('a', 'Kembali ke kelas', { 'class': 'btn btn-ghost', href: 'ruang.html?k=' + kode + '#tugas' }), kirim], { 'class': 'akun-actions' })], { 'class': 'ks-bar' })]);
@@ -175,6 +175,13 @@
         else if (tersimpan === JSON.stringify(t)) simpan();
       });
     });
+    // the protection has a function of its own (supabase/jaga-ujian.sql). Without that file nothing
+    // can be protected, and the form says so
+    function simpanJaga() {
+      var isi = JSON.stringify(t.jaga);
+      if (isi === jagaAsli) return;
+      return K.rpc('ujian_atur', { nomor: nomor, p: t.jaga }).then(function () { jagaAsli = isi; }, function (e) { kabar.textContent = 'Tugas tersimpan, tetapi pengawasannya belum.'; A.bilang(e.status === 404 ? 'Pengawasan belum aktif di server. Jalankan supabase/jaga-ujian.sql dulu.' : kabar.textContent + ' ' + A.pesan(e), 'no'); });
+    }
     // tanpa: the pictures are still being made. The quiz is safe already; they follow by themselves
     function simpan(tanpa) {
       var naskah = JSON.stringify(t);
@@ -187,7 +194,7 @@
           tersimpan = naskah; if (JSON.stringify(t) === naskah) lupa();
           if (!nomor) { nomor = n; SIMPAN = 'pb.susun.' + kode + '.' + n; history.replaceState(null, '', '?k=' + kode + '&t=' + n); }
           kabar.textContent = tanpa ? 'Tersimpan. Gambarnya menyusul sendiri, biarkan halaman ini terbuka.' : 'Tersimpan.'; A.bilang(t.tampil ? 'Tugas tersimpan dan terlihat oleh murid.' : 'Tugas tersimpan, masih tersembunyi dari murid.', 'ok');
-          return utuh(p);
+          return Promise.all([utuh(p), simpanJaga()]);
         }).catch(function (e) {
           // a simulation waits for the manager: keep the work, hidden, and ask
           if (e.kode !== 'perlu persetujuan' || !p.tampil) return A.gagal(e);
@@ -195,7 +202,7 @@
           return K.rpc('kursus_tugas_simpan', { kode: kode, p: p }).then(function (n) {
             tersimpan = naskah; if (JSON.stringify(t) === naskah) lupa();
             if (!nomor) { nomor = n; SIMPAN = 'pb.susun.' + kode + '.' + n; history.replaceState(null, '', '?k=' + kode + '&t=' + n); }
-            return K.rpc('kursus_simulasi_usul', { nomor: nomor });
+            return Promise.resolve(simpanJaga()).then(function () { return K.rpc('kursus_simulasi_usul', { nomor: nomor }); });
           }).then(function () { kabar.textContent = 'Tersimpan dan dikirim ke pengelola. Setelah disetujui, tekan Tampilkan di halaman kelas.'; A.bilang('Simulasi tersimpan. Pengelola memeriksanya dulu sebelum murid bisa melihatnya.', 'ok'); }, A.gagal);
         }).then(function () { kirim.disabled = false; });
       });
@@ -214,14 +221,14 @@
   function awal() {
     var draf = null;
     try { draf = JSON.parse(localStorage.getItem(SIMPAN)); } catch (e) {}
-    (nomor ? K.rpc('kursus_tugas_guru', { nomor: nomor }) : K.rpc('kursus_ruang', { kode: kode }).then(function (d) {
+    (nomor ? Promise.all([K.rpc('kursus_tugas_guru', { nomor: nomor }), K.rpc('ujian_info', { jenis: 'kuis', kunci: String(nomor) }).catch(function (e) { if (e.status === 404) return {}; throw e; })]).then(function (r) { r[0].jaga = r[1].jaga || {}; jagaAsli = JSON.stringify(r[0].jaga); return r[0]; }) : K.rpc('kursus_ruang', { kode: kode }).then(function (d) {
       if (d.peran !== 'guru' && d.peran !== 'kelola') throw { kode: 'bukan pengajar' , teks: 'Hanya pengajar kelas ini yang bisa membuat tugas.' };
       namaKelas = d.nama;
       return { judul: '', petunjuk: '', buka: null, tutup: null, menit: K.param('jenis') === 'simulasi' ? 90 : 0, tampil: false, nilaiTampil: true, butir: [baru()], murid: [] };
     })).then(function (d) {
       terkunci = d.murid.some(function (m) { return m.mulai; });
       if (nomor) { kode = d.kursus; namaKelas = d.nama || ''; }
-      t = { judul: d.judul, petunjuk: d.petunjuk, buka: d.buka, tutup: d.tutup, menit: d.menit, tampil: d.tampil, nilaiTampil: d.nilaiTampil, butir: d.butir.map(function (b) { return { jenis: b.jenis, isi: G.buka(b.isi), bank: b.bank, opsi: b.opsi.length ? b.opsi : ['', '', '', ''], poin: b.poin, salah: b.salah, kunci: b.kunci, bahas: G.buka(b.bahas) }; }) };
+      t = { judul: d.judul, petunjuk: d.petunjuk, buka: d.buka, tutup: d.tutup, menit: d.menit, tampil: d.tampil, nilaiTampil: d.nilaiTampil, jaga: d.jaga || {}, butir: d.butir.map(function (b) { return { jenis: b.jenis, isi: G.buka(b.isi), bank: b.bank, opsi: b.opsi.length ? b.opsi : ['', '', '', ''], poin: b.poin, salah: b.salah, kunci: b.kunci, bahas: G.buka(b.bahas) }; }) };
       if (draf && draf.butir && (!terkunci || draf.butir.length === t.butir.length)) {
         var asli = t; t = draf;
         mulai();
