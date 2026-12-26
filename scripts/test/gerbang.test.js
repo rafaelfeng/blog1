@@ -38,18 +38,19 @@ test('a new page whose address begins with kelola gets the gate too', () => {
   assert.deepEqual([...nama].sort(), ['kelola-bayar.html', 'kelola-diskusi.html', 'kelola-kontes.html', 'kelola-kursus.html', 'kelola-sewa.html', 'kelola.html'], 'add the page to the test above');
 });
 
-test('the course area: every page is for accounts only, those of tutors for tutors only', () => {
+test('the course area: every room is for accounts only, those of tutors for tutors only', () => {
   for (const [file, html] of Kursus.halaman({ site })) {
     const mode = Kursus.HALAMAN[file].mode;
     assert.match(html, TUTUP, file);
     assert.match(html, new RegExp(`<body data-khusus="${mode.some((m) => m === 'murid' || m === 'wali') ? 'anggota' : mode.join(' ')}"`), file);
   }
-  // the list of classes and the page of one class too: a visitor sees neither, also when there is no class
+  // only the list of classes and the page of one class are open to visitors
   const T = require('../lib/kursus-templates');
-  for (const html of [T.kursusPage({ site }), T.kelasPage({ site })]) { assert.match(html, TUTUP); assert.match(html, /<body data-khusus="anggota"/); assert.match(html, /PBGerbang\("\.\.\/"\)/); }
-  assert.doesNotMatch(T.kursusPage({ site: { ...site, server: null } }), TUTUP, 'without a server nobody could log in');
-  // and the server gives a visitor nothing (the grants themselves: supabase/uji-kursus.sql)
-  assert.match(fs.readFileSync(path.join(AKAR, 'supabase/kursus.sql'), 'utf8'), /grant execute on function %s to %s', f\.fn, 'authenticated'\)/);
+  for (const html of [T.kursusPage({ site }), T.kelasPage({ site })]) { assert.doesNotMatch(html, TUTUP); assert.doesNotMatch(html, /data-khusus|PBGerbang/); assert.match(html, /class="btn btn-ghost u-tamu" href="\.\.\/login\.html" data-login-return/); }
+  // and the server gives a visitor nothing else (the grants themselves: supabase/uji-kursus.sql)
+  const sql = fs.readFileSync(path.join(AKAR, 'supabase/kursus.sql'), 'utf8');
+  assert.match(sql, /grant execute on function %s to %s', f\.fn, 'authenticated'\)/);
+  assert.deepEqual(sql.match(/^.*to anon'.*$/gm).map((x) => /in \(([^)]*)\)/.exec(x)[1]), ["'kursus_daftar', 'kursus_info'"]);
   assert.doesNotMatch(Sewa.kontesPage(Anggota.kelolaKontesPage({ site, pengelola: false })), TUTUP);
   assert.doesNotMatch(Sewa.kontesPage(Anggota.kelolaKontesPage({ site, pengelola: false })), /konsol/, 'an organizer never sees the menu of the managers');
   assert.doesNotMatch(Anggota.koreksiPage({ site }), TUTUP);

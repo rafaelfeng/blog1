@@ -101,7 +101,7 @@
     segar();
     return x;
   }
-  window.PBBayar = { kirim: kirim, tombol: tombol, foto: foto, lihat: lihat, pilihFoto: pilihFoto, rpc: rpc, belum: belum, rupiah: rupiah, tgl: tgl, kini: kini, STATUS: STATUS };
+  window.PBBayar = { PESAN: PESAN, rekening: rekening, kirim: kirim, tombol: tombol, foto: foto, lihat: lihat, pilihFoto: pilihFoto, rpc: rpc, belum: belum, rupiah: rupiah, tgl: tgl, kini: kini, STATUS: STATUS };
 
   // ---------------------------------------------------------------- bayar.html
   var akar = document.querySelector('[data-bayar-halaman]');

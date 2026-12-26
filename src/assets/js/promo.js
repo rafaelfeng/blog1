@@ -1,8 +1,8 @@
 // The pop-up that promotes a class, on pages where people look around: collections,
 // search, contests, training plans, but not the front page, which has sorotan.js (promosi() in scripts/lib/templates.js). Never on a problem, in a
 // contest or quiz, on the login or in the rooms for work. Texts and switch: the class itself, on
-// kelola-kursus.html. A visitor gets
-// a general card without data of a class: the classes open after login. The rules, so that it stays welcome:
+// kelola-kursus.html. Visitors see
+// the class too, or a general card while no class is open. The rules, so that it stays welcome:
 // - it waits: on the first page for half a minute, later for some seconds;
 // - once a week at most; a class that was closed stays away for a month; "Jangan tampilkan lagi"
 //   stops all of them for a year;
@@ -47,17 +47,15 @@
     document.addEventListener('keydown', esc);
     if (!paksa) simpan(function (x) { x.tampil = Date.now(); });
   }
-  // for visitors: true for every class, so it needs nothing from the server
+  // for visitors while no class is open: true for every class
   var UMUM = { slug: '_umum', sampul: 2, nama: 'Belajar olimpiade bersama pengajar', ajak: 'Lihat isi kelasnya', ke: 'kelas-olimpiade.html', fakta: 'Akunnya gratis',
-    promo_teks: 'Tugasmu dikoreksi, pertanyaanmu dijawab, dan kamu tidak buntu sendirian. Masuk untuk melihat kelas yang dibuka.' };
+    promo_teks: 'Tugasmu dikoreksi, pertanyaanmu dijawab, dan kamu tidak buntu sendirian.' };
   function ambil() {
-    if (!S.ada()) {
-      if (!document.documentElement.matches('[data-level~="masuk"]') && !((ingat.tutup || {})._umum > kini) && !(baca().tampil > kini - 7 * HARI)) pasang(UMUM, 0);
-      return;
-    }
-    S.rpc('kursus_daftar', {}).then(function (D) {
+    S.rpc('kursus_daftar', {}, { tamu: true }).then(function (D) {
       var fokus = window.PBFokus && window.PBFokus.get().j, k = paksa ? D.filter(function (x) { return x.slug === paksa; })[0] : X.pilihPromo(D, { kini: Date.now(), tutup: ingat.tutup, jenjang: fokus });
-      if (k && (paksa || !(baca().tampil > kini - 7 * HARI))) pasang(k, D.filter(function (x) { return x !== k && X.buka(x); }).length); // or shown in another tab meanwhile
+      if (!paksa && baca().tampil > kini - 7 * HARI) return; // shown in another tab meanwhile
+      if (k) pasang(k, D.filter(function (x) { return x !== k && X.buka(x); }).length);
+      else if (!paksa && !D.some(X.buka) && !document.documentElement.matches('[data-level~="masuk"]') && !((ingat.tutup || {})._umum > kini)) pasang(UMUM, 0);
     }).catch(function () {}); // no server, no pop-up
   }
   // waits until the reader looks at the page and is not writing, choosing or reading a dialog

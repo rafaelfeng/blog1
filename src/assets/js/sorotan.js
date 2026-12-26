@@ -1,7 +1,7 @@
 // The sheet at the top of the front page that turns through what is on: classes and contests
 // (sorotan() in scripts/lib/platform-templates.js, looks in depan.css, rules in docs/merek.md).
-// The page itself holds one general card for each. With the server real ones take their place: contests
-// for everybody, classes for members only, because visitors get no data of a class.
+// The page itself holds one general card for each. With the server real ones take their place, also for
+// visitors.
 // It turns by itself, but stops for good once the reader chooses a card, waits while it is pointed at,
 // focused or out of sight, has a pause button, and stands still for readers who ask for less motion.
 (function (root, factory) {
@@ -93,7 +93,7 @@
     susun([umum.kelas, umum.kontes].filter(Boolean));
     if (!S) return;
 
-    var jenjang = window.PBFokus && window.PBFokus.get().j, anggota = S.ada();
+    var jenjang = window.PBFokus && window.PBFokus.get().j;
     var gambarKontes = umum.kontes && umum.kontes.querySelector('.kl-sampul');
     function kartuKontes(k) {
       var g = gambarKontes.cloneNode(true), now = Date.now(), d = new Date(k.mulai), o = { timeZone: 'Asia/Jakarta' };
@@ -107,7 +107,7 @@
         fakta: [banyak ? P.length + ' paket, mulai ' + X.harga(murah) : X.harga(k), X.hemat(k), X.jadwal(k), sisa <= 5 ? 'Sisa ' + sisa + ' tempat' : X.mulai(k)].filter(Boolean).join(' · '), tombol: banyak ? 'Lihat paketnya' : 'Lihat kelas ini', ke: 'kursus/kelas.html?k=' + encodeURIComponent(k.slug) });
     }
     function tanya(f, a, o) { return S.rpc(f, a, o).catch(function () { return null; }); }
-    Promise.all([umum.kontes ? tanya('kontes_daftar', {}, { tamu: true }) : null, anggota && umum.kelas ? tanya('kursus_daftar', {}) : null]).then(function (r) {
+    Promise.all([umum.kontes ? tanya('kontes_daftar', {}, { tamu: true }) : null, umum.kelas ? tanya('kursus_daftar', {}, { tamu: true }) : null]).then(function (r) {
       if (dipilih || kotak.contains(document.activeElement)) return; // never change a card under the reader's hand
       var T = r[0] ? pilihKontes(r[0], Date.now(), jenjang).map(kartuKontes) : [], K = r[1] ? pilihKelas(r[1], X, jenjang).map(function (k) { return kartuKelas(k, r[1]); }) : [];
       if (!T.length && !K.length) return;

@@ -56,7 +56,7 @@ browser has such a job.
 
 | Level | Header | Footer |
 | --- | --- | --- |
-| Visitor | *Kelas* first (to `kelas-olimpiade.html`), Koleksi, Latihan, Kontes, Buku; *Masuk*, *Daftar gratis* | invitation to the classes |
+| Visitor | *Kelas* first (to `kursus/`), Koleksi, Latihan, Kontes, Buku; *Masuk*, *Daftar gratis* | invitation to the classes |
 | Member | *Dasbor*, then the menu *Kelas* (to `kursus/`); menu with initials: account, bookmarks, contests, *Keluar* | on with the dashboard |
 | Book owner | the same, *Buku saya* with the way back to reading and the PDF; yellow ring | book links without the offer to buy |
 | Pupil of a class | the same as a member; *Kelasku* in the account menu | |
@@ -95,8 +95,8 @@ the lists of the archive. A new part needs a reason to be there: the page should
 `depan.css`). It fills itself, nobody has to edit it:
 
 - contests that run or start within 60 days, up to three, for everybody (`kontes_daftar`); no practice contests;
-- for members up to two classes that take pupils and have the promotion switched on (`kelola-kursus.html`), with their
-  fee; visitors get the general card, because they never receive data of a class;
+- up to two classes that take pupils and have the promotion switched on (`kelola-kursus.html`), with their
+  fee, for visitors too;
 - the level in focus comes first. Without a class or a contest the general card of the page stays.
 
 It turns every 7 seconds, waits under the mouse, stops for good once somebody chooses a card, has a pause button, and
@@ -109,9 +109,8 @@ what a feature is called. Say openly who does not need a class. An error says wh
 
 Kelas ada di depan di seluruh situs: menu *Kelas*, lembar berputar dan bagian kelas di halaman depan, footer, dan garis penggaris `ajakKelas()` (`scripts/lib/kerangka.js`) di koleksi, soal harian, dan rencana latihan. Aturannya:
 
-- Pengunjung tanpa akun tidak pernah menerima data kelas, juga tidak kabar bahwa belum ada kelas. Tautan mereka (`u-tamu`) menuju `kelas-olimpiade.html`, yang hanya berisi hal yang berlaku untuk setiap kelas. Tautan anggota (`u-masuk`) menuju `kursus/`.
-- `data-lalu-ke="kursus/index.html"` pada tautan *Daftar gratis* membawa pembaca ke daftar kelas setelah mendaftar.
-- Anggota melihat sampai tiga kelas di halaman depan (`src/assets/js/kelas-depan.js`): kelasnya sendiri dulu, lalu yang masih menerima murid.
+- Daftar kelas, jadwal, dan biayanya terbuka untuk semua orang, tanpa akun. Semua tautan menuju `kursus/`. `kelas-olimpiade.html` menjelaskan apa itu kelas dan hanya berisi hal yang berlaku untuk setiap kelas.
+- Halaman depan menampilkan sampai tiga kelas (`src/assets/js/kelas-depan.js`): kelas pembaca sendiri dulu, lalu yang masih menerima murid.
 - Contoh di halaman terbuka dibuat-buat dan diberi keterangan begitu. Jangan menulis nama kelas, harga, pengajar, atau jumlah murid di sana.
 
 ## Gerak

@@ -92,13 +92,12 @@
   var siapa = (Akun.get() || {}).id;
   window.addEventListener('pageshow', function (ev) { if (ev.persisted && siapa && (Akun.get() || {}).id !== siapa) location.reload(); });
   $all('[data-login-return]').forEach(function (a) { a.href = a.getAttribute('href') + Akun.sini(); });
-  // The header: back to the problem, contest or book that is open. From the front page and the page
-  // about the classes there is nothing to go back to, so the login chooses the page.
-  if (!document.body.matches('.landing, .login-page, .kelas-umum, .akun-page')) $all('[data-login-link]').forEach(function (a) { a.href = a.getAttribute('href') + Akun.sini(); });
-
-  // after signing up here the reader goes on to this page of the site, not back to where they were
-  $all('[data-lalu-ke]').forEach(function (a) {
-    a.href = a.getAttribute('href') + '?next=' + encodeURIComponent(new URL(ROOT + a.getAttribute('data-lalu-ke'), location.href).pathname);
+  // The header: back to the page that is open, whichever it is. On the pages for logging in: on to the
+  // page that sent the reader there.
+  $all('[data-login-link]').forEach(function (a) {
+    var next = new URLSearchParams(location.search).get('next');
+    if (!document.body.matches('.login-page')) a.href = a.getAttribute('href') + Akun.sini();
+    else if (Akun.aman(next)) a.href = a.getAttribute('href') + '?next=' + encodeURIComponent(next);
   });
 
   // ---------------------------------------------------------------- login page

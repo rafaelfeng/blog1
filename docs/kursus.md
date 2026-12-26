@@ -36,17 +36,31 @@ several roles changes between them at the top of the menu.
 | Manager, ink | `kelola-kursus.html` | overview, requests, classes, calendar, pupils, tutors, invoices, fees, messages, announcements |
 
 One class is `kursus/ruang.html?k=`: sessions, syllabus, materials, quizzes, questions, pupils with the mark book, reports.
-For every account, also without a class: `kursus/index.html` (list) and `kursus/kelas.html?k=` (syllabus, tutor, next sessions, price, enrollment).
+For everybody, also without an account: `kursus/index.html` (list) and `kursus/kelas.html?k=` (syllabus, tutor, next sessions, price, enrollment).
 Around a quiz: `susun` (write, or read a `.tex` file, see docs/import-tex.md), `tugas` (do), `periksa` (mark); also `rapor` (report) and `bantuan` (messages to the manager).
 
-## Members only
+## Open and closed parts
 
-Nothing in `kursus/` opens for a visitor, not even a page without a class. The gate (`scripts/lib/gerbang.js`,
-`khusus: 'anggota'` in `layout`) hides each page before it is drawn and asks the server on every visit who is logged in;
-visitors go to the login page, which says why, and come back after it. The server gives them nothing either:
-`kursus_daftar` and `kursus_info` need a login since the version of 24 December 2026 with `situs.rapi_lamaran`. Until
-that version of `kursus.sql` is run, the pages are closed but the two functions still answer a visitor.
+Open without a login: the list of classes (`kursus/index.html`), the page of one class (`kursus/kelas.html?k=`) and the
+classes on the front page and in the pop-up, with schedule, tutors and prices. `kursus_daftar` and `kursus_info` are the only
+functions of the courses that a visitor may call. They hold no private class, no draft, no meeting link, no fee and no pupil;
+`supabase/uji-kursus.sql` checks that. This is so since the version of `kursus.sql` of 26 December 2026 with
+`situs.nomor_wa`; until it is run, visitors are asked to log in first.
+
+Everything else in `kursus/` is for accounts. The gate (`scripts/lib/gerbang.js`, `khusus: 'anggota'` in `layout`) hides each
+page before it is drawn and asks the server on every visit who is logged in; visitors go to the login page and come back after it.
 The site is made of files, so the empty frame of a page can be fetched by its address. It holds general text only.
+
+## The window for enrollment
+
+Every *Daftar* button opens the same window (`ikut()` in `src/assets/js/kursus.js`); `kelas.html?k=<class>&daftar=1` opens it
+from a link (`2`, `3`: with friends).
+
+- Package and number of friends, the total, the bank account, the WhatsApp number, the day and the photo of the transfer.
+- The WhatsApp number is required, on the server too (9 to 15 digits), and is saved in the account.
+- Registration and proof arrive in one step (`kursus_ikut` with `bayar`), or neither does. *Aku transfer nanti* sends the
+  registration alone; the proof follows from `kursus/saya.html` or by WhatsApp. A free class asks for no payment.
+- A visitor sees the choices and the total, then makes an account or logs in, and comes back to the same window with the same choice.
 
 ## Applying as a tutor
 
@@ -120,8 +134,8 @@ In *Kelas* → *Ubah kelas* → *Tampilan dan promosi*, for each class:
 A test class that takes pupils and is in the list is promoted too: leave it as *Draf*, or switch the pop-up off.
 *Lihat pop-up* in the row of a class shows it at once, whatever the rules below say (`index.html?promo=<class>`).
 
-A visitor without an account sees a general card that leads to `kelas-olimpiade.html`, without data of a class; the rules below hold for
-it too. Members see the class.
+Visitors see the class too. While no class is open they get a general card that leads to `kelas-olimpiade.html`; the rules below hold
+for it too.
 
 The pop-up is a card in the corner (on a phone at the bottom). It does not lock the page or take the focus.
 

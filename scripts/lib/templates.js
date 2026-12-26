@@ -512,7 +512,7 @@ function loginPage({ site }) {
     body: tujuanTag(site) + denganSisi(site, `<section class="login-card">
       <h1>Masuk</h1>
       <p>${site.server ? 'Belum punya? Akunnya gratis, dan seluruh arsip soal, solusi, serta kontesnya langsung terbuka.' : jual ? 'Untuk pemilik buku (Kelas 1 dan Kelas 2) dan guru. Setelah masuk, isi buku sesuai kelasmu langsung terbuka.' : 'Jawaban dan penyelesaian terbuka setelah kamu masuk dengan akun guru.'}</p>
-      ${site.server ? '<p class="login-sudah" data-habis role="status" hidden>Sesimu sudah berakhir. Masuk lagi untuk melanjutkan, ya.</p>\n      ' : ''}${site.server && site.kursus ? '<p class="login-sudah" data-untuk-kelas hidden>Halaman kelas hanya terbuka untuk anggota. Masuk dulu, atau <a href="daftar.html" data-bawa-next>daftar gratis</a>.</p>\n      ' : ''}<div class="login-sudah" data-login-sudah hidden>
+      ${site.server ? '<p class="login-sudah" data-habis role="status" hidden>Sesimu sudah berakhir. Masuk lagi untuk melanjutkan, ya.</p>\n      ' : ''}${site.server && site.kursus ? '<p class="login-sudah" data-untuk-kelas hidden>Masuk dulu, atau <a href="daftar.html" data-bawa-next>daftar gratis</a>. Setelah itu kamu langsung kembali ke halaman kelas yang tadi kamu buka.</p>\n      ' : ''}<div class="login-sudah" data-login-sudah hidden>
         <p>Kamu sudah masuk sebagai <strong data-login-siapa></strong>.</p>
         <p class="akun-actions"><a class="btn" href="akun.html" data-login-buka>Buka akun</a><button type="button" class="btn btn-ghost" data-logout>Keluar</button></p>
         <p class="muted">Atau masuk dengan akun lain di bawah.</p>
