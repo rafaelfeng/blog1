@@ -76,7 +76,6 @@ body.situs.rk:not(.rk-buka) { padding-left: var(--rel); }
 .rk-kabar li strong { color: var(--ink); font-size: .96rem; }
 body.situs.rk > main { max-width: 1240px; margin: 0; padding: 32px 40px 96px; }
 .rk-jari { display: none; }
-.rk .ks-kerja-bar { top: 60px; }
 
 @media (max-width: 1000px) {
   body.situs.rk:not(.rk-buka) { padding-left: 0; padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
@@ -95,7 +94,6 @@ body.situs.rk > main { max-width: 1240px; margin: 0; padding: 32px 40px 96px; }
   .rk-jari :is(a, button):focus-visible { outline: 3px solid var(--biru); outline-offset: -3px; }
   .rk .ka-roti { bottom: 84px; }
   .rk .ks-bar { bottom: calc(66px + env(safe-area-inset-bottom)); }
-  .rk .ks-kerja-bar { top: 56px; }
   .rk-atas-kanan .nav-panel { position: fixed; top: 62px; left: 12px; right: 12px; width: auto; }
 }
 

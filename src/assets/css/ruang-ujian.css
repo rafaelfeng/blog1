@@ -1,0 +1,111 @@
+/* The room where somebody works on a timed paper: contest (kontes.js) and quiz of a class
+   (kursus-kerja.js). One quiet bar, one white sheet, the numbers beside it. Loaded after kontes.css,
+   kursus.css and alat-ujian.css. body.ru-ujian: the room is open and the rest of the site is away. */
+body.ru-ujian :is(.alat, .topbar, .footer, .skip-link, .rk-rel, .rk-atas, .rk-jari) { display: none !important; }
+body.ru-ujian::before { display: none; }
+body.situs.ru-ujian, body.situs.rk.ru-ujian:not(.rk-buka) { padding: 0; }
+body.situs.ru-ujian > main, body.situs.rk.ru-ujian > main { max-width: none; margin: 0; padding: 0 0 72px; }
+/* bar and sheet: as wide as the screen, their content at most 1104px */
+:is(.ru-bar, .sm-atas, .ru-meja, .sm-meja) { padding-inline: max(var(--ru-tepi, 28px), calc((100% - 1104px) / 2)); }
+
+.ru-bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 8px 16px; margin: 0 0 28px; padding-block: 12px; background: var(--card); border-bottom: 1px solid var(--rule); }
+.ru-judul { flex: 1; min-width: 0; line-height: 1.3; }
+.ru-judul > :first-child { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; color: var(--ink); text-decoration: none; }
+.ru-judul a:hover { color: var(--biru); }
+.ru-ket { display: flex; gap: 0 14px; margin: 0; font-size: .88rem; color: var(--ink-3); white-space: nowrap; overflow: hidden; }
+.ru-ket > * { font: inherit; color: inherit; }
+.ru-ket [role=status] { overflow: hidden; text-overflow: ellipsis; }
+.ru-ket .no { color: #8F2F2F; font-weight: 700; }
+.ru-bar .kt-jam { min-width: 84px; font-size: 1.3rem; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ru-bar .kt-jam[data-bebas] { font-size: .95rem; }
+.ru-bar .btn { padding: 10px 18px; border-radius: 12px; white-space: nowrap; }
+.ru-awas { padding: 5px 11px; border-radius: 8px; background: var(--biru-muda); color: var(--ink-2); font-size: .86rem; font-weight: 700; white-space: nowrap; }
+.ru-awas[data-n="1"] { background: #F5E7D3; color: #7A4710; }
+.ru-awas[hidden] { display: none; }
+.ru-garis { position: absolute; inset: auto 0 -1px; height: 3px; overflow: hidden; }
+.ru-garis span { display: block; height: 100%; background: var(--biru); transform: scaleX(0); transform-origin: 0 50%; transition: transform .3s; }
+
+.ru-meja { display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: 28px 40px; align-items: start; }
+.ru-meja > .ru-sisi { grid-area: 1 / 2; }
+.ru-isi { grid-area: 1 / 1; min-width: 0; }
+.ru-petunjuk { margin: 0 0 20px; color: var(--ink-2); }
+.ru-lembar { list-style: none; margin: 0; padding: 0 36px; background: var(--card); border: 1px solid var(--rule); border-radius: 20px; }
+.ru-lembar > :is(li, section) { margin: 0; padding: 30px 0 32px; border: 0; border-radius: 0; background: none; box-shadow: none; scroll-margin-top: calc(var(--ru-atas, 72px) + 8px); }
+.ru-lembar > :is(li, section) + :is(li, section) { border-top: 1px solid var(--rule); }
+.ru-lembar > .kt-judul-bagian { padding: 26px 0 16px; font-size: 1.2rem; font-weight: 700; }
+.ru-lembar > .kt-judul-bagian + * { border-top: 0; padding-top: 6px; }
+.ru-kepala { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 12px; }
+.situs main .ru-kepala :is(h2, .ps-n) { margin: 0; min-width: 0; width: auto; height: auto; padding: 0; background: none; border: 0; color: var(--ink); font: 800 1.3rem/1.2 var(--font); letter-spacing: -.02em; }
+.ru-kepala .mono-dim, .ru-kepala .muted { font: 500 .88rem/1.4 var(--font); color: var(--ink-3); }
+.ru-tandai { margin-left: auto; min-height: 36px; padding: 4px 12px; border: 1px solid var(--rule); border-radius: 10px; background: none; color: var(--ink-3); font: 600 .88rem/1.2 var(--font); cursor: pointer; }
+.ru-tandai:hover { border-color: var(--biru); color: var(--biru); }
+.ru-tandai[aria-pressed="true"] { border-color: var(--kuning); background: var(--kuning); color: #121A3E; }
+.ru-lembar :is(.kt-isi, .ks-soal) { font-size: 1.06em; line-height: 1.72; }
+.ru-lembar .kt-jawab { margin-top: 20px; font-size: .92rem; color: var(--ink-2); }
+.ru-lembar .kt-jawab input { max-width: 300px; min-height: 48px; box-sizing: border-box; padding: 10px 14px; border-color: #97A3CC; border-radius: 12px; background: var(--card); color: var(--ink); font-size: 1.1rem; font-weight: 600; }
+
+.ru-lembar .kt-terbaca { min-height: 0; }
+.ru-lembar .kt-terbaca:empty { display: none; }
+
+/* choices: a letter that fills up, no second row of buttons */
+.ru-lembar .choices, .ru-lembar .ks-opsi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 8px; margin: 20px 0 0; padding: 0; }
+.ru-lembar .choices > li { margin: 0; padding: 0; }
+.ru-opsi.ru-opsi, .ru-lembar .ks-opsi > label { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 50px; box-sizing: border-box; padding: 8px 14px; border: 1px solid var(--rule); border-radius: 12px; background: var(--card); color: var(--ink); cursor: pointer; }
+.ru-opsi.ru-opsi:hover, .ru-lembar .ks-opsi > label:hover { border-color: var(--biru); }
+.ru-opsi:focus-visible, .ru-lembar .ks-opsi > label:has(:focus-visible) { outline: 2px solid var(--biru); outline-offset: 2px; }
+.ru-lembar .ks-opsi > label:focus-within:not(:has(:focus-visible)) { outline: 0; }
+.ru-opsi.ru-opsi[aria-pressed="true"], .ru-lembar .ks-opsi > label:has(:checked) { border-color: var(--biru); background: var(--biru-muda); }
+.ru-opsi .choice-letter, .ru-lembar .ks-opsi b { display: grid; place-items: center; flex: none; width: 30px; height: 30px; margin: 0; border: 1.5px solid #97A3CC; border-radius: 50%; color: var(--ink-2); font: 700 .92rem/1 var(--font); }
+.ru-lembar .ks-opsi[role=group] b { border-radius: 9px; }
+.ru-opsi[aria-pressed="true"] .choice-letter, .ru-lembar .ks-opsi label:has(:checked) b { border-color: var(--biru); background: var(--biru); color: #fff; }
+.ru-opsi .choice-text { min-width: 0; overflow-x: auto; overflow-y: hidden; }
+.ru-lembar .ks-opsi input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.ru-lembar .ks-opsi > label { position: relative; }
+.ru-lembar .ks-tautan { margin-top: 10px; padding: 4px 0; border: 0; background: none; color: var(--ink-3); font: 600 .9rem/1.4 var(--font); text-decoration: underline; cursor: pointer; }
+.ru-lembar .ks-tautan[hidden] { display: none; }
+.ru-akhir { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin: 24px 0 0; }
+
+.ru-sisi { position: sticky; top: calc(var(--ru-atas, 72px) + 24px); }
+.situs main .ru-sisi h2 { margin: 0 0 12px; font: 700 .95rem/1.3 var(--font); letter-spacing: 0; }
+.ru-petak { list-style: none; margin: 0; padding: 3px; display: grid; grid-template-columns: repeat(5, 40px); gap: 7px; max-height: 56vh; overflow: auto; }
+.ru-petak li { margin: 0; }
+.ru-petak a { position: relative; display: grid; place-items: center; width: 40px; height: 40px; box-sizing: border-box; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); color: var(--ink-2); font: 700 .92rem/1 var(--font); font-variant-numeric: tabular-nums; text-decoration: none; box-shadow: none; }
+.ru-petak a:hover { border-color: var(--biru); }
+.ru-petak a:is(.on, [data-isi="1"]) { border-color: var(--biru); background: var(--biru); color: #fff; }
+.ru-petak a:is(.ragu, [data-tanda="1"]) { box-shadow: none; }
+.ru-petak a:is(.ragu, [data-tanda="1"])::after { content: ''; position: absolute; top: -4px; right: -4px; width: 13px; height: 13px; border: 2px solid var(--card); border-radius: 50%; background: var(--kuning); }
+.ru-petak a[aria-current] { outline: 2px solid var(--ink); outline-offset: 1px; }
+.ru-kunci { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 16px 0 0; font-size: .84rem; color: var(--ink-3); }
+.ru-kunci span { display: inline-flex; align-items: center; gap: 6px; }
+.ru-kunci i { width: 11px; height: 11px; border-radius: 4px; background: var(--biru); }
+.ru-kunci i[data-kunci-ragu] { border-radius: 50%; background: var(--kuning); }
+
+/* messages of the committee: one line until it is opened */
+.ru-isi .kt-panitia { margin: 0 0 18px; border-radius: 14px; }
+.ru-isi .kt-panitia > summary { padding: 11px 18px; font-size: .95rem; font-weight: 600; color: var(--ink-2); }
+
+@media (max-width: 960px) {
+  body:is(.ru-ujian, .sm-ujian) { --ru-tepi: 16px; }
+  .ru-bar { margin: 0; padding-block: 10px; }
+  .ru-meja { display: block; }
+  .ru-sisi { top: var(--ru-atas, 60px); z-index: 10; margin: 0 -16px 18px; padding: 8px 16px; background: var(--card); border-bottom: 1px solid var(--rule); }
+  .situs main .ru-sisi h2, .ru-kunci { display: none; }
+  .ru-petak { display: flex; max-height: none; overflow-x: auto; padding: 4px 3px; scrollbar-width: none; }
+  .ru-petak a { width: 38px; height: 38px; flex: none; }
+  .ru-lembar > :is(li, section) { scroll-margin-top: calc(var(--ru-atas, 60px) + 72px); }
+}
+@media (max-width: 620px) {
+  .ru-bar { flex-wrap: wrap; gap: 2px 10px; }
+  .ru-judul { flex: 1 0 calc(100% - 210px); }
+  .ru-bar .kt-jam { min-width: 0; font-size: 1.12rem; }
+  .ru-bar .btn { padding: 9px 14px; font-size: .92rem; }
+  .ru-bar [data-alat] { order: 5; }
+  .ru-kepala { flex-wrap: nowrap; }
+  .ru-tandai { flex: none; }
+  .ru-awas { order: 6; margin-left: auto; }
+  .ru-lembar { padding: 0 18px; border-radius: 16px; }
+  .ru-lembar > :is(li, section) { padding: 22px 0 24px; }
+  .ru-bar [data-alat]:empty { display: none; }
+  .ru-lembar .kt-jawab input { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ru-garis span { transition: none; } }

@@ -1,6 +1,5 @@
 /* Contest pages (scripts/lib/kontes-templates.js). Colors and fonts: the variables of site.css. */
 .kontes-page main.container { max-width: 1060px; }
-.kontes-ruang main.container { max-width: 860px; }
 /* a running transform on <main> would break the sticky clock */
 .kontes-ruang main { animation: none; }
 
@@ -143,7 +142,7 @@ details.kt-kotak { margin: 24px 0 0; padding: 16px 22px; }
 .kt-aturan li { margin: 0 0 8px; padding-left: 4px; }
 .kt-aksi { background: var(--card); border: 1px solid var(--rule); border-radius: var(--r); padding: 22px 24px; }
 /* room for the usual button from the start, so nothing jumps when the script fills it */
-.kt-tombol { min-height: 98px; }
+.kt-tombol { min-height: 84px; }
 .kt-tombol p { margin: 0 0 12px; }
 .kt-tombol p.mono-dim { margin: 10px 0 0; }
 .kt-tombol .btn { border-radius: 12px; padding: 12px 20px; width: 100%; text-align: center; }
@@ -193,16 +192,8 @@ details.kt-kotak { margin: 24px 0 0; padding: 16px 22px; }
 .kt-uraian { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-weight: 700; cursor: pointer; }
 .kt-uraian input { width: 20px; height: 20px; }
 
-.kt-bar { position: sticky; top: var(--kt-kepala, 58px); z-index: 15; display: flex; align-items: center; gap: 16px; background: var(--card); border: 1px solid var(--rule); border-radius: 0 0 var(--r) var(--r); padding: 10px 12px 10px 20px; margin: 0 0 18px; box-shadow: 0 10px 24px -20px rgba(18, 26, 62, .5); }
-.kt-bar-nama { font-weight: 700; color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-.kt-simpan { margin-left: auto; }
-.kt-simpan.no { color: #8F2F2F; font-weight: 700; }
 .kt-jam { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
 .kt-jam.mepet { color: #8F2F2F; }
-.kt-bar .btn { border-radius: 10px; white-space: nowrap; }
-.kontes-ruang .ps-index { margin: 0 0 18px; }
-.kontes-ruang .ps-index a { width: 40px; height: 40px; }
-.kt-akhir { text-align: center; margin: 26px 0 0; }
 .kt-tunggu { padding: 80px 0; text-align: center; color: var(--ink-2); }
 .kt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
 .kt-dialog { border: 0; border-radius: var(--r); padding: 26px 28px; max-width: 440px; color: var(--ink); box-shadow: 0 30px 80px -20px rgba(18, 26, 62, .5); }
@@ -238,11 +229,6 @@ details.kt-kotak { margin: 24px 0 0; padding: 16px 22px; }
   .kt-tabel-musim td:nth-child(5) { grid-area: 1 / 3; }
   .kt-tabel-papan .kt-skor { grid-area: 1 / 3; }
   .kt-tabel-papan .kt-penghargaan { grid-area: 2 / 2; }
-  .kt-bar { flex-wrap: wrap; gap: 4px 12px; padding: 10px 14px; }
-  .kt-bar-nama { flex-basis: 100%; }
-  .kt-simpan { order: 3; flex-basis: 100%; margin: 0; }
-  .kt-simpan:empty { display: none; }
-  .kt-bar .btn { margin-left: auto; padding: 7px 12px; }
   .kt-soal { padding: 16px 18px; scroll-margin-top: 240px; }
 }
 
@@ -338,14 +324,11 @@ details.kt-kotak { margin: 24px 0 0; padding: 16px 22px; }
 .kt-nilai .akun-actions { margin: 14px 0 0; }
 
 /* contest room: not sure, how an answer is read, organizers */
-.kt-ragu { margin-left: auto; font: inherit; font-size: .88rem; min-height: 36px; padding: 5px 13px; border: 1px solid #97A3CC; border-radius: 999px; background: var(--card); color: var(--ink-2); cursor: pointer; }
-.kt-ragu[aria-pressed="true"] { background: #F5E7D3; border-color: #A8651B; color: #7A4710; font-weight: 700; }
-.kt-ragu:focus-visible, .kt-panitia summary:focus-visible { outline: 2px solid var(--biru); outline-offset: 2px; }
-.ps-index a.ragu { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #A8651B; }
 .kt-terbaca { display: block; min-height: 1.5em; margin-top: 5px; font-weight: 400; font-size: .92rem; color: #1F5A2E; }
 .kt-terbaca.no { color: #8F2F2F; }
 .kt-pesan { margin: 0 0 14px; padding: 12px 18px; border-radius: 10px; background: #F5E7D3; color: #7A4710; font-weight: 700; }
 .kt-panitia { margin: 0 0 18px; background: var(--card); border: 1px solid var(--rule); border-radius: var(--r); }
+.kt-panitia summary:focus-visible { outline: 2px solid var(--biru); outline-offset: 2px; }
 .kt-panitia > summary { padding: 13px 20px; font-weight: 700; cursor: pointer; }
 .kt-panitia-isi { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; padding: 0 20px 18px; }
 .kt-panitia h2 { font-size: 1.05rem; margin: 0 0 8px; }
@@ -419,9 +402,10 @@ details.kt-kotak { margin: 24px 0 0; padding: 16px 22px; }
 .kt-bekal a:hover strong { color: var(--biru); }
 .kt-bekal a:focus-visible { outline: 2px solid var(--biru); outline-offset: 2px; }
 :is(.kt-siap-cek, .kt-jalur, .kt-facts, .kt-aturan, .kt-card-top, .kt-status)[hidden] { display: none; }
-.kt-head:has(> .kt-card-top[hidden]) { margin-bottom: 22px; }
+.kt-head:has(> .kt-card-top[hidden]), .kt-head:not(:has(> .bk-lead:not([hidden]))) { margin-bottom: 26px; }
 .kt-siap-cek { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--rule); }
-.situs .kt-siap-cek h2 { margin: 0 0 4px; font-size: 1.08rem; }
+.kt-siap-cek > summary { font-size: .96rem; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+.kt-siap-cek[open] > summary { margin-bottom: 10px; }
 .kt-siap-cek p { margin: 0 0 12px; font-size: .94rem; }
 .kt-siap-cek ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; font-size: .94rem; }
 .kt-siap-cek ul:empty { display: none; }
@@ -433,6 +417,4 @@ details.kt-kotak { margin: 24px 0 0; padding: 16px 22px; }
   .kt-hero { padding: 26px 22px; border-radius: 20px; }
   .kt-hero-jam { width: 92px; align-self: flex-start; margin: 0; }
   .kt-bekal ul { grid-template-columns: 1fr; gap: 10px; }
-  .kt-bar:has(.au-bilah) { flex-wrap: wrap; gap: 6px 12px; }
-  .kt-bar .au-bilah .au-tombol { min-width: 38px; padding: 0 8px; }
 }

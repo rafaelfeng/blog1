@@ -67,13 +67,13 @@
   // The same methods on the server. Answers that did not arrive yet are also kept here, so a
   // reload or a lost connection does not lose them.
   function Jauh() {
-    var S = window.PBServer, akun = window.PBAkun.get();
+    var S = window.PBServer, akun = window.PBAkun.get(), jaga = window.PBJaga && window.PBJaga.server('kontes', K.slug);
     var KEY = 'pb.kontes-tanda', TUNDA = 'pb.kontes-kirim:' + K.slug + ':' + (akun ? akun.id : '');
     function tunda() { try { return JSON.parse(localStorage.getItem(TUNDA) || '{}') || {}; } catch (e) { return {}; } }
     function tulisTunda(t) { try { if (Object.keys(t).length) localStorage.setItem(TUNDA, JSON.stringify(t)); else localStorage.removeItem(TUNDA); } catch (e) {} }
     function beriTahu() { try { localStorage.setItem(KEY, K.slug + ':' + Date.now()); } catch (e) {} }
     return {
-      KEY: KEY, tunda: tunda, server: true,
+      KEY: KEY, tunda: tunda, server: true, jaga: jaga,
       ambil: function () {
         var t0 = Date.now();
         return S.rpc('kontes_saya', { slug: K.slug }, { tamu: true }).then(function (r) {
@@ -172,10 +172,10 @@
   }
 
   // announcements, newest first; `baru`: numbers that were not seen before get a mark
-  function daftarPengumuman(x, baru) {
+  function daftarPengumuman(x, baru, ubah) {
     x.replaceChildren.apply(x, (K.pengumuman || []).map(function (p) {
       var li = el('li', baru && baru[p.no] ? 'baru' : null);
-      li.appendChild(el('p', null, p.isi)); li.appendChild(el('span', 'mono-dim', new Date(p.waktu).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) + ' WIB'));
+      li.appendChild(el('p', null, ubah ? ubah(p.isi) : p.isi)); li.appendChild(el('span', 'mono-dim', new Date(p.waktu).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) + ' WIB'));
       return li;
     }));
   }
@@ -213,8 +213,8 @@
     d.appendChild(t); d.appendChild(g); document.body.appendChild(d); d.showModal();
   }
   // p.foto: the photos of this participant; berubah() after every change
-  function kotakFoto(no, p, berubah) {
-    var kotak = el('div', 'kt-foto'), daftar = el('ul'), label = el('label', 'btn btn-ghost', 'Tambah foto jawaban nomor ' + no), pilih = el('input'), kabar = el('p', 'mono-dim');
+  function kotakFoto(no, p, berubah, nomor) {
+    var kotak = el('div', 'kt-foto'), daftar = el('ul'), label = el('label', 'btn btn-ghost', 'Tambah foto jawaban nomor ' + (nomor || no)), pilih = el('input'), kabar = el('p', 'mono-dim');
     pilih.type = 'file'; pilih.accept = 'image/*'; pilih.multiple = true; pilih.setAttribute('data-foto', no);
     kabar.setAttribute('role', 'status');
     label.appendChild(pilih); kotak.appendChild(daftar); kotak.appendChild(label); kotak.appendChild(kabar);
@@ -223,7 +223,7 @@
     function gambar() {
       daftar.replaceChildren.apply(daftar, milik().map(function (f, i) {
         var li = el('li'), b = el('button', 'kt-foto-kecil'), g = el('img'), h = el('button', 'kt-foto-hapus', 'Hapus');
-        b.type = h.type = 'button'; g.alt = 'Foto ' + (i + 1) + ' soal ' + no;
+        b.type = h.type = 'button'; g.alt = 'Foto ' + (i + 1) + ' soal ' + (nomor || no);
         if (f.src) g.src = f.src; else Simpanan.foto(f.id).then(function (s) { f.src = g.src = s; }, function () { g.alt = 'Foto ' + (i + 1) + ' (belum bisa ditampilkan)'; });
         b.appendChild(g); b.addEventListener('click', function () { if (f.src) bukaFoto(f.src); });
         h.addEventListener('click', function () {
@@ -366,9 +366,22 @@
       j.setAttribute('data-sisa', ''); t.appendChild(j);
       x.id = 'unggah'; x.appendChild(el('h2', null, 'Foto jawaban uraian')); x.appendChild(t);
       $('[data-hasil]').parentNode.insertBefore(x, $('[data-hasil]'));
-      Simpanan.soal().then(function (soal) {
-        soal.forEach(function (q) { if (q.jenis === 'uraian') { x.appendChild(el('h3', null, 'Soal ' + q.no)); x.appendChild(kotakFoto(q.no, p, function () {})); } });
+      soalKu().then(function (r) {
+        r.soal.forEach(function (q) { if (q.jenis === 'uraian') { x.appendChild(el('h3', null, 'Soal ' + tampilNo(q))); x.appendChild(kotakFoto(q.no, p, function () {}, tampilNo(q))); } });
       }, function () { x.remove(); setTimeout(function () { kotakUnggah = null; }, 4000); });
+    }
+    // what the organizer watches, before somebody starts; and why an attempt ended early
+    var jagaTeks = '';
+    function pengawasan() {
+      if (!Simpanan.jaga) return;
+      Simpanan.jaga.info().then(function (r) {
+        var x = $('[data-jaga]'), t = JSON.stringify([r.jaga, r.dihentikan]);
+        if (!x || t === jagaTeks) return;
+        jagaTeks = t;
+        var L = window.PBJaga.aturan(r.jaga, K.uraian > 0);
+        x.hidden = !L.length; $('ul', x).replaceChildren.apply($('ul', x), L.map(function (a) { return el('li', null, a); }));
+        var h = $('[data-jaga-henti]'); h.hidden = !r.dihentikan;
+      }, function () {});
     }
     function ulang() { Simpanan.ulang(K).then(function () { location.reload(); }); }
 
@@ -502,7 +515,7 @@
 
     // the page still shows schedule and rules when the server cannot be reached
     (function awal() {
-      Simpanan.ambil(K).then(function (x) { p = x; tampil(); setInterval(tampil, 500); }, function (e) {
+      Simpanan.ambil(K).then(function (x) { p = x; tampil(); pengawasan(); setInterval(tampil, 500); }, function (e) {
         if (K.dinamis && e.kode === 'tidak ada') { $all('[data-k-nama]').forEach(function (x) { x.textContent = 'Kontes tidak ditemukan'; }); 
           document.title = document.title.replace(/^[^·]*/, 'Kontes tidak ditemukan '); pil.hidden = true;
           ['.kt-aturan', '[data-jalur]', '[data-k-fakta]', '[data-siap]', '.kt-card-top'].forEach(function (s) { var x = $(s); if (x) x.hidden = true; });
@@ -514,7 +527,7 @@
       });
     })();
     // started, answered or handed in from another tab, or back from the room with the back button
-    function segar() { Simpanan.ambil(K).then(function (x) { p = x; tampil(); }).catch(function () {}); }
+    function segar() { Simpanan.ambil(K).then(function (x) { p = x; tampil(); pengawasan(); }).catch(function () {}); }
     // the schedule can change and announcements come: a look every minute while the page is open
     if (K.server) setInterval(function () { if (!document.hidden && (kini() < K.hasil + 3600000 || K.rilis === false) && !dariServer) segar(); }, 60000);
     window.addEventListener('storage', function (ev) { if (ev.key === Simpanan.KEY) segar(); });
@@ -524,16 +537,46 @@
   function html(t) { var x = el('div', 'kt-html'); window.PBAman.isi(x, String(t || '').replace(/\{\{ROOT\}\}/g, ROOT)); return x; }
   function gambarTikz() { if (window.PBTikz && window.PBTikz.render) window.PBTikz.render($('main')); }
   // one problem that came from the server, like the ones in kontes-templates.js
+  // q.tampil: its number in the room, when the order is another one for everybody
+  function tampilNo(q) { return q.tampil || q.no; }
   function kartuSoal(q, ket) {
     var li = el('li', 'kt-soal'), kepala = el('p', 'kt-soal-head'), badan = html(q.isi);
     li.id = 'soal-' + q.no;
-    kepala.appendChild(el('span', 'ps-n', q.no)); kepala.appendChild(el('span', 'mono-dim', ket));
+    kepala.appendChild(el('span', 'ps-n', tampilNo(q))); kepala.appendChild(el('span', 'mono-dim', ket));
     badan.className = 'kt-isi protectable';
     li.appendChild(kepala); li.appendChild(badan);
     if (q.sumber) li.appendChild(el('p', 'mono-dim', q.sumber));
     return li;
   }
-  function isiRuang(soal, p) {
+  // the problems in the order of this participant, with what is protected
+  function soalKu() {
+    return Promise.all([Simpanan.soal(), Simpanan.jaga ? Simpanan.jaga.info() : { jaga: {} }]).then(function (r) {
+      var akun = window.PBAkun.get(), h = { soal: r[0], jaga: r[1].jaga || {}, keluar: r[1].keluar, benih: K.slug + '|' + (akun ? akun.id : '') };
+      if (h.jaga.acakSoal) { h.soal = window.PBJaga.acakSoal(h.soal, h.benih, function (q) { return q.jenis; }); h.soal.forEach(function (q, i) { q.tampil = i + 1; }); }
+      return h;
+    });
+  }
+  // Choices A to E of a problem can be tapped; the answer is still the letter in the field. With
+  // another order for everybody the field shows the letter of this participant: see nilaiDari, isiDari.
+  function opsiSoal(li, x, q, benih) {
+    var P = $all('.choices > li', li);
+    if (P.length < 2 || P.length > 5) return;
+    var urut = benih && window.PBJaga.acakOpsi(P.map(function (o) { return ($('.choice-text', o) || o).textContent; }), benih + '|' + q.no);
+    if (urut) { P = urut.map(function (i) { return P[i]; }); P[0].parentNode.replaceChildren.apply(P[0].parentNode, P); x._urut = urut; }
+    li.classList.add('kt-pilihan-ganda');
+    P.forEach(function (o, i) {
+      var h = String.fromCharCode(65 + i), b = $('.choice', o) || o, l = $('.choice-letter', o);
+      if (l) l.textContent = h;
+      b.classList.add('ru-opsi'); b.setAttribute('role', 'button'); b.tabIndex = 0; b.setAttribute('data-opsi', h);
+      function tekan() { x.value = Lib.kanon(x.value) === h ? '' : h; x.dispatchEvent(new Event('input')); }
+      b.addEventListener('click', tekan);
+      b.addEventListener('keydown', function (ev) { if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); tekan(); } });
+    });
+    x._opsi = P;
+  }
+  function tandaiOpsi(x) { if (x._opsi) { var h = Lib.kanon(x.value); $all('[data-opsi]', x._opsi[0].parentNode).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-opsi') === h)); }); } }
+  // benih: set when the choices are shuffled
+  function isiRuang(soal, p, benih) {
     var bagian = '';
     var ol = $('[data-soal]'), indeks = $('[data-indeks]');
     ol.textContent = indeks.textContent = '';
@@ -542,26 +585,29 @@
         bagian = q.jenis;
         ol.appendChild(el('li', 'kt-judul-bagian', bagian === 'uraian' ? 'Bagian B: Uraian' : 'Bagian A: Isian singkat'));
       }
-      var li = kartuSoal(q, q.jenis === 'uraian' ? 'Uraian · paling tinggi ' + q.benar : 'Isian · benar ' + q.benar + ', salah ' + q.salah + ', kosong ' + q.kosong);
+      var li = kartuSoal(q, q.jenis === 'uraian' ? 'Uraian, paling tinggi ' + q.benar : 'Benar ' + q.benar + ', salah ' + q.salah + ', kosong ' + q.kosong);
       var l;
       if (q.jenis === 'uraian' && LATIHAN) {
         l = el('label', 'kt-uraian');
         var c = el('input'); c.type = 'checkbox'; c.setAttribute('data-jawab', q.no);
         l.appendChild(c); l.appendChild(document.createTextNode(' Sudah saya kerjakan di kertas'));
-      } else if (q.jenis === 'uraian') l = kotakFoto(q.no, p, function () { titikFoto(p); });
+      } else if (q.jenis === 'uraian') l = kotakFoto(q.no, p, function () { titikFoto(p); }, tampilNo(q));
       else {
         l = el('label', 'kt-jawab');
         var x = el('input');
         x.setAttribute('data-jawab', q.no);
         x.type = 'text'; x.maxLength = 80; x.autocomplete = 'off'; x.spellcheck = false; x.setAttribute('autocapitalize', 'none');
-        l.appendChild(el('span', null, 'Jawaban nomor ' + q.no)); l.appendChild(x);
+        x.setAttribute('aria-label', 'Jawaban nomor ' + tampilNo(q));
+        l.appendChild(el('span', null, 'Jawaban')); l.appendChild(x);
         var baca = el('span', 'kt-terbaca'); baca.setAttribute('data-terbaca', q.no); l.appendChild(baca);
+        opsiSoal(li, x, q, benih);
       }
-      var ragu = el('button', 'kt-ragu', 'Tandai ragu-ragu');
+      var ragu = el('button', 'ru-tandai', 'Ragu-ragu');
+      $('.kt-soal-head', li).classList.add('ru-kepala');
       ragu.type = 'button'; ragu.setAttribute('data-ragu', q.no); ragu.setAttribute('aria-pressed', 'false');
       $('.kt-soal-head', li).appendChild(ragu);
       li.appendChild(l); ol.appendChild(li);
-      var i = el('li'), a = el('a', null, q.no);
+      var i = el('li'), a = el('a', null, tampilNo(q));
       a.href = '#soal-' + q.no; a.setAttribute('data-titik', q.no);
       if (q.jenis === 'uraian' && !LATIHAN) a.setAttribute('data-uraian', q.no);
       i.appendChild(a); indeks.appendChild(i);
@@ -569,7 +615,7 @@
     titikFoto(p);
     gambarTikz();
   }
-  function hitungTerisi() { var x = $('[data-terisi]'), t = $all('[data-titik]'); if (x) x.textContent = t.filter(function (a) { return a.classList.contains('on'); }).length + ' dari ' + t.length + ' terisi'; }
+  function hitungTerisi() { var x = $('[data-terisi]'), g = $('[data-garis]'), t = $all('[data-titik]'), n = t.filter(function (a) { return a.classList.contains('on'); }).length; if (x) x.textContent = n + ' dari ' + t.length + ' terisi'; if (g) g.style.transform = 'scaleX(' + (t.length ? n / t.length : 0) + ')'; }
   function titikFoto(p) {
     $all('[data-uraian]').forEach(function (a) { a.classList.toggle('on', p.foto.some(function (f) { return String(f.no) === a.getAttribute('data-uraian'); })); });
     hitungTerisi();
@@ -595,15 +641,18 @@
   function ruang() {
     var p = null, tertunda = {}, timer = null, tamat = false, habis = false, ingat5 = false;
     var status = $('[data-simpan]'), jam = $('[data-jam]'), dialog = $('[data-dialog]');
-    var isian = [], kirimJalan = null;
-    function keluar() { if (LATIHAN) { location.replace('index.html' + Q + '#latihan'); return; } location.replace('index.html' + Q + (K.server && K.uraian ? '#unggah' : '#hasil')); }
+    var isian = [], kirimJalan = null, J = null, nomorKe = {}; // J: protection (jaga-ujian.js); nomorKe: real number to the one on the screen
+    // problems in an announcement or a question, with the numbers of this participant
+    function soalku(t) { return J && Object.keys(nomorKe).length ? String(t).replace(/\b(soal|nomor|no\.?)(\s+)(\d+)/gi, function (s, a, b, n) { return a + b + (nomorKe[n] || n); }) : t; }
+    function keluar() { if (J) J.lepas(); if (LATIHAN) { location.replace('index.html' + Q + '#latihan'); return; } location.replace('index.html' + Q + (K.server && K.uraian ? '#unggah' : '#hasil')); }
     function terisi(x) { return x.type === 'checkbox' ? x.checked : !!x.value.trim(); }
-    function nilaiDari(x) { return x.type === 'checkbox' ? (x.checked ? '1' : '') : x.value.trim(); }
+    function nilaiDari(x) { if (x.type === 'checkbox') return x.checked ? '1' : ''; var v = x.value.trim(), h = Lib.kanon(v); return x._urut && /^[A-E]$/.test(h) ? window.PBJaga.keAsli(h, x._urut) : v; }
     function titik() { isian.forEach(function (x) { $('[data-titik="' + x.getAttribute('data-jawab') + '"]').classList.toggle('on', terisi(x)); }); hitungTerisi(); }
     function isiDari(jawab) {
       isian.forEach(function (x) {
         var v = jawab[x.getAttribute('data-jawab')] || '';
-        if (x.type === 'checkbox') x.checked = v === '1'; else x.value = v;
+        if (x.type === 'checkbox') x.checked = v === '1'; else x.value = x._urut && /^[A-E]$/.test(Lib.kanon(v)) ? window.PBJaga.keTampil(Lib.kanon(v), x._urut) : v;
+        tandaiOpsi(x);
       });
       titik();
     }
@@ -612,7 +661,7 @@
     var RAGU = 'pb.kontes-ragu:' + (LATIHAN ? ULANG.slug : K.slug), ragu = {};
     try { ragu = JSON.parse(localStorage.getItem(RAGU) || '{}') || {}; } catch (e) {}
     function tampilRagu() {
-      $all('[data-ragu]').forEach(function (b) { var n = b.getAttribute('data-ragu'), ya = !!ragu[n]; b.setAttribute('aria-pressed', String(ya)); b.textContent = ya ? 'Ragu-ragu' : 'Tandai ragu-ragu'; var a = $('[data-titik="' + n + '"]'); if (a) a.classList.toggle('ragu', ya); });
+      $all('[data-ragu]').forEach(function (b) { var n = b.getAttribute('data-ragu'), ya = !!ragu[n]; b.setAttribute('aria-pressed', String(ya)); var a = $('[data-titik="' + n + '"]'); if (a) a.classList.toggle('ragu', ya); });
     }
     function baca(x) { var b = $('[data-terbaca="' + x.getAttribute('data-jawab') + '"]'), t = terbaca(x.value); if (b) { b.textContent = t[0]; b.className = 'kt-terbaca ' + t[1]; } }
 
@@ -637,13 +686,13 @@
       if (!dilihat) { dilihat = {}; semua.forEach(function (x) { dilihat[x] = 1; }); }
       semua.forEach(function (x) { if (!dilihat[x]) { n++; if (x[0] === 'p') baru[x.slice(1)] = true; } });
       b.hidden = false; $('[data-r-kabar-n]').textContent = n || ''; $('[data-r-kabar-n]').hidden = !n;
-      if (n && n !== Number(b.dataset.n || 0)) umumkanJam('Ada kabar baru dari panitia. Buka "Panitia" di atas soal.');
+      if (n && n !== Number(b.dataset.n || 0)) umumkanJam('Ada kabar baru dari panitia. Buka "Kabar dan tanya panitia" di atas soal.');
       b.dataset.n = n;
-      daftarPengumuman($('[data-r-pengumuman]'), baru);
+      daftarPengumuman($('[data-r-pengumuman]'), baru, soalku);
       $('[data-r-tanpa]').hidden = K.pengumuman.length > 0;
       $('[data-r-tanya-daftar]').replaceChildren.apply($('[data-r-tanya-daftar]'), (p.tanya || []).slice().reverse().map(function (t) {
         var li = el('li', !dilihat['t' + t.no] && t.jawaban != null ? 'baru' : null);
-        li.appendChild(el('p', null, (t.soal ? 'Soal ' + t.soal + ': ' : '') + t.isi)); li.appendChild(el('p', t.jawaban != null ? 'kt-balas' : 'mono-dim', t.jawaban != null ? 'Panitia: ' + t.jawaban : 'Menunggu jawaban panitia'));
+        li.appendChild(el('p', null, (t.soal ? 'Soal ' + (nomorKe[t.soal] || t.soal) + ': ' : '') + t.isi)); li.appendChild(el('p', t.jawaban != null ? 'kt-balas' : 'mono-dim', t.jawaban != null ? 'Panitia: ' + soalku(t.jawaban) : 'Menunggu jawaban panitia'));
         return li;
       }));
       b._semua = semua;
@@ -651,7 +700,7 @@
     function siapkanKabar(soal) {
       var b = $('[data-r-kabar]'), f = $('[data-r-tanya]');
       if (!b || !f) return;
-      soal.forEach(function (q) { var o = el('option', null, 'Soal ' + q.no); o.value = q.no; f.soal.appendChild(o); });
+      soal.forEach(function (q) { var o = el('option', null, 'Soal ' + tampilNo(q)); o.value = q.no; f.soal.appendChild(o); });
       b.addEventListener('toggle', function () { if (b.open) { (b._semua || []).forEach(function (x) { dilihat[x] = 1; }); $('[data-r-kabar-n]').hidden = true; b.dataset.n = 0; } });
       f.addEventListener('submit', function (ev) {
         ev.preventDefault();
@@ -676,15 +725,24 @@
       }, function (e) {
         kirimJalan = null;
         if (e.message === 'tutup') { tamat = true; keluar(); return; }
+        if (e.kode === 'perangkat lain' && J) J.lain();
         Object.keys(kirim).forEach(function (no) { if (!(no in tertunda)) tertunda[no] = kirim[no]; });
         status.classList.add('no');
-        status.textContent = e.kode === 'habis' || e.kode === 'masuk' ? 'Sesimu berakhir. Masuk lagi di tab lain, lalu kembali ke sini.' : e.net && K.server ? 'Koneksi terputus. Jawabanmu aman di perangkat ini dan dikirim lagi otomatis.' : 'Belum tersimpan. Jangan tutup halaman ini.';
+        status.textContent = e.kode === 'perangkat lain' ? 'Ruang ini terbuka di perangkat lain.' : e.kode === 'habis' || e.kode === 'masuk' ? 'Sesimu berakhir. Masuk lagi di tab lain, lalu kembali ke sini.' : e.net && K.server ? 'Koneksi terputus. Jawabanmu aman di perangkat ini dan dikirim lagi otomatis.' : 'Belum tersimpan. Jangan tutup halaman ini.';
         if (K.server && !timer) timer = setTimeout(simpanDiam, 4000);
         throw e;
       });
       return kirimJalan;
     }
     function simpanDiam() { simpan().catch(function () {}); }
+    var aturanJaga = {}, keluarAwal = 0;
+    function mulaiJaga() {
+      var akun = window.PBAkun.get();
+      J = window.PBJaga.mulai({ aturan: aturanJaga, keluar: keluarAwal, kunci: 'kontes:' + K.slug + ':' + akun.id + ':' + p.mulai, nama: akun.nama || '', area: $('[data-soal]'), tanda: $('[data-jaga-tanda]'), masuk: Simpanan.jaga.masuk,
+        // what was typed last goes first: at the limit the server hands in
+        catat: function (apa, d) { return simpan().catch(function () {}).then(function () { return Simpanan.jaga.catat(apa, d); }); },
+        habis: function () { if (tamat) return; tamat = true; keluar(); } });
+    }
     // the page is being closed or hidden: do not wait for an earlier request
     function simpanAkhir() { simpan(true).catch(function () {}); }
     function kumpul() {
@@ -715,7 +773,12 @@
     (function buka() {
       Simpanan.ambil(K).then(function (x) {
         if (!x || x.kumpul || (!K.server && !K.soalTerbit)) { location.replace('index.html' + Q); return null; }
-        return Promise.resolve(K.server ? Simpanan.soal().then(function (soal) { isiRuang(soal, x); p = x; if (LATIHAN) $('[data-ruang] [data-k-nama]').textContent = 'Latihan: ' + K.nama; else siapkanKabar(soal); }) : null).then(function () {
+        return Promise.resolve(K.server ? soalKu().then(function (r) {
+          var soal = r.soal;
+          keluarAwal = r.keluar; aturanJaga = r.jaga;
+          soal.forEach(function (q) { if (q.tampil) nomorKe[q.no] = q.tampil; });
+          isiRuang(soal, x, r.jaga.acakOpsi ? r.benih : ''); p = x;
+          if (LATIHAN) $('[data-ruang] [data-k-nama]').textContent = 'Latihan: ' + K.nama; else siapkanKabar(soal); }) : null).then(function () {
           p = x;
           isian = $all('[data-jawab]');
           isian.forEach(dengar);
@@ -727,8 +790,9 @@
           $('[data-ruang]').hidden = false;
           isian.forEach(baca); tampilRagu();
           $all('[data-ragu]').forEach(function (b) { b.addEventListener('click', function () { var n = b.getAttribute('data-ragu'); if (ragu[n]) delete ragu[n]; else ragu[n] = 1; try { localStorage.setItem(RAGU, JSON.stringify(ragu)); } catch (e) {} tampilRagu(); }); });
+          if (Simpanan.jaga && window.PBJaga.aktif(aturanJaga)) mulaiJaga();
           simpanDiam();
-          if (window.PBUjian) window.PBUjian.gulung({ bar: $('[data-alat]'), jam: jam, soal: function () { return $all('.kt-soal'); }, nomor: function (x) { return x.id.slice(5); } });
+          if (window.PBUjian) window.PBUjian.gulung({ bar: $('[data-alat]'), petak: $('[data-indeks]'), atas: $('[data-ru-bar]'), jam: jam, soal: function () { return $all('.ru-lembar > [id]'); }, nomor: function (x) { var n = x.id.slice(5); return nomorKe[n] || n; } });
           detak(); setInterval(detak, 250);
           if (Simpanan.denyut) setInterval(denyut, 30000);
         });
@@ -740,16 +804,11 @@
       });
     })();
 
-    // the clock sits right under the site header, whose height depends on the screen
-    var kepala = $('.topbar');
-    function letak() { document.body.style.setProperty('--kt-kepala', (kepala && getComputedStyle(kepala).position === 'sticky' ? kepala.offsetHeight - 1 : 0) + 'px'); }
-    letak(); window.addEventListener('resize', letak);
-
     function dengar(x) {
       x.addEventListener('input', function () {
         tertunda[x.getAttribute('data-jawab')] = nilaiDari(x);
         status.textContent = 'Menyimpan…';
-        titik(); baca(x);
+        titik(); baca(x); tandaiOpsi(x);
         clearTimeout(timer); timer = setTimeout(simpanDiam, K.server ? 1200 : 400);
       });
       // Enter goes to the next answer
@@ -776,12 +835,13 @@
     $all('[data-kumpul]').forEach(function (b) {
       b.addEventListener('click', function () {
         var nomor = function (x) { return x.getAttribute('data-jawab') || x.getAttribute('data-uraian'); };
+        var urut = function (a, b) { return (nomorKe[a] || a) - (nomorKe[b] || b); };
         var kosong = isian.filter(function (x) { return !terisi(x); }).map(nomor), salahBaca = isian.filter(function (x) { return x.type === 'text' && terbaca(x.value)[1]; }).map(nomor);
         var tanpaFoto = $all('[data-uraian]:not(.on)').map(nomor), yakin = Object.keys(ragu).filter(function (n) { return $('[data-ragu="' + n + '"]'); });
         var isi = $('[data-dialog-isi]'), ul = el('ul', 'kt-ringkas');
         function satu(t, no) {
           if (!no.length) return;
-          var li = el('li', null, t + ' '); no.forEach(function (n) { var a = el('a', null, n); a.href = '#soal-' + n; a.addEventListener('click', function () { dialog.close(); }); li.appendChild(a); li.appendChild(document.createTextNode(' ')); }); ul.appendChild(li);
+          var li = el('li', null, t + ' '); no.sort(urut).forEach(function (n) { var a = el('a', null, nomorKe[n] || n); a.href = '#soal-' + n; a.addEventListener('click', function () { dialog.close(); }); li.appendChild(a); li.appendChild(document.createTextNode(' ')); }); ul.appendChild(li);
         }
         satu('Masih kosong: soal', kosong); satu('Belum ada foto: soal', tanpaFoto); satu('Tidak terbaca sebagai angka: soal', salahBaca); satu('Ditandai ragu-ragu: soal', yakin);
         isi.replaceChildren(ul.children.length ? ul : el('p', null, 'Semua soal sudah terisi.'), el('p', null, 'Setelah dikumpulkan, jawaban tidak bisa diubah.' + (K.server && !LATIHAN && K.uraian && K.unggah ? ' Foto uraian masih bisa diunggah selama ' + K.unggah + ' menit.' : '')));

@@ -83,6 +83,8 @@ contest, medal or participation, score, rank, dates and a code. `sertifikat.html
 the browser, and anyone can check a code or the QR on that page. It reads the current results, so a
 corrected mark also corrects the certificate, and someone disqualified has none.
 
+Step "Pengawasan" of the form decides how strictly participants are watched: docs/jaga-ujian.md.
+
 ## Practice and official contests
 
 | | `latihan` | `resmi` with the server on ([`server.md`](server.md)) |

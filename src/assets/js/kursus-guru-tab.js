@@ -29,7 +29,12 @@
     K.rpc('kursus_saya').then(function (s) {
       var L = [[c.kode, c.d.nama + ' (kelas ini)']].concat(s.mengajar.filter(function (k) { return k.slug !== c.kode && !k.ganti; }).map(function (k) { return [k.slug, k.nama]; }));
       var ke = K.pilihan('Salin ke kelas', L, L[L.length > 1 ? 1 : 0][0]);
-      return A.dialog('Salin "' + t.judul + '"', [el('p', 'Salinannya masih tersembunyi. Atur waktunya di kelas tujuan, lalu tampilkan.'), ke], 'Salin', function () { return K.rpc('kursus_tugas_salin', { nomor: t.no, kode: ke.masukan.value }); })
+      return A.dialog('Salin "' + t.judul + '"', [el('p', 'Salinannya masih tersembunyi. Atur waktunya di kelas tujuan, lalu tampilkan.'), ke], 'Salin', function () {
+        return K.rpc('kursus_tugas_salin', { nomor: t.no, kode: ke.masukan.value }).then(function (n) {
+          // the protection goes along; without supabase/jaga-ujian.sql there is none
+          return K.rpc('ujian_info', { jenis: 'kuis', kunci: String(t.no) }).then(function (r) { return Object.keys(r.jaga).length ? K.rpc('ujian_atur', { nomor: n, p: r.jaga }) : null; }).catch(function (e) { if (e.status !== 404) A.bilang('Tugas disalin, tetapi pengawasannya tidak ikut. Atur lagi di salinannya.', 'no'); });
+        });
+      })
         .then(function (ya) { if (ya) c.muat().then(function () { A.bilang('Tugas disalin.', 'ok'); }); });
     }).catch(A.gagal);
   }

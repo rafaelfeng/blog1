@@ -23,8 +23,8 @@ function simulasiPage({ site, tax, reg, items, papan }) {
     <div data-simulasi><p class="muted" role="status">Memuat bank soal…</p></div>
     <noscript><p class="muted">Simulasi memerlukan JavaScript.</p></noscript>
     <script type="application/json" data-simulasi-isi>${json(isi)}</script>
-    ${['kontes', 'kelola-kontes', 'alat-ujian', 'simulasi'].map((f) => `<link rel="stylesheet" href="${rel}assets/css/${f}.css">`).join('')}
-    ${['daftar', 'aman', 'answers', 'konteslib', 'kontes-alat', 'alat-ujian', 'simulasi'].map((f) => `<script src="${rel}assets/js/${f}.js"></script>`).join('')}`;
+    ${['kontes', 'kelola-kontes', 'alat-ujian', 'ruang-ujian', 'jaga-ujian', 'simulasi'].map((f) => `<link rel="stylesheet" href="${rel}assets/css/${f}.css">`).join('')}
+    ${['daftar', 'aman', 'answers', 'konteslib', 'kontes-alat', 'alat-ujian', 'jaga-ujian', 'jaga-atur', 'simulasi'].map((f) => `<script src="${rel}assets/js/${f}.js"></script>`).join('')}`;
   return layout({ site, rel, title: 'Simulasi ujian', nav: 'latihan', bodyClass: 'tool-page bank-page paket-do sm clean', body });
 }
 

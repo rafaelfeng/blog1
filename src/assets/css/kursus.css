@@ -192,14 +192,6 @@ details[data-s="batal"] :is(.ks-tgl b, .ks-sesi-nama strong) { text-decoration: 
 .ks-opsi > li[data-s="pilih"] { background: #E9EEFD; border-color: var(--biru); }
 .ks-opsi > li[data-s="benar"] { background: #DDEBDF; border-color: #2E6B3A; color: #1F5A2E; }
 .ks-opsi > li[data-s="salah"] { background: #F3DEDC; border-color: #B0605A; color: #8F2F2F; }
-.ks-kerja-bar { position: sticky; top: 68px; z-index: 5; margin: 0 0 20px; padding: 12px 18px; background: var(--card); border: 1px solid var(--rule); border-radius: 0 0 var(--r) var(--r); box-shadow: 0 14px 30px -22px rgba(18, 26, 62, .5); }
-.ks-kerja-atas { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
-.ks-kerja-atas > span { flex: 1 1 60px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ks-kerja-atas .btn { margin-left: auto; padding: 8px 16px; }
-.ks-nomor { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; max-height: 84px; overflow: auto; padding: 2px; }
-.ks-nomor a { position: relative; display: grid; place-items: center; min-width: 38px; height: 38px; border: 1px solid #97A3CC; border-radius: 10px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-2); text-decoration: none; }
-.ks-nomor a[data-isi="1"] { background: var(--biru); border-color: var(--biru); color: #fff; }
-.ks-nomor a[data-tanda="1"]::after { content: ""; position: absolute; top: -3px; right: -3px; width: 12px; height: 12px; border-radius: 50%; background: var(--kuning); border: 2px solid var(--card); }
 .ks-foto, .ks-foto img { display: block; }
 .ks-foto img { width: 132px; height: 168px; object-fit: cover; border: 1px solid var(--rule); border-radius: 10px; background: #fff; }
 .ks-foto-baris { display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 0; }
@@ -267,9 +259,6 @@ details[data-s="batal"] :is(.ks-tgl b, .ks-sesi-nama strong) { text-decoration: 
 }
 @media (max-width: 640px) {
   .ks-kotak, .ks-soalan { padding: 16px; }
-  .ks-kerja-bar { top: 62px; padding: 10px 12px; margin-inline: -6px; }
-  .ks-nomor { flex-wrap: nowrap; }
-  .ks-nomor a { flex: none; }
   .ks-hasil-atas .ks-sudut svg { width: 140px; }
 }
 
