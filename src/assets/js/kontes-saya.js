@@ -26,7 +26,7 @@
   }
   function masuk() {
     var next = window.PBAkun.sini();
-    return hampa('Masuk untuk melihat halaman ini.', 'Nilai, peringkat, dan sertifikat tersimpan di akunmu. Akun gratis.', [tautan('Masuk', ROOT + 'login.html' + next, 'btn'), tautan('Daftar gratis', ROOT + 'daftar.html' + next, 'btn btn-ghost')]);
+    return hampa('Masuk untuk melihat halaman ini.', 'Nilai, peringkat, dan sertifikatmu tersimpan di akunmu. Membuatnya gratis.', [tautan('Masuk', ROOT + 'login.html' + next, 'btn'), tautan('Daftar gratis', ROOT + 'daftar.html' + next, 'btn btn-ghost')]);
   }
 
   // ---------------------------------------------------------------- own contests
@@ -34,7 +34,7 @@
     return Promise.all([S.rpc('kontes_riwayat'), S.rpc('kontes_statusku'), S.rpc('kontes_daftar', {}, { tamu: true })]).then(function (r) {
       var riwayat = r[0], now = r[2][0] ? r[2][0].sekarang : Date.now();
       var nanti = r[2].filter(function (k) { return r[1][k.slug] === 'terdaftar' && k.selesai > now; }).sort(function (a, b) { return a.mulai - b.mulai; });
-      if (!riwayat.length && !nanti.length) { ganti(hampa('Kamu belum mengikuti kontes.', 'Setelah kontes pertamamu, nilai, peringkat, dan sertifikatmu tersimpan di sini.', tautan('Lihat jadwal kontes', 'index.html', 'btn'))); return; }
+      if (!riwayat.length && !nanti.length) { ganti(hampa('Kamu belum mengikuti kontes.', 'Belum pernah ikut? Setelah kontes pertamamu, nilai, peringkat, dan sertifikatnya tersimpan di sini.', tautan('Lihat jadwal kontes', 'index.html', 'btn'))); return; }
       var nilai = riwayat.filter(function (k) { return k.nilai != null && !k.gugur && k.maks > 0; }), M = {}, terbaik = nilai.filter(function (k) { return k.peringkat; }).sort(function (a, b) { return a.peringkat / a.peserta - b.peringkat / b.peserta; })[0];
       nilai.forEach(function (k) { k.persen = Math.max(0, 100 * k.nilai / k.maks); k.dapat = Lib.penghargaan(k.nilai, k.medali); if (k.dapat) M[k.dapat] = (M[k.dapat] || 0) + 1; });
       var jumlahM = (M.Emas || 0) + (M.Perak || 0) + (M.Perunggu || 0);

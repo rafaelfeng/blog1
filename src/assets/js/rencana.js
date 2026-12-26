@@ -61,7 +61,7 @@
       lanjut.textContent = (p.selesai ? 'Lanjutkan minggu ' : 'Mulai minggu ') + (p.minggu + 1);
       $('[data-rc-ulang]').hidden = $('[data-rc-henti]').hidden = !ikut;
       if (ikut) {
-        $('[data-rc-ket]').textContent = p.tamat ? 'Semua soalnya selesai. Lanjutkan ke jenjang berikutnya atau buat latihan sendiri.'
+        $('[data-rc-ket]').textContent = p.tamat ? 'Semua soalnya selesai. Hebat! Lanjut ke jenjang berikutnya, atau racik latihanmu sendiri.'
           : 'Dimulai ' + tanggal(atur.mulai) + '. Menurut jadwal sekarang minggu ' + (p.jadwal + 1) + (p.minggu < p.jadwal ? ', kamu masih di minggu ' + (p.minggu + 1) + '. Tidak apa-apa, lanjutkan dari sana.' : p.minggu > p.jadwal ? ', kamu sudah di minggu ' + (p.minggu + 1) + '.' : '.');
       }
     });

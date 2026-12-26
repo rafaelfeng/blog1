@@ -8,6 +8,7 @@
 .ld-hero h1 { font-weight: 800; font-size: clamp(2.5rem, 5.1vw, 4.2rem); line-height: 1.04; letter-spacing: -.045em; margin: 0 0 20px; text-wrap: balance; }
 .ld-hero h1.ld-klaim { font-size: clamp(2.2rem, 4.3vw, 3.4rem); line-height: 1.1; }
 .ld-lead { font-size: 1.12rem; line-height: 1.6; max-width: 33em; margin: 0 0 28px; color: var(--ink-2); }
+.is-malam .ld-search { border-color: var(--h-putih); }
 .ld-search { display: flex; max-width: 540px; padding: 6px; border: 2px solid var(--biru); border-radius: 18px; background: #fff; box-shadow: 0 18px 40px -26px rgba(35, 64, 214, .7); transition: box-shadow .2s; }
 .ld-search:focus-within { box-shadow: 0 0 0 5px rgba(35, 64, 214, .16); }
 .situs .ld-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; padding: 11px 14px; color: var(--ink); }
@@ -69,15 +70,64 @@
 .sdt figcaption { max-width: 27em; min-height: 3.2em; margin: 10px auto 0; text-align: center; font-size: .95rem; line-height: 1.55; color: var(--ink-2); }
 .sdt figcaption strong { color: var(--ink); }
 
+/* the sheet that turns through classes and contests (sorotan.js). All cards lie in one grid cell, so the
+   sheet is as high as the highest one and nothing on the page moves when it turns */
+.sr { --kl-putih: #fff; --kl-tinta: #121A3E; --kl-kuning: #FFCF33; min-width: 0; padding: 10px; border-radius: 28px; background: var(--card); color: var(--ink); box-shadow: 0 40px 80px -40px rgba(4, 8, 40, .9); }
+.sr ul { list-style: none; display: grid; margin: 0; padding: 0; }
+.sr li { grid-area: 1 / 1; display: flex; flex-direction: column; min-width: 0; visibility: hidden; opacity: 0; }
+.sr li:is([data-kini], :only-child), .sr:not(:has([data-kini])) li:first-child { visibility: visible; opacity: 1; }
+.sr .kl-sampul { position: relative; height: 200px; border-radius: 20px; background: linear-gradient(140deg, color-mix(in srgb, var(--w) 84%, #fff), var(--w) 45%, color-mix(in srgb, var(--w) 60%, #000)); }
+.situs .sr-tanggal { position: absolute; left: 26px; top: 50%; margin: 0; transform: translateY(-50%); font: 700 1.25rem/1.2 "Gabarito", var(--font); color: var(--kl-putih); }
+.sr-tanggal strong { display: block; font-size: 5rem; line-height: .95; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.sr-isi { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 20px 18px 14px; }
+.sr-isi p { margin: 0; }
+.sr-isi .sr-label { padding: 1px 9px; border-radius: 7px; font-size: .88rem; font-weight: 700; background: var(--kl-kuning); color: var(--kl-tinta); }
+.situs .sr h2 { margin: 8px 0 6px; font-size: 1.62rem; font-weight: 800; line-height: 1.15; letter-spacing: -.03em; color: var(--ink); text-wrap: balance; overflow-wrap: anywhere; }
+.sr-isi .sr-teks { line-height: 1.5; color: var(--ink-2); }
+.sr-isi .sr-fakta { margin: 10px 0 16px; font-size: .93rem; font-weight: 600; color: var(--ink-3); }
+.sr-isi .btn { margin-top: auto; }
+.situs .is-malam .sr a:focus-visible, .sr button:focus-visible { outline: 3px solid var(--biru); outline-offset: 2px; }
+.sr-kendali { display: flex; align-items: center; gap: 2px; padding: 4px 8px 4px 12px; }
+.sr-kendali[hidden] { display: none; }
+.sr-titik { display: flex; margin-right: auto; }
+.sr-titik button { padding: 12px 6px 12px 0; border: 0; background: none; cursor: pointer; }
+.sr-titik button::before { content: ""; display: block; width: 26px; height: 5px; border-radius: 5px; background: linear-gradient(var(--biru), var(--biru)) 0 0 / 0 100% no-repeat, var(--rule); }
+.sr-titik button[aria-current]::before { width: 44px; background-size: 100% 100%, auto; }
+.sr-kendali > button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--ink-2); cursor: pointer; }
+.sr-kendali > button:hover { background: var(--biru-muda); color: var(--biru); }
+.sr-kendali svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.sr-kendali .m { fill: currentColor; display: none; }
+.sr-kendali [data-diam="1"] .m { display: inline; }
+.sr-kendali [data-diam="1"] .j { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .sr li { transition: opacity .5s var(--ease), visibility .5s; }
+  .sr[data-jalan] .sr-titik button[aria-current]::before { animation: sr-isi 7s linear; }
+  @keyframes sr-isi { from { background-size: 0 100%, auto; } }
+}
+
+/* why a class, beside a moment from one */
+.ld-kelas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 72px; align-items: center; }
+.ld-kelas > div:first-child > p { margin: 14px 0 0; max-width: 36em; color: var(--ink-2); }
+.ld-kelas > div:first-child > ul { list-style: none; margin: 26px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+.ld-kelas > div:first-child > ul > li { padding: 14px 0; border-bottom: 1px solid var(--rule); color: var(--ink-2); }
+.ld-kelas li strong { display: block; font-size: 1.1rem; color: var(--ink); }
+.ld-kelas > div:first-child > p.ld-cta { margin-top: 24px; }
+.ld-kelas .ld-papan { border: 1px solid var(--rule); box-shadow: 0 40px 70px -50px rgba(18, 26, 62, .55); }
+
+/* one band for the contests */
+.ld-lomba { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 56px; align-items: center; padding: 34px 40px; border-radius: 26px; border: 1px solid var(--rule); background: linear-gradient(120deg, var(--card) 40%, var(--biru-muda)); }
+.ld-lomba p { margin: 8px 0 0; max-width: 44em; color: var(--ink-2); }
+.ld-lomba .ld-cta { display: grid; justify-items: center; gap: 12px; margin: 0; }
+
 /* what is in the bank, in four numbers */
-.ld-isi { list-style: none; display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 16px 32px; margin: 0; padding: 26px 0; border-top: 2px solid var(--ink); }
+.ld-isi { list-style: none; display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 16px 32px; margin: 0 0 26px; padding: 22px 0 0; border-top: 2px solid var(--ink); }
 .ld-isi li { display: flex; align-items: baseline; gap: 10px; color: var(--ink-2); font-weight: 600; }
 .ld-isi strong { font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: var(--ink); }
 
 /* ---------- sections ---------- */
 .ld-section { padding-top: 84px; }
 .ld-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; margin: 0 0 26px; }
-.ld-head h2, .ld-buku h2, .ld-bank h2, .ko-temu h2, .ko-tanya h2 { font-weight: 800; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.12; letter-spacing: -.04em; margin: 0; text-wrap: balance; }
+.ld-head h2, .ld-buku h2, .ld-kelas h2, .ld-lomba h2, .ko-temu h2, .ko-tanya h2 { font-weight: 800; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.12; letter-spacing: -.04em; margin: 0; text-wrap: balance; }
 .ld-head p { flex: 1 1 20em; margin: 0; color: var(--ink-3); }
 .ld-head a { margin-left: auto; }
 
@@ -168,6 +218,14 @@
 .ko-temu dl > div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 4px 20px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
 .ko-temu dt { font-weight: 800; font-size: 1.1rem; }
 .ko-temu dd { margin: 0; color: var(--ink-2); }
+.ko-ortu h2 { font-weight: 800; font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -.03em; margin: 0; }
+.ko-ortu p { max-width: 44em; margin: 10px 0 0; color: var(--ink-2); }
+.ko-ortu p + p { margin-top: 18px; }
+/* on a phone the way in stays in sight between the head and the footer */
+.ko-pita { display: none; }
+@media (max-width: 720px) {
+  html:not([data-level~="masuk"]) .ko-pita:not([hidden]) { position: fixed; z-index: 30; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 18px calc(10px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--rule); box-shadow: 0 -14px 30px -22px rgba(18, 26, 62, .6); font-weight: 600; font-size: .94rem; }
+}
 .ko-tanya { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 56px; }
 .ko-tanya > div { border-top: 2px solid var(--ink); }
 .ko-tanya details { border-bottom: 1px solid var(--rule); }
@@ -179,14 +237,6 @@
 .ko-tanya summary:focus-visible { outline: 3px solid var(--biru); outline-offset: 2px; }
 .ko-tanya details p { margin: 0; padding: 0 2px 20px; max-width: 62ch; color: var(--ink-2); }
 .ko-tanya > div > p { margin: 18px 2px 0; }
-
-/* the problem bank that the classes use */
-.ld-bank { margin-top: 92px; padding: 64px 0 0; background: linear-gradient(var(--biru-muda), transparent); }
-.ld-bank-atas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 56px; align-items: center; margin: 0 0 40px; }
-.ld-bank-atas > div:first-child p { margin: 12px 0 0; font-size: 1.06rem; color: var(--ink-2); max-width: 34em; }
-.ld-bank .ld-search { max-width: none; }
-.ld-bank .ld-cta { margin-top: 16px; }
-
 
 .ld-kegiatan { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 36px 28px; }
 .ld-kegiatan section { border-top: 2px solid var(--ink); padding-top: 18px; }
@@ -213,10 +263,11 @@
 
 @media (max-width: 960px) {
   .ld-hero-inner { grid-template-columns: 1fr; gap: 36px; padding-top: 40px; padding-bottom: 40px; }
-  .ld-bank-atas, .ko-temu, .ko-tanya { grid-template-columns: minmax(0, 1fr); }
+  .ld-kelas, .ko-temu, .ko-tanya { grid-template-columns: minmax(0, 1fr); }
   .ld-dk, .ld-dk[data-jumlah] { grid-template-columns: minmax(0, 1fr); }
   .ko-isi.ko-tiga { grid-template-columns: minmax(0, 1fr); }
   .is-malam .ld-hero-inner { padding-top: 44px; padding-bottom: 48px; }
+  .sr { max-width: 560px; width: 100%; justify-self: center; }
   .ld-papan { max-width: 560px; width: 100%; justify-self: center; }
   .ko-gambar { max-width: 440px; }
   .sdt { max-width: 520px; width: 100%; justify-self: center; }
@@ -227,7 +278,9 @@
   .ld-buku { margin-top: 60px; }
   .ld-filosofi { flex-direction: column; align-items: flex-start; gap: 20px; }
   .ld-grafik { width: 220px; }
-  .ld-bank { margin-top: 64px; padding-top: 44px; }
+  .ld-lomba { grid-template-columns: minmax(0, 1fr); padding: 26px 22px; }
+  .ld-lomba .ld-cta { justify-items: start; }
+  .sr .kl-sampul { height: 168px; }
   .ko-isi { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .ko-temu dl > div { grid-template-columns: minmax(0, 1fr); }
   .ld-isi { grid-template-columns: 1fr 1fr; padding: 20px 0; }

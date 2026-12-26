@@ -16,7 +16,7 @@ function simulasiPage({ site, tax, reg, items, papan }) {
   const lembar = [2, 0, 3, 1, 2, 4, 0].map((isian, b) => [0, 1, 2, 3, 4].map((k) => `<circle cx="${70 + k * 34}" cy="${40 + b * 30}" r="10"${k === isian && b < 5 ? ' class="p"' : ''}/>`).join('') + `<path d="M30 ${40 + b * 30}h14"/>`).join('');
   const body = `<header class="sm-hero">
       <div><h1>Simulasi ujian</h1>
-        <p>Kerjakan naskah lomba asli atau racikanmu sendiri, dengan jam, lembar jawaban, dan kertas coretan. Setelahnya kamu tahu topik mana yang sudah kuat dan soal mana yang makan waktu.</p>
+        <p>Rasakan suasana lomba sebelum harinya tiba. Pilih naskah asli atau racik sendiri, kerjakan dengan waktu berjalan, lalu lihat topik mana yang sudah kuat dan soal mana yang makan waktu.</p>
         <p class="sm-angka"><span><strong>${papan.toLocaleString('id-ID')}</strong> naskah asli</span><span><strong>${items.length.toLocaleString('id-ID')}</strong> soal untuk diracik</span></p></div>
       <svg viewBox="0 0 240 260" aria-hidden="true"><rect x="8" y="8" width="224" height="244" rx="18"/>${lembar}</svg>
     </header>

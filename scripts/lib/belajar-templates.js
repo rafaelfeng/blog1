@@ -72,7 +72,7 @@ function penawaran(site, rel) {
   if (!kata) return '';
   return `<section class="lk-tawar" data-lk-belum aria-labelledby="lk-tawar">
       <div><p class="lk-premium">Premium</p><h2 id="lk-tawar">Terbuka penuh untuk ${kata}</h2>
-        <p>Tidak ada biaya tambahan. Begitu ${[kelas && 'kelas', buku && 'buku'].filter(Boolean).join(' atau ')}mu aktif, semua minggu terbuka di akun yang sama.</p>
+        <p>Tidak ada biaya tambahan. Begitu ${[kelas && 'kelas', buku && 'buku'].filter(Boolean).join(' atau ')}mu aktif, semua minggunya langsung terbuka di akunmu.</p>
         <p class="akun-actions">${tombol}</p></div>
       <dl><div><dt>Semua orang</dt><dd>${n ? `${gratisKata(n)} di setiap jenjang, lengkap dengan langkah dan alasannya` : 'Daftar tema setiap minggu'}</dd></div>
         <div><dt>Premium</dt><dd>Semua 12 minggu di jenjang SD, SMP, dan SMA</dd></div></dl>
@@ -98,12 +98,12 @@ function rencanaIndexPage({ site }) {
     site, rel, title: L.nama, nav: 'latihan', bodyClass: 'tool-page belajar-page langkah-page clean', skrip: ['langkah.js', 'rencana.js'],
     body: `${gayaLangkah(rel)}<nav class="mono-crumbs"><a href="${rel}index.html">Beranda</a><span>/</span><span class="here">${e(L.nama)}</span></nav>
     <header class="lk-atas"><div><h1 class="bk-title">${e(L.nama)}</h1>
-      <p class="bk-lead">Soal olimpiade dipecah menjadi langkah kecil, dan setiap langkah ada alasannya. Coba sendiri dulu, lalu buka satu langkah saat kamu buntu.</p>
+      <p class="bk-lead">Soal olimpiade terasa sulit karena langkahnya sering dilompati. Di sini tidak. Coba sendiri dulu, dan kalau buntu, buka satu langkah saja, lengkap dengan alasannya.</p>
       <p class="akun-actions"><a class="btn" href="#jenjang">Pilih jenjang</a>${L.gratis ? `<span class="muted">${gratisKata(L.gratis)} gratis.</span>` : ''}</p></div>
       ${contoh}</header>
-    <ol class="lk-alur"><li><h2>Pegang ide kuncinya</h2><p>Setiap minggu punya satu tema. Kamu membaca idenya sebelum melihat soal pertama.</p></li>
-      <li><h2>Kerjakan enam soal</h2><p>Dari yang mudah ke yang sulit. Jawabanmu diperiksa di tempat, dan langkahnya terbuka satu per satu.</p></li>
-      <li><h2>Ulangi yang belum bisa</h2><p>Di akhir minggu kamu melihat soal mana yang bisa sendiri dan mana yang perlu dicoba lagi.</p></li></ol>
+    <ol class="lk-alur"><li><h2>Pegang ide kuncinya</h2><p>Satu minggu, satu tema. Baca idenya dulu sebelum melihat soal pertama.</p></li>
+      <li><h2>Kerjakan enam soal</h2><p>Mulai dari yang mudah, makin lama makin sulit. Jawabanmu langsung diperiksa.</p></li>
+      <li><h2>Ulangi yang belum bisa</h2><p>Di akhir minggu, kembali ke soal yang tadi masih perlu bantuan.</p></li></ol>
     <section id="jenjang" aria-label="Jenjang"><ul class="rc-daftar">${kartu}</ul></section>
     ${penawaran(site, rel)}
     <script type="application/json" data-rencana-isi>${json(ringkas(site.rencana))}</script>`,
@@ -165,7 +165,7 @@ function materiMinggu({ tax, books }) {
 // ------------------------------------------------------------------ dashboard and bookmarks
 const perluMasuk = (untuk) => `<section class="login-card" data-bj-tamu hidden>
       <h1>${untuk}</h1>
-      <p>Daftar gratis atau masuk dulu. Kemajuan, soal tersimpan, dan catatanmu ikut ke setiap perangkat.</p>
+      <p>Masuk dulu, atau daftar gratis. Setelah itu kemajuan, soal tersimpan, dan catatanmu ikut ke mana pun kamu belajar.</p>
       <p class="akun-actions"><a class="btn" href="daftar.html" data-login-return>Daftar gratis</a><a class="btn btn-ghost" href="login.html" data-login-return>Masuk</a></p>
     </section>`;
 // names for the browser: topics with their field, and the topic of every chapter of the book
@@ -210,7 +210,7 @@ function simpananPage({ site, tax }) {
     body: `${gaya('')}<nav class="mono-crumbs"><a href="index.html">Beranda</a><span>/</span><a href="belajar.html">Dasbor belajar</a><span>/</span><span class="here">Soal tersimpan</span></nav>
     ${perluMasuk('Soal tersimpan')}
     <div data-bj-isi data-belajar-segar hidden>
-      <header class="bj-kepala"><div><h1 class="bk-title">Soal tersimpan</h1><p>Pilih soalnya, lalu cetak sebagai lembar latihan atau kerjakan di layar.</p></div><p class="bj-status" data-bj-status role="status"></p></header>
+      <header class="bj-kepala"><div><h1 class="bk-title">Soal tersimpan</h1><p>Soal yang kamu tandai berkumpul di sini. Cetak jadi lembar latihan, atau kerjakan langsung di layar.</p></div><p class="bj-status" data-bj-status role="status"></p></header>
       <div class="sp-alat">
         <div class="kl-jenjang" role="group" aria-label="Tampilkan"><button type="button" data-sp-saring="b" aria-pressed="true">Tersimpan <span class="n"></span></button><button type="button" data-sp-saring="c" aria-pressed="false">Bercatatan <span class="n"></span></button><button type="button" data-sp-saring="r" aria-pressed="false">Belum bisa <span class="n"></span></button></div>
         <label>Urutkan <select data-sp-urut><option value="baru">Terbaru disimpan</option><option value="mudah">Mudah ke sulit</option><option value="topik">Menurut topik</option></select></label>

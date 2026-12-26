@@ -84,7 +84,7 @@ function collectionPage({ site, kol, list, reg, items }) {
   const body = `<nav class="mono-crumbs"><a href="${rel}index.html">Beranda</a><span>/</span><span class="here">Koleksi kontes</span></nav>
     ${tabs(rel, 'koleksi')}
     <h1 class="bk-title">Koleksi kontes</h1>
-    <p class="bk-lead">${fmt(items.length)} soal dari ${list.length} kompetisi. Pilih kompetisi, lalu jenjang, tahun, dan babaknya.</p>
+    <p class="bk-lead">${fmt(items.length)} soal dari ${list.length} kompetisi. Pilih kompetisinya dulu, nanti tinggal pilih jenjang, tahun, dan babaknya.</p>
     <div class="kl-tools">
       <label class="bk-search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" data-kl-search placeholder="Cari kompetisi" aria-label="Cari kompetisi" autocomplete="off"></label>
       <div class="kl-jenjang" role="group" aria-label="Jenjang">
@@ -99,8 +99,8 @@ function collectionPage({ site, kol, list, reg, items }) {
         ${g.isi.some((x) => !x.c) ? `<div class="kl-nanti"><p>Belum ada soalnya:</p><ul>${g.isi.filter((x) => !x.c).map(entry).join('')}</ul></div>` : ''}
       </section>`).join('\n')}
     </div>
-    <p class="kl-empty" data-kl-empty hidden>Tidak ada kompetisi yang cocok.</p>
-    ${ajakKelas(site, rel, 'Bahas soalnya bersama pengajar', 'Kelas olimpiade memakai soal dari koleksi ini, lengkap dengan tugas dan kuisnya.')}
+    <p class="kl-empty" data-kl-empty hidden>Belum ada kompetisi yang cocok. Coba kata lain.</p>
+    ${ajakKelas(site, rel, 'Ada soal yang bikin penasaran?', 'Di kelas, soal-soal dari arsip ini dibedah bersama pengajar, langkah demi langkah.')}
     <script src="${rel}assets/js/koleksi.js"></script>
     <script src="${rel}assets/js/jejak.js"></script>`;
   return layout({ site, rel, title: 'Koleksi kontes', ket: `${site.klaim ? `${klaim(site)}. ` : ''}${fmt(items.length)} soal dari ${list.length} kompetisi, menurut jenjang, tahun, dan babak.`, nav: 'koleksi', bodyClass: 'tool-page bank-page koleksi-page clean', body });

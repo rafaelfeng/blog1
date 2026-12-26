@@ -29,8 +29,8 @@
     tulis('[data-bj-halo]', 'Halo, ' + window.PBAkun.label());
     tulis('[data-bj-status]', STATUS[B.status()]);
     var selesai = Object.keys(B.semua()).filter(function (k) { return B.semua()[k].d; }).length;
-    tulis('[data-bj-kalimat]', !selesai && !r.aktif ? 'Kerjakan satu soal di bawah ini, lalu pilih bagaimana hasilnya. Dasbor ini terisi dari situ.'
-      : angka(selesai) + ' soal selesai. ' + (r.hariIni >= t ? 'Target hari ini tercapai.' : r.hariIni ? 'Kurang ' + (t - r.hariIni) + ' soal lagi untuk target hari ini.' : r.sekarang ? 'Kerjakan satu soal hari ini supaya hitungan harimu tidak terputus.' : 'Mulai lagi hari ini dengan satu soal.'));
+    tulis('[data-bj-kalimat]', !selesai && !r.aktif ? 'Masih kosong, wajar. Kerjakan satu soal di bawah ini, pilih bagaimana hasilnya, dan dasbor ini mulai terisi.'
+      : angka(selesai) + ' soal selesai. ' + (r.hariIni >= t ? 'Target hari ini tercapai.' : r.hariIni ? 'Kurang ' + (t - r.hariIni) + ' soal lagi untuk target hari ini.' : r.sekarang ? 'Satu soal saja hari ini, supaya hitungan harimu tidak terputus.' : 'Mulai lagi hari ini dengan satu soal.'));
     tulis('[data-bj-runtut]', angka(r.sekarang));
     tulis('[data-bj-terpanjang]', r.terpanjang > r.sekarang ? 'Terpanjang ' + angka(r.terpanjang) + ' hari' : r.sekarang > 1 ? 'Ini yang terpanjang sejauh ini' : 'Satu soal sehari sudah cukup');
     tulis('[data-bj-hari]', angka(r.hariIni));
@@ -136,7 +136,7 @@
     var dinilai = Object.keys(per).reduce(function (n, t) { return n + per[t].sendiri + per[t].dibantu + per[t].belum; }, 0);
     k.innerHTML = l.length ? '<ul class="bj-lemah">' + l.slice(0, 4).map(function (x) {
       return '<li><div><strong>' + esc(N.t[x.t] || x.t) + '</strong><span class="muted">' + hasil(x) + '</span></div><a class="btn btn-ghost" href="bank/index.html?t=' + encodeURIComponent(x.t) + '&amp;jj=' + j + '&amp;o=mudah">Latih topik ini</a></li>';
-    }).join('') + '</ul>' : '<p class="muted">' + (dinilai >= 10 ? 'Belum ada topik yang tertinggal. Terus nilai hasilmu setelah mengerjakan soal.' : 'Setelah mengerjakan soal, pilih "Bisa sendiri", "Dengan bantuan", atau "Belum bisa". Topik muncul di sini setelah 3 soalnya kamu nilai.') + '</p>';
+    }).join('') + '</ul>' : '<p class="muted">' + (dinilai >= 10 ? 'Belum ada topik yang tertinggal. Bagus, pertahankan.' : 'Setelah mengerjakan soal, pilih "Bisa sendiri", "Dengan bantuan", atau "Belum bisa". Topik muncul di sini setelah 3 soalnya kamu nilai.') + '</p>';
 
     var ada = {};
     items.forEach(function (d) { var t = (d.t || [])[0]; if (t && d.jj === j) ada[t] = (ada[t] || 0) + 1; });

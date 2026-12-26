@@ -73,7 +73,7 @@ function bankIndexPage({ site, tax, items, awal = [] }) {
       <nav class="mono-crumbs"><a href="${rel}index.html">Beranda</a><span>/</span><span class="here">Bank soal</span></nav>
       ${require('./bank-paket').tabs(rel, 'semua')}
       <h1 class="bk-title">Cari soal</h1>
-      <p class="bk-lead">${items.length.toLocaleString('id-ID')} soal dari ${kompetisi} kompetisi dalam ${paket} paket. Saring menurut jenjang, bidang, tingkat, dan tahun.</p>
+      <p class="bk-lead">${items.length.toLocaleString('id-ID')} soal dari ${kompetisi} kompetisi. Ketik yang kamu cari, atau saring menurut jenjang, bidang, tingkat, dan tahun.</p>
       <div class="bk-search">${ICON_SEARCH}<input type="search" data-f="q" placeholder="Cari kata dalam soal, kompetisi, atau tahun (misalnya: lingkaran, OMITS 2012)" aria-label="Cari soal" autocomplete="off"><kbd title="Tekan / untuk mencari">/</kbd></div>
       <div class="bk-toolbar">
         <label class="bk-sort"><span class="mono-label">Urutkan</span>
@@ -201,9 +201,9 @@ function harianPage({ site, tax, now, byId }) {
   const olderWeeks = now.mingguan.slice(now.pekan ? 1 : 0, 27);
   const body = `<nav class="crumbs"><a href="${rel}index.html">Beranda</a> › Soal harian</nav>
     <h1>Soal harian</h1>
-    <p class="tool-lead">Satu soal baru setiap hari pukul 09.00 WIB, dan satu soal yang lebih menantang setiap Senin untuk dikerjakan selama sepekan. Terbuka untuk siapa saja.</p>
+    <p class="tool-lead">Satu soal baru setiap pagi pukul 09.00 WIB. Setiap Senin ada satu lagi yang lebih menantang, dan kamu punya sepekan untuk memikirkannya. Siapa saja boleh ikut.</p>
     ${now.hari || now.pekan ? `<div class="harian-grid">${card('hari', now.hari)}${card('pekan', now.pekan)}</div>` : '<p>Soal pertama akan muncul besok pukul 09.00 WIB.</p>'}
-    ${ajakKelas(site, rel, 'Buntu di soal hari ini?', 'Di kelas, pengajar menunjukkan cara memulainya, bukan hanya jawabannya.')}
+    ${ajakKelas(site, rel, 'Buntu di soal hari ini?', 'Itu wajar. Di kelas, pengajar menunjukkan cara memulainya, bukan cuma jawabannya.')}
     ${olderDays.length ? `<section class="harian-arsip"><h2>Soal sebelumnya</h2><ol>${olderDays.map(row).join('')}</ol></section>` : ''}
     ${olderWeeks.length ? `<section class="harian-arsip"><h2>Soal pekan sebelumnya</h2><ol>${olderWeeks.map(row).join('')}</ol></section>` : ''}
     <p class="harian-more"><a href="${rel}bank/index.html">Buka bank soal</a></p>`;

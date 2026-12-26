@@ -20,7 +20,7 @@
       return (urut === 'mudah' ? a.d.g - b.d.g : urut === 'topik' ? topik(a).localeCompare(topik(b)) || a.d.g - b.d.g : 0) || (b.s.b || b.s.w || 0) - (a.s.b || a.s.w || 0) || (a.d.id < b.d.id ? -1 : 1);
     });
   }
-  var KOSONG = { b: 'Belum ada soal tersimpan. Tekan "Simpan" di halaman soal atau di daftar soal, lalu soalnya muncul di sini.', c: 'Belum ada catatan. Tulis catatan pribadi di bawah setiap soal.', r: 'Tidak ada soal yang kamu tandai "Belum bisa".' };
+  var KOSONG = { b: 'Belum ada soal tersimpan. Kalau ketemu soal yang ingin kamu coba lagi nanti, tekan "Simpan".', c: 'Belum ada catatan. Kamu bisa menulisnya di bawah setiap soal, dan hanya kamu yang membacanya.', r: 'Tidak ada soal yang kamu tandai "Belum bisa".' };
 
   function baris(x) {
     var d = x.d, id = esc(d.id), href = 'bank/' + id + '/index.html';
