@@ -537,7 +537,7 @@ ${site.server ? `        if (a.server) { var b = document.querySelector('[data-l
         <p class="login-msg" data-login-msg aria-live="polite"></p>
       </form>
       ${site.server ? `<p class="akun-actions"><a class="btn btn-ghost" href="daftar.html" data-bawa-next>Daftar gratis</a> <a href="sandi.html" data-bawa-next>Lupa kata sandi?</a></p>
-      <p class="login-note">Guru dan pembeli buku lama bisa tetap masuk dengan nama penggunanya. Kamu tetap masuk di perangkat ini sampai menekan Keluar; di komputer bersama, jangan lupa keluar.</p>` : `<p class="login-note">Akun dibuat oleh admin setelah pembayaran diperiksa${jual ? '. Belum punya? <a href="beli.html">Beli buku</a>' : ''}. Kamu tetap masuk di perangkat ini sampai kamu keluar; di komputer bersama, jangan lupa keluar.</p>`}
+      <p class="login-note">${jual ? 'Guru dan pembeli buku lama' : 'Guru'} bisa tetap masuk dengan nama penggunanya. Kamu tetap masuk di perangkat ini sampai menekan Keluar; di komputer bersama, jangan lupa keluar.</p>` : `<p class="login-note">Akun dibuat oleh admin setelah pembayaran diperiksa${jual ? '. Belum punya? <a href="beli.html">Beli buku</a>' : ''}. Kamu tetap masuk di perangkat ini sampai kamu keluar; di komputer bersama, jangan lupa keluar.</p>`}
     </section>`),
   });
 }

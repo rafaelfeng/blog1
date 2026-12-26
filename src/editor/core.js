@@ -6,7 +6,8 @@
 //   Preview - renders LaTeX the same way as the website (OSNTex + KaTeX)
 //
 // Add a new tool by creating src/editor/panels/<name>.js that calls
-//   Editor.registerPanel({ id, label, scope: 'book' | 'chapter', order, render(el, ctx) })
+//   Editor.registerPanel({ id, label, scope: 'book' | 'chapter', order, buku, render(el, ctx) })
+//   buku: true hides the panel while the repository has no book
 // and adding a <script> tag for it in index.html. Nothing else needs to change.
 (function () {
   'use strict';
@@ -349,6 +350,7 @@
       });
     },
     outline: function (fresh) {
+      if (!CONFIG.book) return Promise.resolve({ parts: [] }); // no book in this repository
       return Book.file('inti.tex', fresh).then(function (f) { return OSNParse.parseOutline(f.text); });
     },
     chapter: function (slug, fresh) { return Book.file('bab/' + slug + '.tex', fresh); },
@@ -476,7 +478,7 @@
 
   function parseHash() {
     var parts = location.hash.replace(/^#\/?/, '').split('/');
-    if (parts[0] === 'bab' && parts[1]) return { scope: 'chapter', slug: parts[1], panel: parts[2] };
+    if (CONFIG.book && parts[0] === 'bab' && parts[1]) return { scope: 'chapter', slug: parts[1], panel: parts[2] };
     return { scope: 'book', panel: parts[1] };
   }
 
@@ -485,7 +487,7 @@
     var main = document.getElementById('main');
     Book.outline().then(function (outline) {
       renderSidebar(outline, r);
-      var list = panels.filter(function (p) { return p.scope === r.scope; });
+      var list = panels.filter(function (p) { return p.scope === r.scope && (CONFIG.book || !p.buku); });
       var panel = list.filter(function (p) { return p.id === r.panel; })[0] || list[0];
       var tabs = h('nav.tabs', null, list.map(function (p) {
         return h('a' + (p === panel ? '.active' : ''), { href: r.scope === 'chapter' ? '#/bab/' + r.slug + '/' + p.id : '#/book/' + p.id }, p.label);
@@ -507,6 +509,10 @@
   function renderSidebar(outline, r) {
     var side = document.getElementById('side');
     side.innerHTML = '';
+    if (!CONFIG.book) {
+      panels.filter(function (p) { return p.scope === 'book' && !p.buku; }).forEach(function (p) { side.appendChild(h('a.side-book', { href: '#/book/' + p.id }, p.label)); });
+      return;
+    }
     side.appendChild(h('a.side-book' + (r.scope === 'book' ? '.active' : ''), { href: '#/book' }, 'Struktur buku'));
     var n = 0;
     outline.parts.forEach(function (p, pi) {
@@ -526,9 +532,9 @@
     main.innerHTML = '';
     var input = h('input', { type: 'password', placeholder: 'github_pat_…', autocomplete: 'off' });
     main.appendChild(h('section.login', null,
-      h('h1', null, 'Editor Buku'),
+      h('h1', null, 'Editor'),
       h('p', null, 'Editor ini menyimpan perubahan langsung ke repositori GitHub ', h('code', null, CONFIG.repo),
-        ' (cabang ', h('code', null, CONFIG.branch), '). Setelah disimpan, situs dan PDF buku dibangun ulang otomatis.'),
+        ' (cabang ', h('code', null, CONFIG.branch), '). Setelah disimpan, situs dibangun ulang otomatis.'),
       h('p', null, 'Masukkan GitHub personal access token (fine-grained). Token hanya disimpan di browser ini.'),
       tokenSteps(),
       msg ? h('p.preview-error', null, msg) : null,

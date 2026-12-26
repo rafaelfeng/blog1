@@ -5,7 +5,7 @@
   var E = window.Editor, h = E.h;
 
   E.registerPanel({
-    id: 'struktur', label: 'Struktur buku', scope: 'book', order: 10,
+    id: 'struktur', label: 'Struktur buku', scope: 'book', order: 10, buku: true,
     render: function (el, ctx) {
       // work on a copy; nothing is written until "Simpan struktur"
       var parts = JSON.parse(JSON.stringify(ctx.outline.parts));

@@ -30,13 +30,11 @@ protect_content: true
 bot:
   mesin_pencari: true
 
-# Web editor (/editor/): where the book source lives on GitHub.
-# The editor saves every change as a commit there, and GitHub Actions rebuilds
-# the site and the PDFs.
+# Web editor (/editor/): the repository it works on. The editor saves every change as a
+# commit there, and GitHub Actions rebuilds the site.
 github:
   repo: rafaelfeng/blog1
   branch: master
-  book: osn-sma            # folder under content/
 
 # Front page, written like the book cover (src/assets/img/sampul.jpg).
 cover:
@@ -45,6 +43,9 @@ cover:
   series: "Seri #1"
   year: 2026
 
+# Belum ada buku di situs ini (content/<buku>/book.yml); bukunya disimpan di repositori privat. Bagian
+# `cover` dan `jual` dipakai lagi bila ada buku; nomor WhatsApp di bawah juga dipakai halaman lain.
+#
 # Buku berbayar, diperiksa manual. Kelas 2 (siswa): materi, soal, petunjuk, PDF edisi siswa.
 # Kelas 1 (guru): semuanya, termasuk jawaban, penyelesaian, dan PDF edisi guru.
 # Pembeli mengisi formulir di beli.html dan mengirim bukti transfer lewat WhatsApp; akunnya

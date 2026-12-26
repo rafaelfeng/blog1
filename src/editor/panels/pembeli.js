@@ -50,7 +50,7 @@
   }
 
   E.registerPanel({
-    id: 'pembeli', label: 'Pembeli', scope: 'book', order: 60,
+    id: 'pembeli', label: 'Pembeli', scope: 'book', order: 60, buku: true,
     render: function (el) {
       var state = { list: [], sha: null };
       var warn = h('div');

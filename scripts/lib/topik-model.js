@@ -1,7 +1,9 @@
 // The topic model of the problem database: learns which words belong to which topic.
 //
 // Training text, all from this repository:
-//   - the exercises of the book: every chapter teaches one topic (bab: in taksonomi.yml);
+//   - the exercises of the book, while its folder is here: every chapter teaches one topic (bab: in
+//     taksonomi.yml). Without the folder, the words of those exercises, without their text
+//     (content/bank/contoh-buku.json), so the topics of the bank stay the same;
 //   - problems whose topics an editor chose (klasifikasi.topik): every correction teaches it;
 //   - a few checked problems (content/bank/contoh-topik.yml), mostly English word problems;
 //   - the keywords of taksonomi.yml, so new topics and English words work from the start.
@@ -39,6 +41,12 @@ function bookExamples(tax) {
     return (lat ? lat.items : []).map((it) => ({ text: it.statement, topik: [topicOf[f.slice(0, -4)]], w: 1 }));
   });
 }
+// the same exercises as lists of words, for when the book is not in this repository
+function savedBookExamples() {
+  const f = path.join(BANK, 'contoh-buku.json');
+  if (fs.existsSync(BUKU) || !fs.existsSync(f)) return [];
+  return JSON.parse(fs.readFileSync(f, 'utf8')).map((x) => ({ f: x.kata, topik: [x.topik], w: 1 }));
+}
 function editorExamples(problems) {
   return (problems || []).filter((p) => p.meta.klasifikasi && [].concat(p.meta.klasifikasi.topik || []).length)
     .map((p) => ({ text: p.statement, topik: [].concat(p.meta.klasifikasi.topik), w: 2 }));
@@ -61,7 +69,7 @@ function keywordExamples(tax) {
 function train(examples, tax, glos) {
   const classes = Bank.topics(tax).map((t) => t.id);
   const g = Bank.glossaryIndex(glos);
-  const docs = examples.map((x) => ({ f: Bank.features(x.text, g), y: x.topik.map((t) => classes.indexOf(t)).filter((i) => i >= 0), w: x.w }))
+  const docs = examples.map((x) => ({ f: x.f || Bank.features(x.text, g), y: x.topik.map((t) => classes.indexOf(t)).filter((i) => i >= 0), w: x.w }))
     .filter((d) => d.f.length && d.y.length);
   const df = new Map();
   docs.forEach((d) => d.f.forEach((t) => df.set(t, (df.get(t) || 0) + 1)));
@@ -110,7 +118,7 @@ function train(examples, tax, glos) {
 // the model for the site build; problems = parsed bank problems (for the editor's choices)
 function load(tax, problems) {
   const t = tax || yaml.load(fs.readFileSync(path.join(BANK, 'taksonomi.yml'), 'utf8'));
-  return train([...bookExamples(t), ...editorExamples(problems), ...checkedExamples(problems), ...keywordExamples(t)], t, glossary());
+  return train([...bookExamples(t), ...savedBookExamples(), ...editorExamples(problems), ...checkedExamples(problems), ...keywordExamples(t)], t, glossary());
 }
 
 module.exports = { load, train, bookExamples, editorExamples, checkedExamples, keywordExamples, glossary };
