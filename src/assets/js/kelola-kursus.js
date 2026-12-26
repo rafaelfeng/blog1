@@ -11,10 +11,12 @@
   function kontak(x) { return el('span', [[x.kelas.replace(/,.*/, ''), x.sekolah, x.email].filter(Boolean).join(', '), x.wa ? ', ' : '', K.wa(x.wa, 'Halo ' + x.nama + ', ', x.wa)], { 'class': 'muted' }); }
 
   // ---------------------------------------------------------------- enrollment
+  // what this registration costs; a group is paid by the one who made it
+  function harga(k, m) { var g = m.grup; return !g ? K.harga(k) : g.ketua ? K.rupiah(g.total) + ' untuk grup ' + g.orang + ' orang (' + g.isi.length + ' sudah mendaftar)' : 'satu grup dengan ' + g.dari + ', dibayar ketuanya'; }
   function terima(k, m) {
-    var baru = m.status !== 'aktif' && d.versi, bayar = A.isian('Sudah dibayar (rupiah)', { type: 'number', min: 0, step: 500, nilai: k.harga || 0 }, 'Dicatat sebagai tagihan lunas dan masuk ke halaman Pembayaran. Isi 0 kalau belum ada pembayaran.'), untuk = A.isian('Untuk', { maxlength: 120, nilai: k.satuan === 'bulan' ? 'Iuran ' + K.bulan(Date.now()) : 'Pendaftaran' });
+    var baru = m.status !== 'aktif' && d.versi, bayar = A.isian('Sudah dibayar (rupiah)', { type: 'number', min: 0, step: 500, nilai: m.bayar == null ? k.harga || 0 : m.bayar }, 'Dicatat sebagai tagihan lunas dan masuk ke halaman Pembayaran. Isi 0 kalau belum ada pembayaran.'), untuk = A.isian('Untuk', { maxlength: 120, nilai: k.satuan === 'bulan' ? 'Iuran ' + K.bulan(Date.now()) : 'Pendaftaran' });
     var sampai = A.isian('Terbuka sampai', { type: 'date', nilai: m.sampai || '' }, 'Kosongkan jika terbuka sampai kelas selesai. Untuk kelas bulanan, isi hari terakhir yang sudah dibayar.'), catatan = A.isian('Catatan untuk murid', { maxlength: 400, nilai: m.catatan || '' });
-    dialog((m.status === 'aktif' ? 'Ubah masa kelas ' : 'Terima ') + m.nama, [el('p', k.nama + ', ' + K.harga(k) + '. Nomor pendaftaran ' + m.no + '.'), baru ? K.baris(bayar, untuk) : '', sampai, catatan], m.status === 'aktif' ? 'Simpan' : 'Terima di kelas', function () {
+    dialog((m.status === 'aktif' ? 'Ubah masa kelas ' : 'Terima ') + m.nama, [el('p', k.nama + ', ' + harga(k, m) + '. Nomor pendaftaran ' + m.no + '.' + (baru && m.grup && m.grup.ketua ? ' Seluruh grupnya ikut diterima, dan yang belum mendaftar bisa menyusul dengan kodenya.' : '')), baru ? K.baris(bayar, untuk) : '', sampai, catatan], m.status === 'aktif' ? 'Simpan' : 'Terima di kelas', function () {
       return K.rpc('kelola_kursus_murid', { kode: k.slug, p: Object.assign({ id: m.id, status: 'aktif', sampai: sampai.masukan.value, catatan: catatan.masukan.value }, baru ? { bayar: Number(bayar.masukan.value), judul: untuk.masukan.value } : {}) });
     }, m.nama + ' sekarang murid ' + k.nama + '.');
   }
@@ -22,6 +24,7 @@
     var catatan = A.isian('Alasan, dibaca murid', { maxlength: 400 });
     dialog(kata + ' ' + m.nama + '?', [el('p', status === 'berhenti' ? 'Akses ke kelas ditutup. Jurnal, nilai, dan rapornya tetap tersimpan.' : 'Pendaftarannya ditandai tidak diterima. Dia bisa mendaftar lagi.'), catatan], kata, function () { return K.rpc('kelola_kursus_murid', { kode: k.slug, p: { id: m.id, status: status, catatan: catatan.masukan.value } }); }, 'Tersimpan.', true);
   }
+  function bayar(k, m) { return m.bayar == null ? k.harga : m.bayar; }
   function tabPermintaan() {
     var L = [];
     d.kelas.forEach(function (k) { k.murid.forEach(function (m) { if (m.status === 'menunggu') L.push([k, m]); }); });
@@ -30,8 +33,8 @@
     return [bukti.length ? P.bagian('Bukti transfer', el('ul', bukti, { 'class': 'ks-baris' })) : '', el('h2', 'Pendaftaran kelas'), el('p', 'Tekan Periksa pembayaran untuk melihat bukti transfer atau mencatat konfirmasi WhatsApp; setelah diterima, murid langsung masuk kelas. Terima dipakai kalau kelasnya gratis atau dibayar nanti.', { 'class': 'muted' }),
       L.length ? el('ul', L.map(function (x) {
         var k = x[0], m = x[1];
-        return el('li', [el('div', [el('strong', m.nama), kontak(m), el('span', 'Nomor ' + m.no + ', ' + k.nama + ', ' + K.harga(k) + (k.kuota ? ', terisi ' + k.terisi + ' dari ' + k.kuota : '')), m.pesan ? K.paragraf('“' + m.pesan + '”', 'muted') : '']),
-          el('p', [k.harga ? el('a', 'Periksa pembayaran', { href: 'kelola-bayar.html?catat=daftar-' + m.no, 'class': 'btn' }) : '', A.tombol('Terima', function () { terima(k, m); }, !!k.harga), A.tombol('Tolak', function () { tolak(k, m, 'ditolak', 'Tolak'); }, true)], { 'class': 'akun-actions' })]);
+        return el('li', [el('div', [el('strong', m.nama), kontak(m), el('span', 'Nomor ' + m.no + ', ' + k.nama + ', ' + harga(k, m) + (k.kuota ? ', terisi ' + k.terisi + ' dari ' + k.kuota : '')), m.pesan ? K.paragraf('“' + m.pesan + '”', 'muted') : '']),
+          el('p', [bayar(k, m) ? el('a', 'Periksa pembayaran', { href: 'kelola-bayar.html?catat=daftar-' + m.no, 'class': 'btn' }) : '', A.tombol('Terima', function () { terima(k, m); }, !!bayar(k, m) || !!m.grup), A.tombol('Tolak', function () { tolak(k, m, 'ditolak', 'Tolak'); }, true)], { 'class': 'akun-actions' })]);
       }), { 'class': 'ks-baris' }) : el('p', 'Tidak ada pendaftaran yang menunggu.', { 'class': 'ka-info' }),
       el('h2', 'Lamaran pengajar'), lamar.length ? el('ul', lamar.map(pelamar), { 'class': 'ks-baris' }) : el('p', 'Tidak ada lamaran baru.', { 'class': 'ka-info' })];
   }
@@ -63,11 +66,15 @@
     var mulai = A.isian('Tanggal mulai', { type: 'date', nilai: k.mulai || '' }), selesai = A.isian('Tanggal selesai', { type: 'date', nilai: k.selesai || '' });
     var harga = A.isian('Harga (rupiah)', { type: 'number', min: 0, step: 1000, nilai: k.harga }, '0 berarti gratis.'), satuan = K.pilihan('Dihitung', [['paket', 'Sekali bayar'], ['bulan', 'Per bulan'], ['sesi', 'Per sesi']], k.satuan), kuota = A.isian('Kuota murid', { type: 'number', min: 0, nilai: k.kuota }, '0 berarti tanpa batas.');
     var honor = A.isian('Honor pengajar per sesi', { type: 'number', min: 0, step: 1000, nilai: k.honor }, 'Hanya terlihat olehmu dan pengajarnya. Berlaku untuk jurnal yang diisi setelah ini.'), tempat = A.isian('Tempat biasa', { maxlength: 300, nilai: k.tempat || '', placeholder: 'https://… atau alamat' });
+    var termasuk = A.isian('Yang didapat', { rows: 3, maxlength: 1000, nilai: k.termasuk || '', placeholder: '13 sesi, total 19,5 jam' }, 'Satu baris satu butir. Tampil paling atas di halaman kelas.');
+    var seri = A.isian('Nama bersama untuk pilihan paket', { maxlength: 80, nilai: k.seri || '', placeholder: 'Camp OSN-K' }, 'Boleh kosong. Kelas dengan nama bersama yang sama tampil sebagai pilihan paket.');
+    var grup = [2, 3, 4, 5].map(function (n) { var g = (k.grup || []).filter(function (x) { return x.orang === n; })[0]; return A.isian(window.PBKelas.berapa(n), { type: 'number', min: 0, step: 1000, nilai: g ? g.total : '' }); });
+    var kotakGrup = el('fieldset', [el('legend', 'Harga daftar bersama teman'), el('p', 'Total untuk satu grup, dalam rupiah. Kosongkan kalau tidak ada. Harga baru berlaku untuk grup yang mendaftar setelah ini.', { 'class': 'muted' }), K.baris(grup[0], grup[1]), K.baris(grup[2], grup[3])]);
     var tampil = K.centang('Tampilkan di daftar kelas', k.tampil), pro = d.versi >= 3 ? promosi(k, nama) : null, guru = d.pengajar.filter(function (g) { return g.status === 'aktif'; }).map(function (g) { var c = K.centang(g.nama + (g.bidang ? ', ' + g.bidang : ''), k.guru.indexOf(g.id) >= 0); c.dataset.id = g.id; return c; });
-    dialog(lama ? 'Ubah kelas' : 'Buat kelas', [nama, alamat, K.baris(jenis, jenjang), status, ket, d.versi ? untuk : '', d.versi ? capaian : '', jadwal, K.baris(mulai, selesai), K.baris(harga, satuan), K.baris(kuota, honor), tempat, tampil, pro ? pro.isi : '',
+    dialog(lama ? 'Ubah kelas' : 'Buat kelas', [nama, alamat, K.baris(jenis, jenjang), status, ket, d.versi >= 4 ? termasuk : '', d.versi ? untuk : '', d.versi ? capaian : '', jadwal, K.baris(mulai, selesai), K.baris(harga, satuan), d.versi >= 4 ? kotakGrup : '', d.versi >= 4 ? seri : '', K.baris(kuota, honor), tempat, tampil, pro ? pro.isi : '',
       el('fieldset', [el('legend', 'Pengajar')].concat(guru.length ? guru : [el('p', 'Belum ada pengajar aktif. Setujui lamaran dulu, lalu pasangkan di sini.', { 'class': 'muted' })]))], lama ? 'Simpan' : 'Buat kelas', function () {
       return K.rpc('kelola_kursus_simpan', { kode: alamat.masukan.value, p: Object.assign({ baru: !lama, untuk: untuk.masukan.value, capaian: capaian.masukan.value, nama: nama.masukan.value, jenis: jenis.masukan.value, jenjang: jenjang.masukan.value, status: status.masukan.value, ket: ket.masukan.value, jadwal: jadwal.masukan.value, mulai: mulai.masukan.value, selesai: selesai.masukan.value,
-        harga: Number(harga.masukan.value), satuan: satuan.masukan.value, kuota: Number(kuota.masukan.value), honor: Number(honor.masukan.value), tempat: tempat.masukan.value, tampil: tampil.masukan.checked, pengajar: guru.filter(function (c) { return c.masukan.checked; }).map(function (c) { return c.dataset.id; }) }, pro ? pro.nilai() : {}) });
+        harga: Number(harga.masukan.value), satuan: satuan.masukan.value, kuota: Number(kuota.masukan.value), honor: Number(honor.masukan.value), tempat: tempat.masukan.value, tampil: tampil.masukan.checked, pengajar: guru.filter(function (c) { return c.masukan.checked; }).map(function (c) { return c.dataset.id; }) }, d.versi >= 4 ? { termasuk: termasuk.masukan.value, seri: seri.masukan.value, grup: grup.map(function (x, i) { return { orang: i + 2, total: Number(x.masukan.value) }; }).filter(function (g) { return g.total > 0; }) } : {}, pro ? pro.nilai() : {}) });
     }, lama ? 'Kelas disimpan.' : 'Kelas dibuat.').then(function (ya) { if (ya) terbuka[alamat.masukan.value] = true; });
   }
   var terbuka = {};

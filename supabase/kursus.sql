@@ -180,6 +180,24 @@ alter table situs.kursus add column if not exists unggulan boolean not null defa
 alter table situs.kursus add column if not exists promo boolean not null default true;
 alter table situs.kursus add column if not exists promo_teks text not null default '';
 alter table situs.kursus add column if not exists promo_sampai date;
+-- packages and friends: termasuk = what is in the price, one per line; seri = classes with the same text are packages
+-- of one camp and stand beside each other; grup = prices for friends who enroll together, [{"orang": 3, "total": 900000}]
+alter table situs.kursus add column if not exists termasuk text not null default '';
+alter table situs.kursus add column if not exists seri text not null default '';
+alter table situs.kursus add column if not exists grup jsonb not null default '[]'::jsonb;
+-- friends who enroll together. The one who makes the group (ketua) pays the total, the others come in with the code.
+-- total is fixed when the group is made. aktif: when a manager let the group in; its free places stay reserved
+create table if not exists situs.kursus_grup (
+  no bigint generated always as identity primary key,
+  kursus text not null references situs.kursus (slug) on update cascade on delete cascade,
+  ketua uuid not null references situs.anggota (id) on delete cascade,
+  orang integer not null check (orang between 2 and 10), total integer not null check (total > 0),
+  sandi text not null unique, aktif timestamptz, dibuat timestamptz not null default now()
+);
+create index if not exists kursus_grup_kursus on situs.kursus_grup (kursus);
+create index if not exists kursus_grup_ketua on situs.kursus_grup (ketua);
+alter table situs.kursus_murid add column if not exists grup bigint references situs.kursus_grup (no) on delete set null;
+create index if not exists kursus_murid_grup on situs.kursus_murid (grup) where grup is not null;
 alter table situs.kursus_murid add column if not exists catatan_guru text not null default ''; -- of the tutors, never shown to the pupil
 -- '' material or answer photo, 'tanya' photo of a question, 'bukti' proof of a transfer
 alter table situs.kursus_berkas add column if not exists jenis text not null default '';
@@ -315,6 +333,12 @@ create or replace function situs.pengajar_kelas(k text) returns jsonb language s
   from situs.kursus_pengajar x join situs.pengajar g on g.id = x.id and g.status = 'aktif' join situs.anggota a on a.id = x.id where x.kursus = k
 $$;
 
+-- a code to type in, without letters that look alike
+create or replace function situs.kode_acak() returns text language sql volatile set search_path = '' as $$
+  -- the 13th and 17th sign of a uuid are not random; these eight pairs are
+  select string_agg(substr('ABCDEFGHJKMNPQRSTUVWXYZ23456789', ('x' || substr(w, i * 2 - 1, 2))::bit(8)::integer % 31 + 1, 1), '' order by i)
+  from (select replace(gen_random_uuid()::text, '-', '') w) x, unnest(array[1, 2, 3, 4, 5, 6, 10, 11]) i
+$$;
 -- "Budi Santoso Wijaya" -> "Budi W.": pupils see each other's names only like this
 create or replace function situs.nama_murid(u uuid) returns text language sql stable set search_path = '' as $$
   select left(k[1], 20) || case when array_length(k, 1) > 1 then ' ' || upper(left(k[array_length(k, 1)], 1)) || '.' else '' end from (select regexp_split_to_array(coalesce(nullif(btrim(situs.nama_anggota(u)), ''), 'Murid'), '\s+') k) x
@@ -496,10 +520,31 @@ create or replace function situs.perlu_nilai(t bigint) returns bigint language s
 $$;
 
 -- ------------------------------------------------------------------ list of classes, enrollment
+-- places that are taken: pupils, and what is still free in a group that was let in
+create or replace function situs.kursus_terisi(k text) returns bigint language sql stable set search_path = '' as $$
+  select (select count(*) from situs.kursus_murid m where m.kursus = k and m.status = 'aktif')
+    + (select coalesce(sum(greatest(0, g.orang - (select count(*) from situs.kursus_murid m where m.grup = g.no and m.status in ('aktif', 'berhenti')))), 0)::bigint from situs.kursus_grup g where g.kursus = k and g.aktif is not null)
+$$;
+-- what this registration costs: the total for the one who made the group, nothing for the friends
+create or replace function situs.harga_daftar(m situs.kursus_murid) returns integer language sql stable set search_path = '' as $$
+  select case when g.no is null then c.harga when g.ketua = m.id then g.total else 0 end from situs.kursus c left join situs.kursus_grup g on g.no = m.grup where c.slug = m.kursus
+$$;
+create or replace function situs.grup_json(m situs.kursus_murid) returns jsonb language sql stable set search_path = '' as $$
+  select jsonb_build_object('no', g.no, 'kode', g.sandi, 'orang', g.orang, 'total', g.total, 'ketua', g.ketua = m.id, 'dari', situs.nama_murid(g.ketua), 'aktif', g.aktif is not null,
+    'isi', (select jsonb_agg(situs.nama_murid(x.id) order by x.id <> g.ketua, x.urut) from situs.kursus_murid x where x.grup = g.no))
+  from situs.kursus_grup g where g.no = m.grup
+$$;
+-- a group that was not let in ends with the registration of the one who made it; the friends hear why
+create or replace function situs.grup_bubar(n bigint, k uuid) returns void language plpgsql set search_path = '' as $$
+begin
+  if not exists (select 1 from situs.kursus_grup g where g.no = n and g.ketua = k and g.aktif is null) then return; end if;
+  update situs.kursus_murid m set status = 'ditolak', grup = null, diproses = now(), catatan = 'Pendaftaran grupnya dibatalkan. Kamu bisa mendaftar lagi, sendiri atau dengan grup lain.' where m.grup = n and m.id <> k and m.status = 'menunggu';
+  delete from situs.kursus_grup g where g.no = n;
+end $$;
 create or replace function situs.kursus_json(c situs.kursus) returns jsonb language sql stable set search_path = '' as $$
   select jsonb_build_object('slug', c.slug, 'nama', c.nama, 'jenis', c.jenis, 'jenjang', c.jenjang, 'ket', c.ket, 'jadwal', c.jadwal, 'mulai', c.mulai, 'selesai', c.selesai,
     'harga', c.harga, 'satuan', c.satuan, 'kuota', c.kuota, 'status', c.status, 'sampul', c.sampul, 'pengajar', situs.pengajar_kelas(c.slug),
-    'terisi', (select count(*) from situs.kursus_murid m where m.kursus = c.slug and m.status = 'aktif'),
+    'termasuk', c.termasuk, 'seri', c.seri, 'grup', c.grup, 'terisi', situs.kursus_terisi(c.slug),
     'maju', (select jsonb_build_object('sesi', count(*) filter (where s.status = 'selesai'), 'dari', count(*) filter (where s.status <> 'batal')) from situs.kursus_sesi s where s.kursus = c.slug))
 $$;
 create or replace function situs.silabus(k text) returns jsonb language sql stable set search_path = '' as $$
@@ -523,26 +568,45 @@ begin
   return situs.kursus_json(c) || jsonb_build_object('untuk', c.untuk, 'capaian', c.capaian, 'bab', situs.silabus(kode), 'saya', (select m.status from situs.kursus_murid m where m.kursus = kode and m.id = auth.uid()),
     'sesi', (select coalesce(jsonb_agg(jsonb_build_object('mulai', situs.ms(s.mulai), 'menit', s.menit, 'judul', s.judul) order by s.mulai), '[]'::jsonb) from (select * from situs.kursus_sesi y where y.kursus = kode and y.status = 'jadwal' and y.mulai > now() order by y.mulai limit 6) s));
 end $$;
+-- p: { pesan, orang: 2 or more to make a group at the price of the class, sandi: the code of a group to come into }
 create or replace function public.kursus_ikut(kode text, p jsonb default '{}') returns jsonb language plpgsql security definer set search_path = '' as $$
-declare u uuid := situs.saya(); c situs.kursus; m situs.kursus_murid;
+declare u uuid := situs.saya(); c situs.kursus; m situs.kursus_murid; g situs.kursus_grup; n integer := coalesce(nullif(p ->> 'orang', '')::integer, 1); s text := upper(regexp_replace(coalesce(p ->> 'sandi', ''), '[^A-Za-z0-9]', '', 'g')); t integer;
 begin
-  select * into c from situs.kursus x where x.slug = kode and x.status = 'buka' and x.tampil and x.jenis <> 'privat' for update;
+  select * into c from situs.kursus x where x.slug = kode and x.status in ('buka', 'jalan') and x.tampil and x.jenis <> 'privat' for update;
   if not found then raise exception 'tutup'; end if;
-  if exists (select 1 from situs.kursus_pengajar g where g.kursus = kode and g.id = u) then raise exception 'pengajar sendiri'; end if;
+  if s <> '' then
+    select * into g from situs.kursus_grup x where x.sandi = s and x.kursus = kode;
+    if not found then raise exception 'kode grup'; end if;
+  end if;
+  -- friends of a group that has paid still come in after the class stopped taking pupils
+  if c.status <> 'buka' and g.aktif is null then raise exception 'tutup'; end if;
+  if exists (select 1 from situs.kursus_pengajar x where x.kursus = kode and x.id = u) then raise exception 'pengajar sendiri'; end if;
   select * into m from situs.kursus_murid x where x.kursus = kode and x.id = u;
   if m.status = 'aktif' then raise exception 'sudah ikut'; end if;
-  if c.kuota > 0 and (select count(*) from situs.kursus_murid x where x.kursus = kode and x.status = 'aktif') >= c.kuota then raise exception 'penuh kelas'; end if;
+  if m.status = 'menunggu' and (m.grup is not null or g.no is not null or n > 1) then raise exception 'sudah daftar'; end if;
+  if g.no is not null then
+    if (select count(*) from situs.kursus_murid x where x.grup = g.no and x.id <> u) >= g.orang then raise exception 'grup penuh'; end if;
+  elsif c.kuota > 0 and situs.kursus_terisi(kode) + n > c.kuota then raise exception 'penuh kelas'; end if;
   if m.kursus is null and (select count(*) from situs.kursus_murid x where x.id = u and x.status = 'menunggu') >= 5 then raise exception 'maksimal'; end if;
-  insert into situs.kursus_murid as x (kursus, id, pesan) values (kode, u, situs.teks(p ->> 'pesan', 600))
-  on conflict (kursus, id) do update set status = 'menunggu', pesan = excluded.pesan, dibuat = now(), diproses = null, catatan = ''
+  if g.no is null and n > 1 then
+    select (x ->> 'total')::integer into t from jsonb_array_elements(c.grup) x where (x ->> 'orang')::integer = n;
+    if t is null then raise exception 'pilihan grup'; end if;
+    insert into situs.kursus_grup (kursus, ketua, orang, total, sandi) values (kode, u, n, t, situs.kode_acak()) returning * into g;
+  end if;
+  insert into situs.kursus_murid as x (kursus, id, pesan, grup) values (kode, u, situs.teks(p ->> 'pesan', 600), g.no)
+  on conflict (kursus, id) do update set status = 'menunggu', pesan = excluded.pesan, grup = excluded.grup, sampai = null, dibuat = now(), diproses = null, catatan = ''
   returning * into m;
-  return jsonb_build_object('no', m.urut, 'nama', c.nama, 'harga', c.harga, 'satuan', c.satuan);
+  -- the group is paid for already
+  if g.aktif is not null then update situs.kursus_murid x set status = 'aktif', diproses = now(), sampai = (select y.sampai from situs.kursus_murid y where y.kursus = kode and y.id = g.ketua) where x.kursus = kode and x.id = u returning * into m; end if;
+  return jsonb_build_object('no', m.urut, 'nama', c.nama, 'harga', situs.harga_daftar(m), 'satuan', c.satuan, 'status', m.status, 'grup', situs.grup_json(m));
 end $$;
 create or replace function public.kursus_ikut_batal(kode text) returns void language plpgsql security definer set search_path = '' as $$
-declare u uuid := situs.saya();
+declare u uuid := situs.saya(); m situs.kursus_murid;
 begin
-  delete from situs.kursus_murid m where m.kursus = kode and m.id = u and m.status = 'menunggu';
+  perform 1 from situs.kursus x where x.slug = kode for update;
+  delete from situs.kursus_murid x where x.kursus = kode and x.id = u and x.status = 'menunggu' returning * into m;
   if not found then raise exception 'tidak ada'; end if;
+  perform situs.grup_bubar(m.grup, u);
 end $$;
 
 -- ------------------------------------------------------------------ own page of pupils and tutors
@@ -574,7 +638,7 @@ begin
       from situs.kursus_tanya q join situs.kursus c on c.slug = q.kursus join situs.kursus_pengajar k on k.kursus = q.kursus and k.id = u where not q.beres and not exists (select 1 from situs.kursus_tanya_balas b where b.tanya = q.no and b.guru)) else '[]'::jsonb end,
     'pengajar', case when g.id is not null then jsonb_build_object('status', g.status, 'jenjang', g.jenjang, 'bidang', g.bidang, 'pengalaman', g.pengalaman, 'bio', g.bio, 'waktu', g.waktu, 'ganti', g.ganti, 'catatan', g.catatan,
       'lamaran', g.lamaran, 'dikirim', situs.ms(g.dibuat), 'dibaca', situs.ms(g.dibaca), 'diputus', situs.ms(g.diputus)) end,
-    'kelas', (select coalesce(jsonb_agg(situs.kursus_json(c) || jsonb_build_object('no', m.urut, 'ikut', m.status, 'catatan', m.catatan, 'sampai', m.sampai, 'terbuka', case when m.status = 'aktif' and c.status <> 'draf' and (m.sampai is null or m.sampai >= situs.hari_ini()) then true else false end)
+    'kelas', (select coalesce(jsonb_agg(situs.kursus_json(c) || jsonb_build_object('no', m.urut, 'bayar', situs.harga_daftar(m), 'grupku', situs.grup_json(m), 'ikut', m.status, 'catatan', m.catatan, 'sampai', m.sampai, 'terbuka', case when m.status = 'aktif' and c.status <> 'draf' and (m.sampai is null or m.sampai >= situs.hari_ini()) then true else false end)
         order by c.status = 'selesai', c.nama), '[]'::jsonb) from situs.kursus_murid m join situs.kursus c on c.slug = m.kursus where m.id = u),
     'mengajar', case when g.status = 'aktif' then (select coalesce(jsonb_agg(situs.kursus_json(c) || jsonb_build_object('ganti', x.ganti) order by c.status = 'selesai', c.nama), '[]'::jsonb)
       from (select k.kursus, false ganti from situs.kursus_pengajar k where k.id = u
@@ -1116,10 +1180,8 @@ begin
 end $$;
 -- a new code of eight signs for one parent, for three days; the old one stops
 create or replace function public.kursus_wali_kode() returns jsonb language plpgsql security definer set search_path = '' as $$
-declare u uuid := situs.saya(); k text; h text := 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; w text := replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');
+declare u uuid := situs.saya(); k text := situs.kode_acak();
 begin
-  -- the 13th and 17th sign of a uuid are not random; these eight pairs are
-  k := (select string_agg(substr(h, ('x' || substr(w, i * 2 - 1, 2))::bit(8)::integer % 31 + 1, 1), '' order by i) from unnest(array[1, 2, 3, 4, 5, 6, 10, 11]) i);
   insert into situs.kursus_wali_kode as x (anak, sandi, sampai) values (u, k, now() + interval '3 days') on conflict (anak) do update set sandi = excluded.sandi, sampai = excluded.sampai;
   return jsonb_build_object('kode', k, 'sampai', situs.ms(now() + interval '3 days'));
 end $$;
@@ -1249,13 +1311,13 @@ $$;
 create or replace function public.kelola_kursus() returns jsonb language plpgsql stable security definer set search_path = '' as $$
 begin
   perform situs.wajib_pengelola();
-  return jsonb_build_object('versi', 3, 'sekarang', situs.ms(now()),
+  return jsonb_build_object('versi', 4, 'sekarang', situs.ms(now()),
     'tagihan', (select coalesce(jsonb_agg(situs.tagihan_json(t) || jsonb_build_object('id', t.id, 'dari', situs.nama_anggota(t.id), 'wa', (select a.wa from situs.anggota a where a.id = t.id)) order by t.no desc), '[]'::jsonb)
       from situs.kursus_tagihan t where t.status in ('belum', 'diperiksa') or t.dibuat > now() - interval '400 days'),
     'umpan', (select coalesce(jsonb_agg(jsonb_build_object('nilai', f.nilai, 'isi', f.isi, 'waktu', situs.ms(f.waktu), 'dari', situs.nama_anggota(f.id), 'kursus', s.kursus, 'nama', c.nama, 'judul', s.judul, 'mulai', situs.ms(s.mulai), 'pengajar', situs.nama_anggota(s.pengajar)) order by f.waktu desc), '[]'::jsonb)
       from (select * from situs.kursus_umpan y where y.waktu > now() - interval '120 days' order by y.waktu desc limit 300) f join situs.kursus_sesi s on s.no = f.sesi join situs.kursus c on c.slug = s.kursus),
     'kelas', (select coalesce(jsonb_agg(situs.kursus_json(c) || jsonb_build_object('untuk', c.untuk, 'capaian', c.capaian, 'bab', (select count(*) from situs.kursus_bab b where b.kursus = c.slug), 'tampil', c.tampil, 'honor', c.honor, 'tempat', c.tempat, 'unggulan', c.unggulan, 'promo', c.promo, 'promo_teks', c.promo_teks, 'promo_sampai', c.promo_sampai, 'guru', (select coalesce(jsonb_agg(g.id), '[]'::jsonb) from situs.kursus_pengajar g where g.kursus = c.slug),
-        'murid', (select coalesce(jsonb_agg(situs.kontak_json(m.id) || jsonb_build_object('no', m.urut, 'status', m.status, 'pesan', m.pesan, 'catatan', m.catatan, 'sampai', m.sampai, 'dibuat', situs.ms(m.dibuat)) order by m.urut), '[]'::jsonb) from situs.kursus_murid m where m.kursus = c.slug),
+        'murid', (select coalesce(jsonb_agg(situs.kontak_json(m.id) || jsonb_build_object('no', m.urut, 'bayar', situs.harga_daftar(m), 'grup', situs.grup_json(m), 'status', m.status, 'pesan', m.pesan, 'catatan', m.catatan, 'sampai', m.sampai, 'dibuat', situs.ms(m.dibuat)) order by m.urut), '[]'::jsonb) from situs.kursus_murid m where m.kursus = c.slug),
         'sesi', (select count(*) from situs.kursus_sesi s where s.kursus = c.slug), 'berikut', (select situs.ms(min(s.mulai)) from situs.kursus_sesi s where s.kursus = c.slug and s.status = 'jadwal' and s.mulai > now()),
         'telat', (select count(*) from situs.kursus_sesi s where s.kursus = c.slug and s.status = 'jadwal' and s.mulai + make_interval(mins => s.menit) < now() - interval '1 day'))
       order by c.status = 'selesai', c.nama), '[]'::jsonb) from situs.kursus c),
@@ -1280,6 +1342,9 @@ begin
     mulai = nullif(p ->> 'mulai', '')::date, selesai = nullif(p ->> 'selesai', '')::date, harga = coalesce((p ->> 'harga')::integer, 0), satuan = p ->> 'satuan', kuota = coalesce((p ->> 'kuota')::integer, 0),
     status = p ->> 'status', tampil = coalesce((p ->> 'tampil')::boolean, true), honor = coalesce((p ->> 'honor')::integer, 0), tempat = situs.rapi(p ->> 'tempat', 300),
     untuk = case when p ? 'untuk' then situs.teks(p ->> 'untuk', 600) else c.untuk end, capaian = case when p ? 'capaian' then situs.teks(p ->> 'capaian', 2000) else c.capaian end,
+    termasuk = case when p ? 'termasuk' then situs.teks(p ->> 'termasuk', 1000) else c.termasuk end, seri = case when p ? 'seri' then situs.rapi(p ->> 'seri', 80) else c.seri end,
+    grup = case when p ? 'grup' then (select coalesce(jsonb_agg(jsonb_build_object('orang', x.orang, 'total', x.total) order by x.orang), '[]'::jsonb)
+      from (select distinct on (y.orang) y.orang, y.total from jsonb_to_recordset(p -> 'grup') y (orang integer, total integer) where y.orang between 2 and 10 and y.total > 0 order by y.orang) x) else c.grup end,
     sampul = coalesce((p ->> 'sampul')::smallint, c.sampul), unggulan = coalesce((p ->> 'unggulan')::boolean, c.unggulan), promo = coalesce((p ->> 'promo')::boolean, c.promo),
     promo_teks = case when p ? 'promo_teks' then situs.rapi(p ->> 'promo_teks', 160) else c.promo_teks end, promo_sampai = case when p ? 'promo_sampai' then nullif(p ->> 'promo_sampai', '')::date else c.promo_sampai end where c.slug = kode;
   if not found then raise exception 'tidak ada'; end if;
@@ -1296,7 +1361,7 @@ begin
 end $$;
 -- p: { id or surel, status, sampai, catatan, bayar: rupiah that has arrived, kept as a paid invoice }
 create or replace function public.kelola_kursus_murid(kode text, p jsonb) returns void language plpgsql security definer set search_path = '' as $$
-declare v uuid := (p ->> 'id')::uuid; c situs.kursus;
+declare v uuid := (p ->> 'id')::uuid; c situs.kursus; lama situs.kursus_murid; gr situs.kursus_grup; n integer;
 begin
   perform situs.wajib_pengelola();
   select * into c from situs.kursus x where x.slug = kode for update;
@@ -1304,9 +1369,18 @@ begin
   if v is null then select a.id into v from situs.anggota a join auth.users x on x.id = a.id where lower(x.email) = lower(btrim(p ->> 'surel')); end if;
   if v is null then raise exception 'email tidak ada'; end if;
   if exists (select 1 from situs.kursus_pengajar g where g.kursus = kode and g.id = v) then raise exception 'pengajar sendiri'; end if;
-  if p ->> 'status' = 'aktif' and c.kuota > 0 and (select count(*) from situs.kursus_murid m where m.kursus = kode and m.status = 'aktif' and m.id <> v) >= c.kuota then raise exception 'penuh kelas'; end if;
+  select * into lama from situs.kursus_murid x where x.kursus = kode and x.id = v;
+  -- a group that comes in with the one who made it; it needs all its places at once
+  select * into gr from situs.kursus_grup x where x.no = lama.grup and x.ketua = v and x.aktif is null;
+  n := case when lama.status = 'aktif' then 0 when gr.no is null then 1 else gr.orang - (select count(*) from situs.kursus_murid x where x.grup = gr.no and x.status = 'aktif') end;
+  if coalesce(p ->> 'status', 'aktif') = 'aktif' and n > 0 and c.kuota > 0 and situs.kursus_terisi(kode) + n > c.kuota then raise exception 'penuh kelas'; end if;
   insert into situs.kursus_murid as m (kursus, id, status, sampai, catatan, diproses) values (kode, v, coalesce(p ->> 'status', 'aktif'), nullif(p ->> 'sampai', '')::date, situs.rapi(p ->> 'catatan', 400), now())
-  on conflict (kursus, id) do update set status = excluded.status, sampai = excluded.sampai, catatan = excluded.catatan, diproses = now();
+  on conflict (kursus, id) do update set status = excluded.status, sampai = excluded.sampai, catatan = excluded.catatan, diproses = now(),
+    grup = case when excluded.status = 'ditolak' then null else m.grup end;
+  if gr.no is not null and coalesce(p ->> 'status', 'aktif') = 'aktif' then
+    update situs.kursus_grup x set aktif = now() where x.no = gr.no;
+    update situs.kursus_murid x set status = 'aktif', sampai = nullif(p ->> 'sampai', '')::date, diproses = now() where x.grup = gr.no and x.status = 'menunggu';
+  elsif gr.no is not null and p ->> 'status' = 'ditolak' then perform situs.grup_bubar(gr.no, v); end if;
   if coalesce((p ->> 'bayar')::integer, 0) > 0 then
     insert into situs.kursus_tagihan (kursus, id, judul, jumlah, hingga, status, lunas) values (kode, v, coalesce(nullif(situs.rapi(p ->> 'judul', 120), ''), 'Pendaftaran'), (p ->> 'bayar')::integer, nullif(p ->> 'sampai', '')::date, 'lunas', now());
   end if;
@@ -1344,7 +1418,7 @@ begin
   if not found then raise exception 'tidak ada'; end if;
   if k is null or k !~ '^[a-z0-9][a-z0-9-]{1,58}[a-z0-9]$' then raise exception 'alamat kelas'; end if;
   if situs.rapi(p ->> 'nama', 120) = '' then raise exception 'nama kelas'; end if;
-  insert into situs.kursus (slug, nama, jenis, jenjang, ket, jadwal, harga, satuan, kuota, tampil, honor, tempat, untuk, capaian, sampul, promo, promo_teks) values (k, situs.rapi(p ->> 'nama', 120), c.jenis, c.jenjang, c.ket, c.jadwal, c.harga, c.satuan, c.kuota, c.tampil, c.honor, c.tempat, c.untuk, c.capaian, c.sampul, c.promo, c.promo_teks) on conflict do nothing;
+  insert into situs.kursus (slug, nama, jenis, jenjang, ket, jadwal, harga, satuan, kuota, tampil, honor, tempat, untuk, capaian, termasuk, seri, grup, sampul, promo, promo_teks) values (k, situs.rapi(p ->> 'nama', 120), c.jenis, c.jenjang, c.ket, c.jadwal, c.harga, c.satuan, c.kuota, c.tampil, c.honor, c.tempat, c.untuk, c.capaian, c.termasuk, c.seri, c.grup, c.sampul, c.promo, c.promo_teks) on conflict do nothing;
   if not found then raise exception 'alamat dipakai'; end if;
   insert into situs.kursus_pengajar (kursus, id) select k, g.id from situs.kursus_pengajar g where g.kursus = c.slug;
   insert into situs.kursus_bab (kursus, urutan, judul, ket) select k, b.urutan, b.judul, b.ket from situs.kursus_bab b where b.kursus = c.slug;

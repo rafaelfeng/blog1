@@ -8,13 +8,22 @@
   var TUGAS = { belum: ['Belum dikerjakan', 'tunggu'], jalan: ['Sedang dikerjakan', 'jalan'], nanti: ['Belum dibuka', ''], lewat: ['Tidak dikerjakan', 'batal'], dikoreksi: ['Sedang dinilai', ''], selesai: ['Selesai', 'beres'] };
   function lama() { return K.kosong('Bagian ini belum tersedia', 'Pengelola perlu memperbarui basis data situs dulu.'); }
 
-  function pendaftaran(k) {
-    var r = K.cfg.rekening, bayar = k.harga > 0;
-    return el('li', [el('div', [el('h3', k.nama), el('p', 'Pendaftaran nomor ' + k.no + '. ' + K.harga(k) + '.'),
-      bayar && r ? el('p', ['Transfer ke ' + r.bank + ' ', el('strong', r.nomor), ' a.n. ' + r.nama + ', lalu kirim buktinya di sini atau lewat WhatsApp.']) : el('p', 'Pengelola akan memeriksa pendaftaranmu.')]),
-    el('p', [bayar ? window.PBBayar.tombol({ jenis: 'daftar', rujuk: k.no, judul: 'Pendaftaran ' + k.nama, harga: k.harga }) : '', K.wa(K.cfg.wa, 'Halo, saya mendaftar kelas "' + k.nama + '", nomor pendaftaran ' + k.no + (bayar ? ', ' + K.harga(k) + '. Ini bukti transfernya:' : '. Mohon diperiksa.'), bayar ? 'Lewat WhatsApp' : 'Kabari pengelola', bayar ? 'btn btn-ghost' : 'btn'),
-      A.tombol('Batalkan', function () { A.dialog('Batalkan pendaftaran?', el('p', 'Pendaftaranmu di ' + k.nama + ' dihapus. Kalau sudah transfer, hubungi pengelola dulu.'), 'Batalkan pendaftaran', function () { return K.rpc('kursus_ikut_batal', { kode: k.slug }); }, true).then(function (ya) { if (ya) muat(); }); }, true)], { 'class': 'akun-actions' })], { id: 'daftar-' + k.no });
+  // the group of the reader: who is in it, and the code while there is room
+  function grup(k) {
+    var g = k.grupku; if (!g) return '';
+    var kode = g.kode.slice(0, 4) + '-' + g.kode.slice(4), url = new URL('kelas.html?k=' + k.slug + '&grup=' + g.kode, location.href).href, sisa = g.orang - g.isi.length;
+    return el('div', [el('p', [el('strong', 'Grup ' + g.orang + ' orang'), ': ' + g.isi.join(', ')]), el('p', sisa ? 'Masih kurang ' + sisa + ' orang.' : 'Sudah lengkap.'),
+      sisa ? el('p', ['Kode untuk temanmu ', el('span', kode, { 'class': 'rk-kode' })]) : '',
+      sisa ? el('p', [el('a', 'Ajak lewat WhatsApp', { 'class': 'btn btn-ghost', target: '_blank', rel: 'noopener', href: 'https://wa.me/?text=' + encodeURIComponent('Ayo ikut ' + k.nama + ' bareng aku. Biayanya sudah masuk grupku. Buka ' + url + ' lalu masuk dengan akunmu. Kode grupnya ' + kode + '.') }), A.tombol('Salin tautan', function () { A.salin(url, 'Tautan grup disalin.'); }, true)], { 'class': 'akun-actions' }) : ''], { 'class': 'ks-grup' });
   }
+  function pendaftaran(k) {
+    var g = k.grupku, teman = g && !g.ketua, harga = k.bayar == null ? k.harga : k.bayar, r = K.cfg.rekening, bayar = harga > 0, biaya = g && g.ketua ? K.rupiah(harga) + ' untuk ' + g.orang + ' orang' : K.harga(k);
+    return el('li', [el('div', [el('h3', k.nama), el('p', 'Pendaftaran nomor ' + k.no + '. ' + (teman ? 'Dibayar oleh ' + g.dari + ', kamu tidak perlu membayar.' : biaya + '.')),
+      bayar && r ? el('p', ['Transfer ke ' + r.bank + ' ', el('strong', r.nomor), ' a.n. ' + r.nama + ', lalu kirim buktinya di sini atau lewat WhatsApp.']) : el('p', teman ? 'Kelasmu terbuka begitu pembayaran grupnya diterima.' : 'Pengelola akan memeriksa pendaftaranmu.'), grup(k)]),
+    el('p', [bayar ? window.PBBayar.tombol({ jenis: 'daftar', rujuk: k.no, judul: 'Pendaftaran ' + k.nama + (g ? ', grup ' + g.orang + ' orang' : ''), harga: harga }) : '', K.wa(K.cfg.wa, 'Halo, saya mendaftar kelas "' + k.nama + '", nomor pendaftaran ' + k.no + (bayar ? ', ' + biaya + '. Ini bukti transfernya:' : '. Mohon diperiksa.'), bayar ? 'Lewat WhatsApp' : 'Kabari pengelola', bayar ? 'btn btn-ghost' : 'btn'),
+      A.tombol('Batalkan', function () { A.dialog('Batalkan pendaftaran?', el('p', 'Pendaftaranmu di ' + k.nama + ' dihapus. ' + (g && g.ketua && g.isi.length > 1 ? 'Pendaftaran teman-teman di grupmu ikut dibatalkan. ' : '') + 'Kalau sudah transfer, hubungi pengelola dulu.'), 'Batalkan pendaftaran', function () { return K.rpc('kursus_ikut_batal', { kode: k.slug }); }, true).then(function (ya) { if (ya) muat(); }); }, true)], { 'class': 'akun-actions' })], { id: 'daftar-' + k.no });
+  }
+  function kurang(k) { return k.grupku && k.grupku.ketua && k.grupku.isi.length < k.grupku.orang; }
   function kelas(L) {
     return P.kartuDaftar(L.map(function (k) {
       var depan = sesi.filter(function (s) { return s.kursus === k.slug && s.status === 'jadwal' && s.mulai + s.menit * 60000 > Date.now(); })[0], n = kerja.filter(function (t) { return t.kursus === k.slug && t.status !== 'nanti'; }).length;
@@ -48,6 +57,8 @@
     var ringkas = P.kalimat([hari ? hari + ' kelas hari ini' : '', kerja.length ? kerja.length + ' tugas yang menunggu' : '', bayar.length ? bayar.length + ' tagihan' : '']);
     return [P.sambut(P.sapa(P.namaku()), aktif.length ? ringkas ? 'Ada ' + ringkas + '.' : 'Hari ini kosong. Tidak ada kelas atau tugas yang menunggu.' : '', aktif.length ? P.berikut(sesi, function (s) { return [K.masukSesi(s), el('a', 'Buka kelas', { 'class': 'btn btn-ghost', href: P.ruang(s) }), s.izin ? el('span', 'Kamu izin untuk sesi ini.') : P.tombolIzin(s, muat)]; }) : ''),
       tunggu.length ? P.bagian('Menunggu persetujuan', el('ul', tunggu.map(pendaftaran), { 'class': 'ks-tunggu' })) : '',
+      // paid, but friends are still missing
+      aktif.some(kurang) ? P.bagian('Ajak temanmu masuk', el('ul', aktif.filter(kurang).map(function (k) { return el('li', [el('h3', k.nama), grup(k)]); }), { 'class': 'ks-tunggu' })) : '',
       aktif.length ? angka() : '', aktif.length ? P.penggaris({ sesi: sesi, tugas: kerja }) : '',
       aktif.length ? el('div', [el('div', [P.bagian('Perlu dikerjakan', P.perlu(L.slice(0, 8), 'Semua tugas dan pekerjaan rumah sudah beres.'), L.length > 8 ? el('a', 'Semua ' + L.length, { href: '#tugas' }) : ''), P.bagian('Kelasmu', kelas(aktif))]),
         el('aside', [el('section', [el('h2', 'Kalender'), K.kalender(sesi, P.agenda())])], { 'class': 'ra-sisi', 'aria-label': 'Kalender' })], { 'class': 'ra-ruang' }) : '',

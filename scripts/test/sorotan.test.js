@@ -36,3 +36,15 @@ test('the page holds a general card for each part that exists, and visitors neve
   assert.match(String(S.pasang), /anggota && umum\.kelas \? tanya\('kursus_daftar'/);
   assert.match(String(S.pasang), /prefers-reduced-motion/);
 });
+
+test('packages of one camp share a card, and prices for friends are shown per person', () => {
+  const k = (s, x) => ({ slug: s, nama: s, status: 'buka', kuota: 0, terisi: 0, jenjang: '', harga: 0, ...x });
+  const a = k('a', { nama: 'Camp OSN-K 19,5 jam', seri: 'Camp OSN-K', harga: 400000, grup: [{ orang: 2, total: 750000 }, { orang: 3, total: 900000 }] }), b = k('b', { nama: 'Camp OSN-K 9 jam', seri: 'Camp OSN-K', harga: 225000, grup: [] }), c = k('c');
+  assert.equal(slug(S.pilihKelas([a, b, c], X, '')), 'a,c');
+  assert.equal(slug(X.paket([c, b, a], a)), 'a,b');
+  assert.equal(X.namaPaket(b), '9 jam');
+  assert.equal(X.hemat(a), 'Bertiga Rp300.000 per orang');
+  assert.equal(X.hemat(b), '');
+  assert.deepEqual(X.grup(a).map((g) => X.berapa(g.orang) + g.total), ['Sendiri400000', 'Berdua750000', 'Bertiga900000']);
+  assert.equal(X.jadwal(a), 'Jadwal menyusul');
+});

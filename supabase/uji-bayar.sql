@@ -177,6 +177,61 @@ select uji.sama(uji.nilai('brian', 'select public.kelola_bayar_rapikan()'), '1',
 select uji.coba('orang', 'tidak ada', format('select public.bayar_foto(%s)', uji.b('buku')));
 select uji.sama(uji.ada('buku'), 'diterima unggah 125000', 'catatannya tetap ada');
 select uji.sama((select count(*) > 0 from situs.konsol_jejak where tabel = 'pembayaran')::text, 'true', 'perubahan tercatat di konsol');
+-- friends who enroll together: one bill for the one who made the group, places kept, code, end of a group
+\ir camp.sql
+\ir camp.sql
+select uji.sama((select string_agg(status || harga, ',' order by harga) from situs.kursus where seri = 'Camp OSN-K'), 'draf225000,draf400000', 'dua paket sebagai draf');
+insert into auth.users (email, raw_user_meta_data) select 'g' || n || '@uji', jsonb_build_object('nama', 'Teman ' || n, 'wa', '0812999900' || n, 'sekolah', 'SMA', 'kelas', 'Siswa SMA kelas 10, 2026/27') from generate_series(1, 6) n;
+create function uji.camp(st text, q integer) returns void language sql security definer as $$ update situs.kursus set status = st, kuota = q where seri = 'Camp OSN-K' $$;
+create function uji.sandi(e text) returns text language sql security definer as $$ select g.sandi from situs.kursus_grup g join situs.kursus_murid m on m.grup = g.no where m.id = uji.id(e) $$;
+create function uji.tagih(e text) returns text language sql security definer as $$ select coalesce(string_agg(judul || '=' || harga, ';'), '') from situs.bayar_terbuka(uji.id(e)) $$;
+create function uji.ikut(e text) returns text language sql security definer as $$ select string_agg(status, ',') from situs.kursus_murid where id = uji.id(e) $$;
+create function uji.masuk(e text, harap text, p jsonb, k text default 'camp-osn-k-13-sesi') returns void language sql as $$ select uji.coba(e, harap, format('select public.kursus_ikut(%L, %L)', k, p)) $$;
+select uji.masuk('g1', 'tutup', '{"orang":3}');
+select uji.camp('buka', 0);
+select uji.masuk('g1', 'pilihan grup', '{"orang":4}');
+select uji.masuk('g1', 'pilihan grup', '{"orang":2}', 'camp-osn-k-6-sesi');
+select uji.masuk('g1', '', '{"orang":3}');
+select uji.masuk('g1', 'sudah daftar', '{"orang":2}');
+select uji.masuk('g2', 'kode grup', '{"sandi":"SALAH123"}');
+select uji.masuk('g2', 'kode grup', jsonb_build_object('sandi', uji.sandi('g1')), 'camp-osn-k-6-sesi');
+select uji.masuk('g2', '', jsonb_build_object('sandi', lower(uji.sandi('g1'))));
+select uji.sama(uji.tagih('g1'), 'Pendaftaran Camp OSN-K 19,5 jam, grup 3 orang=900000', 'satu tagihan untuk grup bertiga');
+select uji.sama(uji.tagih('g2'), '', 'teman tidak ditagih');
+update situs.kursus set grup = '[{"orang":3,"total":990000}]' where slug = 'camp-osn-k-13-sesi';
+select uji.sama(uji.tagih('g1'), 'Pendaftaran Camp OSN-K 19,5 jam, grup 3 orang=900000', 'harga grup tetap');
+update situs.kursus set grup = '[{"orang":2,"total":750000},{"orang":3,"total":900000}]' where slug = 'camp-osn-k-13-sesi';
+select uji.coba('g1', '', format('select public.bayar_kirim(%L)', jsonb_build_object('jenis', 'daftar', 'rujuk', uji.urut('g1'), 'jumlah', 900000, 'tanggal', situs.hari_ini(), 'data', encode('\xffd8ff'::bytea || decode(repeat('00', 200), 'hex'), 'base64'))));
+select uji.camp('buka', 2);
+select uji.coba('brian', 'penuh kelas', format('select public.kelola_bayar_putus(%s, %L)', (select no from situs.pembayaran where rujuk = uji.urut('g1') and jenis = 'daftar'), '{"status":"diterima"}'));
+select uji.camp('buka', 4);
+select uji.coba('brian', '', format('select public.kelola_bayar_putus(%s, %L)', (select no from situs.pembayaran where rujuk = uji.urut('g1') and jenis = 'daftar'), '{"status":"diterima"}'));
+select uji.sama(uji.ikut('g1') || uji.ikut('g2'), 'aktifaktif', 'seluruh grup masuk');
+select uji.sama((select string_agg(jumlah::text, ',') from situs.kursus_tagihan where id in (uji.id('g1'), uji.id('g2'))), '900000', 'dibayar sekali');
+select uji.sama(situs.kursus_terisi('camp-osn-k-13-sesi')::text, '3', 'tempat teman yang belum masuk tetap disimpan');
+select uji.masuk('g4', 'penuh kelas', '{"orang":2}');
+select uji.camp('jalan', 4);
+select uji.masuk('g4', 'tutup', '{}');
+select uji.masuk('g3', '', jsonb_build_object('sandi', uji.sandi('g1')));
+select uji.sama(uji.ikut('g3'), 'aktif', 'teman yang menyusul langsung masuk');
+select uji.sama(situs.kursus_terisi('camp-osn-k-13-sesi')::text, '3', 'tempat tidak dihitung dua kali');
+select uji.camp('buka', 0);
+select uji.masuk('g4', 'grup penuh', jsonb_build_object('sandi', uji.sandi('g1')));
+select uji.masuk('g4', '', '{"orang":2}');
+select uji.sama(uji.tagih('g4'), 'Pendaftaran Camp OSN-K 19,5 jam, grup 2 orang=750000', 'tagihan grup berdua');
+select uji.masuk('g5', '', jsonb_build_object('sandi', uji.sandi('g4')));
+select uji.coba('g4', '', $$select public.kursus_ikut_batal('camp-osn-k-13-sesi')$$);
+select uji.sama(uji.ikut('g5'), 'ditolak', 'grup bubar bersama ketuanya');
+select uji.masuk('g5', '', '{}');
+select uji.sama(uji.tagih('g5'), 'Pendaftaran Camp OSN-K 19,5 jam=400000', 'daftar sendiri setelah grup bubar');
+select uji.masuk('g6', '', '{}', 'camp-osn-k-6-sesi');
+select uji.sama(uji.tagih('g6'), 'Pendaftaran Camp OSN-K 9 jam=225000', 'tagihan paket pendek');
+-- a manager can do the same by hand, and a refused group ends for everybody
+select uji.masuk('g4', '', '{"orang":2}');
+select uji.coba('brian', '', format($$select public.kelola_kursus_murid('camp-osn-k-13-sesi', '{"id":"%s","status":"ditolak"}')$$, uji.id('g4')));
+select uji.sama((select count(*)::text from situs.kursus_grup), '1', 'grup yang ditolak hilang');
+select uji.coba('brian', '', $$select public.kelola_kursus_simpan('camp-osn-k-6-sesi', '{"nama":"Camp OSN-K 9 jam","jenis":"intensif","harga":225000,"satuan":"paket","status":"buka","grup":[{"orang":3,"total":600000},{"orang":2,"total":0},{"orang":99,"total":5}]}')$$);
+select uji.sama((select grup::text || seri from situs.kursus where slug = 'camp-osn-k-6-sesi'), '[{"orang": 3, "total": 600000}]Camp OSN-K', 'harga grup disaring');
 -- running the file once more changes nothing
 create table uji.sebelum as select count(*) n from situs.pembayaran;
 \ir bayar.sql

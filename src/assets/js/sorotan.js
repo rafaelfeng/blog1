@@ -23,7 +23,9 @@
   function pilihKelas(D, X, jenjang) {
     function cocok(k) { return !jenjang || !k.jenjang || k.jenjang === jenjang ? 0 : 1; }
     return D.filter(function (k) { return X.buka(k) && k.promo !== false && !k.saya; }).map(function (k, i) { return [cocok(k), i, k]; })
-      .sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; }).slice(0, 2);
+      .sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; })
+      // packages of one camp share a card
+      .filter(function (k, i, L) { return !k.seri || L.findIndex(function (x) { return x.seri === k.seri; }) === i; }).slice(0, 2);
   }
   // one after the other: class, contest, class, contest, contest
   function selang(a, b) { var h = []; for (var i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) h.push(a[i]); if (b[i]) h.push(b[i]); } return h; }
@@ -99,15 +101,15 @@
       return kartu({ jenis: 'kontes', gambar: g, label: ['Kontes', k.jenjang].filter(Boolean).join(' '), judul: k.nama, teks: X.ringkas(k.deskripsi, 110) || (k.penyelenggara ? 'Oleh ' + k.penyelenggara : ''),
         fakta: [kapan(k, now), Lib.lama(k.durasi), Lib.jumlahSoal(k)].filter(Boolean).join(' · '), tombol: k.mulai <= now ? 'Buka kontes' : 'Lihat dan daftar', ke: 'kontes/ikut/index.html?k=' + encodeURIComponent(k.slug) });
     }
-    function kartuKelas(k) {
-      var sisa = X.sisa(k);
-      return kartu({ jenis: 'kelas', gambar: X.sampul(k), label: ['Kelas', k.jenjang].filter(Boolean).join(' '), judul: k.nama, teks: k.promo_teks || X.ringkas(k.ket, 110),
-        fakta: [X.harga(k), k.jadwal, sisa <= 5 ? 'Sisa ' + sisa + ' tempat' : X.mulai(k)].filter(Boolean).join(' · '), tombol: 'Lihat kelas ini', ke: 'kursus/kelas.html?k=' + encodeURIComponent(k.slug) });
+    function kartuKelas(k, semua) {
+      var sisa = X.sisa(k), P = X.paket(semua, k).filter(X.buka), banyak = P.length > 1, murah = P[P.length - 1];
+      return kartu({ jenis: 'kelas', gambar: X.sampul(k), label: ['Kelas', k.jenjang].filter(Boolean).join(' '), judul: banyak ? k.seri : k.nama, teks: k.promo_teks || X.ringkas(k.ket, 110),
+        fakta: [banyak ? P.length + ' paket, mulai ' + X.harga(murah) : X.harga(k), X.hemat(k), X.jadwal(k), sisa <= 5 ? 'Sisa ' + sisa + ' tempat' : X.mulai(k)].filter(Boolean).join(' · '), tombol: banyak ? 'Lihat paketnya' : 'Lihat kelas ini', ke: 'kursus/kelas.html?k=' + encodeURIComponent(k.slug) });
     }
     function tanya(f, a, o) { return S.rpc(f, a, o).catch(function () { return null; }); }
     Promise.all([umum.kontes ? tanya('kontes_daftar', {}, { tamu: true }) : null, anggota && umum.kelas ? tanya('kursus_daftar', {}) : null]).then(function (r) {
       if (dipilih || kotak.contains(document.activeElement)) return; // never change a card under the reader's hand
-      var T = r[0] ? pilihKontes(r[0], Date.now(), jenjang).map(kartuKontes) : [], K = r[1] ? pilihKelas(r[1], X, jenjang).map(kartuKelas) : [];
+      var T = r[0] ? pilihKontes(r[0], Date.now(), jenjang).map(kartuKontes) : [], K = r[1] ? pilihKelas(r[1], X, jenjang).map(function (k) { return kartuKelas(k, r[1]); }) : [];
       if (!T.length && !K.length) return;
       var murid = r[1] && r[1].some(function (k) { return k.saya === 'aktif'; });
       if (!K.length && umum.kelas && !(murid && T.length)) K = [umum.kelas]; // a pupil needs no invitation to the classes
