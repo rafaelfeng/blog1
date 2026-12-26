@@ -24,7 +24,8 @@
   function get() {
     try { var a = JSON.parse(localStorage.getItem(STORE) || 'null'); return a && a.v === 2 ? a : null; } catch (e) { return null; }
   }
-  function set(a) { try { if (a) localStorage.setItem(STORE, JSON.stringify(a)); else ['pb.peran', 'pb.mode', 'pb.langkah', STORE].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {} }
+  function set(a) { if (!a) try { sessionStorage.removeItem('pb.soal'); } catch (e) {}
+    try { if (a) localStorage.setItem(STORE, JSON.stringify(a)); else ['pb.peran', 'pb.mode', 'pb.langkah', STORE].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {} }
 
   // An address from ?next= as a full address of this site, or null. Never another site, and never
   // the pages for logging in themselves.

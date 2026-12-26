@@ -73,7 +73,11 @@
   }
   return {
     kemas: kemas, buka: buka, urut: urut, baris: baris, stars: stars,
-    muat: function (bank) { return ambil(bank + 'daftar.json').then(buka); },
+    // not before the page is complete: soal.js, which opens the statements, stands at its end
+    muat: function (bank) {
+      var siap = document.readyState !== 'loading' ? null : new Promise(function (ok) { document.addEventListener('DOMContentLoaded', ok); });
+      return Promise.all([ambil(bank + 'daftar.json'), siap]).then(function (x) { return buka(x[0]); });
+    },
     teks: function (bank) { return ambil(bank + 'teks.json'); },
   };
 });

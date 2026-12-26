@@ -51,6 +51,10 @@ async function ambilKunci(server, warn) {
   }
   const k = await panggil(server.url, 'situs_kunci');
   if (!k || !k.k1 || !k.k2 || !k.k3 || !k.induk) throw new Error('The database is older than this site (a content key is missing): run supabase/skema.sql again.');
+  // the pages of this build need soal_buka: stop before they replace pages that work
+  await panggil(server.url, 'soal_buka', { ids: ['uji'] }).catch((e) => {
+    if (/PGRST202/.test(e.message)) throw new Error('The database has no soal_buka: run supabase/penjaga.sql in the SQL Editor first (docs/bot.md). The site stays as it was.');
+  });
   return k;
 }
 
@@ -64,6 +68,7 @@ function dataSinkron({ site, kontes, books = [] }) {
   const harga = (site.kelas || {}).harga || {};
   return {
     pengaturan: { harga: { 1: harga[1] || 0, 2: harga[2] || 0 }, kelas_anggota_baru: site.server.kelasBaru, ...(site.harian && site.harian.now.hari ? { soal_harian: soalHarian(site.harian.now, site.harian.byId) } : {}), ...(site.sewa ? { sewa: site.sewa.paket } : {}),
+      ...(site.jatah ? { jatah: site.jatah } : {}), // problems a day (supabase/penjaga.sql)
       ...(site.langkah ? { langkah: { untuk: site.langkah.untuk } } : {}), // who may open the premium weeks (supabase/langkah.sql)
       ...(site.bankSoal ? { bank_soal: site.bankSoal } : {}) }, // titles and tags for the forum (supabase/forum.sql)
     buku: books.filter((b) => b.jual && b.jual.aktif).map((b) => ({ slug: b.slug, judul: b.cover.title, harga: b.jual.harga })),

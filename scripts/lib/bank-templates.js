@@ -11,6 +11,7 @@ const Diskusi = require('./diskusi-templates');
 const Daftar = require('../../src/assets/js/daftar');
 const Belajar = require('./belajar-templates');
 const Laci = require('./laci');
+const SK = require('./soal-kunci');
 
 const JENIS_NAMA = { isian: 'Isian', uraian: 'Uraian', 'pilihan-ganda': 'Pilihan ganda' };
 const BAHASA_NAMA = { id: 'Bahasa Indonesia', en: 'Bahasa Inggris' };
@@ -118,7 +119,7 @@ function bankProblemPage({ site, tax, p }) {
     k.jenis && `<span class="jenis ${k.jenis === 'uraian' ? 'uraian' : 'isian'}">${e(JENIS_NAMA[k.jenis] || k.jenis)}</span>`,
   ].filter(Boolean).join('');
   const adaSolusi = !!(p.solutionEnc && p.solutionEnc.ct);
-  const hints = p.hintsHtml.map((h, i) => `<div class="hint-item" data-hint="${i}" hidden><div class="petunjuk"><span class="petunjuk-label">Petunjuk ${i + 1}.</span> ${h}</div></div>`).join('');
+  const hints = p.hintsHtml.map((h, i) => `<div class="hint-item" data-hint="${i}" hidden><div class="petunjuk"><span class="petunjuk-label">Petunjuk ${i + 1}.</span> ${p.soalEnc ? `<span data-soal="${e(p.meta.id)}" data-soal-ptk="${i}"></span>` : h}</div></div>`).join('');
   // the problem set it belongs to: previous / next problem in number order
   const set = p.paket && p.paket.set;
   const i = p.paket ? p.paket.index : 0;
@@ -141,8 +142,8 @@ function bankProblemPage({ site, tax, p }) {
         ${site.rencana ? Belajar.tombolSimpan(p.pageId) : ''}
       </div>
       ${langSwitch}
-      <div class="soal-statement protectable" data-lang-pane="id">${p.statementHtml}</div>
-      ${p.englishHtml ? `<div class="soal-statement soal-en protectable" data-lang-pane="en" lang="en" hidden>${p.englishHtml}</div>` : ''}
+      <div class="soal-statement protectable" data-lang-pane="id"${SK.isi(p, 'h')}</div>
+      ${p.englishHtml ? `<div class="soal-statement soal-en protectable" data-lang-pane="en" lang="en" hidden${SK.isi(p, 'en')}</div>` : ''}
       ${p.englishHtml && Terjemah.status(p) === 'mesin' ? '<p class="bank-credit">Diterjemahkan otomatis dan belum diperiksa. Bila ragu, baca teks aslinya lewat tombol EN.</p>' : ''}
       <p class="bank-credit">Sumber: ${s.url ? `<a href="${e(s.url)}" rel="noopener" target="_blank">${e(s.label)}</a>` : e(s.label)}. ${e(s.atribusi)}${s.penulis ? `, ${e(s.penulis)}` : ''}.</p>
       ${Laci.laci([
@@ -154,10 +155,10 @@ function bankProblemPage({ site, tax, p }) {
           <a class="btn" href="${rel}login.html" data-login-return data-lock-out>Masuk Guru</a>`}
         </div>
         <div class="solution-content protectable" data-solution hidden></div>
-        <script type="application/json" data-solution-payload${site.server ? ' data-kunci="k3"' : ''}>${JSON.stringify({ id: p.pageId, ...p.solutionEnc })}</script>` },
+        <script type="application/json" data-solution-payload${p.soalEnc ? ' data-kunci="soal"' : ''}>${JSON.stringify({ id: p.soalEnc ? p.meta.id : p.pageId, ...p.solutionEnc })}</script>` },
         site.rencana && { id: 'hasil', label: 'Catat hasil', isi: Belajar.panelSoal(p.pageId, rel), anggota: true },
       ], adaSolusi ? '' : `Belum ada solusi untuk soal ini.${site.server ? ' Punya cara? Bagikan di diskusi.' : ''}`)}
-    </article>
+    </article>${SK.muatan(p)}
     ${Diskusi.diskusi({ site, rel, id: p.meta.id })}
     <div class="problem bank-bawah" data-problem="${e(p.pageId)}">
       ${s.diskusi ? `<p class="bank-diskusi"><a class="btn btn-ghost" href="${e(s.diskusi)}" rel="noopener" target="_blank">${/artofproblemsolving\.com/.test(s.diskusi) ? 'Diskusi soal ini di AoPS' : 'Diskusi soal ini'} ›</a></p>` : ''}

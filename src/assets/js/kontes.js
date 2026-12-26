@@ -348,8 +348,9 @@
       if (tunggu && now - cek > 60000) {
         cek = now;
         fetch(location.pathname, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
-          var baru = t && new DOMParser().parseFromString(t, 'text/html').querySelector('[data-kontes]');
+          var baru = t && new DOMParser().parseFromString(t, 'text/html').querySelector('[data-kontes], [data-kontes-nanti]');
           if (!baru) return;
+          if (baru.hasAttribute('data-kontes-nanti')) { if (!K.soalTerbit) location.reload(); return; } // the problems are there now, encrypted
           var b = JSON.parse(baru.textContent);
           if (b.soalTerbit !== K.soalTerbit || b.kunciTerbit !== K.kunciTerbit) location.reload();
         }).catch(function () {});

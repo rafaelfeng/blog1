@@ -54,13 +54,13 @@ async function soal(p, tulis, render) {
     a: x && x.jawab ? await cry.sha256Hex(`${p.pageId}|${kanon(x.jawab)}`) : p.answerHash || '',
     ...(x && /^[A-E]$/.test(x.jawab) && pilihan > 1 ? { p: pilihan } : {}),
     s: x ? x.langkah.map((s) => s.map(render)) : [],
-    ...(p.solutionEnc && p.solutionEnc.ct ? { sol: { id: p.pageId, ...p.solutionEnc } } : {}),
+    ...(p.solutionEnc && p.solutionEnc.ct ? { sol: { ...(p.soalEnc ? {} : { id: p.pageId }), ...p.solutionEnc } } : {}),
   };
 }
 
 // Files of all weeks; every week gets `berkas`, its address from rencana/, and `buka`.
 // materi(week) -> [{ t, h }], links to chapters of the book
-async function susun({ rencana, tulis, render, key, gratis, materi = () => [] }) {
+async function susun({ rencana, tulis, render, key, gratis, kunciGratis = null, materi = () => [] }) {
   const files = [];
   for (const r of rencana) for (const [i, m] of r.minggu.entries()) {
     const id = `${r.id}-${i + 1}`;
@@ -68,7 +68,8 @@ async function susun({ rencana, tulis, render, key, gratis, materi = () => [] })
     m.buka = i < gratis;
     m.tertulis = m.soal.filter((p) => tulis.has(p.meta.id)).length;
     // solutions are encrypted anew by every build, so the name changes with every build, like they do
-    const data = m.buka ? isi : JSON.stringify({ id: `langkah:${id}`, ...(await cry.encryptText(key, isi, `langkah:${id}`)) });
+    // a free week opens like one problem of the bank (soal_buka), so that it cannot be collected in bulk
+    const data = m.buka ? (kunciGratis ? JSON.stringify(await kunciGratis(`langkah-${id}`, isi)) : isi) : JSON.stringify({ id: `langkah:${id}`, ...(await cry.encryptText(key, isi, `langkah:${id}`)) });
     m.berkas = `isi/${id}.${createHash('sha256').update(data).digest('hex').slice(0, 10)}.json`;
     files.push({ rel: `rencana/${m.berkas}`, data });
   }

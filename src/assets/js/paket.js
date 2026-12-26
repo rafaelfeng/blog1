@@ -55,13 +55,14 @@
         var v = f.a.value.trim();
         if (!v) return;
         var pid = f.getAttribute('data-pid');
-        var hashes = f.getAttribute('data-hash').split(',');
-        sha256Hex(pid + '|' + normalize(v)).then(function (h) {
+        // with the text encrypted, the hash of the answer is opened together with it
+        Promise.all([sha256Hex(pid + '|' + normalize(v)), f.getAttribute('data-hash') || window.PBSoal.buka(pid.replace(/^bank-/, '')).then(function (x) { return x.a || ''; })]).then(function (x) {
+          var h = x[0], hashes = x[1].split(',');
           var ok = hashes.indexOf(h) >= 0;
           out.className = 'ps-result ' + (ok ? 'ok' : 'no');
           out.textContent = ok ? 'Benar!' : 'Belum tepat, coba lagi.';
           if (ok) { markSolved(pid); paintProgress(); }
-        });
+        }).catch(function () { out.className = 'ps-result no'; out.textContent = 'Belum bisa diperiksa. Periksa koneksimu, lalu coba lagi.'; });
       });
     });
   }
@@ -109,9 +110,7 @@
     return window.PBDaftar.muat(root() + 'bank/').then(function (d) { DATA = d; return d; });
   }
   function statement(id) {
-    return fetch(root() + 'bank/' + encodeURIComponent(id) + '/soal.html').then(function (r) { return r.ok ? r.text() : ''; })
-      // soal.html is written for bank/index.html, where ../ is the site root
-      .then(function (t) { return t.replace(/(src|href)="\.\.\//g, '$1="' + root()); });
+    return window.PBSoal.teks(id).catch(function (e) { return window.PBSoal.pesan(e); });
   }
   function hashState() {
     var h = new URLSearchParams(location.hash.slice(1));
@@ -171,7 +170,7 @@
           '<a class="ps-link mono-dim" href="../' + esc(p.id) + '/index.html">Halaman soal ›</a></div>' +
           '<div class="soal-statement" data-stmt="' + esc(p.id) + '"><p class="mono-dim">Memuat…</p></div>' +
           '<p class="ps-src mono-dim">' + esc(p.l) + (p.at ? ' · ' + esc(p.at) : '') + '</p>' +
-          (p.ah ? '<form class="ps-answer" data-ps-check data-hash="' + esc(p.ah) + '" data-pid="' + esc(pid) + '"><label><span class="mono-label">Jawaban</span> <input name="a" autocomplete="off" spellcheck="false" placeholder="' + (p.j === 'pilihan-ganda' ? 'A, B, C, D, atau E' : 'misalnya 12, -3/4, 2√3') + '"></label><button class="btn btn-ghost" type="submit">Periksa</button><span class="ps-result" aria-live="polite"></span></form>' : '<p class="ps-noanswer"><button type="button" class="btn btn-ghost" data-ps-done-toggle>Tandai selesai</button></p>') +
+          (p.a ? '<form class="ps-answer" data-ps-check data-hash="' + esc(p.ah || '') + '" data-pid="' + esc(pid) + '"><label><span class="mono-label">Jawaban</span> <input name="a" autocomplete="off" spellcheck="false" placeholder="' + (p.j === 'pilihan-ganda' ? 'A, B, C, D, atau E' : 'misalnya 12, -3/4, 2√3') + '"></label><button class="btn btn-ghost" type="submit">Periksa</button><span class="ps-result" aria-live="polite"></span></form>' : '<p class="ps-noanswer"><button type="button" class="btn btn-ghost" data-ps-done-toggle>Tandai selesai</button></p>') +
           '</li>';
       }).join('');
       list.forEach(function (p) {

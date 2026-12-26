@@ -150,8 +150,7 @@
   function latex(src) { try { return window.PBGambar.render(src); } catch (e) { return '<p class="kt-galat">' + window.OSNTex.escapeHtml(e.message) + '</p>'; } }
   // a problem of the bank by its id; its pictures stand one folder up from bank/<id>/
   function dariBank(id) {
-    return fetch(ROOT + 'bank/' + encodeURIComponent(id) + '/soal.html').then(function (r) { if (!r.ok) throw new Error('soal bank'); return r.text(); })
-      .then(function (t) { return t.replace(/(src|href)="\.\.\/(?!\.\.)/g, '$1="' + new URL(ROOT, location.href).href); });
+    return window.PBSoal.teks(id).then(function (t) { return ROOT ? t.split('="' + ROOT).join('="' + new URL(ROOT, location.href).href) : t; });
   }
   function isiSoal(b) {
     var x = el('div', null, { 'class': 'ks-soal' });

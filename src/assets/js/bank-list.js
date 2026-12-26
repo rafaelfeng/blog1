@@ -1,6 +1,6 @@
 // Bank soal: filters with live counts, search, list / grid / problem-set views over
 // bank/daftar.json (daftar.js). The page comes with the first rows already drawn; other
-// statements are loaded from bank/<id>/soal.html when their row is shown. The state lives in the address (?q=&jj=&b=&t=&s=&k=&y=&j=&bh=&p=&o=&v=), so a
+// statements are loaded from soal.js when their row is shown. The state lives in the address (?q=&jj=&b=&t=&s=&k=&y=&j=&bh=&p=&o=&v=), so a
 // filtered list can be shared and the back button works.
 (function () {
   'use strict';
@@ -133,11 +133,11 @@
   function card(d, i) {
     var li = el('li', 'ps-row reveal' + (solved['bank-' + d.id] ? ' is-solved' : ''), Daftar.baris(d, i, names));
     var stmt = li.querySelector('.bk-stmt');
-    fetch(d.id + '/soal.html').then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (html) {
+    window.PBSoal.teks(d.id).then(function (html) {
       stmt.innerHTML = html;
       stmt.classList.add('loaded');
       if (window.PBTikz && window.PBTikz.render) window.PBTikz.render(stmt);
-    }).catch(function () { stmt.textContent = 'Teks soal belum bisa dimuat. Buka halaman soalnya.'; });
+    }).catch(function (e) { stmt.innerHTML = window.PBSoal.pesan(e); });
     return li;
   }
   var awal = true, teksSiap = false, teksJalan = false;
@@ -195,7 +195,7 @@
     drawFacets();
     drawTopics();
     drawActive();
-    if (awal && view === 'list' && current.length === data.length && !state.o) { // the rows that came with the page
+    if (awal && list.querySelector('.bk-stmt.loaded') && view === 'list' && current.length === data.length && !state.o) { // the rows that came with the page
       awal = false;
       shown = list.querySelectorAll('.ps-row').length;
       list.querySelectorAll('[data-id]').forEach(function (li) { if (solved['bank-' + li.getAttribute('data-id')]) li.classList.add('is-solved'); });

@@ -43,6 +43,7 @@ const sewaTpl = require('./lib/sewa-templates');
 const Server = require('./lib/server');
 const belajarTpl = require('./lib/belajar-templates');
 const versi = require('./lib/versi');
+const SoalKunci = require('./lib/soal-kunci');
 const Bot = require('./lib/bot');
 const Galat = require('./lib/galat-templates');
 const AlatKerja = require('./lib/alat-kerja');
@@ -327,7 +328,7 @@ function answerTex(jawaban) {
 
 // Every problem of the database with rendered HTML. Only status "terbit" is published;
 // the editor's list (editor/bank/index.json) has all of them, without any text.
-async function loadBank(ck) {
+async function loadBank(ck, induk) {
   if (!fs.existsSync(path.join(CONTENT, 'bank', 'taksonomi.yml'))) return null;
   const rules = bankTools.loadRules();
   const all = bankTools.loadAll(rules, (f, msg) => log('error', f, msg));
@@ -349,9 +350,11 @@ async function loadBank(ck) {
       if (p.meta.jawaban !== undefined && p.meta.jawaban !== null && String(p.meta.jawaban).trim()) sol += `<div class="kunci"><span class="kunci-label">Jawaban:</span> ${tex.renderInline(answerTex(p.meta.jawaban), ctx)}</div>`;
       if (p.solution.trim()) sol += `<div class="penyelesaian"><span class="pen-label">Penyelesaian.</span> ${tex.renderBlocks(tex.stripComments(p.solution), ctx)}</div>`;
       p.pageId = `bank-${p.meta.id}`;
-      p.solutionEnc = sol ? await cry.encryptText(ck, sol, p.pageId) : {};
+      p.solutionEnc = !sol ? {} : induk ? await SoalKunci.kunciSolusi(induk, p.meta.id, sol) : await cry.encryptText(ck, sol, p.pageId);
       const c = p.meta.jawaban !== undefined && p.klas.jenis !== 'uraian' ? answersLib.fromKunci(/\$/.test(String(p.meta.jawaban)) ? String(p.meta.jawaban) : `$${p.meta.jawaban}$`) : null;
       p.answerHash = c ? await cry.sha256Hex(`${p.pageId}|${c}`) : null;
+      // with the server on, pages carry the text only like this (soal-kunci.js)
+      if (induk) p.soalEnc = await SoalKunci.kunciSoal(induk, p.meta.id, { h: p.statementHtml, en: p.englishHtml || undefined, p: p.hintsHtml.length ? p.hintsHtml : undefined, a: p.answerHash || undefined });
       published.push(p);
     } catch (e) {
       log('error', p.file, e.message);
@@ -380,7 +383,7 @@ async function siapkanLangkah(site, bank, books, induk) {
   for (const id of tulis.keys()) if (!ada.has(id)) log('warn', 'content/bank/langkah.yml', `${id} is not a problem of the bank`);
   const ctx = makeCtx('content/bank/langkah.yml', path.join(CONTENT, 'bank', 'gambar'));
   const render = (t) => tex.renderInline(t, ctx);
-  site.langkahFiles = await Langkah.susun({ rencana: site.rencana, tulis, render, key: await Langkah.kunci(induk), gratis: site.langkah.gratis, materi: belajarTpl.materiMinggu({ tax: bank.rules.tax, books }) });
+  site.langkahFiles = await Langkah.susun({ rencana: site.rencana, tulis, render, key: await Langkah.kunci(induk), gratis: site.langkah.gratis, kunciGratis: (id, isi) => SoalKunci.kunciSoal(SoalKunci.indukBank(induk), id, isi), materi: belajarTpl.materiMinggu({ tax: bank.rules.tax, books }) });
   // the example on the first page: a problem of a free week with steps
   const p = site.rencana.flatMap((r) => r.minggu.filter((m) => m.buka).flatMap((m) => m.soal)).find((x) => tulis.has(x.meta.id));
   site.langkahContoh = p ? { label: p.meta.sumber.label, html: p.statementHtml, langkah: tulis.get(p.meta.id).langkah.map((s) => s.map(render)) } : null;
@@ -426,13 +429,13 @@ function writeBank(site, bank, books) {
       id: p.meta.id, l: s.label, b: k.bidang || '', t: k.topik, g: k.tingkat, s: k.bintang,
       n: k.negara || '', k: k.kompetisi || '', y: k.tahun || '', j: k.jenis || '', bh: k.bahasa || '',
       r: BankLib.roundName(s), jj: k.jenjang || '', p: p.paket.set.key, o: p.paket.index, en: p.englishHtml ? 1 : 0,
-      a: p.answerHash ? 1 : 0, h: p.hintsHtml.length, x: plainText(p.statementHtml).slice(0, 400),
+      a: p.answerHash ? 1 : 0, h: p.hintsHtml.length, x: p.soalEnc ? SoalKunci.kata(plainText(p.statementHtml)) : plainText(p.statementHtml).slice(0, 400),
       // for practice sets made in the browser (bank/latihan/): answer check and credit line
-      ah: p.answerHash || undefined, at: s.atribusi || undefined, u: s.url || undefined,
+      ah: (!p.soalEnc && p.answerHash) || undefined, at: s.atribusi || undefined, u: s.url || undefined,
     };
   }));
   const isi = new Map(published.map((p) => [p.meta.id, p.statementHtml]));
-  write('bank/index.html', bankTpl.bankIndexPage({ site, tax: rules.tax, items, awal: items.slice(0, 20).map((d) => ({ ...d, isi: isi.get(d.id) })) }));
+  write('bank/index.html', bankTpl.bankIndexPage({ site, tax: rules.tax, items, awal: items.slice(0, 20).map((d) => ({ ...d, isi: site.server ? '' : isi.get(d.id) })) }));
   // paket pages (work through one competition-year-round, print it) and practice sets
   const compOf = (k) => rules.reg.find((c) => c.kode === k) || null;
   const setList = [...sets.values()];
@@ -460,12 +463,11 @@ function writeBank(site, bank, books) {
   }
   fs.writeFileSync(path.join(DIST, 'bank', 'daftar.json'), JSON.stringify(daftar));
   fs.writeFileSync(path.join(DIST, 'bank', 'teks.json'), JSON.stringify(items.map((d) => d.x)));
-  // read by pages from before daftar.json that are still open or saved in a browser; may go later
-  fs.writeFileSync(path.join(DIST, 'bank', 'data.json'), JSON.stringify(items));
   for (const p of published) {
     write(`bank/${p.meta.id}/index.html`, bankTpl.bankProblemPage({ site, tax: rules.tax, p }));
     // statement alone, loaded by the list page (one folder up)
-    fs.writeFileSync(path.join(DIST, 'bank', p.meta.id, 'soal.html'), p.statementHtml.replace(/\{\{ROOT\}\}/g, '../'));
+    if (p.soalEnc) fs.writeFileSync(path.join(DIST, 'bank', p.meta.id, 'soal.json'), JSON.stringify(p.soalEnc));
+    else fs.writeFileSync(path.join(DIST, 'bank', p.meta.id, 'soal.html'), p.statementHtml.replace(/\{\{ROOT\}\}/g, '../'));
   }
   // for the editor: every problem's place and classification, no text
   const dir = path.join(DIST, 'editor', 'bank');
@@ -627,7 +629,8 @@ async function main() {
   const books = await loadBooks({ k1: ck, k2, induk }, site);
   bot = { ...Bot.config(site), books };
   if (!books.length) site.kelas.aktif = false; // nothing to sell: no links to beli.html
-  const bank = await loadBank(k3);
+  site.jatah = SoalKunci.jatah(site);
+  const bank = await loadBank(k3, site.server ? SoalKunci.indukBank(induk) : '');
   site.hasBank = !!(bank && bank.published.length);
   if (bank) {
     bank.kol = loadKoleksi();
@@ -643,6 +646,7 @@ async function main() {
   site.harian = loadHarian(bank);
   const now = Date.now();
   const kontes = await loadKontes(site, bank, now);
+  if (site.server) await kontesTpl.kunciLatihan(kontes, (id, isi) => SoalKunci.kunciSoal(SoalKunci.indukBank(induk), id, isi));
   site.kontes = kontes.length > 0 || !!site.server;
   const chaptersOf = (b) => b.parts.flatMap((p) => p.chapters);
   const count = books.reduce((s, b) => s + chaptersOf(b).reduce((t, c) => t + c.problems.length, 0), 0);
@@ -723,7 +727,7 @@ async function main() {
 
   // accounts: teachers (TEACHERS secret, Kelas 1) and buyers (content/akun/pembeli.yml)
   const buyers = akunLib.readBuyers(ROOT);
-  const wrapped = await akunLib.buildAccounts({ teachers, buyers, keys: { k3: k3.raw, ...(site.rencana && site.langkah.untuk.includes('buku') ? { kl: (await Langkah.kunci(induk)).raw } : {}), buku: Object.fromEntries(books.map((b) => [b.slug, { k1: b.keys.k1.raw, k2: b.keys.k2.raw }])) }, warn: (m) => log('warn', 'akun', m) });
+  const wrapped = await akunLib.buildAccounts({ teachers, buyers, keys: { k3: k3.raw, ...(site.server ? { kb: SoalKunci.indukBank(induk) } : {}), ...(site.rencana && site.langkah.untuk.includes('buku') ? { kl: (await Langkah.kunci(induk)).raw } : {}), buku: Object.fromEntries(books.map((b) => [b.slug, { k1: b.keys.k1.raw, k2: b.keys.k2.raw }])) }, warn: (m) => log('warn', 'akun', m) });
   fs.writeFileSync(path.join(DIST, 'assets', 'akun.json'), JSON.stringify(wrapped));
   fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 

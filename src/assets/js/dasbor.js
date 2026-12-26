@@ -99,9 +99,7 @@
   // ---------------------------------------------------------------- next problems
   var teks = {}, tampil = '';
   function pernyataan(id) {
-    if (!teks[id]) teks[id] = fetch('bank/' + encodeURIComponent(id) + '/soal.html').then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-      // soal.html is written for bank/index.html, one folder down
-      .then(function (t) { return t.replace(/(src|href)="\.\.\//g, '$1="'); });
+    if (!teks[id]) teks[id] = window.PBSoal.teks(id);
     return teks[id];
   }
   function saran() {

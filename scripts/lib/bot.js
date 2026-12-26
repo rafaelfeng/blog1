@@ -22,7 +22,7 @@ const DITOLAK = [
 
 // Parts of pages and data files: they have no <head> for a robots tag. "*" at the start, so that the
 // same file also works from the root of github.io, where the site is in a folder.
-const BERKAS = ['/*soal.html$', '/*.json$', '/*.enc$', '/*/kelas/', '/kelas/'];
+const BERKAS = ['/*.json$', '/*.enc$', '/*/kelas/', '/kelas/'];
 
 // Without this entry in site.yml the public pages stay in search engines.
 const config = (site) => ({ cari: !(site.bot && site.bot.mesin_pencari === false) });

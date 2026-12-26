@@ -133,10 +133,10 @@
   // the statement is the file that the lists of the bank use; its links start at the root of the site
   function soal(kode) {
     var href = D.ROOT + 'bank/' + encodeURIComponent(kode) + '/', x = el('div', el('p', 'Memuat soal…', { 'class': 'muted' }), { 'class': 'soal-statement protectable' });
-    fetch(href + 'soal.html').then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (t) {
+    window.PBSoal.teks(kode).then(function (t) {
       x.innerHTML = t;
       if (window.PBTikz && window.PBTikz.render) window.PBTikz.render(x);
-    }).catch(function () { x.textContent = 'Buka halaman soal untuk membaca soalnya.'; });
+    }).catch(function (e) { x.innerHTML = window.PBSoal.pesan(e); });
     return el('section', [x, el('p', el('a', [ikon('soal'), 'Buka soal, petunjuk, dan penyelesaian'], { href: href + 'index.html' }), { 'class': 'fr-buka' })], { 'class': 'fr-soal', 'aria-label': 'Soal' });
   }
   function halamanTopik(kode, no) {

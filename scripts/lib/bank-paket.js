@@ -14,6 +14,7 @@ const Logos = require('./logos');
 const Bank = require('./bank');
 const Belajar = require('./belajar-templates');
 const Cetak = require('./cetak-templates');
+const SK = require('./soal-kunci');
 
 const JENIS_NAMA = { isian: 'Isian', uraian: 'Uraian', 'pilihan-ganda': 'Pilihan ganda' };
 
@@ -77,14 +78,14 @@ function problemItem(p, n, { rel, toPage, topicName }) {
   const s = p.meta.sumber || {};
   const href = `${toPage}${e(p.meta.id)}/index.html`;
   const html = (x) => x.replace(/\{\{ROOT\}\}/g, rel);
-  const hints = p.hintsHtml.length ? `<details class="ps-hints"><summary>Petunjuk (${p.hintsHtml.length})</summary>${p.hintsHtml.map((h, i) => `<div class="petunjuk"><span class="petunjuk-label">${p.hintsHtml.length > 1 ? `Petunjuk ${i + 1}.` : 'Petunjuk.'}</span> ${html(h)}</div>`).join('')}</details>` : '';
+  const hints = p.hintsHtml.length ? `<details class="ps-hints"><summary>Petunjuk (${p.hintsHtml.length})</summary>${p.hintsHtml.map((h, i) => `<div class="petunjuk"><span class="petunjuk-label">${p.hintsHtml.length > 1 ? `Petunjuk ${i + 1}.` : 'Petunjuk.'}</span> ${p.soalEnc ? `<span data-soal="${e(p.meta.id)}" data-soal-ptk="${i}"></span>` : html(h)}</div>`).join('')}</details>` : '';
   const nomor = /\d+/.test(String(s.nomor || '')) ? s.nomor : n;
   return `<li class="ps-row" id="soal-${n}" data-pid="${e(p.pageId)}">
     <a class="ps-row-n" href="${href}">${e(nomor)}</a>
     <div class="ps-row-body">
-      <div class="soal-statement protectable" data-lang-pane="id"${p.englishHtml ? '' : ' data-only'}>${html(p.statementHtml)}</div>
-      ${p.englishHtml ? `<div class="soal-statement protectable" data-lang-pane="en" lang="en" hidden>${html(p.englishHtml)}</div>` : ''}
-      ${hints}
+      <div class="soal-statement protectable" data-lang-pane="id"${p.englishHtml ? '' : ' data-only'}${SK.isi(p, 'h', html)}</div>
+      ${p.englishHtml ? `<div class="soal-statement protectable" data-lang-pane="en" lang="en" hidden${SK.isi(p, 'en', html)}</div>` : ''}
+      ${hints}${SK.muatan(p)}
     </div>
     <div class="ps-row-side">
       <a class="ps-row-open" href="${href}">Lihat soal</a>
@@ -135,8 +136,8 @@ function paketPrintPage({ site, set, comp }) {
   const base = siteBaseUrl(site);
   const nomor = (p, i) => (/\d+/.test(String((p.meta.sumber || {}).nomor || '')) ? p.meta.sumber.nomor : i + 1);
   const items = set.list.map((p, i) => ({
-    no: nomor(p, i), uraian: p.klas.jenis === 'uraian', html: p.statementHtml.replace(/\{\{ROOT\}\}/g, rel),
-    hints: p.hintsHtml.map((h) => h.replace(/\{\{ROOT\}\}/g, rel)), id: p.pageId, enc: p.solutionEnc,
+    no: nomor(p, i), uraian: p.klas.jenis === 'uraian', html: p.soalEnc ? `<div${SK.isi(p, 'h')}</div>${SK.muatan(p)}` : p.statementHtml.replace(/\{\{ROOT\}\}/g, rel),
+    hints: p.hintsHtml.map((h, k) => (p.soalEnc ? `<div data-soal="${e(p.meta.id)}" data-soal-ptk="${k}"></div>` : h.replace(/\{\{ROOT\}\}/g, rel))), id: p.soalEnc ? p.meta.id : p.pageId, enc: p.solutionEnc,
   }));
   const jumlah = `${items.length} soal`;
   const sumber = [...new Set(sourcesOf(set.list).map((s) => s.atribusi).filter(Boolean))].join('; ');
@@ -146,7 +147,7 @@ function paketPrintPage({ site, set, comp }) {
     body: Cetak.bilah({ rel, kembali: 'index.html', judul, nama: 'Nama penerima', tip: TIP, opsi: { petunjuk: items.some((p) => p.hints.length), solusi: items.some((p) => p.enc && p.enc.ct) } })
       + Cetak.sampul({ rel, site, jenis: 'Naskah soal', judul, sub: jumlah, logo })
       + Cetak.lembar({
-        rel, site, jenis: 'Naskah soal', judul, fakta: `${jumlah}. Sumber: ${sumber}`, logo, items, kunci: site.server ? 'k3' : '',
+        rel, site, jenis: 'Naskah soal', judul, fakta: `${jumlah}. Sumber: ${sumber}`, logo, items, kunci: site.server ? 'soal' : '',
         qrHref: 'index.html', qrUrl: base ? `${base}bank/paket/${encodeURIComponent(set.key)}/index.html` : '',
       }),
   });
