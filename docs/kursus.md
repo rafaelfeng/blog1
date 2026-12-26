@@ -19,6 +19,9 @@ The third version (also 24 December 2026) added the drawing of a class, the plac
 the pop-up. Until the file is run again, the pop-up promotes every class that takes pupils, and the part *Tampilan dan
 promosi* is missing in *Ubah kelas*.
 
+The fourth version (26 December 2026) added packages and prices for friends. Run `supabase/bayar.sql` again after it, so that
+the bill of a group is right.
+
 ## The rooms
 
 The course area has its own frame instead of the header and footer of the site: a menu on the left (on a phone a bar
@@ -126,6 +129,27 @@ The pop-up is a card in the corner (on a phone at the bottom). It does not lock 
 - Only on the front page, the collection, the list of the bank, training plans, the contest list and similar pages. Never
   on a problem, a paper, in a contest, at login, in the course area, on pages for managers, and never for tutors, markers,
   organizers and managers.
+
+## Packages and friends
+
+Fields in *Ubah kelas*, since the version of 26 December 2026:
+
+| Field | What it does |
+| --- | --- |
+| *Yang didapat* | what is in the price, one per line; first on the page of the class |
+| *Harga daftar bersama teman* | the total for two, three, four or five who enroll together; empty = no such price |
+| *Nama bersama untuk pilihan paket* | classes with the same text are packages of one camp: a switch on their pages, one card in the turning sheet of the front page |
+
+`supabase/camp.sql` makes the two packages of the camp as drafts. Fill in the schedule, then set the status to *Buka pendaftaran*. Each
+package is a class of its own, with its own sessions and pupils.
+
+- One member makes the group, gets one bill with the total, and a code (also as a link) for the friends. The friends need
+  accounts of their own and pay nothing.
+- The total is fixed when the group is made; a new price counts for later groups.
+- Accepting the payment lets the whole group in. Friends who are late come straight in with the code, also after the class
+  has stopped taking pupils; their places stay reserved.
+- When the one who made the group cancels or is refused before that, the friends are refused too and read why. They can enroll again.
+- A class without a schedule or a first day says "Jadwal menyusul".
 
 ## Rules that are easy to forget
 

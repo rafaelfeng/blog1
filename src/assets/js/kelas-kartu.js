@@ -93,6 +93,18 @@
   // ---- facts
   var JENIS = { privat: 'Privat', kelompok: 'Kelompok', intensif: 'Intensif' }, SATUAN = { paket: '', bulan: ' per bulan', sesi: ' per sesi' };
   function harga(k) { return k.harga ? 'Rp' + Number(k.harga).toLocaleString('id-ID') + (SATUAN[k.satuan] || '') : 'Gratis'; }
+  // prices for friends who enroll together: [{ orang, total }], the price of one person first
+  var ORANG = ['', 'Sendiri', 'Berdua', 'Bertiga', 'Berempat', 'Berlima'];
+  function rupiah(n) { return 'Rp' + Number(n).toLocaleString('id-ID'); }
+  function berapa(n) { return ORANG[n] || 'Ber-' + n; }
+  function grup(k) { return k.harga && (k.grup || []).length ? [{ orang: 1, total: k.harga }].concat(k.grup) : []; }
+  function perOrang(g) { return rupiah(Math.ceil(g.total / g.orang)) + ' per orang'; }
+  // the best of them in one line, for a card
+  function hemat(k) { var g = grup(k).slice(1).sort(function (a, b) { return a.total / a.orang - b.total / b.orang; })[0]; return g ? berapa(g.orang) + ' ' + perOrang(g) : ''; }
+  // packages of one camp stand together (k.seri); the name of a package is what is left of its name
+  function paket(D, k) { return k.seri ? D.filter(function (x) { return x.seri === k.seri; }).sort(function (a, b) { return b.harga - a.harga; }) : []; }
+  function namaPaket(k) { var n = k.nama.indexOf(k.seri) === 0 ? k.nama.slice(k.seri.length).replace(/^[\s:,-]+/, '') : ''; return n || k.nama; }
+  function jadwal(k) { return k.jadwal || (k.status === 'buka' && !k.mulai ? 'Jadwal menyusul' : ''); }
   function sisa(k) { return k.kuota ? Math.max(0, k.kuota - k.terisi) : Infinity; }
   function buka(k) { return k.status === 'buka' && sisa(k) > 0; } // takes new pupils
   function guru(k) { return (k.pengajar || []).map(function (g) { return g.nama; }).join(', '); }
@@ -113,5 +125,5 @@
     return C.filter(function (k) { return o.jenjang && k.jenjang === o.jenjang; })[0] || C.filter(function (k) { return !o.jenjang || !k.jenjang; })[0] || C[0] || null;
   }
 
-  return { warna: warna, motif: motif, svg: svg, sampul: sampul, GAMBAR: GAMBAR.map(function (g) { return g[0]; }), JENIS: JENIS, SATUAN: SATUAN, harga: harga, sisa: sisa, buka: buka, guru: guru, mulai: mulai, hariLagi: hariLagi, ringkas: ringkas, pilihPromo: pilihPromo };
+  return { warna: warna, motif: motif, svg: svg, sampul: sampul, GAMBAR: GAMBAR.map(function (g) { return g[0]; }), JENIS: JENIS, SATUAN: SATUAN, harga: harga, grup: grup, berapa: berapa, perOrang: perOrang, hemat: hemat, paket: paket, namaPaket: namaPaket, jadwal: jadwal, sisa: sisa, buka: buka, guru: guru, mulai: mulai, hariLagi: hariLagi, ringkas: ringkas, pilihPromo: pilihPromo };
 });

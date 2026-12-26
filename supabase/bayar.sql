@@ -47,8 +47,9 @@ create or replace function situs.hari_wib(t timestamptz) returns date language s
 create or replace function situs.bayar_terbuka(u uuid) returns table (jenis text, rujuk text, id uuid, judul text, harga integer, tenggat date, dibuat timestamptz) language sql stable set search_path = '' as $$
   select 'buku', p.no::text, p.id, 'Buku ' || coalesce((select b.judul from situs.buku b where b.slug = p.buku), p.buku) || ', Kelas ' || p.kelas, nullif(p.harga, 0), null::date, p.dibuat
     from situs.pesanan p where p.status = 'menunggu' and (u is null or p.id = u)
-  union all select 'daftar', m.urut::text, m.id, 'Pendaftaran ' || c.nama, c.harga, null, m.dibuat
-    from situs.kursus_murid m join situs.kursus c on c.slug = m.kursus where m.status = 'menunggu' and c.harga > 0 and (u is null or m.id = u)
+  union all select 'daftar', m.urut::text, m.id, 'Pendaftaran ' || c.nama || coalesce((select ', grup ' || g.orang || ' orang' from situs.kursus_grup g where g.no = m.grup), ''), h.harga, null, m.dibuat
+    -- one bill for a group, for the member who made it
+    from situs.kursus_murid m join situs.kursus c on c.slug = m.kursus cross join lateral (select situs.harga_daftar(m) harga) h where m.status = 'menunggu' and h.harga > 0 and (u is null or m.id = u)
   union all select 'tagihan', t.no::text, t.id, t.judul || ', ' || c.nama, t.jumlah, t.tenggat, t.dibuat
     from situs.kursus_tagihan t join situs.kursus c on c.slug = t.kursus where t.status in ('belum', 'diperiksa') and (u is null or t.id = u)
   -- a space that was asked for, or whose period ends within 30 days
