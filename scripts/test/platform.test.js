@@ -99,26 +99,28 @@ test('courses: says openly that they are coming, shows a real course once site.y
   assert.doesNotMatch(landingPage({ site: full, books: [], data: { items, kontes, tax } }), /ld-kelas|kursus\/index/);
 });
 
-// The classes come first, but a visitor gets no data of a class: they open after login (docs/kursus.md).
-test('visitors: the front page and kelas-olimpiade.html lead to the classes and never ask for one', () => {
+// The classes, their schedule and their price are open to everybody (docs/kursus.md).
+test('visitors: the front page and kelas-olimpiade.html lead to the open classes', () => {
   const K = require('../lib/kursus-templates');
   const site = { ...full, server: { url: 'https://x.co', kunci: 'k' }, kursus: { kelas: [] }, rencana: [], langkah: { nama: 'Langkah demi Langkah', gratis: 1, untuk: ['kelas', 'buku'] }, jual: {} };
   const depan = landingPage({ site, books: [], data: { items, kontes, tax } }), umum = K.kelasUmumPage({ site, jumlah: { soal: 2, naskah: 1 } });
   assert.ok(depan.indexOf('ld-search') < depan.indexOf('data-sorotan') && depan.indexOf('data-sorotan') < depan.indexOf('id="ld-kelas"'), 'the archive with its search, the turning sheet, the classes');
   assert.ok(depan.indexOf('id="ld-kelas"') < depan.indexOf('id="ld-lomba"') && depan.indexOf('id="ld-lomba"') < depan.indexOf('id="bank-soal"'), 'the classes stand above the contests, both above the lists of the archive');
   for (const h of [depan, umum]) {
-    // every link into kursus/ is for members; the sign-up leads there afterwards
-    for (const m of h.matchAll(/<a [^>]*href="(?:\{\{ROOT\}\})?kursus\/[^>]*>/g)) {
+    // visitors reach the list of classes without an account, and nothing else of kursus/
+    assert.match(h, /class="nav-top nav-utama u-tamu" href="kursus\/index\.html"/);
+    for (const m of h.matchAll(/<a [^>]*href="(?:\{\{ROOT\}\})?kursus\/(?!index\.html)[^>]*>/g)) {
       const awal = h.slice(0, m.index), wadah = awal.slice(Math.max(awal.lastIndexOf('<li'), awal.lastIndexOf('<details'), awal.lastIndexOf('<section'), awal.lastIndexOf('<div class="kaki-ajak')));
       assert.match(m[0] + wadah.slice(0, wadah.indexOf('>')), /u-masuk|u-murid/, m[0]);
     }
-    assert.match(h, /class="btn u-tamu" href="daftar\.html" data-lalu-ke="kursus\/index\.html"/);
-    assert.match(h, /class="nav-top nav-utama u-tamu" href="kelas-olimpiade\.html"/);
   }
+  assert.match(umum, /<a class="btn" href="kursus\/index\.html">/);
   assert.doesNotMatch(umum, /kursus\.js|kursus-alat|Rp\d|data-kursus|promo\.js/);
   assert.match(depan, /data-depan-kelas[^>]* hidden>/);
   const js = (f) => fs.readFileSync(path.join(__dirname, `../../src/assets/js/${f}.js`), 'utf8');
-  for (const f of ['kelas-depan', 'promo']) { const s = js(f); assert.ok(s.indexOf('S.ada()') > 0 && s.indexOf('S.ada()') < s.indexOf("S.rpc('kursus_daftar'"), f); }
+  for (const f of ['kelas-depan', 'promo']) assert.match(js(f), /S\.rpc\('kursus_daftar', \{\}, \{ tamu: true \}\)/, f);
+  // the login leads back to the page that was open
+  assert.match(js('app'), /a\.href = a\.getAttribute\('href'\) \+ Akun\.sini\(\)/);
   // without a server there is no such page
   assert.doesNotMatch(landingPage({ site: { ...site, server: null }, books: [], data: { items, kontes, tax } }), /kelas-olimpiade|data-depan-kelas/);
 });

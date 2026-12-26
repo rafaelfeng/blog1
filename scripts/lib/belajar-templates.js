@@ -8,7 +8,7 @@
 const { escapeHtml } = require('./tex');
 const e = (x) => escapeHtml(x === undefined || x === null ? '' : String(x));
 const { layout } = require('./templates');
-const { urlKelas } = require('./kerangka');
+const { DAFTAR_KELAS } = require('./kerangka');
 
 const json = (x) => JSON.stringify(x).replace(/</g, '\\u003c');
 const gaya = (rel) => `<link rel="stylesheet" href="${rel}assets/css/belajar.css">\n`;
@@ -61,7 +61,7 @@ function caraBuka(site, rel) {
   const kelas = site.langkah.untuk.includes('kelas') && site.kursus, buku = adaBuku(site);
   const kata = [kelas && 'murid kelas', buku && 'pemilik buku'].filter(Boolean).join(' dan ');
   const tombol = [
-    kelas && `<a class="btn u-tamu" href="${rel}${urlKelas(site)}">Lihat isi kelasnya</a><a class="btn u-masuk" href="${rel}kursus/index.html">Lihat kelas</a>`,
+    kelas && `<a class="btn" href="${rel}${DAFTAR_KELAS}">Lihat kelas</a>`,
     buku && `<a class="btn${kelas ? ' btn-ghost' : ''}" href="${rel}beli.html">Lihat keanggotaan buku</a>`,
   ].filter(Boolean).join('');
   return { kata, tombol, kelas, buku };

@@ -232,6 +232,17 @@ select uji.coba('brian', '', format($$select public.kelola_kursus_murid('camp-os
 select uji.sama((select count(*)::text from situs.kursus_grup), '1', 'grup yang ditolak hilang');
 select uji.coba('brian', '', $$select public.kelola_kursus_simpan('camp-osn-k-6-sesi', '{"nama":"Camp OSN-K 9 jam","jenis":"intensif","harga":225000,"satuan":"paket","status":"buka","grup":[{"orang":3,"total":600000},{"orang":2,"total":0},{"orang":99,"total":5}]}')$$);
 select uji.sama((select grup::text || seri from situs.kursus where slug = 'camp-osn-k-6-sesi'), '[{"orang": 3, "total": 600000}]Camp OSN-K', 'harga grup disaring');
+-- registration and proof in one step (the window on the page of the class): both arrive, or neither
+insert into auth.users (email, raw_user_meta_data) select 'h' || n || '@uji', jsonb_build_object('nama', 'Langsung ' || n, 'wa', '0812999900' || n, 'sekolah', 'SMA', 'kelas', 'Siswa SMA kelas 10, 2026/27') from generate_series(1, 2) n;
+select uji.camp('buka', 0);
+create function uji.langsung(e text, harap text, isi jsonb, q integer) returns void language sql as $$ select uji.masuk(e, harap, jsonb_build_object('orang', q, 'wa', '081234567890', 'bayar', jsonb_build_object('tanggal', uji.kini(), 'jumlah', 750000, 'data', uji.j('x')) || isi)) $$;
+select uji.langsung('h1', 'berkas', '{"data":"!!"}', 2);
+select uji.langsung('h1', 'jumlah', '{"jumlah":0}', 2);
+select uji.sama(coalesce(uji.ikut('h1'), '-') || (select count(*) from situs.kursus_grup g where g.ketua = uji.id('h1')), '-0', 'bukti yang salah tidak meninggalkan pendaftaran');
+select uji.langsung('h1', '', '{"jenis":"lain","rujuk":"1"}', 2);
+select uji.sama((select string_agg(b.jenis || b.judul || b.jumlah || b.harga || b.status || (b.rujuk = m.urut::text), ',') from situs.pembayaran b join situs.kursus_murid m on m.id = b.id where b.id = uji.id('h1')), 'daftarPendaftaran Camp OSN-K 19,5 jam, grup 2 orang750000750000menunggutrue', 'pendaftaran dengan bukti');
+select uji.masuk('h2', '', jsonb_build_object('sandi', uji.sandi('h1'), 'bayar', '{}'::jsonb));
+select uji.sama((select count(*)::text from situs.pembayaran where id = uji.id('h2')), '0', 'teman tidak membayar');
 -- running the file once more changes nothing
 create table uji.sebelum as select count(*) n from situs.pembayaran;
 \ir bayar.sql

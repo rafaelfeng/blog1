@@ -551,26 +551,33 @@ create or replace function situs.silabus(k text) returns jsonb language sql stab
   select coalesce(jsonb_agg(jsonb_build_object('no', b.no, 'judul', b.judul, 'ket', b.ket, 'selesai', situs.ms(b.selesai), 'sesi', (select count(*) from situs.kursus_sesi s where s.bab = b.no and s.status <> 'batal')) order by b.urutan), '[]'::jsonb)
   from situs.kursus_bab b where b.kursus = k
 $$;
--- both lists are for accounts only: a visitor may not call them (the last part of this file)
+-- The list and the page of one class are the only functions of the courses that a visitor may call (the
+-- last part of this file): no meeting link, no fee of a tutor, no private class, no pupil.
 create or replace function public.kursus_daftar() returns jsonb language sql stable security definer set search_path = '' as $$
   select coalesce(jsonb_agg(situs.kursus_json(c) || jsonb_build_object('unggulan', c.unggulan, 'promo', c.promo and (c.promo_sampai is null or c.promo_sampai >= (now() at time zone 'Asia/Jakarta')::date), 'promo_teks', c.promo_teks,
       'saya', (select m.status from situs.kursus_murid m where m.kursus = c.slug and m.id = s.u))
     order by c.status <> 'buka', not c.unggulan, c.mulai nulls last, c.nama), '[]'::jsonb)
-  from (select situs.saya() u) s cross join situs.kursus c where c.status in ('buka', 'jalan') and c.tampil and c.jenis <> 'privat'
+  from (select auth.uid() u) s cross join situs.kursus c where c.status in ('buka', 'jalan') and c.tampil and c.jenis <> 'privat'
 $$;
--- the page of one class for members who are not in it: no meeting link, no names of pupils
+-- the page of one class for everybody
 create or replace function public.kursus_info(kode text) returns jsonb language plpgsql stable security definer set search_path = '' as $$
 declare c situs.kursus;
 begin
-  perform situs.saya();
   select * into c from situs.kursus x where x.slug = kode and x.status in ('buka', 'jalan') and x.tampil and x.jenis <> 'privat';
   if not found then raise exception 'tidak ada'; end if;
   return situs.kursus_json(c) || jsonb_build_object('untuk', c.untuk, 'capaian', c.capaian, 'bab', situs.silabus(kode), 'saya', (select m.status from situs.kursus_murid m where m.kursus = kode and m.id = auth.uid()),
     'sesi', (select coalesce(jsonb_agg(jsonb_build_object('mulai', situs.ms(s.mulai), 'menit', s.menit, 'judul', s.judul) order by s.mulai), '[]'::jsonb) from (select * from situs.kursus_sesi y where y.kursus = kode and y.status = 'jadwal' and y.mulai > now() order by y.mulai limit 6) s));
 end $$;
--- p: { pesan, orang: 2 or more to make a group at the price of the class, sandi: the code of a group to come into }
+-- a WhatsApp number that can be called: 9 to 15 digits
+create or replace function situs.nomor_wa(t text) returns boolean language sql immutable set search_path = '' as $$
+  select coalesce(t, '') ~ '^[0-9+() .-]+$' and length(regexp_replace(t, '[^0-9]', '', 'g')) between 9 and 15
+$$;
+-- p: { pesan, wa: needed unless the account has a number, orang: 2 or more to make a group at the price of the
+-- class, sandi: the code of a group to come into, bayar: { jumlah, tanggal, pesan, data } the proof of the
+-- transfer, taken in the same step (supabase/bayar.sql), so there is never one without the other }.
+-- The answer has bukti: the number of that payment
 create or replace function public.kursus_ikut(kode text, p jsonb default '{}') returns jsonb language plpgsql security definer set search_path = '' as $$
-declare u uuid := situs.saya(); c situs.kursus; m situs.kursus_murid; g situs.kursus_grup; n integer := coalesce(nullif(p ->> 'orang', '')::integer, 1); s text := upper(regexp_replace(coalesce(p ->> 'sandi', ''), '[^A-Za-z0-9]', '', 'g')); t integer;
+declare u uuid := situs.saya(); c situs.kursus; m situs.kursus_murid; g situs.kursus_grup; n integer := coalesce(nullif(p ->> 'orang', '')::integer, 1); s text := upper(regexp_replace(coalesce(p ->> 'sandi', ''), '[^A-Za-z0-9]', '', 'g')); t integer; w text := situs.rapi(p ->> 'wa', 20); b bigint;
 begin
   select * into c from situs.kursus x where x.slug = kode and x.status in ('buka', 'jalan') and x.tampil and x.jenis <> 'privat' for update;
   if not found then raise exception 'tutup'; end if;
@@ -578,6 +585,10 @@ begin
     select * into g from situs.kursus_grup x where x.sandi = s and x.kursus = kode;
     if not found then raise exception 'kode grup'; end if;
   end if;
+  if w <> '' then
+    if not situs.nomor_wa(w) then raise exception 'wa'; end if;
+    update situs.anggota a set wa = w where a.id = u;
+  elsif not (select situs.nomor_wa(a.wa) from situs.anggota a where a.id = u) then raise exception 'wa'; end if;
   -- friends of a group that has paid still come in after the class stopped taking pupils
   if c.status <> 'buka' and g.aktif is null then raise exception 'tutup'; end if;
   if exists (select 1 from situs.kursus_pengajar x where x.kursus = kode and x.id = u) then raise exception 'pengajar sendiri'; end if;
@@ -598,7 +609,10 @@ begin
   returning * into m;
   -- the group is paid for already
   if g.aktif is not null then update situs.kursus_murid x set status = 'aktif', diproses = now(), sampai = (select y.sampai from situs.kursus_murid y where y.kursus = kode and y.id = g.ketua) where x.kursus = kode and x.id = u returning * into m; end if;
-  return jsonb_build_object('no', m.urut, 'nama', c.nama, 'harga', situs.harga_daftar(m), 'satuan', c.satuan, 'status', m.status, 'grup', situs.grup_json(m));
+  if jsonb_typeof(p -> 'bayar') = 'object' and m.status = 'menunggu' and situs.harga_daftar(m) > 0 then
+    b := public.bayar_kirim((p -> 'bayar') || jsonb_build_object('jenis', 'daftar', 'rujuk', m.urut::text));
+  end if;
+  return jsonb_build_object('no', m.urut, 'nama', c.nama, 'harga', situs.harga_daftar(m), 'satuan', c.satuan, 'status', m.status, 'grup', situs.grup_json(m), 'bukti', b);
 end $$;
 create or replace function public.kursus_ikut_batal(kode text) returns void language plpgsql security definer set search_path = '' as $$
 declare u uuid := situs.saya(); m situs.kursus_murid;
@@ -1492,6 +1506,8 @@ do $$ declare f record; begin
   loop
     execute format('revoke all on function %s from public, anon, authenticated', f.fn);
     if f.s = 'public' then execute format('grant execute on function %s to %s', f.fn, 'authenticated'); end if;
+    -- what a visitor may see: the open classes, their price and their schedule
+    if f.s = 'public' and f.nama in ('kursus_daftar', 'kursus_info') then execute format('grant execute on function %s to anon', f.fn); end if;
   end loop;
 end $$;
 

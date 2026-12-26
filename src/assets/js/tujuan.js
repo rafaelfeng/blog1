@@ -2,7 +2,8 @@
 // (docs/server.md, "After login"). Loaded on the pages for that and on mulai.html, the first page
 // of a new member.
 //   1. the page they wanted (?next=), when they were sent to the login from there;
-//   2. the page of their work or class, as the server knows it;
+//   2. the page of their work, as the server knows it. Pupils are not sent into the course area: they come
+//      to the page for practice, unless they were on the way to their class;
 //   3. a new member: mulai.html; everyone else: the page for practice.
 (function () {
   'use strict';
@@ -16,11 +17,11 @@
     if (!a.server) return { ke: 'akun.html', pasti: true }; // an old account by user name has its book there
     if (a.pengelola) return { ke: X.kelola || 'kelola.html', pasti: true };
     if (p.pengajar || g.status === 'henti') return { ke: 'kursus/mengajar.html', pasti: true };
-    if (p.murid) return { ke: 'kursus/saya.html', pasti: true };
+    if (p.murid) return { ke: X.anggota || 'akun.html', pasti: true };
     if (p.wali) return { ke: 'kursus/keluarga.html', pasti: true };
     if (p.pelamar) return { ke: 'jadi-pengajar.html', pasti: true };
     // asked for a place in a class and waits
-    if (saya && (saya.kelas || []).some(function (k) { return k.ikut === 'menunggu'; })) return { ke: 'kursus/saya.html', pasti: true };
+    if (saya && (saya.kelas || []).some(function (k) { return k.ikut === 'menunggu'; })) return { ke: X.anggota || 'akun.html', pasti: true };
     // the answer to an application, for two weeks
     if (g.status === 'ditolak' && Date.now() - (g.diputus || 0) < 14 * 86400000) return { ke: 'jadi-pengajar.html', pasti: true };
     if (p.ruang && p.ruang.length) return { ke: 'penyelenggara.html' + (p.ruang.length === 1 ? '?o=' + encodeURIComponent(p.ruang[0].slug) : ''), pasti: true };

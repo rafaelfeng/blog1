@@ -1,7 +1,7 @@
 // index.html: the front page of the whole site, in the order of what matters to the owner (docs/merek.md,
 // "The order of the front page"): the archive with its search, beside it the sheet that turns through classes
-// and contests (src/assets/js/sorotan.js); then the classes, the contests, and the archive itself. Members see the
-// open classes here (src/assets/js/kelas-depan.js); visitors never get data of a class.
+// and contests (src/assets/js/sorotan.js); then the classes, the contests, and the archive itself. The open
+// classes come from src/assets/js/kelas-depan.js, for visitors too.
 //   data = { items, kontes, tax, byId }  from writeBank in scripts/build.js, or null without a database
 'use strict';
 const { escapeHtml } = require('./tex');
@@ -12,9 +12,9 @@ const Logos = require('./logos');
 const Bank = require('./bank');
 const Sudut = require('../../src/assets/js/sudut-keliling');
 const { grafikTahun } = require('./koleksi-templates');
-const { urlKelas, klaim } = require('./kerangka');
+const { DAFTAR_KELAS, klaim } = require('./kerangka');
 const Kartu = require('../../src/assets/js/kelas-kartu.js');
-const { derajat, daftarKelas } = require('./kursus-templates');
+const { derajat } = require('./kursus-templates');
 
 // The logo as a figure of a paper, in the manner of TikZ: y = f(x) = (12x - x^3)/8 and y = g(x) = -f(x).
 const GRAFIK = `<svg class="ld-grafik" viewBox="0 0 280 240" width="280" height="240" role="img" aria-label="Grafik dua fungsi f dan g yang berpotongan, seperti logo">
@@ -56,11 +56,10 @@ const gambarBidang = (id) => (BIDANG_GAMBAR[id] ? `<svg class="ld-gambar" viewBo
 // sorotan.js puts the real ones in their place. A site without contests keeps one card and no buttons.
 const JAM = '<svg viewBox="0 0 400 240" aria-hidden="true"><circle class="g" cx="290" cy="120" r="84"/><path class="k" d="M290 120V48A72 72 0 0 1 352.4 84Z"/><path class="t" d="M290 36v12M290 192v12M206 120h12M362 120h12M248 47.3l6 10.400M332 192.7l-6 -10.400M217.300 78l10.400 6M362.700 162l-10.400 -6M217.300 162l10.400 -6M248 192.700l6 -10.400"/><path class="g" d="M290 48V120L352.400 84"/><circle class="p" cx="290" cy="120" r="6"/></svg>';
 function sorotan(site) {
-  const sv = !!site.server;
   const satu = (jenis, w, gambar, label, judul, teks, fakta, tombol) => `<li data-jenis="${jenis}"><div class="kl-sampul" data-w="${w}">${gambar}</div><div class="sr-isi"><p class="sr-label">${label}</p><h2>${judul}</h2><p class="sr-teks">${teks}</p><p class="sr-fakta">${fakta}</p>${tombol}</div></li>`;
   const kartu = [
     site.kursus && satu('kelas', 0, Kartu.svg({ slug: 'kursus', sampul: 2 }), 'Kelas', 'Belajar olimpiade bersama pengajar', 'Tugasmu dikoreksi, pertanyaanmu dijawab, dan kamu tahu harus belajar apa minggu ini.', 'Online, untuk SD sampai SMA',
-      sv ? `<a class="btn u-tamu" href="${urlKelas(site)}">Lihat isi kelasnya</a><a class="btn u-masuk" href="kursus/index.html">Lihat kelas</a>` : `<a class="btn" href="${urlKelas(site)}">Lihat kelas</a>`),
+      `<a class="btn" href="${DAFTAR_KELAS}">Lihat kelas</a>`),
     site.kontes && satu('kontes', 0, JAM, 'Kontes', 'Uji dirimu di kontes online', 'Kerjakan dengan waktu terbatas, lihat peringkatmu, lalu bedah soal yang belum kena.', 'Umumnya gratis', '<a class="btn" href="kontes/index.html">Lihat jadwal kontes</a>'),
   ].filter(Boolean);
   if (!kartu.length) return '';
@@ -131,7 +130,7 @@ function landingPage({ site, books, data }) {
         ${items.length ? `${cari}<p class="ld-cta"><a href="koleksi/index.html">Buka arsip soal</a><a href="bank/index.html?acak=1">Beri aku soal acak</a></p>` : ''}
       </div>
       ${putar || Sudut.html()}`;
-  const masukKelas = sv ? `${daftarKelas('')}<a class="btn btn-ghost u-tamu" href="${urlKelas(site)}">Lihat isi kelasnya</a><a class="btn u-masuk u-murid" href="kursus/saya.html">Buka kelasku</a><a class="btn u-masuk u-bukan-murid" href="kursus/index.html">Lihat kelas</a>` : `<a class="btn" href="${urlKelas(site)}">Lihat kelas</a>`;
+  const masukKelas = sv ? `<a class="btn u-murid" href="kursus/saya.html">Buka kelasku</a><a class="btn u-bukan-murid" href="${DAFTAR_KELAS}">Lihat kelas dan biayanya</a>` : `<a class="btn" href="${DAFTAR_KELAS}">Lihat kelas</a>`;
 
   const body = `<link rel="stylesheet" href="assets/css/kelas-kartu.css"><link rel="stylesheet" href="assets/css/depan.css">
   <section class="ld-hero${putar ? ' is-malam' : ''}">
@@ -139,7 +138,7 @@ function landingPage({ site, books, data }) {
       ${pembuka}
     </div>
   </section>
-  ${kursus && sv ? `<section class="container ld-kelasmu u-masuk" data-depan-kelas aria-labelledby="ld-kelasmu" hidden>
+  ${kursus && sv ? `<section class="container ld-kelasmu" data-depan-kelas aria-labelledby="ld-kelasmu" hidden>
     <header class="ld-head"><h2 id="ld-kelasmu" data-dk-judul>Kelas yang sedang dibuka</h2><a href="kursus/index.html">Semua kelas</a></header>
     <div data-dk-isi><p class="ld-dk-muat" role="status">Memuat kelas…</p></div>
   </section><script>try{localStorage.getItem('pb.sesi')&&(document.querySelector('[data-depan-kelas]').hidden=false)}catch(e){}</script>` : ''}
@@ -150,7 +149,7 @@ function landingPage({ site, books, data }) {
         <li><strong>Tugasmu dibaca, bukan cuma dinilai</strong>Foto jawabanmu, lalu pengajar menunjukkan di mana langkahnya meleset.</li>
         <li><strong>Kemajuanmu kelihatan</strong>Kehadiran, tugas, dan kuis terkumpul di rapor yang juga bisa dilihat orang tuamu.</li></ul>
       <p class="ld-cta">${masukKelas}</p>
-      ${sv ? '<p class="ld-catatan u-tamu">Akunnya gratis. Jadwal dan biaya setiap kelas terlihat setelah kamu masuk.</p>' : ''}
+      ${sv ? '<p class="ld-catatan u-tamu">Jadwal dan biayanya bisa kamu lihat tanpa akun.</p>' : ''}
     </div>
     ${papan}</section>` : ''}
   ${site.kontes ? `<section class="container ld-section" aria-labelledby="ld-lomba"><div class="ld-lomba">

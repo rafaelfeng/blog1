@@ -49,7 +49,7 @@ insert into auth.users (email, raw_user_meta_data) select e || '@uji', jsonb_bui
   from unnest(array['brian', 'guru', 'guru2', 'cadangan', 'ani', 'budi', 'orang']) e;
 insert into situs.pengelola values (uji.id('brian'));
 
--- no table is open, and every function needs a login, the list of classes too
+-- no table is open, and every function needs a login, except the list of classes and the page of one
 select uji.coba('ani', '*', 'select * from situs.kursus');
 select uji.coba('', '*', $$select public.kursus_saya()$$);
 select uji.coba('', '*', $$select public.kelola_kursus()$$);
@@ -57,11 +57,12 @@ select uji.coba('ani', 'bukan pengelola', $$select public.kelola_kursus()$$);
 select uji.coba('ani', 'bukan pengelola', $$select public.kelola_kursus_simpan('a-kelas', '{"baru":true,"nama":"x"}')$$);
 select uji.coba('ani', '*', $$select situs.kontak_json(uji.id('budi'))$$);
 select uji.sama(uji.nilai('orang', 'select public.kursus_daftar()'), '[]', 'daftar kosong');
-select uji.coba('', 'permission denied for function kursus_daftar', 'select public.kursus_daftar()');
-select uji.coba('', 'permission denied for function kursus_info', $$select public.kursus_info('aljabar')$$);
+select uji.sama(uji.nilai('', 'select public.kursus_daftar()'), '[]', 'daftar kosong untuk pengunjung');
+select uji.coba('', 'tidak ada', $$select public.kursus_info('aljabar')$$);
+select uji.coba('', 'permission denied for function kursus_ikut', $$select public.kursus_ikut('aljabar')$$);
 do $$ declare n text; begin
-  select string_agg(p.proname, ', ') into n from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname ~ 'kursus' and has_function_privilege('anon', p.oid, 'execute');
-  if n is not null then raise exception 'GAGAL terbuka untuk pengunjung: %', n; end if;
+  select string_agg(p.proname, ', ' order by p.proname) into n from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname ~ 'kursus' and has_function_privilege('anon', p.oid, 'execute');
+  if n is distinct from 'kursus_daftar, kursus_info' then raise exception 'GAGAL terbuka untuk pengunjung: %', n; end if;
 end $$;
 
 -- a tutor applies, and can do nothing before the approval
@@ -80,6 +81,11 @@ select uji.coba('brian', '', format($$select public.kelola_kursus_simpan('geomet
 select uji.sama(uji.nilai('orang', 'select jsonb_array_length(public.kursus_daftar())'), '1', 'kelas privat tidak ada di daftar');
 select uji.tanpa(uji.nilai('orang', 'select public.kursus_daftar()'), 'rahasia', 'tautan kelas di daftar umum');
 select uji.tanpa(uji.nilai('orang', 'select public.kursus_daftar()'), 'honor', 'honor di daftar umum');
+-- a visitor sees the same class with its price, and nothing that belongs to its pupils or tutors
+select uji.sama(uji.nilai('', 'select jsonb_build_array(d -> ''slug'', d -> ''harga'', d -> ''saya'') from (select public.kursus_daftar() -> 0 d) x'), '["aljabar", 300000, null]', 'daftar untuk pengunjung');
+select uji.sama(uji.nilai('', 'select jsonb_array_length(public.kursus_daftar())'), '1', 'kelas privat tidak ada untuk pengunjung');
+select uji.coba('', 'tidak ada', $$select public.kursus_info('geometri')$$);
+select uji.tanpa(uji.nilai('', x), k, 'untuk pengunjung') from unnest(array['select public.kursus_daftar()', $$select public.kursus_info('aljabar')$$]) x, unnest(array['rahasia', 'honor', '@uji', '08129999', 'tempat']) k;
 -- the pop-up and the place at the top: on for a new class, saved, over after its last day, kept when an older page saves
 select uji.sama(uji.nilai('orang', 'select public.kursus_daftar() -> 0 -> ''promo'''), 'true', 'kelas baru boleh dipromosikan');
 select uji.coba('brian', '', $$select public.kelola_kursus_simpan('aljabar', '{"nama":"Aljabar","jenis":"kelompok","jenjang":"SMA","harga":300000,"satuan":"bulan","kuota":1,"status":"buka","honor":100000,"tempat":"https://ruang.rahasia/1","sampul":3,"unggulan":true,"promo_teks":"Belajar ketaksamaan","promo_sampai":"2020-01-01"}')$$);
@@ -90,6 +96,13 @@ select uji.coba('brian', '', $$select public.kelola_kursus_simpan('aljabar', '{"
 select uji.sama(uji.nilai('orang', 'select public.kursus_daftar() -> 0 -> ''promo'''), 'true', 'tanpa hari terakhir promosi jalan terus');
 select uji.coba('ani', 'tutup', $$select public.kursus_ikut('geometri')$$);
 select uji.coba('guru', 'pengajar sendiri', $$select public.kursus_ikut('aljabar')$$);
+-- a WhatsApp number is needed: from the form, or the one of the account
+update situs.anggota set wa = '' where id = uji.id('ani');
+select uji.coba('ani', 'wa', $$select public.kursus_ikut('aljabar')$$);
+select uji.coba('ani', 'wa', format($$select public.kursus_ikut('aljabar', '{"wa":"%s"}')$$, x)) from unnest(array['0812', 'nomor saya 081299990000', '12345678901234567']) x;
+select uji.sama((select count(*)::text from situs.kursus_murid), '0', 'tanpa nomor tidak terdaftar');
+select uji.coba('ani', '', $$select public.kursus_ikut('aljabar', '{"wa":"+62 812-9999-0000"}')$$);
+select uji.sama((select wa from situs.anggota where id = uji.id('ani')), '+62 812-9999-0000', 'nomor tersimpan di akun');
 select uji.coba(e, '', $$select public.kursus_ikut('aljabar', '{"pesan":"mau ikut"}')$$) from unnest(array['ani', 'budi']) e;
 select uji.coba('ani', 'bukan anggota kelas', $$select public.kursus_ruang('aljabar')$$);
 select uji.tanpa(uji.nilai('ani', 'select public.kursus_saya()'), 'rahasia', 'tautan kelas sebelum disetujui');

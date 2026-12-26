@@ -27,13 +27,13 @@ test('classes and contests take turns', () => {
   assert.equal(S.kapan(kontes('x', -JAM, 2 * JAM), now), 'Sedang berlangsung, ditutup 2 jam lagi');
 });
 
-test('the page holds a general card for each part that exists, and visitors never cause a call for classes', () => {
+test('the page holds a general card for each part that exists, and visitors get the classes too', () => {
   const site = { title: 'S', kontes: true, kursus: { kelas: [] }, server: { url: 'https://x.co', kunci: 'k' } };
   const h = (x) => landingPage({ site: { ...site, ...x }, books: [], data: null });
   assert.equal((h().match(/data-jenis="(kelas|kontes)"/g) || []).length, 2);
   assert.doesNotMatch(h({ kontes: false }), /data-jenis="kontes"/);
   assert.doesNotMatch(h({ kontes: false, kursus: null }), /data-sorotan/);
-  assert.match(String(S.pasang), /anggota && umum\.kelas \? tanya\('kursus_daftar'/);
+  assert.match(String(S.pasang), /umum\.kelas \? tanya\('kursus_daftar', \{\}, \{ tamu: true \}\)/);
   assert.match(String(S.pasang), /prefers-reduced-motion/);
 });
 

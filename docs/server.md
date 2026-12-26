@@ -203,10 +203,10 @@ The rule cannot tell whether an address belongs to the person who types it. For 
 `src/assets/js/tujuan.js` chooses the page after signing up, logging in, confirming the email and making
 a new password, in this order:
 
-1. The page they wanted. A page that needs a login adds `?next=` with its full address (`PBAkun.sini()`), and
+1. The page they wanted: the one that was open when they pressed *Masuk* or *Daftar gratis*, also the front page. The link adds `?next=` with its full address (`PBAkun.sini()`), and
    login, sign-up, the email link and the password link keep it. Only addresses of this site count (`PBAkun.aman()`).
 2. The page of the account: manager `konsol.html`; tutor `kursus/mengajar.html`; pupil, also while the enrolment
-   waits, `kursus/saya.html`; parent `kursus/keluarga.html`; applicant `jadi-pengajar.html` (also for two weeks after
+   waits, `belajar.html` (not the course area); parent `kursus/keluarga.html`; applicant `jadi-pengajar.html` (also for two weeks after
    a "no"); organizer `penyelenggara.html`; corrector `koreksi.html`; old account by user name `akun.html`.
 3. A new member without any of these: `mulai.html`, with choices that fit what they filled in. Later logins:
    `belajar.html`, or `kursus/keluarga.html` for someone who signed up as a parent.

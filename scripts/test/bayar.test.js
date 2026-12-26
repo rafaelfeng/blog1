@@ -21,8 +21,10 @@ test('the page for members is closed for visitors and holds the account to pay t
 
 test('pages with a button for a proof load the window', () => {
   for (const f of ['kursus/saya.html', 'kursus/keluarga.html']) assert.ok(Ruang.HALAMAN[f].skrip.includes('bayar.js'), f);
+  const K = require('../lib/kursus-templates');
+  for (const h of [K.kursusPage({ site }), K.kelasPage({ site })]) { assert.ok(h.indexOf('js/bayar.js') > 0 && h.indexOf('js/bayar.js') < h.indexOf('js/kursus.js')); assert.match(h, /css\/bayar\.css/); }
   const pakai = fs.readdirSync(path.join(__dirname, '../../src/assets/js')).filter((f) => /PBBayar/.test(baca(`src/assets/js/${f}`)));
-  assert.deepEqual(pakai.sort(), ['bayar.js', 'kelola-bayar.js', 'kursus-papan.js', 'kursus-saya.js']);
+  assert.deepEqual(pakai.sort(), ['bayar.js', 'kelola-bayar.js', 'kursus-papan.js', 'kursus-saya.js', 'kursus.js']);
 });
 
 test('links to one payment name a kind that both pages know', () => {

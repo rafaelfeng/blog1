@@ -20,6 +20,7 @@ Check: `POST /rest/v1/rpc/kelola_bayar_tunggu` as a visitor gives 42501. PGRST20
 - *Kirim bukti* asks for the photo, the amount and the day. The same window opens in the room of the pupil and of
   the parent. A new proof takes the place of the one that waits.
 - *Kirim bukti lain* is for contest fees and other things; the member types what it is for.
+- The window for enrollment on the page of a class takes the proof together with the registration ([kursus.md](kursus.md)).
 - WhatsApp stays possible everywhere. The manager then writes the payment down.
 
 ## For managers: `kelola-bayar.html`

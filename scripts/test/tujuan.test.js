@@ -19,10 +19,10 @@ test('every role has its own first page', () => {
   const ke = (...x) => pilih(...x).ke;
   assert.equal(ke({ pengelola: true }, { pengajar: true }), 'konsol.html');
   assert.equal(ke({}, { pengajar: true, murid: true }), 'kursus/mengajar.html');
-  assert.equal(ke({}, { murid: true, korektor: 1 }), 'kursus/saya.html');
+  assert.equal(ke({}, { murid: true, korektor: 1 }), 'belajar.html', 'pupils are not sent into the course area');
   assert.equal(ke({}, { wali: true }), 'kursus/keluarga.html');
   assert.equal(ke({}, { pelamar: true }), 'jadi-pengajar.html');
-  assert.equal(ke({}, {}, { kelas: [{ ikut: 'menunggu' }] }), 'kursus/saya.html');
+  assert.equal(ke({}, {}, { kelas: [{ ikut: 'menunggu' }] }), 'belajar.html');
   assert.equal(ke({}, {}, { kelas: [], pengajar: { status: 'henti' } }), 'kursus/mengajar.html');
   assert.equal(ke({}, {}, { kelas: [], pengajar: { status: 'ditolak', diputus: Date.now() - 86400000 } }), 'jadi-pengajar.html');
   assert.equal(ke({}, {}, { kelas: [], pengajar: { status: 'ditolak', diputus: Date.now() - 30 * 86400000 } }), 'belajar.html');

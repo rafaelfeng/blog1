@@ -1,5 +1,5 @@
 // kelas-olimpiade.html: what a class is, for visitors (kelasUmumPage at the end; no names, dates or prices).
-// kursus/index.html: the courses, behind the gate like everything in kursus/ (gerbang.js). site.yml `kursus` holds the list; while it is empty the page says
+// kursus/index.html: the courses, with kursus/kelas.html the only pages in kursus/ without the gate (gerbang.js). site.yml `kursus` holds the list; while it is empty the page says
 // openly that the courses are being prepared, and what can be used until then.
 // With the server, classes made on kelola-kursus.html take the place of this list in the browser
 // (src/assets/js/kursus.js). The pages behind a login are in kursus-ruang-templates.js; docs/kursus.md.
@@ -32,8 +32,8 @@ function config(site) {
 }
 
 const CARA = [
-  ['Pilih kelas', 'Baca dulu silabus, jadwal, dan siapa pengajarnya. Kalau cocok, daftar.'],
-  ['Bayar', 'Transfer, lalu kirim fotonya. Kalau kelasnya gratis, lewati saja langkah ini.'],
+  ['Pilih kelas', 'Lihat dulu jadwal, biaya, dan siapa pengajarnya. Belum perlu akun.'],
+  ['Daftar dan bayar', 'Masuk dengan akun gratismu, isi nomor WhatsApp, transfer, lalu unggah buktinya di formulir yang sama. Kelas gratis tidak perlu bukti.'],
   ['Masuk kelas', 'Begitu pendaftaranmu kami periksa, jadwal dan tautan kelasnya muncul di ruang belajarmu.'],
   ['Mulai belajar', 'Ikuti pertemuannya, kerjakan tugasnya, dan lihat kemajuanmu di rapor.'],
 ];
@@ -54,7 +54,7 @@ const ISI = [
     '<dl class="ku-rapor"><div><dt>Hadir</dt><dd style="--isi:92%"></dd></div><div><dt>Tugas</dt><dd style="--isi:78%"></dd></div><div><dt>Kuis</dt><dd style="--isi:64%"></dd></div></dl>'],
 ];
 const TANYA = [
-  ['Bagaimana cara membayarnya?', 'Lewat transfer bank. Setelah kamu mendaftar, nomor rekeningnya muncul di ruang belajarmu. Unggah bukti transfernya di sana, atau kirim lewat WhatsApp kalau lebih gampang. Kelasmu terbuka setelah kami periksa.'],
+  ['Bagaimana cara membayarnya?', 'Lewat transfer bank. Nomor rekeningnya ada di formulir pendaftaran, dan bukti transfernya diunggah di situ juga. Belum sempat transfer? Daftar dulu, buktinya bisa menyusul dari ruang belajarmu atau lewat WhatsApp. Kelasmu terbuka setelah kami periksa.'],
   ['Kalau aku tidak bisa hadir, bagaimana?', 'Tidak apa-apa. Tekan "Tidak bisa hadir" di jadwalmu supaya pengajarmu tahu. Catatan, materi, dan PR-nya tetap bisa kamu buka.'],
   ['Apakah orang tua bisa memantau?', 'Bisa, asal kamu izinkan. Buat kode di akunmu, lalu orang tuamu memasukkannya di akun mereka. Setelah itu mereka bisa melihat jadwal, kehadiran, nilai, rapor, dan tagihan.'],
   ['Ada kelas privat?', 'Bisa diminta dari halaman Bantuan. Ceritakan materi yang kamu mau dan kapan kamu punya waktu.'],
@@ -63,6 +63,8 @@ const TANYA = [
 const contoh = (daftar) => daftar.map(([t, d, g]) => `<li><div class="ku-contoh" aria-hidden="true">${g}</div><h3>${t}</h3><p>${d}</p></li>`).join('');
 const caraIkut = (langkah = CARA) => `<ol>${langkah.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>`;
 
+// the window for enrollment has the parts of a payment (bayar.js)
+const GAYA = (rel) => ['ruang-alat', 'bayar'].map((f) => `<link rel="stylesheet" href="${rel}assets/css/${f}.css">`).join('');
 // numbers of the site itself: { soal, naskah }
 function kursusPage({ site, jumlah = {} }) {
   const rel = '../', { kelas } = site.kursus, sv = !!site.server, B = require('./kursus-bingkai');
@@ -73,8 +75,8 @@ function kursusPage({ site, jumlah = {} }) {
   // the drawing at the top; with the server the class that is promoted takes its place (kursus.js)
   const gambar = `<div class="kl-sampul" data-w="0">${Kartu.svg({ slug: 'kursus', sampul: 2 })}</div>`;
   return layout({
-    site, rel, title: 'Kelas', skrip: sv ? [...require('./kursus-ruang-templates').ALAT, 'kursus.js'] : [], nav: 'kursus', khusus: 'anggota', bodyClass: 'tool-page kursus-page rk rk-buka', bingkai: B.umum({ site, rel }),
-    body: `<link rel="stylesheet" href="${rel}assets/css/ruang-alat.css"><header class="rk-pembuka ku-atas"><div>
+    site, rel, title: 'Kelas', skrip: sv ? [...require('./kursus-ruang-templates').ALAT, 'bayar.js', 'kursus.js'] : [], nav: 'kursus', bodyClass: 'tool-page kursus-page rk rk-buka', bingkai: B.umum({ site, rel }),
+    body: `${GAYA(rel)}<header class="rk-pembuka ku-atas"><div>
       <h1>Kelas olimpiade matematika online</h1>
       <p class="lead">Pilih kelasmu, kenalan dengan pengajarnya, lalu kita bedah soal-soal olimpiade bersama.</p>
       <p class="akun-actions">${sv || kelas.length ? '<a class="btn" href="#kelas">Lihat semua kelas</a>' : kabari('') ? `<a class="btn" href="${e(kabari(''))}" rel="noopener" target="_blank">Kabari saya</a>` : ''}${sv ? '<a class="btn btn-ghost u-masuk" href="saya.html" data-ruangku>Buka ruang belajar</a>' : ''}</p>
@@ -95,21 +97,20 @@ function kursusPage({ site, jumlah = {} }) {
     <div class="rk-untuk" id="peran"><section><h2>Untuk orang tua</h2><p>Ingin tahu perkembangan anakmu tanpa harus bertanya terus? Minta kode dari akunnya, lalu lihat jadwal, kehadiran, nilai, dan tagihannya dari akunmu sendiri.</p><a class="btn" href="keluarga.html">Buka ruang orang tua</a></section></div>` : ''}`,
   });
 }
-// kursus/kelas.html?k=<class>: everything about one class, for every member. Filled by src/assets/js/kursus.js.
+// kursus/kelas.html?k=<class>: everything about one class, for everybody. Filled by src/assets/js/kursus.js.
 function kelasPage({ site }) {
   const rel = '../', B = require('./kursus-bingkai');
   return layout({
-    site, rel, title: 'Kelas', skrip: [...require('./kursus-ruang-templates').ALAT, 'kursus.js'], nav: 'kursus', khusus: 'anggota', bodyClass: 'tool-page kursus-page rk rk-buka', bingkai: B.umum({ site, rel }),
-    body: `<link rel="stylesheet" href="${rel}assets/css/ruang-alat.css">` + '<div data-kursus-info><p class="ka-muat" role="status">Memuat…</p></div><section class="ku-lain" data-kursus-lain hidden><h2>Kelas lain</h2><ul class="ku-daftar"></ul></section>'
+    site, rel, title: 'Kelas', skrip: [...require('./kursus-ruang-templates').ALAT, 'bayar.js', 'kursus.js'], nav: 'kursus', bodyClass: 'tool-page kursus-page rk rk-buka', bingkai: B.umum({ site, rel }),
+    body: GAYA(rel) + '<div data-kursus-info><p class="ka-muat" role="status">Memuat…</p></div><section class="ku-lain" data-kursus-lain hidden><h2>Kelas lain</h2><ul class="ku-daftar"></ul></section>'
       + `<template data-kursus-isi><section class="ku-ringkas"><h2>Yang kamu dapat di kelas ini</h2><ul>${ISI.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ul></section></template>`,
   });
 }
 
 
 // ---------------------------------------------------------------- for visitors
-const CARA_TAMU = [['Buat akun', 'Gratis, cuma sebentar. Setelah masuk, kamu bisa melihat kelas yang dibuka, jadwalnya, dan biayanya.'], ...CARA.slice(0, 1), CARA[1], ...CARA.slice(2, 3)];
 const TANYA_TAMU = [
-  ['Di mana aku melihat jadwal dan biayanya?', 'Di daftar kelas, setelah kamu masuk. Akunnya gratis, dan melihat-lihat dulu tidak apa-apa.'],
+  ['Di mana aku melihat jadwal dan biayanya?', 'Di <a href="kursus/index.html">daftar kelas</a>. Tidak perlu akun, dan melihat-lihat dulu tidak apa-apa.'],
   ...TANYA,
 ];
 const PERTEMUAN = [
@@ -124,13 +125,12 @@ const COCOK = [
   ['Belajar sendiri dulu tidak apa-apa kalau', ['Kamu baru mau kenalan dengan soal olimpiade.', 'Jadwalmu sedang padat dan belum bisa hadir rutin.', 'Kamu masih maju sendiri dari pembahasan yang ada.']],
 ];
 const cocok = (rel, site) => `<div class="ko-cocok">${COCOK.map(([t, x], i) => `<section><h2>${t}</h2><ul>${x.map((y) => `<li>${y}</li>`).join('')}</ul>${i && site.hasBank ? `<p>Arsip soalnya gratis. <a href="${rel}koleksi/index.html">Mulai dari sana</a>, kelasnya bisa menyusul.</p>` : ''}</section>`).join('')}</div>`;
-const daftarKelas = (rel, teks = 'Daftar gratis') => `<a class="btn u-tamu" href="${rel}daftar.html" data-lalu-ke="kursus/index.html">${teks}</a>`;
+const lihatKelas = '<a class="btn" href="kursus/index.html">Lihat kelas yang dibuka</a>';
 
-// kelas-olimpiade.html. The classes themselves open after login, so this page holds nothing about a real
-// class: what is said here is true for every class. Looks: depan.css (ko-) and kelas-kartu.css.
+// kelas-olimpiade.html, for search engines and first questions. The real classes are on kursus/index.html;
+// what is said here is true for every class. Looks: depan.css (ko-) and kelas-kartu.css.
 function kelasUmumPage({ site, jumlah = {} }) {
   const wa = String((site.jual && site.jual.whatsapp) || '').replace(/\D/g, '').replace(/^0/, '62');
-  const aksi = `${daftarKelas('')}<a class="btn u-masuk" href="kursus/index.html">Lihat kelas</a>`;
   const coba = [site.hasBank && ['simulasi/index.html', 'Simulasi ujian', 'Naskah asli, waktu sungguhan'], site.rencana && ['rencana/index.html', e(site.langkah.nama), site.langkah.untuk.includes('kelas') ? 'Minggu berikutnya terbuka untuk murid kelas' : 'Soal lomba, dipecah jadi langkah kecil'], site.kontes && ['kontes/index.html', 'Kontes online', 'Lihat posisimu di antara peserta lain']].filter(Boolean);
   return layout({
     site, rel: '', title: 'Kelas olimpiade matematika online', nav: 'kursus', bodyClass: 'kelas-umum clean', wide: true,
@@ -138,8 +138,8 @@ function kelasUmumPage({ site, jumlah = {} }) {
     <section class="ld-hero is-malam ko-hero"><div class="container ld-hero-inner">
       <div class="ld-intro"><h1>Kelas olimpiade matematika online</h1>
         <p class="ld-lead">Belajar dari rumah, ditemani pengajar. Kamu tidak perlu menebak-nebak harus belajar apa, dan selalu ada yang bisa ditanya waktu buntu.</p>
-        <p class="ld-cta">${aksi}<a href="#isi-kelas">Lihat isi kelasnya</a></p>
-        <p class="ld-catatan u-tamu">Akunnya gratis. Setelah masuk, kamu bisa melihat kelas yang dibuka, jadwal, dan biayanya.</p></div>
+        <p class="ld-cta">${lihatKelas}<a href="#isi-kelas">Lihat isi kelasnya</a></p>
+        <p class="ld-catatan u-tamu">Jadwal dan biayanya bisa dilihat tanpa akun.</p></div>
       <div class="ko-gambar">${Kartu.svg({ slug: 'kursus', sampul: 1 })}</div>
     </div></section>
     <section class="container ld-section" aria-label="Apakah kelas cocok untukmu">${cocok('', site)}</section>
@@ -147,15 +147,15 @@ function kelasUmumPage({ site, jumlah = {} }) {
       <ul class="ko-isi ko-tiga">${contoh(ISI)}</ul>${termasukLangkah(site, '')}</section>
     <section class="container ld-section ko-temu" aria-labelledby="ko-temu"><h2 id="ko-temu">Begini satu minggu di kelas</h2>
       <dl>${PERTEMUAN.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></section>
-    <section class="container ld-section rk-cara" id="cara" aria-labelledby="ko-cara"><header class="ld-head"><h2 id="ko-cara">Cara ikut</h2></header>${caraIkut(CARA_TAMU)}</section>
+    <section class="container ld-section rk-cara" id="cara" aria-labelledby="ko-cara"><header class="ld-head"><h2 id="ko-cara">Cara ikut</h2></header>${caraIkut()}</section>
     ${coba.length ? `<section class="container ld-section" aria-labelledby="ko-coba"><header class="ld-head"><h2 id="ko-coba">Coba dulu, gratis</h2><p>${jumlah.soal ? `Soal di kelas diambil dari arsip ini juga: ${jumlah.soal.toLocaleString('id-ID')} soal dari ${jumlah.naskah.toLocaleString('id-ID')} naskah lomba.` : 'Ukur dirimu sebentar, baru pilih kelas.'}</p></header>
       <div class="ld-kegiatan">${coba.map(([h, t, d]) => `<section><h3>${t}</h3><p>${d}</p><a href="${h}">Buka</a></section>`).join('')}</div></section>` : ''}
     <section class="container ld-section ko-tanya" id="tanya" aria-labelledby="ko-tanya"><h2 id="ko-tanya">Yang sering ditanyakan</h2><div>${TANYA_TAMU.map(([t, d]) => `<details><summary>${t}</summary><p>${d}</p></details>`).join('')}
       ${wa ? `<p>Ada pertanyaan lain? <a href="https://wa.me/${wa}?text=${encodeURIComponent(`Halo, saya ingin bertanya tentang kelas di ${site.title}.`)}" rel="noopener" target="_blank">Tanya lewat WhatsApp</a></p>` : ''}</div></section>
     <section class="container ld-section ko-ortu" aria-labelledby="ko-ortu"><h2 id="ko-ortu">Untuk ayah dan ibu</h2><p>Anak yang belajar, tapi wajar kalau orang tua ingin tahu perkembangannya. Dengan kode dari akun anak, jadwal, kehadiran, nilai, dan tagihannya bisa dilihat dari akun sendiri.</p>${wa ? `<p><a class="btn btn-ghost" href="https://wa.me/${wa}?text=${encodeURIComponent(`Halo, saya orang tua dan ingin bertanya tentang kelas di ${site.title}.`)}" rel="noopener" target="_blank">Ngobrol dulu lewat WhatsApp</a></p>` : ''}</section>
-    <div class="ko-pita u-tamu" data-ko-pita hidden><span>Akunnya gratis</span>${daftarKelas('', 'Lihat kelas yang dibuka')}</div>
+    <div class="ko-pita u-tamu" data-ko-pita hidden><span>Tanpa perlu akun</span>${lihatKelas}</div>
     <script>(function(){var p=document.querySelector('[data-ko-pita]'),h=document.querySelector('.ko-hero'),f=document.querySelector('footer.footer');if(!p||!window.IntersectionObserver)return;var a=true,b=false,o=new IntersectionObserver(function(E){E.forEach(function(e){if(e.target===h)a=e.isIntersecting;else b=e.isIntersecting});p.hidden=a||b});o.observe(h);addEventListener('DOMContentLoaded',function(){f=document.querySelector('footer.footer');f&&o.observe(f)})})()</script>`,
   });
 }
 
-module.exports = { config, kursusPage, kelasPage, kelasUmumPage, daftarKelas, contoh, caraIkut, ISI, CARA_TAMU, derajat };
+module.exports = { config, kursusPage, kelasPage, kelasUmumPage, contoh, caraIkut, ISI, derajat };
