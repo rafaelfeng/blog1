@@ -7,7 +7,7 @@ nothing changes for visitors**, so this can be merged first and switched on late
 | | Visitor | Member (free) | Book member |
 |---|---|---|---|
 | Lists of contests, daily problem | yes | yes | yes |
-| Problems of the bank | 10 minutes a day | no limit | no limit |
+| Problems of the bank ([`bot.md`](bot.md)) | 20 a day, 10 minutes | 300 a day | 300 a day |
 | Solutions of the bank | no | yes | yes |
 | Official contests | no | yes | yes |
 | Book | sample chapter | sample chapter | Kelas 2, or Kelas 1 with solutions |

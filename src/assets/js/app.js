@@ -18,10 +18,10 @@
   // Kelas 1 (teachers and Kelas 1 buyers) of the book of this page holds the solution key
   function isTeacher() { return Akun.boleh('k1', BUKU); }
   // which key opens the solutions of this page: k1 (book) or, for the problem bank with the
-  // server on, k3, which every member has
+  // server on, 'soal': the key of each problem, which soal.js gets for members
   var SOL = ($('script[data-solution-payload]') || document.body).getAttribute('data-kunci') || 'k1';
-  function bolehSolusi() { return Akun.boleh(SOL, BUKU); }
-  function importContentKey() { return Akun.key(SOL, BUKU); }
+  function bolehSolusi() { return SOL === 'soal' ? !!Akun.get() : Akun.boleh(SOL, BUKU); }
+  function importContentKey() { return SOL === 'soal' ? Promise.resolve(null) : Akun.key(SOL, BUKU); }
   function login(username, password) { return Akun.login(username, password); }
 
   function decryptPayload(key, payload) {
@@ -37,7 +37,7 @@
       return Promise.all(scripts.map(function (s) {
         var payload = JSON.parse(s.textContent);
         var holder = s.parentNode.querySelector('[data-solution]');
-        return decryptPayload(key, payload).then(function (html) {
+        return (SOL === 'soal' ? payload.ct ? window.PBSoal.solusi(payload.id, payload) : Promise.resolve(null) : decryptPayload(key, payload)).then(function (html) {
           holder.innerHTML = html || '<p><em>Solusi untuk soal ini belum ditulis.</em></p>';
           holder.hidden = false;
           var lock = s.parentNode.querySelector('[data-solution-locked]');
@@ -56,7 +56,9 @@
   function revealSolutions() {
     var scripts = $all('script[data-solution-payload]');
     if (!scripts.length || !bolehSolusi()) return Promise.resolve(false);
-    return decryptAll(scripts).then(function () { return true; }, function () {
+    return decryptAll(scripts).then(function () { return true; }, function (e) {
+      // soal.js has tried again with fresh keys already; the lock stays and the statement says why
+      if (SOL === 'soal') { updateTeacherUi(); return false; }
       return Akun.recover().then(function (again) {
         if (!again) { updateTeacherUi(); return false; }
         if (!bolehSolusi()) { updateTeacherUi(); return false; }
@@ -397,7 +399,7 @@
     });
     sync();
     // paid problems are filled in by kelas.js first
-    (window.PBKelas ? window.PBKelas.ready : Promise.resolve()).then(function () {
+    Promise.all([window.PBKelas && window.PBKelas.ready, window.PBSoal && window.PBSoal.siap]).then(function () {
       // nothing on this sheet is open to this reader: one clear screen instead of a page of locks
       var kunci = $all('.pp-list .kunci-kelas[data-src]');
       if (kunci.length && kunci.length === $all('.pp-soal').length && !Akun.kelas(BUKU)) {

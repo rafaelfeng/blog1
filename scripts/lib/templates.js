@@ -54,7 +54,7 @@ function layout({ site, rel, title, ket = '', body, bodyClass = '', print = fals
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${khusus && site.server ? Gerbang.kepala(rel) : ''}${print ? '' : `${bersama ? kepalaSoal(rel) : PERAN_AWAL}
 `}<title>${e(title)}${title === site.title ? '' : ` · ${e(site.title)}`}</title>
-<meta name="robots" content="noai, noimageai">${kartuTautan(site, title === site.title ? `${site.title}: ${site.subtitle || ''}`.replace(/: $/, '') : `${title} · ${site.title}`, ket)}
+<meta name="robots" content="noai, noimageai"><meta name="tdm-reservation" content="1">${kartuTautan(site, title === site.title ? `${site.title}: ${site.subtitle || ''}`.replace(/: $/, '') : `${title} · ${site.title}`, ket)}
 ${print ? '' : `<link rel="preload" href="${rel}assets/font/jakarta-1.woff2" as="font" type="font/woff2" crossorigin>
 `}<link rel="stylesheet" href="${rel}assets/katex/katex.min.css">
 <link rel="stylesheet" href="${rel}assets/css/site.css">
@@ -84,6 +84,7 @@ ${print ? `<script src="${rel}assets/vendor/html-to-image.js"></script>
 ${site.server ? `${serverTag(site)}
 <script src="${rel}assets/js/server.js"></script>
 ` : ''}<script src="${rel}assets/js/akun.js"></script>
+<script src="${rel}assets/js/soal.js"></script>
 ${khusus && site.server ? Gerbang.skrip(rel) : ''}<script src="${rel}assets/js/kelas.js"></script>
 <script src="${rel}assets/js/app.js"></script>
 ${print ? '' : `<script src="${rel}assets/js/gerak.js"></script>

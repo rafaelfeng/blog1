@@ -73,6 +73,14 @@ server:
 # With the server on, a visitor without an account may look at problems this many minutes a day
 # (0 = no limit). Solutions always need an account.
 tamu_menit: 10
+# The text of the problems is published encrypted; the server gives the key of one problem at a time
+# (docs/bot.md). How many different problems somebody may open a day:
+jatah:
+  tamu: 20              # a visitor without an account (counted per internet connection)
+  tamu_semua: 4000      # all visitors together
+  anggota: 300          # a member; a manager has no limit
+  anggota_bulan: 3000   # a member in 30 days
+  pengajar: 2000        # an active tutor
 # What every new member gets of the book without paying: 0 nothing, 2 = Kelas 2, 1 = the whole book.
 kelas_anggota_baru: 0
 # Other organizers can rent the site for their own contests (docs/rental.md). A request on sewa.html

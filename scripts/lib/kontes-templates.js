@@ -27,17 +27,17 @@ function pil(k, now) {
   const s = Kontes.status(k, now);
   return `<span class="kt-status" data-status="${s}">${STATUS[s]}</span>`;
 }
-function halaman({ site, rel, title, cls = '', body, data = null }) {
+function halaman({ site, rel, title, cls = '', body, data = null, enc = null }) {
   return layout({
     site, rel, title, bodyClass: `tool-page kontes-page ${cls} clean`,
     body: `<link rel="stylesheet" href="${rel}assets/css/kontes.css">
     ${body}
-    ${data ? `<script type="application/json" data-kontes>${json(data)}</script>` : ''}
+    ${data ? `<script type="application/json" ${enc ? 'data-kontes-nanti' : 'data-kontes'}>${json(enc ? { id: `kontes-${data.slug}`, enc } : data)}</script>` : ''}
     <script src="${rel}assets/js/aman.js" defer></script>
     <script src="${rel}assets/js/konteslib.js" defer></script>
     ${cls === 'kontes-ruang' ? `<link rel="stylesheet" href="${rel}assets/css/alat-ujian.css"><script src="${rel}assets/js/alat-ujian.js" defer></script>` : `<script src="${rel}assets/js/kontes-siap.js" defer></script>`}
     <script src="${rel}assets/js/kontes-hasil.js" defer></script>
-    <script src="${rel}assets/js/kontes.js" defer></script>`,
+    ${enc ? `<script type="text/plain" data-kontes-skrip src="${rel}assets/js/kontes.js"></script><script src="${rel}assets/js/latihan-kunci.js" defer></script>` : `<script src="${rel}assets/js/kontes.js" defer></script>`}`,
   });
 }
 // what the browser needs to know about one contest; hashes only once the key is published
@@ -161,14 +161,17 @@ function pembahasan(k) {
   if (!k.kunciTerbit) return '';
   return `<section class="kt-bagian" id="pembahasan" data-pembahasan hidden>
       <h2>Soal dan pembahasan</h2>
-      <ol class="kt-soal-list">${k.soal.map((s) => `<li class="kt-soal" data-hasil-no="${s.no}">
+      <ol class="kt-soal-list" data-bahas>${k.detailEnc ? '' : bahasSoal(k)}</ol>
+    </section>`;
+}
+function bahasSoal(k) {
+  return k.soal.map((s) => `<li class="kt-soal" data-hasil-no="${s.no}">
         <p class="kt-soal-head"><span class="ps-n">${s.no}</span><span class="mono-dim">${s.jenis === 'uraian' ? 'Uraian' : 'Isian'}</span><span class="kt-tanda" data-tanda></span></p>
         <div class="kt-isi protectable">${s.isiHtml}</div>
         <p class="kt-jawabmu" data-jawabmu hidden></p>
         ${s.kunciHtml ? `<div class="kt-kunci"><strong>Jawaban:</strong> ${s.kunciHtml}</div>` : ''}
         ${s.bahasHtml ? `<details><summary>Pembahasan</summary>${s.bahasHtml}</details>` : ''}
-      </li>`).join('\n')}</ol>
-    </section>`;
+      </li>`).join('\n');
 }
 // where the contest is now: kontes.js marks the step (data-tahap)
 const jalur = (k) => `<ol class="kt-jalur" data-jalur>${[['mulai', 'Mulai', k.mulai], ['selesai', 'Ditutup', k.selesai], ...(k.jenis === 'resmi' ? [['hasil', 'Hasil', k.hasil]] : [])].map(([id, teks, t]) => `<li data-tahap="${id}"><strong>${teks}</strong><span>${t ? waktu(t) : ''}</span></li>`).join('')}</ol>`;
@@ -195,7 +198,7 @@ const badan = ({ k, aturan, fakta }) => `<div data-k-tab></div>
 function detailPage({ site, k, now }) {
   const aturan = Kontes.aturan({ ...k, ...k.jumlah, unggah: 10 }, k.server);
   return halaman({
-    site, rel: '../../', title: k.nama, cls: 'kontes-detail', data: dataKontes(k),
+    site, rel: '../../', title: k.nama, cls: 'kontes-detail', data: dataKontes(k), enc: k.detailEnc,
     body: `${remah('../../', `<a href="../index.html">Kontes</a><span>/</span><span class="here">${e(k.nama)}</span>`)}
     ${kepala({ status: pil(k, now), jenis: JENIS[k.jenis], jenjang: k.jenjang, judul: `<h1 class="bk-title">${e(k.nama)}</h1>`, isi: k.deskripsi ? `<p class="bk-lead">${e(k.deskripsi)}</p>` : '' })}
     ${k.server ? PENGUMUMAN : ''}
@@ -204,8 +207,18 @@ function detailPage({ site, k, now }) {
 }
 
 // ------------------------------------------------------------------ contest room
-function ruangPage({ site, k }) {
-  const soal = k.soal.map((s) => `<li class="kt-soal" id="soal-${s.no}">
+// With the server on, a practice contest of the repository is encrypted like the bank (docs/bot.md):
+// its problems, answer hashes and solutions reach the page through latihan-kunci.js.
+async function kunciLatihan(daftar, kunci) {
+  for (const k of daftar) {
+    if (k.server || !k.soalTerbit) continue;
+    const id = `kontes-${k.slug}`, data = dataKontes(k);
+    k.ruangEnc = await kunci(id, { data, soal: daftarSoal(k) });
+    k.detailEnc = await kunci(id, { data, bahas: bahasSoal(k) });
+  }
+}
+function daftarSoal(k) {
+  return k.soal.map((s) => `<li class="kt-soal" id="soal-${s.no}">
       <p class="kt-soal-head"><span class="ps-n">${s.no}</span><span class="mono-dim">${s.jenis === 'uraian' ? 'Uraian' : `Isian · benar ${s.benar}, salah ${s.salah}, kosong ${s.kosong}`}</span></p>
       <div class="kt-isi protectable">${s.isiHtml}</div>
       ${s.sumber ? `<p class="mono-dim">${e(s.sumber)}</p>` : ''}
@@ -213,8 +226,11 @@ function ruangPage({ site, k }) {
     ? `<label class="kt-uraian"><input type="checkbox" data-jawab="${s.no}"> Sudah saya kerjakan di kertas</label>`
     : `<label class="kt-jawab"><span>Jawaban nomor ${s.no}</span><input type="text" data-jawab="${s.no}" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="80"></label>`}
     </li>`).join('\n');
+}
+function ruangPage({ site, k }) {
+  const soal = k.ruangEnc ? '' : daftarSoal(k);
   return halaman({
-    site, rel: '../../', title: k.dinamis ? 'Ruang kontes' : `Ruang ${k.nama}`, cls: 'kontes-ruang', data: k.dinamis ? DINAMIS : dataKontes(k),
+    site, rel: '../../', title: k.dinamis ? 'Ruang kontes' : `Ruang ${k.nama}`, cls: 'kontes-ruang', data: k.dinamis ? DINAMIS : dataKontes(k), enc: k.ruangEnc,
     body: `<p class="kt-tunggu" data-tunggu>Menyiapkan ruang kontes…</p>
     <div data-ruang hidden>
       <div class="kt-bar">
@@ -264,4 +280,4 @@ function ikutPage({ site }) {
   });
 }
 
-module.exports = { indexPage, laluPage, peringkatPage, sayaPage, detailPage, ruangPage, ikutPage, DINAMIS };
+module.exports = { kunciLatihan, indexPage, laluPage, peringkatPage, sayaPage, detailPage, ruangPage, ikutPage, DINAMIS };

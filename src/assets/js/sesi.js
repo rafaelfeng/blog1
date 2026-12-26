@@ -31,6 +31,7 @@
     var x = /^#([a-z0-9-]+?)-(\d{1,2})(?:-(\d{1,2}))?$/.exec(location.hash);
     if (!x) return null;
     var r = JALUR.filter(function (y) { return y.id === x[1]; })[0], m = r && r.minggu[x[2] - 1];
+    if (m) m.kode = 'langkah-' + r.id + '-' + x[2];
     return m ? { r: r, m: m, no: Number(x[2]), ke: Math.min(Number(x[3] || 0), m.soal.length + 1) } : null;
   }
   function ambil(m, kunci) {
@@ -38,7 +39,7 @@
     muat[m.berkas] = fetch(m.berkas).then(function (r) {
       if (!r.ok) { var e = new Error('net'); e.status = r.status; throw e; }
       return r.json();
-    }).then(function (x) { return m.buka ? x : L.buka(kunci, x); });
+    }).then(function (x) { return !m.buka ? L.buka(kunci, x) : x.ct ? window.PBSoal.buka(m.kode, x) : x; });
     muat[m.berkas].catch(function () { delete muat[m.berkas]; });
     return muat[m.berkas];
   }
@@ -65,6 +66,7 @@
     }).catch(function (e) {
       if (ini !== giliran) return;
       kini = null;
+      if (e.kode === 'jatah') { kotak.innerHTML = '<section class="lk-kunci" role="alert"><h1>Belum bisa dibuka</h1>' + window.PBSoal.pesan(e) + '</section>'; return; }
       // 404: the site was built again since this page was opened, and the files have new names
       gagal(e.status === 404 ? 'Latihannya baru diperbarui. Muat ulang halaman ini.' : 'Soalnya belum bisa dimuat. Periksa koneksimu, lalu coba lagi.', e.status === 404);
     });
@@ -184,12 +186,12 @@
     else if ((v = t.getAttribute('data-ss-bahasa'))) ['id', 'en'].forEach(function (b) { $('[data-ss-teks="' + b + '"]', kotak).hidden = b !== v; $('[data-ss-bahasa="' + b + '"]', kotak).setAttribute('aria-pressed', String(b === v)); });
     else if (t.hasAttribute('data-ss-solusi')) solusi(x);
   });
-  // the solution of the bank, for every account (key k3)
+  // the solution of the bank, for every account
   function solusi(x) {
     var k = $('[data-ss-sol]', kotak);
     if (!Akun.get()) { k.innerHTML = '<p>Penyelesaian terbuka untuk anggota. <a href="../daftar.html' + esc(Akun.sini()) + '">Daftar gratis</a> atau <a href="../login.html' + esc(Akun.sini()) + '">masuk</a>.</p>'; return; }
     terbuka[x.id] = Math.max(1, terbuka[x.id] || 0); // read before answering counts as help
-    Akun.key('k3').then(function (c) { return c ? Akun.decryptText(c, x.sol) : Promise.reject(new Error('kunci')); })
+    (x.sol.id ? Akun.key('k3').then(function (c) { return c ? Akun.decryptText(c, x.sol) : Promise.reject(new Error('kunci')); }) : window.PBSoal.solusi(x.id, x.sol))
       .then(function (h) { k.innerHTML = '<div class="ss-solusi protectable">' + h + '</div>'; }, function () { k.innerHTML = '<p>Penyelesaiannya belum bisa dibuka. <a href="../bank/' + esc(x.id) + '/index.html#solusi">Buka di halaman soalnya</a>.</p>'; });
   }
 

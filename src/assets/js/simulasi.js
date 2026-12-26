@@ -104,7 +104,7 @@
 
   // ---------------------------------------------------------------- the sheet before the start
   function siap(c) {
-    var L = c.ids.map(cari).filter(Boolean), per = {}, tanpa = L.filter(function (d) { return !d.ah && d.j !== 'uraian'; }).length, uraian = L.filter(function (d) { return d.j === 'uraian'; }).length;
+    var L = c.ids.map(cari).filter(Boolean), per = {}, tanpa = L.filter(function (d) { return !d.a && d.j !== 'uraian'; }).length, uraian = L.filter(function (d) { return d.j === 'uraian'; }).length;
     if (!L.length) { A.bilang('Soal simulasi ini tidak ditemukan.', 'no'); return pilih(); }
     c.ids = L.map(function (d) { return d.id; });
     L.forEach(function (d) { per[d.j] = (per[d.j] || 0) + 1; });
@@ -127,9 +127,7 @@
   // ---------------------------------------------------------------- the exam
   var teks = {};
   function isiSoal(id) {
-    return teks[id] || (teks[id] = fetch(ROOT + 'bank/' + encodeURIComponent(id) + '/soal.html').then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-      // soal.html is written for bank/index.html, where ../ is the root of the site
-      .then(function (t) { return t.replace(/(src|href)="\.\.\//g, '$1="' + ROOT); }, function (e) { delete teks[id]; throw e; }));
+    return teks[id] || (teks[id] = window.PBSoal.teks(id).catch(function (e) { delete teks[id]; throw e; }));
   }
   function ujian(s) {
     var L = s.ids.map(cari).filter(Boolean), N = L.length, masuk = Date.now(), waktu = el('strong', '', { 'class': 'sm-jam', role: 'timer' }), petak = el('nav', null, { 'class': 'sm-petak', 'aria-label': 'Nomor soal' }), kotak = el('div', null, { 'class': 'sm-soal-kotak' }), garis = el('span'), hitungan = el('p', '', { 'class': 'sm-hitungan' }), tamat = false, kaliPeringatan = 0;
@@ -162,7 +160,7 @@
       kotak.replaceChildren(el('div', [el('h2', ['Soal ', String(no + 1), el('small', ' dari ' + N)]), el('span', JENIS[d.j] || '', { 'class': 'muted' }), ragu], { 'class': 'sm-soal-atas' }), badan, kolom, el('p', [no ? tombol('Sebelumnya', function () { buka(no - 1); }, true) : el('span'), no < N - 1 ? tombol('Berikutnya', function () { buka(no + 1); }) : tombol('Periksa dan kumpulkan', akhir)], { 'class': 'sm-langkah' }));
       (function muat() {
         isiSoal(d.id).then(function (t) { if (s.kini !== no || tamat) return; badan.innerHTML = t; A.gambarTikz(badan); kolom.replaceChildren(isian(d, badan)); },
-          function () { if (s.kini === no) badan.replaceChildren(el('p', 'Soal ini belum bisa dimuat. Periksa koneksimu.'), tombol('Coba lagi', muat, true)); });
+          function (e) { if (s.kini !== no) return; var k = el('div'); k.innerHTML = window.PBSoal.pesan(e); badan.replaceChildren(k, tombol('Coba lagi', muat, true)); });
       })();
       if (L[no + 1]) isiSoal(L[no + 1].id).catch(function () {});
       if (alat) alat.segar();
@@ -217,8 +215,8 @@
   function periksa(r, L) {
     return Promise.all(L.map(function (d) {
       if (!r.jawab[d.id]) { r.nilai[d.id] = -1; return null; } // left open
-      if (!d.ah || d.j === 'uraian' || !window.crypto || !crypto.subtle) return null;
-      return sha('bank-' + d.id + '|' + rapi(r.jawab[d.id])).then(function (h) { r.nilai[d.id] = d.ah.split(',').indexOf(h) >= 0 ? 1 : 0; if (r.nilai[d.id]) selesaiSoal(d.id); });
+      if (!d.a || d.j === 'uraian' || !window.crypto || !crypto.subtle) return null;
+      return Promise.all([sha('bank-' + d.id + '|' + rapi(r.jawab[d.id])), d.ah || window.PBSoal.buka(d.id).then(function (x) { return x.a || ''; })]).then(function (x) { r.nilai[d.id] = x[1].split(',').indexOf(x[0]) >= 0 ? 1 : 0; if (r.nilai[d.id]) selesaiSoal(d.id); }, function () { return null; }); // no connection: marked by hand
     }));
   }
   // nilai of a problem: 1 right, 0 wrong, -1 left open, missing = still to be marked
@@ -253,7 +251,7 @@
     L.forEach(function (d, i) {
       var x = el('li', null), ket = el('div', null, { 'class': 'sm-tandai' }), soal = el('details', [el('summary', 'Lihat soal')]);
       function lukis() {
-        var v = r.nilai[d.id], kunci = !!d.ah && d.j !== 'uraian' && r.jawab[d.id];
+        var v = r.nilai[d.id], kunci = !!d.a && d.j !== 'uraian' && r.jawab[d.id];
         x.dataset.s = v === 1 ? 'benar' : v === 0 ? 'salah' : v === -1 ? 'kosong' : 'belum';
         ket.replaceChildren(); A.tambah(ket, v === -1 || (kunci && v !== undefined) ? el('span', v === 1 ? 'Benar' : v === 0 ? 'Salah' : 'Kosong', { 'class': 'sm-pil' }) : [['Benar', 1], ['Salah', 0]].map(function (o) { return el('button', o[0], { type: 'button', 'aria-pressed': String(v === o[1]), onclick: function () { beri(d, o[1]); lukis(); } }); }));
       }

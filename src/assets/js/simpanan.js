@@ -32,8 +32,8 @@
   }
   function muatTeks(li) {
     var id = li.getAttribute('data-id'), k = $('[data-teks]', li);
-    if (!teks[id]) teks[id] = fetch('bank/' + encodeURIComponent(id) + '/soal.html').then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (t) { return t.replace(/(src|href)="\.\.\//g, '$1="'); });
-    teks[id].then(function (t) { k.innerHTML = t; if (window.PBTikz && window.PBTikz.render) window.PBTikz.render(k); }, function () { delete teks[id]; k.textContent = 'Buka soalnya untuk membaca.'; });
+    if (!teks[id]) teks[id] = window.PBSoal.teks(id);
+    teks[id].then(function (t) { k.innerHTML = t; if (window.PBTikz && window.PBTikz.render) window.PBTikz.render(k); }, function (e) { delete teks[id]; k.innerHTML = window.PBSoal.pesan(e); });
   }
   function dipilih() { return daftar(saring).map(function (x) { return x.d.id; }).filter(function (id) { return pilih[id]; }); }
   function alat() {
