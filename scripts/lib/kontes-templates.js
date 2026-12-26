@@ -27,7 +27,9 @@ function pil(k, now) {
   const s = Kontes.status(k, now);
   return `<span class="kt-status" data-status="${s}">${STATUS[s]}</span>`;
 }
+const skrip = (rel, nama) => `<script src="${rel}assets/js/${nama}.js" defer></script>`;
 function halaman({ site, rel, title, cls = '', body, data = null, enc = null }) {
+  const ruang = /^kontes-ruang/.test(cls);
   return layout({
     site, rel, title, bodyClass: `tool-page kontes-page ${cls} clean`,
     body: `<link rel="stylesheet" href="${rel}assets/css/kontes.css">
@@ -35,7 +37,8 @@ function halaman({ site, rel, title, cls = '', body, data = null, enc = null }) 
     ${data ? `<script type="application/json" ${enc ? 'data-kontes-nanti' : 'data-kontes'}>${json(enc ? { id: `kontes-${data.slug}`, enc } : data)}</script>` : ''}
     <script src="${rel}assets/js/aman.js" defer></script>
     <script src="${rel}assets/js/konteslib.js" defer></script>
-    ${cls === 'kontes-ruang' ? `<link rel="stylesheet" href="${rel}assets/css/alat-ujian.css"><script src="${rel}assets/js/alat-ujian.js" defer></script>` : `<script src="${rel}assets/js/kontes-siap.js" defer></script>`}
+    ${(ruang ? ['alat-ujian', 'ruang-ujian', 'jaga-ujian'] : ['jaga-ujian']).map((f) => `<link rel="stylesheet" href="${rel}assets/css/${f}.css">`).join('')}
+    ${(ruang ? ['alat-ujian', 'jaga-ujian'] : ['jaga-ujian', 'kontes-siap']).map((f) => skrip(rel, f)).join('')}
     <script src="${rel}assets/js/kontes-hasil.js" defer></script>
     ${enc ? `<script type="text/plain" data-kontes-skrip src="${rel}assets/js/kontes.js"></script><script src="${rel}assets/js/latihan-kunci.js" defer></script>` : `<script src="${rel}assets/js/kontes.js" defer></script>`}`,
   });
@@ -182,17 +185,19 @@ const kepala = ({ status, jenis, jenjang, judul, isi }) => `<header class="kt-he
       ${isi}
     </header>`;
 const badan = ({ k, aturan, fakta }) => `<div data-k-tab></div>
+    <p class="kt-pesan" data-jaga-henti hidden>Jawabanmu dikumpulkan otomatis karena kamu tercatat keluar dari ruang kontes terlalu sering. Kalau menurutmu ini keliru, hubungi panitia.</p>
     <section class="kt-bagian kt-nilai" id="hasil" data-hasil hidden></section>
     ${pembahasan(k)}
     ${papanSkor(k)}
     <section class="kt-bagian" id="statistik" data-statistik hidden><h2>Statistik</h2><div></div></section>
     <div class="kt-dua" id="info" data-info>
-      <section class="kt-bagian kt-aturan"><h2>Peraturan</h2><ol data-k-aturan>${aturan}</ol></section>
+      <section class="kt-bagian kt-aturan"><h2>Peraturan</h2><ol data-k-aturan>${aturan}</ol>
+        <div class="pj-aturan" data-jaga hidden><h3>Pengawasan</h3><ul></ul></div></section>
       <aside class="kt-aksi">
         <div class="kt-tombol" data-aksi><noscript>Kontes memerlukan JavaScript.</noscript></div>
         ${jalur(k)}
         <dl class="kt-facts" data-k-fakta>${fakta}</dl>
-        <div class="kt-siap-cek" data-siap><h2>Periksa perangkatmu</h2><p>Cek sekarang apakah jawabanmu bisa tersimpan, supaya tidak panik nanti.</p><button type="button" class="btn btn-ghost">Periksa sekarang</button><ul role="status"></ul></div>
+        <details class="kt-siap-cek" data-siap><summary>Periksa perangkatmu</summary><p>Cek sekarang apakah jawabanmu bisa tersimpan, supaya tidak panik nanti.</p><button type="button" class="btn btn-ghost">Periksa sekarang</button><ul role="status"></ul></details>
       </aside>
     </div>`;
 function detailPage({ site, k, now }) {
@@ -219,32 +224,37 @@ async function kunciLatihan(daftar, kunci) {
 }
 function daftarSoal(k) {
   return k.soal.map((s) => `<li class="kt-soal" id="soal-${s.no}">
-      <p class="kt-soal-head"><span class="ps-n">${s.no}</span><span class="mono-dim">${s.jenis === 'uraian' ? 'Uraian' : `Isian · benar ${s.benar}, salah ${s.salah}, kosong ${s.kosong}`}</span></p>
+      <p class="kt-soal-head ru-kepala"><span class="ps-n">${s.no}</span><span class="mono-dim">${s.jenis === 'uraian' ? 'Uraian' : `Benar ${s.benar}, salah ${s.salah}, kosong ${s.kosong}`}</span></p>
       <div class="kt-isi protectable">${s.isiHtml}</div>
       ${s.sumber ? `<p class="mono-dim">${e(s.sumber)}</p>` : ''}
       ${s.jenis === 'uraian'
     ? `<label class="kt-uraian"><input type="checkbox" data-jawab="${s.no}"> Sudah saya kerjakan di kertas</label>`
-    : `<label class="kt-jawab"><span>Jawaban nomor ${s.no}</span><input type="text" data-jawab="${s.no}" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="80"></label>`}
+    : `<label class="kt-jawab"><span>Jawaban</span><input type="text" data-jawab="${s.no}" aria-label="Jawaban nomor ${s.no}" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="80"></label>`}
     </li>`).join('\n');
 }
 function ruangPage({ site, k }) {
   const soal = k.ruangEnc ? '' : daftarSoal(k);
   return halaman({
-    site, rel: '../../', title: k.dinamis ? 'Ruang kontes' : `Ruang ${k.nama}`, cls: 'kontes-ruang', data: k.dinamis ? DINAMIS : dataKontes(k), enc: k.ruangEnc,
+    site, rel: '../../', title: k.dinamis ? 'Ruang kontes' : `Ruang ${k.nama}`, cls: 'kontes-ruang ru-ujian', data: k.dinamis ? DINAMIS : dataKontes(k), enc: k.ruangEnc,
     body: `<p class="kt-tunggu" data-tunggu>Menyiapkan ruang kontes…</p>
     <div data-ruang hidden>
-      <div class="kt-bar">
-        <a class="kt-bar-nama" href="index.html" data-k-nama>${e(k.nama)}</a>
-        <span class="kt-simpan mono-dim" data-simpan role="status"></span>
-        <span class="kt-terisi mono-dim" data-terisi></span>
+      <div class="ru-bar" data-ru-bar>
+        <div class="ru-judul"><a class="kt-bar-nama" href="index.html" data-k-nama>${e(k.nama)}</a><p class="ru-ket"><span data-terisi></span><span data-simpan role="status"></span></p></div>
+        <span class="ru-awas" data-jaga-tanda hidden></span>
         <span data-alat></span>
         <span class="kt-jam" role="timer" aria-label="Sisa waktu" data-jam></span>
         <button type="button" class="btn" data-kumpul>Kumpulkan</button>
+        <span class="ru-garis" aria-hidden="true"><span data-garis></span></span>
       </div>
+      <div class="ru-meja">
+      <aside class="ru-sisi"><h2>Nomor soal</h2>
+        <ol class="ru-petak" aria-label="Lompat ke soal" data-indeks>${k.soal.map((s) => `<li><a href="#soal-${s.no}" data-titik="${s.no}">${s.no}</a></li>`).join('')}</ol>
+        <p class="ru-kunci"><span><i></i>Terisi</span><span><i data-kunci-ragu></i>Ragu-ragu</span></p></aside>
+      <div class="ru-isi">
       <p class="kt-sr" data-umumkan aria-live="assertive"></p>
       <p class="kt-pesan" data-r-pesan hidden></p>
       ${k.server ? `<details class="kt-panitia" data-r-kabar hidden>
-        <summary>Panitia: pengumuman dan pertanyaan <span class="kt-n" data-r-kabar-n hidden></span></summary>
+        <summary>Kabar dan tanya panitia <span class="kt-n" data-r-kabar-n hidden></span></summary>
         <div class="kt-panitia-isi">
           <div><h2>Pengumuman</h2><p class="mono-dim" data-r-tanpa>Belum ada pengumuman.</p><ul class="kt-kabar" data-r-pengumuman></ul></div>
           <div><h2>Tanya panitia</h2>
@@ -252,9 +262,10 @@ function ruangPage({ site, k }) {
             <ul class="kt-kabar" data-r-tanya-daftar></ul></div>
         </div>
       </details>` : ''}
-      <ol class="ps-index" aria-label="Lompat ke soal" data-indeks>${k.soal.map((s) => `<li><a href="#soal-${s.no}" data-titik="${s.no}">${s.no}</a></li>`).join('')}</ol>
-      <ol class="kt-soal-list" data-soal>${soal}</ol>
-      <p class="kt-akhir"><button type="button" class="btn" data-kumpul>Kumpulkan jawaban</button></p>
+      <ol class="ru-lembar" data-soal>${soal}</ol>
+      <p class="ru-akhir"><button type="button" class="btn" data-kumpul>Kumpulkan jawaban</button></p>
+      </div>
+      </div>
     </div>
     <dialog class="kt-dialog" data-dialog aria-labelledby="kt-dialog-judul">
       <h2 id="kt-dialog-judul">Kumpulkan sekarang?</h2>

@@ -1,0 +1,49 @@
+/* Protection of a timed paper (src/assets/js/jaga-ujian.js) and its settings (jaga-atur.js). */
+.pj-lapis { border: 0; border-radius: 22px; padding: 32px 34px; width: min(440px, calc(100vw - 32px)); box-sizing: border-box; background: var(--card); color: var(--ink); box-shadow: 0 30px 80px -20px rgba(18, 26, 62, .5); }
+.situs .pj-lapis h2 { margin: 0 0 10px; font-size: 1.36rem; line-height: 1.25; }
+.pj-lapis p { margin: 0 0 12px; }
+.pj-lapis .btn { margin-top: 8px; width: 100%; justify-content: center; }
+.pj-lapis::backdrop { background: rgba(16, 27, 82, .55); }
+.pj-tutup::backdrop { background: #101B52; }
+.pj-kabar { position: fixed; z-index: 90; left: 50%; bottom: 26px; transform: translateX(-50%); margin: 0; padding: 12px 20px; border-radius: 12px; background: #101B52; color: #fff; font-weight: 600; max-width: calc(100vw - 32px); box-sizing: border-box; }
+.pj-area { position: relative; }
+.pj-tanda { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.pj-salin body :not(input, textarea) { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+@media print { .pj-salin body { display: none !important; } }
+
+/* the rules before the start */
+.pj-aturan { margin: 0 0 20px; padding: 18px 22px; border-radius: 16px; background: var(--biru-muda); }
+.situs .pj-aturan h3, .situs .pj-aturan h2 { margin: 0 0 8px; font-size: 1.04rem; }
+.pj-aturan ul { margin: 0; padding-left: 20px; display: grid; gap: 5px; }
+.pj-aturan li { margin: 0; padding: 0; }
+.kt-aturan .pj-aturan { margin: 22px 0 0; }
+.pj-aturan[hidden] { display: none; }
+
+/* settings */
+.pj-atur { margin: 0; padding: 0; border: 0; min-width: 0; }
+.pj-atur legend { padding: 0 0 6px; font-weight: 700; font-size: 1.08rem; }
+.pj-atur > p { margin: 0 0 14px; }
+.pj-tingkat { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }
+.pj-tingkat button { flex: 1 1 130px; min-height: 48px; padding: 8px 14px; border: 1px solid var(--rule); border-radius: 12px; background: var(--card); color: var(--ink-2); font: 700 .97rem/1.3 var(--font); cursor: pointer; }
+.pj-tingkat button:hover:not(:disabled) { border-color: var(--biru); }
+.pj-tingkat button[aria-pressed="true"] { border-color: var(--biru); background: var(--biru); color: #fff; }
+.pj-butir { list-style: none; margin: 14px 0 0; padding: 0; }
+.pj-butir li { border-top: 1px solid var(--rule); }
+.pj-butir label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 14px; padding: 12px 2px; cursor: pointer; }
+.pj-butir input[type=checkbox] { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--biru); }
+.pj-butir strong { font-weight: 700; }
+.pj-butir small { grid-column: 2; font-size: .92rem; color: var(--ink-3); }
+.pj-batas { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 0 2px 14px 36px; }
+.pj-batas select { font: 600 1rem/1.3 var(--font); min-height: 42px; padding: 6px 10px; border: 1px solid #97A3CC; border-radius: 10px; background: var(--card); color: var(--ink); }
+.pj-jujur { margin: 14px 0 0; font-size: .94rem; color: var(--ink-3); }
+
+/* the report */
+.pj-lapor { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.pj-lapor > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; padding: 14px 2px; border-bottom: 1px solid var(--rule); }
+.pj-lapor strong { margin-right: 8px; }
+.pj-lapor .muted { display: block; font-size: .94rem; }
+.pj-lapor .ka-orang, .pj-lapor .pj-henti { font-weight: 700; color: #8F2F2F; }
+.pj-lapor details { grid-column: 1 / -1; }
+.pj-lapor summary { font-size: .92rem; font-weight: 600; color: var(--biru); cursor: pointer; }
+.pj-lapor details ul { margin: 8px 0 0; padding-left: 20px; font-size: .94rem; font-variant-numeric: tabular-nums; }
+.pj-lapor [data-maaf] { color: var(--ink-3); text-decoration: line-through; }

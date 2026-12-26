@@ -70,16 +70,33 @@
     return { bilah: bilah, segar: K ? K.segar : function () {}, coret: function () { if (K) coret.click(); }, lepas: function () { if (K) { K.buka(false); K.panel.remove(); } akar.removeAttribute('data-au-teks'); if (document.fullscreenElement) document.exitFullscreen(); } };
   }
   // a page with all problems below each other: the paper follows the problem that is being read.
-  // o: { bar: element that gets the tools, soal(): the problems, nomor(x): number of one, jam, coretan }
+  // o: { bar: element that gets the tools, soal(): the problems, nomor(x): number of one, jam, coretan,
+  //      petak: links to the problems, atas: the sticky bar (its height goes to --ru-atas) }
   function gulung(o) {
-    var jam = 0, a = pasang({ jam: o.jam, coretan: o.coretan, kini: function () {
+    function dibaca() {
       var L = o.soal(), kini = L[0], batas = window.innerHeight * .4;
       L.forEach(function (x) { if (x.getBoundingClientRect().top < batas) kini = x; });
-      return kini ? o.nomor(kini) : 1;
-    } }), geser = function () { clearTimeout(jam); jam = setTimeout(a.segar, 150); };
+      return kini;
+    }
+    // the number of the problem that is being read, in view also where the numbers are one long row
+    function tandai() {
+      var x = dibaca();
+      if (o.petak && x) Array.prototype.forEach.call(o.petak.querySelectorAll('a'), function (y) {
+        if (y.getAttribute('href') !== '#' + x.id) { y.removeAttribute('aria-current'); return; }
+        if (y.hasAttribute('aria-current')) return;
+        y.setAttribute('aria-current', 'true');
+        var p = o.petak.getBoundingClientRect(), r = y.getBoundingClientRect();
+        o.petak.scrollBy({ left: r.left - p.left - p.width / 2 + r.width / 2, top: r.top < p.top || r.bottom > p.bottom ? r.top - p.top - p.height / 2 : 0 });
+      });
+      a.segar();
+    }
+    var jam = 0, a = pasang({ jam: o.jam, coretan: o.coretan, kini: function () { var x = dibaca(); return x ? o.nomor(x) : 1; } }), geser = function () { clearTimeout(jam); jam = setTimeout(tandai, 120); };
     window.addEventListener('scroll', geser, { passive: true });
+    var ukur = o.atas && window.ResizeObserver ? new ResizeObserver(function () { document.body.style.setProperty('--ru-atas', o.atas.offsetHeight + 'px'); }) : null;
+    if (ukur) ukur.observe(o.atas);
+    geser();
     o.bar.appendChild(a.bilah);
-    return { lepas: function () { window.removeEventListener('scroll', geser); clearTimeout(jam); a.bilah.remove(); a.lepas(); } };
+    return { lepas: function () { window.removeEventListener('scroll', geser); clearTimeout(jam); if (ukur) ukur.disconnect(); a.bilah.remove(); a.lepas(); } };
   }
   window.PBUjian = { pasang: pasang, gulung: gulung, el: el, ikon: ikon };
 })();

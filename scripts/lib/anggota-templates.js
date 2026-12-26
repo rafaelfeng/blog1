@@ -240,8 +240,8 @@ const ALAT = ['aman.js', 'konteslib.js', 'kontes-alat.js'];
 // pengelola: false for the same page in the space of an organizer (sewa-templates.js)
 function kelolaKontesPage({ site, pengelola = true }) {
   return layout({
-    site, rel: '', title: 'Kelola kontes', pengelola, bingkai: pengelola ? bingkai({ site, judul: 'Kontes' }) : null, bodyClass: `tool-page kelola-page kelola-kontes-page${pengelola ? ' kn' : ''}`, skrip: [...ALAT, 'kempis.js', 'gambar-tex.js', 'impor-soal.js', 'kelola-kontes.js'],
-    body: `<link rel="stylesheet" href="assets/css/kontes.css"><link rel="stylesheet" href="assets/css/kelola-kontes.css"><link rel="stylesheet" href="assets/css/impor-soal.css">
+    site, rel: '', title: 'Kelola kontes', pengelola, bingkai: pengelola ? bingkai({ site, judul: 'Kontes' }) : null, bodyClass: `tool-page kelola-page kelola-kontes-page${pengelola ? ' kn' : ''}`, skrip: [...ALAT, 'kempis.js', 'gambar-tex.js', 'impor-soal.js', 'jaga-atur.js', 'kelola-kontes.js'],
+    body: `<link rel="stylesheet" href="assets/css/kontes.css"><link rel="stylesheet" href="assets/css/kelola-kontes.css"><link rel="stylesheet" href="assets/css/impor-soal.css"><link rel="stylesheet" href="assets/css/jaga-ujian.css">
     ${pengelola ? '' : '<nav class="crumbs"><a href="index.html">Beranda</a> › <a href="akun.html">Akun</a> › Kelola kontes</nav>'}
     <h1 class="kk-judul">Kelola kontes</h1>
     <div data-kk><p class="ka-muat" role="status">Memuat…</p></div>

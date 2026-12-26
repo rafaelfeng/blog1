@@ -44,7 +44,14 @@
   function namaNaskah(p) { var d = p.L[0]; return [cfg.lomba[d.k] || d.k || 'Lain', d.y, d.r].filter(Boolean).join(' '); }
   function sebut(d) { return d.t.map(function (t) { return cfg.topik[t]; }).filter(Boolean)[0] || cfg.bidang[d.b] || 'Lain'; }
   function acak(L) { L = L.slice(); for (var i = L.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = L[i]; L[i] = L[j]; L[j] = t; } return L; }
-  function alamat(c) { return '#ids=' + c.ids.join(',') + '&m=' + c.m + '&n=' + c.n.join(',') + '&judul=' + encodeURIComponent(c.judul); }
+  function alamat(c) { return '#ids=' + c.ids.join(',') + '&m=' + c.m + '&n=' + c.n.join(',') + '&judul=' + encodeURIComponent(c.judul) + (window.PBJaga.aktif(c.jaga) ? '&jaga=' + Object.keys(c.jaga).map(function (k) { return k === 'batas' ? 'batas' + c.jaga.batas : k; }).join('.') : ''); }
+  // rules of a protected room for oneself (jaga-ujian.js), also when a link brings them along
+  var JAGA = ['pindah', 'penuh', 'salin', 'acakSoal', 'acakOpsi', 'tanda'];
+  function bacaJaga(t) {
+    var j = {}; String(t || '').split('.').forEach(function (x) { var m = /^batas(\d{1,2})$/.exec(x); if (m && +m[1] > 0 && +m[1] <= 20) j.batas = +m[1]; else if (JAGA.indexOf(x) >= 0) j[x] = true; });
+    if (!j.pindah && !j.penuh) delete j.batas;
+    return j;
+  }
 
   // ---------------------------------------------------------------- choose
   function ganti() { clearInterval(jam); if (alat) { alat.lepas(); alat = null; } document.body.classList.remove('sm-ujian', 'sm-jeda'); document.body.classList.add('sm-dalam'); window.onbeforeunload = null; document.onkeydown = null; document.onvisibilitychange = null; akar.replaceChildren(); A.tambah(akar, Array.prototype.slice.call(arguments)); }
@@ -110,14 +117,16 @@
     L.forEach(function (d) { per[d.j] = (per[d.j] || 0) + 1; });
     var wkt = A.isian('Waktu (menit)', { type: 'number', min: 0, max: 600, nilai: c.m }, 'Usulan dari jumlah dan bentuk soalnya, bukan waktu resmi. Isi 0 untuk tanpa batas.');
     var nilai = pilihan('Penilaian', [['1,0,0', 'Benar 1, salah 0'], ['4,-1,0', 'Benar 4, salah -1, kosong 0'], ['7,0,0', 'Benar 7, salah 0']], c.n.join(','), function (v) { c.n = v.split(',').map(Number); });
-    var mode = 'ujian', latih = keping('Suasana', [['ujian', 'Seperti ujian'], ['latihan', 'Latihan santai']], mode, function (v) { mode = v; ket.textContent = KET[v]; }), KET = { ujian: 'Waktu terus berjalan walaupun halaman ini ditutup. Kepindahan ke tab lain dicatat untukmu sendiri.', latihan: 'Waktu boleh dijeda kapan saja.' }, ket = el('p', KET.ujian, { 'class': 'muted' });
+    var mode = 'ujian', latih = keping('Suasana', [['ujian', 'Seperti ujian'], ['latihan', 'Latihan santai']], mode, function (v) { mode = v; ket.textContent = KET[v]; jaga.hidden = v !== 'ujian'; }), KET = { ujian: 'Waktu terus berjalan walaupun halaman ini ditutup. Kepindahan ke tab lain dicatat untukmu sendiri.', latihan: 'Waktu boleh dijeda kapan saja.' }, ket = el('p', KET.ujian, { 'class': 'muted' });
+    c.jaga = c.jaga || {};
+    var jaga = el('details', [el('summary', 'Pakai pengawasan seperti kontes'), window.PBJagaAtur.formulir({ nilai: c.jaga, ubah: function () {}, sendiri: true, tanpa: ['perangkat'] })], { 'class': 'sm-jaga', open: window.PBJaga.aktif(c.jaga) });
     function pakai() { c.m = Math.max(0, Math.min(600, Math.round(Number(wkt.masukan.value) || 0))); return c; }
     history.replaceState(null, '', alamat(c));
     ganti(el('section', [el('div', [el('p', tombol('Pilih simulasi lain', function () { pilih(); }, true, { 'class': 'ks-tautan' })), el('h2', c.judul), el('dl', [['Soal', L.length]].concat(Object.keys(per).map(function (j) { return [JENIS[j] || 'Lain', per[j]]; })).map(function (x) { return el('div', [el('dt', x[0]), el('dd', String(x[1]))]); }), { 'class': 'sm-fakta' }),
       el('ul', [el('li', 'Siapkan kertas, pensil, dan air minum. Notifikasinya matikan dulu.'), el('li', 'Jawaban tersimpan di peramban ini setiap kali berubah.'), tanpa ? el('li', (tanpa === L.length ? 'Soal-soal ini' : tanpa + ' soal') + ' belum punya kunci di bank soal. Setelah selesai, kamu mencocokkan sendiri jawabanmu dengan pembahasannya.') : '', uraian ? el('li', uraian + ' soal uraian dikerjakan di kertas, lalu kamu nilai sendiri.') : ''], { 'class': 'sm-siap-ket' })]),
-    el('form', [wkt, nilai, latih, ket, el('p', [el('button', 'Mulai sekarang', { type: 'submit', 'class': 'btn sm-mulai' }), tombol('Salin tautan', function () { A.salin(location.href.split('#')[0] + alamat(pakai()), 'Tautan disalin. Siapa pun yang membukanya mendapat simulasi yang sama.'); }, true), el('a', 'Cetak', { 'class': 'btn btn-ghost', href: ROOT + 'bank/latihan/cetak.html#ids=' + c.ids.join(',') + '&judul=' + encodeURIComponent(c.judul) })], { 'class': 'akun-actions' })], { onsubmit: function (ev) {
+    el('form', [wkt, nilai, latih, ket, jaga, el('p', [el('button', 'Mulai sekarang', { type: 'submit', 'class': 'btn sm-mulai' }), tombol('Salin tautan', function () { A.salin(location.href.split('#')[0] + alamat(pakai()), 'Tautan disalin. Siapa pun yang membukanya mendapat simulasi yang sama.'); }, true), el('a', 'Cetak', { 'class': 'btn btn-ghost', href: ROOT + 'bank/latihan/cetak.html#ids=' + c.ids.join(',') + '&judul=' + encodeURIComponent(c.judul) })], { 'class': 'akun-actions' })], { onsubmit: function (ev) {
       ev.preventDefault(); pakai();
-      function jalan() { var t = Date.now(); ujian({ id: uuid(), judul: c.judul, p: c.p, ids: c.ids, m: c.m, n: c.n, mode: mode, mulai: t, batas: c.m ? t + c.m * 60000 : 0, jeda: 0, lepas: 0, jawab: {}, ragu: {}, w: {}, keluar: 0, kini: 0 }); }
+      function jalan() { var t = Date.now(), j = mode === 'ujian' ? c.jaga : {}; ujian({ id: uuid(), judul: c.judul, p: c.p, ids: j.acakSoal ? acak(c.ids) : c.ids, jaga: j, m: c.m, n: c.n, mode: mode, mulai: t, batas: c.m ? t + c.m * 60000 : 0, jeda: 0, lepas: 0, jawab: {}, ragu: {}, w: {}, keluar: 0, kini: 0 }); }
       if (baca(JALAN, null)) A.dialog('Ganti simulasi yang belum selesai?', el('p', 'Hanya satu simulasi yang bisa berjalan. Jawaban simulasi sebelumnya hilang.'), 'Mulai yang ini', function () {}, true).then(function (ya) { if (ya) jalan(); }); else jalan();
     } })], { 'class': 'sm-siap' }));
     akar.scrollIntoView({ block: 'start' });
@@ -130,7 +139,7 @@
     return teks[id] || (teks[id] = window.PBSoal.teks(id).catch(function (e) { delete teks[id]; throw e; }));
   }
   function ujian(s) {
-    var L = s.ids.map(cari).filter(Boolean), N = L.length, masuk = Date.now(), waktu = el('strong', '', { 'class': 'sm-jam', role: 'timer' }), petak = el('nav', null, { 'class': 'sm-petak', 'aria-label': 'Nomor soal' }), kotak = el('div', null, { 'class': 'sm-soal-kotak' }), garis = el('span'), hitungan = el('p', '', { 'class': 'sm-hitungan' }), tamat = false, kaliPeringatan = 0;
+    var L = s.ids.map(cari).filter(Boolean), N = L.length, masuk = Date.now(), waktu = el('strong', '', { 'class': 'sm-jam', role: 'timer' }), petak = el('nav', null, { 'class': 'sm-petak', 'aria-label': 'Nomor soal' }), kotak = el('div', null, { 'class': 'sm-soal-kotak' }), garis = el('span'), hitungan = el('p', '', { 'class': 'sm-hitungan' }), tamat = false, kaliPeringatan = 0, jaga = s.jaga || {}, J = null, awas = el('span', '', { 'class': 'ru-awas', hidden: true });
     function ingat() { if (!tamat && !tulis(JALAN, s) && !kaliPeringatan++) A.bilang('Peramban ini tidak bisa menyimpan. Jangan tutup halaman ini.', 'no'); }
     // time on a problem counts only while the page is on the screen
     function catat() { var t = Date.now(), d = L[s.kini]; if (!s.jeda && !document.hidden && d) s.w[d.id] = (s.w[d.id] || 0) + Math.min(t - masuk, 3600000); masuk = t; }
@@ -141,13 +150,24 @@
       var n = L.filter(terisi).length, r = L.filter(function (d) { return s.ragu[d.id]; }).length; hitungan.textContent = n + ' dari ' + N + ' terisi' + (r ? ', ' + r + ' ragu-ragu' : ''); garis.style.transform = 'scaleX(' + n / N + ')';
     }
     function jawab(d, v) { if (v) s.jawab[d.id] = v; else delete s.jawab[d.id]; ingat(); lukisPetak(); }
+    var pilihKini = null; // chooses the i-th choice of the problem on the screen
     function isian(d, badan) {
+      pilihKini = null;
       if (d.j === 'uraian') { var c = el('input', null, { type: 'checkbox', onchange: function () { jawab(d, c.checked ? '✓' : ''); } }); c.checked = !!s.jawab[d.id]; return el('label', [c, el('span', 'Sudah kukerjakan di kertas')], { 'class': 'ka-centang' }); }
       if (d.j === 'pilihan-ganda') {
-        var P = A.$all('.choices > li, .choices > .choice', badan), n = P.length >= 2 && P.length <= 8 ? P.length : 5, bar = el('div', null, { 'class': 'sm-huruf', role: 'radiogroup', 'aria-label': 'Jawaban' });
-        var tekan = function (h) { jawab(d, s.jawab[d.id] === h ? '' : h); segar(); }, segar = function () { A.$all('button', bar).forEach(function (b) { b.setAttribute('aria-checked', String(b.textContent === s.jawab[d.id])); }); P.forEach(function (x, i) { x.classList.toggle('sm-terpilih', String.fromCharCode(65 + i) === s.jawab[d.id]); }); };
-        for (var i = 0; i < n; i++) (function (h) { bar.appendChild(el('button', h, { type: 'button', role: 'radio', onclick: function () { tekan(h); } })); if (P[i]) { P[i].classList.add('sm-bisa'); P[i].addEventListener('click', function () { tekan(h); }); } })(String.fromCharCode(65 + i));
-        bar.tekan = tekan; segar(); return bar;
+        var P = A.$all('.choices > li, .choices > .choice', badan), ada = P.length >= 2 && P.length <= 8, n = ada ? P.length : 5;
+        // the choices themselves are the buttons; letters alone only where a picture holds the choices
+        var urut = ada && jaga.acakOpsi ? window.PBJaga.acakOpsi(P.map(function (x) { return (A.$('.choice-text', x) || x).textContent; }), s.id + '|' + d.id) : null;
+        if (urut) { P = urut.map(function (i) { return P[i]; }); P[0].parentNode.replaceChildren.apply(P[0].parentNode, P); }
+        function asli(i) { return String.fromCharCode(65 + (urut ? urut[i] : i)); }
+        var K_ = [], pilih_ = function (i) { if (!K_[i]) return; var h = asli(i); jawab(d, s.jawab[d.id] === h ? '' : h); segar(); }, segar = function () { K_.forEach(function (x, i) { x.setAttribute('aria-pressed', String(asli(i) === s.jawab[d.id])); }); };
+        for (var i = 0; i < n; i++) (function (i) {
+          var h = String.fromCharCode(65 + i), x = ada ? A.$('.choice', P[i]) || P[i] : el('button', el('span', h, { 'class': 'choice-letter' }), { type: 'button', 'aria-label': 'Jawaban ' + h });
+          if (ada) { var l = A.$('.choice-letter', x); if (l) l.textContent = h; x.setAttribute('role', 'button'); x.tabIndex = 0; x.addEventListener('keydown', function (ev) { if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); pilih_(i); } }); }
+          x.classList.add('ru-opsi'); x.addEventListener('click', function () { pilih_(i); }); K_.push(x);
+        })(i);
+        pilihKini = pilih_; segar();
+        return ada ? '' : el('div', K_, { 'class': 'sm-huruf', role: 'group', 'aria-label': 'Jawaban' });
       }
       var x = el('input', null, { maxlength: 120, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Jawaban' }), b = el('small', '', { 'class': 'muted' }); x.value = s.jawab[d.id] || '';
       function dibaca() { var r = window.KontesLib.terbaca(x.value); b.textContent = r.teks && r.teks !== x.value.trim() ? 'Terbaca ' + r.teks : 'Angka, pecahan 3/4, akar sqrt(2), atau pangkat 2^10'; }
@@ -156,10 +176,10 @@
     }
     function buka(i) {
       catat(); s.kini = Math.max(0, Math.min(N - 1, i)); ingat(); lukisPetak();
-      var d = L[s.kini], no = s.kini, badan = el('div', el('p', 'Memuat soal…', { 'class': 'muted' }), { 'class': 'sm-soal' }), kolom = el('div', null, { 'class': 'sm-jawab' }), ragu = tombol('Ragu-ragu', function () { s.ragu[d.id] = !s.ragu[d.id]; if (!s.ragu[d.id]) delete s.ragu[d.id]; ragu.setAttribute('aria-pressed', String(!!s.ragu[d.id])); ingat(); lukisPetak(); }, true, { 'class': 'btn btn-ghost sm-ragu', 'aria-pressed': String(!!s.ragu[d.id]) });
+      var d = L[s.kini], no = s.kini, badan = el('div', el('p', 'Memuat soal…', { 'class': 'muted' }), { 'class': 'sm-soal' }), kolom = el('div', null, { 'class': 'sm-jawab' }), ragu = tombol('Ragu-ragu', function () { s.ragu[d.id] = !s.ragu[d.id]; if (!s.ragu[d.id]) delete s.ragu[d.id]; ragu.setAttribute('aria-pressed', String(!!s.ragu[d.id])); ingat(); lukisPetak(); }, true, { 'class': 'ru-tandai sm-ragu', 'aria-pressed': String(!!s.ragu[d.id]) });
       kotak.replaceChildren(el('div', [el('h2', ['Soal ', String(no + 1), el('small', ' dari ' + N)]), el('span', JENIS[d.j] || '', { 'class': 'muted' }), ragu], { 'class': 'sm-soal-atas' }), badan, kolom, el('p', [no ? tombol('Sebelumnya', function () { buka(no - 1); }, true) : el('span'), no < N - 1 ? tombol('Berikutnya', function () { buka(no + 1); }) : tombol('Periksa dan kumpulkan', akhir)], { 'class': 'sm-langkah' }));
       (function muat() {
-        isiSoal(d.id).then(function (t) { if (s.kini !== no || tamat) return; badan.innerHTML = t; A.gambarTikz(badan); kolom.replaceChildren(isian(d, badan)); },
+        isiSoal(d.id).then(function (t) { if (s.kini !== no || tamat) return; badan.innerHTML = t; A.gambarTikz(badan); kolom.replaceChildren(); A.tambah(kolom, isian(d, badan)); },
           function (e) { if (s.kini !== no) return; var k = el('div'); k.innerHTML = window.PBSoal.pesan(e); badan.replaceChildren(k, tombol('Coba lagi', muat, true)); });
       })();
       if (L[no + 1]) isiSoal(L[no + 1].id).catch(function () {});
@@ -175,6 +195,7 @@
       if (tamat) return;
       catat(); tamat = true;
       var r = { id: s.id, waktu: Date.now(), judul: s.judul, p: s.p, ids: s.ids, m: s.m, n: s.n, mode: s.mode, keluar: s.keluar, pakai: Math.min((s.jeda || Date.now()) - s.mulai - s.lepas, s.m ? s.m * 60000 : Infinity), jawab: s.jawab, w: {}, nilai: {}, rubah: 0 };
+      if (J) J.lepas(); J = null;
       Object.keys(s.w).forEach(function (id) { r.w[id] = Math.round(s.w[id] / 1000); });
       periksa(r, L).then(function () { simpanRiwayat(r); tulis(JALAN, null); hasil(r); scrollTo(0, 0); });
     }
@@ -193,18 +214,21 @@
     history.replaceState(null, '', location.pathname);
     ganti();
     alat = U.pasang({ kini: function () { return s.kini + 1; }, jam: waktu, tombol: [['← →', 'Pindah soal'], ['A sampai E', 'Pilih jawaban'], ['R', 'Tandai ragu-ragu'], ['C', 'Buka kertas coretan']] });
-    A.tambah(akar, [el('header', [el('div', [el('strong', s.judul), hitungan], { 'class': 'sm-judul' }), alat.bilah, waktu, jeda, tombol('Kumpulkan', akhir)], { 'class': 'sm-atas' }), el('div', garis, { 'class': 'sm-garis', 'aria-hidden': 'true' }),
-      el('div', [kotak, el('aside', [el('h3', 'Nomor soal'), petak, el('p', [el('i', null, { 'data-s': 'isi' }), 'Terisi ', el('i'), 'Kosong ', el('i', null, { 'data-ragu': '1' }), 'Ragu-ragu'], { 'class': 'sm-kunci' })], { 'class': 'sm-sisi' })], { 'class': 'sm-meja' }), el('p', ['Simulasi dijeda. ', tombol('Lanjutkan', function () { jeda.click(); })], { 'class': 'sm-tirai' })]);
+    A.tambah(akar, [el('header', [el('div', [el('strong', s.judul), hitungan], { 'class': 'sm-judul' }), awas, alat.bilah, waktu, jeda, tombol('Kumpulkan', akhir), el('span', garis, { 'class': 'ru-garis', 'aria-hidden': 'true' })], { 'class': 'sm-atas' }),       el('div', [kotak, el('aside', [el('h3', 'Nomor soal'), petak, el('p', [el('span', [el('i'), 'Terisi']), el('span', [el('i', null, { 'data-kunci-ragu': '' }), 'Ragu-ragu'])], { 'class': 'ru-kunci' })], { 'class': 'sm-sisi' })], { 'class': 'sm-meja' }), el('p', ['Simulasi dijeda. ', tombol('Lanjutkan', function () { jeda.click(); })], { 'class': 'sm-tirai' })]);
     document.body.classList.add('sm-ujian');
     window.onbeforeunload = function () { catat(); ingat(); };
-    document.onvisibilitychange = function () { if (tamat) return; if (document.hidden) { var t = Date.now(), d = L[s.kini]; if (!s.jeda) { s.w[d.id] = (s.w[d.id] || 0) + t - masuk; s.keluar++; } } masuk = Date.now(); ingat(); if (!document.hidden) detak(); };
+    document.onvisibilitychange = function () { if (tamat) return; if (document.hidden) { var t = Date.now(), d = L[s.kini]; if (!s.jeda) { s.w[d.id] = (s.w[d.id] || 0) + t - masuk; if (!J) s.keluar++; } } masuk = Date.now(); ingat(); if (!document.hidden) detak(); };
     document.onkeydown = function (ev) {
       if (ev.ctrlKey || ev.metaKey || ev.altKey || s.jeda || A.$('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName)) return;
-      var h = ev.key.toUpperCase(), bar = A.$('.sm-huruf', kotak);
-      if (ev.key === 'ArrowRight') buka(s.kini + 1); else if (ev.key === 'ArrowLeft') buka(s.kini - 1); else if (h === 'R') A.$('.sm-ragu', kotak).click(); else if (h === 'C' && !bar) alat.coret();
-      else if (bar && /^[A-H]$/.test(h) && h.charCodeAt(0) - 65 < bar.children.length) bar.tekan(h); else return;
+      var h = ev.key.toUpperCase(), huruf = /^[A-H]$/.test(h) ? h.charCodeAt(0) - 65 : -1;
+      if (ev.key === 'ArrowRight') buka(s.kini + 1); else if (ev.key === 'ArrowLeft') buka(s.kini - 1); else if (h === 'R') A.$('.sm-ragu', kotak).click(); else if (h === 'C' && !pilihKini) alat.coret();
+      else if (pilihKini && huruf >= 0) pilihKini(huruf); else return;
       ev.preventDefault();
     };
+    if (window.PBJaga.aktif(jaga)) J = window.PBJaga.mulai({ aturan: jaga, keluar: s.keluar, kunci: 'sim:' + s.id, nama: ((window.PBAkun && window.PBAkun.get()) || {}).nama || '', area: kotak, tanda: awas, masuk: null,
+      // nobody else sees this count
+      catat: function (apa) { if (/^(keluar|layar|tutup)$/.test(apa)) { s.keluar++; ingat(); } return Promise.resolve({ keluar: s.keluar, kumpul: !!jaga.batas && s.keluar >= jaga.batas }); },
+      habis: function () { A.bilang('Batas keluar tercapai. Jawabanmu dikumpulkan.'); kumpul(); } });
     buka(s.kini); tampilJeda(); detak(); jam = setInterval(function () { if (!s.jeda) detak(); }, 1000);
   }
 
@@ -240,7 +264,7 @@
       var ulang = L.filter(function (d) { return r.nilai[d.id] === 0 || r.nilai[d.id] === -1; });
       atas.replaceChildren(el('section', [cincin, el('div', [el('p', 'Hasil simulasi, ' + tanggal(r.waktu)), el('h2', r.judul),
         h.belum ? el('p', h.belum + ' jawaban belum punya kunci. Buka pembahasannya di bawah, lalu tandai benar atau salah. Skor di sini ikut berubah.', { 'class': 'sm-perlu' }) : '',
-        el('dl', [['Skor', A.angka(h.skor) + ' dari ' + A.angka(h.maks)], ['Salah', h.salah], ['Kosong', h.kosong], ['Waktu', lama(r.pakai) + (r.m ? ' dari ' + menit(r.m) : '')], r.mode === 'ujian' ? ['Pindah tab', (r.keluar || 0) + ' kali'] : null].filter(Boolean).map(function (x) { return el('div', [el('dt', x[0]), el('dd', String(x[1]))]); }), { 'class': 'sm-fakta' }),
+        el('dl', [['Skor', A.angka(h.skor) + ' dari ' + A.angka(h.maks)], ['Salah', h.salah], ['Kosong', h.kosong], ['Waktu', lama(r.pakai) + (r.m ? ' dari ' + menit(r.m) : '')], r.mode === 'ujian' ? ['Keluar', (r.keluar || 0) + ' kali'] : null].filter(Boolean).map(function (x) { return el('div', [el('dt', x[0]), el('dd', String(x[1]))]); }), { 'class': 'sm-fakta' }),
         el('p', [ulang.length ? tombol('Ulangi ' + ulang.length + ' soal yang belum benar', function () { siap({ judul: 'Ulangan ' + r.judul.replace(/^Ulangan /, ''), ids: ulang.map(function (d) { return d.id; }), m: usulWaktu(ulang), n: r.n }); }) : '', tombol('Simulasi baru', function () { pilih(); scrollTo(0, 0); }, true), tombol('Tantang teman', function () { A.salin(location.href.split('#')[0] + alamat(r), 'Tautan disalin. Temanmu mendapat soal dan waktu yang sama.'); }, true), tombol('Cetak hasil', function () { window.print(); }, true)], { 'class': 'akun-actions' })])], { 'class': 'sm-hasil' }),
       el('div', [batang(baris(kel), 'Benar per topik'), batang(baris(sul, ['Mudah', 'Sedang', 'Sulit']), 'Benar per tingkat kesulitan'), waktuSoal()], { 'class': 'sm-rinci' }));
     }
@@ -289,7 +313,7 @@
     var h = new URLSearchParams(location.hash.slice(1)), n = (h.get('n') || '').split(',').map(Number), p = h.get('p');
     if (h.get('hasil')) { var r = riwayat().filter(function (x) { return x.id === h.get('hasil'); })[0]; if (r) return hasil(r); }
     if (p && PER[p]) return siap(dariNaskah(p));
-    if (h.get('ids')) { var ids = h.get('ids').split(',').filter(cari).slice(0, 100), m = Number(h.get('m')); return siap({ judul: (h.get('judul') || 'Simulasi').slice(0, 160), ids: ids, m: m >= 0 && m <= 600 && h.has('m') ? Math.round(m) : usulWaktu(ids.map(cari)), n: n.length === 3 && n.every(function (x) { return isFinite(x) && Math.abs(x) <= 20; }) && n[0] > 0 ? n : [1, 0, 0] }); }
+    if (h.get('ids')) { var ids = h.get('ids').split(',').filter(cari).slice(0, 100), m = Number(h.get('m')); return siap({ judul: (h.get('judul') || 'Simulasi').slice(0, 160), ids: ids, m: m >= 0 && m <= 600 && h.has('m') ? Math.round(m) : usulWaktu(ids.map(cari)), n: n.length === 3 && n.every(function (x) { return isFinite(x) && Math.abs(x) <= 20; }) && n[0] > 0 ? n : [1, 0, 0], jaga: bacaJaga(h.get('jaga')) }); }
     pilih(location.hash === '#riwayat' ? 'riwayat' : location.hash === '#racik' ? 'racik' : null);
   }
   window.PBDaftar.muat(ROOT + 'bank/').then(function (D) {

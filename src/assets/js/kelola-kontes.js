@@ -160,7 +160,7 @@
         el('div', [hitung, el('div', [k.asal === 'kelola' ? tautan('Ubah', { ubah: slug }, 'btn') : '', menu(k, function () { segar(true); })], { 'class': 'ka-aksi' })], { 'class': 'ka-dasbor-kanan' }),
       ], { 'class': 'ka-dasbor' }));
       detik();
-      var T = [['ringkasan', 'Ringkasan'], ['peserta', 'Peserta', h.semua], ['jawaban', 'Jawaban'], k.uraian ? ['uraian', 'Koreksi uraian', d.belum || '', d.belum] : null, ['pesan', 'Pertanyaan', h.tanya || '', h.tanya], k.uraian ? ['korektor', 'Korektor'] : null, ['hasil', 'Hasil']].filter(Boolean);
+      var T = [['ringkasan', 'Ringkasan'], ['peserta', 'Peserta', h.semua], ['jawaban', 'Jawaban'], k.uraian ? ['uraian', 'Koreksi uraian', d.belum || '', d.belum] : null, ['pesan', 'Pertanyaan', h.tanya || '', h.tanya], k.uraian ? ['korektor', 'Korektor'] : null, ['pengawasan', 'Pengawasan'], ['hasil', 'Hasil']].filter(Boolean);
       if (!T.some(function (t) { return t[0] === tab_; })) tab_ = 'ringkasan';
       var fokus = tabs.contains(document.activeElement), geser = tabs.scrollLeft, baru = !tabs.firstChild;
       tabs.replaceChildren.apply(tabs, T.map(function (t) {
@@ -185,7 +185,7 @@
     }
     function gambar() { kepala(); if (tab_ !== 'uraian') isiTab(); }
     function isiTab() {
-      var f = { ringkasan: ringkasan, peserta: peserta, jawaban: jawaban, uraian: uraian, pesan: pesanTab, korektor: korektor, hasil: hasil }[tab_];
+      var f = { ringkasan: ringkasan, peserta: peserta, jawaban: jawaban, uraian: uraian, pesan: pesanTab, korektor: korektor, pengawasan: pengawasan, hasil: hasil }[tab_];
       f(); detik();
     }
     function isi(x) { tempat.replaceChildren.apply(tempat, [].concat(x).filter(Boolean)); }
@@ -296,6 +296,11 @@
       A.dialog('Ulangi dari awal untuk ' + p.nama + '?', el('p', 'Semua jawaban, foto, dan nilainya dihapus dan tidak bisa dikembalikan. Dia bisa mulai lagi selama kontes masih dibuka.'), 'Hapus dan ulangi', function () { return rpc('kelola_ulang', { slug: slug, peserta: p.id }); }, true).then(selesai('Peserta bisa mulai lagi.'));
     }
 
+    // ---- what the protection noted (jaga-atur.js); it has a button of its own to look again
+    function pengawasan() {
+      if (tempat.dataset.tab === tab_ && $('.pj-laporan', tempat)) return;
+      tempat.dataset.tab = tab_; isi(window.PBJagaAtur.laporan('kontes', slug, 'peserta'));
+    }
     // ---- answers per problem
     function jawaban() {
       dari('kelola_jawaban', { slug: slug }, function (r) {
@@ -447,7 +452,7 @@
   function soalKosong(n) { return Array.apply(null, Array(n)).map(function () { return { isi: '', jawaban: '', bahas: '' }; }); }
   function baru() {
     return { nama: '', deskripsi: '', jenjang: '', penyelenggara: '', sertifikat: true, mulai: hariJam(7, '09:00'), selesai: hariJam(7, '21:00'), hasil: hariJam(14, '19:00'), durasi: 120, unggah: 10,
-      medali: { emas: '', perak: '', perunggu: '' }, aturan: '', isian: { benar: 1, salah: 0, kosong: 0 }, maks: 7, a: soalKosong(10), b: soalKosong(3) };
+      medali: { emas: '', perak: '', perunggu: '' }, aturan: '', jaga: {}, isian: { benar: 1, salah: 0, kosong: 0 }, maks: 7, a: soalKosong(10), b: soalKosong(3) };
   }
   // Changes that were not sent yet are also kept in this browser, in case it closes.
   function kunciCadangan(slug) { return 'pb.kk-draf:' + (slug || 'baru'); }
@@ -593,7 +598,7 @@
     function lanjutSimpan(untukTerbit, b, kurang) {
       var x = susun(untukTerbit);
       if (untukTerbit && kurang) x.salah.push([2, 'Program gambar Asymptote belum bisa diunduh. Periksa koneksi lalu coba lagi.']);
-      if (x.salah.length) { keadaanSimpan('Belum tersimpan'); tinjau(x.salah); ke(5); var g = $('.kk-salah', akar); if (g) g.focus(); return; }
+      if (x.salah.length) { keadaanSimpan('Belum tersimpan'); tinjau(x.salah); ke(L.length - 1); var g = $('.kk-salah', akar); if (g) g.focus(); return; }
       if (JSON.stringify(x.p).length > 2900000) { keadaanSimpan('Belum tersimpan'); bilang('Kontes ini terlalu besar untuk disimpan. Sederhanakan gambar yang paling rumit atau kurangi soalnya.', 'no'); return; }
       b.disabled = true; keadaanSimpan('Menyimpan…');
       rpc('kelola_kontes_simpan', { p: x.p }).then(function (s) {
@@ -633,6 +638,7 @@
       ['Penilaian', [el('div', [masukan('Isian benar', d.isian, 'benar', angka(0)), masukan('Isian salah', d.isian, 'salah', angka(null)), masukan('Isian kosong', d.isian, 'kosong', angka(null)), masukan('Uraian, nilai tertinggi', d, 'maks', angka(1, 1))], { 'class': 'kk-baris' }), total,
         el('h3', 'Medali'), el('p', 'Boleh kosong. Batasnya bisa diatur dari tab Hasil setelah semua uraian dinilai.', { 'class': 'muted' }), el('div', ['emas', 'perak', 'perunggu'].map(function (n) { return masukan('Nilai minimal ' + n, d.medali, n, angka(0)); }), { 'class': 'kk-baris' }),
         el('h3', 'Sertifikat'), el('label', [cekSertifikat, ' Peserta bisa mengunduh sertifikat PDF setelah hasil keluar'], { 'class': 'ka-centang' })]],
+      ['Pengawasan', [window.PBJagaAtur.formulir({ nilai: d.jaga, ubah: ubah, terkunci: terkunci, judul: 'Seberapa ketat kontes ini?' })]],
       ['Tinjau', [kotakTinjau]],
     ];
     function tinjau(salah) {
@@ -653,9 +659,9 @@
       langkahKini = Math.max(0, Math.min(L.length - 1, i));
       kotak.forEach(function (k, j) { k.hidden = j !== langkahKini; });
       $all('button', nav).forEach(function (b, j) { if (j === langkahKini) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
-      if (langkahKini === 5) tinjau();
-      sblm.hidden = langkahKini === 0; lanjut.hidden = langkahKini === 5; lanjut.classList.toggle('btn-ghost', terbit);
-      terbitkan.hidden = !terbit && langkahKini !== 5; draf.hidden = terbit;
+      if (langkahKini === L.length - 1) tinjau();
+      sblm.hidden = langkahKini === 0; lanjut.hidden = langkahKini === L.length - 1; lanjut.classList.toggle('btn-ghost', terbit);
+      terbitkan.hidden = !terbit && langkahKini !== L.length - 1; draf.hidden = terbit;
       var n = nav.children[langkahKini]; nav.scrollLeft = n.offsetLeft - 20;
       if (nav.getBoundingClientRect().top < 0) nav.scrollIntoView();
     }
